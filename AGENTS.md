@@ -23,9 +23,9 @@ An interactive alternate-history explorer: a React SPA covering 15 historical ev
 - `public/` — `Hero.mp4`, `og-card.png`, `_redirects`, chapters/images/models.
 
 ## Commands
-- `npm run dev` — Vite dev server.
-- `npm run build` — `tsc && vite build`.
-- `npm run preview`, `npm run lint` (eslint, `--max-warnings 0`).
+- `pnpm dev` — Vite dev server.
+- `pnpm build` — `tsc && vite build`.
+- `pnpm preview`, `pnpm lint` (eslint, `--max-warnings 0`).
 
 ## Deployment & infrastructure
 - **Netlify** (host `multiversity.netlify.app`). `public/_redirects` provides the SPA fallback: `/*  /index.html  200` so deep links like `/chapters/:id` and `/simulation/:id` resolve when opened/shared directly.
