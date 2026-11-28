@@ -10,3 +10,31 @@ pids
 .claude/
 # TypeScript incremental build cache
 *.tsbuildinfo
+
+# --- Shared dastur hygiene block (env, agent scratch, logs, screenshots) ---
+.env
+.env.*
+!.env.example
+!**/.env*.example
+.playwright-mcp/
+.playwright-cli/
+.codex-attachments/
+.claude/settings.local.json
+.claude/worktrees/
+tmp/
+output/
+outputs/
+test-results/
+*.log
+.DS_Store
+screenshots/
+# Agent/QA screenshot and UI-dump output; markdown summaries stay tracked
+docs/audits/**/*.png
+docs/audits/**/*.jpg
+docs/audits/**/*.jpeg
+docs/audits/**/*.webp
+docs/audits/**/*.xml
+docs/qa/**/*.png
+docs/qa/**/*.jpg
+docs/qa/**/*.jpeg
+docs/qa/**/*.webp
