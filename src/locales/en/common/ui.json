@@ -23,7 +23,11 @@
     "compare_timelines": "Compare Timelines",
     "explore_timeline": "Explore Timeline",
     "hide_story": "Hide Story",
-    "start_interactive_story": "Start Interactive Story"
+    "start_interactive_story": "Start Interactive Story",
+    "initialize_simulation": "Initialize Simulation",
+    "enter_3d_chronicle": "Enter the 3D Chronicle",
+    "got_it": "Got it!",
+    "chronicle_3d": "⚔ 3D Chronicle"
   },
   "states": {
     "loading": "Loading...",
@@ -55,13 +59,16 @@
     "alternative_timelines": "Alternative Timelines",
     "present_day_status": "Present Day Status",
     "key_events": "Key Events",
-    "continue_journey": "Continue Your Journey"
+    "continue_journey": "Continue Your Journey",
+    "enter_simulation_hub": "Enter the Simulation Hub",
+    "present": "Present"
   },
   "messages": {
     "chapter_not_available": "This chapter is not yet available.",
     "dive_into_history": "Dive into the history yourself. Choose your mode of exploration.",
     "click_characters_interact": "Click on the characters to interact with them and learn their stories!",
-    "pivotal_moment": "This pivotal moment in {{year}} created multiple possible paths for history. Explore how different decisions and circumstances could have led to entirely different worlds."
+    "pivotal_moment": "This pivotal moment in {{year}} created multiple possible paths for history. Explore how different decisions and circumstances could have led to entirely different worlds.",
+    "test_decisions": "Test your decisions in the interactive simulation engine."
   },
   "placeholders": {
     "search": "Search...",
@@ -87,5 +94,17 @@
     "at": "at",
     "from": "from",
     "to": "to"
+  },
+  "aria": {
+    "toggle_menu": "Toggle menu",
+    "email": "Email",
+    "icon": "icon"
+  },
+  "character_speech": {
+    "royal": "Royal vibes!",
+    "revolutionary": "Viva la revolución!",
+    "military": "Ready for battle!",
+    "president": "Democracy rules!",
+    "default": "Hello there!"
   }
 }

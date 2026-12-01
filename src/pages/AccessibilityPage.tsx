@@ -20,10 +20,15 @@ const AccessibilityPage: React.FC = () => {
             {section.content && (
               <p className="text-slate-300">
                 {section.email ? (
-                  <>
-                    Email <a href={`mailto:${section.email}`} className="text-blue-300 underline">{section.email}</a> to
-                    report a barrier or request content in an alternative format. We aim to respond within five business days.
-                  </>
+                  // Render the translated content, turning the email address into a mailto link.
+                  section.content.split(section.email).map((part, i, arr) => (
+                    <React.Fragment key={i}>
+                      {part}
+                      {i < arr.length - 1 && (
+                        <a href={`mailto:${section.email}`} className="text-blue-300 underline">{section.email}</a>
+                      )}
+                    </React.Fragment>
+                  ))
                 ) : (
                   section.content
                 )}

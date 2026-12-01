@@ -271,12 +271,12 @@ const ChapterDetail: React.FC = () => {
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-              Enter the Simulation Hub
+              {t('common-ui:labels.enter_simulation_hub')}
             </h2>
             <p className="text-base text-gray-300 mb-8 max-w-2xl mx-auto">
               {t('common-ui:messages.dive_into_history')}
               <br />
-              Test your decisions in the interactive simulation engine.
+              {t('common-ui:messages.test_decisions')}
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -287,7 +287,7 @@ const ChapterDetail: React.FC = () => {
                   whileTap={{ scale: 0.95 }}
                 >
                   <PlayCircle className="w-6 h-6" />
-                  <span>Initialize Simulation</span>
+                  <span>{t('common-ui:buttons.initialize_simulation')}</span>
                 </motion.button>
               </Link>
               {hasExperience(chapter.id) && (
@@ -298,7 +298,7 @@ const ChapterDetail: React.FC = () => {
                     whileTap={{ scale: 0.95 }}
                   >
                     <span>⚔</span>
-                    <span>Enter the 3D Chronicle</span>
+                    <span>{t('common-ui:buttons.enter_3d_chronicle')}</span>
                   </motion.button>
                 </Link>
               )}
@@ -378,7 +378,7 @@ const ChapterDetail: React.FC = () => {
 
                     <div className="bg-slate-700 rounded-lg p-4 mb-6">
                       <p className="text-sm text-gray-400 mb-2">
-                        {selectedCharacter.born} - {selectedCharacter.died || 'Present'}
+                        {selectedCharacter.born} - {selectedCharacter.died || t('common-ui:labels.present')}
                       </p>
                       <p className="text-gray-300 leading-relaxed">
                         {selectedCharacter.description}
@@ -391,7 +391,7 @@ const ChapterDetail: React.FC = () => {
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                     >
-                      Got it!
+                      {t('common-ui:buttons.got_it')}
                     </motion.button>
                   </div>
                 </motion.div>

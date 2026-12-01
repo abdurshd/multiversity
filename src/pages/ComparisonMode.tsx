@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as d3 from 'd3';
 import {
@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Timeline, Chapter, HistoricalEvent } from '../types';
 import { allChapters } from '../data';
+import { loadChapterTranslations } from '../i18n';
 import { useTranslation } from 'react-i18next';
 
 interface Particle {
@@ -29,10 +30,70 @@ interface Particle {
 }
 
 const ComparisonMode: React.FC = () => {
-  const { t } = useTranslation('pages-comparison-mode');
+  const { t, i18n } = useTranslation('pages-comparison-mode');
   const [selectedTimelines, setSelectedTimelines] = useState<Timeline[]>([]);
   const [availableChapters] = useState<Chapter[]>(allChapters);
   const [showSelector, setShowSelector] = useState(false);
+  // Track when chapter translation bundles have loaded so the view re-renders with translated text.
+  const [translationsReady, setTranslationsReady] = useState(false);
+
+  // Map every timeline id to the chapter it belongs to (for namespace lookups).
+  const timelineChapterMap = useMemo(() => {
+    const map = new Map<string, string>();
+    allChapters.forEach((chapter) =>
+      chapter.alternativeTimelines.forEach((timeline) => map.set(timeline.id, chapter.id)),
+    );
+    return map;
+  }, []);
+
+  // Load all chapters' translation namespaces for the active language.
+  useEffect(() => {
+    let active = true;
+    setTranslationsReady(false);
+    Promise.all(allChapters.map((chapter) => loadChapterTranslations(chapter.id, i18n.language)))
+      .finally(() => {
+        if (active) setTranslationsReady(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [i18n.language]);
+
+  const getTimelineTranslation = useCallback(
+    (timeline: Timeline) => {
+      const chapterId = timelineChapterMap.get(timeline.id);
+      if (!chapterId) return { title: timeline.title, description: timeline.description };
+      const ns = `chapter-${chapterId}`;
+      return {
+        title: t(`${ns}:timelines.${timeline.id}.title`, { defaultValue: timeline.title }),
+        description: t(`${ns}:timelines.${timeline.id}.description`, { defaultValue: timeline.description }),
+      };
+    },
+    // translationsReady and the language are intentional extra dependencies: loaded chapter bundles
+    // don't change `t`, so they force consumers (the d3 effect, the tooltip) to refresh.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [t, timelineChapterMap, translationsReady, i18n.language],
+  );
+
+  const getChapterTitle = useCallback(
+    (chapter: Chapter) => t(`chapter-${chapter.id}:meta.title`, { defaultValue: chapter.title }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- refresh once chapter bundles load
+    [t, translationsReady, i18n.language],
+  );
+
+  const getEventTranslation = useCallback(
+    (timeline: Timeline, event: HistoricalEvent) => {
+      const chapterId = timelineChapterMap.get(timeline.id);
+      if (!chapterId) return { title: event.title, description: event.description };
+      const ns = `chapter-${chapterId}`;
+      return {
+        title: t(`${ns}:timelines.${timeline.id}.events.${event.id}.title`, { defaultValue: event.title }),
+        description: t(`${ns}:timelines.${timeline.id}.events.${event.id}.description`, { defaultValue: event.description }),
+      };
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- refresh once chapter bundles load
+    [t, timelineChapterMap, translationsReady, i18n.language],
+  );
   const [animationPhase, setAnimationPhase] = useState(0);
   const svgRef = useRef<SVGSVGElement>(null);
   const [dimensions] = useState({ width: 1200, height: 800 });
@@ -180,7 +241,7 @@ const ComparisonMode: React.FC = () => {
         .style('font-size', '14px')
         .style('font-weight', 'bold')
         .style('filter', 'drop-shadow(0 0 5px rgba(255, 255, 255, 0.5))')
-        .text(timeline.title)
+        .text(getTimelineTranslation(timeline).title)
         .style('opacity', 0)
         .transition()
         .duration(800)
@@ -300,7 +361,9 @@ const ComparisonMode: React.FC = () => {
       .style('stroke', '#4B5563')
       .style('stroke-width', 1);
 
-  }, [selectedTimelines, dimensions, animationPhase]);
+    // showTooltip is recreated every render; adding it would restart the d3 entrance animation.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedTimelines, dimensions, animationPhase, getTimelineTranslation]);
 
   const showTooltip = (event: MouseEvent, data: HistoricalEvent, timeline: Timeline) => {
     const tooltip = d3.select('body').append('div')
@@ -317,11 +380,12 @@ const ComparisonMode: React.FC = () => {
       .style('pointer-events', 'none')
       .style('opacity', 0);
 
+    const eventTrans = getEventTranslation(timeline, data);
     tooltip.html(`
-      <div style="font-weight: bold; margin-bottom: 8px;">${data.title}</div>
-      <div style="color: ${timeline.color}; margin-bottom: 4px;">${timeline.title}</div>
+      <div style="font-weight: bold; margin-bottom: 8px;">${eventTrans.title}</div>
+      <div style="color: ${timeline.color}; margin-bottom: 4px;">${getTimelineTranslation(timeline).title}</div>
       <div style="opacity: 0.8; margin-bottom: 8px;">${data.year}</div>
-      <div style="font-size: 12px; opacity: 0.9;">${data.description}</div>
+      <div style="font-size: 12px; opacity: 0.9;">${eventTrans.description}</div>
     `);
 
     tooltip.transition()
@@ -523,8 +587,8 @@ const ComparisonMode: React.FC = () => {
                             </div>
                           </div>
 
-                          <h3 className="text-base sm:text-lg font-bold text-white mb-2">{timeline.title}</h3>
-                          <p className="text-gray-300 text-xs sm:text-sm mb-4 line-clamp-2">{timeline.description}</p>
+                          <h3 className="text-base sm:text-lg font-bold text-white mb-2">{getTimelineTranslation(timeline).title}</h3>
+                          <p className="text-gray-300 text-xs sm:text-sm mb-4 line-clamp-2">{getTimelineTranslation(timeline).description}</p>
 
                           <div className="flex items-center justify-between text-sm">
                             <div className="flex items-center space-x-1 text-gray-400">
@@ -614,7 +678,7 @@ const ComparisonMode: React.FC = () => {
                   <TrendingUp className="w-8 h-8 mb-4" />
                   <h3 className="text-xl font-bold mb-2">{t('insights.most_likely')}</h3>
                   <p className="text-green-100">
-                    {selectedTimelines.reduce((max, t) => t.probability > max.probability ? t : max).title}
+                    {getTimelineTranslation(selectedTimelines.reduce((max, t) => t.probability > max.probability ? t : max)).title}
                   </p>
                   <p className="text-green-200 text-sm mt-2">
                     {Math.max(...selectedTimelines.map(t => t.probability))}% {t('stats.probability')}
@@ -630,7 +694,7 @@ const ComparisonMode: React.FC = () => {
                   <Zap className="w-8 h-8 mb-4" />
                   <h3 className="text-xl font-bold mb-2">{t('insights.earliest_divergence')}</h3>
                   <p className="text-yellow-100">
-                    {selectedTimelines.reduce((min, t) => t.divergenceYear < min.divergenceYear ? t : min).title}
+                    {getTimelineTranslation(selectedTimelines.reduce((min, t) => t.divergenceYear < min.divergenceYear ? t : min)).title}
                   </p>
                   <p className="text-yellow-200 text-sm mt-2">
                     {t('insights.diverges_in')} {Math.min(...selectedTimelines.map(t => t.divergenceYear))}
@@ -646,7 +710,7 @@ const ComparisonMode: React.FC = () => {
                   <Globe className="w-8 h-8 mb-4" />
                   <h3 className="text-xl font-bold mb-2">{t('insights.most_events')}</h3>
                   <p className="text-purple-100">
-                    {selectedTimelines.reduce((max, t) => t.keyEvents.length > max.keyEvents.length ? t : max).title}
+                    {getTimelineTranslation(selectedTimelines.reduce((max, t) => t.keyEvents.length > max.keyEvents.length ? t : max)).title}
                   </p>
                   <p className="text-purple-200 text-sm mt-2">
                     {Math.max(...selectedTimelines.map(t => t.keyEvents.length))} {t('stats.events')}
@@ -734,7 +798,7 @@ const ComparisonMode: React.FC = () => {
                   <div key={chapter.id} className="mb-8">
                     <h3 className="text-xl font-bold text-white mb-4 flex items-center space-x-2">
                       <span className="text-2xl">{chapter.icon}</span>
-                      <span>{chapter.title}</span>
+                      <span>{getChapterTitle(chapter)}</span>
                     </h3>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -776,12 +840,12 @@ const ComparisonMode: React.FC = () => {
                               />
                             </div>
 
-                            <h4 className="text-lg font-semibold text-white mb-2">{timeline.title}</h4>
-                            <p className="text-gray-300 text-sm mb-3 line-clamp-2">{timeline.description}</p>
+                            <h4 className="text-lg font-semibold text-white mb-2">{getTimelineTranslation(timeline).title}</h4>
+                            <p className="text-gray-300 text-sm mb-3 line-clamp-2">{getTimelineTranslation(timeline).description}</p>
 
                             <div className="flex items-center justify-between text-xs text-gray-400">
-                              <span>{timeline.probability}% likely</span>
-                              <span>{timeline.keyEvents.length} events</span>
+                              <span>{timeline.probability}% {t('stats.likely')}</span>
+                              <span>{timeline.keyEvents.length} {t('stats.events')}</span>
                             </div>
                           </motion.div>
                         );

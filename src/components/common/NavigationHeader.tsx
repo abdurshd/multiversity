@@ -47,7 +47,7 @@ const NavigationHeader: React.FC = () => {
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl font-bold text-white tracking-wide">Multiversity</h1>
-              <p className="hidden sm:block text-xs uppercase tracking-[0.3em] text-blue-200/80">Alternate History Lab</p>
+              <p className="hidden sm:block text-xs uppercase tracking-[0.3em] text-blue-200/80">{t('common-nav:tagline')}</p>
             </div>
           </Link>
 
@@ -79,7 +79,7 @@ const NavigationHeader: React.FC = () => {
           <button
             onClick={toggleMenu}
             className="md:hidden text-gray-300 hover:text-white p-2"
-            aria-label="Toggle menu"
+            aria-label={t('common-ui:aria.toggle_menu')}
           >
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

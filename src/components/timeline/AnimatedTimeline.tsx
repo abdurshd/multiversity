@@ -480,7 +480,7 @@ export default function AnimatedTimeline({
         .style('fill', '#94A3B8') // Slate-400
         .style('text-transform', 'capitalize')
         .style('font-family', '"JetBrains Mono", monospace')
-        .text(type);
+        .text(t(`categories.${type}`, { defaultValue: type }));
     });
 
   }, [timeline, startYear, endYear, showOnLoad, animationDelay, onEventClick, t, width]);

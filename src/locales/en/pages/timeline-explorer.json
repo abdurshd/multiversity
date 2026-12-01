@@ -30,5 +30,22 @@
     "timeline": "Timeline",
     "years": "years",
     "impact": "Impact"
+  },
+  "categories": {
+    "political": "Political",
+    "social": "Social",
+    "economic": "Economic",
+    "cultural": "Cultural",
+    "technological": "Technological",
+    "geographic": "Geographic",
+    "military": "Military",
+    "humanitarian": "Humanitarian"
+  },
+  "magnitudes": {
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "massive": "Massive",
+    "infinite": "Infinite"
   }
 }

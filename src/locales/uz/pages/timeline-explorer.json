@@ -30,5 +30,22 @@
     "timeline": "Vaqt jadvali",
     "years": "yillar",
     "impact": "Ta'sir"
+  },
+  "categories": {
+    "political": "Siyosiy",
+    "social": "Ijtimoiy",
+    "economic": "Iqtisodiy",
+    "cultural": "Madaniy",
+    "technological": "Texnologik",
+    "geographic": "Geografik",
+    "military": "Harbiy",
+    "humanitarian": "Insonparvarlik"
+  },
+  "magnitudes": {
+    "small": "Kichik",
+    "medium": "O'rta",
+    "large": "Katta",
+    "massive": "Ulkan",
+    "infinite": "Cheksiz"
   }
 }

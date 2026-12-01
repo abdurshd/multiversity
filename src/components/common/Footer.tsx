@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
       <div className="relative max-w-7xl mx-auto px-6 py-16 space-y-12">
         <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-2xl p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-[0_20px_120px_rgba(59,130,246,0.2)]">
           <div>
-            <p className="text-sm uppercase tracking-[0.4em] text-blue-200 mb-3">Immersive Alt-History</p>
+            <p className="text-sm uppercase tracking-[0.4em] text-blue-200 mb-3">{t('common-footer:cta.tagline')}</p>
             <h2 className="text-3xl font-bold text-white leading-tight">{t('common-footer:cta.heading')}</h2>
             <p className="text-slate-300 mt-3 max-w-2xl">
               {t('common-footer:cta.description')}
@@ -72,7 +72,7 @@ export const Footer: React.FC = () => {
               <a
                 href="mailto:contact@multiversity.com"
                 className="text-slate-400 hover:text-white transition-colors"
-                aria-label="Email"
+                aria-label={t('common-ui:aria.email')}
               >
                 <Mail className="w-5 h-5" />
               </a>

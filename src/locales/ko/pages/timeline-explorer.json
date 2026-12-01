@@ -30,5 +30,22 @@
     "timeline": "타임라인",
     "years": "년",
     "impact": "영향"
+  },
+  "categories": {
+    "political": "정치",
+    "social": "사회",
+    "economic": "경제",
+    "cultural": "문화",
+    "technological": "기술",
+    "geographic": "지리",
+    "military": "군사",
+    "humanitarian": "인도주의"
+  },
+  "magnitudes": {
+    "small": "소규모",
+    "medium": "중간",
+    "large": "대규모",
+    "massive": "막대함",
+    "infinite": "무한"
   }
 }
