@@ -21,7 +21,7 @@
       }
     },
     "explore-philadelphia": {
-      "prompt": "Explore Philadelphia: drag to look around and click the glowing markers. Congress is waiting inside the State House.",
+      "prompt": "Drag to look around. Choose a landmark to explore it, or enter the State House to join Congress.",
       "hotspots": {
         "bell": {
           "label": "The State House Bell",
@@ -47,22 +47,22 @@
     },
     "declaration-choice": {
       "title": "The Pennsylvania State House · July 1776",
-      "prompt": "The question is called. How does this Congress vote?",
+      "prompt": "Jefferson has read the draft. How will Congress vote?",
       "options": {
         "declare": {
           "label": "Declare Independence",
-          "description": "\"We hold these truths to be self-evident.\" Sign, and there is no going back: it is independence, or the gallows for everyone in this room."
+          "description": "Proclaim independence today. If Britain prevails, everyone who signs risks the gallows."
         },
         "olive-branch": {
           "label": "Send Franklin to Negotiate",
-          "description": "One last try. Franklin lived in London for fifteen years and knows every minister. Ask for self-government inside the empire, the way Canada and Australia will one day get it."
+          "description": "Ask Britain to let the colonies govern themselves within the empire. Franklin will take the offer to London."
         }
       }
     },
     "london-reaction": {
       "narration": {
         "0": {
-          "text": "The Declaration reaches London in August. King George III is thirty-eight, devout, hard-working, and certain that a king who lets one colony go will soon lose them all. Two years ago he warned his Prime Minister:",
+          "text": "London, August 1776. The Declaration reaches King George III. He is determined to keep the colonies: letting one go could cost him the rest.",
           "speaker": "The Chronicle"
         },
         "1": {
@@ -77,15 +77,15 @@
     },
     "london-talks": {
       "title": "Buckingham House · Autumn 1776",
-      "prompt": "The King offers terms: a colonial parliament, but taxes and the army stay with the Crown.",
+      "prompt": "The colonies would get their own parliament. The Crown would keep control of taxes and the army.",
       "options": {
         "dominion": {
           "label": "Accept a Dominion",
-          "description": "Half a loaf. Americans run their own assemblies and stay British subjects. No war, no republic, and every grievance left to be settled later."
+          "description": "Secure a colonial parliament now. Americans remain British subjects and must negotiate any further powers."
         },
         "walk-out": {
           "label": "Walk Out and Declare",
-          "description": "Franklin sails home and Congress declares independence months late. The war begins anyway, and America has lost precious time."
+          "description": "Reject the terms. Franklin returns home and Congress declares independence months later, giving Britain a head start."
         }
       }
     },
@@ -123,18 +123,18 @@
       "options": {
         "steuben": {
           "label": "Drill, Inoculate, Endure",
-          "description": "A Prussian volunteer, Baron von Steuben, offers to drill the army from scratch, and the surgeons want to inoculate every man against smallpox. Slow, unglamorous, and exactly what happened."
+          "description": "Train with Baron von Steuben and inoculate the troops against smallpox. Spend the winter rebuilding the army."
         },
         "raid": {
-          "label": "Strike Philadelphia",
-          "description": "The British are sleeping warm in our capital while we freeze. March through the snow and take it back, food, quarters and all."
+          "label": "Launch the Philadelphia Raid",
+          "description": "Lead the hungry army into battle now. Taking Philadelphia could provide food and shelter."
         }
       }
     },
     "philadelphia-raid": {
       "battle": {
         "name": "The Winter Assault on Philadelphia",
-        "objective": "February 1778. Half-starved Continentals against the best-fed army in America, in the snow outside Philadelphia. Break the British line before your own men break from cold and hunger.",
+        "objective": "Break Howe’s line before the cold wears your troops down. The stone house behind the redcoats shelters British light infantry.",
         "player": {
           "name": "Continental Army"
         },
@@ -201,26 +201,26 @@
     },
     "paris-choice": {
       "title": "Versailles · February 1778",
-      "prompt": "After a British army surrendered at Saratoga, King Louis XVI is ready to deal. Franklin must decide the price.",
+      "prompt": "Louis XVI is ready to help after Saratoga. What terms will Franklin accept?",
       "options": {
         "equal-alliance": {
           "label": "An Alliance of Equals",
-          "description": "France recognizes the United States, and neither side makes a separate peace. This is the treaty Franklin actually signed on February 6, 1778."
+          "description": "Gain French recognition, troops and ships. Neither country can make a separate peace."
         },
         "protectorate": {
           "label": "Accept French Protection",
-          "description": "Louis offers twice the troops and the whole Atlantic fleet. In exchange, America's foreign policy and its western lands answer to Versailles."
+          "description": "Gain more troops and the Atlantic fleet. Versailles controls American diplomacy and the western territories."
         },
         "go-alone": {
           "label": "Fight Alone",
-          "description": "No foreign king will own a share of this revolution. Americans will win it themselves, or not at all."
+          "description": "Keep control of American policy. Fight with your own army and without a fleet to stop British relief."
         }
       }
     },
     "yorktown-allied": {
       "battle": {
-        "name": "The Siege of Yorktown",
-        "objective": "October 1781. Cornwallis is dug in at Yorktown with his back to the river, and the French fleet holds the bay. Take the redoubts, break the British line, and force a surrender.",
+        "name": "Yorktown · The Allied Siege",
+        "objective": "Break Cornwallis’s line at the two earthworks. The French fleet blocks the river and can cut off a British escape.",
         "player": {
           "name": "Continental & French Army"
         },
@@ -289,8 +289,8 @@
     },
     "yorktown-protectorate": {
       "battle": {
-        "name": "The Siege of Yorktown",
-        "objective": "October 1781. Cornwallis is dug in at Yorktown with his back to the river, and the French fleet holds the bay. Take the redoubts, break the British line, and force a surrender.",
+        "name": "Yorktown · Under French Command",
+        "objective": "France commands the siege and blocks the river. Break Cornwallis’s line so he must surrender to the French commander.",
         "player": {
           "name": "Army of the King of France"
         },
@@ -359,8 +359,8 @@
     },
     "yorktown-alone": {
       "battle": {
-        "name": "The Siege of Yorktown",
-        "objective": "October 1781. No French fleet, no French regiments: only the Continental Army against Cornwallis's entrenched redcoats, with the Royal Navy on its way. Break the British line before relief arrives.",
+        "name": "Yorktown · The Siege Without Allies",
+        "objective": "Break Cornwallis’s line before British relief sails upriver. Watch the horizon for the Royal Navy.",
         "player": {
           "name": "Continental Army"
         },
@@ -481,15 +481,15 @@
     },
     "convention-choice": {
       "title": "The Constitutional Convention · 1787",
-      "prompt": "The Articles of Confederation are failing: Congress cannot tax, cannot pay its debts, and cannot stop the states quarreling. What replaces them?",
+      "prompt": "Congress cannot tax or pay its debts. Who should hold the power to tax?",
       "options": {
         "constitution": {
           "label": "A Strong Federal Constitution",
-          "description": "A national government with its own taxes, an elected president and a Supreme Court, held in check by separated powers. Washington presides; Franklin, at eighty-one, urges everyone to sign."
+          "description": "Let the federal government collect taxes. A president, Congress and Supreme Court share national power."
         },
         "confederation": {
           "label": "Keep Power with the States",
-          "description": "We did not throw off one distant ruler to crown another. Patch the Articles and leave the real power in thirteen state capitals."
+          "description": "Keep tax collection in the thirteen states. Congress must still ask them for money."
         }
       }
     }
@@ -512,7 +512,7 @@
       "role": "King of Great Britain"
     }
   },
-  "title": "The Year the World Turned Upside Down",
+  "title": "The World Turned Upside Down",
   "era": "Philadelphia · 1776",
   "endings": {
     "french-america": {
@@ -620,5 +620,8 @@
         }
       }
     }
+  },
+  "objects": {
+    "bellInscription": "PROCLAIM LIBERTY"
   }
 }
