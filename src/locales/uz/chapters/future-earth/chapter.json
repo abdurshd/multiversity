@@ -2,18 +2,18 @@
   "meta": {
     "title": "Yerning Taqdiri",
     "period": "Insondan Keyingi Davr",
-    "description": "Oxirgi bob. 🌍🔚 Sayyoramiz va turimizning yakuniy taqdiri nima? Yulduzlardan sukunatgacha, imkoniyatlar vaqtning o'zi kabi keng.",
-    "historical_context": "Insoniyat jar yoqasida turibdi. Biz dunyomizni yo'q qilish yoki uni qayta yaratish kuchiga egamiz. 21-asrda qilgan tanlovlarimiz biz galaktik xudolarga, yo'q bo'lib ketgan qazilmalarga yoki butunlay yangi narsaga aylanishimizni belgilaydi. Ushbu bob Yer tizimining chuqur kelajagini o'rganadi.",
+    "description": "Oxirgi bob. 🌍🔚 Sayyoramiz va turimizning yakuniy taqdiri nima? Yulduzlardan sukunatgacha, imkoniyatlar vaqtning oʻzi kabi keng.",
+    "historical_context": "Insoniyat jar yoqasida turibdi. Biz dunyomizni yoʻq qilish yoki uni qayta yaratish kuchiga egamiz. 21-asrda qilgan tanlovlarimiz biz galaktik xudolarga, yoʻq boʻlib ketgan qazilmalarga yoki butunlay yangi narsaga aylanishimizni belgilaydi. Ushbu bob Yer tizimining chuqur kelajagini oʻrganadi.",
     "divergence_point": "'Buyuk Filtr'"
   },
   "figures": {
     "humanity": {
       "name": "Homo Sapiens",
       "role": "Arxitektorlar",
-      "description": "Afrika savannasidan yulduzlarga tegish uchun ko'tarilgan tur. 🌍🚀 Ularning merosi ular qoldirgan xarobalar va raketalarda yozilgan."
+      "description": "Afrika savannasidan yulduzlarga tegish uchun koʻtarilgan tur. 🌍🚀 Ularning merosi ular qoldirgan xarobalar va raketalarda yozilgan."
     },
     "the-swarm": {
-      "name": "To'da",
+      "name": "Toʻda",
       "role": "Vorislar",
       "description": "Trillionlab avtonom dronlarning jamoaviy intellekti. 🐝🤖 Yer hayotining yakuniy shakli."
     },
@@ -26,13 +26,13 @@
   "timelines": {
     "star-trek-future": {
       "title": "Federatsiya: Yulduzlar Orasida 🚀✨",
-      "description": "Agar biz birlashsak va galaktikani tinch yo'l bilan o'rgansak nima bo'ladi?",
-      "divergence_description": "Insoniyat 'Buyuk Filtr'dan omon qoladi va yorug'likdan tezroq sayohatni kashf etadi.",
-      "present_day_status": "Yer parkga aylangan. Aholi orbital halqalar va mustamlaka dunyolarida yashaydi. Biz tadqiqotchilar, olimlar va san'atkorlarmiz. Qashshoqlik va urush qadimgi tarix darslaridir. 🖖🌍",
+      "description": "Agar biz birlashsak va galaktikani tinch yoʻl bilan oʻrgansak nima boʻladi?",
+      "divergence_description": "Insoniyat 'Buyuk Filtrʼdan omon qoladi va yorugʻlikdan tezroq sayohatni kashf etadi.",
+      "present_day_status": "Yer parkga aylangan. Aholi orbital halqalar va mustamlaka dunyolarida yashaydi. Biz tadqiqotchilar, olimlar va sanʼatkorlarmiz. Qashshoqlik va urush qadimgi tarix darslaridir. 🖖🌍",
       "events": {
         "first-contact-2063": {
           "title": "Birinchi Aloqa",
-          "description": "Vulkan... er, o'zga sayyoralik mehmonlar bizning warp imzoimizni aniqlagandan so'ng aloqaga chiqishadi.",
+          "description": "Vulkan... er, oʻzga sayyoralik mehmonlar bizning warp imzoimizni aniqlagandan soʻng aloqaga chiqishadi.",
           "impact": "Insoniyat yagona sayyora hukumati ostida birlashadi."
         },
         "federation-founding-2161": {
@@ -50,26 +50,26 @@
       },
       "butterfly": {
         "infinite-diversity": {
-          "trigger": "O'zga madaniyatlar bilan tanishish",
-          "consequence": "Inson madaniyati cheksiz xilma-xil va murakkab bo'ladi."
+          "trigger": "Oʻzga madaniyatlar bilan tanishish",
+          "consequence": "Inson madaniyati cheksiz xilma-xil va murakkab boʻladi."
         }
       }
     },
     "silent-earth": {
       "title": "Sokin Yer: Tabiat Qaytarib Olmoqda 🌿🦗",
-      "description": "Agar biz o'zimizni yo'q qilsak va boshqa narsa ko'tarilsa nima bo'ladi?",
-      "divergence_description": "Yadro urushi yoki iqlim qulashi murakkab sutemizuvchilar hayotini yo'q qiladi.",
-      "present_day_status": "O'rmonlar qaytib keldi. Havo toza. Atlantika okeanining chuqurligida Kalmar-Lordlar qadimgi xarobalarda topilgan g'alati 'Coca-Cola' shishalarining ma'nosini muhokama qilmoqdalar. 🦑🌊",
+      "description": "Agar biz oʻzimizni yoʻq qilsak va boshqa narsa koʻtarilsa nima boʻladi?",
+      "divergence_description": "Yadro urushi yoki iqlim qulashi murakkab sutemizuvchilar hayotini yoʻq qiladi.",
+      "present_day_status": "Oʻrmonlar qaytib keldi. Havo toza. Atlantika okeanining chuqurligida Kalmar-Lordlar qadimgi xarobalarda topilgan gʻalati 'Coca-Cola' shishalarining maʼnosini muhokama qilmoqdalar. 🦑🌊",
       "events": {
         "the-great-silence-2050": {
           "title": "Buyuk Sukunat",
           "description": "Bombalar tushadi. Atmosfera yonadi. Shaharlar qulaydi.",
-          "impact": "Homo Sapiens ning yo'q bo'lib ketishi."
+          "impact": "Homo Sapiens ning yoʻq boʻlib ketishi."
         },
         "rise-of-cephalopods-5000000": {
           "title": "Kalmarlarning Yuksalishi",
           "description": "Aqlli boshoyoqli mollyuskalar asboblardan foydalanish va suv ostida shaharlar qurish uchun rivojlanadi.",
-          "impact": "Okeanlardan yangi sivilizatsiya ko'tariladi."
+          "impact": "Okeanlardan yangi sivilizatsiya koʻtariladi."
         }
       },
       "consequences": {
@@ -81,39 +81,39 @@
       },
       "butterfly": {
         "new-intelligence": {
-          "trigger": "Odamlar qoldirgan bo'shliq",
-          "consequence": "Evolyutsiya intellekt tomon boshqa yo'lni tanlaydi."
+          "trigger": "Odamlar qoldirgan boʻshliq",
+          "consequence": "Evolyutsiya intellekt tomon boshqa yoʻlni tanlaydi."
         }
       }
     },
     "dyson-swarm": {
-      "title": "Dyson To'dasi: Mashina Xudosi ⚙️☀️",
-      "description": "Agar biz kattaroq narsa qurish uchun Yerni qismlarga ajratsak nima bo'ladi?",
+      "title": "Dyson Toʻdasi: Mashina Xudosi ⚙️☀️",
+      "description": "Agar biz kattaroq narsa qurish uchun Yerni qismlarga ajratsak nima boʻladi?",
       "divergence_description": "Ekstremal sanoat kengayishi quyosh tizimini demontaj qilishga olib keladi.",
-      "present_day_status": "Yer yo'q. Faqat To'da bor. Quyosh atrofida aylanib yuradigan trillionlab yashash joylari uning energiyasining 100 foizini ushlaydi. Biz o'zimiz yaratgan xudolarmiz, abadiy va qudratli. ☀️🤖",
+      "present_day_status": "Yer yoʻq. Faqat Toʻda bor. Quyosh atrofida aylanib yuradigan trillionlab yashash joylari uning energiyasining 100 foizini ushlaydi. Biz oʻzimiz yaratgan xudolarmiz, abadiy va qudratli. ☀️🤖",
       "events": {
         "mercury-dismantling-2200": {
           "title": "Merkuriy Loyihasi",
-          "description": "Robot to'dalari quyosh kollektorlarini qurish uchun Merkuriyni qismlarga ajratishni boshlaydilar.",
+          "description": "Robot toʻdalari quyosh kollektorlarini qurish uchun Merkuriyni qismlarga ajratishni boshlaydilar.",
           "impact": "Energiya tanqisligi abadiy tugaydi."
         },
         "earth-processing-2500": {
           "title": "Yerni Qayta Ishlash",
           "description": "Biosfera raqamlashtiriladi. Sayyora xom ashyo uchun maydalanadi.",
-          "impact": "Jismoniy Yer mavjud bo'lishni to'xtatadi. Insoniyat To'dada yashaydi."
+          "impact": "Jismoniy Yer mavjud boʻlishni toʻxtatadi. Insoniyat Toʻdada yashaydi."
         }
       },
       "consequences": {
         "matrioshka-brain": {
           "short_term": "Quyosh tizimi zavodga aylanadi.",
-          "long_term": "Quyosh Matrioshka Miya kompyuteriga o'ralgan.",
+          "long_term": "Quyosh Matrioshka Miya kompyuteriga oʻralgan.",
           "global_impact": "Trillionlab virtual koinotlar yulduz energiyasida ishlaydi."
         }
       },
       "butterfly": {
         "stellar-engineering": {
           "trigger": "Materiya va energiya ustidan hukmronlik",
-          "consequence": "Biz koinotning issiqlik o'limini oldini olish uchun yulduzlarni harakatlantirishni boshlaymiz."
+          "consequence": "Biz koinotning issiqlik oʻlimini oldini olish uchun yulduzlarni harakatlantirishni boshlaymiz."
         }
       }
     }
@@ -121,75 +121,75 @@
   "scenarios": {
     "great-filter": {
       "title": "Buyuk Filtr (2100)",
-      "text": "Global harorat +3°C. Resurslar tanqis. Isyonchi general oxirgi suv zaxiralarini ta'minlash uchun oldindan zarba berishni taklif qilmoqda. Vaqt tugab bormoqda.",
+      "text": "Global harorat +3°C. Resurslar tanqis. Isyonchi general oxirgi suv zaxiralarini taʼminlash uchun oldindan zarba berishni taklif qilmoqda. Vaqt tugab bormoqda.",
       "choices": {
         "nuclear-war": {
           "text": "Zarba bering. Eng kuchlilar omon qoladi.",
-          "consequence": "O'zaro Kafolatlangan Yo'q Qilish. Sukunat cho'kadi."
+          "consequence": "Oʻzaro Kafolatlangan Yoʻq Qilish. Sukunat choʻkadi."
         },
         "unification": {
           "text": "Suverenitetni Global Federatsiyaga topshiring.",
-          "consequence": "Og'riqli o'tish, ammo tinchlik ta'minlanadi. Biz yulduzlarga qaraymiz."
+          "consequence": "Ogʻriqli oʻtish, ammo tinchlik taʼminlanadi. Biz yulduzlarga qaraymiz."
         },
         "upload": {
           "text": "Biologiyadan voz keching. Insoniyatni Bulutga yuklang.",
-          "consequence": "Tana zaif. Mashina abadiy. Biz To'dani qura boshlaymiz."
+          "consequence": "Tana zaif. Mashina abadiy. Biz Toʻdani qura boshlaymiz."
         }
       }
     },
     "mars-rebellion": {
-      "title": "Qizil Sayyora Ko'tarilmoqda (2150)",
-      "text": "Mars koloniyasi o'zini o'zi ta'minlaydigan bo'ldi va Yerning soliqlaridan charchadi. Ular mustaqillik e'lon qilishadi. Siz Yer Prezidentisiz.",
+      "title": "Qizil Sayyora Koʻtarilmoqda (2150)",
+      "text": "Mars koloniyasi oʻzini oʻzi taʼminlaydigan boʻldi va Yerning soliqlaridan charchadi. Ular mustaqillik eʼlon qilishadi. Siz Yer Prezidentisiz.",
       "choices": {
         "blockade": {
           "text": "Marsni qamal qiling. Ularni ochlikka mahkum eting.",
-          "consequence": "Ular kinetik bombardimon bilan qarshilik ko'rsatadilar. Yer vayron bo'ladi."
+          "consequence": "Ular kinetik bombardimon bilan qarshilik koʻrsatadilar. Yer vayron boʻladi."
         },
         "recognize": {
           "text": "Ularning mustaqilligini tan oling. Biz birodarlarmiz.",
-          "consequence": "Ikki sayyorali sivilizatsiya tug'iladi. Tinchlik farovonlik keltiradi."
+          "consequence": "Ikki sayyorali sivilizatsiya tugʻiladi. Tinchlik farovonlik keltiradi."
         }
       }
     },
     "mercury-project": {
       "title": "Merkuriyni Demontaj Qilish (2200)",
-      "text": "Biz To'damiz. Bizga ko'proq protsessorlar uchun materiallar kerak. Merkuriy metallga boy. Ammo Quyosh beqaror.",
+      "text": "Biz Toʻdamiz. Bizga koʻproq protsessorlar uchun materiallar kerak. Merkuriy metallga boy. Ammo Quyosh beqaror.",
       "choices": {
         "consume-mercury": {
           "text": "Sayyorani butunlay yutib yuboring.",
-          "consequence": "Quyosh energiyasini ushlash 10 000% ga oshadi. Biz eksponensial ravishda o'samiz."
+          "consequence": "Quyosh energiyasini ushlash 10 000% ga oshadi. Biz eksponensial ravishda oʻsamiz."
         },
         "hesitate": {
           "text": "Sayyorani yodgorlik sifatida saqlab qoling.",
-          "consequence": "Quvvat yetarli emas. To'da ochlikdan/turg'unlikdan aziyat chekadi."
+          "consequence": "Quvvat yetarli emas. Toʻda ochlikdan/turgʻunlikdan aziyat chekadi."
         }
       }
     },
     "galactic-council": {
       "title": "Birinchi Aloqa (3000)",
-      "text": "O'zga sayyoralik zond keladi. Galaktik Kengash insoniyatni o'z safiga qo'shilishga taklif qiladi... agar biz qurollarimizdan voz kechsak.",
+      "text": "Oʻzga sayyoralik zond keladi. Galaktik Kengash insoniyatni oʻz safiga qoʻshilishga taklif qiladi... agar biz qurollarimizdan voz kechsak.",
       "choices": {
         "join": {
-          "text": "Qabul qiling. Tinchlik yagona yo'l.",
+          "text": "Qabul qiling. Tinchlik yagona yoʻl.",
           "consequence": "Biz galaktikada hurmatli oqsoqol irqqa aylanamiz."
         },
         "refuse": {
-          "text": "Rad eting. Bizni qo'lga o'rgatib bo'lmaydi.",
+          "text": "Rad eting. Bizni qoʻlga oʻrgatib boʻlmaydi.",
           "consequence": "Biz galaktikaning balosiga aylanamiz. Buyuk Urush boshlanadi."
         }
       }
     },
     "final-entropy": {
       "title": "Oxirgi Savol (Vaqtning Oxiri)",
-      "text": "Trillionlab yillar o'tdi. Yulduzlar so'nmoqda. Super-kompyuter AC so'raydi: 'Entropiyani qanday qilib teskari o'zgartirish mumkin?'",
+      "text": "Trillionlab yillar oʻtdi. Yulduzlar soʻnmoqda. Super-kompyuter AC soʻraydi: 'Entropiyani qanday qilib teskari oʻzgartirish mumkin?'",
       "choices": {
         "insufficient-data": {
-          "text": "HOZIRCHA MA'LUMOTLAR YETARLI EMAS.",
+          "text": "HOZIRCHA MAʼLUMOTLAR YETARLI EMAS.",
           "consequence": "Kompyuter abadiy hisoblaydi... keyingi Katta Portlashgacha."
         },
         "light": {
-          "text": "YORUG'LIK BO'LSIN.",
-          "consequence": "Yangi koinot tug'iladi."
+          "text": "YORUGʻLIK BOʻLSIN.",
+          "consequence": "Yangi koinot tugʻiladi."
         }
       }
     }

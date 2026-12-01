@@ -3,8 +3,8 @@
     "title": "Gitlerning Yuksalishi",
     "period": "1920-1945",
     "description": "Tarixdan ogohlantirish. ⚠️💀",
-    "historical_context": "Nafrat tomonidan yo'q qilingan mo'rt demokratiya.",
-    "divergence_point": "San'at Maktabi"
+    "historical_context": "Nafrat tomonidan yoʻq qilingan moʻrt demokratiya.",
+    "divergence_point": "Sanʼat Maktabi"
   },
   "figures": {
     "adolf-hitler": {
@@ -15,50 +15,50 @@
     "paul-von-hindenburg": {
       "name": "Paul fon Gindenburg",
       "role": "Prezident",
-      "description": "Gitlerni nazorat qila olaman deb adashib o'ylagan qarigan urush qahramoni."
+      "description": "Gitlerni nazorat qila olaman deb adashib oʻylagan qarigan urush qahramoni."
     },
     "claus-von-stauffenberg": {
       "name": "Klaus fon Shtauffenberg",
       "role": "Fitnachi",
-      "description": "Gitlerni portfeldagi bomba bilan o'ldirishga uringan ofitser."
+      "description": "Gitlerni portfeldagi bomba bilan oʻldirishga uringan ofitser."
     }
   },
   "timelines": {
     "art-school-timeline": {
       "title": "Gitler Rassom 🎨✨",
-      "description": "Gitler o'rtacha manzara rassomi bo'lib qoladi. 20-asr tinch o'tadi.",
-      "divergence_description": "1907-yilda Vena Tasviriy San'at Akademiyasiga qabul qilindi.",
-      "present_day_status": "Adolf Gitler san'at tarixi kitoblarida arzimas izoh bo'lib qoldi. Germaniya barqaror respublika. Dunyo aholisi ancha ko'p. 🎨🕊️",
+      "description": "Gitler oʻrtacha manzara rassomi boʻlib qoladi. 20-asr tinch oʻtadi.",
+      "divergence_description": "1907-yilda Vena Tasviriy Sanʼat Akademiyasiga qabul qilindi.",
+      "present_day_status": "Adolf Gitler sanʼat tarixi kitoblarida arzimas izoh boʻlib qoldi. Germaniya barqaror respublika. Dunyo aholisi ancha koʻp. 🎨🕊️",
       "events": {
         "gallery-opening": {
           "title": "Myunxen Galereyasi Ochilishi",
-          "description": "Adolf Gitler o'zining \"Bavariya Tog'lari\" to'plamini namoyish etadi. Tanqidchilar uni \"zerikarli, lekin malakali\" deb baholashadi.",
+          "description": "Adolf Gitler oʻzining \"Bavariya Togʻlari\" toʻplamini namoyish etadi. Tanqidchilar uni \"zerikarli, lekin malakali\" deb baholashadi.",
           "impact": "U hech qachon siyosatga kirmaydi."
         }
       },
       "consequences": {
         "no-wwii": {
           "short_term": "Veymar Respublikasi omon qoladi",
-          "long_term": "Xolokost yo'q, Ikkinchi Jahon Urushi yo'q",
+          "long_term": "Xolokost yoʻq, Ikkinchi Jahon Urushi yoʻq",
           "global_impact": "Millionlab odamlar tirik qoldi"
         }
       },
       "butterfly": {
         "soviet-expansion": {
           "trigger": "Kuchsiz Germaniya",
-          "consequence": "Stalin natsistlar qarshiligisiz g'arbga kengayadi"
+          "consequence": "Stalin natsistlar qarshiligisiz gʻarbga kengayadi"
         }
       }
     },
     "beer-hall-success": {
-      "title": "Pivo Zali G'alabasi 🍺⚡",
+      "title": "Pivo Zali Gʻalabasi 🍺⚡",
       "description": "Natsistlar 1923-yilda hokimiyatni egallaydi.",
-      "divergence_description": "Pivo Zali To'ntarishi muvaffaqiyatli bo'ladi.",
-      "present_day_status": "\"Ming Yillik Reyx\" 15 yil davom etdi. Germaniya 1938-yilda bo'lib tashlandi. 🇩🇪⚔️",
+      "divergence_description": "Pivo Zali Toʻntarishi muvaffaqiyatli boʻladi.",
+      "present_day_status": "\"Ming Yillik Reyx\" 15 yil davom etdi. Germaniya 1938-yilda boʻlib tashlandi. 🇩🇪⚔️",
       "events": {
         "march-on-berlin": {
           "title": "Berlinga Yurish",
-          "description": "Veymar hukumati quladi. Gitler 35 yoshida diktator bo'ladi.",
+          "description": "Veymar hukumati quladi. Gitler 35 yoshida diktator boʻladi.",
           "impact": "Erta qayta qurollanish."
         }
       },
@@ -78,18 +78,18 @@
     },
     "assassination-success": {
       "title": "Valkiriya Muvaffaqiyat Qozonadi 🎯⚡",
-      "description": "Gitler 1944-yilda o'ldiriladi. Urush erta tugaydi.",
-      "divergence_description": "Shtauffenbergning bombasi Gitlerni o'ldiradi.",
+      "description": "Gitler 1944-yilda oʻldiriladi. Urush erta tugaydi.",
+      "divergence_description": "Shtauffenbergning bombasi Gitlerni oʻldiradi.",
       "present_day_status": "20-iyul global bayram. Klaus fon Shtauffenberg qahramon. Xolokost bir yil oldin tugadi. 🎯🕊️",
       "events": {
         "operation-valkyrie": {
           "title": "Valkiriya Operatsiyasi",
           "description": "Zaxira armiyasi Berlinni egallaydi. SS qurolsizlantiriladi.",
-          "impact": "Natsist rejimi yo'q qilindi."
+          "impact": "Natsist rejimi yoʻq qilindi."
         },
         "peace-deal": {
-          "title": "G'arb Bilan Tinchlik",
-          "description": "Germaniya to'liq vayronagarchilikdan qochib, Ittifoqchilarga taslim bo'ladi.",
+          "title": "Gʻarb Bilan Tinchlik",
+          "description": "Germaniya toʻliq vayronagarchilikdan qochib, Ittifoqchilarga taslim boʻladi.",
           "impact": "Temir parda sharqqa siljiydi."
         }
       },
@@ -103,37 +103,37 @@
       "butterfly": {
         "stronger-germany": {
           "trigger": "Kamroq vayronagarchilik",
-          "consequence": "Germaniya buyuk davlat bo'lib qoladi"
+          "consequence": "Germaniya buyuk davlat boʻlib qoladi"
         }
       }
     }
   },
   "scenarios": {
     "art-school": {
-      "title": "Tasviriy San'at Akademiyasi (1907)",
-      "text": "Vena. Siz Adolf ismli yosh intiluvchan rassomsiz. Professor sizning portfelingizni ko'rib chiqmoqda. U shubha bilan qaramoqda.",
+      "title": "Tasviriy Sanʼat Akademiyasi (1907)",
+      "text": "Vena. Siz Adolf ismli yosh intiluvchan rassomsiz. Professor sizning portfelingizni koʻrib chiqmoqda. U shubha bilan qaramoqda.",
       "choices": {
         "plead": {
-          "text": "Qabul qilishni iltimos qiling. Qattiq ishlashga va'da bering.",
+          "text": "Qabul qilishni iltimos qiling. Qattiq ishlashga vaʼda bering.",
           "consequence": "Professor yon beradi. Siz qabul qilindingiz!"
         },
         "accept-fate": {
-          "text": "Rad javobini g'azab bilan qabul qiling.",
-          "consequence": "Siz g'azab bilan ketasiz. Siyosat sizning yangi ehtirosingizga aylanadi."
+          "text": "Rad javobini gʻazab bilan qabul qiling.",
+          "consequence": "Siz gʻazab bilan ketasiz. Siyosat sizning yangi ehtirosingizga aylanadi."
         },
         "architecture": {
-          "text": "Buning o'rniga Arxitekturani sinab ko'ring.",
+          "text": "Buning oʻrniga Arxitekturani sinab koʻring.",
           "consequence": "Sizda akademik malaka yetishmaydi. Siz Venada uysiz qolasiz."
         }
       }
     },
     "beer-hall": {
-      "title": "Pivo Zali To'ntarishi (1923)",
-      "text": "Myunxen. Qo'lingizda to'pponcha bor. Bavariya rahbarlari nutq so'zlamoqda. Hokimiyatni egallash vaqti keldi!",
+      "title": "Pivo Zali Toʻntarishi (1923)",
+      "text": "Myunxen. Qoʻlingizda toʻpponcha bor. Bavariya rahbarlari nutq soʻzlamoqda. Hokimiyatni egallash vaqti keldi!",
       "choices": {
         "march": {
           "text": "Darhol Berlinga yurish qiling!",
-          "consequence": "Politsiya o't ochadi. Siz omon qolganingiz omadingiz."
+          "consequence": "Politsiya oʻt ochadi. Siz omon qolganingiz omadingiz."
         },
         "capture-leaders": {
           "text": "Rahbarlarni garovga olib, sadoqatni majburlang.",
@@ -143,57 +143,57 @@
     },
     "prison-landsberg": {
       "title": "Landsberg Qamoqxonasi (1924)",
-      "text": "Siz qulay kamerada o'tiribsiz. O'ylash uchun vaqtingiz bor. Rudolf Gess diktovka yozib olishga tayyor.",
+      "text": "Siz qulay kamerada oʻtiribsiz. Oʻylash uchun vaqtingiz bor. Rudolf Gess diktovka yozib olishga tayyor.",
       "choices": {
         "write-book": {
           "text": "\"Mein Kampf\"ni yozing. Mafkurani bayon qiling.",
-          "consequence": "Kitob eng ko'p sotiladiganga aylanadi. Harakatning o'z muqaddas kitobi bor."
+          "consequence": "Kitob eng koʻp sotiladiganga aylanadi. Harakatning oʻz muqaddas kitobi bor."
         },
         "give-up": {
           "text": "Siyosatdan nafaqaga chiqing. Bu xato edi.",
-          "consequence": "Siz noma'lumlikka g'arq bo'lasiz. Veymar Respublikasi omon qoladi."
+          "consequence": "Siz nomaʼlumlikka gʻarq boʻlasiz. Veymar Respublikasi omon qoladi."
         }
       }
     },
     "reichstag-fire": {
-      "title": "Reyxstag Yong'ini (1933)",
-      "text": "Parlament yonmoqda! Bu belgi. Biz \"Kommunistik Fitna\"ni to'xtatish uchun favqulodda vakolatlarni talab qilishimiz kerak.",
+      "title": "Reyxstag Yongʻini (1933)",
+      "text": "Parlament yonmoqda! Bu belgi. Biz \"Kommunistik Fitna\"ni toʻxtatish uchun favqulodda vakolatlarni talab qilishimiz kerak.",
       "choices": {
         "seize-power": {
-          "text": "Vakolatlar to'g'risidagi qonunni talab qiling. To'liq hokimiyat.",
-          "consequence": "Gindenburg imzolaydi. Demokratiya o'ladi."
+          "text": "Vakolatlar toʻgʻrisidagi qonunni talab qiling. Toʻliq hokimiyat.",
+          "consequence": "Gindenburg imzolaydi. Demokratiya oʻladi."
         },
         "coalition": {
           "text": "Oddiy koalitsiyani saqlash hukumatini tuzing.",
-          "consequence": "Siz qonunlar bilan cheklangansiz. Harakat jadalligini yo'qotadi."
+          "consequence": "Siz qonunlar bilan cheklangansiz. Harakat jadalligini yoʻqotadi."
         }
       }
     },
     "night-long-knives": {
       "title": "Uzun Pichoqlar Tuni (1934)",
-      "text": "SA va Ryom tahdidga aylanmoqda. Armiya ularning yo'qolishini xohlaydi. Ro'yxatlar tayyorlangan.",
+      "text": "SA va Ryom tahdidga aylanmoqda. Armiya ularning yoʻqolishini xohlaydi. Roʻyxatlar tayyorlangan.",
       "choices": {
         "purge": {
-          "text": "Hammasini o'ldiring. Hech qanday raqibga yo'l yo'q.",
+          "text": "Hammasini oʻldiring. Hech qanday raqibga yoʻl yoʻq.",
           "consequence": "SS kuchayadi. Armiya sizga sadoqat qasamyod qiladi."
         },
         "spare": {
-          "text": "Ryomni ayang. U eski do'st.",
-          "consequence": "Armiya SAga qarshi to'ntarish qiladi. Fuqarolar urushi boshlanadi."
+          "text": "Ryomni ayang. U eski doʻst.",
+          "consequence": "Armiya SAga qarshi toʻntarish qiladi. Fuqarolar urushi boshlanadi."
         }
       }
     },
     "valkyrie": {
-      "title": "Bo'ri Uyasi (1944)",
-      "text": "Urush yo'qotildi. Rossiya yaqinlashmoqda. Polkovnik Shtauffenberg stol ostiga portfel qoldiradi.",
+      "title": "Boʻri Uyasi (1944)",
+      "text": "Urush yoʻqotildi. Rossiya yaqinlashmoqda. Polkovnik Shtauffenberg stol ostiga portfel qoldiradi.",
       "choices": {
         "survive": {
           "text": "Stoldan uzoqlashing. (Tarixiy)",
-          "consequence": "Bomba portlaydi, lekin siz omon qolasiz. Fitnachilar osib o'ldiriladi."
+          "consequence": "Bomba portlaydi, lekin siz omon qolasiz. Fitnachilar osib oʻldiriladi."
         },
         "die": {
           "text": "Joyingizda qoling. (Valkiriya Muvaffaqiyati)",
-          "consequence": "TARS. Zolim o'ldi. Valkiriya operatsiyasi boshlanadi."
+          "consequence": "TARS. Zolim oʻldi. Valkiriya operatsiyasi boshlanadi."
         }
       }
     }

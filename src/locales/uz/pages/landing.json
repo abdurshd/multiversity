@@ -1,9 +1,9 @@
 {
   "hero": {
-    "title": "Muqobil Tarixlarni O'rganing",
-    "subtitle": "Agar tarix boshqacha yo'l olsa-chi?",
+    "title": "Muqobil Tarixlarni Oʻrganing",
+    "subtitle": "Agar tarix boshqacha yoʻl olsa-chi?",
     "cta": {
-      "primary": "O'rganishni boshlash",
+      "primary": "Oʻrganishni boshlash",
       "secondary": "Vaqt chiziqlarini solishtirish"
     }
   },
@@ -11,12 +11,12 @@
     "divergence": {
       "label": "Tarqalish nuqtalari",
       "value": "40+",
-      "detail": "qo'lda yaratilgan burilish nuqtalari"
+      "detail": "qoʻlda yaratilgan burilish nuqtalari"
     },
     "events": {
       "label": "Interaktiv voqealar",
       "value": "70+",
-      "detail": "ta'sir uchun baholangan"
+      "detail": "taʼsir uchun baholangan"
     },
     "coverage": {
       "label": "Qamrov",
@@ -27,33 +27,33 @@
   "timeline_threads": {
     "us_independence": {
       "tag": "AQSH Mustaqilligi",
-      "title": "Vashington Valley Forge'da asirga olindi",
-      "effect": "Britaniya g'alabasi mustamlakalar qulashini anglatadi va o'nlab yillar o'tgach kechiktirilgan mustaqillik harakatini boshlaydi."
+      "title": "Vashington Valley Forgeʼda asirga olindi",
+      "effect": "Britaniya gʻalabasi mustamlakalar qulashini anglatadi va oʻnlab yillar oʻtgach kechiktirilgan mustaqillik harakatini boshlaydi."
     },
     "cold_war": {
       "tag": "Sovuq urush",
       "title": "Kosmonavt Oyda birinchi",
-      "effect": "Sovet obro'si detentni tezlashtiradi va Osiyo va Afrikadagi ittifoqlarni qayta tuzadi."
+      "effect": "Sovet obroʻsi detentni tezlashtiradi va Osiyo va Afrikadagi ittifoqlarni qayta tuzadi."
     },
     "french_revolution": {
       "tag": "Fransuz inqilobi",
       "title": "Konstitutsiyaviy monarxiya muvaffaqiyatga erishdi",
-      "effect": "Bosqichma-bosqich islohot Terror davriga yo'l qo'ymaydi va Yevropa liberalizmini o'zgartiradi."
+      "effect": "Bosqichma-bosqich islohot Terror davriga yoʻl qoʻymaydi va Yevropa liberalizmini oʻzgartiradi."
     }
   },
   "about": {
     "badge": "Multiversity nima?",
-    "heading": "Hikoyachilik va ma'lumotlarni birlashtirgan muqobil tarix uchun kinematik laboratoriya.",
-    "description_1": "Bitta qarordan qit'alar bo'ylab tektonik siljishlargacha bo'lgan to'lqinlarni kuzating. Har bir bob diqqat bilan o'rganilgan asos taqdim etadi, so'ngra siz o'rganishingiz, solishtirishingiz va aralashtirishingiz mumkin bo'lgan o'nta ehtimoliy 'agar'larga bo'linadi.",
-    "description_2": "Biz tarixchi tomonidan ko'rib chiqilgan hikoyalarni interaktiv diagrammalar bilan birlashtiramiz, sizga har bir vaqt chizig'ining she'riyati va kelib chiqishini taqdim etamiz."
+    "heading": "Hikoyachilik va maʼlumotlarni birlashtirgan muqobil tarix uchun kinematik laboratoriya.",
+    "description_1": "Bitta qarordan qitʼalar boʻylab tektonik siljishlargacha boʻlgan toʻlqinlarni kuzating. Har bir bob diqqat bilan oʻrganilgan asos taqdim etadi, soʻngra siz oʻrganishingiz, solishtirishingiz va aralashtirishingiz mumkin boʻlgan oʻnta ehtimoliy 'agarʼlarga boʻlinadi.",
+    "description_2": "Biz tarixchi tomonidan koʻrib chiqilgan hikoyalarni interaktiv diagrammalar bilan birlashtiramiz, sizga har bir vaqt chizigʻining sheʼriyati va kelib chiqishini taqdim etamiz."
   },
   "research_pillars": {
     "primary_sources": {
       "title": "Birlamchi manbalar",
-      "detail": "arxiv xaritalari, xatlar va jo'natmalar"
+      "detail": "arxiv xaritalari, xatlar va joʻnatmalar"
     },
     "scholarly_review": {
-      "title": "Ilmiy ko'rib chiqish",
+      "title": "Ilmiy koʻrib chiqish",
       "detail": "tarixchilar fikrlari asosida qurilgan"
     },
     "geopolitical_modeling": {
@@ -61,17 +61,17 @@
       "detail": "iqtisodiy va harbiy evristika"
     },
     "narrative_craft": {
-      "title": "Hikoya san'ati",
-      "detail": "chuqur tajriba uchun sozlangan hikoya yo'nalishlari"
+      "title": "Hikoya sanʼati",
+      "detail": "chuqur tajriba uchun sozlangan hikoya yoʻnalishlari"
     }
   },
   "chapters": {
     "heading": "Tarixiy boblar",
-    "timelines_count": "3 ta vaqt chizig'i",
+    "timelines_count": "3 ta vaqt chizigʻi",
     "list": {
       "timur_legacy": {
         "title": "Temurning merosi (XIV asr)",
-        "description": "Oxirgi buyuk ko'chmanchi bosqinchi"
+        "description": "Oxirgi buyuk koʻchmanchi bosqinchi"
       },
       "us_independence": {
         "title": "AQSH Mustaqilligi (1776)",
@@ -79,7 +79,7 @@
       },
       "french_revolution": {
         "title": "Fransuz inqilobi (1789)",
-        "description": "Fransiyada tanlangan yo'llar"
+        "description": "Fransiyada tanlangan yoʻllar"
       },
       "lincoln_era": {
         "title": "Linkoln davri (1860-yillar)",
@@ -91,11 +91,11 @@
       },
       "lenin_revolution": {
         "title": "Lenin inqilobi (1917)",
-        "description": "Bolsheviklar g'alabasining muqobillari"
+        "description": "Bolsheviklar gʻalabasining muqobillari"
       },
       "hitler_rise": {
         "title": "Gitlerning kuchi oshishi (1920-1940-yillar)",
-        "description": "Ikkinchi jahon urushini oldini olish yoki o'zgartirish"
+        "description": "Ikkinchi jahon urushini oldini olish yoki oʻzgartirish"
       },
       "world_war_1": {
         "title": "Birinchi jahon urushi (1914-1918)",
@@ -128,33 +128,33 @@
     }
   },
   "immersion_modes": {
-    "heading": "O'rganish usulini tanlang",
+    "heading": "Oʻrganish usulini tanlang",
     "story_navigator": {
       "title": "Hikoya navigatori",
       "description": "Interaktiv qarorlar, moslashuvchan ovoz manzaralari va kinematik belgilar bilan boshqariladigan nasr."
     },
     "data_atlas": {
-      "title": "Ma'lumotlar atlasi",
-      "description": "Tez tadqiqot uchun zich kartalar, ta'sir diagrammalari va diplomatik statistikalar."
+      "title": "Maʼlumotlar atlasi",
+      "description": "Tez tadqiqot uchun zich kartalar, taʼsir diagrammalari va diplomatik statistikalar."
     },
     "comparison_lab": {
       "title": "Solishtirish laboratoriyasi",
-      "description": "Vaqt chiziqlarini yig'ish, tarqalishlarni jonlantirish va kapalak effektlarini real vaqtda solishtirish."
+      "description": "Vaqt chiziqlarini yigʻish, tarqalishlarni jonlantirish va kapalak effektlarini real vaqtda solishtirish."
     }
   },
   "features": {
     "heading": "Interaktiv tajriba",
     "timeline_navigation": {
-      "title": "Vaqt chizig'i navigatsiyasi",
-      "description": "Silliq animatsiyalar va batafsil voqealarni o'rganish bilan asrlar bo'ylab harakatlaning."
+      "title": "Vaqt chizigʻi navigatsiyasi",
+      "description": "Silliq animatsiyalar va batafsil voqealarni oʻrganish bilan asrlar boʻylab harakatlaning."
     },
     "cause_effect": {
       "title": "Sabab va oqibat",
-      "description": "Kichik o'zgarishlar tarix bo'ylab qanday katta kapalak effektlarini yaratishini ko'ring."
+      "description": "Kichik oʻzgarishlar tarix boʻylab qanday katta kapalak effektlarini yaratishini koʻring."
     },
     "global_impact": {
-      "title": "Global ta'sir",
-      "description": "Muqobil tarixlar bugungi dunyoni qanday shakllantirishini ko'ring."
+      "title": "Global taʼsir",
+      "description": "Muqobil tarixlar bugungi dunyoni qanday shakllantirishini koʻring."
     }
   }
 }

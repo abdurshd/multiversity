@@ -10,7 +10,7 @@
     "vladimir-lenin": {
       "name": "Vladimir Lenin",
       "role": "Inqilobiy Daho",
-      "description": "Yakuniy inqilobiy a'lochi! 💀⚡ Kal daho, muhrlangan poyezd yo'lovchisi va SSSR me'mori."
+      "description": "Yakuniy inqilobiy aʼlochi! 💀⚡ Kal daho, muhrlangan poyezd yoʻlovchisi va SSSR meʼmori."
     },
     "leon-trotsky": {
       "name": "Lev Trotskiy",
@@ -19,62 +19,62 @@
     },
     "alexander-kerensky": {
       "name": "Aleksandr Kerenskiy",
-      "role": "Mo''tadil Rahbar",
+      "role": "Moʻtadil Rahbar",
       "description": "Vaqtinchalik Hukumat rahbari. Hammani rozi qilishga urindi, oxiri hech kimni rozi qila olmadi."
     },
     "joseph-stalin": {
       "name": "Iosif Stalin",
-      "role": "Po'lat Odam",
-      "description": "Jim, byurokratik va g'oyat xavfli. Kotibni kam baholamang."
+      "role": "Poʻlat Odam",
+      "description": "Jim, byurokratik va gʻoyat xavfli. Kotibni kam baholamang."
     }
   },
   "timelines": {
     "menshevik-victory": {
-      "title": "Mensheviklar G'alaba Qozondi: Demokratiya! 🗳️🐻",
-      "description": "Agar Rossiya Sovet davlati o'rniga demokratik sotsialistik respublikaga aylanganda nima bo'lar edi?",
-      "divergence_description": "Mo''tadil sotsialistlar Leninning to'ntarishini mag'lub etib, parlament tashkil etadilar.",
-      "present_day_status": "Rossiya Demokratik Federatsiyasi boy, sotsial-demokratik superkuchdir. Moskva Yevropaning madaniy poytaxtidir. Vladimir Lenin esa tarixning kichik bir izohi bo'lib qoldi. 🇷🇺🗳️",
+      "title": "Mensheviklar Gʻalaba Qozondi: Demokratiya! 🗳️🐻",
+      "description": "Agar Rossiya Sovet davlati oʻrniga demokratik sotsialistik respublikaga aylanganda nima boʻlar edi?",
+      "divergence_description": "Moʻtadil sotsialistlar Leninning toʻntarishini magʻlub etib, parlament tashkil etadilar.",
+      "present_day_status": "Rossiya Demokratik Federatsiyasi boy, sotsial-demokratik superkuchdir. Moskva Yevropaning madaniy poytaxtidir. Vladimir Lenin esa tarixning kichik bir izohi boʻlib qoldi. 🇷🇺🗳️",
       "events": {
         "constituent-assembly": {
-          "title": "Ta'sis Majlisi Yig'iladi",
+          "title": "Taʼsis Majlisi Yigʻiladi",
           "description": "Rossiya tarixidagi birinchi demokratik parlament konstitutsiya yozadi.",
-          "impact": "Qonuniylik o'rnatildi. Fuqarolar urushining oldi olindi."
+          "impact": "Qonuniylik oʻrnatildi. Fuqarolar urushining oldi olindi."
         },
         "russian-federation": {
           "title": "Rossiya Demokratik Federatsiyasi",
-          "description": "Rossiya AQShga o'xshash, ammo sotsialistik federal respublikaga aylanadi.",
-          "impact": "Tinch rivojlanish. Gulaglar yo'q."
+          "description": "Rossiya AQShga oʻxshash, ammo sotsialistik federal respublikaga aylanadi.",
+          "impact": "Tinch rivojlanish. Gulaglar yoʻq."
         }
       },
       "consequences": {
         "no-cold-war": {
-          "short_term": "Rossiya G'arbiy demokratiyalar bilan birlashadi",
-          "long_term": "Sovuq Urush yo'q",
+          "short_term": "Rossiya Gʻarbiy demokratiyalar bilan birlashadi",
+          "long_term": "Sovuq Urush yoʻq",
           "global_impact": "Tubdan boshqacha 20-asr"
         }
       },
       "butterfly": {
         "hitler-contained": {
           "trigger": "Kuchli Demokratik Rossiya",
-          "consequence": "Gitler birlashgan Sharq va G'arb tomonidan boshidayoq tor-mor etiladi"
+          "consequence": "Gitler birlashgan Sharq va Gʻarb tomonidan boshidayoq tor-mor etiladi"
         }
       }
     },
     "trotsky-victory": {
-      "title": "Trotskiy G'alaba Qozonadi: Jahon Inqilobi! 🌍🔥",
-      "description": "Agar Leninning o'rniga Stalin emas, Trotskiy kelganda nima bo'lar edi?",
+      "title": "Trotskiy Gʻalaba Qozonadi: Jahon Inqilobi! 🌍🔥",
+      "description": "Agar Leninning oʻrniga Stalin emas, Trotskiy kelganda nima boʻlar edi?",
       "divergence_description": "Trotskiy Stalindan ustun chiqib, \"Doimiy Inqilob\"ni boshlaydi.",
       "present_day_status": "Yer Birlashgan Sotsialistik Respublikalari (YBSR) jarohatlangan sayyorani boshqaradi. Mars koloniyalari \"Yangi Petrograd\" deb ataladi. Inqilob hech qachon tugamaydi! 🌍🚩",
       "events": {
         "red-army-march": {
-          "title": "Qizil Armiya G'arbga Yuradi",
-          "description": "Trotskiy kommunistik qo'zg'olonlarni qo'llab-quvvatlash uchun Polsha va Germaniyaga bostirib kiradi.",
-          "impact": "G'arb bilan total urush erta boshlanadi."
+          "title": "Qizil Armiya Gʻarbga Yuradi",
+          "description": "Trotskiy kommunistik qoʻzgʻolonlarni qoʻllab-quvvatlash uchun Polsha va Germaniyaga bostirib kiradi.",
+          "impact": "Gʻarb bilan total urush erta boshlanadi."
         },
         "global-civil-war": {
           "title": "Global Fuqarolar Urushi",
-          "description": "Dunyo Inqilob va Reaksiya o'rtasidagi mojaroda yonadi.",
-          "impact": "Kapitalizm quladi yoki hamma joyda fashizm ko'tariladi."
+          "description": "Dunyo Inqilob va Reaksiya oʻrtasidagi mojaroda yonadi.",
+          "impact": "Kapitalizm quladi yoki hamma joyda fashizm koʻtariladi."
         }
       },
       "consequences": {
@@ -86,8 +86,8 @@
       },
       "butterfly": {
         "fascist-britain": {
-          "trigger": "Trotskiydan qo'rqish",
-          "consequence": "Britaniya va AQSh Qizil To'dani to'xtatish uchun fashizmga yuz tutadi"
+          "trigger": "Trotskiydan qoʻrqish",
+          "consequence": "Britaniya va AQSh Qizil Toʻdani toʻxtatish uchun fashizmga yuz tutadi"
         }
       }
     }
@@ -99,7 +99,7 @@
       "choices": {
         "take-train": {
           "text": "Poyezdni ol. Maqsad vositani oqlaydi.",
-          "consequence": "Siz Finlyandiya Vokzaliga yetib kelasiz. Olomon olqishlaydi. Inqilob o'z rahbarini topadi."
+          "consequence": "Siz Finlyandiya Vokzaliga yetib kelasiz. Olomon olqishlaydi. Inqilob oʻz rahbarini topadi."
         },
         "refuse": {
           "text": "Nemis oltinini rad et. Men josus emasman!",
@@ -109,11 +109,11 @@
     },
     "july-days": {
       "title": "Iyul Kunlari (1917)",
-      "text": "Ishchilar g'alayon ko'tarmoqda. Ular \"Barcha Hokimiyat Sovetlarga!\" deb talab qilmoqda. Ammo vaqt hali yetilmagan. Agar mag'lub bo'lsak, Bolsheviklar tor-mor etiladi.",
+      "text": "Ishchilar gʻalayon koʻtarmoqda. Ular \"Barcha Hokimiyat Sovetlarga!\" deb talab qilmoqda. Ammo vaqt hali yetilmagan. Agar magʻlub boʻlsak, Bolsheviklar tor-mor etiladi.",
       "choices": {
         "calm-crowd": {
           "text": "Ularga uyga qaytishni ayting. Biz kutishimiz kerak.",
-          "consequence": "Olomon g'azablangan, ammo tarqaladi. Partiya yana bir kun kurashish uchun omon qoladi."
+          "consequence": "Olomon gʻazablangan, ammo tarqaladi. Partiya yana bir kun kurashish uchun omon qoladi."
         },
         "lead-revolt": {
           "text": "Ularga boshchilik qil! Inqilob hoziroq!",
@@ -131,7 +131,7 @@
         },
         "wait-congress": {
           "text": "Sovetlar Qurultoyi ovoz berishini kut.",
-          "consequence": "Lahza o'tib ketadi. Kerenskiy qo'shin keltiradi. To'ntarish muvaffaqiyatsizlikka uchraydi."
+          "consequence": "Lahza oʻtib ketadi. Kerenskiy qoʻshin keltiradi. Toʻntarish muvaffaqiyatsizlikka uchraydi."
         }
       }
     },
@@ -141,7 +141,7 @@
       "choices": {
         "sign-treaty": {
           "text": "Sharmandali shartnomani imzola. Bizga nafas olish uchun joy kerak.",
-          "consequence": "Biz Ukrainani yo'qotamiz, ammo Inqilobni saqlab qolamiz. Endi e'tiborimizni Fuqarolar Urushiga qaratamiz."
+          "consequence": "Biz Ukrainani yoʻqotamiz, ammo Inqilobni saqlab qolamiz. Endi eʼtiborimizni Fuqarolar Urushiga qaratamiz."
         },
         "revolutionary-war": {
           "text": "Kurash! Germaniyada inqilobni alangalat!",
@@ -151,19 +151,19 @@
     },
     "succession-crisis": {
       "title": "Leninning Vasiyati (1924)",
-      "text": "Siz o'lim to'shagidasiz. Vorisingizni tanlashingiz kerak. Stalin juda qo'pol. Trotskiy juda manmansirab. Buxarin juda yumshoq. Uzukni kim oladi?",
+      "text": "Siz oʻlim toʻshagidasiz. Vorisingizni tanlashingiz kerak. Stalin juda qoʻpol. Trotskiy juda manmansirab. Buxarin juda yumshoq. Uzukni kim oladi?",
       "choices": {
         "stalin": {
           "text": "Stalin boshqarsin. U ishlarni bajaradi.",
-          "consequence": "Po'lat Odam ko'tariladi. Tozalashlar sanoatlashtirish bilan birga boshlanadi."
+          "consequence": "Poʻlat Odam koʻtariladi. Tozalashlar sanoatlashtirish bilan birga boshlanadi."
         },
         "trotsky": {
-          "text": "Trotskiyni qo'lla. Inqilob kengayishi kerak.",
+          "text": "Trotskiyni qoʻlla. Inqilob kengayishi kerak.",
           "consequence": "Trotskiy Stalinni tozalaydi. Qizil Armiya global urushga tayyorlanadi."
         },
         "collective": {
-          "text": "Jamoaviy rahbarlikni talab qil. Hech kim yakka hukmron bo'lmasligi kerak.",
-          "consequence": "Stalin sizni e'tiborsiz qoldiradi. U baribir g'alaba qozonadi."
+          "text": "Jamoaviy rahbarlikni talab qil. Hech kim yakka hukmron boʻlmasligi kerak.",
+          "consequence": "Stalin sizni eʼtiborsiz qoldiradi. U baribir gʻalaba qozonadi."
         }
       }
     }

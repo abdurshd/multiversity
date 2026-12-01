@@ -10,25 +10,25 @@
     "peter-the-great": {
       "name": "Buyuk Pyotr",
       "role": "Islohotchi",
-      "description": "Rossiyani soqolidan tortib zamonaviy davrga sudraydi. Bo'yi 6'8\" va doim qaychi ko'tarib yuradi."
+      "description": "Rossiyani soqolidan tortib zamonaviy davrga sudraydi. Boʻyi 6'8\" va doim qaychi koʻtarib yuradi."
     },
     "catherine-the-great": {
       "name": "Buyuk Yekaterina",
-      "role": "Ma'rifatli Despot",
-      "description": "Eng buyuk rus imperatoriga aylangan nemis malikasi. Volterning do'sti."
+      "role": "Maʼrifatli Despot",
+      "description": "Eng buyuk rus imperatoriga aylangan nemis malikasi. Volterning doʻsti."
     },
     "rasputin": {
       "name": "Grigoriy Rasputin",
       "role": "Telba Rohib",
-      "description": "O'lishdan bosh tortgan mistik tabib. Bir imperiyani quladi."
+      "description": "Oʻlishdan bosh tortgan mistik tabib. Bir imperiyani quladi."
     }
   },
   "timelines": {
     "constitutional-russia": {
       "title": "Konstitutsiyaviy Monarxiya 📜👑",
-      "description": "Dekabristlar qo'zg'oloni g'alaba qozonadi. Rossiya 1825-yilda demokratiyaga aylanadi.",
-      "divergence_description": "Armiya Nikolay I o'rniga Konstitutsiyani qo'llab-quvvatlaydi.",
-      "present_day_status": "Rossiya Federatsiyasi Buyuk Britaniyaga o'xshash konstitutsiyaviy monarxiya. Sankt-Peterburg \"Shimol Parij\"idir. 🇷🇺👑",
+      "description": "Dekabristlar qoʻzgʻoloni gʻalaba qozonadi. Rossiya 1825-yilda demokratiyaga aylanadi.",
+      "divergence_description": "Armiya Nikolay I oʻrniga Konstitutsiyani qoʻllab-quvvatlaydi.",
+      "present_day_status": "Rossiya Federatsiyasi Buyuk Britaniyaga oʻxshash konstitutsiyaviy monarxiya. Sankt-Peterburg \"Shimol Parij\"idir. 🇷🇺👑",
       "events": {
         "constitution-1825": {
           "title": "Konstitutsiya",
@@ -39,7 +39,7 @@
       "consequences": {
         "no-bolsheviks": {
           "short_term": "Liberal islohotlar",
-          "long_term": "Sovet Ittifoqi yo'q",
+          "long_term": "Sovet Ittifoqi yoʻq",
           "global_impact": "Tinch 20-asr"
         }
       },
@@ -52,21 +52,21 @@
     },
     "traditionalist-russia": {
       "title": "Eski Moskoviya 🐻⛪",
-      "description": "Pyotr islohotlari muvaffaqiyatsizlikka uchraydi. Rossiya izolyatsiyalangan, o'rta asr davlati bo'lib qoladi.",
-      "divergence_description": "Streltsylar isyoni g'alaba qozonadi.",
-      "present_day_status": "Moskva Knyazligi cherkovlari va mo'yna savdosi bilan mashhur kichik, sokin millat. Shvetsiya Imperiyasi Boltiqbo'yini nazorat qiladi. 🇸🇪🏰",
+      "description": "Pyotr islohotlari muvaffaqiyatsizlikka uchraydi. Rossiya izolyatsiyalangan, oʻrta asr davlati boʻlib qoladi.",
+      "divergence_description": "Streltsylar isyoni gʻalaba qozonadi.",
+      "present_day_status": "Moskva Knyazligi cherkovlari va moʻyna savdosi bilan mashhur kichik, sokin millat. Shvetsiya Imperiyasi Boltiqboʻyini nazorat qiladi. 🇸🇪🏰",
       "events": {
         "isolation": {
           "title": "Rossiyaning Buyuk Devori",
-          "description": "Rossiya buzilgan G'arbga chegaralarini yopadi.",
-          "impact": "Turg'unlik."
+          "description": "Rossiya buzilgan Gʻarbga chegaralarini yopadi.",
+          "impact": "Turgʻunlik."
         }
       },
       "consequences": {
         "partition": {
           "short_term": "Zaiflik",
-          "long_term": "Rossiya Shvetsiya va Turkiya tomonidan bo'lib olinadi",
-          "global_impact": "Rossiya Imperiyasi yo'q"
+          "long_term": "Rossiya Shvetsiya va Turkiya tomonidan boʻlib olinadi",
+          "global_impact": "Rossiya Imperiyasi yoʻq"
         }
       },
       "butterfly": {
@@ -78,67 +78,67 @@
     },
     "sino-russian": {
       "title": "Ajdaho va Ayiq 🐉🐻",
-      "description": "Rossiya G'arb o'rniga Sharqqa yuz buradi.",
+      "description": "Rossiya Gʻarb oʻrniga Sharqqa yuz buradi.",
       "divergence_description": "Rossiya Sin Xitoyi bilan ittifoq tuzadi.",
-      "present_day_status": "Yevroosiyo Ittifoqi dunyoning superkuchidir. Ipak Yo'li yuqori tezlikdagi temir yo'l tarmog'idir. 🌏🚂",
+      "present_day_status": "Yevroosiyo Ittifoqi dunyoning superkuchidir. Ipak Yoʻli yuqori tezlikdagi temir yoʻl tarmogʻidir. 🌏🚂",
       "events": {
         "eurasian-pact": {
           "title": "Yevroosiyo Pakti",
           "description": "Osiyoda hukmronlik qiladigan harbiy ittifoq.",
-          "impact": "Osiyoda G'arb mustamlakachiligining yakuni."
+          "impact": "Osiyoda Gʻarb mustamlakachiligining yakuni."
         }
       },
       "consequences": {
         "eastern-century": {
-          "short_term": "Britaniya Imperiyasi to'xtatildi",
+          "short_term": "Britaniya Imperiyasi toʻxtatildi",
           "long_term": "Osiyo erta yuksaladi",
-          "global_impact": "Ko'p qutbli dunyo"
+          "global_impact": "Koʻp qutbli dunyo"
         }
       },
       "butterfly": {
         "no-opium-wars": {
           "trigger": "Rossiya yordami",
-          "consequence": "Xitoy Xo'rlik Asridan qochadi"
+          "consequence": "Xitoy Xoʻrlik Asridan qochadi"
         }
       }
     }
   },
   "scenarios": {
     "beard-tax": {
-      "title": "Soqol Solig'i (1698)",
-      "text": "Moskva. Podshoh Pyotr Yevropadan qaytdi. U bir juft qaychi ushlab turibdi. \"Soqol foydasiz yukdir\", deydi u. \"Soliqni to'lang yoki oling!\"",
+      "title": "Soqol Soligʻi (1698)",
+      "text": "Moskva. Podshoh Pyotr Yevropadan qaytdi. U bir juft qaychi ushlab turibdi. \"Soqol foydasiz yukdir\", deydi u. \"Soliqni toʻlang yoki oling!\"",
       "choices": {
         "shave": {
-          "text": "Bo'ysuning. Soqolingizni oling.",
-          "consequence": "Siz qadr-qimmatingizni yo'qotasiz, ammo Podshohning iltifotini qozonasiz. Rossiya modernizatsiya qilinadi."
+          "text": "Boʻysuning. Soqolingizni oling.",
+          "consequence": "Siz qadr-qimmatingizni yoʻqotasiz, ammo Podshohning iltifotini qozonasiz. Rossiya modernizatsiya qilinadi."
         },
         "rebel": {
           "text": "Rad eting! Soqol muqaddasdir!",
-          "consequence": "Streltsylar isyon ko'taradi. Pyotr taxtdan ag'dariladi. Rossiya o'rta asr davlati bo'lib qoladi."
+          "consequence": "Streltsylar isyon koʻtaradi. Pyotr taxtdan agʻdariladi. Rossiya oʻrta asr davlati boʻlib qoladi."
         }
       }
     },
     "decembrist-revolt": {
       "title": "Senat Maydoni (1825)",
-      "text": "Aleksandr I vafot etdi. Armiya maydonda. Ular \"Konstantin va Konstitutsiya!\" deb baqirishmoqda. Nikolay I to'plarni o'qlashni buyuradi.",
+      "text": "Aleksandr I vafot etdi. Armiya maydonda. Ular \"Konstantin va Konstitutsiya!\" deb baqirishmoqda. Nikolay I toʻplarni oʻqlashni buyuradi.",
       "choices": {
         "crush": {
-          "text": "To'plardan o'q uzing! Tartib saqlanishi kerak.",
-          "consequence": "Qo'zg'olon bostiriladi. Avtokratiya saqlanib qoladi."
+          "text": "Toʻplardan oʻq uzing! Tartib saqlanishi kerak.",
+          "consequence": "Qoʻzgʻolon bostiriladi. Avtokratiya saqlanib qoladi."
         },
         "join": {
-          "text": "Isyonchilarga qo'shiling! Konstitutsiya uchun!",
-          "consequence": " Armiya isyon ko'taradi. Nikolay qochadi. Respublika tug'iladi."
+          "text": "Isyonchilarga qoʻshiling! Konstitutsiya uchun!",
+          "consequence": " Armiya isyon koʻtaradi. Nikolay qochadi. Respublika tugʻiladi."
         }
       }
     },
     "emancipation": {
       "title": "Krepostnoylik Masalasi (1861)",
-      "text": "Podshoh Aleksandr II sizdan maslahat so'raydi. \"Krepostnoylikni pastdan bekor qilinishini kutgandan ko'ra, uni yuqoridan bekor qilish yaxshiroq.\" Ammo zodagonlar g'azabda.",
+      "text": "Podshoh Aleksandr II sizdan maslahat soʻraydi. \"Krepostnoylikni pastdan bekor qilinishini kutgandan koʻra, uni yuqoridan bekor qilish yaxshiroq.\" Ammo zodagonlar gʻazabda.",
       "choices": {
         "land": {
-          "text": "Dehqonlarga yer bering. To'liq erkinlik.",
-          "consequence": "Zodagonlar g'azablanadi, ammo dehqonlar farovon yashaydi. Inqilobning oldi olinadi."
+          "text": "Dehqonlarga yer bering. Toʻliq erkinlik.",
+          "consequence": "Zodagonlar gʻazablanadi, ammo dehqonlar farovon yashaydi. Inqilobning oldi olinadi."
         },
         "east": {
           "text": "Yevropani unuting. Sharqqa, Xitoyga qarang.",
@@ -151,12 +151,12 @@
       "text": "Rasputin bazm uyushtirmoqda. Malika faqat unga quloq soladi. Rossiya urushda yutqazyapti. Knyaz Yusupov sizga zaharlangan tort taklif qiladi.",
       "choices": {
         "kill": {
-          "text": "Uni o'ldirishga yordam bering. Taxt obro'sini saqlang.",
+          "text": "Uni oʻldirishga yordam bering. Taxt obroʻsini saqlang.",
           "consequence": "Juda kech. Inqilob baribir keladi."
         },
         "save": {
           "text": "Uni ogohlantiring. Urushga qarshi turgan yagona kishi u.",
-          "consequence": "Rasputin Podshohni tinchlik o'rnatishga ko'ndiradi. Imperiya (zo'rg'a) omon qoladi."
+          "consequence": "Rasputin Podshohni tinchlik oʻrnatishga koʻndiradi. Imperiya (zoʻrgʻa) omon qoladi."
         }
       }
     }

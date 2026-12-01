@@ -2,86 +2,86 @@
   "meta": {
     "title": "Temir Amir: Temurning Merosi",
     "period": "14-15 asrlar",
-    "description": "Oxirgi buyuk ko'chmanchi bosqinchi tarix chorrahasida turibdi. 🗡️🌍 U Sharqqa, Xitoy tomon burilarmi, imperiyasini barqarorlashtirarmi yoki Yevropani yanchib tashlarmi?",
-    "historical_context": "Amir Temur (Temurlan) 14-asrning eng qudratli hukmdori edi. Uning imperiyasi harbiy jihatdan yengilmas kuch bo'lgan, ammo ma'muriy barqarorlikka ega emasdi.",
-    "divergence_point": "Temurning 1405-yildagi o'limi"
+    "description": "Oxirgi buyuk koʻchmanchi bosqinchi tarix chorrahasida turibdi. 🗡️🌍 U Sharqqa, Xitoy tomon burilarmi, imperiyasini barqarorlashtirarmi yoki Yevropani yanchib tashlarmi?",
+    "historical_context": "Amir Temur (Temurlan) 14-asrning eng qudratli hukmdori edi. Uning imperiyasi harbiy jihatdan yengilmas kuch boʻlgan, ammo maʼmuriy barqarorlikka ega emasdi.",
+    "divergence_point": "Temurning 1405-yildagi oʻlimi"
   },
   "figures": {
     "emir-timur": {
       "name": "Amir Temur (Temurlan)",
       "role": "Temuriylar imperiyasining asoschisi",
-      "description": "Oxirgi buyuk ko'chmanchi bosqinchilardan biri. Mo'g'ullar imperiyasini tiklashga intilgan harbiy daho. 🗡️👑"
+      "description": "Oxirgi buyuk koʻchmanchi bosqinchilardan biri. Moʻgʻullar imperiyasini tiklashga intilgan harbiy daho. 🗡️👑"
     },
     "shahrukh": {
       "name": "Shohruh",
       "role": "Temurning vorisi",
-      "description": "Temurning eng kichik o'g'li, imperiyani urush mashinasidan san'at va fan markaziga aylantirdi. 🎨📚"
+      "description": "Temurning eng kichik oʻgʻli, imperiyani urush mashinasidan sanʼat va fan markaziga aylantirdi. 🎨📚"
     },
     "ulugh-beg": {
-      "name": "Ulug'bek",
+      "name": "Ulugʻbek",
       "role": "Astronom shoh",
-      "description": "Qilichdan ko'ra yulduzlarni afzal ko'rgan hukmdor. Samarqandda tarixdagi eng buyuk rasadxonalardan birini qurdi. 🔭✨"
+      "description": "Qilichdan koʻra yulduzlarni afzal koʻrgan hukmdor. Samarqandda tarixdagi eng buyuk rasadxonalardan birini qurdi. 🔭✨"
     }
   },
   "timelines": {
     "immortal-emir": {
-      "title": "O'lmas Amir: Xitoyni zabt etish 🐉⚔️",
-      "description": "Agar Temur 1405-yilda kasalligidan sog'ayib qolsa va ulkan qo'shinini Xitoyga boshqarsa nima bo'lar edi?",
+      "title": "Oʻlmas Amir: Xitoyni zabt etish 🐉⚔️",
+      "description": "Agar Temur 1405-yilda kasalligidan sogʻayib qolsa va ulkan qoʻshinini Xitoyga boshqarsa nima boʻlar edi?",
       "divergence_description": "Temur Otror shahrida kasalligidan tuzalib ketadi va Min Xitoyiga bosqinni boshlaydi.",
-      "present_day_status": "Buyuk Temuriylar Federatsiyasi Turkiyadan Koreyagacha cho'zilgan. Samarqand dunyoning fan va madaniyat poytaxti. Yevropa orqada qolgan feodal davlatlar to'plami. Asosiy global til - Chig'atoy turkiy tili. 🕌🌍",
+      "present_day_status": "Buyuk Temuriylar Federatsiyasi Turkiyadan Koreyagacha choʻzilgan. Samarqand dunyoning fan va madaniyat poytaxti. Yevropa orqada qolgan feodal davlatlar toʻplami. Asosiy global til - Chigʻatoy turkiy tili. 🕌🌍",
       "events": {
         "survival-1405": {
-          "title": "Otrordagi mo'jiza",
-          "description": "Temur qishki kasalligidan tuzalib ketadi. Qo'shin tarqalib ketish o'rniga Sharqqa yo'l oladi.",
-          "impact": "Xitoyga qarshi yurish rejaga ko'ra davom etadi."
+          "title": "Otrordagi moʻjiza",
+          "description": "Temur qishki kasalligidan tuzalib ketadi. Qoʻshin tarqalib ketish oʻrniga Sharqqa yoʻl oladi.",
+          "impact": "Xitoyga qarshi yurish rejaga koʻra davom etadi."
         },
         "fall-of-beijing-1407": {
           "title": "Pekinning qulashi",
-          "description": "Temuriy kuchlar ustun otliq qo'shin va porox qurollaridan foydalanib, Buyuk Devordan o'tib, Pekinni bosib oladi.",
+          "description": "Temuriy kuchlar ustun otliq qoʻshin va porox qurollaridan foydalanib, Buyuk Devordan oʻtib, Pekinni bosib oladi.",
           "impact": "Min sulolasining tugashi. Xitoyda Temuriylar sulolasining tashkil topishi."
         },
         "silk-road-monopoly-1410": {
-          "title": "Ipak yo'li monopoliyasi",
-          "description": "Anadoludan Tinch okeanigacha bo'lgan hududlarni nazorat ostiga olib, Temur Ipak yo'li ustidan mutlaq hukmronlik o'rnatadi.",
-          "impact": "Yevropa savdodan mahrum bo'ladi, Uyg'onish davri kechiktiriladi. Markaziy Osiyo dunyoning iqtisodiy markaziga aylanadi."
+          "title": "Ipak yoʻli monopoliyasi",
+          "description": "Anadoludan Tinch okeanigacha boʻlgan hududlarni nazorat ostiga olib, Temur Ipak yoʻli ustidan mutlaq hukmronlik oʻrnatadi.",
+          "impact": "Yevropa savdodan mahrum boʻladi, Uygʻonish davri kechiktiriladi. Markaziy Osiyo dunyoning iqtisodiy markaziga aylanadi."
         }
       },
       "consequences": {
         "asian-century": {
           "short_term": "Markaziy Osiyo Yer yuzidagi eng boy mintaqaga aylanadi.",
           "long_term": "Global kuch markazi Osiyoda qoladi. Yevropa mustamlakachiligi hech qachon boshlanmaydi.",
-          "global_impact": "Turk-mo'g'ul madaniyati hukmronlik qiladigan butunlay boshqacha zamonaviy dunyo."
+          "global_impact": "Turk-moʻgʻul madaniyati hukmronlik qiladigan butunlay boshqacha zamonaviy dunyo."
         }
       },
       "butterfly": {
         "no-ottoman-empire": {
-          "trigger": "Temurning davomiy hukmronligi Usmonlilarning tiklanishiga to'sqinlik qiladi",
-          "consequence": "Usmonlilar imperiyasi kichik beklik bo'lib qoladi yoki yutib yuboriladi."
+          "trigger": "Temurning davomiy hukmronligi Usmonlilarning tiklanishiga toʻsqinlik qiladi",
+          "consequence": "Usmonlilar imperiyasi kichik beklik boʻlib qoladi yoki yutib yuboriladi."
         }
       }
     },
     "unified-succession": {
       "title": "Pax Timuridea: Barqaror imperiya ⚖️🏛️",
-      "description": "Agar Temur fuqarolar urushining oldini oluvchi aniq vorislik rejasini o'rnatgan bo'lsa nima bo'lar edi?",
-      "divergence_description": "Temur o'limidan oldin aniq voris va ma'muriy tuzilmani tayinlaydi.",
-      "present_day_status": "Temuriylar Hamdo'stligi konstitutsiyaviy monarxiya va dunyoning yetakchi superkuchi. U o'zining go'zal bog'-shaharlari va ilg'or kosmik dasturi (Temuriylar qirollik loyihasi bo'lgan Boyqo'ng'ir kosmodromidan uchirilgan) bilan mashhur. 🚀🌌",
+      "description": "Agar Temur fuqarolar urushining oldini oluvchi aniq vorislik rejasini oʻrnatgan boʻlsa nima boʻlar edi?",
+      "divergence_description": "Temur oʻlimidan oldin aniq voris va maʼmuriy tuzilmani tayinlaydi.",
+      "present_day_status": "Temuriylar Hamdoʻstligi konstitutsiyaviy monarxiya va dunyoning yetakchi superkuchi. U oʻzining goʻzal bogʻ-shaharlari va ilgʻor kosmik dasturi (Temuriylar qirollik loyihasi boʻlgan Boyqoʻngʻir kosmodromidan uchirilgan) bilan mashhur. 🚀🌌",
       "events": {
         "council-of-samarkand-1404": {
           "title": "Samarqand Kengashi",
-          "description": "Temur barcha o'g'illari va generallarini yig'ib, rasmiy vorislik qonuni va federal boshqaruvni o'rnatadi.",
-          "impact": "Tarixan imperiyani vayron qilgan o'zaro ichki urushlarning oldini oladi."
+          "description": "Temur barcha oʻgʻillari va generallarini yigʻib, rasmiy vorislik qonuni va federal boshqaruvni oʻrnatadi.",
+          "impact": "Tarixan imperiyani vayron qilgan oʻzaro ichki urushlarning oldini oladi."
         },
         "timurid-renaissance-1450": {
-          "title": "Temuriylar Uyg'onishi",
-          "description": "Barqaror boshqaruv san'at, astronomiya va matematikaning Yevropaga qaraganda ertaroq va kuchliroq rivojlanishiga imkon beradi.",
+          "title": "Temuriylar Uygʻonishi",
+          "description": "Barqaror boshqaruv sanʼat, astronomiya va matematikaning Yevropaga qaraganda ertaroq va kuchliroq rivojlanishiga imkon beradi.",
           "impact": "Ilmiy inqilob 15-asrda Markaziy Osiyoda boshlanadi."
         }
       },
       "consequences": {
         "scientific-islam": {
           "short_term": "Islom Oltin davri cheksiz davom etadi.",
-          "long_term": "Islom asosan konservatizm bilan emas, balki fan va taraqqiyot bilan bog'lanadi.",
-          "global_impact": "Zamonaviy fan o'z ildizlarini Italiya yoki Angliyadan emas, Samarqanddan oladi."
+          "long_term": "Islom asosan konservatizm bilan emas, balki fan va taraqqiyot bilan bogʻlanadi.",
+          "global_impact": "Zamonaviy fan oʻz ildizlarini Italiya yoki Angliyadan emas, Samarqanddan oladi."
         }
       },
       "butterfly": {
@@ -93,31 +93,31 @@
     },
     "western-campaign": {
       "title": "Yevropa Balosi ⚔️🏰",
-      "description": "Agar Temur Xitoy o'rniga Yevropani tugatish uchun G'arbga burilganida nima bo'lar edi?",
-      "divergence_description": "Temur 'Franklar' Min sulolasidan ko'ra kattaroq xavf ekanligiga qaror qiladi.",
-      "present_day_status": "Yevropa Oltin O'rdaning qashshoq, agrar vassal davlatlari to'plami. Amerikada modernizatsiya qilingan Atstek va Ink federatsiyalari hukmronlik qilmoqda. Dunyo ko'p qutbli va butunlay boshqacha. 🌎🏛️",
+      "description": "Agar Temur Xitoy oʻrniga Yevropani tugatish uchun Gʻarbga burilganida nima boʻlar edi?",
+      "divergence_description": "Temur 'Franklar' Min sulolasidan koʻra kattaroq xavf ekanligiga qaror qiladi.",
+      "present_day_status": "Yevropa Oltin Oʻrdaning qashshoq, agrar vassal davlatlari toʻplami. Amerikada modernizatsiya qilingan Atstek va Ink federatsiyalari hukmronlik qilmoqda. Dunyo koʻp qutbli va butunlay boshqacha. 🌎🏛️",
       "events": {
         "invasion-of-europe-1403": {
           "title": "Yevropaga bosqin",
-          "description": "Usmonlilarni mag'lub etgach, Temur Bosfor bo'g'ozidan Yevropaga o'tadi.",
-          "impact": "Sharqiy Yevropa vayron bo'ladi. Vengriya va Avstriya qulaydi."
+          "description": "Usmonlilarni magʻlub etgach, Temur Bosfor boʻgʻozidan Yevropaga oʻtadi.",
+          "impact": "Sharqiy Yevropa vayron boʻladi. Vengriya va Avstriya qulaydi."
         },
         "sack-of-rome-1405": {
           "title": "Rimning talon-taroj qilinishi",
           "description": "Temuriy kuchlar Rimga yetib boradi. Papalik tugatiladi.",
-          "impact": "Katolik hokimiyatining qulashi. Yevropa kichik bid'at va sarkarda davlatlarga bo'linib ketadi."
+          "impact": "Katolik hokimiyatining qulashi. Yevropa kichik bidʼat va sarkarda davlatlarga boʻlinib ketadi."
         }
       },
       "consequences": {
         "dark-ages-return": {
-          "short_term": "Yevropa Uyg'onish davri beshigidayoq bo'g'iladi.",
-          "long_term": "Yevropa asrlar davomida texnologik qoloq bo'lib qoladi.",
-          "global_impact": "Kashfiyotlar davri bo'lmaydi, Amerika Yevropa tomonidan mustamlakaga aylantirilmaydi."
+          "short_term": "Yevropa Uygʻonish davri beshigidayoq boʻgʻiladi.",
+          "long_term": "Yevropa asrlar davomida texnologik qoloq boʻlib qoladi.",
+          "global_impact": "Kashfiyotlar davri boʻlmaydi, Amerika Yevropa tomonidan mustamlakaga aylantirilmaydi."
         }
       },
       "butterfly": {
         "aztec-survival": {
-          "trigger": "Yevropa mustamlakachiligi yo'q",
+          "trigger": "Yevropa mustamlakachiligi yoʻq",
           "consequence": "Atstek va Ink imperiyalari omon qoladi va mustaqil ravishda modernizatsiya qilinadi."
         }
       }
@@ -126,15 +126,15 @@
   "scenarios": {
     "ankara-strategy": {
       "title": "Anqara jangi (1402)",
-      "text": "Usmonli sultoni Boyazid I qarshingizda turibdi. Uning qo'shini majburiy yurishdan toliqqan, ammo yenicharlari tetik. Sizning josuslaringiz ularning qarorgohini suv bilan ta'minlaydigan soyni xabar qilishdi. Buyrug'ingiz qanday?",
+      "text": "Usmonli sultoni Boyazid I qarshingizda turibdi. Uning qoʻshini majburiy yurishdan toliqqan, ammo yenicharlari tetik. Sizning josuslaringiz ularning qarorgohini suv bilan taʼminlaydigan soyni xabar qilishdi. Buyrugʻingiz qanday?",
       "choices": {
         "cut-water": {
           "text": "Soyni boshqa tomonga buring. Ularni chanqoq holda jang qilishga majbur qiling.",
-          "consequence": "Usmonlilar vahimaga tushadi. Ularning tatar ittifoqchilari siz tomonga o'tadi. Siz hal qiluvchi g'alabaga erishasiz."
+          "consequence": "Usmonlilar vahimaga tushadi. Ularning tatar ittifoqchilari siz tomonga oʻtadi. Siz hal qiluvchi gʻalabaga erishasiz."
         },
         "direct-charge": {
-          "text": "Yenicharlarga jang fillari bilan to'g'ridan-to'g'ri hujum qiling.",
-          "consequence": "Fillar tartibsizlik keltirib chiqaradi, ammo yenicharlar safni ushlab turishadi. Jang qonli qirg'inga aylanadi."
+          "text": "Yenicharlarga jang fillari bilan toʻgʻridan-toʻgʻri hujum qiling.",
+          "consequence": "Fillar tartibsizlik keltirib chiqaradi, ammo yenicharlar safni ushlab turishadi. Jang qonli qirgʻinga aylanadi."
         },
         "feigned-retreat": {
           "text": "Ularni pozitsiyadan chiqarish uchun soxta chekinish qiling.",
@@ -143,103 +143,103 @@
       }
     },
     "pyrrhic-victory": {
-      "title": "Qimmatga tushgan g'alaba (1402)",
-      "text": "Siz g'alaba qozondingiz, ammo dahshatli baho evaziga. Minglab eng yaxshi otliqlaringiz halok bo'ldi. Boyazid qochib qutuldi. G'arbga yo'l ochiq, lekin qo'shiningiz qon yo'qotmoqda.",
+      "title": "Qimmatga tushgan gʻalaba (1402)",
+      "text": "Siz gʻalaba qozondingiz, ammo dahshatli baho evaziga. Minglab eng yaxshi otliqlaringiz halok boʻldi. Boyazid qochib qutuldi. Gʻarbga yoʻl ochiq, lekin qoʻshiningiz qon yoʻqotmoqda.",
       "choices": {
         "consolidate": {
-          "text": "Yurishni to'xtating. Tiklanish uchun Samarqandga qayting.",
-          "consequence": "Siz imperiyangizni mustahkamlaysiz, ammo sur'atni yo'qotasiz. Yevropa omon qoladi."
+          "text": "Yurishni toʻxtating. Tiklanish uchun Samarqandga qayting.",
+          "consequence": "Siz imperiyangizni mustahkamlaysiz, ammo surʼatni yoʻqotasiz. Yevropa omon qoladi."
         },
         "raid-pillage": {
-          "text": "Yollanma askarlarga haq to'lash uchun Anadoluni talon-taroj qiling.",
-          "consequence": "Siz shaharlarni yondirib yuborasiz. Xazinangiz to'ladi, ammo merosingiz dahshat merosi bo'lib qoladi."
+          "text": "Yollanma askarlarga haq toʻlash uchun Anadoluni talon-taroj qiling.",
+          "consequence": "Siz shaharlarni yondirib yuborasiz. Xazinangiz toʻladi, ammo merosingiz dahshat merosi boʻlib qoladi."
         }
       }
     },
     "defense-of-samarkand": {
       "title": "Amudaryoga chekinish (1403)",
-      "text": "Anqara yurishi muvaffaqiyatsiz tugadi. Boyazid qarshi hujumga o'tdi. Siz poytaxtingiz Samarqandga chekindingiz. Dushman Amudaryoga yaqinlashmoqda.",
+      "text": "Anqara yurishi muvaffaqiyatsiz tugadi. Boyazid qarshi hujumga oʻtdi. Siz poytaxtingiz Samarqandga chekindingiz. Dushman Amudaryoga yaqinlashmoqda.",
       "choices": {
         "scorched-earth": {
           "text": "Dalalarni yondiring. Ularga kuldan boshqa hech narsa qoldirmang.",
-          "consequence": "Usmonli qo'shini cho'lda ochlikdan qiriladi. Siz omon qolasiz, ammo yerlaringiz vayron bo'ladi."
+          "consequence": "Usmonli qoʻshini choʻlda ochlikdan qiriladi. Siz omon qolasiz, ammo yerlaringiz vayron boʻladi."
         },
         "diplomatic-peace": {
-          "text": "Sulh so'rang. Boyazidga o'lpon taklif qiling.",
-          "consequence": "Tarix o'lpon to'lagan 'Buyuk' Temur ustidan kuladi. Imperiyangiz ichidan parchalanib ketadi."
+          "text": "Sulh soʻrang. Boyazidga oʻlpon taklif qiling.",
+          "consequence": "Tarix oʻlpon toʻlagan 'Buyuk' Temur ustidan kuladi. Imperiyangiz ichidan parchalanib ketadi."
         }
       }
     },
     "otrar-crisis": {
       "title": "Otrordagi qish (1405)",
-      "text": "1405-yil fevral. Siz chodiringizda o'lim to'shagida yotibsiz. Xitoy chegarasi haftalar uzoqlikda. Umringizning yurishi taqdir tarozisida.",
+      "text": "1405-yil fevral. Siz chodiringizda oʻlim toʻshagida yotibsiz. Xitoy chegarasi haftalar uzoqlikda. Umringizning yurishi taqdir tarozisida.",
       "choices": {
         "elixir": {
           "text": "Alkimyogarning tajribaviy simob eliksirini iching.",
-          "consequence": "Tomirlaringizda olov yuguradi. Siz avvalgidan kuchliroq bo'lib uyg'onasiz. Bosqin davom etadi!"
+          "consequence": "Tomirlaringizda olov yuguradi. Siz avvalgidan kuchliroq boʻlib uygʻonasiz. Bosqin davom etadi!"
         },
         "write-will": {
           "text": "Taqdirga tan bering. Aniq vorislik qonunini aytib yozdiring.",
-          "consequence": "Siz voris va kengash tayinlaysiz. Tinch o'lasiz, barqaror yo'l xaritasini qoldirib."
+          "consequence": "Siz voris va kengash tayinlaysiz. Tinch oʻlasiz, barqaror yoʻl xaritasini qoldirib."
         },
         "turn-west": {
-          "text": "Qo'shinga G'arbga qaytishni buyuring. 'Xitoy juda uzoq.'",
-          "consequence": "Generallar hayron, ammo itoatkor. Qo'shin Yevropaga qarab orqaga yuradi."
+          "text": "Qoʻshinga Gʻarbga qaytishni buyuring. 'Xitoy juda uzoq.'",
+          "consequence": "Generallar hayron, ammo itoatkor. Qoʻshin Yevropaga qarab orqaga yuradi."
         }
       }
     },
     "great-wall": {
-      "title": "Buyuk Devorni yorib o'tish (1406)",
-      "text": "Min mudofaasi mustahkam. Buyuk Devor qarshingizda turibdi. Artilleriyangiz joylashtirilgan. Qanday yorib o'tasiz?",
+      "title": "Buyuk Devorni yorib oʻtish (1406)",
+      "text": "Min mudofaasi mustahkam. Buyuk Devor qarshingizda turibdi. Artilleriyangiz joylashtirilgan. Qanday yorib oʻtasiz?",
       "choices": {
         "concentrated-fire": {
-          "text": "Barcha porox artilleriyasini bitta darvozaga to'plang.",
-          "consequence": "Darvoza parchalanadi. Temuriylarning og'ir otliqlari ichkariga yopiriladi. Pekinga yo'l ochiq."
+          "text": "Barcha porox artilleriyasini bitta darvozaga toʻplang.",
+          "consequence": "Darvoza parchalanadi. Temuriylarning ogʻir otliqlari ichkariga yopiriladi. Pekinga yoʻl ochiq."
         },
         "bribe-general": {
-          "text": "Min chegara qo'mondoniga oltin yuboring.",
-          "consequence": "Darvozalar tunda ochiladi. Siz qal'ani jangsiz egallaysiz."
+          "text": "Min chegara qoʻmondoniga oltin yuboring.",
+          "consequence": "Darvozalar tunda ochiladi. Siz qalʼani jangsiz egallaysiz."
         }
       }
     },
     "bosphorus-crossing": {
-      "title": "Bosfordan o'tish (1406)",
-      "text": "Siz Anadoluga qaytdingiz. Yevropa suvning narigi tomonida yotibdi. Veneksiyaliklar kemalar taklif qilishmoqda... ma'lum bir baho evaziga.",
+      "title": "Bosfordan oʻtish (1406)",
+      "text": "Siz Anadoluga qaytdingiz. Yevropa suvning narigi tomonida yotibdi. Veneksiyaliklar kemalar taklif qilishmoqda... maʼlum bir baho evaziga.",
       "choices": {
         "pay-venice": {
-          "text": "Qo'shiningizni tashish uchun veneksiyaliklarga to'lang.",
+          "text": "Qoʻshiningizni tashish uchun veneksiyaliklarga toʻlang.",
           "consequence": "Siz Frakiyaga tushasiz. Yevropa titraydi."
         },
         "build-ships": {
-          "text": "Mahalliy aholini qayiqlardan ko'prik qurishga majbur qiling.",
-          "consequence": "Bu oylar oladi, ammo siz o'z shartlaringizda o'tasiz. Zarba mutlaq bo'ladi."
+          "text": "Mahalliy aholini qayiqlardan koʻprik qurishga majbur qiling.",
+          "consequence": "Bu oylar oladi, ammo siz oʻz shartlaringizda oʻtasiz. Zarba mutlaq boʻladi."
         }
       }
     },
     "succession-crisis": {
       "title": "Shahzodalar Kengashi (1405)",
-      "text": "Temur vafot etdi. Vasiyatnoma o'qiladi, ammo shuhratparastlik chuqur ildiz otgan. Pir Muhammad voris, ammo u uzoqda.",
+      "text": "Temur vafot etdi. Vasiyatnoma oʻqiladi, ammo shuhratparastlik chuqur ildiz otgan. Pir Muhammad voris, ammo u uzoqda.",
       "choices": {
         "enforce-will": {
-          "text": "Pir Muhammadni saralangan gvardiya bilan qo'llab-quvvatlang.",
-          "consequence": "Boshqa shahzodalar chekinishadi... hozircha. Mo'rt tinchlik saqlanadi."
+          "text": "Pir Muhammadni saralangan gvardiya bilan qoʻllab-quvvatlang.",
+          "consequence": "Boshqa shahzodalar chekinishadi... hozircha. Moʻrt tinchlik saqlanadi."
         },
         "seize-power": {
-          "text": "Hokimiyatni Regent sifatida o'zingiz qo'lga oling.",
+          "text": "Hokimiyatni Regent sifatida oʻzingiz qoʻlga oling.",
           "consequence": "Fuqarolar urushi darhol boshlanadi. Imperiya yonadi."
         }
       }
     },
     "ulugh-beg-dilemma": {
       "title": "Taxtdagi olim (1449)",
-      "text": "O'nlab yillar o'tgach. Ulug'bek Samarqandda hukmronlik qilmoqda. Uning o'g'li isyon ko'tarmoqda, shohni xudodan ko'ra yulduzlarga ko'proq ahamiyat beradi deb da'vo qilib.",
+      "text": "Oʻnlab yillar oʻtgach. Ulugʻbek Samarqandda hukmronlik qilmoqda. Uning oʻgʻli isyon koʻtarmoqda, shohni xudodan koʻra yulduzlarga koʻproq ahamiyat beradi deb daʼvo qilib.",
       "choices": {
         "fight-hard": {
           "text": "Isyonni yollanma askarlar bilan bostiring.",
-          "consequence": "Siz g'alaba qozonasiz, ammo xazina bo'sh. Uyg'onish davri davom etadi."
+          "consequence": "Siz gʻalaba qozonasiz, ammo xazina boʻsh. Uygʻonish davri davom etadi."
         },
         "abdicate": {
-          "text": "Qon to'kilishining oldini olish uchun taxtdan voz keching.",
+          "text": "Qon toʻkilishining oldini olish uchun taxtdan voz keching.",
           "consequence": "Sizni qatl qilishadi. Rasadxona vayron qilinadi."
         }
       }

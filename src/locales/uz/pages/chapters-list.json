@@ -1,13 +1,13 @@
 {
   "page": {
     "title": "Tarixiy boblar",
-    "description": "Tarixdagi 14 ta muhim lahzani o'rganing, ularning har birida turli tanlovlar dunyomizni qanday shakllantirishi mumkinligini ko'rsatuvchi 3 ta muqobil vaqt chizig'i mavjud."
+    "description": "Tarixdagi 14 ta muhim lahzani oʻrganing, ularning har birida turli tanlovlar dunyomizni qanday shakllantirishi mumkinligini koʻrsatuvchi 3 ta muqobil vaqt chizigʻi mavjud."
   },
   "search": {
     "placeholder": "Boblarni, asosiy voqealarni yoki tarqalish nuqtalarini qidiring...",
     "clear": "Qidiruvni tozalash",
     "no_results": "Boblar topilmadi",
-    "no_results_description": "Ko'proq boblarni topish uchun qidiruv so'zlaringizni yoki filtrlaringizni sozlang."
+    "no_results_description": "Koʻproq boblarni topish uchun qidiruv soʻzlaringizni yoki filtrlaringizni sozlang."
   },
   "filters": {
     "all": "Barcha davrlar",
@@ -16,7 +16,7 @@
     "20th_century": "XX asr",
     "21st_century": "XXI asr",
     "other": "Boshqa",
-    "showing": "{{total}} bobdan {{count}} tasi ko'rsatilmoqda",
+    "showing": "{{total}} bobdan {{count}} tasi koʻrsatilmoqda",
     "clear_filters": "Filtrlarni tozalash"
   },
   "stats": {
@@ -26,18 +26,18 @@
   },
   "card": {
     "key_events": "Asosiy voqealar:",
-    "timelines": "{{count}} ta vaqt chizig'i",
-    "explore": "O'rganish"
+    "timelines": "{{count}} ta vaqt chizigʻi",
+    "explore": "Oʻrganish"
   },
   "chapters": {
     "timur_legacy": {
       "title": "Temurning merosi",
       "period": "XIV asr",
-      "description": "Oxirgi buyuk ko'chmanchi bosqinchi va uning imperiyasi",
+      "description": "Oxirgi buyuk koʻchmanchi bosqinchi va uning imperiyasi",
       "key_events": [
         "Anqara jangi",
         "Xitoyga bosqinchilik",
-        "Temuriylar Uyg'onishi"
+        "Temuriylar Uygʻonishi"
       ]
     },
     "us_independence": {
@@ -53,7 +53,7 @@
     "french_revolution": {
       "title": "Fransuz inqilobi",
       "period": "1789",
-      "description": "Monarxiyaning qulashi va tanlangan yo'llar",
+      "description": "Monarxiyaning qulashi va tanlangan yoʻllar",
       "key_events": [
         "Bastiliyaga hujum",
         "Terror hukmronligi",
@@ -83,7 +83,7 @@
     "lenin_revolution": {
       "title": "Lenin inqilobi",
       "period": "1917",
-      "description": "Bolsheviklar g'alabasi va Sovet davlati shakllanishi",
+      "description": "Bolsheviklar gʻalabasi va Sovet davlati shakllanishi",
       "key_events": [
         "Oktyabr inqilobi",
         "Fuqarolar urushi",
@@ -93,9 +93,9 @@
     "hitler_rise": {
       "title": "Gitlerning kuchi oshishi",
       "period": "1920-1940-yillar",
-      "description": "Natsistlar Germaniyasi va Ikkinchi jahon urushining muqobil yo'llari",
+      "description": "Natsistlar Germaniyasi va Ikkinchi jahon urushining muqobil yoʻllari",
       "key_events": [
-        "Pivo zali to'ntarishi",
+        "Pivo zali toʻntarishi",
         "Hokimiyatga kelishi",
         "Ikkinchi jahon urushi"
       ]
@@ -105,7 +105,7 @@
       "period": "1914-1918",
       "description": "Buyuk urush va uning muqobil natijalari",
       "key_events": [
-        "Gertsogning o'ldirilishi",
+        "Gertsogning oʻldirilishi",
         "Xandaq janglar",
         "Versal shartnomasi"
       ]
@@ -113,7 +113,7 @@
     "world_war_2": {
       "title": "Ikkinchi jahon urushi",
       "period": "1939-1945",
-      "description": "Jiddiy har xil natijalarga ega global to'qnashuv",
+      "description": "Jiddiy har xil natijalarga ega global toʻqnashuv",
       "key_events": [
         "Polshaga bosqinchilik",
         "Perl-Harbor",
@@ -136,8 +136,8 @@
       "description": "Sovet Ittifoqining tugashi va muqobil parchalanishlar",
       "key_events": [
         "Gorbachyov islohotlari",
-        "Avgust to'ntarishi",
-        "Mustaqillik e'lonlari"
+        "Avgust toʻntarishi",
+        "Mustaqillik eʼlonlari"
       ]
     },
     "covid_pandemic": {
@@ -153,7 +153,7 @@
     "ai_revolution": {
       "title": "AI inqilobi",
       "period": "2020-yillar",
-      "description": "Sun'iy intellektning yuksalishi va kelajak yo'llari",
+      "description": "Sunʼiy intellektning yuksalishi va kelajak yoʻllari",
       "key_events": [
         "GPT-4 ning chiqarilishi",
         "AGI yutuqlari",
@@ -173,16 +173,16 @@
     "korea_destiny": {
       "title": "Koreya Yarim Orolining Taqdiri",
       "period": "1945-2025",
-      "description": "Bo'lingan millatning taqdiri: Birlashish, Urush yoki Tinchlik",
+      "description": "Boʻlingan millatning taqdiri: Birlashish, Urush yoki Tinchlik",
       "key_events": [
-        "1945-yilgi bo'linish",
+        "1945-yilgi boʻlinish",
         "Koreya urushi",
         "Iqtisodiy mo''jiza"
       ]
     }
   },
   "bottom_section": {
-    "title": "Interaktiv vaqt chizig'i tajribasi",
-    "description": "Har bir bob kichik o'zgarishlar tarix yo'nalishini qanday keskin o'zgartirishi mumkinligini ko'rsatuvchi sabab va oqibat vizualizatsiyalari bilan batafsil vaqt chiziqlarini o'z ichiga oladi."
+    "title": "Interaktiv vaqt chizigʻi tajribasi",
+    "description": "Har bir bob kichik oʻzgarishlar tarix yoʻnalishini qanday keskin oʻzgartirishi mumkinligini koʻrsatuvchi sabab va oqibat vizualizatsiyalari bilan batafsil vaqt chiziqlarini oʻz ichiga oladi."
   }
 }

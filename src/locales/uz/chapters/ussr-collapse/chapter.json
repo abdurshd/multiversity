@@ -3,7 +3,7 @@
     "title": "SSSRning Qulashi",
     "period": "1985-1991",
     "description": "Tarixning oxirimi? 🔨☢️",
-    "historical_context": "G'oyib bo'lgan superkuch.",
+    "historical_context": "Gʻoyib boʻlgan superkuch.",
     "divergence_point": "Gorbachyov islohotlari"
   },
   "figures": {
@@ -15,7 +15,7 @@
     "boris-yeltsin": {
       "name": "Boris Yeltsin",
       "role": "Inqilobchi",
-      "description": "Tank ustiga chiqib, imperiyaga chek qo'ydi. 🐻"
+      "description": "Tank ustiga chiqib, imperiyaga chek qoʻydi. 🐻"
     },
     "ronald-reagan": {
       "name": "Ronald Reygan",
@@ -46,19 +46,19 @@
       "butterfly": {
         "cold-war-continues": {
           "trigger": "Kuchli SSSR",
-          "consequence": "Sovuq Urush davom etadi, ammo iqtisodiyotga o'tadi"
+          "consequence": "Sovuq Urush davom etadi, ammo iqtisodiyotga oʻtadi"
         }
       }
     },
     "violent-collapse": {
-      "title": "Qizil Bo'ron ⚔️🔥",
+      "title": "Qizil Boʻron ⚔️🔥",
       "description": "Qulash fuqarolar urushiga aylanadi.",
-      "divergence_description": "Avgust to'ntarishi to'liq fuqarolar urushiga olib keladi.",
-      "present_day_status": "Rossiya urush boshliqlari boshqaradigan davlatlar to'plamidir. BMT yadro ob'ektlarini patrul qiladi. ☢️💀",
+      "divergence_description": "Avgust toʻntarishi toʻliq fuqarolar urushiga olib keladi.",
+      "present_day_status": "Rossiya urush boshliqlari boshqaradigan davlatlar toʻplamidir. BMT yadro obʼektlarini patrul qiladi. ☢️💀",
       "events": {
         "civil-war-1991": {
           "title": "Ikkinchi Rossiya Fuqarolar Urushi",
-          "description": "Qattiqqo'llar demokratlarga qarshi. Yadro qurollari yo'qoladi.",
+          "description": "Qattiqqoʻllar demokratlarga qarshi. Yadro qurollari yoʻqoladi.",
           "impact": "Tartibsizlik."
         }
       },
@@ -72,32 +72,32 @@
       "butterfly": {
         "un-intervention": {
           "trigger": "Tartibsizlik",
-          "consequence": "NATO g'arbiy Rossiyani egallaydi"
+          "consequence": "NATO gʻarbiy Rossiyani egallaydi"
         }
       }
     },
     "true-democracy": {
       "title": "Nordik Rossiya ❄️🗳️",
-      "description": "Rossiya silliq tarzda ijtimoiy demokratiyaga o'tadi.",
+      "description": "Rossiya silliq tarzda ijtimoiy demokratiyaga oʻtadi.",
       "divergence_description": "Gorbachyov va Yeltsin hamkorlik qiladi.",
-      "present_day_status": "Rossiya badavlat ijtimoiy demokratiya va Yevropa Ittifoqining muhim a'zosidir. 🇷🇺🇪🇺",
+      "present_day_status": "Rossiya badavlat ijtimoiy demokratiya va Yevropa Ittifoqining muhim aʼzosidir. 🇷🇺🇪🇺",
       "events": {
         "grand-bargain": {
           "title": "Buyuk Kelishuv",
-          "description": "G'arb katta yordam beradi (Marshall Rejasi 2.0).",
+          "description": "Gʻarb katta yordam beradi (Marshall Rejasi 2.0).",
           "impact": "Iqtisodiyot barqarorlashadi."
         }
       },
       "consequences": {
         "eu-member": {
           "short_term": "Hamkorlik",
-          "long_term": "Rossiya Yevropa Ittifoqiga qo'shiladi",
-          "global_impact": "Lissabondan Vladivostokgacha bo'lgan Yevropa"
+          "long_term": "Rossiya Yevropa Ittifoqiga qoʻshiladi",
+          "global_impact": "Lissabondan Vladivostokgacha boʻlgan Yevropa"
         }
       },
       "butterfly": {
         "peaceful-world": {
-          "trigger": "Dushman yo'q",
+          "trigger": "Dushman yoʻq",
           "consequence": "Global qurolsizlanish"
         }
       }
@@ -106,46 +106,46 @@
   "scenarios": {
     "chernobyl": {
       "title": "Chernobil (1986)",
-      "text": "4-reaktor portladi. Radiatsiya butun Yevropaga tarqalmoqda. G'arb savollar bermoqda. Nima deymiz?",
+      "text": "4-reaktor portladi. Radiatsiya butun Yevropaga tarqalmoqda. Gʻarb savollar bermoqda. Nima deymiz?",
       "choices": {
         "truth": {
-          "text": "To'liq haqiqatni ayting. Yordam so'rang.",
+          "text": "Toʻliq haqiqatni ayting. Yordam soʻrang.",
           "consequence": "Haqoratli, lekin bu \"Glasnost\"ni boshlaydi. Xalq sizga ishonadi."
         },
         "lie": {
           "text": "Hamma narsani inkor eting. \"Kichik hodisa.\"",
-          "consequence": "Yolg'on tizimni zaharlaydi. Chirish chuqurlashadi."
+          "consequence": "Yolgʻon tizimni zaharlaydi. Chirish chuqurlashadi."
         }
       }
     },
     "berlin-wall": {
       "title": "Devor (1989)",
-      "text": "Sharqiy Berlinda namoyishlar. Xalq o'tishni xohlaydi. Soqchilar buyruq so'ramoqda. O't ochaylikmi?",
+      "text": "Sharqiy Berlinda namoyishlar. Xalq oʻtishni xohlaydi. Soqchilar buyruq soʻramoqda. Oʻt ochaylikmi?",
       "choices": {
         "open": {
           "text": "Otmang. Darvozalarni oching.",
           "consequence": "Devor quladi. Sovuq Urush tugadi. Ozodlik!"
         },
         "shoot": {
-          "text": "Chegarani himoya qiling! O't oching!",
-          "consequence": "Qirg'in. G'arb bizga sanksiyalar qo'yadi. Shimoliy Koreya kabi yakkalanib qolamiz."
+          "text": "Chegarani himoya qiling! Oʻt oching!",
+          "consequence": "Qirgʻin. Gʻarb bizga sanksiyalar qoʻyadi. Shimoliy Koreya kabi yakkalanib qolamiz."
         }
       }
     },
     "august-coup": {
-      "title": "To'ntarish (1991)",
-      "text": "Qattiqqo'llar hokimiyatni egallab oldi. Tanklar Moskvada. Yeltsin tank ustida turib qarshilikka chaqirmoqda.",
+      "title": "Toʻntarish (1991)",
+      "text": "Qattiqqoʻllar hokimiyatni egallab oldi. Tanklar Moskvada. Yeltsin tank ustida turib qarshilikka chaqirmoqda.",
       "choices": {
         "join-yeltsin": {
           "text": "Yeltsin bilan turing. Demokratiyani himoya qiling.",
-          "consequence": "To'ntarish barbod bo'ladi. SSSR samarali tarzda tarqaladi."
+          "consequence": "Toʻntarish barbod boʻladi. SSSR samarali tarzda tarqaladi."
         },
         "support-coup": {
-          "text": "Favqulodda Qo'mitani qo'llab-quvvatlang. Avval tartib.",
-          "consequence": "To'ntarish muvaffaqiyatli bo'ladi. SSSR saqlanadi, lekin ozodlik o'ldi."
+          "text": "Favqulodda Qoʻmitani qoʻllab-quvvatlang. Avval tartib.",
+          "consequence": "Toʻntarish muvaffaqiyatli boʻladi. SSSR saqlanadi, lekin ozodlik oʻldi."
         },
         "civil-war": {
-          "text": "Armiyani bo'ling. Jang qiling!",
+          "text": "Armiyani boʻling. Jang qiling!",
           "consequence": "Fuqarolar urushi boshlanadi. Tartibsizlik hukmronlik qiladi."
         }
       }

@@ -2,20 +2,20 @@
   "meta": {
     "title": "Sovuq Urush",
     "period": "1945-1991",
-    "description": "O'zaro Kafolatlangan Halokat. ☢️❄️",
-    "historical_context": "Ikki superkuch dunyoni o'zaro bo'lib oldi.",
+    "description": "Oʻzaro Kafolatlangan Halokat. ☢️❄️",
+    "historical_context": "Ikki superkuch dunyoni oʻzaro boʻlib oldi.",
     "divergence_point": "Kuba Raketa Inqirozi"
   },
   "figures": {
     "john-f-kennedy": {
       "name": "Jon F. Kennedi",
       "role": "Yosh Prezident",
-      "description": "Yadro urushiga tik qarab turdi. \"Biz Oyga oson bo'lgani uchun emas, balki qiyin bo'lgani uchun borishni tanlaymiz.\""
+      "description": "Yadro urushiga tik qarab turdi. \"Biz Oyga oson boʻlgani uchun emas, balki qiyin boʻlgani uchun borishni tanlaymiz.\""
     },
     "nikita-khrushchev": {
       "name": "Nikita Xrushchyov",
       "role": "Poyabzal Uruvchi",
-      "description": "Kubaga raketalar joylashtirgan, ammo Rossiyani destalinizatsiya qilgan beqaror Sovet rahbari. \"Biz sizni ko'mamiz!\""
+      "description": "Kubaga raketalar joylashtirgan, ammo Rossiyani destalinizatsiya qilgan beqaror Sovet rahbari. \"Biz sizni koʻmamiz!\""
     },
     "ronald-reagan": {
       "name": "Ronald Reygan",
@@ -32,23 +32,23 @@
     "nuclear-war": {
       "title": "Yadroviy Apokalipsis ☢️💀",
       "description": "Sovuq Urush qizib ketadi. Tsivilizatsiya 1962-yilda tugaydi.",
-      "divergence_description": "Kuba raketa inqirozi paytida diplomatiya barbod bo'ladi.",
-      "present_day_status": "Vashingtonning vayronalari radioaktiv botqoqlikka aylangan. Janubiy yarim sharda kichik inson qabilalari omon qoladi. Ular dunyoni yondirgan \"Olov Xudolari\" haqida afsonalar so'zlashadi. ☠️☢️",
+      "divergence_description": "Kuba raketa inqirozi paytida diplomatiya barbod boʻladi.",
+      "present_day_status": "Vashingtonning vayronalari radioaktiv botqoqlikka aylangan. Janubiy yarim sharda kichik inson qabilalari omon qoladi. Ular dunyoni yondirgan \"Olov Xudolari\" haqida afsonalar soʻzlashadi. ☠️☢️",
       "events": {
         "the-exchange": {
           "title": "Almashinuv",
-          "description": "Raketalar uchadi. Birinchi soatda 500 million kishi halok bo'ladi.",
+          "description": "Raketalar uchadi. Birinchi soatda 500 million kishi halok boʻladi.",
           "impact": "Zamonaviy tsivilizatsiyaning oxiri."
         },
         "nuclear-winter": {
           "title": "Yadro Qishi",
-          "description": "Osmon qorayadi. Ekinlar nobud bo'ladi. Omon qolganlar o'liklarga havas qiladi.",
-          "impact": "Yo'q bo'lib ketish hodisasi."
+          "description": "Osmon qorayadi. Ekinlar nobud boʻladi. Omon qolganlar oʻliklarga havas qiladi.",
+          "impact": "Yoʻq boʻlib ketish hodisasi."
         }
       },
       "consequences": {
         "stone-age": {
-          "short_term": "To'liq qulash",
+          "short_term": "Toʻliq qulash",
           "long_term": "Insoniyat Tosh Asriga qaytadi",
           "global_impact": "Radioaktiv sayyora"
         }
@@ -61,19 +61,19 @@
       }
     },
     "soviet-victory": {
-      "title": "Qizil Dunyo: Sovet G'alabasi 🚩🌍",
-      "description": "Agar SSSR Sovuq Urushda g'alaba qozonganida nima bo'lar edi?",
+      "title": "Qizil Dunyo: Sovet Gʻalabasi 🚩🌍",
+      "description": "Agar SSSR Sovuq Urushda gʻalaba qozonganida nima boʻlar edi?",
       "divergence_description": "AQSh iqtisodiyoti 1970-yillarda quladi, SSSR esa muvaffaqiyatli islohot qiladi.",
       "present_day_status": "Bosh kotib Yer Oliy Sovetiga murojaat qiladi. Qizil Bayroq Oq Uy (hozir Xalq Saroyi) ustida hilpiraydi. Kapitalizm unutilgan dahshatdir. 🚩☭",
       "events": {
         "red-mars": {
-          "title": "Sovet Marsga Qo'nishi",
-          "description": "Kosmonavtlar Qizil Bayroqni Marsga o'rnatadilar.",
+          "title": "Sovet Marsga Qoʻnishi",
+          "description": "Kosmonavtlar Qizil Bayroqni Marsga oʻrnatadilar.",
           "impact": "Texnologik hukmronlik."
         },
         "us-collapse": {
           "title": "AQSh Qulashi",
-          "description": "AQSh urushayotgan davlatlarga bo'linib ketadi. SSSR tinchlikparvar qo'shinlarni yuboradi.",
+          "description": "AQSh urushayotgan davlatlarga boʻlinib ketadi. SSSR tinchlikparvar qoʻshinlarni yuboradi.",
           "impact": "Global kommunizm."
         }
       },
@@ -86,20 +86,20 @@
       },
       "butterfly": {
         "space-colonization": {
-          "trigger": "Sovetlarning og'ir sanoatga e'tibori",
+          "trigger": "Sovetlarning ogʻir sanoatga eʼtibori",
           "consequence": "Kosmosning erta industrializatsiyasi"
         }
       }
     },
     "peaceful-coexistence": {
       "title": "Star Trek Kelajagi: Tinch-Totuv Yashash 🕊️🚀",
-      "description": "Agar superkuchlar hamkorlik qilganida nima bo'lar edi?",
-      "divergence_description": "Yumshatish (detente) muvaffaqiyat qozonadi. Kosmik poyga qo'shma loyihaga aylanadi.",
-      "present_day_status": "Birlashgan Yer Federatsiyasi galaktikani o'rganadi. Qashshoqlik yo'qoldi. Urush eskirgan. 🖖🌍",
+      "description": "Agar superkuchlar hamkorlik qilganida nima boʻlar edi?",
+      "divergence_description": "Yumshatish (detente) muvaffaqiyat qozonadi. Kosmik poyga qoʻshma loyihaga aylanadi.",
+      "present_day_status": "Birlashgan Yer Federatsiyasi galaktikani oʻrganadi. Qashshoqlik yoʻqoldi. Urush eskirgan. 🖖🌍",
       "events": {
         "joint-moon": {
-          "title": "Qo'shma Oyga Qo'nish",
-          "description": "Armstrong va Gagarin Oyga birga qadam qo'yadilar.",
+          "title": "Qoʻshma Oyga Qoʻnish",
+          "description": "Armstrong va Gagarin Oyga birga qadam qoʻyadilar.",
           "impact": "Birlik."
         }
       },
@@ -121,19 +121,19 @@
   "scenarios": {
     "cuban-missile-crisis": {
       "title": "Kuba Raketa Inqirozi (1962)",
-      "text": "Prezident, Sovetlarning Kubada raketalari bor. LeMey ularni bombardimon qilmoqchi. Xrushchyov bizdan Yupiter raketalarini Turkiyadan olib chiqib ketishimizni talab qilmoqda. Vaqt o'tib bormoqda.",
+      "text": "Prezident, Sovetlarning Kubada raketalari bor. LeMey ularni bombardimon qilmoqchi. Xrushchyov bizdan Yupiter raketalarini Turkiyadan olib chiqib ketishimizni talab qilmoqda. Vaqt oʻtib bormoqda.",
       "choices": {
         "blockade": {
-          "text": "Orolni karantinga oling. Ularga o'ylash uchun vaqt bering.",
+          "text": "Orolni karantinga oling. Ularga oʻylash uchun vaqt bering.",
           "consequence": "Xrushchyov chekinadi. Raketalar olib chiqiladi. Biz omon qolamiz."
         },
         "airstrike": {
-          "text": "Havo hujumlarini boshlang! Ularni yo'q qiling!",
-          "consequence": "Sovetlar javob beradi. Nyu-York bug'ga aylanadi."
+          "text": "Havo hujumlarini boshlang! Ularni yoʻq qiling!",
+          "consequence": "Sovetlar javob beradi. Nyu-York bugʻga aylanadi."
         },
         "backchannel": {
           "text": "Maxfiy kelishuv: Turkiya raketalarini Kuba evaziga almashtiring.",
-          "consequence": "Adolatli almashinuv. Tinchlik ta'minlandi, ammo harbiylar g'azabda."
+          "consequence": "Adolatli almashinuv. Tinchlik taʼminlandi, ammo harbiylar gʻazabda."
         }
       }
     },
@@ -142,12 +142,12 @@
       "text": "Biz orqada qolib ketdik. Sovetlar birinchi insonni kosmosga yuborishdi. Endi biz Oyni nishonga olamiz. Ammo xarajatlar astronomik.",
       "choices": {
         "apollo": {
-          "text": "Biz Oyga borishni tanlaymiz! To'liq mablag'.",
-          "consequence": "\"Eagle\" qo'ndi. Amerika obro' urushida g'alaba qozonadi."
+          "text": "Biz Oyga borishni tanlaymiz! Toʻliq mablagʻ.",
+          "consequence": "\"Eagle\" qoʻndi. Amerika obroʼ urushida gʻalaba qozonadi."
         },
         "joint-mission": {
-          "text": "SSSR bilan qo'shma missiyani taklif qiling.",
-          "consequence": "Ular rozi bo'lishadi! \"Soyuz-Apollo\" Oyga qo'nadi."
+          "text": "SSSR bilan qoʻshma missiyani taklif qiling.",
+          "consequence": "Ular rozi boʻlishadi! \"Soyuz-Apollo\" Oyga qoʻnadi."
         },
         "military-space": {
           "text": "Oyni unuting. Orbital qurollar quring.",
@@ -157,14 +157,14 @@
     },
     "berlin-wall": {
       "title": "Bu Devorni Buzib Tashlang (1987)",
-      "text": "Janob Gorbachyov qiynalmoqda. Sovet iqtisodiyoti barbod bo'lmoqda. Siz Brandenburg darvozasi oldidasiz.",
+      "text": "Janob Gorbachyov qiynalmoqda. Sovet iqtisodiyoti barbod boʻlmoqda. Siz Brandenburg darvozasi oldidasiz.",
       "choices": {
         "tear-down": {
           "text": " \"Janob Gorbachyov, bu devorni buzib tashlang!\"",
           "consequence": "Devor quladi. Temir Parda yemiriladi."
         },
         "quiet-diplomacy": {
-          "text": "SSSRni qo'llab-quvvatlash uchun moliyaviy yordam taklif qiling.",
+          "text": "SSSRni qoʻllab-quvvatlash uchun moliyaviy yordam taklif qiling.",
           "consequence": "SSSR omon qoladi. Sovuq Urush portlash bilan emas, ingrash bilan tugaydi."
         }
       }
