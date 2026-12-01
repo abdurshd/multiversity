@@ -2,12 +2,10 @@
    player steers the southern side and the UN Command. */
 import type { BattleConfig, ExperienceScript } from '../types';
 
-type V3 = [number, number, number];
-
-const UN_1950 = { side: 'player' as const, color: '#6b6a48', accentColor: '#3a4a7a', helmet: 'm1' as const };
-const MARINES_1950 = { side: 'player' as const, color: '#5d6a4a', accentColor: '#3a4a2a', helmet: 'm1' as const };
-const KPA = { side: 'enemy' as const, color: '#7a7a4a', accentColor: '#9a2a2a', helmet: 'kepi' as const };
-const PVA = { side: 'enemy' as const, color: '#a8a07a', accentColor: '#9a2a2a', helmet: 'kepi' as const };
+const UN_1950 = { side: 'player' as const, color: '#557971', accentColor: '#8fc8c0', helmet: 'm1' as const };
+const MARINES_1950 = { side: 'player' as const, color: '#426371', accentColor: '#99c9d3', helmet: 'm1' as const };
+const KPA = { side: 'enemy' as const, color: '#927052', accentColor: '#ba6748', helmet: 'kepi' as const };
+const PVA = { side: 'enemy' as const, color: '#8b6854', accentColor: '#c27b56', helmet: 'kepi' as const };
 
 /** The Pusan Perimeter, August–September 1950. */
 const pusan: BattleConfig = {
@@ -16,7 +14,7 @@ const pusan: BattleConfig = {
     era: 'ww2',
     theme: 'colonial',
     objective:
-        "August 1950. The North Korean army has driven the South Koreans and the Americans into the last corner of the peninsula, behind the Naktong river. Behind you is the port of Pusan and the sea. Hold the river line until reinforcements arrive.",
+        "You command the UN and South Korean forces on the near bank. Hold the line along the Naktong and break the North Korean offensive.",
     player: { ...UN_1950, name: 'US Eighth Army and ROK Army', infantry: 120, cavalry: 8, archers: 34, attack: 1.0, defense: 1.2 },
     enemy: { ...KPA, name: 'Korean People\'s Army', infantry: 145, cavalry: 16, archers: 30, attack: 1.12, defense: 1.0 },
     onVictory: 'pusan-holds',
@@ -103,7 +101,7 @@ const chosin: BattleConfig = {
     era: 'ww2',
     theme: 'colonial',
     objective:
-        "27 November 1950, minus thirty degrees. Seven Chinese divisions have come out of the snow around the reservoir. The 1st Marine Division is strung out along a single mountain road. Hold the perimeter at Hagaru-ri and break the Chinese attack.",
+        "You command the Marines by the road south. Hold the Hagaru-ri perimeter and break the Chinese attack before your line collapses.",
     player: { ...MARINES_1950, name: '1st Marine Division', infantry: 120, cavalry: 6, archers: 30, attack: 1.0, defense: 1.1 },
     enemy: { ...PVA, name: 'Chinese Ninth Army Group', infantry: 200, cavalry: 0, archers: 26, attack: 1.05, defense: 0.95 },
     onVictory: 'christmas',
@@ -183,10 +181,6 @@ const chosin: BattleConfig = {
     ],
 };
 
-const RHEE: V3 = [0, 0, -6];
-const TRUMAN: V3 = [0, 0, -44];
-const MAC_SHIP: V3 = [-80, 1.6, 112];
-const MAC_NORTH: V3 = [0, 0, 40];
 
 export const koreanWarScript: ExperienceScript = {
     chapterId: 'korea-destiny',
@@ -231,11 +225,8 @@ export const koreanWarScript: ExperienceScript = {
             id: 'intro',
             environment: 'seoul-1945',
             next: 'explore-seoul',
-            cast: [{ id: 'rhee', position: RHEE, facing: 0, pose: 'idle' }],
             shots: [
-                { path: [[0, 70, 180], [0, 30, 90]], lookPath: [[0, 10, -40], [0, 12, -60]], duration: 9 },
-                { path: [[0, 30, 90], [30, 18, 20]], lookPath: [[0, 14, -80], [0, 10, -26]], duration: 9 },
-                { path: [[30, 18, 20], [10, 7, 12], [6, 5.5, 10]], lookPath: [[0, 6, -26], [0, 3.6, -6]], duration: 11 },
+                { path: [[5, 15, 48], [3, 9, 26], [2, 5.8, 12]], lookPath: [[0, 10.4, -27], [0, 8.8, -19], [0, 4, -6]], duration: 18, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Seoul, August 1945. Japan has surrendered, and after thirty-five years of colonial rule Koreans pour into the streets waving the flag that was banned for a generation.', hold: 4.2 },
@@ -249,13 +240,13 @@ export const koreanWarScript: ExperienceScript = {
             kind: 'explore',
             id: 'explore-seoul',
             environment: 'seoul-1945',
-            cast: [{ id: 'rhee', position: RHEE, facing: 0.25, pose: 'think' }],
-            prompt: 'Explore liberated Seoul: drag to look around and click the glowing markers.',
-            camera: { position: [26, 14, 46], target: [0, 7, -24] },
+            prompt: "Explore liberated Seoul, then speak with Syngman Rhee.",
+            camera: { position: [6, 14.5, 58], target: [0, 8.2, -27] },
             hotspots: [
                 {
                     id: 'gov-general',
-                    position: [0, 20, -80],
+                    position: [0, 25, -66],
+                    closeUp: { path: [[28, 25, -23]], lookPath: [[0, 18, -78]], duration: 1 },
                     label: 'The Government-General',
                     icon: '🏛',
                     title: 'The Surrender Ceremony',
@@ -263,7 +254,8 @@ export const koreanWarScript: ExperienceScript = {
                 },
                 {
                     id: 'gate',
-                    position: [0, 11, -26],
+                    position: [0, 9, -23],
+                    closeUp: { path: [[12, 10, 13]], lookPath: [[0, 9.6, -25]], duration: 1 },
                     label: 'Gwanghwamun',
                     icon: '⛩',
                     title: 'The Palace Gate',
@@ -271,7 +263,8 @@ export const koreanWarScript: ExperienceScript = {
                 },
                 {
                     id: 'parallel',
-                    position: [-10, 3.5, 16],
+                    position: [-12, 2.1, 14.4],
+                    closeUp: { path: [[-12, 5, 25]], lookPath: [[-13.25, 2.3, 14.7]], duration: 1 },
                     label: 'The 38th Parallel',
                     icon: '🗺',
                     title: 'A Line on a National Geographic Map',
@@ -279,7 +272,8 @@ export const koreanWarScript: ExperienceScript = {
                 },
                 {
                     id: 'taegukgi',
-                    position: [24, 11, 12],
+                    position: [12.5, 6, 4],
+                    closeUp: { path: [[12.3, 7.5, 18]], lookPath: [[13.85, 6.6, 4]], duration: 1 },
                     label: 'The Taegukgi',
                     icon: '🇰🇷',
                     title: 'A Flag Kept Hidden',
@@ -288,7 +282,8 @@ export const koreanWarScript: ExperienceScript = {
                 },
                 {
                     id: 'rhee',
-                    position: [0, 4.6, -6],
+                    position: [0, 2.2, -6],
+                    closeUp: { path: [[2.1, 5.5, 11.6]], lookPath: [[0, 4.27, -6]], duration: 1 },
                     label: 'Syngman Rhee',
                     icon: '👤',
                     title: 'The Old Exile',
@@ -302,25 +297,24 @@ export const koreanWarScript: ExperienceScript = {
             kind: 'choice',
             id: 'trusteeship-choice',
             environment: 'seoul-1945',
-            cast: [{ id: 'rhee', position: RHEE, facing: 0.3, pose: 'command' }],
-            title: 'Seoul · December 1945',
-            prompt: 'The Moscow Conference has decided: Korea will be ruled for up to five years by a trusteeship of America, the Soviet Union, Britain and China, then hold elections. Crowds are marching against it in Seoul.',
-            camera: { position: [9, 6, 12], target: [0, 4, -6] },
+            title: "Who should govern Korea?",
+            prompt: "The Allies propose up to five years of foreign supervision before a nationwide election. In Seoul, crowds demand independence now.",
+            camera: { position: [4.1, 6.5, 13], target: [0, 5.2, -6] },
             options: [
                 {
                     id: 'trusteeship',
                     label: 'Accept the Trusteeship',
                     icon: '🤝',
-                    description: 'Swallow the insult. Five more years of foreign supervision, but one Korea at the end, chosen by one vote across the whole peninsula.',
+                    description: "Accept temporary Allied rule and hold one election across the peninsula.",
                     effects: { diplomacy: 6, freedom: -2 },
                     flags: ['trusteeship'],
                     next: 'one-korea',
                 },
                 {
                     id: 'separate-gov', historical: true,
-                    label: 'Reject It',
+                    label: "Form a Southern Government",
                     icon: '✊',
-                    description: 'No more foreign rulers. If the Soviets will not leave the north, build a government in the south now.',
+                    description: "Reject Allied rule and form a government in the south, even if the north stays under Soviet control.",
                     effects: { freedom: 4, chaos: 6 },
                     flags: ['separate-gov'],
                     next: 'division',
@@ -333,13 +327,8 @@ export const koreanWarScript: ExperienceScript = {
             id: 'one-korea',
             environment: 'seoul-1945',
             next: 'ending',
-            cast: [
-                { id: 'rhee', position: [-5, 0, -8], facing: 0.4, pose: 'idle' },
-                { id: 'kim', position: [5, 0, -8], facing: -0.4, pose: 'idle' },
-            ],
             shots: [
-                { path: [[0, 8, 40], [0, 6, 10]], lookPath: [[0, 4, -8]], duration: 9 },
-                { path: [[0, 6, 10], [0, 40, 120]], lookPath: [[0, 4, -8], [0, 10, -60]], duration: 9 },
+                { path: [[5, 7.3, 15.5], [0.8, 6.1, 10.3], [0, 6.3, 13.2]], lookPath: [[0, 4.3, -5], [0, 3.8, -5], [0, 4.35, -5]], duration: 12, fov: 49 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Korean leaders from the left and the right accept the trusteeship, and the Joint Commission of American and Soviet officers keeps meeting instead of breaking up in 1947.', hold: 4.2 },
@@ -352,12 +341,8 @@ export const koreanWarScript: ExperienceScript = {
             id: 'division',
             environment: 'seoul-1945',
             next: 'truman',
-            cast: [
-                { id: 'kim', position: [0, 0, -14], facing: 0, pose: 'command' },
-            ],
             shots: [
-                { path: [[0, 40, 100], [0, 20, 40]], lookPath: [[0, 10, -60]], duration: 8 },
-                { path: [[0, 20, 40], [6, 6, 4]], lookPath: [[0, 6, -40], [0, 3.8, -14]], duration: 9 },
+                { path: [[1.3, 6.7, 15.3], [2.2, 5.6, 11.7], [0.8, 5.5, 9.5]], lookPath: [[1.4, 5.15, -4.5], [1.5, 4.75, -4.8], [-0.2, 4.04, -2.8]], duration: 14, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The trusteeship collapses. In 1948 there are two Koreas: the Republic of Korea under Rhee in the south, and the Democratic People\'s Republic under Kim Il-sung in the north. Each claims the whole peninsula.', hold: 4.4 },
@@ -369,12 +354,10 @@ export const koreanWarScript: ExperienceScript = {
         truman: {
             kind: 'cinematic',
             id: 'truman',
-            environment: 'washington-1917',
+            environment: 'seoul-1945',
             next: 'pusan-intro',
-            cast: [{ id: 'truman', position: TRUMAN, facing: 0, pose: 'command' }],
             shots: [
-                { path: [[0, 20, 40], [0, 6, -18]], lookPath: [[0, 14, -80], [0, 5, -44]], duration: 8 },
-                { path: [[0, 6, -18], [8, 5, -26]], lookPath: [[0, 4.5, -44]], duration: 8 },
+                { path: [[0.9, 6.8, 15], [-0.85, 5.7, 11.6]], lookPath: [[0.3, 4.72, -3.4], [-0.8, 4.2, -1.5]], duration: 12, fov: 49 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'In Washington, President Harry Truman decides within days that the invasion must be stopped. "If we let Korea down," he says, "the Soviets will keep right on going."', hold: 4.2 },
@@ -388,10 +371,8 @@ export const koreanWarScript: ExperienceScript = {
             id: 'pusan-intro',
             environment: 'busan-1950',
             next: 'pusan-battle',
-            cast: [{ id: 'rhee', position: [0, 0, 66], facing: Math.PI, pose: 'think' }],
             shots: [
-                { path: [[0, 60, 200], [0, 26, 110]], lookPath: [[0, 4, -40], [0, 4, -8]], duration: 8 },
-                { path: [[0, 26, 110], [6, 6, 54]], lookPath: [[0, 4, 20], [0, 3.6, 66]], duration: 8 },
+                { path: [[8, 12, 69], [6, 7.1, 58.8], [5.3, 5.6, 55.7]], lookPath: [[0, 5.7, 25], [2.4, 4.45, 41.3], [2.4, 4.02, 46.8]], duration: 13, fov: 49 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Pusan Perimeter, August 1950. Rhee\'s government has fled to Pusan, and hundreds of thousands of refugees fill the city. The line runs for about two hundred and thirty kilometres along the Naktong river and the mountains.', hold: 4.4 },
@@ -407,7 +388,7 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'busan-1950',
             next: 'ending',
             shots: [
-                { path: [[0, 10, 30], [0, 24, 120]], lookPath: [[0, 4, -20], [0, 4, 200]], duration: 9 },
+                { path: [[11, 10, 5], [8, 7, -4], [6.2, 6.7, -8]], lookPath: [[0, 3.7, -26], [-2, 3.9, -25], [-2.1, 3.5, -30.1]], duration: 11, fov: 52 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Naktong line breaks in September. American ships evacuate the last troops from Pusan harbour, along with Rhee and as many soldiers and civilians as they can carry.', hold: 4.2 },
@@ -421,7 +402,7 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'busan-1950',
             next: 'explore-incheon',
             shots: [
-                { path: [[0, 12, 80], [0, 40, 10]], lookPath: [[0, 4, -40], [0, 0, -120]], duration: 8 },
+                { path: [[13, 10, 25], [8, 7, 16], [5, 7, 11]], lookPath: [[-3.6, 2.3, -10], [-4.2, 2.6, -12]], duration: 11, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The perimeter holds. The North Korean army has bled itself white on the Naktong, and its supply lines now stretch back three hundred kilometres to the 38th parallel.', hold: 4 },
@@ -434,13 +415,13 @@ export const koreanWarScript: ExperienceScript = {
             kind: 'explore',
             id: 'explore-incheon',
             environment: 'incheon-1950',
-            cast: [{ id: 'macarthur', position: MAC_SHIP, facing: 0.57, pose: 'think' }],
-            prompt: 'Explore the approach to Incheon: drag to look around and click the glowing markers.',
-            camera: { position: [-66, 10, 134], target: [-78, 5, 60] },
+            prompt: "Survey Incheon from the fleet, then speak with MacArthur.",
+            camera: { position: [-77.4, 20, 198], target: [-76, 6.2, 80] },
             hotspots: [
                 {
                     id: 'tides',
-                    position: [20, 4, -56],
+                    position: [4, 1.3, -49],
+                    closeUp: { path: [[10, 9.4, -16]], lookPath: [[4.2, 2.4, -55]], duration: 1 },
                     label: 'The Mudflats',
                     icon: '🌊',
                     title: 'Ten-Metre Tides',
@@ -448,7 +429,8 @@ export const koreanWarScript: ExperienceScript = {
                 },
                 {
                     id: 'wolmido',
-                    position: [-90, 24, -20],
+                    position: [-90, 11.5, -18],
+                    closeUp: { path: [[-70, 15.4, 37]], lookPath: [[-92, 7, -17]], duration: 1 },
                     label: 'Wolmido',
                     icon: '🏝',
                     title: 'Moon Tip Island',
@@ -456,7 +438,8 @@ export const koreanWarScript: ExperienceScript = {
                 },
                 {
                     id: 'sea-wall',
-                    position: [40, 9, -76],
+                    position: [34, 5.7, -70],
+                    closeUp: { path: [[36, 8.4, -42]], lookPath: [[34.5, 4.85, -70]], duration: 1 },
                     label: 'The Sea Wall',
                     icon: '🪜',
                     title: 'Ladders, Not Beaches',
@@ -464,7 +447,8 @@ export const koreanWarScript: ExperienceScript = {
                 },
                 {
                     id: 'fleet',
-                    position: [60, 14, 170],
+                    position: [65, 10, 154],
+                    closeUp: { path: [[94, 21, 112]], lookPath: [[66, 5.4, 158]], duration: 1 },
                     label: 'The Fleet',
                     icon: '🚢',
                     title: 'Operation Chromite',
@@ -472,7 +456,8 @@ export const koreanWarScript: ExperienceScript = {
                 },
                 {
                     id: 'macarthur',
-                    position: [-80, 6.4, 112],
+                    position: [-82.1, 6.1, 167.6],
+                    closeUp: { path: [[-76.6, 8.6, 185]], lookPath: [[-82.1, 6.2, 167.6]], duration: 1 },
                     label: 'MacArthur',
                     icon: '⭐',
                     title: 'The American Caesar',
@@ -486,10 +471,9 @@ export const koreanWarScript: ExperienceScript = {
             kind: 'choice',
             id: 'incheon-choice',
             environment: 'incheon-1950',
-            cast: [{ id: 'macarthur', position: MAC_SHIP, facing: 0.64, pose: 'command' }],
-            title: 'The Decision · 23 August 1950',
-            prompt: 'The generals and admirals have argued for hours. Now MacArthur speaks for forty-five minutes without notes: "We shall land at Inchon, and I shall crush them."',
-            camera: { position: [-68, 8, 128], target: [-80, 5, 112] },
+            title: "Where should the UN strike?",
+            prompt: "The Navy doubts it can land at Incheon. MacArthur wants to surprise the North Korean army behind its lines.",
+            camera: { position: [-76, 9.6, 189], target: [-80, 6.6, 166.5] },
             options: [
                 {
                     id: 'inchon', historical: true,
@@ -504,7 +488,7 @@ export const koreanWarScript: ExperienceScript = {
                     id: 'breakout',
                     label: 'Break Out from Pusan',
                     icon: '🧭',
-                    description: 'The navy is right. Put the reinforcements into the perimeter and push north the hard way.',
+                    description: "Send reinforcements to Pusan and push north from the perimeter.",
                     effects: { diplomacy: 2, strength: 2 },
                     flags: ['breakout'],
                     next: 'slow-march',
@@ -518,7 +502,7 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'busan-1950',
             next: 'armistice',
             shots: [
-                { path: [[0, 8, 60], [0, 30, -40]], lookPath: [[0, 4, -100], [0, 4, -200]], duration: 9 },
+                { path: [[10, 7, -8], [13, 10, -22], [13, 11, -29]], lookPath: [[1, 3, -46], [0, 3.2, -61]], duration: 12, fov: 52 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The breakout from Pusan costs three months and tens of thousands of lives. The North Korean army falls back in good order, valley by valley, and reaches the 38th parallel intact.', hold: 4.2 },
@@ -532,8 +516,7 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'incheon-1950',
             next: 'yalu-choice',
             shots: [
-                { path: [[0, 30, 220], [0, 8, 90]], lookPath: [[0, 6, -60]], duration: 9 },
-                { path: [[0, 8, 90], [10, 6, 10]], lookPath: [[0, 8, -76], [0, 10, -110]], duration: 8 },
+                { path: [[8, 7, -28], [9, 5.7, -45.3], [4, 5.7, -56]], lookPath: [[1.2, 3.1, -68.7], [4.1, 3.9, -68.9], [5.4, 4.5, -70.3]], duration: 13, fov: 51 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Incheon, 15 September 1950. Wolmido falls in forty-five minutes on the morning tide. In the evening the Marines climb the sea walls into the city with ladders, and the enemy is taken completely by surprise.', hold: 4.4 },
@@ -546,25 +529,24 @@ export const koreanWarScript: ExperienceScript = {
             kind: 'choice',
             id: 'yalu-choice',
             environment: 'chosin-1950',
-            cast: [{ id: 'macarthur', position: MAC_NORTH, facing: 0.3, pose: 'command' }],
-            title: 'North Korea · October 1950',
-            prompt: 'China has warned, through the Indian ambassador in Beijing, that it will fight if the Americans approach its border. At Wake Island, MacArthur assured Truman the Chinese would not come, and if they did "there would be the greatest slaughter".',
-            camera: { position: [10, 7, 58], target: [0, 4.5, 40] },
+            title: "How far north should the UN go?",
+            prompt: "China warns it will intervene if UN troops near its border. MacArthur is convinced it will stay out.",
+            camera: { position: [1.3, 7.2, 48.4], target: [0.15, 5.2, 24.5] },
             options: [
                 {
                     id: 'halt',
-                    label: 'Halt at the Narrow Neck',
+                    label: "Halt at the Pyongyang–Wonsan Line",
                     icon: '✋',
-                    description: 'Stop at the narrowest point of Korea, from Pyongyang to Wonsan, as the British suggest, and leave a buffer zone along the Chinese border.',
+                    description: "Dig in across the peninsula and keep a buffer between UN troops and China.",
                     effects: { diplomacy: 6, strength: -2 },
                     flags: ['halt-neck'],
                     next: 'narrow-neck',
                 },
                 {
                     id: 'attack', historical: true,
-                    label: 'On to the Yalu',
+                    label: "Advance to the Yalu",
                     icon: '🎄',
-                    description: 'Finish the war. Drive to the Chinese border and have the boys home by Christmas.',
+                    description: "Push to the Chinese border and try to end the war before winter.",
                     effects: { strength: 4, chaos: 8 },
                     flags: ['to-the-yalu'],
                     next: 'china-enters',
@@ -577,9 +559,8 @@ export const koreanWarScript: ExperienceScript = {
             id: 'narrow-neck',
             environment: 'chosin-1950',
             next: 'ending',
-            cast: [{ id: 'macarthur', position: MAC_NORTH, facing: 0.3, pose: 'think' }],
             shots: [
-                { path: [[10, 7, 58], [0, 30, 120]], lookPath: [[0, 4.5, 40], [0, 10, -160]], duration: 9 },
+                { path: [[1.7, 6.8, 44.7], [2.7, 6.5, 39.3]], lookPath: [[0.1, 4.43, 23.7], [2, 4.26, 24.4]], duration: 10, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The UN armies dig in from Pyongyang to Wonsan. In Beijing, Mao has already ordered his troops across the Yalu, but with no Americans near the border, the Politburo argues and the attack is called off.', hold: 4.4 },
@@ -592,11 +573,8 @@ export const koreanWarScript: ExperienceScript = {
             id: 'china-enters',
             environment: 'chosin-1950',
             next: 'chosin-battle',
-            cast: [{ id: 'peng', position: [0, 0, -50], facing: 0, pose: 'command' }],
             shots: [
-                { path: [[0, 50, -260], [0, 20, -120]], lookPath: [[40, 0, -170], [0, 6, -50]], duration: 9 },
-                { path: [[0, 20, -120], [0, 7, -30]], lookPath: [[0, 4, -50]], duration: 8 },
-                { path: [[0, 7, -30], [7, 5, -36]], lookPath: [[0, 4.2, -50]], duration: 6 },
+                { path: [[6, 10, -24], [3, 6.6, -33.1], [1.3, 5.9, -37.2]], lookPath: [[0, 4.9, -54], [-0.38, 4.1, -47.7]], duration: 13, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'They were already there. Since 19 October, about two hundred thousand Chinese soldiers have crossed the Yalu at night, marching without lights and hiding in the forests by day. American air reconnaissance has seen almost nothing.', hold: 4.4 },
@@ -613,7 +591,7 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'chosin-1950',
             next: 'ending',
             shots: [
-                { path: [[0, 10, 90], [0, 30, -40]], lookPath: [[0, 4, -60], [40, 0, -170]], duration: 9 },
+                { path: [[11, 11, -46], [8.1, 8.8, -60.7]], lookPath: [[2.5, 4.6, -80.1], [0.5, 6.1, -79.4]], duration: 11, fov: 51 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Chinese Ninth Army Group is shattered in the snow, with more of its men lost to frostbite than to bullets. Peng pulls his armies back across the Yalu to save what is left.', hold: 4.2 },
@@ -627,7 +605,7 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'chosin-1950',
             next: 'nuke-choice',
             shots: [
-                { path: [[0, 20, -20], [0, 12, 120]], lookPath: [[0, 4, 40], [0, 2, 220]], duration: 9 },
+                { path: [[8, 9.6, 1], [6, 7.4, -6.2], [4.1, 7, -11]], lookPath: [[0, 3.2, -29], [0.3, 3.92, -34]], duration: 12, fov: 51 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Marines fight their way out to the port of Hungnam. Navy ships carry away a hundred thousand soldiers and nearly a hundred thousand Korean refugees, the largest sea evacuation of the war.', hold: 4.4 },
@@ -638,26 +616,25 @@ export const koreanWarScript: ExperienceScript = {
         'nuke-choice': {
             kind: 'choice',
             id: 'nuke-choice',
-            environment: 'washington-1917',
-            cast: [{ id: 'truman', position: TRUMAN, facing: 0, pose: 'think' }],
-            title: 'The White House · Spring 1951',
-            prompt: 'MacArthur has drawn up a list of targets in China. He has also written to a Republican congressman that "there is no substitute for victory", openly defying the President\'s policy.',
-            camera: { position: [7, 6, -26], target: [0, 4.4, -44] },
+            environment: 'seoul-1945',
+            title: "Truman’s decision",
+            prompt: "MacArthur wants to strike China and has publicly challenged the president’s orders.",
+            camera: { position: [1.9, 6.8, 16.9], target: [0.3, 5.25, -2.8] },
             options: [
                 {
                     id: 'nukes',
-                    label: 'Use the Bomb',
+                    label: "Authorize Atomic Strikes",
                     icon: '☢️',
-                    description: 'Give MacArthur what he wants: atomic strikes on the Chinese bases and supply lines in Manchuria.',
+                    description: "Authorize atomic strikes in Manchuria and risk drawing the Soviet Union into the war.",
                     effects: { strength: 6, chaos: 20, diplomacy: -12 },
                     flags: ['nukes'],
                     next: 'atomic',
                 },
                 {
                     id: 'fire-macarthur', historical: true,
-                    label: 'Fire MacArthur',
+                    label: "Relieve MacArthur",
                     icon: '📝',
-                    description: 'Civilians command the military. Relieve the most famous general in America, keep the war limited and seek a ceasefire.',
+                    description: "Replace the general, keep the fighting within Korea and pursue an armistice.",
                     effects: { diplomacy: 6, freedom: 3 },
                     flags: ['fire-macarthur'],
                     next: 'macarthur-fired',
@@ -668,10 +645,10 @@ export const koreanWarScript: ExperienceScript = {
         atomic: {
             kind: 'cinematic',
             id: 'atomic',
-            environment: 'chosin-1950',
+            environment: 'seoul-1945',
             next: 'ending',
             shots: [
-                { path: [[0, 20, 60], [0, 60, 160]], lookPath: [[0, 20, -200], [0, 40, -400]], duration: 10 },
+                { path: [[1.15, 6.7, 19.1], [0.65, 6.1, 17.5], [0.45, 6.15, 16.2]], lookPath: [[0.27, 5.64, -7.06]], duration: 12, fov: 47 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The first atomic bombs since Nagasaki fall on Manchuria in the spring of 1951. Stalin has had the bomb since 1949, and he is bound by treaty to defend China.', hold: 4.2 },
@@ -682,15 +659,14 @@ export const koreanWarScript: ExperienceScript = {
         'macarthur-fired': {
             kind: 'cinematic',
             id: 'macarthur-fired',
-            environment: 'washington-1917',
+            environment: 'seoul-1945',
             next: 'armistice',
-            cast: [{ id: 'truman', position: TRUMAN, facing: 0, pose: 'command' }],
             shots: [
-                { path: [[0, 6, -18], [8, 5, -26]], lookPath: [[0, 4.5, -44]], duration: 8 },
+                { path: [[-1.6, 6.7, 16], [0.6, 6.1, 10.6]], lookPath: [[0, 4.9, -3.8], [-0.6, 4.55, -1.5]], duration: 10, fov: 50 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'On 11 April 1951 Truman relieves MacArthur of his command. MacArthur comes home to a hero\'s welcome and tells Congress, "Old soldiers never die; they just fade away."', hold: 4.4 },
-                { speaker: 'The Chronicle', text: 'Truman\'s approval rating falls to the lowest of any president in modern polling. But the war stays inside Korea.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: "On 11 April 1951, Truman relieves MacArthur of his command. The decision costs Truman public support, but it keeps the war within Korea.", hold: 4.4 },
+                { speaker: 'The Chronicle', text: "MacArthur returns to a hero’s welcome and addresses Congress. He closes with a line from an old army song: “Old soldiers never die; they just fade away.”", hold: 3.8 },
             ],
         },
 
@@ -699,13 +675,9 @@ export const koreanWarScript: ExperienceScript = {
             id: 'armistice',
             environment: 'panmunjom-1953',
             next: 'ending',
-            cast: [
-                { id: 'peng', position: [-5, 0, -10], facing: 0.3, pose: 'idle' },
-                { id: 'kim', position: [5, 0, -10], facing: -0.3, pose: 'idle' },
-            ],
             shots: [
-                { path: [[0, 40, 120], [0, 14, 40]], lookPath: [[0, 4, -24]], duration: 9 },
-                { path: [[0, 14, 40], [0, 6, 10]], lookPath: [[0, 4, -10]], duration: 8 },
+                { path: [[6, 13, 44], [4, 8.2, 23]], lookPath: [[0, 5.9, -17], [0, 4.4, -18]], duration: 6, fov: 50 },
+                { path: [[2.4, 5.8, -3.7], [2, 4.9, -6.9]], lookPath: [[0, 2.55, -15]], duration: 5, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Panmunjom, 27 July 1953. After two years of talks, the armistice is signed in a hall built for the occasion. Kim Il-sung and Peng Dehuai countersign it later. Syngman Rhee refuses to sign at all.', hold: 4.4 },
@@ -748,8 +720,8 @@ export const koreanWarScript: ExperienceScript = {
         },
         {
             id: 'narrow-neck',
-            title: 'The Narrow Neck',
-            subtitle: 'The UN stops short of China · a war without Chinese armies',
+            title: "The Pyongyang–Wonsan Line",
+            subtitle: "The UN holds at Pyongyang and Wonsan · a northern state survives",
             icon: '✋',
             color: '#0E7490',
             priority: 10,
@@ -775,8 +747,8 @@ export const koreanWarScript: ExperienceScript = {
         },
         {
             id: 'atomic-war',
-            title: 'Fire on the Yalu',
-            subtitle: 'The bomb is used in Korea · the war spreads beyond it',
+            title: "War Beyond Korea",
+            subtitle: "Atomic strikes in Manchuria bring the Soviet Union into the war",
             icon: '☢️',
             color: '#7F1D1D',
             priority: 10,
@@ -789,7 +761,7 @@ export const koreanWarScript: ExperienceScript = {
         {
             id: 'armistice', historical: true,
             title: 'The 38th Parallel',
-            subtitle: 'The history you know: an armistice, and a line that never closed',
+            subtitle: "An armistice ends the fighting · the peninsula remains divided",
             icon: '🕊',
             color: '#047857',
             priority: 8,
