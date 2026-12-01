@@ -1,19 +1,20 @@
 /* World renderer: composes the stylized environments used by experience beats. */
 import { AiWorld } from '../ai/AiWorld';
-import { useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Environment, Html, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CovidWorld } from '../covid/CovidWorld';
-import type { EnvironmentId, Hotspot } from '../types';
+import type { Beat, EnvironmentId, Hotspot, Vec3 } from '../types';
 import { useCurrentBeat, useExperience } from '../store';
 import {
-    Banner, Bazaar, Citizens, CityWalls, Dome, Fire, GreatMosque, Houses,
-    Madrasah, Mausoleum, Minaret, PALETTE, Particles, Tents, Trees, mulberry32, sharedMats,
+    Banner, Bazaar, Citizens, CityWalls, Fire, GreatMosque,
+    Madrasah, Mausoleum, Minaret, PALETTE, Particles, Tents, Trees, mulberry32,
 } from './parts';
-import { pavingTexture } from './textures';
+import { groundNoise, pavingTexture } from './textures';
 import { SenateSquare1825, Assembly1825 } from './russia';
-import { SamarkandDetails } from './samarkandDetails';
+import { BasinRim, OtrarShelter, SamarkandDetails, SamarkandLandmarks, SetPieces, TimurCourt, TimurFigure, TimurSet } from './samarkandDetails';
 import { buildMarcher, figureMaterial } from './figures';
 import { Cast } from './HeroCharacter';
 import { MarengoField, ParisBastille, ParisTerror, ValmyField, Varennes } from './revolution';
@@ -268,6 +269,7 @@ const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'winte
 export function WorldScene({ environment }: { environment: EnvironmentId }) {
     if (environment === 'covid-hospital' || environment === 'covid-depot' || environment === 'covid-briefing') return <CovidWorld environment={environment} />;
     if (environment === 'ai-campus' || environment === 'ai-control' || environment === 'ai-datacenter') return <AiWorld environment={environment} />;
+    if (isTimurEnvironment(environment)) return <TimurWorld environment={environment} />;
     const env = ENV[environment];
     return (
         <group>
@@ -289,7 +291,7 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
             <ambientLight intensity={env.ambient * 0.45} />
             <directionalLight
                 position={env.sunPos}
-                intensity={environment === 'samarkand-dusk' ? 1.5 : environment === 'varennes' ? 0.7 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 1.3 : environment === 'compiegne' ? 1.2 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.5 : 2.1}
+                intensity={environment === 'varennes' ? 0.7 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 1.3 : environment === 'compiegne' ? 1.2 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.5 : 2.1}
                 color={env.sun}
                 castShadow
                 shadow-mapSize={[2048, 2048]}
@@ -313,12 +315,6 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
                 <Petrograd1917 interior={environment === 'smolny-1917'} />
             ) : environment === 'union-square-1991' || environment === 'union-hall-1991' ? (
                 <Union1991 hall={environment === 'union-hall-1991'} />
-            ) : environment === 'samarkand-day' || environment === 'samarkand-dusk' ? (
-                <Samarkand dusk={environment === 'samarkand-dusk'} />
-            ) : environment === 'winter-march' ? (
-                <WinterMarch />
-            ) : environment === 'great-wall' ? (
-                <GreatWallField />
             ) : environment === 'philadelphia' ? (
                 <Philadelphia />
             ) : environment === 'valley-forge' ? (
@@ -388,7 +384,7 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
             ) : environment === 'panmunjom-1953' ? (
                 <Panmunjom1953 />
             ) : (
-                <AnatoliaField />
+                null
             )}
             <HotspotMarkers />
             <SceneCast />
@@ -397,7 +393,7 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
 }
 
 // ─── Sky dome: vertical gradient shader ────────────────────────────────────
-function SkyDome({ top, horizon }: { top: string; horizon: string }) {
+function SkyDome({ top, horizon, haze = false }: { top: string; horizon: string; haze?: boolean }) {
     const material = useMemo(() => {
         return new THREE.ShaderMaterial({
             side: THREE.BackSide,
@@ -406,6 +402,7 @@ function SkyDome({ top, horizon }: { top: string; horizon: string }) {
             uniforms: {
                 topColor: { value: new THREE.Color(top) },
                 horizonColor: { value: new THREE.Color(horizon) },
+                haze: { value: haze ? 1 : 0 },
             },
             vertexShader: /* glsl */ `
                 varying vec3 vWorld;
@@ -417,15 +414,21 @@ function SkyDome({ top, horizon }: { top: string; horizon: string }) {
             fragmentShader: /* glsl */ `
                 uniform vec3 topColor;
                 uniform vec3 horizonColor;
+                uniform float haze;
                 varying vec3 vWorld;
                 void main() {
                     float h = clamp(vWorld.y / 320.0, 0.0, 1.0);
                     h = pow(h, 0.62);
-                    gl_FragColor = vec4(mix(horizonColor, topColor, h), 1.0);
+                    vec3 sky = mix(horizonColor, topColor, h);
+                    vec2 uv = vWorld.xz / 86.0;
+                    float hazeMask = sin(uv.x + uv.y * 0.55) + 0.65 * sin(uv.x * 1.7 - uv.y * 0.82);
+                    float wisps = smoothstep(0.4, 1.55, hazeMask) * (1.0 - smoothstep(0.34, 0.51, abs(h - 0.48)));
+                    sky = mix(sky, vec3(0.79, 0.84, 0.88), haze * wisps * 0.16);
+                    gl_FragColor = vec4(sky, 1.0);
                 }
             `,
         });
-    }, [top, horizon]);
+    }, [top, horizon, haze]);
     return (
         <mesh material={material}>
             <sphereGeometry args={[760, 24, 16]} />
@@ -434,7 +437,10 @@ function SkyDome({ top, horizon }: { top: string; horizon: string }) {
 }
 
 // ─── Terrain: gentle hills beyond the action radius, vertex-colored ────────
-function Terrain({ base, variant, winter, flat = false }: { base: string; variant: string; winter: boolean; flat?: boolean }) {
+function Terrain({ base, variant, winter, flat = false, detail = false }: {
+    base: string; variant: string; winter: boolean; flat?: boolean; detail?: boolean;
+}) {
+    const surface = useMemo(() => detail ? groundNoise('#f3eee4', [42, 42], 1405) : null, [detail]);
     const geom = useMemo(() => {
         const g = new THREE.PlaneGeometry(1100, 1100, 90, 90);
         g.rotateX(-Math.PI / 2);
@@ -472,7 +478,7 @@ function Terrain({ base, variant, winter, flat = false }: { base: string; varian
     }, [base, variant, winter, flat]);
     return (
         <mesh geometry={geom} receiveShadow>
-            <meshStandardMaterial vertexColors roughness={1} />
+            <meshStandardMaterial vertexColors map={surface} roughness={1} />
         </mesh>
     );
 }
@@ -525,63 +531,6 @@ function Clouds({ dark }: { dark: boolean }) {
     );
 }
 
-// ─── Samarkand, 1404 ───────────────────────────────────────────────────────
-function Samarkand({ dusk }: { dusk: boolean }) {
-    const paving = useMemo(() => pavingTexture([10, 10]), []);
-    return (
-        <group>
-            {/* paved Registan plaza */}
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]} receiveShadow>
-                <circleGeometry args={[27, 36]} />
-                <meshStandardMaterial map={paving} roughness={0.9} />
-            </mesh>
-            {/* central pool */}
-            <group position={[0, 0, 2]}>
-                <mesh position={[0, 0.25, 0]}>
-                    <cylinderGeometry args={[3.4, 3.6, 0.5, 18]} />
-                    <meshStandardMaterial map={pavingTexture([3, 1])} roughness={0.9} />
-                </mesh>
-                <mesh position={[0, 0.42, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-                    <circleGeometry args={[3.1, 18]} />
-                    <meshStandardMaterial color="#2a6f86" roughness={0.15} metalness={0.4} />
-                </mesh>
-            </group>
-
-            <SamarkandDetails dusk={dusk} />
-            <Madrasah position={[0, 0, -32]} domeColor={PALETTE.turquoise} />
-            <Madrasah position={[-34, 0, 6]} rotation={[0, Math.PI / 2.4, 0]} domeColor={PALETTE.lapis} />
-            <Madrasah position={[34, 0, 6]} rotation={[0, -Math.PI / 2.4, 0]} domeColor={PALETTE.gold} />
-            <GreatMosque position={[52, 0, -52]} rotation={[0, Math.PI / 4 + Math.PI, 0]} />
-            <Mausoleum position={[-48, 0, 42]} rotation={[0, Math.PI / 5, 0]} />
-            <Minaret height={20} position={[18, 0, 26]} />
-
-            <Houses count={150} innerRadius={44} outerRadius={88} />
-            <Bazaar position={[-4, 0, 30]} />
-            <Trees count={36} innerRadius={28} outerRadius={84} />
-            <Citizens count={42} radius={26} />
-            <CityWalls radius={96} />
-
-            <Banner position={[-14, 0, 12]} color={PALETTE.crimson} />
-            <Banner position={[14, 0, 12]} color={PALETTE.gold} />
-            <Banner position={[0, 0, -16]} color={PALETTE.crimson} />
-
-            {/* war council camp by the gate */}
-            <Tents position={[8, 0, 52]} count={8} color="#e8dcc0" />
-            <Fire position={[14, 0, 58]} scale={1.2} />
-            <Banner position={[20, 0, 54]} color={PALETTE.crimson} height={8} />
-
-            <Particles count={dusk ? 140 : 220} color={dusk ? '#caa3ff' : '#e8c987'} size={0.28} />
-            {dusk && (
-                <group>
-                    <Fire position={[-10, 0, 8]} scale={0.8} />
-                    <Fire position={[10, 0, 8]} scale={0.8} />
-                    <Stars />
-                </group>
-            )}
-        </group>
-    );
-}
-
 function Stars() {
     const positions = useMemo(() => {
         const rand = mulberry32(99);
@@ -603,228 +552,6 @@ function Stars() {
             </bufferGeometry>
             <pointsMaterial color="#ffffff" size={1.3} sizeAttenuation={false} transparent opacity={0.85} fog={false} />
         </points>
-    );
-}
-
-// ─── Winter march to Otrar ─────────────────────────────────────────────────
-function WinterMarch() {
-    return (
-        <group>
-            <Tents position={[-10, 0, -6]} count={15} color="#e8e4da" />
-            <Fire position={[2, 0, 4]} scale={1.4} />
-            <Fire position={[-18, 0, 10]} scale={1} />
-            <Fire position={[16, 0, -2]} scale={1} />
-            <Banner position={[0, 0, -2]} color={PALETTE.crimson} height={9} />
-            <Banner position={[-22, 0, 2]} color={PALETTE.crimson} />
-            <Trees count={30} innerRadius={38} outerRadius={130} snowy />
-            {/* frozen river */}
-            <mesh rotation={[-Math.PI / 2, 0, 0.4]} position={[34, 0.06, 30]}>
-                <planeGeometry args={[18, 280]} />
-                <meshStandardMaterial color="#b9d4e2" roughness={0.12} metalness={0.35} />
-            </mesh>
-            {/* river banks */}
-            <mesh rotation={[-Math.PI / 2, 0, 0.4]} position={[34, 0.03, 30]}>
-                <planeGeometry args={[24, 284]} />
-                <meshStandardMaterial color="#cfdde6" roughness={0.9} />
-            </mesh>
-            <MarchingColumn />
-            {/* supply sledges */}
-            {[[-44, -12], [-48, -4], [-52, 6]].map(([x, z], i) => (
-                <group key={i} position={[x, 0, z]} rotation={[0, 0.3, 0]}>
-                    <mesh position={[0, 0.55, 0]} castShadow>
-                        <boxGeometry args={[1.6, 0.9, 3]} />
-                        <meshStandardMaterial color="#6a5238" roughness={1} />
-                    </mesh>
-                    <mesh position={[0, 0.95, 0]}>
-                        <capsuleGeometry args={[0.55, 1.4, 4, 8]} />
-                        <meshStandardMaterial color="#d9d2c2" roughness={1} />
-                    </mesh>
-                    {[-0.7, 0.7].map((sx) => (
-                        <mesh key={sx} position={[sx, 0.12, 0]} rotation={[Math.PI / 2, 0, 0]}>
-                            <boxGeometry args={[0.12, 0.12, 3.4]} />
-                            <meshStandardMaterial color="#4e3a24" roughness={1} />
-                        </mesh>
-                    ))}
-                </group>
-            ))}
-            <Particles count={650} snow color="#ffffff" size={0.34} />
-        </group>
-    );
-}
-
-function MarchingColumn() {
-    const bodyRef = useRef<THREE.InstancedMesh>(null!);
-    const torchRef = useRef<THREE.InstancedMesh>(null!);
-    const dummy = useMemo(() => new THREE.Object3D(), []);
-    const geom = useMemo(() => buildMarcher(), []);
-    const mat = useMemo(() => figureMaterial(), []);
-    const count = 96;
-    const torchCount = Math.floor(count / 6);
-    const lanes = useMemo(() => {
-        const rand = mulberry32(31);
-        return Array.from({ length: count }, (_, i) => ({
-            lane: (i % 6) - 2.5,
-            offset: Math.floor(i / 6) * 3.1 + rand() * 1.5,
-            bob: rand() * Math.PI * 2,
-            scale: 0.92 + rand() * 0.16,
-        }));
-    }, []);
-    useFrame(({ clock }) => {
-        const t = clock.elapsedTime;
-        let torchI = 0;
-        lanes.forEach((u, i) => {
-            const z = ((u.offset + t * 2.1) % 130) - 85;
-            const x = u.lane * 2.5 - 32;
-            const bob = Math.abs(Math.sin(t * 5.2 + u.bob)) * 0.1;
-            const sway = Math.sin(t * 5.2 + u.bob) * 0.05;
-            dummy.position.set(x, bob, z);
-            dummy.rotation.set(0, 0, sway);
-            dummy.scale.setScalar(u.scale);
-            dummy.updateMatrix();
-            bodyRef.current.setMatrixAt(i, dummy.matrix);
-            if (i % 6 === 0 && torchI < torchCount) {
-                dummy.position.set(x + 0.45, 2.3 + bob, z);
-                const f = 1 + Math.sin(t * 9 + i) * 0.25;
-                dummy.scale.set(f * 0.8, f, f * 0.8);
-                dummy.rotation.set(0, t * 2 + i, 0);
-                dummy.updateMatrix();
-                torchRef.current.setMatrixAt(torchI++, dummy.matrix);
-            }
-        });
-        bodyRef.current.instanceMatrix.needsUpdate = true;
-        torchRef.current.count = torchI;
-        torchRef.current.instanceMatrix.needsUpdate = true;
-    });
-    return (
-        <group>
-            <instancedMesh ref={bodyRef} args={[geom, mat, count]} castShadow frustumCulled={false} />
-            <instancedMesh ref={torchRef} args={[undefined, undefined, torchCount]} frustumCulled={false}>
-                <coneGeometry args={[0.12, 0.4, 6]} />
-                <meshStandardMaterial color="#ffb347" emissive="#ff7a1a" emissiveIntensity={2.6} transparent opacity={0.95} depthWrite={false} />
-            </instancedMesh>
-        </group>
-    );
-}
-
-// ─── Great Wall battlefield (China campaign) ──────────────────────────────
-export function GreatWallField() {
-    const mats = sharedMats();
-    return (
-        <group>
-            <group position={[0, 0, -55]}>
-                <mesh position={[0, 6, 0]} material={mats.stone} castShadow>
-                    <boxGeometry args={[240, 12, 10]} />
-                </mesh>
-                {/* walkway parapets, both sides */}
-                {Array.from({ length: 30 }, (_, i) => (
-                    <group key={i}>
-                        <mesh position={[i * 8 - 116, 12.8, 4.4]} material={mats.stone}>
-                            <boxGeometry args={[4, 1.6, 1]} />
-                        </mesh>
-                        <mesh position={[i * 8 - 116, 12.8, -4.4]} material={mats.stone}>
-                            <boxGeometry args={[4, 1.6, 1]} />
-                        </mesh>
-                    </group>
-                ))}
-                {[-90, -30, 30, 90].map((x) => (
-                    <group key={x} position={[x, 0, 0]}>
-                        <mesh position={[0, 9, 0]} material={mats.stone} castShadow>
-                            <boxGeometry args={[14, 18, 14]} />
-                        </mesh>
-                        {/* pagoda-style double roof */}
-                        <mesh position={[0, 19, 0]}>
-                            <coneGeometry args={[11, 3, 4]} />
-                            <meshStandardMaterial color="#5e3a2a" roughness={0.9} flatShading />
-                        </mesh>
-                        <mesh position={[0, 21.6, 0]} material={mats.stone}>
-                            <boxGeometry args={[7, 3, 7]} />
-                        </mesh>
-                        <mesh position={[0, 24, 0]}>
-                            <coneGeometry args={[6, 2.6, 4]} />
-                            <meshStandardMaterial color="#5e3a2a" roughness={0.9} flatShading />
-                        </mesh>
-                        {/* arrow slit windows */}
-                        {[-3.5, 0, 3.5].map((wx) => (
-                            <mesh key={wx} position={[wx, 10, 7.05]}>
-                                <boxGeometry args={[1, 2.4, 0.2]} />
-                                <meshStandardMaterial color="#1c140c" roughness={1} />
-                            </mesh>
-                        ))}
-                        {/* Ming banner */}
-                        <Banner position={[5, 21, 5]} color="#3f5f8f" height={6} />
-                    </group>
-                ))}
-            </group>
-            <Tents position={[-20, 0, 70]} count={10} color="#e8dcc0" />
-            <Banner position={[-30, 0, 66]} color={PALETTE.crimson} height={9} />
-            <Banner position={[30, 0, 66]} color={PALETTE.crimson} height={9} />
-            <Fire position={[-12, 0, 76]} scale={1.2} />
-            <Trees count={18} innerRadius={95} outerRadius={160} />
-            <Particles count={200} color="#d9c089" size={0.3} />
-        </group>
-    );
-}
-
-// ─── Anatolian fortress field (Gates of Europe campaign) ──────────────────
-export function AnatoliaField() {
-    const mats = sharedMats();
-    return (
-        <group>
-            <group position={[0, 0, -60]}>
-                <mesh position={[0, 4, 0]} material={mats.brickDark}>
-                    <cylinderGeometry args={[46, 60, 8, 24]} />
-                </mesh>
-                <group position={[0, 8, 0]}>
-                    {Array.from({ length: 10 }, (_, i) => {
-                        const a = (i / 10) * Math.PI * 2;
-                        return (
-                            <group key={i} position={[Math.cos(a) * 30, 0, Math.sin(a) * 30]}>
-                                <mesh position={[0, 6, 0]} material={mats.stone} castShadow>
-                                    <cylinderGeometry args={[3.4, 4, 12, 8]} />
-                                </mesh>
-                                <mesh position={[0, 12.6, 0]}>
-                                    <coneGeometry args={[3.8, 2.6, 8]} />
-                                    <meshStandardMaterial color="#7a4a3a" roughness={0.9} flatShading />
-                                </mesh>
-                            </group>
-                        );
-                    })}
-                    <mesh position={[0, 4, 0]} material={mats.stone}>
-                        <cylinderGeometry args={[30.5, 30.5, 8, 24, 1, true]} />
-                    </mesh>
-                    {/* keep with crescent banner */}
-                    <mesh position={[0, 9, 0]} material={mats.stone} castShadow>
-                        <boxGeometry args={[16, 18, 16]} />
-                    </mesh>
-                    {[-5, 0, 5].map((wx) => (
-                        <mesh key={wx} position={[wx, 12, 8.05]}>
-                            <boxGeometry args={[1.4, 3, 0.2]} />
-                            <meshStandardMaterial color="#1c140c" roughness={1} />
-                        </mesh>
-                    ))}
-                    <Dome radius={4} drumHeight={2} position={[0, 18, 0]} color="#3a7d5c" />
-                    <Banner position={[10, 18, 0]} color="#1f6f50" height={8} />
-                </group>
-            </group>
-            {/* cypress trees dotting the hills */}
-            {[[-70, 30], [-85, 10], [75, 25], [90, -5], [60, 50], [-60, 55]].map(([x, z], i) => (
-                <group key={i} position={[x, 0, z]}>
-                    <mesh position={[0, 3.2, 0]} castShadow>
-                        <coneGeometry args={[1.1, 6.4, 7]} />
-                        <meshStandardMaterial color="#2a4435" roughness={1} flatShading />
-                    </mesh>
-                    <mesh position={[0, 0.3, 0]}>
-                        <cylinderGeometry args={[0.14, 0.2, 0.6, 5]} />
-                        <meshStandardMaterial color="#4e3826" roughness={1} />
-                    </mesh>
-                </group>
-            ))}
-            <Tents position={[-24, 0, 72]} count={12} color="#e8dcc0" />
-            <Banner position={[-34, 0, 70]} color={PALETTE.crimson} height={9} />
-            <Fire position={[-14, 0, 80]} scale={1.2} />
-            <Trees count={16} innerRadius={100} outerRadius={170} />
-            <Particles count={180} color="#dcc18d" size={0.3} />
-        </group>
     );
 }
 
@@ -851,17 +578,20 @@ function SceneCast() {
 function HotspotMarkers() {
     const beat = useCurrentBeat();
     const union = useExperience(s => s.script?.chapterId === 'ussr-collapse');
+    const timur = useExperience(s => s.script?.chapterId === 'timur-legacy');
+    const active = useExperience(s => s.activeHotspotId);
     if (beat?.kind !== 'explore') return null;
+    if (timur && active) return null;
     return (
         <group>
             {beat.hotspots.filter(h => !union || !h.advancesTo).map((h) => (
-                <HotspotMarker key={h.id} hotspot={h} />
+                <HotspotMarker key={h.id} hotspot={h} timur={timur} />
             ))}
         </group>
     );
 }
 
-function HotspotMarker({ hotspot }: { hotspot: Hotspot }) {
+function HotspotMarker({ hotspot, timur }: { hotspot: Hotspot; timur: boolean }) {
     const visited = useExperience((s) => s.visitedHotspots.includes(hotspot.id));
     const open = useExperience((s) => s.openHotspot);
     const visit = useExperience((s) => s.visitHotspot);
@@ -869,9 +599,9 @@ function HotspotMarker({ hotspot }: { hotspot: Hotspot }) {
     const ringRef = useRef<THREE.Mesh>(null!);
     useFrame(({ clock }) => {
         const t = clock.elapsedTime;
-        gemRef.current.position.y = hotspot.position[1] + 4 + Math.sin(t * 2) * 0.4;
+        gemRef.current.position.y = hotspot.position[1] + (timur ? 1.6 : 4) + Math.sin(t * 2) * 0.35;
         gemRef.current.rotation.y = t * 1.2;
-        const s = 1 + Math.sin(t * 2.4) * 0.18;
+        const s = 1 + Math.sin(t * 2.4) * (timur ? 0.08 : 0.18);
         ringRef.current.scale.set(s, s, s);
     });
     const color = hotspot.advancesTo ? '#ffb83d' : visited ? '#6dd5c8' : '#4cc3ff';
@@ -888,16 +618,16 @@ function HotspotMarker({ hotspot }: { hotspot: Hotspot }) {
                 onPointerOver={() => (document.body.style.cursor = 'pointer')}
                 onPointerOut={() => (document.body.style.cursor = 'auto')}
             >
-                <octahedronGeometry args={[1.1, 0]} />
+                <octahedronGeometry args={[timur ? 0.7 : 1.1, 0]} />
                 <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.9} transparent opacity={0.92} />
             </mesh>
             <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.12, 0]}>
                 <ringGeometry args={[1.6, 2.1, 32]} />
-                <meshBasicMaterial color={color} transparent opacity={0.5} side={THREE.DoubleSide} />
+                <meshBasicMaterial color={color} transparent opacity={timur ? 0.28 : 0.5} side={THREE.DoubleSide} />
             </mesh>
             {/* zIndexRange keeps labels under the HUD panels (z-30); the label is a real button so
                 players can click the name, not only the small gem under it. */}
-            <Html center position={[0, hotspot.position[1] + 6.6, 0]} zIndexRange={[20, 0]}>
+            {!timur && <Html center position={[0, hotspot.position[1] + (timur ? 3.8 : 6.6), 0]} zIndexRange={[20, 0]}>
                 <button
                     type="button"
                     onClick={(e) => {
@@ -919,7 +649,644 @@ function HotspotMarker({ hotspot }: { hotspot: Hotspot }) {
                 >
                     {hotspot.icon ? `${hotspot.icon} ` : ''}{hotspot.label}
                 </button>
-            </Html>
+            </Html>}
         </group>
     );
+}
+
+type TimurEnvironment = 'samarkand-day' | 'samarkand-dusk' | 'winter-march' | 'great-wall' | 'anatolia';
+const isTimurEnvironment = (id: EnvironmentId): id is TimurEnvironment =>
+    id === 'samarkand-day' || id === 'samarkand-dusk' || id === 'winter-march' || id === 'great-wall' || id === 'anatolia';
+
+function TimurWorld({ environment }: { environment: TimurEnvironment }) {
+    const beat = useCurrentBeat();
+    const phase = useExperience(s => s.phase);
+    const ending = useExperience(s => s.ending?.id);
+    const narrationIndex = useExperience(s => s.narrationIndex);
+    const city = environment === 'samarkand-day' || environment === 'samarkand-dusk';
+    const sword = ending === 'unified-succession-by-sword';
+    const frontierRetreat = beat?.id === 'east-defeat' && narrationIndex === 0;
+    const stage = phase === 'ending' ? ending === 'immortal-emir' ? 'great-wall' :
+        ending === 'western-campaign' || sword ? 'anatolia' : ending === 'unified-succession' ? 'samarkand-day' : 'winter-march'
+        : frontierRetreat ? 'great-wall' : environment;
+    const env = ENV[stage];
+    const dusk = stage === 'samarkand-dusk';
+    const id = phase === 'ending' ? ending ?? 'historical-fragmentation' : beat?.id ?? 'intro';
+    const bedside = id === 'otrar-choice' || id === 'otrar-death';
+    const viewWidth = useThree(s => s.size.width);
+    const shadows = viewWidth >= 768 && navigator.hardwareConcurrency > 4;
+
+    if (phase === 'loading') return null;
+    return <group>
+        <fog attach="fog" args={[env.fog, 95, 320]} />
+        <SkyDome top={bedside ? '#162434' : dusk ? '#3c455d' : env.skyTop}
+            horizon={bedside ? '#687c94' : dusk ? '#a58a7b' : env.skyHorizon} haze={!bedside} />
+        <mesh position={env.disc.pos}>
+            <sphereGeometry args={[env.disc.size * 0.65, 16, 12]} />
+            <meshBasicMaterial color={env.disc.color} fog={false} />
+        </mesh>
+        <hemisphereLight args={[dusk ? '#c8d3ec' : '#dce9f1', env.ground, bedside ? 0.72 : dusk ? 1.22 : 1.52]} />
+        <directionalLight position={env.sunPos} intensity={bedside ? 0.7 : dusk ? 2.2 : 2.35} color={dusk ? '#ffcb97' : env.sun}
+            castShadow={shadows} shadow-mapSize={[1024, 1024]} shadow-normalBias={0.05}
+            shadow-camera-left={-88} shadow-camera-right={88} shadow-camera-top={88} shadow-camera-bottom={-88} />
+        <Terrain base={env.ground} variant={env.groundVar} winter={stage === 'winter-march'} detail />
+        {!bedside && <TimurHorizon cold={stage === 'winter-march'} />}
+        {dusk && <Stars />}
+        {stage === 'samarkand-day' || stage === 'samarkand-dusk' ? <Samarkand dusk={dusk} id={id} />
+            : stage === 'winter-march' ? <WinterMarch id={id} />
+            : stage === 'great-wall' ? <GreatWallField victory={id === 'beijing-falls' || id === 'immortal-emir'} retreat={frontierRetreat} />
+            : <AnatoliaField id={id} />}
+        {city && <TimurCast beat={beat} />}
+        {!city && beat?.kind === 'battle' && <TimurFigure outfit="emir" gesture="command" position={[-35, 0, 30]} facing={0.35} scale={2.5} />}
+        <HotspotMarkers />
+        {phase === 'ending' && <TimurEndingCamera ending={ending} />}
+    </group>;
+}
+
+function TimurHorizon({ cold }: { cold: boolean }) {
+    const geometry = useMemo(() => {
+        const steps = 192;
+        const bands = [0, 0.2, 0.46, 0.68, 1];
+        const positions: number[] = [];
+        const colors: number[] = [];
+        const indices: number[] = [];
+        const foreground = new THREE.Color(cold ? '#748d9e' : '#78877e');
+        const distant = new THREE.Color(cold ? '#a4b4c2' : '#99a29a');
+        const upper = new THREE.Color(cold ? '#d5e0e9' : '#a4a89a');
+        const shade = new THREE.Color();
+        for (let layer = 0; layer < 2; layer++) {
+            const first = positions.length / 3;
+            for (let i = 0; i <= steps; i++) {
+                const angle = i / steps * Math.PI * 2;
+                const a = angle + layer * 0.44;
+                const wave = Math.sin(a * 5) * 0.34 + Math.sin(a * 9 + 1.2) * 0.14;
+                const shoulders = 0.51 + Math.sin(a * 13 + 0.9) * 0.3 + Math.cos(a * 31 + 1.3) * 0.13;
+                const height = 12 + (cold ? 38 : 29) * Math.max(0.19, 0.72 + wave + shoulders * 0.72);
+                for (let row = 0; row < bands.length; row++) {
+                    const u = bands[row];
+                    const r = 145 + layer * 62 + u * 82 + wave * 15 + Math.sin(a * 11) * 3;
+                    const vertical = [0, 0.4, 1, 0.53, 0.11][row];
+                    const y = 2 + height * vertical + (cold ? 10 : 3) * u;
+                    positions.push(Math.cos(angle) * r, y, Math.sin(angle) * r);
+                    const dust = cold ? THREE.MathUtils.smoothstep(y, 25 + shoulders * 9, 43) * 0.87 : vertical * 0.43;
+                    shade.copy(layer === 0 ? foreground : distant).lerp(upper, dust);
+                    shade.multiplyScalar(0.88 + 0.12 * Math.sin(a * 31 + u * 1.8) + vertical * 0.14);
+                    colors.push(shade.r, shade.g, shade.b);
+                    if (i < steps && row < bands.length - 1) {
+                        const j = first + i * bands.length + row;
+                        indices.push(j, j + 1, j + bands.length, j + 1, j + bands.length + 1, j + bands.length);
+                    }
+                }
+            }
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+        g.setIndex(indices);
+        g.computeVertexNormals();
+        return g;
+    }, [cold]);
+    useEffect(() => () => geometry.dispose(), [geometry]);
+    return <mesh geometry={geometry}>
+        <meshBasicMaterial vertexColors side={THREE.DoubleSide} />
+    </mesh>;
+}
+
+function Samarkand({ dusk, id }: { dusk: boolean; id: string }) {
+    const paving = useMemo(() => pavingTexture([7, 7]), []);
+    const court = ['explore-city', 'council-choice', 'consolidate-cinematic', 'heir-choice', 'khan-crisis', 'khan-crisis-pir', 'khan-crisis-council', 'succession-golden',
+        'unified-succession'].includes(id);
+    const aftermath = id === 'succession-collapse';
+    return <group>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]} receiveShadow>
+            <circleGeometry args={[28, 48]} />
+            <meshStandardMaterial map={paving} color="#dcc9a9" roughness={0.95} />
+        </mesh>
+        <BasinRim />
+        <SamarkandDetails dusk={dusk} />
+        <Madrasah position={[0, 0, -32]} domeColor={PALETTE.turquoise} />
+        <Madrasah position={[-34, 0, 6]} rotation={[0, Math.PI / 2.4, 0]} domeColor={PALETTE.lapis} />
+        <Madrasah position={[34, 0, 6]} rotation={[0, -Math.PI / 2.4, 0]} domeColor="#437c74" />
+        <GreatMosque position={[52, 0, -52]} rotation={[0, -Math.PI / 4, 0]} />
+        <Mausoleum position={[-48, 0, 42]} rotation={[0, Math.PI / 5, 0]} />
+        <Minaret height={22} position={[37, 0, 34]} />
+        <SamarkandLandmarks />
+        {!aftermath && <Bazaar position={[-12, 0, 29]} />}
+        <Trees count={26} innerRadius={46} outerRadius={86} />
+        {!aftermath && <Citizens count={36} radius={24} />}
+        <CityWalls radius={96} />
+        <Banner position={[-14, 0, 12]} color="#8c344b" />
+        <Banner position={[14, 0, 12]} color="#b78851" />
+        <Tents position={[-18, 0, 57]} count={5} color="#ac9072" />
+        {court && <TimurCourt position={[0, 0.07, 47]} />}
+        {aftermath && <AbandonedRoad position={[1, 0, 15]} />}
+        <Particles count={dusk ? 70 : 105} color={dusk ? '#e1cba4' : '#edcf94'} size={0.16} />
+    </group>;
+}
+
+function TimurCast({ beat }: { beat: Beat | null | undefined }) {
+    if (!beat || beat.kind === 'ending' || beat.kind === 'battle') return null;
+    return <group>{beat.cast?.map(character => {
+        const outfit = character.id === 'timur' ? 'emir' : character.id === 'shahrukh' ? 'prince' : character.id === 'pir-muhammad' ? 'rider' : 'scholar';
+        return <TimurFigure key={character.id} position={character.position} facing={character.facing}
+            outfit={outfit} scale={beat.kind === 'explore' ? 1.16 : 1.48}
+            gesture={outfit === 'scholar' ? 'read' : character.pose === 'command' ? 'command' : 'listen'} />;
+    })}</group>;
+}
+
+function TimurEndingCamera({ ending }: { ending?: string }) {
+    const time = useRef(0);
+    const target = useRef(new THREE.Vector3());
+    useFrame(({ camera, size }, dt) => {
+        time.current += Math.min(dt, 0.08);
+        const drift = Math.sin(time.current * 0.11) * 3;
+        if (ending === 'immortal-emir') {
+            camera.position.set(30 + drift, 38, -73); target.current.set(5, 8, -129);
+        } else if (ending === 'western-campaign') {
+            camera.position.set(41 + drift, 27, -33); target.current.set(104, 9, -76);
+        } else if (ending === 'unified-succession-by-sword') {
+            camera.position.set(17 + drift, 19, -15); target.current.set(0, 11, -54);
+        } else if (ending === 'unified-succession') {
+            camera.position.set(17 + drift, 21, 37); target.current.set(0, 11, -24);
+        } else {
+            camera.position.set(-8 + drift, 9, 22); target.current.set(18, 2, -23);
+        }
+        camera.lookAt(target.current);
+        if (camera instanceof THREE.PerspectiveCamera && size.width && size.height) {
+            const portrait = size.width < 768 && size.width < size.height;
+            const y = size.height * (portrait ? 0.27 : 0.23);
+            if (camera.view?.fullWidth !== size.width || camera.view?.fullHeight !== size.height || camera.view?.offsetY !== y) {
+                camera.fov = portrait ? 63 : 56;
+                camera.setViewOffset(size.width, size.height, 0, y, size.width, size.height);
+            }
+        }
+    });
+    return null;
+}
+
+const riverCenter = (z: number) => 30 + 12 * Math.sin(z * 0.027) + 5 * Math.sin(z * 0.071 + 1);
+const riverWidth = (z: number) => 9.5 + 2.4 * Math.cos(z * 0.063) + 1.1 * Math.sin(z * 0.11);
+
+function makeWinterRiver() {
+    const random = mulberry32(5312);
+    const layers = [1.43, 1.2, 1].map((factor, layer) => {
+        const strip = new THREE.PlaneGeometry(2, 1, 7, 85).rotateX(-Math.PI / 2);
+        const vertices = strip.attributes.position;
+        for (let i = 0; i < vertices.count; i++) {
+            const z = vertices.getZ(i) * 292;
+            vertices.setXYZ(i, riverCenter(z) + vertices.getX(i) * riverWidth(z) * factor,
+                0.052 + layer * 0.032 + Math.sin(z * 0.09) * 0.008, z);
+        }
+        strip.computeVertexNormals();
+        const geometry = strip.toNonIndexed();
+        strip.dispose();
+        const color = new Float32Array(geometry.attributes.position.count * 3);
+        const base = new THREE.Color(['#bccad4', '#a0b4c3', '#6e9bae'][layer]);
+        const pale = new THREE.Color('#d6e2e7');
+        const tint = new THREE.Color();
+        for (let i = 0; i < color.length; i += 9) {
+            tint.copy(base).lerp(pale, random() * 0.24);
+            for (let k = 0; k < 9; k += 3) tint.toArray(color, i + k);
+        }
+        geometry.setAttribute('color', new THREE.BufferAttribute(color, 3));
+        return geometry;
+    });
+    const cracks = new SetPieces();
+    for (let i = 0; i < 55; i++) {
+        const z = random() * 230 - 115;
+        const x = riverCenter(z) + (random() - 0.5) * 15;
+        const sign = i % 2 === 0 ? 1 : -1;
+        const a: Vec3 = [x, 0.151, z], b: Vec3 = [x + sign * 1.6, 0.152, z + 0.6], c: Vec3 = [x + sign * 2.9, 0.152, z + 3];
+        cracks.rod('#b4cbd4', a, b, 0.034);
+        cracks.rod('#b4cbd4', b, c, 0.024);
+    }
+    layers.push(cracks.finish());
+    const geometry = mergeGeometries(layers);
+    layers.forEach(layer => layer.dispose());
+    if (!geometry) throw new Error('Unable to merge the Syr Darya');
+    return geometry;
+}
+
+function riverBanks() {
+    const set = new SetPieces();
+    const random = mulberry32(502);
+    for (let i = 0; i < 80; i++) {
+        const z = (random() - 0.5) * 260;
+        const side = i % 2 ? -1 : 1;
+        const x = riverCenter(z) + side * (riverWidth(z) + random() * 3.4);
+        set.add(i % 3 ? '#d2dce4' : '#82919b', new THREE.DodecahedronGeometry(1, 0), [x, 0.05, z],
+            [0, random() * Math.PI, 0], [0.3 + random() * 1.6, 0.1 + random() * 0.37, 0.65 + random() * 2]);
+    }
+    for (let i = 0; i < 58; i++) {
+        const z = (random() - 0.5) * 205;
+        const x = (i % 3 === 0 ? riverCenter(z) + 18 + random() * 28 : -50 - random() * 53) + Math.sin(z * 0.09) * 8;
+        const h = 2.4 + random() * random() * 9;
+        set.cylinder('#5b514f', h * 0.025, h * 0.06, h * 0.56, [x, h * 0.28, z], 6);
+        for (let layer = 0; layer < 5; layer++) {
+            const span = h * (0.31 - layer * 0.044);
+            const tilt = (random() - 0.5) * 0.31;
+            const y = h * (0.38 + 0.135 * layer);
+            set.add(layer % 2 ? '#314d50' : '#3b5357', new THREE.ConeGeometry(span, h * 0.42, 7),
+                [x + tilt, y, z], [tilt, layer, -tilt], [1, 1, 0.77]);
+            set.add('#b9c8d2', new THREE.ConeGeometry(span * 0.83, h * 0.31, 7),
+                [x + tilt + 0.14, y + h * 0.063, z - 0.14], [tilt, layer, -tilt], [1, 1, 0.73]);
+        }
+    }
+    return set.finish();
+}
+
+function makeAbandonedRoad() {
+    const set = new SetPieces();
+    const random = mulberry32(1988);
+    for (let i = 0; i < 17; i++) {
+        const x = (random() - 0.5) * 14;
+        const z = -random() * 29;
+        if (i % 5 === 0) {
+            set.rod('#564439', [x - 2, 0.18, z + 1], [x + 2, 0.37, z - 1], 0.08);
+            set.box('#86505a', [2.2, 0.12, 1.14], [x + 1.21, 0.16, z + 0.06], [0, -0.4, 0]);
+            set.box('#b98b54', [0.11, 0.07, 1.06], [x + 2.09, 0.22, z + 0.38], [0, -0.4, 0]);
+        } else {
+            set.add(i % 2 ? '#626268' : '#84684b', new THREE.CylinderGeometry(0.56, 0.56, 0.15, 9),
+                [x, 0.16, z], [0, i, Math.PI * 0.42], [1, 1, 0.72]);
+            set.orb('#ae955b', [0.17, 0.083, 0.16], [x, 0.36, z]);
+        }
+    }
+    return set.finish();
+}
+
+function AbandonedRoad({ position }: { position: Vec3 }) {
+    return <group position={position}><TimurSet build={makeAbandonedRoad} /></group>;
+}
+
+function makeWagon() {
+    const set = new SetPieces();
+    for (const x of [-0.78, 0.78]) {
+        set.rod('#694e3e', [x, 0.19, -1.8], [x, 0.19, 1.73], 0.11);
+        set.rod('#694e3e', [x, 0.19, 1.73], [x, 0.63, 2.18], 0.105);
+        for (const z of [-1.08, 1.08]) set.rod('#6c5d49', [x, 0.19, z], [x, 0.68, z], 0.08);
+    }
+    set.box('#775c48', [1.78, 0.24, 2.86], [0, 0.62, 0]);
+    for (const [x, z, color] of [[-0.43, -0.4, '#887368'], [0.42, -0.14, '#ab9476'], [0.13, 0.77, '#a3968a']] as const) {
+        set.orb(color, [0.45, 0.48, 0.81], [x, 0.89, z], [0, x * 0.7, -0.1]);
+        set.rod('#624c3c', [x - 0.32, 0.96, z - 0.16], [x + 0.32, 1.34, z - 0.16], 0.052);
+    }
+    return set.finish();
+}
+
+function WinterMarch({ id }: { id: string }) {
+    const bedside = id === 'otrar-choice' || id === 'otrar-death';
+    const tent = bedside || id === 'east-march';
+    const abandoned = id === 'east-defeat' || id === 'historical-fragmentation';
+    return <group>
+        <TimurSet build={makeWinterRiver} />
+        <TimurSet build={riverBanks} />
+        <Tents position={[-2, 0, -24]} count={4} color={abandoned ? '#827d76' : '#a89b87'} />
+        {!abandoned && <Fire position={[-15, 0, 7]} scale={bedside ? 0.53 : 0.84} />}
+        {tent && <OtrarShelter lastNight={id === 'otrar-death'} />}
+        {!bedside && <>
+            <TimurColumn retreat={abandoned} />
+            <group position={[-18, 0, -15]} rotation={[0, 0.32, 0]}><TimurSet build={makeWagon} /></group>
+            <group position={[-20, 0, -21]} rotation={[0, -0.23, 0]}><TimurSet build={makeWagon} /></group>
+            {abandoned ? <AbandonedRoad position={[-25, 0, 0]} /> : <Banner position={[-21, 0, -10]} color="#8e4052" height={6} />}
+        </>}
+        <Particles count={bedside ? 75 : 370} snow color="#eef3fa" size={0.23} />
+    </group>;
+}
+
+function TimurColumn({ retreat = false, coastal = false }: { retreat?: boolean; coastal?: boolean }) {
+    const body = useRef<THREE.InstancedMesh>(null);
+    const boots = useRef<THREE.InstancedMesh>(null);
+    const flames = useRef<THREE.InstancedMesh>(null);
+    const mountedAt = useRef<number | null>(null);
+    const dummy = useMemo(() => new THREE.Object3D(), []);
+    const geometry = useMemo(() => {
+        const mesh = buildMarcher();
+        const colors = mesh.getAttribute('color');
+        const tint = new THREE.Color();
+        // The shared march model carries an extra sRGB conversion for the older light rig.
+        for (let i = 0; i < colors.count; i++) {
+            tint.fromBufferAttribute(colors, i).convertLinearToSRGB();
+            colors.setXYZ(i, tint.r, tint.g, tint.b);
+        }
+        return mesh;
+    }, []);
+    const material = useMemo(figureMaterial, []);
+    useEffect(() => () => { geometry.dispose(); material.dispose(); }, [geometry, material]);
+    const lanes = useMemo(() => {
+        const rand = mulberry32(31);
+        return Array.from({ length: retreat ? 19 : 58 }, (_, i) => ({
+            lane: (i % 4 - 1.5) * 2.4 + (rand() - 0.5) * (retreat ? 4 : 1.2),
+            offset: Math.floor(i / 4) * (retreat ? 7 : 3.6) + rand() * 2,
+            phase: rand() * Math.PI * 2,
+            scale: 0.82 + rand() * 0.26,
+        }));
+    }, [retreat]);
+    useFrame(({ clock }) => {
+        if (!body.current || !boots.current || !flames.current) return;
+        mountedAt.current ??= clock.elapsedTime;
+        const t = clock.elapsedTime - mountedAt.current;
+        let torch = 0;
+        lanes.forEach((u, i) => {
+            const advance = retreat ? -0.88 : 1.59;
+            const track = THREE.MathUtils.euclideanModulo(u.offset + t * advance, 115);
+            const z = coastal ? track - 36 : track - 75;
+            const x = (coastal ? -16 : -27) + u.lane + Math.sin(z * 0.068) * 3.7;
+            const step = Math.sin(t * (retreat ? 3.7 : 5.1) + u.phase);
+            const lift = Math.abs(step) * 0.09;
+            const heading = retreat ? Math.PI : 0;
+            dummy.position.set(x, lift, z);
+            dummy.rotation.set(retreat ? 0.13 : 0, heading, step * 0.038);
+            dummy.scale.setScalar(u.scale);
+            dummy.updateMatrix();
+            body.current?.setMatrixAt(i, dummy.matrix);
+            for (const side of [-1, 1]) {
+                dummy.position.set(x + side * 0.19, 0.12 + Math.max(0, side * step * 0.22), z + side * step * 0.33);
+                dummy.rotation.set(step * side * 0.42, heading, 0);
+                dummy.scale.set(0.18, 0.21, 0.36);
+                dummy.updateMatrix();
+                boots.current?.setMatrixAt(i * 2 + (side === 1 ? 1 : 0), dummy.matrix);
+            }
+            if (i % 7 === 0) {
+                dummy.position.set(x + 0.45, 2.27 * u.scale + lift, z);
+                dummy.scale.set(0.83, 1 + Math.sin(t * 9 + i) * 0.25, 0.83);
+                dummy.rotation.set(0, t * 1.5 + i, 0.14);
+                dummy.updateMatrix();
+                flames.current?.setMatrixAt(torch++, dummy.matrix);
+            }
+        });
+        body.current.instanceMatrix.needsUpdate = true;
+        boots.current.instanceMatrix.needsUpdate = true;
+        flames.current.count = torch;
+        flames.current.instanceMatrix.needsUpdate = true;
+    });
+    return <group>
+        <instancedMesh ref={body} args={[geometry, material, lanes.length]} frustumCulled={false} />
+        <instancedMesh ref={boots} args={[undefined, undefined, lanes.length * 2]} frustumCulled={false}>
+            <boxGeometry />
+            <meshStandardMaterial color="#463b38" roughness={1} />
+        </instancedMesh>
+        <instancedMesh ref={flames} args={[undefined, undefined, Math.ceil(lanes.length / 7)]} frustumCulled={false}>
+            <coneGeometry args={[0.14, 0.41, 6]} />
+            <meshStandardMaterial color="#ffc077" emissive="#e88044" emissiveIntensity={2.1} />
+        </instancedMesh>
+    </group>;
+}
+
+function makeFrontierWall(victory: boolean) {
+    const set = new SetPieces();
+    const stone = '#948477';
+    const dark = '#645954';
+    const trim = '#b3a18a';
+    const roof = '#42616a';
+    const roofEdge = '#375361';
+    for (let i = -5; i <= 5; i++) {
+        if (i === 0) continue;
+        const x = i * 19.6;
+        const z = -56 - Math.abs(i) * 3.2 - ((i + 5) % 2) * 1.4;
+        const h = 9.5 + Math.abs(i) * 1.25;
+        const rotation: Vec3 = [0, Math.sign(i) * 0.16, 0];
+        set.box(stone, [20.5, h, 6.2], [x, h / 2, z], rotation);
+        set.box(trim, [20.5, 0.39, 6.8], [x, h - 0.45, z], rotation);
+        for (let row = 1; row < 4; row++) {
+            for (let j = -2; j < 3; j++) {
+                const dx = j * 3.8 + (row % 2) * 0.96;
+                set.box(j % 2 ? '#a89a88' : '#81756a', [2.05, 0.43, 0.105],
+                    [x + dx, h * 0.23 * row, z + 3.12 - dx * Math.sin(rotation[1])], rotation);
+            }
+        }
+        for (const side of [-1, 1]) {
+            set.box(dark, [20.5, 0.55, 0.49], [x, h + 0.16, z + side * 2.79], rotation);
+            for (let j = -3; j <= 3; j++) {
+                const dx = j * 2.75;
+                set.box(trim, [1.48, 0.96, 0.72], [x + dx, h + 0.66, z + side * 2.83 - dx * Math.sin(rotation[1])], rotation);
+            }
+        }
+    }
+    for (const x of [-23, 23, -62, 62]) {
+        const z = Math.abs(x) > 40 ? -67 : -58;
+        const height = Math.abs(x) > 40 ? 17.5 : 15.5;
+        set.box(stone, [12.4, height, 11.4], [x, height / 2, z]);
+        set.box(trim, [12.9, 0.54, 11.9], [x, 3.1, z]);
+        set.box(dark, [13.4, 0.55, 12.4], [x, height - 0.4, z]);
+        for (const dx of [-3.6, 0, 3.6]) {
+            set.box(trim, [1.72, 2.64, 0.61], [x + dx, height - 3.08, z + 5.77]);
+            set.box('#3f3535', [1.07, 1.98, 0.64], [x + dx, height - 3.11, z + 5.81]);
+            set.box('#8d5746', [0.13, 1.89, 0.65], [x + dx, height - 3.1, z + 5.88]);
+        }
+        for (const [y, w] of [[height, 10.8], [height + 4.9, 7.8]]) {
+            set.add(roofEdge, new THREE.CylinderGeometry(w * 0.83, w, 0.64, 4),
+                [x, y + 0.26, z], [0, Math.PI / 4, 0], [1, 1, 0.86]);
+            set.add(roof, new THREE.CylinderGeometry(w * 0.22, w * 0.86, 2.65, 4),
+                [x, y + 1.54, z], [0, Math.PI / 4, 0], [1, 1, 0.86]);
+            set.box('#704840', [w, 1.9, w * 0.7], [x, y + 3.17, z]);
+            set.box(dark, [w * 0.54, 1.24, 0.1], [x, y + 3.29, z + w * 0.35 + 0.06]);
+            set.rod(trim, [x - w * 0.45, y + 2.96, z], [x + w * 0.45, y + 2.96, z], 0.15);
+        }
+    }
+    for (const x of [-9.6, 9.6]) {
+        set.box(stone, [11.7, 10.6, 7.4], [x, 5.28, -56]);
+        set.box(trim, [1.05, 7.5, 7.64], [x * 0.46, 3.74, -56]);
+    }
+    set.box(dark, [11.8, 3.45, 7.75], [0, 8.87, -56]);
+    set.box(trim, [15, 0.51, 8], [0, 10.51, -56]);
+    set.box('#806b53', [7.65, 0.105, 53], [0, 0.059, -57]);
+    if (!victory) {
+        for (const x of [-1.84, 1.84]) {
+            set.box('#6a4437', [3.57, 7.2, 0.49], [x, 3.65, -53.1]);
+            set.box('#ba916b', [3.38, 0.17, 0.12], [x, 2.12, -52.77]);
+            set.box('#ba916b', [3.38, 0.17, 0.12], [x, 5.18, -52.77]);
+        }
+    } else {
+        for (let i = 0; i < 23; i++) {
+            const x = Math.sin(i * 3.8) * (4.5 + i % 4);
+            const z = -49 + Math.cos(i * 2.4) * 7.8;
+            set.box(i % 3 ? stone : trim, [0.54 + i % 3 * 0.3, 0.49, 0.65], [x, 0.25, z], [0.2, i * 0.9, i * 0.26]);
+        }
+        for (const x of [-15, 0, 15]) {
+            const z = -118 - (x === 0 ? 11 : 0);
+            set.box('#a1836a', [10.3, 6.9, 8.5], [x, 3.45, z]);
+            set.add(roof, new THREE.CylinderGeometry(2, 8.3, 3.7, 4), [x, 8.5, z], [0, Math.PI / 4, 0]);
+            set.box('#55413a', [3.16, 3.7, 0.22], [x, 2, z + 4.22]);
+        }
+    }
+    return set.finish();
+}
+
+export function GreatWallField({ victory = false, retreat = false }: { victory?: boolean; retreat?: boolean }) {
+    const build = useCallback(() => makeFrontierWall(victory), [victory]);
+    return <group>
+        <group position={[0, 0, victory || retreat ? 0 : -18]}>
+            <TimurSet build={build} />
+            <Banner position={[-23, 22, -52]} height={4} color={victory ? PALETTE.crimson : '#466c8c'} />
+            <Banner position={[23, 22, -52]} height={4} color={victory ? PALETTE.crimson : '#466c8c'} />
+        </group>
+        <Tents position={[-62, 0, 56]} count={5} color="#b8a28b" />
+        {victory ? <>
+            <AbandonedRoad position={[0, 0, -55]} />
+            <group position={[25, 0, -78]}><TimurColumn coastal /></group>
+        </> : <Banner position={[-27, 0, 61]} height={6} color={PALETTE.crimson} />}
+        {retreat && <><AbandonedRoad position={[-21, 0, -3]} /><TimurColumn retreat coastal /></>}
+        <Trees count={21} innerRadius={90} outerRadius={149} />
+        <Particles count={100} color="#d9c089" size={0.2} />
+    </group>;
+}
+
+function makeCitadel(steppe: boolean, broken: boolean) {
+    const set = new SetPieces();
+    const base = steppe ? '#80694f' : '#8f8370';
+    const wall = steppe ? '#ac8864' : '#b5aa92';
+    const rim = steppe ? '#d7ae7e' : '#d4cbb5';
+    const roof = steppe ? '#2f6669' : '#594b46';
+    const z = -62;
+    set.cylinder(base, 28, 35, 4.5, [0, 2.19, z], 14);
+    const entryX = [-9.3, 9.3, -22, 22];
+    for (const x of entryX) {
+        const dz = Math.abs(x) > 16 ? -5 : 0;
+        const h = Math.abs(x) > 16 ? 11.5 : 15.5;
+        set.cylinder(wall, 2.6, 3.3, h, [x, h / 2 + 3.7, z + 18 + dz], steppe ? 8 : 12);
+        set.cylinder(rim, 2.9, 2.63, 0.75, [x, h + 3.4, z + 18 + dz]);
+        for (let i = 0; i < 8; i++) {
+            const angle = i / 8 * Math.PI * 2;
+            set.box(rim, [0.82, 0.94, 0.67], [x + Math.sin(angle) * 2.61, h + 4.12, z + 18 + dz + Math.cos(angle) * 2.61], [0, angle, 0]);
+        }
+        set.box('#524944', [0.74, 2.4, 0.21], [x, h + 0.94, z + 20.63 + dz]);
+    }
+    for (const sign of [-1, 1]) {
+        set.box(wall, [12.2, 9.2, 3.6], [sign * 16.1, 8.4, z + 17], [0, sign * 0.36, 0]);
+        set.box(rim, [12.4, 0.39, 4], [sign * 16.1, 13.1, z + 17], [0, sign * 0.36, 0]);
+        set.box(wall, [3.4, 9.55, 4.45], [sign * 5.4, 8.5, z + 18]);
+        set.box(rim, [0.72, 8.5, 4.75], [sign * 3.85, 8.08, z + 18]);
+    }
+    set.box(wall, [8.1, 3.2, 4.55], [0, 11.9, z + 18]);
+    set.box(rim, [8.3, 0.52, 4.8], [0, 13.51, z + 18]);
+    if (!broken) set.box('#61493a', [6.9, 7.1, 0.76], [0, 7.32, z + 17.8]);
+    set.add('#a19178', new THREE.BoxGeometry(7.8, 23.5, 0.3), [0, 1.8, z + 32], [-1.42, 0, 0]);
+    set.box(wall, [18, 17, 15.2], [0, 12.5, z - 5]);
+    set.box(rim, [18.4, 0.64, 15.5], [0, 20.85, z - 5]);
+    set.box(base, [13.8, 1.05, 0.41], [0, 15.6, z + 2.61]);
+    for (let i = -2; i <= 2; i++) {
+        set.box(rim, [1.62, 3.65, 0.46], [i * 2.85, 16.08, z + 2.66]);
+        set.box('#554943', [0.91, 3.1, 0.49], [i * 2.85, 16, z + 2.72]);
+    }
+    if (!steppe) {
+        set.cylinder('#7c7871', 4.15, 4.6, 1.4, [0, 21.48, z - 5]);
+        set.orb(roof, [4.2, 3.68, 4.2], [0, 22.6, z - 5]);
+        set.cylinder('#ac8758', 0.08, 0.23, 1.65, [0, 26.35, z - 5], 8);
+    } else {
+        set.box(roof, [13.4, 0.65, 11.6], [0, 21.18, z - 5]);
+        for (const x of [-6.3, -3.15, 0, 3.15, 6.3]) set.box(rim, [1.45, 1.18, 0.71], [x, 21.57, z + 0.5]);
+    }
+    return set.finish();
+}
+
+function makeCoast() {
+    const set = new SetPieces();
+    const rand = mulberry32(105);
+    const shore = new THREE.PlaneGeometry(1, 1, 12, 38).rotateX(-Math.PI / 2);
+    const points = shore.attributes.position;
+    for (let i = 0; i < points.count; i++) {
+        const z = points.getZ(i) * 315 - 24;
+        const u = points.getX(i) + 0.5;
+        const west = 50 + Math.sin(z * 0.056) * 10;
+        const east = 128 + Math.sin(z * 0.035 - 0.7) * 22;
+        points.setXYZ(i, THREE.MathUtils.lerp(west, east, u), 0.085, z);
+    }
+    shore.computeVertexNormals();
+    set.add('#54808a', shore, [0, 0, 0]);
+    for (let i = 0; i < 130; i++) {
+        const z = rand() * 296 - 166;
+        const a = 51 + Math.sin(z * 0.056) * 10;
+        const e = 128 + Math.sin(z * 0.035 - 0.7) * 22;
+        const x = a + 2 + rand() * (e - a - 8);
+        set.box(i % 4 === 0 ? '#91aca8' : '#658b93', [2 + rand() * 7.5, 0.025, 0.17 + rand() * 0.2], [x, 0.105, z], [0, 0.055, 0]);
+        if (i % 2 === 0) {
+            const side = i % 4 === 0 ? a - 3 : e + 5;
+            set.add('#9e8c6f', new THREE.DodecahedronGeometry(1, 0), [side, 0, z], [0, i, 0],
+                [1.6 + rand() * 4.8, 0.5 + rand() * 1.3, 1.1 + rand() * 1.7]);
+        }
+    }
+    for (const p of [[139, 4, -56], [153, 4, -91], [155, 5, -128]] as Vec3[]) {
+        set.add('#968b78', new THREE.DodecahedronGeometry(1, 0), p, [0, 0.45, 0.12], [19, 7 + rand() * 7, 25]);
+    }
+    return set.finish();
+}
+
+function makeSteppeGrove() {
+    const set = new SetPieces();
+    const rand = mulberry32(224);
+    for (const [cx, cz] of [[-46, 5], [-37, -40], [39, -23], [18, 53], [-38, 74], [38, -90]]) {
+        for (let i = 0; i < 6; i++) {
+            const h = 2.4 + rand() * 4.6;
+            const x = cx + (rand() - 0.5) * 12;
+            const z = cz + (rand() - 0.5) * 11;
+            set.cylinder('#605244', 0.105, 0.21, h * 0.55, [x, h * 0.225, z], 7);
+            set.add(i % 2 ? '#486150' : '#354e43', new THREE.IcosahedronGeometry(1, 1), [x, h * 0.62, z],
+                [rand() * 0.18, i, 0.09], [h * 0.21, h * 0.45, h * 0.19]);
+            set.add('#567060', new THREE.IcosahedronGeometry(1, 0), [x + h * 0.1, h * 0.73, z],
+                [0, i * 0.9, -0.2], [h * 0.13, h * 0.32, h * 0.13]);
+        }
+    }
+    return set.finish();
+}
+
+function makeSailboat() {
+    const set = new SetPieces();
+    set.orb('#6a4640', [1.17, 0.67, 4.01], [0, 0.46, 0]);
+    set.orb('#947959', [1.02, 0.31, 3.69], [0, 0.92, 0]);
+    set.rod('#674c41', [0, 0.89, 0], [0, 6.1, 0], 0.11);
+    set.rod('#674c41', [0, 3.2, -2.1], [0, 5.6, 2.03], 0.085);
+    const sail = new THREE.BufferGeometry();
+    sail.setAttribute('position', new THREE.Float32BufferAttribute([
+        0, 3.2, -2.1, 0.55, 1.2, -1.27, 0.66, 3.96, 0.14,
+        0, 3.2, -2.1, 0.66, 3.96, 0.14, 0, 5.6, 2.03,
+        0.66, 3.96, 0.14, 0.55, 1.2, -1.27, 0.17, 2.72, 2.09,
+        0.66, 3.96, 0.14, 0.17, 2.72, 2.09, 0, 5.6, 2.03,
+    ], 3));
+    sail.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(24), 2));
+    sail.computeVertexNormals();
+    set.add('#e3cf9e', sail, [0, 0, 0]);
+    set.rod('#897057', [0, 5.62, 2], [0, 1.02, 3.29], 0.035);
+    set.rod('#897057', [0, 3.2, -2.1], [0, 0.99, -3.25], 0.035);
+    return set.finish();
+}
+
+function StraitBoats() {
+    const group = useRef<THREE.Group>(null);
+    useFrame(({ clock }) => {
+        group.current?.children.forEach((boat, i) => {
+            const t = clock.elapsedTime;
+            boat.position.x = 66 + i * 9.3 + Math.sin(t * 0.18 + i) * 2.4;
+            boat.position.y = 0.11 + Math.sin(t * 1.24 + i * 0.7) * 0.13;
+            boat.rotation.x = Math.sin(t * 1.24 + i * 0.9) * 0.029;
+        });
+    });
+    return <group ref={group}>
+        {[0, 1, 2, 3, 4].map(i => <group key={i} position={[66 + i * 9.3, 0.11, -42 - i * 11.5]}
+            rotation={[0, 1.04 + i * 0.11, 0]} scale={1 + (i % 2) * 0.32}>
+            <TimurSet build={makeSailboat} />
+        </group>)}
+    </group>;
+}
+
+export function AnatoliaField({ id }: { id: string }) {
+    const sword = id === 'succession-golden-by-sword' || id === 'unified-succession-by-sword';
+    const steppe = id === 'revolt-battle' || sword;
+    const broken = id === 'europe-opens' || id === 'western-campaign' || sword;
+    const build = useCallback(() => makeCitadel(steppe, broken), [steppe, broken]);
+    const battle = id === 'revolt-battle' || id === 'gates-battle';
+    return <group>
+        <group position={[0, 0, battle ? -36 : 0]}>
+            <TimurSet build={build} />
+            <Banner position={[-9, 19, -44]} height={4.4} color={broken ? '#94465c' : steppe ? '#746091' : '#477459'} />
+        </group>
+        {!steppe && <TimurSet build={makeCoast} />}
+        <TimurSet build={makeSteppeGrove} />
+        {id === 'west-march' && <TimurColumn coastal />}
+        {id === 'west-defeat' && <><TimurColumn retreat coastal /><AbandonedRoad position={[-11, 0, 22]} /></>}
+        {broken && !steppe && <StraitBoats />}
+        {broken && steppe && <><AbandonedRoad position={[0, 0, -26]} /><TimurColumn coastal /></>}
+        {id === 'gates-battle' && <StraitBoats />}
+        {battle && <Tents position={[-65, 0, 54]} count={4} color="#b8a590" />}
+        <Particles count={105} color="#dcc18d" size={0.18} />
+    </group>;
 }

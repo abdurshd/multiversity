@@ -6,23 +6,23 @@
       "narration": {
         "0": {
           "speaker": "Solnoma",
-          "text": "Samarqand, milodiy 1404-yil. Buyuk ipak yoʻlining gavhari, Dehlidan Damashqgacha choʻzilgan saltanatning poytaxti."
+          "text": "Samarqand, 1404-yil. Dehlidan Damashqqacha choʻzilgan saltanat poytaxtidan Ipak yoʻli savdogarlari oʻtadi."
         },
         "1": {
           "speaker": "Solnoma",
-          "text": "Uning bunyodkori — Amir Temur, dushmanlari uni Aksoq Temur deb atashadi — dashtning soʻnggi buyuk fotihi. U oltmish sakkiz yoshda, ammo hali ishini tugatmagan."
+          "text": "Bu shahar Amir Temurniki. Oltmish sakkiz yoshga kirgan sohibqiron qirq yilini yurishlarda oʻtkazdi. Endi u yana yoʻlga otlanmoqda."
         },
         "2": {
           "speaker": "Solnoma",
-          "text": "Feruza gumbazlar ostida meʼmorlari obidalar qad rostlamoqda, devorlar ortidagi harbiy qarorgohlarda esa ikki yuz ming askar qilichlarini charxlamoqda."
+          "text": "Meʼmorlar shahar uzra yana bir obida qad rostlatayotgan paytda, devorlar ortida qoʻshin yigʻilmoqda."
         },
         "3": {
           "speaker": "Solnoma",
-          "text": "Tarix shuni yozadiki, u sharqqa, Min sulolasi Xitojiga qarshi yurish qildi — va birorta zarba bermay turib, Oʻtrorda isitmadan vafot etdi. Saltanati merosxoʻrlari oʻrtasida parchalanib ketdi."
+          "text": "1405-yilda Temur Min sulolasi hukmronlik qilgan Xitoyga yurish boshladi. U Oʻtrorda betob boʻlib vafot etdi. Merosxoʻrlari saltanat talashib urush boshladi."
         },
         "4": {
           "speaker": "Solnoma",
-          "text": "Ammo bugun, bu olamda, qurʼa hali tashlanmagan. Uning shahrini kezib chiqing. Soʻng harbiy kengashida oʻtiring — va tanlovingizni qiling."
+          "text": "Bu oqshomda esa qoʻshin hali yoʻlga chiqmagan. Shaharni aylanib, harbiy kengashda amirga maslahat bering."
         }
       }
     },
@@ -53,19 +53,19 @@
     },
     "council-choice": {
       "title": "Samarqand Kengashi · 1404-yil qishi",
-      "prompt": "Amir soʻraydi: saltanat qaysi tomonga ot suradi?",
+      "prompt": "Temurga qaysi yoʻlni maslahat berasiz?",
       "options": {
         "east": {
-          "label": "Sharqqa Yurish — Min Xitojini Zabt Etish",
-          "description": "Yer yuzidagi eng buyuk oʻlja. Ikki yuz ming chavandoz dunyodagi eng qadimiy saltanatga qarshi. Ammo yoʻl bizning tariximizda uni halok etgan qishki dasht orqali oʻtadi…"
+          "label": "Sharqqa yurish",
+          "description": "Dovonlar ochilmasidan Min Xitoyiga qarshi yurish boshlanadi. Qoʻshin qishki dashtni kesib oʻtishi kerak."
         },
         "consolidate": {
-          "label": "Mustahkamlash — Vorislikni Tayinlash",
-          "description": "Boshqa yurish boʻlmaydi. Voris tayinlang, amirlarni qonun va nikoh bilan bogʻlang, istilo qoʻshinini boshqaruv saltanatiga aylantiring. Zerikarli. Misli koʻrilmagan. Ehtimol, abadiy."
+          "label": "Vorislikni hal qilish",
+          "description": "Qoʻshin yurtida qoladi. Temurdan keyin hokimiyat qanday taqsimlanishini qonun belgilaydi."
         },
         "west": {
-          "label": "Gʻarbga Burilish — Yevropa Darvozalari",
-          "description": "Anqara bir bor Usmonlilarni sindirdi. Ularni tugating, boʻgʻozlardan oʻting va Uygʻonish davri boshlanmasdan turib, vabodan holsizlangan, parchalangan Yevropa ustiga yaktugʻ tugʻini tiking."
+          "label": "Gʻarbga yurish",
+          "description": "Usmonlilarga qarshi yurishni davom ettirib, ittifoqchilar kuch toʻplamasidan boʻgʻozga yetib boring."
         }
       }
     },
@@ -73,29 +73,29 @@
       "narration": {
         "0": {
           "speaker": "Solnoma",
-          "text": "1405-yil yanvar. Buyuk Qoʻshin necha avlod koʻrmagan eng ogʻir qish ichidan sharqqa intiladi. Sirdaryo qoʻshinni oʻtkazadigan darajada qattiq muzlagan."
+          "text": "1405-yil yanvar. Qoʻshin muzlagan Sirdaryo boʻylab sharqqa yuradi. Daryo ortida Oʻtror bor."
         },
         "1": {
           "speaker": "Solnoma",
-          "text": "Oʻtrorda sovuq Amirni topadi. Isitma. Tabiblar giyoh tutatib, chodir pardasiga termulishadi. Butun yurish — butun asr — nafasini ichiga yutib turibdi."
+          "text": "Oʻtrorda isitma Temurni chodirga mixlab qoʻydi. Tashqarida qoʻshin xabar kutmoqda."
         },
         "2": {
           "speaker": "Amir Shoh Malik",
-          "text": "Hazratim — askarlar shu yerda qishlasa boʻladi. Xitoy ikki ming yil turdi; yana bir mavsum kutadi. Yoki daryolar hamon muz yoʻl boʻlib turganida, hozir oldinga intilamiz."
+          "text": "Hazratim, qishni shu yerda oʻtkazishimiz mumkin. Yoki muz ogʻirligimizni koʻtarib turganida daryodan oʻtamiz."
         }
       }
     },
     "otrar-choice": {
-      "title": "Oʻtror · Isitma Tuni, 1405-yil fevral",
-      "prompt": "Bizning tariximizda Temur Oʻtrorda kutdi — va oʻsha yerda vafot etdi. Bu olamda nima yuz beradi?",
+      "title": "Oʻtror · 1405-yil fevral",
+      "prompt": "Temurning isitmasi koʻtarilmoqda. Qoʻshin kutadimi yoki tongda yoʻlga chiqadimi?",
       "options": {
         "press-on": {
-          "label": "Isitmaga Qarshi — Tongda Yurish",
-          "description": "Harakat — hayot. Qarorgohni yigʻishtiring, muzni kechib oʻting va yurishning olovi kasallikni yondirib yuborsin. Qoʻshin Buyuk Devor sari ot suradi."
+          "label": "Tongda yoʻlga chiqish",
+          "description": "Buyuk devor tomon yurishni davom ettiring. Amir yoʻlda yanada zaiflashishi mumkin."
         },
         "wait": {
-          "label": "Oʻtrorda Qishlash — Tarix Boʻlgani Kabi",
-          "description": "Dam oling. Sogʻayib oling. Tabiblarga va bahorga ishoning. (Bu bizning oʻz tarix oqimimiz tutgan yoʻl. Uning qayoqqa olib borishini bilasiz.)"
+          "label": "Oʻtrorda qishlash",
+          "description": "Qoʻshinni sovuqdan asrang, tabiblarga amirni davolash uchun vaqt bering."
         }
       }
     },
@@ -103,7 +103,7 @@
       "narration": {
         "0": {
           "speaker": "Solnoma",
-          "text": "Isitma kuchayadi. 1405-yil 18-fevralda Amir Temur Oʻtrorda vafot etadi — xuddi bizning olamimizdagidek."
+          "text": "Isitma kuchaydi. Amir Temur 1405-yil 18-fevralda Oʻtrorda vafot etdi."
         },
         "1": {
           "speaker": "Solnoma",
@@ -111,14 +111,14 @@
         },
         "2": {
           "speaker": "Solnoma",
-          "text": "Baʼzi tarix oqimlarining, koʻrinishidan, oʻz yoʻnalishi bor. Siz tarixiy oʻzanni tanladingiz — va tarix shu oʻzandan oqib oʻtdi."
+          "text": "Sharqqa yurish buyrugʻi berilmadi. Shu chodir oldida kutganlar endi kimga ergashishni oʻzlari hal qiladi."
         }
       }
     },
     "wall-battle": {
       "battle": {
         "name": "Buyuk Devorning Yorilishi",
-        "objective": "1405-yil bahor. Buyuk Qoʻshin Min sarhadi oldida turibdi. Devor yonidagi qoʻriqchi qoʻshinni sindiring, shunda Pekinga yoʻl ochiladi. Yo sindiring — yo sinasiz.",
+        "objective": "Chegara darvozasidagi Min safini yorib, Pekinga yoʻl oching.",
         "player": {
           "name": "Temuriylar Buyuk Qoʻshini"
         },
@@ -140,7 +140,7 @@
               },
               "frontal": {
                 "label": "Shon-Sharaf — Toʻgʻridan Hujum",
-                "description": "Narvonlar va gʻazab. Baxshilar buni kuylaydi; bevalar esa yoʻq."
+                "description": "Darvozaga hujum qiling. Zarba kuchliroq boʻladi, ammo piyodalar himoyasiz qoladi."
               }
             }
           },
@@ -195,7 +195,7 @@
       "narration": {
         "0": {
           "speaker": "Solnoma",
-          "text": "Min safi bardosh berdi. Qirq yillik gʻalabalar quroli boʻlmish Buyuk Qoʻshin devor ostida qon yutib halok boʻladi."
+          "text": "Min qoʻshini devorni saqlab qoldi. Tarqalib ketgan askarlar qoʻllariga ilingan narsalarni koʻtarib daryo boʻyiga yetib keladi."
         },
         "1": {
           "speaker": "Solnoma",
@@ -221,32 +221,32 @@
     },
     "heir-choice": {
       "title": "Voris Masalasi · 1405-yil",
-      "prompt": "Sulolaning kelajagi yagona ismga bogʻliq.",
+      "prompt": "Temurdan keyin kim boshqaradi?",
       "options": {
         "shahrukh": {
-          "label": "Shohruh — Olim",
-          "description": "Sizning kenja oʻgʻlingiz: taqvodor, sabrli, Hirot olimlarining suyuklisi. Fotih emas — ammo saltanatlarni fotihlar emas, mudirlar saqlab qoladi."
+          "label": "Shohrux",
+          "description": "Temurning kenja oʻgʻli Hirotni boshqaradi. Hirot olimlari va amaldorlari uni qoʻllab-quvvatlaydi."
         },
         "pir-muhammad": {
-          "label": "Pir Muhammad — Sarkarda",
-          "description": "Bizning tariximizda Temurning oʻzi maʼqul koʻrgan nabira. Qoʻshin hurmat qiladigan — amirlar esa qoʻrqadigan jangchi. Kuch, biroq adovat evaziga."
+          "label": "Pir Muhammad",
+          "description": "Temurning nabirasini qoʻshin hurmat qiladi. Amirlar esa uning sarkardalari kuchayib ketishidan xavotirda."
         },
         "council-rule": {
-          "label": "Shahzodalar Kengashi",
-          "description": "Yagona voris yoʻq: yozma qonun ostida shahzodalar va amirlardan iborat boshqaruvchi devon. Tubdan yangi. Yo konstitutsiyaviy saltanatning tugʻilishi — yo kengash orqali fuqarolar urushi."
+          "label": "Shahzodalar kengashi",
+          "description": "Shahzodalar va amirlar yozma qonun asosida hokimiyatni boʻlishadi. Ish yuritish uchun ular avval kelishib olishi kerak."
         }
       }
     },
     "khan-crisis": {
       "title": "Dasht Xonlarining Isyoni · 1406-yil",
-      "prompt": "Uch sarhad xoni yangi vorislik qonunini rad etib, Sigʻnoqdagi eski qalʼani mustahkamlaydi. Yangi tartibning ilk sinovi.",
+      "prompt": "Sigʻnoqdagi xonlar Shohruxni tan olmayapti. Saroy qanday javob beradi?",
       "options": {
         "negotiate": {
-          "label": "Ularni Gilamga Chorlang",
-          "description": "Oltin, nikohlar va unvonlar — xonlarni qon emas, asal bilan bogʻlang. Qonun sadoqatni mukofotlashi koʻrinib turishi shart."
+          "label": "Xonlar bilan muzokara",
+          "description": "Xonlarga sadoqat evaziga unvon va yangi tuzumdan oʻrin taklif qiling."
         },
         "crush": {
-          "label": "Sigʻnoqni Ibrat Qiling",
+          "label": "Sigʻnoqqa yurish",
           "description": "Qonunning tishi borligi ham koʻrinib turishi shart. Otlaning va isyon tumanlarga yoyilmasdan oldin uni sindiring."
         }
       }
@@ -254,7 +254,7 @@
     "revolt-battle": {
       "battle": {
         "name": "Sigʻnoqning Bosib Olinishi",
-        "objective": "Isyonchi xonlar qalʼani tajribali dasht otliqlari bilan tutib turibdi. Isyonni qatʼiy sindiring — uzoq qamal saltanatdagi har bir norozini unga qoʻshilishga chorlaydi.",
+        "objective": "Qoʻzgʻolon yoyilmasidan xonlarning otliq qoʻshinini toʻxtatib, Sigʻnoqni egallang.",
         "player": {
           "name": "Saltanat Sodiqlari"
         },
@@ -297,15 +297,15 @@
       "narration": {
         "0": {
           "speaker": "Solnoma",
-          "text": "Vorislik mustahkam turadi. Temur 1409-yilda oʻz toʻshagida — oʻz saroyida, oʻz gumbazi ostida — vafot etganda, hokimiyat birorta jangsiz oʻtadi."
+          "text": "Xonlar saroy shartlarini qabul qildi. Ularning elchilari kengashda vorislikka oid kelishuvni muhrlaydi."
         },
         "1": {
           "speaker": "Solnoma",
-          "text": "Temuriylar davlati dasht hech qachon yaratmagan narsaga aylanadi: byurokratik saltanat, poyza yorliqli Rim, Yevropa va Xitoy orasidagi har bir yoʻlda otlanib turadi."
+          "text": "Temur 1409-yilda vafot etgach, hokimlar hokimiyatni topshirishda imzolangan qonunga tayanadi."
         },
         "2": {
           "speaker": "Solnoma",
-          "text": "Yevropa kapitanlari asrlar davomida uni aylanib oʻtadigan dengiz yoʻlini izlaydi — va shu orada uning bojlarini toʻlab turadi."
+          "text": "Karvonlar Samarqanddan oʻtishda davom etadi. Hukmdor vafotidan keyin ham yoʻl ochiq qoladi."
         }
       }
     },
@@ -336,7 +336,7 @@
     "gates-battle": {
       "battle": {
         "name": "Yevropa Darvozalari",
-        "objective": "Usmonli-Salibchilar ittifoqi Buyuk Qoʻshin bilan Bosfor oʻrtasida turibdi. Ularni shu yerda sindiring, shunda qitʼadagi hech bir kuch yaktugʻ tugʻini toʻxtata olmaydi.",
+        "objective": "Usmonlilar va salibchilar ittifoqini yengib, Bosfor boʻgʻoziga yoʻl oching.",
         "player": {
           "name": "Temuriylar Buyuk Qoʻshini"
         },
@@ -416,6 +416,46 @@
           "text": "Sharqqa chekinish hech qachon toʻliq tugamaydi. U bir umr tikib chiqqan saltanat oʻn yil ichida chok-chokidan soʻkiladi."
         }
       }
+    },
+    "succession-golden-by-sword": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Sigʻnoq quladi. Omon qolgan xonlar bayroqlarini topshirib, vorislik tartibiga rioya etishga qasam ichadi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Temur merosxoʻrlariga boshqaruv tizimi ishlaydigan davlatni qoldirdi. Bu davlatning ilk qonuni esa Sigʻnoq darvozasi bilan birga yodda qoladi."
+        }
+      }
+    },
+    "khan-crisis-pir": {
+      "title": "Dasht Xonlarining Isyoni · 1406-yil",
+      "prompt": "Xonlar Pir Muhammadni voris sifatida tan olmayapti. Saroy qanday javob beradi?",
+      "options": {
+        "negotiate": {
+          "label": "Xonlar bilan muzokara",
+          "description": "Xonlarga sadoqat evaziga unvon va yangi tuzumdan oʻrin taklif qiling."
+        },
+        "crush": {
+          "label": "Sigʻnoqqa yurish",
+          "description": "Qonunning tishi borligi ham koʻrinib turishi shart. Otlaning va isyon tumanlarga yoyilmasdan oldin uni sindiring."
+        }
+      }
+    },
+    "khan-crisis-council": {
+      "title": "Dasht Xonlarining Isyoni · 1406-yil",
+      "prompt": "Xonlar yangi kengashga boʻysunmayapti. Kengash bunga qanday javob beradi?",
+      "options": {
+        "negotiate": {
+          "label": "Xonlar bilan muzokara",
+          "description": "Xonlarga sadoqat evaziga unvon va yangi tuzumdan oʻrin taklif qiling."
+        },
+        "crush": {
+          "label": "Sigʻnoqqa yurish",
+          "description": "Qonunning tishi borligi ham koʻrinib turishi shart. Otlaning va isyon tumanlarga yoyilmasdan oldin uni sindiring."
+        }
+      }
     }
   },
   "endings": {
@@ -487,7 +527,7 @@
           "text": "Qurʼa qanday tushmasin, u bizning oʻz olamimizdagi joyiga kelib toʻxtadi: saltanat janjallashgan merosxoʻrlar oʻrtasida parchalanadi."
         },
         "1": {
-          "text": "Va shunga qaramay — vayronadan Shohruhning Hiroti va Ulugʻbekning Samarqandi Temuriylar Uygʻonish davrini yoqadi, Bobur ismli chevara esa Hindistonda saltanat barpo etadi."
+          "text": "Va shunga qaramay — vayronadan Shohruxning Hiroti va Ulugʻbekning Samarqandi Temuriylar Uygʻonish davrini yoqadi, Bobur ismli chevara esa Hindistonda saltanat barpo etadi."
         },
         "2": {
           "text": "Hatto qulagan tarix oqimlari ham ortidan nur qoldiradi. Bu — siz buni oʻqiyotgan olam."
@@ -507,6 +547,23 @@
     "ulugh-beg": {
       "name": "Ulugʻbek",
       "role": "Temurning nabirasi, boʻlajak olim-hukmdor"
+    },
+    "pir-muhammad": {
+      "name": "Pir Muhammad",
+      "role": "Temurning nabirasi va tayinlagan vorisi"
     }
+  },
+  "exploration": {
+    "location": "Samarqand · 1404",
+    "objective": "Harbiy kengashgacha shaharni aylanib chiqing.",
+    "camera": "Kamera boshqaruvi",
+    "zoomOut": "Uzoqlashtirish",
+    "zoomIn": "Yaqinlashtirish",
+    "overview": "Shahar koʻrinishiga qaytish",
+    "landmarks": "Shahar obidalari",
+    "visited": "Koʻrildi",
+    "close": "Shaharga qaytish",
+    "council": "Harbiy kengashga borish",
+    "continue": "Harbiy kengashga kirish"
   }
 }
