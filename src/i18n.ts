@@ -329,11 +329,12 @@ i18n
 const experienceTranslationLoaders = import.meta.glob('./locales/*/experience/*.json');
 const EXPERIENCE_FILE: Record<string, string> = { 'timur-legacy': 'timur' };
 
-export const loadExperienceTranslations = async (chapterId: string, language: string = i18n.language) => {
+// All three languages load together so switching language mid-episode is instant and episodes
+// that keep progress across a language switch (COVID) don't render a half-loaded bundle.
+export const loadExperienceTranslations = async (chapterId: string) => {
     const namespace = `experience-${chapterId}`;
     const file = EXPERIENCE_FILE[chapterId] ?? chapterId;
-    const base = language.split('-')[0];
-    const languages = Array.from(new Set([base, 'en']));
+    const languages = ['en', 'uz', 'ko'];
     await Promise.all(
         languages.map(async (lng) => {
             if (i18n.hasResourceBundle(lng, namespace)) return;

@@ -1,8 +1,9 @@
-/* Only the Timur vertical slice opts in. Other chapters retain their UI. */
-.timur-experience { --timur-ink: #e9e2d3; --timur-gold: #e4bd73; }
-.timur-experience button:focus-visible, .timur-experience a:focus-visible { outline: 3px solid #7de0d2; outline-offset: 3px; }
-.timur-experience .experience-stats { top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
-.timur-experience .experience-exit { min-height: 44px; display: flex; align-items: center; top: max(16px, env(safe-area-inset-top)); }
+/* .chronicle-experience: shared HUD layout for the scripted battle episodes (Timur, US Independence,
+   French Revolution, Lincoln, WWI, WWII, Korea). .timur-* rules are Timur-only. */
+.chronicle-experience { --timur-ink: #e9e2d3; --timur-gold: #e4bd73; }
+.chronicle-experience button:focus-visible, .chronicle-experience a:focus-visible { outline: 3px solid #7de0d2; outline-offset: 3px; }
+.chronicle-experience .experience-stats { top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
+.chronicle-experience .experience-exit { min-height: 44px; display: flex; align-items: center; top: max(16px, env(safe-area-inset-top)); }
 .timur-objective { position: absolute; left: 24px; top: 88px; color: var(--timur-ink); padding: 15px 18px; max-width: min(420px, calc(100vw - 96px)); background: linear-gradient(110deg, #101b21ee, #101b21b3); border-left: 2px solid var(--timur-gold); border-radius: 0 12px 12px 0; pointer-events: none !important; }
 .timur-objective p, .timur-lore-heading p { color: var(--timur-gold); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
 .timur-objective h2 { font: 22px/1.25 Georgia, serif; margin: 6px 0; }
@@ -27,17 +28,17 @@
 .timur-lore-heading h3 { font: 22px/1.25 Georgia,serif; margin-top: 6px; }
 .timur-description { font-size: 14px; line-height: 1.7; color: #cbd5d4; margin-top: 12px; }
 .timur-continue { display: flex; justify-content: space-between; width: 100%; margin-top: 18px; min-height: 48px; padding: 12px 16px; background: #e4bd73; color: #182326; border-radius: 9px; font-weight: 600; }
-.timur-experience .experience-choices { max-height: calc(100dvh - 86px); overflow-y: auto; overscroll-behavior: contain; padding-top: 24px; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
-.timur-experience .experience-battle-modal { padding-top: 76px; padding-bottom: max(18px, env(safe-area-inset-bottom)); overflow-y: auto; }
-.timur-experience .experience-battle-modal > div { max-height: calc(100dvh - 94px); overflow-y: auto; }
-.timur-experience .experience-ending { overflow-y: auto; justify-content: safe center; padding-top: 76px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
-.timur-experience .experience-ability-hint { text-align: center; max-width: 100%; }
-.timur-experience .experience-abilities { width: min(100%, 408px); }
-.timur-experience .experience-abilities button { width: 0; flex: 1; min-width: 0; }
+.chronicle-experience .experience-choices { max-height: calc(100dvh - 86px); overflow-y: auto; overscroll-behavior: contain; padding-top: 24px; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+.chronicle-experience .experience-battle-modal { padding-top: 76px; padding-bottom: max(18px, env(safe-area-inset-bottom)); overflow-y: auto; }
+.chronicle-experience .experience-battle-modal > div { max-height: calc(100dvh - 94px); overflow-y: auto; }
+.chronicle-experience .experience-ending { overflow-y: auto; justify-content: safe center; padding-top: 76px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.chronicle-experience .experience-ability-hint { text-align: center; max-width: 100%; }
+.chronicle-experience .experience-abilities { width: min(100%, 408px); }
+.chronicle-experience .experience-abilities button { width: 0; flex: 1; min-width: 0; }
 @media (max-width: 767px) {
-    .timur-experience .experience-stats { gap: 7px; padding: 10px; }
-    .timur-experience .experience-stats > div { width: 42px; }
-    .timur-experience .experience-stats span { font-size: 8px; letter-spacing: 0; }
+    .chronicle-experience .experience-stats { gap: 7px; padding: 10px; }
+    .chronicle-experience .experience-stats > div { width: 42px; }
+    .chronicle-experience .experience-stats span { font-size: 8px; letter-spacing: 0; }
     .timur-objective { left: 12px; top: 78px; padding: 12px; }
     .timur-objective h2 { font-size: 17px; }
     .timur-objective > span { display: block; font-size: 10px; line-height: 1.5; }
@@ -51,9 +52,9 @@
     .timur-lore { padding: 16px; max-height: 54dvh; }
     .timur-lore-heading h3 { font-size: 20px; }
     .timur-description { font-size: 13px; line-height: 1.6; }
-    .timur-experience .experience-morale { top: 78px; gap: 20px; }
-    .timur-experience .experience-morale > div { min-width: 0; width: 45%; }
-    .timur-experience .experience-morale p { font-size: 9px; }
+    .chronicle-experience .experience-morale { top: 78px; gap: 20px; }
+    .chronicle-experience .experience-morale > div { min-width: 0; width: 45%; }
+    .chronicle-experience .experience-morale p { font-size: 9px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
     .timur-objective { top: 72px; max-width: 310px; padding: 8px 12px; }
@@ -66,11 +67,11 @@
     .timur-lore { max-height: calc(100dvh - 152px); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .timur-experience * { scroll-behavior: auto; transition: none !important; animation: none !important; }
+    .chronicle-experience * { scroll-behavior: auto; transition: none !important; animation: none !important; }
 }
 
 @media (max-width: 380px) {
-    .timur-experience .experience-stats { gap: 5px; padding: 10px 8px; }
-    .timur-experience .experience-stats > div { width: 35px; }
+    .chronicle-experience .experience-stats { gap: 5px; padding: 10px 8px; }
+    .chronicle-experience .experience-stats > div { width: 35px; }
     .timur-landmark { gap: 5px; padding: 8px; }
 }

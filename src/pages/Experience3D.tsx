@@ -24,6 +24,9 @@ import type { EnvironmentId } from '../experience/types';
 import { loadExperienceTranslations } from '../i18n';
 import { hasExperience } from '../experience/available';
 
+/** Episodes that ship their own overlay layout instead of the shared chronicle HUD. */
+const CUSTOM_UI_EPISODES = new Set(['russian-empire', 'lenin-revolution', 'ussr-collapse']);
+
 /** Coarse device tier: phones and low-core machines skip the costly passes. */
 function useQualityTier(): 'low' | 'high' {
     return useMemo(() => {
@@ -129,7 +132,7 @@ function HistoricalExperience3D() {
     );
 
     return (
-        <div className={`fixed inset-0 z-[60] bg-slate-950 ${script.chapterId === 'timur-legacy' ? 'timur-experience' : script.chapterId === 'russian-empire' ? 'russia-experience' : ''}`}>
+        <div className={`fixed inset-0 z-[60] bg-slate-950 ${CUSTOM_UI_EPISODES.has(script.chapterId) ? '' : 'chronicle-experience'} ${script.chapterId === 'timur-legacy' ? 'timur-experience' : script.chapterId === 'russian-empire' ? 'russia-experience' : ''}`}>
             <UnionSceneBoundary enabled={script.chapterId === 'ussr-collapse'}>
             {script.chapterId === 'russian-empire' ? <RussianSceneBoundary>
                 {scene}
@@ -149,9 +152,7 @@ function HistoricalExperience3D() {
 
 export default function Experience3D() {
     const { chapterId } = useParams<{ chapterId: string }>();
-    const { i18n } = useTranslation();
-    const language = i18n.resolvedLanguage ?? i18n.language;
-    const wanted = chapterId && hasExperience(chapterId) ? `${chapterId}:${language}` : 'none';
+    const wanted = chapterId && hasExperience(chapterId) ? chapterId : null;
     const [loaded, setLoaded] = useState<string | null>(null);
 
     // The episode is a fixed full-screen layer over the site; stop the page behind it from
@@ -165,18 +166,18 @@ export default function Experience3D() {
     }, []);
 
     useEffect(() => {
-        if (!chapterId || wanted === 'none') return;
+        if (!wanted) return;
         let active = true;
-        loadExperienceTranslations(chapterId, language).finally(() => {
+        loadExperienceTranslations(wanted).finally(() => {
             if (active) setLoaded(wanted);
         });
         return () => {
             active = false;
         };
-    }, [chapterId, language, wanted]);
+    }, [wanted]);
 
-    if (wanted !== 'none' && loaded !== wanted) {
+    if (wanted && loaded !== wanted) {
         return <div className="fixed inset-0 z-[60] bg-slate-950" aria-busy="true" />;
     }
-    return chapterId === 'ai-revolution' ? <AiExperience key={wanted} /> : <HistoricalExperience3D key={wanted} />;
+    return chapterId === 'ai-revolution' ? <AiExperience /> : <HistoricalExperience3D />;
 }

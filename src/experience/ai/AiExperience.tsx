@@ -165,7 +165,7 @@ export default function AiExperience() {
   );
 
   return (
-    <main className="ai-experience">
+    <div className="ai-experience">
       <div className="ai-scene" aria-hidden="true">
         {!textOnly && !sceneFailed && (
           <SceneBoundary onFailure={failScene}>
@@ -520,6 +520,6 @@ export default function AiExperience() {
         </label>
         {sceneFailed && <span role="status">{tr("webgl")}</span>}
       </footer>
-    </main>
+    </div>
   );
 }

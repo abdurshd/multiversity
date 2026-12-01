@@ -167,7 +167,7 @@ function ExploreOverlay() {
 
     return (
         <>
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 px-5 py-2 rounded-full bg-slate-950/70 backdrop-blur border border-amber-200/15 text-amber-100/90 text-sm pointer-events-none whitespace-nowrap">
+            <div className="experience-prompt absolute top-20 left-1/2 -translate-x-1/2 z-30 w-max max-w-[min(92vw,42rem)] px-5 py-2 rounded-2xl bg-slate-950/70 backdrop-blur border border-amber-200/15 text-amber-100/90 text-sm text-center leading-snug pointer-events-none">
                 🧭 {beat.prompt}
             </div>
             {hotspot && (
