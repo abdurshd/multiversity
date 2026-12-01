@@ -9,19 +9,21 @@
     "close": "Yopish"
   },
   "stats": {
-    "divergence_year": "Tarqalish yili",
+    "divergence_year": "Burilish yili",
     "probability": "Ehtimollik",
     "key_events": "Asosiy voqealar"
   },
   "sections": {
     "timeline_overview": "Vaqt jadvali sharhi",
-    "divergence_point": "Tarqalish nuqtasi",
+    "divergence_point": "Burilish nuqtasi",
     "major_events": "Asosiy voqealar",
     "key_consequences": "Asosiy oqibatlar",
     "butterfly_effects": "Kapalak effektlari",
-    "present_day": "Hozirgi kun (2025)",
-    "historical_impact": "Tarixiy taʼsir",
-    "related_figures": "Tegishli shaxslar"
+    "present_day": "Ssenariy yakuni",
+    "historical_impact": "Nima oʻzgardi",
+    "related_figures": "Tegishli shaxslar",
+    "reference_outcome": "Ssenariy yakuni ({{year}}-yil)",
+    "graph": "Voqealar chizmasi"
   },
   "labels": {
     "more_events": "+{count} qoʻshimcha voqealar",
@@ -29,7 +31,8 @@
     "consequence": "Oqibat",
     "timeline": "Vaqt jadvali",
     "years": "yillar",
-    "impact": "Taʼsir"
+    "impact": "Taʼsir",
+    "graph_hint": "Voqealarni koʻrish uchun yilni tanlang."
   },
   "categories": {
     "political": "Siyosiy",

@@ -8,7 +8,7 @@ const keyFigures: Person[] = [
         role: 'CEO of OpenAI',
         born: 1985,
         description: 'The man who brought ChatGPT to the world. Optimistic about AGI, but carries a nuclear backpack just in case.',
-        image: '/images/chapters/ai-revolution/people/sam-altman.png'
+        image: '/images/chapters/ai-revolution/faces/sam-altman.webp'
     },
     {
         id: 'demis-hassabis',
@@ -16,7 +16,7 @@ const keyFigures: Person[] = [
         role: 'CEO of Google DeepMind',
         born: 1976,
         description: 'Chess prodigy turned AI wizard. Believes AI will solve protein folding, fusion, and everything else.',
-        image: '/images/chapters/ai-revolution/people/demis-hassabis.png'
+        image: '/images/chapters/ai-revolution/faces/demis-hassabis.webp'
     },
     {
         id: 'geoffrey-hinton',
@@ -24,7 +24,7 @@ const keyFigures: Person[] = [
         role: 'The Godfather of AI',
         born: 1947,
         description: 'Invented backpropagation, then quit Google to warn everyone that AI might kill us all.',
-        image: '/images/chapters/ai-revolution/people/geoffrey-hinton.png'
+        image: '/images/chapters/ai-revolution/faces/geoffrey-hinton.webp'
     }
 ];
 

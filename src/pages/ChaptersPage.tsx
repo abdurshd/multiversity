@@ -1,19 +1,19 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import MomentGrid from '../components/common/MomentGrid';
 
-/* All moments: one heading, one line, the grid. Each card plays or explains itself. */
-const ChaptersPage: React.FC = () => {
+export default function ChaptersPage() {
   const { t } = useTranslation('pages-chapters-list');
   return (
-    <div className="min-h-screen bg-slate-950 py-12 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl sm:text-5xl font-bold text-white">{t('page.title')}</h1>
-        <p className="mt-3 mb-8 text-lg text-slate-300">{t('page.description')}</p>
+    <div className="min-h-screen bg-slate-950">
+      <header className="border-b border-slate-800 bg-[radial-gradient(ellipse_at_80%_0%,#17385a_0%,#101b30_44%,#0c1425_85%)]">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+          <h1 className="text-4xl font-bold tracking-tight text-white [word-break:keep-all] sm:text-5xl">{t('page.title')}</h1>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">{t('page.description')}</p>
+        </div>
+      </header>
+      <div className="mx-auto max-w-6xl px-4 pb-14 pt-7 sm:px-6">
         <MomentGrid />
       </div>
     </div>
   );
-};
-
-export default ChaptersPage;
+}

@@ -27,7 +27,8 @@
     "initialize_simulation": "Initialize Simulation",
     "enter_3d_chronicle": "Enter the 3D Chronicle",
     "got_it": "Got it!",
-    "chronicle_3d": "⚔ 3D Chronicle"
+    "chronicle_3d": "⚔ 3D Chronicle",
+    "explore_timelines": "Explore timelines"
   },
   "states": {
     "loading": "Loading...",
@@ -54,8 +55,8 @@
     "actions": "Actions",
     "historical_context": "Historical Context",
     "interactive_experience": "Interactive Experience",
-    "meet_historical_characters": "Meet the Historical Characters",
-    "divergence_point": "The Divergence Point",
+    "meet_historical_characters": "Meet the historical figures",
+    "divergence_point": "Turning point",
     "alternative_timelines": "Alternative Timelines",
     "present_day_status": "Present Day Status",
     "key_events": "Key Events",

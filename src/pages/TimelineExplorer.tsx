@@ -1,23 +1,34 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import {
-  ArrowLeft,
-  Calendar,
-  MapPin,
-  TrendingUp,
-  GitBranch,
-  Clock,
-  Zap,
-  Globe,
-  BookOpen
-} from 'lucide-react';
-import { Chapter, Timeline, HistoricalEvent } from '../types';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowDown, CalendarDays, ChevronDown, GitBranch } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { Chapter, Timeline } from '../types';
 import { getChapterById, getTimelineById } from '../data';
 import AnimatedTimeline from '../components/timeline/AnimatedTimeline';
+import EventTrack from '../components/timeline/EventTrack';
 import { Breadcrumb } from '../components/common/Breadcrumb';
-import { useTranslation } from 'react-i18next';
+import SiteDialog from '../components/common/SiteDialog';
 import { loadChapterTranslations } from '../i18n';
+
+const actionClass = 'inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-amber-300 px-4 font-bold text-slate-950 hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300';
+
+export default function TimelinePage() {
+  const { chapterId, timelineId } = useParams<{ chapterId: string; timelineId: string }>();
+  const { t } = useTranslation('pages-timeline-explorer');
+  const chapter = chapterId && getChapterById(chapterId);
+  const timeline = chapterId && timelineId && getTimelineById(chapterId, timelineId);
+  if (chapter && timeline) return <TimelineExplorer key={`${chapter.id}/${timeline.id}`} chapter={chapter} timeline={timeline} />;
+
+  return (
+    <section className="grid min-h-[60vh] place-items-center bg-slate-950 p-6 text-center text-white">
+      <div>
+        <h1 className="text-3xl font-bold">{t('title')}</h1>
+        <p className="mb-5 mt-2 text-slate-300">{t('description')}</p>
+        <Link to="/chapters" className={actionClass}>{t('buttons.back_to_chapters')}</Link>
+      </div>
+    </section>
+  );
+}
 
 interface TimelineEventTranslation {
   title?: string;
@@ -67,48 +78,30 @@ const VALID_CONSEQUENCE_CATEGORIES = new Set([
 const VALID_BUTTERFLY_MAGNITUDES = new Set(['small', 'medium', 'large', 'massive', 'infinite']);
 
 
-const TimelineExplorer: React.FC = () => {
-  const { t, i18n } = useTranslation(['pages-timeline-explorer', 'common-ui']);
-  const { chapterId, timelineId } = useParams<{ chapterId: string; timelineId: string }>();
-  const [chapter, setChapter] = useState<Chapter | null>(null);
-  const [timeline, setTimeline] = useState<Timeline | null>(null);
-  const [selectedEvent, setSelectedEvent] = useState<HistoricalEvent | null>(null);
-  const [chapterNamespace, setChapterNamespace] = useState<string | null>(null);
-  const [translationsLoaded, setTranslationsLoaded] = useState(false);
-
+function TimelineExplorer({ chapter, timeline }: { chapter: Chapter; timeline: Timeline }) {
+  const { t, i18n } = useTranslation(['pages-timeline-explorer', 'common-ui', 'pages-chapters-list']);
+  const language = i18n.resolvedLanguage || 'en';
+  const chapterNamespace = `chapter-${chapter.id}`;
+  const hasBundle = i18n.hasResourceBundle(language, chapterNamespace);
+  const [loadedLanguage, setLoadedLanguage] = useState('');
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+  const [selectedYear, setSelectedYear] = useState<number | null>(null);
 
   useEffect(() => {
-    if (chapterId && timelineId) {
-      const foundChapter = getChapterById(chapterId);
-      const foundTimeline = getTimelineById(chapterId, timelineId);
-
-      setChapter(foundChapter || null);
-      setTimeline(foundTimeline || null);
-
-      // Load chapter translations
-      loadChapterTranslations(chapterId, i18n.language).then((namespace) => {
-        if (namespace) {
-          setChapterNamespace(namespace);
-          setTranslationsLoaded(true);
-        }
-      });
-    }
-  }, [chapterId, timelineId, i18n.language]);
+    if (hasBundle) return;
+    let current = true;
+    void loadChapterTranslations(chapter.id, language).then(() => {
+      if (current) setLoadedLanguage(language);
+    });
+    return () => { current = false; };
+  }, [chapter.id, hasBundle, language]);
 
   // Helper function to get timeline translation object
   const normalizeKeyVariants = (id: string) => [id, id.replace(/-/g, '_')];
 
   const getTimelineTranslation = (timelineId: string): TimelineTranslation | null => {
-    if (!chapterNamespace || !translationsLoaded) return null;
     const result = t(`${chapterNamespace}:timelines.${timelineId}`, { returnObjects: true });
     return typeof result === 'object' && result !== null ? (result as TimelineTranslation) : null;
-  };
-
-  // Helper to get translated chapter data
-  const getChapterTranslation = (key: string): string => {
-    if (!chapterNamespace || !translationsLoaded) return '';
-    const result = t(`${chapterNamespace}:${key}`);
-    return typeof result === 'string' ? result : '';
   };
 
   // Helper to get event translation
@@ -169,32 +162,8 @@ const TimelineExplorer: React.FC = () => {
     return butterflySource[originalKey] || butterflySource[underscoredKey];
   };
 
-  if (!chapter || !timeline) {
-    return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">{t('pages-timeline-explorer:title')}</h2>
-          <p className="text-gray-300 mb-6">{t('pages-timeline-explorer:description')}</p>
-          <Link
-            to="/chapters"
-            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors"
-          >
-            {t('pages-timeline-explorer:buttons.back_to_chapters')}
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  if (!translationsLoaded) {
-    return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
-          <p className="text-gray-300">{t('common-ui:states.loading')}</p>
-        </div>
-      </div>
-    );
+  if (!hasBundle && loadedLanguage !== language) {
+    return <p role="status" className="min-h-[60vh] bg-slate-950 p-6 text-center text-slate-200">{t('common-ui:states.loading')}</p>;
   }
 
   const timelineTrans = getTimelineTranslation(timeline.id);
@@ -253,361 +222,142 @@ const TimelineExplorer: React.FC = () => {
     })
   };
 
-  const timelineStats = [
-    { label: t('pages-timeline-explorer:stats.divergence_year'), value: translatedTimeline.divergenceYear, icon: Clock },
-    { label: t('pages-timeline-explorer:stats.probability'), value: `${translatedTimeline.probability}%`, icon: TrendingUp },
-    { label: t('pages-timeline-explorer:stats.key_events'), value: translatedTimeline.keyEvents.length, icon: GitBranch }
-  ];
+  const year = (value: number) => value.toLocaleString(language, { useGrouping: Math.abs(value) >= 10000 });
+  const selectedEvent = translatedTimeline.keyEvents.find(({ id }) => id === selectedEventId);
+  const eventYears = translatedTimeline.keyEvents.map(({ year }) => year);
+  const start = Math.min(translatedTimeline.divergenceYear, ...eventYears);
+  const end = Math.max(translatedTimeline.divergenceYear, ...eventYears);
+  const chapterTitle = t(`pages-chapters-list:chapters.${chapter.id.replace(/-/g, '_')}.title`, { defaultValue: chapter.title });
+  const outcomeTitle = chapter.id === 'us-independence' && timeline.id === 'british-victory'
+    ? t('sections.reference_outcome', { year: 2025 })
+    : t('sections.present_day');
 
   return (
-    <div className="min-h-screen bg-slate-950">
-      {/* Header */}
-      <section className="relative overflow-hidden bg-slate-950 border-b border-white/10 py-10 min-h-[400px] flex flex-col justify-end">
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: `url(${timeline.image || '/images/placeholder.jpg'})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent z-10" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(59,130,246,0.35),_transparent_60%)] z-10 mix-blend-overlay" />
-        <div className="relative max-w-7xl mx-auto px-6 space-y-8 z-20">
-          <Breadcrumb
-            items={[
-              { label: t('common-ui:nav.chapters'), path: '/chapters' },
-              { label: getChapterTranslation('meta.title') || chapter.title, path: `/chapters/${chapterId}` },
-              { label: timelineTrans?.title || timeline.title }
-            ]}
-          />
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div className="flex items-center space-x-4">
-              <Link
-                to={`/chapters/${chapterId}`}
-                className="text-gray-400 hover:text-white transition-colors"
-              >
-                <ArrowLeft className="w-6 h-6" />
-              </Link>
-              <div>
-                <div className="flex items-center space-x-3 mb-2">
-                  <span className="text-2xl">{timeline.icon}</span>
-                  <h1 className="text-2xl font-bold text-white">{timelineTrans?.title || timeline.title}</h1>
-                </div>
-                <p className="text-gray-300">{getChapterTranslation('meta.title') || chapter.title} • {getChapterTranslation('meta.period') || chapter.period}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-4">
-              <div className="text-right">
-                <div className="text-sm text-gray-400">{t('pages-timeline-explorer:stats.probability')}</div>
-                <div className="text-lg font-bold text-blue-300">{timeline.probability}%</div>
-              </div>
-              <div
-                className="w-4 h-4 rounded-full"
-                style={{ backgroundColor: timeline.color }}
-              ></div>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {timelineStats.map((stat) => (
-              <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-4 flex items-center space-x-4">
-                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
-                  <stat.icon className="w-5 h-5 text-blue-200" />
-                </div>
-                <div>
-                  <p className="text-xs uppercase tracking-[0.4em] text-blue-200">{stat.label}</p>
-                  <p className="text-lg font-semibold text-white">{stat.value}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
-      </section>
-
-      {/* Timeline Description */}
-      <section className="py-8 px-6">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="rounded-3xl border border-white/10 bg-slate-900/60 backdrop-blur-xl p-8 shadow-[0_20px_80px_rgba(15,23,42,0.6)]"
-          >
-            <h2 className="text-xl font-bold text-white mb-4">{t('pages-timeline-explorer:sections.timeline_overview')}</h2>
-            <p className="text-gray-300 mb-4">{timelineTrans?.description || timeline.description}</p>
-
-            <div className="bg-yellow-500 rounded-2xl p-5 mb-4">
-              <div className="flex items-center space-x-2 mb-2">
-                <Zap className="w-5 h-5 text-white" />
-                <h3 className="text-lg font-semibold text-white">{t('pages-timeline-explorer:sections.divergence_point')} ({timeline.divergenceYear})</h3>
-              </div>
-              <p className="text-white opacity-90">{timelineTrans?.divergence_description || timeline.divergenceDescription}</p>
-            </div>
-          </motion.div>
+    <div className="min-h-screen bg-slate-950 text-slate-100 [word-break:keep-all]">
+      <section className="relative isolate overflow-hidden border-b border-slate-700 bg-slate-900">
+        {timeline.image && <img src={timeline.image} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_46%]" />}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#0b1223fa_0%,#0b1223e0_32%,#0b12236e_100%),linear-gradient(0deg,#0b1223_0%,transparent_75%)]" />
+        <div className="mx-auto max-w-6xl px-4 pb-7 pt-4 sm:px-6 sm:pb-11 sm:pt-5">
+          <Breadcrumb items={[
+            { label: t('common-ui:nav.chapters'), path: '/chapters' },
+            { label: chapterTitle, path: `/chapters/${chapter.id}` },
+            { label: translatedTimeline.title },
+          ]} />
+          <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl">{translatedTimeline.title}</h1>
+          <p className="mt-3 max-w-xl leading-relaxed text-slate-100 sm:text-lg">{translatedTimeline.description}</p>
+          {translatedTimeline.keyEvents.length > 0 && (
+            <a href="#major-events" className={`mt-5 ${actionClass}`}>
+              {t('sections.major_events')}<ArrowDown aria-hidden="true" className="size-4" />
+            </a>
+          )}
         </div>
       </section>
 
-      {/* Enhanced Timeline */}
-      <section className="py-12 px-6 bg-slate-950 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(30,41,59,0.3),_transparent_70%)]" />
-        <div className="max-w-6xl mx-auto relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <AnimatedTimeline
-              timeline={translatedTimeline}
-              startYear={chapter.startYear}
-              endYear={chapter.endYear}
-              onEventClick={setSelectedEvent}
-              showOnLoad={true}
-              animationDelay={150}
-              compactMode={false}
-            />
-          </motion.div>
-        </div>
-      </section>
+      <div className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 sm:pt-8">
+        <section aria-labelledby="turning-point" className="mb-6 rounded-xl border border-sky-800 bg-sky-950/50 p-4 sm:mb-8 sm:p-5">
+          <h2 id="turning-point" className="flex items-center gap-2 font-bold text-sky-100">
+            <GitBranch aria-hidden="true" className="size-4 shrink-0 text-sky-300" />
+            {t('sections.divergence_point')} · {year(translatedTimeline.divergenceYear)}
+          </h2>
+          <p className="mt-1.5 leading-relaxed text-slate-200">{translatedTimeline.divergenceDescription}</p>
+        </section>
 
-      {/* Key Events Overview */}
-      <section className="py-8 px-6 bg-slate-950/70">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-2xl font-bold text-white mb-6 text-center">
-              {t('pages-timeline-explorer:sections.timeline_overview')}
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Key Events */}
-              <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-6">
-                <div className="flex items-center space-x-2 mb-4">
-                  <Clock className="w-5 h-5 text-blue-500" />
-                  <h3 className="text-lg font-semibold text-white">{t('pages-timeline-explorer:sections.major_events')}</h3>
-                </div>
-                <div className="space-y-3">
-                  {timeline.keyEvents.slice(0, 4).map((event) => {
-                    const eventTrans = getEventTranslation(event.id);
-                    return (
-                      <div
-                        key={event.id}
-                        className="rounded-xl border border-white/10 bg-slate-900/50 p-4 cursor-pointer hover:border-blue-500/50 transition"
-                        onClick={() => setSelectedEvent(event)}
-                      >
-                        <div className="text-sm font-semibold text-white">{eventTrans?.title || event.title}</div>
-                        <div className="text-xs text-gray-400">{event.year}</div>
+        <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
+          <div className="space-y-8">
+            {translatedTimeline.keyEvents.length > 0 && (
+              <section id="major-events" tabIndex={-1} className="scroll-mt-4 focus:outline-none">
+                <h2 className="text-2xl font-bold tracking-tight text-white">{t('sections.major_events')}</h2>
+                <AnimatedTimeline events={translatedTimeline.keyEvents} onEventClick={({ id }) => setSelectedEventId(id)} />
+                <details className="group mt-4 rounded-xl border border-slate-700 bg-slate-900">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-xl px-4 font-semibold text-sky-200 focus-visible:outline-2 focus-visible:outline-sky-300">
+                    {t('sections.graph')}<ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" />
+                  </summary>
+                  <div className="px-4 pb-4">
+                    <p className="mb-2 text-sm text-slate-300">{t('labels.graph_hint')}</p>
+                    <EventTrack label={translatedTimeline.title} years={eventYears} start={start} end={end} color="#7dd3fc" activeYear={selectedYear} onSelect={setSelectedYear} />
+                    <div className="mt-1 flex justify-between px-[7%] text-sm tabular-nums text-slate-300">
+                      <span>{year(start)}</span>
+                      {start !== end && <span>{year(end)}</span>}
+                    </div>
+                    {selectedYear !== null && (
+                      <div aria-live="polite">
+                        <AnimatedTimeline events={translatedTimeline.keyEvents.filter((event) => event.year === selectedYear)} onEventClick={({ id }) => setSelectedEventId(id)} />
                       </div>
-                    );
-                  })}
-                  {timeline.keyEvents.length > 4 && (
-                    <div className="text-sm text-gray-400 text-center">
-                      {t('pages-timeline-explorer:labels.more_events', { count: timeline.keyEvents.length - 4 })}
-                    </div>
-                  )}
+                    )}
+                  </div>
+                </details>
+              </section>
+            )}
+
+            {translatedTimeline.consequences.length > 0 && (
+              <section>
+                <h2 className="mb-4 text-2xl font-bold tracking-tight text-white">{t('sections.key_consequences')}</h2>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {translatedTimeline.consequences.map(({ id, category, shortTerm, longTerm, globalImpact }) => (
+                    <article key={id} className="rounded-xl border border-slate-700 bg-slate-900 p-4">
+                      <h3 className="text-sm font-semibold text-sky-200">{t(`categories.${category}`)}</h3>
+                      <p className="mt-2 font-semibold text-white">{shortTerm}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-slate-300">{longTerm}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-slate-300">{globalImpact}</p>
+                    </article>
+                  ))}
                 </div>
-              </div>
+              </section>
+            )}
+          </div>
 
-              {/* Consequences */}
-              <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-6">
-                <div className="flex items-center space-x-2 mb-4">
-                  <TrendingUp className="w-5 h-5 text-purple-500" />
-                  <h3 className="text-lg font-semibold text-white">{t('pages-timeline-explorer:sections.key_consequences')}</h3>
-                </div>
-                <div className="space-y-3">
-                  {timeline.consequences.slice(0, 4).map((consequence, index) => {
-                    const consequenceTrans = getConsequenceTranslation(consequence.id, index, timeline.consequences.length);
-                    return (
-                      <div key={consequence.id} className="rounded-xl border border-white/10 bg-slate-900/50 p-4">
-                        <div className="text-xs text-purple-400 mb-1 uppercase tracking-wide">{t(`pages-timeline-explorer:categories.${consequence.category}`, { defaultValue: consequenceTrans?.category || consequence.category })}</div>
-                        <div className="text-sm text-white">{consequenceTrans?.short_term || consequence.shortTerm}</div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+          <div className="space-y-8">
+            {translatedTimeline.presentDayStatus && (
+              <section className="rounded-xl border border-slate-700 bg-slate-900 p-4 sm:p-5">
+                <h2 className="text-xl font-bold tracking-tight text-white">{outcomeTitle}</h2>
+                <p className="mt-2 leading-relaxed text-slate-300">{translatedTimeline.presentDayStatus}</p>
+              </section>
+            )}
 
-      {/* Butterfly Effects */}
-      <section className="py-8 px-6">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-2xl font-bold text-white mb-6 text-center">{t('pages-timeline-explorer:sections.butterfly_effects')}</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {timeline.butterfly.map((effect, index) => {
-                const butterflyTrans = getButterflyTranslation(effect.id, index);
-                return (
-                  <motion.div
-                    key={effect.id}
-                    initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className="rounded-2xl border border-white/10 bg-purple-700/70 p-6 shadow-lg"
-                  >
-                    <div className="flex items-center space-x-2 mb-3">
-                      <GitBranch className="w-5 h-5 text-white" />
-                      <span className="text-sm font-semibold text-white uppercase tracking-wide">
-                        {t(`pages-timeline-explorer:magnitudes.${effect.magnitude}`, { defaultValue: butterflyTrans?.magnitude || effect.magnitude })} {t('pages-timeline-explorer:labels.impact')}
-                      </span>
+            {translatedTimeline.butterfly.length > 0 && (
+              <section>
+                <h2 className="mb-4 text-2xl font-bold tracking-tight text-white">{t('sections.butterfly_effects')}</h2>
+                <dl className="space-y-3">
+                  {translatedTimeline.butterfly.map(({ id, trigger, consequence }) => (
+                    <div key={id} className="border-l-2 border-violet-400/50 pl-3">
+                      <dt className="font-semibold text-violet-100">{trigger}</dt>
+                      <dd className="mt-1 text-sm leading-relaxed text-slate-300">{consequence}</dd>
                     </div>
-                    <h3 className="text-lg font-bold text-white mb-2">{t('pages-timeline-explorer:labels.trigger')}</h3>
-                    <p className="text-white opacity-90 mb-3">{butterflyTrans?.trigger || effect.trigger}</p>
-                    <h3 className="text-lg font-bold text-white mb-2">{t('pages-timeline-explorer:labels.consequence')}</h3>
-                    <p className="text-white opacity-90 mb-3">{butterflyTrans?.consequence || effect.consequence}</p>
-                    <div className="text-sm text-white opacity-75">
-                      {t('pages-timeline-explorer:labels.timeline')}: {butterflyTrans?.timespan || effect.timespan} {t('pages-timeline-explorer:labels.years')}
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Present Day Status */}
-      <section className="py-8 px-6 bg-slate-800">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <div className="flex items-center justify-center space-x-2 mb-6">
-              <Globe className="w-8 h-8 text-blue-500" />
-              <h2 className="text-3xl font-bold text-white">{t('pages-timeline-explorer:sections.present_day')}</h2>
-            </div>
-            <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8">
-              <p className="text-lg text-gray-300 leading-relaxed">
-                {translatedTimeline.presentDayStatus}
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Navigation */}
-      <section className="py-8 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              to={`/chapters/${chapterId}`}
-              className="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg transition-colors text-center"
-            >
-              {t('pages-timeline-explorer:buttons.back_to_chapter')}
-            </Link>
-            <Link
-              to="/compare"
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors text-center flex items-center justify-center space-x-2"
-            >
-              <GitBranch className="w-4 h-4" />
-              <span>{t('pages-timeline-explorer:buttons.compare_timelines')}</span>
-            </Link>
-            <Link
-              to="/chapters"
-              className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition-colors text-center flex items-center justify-center space-x-2"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>{t('pages-timeline-explorer:buttons.explore_other_chapters')}</span>
-            </Link>
+                  ))}
+                </dl>
+              </section>
+            )}
           </div>
         </div>
-      </section>
 
-      {/* Event Detail Modal */}
-      {selectedEvent && (() => {
-        const selectedEventTrans = getEventTranslation(selectedEvent.id);
-        return (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
-            onClick={() => setSelectedEvent(null)}
-          >
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              className="bg-slate-900/95 border border-white/10 rounded-3xl max-w-xl w-full max-h-[80vh] overflow-y-auto backdrop-blur-xl shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-white">{selectedEventTrans?.title || selectedEvent.title}</h3>
-                  <button
-                    onClick={() => setSelectedEvent(null)}
-                    className="text-gray-400 hover:text-white"
-                  >
-                    ✕
-                  </button>
-                </div>
+        <div className="mt-9 border-t border-slate-700 pt-5">
+          <Link to={`/compare?timeline=${chapter.id}/${timeline.id}`} className={actionClass}>
+            <GitBranch aria-hidden="true" className="size-4" />
+            {t('buttons.compare_timelines')}
+          </Link>
+        </div>
+      </div>
 
-                <div className="space-y-4">
-                  <div className="flex items-center space-x-4 text-sm text-gray-400">
-                    <div className="flex items-center space-x-1">
-                      <Calendar className="w-4 h-4" />
-                      <span>{selectedEvent.year}</span>
-                    </div>
-                    <div className="flex items-center space-x-1">
-                      <MapPin className="w-4 h-4" />
-                      <span>{selectedEvent.type}</span>
-                    </div>
-                  </div>
-
-                  <p className="text-gray-300">{selectedEventTrans?.description || selectedEvent.description}</p>
-
-                  <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <h4 className="text-sm font-semibold text-white mb-2">{t('pages-timeline-explorer:sections.historical_impact')}</h4>
-                    <p className="text-sm text-gray-300">{selectedEventTrans?.impact || selectedEvent.impact}</p>
-                  </div>
-
-                  {selectedEvent.relatedFigures.length > 0 && (
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <h4 className="text-sm font-semibold text-white mb-2">{t('pages-timeline-explorer:sections.related_figures')}</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {selectedEvent.relatedFigures.map(figureId => {
-                          const figure = chapter.keyFigures.find(f => f.id === figureId);
-                          const figureKey = `figures.${figureId}`;
-                          const translatedName = t(`${chapterNamespace}:${figureKey}.name`, { defaultValue: figure?.name });
-                          return figure ? (
-                            <span
-                              key={figureId}
-                              className="bg-blue-600 text-white px-2 py-1 rounded-sm text-xs"
-                            >
-                              {translatedName}
-                            </span>
-                          ) : null;
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="flex justify-end">
-                    <button
-                      onClick={() => setSelectedEvent(null)}
-                      className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
-                    >
-                      {t('pages-timeline-explorer:buttons.close')}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        );
-      })()}
-
+      {selectedEvent && (
+        <SiteDialog title={selectedEvent.title} onClose={() => setSelectedEventId(null)}>
+          <p className="flex items-center gap-2 text-sm font-semibold text-sky-200"><CalendarDays aria-hidden="true" className="size-4" />{year(selectedEvent.year)}</p>
+          <p className="my-3 leading-relaxed text-slate-200">{selectedEvent.description}</p>
+          <div className="rounded-xl border border-slate-700 bg-slate-950 p-4">
+            <p className="text-sm font-semibold text-sky-200">{t('sections.historical_impact')}</p>
+            <p className="mt-1 leading-relaxed text-slate-200">{selectedEvent.impact}</p>
+          </div>
+          {chapter.keyFigures.some(({ id }) => selectedEvent.relatedFigures.includes(id)) && (
+            <div className="mt-4">
+              <p className="mb-1 font-semibold text-white">{t('sections.related_figures')}</p>
+              <ul className="text-sm leading-relaxed text-slate-300">
+                {chapter.keyFigures.filter(({ id }) => selectedEvent.relatedFigures.includes(id)).map((figure) => (
+                  <li key={figure.id}>{t(`${chapterNamespace}:figures.${figure.id}.name`, { defaultValue: figure.name })}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </SiteDialog>
+      )}
     </div>
   );
-};
-
-export default TimelineExplorer;
+}

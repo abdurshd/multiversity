@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Pick a moment in history",
-    "description": "Every moment is a decision. Play it and see where history goes."
+    "description": "Play through a turning point or explore how history might have unfolded."
   },
   "search": {
     "placeholder": "Search chapters, key events, or divergence points...",
@@ -31,7 +31,13 @@
     "play": "Play",
     "soon": "Game coming soon",
     "read": "Read the story",
-    "about": "About"
+    "about": "Chapter details",
+    "preview": "Preview",
+    "play_title": "Play {{title}}",
+    "read_title": "Read {{title}}",
+    "about_title": "Chapter details for {{title}}",
+    "explore_title": "Explore {{title}}",
+    "preview_title": "Preview {{title}}"
   },
   "chapters": {
     "timur_legacy": {
@@ -43,8 +49,15 @@
         "Invasion of China",
         "Timurid Renaissance"
       ],
-      "hook": "1405. Timur lies sick at Otrar. Where does his empire ride?",
-      "role": "You advise Timur, the Iron Emir. Decide where his empire goes next."
+      "hook": "1405. Timur falls ill at Otrar. Should his commanders press on toward China?",
+      "role": "You advise Timur, the Iron Emir. Decide where his empire goes next.",
+      "context": "In 1405, Timur fell ill at Otrar on his way to invade Ming China. His commanders faced a choice about the campaign while rival heirs prepared to claim his empire.",
+      "branch_copy": {
+        "western-campaign": {
+          "divergence_description": "Timur decides that the Franks pose a greater threat than Ming China."
+        }
+      },
+      "turning_point": "Timur falls ill at Otrar in 1405"
     },
     "us_independence": {
       "title": "US Independence",
@@ -56,7 +69,8 @@
         "Constitutional Convention"
       ],
       "hook": "1776. Declare independence, or make one last deal with the King?",
-      "role": "You lead the American Revolution, from Congress to the battlefield."
+      "role": "You lead the American Revolution, from Congress to the battlefield.",
+      "context": "By 1776, fighting between Britain and its North American colonies had already begun. Delegates in Philadelphia had to decide whether to seek a settlement or declare independence and risk a longer war."
     },
     "french_revolution": {
       "title": "French Revolution",
@@ -67,8 +81,48 @@
         "Reign of Terror",
         "Rise of Napoleon"
       ],
-      "hook": "1789. The Bastille stands. Storm it, or try one more parley?",
-      "role": "You decide the Revolution's turning points, from the Bastille to Napoleon."
+      "hook": "1789. Crowds gather at the Bastille. Can negotiations avert a clash?",
+      "role": "You decide the Revolution's turning points, from the Bastille to Napoleon.",
+      "context": "In 1789, rising bread prices and a financial crisis put the French monarchy under pressure. Parisian crowds sought arms and moved on the Bastille as the king and the new National Assembly contested who could govern.",
+      "branch_copy": {
+        "girondist-victory": {
+          "title": "The Girondins retain power",
+          "description": "The Girondins resist their removal from the National Convention. France follows a more decentralized republican path.",
+          "divergence_description": "The Girondins avoid expulsion from the National Convention.",
+          "present_day_status": "In this branch, a French federal republic gives regional governments more autonomy and influences neighboring states."
+        },
+        "constitutional-monarchy": {
+          "title": "Louis XVI accepts a constitution",
+          "description": "A constitution limits royal power. The monarchy remains in place as elected representatives take on a greater role."
+        },
+        "robespierre-eternal": {
+          "title": "Robespierre remains in power",
+          "description": "Robespierre survives the effort to remove him. The Reign of Terror intensifies.",
+          "present_day_status": "In this branch, the regime that grew out of the Terror collapses in 1824. Its repression remains a defining memory."
+        }
+      },
+      "figure_copy": {
+        "marie-antoinette": {
+          "role": "Queen of France",
+          "description": "Marie Antoinette married Louis XVI and became queen in 1774. During the Revolution, hostility toward the royal court made her a target of public criticism."
+        },
+        "robespierre": {
+          "role": "Jacobin deputy",
+          "description": "Robespierre served on the Committee of Public Safety and became a leading figure of the Reign of Terror. He was removed from power in July 1794."
+        },
+        "louis-xvi": {
+          "role": "King of France",
+          "description": "Louis XVI summoned the Estates-General in 1789 amid a financial crisis. The Revolution curtailed his authority and eventually abolished the monarchy."
+        },
+        "napoleon-bonaparte": {
+          "role": "General and later emperor",
+          "description": "Napoleon rose through the army during the Revolution, took power in 1799, and became emperor in 1804."
+        },
+        "jacques-danton": {
+          "role": "Revolutionary leader and deputy",
+          "description": "Georges Danton helped lead the Revolution after the monarchy fell. He was executed in 1794 during the Reign of Terror."
+        }
+      }
     },
     "lincoln_era": {
       "title": "Lincoln Era",
@@ -79,8 +133,9 @@
         "Civil War",
         "Emancipation Proclamation"
       ],
-      "hook": "1861. The South is leaving. Fight, compromise, or let it go?",
-      "role": "You are Abraham Lincoln. Decide how the Union survives, if it does."
+      "hook": "1861. Southern states secede to preserve slavery. How should Lincoln respond?",
+      "role": "You are Abraham Lincoln. Decide how the Union survives, if it does.",
+      "context": "After Abraham Lincoln won the 1860 election, Southern states began leaving the Union to protect slavery. In 1861, a federal garrison at Fort Sumter brought the struggle over secession to a head."
     },
     "russian_empire": {
       "title": "Russian Empire",
@@ -91,11 +146,13 @@
         "Catherine II",
         "Crimean War"
       ],
-      "hook": "1825. Regiments refuse the new Tsar. Talk them down before dusk.",
-      "role": "You stand between the rebel officers and the new Tsar."
+      "hook": "1825. Officers refuse to swear allegiance to Nicholas I. Can the standoff end without bloodshed?",
+      "role": "You stand between the rebel officers and the new Tsar.",
+      "context": "The episode starts in 1825, when a succession dispute gave reform-minded officers an opening to challenge Nicholas I. The timelines below look further back at other turning points in the empire, including Peter the Great’s reforms.",
+      "turning_point": "Reform and succession in the empire"
     },
     "lenin_revolution": {
-      "title": "Lenin Revolution",
+      "title": "Russian Revolution",
       "period": "1917",
       "description": "Bolshevik victory and Soviet state formation",
       "key_events": [
@@ -104,7 +161,8 @@
         "War Communism"
       ],
       "hook": "1917. Petrograd is hungry. Who takes power, and how?",
-      "role": "You sit on the city's revolutionary council. Choose how power is taken."
+      "role": "You sit on the city's revolutionary council. Choose how power is taken.",
+      "context": "Russia’s February Revolution toppled the tsar in 1917, but the new Provisional Government kept fighting the war. In Petrograd, soldiers and workers faced shortages while competing socialist movements argued over who should take power."
     },
     "hitler_rise": {
       "title": "Hitler's Rise",
@@ -115,7 +173,29 @@
         "Rise to Power",
         "World War II"
       ],
-      "hook": "1923. A coup has failed. Can Germany still stop the man behind it?"
+      "hook": "1923. The Nazi coup fails. How does Hitler still come to power?",
+      "range": "1923–1945",
+      "context": "The Nazis failed to seize power in 1923. A decade later, amid economic crisis and political violence, President Hindenburg appointed Hitler chancellor. The Nazi regime dismantled democratic institutions and carried out systematic persecution and mass murder.",
+      "branch_copy": {
+        "art-school-timeline": {
+          "title": "A life outside politics",
+          "description": "This scenario imagines Hitler pursuing painting after admission to art school, while political tensions in Europe remain unresolved.",
+          "divergence_description": "The Vienna Academy of Fine Arts admits Hitler in 1907.",
+          "present_day_status": "In this branch, Germany remains a republic and Hitler stays outside politics. Tensions among European powers continue."
+        },
+        "beer-hall-success": {
+          "title": "The 1923 coup succeeds",
+          "description": "The Nazis take power ten years earlier. The collapse of the Weimar Republic brings repression and rearmament forward.",
+          "divergence_description": "The Beer Hall Putsch topples the Weimar government.",
+          "present_day_status": "This branch envisions an earlier war and the partition of Germany in 1938."
+        },
+        "assassination-success": {
+          "title": "The July 1944 plot succeeds",
+          "description": "The July plot kills Hitler. The conspirators try to end Nazi rule and seek an earlier end to the war.",
+          "divergence_description": "Hitler dies in the July 20 plot.",
+          "present_day_status": "In this branch, the war ends sooner and some prisoners are liberated earlier. Survivors still face the consequences of Nazi persecution."
+        }
+      }
     },
     "world_war_1": {
       "title": "World War I",
@@ -126,8 +206,9 @@
         "Trench Warfare",
         "Treaty of Versailles"
       ],
-      "hook": "1914. A wrong turn in Sarajevo. Can you stop the war?",
-      "role": "You make the calls that start the Great War, or stop it."
+      "hook": "1914. An assassination in Sarajevo triggers a diplomatic crisis. Can it be contained?",
+      "role": "You make the calls that start the Great War, or stop it.",
+      "context": "After Archduke Franz Ferdinand was assassinated in Sarajevo in June 1914, Austria-Hungary sent Serbia an ultimatum. The decisions that followed turned a regional crisis into a wider war."
     },
     "world_war_2": {
       "title": "World War II",
@@ -139,7 +220,23 @@
         "D-Day"
       ],
       "hook": "1938. Hitler wants the Sudetenland. Give in, or stand firm?",
-      "role": "You make the Allies' biggest calls of the war."
+      "role": "You make the Allies' biggest calls of the war.",
+      "range": "1938–1945",
+      "context": "At Munich in 1938, Britain and France agreed to Germany’s annexation of the Sudetenland. Czechoslovakia was excluded from the negotiations. Germany invaded Poland the following year, opening the war in Europe.",
+      "branch_copy": {
+        "no-appeasement": {
+          "title": "The Munich Agreement is rejected",
+          "description": "Britain and France reject Germany’s demands in 1938. The crisis in Czechoslovakia escalates into war."
+        },
+        "d-day-fails": {
+          "title": "The Normandy landings fail",
+          "description": "The Allies fail to establish a foothold in Normandy. The Soviet advance shapes the balance of power in postwar Europe."
+        },
+        "japan-wins-pacific": {
+          "title": "Japan holds its Pacific gains",
+          "description": "In this branch, Japan maintains control of conquered territory and forces a negotiated peace in the Pacific."
+        }
+      }
     },
     "cold_war": {
       "title": "Cold War",
@@ -150,7 +247,8 @@
         "Cuban Missile Crisis",
         "Berlin Wall"
       ],
-      "hook": "1962. Missiles in Cuba. One wrong move could end the world."
+      "hook": "1962. Soviet missiles are discovered in Cuba. Can the standoff end without nuclear war?",
+      "context": "In October 1962, the United States discovered Soviet nuclear missile sites in Cuba. Washington imposed a naval blockade, while diplomacy among the major powers sought to keep the confrontation from turning into nuclear war."
     },
     "ussr_collapse": {
       "title": "USSR Collapse",
@@ -161,8 +259,9 @@
         "August Coup",
         "Independence Declarations"
       ],
-      "hook": "1991. The coup has failed. Can the Union be saved?",
-      "role": "You negotiate between the republics after the August coup."
+      "hook": "1991. The August coup fails. Will the republics agree to renew the Union?",
+      "role": "You negotiate between the republics after the August coup.",
+      "context": "Soviet hardliners tried to oust Mikhail Gorbachev in August 1991. The coup failed, Boris Yeltsin gained influence, and the republics moved toward independence. A renewed union would have required them to agree on how much authority to share."
     },
     "covid_pandemic": {
       "title": "COVID-19 Pandemic",
@@ -174,7 +273,9 @@
         "Vaccine Race"
       ],
       "hook": "2020. A city in lockdown. Who gets help first?",
-      "role": "You run a city district on the night the pandemic hits."
+      "role": "You run a city district on the night the pandemic hits.",
+      "range": "2019–2023",
+      "context": "Reports of a new respiratory illness emerged in late 2019. As infections spread in 2020, cities faced decisions about restrictions, health care and how to reach residents who needed food, medicine or a safe place to isolate."
     },
     "ai_revolution": {
       "title": "AI Revolution",
@@ -185,8 +286,10 @@
         "AGI Breakthrough",
         "Regulation Debates"
       ],
-      "hook": "2032. A powerful AI is ready. Do you release it?",
-      "role": "You chair the review that decides if a new AI goes public."
+      "hook": "2032. A powerful AI system is ready. Who should get access, if anyone?",
+      "role": "You chair the review that decides if a new AI goes public.",
+      "range": "2032 · Fictional scenario",
+      "context": "AI tools are already changing how people work and use public services. The fictional review in 2032 asks who would benefit from a more powerful system, who could be harmed, and whether safeguards can be tested before release."
     },
     "future_earth": {
       "title": "Future Earth",
@@ -197,10 +300,17 @@
         "Space Colonization",
         "Post-Humanism"
       ],
-      "hook": "2100. What will humanity become?"
+      "hook": "2100. What will humanity become?",
+      "context": "These distant scenarios start from choices about climate, exploration and the technologies people depend on. Their outcomes ask what happens when those choices shape generations who had no say in them.",
+      "turning_point": "The Great Filter",
+      "branch_copy": {
+        "star-trek-future": {
+          "divergence_description": "Humanity survives the Great Filter and discovers faster-than-light travel."
+        }
+      }
     },
     "korea_destiny": {
-      "title": "Korean Peninsula Destiny",
+      "title": "The Korean Peninsula",
       "period": "1945-2025",
       "description": "The fate of a divided nation: Unification, War, or Peace",
       "key_events": [
@@ -208,12 +318,24 @@
         "Korean War",
         "Economic Miracle"
       ],
-      "hook": "1945. Korea is free, and split in two. Can it stay one?",
-      "role": "You make the calls that decide Korea's fate, from 1945 to the war."
+      "hook": "1945. Colonial rule ends and the peninsula is divided. Can Koreans build one government?",
+      "role": "You make the calls that decide Korea's fate, from 1945 to the war.",
+      "art_caption": "An imagined future for the peninsula",
+      "context": "Japan’s surrender in 1945 ended colonial rule over Korea. Soviet and American forces accepted the surrender on opposite sides of the 38th parallel, and Koreans faced the question of how to build a government across the dividing line.",
+      "branch_copy": {
+        "neutral-korea": {
+          "description": "Korea reunifies as an armed neutral state able to resist pressure from the major powers."
+        }
+      }
     }
   },
   "bottom_section": {
     "title": "Interactive Timeline Experience",
     "description": "Each chapter contains detailed timelines with cause-and-effect visualizations, showing how small changes could have dramatically altered the course of history."
+  },
+  "catalog": {
+    "playable": "Playable episodes",
+    "stories": "Stories to explore",
+    "future_cast": "People and communities of the future"
   }
 }

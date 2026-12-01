@@ -205,6 +205,10 @@ const customLocationDetector = {
 const languageDetector = new LanguageDetector();
 languageDetector.addDetector(customLocationDetector);
 
+i18n.on('languageChanged', (language: string) => {
+    document.documentElement.lang = i18n.resolvedLanguage || language;
+});
+
 i18n
     .use(languageDetector)
     .use(initReactI18next)
@@ -289,6 +293,8 @@ i18n
         defaultNS: 'translation',
         fallbackNS: 'translation',
         fallbackLng: 'en',
+        supportedLngs: ['en', 'uz', 'ko'],
+        load: 'languageOnly',
         ns: [
             'translation',
             'common-ui',
@@ -349,38 +355,48 @@ export const loadExperienceTranslations = async (chapterId: string) => {
 
 // Dynamic chapter translation loader
 // We use import.meta.glob to ensure Vite can statically analyze the files to include
-const chapterTranslationLoaders = import.meta.glob('./locales/*/chapters/*/chapter.json');
+const chapterTranslationLoaders = import.meta.glob<{ default: Record<string, unknown> }>('./locales/*/chapters/*/chapter.json');
 
-export const loadChapterTranslations = async (chapterId: string, language: string = i18n.language) => {
-    const namespace = `chapter-${chapterId}`;
+const chapterSiteCopy: Record<string, Record<string, {
+    title: string;
+    branch_copy?: Record<string, Record<string, string>>;
+    figure_copy?: Record<string, Record<string, string>>;
+}>> = {
+    en: enPagesChaptersList.chapters,
+    uz: uzPagesChaptersList.chapters,
+    ko: koPagesChaptersList.chapters,
+};
 
-    // Check if already loaded
-    if (i18n.hasResourceBundle(language, namespace)) {
-        return namespace;
+const asRecord = (value: unknown): Record<string, unknown> =>
+    value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
+
+function applyChapterCopy(chapter: Record<string, unknown>, section: string, overrides?: Record<string, Record<string, string>>) {
+    if (!overrides) return;
+    const entries = { ...asRecord(chapter[section]) };
+    for (const [id, copy] of Object.entries(overrides)) {
+        entries[id] = { ...asRecord(entries[id]), ...copy };
     }
+    chapter[section] = entries;
+}
+
+export const loadChapterTranslations = async (chapterId: string, language = i18n.resolvedLanguage || 'en') => {
+    const namespace = `chapter-${chapterId}`;
+    const targetLang = language.split('-')[0];
+    if (i18n.hasResourceBundle(targetLang, namespace)) return namespace;
 
     try {
-        // Normalize language code (e.g., 'en-US' -> 'en') if the specific one isn't found
-        // We try the exact match first, then the base language
-        let targetLang = language;
-        let path = `./locales/${targetLang}/chapters/${chapterId}/chapter.json`;
-
-        if (!chapterTranslationLoaders[path] && language.includes('-')) {
-            targetLang = language.split('-')[0];
-            path = `./locales/${targetLang}/chapters/${chapterId}/chapter.json`;
-        }
-
+        const path = `./locales/${targetLang}/chapters/${chapterId}/chapter.json`;
         const loader = chapterTranslationLoaders[path];
+        if (!loader) return null;
 
-        if (!loader) {
-            throw new Error(`Translation file not found: ${path} (tried: ${language})`);
+        const chapterTranslation = await loader();
+        if (!i18n.hasResourceBundle(targetLang, namespace)) {
+            const chapterCopy = { ...chapterTranslation.default };
+            const localized = chapterSiteCopy[targetLang]?.[chapterId.replace(/-/g, '_')];
+            applyChapterCopy(chapterCopy, 'timelines', localized?.branch_copy);
+            applyChapterCopy(chapterCopy, 'figures', localized?.figure_copy);
+            i18n.addResourceBundle(targetLang, namespace, chapterCopy);
         }
-
-        // Dynamically import the chapter translation
-        const chapterTranslation = await loader() as { default: Record<string, unknown> };
-
-        // Add the resource bundle
-        i18n.addResourceBundle(language, namespace, chapterTranslation.default, true, true);
 
         return namespace;
     } catch (error) {

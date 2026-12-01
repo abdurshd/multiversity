@@ -9,7 +9,7 @@ const keyFigures: Person[] = [
     born: 1859,
     died: 1941,
     description: 'The last German Emperor. Wanted a "Place in the Sun". Got a world war instead.',
-    image: '/images/chapters/world-war-1/people/kaiser-wilhelm-ii.png'
+    image: '/images/chapters/world-war-1/faces/kaiser-wilhelm-ii.webp'
   },
   {
     id: 'archduke-franz-ferdinand',
@@ -18,7 +18,7 @@ const keyFigures: Person[] = [
     born: 1863,
     died: 1914,
     description: 'Austrian heir. His death triggered the apocalypse.',
-    image: '/images/chapters/world-war-1/people/archduke-franz-ferdinand.png'
+    image: '/images/chapters/world-war-1/faces/archduke-franz-ferdinand.webp'
   },
   {
     id: 'woodrow-wilson',
@@ -27,7 +27,7 @@ const keyFigures: Person[] = [
     born: 1856,
     died: 1924,
     description: 'American President. Wanted to make the world "safe for democracy".',
-    image: '/images/chapters/world-war-1/people/woodrow-wilson.png'
+    image: '/images/chapters/world-war-1/faces/woodrow-wilson.webp'
   }
 ];
 

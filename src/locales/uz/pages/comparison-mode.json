@@ -1,34 +1,23 @@
 {
-  "title": "Vaqt jadvallarini solishtirish",
-  "subtitle": "Muqobil tarixlarning ajoyib raqsiga guvoh boʻling. Vaqt jadvallarini yonma-yon solishtiring va kichik oʻzgarishlar asrlar davomida qanday katta farqlarga olib kelishini kashf eting.",
-  "buttons": {
-    "add_timeline": "Vaqt jadvalini qoʻshish",
-    "clear_all": "Hammasini tozalash",
-    "animate": "Animatsiya qilish",
-    "add_first_timeline": "Birinchi vaqt jadvalingizni qoʻshing"
+  "title": "Muqobil tarixlarni solishtiring",
+  "subtitle": "Turli qarorlar voqealar rivojini qanday oʻzgartirganini koʻring.",
+  "picker": {
+    "title": "Muqobil tarixlarni tanlang",
+    "search": "Tarix, bob yoki yil boʻyicha qidiring",
+    "no_results": "Qidiruvga mos muqobil tarix topilmadi.",
+    "selected_zero": "Hali muqobil tarix tanlanmagan",
+    "selected_one": "{{count}} ta muqobil tarix tanlandi",
+    "selected_other": "{{count}} ta muqobil tarix tanlandi",
+    "done": "Tayyor",
+    "edit": "Tanlovni oʻzgartirish"
   },
-  "sections": {
-    "selected_timelines": "Tanlangan vaqt jadvallari",
-    "timeline_visualization": "Vaqt jadvali vizualizatsiyasi",
-    "timeline_insights": "Vaqt jadvali tushunchalari",
-    "no_timelines_selected": "Vaqt jadvallari tanlanmagan",
-    "select_timelines_to_compare": "Solishtirish uchun vaqt jadvallarini tanlang"
-  },
-  "empty_state": {
-    "description": "Tarix qanday boshqacha rivojlanishi mumkinligini koʻrish uchun bir nechta vaqt jadvallarini tanlang. Parallel olamlar oʻzlarining sirlarini ajoyib vizualizatsiyalar orqali ochib berishlarini tomosha qiling."
-  },
-  "stats": {
-    "likely": "ehtimol",
-    "probability": "ehtimollik",
-    "events": "voqealar",
-    "selected": "tanlangan",
-    "timeline": "vaqt jadvali",
-    "timelines": "vaqt jadvallari"
-  },
-  "insights": {
-    "most_likely": "Eng ehtimol",
-    "earliest_divergence": "Eng erta tarqalish",
-    "most_events": "Eng koʻp voqealar",
-    "diverges_in": "Tarqaladi"
+  "results": {
+    "title": "Taqqoslash",
+    "events": "Voqealar",
+    "graph": "Chizma",
+    "event_count_one": "{{count}} ta voqea",
+    "event_count_other": "{{count}} ta voqea",
+    "remove": "«{{title}}» yoʻnalishini olib tashlash",
+    "graph_hint": "Har bir nuqta voqea yuz bergan yilni koʻrsatadi. Tafsilotlarni oʻqish uchun nuqtani tanlang."
   }
 }

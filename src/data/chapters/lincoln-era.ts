@@ -9,7 +9,7 @@ const keyFigures: Person[] = [
     born: 1809,
     died: 1865,
     description: 'Saved the Union, freed the slaves, and kept the country together during its darkest hour.',
-    image: '/images/chapters/lincoln-era/people/abraham-lincoln.png'
+    image: '/images/chapters/lincoln-era/faces/abraham-lincoln.webp'
   },
   {
     id: 'robert-e-lee',
@@ -18,7 +18,7 @@ const keyFigures: Person[] = [
     born: 1807,
     died: 1870,
     description: 'A brilliant tactician who fought for the wrong cause.',
-    image: '/images/chapters/lincoln-era/people/robert-e-lee.png'
+    image: '/images/chapters/lincoln-era/faces/robert-e-lee.webp'
   },
   {
     id: 'ulysses-s-grant',
@@ -27,7 +27,7 @@ const keyFigures: Person[] = [
     born: 1822,
     died: 1885,
     description: 'The man who won the war. Unconditional Surrender Grant.',
-    image: '/images/chapters/lincoln-era/people/ulysses-s-grant.png'
+    image: '/images/chapters/lincoln-era/faces/ulysses-s-grant.webp'
   },
   {
     id: 'frederick-douglass',
@@ -36,7 +36,7 @@ const keyFigures: Person[] = [
     born: 1818,
     died: 1895,
     description: 'Escaped slave who became the most powerful voice for freedom.',
-    image: '/images/chapters/lincoln-era/people/frederick-douglass.png'
+    image: '/images/chapters/lincoln-era/faces/frederick-douglass.webp'
   }
 ];
 

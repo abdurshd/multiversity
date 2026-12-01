@@ -1,26 +1,25 @@
 {
   "header": {
-    "category": "Legal",
-    "title": "Privacy Policy",
-    "subtitle": "Effective 12 Feb 2025 – compliant with the Personal Information Protection Act (PIPA) of South Korea."
+    "title": "Privacy policy",
+    "subtitle": "What this site keeps in your browser and what happens when you use external services."
   },
   "sections": [
     {
-      "title": "1. Data Controller",
-      "content": "Multiversity Labs Co., Ltd., Business Registration No. 123-45-67890, with offices in Seoul, is responsible for the application."
+      "id": "storage",
+      "title": "Data on your device",
+      "content": "You can browse and play without a Multiversity account. This browser stores your language, sound setting, and supported episode records. Clear the site data for Multiversity in your browser settings to remove these records."
     },
     {
-      "title": "2. No Data Collection",
-      "content": "We do not collect, store, or process any personal data from our users. No account creation is required to use our services."
+      "id": "hosting",
+      "title": "Site hosting",
+      "content": "Netlify hosts this site and handles the requests your browser sends to load pages and media. See Netlify’s privacy statement for details about its service.",
+      "action": "Netlify privacy statement"
     },
     {
-      "title": "3. Data Retention",
-      "content": "Since we do not collect any personal data, there is no data to retain or transfer. All application state is stored locally on your device."
-    },
-    {
-      "title": "4. Your Rights",
-      "content": "As we do not hold any of your personal data, there is no information to request access to, correct, or delete.",
-      "email": "privacy@multiversity.netlify.app"
+      "id": "feedback",
+      "title": "Public feedback",
+      "content": "The Support page links to GitHub Issues. If you post there, your GitHub username and the information you include may be visible to the public. Keep personal details out of public reports.",
+      "action": "GitHub privacy statement"
     }
   ]
 }

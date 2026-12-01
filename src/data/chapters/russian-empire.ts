@@ -9,7 +9,7 @@ const keyFigures: Person[] = [
     born: 1672,
     died: 1725,
     description: 'Drags Russia into modern times by its beard. 6\'8" tall and carries scissors.',
-    image: '/images/chapters/russian-empire/people/peter-the-great.png'
+    image: '/images/chapters/russian-empire/faces/peter-the-great.webp'
   },
   {
     id: 'catherine-the-great',
@@ -18,7 +18,7 @@ const keyFigures: Person[] = [
     born: 1729,
     died: 1796,
     description: 'German princess who became the greatest Russian Empress. Friend of Voltaire.',
-    image: '/images/chapters/russian-empire/people/catherine-the-great.png'
+    image: '/images/chapters/russian-empire/faces/catherine-the-great.webp'
   },
   {
     id: 'rasputin',
@@ -27,7 +27,7 @@ const keyFigures: Person[] = [
     born: 1869,
     died: 1916,
     description: 'Mystic healer who refused to die. Brought down an empire.',
-    image: '/images/chapters/russian-empire/people/rasputin.png'
+    image: '/images/chapters/russian-empire/faces/grigori-rasputin.webp'
   }
 ];
 

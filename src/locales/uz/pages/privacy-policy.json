@@ -1,26 +1,25 @@
 {
   "header": {
-    "category": "Yuridik",
     "title": "Maxfiylik siyosati",
-    "subtitle": "2025-yil 12-fevraldan kuchga kiradi – Janubiy Koreyaning Shaxsiy Maʼlumotlarni Himoya Qilish Qonuniga (PIPA) mos keladi."
+    "subtitle": "Sayt brauzeringizda nimalarni saqlashi va tashqi xizmatlardan foydalansangiz nima boʻlishi haqida."
   },
   "sections": [
     {
-      "title": "1. Maʼlumotlar nazoratchisi",
-      "content": "Multiversity Labs Co., Ltd., Biznes roʻyxatga olish raqami 123-45-67890, Seulda joylashgan ofislari bilan ilova uchun javobgardir."
+      "id": "storage",
+      "title": "Qurilmangizdagi maʼlumotlar",
+      "content": "Saytni koʻrish va oʻynash uchun Multiversity hisobini ochish shart emas. Brauzer tanlagan tilingizni, ovoz sozlamangizni va ayrim boblardagi natijalarni saqlaydi. Ularni oʻchirish uchun brauzer sozlamalaridan Multiversity saytiga oid maʼlumotlarni tozalang."
     },
     {
-      "title": "2. Maʼlumotlarni toʻplamaslik",
-      "content": "Biz foydalanuvchilarimizdan hech qanday shaxsiy maʼlumotlarni toʻplamaymiz, saqlamaymiz va qayta ishlamaymiz. Xizmatlarimizdan foydalanish uchun hisob yaratish talab qilinmaydi."
+      "id": "hosting",
+      "title": "Sayt xostingi",
+      "content": "Sayt Netlify xizmatida joylashgan. Brauzeringiz sahifa va mediafayllarni yuklash uchun yuborgan soʻrovlarni shu xizmat qabul qiladi. Tafsilotlar Netlify maxfiylik bayonotida keltirilgan.",
+      "action": "Netlify maxfiylik bayonoti"
     },
     {
-      "title": "3. Maʼlumotlarni saqlash",
-      "content": "Biz hech qanday shaxsiy maʼlumotlarni toʻplamaganimiz sababli, saqlash yoki oʻtkazish uchun maʼlumot yoʻq. Ilovaning barcha holati qurilmangizda mahalliy ravishda saqlanadi."
-    },
-    {
-      "title": "4. Sizning huquqlaringiz",
-      "content": "Biz sizning shaxsiy maʼlumotlaringizni saqlamaganimiz sababli, kirish, tuzatish yoki oʻchirishni soʻrash uchun hech qanday maʼlumot mavjud emas.",
-      "email": "privacy@multiversity.netlify.app"
+      "id": "feedback",
+      "title": "Ochiq fikr-mulohazalar",
+      "content": "Yordam sahifasida GitHub muammolar roʻyxatiga havola bor. U yerga yozsangiz, GitHub foydalanuvchi nomingiz va xabaringizdagi maʼlumotlar hammaga koʻrinishi mumkin. Ochiq xabarlarga shaxsiy maʼlumotlarni yozmang.",
+      "action": "GitHub maxfiylik bayonoti"
     }
   ]
 }

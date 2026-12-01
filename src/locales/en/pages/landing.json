@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "Change history",
-    "subtitle": "Step into history's turning points, make the big decision, and see the world you create.",
+    "subtitle": "Make a choice at a turning point and see how it changes the world.",
     "cta": {
       "primary": "Choose a moment"
     }
@@ -9,7 +9,7 @@
   "how": {
     "pick": "Pick a moment",
     "decide": "Make the call",
-    "see": "See your world"
+    "see": "See what changes"
   },
   "moments": {
     "heading": "Pick a moment in history"

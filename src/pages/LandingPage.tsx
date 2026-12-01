@@ -1,70 +1,100 @@
-import React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { Play, MousePointerClick, Split, Globe2 } from 'lucide-react';
+import { ArrowDown, GitBranch, MousePointer2, Split } from 'lucide-react';
 import MomentGrid from '../components/common/MomentGrid';
 
-/* Home: say what this is in one line, then let people pick a moment and play. */
-const LandingPage: React.FC = () => {
+const tunnelRings = [14, 29, 48, 76, 117, 182];
+
+export default function LandingPage() {
   const { t } = useTranslation('pages-landing');
+  const hero = useRef<HTMLElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const [allowVideo, setAllowVideo] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 640px) and (prefers-reduced-motion: no-preference)');
+    const sync = () => setAllowVideo(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    const element = video.current;
+    const section = hero.current;
+    if (!allowVideo || !element || !section) return;
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) void element.play().catch(() => {});
+      else element.pause();
+    });
+    visibility.observe(section);
+    return () => visibility.disconnect();
+  }, [allowVideo]);
 
   const steps = [
-    { icon: MousePointerClick, label: t('how.pick') },
+    { icon: MousePointer2, label: t('how.pick') },
     { icon: Split, label: t('how.decide') },
-    { icon: Globe2, label: t('how.see') },
+    { icon: GitBranch, label: t('how.see') },
   ];
 
-  const scrollToMoments = () => document.getElementById('moments')?.scrollIntoView({ behavior: 'smooth' });
-
   return (
-    <div className="min-h-screen bg-slate-950 relative overflow-x-hidden w-full">
-      <section className="relative px-4 sm:px-6 pt-20 pb-16 sm:pt-28 sm:pb-20 overflow-hidden">
-        <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover z-0" aria-hidden>
-          <source src="/Hero.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/65 to-slate-950 z-0" />
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="relative z-10 max-w-3xl mx-auto text-center"
-        >
-          <h1 className="text-5xl sm:text-7xl font-bold text-white tracking-tight">{t('hero.title')}</h1>
-          <p className="mt-5 text-lg sm:text-2xl text-slate-200">{t('hero.subtitle')}</p>
-          <button
-            type="button"
-            onClick={scrollToMoments}
-            className="mt-9 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-9 py-4 text-lg font-bold text-slate-950 shadow-2xl shadow-orange-900/40 transition-transform hover:scale-105"
+    <div className="min-h-screen bg-slate-950">
+      <section ref={hero} className="relative isolate overflow-hidden border-b border-slate-800">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_at_75%_44%,#164365_0%,#15223d_30%,#0b1121_64%)]">
+          <div className="absolute left-[79%] top-[47%] aspect-square w-[max(80vw,35rem)] -translate-x-1/2 -translate-y-1/2 rotate-[-18deg] scale-y-[0.58]">
+            {tunnelRings.map((size, index) => (
+              <div
+                key={size}
+                className="absolute left-1/2 top-1/2 aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-300/30 shadow-[0_0_34px_#38bdf826,inset_0_0_22px_#38bdf829]"
+                style={{ width: `${size}%`, borderRightColor: index % 2 === 0 ? '#fbbf2488' : '#38bdf822', borderWidth: index > 2 ? 2 : 1 }}
+              />
+            ))}
+            <div className="absolute inset-0 rounded-full bg-[repeating-conic-gradient(from_9deg,transparent_0deg_28deg,#7dd3fc33_28.1deg_28.35deg,transparent_29deg_39deg)]" />
+            <div className="absolute inset-[10%] rounded-full bg-[repeating-conic-gradient(from_20deg,#7dd3fc77_0deg_0.35deg,transparent_0.4deg_5deg)] [mask-image:radial-gradient(circle,transparent_0%_66%,black_67%_69%,transparent_70%)]" />
+            <div className="absolute left-1/2 top-1/2 size-[12%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300/35 blur-xl motion-safe:animate-[pulse_5s_ease-in-out_infinite]" />
+          </div>
+        </div>
+        {allowVideo && (
+          <video
+            ref={video}
+            src="/Hero.mp4"
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            onPlaying={() => setVideoPlaying(true)}
+            onError={() => setVideoPlaying(false)}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${videoPlaying ? 'opacity-100' : 'opacity-0'}`}
+          />
+        )}
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#070e1dee_0%,#070e1dd9_35%,#070e1d3d_100%),linear-gradient(0deg,#0b1223_0%,transparent_60%)]" />
+        <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16 lg:py-20">
+          <h1 className="max-w-3xl text-5xl font-bold tracking-[-0.045em] text-white [word-break:keep-all] sm:text-7xl lg:text-8xl">{t('hero.title')}</h1>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 [word-break:keep-all] sm:text-xl">{t('hero.subtitle')}</p>
+          <a
+            href="#moments"
+            className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-xl bg-amber-300 px-5 font-bold text-slate-950 transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 sm:mt-8"
           >
-            <Play className="h-5 w-5 fill-current" />
             {t('hero.cta.primary')}
-          </button>
-
-          <ol className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-slate-200">
-            {steps.map(({ icon: Icon, label }, i) => (
-              <li key={label} className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10">
-                  <Icon className="h-5 w-5 text-amber-300" />
-                </span>
-                <span className="text-sm sm:text-base font-medium">
-                  <span className="text-amber-300/80 mr-1">{i + 1}.</span>
-                  {label}
-                </span>
+            <ArrowDown aria-hidden="true" className="size-5" />
+          </a>
+          <ol className="mt-5 flex max-w-xl flex-wrap gap-x-3 gap-y-2 text-xs font-medium text-slate-200 sm:mt-8 sm:gap-x-5 sm:text-sm">
+            {steps.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-1.5">
+                <Icon aria-hidden="true" className="size-4 shrink-0 text-sky-300" />
+                {label}
               </li>
             ))}
           </ol>
-        </motion.div>
+        </div>
       </section>
 
-      <section id="moments" className="scroll-mt-24 px-4 sm:px-6 pb-20">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">{t('moments.heading')}</h2>
-          <MomentGrid />
-        </div>
+      <section id="moments" tabIndex={-1} className="mx-auto max-w-6xl scroll-mt-4 px-4 pb-14 pt-7 focus:outline-none sm:px-6 sm:pt-10">
+        <MomentGrid />
       </section>
     </div>
   );
-};
-
-export default LandingPage;
+}

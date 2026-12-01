@@ -1,25 +1,43 @@
 {
   "header": {
-    "category": "Resources",
-    "title": "Frequently Asked Questions",
-    "subtitle": "Answers for researchers, educators, and South Korean partners."
+    "title": "Frequently asked questions",
+    "subtitle": "Find an episode, understand its choices, and compare the resulting timelines."
   },
-  "faqs": [
+  "sections": [
     {
-      "question": "How accurate are the timelines?",
-      "answer": "Each divergence is peer reviewed by at least two historians and a regional expert. We cite primary sources in our internal CMS and follow the Korean Fair Labeling and Advertising Act when describing hypothetical outcomes."
+      "id": "start",
+      "title": "How do I start playing?",
+      "content": "Open Play and choose a playable episode. The reading section contains chapters with alternate timelines you can explore from their chapter pages.",
+      "action": "Browse episodes"
     },
     {
-      "question": "Do you collect personal data?",
-      "answer": "No, we do not collect or store any personal data. All your progress is stored locally on your device."
+      "id": "replay",
+      "title": "Can I change a decision?",
+      "content": "When you reach an ending, replay the episode to try a different choice and see where it takes you."
     },
     {
-      "question": "Can educators reuse the material?",
-      "answer": "Yes. Our classroom packets are released under a Creative Commons BY-NC license. When distributing in South Korea, please include our company registration number as required by the Electronic Commerce Act."
+      "id": "compare",
+      "title": "How do I compare two timelines?",
+      "content": "Search by name, chapter or year in Compare, select at least two timelines, and choose Done. Open any event to read what changed.",
+      "action": "Open Compare"
     },
     {
-      "question": "How do you handle takedown requests?",
-      "answer": "Requests citing defamation, copyright, or National Security Law concerns can be submitted via the Support page. We respond within 72 hours in accordance with the Korean Communications Standards Commission guidelines."
+      "id": "accuracy",
+      "title": "Which parts are historical?",
+      "content": "Chapter background describes the historical setting. Alternate timelines and episode outcomes imagine what could follow if decisions or circumstances changed.",
+      "action": "Read the guide"
+    },
+    {
+      "id": "privacy",
+      "title": "What does my browser remember?",
+      "content": "Multiversity remembers your language, sound setting, and supported episode records in this browser. Clearing site data removes these local records.",
+      "action": "View the privacy policy"
+    },
+    {
+      "id": "help",
+      "title": "Where do I report a bug?",
+      "content": "Use the issue tracker linked from Support for a playback issue, a translation problem, or a broken link.",
+      "action": "Go to Support"
     }
   ]
 }

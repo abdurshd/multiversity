@@ -1,578 +1,195 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Users, MapPin, GitBranch, Clock, ArrowRight, Percent, PlayCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowDown, ArrowRight, CalendarDays, GitBranch, Play } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Chapter, Person } from '../types';
 import { getChapterById } from '../data';
-import AnimatedCharacter from '../components/common/AnimatedCharacter';
-import ParticleSystem from '../components/common/ParticleSystem';
-import { Breadcrumb } from '../components/common/Breadcrumb';
-import { loadChapterTranslations } from '../i18n';
 import { hasExperience } from '../experience/available';
+import { loadChapterTranslations } from '../i18n';
+import AnimatedCharacter, { CharacterPortrait } from '../components/common/AnimatedCharacter';
+import { Breadcrumb } from '../components/common/Breadcrumb';
+import ChapterArtwork from '../components/common/ChapterArtwork';
+import SiteDialog from '../components/common/SiteDialog';
 
-interface TimelineTranslation {
-  title?: string;
-  description?: string;
-  divergence_description?: string;
-  present_day_status?: string;
+const primaryAction = 'inline-flex min-h-12 w-fit items-center gap-2 rounded-xl bg-amber-300 px-5 font-bold text-slate-950 transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300';
+const secondaryAction = 'inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-sky-200 transition-colors hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-300';
+
+export default function ChapterDetail() {
+  const { id } = useParams<{ id: string }>();
+  const chapter = id ? getChapterById(id) : undefined;
+  return chapter ? <Chapter key={chapter.id} chapter={chapter} /> : <MissingChapter />;
 }
 
-const ChapterDetail: React.FC = () => {
-  const { id: chapterId } = useParams<{ id: string }>();
-  const { t, i18n } = useTranslation(['common-ui', 'common-nav']);
-  const [chapter, setChapter] = useState<Chapter | null>(null);
-  const [selectedTimeline, setSelectedTimeline] = useState<string | null>(null);
-  const [selectedCharacter, setSelectedCharacter] = useState<Person | null>(null);
-  const [chapterNamespace, setChapterNamespace] = useState<string | null>(null);
-  const [translationsLoaded, setTranslationsLoaded] = useState(false);
+function MissingChapter() {
+  const { t } = useTranslation('common-ui');
+  return (
+    <section className="grid min-h-[60vh] place-items-center bg-slate-950 p-6 text-center text-white">
+      <div>
+        <h1 className="text-3xl font-bold">{t('states.not_found')}</h1>
+        <p className="mb-5 mt-2 text-slate-300">{t('messages.chapter_not_available')}</p>
+        <Link to="/chapters" className={primaryAction}>{t('buttons.back_to_chapters')}</Link>
+      </div>
+    </section>
+  );
+}
+
+function Chapter({ chapter }: { chapter: NonNullable<ReturnType<typeof getChapterById>> }) {
+  const { t, i18n } = useTranslation(['pages-chapters-list', 'common-ui', 'common-nav']);
+  const language = i18n.resolvedLanguage || 'en';
+  const namespace = `chapter-${chapter.id}`;
+  const hasBundle = i18n.hasResourceBundle(language, namespace);
+  const [loadedLanguage, setLoadedLanguage] = useState('');
+  const [figureId, setFigureId] = useState<string | null>(null);
+  const [branchId, setBranchId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (chapterId) {
-      const foundChapter = getChapterById(chapterId);
-      setChapter(foundChapter || null);
-
-      // Load chapter translations
-      loadChapterTranslations(chapterId, i18n.language).then((namespace) => {
-        if (namespace) {
-          setChapterNamespace(namespace);
-          setTranslationsLoaded(true);
-        }
-      });
-    }
-  }, [chapterId, i18n.language]);
-
-  const handleCharacterInteraction = (character: Person) => {
-    setSelectedCharacter(character);
-  };
-
-  const getParticleTheme = (chapterId: string) => {
-    const themeMap: Record<string, { colors: string[], particleCount: number, speed: number }> = {
-      'us-independence': {
-        colors: ['#64748B', '#94A3B8'],
-        particleCount: 20,
-        speed: 0.3
-      },
-      'french-revolution': {
-        colors: ['#64748B', '#94A3B8'],
-        particleCount: 25,
-        speed: 0.3
-      },
-      'lincoln-era': {
-        colors: ['#64748B', '#94A3B8'],
-        particleCount: 15,
-        speed: 0.2
-      },
-      'russian-empire': {
-        colors: ['#64748B', '#94A3B8'],
-        particleCount: 20,
-        speed: 0.3
-      },
-      'lenin-revolution': {
-        colors: ['#64748B', '#94A3B8'],
-        particleCount: 30,
-        speed: 0.4
-      },
-      'world-war-1': {
-        colors: ['#64748B', '#94A3B8'],
-        particleCount: 25,
-        speed: 0.3
-      },
-      'hitler-rise': {
-        colors: ['#64748B', '#94A3B8'],
-        particleCount: 20,
-        speed: 0.3
-      },
-      'world-war-2': {
-        colors: ['#64748B', '#94A3B8'],
-        particleCount: 35,
-        speed: 0.4
-      },
-      'cold-war': {
-        colors: ['#64748B', '#94A3B8'],
-        particleCount: 15,
-        speed: 0.2
-      },
-      'ussr-collapse': {
-        colors: ['#64748B', '#94A3B8'],
-        particleCount: 30,
-        speed: 0.4
-      }
-    };
-
-    return themeMap[chapterId] || {
-      colors: ['#64748B', '#94A3B8'],
-      particleCount: 20,
-      speed: 0.3
-    };
-  };
-
-  // Helper function to get translated text
-  const getTranslation = (key: string, options?: Record<string, unknown>): string => {
-    if (!chapterNamespace || !translationsLoaded) return '';
-    const result = t(`${chapterNamespace}:${key}`, options);
-    return typeof result === 'string' ? result : '';
-  };
-
-  // Helper function to get timeline translation object
-  const getTimelineTranslation = (timelineId: string): TimelineTranslation | null => {
-    if (!chapterNamespace || !translationsLoaded) return null;
-    const timelineKey = getTimelineKey(timelineId);
-    const result = t(`${chapterNamespace}:timelines.${timelineKey}`, { returnObjects: true });
-    return typeof result === 'object' && result !== null ? (result as TimelineTranslation) : null;
-  };
-
-  // Convert timeline ID to translation key (use ID directly)
-  const getTimelineKey = (timelineId: string) => {
-    return timelineId;
-  };
-
-  // Helper to get translated figures
-  const getTranslatedFigures = () => {
-    if (!chapter || !chapterNamespace || !translationsLoaded) return chapter?.keyFigures || [];
-
-    return chapter.keyFigures.map(figure => {
-      const figureKey = `figures.${figure.id}`;
-      return {
-        ...figure,
-        name: t(`${chapterNamespace}:${figureKey}.name`, { defaultValue: figure.name }),
-        role: t(`${chapterNamespace}:${figureKey}.role`, { defaultValue: figure.role }),
-        description: t(`${chapterNamespace}:${figureKey}.description`, { defaultValue: figure.description }),
-      };
+    if (hasBundle) return;
+    let current = true;
+    void loadChapterTranslations(chapter.id, language).then(() => {
+      if (current) setLoadedLanguage(language);
     });
-  };
+    return () => { current = false; };
+  }, [chapter.id, hasBundle, language]);
 
-
-
-  if (!chapter) {
-    return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">{t('common-ui:states.not_found')}</h2>
-          <p className="text-gray-300 mb-6">{t('common-ui:messages.chapter_not_available')}</p>
-          <Link
-            to="/chapters"
-            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors"
-          >
-            {t('common-ui:buttons.back_to_chapters')}
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  if (!translationsLoaded) {
-    return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
-          <p className="text-gray-300">{t('common-ui:states.loading')}</p>
-        </div>
-      </div>
-    );
-  }
-
-  const particleTheme = getParticleTheme(chapter.id);
+  const playable = hasExperience(chapter.id);
+  const key = `chapters.${chapter.id.replace(/-/g, '_')}`;
+  const title = t(`${key}.title`);
+  const year = (value: number) => value.toLocaleString(language, { useGrouping: Math.abs(value) >= 10000 });
+  const historicalRange = `${year(chapter.startYear)}–${year(chapter.endYear)}`;
+  const artCaption = t(`${key}.art_caption`, { defaultValue: '' });
+  const ready = hasBundle || loadedLanguage === language;
+  const figures = chapter.keyFigures.map((figure) => ({
+    ...figure,
+    name: t(`${namespace}:figures.${figure.id}.name`, { defaultValue: figure.name }),
+    role: t(`${namespace}:figures.${figure.id}.role`, { defaultValue: figure.role }),
+    description: t(`${namespace}:figures.${figure.id}.description`, { defaultValue: figure.description }),
+  }));
+  const branches = chapter.alternativeTimelines.map((timeline) => {
+    const path = `${namespace}:timelines.${timeline.id}`;
+    return {
+      ...timeline,
+      title: t(`${path}.title`, { defaultValue: timeline.title }),
+      description: t(`${path}.description`, { defaultValue: timeline.description }),
+      divergenceDescription: t(`${path}.divergence_description`, { defaultValue: timeline.divergenceDescription }),
+    };
+  });
+  const figure = figures.find(({ id }) => id === figureId);
+  const branch = branches.find(({ id }) => id === branchId);
 
   return (
-    <div className="min-h-screen bg-slate-900">
-      {/* Hero Section */}
-      <section className={`relative py-12 sm:py-16 lg:py-20 bg-slate-900 overflow-hidden`}>
-        {/* Background Image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center z-0"
-          style={{ backgroundImage: `url(${chapter.mainImage})` }}
-        />
+    <div className="min-h-screen bg-slate-950 text-slate-100 [word-break:keep-all]">
+      <section className="relative isolate overflow-hidden border-b border-slate-800 bg-slate-900">
+        <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-5">
+          <Breadcrumb items={[{ label: t('common-nav:nav.chapters'), path: '/chapters' }, { label: title }]} />
+        </div>
+        <div className="mx-auto grid max-w-6xl items-center gap-0 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8 lg:pb-8">
+          <figure className="relative mx-4 overflow-hidden rounded-xl border border-slate-700 bg-[#0b1526] sm:mx-0 lg:col-start-2 lg:row-start-1">
+            <div className="relative aspect-[2/1] sm:aspect-[2.5/1] lg:aspect-[1.85/1]">
+              <ChapterArtwork id={chapter.id} src={chapter.mainImage} priority />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent" />
+            </div>
+            {artCaption && <figcaption className="px-3 py-2 text-xs text-slate-300">{artCaption}</figcaption>}
+          </figure>
 
-        {/* Overlays */}
-        <div className="absolute inset-0 bg-blue-500/10 z-10" />
-        <div className="absolute inset-0 bg-black/40 z-10" />
-
-        <ParticleSystem
-          particleCount={particleTheme.particleCount}
-          colors={particleTheme.colors}
-          speed={particleTheme.speed}
-          size={2}
-          interactive={false}
-          className="opacity-20 z-10"
-        />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 z-20">
-          <Breadcrumb
-            items={[
-              { label: t('common-nav:nav.chapters'), path: '/chapters' },
-              { label: getTranslation('meta.title') }
-            ]}
-          />
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center text-white"
-          >
-            <div className="text-4xl sm:text-5xl lg:text-6xl mb-4">{chapter.icon}</div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-6">
-              {getTranslation('meta.title')}
-            </h1>
-            <p className="text-lg sm:text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-90 px-4">
-              {getTranslation('meta.description')}
+          <div className="px-4 pb-7 pt-5 sm:px-0 lg:col-start-1 lg:row-start-1 lg:py-6">
+            <p className="flex items-center gap-2 text-sm font-semibold text-sky-200">
+              <CalendarDays aria-hidden="true" className="size-4" />
+              <span>{t(`${key}.range`, { defaultValue: historicalRange })}</span>
             </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm sm:text-base lg:text-lg">
-              <div className="flex items-center space-x-2">
-                <Calendar className="w-5 h-5" />
-                <span>{getTranslation('meta.period')}</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Clock className="w-5 h-5" />
-                <span>{chapter.startYear} - {chapter.endYear}</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <GitBranch className="w-5 h-5" />
-                <span>{chapter.alternativeTimelines.length} {t('common-ui:labels.alternative_timelines')}</span>
-              </div>
-            </div>
-
-            <div className="mt-10 flex justify-center">
-              {hasExperience(chapter.id) ? (
-                <Link
-                  to={`/experience/${chapter.id}`}
-                  className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-10 py-4 text-lg font-bold text-slate-950 shadow-2xl shadow-orange-900/40 transition-transform hover:scale-105"
-                >
-                  <PlayCircle className="w-6 h-6" />
-                  {t('pages-chapters-list:card.play')}
-                </Link>
-              ) : (
-                <span className="rounded-full border border-white/30 bg-black/30 px-6 py-3 text-sm text-slate-100">
-                  {t('pages-chapters-list:card.soon')}
-                </span>
-              )}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Historical Context */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 bg-slate-800">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">
-              {t('common-ui:labels.historical_context')}
-            </h2>
-            <div className="bg-slate-700 rounded-lg p-6 sm:p-8">
-              <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-                {getTranslation('meta.historical_context')}
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Animated Key Figures */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <motion.h2
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="text-2xl sm:text-3xl font-bold text-white mb-4 text-center flex items-center justify-center space-x-2"
-          >
-            <Users className="w-6 h-6 sm:w-8 sm:h-8 text-blue-500" />
-            <span>{t('common-ui:labels.meet_historical_characters')}</span>
-          </motion.h2>
-          <p className="text-sm sm:text-base text-gray-300 text-center mb-8 sm:mb-12 px-4">
-            {t('common-ui:messages.click_characters_interact')}
-          </p>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6 lg:gap-8 justify-items-center">
-            {getTranslatedFigures().map((figure, index) => (
-              <motion.div
-                key={figure.id}
-                initial={{ opacity: 0, y: 20, scale: 0.8 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <AnimatedCharacter
-                  character={figure}
-                  onInteract={handleCharacterInteraction}
-                />
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Character Detail Modal */}
-          <AnimatePresence>
-            {selectedCharacter && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
-                onClick={() => setSelectedCharacter(null)}
-              >
-                <motion.div
-                  initial={{ scale: 0.8, opacity: 0, rotateY: -90 }}
-                  animate={{ scale: 1, opacity: 1, rotateY: 0 }}
-                  exit={{ scale: 0.8, opacity: 0, rotateY: 90 }}
-                  transition={{ duration: 0.5 }}
-                  className="bg-slate-800 rounded-2xl max-w-lg w-full p-6 sm:p-8 border-2 border-blue-500 mx-4"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <div className="text-center">
-                    <motion.div
-                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-blue-500 flex items-center justify-center text-3xl sm:text-4xl font-bold text-white mx-auto mb-6"
-                      animate={{
-                        scale: [1, 1.1, 1],
-                        rotate: [0, 5, -5, 0],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                    >
-                      {selectedCharacter.name.charAt(0)}
-                    </motion.div>
-
-                    <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">{selectedCharacter.name}</h3>
-                    <p className="text-blue-400 mb-4">{selectedCharacter.role}</p>
-
-                    <div className="bg-slate-700 rounded-lg p-4 mb-6">
-                      <p className="text-sm text-gray-400 mb-2">
-                        {selectedCharacter.born} - {selectedCharacter.died || t('common-ui:labels.present')}
-                      </p>
-                      <p className="text-gray-300 leading-relaxed">
-                        {selectedCharacter.description}
-                      </p>
-                    </div>
-
-                    <motion.button
-                      onClick={() => setSelectedCharacter(null)}
-                      className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full transition-colors"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      {t('common-ui:buttons.got_it')}
-                    </motion.button>
-                  </div>
-                </motion.div>
-              </motion.div>
+            <h1 className="mt-2 max-w-2xl text-4xl font-bold leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl">{title}</h1>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">{t(`${key}.hook`)}</p>
+            {playable ? (
+              <Link to={`/experience/${chapter.id}`} className={`mt-5 ${primaryAction}`}>
+                <Play aria-hidden="true" className="size-4 fill-current" />
+                {t('card.play')}
+              </Link>
+            ) : (
+              <a href="#alternate-timelines" className={`mt-5 ${primaryAction}`}>
+                <GitBranch aria-hidden="true" className="size-4" />
+                {t('common-ui:buttons.explore_timelines')}
+                <ArrowDown aria-hidden="true" className="size-4" />
+              </a>
             )}
-          </AnimatePresence>
-        </div>
-      </section>
-
-      {/* Divergence Point */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 bg-slate-800">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
-              {t('common-ui:labels.divergence_point')}
-            </h2>
-            <div className="bg-blue-500 rounded-lg p-6 sm:p-8">
-              <div className="text-4xl mb-4">⚡</div>
-              <h3 className="text-lg sm:text-xl font-semibold text-white mb-4">
-                {getTranslation('meta.divergence_point')}
-              </h3>
-              <p className="text-base sm:text-lg text-white opacity-90">
-                {t('common-ui:messages.pivotal_moment', { year: chapter.divergenceYear })}
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Alternative Timelines */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto">
-          <motion.h2
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="text-2xl sm:text-3xl font-bold text-white mb-8 sm:mb-12 text-center"
-          >
-            {t('common-ui:labels.alternative_timelines')}
-          </motion.h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {chapter.alternativeTimelines.map((timeline, index) => (
-              <motion.div
-                key={timeline.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
-                className="group cursor-pointer"
-                onClick={() => setSelectedTimeline(timeline.id)}
-              >
-                <div className="bg-slate-800 rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
-                  <div className="h-32 sm:h-40 relative overflow-hidden">
-                    <div
-                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                      style={{ backgroundImage: `url(${timeline.image || '/images/placeholder.jpg'})` }}
-                    />
-                    <div className="absolute inset-0 bg-blue-500/10 opacity-90" />
-                    <div className="absolute bottom-0 left-0 p-4 w-full">
-                      <div className="h-1 w-12 rounded-full mb-2" style={{ backgroundColor: timeline.color }}></div>
-                    </div>
-                  </div>
-
-                  <div className="p-4 sm:p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="text-3xl">{timeline.icon}</div>
-                      <div className="flex items-center space-x-1 text-sm text-gray-400">
-                        <Percent className="w-4 h-4" />
-                        <span>{timeline.probability}%</span>
-                      </div>
-                    </div>
-
-                    <h3 className="text-lg sm:text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">
-                      {getTimelineTranslation(timeline.id)?.title || timeline.title}
-                    </h3>
-
-                    <p className="text-gray-300 mb-4 line-clamp-3">
-                      {getTimelineTranslation(timeline.id)?.description || timeline.description}
-                    </p>
-
-                    <div className="bg-slate-700 rounded-lg p-3 mb-4">
-                      <p className="text-sm text-gray-400 mb-1">{t('common-ui:labels.divergence_point')}:</p>
-                      <p className="text-sm text-white">{getTimelineTranslation(timeline.id)?.divergence_description || timeline.divergenceDescription}</p>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-2 text-gray-400">
-                        <MapPin className="w-4 h-4" />
-                        <span className="text-sm">{timeline.keyEvents.length} {t('common-ui:labels.key_events')}</span>
-                      </div>
-
-                      <Link
-                        to={`/timeline/${chapter.id}/${timeline.id}`}
-                        className="flex items-center space-x-1 text-blue-400 hover:text-blue-300 transition-colors"
-                      >
-                        <span className="text-sm font-semibold">{t('common-ui:buttons.explore')}</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
           </div>
+        </div>
+      </section>
 
-          {/* Timeline Preview Modal */}
-          {selectedTimeline && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
-              onClick={() => setSelectedTimeline(null)}
-            >
-              <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.8, opacity: 0 }}
-                className="bg-slate-800 rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto mx-4"
-                onClick={(e) => e.stopPropagation()}
-              >
-                {(() => {
-                  const timeline = chapter.alternativeTimelines.find(t => t.id === selectedTimeline);
-                  if (!timeline) return null;
+      <div className="mx-auto max-w-6xl space-y-9 px-4 py-7 sm:space-y-12 sm:px-6 sm:py-10">
+        <section aria-labelledby="historical-context" className="grid gap-3 rounded-2xl border border-slate-700 bg-slate-900 p-4 sm:p-6 lg:grid-cols-[15rem_1fr] lg:gap-7">
+          <h2 id="historical-context" className="text-xl font-bold tracking-tight text-white sm:text-2xl">{t('common-ui:labels.historical_context')}</h2>
+          <p className="max-w-3xl leading-relaxed text-slate-200">{t(`${key}.context`, { defaultValue: chapter.historicalContext })}</p>
+        </section>
 
-                  const timelineTrans = getTimelineTranslation(timeline.id);
-                  return (
-                    <div className="p-6">
-                      <div className="flex items-center justify-between mb-6">
-                        <div className="flex items-center space-x-3">
-                          <div className="text-3xl">{timeline.icon}</div>
-                          <h3 className="text-2xl font-bold text-white">
-                            {timelineTrans?.title || timeline.title}
-                          </h3>
-                        </div>
-                        <button
-                          onClick={() => setSelectedTimeline(null)}
-                          className="text-gray-400 hover:text-white"
-                        >
-                          ✕
-                        </button>
+        <section id="alternate-timelines" tabIndex={-1} aria-labelledby="alternatives-heading" className="scroll-mt-4 focus:outline-none">
+          <div className="mb-4 max-w-3xl">
+            <h2 id="alternatives-heading" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">{t('common-ui:labels.alternative_timelines')}</h2>
+            {chapter.id !== 'hitler-rise' && ready && (
+              <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
+                <span className="font-semibold text-sky-200">{t('common-ui:labels.divergence_point')} · </span>
+                {t(`${key}.turning_point`, { defaultValue: t(`${namespace}:meta.divergence_point`, { defaultValue: chapter.divergencePoint }) })}
+              </p>
+            )}
+          </div>
+          {ready ? (
+            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {branches.map((timeline) => (
+                <li key={timeline.id}>
+                  <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900">
+                    {timeline.image && (
+                      <div className="relative aspect-[2.5/1] overflow-hidden bg-slate-800">
+                        <ChapterArtwork id={timeline.id} src={timeline.image} />
                       </div>
-
-                      <p className="text-gray-300 mb-6">
-                        {timelineTrans?.description || timeline.description}
-                      </p>
-
-                      <div className="bg-slate-700 rounded-lg p-4 mb-6">
-                        <h4 className="text-lg font-semibold text-white mb-2">
-                          {t('common-ui:labels.present_day_status')}
-                        </h4>
-                        <p className="text-gray-300 text-sm">
-                          {timelineTrans?.present_day_status || timeline.presentDayStatus}
-                        </p>
-                      </div>
-
-                      <div className="flex justify-between">
-                        <button
-                          onClick={() => setSelectedTimeline(null)}
-                          className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors"
-                        >
-                          {t('common-ui:buttons.close')}
-                        </button>
-                        <Link
-                          to={`/timeline/${chapter.id}/${timeline.id}`}
-                          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors flex items-center space-x-2"
-                        >
-                          <span>{t('common-ui:buttons.explore_timeline')}</span>
-                          <ArrowRight className="w-4 h-4" />
+                    )}
+                    <div className="flex flex-1 flex-col p-4">
+                      <p className="mb-1 text-sm font-medium tabular-nums text-sky-200">{year(timeline.divergenceYear)}</p>
+                      <h3 className="text-lg font-bold text-white">{timeline.title}</h3>
+                      <p className="mb-4 mt-2 flex-1 text-sm leading-relaxed text-slate-300">{timeline.description}</p>
+                      <div className="flex flex-wrap items-center gap-1 border-t border-slate-700 pt-2">
+                        <Link to={`/timeline/${chapter.id}/${timeline.id}`} aria-label={t('card.explore_title', { title: timeline.title })} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-sky-950 px-3 text-sm font-bold text-sky-100 hover:bg-sky-900 focus-visible:outline-2 focus-visible:outline-sky-300">
+                          {t('card.explore')} <ArrowRight aria-hidden="true" className="size-4" />
                         </Link>
+                        <button type="button" aria-haspopup="dialog" aria-label={t('card.preview_title', { title: timeline.title })} onClick={() => setBranchId(timeline.id)} className={secondaryAction}>{t('card.preview')}</button>
                       </div>
                     </div>
-                  );
-                })()}
-              </motion.div>
-            </motion.div>
-          )}
-        </div>
-      </section>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          ) : <p role="status" className="text-slate-300">{t('common-ui:states.loading')}</p>}
+        </section>
 
-      {/* Navigation */}
-      <section className="py-16 px-6 bg-slate-800">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            <h2 className="text-2xl font-bold text-white mb-8">
-              {t('common-ui:labels.continue_journey')}
-            </h2>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                to="/chapters"
-                className="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg transition-colors"
-              >
-                {t('common-ui:buttons.back_to_all_chapters')}
-              </Link>
-              <Link
-                to="/compare"
-                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors flex items-center justify-center space-x-2"
-              >
-                <GitBranch className="w-4 h-4" />
-                <span>{t('common-ui:buttons.compare_timelines')}</span>
-              </Link>
-            </div>
-          </motion.div>
+        {ready && figures.length > 0 && (
+          <section aria-labelledby="figures-heading">
+            <h2 id="figures-heading" className="mb-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">{t(chapter.id === 'future-earth' ? 'catalog.future_cast' : 'common-ui:labels.meet_historical_characters')}</h2>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {figures.map((character) => (
+                <li key={character.id}>
+                  <AnimatedCharacter character={character} onInteract={({ id }) => setFigureId(id)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      {figure && <SiteDialog title={figure.name} onClose={() => setFigureId(null)}>
+        <div className="flex items-center gap-4">
+          <CharacterPortrait character={figure} className="size-20 sm:size-24" />
+          <div>
+            <p className="font-semibold text-sky-200">{figure.role}</p>
+            {figure.born !== undefined && <p className="mt-1 text-sm text-slate-300">{year(figure.born)}{figure.died !== undefined ? `–${year(figure.died)}` : ''}</p>}
+          </div>
         </div>
-      </section>
+        <p className="mt-4 leading-relaxed text-slate-200">{figure.description}</p>
+      </SiteDialog>}
+
+      {branch && <SiteDialog title={branch.title} onClose={() => setBranchId(null)}>
+        <p className="leading-relaxed text-slate-200">{branch.description}</p>
+        <div className="my-4 rounded-xl border border-slate-700 bg-slate-950 p-4">
+          <p className="text-sm font-semibold text-sky-200">{t('common-ui:labels.divergence_point')} · {year(branch.divergenceYear)}</p>
+          <p className="mt-1 leading-relaxed text-slate-200">{branch.divergenceDescription}</p>
+        </div>
+        <Link to={`/timeline/${chapter.id}/${branch.id}`} className={primaryAction}>{t('common-ui:buttons.explore_timeline')}<ArrowRight aria-hidden="true" className="size-4" /></Link>
+      </SiteDialog>}
     </div>
   );
-};
-
-export default ChapterDetail;
+}
