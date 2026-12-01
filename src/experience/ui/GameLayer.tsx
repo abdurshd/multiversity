@@ -3,7 +3,7 @@
    ending screen (worlds discovered, divergence from real history, rewind). */
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { divergence, useExperience, worldsOf } from '../store';
+import { useExperience, worldsOf } from '../store';
 import { ambienceFor, sound, type Mood } from '../audio/sound';
 import type { EndingDef, ExperienceScript } from '../types';
 
@@ -71,6 +71,7 @@ export function SoundToggle() {
             }}
             aria-label={label}
             title={label}
+            aria-pressed={!muted}
             className="experience-sound absolute top-[4.5rem] left-4 z-50 h-[34px] w-[34px] rounded-full bg-slate-950/70 backdrop-blur border border-slate-400/25 text-slate-200 text-sm hover:bg-slate-800/80 flex items-center justify-center"
         >
             <span aria-hidden>{muted ? '🔇' : '🔊'}</span>
@@ -83,17 +84,18 @@ export function SoundToggle() {
 export function HistoryEchoBanner() {
     const { t } = useTranslation('components-experience');
     const echo = useExperience((s) => s.echo);
+    const phase = useExperience((s) => s.phase);
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
-        if (!echo) return;
+        if (!echo || Date.now() - echo.at > 1000) return;
         sound.cue(echo.historical ? 'history' : 'diverge');
         setVisible(true);
         const id = window.setTimeout(() => setVisible(false), 4000);
         return () => window.clearTimeout(id);
     }, [echo]);
 
-    if (!echo) return null;
+    if (!echo || phase !== 'cinematic') return null;
     const followed = echo.historical;
     return (
         <div
@@ -138,8 +140,15 @@ export function MultiversePanel({ ending, script, visible }: { ending: EndingDef
     const rewindTo = useExperience((s) => s.rewindTo);
     const worlds = worldsOf(script);
     const found = worlds.filter((w) => w.ids.some((id) => discovered.includes(id))).length;
-    const drift = divergence(decisions);
-    const hasKnown = decisions.some((d) => d.historical !== undefined);
+    const currentWorld = worlds.find((world) => world.ids.includes(ending.id));
+    const alternateRoute = newWorld && currentWorld?.ids.some((id) => id !== ending.id && discovered.includes(id));
+    const choices = decisions.flatMap((decision) => {
+        const beat = script.beats[decision.beatId];
+        const option = beat?.kind === 'choice' ? beat.options.find((choice) => choice.id === decision.optionId) : undefined;
+        return option ? [{ decision, option }] : [];
+    });
+    const known = decisions.filter((decision) => decision.historical !== undefined);
+    const alternate = known.filter((decision) => decision.historical === false).length;
 
     const labelFor = (beatId: string) => {
         const beat = script.beats[beatId];
@@ -153,26 +162,26 @@ export function MultiversePanel({ ending, script, visible }: { ending: EndingDef
             <div className="flex flex-col sm:flex-row items-center justify-center gap-x-6 gap-y-2 text-sm">
                 {newWorld && (
                     <span className="rounded-full border border-emerald-300/50 bg-emerald-500/15 px-3 py-1 text-emerald-200 text-xs font-semibold uppercase tracking-wider">
-                        ✦ {t('ending.new_world_badge', { defaultValue: 'New world discovered' })}
+                        ✦ {t(alternateRoute ? 'ending.new_route' : 'ending.new_world_badge')}
                     </span>
                 )}
-                <span className="text-slate-200/90">
-                    {ending.historical
-                        ? t('ending.real_world', { defaultValue: 'This is close to the world that really happened.' })
-                        : t('ending.new_world', { defaultValue: 'This world never existed. Until now.' })}
-                </span>
             </div>
 
-            {hasKnown && (
-                <div className="mx-auto mt-4 max-w-sm">
-                    <div className="flex justify-between text-[11px] uppercase tracking-wider text-violet-200/80">
-                        <span>{t('ending.divergence', { defaultValue: 'Divergence from real history' })}</span>
-                        <span className="font-mono">{drift}%</span>
-                    </div>
-                    <div className="mt-1 h-2 rounded-full bg-slate-800/80 overflow-hidden border border-slate-600/40">
-                        <div className="h-full rounded-full bg-gradient-to-r from-amber-400 via-fuchsia-500 to-violet-500 transition-all duration-1000" style={{ width: `${drift}%` }} />
-                    </div>
-                </div>
+            {choices.length > 0 && (
+                <section className="mt-5 mx-auto max-w-xl text-left">
+                    <h2 className="mv-kicker">{t('ending.decision_log')}</h2>
+                    <ul className="mt-2 grid gap-1.5 text-sm">
+                        {choices.map(({ decision, option }, index) => (
+                            <li key={index} className="rounded-lg border border-white/10 bg-slate-950/70 px-3 py-2">
+                                <span>{labelFor(decision.beatId)}</span>
+                                <strong className="block text-amber-100">{option.label}</strong>
+                            </li>
+                        ))}
+                    </ul>
+                    {known.length > 0 && <p className="mt-2 text-xs text-slate-300">
+                        {t('ending.comparable', { alternate, total: known.length })}
+                    </p>}
+                </section>
             )}
 
             <p className="mt-6 text-[11px] uppercase tracking-[0.3em] text-slate-400">
@@ -220,7 +229,7 @@ export function MultiversePanel({ ending, script, visible }: { ending: EndingDef
                                     sound.cue('rewind');
                                     rewindTo(i);
                                 }}
-                                className="max-w-[16rem] truncate rounded-full border border-violet-300/30 bg-violet-950/40 px-3 py-1.5 text-xs text-violet-100 hover:bg-violet-900/60"
+                                className="max-w-full min-h-11 rounded-lg border border-violet-300/30 bg-violet-950/40 px-3 py-1.5 text-xs text-violet-100 hover:bg-violet-900/60"
                             >
                                 ⟲ {labelFor(cp.beatId)}
                             </button>

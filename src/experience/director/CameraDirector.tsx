@@ -41,7 +41,7 @@ export function CameraDirector() {
     const beat = useCurrentBeat();
     const phase = useExperience((s) => s.phase);
     const timur = useExperience((s) => s.script?.chapterId === 'timur-legacy');
-    const russia = useExperience((s) => s.script?.chapterId === 'russian-empire');
+    const narrationIndex = useExperience((s) => s.narrationIndex);
     const command = useTimurNavigation((s) => s.command);
     const revision = useTimurNavigation((s) => s.revision);
     const size = useThree((s) => s.size);
@@ -51,9 +51,10 @@ export function CameraDirector() {
 
     const controlsRef = useRef<OrbitControlsImpl | null>(null);
     const clockRef = useRef(0);
-    const shotIndexRef = useRef(0);
+    const shotPosition = useRef(new THREE.Vector3());
+    const shotTarget = useRef(new THREE.Vector3());
     const lookRef = useRef(new THREE.Vector3());
-    const blendRef = useRef(1); // 0→1 blend after beat change
+    const portrait = size.width < 768 && size.width < size.height;
 
     const cinematic = phase === 'cinematic' && beat?.kind === 'cinematic';
 
@@ -62,32 +63,93 @@ export function CameraDirector() {
         return [];
     }, [beat]);
 
+    const overview = useMemo(() => {
+        if (beat?.kind === 'explore' || beat?.kind === 'choice') {
+            const position = v(beat.camera.position);
+            const target = v(beat.camera.target);
+            if (portrait && beat.kind === 'choice' && beat.cast?.length) {
+                const center = new THREE.Vector3();
+                for (const actor of beat.cast) center.add(v(actor.position));
+                center.divideScalar(beat.cast.length);
+                center.y += 4.5;
+                const offset = position.clone().sub(target);
+                const distance = offset.length();
+                if (center.distanceTo(target) < distance * 0.35) {
+                    const right = new THREE.Vector3(offset.z, 0, -offset.x).normalize();
+                    const halfWidth = beat.cast.reduce((width, actor) =>
+                        Math.max(width, Math.abs(v(actor.position).sub(center).dot(right)) + 3.5), 0);
+                    const viewWidth = Math.tan(THREE.MathUtils.degToRad(63) / 2) * size.width / size.height;
+                    const fit = THREE.MathUtils.clamp(halfWidth / (viewWidth * distance), 1, 1.42);
+                    target.lerp(center, 0.7);
+                    position.copy(target).addScaledVector(offset, fit);
+                }
+            }
+            return { position, target };
+        }
+        if (beat?.kind === 'battle') {
+            return {
+                position: new THREE.Vector3(portrait ? 18 : 36, portrait ? 113 : 94, portrait ? 88 : 108),
+                target: new THREE.Vector3(0, 1.5, 0),
+            };
+        }
+        return null;
+    }, [beat, portrait, size.width, size.height]);
+
+    // A small vertical lens shift keeps the subject above the controls without
+    // pointing the orbit at a different location.
+    useEffect(() => {
+        if (!size.width || !size.height || phase === 'ending') return;
+        const shift = phase === 'choice' ? 0.16 : phase === 'battle' ? 0.055 : phase === 'cinematic' ? 0.075 : 0.07;
+        if (portrait) camera.setViewOffset(size.width, size.height, 0, size.height * shift, size.width, size.height);
+        else camera.clearViewOffset();
+    }, [camera, phase, portrait, size.height, size.width]);
+
     // Reset clocks on beat change; aim orbit camera for interactive beats.
     useEffect(() => {
         clockRef.current = 0;
-        shotIndexRef.current = 0;
-        blendRef.current = 0;
-        if (!beat) return;
-        if (beat.kind === 'explore' || beat.kind === 'choice') {
-            camera.position.set(...beat.camera.position);
-            lookRef.current.set(...beat.camera.target);
-            controlsRef.current?.target.copy(lookRef.current);
-        } else if (beat.kind === 'battle') {
-            camera.position.set(0, 60, 95);
-            lookRef.current.set(0, 0, 0);
-            controlsRef.current?.target.set(0, 2, 0);
+        transition.current = null;
+        if (!beat || beat.kind === 'ending') return;
+        if (overview) {
+            camera.position.copy(overview.position);
+            lookRef.current.copy(overview.target);
+            controlsRef.current?.target.copy(overview.target);
+        } else if (beat.kind === 'cinematic' && compiled.length) {
+            camera.position.copy(compiled[0].pos.points[0]);
+            lookRef.current.copy(compiled[0].look.points[0]);
         }
-        camera.fov = 50;
+        camera.lookAt(lookRef.current);
+        const baseFov = compiled[0]?.fov ?? 50;
+        camera.fov = portrait ? Math.max(baseFov, beat.kind === 'battle' ? 64 : 63) : baseFov;
         camera.updateProjectionMatrix();
-    }, [beat, camera]);
+    }, [beat, camera, compiled, overview, portrait]);
 
     useEffect(() => {
-        transition.current = null;
-        if (!timur || beat?.kind !== 'explore' || !activeHotspotId) return;
-        const hotspot = beat.hotspots.find((h) => h.id === activeHotspotId);
-        const shot = hotspot?.closeUp;
-        if (shot) transition.current = { position: v(shot.path[shot.path.length - 1]), target: v(shot.lookPath[0]) };
-    }, [activeHotspotId, beat, timur]);
+        clockRef.current = 0;
+    }, [narrationIndex]);
+
+    useEffect(() => {
+        if (beat?.kind !== 'explore' || !overview) return;
+        if (!activeHotspotId) {
+            transition.current = overview;
+            return;
+        }
+
+        const hotspot = beat.hotspots.find((item) => item.id === activeHotspotId);
+        if (!hotspot) return;
+        const shot = hotspot.closeUp;
+        if (shot?.path.length && shot.lookPath.length) {
+            transition.current = {
+                position: v(shot.path[shot.path.length - 1]),
+                target: v(shot.lookPath[shot.lookPath.length - 1]),
+            };
+        } else {
+            const target = v(hotspot.position);
+            target.y += 2;
+            const offset = overview.position.clone().sub(overview.target);
+            offset.setLength(THREE.MathUtils.clamp(offset.length() * 0.67, 28, 85));
+            transition.current = { position: target.clone().add(offset), target };
+        }
+    }, [activeHotspotId, beat, overview]);
 
     // Opt-in touch controls for the Timur slice. Requests move the camera only,
     // preserving visited landmarks, effects, and narrative progress.
@@ -106,53 +168,51 @@ export function CameraDirector() {
         }
     }, [revision, command, timur, beat, camera]);
 
-    // Hotspot focus: glide the orbit target toward the active hotspot.
-    const hotspotTarget = useMemo(() => {
-        if (beat?.kind !== 'explore' || !activeHotspotId) return null;
-        const h = beat.hotspots.find((x) => x.id === activeHotspotId);
-        return h ? v(h.position) : null;
-    }, [beat, activeHotspotId]);
+    const totalDuration = compiled.reduce((sum, shot) => sum + shot.duration, 0);
 
     useFrame((_, delta) => {
-        blendRef.current = Math.min(1, blendRef.current + delta * 1.2);
+        const dt = Math.min(Math.max(0, delta), 0.25);
 
         if (cinematic && compiled.length > 0) {
-            clockRef.current += delta;
-            let t = clockRef.current;
-            // Resolve the absolute clock from shot zero in the opt-in episodes.
-            let i = timur || russia ? 0 : shotIndexRef.current;
-            while (i < compiled.length - 1 && t > compiled[i].duration) {
-                t -= compiled[i].duration;
-                i += 1;
+            const lineCount = Math.max(1, beat.narration.length);
+            const segment = totalDuration / lineCount;
+            const oneShotPerLine = compiled.length === lineCount;
+            const segmentStart = oneShotPerLine
+                ? compiled.slice(0, narrationIndex).reduce((sum, shot) => sum + shot.duration, 0)
+                : segment * narrationIndex;
+            const length = oneShotPerLine ? compiled[narrationIndex].duration : segment;
+            clockRef.current = Math.min(length, clockRef.current + dt);
+            let localTime = segmentStart + clockRef.current;
+            let index = 0;
+            while (index < compiled.length - 1 && localTime >= compiled[index].duration) {
+                localTime -= compiled[index].duration;
+                index++;
             }
-            shotIndexRef.current = i;
-            const shot = compiled[i];
-            const u = ease(Math.min(1, t / shot.duration));
-            const pos = shot.pos.getPoint(u);
-            const look = shot.look.getPoint(u);
-            // Blend in from wherever the camera was when the beat started.
-            camera.position.lerp(pos, Math.min(1, blendRef.current + 0.04));
-            lookRef.current.lerp(look, Math.min(1, blendRef.current + 0.04));
-            camera.lookAt(lookRef.current);
-            if (Math.abs(camera.fov - shot.fov) > 0.1) {
-                camera.fov = THREE.MathUtils.lerp(camera.fov, shot.fov, delta * 2);
+            const shot = compiled[index];
+            const progress = ease(Math.min(1, localTime / Math.max(0.01, shot.duration)));
+            shot.pos.getPoint(progress, shotPosition.current);
+            shot.look.getPoint(progress, shotTarget.current);
+            const alpha = 1 - Math.exp(-dt * 4);
+            camera.position.lerp(shotPosition.current, alpha);
+            lookRef.current.lerp(shotTarget.current, alpha);
+            if (camera.position.distanceToSquared(lookRef.current) > 0.001) camera.lookAt(lookRef.current);
+            const fov = portrait ? Math.max(shot.fov, 63) : shot.fov;
+            if (Math.abs(camera.fov - fov) > 0.1) {
+                camera.fov = THREE.MathUtils.lerp(camera.fov, fov, alpha);
                 camera.updateProjectionMatrix();
             }
             return;
         }
 
-        // Interactive modes: optionally pull the focus toward an open hotspot.
         const controls = controlsRef.current;
-        if (controls && timur && transition.current) {
-            const destination = transition.current;
-            const alpha = 1 - Math.exp(-delta * 5);
-            camera.position.lerp(destination.position, alpha);
-            controls.target.lerp(destination.target, alpha);
-            if (camera.position.distanceTo(destination.position) < 0.05) transition.current = null;
-            controls.update();
-        } else if (controls && hotspotTarget && !timur) {
-            controls.target.lerp(hotspotTarget, delta * 2.5);
-        }
+        const destination = transition.current;
+        if (!controls || !destination) return;
+        const alpha = 1 - Math.exp(-dt * 5);
+        camera.position.lerp(destination.position, alpha);
+        controls.target.lerp(destination.target, alpha);
+        if (camera.position.distanceToSquared(destination.position) < 0.0025
+            && controls.target.distanceToSquared(destination.target) < 0.0025) transition.current = null;
+        controls.update();
     });
 
     const interactive = !cinematic && phase !== 'loading' && phase !== 'ending';
@@ -163,13 +223,13 @@ export function CameraDirector() {
             enabled={interactive}
             onStart={() => { transition.current = null; }}
             touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN }}
-            rotateSpeed={timur && size.width < 768 ? 0.65 : 1}
+            rotateSpeed={portrait ? 0.65 : 1}
             enablePan={false}
             enableDamping
             dampingFactor={0.08}
-            minDistance={10}
-            maxDistance={phase === 'battle' ? 160 : 120}
-            maxPolarAngle={Math.PI * 0.47}
+            minDistance={phase === 'battle' ? 65 : 8}
+            maxDistance={phase === 'battle' ? 190 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0)}
+            maxPolarAngle={Math.PI * (phase === 'battle' ? 0.35 : 0.48)}
             minPolarAngle={0.15}
         />
     );

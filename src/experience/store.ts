@@ -115,7 +115,7 @@ interface ExperienceState {
     skipCinematic: () => void;
     openHotspot: (id: string | null) => void;
     visitHotspot: (id: string) => void;
-    choose: (effects: StatEffects | undefined, flags: string[] | undefined, next: string) => void;
+    choose: (effects: StatEffects | undefined, flags: string[] | undefined, next: string, optionId?: string) => void;
     applyEffects: (effects?: StatEffects) => void;
     addFlags: (flags: string[]) => void;
     finishBattle: (outcome: BattleOutcome, next: string) => void;
@@ -232,13 +232,15 @@ export const useExperience = create<ExperienceState>((set, get) => ({
                 : [...s.visitedHotspots, id],
         })),
 
-    choose: (effects, flags, next) => {
+    choose: (effects, flags, next, optionId) => {
         const { script, beatId } = get();
         const beat = script?.beats[beatId];
         if (beat?.kind === 'choice') {
             // find the picked option (overlays pass its effects/flags/next, not the option itself)
             const key = (f?: string[]) => (f ?? []).join('|');
-            const option = beat.options.find((o) => o.next === next && key(o.flags) === key(flags)) ?? beat.options.find((o) => o.next === next);
+            const option = beat.options.find((o) => o.id === optionId)
+                ?? beat.options.find((o) => o.next === next && key(o.flags) === key(flags))
+                ?? beat.options.find((o) => o.next === next);
             if (option) {
                 const known = beat.options.some((o) => o.historical);
                 const historical = known ? option.historical === true : undefined;

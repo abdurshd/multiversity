@@ -12,8 +12,8 @@
     "worlds_found": "{{total}}개 세계 중 {{found}}개 발견"
   },
   "cinematic": {
-    "skip": "건너뛰기 ▸▸",
-    "next": "클릭하여 계속"
+    "skip": "장면 건너뛰기",
+    "next": "계속"
   },
   "explore": {
     "continue": "계속 ➤",
@@ -21,69 +21,100 @@
   },
   "battle": {
     "badge": "전투",
-    "sound_drums": "⚔ 북을 울려라",
+    "sound_drums": "전투 시작",
     "hangs": "⏸ 전투의 향방이 백중세입니다",
     "abilities": {
       "hint": "군대를 지휘하세요. 당신의 명령이 이 전투와 역사의 향방을 결정합니다",
       "aim_hint": "전장을 클릭해 투석기를 조준하세요 · 취소하려면 Esc",
       "rally": {
         "label": "결집",
-        "description": "병력을 회복하고 8초간 공격 +15%, 방어 +20%"
+        "description": "부상병을 돌보고 전열을 다집니다."
       },
       "strike": {
         "label": "투석기 포격",
-        "description": "지점을 클릭하면 돌 8개가 떨어집니다"
+        "description": "지정한 범위의 적군을 공격합니다."
       },
       "charge": {
         "label": "기병 돌격",
-        "description": "7초간 기병이 두 배 빠르게 달리고 40% 더 강하게 공격"
+        "description": "기병대를 빠르게 전진시킵니다."
       },
       "musket": {
         "aim_hint": "전장을 클릭해 포병을 조준하세요 · 취소하려면 Esc",
         "rally": {
           "label": "전열 정비",
-          "description": "북소리와 함께 병력을 회복하고 8초간 공격 +15%, 방어 +20%"
+          "description": "부상병을 돌보고 전열을 재정비합니다."
         },
         "strike": {
           "label": "포병 일제 사격",
-          "description": "지점을 클릭하면 포탄 8발이 떨어집니다"
+          "description": "지정한 범위의 적군을 포격합니다."
         },
         "charge": {
           "label": "착검 돌격",
-          "description": "7초간 보병과 기병이 돌격해 40% 더 강하게 공격"
+          "description": "보병과 기병이 함께 돌격합니다."
         }
       },
       "modern": {
         "aim_hint": "전장을 클릭해 포격을 요청하세요 · 취소하려면 Esc",
         "rally": {
           "label": "장교의 호루라기",
-          "description": "장교들이 병사를 다잡습니다: 병력 회복, 8초간 공격 +15%, 방어 +20%"
+          "description": "병력을 재정비하고 부상병을 돌봅니다."
         },
         "strike": {
           "label": "포병 탄막",
-          "description": "지점을 클릭하면 고폭탄 8발이 떨어집니다"
+          "description": "지정한 범위의 적군을 포격합니다."
         },
         "charge": {
           "label": "참호 돌격",
-          "description": "7초간 보병과 기병이 참호를 넘어 돌격해 40% 더 강하게 공격"
+          "description": "보병과 기병이 함께 전진합니다."
         }
       },
       "ww2": {
         "aim_hint": "전장을 클릭해 공습 지점을 지정하세요 · 취소하려면 Esc",
         "rally": {
           "label": "의무병과 탄약",
-          "description": "의무병과 보급이 전선에 도착합니다: 병력 회복, 8초간 공격 +15%, 방어 +20%"
+          "description": "부상병을 치료하고 탄약을 보급합니다."
         },
         "strike": {
           "label": "공습",
-          "description": "지점을 클릭하면 전폭기가 폭탄 8발을 투하합니다"
+          "description": "지정한 범위를 공중에서 타격합니다."
         },
         "charge": {
           "label": "전차 전진",
-          "description": "7초간 전차와 보병이 함께 전진해 40% 더 강하게 공격"
+          "description": "기갑 부대와 보병이 함께 전진합니다."
         }
       }
-    }
+    },
+    "goal": "적의 전선을 무너뜨리세요. 전사자와 부상자가 늘면 양측의 사기가 떨어집니다.",
+    "preparing": "전장 준비 중…",
+    "issue_order": "명령 내리기",
+    "order_sent": "명령 전달 · {{order}}",
+    "active": "효과 적용 중",
+    "cooldown": "{{seconds}}초 후 사용 가능",
+    "aim": "전장을 눌러 타격 범위를 지정하세요.",
+    "cancel_aim": "조준 취소",
+    "enemyInRange": "지정한 범위에 적군이 있습니다. 아군은 이 공격의 피해를 입지 않습니다.",
+    "emptyTarget": "지정한 범위에 적군이 없습니다. 위치를 다시 지정할 수 있습니다.",
+    "side": {
+      "player": "아군",
+      "enemy": "적군"
+    },
+    "condition": {
+      "steady": "전열 유지",
+      "pressured": "압박받는 중",
+      "shaken": "전열 흔들림",
+      "routing": "전열 붕괴 중"
+    },
+    "result": {
+      "victory": "승리",
+      "pyrrhic": "큰 희생을 치른 승리",
+      "defeat": "패배"
+    },
+    "reason": {
+      "enemyRout": "적군이 압박을 버티지 못하고 무너졌습니다.",
+      "playerRout": "아군이 압박을 버티지 못하고 무너졌습니다.",
+      "timeLimit": "제한 시간이 끝났습니다. 전열을 더 잘 유지한 쪽이 전장을 차지했습니다."
+    },
+    "last_tactic": "마지막 전술 결정 · {{tactic}}"
   },
   "ending": {
     "reality_takes_shape": "하나의 현실이 형성됩니다",
@@ -96,9 +127,13 @@
     "worlds_found": "{{total}}개 세계 중 {{found}}개 발견",
     "new_world_badge": "새로운 세계 발견",
     "undiscovered": "미발견",
-    "rewind_title": "결정의 순간으로 되감기"
+    "rewind_title": "결정의 순간으로 되감기",
+    "new_route": "새로운 경로 발견",
+    "decision_log": "내가 내린 결정",
+    "comparable": "실제 역사와 비교할 수 있는 결정 {{total}}건 중 {{alternate}}건에서 다른 길을 택했습니다."
   },
   "page": {
+    "retry_scene": "3D 화면 다시 불러오기",
     "unavailable_title": "이 연대기는 아직 집필 중입니다",
     "unavailable_description": "이 챕터의 몰입형 3D 에피소드는 아직 준비 중입니다. 티무르의 유산을 비롯해 다른 열두 챕터는 지금 플레이할 수 있습니다.",
     "play_timur": "⚔ 티무르의 유산 플레이",
@@ -112,5 +147,8 @@
     "history_followed_sub": "실제로 일어난 일을 선택했습니다.",
     "history_broken": "역사에서 벗어났습니다",
     "history_broken_sub": "여기서 새로운 시간선이 갈라집니다."
+  },
+  "decision": {
+    "confirm": "선택 확정"
   }
 }

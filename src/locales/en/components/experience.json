@@ -12,8 +12,8 @@
     "worlds_found": "{{found}} of {{total}} worlds discovered"
   },
   "cinematic": {
-    "skip": "Skip ▸▸",
-    "next": "Click to continue"
+    "skip": "Skip cinematic",
+    "next": "Continue"
   },
   "explore": {
     "continue": "Continue ➤",
@@ -21,69 +21,100 @@
   },
   "battle": {
     "badge": "Battle",
-    "sound_drums": "⚔ Sound the Drums",
+    "sound_drums": "Begin battle",
     "hangs": "⏸ The battle hangs in the balance",
     "abilities": {
       "hint": "Lead your army: your orders decide how this battle, and history, turn out",
       "aim_hint": "Click the battlefield to aim the catapults · Esc to cancel",
       "rally": {
         "label": "Rally",
-        "description": "Heal the ranks, +15% attack, +20% defense for 8 s"
+        "description": "Tend the wounded and brace the line."
       },
       "strike": {
         "label": "Catapult strike",
-        "description": "Click a spot: 8 stones land there"
+        "description": "Strike opposing troops in a marked area."
       },
       "charge": {
         "label": "Cavalry charge",
-        "description": "Horsemen ride twice as fast and hit 40% harder for 7 s"
+        "description": "Send your cavalry forward at speed."
       },
       "musket": {
         "aim_hint": "Click the battlefield to aim the artillery · Esc to cancel",
         "rally": {
           "label": "Steady the line",
-          "description": "Drums beat: heal the ranks, +15% attack, +20% defense for 8 s"
+          "description": "Tend the wounded and steady the ranks."
         },
         "strike": {
           "label": "Artillery barrage",
-          "description": "Click a spot: 8 cannonballs land there"
+          "description": "Shell opposing troops in a marked area."
         },
         "charge": {
           "label": "Fix bayonets",
-          "description": "Infantry and horse charge in for 7 s, hitting 40% harder"
+          "description": "Send infantry and cavalry forward together."
         }
       },
       "modern": {
         "aim_hint": "Click the battlefield to call in the barrage · Esc to cancel",
         "rally": {
           "label": "Officers' whistles",
-          "description": "Officers rally the men: heal the ranks, +15% attack, +20% defense for 8 s"
+          "description": "Rally the ranks and help wounded troops recover."
         },
         "strike": {
           "label": "Artillery barrage",
-          "description": "Click a spot: 8 high-explosive shells land there"
+          "description": "Shell opposing troops in a marked area."
         },
         "charge": {
           "label": "Over the top",
-          "description": "Infantry and horse go over the top for 7 s, hitting 40% harder"
+          "description": "Advance with infantry and cavalry."
         }
       },
       "ww2": {
         "aim_hint": "Click the battlefield to mark the air strike · Esc to cancel",
         "rally": {
           "label": "Medics and ammo",
-          "description": "Medics and resupply reach the line: heal the ranks, +15% attack, +20% defense for 8 s"
+          "description": "Treat the wounded and resupply the line."
         },
         "strike": {
           "label": "Air strike",
-          "description": "Click a spot: fighter-bombers drop 8 bombs there"
+          "description": "Call in aircraft against a marked area."
         },
         "charge": {
           "label": "Armour forward",
-          "description": "Tanks and infantry push forward together for 7 s, hitting 40% harder"
+          "description": "Send armour and infantry forward together."
         }
       }
-    }
+    },
+    "goal": "Break the opposing line. Losses and wounded troops weaken morale on both sides.",
+    "preparing": "Preparing the field…",
+    "issue_order": "Give order",
+    "order_sent": "Order given · {{order}}",
+    "active": "In effect",
+    "cooldown": "Ready in {{seconds}} s",
+    "aim": "Tap or click the field to mark the strike zone.",
+    "cancel_aim": "Cancel targeting",
+    "enemyInRange": "Enemy troops are in the marked area. Your troops are safe from this order.",
+    "emptyTarget": "No enemy troops in the marked area. You can move the marker.",
+    "side": {
+      "player": "Your army",
+      "enemy": "Opposing army"
+    },
+    "condition": {
+      "steady": "Steady",
+      "pressured": "Under pressure",
+      "shaken": "Shaken",
+      "routing": "Breaking"
+    },
+    "result": {
+      "victory": "Victory",
+      "pyrrhic": "Costly victory",
+      "defeat": "Defeat"
+    },
+    "reason": {
+      "enemyRout": "The opposing line broke under pressure.",
+      "playerRout": "Your line broke under pressure.",
+      "timeLimit": "The battle ended when time ran out. The stronger line held the field."
+    },
+    "last_tactic": "Last tactical decision · {{tactic}}"
   },
   "ending": {
     "reality_takes_shape": "A reality takes shape",
@@ -96,9 +127,13 @@
     "worlds_found": "{{found}} of {{total}} worlds discovered",
     "new_world_badge": "New world discovered",
     "undiscovered": "Undiscovered",
-    "rewind_title": "Rewind to a decision"
+    "rewind_title": "Rewind to a decision",
+    "new_route": "New route discovered",
+    "decision_log": "Your decisions",
+    "comparable": "{{alternate}} of {{total}} choices with a historical counterpart took a different course."
   },
   "page": {
+    "retry_scene": "Retry 3D view",
     "unavailable_title": "This chronicle is still being written",
     "unavailable_description": "The immersive 3D episode for this chapter isn't ready yet. Twelve other chapters already have one, starting with Timur's Legacy.",
     "play_timur": "⚔ Play Timur's Legacy",
@@ -112,5 +147,8 @@
     "history_followed_sub": "You chose what really happened.",
     "history_broken": "You broke from history",
     "history_broken_sub": "A new timeline branches off here."
+  },
+  "decision": {
+    "confirm": "Confirm choice"
   }
 }

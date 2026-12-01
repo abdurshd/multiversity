@@ -4,19 +4,35 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { BattleConfig, BattleSide, UnitType } from '../types';
-import { useExperience } from '../store';
 import {
-    type BattleState, createBattle, dueEvent, morale, tick, triggerAbility, useBattleHud,
+    type BattleState, createBattle, dueEvent, morale, tick, useBattleHud,
 } from './battleSim';
 import { Banner } from '../world/parts';
+import { softSprite } from '../world/textures';
 import { sound } from '../audio/sound';
 import {
-    buildArcher, buildArrow, buildBullet, buildCavalry, buildDragoon, buildInfantry, buildMachineGunner, buildModernCavalry, buildMusketBall, buildMusketeer, buildRifleman, buildTank, buildTrenchSoldier,
+    buildArcher, buildArrow, buildBullet, buildCavalry, buildDragoon, buildFieldSilhouette, buildInfantry, buildMachineGunner, buildModernCavalry, buildMusketBall, buildMusketeer, buildRifleman, buildTank, buildTrenchSoldier,
     figureMaterial,
 } from '../world/figures';
 
 /** Live sim handle so the DOM overlay can apply tactical modifiers. */
 export const simRef: { state: BattleState | null } = { state: null };
+
+/** Keep ground markers and the HUD key identifiable when uniforms share trim. */
+export function battleColors(config: BattleConfig): Record<BattleSide, string> {
+    const distinct = (first: string, second: string) => {
+        const a = new THREE.Color(first).convertLinearToSRGB();
+        const b = new THREE.Color(second).convertLinearToSRGB();
+        return Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b) >= 0.36;
+    };
+    if (distinct(config.player.accentColor, config.enemy.accentColor)) {
+        return { player: config.player.accentColor, enemy: config.enemy.accentColor };
+    }
+    if (distinct(config.player.color, config.enemy.color)) {
+        return { player: config.player.color, enemy: config.enemy.color };
+    }
+    return { player: '#72d1df', enemy: '#e48e68' };
+}
 
 const MAX_EXTRA = 80; // headroom for flank cavalry / reinforcements
 const MAX_PROJECTILES = 400;
@@ -24,36 +40,73 @@ const MAX_IMPACTS = 60;
 
 const _dummy = new THREE.Object3D();
 const _dir = new THREE.Vector3();
+const UP = new THREE.Vector3(0, 1, 0);
+const SIM_STEP = 1 / 30;
 
-export function BattleView({ config }: { config: BattleConfig }) {
-    const finishBattle = useExperience((s) => s.finishBattle);
-    const addFlags = useExperience((s) => s.addFlags);
-    const setHud = useBattleHud((s) => s.setHud);
-
+export function BattleView({ config, compact = false }: { config: BattleConfig; compact?: boolean }) {
     const sim = useMemo(() => createBattle(config), [config]);
-    const reportedRef = useRef(false);
-    const outcomeTimerRef = useRef(0);
-    const hudTimerRef = useRef(0);
-    const fxRef = useRef({ shots: 0, booms: 0, hits: 0, outcome: false });
 
     useEffect(() => {
         simRef.state = sim;
-        reportedRef.current = false;
-        outcomeTimerRef.current = 0;
+        const hud = useBattleHud.getState();
         useBattleHud.setState({
-            paused: true,
-            intro: true,
-            event: null,
-            playerMorale: 1,
-            enemyMorale: 1,
-            targeting: null,
-            abilityCooldowns: { rally: 3, strike: 3, charge: 3 },
+            paused: true, intro: true, ready: false, event: null, outcome: null, resolution: null,
+            order: null, tactic: null, aim: null, targeting: null, playerMorale: 1, enemyMorale: 1,
+            abilityCooldowns: { rally: 0, strike: 0, charge: 0 },
             abilityActive: { rally: false, strike: false, charge: false },
         });
+        let last = performance.now();
+        let accumulator = 0;
+        let lastHud = 0;
+        let fx = { ...sim.fx };
+        const timer = window.setInterval(() => {
+            const now = performance.now();
+            const elapsed = Math.min((now - last) / 1000, 0.5);
+            last = now;
+            const { paused, intro } = useBattleHud.getState();
+            if (paused || intro || document.hidden || sim.outcome) {
+                accumulator = 0;
+                return;
+            }
+
+            accumulator += elapsed;
+            while (accumulator >= SIM_STEP) {
+                const event = dueEvent(sim);
+                if (event) {
+                    sim.firedEvents.push(event.id);
+                    sim.lastEventTime = sim.time;
+                    hud.setHud({ paused: true, event, targeting: null, aim: null });
+                    break;
+                }
+                tick(sim, SIM_STEP);
+                accumulator -= SIM_STEP;
+                if (sim.outcome) break;
+            }
+
+            sound.battle(config.era, sim.fx.shots - fx.shots, sim.fx.booms - fx.booms, sim.fx.hits - fx.hits);
+            fx = { ...sim.fx };
+            if (sim.outcome) sound.cue(sim.outcome === 'defeat' ? 'defeat' : 'victory');
+
+            if (sim.outcome || sim.time - lastHud >= 0.15) {
+                lastHud = sim.time;
+                const a = sim.abilities;
+                hud.setHud({
+                    playerMorale: morale(sim, 'player'),
+                    enemyMorale: morale(sim, 'enemy'),
+                    abilityCooldowns: { rally: a.rally.cooldown, strike: a.strike.cooldown, charge: a.charge.cooldown },
+                    abilityActive: { rally: a.rally.active > 0, strike: false, charge: a.charge.active > 0 },
+                    ...(sim.outcome ? { paused: true, outcome: sim.outcome, resolution: sim.resolution, targeting: null, aim: null } : {}),
+                });
+            }
+        }, 50);
         return () => {
-            if (simRef.state === sim) simRef.state = null;
+            window.clearInterval(timer);
+            if (simRef.state === sim) {
+                simRef.state = null;
+                useBattleHud.setState({ ready: false, intro: true, event: null, outcome: null });
+            }
         };
-    }, [sim]);
+    }, [sim, config.era]);
 
     // instanced mesh refs, one per side+type, plus projectiles/impacts
     const meshRefs = {
@@ -73,11 +126,33 @@ export function BattleView({ config }: { config: BattleConfig }) {
     const stonesRef = useRef<THREE.InstancedMesh>(null);
     const impactsRef = useRef<THREE.InstancedMesh>(null);
     const puffsRef = useRef<THREE.InstancedMesh>(null);
+    const contactRef = useRef<THREE.InstancedMesh>(null);
+    const contactCapacity = sim.units.length + MAX_EXTRA * 4;
+    const contactColors = useMemo(() => {
+        const colors = battleColors(config);
+        return { player: new THREE.Color(colors.player), enemy: new THREE.Color(colors.enemy) };
+    }, [config]);
 
     // detailed merged figure geometries, one per side+type (single draw call each)
     const figures = useMemo(() => {
         const pPal = { cloth: config.player.color, accent: config.player.accentColor };
         const ePal = { cloth: config.enemy.color, accent: config.enemy.accentColor };
+        if (compact && (config.era === 'modern' || config.era === 'ww2')) {
+            const armour = config.era === 'ww2';
+            const playerHelmet = config.player.helmet ?? (armour ? 'm1' : 'brodie');
+            const enemyHelmet = config.enemy.helmet ?? 'stahlhelm';
+            const formation = (palette: typeof pPal, helmet: typeof playerHelmet) => ({
+                infantry: buildFieldSilhouette(palette, helmet, 'infantry', armour),
+                archer: buildFieldSilhouette(palette, helmet, 'archer', armour),
+                cavalry: buildFieldSilhouette(palette, helmet, 'cavalry', armour),
+            });
+            return {
+                player: formation(pPal, playerHelmet),
+                enemy: formation(ePal, enemyHelmet),
+                arrow: buildBullet(),
+                fireArrow: buildBullet(),
+            };
+        }
         if (config.era === 'ww2') {
             const ph = config.player.helmet ?? 'm1';
             const eh = config.enemy.helmet ?? 'stahlhelm';
@@ -112,7 +187,7 @@ export function BattleView({ config }: { config: BattleConfig }) {
             arrow: buildArrow('#d9c8a4'),
             fireArrow: buildArrow('#ff8a2a'),
         };
-    }, [config]);
+    }, [config, compact]);
     const figureMat = useMemo(() => figureMaterial(), []);
     const arrowMat = useMemo(() => figureMaterial(), []);
     const fireArrowMat = useMemo(() => {
@@ -131,65 +206,8 @@ export function BattleView({ config }: { config: BattleConfig }) {
         };
     }, [sim]);
 
-    useFrame(({ clock }, rawDelta) => {
-        const hud = useBattleHud.getState();
-        const delta = Math.min(rawDelta, 0.05);
-
-        if (!hud.paused && !hud.intro) {
-            tick(sim, delta);
-
-            // sound: feed this frame's shots, impacts and hits to the audio layer
-            const fx = fxRef.current;
-            sound.battle(config.era, sim.fx.shots - fx.shots, sim.fx.booms - fx.booms, sim.fx.hits - fx.hits);
-            fx.shots = sim.fx.shots;
-            fx.booms = sim.fx.booms;
-            fx.hits = sim.fx.hits;
-            if (sim.outcome && !fx.outcome) {
-                fx.outcome = true;
-                sound.cue(sim.outcome === 'defeat' ? 'defeat' : 'victory');
-            }
-
-            // tactical events
-            const ev = dueEvent(sim);
-            if (ev && !sim.outcome) {
-                sim.firedEvents.push(ev.id);
-                setHud({ paused: true, event: ev });
-            }
-
-            // outcome
-            if (sim.outcome && !reportedRef.current) {
-                outcomeTimerRef.current += delta;
-                if (outcomeTimerRef.current > 3) {
-                    reportedRef.current = true;
-                    const uses = Object.values(sim.abilities).reduce((n, a) => n + a.uses, 0);
-                    addFlags([
-                        `${config.id}:${sim.outcome}`,
-                        ...(sim.outcome !== 'defeat' ? [`${config.id}:won`] : []),
-                        // the player led from the front: endings and stats can read this
-                        ...(uses >= 3 ? [`${config.id}:commanded`] : []),
-                    ]);
-                    useBattleHud.setState({ targeting: null });
-                    finishBattle(
-                        sim.outcome,
-                        sim.outcome === 'defeat' ? config.onDefeat : config.onVictory
-                    );
-                }
-            }
-
-            // throttle HUD updates
-            hudTimerRef.current += delta;
-            if (hudTimerRef.current > 0.15) {
-                hudTimerRef.current = 0;
-                const a = sim.abilities;
-                setHud({
-                    playerMorale: morale(sim, 'player'),
-                    enemyMorale: morale(sim, 'enemy'),
-                    abilityCooldowns: { rally: a.rally.cooldown, strike: a.strike.cooldown, charge: a.charge.cooldown },
-                    abilityActive: { rally: a.rally.active > 0, strike: false, charge: a.charge.active > 0 },
-                });
-            }
-        }
-
+    useFrame(({ clock }) => {
+        if (!useBattleHud.getState().ready) useBattleHud.setState({ ready: true });
         // ── write instance matrices ──
         const t = clock.elapsedTime;
         const armour = config.era === 'ww2';
@@ -198,6 +216,8 @@ export function BattleView({ config }: { config: BattleConfig }) {
             enemy: { infantry: 0, cavalry: 0, archer: 0 },
         };
 
+        let contactCount = 0;
+        const contact = contactRef.current;
         for (const u of sim.units) {
             const mesh = meshRefs[u.side][u.type].current;
             if (!mesh) continue;
@@ -226,6 +246,20 @@ export function BattleView({ config }: { config: BattleConfig }) {
             _dummy.scale.setScalar(Math.max(0.001, 1 - sink * 1.5));
             _dummy.updateMatrix();
             mesh.setMatrixAt(i, _dummy.matrix);
+
+            if (contact && !dying && contactCount < contactCapacity) {
+                _dummy.position.set(u.x, 0.06, u.z);
+                _dummy.rotation.set(-Math.PI / 2, 0, face);
+                _dummy.scale.set(tank ? 3.65 : 1.35, tank ? 5.6 : u.type === 'cavalry' ? 3.4 : 1.65, 1);
+                _dummy.updateMatrix();
+                contact.setMatrixAt(contactCount, _dummy.matrix);
+                contact.setColorAt(contactCount++, contactColors[u.side]);
+            }
+        }
+        if (contact) {
+            contact.count = contactCount;
+            contact.instanceMatrix.needsUpdate = true;
+            if (contact.instanceColor) contact.instanceColor.needsUpdate = true;
         }
 
         (['player', 'enemy'] as const).forEach((side) => {
@@ -254,7 +288,7 @@ export function BattleView({ config }: { config: BattleConfig }) {
                 if (!mesh || idx >= MAX_PROJECTILES) continue;
                 _dummy.position.set(pr.x, pr.y, pr.z);
                 _dir.set(pr.vx, pr.vy, pr.vz).normalize();
-                _dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), _dir);
+                _dummy.quaternion.setFromUnitVectors(UP, _dir);
                 _dummy.scale.setScalar(1);
                 _dummy.updateMatrix();
                 mesh.setMatrixAt(idx, _dummy.matrix);
@@ -305,6 +339,10 @@ export function BattleView({ config }: { config: BattleConfig }) {
 
     return (
         <group>
+            <instancedMesh ref={contactRef} args={[undefined, undefined, contactCapacity]} frustumCulled={false}>
+                <planeGeometry />
+                <meshBasicMaterial map={softSprite()} color="#5b5545" transparent opacity={0.62} depthWrite={false} />
+            </instancedMesh>
             {/* ── armies: detailed merged figures, one draw call per side+type ── */}
             <instancedMesh ref={meshRefs.player.infantry} args={[figures.player.infantry, figureMat, capacity.player.infantry]} frustumCulled={false} castShadow />
             <instancedMesh ref={meshRefs.player.archer} args={[figures.player.archer, figureMat, capacity.player.archer]} frustumCulled={false} castShadow />
@@ -334,11 +372,12 @@ export function BattleView({ config }: { config: BattleConfig }) {
                 <meshBasicMaterial color="#cbb795" transparent opacity={0.55} side={THREE.DoubleSide} depthWrite={false} />
             </instancedMesh>
             <instancedMesh ref={puffsRef} args={[undefined, undefined, MAX_IMPACTS]} frustumCulled={false}>
-                <icosahedronGeometry args={[1, 1]} />
+                <icosahedronGeometry args={[1, 0]} />
                 <meshStandardMaterial color="#b8a684" transparent opacity={0.5} flatShading depthWrite={false} />
             </instancedMesh>
 
             <AbilityEffects sim={sim} />
+            {config.era === 'ww2' && <StrikeFlyover sim={sim} />}
 
             {/* siege engines behind the player line */}
             {config.era === 'modern' || config.era === 'ww2' ? (
@@ -373,6 +412,7 @@ export function BattleView({ config }: { config: BattleConfig }) {
 /** Click target for the strike ability, the aim reticle, and buff auras. */
 function AbilityEffects({ sim }: { sim: BattleState }) {
     const targeting = useBattleHud((s) => s.targeting);
+    const aim = useBattleHud((s) => s.aim);
     const reticle = useRef<THREE.Group>(null);
     const marker = useRef<THREE.Mesh>(null);
     const rallyAura = useRef<THREE.Mesh>(null);
@@ -381,8 +421,9 @@ function AbilityEffects({ sim }: { sim: BattleState }) {
     useFrame(({ clock }) => {
         const t = clock.elapsedTime;
         if (reticle.current) {
-            reticle.current.visible = targeting === 'strike';
-            reticle.current.rotation.y = t * 1.5;
+            if (aim) reticle.current.position.set(aim.x, 0.35, aim.z);
+            reticle.current.visible = targeting === 'strike' && aim !== null;
+            reticle.current.rotation.y = t * 0.7;
         }
         if (marker.current) {
             const st = sim.strikeTarget;
@@ -390,7 +431,7 @@ function AbilityEffects({ sim }: { sim: BattleState }) {
             if (st) {
                 marker.current.position.set(st.x, 0.2, st.z);
                 const k = 1 - Math.min(1, st.t / 2.6);
-                marker.current.scale.setScalar(7 * (0.6 + k * 0.4));
+                marker.current.scale.setScalar(13 * (0.75 + k * 0.25));
                 (marker.current.material as THREE.MeshBasicMaterial).opacity = 0.35 + 0.45 * Math.abs(Math.sin(t * 8)) * k;
             }
         }
@@ -418,34 +459,27 @@ function AbilityEffects({ sim }: { sim: BattleState }) {
 
     return (
         <group>
-            {/* invisible ground that receives the strike click */}
+            {/* The ground plane receives clicks only while a strike is being aimed. */}
             <mesh
                 rotation={[-Math.PI / 2, 0, 0]}
                 position={[0, 0.05, 0]}
                 visible={false}
-                onPointerMove={(e) => {
-                    if (reticle.current && useBattleHud.getState().targeting === 'strike') {
-                        reticle.current.position.set(e.point.x, 0.3, e.point.z);
-                    }
-                }}
-                onClick={(e) => {
-                    if (useBattleHud.getState().targeting !== 'strike') return;
-                    e.stopPropagation();
-                    if (triggerAbility(sim, 'strike', { x: e.point.x, z: e.point.z })) {
-                        useBattleHud.setState({ targeting: null });
-                    }
-                }}
+                onClick={targeting === 'strike' ? (event) => {
+                    if (event.delta > 6) return;
+                    event.stopPropagation();
+                    useBattleHud.setState({ aim: { x: event.point.x, z: event.point.z } });
+                } : undefined}
             >
                 <planeGeometry args={[260, 260]} />
                 <meshBasicMaterial />
             </mesh>
             <group ref={reticle} visible={false}>
                 <mesh rotation={[-Math.PI / 2, 0, 0]}>
-                    <ringGeometry args={[6.2, 7, 48]} />
+                    <ringGeometry args={[11.5, 13, 48]} />
                     <meshBasicMaterial color="#ff5a2a" transparent opacity={0.85} toneMapped={false} depthWrite={false} />
                 </mesh>
                 {[0, 1, 2, 3].map((k) => (
-                    <mesh key={k} rotation={[-Math.PI / 2, 0, (k * Math.PI) / 2]} position={[Math.cos((k * Math.PI) / 2) * 8, 0, -Math.sin((k * Math.PI) / 2) * 8]}>
+                    <mesh key={k} rotation={[-Math.PI / 2, 0, (k * Math.PI) / 2]} position={[Math.cos((k * Math.PI) / 2) * 14, 0, -Math.sin((k * Math.PI) / 2) * 14]}>
                         <planeGeometry args={[2.4, 0.5]} />
                         <meshBasicMaterial color="#ff5a2a" toneMapped={false} depthWrite={false} />
                     </mesh>
@@ -462,6 +496,52 @@ function AbilityEffects({ sim }: { sim: BattleState }) {
             <mesh ref={chargeAura} rotation={[-Math.PI / 2, 0, 0]} visible={false}>
                 <ringGeometry args={[0.9, 1, 3, 1, -Math.PI / 2 - 0.5, 1]} />
                 <meshBasicMaterial color="#7dd3fc" transparent opacity={0.55} toneMapped={false} depthWrite={false} side={THREE.DoubleSide} />
+            </mesh>
+        </group>
+    );
+}
+
+/** A brief pass over the marked point makes the air order visible above the lines. */
+function StrikeFlyover({ sim }: { sim: BattleState }) {
+    const plane = useRef<THREE.Group>(null);
+    useFrame(() => {
+        const target = sim.strikeTarget;
+        if (!plane.current) return;
+        plane.current.visible = Boolean(target && target.t < 3.1);
+        if (!target) return;
+        plane.current.position.set(target.x - 30 + target.t * 23, 39 + target.t * 3, target.z + 32 - target.t * 25);
+        plane.current.rotation.set(-0.07, -0.74, Math.sin(target.t * 2.1) * 0.18);
+    });
+
+    return (
+        <group ref={plane} visible={false}>
+            <mesh rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 0.7]}>
+                <capsuleGeometry args={[0.49, 4, 3, 8]} />
+                <meshStandardMaterial color="#53604d" roughness={0.51} metalness={0.2} />
+            </mesh>
+            <mesh position={[0, 0.32, -0.55]} scale={[0.54, 0.34, 0.83]}>
+                <sphereGeometry args={[1, 10, 7]} />
+                <meshStandardMaterial color="#7899a1" roughness={0.42} metalness={0.38} />
+            </mesh>
+            {[-1, 1].map((side) => (
+                <group key={side}>
+                    <mesh position={[side * 1.88, -0.07, 0.14]} rotation={[0, side * -0.13, side * 0.08]}>
+                        <boxGeometry args={[3.44, 0.15, 1.37]} />
+                        <meshStandardMaterial color="#657262" roughness={0.63} />
+                    </mesh>
+                    <mesh position={[side * 2.4, 0, 0.2]} rotation={[-Math.PI / 2, 0, 0]}>
+                        <circleGeometry args={[0.42, 12]} />
+                        <meshBasicMaterial color="#e3d9c3" />
+                    </mesh>
+                </group>
+            ))}
+            <mesh position={[0, 0.35, 1.83]} rotation={[0.18, 0, 0]}>
+                <boxGeometry args={[0.16, 1, 0.98]} />
+                <meshStandardMaterial color="#53604d" roughness={0.68} />
+            </mesh>
+            <mesh position={[0, -0.01, 1.88]}>
+                <boxGeometry args={[2.37, 0.12, 0.71]} />
+                <meshStandardMaterial color="#657262" roughness={0.68} />
             </mesh>
         </group>
     );
@@ -559,7 +639,7 @@ function MusketSmoke({ sim, color = '#efeae0' }: { sim: BattleState; color?: str
     return (
         <instancedMesh ref={ref} args={[undefined, undefined, MAX]} frustumCulled={false}>
             <icosahedronGeometry args={[0.7, 1]} />
-            <meshStandardMaterial color={color} transparent opacity={0.42} roughness={1} depthWrite={false} />
+            <meshStandardMaterial color={color} transparent opacity={0.22} roughness={1} depthWrite={false} />
         </instancedMesh>
     );
 }

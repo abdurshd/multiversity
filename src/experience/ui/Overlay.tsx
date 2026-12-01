@@ -1,38 +1,17 @@
 /* DOM overlay for the 3D experience: narration, choices, battle HUD, endings. */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useCurrentBeat, useExperience } from '../store';
-import type { TacticalOption } from '../types';
+import type { BattleEra, ExperienceChoice, TacticalOption } from '../types';
 import { ABILITIES, type AbilityId, applyModifier, triggerAbility, useBattleHud } from '../battle/battleSim';
-import { simRef } from '../battle/BattleView';
+import { battleColors, simRef } from '../battle/BattleView';
 import { RussianEmpireOverlay } from '../russia/RussianEmpireOverlay';
 import { UnionOverlay } from './UnionOverlay';
 import { TimurExplore } from './TimurExplore';
 import { LeninCouncil } from './LeninCouncil';
 import { HistoryEchoBanner, MultiversePanel, SoundDirector, SoundToggle, WorldsFoundLine } from './GameLayer';
 import { sound } from '../audio/sound';
-
-// ─── Typewriter ────────────────────────────────────────────────────────────
-function useTypewriter(text: string, speed = 22) {
-    const [shown, setShown] = useState('');
-    const doneRef = useRef(false);
-    useEffect(() => {
-        setShown('');
-        doneRef.current = false;
-        let i = 0;
-        const id = window.setInterval(() => {
-            i += 1;
-            setShown(text.slice(0, i));
-            if (i >= text.length) {
-                doneRef.current = true;
-                window.clearInterval(id);
-            }
-        }, speed);
-        return () => window.clearInterval(id);
-    }, [text, speed]);
-    return { shown, done: shown.length >= text.length };
-}
 
 // ─── Loading / title screen ───────────────────────────────────────────────
 function StartScreen() {
@@ -42,7 +21,7 @@ function StartScreen() {
     if (!script) return null;
     const roleKey = `pages-chapters-list:chapters.${script.chapterId.replace(/-/g, '_')}.role`;
     return (
-        <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-slate-950/80 backdrop-blur-sm">
+        <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-slate-950/55">
             <p className="text-amber-300/80 tracking-[0.4em] uppercase text-xs mb-4">{script.era}</p>
             <h1 className="text-4xl md:text-6xl font-bold text-amber-50 text-center px-6" style={{ fontFamily: 'Georgia, serif' }}>
                 {script.title}
@@ -58,7 +37,7 @@ function StartScreen() {
                     begin();
                 }}
                 autoFocus
-                className="mt-10 px-12 py-4 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-bold text-xl shadow-xl shadow-amber-900/40 hover:scale-105 transition-transform"
+                className="mv-primary mt-7 px-10"
             >
                 ▶ {t('start.enter')}
             </button>
@@ -74,42 +53,31 @@ function CinematicOverlay() {
     const advance = useExperience((s) => s.advanceNarration);
     const skip = useExperience((s) => s.skipCinematic);
     const line = beat?.kind === 'cinematic' ? beat.narration[narrationIndex] : undefined;
-    const { shown, done } = useTypewriter(line?.text ?? '', 14);
-
-    // auto-advance after the line's hold time
+    const [reveal, setReveal] = useState<typeof line>(undefined);
     useEffect(() => {
-        if (!done || !line) return;
-        const id = window.setTimeout(advance, (line.hold ?? 3.2) * 1000);
-        return () => window.clearTimeout(id);
-    }, [done, line, advance, narrationIndex]);
-
+        if (!line) return;
+        const timer = window.setTimeout(() => setReveal(line), 850);
+        return () => window.clearTimeout(timer);
+    }, [line]);
     if (!line) return null;
+    const revealed = line === reveal || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     return (
         <>
-            {/* letterbox bars */}
-            <div className="absolute top-0 inset-x-0 h-14 md:h-20 bg-black z-20 pointer-events-none" />
-            <div className="absolute bottom-0 inset-x-0 h-14 md:h-20 bg-black z-20 pointer-events-none" />
-            <button
-                onClick={skip}
-                className="absolute top-16 md:top-24 right-4 z-30 text-xs px-3 py-1.5 rounded-full border border-slate-400/30 text-slate-300/80 bg-slate-950/50 hover:bg-slate-800/70"
-            >
-                {t('cinematic.skip', { defaultValue: 'Skip ▸▸' })}
+            <button type="button" onClick={skip} className="experience-skip mv-secondary">
+                {t('cinematic.skip')}
             </button>
-            <div
-                className="absolute bottom-16 md:bottom-24 inset-x-0 z-30 flex justify-center px-6 cursor-pointer"
-                onClick={advance}
-            >
-                <div className="max-w-3xl w-full rounded-2xl bg-slate-950/75 backdrop-blur border border-amber-200/15 px-6 py-4 shadow-2xl">
-                    {line.speaker && (
-                        <p className="text-amber-400 text-xs uppercase tracking-[0.25em] mb-1">{line.speaker}</p>
-                    )}
-                    <p className="text-amber-50/95 text-base md:text-lg leading-relaxed" style={{ fontFamily: 'Georgia, serif' }}>
-                        {shown}
-                        {!done && <span className="animate-pulse">▌</span>}
-                    </p>
-                    <p className={`mt-2 text-right text-xs text-amber-200/70 transition-opacity ${done ? 'opacity-100 animate-pulse' : 'opacity-0'}`}>
-                        {t('cinematic.next')} ▸
-                    </p>
+            <div className="mv-caption-dock">
+                <div className="mv-panel mv-caption">
+                    <div className="mv-caption-copy" key={narrationIndex}>
+                        {line.speaker && <p className="mv-kicker">{line.speaker}</p>}
+                        <p className={revealed ? 'mv-narration' : 'mv-narration mv-narration-enter'}>
+                            {line.text}
+                        </p>
+                    </div>
+                    <button type="button" className="mv-primary" onClick={() => revealed ? advance() : setReveal(line)}>
+                        {t('cinematic.next')} <span aria-hidden="true">→</span>
+                    </button>
                 </div>
             </div>
         </>
@@ -125,6 +93,25 @@ function ExploreOverlay() {
     const choose = useExperience((s) => s.choose);
     const visited = useExperience((s) => s.visitedHotspots);
     const visit = useExperience((s) => s.visitHotspot);
+    const closeButton = useRef<HTMLButtonElement>(null);
+    const previousHotspot = useRef<string | null>(null);
+    useEffect(() => {
+        if (activeHotspotId) closeButton.current?.focus({ preventScroll: true });
+        else if (previousHotspot.current) {
+            document.getElementById(`mv-landmark-${previousHotspot.current}`)?.focus({ preventScroll: true });
+        }
+        previousHotspot.current = activeHotspotId;
+    }, [activeHotspotId]);
+
+    useEffect(() => {
+        if (!activeHotspotId) return;
+        const escape = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') openHotspot(null);
+        };
+        window.addEventListener('keydown', escape);
+        return () => window.removeEventListener('keydown', escape);
+    }, [activeHotspotId, openHotspot]);
+
     if (beat?.kind !== 'explore') return null;
     const hotspot = beat.hotspots.find((h) => h.id === activeHotspotId);
     // the one place that moves the story becomes the main button; the rest are optional looks
@@ -133,7 +120,7 @@ function ExploreOverlay() {
 
     return (
         <>
-            <div className="experience-prompt absolute top-20 left-1/2 -translate-x-1/2 z-30 w-max max-w-[min(92vw,42rem)] px-5 py-2 rounded-2xl bg-slate-950/70 backdrop-blur border border-amber-200/15 text-amber-100/90 text-sm text-center leading-snug pointer-events-none">
+            <div className="experience-prompt absolute top-[4.5rem] left-1/2 -translate-x-1/2 z-30 w-max max-w-[min(92vw,42rem)] px-5 py-2 rounded-2xl bg-slate-950/70 backdrop-blur border border-amber-200/15 text-amber-100/90 text-sm text-center leading-snug pointer-events-none">
                 {beat.prompt}
             </div>
             {!hotspot && (
@@ -143,13 +130,14 @@ function ExploreOverlay() {
                             {optional.map((h) => (
                                 <button
                                     key={h.id}
+                                    id={`mv-landmark-${h.id}`}
                                     type="button"
                                     onClick={() => {
                                         sound.cue('tap');
                                         visit(h.id);
                                         openHotspot(h.id);
                                     }}
-                                    className={`rounded-full border px-3.5 py-1.5 text-sm backdrop-blur transition-colors ${
+                                    className={`min-h-11 rounded-full border px-3.5 py-1.5 text-sm backdrop-blur transition-colors ${
                                         visited.includes(h.id)
                                             ? 'border-slate-500/40 bg-slate-900/60 text-slate-400'
                                             : 'border-amber-200/30 bg-slate-950/70 text-amber-50 hover:bg-slate-800/80'
@@ -163,12 +151,14 @@ function ExploreOverlay() {
                     )}
                     {next && (
                         <button
+                            id={`mv-landmark-${next.id}`}
                             type="button"
                             onClick={() => {
                                 sound.cue('choose');
-                                choose(next.effects, undefined, next.advancesTo!);
+                                visit(next.id);
+                                openHotspot(next.id);
                             }}
-                            className="rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-8 py-3.5 text-lg font-bold text-slate-950 shadow-2xl shadow-orange-900/50 ring-4 ring-amber-400/30 animate-[pulse_2.4s_ease-in-out_infinite] hover:scale-105 transition-transform"
+                            className="rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-8 py-3.5 text-lg font-bold text-slate-950 shadow-xl shadow-orange-900/30 hover:brightness-110"
                         >
                             {next.label} →
                         </button>
@@ -176,15 +166,17 @@ function ExploreOverlay() {
                 </div>
             )}
             {hotspot && (
-                <div className="absolute bottom-6 inset-x-0 z-30 flex justify-center px-6">
-                    <div className="max-w-xl w-full rounded-2xl bg-slate-950/85 backdrop-blur border border-amber-200/20 p-5 shadow-2xl">
+                <div className="mv-lore-dock">
+                    <div className="mv-panel mv-lore">
                         <div className="flex items-start justify-between gap-4">
                             <h3 className="text-amber-200 text-lg font-semibold" style={{ fontFamily: 'Georgia, serif' }}>
                                 {hotspot.icon} {hotspot.title}
                             </h3>
                             <button
+                                ref={closeButton}
+                                type="button"
                                 onClick={() => openHotspot(null)}
-                                className="text-slate-400 hover:text-slate-200 text-xl leading-none"
+                                className="mv-secondary min-w-11 text-xl"
                                 aria-label={t('explore.close', { defaultValue: 'Close' })}
                             >
                                 ×
@@ -194,9 +186,9 @@ function ExploreOverlay() {
                         {hotspot.advancesTo && (
                             <button
                                 onClick={() => {
-                                sound.cue('tap');
-                                choose(hotspot.effects, undefined, hotspot.advancesTo!);
-                            }}
+                                    sound.cue('choose');
+                                    choose(hotspot.effects, undefined, hotspot.advancesTo!);
+                                }}
                                 className="mt-4 w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-semibold hover:brightness-110"
                             >
                                 {t('explore.continue', { defaultValue: 'Continue ➤' })}
@@ -210,57 +202,91 @@ function ExploreOverlay() {
 }
 
 // ─── Choice mode ───────────────────────────────────────────────────────────
+function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
+    title, prompt, options, action, onConfirm,
+}: {
+    title: string;
+    prompt: string;
+    options: T[];
+    action: string;
+    onConfirm: (option: T) => void;
+}) {
+    const [selectedId, setSelectedId] = useState<string | null>(null);
+    const selected = options.find((option) => option.id === selectedId);
+
+    return (
+        <div className="mv-panel mv-decision">
+            <header>
+                <p className="mv-kicker">{title}</p>
+                <h2>{prompt}</h2>
+            </header>
+            <div className="mv-choice-options" style={{ '--option-count': options.length } as CSSProperties}>
+                {options.map((option) => (
+                    <button
+                        key={option.id}
+                        type="button"
+                        className="mv-option"
+                        aria-pressed={selectedId === option.id}
+                        aria-describedby={`mv-detail-${option.id}`}
+                        onClick={() => {
+                            sound.cue('tap');
+                            setSelectedId(option.id);
+                        }}
+                    >
+                        <span aria-hidden="true">{option.icon}</span>
+                        <strong>{option.label}</strong>
+                    </button>
+                ))}
+            </div>
+            <div className="mv-choice-detail" aria-live="polite">
+                {options.map((option) => (
+                    <p key={option.id} id={`mv-detail-${option.id}`}
+                        className={option.id === selectedId ? undefined : 'sr-only'}>
+                        {option.description}
+                    </p>
+                ))}
+            </div>
+            <button type="button" className="mv-primary mv-confirm" disabled={!selected}
+                onClick={() => selected && onConfirm(selected)}>
+                {action} <span aria-hidden="true">→</span>
+            </button>
+        </div>
+    );
+}
+
 function ChoiceOverlay() {
+    const { t } = useTranslation('components-experience');
     const beat = useCurrentBeat();
     const choose = useExperience((s) => s.choose);
     if (beat?.kind !== 'choice') return null;
     return (
-        <div className="experience-choices absolute inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-6 pt-24 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent">
-            <div className="max-w-4xl w-full">
-                <p className="text-amber-400 text-xs uppercase tracking-[0.3em] text-center">{beat.title}</p>
-                <h2
-                    className="text-amber-50 text-xl md:text-2xl font-semibold text-center mt-1 mb-5"
-                    style={{ fontFamily: 'Georgia, serif' }}
-                >
-                    {beat.prompt}
-                </h2>
-                <div className={`grid gap-3 ${beat.options.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
-                    {beat.options.map((o) => (
-                        <button
-                            key={o.id}
-                            onClick={() => {
-                                sound.cue('choose');
-                                choose(o.effects, o.flags, o.next);
-                            }}
-                            onMouseEnter={() => sound.cue('hover')}
-                            className="text-left rounded-2xl border border-amber-200/20 bg-slate-900/80 backdrop-blur p-4 hover:border-amber-400/60 hover:bg-slate-800/80 hover:-translate-y-0.5 transition-all shadow-xl"
-                        >
-                            <p className="text-amber-200 font-semibold">
-                                {o.icon} {o.label}
-                            </p>
-                            <p className="text-slate-300/80 text-sm mt-1.5 leading-snug">{o.description}</p>
-                        </button>
-                    ))}
-                </div>
-            </div>
+        <div className="mv-decision-dock">
+            <DecisionPanel key={beat.id} title={beat.title} prompt={beat.prompt}
+                options={beat.options} action={t('decision.confirm')}
+                onConfirm={(option) => {
+                    sound.cue('choose');
+                    choose(option.effects, option.flags, option.next, option.id);
+                }} />
         </div>
     );
 }
 
 // ─── Battle HUD ────────────────────────────────────────────────────────────
-function MoraleBar({ label, value, color, alignRight }: { label: string; value: number; color: string; alignRight?: boolean }) {
+function LineStatus({ name, color, side, value }: {
+    name: string;
+    color: string;
+    side: 'player' | 'enemy';
+    value: number;
+}) {
+    const { t } = useTranslation('components-experience');
+    const condition = value < (side === 'player' ? 0.18 : 0.22) ? 'routing'
+        : value < 0.45 ? 'shaken' : value < 0.75 ? 'pressured' : 'steady';
     return (
-        <div className={`w-56 md:w-72 ${alignRight ? 'text-right' : ''}`}>
-            <p className="text-[11px] uppercase tracking-wider text-slate-200/80 mb-1">{label}</p>
-            <div className="h-2.5 rounded-full bg-slate-800/80 overflow-hidden border border-slate-600/40">
-                <div
-                    className="h-full rounded-full transition-all duration-500"
-                    style={{
-                        width: `${Math.round(value * 100)}%`,
-                        background: color,
-                        marginLeft: alignRight ? 'auto' : undefined,
-                    }}
-                />
+        <div className="mv-line" style={{ '--army-color': color } as CSSProperties}>
+            <span className="mv-line-color" aria-hidden="true" />
+            <div>
+                <strong>{name}</strong>
+                <span>{t(`battle.side.${side}`)} · {t(`battle.condition.${condition}`)}</span>
             </div>
         </div>
     );
@@ -272,70 +298,91 @@ function BattleOverlay() {
     const hud = useBattleHud();
     const applyEffects = useExperience((s) => s.applyEffects);
     const addFlags = useExperience((s) => s.addFlags);
-    if (beat?.kind !== 'battle') return null;
-    const { battle } = beat;
+    const finishBattle = useExperience((s) => s.finishBattle);
+    const battle = beat?.kind === 'battle' ? beat.battle : null;
+    const colors = useMemo(() => battle && battleColors(battle), [battle]);
+    if (!battle || !colors) return null;
+    const { era, icons } = orderStyle(battle.era);
+    const outcome = hud.outcome;
 
     const pickTactic = (opt: TacticalOption) => {
+        const sim = simRef.state;
+        if (!sim || !useBattleHud.getState().event) return;
         sound.cue('choose');
-        if (simRef.state) applyModifier(simRef.state, opt.mod);
+        applyModifier(sim, opt.mod);
         if (opt.effects) applyEffects(opt.effects);
         if (opt.flags?.length) addFlags(opt.flags);
-        useBattleHud.setState({ paused: false, event: null });
+        useBattleHud.setState({ paused: false, event: null, tactic: opt.label, order: null });
+    };
+
+    const continueBattle = () => {
+        const sim = simRef.state;
+        if (!outcome || !sim || useBattleHud.getState().outcome !== outcome) return;
+        useBattleHud.setState({ outcome: null });
+        const uses = Object.values(sim.abilities).reduce((count, ability) => count + ability.uses, 0);
+        addFlags([
+            `${battle.id}:${outcome}`,
+            ...(outcome !== 'defeat' ? [`${battle.id}:won`] : []),
+            ...(uses >= 3 ? [`${battle.id}:commanded`] : []),
+        ]);
+        finishBattle(outcome, outcome === 'defeat' ? battle.onDefeat : battle.onVictory);
     };
 
     return (
         <>
-            {/* morale bars */}
-            <div className="experience-morale absolute top-28 md:top-16 inset-x-4 z-30 flex justify-between pointer-events-none">
-                <MoraleBar label={battle.player.name} value={hud.playerMorale} color="linear-gradient(90deg,#f59e0b,#dc2626)" />
-                <MoraleBar label={battle.enemy.name} value={hud.enemyMorale} color="linear-gradient(270deg,#64748b,#334155)" alignRight />
+            <div className="mv-battle-status">
+                <p className="mv-battle-goal">{battle.objective}</p>
+                {!hud.intro && (
+                    <div className="mv-lines">
+                        <LineStatus side="player" name={battle.player.name} color={colors.player} value={hud.playerMorale} />
+                        <LineStatus side="enemy" name={battle.enemy.name} color={colors.enemy} value={hud.enemyMorale} />
+                    </div>
+                )}
             </div>
 
-            {!hud.intro && !hud.event && <AbilityBar />}
+            {!hud.intro && !hud.event && !outcome && <AbilityBar era={era} icons={icons} />}
 
-            {/* intro card */}
             {hud.intro && (
-                <div className="experience-battle-modal absolute inset-0 z-40 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm px-6">
-                    <div className="max-w-lg w-full rounded-2xl border border-amber-200/25 bg-slate-900/90 p-6 text-center shadow-2xl">
-                        <p className="text-amber-400 text-xs uppercase tracking-[0.3em]">{t('battle.badge', { defaultValue: 'Battle' })}</p>
-                        <h2 className="text-amber-50 text-2xl font-bold mt-1" style={{ fontFamily: 'Georgia, serif' }}>
-                            {battle.name}
-                        </h2>
-                        <p className="text-slate-300/85 text-sm mt-3 leading-relaxed">{battle.objective}</p>
-                        <button
-                            onClick={() => {
-                                sound.cue('order');
-                                useBattleHud.setState({ intro: false, paused: false });
-                            }}
-                            className="mt-6 px-8 py-3 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-semibold hover:scale-105 transition-transform"
-                        >
-                            {t('battle.sound_drums', { defaultValue: '⚔ Sound the Drums' })}
+                <div className="mv-brief-dock">
+                    <div className="mv-panel mv-brief">
+                        <h2>{battle.name}</h2>
+                        <p>{t('battle.goal')}</p>
+                        <ul>
+                            {ABILITY_ORDER.map((id) => (
+                                <li key={id}>
+                                    <span aria-hidden="true">{icons[id]}</span>
+                                    <div>
+                                        <strong>{t(`battle.abilities.${era}${id}.label`)}</strong>
+                                        <p>{t(`battle.abilities.${era}${id}.description`)}</p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                        <button type="button" className="mv-primary" disabled={!hud.ready} onClick={() => {
+                            sound.cue('order');
+                            useBattleHud.setState({ intro: false, paused: false });
+                        }}>
+                            {!hud.ready ? t('battle.preparing') : t('battle.sound_drums')}
                         </button>
                     </div>
                 </div>
             )}
 
-            {/* tactical decision modal */}
             {hud.event && (
-                <div className="experience-battle-modal absolute inset-0 z-40 flex items-end md:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] px-4 pb-6">
-                    <div className="max-w-2xl w-full rounded-2xl border border-amber-400/30 bg-slate-900/95 p-5 shadow-2xl">
-                        <p className="text-amber-400 text-xs uppercase tracking-[0.3em]">{t('battle.hangs', { defaultValue: '⏸ The battle hangs in the balance' })}</p>
-                        <h3 className="text-amber-50 text-xl font-bold mt-1" style={{ fontFamily: 'Georgia, serif' }}>
-                            {hud.event.title}
-                        </h3>
-                        <p className="text-slate-300/85 text-sm mt-2">{hud.event.prompt}</p>
-                        <div className={`grid gap-3 mt-4 ${hud.event.options.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
-                            {hud.event.options.map((o) => (
-                                <button
-                                    key={o.id}
-                                    onClick={() => pickTactic(o)}
-                                    className="text-left rounded-xl border border-amber-200/20 bg-slate-800/80 p-3.5 hover:border-amber-400/60 hover:bg-slate-700/80 transition-all"
-                                >
-                                    <p className="text-amber-200 font-semibold text-sm">{o.icon} {o.label}</p>
-                                    <p className="text-slate-300/75 text-xs mt-1 leading-snug">{o.description}</p>
-                                </button>
-                            ))}
-                        </div>
+                <div className="mv-decision-dock mv-tactical">
+                    <DecisionPanel key={hud.event.id} title={hud.event.title} prompt={hud.event.prompt}
+                        options={hud.event.options} action={t('battle.issue_order')} onConfirm={pickTactic} />
+                </div>
+            )}
+
+            {outcome && (
+                <div className="mv-brief-dock">
+                    <div className="mv-panel mv-brief mv-result" role="status">
+                        <p className="mv-kicker">{battle.name}</p>
+                        <h2>{t(`battle.result.${outcome}`)}</h2>
+                        {hud.resolution && <p>{t(`battle.reason.${hud.resolution}`)}</p>}
+                        {hud.tactic && <p>{t('battle.last_tactic', { tactic: hud.tactic })}</p>}
+                        <button type="button" className="mv-primary" onClick={continueBattle}>{t('cinematic.next')} →</button>
                     </div>
                 </div>
             )}
@@ -350,30 +397,35 @@ const MODERN_ICONS: Record<AbilityId, string> = { rally: '📯', strike: '💥',
 const WW2_ICONS: Record<AbilityId, string> = { rally: '⛑️', strike: '✈️', charge: '🛡️' };
 const ABILITY_ORDER: AbilityId[] = ['rally', 'strike', 'charge'];
 
-function AbilityBar() {
-    const { t } = useTranslation('components-experience');
-    const beat = useCurrentBeat();
-    // musket-era battles rename the orders (volley line, artillery, bayonets)
-    const battleEra = beat?.kind === 'battle' ? beat.battle.era : undefined;
-    const era = battleEra === 'musket' ? 'musket.' : battleEra === 'modern' ? 'modern.' : battleEra === 'ww2' ? 'ww2.' : '';
-    const icons = battleEra === 'ww2' ? WW2_ICONS : battleEra === 'modern' ? MODERN_ICONS : era ? MUSKET_ICONS : ABILITY_ICONS;
-    const cooldowns = useBattleHud((s) => s.abilityCooldowns);
-    const active = useBattleHud((s) => s.abilityActive);
-    const targeting = useBattleHud((s) => s.targeting);
+function orderStyle(era: BattleEra | undefined) {
+    if (era === 'ww2') return { era: 'ww2.', icons: WW2_ICONS };
+    if (era === 'modern') return { era: 'modern.', icons: MODERN_ICONS };
+    if (era === 'musket') return { era: 'musket.', icons: MUSKET_ICONS };
+    return { era: '', icons: ABILITY_ICONS };
+}
 
-    const fire = (id: AbilityId) => {
+function AbilityBar({ era, icons }: { era: string; icons: Record<AbilityId, string> }) {
+    const { t } = useTranslation('components-experience');
+    const { abilityCooldowns, abilityActive, targeting, aim, order, tactic } = useBattleHud();
+
+    const cancel = () => useBattleHud.setState({ targeting: null, aim: null });
+    const fire = (id: AbilityId, target?: { x: number; z: number }) => {
         const sim = simRef.state;
-        if (!sim || sim.abilities[id].cooldown > 0) return;
-        if (id === 'strike') {
-            // strike needs a target: arm the reticle, the next battlefield click fires it
+        const hud = useBattleHud.getState();
+        if (!sim || hud.paused || sim.abilities[id].cooldown > 0) return;
+        if (id === 'strike' && !target) {
             sound.cue('tap');
-            useBattleHud.setState({ targeting: targeting === 'strike' ? null : 'strike' });
+            if (hud.targeting === 'strike') cancel();
+            else useBattleHud.setState({ targeting: 'strike', aim: null });
             return;
         }
-        if (triggerAbility(sim, id)) {
+        if (triggerAbility(sim, id, target)) {
             sound.cue('order');
             const a = sim.abilities;
             useBattleHud.setState({
+                order: id,
+                targeting: null,
+                aim: null,
                 abilityCooldowns: { rally: a.rally.cooldown, strike: a.strike.cooldown, charge: a.charge.cooldown },
                 abilityActive: { rally: a.rally.active > 0, strike: false, charge: a.charge.active > 0 },
             });
@@ -383,66 +435,58 @@ function AbilityBar() {
     fireRef.current = fire;
 
     useEffect(() => {
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') useBattleHud.setState({ targeting: null });
-            const id = ABILITY_ORDER.find((k) => ABILITIES[k].hotkey === e.key);
+        const onKey = (event: KeyboardEvent) => {
+            if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+            if (event.key === 'Escape') cancel();
+            const id = ABILITY_ORDER.find((key) => ABILITIES[key].hotkey === event.key);
             if (id) fireRef.current(id);
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
     }, []);
 
+    const targetingStatus = aim && simRef.state?.units.some((unit) => unit.side === 'enemy' && unit.state !== 'dead'
+        && (unit.x - aim.x) ** 2 + (unit.z - aim.z) ** 2 < 13 ** 2) ? 'enemyInRange' : 'emptyTarget';
+
     return (
-        <div className="absolute bottom-5 inset-x-0 z-30 flex flex-col items-center gap-2 px-3 pointer-events-none">
-            <p className="experience-ability-hint rounded-full bg-slate-950/70 px-3 py-1 text-[11px] text-amber-100/85 backdrop-blur">
-                {targeting === 'strike'
-                    ? t(`battle.abilities.${era}aim_hint`, { defaultValue: 'Click the battlefield to aim the catapults · Esc to cancel' })
-                    : t('battle.abilities.hint', { defaultValue: 'Lead your army: your orders decide how this battle, and history, turn out' })}
-            </p>
-            <div className="experience-abilities flex gap-2 pointer-events-auto">
-                {ABILITY_ORDER.map((id) => {
-                    const cd = cooldowns[id];
-                    const total = ABILITIES[id].cooldown;
-                    const ready = cd <= 0;
-                    const armed = targeting === id;
-                    const on = active[id];
-                    return (
-                        <button
-                            key={id}
-                            onClick={() => fire(id)}
-                            disabled={!ready && !armed}
-                            className={`relative w-[104px] sm:w-32 overflow-hidden rounded-xl border px-2 py-2 text-left backdrop-blur transition-all ${
-                                armed
-                                    ? 'border-orange-400 bg-orange-950/80 ring-2 ring-orange-400/60'
-                                    : on
-                                      ? 'border-amber-300 bg-amber-900/70'
-                                      : ready
-                                        ? 'border-amber-200/30 bg-slate-900/85 hover:border-amber-400/70 hover:-translate-y-0.5'
-                                        : 'border-slate-600/40 bg-slate-900/70 opacity-80'
-                            }`}
-                        >
-                            {!ready && (
-                                <span
-                                    className="absolute inset-x-0 bottom-0 bg-slate-950/55"
-                                    style={{ height: `${Math.min(100, (cd / total) * 100)}%` }}
-                                />
-                            )}
-                            <span className="relative flex items-center justify-between">
-                                <span className="text-lg leading-none">{icons[id]}</span>
-                                <span className="rounded bg-slate-950/70 px-1.5 text-[10px] font-mono text-slate-300">
-                                    {ready ? ABILITIES[id].hotkey : Math.ceil(cd)}
-                                </span>
-                            </span>
-                            <span className="relative mt-1 block text-[12px] font-semibold text-amber-100">
-                                {t(`battle.abilities.${era}${id}.label`)}
-                            </span>
-                            <span className="relative hidden sm:block text-[10px] leading-snug text-slate-300/80">
-                                {t(`battle.abilities.${era}${id}.description`)}
-                            </span>
-                        </button>
-                    );
-                })}
-            </div>
+        <div className="mv-order-dock">
+            {targeting ? (
+                <div className="mv-panel mv-target">
+                    <p role="status">{t(aim ? `battle.${targetingStatus}` : 'battle.aim')}</p>
+                    <div>
+                        <button type="button" className="mv-secondary" onClick={cancel}>{t('battle.cancel_aim')}</button>
+                        <button type="button" className="mv-primary" disabled={!aim}
+                            onClick={() => aim && fire('strike', aim)}>{t('battle.issue_order')}</button>
+                    </div>
+                </div>
+            ) : (
+                <>
+                    {(order || tactic) && <p className="mv-order-feedback" role="status">
+                        {order ? t('battle.order_sent', { order: t(`battle.abilities.${era}${order}.label`) }) : tactic}
+                    </p>}
+                    <div className="mv-orders">
+                        {ABILITY_ORDER.map((id) => {
+                            const cd = abilityCooldowns[id];
+                            const ready = cd <= 0;
+                            const label = t(`battle.abilities.${era}${id}.label`);
+                            return (
+                                <button key={id} type="button" onClick={() => fire(id)} disabled={!ready}
+                                    data-active={abilityActive[id]}
+                                    aria-keyshortcuts={ABILITIES[id].hotkey}
+                                    aria-describedby={`mv-order-${id}`}>
+                                    <span className="mv-order-icon" aria-hidden="true">{icons[id]}</span>
+                                    <strong>{label}</strong>
+                                    <span id={`mv-order-${id}`} className="mv-order-meta">
+                                        {abilityActive[id] ? t('battle.active')
+                                            : ready ? t(`battle.abilities.${era}${id}.description`)
+                                                : t('battle.cooldown', { seconds: Math.ceil(cd) })}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </>
+            )}
         </div>
     );
 }
@@ -453,69 +497,30 @@ function EndingOverlay() {
     const ending = useExperience((s) => s.ending);
     const script = useExperience((s) => s.script);
     const reset = useExperience((s) => s.reset);
-    const [lineIdx, setLineIdx] = useState(0);
-    const line = ending?.epilogue[lineIdx];
-    const { shown, done } = useTypewriter(line?.text ?? '', 18);
-
-    // the multiverse panel fades in shortly after the ending card, without waiting for the whole epilogue
-    const [panelReady, setPanelReady] = useState(false);
-    useEffect(() => {
-        setLineIdx(0);
-        setPanelReady(false);
-        const id = window.setTimeout(() => setPanelReady(true), 2500);
-        return () => window.clearTimeout(id);
-    }, [ending]);
-    useEffect(() => {
-        if (!done || !ending) return;
-        if (lineIdx < ending.epilogue.length - 1) {
-            const id = window.setTimeout(() => setLineIdx((i) => i + 1), (line?.hold ?? 2.6) * 1000);
-            return () => window.clearTimeout(id);
-        }
-    }, [done, lineIdx, ending, line]);
-
     if (!ending || !script) return null;
-    const finished = lineIdx >= ending.epilogue.length - 1 && done;
 
     return (
-        <div className="experience-ending absolute inset-0 z-40 flex flex-col items-center overflow-y-auto bg-slate-950/85 backdrop-blur px-6 py-16 text-center">
-            <div className="my-auto flex w-full flex-col items-center">
-            <span className="text-5xl">{ending.icon}</span>
-            <p className="text-xs uppercase tracking-[0.4em] mt-4" style={{ color: ending.color }}>
-                {t('ending.reality_takes_shape', { defaultValue: 'A reality takes shape' })}
-            </p>
-            <h1 className="text-3xl md:text-5xl font-bold text-amber-50 mt-2" style={{ fontFamily: 'Georgia, serif' }}>
-                {ending.title}
-            </h1>
-            <p className="text-slate-300/85 mt-1.5">{ending.subtitle}</p>
-            <div className="max-w-2xl mt-6 min-h-[5rem]">
-                <p className="text-amber-50/90 text-base md:text-lg leading-relaxed" style={{ fontFamily: 'Georgia, serif' }}>
-                    {shown}
-                    {!done && <span className="animate-pulse">▌</span>}
-                </p>
+        <div className="experience-ending mv-ending">
+            <div className="mv-ending-scroll">
+                <div className="mv-ending-title">
+                    <span className="text-4xl" aria-hidden="true">{ending.icon}</span>
+                    <h1>{ending.title}</h1>
+                    <p>{ending.subtitle}</p>
+                </div>
+                <div className="mv-epilogue mv-panel">
+                    {ending.epilogue.map((line, index) => <p key={index}>{line.text}</p>)}
+                </div>
+                <MultiversePanel ending={ending} script={script} visible />
             </div>
-            <div className={`flex flex-wrap justify-center gap-3 mt-8 transition-opacity duration-700 ${finished ? 'opacity-100' : 'opacity-40'}`}>
+            <div className="mv-ending-actions">
                 {ending.linkedTimelineId && (
-                    <Link
-                        to={`/timeline/${script.chapterId}/${ending.linkedTimelineId}`}
-                        className="px-7 py-3 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-semibold hover:scale-105 transition-transform"
-                    >
-                        {t('ending.explore_reality', { defaultValue: '🌍 Explore this Reality' })}
+                    <Link to={`/timeline/${script.chapterId}/${ending.linkedTimelineId}`} className="mv-primary">
+                        {t('ending.explore_reality')}
                     </Link>
                 )}
-                <button
-                    onClick={reset}
-                    className="px-7 py-3 rounded-full border border-amber-200/30 text-amber-100 hover:bg-slate-800/70"
-                >
-                    {t('ending.rewrite', { defaultValue: '↺ Rewrite History' })}
+                <button type="button" onClick={reset} className={ending.linkedTimelineId ? 'mv-secondary' : 'mv-primary'}>
+                    {t('ending.rewrite')}
                 </button>
-                <Link
-                    to={`/chapters/${script.chapterId}`}
-                    className="px-7 py-3 rounded-full border border-slate-400/30 text-slate-300 hover:bg-slate-800/70"
-                >
-                    {t('ending.back_to_chapter', { defaultValue: 'Back to Chapter' })}
-                </Link>
-            </div>
-            <MultiversePanel ending={ending} script={script} visible={finished || panelReady} />
             </div>
         </div>
     );
@@ -528,6 +533,7 @@ export function ExperienceOverlay() {
     const union = useExperience((s) => s.script?.chapterId === 'ussr-collapse');
     const timur = useExperience((s) => s.script?.chapterId === 'timur-legacy');
     const phase = useExperience((s) => s.phase);
+    const beatId = useExperience((s) => s.beatId);
     if (union) {
         return (
             <>
@@ -543,7 +549,7 @@ export function ExperienceOverlay() {
             <SoundToggle />
             <HistoryEchoBanner />
             {phase === 'loading' && <StartScreen />}
-            {phase === 'cinematic' && <CinematicOverlay />}
+            {phase === 'cinematic' && <CinematicOverlay key={beatId} />}
             {phase === 'explore' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : timur ? <TimurExplore /> : <ExploreOverlay />)}
             {phase === 'choice' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : <ChoiceOverlay />)}
             {phase === 'battle' && <BattleOverlay />}

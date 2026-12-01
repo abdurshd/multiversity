@@ -41,6 +41,32 @@ function rng(seed: number) {
     };
 }
 
+function mineralGrain(ctx: CanvasRenderingContext2D, size: number, rand: () => number, strength: number) {
+    for (let i = 0; i < size * 19; i++) {
+        const light = rand() > 0.46;
+        const opacity = strength * (0.08 + rand() * 0.92);
+        ctx.fillStyle = light ? `rgba(248,235,209,${opacity})` : `rgba(60,47,44,${opacity})`;
+        ctx.fillRect(rand() * size, rand() * size, 0.5 + rand() * 3.5, 0.6 + rand() * 1.8);
+    }
+}
+
+/** Tileable value noise for strata, snow drift and grit at different scales. */
+function tileNoise(size: number, rand: () => number) {
+    const values = Array.from({ length: size * size }, rand);
+    const sample = (x: number, y: number) => values[(y % size) * size + x % size];
+    return (u: number, v: number) => {
+        const x = u * size;
+        const y = v * size;
+        const ix = Math.floor(x);
+        const iy = Math.floor(y);
+        const fx = THREE.MathUtils.smoothstep(x - ix, 0, 1);
+        const fy = THREE.MathUtils.smoothstep(y - iy, 0, 1);
+        const top = THREE.MathUtils.lerp(sample(ix, iy), sample(ix + 1, iy), fx);
+        const bottom = THREE.MathUtils.lerp(sample(ix, iy + 1), sample(ix + 1, iy + 1), fx);
+        return THREE.MathUtils.lerp(top, bottom, fy);
+    };
+}
+
 // ─── Soft round sprite for particles (snow/dust/smoke) ─────────────────────
 export function softSprite(): THREE.Texture {
     return canvasTexture('soft', 64, (ctx, s) => {
@@ -71,11 +97,16 @@ export function brickTexture(base: string, mortar: string, repeat: [number, numb
                 c.offsetHSL((rand() - 0.5) * 0.02, (rand() - 0.5) * 0.06, (rand() - 0.5) * 0.07);
                 ctx.fillStyle = `#${c.getHexString()}`;
                 ctx.fillRect(x + 1.5, r * bh + 1.5, bw - 3, bh - 3);
-                // subtle highlight
-                ctx.fillStyle = 'rgba(255,255,255,0.06)';
-                ctx.fillRect(x + 1.5, r * bh + 1.5, bw - 3, 2);
+                const firing = ctx.createLinearGradient(0, r * bh, 0, (r + 1) * bh);
+                firing.addColorStop(0, 'rgba(253,232,195,0.21)');
+                firing.addColorStop(0.24, 'rgba(253,232,195,0)');
+                firing.addColorStop(0.82, 'rgba(63,42,35,0.02)');
+                firing.addColorStop(1, 'rgba(63,42,35,0.27)');
+                ctx.fillStyle = firing;
+                ctx.fillRect(x + 1.5, r * bh + 1.5, bw - 3, bh - 3);
             }
         }
+        mineralGrain(ctx, s, rand, 0.2);
     }, { repeat });
 }
 
@@ -83,26 +114,28 @@ export function brickTexture(base: string, mortar: string, repeat: [number, numb
 export function mosaicTexture(repeat: [number, number], seed = 7): THREE.Texture {
     return canvasTexture(`mosaic-${seed}`, 256, (ctx, s) => {
         const rand = rng(seed);
-        ctx.fillStyle = '#15396b';
+        ctx.fillStyle = '#173d51';
         ctx.fillRect(0, 0, s, s);
-        const n = 16;
-        const cell = s / n;
-        const colors = ['#1d4f91', '#2563ab', '#2ab3a6', '#48cfc2', '#e0c25f', '#f1e4c8', '#15396b'];
-        const weights = [0.25, 0.18, 0.18, 0.1, 0.07, 0.07, 0.15];
-        for (let y = 0; y < n; y++) {
-            for (let x = 0; x < n; x++) {
-                let v = rand();
-                let idx = 0;
-                for (let k = 0; k < weights.length; k++) { v -= weights[k]; if (v <= 0) { idx = k; break; } }
-                // symmetric star pattern: mirror across both axes for orderly geometry
-                const mx = Math.min(x, n - 1 - x);
-                const my = Math.min(y, n - 1 - y);
-                if ((mx + my) % 4 === 0) idx = 4; // gold diagonal accents
-                if (mx % 8 === 0 && my % 8 === 0) idx = 5; // ivory studs
-                ctx.fillStyle = colors[idx];
-                ctx.fillRect(x * cell + 0.5, y * cell + 0.5, cell - 1, cell - 1);
+        const count = 24;
+        const tile = s / count;
+        const palette = ['#215675', '#2d6d82', '#367f87', '#3e8f90', '#c3a267', '#d9c8a3'];
+        for (let y = 0; y < count; y++) {
+            for (let x = 0; x < count; x++) {
+                const dx = Math.abs(x % 12 - 5.5);
+                const dy = Math.abs(y % 12 - 5.5);
+                const diamond = dx + dy;
+                const diamondEdge = diamond === 6 || diamond === 2;
+                const arms = Math.min(dx, dy) < 1 && Math.max(dx, dy) > 3;
+                const index = diamondEdge ? (diamond === 6 ? 4 : 5) : arms ? 2 : diamond < 6 ? 3 : 0;
+                const c = new THREE.Color(palette[index]);
+                c.offsetHSL(0, (rand() - 0.5) * 0.03, (rand() - 0.5) * 0.07);
+                ctx.fillStyle = `#${c.getHexString()}`;
+                ctx.fillRect(x * tile + 0.45, y * tile + 0.45, tile - 0.9, tile - 0.9);
+                ctx.fillStyle = 'rgba(255,245,213,0.12)';
+                ctx.fillRect(x * tile + 1, y * tile + 1, tile - 2, 1);
             }
         }
+        mineralGrain(ctx, s, rand, 0.1);
     }, { repeat });
 }
 
@@ -119,10 +152,13 @@ export function domeTexture(base: string, repeat: [number, number]): THREE.Textu
                 c.offsetHSL((rand() - 0.5) * 0.015, (rand() - 0.5) * 0.08, (rand() - 0.5) * 0.07);
                 ctx.fillStyle = `#${c.getHexString()}`;
                 ctx.fillRect(x * cell, y * cell, cell, cell);
+                ctx.fillStyle = 'rgba(231,244,226,0.12)';
+                ctx.fillRect(x * cell + 1, y * cell + 1, cell - 2, 1.3);
                 ctx.strokeStyle = 'rgba(10,25,40,0.25)';
                 ctx.strokeRect(x * cell + 0.5, y * cell + 0.5, cell - 1, cell - 1);
             }
         }
+        mineralGrain(ctx, s, rand, 0.12);
     }, { repeat });
 }
 
@@ -130,24 +166,23 @@ export function domeTexture(base: string, repeat: [number, number]): THREE.Textu
 export function pavingTexture(repeat: [number, number]): THREE.Texture {
     return canvasTexture('paving', 256, (ctx, s) => {
         const rand = rng(17);
-        ctx.fillStyle = '#b9a682';
+        ctx.fillStyle = '#a39680';
         ctx.fillRect(0, 0, s, s);
-        const n = 8;
-        const cell = s / n;
-        for (let y = 0; y < n; y++) {
-            for (let x = 0; x < n; x++) {
-                const c = new THREE.Color('#cdbb95');
-                c.offsetHSL(0, (rand() - 0.5) * 0.04, (rand() - 0.5) * 0.06);
+        const rowHeight = s / 8;
+        for (let y = 0; y < 8; y++) {
+            const offset = (y % 2) * s / 10;
+            for (let x = -1; x < 5; x++) {
+                const edge = x * s / 5 + offset;
+                const c = new THREE.Color('#b9ad95').offsetHSL((rand() - 0.5) * 0.025, 0, (rand() - 0.5) * 0.105);
                 ctx.fillStyle = `#${c.getHexString()}`;
-                ctx.fillRect(x * cell + 1.5, y * cell + 1.5, cell - 3, cell - 3);
+                ctx.fillRect(edge + 1, y * rowHeight + 1, s / 5 - 2, rowHeight - 2);
+                ctx.fillStyle = 'rgba(255,244,223,0.16)';
+                ctx.fillRect(edge + 1.5, y * rowHeight + 1.5, s / 5 - 3, 1);
+                ctx.fillStyle = 'rgba(53,45,35,0.13)';
+                ctx.fillRect(edge + 1, (y + 1) * rowHeight - 3, s / 5 - 2, 1.5);
             }
         }
-        // big diagonal star inlay hint
-        ctx.strokeStyle = 'rgba(42,90,120,0.35)';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(0, s / 2); ctx.lineTo(s / 2, 0); ctx.lineTo(s, s / 2); ctx.lineTo(s / 2, s); ctx.closePath();
-        ctx.stroke();
+        mineralGrain(ctx, s, rand, 0.26);
     }, { repeat });
 }
 
@@ -155,18 +190,23 @@ export function pavingTexture(repeat: [number, number]): THREE.Texture {
 export function groundNoise(tint: string, repeat: [number, number], seed = 23): THREE.Texture {
     return canvasTexture(`ground-${tint}-${seed}`, 256, (ctx, s) => {
         const rand = rng(seed);
-        const baseColor = new THREE.Color(tint);
-        ctx.fillStyle = tint;
-        ctx.fillRect(0, 0, s, s);
-        for (let i = 0; i < 900; i++) {
-            const c = baseColor.clone();
-            c.offsetHSL((rand() - 0.5) * 0.02, (rand() - 0.5) * 0.05, (rand() - 0.5) * 0.08);
-            ctx.fillStyle = `#${c.getHexString()}`;
-            const r = 2 + rand() * 14;
-            ctx.beginPath();
-            ctx.arc(rand() * s, rand() * s, r, 0, Math.PI * 2);
-            ctx.fill();
+        const color = new THREE.Color(tint).getRGB(new THREE.Color(), THREE.SRGBColorSpace);
+        const ridges = tileNoise(5, rand);
+        const grit = tileNoise(24, rand);
+        const pixels = ctx.createImageData(s, s);
+        for (let y = 0; y < s; y++) {
+            for (let x = 0; x < s; x++) {
+                const broad = ridges(x / s, y / s);
+                const chips = grit(x / s, y / s);
+                const value = 0.8 + broad * 0.24 + chips * 0.12 + (rand() - 0.5) * 0.075;
+                const index = (y * s + x) * 4;
+                pixels.data[index] = 255 * color.r * value;
+                pixels.data[index + 1] = 255 * color.g * value;
+                pixels.data[index + 2] = 255 * color.b * value;
+                pixels.data[index + 3] = 255;
+            }
         }
+        ctx.putImageData(pixels, 0, 0);
     }, { repeat });
 }
 
@@ -177,6 +217,11 @@ export function feltTexture(base: string, repeat: [number, number]): THREE.Textu
         const baseColor = new THREE.Color(base);
         ctx.fillStyle = base;
         ctx.fillRect(0, 0, s, s);
+        const weave = 4;
+        ctx.fillStyle = 'rgba(46,35,28,0.075)';
+        for (let y = 0; y < s; y += weave) ctx.fillRect(0, y, s, 1);
+        ctx.fillStyle = 'rgba(255,248,228,0.13)';
+        for (let x = 0; x < s; x += weave) ctx.fillRect(x, 0, 1, s);
         for (let i = 0; i < 500; i++) {
             const c = baseColor.clone();
             c.offsetHSL(0, 0, (rand() - 0.5) * 0.06);
@@ -184,4 +229,18 @@ export function feltTexture(base: string, repeat: [number, number]): THREE.Textu
             ctx.fillRect(rand() * s, rand() * s, 2 + rand() * 4, 1 + rand() * 2);
         }
     }, { repeat });
+}
+
+export function bannerTexture(color: string): THREE.Texture {
+    return canvasTexture(`banner-${color}`, 128, (ctx, size) => {
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, size, size);
+        ctx.strokeStyle = 'rgba(32,23,19,0.34)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(3, 3, size - 6, size - 6);
+        ctx.strokeStyle = 'rgba(247,227,180,0.34)';
+        ctx.lineWidth = 1.3;
+        ctx.strokeRect(7, 7, size - 14, size - 14);
+        mineralGrain(ctx, size, rng(31), 0.14);
+    });
 }

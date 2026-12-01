@@ -1,11 +1,9 @@
-/* Stylized hero figures for the real historical people of an episode.
-   Cartoon proportions (big head, chunky robe) keep them readable from the
-   strategy camera; the face is the chapter portrait projected onto the head
-   as a decal, so each figure keeps the likeness of the real person. */
-import { Suspense, useMemo, useRef, type RefObject } from 'react';
+import { useMemo, useRef, type CSSProperties, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Decal, Html, useTexture } from '@react-three/drei';
+import { Html } from '@react-three/drei';
 import * as THREE from 'three';
+import { buildCastHead } from './figures';
+import { softSprite } from './textures';
 import type { CastPlacement, CharacterDef, CharacterPose } from '../types';
 
 const SKIN = '#d9a77c';
@@ -13,47 +11,11 @@ const FUR = '#6b4a32';
 const STEEL = '#a7b0ba';
 const GOLD = '#d9a441';
 
-/** Ground disc + name plate colours follow the character's accent. */
-function SelectionRing({ color }: { color: string }) {
-    const ref = useRef<THREE.Mesh>(null);
-    useFrame(({ clock }) => {
-        if (!ref.current) return;
-        const s = 1 + Math.sin(clock.elapsedTime * 2.2) * 0.05;
-        ref.current.scale.set(s, s, s);
-    });
-    return (
-        <mesh ref={ref} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.06, 0]}>
-            <ringGeometry args={[1.05, 1.3, 40]} />
-            <meshBasicMaterial color={color} transparent opacity={0.75} toneMapped={false} />
-        </mesh>
-    );
-}
-
-function Face({ url }: { url: string }) {
-    const tex = useTexture(url);
-    useMemo(() => {
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.anisotropy = 4;
-    }, [tex]);
-    return (
-        <Decal position={[0, -0.02, 0.36]} rotation={[0, 0, 0]} scale={[0.74, 0.8, 0.7]}>
-            <meshStandardMaterial
-                map={tex}
-                transparent
-                roughness={0.65}
-                polygonOffset
-                polygonOffsetFactor={-4}
-                depthWrite={false}
-            />
-        </Decal>
-    );
-}
-
 /** 18th-century hair: a cap over the back of the skull, side rolls and a tied queue. */
 function PeriwigHair({ color, bald = false }: { color: string; bald?: boolean }) {
     return (
         <group>
-            {/* back/top cap — tilted back so the face decal stays clear */}
+            {/* back/top cap — tilted back so the brow stays clear */}
             <mesh castShadow position={[0, bald ? -0.02 : 0.05, -0.08]} rotation={[-0.35, 0, 0]} scale={bald ? [1.02, 0.82, 0.96] : [1.04, 0.98, 1]}>
                 <sphereGeometry args={[0.45, 24, 16, 0, Math.PI * 2, 0, bald ? Math.PI * 0.42 : Math.PI * 0.5]} />
                 <meshStandardMaterial color={color} roughness={0.95} side={THREE.DoubleSide} />
@@ -471,7 +433,14 @@ function Headwear({ outfit, accent, hair, hat, balding = false }: { outfit: Char
 /** 18th-century silhouette: knee breeches, stockings, buckled shoes, a long
     coat open over a waistcoat, with turned-back facings in the accent colour. */
 /** 1860s body: long trousers, knee-length frock coat, waistcoat, white collar and black tie. */
-function FrockBody({ coat, accent, trousers, military, tunic = false }: { coat: string; accent: string; trousers: string; military: boolean; tunic?: boolean }) {
+function FrockBody({ coat, accent, trousers, military, tunic = false, bowTie = false }: {
+    coat: string;
+    accent: string;
+    trousers: string;
+    military: boolean;
+    tunic?: boolean;
+    bowTie?: boolean;
+}) {
     return (
         <group>
             {[-0.22, 0.22].map((x) => (
@@ -547,10 +516,16 @@ function FrockBody({ coat, accent, trousers, military, tunic = false }: { coat: 
                 <sphereGeometry args={[0.07, 10, 8]} />
                 <meshStandardMaterial color="#0f0f10" roughness={0.6} />
             </mesh>
+            {bowTie && [-1, 1].map((side) => (
+                <mesh key={side} position={[side * 0.125, 2.25, 0.355]} rotation={[0, side * 0.21, side * 0.15]}>
+                    <boxGeometry args={[0.15, 0.09, 0.04]} />
+                    <meshStandardMaterial color="#1a222d" roughness={0.65} />
+                </mesh>
+            ))}
             {[-1, 1].map((sd) => (
-                <group key={sd} position={[sd * 0.56, 2.22, 0]}>
-                    <mesh castShadow>
-                        <sphereGeometry args={[0.22, 14, 12]} />
+                <group key={sd} position={[sd * 0.49, 2.23, 0]}>
+                    <mesh castShadow scale={[1.07, 0.62, 0.96]}>
+                        <sphereGeometry args={[0.205, 12, 9]} />
                         <meshStandardMaterial color={coat} roughness={0.75} />
                     </mesh>
                     {military && (
@@ -677,28 +652,57 @@ function ErmineCape({ color }: { color: string }) {
     );
 }
 
-/** Arm hanging from a shoulder pivot; `swing` rotates it forward/up. */
-function Arm({ side, robe, skin, armRef }: { side: 1 | -1; robe: string; skin: string; armRef: RefObject<THREE.Group | null> }) {
+/** Upper arm and forearm pivot independently around the elbow. */
+function Arm({ side, robe, skin, trim, armRef, elbowRef }: {
+    side: 1 | -1;
+    robe: string;
+    skin: string;
+    trim: string;
+    armRef: RefObject<THREE.Group | null>;
+    elbowRef: RefObject<THREE.Group | null>;
+}) {
     return (
-        <group ref={armRef} position={[side * 0.6, 2.2, 0]}>
-            <mesh castShadow position={[0, -0.42, 0]}>
-                <capsuleGeometry args={[0.15, 0.62, 6, 12]} />
-                <meshStandardMaterial color={robe} roughness={0.75} />
+        <group ref={armRef} position={[side * 0.54, 2.22, 0]}>
+            <mesh castShadow position={[0, -0.24, 0]}>
+                <capsuleGeometry args={[0.15, 0.33, 4, 8]} />
+                <meshStandardMaterial color={robe} roughness={0.78} />
             </mesh>
-            <mesh castShadow position={[0, -0.9, 0]}>
-                <sphereGeometry args={[0.13, 12, 10]} />
-                <meshStandardMaterial color={skin} roughness={0.7} />
-            </mesh>
+            <group ref={elbowRef} position={[0, -0.49, 0]}>
+                <mesh castShadow position={[0, -0.17, 0]}>
+                    <cylinderGeometry args={[0.135, 0.103, 0.38, 8]} />
+                    <meshStandardMaterial color={robe} roughness={0.78} />
+                </mesh>
+                <mesh position={[0, -0.351, 0]}>
+                    <cylinderGeometry args={[0.108, 0.113, 0.074, 8]} />
+                    <meshStandardMaterial color={trim} roughness={0.57} />
+                </mesh>
+                <group position={[0, -0.46, 0.015]} rotation={[0.18, -side * 0.25, 0]}>
+                    <mesh castShadow scale={[0.76, 1, 0.52]}>
+                        <capsuleGeometry args={[0.101, 0.08, 4, 8]} />
+                        <meshStandardMaterial color={skin} roughness={0.72} />
+                    </mesh>
+                    <mesh position={[-side * 0.062, 0.01, 0.044]} rotation={[0.42, 0, side * 0.43]}>
+                        <capsuleGeometry args={[0.037, 0.073, 3, 6]} />
+                        <meshStandardMaterial color={skin} roughness={0.72} />
+                    </mesh>
+                    <mesh position={[0, -0.083, 0.031]} rotation={[0.45, 0, 0]} scale={[1.03, 1, 0.61]}>
+                        <capsuleGeometry args={[0.066, 0.057, 3, 8]} />
+                        <meshStandardMaterial color={skin} roughness={0.72} />
+                    </mesh>
+                </group>
+            </group>
         </group>
     );
 }
 
-const POSE: Record<CharacterPose, { right: [number, number, number]; left: [number, number, number] }> = {
-    idle: { right: [0.08, 0, -0.1], left: [0.08, 0, 0.1] },
-    // right arm thrown forward, pointing the army onward
-    command: { right: [-1.7, 0, -0.15], left: [0.15, 0, 0.15] },
-    // right hand raised to the chin
-    think: { right: [-2.2, 0, 0.55], left: [0.3, 0, 0.12] },
+const POSE: Record<CharacterPose, {
+    right: [number, number, number];
+    left: [number, number, number];
+    elbow: [number, number];
+}> = {
+    idle: { right: [0.02, 0.08, -0.09], left: [0.08, -0.04, 0.12], elbow: [-0.24, -0.19] },
+    command: { right: [-1.1, 0.03, -0.2], left: [0.08, 0.07, 0.19], elbow: [-0.49, -0.45] },
+    think: { right: [-0.31, 0.13, 0.56], left: [0.05, -0.05, 0.17], elbow: [-1.78, -0.33] },
 };
 
 export function HeroCharacter({
@@ -715,26 +719,34 @@ export function HeroCharacter({
     const head = useRef<THREE.Group>(null);
     const rightArm = useRef<THREE.Group>(null);
     const leftArm = useRef<THREE.Group>(null);
-    const pose = POSE[placement.pose ?? 'idle'];
-    const phase = useMemo(() => (def.id.length * 1.37) % (Math.PI * 2), [def.id]);
-    const tmp = useMemo(() => ({ v: new THREE.Vector3(), q: new THREE.Quaternion() }), []);
+    const rightElbow = useRef<THREE.Group>(null);
+    const leftElbow = useRef<THREE.Group>(null);
+    const face = useMemo(() => buildCastHead(def), [def]);
+    const stance = placement.pose ?? 'idle';
+    const pose = POSE[stance];
+    const phase = useMemo(() => [...def.id].reduce((sum, letter) => sum * 7 + letter.charCodeAt(0), 0) % 6.28, [def.id]);
+    const direction = useMemo(() => new THREE.Vector3(), []);
 
-    useFrame(({ clock, camera }) => {
+    useFrame(({ clock, camera }, delta) => {
         const t = clock.elapsedTime + phase;
+        const emphasis = stance === 'command' ? Math.sin(t * 1.55) * 0.17 : Math.sin(t * 1.15) * 0.045;
         if (torso.current) torso.current.scale.y = 1 + Math.sin(t * 1.6) * 0.012;
         if (rightArm.current) {
-            rightArm.current.rotation.set(pose.right[0] + Math.sin(t * 1.3) * 0.04, pose.right[1], pose.right[2]);
+            rightArm.current.rotation.set(pose.right[0] + emphasis, pose.right[1], pose.right[2]);
         }
         if (leftArm.current) {
             leftArm.current.rotation.set(pose.left[0] - Math.sin(t * 1.3) * 0.04, pose.left[1], pose.left[2]);
         }
-        // head turns toward the camera (clamped), so the face stays readable
+        if (rightElbow.current) rightElbow.current.rotation.x = pose.elbow[0] - emphasis * 0.55;
+        if (leftElbow.current) leftElbow.current.rotation.x = pose.elbow[1] + Math.sin(t) * 0.07;
+        // Preserve the authored eyeline and only turn part way towards the camera.
         if (head.current && root.current) {
-            tmp.v.copy(camera.position);
-            root.current.worldToLocal(tmp.v);
-            const yaw = THREE.MathUtils.clamp(Math.atan2(tmp.v.x, tmp.v.z), -0.7, 0.7);
-            head.current.rotation.y = THREE.MathUtils.lerp(head.current.rotation.y, yaw, 0.06);
-            head.current.rotation.z = Math.sin(t * 0.7) * 0.03;
+            direction.copy(camera.position);
+            root.current.worldToLocal(direction);
+            const yaw = THREE.MathUtils.clamp(Math.atan2(direction.x, direction.z), -0.55, 0.55);
+            head.current.rotation.y = THREE.MathUtils.lerp(head.current.rotation.y, yaw + Math.sin(t * 0.62) * 0.065, 1 - Math.exp(-delta * 4));
+            head.current.rotation.z = Math.sin(t * 0.7) * 0.035;
+            head.current.rotation.x = (stance === 'think' ? 0.13 : -0.035) + Math.sin(t * 1.1) * 0.045;
         }
     });
 
@@ -750,7 +762,10 @@ export function HeroCharacter({
             rotation={[0, placement.facing ?? 0, 0]}
             scale={scale}
         >
-            <SelectionRing color={def.accent} />
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08, 0]}>
+                <planeGeometry args={[2.7, 2.25]} />
+                <meshBasicMaterial map={softSprite()} color="#161521" transparent opacity={0.5} depthWrite={false} />
+            </mesh>
             {frockStyle ? (
                 <group ref={torso}>
                     <FrockBody
@@ -759,6 +774,7 @@ export function HeroCharacter({
                         trousers={def.breeches ?? '#2a2a2c'}
                         military={def.outfit === 'civil-war-general' || def.outfit === 'pickelhaube' || def.outfit === 'plumed-helmet' || def.outfit === 'peaked-cap' || def.outfit === 'beret'}
                         tunic={def.outfit === 'pickelhaube' || def.outfit === 'plumed-helmet' || def.outfit === 'peaked-cap' || def.outfit === 'beret'}
+                        bowTie={def.id === 'churchill'}
                     />
                 </group>
             ) : coatStyle ? (
@@ -820,28 +836,21 @@ export function HeroCharacter({
             </group>
             </>
             )}
-            <Arm side={1} robe={def.robe} skin={skin} armRef={leftArm} />
-            <Arm side={-1} robe={def.robe} skin={skin} armRef={rightArm} />
-            {/* head: big cartoon sphere carrying the portrait face */}
-            <group ref={head} position={[0, 2.86, 0]}>
-                <mesh castShadow>
-                    <sphereGeometry args={[0.44, 32, 24]} />
-                    <meshStandardMaterial color={skin} roughness={0.7} />
-                    <Suspense fallback={null}>
-                        <Face url={def.face} />
-                    </Suspense>
+            <Arm side={1} robe={def.robe} skin={skin} trim={def.accent} armRef={leftArm} elbowRef={leftElbow} />
+            <Arm side={-1} robe={def.robe} skin={skin} trim={def.accent} armRef={rightArm} elbowRef={rightElbow} />
+            <group ref={head} position={[0, 2.82, 0]}>
+                <mesh position={[0, -0.37, 0]}>
+                    <cylinderGeometry args={[0.15, 0.183, 0.28, 9]} />
+                    <meshStandardMaterial color={skin} roughness={0.8} />
+                </mesh>
+                <mesh geometry={face} castShadow>
+                    <meshStandardMaterial vertexColors roughness={0.87} emissive={skin} emissiveIntensity={0.12} />
                 </mesh>
                 <Headwear outfit={def.outfit} accent={def.accent} hair={def.hair} hat={def.hat} balding={def.balding} />
             </group>
-            <Html position={[0, 4.35, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
-                <div className="flex flex-col items-center whitespace-nowrap select-none">
-                    <div
-                        className="rounded-full px-2.5 py-0.5 text-[12px] font-semibold text-white shadow-lg"
-                        style={{ background: 'rgba(15,23,42,0.82)', border: `1.5px solid ${def.accent}` }}
-                    >
-                        {def.name}
-                    </div>
-                    <div className="mt-0.5 max-w-[13rem] whitespace-normal rounded-lg bg-slate-950/70 px-2 text-center text-[10px] leading-tight text-amber-100/90">{def.role}</div>
+            <Html position={[0, 4.07, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
+                <div className="mv-character-name" style={{ '--mv-character-accent': def.accent } as CSSProperties}>
+                    {def.name}
                 </div>
             </Html>
         </group>
@@ -863,7 +872,7 @@ export function Cast({
         <group>
             {cast.map((p) => {
                 const def = characters[p.id];
-                return def ? <HeroCharacter key={p.id} def={def} placement={p} scale={scale} /> : null;
+                return def ? <HeroCharacter key={p.id} def={def} placement={p} scale={scale !== undefined ? scale * 0.83 : undefined} /> : null;
             })}
         </group>
     );

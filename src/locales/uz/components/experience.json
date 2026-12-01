@@ -12,8 +12,8 @@
     "worlds_found": "{{total}} ta olamdan {{found}} tasi topildi"
   },
   "cinematic": {
-    "skip": "Oʻtkazib yuborish ▸▸",
-    "next": "Davom etish uchun bosing"
+    "skip": "Lavhani oʻtkazib yuborish",
+    "next": "Davom etish"
   },
   "explore": {
     "continue": "Davom etish ➤",
@@ -21,69 +21,100 @@
   },
   "battle": {
     "badge": "Jang",
-    "sound_drums": "⚔ Nogʻoralarni chaling",
+    "sound_drums": "Jangni boshlash",
     "hangs": "⏸ Jang taqdiri hal boʻlmoqda",
     "abilities": {
       "hint": "Qoʻshiningizni boshqaring: buyruqlaringiz bu jang va tarix taqdirini hal qiladi",
       "aim_hint": "Manjaniqlarni yoʻnaltirish uchun jang maydonini bosing · bekor qilish uchun Esc",
       "rally": {
         "label": "Jipslashtirish",
-        "description": "Saflarni davolaydi, 8 soniya hujum +15%, mudofaa +20%"
+        "description": "Yaradorlarga yordam bering va safni mustahkamlang."
       },
       "strike": {
         "label": "Manjaniq zarbasi",
-        "description": "Joyni tanlang: u yerga 8 ta tosh tushadi"
+        "description": "Belgilangan hududdagi raqibga zarba bering."
       },
       "charge": {
         "label": "Otliqlar hujumi",
-        "description": "Otliqlar 7 soniya ikki barobar tez chopadi va 40% kuchliroq uradi"
+        "description": "Suvoriylarni tezkor hujumga boshlang."
       },
       "musket": {
         "aim_hint": "Toʻplarni yoʻnaltirish uchun jang maydonini bosing · bekor qilish uchun Esc",
         "rally": {
           "label": "Safni mustahkamla",
-          "description": "Nogʻoralar chalinadi: saflar tiklanadi, 8 soniya hujum +15%, mudofaa +20%"
+          "description": "Yaradorlarga yordam bering va safni tiklang."
         },
         "strike": {
           "label": "Toʻp oʻqi yomgʻiri",
-          "description": "Joyni tanlang: u yerga 8 ta toʻp oʻqi tushadi"
+          "description": "Belgilangan hududdagi raqibni toʻpga tuting."
         },
         "charge": {
           "label": "Nayzalarni taq",
-          "description": "Piyoda va otliqlar 7 soniya hujumga tashlanadi, 40% kuchliroq uradi"
+          "description": "Piyoda va otliq askarlarni birga oldinga boshlang."
         }
       },
       "modern": {
         "aim_hint": "Artilleriya zarbasini chaqirish uchun jang maydonini bosing · bekor qilish uchun Esc",
         "rally": {
           "label": "Ofitser hushtaklari",
-          "description": "Ofitserlar askarlarni yigʻadi: saflar tiklanadi, 8 soniya hujum +15%, mudofaa +20%"
+          "description": "Safni tiklang va yaradorlarga yordam bering."
         },
         "strike": {
           "label": "Artilleriya zarbasi",
-          "description": "Joyni tanlang: u yerga 8 ta portlovchi snaryad tushadi"
+          "description": "Belgilangan hududdagi raqibni toʻpga tuting."
         },
         "charge": {
           "label": "Xandaqdan hujumga",
-          "description": "Piyoda va otliqlar 7 soniya xandaqdan chiqib hujum qiladi, 40% kuchliroq uradi"
+          "description": "Piyoda va otliq askarlarni oldinga boshlang."
         }
       },
       "ww2": {
         "aim_hint": "Havo zarbasini belgilash uchun jang maydonini bosing · bekor qilish uchun Esc",
         "rally": {
           "label": "Sanitarlar va oʻq-dori",
-          "description": "Sanitarlar va taʼminot safga yetib keladi: saflar tiklanadi, 8 soniya hujum +15%, mudofaa +20%"
+          "description": "Yaradorlarga yordam bering, safga oʻq-dori yetkazing."
         },
         "strike": {
           "label": "Havo zarbasi",
-          "description": "Joyni tanlang: qiruvchi-bombardimonchilar u yerga 8 ta bomba tashlaydi"
+          "description": "Belgilangan hududga havo hujumi uyushtiring."
         },
         "charge": {
           "label": "Tanklar oldinga",
-          "description": "Tanklar va piyodalar 7 soniya birga oldinga yuradi, 40% kuchliroq uradi"
+          "description": "Tank va piyodalarni birga oldinga boshlang."
         }
       }
-    }
+    },
+    "goal": "Raqib safini yorib oʻting. Yoʻqotishlar va yaradorlar har ikki qoʻshinning ruhini tushiradi.",
+    "preparing": "Jang maydoni tayyorlanmoqda…",
+    "issue_order": "Buyruq berish",
+    "order_sent": "Buyruq berildi · {{order}}",
+    "active": "Amalda",
+    "cooldown": "{{seconds}} soniyadan soʻng tayyor",
+    "aim": "Zarba hududini belgilash uchun jang maydoniga bosing.",
+    "cancel_aim": "Nishonni bekor qilish",
+    "enemyInRange": "Belgilangan hududda raqib askarlari bor. Zarba oʻz askarlaringizga tegmaydi.",
+    "emptyTarget": "Belgilangan hududda raqib askarlari yoʻq. Nishonni oʻzgartirishingiz mumkin.",
+    "side": {
+      "player": "Qoʻshiningiz",
+      "enemy": "Raqib qoʻshini"
+    },
+    "condition": {
+      "steady": "Saf mustahkam",
+      "pressured": "Bosim ostida",
+      "shaken": "Saf zaiflashdi",
+      "routing": "Saf buzilmoqda"
+    },
+    "result": {
+      "victory": "Gʻalaba",
+      "pyrrhic": "Katta talafot bilan gʻalaba",
+      "defeat": "Magʻlubiyat"
+    },
+    "reason": {
+      "enemyRout": "Raqib safi bosimga dosh bera olmadi.",
+      "playerRout": "Qoʻshiningiz safi bosimga dosh bera olmadi.",
+      "timeLimit": "Vaqt tugadi. Safini yaxshiroq saqlagan tomon maydonni egalladi."
+    },
+    "last_tactic": "Soʻnggi taktik qaror · {{tactic}}"
   },
   "ending": {
     "reality_takes_shape": "Haqiqat shakllanmoqda",
@@ -96,9 +127,13 @@
     "worlds_found": "{{total}} ta olamdan {{found}} tasi topildi",
     "new_world_badge": "Yangi olam topildi",
     "undiscovered": "Hali topilmagan",
-    "rewind_title": "Qarorlardan biriga qaytish"
+    "rewind_title": "Qarorlardan biriga qaytish",
+    "new_route": "Yangi yoʻl ochildi",
+    "decision_log": "Qarorlaringiz",
+    "comparable": "Tarixda muqobili bor {{total}} qarordan {{alternate}} tasi boshqa yoʻlga boshladi."
   },
   "page": {
+    "retry_scene": "3D sahnani qayta yuklash",
     "unavailable_title": "Bu solnoma hali yozilmoqda",
     "unavailable_description": "Bu bob uchun 3D epizod hali tayyor emas. Boshqa oʻn ikki bobda epizod allaqachon bor, Temur merosidan boshlang.",
     "play_timur": "⚔ Temur merosini oʻynash",
@@ -112,5 +147,8 @@
     "history_followed_sub": "Siz haqiqatda nima boʻlganini tanladingiz.",
     "history_broken": "Siz tarixdan ajraldingiz",
     "history_broken_sub": "Shu yerdan yangi vaqt chizigʻi boshlanadi."
+  },
+  "decision": {
+    "confirm": "Tanlovni tasdiqlash"
   }
 }

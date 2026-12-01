@@ -34,6 +34,7 @@ export interface Impact {
 
 // ─── Commander abilities (player-triggered, real time) ─────────────────────
 export type AbilityId = 'rally' | 'strike' | 'charge';
+type BattleResolution = 'enemyRout' | 'playerRout' | 'timeLimit';
 
 export const ABILITIES: Record<AbilityId, { cooldown: number; duration: number; hotkey: string }> = {
     /** Heal the army and raise attack + defense for a few seconds. */
@@ -59,6 +60,8 @@ export interface BattleState {
     impacts: Impact[];
     time: number;
     firedEvents: string[];
+    lastEventTime: number;
+    resolution: BattleResolution | null;
     playerAttackMult: number;
     playerDefenseMult: number;
     playerArcherMult: number;
@@ -147,6 +150,7 @@ function spawnArmy(
 }
 
 export function createBattle(config: BattleConfig): BattleState {
+    seedCounter = 1;
     const units: Unit[] = [];
     const p = config.player;
     const e = config.enemy;
@@ -166,6 +170,8 @@ export function createBattle(config: BattleConfig): BattleState {
         impacts: [],
         time: 0,
         firedEvents: [],
+        lastEventTime: -Infinity,
+        resolution: null,
         playerAttackMult: 1,
         playerDefenseMult: 1,
         playerArcherMult: 1,
@@ -174,9 +180,9 @@ export function createBattle(config: BattleConfig): BattleState {
         outcome: null,
         routTimer: 0,
         abilities: {
-            rally: { cooldown: 3, active: 0, uses: 0 },
-            strike: { cooldown: 3, active: 0, uses: 0 },
-            charge: { cooldown: 3, active: 0, uses: 0 },
+            rally: { cooldown: 0, active: 0, uses: 0 },
+            strike: { cooldown: 0, active: 0, uses: 0 },
+            charge: { cooldown: 0, active: 0, uses: 0 },
         },
         strikeTarget: null,
         fx: { shots: 0, booms: 0, hits: 0 },
@@ -207,14 +213,16 @@ export function triggerAbility(state: BattleState, id: AbilityId, target?: { x: 
             const rad = Math.sqrt(rnd()) * 7;
             const tx = tx0 + Math.cos(ang) * rad;
             const tz = tz0 + Math.sin(ang) * rad;
-            const x0 = (rnd() - 0.5) * 50;
-            const z0 = 70 + rnd() * 10;
+            const airStrike = state.config.era === 'ww2';
+            const x0 = airStrike ? tx - 12 : (rnd() - 0.5) * 50;
+            const z0 = airStrike ? tz + 24 + rnd() * 9 : 70 + rnd() * 10;
+            const y0 = airStrike ? 38 : 2;
             const T = 2 + rnd() * 0.7;
             state.projectiles.push({
                 kind: 'stone',
-                x: x0, y: 2, z: z0,
+                x: x0, y: y0, z: z0,
                 vx: (tx - x0) / T,
-                vy: (GRAVITY * T) / 2 - 2 / T,
+                vy: (GRAVITY * T) / 2 - y0 / T,
                 vz: (tz - z0) / T,
                 alive: true,
             });
@@ -301,10 +309,18 @@ export function applyModifier(state: BattleState, mod: BattleModifier) {
 
 /** Returns a tactical event that should fire now, if any. */
 export function dueEvent(state: BattleState): TacticalEvent | null {
+    if (state.time - state.lastEventTime < 3) return null;
+    const player = morale(state, 'player');
+    const enemy = morale(state, 'enemy');
     for (const ev of state.config.events) {
         if (state.firedEvents.includes(ev.id)) continue;
-        if (ev.atTime !== undefined && state.time >= ev.atTime) return ev;
-        if (ev.whenMoraleBelow && morale(state, ev.whenMoraleBelow.side) < ev.whenMoraleBelow.value) return ev;
+        if (ev.atTime !== undefined) {
+            // Time is the normal trigger. Advance a late decision into the fighting
+            // when one line is weakening, before the rout becomes irreversible.
+            const underPressure = Math.min(player, enemy) < 0.55;
+            if (state.time >= ev.atTime || (underPressure && state.time >= Math.min(ev.atTime * 0.5, 12))) return ev;
+        }
+        if (ev.whenMoraleBelow && (ev.whenMoraleBelow.side === 'player' ? player : enemy) < ev.whenMoraleBelow.value) return ev;
     }
     return null;
 }
@@ -452,21 +468,25 @@ export function tick(state: BattleState, dt: number) {
     const em = morale(state, 'enemy');
     if (!state.outcome) {
         if (em < 0.22 || pm < 0.18) {
-            const losing: BattleSide = em < pm ? 'enemy' : 'player';
+            const losing: BattleSide = em < 0.22 && (pm >= 0.18 || em < pm) ? 'enemy' : 'player';
             for (const u of units) {
                 if (u.side === losing && u.state !== 'dead') u.state = 'rout';
             }
             state.routTimer += dt;
             if (state.routTimer > 3.2) {
+                state.resolution = losing === 'enemy' ? 'enemyRout' : 'playerRout';
                 if (losing === 'enemy') {
                     state.outcome = pm < 0.45 ? 'pyrrhic' : 'victory';
                 } else {
                     state.outcome = 'defeat';
                 }
             }
+        } else {
+            state.routTimer = 0;
         }
         // hard time limit: decide on points
         if (!state.outcome && state.time > 150) {
+            state.resolution = 'timeLimit';
             state.outcome = pm >= em ? 'pyrrhic' : 'defeat';
         }
     }
@@ -479,6 +499,12 @@ interface BattleHudState {
     playerMorale: number;
     enemyMorale: number;
     intro: boolean;
+    ready: boolean;
+    resolution: BattleResolution | null;
+    outcome: BattleOutcome | null;
+    order: AbilityId | null;
+    tactic: string | null;
+    aim: { x: number; z: number } | null;
     /** Seconds of cooldown left per ability (throttled copy for the UI). */
     abilityCooldowns: Record<AbilityId, number>;
     abilityActive: Record<AbilityId, boolean>;
@@ -493,6 +519,12 @@ export const useBattleHud = create<BattleHudState>((set) => ({
     playerMorale: 1,
     enemyMorale: 1,
     intro: true,
+    ready: false,
+    resolution: null,
+    outcome: null,
+    order: null,
+    tactic: null,
+    aim: null,
     abilityCooldowns: { rally: 0, strike: 0, charge: 0 },
     abilityActive: { rally: false, strike: false, charge: false },
     targeting: null,
