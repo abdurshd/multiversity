@@ -3,7 +3,7 @@
     "intro": {
       "narration": {
         "0": {
-          "text": "London, September 1938. Twenty years after the last war, Britain is digging trenches in the parks and handing out gas masks to every family.",
+          "text": "London, September 1938. Families collect gas masks as Britain prepares for a war it is still trying to avoid.",
           "speaker": "The Chronicle"
         },
         "1": {
@@ -15,13 +15,13 @@
           "speaker": "The Chronicle"
         },
         "3": {
-          "text": "Winston Churchill, a backbench MP whom most people think is finished, has been warning for years that Hitler cannot be trusted. In our history, Britain chose peace at Munich. In this one, you decide.",
+          "text": "Winston Churchill, a backbench MP, warns that the next demand will follow soon enough. At Munich, will Britain and France give up the Sudetenland or stand with Czechoslovakia?",
           "speaker": "The Chronicle"
         }
       }
     },
     "explore-london": {
-      "prompt": "Explore Westminster: drag to look around and click the glowing markers.",
+      "prompt": "Look around Westminster. Speak to Churchill when you’re ready for Munich.",
       "hotspots": {
         "commons": {
           "label": "Parliament",
@@ -71,7 +71,7 @@
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "They run into a chain of new concrete bunkers in the forests, held by a well-armed army defending its own homes. Germany has no fuel reserves for a long war, and its western border is almost undefended.",
+          "text": "In the forest, German troops encounter a line of concrete forts. The Czechoslovak army is dug in. Its allies have yet to attack from the west.",
           "speaker": "The Chronicle"
         },
         "2": {
@@ -231,7 +231,7 @@
     "the-blitz": {
       "narration": {
         "0": {
-          "text": "Hitler is enraged by the raid on Berlin and orders the Luftwaffe to bomb London instead. From 7 September, the Blitz kills more than forty thousand civilians across Britain.",
+          "text": "After the RAF raids Berlin, the Luftwaffe shifts its attacks to London. On 7 September, bombers set the city’s docks ablaze. The raids spread to other British cities.",
           "speaker": "The Chronicle"
         },
         "1": {
@@ -257,7 +257,7 @@
       }
     },
     "explore-midway": {
-      "prompt": "June 1942. Explore the flight deck of a US carrier northeast of Midway: drag to look around and click the glowing markers.",
+      "prompt": "June 1942. Explore the carrier deck, then open the report on the Japanese fleet.",
       "hotspots": {
         "codebreakers": {
           "label": "Codebreakers",
@@ -410,7 +410,7 @@
     "alamein-lost": {
       "narration": {
         "0": {
-          "text": "The British attack bogs down in the minefields. Rommel holds El Alamein, and the war in Africa drags on deep into 1943.",
+          "text": "British tanks stall in the minefields. Rommel holds El Alamein, prolonging the fighting in North Africa well into 1943.",
           "speaker": "The Chronicle"
         },
         "1": {
@@ -436,7 +436,7 @@
       }
     },
     "explore-southwick": {
-      "prompt": "Explore Southwick House on the night of 4 June: drag to look around and click the glowing markers.",
+      "prompt": "Southwick House, 4 June. Review the forecast or speak to Eisenhower.",
       "hotspots": {
         "map-room": {
           "label": "The Map Room",
@@ -618,7 +618,7 @@
     "southwick-intro-b": {
       "narration": {
         "0": {
-          "text": "Southwick House, near Portsmouth, 4 June 1944. More than six thousand ships and a hundred and fifty thousand men are waiting to cross the English Channel to Normandy.",
+          "text": "Southwick House, near Portsmouth, 4 June 1944. The Allied fleet waits off the coast for word from Eisenhower.",
           "speaker": "The Chronicle"
         },
         "1": {
@@ -632,7 +632,7 @@
       }
     },
     "explore-southwick-b": {
-      "prompt": "Explore Southwick House on the night of 4 June: drag to look around and click the glowing markers.",
+      "prompt": "Southwick House, 4 June. Review the forecast or speak to Eisenhower.",
       "hotspots": {
         "map-room": {
           "label": "The Map Room",
@@ -663,7 +663,7 @@
     },
     "dday-choice-b": {
       "title": "Southwick House · 5 June, 4:15 a.m.",
-      "prompt": "Rain is lashing the windows. Stagg says the break in the weather will come. The commanders are silent, waiting for Eisenhower.",
+      "prompt": "The fleet is short of landing craft after the long war in Africa. Stagg expects a brief break in the storm. Can Eisenhower risk the crossing?",
       "options": {
         "go": {
           "label": "\"OK, We'll Go\"",
@@ -690,7 +690,7 @@
     "omaha-landing-b": {
       "narration": {
         "0": {
-          "text": "Normandy, 6 June 1944. Paratroopers have dropped inland in the night. At dawn the navy opens fire, and the landing craft head for five beaches: Utah, Omaha, Gold, Juno and Sword.",
+          "text": "Normandy, dawn on 6 June 1944. Some landing craft are still in the Mediterranean after the long war in Africa. A smaller first wave heads for Omaha.",
           "speaker": "The Chronicle"
         },
         "1": {
@@ -758,7 +758,7 @@
     "omaha-delay-b": {
       "battle": {
         "name": "Omaha Beach",
-        "objective": "The landing has come weeks late. Rommel has had time to bring a panzer division to the coast and lay thousands more mines. Get off the beach and up the bluffs, or the invasion fails.",
+        "objective": "July 1944. With fewer landing craft after El Alamein, the Allies face a coast reinforced during the delay. Get off the beach and reach the bluffs.",
         "player": {
           "name": "US 1st and 29th Infantry Divisions"
         },
@@ -826,7 +826,7 @@
     "dday-fails": {
       "narration": {
         "0": {
-          "text": "Omaha Beach is lost, and the other beaches are pinned and cut off. Eisenhower reads out his note: \"If any blame or fault attaches to the attempt it is mine alone.\"",
+          "text": "The Americans lose Omaha. Troops on the other beaches are pinned down and cut off. Eisenhower reads his note: “If any blame or fault attaches to the attempt it is mine alone.”",
           "speaker": "The Chronicle"
         },
         "1": {

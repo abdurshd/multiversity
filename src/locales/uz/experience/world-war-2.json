@@ -3,7 +3,7 @@
     "intro": {
       "narration": {
         "0": {
-          "text": "London, 1938-yil sentyabr. Soʻnggi urushdan yigirma yil oʻtib, Britaniya bogʻlarda xandaq qazimoqda va har bir oilaga protivogaz tarqatmoqda.",
+          "text": "London, 1938-yil sentabr. Britaniya urushning oldini olishga urinmoqda. Shaharda esa oilalarga gazniqoblar tarqatilyapti.",
           "speaker": "Solnoma"
         },
         "1": {
@@ -15,13 +15,13 @@
           "speaker": "Solnoma"
         },
         "3": {
-          "text": "Koʻpchilik siyosiy hayoti tugagan deb hisoblaydigan oddiy deputat Uinston Cherchill yillar davomida Gitlerga ishonib boʻlmasligini ogohlantirib keladi. Bizning tariximizda Britaniya Myunxenda tinchlikni tanladi. Bu tarixda qarorni siz qabul qilasiz.",
+          "text": "Hukumatda lavozimi yoʻq deputat Uinston Cherchill bu talab oxirgisi boʻlmasligidan ogohlantiradi. Myunxenda Britaniya bilan Fransiya Sudet oʻlkasidan voz kechadimi yoki Chexoslovakiya tarafida turadimi?",
           "speaker": "Solnoma"
         }
       }
     },
     "explore-london": {
-      "prompt": "Vestminsterni oʻrganing: atrofga qarash uchun suring va yonib turgan belgilarni bosing.",
+      "prompt": "Vestminsterni aylanib koʻring. Myunxen masalasiga oʻtishga tayyor boʻlsangiz, Cherchill bilan suhbatlashing.",
       "hotspots": {
         "commons": {
           "label": "Parlament",
@@ -56,7 +56,7 @@
       "options": {
         "appease": {
           "label": "Myunxenda imzolash",
-          "description": "Tinchlik vaʼdasi evaziga Gitlerga Sudet oʻlkasini bering. Britaniya qiruvchilar va radar qurish uchun yana bir yil oladi."
+          "description": "Gitlerning tinchlik vaʼdasi evaziga Sudet oʻlkasini unga topshiring. Britaniya qiruvchi samolyotlar ishlab chiqarish va radar stansiyalarini qurish uchun yana bir yil yutadi."
         },
         "resist": {
           "label": "Chexoslovakiya yonida turish",
@@ -71,7 +71,7 @@
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Ular oʻrmonlardagi yangi beton bunkerlar zanjiriga, oʻz uyini himoya qilayotgan yaxshi qurollangan armiyaga duch keladi. Germaniyada uzoq urush uchun yoqilgʻi zaxirasi yoʻq, gʻarbiy chegarasi esa deyarli himoyasiz.",
+          "text": "Nemis qoʻshinlari oʻrmonda beton istehkomlar qatoriga duch keladi. Chexoslovakiya qoʻshini mudofaaga tayyor. Uning ittifoqchilari esa gʻarbdan hali hujum boshlamagan.",
           "speaker": "Solnoma"
         },
         "2": {
@@ -231,7 +231,7 @@
     "the-blitz": {
       "narration": {
         "0": {
-          "text": "Berlinga reyddan gʻazablangan Gitler Lyuftvaffega buning oʻrniga Londonni bombalashni buyuradi. 7-sentyabrdan boshlab «Blits» butun Britaniyada qirq mingdan ortiq tinch aholini oʻldiradi.",
+          "text": "Britaniya aviatsiyasi Berlinni bombardimon qilgach, Lyuftvaffe Londonni nishonga oladi. 7-sentabrda bombardimonchilar shahar bandargohlariga oʻt qoʻyadi. Havo hujumlari Britaniyaning boshqa shaharlariga ham yoyiladi.",
           "speaker": "Solnoma"
         },
         "1": {
@@ -257,7 +257,7 @@
       }
     },
     "explore-midway": {
-      "prompt": "1942-yil iyun. Midueydan shimoli-sharqdagi AQSh aviatashuvchisining uchish palubasini oʻrganing: atrofga qarash uchun suring va yonib turgan belgilarni bosing.",
+      "prompt": "1942-yil iyun. Aviatashuvchi palubasini koʻzdan kechiring, keyin Yaponiya floti haqidagi xabarni oʻqing.",
       "hotspots": {
         "codebreakers": {
           "label": "Kod buzuvchilar",
@@ -410,7 +410,7 @@
     "alamein-lost": {
       "narration": {
         "0": {
-          "text": "Britaniya hujumi mina maydonlarida botib qoladi. Rommel El-Alameynni ushlab turadi va Afrikadagi urush 1943-yilning ichkarisigacha choʻziladi.",
+          "text": "Britaniya tanklari mina maydonlaridan oʻta olmaydi. Rommel Al-Alamaynni qoʻlda saqlab qoladi. Shimoliy Afrikadagi janglar 1943-yilda ham ancha vaqt davom etadi.",
           "speaker": "Solnoma"
         },
         "1": {
@@ -436,7 +436,7 @@
       }
     },
     "explore-southwick": {
-      "prompt": "4-iyun kechasi Sautvik-Xausni oʻrganing: atrofga qarash uchun suring va yonib turgan belgilarni bosing.",
+      "prompt": "Sautvik qarorgohi, 4-iyun. Ob-havo maʼlumotini koʻrib chiqing yoki Eyzenxauer bilan suhbatlashing.",
       "hotspots": {
         "map-room": {
           "label": "Xaritalar xonasi",
@@ -618,7 +618,7 @@
     "southwick-intro-b": {
       "narration": {
         "0": {
-          "text": "Portsmut yaqinidagi Sautvik-Xaus, 1944-yil 4-iyun. Olti mingdan ortiq kema va bir yuz ellik ming askar La-Mansh boʻgʻozidan Normandiyaga oʻtishni kutmoqda.",
+          "text": "Sautvik qarorgohi, Portsmut yaqinida, 1944-yil 4-iyun. Sohil yaqinida turgan ittifoqchilar floti Eyzenxauerdan xabar kutmoqda.",
           "speaker": "Solnoma"
         },
         "1": {
@@ -632,7 +632,7 @@
       }
     },
     "explore-southwick-b": {
-      "prompt": "4-iyun kechasi Sautvik-Xausni oʻrganing: atrofga qarash uchun suring va yonib turgan belgilarni bosing.",
+      "prompt": "Sautvik qarorgohi, 4-iyun. Ob-havo maʼlumotini koʻrib chiqing yoki Eyzenxauer bilan suhbatlashing.",
       "hotspots": {
         "map-room": {
           "label": "Xaritalar xonasi",
@@ -663,7 +663,7 @@
     },
     "dday-choice-b": {
       "title": "Sautvik-Xaus · 5-iyun, tonggi 4:15",
-      "prompt": "Yomgʻir derazalarni savalamoqda. Stagg ob-havo oʻzgarishi kelishini aytmoqda. Qoʻmondonlar jim, Eyzenxauerni kutmoqda.",
+      "prompt": "Afrikadagi urush choʻzilgani sababli flotga desant katerlari yetishmayapti. Stagg boʻron qisqa muddatga tinishini kutmoqda. Eyzenxauer tavakkal qilib, La-Manshdan oʻtadimi?",
       "options": {
         "go": {
           "label": "«Mayli, boramiz»",
@@ -690,7 +690,7 @@
     "omaha-landing-b": {
       "narration": {
         "0": {
-          "text": "Normandiya, 1944-yil 6-iyun. Desantchilar tunda ichkariga tashlandi. Tongda flot oʻt ochadi va desant kemalari beshta sohilga yoʻl oladi: Yuta, Omaxa, Gold, Juno va Sord.",
+          "text": "Normandiya, 1944-yil 6-iyun tongi. Afrikadagi urush choʻzilgani uchun desant katerlarining bir qismi hamon Oʻrta yer dengizida. Omaxa sari yoʻl olgan birinchi guruh kutilganidan kichik.",
           "speaker": "Solnoma"
         },
         "1": {
@@ -758,7 +758,7 @@
     "omaha-delay-b": {
       "battle": {
         "name": "Omaxa sohili",
-        "objective": "Desant haftalab kechikdi. Rommel sohilga tank diviziyasini olib kelishga va minglab yangi mina oʻrnatishga ulgurdi. Sohildan chiqib, tepaliklarga koʻtariling, aks holda bosqin barbod boʻladi.",
+        "objective": "1944-yil iyul. Al-Alamayndan keyin ittifoqchilarning desant katerlari kamaydi. Oradan oʻtgan haftalarda sohil mudofaasi kuchaytirildi. Sohildan chiqib, tepaliklarga yetib boring.",
         "player": {
           "name": "AQSh 1- va 29-piyoda diviziyalari"
         },
@@ -826,7 +826,7 @@
     "dday-fails": {
       "narration": {
         "0": {
-          "text": "Omaxa sohili boy berildi, qolgan sohillar bosib qoʻyilgan va ajralib qolgan. Eyzenxauer oʻz xatini oʻqiydi: «Agar urinishda biror ayb yoki xato boʻlsa, u faqat meniki.»",
+          "text": "AQSh qoʻshini Omaxani boy beradi. Qolgan sohillardagi askarlar oʻq ostida qolib, bir-biridan uzilib ketadi. Eyzenxauer xatini oʻqiydi: «Bu urinishda ayb yoki xato boʻlsa, masʼuliyatni faqat men oʻz zimmamga olaman.»",
           "speaker": "Solnoma"
         },
         "1": {
