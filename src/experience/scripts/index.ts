@@ -32,6 +32,4 @@ export function getExperienceScript(chapterId: string): ExperienceScript | null 
     return SCRIPTS[chapterId] ?? null;
 }
 
-export function hasExperience(chapterId: string): boolean {
-    return chapterId in SCRIPTS;
-}
+export { hasExperience } from '../available';

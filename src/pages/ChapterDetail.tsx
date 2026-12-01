@@ -9,7 +9,7 @@ import AnimatedCharacter from '../components/common/AnimatedCharacter';
 import ParticleSystem from '../components/common/ParticleSystem';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { loadChapterTranslations } from '../i18n';
-import { hasExperience } from '../experience/scripts';
+import { hasExperience } from '../experience/available';
 
 interface TimelineTranslation {
   title?: string;

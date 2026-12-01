@@ -1,21 +1,25 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import NavigationHeader from './components/common/NavigationHeader';
 import { Footer } from './components/common/Footer';
 import LandingPage from './pages/LandingPage';
 import ChaptersPage from './pages/ChaptersPage';
 import ChapterDetail from './pages/ChapterDetail';
-import TimelineExplorer from './pages/TimelineExplorer';
-import SimulationHub from './pages/SimulationHub';
-import Experience3D from './pages/Experience3D';
-import ComparisonMode from './pages/ComparisonMode';
 import { NotFoundPage } from './pages/NotFoundPage';
-import DocumentationPage from './pages/DocumentationPage';
-import FAQPage from './pages/FAQPage';
-import SupportPage from './pages/SupportPage';
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
-import TermsOfServicePage from './pages/TermsOfServicePage';
-import AccessibilityPage from './pages/AccessibilityPage';
 
+// Heavy routes (three.js episodes, d3 views) load on demand so the landing page stays light.
+const TimelineExplorer = lazy(() => import('./pages/TimelineExplorer'));
+const SimulationHub = lazy(() => import('./pages/SimulationHub'));
+const Experience3D = lazy(() => import('./pages/Experience3D'));
+const ComparisonMode = lazy(() => import('./pages/ComparisonMode'));
+const DocumentationPage = lazy(() => import('./pages/DocumentationPage'));
+const FAQPage = lazy(() => import('./pages/FAQPage'));
+const SupportPage = lazy(() => import('./pages/SupportPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const TermsOfServicePage = lazy(() => import('./pages/TermsOfServicePage'));
+const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'));
+
+const RouteFallback = () => <div className="min-h-[60vh]" aria-busy="true" />;
 
 function App() {
   return (
@@ -23,6 +27,7 @@ function App() {
       <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
         <NavigationHeader />
         <main className="flex-grow">
+          <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/chapters" element={<ChaptersPage />} />
@@ -38,7 +43,8 @@ function App() {
             <Route path="/terms" element={<TermsOfServicePage />} />
             <Route path="/accessibility" element={<AccessibilityPage />} />
             <Route path="*" element={<NotFoundPage />} />
-          </Routes >
+          </Routes>
+          </Suspense>
         </main >
         <Footer />
       </div >

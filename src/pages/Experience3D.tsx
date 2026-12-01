@@ -1,6 +1,6 @@
 /* Full-screen cinematic 3D experience: /experience/:chapterId */
 import AiExperience from '../experience/ai/AiExperience';
-import { Suspense, useEffect, useMemo, useRef } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Canvas } from '@react-three/fiber';
@@ -21,6 +21,8 @@ import { RussianSceneBoundary } from '../experience/russia/RussianSceneBoundary'
 import { LeninSceneBoundary } from '../experience/ui/LeninSceneBoundary';
 import { CovidExperience } from '../experience/covid/CovidExperience';
 import type { EnvironmentId } from '../experience/types';
+import { loadExperienceTranslations } from '../i18n';
+import { hasExperience } from '../experience/available';
 
 /** Coarse device tier: phones and low-core machines skip the costly passes. */
 function useQualityTier(): 'low' | 'high' {
@@ -154,5 +156,24 @@ function HistoricalExperience3D() {
 
 export default function Experience3D() {
     const { chapterId } = useParams<{ chapterId: string }>();
-    return chapterId === 'ai-revolution' ? <AiExperience /> : <HistoricalExperience3D />;
+    const { i18n } = useTranslation();
+    const language = i18n.resolvedLanguage ?? i18n.language;
+    const wanted = chapterId && hasExperience(chapterId) ? `${chapterId}:${language}` : 'none';
+    const [loaded, setLoaded] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (!chapterId || wanted === 'none') return;
+        let active = true;
+        loadExperienceTranslations(chapterId, language).finally(() => {
+            if (active) setLoaded(wanted);
+        });
+        return () => {
+            active = false;
+        };
+    }, [chapterId, language, wanted]);
+
+    if (wanted !== 'none' && loaded !== wanted) {
+        return <div className="fixed inset-0 z-[60] bg-slate-950" aria-busy="true" />;
+    }
+    return chapterId === 'ai-revolution' ? <AiExperience key={wanted} /> : <HistoricalExperience3D key={wanted} />;
 }

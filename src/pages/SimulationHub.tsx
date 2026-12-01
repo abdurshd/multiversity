@@ -9,7 +9,7 @@ import { useSimulation } from '../hooks/useSimulation';
 import { useTranslation } from 'react-i18next';
 
 import { loadChapterTranslations } from '../i18n';
-import { hasExperience } from '../experience/scripts';
+import { hasExperience } from '../experience/available';
 
 const StatCard: React.FC<{ label: string; value: number; color: string; icon: React.ReactNode }> = ({ label, value, color, icon }) => (
     <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 p-4 rounded-xl flex flex-col justify-between h-full relative overflow-hidden group hover:border-blue-500/30 transition-colors">

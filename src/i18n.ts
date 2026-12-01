@@ -1,9 +1,3 @@
-import enExperienceLenin from './locales/en/experience/lenin-revolution.json';
-import uzExperienceLenin from './locales/uz/experience/lenin-revolution.json';
-import koExperienceLenin from './locales/ko/experience/lenin-revolution.json';
-import enExperienceAi from './locales/en/experience/ai-revolution.json';
-import uzExperienceAi from './locales/uz/experience/ai-revolution.json';
-import koExperienceAi from './locales/ko/experience/ai-revolution.json';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
@@ -82,38 +76,7 @@ import enComponentsExperience from './locales/en/components/experience.json';
 import uzComponentsExperience from './locales/uz/components/experience.json';
 import koComponentsExperience from './locales/ko/components/experience.json';
 
-// Import experience (3D narrative) script namespaces
-import enExperienceTimur from './locales/en/experience/timur.json';
-import uzExperienceTimur from './locales/uz/experience/timur.json';
-import koExperienceTimur from './locales/ko/experience/timur.json';
-import enExperienceUsIndependence from './locales/en/experience/us-independence.json';
-import enExperienceFrenchRevolution from './locales/en/experience/french-revolution.json';
-import enExperienceLincolnEra from './locales/en/experience/lincoln-era.json';
-import enExperienceWorldWar1 from './locales/en/experience/world-war-1.json';
-import enExperienceWorldWar2 from './locales/en/experience/world-war-2.json';
-import enExperienceRussia from './locales/en/experience/russian-empire.json';
-import enExperienceUssr from './locales/en/experience/ussr-collapse.json';
-import enExperienceKorea from './locales/en/experience/korea-destiny.json';
-import uzExperienceUsIndependence from './locales/uz/experience/us-independence.json';
-import uzExperienceFrenchRevolution from './locales/uz/experience/french-revolution.json';
-import uzExperienceLincolnEra from './locales/uz/experience/lincoln-era.json';
-import uzExperienceWorldWar1 from './locales/uz/experience/world-war-1.json';
-import uzExperienceWorldWar2 from './locales/uz/experience/world-war-2.json';
-import uzExperienceRussia from './locales/uz/experience/russian-empire.json';
-import uzExperienceUssr from './locales/uz/experience/ussr-collapse.json';
-import uzExperienceKorea from './locales/uz/experience/korea-destiny.json';
-import koExperienceUsIndependence from './locales/ko/experience/us-independence.json';
-import koExperienceFrenchRevolution from './locales/ko/experience/french-revolution.json';
-import koExperienceLincolnEra from './locales/ko/experience/lincoln-era.json';
-import koExperienceWorldWar1 from './locales/ko/experience/world-war-1.json';
-import koExperienceWorldWar2 from './locales/ko/experience/world-war-2.json';
-import koExperienceRussia from './locales/ko/experience/russian-empire.json';
-import koExperienceUssr from './locales/ko/experience/ussr-collapse.json';
-import koExperienceKorea from './locales/ko/experience/korea-destiny.json';
 
-import enExperienceCovid from './locales/en/experience/covid-pandemic.json';
-import uzExperienceCovid from './locales/uz/experience/covid-pandemic.json';
-import koExperienceCovid from './locales/ko/experience/covid-pandemic.json';
 
 // For backward compatibility with existing code
 const enLegacy = {
@@ -270,18 +233,6 @@ i18n
                 'components-interactive-story': enComponentsInteractiveStory,
                 'components-simulation': enComponentsSimulation,
                 'components-experience': enComponentsExperience,
-                'experience-timur-legacy': enExperienceTimur,
-                'experience-us-independence': enExperienceUsIndependence,
-                'experience-french-revolution': enExperienceFrenchRevolution,
-                'experience-lincoln-era': enExperienceLincolnEra,
-                'experience-world-war-1': enExperienceWorldWar1,
-                'experience-world-war-2': enExperienceWorldWar2,
-                'experience-korea-destiny': enExperienceKorea,
-                'experience-russian-empire': enExperienceRussia,
-                'experience-lenin-revolution': enExperienceLenin,
-                'experience-ussr-collapse': enExperienceUssr,
-                'experience-covid-pandemic': enExperienceCovid,
-                'experience-ai-revolution': enExperienceAi,
                 'pages-simulation-hub': enPagesSimulationHub,
             },
             uz: {
@@ -307,18 +258,6 @@ i18n
                 'components-interactive-story': uzComponentsInteractiveStory,
                 'components-simulation': uzComponentsSimulation,
                 'components-experience': uzComponentsExperience,
-                'experience-timur-legacy': uzExperienceTimur,
-                'experience-us-independence': uzExperienceUsIndependence,
-                'experience-french-revolution': uzExperienceFrenchRevolution,
-                'experience-lincoln-era': uzExperienceLincolnEra,
-                'experience-world-war-1': uzExperienceWorldWar1,
-                'experience-world-war-2': uzExperienceWorldWar2,
-                'experience-korea-destiny': uzExperienceKorea,
-                'experience-russian-empire': uzExperienceRussia,
-                'experience-lenin-revolution': uzExperienceLenin,
-                'experience-ussr-collapse': uzExperienceUssr,
-                'experience-covid-pandemic': uzExperienceCovid,
-                'experience-ai-revolution': uzExperienceAi,
                 'pages-simulation-hub': uzPagesSimulationHub,
             },
             ko: {
@@ -344,18 +283,6 @@ i18n
                 'components-interactive-story': koComponentsInteractiveStory,
                 'components-simulation': koComponentsSimulation,
                 'components-experience': koComponentsExperience,
-                'experience-timur-legacy': koExperienceTimur,
-                'experience-us-independence': koExperienceUsIndependence,
-                'experience-french-revolution': koExperienceFrenchRevolution,
-                'experience-lincoln-era': koExperienceLincolnEra,
-                'experience-world-war-1': koExperienceWorldWar1,
-                'experience-world-war-2': koExperienceWorldWar2,
-                'experience-korea-destiny': koExperienceKorea,
-                'experience-russian-empire': koExperienceRussia,
-                'experience-lenin-revolution': koExperienceLenin,
-                'experience-ussr-collapse': koExperienceUssr,
-                'experience-covid-pandemic': koExperienceCovid,
-                'experience-ai-revolution': koExperienceAi,
                 'pages-simulation-hub': koPagesSimulationHub,
             },
         },
@@ -385,18 +312,6 @@ i18n
             'components-interactive-story',
             'components-simulation',
             'components-experience',
-            'experience-timur-legacy',
-            'experience-us-independence',
-            'experience-french-revolution',
-            'experience-lincoln-era',
-            'experience-world-war-1',
-            'experience-world-war-2',
-            'experience-korea-destiny',
-            'experience-russian-empire',
-            'experience-lenin-revolution',
-            'experience-ussr-collapse',
-            'experience-covid-pandemic',
-            'experience-ai-revolution',
             'pages-simulation-hub',
         ],
         interpolation: {
@@ -409,7 +324,28 @@ i18n
         },
     });
 
-// Dynamic chapter translation loader
+// Episode scripts are large (camera paths, every line of narration), so each episode's
+// bundle is loaded only when that episode opens. Falls back to English for missing keys.
+const experienceTranslationLoaders = import.meta.glob('./locales/*/experience/*.json');
+const EXPERIENCE_FILE: Record<string, string> = { 'timur-legacy': 'timur' };
+
+export const loadExperienceTranslations = async (chapterId: string, language: string = i18n.language) => {
+    const namespace = `experience-${chapterId}`;
+    const file = EXPERIENCE_FILE[chapterId] ?? chapterId;
+    const base = language.split('-')[0];
+    const languages = Array.from(new Set([base, 'en']));
+    await Promise.all(
+        languages.map(async (lng) => {
+            if (i18n.hasResourceBundle(lng, namespace)) return;
+            const loader = experienceTranslationLoaders[`./locales/${lng}/experience/${file}.json`];
+            if (!loader) return;
+            const mod = (await loader()) as { default: Record<string, unknown> };
+            i18n.addResourceBundle(lng, namespace, mod.default, true, true);
+        }),
+    );
+    return namespace;
+};
+
 // Dynamic chapter translation loader
 // We use import.meta.glob to ensure Vite can statically analyze the files to include
 const chapterTranslationLoaders = import.meta.glob('./locales/*/chapters/*/chapter.json');
