@@ -71,7 +71,7 @@ export function SoundToggle() {
             }}
             aria-label={label}
             title={label}
-            className="experience-sound absolute top-4 left-[6.25rem] z-50 h-[34px] w-[34px] rounded-full bg-slate-950/70 backdrop-blur border border-slate-400/25 text-slate-200 text-sm hover:bg-slate-800/80 flex items-center justify-center"
+            className="experience-sound absolute top-[4.5rem] left-4 z-50 h-[34px] w-[34px] rounded-full bg-slate-950/70 backdrop-blur border border-slate-400/25 text-slate-200 text-sm hover:bg-slate-800/80 flex items-center justify-center"
         >
             <span aria-hidden>{muted ? '🔇' : '🔊'}</span>
         </button>
@@ -89,7 +89,7 @@ export function HistoryEchoBanner() {
         if (!echo) return;
         sound.cue(echo.historical ? 'history' : 'diverge');
         setVisible(true);
-        const id = window.setTimeout(() => setVisible(false), 3400);
+        const id = window.setTimeout(() => setVisible(false), 4000);
         return () => window.clearTimeout(id);
     }, [echo]);
 
