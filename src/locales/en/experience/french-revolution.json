@@ -55,7 +55,7 @@
         },
         "parley": {
           "label": "One More Parley",
-          "description": "Send a delegation under a white flag: hand over the powder and nobody is harmed. Slower, and the crowd may not wait."
+          "description": "Send a delegation under a white flag. Ask the garrison to surrender its powder in exchange for safe passage. The crowd may lose patience."
         }
       }
     },
@@ -157,7 +157,7 @@
     },
     "varennes-choice": {
       "title": "Varennes · Night of 21 June 1791",
-      "prompt": "The King of France stands in a grocer's shop, caught. What does the nation do with him?",
+      "prompt": "The carriage is blocked at Varennes. The townspeople have recognised the King. What do you do with him?",
       "options": {
         "arrest": {
           "label": "Arrest Him as a Traitor",
@@ -367,7 +367,7 @@
     },
     "kings-trial": {
       "title": "The Trial of Citizen Capet · January 1793",
-      "prompt": "France is a Republic now, and the former King is on trial for treason. Seven hundred deputies vote one by one, out loud. How does yours vote?",
+      "prompt": "The Republic has put its former king on trial for treason. The deputies give their verdicts aloud. What will you vote for?",
       "options": {
         "execute": {
           "label": "Death",
@@ -382,11 +382,11 @@
     "girondin-cinematic": {
       "narration": {
         "0": {
-          "text": "Louis Capet sails for Philadelphia in the spring of 1793, a private citizen with a pension. The guillotine on the square is taken down unused.",
+          "text": "In the spring of 1793, Louis Capet boards a ship for Philadelphia. He leaves France as a private citizen with a pension.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "Without a king's death to avenge, the war with Europe cools. The Girondins write a federal constitution, and the Jacobins lose the argument in the Assembly instead of winning it in the streets.",
+          "text": "Back in Paris, workers take down the unused guillotine. The Girondins draft a federal constitution, and the Jacobins lose the argument in the Assembly.",
           "speaker": "The Chronicle"
         }
       }
@@ -409,7 +409,7 @@
     },
     "terror-choice": {
       "title": "Place de la Révolution · Spring 1794",
-      "prompt": "Danton says the Terror has done its work and must end. Robespierre says the Republic is still full of traitors. One of them will be on that scaffold within a month.",
+      "prompt": "Danton wants the executions to end. Robespierre calls that betrayal. Whose side do you take?",
       "options": {
         "purge": {
           "label": "Stand with Robespierre",
@@ -463,7 +463,7 @@
     },
     "brumaire-choice": {
       "title": "Château de Saint-Cloud · 18 Brumaire, November 1799",
-      "prompt": "General Bonaparte, just back from Egypt, wants the Directory replaced by three Consuls, with himself as the First. His grenadiers are outside. Do you back the coup?",
+      "prompt": "Bonaparte wants to replace the Directory and make himself First Consul. The deputies resist. His grenadiers are at the doors. Do you back him?",
       "options": {
         "coup": {
           "label": "Back Bonaparte",
