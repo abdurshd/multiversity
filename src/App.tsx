@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
+import { hasExperience } from './experience/available';
 import NavigationHeader from './components/common/NavigationHeader';
 import { Footer } from './components/common/Footer';
 import LandingPage from './pages/LandingPage';
@@ -19,6 +20,12 @@ const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const TermsOfServicePage = lazy(() => import('./pages/TermsOfServicePage'));
 const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'));
 
+/** The old 2D simulation dashboard is superseded by the 3D episodes: send old links to the game. */
+function SimulationRoute() {
+  const { chapterId = '' } = useParams<{ chapterId: string }>();
+  return hasExperience(chapterId) ? <Navigate to={`/experience/${chapterId}`} replace /> : <SimulationHub />;
+}
+
 const RouteFallback = () => <div className="min-h-[60vh]" aria-busy="true" />;
 
 function App() {
@@ -32,7 +39,7 @@ function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/chapters" element={<ChaptersPage />} />
             <Route path="/chapters/:id" element={<ChapterDetail />} />
-            <Route path="/simulation/:chapterId" element={<SimulationHub />} />
+            <Route path="/simulation/:chapterId" element={<SimulationRoute />} />
             <Route path="/experience/:chapterId" element={<Experience3D />} />
             <Route path="/timeline/:chapterId/:timelineId" element={<TimelineExplorer />} />
             <Route path="/compare" element={<ComparisonMode />} />

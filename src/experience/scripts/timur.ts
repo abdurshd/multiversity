@@ -120,7 +120,7 @@ export const timurScript: ExperienceScript = {
             camera: { position: [26, 14, 70], target: [8, 4, 50] },
             options: [
                 {
-                    id: 'east',
+                    id: 'east', historical: true,
                     label: 'March East — Conquer Ming China',
                     icon: '🐉',
                     description:
@@ -192,7 +192,7 @@ export const timurScript: ExperienceScript = {
                     next: 'wall-battle',
                 },
                 {
-                    id: 'wait',
+                    id: 'wait', historical: true,
                     label: 'Winter at Otrar — As History Did',
                     icon: '❄️',
                     description:
@@ -398,7 +398,7 @@ export const timurScript: ExperienceScript = {
                     next: 'khan-crisis',
                 },
                 {
-                    id: 'pir-muhammad',
+                    id: 'pir-muhammad', historical: true,
                     label: 'Pir Muhammad — the Soldier',
                     icon: '🗡',
                     description:
@@ -769,7 +769,7 @@ export const timurScript: ExperienceScript = {
             ],
         },
         {
-            id: 'historical-fragmentation',
+            id: 'historical-fragmentation', historical: true,
             title: 'The Shattered Inheritance',
             subtitle: 'History reasserts itself · the empire of one man dies with him',
             icon: '🕯',

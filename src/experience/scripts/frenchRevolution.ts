@@ -218,7 +218,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             camera: { position: [16, 9, 22], target: [0, 8, -24] },
             options: [
                 {
-                    id: 'storm',
+                    id: 'storm', historical: true,
                     label: 'Storm the Fortress',
                     icon: '⚔️',
                     description: 'Cut the chains, bring up the cannon, and take the powder by force. The whole of France will hear about it by morning.',
@@ -402,7 +402,7 @@ export const frenchRevolutionScript: ExperienceScript = {
                     next: 'valmy-republic',
                 },
                 {
-                    id: 'restore',
+                    id: 'restore', historical: true,
                     label: 'Bring Him Back with Honour',
                     icon: '📜',
                     description: 'Pretend he was kidnapped, as the Assembly actually did, and hold him to an oath on the new Constitution. A king who reigns but does not rule.',
@@ -471,7 +471,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             camera: { position: [6, 10, 44], target: [0, 5, 4] },
             options: [
                 {
-                    id: 'execute',
+                    id: 'execute', historical: true,
                     label: 'Death',
                     icon: '⚖️',
                     description: '"Louis must die so that the nation may live," says Robespierre. The vote passes by a narrow margin.',
@@ -556,7 +556,7 @@ export const frenchRevolutionScript: ExperienceScript = {
                     next: 'clemency-cinematic',
                 },
                 {
-                    id: 'thermidor',
+                    id: 'thermidor', historical: true,
                     label: 'Wait, Then Strike at Both',
                     icon: '🎭',
                     description: 'Let the factions destroy each other, then bring Robespierre down in the Convention, as happened on 9 Thermidor. Order first; principles later.',
@@ -625,7 +625,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             camera: { position: [20, 10, 36], target: [-1, 5, -8] },
             options: [
                 {
-                    id: 'coup',
+                    id: 'coup', historical: true,
                     label: 'Back Bonaparte',
                     icon: '🦅',
                     description: 'He promises order, victory and the Revolution\'s gains made permanent. First he has to beat the Austrians in Italy, again.',
@@ -872,7 +872,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             ],
         },
         {
-            id: 'napoleonic-empire',
+            id: 'napoleonic-empire', historical: true,
             title: 'The Eagle and the Crown',
             subtitle: 'The history you know: from revolution to empire',
             icon: '🦅',

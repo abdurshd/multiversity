@@ -76,5 +76,5 @@ export function openCovidReport(id: string | null) {
 export function openCovidManifest() {
     const run = useExperience.getState();
     if (run.script?.chapterId !== 'covid-pandemic' || run.beatId !== 'reports' || run.phase !== 'explore') return;
-    if (['ward', 'ledger', 'radio'].every(id => run.visitedHotspots.includes(id))) run.gotoBeat('manifest');
+    run.gotoBeat('manifest');
 }

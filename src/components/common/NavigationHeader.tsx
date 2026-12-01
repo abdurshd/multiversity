@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, BookOpen, GitBranch, Menu, X } from 'lucide-react';
+import { Home, Play, GitBranch, Menu, X } from 'lucide-react';
 import MultiversityIcon from '../icons/MultiversityIcon';
 import LanguageSwitcher from './LanguageSwitcher';
 
@@ -12,7 +12,7 @@ const NavigationHeader: React.FC = () => {
   const navItems = useMemo(
     () => [
       { path: '/', label: t('common-nav:nav.home'), icon: Home },
-      { path: '/chapters', label: t('common-nav:nav.chapters'), icon: BookOpen },
+      { path: '/chapters', label: t('common-nav:nav.play'), icon: Play },
       { path: '/compare', label: t('common-nav:nav.compare'), icon: GitBranch },
     ],
     [t],
@@ -67,12 +67,6 @@ const NavigationHeader: React.FC = () => {
               </Link>
             ))}
             <LanguageSwitcher />
-            <Link
-              to="/chapters"
-              className="inline-flex items-center space-x-2 rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
-            >
-              <span>{t('common-ui:buttons.explore')}</span>
-            </Link>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -104,13 +98,6 @@ const NavigationHeader: React.FC = () => {
                 <span>{label}</span>
               </Link>
             ))}
-            <Link
-              to="/chapters"
-              onClick={closeMenu}
-              className="flex items-center justify-center space-x-2 rounded-xl border border-white/10 px-3 py-3 text-sm font-semibold text-white"
-            >
-              <span>{t('common-ui:buttons.explore')}</span>
-            </Link>
             <div className="pt-2 flex justify-center">
               <LanguageSwitcher />
             </div>

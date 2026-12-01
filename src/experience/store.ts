@@ -9,6 +9,80 @@ import type {
     StatKey,
 } from './types';
 
+/** A decision the player made at a choice beat. */
+export interface Decision {
+    beatId: string;
+    optionId: string;
+    /** true = followed real history, false = broke from it, undefined = no real counterpart. */
+    historical?: boolean;
+}
+
+/** State captured on arrival at a choice or battle, so the player can rewind to it. */
+export interface Checkpoint {
+    beatId: string;
+    stats: Record<StatKey, number>;
+    flags: string[];
+    visitedHotspots: string[];
+    decisions: number;
+}
+
+/** Short-lived banner after a decision: did the player follow history or break from it? */
+export interface HistoryEcho {
+    historical: boolean;
+    at: number;
+}
+
+const WORLDS_KEY = (chapterId: string) => `mv:worlds:${chapterId}`;
+
+/** Ending ids the player has reached in this episode, across visits. */
+export function readDiscovered(chapterId: string): string[] {
+    try {
+        const raw = window.localStorage.getItem(WORLDS_KEY(chapterId));
+        const parsed: unknown = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveDiscovered(chapterId: string, ids: string[]) {
+    try {
+        window.localStorage.setItem(WORLDS_KEY(chapterId), JSON.stringify(ids));
+    } catch {
+        /* storage blocked: discoveries last for this visit only */
+    }
+}
+
+/** Share of decisions with a real counterpart that broke from history, 0-100. */
+export function divergence(decisions: Decision[]): number {
+    const known = decisions.filter((d) => d.historical !== undefined);
+    if (!known.length) return 0;
+    return Math.round((known.filter((d) => d.historical === false).length / known.length) * 100);
+}
+
+export interface World {
+    title: string;
+    icon: string;
+    color: string;
+    ids: string[];
+    historical: boolean;
+}
+
+/** Endings grouped by title: variants of one world (reached by different roads) count once. */
+export function worldsOf(script: ExperienceScript): World[] {
+    const byTitle = new Map<string, World>();
+    for (const e of script.endings) {
+        const w = byTitle.get(e.title);
+        if (w) {
+            w.ids.push(e.id);
+            w.historical ||= !!e.historical;
+        } else {
+            byTitle.set(e.title, { title: e.title, icon: e.icon, color: e.color, ids: [e.id], historical: !!e.historical });
+        }
+    }
+    return [...byTitle.values()];
+}
+
 interface ExperienceState {
     script: ExperienceScript | null;
     phase: ExperiencePhase;
@@ -25,6 +99,13 @@ interface ExperienceState {
     battleOutcome: BattleOutcome | null;
     /** Bumped to force-remount the battle view per battle beat. */
     battleRunKey: number;
+    decisions: Decision[];
+    checkpoints: Checkpoint[];
+    echo: HistoryEcho | null;
+    /** Ending ids found in earlier runs (and this one). */
+    discovered: string[];
+    /** The ending reached this run was new. */
+    newWorld: boolean;
 
     // ── actions ──
     loadScript: (script: ExperienceScript) => void;
@@ -39,6 +120,7 @@ interface ExperienceState {
     addFlags: (flags: string[]) => void;
     finishBattle: (outcome: BattleOutcome, next: string) => void;
     resolveEnding: () => void;
+    rewindTo: (index: number) => void;
     reset: () => void;
 }
 
@@ -66,6 +148,11 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     ending: null,
     battleOutcome: null,
     battleRunKey: 0,
+    decisions: [],
+    checkpoints: [],
+    echo: null,
+    discovered: [],
+    newWorld: false,
 
     loadScript: (script) =>
         set({
@@ -79,6 +166,11 @@ export const useExperience = create<ExperienceState>((set, get) => ({
             visitedHotspots: [],
             ending: null,
             battleOutcome: null,
+            decisions: [],
+            checkpoints: [],
+            echo: null,
+            discovered: typeof window === 'undefined' ? [] : readDiscovered(script.chapterId),
+            newWorld: false,
         }),
 
     begin: () => {
@@ -92,6 +184,18 @@ export const useExperience = create<ExperienceState>((set, get) => ({
         const beat = script?.beats[beatId];
         if (!script || !beat) return;
         const phase = phaseFor(beat);
+        if (beat.kind === 'choice' || beat.kind === 'battle') {
+            const s = get();
+            const cp: Checkpoint = {
+                beatId,
+                stats: { ...s.stats },
+                flags: [...s.flags],
+                visitedHotspots: [...s.visitedHotspots],
+                decisions: s.decisions.length,
+            };
+            const last = s.checkpoints[s.checkpoints.length - 1];
+            set({ checkpoints: last?.beatId === beatId ? s.checkpoints : [...s.checkpoints, cp] });
+        }
         set((s) => ({
             beatId,
             phase,
@@ -129,6 +233,21 @@ export const useExperience = create<ExperienceState>((set, get) => ({
         })),
 
     choose: (effects, flags, next) => {
+        const { script, beatId } = get();
+        const beat = script?.beats[beatId];
+        if (beat?.kind === 'choice') {
+            // find the picked option (overlays pass its effects/flags/next, not the option itself)
+            const key = (f?: string[]) => (f ?? []).join('|');
+            const option = beat.options.find((o) => o.next === next && key(o.flags) === key(flags)) ?? beat.options.find((o) => o.next === next);
+            if (option) {
+                const known = beat.options.some((o) => o.historical);
+                const historical = known ? option.historical === true : undefined;
+                set((s) => ({
+                    decisions: [...s.decisions, { beatId, optionId: option.id, historical }],
+                    echo: historical === undefined ? s.echo : { historical, at: Date.now() },
+                }));
+            }
+        }
         get().applyEffects(effects);
         if (flags?.length) get().addFlags(flags);
         get().gotoBeat(next);
@@ -173,7 +292,29 @@ export const useExperience = create<ExperienceState>((set, get) => ({
             .sort((a, b) => b.priority - a.priority);
         const ending =
             matches[0] ?? script.endings.find((e) => e.id === script.defaultEnding) ?? null;
-        set({ ending, phase: 'ending' });
+        const known = get().discovered;
+        const newWorld = !!ending && !known.includes(ending.id);
+        const discovered = ending && newWorld ? [...known, ending.id] : known;
+        if (newWorld && typeof window !== 'undefined') saveDiscovered(script.chapterId, discovered);
+        set({ ending, phase: 'ending', discovered, newWorld });
+    },
+
+    rewindTo: (index) => {
+        const { checkpoints, decisions } = get();
+        const cp = checkpoints[index];
+        if (!cp) return;
+        set({
+            stats: { ...cp.stats },
+            flags: [...cp.flags],
+            visitedHotspots: [...cp.visitedHotspots],
+            decisions: decisions.slice(0, cp.decisions),
+            checkpoints: checkpoints.slice(0, index),
+            ending: null,
+            battleOutcome: null,
+            echo: null,
+            newWorld: false,
+        });
+        get().gotoBeat(cp.beatId);
     },
 
     reset: () => {

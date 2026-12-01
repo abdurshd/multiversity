@@ -21,7 +21,7 @@ export function makeRussianEmpireScript(t: RussiaText): ExperienceScript {
             negotiation: { kind: 'choice', id: 'negotiation', environment: 'assembly-1825', title: t.negotiationTitle, prompt: t.negotiationPrompt, camera: { position: [20, 16, 27], target: [0, 3, 0] }, options: [
                 { id: 'charter', label: t.charterTitle, description: t.charterSubtitle, flags: ['russia:charter'], effects: { freedom: 35, diplomacy: 25, chaos: -15 }, next: 'charter' },
                 { id: 'truce', label: t.truceTitle, description: t.truceSubtitle, flags: ['russia:truce'], effects: { diplomacy: 15, chaos: -15 }, next: 'truce' },
-                { id: 'suppression', label: t.suppressionTitle, description: t.suppressionSubtitle, flags: ['russia:suppression'], effects: { freedom: -5, chaos: 10 }, next: 'suppression' },
+                { id: 'suppression', historical: true, label: t.suppressionTitle, description: t.suppressionSubtitle, flags: ['russia:suppression'], effects: { freedom: -5, chaos: 10 }, next: 'suppression' },
             ] },
             charter: { kind: 'cinematic', id: 'charter', environment: 'assembly-1825', shots: [{ path: [[17, 10, 24], [7, 7, 18]], lookPath: [[0, 2, 0]], duration: 14 }], narration: [{ speaker: t.charterSubtitle, text: t.charterText }], next: 'ending' },
             truce: { kind: 'cinematic', id: 'truce', environment: 'senate-1825-dusk', shots: [{ path: [[32, 19, 42], [65, 40, 65]], lookPath: [[0, 4, -10]], duration: 14 }], narration: [{ speaker: t.truceSubtitle, text: t.truceText }], next: 'ending' },
@@ -31,7 +31,7 @@ export function makeRussianEmpireScript(t: RussiaText): ExperienceScript {
         endings: [
             { id: 'charter', title: t.charterTitle, subtitle: t.charterSubtitle, icon: '📜', color: '#7bc5b3', priority: 10, requiresFlags: ['russia:charter'], epilogue: [{ text: t.charterText }] },
             { id: 'truce', title: t.truceTitle, subtitle: t.truceSubtitle, icon: '🕯', color: '#e0be82', priority: 10, requiresFlags: ['russia:truce'], epilogue: [{ text: t.truceText }] },
-            { id: 'suppression', title: t.suppressionTitle, subtitle: t.suppressionSubtitle, icon: '❄', color: '#a2b7c9', priority: 0, epilogue: [{ text: t.suppressionText }] },
+            { id: 'suppression', historical: true, title: t.suppressionTitle, subtitle: t.suppressionSubtitle, icon: '❄', color: '#a2b7c9', priority: 0, epilogue: [{ text: t.suppressionText }] },
         ],
     };
 }

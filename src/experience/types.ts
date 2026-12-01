@@ -63,6 +63,8 @@ export interface ExperienceChoice {
     /** Flags appended to the run state (used by ending resolver). */
     flags?: string[];
     next: string;
+    /** This is the road real history took (drives the Ghost of History cues). */
+    historical?: boolean;
 }
 
 // ─── Battle ────────────────────────────────────────────────────────────────
@@ -313,6 +315,8 @@ export interface EndingDef {
     statGates?: Partial<Record<StatKey, ['<' | '>=', number]>>;
     /** Higher wins when several endings match. */
     priority: number;
+    /** This ending is (roughly) the world that really happened. */
+    historical?: boolean;
 }
 
 // ─── Script ────────────────────────────────────────────────────────────────

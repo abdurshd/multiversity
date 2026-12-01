@@ -1,11 +1,11 @@
 {
   "title": "Chiqarish xonasi",
-  "era": "2032 · Toʻqima yaqin kelajak mashqi",
+  "era": "2032",
   "beats": {
     "arrival": {
       "narration": [
         {
-          "speaker": "TOʻQIMA SSENARIY",
+          "speaker": "MERIDIAN · 2032",
           "text": "2032-yil. Toʻqima Meridian tadqiqot kooperativida davlat xizmatlari yordamchisi chiqarilish arafasida. Siz tayyorlikni koʻrib chiqishga rahbarlik qilasiz. Bu bashorat ham, haqiqiy SI mahsuloti haqidagi daʼvo ham emas."
         },
         {
@@ -15,7 +15,7 @@
       ]
     },
     "evidence": {
-      "prompt": "Uchala koʻrib chiqish stansiyasiga boring. Faqat sarlavhani emas, topilmani oʻqing.",
+      "prompt": "Testlar nimani koʻrsatganini bilish uchun uchta nuqtaga kiring.",
       "hotspots": {
         "eval": {
           "label": "Baholash laboratoriyasi",
@@ -216,7 +216,7 @@
   },
   "ui": {
     "exit": "Chiqish",
-    "fiction": "Badiiy mashq",
+    "fiction": "2032",
     "language": "Til",
     "progress": "Koʻrib chiqish jarayoni",
     "reviewDesk": "Chiqarishni koʻrib chiqish stoli",
@@ -237,7 +237,7 @@
     "reviewed": "Qayd etilgan",
     "locked": "Avvalgi qadam zarur",
     "inspect": "Tekshirish",
-    "reviewCount": "{{count}} / 3 topilma qayd etildi. Uchalasini ham oʻrganing.",
+    "reviewCount": "{{count}} / 3 natija qayd etildi",
     "continue": "Qarorga oʻtish",
     "decision": "Qaror qaydi",
     "commit": "Qarorni tasdiqlash",

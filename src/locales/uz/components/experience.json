@@ -3,14 +3,17 @@
     "chaos": "Tartibsizlik",
     "freedom": "Erkinlik",
     "diplomacy": "Diplomatiya",
-    "strength": "Kuch"
+    "strength": "Kuch",
+    "divergence": "Ogʻish"
   },
   "start": {
     "tagline": "Jonli solnoma. Kashf eting, qaror qabul qiling va boshqaring — tanlovlaringiz bir necha haqiqatdan birini yaratadi.",
-    "enter": "⚔ Solnomaga kirish"
+    "enter": "Boshlash",
+    "worlds_found": "{{total}} ta olamdan {{found}} tasi topildi"
   },
   "cinematic": {
-    "skip": "Oʻtkazib yuborish ▸▸"
+    "skip": "Oʻtkazib yuborish ▸▸",
+    "next": "Davom etish uchun bosing"
   },
   "explore": {
     "continue": "Davom etish ➤",
@@ -86,7 +89,14 @@
     "reality_takes_shape": "Haqiqat shakllanmoqda",
     "explore_reality": "🌍 Ushbu haqiqatni oʻrganing",
     "rewrite": "↺ Tarixni qaytadan yozish",
-    "back_to_chapter": "Bobga qaytish"
+    "back_to_chapter": "Bobga qaytish",
+    "divergence": "Haqiqiy tarixdan ogʻish",
+    "real_world": "Bu olam haqiqatda boʻlgan voqealarga juda yaqin.",
+    "new_world": "Bunday olam hech qachon boʻlmagan. Shu paytgacha.",
+    "worlds_found": "{{total}} ta olamdan {{found}} tasi topildi",
+    "new_world_badge": "Yangi olam topildi",
+    "undiscovered": "Hali topilmagan",
+    "rewind_title": "Qarorlardan biriga qaytish"
   },
   "page": {
     "unavailable_title": "Bu solnoma hali yozilmoqda",
@@ -94,5 +104,13 @@
     "play_timur": "⚔ Temur merosini oʻynash",
     "all_chapters": "Barcha boblar",
     "exit": "← Chiqish"
+  },
+  "game": {
+    "sound_on": "Ovoz yoqilgan",
+    "sound_off": "Ovoz oʻchirilgan",
+    "history_followed": "Tarix aynan shu yoʻldan ketgan",
+    "history_followed_sub": "Siz haqiqatda nima boʻlganini tanladingiz.",
+    "history_broken": "Siz tarixdan ajraldingiz",
+    "history_broken_sub": "Shu yerdan yangi vaqt chizigʻi boshlanadi."
   }
 }

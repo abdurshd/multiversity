@@ -36,7 +36,7 @@ function Manifest() {
     const { allocation, adjust, seal } = useCovidShift();
     const remaining = CRATES - totalCrates(allocation);
     return <>
-        <p>{t('ui.allocation')}</p><p className="covid-disclaimer">{t('ui.bridgePlan')}</p>
+        <p>{t('ui.allocation')}</p>
         <p role="status" className="covid-count">{t('ui.remaining')}: {remaining} / {CRATES}</p>
         <div className="covid-allocation">{DESTINATIONS.map(id => <div className={`covid-destination covid-${id}`} key={id}>
             <h3>{t(`ui.${id}`)}</h3><p>{t(`ui.${id}Need`)}</p>
@@ -103,13 +103,13 @@ function CovidOverlay() {
     return <section ref={sheet} className={`covid-sheet ${run.phase === 'loading' || run.phase === 'ending' ? 'covid-full' : ''}`} aria-label={title}>
         <p className="covid-kicker">{run.script.era}</p>
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
-        {run.phase === 'loading' && <><p className="covid-lead">{t('ui.intro')}</p><p className="covid-disclaimer">{t('ui.disclaimer')}</p><button className="covid-primary" onClick={() => { if (useExperience.getState().phase === 'loading') run.begin(); }}>{t('ui.start')}</button><Sources /></>}
+        {run.phase === 'loading' && <><p className="covid-lead">{t('ui.intro')}</p><button className="covid-primary" onClick={() => { if (useExperience.getState().phase === 'loading') run.begin(); }}>{t('ui.start')}</button><Sources /></>}
         {run.phase === 'cinematic' && line && <><p className="covid-lead">{line.text}</p><div className="covid-actions"><button className="covid-primary" onClick={() => advanceCovidScene(run.beatId, run.narrationIndex)}>{t('ui.next')}</button><button onClick={() => advanceCovidScene(run.beatId, run.narrationIndex, true)}>{t('ui.skip')}</button></div></>}
         {run.phase === 'explore' && beat?.kind === 'explore' && beat.id === 'reports' && <>
             <p>{t('ui.inspect')}</p><p className="covid-count" role="status">{t('ui.evidence')}: {visited} / 3</p>
             <div className="covid-reports">{beat.hotspots.map((h, index) => <button key={h.id} ref={element => { reportButtons.current[h.id] = element; }} aria-pressed={active?.id === h.id} onClick={() => openCovidReport(h.id)}>{index + 1}. {h.label}{run.visitedHotspots.includes(h.id) ? ` · ${t('ui.reviewed')}` : ''}</button>)}</div>
             {active && <article className="covid-report" aria-live="polite"><h2 ref={reportHeading} tabIndex={-1}>{active.title}</h2><p>{active.description}</p><button onClick={() => openCovidReport(null)}>{t('ui.close')}</button></article>}
-            <button className="covid-primary" disabled={visited < 3} onClick={openCovidManifest}>{t('ui.dispatch')}</button>
+            <button className="covid-primary" onClick={openCovidManifest}>{t('ui.dispatch')}</button>
         </>}
         {run.phase === 'explore' && beat?.id === 'manifest' && <Manifest />}
         {run.phase === 'choice' && beat?.kind === 'choice' && <><p className="covid-lead">{beat.prompt}</p><div className="covid-options">{beat.options.map(o => <button key={o.id} onClick={() => chooseCovidOption(beat.id, o.id)}><strong>{o.label}</strong><span>{o.description}</span></button>)}</div></>}

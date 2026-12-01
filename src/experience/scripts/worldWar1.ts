@@ -323,7 +323,7 @@ export const worldWar1Script: ExperienceScript = {
                     next: 'escape',
                 },
                 {
-                    id: 'reverse',
+                    id: 'reverse', historical: true,
                     label: 'Back Up to the Quay',
                     icon: '↩️',
                     description: 'Follow the Governor\'s order: reverse back onto the riverside road and take the planned route.',
@@ -454,7 +454,7 @@ export const worldWar1Script: ExperienceScript = {
             camera: { position: [6, 5, -41], target: [0, 4, -62] },
             options: [
                 {
-                    id: 'blank-cheque',
+                    id: 'blank-cheque', historical: true,
                     label: 'Back Austria to the Hilt',
                     icon: '✍️',
                     description: 'Give Vienna a "blank cheque": Germany will support whatever it does. Russia will surely back down rather than fight.',
@@ -578,7 +578,7 @@ export const worldWar1Script: ExperienceScript = {
             camera: { position: [8, 5, 86], target: [0, 4, 62] },
             options: [
                 {
-                    id: 'wheel',
+                    id: 'wheel', historical: true,
                     label: 'Turn East of Paris',
                     icon: '↪️',
                     description: 'Von Kluck\'s way: a shorter march to catch the French army. It leaves the First Army\'s flank open to the Paris garrison.',
@@ -702,7 +702,7 @@ export const worldWar1Script: ExperienceScript = {
             camera: { position: [6, 5, -41], target: [0, 4, -62] },
             options: [
                 {
-                    id: 'send',
+                    id: 'send', historical: true,
                     label: 'Send the Telegram',
                     icon: '📨',
                     description: 'Resume unrestricted submarine warfare and give America a war of its own at home. The code is unbreakable, Zimmermann says.',
@@ -800,7 +800,7 @@ export const worldWar1Script: ExperienceScript = {
             camera: { position: [6, 5, -41], target: [0, 4, -62] },
             options: [
                 {
-                    id: 'accept',
+                    id: 'accept', historical: true,
                     label: 'Abdicate and Sign',
                     icon: '🕊',
                     description: 'Give up the throne, go into exile, and let the new government accept the armistice. The terms are harsh, but the killing stops.',
@@ -945,7 +945,7 @@ export const worldWar1Script: ExperienceScript = {
             ],
         },
         {
-            id: 'versailles',
+            id: 'versailles', historical: true,
             title: 'The War to End All Wars',
             subtitle: 'The history you know: armistice, Versailles, and a twenty-year truce',
             icon: '🎖',

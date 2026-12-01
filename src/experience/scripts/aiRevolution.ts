@@ -7,7 +7,7 @@ const data = { position: [14, 12, 18] as Vec3, target: [0, 2, 0] as Vec3 };
 export const aiRevolutionScript: ExperienceScript = {
   chapterId: "ai-revolution",
   title: "The Release Room",
-  era: "2032 · A fictional near-future exercise",
+  era: "2032",
   startBeat: "arrival",
   initialStats: { chaos: 20, freedom: 50, diplomacy: 50, strength: 50 },
   defaultEnding: "repair",
@@ -31,7 +31,7 @@ export const aiRevolutionScript: ExperienceScript = {
       ],
       narration: [
         {
-          speaker: "FICTIONAL SCENARIO",
+          speaker: "MERIDIAN · 2032",
           text: "2032. At the fictional Meridian research cooperative, a public-service assistant is approaching release. You chair the readiness review. This is not a forecast or a claim about any real AI product.",
         },
         {
@@ -46,7 +46,7 @@ export const aiRevolutionScript: ExperienceScript = {
       environment: "ai-campus",
       camera: campus,
       prompt:
-        "Visit all three review stations. Read the finding, not just the headline.",
+        "Visit the three stations to see what the tests found.",
       hotspots: [
         {
           id: "eval",

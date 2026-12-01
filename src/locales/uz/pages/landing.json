@@ -1,160 +1,17 @@
 {
   "hero": {
-    "title": "Muqobil Tarixlarni Oʻrganing",
-    "subtitle": "Agar tarix boshqacha yoʻl olsa-chi?",
+    "title": "Tarixni oʻzgartiring",
+    "subtitle": "Tarixning burilish nuqtalariga kiring, katta qarorni qabul qiling va oʻzingiz yaratgan dunyoni koʻring.",
     "cta": {
-      "primary": "Oʻrganishni boshlash",
-      "secondary": "Vaqt chiziqlarini solishtirish"
+      "primary": "Lahzani tanlang"
     }
   },
-  "stats": {
-    "divergence": {
-      "label": "Tarqalish nuqtalari",
-      "value": "40+",
-      "detail": "qoʻlda yaratilgan burilish nuqtalari"
-    },
-    "events": {
-      "label": "Interaktiv voqealar",
-      "value": "70+",
-      "detail": "taʼsir uchun baholangan"
-    },
-    "coverage": {
-      "label": "Qamrov",
-      "value": "1370 → 2100+",
-      "detail": "global qamrov va mintaqaviy fokus"
-    }
+  "how": {
+    "pick": "Lahzani tanlang",
+    "decide": "Qaror qabul qiling",
+    "see": "Dunyongizni koʻring"
   },
-  "timeline_threads": {
-    "us_independence": {
-      "tag": "AQSH Mustaqilligi",
-      "title": "Vashington Valley Forgeʼda asirga olindi",
-      "effect": "Britaniya gʻalabasi mustamlakalar qulashini anglatadi va oʻnlab yillar oʻtgach kechiktirilgan mustaqillik harakatini boshlaydi."
-    },
-    "cold_war": {
-      "tag": "Sovuq urush",
-      "title": "Kosmonavt Oyda birinchi",
-      "effect": "Sovet obroʻsi detentni tezlashtiradi va Osiyo va Afrikadagi ittifoqlarni qayta tuzadi."
-    },
-    "french_revolution": {
-      "tag": "Fransuz inqilobi",
-      "title": "Konstitutsiyaviy monarxiya muvaffaqiyatga erishdi",
-      "effect": "Bosqichma-bosqich islohot Terror davriga yoʻl qoʻymaydi va Yevropa liberalizmini oʻzgartiradi."
-    }
-  },
-  "about": {
-    "badge": "Multiversity nima?",
-    "heading": "Hikoyachilik va maʼlumotlarni birlashtirgan muqobil tarix uchun kinematik laboratoriya.",
-    "description_1": "Bitta qarordan qitʼalar boʻylab tektonik siljishlargacha boʻlgan toʻlqinlarni kuzating. Har bir bob diqqat bilan oʻrganilgan asos taqdim etadi, soʻngra siz oʻrganishingiz, solishtirishingiz va aralashtirishingiz mumkin boʻlgan oʻnta ehtimoliy 'agarʼlarga boʻlinadi.",
-    "description_2": "Biz tarixchi tomonidan koʻrib chiqilgan hikoyalarni interaktiv diagrammalar bilan birlashtiramiz, sizga har bir vaqt chizigʻining sheʼriyati va kelib chiqishini taqdim etamiz."
-  },
-  "research_pillars": {
-    "primary_sources": {
-      "title": "Birlamchi manbalar",
-      "detail": "arxiv xaritalari, xatlar va joʻnatmalar"
-    },
-    "scholarly_review": {
-      "title": "Ilmiy koʻrib chiqish",
-      "detail": "tarixchilar fikrlari asosida qurilgan"
-    },
-    "geopolitical_modeling": {
-      "title": "Geosiyosiy modellashtirish",
-      "detail": "iqtisodiy va harbiy evristika"
-    },
-    "narrative_craft": {
-      "title": "Hikoya sanʼati",
-      "detail": "chuqur tajriba uchun sozlangan hikoya yoʻnalishlari"
-    }
-  },
-  "chapters": {
-    "heading": "Tarixiy boblar",
-    "timelines_count": "3 ta vaqt chizigʻi",
-    "list": {
-      "timur_legacy": {
-        "title": "Temurning merosi (XIV asr)",
-        "description": "Oxirgi buyuk koʻchmanchi bosqinchi"
-      },
-      "us_independence": {
-        "title": "AQSH Mustaqilligi (1776)",
-        "description": "Inqilobiy urush muqobillari"
-      },
-      "french_revolution": {
-        "title": "Fransuz inqilobi (1789)",
-        "description": "Fransiyada tanlangan yoʻllar"
-      },
-      "lincoln_era": {
-        "title": "Linkoln davri (1860-yillar)",
-        "description": "Fuqarolar urushining muqobil natijalari"
-      },
-      "russian_empire": {
-        "title": "Rossiya imperiyasi (1721-1917)",
-        "description": "Podshohlik Rossiyasi muqobillari"
-      },
-      "lenin_revolution": {
-        "title": "Lenin inqilobi (1917)",
-        "description": "Bolsheviklar gʻalabasining muqobillari"
-      },
-      "hitler_rise": {
-        "title": "Gitlerning kuchi oshishi (1920-1940-yillar)",
-        "description": "Ikkinchi jahon urushini oldini olish yoki oʻzgartirish"
-      },
-      "world_war_1": {
-        "title": "Birinchi jahon urushi (1914-1918)",
-        "description": "Buyuk urush qayta tasavvur qilingan"
-      },
-      "world_war_2": {
-        "title": "Ikkinchi jahon urushi (1939-1945)",
-        "description": "Ikkinchi jahon urushining muqobil natijalari"
-      },
-      "cold_war": {
-        "title": "Sovuq urush (1947-1991)",
-        "description": "Superkuchlar raqobatining muqobillari"
-      },
-      "ussr_collapse": {
-        "title": "SSSR qulashi (1991)",
-        "description": "Sovet Ittifoqining turli tugatilishlari"
-      },
-      "covid_pandemic": {
-        "title": "COVID-19 pandemiyasi (2019)",
-        "description": "Zamonaviy inqiroz muqobillari"
-      },
-      "ai_revolution": {
-        "title": "AI inqilobi (2020-yillar)",
-        "description": "Aqlning kelajagi"
-      },
-      "future_earth": {
-        "title": "Kelajak Yer (2100+)",
-        "description": "Inson keyingi stsenariylar"
-      }
-    }
-  },
-  "immersion_modes": {
-    "heading": "Oʻrganish usulini tanlang",
-    "story_navigator": {
-      "title": "Hikoya navigatori",
-      "description": "Interaktiv qarorlar, moslashuvchan ovoz manzaralari va kinematik belgilar bilan boshqariladigan nasr."
-    },
-    "data_atlas": {
-      "title": "Maʼlumotlar atlasi",
-      "description": "Tez tadqiqot uchun zich kartalar, taʼsir diagrammalari va diplomatik statistikalar."
-    },
-    "comparison_lab": {
-      "title": "Solishtirish laboratoriyasi",
-      "description": "Vaqt chiziqlarini yigʻish, tarqalishlarni jonlantirish va kapalak effektlarini real vaqtda solishtirish."
-    }
-  },
-  "features": {
-    "heading": "Interaktiv tajriba",
-    "timeline_navigation": {
-      "title": "Vaqt chizigʻi navigatsiyasi",
-      "description": "Silliq animatsiyalar va batafsil voqealarni oʻrganish bilan asrlar boʻylab harakatlaning."
-    },
-    "cause_effect": {
-      "title": "Sabab va oqibat",
-      "description": "Kichik oʻzgarishlar tarix boʻylab qanday katta kapalak effektlarini yaratishini koʻring."
-    },
-    "global_impact": {
-      "title": "Global taʼsir",
-      "description": "Muqobil tarixlar bugungi dunyoni qanday shakllantirishini koʻring."
-    }
+  "moments": {
+    "heading": "Tarixdan bir lahzani tanlang"
   }
 }

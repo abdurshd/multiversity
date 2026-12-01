@@ -1,7 +1,7 @@
 {
   "page": {
-    "title": "Historical Chapters",
-    "description": "Explore 14 pivotal moments in history, each with 3 alternative timelines showing how different choices could have shaped our world."
+    "title": "Pick a moment in history",
+    "description": "Every moment is a decision. Play it and see where history goes."
   },
   "search": {
     "placeholder": "Search chapters, key events, or divergence points...",
@@ -27,7 +27,11 @@
   "card": {
     "key_events": "Key Events:",
     "timelines": "{{count}} Timelines",
-    "explore": "Explore"
+    "explore": "Explore",
+    "play": "Play",
+    "soon": "Game coming soon",
+    "read": "Read the story",
+    "about": "About"
   },
   "chapters": {
     "timur_legacy": {
@@ -38,7 +42,9 @@
         "Battle of Ankara",
         "Invasion of China",
         "Timurid Renaissance"
-      ]
+      ],
+      "hook": "1405. Timur lies sick at Otrar. Where does his empire ride?",
+      "role": "You advise Timur, the Iron Emir. Decide where his empire goes next."
     },
     "us_independence": {
       "title": "US Independence",
@@ -48,7 +54,9 @@
         "Declaration of Independence",
         "Revolutionary War",
         "Constitutional Convention"
-      ]
+      ],
+      "hook": "1776. Declare independence, or make one last deal with the King?",
+      "role": "You lead the American Revolution, from Congress to the battlefield."
     },
     "french_revolution": {
       "title": "French Revolution",
@@ -58,7 +66,9 @@
         "Storming of Bastille",
         "Reign of Terror",
         "Rise of Napoleon"
-      ]
+      ],
+      "hook": "1789. The Bastille stands. Storm it, or try one more parley?",
+      "role": "You decide the Revolution's turning points, from the Bastille to Napoleon."
     },
     "lincoln_era": {
       "title": "Lincoln Era",
@@ -68,7 +78,9 @@
         "Lincoln Election",
         "Civil War",
         "Emancipation Proclamation"
-      ]
+      ],
+      "hook": "1861. The South is leaving. Fight, compromise, or let it go?",
+      "role": "You are Abraham Lincoln. Decide how the Union survives, if it does."
     },
     "russian_empire": {
       "title": "Russian Empire",
@@ -78,7 +90,9 @@
         "Peter the Great",
         "Catherine II",
         "Crimean War"
-      ]
+      ],
+      "hook": "1825. Regiments refuse the new Tsar. Talk them down before dusk.",
+      "role": "You stand between the rebel officers and the new Tsar."
     },
     "lenin_revolution": {
       "title": "Lenin Revolution",
@@ -88,7 +102,9 @@
         "October Revolution",
         "Civil War",
         "War Communism"
-      ]
+      ],
+      "hook": "1917. Petrograd is hungry. Who takes power, and how?",
+      "role": "You sit on the city's revolutionary council. Choose how power is taken."
     },
     "hitler_rise": {
       "title": "Hitler's Rise",
@@ -98,7 +114,8 @@
         "Beer Hall Putsch",
         "Rise to Power",
         "World War II"
-      ]
+      ],
+      "hook": "1923. A coup has failed. Can Germany still stop the man behind it?"
     },
     "world_war_1": {
       "title": "World War I",
@@ -108,7 +125,9 @@
         "Assassination of Archduke",
         "Trench Warfare",
         "Treaty of Versailles"
-      ]
+      ],
+      "hook": "1914. A wrong turn in Sarajevo. Can you stop the war?",
+      "role": "You make the calls that start the Great War, or stop it."
     },
     "world_war_2": {
       "title": "World War II",
@@ -118,7 +137,9 @@
         "Invasion of Poland",
         "Pearl Harbor",
         "D-Day"
-      ]
+      ],
+      "hook": "1938. Hitler wants the Sudetenland. Give in, or stand firm?",
+      "role": "You make the Allies' biggest calls of the war."
     },
     "cold_war": {
       "title": "Cold War",
@@ -128,7 +149,8 @@
         "Iron Curtain",
         "Cuban Missile Crisis",
         "Berlin Wall"
-      ]
+      ],
+      "hook": "1962. Missiles in Cuba. One wrong move could end the world."
     },
     "ussr_collapse": {
       "title": "USSR Collapse",
@@ -138,7 +160,9 @@
         "Gorbachev Reforms",
         "August Coup",
         "Independence Declarations"
-      ]
+      ],
+      "hook": "1991. The coup has failed. Can the Union be saved?",
+      "role": "You negotiate between the republics after the August coup."
     },
     "covid_pandemic": {
       "title": "COVID-19 Pandemic",
@@ -148,7 +172,9 @@
         "Wuhan Outbreak",
         "Global Lockdowns",
         "Vaccine Race"
-      ]
+      ],
+      "hook": "2020. A city in lockdown. Who gets help first?",
+      "role": "You run a city district on the night the pandemic hits."
     },
     "ai_revolution": {
       "title": "AI Revolution",
@@ -158,7 +184,9 @@
         "GPT-4 Release",
         "AGI Breakthrough",
         "Regulation Debates"
-      ]
+      ],
+      "hook": "2032. A powerful AI is ready. Do you release it?",
+      "role": "You chair the review that decides if a new AI goes public."
     },
     "future_earth": {
       "title": "Future Earth",
@@ -168,7 +196,8 @@
         "Climate Tipping Points",
         "Space Colonization",
         "Post-Humanism"
-      ]
+      ],
+      "hook": "2100. What will humanity become?"
     },
     "korea_destiny": {
       "title": "Korean Peninsula Destiny",
@@ -178,7 +207,9 @@
         "Division 1945",
         "Korean War",
         "Economic Miracle"
-      ]
+      ],
+      "hook": "1945. Korea is free, and split in two. Can it stay one?",
+      "role": "You make the calls that decide Korea's fate, from 1945 to the war."
     }
   },
   "bottom_section": {

@@ -62,12 +62,6 @@ export function finishAiReview(beatId: string): boolean {
     beat?.kind !== "explore"
   )
     return false;
-  if (
-    !beat.hotspots.every((h) =>
-      state.visitedHotspots.includes(`${beatId}:${h.id}`),
-    )
-  )
-    return false;
   const next = aiReviewNext[beatId];
   if (!next) return false;
   state.gotoBeat(next);

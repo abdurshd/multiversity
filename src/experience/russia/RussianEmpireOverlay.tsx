@@ -37,13 +37,12 @@ export function RussianEmpireOverlay() {
     const labels = [[t.standDown, t.guarded], [t.civic, t.officers], [t.abolition, t.defer]];
     const descriptions = [[t.standDownText, t.guardedText], [t.civicText, t.officersText], [t.abolitionText, t.deferText]];
     if (beat?.kind === 'explore') {
-        const evidenceReady = ['monument', 'regiments', 'documents'].every(id => visited.includes(id));
         const h = beat.hotspots.find((spot) => spot.id === activeId);
         return <>
-            <header className="russia-objective"><span>{t.historyLabel}</span><h2>{t.explore}</h2><p>{t.instruction}</p></header>
+            <header className="russia-objective"><h2>{t.explore}</h2></header>
             <section className="russia-dock" aria-label={t.evidence}>
                 {h ? <article className="russia-lore"><div className="russia-row"><h3>{h.title}</h3><button ref={closeRef} className="russia-close" onClick={() => open(null)} aria-label={t.close}>×</button></div><p>{h.description}</p>
-                    {h.advancesTo && <button className="russia-primary" disabled={!evidenceReady} onClick={() => { if (evidenceReady) choose(undefined, undefined, h.advancesTo!); }}>{evidenceReady ? t.start + ' →' : t.readFirst}</button>}
+                    {h.advancesTo && <button className="russia-primary" onClick={() => choose(undefined, undefined, h.advancesTo!)}>{t.start} →</button>}
                 </article> : <div className="russia-stations">{beat.hotspots.map(h => <button id={`russia-${h.id}`} key={h.id} onClick={() => { visit(h.id); open(h.id); }}><span aria-hidden>{visited.includes(h.id) ? '✓' : h.icon}</span>{h.label}</button>)}</div>}
             </section>
         </>;
@@ -66,7 +65,7 @@ export function RussianEmpireOverlay() {
                 <p>{result?.description}</p>
                 <button className="russia-primary" onClick={() => { if (result && !sent.current) { sent.current = true; choose(result.effects, result.flags, result.next); } }}>{t.submit} →</button>
             </>}
-            <p className="russia-model">{t.outcomeRule}</p><p className="russia-model">{t.modelNote}</p>
+            
             <button className="russia-reset" onClick={() => { sent.current = false; dispatch({ reset: true }); }}>{t.reset}</button>
         </div>
     </section>;

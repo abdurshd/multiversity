@@ -384,7 +384,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             camera: { position: [7, 4.5, 10], target: [0, 3.4, -10] },
             options: [
                 {
-                    id: 'go',
+                    id: 'go', historical: true,
                     label: '"OK, We\'ll Go"',
                     icon: '✅',
                     description: 'Trust the forecast. The invasion sails tonight and lands on the morning of 6 June.',
@@ -559,7 +559,7 @@ export const worldWar2Script: ExperienceScript = {
             camera: { position: [14, 5.5, 14], target: [4, 3.5, -4] },
             options: [
                 {
-                    id: 'appease',
+                    id: 'appease', historical: true,
                     label: 'Sign at Munich',
                     icon: '📜',
                     description: 'Give Hitler the Sudetenland in return for his promise of peace. Britain gets another year to build fighters and radar.',
@@ -663,7 +663,7 @@ export const worldWar2Script: ExperienceScript = {
                     next: 'halifax-peace',
                 },
                 {
-                    id: 'fight-on',
+                    id: 'fight-on', historical: true,
                     label: '"We Shall Never Surrender"',
                     icon: '✌️',
                     description: '"If this long island story of ours is to end at last, let it end only when each one of us lies choking in his own blood upon the ground." Britain fights on alone.',
@@ -817,7 +817,7 @@ export const worldWar2Script: ExperienceScript = {
             camera: { position: [24, 16, -70], target: [0, 10, -30] },
             options: [
                 {
-                    id: 'ambush',
+                    id: 'ambush', historical: true,
                     label: 'Launch Everything Now',
                     icon: '🎯',
                     description: 'Strike first, at long range, while the Japanese planes are refuelling after the raid on Midway. Some of the slow torpedo bombers may not come back.',
@@ -1011,7 +1011,7 @@ export const worldWar2Script: ExperienceScript = {
             ],
         },
         {
-            id: 'allied-victory',
+            id: 'allied-victory', historical: true,
             title: 'Their Finest Hour',
             subtitle: 'The history you know: D-Day, victory, and a world rebuilt',
             icon: '🎖',

@@ -13,7 +13,7 @@
       }
     },
     "square": {
-      "prompt": "August dispatches · Read all three",
+      "prompt": "August dispatches",
       "hotspots": {
         "mandates": {
           "label": "Republic delegations",
@@ -228,7 +228,7 @@
     "overview": "Restore overview",
     "story": "1991 liaison brief",
     "historical": "Historical record",
-    "simulation": "1991 · Fictional liaison simulation",
+    "simulation": "1991",
     "intro": "The Union is unravelling. You cannot command fifteen republics into agreement. Read the dispatches, negotiate civilian safeguards, and discover what your authority cannot do. About 8–12 minutes; five endings.",
     "help": "Drag to orbit, pinch to zoom, or use the camera buttons. Tab and Enter operate every decision. Read all reports to unlock each meeting. Cinematics wait for you.",
     "begin": "Begin the briefing",

@@ -305,7 +305,7 @@ function gettysburgChoice(freed: boolean): ChoiceBeat {
         camera: { position: [28, 7, 62], target: [0, 5, -4] },
         options: [
             {
-                id: 'hold-ridge',
+                id: 'hold-ridge', historical: true,
                 label: 'Hold the High Ground',
                 icon: '🛡',
                 description: 'Stay behind the wall and let Lee come across a mile of open fields under your guns.',
@@ -447,7 +447,7 @@ export const lincolnEraScript: ExperienceScript = {
             camera: { position: [6, 6, 34], target: [-6, 5, 2] },
             options: [
                 {
-                    id: 'hold-firm',
+                    id: 'hold-firm', historical: true,
                     label: 'No Slavery in the Territories',
                     icon: '🛡',
                     description: '"Hold firm, as with a chain of steel." You will not break the promise you were elected on, whatever the South does.',
@@ -582,7 +582,7 @@ export const lincolnEraScript: ExperienceScript = {
             camera: { position: [40, 10, 70], target: [0, 8, 0] },
             options: [
                 {
-                    id: 'resupply',
+                    id: 'resupply', historical: true,
                     label: 'Defend the Flag',
                     icon: '🇺🇸',
                     description: 'The South fired first, and the North will rise. Call for 75,000 volunteers to put down the rebellion.',
@@ -670,7 +670,7 @@ export const lincolnEraScript: ExperienceScript = {
             camera: { position: [-30, 6, 104], target: [-60, 6, 74] },
             options: [
                 {
-                    id: 'sign',
+                    id: 'sign', historical: true,
                     label: 'Sign the Proclamation',
                     icon: '📜',
                     description: '"If my name ever goes into history it will be for this act." On 1 January 1863, three and a half million people will be declared forever free.',
@@ -793,7 +793,7 @@ export const lincolnEraScript: ExperienceScript = {
             camera: { position: [0, 4.6, 17], target: [1, 5, -16] },
             options: [
                 {
-                    id: 'go',
+                    id: 'go', historical: true,
                     label: 'Go to the Play',
                     icon: '🎭',
                     description: 'The people expect it, and after four years of war you could use a laugh.',
@@ -981,7 +981,7 @@ export const lincolnEraScript: ExperienceScript = {
             ],
         },
         {
-            id: 'union-restored',
+            id: 'union-restored', historical: true,
             title: 'A New Birth of Freedom',
             subtitle: 'The history you know: Union restored, a President lost',
             icon: '🇺🇸',
