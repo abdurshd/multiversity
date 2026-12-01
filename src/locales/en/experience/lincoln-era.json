@@ -3,25 +3,25 @@
     "intro": {
       "narration": {
         "0": {
-          "text": "Springfield, Illinois, the night of 6 November 1860. A tall, plain-spoken lawyer is waiting in the telegraph office for the election results. He has not made a single campaign speech. That is the custom.",
+          "text": "Springfield, Illinois · 6 November 1860. Abraham Lincoln waits by the telegraph for the election returns.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "Four million people are enslaved in the United States, worth more in dollars than every railway and factory in the country combined. The Republican Party has promised to stop slavery spreading to the new western territories.",
+          "text": "Slavery holds four million people in bondage. Lincoln’s party has pledged to stop it spreading west.",
           "speaker": "The Chronicle"
         },
         "2": {
-          "text": "Southern leaders have promised that if Abraham Lincoln wins, their states will leave the Union. He was not even on the ballot in ten of them.",
+          "text": "Southern leaders threaten to leave the Union if Lincoln wins. In ten states, his name is missing from the ballot.",
           "speaker": "The Chronicle"
         },
         "3": {
-          "text": "In our history, his victory led to a war that killed about 750,000 Americans and ended slavery. In this one, you decide.",
+          "text": "Lincoln wins. The first question of his presidency is how to answer secession.",
           "speaker": "The Chronicle"
         }
       }
     },
     "explore-springfield": {
-      "prompt": "Explore Springfield: drag to look around and click the glowing markers. The returns are coming in.",
+      "prompt": "Lincoln has won the election. Look around Springfield, then decide how to answer secession.",
       "hotspots": {
         "home": {
           "label": "The Lincoln Home",
@@ -29,7 +29,7 @@
           "description": "The only house Lincoln ever owned. He bought it in 1844 for $1,200 and a small lot. Mary Lincoln had a second storey added. Their son Eddie died here at the age of three."
         },
         "telegraph": {
-          "label": "The Telegraph",
+          "label": "Telegraph Office",
           "title": "Wires from New York",
           "description": "Results arrive by telegraph, state by state. Late tonight, the news from New York will decide it: Lincoln will win the Electoral College with less than 40 percent of the popular vote."
         },
@@ -39,12 +39,12 @@
           "description": "In this building in 1858, Lincoln told the Republican convention: \"A house divided against itself cannot stand. I believe this government cannot endure, permanently half slave and half free.\" Southern newspapers have quoted it ever since as proof that he means to abolish slavery everywhere."
         },
         "train": {
-          "label": "The Railroad",
+          "label": "Great Western Depot",
           "title": "The North's Advantage",
           "description": "The free states have more than twice the South's railway mileage, and nine-tenths of the factories. The South has cotton, which Britain and France need for their mills. Each side thinks that is enough."
         },
         "decide": {
-          "label": "The President-Elect",
+          "label": "Respond to Secession",
           "title": "After Midnight",
           "description": "The crowd outside is singing. Lincoln walks home to tell Mary, \"We are elected.\" Within seven weeks, South Carolina will vote to leave the Union."
         }
@@ -52,10 +52,10 @@
     },
     "election-choice": {
       "title": "The Secession Winter · 1860–61",
-      "prompt": "Seven states are leaving the Union. Senators in Washington are drafting a compromise that would protect slavery forever. What do you tell them?",
+      "prompt": "Seven states are leaving. Will you hold to your election pledge or offer compensated emancipation?",
       "options": {
         "hold-firm": {
-          "label": "No Slavery in the Territories",
+          "label": "Block Slavery’s Expansion",
           "description": "\"Hold firm, as with a chain of steel.\" You will not break the promise you were elected on, whatever the South does."
         },
         "buyout-plan": {
@@ -66,14 +66,14 @@
     },
     "buyout-choice": {
       "title": "Washington · Spring 1861",
-      "prompt": "At roughly $400 a person, freedom for four million people would cost about $1.6 billion, more than the federal government spends in twenty years. How do you make the offer?",
+      "prompt": "The offer costs about $1.6 billion. Who would gain freedom first?",
       "options": {
         "gradual": {
-          "label": "Gradual, with Border States First",
+          "label": "Start with the Border States",
           "description": "Start with Delaware, Maryland, Kentucky and Missouri. Pay in thirty-year bonds and free everyone by 1890. Douglass calls it far too slow."
         },
         "immediate": {
-          "label": "Immediate, for Every State",
+          "label": "Free Everyone at Once",
           "description": "Freedom now, paid in bonds. Douglass agrees: \"No man can be half free.\" Southern leaders may see it as abolition by another name."
         }
       }
@@ -81,11 +81,11 @@
     "buyout-success": {
       "narration": {
         "0": {
-          "text": "Delaware accepts first, then Maryland. Kentucky haggles for a year. In the Deep South the offer is denounced, then debated, then quietly copied by planters who see the cotton price falling.",
+          "text": "Delaware and Maryland accept. Kentucky negotiates for a year. As cotton prices fall, more Southern states take up the offer.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "The seceded states drift back one by one through the 1860s, each with its own deal. Fort Sumter is never fired upon.",
+          "text": "The seceded states return one by one, each with its own deal. No shots are fired at Fort Sumter.",
           "speaker": "The Chronicle"
         },
         "2": {
@@ -97,11 +97,11 @@
     "buyout-refused": {
       "narration": {
         "0": {
-          "text": "The Confederate Congress in Montgomery rejects the offer unanimously. \"The North would buy our slaves only to tax us into ruin afterwards,\" says one delegate.",
+          "text": "A dispatch arrives from Montgomery. The Confederate Congress has unanimously rejected the offer.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "You have shown the world that the Union tried peace first. Now the question is a small brick fort in Charleston harbour, and the eighty-five men inside it who are running out of food.",
+          "text": "Attention now turns to Fort Sumter, where the Union garrison is running out of food.",
           "speaker": "The Chronicle"
         }
       }
@@ -109,7 +109,7 @@
     "inauguration": {
       "narration": {
         "0": {
-          "text": "4 March 1861. Lincoln takes the oath on the steps of a Capitol whose great iron dome is only half built. Sharpshooters watch from the rooftops. He arrived in Washington secretly, at night, warned of a plot to kill him in Baltimore.",
+          "text": "Washington · 4 March 1861. Lincoln takes the oath on the Capitol steps. The dome above him is still under construction.",
           "speaker": "The Chronicle"
         },
         "1": {
@@ -129,41 +129,41 @@
     "sumter-intro": {
       "narration": {
         "0": {
-          "text": "Charleston, South Carolina, April 1861. Fort Sumter sits on an artificial island in the mouth of the harbour, still flying the Stars and Stripes. Major Robert Anderson and his garrison have food for a few more days.",
+          "text": "Charleston · April 1861. The U.S. flag still flies over Fort Sumter. Major Anderson has only a few days of food left.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "Around the harbour, Confederate General Beauregard has ringed the fort with guns. He learned artillery at West Point, from the same Major Anderson he now has surrounded.",
+          "text": "Confederate guns surround the harbor. Their commander, General Beauregard, learned artillery from Anderson at West Point.",
           "speaker": "The Chronicle"
         },
         "2": {
-          "text": "Every one of Lincoln's cabinet but one advised him to give the fort up. He has written to the Governor of South Carolina instead: a ship is coming with food only. No guns, no men, unless the fort is attacked.",
+          "text": "Lincoln tells South Carolina’s governor that the relief ship carries food. He’ll send troops and guns if the fort is attacked.",
           "speaker": "The Chronicle"
         }
       }
     },
     "sumter-choice": {
       "title": "Fort Sumter · 12 April 1861, 4:30 a.m.",
-      "prompt": "The first shell bursts over the fort. Anderson cannot hold for long. The relief fleet is waiting outside the harbour bar. What are your orders?",
+      "prompt": "The fort is under fire. A relief ship is waiting in the harbor. What are your orders?",
       "options": {
         "resupply": {
-          "label": "Defend the Flag",
-          "description": "The South fired first, and the North will rise. Call for 75,000 volunteers to put down the rebellion."
+          "label": "Resupply Fort Sumter",
+          "description": "Send in the relief ship. Call for volunteers to defend the Union after the Confederate attack."
         },
         "let-go": {
-          "label": "Let the South Go in Peace",
-          "description": "\"Wayward sisters, depart in peace,\" as General Scott put it. No American blood for a fort."
+          "label": "Evacuate Fort Sumter",
+          "description": "Bring the garrison home and let the seceded states go."
         }
       }
     },
     "sumter-abandoned": {
       "narration": {
         "0": {
-          "text": "Anderson lowers his flag and sails north with full honours. Virginia, North Carolina, Tennessee and Arkansas stay in the Union, for now.",
+          "text": "April 1861. Anderson lowers the flag and takes his garrison north by ship. Four wavering slave states stay in the Union.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "The Confederate States of America are recognised by Britain and France within a year. The border between two Americas runs along the Ohio River.",
+          "text": "A year later, Britain and France recognize the Confederacy. The Ohio River becomes a border between two nations.",
           "speaker": "The Chronicle"
         }
       }
@@ -171,19 +171,19 @@
     "war-begins": {
       "narration": {
         "0": {
-          "text": "After thirty-four hours, Fort Sumter surrenders. Nobody on either side has been killed. That is the last good news for a long time.",
+          "text": "April 1861. Sumter surrenders after thirty-four hours of bombardment. Lincoln calls for volunteers.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "Virginia, Arkansas, Tennessee and North Carolina join the Confederacy. Robert E. Lee, offered command of the Union army, resigns instead: he will not fight against Virginia.",
+          "text": "Four more states join the Confederacy. Robert E. Lee resigns his Union commission to fight for Virginia.",
           "speaker": "The Chronicle"
         },
         "2": {
-          "text": "Washington is surrounded by tents. At Bull Run that summer, the Union army runs back to the capital in panic. General McClellan rebuilds it, drills it beautifully, and will not use it.",
+          "text": "July 1861. The Union loses at Bull Run. General McClellan rebuilds the battered army outside Washington.",
           "speaker": "The Chronicle"
         },
         "3": {
-          "text": "September 1862. Lee invades Maryland. A Union soldier finds a copy of his orders wrapped around three cigars in an abandoned camp. Now there is no excuse.",
+          "text": "September 1862. Lee invades Maryland. A Union soldier finds his battle orders wrapped around three cigars.",
           "speaker": "The Chronicle"
         }
       }
@@ -191,7 +191,7 @@
     "antietam-battle": {
       "battle": {
         "name": "The Battle of Antietam",
-        "objective": "17 September 1862, Sharpsburg, Maryland. Lee has invaded the North with 38,000 men. You have 87,000 and a copy of his battle orders, found wrapped around three cigars. Drive him back across the Potomac before he can be reinforced.",
+        "objective": "17 September 1862. Drive Lee out of Maryland before reinforcements arrive. Use your three field orders as the fighting shifts from the cornfield to the bridge.",
         "player": {
           "name": "Army of the Potomac"
         },
@@ -258,14 +258,14 @@
     },
     "emancipation-choice": {
       "title": "The White House · 22 September 1862",
-      "prompt": "Lee has retreated across the Potomac. Since July, a draft of a proclamation freeing every enslaved person in the rebel states has been sitting in your desk drawer.",
+      "prompt": "Lee has retreated. A proclamation to free enslaved people in the rebel states lies on your desk.",
       "options": {
         "sign": {
-          "label": "Sign the Proclamation",
+          "label": "Proclaim Emancipation",
           "description": "\"If my name ever goes into history it will be for this act.\" On 1 January 1863, three and a half million people will be declared forever free."
         },
         "delay": {
-          "label": "Wait. It Is Too Soon",
+          "label": "Put Emancipation on Hold",
           "description": "The Border States might leave, and the army might mutiny. Fight for the Union first and deal with slavery afterwards."
         }
       }
@@ -273,7 +273,7 @@
     "proclamation": {
       "narration": {
         "0": {
-          "text": "New Year's Day, 1863. Lincoln has shaken hands with visitors all morning, and his hand trembles as he picks up the pen. \"If they find my hand trembled,\" he says, \"they will say I hesitated.\"",
+          "text": "1 January 1863. After hours of shaking hands, Lincoln steadies his wrist and signs the Emancipation Proclamation.",
           "speaker": "The Chronicle"
         },
         "1": {
@@ -297,7 +297,7 @@
           "speaker": "Frederick Douglass"
         },
         "1": {
-          "text": "Without a moral cause, the war looks to Europe like a quarrel over borders. The Union army gains no Black regiments, and enslaved labour keeps the Confederacy fed.",
+          "text": "The draft stays closed. The Union misses out on new Black recruits, and London considers intervening.",
           "speaker": "The Chronicle"
         },
         "2": {
@@ -307,7 +307,7 @@
       }
     },
     "explore-gettysburg": {
-      "prompt": "Explore the battlefield: drag to look around and click the glowing markers. Then choose how to fight.",
+      "prompt": "Read the ground. The stone wall anchors the Union line, and the road crosses open fields toward Lee’s ridge.",
       "hotspots": {
         "round-top": {
           "label": "Little Round Top",
@@ -330,14 +330,14 @@
           "description": "Since the Proclamation, Black men can serve in the Union army, and recruiting offices are opening across the North and in the occupied South. By 1865, about 180,000 will enlist. Frederick Douglass's own sons, Charles and Lewis, are among the first."
         },
         "ridge": {
-          "label": "The Stone Wall",
+          "label": "Choose How to Fight",
           "title": "Meade's Decision",
           "description": "General Meade has had the command for six days. His generals voted last night to stay and fight. Now he has to decide how."
         }
       }
     },
     "explore-gettysburg-delayed": {
-      "prompt": "Explore the battlefield: drag to look around and click the glowing markers. Then choose how to fight.",
+      "prompt": "Emancipation is still on hold. The Union has fewer troops, and London is considering intervening.",
       "hotspots": {
         "round-top": {
           "label": "Little Round Top",
@@ -360,7 +360,7 @@
           "description": "Without the Proclamation, British newspapers call this a war about tariffs and union, not slavery. The cabinet in London is discussing whether to offer mediation, which would mean recognising the Confederacy."
         },
         "ridge": {
-          "label": "The Stone Wall",
+          "label": "Choose How to Fight",
           "title": "Meade's Decision",
           "description": "General Meade has had the command for six days. His generals voted last night to stay and fight. Now he has to decide how."
         }
@@ -368,7 +368,7 @@
     },
     "gettysburg-choice": {
       "title": "Cemetery Ridge · 3 July 1863",
-      "prompt": "Two days of fighting, tens of thousands of men killed, wounded or missing. Lee is gathering for one more blow. How do you meet it?",
+      "prompt": "Lee is gathering for another attack. The Proclamation has opened Union enlistment to Black men.",
       "options": {
         "hold-ridge": {
           "label": "Hold the High Ground",
@@ -382,7 +382,7 @@
     },
     "gettysburg-choice-delayed": {
       "title": "Cemetery Ridge · 3 July 1863",
-      "prompt": "Two days of fighting, tens of thousands of men killed, wounded or missing. Lee is gathering for one more blow. How do you meet it?",
+      "prompt": "Lee is gathering for another attack. With emancipation delayed, you have fewer recruits.",
       "options": {
         "hold-ridge": {
           "label": "Hold the High Ground",
@@ -397,7 +397,7 @@
     "gettysburg-hold": {
       "battle": {
         "name": "Pickett's Charge",
-        "objective": "3 July 1863, one o'clock. A hundred and fifty Confederate guns have pounded Cemetery Ridge for two hours. Now 12,500 men step out of the trees a mile away and walk toward your stone wall. Hold it.",
+        "objective": "Hold the stone wall on Cemetery Ridge as Lee’s troops cross the open field.",
         "player": {
           "name": "Army of the Potomac"
         },
@@ -453,7 +453,7 @@
     "gettysburg-attack": {
       "battle": {
         "name": "The Attack on Seminary Ridge",
-        "objective": "3 July 1863. Rather than wait to be attacked, you send the Army of the Potomac across the open fields toward Lee's guns on Seminary Ridge. Win, and his army is finished. Lose, and the road to Washington is open.",
+        "objective": "Cross the Emmitsburg Road and break Lee’s line on Seminary Ridge.",
         "player": {
           "name": "Army of the Potomac"
         },
@@ -509,7 +509,7 @@
     "gettysburg-hold-delayed": {
       "battle": {
         "name": "Pickett's Charge",
-        "objective": "3 July 1863, one o'clock. A hundred and fifty Confederate guns have pounded Cemetery Ridge for two hours. Now 12,500 men step out of the trees a mile away and walk toward your stone wall. Hold it.",
+        "objective": "Hold Cemetery Ridge with fewer troops. Delaying emancipation has cost the Union recruits.",
         "player": {
           "name": "Army of the Potomac"
         },
@@ -565,7 +565,7 @@
     "gettysburg-attack-delayed": {
       "battle": {
         "name": "The Attack on Seminary Ridge",
-        "objective": "3 July 1863. Rather than wait to be attacked, you send the Army of the Potomac across the open fields toward Lee's guns on Seminary Ridge. Win, and his army is finished. Lose, and the road to Washington is open.",
+        "objective": "Cross the Emmitsburg Road with fewer troops. Delaying emancipation has cost the Union recruits.",
         "player": {
           "name": "Army of the Potomac"
         },
@@ -633,26 +633,26 @@
     "fords-intro": {
       "narration": {
         "0": {
-          "text": "Gettysburg holds. The next day, Vicksburg surrenders to Ulysses S. Grant, and the Confederacy is cut in two. Lincoln brings Grant east and gives him command of every Union army.",
+          "text": "The Union wins at Gettysburg. Vicksburg falls to Ulysses S. Grant the next day, and Lincoln puts Grant in charge of all Union armies.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "9 April 1865. At Appomattox Court House, Lee surrenders to Grant. Grant tells his men not to cheer: \"The rebels are our countrymen again.\"",
+          "text": "When Lee finally surrenders, Grant tells his men to keep quiet. “The rebels are our countrymen again.”",
           "speaker": "The Chronicle"
         },
         "2": {
-          "text": "Five days later. Good Friday, 14 April. The papers have announced that the President and General Grant will attend tonight's comedy at Ford's Theatre.",
+          "text": "With the fighting over, Washington papers announce that Lincoln and Grant are expected at Ford’s Theatre tonight.",
           "speaker": "The Chronicle"
         },
         "3": {
-          "text": "An actor named John Wilkes Booth reads the announcement. He knows this theatre and every line of the play.",
+          "text": "John Wilkes Booth reads the announcement. He knows the theatre and every line of the play.",
           "speaker": "The Chronicle"
         }
       }
     },
     "fords-choice": {
-      "title": "Ford's Theatre · 14 April 1865",
-      "prompt": "Mary wants to see the play. Grant says his wife would rather visit their children in New Jersey. Your bodyguard, John Parker, has a habit of wandering off. What do you do?",
+      "title": "Ford’s Theatre · Washington",
+      "prompt": "Mary wants to see the play. Grant may leave town, and your guard often leaves his post.",
       "options": {
         "go": {
           "label": "Go to the Play",
@@ -671,11 +671,11 @@
     "booth": {
       "narration": {
         "0": {
-          "text": "About a quarter past ten. Parker has gone to the saloon next door. On stage, an actor delivers the line that always gets the biggest laugh.",
+          "text": "10:15 p.m. Lincoln’s guard has left his post. On stage, an actor delivers the biggest laugh of the night.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "Under cover of the laughter, Booth steps into the box and fires a single shot. He leaps to the stage, breaks his leg, and shouts \"Sic semper tyrannis!\" before escaping into the night.",
+          "text": "As the audience laughs, Booth steps into the presidential box. A shot cuts through the theatre.",
           "speaker": "The Chronicle"
         },
         "2": {
@@ -699,7 +699,7 @@
     "stayed-home": {
       "narration": {
         "0": {
-          "text": "Booth waits outside Ford's Theatre for a carriage that never comes. Edwin Stanton's detectives, already watching his friends, arrest him at his boarding house two days later.",
+          "text": "Washington · That evening. The presidential carriage never comes to Ford’s Theatre. Booth is arrested two days later.",
           "speaker": "The Chronicle"
         },
         "1": {
@@ -834,7 +834,7 @@
           "text": "Andrew Johnson lets the old Southern leaders back into power, and the promise of Reconstruction collapses into a century of Jim Crow."
         },
         "2": {
-          "text": "This is the reality you are reading this in. It took until the 1960s for the country to begin keeping the promise Lincoln made at Gettysburg."
+          "text": "A century later, the civil rights movement wins federal laws that put the promise of equal citizenship back into practice."
         }
       }
     }

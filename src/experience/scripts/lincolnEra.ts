@@ -15,7 +15,7 @@ const antietam: BattleConfig = {
     era: 'musket',
     theme: 'colonial',
     objective:
-        '17 September 1862, Sharpsburg, Maryland. Lee has invaded the North with 38,000 men. You have 87,000 and a copy of his battle orders, found wrapped around three cigars. Drive him back across the Potomac before he can be reinforced.',
+        '17 September 1862. Drive Lee out of Maryland before reinforcements arrive. Use your three field orders as the fighting shifts from the cornfield to the bridge.',
     player: { ...UNION, name: 'Army of the Potomac', infantry: 135, cavalry: 20, archers: 30, attack: 0.95, defense: 0.95 },
     enemy: { ...CONFEDERATE, name: 'Army of Northern Virginia', infantry: 95, cavalry: 25, archers: 25, attack: 1.15, defense: 1.3 },
     onVictory: 'emancipation-choice',
@@ -108,8 +108,10 @@ function gettysburg(stance: 'hold' | 'attack', freed: boolean): BattleConfig {
         era: 'musket',
         theme: 'colonial',
         objective: hold
-            ? '3 July 1863, one o\'clock. A hundred and fifty Confederate guns have pounded Cemetery Ridge for two hours. Now 12,500 men step out of the trees a mile away and walk toward your stone wall. Hold it.'
-            : '3 July 1863. Rather than wait to be attacked, you send the Army of the Potomac across the open fields toward Lee\'s guns on Seminary Ridge. Win, and his army is finished. Lose, and the road to Washington is open.',
+            ? freed ? 'Hold the stone wall on Cemetery Ridge as Lee’s troops cross the open field.'
+                : 'Hold Cemetery Ridge with fewer troops. Delaying emancipation has cost the Union recruits.'
+            : freed ? 'Cross the Emmitsburg Road and break Lee’s line on Seminary Ridge.'
+                : 'Cross the Emmitsburg Road with fewer troops. Delaying emancipation has cost the Union recruits.',
         player: hold
             ? { ...UNION, name: 'Army of the Potomac', infantry: 105 + extra, cavalry: 15, archers: 35, attack: 1.0, defense: 1.25 }
             : { ...UNION, name: 'Army of the Potomac', infantry: 125 + extra, cavalry: 25, archers: 25, attack: 1.0, defense: 1.0 },
@@ -225,13 +227,15 @@ function gettysburgExplore(freed: boolean): ExploreBeat {
         kind: 'explore',
         id,
         environment: 'gettysburg',
-        cast: [{ id: 'lee', position: [0, 0, -84], facing: 0, pose: 'think' }],
-        prompt: 'Explore the battlefield: drag to look around and click the glowing markers. Then choose how to fight.',
-        camera: { position: [70, 44, 140], target: [0, 4, -10] },
+        prompt: freed
+            ? 'Read the ground. The stone wall anchors the Union line, and the road crosses open fields toward Lee’s ridge.'
+            : 'Emancipation is still on hold. The Union has fewer troops, and London is considering intervening.',
+        camera: { position: [61, 63, 115], target: [8, 3, 11] },
         hotspots: [
             {
                 id: 'round-top',
-                position: [120, 26, 50],
+                position: [119, 24.7, 50],
+                closeUp: { path: [[94, 35, 84]], lookPath: [[121, 19, 51]], duration: 2 },
                 label: 'Little Round Top',
                 icon: '⛰',
                 title: 'The Hill That Saved the Army',
@@ -241,7 +245,8 @@ function gettysburgExplore(freed: boolean): ExploreBeat {
             },
             {
                 id: 'copse',
-                position: [12, 15, 66],
+                position: [17, 8, 66],
+                closeUp: { path: [[29, 11, 83]], lookPath: [[11, 3.5, 58]], duration: 2 },
                 label: 'The Copse of Trees',
                 icon: '🌳',
                 title: 'Lee\'s Aiming Point',
@@ -250,7 +255,8 @@ function gettysburgExplore(freed: boolean): ExploreBeat {
             },
             {
                 id: 'seminary',
-                position: [-20, 9, -110],
+                position: [-46, 20, -121],
+                closeUp: { path: [[-16, 24, -89]], lookPath: [[-45, 10, -121]], duration: 2 },
                 label: 'Seminary Ridge',
                 icon: '🎯',
                 title: 'Across the Valley',
@@ -262,6 +268,7 @@ function gettysburgExplore(freed: boolean): ExploreBeat {
                 ? {
                       id: 'usct',
                       position: [-60, 6, 70],
+                      closeUp: { path: [[-41, 11, 82]], lookPath: [[-53, 2.5, 70]], duration: 2 },
                       label: 'New Regiments',
                       icon: '📜',
                       title: 'The United States Colored Troops',
@@ -272,6 +279,7 @@ function gettysburgExplore(freed: boolean): ExploreBeat {
                 : {
                       id: 'london',
                       position: [-60, 6, 70],
+                      closeUp: { path: [[-41, 11, 82]], lookPath: [[-53, 2.5, 70]], duration: 2 },
                       label: 'News from London',
                       icon: '📰',
                       title: 'Europe Is Watching',
@@ -281,8 +289,9 @@ function gettysburgExplore(freed: boolean): ExploreBeat {
                   },
             {
                 id: 'ridge',
-                position: [-34, 4, 52],
-                label: 'The Stone Wall',
+                position: [-14, 3.1, 48],
+                closeUp: { path: [[-32, 9, 74]], lookPath: [[-7, 2.2, 48]], duration: 2 },
+                label: 'Choose How to Fight',
                 icon: '🧱',
                 title: 'Meade\'s Decision',
                 description:
@@ -299,10 +308,11 @@ function gettysburgChoice(freed: boolean): ChoiceBeat {
         kind: 'choice',
         id: `gettysburg-choice${sfx}`,
         environment: 'gettysburg',
-        cast: [{ id: 'lee', position: [12, 0, 30], facing: 0.4, pose: 'command' }],
         title: 'Cemetery Ridge · 3 July 1863',
-        prompt: 'Two days of fighting, tens of thousands of men killed, wounded or missing. Lee is gathering for one more blow. How do you meet it?',
-        camera: { position: [28, 7, 62], target: [0, 5, -4] },
+        prompt: freed
+            ? 'Lee is gathering for another attack. The Proclamation has opened Union enlistment to Black men.'
+            : 'Lee is gathering for another attack. With emancipation delayed, you have fewer recruits.',
+        camera: { position: [-36, 60, 110], target: [-12, 1.8, 28] },
         options: [
             {
                 id: 'hold-ridge', historical: true,
@@ -365,15 +375,16 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'springfield',
             next: 'explore-springfield',
             shots: [
-                { path: [[140, 70, 150], [50, 30, 70]], lookPath: [[0, 10, -60]], duration: 7 },
-                { path: [[50, 30, 70], [10, 9, 34], [-8, 6, 18]], lookPath: [[0, 6, 0], [-26, 5, -8]], duration: 8 },
-                { path: [[-8, 6, 18], [8, 14, -20], [6, 20, -44]], lookPath: [[0, 16, -78]], duration: 8 },
+                { path: [[28, 8, 16], [23, 6.6, 6]], lookPath: [[15, 4.7, -11]], duration: 5, fov: 49 },
+                { path: [[23, 6.6, 6], [19, 5.5, -0.5]], lookPath: [[15, 3.9, -11]], duration: 5, fov: 49 },
+                { path: [[19, 5.5, -0.5], [16, 4.9, -1]], lookPath: [[14, 4.7, -11]], duration: 5, fov: 49 },
+                { path: [[23, 6.2, 4], [20, 5.8, 2]], lookPath: [[14.6, 4.4, -11]], duration: 5, fov: 49 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'Springfield, Illinois, the night of 6 November 1860. A tall, plain-spoken lawyer is waiting in the telegraph office for the election results. He has not made a single campaign speech. That is the custom.', hold: 4 },
-                { speaker: 'The Chronicle', text: 'Four million people are enslaved in the United States, worth more in dollars than every railway and factory in the country combined. The Republican Party has promised to stop slavery spreading to the new western territories.', hold: 4 },
-                { speaker: 'The Chronicle', text: 'Southern leaders have promised that if Abraham Lincoln wins, their states will leave the Union. He was not even on the ballot in ten of them.', hold: 3.6 },
-                { speaker: 'The Chronicle', text: 'In our history, his victory led to a war that killed about 750,000 Americans and ended slavery. In this one, you decide.', hold: 3.5 },
+                { speaker: 'The Chronicle', text: 'Springfield, Illinois · 6 November 1860. Abraham Lincoln waits by the telegraph for the election returns.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'Slavery holds four million people in bondage. Lincoln’s party has pledged to stop it spreading west.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'Southern leaders threaten to leave the Union if Lincoln wins. In ten states, his name is missing from the ballot.', hold: 3.6 },
+                { speaker: 'The Chronicle', text: 'Lincoln wins. The first question of his presidency is how to answer secession.', hold: 3.5 },
             ],
         },
 
@@ -381,9 +392,8 @@ export const lincolnEraScript: ExperienceScript = {
             kind: 'explore',
             id: 'explore-springfield',
             environment: 'springfield',
-            cast: [{ id: 'lincoln', position: [-6, 0, 12], facing: 0.4, pose: 'think' }],
-            prompt: 'Explore Springfield: drag to look around and click the glowing markers. The returns are coming in.',
-            camera: { position: [46, 30, 70], target: [0, 6, -14] },
+            prompt: 'Lincoln has won the election. Look around Springfield, then decide how to answer secession.',
+            camera: { position: [75, 44, 93], target: [2, 4, 13] },
             hotspots: [
                 {
                     id: 'home',
@@ -397,8 +407,9 @@ export const lincolnEraScript: ExperienceScript = {
                 },
                 {
                     id: 'telegraph',
-                    position: [14, 9, -10],
-                    label: 'The Telegraph',
+                    position: [15, 8.3, -12],
+                    closeUp: { path: [[24, 8, 10]], lookPath: [[15, 4.7, -11]], duration: 2 },
+                    label: 'Telegraph Office',
                     icon: '⚡',
                     title: 'Wires from New York',
                     description:
@@ -417,8 +428,9 @@ export const lincolnEraScript: ExperienceScript = {
                 },
                 {
                     id: 'train',
-                    position: [30, 6, 62],
-                    label: 'The Railroad',
+                    position: [32, 6.5, 63],
+                    closeUp: { path: [[43, 8.3, 43]], lookPath: [[30, 3.2, 66]], duration: 2 },
+                    label: 'Great Western Depot',
                     icon: '🚂',
                     title: 'The North\'s Advantage',
                     description:
@@ -426,8 +438,8 @@ export const lincolnEraScript: ExperienceScript = {
                 },
                 {
                     id: 'decide',
-                    position: [-6, 9, 12],
-                    label: 'The President-Elect',
+                    position: [8.2, 2.1, 2.1],
+                    label: 'Respond to Secession',
                     icon: '🎩',
                     title: 'After Midnight',
                     description:
@@ -441,14 +453,13 @@ export const lincolnEraScript: ExperienceScript = {
             kind: 'choice',
             id: 'election-choice',
             environment: 'springfield',
-            cast: [{ id: 'lincoln', position: [-6, 0, 12], facing: 0.25, pose: 'think' }],
             title: 'The Secession Winter · 1860–61',
-            prompt: 'Seven states are leaving the Union. Senators in Washington are drafting a compromise that would protect slavery forever. What do you tell them?',
-            camera: { position: [6, 6, 34], target: [-6, 5, 2] },
+            prompt: 'Seven states are leaving. Will you hold to your election pledge or offer compensated emancipation?',
+            camera: { position: [21, 5.7, 8.4], target: [14, 4.35, -5.4] },
             options: [
                 {
                     id: 'hold-firm', historical: true,
-                    label: 'No Slavery in the Territories',
+                    label: 'Block Slavery’s Expansion',
                     icon: '🛡',
                     description: '"Hold firm, as with a chain of steel." You will not break the promise you were elected on, whatever the South does.',
                     effects: { strength: 10, freedom: 6 },
@@ -472,17 +483,13 @@ export const lincolnEraScript: ExperienceScript = {
             kind: 'choice',
             id: 'buyout-choice',
             environment: 'washington-1861',
-            cast: [
-                { id: 'lincoln', position: [-4, 0, -44], facing: 0, pose: 'think' },
-                { id: 'douglass', position: [4.5, 0, -44], facing: -0.15, pose: 'command' },
-            ],
             title: 'Washington · Spring 1861',
-            prompt: 'At roughly $400 a person, freedom for four million people would cost about $1.6 billion, more than the federal government spends in twenty years. How do you make the offer?',
-            camera: { position: [0, 5, -20], target: [0, 7, -62] },
+            prompt: 'The offer costs about $1.6 billion. Who would gain freedom first?',
+            camera: { position: [4.8, 6.8, -32.3], target: [0, 4.18, -51] },
             options: [
                 {
                     id: 'gradual',
-                    label: 'Gradual, with Border States First',
+                    label: 'Start with the Border States',
                     icon: '🕰',
                     description: 'Start with Delaware, Maryland, Kentucky and Missouri. Pay in thirty-year bonds and free everyone by 1890. Douglass calls it far too slow.',
                     effects: { diplomacy: 10, freedom: -4 },
@@ -491,7 +498,7 @@ export const lincolnEraScript: ExperienceScript = {
                 },
                 {
                     id: 'immediate',
-                    label: 'Immediate, for Every State',
+                    label: 'Free Everyone at Once',
                     icon: '⚡',
                     description: 'Freedom now, paid in bonds. Douglass agrees: "No man can be half free." Southern leaders may see it as abolition by another name.',
                     effects: { freedom: 10, chaos: 8 },
@@ -506,17 +513,14 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'buyout-success',
             environment: 'washington-1861',
             next: 'ending',
-            cast: [
-                { id: 'lincoln', position: [-4, 0, -44], facing: 0.1, pose: 'command' },
-                { id: 'douglass', position: [4.5, 0, -44], facing: -0.15, pose: 'think' },
-            ],
             shots: [
-                { path: [[0, 5, -16], [10, 8, -30]], lookPath: [[0, 6, -46]], duration: 7 },
-                { path: [[10, 8, -30], [0, 40, 40]], lookPath: [[0, 20, -100]], duration: 8 },
+                { path: [[7, 7.2, -29], [5.6, 6.6, -33]], lookPath: [[0, 4.1, -50]], duration: 5, fov: 49 },
+                { path: [[5.6, 6.6, -33], [3.4, 6, -35]], lookPath: [[0, 3.85, -50]], duration: 5, fov: 49 },
+                { path: [[3.4, 6, -35], [0.9, 5.15, -40.6]], lookPath: [[2.38, 4.6, -50.6]], duration: 5, fov: 43 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'Delaware accepts first, then Maryland. Kentucky haggles for a year. In the Deep South the offer is denounced, then debated, then quietly copied by planters who see the cotton price falling.', hold: 4 },
-                { speaker: 'The Chronicle', text: 'The seceded states drift back one by one through the 1860s, each with its own deal. Fort Sumter is never fired upon.', hold: 3.5 },
+                { speaker: 'The Chronicle', text: 'Delaware and Maryland accept. Kentucky negotiates for a year. As cotton prices fall, more Southern states take up the offer.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'The seceded states return one by one, each with its own deal. No shots are fired at Fort Sumter.', hold: 3.5 },
                 { speaker: 'Frederick Douglass', text: 'I will not pretend I am grateful that my people were bought like cattle a second time. But they are free, and they are alive.', hold: 3.8 },
             ],
         },
@@ -526,14 +530,13 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'buyout-refused',
             environment: 'washington-1861',
             next: 'sumter-intro',
-            cast: [{ id: 'lincoln', position: [-2, 0, -44], facing: 0, pose: 'think' }],
             shots: [
-                { path: [[0, 4, -18], [-6, 6, -28]], lookPath: [[-2, 5, -44]], duration: 7 },
-                { path: [[-6, 6, -28], [0, 30, 10]], lookPath: [[0, 20, -100]], duration: 7 },
+                { path: [[5, 7.2, -39], [3.2, 6.15, -42]], lookPath: [[-1.1, 3.35, -49.7]], duration: 5, fov: 49 },
+                { path: [[3.2, 6.15, -42], [1.6, 5.5, -40]], lookPath: [[-2.8, 4.43, -50.55]], duration: 5, fov: 49 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'The Confederate Congress in Montgomery rejects the offer unanimously. "The North would buy our slaves only to tax us into ruin afterwards," says one delegate.', hold: 3.8 },
-                { speaker: 'The Chronicle', text: 'You have shown the world that the Union tried peace first. Now the question is a small brick fort in Charleston harbour, and the eighty-five men inside it who are running out of food.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'A dispatch arrives from Montgomery. The Confederate Congress has unanimously rejected the offer.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'Attention now turns to Fort Sumter, where the Union garrison is running out of food.', hold: 4 },
             ],
         },
 
@@ -543,14 +546,14 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'inauguration',
             environment: 'washington-1861',
             next: 'sumter-intro',
-            cast: [{ id: 'lincoln', position: [0, 0, -56], facing: 0, pose: 'command' }],
             shots: [
-                { path: [[120, 60, 90], [30, 26, 10]], lookPath: [[0, 28, -100]], duration: 7 },
-                { path: [[30, 26, 10], [6, 8, -34]], lookPath: [[0, 5, -56]], duration: 8 },
-                { path: [[6, 8, -34], [0, 18, -20]], lookPath: [[0, 40, -100]], duration: 7 },
+                { path: [[5.2, 7, -37], [1.6, 6.7, -42]], lookPath: [[0, 5.4, -56.6]], duration: 5, fov: 49 },
+                { path: [[1.6, 6.7, -42], [-3, 7.2, -45]], lookPath: [[0, 6.1, -57.3]], duration: 5, fov: 49 },
+                { path: [[-3, 7.2, -45], [2.6, 8.2, -45]], lookPath: [[0, 6.4, -57.3]], duration: 5, fov: 49 },
+                { path: [[12, 10, -26], [24, 30, -18]], lookPath: [[0, 25, -93]], duration: 6, fov: 51 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: '4 March 1861. Lincoln takes the oath on the steps of a Capitol whose great iron dome is only half built. Sharpshooters watch from the rooftops. He arrived in Washington secretly, at night, warned of a plot to kill him in Baltimore.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'Washington · 4 March 1861. Lincoln takes the oath on the Capitol steps. The dome above him is still under construction.', hold: 4 },
                 { speaker: 'Abraham Lincoln', text: 'We are not enemies, but friends. Though passion may have strained, it must not break our bonds of affection.', hold: 3.6 },
                 { speaker: 'Abraham Lincoln', text: 'The mystic chords of memory will yet swell the chorus of the Union, when again touched, as surely they will be, by the better angels of our nature.', hold: 3.8 },
                 { speaker: 'The Chronicle', text: 'Construction on the dome continues through the whole war. "If people see the Capitol going on," Lincoln will say, "it is a sign we intend the Union shall go on."', hold: 3.6 },
@@ -563,13 +566,14 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'charleston-harbor',
             next: 'sumter-choice',
             shots: [
-                { path: [[-160, 40, 160], [-60, 20, 70]], lookPath: [[0, 6, 0]], duration: 7 },
-                { path: [[-60, 20, 70], [40, 14, 46], [56, 26, -10]], lookPath: [[0, 8, 0]], duration: 9 },
+                { path: [[-36, 23, 83], [-29, 19, 67]], lookPath: [[2, 8, 8]], duration: 6, fov: 52 },
+                { path: [[-29, 19, 67], [-40, 23, 35]], lookPath: [[-29, 8.5, -9]], duration: 5, fov: 55 },
+                { path: [[-20, 22, 102], [-15, 18.7, 96]], lookPath: [[10, 9, 24]], duration: 5, fov: 50 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'Charleston, South Carolina, April 1861. Fort Sumter sits on an artificial island in the mouth of the harbour, still flying the Stars and Stripes. Major Robert Anderson and his garrison have food for a few more days.', hold: 4 },
-                { speaker: 'The Chronicle', text: 'Around the harbour, Confederate General Beauregard has ringed the fort with guns. He learned artillery at West Point, from the same Major Anderson he now has surrounded.', hold: 3.8 },
-                { speaker: 'The Chronicle', text: 'Every one of Lincoln\'s cabinet but one advised him to give the fort up. He has written to the Governor of South Carolina instead: a ship is coming with food only. No guns, no men, unless the fort is attacked.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'Charleston · April 1861. The U.S. flag still flies over Fort Sumter. Major Anderson has only a few days of food left.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'Confederate guns surround the harbor. Their commander, General Beauregard, learned artillery from Anderson at West Point.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'Lincoln tells South Carolina’s governor that the relief ship carries food. He’ll send troops and guns if the fort is attacked.', hold: 4 },
             ],
         },
 
@@ -578,23 +582,23 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'sumter-choice',
             environment: 'charleston-harbor',
             title: 'Fort Sumter · 12 April 1861, 4:30 a.m.',
-            prompt: 'The first shell bursts over the fort. Anderson cannot hold for long. The relief fleet is waiting outside the harbour bar. What are your orders?',
-            camera: { position: [40, 10, 70], target: [0, 8, 0] },
+            prompt: 'The fort is under fire. A relief ship is waiting in the harbor. What are your orders?',
+            camera: { position: [-21, 21, 113], target: [8, 11, 25] },
             options: [
                 {
                     id: 'resupply', historical: true,
-                    label: 'Defend the Flag',
+                    label: 'Resupply Fort Sumter',
                     icon: '🇺🇸',
-                    description: 'The South fired first, and the North will rise. Call for 75,000 volunteers to put down the rebellion.',
+                    description: 'Send in the relief ship. Call for volunteers to defend the Union after the Confederate attack.',
                     effects: { strength: 10, chaos: 8 },
                     flags: ['war'],
                     next: 'war-begins',
                 },
                 {
                     id: 'let-go',
-                    label: 'Let the South Go in Peace',
+                    label: 'Evacuate Fort Sumter',
                     icon: '🏳️',
-                    description: '"Wayward sisters, depart in peace," as General Scott put it. No American blood for a fort.',
+                    description: 'Bring the garrison home and let the seceded states go.',
                     effects: { diplomacy: 8, strength: -12 },
                     flags: ['let-sumter-go'],
                     next: 'sumter-abandoned',
@@ -607,10 +611,13 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'sumter-abandoned',
             environment: 'charleston-harbor',
             next: 'ending',
-            shots: [{ path: [[40, 12, 70], [-30, 40, 120]], lookPath: [[0, 8, 0]], duration: 9 }],
+            shots: [
+                { path: [[41, 27, 47], [36, 22, 53]], lookPath: [[7, 10, 13]], duration: 6, fov: 50 },
+                { path: [[36, 22, 53], [38, 25, 94]], lookPath: [[12, 7, 39]], duration: 6, fov: 50 },
+            ],
             narration: [
-                { speaker: 'The Chronicle', text: 'Anderson lowers his flag and sails north with full honours. Virginia, North Carolina, Tennessee and Arkansas stay in the Union, for now.', hold: 3.6 },
-                { speaker: 'The Chronicle', text: 'The Confederate States of America are recognised by Britain and France within a year. The border between two Americas runs along the Ohio River.', hold: 3.6 },
+                { speaker: 'The Chronicle', text: 'April 1861. Anderson lowers the flag and takes his garrison north by ship. Four wavering slave states stay in the Union.', hold: 3.6 },
+                { speaker: 'The Chronicle', text: 'A year later, Britain and France recognize the Confederacy. The Ohio River becomes a border between two nations.', hold: 3.6 },
             ],
         },
 
@@ -619,17 +626,17 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'war-begins',
             environment: 'washington-1861',
             next: 'antietam-battle',
-            cast: [{ id: 'lincoln', position: [-2, 0, -44], facing: 0.1, pose: 'think' }],
             shots: [
-                { path: [[60, 30, 10], [20, 10, -20]], lookPath: [[60, 2, -20]], duration: 7 },
-                { path: [[20, 10, -20], [2, 6, -28]], lookPath: [[-2, 5, -44]], duration: 7 },
-                { path: [[2, 6, -28], [80, 70, 80]], lookPath: [[0, 0, -40]], duration: 8 },
+                { path: [[50, 5.7, 4], [44, 6, -0.5]], lookPath: [[31, 3.5, -23]], duration: 5, fov: 49 },
+                { path: [[44, 6, -0.5], [40, 5.5, -6]], lookPath: [[23, 3.7, -22]], duration: 5, fov: 49 },
+                { path: [[25, 7.3, 7], [11, 9.7, 8]], lookPath: [[4, 4.4, -29]], duration: 5, fov: 49 },
+                { path: [[11, 9.7, 8], [6, 15, 9]], lookPath: [[0, 11, -72]], duration: 5, fov: 49 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'After thirty-four hours, Fort Sumter surrenders. Nobody on either side has been killed. That is the last good news for a long time.', hold: 3.6 },
-                { speaker: 'The Chronicle', text: 'Virginia, Arkansas, Tennessee and North Carolina join the Confederacy. Robert E. Lee, offered command of the Union army, resigns instead: he will not fight against Virginia.', hold: 3.8 },
-                { speaker: 'The Chronicle', text: 'Washington is surrounded by tents. At Bull Run that summer, the Union army runs back to the capital in panic. General McClellan rebuilds it, drills it beautifully, and will not use it.', hold: 3.8 },
-                { speaker: 'The Chronicle', text: 'September 1862. Lee invades Maryland. A Union soldier finds a copy of his orders wrapped around three cigars in an abandoned camp. Now there is no excuse.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'April 1861. Sumter surrenders after thirty-four hours of bombardment. Lincoln calls for volunteers.', hold: 3.6 },
+                { speaker: 'The Chronicle', text: 'Four more states join the Confederacy. Robert E. Lee resigns his Union commission to fight for Virginia.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'July 1861. The Union loses at Bull Run. General McClellan rebuilds the battered army outside Washington.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'September 1862. Lee invades Maryland. A Union soldier finds his battle orders wrapped around three cigars.', hold: 3.8 },
             ],
         },
 
@@ -645,10 +652,9 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'antietam-lost',
             environment: 'antietam',
             next: 'ending',
-            cast: [{ id: 'lee', position: [0, 0, -30], facing: 0, pose: 'command' }],
             shots: [
-                { path: [[30, 10, 30], [6, 6, -6]], lookPath: [[0, 5, -30]], duration: 7 },
-                { path: [[6, 6, -6], [0, 60, 120]], lookPath: [[0, 0, -60]], duration: 8 },
+                { path: [[-17, 8.7, 14], [-19, 7.3, 11]], lookPath: [[-26, 4, -9]], duration: 5, fov: 49 },
+                { path: [[-19, 7.3, 11], [-4, 14, 33]], lookPath: [[-20, 4.3, -14]], duration: 5, fov: 52 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Army of the Potomac falls back toward Washington. Lee winters in Maryland, and Baltimore cheers his soldiers in the streets.', hold: 3.6 },
@@ -661,17 +667,13 @@ export const lincolnEraScript: ExperienceScript = {
             kind: 'choice',
             id: 'emancipation-choice',
             environment: 'washington-1861',
-            cast: [
-                { id: 'lincoln', position: [-51.5, 0, 88.5], facing: 0.9, pose: 'think' },
-                { id: 'douglass', position: [-46.8, 0, 83], facing: 0.75, pose: 'command' },
-            ],
             title: 'The White House · 22 September 1862',
-            prompt: 'Lee has retreated across the Potomac. Since July, a draft of a proclamation freeing every enslaved person in the rebel states has been sitting in your desk drawer.',
-            camera: { position: [-30, 6, 104], target: [-60, 6, 74] },
+            prompt: 'Lee has retreated. A proclamation to free enslaved people in the rebel states lies on your desk.',
+            camera: { position: [-51.3, 7, 106.8], target: [-55.2, 4.15, 91.7] },
             options: [
                 {
                     id: 'sign', historical: true,
-                    label: 'Sign the Proclamation',
+                    label: 'Proclaim Emancipation',
                     icon: '📜',
                     description: '"If my name ever goes into history it will be for this act." On 1 January 1863, three and a half million people will be declared forever free.',
                     effects: { freedom: 18, chaos: 6, diplomacy: 6 },
@@ -680,7 +682,7 @@ export const lincolnEraScript: ExperienceScript = {
                 },
                 {
                     id: 'delay',
-                    label: 'Wait. It Is Too Soon',
+                    label: 'Put Emancipation on Hold',
                     icon: '⏳',
                     description: 'The Border States might leave, and the army might mutiny. Fight for the Union first and deal with slavery afterwards.',
                     effects: { diplomacy: -6, freedom: -10 },
@@ -695,16 +697,14 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'proclamation',
             environment: 'washington-1861',
             next: 'explore-gettysburg',
-            cast: [
-                { id: 'lincoln', position: [-51.5, 0, 88.5], facing: 0.9, pose: 'command' },
-                { id: 'douglass', position: [-46.8, 0, 83], facing: 0.75, pose: 'command' },
-            ],
             shots: [
-                { path: [[-26, 5, 110], [-38, 5, 94]], lookPath: [[-49, 5, 86]], duration: 7 },
-                { path: [[-38, 5, 94], [-20, 30, 130]], lookPath: [[-70, 10, 70]], duration: 8 },
+                { path: [[-51.3, 7, 104.8], [-52, 6.5, 103.2]], lookPath: [[-55.5, 3.6, 92.2]], duration: 5, fov: 49 },
+                { path: [[-52, 6.5, 103.2], [-51, 5.8, 101.1]], lookPath: [[-52.5, 4.5, 91.3]], duration: 5, fov: 49 },
+                { path: [[-51, 5.8, 101.1], [-50, 7.6, 107.3]], lookPath: [[-55, 4.15, 91.6]], duration: 5, fov: 49 },
+                { path: [[-50, 7.6, 107.3], [-48, 9, 110.3]], lookPath: [[-55, 4.4, 91.4]], duration: 5, fov: 49 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'New Year\'s Day, 1863. Lincoln has shaken hands with visitors all morning, and his hand trembles as he picks up the pen. "If they find my hand trembled," he says, "they will say I hesitated."', hold: 4 },
+                { speaker: 'The Chronicle', text: '1 January 1863. After hours of shaking hands, Lincoln steadies his wrist and signs the Emancipation Proclamation.', hold: 4 },
                 { speaker: 'Frederick Douglass', text: 'We were waiting and listening as for a bolt from the sky. When the word came over the wire, the joy and gladness exhausted all forms of expression.', hold: 3.8 },
                 { speaker: 'The Chronicle', text: 'The war is now a war against slavery. No British government can recognise the Confederacy after this, and Black men can now enlist in the Union army.', hold: 3.6 },
                 { speaker: 'The Chronicle', text: 'Six months later, Lee invades the North again. The armies collide by accident at a crossroads town in Pennsylvania called Gettysburg.', hold: 3.6 },
@@ -716,17 +716,14 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'delay-cinematic',
             environment: 'washington-1861',
             next: 'explore-gettysburg-delayed',
-            cast: [
-                { id: 'lincoln', position: [-51.5, 0, 88.5], facing: 0.9, pose: 'think' },
-                { id: 'douglass', position: [-46.8, 0, 83], facing: 0.4, pose: 'think' },
-            ],
             shots: [
-                { path: [[-26, 5, 110], [-40, 6, 100]], lookPath: [[-49, 5, 86]], duration: 7 },
-                { path: [[-40, 6, 100], [-10, 40, 140]], lookPath: [[-70, 10, 70]], duration: 8 },
+                { path: [[-51, 6.3, 104], [-51.3, 5.8, 101.5]], lookPath: [[-52.7, 4.4, 91.35]], duration: 5, fov: 49 },
+                { path: [[-51.3, 5.8, 101.5], [-48, 7.6, 105]], lookPath: [[-54.7, 3.9, 92.45]], duration: 5, fov: 49 },
+                { path: [[-48, 7.6, 105], [-48.5, 8.6, 108.4]], lookPath: [[-55, 4.2, 91.7]], duration: 5, fov: 49 },
             ],
             narration: [
                 { speaker: 'Frederick Douglass', text: 'You are fighting the rebellion with only one hand, Mr. President, when you might strike with two: a white hand and a black one.', hold: 3.8 },
-                { speaker: 'The Chronicle', text: 'Without a moral cause, the war looks to Europe like a quarrel over borders. The Union army gains no Black regiments, and enslaved labour keeps the Confederacy fed.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'The draft stays closed. The Union misses out on new Black recruits, and London considers intervening.', hold: 3.8 },
                 { speaker: 'The Chronicle', text: 'July 1863. Lee invades Pennsylvania. The armies collide at a crossroads town called Gettysburg.', hold: 3.2 },
             ],
         },
@@ -746,10 +743,9 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'gettysburg-lost',
             environment: 'gettysburg',
             next: 'ending',
-            cast: [{ id: 'lee', position: [4, 0, 40], facing: 0, pose: 'command' }],
             shots: [
-                { path: [[20, 8, 80], [8, 6, 56]], lookPath: [[4, 5, 40]], duration: 7 },
-                { path: [[8, 6, 56], [60, 60, 160]], lookPath: [[0, 0, 0]], duration: 8 },
+                { path: [[-12, 8.1, 63], [-12.7, 7.1, 56]], lookPath: [[-20, 4.2, 39]], duration: 5, fov: 49 },
+                { path: [[-12.7, 7.1, 56], [-34, 15, 76]], lookPath: [[-22, 4, 48]], duration: 5, fov: 49 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Union line breaks at the copse of trees. Lee\'s army marches east, toward Baltimore and Washington.', hold: 3.4 },
@@ -763,20 +759,17 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'fords-intro',
             environment: 'fords-theatre',
             next: 'fords-choice',
-            cast: [
-                { id: 'lincoln', position: [-3.8, 0, -5], facing: 0, pose: 'idle' },
-                { id: 'grant', position: [3.8, 0, -5], facing: -0.2, pose: 'idle' },
-            ],
             shots: [
-                { path: [[0, 12, 32], [0, 5, 14]], lookPath: [[0, 6, -30]], duration: 7 },
-                { path: [[0, 8, 16], [10, 6, 10]], lookPath: [[22, 8, -14]], duration: 7 },
-                { path: [[10, 6, 10], [0, 5, 18]], lookPath: [[0, 4, -5]], duration: 7 },
+                { path: [[-1, 8.7, 12], [0, 7.9, 7]], lookPath: [[3.5, 6.1, -16]], duration: 5, fov: 52 },
+                { path: [[0, 7.9, 7], [2, 6.4, 6]], lookPath: [[11.5, 7.4, -8]], duration: 5, fov: 52 },
+                { path: [[2, 6.4, 6], [3.1, 6.4, 6.7]], lookPath: [[6, 4.7, -7.4]], duration: 5, fov: 49 },
+                { path: [[3.1, 6.4, 6.7], [4.3, 5.9, 6.1]], lookPath: [[6, 4.05, -6]], duration: 5, fov: 49 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'Gettysburg holds. The next day, Vicksburg surrenders to Ulysses S. Grant, and the Confederacy is cut in two. Lincoln brings Grant east and gives him command of every Union army.', hold: 4 },
-                { speaker: 'The Chronicle', text: '9 April 1865. At Appomattox Court House, Lee surrenders to Grant. Grant tells his men not to cheer: "The rebels are our countrymen again."', hold: 3.8 },
-                { speaker: 'The Chronicle', text: 'Five days later. Good Friday, 14 April. The papers have announced that the President and General Grant will attend tonight\'s comedy at Ford\'s Theatre.', hold: 3.6 },
-                { speaker: 'The Chronicle', text: 'An actor named John Wilkes Booth reads the announcement. He knows this theatre and every line of the play.', hold: 3.4 },
+                { speaker: 'The Chronicle', text: 'The Union wins at Gettysburg. Vicksburg falls to Ulysses S. Grant the next day, and Lincoln puts Grant in charge of all Union armies.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'When Lee finally surrenders, Grant tells his men to keep quiet. “The rebels are our countrymen again.”', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'With the fighting over, Washington papers announce that Lincoln and Grant are expected at Ford’s Theatre tonight.', hold: 3.6 },
+                { speaker: 'The Chronicle', text: 'John Wilkes Booth reads the announcement. He knows the theatre and every line of the play.', hold: 3.4 },
             ],
         },
 
@@ -784,13 +777,9 @@ export const lincolnEraScript: ExperienceScript = {
             kind: 'choice',
             id: 'fords-choice',
             environment: 'fords-theatre',
-            cast: [
-                { id: 'lincoln', position: [-3.8, 0, -5], facing: 0.1, pose: 'think' },
-                { id: 'grant', position: [3.8, 0, -5], facing: -0.2, pose: 'idle' },
-            ],
-            title: 'Ford\'s Theatre · 14 April 1865',
-            prompt: 'Mary wants to see the play. Grant says his wife would rather visit their children in New Jersey. Your bodyguard, John Parker, has a habit of wandering off. What do you do?',
-            camera: { position: [0, 4.6, 17], target: [1, 5, -16] },
+            title: 'Ford’s Theatre · Washington',
+            prompt: 'Mary wants to see the play. Grant may leave town, and your guard often leaves his post.',
+            camera: { position: [3.9, 5.5, 8.6], target: [6.05, 2.28, -6.8] },
             options: [
                 {
                     id: 'go', historical: true,
@@ -828,12 +817,13 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'fords-theatre',
             next: 'ending',
             shots: [
-                { path: [[0, 10.5, 26], [8, 6, 4]], lookPath: [[22, 8, -14]], duration: 8 },
-                { path: [[8, 6, 4], [16, 9, -4]], lookPath: [[23, 8, -14]], duration: 7 },
+                { path: [[0.8, 7.4, 5.8], [2.4, 7, 3.7]], lookPath: [[11.5, 7.4, -8]], duration: 5, fov: 49 },
+                { path: [[2.4, 7, 3.7], [4.1, 7.2, 1.6]], lookPath: [[12.2, 7.45, -8.25]], duration: 5, fov: 49 },
+                { path: [[4.1, 7.2, 1.6], [2.4, 7.11, 3.4]], lookPath: [[11.5, 7.1, -8]], duration: 5, fov: 49 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'About a quarter past ten. Parker has gone to the saloon next door. On stage, an actor delivers the line that always gets the biggest laugh.', hold: 3.8 },
-                { speaker: 'The Chronicle', text: 'Under cover of the laughter, Booth steps into the box and fires a single shot. He leaps to the stage, breaks his leg, and shouts "Sic semper tyrannis!" before escaping into the night.', hold: 4 },
+                { speaker: 'The Chronicle', text: '10:15 p.m. Lincoln’s guard has left his post. On stage, an actor delivers the biggest laugh of the night.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'As the audience laughs, Booth steps into the presidential box. A shot cuts through the theatre.', hold: 4 },
                 { speaker: 'The Chronicle', text: 'Abraham Lincoln dies at 7:22 the next morning, in a boarding house across the street. "Now he belongs to the ages," says the Secretary of War.', hold: 3.8 },
             ],
         },
@@ -843,13 +833,9 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'grant-comes',
             environment: 'fords-theatre',
             next: 'ending',
-            cast: [
-                { id: 'lincoln', position: [-3.8, 0, -5], facing: 0.2, pose: 'idle' },
-                { id: 'grant', position: [3.8, 0, -5], facing: -0.3, pose: 'command' },
-            ],
             shots: [
-                { path: [[0, 10.5, 26], [8, 6, 4]], lookPath: [[22, 8, -14]], duration: 7 },
-                { path: [[8, 6, 4], [0, 5, 18]], lookPath: [[0, 4, -5]], duration: 7 },
+                { path: [[1.7, 7.3, 5.6], [3.5, 7.1, 2.8]], lookPath: [[12.5, 7.4, -5.7]], duration: 5, fov: 49 },
+                { path: [[3.5, 7.1, 2.8], [4.2, 7.1, 0.7]], lookPath: [[12.3, 7.45, -8.2]], duration: 5, fov: 49 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Four cavalry troopers stand in the corridor outside the box all evening. Booth arrives at ten, sees them, and walks back out into Tenth Street.', hold: 3.8 },
@@ -862,13 +848,12 @@ export const lincolnEraScript: ExperienceScript = {
             id: 'stayed-home',
             environment: 'washington-1861',
             next: 'ending',
-            cast: [{ id: 'lincoln', position: [-51.5, 0, 88.5], facing: 0.9, pose: 'think' }],
             shots: [
-                { path: [[-20, 8, 120], [-36, 5, 98]], lookPath: [[-51, 5, 88]], duration: 8 },
-                { path: [[-36, 5, 98], [-20, 30, 140]], lookPath: [[-70, 10, 70]], duration: 7 },
+                { path: [[-50, 8.5, 108.5], [-49.2, 7.4, 106.5]], lookPath: [[-56.8, 5.15, 89.9]], duration: 5, fov: 49 },
+                { path: [[-49.2, 7.4, 106.5], [-49.6, 6.5, 103]], lookPath: [[-56.8, 4, 91.3]], duration: 5, fov: 49 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'Booth waits outside Ford\'s Theatre for a carriage that never comes. Edwin Stanton\'s detectives, already watching his friends, arrest him at his boarding house two days later.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'Washington · That evening. The presidential carriage never comes to Ford’s Theatre. Booth is arrested two days later.', hold: 3.8 },
                 { speaker: 'The Chronicle', text: 'Abraham Lincoln wakes up the next morning, eats his usual breakfast of one egg and a cup of coffee, and goes back to work on the peace.', hold: 3.6 },
             ],
         },
@@ -991,7 +976,7 @@ export const lincolnEraScript: ExperienceScript = {
             epilogue: [
                 { text: 'The Union is saved and slavery is abolished by the Thirteenth Amendment in December 1865. Lincoln does not live to see it.', hold: 3.6 },
                 { text: 'Andrew Johnson lets the old Southern leaders back into power, and the promise of Reconstruction collapses into a century of Jim Crow.', hold: 3.6 },
-                { text: 'This is the reality you are reading this in. It took until the 1960s for the country to begin keeping the promise Lincoln made at Gettysburg.', hold: 3.6 },
+                { text: 'A century later, the civil rights movement wins federal laws that put the promise of equal citizenship back into practice.', hold: 3.6 },
             ],
         },
     ],
