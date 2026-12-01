@@ -1,30 +1,256 @@
-.lenin-council{position:absolute;inset:auto max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) auto;width:min(620px,calc(100% - 40px));color:#f0e9d9;font-family:Inter,system-ui,sans-serif;pointer-events:none!important;z-index:35}
-.lenin-caption{font-size:10px;letter-spacing:.12em;line-height:1.6;text-align:right;color:#f5e1bd;text-shadow:0 1px 4px #000;margin:0 4px 9px;padding:3px 6px;background:#13202cce;border-radius:4px}
-.lenin-panel{pointer-events:auto;border:1px solid #bba07566;border-radius:16px;background:linear-gradient(140deg,#202b32f5,#101c26f5);box-shadow:0 16px 60px #0008;max-height:66dvh;overflow:auto;overscroll-behavior:contain;padding:22px;scrollbar-color:#ae895a #1b2932}
-.lenin-eyebrow{color:#e1b978;font-size:11px;letter-spacing:.13em;text-transform:uppercase;margin:0 0 10px}
-.lenin-panel h2{font:500 clamp(16px,2.4vw,21px)/1.45 Georgia,serif;margin:0 0 14px}
-.lenin-hint{font-size:12px;color:#b7c5cd;margin:0 0 15px}
-.lenin-options{display:grid;gap:9px}
-.lenin-council button{min-height:48px;touch-action:manipulation;font:inherit;cursor:pointer;color:inherit;border:1px solid #b6c1c52e;border-radius:9px;background:#aab5b509;text-align:left;padding:13px;transition:background .15s,border-color .15s}
-.lenin-options button{display:flex;align-items:center;gap:13px;width:100%}
-.lenin-options button>span:last-child{margin-left:auto}
-.lenin-options strong{display:block;font-size:14px;font-weight:600;line-height:1.4}
-.lenin-options small{display:block;font-size:12px;line-height:1.5;color:#bbc7cf;margin-top:5px}
-.lenin-number{color:#d7b17b;font:16px Georgia,serif;min-width:25px}
-.lenin-council button:hover{background:#c0a57819;border-color:#d7b17b88}
-.lenin-council button:focus-visible{outline:3px solid #f5d99c;outline-offset:3px}
-.lenin-panel h3{font:22px/1.3 Georgia,serif;margin:8px 0 12px}
-.lenin-panel article>p{color:#cbd4d8;font-size:14px;line-height:1.7;margin-bottom:18px}
-.lenin-actions{display:flex;gap:9px;flex-wrap:wrap}
-.lenin-actions button{flex:1;text-align:center;font-size:13px}
-.lenin-actions .lenin-primary{background:#d6b079;color:#17242d;border-color:#e5c894;font-weight:700}
-.lenin-commitments{display:flex;flex-direction:column;gap:4px;font-size:11px;line-height:1.5;border-left:2px solid #c6a16d;padding:7px 11px;margin:0 0 17px;background:#c6a16d08;color:#bccbd3}
-.lenin-commitments strong{color:#e5cfaa;font-weight:500}
-.lenin-overlay .experience-stats{right:12px;top:70px;transform:scale(.85);transform-origin:top right;pointer-events:none!important}
-@media(max-width:600px){.lenin-council{inset:auto 10px max(10px,env(safe-area-inset-bottom)) 10px;width:auto}.lenin-panel{padding:16px;max-height:61dvh;border-radius:13px}.lenin-caption{font-size:9px;letter-spacing:.04em}.lenin-options button{padding:11px}.lenin-commitments{font-size:10px}.lenin-overlay .experience-stats{transform:scale(.72)}}
-@media(max-height:500px){.lenin-council{width:57%;right:10px;bottom:10px}.lenin-panel{max-height:79dvh;padding:13px}.lenin-panel h2{font-size:15px}.lenin-caption{display:none}.lenin-overlay .experience-stats{left:5px;right:auto;top:80px;transform-origin:top left}}
-@media(prefers-reduced-motion:reduce){.lenin-council button{transition:none}}
-.lenin-overlay .experience-ending{overflow-y:auto;justify-content:flex-start;padding-top:max(40px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain}
-@media(max-height:500px){.lenin-overlay .experience-ending{padding-top:20px}.lenin-overlay .experience-ending>span{font-size:24px}.lenin-overlay .experience-ending h1{font-size:26px}}
-.lenin-render-fallback{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 25%,#4d6168,#233742 48%,#10212e)}
-.lenin-render-fallback p{position:absolute;top:max(18px,env(safe-area-inset-top));right:16px;max-width:min(440px,45vw);margin:0;color:#b9cad0;font:11px/1.5 system-ui,sans-serif;text-align:right;pointer-events:none}
+.lenin-canvas,
+.lenin-render-fallback {
+    position: absolute;
+    inset: 0;
+}
+
+.lenin-render-fallback {
+    background: linear-gradient(100deg, #19303c48, #171f27d9),
+        url('/images/chapters/lenin-revolution/main.png') center 40% / cover;
+    pointer-events: none;
+}
+
+.mv-experience:has(.lenin-canvas, .lenin-render-fallback) .lenin-overlay > :not(.experience-sound):not(.lenin-council) {
+    display: none;
+}
+
+
+.mv-experience[data-phase="loading"] .lenin-overlay > div:has(> h1) > p:first-child {
+    text-align: center;
+    text-wrap: balance;
+    padding-inline: 1.25rem;
+    letter-spacing: .22em;
+}
+
+.mv-experience[data-phase="loading"] .lenin-overlay > div > h1 + p {
+    display: none;
+}
+
+.lenin-council {
+    --lenin-ink: #31241e;
+    --lenin-brown: #584336;
+    --lenin-red: #772f2c;
+    --lenin-paper: #efe1c5;
+    position: absolute;
+    inset: auto max(25px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) auto;
+    z-index: 42;
+    width: min(420px, 41vw);
+    color: var(--lenin-ink);
+    font-family: system-ui, sans-serif;
+    pointer-events: none !important;
+}
+
+.lenin-panel {
+    max-height: min(80dvh, 690px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    pointer-events: auto;
+    padding: clamp(17px, 2.2vw, 29px);
+    border: 1px solid #d5bc96;
+    border-top: 4px solid var(--lenin-red);
+    border-radius: 3px;
+    background: linear-gradient(135deg, #fff4d82b, #ad765719), var(--lenin-paper);
+    box-shadow: 0 16px 50px #251c1c66;
+    scrollbar-width: thin;
+    scrollbar-color: #a37b60 #e5d2b1;
+}
+
+.lenin-council h1,
+.lenin-council h2 {
+    margin: 0;
+    font-family: Georgia, 'Noto Serif KR', serif;
+    font-weight: 600;
+    line-height: 1.11;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+}
+
+.lenin-council h1 { font-size: clamp(29px, 3.8vw, 52px); }
+.lenin-council h2 { font-size: clamp(23px, 2.3vw, 32px); }
+.lenin-council h1:focus,
+.lenin-council h2:focus { outline: none; }
+
+.lenin-eyebrow {
+    margin: 0 0 8px;
+    color: #702e2c;
+    font-weight: 720;
+    font-size: .69rem;
+    letter-spacing: .095em;
+    text-transform: uppercase;
+    line-height: 1.35;
+}
+
+.lenin-description {
+    margin: 10px 0 14px;
+    font-size: .94rem;
+    color: var(--lenin-brown);
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.lenin-council button {
+    min-width: 0;
+    min-height: 42px;
+    touch-action: manipulation;
+    font: inherit;
+    font-size: .86rem;
+    cursor: pointer;
+    text-align: left;
+}
+
+.lenin-council button:focus-visible,
+.lenin-replays summary:focus-visible {
+    outline: 2px solid #823a32;
+    outline-offset: 3px;
+}
+
+.lenin-council .lenin-primary,
+.lenin-secondary {
+    display: inline-flex;
+    gap: .6rem;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding: 9px 13px;
+    font-weight: 680;
+    line-height: 1.26;
+}
+
+.lenin-council .lenin-primary { color: #fff2d9; background: var(--lenin-red); }
+.lenin-council .lenin-primary:hover { background: #5f2220; }
+.lenin-council .lenin-secondary { color: var(--lenin-ink); border-color: #a98c6d; }
+.lenin-council .lenin-secondary:hover { background: #d1ac7a3b; }
+
+.lenin-options,
+.lenin-places { display: grid; }
+
+.lenin-options { border-bottom: 1px solid #c6ad8b; }
+.lenin-places { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.lenin-destination { grid-column: 1 / -1; }
+
+.lenin-council .lenin-place,
+.lenin-council .lenin-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 9px;
+    color: var(--lenin-ink);
+    padding: 9px 7px;
+    line-height: 1.22;
+}
+
+.lenin-council .lenin-place { border: 1px solid #c9b18d; border-radius: 2px; padding-inline: 9px; }
+.lenin-council .lenin-option { border-top: 1px solid #c6ad8b; }
+.lenin-council .lenin-place:hover,
+.lenin-council .lenin-option:hover { background: #d1ab744a; }
+
+.lenin-option strong { display: inline; font-weight: 715; }
+.lenin-tradeoff {
+    display: block;
+    margin-top: 3px;
+    font-size: .77rem;
+    line-height: 1.38;
+    color: var(--lenin-brown);
+}
+
+.lenin-historical {
+    display: inline-block;
+    color: #752e2b;
+    margin-inline-start: .53em;
+    font-size: .69rem;
+    font-weight: 720;
+}
+
+.lenin-row-end { flex: none; color: #753934; }
+.lenin-destination .lenin-row-end { color: inherit; }
+
+.lenin-actions { display: flex; gap: 9px; }
+.lenin-actions button { flex: 1 1 0; }
+.lenin-actions .lenin-primary { flex-grow: 1.28; }
+
+.lenin-opening { bottom: max(8dvh, env(safe-area-inset-bottom)); width: min(500px, 46vw); }
+.lenin-opening .lenin-description { margin-block: 16px 21px; }
+.lenin-narration .lenin-description { margin-bottom: 15px; }
+
+.lenin-caption-copy {
+    animation: lenin-appear 220ms ease-out both;
+}
+
+@keyframes lenin-appear {
+    from { opacity: .65; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.lenin-outcome { width: min(455px, 43vw); }
+.lenin-outcome h1 { font-size: clamp(27px, 3.1vw, 45px); }
+.lenin-outcome .lenin-panel { border-top-color: var(--lenin-ending-accent, var(--lenin-red)); }
+.lenin-outcome-coalition { --lenin-ending-accent: #626248; }
+.lenin-outcome-assembly { --lenin-ending-accent: #56685f; }
+.lenin-outcome-limited { --lenin-ending-accent: #64573d; }
+.lenin-outcome-brittle { --lenin-ending-accent: #636c72; }
+
+.lenin-decisions {
+    border-top: 1px solid #bca382;
+    padding-top: 9px;
+    margin-top: 11px;
+    margin-bottom: 15px;
+}
+
+.lenin-decisions ul,
+.lenin-replays ul { list-style: none; padding: 0; margin: 0; }
+.lenin-decisions li,
+.lenin-replays li { color: var(--lenin-brown); font-size: .8rem; line-height: 1.34; }
+.lenin-decisions li + li,
+.lenin-replays li + li { margin-top: 5px; }
+.lenin-decisions li::before { content: '—'; margin-right: .5em; color: #803a32; }
+.lenin-replays { margin-top: 11px; font-size: .77rem; color: var(--lenin-brown); }
+.lenin-replays summary { padding: 4px 2px; cursor: pointer; }
+.lenin-replays ul { padding-top: 5px; }
+.lenin-replay-links { display: grid; gap: 5px; margin-top: 9px; }
+
+.lenin-cast-name {
+    position: absolute;
+    bottom: max(8vh, env(safe-area-inset-bottom));
+    left: 9vw;
+    z-index: 15;
+    display: grid;
+    gap: 2px;
+    color: #f7e8c8;
+    background: #332721ea;
+    border-left: 2px solid #c49d6c;
+    padding: 7px 11px;
+    font-size: .8rem;
+    line-height: 1.2;
+    pointer-events: none;
+}
+
+.lenin-cast-name span { color: #e2cdab; font-size: .68rem; }
+
+@media (orientation: portrait), (max-width: 700px) {
+    .lenin-council {
+        width: auto;
+        inset-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    .lenin-panel { max-height: 66dvh; padding: 16px; }
+    .lenin-opening .lenin-panel { text-align: center; padding-inline: 19px; }
+    .lenin-opening .lenin-eyebrow { text-wrap: balance; }
+    .lenin-description { font-size: .86rem; margin-block: 8px 11px; }
+    .lenin-option strong { font-size: .84rem; }
+    .lenin-tradeoff { font-size: .75rem; }
+    .lenin-cast-name { bottom: auto; top: max(12px, env(safe-area-inset-top)); left: auto; right: 65px; }
+}
+
+@media (orientation: landscape) and (max-height: 570px) {
+    .lenin-council { width: min(360px, 47vw); inset-inline: auto 12px; bottom: 10px; }
+    .lenin-panel { max-height: 87dvh; padding: 12px; }
+    .lenin-description { font-size: .83rem; }
+    .lenin-cast-name { bottom: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lenin-caption-copy { animation: none; }
+}
