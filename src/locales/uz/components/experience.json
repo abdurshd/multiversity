@@ -10,7 +10,7 @@
     "enter": "⚔ Solnomaga kirish"
   },
   "cinematic": {
-    "skip": "O'tkazib yuborish ▸▸"
+    "skip": "Oʻtkazib yuborish ▸▸"
   },
   "explore": {
     "continue": "Davom etish ➤",
@@ -18,11 +18,11 @@
   },
   "battle": {
     "badge": "Jang",
-    "sound_drums": "⚔ Nog'oralarni chaling",
-    "hangs": "⏸ Jang taqdiri hal bo'lmoqda",
+    "sound_drums": "⚔ Nogʻoralarni chaling",
+    "hangs": "⏸ Jang taqdiri hal boʻlmoqda",
     "abilities": {
-      "hint": "Qo'shiningizni boshqaring: buyruqlaringiz bu jang va tarix taqdirini hal qiladi",
-      "aim_hint": "Manjaniqlarni yo'naltirish uchun jang maydonini bosing · bekor qilish uchun Esc",
+      "hint": "Qoʻshiningizni boshqaring: buyruqlaringiz bu jang va tarix taqdirini hal qiladi",
+      "aim_hint": "Manjaniqlarni yoʻnaltirish uchun jang maydonini bosing · bekor qilish uchun Esc",
       "rally": {
         "label": "Jipslashtirish",
         "description": "Saflarni davolaydi, 8 soniya hujum +15%, mudofaa +20%"
@@ -36,14 +36,14 @@
         "description": "Otliqlar 7 soniya ikki barobar tez chopadi va 40% kuchliroq uradi"
       },
       "musket": {
-        "aim_hint": "To'plarni yo'naltirish uchun jang maydonini bosing · bekor qilish uchun Esc",
+        "aim_hint": "Toʻplarni yoʻnaltirish uchun jang maydonini bosing · bekor qilish uchun Esc",
         "rally": {
           "label": "Safni mustahkamla",
-          "description": "Nog'oralar chalinadi: saflar tiklanadi, 8 soniya hujum +15%, mudofaa +20%"
+          "description": "Nogʻoralar chalinadi: saflar tiklanadi, 8 soniya hujum +15%, mudofaa +20%"
         },
         "strike": {
-          "label": "To'p o'qi yomg'iri",
-          "description": "Joyni tanlang: u yerga 8 ta to'p o'qi tushadi"
+          "label": "Toʻp oʻqi yomgʻiri",
+          "description": "Joyni tanlang: u yerga 8 ta toʻp oʻqi tushadi"
         },
         "charge": {
           "label": "Nayzalarni taq",
@@ -54,7 +54,7 @@
         "aim_hint": "Artilleriya zarbasini chaqirish uchun jang maydonini bosing · bekor qilish uchun Esc",
         "rally": {
           "label": "Ofitser hushtaklari",
-          "description": "Ofitserlar askarlarni yig'adi: saflar tiklanadi, 8 soniya hujum +15%, mudofaa +20%"
+          "description": "Ofitserlar askarlarni yigʻadi: saflar tiklanadi, 8 soniya hujum +15%, mudofaa +20%"
         },
         "strike": {
           "label": "Artilleriya zarbasi",
@@ -68,8 +68,8 @@
       "ww2": {
         "aim_hint": "Havo zarbasini belgilash uchun jang maydonini bosing · bekor qilish uchun Esc",
         "rally": {
-          "label": "Sanitarlar va o'q-dori",
-          "description": "Sanitarlar va ta'minot safga yetib keladi: saflar tiklanadi, 8 soniya hujum +15%, mudofaa +20%"
+          "label": "Sanitarlar va oʻq-dori",
+          "description": "Sanitarlar va taʼminot safga yetib keladi: saflar tiklanadi, 8 soniya hujum +15%, mudofaa +20%"
         },
         "strike": {
           "label": "Havo zarbasi",
@@ -84,14 +84,14 @@
   },
   "ending": {
     "reality_takes_shape": "Haqiqat shakllanmoqda",
-    "explore_reality": "🌍 Ushbu haqiqatni o'rganing",
+    "explore_reality": "🌍 Ushbu haqiqatni oʻrganing",
     "rewrite": "↺ Tarixni qaytadan yozish",
     "back_to_chapter": "Bobga qaytish"
   },
   "page": {
     "unavailable_title": "Bu solnoma hali yozilmoqda",
-    "unavailable_description": "Bu bob uchun chuqur 3D tajriba hali mavjud emas. Temur merosi — birinchi o'ynaladigan solnoma.",
-    "play_timur": "⚔ Temur merosini o'ynash",
+    "unavailable_description": "Bu bob uchun 3D epizod hali tayyor emas. Boshqa oʻn ikki bobda epizod allaqachon bor, Temur merosidan boshlang.",
+    "play_timur": "⚔ Temur merosini oʻynash",
     "all_chapters": "Barcha boblar",
     "exit": "← Chiqish"
   }

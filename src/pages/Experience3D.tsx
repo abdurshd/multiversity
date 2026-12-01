@@ -72,13 +72,6 @@ function HistoricalExperience3D() {
     const loadScript = useExperience((s) => s.loadScript);
     const quality = useQualityTier();
 
-    useEffect(() => {
-        if (!['timur-legacy', 'russian-empire'].includes(script?.chapterId ?? '')) return;
-        const previous = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        return () => { document.body.style.overflow = previous; };
-    }, [script]);
-
     // ?beat=<id> opens the episode straight at one scene (handy for authoring and sharing)
     const [searchParams] = useSearchParams();
     const startBeat = searchParams.get('beat');
@@ -99,7 +92,7 @@ function HistoricalExperience3D() {
                 <p className="text-slate-500 dark:text-slate-400 mt-2 max-w-md">
                     {t('page.unavailable_description', {
                         defaultValue:
-                            "The immersive 3D experience for this chapter isn't available yet. Timur's Legacy is the first playable chronicle.",
+                            "The immersive 3D episode for this chapter isn't ready yet. Twelve other chapters already have one, starting with Timur's Legacy.",
                     })}
                 </p>
                 <div className="flex gap-3 mt-6">
@@ -160,6 +153,16 @@ export default function Experience3D() {
     const language = i18n.resolvedLanguage ?? i18n.language;
     const wanted = chapterId && hasExperience(chapterId) ? `${chapterId}:${language}` : 'none';
     const [loaded, setLoaded] = useState<string | null>(null);
+
+    // The episode is a fixed full-screen layer over the site; stop the page behind it from
+    // scrolling (wheel zoom and touch drags otherwise scroll the hidden footer).
+    useEffect(() => {
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.body.style.overflow = previous;
+        };
+    }, []);
 
     useEffect(() => {
         if (!chapterId || wanted === 'none') return;
