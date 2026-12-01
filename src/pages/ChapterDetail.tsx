@@ -231,6 +231,22 @@ const ChapterDetail: React.FC = () => {
                 <span>{chapter.alternativeTimelines.length} {t('common-ui:labels.alternative_timelines')}</span>
               </div>
             </div>
+
+            <div className="mt-10 flex justify-center">
+              {hasExperience(chapter.id) ? (
+                <Link
+                  to={`/experience/${chapter.id}`}
+                  className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-10 py-4 text-lg font-bold text-slate-950 shadow-2xl shadow-orange-900/40 transition-transform hover:scale-105"
+                >
+                  <PlayCircle className="w-6 h-6" />
+                  {t('pages-chapters-list:card.play')}
+                </Link>
+              ) : (
+                <span className="rounded-full border border-white/30 bg-black/30 px-6 py-3 text-sm text-slate-100">
+                  {t('pages-chapters-list:card.soon')}
+                </span>
+              )}
+            </div>
           </motion.div>
         </div>
       </section>
@@ -250,58 +266,6 @@ const ChapterDetail: React.FC = () => {
               <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
                 {getTranslation('meta.historical_context')}
               </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Simulation Hub Entry Section */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 bg-slate-800">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-8 border border-slate-700 shadow-2xl"
-          >
-            <div className="flex justify-center mb-6">
-              <div className="w-16 h-16 bg-blue-600/20 rounded-full flex items-center justify-center">
-                <PlayCircle className="w-8 h-8 text-blue-500" />
-              </div>
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-              {t('common-ui:labels.enter_simulation_hub')}
-            </h2>
-            <p className="text-base text-gray-300 mb-8 max-w-2xl mx-auto">
-              {t('common-ui:messages.dive_into_history')}
-              <br />
-              {t('common-ui:messages.test_decisions')}
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to={`/simulation/${chapter.id}?autoplay=true`}>
-                <motion.button
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full transition-all duration-300 flex items-center justify-center space-x-3 text-lg font-semibold shadow-lg shadow-blue-600/30 mx-auto"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <PlayCircle className="w-6 h-6" />
-                  <span>{t('common-ui:buttons.initialize_simulation')}</span>
-                </motion.button>
-              </Link>
-              {hasExperience(chapter.id) && (
-                <Link to={`/experience/${chapter.id}`}>
-                  <motion.button
-                    className="bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-slate-950 px-8 py-4 rounded-full transition-all duration-300 flex items-center justify-center space-x-3 text-lg font-semibold shadow-lg shadow-amber-600/30 mx-auto"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <span>⚔</span>
-                    <span>{t('common-ui:buttons.enter_3d_chronicle')}</span>
-                  </motion.button>
-                </Link>
-              )}
             </div>
           </motion.div>
         </div>

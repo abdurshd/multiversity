@@ -16,7 +16,7 @@ export function unionContinue(beatId: string): boolean {
     const s = useExperience.getState();
     if (s.script?.chapterId !== 'ussr-collapse' || s.beatId !== beatId || s.phase !== 'explore') return false;
     const b = s.script.beats[beatId];
-    if (b.kind !== 'explore' || b.hotspots.some(h => !h.advancesTo && !s.visitedHotspots.includes(h.id))) return false;
+    if (b.kind !== 'explore') return false;
     const next = b.hotspots.find(h => h.advancesTo)?.advancesTo;
     if (!next) return false;
     s.gotoBeat(next);

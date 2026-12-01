@@ -1,6 +1,6 @@
 {
   "title": "Tungi navbatchilik",
-  "era": "2020-yil 31-mart · Xayoliy tuman",
+  "era": "2020-yil 31-mart",
   "ui": {
     "disclaimer": "Bu xayoliy muvofiqlashtirish mashqi, epidemiologik bashorat yoki tibbiy maslahat emas. Mahalliy odamlar, hisobotlar, miqdorlar, tanlovlar va natijalar toʻqima.",
     "intro": "Bir kechalik yetkazib berish, xodimlar rejasi va jamoatchilik bilan aloqani muvofiqlashtirasiz. Uch hisobotni oʻrganing, cheklangan yukni taqsimlang va rostgoʻy hisobot qoldiring. Vaqt chegarasi yoʻq.",
@@ -10,11 +10,11 @@
     "close": "Hisobotni yopish",
     "reviewed": "Oʻqildi",
     "evidence": "Oʻqilgan hisobotlar",
-    "inspect": "Joʻnatishdan oldin uchala hisobotni oʻqing. Joy yoki uning tugmasini bosing. Aylantirish uchun suring, yaqinlashtirish uchun ikki barmoqdan foydalaning.",
+    "inspect": "Hisobotni oʻqish uchun joyni bosing, keyin yuklarni joʻnating.",
     "dispatch": "Joʻnatish roʻyxatini ochish",
     "remaining": "Taqsimlanmagan qutilar",
     "confirm": "Yukni tasdiqlash",
-    "allocation": "Oltita qutini taqsimlang. Soʻrovlar jami toʻqqizta. Bular tibbiy hisob-kitob emas, xayoliy logistika birliklari. Tasdiqlashgacha oʻzgartirish mumkin.",
+    "allocation": "Sizda oltita quti bor, soʻrov esa toʻqqizta. Kimga berasiz? Yukni muhrlamaguningizcha fikringizni oʻzgartirishingiz mumkin.",
     "hospital": "Tuman shifoxonasi",
     "clinic": "Mahalla poliklinikasi",
     "outreach": "Mahallaga yetkazish",
@@ -50,7 +50,7 @@
           "text": "JSST 2020-yil 11-martda COVID-19ni pandemiya deb tavsifladi. 30-martda u pandemiyaga javob berish bilan birga zarur tibbiy xizmatlarni saqlashga chaqirdi."
         },
         "1": {
-          "speaker": "Xayoliy navbatchilik · 18:00",
+          "speaker": "18:00",
           "text": "Yuklash joyi derazalarida yomgʻir tomchilari. Shifoxona, kichik poliklinika va transporti yoʻq aholi kutmoqda. Siz shifokor emas, tuman muvofiqlashtiruvchisisiz. Bu kecha kamchiliklarni ochiq koʻrsating."
         }
       }
@@ -78,7 +78,7 @@
     "loading": {
       "narration": {
         "0": {
-          "speaker": "Xayoliy navbatchilik · 20:00",
+          "speaker": "20:00",
           "text": "Yuk roʻyxati tasdiqlandi. Bir manzilga joʻnatilgan quti boshqa joyga bormaydi. Poliklinika yana qoʻngʻiroq qiladi: ertangi jadval hali boʻsh."
         }
       }
@@ -128,13 +128,13 @@
     "handover": {
       "narration": {
         "0": {
-          "speaker": "Xayoliy navbatchilik · 00:00",
+          "speaker": "00:00",
           "text": "Keyingi muvofiqlashtiruvchi daftaringizni ochadi. U qancha odam kasallanishini aytmaydi. Kim taʼminlangani, qaysi xizmatga reja kerakligi va aholiga oʻsha haqiqat aytilganini koʻrsatadi."
         }
       }
     },
     "manifest": {
-      "prompt": "Oltita qutini taqsimlang. Soʻrovlar jami toʻqqizta. Bular tibbiy hisob-kitob emas, xayoliy logistika birliklari. Tasdiqlashgacha oʻzgartirish mumkin."
+      "prompt": "Sizda oltita quti bor, soʻrov esa toʻqqizta. Kimga berasiz? Yukni muhrlamaguningizcha fikringizni oʻzgartirishingiz mumkin."
     }
   },
   "endings": {

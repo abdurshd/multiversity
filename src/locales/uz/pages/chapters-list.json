@@ -1,7 +1,7 @@
 {
   "page": {
-    "title": "Tarixiy boblar",
-    "description": "Tarixdagi 14 ta muhim lahzani oʻrganing, ularning har birida turli tanlovlar dunyomizni qanday shakllantirishi mumkinligini koʻrsatuvchi 3 ta muqobil vaqt chizigʻi mavjud."
+    "title": "Tarixdan bir lahzani tanlang",
+    "description": "Har bir lahza bu qaror. Uni oʻynang va tarix qayerga borishini koʻring."
   },
   "search": {
     "placeholder": "Boblarni, asosiy voqealarni yoki tarqalish nuqtalarini qidiring...",
@@ -27,7 +27,11 @@
   "card": {
     "key_events": "Asosiy voqealar:",
     "timelines": "{{count}} ta vaqt chizigʻi",
-    "explore": "Oʻrganish"
+    "explore": "Oʻrganish",
+    "play": "Oʻynash",
+    "soon": "Oʻyin tez orada",
+    "read": "Hikoyani oʻqish",
+    "about": "Batafsil"
   },
   "chapters": {
     "timur_legacy": {
@@ -38,7 +42,9 @@
         "Anqara jangi",
         "Xitoyga bosqinchilik",
         "Temuriylar Uygʻonishi"
-      ]
+      ],
+      "hook": "1405-yil. Temur Oʻtrorda kasal yotibdi. Saltanat qaysi tomonga yuradi?",
+      "role": "Siz Temurning maslahatchisisiz. Saltanatning keyingi yoʻlini hal qiling."
     },
     "us_independence": {
       "title": "AQSH Mustaqilligi",
@@ -48,7 +54,9 @@
         "Mustaqillik deklaratsiyasi",
         "Inqilobiy urush",
         "Konstitutsiyaviy konventsiya"
-      ]
+      ],
+      "hook": "1776-yil. Mustaqillikni eʼlon qilasizmi yoki qirol bilan soʻnggi bor kelishasizmi?",
+      "role": "Siz Amerika inqilobini Kongressdan jang maydonigacha boshqarasiz."
     },
     "french_revolution": {
       "title": "Fransuz inqilobi",
@@ -58,7 +66,9 @@
         "Bastiliyaga hujum",
         "Terror hukmronligi",
         "Napoleonning kuchi oshishi"
-      ]
+      ],
+      "hook": "1789-yil. Bastiliya qad rostlab turibdi. Hujum qilasizmi yoki yana bir bor muzokara?",
+      "role": "Siz inqilobning burilish nuqtalarini hal qilasiz: Bastiliyadan Napoleongacha."
     },
     "lincoln_era": {
       "title": "Linkoln davri",
@@ -68,7 +78,9 @@
         "Linkoln saylovi",
         "Fuqarolar urushi",
         "Ozodlik deklaratsiyasi"
-      ]
+      ],
+      "hook": "1861-yil. Janub ajralib chiqmoqda. Urushasizmi, murosa qilasizmi yoki qoʻyib yuborasizmi?",
+      "role": "Siz Avraam Linkolnsiz. Ittifoq qanday saqlanib qolishini hal qiling."
     },
     "russian_empire": {
       "title": "Rossiya imperiyasi",
@@ -78,7 +90,9 @@
         "Buyuk Pyotr",
         "Yekaterina II",
         "Qrim urushi"
-      ]
+      ],
+      "hook": "1825-yil. Polklar yangi podshoga qasamyod qilmayapti. Qorongʻi tushguncha ularni tinchlantiring.",
+      "role": "Siz qoʻzgʻolonchi zobitlar bilan yangi podsho oʻrtasida turibsiz."
     },
     "lenin_revolution": {
       "title": "Lenin inqilobi",
@@ -88,7 +102,9 @@
         "Oktyabr inqilobi",
         "Fuqarolar urushi",
         "Harbiy kommunizm"
-      ]
+      ],
+      "hook": "1917-yil. Petrograd och. Hokimiyatni kim va qanday qoʻlga oladi?",
+      "role": "Siz shaharning inqilobiy kengashidasiz. Hokimiyat qanday olinishini tanlang."
     },
     "hitler_rise": {
       "title": "Gitlerning kuchi oshishi",
@@ -98,7 +114,8 @@
         "Pivo zali toʻntarishi",
         "Hokimiyatga kelishi",
         "Ikkinchi jahon urushi"
-      ]
+      ],
+      "hook": "1923-yil. Toʻntarish barbod boʻldi. Germaniya uning ortidagi odamni toʻxtata oladimi?"
     },
     "world_war_1": {
       "title": "Birinchi jahon urushi",
@@ -108,7 +125,9 @@
         "Gertsogning oʻldirilishi",
         "Xandaq janglar",
         "Versal shartnomasi"
-      ]
+      ],
+      "hook": "1914-yil. Sarayevoda notoʻgʻri burilish. Urushni toʻxtata olasizmi?",
+      "role": "Buyuk urushni boshlaydigan yoki toʻxtatadigan qarorlarni siz qabul qilasiz."
     },
     "world_war_2": {
       "title": "Ikkinchi jahon urushi",
@@ -118,7 +137,9 @@
         "Polshaga bosqinchilik",
         "Perl-Harbor",
         "D-kuni"
-      ]
+      ],
+      "hook": "1938-yil. Gitler Sudet oʻlkasini talab qilmoqda. Yon berasizmi yoki qatʼiy turasizmi?",
+      "role": "Ittifoqchilarning urushdagi eng muhim qarorlarini siz qabul qilasiz."
     },
     "cold_war": {
       "title": "Sovuq urush",
@@ -128,7 +149,8 @@
         "Temir parda",
         "Kuba raketa inqirozi",
         "Berlin devori"
-      ]
+      ],
+      "hook": "1962-yil. Kubada raketalar. Bitta xato qadam dunyoni yoʻq qilishi mumkin."
     },
     "ussr_collapse": {
       "title": "SSSR qulashi",
@@ -138,7 +160,9 @@
         "Gorbachyov islohotlari",
         "Avgust toʻntarishi",
         "Mustaqillik eʼlonlari"
-      ]
+      ],
+      "hook": "1991-yil. Toʻntarish barbod boʻldi. Ittifoqni saqlab qolish mumkinmi?",
+      "role": "Avgust toʻntarishidan keyin respublikalar oʻrtasida muzokara olib borasiz."
     },
     "covid_pandemic": {
       "title": "COVID-19 pandemiyasi",
@@ -148,7 +172,9 @@
         "Vuhan avj olishi",
         "Global karantinlar",
         "Vaktsina poygasi"
-      ]
+      ],
+      "hook": "2020-yil. Shahar karantinda. Birinchi navbatda kimga yordam beriladi?",
+      "role": "Pandemiya boshlangan kechada shahar tumanini boshqarasiz."
     },
     "ai_revolution": {
       "title": "AI inqilobi",
@@ -158,7 +184,9 @@
         "GPT-4 ning chiqarilishi",
         "AGI yutuqlari",
         "Tartibga solish munozaralari"
-      ]
+      ],
+      "hook": "2032-yil. Kuchli sunʼiy intellekt tayyor. Uni chiqarasizmi?",
+      "role": "Yangi sunʼiy intellekt ommaga chiqarilishini hal qiladigan komissiyani boshqarasiz."
     },
     "future_earth": {
       "title": "Kelajak Yer",
@@ -168,7 +196,8 @@
         "Iqlim burilish nuqtalari",
         "Koinotni mustamlaka qilish",
         "Insondan keyingi davr"
-      ]
+      ],
+      "hook": "2100-yil. Insoniyat nimaga aylanadi?"
     },
     "korea_destiny": {
       "title": "Koreya Yarim Orolining Taqdiri",
@@ -178,7 +207,9 @@
         "1945-yilgi boʻlinish",
         "Koreya urushi",
         "Iqtisodiy mo''jiza"
-      ]
+      ],
+      "hook": "1945-yil. Koreya ozod, lekin ikkiga boʻlingan. U bir butun qola oladimi?",
+      "role": "1945-yildan urushgacha Koreya taqdirini hal qiladigan qarorlarni siz qabul qilasiz."
     }
   },
   "bottom_section": {

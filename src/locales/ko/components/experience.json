@@ -8,11 +8,12 @@
   },
   "start": {
     "tagline": "살아 숨 쉬는 연대기. 탐험하고, 결정하고, 명령하세요 — 당신의 선택이 여러 현실 중 하나를 만들어냅니다.",
-    "enter": "⚔ 연대기 입장",
+    "enter": "시작",
     "worlds_found": "{{total}}개 세계 중 {{found}}개 발견"
   },
   "cinematic": {
-    "skip": "건너뛰기 ▸▸"
+    "skip": "건너뛰기 ▸▸",
+    "next": "클릭하여 계속"
   },
   "explore": {
     "continue": "계속 ➤",

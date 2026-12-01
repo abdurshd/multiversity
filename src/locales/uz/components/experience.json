@@ -8,11 +8,12 @@
   },
   "start": {
     "tagline": "Jonli solnoma. Kashf eting, qaror qabul qiling va boshqaring — tanlovlaringiz bir necha haqiqatdan birini yaratadi.",
-    "enter": "⚔ Solnomaga kirish",
+    "enter": "Boshlash",
     "worlds_found": "{{total}} ta olamdan {{found}} tasi topildi"
   },
   "cinematic": {
-    "skip": "Oʻtkazib yuborish ▸▸"
+    "skip": "Oʻtkazib yuborish ▸▸",
+    "next": "Davom etish uchun bosing"
   },
   "explore": {
     "continue": "Davom etish ➤",

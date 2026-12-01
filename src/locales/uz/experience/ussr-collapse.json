@@ -13,7 +13,7 @@
       }
     },
     "square": {
-      "prompt": "Avgust xabarlari · Uchalasini oʻqing",
+      "prompt": "Avgust xabarlari",
       "hotspots": {
         "mandates": {
           "label": "Respublika vakillari",
@@ -228,7 +228,7 @@
     "overview": "Umumiy koʻrinish",
     "story": "1991-yil vakil maʼlumotlari",
     "historical": "Tarixiy voqealar",
-    "simulation": "1991 · Xayoliy vakil simulyatsiyasi",
+    "simulation": "1991",
     "intro": "Ittifoq parchalanmoqda. Oʻn besh respublikani buyruq bilan kelishtirib boʻlmaydi. Xabarlarni oʻqing, fuqarolar himoyasini kelishing va vakolatingiz chegaralarini anglang. Taxminan 8–12 daqiqa; besh yakun.",
     "help": "Aylantirish uchun suring, kattalashtirish uchun ikki barmoqdan yoki kamera tugmalaridan foydalaning. Tab va Enter barcha qarorlarni boshqaradi. Yigʻilish uchun barcha xabarlarni oʻqing. Kinematik sahnalar sizni kutadi.",
     "begin": "Maʼlumotlarni oʻrganish",

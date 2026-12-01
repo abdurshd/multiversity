@@ -1,6 +1,6 @@
 {
   "title": "The Night Shift",
-  "era": "31 March 2020 · Fictional district",
+  "era": "31 March 2020",
   "ui": {
     "disclaimer": "An invented coordination exercise, not an epidemiological forecast or medical advice. All local people, reports, quantities, trade-offs and outcomes are fictional.",
     "intro": "You coordinate one night of deliveries, staff planning and public communication. Inspect three reports, pack a limited shipment and leave an honest handover. No time limit.",
@@ -10,11 +10,11 @@
     "close": "Close report",
     "reviewed": "Reviewed",
     "evidence": "Reports reviewed",
-    "inspect": "Read all three reports before dispatch. Tap a location or its button. Drag to orbit; pinch to zoom.",
+    "inspect": "Tap a place to read its report, then send the supplies.",
     "dispatch": "Open dispatch manifest",
     "remaining": "Unassigned crates",
     "confirm": "Seal shipment",
-    "allocation": "Assign all six crates. Requests total nine. These are fictional logistics tokens, not medical supply calculations. You can revise until sealing.",
+    "allocation": "You have six crates, but people asked for nine. Who gets them? You can change your mind until you seal the shipment.",
     "hospital": "District hospital",
     "clinic": "Neighborhood clinic",
     "outreach": "Community delivery",
@@ -50,7 +50,7 @@
           "text": "WHO characterized COVID-19 as a pandemic on 11 March 2020. On 30 March it called for maintaining essential health services alongside the response."
         },
         "1": {
-          "speaker": "Fictional shift · 18:00",
+          "speaker": "18:00",
           "text": "Rain beads on the loading-bay windows. A hospital, a small clinic and residents without transport are waiting. You are the district coordinator, not a clinician. Tonight, make the gaps visible."
         }
       }
@@ -78,7 +78,7 @@
     "loading": {
       "narration": {
         "0": {
-          "speaker": "Fictional shift · 20:00",
+          "speaker": "20:00",
           "text": "The manifest is sealed. Every crate sent somewhere is a crate unavailable elsewhere. The clinic calls again: tomorrow’s roster is still blank."
         }
       }
@@ -128,13 +128,13 @@
     "handover": {
       "narration": {
         "0": {
-          "speaker": "Fictional shift · 00:00",
+          "speaker": "00:00",
           "text": "The next coordinator opens your notebook. It cannot tell them how many people will fall ill. It can tell them who was supplied, which services still need a plan and whether the public heard the same truth."
         }
       }
     },
     "manifest": {
-      "prompt": "Assign all six crates. Requests total nine. These are fictional logistics tokens, not medical supply calculations. You can revise until sealing."
+      "prompt": "You have six crates, but people asked for nine. Who gets them? You can change your mind until you seal the shipment."
     }
   },
   "endings": {

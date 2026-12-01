@@ -8,11 +8,12 @@
   },
   "start": {
     "tagline": "A living chronicle. Explore, decide, and command — your choices will carve one of several realities.",
-    "enter": "⚔ Enter the Chronicle",
+    "enter": "Start",
     "worlds_found": "{{found}} of {{total}} worlds discovered"
   },
   "cinematic": {
-    "skip": "Skip ▸▸"
+    "skip": "Skip ▸▸",
+    "next": "Click to continue"
   },
   "explore": {
     "continue": "Continue ➤",

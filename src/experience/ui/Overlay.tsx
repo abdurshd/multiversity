@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useCurrentBeat, useExperience } from '../store';
-import type { StatEffects, StatKey, TacticalOption } from '../types';
+import type { TacticalOption } from '../types';
 import { ABILITIES, type AbilityId, applyModifier, triggerAbility, useBattleHud } from '../battle/battleSim';
 import { simRef } from '../battle/BattleView';
 import { RussianEmpireOverlay } from '../russia/RussianEmpireOverlay';
@@ -12,7 +12,6 @@ import { TimurExplore } from './TimurExplore';
 import { LeninCouncil } from './LeninCouncil';
 import { HistoryEchoBanner, MultiversePanel, SoundDirector, SoundToggle, WorldsFoundLine } from './GameLayer';
 import { sound } from '../audio/sound';
-import { divergence } from '../store';
 
 // ─── Typewriter ────────────────────────────────────────────────────────────
 function useTypewriter(text: string, speed = 22) {
@@ -35,84 +34,21 @@ function useTypewriter(text: string, speed = 22) {
     return { shown, done: shown.length >= text.length };
 }
 
-const STAT_META: Record<StatKey, { label: string; icon: string }> = {
-    chaos: { label: 'Chaos', icon: '🌪' },
-    freedom: { label: 'Freedom', icon: '🕊' },
-    diplomacy: { label: 'Diplomacy', icon: '🤝' },
-    strength: { label: 'Strength', icon: '⚔️' },
-};
-
-function EffectBadges({ effects }: { effects?: StatEffects }) {
-    const { t } = useTranslation('components-experience');
-    if (!effects) return null;
-    return (
-        <div className="flex flex-wrap gap-1.5 mt-2">
-            {(Object.entries(effects) as [StatKey, number][]).map(([k, v]) => (
-                <span
-                    key={k}
-                    className={`text-[11px] px-2 py-0.5 rounded-full border ${
-                        v >= 0
-                            ? 'border-emerald-400/40 text-emerald-300 bg-emerald-500/10'
-                            : 'border-rose-400/40 text-rose-300 bg-rose-500/10'
-                    }`}
-                >
-                    {STAT_META[k].icon} {t(`stats.${k}`, { defaultValue: STAT_META[k].label })} {v >= 0 ? `+${v}` : v}
-                </span>
-            ))}
-        </div>
-    );
-}
-
-// ─── Stats bar ─────────────────────────────────────────────────────────────
-function StatsBar() {
-    const { t } = useTranslation('components-experience');
-    const stats = useExperience((s) => s.stats);
-    const decisions = useExperience((s) => s.decisions);
-    const drift = divergence(decisions);
-    return (
-        <div className="experience-stats absolute top-4 right-4 z-30 flex gap-3 px-4 py-2 rounded-xl bg-slate-950/70 backdrop-blur border border-amber-200/15 pointer-events-none">
-            {(Object.keys(stats) as StatKey[]).map((k) => (
-                <div key={k} className="flex flex-col items-center w-14 md:w-auto md:min-w-14 md:whitespace-nowrap">
-                    <span className="text-[10px] uppercase tracking-wider text-amber-100/60">
-                        {STAT_META[k].icon} {t(`stats.${k}`, { defaultValue: STAT_META[k].label })}
-                    </span>
-                    <div className="w-full h-1.5 mt-1 rounded bg-slate-700/70 overflow-hidden">
-                        <div
-                            className="h-full rounded bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-700"
-                            style={{ width: `${stats[k]}%` }}
-                        />
-                    </div>
-                </div>
-            ))}
-            <div className="flex flex-col items-center w-14 md:w-auto md:min-w-14 md:whitespace-nowrap" title={t('ending.divergence', { defaultValue: 'Divergence from real history' })}>
-                <span className="text-[10px] uppercase tracking-wider text-violet-200/80">
-                    🌀 {t('stats.divergence', { defaultValue: 'Divergence' })}
-                </span>
-                <div className="w-full h-1.5 mt-1 rounded bg-slate-700/70 overflow-hidden">
-                    <div
-                        className="h-full rounded bg-gradient-to-r from-fuchsia-500 to-violet-500 transition-all duration-700"
-                        style={{ width: `${drift}%` }}
-                    />
-                </div>
-            </div>
-        </div>
-    );
-}
-
 // ─── Loading / title screen ───────────────────────────────────────────────
 function StartScreen() {
-    const { t } = useTranslation('components-experience');
+    const { t } = useTranslation(['components-experience', 'pages-chapters-list']);
     const script = useExperience((s) => s.script);
     const begin = useExperience((s) => s.begin);
     if (!script) return null;
+    const roleKey = `pages-chapters-list:chapters.${script.chapterId.replace(/-/g, '_')}.role`;
     return (
         <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-slate-950/80 backdrop-blur-sm">
             <p className="text-amber-300/80 tracking-[0.4em] uppercase text-xs mb-4">{script.era}</p>
             <h1 className="text-4xl md:text-6xl font-bold text-amber-50 text-center px-6" style={{ fontFamily: 'Georgia, serif' }}>
                 {script.title}
             </h1>
-            <p className="text-slate-300/80 mt-4 max-w-xl text-center px-6 text-sm md:text-base">
-                {t('start.tagline', { defaultValue: 'A living chronicle. Explore, decide, and command — your choices will carve one of several realities.' })}
+            <p className="text-slate-100 mt-5 max-w-xl text-center px-6 text-base md:text-xl">
+                {t(roleKey, { defaultValue: t('start.tagline') })}
             </p>
             <WorldsFoundLine />
             <button
@@ -121,9 +57,10 @@ function StartScreen() {
                     sound.cue('choose');
                     begin();
                 }}
-                className="mt-10 px-10 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-semibold text-lg shadow-xl shadow-amber-900/40 hover:scale-105 transition-transform"
+                autoFocus
+                className="mt-10 px-12 py-4 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-bold text-xl shadow-xl shadow-amber-900/40 hover:scale-105 transition-transform"
             >
-                {t('start.enter', { defaultValue: '⚔ Enter the Chronicle' })}
+                ▶ {t('start.enter')}
             </button>
         </div>
     );
@@ -137,7 +74,7 @@ function CinematicOverlay() {
     const advance = useExperience((s) => s.advanceNarration);
     const skip = useExperience((s) => s.skipCinematic);
     const line = beat?.kind === 'cinematic' ? beat.narration[narrationIndex] : undefined;
-    const { shown, done } = useTypewriter(line?.text ?? '');
+    const { shown, done } = useTypewriter(line?.text ?? '', 14);
 
     // auto-advance after the line's hold time
     useEffect(() => {
@@ -170,6 +107,9 @@ function CinematicOverlay() {
                         {shown}
                         {!done && <span className="animate-pulse">▌</span>}
                     </p>
+                    <p className={`mt-2 text-right text-xs text-amber-200/70 transition-opacity ${done ? 'opacity-100 animate-pulse' : 'opacity-0'}`}>
+                        {t('cinematic.next')} ▸
+                    </p>
                 </div>
             </div>
         </>
@@ -183,14 +123,58 @@ function ExploreOverlay() {
     const activeHotspotId = useExperience((s) => s.activeHotspotId);
     const openHotspot = useExperience((s) => s.openHotspot);
     const choose = useExperience((s) => s.choose);
+    const visited = useExperience((s) => s.visitedHotspots);
+    const visit = useExperience((s) => s.visitHotspot);
     if (beat?.kind !== 'explore') return null;
     const hotspot = beat.hotspots.find((h) => h.id === activeHotspotId);
+    // the one place that moves the story becomes the main button; the rest are optional looks
+    const next = beat.hotspots.find((h) => h.advancesTo);
+    const optional = beat.hotspots.filter((h) => !h.advancesTo);
 
     return (
         <>
             <div className="experience-prompt absolute top-20 left-1/2 -translate-x-1/2 z-30 w-max max-w-[min(92vw,42rem)] px-5 py-2 rounded-2xl bg-slate-950/70 backdrop-blur border border-amber-200/15 text-amber-100/90 text-sm text-center leading-snug pointer-events-none">
-                🧭 {beat.prompt}
+                {beat.prompt}
             </div>
+            {!hotspot && (
+                <div className="experience-explore-bar absolute bottom-5 inset-x-0 z-30 flex flex-col items-center gap-3 px-4">
+                    {optional.length > 0 && (
+                        <div className="flex flex-wrap justify-center gap-2">
+                            {optional.map((h) => (
+                                <button
+                                    key={h.id}
+                                    type="button"
+                                    onClick={() => {
+                                        sound.cue('tap');
+                                        visit(h.id);
+                                        openHotspot(h.id);
+                                    }}
+                                    className={`rounded-full border px-3.5 py-1.5 text-sm backdrop-blur transition-colors ${
+                                        visited.includes(h.id)
+                                            ? 'border-slate-500/40 bg-slate-900/60 text-slate-400'
+                                            : 'border-amber-200/30 bg-slate-950/70 text-amber-50 hover:bg-slate-800/80'
+                                    }`}
+                                >
+                                    {h.icon} {h.label}
+                                    {visited.includes(h.id) && ' ✓'}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                    {next && (
+                        <button
+                            type="button"
+                            onClick={() => {
+                                sound.cue('choose');
+                                choose(next.effects, undefined, next.advancesTo!);
+                            }}
+                            className="rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-8 py-3.5 text-lg font-bold text-slate-950 shadow-2xl shadow-orange-900/50 ring-4 ring-amber-400/30 animate-[pulse_2.4s_ease-in-out_infinite] hover:scale-105 transition-transform"
+                        >
+                            {next.label} →
+                        </button>
+                    )}
+                </div>
+            )}
             {hotspot && (
                 <div className="absolute bottom-6 inset-x-0 z-30 flex justify-center px-6">
                     <div className="max-w-xl w-full rounded-2xl bg-slate-950/85 backdrop-blur border border-amber-200/20 p-5 shadow-2xl">
@@ -207,7 +191,6 @@ function ExploreOverlay() {
                             </button>
                         </div>
                         <p className="text-slate-200/85 text-sm mt-2 leading-relaxed">{hotspot.description}</p>
-                        <EffectBadges effects={hotspot.effects} />
                         {hotspot.advancesTo && (
                             <button
                                 onClick={() => {
@@ -256,7 +239,6 @@ function ChoiceOverlay() {
                                 {o.icon} {o.label}
                             </p>
                             <p className="text-slate-300/80 text-sm mt-1.5 leading-snug">{o.description}</p>
-                            <EffectBadges effects={o.effects} />
                         </button>
                     ))}
                 </div>
@@ -351,7 +333,6 @@ function BattleOverlay() {
                                 >
                                     <p className="text-amber-200 font-semibold text-sm">{o.icon} {o.label}</p>
                                     <p className="text-slate-300/75 text-xs mt-1 leading-snug">{o.description}</p>
-                                    <EffectBadges effects={o.effects} />
                                 </button>
                             ))}
                         </div>
@@ -471,7 +452,6 @@ function EndingOverlay() {
     const { t } = useTranslation('components-experience');
     const ending = useExperience((s) => s.ending);
     const script = useExperience((s) => s.script);
-    const stats = useExperience((s) => s.stats);
     const reset = useExperience((s) => s.reset);
     const [lineIdx, setLineIdx] = useState(0);
     const line = ending?.epilogue[lineIdx];
@@ -512,13 +492,6 @@ function EndingOverlay() {
                     {shown}
                     {!done && <span className="animate-pulse">▌</span>}
                 </p>
-            </div>
-            <div className="flex gap-3 mt-4 pointer-events-none">
-                {(Object.keys(stats) as StatKey[]).map((k) => (
-                    <span key={k} className="text-xs text-slate-300/70">
-                        {STAT_META[k].icon} {stats[k]}
-                    </span>
-                ))}
             </div>
             <div className={`flex flex-wrap justify-center gap-3 mt-8 transition-opacity duration-700 ${finished ? 'opacity-100' : 'opacity-40'}`}>
                 {ending.linkedTimelineId && (
@@ -569,7 +542,6 @@ export function ExperienceOverlay() {
             <SoundDirector />
             <SoundToggle />
             <HistoryEchoBanner />
-            {phase !== 'loading' && phase !== 'ending' && <StatsBar />}
             {phase === 'loading' && <StartScreen />}
             {phase === 'cinematic' && <CinematicOverlay />}
             {phase === 'explore' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : timur ? <TimurExplore /> : <ExploreOverlay />)}

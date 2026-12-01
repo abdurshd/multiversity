@@ -1,11 +1,11 @@
 {
   "title": "The Release Room",
-  "era": "2032 · A fictional near-future exercise",
+  "era": "2032",
   "beats": {
     "arrival": {
       "narration": [
         {
-          "speaker": "FICTIONAL SCENARIO",
+          "speaker": "MERIDIAN · 2032",
           "text": "2032. At the fictional Meridian research cooperative, a public-service assistant is approaching release. You chair the readiness review. This is not a forecast or a claim about any real AI product."
         },
         {
@@ -15,7 +15,7 @@
       ]
     },
     "evidence": {
-      "prompt": "Visit all three review stations. Read the finding, not just the headline.",
+      "prompt": "Visit the three stations to see what the tests found.",
       "hotspots": {
         "eval": {
           "label": "Evaluation lab",
@@ -216,7 +216,7 @@
   },
   "ui": {
     "exit": "Exit",
-    "fiction": "Fictional exercise",
+    "fiction": "2032",
     "language": "Language",
     "progress": "Review progress",
     "reviewDesk": "Release review desk",
@@ -237,7 +237,7 @@
     "reviewed": "Recorded",
     "locked": "Prior step required",
     "inspect": "Inspect",
-    "reviewCount": "{{count}} / 3 findings recorded. All three are required.",
+    "reviewCount": "{{count}} / 3 findings recorded",
     "continue": "Continue to decision",
     "decision": "Decision record",
     "commit": "Confirm this decision",

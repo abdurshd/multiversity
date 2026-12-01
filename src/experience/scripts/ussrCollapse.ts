@@ -80,7 +80,7 @@ export const ussrCollapseScript: ExperienceScript = {
           -8
         ]
       },
-      "prompt": "August dispatches · Read all three",
+      "prompt": "August dispatches",
       "hotspots": [
         {
           "id": "mandates",

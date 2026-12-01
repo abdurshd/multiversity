@@ -134,11 +134,6 @@ export default function AiExperience() {
     beat?.kind === "explore"
       ? beat.hotspots.find((h) => h.id === state.activeHotspotId)
       : null;
-  const complete =
-    beat?.kind === "explore" &&
-    beat.hotspots.every((h) =>
-      state.visitedHotspots.includes(`${beat.id}:${h.id}`),
-    );
   const choice =
     beat?.kind === "choice"
       ? beat.options.find((o) => `${beat.id}:${o.id}` === selected)
@@ -250,7 +245,6 @@ export default function AiExperience() {
               {state.script.title}
             </h1>
             <p>{tr("intro")}</p>
-            <p className="ai-notice">{tr("disclaimer")}</p>
             <div className="ai-facts">
               <span>{tr("duration")}</span>
               <span>{tr("noTimer")}</span>
@@ -362,7 +356,6 @@ export default function AiExperience() {
                 </p>
                 <button
                   className="ai-primary"
-                  disabled={!complete}
                   onClick={() => finishAiReview(beat.id)}
                 >
                   {tr("continue")} →
