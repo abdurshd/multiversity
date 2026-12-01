@@ -841,7 +841,7 @@ export function HeroCharacter({
                     >
                         {def.name}
                     </div>
-                    <div className="mt-0.5 rounded-full bg-slate-950/70 px-2 text-[10px] text-amber-100/90">{def.role}</div>
+                    <div className="mt-0.5 max-w-[13rem] whitespace-normal rounded-lg bg-slate-950/70 px-2 text-center text-[10px] leading-tight text-amber-100/90">{def.role}</div>
                 </div>
             </Html>
         </group>
