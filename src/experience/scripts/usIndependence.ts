@@ -269,7 +269,7 @@ export const usIndependenceScript: ExperienceScript = {
             camera: { position: [16, 9, 20], target: [1, 4, -9] },
             options: [
                 {
-                    id: 'declare',
+                    id: 'declare', historical: true,
                     label: 'Declare Independence',
                     icon: '📜',
                     description:
@@ -393,7 +393,7 @@ export const usIndependenceScript: ExperienceScript = {
             camera: { position: [24, 12, 50], target: [-2, 4, 18] },
             options: [
                 {
-                    id: 'steuben',
+                    id: 'steuben', historical: true,
                     label: 'Drill, Inoculate, Endure',
                     icon: '🥁',
                     description:
@@ -533,7 +533,7 @@ export const usIndependenceScript: ExperienceScript = {
             camera: { position: [20, 10, 36], target: [-1, 5, -8] },
             options: [
                 {
-                    id: 'equal-alliance',
+                    id: 'equal-alliance', historical: true,
                     label: 'An Alliance of Equals',
                     icon: '🤝',
                     description:
@@ -648,7 +648,7 @@ export const usIndependenceScript: ExperienceScript = {
             camera: { position: [16, 9, 20], target: [1, 4, -8] },
             options: [
                 {
-                    id: 'constitution',
+                    id: 'constitution', historical: true,
                     label: 'A Strong Federal Constitution',
                     icon: '⚖️',
                     description:
@@ -704,7 +704,7 @@ export const usIndependenceScript: ExperienceScript = {
             ],
         },
         {
-            id: 'united-states',
+            id: 'united-states', historical: true,
             title: 'A More Perfect Union',
             subtitle: 'The history you know, and what it cost',
             icon: '🇺🇸',

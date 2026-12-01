@@ -3,11 +3,13 @@
     "chaos": "혼돈",
     "freedom": "자유",
     "diplomacy": "외교",
-    "strength": "힘"
+    "strength": "힘",
+    "divergence": "분기도"
   },
   "start": {
     "tagline": "살아 숨 쉬는 연대기. 탐험하고, 결정하고, 명령하세요 — 당신의 선택이 여러 현실 중 하나를 만들어냅니다.",
-    "enter": "⚔ 연대기 입장"
+    "enter": "⚔ 연대기 입장",
+    "worlds_found": "{{total}}개 세계 중 {{found}}개 발견"
   },
   "cinematic": {
     "skip": "건너뛰기 ▸▸"
@@ -86,7 +88,14 @@
     "reality_takes_shape": "하나의 현실이 형성됩니다",
     "explore_reality": "🌍 이 현실 탐험하기",
     "rewrite": "↺ 역사 다시 쓰기",
-    "back_to_chapter": "챕터로 돌아가기"
+    "back_to_chapter": "챕터로 돌아가기",
+    "divergence": "실제 역사와의 분기도",
+    "real_world": "실제로 일어난 역사와 가까운 세계입니다.",
+    "new_world": "존재한 적 없는 세계입니다. 지금까지는.",
+    "worlds_found": "{{total}}개 세계 중 {{found}}개 발견",
+    "new_world_badge": "새로운 세계 발견",
+    "undiscovered": "미발견",
+    "rewind_title": "결정의 순간으로 되감기"
   },
   "page": {
     "unavailable_title": "이 연대기는 아직 집필 중입니다",
@@ -94,5 +103,13 @@
     "play_timur": "⚔ 티무르의 유산 플레이",
     "all_chapters": "전체 챕터",
     "exit": "← 나가기"
+  },
+  "game": {
+    "sound_on": "소리 켜짐",
+    "sound_off": "소리 꺼짐",
+    "history_followed": "역사도 이 길을 걸었습니다",
+    "history_followed_sub": "실제로 일어난 일을 선택했습니다.",
+    "history_broken": "역사에서 벗어났습니다",
+    "history_broken_sub": "여기서 새로운 시간선이 갈라집니다."
   }
 }

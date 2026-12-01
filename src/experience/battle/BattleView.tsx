@@ -9,6 +9,7 @@ import {
     type BattleState, createBattle, dueEvent, morale, tick, triggerAbility, useBattleHud,
 } from './battleSim';
 import { Banner } from '../world/parts';
+import { sound } from '../audio/sound';
 import {
     buildArcher, buildArrow, buildBullet, buildCavalry, buildDragoon, buildInfantry, buildMachineGunner, buildModernCavalry, buildMusketBall, buildMusketeer, buildRifleman, buildTank, buildTrenchSoldier,
     figureMaterial,
@@ -33,6 +34,7 @@ export function BattleView({ config }: { config: BattleConfig }) {
     const reportedRef = useRef(false);
     const outcomeTimerRef = useRef(0);
     const hudTimerRef = useRef(0);
+    const fxRef = useRef({ shots: 0, booms: 0, hits: 0, outcome: false });
 
     useEffect(() => {
         simRef.state = sim;
@@ -135,6 +137,17 @@ export function BattleView({ config }: { config: BattleConfig }) {
 
         if (!hud.paused && !hud.intro) {
             tick(sim, delta);
+
+            // sound: feed this frame's shots, impacts and hits to the audio layer
+            const fx = fxRef.current;
+            sound.battle(config.era, sim.fx.shots - fx.shots, sim.fx.booms - fx.booms, sim.fx.hits - fx.hits);
+            fx.shots = sim.fx.shots;
+            fx.booms = sim.fx.booms;
+            fx.hits = sim.fx.hits;
+            if (sim.outcome && !fx.outcome) {
+                fx.outcome = true;
+                sound.cue(sim.outcome === 'defeat' ? 'defeat' : 'victory');
+            }
 
             // tactical events
             const ev = dueEvent(sim);

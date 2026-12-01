@@ -772,7 +772,7 @@ export const ussrCollapseScript: ExperienceScript = {
   },
   "endings": [
     {
-      "id": "record",
+      "id": "record", "historical": true,
       "title": "December, as documented",
       "subtitle": "Historical record · Not your simulated result",
       "icon": "◈",

@@ -3,11 +3,13 @@
     "chaos": "Chaos",
     "freedom": "Freedom",
     "diplomacy": "Diplomacy",
-    "strength": "Strength"
+    "strength": "Strength",
+    "divergence": "Divergence"
   },
   "start": {
     "tagline": "A living chronicle. Explore, decide, and command — your choices will carve one of several realities.",
-    "enter": "⚔ Enter the Chronicle"
+    "enter": "⚔ Enter the Chronicle",
+    "worlds_found": "{{found}} of {{total}} worlds discovered"
   },
   "cinematic": {
     "skip": "Skip ▸▸"
@@ -86,7 +88,14 @@
     "reality_takes_shape": "A reality takes shape",
     "explore_reality": "🌍 Explore this Reality",
     "rewrite": "↺ Rewrite History",
-    "back_to_chapter": "Back to Chapter"
+    "back_to_chapter": "Back to Chapter",
+    "divergence": "Divergence from real history",
+    "real_world": "This is close to the world that really happened.",
+    "new_world": "This world never existed. Until now.",
+    "worlds_found": "{{found}} of {{total}} worlds discovered",
+    "new_world_badge": "New world discovered",
+    "undiscovered": "Undiscovered",
+    "rewind_title": "Rewind to a decision"
   },
   "page": {
     "unavailable_title": "This chronicle is still being written",
@@ -94,5 +103,13 @@
     "play_timur": "⚔ Play Timur's Legacy",
     "all_chapters": "All Chapters",
     "exit": "← Exit"
+  },
+  "game": {
+    "sound_on": "Sound on",
+    "sound_off": "Sound off",
+    "history_followed": "History took this road",
+    "history_followed_sub": "You chose what really happened.",
+    "history_broken": "You broke from history",
+    "history_broken_sub": "A new timeline branches off here."
   }
 }

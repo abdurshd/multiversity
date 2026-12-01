@@ -71,6 +71,8 @@ export interface BattleState {
     smoke: { x: number; z: number; t: number }[];
     /** Last strike target, for the impact marker. */
     strikeTarget: { x: number; z: number; t: number } | null;
+    /** Running counts of shots, heavy impacts and melee hits (the sound layer reads the deltas). */
+    fx: { shots: number; booms: number; hits: number };
 }
 
 const STATS: Record<UnitType, { hp: number; dmg: number; range: number; speed: number }> = {
@@ -177,6 +179,7 @@ export function createBattle(config: BattleConfig): BattleState {
             charge: { cooldown: 3, active: 0, uses: 0 },
         },
         strikeTarget: null,
+        fx: { shots: 0, booms: 0, hits: 0 },
         smoke: [],
     };
 }
@@ -384,6 +387,7 @@ export function tick(state: BattleState, dt: number) {
                     state.smoke.push({ x: u.x + dx / dist, z: u.z + dz / dist, t: 0 });
                 }
                 if (shoots && dist > 6) {
+                    state.fx.shots += 1;
                     // loose an arrow (visual); damage applies on a short delay via projectile hit
                     const T = modern ? Math.max(0.15, dist / 70) : Math.max(0.5, dist / 26);
                     state.projectiles.push({
@@ -395,6 +399,7 @@ export function tick(state: BattleState, dt: number) {
                         alive: true,
                     });
                 }
+                if (!(shoots && dist > 6)) state.fx.hits += 1;
                 t.hp -= dmg / defenseMult;
                 if (t.hp <= 0 && t.state !== 'dead') {
                     t.state = 'dead';
@@ -421,6 +426,7 @@ export function tick(state: BattleState, dt: number) {
             pr.alive = false;
             state.impacts.push({ x: pr.x, z: pr.z, t: 0, big: pr.kind === 'stone' });
             if (pr.kind === 'stone') {
+                state.fx.booms += 1;
                 // splash damage to nearby enemies
                 for (const u of state.units) {
                     if (u.state === 'dead' || u.side === 'player') continue;

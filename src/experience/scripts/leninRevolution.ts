@@ -458,7 +458,7 @@ export const leninRevolutionScript: ExperienceScript = {
                     "next": "plural-bridge"
                 },
                 {
-                    "id": "party",
+                    "id": "party", "historical": true,
                     "label": "Back Bolshevik seizure of power",
                     "description": "Support the uprising. Control of the capital does not settle how the country should be governed.",
                     "effects": {
@@ -765,7 +765,7 @@ export const leninRevolutionScript: ExperienceScript = {
                     "next": "reflection"
                 },
                 {
-                    "id": "dissolve",
+                    "id": "dissolve", "historical": true,
                     "label": "Place soviet power above the assembly",
                     "description": "Follow the historical direction of dissolution. Eliminating a rival institution restricts political choice.",
                     "effects": {
@@ -957,7 +957,7 @@ export const leninRevolutionScript: ExperienceScript = {
             ]
         },
         {
-            "id": "consolidation",
+            "id": "consolidation", "historical": true,
             "title": "Power without a rival mandate",
             "subtitle": "Historical direction · not an exact replay",
             "icon": "◈",

@@ -10,6 +10,9 @@ import { RussianEmpireOverlay } from '../russia/RussianEmpireOverlay';
 import { UnionOverlay } from './UnionOverlay';
 import { TimurExplore } from './TimurExplore';
 import { LeninCouncil } from './LeninCouncil';
+import { HistoryEchoBanner, MultiversePanel, SoundDirector, SoundToggle, WorldsFoundLine } from './GameLayer';
+import { sound } from '../audio/sound';
+import { divergence } from '../store';
 
 // ─── Typewriter ────────────────────────────────────────────────────────────
 function useTypewriter(text: string, speed = 22) {
@@ -64,10 +67,12 @@ function EffectBadges({ effects }: { effects?: StatEffects }) {
 function StatsBar() {
     const { t } = useTranslation('components-experience');
     const stats = useExperience((s) => s.stats);
+    const decisions = useExperience((s) => s.decisions);
+    const drift = divergence(decisions);
     return (
         <div className="experience-stats absolute top-4 right-4 z-30 flex gap-3 px-4 py-2 rounded-xl bg-slate-950/70 backdrop-blur border border-amber-200/15 pointer-events-none">
             {(Object.keys(stats) as StatKey[]).map((k) => (
-                <div key={k} className="flex flex-col items-center w-14">
+                <div key={k} className="flex flex-col items-center w-14 md:w-auto md:min-w-14 md:whitespace-nowrap">
                     <span className="text-[10px] uppercase tracking-wider text-amber-100/60">
                         {STAT_META[k].icon} {t(`stats.${k}`, { defaultValue: STAT_META[k].label })}
                     </span>
@@ -79,6 +84,17 @@ function StatsBar() {
                     </div>
                 </div>
             ))}
+            <div className="flex flex-col items-center w-14 md:w-auto md:min-w-14 md:whitespace-nowrap" title={t('ending.divergence', { defaultValue: 'Divergence from real history' })}>
+                <span className="text-[10px] uppercase tracking-wider text-violet-200/80">
+                    🌀 {t('stats.divergence', { defaultValue: 'Divergence' })}
+                </span>
+                <div className="w-full h-1.5 mt-1 rounded bg-slate-700/70 overflow-hidden">
+                    <div
+                        className="h-full rounded bg-gradient-to-r from-fuchsia-500 to-violet-500 transition-all duration-700"
+                        style={{ width: `${drift}%` }}
+                    />
+                </div>
+            </div>
         </div>
     );
 }
@@ -98,8 +114,13 @@ function StartScreen() {
             <p className="text-slate-300/80 mt-4 max-w-xl text-center px-6 text-sm md:text-base">
                 {t('start.tagline', { defaultValue: 'A living chronicle. Explore, decide, and command — your choices will carve one of several realities.' })}
             </p>
+            <WorldsFoundLine />
             <button
-                onClick={begin}
+                onClick={() => {
+                    sound.unlock();
+                    sound.cue('choose');
+                    begin();
+                }}
                 className="mt-10 px-10 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-semibold text-lg shadow-xl shadow-amber-900/40 hover:scale-105 transition-transform"
             >
                 {t('start.enter', { defaultValue: '⚔ Enter the Chronicle' })}
@@ -189,7 +210,10 @@ function ExploreOverlay() {
                         <EffectBadges effects={hotspot.effects} />
                         {hotspot.advancesTo && (
                             <button
-                                onClick={() => choose(hotspot.effects, undefined, hotspot.advancesTo!)}
+                                onClick={() => {
+                                sound.cue('tap');
+                                choose(hotspot.effects, undefined, hotspot.advancesTo!);
+                            }}
                                 className="mt-4 w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-semibold hover:brightness-110"
                             >
                                 {t('explore.continue', { defaultValue: 'Continue ➤' })}
@@ -221,7 +245,11 @@ function ChoiceOverlay() {
                     {beat.options.map((o) => (
                         <button
                             key={o.id}
-                            onClick={() => choose(o.effects, o.flags, o.next)}
+                            onClick={() => {
+                                sound.cue('choose');
+                                choose(o.effects, o.flags, o.next);
+                            }}
+                            onMouseEnter={() => sound.cue('hover')}
                             className="text-left rounded-2xl border border-amber-200/20 bg-slate-900/80 backdrop-blur p-4 hover:border-amber-400/60 hover:bg-slate-800/80 hover:-translate-y-0.5 transition-all shadow-xl"
                         >
                             <p className="text-amber-200 font-semibold">
@@ -266,6 +294,7 @@ function BattleOverlay() {
     const { battle } = beat;
 
     const pickTactic = (opt: TacticalOption) => {
+        sound.cue('choose');
         if (simRef.state) applyModifier(simRef.state, opt.mod);
         if (opt.effects) applyEffects(opt.effects);
         if (opt.flags?.length) addFlags(opt.flags);
@@ -292,7 +321,10 @@ function BattleOverlay() {
                         </h2>
                         <p className="text-slate-300/85 text-sm mt-3 leading-relaxed">{battle.objective}</p>
                         <button
-                            onClick={() => useBattleHud.setState({ intro: false, paused: false })}
+                            onClick={() => {
+                                sound.cue('order');
+                                useBattleHud.setState({ intro: false, paused: false });
+                            }}
                             className="mt-6 px-8 py-3 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-semibold hover:scale-105 transition-transform"
                         >
                             {t('battle.sound_drums', { defaultValue: '⚔ Sound the Drums' })}
@@ -353,10 +385,12 @@ function AbilityBar() {
         if (!sim || sim.abilities[id].cooldown > 0) return;
         if (id === 'strike') {
             // strike needs a target: arm the reticle, the next battlefield click fires it
+            sound.cue('tap');
             useBattleHud.setState({ targeting: targeting === 'strike' ? null : 'strike' });
             return;
         }
         if (triggerAbility(sim, id)) {
+            sound.cue('order');
             const a = sim.abilities;
             useBattleHud.setState({
                 abilityCooldowns: { rally: a.rally.cooldown, strike: a.strike.cooldown, charge: a.charge.cooldown },
@@ -443,7 +477,14 @@ function EndingOverlay() {
     const line = ending?.epilogue[lineIdx];
     const { shown, done } = useTypewriter(line?.text ?? '', 18);
 
-    useEffect(() => setLineIdx(0), [ending]);
+    // the multiverse panel fades in shortly after the ending card, without waiting for the whole epilogue
+    const [panelReady, setPanelReady] = useState(false);
+    useEffect(() => {
+        setLineIdx(0);
+        setPanelReady(false);
+        const id = window.setTimeout(() => setPanelReady(true), 2500);
+        return () => window.clearTimeout(id);
+    }, [ending]);
     useEffect(() => {
         if (!done || !ending) return;
         if (lineIdx < ending.epilogue.length - 1) {
@@ -456,7 +497,8 @@ function EndingOverlay() {
     const finished = lineIdx >= ending.epilogue.length - 1 && done;
 
     return (
-        <div className="experience-ending absolute inset-0 z-40 flex flex-col items-center justify-center bg-slate-950/85 backdrop-blur px-6 text-center">
+        <div className="experience-ending absolute inset-0 z-40 flex flex-col items-center overflow-y-auto bg-slate-950/85 backdrop-blur px-6 py-16 text-center">
+            <div className="my-auto flex w-full flex-col items-center">
             <span className="text-5xl">{ending.icon}</span>
             <p className="text-xs uppercase tracking-[0.4em] mt-4" style={{ color: ending.color }}>
                 {t('ending.reality_takes_shape', { defaultValue: 'A reality takes shape' })}
@@ -500,6 +542,8 @@ function EndingOverlay() {
                     {t('ending.back_to_chapter', { defaultValue: 'Back to Chapter' })}
                 </Link>
             </div>
+            <MultiversePanel ending={ending} script={script} visible={finished || panelReady} />
+            </div>
         </div>
     );
 }
@@ -511,9 +555,20 @@ export function ExperienceOverlay() {
     const union = useExperience((s) => s.script?.chapterId === 'ussr-collapse');
     const timur = useExperience((s) => s.script?.chapterId === 'timur-legacy');
     const phase = useExperience((s) => s.phase);
-    if (union) return <UnionOverlay />;
+    if (union) {
+        return (
+            <>
+                <UnionOverlay />
+                <SoundDirector />
+                <SoundToggle />
+            </>
+        );
+    }
     return (
         <div className={`absolute inset-0 pointer-events-none [&>*]:pointer-events-auto ${lenin ? 'lenin-overlay' : ''}`}>
+            <SoundDirector />
+            <SoundToggle />
+            <HistoryEchoBanner />
             {phase !== 'loading' && phase !== 'ending' && <StatsBar />}
             {phase === 'loading' && <StartScreen />}
             {phase === 'cinematic' && <CinematicOverlay />}

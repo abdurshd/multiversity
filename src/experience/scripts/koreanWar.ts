@@ -317,7 +317,7 @@ export const koreanWarScript: ExperienceScript = {
                     next: 'one-korea',
                 },
                 {
-                    id: 'separate-gov',
+                    id: 'separate-gov', historical: true,
                     label: 'Reject It',
                     icon: '✊',
                     description: 'No more foreign rulers. If the Soviets will not leave the north, build a government in the south now.',
@@ -492,7 +492,7 @@ export const koreanWarScript: ExperienceScript = {
             camera: { position: [-68, 8, 128], target: [-80, 5, 112] },
             options: [
                 {
-                    id: 'inchon',
+                    id: 'inchon', historical: true,
                     label: 'Land at Incheon',
                     icon: '⚓',
                     description: 'Strike deep behind the enemy, retake Seoul and cut every North Korean supply line at once.',
@@ -561,7 +561,7 @@ export const koreanWarScript: ExperienceScript = {
                     next: 'narrow-neck',
                 },
                 {
-                    id: 'attack',
+                    id: 'attack', historical: true,
                     label: 'On to the Yalu',
                     icon: '🎄',
                     description: 'Finish the war. Drive to the Chinese border and have the boys home by Christmas.',
@@ -654,7 +654,7 @@ export const koreanWarScript: ExperienceScript = {
                     next: 'atomic',
                 },
                 {
-                    id: 'fire-macarthur',
+                    id: 'fire-macarthur', historical: true,
                     label: 'Fire MacArthur',
                     icon: '📝',
                     description: 'Civilians command the military. Relieve the most famous general in America, keep the war limited and seek a ceasefire.',
@@ -787,7 +787,7 @@ export const koreanWarScript: ExperienceScript = {
             ],
         },
         {
-            id: 'armistice',
+            id: 'armistice', historical: true,
             title: 'The 38th Parallel',
             subtitle: 'The history you know: an armistice, and a line that never closed',
             icon: '🕊',
