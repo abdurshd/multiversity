@@ -1,3 +1,11 @@
 {
-  "divergence_label": "TARQALISH"
+  "divergence_label": "TARQALISH",
+  "categories": {
+    "political": "Siyosiy",
+    "military": "Harbiy",
+    "social": "Ijtimoiy",
+    "economic": "Iqtisodiy",
+    "cultural": "Madaniy",
+    "technological": "Texnologik"
+  }
 }

@@ -3,19 +3,19 @@
     "intro": {
       "narration": {
         "0": {
-          "text": "Filadelfiya, 1776-yil yozi. O'n uchta Britaniya mustamlakasi bir yildan ortiq vaqtdan beri o'z qiroli bilan urushmoqda.",
+          "text": "Filadelfiya, 1776-yil yozi. Oʻn uchta Britaniya mustamlakasi bir yildan ortiq vaqtdan beri oʻz qiroli bilan urushmoqda.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Kontinental armiya Kanadadan quvib chiqarildi. To'rt yuz kemadan iborat Britaniya floti Nyu-York sari suzib kelmoqda. Mustamlakachilarning aksariyati hamon o'zini ingliz deb biladi.",
+          "text": "Kontinental armiya Kanadadan quvib chiqarildi. Toʻrt yuz kemadan iborat Britaniya floti Nyu-York sari suzib kelmoqda. Mustamlakachilarning aksariyati hamon oʻzini ingliz deb biladi.",
           "speaker": "Solnoma"
         },
         "2": {
-          "text": "Pensilvaniya Shtat uyida Ikkinchi Kontinental Kongress xonadagi har bir kishini xoinga aylantiradigan qaror bo'yicha ovoz berish arafasida.",
+          "text": "Pensilvaniya Shtat uyida Ikkinchi Kontinental Kongress xonadagi har bir kishini xoinga aylantiradigan qaror boʻyicha ovoz berish arafasida.",
           "speaker": "Solnoma"
         },
         "3": {
-          "text": "Bizning tariximizda ular imzo chekdi, sakkiz yillik urushdan omon chiqdi va respublika qurdi. Bu tarixda esa hali hech narsa hal bo'lmagan. Shahar bo'ylab yuring. So'ng ovoz bering.",
+          "text": "Bizning tariximizda ular imzo chekdi, sakkiz yillik urushdan omon chiqdi va respublika qurdi. Bu tarixda esa hali hech narsa hal boʻlmagan. Shahar boʻylab yuring. Soʻng ovoz bering.",
           "speaker": "Solnoma"
         }
       }
@@ -24,53 +24,53 @@
       "prompt": "Filadelfiyani kashf eting: atrofga qarash uchun suring va yonib turgan belgilarni bosing. Kongress Shtat uyida kutmoqda.",
       "hotspots": {
         "bell": {
-          "label": "Shtat uyining qo'ng'irog'i",
-          "title": "Hovlidagi qo'ng'iroq",
-          "description": "1752-yilda quyilgan va ilk zarbadayoq yorilgan bu qo'ng'iroqda Levilar kitobidan satr bor: «Butun yurt bo'ylab barcha aholiga OZODLIK e'lon qiling». Uni hali hech kim Ozodlik qo'ng'irog'i demaydi. Bu nomni oltmish yildan so'ng qullikka qarshi kurashchilar beradi, chunki undagi va'da hali hammaga tegishli emas."
+          "label": "Shtat uyining qoʻngʻirogʻi",
+          "title": "Hovlidagi qoʻngʻiroq",
+          "description": "1752-yilda quyilgan va ilk zarbadayoq yorilgan bu qoʻngʻiroqda Levilar kitobidan satr bor: «Butun yurt boʻylab barcha aholiga OZODLIK eʼlon qiling». Uni hali hech kim Ozodlik qoʻngʻirogʻi demaydi. Bu nomni oltmish yildan soʻng qullikka qarshi kurashchilar beradi, chunki undagi vaʼda hali hammaga tegishli emas."
         },
         "print-shop": {
           "label": "Franklinning bosmaxonasi",
           "title": "Amerikaning eng mashhur odami",
-          "description": "Benjamin Franklin bu yerga qochoq bosmachi shogird bo'lib kelgan. Gazetasi va «Bechora Richardning almanaxi» uni boy qildi, chaqmoq bilan tajribalari esa Yevropaning har bir saroyida mashhur qildi. U yetmish yoshda va Kongress biladi: Yevropa qirolini urushga ko'ndira oladigan kimdir bo'lsa, u aynan Franklin."
+          "description": "Benjamin Franklin bu yerga qochoq bosmachi shogird boʻlib kelgan. Gazetasi va «Bechora Richardning almanaxi» uni boy qildi, chaqmoq bilan tajribalari esa Yevropaning har bir saroyida mashhur qildi. U yetmish yoshda va Kongress biladi: Yevropa qirolini urushga koʻndira oladigan kimdir boʻlsa, u aynan Franklin."
         },
         "steeple": {
           "label": "Masih cherkovi",
           "title": "Amerikadagi eng baland bino",
-          "description": "Masih cherkovining minorasi qariyb ikki yuz fut balandlikka ko'tariladi, bu mustamlakalardagi eng baland nuqta. Vashington, Franklin va o'nlab delegatlar shu yerda o'rindiq ijaraga olishadi. Ruhoniy hali ham har yakshanba qirol Georg uchun duo qiladi. Bir oy ichida u qaysi duoni o'qishni tanlashga majbur bo'ladi."
+          "description": "Masih cherkovining minorasi qariyb ikki yuz fut balandlikka koʻtariladi, bu mustamlakalardagi eng baland nuqta. Vashington, Franklin va oʻnlab delegatlar shu yerda oʻrindiq ijaraga olishadi. Ruhoniy hali ham har yakshanba qirol Georg uchun duo qiladi. Bir oy ichida u qaysi duoni oʻqishni tanlashga majbur boʻladi."
         },
         "hall": {
           "label": "Shtat uyiga kirish",
           "title": "Majlislar zali",
-          "description": "Josuslardan saqlanish uchun derazalar yopiq, xonada nafas olib bo'lmaydi. O'ttiz uch yoshli Tomas Jefferson deklaratsiyani yozishga o'n yetti kun sarfladi; Kongress yana ikki kun uning to'rtdan birini, jumladan qul savdosini qoralovchi qismini qisqartirishga sarfladi. Endi o'n ikki mustamlaka delegatlari uni qabul qilish-qilmaslikni hal qilishi kerak. Nyu-York betaraf qoladi."
+          "description": "Josuslardan saqlanish uchun derazalar yopiq, xonada nafas olib boʻlmaydi. Oʻttiz uch yoshli Tomas Jefferson deklaratsiyani yozishga oʻn yetti kun sarfladi; Kongress yana ikki kun uning toʻrtdan birini, jumladan qul savdosini qoralovchi qismini qisqartirishga sarfladi. Endi oʻn ikki mustamlaka delegatlari uni qabul qilish-qilmaslikni hal qilishi kerak. Nyu-York betaraf qoladi."
         }
       }
     },
     "declaration-choice": {
       "title": "Pensilvaniya Shtat uyi · 1776-yil iyul",
-      "prompt": "Masala ovozga qo'yildi. Bu Kongress qanday ovoz beradi?",
+      "prompt": "Masala ovozga qoʻyildi. Bu Kongress qanday ovoz beradi?",
       "options": {
         "declare": {
-          "label": "Mustaqillikni e'lon qilish",
-          "description": "«Biz bu haqiqatlarni o'z-o'zidan ravshan deb bilamiz». Imzo cheking va ortga yo'l yo'q: yo mustaqillik, yo bu xonadagi har bir kishi uchun dor."
+          "label": "Mustaqillikni eʼlon qilish",
+          "description": "«Biz bu haqiqatlarni oʻz-oʻzidan ravshan deb bilamiz». Imzo cheking va ortga yoʻl yoʻq: yo mustaqillik, yo bu xonadagi har bir kishi uchun dor."
         },
         "olive-branch": {
           "label": "Franklinni muzokaraga yuborish",
-          "description": "Oxirgi urinish. Franklin Londonda o'n besh yil yashagan va har bir vazirni taniydi. Imperiya tarkibida o'zini o'zi boshqarishni so'rang, bir kun kelib Kanada va Avstraliya olgani kabi."
+          "description": "Oxirgi urinish. Franklin Londonda oʻn besh yil yashagan va har bir vazirni taniydi. Imperiya tarkibida oʻzini oʻzi boshqarishni soʻrang, bir kun kelib Kanada va Avstraliya olgani kabi."
         }
       }
     },
     "london-reaction": {
       "narration": {
         "0": {
-          "text": "Deklaratsiya Londonga avgustda yetib keladi. Qirol Georg III o'ttiz sakkiz yoshda, dindor, mehnatkash va bitta mustamlakani qo'yib yuborgan qirol tez orada hammasidan ayrilishiga amin. Ikki yil oldin u bosh vazirini ogohlantirgan edi:",
+          "text": "Deklaratsiya Londonga avgustda yetib keladi. Qirol Georg III oʻttiz sakkiz yoshda, dindor, mehnatkash va bitta mustamlakani qoʻyib yuborgan qirol tez orada hammasidan ayrilishiga amin. Ikki yil oldin u bosh vazirini ogohlantirgan edi:",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Zar tashlandi. Mustamlakalar yo bo'ysunishi, yo g'alaba qozonishi kerak.",
+          "text": "Zar tashlandi. Mustamlakalar yo boʻysunishi, yo gʻalaba qozonishi kerak.",
           "speaker": "Qirol Georg III"
         },
         "2": {
-          "text": "Britaniya tarixidagi eng katta ekspeditsiya qo'shinini dengizga chiqaradi. Qishga kelib amerikaliklar Nyu-Yorkni yo'qotadi, 1777-yilda esa inglizlar Filadelfiyaning o'zini egallaydi.",
+          "text": "Britaniya tarixidagi eng katta ekspeditsiya qoʻshinini dengizga chiqaradi. Qishga kelib amerikaliklar Nyu-Yorkni yoʻqotadi, 1777-yilda esa inglizlar Filadelfiyaning oʻzini egallaydi.",
           "speaker": "Solnoma"
         }
       }
@@ -81,22 +81,22 @@
       "options": {
         "dominion": {
           "label": "Dominionni qabul qilish",
-          "description": "Yarim non ham non. Amerikaliklar o'z assambleyalarini boshqaradi va Britaniya fuqarosi bo'lib qoladi. Urush yo'q, respublika yo'q, barcha da'volar keyinga qoldiriladi."
+          "description": "Yarim non ham non. Amerikaliklar oʻz assambleyalarini boshqaradi va Britaniya fuqarosi boʻlib qoladi. Urush yoʻq, respublika yoʻq, barcha daʼvolar keyinga qoldiriladi."
         },
         "walk-out": {
-          "label": "Chiqib ketib, e'lon qilish",
-          "description": "Franklin uyga suzib ketadi va Kongress mustaqillikni bir necha oy kechikib e'lon qiladi. Urush baribir boshlanadi, Amerika esa qimmatli vaqtni boy berdi."
+          "label": "Chiqib ketib, eʼlon qilish",
+          "description": "Franklin uyga suzib ketadi va Kongress mustaqillikni bir necha oy kechikib eʼlon qiladi. Urush baribir boshlanadi, Amerika esa qimmatli vaqtni boy berdi."
         }
       }
     },
     "dominion-cinematic": {
       "narration": {
         "0": {
-          "text": "Shartnoma qirolning o'z mehmonxonasida imzolanadi. Franklin uni «halol odam tuzgan eng yaxshi yomon bitim» deb ataydi.",
+          "text": "Shartnoma qirolning oʻz mehmonxonasida imzolanadi. Franklin uni «halol odam tuzgan eng yaxshi yomon bitim» deb ataydi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Deklaratsiya ham, Valley-Forj ham, Yorktaun ham yo'q. O'n uch mustamlaka Amerika Dominioniga aylanadi: sodiq, ammo bezovta.",
+          "text": "Deklaratsiya ham, Valley-Forj ham, Yorktaun ham yoʻq. Oʻn uch mustamlaka Amerika Dominioniga aylanadi: sodiq, ammo bezovta.",
           "speaker": "Solnoma"
         }
       }
@@ -104,15 +104,15 @@
     "valley-forge-intro": {
       "narration": {
         "0": {
-          "text": "Valley-Forj, Pensilvaniya. 1777-yil dekabr. O'n ikki ming kishi inglizlar qo'lidagi Filadelfiyadan o'n sakkiz mil narida qishki qarorgohga kiradi.",
+          "text": "Valley-Forj, Pensilvaniya. 1777-yil dekabr. Oʻn ikki ming kishi inglizlar qoʻlidagi Filadelfiyadan oʻn sakkiz mil narida qishki qarorgohga kiradi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Ko'pchilikning oyoq kiyimi yo'q; armiyani qordagi qon izidan topish mumkin. Ular o'z qo'llari bilan yog'och kulbalar quradi. Tif va chechak har qanday ingliz askaridan tezroq tarqaladi.",
+          "text": "Koʻpchilikning oyoq kiyimi yoʻq; armiyani qordagi qon izidan topish mumkin. Ular oʻz qoʻllari bilan yogʻoch kulbalar quradi. Tif va chechak har qanday ingliz askaridan tezroq tarqaladi.",
           "speaker": "Solnoma"
         },
         "2": {
-          "text": "Bahorgacha ulardan qariyb ikki ming kishi hech qanday jang ko'rmay shu yerda halok bo'ladi. Jorj Vashington qolganlar bilan nima qilishni hal qilishi kerak.",
+          "text": "Bahorgacha ulardan qariyb ikki ming kishi hech qanday jang koʻrmay shu yerda halok boʻladi. Jorj Vashington qolganlar bilan nima qilishni hal qilishi kerak.",
           "speaker": "Solnoma"
         }
       }
@@ -123,7 +123,7 @@
       "options": {
         "steuben": {
           "label": "Mashq, emlash, sabr",
-          "description": "Prussiyalik ko'ngilli baron fon Shteyben armiyani boshidan mashq qildirishni taklif qiladi, jarrohlar esa har bir askarni chechakka qarshi emlamoqchi. Sekin, shon-shuhratsiz va aynan shunday bo'lgan."
+          "description": "Prussiyalik koʻngilli baron fon Shteyben armiyani boshidan mashq qildirishni taklif qiladi, jarrohlar esa har bir askarni chechakka qarshi emlamoqchi. Sekin, shon-shuhratsiz va aynan shunday boʻlgan."
         },
         "raid": {
           "label": "Filadelfiyaga zarba",
@@ -134,7 +134,7 @@
     "philadelphia-raid": {
       "battle": {
         "name": "Filadelfiyaga qishki hujum",
-        "objective": "1778-yil fevral. Yarim och kontinental askarlar Amerikadagi eng to'q armiyaga qarshi, Filadelfiya ostonasidagi qorda. O'z askarlaringiz sovuq va ochlikdan sinmasidan oldin ingliz safini yorib o'ting.",
+        "objective": "1778-yil fevral. Yarim och kontinental askarlar Amerikadagi eng toʻq armiyaga qarshi, Filadelfiya ostonasidagi qorda. Oʻz askarlaringiz sovuq va ochlikdan sinmasidan oldin ingliz safini yorib oʻting.",
         "player": {
           "name": "Kontinental armiya"
         },
@@ -143,36 +143,36 @@
         },
         "events": {
           "snowstorm": {
-            "title": "Qor bo'roni boshlanadi",
-            "prompt": "Ko'rinish ellik yardgacha tushadi. Ingliz qorovullari o'z gulxanlarini ham zo'rg'a ko'rmoqda.",
+            "title": "Qor boʻroni boshlanadi",
+            "prompt": "Koʻrinish ellik yardgacha tushadi. Ingliz qorovullari oʻz gulxanlarini ham zoʻrgʻa koʻrmoqda.",
             "options": {
               "attack-storm": {
-                "label": "Bo'ron ostida hujum",
+                "label": "Boʻron ostida hujum",
                 "description": "Och armiyaning yagona ustunligi kutilmaganlik."
               },
               "guns-first": {
-                "label": "Noksning to'plarini olib keling",
-                "description": "Sobiq kitobfurush Genri Noks o'zini armiyaning artilleriya boshlig'iga aylantirdi."
+                "label": "Noksning toʻplarini olib keling",
+                "description": "Sobiq kitobfurush Genri Noks oʻzini armiyaning artilleriya boshligʻiga aylantirdi."
               }
             }
           },
           "stone-house": {
             "title": "Tosh uy",
-            "prompt": "Ingliz yengil piyodalari o'z saflari ortidagi tosh qasrga berkinib olgan. Jermantaunda xuddi shunday uy Vashingtonga jangni boy berdirgan edi.",
+            "prompt": "Ingliz yengil piyodalari oʻz saflari ortidagi tosh qasrga berkinib olgan. Jermantaunda xuddi shunday uy Vashingtonga jangni boy berdirgan edi.",
             "options": {
               "bypass": {
-                "label": "Aylanib o'tib, qanotdan urish",
+                "label": "Aylanib oʻtib, qanotdan urish",
                 "description": "Qorovul qoldirib, dragunlarni aylantirib yuboring. Jermantaundan saboq oling."
               },
               "besiege": {
                 "label": "Uyni egallash",
-                "description": "Darsliklar aytadi: hech qachon ortingizda qal'a qoldirmang. Bu vaqt oladi va inglizlar undan foydalanadi."
+                "description": "Darsliklar aytadi: hech qachon ortingizda qalʼa qoldirmang. Bu vaqt oladi va inglizlar undan foydalanadi."
               }
             }
           },
           "frostbite": {
             "title": "Saf muzlamoqda",
-            "prompt": "Askarlar musket o'qidan kam emas, sovuqdan ham yiqilmoqda.",
+            "prompt": "Askarlar musket oʻqidan kam emas, sovuqdan ham yiqilmoqda.",
             "options": {
               "washington-forward": {
                 "label": "Vashington oldinga chiqadi",
@@ -190,37 +190,37 @@
     "captured": {
       "narration": {
         "0": {
-          "text": "Hujum qorda barbod bo'ladi. Ingliz dragunlari chekinayotganlarni quvadi va kechga borib Jorj Vashington Toj asiriga aylanadi.",
+          "text": "Hujum qorda barbod boʻladi. Ingliz dragunlari chekinayotganlarni quvadi va kechga borib Jorj Vashington Toj asiriga aylanadi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Usiz armiya bir necha hafta ichida tarqalib ketadi. Parijda fransuz vazirlari tayyorlayotgan shartnomani jimgina olib qo'yadi.",
+          "text": "Usiz armiya bir necha hafta ichida tarqalib ketadi. Parijda fransuz vazirlari tayyorlayotgan shartnomani jimgina olib qoʻyadi.",
           "speaker": "Solnoma"
         }
       }
     },
     "paris-choice": {
       "title": "Versal · 1778-yil fevral",
-      "prompt": "Saratogada Britaniya armiyasi taslim bo'lgach, qirol Lyudovik XVI kelishuvga tayyor. Franklin narxni belgilashi kerak.",
+      "prompt": "Saratogada Britaniya armiyasi taslim boʻlgach, qirol Lyudovik XVI kelishuvga tayyor. Franklin narxni belgilashi kerak.",
       "options": {
         "equal-alliance": {
           "label": "Tenglar ittifoqi",
-          "description": "Fransiya Qo'shma Shtatlarni tan oladi va hech bir tomon alohida sulh tuzmaydi. Bu Franklin 1778-yil 6-fevralda haqiqatan imzolagan shartnoma."
+          "description": "Fransiya Qoʻshma Shtatlarni tan oladi va hech bir tomon alohida sulh tuzmaydi. Bu Franklin 1778-yil 6-fevralda haqiqatan imzolagan shartnoma."
         },
         "protectorate": {
           "label": "Fransiya himoyasini qabul qilish",
-          "description": "Lyudovik ikki baravar ko'p qo'shin va butun Atlantika flotini taklif qiladi. Evaziga Amerikaning tashqi siyosati va g'arbiy yerlari Versalga bo'ysunadi."
+          "description": "Lyudovik ikki baravar koʻp qoʻshin va butun Atlantika flotini taklif qiladi. Evaziga Amerikaning tashqi siyosati va gʻarbiy yerlari Versalga boʻysunadi."
         },
         "go-alone": {
-          "label": "Yolg'iz kurashish",
-          "description": "Hech bir chet el qiroli bu inqilobdan ulush olmaydi. Amerikaliklar uni o'zlari yutadi yoki umuman yutmaydi."
+          "label": "Yolgʻiz kurashish",
+          "description": "Hech bir chet el qiroli bu inqilobdan ulush olmaydi. Amerikaliklar uni oʻzlari yutadi yoki umuman yutmaydi."
         }
       }
     },
     "yorktown-allied": {
       "battle": {
         "name": "Yorktaun qamali",
-        "objective": "1781-yil oktyabr. Kornuollis Yorktaunda daryoga orqa o'girib mustahkamlangan, fransuz floti esa ko'rfazni ushlab turibdi. Redutlarni oling, ingliz safini yorib, taslim bo'lishga majbur qiling.",
+        "objective": "1781-yil oktyabr. Kornuollis Yorktaunda daryoga orqa oʻgirib mustahkamlangan, fransuz floti esa koʻrfazni ushlab turibdi. Redutlarni oling, ingliz safini yorib, taslim boʻlishga majbur qiling.",
         "player": {
           "name": "Kontinental va fransuz armiyasi"
         },
@@ -230,39 +230,39 @@
         "events": {
           "siege-guns": {
             "title": "Qamal chiziqlari",
-            "prompt": "Muhandislaringiz ingliz istehkomlaridan olti yuz yard narida birinchi parallelni qazidi. To'plar joyida.",
+            "prompt": "Muhandislaringiz ingliz istehkomlaridan olti yuz yard narida birinchi parallelni qazidi. Toʻplar joyida.",
             "options": {
               "grand-battery": {
                 "label": "Katta batareyani ochish",
-                "description": "Barcha to'plar birdan otadi. Aytishlaricha, birinchi o'qni Vashingtonning o'zi otgan."
+                "description": "Barcha toʻplar birdan otadi. Aytishlaricha, birinchi oʻqni Vashingtonning oʻzi otgan."
               },
               "dig-closer": {
                 "label": "Ikkinchi parallelni qazish",
-                "description": "Sabr: qo'lingizni ochishdan oldin yashirincha yaqinroq qazing."
+                "description": "Sabr: qoʻlingizni ochishdan oldin yashirincha yaqinroq qazing."
               }
             }
           },
           "redoubts": {
             "title": "9 va 10-redutlar",
-            "prompt": "Ikki tuproq qal'a ingliz safining chekkasini qo'riqlaydi. Ular bu kecha qulashi kerak.",
+            "prompt": "Ikki tuproq qalʼa ingliz safining chekkasini qoʻriqlaydi. Ular bu kecha qulashi kerak.",
             "options": {
               "bayonets": {
-                "label": "Qorong'ida faqat nayza bilan",
-                "description": "Hech bir o'q sizni fosh qilmasligi uchun musketlar o'qlanmagan. Aleksandr Hamilton kolonnani boshqarishni so'raydi."
+                "label": "Qorongʻida faqat nayza bilan",
+                "description": "Hech bir oʻq sizni fosh qilmasligi uchun musketlar oʻqlanmagan. Aleksandr Hamilton kolonnani boshqarishni soʻraydi."
               },
               "bombard": {
-                "label": "Avval to'pga tutish",
-                "description": "Askarlaringiz uchun xavfsizroq, sekinroq, inglizlar esa kuch to'plashga vaqt oladi."
+                "label": "Avval toʻpga tutish",
+                "description": "Askarlaringiz uchun xavfsizroq, sekinroq, inglizlar esa kuch toʻplashga vaqt oladi."
               }
             }
           },
           "escape": {
             "title": "Kornuollis daryodan qochmoqchi",
-            "prompt": "Tunda inglizlar York daryosidan Gloster burniga o'tish uchun qayiqlarga o'tirmoqda. Bo'ron ko'tarilmoqda.",
+            "prompt": "Tunda inglizlar York daryosidan Gloster burniga oʻtish uchun qayiqlarga oʻtirmoqda. Boʻron koʻtarilmoqda.",
             "options": {
               "fleet": {
                 "label": "Fransuz flotiga ishora berish",
-                "description": "De Grasning kemalari daryo og'zini yopadi. Qochadigan joy qolmadi."
+                "description": "De Grasning kemalari daryo ogʻzini yopadi. Qochadigan joy qolmadi."
               },
               "press": {
                 "label": "Qayiqqa chiqayotganda urish",
@@ -272,15 +272,15 @@
           },
           "sortie": {
             "title": "Inglizlarning hujumi",
-            "prompt": "Qizil kamzullilar istehkomlaridan otilib chiqib, to'plaringizni ishdan chiqarmoqda. Safingiz chekinmoqda.",
+            "prompt": "Qizil kamzullilar istehkomlaridan otilib chiqib, toʻplaringizni ishdan chiqarmoqda. Safingiz chekinmoqda.",
             "options": {
               "washington-rides": {
-                "label": "Vashington saf bo'ylab yuradi",
-                "description": "Bosh qo'mondon o'q ostida, har bir askarning ko'z o'ngida."
+                "label": "Vashington saf boʻylab yuradi",
+                "description": "Bosh qoʻmondon oʻq ostida, har bir askarning koʻz oʻngida."
               },
               "hold": {
                 "label": "Xandaqlarni ushlab turish",
-                "description": "Ular o'zi kelsin va tuproq istehkomlarga urilib sinsin."
+                "description": "Ular oʻzi kelsin va tuproq istehkomlarga urilib sinsin."
               }
             }
           }
@@ -290,7 +290,7 @@
     "yorktown-protectorate": {
       "battle": {
         "name": "Yorktaun qamali",
-        "objective": "1781-yil oktyabr. Kornuollis Yorktaunda daryoga orqa o'girib mustahkamlangan, fransuz floti esa ko'rfazni ushlab turibdi. Redutlarni oling, ingliz safini yorib, taslim bo'lishga majbur qiling.",
+        "objective": "1781-yil oktyabr. Kornuollis Yorktaunda daryoga orqa oʻgirib mustahkamlangan, fransuz floti esa koʻrfazni ushlab turibdi. Redutlarni oling, ingliz safini yorib, taslim boʻlishga majbur qiling.",
         "player": {
           "name": "Fransiya qirolining armiyasi"
         },
@@ -300,39 +300,39 @@
         "events": {
           "siege-guns": {
             "title": "Qamal chiziqlari",
-            "prompt": "Muhandislaringiz ingliz istehkomlaridan olti yuz yard narida birinchi parallelni qazidi. To'plar joyida.",
+            "prompt": "Muhandislaringiz ingliz istehkomlaridan olti yuz yard narida birinchi parallelni qazidi. Toʻplar joyida.",
             "options": {
               "grand-battery": {
                 "label": "Katta batareyani ochish",
-                "description": "Barcha to'plar birdan otadi. Aytishlaricha, birinchi o'qni Vashingtonning o'zi otgan."
+                "description": "Barcha toʻplar birdan otadi. Aytishlaricha, birinchi oʻqni Vashingtonning oʻzi otgan."
               },
               "dig-closer": {
                 "label": "Ikkinchi parallelni qazish",
-                "description": "Sabr: qo'lingizni ochishdan oldin yashirincha yaqinroq qazing."
+                "description": "Sabr: qoʻlingizni ochishdan oldin yashirincha yaqinroq qazing."
               }
             }
           },
           "redoubts": {
             "title": "9 va 10-redutlar",
-            "prompt": "Ikki tuproq qal'a ingliz safining chekkasini qo'riqlaydi. Ular bu kecha qulashi kerak.",
+            "prompt": "Ikki tuproq qalʼa ingliz safining chekkasini qoʻriqlaydi. Ular bu kecha qulashi kerak.",
             "options": {
               "bayonets": {
-                "label": "Qorong'ida faqat nayza bilan",
-                "description": "Hech bir o'q sizni fosh qilmasligi uchun musketlar o'qlanmagan. Aleksandr Hamilton kolonnani boshqarishni so'raydi."
+                "label": "Qorongʻida faqat nayza bilan",
+                "description": "Hech bir oʻq sizni fosh qilmasligi uchun musketlar oʻqlanmagan. Aleksandr Hamilton kolonnani boshqarishni soʻraydi."
               },
               "bombard": {
-                "label": "Avval to'pga tutish",
-                "description": "Askarlaringiz uchun xavfsizroq, sekinroq, inglizlar esa kuch to'plashga vaqt oladi."
+                "label": "Avval toʻpga tutish",
+                "description": "Askarlaringiz uchun xavfsizroq, sekinroq, inglizlar esa kuch toʻplashga vaqt oladi."
               }
             }
           },
           "escape": {
             "title": "Kornuollis daryodan qochmoqchi",
-            "prompt": "Tunda inglizlar York daryosidan Gloster burniga o'tish uchun qayiqlarga o'tirmoqda. Bo'ron ko'tarilmoqda.",
+            "prompt": "Tunda inglizlar York daryosidan Gloster burniga oʻtish uchun qayiqlarga oʻtirmoqda. Boʻron koʻtarilmoqda.",
             "options": {
               "fleet": {
                 "label": "Fransuz flotiga ishora berish",
-                "description": "De Grasning kemalari daryo og'zini yopadi. Qochadigan joy qolmadi."
+                "description": "De Grasning kemalari daryo ogʻzini yopadi. Qochadigan joy qolmadi."
               },
               "press": {
                 "label": "Qayiqqa chiqayotganda urish",
@@ -342,15 +342,15 @@
           },
           "sortie": {
             "title": "Inglizlarning hujumi",
-            "prompt": "Qizil kamzullilar istehkomlaridan otilib chiqib, to'plaringizni ishdan chiqarmoqda. Safingiz chekinmoqda.",
+            "prompt": "Qizil kamzullilar istehkomlaridan otilib chiqib, toʻplaringizni ishdan chiqarmoqda. Safingiz chekinmoqda.",
             "options": {
               "washington-rides": {
-                "label": "Vashington saf bo'ylab yuradi",
-                "description": "Bosh qo'mondon o'q ostida, har bir askarning ko'z o'ngida."
+                "label": "Vashington saf boʻylab yuradi",
+                "description": "Bosh qoʻmondon oʻq ostida, har bir askarning koʻz oʻngida."
               },
               "hold": {
                 "label": "Xandaqlarni ushlab turish",
-                "description": "Ular o'zi kelsin va tuproq istehkomlarga urilib sinsin."
+                "description": "Ular oʻzi kelsin va tuproq istehkomlarga urilib sinsin."
               }
             }
           }
@@ -360,7 +360,7 @@
     "yorktown-alone": {
       "battle": {
         "name": "Yorktaun qamali",
-        "objective": "1781-yil oktyabr. Fransuz floti ham, fransuz polklari ham yo'q: faqat Kontinental armiya Kornuollisning mustahkamlangan askarlariga qarshi, Qirollik floti esa yo'lda. Yordam yetib kelguncha ingliz safini yorib o'ting.",
+        "objective": "1781-yil oktyabr. Fransuz floti ham, fransuz polklari ham yoʻq: faqat Kontinental armiya Kornuollisning mustahkamlangan askarlariga qarshi, Qirollik floti esa yoʻlda. Yordam yetib kelguncha ingliz safini yorib oʻting.",
         "player": {
           "name": "Kontinental armiya"
         },
@@ -370,57 +370,57 @@
         "events": {
           "siege-guns": {
             "title": "Qamal chiziqlari",
-            "prompt": "Muhandislaringiz ingliz istehkomlaridan olti yuz yard narida birinchi parallelni qazidi. To'plar joyida.",
+            "prompt": "Muhandislaringiz ingliz istehkomlaridan olti yuz yard narida birinchi parallelni qazidi. Toʻplar joyida.",
             "options": {
               "grand-battery": {
                 "label": "Katta batareyani ochish",
-                "description": "Barcha to'plar birdan otadi. Aytishlaricha, birinchi o'qni Vashingtonning o'zi otgan."
+                "description": "Barcha toʻplar birdan otadi. Aytishlaricha, birinchi oʻqni Vashingtonning oʻzi otgan."
               },
               "dig-closer": {
                 "label": "Ikkinchi parallelni qazish",
-                "description": "Sabr: qo'lingizni ochishdan oldin yashirincha yaqinroq qazing."
+                "description": "Sabr: qoʻlingizni ochishdan oldin yashirincha yaqinroq qazing."
               }
             }
           },
           "redoubts": {
             "title": "9 va 10-redutlar",
-            "prompt": "Ikki tuproq qal'a ingliz safining chekkasini qo'riqlaydi. Ular bu kecha qulashi kerak.",
+            "prompt": "Ikki tuproq qalʼa ingliz safining chekkasini qoʻriqlaydi. Ular bu kecha qulashi kerak.",
             "options": {
               "bayonets": {
-                "label": "Qorong'ida faqat nayza bilan",
-                "description": "Hech bir o'q sizni fosh qilmasligi uchun musketlar o'qlanmagan. Aleksandr Hamilton kolonnani boshqarishni so'raydi."
+                "label": "Qorongʻida faqat nayza bilan",
+                "description": "Hech bir oʻq sizni fosh qilmasligi uchun musketlar oʻqlanmagan. Aleksandr Hamilton kolonnani boshqarishni soʻraydi."
               },
               "bombard": {
-                "label": "Avval to'pga tutish",
-                "description": "Askarlaringiz uchun xavfsizroq, sekinroq, inglizlar esa kuch to'plashga vaqt oladi."
+                "label": "Avval toʻpga tutish",
+                "description": "Askarlaringiz uchun xavfsizroq, sekinroq, inglizlar esa kuch toʻplashga vaqt oladi."
               }
             }
           },
           "relief-fleet": {
             "title": "Ufqda yelkanlar",
-            "prompt": "Uni to'xtatadigan fransuz floti bo'lmagani uchun Qirollik flotining eskadrasi yangi polklar bilan ko'rfazga kirib kelmoqda.",
+            "prompt": "Uni toʻxtatadigan fransuz floti boʻlmagani uchun Qirollik flotining eskadrasi yangi polklar bilan koʻrfazga kirib kelmoqda.",
             "options": {
               "storm-now": {
                 "label": "Saflarga hozir hujum",
                 "description": "Kemalar birorta askar tushirmasdan, hammasi birdan."
               },
               "fire-ships": {
-                "label": "Daryo bo'ylab yong'in kemalarini yuborish",
-                "description": "Yonayotgan kemalar langardagi eskadra tomon suzadi. Agar o't olsa, yordam hech qachon qirg'oqqa tushmaydi."
+                "label": "Daryo boʻylab yongʻin kemalarini yuborish",
+                "description": "Yonayotgan kemalar langardagi eskadra tomon suzadi. Agar oʻt olsa, yordam hech qachon qirgʻoqqa tushmaydi."
               }
             }
           },
           "sortie": {
             "title": "Inglizlarning hujumi",
-            "prompt": "Qizil kamzullilar istehkomlaridan otilib chiqib, to'plaringizni ishdan chiqarmoqda. Safingiz chekinmoqda.",
+            "prompt": "Qizil kamzullilar istehkomlaridan otilib chiqib, toʻplaringizni ishdan chiqarmoqda. Safingiz chekinmoqda.",
             "options": {
               "washington-rides": {
-                "label": "Vashington saf bo'ylab yuradi",
-                "description": "Bosh qo'mondon o'q ostida, har bir askarning ko'z o'ngida."
+                "label": "Vashington saf boʻylab yuradi",
+                "description": "Bosh qoʻmondon oʻq ostida, har bir askarning koʻz oʻngida."
               },
               "hold": {
                 "label": "Xandaqlarni ushlab turish",
-                "description": "Ular o'zi kelsin va tuproq istehkomlarga urilib sinsin."
+                "description": "Ular oʻzi kelsin va tuproq istehkomlarga urilib sinsin."
               }
             }
           }
@@ -430,15 +430,15 @@
     "surrender": {
       "narration": {
         "0": {
-          "text": "1781-yil 19-oktyabr. Sakkiz ming ingliz askari bir tomonda amerikaliklar, bir tomonda fransuzlar safi orasidan o'tib, musketlarini yerga qo'yadi.",
+          "text": "1781-yil 19-oktyabr. Sakkiz ming ingliz askari bir tomonda amerikaliklar, bir tomonda fransuzlar safi orasidan oʻtib, musketlarini yerga qoʻyadi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Afsonaga ko'ra, ularning orkestri «Dunyo ostin-ustun bo'ldi» kuyini chalgan. Londonda bosh vazir xabarni eshitib: «Xudoyim, hammasi tugadi!» deb qichqiradi.",
+          "text": "Afsonaga koʻra, ularning orkestri «Dunyo ostin-ustun boʻldi» kuyini chalgan. Londonda bosh vazir xabarni eshitib: «Xudoyim, hammasi tugadi!» deb qichqiradi.",
           "speaker": "Solnoma"
         },
         "2": {
-          "text": "Urush yutildi. Olti yildan so'ng tinchlik parchalanmoqda va delegatlar Filadelfiyadagi o'sha xonaga qaytib keladi.",
+          "text": "Urush yutildi. Olti yildan soʻng tinchlik parchalanmoqda va delegatlar Filadelfiyadagi oʻsha xonaga qaytib keladi.",
           "speaker": "Solnoma"
         }
       }
@@ -446,11 +446,11 @@
     "surrender-alone": {
       "narration": {
         "0": {
-          "text": "Barcha kutganlarga zid ravishda, chet el yordamisiz Amerika armiyasi Britaniya armiyasini taslim bo'lishga majbur qiladi. Yevropa hayratda.",
+          "text": "Barcha kutganlarga zid ravishda, chet el yordamisiz Amerika armiyasi Britaniya armiyasini taslim boʻlishga majbur qiladi. Yevropa hayratda.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Yangi davlat hech kimdan qarzdor emas: kambag'al, charchagan va mag'rur. 1787-yilda uning yetakchilari kim bo'lishini hal qilish uchun yana Filadelfiyada yig'iladi.",
+          "text": "Yangi davlat hech kimdan qarzdor emas: kambagʻal, charchagan va magʻrur. 1787-yilda uning yetakchilari kim boʻlishini hal qilish uchun yana Filadelfiyada yigʻiladi.",
           "speaker": "Solnoma"
         }
       }
@@ -470,26 +470,26 @@
     "yorktown-defeat": {
       "narration": {
         "0": {
-          "text": "Redutlar dosh beradi. Kornuollis qamalni yorib chiqadi, qamal barbod bo'ladi va urushni tugatishi kerak bo'lgan armiya Virjiniya bo'ylab tarqalib ketadi.",
+          "text": "Redutlar dosh beradi. Kornuollis qamalni yorib chiqadi, qamal barbod boʻladi va urushni tugatishi kerak boʻlgan armiya Virjiniya boʻylab tarqalib ketadi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Kongress askarlariga yana bir yurish uchun maosh to'lay olmaydi. Shtatlar birin-ketin Toj bilan muzokara boshlaydi.",
+          "text": "Kongress askarlariga yana bir yurish uchun maosh toʻlay olmaydi. Shtatlar birin-ketin Toj bilan muzokara boshlaydi.",
           "speaker": "Solnoma"
         }
       }
     },
     "convention-choice": {
       "title": "Konstitutsiyaviy konvensiya · 1787",
-      "prompt": "Konfederatsiya moddalari ishlamayapti: Kongress soliq yig'a olmaydi, qarzlarini to'lay olmaydi va shtatlar janjalini to'xtata olmaydi. Ularning o'rniga nima keladi?",
+      "prompt": "Konfederatsiya moddalari ishlamayapti: Kongress soliq yigʻa olmaydi, qarzlarini toʻlay olmaydi va shtatlar janjalini toʻxtata olmaydi. Ularning oʻrniga nima keladi?",
       "options": {
         "constitution": {
           "label": "Kuchli federal konstitutsiya",
-          "description": "O'z soliqlari, saylanadigan prezidenti va Oliy sudi bo'lgan, hokimiyatlar bo'linishi bilan cheklangan milliy hukumat. Vashington raislik qiladi; sakson bir yoshli Franklin hammani imzo chekishga undaydi."
+          "description": "Oʻz soliqlari, saylanadigan prezidenti va Oliy sudi boʻlgan, hokimiyatlar boʻlinishi bilan cheklangan milliy hukumat. Vashington raislik qiladi; sakson bir yoshli Franklin hammani imzo chekishga undaydi."
         },
         "confederation": {
           "label": "Hokimiyatni shtatlarda qoldirish",
-          "description": "Biz bitta uzoqdagi hukmdorni boshqasiga toj kiydirish uchun ag'darmadik. Moddalarni tuzating va haqiqiy hokimiyatni o'n uchta shtat poytaxtida qoldiring."
+          "description": "Biz bitta uzoqdagi hukmdorni boshqasiga toj kiydirish uchun agʻdarmadik. Moddalarni tuzating va haqiqiy hokimiyatni oʻn uchta shtat poytaxtida qoldiring."
         }
       }
     }
@@ -497,7 +497,7 @@
   "characters": {
     "washington": {
       "name": "Jorj Vashington",
-      "role": "Kontinental armiya bosh qo'mondoni"
+      "role": "Kontinental armiya bosh qoʻmondoni"
     },
     "franklin": {
       "name": "Benjamin Franklin",
@@ -512,33 +512,33 @@
       "role": "Buyuk Britaniya qiroli"
     }
   },
-  "title": "Dunyo ostin-ustun bo'lgan yil",
+  "title": "Dunyo ostin-ustun boʻlgan yil",
   "era": "Filadelfiya · 1776",
   "endings": {
     "french-america": {
       "title": "Fransuz Amerikasi",
-      "subtitle": "Londondan ozod, Versalga bog'liq",
+      "subtitle": "Londondan ozod, Versalga bogʻliq",
       "epilogue": {
         "0": {
-          "text": "Qo'shma Shtatlar Fransiya protektorati sifatida tug'iladi. Fransuz zobitlari uning armiyasini o'qitadi, fransuz bankirlari qarzlarini ushlab turadi, fransuz tili esa sudlar va kollejlar tiliga aylanadi."
+          "text": "Qoʻshma Shtatlar Fransiya protektorati sifatida tugʻiladi. Fransuz zobitlari uning armiyasini oʻqitadi, fransuz bankirlari qarzlarini ushlab turadi, fransuz tili esa sudlar va kollejlar tiliga aylanadi."
         },
         "1": {
-          "text": "Amerika boyligi ortidan fransuz monarxiyasi hisob-kitoblarini to'laydi va General shtatlarni hech qachon chaqirmaydi. 1789-yilda Fransuz inqilobi bo'lmaydi."
+          "text": "Amerika boyligi ortidan fransuz monarxiyasi hisob-kitoblarini toʻlaydi va General shtatlarni hech qachon chaqirmaydi. 1789-yilda Fransuz inqilobi boʻlmaydi."
         },
         "2": {
-          "text": "Ikki asr o'tib, fransuz-amerika bloki Atlantikada hukmronlik qiladi, Luiziana esa qit'aning chekkasi emas, yuragi."
+          "text": "Ikki asr oʻtib, fransuz-amerika bloki Atlantikada hukmronlik qiladi, Luiziana esa qitʼaning chekkasi emas, yuragi."
         }
       }
     },
     "republic-alone": {
-      "title": "Yolg'iz turgan respublika",
-      "subtitle": "Birorta ham ittifoqchisiz qo'lga kiritilgan mustaqillik",
+      "title": "Yolgʻiz turgan respublika",
+      "subtitle": "Birorta ham ittifoqchisiz qoʻlga kiritilgan mustaqillik",
       "epilogue": {
         "0": {
-          "text": "Ozodligini yolg'iz yutgan Amerika hech kimga ishonmaydi. U bir yuz ellik yil davomida Yevropaning hech bir urushiga aralashmaydi, hamma bilan savdo qiladi va hech kim bilan ittifoq tuzmaydi."
+          "text": "Ozodligini yolgʻiz yutgan Amerika hech kimga ishonmaydi. U bir yuz ellik yil davomida Yevropaning hech bir urushiga aralashmaydi, hamma bilan savdo qiladi va hech kim bilan ittifoq tuzmaydi."
         },
         "1": {
-          "text": "Amerika urushi tufayli bankrot bo'lmagan Fransiya o'z inqilobini bir avlodga kechiktiradi."
+          "text": "Amerika urushi tufayli bankrot boʻlmagan Fransiya oʻz inqilobini bir avlodga kechiktiradi."
         },
         "2": {
           "text": "1787-yilgi Konstitutsiya baribir saqlanib qoladi: bu reallikdagi bizdagi kabi aynan bir xil chiqqan yagona ixtiro."
@@ -550,73 +550,73 @@
       "subtitle": "Siz bilgan tarix va uning bahosi",
       "epilogue": {
         "0": {
-          "text": "Konstitutsiya 1788-yilda ratifikatsiya qilinadi, Jorj Vashington birinchi prezident bo'ladi va qirollar hech qachon qilmaydigan ishni qiladi: ikki muddatdan so'ng uyiga qaytadi."
+          "text": "Konstitutsiya 1788-yilda ratifikatsiya qilinadi, Jorj Vashington birinchi prezident boʻladi va qirollar hech qachon qilmaydigan ishni qiladi: ikki muddatdan soʻng uyiga qaytadi."
         },
         "1": {
-          "text": "Hisob boshqa joyda keladi. Fransiya urush xarajatlari tufayli bankrot bo'lib, 1789-yilda o'z inqilobini boshdan kechiradi. Konstitutsiya esa qullikni himoya qiladi: bu murosa yetmish yildan so'ng fuqarolar urushiga olib keladi."
+          "text": "Hisob boshqa joyda keladi. Fransiya urush xarajatlari tufayli bankrot boʻlib, 1789-yilda oʻz inqilobini boshdan kechiradi. Konstitutsiya esa qullikni himoya qiladi: bu murosa yetmish yildan soʻng fuqarolar urushiga olib keladi."
         },
         "2": {
-          "text": "Siz shu satrlarni o'qiyotgan reallik aynan shu: hamon davom etayotgan tajriba."
+          "text": "Siz shu satrlarni oʻqiyotgan reallik aynan shu: hamon davom etayotgan tajriba."
         }
       }
     },
     "confederated-states": {
       "title": "Konfederativ shtatlar",
-      "subtitle": "O'n uch davlat, bitta zaif shartnoma",
+      "subtitle": "Oʻn uch davlat, bitta zaif shartnoma",
       "epilogue": {
         "0": {
-          "text": "Moddalar oqsoqlanib davom etadi. Har bir shtat o'z pulini bosadi va qo'shnilarining mollariga soliq soladi. Ispaniya Missisipini yopadi, Kongress esa hech narsa qila olmaydi."
+          "text": "Moddalar oqsoqlanib davom etadi. Har bir shtat oʻz pulini bosadi va qoʻshnilarining mollariga soliq soladi. Ispaniya Missisipini yopadi, Kongress esa hech narsa qila olmaydi."
         },
         "1": {
-          "text": "G'arb yangi shtatlar o'rniga raqobatdosh da'volar bilan to'ladi. Sanoat o'nlab yillar kechikadi va qullik masalasi nihoyat qit'ani bo'lganda, kurashish uchun Ittifoq yo'q."
+          "text": "Gʻarb yangi shtatlar oʻrniga raqobatdosh daʼvolar bilan toʻladi. Sanoat oʻnlab yillar kechikadi va qullik masalasi nihoyat qitʼani boʻlganda, kurashish uchun Ittifoq yoʻq."
         },
         "2": {
-          "text": "Shimoliy Amerika janjallashuvchi respublikalar qit'asiga aylanadi: siz bilgan Qo'shma Shtatlardan ko'ra Yevropaga yaqinroq."
+          "text": "Shimoliy Amerika janjallashuvchi respublikalar qitʼasiga aylanadi: siz bilgan Qoʻshma Shtatlardan koʻra Yevropaga yaqinroq."
         }
       }
     },
     "crown-dominion": {
       "title": "Amerika Dominioni",
-      "subtitle": "Inqilob yo'q · muzokara orqali ozodlik, sakson yil kechikib",
+      "subtitle": "Inqilob yoʻq · muzokara orqali ozodlik, sakson yil kechikib",
       "epilogue": {
         "0": {
-          "text": "Amerika Britaniya tarkibida qoladi. Uning assambleyalari har o'n yilda dadilroq bo'ladi, London esa asta-sekin yon beradi, keyinchalik Kanada bilan qilgani kabi."
+          "text": "Amerika Britaniya tarkibida qoladi. Uning assambleyalari har oʻn yilda dadilroq boʻladi, London esa asta-sekin yon beradi, keyinchalik Kanada bilan qilgani kabi."
         },
         "1": {
-          "text": "Britaniya 1833-yilda butun imperiyada qullikni bekor qiladi va Amerika janubida bunga qarshilik ko'rsatadigan mustaqil hukumat yo'q."
+          "text": "Britaniya 1833-yilda butun imperiyada qullikni bekor qiladi va Amerika janubida bunga qarshilik koʻrsatadigan mustaqil hukumat yoʻq."
         },
         "2": {
-          "text": "To'liq o'zini o'zi boshqarish 1850-yillarda urush bilan emas, parlament akti bilan keladi. Amerika ulkan, shoshilmas, tinch mamlakatga aylanadi, pullarida esa hamon qirolning surati."
+          "text": "Toʻliq oʻzini oʻzi boshqarish 1850-yillarda urush bilan emas, parlament akti bilan keladi. Amerika ulkan, shoshilmas, tinch mamlakatga aylanadi, pullarida esa hamon qirolning surati."
         }
       }
     },
     "british-victory": {
-      "title": "Qo'zg'olon bostirildi",
+      "title": "Qoʻzgʻolon bostirildi",
       "subtitle": "Vashington kishanda · muvaffaqiyatsiz inqilob",
       "epilogue": {
         "0": {
-          "text": "Vashington Londonda xiyonat uchun sud qilinadi. Vazirlaridan donoroq qirol hukmni surgunga almashtiradi va general Bermudda dehqon bo'lib vafot etadi."
+          "text": "Vashington Londonda xiyonat uchun sud qilinadi. Vazirlaridan donoroq qirol hukmni surgunga almashtiradi va general Bermudda dehqon boʻlib vafot etadi."
         },
         "1": {
-          "text": "Mustamlakalar harbiy gubernatorlar qo'liga o'tadi. Respublika g'oyasi o'lmaydi; u yashirinib, Irlandiyaga, Fransiyaga tarqaladi va yana qaytib keladi."
+          "text": "Mustamlakalar harbiy gubernatorlar qoʻliga oʻtadi. Respublika gʻoyasi oʻlmaydi; u yashirinib, Irlandiyaga, Fransiyaga tarqaladi va yana qaytib keladi."
         },
         "2": {
-          "text": "Amerika oxir-oqibat mustaqillikka 1850-yillarda muzokara yo'li bilan erishadi. Dunyo yetmish yil davomida muvaffaqiyatli inqilob namunasini ko'rmaydi."
+          "text": "Amerika oxir-oqibat mustaqillikka 1850-yillarda muzokara yoʻli bilan erishadi. Dunyo yetmish yil davomida muvaffaqiyatli inqilob namunasini koʻrmaydi."
         }
       }
     },
     "british-victory-yorktown": {
-      "title": "Qo'zg'olon bostirildi",
+      "title": "Qoʻzgʻolon bostirildi",
       "subtitle": "Yorktaun dosh berdi · inqilobning puli tugadi",
       "epilogue": {
         "0": {
-          "text": "Armiya tarqalib, Kongress bankrot bo'lgach, shtatlar Britaniya bilan alohida sulh tuzadi. Inqilob shovqinsiz tugaydi."
+          "text": "Armiya tarqalib, Kongress bankrot boʻlgach, shtatlar Britaniya bilan alohida sulh tuzadi. Inqilob shovqinsiz tugaydi."
         },
         "1": {
           "text": "Vashington hech qachon qabul qilmagan qirollik avfi ostida Maunt-Vernonga chekinadi. Mustamlakalar bir avlod davomida bosib olingan viloyatlar sifatida boshqariladi."
         },
         "2": {
-          "text": "Amerika oxir-oqibat mustaqillikka 1850-yillarda muzokara yo'li bilan erishadi. Dunyo yetmish yil davomida muvaffaqiyatli inqilob namunasini ko'rmaydi."
+          "text": "Amerika oxir-oqibat mustaqillikka 1850-yillarda muzokara yoʻli bilan erishadi. Dunyo yetmish yil davomida muvaffaqiyatli inqilob namunasini koʻrmaydi."
         }
       }
     }

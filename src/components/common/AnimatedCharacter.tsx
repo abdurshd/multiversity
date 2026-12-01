@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Person } from '../../types';
 import AnimatedSvgEmoji from './AnimatedSvgEmoji';
@@ -14,6 +15,7 @@ const AnimatedCharacter: React.FC<AnimatedCharacterProps> = ({
   onInteract,
   style
 }) => {
+  const { t } = useTranslation('common-ui');
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
 
@@ -182,11 +184,11 @@ const AnimatedCharacter: React.FC<AnimatedCharacterProps> = ({
               transition={{ duration: 0.3 }}
             >
               <div className="text-center font-semibold">
-                {character.role.includes('King') || character.role.includes('Tsar') ? "Royal vibes!" :
-                  character.role.includes('Revolutionary') ? "Viva la revolución!" :
-                    character.role.includes('General') ? "Ready for battle!" :
-                      character.role.includes('President') ? "Democracy rules!" :
-                        "Hello there!"}
+                {character.role.includes('King') || character.role.includes('Tsar') ? t('character_speech.royal') :
+                  character.role.includes('Revolutionary') ? t('character_speech.revolutionary') :
+                    character.role.includes('General') ? t('character_speech.military') :
+                      character.role.includes('President') ? t('character_speech.president') :
+                        t('character_speech.default')}
               </div>
               {/* Speech bubble tail */}
               <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-white"></div>
@@ -209,7 +211,7 @@ const AnimatedCharacter: React.FC<AnimatedCharacterProps> = ({
               <div className="font-bold text-sm mb-1">{character.name}</div>
               <div className="text-gray-300 mb-2">{character.role}</div>
               <div className="text-xs text-gray-400">
-                {character.born} - {character.died || 'Present'}
+                {character.born} - {character.died || t('labels.present')}
               </div>
             </div>
           </motion.div>

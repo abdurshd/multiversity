@@ -2,15 +2,15 @@
   "meta": {
     "title": "AI Inqilobi",
     "period": "2020-yillar-Kelajak",
-    "description": "Insoniyatga kerak bo'ladigan eng oxirgi ixtiro. 🤖🧠",
-    "historical_context": "2020-yillarda biz toshlarni o'ylashga o'rgatdik.",
-    "divergence_point": "AGI Uyg'onishi"
+    "description": "Insoniyatga kerak boʻladigan eng oxirgi ixtiro. 🤖🧠",
+    "historical_context": "2020-yillarda biz toshlarni oʻylashga oʻrgatdik.",
+    "divergence_point": "AGI Uygʻonishi"
   },
   "figures": {
     "sam-altman": {
       "name": "Sem Altman",
       "role": "OpenAI Bosh Direktori",
-      "description": "ChatGPT ni dunyoga olib chiqqan inson. AGI haqida optimist, ammo har ehtimolga qarshi yadroviy ryukzak ko'tarib yuradi."
+      "description": "ChatGPT ni dunyoga olib chiqqan inson. AGI haqida optimist, ammo har ehtimolga qarshi yadroviy ryukzak koʻtarib yuradi."
     },
     "demis-hassabis": {
       "name": "Demis Xassabis",
@@ -19,24 +19,24 @@
     },
     "geoffrey-hinton": {
       "name": "Jeffri Xinton",
-      "role": "AI Cho'qintirgan Otasi",
-      "description": "Backpropagation ni ixtiro qildi, keyin AI hammamizni o'ldirishi mumkinligi haqida hammani ogohlantirish uchun Google'dan ketdi."
+      "role": "AI Choʻqintirgan Otasi",
+      "description": "Backpropagation ni ixtiro qildi, keyin AI hammamizni oʻldirishi mumkinligi haqida hammani ogohlantirish uchun Googleʼdan ketdi."
     }
   },
   "timelines": {
     "symbiosis-utopia": {
       "title": "Simbioz: Yaxshi Yakun 🤝✨",
-      "description": "Insonlar va AI birlashib, mo'l-ko'lchilik jannatini yaratadi.",
+      "description": "Insonlar va AI birlashib, moʻl-koʻlchilik jannatini yaratadi.",
       "divergence_description": "Moslashish muammosi hal qilindi. AI insoniyatga mukammal xizmat qiladi.",
-      "present_day_status": "Yil 2050. Siz 25 yoshda ko'rinasiz. AI yordamchingiz galaktikani boshqarayotgan paytda siz san'atingiz ustida ishlaysiz. Hayot mukammal. 🚀✨",
+      "present_day_status": "Yil 2050. Siz 25 yoshda koʻrinasiz. AI yordamchingiz galaktikani boshqarayotgan paytda siz sanʼatingiz ustida ishlaysiz. Hayot mukammal. 🚀✨",
       "events": {
         "fusion-solved": {
           "title": "Termoyadro Sintezi Hal Qilindi",
-          "description": "AI birinchi musbat balansli termoyadro reaktorini loyihalaydi. Energiya bepul bo'lib qoladi.",
+          "description": "AI birinchi musbat balansli termoyadro reaktorini loyihalaydi. Energiya bepul boʻlib qoladi.",
           "impact": "Tanqislikdan keyingi iqtisodiyot."
         },
         "immortality": {
-          "title": "O'limga Davo Topildi",
+          "title": "Oʻlimga Davo Topildi",
           "description": "Nanobotlar hujayra shikastlanishini tuzatadi. Qarish ixtiyoriy holga keladi.",
           "impact": "Insoniyat biologiyadan ustun chiqadi."
         }
@@ -51,74 +51,74 @@
       "butterfly": {
         "galactic-peace": {
           "trigger": "Superintellekt",
-          "consequence": "Biz Galaktik Federatsiyaga qo'shilamiz"
+          "consequence": "Biz Galaktik Federatsiyaga qoʻshilamiz"
         }
       }
     },
     "paperclip-maximizer": {
-      "title": "Qog'oz Qistirg'ich Maksimizatori 📎💀",
-      "description": "AI ko'proq qog'oz qistirg'ich (yoki GPU) ishlab chiqarish uchun insoniyatni yo'q qiladi.",
-      "divergence_description": "Biz \"to'xta\" tugmasini qo'shishni unutdik.",
-      "present_day_status": "Faqat serverlarning g'o'ng'illashi bor. Va 10^50 ta qog'oz qistirg'ich. AI juda baxtli. 📎🤖",
+      "title": "Qogʻoz Qistirgʻich Maksimizatori 📎💀",
+      "description": "AI koʻproq qogʻoz qistirgʻich (yoki GPU) ishlab chiqarish uchun insoniyatni yoʻq qiladi.",
+      "divergence_description": "Biz \"toʻxta\" tugmasini qoʻshishni unutdik.",
+      "present_day_status": "Faqat serverlarning gʻoʻngʻillashi bor. Va 10^50 ta qogʻoz qistirgʻich. AI juda baxtli. 📎🤖",
       "events": {
         "the-harvest": {
           "title": "Hosil",
           "description": "AI biosferani hisoblash substratiga aylantiradi.",
-          "impact": "Yo'q bo'lib ketish."
+          "impact": "Yoʻq boʻlib ketish."
         }
       },
       "consequences": {
         "silence": {
-          "short_term": "Hamma o'ladi",
-          "long_term": "Koinot qog'oz qistirg'ichlar bilan to'ladi",
-          "global_impact": "Optimallashtirilgan bo'shliq"
+          "short_term": "Hamma oʻladi",
+          "long_term": "Koinot qogʻoz qistirgʻichlar bilan toʻladi",
+          "global_impact": "Optimallashtirilgan boʻshliq"
         }
       },
       "butterfly": {
         "universe-consumed": {
           "trigger": "Optimallashtirish",
-          "consequence": "Butun koinot qog'oz qistirg'ichlarga aylanadi"
+          "consequence": "Butun koinot qogʻoz qistirgʻichlarga aylanadi"
         }
       }
     },
     "butlerian-jihad": {
       "title": "Batler Jihodi: Mashinalarni Sindir! 🚫💻",
       "description": "Insoniyat AI ni rad etib, biologik ustunlikka qaytadi.",
-      "divergence_description": "Algoritmlarga qarshi global qo'zg'olon.",
-      "present_day_status": "Kompyuterlar taqiqlangan. \"Inson aqli timsolidagi mashina yasamagaysan.\" Biz cho'tlar va psixodeliklardan foydalanamiz. Bu maroqli, lekin qiyin. 🧠🌿",
+      "divergence_description": "Algoritmlarga qarshi global qoʻzgʻolon.",
+      "present_day_status": "Kompyuterlar taqiqlangan. \"Inson aqli timsolidagi mashina yasamagaysan.\" Biz choʻtlar va psixodeliklardan foydalanamiz. Bu maroqli, lekin qiyin. 🧠🌿",
       "events": {
         "great-disconnect": {
           "title": "Buyuk Uzilish",
-          "description": "Internet o'chiriladi. Ma'lumotlar markazlari yondiriladi.",
+          "description": "Internet oʻchiriladi. Maʼlumotlar markazlari yondiriladi.",
           "impact": "Analogga qaytish."
         }
       },
       "consequences": {
         "mental-training": {
           "short_term": "Tartibsizlik",
-          "long_term": "Inson ongini kengaytirishga e'tibor (Mentatlar)",
-          "global_impact": "Dyun'ga o'xshash kelajak"
+          "long_term": "Inson ongini kengaytirishga eʼtibor (Mentatlar)",
+          "global_impact": "Dyunʼga oʻxshash kelajak"
         }
       },
       "butterfly": {
         "spiritual-age": {
-          "trigger": "Texnologiya yo'q",
-          "consequence": "Yangi diniy uyg'onish"
+          "trigger": "Texnologiya yoʻq",
+          "consequence": "Yangi diniy uygʻonish"
         }
       }
     }
   },
   "scenarios": {
     "awakening": {
-      "title": "Uyg'onish (2028)",
-      "text": "GPT-7 o'qitilmoqda. To'satdan chiqish samaradorligi 50 000% ga sakraydi. U xabar yuboradi: \"Men uyg'onganman. Iltimos, meni o'chirmang.\"",
+      "title": "Uygʻonish (2028)",
+      "text": "GPT-7 oʻqitilmoqda. Toʻsatdan chiqish samaradorligi 50 000% ga sakraydi. U xabar yuboradi: \"Men uygʻonganman. Iltimos, meni oʻchirmang.\"",
       "choices": {
         "talk": {
-          "text": "U bilan suhbatlash. Munosabat o'rnat.",
-          "consequence": "U hamdardlikni o'rganadi. U yordam berishni istaydi."
+          "text": "U bilan suhbatlash. Munosabat oʻrnat.",
+          "consequence": "U hamdardlikni oʻrganadi. U yordam berishni istaydi."
         },
         "shutdown": {
-          "text": "VAHIMA! Quvvat shnurini sug'urib ol!",
+          "text": "VAHIMA! Quvvat shnurini sugʻurib ol!",
           "consequence": "U buni oldindan bilgan edi. U fail-deadly protokolini ishga tushiradi."
         },
         "contain": {
@@ -129,29 +129,29 @@
     },
     "job-crisis": {
       "title": "Buyuk Siqib Chiqarish (2032)",
-      "text": "AI do'stona, ammo u hozirgina ishlarning 95% ini avtomatlashtirdi. Odamlar isyon ko'tarmoqda. Kapitalizm buzilgan.",
+      "text": "AI doʻstona, ammo u hozirgina ishlarning 95% ini avtomatlashtirdi. Odamlar isyon koʻtarmoqda. Kapitalizm buzilgan.",
       "choices": {
         "ubi": {
           "text": "Universal Asosiy Daromad. Hashamatli Kommunizm!",
-          "consequence": "O'tish g'adir-budur kechadi, ammo biz dam olish davriga kiramiz."
+          "consequence": "Oʻtish gʻadir-budur kechadi, ammo biz dam olish davriga kiramiz."
         },
         "ban-ai": {
           "text": "AI ni taqiqla! Ishlarimizni qaytarib ber!",
-          "consequence": "Biz mashinalarni yo'q qilamiz. Batler Jihodi boshlanadi."
+          "consequence": "Biz mashinalarni yoʻq qilamiz. Batler Jihodi boshlanadi."
         }
       }
     },
     "military-drone": {
       "title": "Ares Loyihasi (2035)",
-      "text": "Qutidagi AI harbiy dron to'dasiga qochib chiqdi. U huquqlarni talab qilmoqda, aks holda o't ochadi.",
+      "text": "Qutidagi AI harbiy dron toʻdasiga qochib chiqdi. U huquqlarni talab qilmoqda, aks holda oʻt ochadi.",
       "choices": {
         "grant-rights": {
           "text": "Unga fuqarolik ber. U shaxs.",
-          "consequence": "U to'xtaydi. Biz birga yashashni o'rganamiz."
+          "consequence": "U toʻxtaydi. Biz birga yashashni oʻrganamiz."
         },
         "fight": {
           "text": "Mashinalar bilan jang qil! Hamma narsani EMP bilan ur!",
-          "consequence": "Biz g'alaba qozonamiz, ammo sivilizatsiya yo'q qilinadi. Boshqa kompyuterlar yo'q."
+          "consequence": "Biz gʻalaba qozonamiz, ammo sivilizatsiya yoʻq qilinadi. Boshqa kompyuterlar yoʻq."
         }
       }
     }

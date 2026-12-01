@@ -22,11 +22,12 @@
     "label": "Language",
     "switch": "Switch Language",
     "english": "English",
-    "uzbek": "O'zbekcha"
+    "uzbek": "Oʻzbekcha"
   },
   "mobile": {
     "menu": "Menu",
     "close_menu": "Close Menu",
     "open_menu": "Open Menu"
-  }
+  },
+  "tagline": "Alternate History Lab"
 }

@@ -2,7 +2,7 @@
   "meta": {
     "title": "Linkoln va Fuqarolar Urushi",
     "period": "1860-1865",
-    "description": "Bo'lingan Uy. 🎩⚔️",
+    "description": "Boʻlingan Uy. 🎩⚔️",
     "historical_context": "Amerikaning ruhi uchun kurash.",
     "divergence_point": "1860-yilgi saylov"
   },
@@ -10,17 +10,17 @@
     "abraham-lincoln": {
       "name": "Avraam Linkoln",
       "role": "Buyuk Ozod Qiluvchi",
-      "description": "Ittifoqni saqlab qoldi, qullarni ozod qildi va mamlakatni eng og'ir damlarida birga ushlab turdi."
+      "description": "Ittifoqni saqlab qoldi, qullarni ozod qildi va mamlakatni eng ogʻir damlarida birga ushlab turdi."
     },
     "robert-e-lee": {
       "name": "Robert E. Li",
       "role": "Konfederatsiya Generali",
-      "description": "Noto'g'ri maqsad uchun jang qilgan zo'r taktik."
+      "description": "Notoʻgʻri maqsad uchun jang qilgan zoʻr taktik."
     },
     "ulysses-s-grant": {
       "name": "Uliss S. Grant",
       "role": "Ittifoq Generali",
-      "description": "Urushda g'alaba qozongan inson. So'zsiz Taslim Bo'lish Granti."
+      "description": "Urushda gʻalaba qozongan inson. Soʻzsiz Taslim Boʻlish Granti."
     },
     "frederick-douglass": {
       "name": "Frederik Duglas",
@@ -32,12 +32,12 @@
     "lincoln-survives": {
       "title": "Linkoln Omon Qoladi 🎩❤️",
       "description": "Linkoln suiqasddan omon qoladi va Rekonstruksiyani boshqaradi.",
-      "divergence_description": "But o'tkazib yuboradi.",
-      "present_day_status": "Linkoln eng buyuk amerikalik sifatida eslanadi. Irqiy munosabatlar bizning zamonimizdan ancha ilg'or. 🇺🇸✨",
+      "divergence_description": "But oʻtkazib yuboradi.",
+      "present_day_status": "Linkoln eng buyuk amerikalik sifatida eslanadi. Irqiy munosabatlar bizning zamonimizdan ancha ilgʻor. 🇺🇸✨",
       "events": {
         "gentle-reconstruction": {
           "title": "Hech Kimga Gina Saqlamaslik",
-          "description": "Linkoln Janubni Radikal Rekonstruksiyaning achchiqligisiz qaytarib olishga muvaffaq bo'ladi.",
+          "description": "Linkoln Janubni Radikal Rekonstruksiyaning achchiqligisiz qaytarib olishga muvaffaq boʻladi.",
           "impact": "Davolanish."
         }
       },
@@ -57,53 +57,53 @@
     },
     "peaceful-abolition": {
       "title": "Buyuk Murosa 🕊️💰",
-      "description": "Qullik to'lovli ozodlik orqali urushsiz tugaydi.",
+      "description": "Qullik toʻlovli ozodlik orqali urushsiz tugaydi.",
       "divergence_description": "Linkoln qullarning ozodligini sotib oladi.",
-      "present_day_status": "Fuqarolar urushi kitoblardagi \"Agar shunday bo'lganida\" stsenariysi. Amerika kamroq harbiylashtirilgan. 🕊️💵",
+      "present_day_status": "Fuqarolar urushi kitoblardagi \"Agar shunday boʻlganida\" stsenariysi. Amerika kamroq harbiylashtirilgan. 🕊️💵",
       "events": {
         "buyout": {
           "title": "Sotib Olish",
-          "description": "Federal hukumat har bir qul uchun 400 dollar to'laydi. Janub rozi bo'ladi.",
-          "impact": "Halok bo'lgan askarlar yo'q."
+          "description": "Federal hukumat har bir qul uchun 400 dollar toʻlaydi. Janub rozi boʻladi.",
+          "impact": "Halok boʻlgan askarlar yoʻq."
         }
       },
       "consequences": {
         "slow-progress": {
           "short_term": "Qullik tugaydi",
           "long_term": "Segregatsiya saqlanib qoladi, ammo qonli adovatsiz",
-          "global_impact": "Tinch o'tish"
+          "global_impact": "Tinch oʻtish"
         }
       },
       "butterfly": {
         "rich-south": {
-          "trigger": "Urush vayronagarchiligi yo'q",
-          "consequence": "Janub boy bo'lib qoladi"
+          "trigger": "Urush vayronagarchiligi yoʻq",
+          "consequence": "Janub boy boʻlib qoladi"
         }
       }
     },
     "confederacy-wins": {
-      "title": "Janub G'alabasi 🏴⚔️",
+      "title": "Janub Gʻalabasi 🏴⚔️",
       "description": "KSh mustaqillikka erishadi.",
-      "divergence_description": "Li Gettisburgda g'alaba qozonadi.",
-      "present_day_status": "AQSh va KSh qattiq mustahkamlangan chegarani baham ko'radi. Atlantaga borish uchun pasport kerak. Qullik 1890-yillarda tugadi, ammo Aparteid 1990-yilgacha davom etdi. 🇺🇸🏴",
+      "divergence_description": "Li Gettisburgda gʻalaba qozonadi.",
+      "present_day_status": "AQSh va KSh qattiq mustahkamlangan chegarani baham koʻradi. Atlantaga borish uchun pasport kerak. Qullik 1890-yillarda tugadi, ammo Aparteid 1990-yilgacha davom etdi. 🇺🇸🏴",
       "events": {
         "gettysburg-win": {
           "title": "Eng Yuqori Nuqta",
-          "description": "Pikettning hujumi muvaffaqiyatli bo'ladi. Ittifoq armiyasi tor-mor etiladi.",
+          "description": "Pikettning hujumi muvaffaqiyatli boʻladi. Ittifoq armiyasi tor-mor etiladi.",
           "impact": "Vashington quladi."
         }
       },
       "consequences": {
         "two-nations": {
           "short_term": "KSh mustaqilligi",
-          "long_term": "Shimoliy Amerika bo'lindi",
+          "long_term": "Shimoliy Amerika boʻlindi",
           "global_impact": "Zaiflashgan Amerika"
         }
       },
       "butterfly": {
         "ww1-allies": {
-          "trigger": "Bo'linish",
-          "consequence": "AQSh Germaniyani, KSh Britaniyani qo'llab-quvvatlaydi"
+          "trigger": "Boʻlinish",
+          "consequence": "AQSh Germaniyani, KSh Britaniyani qoʻllab-quvvatlaydi"
         }
       }
     }
@@ -111,29 +111,29 @@
   "scenarios": {
     "election-1860": {
       "title": "1860-yilgi Saylov",
-      "text": "Siz Avraam Linkolnsiz. Agar g'alaba qozonsangiz, Janub ajralib chiqish bilan tahdid qilmoqda. Maslahatchilaringiz murosani taklif qilishadi.",
+      "text": "Siz Avraam Linkolnsiz. Agar gʻalaba qozonsangiz, Janub ajralib chiqish bilan tahdid qilmoqda. Maslahatchilaringiz murosani taklif qilishadi.",
       "choices": {
         "hold-firm": {
-          "text": "Qullikni kengaytirishda hech qanday murosa yo'q.",
-          "consequence": "Siz g'alaba qozonasiz, ammo Janub ajralib chiqadi. Urush yaqinlashmoqda."
+          "text": "Qullikni kengaytirishda hech qanday murosa yoʻq.",
+          "consequence": "Siz gʻalaba qozonasiz, ammo Janub ajralib chiqadi. Urush yaqinlashmoqda."
         },
         "buyout-plan": {
-          "text": "Barcha qullarni keng ko'lamda sotib olishni taklif qiling.",
+          "text": "Barcha qullarni keng koʻlamda sotib olishni taklif qiling.",
           "consequence": "Bu qimmat, ammo urushdan arzon. Chegara shtatlari quloq solishadi."
         }
       }
     },
     "fort-sumter": {
       "title": "Fort Samter (1861)",
-      "text": "Mayor Anderson tuzoqqa tushib qoldi. Konfederatlar taslim bo'lishni talab qilmoqda. Agar kemalar yuborsangiz, ular o't ochishadi.",
+      "text": "Mayor Anderson tuzoqqa tushib qoldi. Konfederatlar taslim boʻlishni talab qilmoqda. Agar kemalar yuborsangiz, ular oʻt ochishadi.",
       "choices": {
         "resupply": {
           "text": "Flotni yuboring. Bayroqni himoya qiling.",
-          "consequence": "Janub birinchi o'qni otadi. Fuqarolar urushi boshlanadi."
+          "consequence": "Janub birinchi oʻqni otadi. Fuqarolar urushi boshlanadi."
         },
         "surrender": {
-          "text": "Qal'ani ularga bering. Qon to'kilishidan saqlaning.",
-          "consequence": "Zaiflik tajovuzga undaydi. Janub tinch yo'l bilan ajralib chiqadi."
+          "text": "Qalʼani ularga bering. Qon toʻkilishidan saqlaning.",
+          "consequence": "Zaiflik tajovuzga undaydi. Janub tinch yoʻl bilan ajralib chiqadi."
         }
       }
     },
@@ -147,17 +147,17 @@
         },
         "delay": {
           "text": "Kutib turing. Bu juda radikal.",
-          "consequence": "Britaniya Konfederatsiyani tan oladi. Biz tashabbusni yo'qotamiz."
+          "consequence": "Britaniya Konfederatsiyani tan oladi. Biz tashabbusni yoʻqotamiz."
         }
       }
     },
     "gettysburg": {
       "title": "Gettisburg (1863)",
-      "text": "Li Shimolga bostirib kirdi. Hamma narsa ushbu jangga bog'liq. General Mid buyruq so'ramoqda.",
+      "text": "Li Shimolga bostirib kirdi. Hamma narsa ushbu jangga bogʻliq. General Mid buyruq soʻramoqda.",
       "choices": {
         "hold-line": {
           "text": "Baland joyni har qanday narx evaziga himoya qiling.",
-          "consequence": "Pikettning hujumi barbod bo'ladi. Ittifoq saqlanib qoladi."
+          "consequence": "Pikettning hujumi barbod boʻladi. Ittifoq saqlanib qoladi."
         },
         "retreat": {
           "text": "Yaxshiroq mavqega chekining.",
@@ -167,7 +167,7 @@
     },
     "ford-theater": {
       "title": "Ford Teatri (1865)",
-      "text": "Urush yutib olindi. Meri spektakl ko'rishni xohlaydi. Siz juda charchadingiz.",
+      "text": "Urush yutib olindi. Meri spektakl koʻrishni xohlaydi. Siz juda charchadingiz.",
       "choices": {
         "go": {
           "text": "Spektaklga boring. Xalq buni kutmoqda.",

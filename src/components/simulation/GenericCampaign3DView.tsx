@@ -839,6 +839,10 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
   microSceneComponent,
 }) => {
   const { t } = useTranslation('components-simulation');
+  // educationalNotes are keyed by their full English sentence (which contains periods), so look them
+  // up by indexing the returned object instead of t('educationalNotes.<sentence>') (the '.' would nest).
+  const educationalNotesMap = t('educationalNotes', { returnObjects: true, defaultValue: {} }) as Record<string, string>;
+  const translateNote = (note: string) => educationalNotesMap[note] ?? note;
   const [isWebGLReady, setIsWebGLReady] = useState(true);
   const [scrubIndex, setScrubIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -912,7 +916,7 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
         </p>
         <ul className="list-disc space-y-1 pl-4 text-xs text-slate-300">
           {state.educationalNotes.slice(0, 3).map((note) => (
-            <li key={note}>{t(`educationalNotes.${note}`, { defaultValue: note })}</li>
+            <li key={note}>{translateNote(note)}</li>
           ))}
         </ul>
       </div>
@@ -1058,7 +1062,7 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
         <div className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
           {state.educationalNotes.slice(0, 4).map((note) => (
             <div key={note} className="rounded-md border border-slate-700/80 bg-slate-800/40 px-3 py-2 text-xs text-slate-300">
-              {t(`educationalNotes.${note}`, { defaultValue: note })}
+              {translateNote(note)}
             </div>
           ))}
         </div>

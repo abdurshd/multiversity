@@ -419,7 +419,7 @@ const TimelineExplorer: React.FC = () => {
                     const consequenceTrans = getConsequenceTranslation(consequence.id, index, timeline.consequences.length);
                     return (
                       <div key={consequence.id} className="rounded-xl border border-white/10 bg-slate-900/50 p-4">
-                        <div className="text-xs text-purple-400 mb-1 uppercase tracking-wide">{consequenceTrans?.category || consequence.category}</div>
+                        <div className="text-xs text-purple-400 mb-1 uppercase tracking-wide">{t(`pages-timeline-explorer:categories.${consequence.category}`, { defaultValue: consequenceTrans?.category || consequence.category })}</div>
                         <div className="text-sm text-white">{consequenceTrans?.short_term || consequence.shortTerm}</div>
                       </div>
                     );
@@ -454,7 +454,7 @@ const TimelineExplorer: React.FC = () => {
                     <div className="flex items-center space-x-2 mb-3">
                       <GitBranch className="w-5 h-5 text-white" />
                       <span className="text-sm font-semibold text-white uppercase tracking-wide">
-                        {butterflyTrans?.magnitude || effect.magnitude} {t('pages-timeline-explorer:labels.impact')}
+                        {t(`pages-timeline-explorer:magnitudes.${effect.magnitude}`, { defaultValue: butterflyTrans?.magnitude || effect.magnitude })} {t('pages-timeline-explorer:labels.impact')}
                       </span>
                     </div>
                     <h3 className="text-lg font-bold text-white mb-2">{t('pages-timeline-explorer:labels.trigger')}</h3>

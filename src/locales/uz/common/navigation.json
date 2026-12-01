@@ -4,7 +4,7 @@
     "chapters": "Boblar",
     "compare": "Solishtirish",
     "documentation": "Hujjatlar",
-    "faq": "Ko'p so'raladigan savollar",
+    "faq": "Koʻp soʻraladigan savollar",
     "support": "Yordam",
     "privacy": "Maxfiylik",
     "terms": "Shartlar",
@@ -14,19 +14,20 @@
     "home": "Bosh sahifa",
     "chapters": "Boblar",
     "chapter": "Bob",
-    "timeline": "Vaqt chizig'i",
+    "timeline": "Vaqt chizigʻi",
     "compare": "Solishtirish",
     "back_to": "{{page}}ga qaytish"
   },
   "language": {
     "label": "Til",
-    "switch": "Tilni o'zgartirish",
+    "switch": "Tilni oʻzgartirish",
     "english": "English",
-    "uzbek": "O'zbekcha"
+    "uzbek": "Oʻzbekcha"
   },
   "mobile": {
     "menu": "Menyu",
     "close_menu": "Menyuni yopish",
     "open_menu": "Menyuni ochish"
-  }
+  },
+  "tagline": "Muqobil Tarix Laboratoriyasi"
 }

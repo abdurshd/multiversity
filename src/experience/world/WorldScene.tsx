@@ -895,9 +895,18 @@ function HotspotMarker({ hotspot }: { hotspot: Hotspot }) {
                 <ringGeometry args={[1.6, 2.1, 32]} />
                 <meshBasicMaterial color={color} transparent opacity={0.5} side={THREE.DoubleSide} />
             </mesh>
-            <Html center distanceFactor={70} position={[0, hotspot.position[1] + 6.6, 0]} style={{ pointerEvents: 'none' }}>
-                <div
+            {/* zIndexRange keeps labels under the HUD panels (z-30); the label is a real button so
+                players can click the name, not only the small gem under it. */}
+            <Html center position={[0, hotspot.position[1] + 6.6, 0]} zIndexRange={[20, 0]}>
+                <button
+                    type="button"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        visit(hotspot.id);
+                        open(hotspot.id);
+                    }}
                     style={{
+                        cursor: 'pointer',
                         whiteSpace: 'nowrap',
                         padding: '3px 10px',
                         borderRadius: 999,
@@ -909,7 +918,7 @@ function HotspotMarker({ hotspot }: { hotspot: Hotspot }) {
                     }}
                 >
                     {hotspot.icon ? `${hotspot.icon} ` : ''}{hotspot.label}
-                </div>
+                </button>
             </Html>
         </group>
     );

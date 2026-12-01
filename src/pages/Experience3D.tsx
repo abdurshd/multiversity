@@ -1,6 +1,6 @@
 /* Full-screen cinematic 3D experience: /experience/:chapterId */
 import AiExperience from '../experience/ai/AiExperience';
-import { Suspense, useEffect, useMemo, useRef } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Canvas } from '@react-three/fiber';
@@ -21,6 +21,11 @@ import { RussianSceneBoundary } from '../experience/russia/RussianSceneBoundary'
 import { LeninSceneBoundary } from '../experience/ui/LeninSceneBoundary';
 import { CovidExperience } from '../experience/covid/CovidExperience';
 import type { EnvironmentId } from '../experience/types';
+import { loadExperienceTranslations } from '../i18n';
+import { hasExperience } from '../experience/available';
+
+/** Episodes that ship their own overlay layout instead of the shared chronicle HUD. */
+const CUSTOM_UI_EPISODES = new Set(['russian-empire', 'lenin-revolution', 'ussr-collapse']);
 
 /** Coarse device tier: phones and low-core machines skip the costly passes. */
 function useQualityTier(): 'low' | 'high' {
@@ -70,13 +75,6 @@ function HistoricalExperience3D() {
     const loadScript = useExperience((s) => s.loadScript);
     const quality = useQualityTier();
 
-    useEffect(() => {
-        if (!['timur-legacy', 'russian-empire'].includes(script?.chapterId ?? '')) return;
-        const previous = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        return () => { document.body.style.overflow = previous; };
-    }, [script]);
-
     // ?beat=<id> opens the episode straight at one scene (handy for authoring and sharing)
     const [searchParams] = useSearchParams();
     const startBeat = searchParams.get('beat');
@@ -97,7 +95,7 @@ function HistoricalExperience3D() {
                 <p className="text-slate-500 dark:text-slate-400 mt-2 max-w-md">
                     {t('page.unavailable_description', {
                         defaultValue:
-                            "The immersive 3D experience for this chapter isn't available yet. Timur's Legacy is the first playable chronicle.",
+                            "The immersive 3D episode for this chapter isn't ready yet. Twelve other chapters already have one, starting with Timur's Legacy.",
                     })}
                 </p>
                 <div className="flex gap-3 mt-6">
@@ -134,7 +132,7 @@ function HistoricalExperience3D() {
     );
 
     return (
-        <div className={`fixed inset-0 z-[60] bg-slate-950 ${script.chapterId === 'timur-legacy' ? 'timur-experience' : script.chapterId === 'russian-empire' ? 'russia-experience' : ''}`}>
+        <div className={`fixed inset-0 z-[60] bg-slate-950 ${CUSTOM_UI_EPISODES.has(script.chapterId) ? '' : 'chronicle-experience'} ${script.chapterId === 'timur-legacy' ? 'timur-experience' : script.chapterId === 'russian-empire' ? 'russia-experience' : ''}`}>
             <UnionSceneBoundary enabled={script.chapterId === 'ussr-collapse'}>
             {script.chapterId === 'russian-empire' ? <RussianSceneBoundary>
                 {scene}
@@ -154,5 +152,32 @@ function HistoricalExperience3D() {
 
 export default function Experience3D() {
     const { chapterId } = useParams<{ chapterId: string }>();
+    const wanted = chapterId && hasExperience(chapterId) ? chapterId : null;
+    const [loaded, setLoaded] = useState<string | null>(null);
+
+    // The episode is a fixed full-screen layer over the site; stop the page behind it from
+    // scrolling (wheel zoom and touch drags otherwise scroll the hidden footer).
+    useEffect(() => {
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.body.style.overflow = previous;
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!wanted) return;
+        let active = true;
+        loadExperienceTranslations(wanted).finally(() => {
+            if (active) setLoaded(wanted);
+        });
+        return () => {
+            active = false;
+        };
+    }, [wanted]);
+
+    if (wanted && loaded !== wanted) {
+        return <div className="fixed inset-0 z-[60] bg-slate-950" aria-busy="true" />;
+    }
     return chapterId === 'ai-revolution' ? <AiExperience /> : <HistoricalExperience3D />;
 }

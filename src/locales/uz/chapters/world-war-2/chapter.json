@@ -2,57 +2,57 @@
   "meta": {
     "title": "Ikkinchi Jahon Urushi",
     "period": "1939-1945",
-    "description": "Yerdagi Eng Buyuk Shou: Hammasini O'zgartirgan Urush! 🌍💥 Demokratiya, fashizm va kommunizm bir-biri bilan kurashayotganini tomosha qiling.",
-    "historical_context": "1939-yilga kelib, dunyo porox bochkasiga aylangan edi. Gitler Yevropani yutib yuborayotgan, Yaponiya esa Osiyo bo'ylab g'azablanayotgan edi.",
+    "description": "Yerdagi Eng Buyuk Shou: Hammasini Oʻzgartirgan Urush! 🌍💥 Demokratiya, fashizm va kommunizm bir-biri bilan kurashayotganini tomosha qiling.",
+    "historical_context": "1939-yilga kelib, dunyo porox bochkasiga aylangan edi. Gitler Yevropani yutib yuborayotgan, Yaponiya esa Osiyo boʻylab gʻazablanayotgan edi.",
     "divergence_point": "Myunxen Konferentsiyasi 1938"
   },
   "figures": {
     "winston-churchill": {
       "name": "Uinston Cherchill",
-      "role": "Hech Qachon Taslim Bo'lmagan Buldog",
-      "description": "Eng yaxshi iboralarga ega yakuniy urush rahbari! 🐕⚡ Sigara chekadigan, brendi ichadigan, nutq so'zlaydigan bu afsona asosan Gitlerdan ko'ra qaysarroq edi."
+      "role": "Hech Qachon Taslim Boʻlmagan Buldog",
+      "description": "Eng yaxshi iboralarga ega yakuniy urush rahbari! 🐕⚡ Sigara chekadigan, brendi ichadigan, nutq soʻzlaydigan bu afsona asosan Gitlerdan koʻra qaysarroq edi."
     },
     "franklin-roosevelt": {
       "name": "Franklin D. Ruzvelt",
       "role": "Yangi Kurs Prezidenti va Urush Rahbari",
-      "description": "Yura olmaydigan, lekin Amerikani yugurtirgan prezident! 🦅💪 Amerikani Depressiyadan g'alabaga olib bordi, shu bilan birga Stalin va Cherchillni boshqardi."
+      "description": "Yura olmaydigan, lekin Amerikani yugurtirgan prezident! 🦅💪 Amerikani Depressiyadan gʻalabaga olib bordi, shu bilan birga Stalin va Cherchillni boshqardi."
     },
     "joseph-stalin": {
       "name": "Iosif Stalin",
-      "role": "Gitlerni Sindirgan Gruzin Po'lati",
+      "role": "Gitlerni Sindirgan Gruzin Poʻlati",
       "description": "Qandaydir qilib demokratiyaning ittifoqchisiga aylangan paranoid diktator! ⚔️🐻 Uyda shafqatsiz, Gitlerga qarshi muhim."
     },
     "dwight-eisenhower": {
       "name": "Duayt D. Eyzenxauer",
-      "role": "Oliy Qo'mondon va D-Day Ustasi",
+      "role": "Oliy Qoʻmondon va D-Day Ustasi",
       "description": "Tarixdagi eng katta bosqinchilikni tashkil qilgan Kanzaslik fermer bola! 🏖️⚔️ Diplomatik daho!"
     },
     "george-patton": {
       "name": "Jorj S. Patton",
-      "role": "Qari Qon va Ichak Tank Qo'mondoni",
-      "description": "O'zini reenkarnatsiya qilingan jangchi deb o'ylagan general! 🏺⚔️ Tanklarni yaxshi ko'rardi, qog'ozbozlikdan nafratlanardi. \"Meni boshqaring, menga ergashing yoki yo'limdan qoching!\""
+      "role": "Qari Qon va Ichak Tank Qoʻmondoni",
+      "description": "Oʻzini reenkarnatsiya qilingan jangchi deb oʻylagan general! 🏺⚔️ Tanklarni yaxshi koʻrardi, qogʻozbozlikdan nafratlanardi. \"Meni boshqaring, menga ergashing yoki yoʻlimdan qoching!\""
     },
     "bernard-montgomery": {
       "name": "Bernard Montgomeri",
-      "role": "Cho'l Tulkisi Ovchisi va Britaniya Buldogi",
-      "description": "Rommelni mag'lub etgan uslubiy Britaniya generali! 🏜️🦊 Ehtiyotkor rejalashtiruvchi, El-Alameyn uning shoh asari edi!"
+      "role": "Choʻl Tulkisi Ovchisi va Britaniya Buldogi",
+      "description": "Rommelni magʻlub etgan uslubiy Britaniya generali! 🏜️🦊 Ehtiyotkor rejalashtiruvchi, El-Alameyn uning shoh asari edi!"
     },
     "erwin-rommel": {
       "name": "Ervin Rommel",
-      "role": "Cho'l Tulkisi va Hurmatli Dushman",
+      "role": "Choʻl Tulkisi va Hurmatli Dushman",
       "description": "Hatto dushmanlari ham hurmat qilgan nemis generali! 🏜️🦊 Tank urushi ustasi, oxir-oqibat Gitlerga qarshi fitna uyushtirgan."
     },
     "hirohito": {
       "name": "Imperator Xiroxito",
       "role": "Urushni Tugatgan Jim Imperator",
-      "description": "Nihoyat \"yetar!\" degan istaksiz imperator! 🌸⚔️ Hayotidagi eng qiyin qarorni qabul qildi: taslim bo'lish."
+      "description": "Nihoyat \"yetar!\" degan istaksiz imperator! 🌸⚔️ Hayotidagi eng qiyin qarorni qabul qildi: taslim boʻlish."
     }
   },
   "timelines": {
     "no-appeasement": {
       "title": "Murosasizlik: Cherchill Haq! 🦁⚔️",
-      "description": "Agar Britaniya va Fransiya 1938 yilda Myunxenda Gitlerni tinchlantirish o'rniga to'xtatganida nima bo'lar edi?",
-      "divergence_description": "Britaniya va Fransiya Myunxen kelishuvini rad etadi va Germaniya Chexoslovakiyaga tahdid solganda urush e'lon qiladi.",
+      "description": "Agar Britaniya va Fransiya 1938 yilda Myunxenda Gitlerni tinchlantirish oʻrniga toʻxtatganida nima boʻlar edi?",
+      "divergence_description": "Britaniya va Fransiya Myunxen kelishuvini rad etadi va Germaniya Chexoslovakiyaga tahdid solganda urush eʼlon qiladi.",
       "present_day_status": "1938-1940 yillardagi \"Qisqa Urush\" millionlab hayotlarni saqlab qoldi. 30-sentyabr \"Jasorat Kuni\". Myunxen Konferentsiya Xonasi muzeyga aylandi: \"Yovuzlikka Hech Qachon Murosa Qilmang.\" 🦁🕊️",
       "events": {
         "munich-crisis-war-1938": {
@@ -68,77 +68,77 @@
       },
       "consequences": {
         "holocaust-prevented": {
-          "short_term": "Erta urush Xolokostning to'liq amalga oshirilishini oldini oladi",
+          "short_term": "Erta urush Xolokostning toʻliq amalga oshirilishini oldini oladi",
           "long_term": "Olti million yahudiy hayoti saqlab qolindi",
           "global_impact": "Genotsid haqida boshqacha tushuncha"
         }
       },
       "butterfly": {
         "no-atomic-weapons": {
-          "trigger": "Qisqaroq urush Manxetten Loyihasi bo'lmasligini anglatadi",
+          "trigger": "Qisqaroq urush Manxetten Loyihasi boʻlmasligini anglatadi",
           "consequence": "Yadro qurollari keyinroq ishlab chiqiladi, ehtimol hech qachon ishlatilmaydi"
         }
       }
     },
     "d-day-fails": {
       "title": "D-Day Falokati: Overlord Muvaffaqiyatsiz! 💀🏖️",
-      "description": "Agar D-Day desanti halokatli tarzda muvaffaqiyatsizlikka uchraganida nima bo'lar edi?",
+      "description": "Agar D-Day desanti halokatli tarzda muvaffaqiyatsizlikka uchraganida nima boʻlar edi?",
       "divergence_description": "Yomon ob-havo va nemis tayyorgarligi bosqinchilikni halokatga olib keladi.",
-      "present_day_status": "Sovet Yevropa Federatsiyasi Lissabondan Moskvagacha cho'zilgan. Normandiya \"Yo'qolgan Armiya\"ga bag'ishlangan tantanali yodgorlik. Sovuq Urush AQSh va birlashgan Qizil Yevropa o'rtasida bo'ldi. 💔🌹",
+      "present_day_status": "Sovet Yevropa Federatsiyasi Lissabondan Moskvagacha choʻzilgan. Normandiya \"Yoʻqolgan Armiya\"ga bagʻishlangan tantanali yodgorlik. Sovuq Urush AQSh va birlashgan Qizil Yevropa oʻrtasida boʻldi. 💔🌹",
       "events": {
         "d-day-disaster-1944": {
           "title": "D-Day Falokati",
           "description": "Ittifoqchi kuchlar dengizga qaytarib uloqtirildi. 50,000 qurbon.",
-          "impact": "Ittifoqchilarning bosqinchilik qobiliyatini yo'q qiladi."
+          "impact": "Ittifoqchilarning bosqinchilik qobiliyatini yoʻq qiladi."
         },
         "soviet-europe": {
           "title": "Sovet Yevropasi",
-          "description": "Qizil Armiya butun Yevropani yolg'iz ozod qiladi.",
-          "impact": "Kommunistik Temir Parda Atlantikagacha cho'ziladi."
+          "description": "Qizil Armiya butun Yevropani yolgʻiz ozod qiladi.",
+          "impact": "Kommunistik Temir Parda Atlantikagacha choʻziladi."
         }
       },
       "consequences": {
         "soviet-dominance": {
           "short_term": "Sovet Ittifoqi Fransiya va Germaniyani nazorat qiladi",
           "long_term": "NATO hech qachon tuzilmaydi",
-          "global_impact": "Qizil Yevropa Sovuq Urushni butunlay o'zgartiradi"
+          "global_impact": "Qizil Yevropa Sovuq Urushni butunlay oʻzgartiradi"
         }
       },
       "butterfly": {
         "communist-britain": {
-          "trigger": "Yakkalangan Britaniya kommunistik qit'aga duch keladi",
-          "consequence": "Britaniya bosim ostida oxir-oqibat sotsialistik bo'lib qoladi"
+          "trigger": "Yakkalangan Britaniya kommunistik qitʼaga duch keladi",
+          "consequence": "Britaniya bosim ostida oxir-oqibat sotsialistik boʻlib qoladi"
         }
       }
     },
     "japan-wins-pacific": {
       "title": "Yaponiya Tinch Okeani Imperiyasi 🌅🏴‍☠️",
-      "description": "Agar Yaponiya Midueyda Amerika flotini yo'q qilganida nima bo'lar edi?",
-      "divergence_description": "Yaponiya Midueyda g'alaba qozonadi, Gavayi va Avstraliyaga bostirib kiradi.",
-      "present_day_status": "Buyuk Sharqiy Osiyo Hamkorlik Farovonligi Sferasi superkuchdir. Yapon tili Osiyoning umumiy tili. Dunyo uchta beqaror blokka bo'lingan. 🌸🕊️",
+      "description": "Agar Yaponiya Midueyda Amerika flotini yoʻq qilganida nima boʻlar edi?",
+      "divergence_description": "Yaponiya Midueyda gʻalaba qozonadi, Gavayi va Avstraliyaga bostirib kiradi.",
+      "present_day_status": "Buyuk Sharqiy Osiyo Hamkorlik Farovonligi Sferasi superkuchdir. Yapon tili Osiyoning umumiy tili. Dunyo uchta beqaror blokka boʻlingan. 🌸🕊️",
       "events": {
         "midway-victory": {
-          "title": "Yaponiya Midueyda G'alaba Qozondi",
-          "description": "AQSh aviakemalari cho'kdi. Tinch okeani ochiq.",
-          "impact": "AQSh muzokaraga majbur bo'ldi."
+          "title": "Yaponiya Midueyda Gʻalaba Qozondi",
+          "description": "AQSh aviakemalari choʻkdi. Tinch okeani ochiq.",
+          "impact": "AQSh muzokaraga majbur boʻldi."
         },
         "treaty-honolulu": {
           "title": "Gonolulu Shartnomasi",
           "description": "AQSh Osiyoda yapon hukmronligini tan oladi.",
-          "impact": "Yaponiya imperiyasi resurslarni ta'minlaydi."
+          "impact": "Yaponiya imperiyasi resurslarni taʼminlaydi."
         }
       },
       "consequences": {
         "asian-empire": {
           "short_term": "Yaponiya Osiyoga hukmronlik qiladi",
-          "long_term": "Dekolonizatsiya yapon shartlari ostida sodir bo'ladi",
+          "long_term": "Dekolonizatsiya yapon shartlari ostida sodir boʻladi",
           "global_impact": "Uch qutbli dunyo (AQSh, Germaniya/SSSR, Yaponiya)"
         }
       },
       "butterfly": {
         "tech-stagnation": {
           "trigger": "Parchalangan jahon bozorlari",
-          "consequence": "Global miqyosda sekinroq texnologik o'sish"
+          "consequence": "Global miqyosda sekinroq texnologik oʻsish"
         }
       }
     }
@@ -146,7 +146,7 @@
   "scenarios": {
     "munich-conference": {
       "title": "Myunxen Inqirozi (1938)",
-      "text": "Gitler Sudetlandni talab qilmoqda. Chemberlen har qanday narx evaziga tinchlik istaydi. Siz Bosh vazirga maslahat berayotgan britaniyalik parlament a'zosisiz. Sharmandalikni yoki urushni tanlaysizmi?",
+      "text": "Gitler Sudetlandni talab qilmoqda. Chemberlen har qanday narx evaziga tinchlik istaydi. Siz Bosh vazirga maslahat berayotgan britaniyalik parlament aʼzosisiz. Sharmandalikni yoki urushni tanlaysizmi?",
       "choices": {
         "appease": {
           "text": "Kelishuvni imzolang. \"Bizning davrimiz uchun tinchlik!\"",
@@ -160,21 +160,21 @@
     },
     "poland-invasion": {
       "title": "Blitskrig (1939)",
-      "text": "Gitler Polshaga bostirib kiradi. Taktika yangi: tezkor tanklar, qichqirayotgan pikeli bombardimonchilar. Ittifoqchilaringiz sekin harakat qiladi. Fransuzlar Majino Chizig'i orqasida qolmoqda.",
+      "text": "Gitler Polshaga bostirib kiradi. Taktika yangi: tezkor tanklar, qichqirayotgan pikeli bombardimonchilar. Ittifoqchilaringiz sekin harakat qiladi. Fransuzlar Majino Chizigʻi orqasida qolmoqda.",
       "choices": {
         "dig-in": {
-          "text": "Polsha kuchlariga mudofaaga o'tib, yordam kutishni buyuring.",
-          "consequence": "Ular qurshab olinib, yo'q qilindi. Polsha bir necha haftada quladi."
+          "text": "Polsha kuchlariga mudofaaga oʻtib, yordam kutishni buyuring.",
+          "consequence": "Ular qurshab olinib, yoʻq qilindi. Polsha bir necha haftada quladi."
         },
         "attack-west": {
-          "text": "Fransuzlardan Reyn bo'yida darhol hujum qilishni talab qiling.",
+          "text": "Fransuzlardan Reyn boʻyida darhol hujum qilishni talab qiling.",
           "consequence": "Fransuzlar ehtiyotkorlik bilan oldinga siljiydi, keyin chekinadi. \"Soxta Urush\" boshlanadi."
         }
       }
     },
     "battle-of-britain": {
-      "title": "Eng Qorong'u Soat (1940)",
-      "text": "Fransiya quladi. Britaniya yolg'iz qoldi. Lyuftvaffe Londonni bombardimon qilmoqda. Siz qimmatbaho Spitfayrlaringizni taqsimlashingiz kerak.",
+      "title": "Eng Qorongʻu Soat (1940)",
+      "text": "Fransiya quladi. Britaniya yolgʻiz qoldi. Lyuftvaffe Londonni bombardimon qilmoqda. Siz qimmatbaho Spitfayrlaringizni taqsimlashingiz kerak.",
       "choices": {
         "radar-defense": {
           "text": "Radar stantsiyalari va aerodromlarni har qanday narx evaziga himoya qiling.",
@@ -182,7 +182,7 @@
         },
         "vengeance": {
           "text": "London uchun qasos sifatida Berlinni bombardimon qiling.",
-          "consequence": "Gitler shaharlarga qarshi zarba beradi, aerodromlaringizni asraydi. Mash'um almashinuv, ammo siz omon qoldingiz."
+          "consequence": "Gitler shaharlarga qarshi zarba beradi, aerodromlaringizni asraydi. Mashʼum almashinuv, ammo siz omon qoldingiz."
         }
       }
     },
@@ -192,35 +192,35 @@
       "choices": {
         "save-carriers": {
           "text": "Aviakemalar dengizda ekanligiga ishonch hosil qiling!",
-          "consequence": "Jangovar kemalar yo'qoldi, ammo zarba kuchingiz omon qoldi. Siz qarshilik ko'rsata olasiz."
+          "consequence": "Jangovar kemalar yoʻqoldi, ammo zarba kuchingiz omon qoldi. Siz qarshilik koʻrsata olasiz."
         },
         "launch-fighters": {
-          "text": "Hammasini havoga ko'taring! Bandargohni himoya qiling!",
-          "consequence": "Juda kam, juda kech. Vayronagarchilik to'liq."
+          "text": "Hammasini havoga koʻtaring! Bandargohni himoya qiling!",
+          "consequence": "Juda kam, juda kech. Vayronagarchilik toʻliq."
         }
       }
     },
     "midway-trap": {
       "title": "Midueydagi Tuzoq (1942)",
-      "text": "Biz yapon kodini sindirdik. Ular Midueyni nishonga olayotganini bilamiz. Biz ularga pistirma qo'yishimiz yoki ehtiyot bo'lishimiz mumkin.",
+      "text": "Biz yapon kodini sindirdik. Ular Midueyni nishonga olayotganini bilamiz. Biz ularga pistirma qoʻyishimiz yoki ehtiyot boʻlishimiz mumkin.",
       "choices": {
         "ambush": {
-          "text": "Hammasini havoga ko'taring. Ularni paluba ustida bombalar bilan ushlang.",
-          "consequence": "Bir kunda to'rtta g'alaba! Vaziyat o'zgaradi."
+          "text": "Hammasini havoga koʻtaring. Ularni paluba ustida bombalar bilan ushlang.",
+          "consequence": "Bir kunda toʻrtta gʻalaba! Vaziyat oʻzgaradi."
         },
         "caution": {
           "text": "Zaxiralarni ushlab turing. Tasdiqlanishini kuting.",
-          "consequence": "Siz ikkilanasiz. Yaponlar sizni birinchi bo'lib payqaydi. Flotingiz cho'kdi."
+          "consequence": "Siz ikkilanasiz. Yaponlar sizni birinchi boʻlib payqaydi. Flotingiz choʻkdi."
         }
       }
     },
     "d-day-planning": {
       "title": "Eng Uzun Kun (1944)",
-      "text": "Ayk, ob-havo dahshatli. Dengiz to'lqinli. Ammo oy o'rnida. Agar hozir bormasak, bir oy kutamiz.",
+      "text": "Ayk, ob-havo dahshatli. Dengiz toʻlqinli. Ammo oy oʻrnida. Agar hozir bormasak, bir oy kutamiz.",
       "choices": {
         "go": {
           "text": " \"Mayli, ketdik.\" Bosqinchilikni boshlang.",
-          "consequence": "Qimor o'zini oqladi. Siz nemislarni uxlab yotgan holda ushladingiz. Ozodlik boshlanadi."
+          "consequence": "Qimor oʻzini oqladi. Siz nemislarni uxlab yotgan holda ushladingiz. Ozodlik boshlanadi."
         },
         "delay": {
           "text": "Juda xavfli. Toza osmon uchun kechiktiring.",
@@ -230,15 +230,15 @@
     },
     "atomic-decision": {
       "title": "Dunyolar Vayron Qiluvchisi (1945)",
-      "text": "Asbob ishlamoqda. Truman sizdan maslahat so'raydi. Bosqinchilik 1 million qurbon degani. Bomba esa... vayronagarchilik degani.",
+      "text": "Asbob ishlamoqda. Truman sizdan maslahat soʻraydi. Bosqinchilik 1 million qurbon degani. Bomba esa... vayronagarchilik degani.",
       "choices": {
         "drop-bomb": {
           "text": "Tashlang. Urushni hozir tugating.",
-          "consequence": "Shaharlar yo'qoldi. Yaponiya taslim bo'ldi. Yadro asri boshlanadi."
+          "consequence": "Shaharlar yoʻqoldi. Yaponiya taslim boʻldi. Yadro asri boshlanadi."
         },
         "demonstration": {
           "text": "Avval uni kimsasiz orolda namoyish eting.",
-          "consequence": "Yapon qattiqqo'llari ta'sirlanmadi. \"Hiyla,\" deyishdi ular. Urush cho'ziladi."
+          "consequence": "Yapon qattiqqoʻllari taʼsirlanmadi. \"Hiyla,\" deyishdi ular. Urush choʻziladi."
         }
       }
     },
@@ -248,7 +248,7 @@
       "choices": {
         "invasion": {
           "text": "Bosqinchilikni davom ettiring.",
-          "consequence": "G'alaba, ammo millionlab odamlar evaziga. Yaponiya vayronaga aylandi. Norozilik asrlar davom etadi."
+          "consequence": "Gʻalaba, ammo millionlab odamlar evaziga. Yaponiya vayronaga aylandi. Norozilik asrlar davom etadi."
         }
       }
     }

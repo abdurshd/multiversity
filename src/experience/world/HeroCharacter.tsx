@@ -833,15 +833,15 @@ export function HeroCharacter({
                 </mesh>
                 <Headwear outfit={def.outfit} accent={def.accent} hair={def.hair} hat={def.hat} balding={def.balding} />
             </group>
-            <Html position={[0, 4.35, 0]} center distanceFactor={34} zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
+            <Html position={[0, 4.35, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
                 <div className="flex flex-col items-center whitespace-nowrap select-none">
                     <div
-                        className="rounded-full px-3 py-1 text-[13px] font-semibold text-white shadow-lg"
+                        className="rounded-full px-2.5 py-0.5 text-[12px] font-semibold text-white shadow-lg"
                         style={{ background: 'rgba(15,23,42,0.82)', border: `1.5px solid ${def.accent}` }}
                     >
                         {def.name}
                     </div>
-                    <div className="mt-0.5 rounded-full bg-slate-950/70 px-2 text-[10px] text-amber-100/90">{def.role}</div>
+                    <div className="mt-0.5 max-w-[13rem] whitespace-normal rounded-lg bg-slate-950/70 px-2 text-center text-[10px] leading-tight text-amber-100/90">{def.role}</div>
                 </div>
             </Html>
         </group>

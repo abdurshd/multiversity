@@ -2,7 +2,6 @@
    the July Crisis, the Marne with its Paris taxis, the shell-torn Western
    Front with tanks and biplanes, and the railway carriage at Compiègne.
    Same stylized-procedural approach as the other worlds. */
-/* eslint-disable react-refresh/only-export-components */
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';

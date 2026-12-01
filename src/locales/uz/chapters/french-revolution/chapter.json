@@ -2,30 +2,30 @@
   "meta": {
     "title": "Fransuz Inqilobi",
     "period": "1789",
-    "description": "Erkinlik, Tenglik, Birodarlik... va ko'plab gilotinalar! 🇫🇷⚡",
+    "description": "Erkinlik, Tenglik, Birodarlik... va koʻplab gilotinalar! 🇫🇷⚡",
     "historical_context": "1789-yilga kelib Fransiya bankrot va och edi.",
-    "divergence_point": "Bastiliyani ishg'ol qilish"
+    "divergence_point": "Bastiliyani ishgʻol qilish"
   },
   "figures": {
     "marie-antoinette": {
       "name": "Mariya Antuanetta",
       "role": "Fransiya Qirolichasi va Moda Ikonasi",
-      "description": "'Ularga tort yeyishga ruxsat bering!' deb aytgan tortni sevuvchi qirolicha! 🍰 Odamlar ochlikdan o'layotganda o'zining dabdabali ziyofatlari va qimmatbaho ko'ylaklari bilan tanilgan."
+      "description": "'Ularga tort yeyishga ruxsat bering!' deb aytgan tortni sevuvchi qirolicha! 🍰 Odamlar ochlikdan oʻlayotganda oʻzining dabdabali ziyofatlari va qimmatbaho koʻylaklari bilan tanilgan."
     },
     "robespierre": {
       "name": "Maksimilien Robesper",
       "role": "Buzilmas Gilotina Ustasi",
-      "description": "O'zining gilotinasini biroz haddan tashqari yaxshi ko'rgan o'ta toza inqilobchi! 🗡️ Xalq himoyachisi sifatida boshlangan, Terrorning bosh me'mori sifatida tugagan."
+      "description": "Oʻzining gilotinasini biroz haddan tashqari yaxshi koʻrgan oʻta toza inqilobchi! 🗡️ Xalq himoyachisi sifatida boshlangan, Terrorning bosh meʼmori sifatida tugagan."
     },
     "louis-xvi": {
       "name": "Lyudovik XVI",
       "role": "Ikkilanuvchi Qirol",
-      "description": "Bechora Lyudovik! 👑 Qaror qabul qilishdan ko'ra qulflar yasashni yaxshi ko'rardi. Uning qirolligi parchalanib ketayotganda uning sevimli mashg'uloti chilangarlik edi!"
+      "description": "Bechora Lyudovik! 👑 Qaror qabul qilishdan koʻra qulflar yasashni yaxshi koʻrardi. Uning qirolligi parchalanib ketayotganda uning sevimli mashgʻuloti chilangarlik edi!"
     },
     "napoleon-bonaparte": {
       "name": "Napoleon Bonapart",
       "role": "Katta Orzularga Ega Kichik Imperator",
-      "description": "Yevropaning ko'p qismini zabt etgan kichkina general! ⚡ Betartiblikdan ko'tarilib, Imperator bo'ldi va dunyoni qayta shakllantirdi."
+      "description": "Yevropaning koʻp qismini zabt etgan kichkina general! ⚡ Betartiblikdan koʻtarilib, Imperator boʻldi va dunyoni qayta shakllantirdi."
     },
     "jacques-danton": {
       "name": "Jorj Danton",
@@ -35,8 +35,8 @@
   },
   "timelines": {
     "constitutional-monarchy": {
-      "title": "Qirol Lyudovik Bo'lishishni O'rgandi! 👑🤝",
-      "description": "Agar Lyudovik XVI konstitutsiyaviy monarxiyani qabul qilganida nima bo'lar edi?",
+      "title": "Qirol Lyudovik Boʻlishishni Oʻrgandi! 👑🤝",
+      "description": "Agar Lyudovik XVI konstitutsiyaviy monarxiyani qabul qilganida nima boʻlar edi?",
       "divergence_description": "Lyudovik XVI konstitutsiyaviy cheklovlarni chin dildan qabul qiladi.",
       "present_day_status": "Fransiya Konstitutsiyaviy Monarxiya sifatida Yevropa Ittifoqini boshqaradi. Burbonlar sevimli ramziy hukmdorlardir. Parij tinchlik poytaxtidir. 🇫🇷👑",
       "events": {
@@ -60,32 +60,32 @@
       },
       "butterfly": {
         "peaceful-europe": {
-          "trigger": "Napoleon urushlari yo'q",
-          "consequence": "Yevropa savdoga e'tibor qaratadi"
+          "trigger": "Napoleon urushlari yoʻq",
+          "consequence": "Yevropa savdoga eʼtibor qaratadi"
         }
       }
     },
     "robespierre-eternal": {
       "title": "Robesperning Abadiy Terrori! 😱🗡️",
-      "description": "Agar Robesper omon qolganida nima bo'lar edi?",
+      "description": "Agar Robesper omon qolganida nima boʻlar edi?",
       "divergence_description": "Robesper Termidordan oldin dushmanlarini tozalaydi.",
-      "present_day_status": "Fazilat Respublikasi 1824-yilda quladi. U qorong'u davr sifatida eslanadi. Har yili 'Boshqa Hech Qachon' yurishlarida gilotina shaklidagi piñatalar namoyish etiladi. 🎭🗡️",
+      "present_day_status": "Fazilat Respublikasi 1824-yilda quladi. U qorongʻu davr sifatida eslanadi. Har yili 'Boshqa Hech Qachon' yurishlarida gilotina shaklidagi piñatalar namoyish etiladi. 🎭🗡️",
       "events": {
         "robespierre-survives": {
           "title": "Robesper Omon Qoladi",
-          "description": "Fitna barbod bo'ladi. Terror kuchayadi.",
+          "description": "Fitna barbod boʻladi. Terror kuchayadi.",
           "impact": "Inqilobiy diktatura mustahkamlanadi."
         },
         "cult-supreme-being": {
           "title": "Oliy Mavjudot Kulti",
-          "description": "Yangi davlat dini majburan o'rnatiladi.",
-          "impact": "Teokratiya o'rnatiladi."
+          "description": "Yangi davlat dini majburan oʻrnatiladi.",
+          "impact": "Teokratiya oʻrnatiladi."
         }
       },
       "consequences": {
         "totalitarian-state": {
           "short_term": "Birinchi zamonaviy totalitar davlat",
-          "long_term": "Terror o'nlab yillar davom etadi",
+          "long_term": "Terror oʻnlab yillar davom etadi",
           "global_impact": "Kelajakdagi diktatorlar uchun andaza"
         }
       },
@@ -97,13 +97,13 @@
       }
     },
     "girondist-victory": {
-      "title": "Jirondistlar G'alaba Qozondi! Demokratiya Lite Nashri 🕊️🏛️",
-      "description": "Agar mo''tadil Jirondistlar Yakobinlarni mag'lub etganida nima bo'lar edi?",
-      "divergence_description": "Jirondistlar Yakobin to'ntarishiga qarshilik ko'rsatadi.",
+      "title": "Jirondistlar Gʻalaba Qozondi! Demokratiya Lite Nashri 🕊️🏛️",
+      "description": "Agar moʻtadil Jirondistlar Yakobinlarni magʻlub etganida nima boʻlar edi?",
+      "divergence_description": "Jirondistlar Yakobin toʻntarishiga qarshilik koʻrsatadi.",
       "present_day_status": "Fransuz Federal Respublikasi federal Yevropaning yuragidir. Jirondist modeli butun dunyoga ilhom berdi. 🇫🇷🧀",
       "events": {
         "federal-republic": {
-          "title": "Federal Respublika O'rnatildi",
+          "title": "Federal Respublika Oʻrnatildi",
           "description": "AQSh kabi markazlashmagan demokratiya.",
           "impact": "Mintaqaviy avtonomiyani hurmat qiladi."
         }
@@ -112,7 +112,7 @@
         "moderate-democracy": {
           "short_term": "Barqaror federal respublika",
           "long_term": "Federalizm uchun namuna",
-          "global_impact": "Germaniyaning birlashishiga ta'sir qiladi"
+          "global_impact": "Germaniyaning birlashishiga taʼsir qiladi"
         }
       },
       "butterfly": {
@@ -126,46 +126,46 @@
   "scenarios": {
     "estates-general": {
       "title": "Tennis Korti Qasami (1789)",
-      "text": "Versal. Qirol sizni tashqarida qoldirdi. Xalq g'azablangan. Yomg'ir yog'moqda. Qayerda uchrashamiz?",
+      "text": "Versal. Qirol sizni tashqarida qoldirdi. Xalq gʻazablangan. Yomgʻir yogʻmoqda. Qayerda uchrashamiz?",
       "choices": {
         "oath": {
           "text": "Tennis Kortiga! Yangi Konstitutsiyaga qasamyod qiling!",
-          "consequence": "Milliy Assambleya tug'iladi. Inqilob boshlanadi."
+          "consequence": "Milliy Assambleya tugʻiladi. Inqilob boshlanadi."
         },
         "compromise": {
           "text": "Qirolga kamtarlik bilan iltimosnoma yuboring.",
-          "consequence": "Lyudovik sizning sadoqatingizdan ta'sirlanadi. U tinch yo'l bilan konstitutsiya beradi."
+          "consequence": "Lyudovik sizning sadoqatingizdan taʼsirlanadi. U tinch yoʻl bilan konstitutsiya beradi."
         },
         "go-home": {
           "text": "Bu xiyonat. Uyga boring.",
-          "consequence": "Inqilob sizsiz sodir bo'ladi. Siz unutilasiz."
+          "consequence": "Inqilob sizsiz sodir boʻladi. Siz unutilasiz."
         }
       }
     },
     "storming-bastille": {
       "title": "14 Iyul (1789)",
-      "text": "Bastiliya Parij ustida ko'tarilib turibdi. Unda porox bor. Olomon sizdan rahbarlik kutmoqda.",
+      "text": "Bastiliya Parij ustida koʻtarilib turibdi. Unda porox bor. Olomon sizdan rahbarlik kutmoqda.",
       "choices": {
         "assault": {
-          "text": "Qal'aga hujum qiling!",
+          "text": "Qalʼaga hujum qiling!",
           "consequence": "Bastiliya quladi! Qirol dahshatga tushdi."
         },
         "negotiate": {
           "text": "Gubernator bilan muzokara qiling.",
-          "consequence": "U siz gaplashayotganingizda o't ochadi. Olomon hammani qiradi. Siz muvaffaqiyatsizlikka uchradingiz."
+          "consequence": "U siz gaplashayotganingizda oʻt ochadi. Olomon hammani qiradi. Siz muvaffaqiyatsizlikka uchradingiz."
         }
       }
     },
     "flight-varennes": {
       "title": "Qirol Qochadi (1791)",
-      "text": "Qirol niqoblanib Parijdan qochdi! U Varennda to'xtatildi. Olomon uning aravasini o'rab oldi.",
+      "text": "Qirol niqoblanib Parijdan qochdi! U Varennda toʻxtatildi. Olomon uning aravasini oʻrab oldi.",
       "choices": {
         "arrest": {
           "text": "Uni hibsga oling! U xoindir.",
-          "consequence": "Monarxiya o'ldi. Respublika tug'ildi."
+          "consequence": "Monarxiya oʻldi. Respublika tugʻildi."
         },
         "let-go": {
-          "text": "Uni o'tkazib yuboring. Fransiyaga Qirol kerak.",
+          "text": "Uni oʻtkazib yuboring. Fransiyaga Qirol kerak.",
           "consequence": "U Avstriya armiyasi bilan qaytadi. Inqilob bostiriladi."
         }
       }
@@ -175,32 +175,32 @@
       "text": "Lyudovik XVI sud qilinmoqda. Yakobinlar qon istaydi. Jirondinlar rahm-shafqat istaydi. Qanday ovoz berasiz?",
       "choices": {
         "execute": {
-          "text": "O'lim! Millat yashashi uchun Qirol o'lishi kerak.",
-          "consequence": "Gilotina tushadi. Yevropa urush e'lon qiladi."
+          "text": "Oʻlim! Millat yashashi uchun Qirol oʻlishi kerak.",
+          "consequence": "Gilotina tushadi. Yevropa urush eʼlon qiladi."
         },
         "exile": {
-          "text": "Surgun. Respublikani qon bilan bulg'amang.",
-          "consequence": "Qirol surgun qilinadi. Mo''tadillar g'alaba qozonadi."
+          "text": "Surgun. Respublikani qon bilan bulgʻamang.",
+          "consequence": "Qirol surgun qilinadi. Moʻtadillar gʻalaba qozonadi."
         }
       }
     },
     "reign-of-terror": {
       "title": "Buyuk Terror (1793)",
-      "text": "Robesper hukmronlik qilmoqda. Jamoat Xavfsizligi Qo'mitasi hamma joyda dushmanlarni ko'radi. Qo'shningiz hibsga olindi.",
+      "text": "Robesper hukmronlik qilmoqda. Jamoat Xavfsizligi Qoʻmitasi hamma joyda dushmanlarni koʻradi. Qoʻshningiz hibsga olindi.",
       "choices": {
         "purge": {
-          "text": "Tozalashlarni qo'llab-quvvatlang. Soflik muhim.",
+          "text": "Tozalashlarni qoʻllab-quvvatlang. Soflik muhim.",
           "consequence": "Siz omon qolasiz, ammo qanday baho evaziga?"
         },
         "thermidor": {
           "text": "Robesperga qarshi fitna uyushtiring.",
-          "consequence": "To'ntarish muvaffaqiyatli! Terror tugaydi."
+          "consequence": "Toʻntarish muvaffaqiyatli! Terror tugaydi."
         }
       }
     },
     "napoleon-rises": {
       "title": "18 Brumer (1799)",
-      "text": "General Bonapart qaytdi. U tartibni tiklash uchun to'ntarish rejalashtirmoqda. U sizdan yordam so'raydi.",
+      "text": "General Bonapart qaytdi. U tartibni tiklash uchun toʻntarish rejalashtirmoqda. U sizdan yordam soʻraydi.",
       "choices": {
         "emperor": {
           "text": "Sezarga shon-sharaf! Fransiyaga kuchli rahbar kerak.",

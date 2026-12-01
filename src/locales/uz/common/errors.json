@@ -1,36 +1,36 @@
 {
   "general": {
-    "title": "Nimadir noto'g'ri ketdi",
+    "title": "Nimadir notoʻgʻri ketdi",
     "description": "Kechirasiz, kutilmagan xatolik yuz berdi.",
     "reload": "Sahifani qayta yuklash",
     "contact_support": "Yordam xizmatiga murojaat qilish"
   },
   "network": {
     "title": "Tarmoq xatoligi",
-    "description": "Iltimos, internet aloqangizni tekshiring va qayta urinib ko'ring.",
+    "description": "Iltimos, internet aloqangizni tekshiring va qayta urinib koʻring.",
     "retry": "Qayta urinish"
   },
   "not_found": {
     "title": "Sahifa topilmadi",
     "description": "Siz qidirayotgan sahifa mavjud emas.",
-    "go_home": "Bosh sahifaga o'tish"
+    "go_home": "Bosh sahifaga oʻtish"
   },
   "chapter_not_found": {
     "title": "Bob topilmadi",
-    "description": "Siz qidirayotgan bob mavjud emas yoki o'chirilgan.",
-    "view_all": "Barcha boblarni ko'rish"
+    "description": "Siz qidirayotgan bob mavjud emas yoki oʻchirilgan.",
+    "view_all": "Barcha boblarni koʻrish"
   },
   "timeline_not_found": {
-    "title": "Vaqt chizig'i topilmadi",
-    "description": "Ushbu vaqt chizig'i mavjud emas yoki mavjud emas.",
+    "title": "Vaqt chizigʻi topilmadi",
+    "description": "Ushbu vaqt chizigʻi mavjud emas yoki mavjud emas.",
     "back_to_chapter": "Bobga qaytish"
   },
   "access_denied": {
     "title": "Ruxsat berilmadi",
-    "description": "Sizda ushbu manbaga kirish huquqi yo'q."
+    "description": "Sizda ushbu manbaga kirish huquqi yoʻq."
   },
   "server_error": {
     "title": "Server xatoligi",
-    "description": "Serverlarimizda muammolar mavjud. Iltimos, keyinroq qayta urinib ko'ring."
+    "description": "Serverlarimizda muammolar mavjud. Iltimos, keyinroq qayta urinib koʻring."
   }
 }

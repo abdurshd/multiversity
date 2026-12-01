@@ -2,26 +2,26 @@
   "title": "Tungi navbatchilik",
   "era": "2020-yil 31-mart · Xayoliy tuman",
   "ui": {
-    "disclaimer": "Bu xayoliy muvofiqlashtirish mashqi, epidemiologik bashorat yoki tibbiy maslahat emas. Mahalliy odamlar, hisobotlar, miqdorlar, tanlovlar va natijalar to‘qima.",
-    "intro": "Bir kechalik yetkazib berish, xodimlar rejasi va jamoatchilik bilan aloqani muvofiqlashtirasiz. Uch hisobotni o‘rganing, cheklangan yukni taqsimlang va rostgo‘y hisobot qoldiring. Vaqt chegarasi yo‘q.",
+    "disclaimer": "Bu xayoliy muvofiqlashtirish mashqi, epidemiologik bashorat yoki tibbiy maslahat emas. Mahalliy odamlar, hisobotlar, miqdorlar, tanlovlar va natijalar toʻqima.",
+    "intro": "Bir kechalik yetkazib berish, xodimlar rejasi va jamoatchilik bilan aloqani muvofiqlashtirasiz. Uch hisobotni oʻrganing, cheklangan yukni taqsimlang va rostgoʻy hisobot qoldiring. Vaqt chegarasi yoʻq.",
     "start": "Navbatchilikni boshlash",
     "next": "Davom etish",
-    "skip": "Bu sahnani o‘tkazish",
+    "skip": "Bu sahnani oʻtkazish",
     "close": "Hisobotni yopish",
-    "reviewed": "O‘qildi",
-    "evidence": "O‘qilgan hisobotlar",
-    "inspect": "Jo‘natishdan oldin uchala hisobotni o‘qing. Joy yoki uning tugmasini bosing. Aylantirish uchun suring, yaqinlashtirish uchun ikki barmoqdan foydalaning.",
-    "dispatch": "Jo‘natish ro‘yxatini ochish",
+    "reviewed": "Oʻqildi",
+    "evidence": "Oʻqilgan hisobotlar",
+    "inspect": "Joʻnatishdan oldin uchala hisobotni oʻqing. Joy yoki uning tugmasini bosing. Aylantirish uchun suring, yaqinlashtirish uchun ikki barmoqdan foydalaning.",
+    "dispatch": "Joʻnatish roʻyxatini ochish",
     "remaining": "Taqsimlanmagan qutilar",
     "confirm": "Yukni tasdiqlash",
-    "allocation": "Oltita qutini taqsimlang. So‘rovlar jami to‘qqizta. Bular tibbiy hisob-kitob emas, xayoliy logistika birliklari. Tasdiqlashgacha o‘zgartirish mumkin.",
+    "allocation": "Oltita qutini taqsimlang. Soʻrovlar jami toʻqqizta. Bular tibbiy hisob-kitob emas, xayoliy logistika birliklari. Tasdiqlashgacha oʻzgartirish mumkin.",
     "hospital": "Tuman shifoxonasi",
     "clinic": "Mahalla poliklinikasi",
     "outreach": "Mahallaga yetkazish",
-    "hospitalNeed": "So‘rov: 4 · shoshilinch xizmatlar",
-    "clinicNeed": "So‘rov: 3 · zarur xizmatlar uzluksizligi",
-    "outreachNeed": "So‘rov: 2 · transporti yo‘q aholi",
-    "add": "Bitta quti qo‘shish",
+    "hospitalNeed": "Soʻrov: 4 · shoshilinch xizmatlar",
+    "clinicNeed": "Soʻrov: 3 · zarur xizmatlar uzluksizligi",
+    "outreachNeed": "Soʻrov: 2 · transporti yoʻq aholi",
+    "add": "Bitta quti qoʻshish",
     "remove": "Bitta qutini olish",
     "sealed": "Yuk tasdiqlandi",
     "receipt": "Navbatchilik hisobotingiz",
@@ -32,46 +32,46 @@
     "sourceTimeline": "JSST: pandemiya xronologiyasi",
     "sourceServices": "JSST: zarur xizmatlar, 2020-yil 30-mart",
     "sourceTrust": "JSST: jamoatchilik bilan aloqa, 2020-yil 19-mart",
-    "fallback": "Bu qurilmada 3D mavjud emas. Quyida barcha qarorlar mashqini o‘ynash mumkin.",
+    "fallback": "Bu qurilmada 3D mavjud emas. Quyida barcha qarorlar mashqini oʻynash mumkin.",
     "view": "Sahna",
-    "overview": "Ko‘rinishni tiklash",
+    "overview": "Koʻrinishni tiklash",
     "language": "Til",
-    "noForecast": "Kasallanish, o‘lim yoki ehtimollar bashorat qilinmaydi. Natijalar faqat shu xayoliy navbatchilikni tasvirlaydi.",
+    "noForecast": "Kasallanish, oʻlim yoki ehtimollar bashorat qilinmaydi. Natijalar faqat shu xayoliy navbatchilikni tasvirlaydi.",
     "inspectTitle": "Raqamlar emas, odamlar",
     "shipmentTitle": "Olti quti. Uch manzil.",
-    "changed": "Qayta ko‘riladigan qarorlar, qoladigan oqibatlar",
-    "bridgePlan": "Mashq farazi: vaqtinchalik rejada shifoxonaga 3, poliklinikaga 2 va mahallaga 1 quti. Bu to‘qima maqsadlar klinik nisbatlar emas."
+    "changed": "Qayta koʻriladigan qarorlar, qoladigan oqibatlar",
+    "bridgePlan": "Mashq farazi: vaqtinchalik rejada shifoxonaga 3, poliklinikaga 2 va mahallaga 1 quti. Bu toʻqima maqsadlar klinik nisbatlar emas."
   },
   "beats": {
     "arrival": {
       "narration": {
         "0": {
-          "speaker": "Tarixiy ma’lumot",
+          "speaker": "Tarixiy maʼlumot",
           "text": "JSST 2020-yil 11-martda COVID-19ni pandemiya deb tavsifladi. 30-martda u pandemiyaga javob berish bilan birga zarur tibbiy xizmatlarni saqlashga chaqirdi."
         },
         "1": {
           "speaker": "Xayoliy navbatchilik · 18:00",
-          "text": "Yuklash joyi derazalarida yomg‘ir tomchilari. Shifoxona, kichik poliklinika va transporti yo‘q aholi kutmoqda. Siz shifokor emas, tuman muvofiqlashtiruvchisisiz. Bu kecha kamchiliklarni ochiq ko‘rsating."
+          "text": "Yuklash joyi derazalarida yomgʻir tomchilari. Shifoxona, kichik poliklinika va transporti yoʻq aholi kutmoqda. Siz shifokor emas, tuman muvofiqlashtiruvchisisiz. Bu kecha kamchiliklarni ochiq koʻrsating."
         }
       }
     },
     "reports": {
-      "prompt": "Va’da berishdan oldin hisobotlarni o‘rganing.",
+      "prompt": "Vaʼda berishdan oldin hisobotlarni oʻrganing.",
       "hotspots": {
         "ward": {
           "label": "Shifoxona stoli",
-          "title": "Karavotning o‘zi xizmat emas",
-          "description": "Xayoliy hisobot: shifoxona to‘rtta quti so‘raydi. Xodimlar band; malakali xodimsiz xona qo‘shimcha xizmat quvvati emas. Navbatchi rahbar karavot sonini va’da qilish emas, xodimlar jadvalini saqlashni so‘raydi."
+          "title": "Karavotning oʻzi xizmat emas",
+          "description": "Xayoliy hisobot: shifoxona toʻrtta quti soʻraydi. Xodimlar band; malakali xodimsiz xona qoʻshimcha xizmat quvvati emas. Navbatchi rahbar karavot sonini vaʼda qilish emas, xodimlar jadvalini saqlashni soʻraydi."
         },
         "ledger": {
           "label": "Poliklinika daftari",
           "title": "Pandemiyadan tashqari yordam",
-          "description": "Xayoliy hisobot: poliklinika zarur xizmatlar uchun uchta quti so‘raydi. Barcha xodimlarni bitta yo‘nalishga o‘tkazish oldingi qabullarni rejasiz qoldiradi. Daftar kasallanish bashoratini emas, qondirilmagan ehtiyojlarni qayd etadi."
+          "description": "Xayoliy hisobot: poliklinika zarur xizmatlar uchun uchta quti soʻraydi. Barcha xodimlarni bitta yoʻnalishga oʻtkazish oldingi qabullarni rejasiz qoldiradi. Daftar kasallanish bashoratini emas, qondirilmagan ehtiyojlarni qayd etadi."
         },
         "radio": {
           "label": "Mahalla radiosi",
           "title": "Navbatga kim yeta olmaydi?",
-          "description": "Xayoliy hisobot: ko‘ngillilar transporti yo‘q aholi uchun ikkita quti so‘raydi. Onlayn e’lonlar ayrim oilalarga yetib bormaydi. Mish-mish barcha yetkazish kafolatlanganini aytmoqda. Keyingi yuk mashinasi kelishi tasdiqlanmagan."
+          "description": "Xayoliy hisobot: koʻngillilar transporti yoʻq aholi uchun ikkita quti soʻraydi. Onlayn eʼlonlar ayrim oilalarga yetib bormaydi. Mish-mish barcha yetkazish kafolatlanganini aytmoqda. Keyingi yuk mashinasi kelishi tasdiqlanmagan."
         }
       }
     },
@@ -79,7 +79,7 @@
       "narration": {
         "0": {
           "speaker": "Xayoliy navbatchilik · 20:00",
-          "text": "Yuk ro‘yxati tasdiqlandi. Bir manzilga jo‘natilgan quti boshqa joyga bormaydi. Poliklinika yana qo‘ng‘iroq qiladi: ertangi jadval hali bo‘sh."
+          "text": "Yuk roʻyxati tasdiqlandi. Bir manzilga joʻnatilgan quti boshqa joyga bormaydi. Poliklinika yana qoʻngʻiroq qiladi: ertangi jadval hali boʻsh."
         }
       }
     },
@@ -89,88 +89,88 @@
       "options": {
         "continuity": {
           "label": "Zarur xizmat xodimlarini saqlash",
-          "description": "Poliklinika uchun aniq jadval qoldiring va qo‘shimcha yordam so‘rang. Bu kecha shifoxona barcha xodimlarni olmaydi."
+          "description": "Poliklinika uchun aniq jadval qoldiring va qoʻshimcha yordam soʻrang. Bu kecha shifoxona barcha xodimlarni olmaydi."
         },
         "surge": {
-          "label": "Mavjud jamoani bir joyga yig‘ish",
-          "description": "Rejalashtirish jamoasini shifoxonaga yo‘naltiring. Poliklinika rejasi kechikadi; qo‘shimcha tayyor karavotlar bor demay, bu bo‘shliqni qayd eting."
+          "label": "Mavjud jamoani bir joyga yigʻish",
+          "description": "Rejalashtirish jamoasini shifoxonaga yoʻnaltiring. Poliklinika rejasi kechikadi; qoʻshimcha tayyor karavotlar bor demay, bu boʻshliqni qayd eting."
         }
       }
     },
     "briefing": {
       "options": {
         "transparent": {
-          "label": "Ma’lum va noma’lumni e’lon qilish",
-          "description": "Haqiqiy ro‘yxat, qondirilmagan so‘rovlar va keyingi xabar vaqtini ayting. Internet bilan birga radio va tarjima qilingan bosma e’lonlardan foydalaning."
+          "label": "Maʼlum va nomaʼlumni eʼlon qilish",
+          "description": "Haqiqiy roʻyxat, qondirilmagan soʻrovlar va keyingi xabar vaqtini ayting. Internet bilan birga radio va tarjima qilingan bosma eʼlonlardan foydalaning."
         },
         "certainty": {
-          "label": "Barcha so‘rovlar bajarilishini va’da qilish",
-          "description": "Tinchlantiruvchi sarlavha, ammo keyingi mashina tasdiqlanmagan. Va’da bilan ro‘yxat o‘rtasidagi tafovutga javob berishingiz kerak bo‘ladi."
+          "label": "Barcha soʻrovlar bajarilishini vaʼda qilish",
+          "description": "Tinchlantiruvchi sarlavha, ammo keyingi mashina tasdiqlanmagan. Vaʼda bilan roʻyxat oʻrtasidagi tafovutga javob berishingiz kerak boʻladi."
         }
       },
       "title": "22:00 · Ommaviy axborot",
-      "prompt": "Mikrofon yoqilgan. Nimani rost va’da qila olasiz?"
+      "prompt": "Mikrofon yoqilgan. Nimani rost vaʼda qila olasiz?"
     },
     "correction": {
       "options": {
         "correct": {
-          "label": "Va’dani omma oldida tuzatish",
-          "description": "Xatoni tan oling, kamchiliklarni e’lon qiling va keyingi xabar vaqtini belgilang. Tuzatish foydali, lekin oldingi va’dani o‘chirmaydi."
+          "label": "Vaʼdani omma oldida tuzatish",
+          "description": "Xatoni tan oling, kamchiliklarni eʼlon qiling va keyingi xabar vaqtini belgilang. Tuzatish foydali, lekin oldingi vaʼdani oʻchirmaydi."
         },
         "silent": {
-          "label": "Sarlavhani o‘zgarishsiz qoldirish",
-          "description": "Bu kecha qiyin tuzatishdan qoching. Aholida jo‘natish hisoboti tasdiqlamaydigan kafolat qoladi."
+          "label": "Sarlavhani oʻzgarishsiz qoldirish",
+          "description": "Bu kecha qiyin tuzatishdan qoching. Aholida joʻnatish hisoboti tasdiqlamaydigan kafolat qoladi."
         }
       },
-      "title": "23:00 · Qo‘ng‘iroq qiluvchi va’dani so‘roq qiladi",
-      "prompt": "“Bizning so‘rovimiz ro‘yxatda yo‘q.” Oldingi kafolatingiz endi muammoning bir qismi."
+      "title": "23:00 · Qoʻngʻiroq qiluvchi vaʼdani soʻroq qiladi",
+      "prompt": "“Bizning soʻrovimiz roʻyxatda yoʻq.” Oldingi kafolatingiz endi muammoning bir qismi."
     },
     "handover": {
       "narration": {
         "0": {
           "speaker": "Xayoliy navbatchilik · 00:00",
-          "text": "Keyingi muvofiqlashtiruvchi daftaringizni ochadi. U qancha odam kasallanishini aytmaydi. Kim ta’minlangani, qaysi xizmatga reja kerakligi va aholiga o‘sha haqiqat aytilganini ko‘rsatadi."
+          "text": "Keyingi muvofiqlashtiruvchi daftaringizni ochadi. U qancha odam kasallanishini aytmaydi. Kim taʼminlangani, qaysi xizmatga reja kerakligi va aholiga oʻsha haqiqat aytilganini koʻrsatadi."
         }
       }
     },
     "manifest": {
-      "prompt": "Oltita qutini taqsimlang. So‘rovlar jami to‘qqizta. Bular tibbiy hisob-kitob emas, xayoliy logistika birliklari. Tasdiqlashgacha o‘zgartirish mumkin."
+      "prompt": "Oltita qutini taqsimlang. Soʻrovlar jami toʻqqizta. Bular tibbiy hisob-kitob emas, xayoliy logistika birliklari. Tasdiqlashgacha oʻzgartirish mumkin."
     }
   },
   "endings": {
     "shared": {
-      "title": "Mas’uliyatli navbatchilik topshiruvi",
-      "subtitle": "Mukammal taqsimot yo‘q. Yashirilgan bo‘shliq yo‘q.",
+      "title": "Masʼuliyatli navbatchilik topshiruvi",
+      "subtitle": "Mukammal taqsimot yoʻq. Yashirilgan boʻshliq yoʻq.",
       "epilogue": {
         "0": {
-          "text": "Bu xayoliy natijada uchala manzil yordam oladi, zarur xizmatlar rejasi saqlanadi va ommaviy hisobot noaniqlikni tan oladi. Qondirilmagan so‘rovlar qoladi. Bu ishlaydigan topshiruv, epidemiya nazorat qilindi degan da’vo emas."
+          "text": "Bu xayoliy natijada uchala manzil yordam oladi, zarur xizmatlar rejasi saqlanadi va ommaviy hisobot noaniqlikni tan oladi. Qondirilmagan soʻrovlar qoladi. Bu ishlaydigan topshiruv, epidemiya nazorat qilindi degan daʼvo emas."
         }
       }
     },
     "trust": {
-      "title": "Ro‘yxatsiz va’da",
+      "title": "Roʻyxatsiz vaʼda",
       "subtitle": "Ommaviy hisobotni tuzatish kerak.",
       "epilogue": {
         "0": {
-          "text": "Bu xayoliy natijada tuzatilmagan kafolat cheklangan ta’minotga zid. Keyingi muvofiqlashtiruvchi qondirilmagan so‘rovlar bilan birga aloqa muammosini ham oladi. Bu kasallanish yoki o‘lim natijasini anglatmaydi."
+          "text": "Bu xayoliy natijada tuzatilmagan kafolat cheklangan taʼminotga zid. Keyingi muvofiqlashtiruvchi qondirilmagan soʻrovlar bilan birga aloqa muammosini ham oladi. Bu kasallanish yoki oʻlim natijasini anglatmaydi."
         }
       }
     },
     "gap": {
-      "title": "Notekis ta’minlangan tuman",
+      "title": "Notekis taʼminlangan tuman",
       "subtitle": "Rejada kimdir yetishmayapti.",
       "epilogue": {
         "0": {
-          "text": "Bu xayoliy natijada kamida bir manzil qutisiz qoladi yoki zarur xizmatlar rejasi kechikadi. Topshirish hisobotida bu bo‘shliqlar ko‘rsatilishi kerak. Shifoxona ombori to‘lishi butun tuman ta’minlandi degani emas."
+          "text": "Bu xayoliy natijada kamida bir manzil qutisiz qoladi yoki zarur xizmatlar rejasi kechikadi. Topshirish hisobotida bu boʻshliqlar koʻrsatilishi kerak. Shifoxona ombori toʻlishi butun tuman taʼminlandi degani emas."
         }
       }
     },
     "partial": {
-      "title": "Tuzatish mumkin bo‘lgan reja",
+      "title": "Tuzatish mumkin boʻlgan reja",
       "subtitle": "Qiyin tanlovlarning rost qaydi.",
       "epilogue": {
         "0": {
-          "text": "Bu xayoliy natijada hisobot ayrim foydali qarorlarni saqlaydi, ammo taqsimot mashqdagi muvozanatli rejaga yetmaydi. Ballarni emas, so‘rovlarni ko‘rib chiqing. Yangi navbatchilik pandemiyani bashorat qilmasdan boshqa topshiruvni solishtirish imkonini beradi."
+          "text": "Bu xayoliy natijada hisobot ayrim foydali qarorlarni saqlaydi, ammo taqsimot mashqdagi muvozanatli rejaga yetmaydi. Ballarni emas, soʻrovlarni koʻrib chiqing. Yangi navbatchilik pandemiyani bashorat qilmasdan boshqa topshiruvni solishtirish imkonini beradi."
         }
       }
     }

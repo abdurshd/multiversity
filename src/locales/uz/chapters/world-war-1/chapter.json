@@ -2,20 +2,20 @@
   "meta": {
     "title": "Birinchi Jahon Urushi",
     "period": "1914-1918",
-    "description": "Yevropaning o'z joniga qasdi. ⚔️🥀",
-    "historical_context": "Millionlab odamlarni o'ldirgan oilaviy janjal.",
+    "description": "Yevropaning oʻz joniga qasdi. ⚔️🥀",
+    "historical_context": "Millionlab odamlarni oʻldirgan oilaviy janjal.",
     "divergence_point": "Suiqasd"
   },
   "figures": {
     "kaiser-wilhelm-ii": {
       "name": "Kayzer Vilgelm II",
       "role": "Imperator",
-      "description": "Germaniyaning so'nggi imperatori. U \"Quyosh ostida joy\" istardi. Buning o'rniga jahon urushiga ega bo'ldi."
+      "description": "Germaniyaning soʻnggi imperatori. U \"Quyosh ostida joy\" istardi. Buning oʻrniga jahon urushiga ega boʻldi."
     },
     "archduke-franz-ferdinand": {
       "name": "Frans Ferdinand",
       "role": "Nishon",
-      "description": "Avstriya vorisi. Uning o'limi apokalipsisni keltirib chiqardi."
+      "description": "Avstriya vorisi. Uning oʻlimi apokalipsisni keltirib chiqardi."
     },
     "woodrow-wilson": {
       "name": "Vudro Vilson",
@@ -26,12 +26,12 @@
   "timelines": {
     "long-peace": {
       "title": "Uzoq Tinchlik 🕊️🌍",
-      "description": "Suiqasd muvaffaqiyatsiz tugaydi. 20-asr tinch o'tadi.",
-      "divergence_description": "Haydovchi Sarayevoda to'g'ri burilishni tanlaydi.",
-      "present_day_status": "Yevropa konstitutsiyaviy monarxiyalar to'plamidir. Biplanlar hali ham sport uchun mashhur. Dunyo hech qachon tugamagan davrni qo'msaydi. 🎩🚂",
+      "description": "Suiqasd muvaffaqiyatsiz tugaydi. 20-asr tinch oʻtadi.",
+      "divergence_description": "Haydovchi Sarayevoda toʻgʻri burilishni tanlaydi.",
+      "present_day_status": "Yevropa konstitutsiyaviy monarxiyalar toʻplamidir. Biplanlar hali ham sport uchun mashhur. Dunyo hech qachon tugamagan davrni qoʻmsaydi. 🎩🚂",
       "events": {
         "federal-austria": {
-          "title": "Buyuk Avstriya Qo'shma Shtatlari",
+          "title": "Buyuk Avstriya Qoʻshma Shtatlari",
           "description": "Frans Ferdinand imperiyani tenglar federatsiyasiga aylantiradi.",
           "impact": "Bolqonda barqarorlik."
         }
@@ -52,35 +52,35 @@
     },
     "german-victory": {
       "title": "Pax Germanica 🇩🇪👑",
-      "description": "Germaniya 1914-yilda urushda g'alaba qozonadi.",
+      "description": "Germaniya 1914-yilda urushda gʻalaba qozonadi.",
       "divergence_description": "Shliffen rejasi Parijni muvaffaqiyatli qurshab oladi.",
-      "present_day_status": "Germaniya Imperiyasi dunyoning yagona o'ta kuchli davlati. Berlin dunyo poytaxti. 🌍🏰",
+      "present_day_status": "Germaniya Imperiyasi dunyoning yagona oʻta kuchli davlati. Berlin dunyo poytaxti. 🌍🏰",
       "events": {
         "fall-of-paris": {
           "title": "Parijning Qulashi",
-          "description": "Nemis armiyasi Zafar Tog'i ostidan o'tib marsh qiladi.",
-          "impact": "Fransiya taslim bo'ldi."
+          "description": "Nemis armiyasi Zafar Togʻi ostidan oʻtib marsh qiladi.",
+          "impact": "Fransiya taslim boʻldi."
         }
       },
       "consequences": {
         "mitteleuropa": {
           "short_term": "Germaniya hukmronligi",
-          "long_term": "Ikkinchi Jahon Urushi yo'q, Gitler yo'q",
+          "long_term": "Ikkinchi Jahon Urushi yoʻq, Gitler yoʻq",
           "global_impact": "Germaniya dunyoni boshqaradi"
         }
       },
       "butterfly": {
         "syndicalism": {
-          "trigger": "Fransiyaning mag'lubiyati",
-          "consequence": "Fransiya va Britaniya sindikalist (kommunist) bo'lib qoladi"
+          "trigger": "Fransiyaning magʻlubiyati",
+          "consequence": "Fransiya va Britaniya sindikalist (kommunist) boʻlib qoladi"
         }
       }
     },
     "negotiated-peace": {
-      "title": "G'alabasiz Tinchlik 🤝🏳️",
-      "description": "Urush 1917-yilda aniq g'olibsiz tugaydi.",
+      "title": "Gʻalabasiz Tinchlik 🤝🏳️",
+      "description": "Urush 1917-yilda aniq gʻolibsiz tugaydi.",
       "divergence_description": "AQSh chetda qoladi. Holdan toyish sulhga olib keladi.",
-      "present_day_status": "Dunyo ko'p qutbli. Millatlar Ligasi haqiqatan ham samarali. 🌐",
+      "present_day_status": "Dunyo koʻp qutbli. Millatlar Ligasi haqiqatan ham samarali. 🌐",
       "events": {
         "peace-treaty": {
           "title": "Stokgolm Shartnomasi",
@@ -91,7 +91,7 @@
       "consequences": {
         "bitter-peace": {
           "short_term": "Hal etilmagan masalalar",
-          "long_term": "Monarxiyalar va demokratiyalar o'rtasida Sovuq Urush",
+          "long_term": "Monarxiyalar va demokratiyalar oʻrtasida Sovuq Urush",
           "global_impact": "Charchagan dunyo"
         }
       },
@@ -105,12 +105,12 @@
   },
   "scenarios": {
     "sarajevo": {
-      "title": "Noto'g'ri Burilish (1914)",
-      "text": "Sarayevo. Ertsgertsogning haydovchisi noto'g'ri burildi. U orqaga qaytish uchun to'xtaydi. Gavrilo Prinsip burchakda to'pponcha bilan turibdi.",
+      "title": "Notoʻgʻri Burilish (1914)",
+      "text": "Sarayevo. Ertsgertsogning haydovchisi notoʻgʻri burildi. U orqaga qaytish uchun toʻxtaydi. Gavrilo Prinsip burchakda toʻpponcha bilan turibdi.",
       "choices": {
         "reverse": {
           "text": "Mashinani orqaga haydang (Tarixiy).",
-          "consequence": "Prinsip o'q uzadi. Ertsgertsog halok bo'ladi. Urush boshlanadi."
+          "consequence": "Prinsip oʻq uzadi. Ertsgertsog halok boʻladi. Urush boshlanadi."
         },
         "speed-away": {
           "text": "Gazni bos! Oldinga yur!",
@@ -120,43 +120,43 @@
     },
     "schlieffen": {
       "title": "Shliffen Rejasi (1914)",
-      "text": "Belgiya. Nemis armiyasi Parijga yurmoqda. Reja tezlikni talab qiladi. Lekin belgiyaliklar qarshilik ko'rsatmoqda.",
+      "text": "Belgiya. Nemis armiyasi Parijga yurmoqda. Reja tezlikni talab qiladi. Lekin belgiyaliklar qarshilik koʻrsatmoqda.",
       "choices": {
         "turn": {
           "text": "Ichkariga buriling. Fransuz armiyasiga hujum qiling.",
-          "consequence": "Marna Mo'jizasi. Xandaq chiziqlari shakllanadi."
+          "consequence": "Marna Moʻjizasi. Xandaq chiziqlari shakllanadi."
         },
         "encircle": {
-          "text": "Qanotni e'tiborsiz qoldiring. Parijga yuring!",
-          "consequence": "Tavakkal. Ammo u o'zini oqlaydi. Parij quladi."
+          "text": "Qanotni eʼtiborsiz qoldiring. Parijga yuring!",
+          "consequence": "Tavakkal. Ammo u oʻzini oqlaydi. Parij quladi."
         }
       }
     },
     "zimmermann": {
       "title": "Telegramma (1917)",
-      "text": "Biz ochlikdan o'lyapmiz. Suvosti kemalari yagona umidimiz. Meksikadan AQShga hujum qilishni so'rashimiz kerakmi?",
+      "text": "Biz ochlikdan oʻlyapmiz. Suvosti kemalari yagona umidimiz. Meksikadan AQShga hujum qilishni soʻrashimiz kerakmi?",
       "choices": {
         "send": {
           "text": "Telegrammani yuboring. Cheklanmagan suvosti urushi.",
-          "consequence": "AQSh uni shifrini ochib, urush e'lon qiladi. Biz halokatga mahkummiz."
+          "consequence": "AQSh uni shifrini ochib, urush eʼlon qiladi. Biz halokatga mahkummiz."
         },
         "cancel": {
           "text": "Rejani bekor qiling. Bu juda xavfli.",
-          "consequence": "AQSh betaraf qoladi. Urush boshi berk ko'chada tugaydi."
+          "consequence": "AQSh betaraf qoladi. Urush boshi berk koʻchada tugaydi."
         }
       }
     },
     "armistice": {
-      "title": "Temir Yo'l Vagoni (1918)",
-      "text": "Fosh shartlarni belgilaydi. Germaniya og'ir qurollarni, dengiz flotini topshirishi va aybni tan olishi kerak.",
+      "title": "Temir Yoʻl Vagoni (1918)",
+      "text": "Fosh shartlarni belgilaydi. Germaniya ogʻir qurollarni, dengiz flotini topshirishi va aybni tan olishi kerak.",
       "choices": {
         "accept": {
           "text": "Barcha shartlarni qabul qiling. Azob-uqubatlarni tugating.",
-          "consequence": "Germaniya xo'rlandi. Ikkinchi Jahon Urushining urug'lari sepiladi."
+          "consequence": "Germaniya xoʻrlandi. Ikkinchi Jahon Urushining urugʻlari sepiladi."
         },
         "refuse": {
           "text": "Rad eting. Oxirigacha kurashing.",
-          "consequence": "Ittifoqchilar Germaniyaga bostirib kiradi. To'liq vayronagarchilik."
+          "consequence": "Ittifoqchilar Germaniyaga bostirib kiradi. Toʻliq vayronagarchilik."
         }
       }
     }

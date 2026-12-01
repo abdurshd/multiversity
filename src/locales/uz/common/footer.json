@@ -1,8 +1,9 @@
 {
   "cta": {
     "heading": "Tarixni qayta yozishga tayyormisiz?",
-    "description": "Muqobil tarix yo'nalishlarini o'rganing va kichik o'zgarishlar dunyomizni qanday o'zgartirishi mumkinligini kashf eting.",
-    "button": "O'rganishni boshlash"
+    "description": "Muqobil tarix yoʻnalishlarini oʻrganing va kichik oʻzgarishlar dunyomizni qanday oʻzgartirishi mumkinligini kashf eting.",
+    "button": "Oʻrganishni boshlash",
+    "tagline": "Immersiv Muqobil Tarix"
   },
   "sections": {
     "multiversity": "Multiversity",
@@ -16,11 +17,11 @@
     "careers": "Karyera",
     "documentation": "Hujjatlar",
     "api": "API",
-    "tutorials": "Qo'llanmalar",
+    "tutorials": "Qoʻllanmalar",
     "blog": "Blog",
     "chapters": "Boblar",
     "compare": "Vaqt chiziqlarini solishtirish",
-    "faq": "Ko'p so'raladigan savollar",
+    "faq": "Koʻp soʻraladigan savollar",
     "support": "Yordam"
   },
   "legal": {

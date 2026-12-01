@@ -4,7 +4,7 @@ import { Globe } from 'lucide-react';
 
 const LANGUAGES = [
     { code: 'en', label: 'English' },
-    { code: 'uz', label: "O'zbek" },
+    { code: 'uz', label: "Oʻzbek" },
     { code: 'ko', label: '한국어' },
 ];
 

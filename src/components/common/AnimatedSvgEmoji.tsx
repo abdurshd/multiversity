@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, MotionProps } from 'framer-motion';
 import { getEmojiSvgPath, hasEmojiSvg } from '../../utils/emojiToSvg';
 
@@ -44,6 +45,7 @@ const AnimatedSvgEmoji: React.FC<AnimatedSvgEmojiProps> = ({
   style,
   fallbackToEmoji = true,
 }) => {
+  const { t } = useTranslation('common-ui');
   const svgPath = getEmojiSvgPath(emoji);
   const hasSvg = hasEmojiSvg(emoji);
 
@@ -86,7 +88,7 @@ const AnimatedSvgEmoji: React.FC<AnimatedSvgEmojiProps> = ({
     >
       <img
         src={svgPath}
-        alt={`${emoji} icon`}
+        alt={`${emoji} ${t('aria.icon')}`}
         className="w-full h-full object-contain"
         style={{
           filter: 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3))',

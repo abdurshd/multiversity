@@ -1,6 +1,6 @@
 {
     "common": {
-        "loading": "Simulyatsiya ma'lumotlari yuklanmoqda...",
+        "loading": "Simulyatsiya maʼlumotlari yuklanmoqda...",
         "abort": "Bekor qilish",
         "return_to_modules": "Modullarga qaytish",
         "initialize_simulation": "Simulyatsiyani Boshlash",
@@ -26,12 +26,12 @@
         "divergence_prob": "Tarqalish ehtimoli"
     },
     "analyzing": {
-        "detecting_divergence": "Vaqt chizig'i tarqalishi aniqlanmoqda...",
+        "detecting_divergence": "Vaqt chizigʻi tarqalishi aniqlanmoqda...",
         "analyzing_causality": "Sabab-oqibat zanjirlari tahlil qilinmoqda"
     },
     "outcomes": {
         "destabilized": {
-            "title": "Vaqt chizig'i beqarorlashdi",
+            "title": "Vaqt chizigʻi beqarorlashdi",
             "desc": "Kritik entropiya darajasi. Reallik butunligi buzilgan."
         },
         "libertarian": {
@@ -40,19 +40,19 @@
         },
         "imperial": {
             "title": "Imperial Gegemonlik",
-            "desc": "Absolyut kuch orqali tartib saqlanmoqda. O'zgacha fikr yo'q qilindi."
+            "desc": "Absolyut kuch orqali tartib saqlanmoqda. Oʻzgacha fikr yoʻq qilindi."
         },
         "federation": {
             "title": "Global Federatsiya",
-            "desc": "Misli ko'rilmagan hamkorlik va byurokratiya orqali tinchlikka erishildi."
+            "desc": "Misli koʻrilmagan hamkorlik va byurokratiya orqali tinchlikka erishildi."
         },
         "equilibrium": {
             "title": "Tarixiy Muvozanat",
-            "desc": "Vaqt chizig'i barqaror. Standart og'ish qabul qilinadigan chegaralarda."
+            "desc": "Vaqt chizigʻi barqaror. Standart ogʻish qabul qilinadigan chegaralarda."
         }
     },
     "world_status": {
         "title": "Hozirgi Kundagi Holat",
-        "default": "Vaqt chizig'i bizning tariximizga o'xshash tarzda barqarorlashdi, kichik o'zgarishlar bilan."
+        "default": "Vaqt chizigʻi bizning tariximizga oʻxshash tarzda barqarorlashdi, kichik oʻzgarishlar bilan."
     }
 }

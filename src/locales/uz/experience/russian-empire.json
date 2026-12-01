@@ -59,10 +59,10 @@
           "text": "Aleksandr I vafot etdi. Konstantin taxtdan voz kechgan, ammo maxfiylik vorislik masalasini chalkashtirdi. Nikolay yangi qasamyod talab qiladi. Ayrim zobitlar esa askarlarini Senat maydoniga olib keladi."
         },
         {
-          "text": "Haqiqiy tarixda qo‘zg‘olon bostirilgan. Bu epizod zo‘ravonlik boshlanishidan oldingi xayoliy vositachilikni tasvirlaydi. Siz tarixiy qo‘mondon emas, o‘ylab topilgan choparsiz. Sulh siyosiy kelishuvga aylana oladimi?"
+          "text": "Haqiqiy tarixda qoʻzgʻolon bostirilgan. Bu epizod zoʻravonlik boshlanishidan oldingi xayoliy vositachilikni tasvirlaydi. Siz tarixiy qoʻmondon emas, oʻylab topilgan choparsiz. Sulh siyosiy kelishuvga aylana oladimi?"
         },
         {
-          "text": "Maydonni o‘rganing, so‘ng beshta muzokara muhri bilan uch bandni kelishing. Bu belgilar siyosiy cheklovlarni soddalashtiradi; ular ehtimollar yoki Rossiyaning muqarrar kelajagi modeli emas."
+          "text": "Maydonni oʻrganing, soʻng beshta muzokara muhri bilan uch bandni kelishing. Bu belgilar siyosiy cheklovlarni soddalashtiradi; ular ehtimollar yoki Rossiyaning muqarrar kelajagi modeli emas."
         }
       ]
     },
@@ -70,7 +70,7 @@
       "kind": "explore",
       "id": "square",
       "environment": "senate-1825",
-      "prompt": "Dalillarni o‘qing, so‘ng muzokara xonasiga kiring.",
+      "prompt": "Dalillarni oʻqing, soʻng muzokara xonasiga kiring.",
       "camera": {
         "position": [
           52,
@@ -93,7 +93,7 @@
           ],
           "label": "Senat maydoni",
           "title": "Senat maydoni",
-          "description": "Dekabristlar yagona partiya bo‘lmagan. Turli loyihalarda konstitutsiyaviy monarxiya, respublika va krepostnoylikni tugatish ko‘zlangan. Oddiy askarlar zobitlarning barcha maqsadlarini birdek qo‘llamagan.",
+          "description": "Dekabristlar yagona partiya boʻlmagan. Turli loyihalarda konstitutsiyaviy monarxiya, respublika va krepostnoylikni tugatish koʻzlangan. Oddiy askarlar zobitlarning barcha maqsadlarini birdek qoʻllamagan.",
           "icon": "◇"
         },
         "regiments": {
@@ -103,9 +103,9 @@
             3,
             -15
           ],
-          "label": "Bo‘lingan polklar",
-          "title": "Bo‘lingan polklar",
-          "description": "Ayrim gvardiya qismlari qo‘zg‘olonga qo‘shildi, boshqalari Nikolayni qo‘lladi. Bu uslubiy sahna qarama-qarshi safni ko‘rsatadi, qotillikni takrorlamaydi. Tarixda ko‘ndirish urinishlari samarasiz bo‘lib, artilleriya isyonchilarni tarqatgan.",
+          "label": "Boʻlingan polklar",
+          "title": "Boʻlingan polklar",
+          "description": "Ayrim gvardiya qismlari qoʻzgʻolonga qoʻshildi, boshqalari Nikolayni qoʻlladi. Bu uslubiy sahna qarama-qarshi safni koʻrsatadi, qotillikni takrorlamaydi. Tarixda koʻndirish urinishlari samarasiz boʻlib, artilleriya isyonchilarni tarqatgan.",
           "icon": "♜"
         },
         "documents": {
@@ -117,7 +117,7 @@
           ],
           "label": "Vorislik hujjatlari",
           "title": "Vorislik hujjatlari",
-          "description": "Konstantinning voz kechishi va Nikolayni voris deb ko‘rsatgan hujjatlar taxt oralig‘idagi inqirozni bartaraf etmadi. Qarama-qarshi qasamyodlar fitnachilarga imkon berdi. Hukmdorning almashishi siyosiy huquqlar masalasini hal qilmas edi.",
+          "description": "Konstantinning voz kechishi va Nikolayni voris deb koʻrsatgan hujjatlar taxt oraligʻidagi inqirozni bartaraf etmadi. Qarama-qarshi qasamyodlar fitnachilarga imkon berdi. Hukmdorning almashishi siyosiy huquqlar masalasini hal qilmas edi.",
           "icon": "▤"
         },
         "room": {
@@ -129,7 +129,7 @@
           ],
           "label": "Muzokaraga kirish",
           "title": "Muzokaraga kirish",
-          "description": "Muqobil boshlanish: vakillar vaqtinchalik uchrashuvga rozi. Xavfsizlik, vakillik va huquqlar uchun beshta muhringiz bor. Barcha talablarni bir vaqtda qondirib bo‘lmaydi. Taklifdan oldin murosalarni ko‘rib chiqing.",
+          "description": "Muqobil boshlanish: vakillar vaqtinchalik uchrashuvga rozi. Xavfsizlik, vakillik va huquqlar uchun beshta muhringiz bor. Barcha talablarni bir vaqtda qondirib boʻlmaydi. Taklifdan oldin murosalarni koʻrib chiqing.",
           "icon": "→",
           "advancesTo": "negotiation"
         }
@@ -156,7 +156,7 @@
       "options": {
         "charter": {
           "id": "charter",
-          "label": "Xartiya yo‘li ochildi",
+          "label": "Xartiya yoʻli ochildi",
           "description": "Muqobil tarix · Vakolat bor, darhol demokratiya emas",
           "flags": [
             "russia:charter"
@@ -227,7 +227,7 @@
       "narration": [
         {
           "speaker": "Muqobil tarix · Vakolat bor, darhol demokratiya emas",
-          "text": "Taklif himoyalangan sulh, kengroq yig‘ilish va ozodlik dasturini birlashtiradi. Bu konstitutsiyaviy jarayonni ochadi, tinch asrni kafolatlamaydi. Yer egalari, amaldorlar va viloyatlarni ham ko‘ndirish kerak; ijro muvaffaqiyatsiz bo‘lishi mumkin."
+          "text": "Taklif himoyalangan sulh, kengroq yigʻilish va ozodlik dasturini birlashtiradi. Bu konstitutsiyaviy jarayonni ochadi, tinch asrni kafolatlamaydi. Yer egalari, amaldorlar va viloyatlarni ham koʻndirish kerak; ijro muvaffaqiyatsiz boʻlishi mumkin."
         }
       ],
       "next": "ending"
@@ -263,7 +263,7 @@
       "narration": [
         {
           "speaker": "Muqobil tarix · Hayotlar saqlandi, huquqlar ochiq qoldi",
-          "text": "Saflar ajraladi. Bu xayoliy tanaffus maydonni darhol to‘qnashuvdan saqlaydi, ammo taklif keng islohot vakolatini bermaydi. Huquq va vorislikning hal qilinmagan savollari siyosiy kurashga qaytadi."
+          "text": "Saflar ajraladi. Bu xayoliy tanaffus maydonni darhol toʻqnashuvdan saqlaydi, ammo taklif keng islohot vakolatini bermaydi. Huquq va vorislikning hal qilinmagan savollari siyosiy kurashga qaytadi."
         }
       ],
       "next": "ending"
@@ -299,7 +299,7 @@
       "narration": [
         {
           "speaker": "Tarixiy tayanch · Imkon yopildi",
-          "text": "Xayoliy muzokarangiz davom eta olmaydi. Tarixda Nikolay qo‘zg‘olonni bostirdi; hibslar, sudlar, qatllar va Sibir surguni yuz berdi. Yakun shu natijaga qaytadi, ammo bunga oddiy ball sabab bo‘lgan demaydi."
+          "text": "Xayoliy muzokarangiz davom eta olmaydi. Tarixda Nikolay qoʻzgʻolonni bostirdi; hibslar, sudlar, qatllar va Sibir surguni yuz berdi. Yakun shu natijaga qaytadi, ammo bunga oddiy ball sabab boʻlgan demaydi."
         }
       ],
       "next": "ending"
@@ -312,7 +312,7 @@
   "endings": {
     "charter": {
       "id": "charter",
-      "title": "Xartiya yo‘li ochildi",
+      "title": "Xartiya yoʻli ochildi",
       "subtitle": "Muqobil tarix · Vakolat bor, darhol demokratiya emas",
       "icon": "📜",
       "color": "#7bc5b3",
@@ -322,7 +322,7 @@
       ],
       "epilogue": [
         {
-          "text": "Taklif himoyalangan sulh, kengroq yig‘ilish va ozodlik dasturini birlashtiradi. Bu konstitutsiyaviy jarayonni ochadi, tinch asrni kafolatlamaydi. Yer egalari, amaldorlar va viloyatlarni ham ko‘ndirish kerak; ijro muvaffaqiyatsiz bo‘lishi mumkin."
+          "text": "Taklif himoyalangan sulh, kengroq yigʻilish va ozodlik dasturini birlashtiradi. Bu konstitutsiyaviy jarayonni ochadi, tinch asrni kafolatlamaydi. Yer egalari, amaldorlar va viloyatlarni ham koʻndirish kerak; ijro muvaffaqiyatsiz boʻlishi mumkin."
         }
       ]
     },
@@ -338,7 +338,7 @@
       ],
       "epilogue": [
         {
-          "text": "Saflar ajraladi. Bu xayoliy tanaffus maydonni darhol to‘qnashuvdan saqlaydi, ammo taklif keng islohot vakolatini bermaydi. Huquq va vorislikning hal qilinmagan savollari siyosiy kurashga qaytadi."
+          "text": "Saflar ajraladi. Bu xayoliy tanaffus maydonni darhol toʻqnashuvdan saqlaydi, ammo taklif keng islohot vakolatini bermaydi. Huquq va vorislikning hal qilinmagan savollari siyosiy kurashga qaytadi."
         }
       ]
     },
@@ -351,7 +351,7 @@
       "priority": 0,
       "epilogue": [
         {
-          "text": "Xayoliy muzokarangiz davom eta olmaydi. Tarixda Nikolay qo‘zg‘olonni bostirdi; hibslar, sudlar, qatllar va Sibir surguni yuz berdi. Yakun shu natijaga qaytadi, ammo bunga oddiy ball sabab bo‘lgan demaydi."
+          "text": "Xayoliy muzokarangiz davom eta olmaydi. Tarixda Nikolay qoʻzgʻolonni bostirdi; hibslar, sudlar, qatllar va Sibir surguni yuz berdi. Yakun shu natijaga qaytadi, ammo bunga oddiy ball sabab boʻlgan demaydi."
         }
       ]
     }

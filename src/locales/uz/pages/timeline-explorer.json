@@ -5,7 +5,7 @@
     "back_to_chapters": "Boblarga qaytish",
     "back_to_chapter": "Bobga qaytish",
     "compare_timelines": "Vaqt jadvallarini solishtirish",
-    "explore_other_chapters": "Boshqa boblarni o'rganish",
+    "explore_other_chapters": "Boshqa boblarni oʻrganish",
     "close": "Yopish"
   },
   "stats": {
@@ -20,15 +20,32 @@
     "key_consequences": "Asosiy oqibatlar",
     "butterfly_effects": "Kapalak effektlari",
     "present_day": "Hozirgi kun (2025)",
-    "historical_impact": "Tarixiy ta'sir",
+    "historical_impact": "Tarixiy taʼsir",
     "related_figures": "Tegishli shaxslar"
   },
   "labels": {
-    "more_events": "+{count} qo'shimcha voqealar",
+    "more_events": "+{count} qoʻshimcha voqealar",
     "trigger": "Sabab",
     "consequence": "Oqibat",
     "timeline": "Vaqt jadvali",
     "years": "yillar",
-    "impact": "Ta'sir"
+    "impact": "Taʼsir"
+  },
+  "categories": {
+    "political": "Siyosiy",
+    "social": "Ijtimoiy",
+    "economic": "Iqtisodiy",
+    "cultural": "Madaniy",
+    "technological": "Texnologik",
+    "geographic": "Geografik",
+    "military": "Harbiy",
+    "humanitarian": "Insonparvarlik"
+  },
+  "magnitudes": {
+    "small": "Kichik",
+    "medium": "Oʻrta",
+    "large": "Katta",
+    "massive": "Ulkan",
+    "infinite": "Cheksiz"
   }
 }

@@ -9,7 +9,7 @@ import { useSimulation } from '../hooks/useSimulation';
 import { useTranslation } from 'react-i18next';
 
 import { loadChapterTranslations } from '../i18n';
-import { hasExperience } from '../experience/scripts';
+import { hasExperience } from '../experience/available';
 
 const StatCard: React.FC<{ label: string; value: number; color: string; icon: React.ReactNode }> = ({ label, value, color, icon }) => (
     <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 p-4 rounded-xl flex flex-col justify-between h-full relative overflow-hidden group hover:border-blue-500/30 transition-colors">
@@ -71,6 +71,12 @@ const SimulationHub: React.FC = () => {
             });
         }
     }, [chapterId, i18n.language]);
+
+    // Translate the chapter's meta fields via its loaded namespace (falls back to English data).
+    const getChapterMeta = (key: string, fallback: string): string =>
+        chapterNamespace && translationsLoaded
+            ? (t(`${chapterNamespace}:meta.${key}`, { defaultValue: fallback }) as string)
+            : fallback;
 
     const startSimulation = useCallback(() => {
         resetSimulation();
@@ -180,7 +186,7 @@ const SimulationHub: React.FC = () => {
                     </button>
                     <div className="h-6 w-px bg-slate-700 mx-2"></div>
                     <h1 className="text-lg font-bold text-slate-200 truncate max-w-[200px] sm:max-w-md">
-                        {chapter.title}
+                        {getChapterMeta('title', chapter.title)}
                     </h1>
                 </div>
 
@@ -190,7 +196,7 @@ const SimulationHub: React.FC = () => {
                             onClick={() => navigate(`/experience/${chapterId}`)}
                             className="text-xs md:text-sm font-semibold text-slate-950 bg-gradient-to-r from-amber-500 to-orange-600 px-3 py-1.5 rounded-full hover:brightness-110 transition-all"
                         >
-                            ⚔ 3D Chronicle
+                            {t('common-ui:buttons.chronicle_3d')}
                         </button>
                     )}
                     <div className="flex items-center space-x-3 text-xs md:text-sm font-mono text-blue-400 bg-blue-500/10 px-3 py-1.5 rounded-full border border-blue-500/20">
@@ -221,7 +227,7 @@ const SimulationHub: React.FC = () => {
                                             {t('briefing.start_simulation')}
                                         </div>
                                         <h2 className="text-3xl sm:text-5xl font-bold text-white shadow-black drop-shadow-lg">
-                                            {chapter.title}
+                                            {getChapterMeta('title', chapter.title)}
                                         </h2>
                                     </div>
                                 </div>
@@ -229,9 +235,9 @@ const SimulationHub: React.FC = () => {
                                 <div className="p-8 sm:p-10">
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
                                         <div className="col-span-2 prose prose-invert prose-lg text-slate-300">
-                                            <p className="lead">{chapter.description}</p>
+                                            <p className="lead">{getChapterMeta('description', chapter.description)}</p>
                                             <p className="text-sm border-l-4 border-blue-500/50 pl-4 italic text-slate-400">
-                                                {t('briefing.based_on_history')}: "{chapter.historicalContext}"
+                                                {t('briefing.based_on_history')}: "{getChapterMeta('historical_context', chapter.historicalContext)}"
                                             </p>
                                         </div>
                                         <div className="space-y-4">

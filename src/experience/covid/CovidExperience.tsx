@@ -134,7 +134,7 @@ export function CovidExperience({ script }: { script: ExperienceScript }) {
         return () => { document.body.style.overflow = previous; };
     }, []);
     const fallback = <p className="covid-webgl-notice" role="status">{t('ui.fallback')}</p>;
-    return <main className="covid-experience">
+    return <div className="covid-experience">
         <div className="covid-viewport" aria-label={t('ui.view')}>
             {webglAvailable ? <SceneBoundary fallback={fallback}><Canvas shadows dpr={[1, 1.25]} camera={{ position: [36, 26, 38], fov: 48, near: 0.1, far: 160 }} gl={{ antialias: true, powerPreference: 'low-power' }} fallback={fallback}><Suspense fallback={null}><Scene /></Suspense></Canvas></SceneBoundary> : fallback}
         </div>
@@ -143,5 +143,5 @@ export function CovidExperience({ script }: { script: ExperienceScript }) {
             <select aria-label={t('ui.language')} value={i18n.language.split('-')[0]} onChange={e => void i18n.changeLanguage(e.target.value)}><option value="en">EN</option><option value="uz">UZ</option><option value="ko">KO</option></select>
         </header>
         <CovidOverlay />
-    </main>;
+    </div>;
 }

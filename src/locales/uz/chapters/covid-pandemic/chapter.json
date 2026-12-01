@@ -2,7 +2,7 @@
   "meta": {
     "title": "Pandemiya",
     "period": "2019-2023",
-    "description": "Uyda o'tirgan yillarimiz. 😷🏠",
+    "description": "Uyda oʻtirgan yillarimiz. 😷🏠",
     "historical_context": "Mikroskopik dushman.",
     "divergence_point": "Uxan Javobi"
   },
@@ -10,12 +10,12 @@
     "li-wenliang": {
       "name": "Dr. Li Venlyan",
       "role": "Xabar Beruvchi",
-      "description": "Dunyoni ogohlantirdi va eng oliy bahoni to'ladi. 🩺"
+      "description": "Dunyoni ogohlantirdi va eng oliy bahoni toʻladi. 🩺"
     },
     "anthony-fauci": {
       "name": "Dr. Entoni Fauchi",
       "role": "Shifokor",
-      "description": "Siyosatdan ko'ra fanga ishondi. 🔬"
+      "description": "Siyosatdan koʻra fanga ishondi. 🔬"
     },
     "jacinda-ardern": {
       "name": "Jasinda Ardern",
@@ -25,14 +25,14 @@
   },
   "timelines": {
     "total-containment": {
-      "title": "Uxan Qo'rquvi 🛡️🌏",
-      "description": "Virus 2020 yil yanvar oyida cheklanadi. Global pandemiya yo'q.",
-      "divergence_description": "Xubey provinsiyasining erta va to'liq qulflanishi.",
-      "present_day_status": "COVID-19 endi viktorina savoli. \"Xitoydagi o'sha dahshatli virusni eslaysizmi?\" Masofaviy ish hali ham o'ziga xos tushuncha bo'lib qolmoqda. 💼🚫",
+      "title": "Uxan Qoʻrquvi 🛡️🌏",
+      "description": "Virus 2020 yil yanvar oyida cheklanadi. Global pandemiya yoʻq.",
+      "divergence_description": "Xubey provinsiyasining erta va toʻliq qulflanishi.",
+      "present_day_status": "COVID-19 endi viktorina savoli. \"Xitoydagi oʻsha dahshatli virusni eslaysizmi?\" Masofaviy ish hali ham oʻziga xos tushuncha boʻlib qolmoqda. 💼🚫",
       "events": {
         "virus-crushed": {
-          "title": "Virus Yo'q Qilindi",
-          "description": "JSST 2020 yil mart oyida epidemiya tugaganini e'lon qiladi.",
+          "title": "Virus Yoʻq Qilindi",
+          "description": "JSST 2020 yil mart oyida epidemiya tugaganini eʼlon qiladi.",
           "impact": "Normallik."
         }
       },
@@ -40,25 +40,25 @@
         "better-prepared": {
           "short_term": "Yengillik",
           "long_term": "Yaxshiroq pandemiya shartnomalari",
-          "global_impact": "O'qdan qochildi"
+          "global_impact": "Oʻqdan qochildi"
         }
       },
       "butterfly": {
         "trump-reelection": {
           "trigger": "Kuchli Iqtisodiyot",
-          "consequence": "Tramp COVID retsessiyasisiz 2020 yilda g'alaba qozonadi"
+          "consequence": "Tramp COVID retsessiyasisiz 2020 yilda gʻalaba qozonadi"
         }
       }
     },
     "black-death-variant": {
       "title": "Delta Qulashi ☠️🏚️",
-      "description": "O'limga olib keladigan mutatsiya global sivilizatsiyani vayron qiladi.",
-      "divergence_description": "Delta varianti 20% o'limga olib keladi.",
-      "present_day_status": "Odamlar izolyatsiya qilingan qishloqlarda yashaydilar. Begonalar ko'rinishi bilanoq otib tashlanadi. Zoom yagona hukumat. 💻🔫",
+      "description": "Oʻlimga olib keladigan mutatsiya global sivilizatsiyani vayron qiladi.",
+      "divergence_description": "Delta varianti 20% oʻlimga olib keladi.",
+      "present_day_status": "Odamlar izolyatsiya qilingan qishloqlarda yashaydilar. Begonalar koʻrinishi bilanoq otib tashlanadi. Zoom yagona hukumat. 💻🔫",
       "events": {
         "societal-breakdown": {
           "title": "Buyuk Vahima",
-          "description": "Ta'minot zanjirlari ishlamay qoladi. Shaharlar bo'shab qoladi.",
+          "description": "Taʼminot zanjirlari ishlamay qoladi. Shaharlar boʻshab qoladi.",
           "impact": "Qulash."
         }
       },
@@ -66,25 +66,25 @@
         "deurbanization": {
           "short_term": "Qishloqqa qochish",
           "long_term": "Feodalizm qaytadi",
-          "global_impact": "Qorong'u Asr"
+          "global_impact": "Qorongʻu Asr"
         }
       },
       "butterfly": {
         "local-internet": {
-          "trigger": "Mo'rt tarmoq",
+          "trigger": "Moʻrt tarmoq",
           "consequence": "Mesh tarmoqlar global internetni almashtiradi"
         }
       }
     },
     "open-source-vaccine": {
       "title": "Hamma Uchun Vaksina 💉🌍",
-      "description": "Patentlar bekor qilinadi. Global Janub 2021 yil o'rtalariga kelib emlanadi.",
+      "description": "Patentlar bekor qilinadi. Global Janub 2021 yil oʻrtalariga kelib emlanadi.",
       "divergence_description": "AQSh/Yevropa Ittifoqi intellektual mulk huquqlaridan voz kechishni majburlaydi.",
-      "present_day_status": "\"Xelsinki Kelishuvlari\" dori-darmonni inson huquqi sifatida kafolatlaydi. Global Janub tez ko'tarilmoqda. 🌍🚀",
+      "present_day_status": "\"Xelsinki Kelishuvlari\" dori-darmonni inson huquqi sifatida kafolatlaydi. Global Janub tez koʻtarilmoqda. 🌍🚀",
       "events": {
         "global-immunity": {
           "title": "Poda Immuniteti",
-          "description": "Virusda tashuvchilar tugaydi. Variantlar evolyutsiyani to'xtatadi.",
+          "description": "Virusda tashuvchilar tugaydi. Variantlar evolyutsiyani toʻxtatadi.",
           "impact": "Pandemiya Oxiri."
         }
       },
@@ -92,7 +92,7 @@
         "global-trust": {
           "short_term": "Shimol-Janub ishonchi tiklandi",
           "long_term": "Kuchliroq JSST",
-          "global_impact": "Sog'liqni saqlash tengligi"
+          "global_impact": "Sogʻliqni saqlash tengligi"
         }
       },
       "butterfly": {
@@ -106,11 +106,11 @@
   "scenarios": {
     "wuhan-warning": {
       "title": "Xabar Beruvchi (Dek 2019)",
-      "text": "Uxan. Dr. Li Venlyan \"SARSga o'xshash pnevmoniya\" haqida ogohlantirish e'lon qildi. Politsiya sizni chaqiryapti. Uni jim qildirasizmi?",
+      "text": "Uxan. Dr. Li Venlyan \"SARSga oʻxshash pnevmoniya\" haqida ogohlantirish eʼlon qildi. Politsiya sizni chaqiryapti. Uni jim qildirasizmi?",
       "choices": {
         "silence": {
           "text": "Uni jim qildiring. Vahimaning oldini oling.",
-          "consequence": "Virus yashirincha tarqaladi. Global pandemiya muqarrar bo'lib qoladi."
+          "consequence": "Virus yashirincha tarqaladi. Global pandemiya muqarrar boʻlib qoladi."
         },
         "listen": {
           "text": "Uni tinglang. Shaharni HOZIROQ karantin qiling.",
@@ -128,20 +128,20 @@
         },
         "open": {
           "text": "Ochiq tuting. \"Bu shunchaki gripp.\"",
-          "consequence": "Ommaviy o'lim. Sog'liqni saqlash tizimi qulashi. Sizni ovoz berish orqali chetlatishadi."
+          "consequence": "Ommaviy oʻlim. Sogʻliqni saqlash tizimi qulashi. Sizni ovoz berish orqali chetlatishadi."
         }
       }
     },
     "vaccine-equity": {
       "title": "Vaksina Aparteidi (2021)",
-      "text": "Bizda vaksina bor. Global Janubda hech narsa yo'q. Farmatsevtika patentlarni himoya qilmoqchi.",
+      "text": "Bizda vaksina bor. Global Janubda hech narsa yoʻq. Farmatsevtika patentlarni himoya qilmoqchi.",
       "choices": {
         "protect-patents": {
-          "text": "Patentlarni himoya qiling. Innovatsiyani rag'batlantiring.",
-          "consequence": "Kambag'al davlatlar kutadi. Omikron emlanmaganlardan paydo bo'ladi."
+          "text": "Patentlarni himoya qiling. Innovatsiyani ragʻbatlantiring.",
+          "consequence": "Kambagʻal davlatlar kutadi. Omikron emlanmaganlardan paydo boʻladi."
         },
         "waive-patents": {
-          "text": "Patentlardan voz keching. Retseptni baham ko'ring.",
+          "text": "Patentlardan voz keching. Retseptni baham koʻring.",
           "consequence": "Butun dunyoda zavodlar ochiladi. Virus burchakka tiqiladi."
         }
       }
