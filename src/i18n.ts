@@ -122,9 +122,9 @@ const uzLegacy = {
     },
     nav: uzCommonNav.nav,
     landing: {
-        title: "Muqobil Tarixlarni O'rganing",
+        title: "Muqobil tarixlarni oʻrganing",
         subtitle: "Agar tarix boshqacha yo'l olsa-chi?",
-        cta: "O'rganishni boshlash",
+        cta: "Oʻrganishni boshlash",
         stats: {
             divergence: {
                 label: "Tarqalish nuqtalari",
