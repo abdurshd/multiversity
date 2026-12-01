@@ -2,7 +2,7 @@
 import { AiWorld } from '../ai/AiWorld';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Environment, Html, Lightformer } from '@react-three/drei';
+import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CovidWorld } from '../covid/CovidWorld';
@@ -12,7 +12,7 @@ import {
     Banner, Bazaar, Citizens, CityWalls, Fire, GreatMosque,
     Madrasah, Mausoleum, Minaret, PALETTE, Particles, Tents, Trees, mulberry32,
 } from './parts';
-import { groundNoise, pavingTexture } from './textures';
+import { groundNoise, pavingTexture, softSprite } from './textures';
 import { SenateSquare1825, Assembly1825 } from './russia';
 import { BasinRim, OtrarShelter, SamarkandDetails, SamarkandLandmarks, SetPieces, TimurCourt, TimurFigure, TimurSet } from './samarkandDetails';
 import { buildMarcher, figureMaterial } from './figures';
@@ -485,49 +485,45 @@ function Terrain({ base, variant, winter, flat = false, detail = false }: {
 
 // ─── Drifting clouds ───────────────────────────────────────────────────────
 function Clouds({ dark }: { dark: boolean }) {
-    const group = useRef<THREE.Group>(null!);
-    const clouds = useMemo(() => {
+    const mesh = useRef<THREE.InstancedMesh>(null);
+    const scratch = useMemo(() => new THREE.Object3D(), []);
+    const banks = useMemo(() => {
         const rand = mulberry32(dark ? 55 : 33);
-        return Array.from({ length: 7 }, () => ({
-            x: (rand() - 0.5) * 600,
-            y: 85 + rand() * 60,
-            z: (rand() - 0.5) * 600,
-            s: 8 + rand() * 14,
-            speed: 0.6 + rand() * 0.8,
-            blobs: Array.from({ length: 4 }, () => ({
-                dx: (rand() - 0.5) * 2.4,
-                dy: (rand() - 0.5) * 0.5,
-                dz: (rand() - 0.5) * 1.2,
-                r: 0.55 + rand() * 0.5,
-            })),
-        }));
+        return Array.from({ length: 7 }, () => {
+            const x = (rand() - 0.5) * 600;
+            const y = 92 + rand() * 65;
+            const z = (rand() - 0.5) * 600;
+            const width = 22 + rand() * 27;
+            const speed = 0.5 + rand() * 0.65;
+            return Array.from({ length: 5 }, (_, layer) => ({
+                x: x + (layer - 2) * width * 0.32,
+                y: y + (rand() - 0.46) * width * 0.21,
+                z: z + (rand() - 0.5) * width * 0.3,
+                width: width * (0.52 + rand() * 0.48),
+                height: width * (0.14 + rand() * 0.19),
+                speed,
+            }));
+        }).flat();
     }, [dark]);
-    useFrame((_, delta) => {
-        group.current.children.forEach((c, i) => {
-            c.position.x += clouds[i].speed * delta;
-            if (c.position.x > 380) c.position.x = -380;
+    useFrame(({ camera, clock }) => {
+        const drawing = mesh.current;
+        if (!drawing) return;
+        const time = clock.elapsedTime;
+        scratch.quaternion.copy(camera.quaternion);
+        banks.forEach((bank, index) => {
+            scratch.position.set((bank.x + time * bank.speed + 500) % 1000 - 500, bank.y, bank.z);
+            scratch.scale.set(bank.width, bank.height, 1);
+            scratch.updateMatrix();
+            drawing.setMatrixAt(index, scratch.matrix);
         });
+        drawing.instanceMatrix.needsUpdate = true;
     });
     return (
-        <group ref={group}>
-            {clouds.map((c, i) => (
-                <group key={i} position={[c.x, c.y, c.z]}>
-                    {c.blobs.map((b, k) => (
-                        <mesh key={k} position={[b.dx * c.s, b.dy * c.s, b.dz * c.s]}>
-                            <sphereGeometry args={[b.r * c.s, 8, 6]} />
-                            <meshStandardMaterial
-                                color={dark ? '#9aa8b5' : '#ffffff'}
-                                transparent
-                                opacity={dark ? 0.5 : 0.75}
-                                flatShading
-                                fog={false}
-                                depthWrite={false}
-                            />
-                        </mesh>
-                    ))}
-                </group>
-            ))}
-        </group>
+        <instancedMesh ref={mesh} args={[undefined, undefined, banks.length]} frustumCulled={false}>
+            <planeGeometry />
+            <meshBasicMaterial color={dark ? '#bdc8d1' : '#fff5e7'} map={softSprite()}
+                transparent opacity={dark ? 0.28 : 0.58} depthWrite={false} fog={false} />
+        </instancedMesh>
     );
 }
 
@@ -580,8 +576,7 @@ function HotspotMarkers() {
     const union = useExperience(s => s.script?.chapterId === 'ussr-collapse');
     const timur = useExperience(s => s.script?.chapterId === 'timur-legacy');
     const active = useExperience(s => s.activeHotspotId);
-    if (beat?.kind !== 'explore') return null;
-    if (timur && active) return null;
+    if (beat?.kind !== 'explore' || active) return null;
     return (
         <group>
             {beat.hotspots.filter(h => !union || !h.advancesTo).map((h) => (
@@ -609,47 +604,24 @@ function HotspotMarker({ hotspot, timur }: { hotspot: Hotspot; timur: boolean })
         <group position={[hotspot.position[0], 0, hotspot.position[2]]}>
             <mesh
                 ref={gemRef}
-                position={[0, hotspot.position[1] + 4, 0]}
-                onClick={(e) => {
-                    e.stopPropagation();
-                    visit(hotspot.id);
-                    open(hotspot.id);
-                }}
-                onPointerOver={() => (document.body.style.cursor = 'pointer')}
-                onPointerOut={() => (document.body.style.cursor = 'auto')}
+                position={[0, hotspot.position[1] + (timur ? 1.6 : 4), 0]}
             >
                 <octahedronGeometry args={[timur ? 0.7 : 1.1, 0]} />
                 <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.9} transparent opacity={0.92} />
+                <mesh visible={false} onClick={(event) => {
+                    if (event.delta > 6) return;
+                    event.stopPropagation();
+                    visit(hotspot.id);
+                    open(hotspot.id);
+                }}>
+                    <sphereGeometry args={[2.4, 8, 5]} />
+                    <meshBasicMaterial />
+                </mesh>
             </mesh>
-            <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.12, 0]}>
+            <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, hotspot.position[1] + 0.2, 0]}>
                 <ringGeometry args={[1.6, 2.1, 32]} />
                 <meshBasicMaterial color={color} transparent opacity={timur ? 0.28 : 0.5} side={THREE.DoubleSide} />
             </mesh>
-            {/* zIndexRange keeps labels under the HUD panels (z-30); the label is a real button so
-                players can click the name, not only the small gem under it. */}
-            {!timur && <Html center position={[0, hotspot.position[1] + (timur ? 3.8 : 6.6), 0]} zIndexRange={[20, 0]}>
-                <button
-                    type="button"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        visit(hotspot.id);
-                        open(hotspot.id);
-                    }}
-                    style={{
-                        cursor: 'pointer',
-                        whiteSpace: 'nowrap',
-                        padding: '3px 10px',
-                        borderRadius: 999,
-                        background: 'rgba(10,12,24,0.75)',
-                        border: `1px solid ${color}`,
-                        color: '#f3ead6',
-                        fontSize: 12,
-                        fontFamily: 'system-ui, sans-serif',
-                    }}
-                >
-                    {hotspot.icon ? `${hotspot.icon} ` : ''}{hotspot.label}
-                </button>
-            </Html>}
         </group>
     );
 }

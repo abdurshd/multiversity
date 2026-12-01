@@ -84,6 +84,7 @@
         }
       }
     },
+    "objective_label": "작전 목표",
     "goal": "적의 전선을 무너뜨리세요. 전사자와 부상자가 늘면 양측의 사기가 떨어집니다.",
     "preparing": "전장 준비 중…",
     "issue_order": "명령 내리기",
@@ -117,6 +118,7 @@
     "last_tactic": "마지막 전술 결정 · {{tactic}}"
   },
   "ending": {
+    "record_title": "발견한 세계",
     "reality_takes_shape": "하나의 현실이 형성됩니다",
     "explore_reality": "🌍 이 현실 탐험하기",
     "rewrite": "↺ 역사 다시 쓰기",

@@ -84,6 +84,7 @@
         }
       }
     },
+    "objective_label": "Maqsad",
     "goal": "Raqib safini yorib oʻting. Yoʻqotishlar va yaradorlar har ikki qoʻshinning ruhini tushiradi.",
     "preparing": "Jang maydoni tayyorlanmoqda…",
     "issue_order": "Buyruq berish",
@@ -117,6 +118,7 @@
     "last_tactic": "Soʻnggi taktik qaror · {{tactic}}"
   },
   "ending": {
+    "record_title": "Kashf etilgan olamlar",
     "reality_takes_shape": "Haqiqat shakllanmoqda",
     "explore_reality": "🌍 Ushbu haqiqatni oʻrganing",
     "rewrite": "↺ Tarixni qaytadan yozish",

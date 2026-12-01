@@ -10,7 +10,7 @@ import { RussianEmpireOverlay } from '../russia/RussianEmpireOverlay';
 import { UnionOverlay } from './UnionOverlay';
 import { TimurExplore } from './TimurExplore';
 import { LeninCouncil } from './LeninCouncil';
-import { HistoryEchoBanner, MultiversePanel, SoundDirector, SoundToggle, WorldsFoundLine } from './GameLayer';
+import { MultiversePanel, SoundDirector, SoundToggle, WorldsFoundLine } from './GameLayer';
 import { sound } from '../audio/sound';
 
 // ─── Loading / title screen ───────────────────────────────────────────────
@@ -331,7 +331,6 @@ function BattleOverlay() {
     return (
         <>
             <div className="mv-battle-status">
-                <p className="mv-battle-goal">{battle.objective}</p>
                 {!hud.intro && (
                     <div className="mv-lines">
                         <LineStatus side="player" name={battle.player.name} color={colors.player} value={hud.playerMorale} />
@@ -339,6 +338,10 @@ function BattleOverlay() {
                     </div>
                 )}
             </div>
+            {!hud.intro && <details className="mv-battle-mission">
+                <summary>{t('battle.objective_label')}</summary>
+                <p>{battle.objective}</p>
+            </details>}
 
             {!hud.intro && !hud.event && !outcome && <AbilityBar era={era} icons={icons} />}
 
@@ -346,6 +349,7 @@ function BattleOverlay() {
                 <div className="mv-brief-dock">
                     <div className="mv-panel mv-brief">
                         <h2>{battle.name}</h2>
+                        <p className="mv-brief-objective">{battle.objective}</p>
                         <p>{t('battle.goal')}</p>
                         <ul>
                             {ABILITY_ORDER.map((id) => (
@@ -497,32 +501,54 @@ function EndingOverlay() {
     const ending = useExperience((s) => s.ending);
     const script = useExperience((s) => s.script);
     const reset = useExperience((s) => s.reset);
+    const decision = useExperience((s) => s.decisions[s.decisions.length - 1]);
+    const canRewind = useExperience((s) => s.checkpoints.length > 0);
+    const record = useRef<HTMLDialogElement>(null);
+    const heading = useRef<HTMLHeadingElement>(null);
+    useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [ending?.id]);
     if (!ending || !script) return null;
+    const decisionBeat = decision && script.beats[decision.beatId];
+    const lastChoice = decisionBeat?.kind === 'choice'
+        ? decisionBeat.options.find((option) => option.id === decision.optionId)
+        : undefined;
 
     return (
-        <div className="experience-ending mv-ending">
-            <div className="mv-ending-scroll">
+        <section className="experience-ending mv-ending" aria-labelledby="mv-ending-title">
+            <div className="mv-ending-dock">
                 <div className="mv-ending-title">
-                    <span className="text-4xl" aria-hidden="true">{ending.icon}</span>
-                    <h1>{ending.title}</h1>
+                    <h1 id="mv-ending-title" ref={heading} tabIndex={-1}>{ending.title}</h1>
                     <p>{ending.subtitle}</p>
                 </div>
-                <div className="mv-epilogue mv-panel">
+                {lastChoice && <p className="mv-ending-last-choice">
+                    <span>{t('ending.decision_log')}</span> <strong>{lastChoice.label}</strong>
+                </p>}
+                <div className="mv-epilogue" tabIndex={0}>
                     {ending.epilogue.map((line, index) => <p key={index}>{line.text}</p>)}
                 </div>
-                <MultiversePanel ending={ending} script={script} visible />
+                <div className="mv-ending-actions">
+                    <button type="button" className="mv-secondary" aria-haspopup="dialog" onClick={() => record.current?.showModal()}>
+                        {t(canRewind ? 'ending.rewind_title' : 'ending.record_title')}
+                    </button>
+                    {ending.linkedTimelineId ? (
+                        <Link to={`/timeline/${script.chapterId}/${ending.linkedTimelineId}`} className="mv-primary">
+                            {t('ending.explore_reality')}
+                        </Link>
+                    ) : <button type="button" onClick={reset} className="mv-primary">{t('ending.rewrite')}</button>}
+                </div>
             </div>
-            <div className="mv-ending-actions">
-                {ending.linkedTimelineId && (
-                    <Link to={`/timeline/${script.chapterId}/${ending.linkedTimelineId}`} className="mv-primary">
-                        {t('ending.explore_reality')}
-                    </Link>
-                )}
-                <button type="button" onClick={reset} className={ending.linkedTimelineId ? 'mv-secondary' : 'mv-primary'}>
+            <dialog ref={record} className="mv-ending-dialog" aria-labelledby="mv-ending-record-title">
+                <header>
+                    <h2 id="mv-ending-record-title">{t(canRewind ? 'ending.decision_log' : 'ending.record_title')}</h2>
+                    <button type="button" className="mv-secondary" onClick={() => record.current?.close()}>
+                        {t('explore.close')}
+                    </button>
+                </header>
+                <MultiversePanel ending={ending} script={script} close={() => record.current?.close()} />
+                {ending.linkedTimelineId && <button type="button" className="mv-secondary" onClick={reset}>
                     {t('ending.rewrite')}
-                </button>
-            </div>
-        </div>
+                </button>}
+            </dialog>
+        </section>
     );
 }
 
@@ -547,13 +573,12 @@ export function ExperienceOverlay() {
         <div className={`absolute inset-0 pointer-events-none [&>*]:pointer-events-auto ${lenin ? 'lenin-overlay' : ''}`}>
             <SoundDirector />
             <SoundToggle />
-            <HistoryEchoBanner />
-            {phase === 'loading' && <StartScreen />}
-            {phase === 'cinematic' && <CinematicOverlay key={beatId} />}
+            {!lenin && phase === 'loading' && <StartScreen />}
+            {!lenin && phase === 'cinematic' && <CinematicOverlay key={beatId} />}
             {phase === 'explore' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : timur ? <TimurExplore /> : <ExploreOverlay />)}
             {phase === 'choice' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : <ChoiceOverlay />)}
             {phase === 'battle' && <BattleOverlay />}
-            {phase === 'ending' && <EndingOverlay />}
+            {!lenin && phase === 'ending' && <EndingOverlay key={beatId} />}
         </div>
     );
 }

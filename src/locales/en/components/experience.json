@@ -84,6 +84,7 @@
         }
       }
     },
+    "objective_label": "Objective",
     "goal": "Break the opposing line. Losses and wounded troops weaken morale on both sides.",
     "preparing": "Preparing the field…",
     "issue_order": "Give order",
@@ -117,6 +118,7 @@
     "last_tactic": "Last tactical decision · {{tactic}}"
   },
   "ending": {
+    "record_title": "Discovered worlds",
     "reality_takes_shape": "A reality takes shape",
     "explore_reality": "🌍 Explore this Reality",
     "rewrite": "↺ Rewrite History",

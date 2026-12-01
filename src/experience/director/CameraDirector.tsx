@@ -6,6 +6,8 @@ import * as THREE from 'three';
 import { useCurrentBeat, useExperience } from '../store';
 import type { CameraShot, Vec3 } from '../types';
 import { useTimurNavigation } from '../ui/timurNavigation';
+import { simRef } from '../battle/BattleView';
+import { useBattleHud } from '../battle/battleSim';
 
 const v = (a: Vec3) => new THREE.Vector3(a[0], a[1], a[2]);
 
@@ -40,7 +42,9 @@ export function CameraDirector() {
     const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
     const beat = useCurrentBeat();
     const phase = useExperience((s) => s.phase);
+    const aiming = useBattleHud((s) => s.targeting === 'strike');
     const timur = useExperience((s) => s.script?.chapterId === 'timur-legacy');
+    const opening = useExperience((s) => s.script?.beats[s.script.startBeat]);
     const narrationIndex = useExperience((s) => s.narrationIndex);
     const command = useTimurNavigation((s) => s.command);
     const revision = useTimurNavigation((s) => s.revision);
@@ -54,6 +58,9 @@ export function CameraDirector() {
     const shotPosition = useRef(new THREE.Vector3());
     const shotTarget = useRef(new THREE.Vector3());
     const lookRef = useRef(new THREE.Vector3());
+    const framed = useRef(false);
+    const manualOrbit = useRef(false);
+    const battleFraming = useRef(false);
     const portrait = size.width < 768 && size.width < size.height;
 
     const cinematic = phase === 'cinematic' && beat?.kind === 'cinematic';
@@ -88,27 +95,47 @@ export function CameraDirector() {
         }
         if (beat?.kind === 'battle') {
             return {
-                position: new THREE.Vector3(portrait ? 18 : 36, portrait ? 113 : 94, portrait ? 88 : 108),
+                position: new THREE.Vector3(portrait ? 11 : 37, portrait ? 107 : 84, portrait ? 94 : 109),
                 target: new THREE.Vector3(0, 1.5, 0),
             };
         }
         return null;
     }, [beat, portrait, size.width, size.height]);
+    const engagement = useMemo(() => new THREE.Vector3(portrait ? 27 : 43, portrait ? 71 : 62, portrait ? 81 : 81), [portrait]);
 
     // A small vertical lens shift keeps the subject above the controls without
     // pointing the orbit at a different location.
     useEffect(() => {
-        if (!size.width || !size.height || phase === 'ending') return;
+        if (!size.width || !size.height || (phase === 'ending' && timur)) return;
+        if (phase === 'ending') {
+            camera.setViewOffset(size.width, size.height, portrait ? 0 : size.width * 0.12, portrait ? size.height * 0.20 : 0, size.width, size.height);
+            return;
+        }
         const shift = phase === 'choice' ? 0.16 : phase === 'battle' ? 0.055 : phase === 'cinematic' ? 0.075 : 0.07;
         if (portrait) camera.setViewOffset(size.width, size.height, 0, size.height * shift, size.width, size.height);
         else camera.clearViewOffset();
-    }, [camera, phase, portrait, size.height, size.width]);
+    }, [camera, phase, portrait, size.height, size.width, timur]);
 
     // Reset clocks on beat change; aim orbit camera for interactive beats.
     useEffect(() => {
         clockRef.current = 0;
         transition.current = null;
-        if (!beat || beat.kind === 'ending') return;
+        manualOrbit.current = false;
+        battleFraming.current = false;
+        if (!beat) return;
+        if (beat.kind === 'ending') {
+            if (!framed.current && opening?.kind === 'cinematic' && opening.shots.length) {
+                const shot = opening.shots[0];
+                camera.position.copy(v(shot.path[0]));
+                lookRef.current.copy(v(shot.lookPath[0]));
+                camera.lookAt(lookRef.current);
+                camera.fov = portrait ? Math.max(shot.fov ?? 50, 63) : shot.fov ?? 50;
+                camera.updateProjectionMatrix();
+                controlsRef.current?.target.copy(lookRef.current);
+            }
+            return;
+        }
+        framed.current = true;
         if (overview) {
             camera.position.copy(overview.position);
             lookRef.current.copy(overview.target);
@@ -121,7 +148,7 @@ export function CameraDirector() {
         const baseFov = compiled[0]?.fov ?? 50;
         camera.fov = portrait ? Math.max(baseFov, beat.kind === 'battle' ? 64 : 63) : baseFov;
         camera.updateProjectionMatrix();
-    }, [beat, camera, compiled, overview, portrait]);
+    }, [beat, camera, compiled, opening, overview, portrait]);
 
     useEffect(() => {
         clockRef.current = 0;
@@ -171,7 +198,7 @@ export function CameraDirector() {
     const totalDuration = compiled.reduce((sum, shot) => sum + shot.duration, 0);
 
     useFrame((_, delta) => {
-        const dt = Math.min(Math.max(0, delta), 0.25);
+        const dt = Number.isFinite(delta) ? THREE.MathUtils.clamp(delta, 0, 0.25) : 0;
 
         if (cinematic && compiled.length > 0) {
             const lineCount = Math.max(1, beat.narration.length);
@@ -205,6 +232,16 @@ export function CameraDirector() {
         }
 
         const controls = controlsRef.current;
+        if (controls && beat?.kind === 'battle' && overview && !manualOrbit.current) {
+            const time = simRef.state?.time ?? 0;
+            if (time > 0 && !battleFraming.current && !aiming) {
+                const progress = ease(THREE.MathUtils.clamp(time / 9, 0, 1));
+                camera.position.lerpVectors(overview.position, engagement, progress);
+                controls.target.copy(overview.target);
+                controls.update();
+                battleFraming.current = progress >= 1;
+            }
+        }
         const destination = transition.current;
         if (!controls || !destination) return;
         const alpha = 1 - Math.exp(-dt * 5);
@@ -220,8 +257,8 @@ export function CameraDirector() {
     return (
         <OrbitControls
             ref={controlsRef}
-            enabled={interactive}
-            onStart={() => { transition.current = null; }}
+            enabled={interactive && !aiming}
+            onStart={() => { transition.current = null; manualOrbit.current = true; }}
             touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN }}
             rotateSpeed={portrait ? 0.65 : 1}
             enablePan={false}

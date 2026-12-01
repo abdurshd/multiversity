@@ -61,9 +61,10 @@ function SceneHealth({ expensive, onReady, onSlow }: {
 
 function SceneContent({ quality }: { quality: 'low' | 'high' }) {
     const beat = useCurrentBeat();
-    const union = useExperience(s => s.script?.chapterId === 'ussr-collapse');
+    const script = useExperience(s => s.script);
+    const opening = script?.beats[script.startBeat];
     const battleRunKey = useExperience((s) => s.battleRunKey);
-    const lastEnvRef = useRef<EnvironmentId>('samarkand-day');
+    const lastEnvRef = useRef<EnvironmentId>(opening && opening.kind !== 'ending' ? opening.environment : 'samarkand-day');
     if (beat && beat.kind !== 'ending') lastEnvRef.current = beat.environment;
     const environment = lastEnvRef.current;
 
@@ -74,7 +75,7 @@ function SceneContent({ quality }: { quality: 'low' | 'high' }) {
                 <directionalLight position={[49, 26, 68]} color="#b9d8ff" intensity={0.72} />
             )}
             {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={beat.battle} compact={quality === 'low'} />}
-            {union ? <UnionCamera /> : <CameraDirector />}
+            {script?.chapterId === 'ussr-collapse' ? <UnionCamera /> : <CameraDirector />}
             {/* Game-style grade: contact shadows (AO), bloom only on fire and lights,
                 filmic tone mapping, light saturation lift, edge vignette, SMAA. */}
             {quality === 'high' && <EffectComposer multisampling={0} enableNormalPass={false}>
@@ -98,7 +99,6 @@ function HistoricalExperience3D() {
     const [quality, setQuality] = useState(preset);
     const phase = useExperience((s) => s.phase);
     const activeScript = useExperience((s) => s.script?.chapterId);
-    const [seenScene, setSeenScene] = useState(false);
     const [sceneReady, setSceneReady] = useState(false);
     const [sceneAttempt, setSceneAttempt] = useState(0);
     const markReady = useCallback(() => setSceneReady(true), []);
@@ -108,10 +108,6 @@ function HistoricalExperience3D() {
         lowerQuality();
         setSceneAttempt((attempt) => attempt + 1);
     };
-
-    useEffect(() => {
-        if (phase !== 'loading' && phase !== 'ending' && activeScript === chapterId) setSeenScene(true);
-    }, [activeScript, chapterId, phase]);
 
     // ?beat=<id> opens the episode straight at one scene (handy for authoring and sharing)
     const [searchParams] = useSearchParams();
@@ -156,7 +152,9 @@ function HistoricalExperience3D() {
 
     if (script.chapterId === 'covid-pandemic') return <CovidExperience script={script} />;
 
-    const showCanvas = activeScript === script.chapterId && phase !== 'loading' && (phase !== 'ending' || seenScene);
+    const loaded = activeScript === script.chapterId;
+    const lenin = script.chapterId === 'lenin-revolution';
+    const showCanvas = loaded && !lenin && phase !== 'loading';
     const retry = (
         <div className="mv-render-fallback">
             <button type="button" className="mv-secondary" onClick={retryScene}>{t('page.retry_scene')}</button>
@@ -184,12 +182,10 @@ function HistoricalExperience3D() {
         </Canvas>
     );
 
-    const world = !showCanvas ? null : script.chapterId === 'ussr-collapse' ? (
+    const world = lenin ? <LeninSceneBoundary /> : !showCanvas ? null : script.chapterId === 'ussr-collapse' ? (
         <UnionSceneBoundary enabled>{scene}</UnionSceneBoundary>
     ) : script.chapterId === 'russian-empire' ? (
         <RussianSceneBoundary>{scene}</RussianSceneBoundary>
-    ) : script.chapterId === 'lenin-revolution' ? (
-        <LeninSceneBoundary>{scene}</LeninSceneBoundary>
     ) : (
         <ChronicleSceneBoundary key={sceneAttempt} fallback={retry}>{scene}</ChronicleSceneBoundary>
     );
@@ -203,7 +199,7 @@ function HistoricalExperience3D() {
                 }} />
             )}
             {world}
-            <ExperienceOverlay />
+            {loaded && <ExperienceOverlay />}
             {/* exit */}
             <Link
                 to={`/chapters/${script.chapterId}`}
