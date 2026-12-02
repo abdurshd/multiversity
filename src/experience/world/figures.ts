@@ -165,9 +165,9 @@ export function buildInfantry(p: ArmyPalette): THREE.BufferGeometry {
         part(new THREE.ConeGeometry(0.2, 0.3, 8), STEEL, [0, 1.78, 0]),
         part(new THREE.CylinderGeometry(0.015, 0.03, 0.16, 5), STEEL, [0, 1.98, 0]),
         // round shield on the left arm (boss in the middle)
-        mpart(new THREE.CylinderGeometry(0.49, 0.49, 0.085, 10), '#bca77f', [-0.42, 1.12, 0.13], [Math.PI / 2, 0, 0]),
-        mpart(new THREE.CylinderGeometry(0.42, 0.42, 0.1, 10), p.accent, [-0.42, 1.12, 0.155], [Math.PI / 2, 0, 0]),
-        mpart(new THREE.SphereGeometry(0.13, 6, 5), STEEL, [-0.42, 1.12, 0.23]),
+        mpart(new THREE.CylinderGeometry(0.54, 0.54, 0.09, 10), '#c8b591', [-0.45, 1.12, 0.21], [Math.PI / 2, -0.22, 0]),
+        mpart(new THREE.SphereGeometry(0.48, 10, 6), p.accent, [-0.45, 1.12, 0.26], [0, -0.22, 0], [1, 1, 0.22]),
+        mpart(new THREE.SphereGeometry(0.15, 7, 5), STEEL, [-0.45, 1.12, 0.39], undefined, [1, 1, 0.65]),
         // spear in the right hand
         mpart(new THREE.CylinderGeometry(0.042, 0.042, 2.45, 5), WOOD, [0.49, 1.28, 0.22], [0.19, 0, 0]),
         mpart(new THREE.ConeGeometry(0.08, 0.31, 6), STEEL, [0.49, 2.64, 0.48], [0.19, 0, 0]),
@@ -176,7 +176,7 @@ export function buildInfantry(p: ArmyPalette): THREE.BufferGeometry {
 
 // ─── Archer: tunic, sash, turban, bow, quiver ──────────────────────────────
 export function buildArcher(p: ArmyPalette): THREE.BufferGeometry {
-    const bow = new THREE.TorusGeometry(0.61, 0.064, 5, 10, Math.PI);
+    const bow = new THREE.TorusGeometry(0.69, 0.073, 5, 10, Math.PI);
     return merge([
         mpart(new THREE.CylinderGeometry(0.26, 0.36, 0.73, 8), p.cloth, [0, 0.58, 0]),
         ...[-1, 1].map((side) => part(new THREE.BoxGeometry(0.18, 0.3, 0.23), WOOD_DARK, [side * 0.18, 0.15, side * 0.11])),
@@ -189,8 +189,8 @@ export function buildArcher(p: ArmyPalette): THREE.BufferGeometry {
         part(new THREE.SphereGeometry(0.06, 5, 4), '#f1e4c8', [0, 1.78, 0]),
         // The bow projects from the front shoulder so the curve reads from above.
         mpart(new THREE.CylinderGeometry(0.09, 0.1, 0.62, 5), p.cloth, [-0.35, 1.28, 0.26], [1.23, 0, -0.32]),
-        mpart(bow, '#c58d49', [-0.53, 1.23, 0.53], [0.12, 0.68, Math.PI / 2]),
-        mpart(new THREE.CylinderGeometry(0.017, 0.017, 1.2, 4), '#e4d1a4', [-0.53, 1.23, 0.53], [0.11, 0, -0.08]),
+        mpart(bow, '#d39c59', [-0.53, 1.24, 0.58], [0.12, 0.55, Math.PI / 2]),
+        mpart(new THREE.CylinderGeometry(0.018, 0.018, 1.37, 4), '#e4d1a4', [-0.53, 1.24, 0.58], [0.12, 0, 0]),
         // quiver on the back
         part(new THREE.CylinderGeometry(0.08, 0.06, 0.55, 6), WOOD, [0.12, 1.25, -0.26], [0.35, 0, 0.25]),
         part(new THREE.CylinderGeometry(0.05, 0.01, 0.18, 5), '#d9c8a4', [0.21, 1.55, -0.33], [0.35, 0, 0.25]),
@@ -219,6 +219,8 @@ function horseParts(p: ArmyPalette, horseColor: string): THREE.BufferGeometry[] 
         part(new THREE.ConeGeometry(0.09, 0.7, 6), '#3a2a1c', [0, 0.85, -0.92], [-2.6, 0, 0]),
         // saddle blanket (accent) + saddle
         mpart(new THREE.BoxGeometry(0.91, 0.19, 0.99), p.accent, [0, 1.27, -0.09]),
+        ...[-1, 1].map((side) =>
+            mpart(new THREE.BoxGeometry(0.06, 0.28, 0.76), p.accent, [side * 0.39, 1.13, -0.14], [0, 0, side * 0.18])),
         part(new THREE.BoxGeometry(0.4, 0.12, 0.5), WOOD_DARK, [0, 1.42, -0.05]),
     ];
 }
@@ -229,6 +231,31 @@ export function buildHorseLeg(): THREE.BufferGeometry {
         mpart(new THREE.CylinderGeometry(0.105, 0.065, 0.5, 5), '#fff4db', [0, -0.23, -0.025], [-0.12, 0, 0]),
         mpart(new THREE.CylinderGeometry(0.064, 0.05, 0.39, 5), '#d9c3a8', [0, -0.64, -0.025], [0.14, 0, 0]),
         mpart(new THREE.BoxGeometry(0.14, 0.12, 0.2), '#524437', [0, -0.88, 0.025]),
+    ]);
+}
+
+export function buildGunWheel(radius: number): THREE.BufferGeometry {
+    return merge([
+        part(new THREE.TorusGeometry(radius * 0.92, radius * 0.092, 5, 16), '#332c22', [0, 0, 0]),
+        ...[0, Math.PI / 3, Math.PI * 2 / 3].map(angle =>
+            part(new THREE.BoxGeometry(radius * 0.09, radius * 1.76, radius * 0.13), '#896441', [0, 0, 0], [0, 0, angle])),
+        mpart(new THREE.CylinderGeometry(radius * 0.21, radius * 0.21, 0.22, 9), '#49423b', [0, 0, 0], [Math.PI / 2, 0, 0]),
+    ]);
+}
+
+export function buildCatapultFrame(): THREE.BufferGeometry {
+    return merge([
+        ...[-1, 1].flatMap(side => [
+            part(new THREE.BoxGeometry(0.42, 0.48, 5.5), WOOD_DARK, [side * 1.38, 0.68, 0]),
+            part(new THREE.BoxGeometry(0.38, 3.04, 0.46), '#88623d', [side * 1.38, 2.08, 0.42]),
+            part(new THREE.BoxGeometry(0.32, 3.7, 0.39), '#755735', [side * 1.38, 1.94, -0.65], [0.62, 0, 0]),
+            part(new THREE.BoxGeometry(0.32, 3.35, 0.39), '#a07847', [side * 1.38, 1.76, 1.24], [-0.56, 0, 0]),
+            part(new THREE.BoxGeometry(0.42, 0.19, 0.51), STEEL_DARK, [side * 1.38, 3.18, 0.42]),
+        ]),
+        ...[-1.9, -0.52, 1.85].map(z =>
+            part(new THREE.BoxGeometry(3.15, 0.32, 0.52), WOOD, [0, 0.93, z])),
+        mpart(new THREE.CylinderGeometry(0.14, 0.14, 3.28, 9), STEEL_DARK, [0, 2.85, 0.42], [0, 0, Math.PI / 2]),
+        mpart(new THREE.CylinderGeometry(0.41, 0.41, 1.1, 12), '#a2895f', [0, 2.85, 0.42], [0, 0, Math.PI / 2]),
     ]);
 }
 
@@ -328,6 +355,8 @@ export function buildMusketeer(p: ArmyPalette): THREE.BufferGeometry {
         part(new THREE.BoxGeometry(0.07, 0.72, 0.04), BELT, [0, 1.12, 0.29], [0, 0, -0.6]),
         part(new THREE.SphereGeometry(0.12, 6, 5), p.cloth, [-0.3, 1.36, 0]),
         part(new THREE.SphereGeometry(0.12, 6, 5), p.cloth, [0.3, 1.36, 0]),
+        part(new THREE.BoxGeometry(0.27, 0.34, 0.17), '#574737', [0, 1.2, -0.31]),
+        part(new THREE.CapsuleGeometry(0.074, 0.29, 2, 6), p.accent, [0, 1.4, -0.31], [0, 0, Math.PI / 2]),
         // head + powdered queue + tricorne
         part(new THREE.SphereGeometry(0.16, 8, 7), SKIN, [0, 1.56, 0]),
         part(new THREE.SphereGeometry(0.1, 6, 5), '#e8e2d4', [0, 1.55, -0.12]),
@@ -498,6 +527,7 @@ export function buildTrenchSoldier(p: ArmyPalette, helmet: Helmet = 'brodie'): T
         mpart(new THREE.BoxGeometry(0.2, 0.06, 0.04), p.accent, [0, 1.42, 0.2]),
         // pack + rolled groundsheet + entrenching tool
         mpart(new THREE.BoxGeometry(0.36, 0.34, 0.16), WEBBING, [0, 1.16, -0.3]),
+        mpart(new THREE.BoxGeometry(0.28, 0.13, 0.046), p.accent, [0, 1.25, -0.39]),
         mpart(new THREE.CapsuleGeometry(0.07, 0.3, 3, 6), dark, [0, 1.38, -0.3], [0, 0, Math.PI / 2]),
         mpart(new THREE.BoxGeometry(0.1, 0.18, 0.03), '#4a3a28', [0.12, 0.86, -0.3]),
         // shoulders + arms angled forward to the rifle
@@ -523,6 +553,7 @@ export function buildMachineGunner(p: ArmyPalette, helmet: Helmet = 'brodie'): T
         mpart(new THREE.CylinderGeometry(0.075, 0.07, 0.38, 6), p.cloth, [0.12, 0.22, 0.12], [0.3, 0, 0]),
         mpart(new THREE.CylinderGeometry(0.27, 0.27, 0.46, 8), p.cloth, [0, 0.62, -0.08], [0.25, 0, 0]),
         mpart(new THREE.CylinderGeometry(0.29, 0.29, 0.07, 8), WEBBING, [0, 0.45, -0.1]),
+        mpart(new THREE.BoxGeometry(0.37, 0.19, 0.11), p.accent, [0, 0.7, -0.31]),
         mpart(new THREE.SphereGeometry(0.15, 8, 7), SKIN, [0, 1.0, 0.04]),
         ...helmetParts(helmet, 1.08, p.cloth),
         mpart(new THREE.CylinderGeometry(0.06, 0.06, 0.42, 6), p.cloth, [-0.2, 0.74, 0.22], [1.2, 0, 0]),

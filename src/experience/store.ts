@@ -87,6 +87,8 @@ interface ExperienceState {
     script: ExperienceScript | null;
     phase: ExperiencePhase;
     beatId: string;
+    /** Most recent scene, kept for the ending composition. */
+    previousBeatId: string;
     stats: Record<StatKey, number>;
     flags: string[];
     /** Index of the narration line currently displayed (cinematics). */
@@ -119,6 +121,7 @@ interface ExperienceState {
     applyEffects: (effects?: StatEffects) => void;
     addFlags: (flags: string[]) => void;
     finishBattle: (outcome: BattleOutcome, next: string) => void;
+    retryBattle: () => void;
     resolveEnding: () => void;
     rewindTo: (index: number) => void;
     reset: () => void;
@@ -140,6 +143,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     script: null,
     phase: 'loading',
     beatId: '',
+    previousBeatId: '',
     stats: { chaos: 20, freedom: 50, diplomacy: 50, strength: 50 },
     flags: [],
     narrationIndex: 0,
@@ -159,6 +163,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
             script,
             phase: 'loading',
             beatId: script.startBeat,
+            previousBeatId: '',
             stats: { ...script.initialStats },
             flags: [],
             narrationIndex: 0,
@@ -198,6 +203,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
         }
         set((s) => ({
             beatId,
+            previousBeatId: s.beatId === beatId ? s.previousBeatId : s.beatId,
             phase,
             narrationIndex: 0,
             activeHotspotId: null,
@@ -272,6 +278,20 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     finishBattle: (outcome, next) => {
         set({ battleOutcome: outcome });
         get().gotoBeat(next);
+    },
+
+    retryBattle: () => {
+        const { beatId, phase, checkpoints, decisions } = get();
+        const checkpoint = checkpoints[checkpoints.length - 1];
+        if (phase !== 'battle' || checkpoint?.beatId !== beatId) return;
+        set((s) => ({
+            stats: { ...checkpoint.stats },
+            flags: [...checkpoint.flags],
+            visitedHotspots: [...checkpoint.visitedHotspots],
+            decisions: decisions.slice(0, checkpoint.decisions),
+            battleOutcome: null,
+            battleRunKey: s.battleRunKey + 1,
+        }));
     },
 
     resolveEnding: () => {

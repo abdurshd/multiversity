@@ -11,6 +11,7 @@ import { getExperienceScript } from '../experience/scripts';
 import { localizeScript } from '../experience/localizeScript';
 import { WorldScene } from '../experience/world/WorldScene';
 import { BattleView } from '../experience/battle/BattleView';
+import { battleDeployment } from '../experience/battle/deployment';
 import { UnionSceneBoundary } from '../experience/ui/UnionSceneBoundary';
 import { UnionCamera } from '../experience/director/UnionCamera';
 import { CameraDirector } from '../experience/director/CameraDirector';
@@ -59,7 +60,7 @@ function SceneHealth({ expensive, onReady, onSlow }: {
     return null;
 }
 
-function SceneContent({ quality }: { quality: 'low' | 'high' }) {
+function SceneContent({ quality, ready }: { quality: 'low' | 'high'; ready: boolean }) {
     const beat = useCurrentBeat();
     const script = useExperience(s => s.script);
     const opening = script?.beats[script.startBeat];
@@ -74,8 +75,8 @@ function SceneContent({ quality }: { quality: 'low' | 'high' }) {
             {environment === 'samarkand-dusk' && (
                 <directionalLight position={[49, 26, 68]} color="#b9d8ff" intensity={0.72} />
             )}
-            {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={beat.battle} compact={quality === 'low'} />}
-            {script?.chapterId === 'ussr-collapse' ? <UnionCamera /> : <CameraDirector />}
+            {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={beat.battle} deployment={battleDeployment(beat)} compact={quality === 'low'} />}
+            {script?.chapterId === 'ussr-collapse' ? <UnionCamera /> : <CameraDirector ready={ready} />}
             {/* Game-style grade: contact shadows (AO), bloom only on fire and lights,
                 filmic tone mapping, light saturation lift, edge vignette, SMAA. */}
             {quality === 'high' && <EffectComposer multisampling={0} enableNormalPass={false}>
@@ -112,6 +113,10 @@ function HistoricalExperience3D() {
     // ?beat=<id> opens the episode straight at one scene (handy for authoring and sharing)
     const [searchParams] = useSearchParams();
     const startBeat = searchParams.get('beat');
+
+    useEffect(() => {
+        if (phase === 'loading') setSceneReady(false);
+    }, [phase]);
 
     useEffect(() => {
         if (!script || script.chapterId === 'covid-pandemic') return;
@@ -176,7 +181,7 @@ function HistoricalExperience3D() {
             }}
         >
             <Suspense fallback={null}>
-                <SceneContent quality={quality} />
+                <SceneContent quality={quality} ready={sceneReady} />
                 <SceneHealth expensive={quality === 'high'} onReady={markReady} onSlow={lowerQuality} />
             </Suspense>
         </Canvas>
@@ -199,7 +204,7 @@ function HistoricalExperience3D() {
                 }} />
             )}
             {world}
-            {loaded && <ExperienceOverlay />}
+            {loaded && <ExperienceOverlay ready={sceneReady || lenin} />}
             {/* exit */}
             <Link
                 to={`/chapters/${script.chapterId}`}

@@ -812,17 +812,32 @@ export function Banner({
     position = [0, 0, 0] as [number, number, number],
     color = PALETTE.crimson,
     height = 7,
+    standard,
 }: {
     position?: [number, number, number];
     color?: string;
     height?: number;
+    standard?: 'player' | 'enemy';
 }) {
     const clothRef = useRef<THREE.Mesh>(null!);
-    const geom = useMemo(() => new THREE.PlaneGeometry(2.6, 1.6, 11, 4), []);
-    const fabric = useMemo(() => bannerTexture(color), [color]);
-    const phase = useMemo(() => Math.random() * Math.PI * 2, []);
-    useFrame(({ clock }) => {
-        const t = clock.elapsedTime * 2 + phase;
+    const mast = useRef<THREE.Group>(null);
+    const geom = useMemo(() => {
+        const geometry = new THREE.PlaneGeometry(2.6, 1.6, 11, 4);
+        const vertices = geometry.attributes.position;
+        if (standard) {
+            for (let i = 0; i < vertices.count; i++) {
+                const slant = (vertices.getX(i) + 1.3) / 2.6;
+                if (standard === 'player') vertices.setY(i, vertices.getY(i) * (1 - slant * 0.8));
+                else vertices.setX(i, vertices.getX(i) - slant ** 5 * (1 - Math.abs(vertices.getY(i) / 0.8)) * 1.1);
+            }
+        }
+        return geometry;
+    }, [standard]);
+    const fabric = useMemo(() => standard ? null : bannerTexture(color), [color, standard]);
+    const phase = position[0] * 0.19 + position[2] * 0.73;
+    useFrame(({ clock, camera }) => {
+        if (!clothRef.current) return;
+        const t = clock.elapsedTime * 2.3 + phase;
         const pos = clothRef.current.geometry.attributes.position;
         for (let i = 0; i < pos.count; i++) {
             const x = pos.getX(i);
@@ -831,12 +846,17 @@ export function Banner({
             pos.setZ(i, (Math.sin(x * 2.8 + t) * 0.24 + Math.sin(y * 3 + t * 1.4) * 0.07) * slack);
         }
         pos.needsUpdate = true;
-        clothRef.current.geometry.computeVertexNormals();
+        if (standard && mast.current) {
+            const heading = Math.atan2(camera.position.x, camera.position.z) * 0.6;
+            mast.current.rotation.y = heading + Math.sin(t * 0.66) * 0.16;
+        } else {
+            clothRef.current.geometry.computeVertexNormals();
+        }
     });
     return (
         <group position={position}>
             <mesh position={[0, height / 2, 0]} castShadow>
-                <cylinderGeometry args={[0.07, 0.1, height, 6]} />
+                <cylinderGeometry args={[standard ? 0.105 : 0.07, standard ? 0.15 : 0.1, height, 6]} />
                 <meshStandardMaterial color={PALETTE.wood} />
             </mesh>
             {/* finial */}
@@ -844,9 +864,14 @@ export function Banner({
                 <sphereGeometry args={[0.13, 6, 5]} />
                 <meshStandardMaterial color={PALETTE.gold} metalness={0.7} roughness={0.3} emissive={PALETTE.gold} emissiveIntensity={0.3} />
             </mesh>
-            <mesh ref={clothRef} geometry={geom} position={[1.66, height - 1.03, 0]} scale={[1.25, 1.04, 1]} castShadow>
-                <meshStandardMaterial map={fabric} side={THREE.DoubleSide} roughness={0.86} />
-            </mesh>
+            <group ref={mast} position={[0, height - (standard ? 1.65 : 1.03), 0]}>
+                <mesh ref={clothRef} geometry={geom} position={[standard ? 3.35 : 1.66, 0, 0]}
+                    scale={standard ? [2.55, 2.03, 1.7] : [1.25, 1.04, 1]} renderOrder={standard ? 3 : 0} castShadow>
+                    {standard
+                        ? <meshBasicMaterial color={color} side={THREE.DoubleSide} transparent toneMapped={false} fog={false} />
+                        : <meshStandardMaterial map={fabric} side={THREE.DoubleSide} roughness={0.86} />}
+                </mesh>
+            </group>
             {/* horsetail tassel */}
             <mesh position={[0, height - 0.15, 0]}>
                 <coneGeometry args={[0.16, 0.7, 6]} />

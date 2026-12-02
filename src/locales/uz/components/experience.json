@@ -20,6 +20,20 @@
     "close": "Yopish"
   },
   "battle": {
+    "holding": "Safni ushlab turadi",
+    "advancing": "Oldinga siljiydi",
+    "deployment": "Qoʻshinlar joylashuvi",
+    "retry": "Jangni qayta boshlash",
+    "terrain": {
+      "minefield": "Minalangan maydon",
+      "wall": "Istehkom",
+      "ridge": "Tepalik",
+      "road": "Yoʻl",
+      "river": "Daryodan oʻtish joyi",
+      "beach": "Sohildan chiqish yoʻli",
+      "trench": "Mudofaa chizigʻi",
+      "field": "Ochiq maydon"
+    },
     "badge": "Jang",
     "sound_drums": "Jangni boshlash",
     "hangs": "⏸ Jang taqdiri hal boʻlmoqda",

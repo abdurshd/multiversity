@@ -6,6 +6,8 @@ import { useCurrentBeat, useExperience } from '../store';
 import type { BattleEra, ExperienceChoice, TacticalOption } from '../types';
 import { ABILITIES, type AbilityId, applyModifier, triggerAbility, useBattleHud } from '../battle/battleSim';
 import { battleColors, simRef } from '../battle/BattleView';
+import { battleDeployment } from '../battle/deployment';
+import { DeploymentMap } from '../battle/DeploymentMap';
 import { RussianEmpireOverlay } from '../russia/RussianEmpireOverlay';
 import { UnionOverlay } from './UnionOverlay';
 import { TimurExplore } from './TimurExplore';
@@ -299,9 +301,15 @@ function BattleOverlay() {
     const applyEffects = useExperience((s) => s.applyEffects);
     const addFlags = useExperience((s) => s.addFlags);
     const finishBattle = useExperience((s) => s.finishBattle);
+    const retryBattle = useExperience((s) => s.retryBattle);
+    const begin = useRef<HTMLButtonElement>(null);
+    useEffect(() => {
+        if (hud.intro && hud.ready) begin.current?.focus({ preventScroll: true });
+    }, [hud.intro, hud.ready]);
     const battle = beat?.kind === 'battle' ? beat.battle : null;
     const colors = useMemo(() => battle && battleColors(battle), [battle]);
-    if (!battle || !colors) return null;
+    if (!battle || !colors || beat?.kind !== 'battle') return null;
+    const field = battleDeployment(beat);
     const { era, icons } = orderStyle(battle.era);
     const outcome = hud.outcome;
 
@@ -338,37 +346,49 @@ function BattleOverlay() {
                     </div>
                 )}
             </div>
-            {!hud.intro && <details className="mv-battle-mission">
+            {!hud.intro && !hud.event && !outcome && !hud.targeting && <details className="mv-battle-mission">
                 <summary>{t('battle.objective_label')}</summary>
-                <p>{battle.objective}</p>
+                <div className="mv-panel mv-mission-card">
+                    <p>{battle.objective}</p>
+                    <DeploymentMap battle={battle} field={field} colors={colors} />
+                </div>
             </details>}
 
             {!hud.intro && !hud.event && !outcome && <AbilityBar era={era} icons={icons} />}
 
             {hud.intro && (
                 <div className="mv-brief-dock">
-                    <div className="mv-panel mv-brief">
-                        <h2>{battle.name}</h2>
-                        <p className="mv-brief-objective">{battle.objective}</p>
-                        <p>{t('battle.goal')}</p>
-                        <ul>
-                            {ABILITY_ORDER.map((id) => (
-                                <li key={id}>
-                                    <span aria-hidden="true">{icons[id]}</span>
-                                    <div>
-                                        <strong>{t(`battle.abilities.${era}${id}.label`)}</strong>
-                                        <p>{t(`battle.abilities.${era}${id}.description`)}</p>
-                                    </div>
-                                </li>
-                            ))}
-                        </ul>
-                        <button type="button" className="mv-primary" disabled={!hud.ready} onClick={() => {
-                            sound.cue('order');
-                            useBattleHud.setState({ intro: false, paused: false });
-                        }}>
-                            {!hud.ready ? t('battle.preparing') : t('battle.sound_drums')}
-                        </button>
-                    </div>
+                    <section className="mv-panel mv-brief mv-deployment-brief" aria-labelledby="mv-battle-name">
+                        <header><h2 id="mv-battle-name">{battle.name}</h2></header>
+                        <div className="mv-brief-body" tabIndex={0}>
+                            <div className="mv-brief-overview">
+                                <div className="mv-brief-mission">
+                                    <h3>{t('battle.objective_label')}</h3>
+                                    <p className="mv-brief-objective">{battle.objective}</p>
+                                </div>
+                                <DeploymentMap battle={battle} field={field} colors={colors} />
+                            </div>
+                            <ul className="mv-order-preview">
+                                {ABILITY_ORDER.map((id) => (
+                                    <li key={id}>
+                                        <span aria-hidden="true">{icons[id]}</span>
+                                        <div>
+                                            <strong>{t(`battle.abilities.${era}${id}.label`)}</strong>
+                                            <p>{t(`battle.abilities.${era}${id}.description`)}</p>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                        <footer>
+                            <button ref={begin} type="button" className="mv-primary" disabled={!hud.ready} onClick={() => {
+                                sound.cue('order');
+                                useBattleHud.setState({ intro: false, paused: false });
+                            }}>
+                                {!hud.ready ? t('battle.preparing') : t('battle.sound_drums')}
+                            </button>
+                        </footer>
+                    </section>
                 </div>
             )}
 
@@ -381,13 +401,22 @@ function BattleOverlay() {
 
             {outcome && (
                 <div className="mv-brief-dock">
-                    <div className="mv-panel mv-brief mv-result" role="status">
-                        <p className="mv-kicker">{battle.name}</p>
-                        <h2>{t(`battle.result.${outcome}`)}</h2>
-                        {hud.resolution && <p>{t(`battle.reason.${hud.resolution}`)}</p>}
-                        {hud.tactic && <p>{t('battle.last_tactic', { tactic: hud.tactic })}</p>}
-                        <button type="button" className="mv-primary" onClick={continueBattle}>{t('cinematic.next')} →</button>
-                    </div>
+                    <section className="mv-panel mv-brief mv-result" aria-labelledby="mv-battle-outcome">
+                        <div role="status">
+                            <p className="mv-kicker">{battle.name}</p>
+                            <h2 id="mv-battle-outcome">{t(`battle.result.${outcome}`)}</h2>
+                            {hud.resolution && <p>{t(`battle.reason.${hud.resolution}`)}</p>}
+                            {hud.tactic && <p>{t('battle.last_tactic', { tactic: hud.tactic })}</p>}
+                        </div>
+                        <div className="mv-result-actions">
+                            <button type="button" className="mv-secondary" onClick={() => {
+                                sound.cue('choose');
+                                useBattleHud.setState({ intro: true, ready: false, outcome: null });
+                                retryBattle();
+                            }}>{t('battle.retry')}</button>
+                            <button type="button" className="mv-primary" onClick={continueBattle}>{t('cinematic.next')} →</button>
+                        </div>
+                    </section>
                 </div>
             )}
         </>
@@ -553,7 +582,7 @@ function EndingOverlay() {
 }
 
 // ─── Root overlay ──────────────────────────────────────────────────────────
-export function ExperienceOverlay() {
+export function ExperienceOverlay({ ready }: { ready: boolean }) {
     const russia = useExperience((s) => s.script?.chapterId === 'russian-empire');
     const lenin = useExperience((s) => s.script?.chapterId === 'lenin-revolution');
     const union = useExperience((s) => s.script?.chapterId === 'ussr-collapse');
@@ -563,18 +592,18 @@ export function ExperienceOverlay() {
     if (union) {
         return (
             <>
-                <UnionOverlay />
-                <SoundDirector />
+                {(phase !== 'cinematic' || ready) && <UnionOverlay />}
+                <SoundDirector ready={ready} />
                 <SoundToggle />
             </>
         );
     }
     return (
         <div className={`absolute inset-0 pointer-events-none [&>*]:pointer-events-auto ${lenin ? 'lenin-overlay' : ''}`}>
-            <SoundDirector />
+            <SoundDirector ready={ready} />
             <SoundToggle />
             {!lenin && phase === 'loading' && <StartScreen />}
-            {!lenin && phase === 'cinematic' && <CinematicOverlay key={beatId} />}
+            {!lenin && phase === 'cinematic' && ready && <CinematicOverlay key={beatId} />}
             {phase === 'explore' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : timur ? <TimurExplore /> : <ExploreOverlay />)}
             {phase === 'choice' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : <ChoiceOverlay />)}
             {phase === 'battle' && <BattleOverlay />}

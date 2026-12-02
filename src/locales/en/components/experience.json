@@ -20,6 +20,20 @@
     "close": "Close"
   },
   "battle": {
+    "holding": "Holds position",
+    "advancing": "Advances",
+    "deployment": "Deployment",
+    "retry": "Retry battle",
+    "terrain": {
+      "minefield": "Minefield",
+      "wall": "Fortification",
+      "ridge": "Ridge",
+      "road": "Road",
+      "river": "River crossing",
+      "beach": "Beach exit",
+      "trench": "Defensive line",
+      "field": "Open ground"
+    },
     "badge": "Battle",
     "sound_drums": "Begin battle",
     "hangs": "⏸ The battle hangs in the balance",

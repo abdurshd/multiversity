@@ -20,6 +20,20 @@
     "close": "닫기"
   },
   "battle": {
+    "holding": "진지 고수",
+    "advancing": "진격",
+    "deployment": "병력 배치",
+    "retry": "다시 싸우기",
+    "terrain": {
+      "minefield": "지뢰 지대",
+      "wall": "요새",
+      "ridge": "능선",
+      "road": "도로",
+      "river": "도하 지점",
+      "beach": "해안 진출로",
+      "trench": "방어선",
+      "field": "개활지"
+    },
     "badge": "전투",
     "sound_drums": "전투 시작",
     "hangs": "⏸ 전투의 향방이 백중세입니다",

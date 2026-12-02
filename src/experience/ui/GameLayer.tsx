@@ -6,7 +6,7 @@ import type { EndingDef, ExperienceScript } from '../types';
 
 // ─── Sound direction ───────────────────────────────────────────────────────
 /** Follows the story and sets the ambience bed and the music mood. Renders nothing. */
-export function SoundDirector() {
+export function SoundDirector({ ready = true }: { ready?: boolean }) {
     const phase = useExperience((s) => s.phase);
     const env = useExperience((s) => {
         const beat = s.script?.beats[s.beatId];
@@ -29,12 +29,12 @@ export function SoundDirector() {
     }, []);
 
     useEffect(() => {
-        if (phase === 'loading') return;
+        if (phase === 'loading' || !ready) return;
         if (env) sound.setAmbience(ambienceFor(env));
         const mood: Mood =
             phase === 'battle' ? 'battle' : phase === 'choice' ? 'tense' : phase === 'ending' ? (ending?.historical ? 'dark' : 'resolve') : 'calm';
         sound.setMood(mood);
-    }, [phase, env, ending]);
+    }, [phase, env, ending, ready]);
 
     useEffect(() => {
         if (!ending) return;

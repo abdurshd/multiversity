@@ -8,6 +8,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CovidWorld } from '../covid/CovidWorld';
 import type { Beat, EnvironmentId, Hotspot, Vec3 } from '../types';
 import { useCurrentBeat, useExperience } from '../store';
+import { battleDeployment, formationHeading } from '../battle/deployment';
 import {
     Banner, Bazaar, Citizens, CityWalls, Fire, GreatMosque,
     Madrasah, Mausoleum, Minaret, PALETTE, Particles, Tents, Trees, mulberry32,
@@ -555,16 +556,26 @@ function Stars() {
 /** Historical figures placed in the current beat (or the battle commander). */
 function SceneCast() {
     const beat = useCurrentBeat();
+    const previous = useExperience((s) => s.script?.beats[s.previousBeatId]);
     const characters = useExperience((s) => s.script?.characters);
-    if (!beat || beat.kind === 'ending') return null;
+    if (!beat) return null;
+    if (beat.kind === 'ending') {
+        return previous && 'cast' in previous ? <Cast cast={previous.cast} characters={characters} scale={3} /> : null;
+    }
     if (beat.kind === 'battle') {
         const id = beat.battle.commander;
         if (!id) return null;
+        const field = battleDeployment(beat);
+        const [x, z] = field.player.at;
+        const heading = formationHeading(field, 'player');
+        const flank = (field.player.width ?? 60) * 0.48 + 7;
+        const px = x + Math.cos(heading) * flank - Math.sin(heading) * 8;
+        const pz = z - Math.sin(heading) * flank - Math.cos(heading) * 8;
         return (
             <Cast
                 characters={characters}
-                cast={[{ id, position: [-46, 0, 32], facing: 0.75, pose: 'command' }]}
-                scale={3.4}
+                cast={[{ id, position: [px, field.elevation?.(px, pz) ?? 0, pz], facing: heading, pose: 'command' }]}
+                scale={2.15}
             />
         );
     }
