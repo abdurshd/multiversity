@@ -2,75 +2,23 @@ import { useMemo, useRef, type CSSProperties, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { buildCastHead } from './figures';
+import { LikenessHead } from './likeness/Head';
+import { LikenessHeadpiece } from './likeness/Headpiece';
+import { getLikeness } from './likeness/profiles';
 import { softSprite } from './textures';
 import type { CastPlacement, CharacterDef, CharacterPose } from '../types';
 
-const SKIN = '#d9a77c';
 const FUR = '#6b4a32';
 const STEEL = '#a7b0ba';
 const GOLD = '#d9a441';
 
-/** 18th-century hair: a cap over the back of the skull, side rolls and a tied queue. */
-function PeriwigHair({ color, bald = false }: { color: string; bald?: boolean }) {
-    return (
-        <group>
-            {/* back/top cap — tilted back so the brow stays clear */}
-            <mesh castShadow position={[0, bald ? -0.02 : 0.05, -0.08]} rotation={[-0.35, 0, 0]} scale={bald ? [1.02, 0.82, 0.96] : [1.04, 0.98, 1]}>
-                <sphereGeometry args={[0.45, 24, 16, 0, Math.PI * 2, 0, bald ? Math.PI * 0.42 : Math.PI * 0.5]} />
-                <meshStandardMaterial color={color} roughness={0.95} side={THREE.DoubleSide} />
-            </mesh>
-            {bald && (
-                <mesh position={[0, -0.06, -0.16]} rotation={[-1.2, 0, 0]}>
-                    <sphereGeometry args={[0.455, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.38]} />
-                    <meshStandardMaterial color={color} roughness={0.95} side={THREE.DoubleSide} />
-                </mesh>
-            )}
-            {/* side rolls over the ears */}
-            {[-1, 1].map((s) => (
-                <mesh key={s} castShadow position={[s * 0.4, -0.05, -0.04]} rotation={[0, 0, Math.PI / 2]}>
-                    <capsuleGeometry args={[0.1, 0.12, 4, 10]} />
-                    <meshStandardMaterial color={color} roughness={0.95} />
-                </mesh>
-            ))}
-            {/* queue tied with a black ribbon */}
-            <mesh castShadow position={[0, -0.28, -0.42]} rotation={[0.35, 0, 0]}>
-                <capsuleGeometry args={[0.07, 0.28, 4, 8]} />
-                <meshStandardMaterial color={color} roughness={0.95} />
-            </mesh>
-            <mesh position={[0, -0.14, -0.43]}>
-                <boxGeometry args={[0.2, 0.08, 0.06]} />
-                <meshStandardMaterial color="#121212" roughness={0.6} />
-            </mesh>
-        </group>
-    );
-}
-
-/** Short 19th-century hair: a cap over the back of the skull with fuller sides. */
-function ShortHair({ color, full = false }: { color: string; full?: boolean }) {
-    return (
-        <group>
-            <mesh castShadow position={[0, 0.06, -0.1]} rotation={[-0.4, 0, 0]} scale={full ? [1.12, 1.08, 1.08] : [1, 1, 1]}>
-                <sphereGeometry args={[0.46, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.52]} />
-                <meshStandardMaterial color={color} roughness={0.95} side={THREE.DoubleSide} />
-            </mesh>
-            {[-1, 1].map((s) => (
-                <mesh key={s} castShadow position={[s * 0.4, -0.04, -0.06]} scale={full ? [0.75, 1.1, 1.1] : [0.5, 0.9, 0.9]}>
-                    <sphereGeometry args={[0.18, 12, 10]} />
-                    <meshStandardMaterial color={color} roughness={0.95} />
-                </mesh>
-            ))}
-        </group>
-    );
-}
-
-function Headwear({ outfit, accent, hair, hat, balding = false }: { outfit: CharacterDef['outfit']; accent: string; hair?: string; hat?: string; balding?: boolean }) {
+function Headwear({ outfit, accent, hat }: Pick<CharacterDef, 'outfit' | 'accent' | 'hat'>) {
     switch (outfit) {
         case 'stovepipe':
             // dark hair under a tall silk stovepipe hat
             return (
                 <group>
-                    <ShortHair color={hair ?? '#1e1814'} />
+
                     <group position={[0, 0.34, -0.04]} rotation={[-0.08, 0, 0]}>
                         <mesh castShadow position={[0, 0, 0]}>
                             <cylinderGeometry args={[0.62, 0.62, 0.04, 28]} />
@@ -91,7 +39,7 @@ function Headwear({ outfit, accent, hair, hat, balding = false }: { outfit: Char
             // black homburg hat with a curled brim and silk band
             return (
                 <group>
-                    <ShortHair color={hair ?? '#c9b8a0'} />
+
                     <group position={[0, 0.33, -0.04]} rotation={[-0.08, 0, 0]}>
                         <mesh castShadow scale={[1, 1, 0.92]}>
                             <cylinderGeometry args={[0.62, 0.64, 0.04, 28]} />
@@ -116,7 +64,7 @@ function Headwear({ outfit, accent, hair, hat, balding = false }: { outfit: Char
             // officer's peaked cap: crown, coloured band, glossy visor and badge
             return (
                 <group>
-                    <ShortHair color={hair ?? '#7a6a58'} />
+
                     <group position={[0, 0.3, -0.02]} rotation={[-0.1, 0, 0]}>
                         <mesh castShadow position={[0, 0.2, -0.03]} scale={[1, 0.5, 1.08]}>
                             <cylinderGeometry args={[0.58, 0.44, 0.5, 26]} />
@@ -141,7 +89,7 @@ function Headwear({ outfit, accent, hair, hat, balding = false }: { outfit: Char
             // black tank-corps beret pulled to one side, with two cap badges
             return (
                 <group>
-                    <ShortHair color={hair ?? '#8a7a68'} />
+
                     <group position={[0.05, 0.38, -0.03]} rotation={[-0.08, 0, -0.2]}>
                         <mesh castShadow scale={[1, 0.3, 1]}>
                             <sphereGeometry args={[0.5, 24, 14]} />
@@ -157,12 +105,13 @@ function Headwear({ outfit, accent, hair, hat, balding = false }: { outfit: Char
                 </group>
             );
         case 'frock-coat':
-            return <ShortHair color={hair ?? '#3a2a1e'} full />;
+        case 'statesman':
+            return null;
         case 'pickelhaube':
             // black leather spiked helmet with brass eagle plate
             return (
                 <group>
-                    <ShortHair color={hair ?? '#5a4a3a'} />
+
                     <group position={[0, 0.28, -0.04]} rotation={[-0.12, 0, 0]}>
                         <mesh castShadow scale={[1, 0.85, 1.05]}>
                             <sphereGeometry args={[0.47, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
@@ -197,7 +146,7 @@ function Headwear({ outfit, accent, hair, hat, balding = false }: { outfit: Char
             // Austrian general's cocked hat with a cascade of green feathers
             return (
                 <group>
-                    <ShortHair color={hair ?? '#3a2c22'} />
+
                     <group position={[0, 0.34, -0.04]}>
                         <mesh castShadow rotation={[Math.PI / 2, 0, Math.PI / 2]} scale={[1, 1, 0.55]}>
                             <cylinderGeometry args={[0.6, 0.6, 0.3, 24, 1, false, Math.PI / 2, Math.PI]} />
@@ -223,7 +172,7 @@ function Headwear({ outfit, accent, hair, hat, balding = false }: { outfit: Char
             // felt slouch hat with a gold cord
             return (
                 <group>
-                    <ShortHair color={hair ?? '#4a3020'} />
+
                     <group position={[0, 0.33, -0.04]} rotation={[-0.12, 0, 0]}>
                         <mesh castShadow position={[0, 0, 0]} scale={[1, 1, 0.95]}>
                             <cylinderGeometry args={[0.7, 0.72, 0.04, 28]} />
@@ -248,7 +197,7 @@ function Headwear({ outfit, accent, hair, hat, balding = false }: { outfit: Char
             // powdered hair under a black tricorne edged in gold
             return (
                 <group>
-                    <PeriwigHair color={hair ?? '#e6e1d6'} />
+
                     <group position={[0, 0.36, -0.04]} rotation={[-0.1, 0, 0]}>
                         <mesh castShadow position={[0, 0.08, 0]}>
                             <cylinderGeometry args={[0.3, 0.38, 0.26, 20]} />
@@ -282,23 +231,15 @@ function Headwear({ outfit, accent, hair, hat, balding = false }: { outfit: Char
                 </group>
             );
         case 'queen':
-            // towering powdered pouf with curls and a ribbon
             return (
-                <group>
-                    <PeriwigHair color={hair ?? '#ece6da'} />
-                    {[0.32, 0.6, 0.86].map((y, i) => (
-                        <mesh key={y} castShadow position={[0, y, -0.06 - i * 0.02]} scale={[1, 0.85, 0.9]}>
-                            <sphereGeometry args={[0.4 - i * 0.07, 18, 14]} />
-                            <meshStandardMaterial color={hair ?? '#ece6da'} roughness={0.95} />
-                        </mesh>
-                    ))}
-                    <mesh position={[0.22, 0.75, 0.18]} rotation={[0, 0, 0.6]}>
-                        <torusGeometry args={[0.12, 0.04, 8, 16]} />
-                        <meshStandardMaterial color={accent} roughness={0.5} />
+                <group position={[.21, .51, -.01]} rotation={[-.22, 0, -.3]}>
+                    <mesh>
+                        <torusGeometry args={[.073, .028, 8, 16]} />
+                        <meshStandardMaterial color={accent} roughness={0.62} />
                     </mesh>
-                    <mesh position={[-0.12, 1.12, -0.05]} rotation={[0, 0, 0.35]}>
-                        <coneGeometry args={[0.06, 0.6, 8]} />
-                        <meshStandardMaterial color="#f7f3ea" roughness={0.8} />
+                    <mesh position={[0, .156, -.027]} scale={[.55, 1, .19]}>
+                        <sphereGeometry args={[.19, 14, 10]} />
+                        <meshStandardMaterial color="#eee2cd" roughness={0.92} />
                     </mesh>
                 </group>
             );
@@ -306,10 +247,6 @@ function Headwear({ outfit, accent, hair, hat, balding = false }: { outfit: Char
             // short unpowdered hair and the bicorne worn side to side
             return (
                 <group>
-                    <mesh castShadow position={[0, 0.06, -0.08]} rotation={[-0.35, 0, 0]}>
-                        <sphereGeometry args={[0.46, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
-                        <meshStandardMaterial color={hair ?? '#3a2a1e'} roughness={0.95} side={THREE.DoubleSide} />
-                    </mesh>
                     <group position={[0, 0.3, -0.02]}>
                         <mesh castShadow rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 0.62]}>
                             <cylinderGeometry args={[0.78, 0.78, 0.34, 28, 1, false, Math.PI / 2, Math.PI]} />
@@ -326,13 +263,11 @@ function Headwear({ outfit, accent, hair, hat, balding = false }: { outfit: Char
                     </group>
                 </group>
             );
-        case 'statesman':
-            return <PeriwigHair color={hair ?? '#8a7a66'} bald={balding} />;
         case 'king':
             // powdered wig under a jewelled crown
             return (
                 <group>
-                    <PeriwigHair color={hair ?? '#ece7dc'} />
+
                     <group position={[0, 0.36, -0.02]}>
                         <mesh castShadow>
                             <cylinderGeometry args={[0.34, 0.34, 0.18, 24, 1, true]} />
@@ -721,7 +656,7 @@ export function HeroCharacter({
     const leftArm = useRef<THREE.Group>(null);
     const rightElbow = useRef<THREE.Group>(null);
     const leftElbow = useRef<THREE.Group>(null);
-    const face = useMemo(() => buildCastHead(def), [def]);
+    const profile = useMemo(() => getLikeness(def), [def]);
     const stance = placement.pose ?? 'idle';
     const pose = POSE[stance];
     const phase = useMemo(() => [...def.id].reduce((sum, letter) => sum * 7 + letter.charCodeAt(0), 0) % 6.28, [def.id]);
@@ -750,7 +685,7 @@ export function HeroCharacter({
         }
     });
 
-    const skin = def.skin ?? SKIN;
+    const skin = profile.skin;
     const furCollar = def.outfit === 'emir' || def.outfit === 'prince' || def.outfit === 'king';
     const frockStyle = def.outfit === 'stovepipe' || def.outfit === 'frock-coat' || def.outfit === 'civil-war-general' || def.outfit === 'pickelhaube' || def.outfit === 'plumed-helmet' || def.outfit === 'homburg' || def.outfit === 'peaked-cap' || def.outfit === 'beret';
     const coatStyle = def.outfit === 'colonial-general' || def.outfit === 'statesman' || def.outfit === 'napoleonic';
@@ -758,6 +693,7 @@ export function HeroCharacter({
     return (
         <group
             ref={root}
+            name={def.id}
             position={placement.position}
             rotation={[0, placement.facing ?? 0, 0]}
             scale={scale}
@@ -843,10 +779,12 @@ export function HeroCharacter({
                     <cylinderGeometry args={[0.15, 0.183, 0.28, 9]} />
                     <meshStandardMaterial color={skin} roughness={0.8} />
                 </mesh>
-                <mesh geometry={face} castShadow>
-                    <meshStandardMaterial vertexColors roughness={0.87} emissive={skin} emissiveIntensity={0.12} />
-                </mesh>
-                <Headwear outfit={def.outfit} accent={def.accent} hair={def.hair} hat={def.hat} balding={def.balding} />
+                <LikenessHead profile={profile} />
+                {profile.headwear ? (
+                    <LikenessHeadpiece style={profile.headwear} accent={def.accent} hat={profile.headwearColor ?? def.hat} />
+                ) : profile.hat !== 'bare' && (
+                    <Headwear outfit={def.outfit} accent={def.accent} hat={def.hat} />
+                )}
             </group>
             <Html position={[0, 4.07, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
                 <div className="mv-character-name" style={{ '--mv-character-accent': def.accent } as CSSProperties}>
