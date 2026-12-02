@@ -1,8 +1,8 @@
 import type { ExperienceScript, ExploreBeat, ChoiceBeat, Vec3 } from "../types";
 
-const campus = { position: [24, 18, 28] as Vec3, target: [0, 2, 0] as Vec3 };
-const control = { position: [13, 11, 19] as Vec3, target: [0, 2, -2] as Vec3 };
-const data = { position: [14, 12, 18] as Vec3, target: [0, 2, 0] as Vec3 };
+const campus = { position: [0, 14, 28] as Vec3, target: [0, 2, 0] as Vec3 };
+const control = { position: [5, 7, 17] as Vec3, target: [0, 2, -2] as Vec3 };
+const data = { position: [0, 12, 25] as Vec3, target: [0, 2, 0] as Vec3 };
 /** All names, dates, sample sizes and outcomes below are invented teaching material. */
 export const aiRevolutionScript: ExperienceScript = {
   chapterId: "ai-revolution",
@@ -20,23 +20,26 @@ export const aiRevolutionScript: ExperienceScript = {
       shots: [
         {
           path: [
-            [38, 23, 36],
-            [23, 14, 24],
-            [15, 9, 19],
+            [-11, 4, 7],
+            [-9, 3.4, 4],
+            [-6.6, 3, 2.2],
           ],
-          lookPath: [[0, 2, 0]],
-          duration: 16,
-          fov: 48,
+          lookPath: [
+            [-8, 1.6, -3],
+            [-7, 1.5, -3],
+          ],
+          duration: 7,
+          fov: 49,
         },
       ],
       narration: [
         {
           speaker: "MERIDIAN · 2032",
-          text: "2032. At the fictional Meridian research cooperative, a public-service assistant is approaching release. You chair the readiness review. This is not a forecast or a claim about any real AI product.",
+          text: "Meridian is about to release a public-service assistant. As chair of the readiness review, you decide how far it can go.",
         },
         {
           speaker: "Mina · evaluation lead",
-          text: "It can draft useful answers. It can also give confident wrong ones. Inspect the evidence, fund two tests, and decide who carries the risk. There is no countdown and no perfect score.",
+          text: "See that language report? The average looks good, but some communities are getting wrong answers. Ask the lab, the workers and the residents what the tests missed.",
         },
       ],
     },
@@ -45,8 +48,7 @@ export const aiRevolutionScript: ExperienceScript = {
       kind: "explore",
       environment: "ai-campus",
       camera: campus,
-      prompt:
-        "Visit the three stations to see what the tests found.",
+      prompt: "What did the review miss?",
       hotspots: [
         {
           id: "eval",
@@ -55,7 +57,7 @@ export const aiRevolutionScript: ExperienceScript = {
           title: "Averages conceal gaps",
           icon: "01",
           description:
-            "Fictional test: 920 of 1,000 routine answers were judged correct. Only 24 of 40 regional-language cases were correct. The small subgroup sample is uncertain; the overall score cannot establish readiness for every community.",
+            "The team found 920 correct answers in 1,000 routine cases, and only 24 in 40 regional-language cases. The regional sample is small. Local reviewers need more evidence before wider use.",
         },
         {
           id: "workers",
@@ -82,9 +84,8 @@ export const aiRevolutionScript: ExperienceScript = {
       kind: "choice",
       environment: "ai-control",
       camera: control,
-      title: "Two test slots. Three unanswered questions.",
-      prompt:
-        "Fund a pair. The omitted test remains an explicit uncertainty, not a passing result. No choice proves the system safe.",
+      title: "Fund two tests",
+      prompt: "Select a pair to see which question stays open.",
       options: [
         {
           id: "people",
@@ -119,17 +120,16 @@ export const aiRevolutionScript: ExperienceScript = {
       id: "release",
       kind: "choice",
       environment: "ai-control",
-      camera: control,
-      title: "Sign the release boundary",
-      prompt:
-        "Your selected tests reveal issues, not a green light. What may the system do while those issues are addressed?",
+      camera: { position: [-4, 5, 15], target: [1, 2.2, -4] },
+      title: "Set the release boundary",
+      prompt: "Choose who can use the assistant and what it may do.",
       options: [
         {
           id: "pilot",
           icon: "01",
           label: "Staffed, read-only pilot",
           description:
-            "Limit to 100 volunteers, retain the human service and cap review volume at staff capacity. Slower access; a smaller exposure boundary.",
+            "Invite 100 volunteers. Keep the existing service staffed and cap the pilot at the number of requests reviewers can handle. The assistant can read records only.",
           flags: ["pilot"],
           next: "pilot-signal",
         },
@@ -138,7 +138,7 @@ export const aiRevolutionScript: ExperienceScript = {
           icon: "02",
           label: "Hold public release",
           description:
-            "Keep testing offline and fund manual support. No public AI exposure, but queues and operating costs remain.",
+            "Keep testing offline and fund manual support. Residents still rely on the existing service and its queues.",
           flags: ["hold"],
           next: "drill-signal",
         },
@@ -147,7 +147,7 @@ export const aiRevolutionScript: ExperienceScript = {
           icon: "03",
           label: "Broad release with tool access",
           description:
-            "Offer faster service to 10,000 fictional residents despite known gaps. Reviewers will be overloaded; the release is not evidence-backed.",
+            "Open service to 10,000 residents and allow record updates. The existing review team cannot cover that queue.",
           flags: ["wide"],
           next: "wide-signal",
         },
@@ -161,17 +161,20 @@ export const aiRevolutionScript: ExperienceScript = {
       shots: [
         {
           path: [
-            [17, 10, 20],
-            [10, 7, 15],
+            [-9, 4.8, 10],
+            [-7, 3.5, 7],
           ],
-          lookPath: [[0, 2, 0]],
-          duration: 10,
+          lookPath: [
+            [-6, 1.7, 1],
+            [-6, 1.4, 1],
+          ],
+          duration: 6,
         },
       ],
       narration: [
         {
           speaker: "Jon · incident lead",
-          text: "Pilot feedback: several volunteers received a fabricated office address. Read-only access prevented record changes, not misinformation. The staffed queue catches the report. The release decision must now become an operating decision.",
+          text: "A volunteer reported a false office address. Staff caught the report in the pilot queue. Records are untouched, but people still need the correct address.",
         },
       ],
     },
@@ -183,17 +186,20 @@ export const aiRevolutionScript: ExperienceScript = {
       shots: [
         {
           path: [
-            [17, 10, 20],
-            [10, 7, 15],
+            [4, 6, 9],
+            [2, 4.6, 6],
           ],
-          lookPath: [[0, 2, 0]],
-          duration: 10,
+          lookPath: [
+            [0, 1.7, -5],
+            [0, 1.7, -5],
+          ],
+          duration: 7,
         },
       ],
       narration: [
         {
           speaker: "Jon · incident lead",
-          text: "Offline drill: the assistant fabricates an office address and attempts a record update. No resident is exposed. This rehearsal tests whether your team can isolate a faulty release without losing the evidence needed to learn.",
+          text: "The offline console caught a false address and an attempted update to a test record. The drill uses an isolated queue while staff keep serving residents.",
         },
       ],
     },
@@ -205,17 +211,20 @@ export const aiRevolutionScript: ExperienceScript = {
       shots: [
         {
           path: [
-            [17, 10, 20],
-            [10, 7, 15],
+            [6, 6, 10],
+            [8, 3.9, 7],
           ],
-          lookPath: [[0, 2, 0]],
-          duration: 10,
+          lookPath: [
+            [6, 2, 1],
+            [6, 1.8, 1],
+          ],
+          duration: 5,
         },
       ],
       narration: [
         {
           speaker: "Jon · incident lead",
-          text: "Public incident: fabricated addresses are spreading through a queue the review team cannot cover. Tool-enabled requests may have changed records. The extent is unknown. A good aggregate test score is not an incident response plan.",
+          text: "False addresses are spreading faster than reviewers can check them. A second queue holds possible record changes. We still need to verify which records were touched.",
         },
       ],
     },
@@ -224,8 +233,7 @@ export const aiRevolutionScript: ExperienceScript = {
       kind: "explore",
       environment: "ai-datacenter",
       camera: data,
-      prompt:
-        "Inspect the incident console before choosing a response. Preserve evidence; distinguish verified facts from assumptions.",
+      prompt: "What can the team verify?",
       hotspots: [
         {
           id: "trace",
@@ -261,9 +269,8 @@ export const aiRevolutionScript: ExperienceScript = {
       kind: "choice",
       environment: "ai-datacenter",
       camera: data,
-      title: "Choose the incident boundary",
-      prompt:
-        "The next controls enact your response. Work already done outside the system cannot be undone by a model rollback.",
+      title: "Which route stays open?",
+      prompt: "Select a response to preview what stays online.",
       options: [
         {
           id: "rollback",
@@ -299,35 +306,34 @@ export const aiRevolutionScript: ExperienceScript = {
       kind: "explore",
       environment: "ai-datacenter",
       camera: data,
-      prompt:
-        "Execute the recovery checklist in order. Each completed control is recorded once.",
+      prompt: "Put the staffed route back in service",
       hotspots: [
         {
           id: "freeze",
           position: [-6, 2, 1],
           icon: "1",
           label: "Freeze + preserve",
-          title: "1 · Freeze + preserve",
+          title: "Freeze + preserve",
           description:
-            "New model requests are paused. Restricted logs and the release identifier are retained for investigation. Existing affected work still needs review.",
+            "Pause new model requests and save the restricted logs and release version.",
         },
         {
           id: "restore",
           position: [0, 2, -5],
           icon: "2",
-          label: "Restore human service",
-          title: "2 · Restore human service",
+          label: "Restore staffed service",
+          title: "Restore staffed service",
           description:
-            "The model route is disconnected. Requests return to the staffed manual queue. This protects new requests, but increases waiting time.",
+            "Disconnect the model route and send new requests to the staffed queue.",
         },
         {
           id: "verify",
           position: [6, 2, 1],
           icon: "3",
           label: "Verify + reconcile",
-          title: "3 · Verify + reconcile",
+          title: "Verify + reconcile",
           description:
-            "A test request reaches the human queue. The team begins reconciling earlier outputs and any record changes. Recovery is verified; remediation continues.",
+            "Send a test request, then start checking earlier outputs and possible record changes.",
         },
       ],
     },
@@ -335,10 +341,10 @@ export const aiRevolutionScript: ExperienceScript = {
       id: "accountability",
       kind: "choice",
       environment: "ai-control",
-      camera: control,
+      camera: { position: [6, 4.5, 12], target: [0, 1.6, -2.8] },
       title: "Who can challenge the next release?",
       prompt:
-        "Choose the review structure and public record. Your earlier decisions remain in the outcome.",
+        "Decide who sees the findings and who can challenge the next release.",
       options: [
         {
           id: "public",
@@ -366,7 +372,7 @@ export const aiRevolutionScript: ExperienceScript = {
     {
       id: "exposure",
       title: "The unfinished incident",
-      subtitle: "Continuing service is not the same as resolving harm.",
+      subtitle: "The faulty route is still accepting requests",
       icon: "△",
       color: "#fb923c",
       priority: 50,
@@ -374,63 +380,67 @@ export const aiRevolutionScript: ExperienceScript = {
       forbidsFlags: ["hold"],
       epilogue: [
         {
-          text: "In this fictional outcome, new requests remain exposed while the team investigates. Public review can improve the next decision, but cannot retroactively protect today’s users. Revisit the response boundary.",
+          text: "New users can still receive false addresses while the team patches the assistant. Staff must identify affected requests and give people a way to get corrections.",
         },
       ],
     },
     {
       id: "closed",
-      title: "An unaccountable release gate",
-      subtitle: "A technical fix without a public correction route.",
+      title: "A closed review",
+      subtitle: "The launch team keeps the findings and the deciding vote",
       icon: "▣",
       color: "#c4b5fd",
       priority: 40,
       requiresFlags: ["closed"],
       epilogue: [
         {
-          text: "In this fictional outcome, the launch team retains control of the evidence. Even a cautious deployment or successful rollback leaves residents and workers without a meaningful voice in the next review.",
+          text: "Your final choice leaves residents without a funded appeal route. Workers and residents have no seat at the next review.",
         },
       ],
     },
     {
       id: "hold",
       title: "A deliberate pause",
-      subtitle: "No public deployment, but unmet needs remain.",
+      subtitle: "Public release stays on hold",
       icon: "◷",
       color: "#93c5fd",
       priority: 30,
       requiresFlags: ["hold", "accountable"],
       epilogue: [
         {
-          text: "In this fictional outcome, testing stays offline, human support continues and the review becomes contestable. Delaying is not cost-free. Publish milestones for the missing evidence instead of promising an arbitrary launch date.",
+          text: "Staff still owe residents timely answers through the manual service. The next review must address the drill findings and where that queue needs more people.",
         },
       ],
     },
     {
       id: "staged",
-      title: "A bounded, answerable pilot",
-      subtitle: "Useful service is earned through continued review.",
+      title: "A pilot with a verified recovery",
+      subtitle: "Requests are back with staff. Appeals have a budget.",
       icon: "◎",
       color: "#5eead4",
       priority: 20,
-      requiresFlags: ["pilot", "accountable", "tested-recovery"],
-      forbidsFlags: ["continue"],
+      requiresFlags: [
+        "pilot",
+        "accountable",
+        "tested-recovery",
+        "recovery-verified",
+      ],
       epilogue: [
         {
-          text: "In this fictional outcome, a small release boundary and rehearsed recovery limit exposure. Residents receive corrections and workers keep stop authority. This is a process for learning and repair, not proof that alignment is solved.",
+          text: "Staff can now trace and correct the false addresses. Local reviewers and residents will examine the findings before another release.",
         },
       ],
     },
     {
       id: "repair",
       title: "The long work of repair",
-      subtitle: "The incident is bounded; trust is not restored by a switch.",
+      subtitle: "The next release depends on the work still open",
       icon: "↶",
       color: "#fcd34d",
       priority: 0,
       epilogue: [
         {
-          text: "In this fictional outcome, the team contains the route and opens its decisions to scrutiny. Broad exposure or an unrehearsed recovery makes correction harder. Keep manual support and investigate before another expansion.",
+          text: "Staff need time to trace the affected requests and correct them. Keep public findings and the appeal route available while that work continues.",
         },
       ],
     },

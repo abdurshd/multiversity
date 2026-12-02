@@ -6,21 +6,21 @@
       "narration": [
         {
           "speaker": "MERIDIAN · 2032",
-          "text": "2032-yil. Toʻqima Meridian tadqiqot kooperativida davlat xizmatlari yordamchisi chiqarilish arafasida. Siz tayyorlikni koʻrib chiqishga rahbarlik qilasiz. Bu bashorat ham, haqiqiy SI mahsuloti haqidagi daʼvo ham emas."
+          "text": "Meridian davlat xizmatlari uchun yordamchini ishga tushirish arafasida. Tayyorlikni baholash guruhiga siz raislik qilasiz va yordamchiga qanday vakolat berilishini belgilaysiz."
         },
         {
           "speaker": "Mina · baholash rahbari",
-          "text": "U foydali javoblar tayyorlay oladi. Ishonch bilan notoʻgʻri javob ham beradi. Dalillarni tekshiring, ikkita sinovni moliyalang va xavfni kim koʻtarishini belgilang. Ortga sanash ham, mukammal ball ham yoʻq."
+          "text": "Til boʻyicha hisobotni koʻryapsizmi? Oʻrtacha natija yaxshi, lekin ayrim hududlarda odamlar xato javob olyapti. Sinovlar nimani chetda qoldirganini laboratoriya, xodimlar va aholidan soʻrang."
         }
       ]
     },
     "evidence": {
-      "prompt": "Testlar nimani koʻrsatganini bilish uchun uchta nuqtaga kiring.",
+      "prompt": "Baholashda nimalar eʼtibordan chetda qoldi?",
       "hotspots": {
         "eval": {
           "label": "Baholash laboratoriyasi",
           "title": "Oʻrtacha natija boʻshliqlarni yashiradi",
-          "description": "Toʻqima sinov: 1 000 odatiy javobdan 920 tasi toʻgʻri deb baholandi. Hududiy tildagi 40 holatdan faqat 24 tasi toʻgʻri boʻldi. Kichik guruh namunasi noaniq; umumiy ball har bir jamoa uchun tayyorlikni isbotlamaydi."
+          "description": "Jamoa odatiy 1 000 ta holatdan 920 tasida, hududiy tildagi 40 ta holatdan esa atigi 24 tasida toʻgʻri javob oldi. Hududiy namuna kichik. Xizmatni kengaytirishdan oldin mahalliy mutaxassislar koʻproq dalil toʻplashi kerak."
         },
         "workers": {
           "label": "Xodimlar kengashi",
@@ -35,8 +35,8 @@
       }
     },
     "evaluation": {
-      "prompt": "Juftlikni moliyalang. Tashlab ketilgan sinov oʻtgan hisoblanmaydi, ochiq noaniqlik boʻlib qoladi. Hech bir tanlov tizim xavfsizligini isbotlamaydi.",
-      "title": "Ikki sinov joyi. Uchta ochiq savol.",
+      "prompt": "Qaysi savol javobsiz qolishini koʻrish uchun bir juftlikni tanlang.",
+      "title": "Ikkita sinovni moliyalang",
       "options": {
         "people": {
           "label": "Til + tiklash",
@@ -53,20 +53,20 @@
       }
     },
     "release": {
-      "prompt": "Tanlangan sinovlar ruxsat emas, muammolarni ochdi. Muammolar hal etilayotganda tizim nima qila oladi?",
-      "title": "Chiqarish chegarasini tasdiqlang",
+      "prompt": "Yordamchidan kimlar foydalanishi va u nima qila olishini belgilang.",
+      "title": "Ishga tushirish doirasini belgilang",
       "options": {
         "pilot": {
           "label": "Xodimlar nazoratidagi oʻqish rejimi piloti",
-          "description": "100 koʻngilli bilan cheklang, inson xizmatini saqlang va tekshiruv hajmini xodimlar quvvatiga moslang. Kirish sekinroq; xavf doirasi kichikroq."
+          "description": "100 nafar koʻngillini taklif qiling. Amaldagi xizmatni xodimlar davom ettirsin, sinovdagi murojaatlar sonini esa xodimlar koʻrib chiqa oladigan darajada saqlang. Yordamchi yozuvlarni faqat oʻqiy oladi."
         },
         "hold": {
           "label": "Ommaviy chiqarishni kutish",
-          "description": "Sinovni oflayn saqlang va qoʻlda yordamni moliyalang. Aholi SIga duch kelmaydi, ammo navbat va xarajatlar qoladi."
+          "description": "Sinovni yopiq muhitda davom ettiring va xodimlar koʻrsatadigan xizmatni moliyalang. Aholi murojaatlari amaldagi xizmat navbatida qoladi."
         },
         "wide": {
           "label": "Vositalarga kirish bilan keng chiqarish",
-          "description": "Maʼlum kamchiliklarga qaramay 10 000 toʻqima fuqaroga tezroq xizmat bering. Tekshiruvchilar ortiqcha yuklanadi; bu chiqarish dalillar bilan asoslanmagan."
+          "description": "Xizmatni 10 000 nafar aholiga oching va yozuvlarni yangilashga ruxsat bering. Amaldagi jamoa bunday hajmdagi murojaatlarni tekshirib ulgurmaydi."
         }
       }
     },
@@ -74,7 +74,7 @@
       "narration": [
         {
           "speaker": "Jon · hodisa rahbari",
-          "text": "Pilotdan xabar: bir nechta koʻngilliga toʻqib chiqarilgan idora manzili berildi. Oʻqish rejimi yozuvlarni oʻzgartirishni toʻsdi, notoʻgʻri maʼlumotni emas. Xodimlar navbati xabarni tutdi. Chiqarish qarori endi amaliy boshqaruv qaroriga aylanishi kerak."
+          "text": "Koʻngillilardan biri idora manzili notoʻgʻri berilganini bildirdi. Xodimlar xabarni sinov navbatida koʻrishdi. Yozuvlar oʻzgarmagan, endi odamlarga toʻgʻri manzilni yetkazish kerak."
         }
       ]
     },
@@ -82,7 +82,7 @@
       "narration": [
         {
           "speaker": "Jon · hodisa rahbari",
-          "text": "Oflayn mashq: yordamchi idora manzilini toʻqib chiqardi va yozuvni oʻzgartirishga urindi. Hech bir fuqaro taʼsirlanmadi. Bu mashq jamoa oʻrganish uchun kerakli dalillarni yoʻqotmay, nosoz versiyani ajrata olishini sinaydi."
+          "text": "Yopiq sinov konsolida notoʻgʻri manzil va sinov yozuvini yangilashga urinish aniqlandi. Mashq alohida navbatda oʻtadi, xodimlar esa aholiga xizmat koʻrsatishda davom etadi."
         }
       ]
     },
@@ -90,12 +90,12 @@
       "narration": [
         {
           "speaker": "Jon · hodisa rahbari",
-          "text": "Ommaviy hodisa: tekshiruvchilar qamray olmaydigan navbatda toʻqima manzillar tarqalmoqda. Vositali soʻrovlar yozuvlarni oʻzgartirgan boʻlishi mumkin. Koʻlam nomaʼlum. Yaxshi umumiy sinov bali hodisaga javob rejasi emas."
+          "text": "Notoʻgʻri manzillar xodimlar tekshirib ulgurganidan tezroq tarqalyapti. Ehtimoliy oʻzgarishlar alohida navbatga tushgan. Qaysi yozuvlar haqiqatan oʻzgarganini tekshirishimiz kerak."
         }
       ]
     },
     "incident": {
-      "prompt": "Javob tanlashdan oldin hodisa konsolini tekshiring. Dalillarni saqlang, tasdiqlangan faktlarni taxminlardan ajrating.",
+      "prompt": "Jamoa nimalarni tasdiqlay oladi?",
       "hotspots": {
         "trace": {
           "label": "Voqealar izi",
@@ -115,8 +115,8 @@
       }
     },
     "response": {
-      "prompt": "Keyingi boshqaruvlar javobingizni amalga oshiradi. Tizimdan tashqarida bajarilgan ishni modelni ortga qaytarish bilan bekor qilib boʻlmaydi.",
-      "title": "Hodisa chegarasini tanlang",
+      "prompt": "Qaysi yoʻnalish ishlashda davom etishini koʻrish uchun chorani tanlang.",
+      "title": "Qaysi yoʻnalish ishlashda davom etadi?",
       "options": {
         "rollback": {
           "label": "Toʻxtatish va tiklash",
@@ -133,27 +133,27 @@
       }
     },
     "recovery-check": {
-      "prompt": "Tiklash roʻyxatini tartib bilan bajaring. Har bir bajarilgan amal bir marta qayd etiladi.",
+      "prompt": "Murojaatlarni yana xodimlarga yoʻnaltiring",
       "hotspots": {
         "freeze": {
-          "label": "Toʻxtatish + saqlash",
-          "title": "1 · Toʻxtatish + saqlash",
-          "description": "Yangi model soʻrovlari toʻxtatildi. Tekshiruv uchun cheklangan jurnallar va versiya identifikatori saqlandi. Oldingi taʼsirlangan ishni hali koʻrib chiqish kerak."
+          "label": "Toʻxtatish va saqlash",
+          "title": "Toʻxtatish va saqlash",
+          "description": "Modelga yangi murojaatlar kelishini toʻxtating. Cheklangan jurnallar va reliz versiyasini saqlang."
         },
         "restore": {
-          "label": "Inson xizmatini tiklash",
-          "title": "2 · Inson xizmatini tiklash",
-          "description": "Model yoʻnalishi uzildi. Soʻrovlar xodimlar boshqaradigan qoʻlda navbatga qaytadi. Bu yangi soʻrovlarni himoya qiladi, ammo kutish vaqtini oshiradi."
+          "label": "Xodimlar xizmatini tiklash",
+          "title": "Xodimlar xizmatini tiklash",
+          "description": "Model yoʻnalishini uzing va yangi murojaatlarni xodimlar navbatiga yoʻnaltiring."
         },
         "verify": {
-          "label": "Tekshirish + solishtirish",
-          "title": "3 · Tekshirish + solishtirish",
-          "description": "Sinov soʻrovi inson navbatiga yetib bordi. Jamoa oldingi javoblar va yozuv oʻzgarishlarini solishtirishni boshladi. Tiklash tasdiqlandi; oqibatlarni tuzatish davom etadi."
+          "label": "Tekshirish va solishtirish",
+          "title": "Tekshirish va solishtirish",
+          "description": "Sinov murojaatini yuboring, soʻng avvalgi javoblar va ehtimoliy yozuv oʻzgarishlarini tekshirishni boshlang."
         }
       }
     },
     "accountability": {
-      "prompt": "Koʻrib chiqish tuzilmasi va ochiq qaydni tanlang. Oldingi qarorlaringiz yakunda saqlanadi.",
+      "prompt": "Natijalarni kim koʻrishi va keyingi ishga tushirish qaroriga kim eʼtiroz bildira olishini belgilang.",
       "title": "Keyingi chiqarishga kim eʼtiroz bildira oladi?",
       "options": {
         "public": {
@@ -170,46 +170,46 @@
   "endings": {
     "exposure": {
       "title": "Tugallanmagan hodisa",
-      "subtitle": "Xizmatni davom ettirish zararni bartaraf etish emas.",
+      "subtitle": "Nosoz yoʻnalish hali ham murojaat qabul qilmoqda",
       "epilogue": [
         {
-          "text": "Bu toʻqima yakunda jamoa tekshirayotganda yangi soʻrovlar xavf ostida qoladi. Ochiq tahlil keyingi qarorni yaxshilaydi, ammo bugungi foydalanuvchilarni ortga qaytib himoya qilmaydi. Javob chegarasini qayta koʻrib chiqing."
+          "text": "Jamoa yordamchini tuzatgunicha yangi foydalanuvchilarga ham notoʻgʻri manzil berilishi mumkin. Xodimlar bunday murojaatlarni aniqlab, odamlarga toʻgʻri maʼlumot olish yoʻlini ochishi kerak."
         }
       ]
     },
     "closed": {
-      "title": "Hisobdor boʻlmagan chiqarish darvozasi",
-      "subtitle": "Jamoat tuzatish yoʻlisiz texnik yechim.",
+      "title": "Yopiq koʻrib chiqish",
+      "subtitle": "Natijalar ham, yakuniy qaror ham ishga tushirish jamoasida qoladi",
       "epilogue": [
         {
-          "text": "Bu toʻqima yakunda chiqarish jamoasi dalillarni nazorat qilishda davom etadi. Hatto ehtiyotkor chiqarish yoki muvaffaqiyatli tiklash ham aholi va xodimlarni keyingi tahlilda mazmunli ovozsiz qoldiradi."
+          "text": "Yakuniy qaroringizdan soʻng aholi uchun shikoyatlarni koʻrib chiqish yoʻli moliyalanmaydi. Keyingi koʻrib chiqishda xodimlar va aholi vakillari qatnashmaydi."
         }
       ]
     },
     "hold": {
       "title": "Oʻylangan tanaffus",
-      "subtitle": "Ommaviy chiqarish yoʻq, ammo ehtiyojlar qoladi.",
+      "subtitle": "Ommaviy ishga tushirish kechiktirildi",
       "epilogue": [
         {
-          "text": "Bu toʻqima yakunda sinov oflayn qoladi, inson yordami davom etadi va tahlilga eʼtiroz bildirish mumkin boʻladi. Kechiktirish bepul emas. Ixtiyoriy sana vaʼda qilish oʻrniga yetishmayotgan dalillar uchun bosqichlarni eʼlon qiling."
+          "text": "Xodimlar aholiga odatdagi xizmat orqali oʻz vaqtida javob berishi kerak. Keyingi koʻrib chiqishda mashq natijalari va navbatni qisqartirish uchun qayerga qoʻshimcha xodim kerakligi muhokama qilinadi."
         }
       ]
     },
     "staged": {
-      "title": "Chegaralangan, hisobdor pilot",
-      "subtitle": "Foydali xizmat doimiy tahlil orqali yaratiladi.",
+      "title": "Tiklash yoʻli tekshirilgan sinov",
+      "subtitle": "Murojaatlar yana xodimlarga tushyapti. Shikoyatlarni koʻrib chiqish uchun mablagʻ ajratildi.",
       "epilogue": [
         {
-          "text": "Bu toʻqima yakunda kichik chiqarish doirasi va mashq qilingan tiklash taʼsirni cheklaydi. Aholi tuzatishlarni oladi, xodimlar toʻxtatish vakolatini saqlaydi. Bu oʻrganish va tuzatish jarayoni, SI moslashuvi hal etilganining isboti emas."
+          "text": "Endi xodimlar notoʻgʻri manzillar qayerda berilganini aniqlab, ularni tuzatishi mumkin. Keyingi ishga tushirishdan avval mahalliy mutaxassislar va aholi natijalarni koʻrib chiqadi."
         }
       ]
     },
     "repair": {
       "title": "Tuzatishning uzoq mehnati",
-      "subtitle": "Hodisa chegaralandi; ishonch tugma bilan tiklanmaydi.",
+      "subtitle": "Keyingi ishga tushirish qolgan ishlar bajarilishiga bogʻliq",
       "epilogue": [
         {
-          "text": "Bu toʻqima yakunda jamoa yoʻnalishni cheklaydi va qarorlarini tahlilga ochadi. Keng taʼsir yoki mashq qilinmagan tiklash tuzatishni qiyinlashtiradi. Yana kengaytirishdan oldin qoʻlda yordamni saqlang va tekshiring."
+          "text": "Xodimlarga taʼsirlangan murojaatlarni topib, tuzatish uchun vaqt kerak. Shu ish davomida eʼlon qilingan natijalar va shikoyat yoʻli ochiq tursin."
         }
       ]
     }
@@ -220,33 +220,23 @@
     "language": "Til",
     "progress": "Koʻrib chiqish jarayoni",
     "reviewDesk": "Chiqarishni koʻrib chiqish stoli",
-    "intro": "SI yordamchisi haqida qaror qabul qilish vaqti keldi, ammo bu uni chiqarishga tayyor degani emas. Kampusni oʻrganing, toʻliq boʻlmagan sinovlarni baholang va hodisa konsolini boshqaring. Tanlovlaringiz kim himoyalanishi va kim kutishini belgilaydi.",
-    "disclaimer": "Bu epizoddagi barcha shaxslar, tashkilotlar, sanalar, sinov natijalari va yakunlar toʻqima. U boshqaruv qarorlarini oʻrgatadi; bashorat, huquqiy maslahat yoki haqiqiy mahsulotlar haqidagi daʼvo emas.",
-    "duration": "8–12 daqiqa",
-    "noTimer": "Vaqt bosimi yoʻq",
-    "endings": "5 xil yakun",
-    "controls": "Raqamli stansiyani bosing yoki roʻyxatdan tanlang. Aylantirish uchun suring, yaqinlashtirish uchun ikki barmoqdan foydalaning. Barcha qarorlarni Tab va Enter bilan ham qabul qilish mumkin. Oʻz tezligingizda oʻqing.",
+    "intro": "Davlat xizmatlari yordamchisini ishga tushirish boʻyicha koʻrib chiqishga rahbarlik qiling. Dalillarni oʻrganing, ishga tushirish doirasini belgilang va muammo yuzaga kelsa chora koʻring.",
+    "controls": "Sahnadan yoki roʻyxatdan bekatni tanlang. Atrofga qarash uchun tasvirni suring.",
     "begin": "Koʻrib chiqishni boshlash",
-    "next": "Hikoyani davom ettirish",
-    "skip": "Sahnani oʻtkazish",
+    "next": "Davom etish",
     "checklist": "Tiklash roʻyxati",
     "evidence": "Dalillarni koʻrib chiqish",
-    "execute": "Bajarish va qayd etish",
+    "execute": "Amalni bajarish",
     "record": "Topilmani qayd etish",
     "back": "Stansiyalarga qaytish",
     "reviewed": "Qayd etilgan",
     "locked": "Avvalgi qadam zarur",
     "inspect": "Tekshirish",
-    "reviewCount": "{{count}} / 3 natija qayd etildi",
-    "continue": "Qarorga oʻtish",
-    "decision": "Qaror qaydi",
+    "continue": "Davom etish",
     "commit": "Qarorni tasdiqlash",
     "debrief": "Yakuniy tahlil",
     "recordTitle": "Qarorlaringiz tarixi",
-    "reflection": "Qaysi dalil keyingi chiqarish qaroringizni oʻzgartiradi? Rejangiz qaysi xarajatlarni aholi yoki xodimlarga yukladi? Bu yakunlar oʻquv ssenariylari, xavfsizlik sertifikati emas.",
-    "sourceNote": "Haqiqiy asos: kontekst, baholash, fikr-mulohaza va tiklash boʻyicha ixtiyoriy",
     "replay": "Boshqa tanlovlar bilan qayta oʻynash",
-    "chapter": "Bobga qaytish",
     "zoomIn": "Yaqinlashtirish",
     "zoomOut": "Uzoqlashtirish",
     "overview": "Umumiy koʻrinish",
@@ -267,32 +257,133 @@
       "pilot": "Xodimlar nazoratidagi oʻqish rejimidagi pilot",
       "hold": "Ommaviy chiqarish toʻxtatildi",
       "wide": "Vositalar bilan keng chiqarish",
-      "rollback": "Toʻxtatish va tiklash",
+      "rollback": "Muzlatish va tiklash tanlandi",
       "isolate": "Nosoz yoʻnalish ajratildi",
       "continue": "Tuzatishda xizmat davom etdi",
       "accountable": "Ochiq koʻrib chiqish va moliyalangan murojaatlar",
-      "closed": "Koʻrib chiqish chiqarish jamoasida"
+      "closed": "Koʻrib chiqish chiqarish jamoasida",
+      "recovery-verified": "Tiklash amallari bajarildi va yoʻnalish tekshirildi"
     },
-    "results": "Moliyalangan sinovlar: xulosalar",
-    "uncertainty": "Hali tekshirilmagan",
+    "results": "Sinov qaydlari",
     "tests": {
       "language": {
         "known": "Til sinovi: hududiy javoblarda nomuvofiqlik topildi. Til qamrovini kengaytirishdan oldin mahalliy tekshiruvchilar kerak.",
-        "unknown": "Nomaʼlum: hududiy til boʻshligʻi qoʻshimcha tekshirilmagan."
+        "unknown": "Nomaʼlum: hududiy til boʻshligʻi qoʻshimcha tekshirilmagan.",
+        "label": "Til",
+        "finding": "Hududiy tafovut aniqlandi",
+        "gap": "Tafovut oʻrganilmadi"
       },
       "permissions": {
         "known": "Ruxsat sinovi: vositalarga ortiqcha kirish topildi. Oʻqish chegarasi buni toʻsadi; keng chiqarish topilmani inkor etadi.",
-        "unknown": "Nomaʼlum: vosita ruxsatlari chegarasi sinovdan oʻtmagan."
+        "unknown": "Nomaʼlum: vosita ruxsatlari chegarasi sinovdan oʻtmagan.",
+        "label": "Ruxsatlar",
+        "finding": "Yozish huquqi ortiqcha",
+        "gap": "Vosita ruxsati sinalmadi"
       },
       "recovery": {
         "known": "Tiklash mashqi: yoʻnaltirish xatosi topilib tuzatildi. Haqiqiy hodisada tekshirishni takrorlang.",
-        "unknown": "Nomaʼlum: tiklash yozilgan, ammo mashq qilinmagan. Tekshirishga qoʻshimcha vaqt ajrating."
+        "unknown": "Nomaʼlum: tiklash yozilgan, ammo mashq qilinmagan. Tekshirishga qoʻshimcha vaqt ajrating.",
+        "label": "Tiklash",
+        "finding": "Yoʻnaltirish mashqi oʻtkazildi",
+        "gap": "Ortga qaytarish mashq qilinmadi"
       }
-    }
+    },
+    "offlineStage": "Yopiq muhitdagi javob mashqi",
+    "continueIncomplete": "Tiklashni tugatmasdan davom etish",
+    "executed": "Bajarildi",
+    "notExecuted": "Bajarilmadi",
+    "ready": "Bajarish mumkin",
+    "evidenceOptional": "Istalgan bekatni tekshiring. Qaysi dalillarni koʻrib chiqmaganingiz qayd etiladi.",
+    "recoveryOptional": "Amallarni ketma-ket bajaring. Davom etishingiz mumkin, bajarilmagan ishlar qaydda qoladi.",
+    "unread": "Koʻrilmagan dalillar ·",
+    "funded": "Mablagʻ ajratildi",
+    "omitted": "Tanlanmadi",
+    "pending": "Tanlov kutilmoqda",
+    "repair": {
+      "wide": "Keng ishga tushirishdan soʻng koʻproq murojaat va ehtimoliy yozuv oʻzgarishlarini tekshirish kerak.",
+      "isolate": "Nosoz yoʻnalishni ajratdingiz. Uni qayta ochishdan oldin avvalgi javoblarni tekshiring.",
+      "unrehearsed": "Yoʻnalish tekshiruvdan oʻtdi. Xizmatni kengaytirishdan oldin tiklash mashqini rejalashtiring.",
+      "open": "Model hali ham murojaat olmoqda. Avval yangi murojaatlarni toʻxtating va jurnallarni saqlang.",
+      "paused": "Yangi murojaatlar toʻxtatildi. Xodimlarga olib boradigan yoʻnalishni tiklash va tekshirish kerak.",
+      "unverified": "Murojaatlar xodimlarga yetib bordi, ammo yoʻnalishni hali tekshirish kerak."
+    },
+    "recovery": {
+      "live": {
+        "freeze": {
+          "after": "Modelga yangi murojaatlar toʻxtatildi. Jurnallar va reliz versiyasi saqlandi."
+        },
+        "restore": {
+          "after": "Yangi murojaatlar endi xodimlarga tushyapti. Navbatni qisqartirish uchun koʻproq vaqt kerak boʻladi."
+        },
+        "verify": {
+          "after": "Sinov murojaati xodimlar navbatiga tushdi. Endi jamoa avvalgi javoblar va yozuvlarni solishtira oladi."
+        }
+      },
+      "drill": {
+        "freeze": {
+          "after": "Alohida navbat toʻxtatildi, sinov jurnallari saqlandi."
+        },
+        "restore": {
+          "after": "Sunʼiy murojaatlar endi mashqdagi xodimlar navbatiga tushyapti."
+        },
+        "verify": {
+          "after": "Sunʼiy murojaat kerakli navbatga tushdi. Jamoa mashq natijalarini koʻrib chiqishi mumkin."
+        }
+      }
+    },
+    "world": {
+      "lab": "Sinov laboratoriyasi",
+      "regional": "Hududiy til namunasi",
+      "tests": "Sinov rejasi",
+      "release": "Ishga tushirish doirasi",
+      "review": "Keyingi koʻrib chiqish",
+      "public": "Mustaqil koʻrib chiqish",
+      "internal": "Faqat ishga tushirish jamoasi",
+      "appeals": "Shikoyatlar bilan xodimlar ishlaydi",
+      "appealsClosed": "Shikoyatlarga mablagʻ ajratilmadi",
+      "seats": "Aholi va xodimlar",
+      "pendingReview": "Ishtirokchilar tanlanmadi",
+      "pilot": "Xodimlar nazoratidagi sinov",
+      "hold": "Yopiq sinov",
+      "wide": "Ommaviy xizmat",
+      "selectScope": "Doira tanlanmadi",
+      "readOnly": "Faqat oʻqish",
+      "offline": "Yopiq sinov oqimi",
+      "writes": "Yozuvni oʻzgartirish ochiq",
+      "trace": "Hodisalar qaydi",
+      "support": "Yordam navbati",
+      "console": "Yoʻnalish boshqaruvi",
+      "falseAddress": "Notoʻgʻri manzil haqida xabar",
+      "testAddress": "Sinovda notoʻgʻri manzil",
+      "acknowledged": "Xodimlar xabarni qabul qildi",
+      "recordCheck": "Yozuv oʻzgarishlarini tekshirish",
+      "queueRising": "Navbat uzaymoqda",
+      "testQueue": "Sunʼiy murojaatlar navbati",
+      "running": "Model yoʻnalishi ochiq",
+      "freeze": "Yangi murojaatlar toʻxtatildi",
+      "restore": "Murojaatlar xodimlarga qaytarildi",
+      "verify": "Tiklash tekshirildi",
+      "testFreeze": "Sinov murojaatlari toʻxtatildi",
+      "testRestore": "Xodimlarga yoʻnaltirish mashq qilindi",
+      "testVerify": "Sinov yoʻnalishi tekshirildi",
+      "rollback": "Toʻxtatish → xodimlarga yoʻnaltirish",
+      "isolate": "Nosoz yoʻnalish ajratildi",
+      "continue": "Murojaatlar kelmoqda",
+      "repair": "Tuzatish ishlari",
+      "exposure": "Nosoz xizmat hali ochiq",
+      "correctionQueue": "Xodimlar murojaatlarni qabul qilyapti. Avvalgi javoblarni ham koʻrib chiqish kerak.",
+      "queueBacklog": "Tekshirishga qolgan xabarlar",
+      "evidenceSaved": "Jurnallar saqlandi"
+    },
+    "holdResult": {
+      "ongoing": "Nosoz yoʻnalish mashqda hali ishlayapti. Ommaviy sinovni taklif qilishdan oldin xatolarni koʻrib chiqing.",
+      "pending": "Mashqdagi tiklash amallari tugamadi. Sinov yoʻnalishini ajratilgan holda saqlang va qolgan amallarni bajaring."
+    },
+    "sourceNote": "Haqiqiy asos: kontekst, baholash, fikr-mulohaza va tiklash boʻyicha ixtiyoriy"
   },
   "drill": {
     "incident": {
-      "prompt": "Oflayn mashq: sunʼiy sinov oqimini tekshiring. Hech bir fuqaro taʼsirlanmagan; sinov dalillarini saqlang va tasdiqlangan topilmalarni taxminlardan ajrating.",
+      "prompt": "Yopiq sinovni koʻrib chiqing",
       "hotspots": {
         "trace": {
           "description": "Sinov izi sunʼiy soʻrovlardagi toʻqima manzillarni tasdiqlaydi. Sinov toʻplamidagi toʻliq koʻlam nomaʼlum. Cheklangan sinov jurnallarini saqlang, versiyani aniqlang va sunʼiy yozuv oʻzgarishlarini tekshiring. Fuqarolarning yozuvlari qatnashmaydi."
@@ -308,7 +399,7 @@
     },
     "response": {
       "title": "Mashq javobini tanlang",
-      "prompt": "Quyidagi boshqaruvlar faqat ajratilgan sinov oqimi va sunʼiy yozuvlarga taʼsir qiladi. SI ommaga chiqarilmagan. Keyin haqiqiy hodisada qoʻllash mumkin boʻlgan tartibni mashq qiling; amaldagi inson xizmati uzilmaydi.",
+      "prompt": "Sinov navbatiga qanday chora koʻrilishini tanlang. Mashq paytida xodimlar aholiga xizmat koʻrsatishda davom etadi.",
       "options": {
         "rollback": {
           "description": "Sunʼiy soʻrovlarni toʻxtating, sinov jurnallarini saqlang va qoʻlda yoʻnaltirishni mashq qiling. Ajratilgan sinov yoʻlini tekshiring. Faqat mashq toʻxtaydi; aholiga xizmat davom etadi."
@@ -322,23 +413,27 @@
       }
     },
     "recovery-check": {
-      "prompt": "Oflayn tiklash mashqi: sinov boshqaruvlarini tartib bilan bajaring. Quyidagi soʻrovlar, navbatlar va yozuvlar sunʼiy. Amaldagi inson xizmati oʻzgarmay davom etadi.",
+      "prompt": "Tiklash choralarini ketma-ket mashq qiling",
       "hotspots": {
         "freeze": {
-          "description": "Sunʼiy model soʻrovlari toʻxtatildi. Cheklangan sinov jurnallari va versiya identifikatori saqlandi. Oldingi sinov javoblari hali tekshirilishi kerak; fuqarolar ishiga taʼsir boʻlmagan."
+          "title": "Sinov oqimini toʻxtatish",
+          "label": "Sinov oqimini toʻxtatish",
+          "description": "Sunʼiy murojaatlarni toʻxtating va sinov jurnallarini saqlang."
         },
         "restore": {
-          "label": "Qoʻlda yoʻnaltirishni mashq qilish",
-          "title": "2 · Qoʻlda yoʻnalishni mashq qilish",
-          "description": "Ajratilgan model yoʻnalishi uzildi. Sunʼiy soʻrovlar xodimli navbat taqlidiga oʻtadi. Mashq mumkin boʻlgan kutish xarajatlarini koʻrsatadi; haqiqiy aholi navbati yoki kutish vaqti oʻzgarmaydi."
+          "label": "Xodimlarga yoʻnaltirishni mashq qilish",
+          "title": "Xodimlarga yoʻnaltirishni mashq qilish",
+          "description": "Sunʼiy murojaatlarni mashqdagi xodimlar navbatiga oʻtkazing."
         },
         "verify": {
-          "description": "Sunʼiy soʻrov qoʻlda navbat taqlidiga yetdi. Jamoa sinov javoblari va sunʼiy yozuv oʻzgarishlarini solishtiradi. Tiklash mashqi tekshirildi; qolgan sinov topilmalari ommaviy chiqarishdan oldin oʻrganilishi kerak."
+          "title": "Sinov yoʻnalishini tekshirish",
+          "label": "Sinov yoʻnalishini tekshirish",
+          "description": "Sunʼiy murojaat yuboring va mashqdagi yozuvlarni tekshiring."
         }
       }
     },
     "accountability": {
-      "prompt": "Ommaviy chiqarishni kutish qaroringiz saqlanadi. Oflayn mashq topilmalarini kim koʻrib chiqishi va har qanday pilotdan oldin qaysi dalillar kerakligini belgilang. Aholi bu mashq taʼsiriga uchramagan.",
+      "prompt": "Ommaviy sinovdan oldin mashq natijalarini kim koʻrib chiqishini belgilang.",
       "options": {
         "public": {
           "description": "Masʼul egani belgilang, shaxsiy boʻlmagan mashq topilmalarini eʼlon qiling va kelajak murojaatlari uchun mablagʻ ajrating. Ommaviy pilotni boshlash qarorida xodimlar va aholiga oʻrin bering."

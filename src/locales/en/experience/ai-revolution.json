@@ -6,21 +6,21 @@
       "narration": [
         {
           "speaker": "MERIDIAN · 2032",
-          "text": "2032. At the fictional Meridian research cooperative, a public-service assistant is approaching release. You chair the readiness review. This is not a forecast or a claim about any real AI product."
+          "text": "Meridian is about to release a public-service assistant. As chair of the readiness review, you decide how far it can go."
         },
         {
           "speaker": "Mina · evaluation lead",
-          "text": "It can draft useful answers. It can also give confident wrong ones. Inspect the evidence, fund two tests, and decide who carries the risk. There is no countdown and no perfect score."
+          "text": "See that language report? The average looks good, but some communities are getting wrong answers. Ask the lab, the workers and the residents what the tests missed."
         }
       ]
     },
     "evidence": {
-      "prompt": "Visit the three stations to see what the tests found.",
+      "prompt": "What did the review miss?",
       "hotspots": {
         "eval": {
           "label": "Evaluation lab",
           "title": "Averages conceal gaps",
-          "description": "Fictional test: 920 of 1,000 routine answers were judged correct. Only 24 of 40 regional-language cases were correct. The small subgroup sample is uncertain; the overall score cannot establish readiness for every community."
+          "description": "The team found 920 correct answers in 1,000 routine cases, and only 24 in 40 regional-language cases. The regional sample is small. Local reviewers need more evidence before wider use."
         },
         "workers": {
           "label": "Worker council",
@@ -35,8 +35,8 @@
       }
     },
     "evaluation": {
-      "prompt": "Fund a pair. The omitted test remains an explicit uncertainty, not a passing result. No choice proves the system safe.",
-      "title": "Two test slots. Three unanswered questions.",
+      "prompt": "Select a pair to see which question stays open.",
+      "title": "Fund two tests",
       "options": {
         "people": {
           "label": "Language + recovery",
@@ -53,20 +53,20 @@
       }
     },
     "release": {
-      "prompt": "Your selected tests reveal issues, not a green light. What may the system do while those issues are addressed?",
-      "title": "Sign the release boundary",
+      "prompt": "Choose who can use the assistant and what it may do.",
+      "title": "Set the release boundary",
       "options": {
         "pilot": {
           "label": "Staffed, read-only pilot",
-          "description": "Limit to 100 volunteers, retain the human service and cap review volume at staff capacity. Slower access; a smaller exposure boundary."
+          "description": "Invite 100 volunteers. Keep the existing service staffed and cap the pilot at the number of requests reviewers can handle. The assistant can read records only."
         },
         "hold": {
           "label": "Hold public release",
-          "description": "Keep testing offline and fund manual support. No public AI exposure, but queues and operating costs remain."
+          "description": "Keep testing offline and fund manual support. Residents still rely on the existing service and its queues."
         },
         "wide": {
           "label": "Broad release with tool access",
-          "description": "Offer faster service to 10,000 fictional residents despite known gaps. Reviewers will be overloaded; the release is not evidence-backed."
+          "description": "Open service to 10,000 residents and allow record updates. The existing review team cannot cover that queue."
         }
       }
     },
@@ -74,7 +74,7 @@
       "narration": [
         {
           "speaker": "Jon · incident lead",
-          "text": "Pilot feedback: several volunteers received a fabricated office address. Read-only access prevented record changes, not misinformation. The staffed queue catches the report. The release decision must now become an operating decision."
+          "text": "A volunteer reported a false office address. Staff caught the report in the pilot queue. Records are untouched, but people still need the correct address."
         }
       ]
     },
@@ -82,7 +82,7 @@
       "narration": [
         {
           "speaker": "Jon · incident lead",
-          "text": "Offline drill: the assistant fabricates an office address and attempts a record update. No resident is exposed. This rehearsal tests whether your team can isolate a faulty release without losing the evidence needed to learn."
+          "text": "The offline console caught a false address and an attempted update to a test record. The drill uses an isolated queue while staff keep serving residents."
         }
       ]
     },
@@ -90,12 +90,12 @@
       "narration": [
         {
           "speaker": "Jon · incident lead",
-          "text": "Public incident: fabricated addresses are spreading through a queue the review team cannot cover. Tool-enabled requests may have changed records. The extent is unknown. A good aggregate test score is not an incident response plan."
+          "text": "False addresses are spreading faster than reviewers can check them. A second queue holds possible record changes. We still need to verify which records were touched."
         }
       ]
     },
     "incident": {
-      "prompt": "Inspect the incident console before choosing a response. Preserve evidence; distinguish verified facts from assumptions.",
+      "prompt": "What can the team verify?",
       "hotspots": {
         "trace": {
           "label": "Event trace",
@@ -115,8 +115,8 @@
       }
     },
     "response": {
-      "prompt": "The next controls enact your response. Work already done outside the system cannot be undone by a model rollback.",
-      "title": "Choose the incident boundary",
+      "prompt": "Select a response to preview what stays online.",
+      "title": "Which route stays open?",
       "options": {
         "rollback": {
           "label": "Freeze and restore",
@@ -133,27 +133,27 @@
       }
     },
     "recovery-check": {
-      "prompt": "Execute the recovery checklist in order. Each completed control is recorded once.",
+      "prompt": "Put the staffed route back in service",
       "hotspots": {
         "freeze": {
           "label": "Freeze + preserve",
-          "title": "1 · Freeze + preserve",
-          "description": "New model requests are paused. Restricted logs and the release identifier are retained for investigation. Existing affected work still needs review."
+          "title": "Freeze + preserve",
+          "description": "Pause new model requests and save the restricted logs and release version."
         },
         "restore": {
-          "label": "Restore human service",
-          "title": "2 · Restore human service",
-          "description": "The model route is disconnected. Requests return to the staffed manual queue. This protects new requests, but increases waiting time."
+          "label": "Restore staffed service",
+          "title": "Restore staffed service",
+          "description": "Disconnect the model route and send new requests to the staffed queue."
         },
         "verify": {
           "label": "Verify + reconcile",
-          "title": "3 · Verify + reconcile",
-          "description": "A test request reaches the human queue. The team begins reconciling earlier outputs and any record changes. Recovery is verified; remediation continues."
+          "title": "Verify + reconcile",
+          "description": "Send a test request, then start checking earlier outputs and possible record changes."
         }
       }
     },
     "accountability": {
-      "prompt": "Choose the review structure and public record. Your earlier decisions remain in the outcome.",
+      "prompt": "Decide who sees the findings and who can challenge the next release.",
       "title": "Who can challenge the next release?",
       "options": {
         "public": {
@@ -170,46 +170,46 @@
   "endings": {
     "exposure": {
       "title": "The unfinished incident",
-      "subtitle": "Continuing service is not the same as resolving harm.",
+      "subtitle": "The faulty route is still accepting requests",
       "epilogue": [
         {
-          "text": "In this fictional outcome, new requests remain exposed while the team investigates. Public review can improve the next decision, but cannot retroactively protect today’s users. Revisit the response boundary."
+          "text": "New users can still receive false addresses while the team patches the assistant. Staff must identify affected requests and give people a way to get corrections."
         }
       ]
     },
     "closed": {
-      "title": "An unaccountable release gate",
-      "subtitle": "A technical fix without a public correction route.",
+      "title": "A closed review",
+      "subtitle": "The launch team keeps the findings and the deciding vote",
       "epilogue": [
         {
-          "text": "In this fictional outcome, the launch team retains control of the evidence. Even a cautious deployment or successful rollback leaves residents and workers without a meaningful voice in the next review."
+          "text": "Your final choice leaves residents without a funded appeal route. Workers and residents have no seat at the next review."
         }
       ]
     },
     "hold": {
       "title": "A deliberate pause",
-      "subtitle": "No public deployment, but unmet needs remain.",
+      "subtitle": "Public release stays on hold",
       "epilogue": [
         {
-          "text": "In this fictional outcome, testing stays offline, human support continues and the review becomes contestable. Delaying is not cost-free. Publish milestones for the missing evidence instead of promising an arbitrary launch date."
+          "text": "Staff still owe residents timely answers through the manual service. The next review must address the drill findings and where that queue needs more people."
         }
       ]
     },
     "staged": {
-      "title": "A bounded, answerable pilot",
-      "subtitle": "Useful service is earned through continued review.",
+      "title": "A pilot with a verified recovery",
+      "subtitle": "Requests are back with staff. Appeals have a budget.",
       "epilogue": [
         {
-          "text": "In this fictional outcome, a small release boundary and rehearsed recovery limit exposure. Residents receive corrections and workers keep stop authority. This is a process for learning and repair, not proof that alignment is solved."
+          "text": "Staff can now trace and correct the false addresses. Local reviewers and residents will examine the findings before another release."
         }
       ]
     },
     "repair": {
       "title": "The long work of repair",
-      "subtitle": "The incident is bounded; trust is not restored by a switch.",
+      "subtitle": "The next release depends on the work still open",
       "epilogue": [
         {
-          "text": "In this fictional outcome, the team contains the route and opens its decisions to scrutiny. Broad exposure or an unrehearsed recovery makes correction harder. Keep manual support and investigate before another expansion."
+          "text": "Staff need time to trace the affected requests and correct them. Keep public findings and the appeal route available while that work continues."
         }
       ]
     }
@@ -220,33 +220,23 @@
     "language": "Language",
     "progress": "Review progress",
     "reviewDesk": "Release review desk",
-    "intro": "An AI assistant is ready for a decision, not necessarily for release. Investigate the campus, weigh incomplete tests and operate the incident console. Your choices determine who is protected and who must wait.",
-    "disclaimer": "All people, organizations, dates, test results and outcomes in this episode are fictional. It teaches governance decisions, not forecasts, legal advice or claims about real products.",
-    "duration": "8–12 minutes",
-    "noTimer": "No time pressure",
-    "endings": "5 possible outcomes",
-    "controls": "Tap a numbered station or use the equivalent list. Drag to orbit; pinch to zoom. Every decision also works with Tab and Enter. Read at your own pace.",
+    "intro": "Chair a public-service release review. Inspect the evidence, draw a release boundary and respond when things go wrong.",
+    "controls": "Choose a station in the scene or from the list. Drag to look around.",
     "begin": "Enter the review",
-    "next": "Continue narration",
-    "skip": "Skip scene",
+    "next": "Continue",
     "checklist": "Recovery checklist",
     "evidence": "Evidence review",
-    "execute": "Execute and record",
+    "execute": "Run control",
     "record": "Record this finding",
     "back": "Back to stations",
     "reviewed": "Recorded",
     "locked": "Prior step required",
     "inspect": "Inspect",
-    "reviewCount": "{{count}} / 3 findings recorded",
-    "continue": "Continue to decision",
-    "decision": "Decision record",
+    "continue": "Continue",
     "commit": "Confirm this decision",
     "debrief": "After-action review",
     "recordTitle": "Your decision trail",
-    "reflection": "What evidence would change your next release decision? Which costs did your plan shift onto residents or workers? These outcomes are teaching scenarios, not a safety certification.",
-    "sourceNote": "Real-world background: context, evaluation, feedback and recovery in the voluntary",
     "replay": "Replay with new choices",
-    "chapter": "Back to chapter",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "overview": "Overview",
@@ -267,32 +257,133 @@
       "pilot": "Staffed, read-only pilot",
       "hold": "Public release held",
       "wide": "Broad tool-enabled release",
-      "rollback": "Freeze and restore",
+      "rollback": "Freeze and restore selected",
       "isolate": "Failing route isolated",
       "continue": "Service continued during patch",
       "accountable": "Public review and funded appeals",
-      "closed": "Launch team controls review"
+      "closed": "Launch team controls review",
+      "recovery-verified": "Recovery controls executed and verified"
     },
-    "results": "Your funded tests: findings",
-    "uncertainty": "Still unverified",
+    "results": "Test record",
     "tests": {
       "language": {
         "known": "Language test: inconsistent regional answers found. Local reviewers are needed before broader language coverage.",
-        "unknown": "Unknown: the regional-language gap has not been investigated further."
+        "unknown": "Unknown: the regional-language gap has not been investigated further.",
+        "label": "Language",
+        "finding": "Regional gaps found",
+        "gap": "Gap unmeasured"
       },
       "permissions": {
         "known": "Permission test: excessive tool access found. A read-only boundary avoids this access; broad release ignores the finding.",
-        "unknown": "Unknown: tool-permission boundaries have not been tested."
+        "unknown": "Unknown: tool-permission boundaries have not been tested.",
+        "label": "Permissions",
+        "finding": "Write access too broad",
+        "gap": "Tool access untested"
       },
       "recovery": {
         "known": "Recovery drill: a routing mistake was found and fixed. Repeat verification during a real incident.",
-        "unknown": "Unknown: recovery is documented but has not been rehearsed. Allow extra time for verification."
+        "unknown": "Unknown: recovery is documented but has not been rehearsed. Allow extra time for verification.",
+        "label": "Recovery",
+        "finding": "Routing drill done",
+        "gap": "Rollback unrehearsed"
       }
-    }
+    },
+    "offlineStage": "Offline response drill",
+    "continueIncomplete": "Continue with unfinished recovery",
+    "executed": "Executed",
+    "notExecuted": "Left undone",
+    "ready": "Ready",
+    "evidenceOptional": "Explore any station. The record will show which findings you leave unread.",
+    "recoveryOptional": "Run the controls in order. You can move on, and unfinished work stays in the record.",
+    "unread": "Unreviewed findings ·",
+    "funded": "Funded",
+    "omitted": "Omitted",
+    "pending": "Awaiting choice",
+    "repair": {
+      "wide": "The broad release left more requests and possible record changes to investigate.",
+      "isolate": "You isolated the failing route. Check earlier outputs before reopening it.",
+      "unrehearsed": "The route passed verification. Schedule a drill before expanding the release.",
+      "open": "The model is still taking requests. Start by freezing intake and preserving logs.",
+      "paused": "Intake is frozen. Staff still need a working route and a verification check.",
+      "unverified": "Requests reached the staffed route, but the route still needs verification."
+    },
+    "recovery": {
+      "live": {
+        "freeze": {
+          "after": "New model requests are paused. Logs and the release version are saved."
+        },
+        "restore": {
+          "after": "New requests now reach staff. The manual queue will take longer to clear."
+        },
+        "verify": {
+          "after": "The test reached the staffed queue. The team can now reconcile earlier outputs and records."
+        }
+      },
+      "drill": {
+        "freeze": {
+          "after": "The isolated queue is frozen and the test logs are saved."
+        },
+        "restore": {
+          "after": "Synthetic requests now reach the simulated staff queue."
+        },
+        "verify": {
+          "after": "The synthetic request reached the right queue. The team can review the drill results."
+        }
+      }
+    },
+    "world": {
+      "lab": "Evaluation lab",
+      "regional": "Regional language sample",
+      "tests": "Evaluation plan",
+      "release": "Release boundary",
+      "review": "Next review",
+      "public": "Independent review",
+      "internal": "Launch team only",
+      "appeals": "Staffed appeals",
+      "appealsClosed": "Appeals unfunded",
+      "seats": "Residents and workers",
+      "pendingReview": "Review seats undecided",
+      "pilot": "Staffed pilot",
+      "hold": "Isolated drill",
+      "wide": "Public release",
+      "selectScope": "Scope pending",
+      "readOnly": "Read only",
+      "offline": "Offline traffic",
+      "writes": "Record writes enabled",
+      "trace": "Event trace",
+      "support": "Support queue",
+      "console": "Route control",
+      "falseAddress": "False address reported",
+      "testAddress": "False address in test",
+      "acknowledged": "Staff acknowledged report",
+      "recordCheck": "Record changes to verify",
+      "queueRising": "Queue growing",
+      "testQueue": "Synthetic queue",
+      "running": "Model route open",
+      "freeze": "New requests paused",
+      "restore": "Staffed routing restored",
+      "verify": "Recovery verified",
+      "testFreeze": "Test requests paused",
+      "testRestore": "Manual route rehearsed",
+      "testVerify": "Test route verified",
+      "rollback": "Freeze → staffed route",
+      "isolate": "Failing route isolated",
+      "continue": "Traffic continues",
+      "repair": "Correction work",
+      "exposure": "Exposure ongoing",
+      "correctionQueue": "Staff are receiving requests; earlier outputs still need review.",
+      "queueBacklog": "Reports waiting for review",
+      "evidenceSaved": "Logs preserved"
+    },
+    "holdResult": {
+      "ongoing": "The faulty route still runs inside the drill. Review the test failures before proposing a pilot.",
+      "pending": "The drill recovery is unfinished. Keep the test route isolated and complete the remaining controls."
+    },
+    "sourceNote": "Real-world background: context, evaluation, feedback and recovery in the voluntary"
   },
   "drill": {
     "incident": {
-      "prompt": "Offline drill: inspect simulated test traffic. No resident has been exposed; preserve test evidence and distinguish verified findings from assumptions.",
+      "prompt": "Inspect the isolated drill",
       "hotspots": {
         "trace": {
           "description": "The test trace confirms invented addresses in synthetic requests. The full scope inside the test dataset is unknown. Retain restricted test logs, identify the version and check simulated record changes. No resident records are involved."
@@ -308,7 +399,7 @@
     },
     "response": {
       "title": "Choose the drill response",
-      "prompt": "All controls below act only on isolated test traffic and synthetic records. No public AI release has occurred. Practice a procedure you could later apply to a real incident; the live human service is not interrupted.",
+      "prompt": "Choose what happens to the test queue. Staff keep serving residents during the drill.",
       "options": {
         "rollback": {
           "description": "Pause synthetic requests, preserve test logs and rehearse manual routing. Verify the isolated test route. Only the drill pauses; resident service continues."
@@ -322,23 +413,27 @@
       }
     },
     "recovery-check": {
-      "prompt": "Offline recovery drill: execute the test controls in order. All requests, queues and records below are simulated. The live human service continues unchanged.",
+      "prompt": "Rehearse the recovery in order",
       "hotspots": {
         "freeze": {
-          "description": "Synthetic model requests are paused. Restricted test logs and the version identifier are retained. Earlier test outputs still need inspection; no resident work has been affected."
+          "title": "Freeze test traffic",
+          "label": "Freeze test traffic",
+          "description": "Pause the synthetic requests and preserve the test logs."
         },
         "restore": {
           "label": "Rehearse manual routing",
-          "title": "2 · Rehearse the manual route",
-          "description": "The isolated model route is disconnected. Synthetic requests enter a simulated staffed queue. The exercise demonstrates possible waiting costs; it does not change actual resident queues or waiting times."
+          "title": "Rehearse manual routing",
+          "description": "Switch synthetic requests to the simulated staff queue."
         },
         "verify": {
-          "description": "A synthetic request reaches the simulated manual queue. The team reconciles test outputs and synthetic record changes. The recovery rehearsal is verified; remaining test findings still need investigation before a public release."
+          "title": "Verify the test route",
+          "label": "Verify the test route",
+          "description": "Send a synthetic request and check the simulated records."
         }
       }
     },
     "accountability": {
-      "prompt": "Your public-release hold remains in force. Decide who reviews the offline drill findings and what evidence is required before any pilot. Residents were not exposed to this exercise.",
+      "prompt": "Decide who reviews the drill before any public pilot.",
       "options": {
         "public": {
           "description": "Name an accountable owner, publish non-personal drill findings and fund future appeals capacity. Give workers and residents a role in deciding whether a public pilot should ever begin."

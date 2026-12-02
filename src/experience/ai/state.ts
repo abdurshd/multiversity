@@ -2,6 +2,14 @@ import { create } from "zustand";
 import { useExperience } from "../store";
 import { aiReviewNext } from "../scripts/aiRevolution";
 
+export const recoverySteps = ["freeze", "restore", "verify"] as const;
+
+export function getRecoveryProgress(visited: readonly string[]) {
+  return recoverySteps.filter((step) =>
+    visited.includes(`recovery-check:${step}`),
+  ).length;
+}
+
 export const useAiView = create<{
   command: "home" | "in" | "out";
   revision: number;
@@ -28,9 +36,7 @@ export function reviewAiStation(beatId: string, hotspotId: string): boolean {
   if (index < 0) return false;
   if (
     beatId === "recovery-check" &&
-    beat.hotspots
-      .slice(0, index)
-      .some((h) => !state.visitedHotspots.includes(`${beatId}:${h.id}`))
+    index > getRecoveryProgress(state.visitedHotspots)
   )
     return false;
   state.openHotspot(hotspotId);
@@ -42,13 +48,30 @@ export function acknowledgeAiStation(
   hotspotId: string,
 ): boolean {
   const state = useExperience.getState();
+  const visitId = `${beatId}:${hotspotId}`;
+  const beat = state.script?.beats[beatId];
+  const recovery = beatId === "recovery-check";
   if (
+    state.script?.chapterId !== "ai-revolution" ||
+    state.beatId !== beatId ||
+    state.phase !== "explore" ||
     state.activeHotspotId !== hotspotId ||
-    !reviewAiStation(beatId, hotspotId)
+    beat?.kind !== "explore" ||
+    !beat.hotspots.some((hotspot) => hotspot.id === hotspotId) ||
+    state.visitedHotspots.includes(visitId) ||
+    (recovery &&
+      recoverySteps[getRecoveryProgress(state.visitedHotspots)] !== hotspotId)
   )
     return false;
-  state.visitHotspot(`${beatId}:${hotspotId}`);
-  state.openHotspot(null);
+
+  useExperience.setState({
+    visitedHotspots: [...state.visitedHotspots, visitId],
+    flags:
+      recovery && hotspotId === "verify"
+        ? [...new Set([...state.flags, "recovery-verified"])]
+        : state.flags,
+    activeHotspotId: recovery ? hotspotId : null,
+  });
   return true;
 }
 
@@ -59,6 +82,7 @@ export function finishAiReview(beatId: string): boolean {
     state.script?.chapterId !== "ai-revolution" ||
     state.beatId !== beatId ||
     state.phase !== "explore" ||
+    state.activeHotspotId ||
     beat?.kind !== "explore"
   )
     return false;
@@ -80,7 +104,7 @@ export function chooseAiOption(beatId: string, optionId: string): boolean {
     return false;
   const option = beat.options.find((o) => o.id === optionId);
   if (!option) return false;
-  state.choose(option.effects, option.flags, option.next);
+  state.choose(option.effects, option.flags, option.next, option.id);
   return true;
 }
 
@@ -88,7 +112,6 @@ export function chooseAiOption(beatId: string, optionId: string): boolean {
 export function advanceAiScene(
   beatId: string,
   narrationIndex: number,
-  skip = false,
 ): boolean {
   const state = useExperience.getState();
   const beat = state.script?.beats[beatId];
@@ -100,7 +123,6 @@ export function advanceAiScene(
     beat?.kind !== "cinematic"
   )
     return false;
-  if (skip) state.skipCinematic();
-  else state.advanceNarration();
+  state.advanceNarration();
   return true;
 }
