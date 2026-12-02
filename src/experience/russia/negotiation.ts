@@ -18,3 +18,38 @@ export function negotiationOutcome(state: NegotiationState): 'charter' | 'truce'
     if (state.safety >= 3) return 'truce';
     return 'suppression';
 }
+
+export const articleRounds = PROPOSALS.map((_, round) => round);
+
+// Rebuild the ledger from the signed articles so revisions restore their old
+// seals and benefits. Carry affordable later articles forward in order.
+export function reviseProposal(
+    state: NegotiationState,
+    carried: readonly (string | undefined)[],
+    round: number,
+    option: number,
+) {
+    let next = newNegotiation();
+    const saved: (string | undefined)[] = PROPOSALS.map((_, index) => state.choices[index] ?? carried[index]);
+    saved[round] = PROPOSALS[round]?.[option]?.id;
+    for (const current of articleRounds) {
+        const index = PROPOSALS[current].findIndex(proposal => proposal.id === saved[current]);
+        const updated = propose(next, current, index);
+        if (next === updated) {
+            saved[current] = undefined;
+            break;
+        }
+        next = updated;
+    }
+    return { deal: next, carried: saved };
+}
+
+export function sealsBefore(state: NegotiationState, round: number) {
+    return state.choices.slice(0, round).reduce(
+        (budget, id, index) => budget - (PROPOSALS[index].find(proposal => proposal.id === id)?.cost ?? 0),
+        newNegotiation().seals,
+    );
+}
+
+const articlePrefix = 'russia:article:';
+export const articleFlag = (id: string) => articlePrefix + id;
