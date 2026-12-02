@@ -21,7 +21,7 @@
       }
     },
     "explore-seoul": {
-      "prompt": "Ozod boʻlgan Seulni oʻrganing: atrofga qarash uchun suring va yonib turgan belgilarni bosing.",
+      "prompt": "Ozodlikka chiqqan Seulni kezib, Li Sin Man bilan suhbatlashing.",
       "hotspots": {
         "gov-general": {
           "label": "General-gubernatorlik",
@@ -51,16 +51,16 @@
       }
     },
     "trusteeship-choice": {
-      "title": "Seul · 1945-yil dekabr",
-      "prompt": "Moskva konferensiyasi qaror qildi: Koreyani besh yilgacha Amerika, Sovet Ittifoqi, Britaniya va Xitoy vasiyligi boshqaradi, soʻng saylov oʻtkaziladi. Seulda olomon bunga qarshi namoyish qilmoqda.",
+      "title": "Koreyani kim boshqaradi?",
+      "prompt": "Ittifoqchilar umumkoreya saylovigacha mamlakatni besh yilgacha xorijiy nazoratda qoldirmoqchi. Seulda esa aholi darhol mustaqillik talab qilmoqda.",
       "options": {
         "trusteeship": {
           "label": "Vasiylikni qabul qilish",
-          "description": "Haqoratni yutib yuboring. Yana besh yil chet el nazorati, ammo oxirida butun yarimorolda bitta ovoz bilan saylangan yagona Koreya."
+          "description": "Ittifoqchilarning vaqtinchalik boshqaruviga rozi boʻling va butun yarimorolda yagona saylov oʻtkazing."
         },
         "separate-gov": {
-          "label": "Rad etish",
-          "description": "Boshqa chet ellik hukmdorlar kerak emas. Agar Sovetlar shimoldan ketmasa, janubda hozirning oʻzida hukumat tuzing."
+          "label": "Janubda hukumat tuzing",
+          "description": "Ittifoqchilar boshqaruvini rad eting va shimol Sovet nazoratida qolsa ham, janubda hukumat tuzing."
         }
       }
     },
@@ -123,7 +123,7 @@
     "pusan-battle": {
       "battle": {
         "name": "Pusan perimetri",
-        "objective": "1950-yil avgust. Shimoliy Koreya armiyasi janubiy koreyslar va amerikaliklarni yarimorolning soʻnggi burchagiga, Naktong daryosi ortiga quvib keldi. Ortingizda Pusan porti va dengiz. Qoʻshimcha kuchlar kelguncha daryo chizigʻini ushlab turing.",
+        "objective": "Siz daryoning bu tomonidagi BMT va Janubiy Koreya qoʻshinlariga boshchilik qilasiz. Naktong boʻyidagi mudofaa chizigʻini saqlab, Shimoliy Koreya hujumini qaytaring.",
         "player": {
           "name": "AQSh 8-armiyasi va Koreya Respublikasi armiyasi"
         },
@@ -201,7 +201,7 @@
       }
     },
     "explore-incheon": {
-      "prompt": "Inchxonga yaqinlashish yoʻlini oʻrganing: atrofga qarash uchun suring va yonib turgan belgilarni bosing.",
+      "prompt": "Flot turgan joydan Inchxon bandargohini kuzating, soʻng Makartur bilan suhbatlashing.",
       "hotspots": {
         "tides": {
           "label": "Loyqa sayozlik",
@@ -231,8 +231,8 @@
       }
     },
     "incheon-choice": {
-      "title": "Qaror · 1950-yil 23-avgust",
-      "prompt": "Generallar va admirallar soatlab bahslashdi. Endi Makartur qirq besh daqiqa yozuvsiz gapiradi: «Biz Inchxonga tushamiz va men ularni tor-mor qilaman.»",
+      "title": "BMT kuchlari qayerdan hujum boshlasin?",
+      "prompt": "Dengiz floti Inchxonga qoʻshin tushira olishiga shubha qilmoqda. Makartur esa Shimoliy Koreya armiyasining ortidan kutilmaganda hujum qilmoqchi.",
       "options": {
         "inchon": {
           "label": "Inchxonga desant",
@@ -240,7 +240,7 @@
         },
         "breakout": {
           "label": "Pusandan yorib chiqish",
-          "description": "Flot haq. Qoʻshimcha kuchlarni perimetrga joylang va shimolga qiyin yoʻl bilan bosib boring."
+          "description": "Qoʻshimcha kuchlarni Pusanga yuboring va mudofaa chizigʻidan shimolga hujum boshlang."
         }
       }
     },
@@ -269,16 +269,16 @@
       }
     },
     "yalu-choice": {
-      "title": "Shimoliy Koreya · 1950-yil oktabr",
-      "prompt": "Xitoy Pekindagi hind elchisi orqali amerikaliklar uning chegarasiga yaqinlashsa, urushga kirishini ogohlantirdi. Ueyk orolida Makartur Trumenni xitoyliklar kelmasligiga ishontirdi, agar kelsa, «eng katta qirgʻin boʻladi», dedi.",
+      "title": "BMT kuchlari shimolga qayergacha borsin?",
+      "prompt": "Xitoy BMT qoʻshinlari chegarasiga yaqinlashsa, urushga kirishini aytmoqda. Makartur bunga ishonmayapti.",
       "options": {
         "halt": {
-          "label": "Tor boʻgʻizda toʻxtash",
-          "description": "Koreyaning eng tor joyida, Pxenyandan Vonsangacha boʻlgan chiziqda inglizlar taklif qilganidek toʻxtang va Xitoy chegarasi boʻylab bufer zona qoldiring."
+          "label": "Pxenyan–Vonsan chizigʻida toʻxtang",
+          "description": "Yarimorol boʻylab mudofaa oʻrnating. BMT qoʻshinlari bilan Xitoy chegarasi orasida bufer hudud qolsin."
         },
         "attack": {
-          "label": "Yaluga olgʻa",
-          "description": "Urushni tugating. Xitoy chegarasigacha boring va yigitlarni Rojdestvoga uyga qaytaring."
+          "label": "Yalu daryosigacha boring",
+          "description": "Xitoy chegarasigacha boring va qish tushguncha urushni tugatishga harakat qiling."
         }
       }
     },
@@ -313,7 +313,7 @@
     "chosin-battle": {
       "battle": {
         "name": "Chosin suv ombori uchun jang",
-        "objective": "1950-yil 27-noyabr, sovuq minus oʻttiz daraja. Yetti xitoy diviziyasi suv ombori atrofidagi qor ichidan chiqib keldi. 1-dengiz piyodalari diviziyasi yagona togʻ yoʻli boʻylab choʻzilib ketgan. Xagaru-ridagi perimetrni ushlab turing va xitoyliklar hujumini sindiring.",
+        "objective": "Siz janubga olib boradigan yoʻl boʻyidagi dengiz piyodalariga boshchilik qilasiz. Xagaru-ri mudofaa chizigʻini saqlab, Xitoy qoʻshinlarining hujumini qaytaring.",
         "player": {
           "name": "1-dengiz piyodalari diviziyasi"
         },
@@ -391,16 +391,16 @@
       }
     },
     "nuke-choice": {
-      "title": "Oq uy · 1951-yil bahori",
-      "prompt": "Makartur Xitoydagi nishonlar roʻyxatini tuzib qoʻygan. U respublikachi kongressmenga «gʻalabaning oʻrnini hech narsa bosa olmaydi» deb yozib, prezident siyosatiga ochiqdan-ochiq qarshi chiqqan.",
+      "title": "Trumanning qarori",
+      "prompt": "Makartur Xitoyga zarba bermoqchi va prezident buyruqlariga ochiqdan ochiq qarshi chiqdi.",
       "options": {
         "nukes": {
-          "label": "Bombani ishlatish",
-          "description": "Makarturga xohlaganini bering: Manchuriyadagi xitoy bazalari va taʼminot yoʻllariga atom zarbalari."
+          "label": "Atom zarbalariga ruxsat bering",
+          "description": "Manjuriyaga atom zarbalari berishga ruxsat bering. Buning oqibatida Sovet Ittifoqi ham urushga kirishi mumkin."
         },
         "fire-macarthur": {
-          "label": "Makarturni ishdan boʻshatish",
-          "description": "Harbiylarga fuqarolar qoʻmondonlik qiladi. Amerikaning eng mashhur generalini lavozimidan oling, urushni cheklangan holda saqlang va oʻt ochishni toʻxtatishga intiling."
+          "label": "Makarturni lavozimidan oling",
+          "description": "Generalni almashtiring, janglarni Koreya hududidan tashqariga chiqarmang va sulhga erishishga intiling."
         }
       }
     },
@@ -419,11 +419,11 @@
     "macarthur-fired": {
       "narration": {
         "0": {
-          "text": "1951-yil 11-aprelda Trumen Makarturni qoʻmondonlikdan chetlatadi. Makartur vataniga qahramondek kutib olinadi va Kongressda: «Keksa askarlar hech qachon oʻlmaydi, ular shunchaki soʻnib boradi», deydi.",
+          "text": "1951-yil 11-aprelda Trumanning qarori bilan Makartur qoʻmondonlikdan olinadi. Shu qaror tufayli Trumanning xalq orasidagi obroʻsi tushadi, ammo urush Koreya hududida qoladi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Trumenning reytingi zamonaviy soʻrovlar tarixidagi har qanday prezidentnikidan pastga tushadi. Ammo urush Koreya ichida qoladi.",
+          "text": "Makarturni vatanida qahramon sifatida kutib olishadi. U Kongressdagi nutqini eski askar qoʻshigʻi bilan yakunlaydi: «Keksa askarlar oʻlmaydi, ular ohista koʻzdan gʻoyib boʻladi».",
           "speaker": "Solnoma"
         }
       }
@@ -494,8 +494,8 @@
       }
     },
     "narrow-neck": {
-      "title": "Tor boʻgʻiz",
-      "subtitle": "BMT Xitoyga yetmay toʻxtaydi · xitoy qoʻshinlarisiz urush",
+      "title": "Pxenyan–Vonsan chizigʻi",
+      "subtitle": "BMT kuchlari Pxenyan–Vonsan chizigʻida toʻxtaydi · shimolda kichik davlat qoladi",
       "epilogue": {
         "0": {
           "text": "Urush 1953-yilda emas, 1950-yil qishida tugaydi. Bizning tariximizdagi keyingi janglarda halok boʻlgan yuz minglab xitoylik, koreys va amerikalik askarlar uylariga qaytadi."
@@ -518,8 +518,8 @@
       }
     },
     "atomic-war": {
-      "title": "Yaludagi olov",
-      "subtitle": "Koreyada bomba ishlatiladi · urush undan tashqariga yoyiladi",
+      "title": "Urush Koreyadan tashqariga yoyildi",
+      "subtitle": "Manjuriyaga atom zarbalari berilgach, Sovet Ittifoqi urushga kiradi",
       "epilogue": {
         "0": {
           "text": "Buyuk davlatlar 1952-yilda jarlik yoqasidan orqaga qaytguncha janglar Koreyadan Manchuriya va Yaponiyaga yoyiladi. Yana millionlab odam halok boʻladi."
@@ -531,7 +531,7 @@
     },
     "armistice": {
       "title": "38-parallel",
-      "subtitle": "Siz biladigan tarix: sulh va hech qachon yopilmagan chiziq",
+      "subtitle": "Sulh janglarga barham beradi · yarimorol boʻlinganicha qoladi",
       "epilogue": {
         "0": {
           "text": "Uch millionga yaqin koreys, xitoylik, amerikalik va boshqalar halok boʻldi, ularning aksariyati tinch aholi. Seul toʻrt marta qoʻldan-qoʻlga oʻtdi."
@@ -544,5 +544,16 @@
         }
       }
     }
+  },
+  "map": {
+    "parallel": "38-parallel",
+    "seoul": "Seul",
+    "pusan": "Pusan",
+    "incheon": "Inchxon",
+    "yalu": "Yalu daryosi",
+    "pyongyang": "Pxenyan",
+    "wonsan": "Vonsan",
+    "manchuria": "Manjuriya",
+    "japan": "Yaponiya"
   }
 }

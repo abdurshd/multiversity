@@ -21,7 +21,7 @@
       }
     },
     "explore-sarajevo": {
-      "prompt": "Explore Sarajevo: drag to look around and click the glowing markers. The car has stopped at the corner.",
+      "prompt": "The motorcade has stopped at the wrong turn. Look around the quay or speak to the Archduke.",
       "hotspots": {
         "bridge": {
           "label": "The Latin Bridge",
@@ -52,7 +52,7 @@
     },
     "sarajevo-choice": {
       "title": "Franz Joseph Street · 10:50 a.m.",
-      "prompt": "The car is stopped. A crowd is pressing in. The Archduke leans forward to the driver.",
+      "prompt": "Drive on or reverse? The car has stopped and the crowd is closing in.",
       "options": {
         "speed-away": {
           "label": "\"Drive On! Straight Ahead!\"",
@@ -113,7 +113,7 @@
       }
     },
     "explore-berlin": {
-      "prompt": "Explore Berlin: drag to look around and click the glowing markers. The Austrians are waiting for an answer.",
+      "prompt": "Look around Berlin, then hear the Kaiser’s answer to Austria.",
       "hotspots": {
         "palace": {
           "label": "The City Palace",
@@ -144,7 +144,7 @@
     },
     "crisis-choice": {
       "title": "The July Crisis · 1914",
-      "prompt": "Austria has sent Serbia an ultimatum written to be refused. Serbia has accepted almost all of it. In our history, the Kaiser said \"every reason for war is removed\", and it was already too late. What do you do?",
+      "prompt": "Back Austria or press for talks? Serbia has accepted almost every demand in Austria’s ultimatum.",
       "options": {
         "blank-cheque": {
           "label": "Back Austria to the Hilt",
@@ -163,7 +163,7 @@
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "It takes all autumn. Serbia hands over the plotters, Austria leaves Belgrade, and the newspapers complain that nobody won. That was the point.",
+          "text": "Talks drag on through autumn. Serbia agrees to cooperate in the inquiry and Austria withdraws from Belgrade. The newspapers complain that nobody won.",
           "speaker": "The Chronicle"
         },
         "2": {
@@ -189,7 +189,7 @@
       }
     },
     "explore-marne": {
-      "prompt": "Explore the Marne valley: drag to look around and click the glowing markers. Then choose your route around Paris.",
+      "prompt": "Survey the Marne valley, then meet the high command to choose a route around Paris.",
       "hotspots": {
         "eiffel": {
           "label": "Paris",
@@ -220,7 +220,7 @@
     },
     "schlieffen-choice": {
       "title": "The Marne · September 1914",
-      "prompt": "General von Kluck wants to cut the corner and chase the retreating French east of Paris. The original plan said to swing wide around the west of the city. Which do you order?",
+      "prompt": "Which way around Paris? Kluck wants to pursue the French east of the city. Schlieffen’s plan swings west.",
       "options": {
         "wheel": {
           "label": "Turn East of Paris",
@@ -235,7 +235,7 @@
     "marne-wheel": {
       "battle": {
         "name": "The First Battle of the Marne",
-        "objective": "6 September 1914. Your First Army has turned east of Paris to chase the retreating French, and the city's garrison has just attacked your open right flank on the river Ourcq. Break the French Sixth Army before the gap in your line is found.",
+        "objective": "6 September 1914 · East of Paris. The French Sixth Army has struck your exposed flank on the Ourcq. Hold the First Army together as the French advance.",
         "player": {
           "name": "German First Army"
         },
@@ -291,7 +291,7 @@
     "marne-encircle": {
       "battle": {
         "name": "The First Battle of the Marne",
-        "objective": "6 September 1914. Your right wing has swung west of Paris, as Schlieffen intended. Your men have marched 500 kilometres in a month and are exhausted, but the French capital is almost surrounded. Smash the last army between you and the city.",
+        "objective": "6 September 1914 · West of Paris. Your troops are exhausted after a month on the march. The Army of Paris stands between your spread-out right wing and the city.",
         "player": {
           "name": "German Right Wing"
         },
@@ -377,7 +377,7 @@
       }
     },
     "explore-front": {
-      "prompt": "Explore the Western Front: drag to look around and click the glowing markers. A message is on its way from Berlin.",
+      "prompt": "Survey the trench line. A dispatch from Berlin is on its way.",
       "hotspots": {
         "trench": {
           "label": "The Trench",
@@ -408,7 +408,7 @@
     },
     "zimmermann-choice": {
       "title": "Berlin · January 1917",
-      "prompt": "The Foreign Secretary, Arthur Zimmermann, has written a coded telegram to Mexico: if America enters the war, Mexico should attack it and take back Texas, New Mexico and Arizona. Do you let it be sent?",
+      "prompt": "Send the coded telegram? Zimmermann wants Mexico to attack the United States if it enters the war.",
       "options": {
         "send": {
           "label": "Send the Telegram",
@@ -459,9 +459,9 @@
     "kaiserschlacht-battle": {
       "battle": {
         "name": "The Kaiser's Battle",
-        "objective": "21 March 1918, 4:40 in the morning. Russia has made peace, and fifty divisions have come west by train. Break the British Fifth Army on the Somme and drive for the railway junction at Amiens before the Americans arrive in strength. Let the guns soften the line before you send the men over the top.",
+        "objective": "21 March 1918 · The Somme. The British Fifth Army defends the approaches to the Amiens rail junction. German divisions have arrived from the east. American reinforcements are on the way.",
         "player": {
-          "name": "Seventeenth, Second and Eighteenth Armies"
+          "name": "German Spring Offensive"
         },
         "enemy": {
           "name": "British Fifth Army"
@@ -546,7 +546,7 @@
     },
     "armistice-choice": {
       "title": "November 1918",
-      "prompt": "Your generals say the army will no longer fight for you. Revolutionaries are marching in Berlin. In a railway carriage in the forest of Compiègne, Marshal Foch is waiting with the Allied terms.",
+      "prompt": "Abdicate or fight on? Your generals say the army won’t obey. Marshal Foch is waiting with the Allied terms.",
       "options": {
         "accept": {
           "label": "Abdicate and Sign",

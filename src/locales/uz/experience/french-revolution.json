@@ -55,7 +55,7 @@
         },
         "parley": {
           "label": "Yana bir muzokara",
-          "description": "Oq bayroq ostida delegatsiya yuboring: poroxni topshirsangiz, hech kimga zarar yetmaydi. Sekinroq, olomon esa kutib turmasligi mumkin."
+          "description": "Oq bayroq ostida vakillar yuboring. Garnizon poroxni topshirsa, qalʼadan omon chiqib ketishiga ruxsat bering. Olomonning sabri tugashi mumkin."
         }
       }
     },
@@ -157,7 +157,7 @@
     },
     "varennes-choice": {
       "title": "Varenn · 1791-yil 21-iyun kechasi",
-      "prompt": "Fransiya qiroli bir baqqolning doʻkonida qoʻlga tushib turibdi. Millat u bilan nima qiladi?",
+      "prompt": "Varenda izvoshning yoʻli toʻsildi. Shahar ahli qirolni tanib qoldi. Unga nima qilasiz?",
       "options": {
         "arrest": {
           "label": "Uni xoin sifatida hibsga olish",
@@ -367,7 +367,7 @@
     },
     "kings-trial": {
       "title": "Fuqaro Kapet ustidan sud · 1793-yil yanvar",
-      "prompt": "Fransiya endi Respublika, sobiq qirol esa xiyonat uchun sud qilinmoqda. Yetti yuz deputat birin-ketin, ochiq ovoz beradi. Sizning deputatingiz qanday ovoz beradi?",
+      "prompt": "Respublika sobiq qirolni xiyonatda ayblab, sudga tortdi. Deputatlar oʻz hukmini birma-bir ovoz chiqarib aytmoqda. Siz qanday ovoz berasiz?",
       "options": {
         "execute": {
           "label": "Oʻlim",
@@ -382,11 +382,11 @@
     "girondin-cinematic": {
       "narration": {
         "0": {
-          "text": "Lyudovik Kapet 1793-yil bahorida pensiyali oddiy fuqaro sifatida Filadelfiyaga suzib ketadi. Maydondagi gilyotina ishlatilmay olib tashlanadi.",
+          "text": "1793-yil bahorida Lui Kapet Filadelfiyaga suzib ketayotgan kemaga chiqadi. U nafaqa tayinlangan oddiy fuqaro sifatida Fransiyani tark etadi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Qasos olinadigan qirol oʻlimi boʻlmagach, Yevropa bilan urush sovib qoladi. Jirondistlar federal konstitutsiya yozadi, yakobinchilar esa bahsda koʻchalarda emas, Assambleyada yutqazadi.",
+          "text": "Parijda ishchilar biror marta ham ishlatilmagan gilotinani yechib tashlaydi. Jirondachilar federal konstitutsiya loyihasini tuzadi, yakobinchilar esa majlisdagi bahsda yutqazadi.",
           "speaker": "Solnoma"
         }
       }
@@ -409,7 +409,7 @@
     },
     "terror-choice": {
       "title": "Inqilob maydoni · 1794-yil bahori",
-      "prompt": "Danton Terror oʻz ishini qildi va tugashi kerak, deydi. Robespyer Respublika hali xoinlarga toʻla, deydi. Bir oy ichida ulardan biri oʻsha supada boʻladi.",
+      "prompt": "Danton qatllarni toʻxtatmoqchi. Robespyer esa buni xiyonat deb biladi. Kimning tarafini olasiz?",
       "options": {
         "purge": {
           "label": "Robespyer tomonida turish",
@@ -463,7 +463,7 @@
     },
     "brumaire-choice": {
       "title": "Sen-Klu qasri · 18-brumer, 1799-yil noyabr",
-      "prompt": "Misrdan endigina qaytgan general Bonapart Direktoriya oʻrniga uchta konsul, oʻzi esa Birinchi konsul boʻlishini xohlaydi. Uning grenaderlari tashqarida. Toʻntarishni qoʻllab-quvvatlaysizmi?",
+      "prompt": "Bonapart Direktoriya oʻrniga yangi hukumat tuzib, oʻzi birinchi konsul boʻlmoqchi. Deputatlar qarshi. Grenadyorlar eshik oldida. Bonapartni qoʻllaysizmi?",
       "options": {
         "coup": {
           "label": "Bonapartni qoʻllab-quvvatlash",

@@ -9,7 +9,7 @@ const keyFigures: Person[] = [
         born: 1912,
         died: 1994,
         description: 'Guerrilla leader turned dictator. Founder of North Korea.',
-        image: '/images/chapters/korea-destiny/people/kim-il-sung.png'
+        image: '/images/chapters/korea-destiny/faces/kim-il-sung.webp'
     },
     {
         id: 'syngman-rhee',
@@ -18,7 +18,7 @@ const keyFigures: Person[] = [
         born: 1875,
         died: 1965,
         description: 'Stubborn nationalist who led South Korea through its darkest hour.',
-        image: '/images/chapters/korea-destiny/people/syngman-rhee.png'
+        image: '/images/chapters/korea-destiny/faces/syngman-rhee.webp'
     },
     {
         id: 'douglas-macarthur',
@@ -27,7 +27,7 @@ const keyFigures: Person[] = [
         born: 1880,
         died: 1964,
         description: 'Supreme Commander who wanted to use nukes to win the war.',
-        image: '/images/chapters/korea-destiny/people/douglas-macarthur.png'
+        image: '/images/chapters/korea-destiny/faces/douglas-macarthur.webp'
     }
 ];
 

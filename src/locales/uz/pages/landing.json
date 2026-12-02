@@ -1,15 +1,15 @@
 {
   "hero": {
     "title": "Tarixni oʻzgartiring",
-    "subtitle": "Tarixning burilish nuqtalariga kiring, katta qarorni qabul qiling va oʻzingiz yaratgan dunyoni koʻring.",
+    "subtitle": "Tarixiy burilishda qaror qabul qiling va u dunyoni qanday oʻzgartirishini koʻring.",
     "cta": {
       "primary": "Lahzani tanlang"
     }
   },
   "how": {
-    "pick": "Lahzani tanlang",
-    "decide": "Qaror qabul qiling",
-    "see": "Dunyongizni koʻring"
+    "pick": "Lahza tanlang",
+    "decide": "Qaror qiling",
+    "see": "Natijani koʻring"
   },
   "moments": {
     "heading": "Tarixdan bir lahzani tanlang"

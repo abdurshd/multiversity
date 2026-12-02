@@ -134,6 +134,32 @@ export type BattleEra = 'medieval' | 'musket' | 'modern' | 'ww2';
 export type Helmet = 'brodie' | 'adrian' | 'stahlhelm' | 'pickelhaube' | 'kepi' | 'm1';
 export type BattleOutcome = 'victory' | 'defeat' | 'pyrrhic';
 
+export type FieldPoint = [x: number, z: number];
+export type BattleTerrain = 'wall' | 'ridge' | 'road' | 'river' | 'beach' | 'trench' | 'minefield' | 'field';
+
+export interface FormationAnchor {
+    at: FieldPoint;
+    /** A short route in world coordinates. Spread limits how far ranks fan out. */
+    route?: { at: FieldPoint; spread?: number }[];
+    /** Keep the formation in place while the other line closes. */
+    hold?: boolean;
+    /** Damage resistance against ranged attacks while holding cover. */
+    cover?: number;
+    width?: number;
+    /** Radians. By default the formation faces the opposing anchor. */
+    facing?: number;
+}
+
+export interface BattleDeployment {
+    player: FormationAnchor;
+    enemy: FormationAnchor;
+    objective: { at: FieldPoint; terrain: BattleTerrain };
+    /** Outline of the terrain feature, displayed on the deployment map. */
+    landmark?: FieldPoint[];
+    /** Ground elevation for rendered models on slopes and crossings. */
+    elevation?: (x: number, z: number) => number;
+}
+
 export interface BattleConfig {
     id: string;
     name: string;
@@ -143,6 +169,7 @@ export interface BattleConfig {
     player: ArmyConfig;
     enemy: ArmyConfig;
     events: TacticalEvent[];
+    deployment?: BattleDeployment;
     /** Beat to jump to per outcome. */
     onVictory: string;
     onDefeat: string;
@@ -235,6 +262,7 @@ export interface BattleBeat {
 export interface EndingBeat {
     kind: 'ending';
     id: string;
+    camera?: { position: Vec3; target: Vec3; fov?: number };
 }
 
 export type Beat = CinematicBeat | ExploreBeat | ChoiceBeat | BattleBeat | EndingBeat;

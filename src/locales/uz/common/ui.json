@@ -27,7 +27,8 @@
     "initialize_simulation": "Simulyatsiyani ishga tushirish",
     "enter_3d_chronicle": "3D solnomaga kirish",
     "got_it": "Tushunarli!",
-    "chronicle_3d": "⚔ 3D Solnoma"
+    "chronicle_3d": "⚔ 3D Solnoma",
+    "explore_timelines": "Muqobil tarixlarni oʻrganish"
   },
   "states": {
     "loading": "Yuklanmoqda...",
@@ -52,11 +53,11 @@
     "name": "Nomi",
     "description": "Tavsif",
     "actions": "Harakatlar",
-    "historical_context": "Tarixiy kontekst",
+    "historical_context": "Tarixiy sharoit",
     "interactive_experience": "Interaktiv tajriba",
-    "meet_historical_characters": "Tarixiy qahramon larni tanishtiring",
-    "divergence_point": "Tarqalish nuqtasi",
-    "alternative_timelines": "Muqobil vaqt jadvallari",
+    "meet_historical_characters": "Tarixiy shaxslar bilan tanishing",
+    "divergence_point": "Burilish nuqtasi",
+    "alternative_timelines": "Muqobil tarixlar",
     "present_day_status": "Hozirgi kun holati",
     "key_events": "Asosiy voqealar",
     "continue_journey": "Sayohatingizni davom ettiring",

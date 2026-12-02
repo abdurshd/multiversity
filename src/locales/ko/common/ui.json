@@ -27,7 +27,8 @@
     "initialize_simulation": "시뮬레이션 시작",
     "enter_3d_chronicle": "3D 연대기 입장",
     "got_it": "확인했어요!",
-    "chronicle_3d": "⚔ 3D 연대기"
+    "chronicle_3d": "⚔ 3D 연대기",
+    "explore_timelines": "타임라인 탐색"
   },
   "states": {
     "loading": "불러오는 중...",
@@ -54,8 +55,8 @@
     "actions": "작업",
     "historical_context": "역사적 배경",
     "interactive_experience": "인터랙티브 경험",
-    "meet_historical_characters": "역사 속 인물들을 만나보세요",
-    "divergence_point": "분기점",
+    "meet_historical_characters": "역사 속 인물들",
+    "divergence_point": "역사의 분기점",
     "alternative_timelines": "대체 타임라인",
     "present_day_status": "오늘날의 상황",
     "key_events": "주요 사건",

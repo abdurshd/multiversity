@@ -3,25 +3,25 @@
     "intro": {
       "narration": {
         "0": {
-          "text": "Springfild, Illinoys, 1860-yil 6-noyabr kechasi. Baland boʻyli, sodda gapiradigan bir advokat telegraf idorasida saylov natijalarini kutmoqda. U birorta ham saylovoldi nutqi soʻzlamagan. Odat shunday.",
+          "text": "Springfild, Illinoys · 1860-yil 6-noyabr. Avraam Linkoln saylov natijalarini telegraf yonida kutmoqda.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Qoʻshma Shtatlarda toʻrt million kishi qullikda. Ularning pul qiymati mamlakatdagi barcha temir yoʻl va fabrikalar qiymatidan ham koʻp. Respublikachilar partiyasi qullikning gʻarbdagi yangi hududlarga yoyilishini toʻxtatishga vaʼda bergan.",
+          "text": "Toʻrt million kishi qullikda. Linkoln partiyasi qullikning gʻarbga yoyilishiga yoʻl qoʻymaslikka vaʼda bergan.",
           "speaker": "Solnoma"
         },
         "2": {
-          "text": "Janub yetakchilari, agar Avraam Linkoln gʻalaba qozonsa, shtatlari Ittifoqdan chiqib ketishini eʼlon qilgan. Ularning oʻntasida u hatto saylov byulletenida ham yoʻq edi.",
+          "text": "Janub yetakchilari: Linkoln yutsa, Ittifoqdan chiqamiz, deyapti. Oʻnta shtatda uning nomi saylov byulletenida ham yoʻq.",
           "speaker": "Solnoma"
         },
         "3": {
-          "text": "Bizning tariximizda uning gʻalabasi taxminan 750 000 amerikalikning hayotiga zomin boʻlgan va qullikka barham bergan urushga olib keldi. Bu tarixda esa siz hal qilasiz.",
+          "text": "Linkoln gʻalaba qozondi. Prezident sifatida u avvalo shtatlarning Ittifoqdan chiqishiga qanday javob berishni hal qilishi kerak.",
           "speaker": "Solnoma"
         }
       }
     },
     "explore-springfield": {
-      "prompt": "Springfildni kezing: atrofni koʻrish uchun suring va porlab turgan belgilarni bosing. Natijalar kela boshladi.",
+      "prompt": "Linkoln saylovda gʻolib chiqdi. Springfildni koʻzdan kechirib, janubiy shtatlarning Ittifoqdan chiqishiga qanday javob berishni hal qiling.",
       "hotspots": {
         "home": {
           "label": "Linkolnlar uyi",
@@ -29,7 +29,7 @@
           "description": "Linkoln umrida egalik qilgan yagona uy. U 1844-yilda uni 1200 dollar va kichik bir yer uchastkasi evaziga sotib olgan. Meri Linkoln uyga ikkinchi qavat qurdirgan. Ularning oʻgʻli Eddi shu yerda uch yoshida vafot etgan."
         },
         "telegraph": {
-          "label": "Telegraf",
+          "label": "Telegraf idorasi",
           "title": "Nyu-Yorkdan simlar",
           "description": "Natijalar telegraf orqali, shtatma-shtat kelmoqda. Bugun kechqurun Nyu-Yorkdan kelgan xabar hammasini hal qiladi: Linkoln xalq ovozlarining 40 foizidan kamini olib, Saylovchilar kollegiyasida gʻalaba qozonadi."
         },
@@ -39,12 +39,12 @@
           "description": "1858-yilda aynan shu binoda Linkoln respublikachilar qurultoyida shunday degan: \"Oʻz-oʻziga qarshi boʻlingan uy turolmaydi. Menimcha, bu hukumat abadiy yarim qul, yarim erkin holda yashay olmaydi.\" Oʻshandan beri Janub gazetalari bu soʻzlarni uning qullikni hamma joyda bekor qilmoqchi ekaniga dalil sifatida keltirib kelmoqda."
         },
         "train": {
-          "label": "Temir yoʻl",
+          "label": "Great Western bekati",
           "title": "Shimolning ustunligi",
           "description": "Erkin shtatlarda temir yoʻllar Janubdagidan ikki baravardan koʻproq, fabrikalarning esa oʻndan toʻqqiztasi shu yerda. Janubda paxta bor, Britaniya va Fransiya fabrikalariga u juda zarur. Har ikki tomon buni yetarli deb oʻylaydi."
         },
         "decide": {
-          "label": "Saylangan prezident",
+          "label": "Shtatlarning chiqishiga javob bering",
           "title": "Yarim tundan keyin",
           "description": "Tashqarida olomon qoʻshiq aytmoqda. Linkoln Meriga \"Biz saylandik\" deb aytish uchun uyiga piyoda ketadi. Yetti hafta ichida Janubiy Karolina Ittifoqdan chiqish uchun ovoz beradi."
         }
@@ -52,10 +52,10 @@
     },
     "election-choice": {
       "title": "Ajralish qishi · 1860–61",
-      "prompt": "Yetti shtat Ittifoqdan chiqib ketmoqda. Vashingtondagi senatorlar qullikni abadiy himoya qiladigan murosa loyihasini tayyorlamoqda. Ularga nima deysiz?",
+      "prompt": "Yetti shtat Ittifoqdan chiqmoqda. Saylovdagi vaʼdangizda turasizmi yoki qullarni ozod qilish evaziga tovon toʻlashni taklif qilasizmi?",
       "options": {
         "hold-firm": {
-          "label": "Hududlarda qullik boʻlmaydi",
+          "label": "Qullikning yoyilishiga yoʻl qoʻymang",
           "description": "\"Poʻlat zanjirdek mahkam turing.\" Janub nima qilmasin, sizni saylashgan vaʼdangizdan qaytmaysiz."
         },
         "buyout-plan": {
@@ -66,14 +66,14 @@
     },
     "buyout-choice": {
       "title": "Vashington · 1861-yil bahori",
-      "prompt": "Har bir kishi uchun taxminan 400 dollardan, toʻrt million kishining ozodligi qariyb 1,6 milliard dollar turadi. Bu federal hukumatning yigirma yillik xarajatidan ham koʻp. Taklifni qanday qilasiz?",
+      "prompt": "Taklif uchun qariyb 1,6 milliard dollar kerak. Avval kimlar ozod boʻladi?",
       "options": {
         "gradual": {
-          "label": "Asta-sekin, avval chegara shtatlari",
+          "label": "Chegaradagi shtatlardan boshlang",
           "description": "Delaver, Merilend, Kentukki va Missuridan boshlang. Oʻttiz yillik obligatsiyalar bilan toʻlang va 1890-yilgacha hammani ozod qiling. Duglass buni haddan tashqari sekin deb hisoblaydi."
         },
         "immediate": {
-          "label": "Darhol, barcha shtatlar uchun",
+          "label": "Hammani birdaniga ozod qiling",
           "description": "Ozodlik hozir, toʻlov obligatsiyalar bilan. Duglass rozi: \"Hech kim yarim erkin boʻlolmaydi.\" Janub yetakchilari buni boshqacha nomlangan bekor qilish deb bilishi mumkin."
         }
       }
@@ -81,11 +81,11 @@
     "buyout-success": {
       "narration": {
         "0": {
-          "text": "Birinchi boʻlib Delaver, keyin Merilend rozi boʻladi. Kentukki bir yil savdolashadi. Chuqur Janubda taklif avval qoralanadi, keyin muhokama qilinadi, soʻng paxta narxi tushayotganini koʻrgan plantatorlar uni jimgina qabul qila boshlaydi.",
+          "text": "Delaver va Merilend taklifni qabul qiladi. Kentukki bir yil muzokara olib boradi. Paxta arzonlashgach, janubdagi boshqa shtatlar ham taklifga rozi boʻladi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Ajralib chiqqan shtatlar 1860-yillar davomida birin-ketin, har biri oʻz kelishuvi bilan qaytib keladi. Samter qalʼasiga hech qachon oʻq uzilmaydi.",
+          "text": "Ajralib chiqqan shtatlar alohida kelishuvlar asosida birin-ketin Ittifoqqa qaytadi. Samter qalʼasida oʻq uzilmaydi.",
           "speaker": "Solnoma"
         },
         "2": {
@@ -97,11 +97,11 @@
     "buyout-refused": {
       "narration": {
         "0": {
-          "text": "Montgomeridagi Konfederatsiya Kongressi taklifni bir ovozdan rad etadi. \"Shimol qullarimizni sotib olib, keyin bizni soliqlar bilan xonavayron qilmoqchi\", deydi delegatlardan biri.",
+          "text": "Montgomeridan xabar keldi. Konfederatsiya Kongressi taklifni bir ovozdan rad etdi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Siz Ittifoq avval tinchlikni sinab koʻrganini dunyoga koʻrsatdingiz. Endi masala Charlston bandargohidagi kichik gʻisht qalʼa va uning ichida ozigʻi tugab borayotgan sakson besh kishida.",
+          "text": "Endi hammaning diqqati Samter qalʼasida. U yerdagi Ittifoq garnizonining oziq-ovqati tugab bormoqda.",
           "speaker": "Solnoma"
         }
       }
@@ -109,7 +109,7 @@
     "inauguration": {
       "narration": {
         "0": {
-          "text": "1861-yil 4-mart. Linkoln ulkan temir gumbazi yarim qurilgan Kapitoliy zinapoyasida qasamyod qiladi. Tomlardan mergan oʻqchilar kuzatib turibdi. U Baltimordagi suiqasd fitnasi haqida ogohlantirilgach, Vashingtonga yashirincha, tunda kelgan.",
+          "text": "Vashington · 1861-yil 4-mart. Linkoln Kapitoliy zinapoyasida qasamyod qiladi. Uning tepasidagi gumbaz hali bitmagan.",
           "speaker": "Solnoma"
         },
         "1": {
@@ -129,41 +129,41 @@
     "sumter-intro": {
       "narration": {
         "0": {
-          "text": "Charlston, Janubiy Karolina, 1861-yil aprel. Samter qalʼasi bandargoh ogʻzidagi sunʼiy orolda turibdi va hamon Yulduzli-yoʻl-yoʻl bayroqni hilpiratmoqda. Mayor Robert Anderson va uning garnizonida bir necha kunlik oziq-ovqat qoldi.",
+          "text": "Charlston · 1861-yil aprel. Samter qalʼasi ustida yulduz va chiziqlar tushirilgan AQSh bayrogʻi hamon hilpirab turibdi. Mayor Andersonning bir necha kunlik oziq-ovqati qoldi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Konfederat general Boregar qalʼani toʻplar bilan oʻrab olgan. U artilleriyani Vest-Poyntda aynan hozir qamal qilib turgan mayor Andersondan oʻrgangan.",
+          "text": "Bandargoh Konfederatsiya toʻplari qurshovida. Ularga qoʻmondonlik qilayotgan general Boregar Vest-Poyntda artilleriyani Andersondan oʻrgangan.",
           "speaker": "Solnoma"
         },
         "2": {
-          "text": "Linkoln vazirlarining bittasidan boshqa hammasi qalʼani topshirishni maslahat bergan. U esa Janubiy Karolina gubernatoriga xat yozdi: faqat oziq-ovqat olib kemasi kelmoqda. Qalʼaga hujum qilinmasa, na toʻp, na askar boʻladi.",
+          "text": "Linkoln Janubiy Karolina gubernatoriga yordam kemasi oziq-ovqat olib kelayotganini maʼlum qiladi. Qalʼaga hujum qilinsagina askar va toʻp yuboradi.",
           "speaker": "Solnoma"
         }
       }
     },
     "sumter-choice": {
       "title": "Samter qalʼasi · 1861-yil 12-aprel, tonggi 4:30",
-      "prompt": "Birinchi snaryad qalʼa tepasida portlaydi. Anderson uzoq chidolmaydi. Yordam floti bandargoh chegarasi tashqarisida kutmoqda. Buyrugʻingiz qanday?",
+      "prompt": "Qalʼa oʻqqa tutilmoqda. Yordam kemasi bandargohda kutib turibdi. Qanday buyruq berasiz?",
       "options": {
         "resupply": {
-          "label": "Bayroqni himoya qiling",
-          "description": "Birinchi oʻqni Janub uzdi va Shimol oyoqqa turadi. Isyonni bostirish uchun 75 000 koʻngillini chaqiring."
+          "label": "Samter qalʼasiga yordam yuboring",
+          "description": "Yordam kemasini qalʼaga yuboring. Konfederatsiya hujumidan soʻng Ittifoqni himoya qilish uchun koʻngillilarni safarbar eting."
         },
         "let-go": {
-          "label": "Janub tinch ketsin",
-          "description": "General Skott aytganidek, \"Adashgan opa-singillar, tinchlik bilan keting\". Bir qalʼa uchun amerikaliklar qoni toʻkilmasin."
+          "label": "Samter qalʼasini boʻshating",
+          "description": "Garnizonni qaytaring va ajralib chiqqan shtatlarni oʻz holiga qoʻying."
         }
       }
     },
     "sumter-abandoned": {
       "narration": {
         "0": {
-          "text": "Anderson bayrogʻini tushiradi va toʻliq harbiy hurmat bilan shimolga suzib ketadi. Virjiniya, Shimoliy Karolina, Tennessi va Arkanzas hozircha Ittifoqda qoladi.",
+          "text": "1861-yil aprel. Anderson bayroqni tushirib, garnizonini kema bilan shimolga olib ketadi. Ikkilanib turgan toʻrtta quldor shtat Ittifoqda qoladi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Amerika Konfederativ Shtatlarini bir yil ichida Britaniya va Fransiya tan oladi. Ikki Amerika oʻrtasidagi chegara Ogayo daryosi boʻylab oʻtadi.",
+          "text": "Bir yil oʻtib, Britaniya va Fransiya Konfederatsiyani tan oladi. Ogayo daryosi ikki davlat oʻrtasidagi chegaraga aylanadi.",
           "speaker": "Solnoma"
         }
       }
@@ -171,19 +171,19 @@
     "war-begins": {
       "narration": {
         "0": {
-          "text": "Oʻttiz toʻrt soatdan keyin Samter qalʼasi taslim boʻladi. Ikki tomondan ham hech kim halok boʻlmagan. Bu uzoq vaqt davomidagi oxirgi yaxshi xabar.",
+          "text": "1861-yil aprel. Oʻttiz toʻrt soatlik bombardimondan soʻng Samter taslim boʻladi. Linkoln koʻngillilarni safarbar etadi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Virjiniya, Arkanzas, Tennessi va Shimoliy Karolina Konfederatsiyaga qoʻshiladi. Robert E. Li Ittifoq armiyasi qoʻmondonligini taklif qilishganda isteʼfoga chiqadi: u Virjiniyaga qarshi jang qilmaydi.",
+          "text": "Yana toʻrt shtat Konfederatsiyaga qoʻshiladi. Robert E. Li Ittifoq armiyasidagi lavozimini tark etib, Virjiniya tomonida jang qiladi.",
           "speaker": "Solnoma"
         },
         "2": {
-          "text": "Vashington chodirlar bilan oʻralgan. Oʻsha yozi Bull-Randa Ittifoq armiyasi vahima ichida poytaxtga qochib qaytadi. General Makklellan armiyani qayta tuzadi, uni ajoyib mashq qildiradi, lekin ishga solmaydi.",
+          "text": "1861-yil iyul. Ittifoq Bull-Randa yengiladi. General Makklellan Vashington tashqarisida tarqalgan armiyani qayta tuzadi.",
           "speaker": "Solnoma"
         },
         "3": {
-          "text": "1862-yil sentabr. Li Merilendga bostirib kiradi. Ittifoq askari tashlab ketilgan lagerda uning buyrugʻi nusxasini uchta sigaraga oʻralgan holda topib oladi. Endi bahonaga oʻrin yoʻq.",
+          "text": "1862-yil sentabr. Li Merilendga bostirib kiradi. Ittifoq askari uchta sigaraga oʻralgan jangovar buyruqlarni topib oladi.",
           "speaker": "Solnoma"
         }
       }
@@ -191,7 +191,7 @@
     "antietam-battle": {
       "battle": {
         "name": "Antitem jangi",
-        "objective": "1862-yil 17-sentabr, Sharpsberg, Merilend. Li Shimolga 38 000 kishi bilan bostirib kirdi. Sizda 87 000 askar va uchta sigaraga oʻralgan holda topilgan uning jang rejasi nusxasi bor. Unga yordam yetib kelmasidan oldin uni Potomak ortiga quvib chiqaring.",
+        "objective": "1862-yil 17-sentabr. Yordam kuchlari kelmasidan Lini Merilenddan siqib chiqaring. Jang makkajoʻxori dalasidan koʻprikka koʻchganda uchta dala buyrugʻidan foydalaning.",
         "player": {
           "name": "Potomak armiyasi"
         },
@@ -258,14 +258,14 @@
     },
     "emancipation-choice": {
       "title": "Oq uy · 1862-yil 22-sentabr",
-      "prompt": "Li Potomak ortiga chekindi. Iyuldan beri isyonchi shtatlardagi barcha qullarni ozod qiluvchi farmon loyihasi stolingiz tortmasida yotibdi.",
+      "prompt": "Li chekindi. Stol ustida isyonkor shtatlardagi qullarni ozod qilish haqidagi farmon loyihasi turibdi.",
       "options": {
         "sign": {
-          "label": "Farmonni imzolang",
+          "label": "Qullar ozodligini eʼlon qiling",
           "description": "\"Agar mening ismim tarixga kirsa, aynan shu ish uchun kiradi.\" 1863-yil 1-yanvarda uch yarim million kishi abadiy ozod deb eʼlon qilinadi."
         },
         "delay": {
-          "label": "Kuting. Hali erta",
+          "label": "Ozodlik eʼlonini kechiktiring",
           "description": "Chegara shtatlari ketib qolishi, armiya isyon koʻtarishi mumkin. Avval Ittifoq uchun kurashing, qullik masalasini keyin hal qilasiz."
         }
       }
@@ -273,7 +273,7 @@
     "proclamation": {
       "narration": {
         "0": {
-          "text": "1863-yil Yangi yil kuni. Linkoln ertalabdan mehmonlar bilan qoʻl berib koʻrishgan, qalamni olganida qoʻli qaltiraydi. \"Agar qoʻlim qaltiraganini koʻrishsa, ikkilangan ekan deyishadi\", deydi u.",
+          "text": "1863-yil 1-yanvar. Soatlab odamlar bilan qoʻl berib koʻrishgan Linkoln qoʻlini qimirlatmay tutib, Qullarni ozod qilish haqidagi farmonni imzolaydi.",
           "speaker": "Solnoma"
         },
         "1": {
@@ -297,7 +297,7 @@
           "speaker": "Frederik Duglass"
         },
         "1": {
-          "text": "Maʼnaviy maqsad boʻlmagani uchun Yevropaga urush chegaralar ustidagi janjal boʻlib koʻrinadi. Ittifoq armiyasi qora tanli polklarga ega boʻlmaydi, qullar mehnati esa Konfederatsiyani boqishda davom etadi.",
+          "text": "Farmon imzolanmay qoladi. Ittifoq qora tanli askarlarni safga ololmaydi, London esa urushga aralashish haqida oʻylay boshlaydi.",
           "speaker": "Solnoma"
         },
         "2": {
@@ -307,7 +307,7 @@
       }
     },
     "explore-gettysburg": {
-      "prompt": "Jang maydonini kezing: atrofni koʻrish uchun suring va porlab turgan belgilarni bosing. Soʻng qanday jang qilishni tanlang.",
+      "prompt": "Dala tuzilishini oʻrganing. Tosh devor Ittifoq mudofaasining tayanchi, yoʻl esa ochiq dala orqali Li turgan qirga olib boradi.",
       "hotspots": {
         "round-top": {
           "label": "Kichik Raund-Top",
@@ -330,14 +330,14 @@
           "description": "Farmondan keyin qora tanli erkaklar Ittifoq armiyasida xizmat qila oladi, butun Shimolda va bosib olingan Janubda yollash idoralari ochilmoqda. 1865-yilgacha 180 000 ga yaqin kishi yoziladi. Frederik Duglassning oʻz oʻgʻillari Charlz va Lyuis birinchilar qatorida."
         },
         "ridge": {
-          "label": "Tosh devor",
+          "label": "Jang rejasini tanlang",
           "title": "Midning qarori",
           "description": "General Mid qoʻmondonlikni olganiga olti kun boʻldi. Kecha generallari qolib jang qilish uchun ovoz berishdi. Endi u qanday jang qilishni hal qilishi kerak."
         }
       }
     },
     "explore-gettysburg-delayed": {
-      "prompt": "Jang maydonini kezing: atrofni koʻrish uchun suring va porlab turgan belgilarni bosing. Soʻng qanday jang qilishni tanlang.",
+      "prompt": "Ozodlik eʼloni kechiktirildi. Ittifoqning askari kamroq, London esa urushga aralashish masalasini koʻrib chiqmoqda.",
       "hotspots": {
         "round-top": {
           "label": "Kichik Raund-Top",
@@ -360,7 +360,7 @@
           "description": "Farmon boʻlmagani uchun Britaniya gazetalari buni qullik emas, bojlar va ittifoq haqidagi urush deb atamoqda. Londondagi hukumat vositachilik taklif qilish, yaʼni Konfederatsiyani tan olish masalasini muhokama qilmoqda."
         },
         "ridge": {
-          "label": "Tosh devor",
+          "label": "Jang rejasini tanlang",
           "title": "Midning qarori",
           "description": "General Mid qoʻmondonlikni olganiga olti kun boʻldi. Kecha generallari qolib jang qilish uchun ovoz berishdi. Endi u qanday jang qilishni hal qilishi kerak."
         }
@@ -368,7 +368,7 @@
     },
     "gettysburg-choice": {
       "title": "Qabriston tizmasi · 1863-yil 3-iyul",
-      "prompt": "Ikki kunlik jang, oʻn minglab askar halok boʻldi, yaralandi yoki bedarak yoʻqoldi. Li yana bir zarbaga kuch toʻplamoqda. Uni qanday kutib olasiz?",
+      "prompt": "Li yana hujumga tayyorlanmoqda. Ozodlik farmoni qora tanli erkaklarga Ittifoq armiyasiga kirish imkonini berdi.",
       "options": {
         "hold-ridge": {
           "label": "Balandlikni ushlab turing",
@@ -382,7 +382,7 @@
     },
     "gettysburg-choice-delayed": {
       "title": "Qabriston tizmasi · 1863-yil 3-iyul",
-      "prompt": "Ikki kunlik jang, oʻn minglab askar halok boʻldi, yaralandi yoki bedarak yoʻqoldi. Li yana bir zarbaga kuch toʻplamoqda. Uni qanday kutib olasiz?",
+      "prompt": "Li yana hujumga tayyorlanmoqda. Ozodlik eʼloni kechiktirilgani uchun safingizda yangi askarlar kamroq.",
       "options": {
         "hold-ridge": {
           "label": "Balandlikni ushlab turing",
@@ -397,7 +397,7 @@
     "gettysburg-hold": {
       "battle": {
         "name": "Pikket hujumi",
-        "objective": "1863-yil 3-iyul, soat bir. Bir yuz ellikta konfederat toʻpi ikki soatdan beri Qabriston tizmasini oʻqqa tutmoqda. Endi 12 500 kishi bir mil narida daraxtlar orasidan chiqib, tosh devoringiz tomon yurib kelmoqda. Uni ushlab turing.",
+        "objective": "Lining qoʻshini ochiq daladan oʻtayotganda Semeteri qiridagi tosh devorni himoya qiling.",
         "player": {
           "name": "Potomak armiyasi"
         },
@@ -453,7 +453,7 @@
     "gettysburg-attack": {
       "battle": {
         "name": "Seminariya tizmasiga hujum",
-        "objective": "1863-yil 3-iyul. Hujumni kutish oʻrniga, siz Potomak armiyasini ochiq dalalar orqali Seminariya tizmasidagi Li toʻplari tomon yuborasiz. Gʻalaba qozonsangiz, uning armiyasi tugaydi. Yutqazsangiz, Vashingtonga yoʻl ochiladi.",
+        "objective": "Emmitsburg yoʻlidan oʻtib, Seminariya qiridagi Lining safini yorib oʻting.",
         "player": {
           "name": "Potomak armiyasi"
         },
@@ -509,7 +509,7 @@
     "gettysburg-hold-delayed": {
       "battle": {
         "name": "Pikket hujumi",
-        "objective": "1863-yil 3-iyul, soat bir. Bir yuz ellikta konfederat toʻpi ikki soatdan beri Qabriston tizmasini oʻqqa tutmoqda. Endi 12 500 kishi bir mil narida daraxtlar orasidan chiqib, tosh devoringiz tomon yurib kelmoqda. Uni ushlab turing.",
+        "objective": "Kamroq askar bilan Semeteri qirini himoya qiling. Ozodlik eʼloni kechiktirilgani uchun Ittifoq kamroq askar yolladi.",
         "player": {
           "name": "Potomak armiyasi"
         },
@@ -565,7 +565,7 @@
     "gettysburg-attack-delayed": {
       "battle": {
         "name": "Seminariya tizmasiga hujum",
-        "objective": "1863-yil 3-iyul. Hujumni kutish oʻrniga, siz Potomak armiyasini ochiq dalalar orqali Seminariya tizmasidagi Li toʻplari tomon yuborasiz. Gʻalaba qozonsangiz, uning armiyasi tugaydi. Yutqazsangiz, Vashingtonga yoʻl ochiladi.",
+        "objective": "Kamroq askar bilan Emmitsburg yoʻlidan oʻting. Ozodlik eʼloni kechiktirilgani uchun Ittifoq kamroq askar yolladi.",
         "player": {
           "name": "Potomak armiyasi"
         },
@@ -633,26 +633,26 @@
     "fords-intro": {
       "narration": {
         "0": {
-          "text": "Gettisberg bardosh berdi. Ertasi kuni Viksberg Uliss S. Grantga taslim boʻladi va Konfederatsiya ikkiga boʻlinadi. Linkoln Grantni sharqqa chaqirib, unga barcha Ittifoq armiyalari qoʻmondonligini topshiradi.",
+          "text": "Gettisbergda Ittifoq gʻalaba qozonadi. Ertasi kuni Viksberg Uliss S. Grantga taslim boʻladi. Linkoln Grantni barcha Ittifoq qoʻshinlariga qoʻmondon etib tayinlaydi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "1865-yil 9-aprel. Appomattoks sud binosida Li Grantga taslim boʻladi. Grant askarlariga xursandchilik qilmaslikni buyuradi: \"Isyonchilar yana bizning vatandoshlarimiz.\"",
+          "text": "Li nihoyat taslim boʻlganida, Grant askarlaridan jim turishni soʻraydi. «Isyonchilar endi yana vatandoshlarimiz».",
           "speaker": "Solnoma"
         },
         "2": {
-          "text": "Besh kundan keyin. Muqaddas juma, 14-aprel. Gazetalar Prezident va general Grant bugun kechqurun Ford teatridagi komediyaga borishini eʼlon qildi.",
+          "text": "Janglar tugagach, Vashington gazetalari bu oqshom Ford teatriga Linkoln va Grant kelishi kutilayotganini yozadi.",
           "speaker": "Solnoma"
         },
         "3": {
-          "text": "Jon Uilks But ismli aktyor eʼlonni oʻqiydi. U bu teatrni va spektaklning har bir satrini biladi.",
+          "text": "Jon Uilks But xabarni oʻqiydi. U teatrni ham, pyesaning har bir jumlasini ham yaxshi biladi.",
           "speaker": "Solnoma"
         }
       }
     },
     "fords-choice": {
-      "title": "Ford teatri · 1865-yil 14-aprel",
-      "prompt": "Meri spektaklni koʻrmoqchi. Grantning aytishicha, xotini Nyu-Jersidagi bolalarini koʻrgani borishni afzal koʻradi. Qoʻriqchingiz Jon Parkerning joyidan ketib qolish odati bor. Nima qilasiz?",
+      "title": "Ford teatri · Vashington",
+      "prompt": "Meri tomoshaga bormoqchi. Grant shahardan ketishi mumkin, soqchingiz esa postini tez-tez tashlab ketadi.",
       "options": {
         "go": {
           "label": "Spektaklga boring",
@@ -671,11 +671,11 @@
     "booth": {
       "narration": {
         "0": {
-          "text": "Soat oʻndan chorak oʻtdi. Parker yondagi qovoqxonaga ketgan. Sahnada aktyor har doim eng katta kulgi qoʻzgʻaydigan satrni aytadi.",
+          "text": "Soat 22:15. Linkolnning soqchisi joyida yoʻq. Sahnadagi aktyorning gapi butun zalni kuldiradi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Kulgi shovqini ostida But lojaga kirib, bitta oʻq uzadi. U sahnaga sakraydi, oyogʻini sindiradi va \"Sic semper tyrannis!\" deb qichqirib, tun qorongʻiligiga qochib ketadi.",
+          "text": "Tomoshabinlar kulayotgan paytda But prezident lojasiga kiradi. Teatrda oʻq ovozi yangraydi.",
           "speaker": "Solnoma"
         },
         "2": {
@@ -699,7 +699,7 @@
     "stayed-home": {
       "narration": {
         "0": {
-          "text": "But Ford teatri tashqarisida hech qachon kelmaydigan aravani kutadi. Uning doʻstlarini allaqachon kuzatib yurgan Edvin Stentonning detektivlari ikki kundan keyin uni ijara uyida hibsga oladi.",
+          "text": "Vashington · Oʻsha oqshom. Prezident aravasi Ford teatriga kelmaydi. Oradan ikki kun oʻtib, But hibsga olinadi.",
           "speaker": "Solnoma"
         },
         "1": {
@@ -834,7 +834,7 @@
           "text": "Endryu Jonson eski Janub yetakchilarini yana hokimiyatga qaytaradi va Qayta qurish vaʼdasi bir asrlik Jim Krouga aylanib ketadi."
         },
         "2": {
-          "text": "Siz buni oʻqiyotgan haqiqat shu. Mamlakat Linkoln Gettisbergda bergan vaʼdani bajarishni boshlashi uchun 1960-yillargacha kutishga toʻgʻri keldi."
+          "text": "Bir asr oʻtgach, fuqarolik huquqlari uchun harakat teng fuqarolik vaʼdasini amalga oshirishga qaratilgan federal qonunlar qabul qilinishiga erishadi."
         }
       }
     }

@@ -3,7 +3,7 @@
    so whole armies render as a single InstancedMesh draw call. */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import type { Helmet } from '../types';
+import type { CharacterDef, Helmet, UnitType } from '../types';
 
 const SKIN = '#d8a77a';
 const STEEL = '#9aa3ad';
@@ -47,11 +47,95 @@ function part(
 }
 
 function merge(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
-    const nonIndexed = parts.map((g) => (g.index ? g.toNonIndexed() : g));
-    // drop uv mismatch issues: ensure all have uv (primitives do)
-    const merged = mergeGeometries(nonIndexed, false)!;
-    nonIndexed.forEach((g) => g.dispose());
+    const indexed = parts.every((geometry) => geometry.index !== null);
+    const compatible = indexed ? parts : parts.map((geometry) => {
+        if (!geometry.index) return geometry;
+        const converted = geometry.toNonIndexed();
+        geometry.dispose();
+        return converted;
+    });
+    const merged = mergeGeometries(compatible, false)!;
+    compatible.forEach((geometry) => geometry.dispose());
     return merged;
+}
+
+const PROFILES: Record<string, { width: number; length: number; features?: 'beard' | 'chin' | 'moustache' | 'glasses' }> = {
+    timur: { width: 0.94, length: 1.03, features: 'beard' },
+    shahrukh: { width: 0.88, length: 1.09, features: 'moustache' },
+    franklin: { width: 1.08, length: 0.95, features: 'glasses' },
+    jefferson: { width: 0.88, length: 1.1 },
+    danton: { width: 1.09, length: 1.03 },
+    lincoln: { width: 0.86, length: 1.14, features: 'chin' },
+    douglass: { width: 0.97, length: 1.04, features: 'chin' },
+    grant: { width: 0.96, length: 1, features: 'beard' },
+    lee: { width: 0.96, length: 1.02, features: 'beard' },
+    'franz-ferdinand': { width: 0.96, length: 1.05, features: 'moustache' },
+    wilson: { width: 0.9, length: 1.1, features: 'glasses' },
+    churchill: { width: 1.09, length: 0.94 },
+    chamberlain: { width: 0.87, length: 1.11, features: 'moustache' },
+    rhee: { width: 0.93, length: 1.05 },
+    truman: { width: 0.94, length: 1, features: 'glasses' },
+    macarthur: { width: 0.91, length: 1.11 },
+    lenin: { width: 0.98, length: 1, features: 'chin' },
+};
+
+export function buildCastHead(def: CharacterDef): THREE.BufferGeometry {
+    const { width, length, features } = PROFILES[def.id] ?? { width: 1, length: 1 };
+    const skin = def.skin ?? SKIN;
+    const shade = (offset: number) => `#${new THREE.Color(skin).offsetHSL(0, 0, offset).getHexString()}`;
+    const hair = def.hair ?? '#38291f';
+    const pieces: THREE.BufferGeometry[] = [];
+    const shape = (geo: THREE.BufferGeometry, color: string, position: [number, number, number]) => {
+        pieces.push(tint(geo.translate(...position), color, true));
+    };
+    const oval = (color: string, position: [number, number, number], scale: [number, number, number], tilt = 0) =>
+        shape(new THREE.SphereGeometry(1, 10, 6).scale(...scale).rotateZ(tilt), color, position);
+
+    // Shape the cheeks, eye sockets and profile into one lit surface.
+    const head = new THREE.SphereGeometry(1, 36, 26);
+    const vertices = head.attributes.position;
+    const contour = (x: number, y: number, atX: number, atY: number, w: number, h: number) =>
+        Math.exp(-(((x - atX) / w) ** 2 + ((y - atY) / h) ** 2));
+    for (let i = 0; i < vertices.count; i++) {
+        const y = vertices.getY(i) * 0.39 + 0.027;
+        const jaw = THREE.MathUtils.smoothstep(y, -0.37, -0.045);
+        const x = vertices.getX(i) * (0.306 + jaw * 0.058);
+        const z = vertices.getZ(i) * 0.344 - 0.025;
+        const front = THREE.MathUtils.smoothstep(z, 0.08, 0.26);
+        const cheek = (def.id === 'churchill' ? 0.092 : 0.062) * contour(Math.abs(x), y, 0.178, -0.085, 0.13, 0.149);
+        const socket = 0.033 * contour(Math.abs(x), y, 0.132, 0.055, 0.082, 0.047);
+        const nose = 0.101 * contour(x, y, 0, -0.071, 0.08, 0.067)
+            + 0.047 * contour(x, y, 0, 0.012, 0.062, 0.147);
+        const chin = 0.056 * contour(x, y, 0, -0.254, 0.167, 0.109);
+        vertices.setXYZ(i, x, y, z + front * (cheek - socket + nose + chin));
+    }
+    head.computeVertexNormals();
+    shape(head, skin, [0, 0, 0]);
+
+    oval(shade(-0.25), [0, -0.183, 0.318], [0.098, 0.012, 0.014]);
+    oval(shade(-0.08), [0, -0.198, 0.314], [0.072, 0.015, 0.016]);
+
+    for (const side of [-1, 1]) {
+        oval(shade(-0.044), [side * 0.336, -0.014, -0.002], [0.055, 0.085, 0.047], side * -0.14);
+        oval(shade(-0.18), [side * 0.134, 0.05, 0.292], [0.066, 0.029, 0.027], side * -0.1);
+        oval('#dfd6c8', [side * 0.132, 0.05, 0.308], [0.051, 0.017, 0.017], side * -0.1);
+        oval('#30251f', [side * 0.126, 0.051, 0.323], [0.018, 0.018, 0.007]);
+        oval(shade(-0.29), [side * 0.137, 0.113, 0.296], [0.075, 0.014, 0.024], side * 0.11);
+        if (features === 'glasses') {
+            shape(new THREE.TorusGeometry(0.081, 0.009, 5, 16).scale(1.1, 0.85, 1), '#72523a', [side * 0.134, 0.054, 0.35]);
+        }
+        if (features === 'moustache' || features === 'beard') {
+            oval(hair, [side * 0.067, -0.143, 0.345], [0.081, 0.028, 0.03], side * -0.27);
+        }
+    }
+    if (features === 'beard' || features === 'chin') {
+        const beardWidth = def.id === 'lincoln' ? 0.245 : features === 'beard' ? 0.25 : 0.145;
+        oval(hair, [0, -0.265, 0.205], [beardWidth, def.id === 'timur' ? 0.171 : 0.115, 0.128]);
+    }
+    if (features === 'glasses') {
+        shape(new THREE.BoxGeometry(0.094, 0.012, 0.015), '#72523a', [0, 0.064, 0.355]);
+    }
+    return merge(pieces).scale(width, length, 1);
 }
 
 export interface ArmyPalette {
@@ -64,12 +148,15 @@ export interface ArmyPalette {
 // ─── Infantry: tunic, lamellar chest, helmet with spike, shield, spear ─────
 export function buildInfantry(p: ArmyPalette): THREE.BufferGeometry {
     return merge([
-        // skirted tunic
-        part(new THREE.CylinderGeometry(0.3, 0.46, 0.95, 8), p.cloth, [0, 0.48, 0]),
+        // Split hem over boots, with a contrasting tunic beneath the armour.
+        part(new THREE.CylinderGeometry(0.31, 0.42, 0.62, 8), p.cloth, [0, 0.61, 0]),
+        ...[-0.15, 0.15].map((x) => part(new THREE.BoxGeometry(0.16, 0.33, 0.25), WOOD_DARK, [x, 0.165, 0.04])),
         // belt
         part(new THREE.CylinderGeometry(0.32, 0.32, 0.08, 8), p.accent, [0, 0.92, 0]),
         // lamellar chest
         part(new THREE.CylinderGeometry(0.33, 0.3, 0.5, 8), STEEL_DARK, [0, 1.2, 0]),
+        ...[1.05, 1.19, 1.33].map((y) =>
+            part(new THREE.BoxGeometry(0.49, 0.085, 0.09), STEEL, [0, y, 0.28])),
         // shoulders
         part(new THREE.SphereGeometry(0.13, 6, 5), p.cloth, [-0.3, 1.36, 0]),
         part(new THREE.SphereGeometry(0.13, 6, 5), p.cloth, [0.3, 1.36, 0]),
@@ -78,19 +165,21 @@ export function buildInfantry(p: ArmyPalette): THREE.BufferGeometry {
         part(new THREE.ConeGeometry(0.2, 0.3, 8), STEEL, [0, 1.78, 0]),
         part(new THREE.CylinderGeometry(0.015, 0.03, 0.16, 5), STEEL, [0, 1.98, 0]),
         // round shield on the left arm (boss in the middle)
-        part(new THREE.CylinderGeometry(0.34, 0.34, 0.06, 12), p.accent, [-0.42, 1.05, 0.05], [Math.PI / 2, 0, Math.PI / 2]),
-        part(new THREE.SphereGeometry(0.08, 6, 5), STEEL, [-0.47, 1.05, 0.05]),
+        mpart(new THREE.CylinderGeometry(0.54, 0.54, 0.09, 10), '#c8b591', [-0.45, 1.12, 0.21], [Math.PI / 2, -0.22, 0]),
+        mpart(new THREE.SphereGeometry(0.48, 10, 6), p.accent, [-0.45, 1.12, 0.26], [0, -0.22, 0], [1, 1, 0.22]),
+        mpart(new THREE.SphereGeometry(0.15, 7, 5), STEEL, [-0.45, 1.12, 0.39], undefined, [1, 1, 0.65]),
         // spear in the right hand
-        part(new THREE.CylinderGeometry(0.024, 0.024, 2.3, 5), WOOD, [0.42, 1.15, 0]),
-        part(new THREE.ConeGeometry(0.05, 0.22, 6), STEEL, [0.42, 2.4, 0]),
+        mpart(new THREE.CylinderGeometry(0.042, 0.042, 2.45, 5), WOOD, [0.49, 1.28, 0.22], [0.19, 0, 0]),
+        mpart(new THREE.ConeGeometry(0.08, 0.31, 6), STEEL, [0.49, 2.64, 0.48], [0.19, 0, 0]),
     ]);
 }
 
 // ─── Archer: tunic, sash, turban, bow, quiver ──────────────────────────────
 export function buildArcher(p: ArmyPalette): THREE.BufferGeometry {
-    const bow = new THREE.TorusGeometry(0.5, 0.03, 5, 10, Math.PI);
+    const bow = new THREE.TorusGeometry(0.69, 0.073, 5, 10, Math.PI);
     return merge([
-        part(new THREE.CylinderGeometry(0.28, 0.42, 0.92, 8), p.cloth, [0, 0.46, 0]),
+        mpart(new THREE.CylinderGeometry(0.26, 0.36, 0.73, 8), p.cloth, [0, 0.58, 0]),
+        ...[-1, 1].map((side) => part(new THREE.BoxGeometry(0.18, 0.3, 0.23), WOOD_DARK, [side * 0.18, 0.15, side * 0.11])),
         // crossed sash
         part(new THREE.CylinderGeometry(0.3, 0.34, 0.12, 8), p.accent, [0, 0.95, 0]),
         part(new THREE.CylinderGeometry(0.3, 0.28, 0.46, 8), p.cloth, [0, 1.18, 0]),
@@ -98,8 +187,10 @@ export function buildArcher(p: ArmyPalette): THREE.BufferGeometry {
         part(new THREE.SphereGeometry(0.16, 8, 7), SKIN, [0, 1.52, 0]),
         part(new THREE.SphereGeometry(0.2, 8, 5), p.accent, [0, 1.65, 0], undefined, [1, 0.62, 1]),
         part(new THREE.SphereGeometry(0.06, 5, 4), '#f1e4c8', [0, 1.78, 0]),
-        // bow held out to the left
-        part(bow, WOOD_DARK, [-0.42, 1.2, 0], [0, Math.PI / 2, Math.PI / 2]),
+        // The bow projects from the front shoulder so the curve reads from above.
+        mpart(new THREE.CylinderGeometry(0.09, 0.1, 0.62, 5), p.cloth, [-0.35, 1.28, 0.26], [1.23, 0, -0.32]),
+        mpart(bow, '#d39c59', [-0.53, 1.24, 0.58], [0.12, 0.55, Math.PI / 2]),
+        mpart(new THREE.CylinderGeometry(0.018, 0.018, 1.37, 4), '#e4d1a4', [-0.53, 1.24, 0.58], [0.12, 0, 0]),
         // quiver on the back
         part(new THREE.CylinderGeometry(0.08, 0.06, 0.55, 6), WOOD, [0.12, 1.25, -0.26], [0.35, 0, 0.25]),
         part(new THREE.CylinderGeometry(0.05, 0.01, 0.18, 5), '#d9c8a4', [0.21, 1.55, -0.33], [0.35, 0, 0.25]),
@@ -109,12 +200,6 @@ export function buildArcher(p: ArmyPalette): THREE.BufferGeometry {
 // ─── Cavalry: full horse (head, neck, legs, tail, saddle) + armored rider ──
 function horseParts(p: ArmyPalette, horseColor: string): THREE.BufferGeometry[] {
     const horseDark = `#${new THREE.Color(horseColor).offsetHSL(0, 0, -0.08).getHexString()}`;
-    const legs: THREE.BufferGeometry[] = [];
-    const legPos: [number, number][] = [[-0.22, 0.55], [0.22, 0.55], [-0.22, -0.62], [0.22, -0.62]];
-    for (const [x, z] of legPos) {
-        legs.push(part(new THREE.CylinderGeometry(0.07, 0.055, 0.85, 6), horseDark, [x, 0.42, z]));
-        legs.push(part(new THREE.CylinderGeometry(0.075, 0.075, 0.1, 6), '#2e2218', [x, 0.05, z]));
-    }
     return [
         // body (capsule lying along z)
         part(new THREE.CapsuleGeometry(0.34, 1.0, 4, 8), horseColor, [0, 1.05, 0], [Math.PI / 2, 0, 0]),
@@ -123,19 +208,55 @@ function horseParts(p: ArmyPalette, horseColor: string): THREE.BufferGeometry[] 
         part(new THREE.SphereGeometry(0.33, 7, 6), horseColor, [0, 1.1, -0.5]),
         // neck + head + ears + muzzle
         part(new THREE.CylinderGeometry(0.14, 0.2, 0.62, 7), horseColor, [0, 1.45, 0.72], [0.7, 0, 0]),
-        part(new THREE.BoxGeometry(0.2, 0.24, 0.5), horseColor, [0, 1.72, 0.98], [0.25, 0, 0]),
-        part(new THREE.BoxGeometry(0.14, 0.12, 0.18), horseDark, [0, 1.62, 1.2], [0.25, 0, 0]),
+        part(new THREE.SphereGeometry(0.16, 7, 6), horseColor, [0, 1.72, 0.98], [0.38, 0, 0], [0.8, 0.85, 1.9]),
+        part(new THREE.SphereGeometry(0.106, 7, 5), horseDark, [0, 1.62, 1.2], [0.25, 0, 0], [0.85, 0.65, 1.05]),
         part(new THREE.ConeGeometry(0.045, 0.14, 4), horseDark, [-0.08, 1.88, 0.88]),
         part(new THREE.ConeGeometry(0.045, 0.14, 4), horseDark, [0.08, 1.88, 0.88]),
+        part(new THREE.BoxGeometry(0.255, 0.035, 0.09), '#3c2c25', [0, 1.72, 1.08], [0.38, 0, 0]),
         // mane ridge
         part(new THREE.BoxGeometry(0.06, 0.34, 0.5), '#3a2a1c', [0, 1.62, 0.7], [0.55, 0, 0]),
         // tail
         part(new THREE.ConeGeometry(0.09, 0.7, 6), '#3a2a1c', [0, 0.85, -0.92], [-2.6, 0, 0]),
-        ...legs,
         // saddle blanket (accent) + saddle
-        part(new THREE.BoxGeometry(0.78, 0.1, 0.85), p.accent, [0, 1.32, -0.05]),
+        mpart(new THREE.BoxGeometry(0.91, 0.19, 0.99), p.accent, [0, 1.27, -0.09]),
+        ...[-1, 1].map((side) =>
+            mpart(new THREE.BoxGeometry(0.06, 0.28, 0.76), p.accent, [side * 0.39, 1.13, -0.14], [0, 0, side * 0.18])),
         part(new THREE.BoxGeometry(0.4, 0.12, 0.5), WOOD_DARK, [0, 1.42, -0.05]),
     ];
+}
+
+/** One articulated leg beginning at the shoulder or haunch pivot. */
+export function buildHorseLeg(): THREE.BufferGeometry {
+    return merge([
+        mpart(new THREE.CylinderGeometry(0.105, 0.065, 0.5, 5), '#fff4db', [0, -0.23, -0.025], [-0.12, 0, 0]),
+        mpart(new THREE.CylinderGeometry(0.064, 0.05, 0.39, 5), '#d9c3a8', [0, -0.64, -0.025], [0.14, 0, 0]),
+        mpart(new THREE.BoxGeometry(0.14, 0.12, 0.2), '#524437', [0, -0.88, 0.025]),
+    ]);
+}
+
+export function buildGunWheel(radius: number): THREE.BufferGeometry {
+    return merge([
+        part(new THREE.TorusGeometry(radius * 0.92, radius * 0.092, 5, 16), '#332c22', [0, 0, 0]),
+        ...[0, Math.PI / 3, Math.PI * 2 / 3].map(angle =>
+            part(new THREE.BoxGeometry(radius * 0.09, radius * 1.76, radius * 0.13), '#896441', [0, 0, 0], [0, 0, angle])),
+        mpart(new THREE.CylinderGeometry(radius * 0.21, radius * 0.21, 0.22, 9), '#49423b', [0, 0, 0], [Math.PI / 2, 0, 0]),
+    ]);
+}
+
+export function buildCatapultFrame(): THREE.BufferGeometry {
+    return merge([
+        ...[-1, 1].flatMap(side => [
+            part(new THREE.BoxGeometry(0.42, 0.48, 5.5), WOOD_DARK, [side * 1.38, 0.68, 0]),
+            part(new THREE.BoxGeometry(0.38, 3.04, 0.46), '#88623d', [side * 1.38, 2.08, 0.42]),
+            part(new THREE.BoxGeometry(0.32, 3.7, 0.39), '#755735', [side * 1.38, 1.94, -0.65], [0.62, 0, 0]),
+            part(new THREE.BoxGeometry(0.32, 3.35, 0.39), '#a07847', [side * 1.38, 1.76, 1.24], [-0.56, 0, 0]),
+            part(new THREE.BoxGeometry(0.42, 0.19, 0.51), STEEL_DARK, [side * 1.38, 3.18, 0.42]),
+        ]),
+        ...[-1.9, -0.52, 1.85].map(z =>
+            part(new THREE.BoxGeometry(3.15, 0.32, 0.52), WOOD, [0, 0.93, z])),
+        mpart(new THREE.CylinderGeometry(0.14, 0.14, 3.28, 9), STEEL_DARK, [0, 2.85, 0.42], [0, 0, Math.PI / 2]),
+        mpart(new THREE.CylinderGeometry(0.41, 0.41, 1.1, 12), '#a2895f', [0, 2.85, 0.42], [0, 0, Math.PI / 2]),
+    ]);
 }
 
 export function buildCavalry(p: ArmyPalette, horseColor = '#6b4a2f'): THREE.BufferGeometry {
@@ -160,8 +281,9 @@ export function buildCitizenRobe(): THREE.BufferGeometry {
     return merge([
         part(new THREE.CylinderGeometry(0.26, 0.44, 1.0, 8), '#ffffff', [0, 0.5, 0]),
         part(new THREE.CylinderGeometry(0.27, 0.26, 0.36, 8), '#e6e6e6', [0, 1.12, 0]),
-        // arms folded: two short cylinders across the front
-        part(new THREE.CylinderGeometry(0.07, 0.07, 0.42, 6), '#f2f2f2', [0, 1.05, 0.2], [0, 0, Math.PI / 2]),
+        part(new THREE.CylinderGeometry(0.27, 0.29, 0.09, 8), '#99928b', [0, 0.93, 0]),
+        part(new THREE.CylinderGeometry(0.078, 0.072, 0.35, 6), '#f2f2f2', [-0.265, 1.0, 0.105], [-0.38, 0, -0.11]),
+        part(new THREE.CylinderGeometry(0.074, 0.07, 0.36, 6), '#dad2c2', [0.28, 1.02, 0.135], [-0.62, 0, 0.34]),
         part(new THREE.SphereGeometry(0.12, 6, 5), '#e6e6e6', [-0.26, 1.18, 0.05]),
         part(new THREE.SphereGeometry(0.12, 6, 5), '#e6e6e6', [0.26, 1.18, 0.05]),
     ]);
@@ -169,7 +291,8 @@ export function buildCitizenRobe(): THREE.BufferGeometry {
 
 export function buildCitizenHead(): THREE.BufferGeometry {
     return merge([
-        part(new THREE.SphereGeometry(0.17, 8, 7), SKIN, [0, 0, 0]),
+        part(new THREE.SphereGeometry(0.17, 8, 7), SKIN, [0, 0, 0], undefined, [0.9, 1.08, 1]),
+        part(new THREE.SphereGeometry(0.041, 5, 4), SKIN, [0, -0.013, 0.152]),
         part(new THREE.SphereGeometry(0.21, 8, 5), '#f1e4c8', [0, 0.13, 0], undefined, [1, 0.6, 1]),
         part(new THREE.SphereGeometry(0.055, 5, 4), '#c9b88a', [0, 0.27, 0]),
     ]);
@@ -232,6 +355,8 @@ export function buildMusketeer(p: ArmyPalette): THREE.BufferGeometry {
         part(new THREE.BoxGeometry(0.07, 0.72, 0.04), BELT, [0, 1.12, 0.29], [0, 0, -0.6]),
         part(new THREE.SphereGeometry(0.12, 6, 5), p.cloth, [-0.3, 1.36, 0]),
         part(new THREE.SphereGeometry(0.12, 6, 5), p.cloth, [0.3, 1.36, 0]),
+        part(new THREE.BoxGeometry(0.27, 0.34, 0.17), '#574737', [0, 1.2, -0.31]),
+        part(new THREE.CapsuleGeometry(0.074, 0.29, 2, 6), p.accent, [0, 1.4, -0.31], [0, 0, Math.PI / 2]),
         // head + powdered queue + tricorne
         part(new THREE.SphereGeometry(0.16, 8, 7), SKIN, [0, 1.56, 0]),
         part(new THREE.SphereGeometry(0.1, 6, 5), '#e8e2d4', [0, 1.55, -0.12]),
@@ -257,7 +382,9 @@ export function buildRifleman(p: ArmyPalette): THREE.BufferGeometry {
         part(new THREE.CylinderGeometry(0.3, 0.3, 0.03, 10), '#3b2f22', [0, 1.68, 0]),
         part(new THREE.CylinderGeometry(0.15, 0.17, 0.16, 8), '#3b2f22', [0, 1.77, 0]),
         // long rifle held at the ready
-        part(new THREE.CylinderGeometry(0.025, 0.03, 1.7, 5), WOOD_DARK, [0.25, 1.25, 0.25], [1.1, 0, 0]),
+        mpart(new THREE.BoxGeometry(0.16, 0.17, 0.64), '#704830', [0.29, 1.15, 0.12], [-0.22, 0, 0]),
+        mpart(new THREE.CylinderGeometry(0.051, 0.057, 1.32, 5), STEEL_DARK, [0.29, 1.31, 0.94], [1.39, 0, 0]),
+        mpart(new THREE.CylinderGeometry(0.085, 0.08, 0.53, 5), p.cloth, [-0.09, 1.26, 0.33], [1.0, 0, 0.78]),
         // powder horn
         part(new THREE.ConeGeometry(0.06, 0.28, 6), '#e9dcc0', [-0.24, 0.95, 0.1], [0, 0, 1.2]),
     ]);
@@ -400,6 +527,7 @@ export function buildTrenchSoldier(p: ArmyPalette, helmet: Helmet = 'brodie'): T
         mpart(new THREE.BoxGeometry(0.2, 0.06, 0.04), p.accent, [0, 1.42, 0.2]),
         // pack + rolled groundsheet + entrenching tool
         mpart(new THREE.BoxGeometry(0.36, 0.34, 0.16), WEBBING, [0, 1.16, -0.3]),
+        mpart(new THREE.BoxGeometry(0.28, 0.13, 0.046), p.accent, [0, 1.25, -0.39]),
         mpart(new THREE.CapsuleGeometry(0.07, 0.3, 3, 6), dark, [0, 1.38, -0.3], [0, 0, Math.PI / 2]),
         mpart(new THREE.BoxGeometry(0.1, 0.18, 0.03), '#4a3a28', [0.12, 0.86, -0.3]),
         // shoulders + arms angled forward to the rifle
@@ -417,7 +545,7 @@ export function buildTrenchSoldier(p: ArmyPalette, helmet: Helmet = 'brodie'): T
     ]);
 }
 
-/** Machine-gun team: one gunner kneeling behind a water-cooled gun on a tripod. */
+/** Low two-person crew and a long, dark equipment profile. */
 export function buildMachineGunner(p: ArmyPalette, helmet: Helmet = 'brodie'): THREE.BufferGeometry {
     return merge([
         // kneeling legs
@@ -425,6 +553,7 @@ export function buildMachineGunner(p: ArmyPalette, helmet: Helmet = 'brodie'): T
         mpart(new THREE.CylinderGeometry(0.075, 0.07, 0.38, 6), p.cloth, [0.12, 0.22, 0.12], [0.3, 0, 0]),
         mpart(new THREE.CylinderGeometry(0.27, 0.27, 0.46, 8), p.cloth, [0, 0.62, -0.08], [0.25, 0, 0]),
         mpart(new THREE.CylinderGeometry(0.29, 0.29, 0.07, 8), WEBBING, [0, 0.45, -0.1]),
+        mpart(new THREE.BoxGeometry(0.37, 0.19, 0.11), p.accent, [0, 0.7, -0.31]),
         mpart(new THREE.SphereGeometry(0.15, 8, 7), SKIN, [0, 1.0, 0.04]),
         ...helmetParts(helmet, 1.08, p.cloth),
         mpart(new THREE.CylinderGeometry(0.06, 0.06, 0.42, 6), p.cloth, [-0.2, 0.74, 0.22], [1.2, 0, 0]),
@@ -434,12 +563,15 @@ export function buildMachineGunner(p: ArmyPalette, helmet: Helmet = 'brodie'): T
         mpart(new THREE.CylinderGeometry(0.02, 0.02, 0.6, 4), STEEL_DARK, [-0.2, 0.28, 0.5], [-0.3, 0, 0.5]),
         mpart(new THREE.CylinderGeometry(0.02, 0.02, 0.6, 4), STEEL_DARK, [0.2, 0.28, 0.5], [-0.3, 0, -0.5]),
         // receiver, water jacket, muzzle, ammunition belt box
-        mpart(new THREE.BoxGeometry(0.16, 0.16, 0.34), '#2b2d2f', [0, 0.66, 0.5]),
-        mpart(new THREE.CylinderGeometry(0.075, 0.075, 0.6, 10), '#3a3d40', [0, 0.68, 0.95], [Math.PI / 2, 0, 0]),
-        mpart(new THREE.CylinderGeometry(0.03, 0.04, 0.12, 6), '#1e1f20', [0, 0.68, 1.3], [Math.PI / 2, 0, 0]),
-        mpart(new THREE.BoxGeometry(0.18, 0.16, 0.26), '#4f5a3a', [0.28, 0.12, 0.5]),
-        // sandbag lip in front of the gun
-        mpart(new THREE.CapsuleGeometry(0.1, 0.5, 3, 6), '#a8956c', [0, 0.1, 1.15], [0, 0, Math.PI / 2]),
+        mpart(new THREE.BoxGeometry(0.27, 0.23, 0.45), '#25282b', [0, 0.68, 0.57]),
+        mpart(new THREE.CylinderGeometry(0.115, 0.115, 0.75, 7), '#404742', [0, 0.7, 1.11], [Math.PI / 2, 0, 0]),
+        mpart(new THREE.CylinderGeometry(0.06, 0.07, 0.26, 5), '#202322', [0, 0.7, 1.57], [Math.PI / 2, 0, 0]),
+        mpart(new THREE.BoxGeometry(0.29, 0.24, 0.33), '#84734a', [0.54, 0.12, 0.57]),
+        mpart(new THREE.BoxGeometry(0.55, 0.05, 0.13), '#b89458', [0.33, 0.64, 0.55], [0, 0, -0.27]),
+        mpart(new THREE.CapsuleGeometry(0.17, 0.38, 2, 6), p.cloth, [0.74, 0.2, -0.17], [Math.PI / 2, 0, 0]),
+        mpart(new THREE.BoxGeometry(0.4, 0.34, 0.43), p.cloth, [0.74, 0.47, 0.1], [0.4, 0, -0.16]),
+        mpart(new THREE.SphereGeometry(0.15, 6, 5), SKIN, [0.7, 0.73, 0.26]),
+        ...helmetParts(helmet, 0.84, p.cloth).map((geometry) => geometry.translate(0.7, 0, 0.26)),
     ]);
 }
 
@@ -459,6 +591,46 @@ export function buildModernCavalry(p: ArmyPalette, helmet: Helmet = 'brodie', ho
     ]);
 }
 
+/** The distant field keeps team colours, stance and equipment in its silhouette. */
+export function buildFieldSilhouette(
+    palette: ArmyPalette, helmet: Helmet, type: UnitType, armour: boolean,
+): THREE.BufferGeometry {
+    if (type === 'cavalry') {
+        if (!armour) return buildModernCavalry(palette, helmet);
+        const slabTurret = helmet === 'stahlhelm' || helmet === 'kepi';
+        const turret = slabTurret
+            ? new THREE.CylinderGeometry(0.86, 0.91, 0.59, 6, 1, false, Math.PI / 6)
+            : new THREE.CylinderGeometry(0.74, 0.90, 0.81, 9);
+        const turretHeight = slabTurret ? 1.64 : 1.78;
+        return merge([
+            ...[-1, 1].flatMap((side) => [
+                mpart(new THREE.BoxGeometry(0.63, 0.83, 4.12), '#272924', [side * 1.04, 0.43, 0]),
+                ...[-1.35, 0, 1.35].map((z) =>
+                    mpart(new THREE.BoxGeometry(0.63, 0.055, 0.14), '#5d5b4c', [side * 1.04, 0.865, z])),
+            ]),
+            mpart(new THREE.BoxGeometry(2.32, 0.66, 3.59), palette.cloth, [0, 1.01, -0.18]),
+            mpart(new THREE.BoxGeometry(1.99, 0.52, 0.94), palette.cloth, [0, 0.97, 1.74], [0.59, 0, 0]),
+            mpart(turret, palette.cloth, [0, turretHeight, -0.21]),
+            mpart(new THREE.BoxGeometry(0.72, 0.09, 0.46), palette.accent, [0, slabTurret ? 1.965 : 2.21, -0.29]),
+            mpart(new THREE.CylinderGeometry(0.112, 0.138, 2.33, 6), '#4a4c43', [0, turretHeight, 1.78], [Math.PI / 2, 0, 0]),
+            mpart(new THREE.BoxGeometry(0.31, 0.26, 0.25), '#323630', [0, turretHeight, 2.96]),
+        ]);
+    }
+    if (type === 'archer') return buildMachineGunner(palette, helmet);
+    const height = 1.61;
+    const helmetWide = helmet === 'brodie' || helmet === 'adrian';
+    return merge([
+        ...[-1, 1].map((side) =>
+            mpart(new THREE.BoxGeometry(0.19, 0.8, 0.28), palette.cloth, [side * 0.15, 0.4, side * 0.12], [side * 0.15, 0, 0])),
+        mpart(new THREE.CylinderGeometry(0.28, 0.22, 0.59, 6), palette.cloth, [0, height - 0.46, 0]),
+        mpart(new THREE.BoxGeometry(0.38, 0.35, 0.16), palette.accent, [0, height - 0.48, -0.229]),
+        mpart(new THREE.SphereGeometry(0.153, 6, 4), SKIN, [0, height, 0]),
+        mpart(new THREE.CylinderGeometry(0.137, helmetWide ? 0.225 : 0.185, 0.15, 7), palette.cloth, [0, height + 0.09, 0]),
+        mpart(new THREE.BoxGeometry(0.1, 1.29, 0.106), '#594536', [0, 1.21, 0.258], [0.29, 0, -0.87]),
+        mpart(new THREE.BoxGeometry(0.065, 0.51, 0.07), '#434d4b', [-0.48, 1.65, 0.389], [0.29, 0, -0.87]),
+    ]);
+}
+
 /** Rifle bullet / shell fragment (modern projectiles are tiny and fast). */
 export function buildBullet(): THREE.BufferGeometry {
     return merge([mpart(new THREE.CapsuleGeometry(0.04, 0.12, 2, 4), '#c9a24a', [0, 0, 0])]);
@@ -468,6 +640,9 @@ export function buildBullet(): THREE.BufferGeometry {
     The national marking is picked from the crew's helmet so no extra config is needed. */
 export function buildTank(p: ArmyPalette, helmet: Helmet = 'm1'): THREE.BufferGeometry {
     const german = helmet === 'stahlhelm';
+    const turret = german || helmet === 'kepi'
+        ? new THREE.CylinderGeometry(0.86, 0.94, 0.62, 6, 1, false, Math.PI / 6)
+        : new THREE.CylinderGeometry(0.78, 0.9, 0.62, 10);
     // hull paint follows the army's uniform colour: olive drab, desert sand or field grey
     const hull = `#${new THREE.Color(p.cloth).offsetHSL(0, -0.04, -0.03).getHexString()}`;
     const dark = `#${new THREE.Color(hull).offsetHSL(0, 0, -0.07).getHexString()}`;
@@ -481,12 +656,18 @@ export function buildTank(p: ArmyPalette, helmet: Helmet = 'm1'): THREE.BufferGe
         mpart(new THREE.BoxGeometry(2.6, 0.18, 3.7), hull, [0, 1.12, -0.1]),
         mpart(new THREE.BoxGeometry(2.0, 0.7, 0.9), hull, [0, 0.95, 1.85], [0.7, 0, 0]),
         mpart(new THREE.BoxGeometry(2.0, 0.45, 3.0), hull, [0, 1.42, -0.25]),
+        // Track fenders, rear tow brackets and the raised engine deck.
+        ...[-1, 1].flatMap((side) => [
+            mpart(new THREE.BoxGeometry(0.32, 0.07, 3.8), hull, [side * 1.23, 0.98, 0.06]),
+            mpart(new THREE.BoxGeometry(0.22, 0.21, 0.12), dark, [side * 0.71, 0.74, -2.02]),
+            mpart(new THREE.BoxGeometry(0.14, 0.14, 0.19), WEBBING, [side * 0.82, 1.21, 1.56]),
+        ]),
         // engine deck grille and exhausts
         mpart(new THREE.BoxGeometry(1.4, 0.04, 0.9), '#33352c', [0, 1.66, -1.2]),
         mpart(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 6), '#3a2e26', [-0.6, 1.2, -2.05], [Math.PI / 2, 0, 0]),
         mpart(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 6), '#3a2e26', [0.6, 1.2, -2.05], [Math.PI / 2, 0, 0]),
         // turret, mantlet, gun, commander's hatch
-        mpart(new THREE.CylinderGeometry(0.78, 0.9, 0.62, 10), hull, [0, 1.95, -0.15]),
+        mpart(turret, hull, [0, 1.95, -0.15]),
         mpart(new THREE.BoxGeometry(0.7, 0.42, 0.35), dark, [0, 1.95, 0.75]),
         mpart(new THREE.CylinderGeometry(0.08, 0.1, 2.0, 8), '#3b3f36', [0, 1.98, 1.85], [Math.PI / 2, 0, 0]),
         mpart(new THREE.CylinderGeometry(0.13, 0.13, 0.22, 8), '#3b3f36', [0, 1.98, 2.8], [Math.PI / 2, 0, 0]),
@@ -502,6 +683,9 @@ export function buildTank(p: ArmyPalette, helmet: Helmet = 'm1'): THREE.BufferGe
     for (const side of [-1, 1]) {
         for (let i = 0; i < 5; i++) {
             parts.push(mpart(new THREE.CylinderGeometry(0.3, 0.3, 0.1, 10), '#3f3d36', [side * 1.34, 0.36, -1.6 + i * 0.8], [0, 0, Math.PI / 2]));
+        }
+        for (let i = 0; i < 7; i++) {
+            parts.push(mpart(new THREE.BoxGeometry(0.58, 0.026, 0.048), '#504d42', [side * 1.05, 0.788, -1.63 + i * 0.54]));
         }
         // national marking on both turret sides
         const x = side * 0.86;

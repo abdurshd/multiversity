@@ -9,7 +9,7 @@ const keyFigures: Person[] = [
     born: 1870,
     died: 1924,
     description: 'The ultimate revolutionary overachiever! 💀⚡ Bald genius, sealed train rider, and architect of the USSR.',
-    image: '/images/chapters/lenin-revolution/people/vladimir-lenin.png'
+    image: '/images/chapters/lenin-revolution/faces/vladimir-lenin.webp'
   },
   {
     id: 'leon-trotsky',
@@ -18,7 +18,7 @@ const keyFigures: Person[] = [
     born: 1879,
     died: 1940,
     description: 'Creator of the Red Army and proponent of Permanent Revolution. Destiny: Ice pick (unless you save him).',
-    image: '/images/chapters/lenin-revolution/people/leon-trotsky.png'
+    image: '/images/chapters/lenin-revolution/faces/leon-trotsky.webp'
   },
   {
     id: 'alexander-kerensky',
@@ -27,7 +27,6 @@ const keyFigures: Person[] = [
     born: 1881,
     died: 1970,
     description: 'Leader of the Provisional Government. Tried to please everyone, ended up pleasing no one.',
-    image: '/images/chapters/lenin-revolution/people/kerensky.png'
   },
   {
     id: 'joseph-stalin',
@@ -36,7 +35,7 @@ const keyFigures: Person[] = [
     born: 1878,
     died: 1953,
     description: 'Quiet, bureaucratic, and extremely dangerous. Don\'t underestimate the Secretary.',
-    image: '/images/chapters/lenin-revolution/people/joseph-stalin.png'
+    image: '/images/chapters/lenin-revolution/faces/joseph-stalin.webp'
   }
 ];
 

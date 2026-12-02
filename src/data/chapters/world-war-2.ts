@@ -9,7 +9,7 @@ const keyFigures: Person[] = [
     born: 1874,
     died: 1965,
     description: 'The ultimate wartime leader with the best one-liners! 🐕⚡ This cigar-smoking, brandy-drinking, speech-giving legend basically out-stubborned Hitler.',
-    image: '/images/chapters/world-war-2/people/winston-churchill.png'
+    image: '/images/chapters/world-war-2/faces/winston-churchill.webp'
   },
   {
     id: 'franklin-roosevelt',
@@ -18,7 +18,7 @@ const keyFigures: Person[] = [
     born: 1882,
     died: 1945,
     description: 'The president who couldn\'t walk but made America run! 🦅💪 Led America from Depression to victory while managing Stalin and Churchill.',
-    image: '/images/chapters/world-war-2/people/franklin-d-roosevelt.png'
+    image: '/images/chapters/world-war-2/faces/franklin-d-roosevelt.webp'
   },
   {
     id: 'joseph-stalin',
@@ -27,7 +27,7 @@ const keyFigures: Person[] = [
     born: 1878,
     died: 1953,
     description: 'The paranoid dictator who somehow became democracy\'s ally! ⚔️🐻 Brutal at home, essential against Hitler.',
-    image: '/images/chapters/world-war-2/people/joseph-stalin.png'
+    image: '/images/chapters/lenin-revolution/faces/joseph-stalin.webp'
   },
   {
     id: 'dwight-eisenhower',
@@ -36,7 +36,7 @@ const keyFigures: Person[] = [
     born: 1890,
     died: 1969,
     description: 'The Kansas farm boy who organized the biggest invasion in history! 🏖️⚔️ Diplomatic genius!',
-    image: '/images/chapters/world-war-2/people/dwight-d-eisenhower.png'
+    image: '/images/chapters/world-war-2/faces/dwight-d-eisenhower.webp'
   },
   {
     id: 'george-patton',
@@ -45,7 +45,6 @@ const keyFigures: Person[] = [
     born: 1885,
     died: 1945,
     description: 'The general who thought he was a reincarnated warrior! 🏺⚔️ Loved tanks, hated paperwork. "Lead me, follow me, or get out of my way!"',
-    image: '/images/chapters/world-war-2/people/george-s-patton.png'
   },
   {
     id: 'bernard-montgomery',
@@ -54,7 +53,7 @@ const keyFigures: Person[] = [
     born: 1887,
     died: 1976,
     description: 'The methodical British general who beat Rommel! 🏜️🦊 Careful planner, El Alamein was his masterpiece!',
-    image: '/images/chapters/world-war-2/people/bernard-montgomery.png'
+    image: '/images/chapters/world-war-2/faces/bernard-montgomery.webp'
   },
   {
     id: 'erwin-rommel',
@@ -63,7 +62,7 @@ const keyFigures: Person[] = [
     born: 1891,
     died: 1944,
     description: 'The German general even his enemies respected! 🏜️🦊 Master of tank warfare, eventually plotted against Hitler.',
-    image: '/images/chapters/world-war-2/people/erwin-rommel.png'
+    image: '/images/chapters/world-war-2/faces/erwin-rommel.webp'
   },
   {
     id: 'hirohito',
@@ -72,7 +71,6 @@ const keyFigures: Person[] = [
     born: 1901,
     died: 1989,
     description: 'The reluctant emperor who finally said "enough!" 🌸⚔️ Made the hardest decision of his life: surrender.',
-    image: '/images/chapters/world-war-2/people/emperor-hirohito.png'
   }
 ];
 

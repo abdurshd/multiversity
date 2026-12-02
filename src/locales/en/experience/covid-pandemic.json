@@ -3,30 +3,20 @@
   "era": "31 March 2020",
   "ui": {
     "disclaimer": "An invented coordination exercise, not an epidemiological forecast or medical advice. All local people, reports, quantities, trade-offs and outcomes are fictional.",
-    "intro": "You coordinate one night of deliveries, staff planning and public communication. Inspect three reports, pack a limited shipment and leave an honest handover. No time limit.",
+    "intro": "Coordinate deliveries, staffing and public updates for one night in a district under pressure.",
     "start": "Begin night shift",
     "next": "Continue",
-    "skip": "Skip this scene",
     "close": "Close report",
     "reviewed": "Reviewed",
-    "evidence": "Reports reviewed",
-    "inspect": "Tap a place to read its report, then send the supplies.",
     "dispatch": "Open dispatch manifest",
-    "remaining": "Unassigned crates",
     "confirm": "Seal shipment",
-    "allocation": "You have six crates, but people asked for nine. Who gets them? You can change your mind until you seal the shipment.",
     "hospital": "District hospital",
     "clinic": "Neighborhood clinic",
     "outreach": "Community delivery",
-    "hospitalNeed": "Request: 4 · acute-service support",
-    "clinicNeed": "Request: 3 · essential-service continuity",
-    "outreachNeed": "Request: 2 · residents without transport",
     "add": "Add one crate",
     "remove": "Remove one crate",
-    "sealed": "Shipment sealed",
     "receipt": "Your handover record",
     "replay": "Start a new shift",
-    "back": "Back to chapter",
     "exit": "Exit",
     "sources": "Historical context and limits",
     "sourceTimeline": "WHO: pandemic chronology",
@@ -36,11 +26,76 @@
     "view": "Scene",
     "overview": "Reset view",
     "language": "Language",
-    "noForecast": "No infections, deaths or probabilities are predicted. Outcomes describe only this invented handover.",
-    "inspectTitle": "A district, not a dashboard",
+    "inspectTitle": "Reports from the district",
     "shipmentTitle": "Six crates. Three destinations.",
-    "changed": "Reviewable decisions, lasting trade-offs",
-    "bridgePlan": "Exercise assumption: the bridge plan is 3 hospital, 2 clinic and 1 outreach crate. These invented targets are not clinical ratios."
+    "requestAndTarget": "Requested {{requested}} · Target {{target}}",
+    "short": "Unmet {{amount}}",
+    "surplus": "{{amount}} over the request",
+    "unassigned": "{{amount}} unassigned",
+    "midnightDate": "1 April 2020",
+    "sceneTitles": {
+      "arrival": "The district after dark",
+      "loading": "The crates go out",
+      "handover": "The midnight handover"
+    },
+    "destination": "Destination",
+    "requested": "Asked",
+    "target": "Target",
+    "sent": "Sent",
+    "unmet": "Unmet",
+    "shortNames": {
+      "hospital": "Hospital",
+      "clinic": "Clinic",
+      "outreach": "Outreach"
+    },
+    "noDelivery": "No crates sent",
+    "belowTarget": "Below the night plan",
+    "staffing": "Clinic staffing",
+    "rosterKept": "The clinic has a team for the next shift.",
+    "rosterDeferred": "The clinic still needs a roster for the next shift.",
+    "publicRecord": "Public record",
+    "promiseVsDelivery": "The guarantee covered all {{requested}} requested crates. The van took {{sent}} and {{unmet}} are still needed.",
+    "publicCorrection": "The public correction acknowledged {{unmet}} crates still needed.",
+    "publicFacts": "The update reported {{sent}} crates sent and {{unmet}} still needed.",
+    "callNone": "“We asked for {{requested}} crates. None are on the van. What do I tell the people waiting?”",
+    "callShort": "“We asked for {{requested}} crates. You’ve sent {{sent}}. When do we get the rest?”",
+    "callers": {
+      "hospital": "Hospital night lead",
+      "clinic": "Clinic coordinator",
+      "outreach": "Community delivery volunteer"
+    },
+    "commit": {
+      "roster": "Confirm the roster",
+      "briefing": "Go on air",
+      "correction": "Confirm the response"
+    },
+    "board": {
+      "roster": "Next shift",
+      "pending": "Roster pending",
+      "covered": "Clinic roster set",
+      "deferred": "Clinic roster deferred",
+      "ward": "Ward",
+      "clinic": "Clinic",
+      "dispatch": "Dispatch",
+      "ready": "Ready to load",
+      "loading": "Loading",
+      "loaded": "Ready to leave",
+      "air": "On air",
+      "call": "Incoming call",
+      "promise": "All requests guaranteed",
+      "unconfirmed": "Next truck unconfirmed",
+      "facts": "Dispatch confirmed",
+      "update": "Next update",
+      "request": "Requested",
+      "missing": "Still needed",
+      "corrected": "Correction issued",
+      "log": "Night shift log",
+      "delivery": "Crates sent",
+      "handoff": "Shift received",
+      "bulletin": "Public bulletin",
+      "correctionReady": "Correction ready",
+      "stopsNotServed": "Stops without crates"
+    }
   },
   "beats": {
     "arrival": {
@@ -51,27 +106,27 @@
         },
         "1": {
           "speaker": "18:00",
-          "text": "Rain beads on the loading-bay windows. A hospital, a small clinic and residents without transport are waiting. You are the district coordinator, not a clinician. Tonight, make the gaps visible."
+          "text": "Rain beads on the ward windows. A hospital, a neighborhood clinic and residents without transport are waiting. You have one night to get supplies out and tell people what they can count on."
         }
       }
     },
     "reports": {
-      "prompt": "Inspect the reports before making promises.",
+      "prompt": "Read any of the three reports, or go straight to the dispatch manifest.",
       "hotspots": {
         "ward": {
           "label": "Hospital desk",
           "title": "A bed is not a staffed service",
-          "description": "Fictional report: the hospital requests four crates. Staff are stretched, and a room without trained staff is not extra service capacity. The night lead asks you to protect a staffed roster, not promise a bed count."
+          "description": "The ward asks for four crates. Its night lead is short on staff and asks you to keep a named team on the roster. Supplies alone will leave some beds idle."
         },
         "ledger": {
           "label": "Clinic ledger",
           "title": "Care beyond the outbreak",
-          "description": "Fictional report: the clinic requests three crates to support essential services. Diverting every worker to one response would leave its existing appointments without a plan. The ledger records unmet needs, not case forecasts."
+          "description": "The clinic asks for three crates. It already has patients booked for tomorrow. Moving the whole team to the hospital would leave those appointments uncovered."
         },
         "radio": {
           "label": "Community radio",
           "title": "Who cannot reach the queue?",
-          "description": "Fictional report: volunteers request two crates for residents without transport. Online announcements miss some households. A rumor says every delivery is guaranteed. No one has verified the next truck’s arrival."
+          "description": "Volunteers ask for two crates for residents without transport. Some households only hear news on the radio. Listeners have heard that every delivery is guaranteed, but nobody has confirmed the next truck."
         }
       }
     },
@@ -79,7 +134,7 @@
       "narration": {
         "0": {
           "speaker": "20:00",
-          "text": "The manifest is sealed. Every crate sent somewhere is a crate unavailable elsewhere. The clinic calls again: tomorrow’s roster is still blank."
+          "text": "The crew rolls the last crates into the van. The clinic calls while they work. Tomorrow’s roster is still blank."
         }
       }
     },
@@ -123,54 +178,54 @@
         }
       },
       "title": "23:00 · A caller challenges the promise",
-      "prompt": "“Our request is missing from the manifest.” Your earlier assurance is now part of the problem."
+      "prompt": "The next truck is still unconfirmed. What do you tell listeners now?"
     },
     "handover": {
       "narration": {
         "0": {
           "speaker": "00:00",
-          "text": "The next coordinator opens your notebook. It cannot tell them how many people will fall ill. It can tell them who was supplied, which services still need a plan and whether the public heard the same truth."
+          "text": "You slide the notebook across the desk. The next coordinator can see where the crates went, who is staffing the clinic and what you told the district."
         }
       }
     },
     "manifest": {
-      "prompt": "You have six crates, but people asked for nine. Who gets them? You can change your mind until you seal the shipment."
+      "prompt": "{{stock}} crates are available for {{requests}} requested. The night plan aims to leave each destination just one crate short. You can also send a different split."
     }
   },
   "endings": {
     "shared": {
-      "title": "An accountable handover",
-      "subtitle": "No perfect allocation. No hidden gaps.",
+      "title": "The next shift knows where to start",
+      "subtitle": "Every destination got a share. The clinic has a roster and residents know which requests are still open.",
       "epilogue": {
         "0": {
-          "text": "In this fictional outcome, all three destinations receive support, essential-service planning survives and the public record acknowledges uncertainty. Unfilled requests remain. This is a workable handover, not a claim that the outbreak was controlled."
+          "text": "Supplies are still owed. The next coordinator knows where to start and what the public expects."
         }
       }
     },
     "trust": {
-      "title": "A promise without a manifest",
-      "subtitle": "The public record needs repair.",
+      "title": "A guarantee the shipment couldn’t keep",
+      "subtitle": "Your successor inherits unmet requests and a promise still on the air.",
       "epilogue": {
         "0": {
-          "text": "In this fictional outcome, an uncorrected guarantee conflicts with limited supplies. The next coordinator inherits a communication problem as well as unmet requests. No illness or mortality outcome is implied."
+          "text": "The next update needs to tell residents what actually went out and when to check again."
         }
       }
     },
     "gap": {
-      "title": "A district left uneven",
-      "subtitle": "Someone is missing from the plan.",
+      "title": "Gaps for the next shift",
+      "subtitle": "The next coordinator can see where deliveries or staffing need attention first.",
       "epilogue": {
         "0": {
-          "text": "In this fictional outcome, at least one destination gets no crates or essential-service planning is deferred. The handover must name these gaps. A full hospital loading bay is not the same as a supported district."
+          "text": "The record shows which destinations received nothing and whether the clinic has staff scheduled."
         }
       }
     },
     "partial": {
-      "title": "A repairable plan",
-      "subtitle": "An honest record of difficult trade-offs.",
+      "title": "A plan the next shift can repair",
+      "subtitle": "The receipt shows where your shipment fell below the night plan.",
       "epilogue": {
         "0": {
-          "text": "In this fictional outcome, the record preserves some useful decisions but the allocation falls short of the exercise’s balanced plan. Review the requests, not a score. A new shift lets you compare a different handover without pretending to predict a pandemic."
+          "text": "Your successor can use the dispatch record to prioritize the next truck."
         }
       }
     }

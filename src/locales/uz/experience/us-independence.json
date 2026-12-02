@@ -21,7 +21,7 @@
       }
     },
     "explore-philadelphia": {
-      "prompt": "Filadelfiyani kashf eting: atrofga qarash uchun suring va yonib turgan belgilarni bosing. Kongress Shtat uyida kutmoqda.",
+      "prompt": "Atrofga qarash uchun ekranni suring. Biror yodgorlikni tanlang yoki Kongressga qoʻshilish uchun Shtat uyiga kiring.",
       "hotspots": {
         "bell": {
           "label": "Shtat uyining qoʻngʻirogʻi",
@@ -47,22 +47,22 @@
     },
     "declaration-choice": {
       "title": "Pensilvaniya Shtat uyi · 1776-yil iyul",
-      "prompt": "Masala ovozga qoʻyildi. Bu Kongress qanday ovoz beradi?",
+      "prompt": "Jefferson loyihani oʻqib berdi. Kongress qanday qaror qiladi?",
       "options": {
         "declare": {
           "label": "Mustaqillikni eʼlon qilish",
-          "description": "«Biz bu haqiqatlarni oʻz-oʻzidan ravshan deb bilamiz». Imzo cheking va ortga yoʻl yoʻq: yo mustaqillik, yo bu xonadagi har bir kishi uchun dor."
+          "description": "Bugun mustaqillik eʼlon qiling. Britaniya gʻalaba qilsa, imzo chekkanlarning bari dorga osilishi mumkin."
         },
         "olive-branch": {
           "label": "Franklinni muzokaraga yuborish",
-          "description": "Oxirgi urinish. Franklin Londonda oʻn besh yil yashagan va har bir vazirni taniydi. Imperiya tarkibida oʻzini oʻzi boshqarishni soʻrang, bir kun kelib Kanada va Avstraliya olgani kabi."
+          "description": "Britaniyadan mustamlakalarga imperiya tarkibida oʻzini oʻzi boshqarish huquqini berishini soʻrang. Taklifni Londonga Franklin olib boradi."
         }
       }
     },
     "london-reaction": {
       "narration": {
         "0": {
-          "text": "Deklaratsiya Londonga avgustda yetib keladi. Qirol Georg III oʻttiz sakkiz yoshda, dindor, mehnatkash va bitta mustamlakani qoʻyib yuborgan qirol tez orada hammasidan ayrilishiga amin. Ikki yil oldin u bosh vazirini ogohlantirgan edi:",
+          "text": "London, 1776-yil avgust. Mustaqillik deklaratsiyasi qirol Georg III ga yetib keladi. U mustamlakalarni qoʻldan bermoqchi emas: bittasidan ayrilsa, qolganlarini ham yoʻqotishi mumkin.",
           "speaker": "Solnoma"
         },
         "1": {
@@ -77,15 +77,15 @@
     },
     "london-talks": {
       "title": "Bukingem uyi · 1776-yil kuzi",
-      "prompt": "Qirol shartlarini taklif qiladi: mustamlaka parlamenti, ammo soliqlar va armiya Toj ixtiyorida qoladi.",
+      "prompt": "Mustamlakalar oʻz parlamentiga ega boʻladi. Soliqlar va qoʻshin qirol nazoratida qoladi.",
       "options": {
         "dominion": {
           "label": "Dominionni qabul qilish",
-          "description": "Yarim non ham non. Amerikaliklar oʻz assambleyalarini boshqaradi va Britaniya fuqarosi boʻlib qoladi. Urush yoʻq, respublika yoʻq, barcha daʼvolar keyinga qoldiriladi."
+          "description": "Hozircha mustamlakalar uchun parlament huquqini oling. Amerikaliklar Britaniya fuqarolari boʻlib qoladi, boshqa vakolatlar esa keyingi muzokaralarga bogʻliq."
         },
         "walk-out": {
           "label": "Chiqib ketib, eʼlon qilish",
-          "description": "Franklin uyga suzib ketadi va Kongress mustaqillikni bir necha oy kechikib eʼlon qiladi. Urush baribir boshlanadi, Amerika esa qimmatli vaqtni boy berdi."
+          "description": "Shartlarni rad eting. Franklin qaytib borgach, Kongress bir necha oy kechikib mustaqillik eʼlon qiladi. Britaniya tayyorgarlik uchun vaqt yutadi."
         }
       }
     },
@@ -123,18 +123,18 @@
       "options": {
         "steuben": {
           "label": "Mashq, emlash, sabr",
-          "description": "Prussiyalik koʻngilli baron fon Shteyben armiyani boshidan mashq qildirishni taklif qiladi, jarrohlar esa har bir askarni chechakka qarshi emlamoqchi. Sekin, shon-shuhratsiz va aynan shunday boʻlgan."
+          "description": "Baron fon Shteyben bilan mashq qiling va askarlarni chechakka qarshi emlang. Qishni qoʻshinni tiklashga sarflang."
         },
         "raid": {
-          "label": "Filadelfiyaga zarba",
-          "description": "Biz muzlab yotganimizda inglizlar poytaxtimizda iliq uxlamoqda. Qor ichidan yurib, uni oziq-ovqati va boshpanasi bilan qaytarib oling."
+          "label": "Filadelfiyaga hujum boshlash",
+          "description": "Och qoʻshinni hoziroq jangga boshlang. Filadelfiyani egallasangiz, oziq-ovqat va boshpana topishingiz mumkin."
         }
       }
     },
     "philadelphia-raid": {
       "battle": {
         "name": "Filadelfiyaga qishki hujum",
-        "objective": "1778-yil fevral. Yarim och kontinental askarlar Amerikadagi eng toʻq armiyaga qarshi, Filadelfiya ostonasidagi qorda. Oʻz askarlaringiz sovuq va ochlikdan sinmasidan oldin ingliz safini yorib oʻting.",
+        "objective": "Sovuq askarlaringizni holdan toydirmasidan oldin Xau safini yorib oʻting. Qizil mundirlilar ortidagi tosh uyda Britaniya yengil piyodalari joylashgan.",
         "player": {
           "name": "Kontinental armiya"
         },
@@ -201,26 +201,26 @@
     },
     "paris-choice": {
       "title": "Versal · 1778-yil fevral",
-      "prompt": "Saratogada Britaniya armiyasi taslim boʻlgach, qirol Lyudovik XVI kelishuvga tayyor. Franklin narxni belgilashi kerak.",
+      "prompt": "Saratogadagi gʻalabadan soʻng Lyudovik XVI yordam berishga tayyor. Franklin qaysi shartlarga rozi boʻladi?",
       "options": {
         "equal-alliance": {
           "label": "Tenglar ittifoqi",
-          "description": "Fransiya Qoʻshma Shtatlarni tan oladi va hech bir tomon alohida sulh tuzmaydi. Bu Franklin 1778-yil 6-fevralda haqiqatan imzolagan shartnoma."
+          "description": "Fransiya mustaqilligingizni tan oladi, qoʻshin va kemalar yuboradi. Ikki davlat Britaniya bilan alohida sulh tuzmaydi."
         },
         "protectorate": {
           "label": "Fransiya himoyasini qabul qilish",
-          "description": "Lyudovik ikki baravar koʻp qoʻshin va butun Atlantika flotini taklif qiladi. Evaziga Amerikaning tashqi siyosati va gʻarbiy yerlari Versalga boʻysunadi."
+          "description": "Koʻproq qoʻshin va Atlantika flotini oling. Amerika tashqi siyosati va gʻarbiy hududlari Versal nazoratiga oʻtadi."
         },
         "go-alone": {
           "label": "Yolgʻiz kurashish",
-          "description": "Hech bir chet el qiroli bu inqilobdan ulush olmaydi. Amerikaliklar uni oʻzlari yutadi yoki umuman yutmaydi."
+          "description": "Amerika siyosati oʻz qoʻlingizda qoladi. Oʻz qoʻshiningiz bilan jang qiling: Britaniya yordam kemalarini toʻsadigan flot boʻlmaydi."
         }
       }
     },
     "yorktown-allied": {
       "battle": {
-        "name": "Yorktaun qamali",
-        "objective": "1781-yil oktyabr. Kornuollis Yorktaunda daryoga orqa oʻgirib mustahkamlangan, fransuz floti esa koʻrfazni ushlab turibdi. Redutlarni oling, ingliz safini yorib, taslim boʻlishga majbur qiling.",
+        "name": "Yorktaun · Ittifoqchilar qamali",
+        "objective": "Ikki tuproq istehkom yonidagi Kornuollis safini yorib oʻting. Fransiya floti daryoni toʻsib turibdi, u Britaniya qoʻshinining chekinishiga yoʻl qoʻymaydi.",
         "player": {
           "name": "Kontinental va fransuz armiyasi"
         },
@@ -289,8 +289,8 @@
     },
     "yorktown-protectorate": {
       "battle": {
-        "name": "Yorktaun qamali",
-        "objective": "1781-yil oktyabr. Kornuollis Yorktaunda daryoga orqa oʻgirib mustahkamlangan, fransuz floti esa koʻrfazni ushlab turibdi. Redutlarni oling, ingliz safini yorib, taslim boʻlishga majbur qiling.",
+        "name": "Yorktaun · Fransiya qoʻmondonligida",
+        "objective": "Qamalni Fransiya boshqarmoqda, uning floti daryoni toʻsib turibdi. Kornuollis safini yorib, uni fransuz qoʻmondoniga taslim boʻlishga majbur qiling.",
         "player": {
           "name": "Fransiya qirolining armiyasi"
         },
@@ -359,8 +359,8 @@
     },
     "yorktown-alone": {
       "battle": {
-        "name": "Yorktaun qamali",
-        "objective": "1781-yil oktyabr. Fransuz floti ham, fransuz polklari ham yoʻq: faqat Kontinental armiya Kornuollisning mustahkamlangan askarlariga qarshi, Qirollik floti esa yoʻlda. Yordam yetib kelguncha ingliz safini yorib oʻting.",
+        "name": "Yorktaun · Ittifoqchilarsiz qamal",
+        "objective": "Britaniya yordam kemalari daryo boʻylab yetib kelgunicha Kornuollis safini yorib oʻting. Ufqda qirollik floti yelkanlari koʻrinishi mumkin.",
         "player": {
           "name": "Kontinental armiya"
         },
@@ -481,15 +481,15 @@
     },
     "convention-choice": {
       "title": "Konstitutsiyaviy konvensiya · 1787",
-      "prompt": "Konfederatsiya moddalari ishlamayapti: Kongress soliq yigʻa olmaydi, qarzlarini toʻlay olmaydi va shtatlar janjalini toʻxtata olmaydi. Ularning oʻrniga nima keladi?",
+      "prompt": "Kongress soliq yigʻa olmaydi, qarzlarini ham toʻlay olmayapti. Soliq yigʻish vakolati kimda boʻlishi kerak?",
       "options": {
         "constitution": {
           "label": "Kuchli federal konstitutsiya",
-          "description": "Oʻz soliqlari, saylanadigan prezidenti va Oliy sudi boʻlgan, hokimiyatlar boʻlinishi bilan cheklangan milliy hukumat. Vashington raislik qiladi; sakson bir yoshli Franklin hammani imzo chekishga undaydi."
+          "description": "Federal hukumatga soliq yigʻish huquqini bering. Markaziy hokimiyat prezident, Kongress va Oliy sud oʻrtasida boʻlinadi."
         },
         "confederation": {
           "label": "Hokimiyatni shtatlarda qoldirish",
-          "description": "Biz bitta uzoqdagi hukmdorni boshqasiga toj kiydirish uchun agʻdarmadik. Moddalarni tuzating va haqiqiy hokimiyatni oʻn uchta shtat poytaxtida qoldiring."
+          "description": "Soliq yigʻish huquqi oʻn uch shtatda qolsin. Kongress mablagʻni hamon shtatlardan soʻrashga majbur boʻladi."
         }
       }
     }
@@ -512,7 +512,7 @@
       "role": "Buyuk Britaniya qiroli"
     }
   },
-  "title": "Dunyo ostin-ustun boʻlgan yil",
+  "title": "Dunyo ostin-ustun boʻldi",
   "era": "Filadelfiya · 1776",
   "endings": {
     "french-america": {
@@ -620,5 +620,8 @@
         }
       }
     }
+  },
+  "objects": {
+    "bellInscription": "OZODLIK EʼLON QILING"
   }
 }

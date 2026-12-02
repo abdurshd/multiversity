@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react';
+import { RussiaEnding } from './RussiaEnding';
 import { RussianRenderFallback } from './RussianRenderFallback';
 
 // R3F initializes its renderer asynchronously; a React boundary alone cannot
@@ -17,5 +18,5 @@ function supportsWebGL2() {
 export class RussianSceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
     state = { failed: !supportsWebGL2() };
     static getDerivedStateFromError() { return { failed: true }; }
-    render() { return this.state.failed ? <RussianRenderFallback /> : this.props.children; }
+    render() { return <>{this.state.failed ? <RussianRenderFallback /> : this.props.children}<RussiaEnding /></>; }
 }

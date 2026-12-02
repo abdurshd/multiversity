@@ -9,7 +9,7 @@ const keyFigures: Person[] = [
     born: 1755,
     died: 1793,
     description: 'The cake-loving queen who allegedly said "Let them eat cake!" 🍰 Known for her extravagant parties and love of fancy dresses while people starved.',
-    image: '/images/chapters/french-revolution/people/marie-antoinette.png'
+    image: '/images/chapters/french-revolution/faces/marie-antoinette.webp'
   },
   {
     id: 'robespierre',
@@ -18,7 +18,7 @@ const keyFigures: Person[] = [
     born: 1758,
     died: 1794,
     description: 'The obsessively clean revolutionary who loved his guillotine a bit too much! 🗡️ Started as a defender of the people, ended as the Terror\'s chief architect.',
-    image: '/images/chapters/french-revolution/people/robespierre.png'
+    image: '/images/chapters/french-revolution/faces/robespierre.webp'
   },
   {
     id: 'louis-xvi',
@@ -27,7 +27,7 @@ const keyFigures: Person[] = [
     born: 1754,
     died: 1793,
     description: 'Poor Louis! 👑 Loved making locks more than making decisions. His hobby was locksmithing while his kingdom fell apart!',
-    image: '/images/chapters/french-revolution/people/louis-xvi.png'
+    image: '/images/chapters/french-revolution/faces/louis-xvi.webp'
   },
   {
     id: 'napoleon-bonaparte',
@@ -36,7 +36,7 @@ const keyFigures: Person[] = [
     born: 1769,
     died: 1821,
     description: 'The short general who conquered most of Europe! ⚡ Rose from the chaos to become Emperor and reshape the world.',
-    image: '/images/chapters/french-revolution/people/napoleon-bonaparte.png'
+    image: '/images/chapters/french-revolution/faces/napoleon-bonaparte.webp'
   },
   {
     id: 'jacques-danton',
@@ -45,7 +45,7 @@ const keyFigures: Person[] = [
     born: 1759,
     died: 1794,
     description: 'The booming orator who could shake buildings with his voice! 📢 Unfortunately, even his powerful voice couldn\'t save him from Robespierre.',
-    image: '/images/chapters/french-revolution/people/jacques-danton.png'
+    image: '/images/chapters/french-revolution/faces/jacques-danton.webp'
   }
 ];
 

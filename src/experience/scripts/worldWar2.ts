@@ -3,11 +3,11 @@
    field grey with the plain cross on their vehicles. */
 import type { BattleConfig, Beat, ExperienceScript } from '../types';
 
-const CZECH_1938 = { side: 'player' as const, color: '#7d7550', accentColor: '#b0202a', helmet: 'adrian' as const };
-const BRITISH_DESERT = { side: 'player' as const, color: '#a8946a', accentColor: '#b33a2a', helmet: 'brodie' as const };
-const US_1944 = { side: 'player' as const, color: '#6b6a48', accentColor: '#3a4a7a', helmet: 'm1' as const };
-const GERMAN_GREY = { side: 'enemy' as const, color: '#6a6e5e', accentColor: '#3a3a36', helmet: 'stahlhelm' as const };
-const AFRIKA_KORPS = { side: 'enemy' as const, color: '#a39468', accentColor: '#4a4a3a', helmet: 'stahlhelm' as const };
+const CZECH_1938 = { side: 'player' as const, color: '#71835d', accentColor: '#bf543c', helmet: 'adrian' as const };
+const BRITISH_DESERT = { side: 'player' as const, color: '#baa46f', accentColor: '#aa593d', helmet: 'brodie' as const };
+const US_1944 = { side: 'player' as const, color: '#798452', accentColor: '#658193', helmet: 'm1' as const };
+const GERMAN_GREY = { side: 'enemy' as const, color: '#48525b', accentColor: '#b0a18a', helmet: 'stahlhelm' as const };
+const AFRIKA_KORPS = { side: 'enemy' as const, color: '#66727b', accentColor: '#ac9b83', helmet: 'stahlhelm' as const };
 
 /**
  * The Czechoslovak border, October 1938, in the reality where Britain and France
@@ -106,7 +106,6 @@ function alamein(): BattleConfig {
         name: 'The Second Battle of El Alamein',
         era: 'ww2',
         theme: 'colonial',
-        commander: 'montgomery',
         objective:
             "23 October 1942, 9:40 in the evening. Rommel's army is dug in behind half a million mines, sixty kilometres from Alexandria. Break through the minefields and destroy the Panzer Army Africa before it can reach the Suez Canal.",
         player: { ...BRITISH_DESERT, name: 'British Eighth Army', infantry: 130, cavalry: 16, archers: 34, attack: 1.0, defense: 1.0 },
@@ -200,7 +199,9 @@ function omaha(weather: 'go' | 'delay', alameinWon: boolean): BattleConfig {
         era: 'ww2',
         theme: 'colonial',
         objective: delayed
-            ? "The landing has come weeks late. Rommel has had time to bring a panzer division to the coast and lay thousands more mines. Get off the beach and up the bluffs, or the invasion fails."
+            ? alameinWon
+                ? "The landing has come weeks late. Rommel has had time to bring a panzer division to the coast and lay thousands more mines. Get off the beach and up the bluffs, or the invasion fails."
+                : "July 1944. With fewer landing craft after El Alamein, the Allies face a coast reinforced during the delay. Get off the beach and reach the bluffs."
             : alameinWon
                 ? "6 June 1944, 6:30 in the morning. The sea is rough and the bombers missed the bunkers, but the Germans did not expect a landing in this weather. Get off the beach and up the bluffs before the tide comes in."
                 : "6 June 1944, 6:30 in the morning. Rommel, who was never beaten in Africa, has turned this coast into a wall of mines, obstacles and bunkers. Get off the beach and up the bluffs before the tide comes in.",
@@ -296,17 +297,16 @@ function omaha(weather: 'go' | 'delay', alameinWon: boolean): BattleConfig {
 /** Southwick House, 4–5 June 1944, built twice: once after a victory at El Alamein, once after a defeat. */
 function southwick(alameinWon: boolean): Record<string, Beat> {
     const s = alameinWon ? '' : '-b';
-    const ike = { id: 'eisenhower', position: [0, 0, -10] as [number, number, number], facing: 0 };
     return {
         [`southwick-intro${s}`]: {
             kind: 'cinematic',
             id: `southwick-intro${s}`,
             environment: 'southwick-1944',
             next: `explore-southwick${s}`,
-            cast: [{ ...ike, pose: 'think' }],
             shots: [
-                { path: [[0, 60, 220], [0, 30, 90]], lookPath: [[0, 10, 260], [0, 8, -20]], duration: 9 },
-                { path: [[0, 30, 90], [12, 9, 26], [8, 5.5, 9]], lookPath: [[0, 8, -30], [0, 3.6, -10]], duration: 11 },
+                { path: [[30, 14, 45], [19, 11, 33]], lookPath: [[0, 6, -23]], duration: 8, fov: 53 },
+                { path: [[43, 42, 196], [33, 42, 185]], lookPath: [[-15, 34, 234]], duration: 8, fov: 54 },
+                { path: [[7.7, 5.3, 7], [6.9, 5.1, 4.8]], lookPath: [[1, 4.1, -12]], duration: 8, fov: 47 },
             ],
             narration: alameinWon
                 ? [
@@ -315,7 +315,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
                     { speaker: 'The Chronicle', text: 'But a gale is blowing in the Channel, and the invasion has already been postponed once. General Dwight D. Eisenhower, Supreme Allied Commander, has to decide alone.', hold: 4 },
                 ]
                 : [
-                    { speaker: 'The Chronicle', text: 'Southwick House, near Portsmouth, 4 June 1944. More than six thousand ships and a hundred and fifty thousand men are waiting to cross the English Channel to Normandy.', hold: 4 },
+                    { speaker: 'The Chronicle', text: 'Southwick House, near Portsmouth, 4 June 1944. The Allied fleet waits off the coast for word from Eisenhower.', hold: 4 },
                     { speaker: 'The Chronicle', text: 'The war in Africa dragged on into 1943, and men and landing craft that should be here are still in the Mediterranean. Rommel, the hero of Egypt, now commands the defences of the French coast.', hold: 4 },
                     { speaker: 'The Chronicle', text: 'A gale is blowing in the Channel, and the invasion has already been postponed once. General Dwight D. Eisenhower, Supreme Allied Commander, has to decide alone.', hold: 4 },
                 ],
@@ -324,13 +324,12 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             kind: 'explore',
             id: `explore-southwick${s}`,
             environment: 'southwick-1944',
-            cast: [{ ...ike, pose: 'think' }],
-            prompt: 'Explore Southwick House on the night of 4 June: drag to look around and click the glowing markers.',
-            camera: { position: [16, 9, 26], target: [0, 4, -16] },
+            prompt: 'Southwick House, 4 June. Review the forecast or speak to Eisenhower.',
+            camera: { position: [12, 10, 29], target: [0, 6, -23] },
             hotspots: [
                 {
                     id: 'map-room',
-                    position: [-12, 4.5, -25],
+                    position: [-11, 6.7, -25],
                     label: 'The Map Room',
                     icon: '🗺',
                     title: 'Group Captain Stagg',
@@ -338,7 +337,8 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
                 },
                 {
                     id: 'fleet',
-                    position: [0, 8, 60],
+                    position: [5.8, 10, -29],
+                    closeUp: { path: [[31, 39, 184]], lookPath: [[-16, 34, 232]], duration: 1 },
                     label: 'The Fleet',
                     icon: '🚢',
                     title: 'Operation Neptune',
@@ -346,7 +346,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
                 },
                 {
                     id: 'tides',
-                    position: [22, 3, -18],
+                    position: [14, 5.4, -25],
                     label: 'Tides and Moon',
                     icon: '🌙',
                     title: 'Only Three Days a Month',
@@ -354,7 +354,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
                 },
                 {
                     id: 'note',
-                    position: [-22, 3, -14],
+                    position: [-12, 3, -15],
                     label: 'A Note in a Pocket',
                     icon: '✉️',
                     title: '"The Fault Is Mine Alone"',
@@ -363,7 +363,8 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
                 },
                 {
                     id: 'ike',
-                    position: [0, 4.6, -10],
+                    position: [1, 6.2, -12],
+                    closeUp: { path: [[6.9, 5.1, 6]], lookPath: [[1, 4.1, -12]], duration: 1 },
                     label: 'Eisenhower',
                     icon: '⭐',
                     title: 'The Supreme Commander',
@@ -378,10 +379,11 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             kind: 'choice',
             id: `dday-choice${s}`,
             environment: 'southwick-1944',
-            cast: [{ ...ike, pose: 'command' }],
             title: 'Southwick House · 5 June, 4:15 a.m.',
-            prompt: 'Rain is lashing the windows. Stagg says the break in the weather will come. The commanders are silent, waiting for Eisenhower.',
-            camera: { position: [7, 4.5, 10], target: [0, 3.4, -10] },
+            prompt: alameinWon
+                ? 'Rain is lashing the windows. Stagg says the break in the weather will come. The commanders are silent, waiting for Eisenhower.'
+                : 'The fleet is short of landing craft after the long war in Africa. Stagg expects a brief break in the storm. Can Eisenhower risk the crossing?',
+            camera: { position: [4, 5.8, 13], target: [0, 3.9, -5] },
             options: [
                 {
                     id: 'go', historical: true,
@@ -408,10 +410,9 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             id: `storm${s}`,
             environment: 'southwick-1944',
             next: `omaha-delay${s}`,
-            cast: [{ ...ike, pose: 'think' }],
             shots: [
-                { path: [[30, 20, 60], [0, 12, 120]], lookPath: [[0, 6, 200]], duration: 9 },
-                { path: [[0, 12, 120], [6, 5, 8]], lookPath: [[0, 3.5, -10]], duration: 8 },
+                { path: [[34, 36, 184], [37, 39, 178]], lookPath: [[-14, 35, 233]], duration: 9, fov: 57 },
+                { path: [[61, 40, 215], [52, 44, 208]], lookPath: [[-3, 37, 270]], duration: 8, fov: 56 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'On 19 June, the date of the next good tides, the worst Channel storm in forty years blows for four days. The invasion is postponed again, into July.', hold: 4 },
@@ -424,11 +425,13 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             environment: 'normandy-1944',
             next: `omaha-go${s}`,
             shots: [
-                { path: [[0, 40, 360], [0, 8, 150]], lookPath: [[0, 6, 0]], duration: 9 },
-                { path: [[0, 8, 150], [-20, 4, 112]], lookPath: [[-20, 10, -90]], duration: 8 },
+                { path: [[-14, 4.2, 127], [-14, 5.6, 116]], lookPath: [[-23, 2.3, 101], [-22, 3, 94]], duration: 8, fov: 52 },
+                { path: [[-8, 9, 72], [-8, 17, 57]], lookPath: [[2, 12, -54]], duration: 8, fov: 54 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'Normandy, 6 June 1944. Paratroopers have dropped inland in the night. At dawn the navy opens fire, and the landing craft head for five beaches: Utah, Omaha, Gold, Juno and Sword.', hold: 4 },
+                { speaker: 'The Chronicle', text: alameinWon
+                    ? 'Normandy, 6 June 1944. Paratroopers have dropped inland in the night. At dawn the navy opens fire, and the landing craft head for five beaches: Utah, Omaha, Gold, Juno and Sword.'
+                    : 'Normandy, dawn on 6 June 1944. Some landing craft are still in the Mediterranean after the long war in Africa. A smaller first wave heads for Omaha.', hold: 4 },
                 { speaker: 'The Chronicle', text: 'At Omaha, the bombers have dropped their loads too far inland in the cloud. The bunkers on the bluffs are untouched, and German machine gunners are waiting.', hold: 4 },
             ],
         },
@@ -480,17 +483,17 @@ export const worldWar2Script: ExperienceScript = {
             id: 'intro',
             environment: 'london-1940',
             next: 'explore-london',
-            cast: [{ id: 'churchill', position: [4, 0, -4], facing: 0.15, pose: 'idle' }],
             shots: [
-                { path: [[120, 60, 110], [60, 30, 60]], lookPath: [[10, 20, -36]], duration: 9 },
-                { path: [[60, 30, 60], [70, 40, 10]], lookPath: [[66, 49, -32], [66, 52, -32]], duration: 9 },
-                { path: [[70, 40, 10], [24, 10, 24], [12, 6, 14]], lookPath: [[30, 20, -30], [4, 3.6, -4]], duration: 12 },
+                { path: [[76, 26, 104], [63, 25, 88]], lookPath: [[18, 24, -28]], duration: 7, fov: 49 },
+                { path: [[8, 12, 99], [14, 10, 87]], lookPath: [[12, 12, -27]], duration: 6, fov: 43 },
+                { path: [[-12, 8, 19], [-5, 6, 15]], lookPath: [[-15, 2, 15], [-8, 3, 5]], duration: 6, fov: 49 },
+                { path: [[9, 4.8, 14], [8, 4.6, 10]], lookPath: [[4, 4.35, -4]], duration: 8, fov: 44 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'London, September 1938. Twenty years after the last war, Britain is digging trenches in the parks and handing out gas masks to every family.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'London, September 1938. Families collect gas masks as Britain prepares for a war it is still trying to avoid.', hold: 4 },
                 { speaker: 'The Chronicle', text: 'Adolf Hitler, the dictator of Germany, demands the Sudetenland, the mountain border region of Czechoslovakia where three million German speakers live. He says it is his last territorial demand.', hold: 4.2 },
                 { speaker: 'The Chronicle', text: 'Prime Minister Neville Chamberlain is flying to Munich to meet Hitler, Mussolini and the French premier Daladier. The Czechoslovaks have not been invited to the meeting about their own country.', hold: 4 },
-                { speaker: 'The Chronicle', text: 'Winston Churchill, a backbench MP whom most people think is finished, has been warning for years that Hitler cannot be trusted. In our history, Britain chose peace at Munich. In this one, you decide.', hold: 4.4 },
+                { speaker: 'The Chronicle', text: 'Winston Churchill, a backbench MP, warns that the next demand will follow soon enough. At Munich, will Britain and France give up the Sudetenland or stand with Czechoslovakia?', hold: 4.4 },
             ],
         },
 
@@ -498,13 +501,12 @@ export const worldWar2Script: ExperienceScript = {
             kind: 'explore',
             id: 'explore-london',
             environment: 'london-1940',
-            cast: [{ id: 'churchill', position: [4, 0, -4], facing: 0.15, pose: 'think' }],
-            prompt: 'Explore Westminster: drag to look around and click the glowing markers.',
-            camera: { position: [58, 26, 92], target: [24, 18, -24] },
+            prompt: 'Look around Westminster. Speak to Churchill when you’re ready for Munich.',
+            camera: { position: [36, 26, 115], target: [22, 19, -23] },
             hotspots: [
                 {
                     id: 'commons',
-                    position: [-8, 22, -24],
+                    position: [-2, 25, -24],
                     label: 'Parliament',
                     icon: '🏛',
                     title: 'The House of Commons',
@@ -512,7 +514,7 @@ export const worldWar2Script: ExperienceScript = {
                 },
                 {
                     id: 'big-ben',
-                    position: [66, 52, -26],
+                    position: [54, 46, -24],
                     label: 'Big Ben',
                     icon: '🕰',
                     title: 'Time Running Out',
@@ -521,7 +523,7 @@ export const worldWar2Script: ExperienceScript = {
                 },
                 {
                     id: 'balloons',
-                    position: [37, 5, -11],
+                    position: [36, 7, -10],
                     label: 'Air-Raid Defences',
                     icon: '🎈',
                     title: 'Ready for the Bombers',
@@ -530,7 +532,7 @@ export const worldWar2Script: ExperienceScript = {
                 },
                 {
                     id: 'czechs',
-                    position: [-30, 4, -8],
+                    position: [-12, 5, -10],
                     label: 'Czechoslovakia',
                     icon: '🇨🇿',
                     title: 'A Faraway Country',
@@ -539,7 +541,7 @@ export const worldWar2Script: ExperienceScript = {
                 },
                 {
                     id: 'churchill',
-                    position: [4, 4.6, -4],
+                    position: [4, 6.45, -4],
                     label: 'Churchill',
                     icon: '🎩',
                     title: 'The Voice in the Wilderness',
@@ -553,10 +555,9 @@ export const worldWar2Script: ExperienceScript = {
             kind: 'choice',
             id: 'munich-choice',
             environment: 'london-1940',
-            cast: [{ id: 'churchill', position: [4, 0, -4], facing: 0.15, pose: 'command' }],
             title: 'The Munich Agreement · 29 September 1938',
             prompt: 'Hitler will take the Sudetenland on 1 October, with or without an agreement. Britain and France must decide whether to sign it.',
-            camera: { position: [14, 5.5, 14], target: [4, 3.5, -4] },
+            camera: { position: [12, 5.3, 16], target: [4, 3.6, -5] },
             options: [
                 {
                     id: 'appease', historical: true,
@@ -586,12 +587,13 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'sudeten-1938',
             next: 'sudeten-battle',
             shots: [
-                { path: [[0, 50, -200], [0, 26, -80]], lookPath: [[0, 4, 60]], duration: 9 },
-                { path: [[0, 26, -80], [40, 10, 40], [20, 6, 56]], lookPath: [[0, 3, 70], [-20, 3, 72]], duration: 11 },
+                { path: [[5, 4, 53], [10, 5, 50]], lookPath: [[0, 2.8, 69]], duration: 7, fov: 54 },
+                { path: [[13, 5, 51], [20, 15, 30], [15, 26, 7]], lookPath: [[0, 3.1, 68], [0, 4, 63]], duration: 9, fov: 51 },
+                { path: [[-23, 12, 61], [-18, 7, 49]], lookPath: [[-11, 3.5, 66]], duration: 7, fov: 49 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Chamberlain flies home with no agreement. Britain and France mobilise. On 1 October 1938, German troops cross the Czechoslovak border anyway.', hold: 4 },
-                { speaker: 'The Chronicle', text: 'They run into a chain of new concrete bunkers in the forests, held by a well-armed army defending its own homes. Germany has no fuel reserves for a long war, and its western border is almost undefended.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'In the forest, German troops encounter a line of concrete forts. The Czechoslovak army is dug in. Its allies have yet to attack from the west.', hold: 4.2 },
                 { speaker: 'The Chronicle', text: 'In Berlin, a group of generals has secretly agreed that if Hitler starts a war he cannot win, they will arrest him. Now the Czechoslovaks must hold.', hold: 4 },
             ],
         },
@@ -602,8 +604,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'sudeten-1938',
             next: 'ending',
             shots: [
-                { path: [[30, 8, 100], [0, 30, 40]], lookPath: [[0, 4, 70], [0, 2, -60]], duration: 8 },
-                { path: [[0, 30, 40], [0, 70, -160]], lookPath: [[-40, 0, -120]], duration: 9 },
+                { path: [[16, 6, 47], [25, 12, 29]], lookPath: [[2, 3, 67], [0, 4, 68]], duration: 8, fov: 49 },
+                { path: [[-27, 4.5, -81], [-26, 4.0, -83.8]], lookPath: [[-30, 1.7, -86.8]], duration: 8, fov: 43 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The border forts hold for three weeks. French divisions push into the Saarland, and the Royal Navy blockades Germany\'s ports. The war Hitler promised would be short is going badly.', hold: 4 },
@@ -616,8 +618,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'sudeten-1938',
             next: 'cabinet-1940',
             shots: [
-                { path: [[0, 20, -60], [0, 10, 40]], lookPath: [[0, 3, 80]], duration: 8 },
-                { path: [[0, 10, 40], [0, 60, 160]], lookPath: [[0, 0, 0]], duration: 8 },
+                { path: [[12, 6, 51], [13, 7, 57]], lookPath: [[2, 2.9, 70]], duration: 8, fov: 54 },
+                { path: [[11, 5.2, 69], [18, 6.2, 70]], lookPath: [[19, 3, 83]], duration: 8, fov: 52 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The forts are outflanked and Czechoslovakia falls by the end of the year. The French attack in the west stops at the first German fortifications. The generals\' plot never happens.', hold: 4 },
@@ -631,10 +633,10 @@ export const worldWar2Script: ExperienceScript = {
             id: 'peace-for-our-time',
             environment: 'london-1940',
             next: 'cabinet-1940',
-            cast: [{ id: 'churchill', position: [4, 0, -4], facing: 0.15, pose: 'think' }],
             shots: [
-                { path: [[-60, 20, 60], [-20, 10, 30]], lookPath: [[-8, 14, -36]], duration: 8 },
-                { path: [[-20, 10, 30], [10, 5, 12]], lookPath: [[4, 3.5, -4]], duration: 9 },
+                { path: [[-9, 5.3, 23], [-11, 4.2, 21]], lookPath: [[-14, 1.9, 17]], duration: 8, fov: 43 },
+                { path: [[-17, 8, 24], [-9, 6.8, 21]], lookPath: [[-12, 5, -12]], duration: 8, fov: 49 },
+                { path: [[11, 5.8, 15], [8, 4.7, 11]], lookPath: [[4, 4.35, -4]], duration: 8, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Chamberlain lands at Heston airfield waving a piece of paper signed by Hitler. That evening he tells cheering crowds that he has brought "peace for our time".', hold: 4 },
@@ -648,10 +650,9 @@ export const worldWar2Script: ExperienceScript = {
             kind: 'choice',
             id: 'cabinet-1940',
             environment: 'london-1940',
-            cast: [{ id: 'churchill', position: [4, 0, -4], facing: 0.15, pose: 'think' }],
             title: 'The War Cabinet · 28 May 1940',
             prompt: 'The Foreign Secretary, Lord Halifax, wants to ask Mussolini to find out what peace terms Hitler would offer. Most of the army is trapped on the beaches of Dunkirk. Churchill must answer him.',
-            camera: { position: [14, 5.5, 14], target: [4, 3.5, -4] },
+            camera: { position: [4, 5.6, 12], target: [0, 3.2, -4] },
             options: [
                 {
                     id: 'negotiate',
@@ -679,8 +680,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'london-1940',
             next: 'ending',
             shots: [
-                { path: [[8, 5, 14], [30, 20, 40]], lookPath: [[4, 4, -4], [10, 14, -36]], duration: 8 },
-                { path: [[30, 20, 40], [100, 70, 120]], lookPath: [[20, 20, -40]], duration: 9 },
+                { path: [[5, 5, 11], [4.2, 4.4, 9]], lookPath: [[-0.9, 3.7, -3.5]], duration: 8, fov: 46 },
+                { path: [[4.9, 7.7, 7.8], [3.6, 6.5, 6.4]], lookPath: [[0, 2.7, 0]], duration: 8, fov: 43 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Churchill is outvoted and resigns. Lord Halifax becomes Prime Minister and signs a peace that leaves Britain its fleet and its empire, and leaves the continent to Hitler.', hold: 4.2 },
@@ -691,10 +692,9 @@ export const worldWar2Script: ExperienceScript = {
             kind: 'choice',
             id: 'battle-of-britain',
             environment: 'london-1940',
-            cast: [{ id: 'churchill', position: [4, 0, -4], facing: 0.15, pose: 'command' }],
             title: 'The Battle of Britain · August 1940',
             prompt: 'The Luftwaffe is bombing the RAF\'s airfields and radar stations every day to clear the sky for an invasion. Fighter Command is losing pilots faster than it can train them.',
-            camera: { position: [20, 4, 20], target: [4, 12, -10] },
+            camera: { position: [3, 5.2, 12.4], target: [0, 4.3, -8] },
             options: [
                 {
                     id: 'radar-defense',
@@ -721,10 +721,9 @@ export const worldWar2Script: ExperienceScript = {
             id: 'the-few',
             environment: 'london-1940',
             next: 'pearl-harbor',
-            cast: [{ id: 'churchill', position: [4, 0, -4], facing: 0.15, pose: 'command' }],
             shots: [
-                { path: [[20, 6, 30], [0, 30, 60]], lookPath: [[0, 60, -80]], duration: 8 },
-                { path: [[0, 30, 60], [10, 5, 12]], lookPath: [[4, 3.5, -4]], duration: 8 },
+                { path: [[20, 16, 22], [7, 18, 12]], lookPath: [[1, 25, -42], [9, 31, -47]], duration: 8, fov: 60 },
+                { path: [[8, 4.6, 13], [7.8, 4.8, 10]], lookPath: [[4, 4.1, -4]], duration: 8, fov: 44 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Radar sees every raid forming over France. The fighters meet the bombers again and again, and the Luftwaffe loses almost two aircraft for every one the RAF loses.', hold: 4 },
@@ -736,13 +735,12 @@ export const worldWar2Script: ExperienceScript = {
             id: 'the-blitz',
             environment: 'london-1940',
             next: 'pearl-harbor',
-            cast: [{ id: 'churchill', position: [4, 0, -4], facing: 0.15, pose: 'think' }],
             shots: [
-                { path: [[-40, 50, 60], [10, 30, 40]], lookPath: [[20, 60, -100]], duration: 8 },
-                { path: [[10, 30, 40], [10, 5, 12]], lookPath: [[4, 3.5, -4]], duration: 8 },
+                { path: [[-2, 13, 62], [2, 11, 47]], lookPath: [[8, 14, -17]], duration: 8, fov: 59 },
+                { path: [[-3, 4.9, 36], [-5, 3.7, 31]], lookPath: [[-12, 2.2, 20]], duration: 8, fov: 51 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'Hitler is enraged by the raid on Berlin and orders the Luftwaffe to bomb London instead. From 7 September, the Blitz kills more than forty thousand civilians across Britain.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'After the RAF raids Berlin, the Luftwaffe shifts its attacks to London. On 7 September, bombers set the city’s docks ablaze. The raids spread to other British cities.', hold: 4.2 },
                 { speaker: 'The Chronicle', text: 'But the battered RAF airfields get the rest they need. The fighters recover, the invasion never comes, and Londoners sleep in the Underground and carry on.', hold: 4 },
             ],
         },
@@ -751,12 +749,12 @@ export const worldWar2Script: ExperienceScript = {
         'pearl-harbor': {
             kind: 'cinematic',
             id: 'pearl-harbor',
-            environment: 'washington-1917',
+            environment: 'london-1940',
             next: 'explore-midway',
-            cast: [{ id: 'roosevelt', position: [0, 0, -44], facing: 0, pose: 'command' }],
             shots: [
-                { path: [[0, 20, 40], [0, 6, -18]], lookPath: [[0, 14, -80], [0, 5, -44]], duration: 8 },
-                { path: [[0, 6, -18], [9, 5, -26]], lookPath: [[0, 4.5, -44]], duration: 8 },
+                { path: [[2, 13, 46], [2, 12, 36]], lookPath: [[0, 23, -81]], duration: 8, fov: 50 },
+                { path: [[5.3, 5.4, -25], [3.7, 5.1, -28]], lookPath: [[0, 4.2, -41]], duration: 8, fov: 46 },
+                { path: [[-4.2, 5, -23], [-2.8, 5.3, -27]], lookPath: [[1, 4.2, -42]], duration: 8, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Sunday 7 December 1941. Japanese carrier planes attack the US Pacific Fleet at Pearl Harbor in Hawaii. Eight battleships are sunk or damaged and more than two thousand Americans are killed.', hold: 4.2 },
@@ -768,12 +766,12 @@ export const worldWar2Script: ExperienceScript = {
             kind: 'explore',
             id: 'explore-midway',
             environment: 'midway-1942',
-            prompt: 'June 1942. Explore the flight deck of a US carrier northeast of Midway: drag to look around and click the glowing markers.',
-            camera: { position: [40, 30, -110], target: [0, 10, -20] },
+            prompt: 'June 1942. Explore the carrier deck, then open the report on the Japanese fleet.',
+            camera: { position: [16, 21, -81], target: [2, 13, -26] },
             hotspots: [
                 {
                     id: 'codebreakers',
-                    position: [13, 24, 10],
+                    position: [11.2, 24, 6],
                     label: 'Codebreakers',
                     icon: '🔐',
                     title: '"AF Is Short of Water"',
@@ -782,7 +780,7 @@ export const worldWar2Script: ExperienceScript = {
                 },
                 {
                     id: 'dauntless',
-                    position: [0, 13, -55],
+                    position: [-5, 13, -52],
                     label: 'Dive Bombers',
                     icon: '✈️',
                     title: 'The Dauntless',
@@ -790,7 +788,7 @@ export const worldWar2Script: ExperienceScript = {
                 },
                 {
                     id: 'yorktown',
-                    position: [-14, 12, 20],
+                    position: [-11, 13, 14],
                     label: 'Repair Crews',
                     icon: '🔧',
                     title: 'Seventy-Two Hours',
@@ -798,7 +796,8 @@ export const worldWar2Script: ExperienceScript = {
                 },
                 {
                     id: 'kido-butai',
-                    position: [160, 30, 330],
+                    position: [23, 20, 8],
+                    closeUp: { path: [[60, 22, 104]], lookPath: [[138, 9, 224]], duration: 1 },
                     label: 'The Japanese Fleet',
                     icon: '🎌',
                     title: 'Kido Butai',
@@ -814,7 +813,7 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'midway-1942',
             title: 'Northeast of Midway · 4 June 1942',
             prompt: 'A scout plane has spotted the Japanese carriers. Their planes are bombing Midway island. The US fleet has three carriers against four.',
-            camera: { position: [24, 16, -70], target: [0, 10, -30] },
+            camera: { position: [16, 17, -73], target: [0, 12, -26] },
             options: [
                 {
                     id: 'ambush', historical: true,
@@ -842,8 +841,9 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'midway-1942',
             next: 'alamein-intro',
             shots: [
-                { path: [[0, 20, -120], [0, 30, 40]], lookPath: [[0, 40, 200]], duration: 8 },
-                { path: [[0, 30, 40], [40, 40, 200]], lookPath: [[160, 30, 360]], duration: 9 },
+                { path: [[42, 19, 48], [25, 24, 52]], lookPath: [[8, 19, 132], [4, 19, 150]], duration: 8, fov: 57 },
+                { path: [[56, 35, 65], [65, 44, 92]], lookPath: [[5, 21, 153]], duration: 8, fov: 57 },
+                { path: [[74, 43, 98], [82, 54, 93]], lookPath: [[17, 28, 187]], duration: 8, fov: 58 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The torpedo bombers attack first and are almost wiped out. But they pull the Japanese fighters down to sea level.', hold: 3.6 },
@@ -857,8 +857,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'midway-1942',
             next: 'ending',
             shots: [
-                { path: [[0, 30, -60], [60, 20, -160]], lookPath: [[0, 10, 0]], duration: 9 },
-                { path: [[60, 20, -160], [0, 80, -300]], lookPath: [[0, 0, 0]], duration: 9 },
+                { path: [[44, 20, -90], [58, 28, -109]], lookPath: [[4, 10, -52], [-3, 10, -2]], duration: 8, fov: 55 },
+                { path: [[76, 45, -125], [100, 59, -152]], lookPath: [[-4, 11, -4]], duration: 8, fov: 55 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The carriers turn away. Midway falls to a Japanese landing, and Japanese planes can now reach Hawaii. Pearl Harbor has to be abandoned as a fleet base.', hold: 4 },
@@ -872,13 +872,10 @@ export const worldWar2Script: ExperienceScript = {
             id: 'alamein-intro',
             environment: 'el-alamein',
             next: 'alamein-battle',
-            cast: [
-                { id: 'montgomery', position: [0, 0, 72], facing: 0.2, pose: 'command' },
-                { id: 'rommel', position: [8, 0, -62], facing: Math.PI - 0.2, pose: 'think' },
-            ],
             shots: [
-                { path: [[0, 60, 200], [14, 16, 110], [10, 6.5, 92]], lookPath: [[0, 4, 0], [0, 3.8, 72]], duration: 11 },
-                { path: [[40, 30, 0], [22, 7, -84]], lookPath: [[8, 3.8, -62]], duration: 10 },
+                { path: [[5, 11, -111], [14, 12, -105]], lookPath: [[30, 4.5, -140]], duration: 8, fov: 53 },
+                { path: [[12, 5.5, 90], [8, 5, 87]], lookPath: [[0, 4.2, 73]], duration: 8, fov: 47 },
+                { path: [[22, 9, -85], [18, 6.8, -80]], lookPath: [[10, 3.2, -59]], duration: 8, fov: 54 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Egypt, October 1942. Field Marshal Erwin Rommel, "the Desert Fox", has chased the British army back across North Africa to a railway halt called El Alamein. Beyond it lie Alexandria and the Suez Canal.', hold: 4.4 },
@@ -892,9 +889,9 @@ export const worldWar2Script: ExperienceScript = {
             id: 'alamein-won',
             environment: 'el-alamein',
             next: 'southwick-intro',
-            cast: [{ id: 'montgomery', position: [0, 0, 72], facing: 0.2, pose: 'command' }],
             shots: [
-                { path: [[0, 30, 40], [10, 6.5, 92]], lookPath: [[0, 4, -40], [0, 3.8, 72]], duration: 9 },
+                { path: [[18, 10, 38], [14, 11, 17]], lookPath: [[4, 2.8, -38]], duration: 8, fov: 51 },
+                { path: [[9, 5.6, 89], [7, 5, 85]], lookPath: [[0, 4.15, 73]], duration: 8, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'After twelve days, Rommel\'s line breaks. Days later, American and British troops land in Morocco and Algeria. By May 1943, the Axis armies in Africa have surrendered.', hold: 4 },
@@ -906,12 +903,12 @@ export const worldWar2Script: ExperienceScript = {
             id: 'alamein-lost',
             environment: 'el-alamein',
             next: 'southwick-intro-b',
-            cast: [{ id: 'rommel', position: [8, 0, -62], facing: Math.PI - 0.2, pose: 'command' }],
             shots: [
-                { path: [[0, 20, 60], [22, 7, -84]], lookPath: [[0, 4, 0], [8, 3.8, -62]], duration: 9 },
+                { path: [[23, 7.5, 7], [18, 7.4, -4]], lookPath: [[4, 2.5, -28]], duration: 8, fov: 48 },
+                { path: [[19, 5.4, -82], [17, 5.1, -78]], lookPath: [[10, 4.2, -63]], duration: 8, fov: 46 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'The British attack bogs down in the minefields. Rommel holds El Alamein, and the war in Africa drags on deep into 1943.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'British tanks stall in the minefields. Rommel holds El Alamein, prolonging the fighting in North Africa well into 1943.', hold: 4 },
                 { speaker: 'The Chronicle', text: 'Men, tanks and landing craft that were meant for France are kept in the Mediterranean. Rommel returns to Europe a hero, and Hitler gives him the job of defending the Atlantic coast.', hold: 4.2 },
             ],
         },
@@ -926,8 +923,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'normandy-1944',
             next: 'ending',
             shots: [
-                { path: [[0, 6, 70], [0, 30, -60]], lookPath: [[0, 20, -120]], duration: 8 },
-                { path: [[0, 30, -60], [0, 80, 200]], lookPath: [[0, 0, 0]], duration: 9 },
+                { path: [[27, 8, 24], [19, 12, 9]], lookPath: [[8, 5, -42]], duration: 8, fov: 54 },
+                { path: [[30, 27, -58], [37, 27, -72]], lookPath: [[9, 12, -81]], duration: 8, fov: 54 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'By nightfall, the Americans have climbed the bluffs and the five beaches are held. Paris is liberated in August. The Red Army, which has done most of the fighting, drives on Berlin from the east.', hold: 4.2 },
@@ -940,11 +937,11 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'normandy-1944',
             next: 'ending',
             shots: [
-                { path: [[0, 10, 30], [0, 20, 120]], lookPath: [[0, 10, -90], [0, 4, 40]], duration: 8 },
-                { path: [[0, 20, 120], [0, 50, 300]], lookPath: [[0, 0, 100]], duration: 8 },
+                { path: [[-4, 8, 57], [-24, 8, 53]], lookPath: [[-16, 4, 76], [-20, 3, 80]], duration: 8, fov: 54 },
+                { path: [[-1, 12, 60], [-1, 18, 64]], lookPath: [[-17, 5, 112], [-19, 5, 125]], duration: 8, fov: 54 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'Omaha Beach is lost, and the other beaches are pinned and cut off. Eisenhower reads out his note: "If any blame or fault attaches to the attempt it is mine alone."', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'The Americans lose Omaha. Troops on the other beaches are pinned down and cut off. Eisenhower reads his note: “If any blame or fault attaches to the attempt it is mine alone.”', hold: 4.2 },
                 { speaker: 'The Chronicle', text: 'It will take the western Allies at least a year to try again. The Red Army does not wait for them.', hold: 3.6 },
             ],
         },
@@ -958,7 +955,7 @@ export const worldWar2Script: ExperienceScript = {
             title: 'No Appeasement',
             subtitle: 'War in 1938 · the forts hold · Hitler falls',
             icon: '🦁',
-            color: '#1E40AF',
+            color: '#759CE7',
             linkedTimelineId: 'no-appeasement',
             priority: 10,
             requiresFlags: ['sudeten:won'],
@@ -973,7 +970,7 @@ export const worldWar2Script: ExperienceScript = {
             title: 'The Lights Go Out',
             subtitle: 'Britain makes peace in 1940 · Hitler rules Europe',
             icon: '🕯',
-            color: '#374151',
+            color: '#B0B6C2',
             priority: 10,
             requiresFlags: ['negotiated-1940'],
             epilogue: [
@@ -987,7 +984,7 @@ export const worldWar2Script: ExperienceScript = {
             title: 'Empire of the Rising Sun',
             subtitle: 'The carriers turn back at Midway · Japan rules the Pacific',
             icon: '🌅',
-            color: '#B91C1C',
+            color: '#DB8271',
             linkedTimelineId: 'japan-wins-pacific',
             priority: 10,
             requiresFlags: ['midway-caution'],
@@ -1000,8 +997,8 @@ export const worldWar2Script: ExperienceScript = {
             id: 'd-day-fails',
             title: 'Overlord Fails',
             subtitle: 'Omaha Beach is lost · Stalin reaches the Rhine',
-            icon: '🏖',
-            color: '#7F1D1D',
+            icon: '⚓',
+            color: '#C98178',
             linkedTimelineId: 'd-day-fails',
             priority: 10,
             requiresFlags: ['omaha:defeat'],
@@ -1015,7 +1012,7 @@ export const worldWar2Script: ExperienceScript = {
             title: 'Their Finest Hour',
             subtitle: 'The history you know: D-Day, victory, and a world rebuilt',
             icon: '🎖',
-            color: '#047857',
+            color: '#82BD9F',
             priority: 8,
             epilogue: [
                 { text: 'More than seventy million people have died, among them six million Jews murdered in the Holocaust. Europe and East Asia lie in ruins.', hold: 4 },

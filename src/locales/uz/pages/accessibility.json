@@ -1,27 +1,24 @@
 {
   "header": {
-    "category": "Yuridik",
-    "title": "Foydalanish imkoniyati bayonoti",
-    "subtitle": "WCAG 2.1 AA standartlariga moslashtirilgan."
+    "title": "Saytdan foydalanish qulayligi",
+    "subtitle": "Klaviatura orqali boshqarish usullarini bilib oling va oʻqish yoki oʻynashdagi toʻsiqlar haqida xabar bering."
   },
   "sections": [
     {
-      "title": "Majburiyat",
-      "content": "Multiversity oʻquvchilar, tadqiqotchilar va oʻqituvchilar uchun teng kirishni taʼminlaydi. Biz WCAG 2.1 AA yoʻriqnomalariga rioya qilishga intilamiz, klaviatura navigatsiyasi va ekranni oʻquvchi mosligini sinab koʻrish orqali barcha foydalanuvchilar uchun muammosiz tajribani taʼminlaymiz."
+      "id": "keyboard",
+      "title": "Klaviatura bilan boshqarish",
+      "content": "Sayt boshqaruvlari orasida Tab bilan oʻting, havolani Enter bilan oching. Enter yoki boʻsh joy tugmasi tarjimai hol, muqobil tarixning qisqacha mazmuni va voqea tafsilotlarini ochadi. Ochiq oynani yoki til roʻyxatini Escape bilan yoping."
     },
     {
-      "title": "Soʻnggi yaxshilanishlar",
-      "list": [
-        "Yaxshilangan oʻqish uchun yuqori kontrastli rang sxemasi.",
-        "Barcha bob va vaqt jadvali rasmlari uchun muqobil matn taqdim etilgan.",
-        "Barcha interaktiv elementlar uchun klaviatura navigatsiyasi qoʻllab-quvvatlash.",
-        "Ekran oʻquvchisi navigatsiyasini yaxshilash uchun semantik HTML tuzilmasi."
-      ]
+      "id": "motion",
+      "title": "Kamroq harakat bilan oʻqish",
+      "content": "Qurilmada harakatni kamaytirish sozlamasi yoqilsa, bosh sahifadagi fon videosi ijro etilmaydi. Bobdagi muqobil tarixlar va solishtirishdagi voqealar roʻyxatini matn shaklida oʻqish mumkin."
     },
     {
-      "title": "Yordam soʻrash",
-      "content": "Toʻsiqni xabar qilish yoki muqobil formatda kontent soʻrash uchun accessibility@multiversity.netlify.app elektron pochtasiga yozing. Biz besh ish kuni ichida javob berishni maqsad qilamiz.",
-      "email": "accessibility@multiversity.netlify.app"
+      "id": "report",
+      "title": "Foydalanishdagi toʻsiq haqida xabar berish",
+      "content": "Sahifa havolasini yuboring va qaysi boshqaruvdan foydalana olmaganingizni yoki qaysi mazmunni oʻqiy olmaganingizni yozing. Kerak boʻlsa, brauzeringiz yoki yordamchi texnologiyangizni ham koʻrsating.",
+      "action": "Yordam sahifasiga oʻtish"
     }
   ]
 }

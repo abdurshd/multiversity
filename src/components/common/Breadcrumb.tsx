@@ -16,13 +16,13 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items }) => {
   const { t } = useTranslation('components-breadcrumb');
 
   return (
-    <nav aria-label={t('aria_label')} className="mb-6">
-      <ol className="flex items-center gap-2 text-sm">
+    <nav aria-label={t('aria_label')} className="mb-3 sm:mb-4">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
         {/* Home Link */}
         <li>
           <Link
             to="/"
-            className="flex items-center text-slate-400 hover:text-white transition-colors"
+            className="flex items-center text-slate-300 hover:text-white transition-colors"
             aria-label={t('home_label')}
           >
             <Home className="w-4 h-4" />
@@ -36,18 +36,18 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items }) => {
           return (
             <React.Fragment key={`breadcrumb-${index}-${item.label}`}>
               <li>
-                <ChevronRight className="w-4 h-4 text-slate-600" />
+                <ChevronRight aria-hidden="true" className="w-4 h-4 text-slate-400" />
               </li>
               <li>
                 {item.path && !isLast ? (
                   <Link
                     to={item.path}
-                    className="text-slate-400 hover:text-white transition-colors"
+                    className="text-slate-300 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
                 ) : (
-                  <span className="text-white font-medium">{item.label}</span>
+                  <span aria-current="page" className="text-white font-medium">{item.label}</span>
                 )}
               </li>
             </React.Fragment>

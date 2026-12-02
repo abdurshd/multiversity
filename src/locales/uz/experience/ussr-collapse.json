@@ -5,10 +5,10 @@
     "arrival": {
       "narration": {
         "0": {
-          "text": "Tarixiy asos · 1991-yil avgust. Mixail Gorbachyovga qarshi davlat toʻntarishi muvaffaqiyatsiz tugaydi. Ittifoq hukumati inqirozdan chiqadi, ammo vakolati zaiflashadi. Respublikalar shaxmat donalari emas."
+          "text": "Mixail Gorbachyovga qarshi toʻntarish barbod boʻldi. Moskvadagi hukumat saqlanib qoldi, ammo respublika rahbarlari oʻz vakolatlarini talab qilmoqda."
         },
         "1": {
-          "text": "Siz prezident emas, respublikalararo aloqalar boʻyicha xayoliy vakilsiz. Xabarlarni oʻrganing, shartlar taklif qiling va aholini asrang. Uchrashuvlar va joylar umumlashtirilgan; qarorlaringiz tarixiy iqtiboslar emas, muqobil tajribalardir."
+          "text": "Respublikalar vakillarini tinglang, aholiga nima zarurligini biling. Yigʻilishga delegatlar qabul qila oladigan va idoralar amalga oshira oladigan shartlarni olib kiring."
         }
       }
     },
@@ -33,13 +33,13 @@
         "square-continue": {
           "label": "Yigʻilishga kirish",
           "title": "Maʼlumotlar tayyor",
-          "description": "Qaror oldidan uchta xabarni oʻqing."
+          "description": "Tayyor boʻlsangiz, yigʻilishga oʻting."
         }
       }
     },
     "mandate": {
-      "title": "01 · Qonuniylik",
-      "prompt": "Taklifingiz qanday vakolatga tayanadi?",
+      "title": "Respublikalar nomidan kim gapira oladi?",
+      "prompt": "Taklifingiz kimning roziligiga tayanishini tanlang.",
       "options": {
         "consent": {
           "label": "Alohida rozilik soʻrash",
@@ -54,19 +54,19 @@
     "dialogue": {
       "narration": {
         "0": {
-          "text": "Ssenariy oqibati · Takliflar turli vakolatlarni bir stolga olib keladi. Ayrim vakillar faqat suveren davlatlar oʻrtasidagi hamkorlikni muhokama qiladi. Tinglash imkon beradi, lekin Ittifoq saqlanishini kafolatlamaydi."
+          "text": "Delegatlar taklifingizni qabul qildi va har biri oʻz vakolati bilan keldi. Ayrimlari faqat suveren hamkor sifatida muzokara qilmoqchi. Yigʻilishni boshlash mumkin."
         }
       }
     },
     "pressure": {
       "narration": {
         "0": {
-          "text": "Ssenariy oqibati · Buyrugʻingiz idoralarga yetadi, ammo umumiy rozilik yaratmaydi. Kim buyruq berishga haqli ekani bahsli. Hokimiyat talashuvi fuqarolik xizmatlari vaqtini oladi."
+          "text": "Koʻrsatmangiz idoralarga yetib bordi. Amaldorlar uni kim tasdiqlashini bahslashmoqda. Buyruqqa imzo qoʻyilmagani uchun fuqarolarga xizmat koʻrsatish kechikadi."
         }
       }
     },
     "winter": {
-      "prompt": "Kuzgi ishchi yigʻilish · Hisoblarni tekshiring",
+      "prompt": "Kuzgi xabarlar",
       "hotspots": {
         "freight": {
           "label": "Yuk tashish hisobi",
@@ -76,7 +76,7 @@
         "households": {
           "label": "Ijtimoiy kafolatlar",
           "title": "Vaʼdaga ijro kerak",
-          "description": "Pensiya, ish haqi va isitish uchun ishlaydigan idoralar kerak. Soddalashtirilgan xizmat koʻrsatkichi YAIM yoki tarixiy raqam emas, ustuvorliklaringizni bildiradi. Bir bitim iqtisodiy inqirozni yoʻq qila olmaydi."
+          "description": "Pensiya, ish haqi va isitish tizimi idoralarning ishlashiga bogʻliq. Umumiy qatnov jadvallari yoqilgʻi va zarur mahsulotlarni yetkazishga yordam beradi. Mahalliy zaxira yaqin atrofdagi aholiga yetadi, qoʻshni hududlarda esa tanqislik boʻlishi mumkin."
         },
         "rights": {
           "label": "Huquqlar bayonnomasi",
@@ -86,13 +86,13 @@
         "winter-continue": {
           "label": "Yigʻilishga kirish",
           "title": "Maʼlumotlar tayyor",
-          "description": "Qaror oldidan uchta xabarni oʻqing."
+          "description": "Tayyor boʻlsangiz, yigʻilishga oʻting."
         }
       }
     },
     "logistics": {
-      "title": "02 · Qishki xizmatlar",
-      "prompt": "Zarur yetkazib berish qanday davom etadi?",
+      "title": "Taʼminot uzilib qolmasin",
+      "prompt": "Bu qishda zarur mahsulotlar qanday yetkaziladi?",
       "options": {
         "joint": {
           "label": "Vaqtinchalik taʼminot bitimi",
@@ -105,7 +105,7 @@
       }
     },
     "distribution": {
-      "title": "03 · Fuqarolar himoyasi",
+      "title": "Chegaralar ortida qolgan aholi huquqlari",
       "prompt": "Har bir bitimda qaysi majburiyat boʻlishi kerak?",
       "options": {
         "rights": {
@@ -121,49 +121,49 @@
     "december": {
       "narration": {
         "0": {
-          "text": "Tarixiy nuqta · 1-dekabrda ovoz bergan ukrainaliklarning 90 foizdan ortigʻi mustaqillikni qoʻllaydi. 8-dekabrda Belarus, Rossiya va Ukraina rahbarlari MDHni tuzish bitimini imzolaydi."
+          "text": "1-dekabrda Ukrainada ovoz berganlarning 90 foizdan ortigʻi mustaqillikni yoqladi. 8-dekabrda Belarus, Rossiya va Ukraina rahbarlari MDHni tuzish haqidagi bitimni imzoladi."
         },
         "1": {
-          "text": "Xayoliy taklifingiz haqiqiy referendumni bekor qila olmaydi. Suveren davlatlar hamkorligini tanlang yoki ochiq muqobil ixtiyoriy uyushmani sinang. Har bir respublika rad etishi mumkin."
+          "text": "Referendum Ukraina pozitsiyasini belgiladi. Suveren davlatlar oʻrtasida hamkorlikni taklif qilishingiz yoki respublikalardan vakolati cheklangan uyushmaga qoʻshilish boʻyicha ovoz berishni soʻrashingiz mumkin. Har biri rad etishga haqli."
         }
       }
     },
     "settlement": {
-      "title": "04 · Dekabrdagi kelishuv",
+      "title": "Dekabrdagi kelishuv",
       "prompt": "Qanday kelajakni qonuniy taklif qila olasiz?",
       "options": {
         "sovereign": {
-          "label": "Suveren sheriklarni tan olish",
-          "description": "Yangi markaziy davlat daʼvosiz amaliy hamkorlikni kelishing. Oldingi xizmat va huquq tanlovlari oʻtishga taʼsir qiladi."
+          "label": "Suveren davlatlar sifatida hamkorlik qilish",
+          "description": "Taʼminot va davlat xizmatlarini kelishuv asosida davom ettiring."
         },
         "association": {
-          "label": "Ixtiyoriy uyushma taklif etish",
-          "description": "Muqobil tarix: cheklangan uyushma uchun yangi demokratik rozilik soʻrang. Avtomatik aʼzolik ham, tiklangan imperiya ham, kafolatli muvaffaqiyat ham yoʻq."
+          "label": "Ixtiyoriy uyushma taklif qilish",
+          "description": "Vakolati cheklangan uyushmani har bir respublika tasdiqlasin."
         },
         "record": {
-          "label": "Ssenariyni chetga qoʻyish: tarixiy voqealar",
-          "description": "Oʻyin natijasini haqiqat deb bilish oʻrniga hujjatlashtirilgan dekabr voqealarini oʻqing."
+          "label": "Tarixiy qaydga oʻtish",
+          "description": "Dekabrda nimalar boʻlganini oʻqing."
         }
       }
     },
     "safety": {
-      "title": "05 · Xavfli meros",
-      "prompt": "Boʻlingan hokimiyat xavfini qanday cheklaysiz?",
+      "title": "Fuqarolik idoralari aloqasini saqlash",
+      "prompt": "Buyruqlar bir-biriga zid boʻlsa, davlat idoralari kimga murojaat qiladi?",
       "options": {
         "coordination": {
-          "label": "Masʼuliyatli muvofiqlashtirish",
-          "description": "Fuqarolik aloqalarini saqlang va strategik kuchlar tartibini kelishing. Bu qurol boshqaruvi simulyatsiyasi emas, siyosiy qarordir."
+          "label": "Umumiy aloqa tartibiga kelishish",
+          "description": "Davlat xizmatlari uchun aloqa vakillarini belgilab, strategik kuchlar boʻyicha masʼuliyatni muhokama qiling."
         },
         "rival": {
           "label": "Raqib buyruq daʼvolariga yoʻl berish",
-          "description": "Bitimdan oldin mahalliy nazoratni talab qiling. Zid buyruqlar noaniqlikni oshiradi; model urushni bashorat qilmaydi."
+          "description": "Vakolatlar aniq belgilanmasidan mahalliy idoralarga buyruq berishga ruxsat bering. Idoralar bir-biriga zid koʻrsatmalar olishi mumkin."
         }
       }
     },
     "departure": {
       "narration": {
         "0": {
-          "text": "Ssenariy yakuni · Gʻalaba paradi yoʻq. Sinov: hokimiyat oʻzgarganda idoralar odamlarni himoya qila oladimi? Hisobingiz farovonlik yoki tinchlik bashorati emas, murosalar natijasidir."
+          "text": "Yigʻilish tugadi. Maydon tashqarisidagi aholi hamon taʼminotga muhtoj, idoralar esa murojaatlarga javob berishi kerak. Kelishuv endi amalda sinaladi."
         }
       }
     }
@@ -171,7 +171,7 @@
   "endings": {
     "record": {
       "title": "Hujjatlardagi dekabr",
-      "subtitle": "Tarixiy voqealar · Oʻyin natijasi emas",
+      "subtitle": "1991-yil 21–25-dekabr",
       "epilogue": {
         "0": {
           "text": "1991-yil 21-dekabrda oʻn bir respublika Olmaota deklaratsiyasini qabul qildi. MDH yangi federativ davlat emas edi. Boltiqboʻyi davlatlari va Gruziya bu oʻn bir ishtirokchi orasida yoʻq edi."
@@ -186,16 +186,16 @@
       "subtitle": "Muqobil tarix · Markaziy hokimiyat chegarasi",
       "epilogue": {
         "0": {
-          "text": "Favqulodda yondashuvingiz ishonch tanqisligini qoldirdi; keyingi texnik bitimlar uni oson tuzata olmaydi. Vakolat talashuvi taklifni toʻxtatadi. Bu xavf misoli, qatagʻon barqarorlik keltirardi degan daʼvo emas."
+          "text": "Idoralar favqulodda buyruqni kim ijro etishi mumkinligi haqida bahslashishda davom etdi. Idoralar ishonch bildirmagach, taklif oldinga siljimadi."
         }
       }
     },
     "compact": {
-      "title": "Tiklangan Ittifoq emas, ixtiyoriy muzokara",
+      "title": "Ixtiyoriy hamkorlik",
       "subtitle": "Muqobil tarix · Rozilik shartli qoladi",
       "epilogue": {
         "0": {
-          "text": "Alohida rozilik, taʼminot hamkorligi va huquq kafolatlari cheklangan uyushma muzokarasini davom ettiradi. Hech bir respublika majburan qoʻshilmaydi. Yangi ovozlar va bajariladigan bitimlar hali zarur; SSSR sehr bilan saqlanmaydi."
+          "text": "Respublikalar vakolati cheklangan uyushmani muhokama qilishda davom etmoqda. Navbatdagi qadam yangi ovoz berish va ijro etiladigan bitimlarni tuzishdir."
         }
       }
     },
@@ -204,7 +204,7 @@
       "subtitle": "Muqobil tarix · Markaziy davlatsiz hamkorlik",
       "epilogue": {
         "0": {
-          "text": "Paketingiz suverenitetni tan olib, transport aloqalari, fuqarolar huquqlari va masʼuliyatli muvofiqlashuvni himoya qiladi. U ayrim xavflarni yumshatishi mumkin, ammo oʻsish, nizosizlik yoki barcha daʼvolar yechimini vaʼda qilmaydi."
+          "text": "Respublikalar ajralmoqda. Kelishuvlar taʼminotni davom ettirish, aholi huquqlarini himoya qilish va idoralar aloqasini saqlashga xizmat qiladi."
         }
       }
     },
@@ -213,59 +213,83 @@
       "subtitle": "Muqobil tarix · Mustaqillik ishning oxiri emas",
       "epilogue": {
         "0": {
-          "text": "Paketingiz taʼminot, huquqlar, rozilik yoki muvofiqlashuvda boʻshliq qoldiradi. Suveren hukumatlarga hayoti yangi chegaralarni kesib oʻtadigan odamlar uchun amaliy kelishuvlar kerak. Qaysi majburiyatlar natijani oʻzgartirishini qayta sinang."
+          "text": "Oʻtish jarayoni davom etmoqda. Kelishuvlaringizda quyidagi masalalar ochiq qoldi."
         }
       }
     }
   },
   "ui": {
-    "ledger": "Qarorlar hisobi: oʻyin koʻrsatkichlari, tarixiy statistika emas",
+    "historical": "Tarixiy voqealar",
+    "intro": "Sovet Ittifoqi parchalanayotgan bir paytda siz respublikalar oʻrtasida vositachisiz. Taʼminot, aholi huquqlari va ajralish shartlarini muhokama qiling.",
+    "begin": "Maʼlumotlarni oʻrganish",
+    "next": "Davom etish",
+    "inspect": "Tafsilot uchun istalgan xabarni oching yoki yigʻilishga oʻting.",
+    "close": "Xabarni yopish",
+    "meeting": "Yigʻilishga oʻtish",
+    "decisions": "Qarorlaringiz ketma-ketligi",
+    "replay": "Yangi muzokara boshlash",
+    "sources": "Tarixiy manbalar",
+    "alma": "MDH · Olmaota deklaratsiyasi, 1991-yil 21-dekabr (asl matn)",
+    "ukraine": "Ukraina parlamenti · 1-dekabr referendumi",
+    "resignation": "Tarixchi idorasi · Gorbachyov isteʼfosi",
+    "economy": "XVJ · 1992-yil hisoboti, iqtisodiy uzilishlar",
+    "fallback": "Bu qurilmada 3D mavjud emas. Quyida barcha xabarlar, tanlovlar va yakunlarni oʻynash mumkin.",
+    "confirm": "Tanlovni tasdiqlash",
+    "openRecord": "Tarixiy qaydni ochish",
+    "dispatch": "Xabar",
+    "reviewed": "Oʻqilgan",
+    "revisit": "Qayta koʻrib chiqish: {{decision}}",
+    "dates": {
+      "opening": "SSSR · 1991-yil",
+      "arrival": "1991-yil avgust · Moskva",
+      "square": "1991-yil avgust · Shahar maydoni",
+      "mandate": "1991-yil avgust · Shahar maydoni",
+      "dialogue": "Toʻntarishdan keyin · Delegatlar zali",
+      "pressure": "Toʻntarishdan keyin · Radio stoli",
+      "winter": "1991-yil kuzi · Yigʻilish zali",
+      "logistics": "1991-yil kuzi · Taʼminot boʻlimi",
+      "distribution": "1991-yil kuzi · Yigʻilish zali",
+      "december": "1991-yil dekabr · Yigʻilish zali",
+      "settlement": "1991-yil dekabr · Yigʻilish zali",
+      "safety": "1991-yil dekabr · Aloqa boʻlimi",
+      "departure": "1991-yil dekabr · Shahar maydoni"
+    },
+    "headings": {
+      "arrival": {
+        "0": "Toʻntarish barbod boʻldi",
+        "1": "Maydondagi vazifangiz"
+      },
+      "dialogue": {
+        "0": "Delegatlar stol atrofida"
+      },
+      "pressure": {
+        "0": "Buyruq ijrosi toʻxtadi"
+      },
+      "december": {
+        "0": "Mustaqillik uchun ovoz",
+        "1": "Endi nimani taklif qila olasiz?"
+      },
+      "departure": {
+        "0": "Yana maydonda"
+      }
+    },
+    "consequences": {
+      "pressure": "Idoralar buyruq berish vakolati kimda ekanini bahslashgach, favqulodda buyruq ijrosi toʻxtadi.",
+      "supply": "Umumiy qatnov jadvallari yuklarning chegaradan oʻtib turishiga yordam beradi.",
+      "local": "Zaxiralar mahalliy ehtiyojlarga ajratilgach, chegaradan keladigan yuklar kamayishi mumkin.",
+      "rights": "Oilalarning chegaradan oʻtish huquqi yozma kafolatlandi va ular shikoyat qila oladi.",
+      "defer": "Oilalar yashash va chegaradan oʻtish huquqi boʻyicha qarorlarni kutib qoldi.",
+      "sovereign": "Respublikalar suveren hamkorlar sifatida muzokara olib boradi.",
+      "association": "Uyushmaga qoʻshilish-qoʻshilmaslikni har bir respublika oʻzi hal qiladi.",
+      "coordination": "Kelishilgan aloqa yoʻllari fuqarolarga xizmat koʻrsatuvchi idoralar oʻrtasidagi bogʻlanishni saqlaydi.",
+      "rival": "Qarama-qarshi buyruqlar sabab fuqarolik idoralari kimning koʻrsatmasiga amal qilishni bilmay qoladi."
+    },
+    "endingWithoutChoices": "Respublikalar taʼminot, yashash huquqi va buyruqlar zid kelganda kimga murojaat qilish boʻyicha hali kelishib olishi kerak.",
     "camera": "Kamera boshqaruvi",
     "left": "Chapga burish",
     "right": "Oʻngga burish",
     "in": "Yaqinlashtirish",
     "out": "Uzoqlashtirish",
-    "overview": "Umumiy koʻrinish",
-    "story": "1991-yil vakil maʼlumotlari",
-    "historical": "Tarixiy voqealar",
-    "simulation": "1991",
-    "intro": "Ittifoq parchalanmoqda. Oʻn besh respublikani buyruq bilan kelishtirib boʻlmaydi. Xabarlarni oʻqing, fuqarolar himoyasini kelishing va vakolatingiz chegaralarini anglang. Taxminan 8–12 daqiqa; besh yakun.",
-    "help": "Aylantirish uchun suring, kattalashtirish uchun ikki barmoqdan yoki kamera tugmalaridan foydalaning. Tab va Enter barcha qarorlarni boshqaradi. Yigʻilish uchun barcha xabarlarni oʻqing. Kinematik sahnalar sizni kutadi.",
-    "begin": "Maʼlumotlarni oʻrganish",
-    "next": "Davom etish",
-    "skip": "Sahnani oʻtkazish",
-    "inspect": "Har bir xabarni oʻqing. Oʻrganilgan xabarlar:",
-    "close": "Xabarni yopish va umumiy koʻrinish",
-    "readFirst": "Avval uchta xabarni oʻqing",
-    "meeting": "Maʼlumotlar bilan yigʻilishga kirish",
-    "decisions": "Qarorlaringiz ketma-ketligi",
-    "replay": "Yangi muzokara boshlash",
-    "exit": "Bobga qaytish",
-    "sources": "Tarixiy manbalar va simulyatsiya chegaralari",
-    "sourceNote": "Muhitlar, vakil va yigʻilishlar xayoliy umumlashmalardir. Koʻrsatkichlar va natijalar bashorat emas, oʻquv vositasidir. Sanali tarixiy voqealar tanlovlaringizdan alohida. Manbalar yangi oynada ochiladi.",
-    "alma": "MDH · Olmaota deklaratsiyasi, 1991-yil 21-dekabr (asl matn)",
-    "ukraine": "Ukraina parlamenti · 1-dekabr referendumi",
-    "resignation": "Tarixchi idorasi · Gorbachyov isteʼfosi",
-    "economy": "XVJ · 1992-yil hisoboti, iqtisodiy uzilishlar",
-    "stats": {
-      "chaos": "Uzilish",
-      "freedom": "Rozilik",
-      "diplomacy": "Hamkorlik",
-      "strength": "Xizmatlar"
-    },
-    "flags": {
-      "consent": "Alohida jamoat roziligi",
-      "pressure": "Markaziy favqulodda buyruqlar",
-      "supply": "Qoʻshma taʼminot bitimi",
-      "local": "Mahalliy zaxiralar",
-      "rights": "Yozma fuqarolik kafolatlari",
-      "defer": "Kechiktirilgan huquq kafolatlari",
-      "sovereign": "Suveren davlatlar hamkorligi",
-      "association": "Ixtiyoriy uyushma taklifi",
-      "record": "Tarixiy voqealarga qaytish",
-      "coordination": "Masʼuliyatli muvofiqlashtirish",
-      "rival": "Raqib buyruq daʼvolari"
-    },
-    "fallback": "Bu qurilmada 3D mavjud emas. Quyida barcha xabarlar, tanlovlar va yakunlarni oʻynash mumkin."
+    "overview": "Umumiy koʻrinish"
   }
 }

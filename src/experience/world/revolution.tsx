@@ -1,537 +1,312 @@
-/* Revolutionary France, 1789–1800: Paris and the Bastille, the Place de la
-   Révolution under the Terror, the night at Varennes, the windmill of Valmy
-   and the plain of Marengo. Same stylized-procedural approach as the other
-   worlds: deterministic layouts, shared materials, instancing for repeats. */
-import { useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
-import { Banner, Citizens, Fire, Particles, Tents, Trees, mulberry32 } from './parts';
-import { pavingTexture } from './textures';
-import { RailFence, WindowGrid, colonialMats } from './colonial';
+import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { Fog, type Group } from 'three';
+import type { CastPlacement, CharacterDef, Vec3 } from '../types';
+import { useExperience } from '../store';
+import { HeroCharacter } from './HeroCharacter';
+import { Air, Berline, Groves, MarengoLandscape, ValmyLandscape, VillageRoad } from './revolution/countryside';
+import { CoronationRegalia, Hall, Port, Scaffold, SquareArchitecture } from './revolution/interiors';
+import { BastilleDistrict, Frontage, ParisRoad, Roofscape } from './revolution/paris';
+import { Arch, Batch, People, Standard, Surface, Wall } from './revolution/scenery';
+import { bourbon, crowd, piece, prussian, stone, tricolor, trim } from './revolution/sceneData';
 
-const STONE = '#ddd2bb';
-const STONE_DARK = '#6f6a61';
-const SLATE = '#4a5059';
-const TRICOLOR = { blue: '#22408f', white: '#f2efe6', red: '#c4232f' };
-
-// ─── Paris townhouses: pale stone, slate mansards, tall windows ────────────
-export function ParisHouses({
-    seed = 3, innerRadius = 50, outerRadius = 130, count = 80, clear,
-}: { seed?: number; innerRadius?: number; outerRadius?: number; count?: number; clear?: (x: number, z: number) => boolean }) {
-    const m = colonialMats();
-    const houses = useMemo(() => {
-        const rand = mulberry32(seed);
-        const out: { x: number; z: number; w: number; h: number; d: number; rot: number }[] = [];
-        let guard = 0;
-        while (out.length < count && guard++ < count * 25) {
-            const a = rand() * Math.PI * 2;
-            const r = innerRadius + rand() * (outerRadius - innerRadius);
-            const x = Math.round((Math.cos(a) * r) / 9) * 9;
-            const z = Math.round((Math.sin(a) * r) / 10) * 10;
-            if (clear?.(x, z)) continue;
-            if (out.some((o) => Math.abs(o.x - x) < 8.5 && Math.abs(o.z - z) < 9.5)) continue;
-            out.push({ x, z, w: 8.4, h: 12 + rand() * 6, d: 9, rot: Math.abs(x) > Math.abs(z) ? Math.PI / 2 : 0 });
-        }
-        return out;
-    }, [seed, innerRadius, outerRadius, count, clear]);
-
-    const place = (mesh: THREE.InstancedMesh | null, part: 'body' | 'roof' | 'band') => {
-        if (!mesh) return;
-        const d = new THREE.Object3D();
-        houses.forEach((h, i) => {
-            d.rotation.set(0, h.rot, 0);
-            if (part === 'body') { d.position.set(h.x, h.h / 2, h.z); d.scale.set(h.w, h.h, h.d); }
-            if (part === 'roof') { d.position.set(h.x, h.h + 1.6, h.z); d.scale.set(h.w * 0.9, 3.2, h.d * 0.86); }
-            if (part === 'band') { d.position.set(h.x, h.h + 0.15, h.z); d.scale.set(h.w + 0.4, 0.3, h.d + 0.4); }
-            d.updateMatrix();
-            mesh.setMatrixAt(i, d.matrix);
-        });
-        mesh.instanceMatrix.needsUpdate = true;
+function useFrenchScene() {
+    const beat = useExperience((s) => s.beatId);
+    const index = useExperience((s) => s.narrationIndex);
+    const ending = useExperience((s) => s.ending?.id ?? '');
+    if (beat !== 'ending') return { beat, index };
+    // The ending screen keeps the preceding environment mounted. Keep its final
+    // tableau in that environment as the camera and the epilogue settle.
+    const finalBeats: Record<string, string> = {
+        'old-regime': 'bastille-massacre',
+        'old-regime-valmy': 'brunswick-paris',
+        'old-regime-marengo': 'marengo-defeat',
+        'constitutional-monarchy': 'constitution-cinematic',
+        'girondist-victory': 'girondin-cinematic',
+        'girondist-victory-danton': 'clemency-cinematic',
+        'robespierre-eternal': 'eternal-terror',
+        'napoleonic-empire': 'empire-cinematic',
+        'directory-republic': 'directory-cinematic',
     };
-    const placeWindows = (mesh: THREE.InstancedMesh | null, outset: number) => {
-        if (!mesh) return;
-        const d = new THREE.Object3D();
-        let i = 0;
-        houses.forEach((h) => {
-            const floors = Math.floor((h.h - 2) / 3.4);
-            for (let f = 0; f < floors; f++) {
-                for (let c = -1; c <= 1; c++) {
-                    const facing = h.rot === 0 ? (h.z > 0 ? -1 : 1) : (h.x > 0 ? -1 : 1);
-                    const off = h.d / 2 + 0.05 + outset;
-                    const y = 2.4 + f * 3.4;
-                    if (h.rot === 0) d.position.set(h.x + c * 2.5, y, h.z + facing * off);
-                    else d.position.set(h.x + facing * off, y, h.z + c * 2.5);
-                    d.rotation.set(0, h.rot, 0);
-                    d.updateMatrix();
-                    mesh.setMatrixAt(i++, d.matrix);
-                }
-            }
-        });
-        mesh.count = i;
-        mesh.instanceMatrix.needsUpdate = true;
-    };
-    const max = houses.length * 15;
-    return (
-        <group>
-            <instancedMesh ref={(mm) => place(mm, 'body')} args={[undefined, undefined, houses.length]} castShadow receiveShadow>
-                <boxGeometry args={[1, 1, 1]} />
-                <meshStandardMaterial color={STONE} roughness={0.9} />
-            </instancedMesh>
-            <instancedMesh ref={(mm) => place(mm, 'band')} args={[undefined, undefined, houses.length]}>
-                <boxGeometry args={[1, 1, 1]} />
-                <meshStandardMaterial color="#c9bea6" roughness={0.8} />
-            </instancedMesh>
-            <instancedMesh ref={(mm) => place(mm, 'roof')} args={[undefined, undefined, houses.length]} castShadow>
-                <boxGeometry args={[1, 1, 1]} />
-                <meshStandardMaterial color={SLATE} roughness={0.7} />
-            </instancedMesh>
-            <instancedMesh ref={(mm) => placeWindows(mm, 0)} args={[undefined, m.trim, max]}>
-                <boxGeometry args={[1.2, 2.2, 0.12]} />
-            </instancedMesh>
-            <instancedMesh ref={(mm) => placeWindows(mm, 0.04)} args={[undefined, m.glass, max]}>
-                <boxGeometry args={[0.9, 1.9, 0.12]} />
-            </instancedMesh>
-        </group>
-    );
+    return { beat: finalBeats[ending] ?? ending, index: 1 };
 }
 
-// ─── The Bastille: eight round towers and a curtain wall ───────────────────
-function Bastille({ position }: { position: [number, number, number] }) {
-    const towers = useMemo(() => {
-        const out: [number, number][] = [];
-        for (const z of [-10, 10]) for (const x of [-21, -7, 7, 21]) out.push([x, z]);
-        return out;
-    }, []);
-    const stone = useMemo(() => new THREE.MeshStandardMaterial({ color: STONE_DARK, roughness: 1 }), []);
-    return (
-        <group position={position}>
-            {/* moat */}
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]}>
-                <planeGeometry args={[66, 40]} />
-                <meshStandardMaterial color="#3e5662" roughness={0.2} metalness={0.3} />
-            </mesh>
-            <mesh position={[0, 11, 0]} material={stone} castShadow receiveShadow>
-                <boxGeometry args={[42, 22, 20]} />
-            </mesh>
-            {towers.map(([x, z]) => (
-                <group key={`${x}${z}`} position={[x, 0, z]}>
-                    <mesh position={[0, 12.5, 0]} material={stone} castShadow>
-                        <cylinderGeometry args={[4.6, 5, 25, 18]} />
-                    </mesh>
-                    {/* machicolated crown */}
-                    <mesh position={[0, 25.4, 0]} material={stone}>
-                        <cylinderGeometry args={[5.2, 4.6, 1.6, 18]} />
-                    </mesh>
-                    {Array.from({ length: 9 }, (_, k) => {
-                        const a = (k / 9) * Math.PI * 2;
-                        return (
-                            <mesh key={k} position={[Math.sin(a) * 4.8, 26.8, Math.cos(a) * 4.8]} material={stone}>
-                                <boxGeometry args={[1.4, 1.4, 1]} />
-                            </mesh>
-                        );
-                    })}
-                    {/* arrow slits */}
-                    {[8, 14, 20].map((y) => (
-                        <mesh key={y} position={[0, y, 5.02]}>
-                            <boxGeometry args={[0.35, 1.8, 0.1]} />
-                            <meshStandardMaterial color="#1b1c1e" />
-                        </mesh>
-                    ))}
-                </group>
-            ))}
-            {/* crenellations along the wall walk */}
-            {Array.from({ length: 12 }, (_, k) => (
-                <mesh key={k} position={[-19 + k * 3.45, 22.8, 10]} material={stone}>
-                    <boxGeometry args={[1.6, 1.6, 0.8]} />
-                </mesh>
-            ))}
-            {/* gate and drawbridge */}
-            <mesh position={[0, 4, 10.1]}>
-                <boxGeometry args={[6, 8, 0.3]} />
-                <meshStandardMaterial color="#2b2118" roughness={0.9} />
-            </mesh>
-            <mesh position={[0, 0.5, 16]} rotation={[-0.12, 0, 0]} castShadow>
-                <boxGeometry args={[6, 0.5, 11]} />
-                <meshStandardMaterial color="#5d4630" roughness={1} />
-            </mesh>
-            <Banner position={[0, 22, 0]} color="#f2efe6" height={7} />
-        </group>
-    );
+function Actor({ id, at, facing = 0, pose = 'idle', scale = 1.21, outfit }: {
+    id: string; at: Vec3; facing?: number; pose?: CastPlacement['pose']; scale?: number; outfit?: CharacterDef['outfit'];
+}) {
+    const character = useExperience((s) => s.script?.characters?.[id]);
+    const def = useMemo(() => character && outfit ? { ...character, outfit } : character, [character, outfit]);
+    return def ? <HeroCharacter def={def} placement={{ id, position: at, facing, pose }} scale={scale} /> : null;
+}
+
+function Haze({ color, near, far }: { color: string; near: number; far: number }) {
+    const scene = useThree((state) => state.scene);
+    useLayoutEffect(() => {
+        const previous = scene.fog;
+        const fog = new Fog(color, near, far);
+        scene.fog = fog;
+        return () => {
+            if (scene.fog === fog) scene.fog = previous;
+        };
+    }, [scene, color, near, far]);
+    return null;
 }
 
 export function ParisBastille() {
-    const paving = useMemo(() => pavingTexture([12, 12]), []);
-    const clear = useMemo(() => (x: number, z: number) => (Math.abs(x) < 46 && z > -80) || (z > 30 && Math.abs(x) < 70), []);
+    const { beat } = useFrenchScene();
     return (
-        <group>
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, -10]} receiveShadow>
-                <planeGeometry args={[100, 130]} />
-                <meshStandardMaterial map={paving} color="#cfc5b0" roughness={0.95} />
-            </mesh>
-            <Bastille position={[0, 0, -50]} />
-            <ParisHouses clear={clear} innerRadius={40} outerRadius={150} count={110} />
-            {/* barricade of carts and barrels, with the Invalides cannon the crowd seized */}
-            {[-14, -6, 6, 14].map((x, i) => (
-                <group key={x} position={[x, 0, -18]} rotation={[0, i * 0.4 - 0.6, 0]}>
-                    <mesh position={[0, 0.9, 0]} castShadow>
-                        <boxGeometry args={[3.4, 1.2, 1.8]} />
-                        <meshStandardMaterial color="#6b5034" roughness={1} />
-                    </mesh>
-                    <mesh position={[1.2, 1.9, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-                        <cylinderGeometry args={[0.6, 0.6, 1.2, 12]} />
-                        <meshStandardMaterial color="#7a5a3a" roughness={1} />
-                    </mesh>
-                </group>
-            ))}
-            <Citizens count={70} radius={30} style="colonial" />
-            <Fire position={[-24, 0, 6]} scale={1.1} />
-            <Fire position={[22, 0, 0]} scale={1.1} />
-            <Banner position={[-10, 0, 12]} color={TRICOLOR.blue} height={8} />
-            <Banner position={[0, 0, 14]} color={TRICOLOR.white} height={8} />
-            <Banner position={[10, 0, 12]} color={TRICOLOR.red} height={8} />
-            <Particles count={220} color="#cfc4b0" size={0.32} />
-        </group>
+        <>
+            <Haze color={beat === 'bastille-massacre' ? '#b2a092' : '#c4bbaa'} near={beat === 'bastille-battle' ? 135 : 70} far={beat === 'bastille-battle' ? 375 : 310} />
+            <BastilleDistrict beat={beat} />
+            {(beat === 'bastille-choice' || beat === 'explore-paris') && (
+                <Actor id="danton" at={beat === 'bastille-choice' ? [-1.8, 0.08, -18.5] : [-3.2, 0.08, -8]} facing={0.32} pose="command" scale={1.36} />
+            )}
+            {beat === 'intro' && <Air at={[-7, 1, -21]} area={[43, 19]} color="#d8c5a7" density={13} opacity={0.18} />}
+            {beat === 'bastille-massacre' && <Air at={[1, 0.4, -22]} area={[35, 29]} color="#978675" density={20} opacity={0.26} />}
+        </>
     );
 }
 
-// ─── Place de la Révolution, 1793: the guillotine ──────────────────────────
-function Guillotine({ position }: { position: [number, number, number] }) {
-    const blade = useRef<THREE.Mesh>(null);
-    useFrame(({ clock }) => {
-        // the blade hangs at the top and shivers in the wind
-        if (blade.current) blade.current.position.y = 8.6 + Math.sin(clock.elapsedTime * 3) * 0.02;
-    });
-    const wood = '#5a2a22';
+function Concorde({ state }: { state: 'terror' | 'clemency' | 'exile' }) {
+    const dismantled = state !== 'terror';
     return (
-        <group position={position}>
-            {/* scaffold platform with steps */}
-            <mesh position={[0, 1.2, 0]} castShadow receiveShadow>
-                <boxGeometry args={[8, 2.4, 8]} />
-                <meshStandardMaterial color="#6b4a33" roughness={1} />
-            </mesh>
-            {[0, 1, 2].map((k) => (
-                <mesh key={k} position={[0, 0.4 + k * 0.8, 5 + (2 - k) * 0.8]} castShadow>
-                    <boxGeometry args={[3, 0.8, 0.8]} />
-                    <meshStandardMaterial color="#6b4a33" roughness={1} />
-                </mesh>
-            ))}
-            {[-0.9, 0.9].map((x) => (
-                <mesh key={x} position={[x, 7, 0]} castShadow>
-                    <boxGeometry args={[0.4, 9.4, 0.4]} />
-                    <meshStandardMaterial color={wood} roughness={0.8} />
-                </mesh>
-            ))}
-            <mesh position={[0, 11.8, 0]} castShadow>
-                <boxGeometry args={[2.6, 0.5, 0.6]} />
-                <meshStandardMaterial color={wood} roughness={0.8} />
-            </mesh>
-            <mesh ref={blade} position={[0, 8.6, 0]} rotation={[0, 0, 0.35]}>
-                <boxGeometry args={[1.5, 1.1, 0.08]} />
-                <meshStandardMaterial color="#9aa3ac" metalness={0.9} roughness={0.25} />
-            </mesh>
-            {/* lunette and bench */}
-            <mesh position={[0, 3.3, 0]}>
-                <boxGeometry args={[1.8, 0.7, 0.3]} />
-                <meshStandardMaterial color={wood} roughness={0.8} />
-            </mesh>
-            <mesh position={[0, 2.9, -1.8]}>
-                <boxGeometry args={[0.8, 0.4, 3.4]} />
-                <meshStandardMaterial color={wood} roughness={0.8} />
-            </mesh>
-        </group>
+        <>
+            <Haze color="#a7a19e" near={48} far={188} />
+            <ParisRoad />
+            <Frontage plaza />
+            <Roofscape radius={45} />
+            <SquareArchitecture />
+            <Scaffold dismantled={dismantled} />
+            <Groves trees={Array.from({ length: 19 }, (_, i) => ({ x: 19.4 + (i % 2) * 5.4, z: 27 - i * 4.2, h: 5.1 + (i * 7 % 5) }))} />
+            <People people={[
+                ...crowd(-6.3, -1.5, 17, 35, 6.8, 9.3, -2.46),
+                ...crowd(6.8, -2.2, 16, 46, 6.6, 8.1, 2.44),
+                ...(dismantled ? [
+                    { at: [-2.65, 1.62, -8.7] as Vec3, angle: 1.62, coat: '#785b3e', gesture: 'point' as const },
+                    { at: [3.17, 0.05, -7.5] as Vec3, angle: -1.67, coat: '#6f6544', gesture: 'raise' as const },
+                ] : crowd(0, -11.6, 5, 8, 7, 1.8, 0.1, '#344355')),
+            ]} />
+            <Standard at={[-6.3, 0, -10.4]} colors={tricolor} height={7} />
+            <Air at={[0, 0.8, -20]} area={[22, 21]} color="#d9c4ab" density={10} opacity={0.13} />
+        </>
     );
 }
 
 export function ParisTerror() {
-    const paving = useMemo(() => pavingTexture([14, 14]), []);
-    const clear = useMemo(() => (x: number, z: number) => Math.abs(x) < 60 && z > -70 && z < 60, []);
-    const m = colonialMats();
-    return (
-        <group>
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]} receiveShadow>
-                <planeGeometry args={[130, 130]} />
-                <meshStandardMaterial map={paving} color="#c7beab" roughness={0.95} />
-            </mesh>
-            <Guillotine position={[0, 0, -10]} />
-            {/* plaster Liberty where the King's statue stood */}
-            <group position={[-26, 0, 6]}>
-                <mesh position={[0, 3, 0]} castShadow>
-                    <boxGeometry args={[4, 6, 4]} />
-                    <meshStandardMaterial color="#e6dfcf" roughness={0.9} />
-                </mesh>
-                <mesh position={[0, 8.2, 0]} castShadow>
-                    <capsuleGeometry args={[0.9, 3, 6, 10]} />
-                    <meshStandardMaterial color="#efe9db" roughness={0.9} />
-                </mesh>
-                <mesh position={[0.9, 10.4, 0]} rotation={[0, 0, -0.4]}>
-                    <cylinderGeometry args={[0.1, 0.1, 3.2, 6]} />
-                    <meshStandardMaterial color="#efe9db" roughness={0.9} />
-                </mesh>
-                <mesh position={[1.5, 11.9, 0]}>
-                    <coneGeometry args={[0.45, 0.8, 10]} />
-                    <meshStandardMaterial color={TRICOLOR.red} roughness={0.8} />
-                </mesh>
-            </group>
-            {/* the twin colonnaded palaces on the north side */}
-            {[-28, 28].map((x) => (
-                <group key={x} position={[x, 0, -62]}>
-                    <mesh position={[0, 9, 0]} castShadow receiveShadow>
-                        <boxGeometry args={[44, 18, 12]} />
-                        <meshStandardMaterial color={STONE} roughness={0.85} />
-                    </mesh>
-                    <mesh position={[0, 19, 0]}>
-                        <boxGeometry args={[44.6, 1.4, 12.6]} />
-                        <meshStandardMaterial color="#cdbf9f" roughness={0.8} />
-                    </mesh>
-                    {Array.from({ length: 12 }, (_, k) => (
-                        <mesh key={k} position={[-19.5 + k * 3.55, 11.5, 6.8]} castShadow>
-                            <cylinderGeometry args={[0.55, 0.6, 10, 12]} />
-                            <meshStandardMaterial color="#efe7d4" roughness={0.6} />
-                        </mesh>
-                    ))}
-                    <mesh position={[0, 3, 6.4]} material={m.trim}>
-                        <boxGeometry args={[44, 6, 1]} />
-                    </mesh>
-                    <WindowGrid width={40} rows={1} cols={12} y0={11.5} rowGap={0} z={6.05} />
-                </group>
-            ))}
-            {/* Tuileries garden trees on the east side */}
-            {Array.from({ length: 8 }, (_, i) => [48, 58].map((x) => (
-                <group key={`${i}${x}`} position={[x, 0, -40 + i * 11]}>
-                    <mesh position={[0, 2, 0]} castShadow>
-                        <cylinderGeometry args={[0.3, 0.4, 4, 8]} />
-                        <meshStandardMaterial color="#4c3a2a" roughness={1} />
-                    </mesh>
-                    <mesh position={[0, 6, 0]} castShadow>
-                        <icosahedronGeometry args={[3, 1]} />
-                        <meshStandardMaterial color="#45603a" roughness={1} flatShading />
-                    </mesh>
-                </group>
-            )))}
-            <ParisHouses seed={11} clear={clear} innerRadius={70} outerRadius={160} count={100} />
-            <Citizens count={80} radius={26} style="colonial" />
-            <Banner position={[-6, 0, -4]} color={TRICOLOR.blue} height={9} />
-            <Banner position={[6, 0, -4]} color={TRICOLOR.red} height={9} />
-            <Banner position={[-30, 0, -20]} color={TRICOLOR.white} height={9} />
-            <Particles count={140} color="#d4ccbd" size={0.26} />
-        </group>
-    );
+    const { beat, index } = useFrenchScene();
+    switch (beat) {
+        case 'kings-trial':
+            return (
+                <>
+                    <Hall style="assembly" />
+                    <Actor id="louis" at={[0, 0.08, -1.3]} facing={0.08} pose="think" outfit="statesman" />
+                    <Actor id="robespierre" at={[-3.2, 0.08, -3.55]} facing={0.66} pose="command" />
+                    <Actor id="danton" at={[3.2, 0.08, -3.55]} facing={-0.55} />
+                </>
+            );
+        case 'thermidor-cinematic':
+            return index === 0 ? (
+                <>
+                    <Hall style="assembly" arrest />
+                    <Actor id="robespierre" at={[0, 0.62, -4.22]} facing={0.34} pose="think" />
+                    <People people={[
+                        { at: [-1.85, 0.07, -3.25], angle: 0.72, coat: '#364763', gesture: 'guard' },
+                        { at: [1.89, 0.07, -3.15], angle: -0.72, coat: '#364763', gesture: 'guard' },
+                    ]} />
+                </>
+            ) : (
+                <>
+                    <Hall style="directory" />
+                    <People people={Array.from({ length: 5 }, (_, i) =>
+                        ({ at: [-2.4 + i * 1.2, 0.07, -4.8] as Vec3, angle: 0.05, coat: '#644c4c', hat: 'bicorne' as const })
+                    )} />
+                </>
+            );
+        case 'brumaire-choice':
+            return (
+                <>
+                    <Hall style="orangery" />
+                    <Actor id="napoleon" at={[-0.5, 0.08, 0]} facing={0.37} pose="command" scale={1.37} />
+                    <People people={[
+                        { at: [-3.5, 0.08, -2.2], angle: 1.02, coat: '#76463d', gesture: 'point' },
+                        { at: [3.05, 0.08, -2.3], angle: -1.12, coat: '#655044', gesture: 'raise' },
+                    ]} />
+                </>
+            );
+        case 'directory-cinematic':
+            return <FailedCoup departure={index > 0} />;
+        case 'girondin-cinematic':
+            return index === 0
+                ? <><Port /><Actor id="louis" at={[0, 0.3, 2]} facing={-0.8} pose="think" outfit="statesman" /></>
+                : <Concorde state="exile" />;
+        case 'clemency-cinematic':
+            return (
+                <>
+                    <Concorde state="clemency" />
+                    <Actor id="danton" at={[0.05, 0.07, -3.15]} facing={-0.12} pose="command" scale={1.39} />
+                </>
+            );
+        case 'terror-intro':
+            return (
+                <>
+                    <Concorde state="terror" />
+                    <Actor id="robespierre" at={[-1.9, 0.08, -1.9]} facing={0.24} pose={index === 2 ? 'command' : 'idle'} scale={1.43} />
+                </>
+            );
+        case 'terror-choice':
+            return (
+                <>
+                    <Concorde state="terror" />
+                    <Actor id="robespierre" at={[-2.65, 0.08, -2.0]} facing={0.47} pose="command" />
+                    <Actor id="danton" at={[2.65, 0.08, -2.0]} facing={-0.47} pose="think" />
+                </>
+            );
+        case 'eternal-terror':
+            return (
+                <>
+                    <Concorde state="terror" />
+                    {index === 0
+                        ? <Actor id="danton" at={[0.14, 1.62, -6.23]} facing={0.14} pose="command" />
+                        : <Actor id="robespierre" at={[-0.76, 0.07, -3.15]} facing={0.07} pose="idle" />}
+                </>
+            );
+        default:
+            return <Concorde state="terror" />;
+    }
 }
 
-// ─── Varennes, night of 21 June 1791 ───────────────────────────────────────
-function Berline({ position, rotation = 0 }: { position: [number, number, number]; rotation?: number }) {
+function FailedCoup({ departure }: { departure: boolean }) {
+    const actor = useRef<Group>(null);
+    const elapsed = useRef(0);
+    const lastDeparture = useRef(departure);
+    useFrame((_, dt) => {
+        if (!actor.current) return;
+        if (lastDeparture.current !== departure) elapsed.current = 0;
+        lastDeparture.current = departure;
+        elapsed.current += Math.min(dt, 0.25);
+        if (departure) {
+            const travel = Math.min(1, elapsed.current * 0.17);
+            actor.current.position.set(Math.sin(travel * 1.05) * -2.4, 0, -travel * 7);
+        } else {
+            const loseBalance = Math.min(1, Math.max(0, (elapsed.current - 2.2) / 1.15));
+            actor.current.rotation.z = Math.sin(loseBalance * Math.PI / 2) * -0.38;
+            actor.current.position.y = -loseBalance * 0.32;
+        }
+    });
     return (
-        <group position={position} rotation={[0, rotation, 0]}>
-            <mesh position={[0, 2.6, 0]} castShadow>
-                <boxGeometry args={[2.6, 2.4, 5]} />
-                <meshStandardMaterial color="#1f3b2c" roughness={0.6} />
-            </mesh>
-            <mesh position={[0, 3.95, 0]}>
-                <boxGeometry args={[2.8, 0.3, 5.2]} />
-                <meshStandardMaterial color="#d9a441" metalness={0.6} roughness={0.35} />
-            </mesh>
-            {[[-1.4, -1.8], [1.4, -1.8], [-1.4, 1.8], [1.4, 1.8]].map(([x, z]) => (
-                <mesh key={`${x}${z}`} position={[x, 1.1, z]} rotation={[0, 0, Math.PI / 2]} castShadow>
-                    <cylinderGeometry args={[1.1, 1.1, 0.2, 16]} />
-                    <meshStandardMaterial color="#c79a3a" roughness={0.6} />
-                </mesh>
-            ))}
-            {/* windows, lit from inside */}
-            {[-1, 1].map((s) => (
-                <mesh key={s} position={[s * 1.31, 2.9, 0]} rotation={[0, s * Math.PI / 2, 0]}>
-                    <planeGeometry args={[2.4, 1.1]} />
-                    <meshStandardMaterial color="#ffd08a" emissive="#ffb24a" emissiveIntensity={0.8} />
-                </mesh>
-            ))}
-            {/* team of horses */}
-            {[-0.9, 0.9].map((x) =>
-                [5, 8].map((z) => (
-                    <group key={`${x}${z}`} position={[x, 0, z]}>
-                        <mesh position={[0, 1.6, 0]} castShadow>
-                            <capsuleGeometry args={[0.5, 1.6, 4, 8]} />
-                            <meshStandardMaterial color="#4a3324" roughness={0.9} />
-                        </mesh>
-                        <mesh position={[0, 2.3, 1.2]} rotation={[0.6, 0, 0]}>
-                            <capsuleGeometry args={[0.28, 0.8, 4, 8]} />
-                            <meshStandardMaterial color="#4a3324" roughness={0.9} />
-                        </mesh>
-                        {[-0.3, 0.3].map((lz) => [-0.3, 0.3].map((lx) => (
-                            <mesh key={`${lx}${lz}`} position={[lx, 0.55, lz * 2]}>
-                                <cylinderGeometry args={[0.1, 0.08, 1.1, 6]} />
-                                <meshStandardMaterial color="#3a281c" />
-                            </mesh>
-                        )))}
-                    </group>
-                )),
-            )}
-        </group>
+        <>
+            <Hall style="orangery" refusal />
+            <group ref={actor} key={String(departure)}>
+                <Actor id="napoleon" at={[0, 0.07, departure ? -1.1 : 1.1]} facing={departure ? Math.PI - 0.32 : 0.47} pose={departure ? 'idle' : 'think'} />
+            </group>
+            <People people={[
+                { at: [-2.35, 0.07, -1.05], angle: 1.2, coat: '#76463d', gesture: 'point' },
+                { at: [2.75, 0.07, -0.8], angle: -1.2, coat: '#655044', gesture: 'raise' },
+            ]} />
+        </>
     );
 }
 
 export function Varennes() {
-    const clear = useMemo(() => (x: number, z: number) => Math.abs(x) < 12 || (Math.abs(x) < 40 && Math.abs(z) < 30), []);
+    const { beat, index } = useFrenchScene();
     return (
-        <group>
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]} receiveShadow>
-                <planeGeometry args={[16, 300]} />
-                <meshStandardMaterial color="#7a6d58" roughness={1} />
-            </mesh>
-            <ParisHouses seed={21} clear={clear} innerRadius={20} outerRadius={70} count={34} />
-            <Berline position={[0, 0, -2]} rotation={Math.PI} />
-            {/* the archway under the church tower where the carriage was stopped */}
-            <group position={[0, 0, -18]}>
-                {[-5.5, 5.5].map((x) => (
-                    <mesh key={x} position={[x, 6, 0]} castShadow>
-                        <boxGeometry args={[3, 12, 4]} />
-                        <meshStandardMaterial color="#8f877a" roughness={1} />
-                    </mesh>
-                ))}
-                <mesh position={[0, 13, 0]} castShadow>
-                    <boxGeometry args={[14, 4, 4]} />
-                    <meshStandardMaterial color="#8f877a" roughness={1} />
-                </mesh>
-                <mesh position={[0, 18, 0]} castShadow>
-                    <boxGeometry args={[6, 6, 4]} />
-                    <meshStandardMaterial color="#8f877a" roughness={1} />
-                </mesh>
-                <mesh position={[0, 22.5, 0]}>
-                    <coneGeometry args={[4.4, 4, 4]} />
-                    <meshStandardMaterial color={SLATE} roughness={0.7} />
-                </mesh>
-            </group>
-            {/* overturned cart blocking the bridge */}
-            <mesh position={[-2, 1, -12]} rotation={[0, 0.5, 1.2]} castShadow>
-                <boxGeometry args={[3, 1.2, 4]} />
-                <meshStandardMaterial color="#5d4630" roughness={1} />
-            </mesh>
-            <Fire position={[-7, 0, 6]} scale={1.2} />
-            <Fire position={[7, 0, 10]} scale={1.1} />
-            <Fire position={[-6, 0, -10]} scale={0.9} />
-            <Citizens count={50} radius={20} style="colonial" />
-            <Banner position={[6, 0, -8]} color={TRICOLOR.red} height={8} />
-            <Trees count={40} innerRadius={70} outerRadius={150} seed={5} />
-            <Particles count={120} color="#ffcf8a" size={0.22} />
-        </group>
+        <>
+            <Haze color="#26283d" near={24} far={119} />
+            <VillageRoad />
+            {((beat === 'varennes-intro' && index > 0) || beat === 'varennes-choice') && (
+                <>
+                    <Actor id="louis" at={[-1.68, 0.08, 4.9]} facing={0.22} pose="think" outfit="statesman" />
+                    <Actor id="marie-antoinette" at={[1.75, 0.08, 4.6]} facing={-0.14} />
+                </>
+            )}
+        </>
     );
 }
 
-// ─── Valmy, 20 September 1792: the windmill ridge ──────────────────────────
-function Windmill({ position }: { position: [number, number, number] }) {
-    const sails = useRef<THREE.Group>(null);
-    useFrame((_, dt) => {
-        if (sails.current) sails.current.rotation.z += dt * 0.5;
-    });
+function Seine({ occupied = false, restoration = false }: { occupied?: boolean; restoration?: boolean }) {
     return (
-        <group position={position}>
-            <mesh position={[0, 2, 0]} receiveShadow>
-                <cylinderGeometry args={[12, 18, 4, 24]} />
-                <meshStandardMaterial color="#7d8a4f" roughness={1} />
-            </mesh>
-            <mesh position={[0, 8, 0]} castShadow>
-                <cylinderGeometry args={[2.6, 3.4, 8, 12]} />
-                <meshStandardMaterial color="#e2d8c2" roughness={0.95} />
-            </mesh>
-            <mesh position={[0, 13.4, 0]} castShadow>
-                <boxGeometry args={[5, 3.6, 5.6]} />
-                <meshStandardMaterial color="#6b5034" roughness={1} />
-            </mesh>
-            <mesh position={[0, 16, 0]} rotation={[0, 0, 0]}>
-                <coneGeometry args={[4, 2.4, 4]} />
-                <meshStandardMaterial color="#5a4330" roughness={1} />
-            </mesh>
-            <group ref={sails} position={[0, 13.4, 3.1]}>
-                {[0, 1, 2, 3].map((k) => (
-                    <group key={k} rotation={[0, 0, (k * Math.PI) / 2]}>
-                        <mesh position={[0, 4.4, 0]} castShadow>
-                            <boxGeometry args={[1.6, 8, 0.1]} />
-                            <meshStandardMaterial color="#eae2cf" roughness={0.9} side={THREE.DoubleSide} />
-                        </mesh>
-                        <mesh position={[-0.9, 4.4, 0.05]}>
-                            <boxGeometry args={[0.14, 8.6, 0.14]} />
-                            <meshStandardMaterial color="#4e3a26" roughness={1} />
-                        </mesh>
+        <>
+            <Haze color={occupied ? '#a9a8a2' : '#c4b7a2'} near={54} far={218} />
+            <Surface at={[0, 0.045, -27]} size={[114, 35]} color="#749099" style="water" repeat={[9, 3]} wet />
+            <Surface at={[0, 0.048, 2]} size={[101, 25]} color="#aa9c83" style="cobbles" repeat={[10, 2]} />
+            <Wall at={[0, 0.44, -10]} size={[102, 0.88, 1.0]} color="#a69076" courses={[9, 1]} />
+            <Wall at={[0, 1.06, -9.6]} size={[102, 0.45, 0.77]} color="#b0a087" courses={[9, 1]} />
+            <group position={[0, 0, -18.5]}>
+                <Batch pieces={[
+                    piece([0, 4.8, 0], [64, 0.53, 4.1], trim),
+                    piece([0, 4.28, 0], [64, 0.55, 4.7], stone),
+                    piece([0, 5.12, 2.08], [64, 0.19, 0.29], '#b49877'),
+                ]} />
+                {[-24, -12, 0, 12, 24].map((x) => (
+                    <group key={x} position={[x, 0, 0]}>
+                        <Arch radius={4.5} spring={-0.96} width={0.63} depth={4.25} />
+                        <Wall at={[6.0, 2.02, 0]} size={[2.4, 4.11, 4.32]} color="#a99377" />
                     </group>
                 ))}
             </group>
-        </group>
+            <group position={[0, 0, -48]}><SquareArchitecture /></group>
+            <group position={[0, 0, -92]}><Roofscape radius={37} /></group>
+            <Standard at={[-4.75, 0.07, -4.3]} height={7.9} colors={occupied ? prussian : bourbon} royal={!occupied} />
+            <Standard at={[4.82, 0.07, -3.9]} height={7.3} colors={occupied ? prussian : restoration ? bourbon : tricolor} turned={0.22} royal={restoration} />
+            <People people={occupied ? [
+                ...crowd(-5, -2.7, 8, 39, 6, 2.9, -0.28, '#31394e'),
+                ...crowd(5, -2.8, 9, 43, 6, 2.5, 0.2, '#31394e'),
+            ] : [
+                ...crowd(-6, 0, 15, 81, 8, 7, 1.25),
+                ...crowd(6, 0, 15, 84, 8, 7, -1.25),
+                ...crowd(-4.8, -4.2, 5, 40, 4.9, 1.7, 0.1, '#34465d'),
+            ]} />
+            {!occupied && !restoration && <Actor id="louis" at={[0, 0.07, -1.1]} facing={0.09} pose="command" scale={1.52} />}
+            {restoration && (
+                <People people={[
+                    { at: [0, 0.07, -1.1], angle: 0.09, coat: '#506387', hat: 'bonnet', scale: 1.29 },
+                    { at: [-1.8, 0.08, -2.43], angle: 0.25, coat: '#9a824d', gesture: 'guard' },
+                    { at: [1.8, 0.08, -2.44], angle: -0.18, coat: '#9a824d', gesture: 'guard' },
+                ]} />
+            )}
+            {(occupied || restoration) && <Berline at={[-2.8, 0.05, -7.3]} turn={1.3} />}
+        </>
     );
 }
 
 export function ValmyField() {
-    return (
-        <group>
-            <Windmill position={[-54, 0, -6]} />
-            <Banner position={[48, 4, 92]} color={TRICOLOR.blue} height={9} />
-            <Banner position={[64, 4, 92]} color={TRICOLOR.red} height={9} />
-            {/* Prussian camp beyond the far ridge */}
-            <Tents position={[0, 0, -118]} count={16} color="#e4e0d4" />
-            <Banner position={[-20, 0, -104]} color="#1f2a44" height={9} />
-            <RailFence from={[-110, 20]} to={[-70, 80]} />
-            <RailFence from={[80, -30]} to={[120, 20]} />
-            <RailFence from={[-120, -50]} to={[-80, -80]} />
-            <Trees count={40} innerRadius={100} outerRadius={180} seed={71} />
-            {/* the morning fog that hid the armies until noon */}
-            <Particles count={260} color="#e8ecef" size={0.6} speed={0.25} />
-        </group>
-    );
+    const { beat, index } = useFrenchScene();
+    if (beat === 'constitution-cinematic') return <Seine />;
+    if (beat === 'brunswick-paris') {
+        return index > 0 ? <Seine occupied /> : (
+            <>
+                <Haze color="#abb1ab" near={72} far={285} />
+                <ValmyLandscape beat={beat} />
+                <People people={[
+                    ...crowd(-4.3, -1.1, 11, 58, 9, 8.6, 0.18, '#4c5776'),
+                    ...crowd(5.4, 5.8, 13, 74, 10, 8.5, 0.26, '#536581'),
+                    ...crowd(0, -17, 12, 47, 18, 3.8, 0.07, '#333b4f'),
+                ]} />
+                <Batch pieces={[-4.3, 0.7, 4.8].map((x, i) => piece([x, 0.1, -3 + i * 3], [0.13, 0.13, 2.15], '#5c4635', [0, i * 0.95, 0]))} />
+            </>
+        );
+    }
+    return <><Haze color="#bbc0b2" near={82} far={320} /><ValmyLandscape beat={beat} /></>;
 }
 
-// ─── Marengo, 14 June 1800: the Po plain under the Alps ────────────────────
 export function MarengoField() {
-    const poplars = useMemo(() => {
-        const out: [number, number][] = [];
-        for (let i = 0; i < 18; i++) out.push([-120 + i * 14, 100], [-130 + i * 15, -110]);
-        for (let i = 0; i < 10; i++) out.push([110, -60 + i * 14]);
-        return out;
-    }, []);
-    return (
-        <group>
-            {/* the Alps on the horizon */}
-            {[[-260, -480, 120], [-120, -520, 150], [40, -500, 135], [190, -470, 125], [330, -520, 140]].map(([x, z, h]) => (
-                <group key={x} position={[x, 0, z]}>
-                    <mesh position={[0, h / 2, 0]}>
-                        <coneGeometry args={[h * 0.9, h, 7]} />
-                        <meshStandardMaterial color="#8794a3" roughness={1} flatShading fog={false} />
-                    </mesh>
-                    <mesh position={[0, h * 0.82, 0]}>
-                        <coneGeometry args={[h * 0.33, h * 0.37, 7]} />
-                        <meshStandardMaterial color="#f2f5f8" roughness={1} flatShading fog={false} />
-                    </mesh>
-                </group>
-            ))}
-            {/* rows of poplars along the drainage ditches */}
-            {poplars.map(([x, z], i) => (
-                <group key={i} position={[x, 0, z]}>
-                    <mesh position={[0, 1.5, 0]}>
-                        <cylinderGeometry args={[0.25, 0.3, 3, 6]} />
-                        <meshStandardMaterial color="#4c3a2a" roughness={1} />
-                    </mesh>
-                    <mesh position={[0, 8, 0]} castShadow>
-                        <coneGeometry args={[1.6, 12, 8]} />
-                        <meshStandardMaterial color="#4f6e36" roughness={1} />
-                    </mesh>
-                </group>
-            ))}
-            {/* the Bormida river behind the Austrian start line */}
-            <mesh rotation={[-Math.PI / 2, 0, 0.15]} position={[0, 0.07, -140]}>
-                <planeGeometry args={[700, 26]} />
-                <meshStandardMaterial color="#557d88" roughness={0.15} metalness={0.35} />
-            </mesh>
-            {/* the farmhouse of Marengo */}
-            <group position={[-70, 0, 70]}>
-                <mesh position={[0, 4, 0]} castShadow receiveShadow>
-                    <boxGeometry args={[20, 8, 10]} />
-                    <meshStandardMaterial color="#d9c49c" roughness={1} />
-                </mesh>
-                <mesh position={[0, 9.2, 0]} rotation={[0, Math.PI / 4, 0]} scale={[1, 1, 0.5]} castShadow>
-                    <coneGeometry args={[15, 3, 4]} />
-                    <meshStandardMaterial color="#a8573a" roughness={0.9} />
-                </mesh>
-            </group>
-            <Tents position={[20, 0, 86]} count={10} color="#ece5d4" />
-            <Banner position={[-30, 0, 74]} color={TRICOLOR.blue} height={9} />
-            <Banner position={[30, 0, 74]} color={TRICOLOR.red} height={9} />
-            <Particles count={150} color="#efe2bf" size={0.26} />
-        </group>
-    );
+    const { beat, index } = useFrenchScene();
+    if (beat === 'empire-cinematic') {
+        return index === 0 ? (
+            <>
+                <Haze color="#b5a690" near={62} far={312} />
+                <MarengoLandscape dispatch />
+                <Actor id="napoleon" at={[0, 0.06, 1.6]} facing={0.39} pose="command" />
+                <People people={crowd(4.9, -1.7, 6, 63, 3.3, 3, -0.5, '#394d70')} />
+            </>
+        ) : (
+            <>
+                <Hall style="cathedral" />
+                <CoronationRegalia />
+                <Actor id="napoleon" at={[0, 1.0, -14.5]} facing={0.07} pose="command" scale={1.55} />
+            </>
+        );
+    }
+    if (beat === 'marengo-defeat' && index > 0) return <Seine restoration />;
+    return <><Haze color="#bdaf97" near={88} far={355} /><MarengoLandscape retreat={beat === 'marengo-defeat'} /></>;
 }

@@ -9,12 +9,18 @@ function yorktown(variant: 'allied' | 'protectorate' | 'alone'): BattleConfig {
     const alone = variant === 'alone';
     return {
         id: 'yorktown',
-        name: 'The Siege of Yorktown',
+        name: {
+            allied: 'Yorktown · The Allied Siege',
+            protectorate: 'Yorktown · Under French Command',
+            alone: 'Yorktown · The Siege Without Allies',
+        }[variant],
         era: 'musket',
         theme: 'colonial',
-        objective: alone
-            ? 'October 1781. No French fleet, no French regiments: only the Continental Army against Cornwallis\'s entrenched redcoats, with the Royal Navy on its way. Break the British line before relief arrives.'
-            : 'October 1781. Cornwallis is dug in at Yorktown with his back to the river, and the French fleet holds the bay. Take the redoubts, break the British line, and force a surrender.',
+        objective: {
+            allied: 'Break Cornwallis’s line at the two earthworks. The French fleet blocks the river and can cut off a British escape.',
+            protectorate: 'France commands the siege and blocks the river. Break Cornwallis’s line so he must surrender to the French commander.',
+            alone: 'Break Cornwallis’s line before British relief sails upriver. Watch the horizon for the Royal Navy.',
+        }[variant],
         player:
             variant === 'protectorate'
                 ? { ...CONTINENTAL, name: 'Army of the King of France', color: '#e7e3d6', accentColor: '#24408f', infantry: 140, cavalry: 30, archers: 40, attack: 1.05, defense: 1.0 }
@@ -24,7 +30,6 @@ function yorktown(variant: 'allied' | 'protectorate' | 'alone'): BattleConfig {
         enemy: alone
             ? { ...BRITISH, name: 'Cornwallis\'s Army', infantry: 125, cavalry: 25, archers: 30, attack: 1.05, defense: 1.15 }
             : { ...BRITISH, name: 'Cornwallis\'s Army', infantry: 140, cavalry: 20, archers: 30, attack: 1.05, defense: 1.2 },
-        commander: 'washington',
         onVictory: variant === 'protectorate' ? 'french-victory' : alone ? 'surrender-alone' : 'surrender',
         onDefeat: 'yorktown-defeat',
         events: [
@@ -153,7 +158,7 @@ function yorktown(variant: 'allied' | 'protectorate' | 'alone'): BattleConfig {
 
 export const usIndependenceScript: ExperienceScript = {
     chapterId: 'us-independence',
-    title: 'The Year the World Turned Upside Down',
+    title: 'The World Turned Upside Down',
     era: 'Philadelphia · 1776',
     startBeat: 'intro',
     initialStats: { chaos: 30, freedom: 55, diplomacy: 40, strength: 35 },
@@ -190,9 +195,10 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'philadelphia',
             next: 'explore-philadelphia',
             shots: [
-                { path: [[170, 90, 170], [70, 40, 90]], lookPath: [[0, 12, -22]], duration: 7 },
-                { path: [[70, 40, 90], [30, 12, 40], [-6, 8, 34]], lookPath: [[-14, 5, 14], [-14, 4, 14]], duration: 8 },
-                { path: [[-6, 8, 34], [6, 6, 16], [0, 9, 6]], lookPath: [[0, 12, -18], [0, 18, -22]], duration: 8 },
+                { path: [[-43, 27, 92], [-36, 22, 82]], lookPath: [[0, 17, -17]], duration: 8, fov: 47 },
+                { path: [[-36, 22, 82], [-20, 16, 67]], lookPath: [[-4, 16, -15]], duration: 8, fov: 48 },
+                { path: [[-20, 16, 67], [-7, 12, 58]], lookPath: [[0, 18, -21]], duration: 7, fov: 48 },
+                { path: [[-7, 12, 58], [1, 9, 49]], lookPath: [[0, 16, -20]], duration: 8, fov: 47 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Philadelphia, the summer of 1776. Thirteen British colonies have been at war with their own king for more than a year.', hold: 3.5 },
@@ -206,15 +212,12 @@ export const usIndependenceScript: ExperienceScript = {
             kind: 'explore',
             id: 'explore-philadelphia',
             environment: 'philadelphia',
-            cast: [
-                { id: 'franklin', position: [-5, 0, -6], facing: 0.35, pose: 'think' },
-                { id: 'jefferson', position: [6, 0, -5], facing: -0.2 },
-            ],
-            prompt: 'Explore Philadelphia: drag to look around and click the glowing markers. Congress is waiting inside the State House.',
-            camera: { position: [42, 26, 56], target: [0, 6, -6] },
+            prompt: 'Drag to look around. Choose a landmark to explore it, or enter the State House to join Congress.',
+            camera: { position: [14, 24, 67], target: [0, 10, -15] },
             hotspots: [
                 {
                     id: 'bell',
+                    closeUp: { path: [[-6, 7, 27]], lookPath: [[-14, 3.9, 14]], duration: 1 },
                     position: [-14, 7, 14],
                     label: 'The State House Bell',
                     icon: '🔔',
@@ -225,7 +228,8 @@ export const usIndependenceScript: ExperienceScript = {
                 },
                 {
                     id: 'print-shop',
-                    position: [-38, 5, 38],
+                    closeUp: { path: [[-27, 9, 53]], lookPath: [[-37, 6.7, 36]], duration: 1 },
+                    position: [-37, 6, 37],
                     label: "Franklin's Print Shop",
                     icon: '📰',
                     title: 'The Most Famous Man in America',
@@ -235,7 +239,8 @@ export const usIndependenceScript: ExperienceScript = {
                 },
                 {
                     id: 'steeple',
-                    position: [56, 14, 44],
+                    closeUp: { path: [[74, 24, 120]], lookPath: [[55.5, 18.5, 54]], duration: 1 },
+                    position: [52, 15, 49],
                     label: 'Christ Church',
                     icon: '⛪',
                     title: 'The Tallest Building in America',
@@ -245,6 +250,7 @@ export const usIndependenceScript: ExperienceScript = {
                 },
                 {
                     id: 'hall',
+                    closeUp: { path: [[3, 18, 53]], lookPath: [[0, 18, -24]], duration: 1 },
                     position: [0, 9, -13],
                     label: 'Enter the State House',
                     icon: '🏛',
@@ -260,20 +266,16 @@ export const usIndependenceScript: ExperienceScript = {
             kind: 'choice',
             id: 'declaration-choice',
             environment: 'philadelphia',
-            cast: [
-                { id: 'jefferson', position: [-3, 0, -9], facing: 0.25, pose: 'command' },
-                { id: 'franklin', position: [5, 0, -8], facing: -0.15, pose: 'think' },
-            ],
             title: 'The Pennsylvania State House · July 1776',
-            prompt: 'The question is called. How does this Congress vote?',
-            camera: { position: [16, 9, 20], target: [1, 4, -9] },
+            prompt: 'Jefferson has read the draft. How will Congress vote?',
+            camera: { position: [0.85, 5.4, 14.9], target: [0, 3.2, -1.7] },
             options: [
                 {
                     id: 'declare', historical: true,
                     label: 'Declare Independence',
                     icon: '📜',
                     description:
-                        '"We hold these truths to be self-evident." Sign, and there is no going back: it is independence, or the gallows for everyone in this room.',
+                        'Proclaim independence today. If Britain prevails, everyone who signs risks the gallows.',
                     effects: { freedom: 12, chaos: 8 },
                     flags: ['declared'],
                     next: 'london-reaction',
@@ -283,7 +285,7 @@ export const usIndependenceScript: ExperienceScript = {
                     label: 'Send Franklin to Negotiate',
                     icon: '🕊',
                     description:
-                        'One last try. Franklin lived in London for fifteen years and knows every minister. Ask for self-government inside the empire, the way Canada and Australia will one day get it.',
+                        'Ask Britain to let the colonies govern themselves within the empire. Franklin will take the offer to London.',
                     effects: { diplomacy: 12, freedom: -5 },
                     flags: ['olive-branch'],
                     next: 'london-talks',
@@ -297,14 +299,13 @@ export const usIndependenceScript: ExperienceScript = {
             id: 'london-reaction',
             environment: 'london',
             next: 'valley-forge-intro',
-            cast: [{ id: 'king-george', position: [0, 0, -6], facing: 0, pose: 'command' }],
             shots: [
-                { path: [[0, 30, 130], [0, 14, 60]], lookPath: [[0, 10, -26]], duration: 7 },
-                { path: [[0, 14, 60], [14, 7, 14], [6, 5, 6]], lookPath: [[0, 5, -6]], duration: 8 },
-                { path: [[6, 5, 6], [40, 30, 50]], lookPath: [[0, 6, -10]], duration: 7 },
+                { path: [[-95, 43, 5], [-74, 35, 2]], lookPath: [[-52, 13, -91]], duration: 7, fov: 47 },
+                { path: [[2.6, 5.3, 14.5], [0.5, 4.7, 11.6]], lookPath: [[-0.7, 3.5, -1.2]], duration: 7, fov: 45 },
+                { path: [[-0.7, 4.7, 11.9], [-2.8, 5.2, 15.3]], lookPath: [[-0.42, 3.7, -1.2]], duration: 8, fov: 47 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'The Declaration reaches London in August. King George III is thirty-eight, devout, hard-working, and certain that a king who lets one colony go will soon lose them all. Two years ago he warned his Prime Minister:', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'London, August 1776. The Declaration reaches King George III. He is determined to keep the colonies: letting one go could cost him the rest.', hold: 3.8 },
                 { speaker: 'King George III', text: 'The die is now cast. The colonies must either submit or triumph.', hold: 3.2 },
                 { speaker: 'The Chronicle', text: 'Britain sends the largest expeditionary force it has ever put to sea. By winter the Americans have lost New York, and in 1777 the British take Philadelphia itself.', hold: 3.8 },
             ],
@@ -314,20 +315,16 @@ export const usIndependenceScript: ExperienceScript = {
             kind: 'choice',
             id: 'london-talks',
             environment: 'london',
-            cast: [
-                { id: 'king-george', position: [-6, 0, -6], facing: 0.7, pose: 'command' },
-                { id: 'franklin', position: [8, 0, -3], facing: -0.9, pose: 'think' },
-            ],
             title: 'Buckingham House · Autumn 1776',
-            prompt: 'The King offers terms: a colonial parliament, but taxes and the army stay with the Crown.',
-            camera: { position: [6, 9, 34], target: [1, 4, -5] },
+            prompt: 'The colonies would get their own parliament. The Crown would keep control of taxes and the army.',
+            camera: { position: [0.5, 5.2, 14.2], target: [0, 3.3, -1.7] },
             options: [
                 {
                     id: 'dominion',
                     label: 'Accept a Dominion',
                     icon: '👑',
                     description:
-                        'Half a loaf. Americans run their own assemblies and stay British subjects. No war, no republic, and every grievance left to be settled later.',
+                        'Secure a colonial parliament now. Americans remain British subjects and must negotiate any further powers.',
                     effects: { diplomacy: 10, freedom: -10, chaos: -10 },
                     flags: ['dominion'],
                     next: 'dominion-cinematic',
@@ -337,7 +334,7 @@ export const usIndependenceScript: ExperienceScript = {
                     label: 'Walk Out and Declare',
                     icon: '🚪',
                     description:
-                        'Franklin sails home and Congress declares independence months late. The war begins anyway, and America has lost precious time.',
+                        'Reject the terms. Franklin returns home and Congress declares independence months later, giving Britain a head start.',
                     effects: { freedom: 8, chaos: 10, strength: -5 },
                     flags: ['declared', 'late-declaration'],
                     next: 'valley-forge-intro',
@@ -350,13 +347,9 @@ export const usIndependenceScript: ExperienceScript = {
             id: 'dominion-cinematic',
             environment: 'london',
             next: 'ending',
-            cast: [
-                { id: 'king-george', position: [-6, 0, -6], facing: 0.7 },
-                { id: 'franklin', position: [8, 0, -3], facing: -0.9 },
-            ],
             shots: [
-                { path: [[6, 9, 34], [2, 6, 18]], lookPath: [[1, 4, -5]], duration: 8 },
-                { path: [[4, 6, 14], [0, 40, 110]], lookPath: [[0, 10, -26]], duration: 9 },
+                { path: [[1, 5.5, 13.4], [1.8, 5, 10.6]], lookPath: [[0.4, 3.2, -0.65]], duration: 7.5, fov: 43 },
+                { path: [[1.8, 5, 10.6], [-3.6, 6.4, 15.1]], lookPath: [[0, 3.65, -2.0]], duration: 8, fov: 47 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The treaty is signed in the King\'s own drawing room. Franklin calls it "the best bad bargain an honest man ever made."', hold: 3.5 },
@@ -370,11 +363,10 @@ export const usIndependenceScript: ExperienceScript = {
             id: 'valley-forge-intro',
             environment: 'valley-forge',
             next: 'valley-forge-choice',
-            cast: [{ id: 'washington', position: [-4, 0, 24], facing: 0.6, pose: 'think' }],
             shots: [
-                { path: [[110, 60, 110], [40, 22, 60]], lookPath: [[0, 3, -10]], duration: 7 },
-                { path: [[40, 22, 60], [10, 6, 40], [2, 5, 32]], lookPath: [[-4, 3, 24]], duration: 8 },
-                { path: [[2, 5, 32], [-30, 14, 40], [-50, 20, 10]], lookPath: [[0, 3, -16]], duration: 7 },
+                { path: [[29, 12.5, 46], [22, 10, 38]], lookPath: [[0, 3, -6]], duration: 7, fov: 51 },
+                { path: [[18, 7.8, 33], [11.6, 6, 27]], lookPath: [[0, 3.1, 13]], duration: 8, fov: 47 },
+                { path: [[4.2, 6.7, 28], [1.7, 5.6, 25]], lookPath: [[0, 3.2, 11.5]], duration: 7.5, fov: 45 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Valley Forge, Pennsylvania. December 1777. Twelve thousand men march into winter camp eighteen miles from British-held Philadelphia.', hold: 3.5 },
@@ -387,27 +379,26 @@ export const usIndependenceScript: ExperienceScript = {
             kind: 'choice',
             id: 'valley-forge-choice',
             environment: 'valley-forge',
-            cast: [{ id: 'washington', position: [-4, 0, 24], facing: 0.6, pose: 'command' }],
             title: 'Valley Forge · February 1778',
             prompt: 'The army is starving and sick. What are the orders?',
-            camera: { position: [24, 12, 50], target: [-2, 4, 18] },
+            camera: { position: [0.8, 5.6, 26.5], target: [0, 3.2, 11] },
             options: [
                 {
                     id: 'steuben', historical: true,
                     label: 'Drill, Inoculate, Endure',
                     icon: '🥁',
                     description:
-                        'A Prussian volunteer, Baron von Steuben, offers to drill the army from scratch, and the surgeons want to inoculate every man against smallpox. Slow, unglamorous, and exactly what happened.',
+                        'Train with Baron von Steuben and inoculate the troops against smallpox. Spend the winter rebuilding the army.',
                     effects: { strength: 12, chaos: -4 },
                     flags: ['drilled'],
                     next: 'paris-choice',
                 },
                 {
                     id: 'raid',
-                    label: 'Strike Philadelphia',
+                    label: 'Launch the Philadelphia Raid',
                     icon: '❄️',
                     description:
-                        'The British are sleeping warm in our capital while we freeze. March through the snow and take it back, food, quarters and all.',
+                        'Lead the hungry army into battle now. Taking Philadelphia could provide food and shelter.',
                     effects: { strength: 4, chaos: 8 },
                     flags: ['raided'],
                     next: 'philadelphia-raid',
@@ -425,10 +416,9 @@ export const usIndependenceScript: ExperienceScript = {
                 era: 'musket',
                 theme: 'colonial',
                 objective:
-                    'February 1778. Half-starved Continentals against the best-fed army in America, in the snow outside Philadelphia. Break the British line before your own men break from cold and hunger.',
+                    'Break Howe’s line before the cold wears your troops down. The stone house behind the redcoats shelters British light infantry.',
                 player: { ...CONTINENTAL, name: 'Continental Army', infantry: 100, cavalry: 15, archers: 35, attack: 1.0, defense: 0.92 },
                 enemy: { ...BRITISH, name: 'Howe\'s Garrison', infantry: 105, cavalry: 25, archers: 20, attack: 1.05, defense: 1.05 },
-                commander: 'washington',
                 onVictory: 'paris-choice',
                 onDefeat: 'captured',
                 events: [
@@ -513,8 +503,8 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'philadelphia-winter',
             next: 'ending',
             shots: [
-                { path: [[40, 18, 60], [10, 8, 30]], lookPath: [[0, 3, 0]], duration: 8 },
-                { path: [[10, 8, 30], [70, 50, 90]], lookPath: [[0, 4, -40]], duration: 8 },
+                { path: [[4.1, 6.9, -24], [2.2, 5.4, -30]], lookPath: [[0, 3.5, -46]], duration: 7.5, fov: 47 },
+                { path: [[2.2, 5.4, -30], [-7.7, 6.3, -27]], lookPath: [[-0.5, 3.5, -47]], duration: 7.7, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The assault breaks in the snow. British dragoons ride down the retreat, and by nightfall George Washington is a prisoner of the Crown.', hold: 3.5 },
@@ -527,17 +517,16 @@ export const usIndependenceScript: ExperienceScript = {
             kind: 'choice',
             id: 'paris-choice',
             environment: 'versailles',
-            cast: [{ id: 'franklin', position: [-2, 0, 6], facing: 0.4, pose: 'think' }],
             title: 'Versailles · February 1778',
-            prompt: 'After a British army surrendered at Saratoga, King Louis XVI is ready to deal. Franklin must decide the price.',
-            camera: { position: [20, 10, 36], target: [-1, 5, -8] },
+            prompt: 'Louis XVI is ready to help after Saratoga. What terms will Franklin accept?',
+            camera: { position: [-0.6, 5.35, 14.65], target: [0, 3.3, -1.6] },
             options: [
                 {
                     id: 'equal-alliance', historical: true,
                     label: 'An Alliance of Equals',
                     icon: '🤝',
                     description:
-                        'France recognizes the United States, and neither side makes a separate peace. This is the treaty Franklin actually signed on February 6, 1778.',
+                        'Gain French recognition, troops and ships. Neither country can make a separate peace.',
                     effects: { diplomacy: 10, strength: 6 },
                     flags: ['alliance'],
                     next: 'yorktown-allied',
@@ -547,7 +536,7 @@ export const usIndependenceScript: ExperienceScript = {
                     label: 'Accept French Protection',
                     icon: '⚜️',
                     description:
-                        'Louis offers twice the troops and the whole Atlantic fleet. In exchange, America\'s foreign policy and its western lands answer to Versailles.',
+                        'Gain more troops and the Atlantic fleet. Versailles controls American diplomacy and the western territories.',
                     effects: { strength: 14, freedom: -12 },
                     flags: ['protectorate'],
                     next: 'yorktown-protectorate',
@@ -557,7 +546,7 @@ export const usIndependenceScript: ExperienceScript = {
                     label: 'Fight Alone',
                     icon: '🦅',
                     description:
-                        'No foreign king will own a share of this revolution. Americans will win it themselves, or not at all.',
+                        'Keep control of American policy. Fight with your own army and without a fleet to stop British relief.',
                     effects: { freedom: 10, strength: -6, chaos: 6 },
                     flags: ['alone'],
                     next: 'yorktown-alone',
@@ -575,11 +564,10 @@ export const usIndependenceScript: ExperienceScript = {
             id: 'surrender',
             environment: 'yorktown',
             next: 'convention-choice',
-            cast: [{ id: 'washington', position: [0, 0, 30], facing: Math.PI, pose: 'command' }],
             shots: [
-                { path: [[0, 30, 110], [0, 12, 50]], lookPath: [[0, 4, -40]], duration: 8 },
-                { path: [[0, 12, 50], [10, 5, 38], [4, 4, 36]], lookPath: [[0, 3, 30]], duration: 8 },
-                { path: [[4, 4, 36], [-60, 40, 40], [-90, 60, -40]], lookPath: [[0, 2, -110]], duration: 8 },
+                { path: [[7.6, 7.8, 7], [3, 5.8, 1]], lookPath: [[0, 3.2, -15]], duration: 7.9, fov: 49 },
+                { path: [[2.7, 5.8, 1], [-2.2, 5.3, -1.5]], lookPath: [[0, 3.45, -14]], duration: 7.7, fov: 46 },
+                { path: [[-2.2, 5.3, -1.5], [-7, 7.8, 5]], lookPath: [[0, 3.3, -17]], duration: 7.3, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'October 19, 1781. Eight thousand British soldiers march out between a line of Americans and a line of Frenchmen and lay down their muskets.', hold: 3.8 },
@@ -593,10 +581,9 @@ export const usIndependenceScript: ExperienceScript = {
             id: 'surrender-alone',
             environment: 'yorktown',
             next: 'convention-choice',
-            cast: [{ id: 'washington', position: [0, 0, 30], facing: Math.PI, pose: 'command' }],
             shots: [
-                { path: [[0, 30, 110], [0, 12, 50]], lookPath: [[0, 4, -40]], duration: 8 },
-                { path: [[0, 12, 50], [10, 5, 38], [4, 4, 36]], lookPath: [[0, 3, 30]], duration: 8 },
+                { path: [[5.1, 6.8, 4], [2.1, 5.4, -0.5]], lookPath: [[0, 3.3, -14]], duration: 8, fov: 48 },
+                { path: [[2.1, 5.4, -0.5], [-3, 5.8, 0.5]], lookPath: [[0, 3.6, -15.5]], duration: 8, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Against every expectation, an American army with no foreign help forces a British army to surrender. Europe is stunned.', hold: 3.5 },
@@ -609,10 +596,9 @@ export const usIndependenceScript: ExperienceScript = {
             id: 'french-victory',
             environment: 'yorktown',
             next: 'ending',
-            cast: [{ id: 'washington', position: [0, 0, 30], facing: Math.PI }],
             shots: [
-                { path: [[0, 30, 110], [0, 14, 50]], lookPath: [[0, 4, -40]], duration: 8 },
-                { path: [[0, 14, 50], [80, 50, -40]], lookPath: [[0, 2, -120]], duration: 9 },
+                { path: [[2.5, 6.75, 6], [-1.2, 5.35, -1.25]], lookPath: [[0, 3.2, -14]], duration: 8, fov: 47 },
+                { path: [[-1.2, 5.35, -1.25], [-4.5, 7.7, 4.5]], lookPath: [[-0.5, 3.6, -15.5]], duration: 8, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Cornwallis surrenders his sword to a French general. The white banners of the Bourbon kings fly over Yorktown, above the Stars and Stripes.', hold: 3.5 },
@@ -626,8 +612,8 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'yorktown',
             next: 'ending',
             shots: [
-                { path: [[40, 20, 70], [10, 10, 40]], lookPath: [[0, 4, 0]], duration: 8 },
-                { path: [[10, 10, 40], [80, 60, 100]], lookPath: [[0, 4, 0]], duration: 8 },
+                { path: [[6.9, 6.5, 9], [1.7, 5.45, 3]], lookPath: [[0, 3.4, -12]], duration: 8, fov: 46 },
+                { path: [[1.7, 5.45, 3], [-5, 8, 6]], lookPath: [[0, 3.4, -13]], duration: 8, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The redoubts hold. Cornwallis breaks out, the siege collapses, and the army that was supposed to end the war is scattered across Virginia.', hold: 3.5 },
@@ -639,20 +625,16 @@ export const usIndependenceScript: ExperienceScript = {
             kind: 'choice',
             id: 'convention-choice',
             environment: 'philadelphia',
-            cast: [
-                { id: 'washington', position: [-4, 0, -8], facing: 0.25, pose: 'command' },
-                { id: 'franklin', position: [5, 0, -7], facing: -0.2, pose: 'think' },
-            ],
             title: 'The Constitutional Convention · 1787',
-            prompt: 'The Articles of Confederation are failing: Congress cannot tax, cannot pay its debts, and cannot stop the states quarreling. What replaces them?',
-            camera: { position: [16, 9, 20], target: [1, 4, -8] },
+            prompt: 'Congress cannot tax or pay its debts. Who should hold the power to tax?',
+            camera: { position: [-1.4, 5.1, 14.5], target: [0, 3.15, -1.7] },
             options: [
                 {
                     id: 'constitution', historical: true,
                     label: 'A Strong Federal Constitution',
                     icon: '⚖️',
                     description:
-                        'A national government with its own taxes, an elected president and a Supreme Court, held in check by separated powers. Washington presides; Franklin, at eighty-one, urges everyone to sign.',
+                        'Let the federal government collect taxes. A president, Congress and Supreme Court share national power.',
                     effects: { strength: 10, freedom: 8, chaos: -8 },
                     flags: ['constitution'],
                     next: 'ending',
@@ -662,7 +644,7 @@ export const usIndependenceScript: ExperienceScript = {
                     label: 'Keep Power with the States',
                     icon: '🗺',
                     description:
-                        'We did not throw off one distant ruler to crown another. Patch the Articles and leave the real power in thirteen state capitals.',
+                        'Keep tax collection in the thirteen states. Congress must still ask them for money.',
                     effects: { freedom: 6, chaos: 12, strength: -8 },
                     flags: ['confederation'],
                     next: 'ending',
@@ -738,7 +720,6 @@ export const usIndependenceScript: ExperienceScript = {
             subtitle: 'No revolution · freedom by negotiation, eighty years late',
             icon: '👑',
             color: '#DC2626',
-            linkedTimelineId: 'british-victory',
             priority: 10,
             requiresFlags: ['dominion'],
             epilogue: [
@@ -763,13 +744,12 @@ export const usIndependenceScript: ExperienceScript = {
             ],
         },
         {
-            // Same reality as british-victory, reached by losing at Yorktown.
+            // The longer rebellion ends with separate settlements.
             id: 'british-victory-yorktown',
             title: 'The Rebellion Crushed',
             subtitle: 'Yorktown holds · the revolution runs out of money',
             icon: '🇬🇧',
             color: '#991B1B',
-            linkedTimelineId: 'british-victory',
             priority: 10,
             requiresFlags: ['yorktown:defeat'],
             epilogue: [
