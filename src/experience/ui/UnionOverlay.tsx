@@ -1,78 +1,149 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Aperture, ArrowRight, Check, FileText, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { useCurrentBeat, useExperience } from '../store';
 import { unionChoose, unionContinue, unionNarration, useUnionCamera } from './unionActions';
 import './union.css';
+
+const causes: Record<string, string[]> = {
+    compact: ['association', 'supply', 'rights', 'coordination'],
+    protected: ['sovereign', 'supply', 'rights', 'coordination'],
+    fragmented: ['local', 'defer', 'rival'],
+};
+
+const replies: Record<string, string[]> = {
+    distribution: ['supply', 'local'],
+    december: ['rights', 'defer'],
+    safety: ['sovereign', 'association'],
+    departure: ['coordination', 'rival'],
+};
 
 export function UnionOverlay() {
     const { t } = useTranslation('experience-ussr-collapse');
     const beat = useCurrentBeat();
     const s = useExperience();
     const request = useUnionCamera(state => state.request);
+    const [selection, setSelection] = useState<{ beatId: string; optionId: string }>();
     const heading = useRef<HTMLHeadingElement>(null);
-    const panel = useRef<HTMLElement>(null);
-    const reportHeading = useRef<HTMLHeadingElement>(null);
-    const reportCard = useRef<HTMLElement>(null);
+    const scroll = useRef<HTMLDivElement>(null);
     const reportButtons = useRef<Record<string, HTMLButtonElement | null>>({});
+    const lastReport = useRef<string | null>(null);
+    const reports = beat?.kind === 'explore' ? beat.hotspots.filter(h => !h.advancesTo) : [];
+    const report = reports.find(h => h.id === s.activeHotspotId);
+    const reportId = report?.id;
     useEffect(() => {
-        panel.current?.scrollTo(0, 0);
-        heading.current?.focus({ preventScroll: true });
-    }, [s.beatId, s.phase, s.narrationIndex]);
-    useEffect(() => {
-        if (!s.activeHotspotId || beat?.kind !== 'explore') return;
-        reportHeading.current?.focus({ preventScroll: true });
-        reportCard.current?.scrollIntoView({ block: 'nearest' });
-    }, [s.activeHotspotId, beat]);
-    const closeReport = () => {
-        const id = s.activeHotspotId;
-        s.openHotspot(null);
-        request('overview');
-        if (id) reportButtons.current[id]?.focus({ preventScroll: true });
-        if (id) reportButtons.current[id]?.scrollIntoView({ block: 'nearest' });
-    };
+        scroll.current?.scrollTo(0, 0);
+        if (s.phase === 'explore' && !reportId && lastReport.current) {
+            (reportButtons.current[lastReport.current] ?? heading.current)?.focus({ preventScroll: true });
+        } else {
+            heading.current?.focus({ preventScroll: true });
+        }
+        lastReport.current = reportId ?? null;
+    }, [s.beatId, s.phase, s.narrationIndex, reportId]);
+
     if (!s.script || !beat) return null;
-    const interactive = s.phase === 'explore' || s.phase === 'choice';
-    const reports = beat.kind === 'explore' ? beat.hotspots.filter(h => !h.advancesTo) : [];
-    const read = reports.filter(h => s.visitedHotspots.includes(h.id)).length;
-    const report = beat.kind === 'explore' ? reports.find(h => h.id === s.activeHotspotId) : undefined;
-    const title = s.phase === 'loading' ? s.script.title : s.phase === 'ending' ? s.ending?.title : beat.kind === 'choice' ? beat.title : beat.kind === 'explore' ? beat.prompt : s.script.era;
+
+    const selected = beat.kind === 'choice' && selection?.beatId === beat.id
+        ? beat.options.find(option => option.id === selection.optionId)
+        : undefined;
+    const closeReport = () => {
+        s.openHotspot(null);
+    };
+    const title = report?.title ?? (
+        s.phase === 'loading' ? s.script.title
+            : s.phase === 'ending' ? s.ending?.title
+                : beat.kind === 'cinematic' ? t(`ui.headings.${beat.id}.${s.narrationIndex}`)
+                    : beat.kind === 'choice' ? beat.title : beat.kind === 'explore' ? beat.prompt : s.script.title
+    );
+    const date = s.phase === 'ending' ? t(s.ending?.id === 'record' ? 'ui.historical' : 'ui.dates.departure')
+        : s.phase === 'loading' ? t('ui.dates.opening') : t(`ui.dates.${beat.id}`);
+    const reply = (replies[beat.id] ?? []).find(flag => s.flags.includes(flag));
+    const outcomeFlags = (causes[s.ending?.id ?? ''] ?? []).filter(flag => s.flags.includes(flag));
+
     return <div className="union-ui">
-        {interactive && <nav className="union-camera" aria-label={t('ui.camera')}>
-            {(['left', 'right', 'in', 'out', 'overview'] as const).map((command, i) => <button key={command} onClick={() => request(command)} aria-label={t(`ui.${command}`)} title={t(`ui.${command}`)}>{['↶', '↷', '+', '−', '⌂'][i]}</button>)}
-        </nav>}
-        <section ref={panel} onKeyDown={e => { if (e.key === 'Escape' && s.activeHotspotId) { e.preventDefault(); closeReport(); } }} className={`union-panel ${s.phase === 'loading' || s.phase === 'ending' ? 'union-panel-wide' : ''}`} aria-label={t('ui.story')}>
-            <div className="union-eyebrow">{t(s.phase === 'ending' && s.ending?.id === 'record' ? 'ui.historical' : 'ui.simulation')}</div>
-            <h1 tabIndex={-1} ref={heading}>{title}</h1>
-            {s.phase === 'loading' && <>
-                <p>{t('ui.intro')}</p>
-                <button className="union-primary" onClick={() => { if (useExperience.getState().phase === 'loading') s.begin(); }}>{t('ui.begin')}</button>
-            </>}
-            {s.phase === 'cinematic' && beat.kind === 'cinematic' && <>
-                <p className="union-narration">{beat.narration[s.narrationIndex]?.text}</p>
-                <div className="union-actions"><button className="union-primary" onClick={() => unionNarration(beat.id, s.narrationIndex)}>{t('ui.next')} <span aria-hidden="true">→</span></button>
-                    <button onClick={() => unionNarration(beat.id, s.narrationIndex, true)}>{t('ui.skip')}</button><span>{s.narrationIndex + 1} / {beat.narration.length}</span></div>
-            </>}
-            {s.phase === 'explore' && beat.kind === 'explore' && <>
-                <p className="union-muted">{t('ui.inspect')} <strong aria-live="polite">{read} / {reports.length}</strong></p>
-                <div className="union-reports">{reports.map(h => <button key={h.id} ref={node => { reportButtons.current[h.id] = node; }} aria-pressed={report?.id === h.id} onClick={() => { s.visitHotspot(h.id); s.openHotspot(h.id); }}><span aria-hidden="true">{s.visitedHotspots.includes(h.id) ? '✓' : '◇'}</span> {h.label}</button>)}</div>
-                {report && <article ref={reportCard} className="union-report"><div className="union-report-title"><h2 ref={reportHeading} tabIndex={-1}>{report.title}</h2><button onClick={closeReport} aria-label={t('ui.close')}>×</button></div><p>{report.description}</p></article>}
-                <button className="union-primary" onClick={() => unionContinue(beat.id)}>{t('ui.meeting')} →</button>
-            </>}
-            {s.phase === 'choice' && beat.kind === 'choice' && <>
-                <p>{beat.prompt}</p><div className="union-options">{beat.options.map(o => <button key={o.id} onClick={() => unionChoose(beat.id, o.id)}><strong>{o.label}</strong><span>{o.description}</span></button>)}</div>
-            </>}
-            {s.phase === 'ending' && s.ending && <>
-                <p className="union-subtitle">{s.ending.subtitle}</p>{s.ending.epilogue.map((line, i) => <p key={i}>{line.text}</p>)}
-                <details><summary>{t('ui.decisions')}</summary><ul>{s.flags.map(flag => <li key={flag}>{t(`ui.flags.${flag}`)}</li>)}</ul></details>
-                <div className="union-actions"><button className="union-primary" onClick={() => { s.reset(); request('overview'); }}>{t('ui.replay')}</button><Link to="/chapters/ussr-collapse">{t('ui.exit')}</Link></div>
-            </>}
-            <details className="union-sources"><summary>{t('ui.sources')}</summary><p>{t('ui.sourceNote')}</p><ul>
-                <li><a href="https://www.refworld.org/legal/legislation/cis/1991/150189" target="_blank" rel="noreferrer">{t('ui.alma')}</a></li>
-                <li><a href="https://www.rada.gov.ua/en/print/230954.html" target="_blank" rel="noreferrer">{t('ui.ukraine')}</a></li>
-                <li><a href="https://history.state.gov/departmenthistory/short-history/berlinwall" target="_blank" rel="noreferrer">{t('ui.resignation')}</a></li>
-                <li><a href="https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1992.pdf" target="_blank" rel="noreferrer">{t('ui.economy')}</a></li>
-            </ul></details>
+        {(s.phase === 'choice' || s.phase === 'explore') && !report && <details key={beat.id} className="union-camera-tools">
+            <summary aria-label={t('ui.camera')} title={t('ui.camera')}><Aperture aria-hidden="true" /></summary>
+            <nav aria-label={t('ui.camera')}>
+                {(['left', 'right', 'in', 'out', 'overview'] as const).map((control, index) =>
+                    <button key={control} type="button" onClick={() => request(control)} aria-label={t(`ui.${control}`)}
+                        title={t(`ui.${control}`)}>{['↶', '↷', '+', '−', '⌂'][index]}</button>)}
+            </nav>
+        </details>}
+        <section
+            className={`union-panel union-${s.phase}${report ? ' union-reading' : ''}`}
+            onKeyDown={event => { if (event.key === 'Escape' && report) { event.preventDefault(); closeReport(); } }}
+            aria-labelledby="union-scene-heading"
+        >
+            <div className="union-content" ref={scroll}>
+                <header className="union-header">
+                    <span className="union-eyebrow">{report ? t('ui.dispatch') : date}</span>
+                    <h1 id="union-scene-heading" ref={heading} tabIndex={-1}>{title}</h1>
+                </header>
+                {s.phase === 'loading' && <p>{t('ui.intro')}</p>}
+                {s.phase === 'cinematic' && beat.kind === 'cinematic' && <p>{beat.narration[s.narrationIndex]?.text}</p>}
+                {reply && <p className="union-reply">{t(`ui.consequences.${reply}`)}</p>}
+                {s.phase === 'explore' && (report ? <p className="union-report-copy">{report.description}</p> : <>
+                    <p className="union-muted">{t('ui.inspect')}</p>
+                    <div className="union-reports">
+                        {reports.map(h => <button key={h.id} ref={node => { reportButtons.current[h.id] = node; }} type="button"
+                            onClick={() => { s.visitHotspot(h.id); s.openHotspot(h.id); }}>
+                            {s.visitedHotspots.includes(h.id) ? <Check aria-label={t('ui.reviewed')} /> : <FileText aria-hidden="true" />}
+                            {h.label}
+                        </button>)}
+                    </div>
+                </>)}
+                {s.phase === 'choice' && beat.kind === 'choice' && <>
+                    <p className="union-question">{beat.prompt}</p>
+                    <fieldset className="union-options" aria-label={beat.prompt}>
+                        {beat.options.map(o => <label key={o.id} className={o.id === 'record' ? 'union-record' : undefined}>
+                            <input type="radio" name={`union-${beat.id}`} value={o.id} checked={selected?.id === o.id}
+                                onChange={() => setSelection({ beatId: beat.id, optionId: o.id })} />
+                            <span><strong>{o.label}</strong><small>{o.description}</small></span>
+                        </label>)}
+                    </fieldset>
+                </>}
+                {s.phase === 'ending' && s.ending && <>
+                    <p className="union-subtitle">{s.ending.subtitle}</p>
+                    {s.ending.id === 'fragmented' && outcomeFlags.length === 0
+                        ? <p>{t('ui.endingWithoutChoices')}</p>
+                        : s.ending.epilogue.map((line, i) => <p key={i}>{line.text}</p>)}
+                    {outcomeFlags.length > 0 && <ul className="union-outcomes">
+                        {outcomeFlags.map(flag => <li key={flag}>{t(`ui.consequences.${flag}`)}</li>)}
+                    </ul>}
+                    {s.decisions.length > 0 && <details>
+                        <summary>{t('ui.decisions')}</summary>
+                        <ul className="union-trail">{s.decisions.map(decision => {
+                            const choice = s.script?.beats[decision.beatId];
+                            if (choice?.kind !== 'choice') return null;
+                            const option = choice.options.find(item => item.id === decision.optionId);
+                            if (!option) return null;
+                            const checkpoint = s.checkpoints.findIndex(item => item.beatId === decision.beatId);
+                            return <li key={decision.beatId}>{checkpoint < 0 ? option.label : <button type="button"
+                                onClick={() => { setSelection(undefined); s.rewindTo(checkpoint); }}>
+                                {t('ui.revisit', { decision: option.label })}
+                            </button>}</li>;
+                        })}</ul>
+                    </details>}
+                    <details><summary>{t('ui.sources')}</summary><ul>
+                        <li><a href="https://www.refworld.org/legal/legislation/cis/1991/150189" target="_blank" rel="noreferrer">{t('ui.alma')}</a></li>
+                        <li><a href="https://www.rada.gov.ua/en/print/230954.html" target="_blank" rel="noreferrer">{t('ui.ukraine')}</a></li>
+                        <li><a href="https://history.state.gov/departmenthistory/short-history/berlinwall" target="_blank" rel="noreferrer">{t('ui.resignation')}</a></li>
+                        <li><a href="https://www.imf.org/external/pubs/ft/ar/archive/pdf/ar1992.pdf" target="_blank" rel="noreferrer">{t('ui.economy')}</a></li>
+                    </ul></details>
+                </>}
+            </div>
+            <footer className="union-actions">
+                {s.phase === 'loading' && <button className="union-primary" onClick={() => { if (useExperience.getState().phase === 'loading') s.begin(); }}>{t('ui.begin')} <ArrowRight /></button>}
+                {s.phase === 'cinematic' && <button className="union-primary" onClick={() => unionNarration(beat.id, s.narrationIndex)}>{t('ui.next')} <ArrowRight /></button>}
+                {s.phase === 'explore' && (report
+                    ? <button className="union-primary" onClick={closeReport}><X /> {t('ui.close')}</button>
+                    : <button className="union-primary" onClick={() => unionContinue(beat.id)}>{t('ui.meeting')} <ArrowRight /></button>)}
+                {s.phase === 'choice' && <button className="union-primary" disabled={!selected}
+                    onClick={() => { if (selected && unionChoose(beat.id, selected.id)) setSelection(undefined); }}>
+                    {t(selected?.id === 'record' ? 'ui.openRecord' : 'ui.confirm')} <ArrowRight />
+                </button>}
+                {s.phase === 'ending' && <button className="union-primary" onClick={() => { setSelection(undefined); s.reset(); }}>{t('ui.replay')} <ArrowRight /></button>}
+            </footer>
         </section>
     </div>;
 }

@@ -9,7 +9,7 @@ export function unionChoose(beatId: string, optionId: string): boolean {
     if (b.kind !== 'choice') return false;
     const o = b.options.find(option => option.id === optionId);
     if (!o) return false;
-    s.choose(o.effects, o.flags, o.next);
+    s.choose(o.effects, o.flags, o.next, o.id);
     return true;
 }
 export function unionContinue(beatId: string): boolean {
@@ -22,10 +22,10 @@ export function unionContinue(beatId: string): boolean {
     s.gotoBeat(next);
     return true;
 }
-export function unionNarration(beatId: string, index: number, skip = false): boolean {
+export function unionNarration(beatId: string, index: number): boolean {
     const s = useExperience.getState();
     if (s.script?.chapterId !== 'ussr-collapse' || s.beatId !== beatId || s.phase !== 'cinematic' || s.narrationIndex !== index) return false;
-    if (skip) s.skipCinematic(); else s.advanceNarration();
+    s.advanceNarration();
     return true;
 }
 type Command = 'overview' | 'left' | 'right' | 'in' | 'out';
