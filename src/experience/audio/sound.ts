@@ -34,8 +34,8 @@ export function ambienceFor(env: EnvironmentId): Ambience {
     if (/winter|chosin|senate|valley-forge/.test(env)) return 'snow';
     if (/harbor|incheon|midway|busan|normandy/.test(env)) return 'sea';
     if (/front|marne|antietam|gettysburg|valmy|marengo|alamein|sudeten|yorktown|great-wall|anatolia|varennes/.test(env)) return 'field';
-    if (/hall|smolny|assembly|southwick|compiegne|fords|versailles|briefing|control|datacenter|hospital|depot|court|office|wolfsschanze|white-house|reykjavik|council/.test(env)) return 'interior';
-    if (/caribbean|cuba/.test(env)) return 'sea';
+    if (/hall|smolny|assembly|southwick|compiegne|fords|versailles|briefing|control|datacenter|hospital|depot|court|office|wolfsschanze|white-house|council/.test(env)) return 'interior';
+    if (/caribbean|cuba|reykjavik/.test(env)) return 'sea';
     if (/mars|space/.test(env)) return 'wind';
     if (/steppe|campus/.test(env)) return 'wind';
     return 'city';

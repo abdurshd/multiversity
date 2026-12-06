@@ -28,6 +28,8 @@ import { London, Philadelphia, PhiladelphiaWinter, ValleyForge, Versailles, York
 import { Petrograd1917 } from './petrograd';
 import { Union1991 } from './union1991';
 import { Berlin, Munich1923, WeimarRoom } from './weimar';
+import { Council3000, Earth2100, Mars2150, Space2200 } from './future';
+import { Berlin1948, Caribbean1962, Cuba1962, Reykjavik1986, WhiteHouse1962 } from './coldwar';
 
 // ─── Environment settings ──────────────────────────────────────────────────
 interface EnvDef {
@@ -344,7 +346,10 @@ const ENV: Record<Exclude<EnvironmentId, `covid-${string}` | 'ai-campus' | 'ai-c
 };
 
 /** Scenes with open sea where the distant hills would poke through the water. */
-const FLAT = new Set<EnvironmentId>(['munich-court-1924', 'reich-office-1933', 'senate-1825', 'senate-1825-dusk', 'assembly-1825', 'midway-1942', 'normandy-1944', 'incheon-1950', 'petrograd-1917', 'smolny-1917', 'union-square-1991', 'union-hall-1991']);
+const FLAT = new Set<EnvironmentId>(['munich-court-1924', 'reich-office-1933', 'senate-1825', 'senate-1825-dusk', 'assembly-1825', 'midway-1942', 'normandy-1944', 'incheon-1950', 'petrograd-1917', 'smolny-1917', 'union-square-1991', 'union-hall-1991', 'berlin-1948', 'white-house-1962', 'caribbean-1962', 'reykjavik-1986']);
+
+/** Worlds floating in space: no ground at all. */
+const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000']);
 
 const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950']);
 
@@ -385,9 +390,9 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
                 shadow-camera-bottom={-130}
             />
             <hemisphereLight args={[env.skyHorizon, env.ground, 0.4]} />
-            <Terrain base={env.ground} variant={env.groundVar} winter={WINTER.has(environment)} flat={FLAT.has(environment)} />
+            {!VOID.has(environment) && <Terrain base={env.ground} variant={env.groundVar} winter={WINTER.has(environment)} flat={FLAT.has(environment)} />}
             {env.clouds && <Clouds dark={false} />}
-            {(environment === 'varennes' || environment === 'springfield' || environment === 'berlin-fire-1933') && <Stars />}
+            {(environment === 'varennes' || environment === 'springfield' || environment === 'berlin-fire-1933' || VOID.has(environment)) && <Stars />}
             {WINTER.has(environment) && <Clouds dark />}
             {environment === 'senate-1825' || environment === 'senate-1825-dusk' ? (
                 <SenateSquare1825 dusk={environment === 'senate-1825-dusk'} />
@@ -475,6 +480,24 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
                 <WeimarRoom room="hut" />
             ) : environment === 'berlin-1933' || environment === 'berlin-fire-1933' || environment === 'berlin-1944' ? (
                 <Berlin variant={environment === 'berlin-1933' ? '1933' : environment === 'berlin-fire-1933' ? 'fire' : '1944'} />
+            ) : environment === 'berlin-1948' ? (
+                <Berlin1948 />
+            ) : environment === 'white-house-1962' ? (
+                <WhiteHouse1962 />
+            ) : environment === 'caribbean-1962' ? (
+                <Caribbean1962 />
+            ) : environment === 'cuba-1962' ? (
+                <Cuba1962 />
+            ) : environment === 'reykjavik-1986' ? (
+                <Reykjavik1986 />
+            ) : environment === 'earth-2100' ? (
+                <Earth2100 />
+            ) : environment === 'mars-2150' ? (
+                <Mars2150 />
+            ) : environment === 'space-2200' ? (
+                <Space2200 />
+            ) : environment === 'council-3000' ? (
+                <Council3000 />
             ) : (
                 null
             )}
