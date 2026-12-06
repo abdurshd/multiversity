@@ -322,7 +322,8 @@ export function WeimarRoom({ room }: { room: 'court' | 'study' | 'hut' }) {
 
 // ─── Berlin: the Reichstag (1933) and the Bendlerblock (1944) ─────────────
 
-function Reichstag({ burning }: { burning: boolean }) {
+/** `imperial` flies the black-white-red flag the regime brought back in March 1933. */
+function Reichstag({ burning, imperial = false }: { burning: boolean; imperial?: boolean }) {
     const glass = burning ? '#ff9b3d' : '#5c6a70';
     const body = useMemo(() => [
         b(0, 14, -90, 96, 28, 46, '#bfb39b'),
@@ -363,7 +364,7 @@ function Reichstag({ burning }: { burning: boolean }) {
                 <sphereGeometry args={[12.7, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
                 <meshStandardMaterial color="#2f3434" wireframe roughness={0.5} />
             </mesh>
-            {[-41, 41].map((x) => <Flag key={x} position={[x, 39.2, -67]} kind="weimar" height={7} size={1.3} />)}
+            {[-41, 41].map((x) => <Flag key={x} position={[x, 39.2, -67]} kind={imperial ? 'german-empire' : 'weimar'} height={7} size={1.3} />)}
             {burning && <>
                 <Fire position={[0, 36, -90]} scale={9} />
                 <Fire position={[-8, 34, -84]} scale={5} />
@@ -434,7 +435,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
             </mesh>
             <Surface at={[0, 0.07, -16]} size={[14, 76]} kind="gravel" tile={6} />
             <Surface at={[0, 0.06, -46]} size={[110, 12]} kind="gravel" tile={6} />
-            <Reichstag burning={variant === 'fire'} />
+            <Reichstag burning={variant === 'fire'} imperial={marching || troops} />
             <Grove positions={[[-58, 0, -40], [-62, 0, -18], [-58, 0, 6], [-62, 0, 30], [58, 0, -40], [62, 0, -18], [58, 0, 6], [62, 0, 30], [-74, 0, -70], [76, 0, -72]]} seed={31} />
             <Lamps points={lamps} height={8} lit={variant === 'fire'} />
             {variant === 'fire' && <>

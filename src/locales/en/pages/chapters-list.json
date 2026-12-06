@@ -174,6 +174,7 @@
         "World War II"
       ],
       "hook": "1923. The Nazi coup fails. How does Hitler still come to power?",
+      "role": "You stand at three moments where the Weimar Republic could still be saved.",
       "range": "1923–1945",
       "context": "The Nazis failed to seize power in 1923. A decade later, amid economic crisis and political violence, President Hindenburg appointed Hitler chancellor. The Nazi regime dismantled democratic institutions and carried out systematic persecution and mass murder.",
       "branch_copy": {
@@ -248,6 +249,7 @@
         "Berlin Wall"
       ],
       "hook": "1962. Soviet missiles are discovered in Cuba. Can the standoff end without nuclear war?",
+      "role": "You advise three American presidents, from the Berlin Airlift to Reykjavik.",
       "context": "In October 1962, the United States discovered Soviet nuclear missile sites in Cuba. Washington imposed a naval blockade, while diplomacy among the major powers sought to keep the confrontation from turning into nuclear war."
     },
     "ussr_collapse": {
@@ -301,6 +303,7 @@
         "Post-Humanism"
       ],
       "hook": "2100. What will humanity become?",
+      "role": "You are the Steward, guiding humanity from 2100 to the stars.",
       "context": "These distant scenarios start from choices about climate, exploration and the technologies people depend on. Their outcomes ask what happens when those choices shape generations who had no say in them.",
       "turning_point": "The Great Filter",
       "branch_copy": {

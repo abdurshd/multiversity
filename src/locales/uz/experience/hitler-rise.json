@@ -1,0 +1,654 @@
+{
+  "beats": {
+    "intro": {
+      "narration": {
+        "0": {
+          "text": "Myunxen, 1923-yil noyabr. Germaniya besh yildan beri respublika, ammo uni koʻp fuqarolari hech qachon istamagan. Pul qadrsizlanib ketgan: bir non ikki yuz milliard marka turadi, maosh esa tushlikkacha sarflab ulgurish uchun kuniga ikki marta beriladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Kecha daryoning narigi tomonidagi pivoxonada Adolf Gitler ismli oʻttiz toʻrt yoshli tashviqotchi shiftga toʻpponcha otib, “milliy inqilob” eʼlon qildi. U Bavariya rahbarlarini qurol bilan qoʻrqitib, oʻziga qoʻshilishga vaʼda berdirdi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Ular tunda qochib chiqib, politsiyaga uni toʻxtatishni buyurdi. Bugun ertalab uning ikki mingga yaqin tarafdori shahar markaziga qarab yurib kelmoqda.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Siz Respublikani hali qutqarib qolish mumkin boʻlgan uch lahzada hozir boʻlasiz. Birinchisi shu yerda, Feldherrnhalle oldida.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-munich": {
+      "prompt": "Odeonsplatz maydonini koʻzdan kechiring, soʻng Feldherrnhalle oldidagi politsiya zanjiriga qoʻshiling.",
+      "hotspots": {
+        "banknotes": {
+          "label": "Pul ortilgan arava",
+          "title": "Giperinflyatsiya",
+          "description": "1914-yilda bir dollarga toʻrt marka berilardi. Bu oy unga toʻrt trillion marka beriladi. Butun umr jamgʻargan oilalar hamma narsasidan ayrildi va bunga Respublikani aybdor deb biladi. Bugun yurib kelayotganlarga oʻxshagan odamlar aybdorlarni jazolashni vaʼda qilmoqda."
+        },
+        "residenz": {
+          "label": "Rezidensiya",
+          "title": "Garovga olingan hukumat",
+          "description": "Bavariyani boshqaruvchi Gustav fon Kar kechani pivoxonada qurol ostida oʻtkazdi va fitnaga qoʻshilishga soʻz berdi. Sharaf soʻzi evaziga qoʻyib yuborilgach, bir necha soat ichida bu soʻzidan qaytdi va politsiya bilan armiyaga qarshilik koʻrsatishni buyurdi."
+        },
+        "theatine": {
+          "label": "Olomon",
+          "title": "Myunxen kimning tarafida?",
+          "description": "Maydondagi koʻpchilik yurish qatnashchilarini olqishlamoqda. Bavariya 1918-yilda armiyaga Berlindagi siyosatchilar “orqadan pichoq urgan” deb ishonadigan faxriylarga toʻla. Bu yolgʻonni Gitler har bir nutqida takrorlaydi."
+        },
+        "cordon": {
+          "label": "Politsiya zanjiri",
+          "title": "Yuzga yaqin politsiyachi",
+          "description": "Bavariya davlat politsiyasining zoʻrgʻa yuzta xodimi Feldherrnhalle yonidagi tor yoʻlni toʻsib turibdi. Ularning ortida Harbiy vazirlik joylashgan: fitnachilar u yerdagi safdoshlari bilan birlashmoqchi. Kolonna bir necha daqiqa narida."
+        }
+      }
+    },
+    "putsch-choice": {
+      "title": "Kolonna yaqinlashmoqda",
+      "prompt": "Ikki ming kishi zanjir tomon yurib kelmoqda, ayrimlari qurollangan. Politsiya nima qilishi kerak?",
+      "options": {
+        "hold": {
+          "label": "Zanjirni ushlab turish",
+          "description": "Feldherrnhalle oldida koʻchani toʻsib, yurishni toʻxtatish, zarur boʻlsa kuch bilan."
+        },
+        "let-pass": {
+          "label": "Yoʻl berish",
+          "description": "Hech kim faxriylarga oʻq uzishni istamaydi. Chetga chiqib, masalani siyosatchilarga qoldirish."
+        },
+        "arrest-leaders": {
+          "label": "Avval rahbarlarni hibsga olish",
+          "description": "Kolonna saf tortishidan oldin Gitler, Gyoring va Lyudendorfni pivoxonada qoʻlga olish uchun tergovchilarni yuborish."
+        }
+      }
+    },
+    "odeon-battle": {
+      "battle": {
+        "name": "Feldherrnhalle oldidagi zanjir",
+        "objective": "Siz Feldherrnhalle oldidagi Bavariya davlat politsiyasiga qoʻmondonlik qilasiz. Zanjirni ushlab turing va yurish Harbiy vazirlikka yetib borishidan oldin uni toʻxtating.",
+        "player": {
+          "name": "Bavariya davlat politsiyasi"
+        },
+        "enemy": {
+          "name": "Fitnachilar kolonnasi"
+        },
+        "events": {
+          "ludendorff": {
+            "title": "Oldinda general",
+            "prompt": "Jahon urushining eng mashhur askari general Erix Lyudendorf kolonna boshida kelmoqda. Yurish qatnashchilari hech bir politsiyachi unga oʻq uzishga jurʼat etmaydi, deb hisoblamoqda.",
+            "options": {
+              "stand-fast": {
+                "label": "Hech kim oʻtmaydi",
+                "description": "Buyruq general uchun ham, boshqalar uchun ham bir xil. Saf qalqon va miltiqlarni jipslashtirib, joyidan qimirlamaydi."
+              },
+              "arrest-him": {
+                "label": "Uni oʻtkazib, keyin hibsga olish",
+                "description": "Faqat cholning oʻzi uchun yoʻl ochib, ortidan yopish va uni qamoqqa olish. Yurish qatnashchilari bayroqdoridan ayriladi."
+              }
+            }
+          },
+          "reinforcements": {
+            "title": "Rezidensiyadan “yashil politsiya”",
+            "prompt": "Davlat politsiyasining ikkinchi rotasi tunni hukumat kvartalini qoʻriqlab oʻtkazgan Rezidensiya saroyidan yugurib chiqmoqda.",
+            "options": {
+              "flank": {
+                "label": "Yonboshdan zarba",
+                "description": "Rotani saroy yonidan oʻtkazib, kolonnaning yonboshiga tashlash."
+              },
+              "second-line": {
+                "label": "Ikkinchi saf",
+                "description": "Birinchi zanjir ortida ikkinchisini tuzish, toki yorib oʻtgan hech kim bundan nariga oʻtolmasin."
+              }
+            }
+          },
+          "wavering": {
+            "title": "Zanjir tebranmoqda",
+            "prompt": "Odamlaringizning baʼzilari yosh va hali oʻq ostida boʻlmagan. Ayrimlari olomon ularga baqirayotgan maydon tomon orqaga qarab qoʻymoqda.",
+            "options": {
+              "lieutenant": {
+                "label": "Ofitserlar oldinga",
+                "description": "Leytenantlar oʻzlari oldingi safga chiqadi. Hech kim birinchi boʻlib qochishni istamaydi."
+              },
+              "fall-back": {
+                "label": "Zinapoyaga chekinish",
+                "description": "Safni Feldherrnhalle zinapoyasiga olib chiqish: yurish qatnashchilari sizga yetish uchun yuqoriga koʻtarilishi kerak boʻladi."
+              }
+            }
+          }
+        }
+      }
+    },
+    "early-arrest": {
+      "narration": {
+        "0": {
+          "text": "Tong chogʻi politsiya tergovchilari fitnachilar stollar orasida uxlab yotgan pivoxonaga kirib boradi. Gitler, Gyoring va boshqa rahbarlar yurish boshlanmasdan hibsga olinadi. Birorta ham oʻq uzilmaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Shahidlar boʻlmasa, “Feldherrnhalle qahramonlari” haqidagi afsona ham yoʻq. Rahbarlar fevral oyida Myunxenda sudlanadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "putsch-fails": {
+      "narration": {
+        "0": {
+          "text": "Kolonna zanjirga urilib tarqab ketadi. Bizning tariximizdagidek, toshfarsh ustida oʻn olti fitnachi va toʻrt politsiyachi halok boʻladi. Gitler yiqilib, yelkasini chiqarib oladi va olib ketiladi. Ikki kundan keyin u hibsga olinadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Lyudendorf toʻgʻri politsiya safi orqali oʻtib, qamoqqa olinadi. Fitna bir daqiqaga yetmay tugaydi. Endi savol shuki, Respublika uni agʻdarmoqchi boʻlganlar bilan nima qiladi?",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "putsch-wins": {
+      "narration": {
+        "0": {
+          "text": "Zanjir ochiladi va kolonna Harbiy vazirlikka yopirilib kiradi. Kechga borib Gitler bilan Lyudendorf Rezidensiya balkonidan “milliy hukumat” eʼlon qiladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ular bir yil oldin Mussolini Rimga yurganidek, Berlinga yurmoqchi. Bu safar Bavariyadagi armiya ham ular bilan ketadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "trial": {
+      "title": "Sudyaning hukmi",
+      "prompt": "Gitler suddan minbar sifatida foydalandi, gazetalar esa uning har bir soʻzini bosib chiqardi. Sudya Georg Naytxardt davlatga xiyonat uchun jazo tayinlashi kerak.",
+      "options": {
+        "lenient": {
+          "label": "Besh yil, muddatidan oldin ozod",
+          "description": "Eng yengil jazo: qulay qalʼa qamogʻi va yaxshi xulq uchun bir necha oydan keyin ozodlik."
+        },
+        "deport": {
+          "label": "Avstriyaga deportatsiya",
+          "description": "Gitler Avstriya fuqarosi. Qonunga koʻra, xiyonatda ayblangan chet ellik Germaniyadan chiqarib yuborilishi kerak. Qonunni qoʻllash."
+        },
+        "full-term": {
+          "label": "Toʻliq muddat, ozodliksiz",
+          "description": "Respublikaga hujumni haqiqiy jinoyat deb bilish. Jazoning har bir kuni oddiy qamoqxonada oʻtaladi."
+        }
+      }
+    },
+    "golden-years": {
+      "narration": {
+        "0": {
+          "text": "Gitler Landsberg qalʼasida toʻqqiz oy oʻtiradi va u yerda “Mein Kampf” degan kitobini yozdiradi. Bu orada Respublika oʻziga keladi. Yangi valyuta inflyatsiyani toʻxtatadi, Amerika kreditlari fabrikalarni qayta tiklaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Tashqi ishlar vaziri Gustav Shtrezeman Fransiya bilan yarashadi va Nobel tinchlik mukofotini oladi. 1928-yilgi saylovda natsistlar ovozlarning atigi ikki butun oʻndan olti foizini oladi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Keyin, 1929-yil oktabrda, Shtrezeman ellik bir yoshida insultdan vafot etadi. Uch haftadan soʻng Uoll-strit qulaydi. Kreditlar toʻxtaydi, fabrikalar yopiladi va 1932-yilga kelib olti million nemis ishsiz qoladi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Umidsizlikka tushgan saylovchilar ekstremistlarga yuz buradi. 1932-yil iyulda natsistlar Reyxstagdagi eng katta partiyaga aylanadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "hindenburg-choice": {
+      "title": "Prezidentning qarori",
+      "prompt": "1933-yil yanvar. Hech bir hukumat Reyxstagda koʻpchilikni ololmayapti. Sakson besh yoshli Prezident Hindenburg yangi kanslerni tanlashi kerak.",
+      "options": {
+        "appoint": {
+          "label": "Gitlerni tayinlab, jilovlash",
+          "description": "Frans fon Papenning rejasi: Gitlerni kansler qilib, kabinetga yana atigi ikki natsistni kiritish. “Ikki oyda uni shunday burchakka qisib qoʻyamizki, chiyillab qoladi.”"
+        },
+        "schleicher": {
+          "label": "Armiyaga tayanib boshqarish",
+          "description": "General Kurt fon Shlayxerni kansler sifatida qoldirish, Reyxstag ishini toʻxtatib, armiya koʻmagida favqulodda farmonlar bilan boshqarish."
+        }
+      }
+    },
+    "army-rule": {
+      "narration": {
+        "0": {
+          "text": "Hindenburg farmonni imzolaydi. Qoʻshinlar Reyxstag va partiya idoralarini egallaydi. Natsistlar qoʻzgʻolonga chaqiradi, lekin qurol armiyada, hokimiyatni doim qonuniy yoʻl bilan olishni vaʼda qilgan Gitler esa ikkilanib qoladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Germaniya endi generallar diktaturasi: qattiqqoʻl, erksiz, ammo ommaviy qirgʻin qilmaydigan.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "quiet-years": {
+      "narration": {
+        "0": {
+          "text": "Rahbarsiz qolgan natsistlar partiyasi oʻzaro janjallashgan guruhlarga boʻlinib ketadi. Yangi valyuta inflyatsiyani toʻxtatadi, Amerika kreditlari fabrikalarni tiklaydi, Gustav Shtrezeman esa Fransiya bilan yarashadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ammo Buyuk depressiya baribir keladi. Shtrezeman 1929-yilda vafot etadi, 1932-yilga kelib esa olti million nemis ishsiz. Kommunistlar va millatchilar koʻchalarda toʻqnashmoqda. Respublika eng ogʻir sinovga Gitlersiz, ammo dushmanlarsiz emas, duch keladi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "republic-test": {
+      "title": "Prezidentning qarori",
+      "prompt": "1932-yil. Olti million ishsiz, Reyxstag esa boshi berk koʻchada. Prezident Hindenburg inqirozdan qanday olib chiqishi kerak?",
+      "options": {
+        "public-works": {
+          "label": "Katta koalitsiya va jamoat ishlari",
+          "description": "Sotsial-demokratlar va moʻtadil oʻnglarni bitta hukumatga birlashtirish, qarz olib, ishsizlarni yoʻl va uy qurilishiga jalb qilish."
+        },
+        "decree-rule": {
+          "label": "Farmonlar bilan boshqarish",
+          "description": "Byudjetni muvozanatlash uchun xarajatlarni qisqartirish, Reyxstag rad etsa, favqulodda farmon bilan boshqarish."
+        }
+      }
+    },
+    "republic-holds": {
+      "narration": {
+        "0": {
+          "text": "Koalitsiya birinchi qishni zoʻrgʻa oʻtkazadi. Ammo jamoat ishlari millionlab xonadonlarga yana maosh olib keladi va 1935-yilga kelib depressiyaning eng ogʻir davri ortda qoladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ekstremistlar har saylovda ovoz yoʻqotadi. Koʻpchilik allaqachon dafn qilib qoʻygan Veymar Respublikasi yigirma yilligini nishonlaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "reichstag-fire": {
+      "narration": {
+        "0": {
+          "text": "1933-yil 30-yanvarda Hindenburg Gitlerni kansler etib tayinlaydi. Shturmovchilar tun boʻyi mashʼala bilan Berlin boʻylab yurish qiladi. Papen Gitlerni oʻziga yolladim deb oʻylaydi. Aslida Gitler uni yollagan.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Toʻrt hafta oʻtib, 27-fevral kechasi Reyxstag yonmoqda. Ichkaridan yosh gollandiyalik kommunist topiladi. Alanga hali oʻchmasdan natsist rahbarlar buni kommunistik inqilobning boshlanishi deb eʼlon qila boshlaydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Partiyaning tashviqot boshligʻi Yozef Gebbels yongʻinni ular kutib yurgan bahonaga aylantiradi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "decree-choice": {
+      "title": "Favqulodda farmon",
+      "prompt": "1933-yil 28-fevral. Gitler Hindenburgga “xalq va davlatni himoya qilish toʻgʻrisida” farmon olib keladi. U soʻz, matbuot va yigʻilish erkinligini toʻxtatib, sudsiz hibsga olishga ruxsat beradi.",
+      "options": {
+        "sign": {
+          "label": "Farmonni imzolash",
+          "description": "Hindenburg imzolaydi. Bir necha kun ichida minglab kommunistlar va sotsial-demokratlar hibsga olinadi. Farmon toʻxtatgan huquqlar Gitler davrida boshqa hech qachon tiklanmaydi."
+        },
+        "refuse": {
+          "label": "Rad etib, SAni qurolsizlantirish",
+          "description": "Yongʻinni jiddiy tekshirishni talab qilish, shturmovchilarning politsiya vakolatlarini bekor qilish va armiyaga Reyxstagni himoya qilishni buyurish."
+        }
+      }
+    },
+    "sa-battle": {
+      "battle": {
+        "name": "Reyxstag uchun jang",
+        "objective": "Siz Prezident Reyxstagga yuborgan politsiya va armiya qismlariga qoʻmondonlik qilasiz. Binoni ushlab turing va uni egallashga kelgan shturmovchilarni sindiring.",
+        "player": {
+          "name": "Prussiya politsiyasi va reyxsver"
+        },
+        "enemy": {
+          "name": "SA shturmovchilari"
+        },
+        "events": {
+          "auxiliary": {
+            "title": "Politsiya bilaguzuklari",
+            "prompt": "Gyoring ellik ming shturmovchini “yordamchi politsiya” sifatida qasamyod qildirgan. Odamlaringizning baʼzilari kim politsiya, kim emasligini bilmay qoldi.",
+            "options": {
+              "void": {
+                "label": "Buyruq bekor",
+                "description": "Prezidentning tayinlovlarni bekor qiluvchi farmonini oʻqib eshittirish. Reyxstagga hujum qilgan har qanday bilaguzukli odam jinoyatchidir."
+              },
+              "army": {
+                "label": "Armiyani olib kelish",
+                "description": "Moabitdagi reyxsver qoʻriqchi polki politsiya ortidan kirib keladi."
+              }
+            }
+          },
+          "crowd": {
+            "title": "Ishchilar koʻchaga chiqadi",
+            "prompt": "Kasaba uyushmalari 1920-yilda Kapp fitnasini yenggandagidek umumiy ish tashlashga chaqiradi. Minglab berlinliklar maydon tomon yurmoqda.",
+            "options": {
+              "welcome": {
+                "label": "Maydonni ochish",
+                "description": "Olomonni safingiz ortida turishga qoʻyib berish. Shturmovchilar birdan bir necha politsiyachiga emas, butun shaharga roʻpara boʻlib qoladi."
+              },
+              "keep-clear": {
+                "label": "Tinch aholini kiritmaslik",
+                "description": "Koʻcha jangi olomon uchun joy emas. Koʻpriklarni yopib, odamlarni orqada tutish."
+              }
+            }
+          },
+          "line-bending": {
+            "title": "Saf egilmoqda",
+            "prompt": "Shturmovchilar Tirgartenga kirib, yonboshingizni aylanib oʻtmoqda.",
+            "options": {
+              "steps": {
+                "label": "Zinapoyani ushlab turish",
+                "description": "Reyxstag portikiga chekinib, eshiklarni ushlab turish."
+              },
+              "mounted": {
+                "label": "Otliq politsiya",
+                "description": "Yonboshni tozalash uchun otliq eskadronlarni daraxtzorga yuborish."
+              }
+            }
+          }
+        }
+      }
+    },
+    "sa-crushed": {
+      "narration": {
+        "0": {
+          "text": "Shturmovchilar politsiya saflariga urilib, parchalanadi. Armiya Prezidentga sodiq qoladi. Gitler lavozimidan olinadi, natsist rahbarlar esa qoʻzgʻolon uchun ayblanadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Respublika yaralandi va bu yara bitishiga yillar kerak. Lekin u oʻzini himoya qila olishini koʻrsatdi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "dictatorship": {
+      "narration": {
+        "0": {
+          "text": "1933-yil 23-martda Reyxstag Gitlerga parlamentsiz qonun chiqarish huquqini beruvchi Vakolatlar toʻgʻrisidagi qonunni qabul qiladi. Faqat sotsial-demokratlar qarshi ovoz beradi. Ularning rahbari Otto Vels natsistlarga deydi: “Siz hayotimizni va erkimizni tortib olishingiz mumkin, ammo sharafimizni emas.”",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bir necha oy ichida boshqa barcha partiyalar taqiqlanadi, kasaba uyushmalari yanchiladi, yahudiy nemislar jamoat hayotidan haydaladi. 1934-yilda Hindenburg vafot etgach, armiya shaxsan Gitlerga sadoqat qasamini ichadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "1939-yilda Gitler jahon urushini boshlaydi. Uning rejimi Xolokostda olti million yahudiyni va yana millionlab boshqa odamlarni oʻldiradi. 1944-yilga kelib urush boy berilgan va bir guruh ofitserlar uni oʻldirishga qaror qilgan.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-wolfsschanze": {
+      "prompt": "“Boʻri uyasi”dagi kengash kulbasini koʻzdan kechiring, soʻng portfel bilan nima qilishni hal qiling.",
+      "hotspots": {
+        "windows": {
+          "label": "Ochiq derazalar",
+          "title": "Sharqiy Prussiyada issiq kun",
+          "description": "Kengash beton bunkerdan shu yogʻoch kulbaga koʻchirilgan va bunday issiq kunda barcha derazalar ochiq. Yopiq bunkerdagi bomba hammani oʻldirardi. Bu yerda esa portlash kuchining koʻp qismi tashqariga chiqib ketadi."
+        },
+        "table": {
+          "label": "Xarita stoli",
+          "title": "Ikkita ogʻir eman tayanch",
+          "description": "Uzun stol oyoqlar oʻrniga ikkita ulkan yogʻoch tayanchda turadi. Ulardan birining notoʻgʻri tomoniga qoʻyilgan narsa portlashdan toʻsilib qoladi."
+        },
+        "telephone": {
+          "label": "Aloqa bunkeri",
+          "title": "General Felgibelning vazifasi",
+          "description": "Armiya aloqa boshligʻi general Erix Felgibel fitnada ishtirok etmoqda. Portlashdan soʻng u “Boʻri uyasi”ni dunyodan uzib qoʻyishi kerak, toki Berlinga faqat fitnachilarning buyruqlari yetib borsin."
+        },
+        "briefcase": {
+          "label": "Portfel",
+          "title": "Ikki paket portlovchi modda",
+          "description": "Polkovnik Klaus fon Shtaufenbergning portfelida bir kilogrammdan ikki paket portlovchi modda bor. U yon xonada ularni ishga tayyorlayotganda bir serjant eshikni taqillatib, shoshiltirdi. Faqat bitta detonator oʻrnatilgan."
+        }
+      }
+    },
+    "valkyrie-choice": {
+      "title": "Shtaufenbergning tanlovi",
+      "prompt": "1944-yil 20-iyul, soat 12:37. Kengash allaqachon boshlangan. Shtaufenbergda ichkariga kirishga bir necha soniya bor.",
+      "options": {
+        "one-charge": {
+          "label": "Bitta zaryad bilan kirish",
+          "description": "Vaqt yoʻq. Portfelni shundayligicha olib kirib, Gitler yoniga qoʻyish va bir bahona bilan xonadan chiqish."
+        },
+        "two-charges": {
+          "label": "Ikkinchi paketni ham tayyorlash",
+          "description": "Serjantni kuttirib qoʻyish. Ikkinchi detonatorni oʻrnatib, portfel tayanchning Gitler tomonida qolishi uchun stol yonida yetarlicha turish."
+        }
+      }
+    },
+    "bomb-fails": {
+      "narration": {
+        "0": {
+          "text": "Shtab ofitseri polkovnik Hayns Brandt oyogʻiga xalal berayotgan portfelni eman tayanchning narigi tomoniga surib qoʻyadi. Soat 12:42 da bomba portlaydi. Toʻrt kishi halok boʻladi. Gitler quloq pardalari yorilgan va shimi yirtilgan holda oʻrnidan turadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Berlinda fitnachilar soatlab ikkilanib turadi. Oʻsha kecha Shtaufenberg Bendlerblok hovlisida otib tashlanadi. Keyingi oylarda fitnaga aloqador ikki yuzga yaqin kishi qatl etiladi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "bomb-kills": {
+      "narration": {
+        "0": {
+          "text": "Soat 12:42 da Gitlerdan bir necha qadam narida ikki kilogramm portlovchi modda portlaydi. Bu safar u bilan portlash oʻrtasida hech qanday toʻsiq yoʻq. Adolf Gitler oʻldi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Shtaufenberg Berlinga uchib qaytadi, u yerda “Valkiriya” operatsiyasi boshlangan: zaxira armiyasiga poytaxtni nazoratga olish buyurilgan. Ammo SS va partiya hali taslim boʻlgani yoʻq.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "bendler-battle": {
+      "battle": {
+        "name": "Berlindagi “Valkiriya”",
+        "objective": "Gitler oʻldi. Siz fitnaga sodiq zaxira armiyasi qismlariga qoʻmondonlik qilasiz. SS rejimni tiklashidan oldin hukumat kvartalini egallang.",
+        "player": {
+          "name": "Zaxira armiyasi"
+        },
+        "enemy": {
+          "name": "SS va qoʻriqchi batalyon"
+        },
+        "events": {
+          "remer": {
+            "title": "Mayor Remerning ikkilanishi",
+            "prompt": "Qoʻriqchi batalyonga mayor Otto Ernst Remer qoʻmondonlik qiladi. Gebbels unga fyurer tirik, deb fitnachilarni hibsga olishni buyuradi. Remer ikkilanmoqda.",
+            "options": {
+              "proof": {
+                "label": "Unga haqiqatni koʻrsatish",
+                "description": "“Boʻri uyasi”da boʻlgan ofitserni yuborib, Remerga koʻrganlarini aytib berish. Gitlersiz Remerning sodiq qoladigan hech kimi yoʻq."
+              },
+              "arrest-goebbels": {
+                "label": "Gebbelsni hibsga olish",
+                "description": "Gebbels yana qoʻngʻiroq qilib ulgurmasidan qoʻshinlarni toʻgʻri Tashviqot vazirligiga yuborish."
+              }
+            }
+          },
+          "radio": {
+            "title": "Radiostansiya",
+            "prompt": "Milliy radio hamon rejim talqinini eshittirmoqda: fyurerga suiqasd muvaffaqiyatsiz tugagan emish. U har soat efirda boʻlgan sari koʻproq ofitserlar rejim tomonga qaytmoqda.",
+            "options": {
+              "broadcast": {
+                "label": "Uzatkichni egallash",
+                "description": "Radio uyini egallab, Germaniyaga haqiqatni aytish: Gitler oʻldi va urush tugaydi."
+              },
+              "armour": {
+                "label": "Tank maktabini chaqirish",
+                "description": "Krampnitsdagi tank maktabiga shaharga kirish buyurilgan. Ular aynan siz uchun kelishiga ishonch hosil qilish."
+              }
+            }
+          },
+          "courtyard": {
+            "title": "Hovlidagi oʻq ovozlari",
+            "prompt": "Bendlerblok ichidagi rejimga sodiq ofitserlar fitnachilarga qarshi qurol koʻtardi.",
+            "options": {
+              "secure": {
+                "label": "Binoni nazoratga olish",
+                "description": "Jang yoʻlaklar boʻylab yoyilmasidan oldin ichkaridagilarning hammasini qurolsizlantirish."
+              },
+              "press-on": {
+                "label": "Nima boʻlsa ham oldinga",
+                "description": "Hukumat kvartali bitta binodan muhimroq. Bir necha kishini qoldirib, qolganlarini oldinga surish."
+              }
+            }
+          }
+        }
+      }
+    },
+    "valkyrie-wins": {
+      "narration": {
+        "0": {
+          "text": "Yarim tunga kelib hukumat kvartali armiya qoʻlida. Gimmler hibsga olingan, Gebbels oʻlgan, radio esa yangi hukumat sulh soʻrashini eʼlon qilmoqda.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Gʻarbiy ittifoqchilar soʻzsiz taslim boʻlishni talab qiladi, ammo oʻlim lagerlari bizning tariximizdagidan bir necha oy oldin ochiladi va Yevropadagi urush 1944-yil kuzida tugaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "valkyrie-crushed": {
+      "narration": {
+        "0": {
+          "text": "Berlin SS qoʻlida. Genrix Gimmler oʻzini Gitlerning vorisi deb eʼlon qiladi va suiqasdni armiyaga toʻnkaydi. Yuzlab ofitserlar otib tashlanadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Gitler oʻldi, ammo uning rejimi jangni davom ettirmoqda, endi esa uning shahidi ham bor.",
+          "speaker": "Solnoma"
+        }
+      }
+    }
+  },
+  "characters": {
+    "hindenburg": {
+      "name": "Paul fon Hindenburg",
+      "role": "Feldmarshal va Reyx Prezidenti"
+    },
+    "stresemann": {
+      "name": "Gustav Shtrezeman",
+      "role": "Tashqi ishlar vaziri, 1926-yilgi Nobel tinchlik mukofoti sovrindori"
+    },
+    "goebbels": {
+      "name": "Yozef Gebbels",
+      "role": "Natsistlar tashviqot boshligʻi"
+    },
+    "stauffenberg": {
+      "name": "Klaus fon Shtaufenberg",
+      "role": "Polkovnik, zaxira armiyasi shtab boshligʻi"
+    }
+  },
+  "title": "Respublikaning soʻnggi chizigʻi",
+  "era": "Myunxen · 1923",
+  "endings": {
+    "republic-endures": {
+      "title": "Respublika omon qoladi",
+      "subtitle": "Gitler oʻz vaqtida toʻxtatildi · nemis demokratiyasi saqlanib qoldi",
+      "epilogue": {
+        "0": {
+          "text": "Uchinchi reyx ham, Yevropada Ikkinchi jahon urushi ham, Xolokost ham yoʻq. Bizning tariximizda halok boʻlgan oʻn millionlab odamlar umrini yashab oʻtadi."
+        },
+        "1": {
+          "text": "Germaniya murakkab, boʻlingan, ammo baribir demokratik davlat boʻlib qoladi. Uning olimlari, ularning koʻpi yahudiy, qochishga majbur boʻlmaydi, Berlin esa dunyoning buyuk shaharlaridan biri boʻlib qoladi."
+        },
+        "2": {
+          "text": "Adolf Gitler, agar eslansa, 1920-yillardagi muvaffaqiyatsiz fitnachi sifatida eslanadi."
+        }
+      }
+    },
+    "republic-defended": {
+      "title": "Respublika omon qoladi",
+      "subtitle": "Favqulodda farmon rad etildi · SA sindirildi",
+      "epilogue": {
+        "0": {
+          "text": "Bu dunyoda Respublika soʻnggi lahzada jasorat topadi. Natsist rahbarlar qamoqqa tushadi, iqtisodiyot tiklangach esa ularning saylovchilari eski partiyalarga qaytadi."
+        },
+        "1": {
+          "text": "Xolokost ham, Yevropada Ikkinchi jahon urushi ham yoʻq. Erkin Germaniya halokatga qanchalik yaqin kelganini eslab ulgʻayadi."
+        }
+      }
+    },
+    "beer-hall": {
+      "title": "Pivoxona gʻalabasi",
+      "subtitle": "Fitna muvaffaqiyatli · Gitler 1923-yilda hokimiyatni oladi",
+      "epilogue": {
+        "0": {
+          "text": "Berlinga yurish Germaniyani fuqarolar urushiga tortadi. Rurni allaqachon egallab turgan Fransiya va Belgiya qoʻshinlarini Germaniya ichkarisiga suradi."
+        },
+        "1": {
+          "text": "Gitler rejimi Germaniya armiyasini tiklamasidan oʻn yil oldin keladi. U shafqatsiz va qisqa umrli boʻladi, mamlakat esa qoʻshnilari tomonidan boʻlib olinadi."
+        }
+      }
+    },
+    "beer-hall-open": {
+      "title": "Pivoxona gʻalabasi",
+      "subtitle": "Politsiya chetga chiqdi · Gitler 1923-yilda hokimiyatni oladi",
+      "epilogue": {
+        "0": {
+          "text": "Berlinga yurish Germaniyani fuqarolar urushiga tortadi. Rurni allaqachon egallab turgan Fransiya va Belgiya qoʻshinlarini Germaniya ichkarisiga suradi."
+        },
+        "1": {
+          "text": "Gitler rejimi Germaniya armiyasini tiklamasidan oʻn yil oldin keladi. U shafqatsiz va qisqa umrli boʻladi, mamlakat esa qoʻshnilari tomonidan boʻlib olinadi."
+        }
+      }
+    },
+    "generals": {
+      "title": "Generallar respublikasi",
+      "subtitle": "Hokimiyatni armiya oladi · natsistlar hech qachon hokimiyatga kelmaydi",
+      "epilogue": {
+        "0": {
+          "text": "Germaniyani harbiylar va amaldorlar boshqaradi. Gazetalar senzura qilinadi, kommunistlar qamaladi, ammo oʻlim lagerlari ham, bosqinchilik urushi ham yoʻq."
+        },
+        "1": {
+          "text": "1940-yillarda generallar hokimiyatni saylangan parlamentga qaytaradi, xuddi 1930-yillardagi bir qancha Yevropa diktaturalari oxir-oqibat qilganidek."
+        }
+      }
+    },
+    "generals-decree": {
+      "title": "Generallar respublikasi",
+      "subtitle": "Farmonlar bilan boshqaruv · hokimiyatni armiya oladi",
+      "epilogue": {
+        "0": {
+          "text": "Gitlersiz natsistlar hech qachon ommaviy harakatga aylanmaydi, ammo Respublika baribir halok boʻladi. Germaniyani yigirma yil davomida harbiylar va amaldorlar boshqaradi."
+        },
+        "1": {
+          "text": "Bu sovuq, erksiz mamlakat, lekin u jahon urushini boshlamaydi va oʻlim lagerlari qurmaydi."
+        }
+      }
+    },
+    "valkyrie": {
+      "title": "“Valkiriya” muvaffaqiyatli",
+      "subtitle": "Gitler 1944-yil 20-iyulda oʻldirildi · urush erta tugaydi",
+      "epilogue": {
+        "0": {
+          "text": "Yevropadagi urush taxminan sakkiz oy oldin tugaydi. Bizning tariximizda oʻsha soʻnggi oʻn oyda urushning oldingi barcha yillaridagidan koʻproq nemis askari halok boʻlgan, lagerlarda esa yuz minglab mahbuslar nobud boʻlgan."
+        },
+        "1": {
+          "text": "Shtaufenberg va uning safdoshlari Germaniyada urushni tugatishga uringan insonlar sifatida hurmat qilinadi, xuddi bizning tariximizdagidek, ammo bu yerda ular muvaffaqiyatga erishgan."
+        }
+      }
+    },
+    "himmler-reich": {
+      "title": "Gitlersiz Reyx",
+      "subtitle": "Bomba Gitlerni oʻldiradi · SS toʻntarishni bostiradi",
+      "epilogue": {
+        "0": {
+          "text": "Gimmler rejimi 1945-yil bahorigacha jang qiladi, keyin esa Germaniya xuddi bizning tariximizdagidek sharqdan va gʻarbdan bosib olinadi."
+        },
+        "1": {
+          "text": "Bomba buyruq beruvchini oʻzgartirdi, ammo urush oxirini emas. Rejim bitta odamdan iborat emas."
+        }
+      }
+    },
+    "downfall": {
+      "title": "Halokat",
+      "subtitle": "“Valkiriya” muvaffaqiyatsiz · urush 1945-yil mayigacha davom etadi",
+      "epilogue": {
+        "0": {
+          "text": "Urush yana oʻn oy davom etadi. Gitler 1945-yil 30-aprelda Berlindagi bunkerida oʻzini oʻldiradi, Germaniya esa bir haftadan keyin taslim boʻladi."
+        },
+        "1": {
+          "text": "Yevropadagi urush qirq million kishidan ortiq odamning umriga zomin boʻldi. Xolokostda olti million yahudiy oʻldirildi. Germaniya qirq besh yil boʻlinib qoldi."
+        },
+        "2": {
+          "text": "Veymar Respublikasini bitta odam vayron qilmadi. U har bir burilish nuqtasida Gitlerni toʻxtata oladiganlar buni qilmaslikni tanlagani uchun quladi."
+        }
+      }
+    }
+  }
+}

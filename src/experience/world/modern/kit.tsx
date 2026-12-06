@@ -1,4 +1,5 @@
 /* Shared scenery helpers for the 20th-century and future worlds (Weimar, Cold War, Future Earth). */
+/* eslint-disable react-refresh/only-export-components */
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';

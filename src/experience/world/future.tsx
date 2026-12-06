@@ -1,6 +1,6 @@
 /* Future Earth worlds: the Lagos summit behind the seawall (2100), Olympus Station on Mars
    (2150), the Swarm's station beside the Sun (2200) and the Galactic Council (3000). */
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '../types';
@@ -15,7 +15,7 @@ import { MushroomCloud } from './coldwar/props';
 const citizens = ['#e8e2d6', '#2f6d8a', '#d9a441', '#7a3a52', '#3e7a5a', '#c45a3a', '#4a4e6a'];
 
 /** Slowly spinning group (holograms, rings, collector swarms). */
-function Spin({ speed, axis = 'y', children, position, rotation }: { speed: number; axis?: 'x' | 'y' | 'z'; children: React.ReactNode; position?: Vec3; rotation?: Vec3 }) {
+function Spin({ speed, axis = 'y', children, position, rotation }: { speed: number; axis?: 'x' | 'y' | 'z'; children: ReactNode; position?: Vec3; rotation?: Vec3 }) {
     const ref = useRef<THREE.Group>(null);
     useFrame((_, dt) => { if (ref.current) ref.current.rotation[axis] += dt * speed; });
     return <group position={position} rotation={rotation}><group ref={ref}>{children}</group></group>;
