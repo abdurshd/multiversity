@@ -9,7 +9,7 @@ const keyFigures: Person[] = [
     born: 1732,
     died: 1799,
     description: 'Leader of the Continental Army and first President of the United States',
-    image: '/images/chapters/us-independence/people/george-washington.png'
+    image: '/images/chapters/us-independence/faces/george-washington.webp'
   },
   {
     id: 'benjamin-franklin',
@@ -18,7 +18,7 @@ const keyFigures: Person[] = [
     born: 1706,
     died: 1790,
     description: 'Diplomat who secured French alliance and helped draft the Declaration of Independence',
-    image: '/images/chapters/us-independence/people/benjamin-franklin.png'
+    image: '/images/chapters/us-independence/faces/benjamin-franklin.webp'
   },
   {
     id: 'king-george-iii',
@@ -27,7 +27,7 @@ const keyFigures: Person[] = [
     born: 1738,
     died: 1820,
     description: 'British monarch during the American Revolution',
-    image: '/images/chapters/us-independence/people/king-george-iii.png'
+    image: '/images/chapters/us-independence/faces/king-george-iii.webp'
   },
   {
     id: 'thomas-jefferson',
@@ -36,7 +36,7 @@ const keyFigures: Person[] = [
     born: 1743,
     died: 1826,
     description: 'Third President and primary author of the Declaration of Independence',
-    image: '/images/chapters/us-independence/people/thomas-jefferson.png'
+    image: '/images/chapters/us-independence/faces/thomas-jefferson.webp'
   }
 ];
 

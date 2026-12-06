@@ -9,7 +9,6 @@ const keyFigures: Person[] = [
         born: 1986,
         died: 2020,
         description: 'Warned the world and paid the ultimate price. 🩺',
-        image: '/images/chapters/covid-pandemic/people/dr-li-wenliang.png'
     },
     {
         id: 'anthony-fauci',
@@ -17,7 +16,6 @@ const keyFigures: Person[] = [
         role: 'The Doctor',
         born: 1940,
         description: 'Trusted science over politics. 🔬',
-        image: '/images/chapters/covid-pandemic/people/anthony-fauci.png'
     },
     {
         id: 'jacinda-ardern',
@@ -25,7 +23,6 @@ const keyFigures: Person[] = [
         role: 'The Leader',
         born: 1980,
         description: 'Proved that empathy constitutes strong leadership. 🇳🇿',
-        image: '/images/chapters/covid-pandemic/people/jacinda-ardern.png'
     }
 ];
 

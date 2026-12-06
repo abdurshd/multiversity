@@ -3,44 +3,44 @@
     "arrival": {
       "narration": {
         "0": {
-          "text": "PETROGRAD · 1917-yil sentabr. Monarxiya qulagan, ammo urush va ochlik davom etmoqda. Muvaqqat hukumat va sovetlar hokimiyat uchun raqobatlashmoqda."
+          "text": "Monarxiya quladi. Non yetishmayapti, urush davom etyapti. Muvaqqat hukumat ham, saylangan sovetlar ham boshqaruv huquqini talab qilmoqda."
         },
         "1": {
-          "text": "Siz qudratli Lenin emas, toʻqima bolshevik tuman vakilisiz. Aholini tinglang, taʼminot haqida kelishing, soʻng kim boshqarishini hal qiling. Barcha suhbatlar badiiylashtirilgan."
+          "text": "Siz bolsheviklarning tuman vakilisiz. Navbatdagilar nonni kim yetkazishini, u kelmasa kim javob berishini bilmoqchi."
         },
         "2": {
-          "text": "Tarixiy asos: Kornilov inqirozidan keyin Lenin qisqa muddatga boshqa sotsialistik partiyalar bilan murosani taklif qilgan. Tarmoqlanuvchi muzokaralarimiz roʻy bergan voqealar emas, toʻqima imkoniyatlardir."
+          "text": "Kornilov voqealaridan keyin Lenin boshqa sotsialistik partiyalar bilan murosani taklif qildi. Tumaningizda buning birinchi sinovi — raqiblar don keltirish uchun birga ishlay oladimi?"
         }
       }
     },
     "district": {
-      "prompt": "Qarordan avval tinglang. Pastdan yoki shahardan joyni tanlang.",
+      "prompt": "Muzokara oldidan tumanga nima kerakligini bilib oling.",
       "hotspots": {
         "lenin-bread": {
           "label": "Non navbati",
           "title": "Shior bilan qorin toʻymaydi",
-          "description": "Tarixiy vaziyat: urush davridagi taqchillik va inflyatsiya hukumatni zaiflashtirdi. Bu toʻqima ishchi yana bir vaʼda emas, ochiq taqsimot daftarini soʻraydi."
+          "description": "Nonvoyxonaning zaxirasi tugayapti. Bir ishchi navbatdagi vagon kelmasa, non taqsimotini kim tekshirishi mumkinligini soʻrayapti."
         },
         "lenin-rail": {
           "label": "Temiryoʻl dispetcheri",
           "title": "Petrogradni boqadigan yoʻl",
-          "description": "Tarixiy vaziyat: temiryoʻl ishchilari siyosiy kuch edi. Bu toʻqima tumanda vakillar saylangan qoʻmitalar yetkazib berishni tekshira olsa, don tashishga rozi."
+          "description": "Saylangan ishchi va mahalla vakillari yukni tekshira olsa, temiryoʻlchilar donni shaharga olib kirishga rozi."
         },
         "lenin-press": {
           "label": "Bosmaxona",
           "title": "Kim qarshi fikr bildira oladi?",
-          "description": "Tarixiy vaziyat: sotsialistik partiyalar urush, yer va hokimiyat borasida kelisha olmagan. Sovetlar bir partiya emas, saylangan kengashlar edi. Bizning zal turli yigʻilishlarni bitta makonga jamlaydi."
+          "description": "Bosmaxona ishchilari hokimiyat kimning qoʻliga oʻtishidan qatʼi nazar, tanqidiy maqolalar chiqarishni istaydi. Yangi hukumat bunga yoʻl qoʻyadimi?"
         },
         "lenin-council": {
           "label": "Muzokaraga kirish",
-          "title": "Vakolat cheksiz emas",
-          "description": "Toʻqima muzokarani boshlang. Har bir majburiyat keyingi ishonchga taʼsir qiladi. Avval boshqa joylarni koʻrishingiz mumkin; qaror uchun vaqt cheklovi yoʻq."
+          "title": "Kengash kutmoqda",
+          "description": "Muzokara oziq-ovqat, hokimiyat va muxolifat huquqi haqida. Hozirgi vaʼdalaringiz keyin kim sizni qoʻllashiga taʼsir qiladi."
         }
       }
     },
     "supply": {
-      "title": "01 / Hokimiyatdan avval non",
-      "prompt": "Toʻqima don poyezdi shahar tashqarisida kutmoqda. Temiryoʻl va mahalla vakillari nazoratni talab qiladi. Nimani vaʼda qilasiz?",
+      "title": "Avval non",
+      "prompt": "Don ortilgan poyezd Petrograd tashqarisida turibdi. Yukni yetkazishni kim nazorat qilishi kerak?",
       "options": {
         "ledger": {
           "label": "Qoʻshma taqsimot daftarini ochish",
@@ -59,27 +59,27 @@
     "ledger-result": {
       "narration": {
         "0": {
-          "text": "Toʻqima oqibat: dastlabki vagonlar qoʻshma nazoratda boʻshatiladi. Qoʻmita yolgʻiz hukmronlikni yoʻqotadi, ammo temiryoʻl vakillari muzokarada qoladi."
+          "text": "Birinchi vagon birgalikdagi tekshiruv ostida boʻshatiladi. Qoʻmita mustaqil qaror qilish vakolatining bir qismidan voz kechadi, temiryoʻl vakillari esa muzokarada qoladi."
         }
       }
     },
     "guards-result": {
       "narration": {
         "0": {
-          "text": "Toʻqima oqibat: don qoʻriqlov ostida keladi. Baʼzi temiryoʻl vakillari chiqib ketadi. Majburlash tashish muammosini hal qilib, qonuniylik muammosini tugʻdiradi."
+          "text": "Don qurolli soqchilar bilan keladi. Temiryoʻl vakillarining ayrimlari ketadi. Yukni oldingiz, ammo yoningizda qolishga tayyor odamlar kamaydi."
         }
       }
     },
     "defer-result": {
       "narration": {
         "0": {
-          "text": "Toʻqima oqibat: vazirlik chora vaʼda qiladi, ammo navbat uzayadi. Vakillaringiz kengashga taʼminot kelishuvisiz kiradi."
+          "text": "Vazirlik chora koʻrishga vaʼda beradi. Non navbati uzayadi. Siz Smolniyga don yetkazish boʻyicha kelishuvsiz borasiz."
         }
       }
     },
     "mandate": {
-      "title": "02 / Vakolat kimda?",
-      "prompt": "Oktabr yaqin. Lenin hokimiyatni olishni talab qiladi; sotsialistik raqiblar bir partiya hukmronligidan qoʻrqadi. Toʻqima konferensiyada uch xil yoʻl bor.",
+      "title": "Kim boshqarishi kerak?",
+      "prompt": "Lenin hokimiyatni oʻtkazishga chaqirmoqda. Boshqa sotsialistlar bir partiyali boshqaruvdan xavotirda. Siz kimni yoqlaysiz?",
       "options": {
         "plural": {
           "label": "Keng sotsialistik kelishuv tuzish",
@@ -98,27 +98,33 @@
     "plural-bridge": {
       "narration": {
         "0": {
-          "text": "Muqobil yoʻl: raqib sotsialist vakillar konferensiyamizda qoladi. Ular yangi hukumat tanqid qilinsa ham koʻp fikrlilik saqlanadimi, deb soʻraydi."
+          "text": "Boshqa sotsialistik vakillar muzokarada qoladi. Ular hukumatni tanqid qilganida ham gapirish huquqiga ega boʻlishini bilmoqchi."
         }
       }
     },
     "party-bridge": {
       "narration": {
         "0": {
-          "text": "Tarixiy asos: bolsheviklar boshchiligidagi kuchlar Petrogradning muhim nuqtalarini 24–25-oktabrda (Grigoriy taqvimida 6–7-noyabr) egalladi. Vakilimiz yangi hokimiyat chegaralari haqida toʻqima qarorga keladi."
+          "text": "6–7-noyabrda bolsheviklar boshchiligidagi kuchlar Petrogradning muhim nuqtalarini egalladi."
+        },
+        "1": {
+          "text": "Qoʻzgʻolonchilar poytaxtni nazoratga oldi. Saylangan Taʼsis majlisi ham boshqaruv huquqini talab qiladi."
         }
       }
     },
     "election-bridge": {
       "narration": {
         "0": {
-          "text": "Muqobil yoʻl: qoʻmitangiz saylovdan avval hokimiyatni olmaydi. Armiya tarqalmoqda, yer nizolari davom etmoqda; saylov bu inqirozlarni sehr bilan tugata olmaydi."
+          "text": "Qoʻmitangiz umumxalq saylovini kutadi. Ovozlar sanalgach, mamlakatni kim boshqarishi maʼlum boʻladi."
+        },
+        "1": {
+          "text": "Askarlar frontni tark etmoqda, yer talashlari esa avj olyapti. Kim saylovda yutsa ham, bu muammolar uning oldida turadi."
         }
       }
     },
     "plural-rights": {
-      "title": "03 / Qarshi chiqish huquqi",
-      "prompt": "Toʻqima gazeta qoʻmitangizni tanqid qilmoqda. Hamkorlar sizga ochiq qarshi chiqa oladimi?",
+      "title": "Qarshi fikr bildirish huquqi",
+      "prompt": "Gazeta qoʻmitangizni tanqid qildi. Hamkorlaringiz sizga ochiq qarshi chiqa oladimi?",
       "options": {
         "protect": {
           "label": "Ochiq bahs va saylovni kafolatlash",
@@ -131,26 +137,26 @@
       }
     },
     "party-rights": {
-      "title": "03 / Gʻalaba rozilik emas",
-      "prompt": "Yangi hokimiyat saylangan Taʼsis majlisi bilan toʻqnashadi. Tarixda u 1918-yil yanvarda tarqatilgan. Vakilingiz qaysi tamoyilni himoya qiladi?",
+      "title": "Yangi hukumatga kim qarshi chiqa oladi?",
+      "prompt": "Saylangan Taʼsis majlisi boshqaruv huquqini talab qilmoqda. Uning qaysi vakolatini tan olasiz?",
       "options": {
         "protect": {
           "label": "Mustaqil majlisni tan olish",
-          "description": "Muqobil: partiyangizni hokimiyatdan chetlatishi mumkin boʻlsa ham, raqib vakolatni tan oling."
+          "description": "Saylangan majlis partiyangizni hokimiyatdan chetlatishi mumkin boʻlsa ham, uning mustaqil vakolatini tan oling."
         },
         "dissolve": {
           "label": "Sovet hokimiyatini majlisdan ustun qoʻyish",
-          "description": "Tarqatishning tarixiy yoʻnalishiga ergashing. Raqib institutni yoʻqotish siyosiy tanlovni cheklaydi."
+          "description": "Bolshevik rahbariyati 1918-yil yanvarda qilganidek, majlisni tarqating va uning hokimiyat daʼvosiga chek qoʻying."
         }
       }
     },
     "election-rights": {
-      "title": "03 / Vaʼdaga sana kerak",
-      "prompt": "Toʻqima ittifoqingiz majburiy saylov vaʼdasi va favqulodda boshqaruv orasida tanlaydi.",
+      "title": "Vaʼdaga aniq sana kerak",
+      "prompt": "Saylov oʻtkazishga vaʼda berasizmi yoki favqulodda vaziyat tugaguncha uni kechiktirasizmi?",
       "options": {
         "protect": {
           "label": "Qoʻmitani saylovga boʻysundirish",
-          "description": "Natija va mustaqil nazoratni qabul qiling. Hamkorlik temiryoʻlchilarga munosabatingizga ham bogʻliq."
+          "description": "Ovoz berish natijasini va mustaqil nazoratni tan oling. Temiryoʻlchilar hamkorligi ularga avval qanday munosabatda boʻlganingizga bogʻliq."
         },
         "delay": {
           "label": "Tartib tiklanguncha kechiktirish",
@@ -161,7 +167,7 @@
     "reflection": {
       "narration": {
         "0": {
-          "text": "Qarorlaringiz bir asrni bashorat qilmaydi. Bu qisqa simulyatsiya bir rahbar tinchlikni kafolatlay olishini emas, rozilik, taʼminot va majburlashni tekshiradi. Yakun tarixiy voqelikni toʻqima natijangizdan ajratadi."
+          "text": "Kengash yakuniy qaroringizni eshitdi. Vakillar muzokaradan shu majburiyatlar bilan chiqadi."
         }
       }
     }
@@ -172,7 +178,7 @@
       "subtitle": "Muqobil tarix · hisobdor koalitsiya",
       "epilogue": {
         "0": {
-          "text": "Ochiq taʼminot kelishuvingiz koʻp fikrlilikka ishonch beradi. Bu toʻqima natijada raqib sotsialistlar oʻrinlari va erkin matbuotni saqlaydi. Urush, yer nizosi va ochlik qoladi; hamkorlik kafolatlangan jannat emas."
+          "text": "Non taqsimoti daftarini eʼlon qilganingiz hamkorlarga kelishuvga ishonish uchun asos berdi. Boshqa sotsialistlar oʻrinlarini saqlab qoldi, matbuot erkin qoldi. Ittifoq hali ochlik, urush va yer talashiga yechim topishi kerak."
         }
       }
     },
@@ -181,7 +187,7 @@
       "subtitle": "Muqobil tarix · saylov kelishuvi",
       "epilogue": {
         "0": {
-          "text": "Qoʻmitangiz ovoz soʻrashdan oldin nazoratni qabul qiladi. Toʻqima ittifoq majlisga boʻysunishgacha saqlanadi. Bu saylov fuqarolar urushini toʻxtatgan boʻlardi, degani emas."
+          "text": "Oziq-ovqat taʼminoti ustidan nazoratni boʻlishdingiz va ovoz berish natijasini tan olishga rozi boʻldingiz. Hamkorlaringiz kim boshqarishini saylovchilar hal qilguncha ittifoqda qoldi."
         }
       }
     },
@@ -190,16 +196,16 @@
       "subtitle": "Muqobil tarix · cheklangan gʻalaba",
       "epilogue": {
         "0": {
-          "text": "Qoʻzgʻolonni qoʻllab, uning gʻoliblariga qarshi tura oladigan institutni himoya qilasiz. Bu toʻqima murosa beqaror. Tarixda bolshevik rahbarlari Taʼsis majlisini 1918-yil yanvarda tarqatgan."
+          "text": "Qoʻzgʻolonni qoʻllab-quvvatladingiz, soʻng uning gʻoliblarini hokimiyatdan chetlatishi mumkin boʻlgan majlisni tan oldingiz. Endi hukumat oʻzi buyruq bera olmaydigan majlis oldida javob beradi."
         }
       }
     },
     "consolidation": {
       "title": "Raqib vakolatsiz hokimiyat",
-      "subtitle": "Tarixiy yoʻnalish · aynan takror emas",
+      "subtitle": "Tarixdagi yoʻl · majlis tarqatildi",
       "epilogue": {
         "0": {
-          "text": "Yakuniy tanlovingiz majlisni bostirishning tarixiy yoʻlidan boradi, ammo tuman muzokarasi toʻqima. Bolsheviklar fuqarolar urushi va qatagʻonlar orasida hokimiyatni mustahkamladi. Nazorat umumiy rozilik emas edi; majburlash ulkan insoniy talafot keltirdi."
+          "text": "Gʻoliblar Taʼsis majlisini tarqatdi. Fuqarolar urushi va qatagʻon kuchaygan sari ular hokimiyatni oʻz qoʻlida jamladi."
         }
       }
     },
@@ -208,7 +214,7 @@
       "subtitle": "Muqobil tarix · moʻrt kelishuv",
       "epilogue": {
         "0": {
-          "text": "Toʻqima kelishuvingiz vaʼdalarni usullar bilan moslashtira olmaydi. Senzura, majburlash yoki hal qilinmagan taʼminot hamkorlarni kafolatlarga ishonishdan qaytaradi. Hech bir natija diktaturani muqarrar qilmaydi; institutlar haqidagi tanlov hamon muhim."
+          "text": "Vaʼdalarni amalga oshirish uchun qoʻmitangizga hamkorlar kerak. Kelishuvni ishlata oladigan odamlar endi u oʻz manfaatlarini himoya qilishiga ishonmayapti."
         }
       }
     }
@@ -216,27 +222,63 @@
   "title": "Petrograd: vaʼdaning ogʻirligi",
   "era": "Petrograd · 1917-yil sentabr – 1918-yil yanvar",
   "ui": {
-    "note": "BADIIYLASHTIRILGAN MUZOKARA · Kirishdan keyingi qarorlar farazdir.",
-    "places": "Tuman maʼlumotlari",
+    "enter": "Petrogradga kirish",
+    "next": "Davom etish",
+    "seeEnding": "Natijani koʻrish",
+    "places": "Petrograd tumani",
     "back": "Tumanga qaytish",
     "continue": "Muzokarani boshlash",
-    "hint": "Aylantirish uchun suring · Ikki barmoq bilan yaqinlashtiring · Joyni bosing",
-    "confirm": "Bu qarorni tasdiqlash",
+    "confirm": "Qarorni tasdiqlash",
     "cancel": "Qayta oʻylash",
-    "commitments": "Majburiyatlaringiz",
-    "empty": "Hali majburiyat yoʻq",
-    "accountable": "Taʼminotning qoʻshma nazorati",
-    "coerced": "Temiryoʻl idorasi egallangan",
-    "deferred": "Taʼminot vazirlikka topshirilgan",
-    "plural": "Koʻp fikrli sotsialistik hukumat",
-    "party": "Bolshevik qoʻzgʻoloni qoʻllangan",
-    "election": "Milliy saylov vakolati",
-    "fallback": "Bu qurilmada 3D ishlamaydi. Hikoya va muzokaralarni davom ettirish mumkin."
+    "commitments": "Qarorlaringiz",
+    "rewindTo": "Qaytish · {{choice}}",
+    "restart": "Qayta oʻynash",
+    "outcomes": "Boshqa yakunlar va qaytish yoʻllari",
+    "historical": "Tarixdagi yoʻl",
+    "visited": "Xabar oʻqildi",
+    "start": "Siz bolsheviklarning tuman vakilisiz. Shaharga nima kerakligini bilib oling va qaysi vakolatlarni boʻlishishga tayyor ekaningizni hal qiling.",
+    "scenes": {
+      "arrival": [
+        "Petrograd · 1917-yil sentabr",
+        "Non navbati",
+        "Murosa taklifi"
+      ],
+      "ledger-result": [
+        "Vokzal · Birgalikdagi nazorat"
+      ],
+      "guards-result": [
+        "Vokzal · Qurolli soqchilar"
+      ],
+      "defer-result": [
+        "Nonvoyxona · Navbat davom etmoqda"
+      ],
+      "plural-bridge": [
+        "Smolniy · Vakillar muzokarada qoladi"
+      ],
+      "party-bridge": [
+        "Petrograd · 1917-yil 6–7-noyabr",
+        "Smolniy · Qoʻzgʻolondan keyin"
+      ],
+      "election-bridge": [
+        "Smolniy · Saylovni kutish qarori",
+        "Smolniy tashqarisi · Urush va yer"
+      ],
+      "reflection": [
+        "Smolniy · Qayd etilgan qarorlar"
+      ]
+    },
+    "marks": {
+      "coalition": "Muxolifat oʻrinlarini saqlab qoldi",
+      "assembly": "Qoʻmita qarorni saylovchilarga havola qiladi",
+      "limited": "Majlis vakolatlarini saqlab qoldi",
+      "consolidation": "Majlis tarqatib yuborildi",
+      "brittle": "Kelishuv tarafdorlarini yoʻqotdi"
+    }
   },
   "characters": {
     "lenin": {
       "name": "Vladimir Lenin",
-      "role": "Bolshevik rahbari · tasvir, iqtibos emas"
+      "role": "Bolsheviklar yetakchisi"
     }
   }
 }

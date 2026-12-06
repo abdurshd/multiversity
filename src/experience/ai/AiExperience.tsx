@@ -21,6 +21,7 @@ import {
   advanceAiScene,
   chooseAiOption,
   finishAiReview,
+  getRecoveryProgress,
   reviewAiStation,
   useAiView,
 } from "./state";
@@ -71,6 +72,7 @@ const stages: Record<string, number> = {
   accountability: 5,
   end: 5,
 };
+const repairStatus = ["open", "paused", "unverified"];
 
 export default function AiExperience() {
   const { t, i18n } = useTranslation("experience-ai-revolution");
@@ -83,13 +85,11 @@ export default function AiExperience() {
   const { reduced, setReduced } = useReducedMotion();
   const [selected, setSelected] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const panel = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const previousKey = useRef("");
   const initialized = useRef(false);
   const userDisabledScene = useRef(textOnly);
   userDisabledScene.current = textOnly;
-  const env = useRef("ai-campus");
-  if (beat && beat.kind !== "ending") env.current = beat.environment;
   const tr = (key: string) => t(`ui.${key}`);
 
   useEffect(() => {
@@ -139,10 +139,73 @@ export default function AiExperience() {
       ? beat.options.find((o) => `${beat.id}:${o.id}` === selected)
       : null;
   const stage = stages[state.beatId] ?? 1;
+  const inRecovery = beat?.id === "recovery-check";
+  const progress = getRecoveryProgress(state.visitedHotspots);
+  const done =
+    active && state.visitedHotspots.includes(`${beat?.id}:${active.id}`);
+  const optionalStations =
+    beat?.kind === "explore" &&
+    beat.hotspots.some(
+      (h) => !state.visitedHotspots.includes(`${beat.id}:${h.id}`),
+    );
+  const offline = state.flags.includes("hold");
+  const ending = state.ending;
+  const recoveryRecord = ending
+    ? aiScenarioBeat(state.script.beats["recovery-check"], state.flags, t)
+    : null;
+  const environment =
+    state.phase === "ending"
+      ? ending?.id === "hold" || ending?.id === "exposure"
+        ? "ai-datacenter"
+        : "ai-control"
+      : beat && beat.kind !== "ending"
+        ? beat.environment
+        : "ai-campus";
   const failScene = () => {
     setSceneFailed(true);
     setTextOnly(true);
   };
+  const confirmChoice = () => {
+    if (beat?.kind === "choice" && choice) chooseAiOption(beat.id, choice.id);
+    setSelected(null);
+  };
+  const start = (replay = false) => {
+    setSelected(null);
+    if (replay) state.reset();
+    else state.begin();
+  };
+  const advance =
+    state.phase === "loading"
+      ? { label: tr("begin"), action: () => start() }
+      : ending && state.phase === "ending"
+        ? { label: tr("replay"), action: () => start(true) }
+        : state.phase === "cinematic" && beat?.kind === "cinematic"
+          ? {
+              label: tr("next"),
+              action: () => advanceAiScene(beat.id, state.narrationIndex),
+            }
+          : state.phase === "choice" && beat?.kind === "choice"
+            ? { label: tr("commit"), action: confirmChoice, disabled: !choice }
+            : state.phase === "explore" && beat?.kind === "explore"
+              ? active
+                ? {
+                    label: tr(
+                      done ? "back" : inRecovery ? "execute" : "record",
+                    ),
+                    action: () =>
+                      done
+                        ? state.openHotspot(null)
+                        : acknowledgeAiStation(beat.id, active.id),
+                  }
+                : {
+                    label: tr(
+                      inRecovery && progress < 3
+                        ? "continueIncomplete"
+                        : "continue",
+                    ),
+                    action: () => finishAiReview(beat.id),
+                  }
+              : null;
   const facts = state.flags.filter((f) =>
     [
       "tested-language",
@@ -152,6 +215,7 @@ export default function AiExperience() {
       "hold",
       "wide",
       "rollback",
+      "recovery-verified",
       "isolate",
       "continue",
       "accountable",
@@ -160,7 +224,11 @@ export default function AiExperience() {
   );
 
   return (
-    <div className="ai-experience">
+    <div
+      className="ai-experience"
+      lang={i18n.resolvedLanguage}
+      data-phase={state.phase}
+    >
       <div className="ai-scene" aria-hidden="true">
         {!textOnly && !sceneFailed && (
           <SceneBoundary onFailure={failScene}>
@@ -187,8 +255,13 @@ export default function AiExperience() {
               }
             >
               <Suspense fallback={null}>
-                <AiWorld environment={env.current} />
-                <AiCamera reducedMotion={reduced} />
+                <AiWorld
+                  environment={environment}
+                  beat={beat}
+                  preview={choice?.id}
+                  reducedMotion={reduced}
+                />
+                <AiCamera reducedMotion={reduced} preview={choice?.id} />
               </Suspense>
             </Canvas>
           </SceneBoundary>
@@ -224,249 +297,280 @@ export default function AiExperience() {
       </header>
       {state.phase !== "loading" && (
         <div className="ai-stage" aria-label={tr("progress")}>
-          <span>0{stage} / 05</span>
-          <span>{tr(`stages.${stage}`)}</span>
-          <div>
-            {[1, 2, 3, 4, 5].map((n) => (
-              <i key={n} className={n <= stage ? "on" : ""} />
-            ))}
-          </div>
+          <span>
+            {tr(stage === 4 && offline ? "offlineStage" : `stages.${stage}`)}
+          </span>
         </div>
       )}
       <section
-        ref={panel}
-        className={`ai-panel ${state.phase === "loading" || state.phase === "ending" ? "ai-panel-wide" : ""}`}
+        className="ai-panel"
+        data-beat={beat?.id}
         aria-label={tr("reviewDesk")}
       >
-        {state.phase === "loading" && (
-          <>
-            <p className="ai-eyebrow">{state.script.era}</p>
-            <h1 ref={heading} tabIndex={-1}>
-              {state.script.title}
-            </h1>
-            <p>{tr("intro")}</p>
-            <div className="ai-facts">
-              <span>{tr("duration")}</span>
-              <span>{tr("noTimer")}</span>
-              <span>{tr("endings")}</span>
-            </div>
-            <p className="ai-muted">{tr("controls")}</p>
-            <button
-              className="ai-primary"
-              onClick={() => {
-                setSelected(null);
-                state.begin();
-              }}
-            >
-              {tr("begin")} →
-            </button>
-          </>
-        )}
-        {state.phase === "cinematic" && beat?.kind === "cinematic" && (
-          <>
-            <p className="ai-eyebrow">
-              {beat.narration[state.narrationIndex]?.speaker}
-            </p>
-            <h2 ref={heading} tabIndex={-1} className="ai-narration">
-              {beat.narration[state.narrationIndex]?.text}
-            </h2>
-            <div className="ai-actions">
-              <button
-                className="ai-primary"
-                onClick={() => advanceAiScene(beat.id, state.narrationIndex)}
-              >
-                {tr("next")} →
-              </button>
-              <button
-                onClick={() =>
-                  advanceAiScene(beat.id, state.narrationIndex, true)
-                }
-              >
-                {tr("skip")}
-              </button>
-            </div>
-          </>
-        )}
-        {state.phase === "explore" && beat?.kind === "explore" && (
-          <>
-            <p className="ai-eyebrow">
-              {tr(beat.id === "recovery-check" ? "checklist" : "evidence")}
-            </p>
-            <h2 ref={heading} tabIndex={-1}>
-              {active ? active.title : beat.prompt}
-            </h2>
-            {active ? (
-              <>
-                <p>{active.description}</p>
-                <div className="ai-actions">
-                  <button
-                    className="ai-primary"
-                    onClick={() => acknowledgeAiStation(beat.id, active.id)}
-                  >
-                    {tr(beat.id === "recovery-check" ? "execute" : "record")} ✓
-                  </button>
-                  <button onClick={() => state.openHotspot(null)}>
-                    {tr("back")}
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <ol className="ai-stations">
-                  {beat.hotspots.map((h, index) => {
-                    const done = state.visitedHotspots.includes(
-                      `${beat.id}:${h.id}`,
-                    );
-                    const locked =
-                      beat.id === "recovery-check" &&
-                      beat.hotspots
-                        .slice(0, index)
-                        .some(
-                          (prior) =>
-                            !state.visitedHotspots.includes(
-                              `${beat.id}:${prior.id}`,
-                            ),
-                        );
-                    return (
-                      <li key={h.id}>
-                        <button
-                          disabled={locked}
-                          onClick={() => reviewAiStation(beat.id, h.id)}
-                        >
-                          <span className="ai-station-number">
-                            {done ? "✓" : index + 1}
-                          </span>
-                          <span>{h.label}</span>
-                          <span className="ai-muted">
-                            {tr(
-                              done ? "reviewed" : locked ? "locked" : "inspect",
-                            )}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ol>
-                <p className="ai-muted" role="status">
-                  {t("ui.reviewCount", {
-                    count: beat.hotspots.filter((h) =>
-                      state.visitedHotspots.includes(`${beat.id}:${h.id}`),
-                    ).length,
-                  })}
-                </p>
-                <button
-                  className="ai-primary"
-                  onClick={() => finishAiReview(beat.id)}
+        <div className="ai-panel-body" ref={panel}>
+          {state.phase === "loading" && (
+            <>
+              <p className="ai-eyebrow">{state.script.era}</p>
+              <h1 ref={heading} tabIndex={-1}>
+                {state.script.title}
+              </h1>
+              <p>{tr("intro")}</p>
+              <p className="ai-muted">{tr("controls")}</p>
+            </>
+          )}
+          {state.phase === "cinematic" && beat?.kind === "cinematic" && (
+            <>
+              <p className="ai-eyebrow">
+                {beat.narration[state.narrationIndex]?.speaker}
+              </p>
+              <h2 ref={heading} tabIndex={-1} className="ai-narration">
+                {beat.narration[state.narrationIndex]?.text}
+              </h2>
+            </>
+          )}
+          {state.phase === "explore" && beat?.kind === "explore" && (
+            <>
+              <p className="ai-eyebrow">
+                {tr(inRecovery ? "checklist" : "evidence")}
+              </p>
+              <h2 ref={heading} tabIndex={-1}>
+                {active ? active.title : beat.prompt}
+              </h2>
+              {active ? (
+                <p
+                  role={inRecovery ? "status" : undefined}
+                  className={done && inRecovery ? "ai-confirmed" : undefined}
                 >
-                  {tr("continue")} →
-                </button>
-              </>
-            )}
-          </>
-        )}
-        {state.phase === "choice" && beat?.kind === "choice" && (
-          <>
-            <p className="ai-eyebrow">{tr("decision")}</p>
-            <h2 ref={heading} tabIndex={-1}>
-              {beat.title}
-            </h2>
-            <p>{beat.prompt}</p>
-            {beat.id === "release" && (
-              <div className="ai-test-results">
-                <h3>{tr("results")}</h3>
-                {["language", "permissions", "recovery"].map((test) => (
-                  <p key={test}>
-                    {tr(
-                      `tests.${test}.${state.flags.includes(`tested-${test}`) ? "known" : "unknown"}`,
-                    )}
-                  </p>
+                  {inRecovery && done
+                    ? tr(
+                        `recovery.${offline ? "drill" : "live"}.${active.id}.after`,
+                      )
+                    : active.description}
+                </p>
+              ) : (
+                <>
+                  <ul className="ai-stations">
+                    {beat.hotspots.map((h, index) => {
+                      const recorded = state.visitedHotspots.includes(
+                        `${beat.id}:${h.id}`,
+                      );
+                      const locked = inRecovery && index > progress;
+                      return (
+                        <li key={h.id}>
+                          <button
+                            disabled={locked}
+                            onClick={() => reviewAiStation(beat.id, h.id)}
+                          >
+                            <span
+                              className="ai-station-symbol"
+                              aria-hidden="true"
+                            >
+                              {recorded ? "✓" : locked ? "▫" : "◇"}
+                            </span>
+                            <span>{h.label}</span>
+                            <span className="ai-muted">
+                              {tr(
+                                recorded
+                                  ? inRecovery
+                                    ? "executed"
+                                    : "reviewed"
+                                  : locked
+                                    ? "locked"
+                                    : inRecovery
+                                      ? "ready"
+                                      : "inspect",
+                              )}
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {optionalStations && (
+                    <p className="ai-muted" role="status">
+                      {tr(inRecovery ? "recoveryOptional" : "evidenceOptional")}
+                    </p>
+                  )}
+                </>
+              )}
+            </>
+          )}
+          {state.phase === "choice" && beat?.kind === "choice" && (
+            <>
+              <h2 ref={heading} tabIndex={-1}>
+                {beat.title}
+              </h2>
+              <p className="ai-choice-prompt">{beat.prompt}</p>
+              <div className="ai-choices" role="group" aria-label={beat.title}>
+                {beat.options.map((o) => (
+                  <button
+                    aria-pressed={choice?.id === o.id}
+                    key={o.id}
+                    onClick={() => setSelected(`${beat.id}:${o.id}`)}
+                  >
+                    <span className="ai-option-mark" aria-hidden="true" />
+                    <strong>{o.label}</strong>
+                  </button>
                 ))}
               </div>
-            )}
-            <div className="ai-choices" role="group" aria-label={beat.title}>
-              {beat.options.map((o) => (
-                <button
-                  aria-pressed={choice?.id === o.id}
-                  key={o.id}
-                  onClick={() => setSelected(`${beat.id}:${o.id}`)}
-                >
-                  <span className="ai-option-mark">{o.icon}</span>
-                  <span>
-                    <strong>{o.label}</strong>
-                    <small>{o.description}</small>
-                  </span>
-                </button>
+              {choice && (
+                <p className="ai-choice-detail" role="status">
+                  {choice.description}
+                </p>
+              )}
+              {(beat.id === "evaluation" || beat.id === "release") && (
+                <div className="ai-test-results">
+                  <h3>{tr("results")}</h3>
+                  <ul>
+                    {["language", "permissions", "recovery"].map((test) => {
+                      const funded = (
+                        beat.id === "evaluation" ? choice?.flags : state.flags
+                      )?.includes(`tested-${test}`);
+                      return (
+                        <li key={test}>
+                          <span>{tr(`tests.${test}.label`)}</span>
+                          <span data-funded={funded || undefined}>
+                            {tr(
+                              beat.id === "evaluation"
+                                ? !choice
+                                  ? "pending"
+                                  : funded
+                                    ? "funded"
+                                    : "omitted"
+                                : `tests.${test}.${funded ? "finding" : "gap"}`,
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+            </>
+          )}
+          {state.phase === "ending" && ending && (
+            <>
+              <p className="ai-eyebrow">{tr("debrief")}</p>
+              <h1 ref={heading} tabIndex={-1}>
+                {ending.title}
+              </h1>
+              <p className="ai-subtitle" style={{ color: ending.color }}>
+                {ending.subtitle}
+              </p>
+              {ending.id === "repair" && (
+                <ul className="ai-causal-record">
+                  {state.flags.includes("wide") && <li>{tr("repair.wide")}</li>}
+                  {state.flags.includes("isolate") && (
+                    <li>{tr("repair.isolate")}</li>
+                  )}
+                  {state.flags.includes("rollback") && progress < 3 && (
+                    <li>{tr(`repair.${repairStatus[progress]}`)}</li>
+                  )}
+                  {progress === 3 &&
+                    !state.flags.includes("tested-recovery") && (
+                      <li>{tr("repair.unrehearsed")}</li>
+                    )}
+                </ul>
+              )}
+              {ending.id === "hold" &&
+                (state.flags.includes("continue") ||
+                  (state.flags.includes("rollback") && progress < 3)) && (
+                  <p className="ai-choice-detail">
+                    {tr(
+                      state.flags.includes("continue")
+                        ? "holdResult.ongoing"
+                        : "holdResult.pending",
+                    )}
+                  </p>
+                )}
+              {ending.epilogue.map((line, index) => (
+                <p key={index}>{line.text}</p>
               ))}
-            </div>
+              {state.flags.includes("rollback") &&
+                recoveryRecord?.kind === "explore" && (
+                  <ul
+                    className="ai-recovery-receipt"
+                    aria-label={tr("checklist")}
+                  >
+                    {recoveryRecord.hotspots.map((step, index) => (
+                      <li key={step.id}>
+                        <span>{step.label}</span>
+                        <span data-executed={index < progress || undefined}>
+                          {tr(index < progress ? "executed" : "notExecuted")}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              <details className="ai-ending-record">
+                <summary>{tr("recordTitle")}</summary>
+                <ul className="ai-run-record">
+                  {facts.map((flag) => (
+                    <li key={flag}>{tr(`flags.${flag}`)}</li>
+                  ))}
+                </ul>
+                {["evidence", "incident"].map((id) => {
+                  const reviewed = aiScenarioBeat(
+                    state.script?.beats[id] ?? null,
+                    state.flags,
+                    t,
+                  );
+                  if (reviewed?.kind !== "explore") return null;
+                  const missing = reviewed.hotspots.filter(
+                    (h) => !state.visitedHotspots.includes(`${id}:${h.id}`),
+                  );
+                  if (!missing.length) return null;
+                  return (
+                    <p className="ai-muted" key={id}>
+                      {tr("unread")} {missing.map((h) => h.label).join(" · ")}
+                    </p>
+                  );
+                })}
+                {["language", "permissions", "recovery"]
+                  .filter((test) => !state.flags.includes(`tested-${test}`))
+                  .map((test) => (
+                    <p className="ai-muted" key={test}>
+                      {tr(`tests.${test}.unknown`)}
+                    </p>
+                  ))}
+                <p className="ai-muted">
+                  {tr("sourceNote")}{" "}
+                  <a
+                    href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    NIST AI RMF 1.0 ↗
+                  </a>
+                </p>
+              </details>
+            </>
+          )}
+        </div>
+        {advance && (
+          <div className="ai-panel-footer">
+            {active && !done && (
+              <button
+                className="ai-back"
+                onClick={() => state.openHotspot(null)}
+              >
+                {tr("back")}
+              </button>
+            )}
             <button
               className="ai-primary"
-              disabled={!choice}
-              onClick={() => {
-                if (choice) chooseAiOption(beat.id, choice.id);
-                setSelected(null);
-              }}
+              onClick={advance.action}
+              disabled={advance.disabled}
             >
-              {tr("commit")} →
+              {advance.label}{" "}
+              <span aria-hidden="true">{ending ? "↶" : "→"}</span>
             </button>
-          </>
-        )}
-        {state.phase === "ending" && state.ending && (
-          <>
-            <p className="ai-eyebrow">
-              {tr("debrief")} · {tr("fiction")}
-            </p>
-            <h1 ref={heading} tabIndex={-1}>
-              {state.ending.title}
-            </h1>
-            <p className="ai-subtitle">{state.ending.subtitle}</p>
-            {state.ending.epilogue.map((line, index) => (
-              <p key={index}>{line.text}</p>
-            ))}
-            <h2>{tr("recordTitle")}</h2>
-            <ul className="ai-run-record">
-              {facts.map((flag) => (
-                <li key={flag}>{tr(`flags.${flag}`)}</li>
-              ))}
-            </ul>
-            <div className="ai-test-results">
-              <h2>{tr("uncertainty")}</h2>
-              {["language", "permissions", "recovery"]
-                .filter((test) => !state.flags.includes(`tested-${test}`))
-                .map((test) => (
-                  <p key={test}>{tr(`tests.${test}.unknown`)}</p>
-                ))}
-            </div>
-            <p className="ai-notice">{tr("reflection")}</p>
-            <p className="ai-muted">
-              {tr("sourceNote")}{" "}
-              <a
-                href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                NIST AI RMF 1.0 ↗
-              </a>
-            </p>
-            <div className="ai-actions">
-              <button
-                className="ai-primary"
-                onClick={() => {
-                  setSelected(null);
-                  state.reset();
-                }}
-              >
-                {tr("replay")} ↶
-              </button>
-              <Link to="/chapters/ai-revolution">{tr("chapter")}</Link>
-            </div>
-          </>
+          </div>
         )}
       </section>
       {facts.length > 0 && state.phase !== "ending" && (
         <details className="ai-ledger">
-          <summary>
-            {tr("recordTitle")} · {facts.length}
-          </summary>
+          <summary>{tr("recordTitle")}</summary>
           <ul>
             {facts.map((flag) => (
               <li key={flag}>{tr(`flags.${flag}`)}</li>

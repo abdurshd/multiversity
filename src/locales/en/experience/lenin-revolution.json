@@ -3,44 +3,44 @@
     "arrival": {
       "narration": {
         "0": {
-          "text": "PETROGRAD · September 1917. The monarchy has fallen, but war and hunger endure. The Provisional Government and the soviets compete for authority."
+          "text": "The monarchy has fallen. Bread is scarce, the war goes on, and the Provisional Government and elected soviets both claim the right to govern."
         },
         "1": {
-          "text": "You guide a fictional Bolshevik district delegate, not an all-powerful Lenin. Listen to residents, bargain over supplies, then decide who may govern. All dialogue is dramatized."
+          "text": "You are a Bolshevik district delegate. The people in this line want to know who will deliver bread and who will answer if it fails to arrive."
         },
         "2": {
-          "text": "Historical anchor: after the Kornilov crisis, Lenin briefly proposed a compromise with other socialist parties. Our branching negotiations are invented possibilities, not events that happened."
+          "text": "After the Kornilov crisis, Lenin briefly proposed a compromise with other socialist parties. In your district, the first test is whether rivals can work together to bring in grain."
         }
       }
     },
     "district": {
-      "prompt": "Listen before you decide. Select a place below or in the city.",
+      "prompt": "What does the district need before you can bargain?",
       "hotspots": {
         "lenin-bread": {
           "label": "Bread queue",
           "title": "A city cannot eat a slogan",
-          "description": "Historical context: wartime shortages and inflation helped undermine the government. This fictional worker asks for a published ration ledger, not another promise."
+          "description": "The bakery is running short. A worker asks who can check the rations if another wagon fails to arrive."
         },
         "lenin-rail": {
           "label": "Railway dispatch",
           "title": "The line that feeds Petrograd",
-          "description": "Historical context: rail workers were a political force. In this fictional district, railway delegates will move grain if elected committees can inspect deliveries."
+          "description": "The dispatch crew will move the grain if elected workers and residents can inspect what reaches the city."
         },
         "lenin-press": {
           "label": "Printing room",
           "title": "Who may disagree?",
-          "description": "Historical context: socialist parties disagreed over war, land and power. Soviets were elected councils, not a single party. Our council room compresses different meetings into one setting."
+          "description": "The printers want to keep publishing criticism whoever takes power. Will the next government let them?"
         },
         "lenin-council": {
           "label": "Enter negotiations",
-          "title": "A mandate, not a blank cheque",
-          "description": "Begin the fictional negotiation. Each commitment changes who will trust you later. You can inspect the other locations first; no timer forces a decision."
+          "title": "The council is waiting",
+          "description": "Supply, authority and the right to oppose are on the table. What you promise here will affect who stands with you later."
         }
       }
     },
     "supply": {
-      "title": "01 / Bread before power",
-      "prompt": "A fictional grain train waits outside the city. Railway and neighbourhood delegates demand oversight. What can you promise?",
+      "title": "Bread before power",
+      "prompt": "A grain train waits outside Petrograd. Who should control its delivery?",
       "options": {
         "ledger": {
           "label": "Publish a joint ration ledger",
@@ -59,27 +59,27 @@
     "ledger-result": {
       "narration": {
         "0": {
-          "text": "Invented consequence: the first wagons unload under joint inspection. Your committee has less unilateral power, but railway delegates agree to stay at the negotiating table."
+          "text": "The first wagon unloads under joint inspection. Your committee gives up some control, and railway delegates stay at the table."
         }
       }
     },
     "guards-result": {
       "narration": {
         "0": {
-          "text": "Invented consequence: grain arrives under guard. Some railway delegates withdraw. Coercion solves a dispatch problem while creating a legitimacy problem."
+          "text": "Grain arrives under guard. Some railway delegates leave. You have the delivery and fewer people willing to stand with you."
         }
       }
     },
     "defer-result": {
       "narration": {
         "0": {
-          "text": "Invented consequence: the ministry promises action, but the queue lengthens. Your delegation enters the council without a supply agreement."
+          "text": "The ministry promises action. The bread line grows, and you go to Smolny without a delivery agreement."
         }
       }
     },
     "mandate": {
-      "title": "02 / Who holds the mandate?",
-      "prompt": "October approaches. Lenin urges a transfer of power; socialist rivals fear one-party rule. This fictional conference can pursue three incompatible strategies.",
+      "title": "Who should govern?",
+      "prompt": "Lenin calls for a transfer of power. Socialist rivals fear one-party rule. Whose authority will you back?",
       "options": {
         "plural": {
           "label": "Build a broad socialist agreement",
@@ -98,27 +98,33 @@
     "plural-bridge": {
       "narration": {
         "0": {
-          "text": "Counterfactual branch: rival socialist delegates remain in our conference. They ask whether a promise of pluralism survives criticism of the new government."
+          "text": "The other socialist delegates stay. They want to know whether they will still have a voice when they criticize the government."
         }
       }
     },
     "party-bridge": {
       "narration": {
         "0": {
-          "text": "Historical anchor: Bolshevik-led forces took key points in Petrograd on 24–25 October (6–7 November, Gregorian). Our delegate now confronts an invented choice about limits on the new power."
+          "text": "On 6–7 November, Bolshevik-led forces took key sites across Petrograd."
+        },
+        "1": {
+          "text": "The uprising has won control of the capital. The elected assembly will still claim the right to govern."
         }
       }
     },
     "election-bridge": {
       "narration": {
         "0": {
-          "text": "Counterfactual branch: your committee refuses to take power before an election. The army is disintegrating and land disputes continue; a ballot cannot magically end either crisis."
+          "text": "Your committee will wait for a national vote. The ballot box settles who may govern once the votes are counted."
+        },
+        "1": {
+          "text": "Outside, soldiers are leaving the front and disputes over land are spreading. Those problems will be waiting for whoever wins."
         }
       }
     },
     "plural-rights": {
-      "title": "03 / The right to oppose",
-      "prompt": "A fictional newspaper attacks your committee. Will coalition partners be able to challenge you publicly?",
+      "title": "The right to oppose",
+      "prompt": "A newspaper attacks your committee. Can your partners challenge you publicly?",
       "options": {
         "protect": {
           "label": "Guarantee open debate and elections",
@@ -131,22 +137,22 @@
       }
     },
     "party-rights": {
-      "title": "03 / Victory is not consent",
-      "prompt": "The new authorities face rival claims from the elected Constituent Assembly. In history it was dispersed in January 1918. What principle will your delegate defend?",
+      "title": "Who can challenge the new government?",
+      "prompt": "The elected Constituent Assembly claims the right to govern. What will you concede to it?",
       "options": {
         "protect": {
           "label": "Accept an independent assembly",
-          "description": "Counterfactual: accept a rival mandate, even if it can remove your party from office."
+          "description": "Let the elected assembly challenge your party, even if it can remove you from office."
         },
         "dissolve": {
           "label": "Place soviet power above the assembly",
-          "description": "Follow the historical direction of dissolution. Eliminating a rival institution restricts political choice."
+          "description": "Disperse the assembly and end its claim to power, as the Bolshevik leadership did in January 1918."
         }
       }
     },
     "election-rights": {
-      "title": "03 / A promise needs a date",
-      "prompt": "Your fictional alliance must choose between a binding election commitment and emergency rule.",
+      "title": "A promise needs a date",
+      "prompt": "Will you commit to the election or put it off until the emergency passes?",
       "options": {
         "protect": {
           "label": "Bind the committee to the vote",
@@ -161,7 +167,7 @@
     "reflection": {
       "narration": {
         "0": {
-          "text": "Your decisions cannot predict a century. This short simulation tests consent, supply and coercion, not whether one leader could guarantee peace. The ending separates the historical record from your invented outcome."
+          "text": "The council has heard your final decision. These are the commitments the other delegates will take away."
         }
       }
     }
@@ -172,7 +178,7 @@
       "subtitle": "Counterfactual · accountable coalition",
       "epilogue": {
         "0": {
-          "text": "Your published supply agreement makes pluralism credible. In this invented outcome, rival socialists keep seats and a free press. War, land conflict and hunger remain; cooperation is a practice, not a guaranteed utopia."
+          "text": "Publishing the ration ledger gives your partners a reason to trust the agreement. Rival socialists keep their seats and the press stays open while the coalition faces hunger, war and land disputes."
         }
       }
     },
@@ -181,7 +187,7 @@
       "subtitle": "Counterfactual · an electoral bargain",
       "epilogue": {
         "0": {
-          "text": "Your committee accepts oversight before asking for votes. The fictional alliance survives long enough to submit to an assembly. This does not prove that elections would have prevented civil war."
+          "text": "You shared control of food deliveries and agreed to accept the vote. Your partners stay long enough for voters to decide who will govern."
         }
       }
     },
@@ -190,16 +196,16 @@
       "subtitle": "Counterfactual · a constrained victory",
       "epilogue": {
         "0": {
-          "text": "After supporting the uprising, you defend an institution that can challenge its victors. This invented compromise is precarious. Historical Bolshevik leaders instead dispersed the Constituent Assembly in January 1918."
+          "text": "You supported the uprising, then recognized an assembly that could remove its victors from office. The new government must answer to an institution it cannot command."
         }
       }
     },
     "consolidation": {
       "title": "Power without a rival mandate",
-      "subtitle": "Historical direction · not an exact replay",
+      "subtitle": "Historical direction · assembly dissolved",
       "epilogue": {
         "0": {
-          "text": "Your final choice follows the historical suppression of the assembly, but the district negotiation is fictional. The Bolsheviks consolidated power amid civil war and repression. Tactical control did not confer universal consent, and coercion carried immense human costs."
+          "text": "The victors disperse the Constituent Assembly. They tighten their hold on government as civil war and repression spread."
         }
       }
     },
@@ -208,7 +214,7 @@
       "subtitle": "Counterfactual · a fragile settlement",
       "epilogue": {
         "0": {
-          "text": "Your fictional settlement cannot reconcile its promises with its methods. Censorship, coercion or unresolved supply leaves partners unwilling to rely on your guarantees. No outcome here makes dictatorship inevitable; institutional choices still matter."
+          "text": "Your committee needs cooperation to turn its promises into policy. The people who could make the agreement work now doubt that it will protect their interests."
         }
       }
     }
@@ -216,27 +222,63 @@
   "title": "Petrograd: The Weight of a Promise",
   "era": "Petrograd · September 1917 – January 1918",
   "ui": {
-    "note": "DRAMATIZED NEGOTIATION · Decisions after the opening are speculative.",
-    "places": "District intelligence",
-    "back": "Back to the district",
-    "continue": "Begin negotiation",
-    "hint": "Drag to orbit · Pinch to zoom · Tap a location",
-    "confirm": "Commit to this decision",
+    "enter": "Enter Petrograd",
+    "next": "Continue",
+    "seeEnding": "See the outcome",
+    "places": "Petrograd district",
+    "back": "Back to district",
+    "continue": "Begin negotiations",
+    "confirm": "Confirm decision",
     "cancel": "Reconsider",
-    "commitments": "Your commitments",
-    "empty": "No commitments yet",
-    "accountable": "Shared supply oversight",
-    "coerced": "Railway office seized",
-    "deferred": "Supply delegated to ministry",
-    "plural": "Plural socialist government",
-    "party": "Bolshevik uprising supported",
-    "election": "National electoral mandate",
-    "fallback": "3D is unavailable on this device. The story and negotiations remain playable."
+    "commitments": "Your decisions",
+    "rewindTo": "Rewind · {{choice}}",
+    "restart": "Play again",
+    "outcomes": "Other outcomes and rewinds",
+    "historical": "Historical direction",
+    "visited": "Report read",
+    "start": "You are a Bolshevik district delegate. Hear what this city needs and decide what you are willing to share.",
+    "scenes": {
+      "arrival": [
+        "Petrograd · September 1917",
+        "The bread line",
+        "The case for compromise"
+      ],
+      "ledger-result": [
+        "Railway dispatch · Joint inspection"
+      ],
+      "guards-result": [
+        "Railway dispatch · Under guard"
+      ],
+      "defer-result": [
+        "Bakery · Still waiting"
+      ],
+      "plural-bridge": [
+        "Smolny · The delegates stay"
+      ],
+      "party-bridge": [
+        "Petrograd · 6–7 November 1917",
+        "Smolny · After the uprising"
+      ],
+      "election-bridge": [
+        "Smolny · The decision to wait",
+        "Outside Smolny · War and land"
+      ],
+      "reflection": [
+        "Smolny · Decisions on record"
+      ]
+    },
+    "marks": {
+      "coalition": "Opposition keeps its seats",
+      "assembly": "The committee faces the voters",
+      "limited": "The Assembly retains its authority",
+      "consolidation": "The Assembly is dispersed",
+      "brittle": "The agreement loses its supporters"
+    }
   },
   "characters": {
     "lenin": {
       "name": "Vladimir Lenin",
-      "role": "Bolshevik leader · portrayal, not quoted dialogue"
+      "role": "Bolshevik leader"
     }
   }
 }

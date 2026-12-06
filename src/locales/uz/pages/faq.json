@@ -1,25 +1,43 @@
 {
   "header": {
-    "category": "Resurslar",
-    "title": "Tez-tez soʻraladigan savollar",
-    "subtitle": "Tadqiqotchilar, oʻqituvchilar va Janubiy Koreya hamkorlari uchun javoblar."
+    "title": "Koʻp soʻraladigan savollar",
+    "subtitle": "Bobni tanlang, qarorlar mazmunini tushuning va ular olib kelgan natijalarni solishtiring."
   },
-  "faqs": [
+  "sections": [
     {
-      "question": "Vaqt jadvallari qanchalik aniq?",
-      "answer": "Har bir tarqalish kamida ikki tarixchi va mintaqaviy mutaxassis tomonidan koʻrib chiqiladi. Biz ichki CMS tizimimizda asosiy manbalarni keltiramiz va faraziy natijalarni tavsiflaganda Koreya Adolatli Etiketlash va Reklama Qonuniga amal qilamiz."
+      "id": "start",
+      "title": "Oʻyinni qanday boshlayman?",
+      "content": "Oʻyin boʻlimidan oʻynash mumkin boʻlgan bobni tanlang. Oʻqish boʻlimidagi boblarda esa muqobil tarixlar bor. Ularni bob sahifasidan ochishingiz mumkin.",
+      "action": "Boblarni koʻrish"
     },
     {
-      "question": "Shaxsiy maʼlumotlarni toʻplaysizmi?",
-      "answer": "Yoʻq, biz hech qanday shaxsiy maʼlumotlarni toʻplamaymiz yoki saqlamaymiz. Barcha yutuqlaringiz qurilmangizda mahalliy ravishda saqlanadi."
+      "id": "replay",
+      "title": "Qarorimni oʻzgartira olamanmi?",
+      "content": "Yakunlardan biriga yetgach, bobni qayta oʻynab, boshqa qaror qanday natija berishini koʻring."
     },
     {
-      "question": "Oʻqituvchilar materialni qayta ishlatishlari mumkinmi?",
-      "answer": "Ha. Bizning sinf paketlarimiz Creative Commons BY-NC litsenziyasi ostida chiqariladi. Janubiy Koreyada tarqatishda, Elektron Tijorat Qonuni talablariga muvofiq kompaniyamizning roʻyxatdan oʻtish raqamini kiriting."
+      "id": "compare",
+      "title": "Ikki muqobil tarixni qanday solishtiraman?",
+      "content": "Solishtirish boʻlimida nom, bob yoki yil boʻyicha qidiring. Kamida ikkita muqobil tarixni tanlab, Tayyor tugmasini bosing. Nimalar oʻzgarganini bilish uchun voqeani oching.",
+      "action": "Solishtirishga oʻtish"
     },
     {
-      "question": "Oʻchirish soʻrovlarini qanday hal qilasiz?",
-      "answer": "Tuhmat, mualliflik huquqi yoki Milliy Xavfsizlik Qonuni boʻyicha tashvishlarni koʻrsatuvchi soʻrovlar Yordam sahifasi orqali yuborilishi mumkin. Biz Koreya Aloqa Standartlari Komissiyasi yoʻriqnomalariga muvofiq 72 soat ichida javob beramiz."
+      "id": "accuracy",
+      "title": "Qaysi qismi tarixiy?",
+      "content": "Bobning kirish qismida tarixiy sharoit tasvirlanadi. Muqobil tarixlar va oʻyin yakunlari esa qarorlar yoki sharoit boshqacha boʻlganida nimalar yuz berishini tasavvur qiladi.",
+      "action": "Qoʻllanmani oʻqish"
+    },
+    {
+      "id": "privacy",
+      "title": "Brauzerim nimalarni eslab qoladi?",
+      "content": "Multiversity tanlagan tilingizni, ovoz sozlamangizni va ayrim boblardagi natijalarni shu brauzerda saqlaydi. Sayt maʼlumotlarini tozalasangiz, ular oʻchadi.",
+      "action": "Maxfiylik siyosatini oʻqish"
+    },
+    {
+      "id": "help",
+      "title": "Xato haqida qayerga xabar beraman?",
+      "content": "Oʻyin, tarjima yoki havolada xato topsangiz, Yordam sahifasidagi muammolar roʻyxati orqali xabar bering.",
+      "action": "Yordam sahifasiga oʻtish"
     }
   ]
 }

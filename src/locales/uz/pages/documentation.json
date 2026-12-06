@@ -1,31 +1,36 @@
 {
   "header": {
-    "category": "Resurslar",
-    "title": "Multiversity hujjatlari",
-    "subtitle": "Muqobil tarix vaqt jadvallarini yaratish uchun arxitektura, maʼlumotlar kuratsiyasi jarayoni va mintaqaviy muvofiqlik tafsilotlari."
+    "title": "Multiversity qoʻllanmasi",
+    "subtitle": "Bobni oʻynang, muqobil tarixni oʻqing yoki turli qarorlar qanday oqibatlarga olib kelishini solishtiring."
   },
   "sections": [
     {
-      "title": "Platforma sharhi",
-      "content": "Multiversity mahalliy TypeScript modullaridan vaqt jadvali maʼlumotlarini oladigan Vite + React 19 bir sahifali ilovasi. Global holat engil ilgaklar va memoizatsiyalangan selektorlar bilan boshqariladi, shuning uchun vaqt jadvallari oʻnlab voqealar bilan ham samarali koʻrsatiladi. Animatsiyalar Framer Motion tomonidan quvvatlanadi va taqqoslash jadvallarini chizish uchun D3 ishlatiladi."
+      "id": "play",
+      "title": "Bobni qanday oʻynash mumkin?",
+      "content": "Oʻyin boʻlimidan bir bobni tanlang va koʻrsatmalarga amal qiling. Yakunga yetgach, boshqa qarorni sinash uchun bobni qayta oʻynang. Boshlashdan oldin bob tafsilotlaridan tarixiy sharoit bilan tanishishingiz mumkin.",
+      "action": "Boblarni koʻrish"
     },
     {
-      "title": "Maʼlumotlar boshqaruvi va Janubiy Koreya muvofiqlik",
-      "content": "Tarixiy stsenariylar shaxsiy maʼlumotlarga tayanmaydi, ammo biz hali ham Koreya Respublikasining Shaxsiy Maʼlumotlarni Himoya Qilish Qonuniga (PIPA) amal qilamiz. Foydalanuvchilar fikr-mulohazalarni yuborgan  paytda, shaxsiy maʼlumotlar dam olish vaqtida shifrlangan, Seul (ap-northeast-2) mintaqasida saqlangan va tasdiqlangan soʻrov boʻyicha oʻchiriladi. Kontent joylashuvi Telekommunikatsiya Biznes Qonuniga mos keladi va barcha yoshga oid interaktiv modullar Yoshlarni Himoya Qilish Qonuniga amal qiladi.",
-      "list": [
-        "PIPA 17-22 moddalari biz analitikani toʻplaganimizda rozilik va maqsad cheklovini boshqaradi.",
-        "Foydalanuvchi roziligi va oshkor qilish soʻrovlari yozuvlari Elektron Tijorat Qonuniga muvofiq uch yil saqlanadi.",
-        "Barcha xarita qatlamlari Milliy Fazoviy Maʼlumotlar Infratuzilmasi Qonuni tomonidan tasdiqlangan ochiq maʼlumotlar portallaridan olingan."
-      ]
+      "id": "read",
+      "title": "Muqobil tarixni oʻqish",
+      "content": "Avval tarixiy sharoit bilan tanishing. Burilish nuqtasi ssenariyda nima oʻzgarishini koʻrsatadi. Biror voqeani ochib, uning taʼsirini oʻqing, soʻng shu yoʻnalish qanday yakunlanishini koʻring."
     },
     {
-      "title": "Kontent jarayoni",
-      "list": [
-        "Milliy arxivlar va universitet hujjatlaridan foydalangan holda asosiy tadqiqot.",
-        "Tarixchi koʻrib chiqishi va metamaʼlumotlarni belgilash bilan stsenariy loyihalash.",
-        "Terminologiya tegishli joylarda Koreya tili meʼyorlariga hurmat qilishini taʼminlash uchun lokalizatsiya.",
-        "Milliy Xavfsizlik Qonuniga koʻra cheklangan tasvirlar kontekstsiz koʻrsatilmasligini tasdiqlovchi muvofiqlik tekshiruvi."
-      ]
+      "id": "compare",
+      "title": "Natijalarni solishtirish",
+      "content": "Solishtirish boʻlimida kamida ikki muqobil tarixni tanlang. Voqealar boʻlimi ularni yilma-yil koʻrsatadi. Chizmada voqealar bir-biridan qancha vaqt farq qilishini koʻrasiz.",
+      "action": "Solishtirishga oʻtish"
+    },
+    {
+      "id": "classroom",
+      "title": "Darsda boblardan foydalanish",
+      "content": "Oʻquvchilardan burilish nuqtasini topishni, muqobil natija qanday farazlarga tayanishini tushuntirishni va tarixiy boshlangʻich voqeani darsdagi manba bilan solishtirishni soʻrang."
+    },
+    {
+      "id": "feedback",
+      "title": "Muammo haqida xabar berish",
+      "content": "Yordam sahifasida loyihaning ochiq muammolar roʻyxatiga havola bor. Bob yoki sahifa havolasini va muammo yuz berguncha bajargan amallaringizni yozing.",
+      "action": "Yordam sahifasiga oʻtish"
     }
   ]
 }

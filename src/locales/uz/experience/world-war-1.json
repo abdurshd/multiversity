@@ -21,7 +21,7 @@
       }
     },
     "explore-sarajevo": {
-      "prompt": "Sarayevoni kashf eting: atrofga qarash uchun suring va yonib turgan belgilarni bosing. Mashina burchakda toʻxtab qoldi.",
+      "prompt": "Mashinalar notoʻgʻri koʻchaga burilib, toʻxtab qoldi. Daryo boʻyini koʻzdan kechiring yoki archgersog bilan gaplashing.",
       "hotspots": {
         "bridge": {
           "label": "Lotin koʻprigi",
@@ -52,7 +52,7 @@
     },
     "sarajevo-choice": {
       "title": "Frans Iosif koʻchasi · ertalab 10:50",
-      "prompt": "Mashina toʻxtab qoldi. Olomon yaqinlashib kelmoqda. Archgersog haydovchiga engashadi.",
+      "prompt": "Oldinga yurasizmi yoki orqaga qaytasizmi? Mashina toʻxtadi, olomon esa yaqinlashmoqda.",
       "options": {
         "speed-away": {
           "label": "«Haydang! Toʻgʻriga!»",
@@ -113,7 +113,7 @@
       }
     },
     "explore-berlin": {
-      "prompt": "Berlinni kashf eting: atrofga qarash uchun suring va yonib turgan belgilarni bosing. Avstriyaliklar javob kutmoqda.",
+      "prompt": "Berlinni koʻzdan kechiring, soʻng kayzerning Avstriyaga javobini eshiting.",
       "hotspots": {
         "palace": {
           "label": "Shahar saroyi",
@@ -144,7 +144,7 @@
     },
     "crisis-choice": {
       "title": "Iyul inqirozi · 1914",
-      "prompt": "Avstriya Serbiyaga rad etilishi uchun yozilgan ultimatum yubordi. Serbiya uning deyarli hammasini qabul qildi. Bizning tarixda Kayzer «urush uchun har qanday sabab yoʻqoldi» degan, lekin allaqachon kech edi. Siz nima qilasiz?",
+      "prompt": "Avstriyani qoʻllaysizmi yoki muzokara talab qilasizmi? Serbiya ultimatumdagi deyarli barcha shartlarni qabul qildi.",
       "options": {
         "blank-cheque": {
           "label": "Avstriyani toʻliq qoʻllab-quvvatlash",
@@ -163,7 +163,7 @@
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Bu butun kuzni oladi. Serbiya fitnachilarni topshiradi, Avstriya Belgradni tark etadi, gazetalar esa hech kim gʻalaba qozonmadi deb nolishadi. Maqsad ham shu edi.",
+          "text": "Muzokaralar kuz boʻyi choʻzildi. Serbiya tergovga yordam berishga rozi boʻldi, Avstriya Belgraddan chiqib ketdi. Gazetalar hech kim gʻolib boʻlmaganidan nolidi.",
           "speaker": "Solnoma"
         },
         "2": {
@@ -189,7 +189,7 @@
       }
     },
     "explore-marne": {
-      "prompt": "Marna vodiysini kashf eting: atrofga qarash uchun suring va yonib turgan belgilarni bosing. Keyin Parijni aylanib oʻtish yoʻlini tanlang.",
+      "prompt": "Marna vodiysini koʻzdan kechiring, keyin Parijni qaysi tomondan aylanib oʻtishni qoʻmondonlik bilan hal qiling.",
       "hotspots": {
         "eiffel": {
           "label": "Parij",
@@ -220,7 +220,7 @@
     },
     "schlieffen-choice": {
       "title": "Marna · 1914-yil sentyabr",
-      "prompt": "General fon Klyuk yoʻlni qisqartirib, chekinayotgan fransuzlarni Parijning sharqidan quvmoqchi. Asl rejada shaharni gʻarbdan keng aylanib oʻtish aytilgan edi. Qaysi birini buyurasiz?",
+      "prompt": "Parijni qaysi tomondan aylanib oʻtasiz? Klyuk fransuzlarni sharqdan quvmoqchi. Shliffen rejasi esa gʻarbdan oʻtishni koʻzda tutadi.",
       "options": {
         "wheel": {
           "label": "Parijning sharqiga burilish",
@@ -235,7 +235,7 @@
     "marne-wheel": {
       "battle": {
         "name": "Marnadagi birinchi jang",
-        "objective": "1914-yil 6-sentyabr. Birinchi armiyangiz chekinayotgan fransuzlarni quvib Parijning sharqiga burildi, shahar garnizoni esa hozirgina Urk daryosi boʻyida ochiq oʻng qanotingizga hujum qildi. Safingizdagi boʻshliq topilguncha fransuz Oltinchi armiyasini tor-mor qiling.",
+        "objective": "1914-yil 6-sentabr · Parij sharqi. Fransiyaning Oltinchi armiyasi Urk daryosi boʻyida ochiq qanotingizga hujum qildi. Fransuzlar siljiyotgan paytda Birinchi armiyani bir safda saqlang.",
         "player": {
           "name": "Nemis Birinchi armiyasi"
         },
@@ -291,7 +291,7 @@
     "marne-encircle": {
       "battle": {
         "name": "Marnadagi birinchi jang",
-        "objective": "1914-yil 6-sentyabr. Oʻng qanotingiz Shliffen rejalashtirganidek Parijning gʻarbidan aylanib oʻtdi. Askarlaringiz bir oyda 500 kilometr yurib, holdan toygan, lekin Fransiya poytaxti deyarli qurshovda. Siz bilan shahar oʻrtasidagi soʻnggi armiyani tor-mor qiling.",
+        "objective": "1914-yil 6-sentabr · Parij gʻarbi. Bir oylik yurishdan qoʻshin charchagan. Keng yoyilgan oʻng qanotingiz bilan shahar oʻrtasida Parij armiyasi turibdi.",
         "player": {
           "name": "Nemis oʻng qanoti"
         },
@@ -377,7 +377,7 @@
       }
     },
     "explore-front": {
-      "prompt": "Gʻarbiy frontni kashf eting: atrofga qarash uchun suring va yonib turgan belgilarni bosing. Berlindan xabar kelmoqda.",
+      "prompt": "Xandaqlarni koʻzdan kechiring. Berlindan xabar kelmoqda.",
       "hotspots": {
         "trench": {
           "label": "Xandaq",
@@ -408,7 +408,7 @@
     },
     "zimmermann-choice": {
       "title": "Berlin · 1917-yil yanvar",
-      "prompt": "Tashqi ishlar vaziri Artur Simmerman Meksikaga shifrlangan telegramma yozdi: agar Amerika urushga kirsa, Meksika unga hujum qilib, Texas, Nyu-Meksiko va Arizonani qaytarib olishi kerak. Uni yuborishga ruxsat berasizmi?",
+      "prompt": "Shifrli telegrammani joʻnatasizmi? Simmerman AQSH urushga kirsa, Meksika unga hujum qilishini istaydi.",
       "options": {
         "send": {
           "label": "Telegrammani yuborish",
@@ -459,9 +459,9 @@
     "kaiserschlacht-battle": {
       "battle": {
         "name": "Kayzer jangi",
-        "objective": "1918-yil 21-mart, tonggi soat 4:40. Rossiya sulh tuzdi, ellik diviziya poyezdda gʻarbga keldi. Sommadagi Britaniya Beshinchi armiyasini yorib oʻting va amerikaliklar katta kuch bilan yetib kelguncha Amyen temir yoʻl tuguniga intiling. Askarlarni xandaqdan hujumga chiqarishdan oldin toʻplar safni zaiflashtirsin.",
+        "objective": "1918-yil 21-mart · Somma. Britaniyaning Beshinchi armiyasi Amyen temiryoʻl tuguniga olib boruvchi yoʻllarni mudofaa qilmoqda. Germaniya diviziyalari sharqdan yetib keldi, Amerika qoʻshimcha kuchlari esa yoʻlda.",
         "player": {
-          "name": "Oʻn yettinchi, Ikkinchi va Oʻn sakkizinchi armiyalar"
+          "name": "Germaniyaning bahorgi hujumi"
         },
         "enemy": {
           "name": "Britaniya Beshinchi armiyasi"
@@ -546,7 +546,7 @@
     },
     "armistice-choice": {
       "title": "1918-yil noyabr",
-      "prompt": "Generallaringiz armiya endi siz uchun jang qilmasligini aytmoqda. Berlinda inqilobchilar yurish qilmoqda. Kompyen oʻrmonidagi temir yoʻl vagonida marshal Fosh Ittifoqchilarning shartlari bilan kutmoqda.",
+      "prompt": "Taxtdan voz kechasizmi yoki urushni davom ettirasizmi? Generallaringiz armiya endi boʻysunmasligini aytmoqda. Marshal Fosh ittifoqchilar shartlari bilan kutmoqda.",
       "options": {
         "accept": {
           "label": "Taxtdan voz kechib, imzolash",

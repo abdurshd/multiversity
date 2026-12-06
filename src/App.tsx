@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
+import { lazy, Suspense, useLayoutEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import { hasExperience } from './experience/available';
 import NavigationHeader from './components/common/NavigationHeader';
 import { Footer } from './components/common/Footer';
@@ -28,9 +28,18 @@ function SimulationRoute() {
 
 const RouteFallback = () => <div className="min-h-[60vh]" aria-busy="true" />;
 
+function ScrollToPage() {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 function App() {
   return (
     <Router>
+      <ScrollToPage />
       <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
         <NavigationHeader />
         <main className="flex-grow">
@@ -38,12 +47,14 @@ function App() {
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/chapters" element={<ChaptersPage />} />
+            <Route path="/play" element={<Navigate to="/chapters" replace />} />
             <Route path="/chapters/:id" element={<ChapterDetail />} />
             <Route path="/simulation/:chapterId" element={<SimulationRoute />} />
             <Route path="/experience/:chapterId" element={<Experience3D />} />
             <Route path="/timeline/:chapterId/:timelineId" element={<TimelineExplorer />} />
             <Route path="/compare" element={<ComparisonMode />} />
             <Route path="/documentation" element={<DocumentationPage />} />
+            <Route path="/docs" element={<Navigate to="/documentation" replace />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/support" element={<SupportPage />} />
             <Route path="/privacy" element={<PrivacyPolicyPage />} />

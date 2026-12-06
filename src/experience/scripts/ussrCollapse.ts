@@ -21,45 +21,37 @@ export const ussrCollapseScript: ExperienceScript = {
       "shots": [
         {
           "path": [
-            [
-              42,
-              28,
-              48
-            ],
-            [
-              23,
-              14,
-              30
-            ],
-            [
-              13,
-              8,
-              19
-            ]
+            [5, 3.1, 3.4],
+            [3.1, 2.7, 1.3],
+            [1.15, 2.36, -0.2]
           ],
           "lookPath": [
-            [
-              0,
-              3,
-              -12
-            ],
-            [
-              0,
-              2,
-              -6
-            ]
+            [-2.9, 2.0, -7.1],
+            [-2.55, 1.58, -6.55]
           ],
-          "duration": 18,
-          "fov": 48
+          "duration": 4.6,
+          "fov": 45
+        },
+        {
+          "path": [
+            [-4.6, 2.9, 0.7],
+            [-5.2, 2.6, -0.8],
+            [-5.35, 2.47, -1.95]
+          ],
+          "lookPath": [
+            [-7.75, 2.03, -7.18]
+          ],
+          "duration": 4.6,
+          "fov": 45
         }
       ],
       "narration": [
         {
-          "text": "Historical frame · August 1991. The coup against Mikhail Gorbachev fails. The Union government survives the immediate crisis, but its authority is weakened. Republics are not pieces on a board.",
+          "text": "The coup against Mikhail Gorbachev has failed. The government in Moscow survives the immediate crisis, but leaders across the republics are pressing their own claims to authority.",
           "hold": 5
         },
         {
-          "text": "You are a fictional inter-republic liaison, not a president. Inspect reports, propose terms, and keep civilians safe. Meetings and locations are compressed composites; your decisions are counterfactual experiments, not historical quotations.",
+          "text": "Listen to the republics and find out what households need. Bring terms to the meeting that delegates can accept and public services can carry out.",
           "hold": 5
         }
       ]
@@ -69,128 +61,71 @@ export const ussrCollapseScript: ExperienceScript = {
       "id": "square",
       "environment": "union-square-1991",
       "camera": {
-        "position": [
-          34,
-          24,
-          44
-        ],
-        "target": [
-          0,
-          2,
-          -8
-        ]
+        "position": [1.2, 12.4, 20.8],
+        "target": [0, 2.75, -4.55]
       },
       "prompt": "August dispatches",
       "hotspots": [
         {
           "id": "mandates",
-          "position": [
-            -17,
-            2,
-            -10
-          ],
+          "position": [-8.35, 1.9, -7.11],
           "label": "Republic delegations",
           "title": "No single mandate",
           "description": "Russia, Ukraine, Belarus and the Central Asian republics have distinct leaders and interests. The Baltic states seek restored independence. You cannot grant yourself the authority to speak for them.",
           "closeUp": {
             "path": [
-              [
-                -5,
-                12,
-                6
-              ],
-              [
-                -9,
-                8,
-                2
-              ]
+              [-5.53, 2.67, -2.35],
+              [-5.53, 2.67, -2.35]
             ],
             "lookPath": [
-              [
-                -17,
-                2,
-                -10
-              ]
+              [-8.19, 2.04, -7.1]
             ],
-            "duration": 2
+            "duration": 2,
+            "fov": 44
           }
         },
         {
           "id": "queues",
-          "position": [
-            15,
-            2,
-            6
-          ],
+          "position": [8.11, 1.22, 5.62],
           "label": "Supply queue",
           "title": "The household ledger",
           "description": "Production and trade disruptions already strain daily life. A new border does not create spare railway wagons, food or wages. Treat distribution as a public responsibility, not a reward for political loyalty.",
           "closeUp": {
             "path": [
-              [
-                27,
-                12,
-                22
-              ],
-              [
-                23,
-                8,
-                18
-              ]
+              [10.83, 3.0, 10.31],
+              [10.83, 3.0, 10.31]
             ],
             "lookPath": [
-              [
-                15,
-                2,
-                6
-              ]
+              [7.89, 1.47, 5.63]
             ],
-            "duration": 2
+            "duration": 2,
+            "fov": 44
           }
         },
         {
           "id": "radio",
-          "position": [
-            15,
-            2,
-            -13
-          ],
+          "position": [4.66, 1.14, -8.15],
           "label": "Public radio",
           "title": "Orders have limits",
           "description": "The failed August coup exposed divisions inside state institutions. An order on paper is not consent in the street. Protect public assembly and civilian routes while rival authorities argue.",
           "closeUp": {
             "path": [
-              [
-                27,
-                12,
-                3
-              ],
-              [
-                23,
-                8,
-                -1
-              ]
+              [6.61, 2.63, -4.56],
+              [6.61, 2.63, -4.56]
             ],
             "lookPath": [
-              [
-                15,
-                2,
-                -13
-              ]
+              [4.74, 1.46, -8.05]
             ],
-            "duration": 2
+            "duration": 2,
+            "fov": 44
           }
         },
         {
           "id": "square-continue",
-          "position": [
-            0,
-            2,
-            -14
-          ],
+          "position": [0, 2, -14],
           "label": "Enter the meeting",
           "title": "Briefing complete",
-          "description": "Read the three dispatches before deciding.",
+          "description": "The meeting is ready whenever you are.",
           "advancesTo": "mandate"
         }
       ]
@@ -200,19 +135,11 @@ export const ussrCollapseScript: ExperienceScript = {
       "id": "mandate",
       "environment": "union-square-1991",
       "camera": {
-        "position": [
-          34,
-          24,
-          44
-        ],
-        "target": [
-          0,
-          2,
-          -8
-        ]
+        "position": [1.6, 2.8, -0.31],
+        "target": [-2.6, 1.41, -6.66]
       },
-      "title": "01 · Legitimacy",
-      "prompt": "What authority can your proposal claim?",
+      "title": "Who can speak for the republics?",
+      "prompt": "Choose whose approval your proposal will seek.",
       "options": [
         {
           "id": "consent",
@@ -252,41 +179,21 @@ export const ussrCollapseScript: ExperienceScript = {
       "shots": [
         {
           "path": [
-            [
-              42,
-              28,
-              48
-            ],
-            [
-              23,
-              14,
-              30
-            ],
-            [
-              13,
-              8,
-              19
-            ]
+            [7.9, 2.76, 3.9],
+            [6.8, 2.65, 3.1],
+            [5.85, 2.38, 2.28]
           ],
           "lookPath": [
-            [
-              0,
-              3,
-              -12
-            ],
-            [
-              0,
-              2,
-              -6
-            ]
+            [1.55, 1.41, -2.86],
+            [1.7, 1.3, -2.62]
           ],
-          "duration": 18,
-          "fov": 48
+          "duration": 4.6,
+          "fov": 49
         }
       ],
       "narration": [
         {
-          "text": "Scenario consequence · Invitations bring competing mandates to the table. Some delegations discuss cooperation only between sovereign states. Listening wins a hearing, not a promise to preserve the Union.",
+          "text": "Delegates accept your invitation and bring their own mandates. Some will discuss cooperation only as sovereign partners. The meeting can begin.",
           "hold": 5
         }
       ]
@@ -299,41 +206,20 @@ export const ussrCollapseScript: ExperienceScript = {
       "shots": [
         {
           "path": [
-            [
-              42,
-              28,
-              48
-            ],
-            [
-              23,
-              14,
-              30
-            ],
-            [
-              13,
-              8,
-              19
-            ]
+            [7.7, 3.0, -1.5],
+            [6.4, 2.68, -2.85],
+            [5.8, 2.39, -4.55]
           ],
           "lookPath": [
-            [
-              0,
-              3,
-              -12
-            ],
-            [
-              0,
-              2,
-              -6
-            ]
+            [4.8, 1.46, -8.25]
           ],
-          "duration": 18,
-          "fov": 48
+          "duration": 4.6,
+          "fov": 42
         }
       ],
       "narration": [
         {
-          "text": "Scenario consequence · Your directive reaches offices, but it does not create a shared mandate. Officials dispute who may authorize it. Civilian services lose time while the chain of authority is contested.",
+          "text": "Your directive reaches the offices. Officials dispute who can authorize it, and civilian services are delayed while the order sits unsigned.",
           "hold": 5
         }
       ]
@@ -343,128 +229,71 @@ export const ussrCollapseScript: ExperienceScript = {
       "id": "winter",
       "environment": "union-hall-1991",
       "camera": {
-        "position": [
-          19,
-          17,
-          25
-        ],
-        "target": [
-          0,
-          2,
-          -4
-        ]
+        "position": [0.2, 5.28, 9.52],
+        "target": [0.3, 2.7, -4]
       },
-      "prompt": "Autumn working session · Inspect the ledger",
+      "prompt": "Autumn dispatches",
       "hotspots": [
         {
           "id": "freight",
-          "position": [
-            -7,
-            2,
-            -4
-          ],
+          "position": [-4.35, 1.14, -1.86],
           "label": "Freight ledger",
           "title": "Interdependence",
           "description": "Factories depend on suppliers across republic boundaries. A temporary transport agreement can protect deliveries without deciding the constitutional future of every republic.",
           "closeUp": {
             "path": [
-              [
-                5,
-                12,
-                12
-              ],
-              [
-                1,
-                8,
-                8
-              ]
+              [-6.0, 2.33, 1.27],
+              [-6.0, 2.33, 1.27]
             ],
             "lookPath": [
-              [
-                -7,
-                2,
-                -4
-              ]
+              [-4.38, 1.11, -2.09]
             ],
-            "duration": 2
+            "duration": 2,
+            "fov": 44
           }
         },
         {
           "id": "households",
-          "position": [
-            7,
-            2,
-            -4
-          ],
+          "position": [6.96, 1.09, -6.77],
           "label": "Social guarantees",
           "title": "Promises need delivery",
-          "description": "Pensions, wages and heating need functioning institutions. Our simplified service meter measures your priorities, not GDP or a historical statistic. No single agreement can erase the economic crisis.",
+          "description": "Pensions, wages, and heat depend on working institutions. Shared delivery schedules can keep fuel and essentials moving. Local reserves serve households nearby and risk leaving neighbours short.",
           "closeUp": {
             "path": [
-              [
-                19,
-                12,
-                12
-              ],
-              [
-                15,
-                8,
-                8
-              ]
+              [5.76, 2.75, -3.99],
+              [5.76, 2.75, -3.99]
             ],
             "lookPath": [
-              [
-                7,
-                2,
-                -4
-              ]
+              [8.0, 1.37, -7.5]
             ],
-            "duration": 2
+            "duration": 2,
+            "fov": 44
           }
         },
         {
           "id": "rights",
-          "position": [
-            0,
-            2,
-            -14
-          ],
+          "position": [-0.23, 1.11, -1.85],
           "label": "Rights memorandum",
           "title": "Citizens are not bargaining chips",
           "description": "People live across languages and administrative borders. Discuss residency, equal treatment and family contact. Independence and minority rights must be considered together, not traded against each other.",
           "closeUp": {
             "path": [
-              [
-                12,
-                12,
-                2
-              ],
-              [
-                8,
-                8,
-                -2
-              ]
+              [1.34, 2.53, 1.55],
+              [1.34, 2.53, 1.55]
             ],
             "lookPath": [
-              [
-                0,
-                2,
-                -14
-              ]
+              [-0.24, 1.16, -2.01]
             ],
-            "duration": 2
+            "duration": 2,
+            "fov": 44
           }
         },
         {
           "id": "winter-continue",
-          "position": [
-            0,
-            2,
-            -14
-          ],
+          "position": [0, 2, -14],
           "label": "Enter the meeting",
           "title": "Briefing complete",
-          "description": "Read the three dispatches before deciding.",
+          "description": "The meeting is ready whenever you are.",
           "advancesTo": "logistics"
         }
       ]
@@ -474,19 +303,11 @@ export const ussrCollapseScript: ExperienceScript = {
       "id": "logistics",
       "environment": "union-hall-1991",
       "camera": {
-        "position": [
-          19,
-          17,
-          25
-        ],
-        "target": [
-          0,
-          2,
-          -4
-        ]
+        "position": [-6.65, 2.96, 1.91],
+        "target": [-4.37, 1.05, -2.6]
       },
-      "title": "02 · Winter services",
-      "prompt": "How will essential deliveries continue?",
+      "title": "Keep supplies moving",
+      "prompt": "What happens to essential deliveries this winter?",
       "options": [
         {
           "id": "joint",
@@ -523,18 +344,10 @@ export const ussrCollapseScript: ExperienceScript = {
       "id": "distribution",
       "environment": "union-hall-1991",
       "camera": {
-        "position": [
-          19,
-          17,
-          25
-        ],
-        "target": [
-          0,
-          2,
-          -4
-        ]
+        "position": [1.46, 2.84, 2.68],
+        "target": [-0.36, 1.19, -2.03]
       },
-      "title": "03 · Civilian protection",
+      "title": "Protect people across borders",
       "prompt": "Which obligation belongs in every agreement?",
       "options": [
         {
@@ -573,45 +386,36 @@ export const ussrCollapseScript: ExperienceScript = {
       "shots": [
         {
           "path": [
-            [
-              42,
-              28,
-              48
-            ],
-            [
-              23,
-              14,
-              30
-            ],
-            [
-              13,
-              8,
-              19
-            ]
+            [4.78, 3.35, 1.21],
+            [3.86, 2.84, 0.53],
+            [3.25, 2.49, 0.15]
           ],
           "lookPath": [
-            [
-              0,
-              3,
-              -12
-            ],
-            [
-              0,
-              2,
-              -6
-            ]
+            [1.69, 1.14, -1.89]
           ],
-          "duration": 18,
-          "fov": 48
+          "duration": 4.6,
+          "fov": 38
+        },
+        {
+          "path": [
+            [8.37, 3.19, -1.75],
+            [7.92, 2.96, -1.97],
+            [7.43, 2.68, -1.98]
+          ],
+          "lookPath": [
+            [3.92, 1.27, -2.22]
+          ],
+          "duration": 4.6,
+          "fov": 40
         }
       ],
       "narration": [
         {
-          "text": "Historical checkpoint · On 1 December, more than 90 percent of participating Ukrainian voters support independence. On 8 December, the leaders of Belarus, Russia and Ukraine sign the agreement creating the CIS.",
+          "text": "On 1 December, more than 90 percent of participating Ukrainian voters support independence. On 8 December, the leaders of Belarus, Russia, and Ukraine sign the agreement creating the CIS.",
           "hold": 5
         },
         {
-          "text": "Your fictional proposal cannot cancel a real referendum. Choose cooperation between sovereign states, or test an explicitly counterfactual voluntary association. Any republic may refuse.",
+          "text": "The referendum has settled Ukraine’s position. You can offer cooperation between sovereign states or ask the republics to vote on joining a limited association. Each can refuse.",
           "hold": 5
         }
       ]
@@ -621,24 +425,16 @@ export const ussrCollapseScript: ExperienceScript = {
       "id": "settlement",
       "environment": "union-hall-1991",
       "camera": {
-        "position": [
-          19,
-          17,
-          25
-        ],
-        "target": [
-          0,
-          2,
-          -4
-        ]
+        "position": [6.42, 3.02, 2.66],
+        "target": [2.96, 1.12, -2.08]
       },
-      "title": "04 · The December settlement",
+      "title": "The December settlement",
       "prompt": "What future can you legitimately propose?",
       "options": [
         {
           "id": "sovereign",
-          "label": "Recognize sovereign partners",
-          "description": "Negotiate practical cooperation without claiming a new central state. Your earlier service and rights choices shape the transition.",
+          "label": "Cooperate as sovereign states",
+          "description": "Keep deliveries and public services running by agreement.",
           "effects": {
             "diplomacy": 8
           },
@@ -649,8 +445,8 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "association",
-          "label": "Offer an opt-in association",
-          "description": "Counterfactual: seek new democratic mandates for a limited association. No automatic membership, no restored empire, no guaranteed success.",
+          "label": "Propose a voluntary association",
+          "description": "Ask each republic to approve a limited partnership.",
           "effects": {
             "diplomacy": -4
           },
@@ -661,8 +457,8 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "record",
-          "label": "Set the scenario aside: historical record",
-          "description": "Read the documented December sequence instead of treating a simulated outcome as fact.",
+          "label": "Follow the historical record",
+          "description": "See what happened in December.",
           "effects": {},
           "flags": [
             "record"
@@ -676,24 +472,16 @@ export const ussrCollapseScript: ExperienceScript = {
       "id": "safety",
       "environment": "union-hall-1991",
       "camera": {
-        "position": [
-          19,
-          17,
-          25
-        ],
-        "target": [
-          0,
-          2,
-          -4
-        ]
+        "position": [5.69, 2.73, -3.91],
+        "target": [7.96, 1.37, -7.59]
       },
-      "title": "05 · A dangerous inheritance",
-      "prompt": "How do you limit the risks of divided authority?",
+      "title": "Keep civilian services in contact",
+      "prompt": "When orders conflict, how will public agencies know whom to call?",
       "options": [
         {
           "id": "coordination",
-          "label": "Agree on accountable coordination",
-          "description": "Maintain civilian communications and negotiate strategic-force arrangements. This is a policy decision, not a weapons-control simulation.",
+          "label": "Agree on a shared contact procedure",
+          "description": "Name points of contact for public services and negotiate responsibility for strategic forces.",
           "effects": {
             "chaos": -12,
             "diplomacy": 10
@@ -706,7 +494,7 @@ export const ussrCollapseScript: ExperienceScript = {
         {
           "id": "rival",
           "label": "Allow competing command claims",
-          "description": "Assert local control before agreements are settled. Conflicting instructions increase uncertainty; the model does not predict a war.",
+          "description": "Let local offices issue orders before authority is settled. Agencies may receive conflicting instructions.",
           "effects": {
             "chaos": 20,
             "diplomacy": -15
@@ -726,41 +514,21 @@ export const ussrCollapseScript: ExperienceScript = {
       "shots": [
         {
           "path": [
-            [
-              42,
-              28,
-              48
-            ],
-            [
-              23,
-              14,
-              30
-            ],
-            [
-              13,
-              8,
-              19
-            ]
+            [-12.4, 3.55, 6.55],
+            [-10.14, 2.87, 7.14],
+            [-8.88, 2.48, 7.76]
           ],
           "lookPath": [
-            [
-              0,
-              3,
-              -12
-            ],
-            [
-              0,
-              2,
-              -6
-            ]
+            [-5.9, 1.65, 11.29],
+            [-6.47, 1.58, 10.8]
           ],
-          "duration": 18,
-          "fov": 48
+          "duration": 4.6,
+          "fov": 49
         }
       ],
       "narration": [
         {
-          "text": "Scenario debrief · There is no victory parade. The test is whether institutions can protect people while political authority changes. Your ledger shows trade-offs, not a prediction of prosperity or peace.",
+          "text": "The meeting is over. Outside, households still need deliveries and public offices still have to answer the phone. This is where the agreement goes to work.",
           "hold": 5
         }
       ]
@@ -772,9 +540,10 @@ export const ussrCollapseScript: ExperienceScript = {
   },
   "endings": [
     {
-      "id": "record", "historical": true,
+      "id": "record",
+      "historical": true,
       "title": "December, as documented",
-      "subtitle": "Historical record · Not your simulated result",
+      "subtitle": "21–25 December 1991",
       "icon": "◈",
       "color": "#8ad6d0",
       "priority": 100,
@@ -804,13 +573,13 @@ export const ussrCollapseScript: ExperienceScript = {
       "forbidsFlags": [],
       "epilogue": [
         {
-          "text": "Your emergency approach leaves a deficit of trust that later technical agreements cannot simply repair. The proposal stalls amid contested authority. This illustrates a risk, not an assertion that repression would have restored stability."
+          "text": "The offices continued to dispute who could act on the emergency directive. Without their trust, the proposal stalled."
         }
       ]
     },
     {
       "id": "compact",
-      "title": "A voluntary table, not a restored Union",
+      "title": "A voluntary partnership",
       "subtitle": "Counterfactual · Consent remains conditional",
       "icon": "◈",
       "color": "#8ad6d0",
@@ -825,7 +594,7 @@ export const ussrCollapseScript: ExperienceScript = {
       "forbidsFlags": [],
       "epilogue": [
         {
-          "text": "Separate mandates, supply cooperation and rights guarantees keep a limited association under discussion. No republic is enrolled by force. New votes and enforceable agreements would still be required; the USSR is not magically preserved."
+          "text": "The republics keep a limited association under discussion. New votes and enforceable agreements are the next steps."
         }
       ]
     },
@@ -846,7 +615,7 @@ export const ussrCollapseScript: ExperienceScript = {
       "forbidsFlags": [],
       "epilogue": [
         {
-          "text": "Your package protects transport links, civilian rights and accountable coordination while recognizing sovereignty. It may soften some transition risks, but it cannot promise growth, eliminate conflict or settle every claim."
+          "text": "The republics separate with agreements in place to protect deliveries, uphold civilian rights, and keep agencies in contact."
         }
       ]
     },
@@ -861,7 +630,7 @@ export const ussrCollapseScript: ExperienceScript = {
       "forbidsFlags": [],
       "epilogue": [
         {
-          "text": "Your package leaves gaps in supply, rights, consent or coordination. Sovereign governments still need workable arrangements for people whose lives cross new borders. Replay to see which missing commitments change the outcome."
+          "text": "The transition goes ahead. Here is what your package still leaves unresolved."
         }
       ]
     }

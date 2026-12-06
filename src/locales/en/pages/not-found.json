@@ -1,10 +1,9 @@
 {
-  "title": "Timeline Not Found",
-  "description": "Looks like you've wandered into an alternate reality that doesn't exist. This page may have been lost in the multiverse or never existed in this timeline.",
+  "title": "Page not found",
+  "description": "This address does not lead to a page. Check the link or choose where to go next.",
   "buttons": {
-    "go_home": "Go Home",
-    "explore_chapters": "Explore Chapters",
-    "go_back": "Go Back"
-  },
-  "help_text": "If you believe this is an error, please check the URL or contact support."
+    "go_home": "Go home",
+    "explore_chapters": "Browse chapters",
+    "support": "Get help"
+  }
 }

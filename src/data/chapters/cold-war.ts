@@ -9,7 +9,7 @@ const keyFigures: Person[] = [
     born: 1917,
     died: 1963,
     description: 'Stared down nuclear war. "We choose to go to the moon not because it is easy, but because it is hard."',
-    image: '/images/chapters/cold-war/people/john-f-kennedy.png'
+    image: '/images/chapters/cold-war/faces/john-f-kennedy.webp'
   },
   {
     id: 'nikita-khrushchev',
@@ -18,7 +18,7 @@ const keyFigures: Person[] = [
     born: 1894,
     died: 1971,
     description: 'Volatile Soviet leader who put missiles in Cuba but also destalinized Russia. "We will bury you!"',
-    image: '/images/chapters/cold-war/people/nikita-khrushchev.png'
+    image: '/images/chapters/cold-war/faces/nikita-khrushchev.webp'
   },
   {
     id: 'ronald-reagan',
@@ -27,7 +27,7 @@ const keyFigures: Person[] = [
     born: 1911,
     died: 2004,
     description: 'Challenged the "Evil Empire" to tear down the wall. Star Wars dreamer.',
-    image: '/images/chapters/cold-war/people/ronald-reagan.png'
+    image: '/images/chapters/cold-war/faces/ronald-reagan.webp'
   },
   {
     id: 'mikhail-gorbachev',
@@ -36,7 +36,7 @@ const keyFigures: Person[] = [
     born: 1931,
     died: 2022,
     description: 'Tried to save the USSR with Glasnost, accidentally ended it. Pizza Hut star.',
-    image: '/images/chapters/cold-war/people/mikhail-gorbachev.png'
+    image: '/images/chapters/cold-war/faces/mikhail-gorbachev.webp'
   }
 ];
 

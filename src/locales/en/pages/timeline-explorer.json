@@ -9,19 +9,21 @@
     "close": "Close"
   },
   "stats": {
-    "divergence_year": "Divergence Year",
+    "divergence_year": "Turning-point year",
     "probability": "Probability",
     "key_events": "Key Events"
   },
   "sections": {
     "timeline_overview": "Timeline Overview",
-    "divergence_point": "Divergence Point",
+    "divergence_point": "Turning point",
     "major_events": "Major Events",
     "key_consequences": "Key Consequences",
     "butterfly_effects": "Butterfly Effects",
-    "present_day": "Present Day (2025)",
-    "historical_impact": "Historical Impact",
-    "related_figures": "Related Figures"
+    "present_day": "Scenario outcome",
+    "historical_impact": "What changed",
+    "related_figures": "Related Figures",
+    "reference_outcome": "Scenario outcome in {{year}}",
+    "graph": "Event graph"
   },
   "labels": {
     "more_events": "+{count} more events",
@@ -29,7 +31,8 @@
     "consequence": "Consequence",
     "timeline": "Timeline",
     "years": "years",
-    "impact": "Impact"
+    "impact": "Impact",
+    "graph_hint": "Choose a year to see its events."
   },
   "categories": {
     "political": "Political",

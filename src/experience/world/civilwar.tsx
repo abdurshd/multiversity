@@ -4,16 +4,25 @@
    Ford's Theatre. Same stylized-procedural approach as the other worlds:
    deterministic layouts, shared materials, instancing for repeats. */
 /* eslint-disable react-refresh/only-export-components */
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Citizens, Fire, Particles, Tents, Trees, mulberry32 } from './parts';
-import { RailFence, TallShip, WindowGrid, colonialMats, gableGeometry } from './colonial';
+import { Blocks, GroundDetail, LandmarkSign, WindowBay, type Block } from './civilwar/details';
+import { civilTexture } from './civilwar/textures';
+import { useLincolnScene, whiteHouseScenes } from './civilwar/useLincolnScene';
+import { AntietamCreek, FieldOpeningCamera, FieldSurface, Orchard } from './civilwar/fields';
+import { CivilAtmosphere } from './civilwar/atmosphere';
+import { ReliefVessel } from './civilwar/harbor';
+import { PeriodFigure } from './civilwar/figures';
+import { LincolnEndingCamera, MarchingRanks, TelegraphOffice, WashingtonAction } from './civilwar/staging';
+import { PeriodTheatre } from './civilwar/theatre';
+import { useExperience } from '../store';
+import { RailFence, WindowGrid, colonialMats, gableGeometry } from './colonial';
 
 const MARBLE = '#ece8df';
 const SANDSTONE = '#d9cfb8';
 const CLAPBOARD = '#c9b48c';
-const SHUTTER = '#2f4a2c';
 const UNION_BLUE = '#2b3f73';
 const CSA_GREY = '#8c8f92';
 
@@ -171,21 +180,28 @@ export function flagTexture(kind: FlagKind) {
     return tex;
 }
 
-export function Flag({ position, kind, height = 10, size = 1 }: { position: [number, number, number]; kind: FlagKind; height?: number; size?: number }) {
+export function Flag({ position, kind, height = 10, size = 1, lower = false }: { position: [number, number, number]; kind: FlagKind; height?: number; size?: number; lower?: boolean }) {
     const cloth = useRef<THREE.Mesh>(null);
+    const civil = kind === 'us' || kind === 'csa-battle' || kind === 'csa-national';
     const geom = useMemo(() => {
         const g = new THREE.PlaneGeometry(3.8 * size, 2 * size, 16, 4);
         g.translate(1.9 * size, 0, 0);
         return g;
     }, [size]);
     const base = useMemo(() => Float32Array.from(geom.attributes.position.array as Float32Array), [geom]);
-    useFrame(({ clock }) => {
+    useFrame(({ clock }, delta) => {
         if (!cloth.current) return;
+        const y = lower ? 1.65 * size : height - 1.1 * size;
+        cloth.current.position.y = THREE.MathUtils.lerp(cloth.current.position.y, y, 1 - Math.exp(-delta * 0.68));
         const pos = geom.attributes.position as THREE.BufferAttribute;
         const t = clock.elapsedTime;
         for (let i = 0; i < pos.count; i++) {
             const x = base[i * 3];
-            pos.setZ(i, Math.sin(x * 1.3 - t * 3 + position[0]) * 0.18 * (x / (3.8 * size)));
+            const edge = x / (3.8 * size);
+            const flutter = civil
+                ? (Math.sin(x * 1.4 - t * 3 + position[0]) * 0.26 + Math.sin(x * 3.3 - t * 5) * 0.1) * size
+                : Math.sin(x * 1.3 - t * 3 + position[0]) * 0.18;
+            pos.setZ(i, flutter * edge);
         }
         pos.needsUpdate = true;
         geom.computeVertexNormals();
@@ -196,6 +212,10 @@ export function Flag({ position, kind, height = 10, size = 1 }: { position: [num
                 <cylinderGeometry args={[0.08, 0.1, height, 8]} />
                 <meshStandardMaterial color="#4a3b2b" roughness={0.9} />
             </mesh>
+            {civil && <mesh position={[0, height + 0.03, 0]}>
+                <sphereGeometry args={[0.15, 8, 6]} />
+                <meshStandardMaterial color="#ab8b5d" roughness={0.62} />
+            </mesh>}
             <mesh ref={cloth} geometry={geom} position={[0.06, height - 1.1 * size, 0]} castShadow>
                 <meshStandardMaterial map={flagTexture(kind)} roughness={0.85} side={THREE.DoubleSide} />
             </mesh>
@@ -215,6 +235,11 @@ export function FieldGun({ position, rotation = 0 }: { position: [number, number
                     <meshStandardMaterial color="#3a2c1e" roughness={0.9} />
                 </mesh>
             ))}
+            <Blocks pieces={[-0.7, 0.7].flatMap(x => Array.from({ length: 8 }, (_, i): Block => {
+                const a = i * Math.PI / 4;
+                return { position: [x, 0.75 + Math.cos(a) * 0.32, Math.sin(a) * 0.32],
+                    size: [0.08, 0.66, 0.07], pitch: a, color: '#715942' };
+            }))} />
             <mesh position={[0, 0.75, 0]} rotation={[0, 0, Math.PI / 2]}>
                 <cylinderGeometry args={[0.07, 0.07, 1.5, 6]} />
                 <meshStandardMaterial color="#3a2c1e" roughness={0.9} />
@@ -233,12 +258,27 @@ export function FieldGun({ position, rotation = 0 }: { position: [number, number
 
 /** Low rounded hill. */
 function Hill({ position, radius, height, color = '#6f8a4c' }: { position: [number, number, number]; radius: number; height: number; color?: string }) {
-    return (
-        <mesh position={position} scale={[radius, height, radius]} receiveShadow castShadow>
-            <sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshStandardMaterial color={color} roughness={1} flatShading />
-        </mesh>
-    );
+    const geometry = useMemo(() => {
+        const g = new THREE.PlaneGeometry(2, 2, 27, 27).rotateX(-Math.PI / 2);
+        const p = g.attributes.position;
+        const colors = new Float32Array(p.count * 3);
+        const base = new THREE.Color(color);
+        const tint = new THREE.Color();
+        for (let i = 0; i < p.count; i++) {
+            const x = p.getX(i), z = p.getZ(i);
+            const r = Math.hypot(x, z);
+            const shape = Math.max(0, 1 - r * r);
+            const detail = Math.sin(x * 13 + z * 2) * Math.sin(z * 10) * 0.085;
+            p.setY(i, shape * shape * (1 + detail) - 0.018);
+            tint.copy(base).multiplyScalar(0.88 + (1 + Math.sin(x * 11 + z * 9)) * 0.083).toArray(colors, i * 3);
+        }
+        g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        g.computeVertexNormals();
+        return g;
+    }, [color]);
+    return <mesh position={position} scale={[radius, height, radius]} geometry={geometry} receiveShadow>
+        <meshStandardMaterial vertexColors roughness={1} />
+    </mesh>;
 }
 
 /** Instanced clapboard frame houses with gable roofs. */
@@ -262,6 +302,21 @@ function FrameHouses({ seed, count, inner, outer, clear }: { seed: number; count
     }, [seed, count, inner, outer, clear]);
     const roofGeom = useMemo(() => gableGeometry(1, 0.5, 1), []);
     const palette = useMemo(() => ['#e8e2d2', CLAPBOARD, '#b8a07a', '#d7cdb6', '#a65a3f'].map((c) => new THREE.Color(c)), []);
+    const details = useMemo(() => houses.flatMap((h): Block[] => {
+        const at = (x: number, y: number, z: number): [number, number, number] => [
+            h.x + x * Math.cos(h.rot) + z * Math.sin(h.rot), y, h.z - x * Math.sin(h.rot) + z * Math.cos(h.rot),
+        ];
+        const z = h.w * 0.655;
+        return [
+            { position: at(0, h.h - 0.18, z), size: [h.w, 0.28, 0.18], yaw: h.rot, color: '#d2b98c' },
+            { position: at(0, 1.20, z), size: [1.13, 2.4, 0.15], yaw: h.rot, color: '#4a3d34' },
+            ...[-0.3, 0.3].flatMap(side => [
+                { position: at(h.w * side, h.h * 0.61, z), size: [1.2, 1.58, 0.14] as const, yaw: h.rot, color: '#cdb283' },
+                { position: at(h.w * side, h.h * 0.61, z + 0.09), size: [0.88, 1.25, 0.11] as const, yaw: h.rot, color: h.tint > 0.6 ? '#b28350' : '#3b4443' },
+            ]).map(({ size, ...other }): Block => ({ ...other, size: [...size] })),
+            { position: at(h.w * -0.26, h.h + 0.79, -h.w * 0.2), size: [0.76, 2.8, 0.74], yaw: h.rot, color: '#814f3e' },
+        ];
+    }), [houses]);
     const fill = () => {
         const d = new THREE.Object3D();
         houses.forEach((h, i) => {
@@ -272,7 +327,7 @@ function FrameHouses({ seed, count, inner, outer, clear }: { seed: number; count
             bodyRef.current?.setMatrixAt(i, d.matrix);
             bodyRef.current?.setColorAt(i, palette[Math.floor(h.tint * palette.length)]);
             d.position.set(h.x, h.h, h.z);
-            d.scale.set(h.w * 1.08, h.w * 0.9, h.w * 1.36);
+            d.scale.set(h.w * 1.08, h.w * (0.64 + h.tint * 0.55), h.w * 1.36);
             d.updateMatrix();
             roofRef.current?.setMatrixAt(i, d.matrix);
         });
@@ -281,6 +336,7 @@ function FrameHouses({ seed, count, inner, outer, clear }: { seed: number; count
     };
     return (
         <group>
+            <Blocks pieces={details} shadows={false} />
             <instancedMesh ref={(m) => { bodyRef.current = m; fill(); }} args={[undefined, undefined, houses.length]} castShadow receiveShadow>
                 <boxGeometry args={[1, 1, 1]} />
                 <meshStandardMaterial roughness={0.9} />
@@ -373,6 +429,13 @@ function Locomotive({ position, rotation = 0 }: { position: [number, number, num
                     </mesh>
                 )),
             )}
+            <Blocks pieces={[
+                { position: [0.24, 0.99, 1.25], size: [4.77, 0.16, 0.13], color: '#a6977f', pitch: 0.0 },
+                { position: [0.24, 0.99, -1.25], size: [4.77, 0.16, 0.13], color: '#a6977f', pitch: 0.0 },
+                { position: [-3.6, 3.26, 1.22], size: [1.17, 1.0, 0.07], color: '#322d2c' },
+                { position: [-3.6, 3.26, -1.22], size: [1.17, 1.0, 0.07], color: '#322d2c' },
+                { position: [3.23, 2.78, 0], size: [0.32, 0.71, 0.68], color: '#a98552' },
+            ]} />
             {/* tender with wood */}
             <mesh castShadow position={[-6.6, 1.8, 0]}>
                 <boxGeometry args={[3.4, 1.8, 2.4]} />
@@ -382,22 +445,31 @@ function Locomotive({ position, rotation = 0 }: { position: [number, number, num
                 <boxGeometry args={[3.0, 0.5, 2.0]} />
                 <meshStandardMaterial color="#6b4d2e" roughness={1} />
             </mesh>
-            <Particles count={30} area={4} height={10} color="#d8d4cc" size={0.6} speed={0.5} />
+                        <group position={[2.2, 4.4, 0]}>
+                <Particles count={24} area={3.2} height={8} color="#b8a79d" size={0.48} speed={0.43} />
+            </group>
         </group>
     );
 }
 
 function Rails({ z, length = 360 }: { z: number; length?: number }) {
+    const sleepers = useMemo(() => Array.from({ length: Math.floor(length / 1.35) }, (_, i): Block => ({
+        position: [-length / 2 + i * 1.35, 0.16, 0],
+        size: [0.23, 0.22, 2.83 + i % 3 * 0.09],
+        color: ['#6e5541', '#745a45', '#5d4a3e'][i % 3],
+        yaw: Math.sin(i * 2.1) * 0.034,
+    })), [length]);
     return (
         <group position={[0, 0, z]}>
+            <Blocks pieces={sleepers} shadows={false} />
             <mesh receiveShadow position={[0, 0.06, 0]}>
                 <boxGeometry args={[length, 0.12, 4]} />
-                <meshStandardMaterial color="#6b5a46" roughness={1} />
+                <meshStandardMaterial color="#807160" roughness={1} />
             </mesh>
             {[-0.75, 0.75].map((dz) => (
-                <mesh key={dz} position={[0, 0.2, dz]}>
+                <mesh key={dz} position={[0, 0.29, dz]}>
                     <boxGeometry args={[length, 0.14, 0.12]} />
-                    <meshStandardMaterial color="#5c5f63" metalness={0.7} roughness={0.4} />
+                    <meshStandardMaterial color="#898a84" metalness={0.3} roughness={0.46} />
                 </mesh>
             ))}
         </group>
@@ -439,14 +511,14 @@ function LincolnHome({ position }: { position: [number, number, number] }) {
             <mesh castShadow geometry={roof} position={[0, 8.8, 0]}>
                 <meshStandardMaterial color="#4a3b30" roughness={0.95} />
             </mesh>
-            <WindowGrid width={10} rows={2} cols={5} y0={2.6} rowGap={3.6} z={4.5} />
-            {/* green shutters beside each window */}
-            {[0, 1].map((r) => [0, 1, 2, 3, 4].map((c) => [-1, 1].map((s) => (
-                <mesh key={`${r}${c}${s}`} position={[-4 + c * 2 + s * 1.0, 2.6 + r * 3.6, 4.62]}>
-                    <boxGeometry args={[0.45, 2.3, 0.08]} />
-                    <meshStandardMaterial color={SHUTTER} roughness={0.8} />
-                </mesh>
-            ))))}
+            {[2.65, 6.4].flatMap((y, row) => [-4, -2, 0, 2, 4].filter(x => row || x).map(x => (
+                <group key={`${y}-${x}`} position={[x, y, 4.58]}><WindowBay glow={row === 0 && x === -2} shutters /></group>
+            )))}
+            <Blocks pieces={[
+                { position: [0, 5.14, 4.66], size: [5.1, 0.19, 2.65], color: '#433d38' },
+                ...[-2.3, 2.3].map((x): Block => ({ position: [x, 2.66, 5.83], size: [0.27, 4.70, 0.28], color: '#d8c7a9' })),
+                ...Array.from({length: 18}, (_, i): Block => ({ position: [0, 0.27 + i * 0.46, 4.505], size: [12, 0.06, 0.036], color: '#b8a785' })),
+            ]} />
             <mesh position={[0, 1.4, 4.6]}>
                 <boxGeometry args={[1.6, 2.8, 0.2]} />
                 <meshStandardMaterial color="#3b2a1c" roughness={0.8} />
@@ -462,12 +534,15 @@ function LincolnHome({ position }: { position: [number, number, number] }) {
                 </mesh>
             ))}
             {/* white picket fence */}
-            {Array.from({ length: 30 }, (_, i) => (
-                <mesh key={i} position={[-8 + i * 0.55, 0.6, 9]}>
-                    <boxGeometry args={[0.12, 1.2, 0.08]} />
-                    <meshStandardMaterial color="#f2efe6" roughness={0.8} />
-                </mesh>
-            ))}
+            <Blocks pieces={[
+                ...Array.from({ length: 30 }, (_, i): Block => ({
+                    position: [-8 + i * 0.55, 0.66, 9], size: [0.135, 1.29 + (i % 3) * 0.03, 0.10], color: '#d6c9b3',
+                })).filter((_, i) => i < 13 || i > 16),
+                ...[-4.4, 4.4].flatMap(x => [0.34, 0.94].map((y): Block => ({
+                    position: [x, y, 8.91], size: [7.2, 0.12, 0.12], color: '#bfb49e',
+                }))),
+            ]}/>
+
         </group>
     );
 }
@@ -480,6 +555,9 @@ function OldStateCapitol({ position }: { position: [number, number, number] }) {
                 <meshStandardMaterial color={SANDSTONE} roughness={0.85} />
             </mesh>
             <WindowGrid width={30} rows={2} cols={8} y0={3} rowGap={5} z={12} />
+            <Blocks pieces={[0.9, 6.5, 11.8, 12.2].map((y, i): Block => ({
+                position: [0, y, 0], size: [36.45 + i * 0.18, 0.32, 24.5 + i * 0.18], color: i % 2 ? '#beb09a' : '#d5c6aa',
+            }))}/>
             <Portico width={12} height={9} columns={4} position={[0, 0, 13.6]} color={SANDSTONE} />
             <mesh castShadow position={[0, 14, 0]}>
                 <cylinderGeometry args={[5, 5, 4, 20]} />
@@ -496,24 +574,23 @@ function OldStateCapitol({ position }: { position: [number, number, number] }) {
 
 export function Springfield() {
     const clear = useMemo(() => (x: number, z: number) => (Math.abs(x) < 36 && z > -86 && z < 40) || Math.abs(z - 62) < 12, []);
+    const id = useLincolnScene();
+    const springfield = useExperience(s => s.script?.beats['explore-springfield']);
+    const labels = springfield?.kind === 'explore' ? springfield.hotspots : [];
+    const telegraphLabel = labels.find(hotspot => hotspot.id === 'telegraph')?.label ?? 'Telegraph Office';
+    const depotLabel = labels.find(hotspot => hotspot.id === 'train')?.label ?? 'Great Western Depot';
     return (
         <group>
-            {/* the dirt streets */}
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, -20]} receiveShadow>
-                <planeGeometry args={[20, 160]} />
-                <meshStandardMaterial color="#8b7556" roughness={1} />
-            </mesh>
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.045, 18]} receiveShadow>
-                <planeGeometry args={[220, 14]} />
-                <meshStandardMaterial color="#8b7556" roughness={1} />
-            </mesh>
-            {/* plank sidewalks */}
-            {[-1, 1].map((s) => (
-                <mesh key={s} position={[s * 11.5, 0.12, -20]} receiveShadow>
-                    <boxGeometry args={[3, 0.2, 150]} />
-                    <meshStandardMaterial color="#8a6a48" roughness={1} />
-                </mesh>
-            ))}
+            <CivilAtmosphere place="town" />
+            <GroundDetail width={20} length={160} position={[0, 0.04, -20]} tone="#a6967e" />
+            <GroundDetail width={220} length={15} position={[0, 0.046, 18]} tone="#a08d76" />
+            <Blocks shadows={false} pieces={[-1, 1].flatMap(side =>
+                Array.from({ length: 210 }, (_, i): Block => ({
+                    position: [side * 11.5, 0.11, -94 + i * 0.71], size: [2.65, 0.17, 0.68], color: ['#8d6d51', '#937357', '#9b7959'][i % 3],
+                })))} />
+            <TelegraphOffice label={telegraphLabel} />
+            {(id === 'intro' || id === 'explore-springfield' || id === 'election-choice') &&
+                <PeriodFigure person="lincoln" position={id === 'intro' ? [14.2, 0.29, -11.2] : [13.6, 0, -5.5]} facing={0.52} />}
             <OldStateCapitol position={[0, 0, -78]} />
             <LincolnHome position={[-26, 0, -8]} />
             <FrameHouses seed={60} count={46} inner={34} outer={130} clear={clear} />
@@ -521,20 +598,26 @@ export function Springfield() {
             <Rails z={62} />
             <Locomotive position={[30, 0.3, 62]} rotation={Math.PI} />
             {/* the Great Western depot */}
-            <group position={[-30, 0, 72]}>
-                <mesh castShadow receiveShadow position={[0, 3, 0]}>
-                    <boxGeometry args={[18, 6, 8]} />
+            <group position={[28, 0, 72]}>
+                <mesh castShadow receiveShadow position={[0, 2.9, 0]}>
+                    <boxGeometry args={[21, 5.8, 8]} />
                     <primitive object={colonialMats().brick} attach="material" />
                 </mesh>
-                <mesh castShadow position={[0, 6.3, -3]}>
-                    <boxGeometry args={[20, 0.4, 12]} />
-                    <meshStandardMaterial color="#4a3b30" roughness={0.95} />
-                </mesh>
+                <Blocks pieces={[
+                    { position: [0, 6.0, -1.4], size: [23, 0.26, 11.4], color: '#504540', pitch: -0.11 },
+                    { position: [0, 4.55, -4.22], size: [13.7, 0.61, 0.16], color: '#bd9660' },
+                    { position: [0, 0.33, -7.25], size: [25.3, 0.62, 7.2], color: '#8a6b51' },
+                    ...[-10, -4, 4, 10].map((x): Block => ({ position: [x, 2.62, -6.55], size: [0.27, 4.87, 0.24], color: '#c1a477' })),
+                ]} />
+                <LandmarkSign label={depotLabel} position={[0, 4.55, -4.32]} width={9.1} height={0.75} reverse />
+                {[-7, -2, 3, 8].map(x => <group key={x} position={[x, 3, -4.1]} rotation={[0, Math.PI, 0]}><WindowBay glow /></group>)}
             </group>
             <Flag position={[8, 0, 8]} kind="us" height={11} />
             <Fire position={[-6, 0, 30]} scale={1.1} />
             <Fire position={[10, 0, -36]} scale={0.9} />
-            <Citizens count={70} radius={28} seed={61} style="colonial" />
+            <group position={[-13, 0, 8]}><Citizens count={21} radius={8} seed={61} style="colonial" /></group>
+            <group position={[26, 0, -2]}><Citizens count={20} radius={6} seed={65} style="colonial" /></group>
+            <pointLight position={[16, 7, -3]} color="#ffc49f" intensity={55} distance={30} decay={1.8} />
             <Trees count={50} innerRadius={90} outerRadius={190} seed={62} />
         </group>
     );
@@ -567,6 +650,15 @@ function Capitol({ position, finished = false }: { position: [number, number, nu
                     ))}
                 </group>
             ))}
+            {!finished && <Blocks pieces={[
+                { position: [0, 17.75, 0], size: [61, 0.48, 31.2], color: '#b7aa96' },
+                { position: [0, 10.4, 15.21], size: [60, 0.39, 0.34], color: '#c9bdab' },
+                { position: [10.5, 44.7, 0], size: [0.055, 20, 0.055], color: '#514a43' },
+                { position: [10.5, 34.7, 0], size: [2.5, 0.45, 1.44], color: '#6c5742' },
+                ...[35.2, 37.2, 39.2].map((y, i): Block => ({
+                    position: [12.5 - i * 1.7, y, 0], size: [4.1, 0.22, 0.24], color: '#5e5143',
+                })),
+            ]} />}
             <WindowGrid width={54} rows={2} cols={14} y0={4} rowGap={7} z={15.02} />
             <Portico width={22} height={14} columns={8} position={[0, 2, 18]} />
             {[0, 1, 2, 3].map((i) => (
@@ -649,6 +741,11 @@ function WhiteHouse({ position, rotation = 0, flag = 'us' }: { position: [number
                 <meshStandardMaterial color="#f5f3ee" roughness={0.65} />
             </mesh>
             <WindowGrid width={42} rows={2} cols={11} y0={3.4} rowGap={5} z={11.02} />
+            <Blocks pieces={[
+                { position: [0, 8.2, 11.18], size: [46.3, 0.32, 0.41], color: '#c9c5b6' },
+                { position: [0, 0.65, 13.13], size: [22.5, 1.26, 6.1], color: '#d4c9b8' },
+                { position: [0, 1.07, 13.83], size: [20.2, 0.34, 5.2], color: '#d6cabc' },
+            ]}/>
             <Portico width={14} height={11} columns={4} position={[0, 0, 13.4]} color="#f5f3ee" />
             <mesh position={[0, 13.4, 0]}>
                 <boxGeometry args={[47, 0.8, 23]} />
@@ -660,15 +757,31 @@ function WhiteHouse({ position, rotation = 0, flag = 'us' }: { position: [number
 }
 
 export function Washington1861({ year = 1861 }: { year?: 1861 | 1917 }) {
+    const id = useLincolnScene();
     const modern = year === 1917;
     const usFlag: FlagKind = modern ? 'us-1917' : 'us';
+    if (!modern && whiteHouseScenes.has(id)) {
+        return <group>
+            <WashingtonAction id={id} />
+            {id === 'lincoln-survives' && <LincolnEndingCamera position={[-46, 7.8, 105]} target={[-55, 4.6, 92]} />}
+        </group>;
+    }
     return (
         <group>
             {/* Pennsylvania Avenue, mud and cobbles */}
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 20]} receiveShadow>
+            {modern ? <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 20]} receiveShadow>
                 <planeGeometry args={[24, 200]} />
                 <meshStandardMaterial color="#8a7a62" roughness={1} />
-            </mesh>
+            </mesh> : <>
+                <CivilAtmosphere place="city" />
+                <GroundDetail width={25} length={200} position={[0, 0.044, 20]} tone="#b3a58c" />
+                <WashingtonAction id={id} />
+                {id === 'war-begins' && <>
+                    <MarchingRanks position={[30, 0, -24]} angle={0.95} retreat columns={6} rows={4} />
+                    <MarchingRanks position={[5, 0, -28]} angle={Math.PI} retreat columns={5} rows={4} />
+                </>}
+                {id === 'peaceful-abolition' && <LincolnEndingCamera position={[11, 7, -32]} target={[0, 4.6, -49]} />}
+            </>}
             <Capitol position={[0, 0, -100]} finished={modern} />
             <WhiteHouse position={[-70, 0, 70]} rotation={0.9} flag={usFlag} />
             {/* the Washington Monument stands a third finished, as it would until 1877 */}
@@ -703,7 +816,27 @@ export function Washington1861({ year = 1861 }: { year?: 1861 | 1917 }) {
 }
 
 // ─── Charleston harbour, 12 April 1861, 4:30 in the morning ────────────────
-function FortSumter() {
+function casemates(length: number): Block[] {
+    const trim: Block[] = [
+        { position: [0, 11.84, 0], size: [length + 1.6, 0.47, 3.55], color: '#886758' },
+        { position: [0, 1.04, 0], size: [length + 1.6, 0.43, 3.38], color: '#6e6259' },
+    ];
+    for (const side of [-1, 1]) {
+        for (const y of [3.5, 7.5]) {
+            for (let i = 0; i < 6; i++) {
+                const x = -length / 2 + length / 6 * (i + 0.5);
+                trim.push(
+                    { position: [x, y, 1.631 * side], size: [1.3, 1.92, 0.12], color: '#77554b' },
+                    { position: [x, y - 0.08, 1.704 * side], size: [0.88, 1.34, 0.07], color: '#2b2728' },
+                    { position: [x, y - 0.78, 1.78 * side], size: [1.38, 0.14, 0.38], color: '#9a7d6a' },
+                );
+            }
+        }
+    }
+    return trim;
+}
+
+function FortSumter({ evacuating, shelling }: { evacuating: boolean; shelling: boolean }) {
     const m = colonialMats();
     const R = 22;
     const sides = useMemo(() => Array.from({ length: 5 }, (_, i) => {
@@ -716,26 +849,24 @@ function FortSumter() {
     }), []);
     return (
         <group>
-            {/* sand and rubble island */}
-            <mesh position={[0, 0.3, 0]} receiveShadow>
-                <cylinderGeometry args={[34, 36, 0.8, 5]} />
-                <meshStandardMaterial color="#c8b48a" roughness={1} />
+            <mesh position={[0, 0.08, 0]} rotation={[0, Math.PI / 10, 0]} receiveShadow>
+                <cylinderGeometry args={[23.3, 26, 0.8, 5]} />
+                <meshStandardMaterial color="#807864" roughness={0.97} />
             </mesh>
+            <Blocks shadows={false} pieces={sides.flatMap(({ mid, len, rot }, j) => Array.from({ length: 15 }, (_, i): Block => {
+                const offset = (-0.49 + i / 14) * len;
+                return { position: [mid.x + Math.cos(rot) * offset - Math.sin(rot) * 3.7, 0.34, mid.y - Math.sin(rot) * offset - Math.cos(rot) * 3.7],
+                    size: [1.1 + (i % 3) * 0.68, 0.69 + ((i + j) % 4) * 0.2, 1.62 + (i % 4) * 0.3],
+                    yaw: rot + i * 0.64, color: ['#666459', '#877f6d', '#746e62'][i % 3] };
+            }))} />
             {sides.map((s, i) => (
                 <group key={i} position={[s.mid.x, 0, s.mid.y]} rotation={[0, s.rot, 0]}>
                     <mesh castShadow receiveShadow position={[0, 6, 0]}>
                         <boxGeometry args={[s.len + 1.5, 12, 3.2]} />
                         <primitive object={m.brick} attach="material" />
                     </mesh>
-                    {/* two tiers of casemate gun embrasures */}
-                    {[3.5, 7.5].map((y) =>
-                        Array.from({ length: 6 }, (_, k) => (
-                            <mesh key={`${y}${k}`} position={[-s.len / 2 + (s.len / 6) * (k + 0.5), y, 1.62]}>
-                                <boxGeometry args={[0.9, 1.2, 0.1]} />
-                                <meshStandardMaterial color="#1a1412" roughness={1} />
-                            </mesh>
-                        )),
-                    )}
+                    <Blocks pieces={casemates(s.len)} />
+
                 </group>
             ))}
             {/* barracks inside the parade ground */}
@@ -743,9 +874,8 @@ function FortSumter() {
                 <boxGeometry args={[18, 8, 5]} />
                 <primitive object={m.brickDark} attach="material" />
             </mesh>
-            <Flag position={[0, 0, 4]} kind="us" height={20} size={1.4} />
-            <Fire position={[-8, 8, -6]} scale={1.4} />
-            <Fire position={[6, 8, -4]} scale={1.1} />
+            <Flag position={[0, 8, 4]} kind="us" height={15} size={1.7} lower={evacuating} />
+            {shelling && <Fire position={[-8, 8, -6]} scale={0.75} />}
         </group>
     );
 }
@@ -756,7 +886,7 @@ function Bombardment({ batteries }: { batteries: [number, number, number][] }) {
     const flashes = useRef<THREE.Group>(null);
     const plan = useMemo(() => {
         const rand = mulberry32(19);
-        return Array.from({ length: 10 }, (_, i) => ({ from: batteries[i % batteries.length], phase: rand() * 6, period: 4.5 + rand() * 2.5, tx: (rand() - 0.5) * 30, tz: (rand() - 0.5) * 30 }));
+        return Array.from({ length: 4 }, (_, i) => ({ from: batteries[i % batteries.length], phase: rand() * 6, period: 4.5 + rand() * 2.5, tx: (rand() - 0.5) * 30, tz: (rand() - 0.5) * 30 }));
     }, [batteries]);
     useFrame(({ clock }) => {
         const t = clock.elapsedTime;
@@ -765,14 +895,14 @@ function Bombardment({ batteries }: { batteries: [number, number, number][] }) {
             const shell = shells.current?.children[i];
             const flash = flashes.current?.children[i] as THREE.Mesh | undefined;
             if (shell) {
-                shell.position.set(p.from[0] + (p.tx - p.from[0]) * k, 4 + Math.sin(k * Math.PI) * 70, p.from[2] + (p.tz - p.from[2]) * k);
+                shell.position.set(p.from[0] + (p.tx - p.from[0]) * k, 4 + Math.sin(k * Math.PI) * 36, p.from[2] + (p.tz - p.from[2]) * k);
                 shell.visible = k < 0.97;
             }
             if (flash) {
                 const burst = k > 0.95 ? (k - 0.95) / 0.05 : 0;
                 flash.position.set(p.tx, 6, p.tz);
-                flash.scale.setScalar(burst > 0 ? 2 + burst * 6 : 0.001);
-                (flash.material as THREE.MeshBasicMaterial).opacity = burst > 0 ? 1 - burst : 0;
+                flash.scale.setScalar(burst > 0 ? 0.6 + burst * 4 : 0.001);
+                (flash.material as THREE.MeshBasicMaterial).opacity = burst > 0 ? (1 - burst) * 0.72 : 0;
             }
         });
     });
@@ -781,8 +911,8 @@ function Bombardment({ batteries }: { batteries: [number, number, number][] }) {
             <group ref={shells}>
                 {plan.map((_, i) => (
                     <mesh key={i}>
-                        <sphereGeometry args={[0.7, 8, 6]} />
-                        <meshBasicMaterial color="#ffb347" />
+                        <sphereGeometry args={[0.22, 8, 6]} />
+                        <meshBasicMaterial color="#c2a580" />
                     </mesh>
                 ))}
             </group>
@@ -790,7 +920,7 @@ function Bombardment({ batteries }: { batteries: [number, number, number][] }) {
                 {plan.map((_, i) => (
                     <mesh key={i}>
                         <sphereGeometry args={[1, 12, 8]} />
-                        <meshBasicMaterial color="#ffd27a" transparent opacity={0} depthWrite={false} />
+                        <meshBasicMaterial color="#ccaa88" transparent opacity={0} depthWrite={false} />
                     </mesh>
                 ))}
             </group>
@@ -799,87 +929,108 @@ function Bombardment({ batteries }: { batteries: [number, number, number][] }) {
 }
 
 export function CharlestonHarbor() {
-    const batteries = useMemo<[number, number, number][]>(() => [[-150, 0, -60], [-140, 0, -90], [130, 0, -110], [150, 0, -70]], []);
+    const id = useLincolnScene();
+    const line = useExperience(s => s.narrationIndex);
+    const evacuation = id === 'sumter-abandoned' || id === 'confederacy-peaceful';
+    const shelling = id === 'sumter-choice' || id === 'sumter-intro' && line > 0;
+    const departure = useRef<THREE.Group>(null);
+    const water = useMemo(() => civilTexture('water').clone(), []);
+    const batteries = useMemo<[number, number, number][]>(() => [[-79, 0, -53], [-88, 0, -69], [91, 0, -82], [100, 0, -61]], []);
+    const foam = useMemo<Block[]>(() => {
+        const random = mulberry32(1861);
+        return Array.from({ length: 100 }, () => {
+            const angle = random() * Math.PI * 2;
+            const radius = 24.8 + random() * 8;
+            return { position: [Math.cos(angle) * radius, 0.19, Math.sin(angle) * radius],
+                size: [0.18 + random() * 0.13, 0.025, 0.9 + random() * 2.3], yaw: -angle, color: random() > 0.35 ? '#8a9e97' : '#546c69' };
+        });
+    }, []);
+    useFrame(({ clock }, delta) => {
+        const t = clock.elapsedTime;
+        water.offset.set(t * 0.019, t * 0.034);
+        if (!departure.current) return;
+        departure.current.position.y = Math.sin(t * 1.35) * 0.16;
+        departure.current.rotation.z = Math.sin(t * 0.82) * 0.018;
+        departure.current.position.z = evacuation ? Math.min(94, departure.current.position.z + delta * 2.3) : 0;
+    });
+    useEffect(() => () => water.dispose(), [water]);
     return (
         <group>
-            {/* the harbour */}
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.1, 0]} receiveShadow>
+            <CivilAtmosphere place="harbor" />
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.17, 0]} receiveShadow>
                 <planeGeometry args={[900, 900]} />
-                <meshStandardMaterial color="#3d5a6a" roughness={0.12} metalness={0.45} />
+                <meshStandardMaterial color="#37545f" roughness={0.82} metalness={0.04} bumpMap={water} bumpScale={0.21} envMapIntensity={0.31} />
             </mesh>
-            <FortSumter />
-            {/* the shore batteries at Fort Johnson and Cummings Point */}
-            {[[-160, -80, 90], [150, -95, 80]].map(([x, z, w]) => (
-                <mesh key={x} position={[x, 0.6, z]} receiveShadow>
-                    <boxGeometry args={[w, 1.2, 60]} />
-                    <meshStandardMaterial color="#b8a47a" roughness={1} />
-                </mesh>
-            ))}
+            <Blocks pieces={foam} shadows={false} />
+            <FortSumter evacuating={evacuation} shelling={shelling} />
+            {[[-91, -60, 46], [103, -70, 49]].map(([x, z, width]) => <group key={x}>
+                <Hill position={[x, 0.12, z]} radius={width} height={3.6} color="#a28b69" />
+                <Hill position={[x + (x < 0 ? -19 : 19), 0.12, z - 25]} radius={width * 1.22} height={5.3} color="#756b50" />
+            </group>)}
             {batteries.map((b, i) => (
                 <group key={i}>
-                    <FieldGun position={[b[0], 1.2, b[2]]} rotation={Math.atan2(-b[0], -b[2])} />
-                    <Fire position={[b[0] + 3, 1.2, b[2]]} scale={0.8} />
+                    <FieldGun position={[b[0], 2.9, b[2]]} rotation={Math.atan2(-b[0], -b[2])} />
+                    <Blocks pieces={Array.from({ length: 8 }, (_, j): Block => ({
+                        position: [b[0] - 4.2 + j * 1.2, 3.08, b[2] - 1.7], size: [1.32, 0.64 + (j % 3) * 0.32, 1.36],
+                        color: j % 2 ? '#8f7557' : '#a28a6d',
+                    }))} />
+                    {shelling && <Fire position={[b[0] + 3, 3.1, b[2]]} scale={0.4} />}
                 </group>
             ))}
-            <Flag position={[-150, 1.2, -75]} kind="csa-national" height={10} />
-            <Flag position={[140, 1.2, -90]} kind="csa-national" height={10} />
-            <Bombardment batteries={batteries} />
-            {/* the relief fleet waiting at the harbour bar */}
-            <TallShip position={[40, 0, 150]} rotation={-0.4} flag="#3c3b6e" />
-            <TallShip position={[-30, 0, 170]} rotation={0.3} flag="#3c3b6e" />
-            {/* the city on the far shore */}
+            <Flag position={[-92, 3, -70]} kind="csa-national" height={10} size={1.2} />
+            <Flag position={[100, 3, -87]} kind="csa-national" height={10} size={1.2} />
+            {shelling && <Bombardment batteries={batteries} />}
+            <group ref={departure}>
+                <ReliefVessel position={evacuation ? [20, 0.15, 25] : [5, 0.15, 52]} yaw={evacuation ? Math.PI + 0.72 : -0.79} flag={flagTexture('us')} />
+            </group>
+            {!evacuation && <ReliefVessel position={[31, 0.18, 60]} yaw={-0.68} flag={flagTexture('us')} />}
             <group position={[0, 0, -250]}>
                 <FrameHouses seed={91} count={40} inner={0} outer={120} />
             </group>
-            <Particles count={160} area={120} height={40} color="#c9c2b8" size={0.8} speed={0.3} />
+            <Particles count={42} area={100} height={13} color="#cab49e" size={0.32} speed={0.23} />
+            {id === 'confederacy-peaceful' && <LincolnEndingCamera position={[24, 30, 92]} target={[0, 7, 15]} />}
         </group>
     );
 }
 
 // ─── Antietam, 17 September 1862: the cornfield, the church and the bridge ──
 function Cornfield({ x0, x1, z0, z1, seed = 3 }: { x0: number; x1: number; z0: number; z1: number; seed?: number }) {
-    const ref = useRef<THREE.InstancedMesh>(null);
-    const stalks = useMemo(() => {
+    const plants = useMemo(() => {
         const rand = mulberry32(seed);
-        const out: [number, number, number][] = [];
-        for (let x = x0; x < x1; x += 2.2) for (let z = z0; z < z1; z += 2.6) out.push([x + (rand() - 0.5) * 0.8, z + (rand() - 0.5) * 0.8, 2.4 + rand() * 1.2]);
-        return out;
+        const batch: Block[] = [];
+        for (let x = x0; x < x1; x += 2.1) for (let z = z0; z < z1; z += 2.7) {
+            const density = 0.32 + Math.min(0.63, Math.min(x - x0, x1 - x, z - z0, z1 - z) * 0.1);
+            if (rand() > density) continue;
+            const px = x + (rand() - 0.5) * 1.5;
+            const pz = z + (rand() - 0.5) * 2.0;
+            const h = 1.45 + rand() * 1.27;
+            const a = rand() * 6;
+            batch.push(
+                { position: [px, h / 2, pz], size: [0.15, h, 0.12], yaw: a, color: '#a3975d' },
+                { position: [px + 0.20, h * 0.61, pz + 0.18], size: [0.22, 0.95, 0.10], pitch: 0.61, yaw: a, color: '#8b8b55' },
+                { position: [px - 0.28, h * 0.83, pz + 0.03], size: [0.15, 0.73, 0.10], pitch: -0.38, yaw: a, color: '#b3a161' },
+            );
+        }
+        return batch;
     }, [x0, x1, z0, z1, seed]);
-    const fill = (mesh: THREE.InstancedMesh | null) => {
-        if (!mesh) return;
-        const d = new THREE.Object3D();
-        stalks.forEach(([x, z, h], i) => {
-            d.position.set(x, h / 2, z);
-            d.scale.set(1, h, 1);
-            d.rotation.set((x % 1) * 0.15, x * z, 0);
-            d.updateMatrix();
-            mesh.setMatrixAt(i, d.matrix);
-        });
-        mesh.instanceMatrix.needsUpdate = true;
-    };
-    return (
-        <instancedMesh ref={(m) => { ref.current = m; fill(m); }} args={[undefined, undefined, stalks.length]} castShadow>
-            <coneGeometry args={[0.5, 1, 5]} />
-            <meshStandardMaterial color="#a8a24e" roughness={1} flatShading />
-        </instancedMesh>
-    );
+    return <Blocks pieces={plants} shadows={false} />;
 }
 
 function StoneBridge({ position, rotation = 0 }: { position: [number, number, number]; rotation?: number }) {
     return (
         <group position={position} rotation={[0, rotation, 0]}>
             {[-6, 0, 6].map((x) => (
-                <mesh key={x} castShadow position={[x, 1.4, 0]} rotation={[Math.PI / 2, 0, 0]}>
-                    <torusGeometry args={[2.6, 0.9, 8, 16, Math.PI]} />
+                <mesh key={x} castShadow position={[x, 1.12, 0]} scale={[1, 0.86, 2.32]}>
+                    <torusGeometry args={[2.52, 0.86, 8, 20, Math.PI]} />
                     <meshStandardMaterial color="#9a958a" roughness={1} />
                 </mesh>
             ))}
-            <mesh castShadow receiveShadow position={[0, 4.2, 0]}>
+            <mesh castShadow receiveShadow position={[0, 3.72, 0]}>
                 <boxGeometry args={[22, 1, 5]} />
                 <meshStandardMaterial color="#a39d90" roughness={1} />
             </mesh>
             {[-1, 1].map((s) => (
-                <mesh key={s} position={[0, 5.0, s * 2.3]}>
+                <mesh key={s} position={[0, 4.52, s * 2.3]}>
                     <boxGeometry args={[22, 0.8, 0.5]} />
                     <meshStandardMaterial color="#8f8a7e" roughness={1} />
                 </mesh>
@@ -889,14 +1040,25 @@ function StoneBridge({ position, rotation = 0 }: { position: [number, number, nu
 }
 
 export function AntietamField() {
+    const id = useLincolnScene();
+    const lost = id === 'antietam-lost' || id === 'confederacy-antietam';
     const roof = useMemo(() => gableGeometry(11, 3, 15), []);
     return (
         <group>
+            <CivilAtmosphere place="battle" />
+            <FieldSurface antietam />
+            {id === 'antietam-battle' && <FieldOpeningCamera key={id} id={id} />}
+            {lost && <>
+                <PeriodFigure person="lee" position={[-28, 0, -8]} facing={0.58} />
+                <MarchingRanks position={[-16, 0, -24]} angle={0.75} retreat columns={8} rows={3} />
+                <MarchingRanks position={[-42, 0, -32]} angle={-0.71} retreat columns={6} rows={4} />
+            </>}
+            {id === 'confederacy-antietam' && <LincolnEndingCamera position={[-2, 10, 28]} target={[-26, 4, -26]} />}
             <Hill position={[-40, 0, -240]} radius={90} height={14} color="#6f8a4c" />
             <Hill position={[110, 0, 120]} radius={70} height={10} color="#6f8a4c" />
-            <Cornfield x0={-150} x1={-74} z0={-70} z1={10} />
+            <Cornfield x0={-99} x1={-42} z0={-68} z1={5} />
             {/* the Dunker Church, whitewashed brick */}
-            <group position={[-62, 0, -96]}>
+            <group position={[-49, 0, -77]}>
                 <mesh castShadow receiveShadow position={[0, 3.5, 0]}>
                     <boxGeometry args={[10, 7, 14]} />
                     <meshStandardMaterial color="#f1eee6" roughness={0.9} />
@@ -904,27 +1066,31 @@ export function AntietamField() {
                 <mesh castShadow geometry={roof} position={[0, 7, 0]} rotation={[0, Math.PI / 2, 0]}>
                     <meshStandardMaterial color="#4a3b30" roughness={0.95} />
                 </mesh>
+                {[-3.2, 3.2].map(x => <group key={x} position={[x, 4.1, 7.1]}><WindowBay shutters /></group>)}
+                <Blocks pieces={[
+                    { position: [0, 1.74, 7.18], size: [1.69, 3.5, 0.25], color: '#3d463e' },
+                    { position: [0, 3.54, 7.14], size: [2.15, 0.19, 0.48], color: '#cfc3ac' },
+                    { position: [0, 0.13, 7.56], size: [2.56, 0.23, 1.2], color: '#a9a18f' },
+                ]}/>
             </group>
             {/* the Sunken Road, worn below the fields */}
-            <mesh rotation={[-Math.PI / 2, 0, 0.12]} position={[-10, 0.05, -64]} receiveShadow>
-                <planeGeometry args={[150, 6]} />
-                <meshStandardMaterial color="#7d6a4e" roughness={1} />
-            </mesh>
-            <RailFence from={[-85, -60]} to={[65, -76]} />
-            <RailFence from={[-85, -70]} to={[65, -86]} />
-            {/* Antietam Creek and Burnside's Bridge */}
-            <mesh rotation={[-Math.PI / 2, 0, 0.08]} position={[96, 0.08, 0]}>
-                <planeGeometry args={[14, 500]} />
-                <meshStandardMaterial color="#4f7480" roughness={0.15} metalness={0.4} />
-            </mesh>
-            <StoneBridge position={[96, 0, 18]} rotation={0.08} />
+            <GroundDetail width={151} length={6.6} position={[-10, 0.051, -64]} yaw={0.11} tone="#7b654c" />
+            <Blocks pieces={[-1, 1].flatMap(side => Array.from({ length: 42 }, (_, i): Block => ({
+                position: [-84 + i * 3.57, 0.23, -56 - i * 0.39 + side * 3.5],
+                size: [3.86, 0.43 + (i % 4) * 0.12, 1.30], yaw: 0.11, color: ['#898064', '#8c7961', '#786d52'][i % 3],
+            })))} shadows={false} />
+            <RailFence from={[-85, -53]} to={[-24, -60]} />
+            <RailFence from={[-17, -60]} to={[65, -69]} />
+            <RailFence from={[-85, -63]} to={[25, -76]} />
+            <AntietamCreek />
+            <StoneBridge position={[91, 0, 18]} rotation={0.27} />
             <RailFence from={[-120, 40]} to={[-70, 90]} />
             <RailFence from={[60, 70]} to={[70, 120]} />
             <Flag position={[-30, 0, 76]} kind="us" height={10} />
             <Flag position={[30, 0, 76]} kind="us" height={10} />
-            <Flag position={[0, 0, -86]} kind="csa-battle" height={10} />
+            <Flag position={[1, 0, -68]} kind="csa-battle" height={11.5} size={1.45} />
             <Trees count={50} innerRadius={110} outerRadius={200} seed={33} />
-            <Particles count={160} color="#e6e2da" size={0.6} speed={0.3} />
+            <Particles count={45} height={10} color="#d4c8b2" size={0.30} speed={0.3} />
         </group>
     );
 }
@@ -933,67 +1099,108 @@ export function AntietamField() {
 function StoneWall({ from, to }: { from: [number, number]; to: [number, number] }) {
     const len = Math.hypot(to[0] - from[0], to[1] - from[1]);
     const rot = -Math.atan2(to[1] - from[1], to[0] - from[0]);
-    return (
-        <mesh castShadow receiveShadow position={[(from[0] + to[0]) / 2, 0.6, (from[1] + to[1]) / 2]} rotation={[0, rot, 0]}>
-            <boxGeometry args={[len, 1.2, 1.2]} />
-            <meshStandardMaterial color="#8f8b82" roughness={1} flatShading />
-        </mesh>
-    );
+    const pieces = useMemo(() => {
+        const rand = mulberry32(Math.round(len * 13));
+        const rocks: Block[] = [];
+        const colors = ['#9b9382', '#77776a', '#a7a08c', '#867d70'];
+        for (let row = 0; row < 3; row++) {
+            const start = -len / 2 + (row % 2) * 0.46;
+            for (let x = start; x < len / 2;) {
+                const width = Math.min(len / 2 - x, 0.55 + rand() * 1.03);
+                rocks.push({ position: [x + width * 0.5, 0.18 + row * 0.37, (rand() - 0.5) * 0.26],
+                    size: [width * 0.94, 0.34 + rand() * 0.09, 1.02 - row * 0.12 + rand() * 0.18],
+                    color: colors[Math.floor(rand() * colors.length)], yaw: (rand() - 0.5) * 0.19, pitch: (rand() - 0.5) * 0.14 });
+                x += width;
+            }
+        }
+        return rocks;
+    }, [len]);
+    return <group position={[(from[0] + to[0]) / 2, 0, (from[1] + to[1]) / 2]} rotation={[0, rot, 0]}>
+        <Blocks pieces={pieces} />
+    </group>;
 }
 
 export function GettysburgField() {
+    const id = useLincolnScene();
     const m = colonialMats();
+    const lost = id === 'gettysburg-lost' || id === 'confederacy-wins';
+    const delayed = id.endsWith('-delayed');
+    const briefing = id.includes('gettysburg-choice') || id.startsWith('explore-gettysburg');
+    const defending = id.startsWith('gettysburg-hold');
+    const attacking = id.startsWith('gettysburg-attack');
+    const angle = defending ? 34 : 44;
+    const orchard = useMemo<[number, number, number][]>(() => {
+        const random = mulberry32(34);
+        return Array.from({ length: 34 }, (_, i) => [-137 + i * 7.9 + random() * 6, 0, -107 - random() * 29]);
+    }, []);
+    const copse = useMemo<[number, number, number][]>(() => [[6, 0, 58], [12, 0, 63], [13, 0, 69], [2, 0, 66], [17, 0, 58]], []);
     return (
         <group>
+            <CivilAtmosphere place="battle" />
+            <FieldSurface />
+            {!briefing && id.startsWith('gettysburg-') && !lost && <FieldOpeningCamera key={id} id={id} />}
+            {briefing && <>
+                <MarchingRanks position={[-18, 0, 59]} columns={delayed ? 6 : 10} rows={3} />
+                {!delayed && <MarchingRanks position={[-62, 0, 69]} columns={8} rows={4} />}
+                {delayed && <group position={[-48, 0, 68]}>
+                    <Blocks pieces={[
+                        { position: [0, 1.71, 0], size: [2.7, 0.18, 1.7], color: '#82573c' },
+                        { position: [0, 0.80, 0], size: [2.4, 1.63, 1.28], color: '#694935' },
+                        { position: [0.13, 1.83, 0.2], size: [1.05, 0.07, 0.65], color: '#e5c797', yaw: 0.35 },
+                    ]}/>
+                    <PeriodFigure person="escort" position={[-1.6, 0, -0.69]} facing={0.28} scale={0.73} />
+                </group>}
+                <MarchingRanks position={[0, 0, -78]} columns={12} rows={4} angle={Math.PI} confederate />
+            </>}
+            {lost && <>
+                <PeriodFigure person="lee" position={[-21, 0, 39]} facing={0.47} />
+                <MarchingRanks position={[-12, 0, 28]} columns={9} rows={4} angle={0.88} retreat />
+                <MarchingRanks position={[-36, 0, 24]} columns={6} rows={3} angle={-0.65} retreat />
+            </>}
+            {id === 'confederacy-wins' && <LincolnEndingCamera position={[-4, 16, 85]} target={[-33, 3, 37]} />}
             {/* Cemetery Ridge, the Union line, and the Round Tops to the south */}
             <Hill position={[0, 0, 160]} radius={90} height={9} color="#6c8549" />
             <Hill position={[120, 0, 50]} radius={30} height={22} color="#5f7a42" />
             <Hill position={[160, 0, 70]} radius={40} height={34} color="#567038" />
             <Hill position={[-130, 0, 70]} radius={36} height={14} color="#6c8549" />
             {/* the stone wall and the Angle */}
-            <StoneWall from={[-70, 52]} to={[-6, 52]} />
-            <StoneWall from={[-6, 52]} to={[-6, 44]} />
-            <StoneWall from={[-6, 44]} to={[70, 44]} />
+            <StoneWall from={[-70, angle + 8]} to={[-6, angle + 8]} />
+            <StoneWall from={[-6, angle + 8]} to={[-6, angle]} />
+            <StoneWall from={[-6, angle]} to={[70, angle]} />
+            {defending && <>
+                <Flag position={[-7, 0, 46]} kind="us" height={7.6} size={1.35} />
+                <FieldGun position={[12, 0, 44]} rotation={Math.PI} />
+            </>}
+            {attacking && <>
+                <Flag position={[-28, 0, 30]} kind="us" height={7.5} size={1.3} />
+                <Flag position={[9, 0, -40]} kind="csa-battle" height={8.0} size={1.4} />
+                {[-14, 0, 13].map(x => <FieldGun key={x} position={[x + 8, 0, -48]} />)}
+            </>}
             {/* the copse of trees, the "High Water Mark" */}
-            {[[6, 58], [12, 62], [2, 64], [16, 56], [9, 68]].map(([x, z], i) => (
-                <group key={i} position={[x, 0, z]}>
-                    <mesh position={[0, 2, 0]}>
-                        <cylinderGeometry args={[0.35, 0.45, 4, 6]} />
-                        <meshStandardMaterial color="#4c3a2a" roughness={1} />
-                    </mesh>
-                    <mesh castShadow position={[0, 6, 0]}>
-                        <icosahedronGeometry args={[3.6, 0]} />
-                        <meshStandardMaterial color="#3e5a2c" roughness={1} flatShading />
-                    </mesh>
-                </group>
-            ))}
+            <Orchard trees={copse} seed={39} />
             {/* Union batteries along the crest */}
             {[-60, -40, -20, 30, 50, 70].map((x) => (
                 <FieldGun key={x} position={[x, 0, 60]} rotation={Math.PI} />
             ))}
             {/* the Emmitsburg Road and its fences crossing the field */}
-            <mesh rotation={[-Math.PI / 2, 0, -0.35]} position={[30, 0.05, 0]} receiveShadow>
-                <planeGeometry args={[8, 320]} />
-                <meshStandardMaterial color="#8d7a5c" roughness={1} />
-            </mesh>
-            <RailFence from={[-20, -60]} to={[80, 60]} />
-            <RailFence from={[-12, -66]} to={[88, 54]} />
-            {/* Seminary Ridge, where the Confederate line waits in the trees */}
-            <Trees count={40} innerRadius={130} outerRadius={180} seed={44} />
-            {Array.from({ length: 16 }, (_, i) => (
-                <group key={i} position={[-150 + i * 20, 0, -120 - (i % 3) * 6]}>
-                    <mesh castShadow position={[0, 6, 0]}>
-                        <icosahedronGeometry args={[5, 0]} />
-                        <meshStandardMaterial color="#3b5529" roughness={1} flatShading />
-                    </mesh>
-                </group>
-            ))}
+            <GroundDetail width={9.8} length={320} position={[30, 0.059, 0]} yaw={0.68} tone="#c6b499" />
+            <RailFence from={[-30, -67]} to={[19, -6]} />
+            <RailFence from={[29, 6]} to={[80, 69]} />
+            <RailFence from={[-22, -72]} to={[24, -16]} />
+            <RailFence from={[34, -3]} to={[92, 69]} />
+            <Trees count={27} innerRadius={148} outerRadius={188} seed={44} />
+            <Orchard trees={orchard} seed={46} />
             {/* the Lutheran Seminary cupola and the town beyond */}
-            <group position={[-110, 0, -140]}>
+            <group position={[-46, 0, -121]}>
                 <mesh castShadow position={[0, 6, 0]}>
                     <boxGeometry args={[22, 12, 12]} />
                     <primitive object={m.brick} attach="material" />
                 </mesh>
+                <WindowGrid width={17} rows={2} cols={6} y0={3.7} rowGap={4.7} z={6.02} />
+                <Blocks pieces={[
+                    { position: [0, 12.35, 0], size: [22.9, 0.66, 12.9], color: '#52453b' },
+                    { position: [0, 11.87, 6.15], size: [22.3, 0.42, 0.38], color: '#b49a76' },
+                ]}/>
                 <mesh castShadow position={[0, 14, 0]}>
                     <cylinderGeometry args={[2, 2, 4, 8]} />
                     <meshStandardMaterial color="#f2efe6" roughness={0.7} />
@@ -1024,143 +1231,14 @@ export function GettysburgField() {
             <Flag position={[-30, 0, -100]} kind="csa-battle" height={10} />
             <Flag position={[30, 0, -104]} kind="csa-battle" height={10} />
             {/* smoke of the great cannonade */}
-            <Particles count={240} color="#dcd8d0" size={0.75} speed={0.25} />
+            <Particles count={54} height={11} color="#d1c8b8" size={0.28} speed={0.25} />
         </group>
     );
 }
 
 // ─── Ford's Theatre, 14 April 1865: "Our American Cousin" ───────────────────
 export function FordsTheatre() {
-    const W = 26;
-    const D = 36;
-    const H = 18;
-    const seats = useMemo(() => {
-        const out: [number, number][] = [];
-        for (let r = 0; r < 9; r++) for (let c = 0; c < 16; c++) out.push([-15 + c * 2 + (r % 2) * 0.6, 4 + r * 2.6]);
-        return out;
-    }, []);
-    const seatRef = (mesh: THREE.InstancedMesh | null) => {
-        if (!mesh) return;
-        const d = new THREE.Object3D();
-        seats.forEach(([x, z], i) => {
-            d.position.set(x, 0.7, z);
-            d.updateMatrix();
-            mesh.setMatrixAt(i, d.matrix);
-        });
-        mesh.instanceMatrix.needsUpdate = true;
-    };
-    return (
-        <group>
-            {/* floor, walls and ceiling */}
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08, 0]} receiveShadow>
-                <planeGeometry args={[W * 2, D * 2]} />
-                <meshStandardMaterial color="#5a3a24" roughness={0.7} />
-            </mesh>
-            {[-1, 1].map((s) => (
-                <mesh key={s} position={[s * W, H / 2, 0]} rotation={[0, -s * Math.PI / 2, 0]} receiveShadow>
-                    <planeGeometry args={[D * 2, H]} />
-                    <meshStandardMaterial color="#6e1f22" roughness={0.9} />
-                </mesh>
-            ))}
-            <mesh position={[0, H / 2, D]} rotation={[0, Math.PI, 0]}>
-                <planeGeometry args={[W * 2, H]} />
-                <meshStandardMaterial color="#6e1f22" roughness={0.9} />
-            </mesh>
-            <mesh position={[0, H, 0]} rotation={[Math.PI / 2, 0, 0]}>
-                <planeGeometry args={[W * 2, D * 2]} />
-                <meshStandardMaterial color="#3a2a22" roughness={0.9} side={THREE.DoubleSide} />
-            </mesh>
-            {/* the stage with painted scenery and footlights */}
-            <mesh castShadow receiveShadow position={[0, 1.4, -D + 9]}>
-                <boxGeometry args={[W * 2, 2.8, 18]} />
-                <meshStandardMaterial color="#4a2e1c" roughness={0.8} />
-            </mesh>
-            <mesh position={[0, 9, -D + 0.5]}>
-                <planeGeometry args={[W * 2, 14]} />
-                <meshStandardMaterial color="#7f9a7a" roughness={1} />
-            </mesh>
-            {/* proscenium arch and the red curtain drawn back */}
-            {[-1, 1].map((s) => (
-                <group key={s}>
-                    <mesh position={[s * 17, H / 2, -D + 18]}>
-                        <boxGeometry args={[4, H, 1.4]} />
-                        <meshStandardMaterial color="#d8c08a" roughness={0.5} metalness={0.3} />
-                    </mesh>
-                    <mesh position={[s * 13.5, 10, -D + 17]}>
-                        <boxGeometry args={[3.5, 13, 0.6]} />
-                        <meshStandardMaterial color="#8c1a20" roughness={0.9} />
-                    </mesh>
-                </group>
-            ))}
-            <mesh position={[0, H - 1.5, -D + 18]}>
-                <boxGeometry args={[W * 2, 3, 1.4]} />
-                <meshStandardMaterial color="#d8c08a" roughness={0.5} metalness={0.3} />
-            </mesh>
-            {Array.from({ length: 18 }, (_, i) => (
-                <mesh key={i} position={[-17 + i * 2, 2.95, -D + 18.4]}>
-                    <sphereGeometry args={[0.22, 8, 6]} />
-                    <meshStandardMaterial color="#ffe2a0" emissive="#ffc766" emissiveIntensity={2.5} />
-                </mesh>
-            ))}
-            {/* the presidential box, stage right, draped in flags with Washington's portrait */}
-            <group position={[W - 4, 7.2, -D + 22]}>
-                <mesh castShadow position={[0, 0, 0]}>
-                    <boxGeometry args={[7, 0.6, 8]} />
-                    <meshStandardMaterial color="#d8c08a" roughness={0.5} metalness={0.3} />
-                </mesh>
-                <mesh position={[-3.4, 1.2, 0]}>
-                    <boxGeometry args={[0.3, 2.4, 8]} />
-                    <meshStandardMaterial color="#d8c08a" roughness={0.5} metalness={0.3} />
-                </mesh>
-                {[-2, 2].map((z) => (
-                    <mesh key={z} position={[-3.6, 0.6, z]} rotation={[0, -Math.PI / 2, 0]}>
-                        <planeGeometry args={[3.6, 1.9]} />
-                        <meshStandardMaterial map={flagTexture('us')} roughness={0.85} side={THREE.DoubleSide} />
-                    </mesh>
-                ))}
-                <mesh position={[-3.62, -0.8, 0]}>
-                    <boxGeometry args={[0.1, 1.6, 1.2]} />
-                    <meshStandardMaterial color="#5a4632" roughness={0.6} />
-                </mesh>
-                <mesh position={[0, 3.6, 0]}>
-                    <boxGeometry args={[7, 0.3, 8]} />
-                    <meshStandardMaterial color="#8c1a20" roughness={0.9} />
-                </mesh>
-            </group>
-            {/* dress circle balcony around the back */}
-            <mesh castShadow position={[0, 6.5, D - 8]}>
-                <boxGeometry args={[W * 2, 0.8, 16]} />
-                <meshStandardMaterial color="#4a2e1c" roughness={0.8} />
-            </mesh>
-            <mesh position={[0, 7.6, D - 16]}>
-                <boxGeometry args={[W * 2, 1.4, 0.3]} />
-                <meshStandardMaterial color="#d8c08a" roughness={0.5} metalness={0.3} />
-            </mesh>
-            {/* orchestra seats */}
-            <instancedMesh ref={seatRef} args={[undefined, undefined, seats.length]} castShadow>
-                <boxGeometry args={[1.4, 1.4, 1.2]} />
-                <meshStandardMaterial color="#7a2328" roughness={0.9} />
-            </instancedMesh>
-            {/* gaslight chandelier and wall sconces */}
-            <group position={[0, H - 4, 6]}>
-                <mesh>
-                    <torusGeometry args={[3, 0.15, 6, 24]} />
-                    <meshStandardMaterial color="#c9a85a" metalness={0.8} roughness={0.3} />
-                </mesh>
-                {Array.from({ length: 10 }, (_, i) => (
-                    <mesh key={i} position={[Math.cos((i / 10) * Math.PI * 2) * 3, 0.4, Math.sin((i / 10) * Math.PI * 2) * 3]}>
-                        <sphereGeometry args={[0.28, 8, 6]} />
-                        <meshStandardMaterial color="#fff0c0" emissive="#ffcf7a" emissiveIntensity={3} />
-                    </mesh>
-                ))}
-                <pointLight color="#ffcf8a" intensity={260} distance={60} decay={1.6} />
-            </group>
-            <pointLight position={[0, 6, -D + 20]} color="#ffd9a0" intensity={220} distance={50} decay={1.6} />
-            <pointLight position={[W - 6, 10, -D + 22]} color="#ffcf8a" intensity={200} distance={30} decay={1.6} />
-            <pointLight position={[0, 9, D - 20]} color="#ffcf8a" intensity={140} distance={40} decay={1.6} />
-            <Citizens count={40} radius={14} seed={95} style="colonial" />
-        </group>
-    );
+    return <PeriodTheatre drape={flagTexture('us')} />;
 }
 
 export { CSA_GREY, UNION_BLUE };

@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Tarixdan bir lahzani tanlang",
-    "description": "Har bir lahza bu qaror. Uni oʻynang va tarix qayerga borishini koʻring."
+    "description": "Tarixiy burilishda qaror qabul qiling yoki voqealar boshqacha kechganida nimalar boʻlishini oʻrganing."
   },
   "search": {
     "placeholder": "Boblarni, asosiy voqealarni yoki tarqalish nuqtalarini qidiring...",
@@ -31,7 +31,13 @@
     "play": "Oʻynash",
     "soon": "Oʻyin tez orada",
     "read": "Hikoyani oʻqish",
-    "about": "Batafsil"
+    "about": "Bob haqida",
+    "preview": "Qisqacha koʻrish",
+    "play_title": "«{{title}}» bobini oʻynash",
+    "read_title": "«{{title}}» bobini oʻqish",
+    "about_title": "«{{title}}» bobi haqida",
+    "explore_title": "«{{title}}» yoʻnalishini oʻrganish",
+    "preview_title": "«{{title}}» yoʻnalishini qisqacha koʻrish"
   },
   "chapters": {
     "timur_legacy": {
@@ -43,8 +49,15 @@
         "Xitoyga bosqinchilik",
         "Temuriylar Uygʻonishi"
       ],
-      "hook": "1405-yil. Temur Oʻtrorda kasal yotibdi. Saltanat qaysi tomonga yuradi?",
-      "role": "Siz Temurning maslahatchisisiz. Saltanatning keyingi yoʻlini hal qiling."
+      "hook": "1405-yil. Temur Oʻtrorda betob. Sarkardalar Xitoyga yurishni davom ettirishlari kerakmi?",
+      "role": "Siz Temurning maslahatchisisiz. Saltanatning keyingi yoʻlini hal qiling.",
+      "context": "1405-yilda Min sulolasi hukmronligidagi Xitoyga yurish boshlagan Temur Oʻtrorda betob boʻlib qoldi. Sarkardalar yurish taqdirini hal qilishi kerak edi, taxtga daʼvogarlar esa hokimiyat uchun kurashga tayyorlanardi.",
+      "branch_copy": {
+        "western-campaign": {
+          "divergence_description": "Temur «franklar»ni Min sulolasidan ham katta xavf deb hisoblaydi."
+        }
+      },
+      "turning_point": "Temur 1405-yilda Oʻtrorda betob boʻlib qoladi"
     },
     "us_independence": {
       "title": "AQSH Mustaqilligi",
@@ -56,7 +69,8 @@
         "Konstitutsiyaviy konventsiya"
       ],
       "hook": "1776-yil. Mustaqillikni eʼlon qilasizmi yoki qirol bilan soʻnggi bor kelishasizmi?",
-      "role": "Siz Amerika inqilobini Kongressdan jang maydonigacha boshqarasiz."
+      "role": "Siz Amerika inqilobini Kongressdan jang maydonigacha boshqarasiz.",
+      "context": "1776-yilga kelib Britaniya bilan uning Shimoliy Amerikadagi mustamlakalari oʻrtasida urush boshlangan edi. Filadelfiyada yigʻilgan vakillar yo kelishuv izlashi, yo mustaqillikni eʼlon qilib, urush choʻzilishi xavfini boʻyniga olishi kerak edi."
     },
     "french_revolution": {
       "title": "Fransuz inqilobi",
@@ -67,8 +81,48 @@
         "Terror hukmronligi",
         "Napoleonning kuchi oshishi"
       ],
-      "hook": "1789-yil. Bastiliya qad rostlab turibdi. Hujum qilasizmi yoki yana bir bor muzokara?",
-      "role": "Siz inqilobning burilish nuqtalarini hal qilasiz: Bastiliyadan Napoleongacha."
+      "hook": "1789-yil. Olomon Bastiliya oldida toʻplandi. Muzokara toʻqnashuvning oldini ola biladimi?",
+      "role": "Siz inqilobning burilish nuqtalarini hal qilasiz: Bastiliyadan Napoleongacha.",
+      "context": "1789-yilda nonning qimmatlashuvi va moliyaviy inqiroz Fransiya monarxiyasini tang ahvolga solib qoʻydi. Qirol bilan yangi Milliy majlis hokimiyat uchun tortishayotgan bir paytda parijliklar qurol izlab Bastiliya tomon yoʻl oldi.",
+      "branch_copy": {
+        "girondist-victory": {
+          "title": "Jirondachilar hokimiyatni saqlab qoladi",
+          "description": "Jirondachilar Milliy konventdan chetlatilishga qarshi turadi. Fransiya vakolatlari hududlarga kengroq taqsimlangan respublika yoʻlidan boradi.",
+          "divergence_description": "Jirondachilar Milliy konventdan haydalishining oldini oladi.",
+          "present_day_status": "Bu yoʻnalishda Fransiya federativ respublikasi hududiy hukumatlarga koʻproq mustaqillik beradi va qoʻshni davlatlarga taʼsir koʻrsatadi."
+        },
+        "constitutional-monarchy": {
+          "title": "Lyudovik XVI konstitutsiyani qabul qiladi",
+          "description": "Konstitutsiya qirol vakolatlarini cheklaydi. Monarxiya saqlanadi, saylangan vakillarning roli esa ortadi."
+        },
+        "robespierre-eternal": {
+          "title": "Robespyer hokimiyatda qoladi",
+          "description": "Robespyerni hokimiyatdan chetlatish urinishi barbod boʻladi. Qatagʻon kuchayadi.",
+          "present_day_status": "Bu yoʻnalishda qatagʻon davrida shakllangan tuzum 1824-yilda qulaydi. Uning zoʻravonligi xalq xotirasida chuqur iz qoldiradi."
+        }
+      },
+      "figure_copy": {
+        "marie-antoinette": {
+          "role": "Fransiya qirolichasi",
+          "description": "Mariya Antuanetta Lyudovik XVI ga turmushga chiqdi va 1774-yilda qirolicha boʻldi. Inqilob davrida qirol saroyiga nisbatan norozilik kuchayib, u jamoatchilik tanqidiga uchradi."
+        },
+        "robespierre": {
+          "role": "Yakobinchi deputat",
+          "description": "Robespyer Jamoat najoti qoʻmitasi aʼzosi va inqilobiy qatagʻonning yetakchi arboblaridan biri edi. 1794-yil iyulida u hokimiyatdan chetlatildi."
+        },
+        "louis-xvi": {
+          "role": "Fransiya qiroli",
+          "description": "Lyudovik XVI moliyaviy inqiroz paytida, 1789-yilda General shtatlarni chaqirdi. Inqilob uning vakolatlarini chekladi va oxir-oqibat monarxiyani bekor qildi."
+        },
+        "napoleon-bonaparte": {
+          "role": "Sarkarda, keyinchalik imperator",
+          "description": "Napoleon inqilob davrida armiyada yuksaldi, 1799-yilda hokimiyatga keldi va 1804-yilda imperator boʻldi."
+        },
+        "jacques-danton": {
+          "role": "Inqilob yetakchisi va deputat",
+          "description": "Jorj Danton monarxiya qulagach, inqilob yetakchilaridan biriga aylandi. Inqilobiy qatagʻon davrida, 1794-yilda qatl etildi."
+        }
+      }
     },
     "lincoln_era": {
       "title": "Linkoln davri",
@@ -79,8 +133,9 @@
         "Fuqarolar urushi",
         "Ozodlik deklaratsiyasi"
       ],
-      "hook": "1861-yil. Janub ajralib chiqmoqda. Urushasizmi, murosa qilasizmi yoki qoʻyib yuborasizmi?",
-      "role": "Siz Avraam Linkolnsiz. Ittifoq qanday saqlanib qolishini hal qiling."
+      "hook": "1861-yil. Janubiy shtatlar qullikni saqlab qolish uchun Ittifoqdan chiqdi. Linkoln bunga qanday javob berishi kerak?",
+      "role": "Siz Avraam Linkolnsiz. Ittifoq qanday saqlanib qolishini hal qiling.",
+      "context": "Avraam Linkoln 1860-yilgi saylovda gʻalaba qozongach, janubiy shtatlar qullikni saqlab qolish uchun Ittifoqdan chiqa boshladi. 1861-yilda Fort-Samterdagi federal garnizon atrofidagi qarama-qarshilik ajralish masalasini keskinlashtirdi."
     },
     "russian_empire": {
       "title": "Rossiya imperiyasi",
@@ -91,11 +146,13 @@
         "Yekaterina II",
         "Qrim urushi"
       ],
-      "hook": "1825-yil. Polklar yangi podshoga qasamyod qilmayapti. Qorongʻi tushguncha ularni tinchlantiring.",
-      "role": "Siz qoʻzgʻolonchi zobitlar bilan yangi podsho oʻrtasida turibsiz."
+      "hook": "1825-yil. Zobitlar Nikolay I ga sodiqlik qasamyodini qilishdan bosh tortdi. Qarama-qarshilikni qon toʻkmasdan tugatish mumkinmi?",
+      "role": "Siz qoʻzgʻolonchi zobitlar bilan yangi podsho oʻrtasida turibsiz.",
+      "context": "Oʻyin 1825-yilda boshlanadi. Taxt vorisligi boʻyicha nizo islohot tarafdori boʻlgan zobitlarga Nikolay I ga qarshi chiqish imkonini berdi. Quyidagi muqobil tarixlar imperiyaning boshqa burilishlarini, jumladan Pyotr I islohotlarini ham qamrab oladi.",
+      "turning_point": "Imperiyadagi islohot va taxt vorisligi"
     },
     "lenin_revolution": {
-      "title": "Lenin inqilobi",
+      "title": "Rossiya inqilobi",
       "period": "1917",
       "description": "Bolsheviklar gʻalabasi va Sovet davlati shakllanishi",
       "key_events": [
@@ -104,7 +161,8 @@
         "Harbiy kommunizm"
       ],
       "hook": "1917-yil. Petrograd och. Hokimiyatni kim va qanday qoʻlga oladi?",
-      "role": "Siz shaharning inqilobiy kengashidasiz. Hokimiyat qanday olinishini tanlang."
+      "role": "Siz shaharning inqilobiy kengashidasiz. Hokimiyat qanday olinishini tanlang.",
+      "context": "1917-yilgi Fevral inqilobi Rossiya podshosini taxtdan agʻdardi, ammo Muvaqqat hukumat urushni davom ettirdi. Petrogradda askarlar va ishchilar taqchillikdan qiynalar, sotsialistik oqimlar esa hokimiyat kimga oʻtishi borasida bahslashardi."
     },
     "hitler_rise": {
       "title": "Gitlerning kuchi oshishi",
@@ -115,7 +173,29 @@
         "Hokimiyatga kelishi",
         "Ikkinchi jahon urushi"
       ],
-      "hook": "1923-yil. Toʻntarish barbod boʻldi. Germaniya uning ortidagi odamni toʻxtata oladimi?"
+      "hook": "1923-yil. Natsistlar toʻntarishi barbod boʻldi. Shunga qaramay, Gitler qanday qilib hokimiyatga keldi?",
+      "range": "1923–1945",
+      "context": "Natsistlarning 1923-yilda hokimiyatni egallash urinishi muvaffaqiyatsiz tugadi. Oʻn yil oʻtib, iqtisodiy inqiroz va siyosiy zoʻravonlik kuchaygan paytda prezident Hindenburg Gitlerni kansler etib tayinladi. Natsistlar tuzumi demokratik institutlarni yoʻq qildi, muntazam taʼqib va ommaviy qirgʻinlarni amalga oshirdi.",
+      "branch_copy": {
+        "art-school-timeline": {
+          "title": "Siyosatdan chetdagi hayot",
+          "description": "Bu ssenariyda Gitler sanʼat akademiyasiga kirib, rassomlikni tanlaydi. Yevropadagi siyosiy ziddiyatlar esa davom etadi.",
+          "divergence_description": "Vena Badiiy akademiyasi Gitlerni 1907-yilda oʻqishga qabul qiladi.",
+          "present_day_status": "Bu yoʻnalishda Germaniya respublika boʻlib qoladi, Gitler esa siyosatga kirmaydi. Yevropa davlatlari oʻrtasidagi ziddiyatlar davom etadi."
+        },
+        "beer-hall-success": {
+          "title": "1923-yilgi toʻntarish amalga oshadi",
+          "description": "Natsistlar hokimiyatga oʻn yil oldin keladi. Veymar respublikasi qulagach, qatagʻon va qurollanish ham ertaroq boshlanadi.",
+          "divergence_description": "Myunxendagi toʻntarish Veymar hukumatini agʻdaradi.",
+          "present_day_status": "Bu ssenariyda urush ertaroq boshlanadi va 1938-yilda Germaniya boʻlinadi."
+        },
+        "assassination-success": {
+          "title": "1944-yil iyul fitnasi amalga oshadi",
+          "description": "Iyuldagi suiqasdda Gitler halok boʻladi. Fitna ishtirokchilari natsistlar hukmronligini tugatib, urushga tezroq yakun yasashga urinadi.",
+          "divergence_description": "20-iyuldagi suiqasdda Gitler halok boʻladi.",
+          "present_day_status": "Bu yoʻnalishda urush ertaroq tugaydi va ayrim mahbuslar tezroq ozod qilinadi. Omon qolganlar natsistlar taʼqibining oqibatlari bilan yashashda davom etadi."
+        }
+      }
     },
     "world_war_1": {
       "title": "Birinchi jahon urushi",
@@ -126,8 +206,9 @@
         "Xandaq janglar",
         "Versal shartnomasi"
       ],
-      "hook": "1914-yil. Sarayevoda notoʻgʻri burilish. Urushni toʻxtata olasizmi?",
-      "role": "Buyuk urushni boshlaydigan yoki toʻxtatadigan qarorlarni siz qabul qilasiz."
+      "hook": "1914-yil. Sarayevodagi suiqasd diplomatik inqirozni boshlab berdi. Inqirozning kengayishiga yoʻl qoʻymaslik mumkinmi?",
+      "role": "Buyuk urushni boshlaydigan yoki toʻxtatadigan qarorlarni siz qabul qilasiz.",
+      "context": "1914-yil iyunida ersgersog Frans Ferdinand Sarayevoda oʻldirilgach, Avstriya-Vengriya Serbiyaga ultimatum qoʻydi. Shundan keyin qabul qilingan qarorlar mintaqaviy inqirozni keng koʻlamli urushga aylantirdi."
     },
     "world_war_2": {
       "title": "Ikkinchi jahon urushi",
@@ -139,7 +220,23 @@
         "D-kuni"
       ],
       "hook": "1938-yil. Gitler Sudet oʻlkasini talab qilmoqda. Yon berasizmi yoki qatʼiy turasizmi?",
-      "role": "Ittifoqchilarning urushdagi eng muhim qarorlarini siz qabul qilasiz."
+      "role": "Ittifoqchilarning urushdagi eng muhim qarorlarini siz qabul qilasiz.",
+      "range": "1938–1945",
+      "context": "1938-yilda Myunxenda Britaniya va Fransiya Germaniyaning Sudet viloyatini qoʻshib olishiga rozi boʻldi. Chexoslovakiya muzokaralarga qoʻyilmadi. Keyingi yili Germaniya Polshaga bostirib kirdi va Yevropada urush boshlandi.",
+      "branch_copy": {
+        "no-appeasement": {
+          "title": "Myunxen bitimi rad etiladi",
+          "description": "Britaniya va Fransiya 1938-yilda Germaniya talablarini rad etadi. Chexoslovakiyadagi inqiroz urushga aylanadi."
+        },
+        "d-day-fails": {
+          "title": "Normandiyaga qoʻshin tushirish muvaffaqiyatsiz tugaydi",
+          "description": "Ittifoqchilar Normandiyada oʻrnasha olmaydi. Sovet qoʻshinlarining oldinga siljishi urushdan keyingi Yevropada kuchlar nisbatini belgilaydi."
+        },
+        "japan-wins-pacific": {
+          "title": "Yaponiya Tinch okeanidagi mavqeyini saqlaydi",
+          "description": "Bu yoʻnalishda Yaponiya egallagan hududlarini saqlab qoladi va Tinch okeanida tinchlik bitimi tuzilishiga erishadi."
+        }
+      }
     },
     "cold_war": {
       "title": "Sovuq urush",
@@ -150,7 +247,8 @@
         "Kuba raketa inqirozi",
         "Berlin devori"
       ],
-      "hook": "1962-yil. Kubada raketalar. Bitta xato qadam dunyoni yoʻq qilishi mumkin."
+      "hook": "1962-yil. Kubada sovet raketalari aniqlandi. Tanglikni yadroviy urushsiz bartaraf etish mumkinmi?",
+      "context": "1962-yil oktabrida AQSh Kubada Sovet yadroviy raketa qurilmalarini aniqladi. Vashington dengiz qamalini joriy qildi, yirik davlatlar oʻrtasidagi muzokaralar esa toʻqnashuvning yadroviy urushga aylanib ketishiga yoʻl qoʻymaslikka qaratildi."
     },
     "ussr_collapse": {
       "title": "SSSR qulashi",
@@ -161,8 +259,9 @@
         "Avgust toʻntarishi",
         "Mustaqillik eʼlonlari"
       ],
-      "hook": "1991-yil. Toʻntarish barbod boʻldi. Ittifoqni saqlab qolish mumkinmi?",
-      "role": "Avgust toʻntarishidan keyin respublikalar oʻrtasida muzokara olib borasiz."
+      "hook": "1991-yil. Avgust toʻntarishi barbod boʻldi. Respublikalar Ittifoqni yangidan tuzishga rozi boʻladimi?",
+      "role": "Avgust toʻntarishidan keyin respublikalar oʻrtasida muzokara olib borasiz.",
+      "context": "1991-yil avgustida sovet rahbariyatidagi murosasiz kuchlar Mixail Gorbachyovni hokimiyatdan chetlatishga urindi. Toʻntarish barbod boʻldi, Boris Yelsinning taʼsiri ortdi, respublikalar esa mustaqillik sari yuzlandi. Ittifoqni saqlab qolish uchun vakolatlar qanday taqsimlanishi borasida kelishuv kerak edi."
     },
     "covid_pandemic": {
       "title": "COVID-19 pandemiyasi",
@@ -174,7 +273,9 @@
         "Vaktsina poygasi"
       ],
       "hook": "2020-yil. Shahar karantinda. Birinchi navbatda kimga yordam beriladi?",
-      "role": "Pandemiya boshlangan kechada shahar tumanini boshqarasiz."
+      "role": "Pandemiya boshlangan kechada shahar tumanini boshqarasiz.",
+      "range": "2019–2023",
+      "context": "2019-yil oxirida nafas yoʻllarining yangi kasalligi haqida xabarlar paydo boʻldi. 2020-yilda kasallik tarqalgach, shaharlar cheklovlar va tibbiy yordam masalasini hal qilishi, oziq-ovqat, dori yoki xavfsiz yakkalanish joyiga muhtoj aholiga koʻmak yetkazishi kerak boʻldi."
     },
     "ai_revolution": {
       "title": "AI inqilobi",
@@ -185,8 +286,10 @@
         "AGI yutuqlari",
         "Tartibga solish munozaralari"
       ],
-      "hook": "2032-yil. Kuchli sunʼiy intellekt tayyor. Uni chiqarasizmi?",
-      "role": "Yangi sunʼiy intellekt ommaga chiqarilishini hal qiladigan komissiyani boshqarasiz."
+      "hook": "2032-yil. Kuchli sunʼiy intellekt tizimi tayyor. Undan kimga foydalanishga ruxsat berish kerak?",
+      "role": "Yangi sunʼiy intellekt ommaga chiqarilishini hal qiladigan komissiyani boshqarasiz.",
+      "range": "2032-yil · Faraziy ssenariy",
+      "context": "Sunʼiy intellekt vositalari odamlarning ishlash va davlat xizmatlaridan foydalanish usulini allaqachon oʻzgartirmoqda. 2032-yildagi faraziy koʻrib chiqishda kuchliroq tizim kimga foyda yoki zarar keltirishi hamda ishga tushirishdan oldin himoya choralarini sinab boʻlish-boʻlmasligi muhokama qilinadi."
     },
     "future_earth": {
       "title": "Kelajak Yer",
@@ -197,10 +300,17 @@
         "Koinotni mustamlaka qilish",
         "Insondan keyingi davr"
       ],
-      "hook": "2100-yil. Insoniyat nimaga aylanadi?"
+      "hook": "2100-yil. Insoniyat nimaga aylanadi?",
+      "context": "Olis kelajak haqidagi bu ssenariylar iqlim, koinotni oʻrganish va insonlar tayanadigan texnologiyalarga oid tanlovlardan boshlanadi. Ular bugungi qarorlar keyingi avlodlar hayotini qanday oʻzgartirishi mumkinligini tasavvur qiladi.",
+      "turning_point": "Buyuk filtr",
+      "branch_copy": {
+        "star-trek-future": {
+          "divergence_description": "Insoniyat «Buyuk filtr»dan oʻtib, yorugʻlikdan tez sayohat qilish yoʻlini topadi."
+        }
+      }
     },
     "korea_destiny": {
-      "title": "Koreya Yarim Orolining Taqdiri",
+      "title": "Koreya yarimoroli",
       "period": "1945-2025",
       "description": "Boʻlingan millatning taqdiri: Birlashish, Urush yoki Tinchlik",
       "key_events": [
@@ -208,12 +318,24 @@
         "Koreya urushi",
         "Iqtisodiy mo''jiza"
       ],
-      "hook": "1945-yil. Koreya ozod, lekin ikkiga boʻlingan. U bir butun qola oladimi?",
-      "role": "1945-yildan urushgacha Koreya taqdirini hal qiladigan qarorlarni siz qabul qilasiz."
+      "hook": "1945-yil. Mustamlaka hukmronligi tugadi, yarimorol esa ikkiga boʻlindi. Koreyaliklar yagona hukumat tuza oladimi?",
+      "role": "1945-yildan urushgacha Koreya taqdirini hal qiladigan qarorlarni siz qabul qilasiz.",
+      "art_caption": "Yarimorolning faraziy kelajagi",
+      "context": "1945-yilda Yaponiya taslim boʻlgach, Koreyadagi mustamlaka hukmronligi tugadi. Sovet va Amerika qoʻshinlari 38-parallelning ikki tomonida yapon qoʻshinlarining taslim boʻlishini qabul qildi. Koreyaliklar boʻlinish chizigʻining ikki tomonini qamrab oladigan hukumat tuzish masalasiga duch keldi.",
+      "branch_copy": {
+        "neutral-korea": {
+          "description": "Koreya qurolli betaraf davlat sifatida birlashadi va yirik davlatlar bosimiga qarshi tura oladi."
+        }
+      }
     }
   },
   "bottom_section": {
     "title": "Interaktiv vaqt chizigʻi tajribasi",
     "description": "Har bir bob kichik oʻzgarishlar tarix yoʻnalishini qanday keskin oʻzgartirishi mumkinligini koʻrsatuvchi sabab va oqibat vizualizatsiyalari bilan batafsil vaqt chiziqlarini oʻz ichiga oladi."
+  },
+  "catalog": {
+    "playable": "Oʻynash mumkin boʻlgan boblar",
+    "stories": "Oʻqish uchun hikoyalar",
+    "future_cast": "Kelajak odamlari va jamoalari"
   }
 }

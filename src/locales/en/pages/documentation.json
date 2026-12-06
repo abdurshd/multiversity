@@ -1,31 +1,36 @@
 {
   "header": {
-    "category": "Resources",
-    "title": "Multiversity Documentation",
-    "subtitle": "Architecture, data curation workflow, and regional compliance details for building alternate history timelines."
+    "title": "Multiversity guide",
+    "subtitle": "Play an episode, read an alternate timeline, or compare what happens after different choices."
   },
   "sections": [
     {
-      "title": "Platform Overview",
-      "content": "Multiversity is a Vite + React 19 single-page application that fetches timeline data from local TypeScript modules. Global state is managed with lightweight hooks and memoized selectors so timelines render efficiently even with dozens of events. Animations are powered by Framer Motion and D3 is used to paint comparison charts."
+      "id": "play",
+      "title": "Play an episode",
+      "content": "Choose an episode from Play and follow its prompts. When you reach the ending, replay the episode to try a different choice. Chapter details give you the background before you start.",
+      "action": "Browse episodes"
     },
     {
-      "title": "Data Governance & South Korean Compliance",
-      "content": "Historical scenarios do not rely on personal data, yet we still follow the Personal Information Protection Act (PIPA) of the Republic of Korea. When users submit feedback, personally identifiable data is encrypted at rest, stored inside the Seoul (ap-northeast-2) region, and deleted upon verified request. Content hosting complies with the Telecommunications Business Act and all age-related interactive modules follow the Youth Protection Act.",
-      "list": [
-        "PIPA Articles 17-22 guide consent and purpose limitation when we collect analytics.",
-        "Records of user consent and disclosure requests are retained for three years, aligning with the Electronic Commerce Act.",
-        "All map layers are sourced from open-data portals cleared by the National Spatial Data Infrastructure Act."
-      ]
+      "id": "read",
+      "title": "Read a timeline",
+      "content": "Start with the historical context. The turning point marks what changes in the scenario. Open a major event to see its immediate impact, then read the outcome to see where that branch leads."
     },
     {
-      "title": "Content Workflow",
-      "list": [
-        "Primary research using national archives and university papers.",
-        "Scenario drafting with historian review and metadata tagging.",
-        "Localization pass to ensure terminology respects Korean language norms where relevant.",
-        "Compliance check confirming no restricted imagery (per National Security Law) is shown without context."
-      ]
+      "id": "compare",
+      "title": "Compare outcomes",
+      "content": "Choose at least two timelines in Compare. Events puts them in chronological order. Graph shows how close or far apart the events are in time.",
+      "action": "Open Compare"
+    },
+    {
+      "id": "classroom",
+      "title": "Use a chapter in class",
+      "content": "Ask learners to identify the turning point, explain the assumptions behind an alternate outcome, and check the historical starting point against a source used in class."
+    },
+    {
+      "id": "feedback",
+      "title": "Report a problem",
+      "content": "Support links to the public project issue tracker. Include the chapter or page link and the steps that led to the problem.",
+      "action": "Go to Support"
     }
   ]
 }

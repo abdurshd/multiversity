@@ -1,10 +1,9 @@
 {
-  "title": "Vaqt jadvali topilmadi",
-  "description": "Siz mavjud boʻlmagan muqobil haqiqatga kirib qoldingiz. Bu sahifa koʻp koinotda yoʻqolgan yoki ushbu vaqt jadvalida hech qachon mavjud boʻlmagan boʻlishi mumkin.",
+  "title": "Sahifa topilmadi",
+  "description": "Bu manzilda sahifa yoʻq. Havolani tekshiring yoki quyidagi sahifalardan birini tanlang.",
   "buttons": {
     "go_home": "Bosh sahifaga",
-    "explore_chapters": "Boblarni oʻrganish",
-    "go_back": "Orqaga"
-  },
-  "help_text": "Agar bu xatolik deb hisoblasangiz, iltimos URL manzilini tekshiring yoki yordam xizmatiga murojaat qiling."
+    "explore_chapters": "Boblarni koʻrish",
+    "support": "Yordam olish"
+  }
 }

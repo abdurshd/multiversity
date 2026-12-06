@@ -5,10 +5,10 @@
     "arrival": {
       "narration": {
         "0": {
-          "text": "Historical frame · August 1991. The coup against Mikhail Gorbachev fails. The Union government survives the immediate crisis, but its authority is weakened. Republics are not pieces on a board."
+          "text": "The coup against Mikhail Gorbachev has failed. The government in Moscow survives the immediate crisis, but leaders across the republics are pressing their own claims to authority."
         },
         "1": {
-          "text": "You are a fictional inter-republic liaison, not a president. Inspect reports, propose terms, and keep civilians safe. Meetings and locations are compressed composites; your decisions are counterfactual experiments, not historical quotations."
+          "text": "Listen to the republics and find out what households need. Bring terms to the meeting that delegates can accept and public services can carry out."
         }
       }
     },
@@ -33,13 +33,13 @@
         "square-continue": {
           "label": "Enter the meeting",
           "title": "Briefing complete",
-          "description": "Read the three dispatches before deciding."
+          "description": "The meeting is ready whenever you are."
         }
       }
     },
     "mandate": {
-      "title": "01 · Legitimacy",
-      "prompt": "What authority can your proposal claim?",
+      "title": "Who can speak for the republics?",
+      "prompt": "Choose whose approval your proposal will seek.",
       "options": {
         "consent": {
           "label": "Seek separate mandates",
@@ -54,19 +54,19 @@
     "dialogue": {
       "narration": {
         "0": {
-          "text": "Scenario consequence · Invitations bring competing mandates to the table. Some delegations discuss cooperation only between sovereign states. Listening wins a hearing, not a promise to preserve the Union."
+          "text": "Delegates accept your invitation and bring their own mandates. Some will discuss cooperation only as sovereign partners. The meeting can begin."
         }
       }
     },
     "pressure": {
       "narration": {
         "0": {
-          "text": "Scenario consequence · Your directive reaches offices, but it does not create a shared mandate. Officials dispute who may authorize it. Civilian services lose time while the chain of authority is contested."
+          "text": "Your directive reaches the offices. Officials dispute who can authorize it, and civilian services are delayed while the order sits unsigned."
         }
       }
     },
     "winter": {
-      "prompt": "Autumn working session · Inspect the ledger",
+      "prompt": "Autumn dispatches",
       "hotspots": {
         "freight": {
           "label": "Freight ledger",
@@ -76,7 +76,7 @@
         "households": {
           "label": "Social guarantees",
           "title": "Promises need delivery",
-          "description": "Pensions, wages and heating need functioning institutions. Our simplified service meter measures your priorities, not GDP or a historical statistic. No single agreement can erase the economic crisis."
+          "description": "Pensions, wages, and heat depend on working institutions. Shared delivery schedules can keep fuel and essentials moving. Local reserves serve households nearby and risk leaving neighbours short."
         },
         "rights": {
           "label": "Rights memorandum",
@@ -86,13 +86,13 @@
         "winter-continue": {
           "label": "Enter the meeting",
           "title": "Briefing complete",
-          "description": "Read the three dispatches before deciding."
+          "description": "The meeting is ready whenever you are."
         }
       }
     },
     "logistics": {
-      "title": "02 · Winter services",
-      "prompt": "How will essential deliveries continue?",
+      "title": "Keep supplies moving",
+      "prompt": "What happens to essential deliveries this winter?",
       "options": {
         "joint": {
           "label": "Negotiate a temporary supply compact",
@@ -105,7 +105,7 @@
       }
     },
     "distribution": {
-      "title": "03 · Civilian protection",
+      "title": "Protect people across borders",
       "prompt": "Which obligation belongs in every agreement?",
       "options": {
         "rights": {
@@ -121,49 +121,49 @@
     "december": {
       "narration": {
         "0": {
-          "text": "Historical checkpoint · On 1 December, more than 90 percent of participating Ukrainian voters support independence. On 8 December, the leaders of Belarus, Russia and Ukraine sign the agreement creating the CIS."
+          "text": "On 1 December, more than 90 percent of participating Ukrainian voters support independence. On 8 December, the leaders of Belarus, Russia, and Ukraine sign the agreement creating the CIS."
         },
         "1": {
-          "text": "Your fictional proposal cannot cancel a real referendum. Choose cooperation between sovereign states, or test an explicitly counterfactual voluntary association. Any republic may refuse."
+          "text": "The referendum has settled Ukraine’s position. You can offer cooperation between sovereign states or ask the republics to vote on joining a limited association. Each can refuse."
         }
       }
     },
     "settlement": {
-      "title": "04 · The December settlement",
+      "title": "The December settlement",
       "prompt": "What future can you legitimately propose?",
       "options": {
         "sovereign": {
-          "label": "Recognize sovereign partners",
-          "description": "Negotiate practical cooperation without claiming a new central state. Your earlier service and rights choices shape the transition."
+          "label": "Cooperate as sovereign states",
+          "description": "Keep deliveries and public services running by agreement."
         },
         "association": {
-          "label": "Offer an opt-in association",
-          "description": "Counterfactual: seek new democratic mandates for a limited association. No automatic membership, no restored empire, no guaranteed success."
+          "label": "Propose a voluntary association",
+          "description": "Ask each republic to approve a limited partnership."
         },
         "record": {
-          "label": "Set the scenario aside: historical record",
-          "description": "Read the documented December sequence instead of treating a simulated outcome as fact."
+          "label": "Follow the historical record",
+          "description": "See what happened in December."
         }
       }
     },
     "safety": {
-      "title": "05 · A dangerous inheritance",
-      "prompt": "How do you limit the risks of divided authority?",
+      "title": "Keep civilian services in contact",
+      "prompt": "When orders conflict, how will public agencies know whom to call?",
       "options": {
         "coordination": {
-          "label": "Agree on accountable coordination",
-          "description": "Maintain civilian communications and negotiate strategic-force arrangements. This is a policy decision, not a weapons-control simulation."
+          "label": "Agree on a shared contact procedure",
+          "description": "Name points of contact for public services and negotiate responsibility for strategic forces."
         },
         "rival": {
           "label": "Allow competing command claims",
-          "description": "Assert local control before agreements are settled. Conflicting instructions increase uncertainty; the model does not predict a war."
+          "description": "Let local offices issue orders before authority is settled. Agencies may receive conflicting instructions."
         }
       }
     },
     "departure": {
       "narration": {
         "0": {
-          "text": "Scenario debrief · There is no victory parade. The test is whether institutions can protect people while political authority changes. Your ledger shows trade-offs, not a prediction of prosperity or peace."
+          "text": "The meeting is over. Outside, households still need deliveries and public offices still have to answer the phone. This is where the agreement goes to work."
         }
       }
     }
@@ -171,7 +171,7 @@
   "endings": {
     "record": {
       "title": "December, as documented",
-      "subtitle": "Historical record · Not your simulated result",
+      "subtitle": "21–25 December 1991",
       "epilogue": {
         "0": {
           "text": "On 21 December 1991, eleven republics adopted the Alma-Ata Declaration. The CIS was not a new federal state. The Baltic states and Georgia were not among those eleven participants."
@@ -186,16 +186,16 @@
       "subtitle": "Counterfactual · The limits of central authority",
       "epilogue": {
         "0": {
-          "text": "Your emergency approach leaves a deficit of trust that later technical agreements cannot simply repair. The proposal stalls amid contested authority. This illustrates a risk, not an assertion that repression would have restored stability."
+          "text": "The offices continued to dispute who could act on the emergency directive. Without their trust, the proposal stalled."
         }
       }
     },
     "compact": {
-      "title": "A voluntary table, not a restored Union",
+      "title": "A voluntary partnership",
       "subtitle": "Counterfactual · Consent remains conditional",
       "epilogue": {
         "0": {
-          "text": "Separate mandates, supply cooperation and rights guarantees keep a limited association under discussion. No republic is enrolled by force. New votes and enforceable agreements would still be required; the USSR is not magically preserved."
+          "text": "The republics keep a limited association under discussion. New votes and enforceable agreements are the next steps."
         }
       }
     },
@@ -204,7 +204,7 @@
       "subtitle": "Counterfactual · Cooperation without a central state",
       "epilogue": {
         "0": {
-          "text": "Your package protects transport links, civilian rights and accountable coordination while recognizing sovereignty. It may soften some transition risks, but it cannot promise growth, eliminate conflict or settle every claim."
+          "text": "The republics separate with agreements in place to protect deliveries, uphold civilian rights, and keep agencies in contact."
         }
       }
     },
@@ -213,59 +213,83 @@
       "subtitle": "Counterfactual · Independence does not finish the work",
       "epilogue": {
         "0": {
-          "text": "Your package leaves gaps in supply, rights, consent or coordination. Sovereign governments still need workable arrangements for people whose lives cross new borders. Replay to see which missing commitments change the outcome."
+          "text": "The transition goes ahead. Here is what your package still leaves unresolved."
         }
       }
     }
   },
   "ui": {
-    "ledger": "Decision ledger: game indicators, not historical statistics",
+    "historical": "Historical record",
+    "intro": "As the Soviet Union unravels, you are the liaison between republics. Talk through supplies, rights, and the terms of a separation.",
+    "begin": "Begin the briefing",
+    "next": "Continue",
+    "inspect": "Open any dispatch for context, or go straight to the meeting.",
+    "close": "Close dispatch",
+    "meeting": "Go to the meeting",
+    "decisions": "Your decision trail",
+    "replay": "Start a new negotiation",
+    "sources": "Historical sources",
+    "alma": "CIS · Alma-Ata Declaration, 21 December 1991 (primary text)",
+    "ukraine": "Ukrainian Parliament · 1 December referendum",
+    "resignation": "Office of the Historian · Gorbachev’s resignation",
+    "economy": "IMF · Annual Report 1992, economic disruption",
+    "fallback": "3D is unavailable on this device. All reports, choices and endings remain playable below.",
+    "confirm": "Confirm choice",
+    "openRecord": "Open historical record",
+    "dispatch": "Dispatch",
+    "reviewed": "Reviewed",
+    "revisit": "Revisit: {{decision}}",
+    "dates": {
+      "opening": "USSR · 1991",
+      "arrival": "August 1991 · Moscow",
+      "square": "August 1991 · Civic square",
+      "mandate": "August 1991 · Civic square",
+      "dialogue": "After the coup · Delegates’ hall",
+      "pressure": "After the coup · Radio desk",
+      "winter": "Autumn 1991 · Working hall",
+      "logistics": "Autumn 1991 · Supply desk",
+      "distribution": "Autumn 1991 · Working hall",
+      "december": "December 1991 · Working hall",
+      "settlement": "December 1991 · Working hall",
+      "safety": "December 1991 · Communications desk",
+      "departure": "December 1991 · Civic square"
+    },
+    "headings": {
+      "arrival": {
+        "0": "The coup has failed",
+        "1": "Your task in the square"
+      },
+      "dialogue": {
+        "0": "Delegates take their seats"
+      },
+      "pressure": {
+        "0": "The order stalls"
+      },
+      "december": {
+        "0": "The vote for independence",
+        "1": "What can you still offer?"
+      },
+      "departure": {
+        "0": "Back in the square"
+      }
+    },
+    "consequences": {
+      "pressure": "The emergency order stalled when offices disputed who could issue it.",
+      "supply": "Shared schedules help keep freight moving across borders.",
+      "local": "Local stockpiles leave cross-border deliveries exposed to shortages.",
+      "rights": "Families have written protections for passage and a way to appeal.",
+      "defer": "Families are left waiting for decisions on residency and passage.",
+      "sovereign": "The republics will negotiate as sovereign partners.",
+      "association": "Each republic will decide whether to join.",
+      "coordination": "The agreed contact channels keep civilian services in touch.",
+      "rival": "Competing commands leave civilian agencies unsure whose instructions to follow."
+    },
+    "endingWithoutChoices": "The republics still need agreements on supply, residency, and whom to contact when orders conflict.",
     "camera": "Camera controls",
     "left": "Orbit left",
     "right": "Orbit right",
     "in": "Zoom in",
     "out": "Zoom out",
-    "overview": "Restore overview",
-    "story": "1991 liaison brief",
-    "historical": "Historical record",
-    "simulation": "1991",
-    "intro": "The Union is unravelling. You cannot command fifteen republics into agreement. Read the dispatches, negotiate civilian safeguards, and discover what your authority cannot do. About 8–12 minutes; five endings.",
-    "help": "Drag to orbit, pinch to zoom, or use the camera buttons. Tab and Enter operate every decision. Read all reports to unlock each meeting. Cinematics wait for you.",
-    "begin": "Begin the briefing",
-    "next": "Continue",
-    "skip": "Skip this scene",
-    "inspect": "Read each dispatch. Evidence reviewed:",
-    "close": "Close report and restore overview",
-    "readFirst": "Read all three reports first",
-    "meeting": "Bring the evidence to the meeting",
-    "decisions": "Your decision trail",
-    "replay": "Start a new negotiation",
-    "exit": "Back to chapter",
-    "sources": "Historical sources and simulation limits",
-    "sourceNote": "The environments, liaison and meetings are fictional composites. Meters and causal outcomes are teaching devices, not forecasts. Dated historical checkpoints are separate from your choices. Sources open in a new tab.",
-    "alma": "CIS · Alma-Ata Declaration, 21 December 1991 (primary text)",
-    "ukraine": "Ukrainian Parliament · 1 December referendum",
-    "resignation": "Office of the Historian · Gorbachev’s resignation",
-    "economy": "IMF · Annual Report 1992, economic disruption",
-    "stats": {
-      "chaos": "Disruption",
-      "freedom": "Consent",
-      "diplomacy": "Cooperation",
-      "strength": "Services"
-    },
-    "flags": {
-      "consent": "Separate public mandates",
-      "pressure": "Emergency central directives",
-      "supply": "Joint supply compact",
-      "local": "Local stock reservations",
-      "rights": "Written civilian safeguards",
-      "defer": "Deferred rights guarantees",
-      "sovereign": "Sovereign-state cooperation",
-      "association": "Voluntary association proposal",
-      "record": "Returned to historical record",
-      "coordination": "Accountable coordination",
-      "rival": "Competing command claims"
-    },
-    "fallback": "3D is unavailable on this device. All reports, choices and endings remain playable below."
+    "overview": "Restore overview"
   }
 }

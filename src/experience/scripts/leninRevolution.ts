@@ -22,50 +22,47 @@ export const leninRevolutionScript: ExperienceScript = {
             "shots": [
                 {
                     "path": [
-                        [
-                            35,
-                            24,
-                            48
-                        ],
-                        [
-                            18,
-                            13,
-                            28
-                        ],
-                        [
-                            11,
-                            7,
-                            16
-                        ]
+                        [7.2, 5.75, 23.7],
+                        [6.1, 4.58, 18.76]
                     ],
                     "lookPath": [
-                        [
-                            0,
-                            4,
-                            -16
-                        ],
-                        [
-                            0,
-                            3,
-                            -10
-                        ]
+                        [-0.86, 5.2, -37]
                     ],
-                    "duration": 22,
-                    "fov": 48
+                    "duration": 9,
+                    "fov": 46
+                },
+                {
+                    "path": [
+                        [-4.5, 2.8, 14],
+                        [-5.4, 2.7, 12]
+                    ],
+                    "lookPath": [
+                        [-10.5, 2.35, 3]
+                    ],
+                    "duration": 7,
+                    "fov": 46
+                },
+                {
+                    "path": [
+                        [8.6, 5.1, -12],
+                        [6.7, 4.6, -16]
+                    ],
+                    "lookPath": [
+                        [0, 5.5, -38]
+                    ],
+                    "duration": 7,
+                    "fov": 42
                 }
             ],
             "narration": [
                 {
-                    "text": "PETROGRAD · September 1917. The monarchy has fallen, but war and hunger endure. The Provisional Government and the soviets compete for authority.",
-                    "hold": 4
+                    "text": "The monarchy has fallen. Bread is scarce, the war goes on, and the Provisional Government and elected soviets both claim the right to govern."
                 },
                 {
-                    "text": "You guide a fictional Bolshevik district delegate, not an all-powerful Lenin. Listen to residents, bargain over supplies, then decide who may govern. All dialogue is dramatized.",
-                    "hold": 4
+                    "text": "You are a Bolshevik district delegate. The people in this line want to know who will deliver bread and who will answer if it fails to arrive."
                 },
                 {
-                    "text": "Historical anchor: after the Kornilov crisis, Lenin briefly proposed a compromise with other socialist parties. Our branching negotiations are invented possibilities, not events that happened.",
-                    "hold": 4
+                    "text": "After the Kornilov crisis, Lenin briefly proposed a compromise with other socialist parties. In your district, the first test is whether rivals can work together to bring in grain."
                 }
             ]
         },
@@ -74,149 +71,81 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "explore",
             "environment": "petrograd-1917",
             "camera": {
-                "position": [
-                    26,
-                    19,
-                    35
-                ],
-                "target": [
-                    0,
-                    3,
-                    -12
-                ]
+                "position": [6.5, 12, 33],
+                "target": [0.5, 4, -10]
             },
-            "prompt": "Listen before you decide. Select a place below or in the city.",
+            "prompt": "What does the district need before you can bargain?",
             "hotspots": [
                 {
                     "id": "lenin-bread",
-                    "position": [
-                        -14,
-                        2,
-                        3
-                    ],
+                    "position": [-10.5, 0.18, 6],
                     "label": "Bread queue",
                     "title": "A city cannot eat a slogan",
-                    "description": "Historical context: wartime shortages and inflation helped undermine the government. This fictional worker asks for a published ration ledger, not another promise.",
+                    "description": "The bakery is running short. A worker asks who can check the rations if another wagon fails to arrive.",
                     "closeUp": {
                         "path": [
-                            [
-                                -5,
-                                8,
-                                19
-                            ],
-                            [
-                                -8,
-                                6,
-                                13
-                            ]
+                            [-4.4, 3.2, 12],
+                            [-4.4, 3.2, 12]
                         ],
                         "lookPath": [
-                            [
-                                -14,
-                                2,
-                                3
-                            ]
+                            [-11, 2.25, 3.4]
                         ],
-                        "duration": 2
+                        "duration": 0.65,
+                        "fov": 46
                     }
                 },
                 {
                     "id": "lenin-rail",
-                    "position": [
-                        17,
-                        2,
-                        -18
-                    ],
+                    "position": [13.2, 0.18, -3],
                     "label": "Railway dispatch",
                     "title": "The line that feeds Petrograd",
-                    "description": "Historical context: rail workers were a political force. In this fictional district, railway delegates will move grain if elected committees can inspect deliveries.",
+                    "description": "The dispatch crew will move the grain if elected workers and residents can inspect what reaches the city.",
                     "closeUp": {
                         "path": [
-                            [
-                                26,
-                                8,
-                                -2
-                            ],
-                            [
-                                23,
-                                6,
-                                -8
-                            ]
+                            [7.8, 3.35, 6.8],
+                            [7.8, 3.35, 6.8]
                         ],
                         "lookPath": [
-                            [
-                                17,
-                                2,
-                                -18
-                            ]
+                            [15, 2.1, -4.7]
                         ],
-                        "duration": 2
+                        "duration": 0.65,
+                        "fov": 46
                     }
                 },
                 {
                     "id": "lenin-press",
-                    "position": [
-                        -17,
-                        2,
-                        -20
-                    ],
+                    "position": [-9.3, 0.18, -13],
                     "label": "Printing room",
                     "title": "Who may disagree?",
-                    "description": "Historical context: socialist parties disagreed over war, land and power. Soviets were elected councils, not a single party. Our council room compresses different meetings into one setting.",
+                    "description": "The printers want to keep publishing criticism whoever takes power. Will the next government let them?",
                     "closeUp": {
                         "path": [
-                            [
-                                -8,
-                                8,
-                                -4
-                            ],
-                            [
-                                -11,
-                                6,
-                                -10
-                            ]
+                            [-3.5, 2.85, -8.6],
+                            [-3.5, 2.85, -8.6]
                         ],
                         "lookPath": [
-                            [
-                                -17,
-                                2,
-                                -20
-                            ]
+                            [-10.8, 2.2, -15.5]
                         ],
-                        "duration": 2
+                        "duration": 0.65,
+                        "fov": 43
                     }
                 },
                 {
                     "id": "lenin-council",
-                    "position": [
-                        0,
-                        3,
-                        -37
-                    ],
+                    "position": [0, 0.18, -31],
                     "label": "Enter negotiations",
-                    "title": "A mandate, not a blank cheque",
-                    "description": "Begin the fictional negotiation. Each commitment changes who will trust you later. You can inspect the other locations first; no timer forces a decision.",
+                    "title": "The council is waiting",
+                    "description": "Supply, authority and the right to oppose are on the table. What you promise here will affect who stands with you later.",
                     "closeUp": {
                         "path": [
-                            [
-                                9,
-                                8,
-                                -21
-                            ],
-                            [
-                                6,
-                                6,
-                                -27
-                            ]
+                            [4.8, 5, -19],
+                            [4.8, 5, -19]
                         ],
                         "lookPath": [
-                            [
-                                0,
-                                3,
-                                -37
-                            ]
+                            [0, 5, -36]
                         ],
-                        "duration": 2
+                        "duration": 0.65,
+                        "fov": 43
                     },
                     "advancesTo": "supply"
                 }
@@ -227,19 +156,11 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "choice",
             "environment": "petrograd-1917",
             "camera": {
-                "position": [
-                    26,
-                    19,
-                    35
-                ],
-                "target": [
-                    0,
-                    3,
-                    -12
-                ]
+                "position": [7.2, 3.6, 9.5],
+                "target": [15.3, 2.15, -6]
             },
-            "title": "01 / Bread before power",
-            "prompt": "A fictional grain train waits outside the city. Railway and neighbourhood delegates demand oversight. What can you promise?",
+            "title": "Bread before power",
+            "prompt": "A grain train waits outside Petrograd. Who should control its delivery?",
             "options": [
                 {
                     "id": "ledger",
@@ -292,42 +213,19 @@ export const leninRevolutionScript: ExperienceScript = {
             "shots": [
                 {
                     "path": [
-                        [
-                            35,
-                            24,
-                            48
-                        ],
-                        [
-                            18,
-                            13,
-                            28
-                        ],
-                        [
-                            11,
-                            7,
-                            16
-                        ]
+                        [9.1, 2.8, 1.8],
+                        [10.4, 2.5, 0.4]
                     ],
                     "lookPath": [
-                        [
-                            0,
-                            4,
-                            -16
-                        ],
-                        [
-                            0,
-                            3,
-                            -10
-                        ]
+                        [14.2, 1.6, -4]
                     ],
-                    "duration": 22,
-                    "fov": 48
+                    "duration": 7,
+                    "fov": 40
                 }
             ],
             "narration": [
                 {
-                    "text": "Invented consequence: the first wagons unload under joint inspection. Your committee has less unilateral power, but railway delegates agree to stay at the negotiating table.",
-                    "hold": 4
+                    "text": "The first wagon unloads under joint inspection. Your committee gives up some control, and railway delegates stay at the table."
                 }
             ]
         },
@@ -339,42 +237,19 @@ export const leninRevolutionScript: ExperienceScript = {
             "shots": [
                 {
                     "path": [
-                        [
-                            35,
-                            24,
-                            48
-                        ],
-                        [
-                            18,
-                            13,
-                            28
-                        ],
-                        [
-                            11,
-                            7,
-                            16
-                        ]
+                        [17.9, 2.9, -.35],
+                        [17.2, 2.77, -1.6]
                     ],
                     "lookPath": [
-                        [
-                            0,
-                            4,
-                            -16
-                        ],
-                        [
-                            0,
-                            3,
-                            -10
-                        ]
+                        [14.8, 1.8, -8.9]
                     ],
-                    "duration": 22,
-                    "fov": 48
+                    "duration": 7,
+                    "fov": 43
                 }
             ],
             "narration": [
                 {
-                    "text": "Invented consequence: grain arrives under guard. Some railway delegates withdraw. Coercion solves a dispatch problem while creating a legitimacy problem.",
-                    "hold": 4
+                    "text": "Grain arrives under guard. Some railway delegates leave. You have the delivery and fewer people willing to stand with you."
                 }
             ]
         },
@@ -386,42 +261,19 @@ export const leninRevolutionScript: ExperienceScript = {
             "shots": [
                 {
                     "path": [
-                        [
-                            35,
-                            24,
-                            48
-                        ],
-                        [
-                            18,
-                            13,
-                            28
-                        ],
-                        [
-                            11,
-                            7,
-                            16
-                        ]
+                        [-3.8, 2.7, 16.4],
+                        [-4.4, 2.65, 14.7]
                     ],
                     "lookPath": [
-                        [
-                            0,
-                            4,
-                            -16
-                        ],
-                        [
-                            0,
-                            3,
-                            -10
-                        ]
+                        [-10.6, 1.5, 9]
                     ],
-                    "duration": 22,
-                    "fov": 48
+                    "duration": 7,
+                    "fov": 44
                 }
             ],
             "narration": [
                 {
-                    "text": "Invented consequence: the ministry promises action, but the queue lengthens. Your delegation enters the council without a supply agreement.",
-                    "hold": 4
+                    "text": "The ministry promises action. The bread line grows, and you go to Smolny without a delivery agreement."
                 }
             ]
         },
@@ -430,19 +282,11 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "choice",
             "environment": "smolny-1917",
             "camera": {
-                "position": [
-                    18,
-                    13,
-                    25
-                ],
-                "target": [
-                    0,
-                    3,
-                    -8
-                ]
+                "position": [1.9, 2.98, -2.2],
+                "target": [0.37, 1.80, -10.7]
             },
-            "title": "02 / Who holds the mandate?",
-            "prompt": "October approaches. Lenin urges a transfer of power; socialist rivals fear one-party rule. This fictional conference can pursue three incompatible strategies.",
+            "title": "Who should govern?",
+            "prompt": "Lenin calls for a transfer of power. Socialist rivals fear one-party rule. Whose authority will you back?",
             "options": [
                 {
                     "id": "plural",
@@ -458,7 +302,8 @@ export const leninRevolutionScript: ExperienceScript = {
                     "next": "plural-bridge"
                 },
                 {
-                    "id": "party", "historical": true,
+                    "id": "party",
+                    "historical": true,
                     "label": "Back Bolshevik seizure of power",
                     "description": "Support the uprising. Control of the capital does not settle how the country should be governed.",
                     "effects": {
@@ -483,18 +328,6 @@ export const leninRevolutionScript: ExperienceScript = {
                     ],
                     "next": "election-bridge"
                 }
-            ],
-            "cast": [
-                {
-                    "id": "lenin",
-                    "position": [
-                        0,
-                        2,
-                        -24
-                    ],
-                    "facing": 0,
-                    "pose": "think"
-                }
             ]
         },
         "plural-bridge": {
@@ -505,113 +338,57 @@ export const leninRevolutionScript: ExperienceScript = {
             "shots": [
                 {
                     "path": [
-                        [
-                            35,
-                            24,
-                            48
-                        ],
-                        [
-                            18,
-                            13,
-                            28
-                        ],
-                        [
-                            11,
-                            7,
-                            16
-                        ]
+                        [4.88, 2.38, -.05],
+                        [4.27, 2.18, -.55]
                     ],
                     "lookPath": [
-                        [
-                            0,
-                            4,
-                            -16
-                        ],
-                        [
-                            0,
-                            3,
-                            -10
-                        ]
+                        [-.97, 1.35, -4.81]
                     ],
-                    "duration": 22,
-                    "fov": 48
+                    "duration": 7,
+                    "fov": 42
                 }
             ],
             "narration": [
                 {
-                    "text": "Counterfactual branch: rival socialist delegates remain in our conference. They ask whether a promise of pluralism survives criticism of the new government.",
-                    "hold": 4
-                }
-            ],
-            "cast": [
-                {
-                    "id": "lenin",
-                    "position": [
-                        0,
-                        2,
-                        -24
-                    ],
-                    "facing": 0,
-                    "pose": "think"
+                    "text": "The other socialist delegates stay. They want to know whether they will still have a voice when they criticize the government."
                 }
             ]
         },
         "party-bridge": {
             "id": "party-bridge",
             "kind": "cinematic",
-            "environment": "smolny-1917",
+            "environment": "petrograd-1917",
             "next": "party-rights",
             "shots": [
                 {
                     "path": [
-                        [
-                            35,
-                            24,
-                            48
-                        ],
-                        [
-                            18,
-                            13,
-                            28
-                        ],
-                        [
-                            11,
-                            7,
-                            16
-                        ]
+                        [10.85, 5.68, -9.9],
+                        [10.3, 5.13, -12.1]
                     ],
                     "lookPath": [
-                        [
-                            0,
-                            4,
-                            -16
-                        ],
-                        [
-                            0,
-                            3,
-                            -10
-                        ]
+                        [.65, 4.8, -34.8]
                     ],
-                    "duration": 22,
-                    "fov": 48
+                    "duration": 7,
+                    "fov": 42
+                },
+                {
+                    "path": [
+                        [-4.1, 2.65, -26.3],
+                        [-3.45, 2.5, -27.4]
+                    ],
+                    "lookPath": [
+                        [0, 2.8, -35.7]
+                    ],
+                    "duration": 7,
+                    "fov": 45
                 }
             ],
             "narration": [
                 {
-                    "text": "Historical anchor: Bolshevik-led forces took key points in Petrograd on 24–25 October (6–7 November, Gregorian). Our delegate now confronts an invented choice about limits on the new power.",
-                    "hold": 4
-                }
-            ],
-            "cast": [
+                    "text": "On 6–7 November, Bolshevik-led forces took key sites across Petrograd."
+                },
                 {
-                    "id": "lenin",
-                    "position": [
-                        0,
-                        2,
-                        -24
-                    ],
-                    "facing": 0,
-                    "pose": "think"
+                    "text": "The uprising has won control of the capital. The elected assembly will still claim the right to govern."
                 }
             ]
         },
@@ -623,54 +400,33 @@ export const leninRevolutionScript: ExperienceScript = {
             "shots": [
                 {
                     "path": [
-                        [
-                            35,
-                            24,
-                            48
-                        ],
-                        [
-                            18,
-                            13,
-                            28
-                        ],
-                        [
-                            11,
-                            7,
-                            16
-                        ]
+                        [5.5, 2.5, 0.9],
+                        [4.7, 2.27, 0.2]
                     ],
                     "lookPath": [
-                        [
-                            0,
-                            4,
-                            -16
-                        ],
-                        [
-                            0,
-                            3,
-                            -10
-                        ]
+                        [1.5, 1.48, -4.5]
                     ],
-                    "duration": 22,
-                    "fov": 48
+                    "duration": 7,
+                    "fov": 39
+                },
+                {
+                    "path": [
+                        [-3.9, 2.8, -9.45],
+                        [-4.7, 2.62, -10.0]
+                    ],
+                    "lookPath": [
+                        [-8.8, 1.75, -18.9]
+                    ],
+                    "duration": 7,
+                    "fov": 40
                 }
             ],
             "narration": [
                 {
-                    "text": "Counterfactual branch: your committee refuses to take power before an election. The army is disintegrating and land disputes continue; a ballot cannot magically end either crisis.",
-                    "hold": 4
-                }
-            ],
-            "cast": [
+                    "text": "Your committee will wait for a national vote. The ballot box settles who may govern once the votes are counted."
+                },
                 {
-                    "id": "lenin",
-                    "position": [
-                        0,
-                        2,
-                        -24
-                    ],
-                    "facing": 0,
-                    "pose": "think"
+                    "text": "Outside, soldiers are leaving the front and disputes over land are spreading. Those problems will be waiting for whoever wins."
                 }
             ]
         },
@@ -679,19 +435,11 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "choice",
             "environment": "smolny-1917",
             "camera": {
-                "position": [
-                    18,
-                    13,
-                    25
-                ],
-                "target": [
-                    0,
-                    3,
-                    -8
-                ]
+                "position": [-6.8, 2.7, -1.05],
+                "target": [-2.55, 1.5, -4.12]
             },
-            "title": "03 / The right to oppose",
-            "prompt": "A fictional newspaper attacks your committee. Will coalition partners be able to challenge you publicly?",
+            "title": "The right to oppose",
+            "prompt": "A newspaper attacks your committee. Can your partners challenge you publicly?",
             "options": [
                 {
                     "id": "protect",
@@ -718,18 +466,6 @@ export const leninRevolutionScript: ExperienceScript = {
                     ],
                     "next": "reflection"
                 }
-            ],
-            "cast": [
-                {
-                    "id": "lenin",
-                    "position": [
-                        0,
-                        2,
-                        -24
-                    ],
-                    "facing": 0,
-                    "pose": "think"
-                }
             ]
         },
         "party-rights": {
@@ -737,24 +473,16 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "choice",
             "environment": "smolny-1917",
             "camera": {
-                "position": [
-                    18,
-                    13,
-                    25
-                ],
-                "target": [
-                    0,
-                    3,
-                    -8
-                ]
+                "position": [6.3, 2.7, -2],
+                "target": [7.15, 1.9, -11.8]
             },
-            "title": "03 / Victory is not consent",
-            "prompt": "The new authorities face rival claims from the elected Constituent Assembly. In history it was dispersed in January 1918. What principle will your delegate defend?",
+            "title": "Who can challenge the new government?",
+            "prompt": "The elected Constituent Assembly claims the right to govern. What will you concede to it?",
             "options": [
                 {
                     "id": "protect",
                     "label": "Accept an independent assembly",
-                    "description": "Counterfactual: accept a rival mandate, even if it can remove your party from office.",
+                    "description": "Let the elected assembly challenge your party, even if it can remove you from office.",
                     "effects": {
                         "freedom": 20,
                         "diplomacy": 10
@@ -765,9 +493,10 @@ export const leninRevolutionScript: ExperienceScript = {
                     "next": "reflection"
                 },
                 {
-                    "id": "dissolve", "historical": true,
+                    "id": "dissolve",
+                    "historical": true,
                     "label": "Place soviet power above the assembly",
-                    "description": "Follow the historical direction of dissolution. Eliminating a rival institution restricts political choice.",
+                    "description": "Disperse the assembly and end its claim to power, as the Bolshevik leadership did in January 1918.",
                     "effects": {
                         "freedom": -30,
                         "strength": 15
@@ -777,18 +506,6 @@ export const leninRevolutionScript: ExperienceScript = {
                     ],
                     "next": "reflection"
                 }
-            ],
-            "cast": [
-                {
-                    "id": "lenin",
-                    "position": [
-                        0,
-                        2,
-                        -24
-                    ],
-                    "facing": 0,
-                    "pose": "think"
-                }
             ]
         },
         "election-rights": {
@@ -796,19 +513,11 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "choice",
             "environment": "smolny-1917",
             "camera": {
-                "position": [
-                    18,
-                    13,
-                    25
-                ],
-                "target": [
-                    0,
-                    3,
-                    -8
-                ]
+                "position": [5.25, 2.52, -0.55],
+                "target": [1.72, 1.48, -4.5]
             },
-            "title": "03 / A promise needs a date",
-            "prompt": "Your fictional alliance must choose between a binding election commitment and emergency rule.",
+            "title": "A promise needs a date",
+            "prompt": "Will you commit to the election or put it off until the emergency passes?",
             "options": [
                 {
                     "id": "protect",
@@ -836,64 +545,29 @@ export const leninRevolutionScript: ExperienceScript = {
                     ],
                     "next": "reflection"
                 }
-            ],
-            "cast": [
-                {
-                    "id": "lenin",
-                    "position": [
-                        0,
-                        2,
-                        -24
-                    ],
-                    "facing": 0,
-                    "pose": "think"
-                }
             ]
         },
         "reflection": {
             "id": "reflection",
             "kind": "cinematic",
-            "environment": "petrograd-1917",
+            "environment": "smolny-1917",
             "next": "end",
             "shots": [
                 {
                     "path": [
-                        [
-                            35,
-                            24,
-                            48
-                        ],
-                        [
-                            18,
-                            13,
-                            28
-                        ],
-                        [
-                            11,
-                            7,
-                            16
-                        ]
+                        [1.3, 3.25, -0.2],
+                        [0.95, 3, -0.75]
                     ],
                     "lookPath": [
-                        [
-                            0,
-                            4,
-                            -16
-                        ],
-                        [
-                            0,
-                            3,
-                            -10
-                        ]
+                        [-0.4, 1.37, -4.5]
                     ],
-                    "duration": 22,
-                    "fov": 48
+                    "duration": 7,
+                    "fov": 42
                 }
             ],
             "narration": [
                 {
-                    "text": "Your decisions cannot predict a century. This short simulation tests consent, supply and coercion, not whether one leader could guarantee peace. The ending separates the historical record from your invented outcome.",
-                    "hold": 4
+                    "text": "The council has heard your final decision. These are the commitments the other delegates will take away."
                 }
             ]
         },
@@ -917,7 +591,7 @@ export const leninRevolutionScript: ExperienceScript = {
             "priority": 90,
             "epilogue": [
                 {
-                    "text": "Your published supply agreement makes pluralism credible. In this invented outcome, rival socialists keep seats and a free press. War, land conflict and hunger remain; cooperation is a practice, not a guaranteed utopia."
+                    "text": "Publishing the ration ledger gives your partners a reason to trust the agreement. Rival socialists keep their seats and the press stays open while the coalition faces hunger, war and land disputes."
                 }
             ]
         },
@@ -935,7 +609,7 @@ export const leninRevolutionScript: ExperienceScript = {
             "priority": 90,
             "epilogue": [
                 {
-                    "text": "Your committee accepts oversight before asking for votes. The fictional alliance survives long enough to submit to an assembly. This does not prove that elections would have prevented civil war."
+                    "text": "You shared control of food deliveries and agreed to accept the vote. Your partners stay long enough for voters to decide who will govern."
                 }
             ]
         },
@@ -952,14 +626,15 @@ export const leninRevolutionScript: ExperienceScript = {
             "priority": 80,
             "epilogue": [
                 {
-                    "text": "After supporting the uprising, you defend an institution that can challenge its victors. This invented compromise is precarious. Historical Bolshevik leaders instead dispersed the Constituent Assembly in January 1918."
+                    "text": "You supported the uprising, then recognized an assembly that could remove its victors from office. The new government must answer to an institution it cannot command."
                 }
             ]
         },
         {
-            "id": "consolidation", "historical": true,
+            "id": "consolidation",
+            "historical": true,
             "title": "Power without a rival mandate",
-            "subtitle": "Historical direction · not an exact replay",
+            "subtitle": "Historical direction · assembly dissolved",
             "icon": "◈",
             "color": "#d4a462",
             "requiresFlags": [
@@ -969,7 +644,7 @@ export const leninRevolutionScript: ExperienceScript = {
             "priority": 85,
             "epilogue": [
                 {
-                    "text": "Your final choice follows the historical suppression of the assembly, but the district negotiation is fictional. The Bolsheviks consolidated power amid civil war and repression. Tactical control did not confer universal consent, and coercion carried immense human costs."
+                    "text": "The victors disperse the Constituent Assembly. They tighten their hold on government as civil war and repression spread."
                 }
             ]
         },
@@ -983,7 +658,7 @@ export const leninRevolutionScript: ExperienceScript = {
             "priority": 0,
             "epilogue": [
                 {
-                    "text": "Your fictional settlement cannot reconcile its promises with its methods. Censorship, coercion or unresolved supply leaves partners unwilling to rely on your guarantees. No outcome here makes dictatorship inevitable; institutional choices still matter."
+                    "text": "Your committee needs cooperation to turn its promises into policy. The people who could make the agreement work now doubt that it will protect their interests."
                 }
             ]
         }
@@ -992,7 +667,7 @@ export const leninRevolutionScript: ExperienceScript = {
         "lenin": {
             "id": "lenin",
             "name": "Vladimir Lenin",
-            "role": "Bolshevik leader · portrayal, not quoted dialogue",
+            "role": "Bolshevik leader",
             "face": "/images/chapters/lenin-revolution/faces/vladimir-lenin.webp",
             "outfit": "statesman",
             "balding": true,

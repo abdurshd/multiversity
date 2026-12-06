@@ -9,7 +9,7 @@ const keyFigures: Person[] = [
     born: 1931,
     died: 2022,
     description: 'Tried to fix the system but accidentally broke it. 🔨',
-    image: '/images/chapters/ussr-collapse/people/mikhail-gorbachev.png'
+    image: '/images/chapters/cold-war/faces/mikhail-gorbachev.webp'
   },
   {
     id: 'boris-yeltsin',
@@ -18,7 +18,7 @@ const keyFigures: Person[] = [
     born: 1931,
     died: 2007,
     description: 'Climbed on a tank and ended an empire. 🐻',
-    image: '/images/chapters/ussr-collapse/people/boris-yeltsin.png'
+    image: '/images/chapters/ussr-collapse/faces/boris-yeltsin.webp'
   },
   {
     id: 'ronald-reagan',
@@ -27,7 +27,7 @@ const keyFigures: Person[] = [
     born: 1911,
     died: 2004,
     description: '"Mr. Gorbachev, tear down this wall!" 🇺🇸',
-    image: '/images/chapters/ussr-collapse/people/ronald-reagan.png'
+    image: '/images/chapters/cold-war/faces/ronald-reagan.webp'
   }
 ];
 

@@ -1,33 +1,26 @@
 {
   "header": {
-    "category": "Aloqa",
-    "title": "Qoʻllab-quvvatlash va muvofiqlik",
-    "subtitle": "Koreya Respublikasida ilova, maʼlumotlar soʻrovlari yoki yuridik savollar boʻyicha yordam oling."
+    "title": "Yordam",
+    "subtitle": "Oʻyin boʻyicha yordam oling, ishlamayotgan sahifa haqida xabar bering yoki bob yuzasidan fikr bildiring."
   },
   "sections": [
     {
-      "title": "Aloqa kanallari",
-      "contacts": [
-        {
-          "label": "Elektron pochta",
-          "value": "support@multiversity.netlify.app"
-        },
-        {
-          "label": "Telefon (KST ish soatlari)",
-          "value": "+82-2-1234-5678"
-        },
-        {
-          "label": "Ofis",
-          "value": "12F, Jongno Tower, Jongno-gu, Seul, Koreya Respublikasi"
-        }
-      ]
+      "id": "help",
+      "title": "Boshlash uchun yordam",
+      "content": "Bobni boshlash yoki qayta oʻynash, muqobil tarixni ochish va natijalarni solishtirish yoʻllarini oʻrganing.",
+      "action": "Savol-javoblarni oʻqish"
     },
     {
-      "title": "Tartibga solish soʻrovlari",
-      "paragraphs": [
-        "Maxfiylikka kirish, toʻgʻrilash yoki oʻchirish soʻrovlari uchun biz PIPA 35-37-modda tartiblariga amal qilamiz. PASS yoki akkreditatsiyalangan sertifikat orqali tasdiqlangan raqamli identifikatsiya bilan birga subʼekt kirish formasini yuboring. Ijro Farmonida talab qilinganidek, biz oʻn ish kuni ichida javob beramiz.",
-        "Axborot va Kommunikatsiya Tarmogʻi Qonunining 44-2-moddasiga havola qiluvchi oʻchirish soʻrovlari bizning muvofiqlik xodimimizga yuboriladi va kamida olti oy davomida qayd etiladi."
-      ]
+      "id": "report",
+      "title": "Saytdagi muammoni xabar qilish",
+      "content": "Sahifa havolasini, brauzer va tilni hamda nima yuz berganini yozing. GitHubʼdagi xabarlarni hamma koʻra oladi. Aloqa maʼlumotlari, shaxsni tasdiqlovchi hujjatlar yoki boshqa shaxsiy maʼlumotlarni kiritmang.",
+      "action": "GitHub muammolar sahifasini ochish"
+    },
+    {
+      "id": "privacy",
+      "title": "Brauzer maʼlumotlari va maxfiylik",
+      "content": "Maxfiylik sahifasida brauzer nimalarni saqlashi va ularni qanday oʻchirish mumkinligi tushuntirilgan.",
+      "action": "Maxfiylik siyosatini oʻqish"
     }
   ]
 }

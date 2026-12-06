@@ -3,7 +3,7 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { brickTexture, domeTexture, feltTexture, mosaicTexture, softSprite } from './textures';
+import { bannerTexture, brickTexture, domeTexture, feltTexture, groundNoise, mosaicTexture, softSprite } from './textures';
 import { buildCitizenHead, buildCitizenRobe, buildColonistBody, buildColonistHead, figureMaterial } from './figures';
 
 // ─── Palette ───────────────────────────────────────────────────────────────
@@ -106,10 +106,10 @@ export function Dome({
         () =>
             new THREE.MeshStandardMaterial({
                 map: domeTexture(color, [8, 4]),
-                roughness: 0.32,
-                metalness: 0.12,
+                roughness: 0.49,
+                metalness: 0.06,
                 emissive: new THREE.Color(color),
-                emissiveIntensity: 0.12,
+                emissiveIntensity: 0.045,
             }),
         [color]
     );
@@ -118,19 +118,18 @@ export function Dome({
         const pts: THREE.Vector2[] = [];
         for (let i = 0; i <= 24; i++) {
             const t = i / 24;
-            const ang = t * Math.PI * 0.55;
+            const ang = t * Math.PI * 0.5;
             const bulge = 1 + 0.18 * Math.sin(t * Math.PI);
             pts.push(new THREE.Vector2(Math.cos(ang) * radius * bulge, Math.sin(ang) * radius * 1.25));
         }
-        pts.push(new THREE.Vector2(0.001, radius * 1.32));
-        return new THREE.LatheGeometry(pts, 32);
+        return new THREE.LatheGeometry(pts, 48);
     }, [onion, radius]);
 
     const windows = useMemo(() => {
         const out: [number, number, number, number][] = [];
         for (let i = 0; i < 8; i++) {
             const a = (i / 8) * Math.PI * 2;
-            out.push([Math.cos(a) * radius * 0.92, drumHeight / 2, Math.sin(a) * radius * 0.92, -a + Math.PI / 2]);
+            out.push([Math.cos(a) * radius * 0.928, drumHeight / 2, Math.sin(a) * radius * 0.928, -a + Math.PI / 2]);
         }
         return out;
     }, [radius, drumHeight]);
@@ -141,16 +140,20 @@ export function Dome({
             <mesh position={[0, drumHeight / 2, 0]} material={mats.brick}>
                 <cylinderGeometry args={[radius * 0.92, radius * 0.92, drumHeight, 24]} />
             </mesh>
-            {/* arched drum windows */}
+            {/* Inset openings with pale stone sills. */}
             {windows.map(([x, y, z, ry], i) => (
                 <group key={i} position={[x, y, z]} rotation={[0, ry, 0]}>
-                    <mesh>
-                        <boxGeometry args={[radius * 0.22, drumHeight * 0.55, 0.12]} />
-                        <meshStandardMaterial color="#1c140c" roughness={1} />
+                    <mesh position={[0, -drumHeight * 0.04, 0]}>
+                        <boxGeometry args={[radius * 0.13, drumHeight * 0.43, 0.04]} />
+                        <meshStandardMaterial color="#293c43" roughness={0.98} />
                     </mesh>
-                    <mesh position={[0, drumHeight * 0.28, 0]} rotation={[Math.PI / 2, 0, 0]}>
-                        <cylinderGeometry args={[radius * 0.11, radius * 0.11, 0.12, 10, 1, false, 0, Math.PI]} />
-                        <meshStandardMaterial color="#1c140c" roughness={1} />
+                    <mesh position={[0, drumHeight * 0.175, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                        <cylinderGeometry args={[radius * 0.065, radius * 0.065, 0.04, 10, 1, false, 0, Math.PI]} />
+                        <meshStandardMaterial color="#293c43" roughness={0.98} />
+                    </mesh>
+                    <mesh position={[0, -drumHeight * 0.27, 0.037]}>
+                        <boxGeometry args={[radius * 0.2, Math.min(0.13, drumHeight * 0.09), 0.125]} />
+                        <meshStandardMaterial color="#bfac88" roughness={0.89} />
                     </mesh>
                 </group>
             ))}
@@ -512,6 +515,9 @@ export function Houses({
         const bodies: { m: THREE.Matrix4; c: THREE.Color }[] = [];
         const trims: THREE.Matrix4[] = [];
         const domes: THREE.Matrix4[] = [];
+        const apertures: THREE.Matrix4[] = [];
+        const facade = new THREE.Object3D();
+        const inset = new THREE.Object3D();
         for (let i = 0; i < count; i++) {
             const a = rand() * Math.PI * 2;
             const r = innerRadius + Math.sqrt(rand()) * (outerRadius - innerRadius);
@@ -524,6 +530,19 @@ export function Houses({
             dummy.scale.set(w, h, d);
             dummy.updateMatrix();
             bodies.push({ m: dummy.matrix.clone(), c: base[Math.floor(rand() * base.length)] });
+            facade.position.copy(dummy.position);
+            facade.rotation.copy(dummy.rotation);
+            facade.updateMatrix();
+            const openings = [[0, -h * 0.29, 0.78, h * 0.42]];
+            if (w > 4.2 && h > 3.4) {
+                openings.push([-w * 0.26, h * 0.18, 0.68, 0.8], [w * 0.26, h * 0.18, 0.68, 0.8]);
+            }
+            for (const [x, y, width, height] of openings) {
+                inset.position.set(x, y, d / 2 + 0.008);
+                inset.scale.set(width, height, 0.035);
+                inset.updateMatrix();
+                apertures.push(new THREE.Matrix4().multiplyMatrices(facade.matrix, inset.matrix));
+            }
             // roof parapet trim
             dummy.scale.set(w * 1.06, 0.25, d * 1.06);
             dummy.position.y = h + 0.1;
@@ -537,11 +556,22 @@ export function Houses({
                 domes.push(dummy.matrix.clone());
             }
         }
-        return { bodies, trims, domes };
+        return { bodies, trims, domes, apertures };
     }, [count, innerRadius, outerRadius, seed]);
 
     return (
         <group>
+            <instancedMesh
+                ref={(mesh) => {
+                    if (!mesh) return;
+                    data.apertures.forEach((matrix, index) => mesh.setMatrixAt(index, matrix));
+                    mesh.instanceMatrix.needsUpdate = true;
+                }}
+                args={[undefined, undefined, data.apertures.length]}
+            >
+                <boxGeometry args={[1, 1, 1]} />
+                <meshStandardMaterial color="#524134" roughness={0.96} />
+            </instancedMesh>
             <instancedMesh
                 ref={(m) => {
                     if (!m) return;
@@ -603,20 +633,49 @@ export function Bazaar({ position = [0, 0, 0] as [number, number, number] }) {
             })),
         }));
     }, []);
+    const drape = useMemo(() => {
+        const cloth = new THREE.PlaneGeometry(4.2, 3, 12, 5);
+        cloth.rotateX(-Math.PI / 2);
+        const points = cloth.attributes.position;
+        for (let i = 0; i < points.count; i++) {
+            const x = points.getX(i);
+            const z = points.getZ(i);
+            const slope = 1 - Math.abs(z) / 1.5;
+            points.setY(i, slope * 0.42 + Math.sin(z * 4.2 + x * 1.9) * 0.045);
+        }
+        cloth.computeVertexNormals();
+        return cloth;
+    }, []);
+    const jar = useMemo(() => new THREE.LatheGeometry([
+        new THREE.Vector2(0, 0),
+        new THREE.Vector2(0.47, 0),
+        new THREE.Vector2(0.72, 0.3),
+        new THREE.Vector2(0.66, 0.67),
+        new THREE.Vector2(0.38, 0.94),
+        new THREE.Vector2(0.46, 1),
+        new THREE.Vector2(0.37, 1.04),
+        new THREE.Vector2(0.32, 0.93),
+        new THREE.Vector2(0.32, 0.82),
+    ], 12), []);
     return (
         <group position={position}>
             {stalls.map((s, i) => (
                 <group key={i} position={[s.x, 0, s.z]} rotation={[0, s.rot, 0]}>
                     {/* counter */}
-                    <mesh position={[0, 0.6, 0]} castShadow>
-                        <boxGeometry args={[3.4, 1.2, 2.2]} />
-                        <meshStandardMaterial color={PALETTE.wood} roughness={1} />
+                    <mesh position={[0, 0.47, 0]} castShadow>
+                        <boxGeometry args={[3.26, 0.98, 1.98]} />
+                        <meshStandardMaterial color="#84604c" roughness={1} />
+                    </mesh>
+                    <mesh position={[0, 1.07, 0]} castShadow>
+                        <boxGeometry args={[3.55, 0.22, 2.22]} />
+                        <meshStandardMaterial map={groundNoise('#9b7656', [1, 1], 7)} roughness={0.93} />
                     </mesh>
                     {/* goods on the counter */}
                     {s.goods.map((g, k) => (
-                        <mesh key={k} position={[g.gx, 1.2 + g.s / 2, g.gz]}>
-                            {g.round ? <sphereGeometry args={[g.s, 7, 6]} /> : <boxGeometry args={[g.s * 1.6, g.s, g.s * 1.2]} />}
-                            <meshStandardMaterial color={g.c} roughness={0.85} />
+                        <mesh key={k} position={[g.gx, g.round ? 1.18 : 1.18 + g.s / 2, g.gz]}
+                            geometry={g.round ? jar : undefined} scale={g.round ? g.s * 2.4 : 1}>
+                            {!g.round && <boxGeometry args={[g.s * 1.6, g.s, g.s * 1.2]} />}
+                            <meshStandardMaterial color={g.round ? '#a77357' : g.c} roughness={g.round ? 0.62 : 0.89} />
                         </mesh>
                     ))}
                     {/* posts + scalloped awning */}
@@ -628,9 +687,8 @@ export function Bazaar({ position = [0, 0, 0] as [number, number, number] }) {
                             </mesh>
                         ))
                     )}
-                    <mesh position={[0, 2.72, 0]} rotation={[0, 0, 0.05]}>
-                        <boxGeometry args={[4.2, 0.1, 3]} />
-                        <meshStandardMaterial color={s.color} roughness={0.85} side={THREE.DoubleSide} />
+                    <mesh geometry={drape} position={[0, 2.72 + (i % 3) * 0.04, 0]} rotation={[0, 0, 0.035]}>
+                        <meshStandardMaterial map={feltTexture(s.color, [1, 1])} roughness={0.92} side={THREE.DoubleSide} />
                     </mesh>
                     {[-1.6, -0.8, 0, 0.8, 1.6].map((x) => (
                         <mesh key={x} position={[x, 2.62, 1.5]}>
@@ -663,82 +721,87 @@ export function Trees({
     seed?: number;
     snowy?: boolean;
 }) {
-    const data = useMemo(() => {
+    const stands = useMemo(() => {
         const rand = mulberry32(seed);
-        return Array.from({ length: count }, () => {
-            const a = rand() * Math.PI * 2;
-            const r = innerRadius + rand() * (outerRadius - innerRadius);
-            return {
-                pos: [Math.cos(a) * r, 0, Math.sin(a) * r] as [number, number, number],
-                h: 3 + rand() * 3.5,
-                s: 1.2 + rand() * 1.5,
-                lean: (rand() - 0.5) * 0.12,
-                hue: rand(),
-                blobs: Array.from({ length: 3 + Math.floor(rand() * 3) }, () => ({
-                    dx: (rand() - 0.5) * 1.6,
-                    dy: rand() * 1.2,
-                    dz: (rand() - 0.5) * 1.6,
-                    r: 0.7 + rand() * 0.8,
-                })),
-            };
+        const trunks: { matrix: THREE.Matrix4; color: THREE.Color }[] = [];
+        const crowns: typeof trunks = [];
+        const frost: typeof trunks = [];
+        const tree = new THREE.Object3D();
+        const part = new THREE.Object3D();
+        const place = (parts: typeof trunks, x: number, y: number, z: number,
+            width: number, height: number, depth: number, color: THREE.Color,
+        ) => {
+            part.position.set(x, y, z);
+            part.scale.set(width, height, depth);
+            part.updateMatrix();
+            parts.push({ matrix: new THREE.Matrix4().multiplyMatrices(tree.matrix, part.matrix), color });
+        };
+        for (let i = 0; i < count; i++) {
+            const angle = rand() * Math.PI * 2;
+            const radius = innerRadius + rand() * (outerRadius - innerRadius);
+            const height = 3.4 + rand() * 4.6;
+            const spread = 0.9 + rand() * 1.55;
+            const bark = new THREE.Color(snowy ? '#584838' : '#66503c').offsetHSL(0, 0, (rand() - 0.5) * 0.09);
+            const foliage = new THREE.Color().setHSL(
+                snowy ? 0.35 + rand() * 0.07 : 0.20 + rand() * 0.12,
+                0.28 + rand() * 0.25,
+                0.19 + rand() * 0.13,
+            );
+            tree.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+            tree.rotation.set((rand() - 0.5) * 0.15, rand() * Math.PI, (rand() - 0.5) * 0.15);
+            tree.updateMatrix();
+
+            place(trunks, 0, height * 0.34, 0, spread * 0.13, height * 0.72, spread * 0.13, bark);
+            if (snowy) {
+                for (let tier = 0; tier < 4; tier++) {
+                    const width = spread * (1.15 - tier * 0.22);
+                    const center = height * (0.39 + tier * 0.153);
+                    const offset = (rand() - 0.5) * 0.28;
+                    place(crowns, offset, center, 0, width, height * 0.34, width, foliage);
+                    const cap = new THREE.Color('#e2e8ea').offsetHSL(0, 0, (rand() - 0.5) * 0.1);
+                    place(frost, offset, center + height * 0.064, 0.015, width * 0.65, height * 0.22, width * 0.69, cap);
+                }
+            } else {
+                const clusters = 4 + Math.floor(rand() * 3);
+                for (let j = 0; j < clusters; j++) {
+                    const tilt = (j / clusters) * Math.PI * 2;
+                    const reach = j === 0 ? 0 : spread * (0.5 + rand() * 0.4);
+                    const round = spread * (0.42 + rand() * 0.51);
+                    const color = foliage.clone().offsetHSL((rand() - 0.5) * 0.035, 0, (rand() - 0.5) * 0.095);
+                    place(crowns, Math.sin(tilt) * reach, height * (0.64 + rand() * 0.26),
+                        Math.cos(tilt) * reach, round * 1.25, round * (0.82 + rand() * 0.45), round, color);
+                }
+            }
+        }
+        return { trunks, crowns, frost };
+    }, [count, innerRadius, outerRadius, seed, snowy]);
+
+    const populate = (mesh: THREE.InstancedMesh | null, parts: typeof stands.trunks) => {
+        if (!mesh) return;
+        parts.forEach(({ matrix, color }, index) => {
+            mesh.setMatrixAt(index, matrix);
+            mesh.setColorAt(index, color);
         });
-    }, [count, innerRadius, outerRadius, seed]);
+        mesh.instanceMatrix.needsUpdate = true;
+        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+        mesh.computeBoundingSphere();
+    };
 
     return (
         <group>
-            {data.map((t, i) =>
-                snowy ? (
-                    // conifer with snow-dusted tiers
-                    <group key={i} position={t.pos} rotation={[0, 0, t.lean]}>
-                        <mesh position={[0, t.h * 0.25, 0]} castShadow>
-                            <cylinderGeometry args={[0.16, 0.28, t.h * 0.5, 6]} />
-                            <meshStandardMaterial color="#4e3826" roughness={1} />
-                        </mesh>
-                        {[0, 1, 2].map((tier) => {
-                            const ty = t.h * 0.35 + tier * t.s * 0.85;
-                            const tr = t.s * (1.25 - tier * 0.32);
-                            return (
-                                <group key={tier}>
-                                    <mesh position={[0, ty, 0]} castShadow>
-                                        <coneGeometry args={[tr, t.s * 1.35, 8]} />
-                                        <meshStandardMaterial color="#2e4a38" roughness={1} flatShading />
-                                    </mesh>
-                                    <mesh position={[0, ty + t.s * 0.34, 0]}>
-                                        <coneGeometry args={[tr * 0.72, t.s * 0.66, 8]} />
-                                        <meshStandardMaterial color="#e8eef2" roughness={0.9} flatShading />
-                                    </mesh>
-                                </group>
-                            );
-                        })}
-                        {/* snow mound at base */}
-                        <mesh position={[0, 0.05, 0]}>
-                            <sphereGeometry args={[t.s * 0.9, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                            <meshStandardMaterial color="#eef3f6" roughness={0.95} />
-                        </mesh>
-                    </group>
-                ) : (
-                    // deciduous: trunk + clustered canopy blobs
-                    <group key={i} position={t.pos} rotation={[0, 0, t.lean]}>
-                        <mesh position={[0, t.h / 2, 0]} castShadow>
-                            <cylinderGeometry args={[0.18, 0.32, t.h, 6]} />
-                            <meshStandardMaterial color="#6b4e30" roughness={1} />
-                        </mesh>
-                        <mesh position={[t.s * 0.3, t.h * 0.72, 0]} rotation={[0, 0, -0.7]}>
-                            <cylinderGeometry args={[0.08, 0.14, t.s, 5]} />
-                            <meshStandardMaterial color="#6b4e30" roughness={1} />
-                        </mesh>
-                        {t.blobs.map((b, k) => (
-                            <mesh key={k} position={[b.dx, t.h + b.dy, b.dz]} castShadow>
-                                <icosahedronGeometry args={[b.r * t.s * 0.8, 1]} />
-                                <meshStandardMaterial
-                                    color={new THREE.Color().setHSL(0.26 + t.hue * 0.06, 0.42, 0.32 + t.hue * 0.1)}
-                                    roughness={1}
-                                    flatShading
-                                />
-                            </mesh>
-                        ))}
-                    </group>
-                )
+            <instancedMesh ref={(mesh) => populate(mesh, stands.trunks)} args={[undefined, undefined, count]} castShadow>
+                <cylinderGeometry args={[0.54, 1, 1, 7]} />
+                <meshStandardMaterial roughness={1} />
+            </instancedMesh>
+            <instancedMesh key={String(snowy)} ref={(mesh) => populate(mesh, stands.crowns)} args={[undefined, undefined, stands.crowns.length]} castShadow>
+                {snowy ? <coneGeometry args={[1, 1, 9]} /> : <icosahedronGeometry args={[1, 1]} />}
+                <meshStandardMaterial roughness={0.91} flatShading />
+            </instancedMesh>
+            {snowy && (
+                <instancedMesh ref={(mesh) => populate(mesh, stands.frost)} args={[undefined, undefined, stands.frost.length]}>
+                    <coneGeometry args={[1, 1, 9]} />
+                    <meshStandardMaterial roughness={0.86} flatShading />
+                </instancedMesh>
             )}
         </group>
     );
@@ -749,28 +812,51 @@ export function Banner({
     position = [0, 0, 0] as [number, number, number],
     color = PALETTE.crimson,
     height = 7,
+    standard,
 }: {
     position?: [number, number, number];
     color?: string;
     height?: number;
+    standard?: 'player' | 'enemy';
 }) {
     const clothRef = useRef<THREE.Mesh>(null!);
-    const geom = useMemo(() => new THREE.PlaneGeometry(2.6, 1.6, 10, 5), []);
-    const phase = useMemo(() => Math.random() * Math.PI * 2, []);
-    useFrame(({ clock }) => {
-        const t = clock.elapsedTime * 2 + phase;
+    const mast = useRef<THREE.Group>(null);
+    const geom = useMemo(() => {
+        const geometry = new THREE.PlaneGeometry(2.6, 1.6, 11, 4);
+        const vertices = geometry.attributes.position;
+        if (standard) {
+            for (let i = 0; i < vertices.count; i++) {
+                const slant = (vertices.getX(i) + 1.3) / 2.6;
+                if (standard === 'player') vertices.setY(i, vertices.getY(i) * (1 - slant * 0.8));
+                else vertices.setX(i, vertices.getX(i) - slant ** 5 * (1 - Math.abs(vertices.getY(i) / 0.8)) * 1.1);
+            }
+        }
+        return geometry;
+    }, [standard]);
+    const fabric = useMemo(() => standard ? null : bannerTexture(color), [color, standard]);
+    const phase = position[0] * 0.19 + position[2] * 0.73;
+    useFrame(({ clock, camera }) => {
+        if (!clothRef.current) return;
+        const t = clock.elapsedTime * 2.3 + phase;
         const pos = clothRef.current.geometry.attributes.position;
         for (let i = 0; i < pos.count; i++) {
             const x = pos.getX(i);
             const y = pos.getY(i);
-            pos.setZ(i, (Math.sin(x * 2.2 + t) * 0.2 + Math.sin(y * 3 + t * 1.4) * 0.06) * ((x + 1.3) / 2.6));
+            const slack = (x + 1.3) / 2.6;
+            pos.setZ(i, (Math.sin(x * 2.8 + t) * 0.24 + Math.sin(y * 3 + t * 1.4) * 0.07) * slack);
         }
         pos.needsUpdate = true;
+        if (standard && mast.current) {
+            const heading = Math.atan2(camera.position.x, camera.position.z) * 0.6;
+            mast.current.rotation.y = heading + Math.sin(t * 0.66) * 0.16;
+        } else {
+            clothRef.current.geometry.computeVertexNormals();
+        }
     });
     return (
         <group position={position}>
             <mesh position={[0, height / 2, 0]} castShadow>
-                <cylinderGeometry args={[0.07, 0.1, height, 6]} />
+                <cylinderGeometry args={[standard ? 0.105 : 0.07, standard ? 0.15 : 0.1, height, 6]} />
                 <meshStandardMaterial color={PALETTE.wood} />
             </mesh>
             {/* finial */}
@@ -778,9 +864,14 @@ export function Banner({
                 <sphereGeometry args={[0.13, 6, 5]} />
                 <meshStandardMaterial color={PALETTE.gold} metalness={0.7} roughness={0.3} emissive={PALETTE.gold} emissiveIntensity={0.3} />
             </mesh>
-            <mesh ref={clothRef} geometry={geom} position={[1.35, height - 1, 0]} castShadow>
-                <meshStandardMaterial color={color} side={THREE.DoubleSide} roughness={0.8} />
-            </mesh>
+            <group ref={mast} position={[0, height - (standard ? 1.65 : 1.03), 0]}>
+                <mesh ref={clothRef} geometry={geom} position={[standard ? 3.35 : 1.66, 0, 0]}
+                    scale={standard ? [2.55, 2.03, 1.7] : [1.25, 1.04, 1]} renderOrder={standard ? 3 : 0} castShadow>
+                    {standard
+                        ? <meshBasicMaterial color={color} side={THREE.DoubleSide} transparent toneMapped={false} fog={false} />
+                        : <meshStandardMaterial map={fabric} side={THREE.DoubleSide} roughness={0.86} />}
+                </mesh>
+            </group>
             {/* horsetail tassel */}
             <mesh position={[0, height - 0.15, 0]}>
                 <coneGeometry args={[0.16, 0.7, 6]} />
@@ -820,7 +911,8 @@ export function Citizens({
         return Array.from({ length: count }, () => ({
             angle: rand() * Math.PI * 2,
             r: radius * (0.35 + rand() * 0.9),
-            speed: (rand() > 0.5 ? 1 : -1) * (0.04 + rand() * 0.08),
+            speed: (rand() > 0.5 ? 1 : -1) * (0.035 + rand() * 0.056),
+            pause: rand() > 0.68,
             bob: rand() * Math.PI * 2,
             scale: 0.88 + rand() * 0.24,
             color: robes[Math.floor(rand() * robes.length)],
@@ -830,11 +922,12 @@ export function Citizens({
     useFrame(({ clock }) => {
         const t = clock.elapsedTime;
         agents.forEach((a, i) => {
-            const ang = a.angle + t * a.speed;
+            const movement = a.pause ? (t + Math.sin(t * 0.62 + a.bob) * 1.6) * 0.3 : t;
+            const ang = a.angle + movement * a.speed;
             const x = Math.cos(ang) * a.r;
             const z = Math.sin(ang) * a.r;
-            const bob = Math.abs(Math.sin(t * 5 + a.bob)) * 0.07;
-            const sway = Math.sin(t * 5 + a.bob) * 0.04;
+            const bob = Math.abs(Math.sin(movement * 5 + a.bob)) * 0.05;
+            const sway = Math.sin(movement * 5 + a.bob) * 0.028;
             dummy.position.set(x, bob, z);
             dummy.rotation.set(0, -ang + (a.speed > 0 ? Math.PI : 0), sway);
             dummy.scale.setScalar(a.scale);
@@ -885,15 +978,20 @@ export function Particles({
 }) {
     const ref = useRef<THREE.Points>(null!);
     const sprite = useMemo(() => softSprite(), []);
-    const positions = useMemo(() => {
-        const arr = new Float32Array(count * 3);
+    const { positions, tones } = useMemo(() => {
+        const random = mulberry32(79 + count);
+        const positions = new Float32Array(count * 3);
+        const tones = new Float32Array(count * 3);
         for (let i = 0; i < count; i++) {
-            arr[i * 3] = (Math.random() - 0.5) * area;
-            arr[i * 3 + 1] = Math.random() * height;
-            arr[i * 3 + 2] = (Math.random() - 0.5) * area;
+            const level = random();
+            positions[i * 3] = (random() - 0.5) * area;
+            positions[i * 3 + 1] = (snow ? level : level ** 2) * height;
+            positions[i * 3 + 2] = (random() - 0.5) * area;
+            const tone = 0.53 + random() * 0.47;
+            tones.fill(tone, i * 3, i * 3 + 3);
         }
-        return arr;
-    }, [count, area, height]);
+        return { positions, tones };
+    }, [count, area, height, snow]);
 
     useFrame(({ clock }, delta) => {
         const pos = ref.current.geometry.attributes.position;
@@ -907,7 +1005,7 @@ export function Particles({
                 if (y < 0) y = height;
             } else {
                 x += delta * speed * (1 + Math.sin(i));
-                y += Math.sin(t * 0.5 + i) * delta * 0.3;
+                y = Math.max(0.15, y + Math.sin(t * 0.56 + i) * delta * 0.25);
                 if (x > area / 2) x = -area / 2;
             }
             pos.setX(i, x);
@@ -920,14 +1018,15 @@ export function Particles({
         <points ref={ref}>
             <bufferGeometry>
                 <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+                <bufferAttribute attach="attributes-color" args={[tones, 3]} />
             </bufferGeometry>
             <pointsMaterial
                 color={color}
-                size={size}
+                size={size * (snow ? 0.75 : 1)}
                 map={sprite}
-                alphaMap={sprite}
+                vertexColors
                 transparent
-                opacity={snow ? 0.95 : 0.5}
+                opacity={snow ? 0.75 : 0.38}
                 sizeAttenuation
                 depthWrite={false}
             />
@@ -1062,6 +1161,13 @@ export function Tents({
     color?: string;
     seed?: number;
 }) {
+    const roofProfile = useMemo(() => [
+        new THREE.Vector2(1.1, 0),
+        new THREE.Vector2(1.01, 0.1),
+        new THREE.Vector2(0.77, 0.29),
+        new THREE.Vector2(0.44, 0.54),
+        new THREE.Vector2(0.16, 0.72),
+    ], []);
     const felt = useMemo(() => feltTexture(color, [3, 1]), [color]);
     const data = useMemo(() => {
         const rand = mulberry32(seed);
@@ -1082,12 +1188,12 @@ export function Tents({
                     <group key={i} position={[t.x, 0, t.z]} rotation={[0, t.rot, 0]}>
                         {/* lattice wall */}
                         <mesh position={[0, s * 0.42, 0]} castShadow>
-                            <cylinderGeometry args={[s, s, s * 0.84, 12]} />
+                            <cylinderGeometry args={[s, s, s * 0.84, 16]} />
                             <meshStandardMaterial map={felt} roughness={0.95} />
                         </mesh>
                         {/* roof */}
-                        <mesh position={[0, s * 0.84 + s * 0.34, 0]} castShadow>
-                            <coneGeometry args={[s * 1.08, s * 0.72, 12]} />
+                        <mesh position={[0, s * 0.82, 0]} scale={s} castShadow>
+                            <latheGeometry args={[roofProfile, 16]} />
                             <meshStandardMaterial map={felt} roughness={0.95} />
                         </mesh>
                         {/* crown ring + smoke hole */}
@@ -1097,7 +1203,7 @@ export function Tents({
                         </mesh>
                         {/* decorative band */}
                         <mesh position={[0, s * 0.8, 0]}>
-                            <cylinderGeometry args={[s * 1.01, s * 1.01, s * 0.1, 12]} />
+                            <cylinderGeometry args={[s * 1.01, s * 1.01, s * 0.073, 16]} />
                             <meshStandardMaterial color={t.khan ? PALETTE.gold : PALETTE.crimson} roughness={0.8} />
                         </mesh>
                         {/* door: frame + dark opening + felt flap */}

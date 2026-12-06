@@ -21,7 +21,7 @@
       }
     },
     "explore-seoul": {
-      "prompt": "Explore liberated Seoul: drag to look around and click the glowing markers.",
+      "prompt": "Explore liberated Seoul, then speak with Syngman Rhee.",
       "hotspots": {
         "gov-general": {
           "label": "The Government-General",
@@ -51,16 +51,16 @@
       }
     },
     "trusteeship-choice": {
-      "title": "Seoul · December 1945",
-      "prompt": "The Moscow Conference has decided: Korea will be ruled for up to five years by a trusteeship of America, the Soviet Union, Britain and China, then hold elections. Crowds are marching against it in Seoul.",
+      "title": "Who should govern Korea?",
+      "prompt": "The Allies propose up to five years of foreign supervision before a nationwide election. In Seoul, crowds demand independence now.",
       "options": {
         "trusteeship": {
           "label": "Accept the Trusteeship",
-          "description": "Swallow the insult. Five more years of foreign supervision, but one Korea at the end, chosen by one vote across the whole peninsula."
+          "description": "Accept temporary Allied rule and hold one election across the peninsula."
         },
         "separate-gov": {
-          "label": "Reject It",
-          "description": "No more foreign rulers. If the Soviets will not leave the north, build a government in the south now."
+          "label": "Form a Southern Government",
+          "description": "Reject Allied rule and form a government in the south, even if the north stays under Soviet control."
         }
       }
     },
@@ -123,7 +123,7 @@
     "pusan-battle": {
       "battle": {
         "name": "The Pusan Perimeter",
-        "objective": "August 1950. The North Korean army has driven the South Koreans and the Americans into the last corner of the peninsula, behind the Naktong river. Behind you is the port of Pusan and the sea. Hold the river line until reinforcements arrive.",
+        "objective": "You command the UN and South Korean forces on the near bank. Hold the line along the Naktong and break the North Korean offensive.",
         "player": {
           "name": "US Eighth Army and ROK Army"
         },
@@ -201,7 +201,7 @@
       }
     },
     "explore-incheon": {
-      "prompt": "Explore the approach to Incheon: drag to look around and click the glowing markers.",
+      "prompt": "Survey Incheon from the fleet, then speak with MacArthur.",
       "hotspots": {
         "tides": {
           "label": "The Mudflats",
@@ -231,8 +231,8 @@
       }
     },
     "incheon-choice": {
-      "title": "The Decision · 23 August 1950",
-      "prompt": "The generals and admirals have argued for hours. Now MacArthur speaks for forty-five minutes without notes: \"We shall land at Inchon, and I shall crush them.\"",
+      "title": "Where should the UN strike?",
+      "prompt": "The Navy doubts it can land at Incheon. MacArthur wants to surprise the North Korean army behind its lines.",
       "options": {
         "inchon": {
           "label": "Land at Incheon",
@@ -240,7 +240,7 @@
         },
         "breakout": {
           "label": "Break Out from Pusan",
-          "description": "The navy is right. Put the reinforcements into the perimeter and push north the hard way."
+          "description": "Send reinforcements to Pusan and push north from the perimeter."
         }
       }
     },
@@ -269,16 +269,16 @@
       }
     },
     "yalu-choice": {
-      "title": "North Korea · October 1950",
-      "prompt": "China has warned, through the Indian ambassador in Beijing, that it will fight if the Americans approach its border. At Wake Island, MacArthur assured Truman the Chinese would not come, and if they did \"there would be the greatest slaughter\".",
+      "title": "How far north should the UN go?",
+      "prompt": "China warns it will intervene if UN troops near its border. MacArthur is convinced it will stay out.",
       "options": {
         "halt": {
-          "label": "Halt at the Narrow Neck",
-          "description": "Stop at the narrowest point of Korea, from Pyongyang to Wonsan, as the British suggest, and leave a buffer zone along the Chinese border."
+          "label": "Halt at the Pyongyang–Wonsan Line",
+          "description": "Dig in across the peninsula and keep a buffer between UN troops and China."
         },
         "attack": {
-          "label": "On to the Yalu",
-          "description": "Finish the war. Drive to the Chinese border and have the boys home by Christmas."
+          "label": "Advance to the Yalu",
+          "description": "Push to the Chinese border and try to end the war before winter."
         }
       }
     },
@@ -313,7 +313,7 @@
     "chosin-battle": {
       "battle": {
         "name": "The Battle of Chosin Reservoir",
-        "objective": "27 November 1950, minus thirty degrees. Seven Chinese divisions have come out of the snow around the reservoir. The 1st Marine Division is strung out along a single mountain road. Hold the perimeter at Hagaru-ri and break the Chinese attack.",
+        "objective": "You command the Marines by the road south. Hold the Hagaru-ri perimeter and break the Chinese attack before your line collapses.",
         "player": {
           "name": "1st Marine Division"
         },
@@ -391,16 +391,16 @@
       }
     },
     "nuke-choice": {
-      "title": "The White House · Spring 1951",
-      "prompt": "MacArthur has drawn up a list of targets in China. He has also written to a Republican congressman that \"there is no substitute for victory\", openly defying the President's policy.",
+      "title": "Truman’s decision",
+      "prompt": "MacArthur wants to strike China and has publicly challenged the president’s orders.",
       "options": {
         "nukes": {
-          "label": "Use the Bomb",
-          "description": "Give MacArthur what he wants: atomic strikes on the Chinese bases and supply lines in Manchuria."
+          "label": "Authorize Atomic Strikes",
+          "description": "Authorize atomic strikes in Manchuria and risk drawing the Soviet Union into the war."
         },
         "fire-macarthur": {
-          "label": "Fire MacArthur",
-          "description": "Civilians command the military. Relieve the most famous general in America, keep the war limited and seek a ceasefire."
+          "label": "Relieve MacArthur",
+          "description": "Replace the general, keep the fighting within Korea and pursue an armistice."
         }
       }
     },
@@ -419,11 +419,11 @@
     "macarthur-fired": {
       "narration": {
         "0": {
-          "text": "On 11 April 1951 Truman relieves MacArthur of his command. MacArthur comes home to a hero's welcome and tells Congress, \"Old soldiers never die; they just fade away.\"",
+          "text": "On 11 April 1951, Truman relieves MacArthur of his command. The decision costs Truman public support, but it keeps the war within Korea.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "Truman's approval rating falls to the lowest of any president in modern polling. But the war stays inside Korea.",
+          "text": "MacArthur returns to a hero’s welcome and addresses Congress. He closes with a line from an old army song: “Old soldiers never die; they just fade away.”",
           "speaker": "The Chronicle"
         }
       }
@@ -494,8 +494,8 @@
       }
     },
     "narrow-neck": {
-      "title": "The Narrow Neck",
-      "subtitle": "The UN stops short of China · a war without Chinese armies",
+      "title": "The Pyongyang–Wonsan Line",
+      "subtitle": "The UN holds at Pyongyang and Wonsan · a northern state survives",
       "epilogue": {
         "0": {
           "text": "The war ends in the winter of 1950 instead of 1953. Hundreds of thousands of Chinese, Korean and American soldiers who died in the battles that followed in our history go home."
@@ -518,8 +518,8 @@
       }
     },
     "atomic-war": {
-      "title": "Fire on the Yalu",
-      "subtitle": "The bomb is used in Korea · the war spreads beyond it",
+      "title": "War Beyond Korea",
+      "subtitle": "Atomic strikes in Manchuria bring the Soviet Union into the war",
       "epilogue": {
         "0": {
           "text": "The fighting spreads from Korea to Manchuria and Japan before the great powers step back from the edge in 1952. Millions more are dead."
@@ -531,7 +531,7 @@
     },
     "armistice": {
       "title": "The 38th Parallel",
-      "subtitle": "The history you know: an armistice, and a line that never closed",
+      "subtitle": "An armistice ends the fighting · the peninsula remains divided",
       "epilogue": {
         "0": {
           "text": "About three million Koreans, Chinese, Americans and others have died, most of them civilians. Seoul changed hands four times."
@@ -544,5 +544,16 @@
         }
       }
     }
+  },
+  "map": {
+    "parallel": "38th parallel",
+    "seoul": "Seoul",
+    "pusan": "Pusan",
+    "incheon": "Incheon",
+    "yalu": "Yalu River",
+    "pyongyang": "Pyongyang",
+    "wonsan": "Wonsan",
+    "manchuria": "Manchuria",
+    "japan": "Japan"
   }
 }

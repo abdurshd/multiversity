@@ -9,7 +9,6 @@ const keyFigures: Person[] = [
     born: 1889,
     died: 1945,
     description: 'Failed artist turned dictator. His rise is a warning from history.',
-    image: '/images/chapters/hitler-rise/people/adolf-hitler.png'
   },
   {
     id: 'paul-von-hindenburg',
@@ -18,7 +17,7 @@ const keyFigures: Person[] = [
     born: 1847,
     died: 1934,
     description: 'The aging war hero who mistakenly thought he could control Hitler.',
-    image: '/images/chapters/hitler-rise/people/paul-von-hindenburg.png'
+    image: '/images/chapters/hitler-rise/faces/paul-von-hindenburg.webp'
   },
   {
     id: 'claus-von-stauffenberg',
@@ -26,8 +25,7 @@ const keyFigures: Person[] = [
     role: 'The Conspirator',
     born: 1907,
     died: 1944,
-    description: 'The officer who tried to kill Hitler with a briefcase bomb.',
-    image: '/images/chapters/hitler-rise/people/claus-von-stauffenberg.png' // Make sure this exists or use a generic one
+    description: 'The officer who tried to kill Hitler with a briefcase bomb.', // Make sure this exists or use a generic one
   }
 ];
 

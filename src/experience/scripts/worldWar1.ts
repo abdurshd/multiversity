@@ -1,10 +1,16 @@
 /* World War I interactive episode: Sarajevo 1914 → seven realities. */
-import type { BattleConfig, ExperienceScript } from '../types';
+import type { BattleConfig, CameraShot, ExperienceScript, Vec3 } from '../types';
 
-const GERMAN_1914 = { side: 'player' as const, color: '#6e7360', accentColor: '#c8a24a', helmet: 'pickelhaube' as const };
-const GERMAN_1918 = { side: 'player' as const, color: '#6a6e5e', accentColor: '#8a2a2a', helmet: 'stahlhelm' as const };
-const FRENCH_1914 = { side: 'enemy' as const, color: '#3a4f8a', accentColor: '#b0202a', helmet: 'kepi' as const };
-const BRITISH_1918 = { side: 'enemy' as const, color: '#7a6a44', accentColor: '#b33a2a', helmet: 'brodie' as const };
+const focus = (position: Vec3, target: Vec3): CameraShot => ({
+    path: [position, position],
+    lookPath: [target],
+    duration: 1,
+});
+
+const GERMAN_1914 = { side: 'player' as const, color: '#606c64', accentColor: '#d0b473', helmet: 'pickelhaube' as const };
+const GERMAN_1918 = { side: 'player' as const, color: '#798984', accentColor: '#984d47', helmet: 'stahlhelm' as const };
+const FRENCH_1914 = { side: 'enemy' as const, color: '#526eac', accentColor: '#bb4146', helmet: 'kepi' as const };
+const BRITISH_1918 = { side: 'enemy' as const, color: '#a18458', accentColor: '#a54f41', helmet: 'brodie' as const };
 
 /**
  * The Marne, 5–9 September 1914. The German right wing is within sight of Paris.
@@ -19,8 +25,8 @@ function marne(route: 'wheel' | 'encircle'): BattleConfig {
         era: 'modern',
         theme: 'colonial',
         objective: wheel
-            ? '6 September 1914. Your First Army has turned east of Paris to chase the retreating French, and the city\'s garrison has just attacked your open right flank on the river Ourcq. Break the French Sixth Army before the gap in your line is found.'
-            : '6 September 1914. Your right wing has swung west of Paris, as Schlieffen intended. Your men have marched 500 kilometres in a month and are exhausted, but the French capital is almost surrounded. Smash the last army between you and the city.',
+            ? '6 September 1914 · East of Paris. The French Sixth Army has struck your exposed flank on the Ourcq. Hold the First Army together as the French advance.'
+            : '6 September 1914 · West of Paris. Your troops are exhausted after a month on the march. The Army of Paris stands between your spread-out right wing and the city.',
         player: wheel
             ? { ...GERMAN_1914, name: 'German First Army', infantry: 120, cavalry: 25, archers: 30, attack: 1.0, defense: 1.0 }
             : { ...GERMAN_1914, name: 'German Right Wing', infantry: 130, cavalry: 25, archers: 30, attack: 1.0, defense: 1.0 },
@@ -117,8 +123,8 @@ const kaiserschlacht: BattleConfig = {
     era: 'modern',
     theme: 'colonial',
     objective:
-        '21 March 1918, 4:40 in the morning. Russia has made peace, and fifty divisions have come west by train. Break the British Fifth Army on the Somme and drive for the railway junction at Amiens before the Americans arrive in strength. Let the guns soften the line before you send the men over the top.',
-    player: { ...GERMAN_1918, name: 'Seventeenth, Second and Eighteenth Armies', infantry: 135, cavalry: 0, archers: 40, attack: 1.05, defense: 1.0 },
+        '21 March 1918 · The Somme. The British Fifth Army defends the approaches to the Amiens rail junction. German divisions have arrived from the east. American reinforcements are on the way.',
+    player: { ...GERMAN_1918, name: 'German Spring Offensive', infantry: 135, cavalry: 0, archers: 40, attack: 1.05, defense: 1.0 },
     enemy: { ...BRITISH_1918, name: 'British Fifth Army', infantry: 115, cavalry: 10, archers: 32, attack: 1.05, defense: 1.3 },
     onVictory: 'peace-1918',
     onDefeat: 'hundred-days',
@@ -230,11 +236,11 @@ export const worldWar1Script: ExperienceScript = {
             id: 'intro',
             environment: 'sarajevo-1914',
             next: 'explore-sarajevo',
-            cast: [{ id: 'franz-ferdinand', position: [-1, 0, -26], facing: 2.6, pose: 'idle' }],
             shots: [
-                { path: [[90, 48, -120], [30, 20, -70]], lookPath: [[-14, 4, -30]], duration: 9 },
-                { path: [[30, 20, -70], [8, 9, -50], [4, 5.5, -44]], lookPath: [[-14, 3, -40], [-8, 3, -20]], duration: 10 },
-                { path: [[4, 5.5, -44], [-20, 6, -42], [-36, 8, -46]], lookPath: [[-10, 3, -20], [-26, 4, -12]], duration: 14 },
+                { path: [[20, 23, -75], [12, 18, -66]], lookPath: [[-14, 7, -22]], fov: 54, duration: 8 },
+                { path: [[8, 11, -36], [1, 9, -32]], lookPath: [[-14, 3, -17]], fov: 52, duration: 8 },
+                { path: [[0, 8, -30], [-2, 7, -28]], lookPath: [[-14, 3, -16]], fov: 54, duration: 7 },
+                { path: [[-8, 7, -34], [-14, 6, -31]], lookPath: [[-23, 3.6, -15]], fov: 53, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Sarajevo, Sunday 28 June 1914. Archduke Franz Ferdinand, heir to the throne of Austria-Hungary, is visiting the capital of Bosnia with his wife Sophie.', hold: 4 },
@@ -248,13 +254,13 @@ export const worldWar1Script: ExperienceScript = {
             kind: 'explore',
             id: 'explore-sarajevo',
             environment: 'sarajevo-1914',
-            cast: [{ id: 'franz-ferdinand', position: [-1, 0, -26], facing: 2.6, pose: 'think' }],
-            prompt: 'Explore Sarajevo: drag to look around and click the glowing markers. The car has stopped at the corner.',
-            camera: { position: [22, 16, -72], target: [-12, 3, -18] },
+            prompt: 'The motorcade has stopped at the wrong turn. Look around the quay or speak to the Archduke.',
+            camera: { position: [9, 13, -64], target: [-15, 5.5, -22] },
             hotspots: [
                 {
                     id: 'bridge',
-                    position: [-14, 7, -40],
+                    position: [-14, 5.1, -42],
+                    closeUp: focus([-34, 10, -63], [-14, 2, -42]),
                     label: 'The Latin Bridge',
                     icon: '🌉',
                     title: 'The Corner',
@@ -263,7 +269,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'deli',
-                    position: [-30, 9, -8],
+                    position: [-30, 5.6, -14],
+                    closeUp: focus([-25, 7, -28], [-30, 3.3, -14]),
                     label: 'Schiller\'s Delicatessen',
                     icon: '🥪',
                     title: 'Gavrilo Princip',
@@ -273,7 +280,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'car',
-                    position: [-21, 7, -12],
+                    position: [-9.7, 4.7, -16],
+                    closeUp: focus([-4.4, 6.7, -25.6], [-14, 2.6, -17]),
                     label: 'The Gräf & Stift',
                     icon: '🚗',
                     title: 'The Driver',
@@ -282,7 +290,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'flags',
-                    position: [10, 14, -4],
+                    position: [3.3, 11.6, -14],
+                    closeUp: focus([9, 10, -32], [3.5, 8.8, -13.4]),
                     label: 'Imperial Flags',
                     icon: '🏳',
                     title: 'A Dangerous Date',
@@ -292,7 +301,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'reformer',
-                    position: [-1, 4.5, -26],
+                    position: [-14, 5.4, -19],
+                    closeUp: focus([-6.2, 6.2, -26.3], [-14, 2.9, -17.8]),
                     label: 'The Archduke',
                     icon: '🎖',
                     title: 'A Reformer No One Liked',
@@ -308,10 +318,9 @@ export const worldWar1Script: ExperienceScript = {
             kind: 'choice',
             id: 'sarajevo-choice',
             environment: 'sarajevo-1914',
-            cast: [{ id: 'franz-ferdinand', position: [-1, 0, -26], facing: 2.7, pose: 'command' }],
             title: 'Franz Joseph Street · 10:50 a.m.',
-            prompt: 'The car is stopped. A crowd is pressing in. The Archduke leans forward to the driver.',
-            camera: { position: [6, 5, -45], target: [-5, 3.5, -22] },
+            prompt: 'Drive on or reverse? The car has stopped and the crowd is closing in.',
+            camera: { position: [-0.5, 8.4, -33], target: [-13.65, 2.2, -17.6] },
             options: [
                 {
                     id: 'speed-away',
@@ -340,8 +349,9 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'sarajevo-1914',
             next: 'ending',
             shots: [
-                { path: [[3, 5, -40], [-14, 5, -28]], lookPath: [[-12, 3, -18], [-14, 3, 30]], duration: 7 },
-                { path: [[-14, 5, -28], [20, 40, -100]], lookPath: [[-14, 4, -10]], duration: 8 },
+                { path: [[-0.5, 8.7, -27], [-1.5, 8.6, 13]], lookPath: [[-14, 3.2, -17], [-14, 3.3, 23]], fov: 55, duration: 8 },
+                { path: [[-3.5, 13, -17], [-7, 16, -27]], lookPath: [[-14, 4, -2], [-14, 5, -3]], fov: 56, duration: 7 },
+                { path: [[6, 22, -40], [10, 24, -45]], lookPath: [[-15, 6, -14]], fov: 55, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The engine roars and the car lurches forward up Franz Joseph Street. Princip draws his pistol, but the target is already twenty metres away and moving. He does not fire.', hold: 4 },
@@ -356,8 +366,9 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'sarajevo-1914',
             next: 'july-crisis',
             shots: [
-                { path: [[-28, 4, -22], [-22, 3, -28]], lookPath: [[-10, 3, -20]], duration: 6 },
-                { path: [[-22, 3, -28], [10, 30, -90]], lookPath: [[-12, 2, -18]], duration: 7 },
+                { path: [[-26, 6.5, -26], [-24, 6, -25]], lookPath: [[-15, 2.8, -17]], fov: 49, duration: 7 },
+                { path: [[-23, 5.5, -25], [-21, 5.8, -23]], lookPath: [[-14.6, 2.86, -18.8]], fov: 50, duration: 8 },
+                { path: [[-24, 8, -27], [-26, 11, -30]], lookPath: [[-17, 2.5, -18], [-17, 2.6, -18]], fov: 57, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'As the car slowly backs up, Princip steps forward from the crowd, a metre and a half away, and fires twice.', hold: 3.4 },
@@ -372,10 +383,10 @@ export const worldWar1Script: ExperienceScript = {
             id: 'july-crisis',
             environment: 'berlin-1914',
             next: 'explore-berlin',
-            cast: [{ id: 'kaiser', position: [0, 0, -62], facing: 0, pose: 'think' }],
             shots: [
-                { path: [[0, 26, 160], [0, 14, 60]], lookPath: [[0, 10, -40]], duration: 8 },
-                { path: [[0, 14, 60], [10, 6, -44]], lookPath: [[0, 4, -62]], duration: 8 },
+                { path: [[8, 14, 8], [7, 11, -14]], lookPath: [[0, 15, -69], [0, 14, -67]], fov: 53, duration: 7 },
+                { path: [[6.8, 5.2, -44], [5.2, 4.5, -47]], lookPath: [[0.9, 2.2, -57]], fov: 53, duration: 8 },
+                { path: [[4.4, 4.2, -49], [3.8, 4, -50]], lookPath: [[-0.1, 2.25, -57.65]], fov: 50, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Berlin, 5 July 1914. An Austrian diplomat, Count Hoyos, has brought a letter from his emperor asking whether Germany will stand by Austria if it punishes Serbia.', hold: 4 },
@@ -388,13 +399,13 @@ export const worldWar1Script: ExperienceScript = {
             kind: 'explore',
             id: 'explore-berlin',
             environment: 'berlin-1914',
-            cast: [{ id: 'kaiser', position: [0, 0, -62], facing: 0, pose: 'think' }],
-            prompt: 'Explore Berlin: drag to look around and click the glowing markers. The Austrians are waiting for an answer.',
-            camera: { position: [24, 16, -10], target: [0, 6, -70] },
+            prompt: 'Look around Berlin, then hear the Kaiser’s answer to Austria.',
+            camera: { position: [9, 16, 4], target: [0, 15, -65] },
             hotspots: [
                 {
                     id: 'palace',
-                    position: [0, 24, -88],
+                    position: [0, 30, -70],
+                    closeUp: focus([3, 16, -13], [0, 20, -72]),
                     label: 'The City Palace',
                     icon: '🏰',
                     title: 'The Emperor\'s Residence',
@@ -403,7 +414,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'linden',
-                    position: [16, 10, 20],
+                    position: [13, 5, 7],
+                    closeUp: focus([6, 10, 33], [0, 4, 7]),
                     label: 'Unter den Linden',
                     icon: '🌳',
                     title: 'A Confident Capital',
@@ -413,7 +425,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'gate',
-                    position: [0, 22, 140],
+                    position: [0, 23, 112],
+                    closeUp: focus([5, 9, 63], [0, 11, 113]),
                     label: 'The Brandenburg Gate',
                     icon: '🏛',
                     title: 'The Plan',
@@ -423,7 +436,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'telegraph',
-                    position: [-30, 10, 40],
+                    position: [-10, 4, -43],
+                    closeUp: focus([-1, 8, -31], [-8, 2, -45]),
                     label: 'News from London',
                     icon: '📰',
                     title: 'Cousins',
@@ -433,7 +447,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'decide',
-                    position: [0, 4.5, -62],
+                    position: [0.9, 7, -56],
+                    closeUp: focus([7, 6, -43], [0, 2.7, -57]),
                     label: 'The Kaiser',
                     icon: '👑',
                     title: 'The Answer',
@@ -448,10 +463,9 @@ export const worldWar1Script: ExperienceScript = {
             kind: 'choice',
             id: 'crisis-choice',
             environment: 'berlin-1914',
-            cast: [{ id: 'kaiser', position: [0, 0, -62], facing: 0, pose: 'command' }],
             title: 'The July Crisis · 1914',
-            prompt: 'Austria has sent Serbia an ultimatum written to be refused. Serbia has accepted almost all of it. In our history, the Kaiser said "every reason for war is removed", and it was already too late. What do you do?',
-            camera: { position: [6, 5, -41], target: [0, 4, -62] },
+            prompt: 'Back Austria or press for talks? Serbia has accepted almost every demand in Austria’s ultimatum.',
+            camera: { position: [6.6, 5.2, -45.3], target: [0.55, 1.6, -57] },
             options: [
                 {
                     id: 'blank-cheque', historical: true,
@@ -479,14 +493,14 @@ export const worldWar1Script: ExperienceScript = {
             id: 'conference',
             environment: 'berlin-1914',
             next: 'ending',
-            cast: [{ id: 'kaiser', position: [0, 0, -62], facing: 0, pose: 'idle' }],
             shots: [
-                { path: [[6, 5, -41], [20, 12, -20]], lookPath: [[0, 6, -62]], duration: 7 },
-                { path: [[20, 12, -20], [0, 30, 120]], lookPath: [[0, 14, 140]], duration: 8 },
+                { path: [[3.8, 3.95, -44], [3.2, 3.75, -46.1]], lookPath: [[0, 2.29, -55]], fov: 45, duration: 7 },
+                { path: [[3.2, 3.75, -46.1], [2.7, 3.65, -47.25]], lookPath: [[0, 2.1, -55]], fov: 45, duration: 7 },
+                { path: [[2.7, 3.65, -47.25], [1.35, 3.6, -47.95]], lookPath: [[-1.27, 2.1, -55.7]], fov: 46, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Austrian troops cross the Danube and stop in Belgrade. The Tsar cancels Russia\'s mobilisation. In London, the Foreign Secretary calls a conference of the great powers.', hold: 4 },
-                { speaker: 'The Chronicle', text: 'It takes all autumn. Serbia hands over the plotters, Austria leaves Belgrade, and the newspapers complain that nobody won. That was the point.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'Talks drag on through autumn. Serbia agrees to cooperate in the inquiry and Austria withdraws from Belgrade. The newspapers complain that nobody won.', hold: 3.8 },
                 { speaker: 'Kaiser Wilhelm II', text: 'They will say the Kaiser lost his nerve. Let them. I would rather be laughed at in Berlin than remembered for setting Europe on fire.', hold: 3.6 },
             ],
         },
@@ -498,8 +512,9 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'marne-1914',
             next: 'explore-marne',
             shots: [
-                { path: [[120, 50, 160], [40, 20, 90]], lookPath: [[0, 4, 0]], duration: 7 },
-                { path: [[40, 20, 90], [-30, 12, -60], [-60, 16, -120]], lookPath: [[0, 4, -40], [-120, 40, -420]], duration: 9 },
+                { path: [[13, 8, 82], [9, 7, 76]], lookPath: [[0, 2.4, 61]], fov: 55, duration: 7 },
+                { path: [[17, 8, 47], [13, 8, 35]], lookPath: [[-1, 3.5, 22]], fov: 56, duration: 7 },
+                { path: [[16, 14, -63], [9, 14, -71]], lookPath: [[-26, 14, -150], [-35, 15, -155]], fov: 56, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The alliances fall like dominoes. Austria declares war on Serbia. Russia mobilises. Germany declares war on Russia on 1 August and on France two days later.', hold: 4 },
@@ -512,13 +527,13 @@ export const worldWar1Script: ExperienceScript = {
             kind: 'explore',
             id: 'explore-marne',
             environment: 'marne-1914',
-            cast: [{ id: 'kaiser', position: [0, 0, 64], facing: 0.25, pose: 'think' }],
-            prompt: 'Explore the Marne valley: drag to look around and click the glowing markers. Then choose your route around Paris.',
-            camera: { position: [40, 26, 120], target: [0, 4, 0] },
+            prompt: 'Survey the Marne valley, then meet the high command to choose a route around Paris.',
+            camera: { position: [7, 35, 113], target: [0, 10, -3] },
             hotspots: [
                 {
                     id: 'eiffel',
-                    position: [-120, 60, -420],
+                    position: [-52, 31, -185],
+                    closeUp: focus([-15, 18, -75], [-53, 24, -185]),
                     label: 'Paris',
                     icon: '🗼',
                     title: 'Forty Kilometres',
@@ -528,7 +543,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'taxis',
-                    position: [-20, 6, -102],
+                    position: [-19, 3.9, -18],
+                    closeUp: focus([-7, 7.7, -10], [-20, 2.1, -18]),
                     label: 'The Road from Paris',
                     icon: '🚕',
                     title: 'An Unusual Army',
@@ -537,7 +553,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'village',
-                    position: [130, 12, -40],
+                    position: [34, 9, -43],
+                    closeUp: focus([27, 11, -12], [34, 5, -45]),
                     label: 'The Village',
                     icon: '⛪',
                     title: 'Exhausted Men',
@@ -547,7 +564,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'wheat',
-                    position: [-120, 4, 20],
+                    position: [-30, 3, 17],
+                    closeUp: focus([-17, 10, 42], [-30, 2, 16]),
                     label: 'Wheat Fields',
                     icon: '🌾',
                     title: 'Red Trousers',
@@ -557,7 +575,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'decide',
-                    position: [0, 4.5, 64],
+                    position: [0, 5.6, 60],
+                    closeUp: focus([8, 7, 74], [0, 2.4, 61]),
                     label: 'The High Command',
                     icon: '🗺',
                     title: 'Which Way Around Paris?',
@@ -572,10 +591,9 @@ export const worldWar1Script: ExperienceScript = {
             kind: 'choice',
             id: 'schlieffen-choice',
             environment: 'marne-1914',
-            cast: [{ id: 'kaiser', position: [0, 0, 64], facing: 0.2, pose: 'command' }],
             title: 'The Marne · September 1914',
-            prompt: 'General von Kluck wants to cut the corner and chase the retreating French east of Paris. The original plan said to swing wide around the west of the city. Which do you order?',
-            camera: { position: [8, 5, 86], target: [0, 4, 62] },
+            prompt: 'Which way around Paris? Kluck wants to pursue the French east of the city. Schlieffen’s plan swings west.',
+            camera: { position: [6.7, 8.7, 77], target: [0, 0.8, 61] },
             options: [
                 {
                     id: 'wheel', historical: true,
@@ -606,10 +624,10 @@ export const worldWar1Script: ExperienceScript = {
             id: 'paris-falls',
             environment: 'marne-1914',
             next: 'ending',
-            cast: [{ id: 'kaiser', position: [0, 0, 20], facing: 0.3, pose: 'command' }],
             shots: [
-                { path: [[10, 6, 40], [0, 10, 0]], lookPath: [[0, 4, 20], [-120, 40, -420]], duration: 7 },
-                { path: [[0, 10, 0], [-40, 40, -150]], lookPath: [[-120, 50, -420]], duration: 8 },
+                { path: [[16, 11, -44], [8, 16, -68]], lookPath: [[-2, 7, -83], [-30, 17, -163]], fov: 56, duration: 8 },
+                { path: [[-7, 20, -84], [-12, 18, -92]], lookPath: [[-42, 19, -161]], fov: 55, duration: 7 },
+                { path: [[8, 8, -46], [4, 7, -51]], lookPath: [[-2, 3, -66]], fov: 55, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The French line breaks. Within a week, German cavalry rides past the Paris forts and the city is surrounded, as it was in 1870.', hold: 3.8 },
@@ -624,8 +642,9 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'western-front',
             next: 'explore-front',
             shots: [
-                { path: [[0, 60, 160], [0, 22, 80]], lookPath: [[0, 0, 0]], duration: 7 },
-                { path: [[0, 22, 80], [-30, 6, 56], [20, 5, 54]], lookPath: [[0, 2, 0], [0, 2, -40]], duration: 9 },
+                { path: [[5, 35, 113], [3, 28, 100]], lookPath: [[0, 2, 41]], fov: 56, duration: 8 },
+                { path: [[9, 13, 67], [15, 11, 65]], lookPath: [[-3, 2.3, 48], [1, 2.5, 47]], fov: 56, duration: 8 },
+                { path: [[8, 8, 36], [4, 9, 29]], lookPath: [[1, 3, -15], [-4, 3, -17]], fov: 56, duration: 8 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'On 9 September the German armies fall back to the river Aisne and dig in. The French and British try to get around them, and they try to get around the French and British, until both sides reach the sea.', hold: 4.2 },
@@ -638,12 +657,13 @@ export const worldWar1Script: ExperienceScript = {
             kind: 'explore',
             id: 'explore-front',
             environment: 'western-front',
-            prompt: 'Explore the Western Front: drag to look around and click the glowing markers. A message is on its way from Berlin.',
-            camera: { position: [36, 24, 110], target: [0, 2, 0] },
+            prompt: 'Survey the trench line. A dispatch from Berlin is on its way.',
+            camera: { position: [11, 24, 105], target: [2, 12, 22] },
             hotspots: [
                 {
                     id: 'trench',
-                    position: [-14, 4, 52],
+                    position: [-9, 4, 52],
+                    closeUp: focus([2, 10, 66], [-8, 1.5, 52]),
                     label: 'The Trench',
                     icon: '⛏',
                     title: 'Home for Three Years',
@@ -653,6 +673,7 @@ export const worldWar1Script: ExperienceScript = {
                 {
                     id: 'wire',
                     position: [12, 3, 36],
+                    closeUp: focus([9, 9, 62], [12, 2, 36]),
                     label: 'Barbed Wire',
                     icon: '〰️',
                     title: 'No Man\'s Land',
@@ -662,7 +683,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'tank',
-                    position: [-40, 6, -70],
+                    position: [-17, 5.7, -53],
+                    closeUp: focus([-7, 10, -40], [-17, 3, -62]),
                     label: 'The Tank',
                     icon: '🛞',
                     title: 'A New Weapon',
@@ -672,7 +694,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'sky',
-                    position: [60, 46, -10],
+                    position: [22, 26, -11],
+                    closeUp: focus([17, 17, 28], [22, 22, -11]),
                     label: 'Observation Balloon',
                     icon: '🎈',
                     title: 'War in the Air',
@@ -681,7 +704,8 @@ export const worldWar1Script: ExperienceScript = {
                 },
                 {
                     id: 'decide',
-                    position: [0, 10, 60],
+                    position: [0, 8.1, 60],
+                    closeUp: focus([8, 9, 75], [0, 3, 58]),
                     label: 'A Telegram',
                     icon: '📨',
                     title: 'Room 40',
@@ -696,10 +720,9 @@ export const worldWar1Script: ExperienceScript = {
             kind: 'choice',
             id: 'zimmermann-choice',
             environment: 'berlin-1914',
-            cast: [{ id: 'kaiser', position: [0, 0, -62], facing: 0, pose: 'think' }],
             title: 'Berlin · January 1917',
-            prompt: 'The Foreign Secretary, Arthur Zimmermann, has written a coded telegram to Mexico: if America enters the war, Mexico should attack it and take back Texas, New Mexico and Arizona. Do you let it be sent?',
-            camera: { position: [6, 5, -41], target: [0, 4, -62] },
+            prompt: 'Send the coded telegram? Zimmermann wants Mexico to attack the United States if it enters the war.',
+            camera: { position: [10.2, 5.8, -42.9], target: [4.2, 1.4, -53.8] },
             options: [
                 {
                     id: 'send', historical: true,
@@ -728,8 +751,9 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'western-front',
             next: 'ending',
             shots: [
-                { path: [[30, 10, 70], [-20, 30, 0]], lookPath: [[0, 2, -20]], duration: 8 },
-                { path: [[-20, 30, 0], [0, 70, 160]], lookPath: [[0, 0, 0]], duration: 8 },
+                { path: [[14, 18, 90], [9, 12, 76]], lookPath: [[0, 3, 47]], fov: 56, duration: 7 },
+                { path: [[8, 7, 65], [6, 6.6, 60]], lookPath: [[0, 2, 47]], fov: 53, duration: 7 },
+                { path: [[11, 7, 68], [10, 9, 69]], lookPath: [[0, 3, 48]], fov: 56, duration: 8 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Without America, the Allies run short of money and food in 1917. The French army mutinies after another failed offensive. Russia collapses into revolution. Nobody can win.', hold: 4 },
@@ -743,10 +767,12 @@ export const worldWar1Script: ExperienceScript = {
             id: 'america-enters',
             environment: 'washington-1917',
             next: 'kaiserschlacht-battle',
-            cast: [{ id: 'wilson', position: [0, 0, -44], facing: 0, pose: 'command' }],
+            cast: [{ id: 'wilson', position: [0, 0, -44], facing: 0.17, pose: 'idle' }],
             shots: [
-                { path: [[0, 20, 40], [0, 6, -18]], lookPath: [[0, 14, -80], [0, 5, -44]], duration: 8 },
-                { path: [[0, 6, -18], [9, 5, -24]], lookPath: [[0, 4.5, -44]], duration: 7 },
+                { path: [[8, 24, 50], [7, 20, 31]], lookPath: [[0, 25, -76]], fov: 58, duration: 7 },
+                { path: [[5, 10, -17], [3, 9, -21]], lookPath: [[0, 5.6, -44]], fov: 55, duration: 8 },
+                { path: [[8, 18, 15], [7, 15, 3]], lookPath: [[0, 14, -61], [0, 12, -56]], fov: 58, duration: 7 },
+                { path: [[7, 22, 35], [3, 22, 42]], lookPath: [[0, 20, -67]], fov: 56, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'British codebreakers in Room 40 read the telegram and pass it to the Americans. It is printed in every newspaper on 1 March 1917. German submarines are already sinking American ships.', hold: 4 },
@@ -764,8 +790,9 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'western-front',
             next: 'ending',
             shots: [
-                { path: [[0, 8, 70], [0, 14, -20]], lookPath: [[0, 2, -60]], duration: 7 },
-                { path: [[0, 14, -20], [0, 60, -160]], lookPath: [[0, 0, -300]], duration: 8 },
+                { path: [[10, 28, 102], [12, 25, 87]], lookPath: [[0, 3, 37]], fov: 55, duration: 8 },
+                { path: [[12, 10, 65], [8, 8, 60]], lookPath: [[0, 2, 47]], fov: 55, duration: 7 },
+                { path: [[6, 7, 60], [4, 7, 63]], lookPath: [[0, 2.7, 47]], fov: 53, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Amiens falls in April. The British fall back toward the Channel ports and the French toward Paris, and for the first time the two armies cannot help each other.', hold: 4 },
@@ -780,8 +807,9 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'western-front',
             next: 'armistice-choice',
             shots: [
-                { path: [[0, 10, -80], [0, 8, 20]], lookPath: [[0, 2, 60]], duration: 7 },
-                { path: [[0, 8, 20], [30, 40, 140]], lookPath: [[0, 0, 0]], duration: 8 },
+                { path: [[-29, 10, -61], [-25, 10, -56]], lookPath: [[-17, 2.7, -48]], fov: 57, duration: 8 },
+                { path: [[7, 16, -48], [4, 18, -38]], lookPath: [[0, 3, 5], [0, 3, 9]], fov: 56, duration: 8 },
+                { path: [[4, 22, -8], [4, 26, 0]], lookPath: [[0, 4, 53]], fov: 54, duration: 8 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The offensive stalls in front of Amiens. On 8 August, British, Australian and Canadian troops attack there with hundreds of tanks. General Ludendorff calls it "the black day of the German army".', hold: 4.2 },
@@ -794,10 +822,9 @@ export const worldWar1Script: ExperienceScript = {
             kind: 'choice',
             id: 'armistice-choice',
             environment: 'berlin-1914',
-            cast: [{ id: 'kaiser', position: [0, 0, -62], facing: 0, pose: 'think' }],
             title: 'November 1918',
-            prompt: 'Your generals say the army will no longer fight for you. Revolutionaries are marching in Berlin. In a railway carriage in the forest of Compiègne, Marshal Foch is waiting with the Allied terms.',
-            camera: { position: [6, 5, -41], target: [0, 4, -62] },
+            prompt: 'Abdicate or fight on? Your generals say the army won’t obey. Marshal Foch is waiting with the Allied terms.',
+            camera: { position: [2.4, 5.7, -46], target: [-3, 1.6, -58.2] },
             options: [
                 {
                     id: 'accept', historical: true,
@@ -826,8 +853,9 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'compiegne',
             next: 'ending',
             shots: [
-                { path: [[30, 20, 50], [12, 6, 16]], lookPath: [[0, 3, -10]], duration: 8 },
-                { path: [[12, 6, 16], [0, 5, 14]], lookPath: [[-6, 3, -10]], duration: 7 },
+                { path: [[12, 7, 26], [9, 6, 17]], lookPath: [[-5, 3, 1], [-5, 3, 0]], fov: 53, duration: 8 },
+                { path: [[5.6, 4.85, 1.1], [3.8, 4.72, 0.3]], lookPath: [[-5.3, 3.46, -0.6]], fov: 55, duration: 7 },
+                { path: [[12, 9, 17], [9, 12, 25]], lookPath: [[-5, 4, -3]], fov: 57, duration: 8 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Kaiser crosses into the Netherlands on 10 November and never comes back. At about five the next morning, German delegates sign the armistice in Marshal Foch\'s railway carriage.', hold: 4.2 },
@@ -839,11 +867,11 @@ export const worldWar1Script: ExperienceScript = {
         'last-stand': {
             kind: 'cinematic',
             id: 'last-stand',
-            environment: 'western-front',
+            environment: 'berlin-1914',
             next: 'ending',
             shots: [
-                { path: [[0, 6, 70], [0, 20, 20]], lookPath: [[0, 2, -40]], duration: 7 },
-                { path: [[0, 20, 20], [0, 50, 160]], lookPath: [[0, 0, 0]], duration: 8 },
+                { path: [[8, 14, -18], [7, 10, -32]], lookPath: [[0, 14, -65], [0, 11, -65]], fov: 56, duration: 8 },
+                { path: [[6, 8, -35], [4, 7, -40]], lookPath: [[0, 5, -55]], fov: 55, duration: 8 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The war goes on into 1919. The Allies cross the Rhine with thousands of tanks and a million Americans, and German cities are bombed from the air for the first time on a large scale.', hold: 4 },
@@ -891,7 +919,7 @@ export const worldWar1Script: ExperienceScript = {
             title: 'Pax Germanica',
             subtitle: 'Paris falls in 1914 · Germany dominates Europe',
             icon: '👑',
-            color: '#1F2937',
+            color: '#b99972',
             linkedTimelineId: 'german-victory',
             priority: 10,
             requiresFlags: ['marne:won'],
@@ -906,7 +934,7 @@ export const worldWar1Script: ExperienceScript = {
             title: 'Peace Without Victory',
             subtitle: 'No telegram · America stays out · peace in 1917',
             icon: '🤝',
-            color: '#6B7280',
+            color: '#a5b9bb',
             linkedTimelineId: 'negotiated-peace',
             priority: 10,
             requiresFlags: ['no-telegram'],
@@ -922,7 +950,7 @@ export const worldWar1Script: ExperienceScript = {
             title: 'Peace Without Victory',
             subtitle: 'The Kaiser\'s Battle succeeds · a peace of exhaustion',
             icon: '🤝',
-            color: '#6B7280',
+            color: '#a5b9bb',
             linkedTimelineId: 'negotiated-peace',
             priority: 10,
             requiresFlags: ['kaiserschlacht:won'],
@@ -936,7 +964,7 @@ export const worldWar1Script: ExperienceScript = {
             title: 'Unconditional Surrender',
             subtitle: 'The Kaiser fights on · Germany is occupied in 1919',
             icon: '🏚',
-            color: '#7F1D1D',
+            color: '#c3786c',
             priority: 9,
             requiresFlags: ['fought-on'],
             epilogue: [
