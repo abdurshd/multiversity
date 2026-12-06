@@ -27,6 +27,7 @@ import { London, Philadelphia, PhiladelphiaWinter, ValleyForge, Versailles, York
 
 import { Petrograd1917 } from './petrograd';
 import { Union1991 } from './union1991';
+import { Berlin, Munich1923, WeimarRoom } from './weimar';
 
 // ─── Environment settings ──────────────────────────────────────────────────
 interface EnvDef {
@@ -255,6 +256,86 @@ const ENV: Record<Exclude<EnvironmentId, `covid-${string}` | 'ai-campus' | 'ai-c
         sunPos: [-40, 50, 70], ambient: 0.5, ground: '#e6e9ee', groundVar: '#d4d9e0',
         disc: { pos: [-200, 180, 260], color: '#eef0f4', size: 16 }, clouds: true,
     },
+    'munich-1923': {
+        skyTop: '#7d8a96', skyHorizon: '#d4d5d0', fog: '#c2c5c2', sun: '#f3ecdc',
+        sunPos: [-50, 60, 60], ambient: 0.55, ground: '#7f7a6c', groundVar: '#6f6b5f',
+        disc: { pos: [-220, 200, 260], color: '#f2ecdc', size: 16 }, clouds: true,
+    },
+    'munich-court-1924': {
+        skyTop: '#7d8a96', skyHorizon: '#d4d5d0', fog: '#c2c5c2', sun: '#fff1d8',
+        sunPos: [20, 70, -40], ambient: 0.6, ground: '#6d5a46', groundVar: '#6d5a46',
+        disc: { pos: [100, 260, -300], color: '#f2ecdc', size: 14 }, clouds: false,
+    },
+    'reich-office-1933': {
+        skyTop: '#6f7f90', skyHorizon: '#cfd2cf', fog: '#a9aca8', sun: '#fff0d6',
+        sunPos: [10, 60, -50], ambient: 0.6, ground: '#5d4634', groundVar: '#5d4634',
+        disc: { pos: [60, 240, -320], color: '#f0ecdf', size: 14 }, clouds: false,
+    },
+    'wolfsschanze-1944': {
+        skyTop: '#4f87c4', skyHorizon: '#dfe6dc', fog: '#c9d6c6', sun: '#fff4d6',
+        sunPos: [-70, 90, 30], ambient: 0.55, ground: '#56693f', groundVar: '#4a5c37',
+        disc: { pos: [-260, 330, 120], color: '#fff8e2', size: 26 }, clouds: true,
+    },
+    'berlin-1933': {
+        skyTop: '#6f88a4', skyHorizon: '#dcd8cc', fog: '#c9c7bd', sun: '#f6ebd2',
+        sunPos: [60, 70, 70], ambient: 0.52, ground: '#6c7a52', groundVar: '#5f6a4a',
+        disc: { pos: [240, 260, 260], color: '#fbf2de', size: 22 }, clouds: true,
+    },
+    'berlin-fire-1933': {
+        skyTop: '#0b0e1a', skyHorizon: '#3e2a28', fog: '#2c201f', sun: '#ffb070',
+        sunPos: [10, 40, 70], ambient: 0.3, ground: '#3e4634', groundVar: '#353c2d',
+        disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 14 }, clouds: false,
+    },
+    'berlin-1944': {
+        skyTop: '#6c7a8a', skyHorizon: '#d6c2a2', fog: '#b9ab96', sun: '#ffdcaa',
+        sunPos: [-70, 45, 60], ambient: 0.5, ground: '#7c766a', groundVar: '#6c665b',
+        disc: { pos: [-300, 160, 240], color: '#ffe2b8', size: 22 }, clouds: true,
+    },
+    'berlin-1948': {
+        skyTop: '#6b88aa', skyHorizon: '#dcd8cb', fog: '#c8c6bb', sun: '#fbefd4',
+        sunPos: [-60, 75, 60], ambient: 0.52, ground: '#7a7a68', groundVar: '#6a6b5a',
+        disc: { pos: [-240, 280, 240], color: '#fff6e0', size: 22 }, clouds: true,
+    },
+    'white-house-1962': {
+        skyTop: '#2a3448', skyHorizon: '#7c8898', fog: '#6a7280', sun: '#ffe6c2',
+        sunPos: [10, 60, -40], ambient: 0.6, ground: '#3a4a3c', groundVar: '#3a4a3c',
+        disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 14 }, clouds: false,
+    },
+    'caribbean-1962': {
+        skyTop: '#3d7cc4', skyHorizon: '#dbe8ee', fog: '#c2d6e0', sun: '#fff4dc',
+        sunPos: [60, 100, 40], ambient: 0.55, ground: '#1f5a78', groundVar: '#1d5472',
+        disc: { pos: [240, 360, 160], color: '#fffbe8', size: 26 }, clouds: true,
+    },
+    'cuba-1962': {
+        skyTop: '#4a86c8', skyHorizon: '#eee4c6', fog: '#dcd6bc', sun: '#fff0c8',
+        sunPos: [70, 90, 50], ambient: 0.55, ground: '#6f8a44', groundVar: '#8a9a4c',
+        disc: { pos: [280, 320, 200], color: '#fffae2', size: 28 }, clouds: true,
+    },
+    'reykjavik-1986': {
+        skyTop: '#46566e', skyHorizon: '#c6ccd2', fog: '#aab3bc', sun: '#e8ecf0',
+        sunPos: [-40, 30, 70], ambient: 0.55, ground: '#5d6650', groundVar: '#4f5844',
+        disc: { pos: [-220, 110, 280], color: '#f2f4f6', size: 18 }, clouds: true,
+    },
+    'earth-2100': {
+        skyTop: '#4c8ccf', skyHorizon: '#e6e2d4', fog: '#cfd6d6', sun: '#fff1d6',
+        sunPos: [70, 80, 50], ambient: 0.55, ground: '#4f7d6a', groundVar: '#5f8a5c',
+        disc: { pos: [260, 300, 200], color: '#fff8e6', size: 28 }, clouds: true,
+    },
+    'mars-2150': {
+        skyTop: '#9a7a62', skyHorizon: '#e3b48a', fog: '#c99a74', sun: '#fff0dc',
+        sunPos: [-60, 60, 50], ambient: 0.5, ground: '#b0643c', groundVar: '#94512f',
+        disc: { pos: [-260, 220, 220], color: '#f4f2ff', size: 14 }, clouds: false,
+    },
+    'space-2200': {
+        skyTop: '#03040a', skyHorizon: '#0b0f1e', fog: '#05070f', sun: '#fff4e0',
+        sunPos: [0, 30, -100], ambient: 0.35, ground: '#5e5a56', groundVar: '#4b4744',
+        disc: { pos: [0, 120, -600], color: '#fff2c8', size: 80 }, clouds: false,
+    },
+    'council-3000': {
+        skyTop: '#05030f', skyHorizon: '#1d1236', fog: '#0c0820', sun: '#cfd8ff',
+        sunPos: [0, 60, 40], ambient: 0.45, ground: '#2a2f45', groundVar: '#232740',
+        disc: { pos: [300, 200, -500], color: '#b9c8ff', size: 30 }, clouds: false,
+    },
     'panmunjom-1953': {
         skyTop: '#4f8acb', skyHorizon: '#e6e2cc', fog: '#d2d2bc', sun: '#fff0cc',
         sunPos: [50, 80, 60], ambient: 0.55, ground: '#7c8a4e', groundVar: '#8e9654',
@@ -263,7 +344,7 @@ const ENV: Record<Exclude<EnvironmentId, `covid-${string}` | 'ai-campus' | 'ai-c
 };
 
 /** Scenes with open sea where the distant hills would poke through the water. */
-const FLAT = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'assembly-1825', 'midway-1942', 'normandy-1944', 'incheon-1950', 'petrograd-1917', 'smolny-1917', 'union-square-1991', 'union-hall-1991']);
+const FLAT = new Set<EnvironmentId>(['munich-court-1924', 'reich-office-1933', 'senate-1825', 'senate-1825-dusk', 'assembly-1825', 'midway-1942', 'normandy-1944', 'incheon-1950', 'petrograd-1917', 'smolny-1917', 'union-square-1991', 'union-hall-1991']);
 
 const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950']);
 
@@ -306,7 +387,7 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
             <hemisphereLight args={[env.skyHorizon, env.ground, 0.4]} />
             <Terrain base={env.ground} variant={env.groundVar} winter={WINTER.has(environment)} flat={FLAT.has(environment)} />
             {env.clouds && <Clouds dark={false} />}
-            {(environment === 'varennes' || environment === 'springfield') && <Stars />}
+            {(environment === 'varennes' || environment === 'springfield' || environment === 'berlin-fire-1933') && <Stars />}
             {WINTER.has(environment) && <Clouds dark />}
             {environment === 'senate-1825' || environment === 'senate-1825-dusk' ? (
                 <SenateSquare1825 dusk={environment === 'senate-1825-dusk'} />
@@ -384,6 +465,16 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
                 <Chosin1950 />
             ) : environment === 'panmunjom-1953' ? (
                 <Panmunjom1953 />
+            ) : environment === 'munich-1923' ? (
+                <Munich1923 />
+            ) : environment === 'munich-court-1924' ? (
+                <WeimarRoom room="court" />
+            ) : environment === 'reich-office-1933' ? (
+                <WeimarRoom room="study" />
+            ) : environment === 'wolfsschanze-1944' ? (
+                <WeimarRoom room="hut" />
+            ) : environment === 'berlin-1933' || environment === 'berlin-fire-1933' || environment === 'berlin-1944' ? (
+                <Berlin variant={environment === 'berlin-1933' ? '1933' : environment === 'berlin-fire-1933' ? 'fire' : '1944'} />
             ) : (
                 null
             )}

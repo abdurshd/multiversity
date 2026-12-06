@@ -10,6 +10,7 @@ export const EXPERIENCE_CHAPTER_IDS = [
     'korea-destiny',
     'russian-empire',
     'lenin-revolution',
+    'hitler-rise',
     'ussr-collapse',
     'covid-pandemic',
     'ai-revolution',

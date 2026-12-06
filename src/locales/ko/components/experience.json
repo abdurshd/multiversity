@@ -96,6 +96,36 @@
           "label": "전차 전진",
           "description": "기갑 부대와 보병이 함께 전진합니다."
         }
+      },
+      "street": {
+        "aim_hint": "거리를 클릭해 사격 지점을 지정하세요 · 취소하려면 Esc",
+        "rally": {
+          "label": "대열 정비",
+          "description": "대열을 다시 맞추고 부상자를 뒤로 옮깁니다."
+        },
+        "strike": {
+          "label": "일제 사격",
+          "description": "지정한 구역에 소총 사격을 집중합니다."
+        },
+        "charge": {
+          "label": "거리 장악",
+          "description": "기마대를 앞세워 함께 밀고 나갑니다."
+        }
+      },
+      "future": {
+        "aim_hint": "궤도 타격 지점을 클릭하세요 · 취소하려면 Esc",
+        "rally": {
+          "label": "방어막 전개",
+          "description": "방어막을 펼치고 손상된 부대를 수리합니다."
+        },
+        "strike": {
+          "label": "궤도 타격",
+          "description": "궤도의 함선이 지정한 구역을 타격합니다."
+        },
+        "charge": {
+          "label": "로버 전진",
+          "description": "장갑 로버를 보병과 함께 투입합니다."
+        }
       }
     },
     "objective_label": "작전 목표",

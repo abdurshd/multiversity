@@ -359,6 +359,11 @@ const portraits: Record<string, Study & { tone: string }> = {
 };
 
 const unpictured: Record<string, Study> = {
+    stauffenberg: {
+        tone: '#d9a98a',
+        face: { width: .96, height: 1.08, jaw: 1.02, chin: 1.05, cheek: .92, brow: 1.18, nose: 1.12, noseLength: 1.08, lid: .82, expression: -.08 },
+        hair: ['part', '#3b2d22'], eyes: '#4a5a66', age: .32, detail: 'scar',
+    },
     'pir-muhammad': {
         face: { width: 1.01, height: 1.05, jaw: 1.08, cheek: 1.07, brow: 1.23, noseWidth: 1.05 },
         hair: ['covered', DARK], age: .28, beard: ['box', '#483226'], moustache: ['pencil', '#483226'], headwear: 'turban',

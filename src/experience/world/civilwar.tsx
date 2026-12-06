@@ -27,7 +27,8 @@ const UNION_BLUE = '#2b3f73';
 const CSA_GREY = '#8c8f92';
 
 // ─── Flags: canvas textures, gently waving cloth ────────────────────────────
-export type FlagKind = 'us' | 'us-1917' | 'csa-battle' | 'csa-national' | 'german-empire' | 'habsburg' | 'france' | 'uk' | 'czechoslovakia' | 'korea' | 'un';
+export type FlagKind = 'us' | 'us-1917' | 'us-1960' | 'csa-battle' | 'csa-national' | 'german-empire' | 'habsburg' | 'france' | 'uk' | 'czechoslovakia' | 'korea' | 'un'
+    | 'weimar' | 'bavaria' | 'ussr' | 'cuba' | 'iceland' | 'earth' | 'mars';
 const flagTextures: Partial<Record<FlagKind, THREE.CanvasTexture>> = {};
 
 export function flagTexture(kind: FlagKind) {
@@ -56,6 +57,51 @@ export function flagTexture(kind: FlagKind) {
     };
     if (kind === 'german-empire') {
         bands(['#111111', '#f4f1ea', '#c8202c']);
+    } else if (kind === 'weimar') {
+        bands(['#111111', '#c8202c', '#f2c12e']);
+    } else if (kind === 'bavaria') {
+        // white and blue lozenges
+        g.fillStyle = '#f4f1ea';
+        g.fillRect(0, 0, 380, 200);
+        g.fillStyle = '#2f77c3';
+        for (let row = -1; row < 9; row++) for (let col = -1; col < 14; col++) {
+            if ((row + col) % 2) continue;
+            const x = col * 30 + row * 12;
+            const y = row * 26;
+            g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30, y - 6); g.lineTo(x + 42, y + 20); g.lineTo(x + 12, y + 26); g.closePath(); g.fill();
+        }
+    } else if (kind === 'ussr') {
+        g.fillStyle = '#c4161c';
+        g.fillRect(0, 0, 380, 200);
+        g.fillStyle = '#f2c12e';
+        star(64, 34, 11);
+        g.strokeStyle = '#f2c12e';
+        g.lineWidth = 7;
+        g.beginPath(); g.arc(62, 82, 24, Math.PI * 1.05, Math.PI * 0.35, false); g.stroke();
+        g.lineWidth = 8;
+        g.beginPath(); g.moveTo(46, 112); g.lineTo(82, 70); g.stroke();
+        g.fillRect(72, 60, 22, 9);
+    } else if (kind === 'cuba') {
+        bands(['#1f4fa3', '#f4f1ea', '#1f4fa3', '#f4f1ea', '#1f4fa3']);
+        g.fillStyle = '#cf2027';
+        g.beginPath(); g.moveTo(0, 0); g.lineTo(170, 100); g.lineTo(0, 200); g.closePath(); g.fill();
+        g.fillStyle = '#f4f1ea';
+        star(56, 100, 26);
+    } else if (kind === 'iceland') {
+        g.fillStyle = '#1d4c9c';
+        g.fillRect(0, 0, 380, 200);
+        g.fillStyle = '#f4f1ea';
+        g.fillRect(100, 0, 56, 200); g.fillRect(0, 72, 380, 56);
+        g.fillStyle = '#d72a32';
+        g.fillRect(114, 0, 28, 200); g.fillRect(0, 86, 380, 28);
+    } else if (kind === 'earth') {
+        g.fillStyle = '#16407a';
+        g.fillRect(0, 0, 380, 200);
+        g.strokeStyle = '#f4f1ea';
+        g.lineWidth = 6;
+        for (const [dx, dy] of [[0, -22], [-20, 12], [20, 12], [0, 0]]) { g.beginPath(); g.arc(190 + dx, 100 + dy, 34, 0, Math.PI * 2); g.stroke(); }
+    } else if (kind === 'mars') {
+        bands(['#c1272d', '#1f8f4e', '#2a5db0'], true);
     } else if (kind === 'habsburg') {
         bands(['#111111', '#f2c12e']);
     } else if (kind === 'france') {
@@ -124,7 +170,7 @@ export function flagTexture(kind: FlagKind) {
         g.strokeStyle = '#c8202c';
         g.lineWidth = 38;
         g.stroke();
-    } else if (kind === 'us' || kind === 'us-1917') {
+    } else if (kind === 'us' || kind === 'us-1917' || kind === 'us-1960') {
         for (let i = 0; i < 13; i++) {
             g.fillStyle = i % 2 ? '#f4f1ea' : '#b22234';
             g.fillRect(0, (i * 200) / 13, 380, 200 / 13 + 1);
@@ -135,6 +181,9 @@ export function flagTexture(kind: FlagKind) {
         if (kind === 'us') {
             // 34 stars in 1861
             for (let r = 0; r < 5; r++) for (let k = 0; k < 7; k++) if (r * 7 + k < 34) star(12 + k * 21, 13 + r * 20, 6);
+        } else if (kind === 'us-1960') {
+            // 50 stars from 1960: rows of six and five
+            for (let r = 0; r < 9; r++) for (let k = 0; k < (r % 2 ? 5 : 6); k++) star((r % 2 ? 24 : 12) + k * 25, 7 + r * 11.5, 4.4);
         } else {
             // 48 stars from 1912
             for (let r = 0; r < 6; r++) for (let k = 0; k < 8; k++) star(10 + k * 18.5, 9 + r * 18, 5);

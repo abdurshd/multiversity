@@ -96,6 +96,36 @@
           "label": "Armour forward",
           "description": "Send armour and infantry forward together."
         }
+      },
+      "street": {
+        "aim_hint": "Click the street to mark where to fire · Esc to cancel",
+        "rally": {
+          "label": "Close ranks",
+          "description": "Pull the line together and help the wounded back."
+        },
+        "strike": {
+          "label": "Volley",
+          "description": "Concentrate rifle fire on a marked area."
+        },
+        "charge": {
+          "label": "Clear the street",
+          "description": "Push forward together, with the mounted troops in front."
+        }
+      },
+      "future": {
+        "aim_hint": "Click the field to mark the orbital strike · Esc to cancel",
+        "rally": {
+          "label": "Shield dome",
+          "description": "Raise field shields and repair damaged units."
+        },
+        "strike": {
+          "label": "Orbital strike",
+          "description": "Hit a marked area from a ship in orbit."
+        },
+        "charge": {
+          "label": "Rovers forward",
+          "description": "Send the armoured rovers in with the infantry."
+        }
       }
     },
     "objective_label": "Objective",

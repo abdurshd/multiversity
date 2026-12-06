@@ -96,6 +96,36 @@
           "label": "Tanklar oldinga",
           "description": "Tank va piyodalarni birga oldinga boshlang."
         }
+      },
+      "street": {
+        "aim_hint": "Oʻq uzish joyini belgilash uchun koʻchani bosing · bekor qilish uchun Esc",
+        "rally": {
+          "label": "Safni jipslash",
+          "description": "Safni birlashtiring, yaradorlarni orqaga olib chiqing."
+        },
+        "strike": {
+          "label": "Yalpi oʻq",
+          "description": "Belgilangan joyga miltiq oʻqini jamlang."
+        },
+        "charge": {
+          "label": "Koʻchani tozalash",
+          "description": "Otliqlarni oldinga qoʻyib, hammangiz birga ilgarilang."
+        }
+      },
+      "future": {
+        "aim_hint": "Orbital zarba joyini belgilash uchun maydonni bosing · bekor qilish uchun Esc",
+        "rally": {
+          "label": "Himoya gumbazi",
+          "description": "Himoya maydonini yoqing, shikastlangan qismlarni tiklang."
+        },
+        "strike": {
+          "label": "Orbital zarba",
+          "description": "Orbitadagi kemadan belgilangan joyga zarba bering."
+        },
+        "charge": {
+          "label": "Roverlar oldinga",
+          "description": "Zirhli roverlarni piyodalar bilan birga yuboring."
+        }
       }
     },
     "objective_label": "Maqsad",

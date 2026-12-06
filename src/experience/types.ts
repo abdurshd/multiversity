@@ -132,6 +132,8 @@ export type BattleTheme = 'great-wall' | 'anatolia' | 'steppe' | 'colonial';
 export type BattleEra = 'medieval' | 'musket' | 'modern' | 'ww2';
 /** Modern-era soldier headgear (picks the helmet silhouette). */
 export type Helmet = 'brodie' | 'adrian' | 'stahlhelm' | 'pickelhaube' | 'kepi' | 'm1';
+/** Alternative labels and icons for the Rally / Strike / Charge orders. */
+export type OrderSet = 'street' | 'future';
 export type BattleOutcome = 'victory' | 'defeat' | 'pyrrhic';
 
 export type FieldPoint = [x: number, z: number];
@@ -175,6 +177,8 @@ export interface BattleConfig {
     onDefeat: string;
     /** Character who leads the player army (stands behind the lines, name plate shown). */
     commander?: string;
+    /** Names for the three orders when the era's defaults do not fit (street fighting, the future). */
+    orders?: OrderSet;
     /** Flags set automatically: `<id>:victory` | `<id>:defeat` | `<id>:pyrrhic`. */
 }
 
@@ -322,7 +326,23 @@ export type EnvironmentId =
     | 'union-hall-1991'
     | 'covid-hospital'
     | 'covid-depot'
-    | 'covid-briefing';
+    | 'covid-briefing'
+    | 'munich-1923'
+    | 'munich-court-1924'
+    | 'reich-office-1933'
+    | 'berlin-1933'
+    | 'berlin-fire-1933'
+    | 'wolfsschanze-1944'
+    | 'berlin-1944'
+    | 'berlin-1948'
+    | 'white-house-1962'
+    | 'caribbean-1962'
+    | 'cuba-1962'
+    | 'reykjavik-1986'
+    | 'earth-2100'
+    | 'mars-2150'
+    | 'space-2200'
+    | 'council-3000';
 
 // ─── Endings ───────────────────────────────────────────────────────────────
 

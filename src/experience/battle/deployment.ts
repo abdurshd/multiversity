@@ -54,6 +54,12 @@ const presets: Record<string, BattleDeployment> = {
         (x, z) => 5.6 * Math.max(0, 1 - Math.hypot((x + 44) * 0.064, (z + 31 - Math.sin(x * 0.035) * 6) * 0.027)) ** 2),
     marengo: deployment(line(4, -37, 65, true), march(line(-9, -105, 57), [0, -87, 4], [0, -63, 4], [0, -56, 18]),
         'river', [0, -74], [[-95, -74], [95, -74]], (x, z) => Math.abs(x) < 2.35 && Math.abs(z + 74) < 9 ? 0.51 : 0),
+    'odeon-battle': deployment({ ...line(0, -30, 40, true), cover: 1.35 }, march(line(0, 50, 42), [0, 14, 30], [0, -10, 22]),
+        'road', [0, -24], [[0, 62], [0, 20], [0, -36]]),
+    'sa-battle': deployment({ ...line(0, -44, 56, true), cover: 1.3 }, march(line(0, 40, 60), [0, 0, 40], [0, -26, 30]),
+        'wall', [0, -54], [[-48, -60], [-18, -58], [18, -58], [48, -60]]),
+    'bendler-battle': deployment(march(line(0, 46, 56), [0, 6, 34], [0, -22, 26]), line(0, -50, 52, true),
+        'wall', [0, -60], [[-32, -30], [-32, -71], [32, -71], [32, -30]]),
     omaha: deployment(march(line(13, 49, 63), [12, 27, 9], [12, -10, 15], [9, -45, 17]), line(-9, -67, 69, true),
         'beach', [9, -43], [[-91, -42], [-59, -53], [-21, -57], [13, -45], [58, -47], [90, -57]], coastHeight),
 };
