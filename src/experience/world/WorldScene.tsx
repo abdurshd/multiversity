@@ -1,11 +1,9 @@
 /* World renderer: composes the stylized environments used by experience beats. */
-import { AiWorld } from '../ai/AiWorld';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Environment, Html, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { CovidWorld } from '../covid/CovidWorld';
 import type { Beat, EnvironmentId, Hotspot, Vec3 } from '../types';
 import { useCurrentBeat, useExperience } from '../store';
 import { battleDeployment, formationHeading } from '../battle/deployment';
@@ -31,6 +29,8 @@ import { Petrograd1917 } from './petrograd';
 import { Union1991 } from './union1991';
 import { Berlin, Munich1923, WeimarRoom } from './weimar';
 import { Council3000, Earth2100, Mars2150, Space2200 } from './future';
+import { Capital, ControlRoom, DataHall, HelixCampus } from './helix';
+import { CovidCity, VaccinePlant, WuhanHospital } from './pandemic';
 import { Berlin1948, Caribbean1962, Cuba1962, Reykjavik1986, WhiteHouse1962 } from './coldwar';
 
 // ─── Environment settings ──────────────────────────────────────────────────
@@ -48,7 +48,7 @@ interface EnvDef {
     clouds: boolean;
 }
 
-const ENV: Record<Exclude<EnvironmentId, `covid-${string}` | 'ai-campus' | 'ai-control' | 'ai-datacenter'>, EnvDef> = {
+const ENV: Record<EnvironmentId, EnvDef> = {
     'senate-1825': {
         skyTop:'#5e7894', skyHorizon:'#d9dfe4', fog:'#c8d2da', sun:'#fff0d6', sunPos:[-60,60,40], ambient:.6, ground:'#dce4e9', groundVar:'#c8d3dd', disc:{pos:[-250,210,170],color:'#fff2dd',size:22}, clouds:true,
     },
@@ -320,6 +320,41 @@ const ENV: Record<Exclude<EnvironmentId, `covid-${string}` | 'ai-campus' | 'ai-c
         sunPos: [-40, 30, 70], ambient: 0.55, ground: '#5d6650', groundVar: '#4f5844',
         disc: { pos: [-220, 110, 280], color: '#f2f4f6', size: 18 }, clouds: true,
     },
+    'covid-hospital': {
+        skyTop: '#9aa9b8', skyHorizon: '#e4e8e6', fog: '#dfe5e4', sun: '#8f8c88',
+        sunPos: [10, 70, 40], ambient: 0.42, ground: '#8ea3a5', groundVar: '#8ea3a5',
+        disc: { pos: [0, 400, -600], color: '#e4e8e6', size: 4 }, clouds: false,
+    },
+    'covid-city': {
+        skyTop: '#7f97b0', skyHorizon: '#dcdfda', fog: '#c9cfce', sun: '#fff0dc',
+        sunPos: [-50, 70, 60], ambient: 0.55, ground: '#8f948c', groundVar: '#858a82',
+        disc: { pos: [-240, 260, 240], color: '#fff6e4', size: 20 }, clouds: true,
+    },
+    'covid-depot': {
+        skyTop: '#9aa9b8', skyHorizon: '#e4e8e6', fog: '#dfe5e4', sun: '#8f8c88',
+        sunPos: [10, 70, 40], ambient: 0.42, ground: '#7f9199', groundVar: '#7f9199',
+        disc: { pos: [0, 400, -600], color: '#e4e8e6', size: 4 }, clouds: false,
+    },
+    'ai-campus': {
+        skyTop: '#0a1222', skyHorizon: '#4a4660', fog: '#232a3c', sun: '#7f93c4',
+        sunPos: [-50, 60, 50], ambient: 0.42, ground: '#2a3038', groundVar: '#242a32',
+        disc: { pos: [-220, 240, -320], color: '#eef2ff', size: 13 }, clouds: false,
+    },
+    'ai-control': {
+        skyTop: '#0c1118', skyHorizon: '#1c2430', fog: '#141a22', sun: '#66768e',
+        sunPos: [10, 60, 40], ambient: 0.5, ground: '#232a34', groundVar: '#232a34',
+        disc: { pos: [0, 400, -600], color: '#1c2430', size: 4 }, clouds: false,
+    },
+    'ai-city': {
+        skyTop: '#5a8fc8', skyHorizon: '#dfe4e2', fog: '#c9d2d6', sun: '#fff1d8',
+        sunPos: [50, 80, 60], ambient: 0.55, ground: '#8f948c', groundVar: '#858a82',
+        disc: { pos: [240, 300, 240], color: '#fff8e6', size: 24 }, clouds: true,
+    },
+    'ai-datacenter': {
+        skyTop: '#0c1118', skyHorizon: '#1c2430', fog: '#141a22', sun: '#66768e',
+        sunPos: [10, 60, 40], ambient: 0.5, ground: '#1e242d', groundVar: '#1e242d',
+        disc: { pos: [0, 400, -600], color: '#1c2430', size: 4 }, clouds: false,
+    },
     'earth-2100': {
         skyTop: '#4c8ccf', skyHorizon: '#e6e2d4', fog: '#cfd6d6', sun: '#fff1d6',
         sunPos: [70, 80, 50], ambient: 0.55, ground: '#4f7d6a', groundVar: '#5f8a5c',
@@ -348,7 +383,7 @@ const ENV: Record<Exclude<EnvironmentId, `covid-${string}` | 'ai-campus' | 'ai-c
 };
 
 /** Scenes with open sea where the distant hills would poke through the water. */
-const FLAT = new Set<EnvironmentId>(['munich-court-1924', 'reich-office-1933', 'senate-1825', 'senate-1825-dusk', 'assembly-1825', 'midway-1942', 'normandy-1944', 'incheon-1950', 'petrograd-1917', 'smolny-1917', 'union-square-1991', 'union-hall-1991', 'berlin-1948', 'white-house-1962', 'caribbean-1962', 'reykjavik-1986']);
+const FLAT = new Set<EnvironmentId>(['covid-hospital', 'covid-city', 'covid-depot', 'ai-campus', 'ai-control', 'ai-city', 'ai-datacenter', 'munich-court-1924', 'reich-office-1933', 'senate-1825', 'senate-1825-dusk', 'assembly-1825', 'midway-1942', 'normandy-1944', 'incheon-1950', 'petrograd-1917', 'smolny-1917', 'union-square-1991', 'union-hall-1991', 'berlin-1948', 'white-house-1962', 'caribbean-1962', 'reykjavik-1986']);
 
 /** Worlds floating in space: no ground at all. */
 const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000']);
@@ -356,8 +391,6 @@ const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000']);
 const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950']);
 
 export function WorldScene({ environment }: { environment: EnvironmentId }) {
-    if (environment === 'covid-hospital' || environment === 'covid-depot' || environment === 'covid-briefing') return <CovidWorld environment={environment} />;
-    if (environment === 'ai-campus' || environment === 'ai-control' || environment === 'ai-datacenter') return <AiWorld environment={environment} />;
     if (isTimurEnvironment(environment)) return <TimurWorld environment={environment} />;
     const env = ENV[environment];
     return (
@@ -394,7 +427,7 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
             <hemisphereLight args={[env.skyHorizon, env.ground, 0.4]} />
             {!VOID.has(environment) && <Terrain base={env.ground} variant={env.groundVar} winter={WINTER.has(environment)} flat={FLAT.has(environment)} />}
             {env.clouds && <Clouds dark={false} />}
-            {(environment === 'varennes' || environment === 'springfield' || environment === 'berlin-fire-1933' || VOID.has(environment)) && <Stars />}
+            {(environment === 'varennes' || environment === 'springfield' || environment === 'berlin-fire-1933' || environment === 'ai-campus' || VOID.has(environment)) && <Stars />}
             {WINTER.has(environment) && <Clouds dark />}
             {environment === 'senate-1825' || environment === 'senate-1825-dusk' ? (
                 <SenateSquare1825 dusk={environment === 'senate-1825-dusk'} />
@@ -492,6 +525,20 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
                 <Cuba1962 />
             ) : environment === 'reykjavik-1986' ? (
                 <Reykjavik1986 />
+            ) : environment === 'covid-hospital' ? (
+                <WuhanHospital />
+            ) : environment === 'covid-city' ? (
+                <CovidCity />
+            ) : environment === 'covid-depot' ? (
+                <VaccinePlant />
+            ) : environment === 'ai-campus' ? (
+                <HelixCampus />
+            ) : environment === 'ai-control' ? (
+                <ControlRoom />
+            ) : environment === 'ai-city' ? (
+                <Capital />
+            ) : environment === 'ai-datacenter' ? (
+                <DataHall />
             ) : environment === 'earth-2100' ? (
                 <Earth2100 />
             ) : environment === 'mars-2150' ? (

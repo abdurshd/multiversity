@@ -1,5 +1,4 @@
 /* Full-screen cinematic 3D experience: /experience/:chapterId */
-import AiExperience from '../experience/ai/AiExperience';
 import { Component, Suspense, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -19,7 +18,6 @@ import { ExperienceOverlay } from '../experience/ui/Overlay';
 import '../experience/ui/timur.css';
 import { RussianSceneBoundary } from '../experience/russia/RussianSceneBoundary';
 import { LeninSceneBoundary } from '../experience/ui/LeninSceneBoundary';
-import { CovidExperience } from '../experience/covid/CovidExperience';
 import type { EnvironmentId } from '../experience/types';
 import { loadExperienceTranslations } from '../i18n';
 import { hasExperience } from '../experience/available';
@@ -119,7 +117,7 @@ function HistoricalExperience3D() {
     }, [phase]);
 
     useEffect(() => {
-        if (!script || script.chapterId === 'covid-pandemic') return;
+        if (!script) return;
         loadScript(localizeScript(script, t));
         if (startBeat && script.beats[startBeat]) useExperience.getState().gotoBeat(startBeat);
     }, [script, loadScript, t, i18n.language, startBeat]);
@@ -154,8 +152,6 @@ function HistoricalExperience3D() {
             </div>
         );
     }
-
-    if (script.chapterId === 'covid-pandemic') return <CovidExperience script={script} />;
 
     const loaded = activeScript === script.chapterId;
     const lenin = script.chapterId === 'lenin-revolution';
@@ -249,5 +245,5 @@ export default function Experience3D() {
             }} />
         </div>;
     }
-    return chapterId === 'ai-revolution' ? <AiExperience /> : <HistoricalExperience3D key={chapterId} />;
+    return <HistoricalExperience3D key={chapterId} />;
 }

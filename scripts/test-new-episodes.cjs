@@ -1,4 +1,4 @@
-/* Regression checks for the Hitler, Cold War and Future Earth episodes:
+/* Regression checks for the Hitler, Cold War, Future Earth, AI and COVID episodes:
    node scripts/test-new-episodes.cjs
    - every beat link points at a real beat, and every beat is reachable from the start
    - every ending can be reached by some path (battles can be won or lost)
@@ -10,7 +10,7 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText, filename);
 
-const episodes = [['hitler-rise', 'hitlerRise'], ['cold-war', 'coldWar'], ['future-earth', 'futureEarth']];
+const episodes = [['hitler-rise', 'hitlerRise'], ['cold-war', 'coldWar'], ['future-earth', 'futureEarth'], ['ai-revolution', 'aiRevolution'], ['covid-pandemic', 'covidPandemic']];
 let failures = 0;
 const fail = (message) => { failures += 1; console.error('  ✗', message); };
 

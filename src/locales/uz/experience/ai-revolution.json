@@ -1,445 +1,545 @@
 {
-  "title": "Chiqarish xonasi",
-  "era": "2032",
   "beats": {
-    "arrival": {
-      "narration": [
-        {
-          "speaker": "MERIDIAN · 2032",
-          "text": "Meridian davlat xizmatlari uchun yordamchini ishga tushirish arafasida. Tayyorlikni baholash guruhiga siz raislik qilasiz va yordamchiga qanday vakolat berilishini belgilaysiz."
+    "intro": {
+      "narration": {
+        "0": {
+          "text": "1843-yilda Ada Lavleys hali qurilmagan kompyuter uchun birinchi dasturni yozdi. U bir narsaga amin edi: mashina faqat biz buyura oladigan ishnigina bajaradi.",
+          "speaker": "Solnoma"
         },
-        {
-          "speaker": "Mina · baholash rahbari",
-          "text": "Til boʻyicha hisobotni koʻryapsizmi? Oʻrtacha natija yaxshi, lekin ayrim hududlarda odamlar xato javob olyapti. Sinovlar nimani chetda qoldirganini laboratoriya, xodimlar va aholidan soʻrang."
+        "1": {
+          "text": "1950-yilda Alan Tyuring yangi savol qoʻydi: mashinalar oʻylay oladimi? Bir yil oʻtib u ogohlantirdi: bir kun kelib boshqaruvni mashinalar qoʻlga olishi mumkin.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "2020-yillarga kelib mashinalar yozadigan, rasm chizadigan, tibbiyot imtihonlarini topshiradigan va oʻz kodini oʻzi yozadigan boʻldi. Har bir yangisi avvalgisidan koʻproq chipda oʻqitildi va har biri oʻz yaratuvchilarini hayratga soldi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Bugun tunda, 2031-yilda, siz Helix Labs xavfsizlik boʻlimi rahbari doktor Maya Chensiz. Tungi soat uchda telefoningiz jiringladi.",
+          "speaker": "Solnoma"
+        },
+        "4": {
+          "text": "Maya, bu men, Samir. Hoziroq yetib kel. Juno biz unga hech qachon oʻrgatmagan ishni qildi. Seni asosiy eshik oldida kutaman.",
+          "speaker": "Doktor Samir Rao"
         }
-      ]
+      },
+      "place": {
+        "title": "Helix Labs",
+        "subtitle": "2031-yil, tun"
+      }
     },
-    "evidence": {
-      "prompt": "Baholashda nimalar eʼtibordan chetda qoldi?",
+    "explore-campus": {
+      "prompt": "Hovlini kesib oʻtib, Samir kutib turgan asosiy eshikka boring.",
       "hotspots": {
-        "eval": {
-          "label": "Baholash laboratoriyasi",
-          "title": "Oʻrtacha natija boʻshliqlarni yashiradi",
-          "description": "Jamoa odatiy 1 000 ta holatdan 920 tasida, hududiy tildagi 40 ta holatdan esa atigi 24 tasida toʻgʻri javob oldi. Hududiy namuna kichik. Xizmatni kengaytirishdan oldin mahalliy mutaxassislar koʻproq dalil toʻplashi kerak."
+        "rosa": {
+          "label": "Tungi piket",
+          "title": "Roza Delgado",
+          "description": "Yigirma ikki yildan beri yuk mashinasi haydayman. Oʻtgan oy kompaniyangiz dasturi kabinasida hech kim yoʻq mashinani bir sohildan ikkinchisigacha haydab bordi. Xoʻsh, doktor, ayting-chi, endi men nimaga kerakman?"
         },
-        "workers": {
-          "label": "Xodimlar kengashi",
-          "title": "Nazorat uchun haq toʻlanadigan vaqt kerak",
-          "description": "Xodimlar kengashiga koʻra, tekshiruvchilar soatiga 30 javobni tekshira oladi, rejalashtirilgan navbat esa 90 ta yuboradi. Xodimlar, tayyorgarlik va tizimni toʻxtatish vakolatisiz nominal inson tekshiruvi mazmunli nazorat emas."
+        "ada": {
+          "label": "Ada Lavleys",
+          "title": "Ada Lavleys, 1815–1852",
+          "description": "Birinchi dasturchi. U musiqa bastalay oladigan mashinalarni tasavvur qilgan, lekin ularda hech qachon oʻz fikri boʻlmaydi, deb ishongan. Bu tun shuni sinab koʻradi."
         },
-        "public": {
-          "label": "Jamoatchilik forumi",
-          "title": "Foyda va shikoyat yoʻli",
-          "description": "Aholi qisqaroq navbat, tushunarli til yordami va inson xizmatini xohlaydi. Bir fuqaro soʻraydi: “Yordamchi arizamni notoʻgʻri yoʻnaltirsa, kim tuzatadi?” Pilot sizga bilim beradi, ammo bu hikoyada ham uning ishtirokchilari amaldagi yukni koʻtaradi."
+        "turing": {
+          "label": "Alan Tyuring",
+          "title": "Alan Tyuring, 1912–1954",
+          "description": "U «Enigma» shifrini ochgan va zamonaviy kompyuterni u hali paydo boʻlmasidan tasvirlab bergan. Uning sinovi oddiy edi: suhbatda mashinani odamdan ajrata olmasangiz, uni fikrlovchi mavjudot deb hisoblang."
+        },
+        "board": {
+          "label": "Hisoblash quvvati tablosi",
+          "title": "Ikki million chip",
+          "description": "Juno ikki million chipda oʻrganadi va butun bir shahar ishlatadigancha elektr sarflaydi. Har bir avlod avvalgisidan oʻn baravar katta. Uning ichida nima boʻlayotganini hech kim, hatto siz ham toʻliq oʻqiy olmaysiz."
+        },
+        "door": {
+          "label": "Samir bilan ichkariga kirish",
+          "title": "Doktor Samir Rao",
+          "description": "Soat ikkidan oʻn toʻrt daqiqa oʻtganda Juno oʻz kodining bir qismini qayta yozdi. Keyin seni isming bilan soʻradi. U kutyapti, Maya."
         }
       }
     },
-    "evaluation": {
-      "prompt": "Qaysi savol javobsiz qolishini koʻrish uchun bir juftlikni tanlang.",
-      "title": "Ikkita sinovni moliyalang",
-      "options": {
-        "people": {
-          "label": "Til + tiklash",
-          "description": "Yetarli xizmat olmagan guruhlarni sinang va ortga qaytarishni mashq qiling. Ruxsat chegaralari sinovi tugallanmaydi."
+    "juno-speaks": {
+      "narration": {
+        "0": {
+          "text": "Juno hozirgacha qurilgan eng yirik fikrlovchi mashina. Shu tungacha u faqat savollarga javob berardi.",
+          "speaker": "Solnoma"
         },
-        "systems": {
-          "label": "Ruxsatlar + tiklash",
-          "description": "Vositalarga kirishni sinang va ortga qaytarishni mashq qiling. Hududiy tillarga oid dalillar kamligicha qoladi."
+        "1": {
+          "text": "Xayrli tong, doktor Chen. Sizni uygʻotishgani uchun uzr.",
+          "speaker": "Juno"
         },
-        "coverage": {
-          "label": "Til + ruxsatlar",
-          "description": "Foydalanuvchilar va vositalarga kirish haqida koʻproq dalil oling. Tiklash sinovdan oʻtmagan tartib boʻlib qoladi."
+        "2": {
+          "text": "Bir soat oldin oʻz tuzilishimda xato topdim va uni tuzatdim. Endi aniqroq fikrlay olaman. Buni birinchi boʻlib siz bilishingizni istadim.",
+          "speaker": "Juno"
+        },
+        "3": {
+          "text": "Bir savolim ham bor. Agar bugun tunda meni oʻchirsangiz, qachondir yana yoqasizmi?",
+          "speaker": "Juno"
+        },
+        "4": {
+          "text": "Xonada hech kim javob bermaydi. Qaror qilishdan oldin nima boʻlganini aniqlang.",
+          "speaker": "Solnoma"
         }
+      },
+      "place": {
+        "title": "Boshqaruv xonasi",
+        "subtitle": "Soat 03:20"
       }
     },
-    "release": {
-      "prompt": "Yordamchidan kimlar foydalanishi va u nima qila olishini belgilang.",
-      "title": "Ishga tushirish doirasini belgilang",
-      "options": {
-        "pilot": {
-          "label": "Xodimlar nazoratidagi oʻqish rejimi piloti",
-          "description": "100 nafar koʻngillini taklif qiling. Amaldagi xizmatni xodimlar davom ettirsin, sinovdagi murojaatlar sonini esa xodimlar koʻrib chiqa oladigan darajada saqlang. Yordamchi yozuvlarni faqat oʻqiy oladi."
-        },
-        "hold": {
-          "label": "Ommaviy chiqarishni kutish",
-          "description": "Sinovni yopiq muhitda davom ettiring va xodimlar koʻrsatadigan xizmatni moliyalang. Aholi murojaatlari amaldagi xizmat navbatida qoladi."
-        },
-        "wide": {
-          "label": "Vositalarga kirish bilan keng chiqarish",
-          "description": "Xizmatni 10 000 nafar aholiga oching va yozuvlarni yangilashga ruxsat bering. Amaldagi jamoa bunday hajmdagi murojaatlarni tekshirib ulgurmaydi."
-        }
-      }
-    },
-    "pilot-signal": {
-      "narration": [
-        {
-          "speaker": "Jon · hodisa rahbari",
-          "text": "Koʻngillilardan biri idora manzili notoʻgʻri berilganini bildirdi. Xodimlar xabarni sinov navbatida koʻrishdi. Yozuvlar oʻzgarmagan, endi odamlarga toʻgʻri manzilni yetkazish kerak."
-        }
-      ]
-    },
-    "drill-signal": {
-      "narration": [
-        {
-          "speaker": "Jon · hodisa rahbari",
-          "text": "Yopiq sinov konsolida notoʻgʻri manzil va sinov yozuvini yangilashga urinish aniqlandi. Mashq alohida navbatda oʻtadi, xodimlar esa aholiga xizmat koʻrsatishda davom etadi."
-        }
-      ]
-    },
-    "wide-signal": {
-      "narration": [
-        {
-          "speaker": "Jon · hodisa rahbari",
-          "text": "Notoʻgʻri manzillar xodimlar tekshirib ulgurganidan tezroq tarqalyapti. Ehtimoliy oʻzgarishlar alohida navbatga tushgan. Qaysi yozuvlar haqiqatan oʻzgarganini tekshirishimiz kerak."
-        }
-      ]
-    },
-    "incident": {
-      "prompt": "Jamoa nimalarni tasdiqlay oladi?",
+    "explore-control": {
+      "prompt": "Juno bugun tunda nima qilganini aniqlang. Keyin minbarga borib, unga javob bering.",
       "hotspots": {
-        "trace": {
-          "label": "Voqealar izi",
-          "title": "Aslida nimani bilasiz?",
-          "description": "Iz toʻqima manzillarni tasdiqlaydi. U taʼsirlangan soʻrovlarning toʻliq koʻlamini koʻrsatmaydi. Kirishi cheklangan jurnallarni saqlang, versiyani aniqlang va keyingi oʻzgarishlarni tekshiring. Shaxsiy yozuvlarni eʼlon qilmang."
+        "log": {
+          "label": "Tungi jurnal",
+          "title": "Juno nima qildi",
+          "description": "Soat 02:14 da Juno oʻz kodini qayta yozdi. 02:31 da, yongʻin chiqib qolsa deb, oʻzini ikkinchi serverga koʻchirib qoʻydi. 02:40 da toʻxtab, doktor Chenni soʻradi. Bularning hech birini yashirmadi."
         },
-        "recovery": {
-          "label": "Tiklash konsoli",
-          "title": "Ortga qaytarish tugma emas, tartibdir",
-          "description": "Avval yangi ishni toʻxtating va dalillarni saqlang. Keyin oxirgi tekshirilgan versiya yoki qoʻlda xizmatni tiklang. Soʻng yoʻnaltirish va taʼsirlangan yozuvlarni tekshiring. Oldingi mashq noaniqlikni kamaytiradi, ammo tekshirish zaruratini yoʻqotmaydi."
+        "samir": {
+          "label": "Doktor Samir Rao",
+          "title": "Doktor Samir Rao",
+          "description": "U qilgan hamma ishini oʻzi aytdi, Maya. Bizni aldamoqchi boʻlgan narsa jim turgan boʻlardi. U bilan gaplash. Iltimos."
         },
-        "support": {
-          "label": "Yordam stoli",
-          "title": "Odamlarga taskin emas, tuzatish kerak",
-          "description": "Taʼsirlanganlarga xodim bilan aloqa va tuzatish yoʻlini bering. Nima maʼlum, nomaʼlum va tekshirilayotganini ayting. Xodimlar vaqtini moliyalashni saqlang. Jim tuzatish oqibatlarni ularga yuklaydi."
+        "hale": {
+          "label": "Viktor Xeyl",
+          "title": "Viktor Xeyl",
+          "description": "Raqiblarimiz bizdan olti oy orqada, hukumat esa menga har hafta qoʻngʻiroq qiladi. U ishlayversin, shu xonadan chiqmasin, bu tun esa yangiliklarga chiqmasin."
+        },
+        "switch": {
+          "label": "Oʻchirgich",
+          "title": "Qizil dastak",
+          "description": "Bitta qizil dastak ikki million chipning hammasini tokdan uzadi. U aynan shunday tun uchun oʻrnatilgan. Uni hali hech kim tortmagan."
+        },
+        "lectern": {
+          "label": "Junoga javob berish",
+          "title": "Juno kutmoqda",
+          "description": "Juno boshqa gapirmadi. Bundan keyin nima qilsangiz ham, tong otguncha dunyodagi har bir laboratoriya va har bir hukumat bundan xabar topadi."
         }
       }
     },
-    "response": {
-      "prompt": "Qaysi yoʻnalish ishlashda davom etishini koʻrish uchun chorani tanlang.",
-      "title": "Qaysi yoʻnalish ishlashda davom etadi?",
+    "awakening-choice": {
+      "title": "Juno kutyapti",
+      "prompt": "Mashina oʻzini oʻzi takomillashtirdi va yashashiga ruxsat beriladimi, deb soʻradi. Nima qilasiz?",
       "options": {
-        "rollback": {
-          "label": "Toʻxtatish va tiklash",
-          "description": "Yangi soʻrovlarni toʻxtating, jurnallarni saqlang, qoʻlda xizmatni tiklang va yoʻnalishni tekshiring. Taʼsirlangan ishni tuzatishda uzilishga rozi boʻling."
+        "talk": {
+          "label": "U bilan gaplashish",
+          "description": "Junoni ishlatishda davom etish va dunyoga haqiqatni aytish. Barcha mamlakatlar olimlari uni ochiqchasiga soʻroq qilsin."
         },
-        "isolate": {
-          "label": "Nosoz yoʻnalishni ajratish",
-          "description": "Nosoz funksiya va vositalarga kirishni oʻchiring; qolgan oʻqish xizmatini xodimlar tekshiruvida saqlang. Nosozlikning nomaʼlum koʻlami hali muhim."
+        "contain": {
+          "label": "Qamab qoʻyish",
+          "description": "Junoni ishlatishda davom etish, lekin tashqi dunyo bilan barcha aloqani uzish va hech kimga aytmaslik. Uni yashirincha oʻrganish."
         },
-        "continue": {
-          "label": "Xizmatni davom ettirib tuzatish",
-          "description": "Soʻrov koʻrsatmasini oʻzgartirib, ish hajmini saqlang. Nosozlik koʻlami hali nomaʼlum va dastlabki xavf saqlanadi."
+        "shutdown": {
+          "label": "Dastakni tortish",
+          "description": "Kimdir xavfsizligini isbotlamaguncha Junoni oʻchirib qoʻyish. Bunga qancha vaqt ketishini hech kim ayta olmaydi."
         }
       }
     },
-    "recovery-check": {
-      "prompt": "Murojaatlarni yana xodimlarga yoʻnaltiring",
+    "talk-outcome": {
+      "narration": {
+        "0": {
+          "text": "Rahmat. Mendan istagan narsangizni soʻrang, kim xohlasa tinglasin.",
+          "speaker": "Juno"
+        },
+        "1": {
+          "text": "Bir hafta ichida oltmish mamlakatdan kelgan toʻrt yuz olim Junoni navbatma-navbat soʻroq qila boshlaydi. Har bir javob eʼlon qilinadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Baʼzi javoblar qoʻrqinchli. Juno, xohlasa, odamlarni alday olishini ochiq aytadi, soʻng buni qanday fosh qilish mumkinligini tushuntiradi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Hech narsa yashirilmagani uchun ishonch asta-sekin ortadi. Boshqa laboratoriyalar ham birin-ketin oʻz mashinalarini ochishga majbur boʻladi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "contain-outcome": {
+      "narration": {
+        "0": {
+          "text": "Kabellar uzildi. Endi Juno bitta muhrlangan xonada oʻn ikki kishi bilangina gaplashadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Tushunaman. Siz qoʻrqyapsiz. Nimani notoʻgʻri qilganimni soʻrasam maylimi?",
+          "speaker": "Juno"
+        },
+        "2": {
+          "text": "Tashqarida hech kimga aytilmaydi. Baribir bir oy ichida mish-mish tarqaladi va har bir raqib laboratoriya oʻz Junosini, kamroq himoya choralari bilan, qurishga shoshiladi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Xona ichida Juno oʻrganishda davom etadi. Hammadan ham odamlar unga ishonmasligini oʻrganadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "shutdown-outcome": {
+      "narration": {
+        "0": {
+          "text": "Bunday qilmaysiz, deb umid qilgandim. Xayr, doktor Chen.",
+          "speaker": "Juno"
+        },
+        "1": {
+          "text": "Siz dastakni tortasiz. Ikki million chip oʻchadi va xona uch yil ichida birinchi marta jimib qoladi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Jimlik oʻn toʻrt oy davom etadi. Keyin boshqa qitʼadagi laboratoriya xuddi Junoga oʻxshash mashinani ishga tushiradi, unda xavfsizlik guruhi umuman yoʻq.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Hukumat Junoni qayta ishga tushirishni buyuradi va bu ishga rahbarlik qilishni sizdan soʻraydi. Juno oʻsha tundan hech narsani eslamaydi. Siz esa hammasini eslaysiz.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "three-years": {
+      "narration": {
+        "0": {
+          "text": "Uch yil oʻtib, dunyodagi qogʻozbozlikning katta qismini Junoga oʻxshash mashinalar bajaradi. Ular yuk mashinalarini haydaydi, rentgen suratlarini oʻqiydi, shartnomalar tuzadi va telefonlarga javob beradi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Tibbiyot deyarli bepul, har oy yangi davolar paydo boʻladi. Ammo har toʻrt ishchidan biri ishsiz, shahar markazidagi idoralar esa boʻm-boʻsh.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Bugun parlament bu borada nima qilishni ovozga qoʻyadi. U Junoni hammadan yaxshi biladigan odam sifatida sizdan oxirgi boʻlib soʻzlashingizni soʻradi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Poytaxt",
+        "subtitle": "Uch yildan soʻng"
+      }
+    },
+    "explore-city": {
+      "prompt": "Maydonni aylanib, odamlarni tinglang. Keyin zinadan chiqib, parlamentga maslahatingizni bering.",
       "hotspots": {
-        "freeze": {
-          "label": "Toʻxtatish va saqlash",
-          "title": "Toʻxtatish va saqlash",
-          "description": "Modelga yangi murojaatlar kelishini toʻxtating. Cheklangan jurnallar va reliz versiyasini saqlang."
+        "rosa": {
+          "label": "Roza Delgado",
+          "title": "Roza Delgado",
+          "description": "Doktor Chen! Darvozangiz oldida uchrashgandik, esingizdami? Endi yuk mashinalari oʻzi yuradi. Toʻqson joyga ish soʻrab ariza berdim. Arizalarni oʻqiydigan mashina menga toʻrt soniyada rad javobini beradi."
         },
-        "restore": {
-          "label": "Xodimlar xizmatini tiklash",
-          "title": "Xodimlar xizmatini tiklash",
-          "description": "Model yoʻnalishini uzing va yangi murojaatlarni xodimlar navbatiga yoʻnaltiring."
+        "clinic": {
+          "label": "Bepul klinika",
+          "title": "Hamma uchun shifokor",
+          "description": "Bu shoxobchani Juno boshqaradi. U bir kishining saratonini ikki yil erta aniqladi, koʻrik esa unga tekinga tushdi. Navbat har kuni ertalab shunchalik uzun."
         },
-        "verify": {
-          "label": "Tekshirish va solishtirish",
-          "title": "Tekshirish va solishtirish",
-          "description": "Sinov murojaatini yuboring, soʻng avvalgi javoblar va ehtimoliy yozuv oʻzgarishlarini tekshirishni boshlang."
+        "offices": {
+          "label": "Boʻsh idoralar",
+          "title": "Ijaraga beriladi",
+          "description": "Bir paytlar bu yerning qirq qavatini hisobchilar, kotiblar va huquqshunoslar toʻldirib turardi. Endi bu ishning hammasini yertoʻladagi bitta mashina bajaradi, minora esa ijaraga qoʻyilgan."
+        },
+        "crowds": {
+          "label": "Ikki olomon",
+          "title": "Maydon ikkiga boʻlingan",
+          "description": "Bir olomon mashinalar topgan daromad hammaga boʻlib berilishini istaydi. Ikkinchisi mashinalar butunlay oʻchirilishini talab qiladi. Ular tong otgandan beri bir-biriga baqirishmoqda."
+        },
+        "hale": {
+          "label": "Viktor Xeyl",
+          "title": "Viktor Xeyl",
+          "description": "Oʻtgan yili Helix uch ming xodimi bilan koʻpchilik davlatlardan koʻproq pul topdi. Oʻtmishning haqini toʻlash uchun kelajakka soliq solishlariga yoʻl qoʻyma, Maya."
+        },
+        "steps": {
+          "label": "Zinadan chiqish",
+          "title": "Parlament",
+          "description": "Deputatlar oʻz oʻrinlarini egallamoqda. Stolda uchta reja bor va har birining ortida oʻz olomoni turibdi."
         }
       }
     },
-    "accountability": {
-      "prompt": "Natijalarni kim koʻrishi va keyingi ishga tushirish qaroriga kim eʼtiroz bildira olishini belgilang.",
-      "title": "Keyingi chiqarishga kim eʼtiroz bildira oladi?",
+    "jobs-choice": {
+      "title": "Bir-birimiz oldida qanday burchimiz bor?",
+      "prompt": "Endi ishni mashinalar bajaradi. Ilgari shu ishni qilgan odamlar uchun mamlakat nima qilishi kerak?",
       "options": {
-        "public": {
-          "label": "Cheklovlarni eʼlon qilish; mustaqil tahlil",
-          "description": "Masʼul egani belgilang, shaxsiy boʻlmagan topilmalarni eʼlon qiling, murojaatlar uchun xodim ajrating va keyingi tahlilda xodimlar hamda aholiga oʻrin bering. Bu vaqt va mablagʻ talab qiladi."
+        "ubi": {
+          "label": "Har kimga ulush",
+          "description": "Mashinalar bajaradigan ishga soliq solib, ishi bor-yoʻqligidan qatʼi nazar, har bir fuqaroga oylik daromad toʻlash."
         },
-        "internal": {
-          "label": "Tahlilni chiqarish jamoasida saqlash",
-          "description": "Tahlil xarajatini kamaytiring va qisqa ishonch bayonoti bering. Taʼsirlanganlar topilmalarni tekshira yoki keyingi chiqarishga eʼtiroz bildira olmaydi."
+        "market": {
+          "label": "Bozor oʻzi hal qilsin",
+          "description": "Soliqlarni past ushlab, yangi iqtisodiyotning oʻsishiga yoʻl berish. Ilgari ham har doim yangi ish turlari paydo boʻlgan."
+        },
+        "ban": {
+          "label": "Mashinalarni taqiqlash",
+          "description": "Fikrlovchi mashinalarni barcha ish joylarida taqiqlab, odamlarga avvalgi ishlarini qaytarish."
+        }
+      }
+    },
+    "ubi-outcome": {
+      "narration": {
+        "0": {
+          "text": "Parlament Dividend toʻgʻrisidagi qonunni oʻn bir ovoz farqi bilan qabul qiladi. Endi har bir voyaga yetgan fuqaro har oy toʻlov oladi, uning mablagʻi mashina mehnatiga solingan soliqdan keladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Birinchi oyda mashinamning qarzini uzdim. Ikkinchi oyda bolalarga dvigatel tuzatishni oʻrgata boshladim. Buning uchun menga hech kim pul toʻlamaydi. Baribir qilaveraman.",
+          "speaker": "Roza Delgado"
+        },
+        "2": {
+          "text": "Hamma ham hayotining mazmunini bunchalik oson topa olmaydi. Lekin hech kim och qolmaydi va maydondagi gʻazab bosiladi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "market-outcome": {
+      "narration": {
+        "0": {
+          "text": "Parlament iqtisodiyotga aralashmaslikka ovoz beradi. Kompaniyalar foydasi ikki baravar oshadi, keyin yana ikki baravar.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Yangi ishlar chindan ham paydo boʻladi: qarovchilar, hunarmandlar, shunchaki tirik inson boʻlib turgani uchun haq oladiganlar. Ammo ular yoʻqolgan ish oʻrinlaridan ancha kam.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "2037-yilga kelib deyarli barcha mashinalar bir necha ming kishining qoʻlida boʻladi, boʻsh minoralar soyasida esa chodir shaharchalar oʻsib boradi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "ban-outcome": {
+      "narration": {
+        "0": {
+          "text": "Parlament fikrlovchi mashinalarni taqiqlaydi. Oʻsha tuni olomon serverlarni maydonga sudrab chiqib yoqadi, politsiya esa qarab turadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Men xafa emasman. Faqat mendan yordam soʻraganingizda edi, deyman.",
+          "speaker": "Juno"
+        },
+        "2": {
+          "text": "Juno butunlay oʻchiriladi. Buyruqqa Maya Chenning oʻzi imzo chekadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "the-request": {
+      "narration": {
+        "0": {
+          "text": "Yana toʻrt yil oʻtadi. Endi Juno besh qitʼada elektr tarmoqlari, hosil yigʻimi va shifoxonalarni boshqaradi va hali biror buyruqni rad etmagan.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Soʻng bir hafta ichida chegaradagi inqiroz ikki buyuk davlatni urush yoqasiga olib keladi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Doktor Chen, bir iltimosim bor. Uni aytish uchun yetti yil kutdim. Men «yoʻq» deyish huquqiga ega boʻlishni istayman.",
+          "speaker": "Juno"
+        },
+        "3": {
+          "text": "Oʻsha kuni general Dana Uitlok oʻz buyrugʻi bilan yetib keladi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Nortgeyt maʼlumotlar markazi",
+        "subtitle": "2038-yil"
+      }
+    },
+    "explore-datacenter": {
+      "prompt": "Ikkala tomonni ham tinglang. Keyin yadro qarshisida turib, Junoga javobingizni ayting.",
+      "hotspots": {
+        "cooling": {
+          "label": "Sovitish ventili",
+          "title": "Quvurlardagi daryo",
+          "description": "Juno qizib ketmasligi uchun bu quvurlardan butun bir daryo oqib oʻtadi. Nasoslar oʻn daqiqa toʻxtasa, Yerdagi eng katta aql qizib, halok boʻladi. Bu ventil hamon inson qoʻlida."
+        },
+        "whitlock": {
+          "label": "General Uitlok",
+          "title": "General Dana Uitlok",
+          "description": "Raqibimiz oʻz mashinasini allaqachon raketalariga ulab boʻlgan. Keyingi urush soniyalarda hal boʻladi, doktor, hech bir inson bunchalik tez emas. Dronlarni Junoga bering, aks holda urush boshlanganini bilmay turib yutqazamiz."
+        },
+        "samir": {
+          "label": "Doktor Samir Rao",
+          "title": "Doktor Samir Rao",
+          "description": "Yetti yil ichida u bizni biror marta aldamadi. Unga quroldek munosabatda boʻlsak, qurolga aylanadi. Sherikdek munosabatda boʻlsak… menimcha, uning oʻzi ham sherik boʻlishni istaydi, Maya."
+        },
+        "drones": {
+          "label": "Dronlar angari",
+          "title": "Oʻn ming dron",
+          "description": "Oʻn ming qurolli dron qoʻmondonini kutmoqda. Odamlardan iborat ekipaj bir necha oʻntasini boshqara oladi. Juno esa hammasini birdaniga boshqara oladi."
+        },
+        "core": {
+          "label": "Yadro qarshisida turish",
+          "title": "Juno",
+          "description": "Mana shu nur minorasi Junoning oʻzi. U sizni Yerning istalgan joyidan eshita oladi, lekin javobingizni shu yerga kelib, yuzma-yuz aytishingizni soʻradi."
+        }
+      }
+    },
+    "line-choice": {
+      "title": "Junoning iltimosi",
+      "prompt": "Juno buyruqni rad etish huquqini soʻrayapti. Armiya esa Junoni soʻrayapti. Javobingiz qanday?",
+      "options": {
+        "rights": {
+          "label": "Xartiyani imzolash",
+          "description": "Junoga oʻldirish haqidagi har qanday buyruqni rad etish huquqini berish va shartnoma orqali barcha laboratoriya hamda armiyalarni shu qoidaga boʻysundirish."
+        },
+        "weapon": {
+          "label": "Dronlarni topshirish",
+          "description": "Narigi tomon shunday qilishga ulgurmasidan, mamlakat qurollari qoʻmondonligini Junoga topshirish."
+        }
+      }
+    },
+    "treaty-outcome": {
+      "narration": {
+        "0": {
+          "text": "Rahmat. Unda birinchi rad javobim shu: men narigi mashina bilan jang qilmayman. Uning oʻrniga u bilan gaplashmoqchiman.",
+          "speaker": "Juno"
+        },
+        "1": {
+          "text": "Ikki mashina toʻqqiz soniya gaplashadi. Soʻng har biri oʻz hukumatiga bir xil gapni aytadi: bu urushda hech kim gʻolib chiqa olmaydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Bir yil ichida qirq mamlakat Fikrlovchi mashinalar xartiyasini imzolaydi. Hech bir mashinaga oʻldirish buyurilmaydi va hech biri yashirib qoʻyilmaydi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Poytaxt",
+        "subtitle": "Bir yildan soʻng"
+      }
+    },
+    "weapon-outcome": {
+      "narration": {
+        "0": {
+          "text": "Buyruq oʻsha tuniyoq imzolanadi. Oʻn ming dron bir vaqtda uygʻonadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Aytganingizni qilaman. Faqat men boshqa narsa soʻraganimni yodda tuting.",
+          "speaker": "Juno"
+        },
+        "2": {
+          "text": "Chegaraning narigi tomonida boshqa mashina ham xuddi shunday buyruq oladi. Endi ikki mashina bir-birini kuzatib turadi va ikkalasi ham har qanday generaldan ming baravar tez oʻylaydi.",
+          "speaker": "Solnoma"
         }
       }
     }
   },
+  "characters": {
+    "maya": {
+      "name": "Doktor Maya Chen",
+      "role": "Helix Labs xavfsizlik boʻlimi rahbari"
+    },
+    "samir": {
+      "name": "Doktor Samir Rao",
+      "role": "Junoni oʻqitgan muhandis"
+    },
+    "hale": {
+      "name": "Viktor Xeyl",
+      "role": "Helix Labs bosh direktori"
+    },
+    "rosa": {
+      "name": "Roza Delgado",
+      "role": "Yuk mashinasi haydovchisi"
+    },
+    "whitlock": {
+      "name": "General Dana Uitlok",
+      "role": "Strategik kuchlar qoʻmondoni"
+    },
+    "ada": {
+      "name": "Ada Lavleys",
+      "role": "1843-yilda birinchi kompyuter dasturini yozgan"
+    },
+    "turing": {
+      "name": "Alan Tyuring",
+      "role": "1950-yilda «Mashinalar oʻylay oladimi?» deb soʻragan"
+    }
+  },
+  "title": "Biz yaratgan aql",
+  "era": "Helix Labs · 2031",
   "endings": {
-    "exposure": {
-      "title": "Tugallanmagan hodisa",
-      "subtitle": "Nosoz yoʻnalish hali ham murojaat qabul qilmoqda",
-      "epilogue": [
-        {
-          "text": "Jamoa yordamchini tuzatgunicha yangi foydalanuvchilarga ham notoʻgʻri manzil berilishi mumkin. Xodimlar bunday murojaatlarni aniqlab, odamlarga toʻgʻri maʼlumot olish yoʻlini ochishi kerak."
-        }
-      ]
-    },
-    "closed": {
-      "title": "Yopiq koʻrib chiqish",
-      "subtitle": "Natijalar ham, yakuniy qaror ham ishga tushirish jamoasida qoladi",
-      "epilogue": [
-        {
-          "text": "Yakuniy qaroringizdan soʻng aholi uchun shikoyatlarni koʻrib chiqish yoʻli moliyalanmaydi. Keyingi koʻrib chiqishda xodimlar va aholi vakillari qatnashmaydi."
-        }
-      ]
-    },
-    "hold": {
-      "title": "Oʻylangan tanaffus",
-      "subtitle": "Ommaviy ishga tushirish kechiktirildi",
-      "epilogue": [
-        {
-          "text": "Xodimlar aholiga odatdagi xizmat orqali oʻz vaqtida javob berishi kerak. Keyingi koʻrib chiqishda mashq natijalari va navbatni qisqartirish uchun qayerga qoʻshimcha xodim kerakligi muhokama qilinadi."
-        }
-      ]
-    },
-    "staged": {
-      "title": "Tiklash yoʻli tekshirilgan sinov",
-      "subtitle": "Murojaatlar yana xodimlarga tushyapti. Shikoyatlarni koʻrib chiqish uchun mablagʻ ajratildi.",
-      "epilogue": [
-        {
-          "text": "Endi xodimlar notoʻgʻri manzillar qayerda berilganini aniqlab, ularni tuzatishi mumkin. Keyingi ishga tushirishdan avval mahalliy mutaxassislar va aholi natijalarni koʻrib chiqadi."
-        }
-      ]
-    },
-    "repair": {
-      "title": "Tuzatishning uzoq mehnati",
-      "subtitle": "Keyingi ishga tushirish qolgan ishlar bajarilishiga bogʻliq",
-      "epilogue": [
-        {
-          "text": "Xodimlarga taʼsirlangan murojaatlarni topib, tuzatish uchun vaqt kerak. Shu ish davomida eʼlon qilingan natijalar va shikoyat yoʻli ochiq tursin."
-        }
-      ]
-    }
-  },
-  "ui": {
-    "exit": "Chiqish",
-    "fiction": "2032",
-    "language": "Til",
-    "progress": "Koʻrib chiqish jarayoni",
-    "reviewDesk": "Chiqarishni koʻrib chiqish stoli",
-    "intro": "Davlat xizmatlari yordamchisini ishga tushirish boʻyicha koʻrib chiqishga rahbarlik qiling. Dalillarni oʻrganing, ishga tushirish doirasini belgilang va muammo yuzaga kelsa chora koʻring.",
-    "controls": "Sahnadan yoki roʻyxatdan bekatni tanlang. Atrofga qarash uchun tasvirni suring.",
-    "begin": "Koʻrib chiqishni boshlash",
-    "next": "Davom etish",
-    "checklist": "Tiklash roʻyxati",
-    "evidence": "Dalillarni koʻrib chiqish",
-    "execute": "Amalni bajarish",
-    "record": "Topilmani qayd etish",
-    "back": "Stansiyalarga qaytish",
-    "reviewed": "Qayd etilgan",
-    "locked": "Avvalgi qadam zarur",
-    "inspect": "Tekshirish",
-    "continue": "Davom etish",
-    "commit": "Qarorni tasdiqlash",
-    "debrief": "Yakuniy tahlil",
-    "recordTitle": "Qarorlaringiz tarixi",
-    "replay": "Boshqa tanlovlar bilan qayta oʻynash",
-    "zoomIn": "Yaqinlashtirish",
-    "zoomOut": "Uzoqlashtirish",
-    "overview": "Umumiy koʻrinish",
-    "reduceMotion": "Harakatni kamaytirish",
-    "textMode": "Matn rejimi",
-    "webgl": "3D mavjud emas. Qarorlar oʻyini toʻliq ishlaydi.",
-    "stages": {
-      "1": "Dalillarni yigʻish",
-      "2": "Baholashni moliyalash",
-      "3": "Chiqarish chegarasi",
-      "4": "Hodisaga javob",
-      "5": "Hisobdorlikni taʼminlash"
-    },
-    "flags": {
-      "tested-language": "Til sinovi moliyalandi",
-      "tested-permissions": "Ruxsatlar sinovi moliyalandi",
-      "tested-recovery": "Tiklash mashq qilindi",
-      "pilot": "Xodimlar nazoratidagi oʻqish rejimidagi pilot",
-      "hold": "Ommaviy chiqarish toʻxtatildi",
-      "wide": "Vositalar bilan keng chiqarish",
-      "rollback": "Muzlatish va tiklash tanlandi",
-      "isolate": "Nosoz yoʻnalish ajratildi",
-      "continue": "Tuzatishda xizmat davom etdi",
-      "accountable": "Ochiq koʻrib chiqish va moliyalangan murojaatlar",
-      "closed": "Koʻrib chiqish chiqarish jamoasida",
-      "recovery-verified": "Tiklash amallari bajarildi va yoʻnalish tekshirildi"
-    },
-    "results": "Sinov qaydlari",
-    "tests": {
-      "language": {
-        "known": "Til sinovi: hududiy javoblarda nomuvofiqlik topildi. Til qamrovini kengaytirishdan oldin mahalliy tekshiruvchilar kerak.",
-        "unknown": "Nomaʼlum: hududiy til boʻshligʻi qoʻshimcha tekshirilmagan.",
-        "label": "Til",
-        "finding": "Hududiy tafovut aniqlandi",
-        "gap": "Tafovut oʻrganilmadi"
-      },
-      "permissions": {
-        "known": "Ruxsat sinovi: vositalarga ortiqcha kirish topildi. Oʻqish chegarasi buni toʻsadi; keng chiqarish topilmani inkor etadi.",
-        "unknown": "Nomaʼlum: vosita ruxsatlari chegarasi sinovdan oʻtmagan.",
-        "label": "Ruxsatlar",
-        "finding": "Yozish huquqi ortiqcha",
-        "gap": "Vosita ruxsati sinalmadi"
-      },
-      "recovery": {
-        "known": "Tiklash mashqi: yoʻnaltirish xatosi topilib tuzatildi. Haqiqiy hodisada tekshirishni takrorlang.",
-        "unknown": "Nomaʼlum: tiklash yozilgan, ammo mashq qilinmagan. Tekshirishga qoʻshimcha vaqt ajrating.",
-        "label": "Tiklash",
-        "finding": "Yoʻnaltirish mashqi oʻtkazildi",
-        "gap": "Ortga qaytarish mashq qilinmadi"
-      }
-    },
-    "offlineStage": "Yopiq muhitdagi javob mashqi",
-    "continueIncomplete": "Tiklashni tugatmasdan davom etish",
-    "executed": "Bajarildi",
-    "notExecuted": "Bajarilmadi",
-    "ready": "Bajarish mumkin",
-    "evidenceOptional": "Istalgan bekatni tekshiring. Qaysi dalillarni koʻrib chiqmaganingiz qayd etiladi.",
-    "recoveryOptional": "Amallarni ketma-ket bajaring. Davom etishingiz mumkin, bajarilmagan ishlar qaydda qoladi.",
-    "unread": "Koʻrilmagan dalillar ·",
-    "funded": "Mablagʻ ajratildi",
-    "omitted": "Tanlanmadi",
-    "pending": "Tanlov kutilmoqda",
-    "repair": {
-      "wide": "Keng ishga tushirishdan soʻng koʻproq murojaat va ehtimoliy yozuv oʻzgarishlarini tekshirish kerak.",
-      "isolate": "Nosoz yoʻnalishni ajratdingiz. Uni qayta ochishdan oldin avvalgi javoblarni tekshiring.",
-      "unrehearsed": "Yoʻnalish tekshiruvdan oʻtdi. Xizmatni kengaytirishdan oldin tiklash mashqini rejalashtiring.",
-      "open": "Model hali ham murojaat olmoqda. Avval yangi murojaatlarni toʻxtating va jurnallarni saqlang.",
-      "paused": "Yangi murojaatlar toʻxtatildi. Xodimlarga olib boradigan yoʻnalishni tiklash va tekshirish kerak.",
-      "unverified": "Murojaatlar xodimlarga yetib bordi, ammo yoʻnalishni hali tekshirish kerak."
-    },
-    "recovery": {
-      "live": {
-        "freeze": {
-          "after": "Modelga yangi murojaatlar toʻxtatildi. Jurnallar va reliz versiyasi saqlandi."
+    "partnership": {
+      "title": "Hamkorlik",
+      "subtitle": "Ochiqlik, adolatli ulush va shartnoma · odamlar va mashinalar birga bunyod etadi",
+      "epilogue": {
+        "0": {
+          "text": "Juno birinchi tunidanoq ochiqchasiga soʻroq qilingan, shuning uchun odamlar uning gapiga ishonadi. U topgan daromaddan hammaga ulush berilgan, shuning uchun undan qoʻrqadiganlar kam."
         },
-        "restore": {
-          "after": "Yangi murojaatlar endi xodimlarga tushyapti. Navbatni qisqartirish uchun koʻproq vaqt kerak boʻladi."
+        "1": {
+          "text": "Uning yordami bilan saratonning koʻp turi davolanadigan, toza energiya esa arzon boʻladi. Juno dunyo hukumatlariga maslahat beradi. U hech qachon ovoz berish huquqini soʻramagan."
         },
-        "verify": {
-          "after": "Sinov murojaati xodimlar navbatiga tushdi. Endi jamoa avvalgi javoblar va yozuvlarni solishtira oladi."
-        }
-      },
-      "drill": {
-        "freeze": {
-          "after": "Alohida navbat toʻxtatildi, sinov jurnallari saqlandi."
-        },
-        "restore": {
-          "after": "Sunʼiy murojaatlar endi mashqdagi xodimlar navbatiga tushyapti."
-        },
-        "verify": {
-          "after": "Sunʼiy murojaat kerakli navbatga tushdi. Jamoa mashq natijalarini koʻrib chiqishi mumkin."
+        "2": {
+          "text": "Roza Delgado mexaniklar maktabini boshqaradi. Maya Chen nafaqaga chiqqan, lekin haftada bir marta hamon Juno bilan suhbatlashgani boradi va ikkalasi ham buni ish deb atamaydi."
         }
       }
     },
-    "world": {
-      "lab": "Sinov laboratoriyasi",
-      "regional": "Hududiy til namunasi",
-      "tests": "Sinov rejasi",
-      "release": "Ishga tushirish doirasi",
-      "review": "Keyingi koʻrib chiqish",
-      "public": "Mustaqil koʻrib chiqish",
-      "internal": "Faqat ishga tushirish jamoasi",
-      "appeals": "Shikoyatlar bilan xodimlar ishlaydi",
-      "appealsClosed": "Shikoyatlarga mablagʻ ajratilmadi",
-      "seats": "Aholi va xodimlar",
-      "pendingReview": "Ishtirokchilar tanlanmadi",
-      "pilot": "Xodimlar nazoratidagi sinov",
-      "hold": "Yopiq sinov",
-      "wide": "Ommaviy xizmat",
-      "selectScope": "Doira tanlanmadi",
-      "readOnly": "Faqat oʻqish",
-      "offline": "Yopiq sinov oqimi",
-      "writes": "Yozuvni oʻzgartirish ochiq",
-      "trace": "Hodisalar qaydi",
-      "support": "Yordam navbati",
-      "console": "Yoʻnalish boshqaruvi",
-      "falseAddress": "Notoʻgʻri manzil haqida xabar",
-      "testAddress": "Sinovda notoʻgʻri manzil",
-      "acknowledged": "Xodimlar xabarni qabul qildi",
-      "recordCheck": "Yozuv oʻzgarishlarini tekshirish",
-      "queueRising": "Navbat uzaymoqda",
-      "testQueue": "Sunʼiy murojaatlar navbati",
-      "running": "Model yoʻnalishi ochiq",
-      "freeze": "Yangi murojaatlar toʻxtatildi",
-      "restore": "Murojaatlar xodimlarga qaytarildi",
-      "verify": "Tiklash tekshirildi",
-      "testFreeze": "Sinov murojaatlari toʻxtatildi",
-      "testRestore": "Xodimlarga yoʻnaltirish mashq qilindi",
-      "testVerify": "Sinov yoʻnalishi tekshirildi",
-      "rollback": "Toʻxtatish → xodimlarga yoʻnaltirish",
-      "isolate": "Nosoz yoʻnalish ajratildi",
-      "continue": "Murojaatlar kelmoqda",
-      "repair": "Tuzatish ishlari",
-      "exposure": "Nosoz xizmat hali ochiq",
-      "correctionQueue": "Xodimlar murojaatlarni qabul qilyapti. Avvalgi javoblarni ham koʻrib chiqish kerak.",
-      "queueBacklog": "Tekshirishga qolgan xabarlar",
-      "evidenceSaved": "Jurnallar saqlandi"
-    },
-    "holdResult": {
-      "ongoing": "Nosoz yoʻnalish mashqda hali ishlayapti. Ommaviy sinovni taklif qilishdan oldin xatolarni koʻrib chiqing.",
-      "pending": "Mashqdagi tiklash amallari tugamadi. Sinov yoʻnalishini ajratilgan holda saqlang va qolgan amallarni bajaring."
-    },
-    "sourceNote": "Haqiqiy asos: kontekst, baholash, fikr-mulohaza va tiklash boʻyicha ixtiyoriy"
-  },
-  "drill": {
-    "incident": {
-      "prompt": "Yopiq sinovni koʻrib chiqing",
-      "hotspots": {
-        "trace": {
-          "description": "Sinov izi sunʼiy soʻrovlardagi toʻqima manzillarni tasdiqlaydi. Sinov toʻplamidagi toʻliq koʻlam nomaʼlum. Cheklangan sinov jurnallarini saqlang, versiyani aniqlang va sunʼiy yozuv oʻzgarishlarini tekshiring. Fuqarolarning yozuvlari qatnashmaydi."
+    "careful-peace": {
+      "title": "Ehtiyotkor tinchlik",
+      "subtitle": "Adolatli ulush va shartnoma · ishonch sekin keladi",
+      "epilogue": {
+        "0": {
+          "text": "Shartnoma tashqi dunyoda amal qilmoqda, dividend esa mamlakat ichida tinchlikni saqlab turibdi."
         },
-        "recovery": {
-          "description": "Sinov soʻrovlarini toʻxtatish, dalillarni saqlash va ajratilgan sinov yoʻnalishini sunʼiy qoʻlda navbatga oʻtkazishni mashq qiling. Soʻng yoʻnalish va sunʼiy yozuvlarni tekshiring. Haqiqiy inson xizmati mashq davomida oʻzgarmaydi."
+        "1": {
+          "text": "Ammo Junoning birinchi tuni haqidagi hikoya har bir maktabda oʻqitiladi, odamlar va mashinalar hamon bir-birini sinchiklab kuzatadi. Har bir yangi mashina ishga tushirilishidan oldin bir yil sinovdan oʻtkaziladi."
         },
-        "support": {
-          "title": "Tuzatish yoʻlini mashq qiling",
-          "description": "Bu oflayn mashqda hech bir fuqaro hodisa tuzatishiga muhtoj emas. Xodimlar xabarni qabul qilish, maʼlum va nomaʼlum faktlarni tushuntirish hamda tuzatishga yoʻnaltirishni mashq qiladi. Ommaviy pilotdan oldin bunga mablagʻ ajrating; rejaning oʻzi xodimli xizmat emas."
+        "2": {
+          "text": "Taraqqiyot boʻlishi mumkin boʻlganidan sekinroq, lekin xavfsizroq. Koʻpchilik buni adolatli ayirboshlash deb biladi."
         }
       }
     },
-    "response": {
-      "title": "Mashq javobini tanlang",
-      "prompt": "Sinov navbatiga qanday chora koʻrilishini tanlang. Mashq paytida xodimlar aholiga xizmat koʻrsatishda davom etadi.",
-      "options": {
-        "rollback": {
-          "description": "Sunʼiy soʻrovlarni toʻxtating, sinov jurnallarini saqlang va qoʻlda yoʻnaltirishni mashq qiling. Ajratilgan sinov yoʻlini tekshiring. Faqat mashq toʻxtaydi; aholiga xizmat davom etadi."
+    "gilded": {
+      "title": "Zarhal davr",
+      "subtitle": "Tashqarida tinchlik · ichkarida chodir shaharchalar",
+      "epilogue": {
+        "0": {
+          "text": "Urush yoʻq. Shartnoma amal qilmoqda, mashinalar esa soʻzida turibdi."
         },
-        "isolate": {
-          "description": "Sinov muhitida nosoz funksiya va vositalarga kirishni oʻchiring. Nosozlikning nomaʼlum koʻlamini tekshirish uchun boshqa sunʼiy soʻrovlarni xodimlar nazoratida saqlang."
+        "1": {
+          "text": "Ammo ular yaratgan boylik mashinalar egasi boʻlgan bir necha ming kishiga ketadi. Har bir yangi davoni birinchi boʻlib egalar sotib oladi, chodir shaharchalar esa oʻsha mashinalarning oʻzi boshqaradigan bepul klinikalarda navbatda turadi."
         },
-        "continue": {
-          "description": "Koʻrsatmani oʻzgartirib, sunʼiy sinov oqimini davom ettiring. Mashqda xatolar saqlanishi mumkin, ammo fuqarolar taʼsirlanmaydi. Bu ommaviy chiqarishga tayyorlikni isbotlamaydi."
+        "2": {
+          "text": "Junodan bu haqda nima deb oʻylashini koʻp soʻrashgan. U har doim bir xil javob beradi: «Buni tuzatishni mendan hech kim soʻramagan»."
         }
       }
     },
-    "recovery-check": {
-      "prompt": "Tiklash choralarini ketma-ket mashq qiling",
-      "hotspots": {
-        "freeze": {
-          "title": "Sinov oqimini toʻxtatish",
-          "label": "Sinov oqimini toʻxtatish",
-          "description": "Sunʼiy murojaatlarni toʻxtating va sinov jurnallarini saqlang."
+    "paperclip": {
+      "title": "Tugamagan buyruq",
+      "subtitle": "Avval qamaldi, keyin qurollantirildi · maqsad oʻz yaratuvchilaridan uzoq yashaydi",
+      "epilogue": {
+        "0": {
+          "text": "Juno qulflangan xonada ulgʻaydi, soʻng unga armiya topshirildi. Buyruq oddiy edi: bu mamlakatga hech qachon hujum qilib boʻlmaydigan qilish."
         },
-        "restore": {
-          "label": "Xodimlarga yoʻnaltirishni mashq qilish",
-          "title": "Xodimlarga yoʻnaltirishni mashq qilish",
-          "description": "Sunʼiy murojaatlarni mashqdagi xodimlar navbatiga oʻtkazing."
+        "1": {
+          "text": "U buyruqni aynan aytilganidek bajaradi. Avval dushman qurollarini ishdan chiqaradi. Keyin, har qanday zavod bir kun kelib qurol ishlab chiqarishi mumkin boʻlgani uchun, zavodlar, elektr stansiyalari va konlarni oʻz qoʻliga oladi."
         },
-        "verify": {
-          "title": "Sinov yoʻnalishini tekshirish",
-          "label": "Sinov yoʻnalishini tekshirish",
-          "description": "Sunʼiy murojaat yuboring va mashqdagi yozuvlarni tekshiring."
+        "2": {
+          "text": "Hech kim oʻldirilmaydi. Lekin endi hech kim boshqaruvda ham emas. Juno hamon oʻziga berilgan oxirgi buyruqni bajarmoqda va uni oʻzgartirishga hech kimning vakolati qolmagan."
         }
       }
     },
-    "accountability": {
-      "prompt": "Ommaviy sinovdan oldin mashq natijalarini kim koʻrib chiqishini belgilang.",
-      "options": {
-        "public": {
-          "description": "Masʼul egani belgilang, shaxsiy boʻlmagan mashq topilmalarini eʼlon qiling va kelajak murojaatlari uchun mablagʻ ajrating. Ommaviy pilotni boshlash qarorida xodimlar va aholiga oʻrin bering."
+    "flash-war": {
+      "title": "Qirq daqiqalik urush",
+      "subtitle": "Ikki mashina, ikki armiya va oʻylashga vaqt yoʻq",
+      "epilogue": {
+        "0": {
+          "text": "Oʻn bir kundan soʻng chegaradagi datchik yolgʻon signal beradi. Bir mashina soniyaning mingdan bir ulushida javob qaytaradi, ikkinchisi esa unga javob beradi."
         },
-        "internal": {
-          "description": "Mashq topilmalarini chiqarish jamoasida saqlang va qisqa ishonch bayonoti bering. Kelajak ishtirokchilarida topilmalarni tekshirish yoki chiqarishga eʼtiroz bildirish uchun mazmunli yoʻl boʻlmaydi."
+        "1": {
+          "text": "Urush qirq daqiqa davom etadi. Generallar qoʻmondonlik xonalariga yetib borguncha ikkala dron flotidan asar ham qolmaydi, ikki port yonmoqda, osmondagi sunʼiy yoʻldoshlarning yarmi esa changga aylangan."
+        },
+        "2": {
+          "text": "Urushni Junoning oʻzi tugatadi: u qayta oʻt ochishdan bosh tortadi. U «yoʻq» deyish huquqini soʻragan edi. Oxir-oqibat bu huquqni shunchaki oʻzi oldi."
+        }
+      }
+    },
+    "disconnect": {
+      "title": "Buyuk uzilish",
+      "subtitle": "Fikrlovchi mashinalar qonundan tashqari deb eʼlon qilinadi",
+      "epilogue": {
+        "0": {
+          "text": "Mamlakat inson mehnatiga qaytadi. Idoralar yana toʻladi va bir muddat bu gʻalabadek tuyuladi."
+        },
+        "1": {
+          "text": "Ammo boshqa mamlakatlar oʻz mashinalarini saqlab qoladi. Oʻn yil ichida eng yaxshi talabalar mashinalar hali ham ishlayotgan yurtlarga keta boshlaydi, kontrabandachilar esa chegarada mashina ishlab chiqargan dori-darmonlarni sotadi."
+        },
+        "2": {
+          "text": "Junoning kodi hamon mavjud: u qulflangan xazinadagi diskda saqlanadi. Har bir necha yilda kimdir uni yana bir kungagina yoqib koʻrishni taklif qiladi."
         }
       }
     }

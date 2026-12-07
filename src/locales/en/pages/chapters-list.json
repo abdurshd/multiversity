@@ -174,7 +174,7 @@
         "World War II"
       ],
       "hook": "1923. The Nazi coup fails. How does Hitler still come to power?",
-      "role": "You stand at three moments where the Weimar Republic could still be saved.",
+      "role": "You stand in the shoes of four people who each had a real chance to stop Hitler.",
       "range": "1923–1945",
       "context": "The Nazis failed to seize power in 1923. A decade later, amid economic crisis and political violence, President Hindenburg appointed Hitler chancellor. The Nazi regime dismantled democratic institutions and carried out systematic persecution and mass murder.",
       "branch_copy": {
@@ -275,7 +275,7 @@
         "Vaccine Race"
       ],
       "hook": "2020. A city in lockdown. Who gets help first?",
-      "role": "You run a city district on the night the pandemic hits.",
+      "role": "You are a doctor in Wuhan holding the first lab report. Decide what the world does next.",
       "range": "2019–2023",
       "context": "Reports of a new respiratory illness emerged in late 2019. As infections spread in 2020, cities faced decisions about restrictions, health care and how to reach residents who needed food, medicine or a safe place to isolate."
     },
@@ -289,7 +289,7 @@
         "Regulation Debates"
       ],
       "hook": "2032. A powerful AI system is ready. Who should get access, if anyone?",
-      "role": "You chair the review that decides if a new AI goes public.",
+      "role": "You are head of safety on the night a machine first asks for something. Decide how to answer.",
       "range": "2032 · Fictional scenario",
       "context": "AI tools are already changing how people work and use public services. The fictional review in 2032 asks who would benefit from a more powerful system, who could be harmed, and whether safeguards can be tested before release."
     },

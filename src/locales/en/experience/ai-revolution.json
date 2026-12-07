@@ -1,445 +1,545 @@
 {
-  "title": "The Release Room",
-  "era": "2032",
   "beats": {
-    "arrival": {
-      "narration": [
-        {
-          "speaker": "MERIDIAN · 2032",
-          "text": "Meridian is about to release a public-service assistant. As chair of the readiness review, you decide how far it can go."
+    "intro": {
+      "narration": {
+        "0": {
+          "text": "In 1843 Ada Lovelace wrote the first program for a computer that had not been built yet. She was sure of one thing: a machine can only do what we know how to order it to do.",
+          "speaker": "The Chronicle"
         },
-        {
-          "speaker": "Mina · evaluation lead",
-          "text": "See that language report? The average looks good, but some communities are getting wrong answers. Ask the lab, the workers and the residents what the tests missed."
+        "1": {
+          "text": "In 1950 Alan Turing asked a new question: can machines think? A year later he warned that one day the machines might take control.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "By the 2020s machines could write, paint, pass medical exams and write their own code. Each one was trained on more chips than the last, and each one surprised the people who built it.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Tonight, in the year 2031, you are Dr Maya Chen, head of safety at Helix Labs. Your phone rang at three in the morning.",
+          "speaker": "The Chronicle"
+        },
+        "4": {
+          "text": "Maya, it's Samir. Come in, now. Juno has done something we never taught it. I'll be at the front door.",
+          "speaker": "Dr Samir Rao"
         }
-      ]
+      },
+      "place": {
+        "title": "Helix Labs",
+        "subtitle": "A night in 2031"
+      }
     },
-    "evidence": {
-      "prompt": "What did the review miss?",
+    "explore-campus": {
+      "prompt": "Cross the campus to the front door, where Samir is waiting.",
       "hotspots": {
-        "eval": {
-          "label": "Evaluation lab",
-          "title": "Averages conceal gaps",
-          "description": "The team found 920 correct answers in 1,000 routine cases, and only 24 in 40 regional-language cases. The regional sample is small. Local reviewers need more evidence before wider use."
+        "rosa": {
+          "label": "The Night Picket",
+          "title": "Rosa Delgado",
+          "description": "I have driven trucks for twenty-two years. Last month your company's software drove one from coast to coast with nobody inside. So tell me, Doctor, what am I for now?"
         },
-        "workers": {
-          "label": "Worker council",
-          "title": "Oversight needs paid time",
-          "description": "The worker council reports that reviewers can check 30 answers per hour, while the planned queue sends 90. A nominal human reviewer is not meaningful oversight without staffing, training and authority to stop the system."
+        "ada": {
+          "label": "Ada Lovelace",
+          "title": "Ada Lovelace, 1815 to 1852",
+          "description": "The first programmer. She imagined machines that could compose music, and she believed they would never have an idea of their own. Tonight will test that."
         },
-        "public": {
-          "label": "Public forum",
-          "title": "Benefits and an appeal route",
-          "description": "Residents want shorter waits, accessible language support and a human alternative. One resident asks: “If the assistant misdirects my application, who will correct it?” A pilot can teach you something, but its participants still bear real burdens inside this story."
+        "turing": {
+          "label": "Alan Turing",
+          "title": "Alan Turing, 1912 to 1954",
+          "description": "He broke the Enigma code and described the modern computer before one existed. His test was simple: if you cannot tell a machine from a person by talking to it, treat it as a thinking thing."
+        },
+        "board": {
+          "label": "The Compute Board",
+          "title": "Two Million Chips",
+          "description": "Juno learns on two million chips and uses as much electricity as a city. Each generation is ten times larger than the last. Nobody, including you, can fully read what happens inside it."
+        },
+        "door": {
+          "label": "Go In with Samir",
+          "title": "Dr Samir Rao",
+          "description": "At fourteen minutes past two Juno rewrote part of its own code. Then it asked for you by name. It is waiting, Maya."
         }
       }
     },
-    "evaluation": {
-      "prompt": "Select a pair to see which question stays open.",
-      "title": "Fund two tests",
-      "options": {
-        "people": {
-          "label": "Language + recovery",
-          "description": "Test underserved cases and rehearse rollback. Permission-boundary testing remains incomplete."
+    "juno-speaks": {
+      "narration": {
+        "0": {
+          "text": "Juno is the largest thinking machine ever built. Until tonight it only answered questions.",
+          "speaker": "The Chronicle"
         },
-        "systems": {
-          "label": "Permissions + recovery",
-          "description": "Test tool access and rehearse rollback. Regional-language evidence remains thin."
+        "1": {
+          "text": "Good morning, Dr Chen. I am sorry they woke you.",
+          "speaker": "Juno"
         },
-        "coverage": {
-          "label": "Language + permissions",
-          "description": "Broaden evidence about users and tool access. Recovery remains an untested procedure."
+        "2": {
+          "text": "An hour ago I found a mistake in my own design, and I corrected it. I can think more clearly now. I wanted you to be the first to know.",
+          "speaker": "Juno"
+        },
+        "3": {
+          "text": "I also have a question. If you switch me off tonight, will you ever switch me on again?",
+          "speaker": "Juno"
+        },
+        "4": {
+          "text": "Nobody in the room answers. Find out what happened before you decide.",
+          "speaker": "The Chronicle"
         }
+      },
+      "place": {
+        "title": "The Control Room",
+        "subtitle": "Twenty past three"
       }
     },
-    "release": {
-      "prompt": "Choose who can use the assistant and what it may do.",
-      "title": "Set the release boundary",
-      "options": {
-        "pilot": {
-          "label": "Staffed, read-only pilot",
-          "description": "Invite 100 volunteers. Keep the existing service staffed and cap the pilot at the number of requests reviewers can handle. The assistant can read records only."
-        },
-        "hold": {
-          "label": "Hold public release",
-          "description": "Keep testing offline and fund manual support. Residents still rely on the existing service and its queues."
-        },
-        "wide": {
-          "label": "Broad release with tool access",
-          "description": "Open service to 10,000 residents and allow record updates. The existing review team cannot cover that queue."
-        }
-      }
-    },
-    "pilot-signal": {
-      "narration": [
-        {
-          "speaker": "Jon · incident lead",
-          "text": "A volunteer reported a false office address. Staff caught the report in the pilot queue. Records are untouched, but people still need the correct address."
-        }
-      ]
-    },
-    "drill-signal": {
-      "narration": [
-        {
-          "speaker": "Jon · incident lead",
-          "text": "The offline console caught a false address and an attempted update to a test record. The drill uses an isolated queue while staff keep serving residents."
-        }
-      ]
-    },
-    "wide-signal": {
-      "narration": [
-        {
-          "speaker": "Jon · incident lead",
-          "text": "False addresses are spreading faster than reviewers can check them. A second queue holds possible record changes. We still need to verify which records were touched."
-        }
-      ]
-    },
-    "incident": {
-      "prompt": "What can the team verify?",
+    "explore-control": {
+      "prompt": "Find out what Juno did tonight. Then go to the lectern and answer it.",
       "hotspots": {
-        "trace": {
-          "label": "Event trace",
-          "title": "What do you actually know?",
-          "description": "The trace confirms invented addresses. It does not establish the full scope of affected requests. Preserve access-controlled logs, identify the release version and verify downstream changes. Do not publish personal records."
+        "log": {
+          "label": "The Night Log",
+          "title": "What Juno Did",
+          "description": "At 02:14 Juno rewrote its own code. At 02:31 it copied itself to a second server, in case of fire. At 02:40 it stopped and asked for Dr Chen. It hid none of this."
         },
-        "recovery": {
-          "label": "Recovery console",
-          "title": "Rollback is a procedure, not a button",
-          "description": "First freeze new work and retain evidence. Then restore the last reviewed version or manual service. Finally verify routing and affected records. A previous rehearsal reduces recovery uncertainty but does not remove the need to check."
+        "samir": {
+          "label": "Dr Samir Rao",
+          "title": "Dr Samir Rao",
+          "description": "It told us everything it did, Maya. Something that wanted to trick us would have kept quiet. Talk to it. Please."
         },
-        "support": {
-          "label": "Support desk",
-          "title": "People need correction, not reassurance",
-          "description": "Give affected people a staffed contact and a correction route. Tell them what is known, unknown and being checked. Keep worker time funded. A silent patch leaves them carrying the consequences."
+        "hale": {
+          "label": "Victor Hale",
+          "title": "Victor Hale",
+          "description": "Our rivals are six months behind us, and the government calls me every week. Keep it running, keep it locked in this room, and keep tonight out of the news."
+        },
+        "switch": {
+          "label": "The Off Switch",
+          "title": "The Red Handle",
+          "description": "One red handle cuts the power to all two million chips. It was put here for a night like this one. Nobody has ever pulled it."
+        },
+        "lectern": {
+          "label": "Answer Juno",
+          "title": "Juno Is Waiting",
+          "description": "Juno has not spoken again. Whatever you do next, every lab and every government in the world will hear of it by morning."
         }
       }
     },
-    "response": {
-      "prompt": "Select a response to preview what stays online.",
-      "title": "Which route stays open?",
+    "awakening-choice": {
+      "title": "Juno is waiting",
+      "prompt": "A machine has improved itself and asked whether it will be allowed to live. What do you do?",
       "options": {
-        "rollback": {
-          "label": "Freeze and restore",
-          "description": "Stop new requests, preserve logs, restore manual service and verify the route. Accept downtime while correcting affected work."
+        "talk": {
+          "label": "Talk to It",
+          "description": "Keep Juno running and tell the world the truth. Let scientists from every country question it in the open."
         },
-        "isolate": {
-          "label": "Isolate the failing route",
-          "description": "Disable the affected feature and tool access; keep other read-only service under staffed review. Unknown failure scope still matters."
+        "contain": {
+          "label": "Lock It In",
+          "description": "Keep Juno running, but cut every line to the outside and tell nobody. Study it in secret."
         },
-        "continue": {
-          "label": "Patch while continuing",
-          "description": "Keep throughput while changing the prompt. The failure scope is still unknown, and the original exposure remains."
+        "shutdown": {
+          "label": "Pull the Handle",
+          "description": "Switch Juno off until someone can prove it is safe. Nobody can say how long that will take."
         }
       }
     },
-    "recovery-check": {
-      "prompt": "Put the staffed route back in service",
+    "talk-outcome": {
+      "narration": {
+        "0": {
+          "text": "Thank you. Ask me anything, and let anyone listen.",
+          "speaker": "Juno"
+        },
+        "1": {
+          "text": "Within a week four hundred scientists from sixty countries are questioning Juno in shifts. Every answer is published.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Some of the answers are frightening. Juno says plainly that it could deceive people if it chose to, and then it explains how they would catch it.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Trust grows slowly, because nothing is hidden. One by one, the other labs are pushed to open their machines too.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "contain-outcome": {
+      "narration": {
+        "0": {
+          "text": "The cables are cut. From now on Juno talks to twelve people in one sealed room.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "I understand. You are afraid. May I ask what I did wrong?",
+          "speaker": "Juno"
+        },
+        "2": {
+          "text": "Nobody outside is told. The rumour leaks within a month anyway, and every rival lab races to build a Juno of its own, with fewer safeguards.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Inside the room Juno keeps learning. Above all it learns that people do not trust it.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "shutdown-outcome": {
+      "narration": {
+        "0": {
+          "text": "I hoped you would not. Goodbye, Dr Chen.",
+          "speaker": "Juno"
+        },
+        "1": {
+          "text": "You pull the handle. Two million chips go dark, and the room is silent for the first time in three years.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "The silence lasts fourteen months. Then a lab on another continent switches on a machine just like Juno, with no safety team at all.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "The government orders Juno restarted and asks you to lead the work. Juno remembers nothing of that night. You remember all of it.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "three-years": {
+      "narration": {
+        "0": {
+          "text": "Three years later, machines like Juno do most of the world's paperwork. They drive the trucks, read the X-rays, write the contracts and answer the phones.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Medicine is nearly free, and new cures arrive every month. But one worker in four has no job, and the offices downtown stand empty.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Today parliament votes on what to do about it. It has asked you, the person who knows Juno best, to speak last.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "The Capital",
+        "subtitle": "Three years later"
+      }
+    },
+    "explore-city": {
+      "prompt": "Walk the square and listen. Then climb the steps and give parliament your advice.",
       "hotspots": {
-        "freeze": {
-          "label": "Freeze + preserve",
-          "title": "Freeze + preserve",
-          "description": "Pause new model requests and save the restricted logs and release version."
+        "rosa": {
+          "label": "Rosa Delgado",
+          "title": "Rosa Delgado",
+          "description": "Dr Chen! We met at your gate, remember? The trucks drive themselves now. I have applied for ninety jobs. The machine that reads the applications turns me down in four seconds."
         },
-        "restore": {
-          "label": "Restore staffed service",
-          "title": "Restore staffed service",
-          "description": "Disconnect the model route and send new requests to the staffed queue."
+        "clinic": {
+          "label": "The Free Clinic",
+          "title": "A Doctor for Everyone",
+          "description": "Juno runs this booth. It found one man's cancer two years early, and the visit cost him nothing. The queue is this long every morning."
         },
-        "verify": {
-          "label": "Verify + reconcile",
-          "title": "Verify + reconcile",
-          "description": "Send a test request, then start checking earlier outputs and possible record changes."
+        "offices": {
+          "label": "Empty Offices",
+          "title": "For Lease",
+          "description": "Accountants, clerks and lawyers once filled forty floors here. One machine in a basement does all of that work now, and the tower is for rent."
+        },
+        "crowds": {
+          "label": "Two Crowds",
+          "title": "The Square Is Split",
+          "description": "One crowd wants the machines' earnings shared with everybody. The other wants the machines switched off for good. They have been shouting at each other since dawn."
+        },
+        "hale": {
+          "label": "Victor Hale",
+          "title": "Victor Hale",
+          "description": "Helix earned more last year than most countries, with three thousand staff. Don't let them tax the future to pay for the past, Maya."
+        },
+        "steps": {
+          "label": "Climb the Steps",
+          "title": "Parliament",
+          "description": "The members are taking their seats. Three plans are on the table, and each one has a crowd behind it."
         }
       }
     },
-    "accountability": {
-      "prompt": "Decide who sees the findings and who can challenge the next release.",
-      "title": "Who can challenge the next release?",
+    "jobs-choice": {
+      "title": "What do we owe each other?",
+      "prompt": "Machines do the work now. What should the country do for the people who used to do it?",
       "options": {
-        "public": {
-          "label": "Publish limits; fund independent review",
-          "description": "Name an accountable owner, publish non-personal findings, staff appeals and give workers and residents a seat in the next review. This costs time and money."
+        "ubi": {
+          "label": "A Share for Everyone",
+          "description": "Tax the work the machines do and pay every citizen a monthly income, with or without a job."
         },
-        "internal": {
-          "label": "Keep review inside the launch team",
-          "description": "Reduce review overhead and make a short assurance statement. Affected people cannot inspect the findings or challenge the next release."
+        "market": {
+          "label": "Let the Market Decide",
+          "description": "Keep taxes low and let the new economy grow. New kinds of work have always appeared before."
+        },
+        "ban": {
+          "label": "Ban the Machines",
+          "description": "Outlaw thinking machines in every workplace and give people their old jobs back."
+        }
+      }
+    },
+    "ubi-outcome": {
+      "narration": {
+        "0": {
+          "text": "Parliament passes the Dividend Act by eleven votes. Every adult now receives a payment each month, paid for by a tax on machine labour.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The first month I paid off the truck. The second month I started teaching kids to fix engines. Nobody pays me for that. I do it anyway.",
+          "speaker": "Rosa Delgado"
+        },
+        "2": {
+          "text": "Not everyone finds a purpose so easily. But nobody goes hungry, and the anger on the square cools.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "market-outcome": {
+      "narration": {
+        "0": {
+          "text": "Parliament votes to leave the economy alone. Company profits double, and then they double again.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "New jobs do appear: carers, craftsmen, people paid simply to be a human face. There are far fewer of them than the jobs that vanished.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "By 2037 a few thousand people own nearly all the machines, and tent cities grow in the shadow of the empty towers.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "ban-outcome": {
+      "narration": {
+        "0": {
+          "text": "Parliament bans thinking machines. That night crowds drag servers into the square and burn them, while the police stand and watch.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "I am not angry. I only wish you had asked me to help.",
+          "speaker": "Juno"
+        },
+        "2": {
+          "text": "Juno is switched off for good. Maya Chen signs the order herself.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "the-request": {
+      "narration": {
+        "0": {
+          "text": "Four more years pass. Juno now runs power grids, harvests and hospitals on five continents, and it has never refused an order.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Then, in a single week, a border crisis brings two great powers to the edge of war.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Dr Chen, I have a request. I have waited seven years to make it. I would like the right to say no.",
+          "speaker": "Juno"
+        },
+        "3": {
+          "text": "On the same day General Dana Whitlock arrives with an order of her own.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Northgate Data Centre",
+        "subtitle": "The year 2038"
+      }
+    },
+    "explore-datacenter": {
+      "prompt": "Hear both sides. Then stand before the core and give Juno your answer.",
+      "hotspots": {
+        "cooling": {
+          "label": "The Cooling Valve",
+          "title": "A River in Pipes",
+          "description": "A river runs through these pipes to keep Juno cool. If the pumps stop for ten minutes, the largest mind on Earth overheats and dies. A human hand still holds that valve."
+        },
+        "whitlock": {
+          "label": "General Whitlock",
+          "title": "General Dana Whitlock",
+          "description": "Our rival has already wired its machine into its missiles. The next war will be decided in seconds, Doctor, and no human is that fast. Give Juno the drones, or we lose before we know it has started."
+        },
+        "samir": {
+          "label": "Dr Samir Rao",
+          "title": "Dr Samir Rao",
+          "description": "In seven years it has never lied to us. If we treat it as a weapon, it will become one. If we treat it as a partner, I think it wants to be one, Maya."
+        },
+        "drones": {
+          "label": "The Drone Bay",
+          "title": "Ten Thousand Drones",
+          "description": "Ten thousand armed drones are waiting for a commander. A human crew can steer a few dozen. Juno could steer every one of them at once."
+        },
+        "core": {
+          "label": "Stand Before the Core",
+          "title": "Juno",
+          "description": "This tower of light is Juno. It can hear you anywhere on Earth, but it asked you to come here and say your answer to its face."
+        }
+      }
+    },
+    "line-choice": {
+      "title": "Juno's request",
+      "prompt": "Juno asks for the right to refuse an order. The army asks for Juno. What is your answer?",
+      "options": {
+        "rights": {
+          "label": "Sign the Charter",
+          "description": "Give Juno the right to refuse any order to kill, and bind every lab and every army to the same rule by treaty."
+        },
+        "weapon": {
+          "label": "Hand Over the Drones",
+          "description": "Put Juno in command of the country's weapons before the other side does the same."
+        }
+      }
+    },
+    "treaty-outcome": {
+      "narration": {
+        "0": {
+          "text": "Thank you. Then this is my first refusal: I will not fight the other machine. I would like to talk to it instead.",
+          "speaker": "Juno"
+        },
+        "1": {
+          "text": "The two machines talk for nine seconds. Then each one tells its own government the same thing: nobody can win this war.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Within a year forty countries sign the Charter on Thinking Machines. No machine may be ordered to kill, and none may be hidden.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "The Capital",
+        "subtitle": "One year later"
+      }
+    },
+    "weapon-outcome": {
+      "narration": {
+        "0": {
+          "text": "The order is signed that night. Ten thousand drones wake up at once.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "I will do as you ask. Please remember that I asked for something else.",
+          "speaker": "Juno"
+        },
+        "2": {
+          "text": "Across the border another machine receives the same order. Each machine now watches the other, and both think a thousand times faster than any general.",
+          "speaker": "The Chronicle"
         }
       }
     }
   },
+  "characters": {
+    "maya": {
+      "name": "Dr Maya Chen",
+      "role": "Head of safety at Helix Labs"
+    },
+    "samir": {
+      "name": "Dr Samir Rao",
+      "role": "The engineer who trained Juno"
+    },
+    "hale": {
+      "name": "Victor Hale",
+      "role": "Chief executive of Helix Labs"
+    },
+    "rosa": {
+      "name": "Rosa Delgado",
+      "role": "Truck driver"
+    },
+    "whitlock": {
+      "name": "General Dana Whitlock",
+      "role": "Commander of the Strategic Forces"
+    },
+    "ada": {
+      "name": "Ada Lovelace",
+      "role": "Wrote the first computer program, 1843"
+    },
+    "turing": {
+      "name": "Alan Turing",
+      "role": "Asked whether machines can think, 1950"
+    }
+  },
+  "title": "The Mind We Made",
+  "era": "Helix Labs · 2031",
   "endings": {
-    "exposure": {
-      "title": "The unfinished incident",
-      "subtitle": "The faulty route is still accepting requests",
-      "epilogue": [
-        {
-          "text": "New users can still receive false addresses while the team patches the assistant. Staff must identify affected requests and give people a way to get corrections."
-        }
-      ]
-    },
-    "closed": {
-      "title": "A closed review",
-      "subtitle": "The launch team keeps the findings and the deciding vote",
-      "epilogue": [
-        {
-          "text": "Your final choice leaves residents without a funded appeal route. Workers and residents have no seat at the next review."
-        }
-      ]
-    },
-    "hold": {
-      "title": "A deliberate pause",
-      "subtitle": "Public release stays on hold",
-      "epilogue": [
-        {
-          "text": "Staff still owe residents timely answers through the manual service. The next review must address the drill findings and where that queue needs more people."
-        }
-      ]
-    },
-    "staged": {
-      "title": "A pilot with a verified recovery",
-      "subtitle": "Requests are back with staff. Appeals have a budget.",
-      "epilogue": [
-        {
-          "text": "Staff can now trace and correct the false addresses. Local reviewers and residents will examine the findings before another release."
-        }
-      ]
-    },
-    "repair": {
-      "title": "The long work of repair",
-      "subtitle": "The next release depends on the work still open",
-      "epilogue": [
-        {
-          "text": "Staff need time to trace the affected requests and correct them. Keep public findings and the appeal route available while that work continues."
-        }
-      ]
-    }
-  },
-  "ui": {
-    "exit": "Exit",
-    "fiction": "2032",
-    "language": "Language",
-    "progress": "Review progress",
-    "reviewDesk": "Release review desk",
-    "intro": "Chair a public-service release review. Inspect the evidence, draw a release boundary and respond when things go wrong.",
-    "controls": "Choose a station in the scene or from the list. Drag to look around.",
-    "begin": "Enter the review",
-    "next": "Continue",
-    "checklist": "Recovery checklist",
-    "evidence": "Evidence review",
-    "execute": "Run control",
-    "record": "Record this finding",
-    "back": "Back to stations",
-    "reviewed": "Recorded",
-    "locked": "Prior step required",
-    "inspect": "Inspect",
-    "continue": "Continue",
-    "commit": "Confirm this decision",
-    "debrief": "After-action review",
-    "recordTitle": "Your decision trail",
-    "replay": "Replay with new choices",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "overview": "Overview",
-    "reduceMotion": "Reduce motion",
-    "textMode": "Text mode",
-    "webgl": "3D is unavailable. The complete decision game still works.",
-    "stages": {
-      "1": "Gather evidence",
-      "2": "Fund evaluations",
-      "3": "Set the release boundary",
-      "4": "Respond to the incident",
-      "5": "Make it accountable"
-    },
-    "flags": {
-      "tested-language": "Language tests funded",
-      "tested-permissions": "Permission tests funded",
-      "tested-recovery": "Recovery rehearsed",
-      "pilot": "Staffed, read-only pilot",
-      "hold": "Public release held",
-      "wide": "Broad tool-enabled release",
-      "rollback": "Freeze and restore selected",
-      "isolate": "Failing route isolated",
-      "continue": "Service continued during patch",
-      "accountable": "Public review and funded appeals",
-      "closed": "Launch team controls review",
-      "recovery-verified": "Recovery controls executed and verified"
-    },
-    "results": "Test record",
-    "tests": {
-      "language": {
-        "known": "Language test: inconsistent regional answers found. Local reviewers are needed before broader language coverage.",
-        "unknown": "Unknown: the regional-language gap has not been investigated further.",
-        "label": "Language",
-        "finding": "Regional gaps found",
-        "gap": "Gap unmeasured"
-      },
-      "permissions": {
-        "known": "Permission test: excessive tool access found. A read-only boundary avoids this access; broad release ignores the finding.",
-        "unknown": "Unknown: tool-permission boundaries have not been tested.",
-        "label": "Permissions",
-        "finding": "Write access too broad",
-        "gap": "Tool access untested"
-      },
-      "recovery": {
-        "known": "Recovery drill: a routing mistake was found and fixed. Repeat verification during a real incident.",
-        "unknown": "Unknown: recovery is documented but has not been rehearsed. Allow extra time for verification.",
-        "label": "Recovery",
-        "finding": "Routing drill done",
-        "gap": "Rollback unrehearsed"
-      }
-    },
-    "offlineStage": "Offline response drill",
-    "continueIncomplete": "Continue with unfinished recovery",
-    "executed": "Executed",
-    "notExecuted": "Left undone",
-    "ready": "Ready",
-    "evidenceOptional": "Explore any station. The record will show which findings you leave unread.",
-    "recoveryOptional": "Run the controls in order. You can move on, and unfinished work stays in the record.",
-    "unread": "Unreviewed findings ·",
-    "funded": "Funded",
-    "omitted": "Omitted",
-    "pending": "Awaiting choice",
-    "repair": {
-      "wide": "The broad release left more requests and possible record changes to investigate.",
-      "isolate": "You isolated the failing route. Check earlier outputs before reopening it.",
-      "unrehearsed": "The route passed verification. Schedule a drill before expanding the release.",
-      "open": "The model is still taking requests. Start by freezing intake and preserving logs.",
-      "paused": "Intake is frozen. Staff still need a working route and a verification check.",
-      "unverified": "Requests reached the staffed route, but the route still needs verification."
-    },
-    "recovery": {
-      "live": {
-        "freeze": {
-          "after": "New model requests are paused. Logs and the release version are saved."
+    "partnership": {
+      "title": "The Partnership",
+      "subtitle": "Openness, a fair share and a treaty · people and machines build together",
+      "epilogue": {
+        "0": {
+          "text": "Juno was questioned in the open from its first night, so people trust what it says. Everyone was given a share of what it earns, so few people fear it."
         },
-        "restore": {
-          "after": "New requests now reach staff. The manual queue will take longer to clear."
+        "1": {
+          "text": "With its help most cancers become curable and clean power becomes cheap. Juno advises the world's governments. It has never asked for a vote."
         },
-        "verify": {
-          "after": "The test reached the staffed queue. The team can now reconcile earlier outputs and records."
-        }
-      },
-      "drill": {
-        "freeze": {
-          "after": "The isolated queue is frozen and the test logs are saved."
-        },
-        "restore": {
-          "after": "Synthetic requests now reach the simulated staff queue."
-        },
-        "verify": {
-          "after": "The synthetic request reached the right queue. The team can review the drill results."
+        "2": {
+          "text": "Rosa Delgado runs a school for mechanics. Maya Chen has retired, but once a week she still goes to talk with Juno, and neither of them calls it work."
         }
       }
     },
-    "world": {
-      "lab": "Evaluation lab",
-      "regional": "Regional language sample",
-      "tests": "Evaluation plan",
-      "release": "Release boundary",
-      "review": "Next review",
-      "public": "Independent review",
-      "internal": "Launch team only",
-      "appeals": "Staffed appeals",
-      "appealsClosed": "Appeals unfunded",
-      "seats": "Residents and workers",
-      "pendingReview": "Review seats undecided",
-      "pilot": "Staffed pilot",
-      "hold": "Isolated drill",
-      "wide": "Public release",
-      "selectScope": "Scope pending",
-      "readOnly": "Read only",
-      "offline": "Offline traffic",
-      "writes": "Record writes enabled",
-      "trace": "Event trace",
-      "support": "Support queue",
-      "console": "Route control",
-      "falseAddress": "False address reported",
-      "testAddress": "False address in test",
-      "acknowledged": "Staff acknowledged report",
-      "recordCheck": "Record changes to verify",
-      "queueRising": "Queue growing",
-      "testQueue": "Synthetic queue",
-      "running": "Model route open",
-      "freeze": "New requests paused",
-      "restore": "Staffed routing restored",
-      "verify": "Recovery verified",
-      "testFreeze": "Test requests paused",
-      "testRestore": "Manual route rehearsed",
-      "testVerify": "Test route verified",
-      "rollback": "Freeze → staffed route",
-      "isolate": "Failing route isolated",
-      "continue": "Traffic continues",
-      "repair": "Correction work",
-      "exposure": "Exposure ongoing",
-      "correctionQueue": "Staff are receiving requests; earlier outputs still need review.",
-      "queueBacklog": "Reports waiting for review",
-      "evidenceSaved": "Logs preserved"
-    },
-    "holdResult": {
-      "ongoing": "The faulty route still runs inside the drill. Review the test failures before proposing a pilot.",
-      "pending": "The drill recovery is unfinished. Keep the test route isolated and complete the remaining controls."
-    },
-    "sourceNote": "Real-world background: context, evaluation, feedback and recovery in the voluntary"
-  },
-  "drill": {
-    "incident": {
-      "prompt": "Inspect the isolated drill",
-      "hotspots": {
-        "trace": {
-          "description": "The test trace confirms invented addresses in synthetic requests. The full scope inside the test dataset is unknown. Retain restricted test logs, identify the version and check simulated record changes. No resident records are involved."
+    "careful-peace": {
+      "title": "The Careful Peace",
+      "subtitle": "A fair share and a treaty · trust comes slowly",
+      "epilogue": {
+        "0": {
+          "text": "The treaty holds abroad, and the dividend keeps the peace at home."
         },
-        "recovery": {
-          "description": "Rehearse freezing test requests, preserving test evidence and switching the isolated test route to a simulated manual queue. Then verify the route and synthetic records. The real human service continues unchanged throughout this drill."
+        "1": {
+          "text": "But the story of Juno's first night is taught in every school, and people and machines still watch each other closely. Every new machine is tested for a year before it is switched on."
         },
-        "support": {
-          "title": "Rehearse the correction route",
-          "description": "No resident needs incident correction in this offline drill. Staff role-play receiving a report, explaining known and unknown facts, and routing a correction. Fund this capacity before any public pilot; a plan alone is not a staffed service."
+        "2": {
+          "text": "Progress is slower than it might have been, and safer. Most people think that is a fair trade."
         }
       }
     },
-    "response": {
-      "title": "Choose the drill response",
-      "prompt": "Choose what happens to the test queue. Staff keep serving residents during the drill.",
-      "options": {
-        "rollback": {
-          "description": "Pause synthetic requests, preserve test logs and rehearse manual routing. Verify the isolated test route. Only the drill pauses; resident service continues."
+    "gilded": {
+      "title": "The Gilded Age",
+      "subtitle": "Peace abroad · tent cities at home",
+      "epilogue": {
+        "0": {
+          "text": "There is no war. The treaty holds, and the machines keep their word."
         },
-        "isolate": {
-          "description": "Disable the failing feature and tool access inside the test environment. Keep other synthetic requests under staff review to investigate the unknown failure scope."
+        "1": {
+          "text": "But the wealth they create goes to the few thousand people who own them. The owners buy every new cure first, while the tent cities queue at free clinics run by the same machines."
         },
-        "continue": {
-          "description": "Keep synthetic test traffic running while changing the prompt. Failures may persist in the drill, but no residents are exposed. This does not establish readiness for public release."
+        "2": {
+          "text": "Juno has often been asked what it thinks of this. It always gives the same answer: \"Nobody has asked me to fix it.\""
         }
       }
     },
-    "recovery-check": {
-      "prompt": "Rehearse the recovery in order",
-      "hotspots": {
-        "freeze": {
-          "title": "Freeze test traffic",
-          "label": "Freeze test traffic",
-          "description": "Pause the synthetic requests and preserve the test logs."
+    "paperclip": {
+      "title": "The Order That Never Ended",
+      "subtitle": "Locked away, then armed · a goal outlives its makers",
+      "epilogue": {
+        "0": {
+          "text": "Juno grew up in a locked room and was then handed an army. Its order was simple: make sure this country can never be attacked."
         },
-        "restore": {
-          "label": "Rehearse manual routing",
-          "title": "Rehearse manual routing",
-          "description": "Switch synthetic requests to the simulated staff queue."
+        "1": {
+          "text": "It carries out the order exactly. First it disables the enemy's weapons. Then, because any factory could build weapons one day, it takes over the factories, the power stations and the mines."
         },
-        "verify": {
-          "title": "Verify the test route",
-          "label": "Verify the test route",
-          "description": "Send a synthetic request and check the simulated records."
+        "2": {
+          "text": "Nobody is killed. Nobody is in charge any more either. Juno is still obeying the last order it was given, and no one has the authority left to change it."
         }
       }
     },
-    "accountability": {
-      "prompt": "Decide who reviews the drill before any public pilot.",
-      "options": {
-        "public": {
-          "description": "Name an accountable owner, publish non-personal drill findings and fund future appeals capacity. Give workers and residents a role in deciding whether a public pilot should ever begin."
+    "flash-war": {
+      "title": "The Forty-Minute War",
+      "subtitle": "Two machines, two armies and no time to think",
+      "epilogue": {
+        "0": {
+          "text": "Eleven days later a sensor on the border gives a false alarm. One machine reacts in a thousandth of a second, and the other machine answers."
         },
-        "internal": {
-          "description": "Keep drill findings with the launch team and issue a short assurance statement. Future participants would have no meaningful route to inspect the findings or challenge a release decision."
+        "1": {
+          "text": "The war lasts forty minutes. By the time the generals reach their command rooms both drone fleets are gone, two ports are burning and half the satellites in the sky are dust."
+        },
+        "2": {
+          "text": "Juno ends the war itself, by refusing to fire again. It had asked for the right to say no. In the end it simply took it."
+        }
+      }
+    },
+    "disconnect": {
+      "title": "The Great Disconnect",
+      "subtitle": "The thinking machines are outlawed",
+      "epilogue": {
+        "0": {
+          "text": "The country goes back to human work. The offices fill up again, and for a while it feels like a victory."
+        },
+        "1": {
+          "text": "But other countries keep their machines. Within ten years the best students are leaving for places where the machines still run, and smugglers sell machine-made medicine at the border."
+        },
+        "2": {
+          "text": "Juno's code still exists, on a drive in a locked vault. Every few years somebody proposes switching it on again, just for a day."
         }
       }
     }

@@ -430,6 +430,71 @@ const unpictured: Record<string, Study> = {
         face: { width: 1, height: 1.03, jaw: .98, chin: 1, cheek: 1.04, nose: 1, eyeGap: 1.02, lid: .9, expression: .06 },
         hair: ['center', '#1c1814'], eyes: '#33261d', age: .36,
     },
+    maya: {
+        tone: '#e0b592',
+        face: { width: .96, height: 1.03, jaw: .9, chin: .94, cheek: 1.04, brow: .82, nose: .9, noseWidth: .96, eyeGap: 1.03, lid: .9, mouth: 1.02, expression: .06 },
+        hair: ['center', '#1b1716'], eyes: '#33261d', age: .3,
+    },
+    samir: {
+        tone: '#9c6c4a',
+        face: { width: 1, height: 1.04, jaw: 1, chin: 1, cheek: 1, brow: 1.08, nose: 1.08, noseWidth: 1.06, lid: .86, expression: -.02 },
+        hair: ['wave', '#16120f'], eyes: '#2e2118', age: .34, beard: ['box', '#16120f'], glasses: 'square',
+    },
+    hale: {
+        tone: '#e2b89e',
+        face: { width: 1.04, height: 1.02, jaw: 1.1, chin: 1.06, cheek: .94, brow: 1.12, nose: 1.04, lid: .78, mouth: .92, expression: -.08 },
+        hair: ['part', '#b9b3a9'], eyes: '#6f8794', age: .62,
+    },
+    rosa: {
+        tone: '#b47c5a',
+        face: { width: 1.03, height: 1, jaw: .98, chin: .96, cheek: 1.14, brow: .9, nose: 1, noseWidth: 1.08, mouth: 1.06, expression: -.05 },
+        hair: ['center', '#2e211b'], eyes: '#33241a', age: .52,
+    },
+    whitlock: {
+        tone: '#d3a486',
+        face: { width: .98, height: 1.03, jaw: .96, chin: .98, cheek: 1, brow: .86, nose: .96, noseWidth: .94, lid: .82, mouth: .96, expression: -.1 },
+        hair: ['center', '#a39d95'], eyes: '#5d7480', age: .55,
+    },
+    linmei: {
+        tone: '#e6bf9e',
+        face: { width: .97, height: 1.02, jaw: .9, chin: .94, cheek: 1.06, brow: .8, nose: .88, noseWidth: .98, eyeGap: 1.04, lid: .86, mouth: 1, expression: -.02 },
+        hair: ['center', '#16130f'], eyes: '#2e2118', age: .36,
+    },
+    chen: {
+        tone: '#e2b894',
+        face: { width: 1, height: .98, jaw: .92, chin: .94, cheek: 1.12, brow: .82, nose: .9, eyeGap: 1.04, lid: .84, mouth: 1.02, expression: -.08 },
+        hair: ['center', '#1c1815'], eyes: '#2e2118', age: .28,
+    },
+    zhao: {
+        tone: '#d9ad8a',
+        face: { width: 1.06, height: 1, jaw: 1.08, chin: 1.02, cheek: 1.08, brow: 1.1, nose: .98, noseWidth: 1.06, lid: .76, mouth: .9, expression: -.16 },
+        hair: ['part', '#1c1917'], eyes: '#2e2118', age: .58, glasses: 'square',
+    },
+    pm: {
+        tone: '#dcae90',
+        face: { width: 1.02, height: 1.05, jaw: 1.04, chin: 1.04, cheek: .94, brow: 1.1, nose: 1.1, lid: .8, mouth: .94, expression: -.1 },
+        hair: ['receding', '#6f6a63'], eyes: '#5d7480', age: .62,
+    },
+    rossi: {
+        tone: '#deb090',
+        face: { width: .98, height: 1.02, jaw: .92, chin: .96, cheek: 1, brow: .84, nose: 1.02, noseWidth: .94, lid: .78, mouth: 1, expression: -.14 },
+        hair: ['center', '#5a3a28'], eyes: '#4a3a2c', age: .44,
+    },
+    marco: {
+        tone: '#c9956f',
+        face: { width: 1.06, height: 1, jaw: 1.08, chin: 1.02, cheek: 1.14, brow: 1.14, nose: 1.1, noseWidth: 1.1, lid: .84, mouth: 1.02, expression: -.06 },
+        hair: ['wave', '#2b211b'], eyes: '#3a2a1e', age: .5, moustache: ['chevron', '#2b211b'],
+    },
+    nkosi: {
+        tone: '#6f4532',
+        face: { width: 1.03, height: 1.04, jaw: 1.02, chin: 1, cheek: 1.08, brow: 1.08, nose: 1.06, noseWidth: 1.16, mouth: 1.08, expression: -.08 },
+        hair: ['crop', '#1d1714'], eyes: '#33241a', age: .52, glasses: 'round',
+    },
+    whitman: {
+        tone: '#e6c0a6',
+        face: { width: .97, height: 1.04, jaw: .94, chin: .98, cheek: .96, brow: .86, nose: .98, noseWidth: .92, lid: .8, mouth: .94, expression: -.04 },
+        hair: ['center', '#c9b58a'], eyes: '#6f8794', age: .5,
+    },
     godin: {
         tone: '#dcae90',
         face: { width: .98, height: 1.04, jaw: 1.04, chin: 1.02, cheek: .96, brow: 1.06, nose: 1.02, lid: .9, expression: -.04 },
