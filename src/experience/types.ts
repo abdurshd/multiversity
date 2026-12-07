@@ -49,6 +49,8 @@ export interface Hotspot {
     closeUp?: CameraShot;
     /** Clicking this hotspot advances the story to `next` beat. */
     advancesTo?: string;
+    /** Character id who says the description (talking to a person, not reading a sign). */
+    speaker?: string;
     effects?: StatEffects;
 }
 
@@ -65,6 +67,8 @@ export interface ExperienceChoice {
     next: string;
     /** This is the road real history took (drives the Ghost of History cues). */
     historical?: boolean;
+    /** Character id who argues for this option; the camera turns to them when it is picked. */
+    speaker?: string;
 }
 
 // ─── Battle ────────────────────────────────────────────────────────────────
@@ -185,7 +189,8 @@ export interface BattleConfig {
 // ─── Characters (real historical people as stylized 3D figures) ────────────
 
 /** Silhouette + headwear preset for a hero figure. */
-export type CharacterOutfit = 'emir' | 'prince' | 'scholar' | 'general' | 'colonial-general' | 'statesman' | 'king' | 'queen' | 'napoleonic' | 'stovepipe' | 'frock-coat' | 'civil-war-general' | 'pickelhaube' | 'plumed-helmet' | 'homburg' | 'peaked-cap' | 'beret';
+export type CharacterOutfit = 'emir' | 'prince' | 'scholar' | 'general' | 'colonial-general' | 'statesman' | 'king' | 'queen' | 'napoleonic' | 'stovepipe' | 'frock-coat' | 'civil-war-general' | 'pickelhaube' | 'plumed-helmet' | 'homburg' | 'peaked-cap' | 'beret'
+    | 'suit' | 'labcoat' | 'scrubs' | 'jumpsuit' | 'casual' | 'fatigues';
 export type CharacterPose = 'idle' | 'command' | 'think';
 
 export interface CharacterDef {
@@ -220,11 +225,31 @@ export interface CastPlacement {
 
 // ─── Beats (story graph nodes) ─────────────────────────────────────────────
 
+/** Where and when a scene happens: shown as a title card when it changes. */
+export interface PlaceCard {
+    title: string;
+    subtitle?: string;
+}
+
+/** A scene the player walks through as one of the characters. */
+export interface WalkZone {
+    /** Character the player steers. */
+    player: string;
+    start: Vec3;
+    /** Rotation around Y in radians (0 = facing +Z). */
+    facing?: number;
+    /** Walkable rectangle: [minX, maxX, minZ, maxZ]. */
+    bounds: [number, number, number, number];
+    /** Solid circles to walk around: [x, z, radius]. */
+    blocks?: [number, number, number][];
+}
+
 export interface CinematicBeat {
     /** Historical figures standing in the scene. */
     cast?: CastPlacement[];
     kind: 'cinematic';
     id: string;
+    place?: PlaceCard;
     shots: CameraShot[];
     narration: NarrationLine[];
     /** Scene environment for this beat. */
@@ -237,6 +262,9 @@ export interface ExploreBeat {
     cast?: CastPlacement[];
     kind: 'explore';
     id: string;
+    place?: PlaceCard;
+    /** Present: the player walks the scene. Absent: fixed camera with landmark buttons. */
+    walk?: WalkZone;
     environment: EnvironmentId;
     prompt: string;
     hotspots: Hotspot[];
@@ -249,6 +277,7 @@ export interface ChoiceBeat {
     cast?: CastPlacement[];
     kind: 'choice';
     id: string;
+    place?: PlaceCard;
     environment: EnvironmentId;
     title: string;
     prompt: string;
@@ -259,6 +288,7 @@ export interface ChoiceBeat {
 export interface BattleBeat {
     kind: 'battle';
     id: string;
+    place?: PlaceCard;
     environment: EnvironmentId;
     battle: BattleConfig;
 }

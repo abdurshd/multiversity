@@ -103,6 +103,15 @@ export function localizeScript(script: ExperienceScript, t: TFunction): Experien
     };
 
     const localizeBeat = (beat: Beat): Beat => {
+        const placed = localizeBeatText(beat);
+        if (placed.kind === 'ending' || !placed.place) return placed;
+        const base = `beats.${beat.id}.place`;
+        const place = { ...placed.place, title: tr(`${base}.title`, placed.place.title) };
+        if (place.subtitle !== undefined) place.subtitle = tr(`${base}.subtitle`, place.subtitle);
+        return { ...placed, place };
+    };
+
+    const localizeBeatText = (beat: Beat): Beat => {
         const base = `beats.${beat.id}`;
         switch (beat.kind) {
             case 'cinematic':

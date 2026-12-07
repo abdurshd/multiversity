@@ -1,5 +1,6 @@
 import { useMemo, useRef, type CSSProperties, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
+import { useExperience } from '../store';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { LikenessHead } from './likeness/Head';
@@ -14,6 +15,8 @@ const GOLD = '#d9a441';
 
 function Headwear({ outfit, accent, hat }: Pick<CharacterDef, 'outfit' | 'accent' | 'hat'>) {
     switch (outfit) {
+        case 'suit': case 'labcoat': case 'scrubs': case 'jumpsuit': case 'casual': case 'fatigues':
+            return null;
         case 'stovepipe':
             // dark hair under a tall silk stovepipe hat
             return (
@@ -368,7 +371,10 @@ function Headwear({ outfit, accent, hat }: Pick<CharacterDef, 'outfit' | 'accent
 /** 18th-century silhouette: knee breeches, stockings, buckled shoes, a long
     coat open over a waistcoat, with turned-back facings in the accent colour. */
 /** 1860s body: long trousers, knee-length frock coat, waistcoat, white collar and black tie. */
-function FrockBody({ coat, accent, trousers, military, tunic = false, bowTie = false }: {
+type LegRefs = [RefObject<THREE.Group | null>, RefObject<THREE.Group | null>];
+
+function FrockBody({ coat, accent, trousers, military, tunic = false, bowTie = false, legs }: {
+    legs?: LegRefs;
     coat: string;
     accent: string;
     trousers: string;
@@ -378,8 +384,8 @@ function FrockBody({ coat, accent, trousers, military, tunic = false, bowTie = f
 }) {
     return (
         <group>
-            {[-0.22, 0.22].map((x) => (
-                <group key={x} position={[x, 0, 0]}>
+            {[-0.22, 0.22].map((x, i) => (
+                <group key={x} ref={legs?.[i]} position={[x, 1.24, 0]}><group position={[0, -1.24, 0]}>
                     <mesh castShadow position={[0, 0.08, 0.06]}>
                         <boxGeometry args={[0.24, 0.14, 0.42]} />
                         <meshStandardMaterial color="#121212" roughness={0.45} />
@@ -400,7 +406,7 @@ function FrockBody({ coat, accent, trousers, military, tunic = false, bowTie = f
                             <meshStandardMaterial color={accent} roughness={0.6} />
                         </mesh>
                     )}
-                </group>
+                </group></group>
             ))}
             {/* waistcoat */}
             <mesh castShadow position={[0, 1.6, 0.02]}>
@@ -588,6 +594,142 @@ function ErmineCape({ color }: { color: string }) {
 }
 
 /** Upper arm and forearm pivot independently around the elbow. */
+type ModernOutfit = 'suit' | 'labcoat' | 'scrubs' | 'jumpsuit' | 'casual' | 'fatigues';
+const MODERN = new Set<string>(['suit', 'labcoat', 'scrubs', 'jumpsuit', 'casual', 'fatigues']);
+
+/** Twentieth-century-and-later bodies: separate legs that swing at the hip when the figure walks. */
+function ModernBody({ outfit, main, accent, trousers, legs }: {
+    outfit: ModernOutfit;
+    main: string;
+    accent: string;
+    trousers: string;
+    legs?: LegRefs;
+}) {
+    const future = outfit === 'jumpsuit';
+    const coat = outfit === 'labcoat' ? '#f1f3f2' : main;
+    const shoe = future ? '#dfe6ea' : outfit === 'fatigues' ? '#2b241c' : outfit === 'scrubs' ? '#e9ecec' : '#17171a';
+    const legColor = outfit === 'scrubs' || future || outfit === 'fatigues' ? main : trousers;
+    const lapel = useMemo(() => `#${new THREE.Color(coat).multiplyScalar(0.62).getHexString()}`, [coat]);
+    return (
+        <group>
+            {[-0.2, 0.2].map((x, i) => (
+                <group key={x} ref={legs?.[i]} position={[x, 1.26, 0]}>
+                    <mesh castShadow position={[0, -0.58, 0]}>
+                        <cylinderGeometry args={[0.2, 0.15, 1.16, 12]} />
+                        <meshStandardMaterial color={legColor} roughness={0.85} />
+                    </mesh>
+                    <mesh castShadow position={[0, -1.17, 0.07]}>
+                        <boxGeometry args={[0.25, 0.16, 0.46]} />
+                        <meshStandardMaterial color={shoe} roughness={0.5} />
+                    </mesh>
+                    {(future || outfit === 'fatigues') && (
+                        <mesh castShadow position={[0, -0.95, 0]}>
+                            <cylinderGeometry args={[0.175, 0.17, 0.36, 12]} />
+                            <meshStandardMaterial color={future ? accent : '#2b241c'} roughness={0.5} metalness={future ? 0.3 : 0} />
+                        </mesh>
+                    )}
+                </group>
+            ))}
+            {/* hips and torso */}
+            <mesh castShadow position={[0, 1.3, 0]}>
+                <cylinderGeometry args={[0.44, 0.4, 0.3, 18]} />
+                <meshStandardMaterial color={legColor} roughness={0.85} />
+            </mesh>
+            <mesh castShadow position={[0, 1.86, 0]}>
+                <cylinderGeometry args={[0.52, 0.44, 0.92, 22]} />
+                <meshStandardMaterial color={outfit === 'labcoat' ? main : coat} roughness={future ? 0.45 : 0.8} metalness={future ? 0.15 : 0} />
+            </mesh>
+            {[-1, 1].map((sd) => (
+                <mesh key={sd} castShadow position={[sd * 0.49, 2.23, 0]} scale={[1.07, 0.62, 0.96]}>
+                    <sphereGeometry args={[0.205, 12, 9]} />
+                    <meshStandardMaterial color={coat} roughness={0.75} />
+                </mesh>
+            ))}
+            {outfit === 'labcoat' && (
+                <>
+                    <mesh castShadow position={[0, 1.5, 0]}>
+                        <cylinderGeometry args={[0.55, 0.6, 1.7, 22, 1, true, Math.PI * 0.11, Math.PI * 1.78]} />
+                        <meshStandardMaterial color={coat} roughness={0.8} side={THREE.DoubleSide} />
+                    </mesh>
+                    <mesh position={[0.24, 1.95, 0.5]}>
+                        <boxGeometry args={[0.16, 0.2, 0.03]} />
+                        <meshStandardMaterial color={accent} roughness={0.5} />
+                    </mesh>
+                </>
+            )}
+            {outfit === 'suit' && (
+                <>
+                    <mesh position={[0, 2.0, 0.455]} rotation={[-0.06, 0, 0]}>
+                        <boxGeometry args={[0.2, 0.56, 0.04]} />
+                        <meshStandardMaterial color="#f3f1ec" roughness={0.8} />
+                    </mesh>
+                    <mesh position={[0, 1.97, 0.485]} rotation={[-0.06, 0, 0]}>
+                        <boxGeometry args={[0.07, 0.5, 0.03]} />
+                        <meshStandardMaterial color={accent} roughness={0.55} />
+                    </mesh>
+                    {[-1, 1].map((sd) => (
+                        <mesh key={sd} position={[sd * 0.155, 2.03, 0.47]} rotation={[-0.06, 0, sd * 0.2]}>
+                            <boxGeometry args={[0.11, 0.6, 0.05]} />
+                            <meshStandardMaterial color={lapel} roughness={0.7} />
+                        </mesh>
+                    ))}
+                    {[1.72, 1.56].map((y) => (
+                        <mesh key={y} position={[0, y, 0.5]}>
+                            <sphereGeometry args={[0.035, 8, 6]} />
+                            <meshStandardMaterial color={lapel} roughness={0.5} />
+                        </mesh>
+                    ))}
+                </>
+            )}
+            {outfit === 'scrubs' && (
+                <>
+                    <mesh position={[0, 2.16, 0.42]} rotation={[0, 0, Math.PI / 4]}>
+                        <boxGeometry args={[0.26, 0.26, 0.04]} />
+                        <meshStandardMaterial color={accent} roughness={0.7} />
+                    </mesh>
+                    <mesh position={[-0.24, 1.88, 0.5]}>
+                        <boxGeometry args={[0.15, 0.2, 0.03]} />
+                        <meshStandardMaterial color="#f4f4f1" roughness={0.6} />
+                    </mesh>
+                </>
+            )}
+            {outfit === 'casual' && (
+                <mesh position={[0, 2.3, -0.06]} rotation={[Math.PI / 2 - 0.25, 0, 0]}>
+                    <torusGeometry args={[0.3, 0.11, 8, 20]} />
+                    <meshStandardMaterial color={coat} roughness={0.9} />
+                </mesh>
+            )}
+            {outfit === 'fatigues' && (
+                <mesh position={[0, 1.42, 0]}>
+                    <cylinderGeometry args={[0.46, 0.46, 0.13, 20]} />
+                    <meshStandardMaterial color="#2b241c" roughness={0.6} />
+                </mesh>
+            )}
+            {future && (
+                <>
+                    <mesh position={[0, 1.9, 0.47]}>
+                        <boxGeometry args={[0.1, 0.8, 0.04]} />
+                        <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={0.9} roughness={0.4} />
+                    </mesh>
+                    <mesh position={[0, 2.32, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                        <torusGeometry args={[0.3, 0.06, 8, 24]} />
+                        <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={0.9} roughness={0.4} />
+                    </mesh>
+                    <mesh position={[0, 1.42, 0]}>
+                        <cylinderGeometry args={[0.47, 0.47, 0.1, 20]} />
+                        <meshStandardMaterial color="#e9eef2" roughness={0.4} metalness={0.4} />
+                    </mesh>
+                </>
+            )}
+            {/* collar */}
+            <mesh position={[0, 2.3, 0.06]}>
+                <cylinderGeometry args={[0.22, 0.3, 0.12, 18]} />
+                <meshStandardMaterial color={outfit === 'suit' || outfit === 'labcoat' ? '#f4f2ec' : coat} roughness={0.8} />
+            </mesh>
+        </group>
+    );
+}
+
 function Arm({ side, robe, skin, trim, armRef, elbowRef }: {
     side: 1 | -1;
     robe: string;
@@ -640,16 +782,34 @@ const POSE: Record<CharacterPose, {
     think: { right: [-0.31, 0.13, 0.56], left: [0.05, -0.05, 0.17], elbow: [-1.78, -0.33] },
 };
 
+/** Live walking state for a figure the player steers. */
+export interface FigureMotion {
+    /** Ground speed in world units per second (0 = standing). */
+    speed: number;
+}
+
 export function HeroCharacter({
     def,
     placement,
     scale = 1,
+    motion,
+    rootRef,
+    nameplate = true,
 }: {
     def: CharacterDef;
     placement: CastPlacement;
     scale?: number;
+    motion?: RefObject<FigureMotion>;
+    /** Lets a controller move the figure every frame without re-rendering it. */
+    rootRef?: RefObject<THREE.Group | null>;
+    nameplate?: boolean;
 }) {
-    const root = useRef<THREE.Group>(null);
+    const ownRoot = useRef<THREE.Group>(null);
+    const root = rootRef ?? ownRoot;
+    const leftLeg = useRef<THREE.Group>(null);
+    const rightLeg = useRef<THREE.Group>(null);
+    const legs = useMemo<LegRefs>(() => [leftLeg, rightLeg], []);
+    const stride = useRef(0);
     const torso = useRef<THREE.Group>(null);
     const head = useRef<THREE.Group>(null);
     const rightArm = useRef<THREE.Group>(null);
@@ -657,7 +817,8 @@ export function HeroCharacter({
     const rightElbow = useRef<THREE.Group>(null);
     const leftElbow = useRef<THREE.Group>(null);
     const profile = useMemo(() => getLikeness(def), [def]);
-    const stance = placement.pose ?? 'idle';
+    const focused = useExperience((state) => state.focusId === def.id);
+    const stance = focused ? 'command' : placement.pose ?? 'idle';
     const pose = POSE[stance];
     const phase = useMemo(() => [...def.id].reduce((sum, letter) => sum * 7 + letter.charCodeAt(0), 0) % 6.28, [def.id]);
     const direction = useMemo(() => new THREE.Vector3(), []);
@@ -674,6 +835,19 @@ export function HeroCharacter({
         }
         if (rightElbow.current) rightElbow.current.rotation.x = pose.elbow[0] - emphasis * 0.55;
         if (leftElbow.current) leftElbow.current.rotation.x = pose.elbow[1] + Math.sin(t) * 0.07;
+        // walking: legs and arms swing in opposition, the body bobs once per step
+        const speed = motion?.current.speed ?? 0;
+        const moving = speed > 0.2;
+        if (moving) stride.current += delta * (4.2 + speed * 0.42);
+        const swing = moving ? Math.sin(stride.current) * 0.62 : 0;
+        const ease = 1 - Math.exp(-delta * 12);
+        if (leftLeg.current) leftLeg.current.rotation.x = THREE.MathUtils.lerp(leftLeg.current.rotation.x, swing, ease);
+        if (rightLeg.current) rightLeg.current.rotation.x = THREE.MathUtils.lerp(rightLeg.current.rotation.x, -swing, ease);
+        if (moving) {
+            if (leftArm.current) leftArm.current.rotation.x = pose.left[0] - swing * 0.8;
+            if (rightArm.current) rightArm.current.rotation.x = pose.right[0] + swing * 0.8;
+        }
+        if (torso.current) torso.current.position.y = moving ? Math.abs(Math.cos(stride.current)) * 0.05 : 0;
         // Preserve the authored eyeline and only turn part way towards the camera.
         if (head.current && root.current) {
             direction.copy(camera.position);
@@ -689,6 +863,7 @@ export function HeroCharacter({
     const furCollar = def.outfit === 'emir' || def.outfit === 'prince' || def.outfit === 'king';
     const frockStyle = def.outfit === 'stovepipe' || def.outfit === 'frock-coat' || def.outfit === 'civil-war-general' || def.outfit === 'pickelhaube' || def.outfit === 'plumed-helmet' || def.outfit === 'homburg' || def.outfit === 'peaked-cap' || def.outfit === 'beret';
     const coatStyle = def.outfit === 'colonial-general' || def.outfit === 'statesman' || def.outfit === 'napoleonic';
+    const modernStyle = MODERN.has(def.outfit);
 
     return (
         <group
@@ -702,9 +877,14 @@ export function HeroCharacter({
                 <planeGeometry args={[2.7, 2.25]} />
                 <meshBasicMaterial map={softSprite()} color="#161521" transparent opacity={0.5} depthWrite={false} />
             </mesh>
-            {frockStyle ? (
+            {modernStyle ? (
+                <group ref={torso}>
+                    <ModernBody outfit={def.outfit as ModernOutfit} main={def.robe} accent={def.accent} trousers={def.breeches ?? '#2a2f3a'} legs={legs} />
+                </group>
+            ) : frockStyle ? (
                 <group ref={torso}>
                     <FrockBody
+                        legs={legs}
                         coat={def.robe}
                         accent={def.accent}
                         trousers={def.breeches ?? '#2a2a2c'}
@@ -786,11 +966,11 @@ export function HeroCharacter({
                     <Headwear outfit={def.outfit} accent={def.accent} hat={def.hat} />
                 )}
             </group>
-            <Html position={[0, 4.07, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
+            {nameplate && <Html position={[0, 4.07, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
                 <div className="mv-character-name" style={{ '--mv-character-accent': def.accent } as CSSProperties}>
                     {def.name}
                 </div>
-            </Html>
+            </Html>}
         </group>
     );
 }

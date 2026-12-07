@@ -196,5 +196,11 @@
   },
   "decision": {
     "confirm": "Confirm choice"
+  },
+  "walk": {
+    "hint": "Click or tap the ground to walk there. W A S D also works.",
+    "go_to": "Go to: {{place}}",
+    "stay": "Keep looking around",
+    "back": "Carry on"
   }
 }

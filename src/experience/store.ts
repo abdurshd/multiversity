@@ -95,6 +95,9 @@ interface ExperienceState {
     narrationIndex: number;
     /** Currently open hotspot card (explore mode). */
     activeHotspotId: string | null;
+    /** Character the scene is paying attention to (the adviser whose option is selected). */
+    focusId: string | null;
+    setFocus: (id: string | null) => void;
     visitedHotspots: string[];
     /** Resolved ending (ending phase). */
     ending: EndingDef | null;
@@ -148,6 +151,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     flags: [],
     narrationIndex: 0,
     activeHotspotId: null,
+    focusId: null,
     visitedHotspots: [],
     ending: null,
     battleOutcome: null,
@@ -168,6 +172,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
             flags: [],
             narrationIndex: 0,
             activeHotspotId: null,
+            focusId: null,
             visitedHotspots: [],
             ending: null,
             battleOutcome: null,
@@ -207,6 +212,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
             phase,
             narrationIndex: 0,
             activeHotspotId: null,
+            focusId: null,
             battleRunKey: beat.kind === 'battle' ? s.battleRunKey + 1 : s.battleRunKey,
         }));
         if (beat.kind === 'ending') get().resolveEnding();
@@ -230,6 +236,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     },
 
     openHotspot: (id) => set({ activeHotspotId: id }),
+    setFocus: (id) => set({ focusId: id }),
 
     visitHotspot: (id) =>
         set((s) => ({

@@ -6,10 +6,10 @@ import * as THREE from 'three';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
 import { Water } from './ww2/atmosphere';
-import { groundNoise, pavingTexture } from './textures';
+import { groundNoise } from './textures';
 import { mulberry32 } from './parts';
 import type { Placement } from './greatwar/scenery';
-import { b, Crowd, InstancedBoxes, SmokeColumn, useStage } from './modern/kit';
+import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, useStage } from './modern/kit';
 import { MushroomCloud } from './coldwar/props';
 
 const citizens = ['#e8e2d6', '#2f6d8a', '#d9a441', '#7a3a52', '#3e7a5a', '#c45a3a', '#4a4e6a'];
@@ -96,17 +96,131 @@ function Turbines() {
     );
 }
 
-function Hologram({ dark }: { dark: boolean }) {
+/** The council pavilion: a round glass hall with the planet turning at its back. */
+function Pavilion({ dark }: { dark: boolean }) {
+    // open towards the square, so the hall can be seen into and walked up to
+    const columns = useMemo(() => Array.from({ length: 12 }, (_, i) => (i / 12) * Math.PI * 2 + Math.PI / 12)
+        .filter((a) => Math.sin(a) < 0.55)
+        .map((a) => b(Math.cos(a) * 12, 6.6, Math.sin(a) * 12 - 32, 0.7, 13, 0.7, dark ? '#55524c' : '#f1f4f5')), [dark]);
     return (
-        <group position={[0, 0, -27]}>
-            <InstancedBoxes shadow items={[b(0, 0.3, 0, 22, 0.6, 14, '#d8dde2'), b(0, 2, 0, 8, 2.8, 4, '#2a3038')]} />
-            {!dark && <Spin speed={0.3} position={[0, 8, 0]}>
-                <mesh><sphereGeometry args={[3.6, 20, 14]} /><meshStandardMaterial color="#64c8ff" emissive="#3aa0ff" emissiveIntensity={1.4} wireframe /></mesh>
-                <mesh><sphereGeometry args={[3.3, 20, 14]} /><meshStandardMaterial color="#2a7ab8" emissive="#2a7ab8" emissiveIntensity={0.6} transparent opacity={0.35} /></mesh>
+        <group>
+            <mesh receiveShadow position={[0, 0.18, -32]}>
+                <cylinderGeometry args={[13.4, 14, 0.36, 48]} />
+                <meshStandardMaterial color={dark ? '#4b4843' : '#eef1f2'} roughness={0.5} />
+            </mesh>
+            <mesh position={[0, 0.4, -32]} rotation={[-Math.PI / 2, 0, 0]}>
+                <ringGeometry args={[9.2, 9.6, 48]} />
+                <meshStandardMaterial color="#64c8ff" emissive="#64c8ff" emissiveIntensity={dark ? 0 : 1.6} />
+            </mesh>
+            <InstancedBoxes shadow items={columns} />
+            <mesh position={[0, 13.3, -32]}>
+                <cylinderGeometry args={[14.2, 13.2, 0.5, 48]} />
+                <meshStandardMaterial color={dark ? '#3d3a36' : '#dff1f8'} transparent opacity={dark ? 0.9 : 0.34} roughness={0.1} metalness={0.2} />
+            </mesh>
+            <mesh position={[0, 13.7, -32]} rotation={[Math.PI / 2, 0, 0]}>
+                <torusGeometry args={[13.8, 0.28, 8, 64]} />
+                <meshStandardMaterial color={dark ? '#3d3a36' : '#f4f6f7'} roughness={0.4} metalness={0.3} />
+            </mesh>
+            {/* the planet model the three plans are argued over */}
+            <mesh castShadow position={[0, 1.4, -40.5]}>
+                <cylinderGeometry args={[1.5, 2.2, 2.4, 20]} />
+                <meshStandardMaterial color="#2a3038" roughness={0.5} metalness={0.4} />
+            </mesh>
+            {!dark && <Spin speed={0.3} position={[0, 7.4, -40.5]}>
+                <mesh><sphereGeometry args={[3.4, 24, 16]} /><meshStandardMaterial color="#8fdcff" emissive="#3aa0ff" emissiveIntensity={1.5} wireframe /></mesh>
+                <mesh><sphereGeometry args={[3.1, 24, 16]} /><meshStandardMaterial color="#2a7ab8" emissive="#2a7ab8" emissiveIntensity={0.7} transparent opacity={0.4} /></mesh>
             </Spin>}
         </group>
     );
 }
+
+/** A glass stretch of the seawall: the ocean stands higher than the street. */
+function SeaWindow({ silent }: { silent: boolean }) {
+    const fish = useRef<THREE.Group>(null);
+    const school = useMemo(() => {
+        const random = mulberry32(57);
+        return Array.from({ length: 18 }, () => ({ y: 3 + random() * 13, speed: 1.6 + random() * 2.4, phase: random() * 72, size: 0.5 + random() * 0.7 }));
+    }, []);
+    useFrame(({ clock }) => {
+        fish.current?.children.forEach((child, i) => {
+            const f = school[i];
+            child.position.set(((clock.elapsedTime * f.speed + f.phase) % 72) - 36, f.y + Math.sin(clock.elapsedTime * 0.7 + f.phase) * 0.5, -63.4);
+        });
+    });
+    const frame = useMemo(() => [
+        b(0, 21.6, -64, 72, 4.8, 6, '#b8b4aa'), b(0, 0.6, -61.6, 72, 1.2, 1.6, '#8e8a80'),
+        ...[-36, -24, -12, 0, 12, 24, 36].map((x) => b(x, 10, -61.2, 0.9, 19, 1.1, '#e8ecee')),
+    ], []);
+    return (
+        <group>
+            <InstancedBoxes shadow items={frame} />
+            <mesh position={[0, 9.8, -65.4]}>
+                <boxGeometry args={[72, 18.4, 3.4]} />
+                <meshStandardMaterial color={silent ? '#28383a' : '#1b6f96'} emissive={silent ? '#0a1414' : '#0d4a6e'} emissiveIntensity={0.55} roughness={0.3} />
+            </mesh>
+            {!silent && <group ref={fish}>
+                {school.map((f, i) => (
+                    <mesh key={i} scale={[f.size * 2.2, f.size * 0.7, 0.2]}>
+                        <sphereGeometry args={[0.6, 8, 6]} />
+                        <meshStandardMaterial color="#bfe9f5" emissive="#7fd0ea" emissiveIntensity={0.5} />
+                    </mesh>
+                ))}
+            </group>}
+            <mesh position={[0, 10, -61.4]}>
+                <boxGeometry args={[71, 19, 0.5]} />
+                <meshStandardMaterial color="#bfe8f7" transparent opacity={0.2} roughness={0.03} metalness={0.3} />
+            </mesh>
+            {/* waterline mark: how high the sea stands outside */}
+            {!silent && <mesh position={[0, 18.2, -61.05]}>
+                <boxGeometry args={[71, 0.22, 0.2]} />
+                <meshStandardMaterial color="#ffffff" emissive="#bfefff" emissiveIntensity={1.4} />
+            </mesh>}
+        </group>
+    );
+}
+
+/** Raised beds with shade trees: the city grew green when it stopped burning fuel. */
+function Planters({ spots, dead }: { spots: [number, number][]; dead: boolean }) {
+    return (
+        <group>
+            <InstancedBoxes shadow items={spots.flatMap(([x, z]) => [
+                b(x, 0.7, z, 5, 1.4, 5, dead ? '#5c5852' : '#eef1f2'), b(x, 1.42, z, 4.4, 0.1, 4.4, dead ? '#3b3530' : '#3f6b3a'),
+                b(x, 3.6, z, 0.6, 4.6, 0.6, dead ? '#2b2622' : '#6a4a32'),
+            ])} />
+            {!dead && spots.map(([x, z], i) => (
+                <group key={i} position={[x, 7.4, z]}>
+                    <mesh castShadow scale={[1, 0.8, 1]}><icosahedronGeometry args={[3.1, 1]} /><meshStandardMaterial color="#4f9a4a" roughness={0.9} flatShading /></mesh>
+                    <mesh castShadow position={[1.6, 1.3, 0.6]}><icosahedronGeometry args={[1.9, 1]} /><meshStandardMaterial color="#63ad52" roughness={0.9} flatShading /></mesh>
+                </group>
+            ))}
+        </group>
+    );
+}
+
+/** Four missiles climbing out of the silo field. */
+function Launch() {
+    const group = useRef<THREE.Group>(null);
+    useFrame(({ clock }) => {
+        group.current?.children.forEach((child, i) => {
+            const t = Math.max(0, clock.elapsedTime % 40 - 5 - i * 1.4);
+            child.position.y = 2 + t * t * 1.8;
+        });
+    });
+    return (
+        <group ref={group}>
+            {[-30, -10, 10, 30].map((x) => (
+                <group key={x} position={[x, 2, -50]}>
+                    <mesh castShadow><cylinderGeometry args={[1.3, 1.5, 12, 14]} /><meshStandardMaterial color="#d8dde2" metalness={0.5} roughness={0.35} /></mesh>
+                    <mesh position={[0, 7.6, 0]}><coneGeometry args={[1.3, 3.4, 14]} /><meshStandardMaterial color="#c8432a" /></mesh>
+                    <mesh position={[0, -8, 0]}><coneGeometry args={[1.6, 6, 12]} /><meshStandardMaterial color="#ffd27a" emissive="#ff8a2a" emissiveIntensity={3} transparent opacity={0.9} /></mesh>
+                    <pointLight position={[0, -8, 0]} color="#ff9a4a" intensity={220} distance={70} />
+                </group>
+            ))}
+        </group>
+    );
+}
+
+const LAGOS_PLANTERS: [number, number][] = [[-16, 30], [16, 30], [-18, 6], [18, -2], [-50, -34], [50, -30], [-34, -44], [52, 34], [-56, 38]];
 
 export function Earth2100() {
     const { id, ending } = useStage();
@@ -114,47 +228,68 @@ export function Earth2100() {
     const federation = id === 'federation-born';
     const upload = id === 'upload';
     const battle = id === 'coup-battle';
+    const coup = id === 'raskin-moves';
+    const launching = id === 'launch';
     const tents = useMemo(() => {
         const out: Placement[] = [];
-        for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) out.push(b(-52 + c * 6, 0.8, 4 + r * 6, 3.2, 3.2, 4.6, r % 2 ? '#e8e4da' : '#d6d0c2', [0, 0, Math.PI / 4]));
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) out.push(b(-53 + c * 6, 0.8, 6 + r * 6, 3.2, 3.2, 4.6, (r + c) % 2 ? '#e8e4da' : '#d6d0c2', [0, 0, Math.PI / 4]));
+        // the water point every family queues at
+        out.push(b(-33, 3, 28, 3.4, 6, 3.4, '#3f8fb8'), b(-33, 6.3, 28, 3.8, 0.5, 3.8, '#e8ecee'), b(-33, 1.2, 25.8, 1.6, 0.3, 1, '#9aa0a8'));
         return out;
     }, []);
     const panels = useMemo(() => {
         const out: Placement[] = [];
-        for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) out.push(b(28 + c * 4.6, 1.4, 2 + r * 5, 4, 0.2, 3, '#1e3a66', [-0.5, 0, 0]));
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+            out.push(b(33 + c * 4.8, 1.5, 4 + r * 5.2, 4.2, 0.18, 3.2, '#1e3a66', [-0.5, 0, 0]));
+            out.push(b(33 + c * 4.8, 0.6, 4.6 + r * 5.2, 0.3, 1.2, 0.3, '#aab2b8'));
+        }
         return out;
     }, []);
-    const plaza = useMemo(() => pavingTexture([18, 12]), []);
+    const lines = useMemo(() => {
+        const out: Placement[] = [];
+        for (let x = -144; x <= 144; x += 12) out.push(b(x, 0.07, -10, 0.16, 0.02, 118, '#aeb3b1'));
+        for (let z = -64; z <= 44; z += 12) out.push(b(0, 0.07, z, 298, 0.02, 0.16, '#aeb3b1'));
+        return out;
+    }, []);
     return (
         <group>
             <mesh receiveShadow position={[0, 0.05, -10]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[300, 120]} />
-                <meshStandardMaterial map={plaza} color={silent ? '#6a6660' : '#c9ccc8'} roughness={0.9} />
+                <meshStandardMaterial color={silent ? '#5f5b55' : '#d5d8d4'} roughness={0.82} />
             </mesh>
+            <InstancedBoxes items={lines} />
+            {!silent && <InstancedBoxes glow={1.5} items={[b(-3.2, 0.1, 9, 0.28, 0.04, 56, '#64c8ff'), b(3.2, 0.1, 9, 0.28, 0.04, 56, '#64c8ff')]} />}
             {/* the seawall, with the raised sea behind it */}
             <InstancedBoxes shadow items={[
-                b(0, 12, -64, 340, 24, 6, silent ? '#5a5650' : '#b8b4aa'), b(0, 24.6, -64, 340, 1.2, 7, silent ? '#4a4640' : '#8e8a80'),
-                b(0, 3, -59, 340, 6, 4, silent ? '#4f4b45' : '#a6a298', [0.5, 0, 0]),
+                b(-103, 12, -64, 134, 24, 6, silent ? '#5a5650' : '#b8b4aa'), b(103, 12, -64, 134, 24, 6, silent ? '#5a5650' : '#b8b4aa'),
+                b(0, 24.6, -64, 340, 1.2, 7, silent ? '#4a4640' : '#8e8a80'),
+                b(-103, 3, -59, 134, 6, 4, silent ? '#4f4b45' : '#a6a298', [0.5, 0, 0]), b(103, 3, -59, 134, 6, 4, silent ? '#4f4b45' : '#a6a298', [0.5, 0, 0]),
+                ...[-150, -120, -90, -60, 60, 90, 120, 150].map((x) => b(x, 12, -60.4, 2.4, 24, 2.4, silent ? '#4f4b45' : '#a29e94')),
             ]} />
+            <SeaWindow silent={silent} />
             <Water color={silent ? '#3a4a4a' : '#2a6a8a'} y={18} z={-380} size={900} depth={620} rough={silent} />
             <Towers silent={silent} />
             {!silent && <Turbines />}
             {/* the silo field the general wants to use */}
             <InstancedBoxes shadow items={[-30, -10, 10, 30].flatMap((x) => [b(x, 0.3, -50, 9, 0.6, 9, '#8a8a84'), b(x + 3.4, 1.2, -50, 1, 1.8, 1, '#c8432a')])} />
-            {[-30, -10, 10, 30].map((x) => (
+            {!launching && [-30, -10, 10, 30].map((x) => (
                 <mesh key={x} position={[x, 0.7, -50]}><cylinderGeometry args={[3.2, 3.2, 0.4, 24]} /><meshStandardMaterial color="#52565a" metalness={0.6} roughness={0.4} /></mesh>
             ))}
-            <Hologram dark={silent} />
+            {launching && <Launch />}
+            <Pavilion dark={silent} />
+            <Planters spots={LAGOS_PLANTERS} dead={silent} />
             {!battle && !silent && <>
                 <InstancedBoxes shadow items={tents} />
                 <InstancedBoxes items={panels} metal={0.5} />
-                <Crowd spots={[{ at: [-40, 0, 20], count: 30, spread: 16, facing: 0.6 }, { at: [-6, 0, -14], count: 12, spread: 12, facing: Math.PI }]} palette={citizens} seed={111} />
+                <Crowd spots={[{ at: [-42, 0, 32], count: 14, spread: 7, facing: 0.4 }, { at: [-40, 0, 2], count: 8, spread: 6, facing: 1.2 }, { at: [16, 0, 22], count: 5, spread: 4, facing: -1 }]} palette={citizens} seed={111} />
                 <AirTraffic count={6} height={38} span={320} seed={7} />
-                {[-16, 16].map((x) => <Flag key={x} position={[x, 0, -36]} kind="un" height={14} size={1.5} />)}
+                {[-17, 17].map((x) => <Flag key={x} position={[x, 0, -22]} kind="un" height={14} size={1.5} />)}
+                <Lamps lit points={[[-9, 0, 18], [9, 0, 18], [-9, 0, -4], [9, 0, -4], [-30, 0, -14], [30, 0, -14]]} height={8} color="#e8ecee" />
             </>}
+            {(coup || launching) && <Crowd spots={[{ at: [0, 0, -46], count: 26, spread: 26, facing: 0 }]} palette={['#3a3f46', '#2c3036', '#4a4f56']} seed={131} scale={4.4} />}
             {federation && <>
-                {[-40, -24, 24, 40].map((x) => <Flag key={x} position={[x, 0, -30]} kind="earth" height={16} size={1.6} />)}
-                <Crowd spots={[{ at: [0, 0, 6], count: 50, spread: 30, facing: Math.PI }]} palette={citizens} seed={113} />
+                {[-40, -28, 28, 40].map((x) => <Flag key={x} position={[x, 0, -18]} kind="earth" height={16} size={1.6} />)}
+                <Crowd spots={[{ at: [0, 0, 14], count: 50, spread: 26, facing: Math.PI }]} palette={citizens} seed={113} />
                 <Rocket at={[120, 0, -150]} />
             </>}
             {upload && <>
@@ -164,7 +299,7 @@ export function Earth2100() {
                         <Glow at={[x, 64, -40]} radius={3} color="#64c8ff" intensity={3} />
                     </group>
                 ))}
-                <Crowd spots={[{ at: [-24, 0, -10], count: 30, spread: 6, facing: Math.PI }, { at: [24, 0, -10], count: 30, spread: 6, facing: Math.PI }]} palette={citizens} seed={117} march={1.6} />
+                <Crowd spots={[{ at: [-26, 0, -8], count: 30, spread: 6, facing: Math.PI }, { at: [26, 0, -8], count: 30, spread: 6, facing: Math.PI }]} palette={citizens} seed={117} march={1.6} />
             </>}
             {silent && <>
                 <MushroomCloud at={[-160, 0, -460]} size={1.3} />
@@ -291,18 +426,24 @@ export function Mars2150() {
     const firing = id === 'rocks-fall' || ending === 'silent-earth-mars';
     const battle = id === 'mars-battle';
     const twin = id === 'twin-worlds';
-    const regolith = useMemo(() => groundNoise('#b0643c', [16, 12]), []);
+    const regolith = useMemo(() => groundNoise('#c98f62', [16, 12]), []);
     const rig = useMemo<Placement[]>(() => [
         ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z]) => b(-38 + x * 2.4, 9, 10 + z * 2.4, 0.5, 18, 0.5, '#8a8e92', [z * 0.08, 0, -x * 0.08])),
         b(-38, 18.4, 10, 3, 0.6, 3, '#8a8e92'), b(-38, 4, 10, 1, 8, 1, '#5a5e64'),
         b(-30, 2, 16, 8, 0.8, 1.4, '#5a5e64', [0, 0.6, 0.15]),
         b(-6, 2, -36, 14, 4, 8, '#e2ded4'), b(6, 2.5, -40, 10, 5, 10, '#d6d0c2'), b(0, 1.2, -36, 30, 0.6, 1.6, '#9aa0a8'),
     ], []);
+    const rocks = useMemo<Placement[]>(() => Array.from({ length: 70 }, (_, i) => {
+        const x = -120 + ((i * 53) % 240);
+        const z = -80 + ((i * 97) % 150);
+        const size = 0.5 + ((i * 31) % 10) * 0.16;
+        return b(x, size * 0.3, z, size * 1.5, size * 0.7, size * 1.1, i % 3 ? '#8f5a3c' : '#a8724e', [0.2 * (i % 4), i * 1.3, 0.15 * (i % 3)]);
+    }), []);
     return (
         <group>
             <mesh receiveShadow position={[0, 0.05, -10]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[260, 160]} />
-                <meshStandardMaterial map={regolith} color="#c07446" roughness={1} />
+                <meshStandardMaterial map={regolith} color="#e6bd98" roughness={1} />
             </mesh>
             <Dome at={[-30, 0, -40]} radius={17} />
             <Dome at={[-56, 0, -18]} radius={12} />
@@ -310,6 +451,7 @@ export function Mars2150() {
             <InstancedBoxes shadow items={[b(-43, 2, -29, 14, 3, 3, '#cfd2d6', [0, 0.7, 0]), b(-20, 2, -52, 3, 3, 12, '#cfd2d6', [0, -0.5, 0])]} />
             <MassDriver firing={firing || battle} />
             <InstancedBoxes shadow items={rig} />
+            <InstancedBoxes shadow items={rocks} />
             {[0, 1, 2].map((i) => (
                 <mesh key={i} position={[-46 + i * 4.4, 3, 18]} castShadow><cylinderGeometry args={[1.8, 1.8, 6, 14]} /><meshStandardMaterial color="#d8dde2" metalness={0.3} /></mesh>
             ))}

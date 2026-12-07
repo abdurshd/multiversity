@@ -2,7 +2,7 @@
 import { AiWorld } from '../ai/AiWorld';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Environment, Lightformer } from '@react-three/drei';
+import { Environment, Html, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CovidWorld } from '../covid/CovidWorld';
@@ -18,6 +18,8 @@ import { SenateSquare1825, Assembly1825 } from './russia';
 import { BasinRim, OtrarShelter, SamarkandDetails, SamarkandLandmarks, SetPieces, TimurCourt, TimurFigure, TimurSet } from './samarkandDetails';
 import { buildMarcher, figureMaterial } from './figures';
 import { Cast } from './HeroCharacter';
+import { PlayerWalker } from '../walk/PlayerWalker';
+import { useWalkHud, walkTo } from '../walk/walkState';
 import { MarengoField, ParisBastille, ParisTerror, ValmyField, Varennes } from './revolution';
 import { AntietamField, CharlestonHarbor, FordsTheatre, GettysburgField, Springfield, Washington1861 } from './civilwar';
 import { Berlin1914, Compiegne, Marne1914, Sarajevo1914, WesternFront } from './greatwar';
@@ -693,7 +695,11 @@ function SceneCast() {
             />
         );
     }
-    return <Cast cast={beat.cast} characters={characters} scale={3} />;
+    const player = beat.kind === 'explore' && beat.walk ? characters?.[beat.walk.player] : undefined;
+    return <>
+        <Cast cast={beat.cast} characters={characters} scale={3} />
+        {player && beat.kind === 'explore' && <PlayerWalker key={beat.id} beat={beat} def={player} />}
+    </>;
 }
 
 function HotspotMarkers() {
@@ -705,13 +711,14 @@ function HotspotMarkers() {
     return (
         <group>
             {beat.hotspots.filter(h => !union || !h.advancesTo).map((h) => (
-                <HotspotMarker key={h.id} hotspot={h} timur={timur} />
+                <HotspotMarker key={h.id} hotspot={h} timur={timur} walk={!!beat.walk} />
             ))}
         </group>
     );
 }
 
-function HotspotMarker({ hotspot, timur }: { hotspot: Hotspot; timur: boolean }) {
+function HotspotMarker({ hotspot, timur, walk = false }: { hotspot: Hotspot; timur: boolean; walk?: boolean }) {
+    const near = useWalkHud((s) => walk && s.nearId === hotspot.id);
     const visited = useExperience((s) => s.visitedHotspots.includes(hotspot.id));
     const open = useExperience((s) => s.openHotspot);
     const visit = useExperience((s) => s.visitHotspot);
@@ -736,6 +743,10 @@ function HotspotMarker({ hotspot, timur }: { hotspot: Hotspot; timur: boolean })
                 <mesh visible={false} onClick={(event) => {
                     if (event.delta > 6) return;
                     event.stopPropagation();
+                    if (walk) {
+                        walkTo(hotspot.position[0], hotspot.position[2], hotspot.id);
+                        return;
+                    }
                     visit(hotspot.id);
                     open(hotspot.id);
                 }}>
@@ -747,6 +758,20 @@ function HotspotMarker({ hotspot, timur }: { hotspot: Hotspot; timur: boolean })
                 <ringGeometry args={[1.6, 2.1, 32]} />
                 <meshBasicMaterial color={color} transparent opacity={timur ? 0.28 : 0.5} side={THREE.DoubleSide} />
             </mesh>
+            {walk && (
+                <Html position={[0, hotspot.position[1] + 7.2, 0]} center zIndexRange={[18, 0]}>
+                    <button
+                        type="button"
+                        className="mv-place-label"
+                        data-next={!!hotspot.advancesTo}
+                        data-near={near}
+                        data-visited={visited}
+                        onClick={() => walkTo(hotspot.position[0], hotspot.position[2], hotspot.id)}
+                    >
+                        <span aria-hidden="true">{hotspot.icon}</span> {hotspot.label}
+                    </button>
+                </Html>
+            )}
         </group>
     );
 }

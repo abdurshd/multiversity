@@ -385,6 +385,101 @@ const unpictured: Record<string, Study> = {
         face: { width: 1.12, height: 1.16, jaw: .82, chin: .88, cheek: .9, brow: 1.28, nose: .8, eyeGap: 1.18, lid: .78, mouth: .82 },
         hair: ['bald', '#5a6aa0'], eyes: '#e8d8ff', age: .2,
     },
+    steward: {
+        tone: '#dfe7ee',
+        face: { width: .98, height: 1.05, jaw: .94, chin: .98, cheek: .96, brow: .96, nose: .92, lid: .9, expression: .08 },
+        hair: ['bald', '#eef2f5'], eyes: '#ffc94a', age: .05,
+    },
+    tanaka: {
+        tone: '#e8c6a4',
+        face: { width: .97, height: 1.02, jaw: .94, chin: .96, cheek: 1.02, nose: .94, eyeGap: 1.03, lid: .88, expression: .04 },
+        hair: ['part', '#2a2623'], eyes: '#30261f', age: .46, glasses: 'round',
+    },
+    ngozi: {
+        tone: '#6d4230',
+        face: { width: 1.03, height: 1.02, jaw: .94, chin: .95, cheek: 1.1, nose: 1.04, noseWidth: 1.14, mouth: 1.1, expression: -.06 },
+        hair: ['covered', '#c9a04a'], eyes: '#33241a', age: .42,
+    },
+    bayo: {
+        tone: '#5f3a29',
+        face: { width: 1.06, height: 1, jaw: 1.08, chin: 1.02, cheek: 1.04, nose: 1.08, noseWidth: 1.16, mouth: 1.06, expression: .14 },
+        hair: ['crop', '#15110f'], eyes: '#2f2219', age: .3, beard: ['box', '#15110f'],
+    },
+    tomas: {
+        tone: '#c98f6c',
+        face: { width: 1.08, height: 1.02, jaw: 1.14, chin: 1.06, brow: 1.14, nose: 1.1, lid: .9, expression: -.1 },
+        hair: ['crop', '#5a4636'], eyes: '#5d6a58', age: .5, beard: ['box', '#6a5544'], detail: 'weathered',
+    },
+    admiral: {
+        tone: '#e6bfa6',
+        face: { width: .98, height: 1.05, jaw: 1.04, chin: 1.02, cheek: .94, brow: 1.12, nose: 1.04, lid: .84, expression: -.14 },
+        hair: ['center', '#b9b2a8'], eyes: '#5a6a74', age: .52,
+    },
+    echo: {
+        tone: '#8f6f66',
+        face: { width: 1.02, height: 1.04, jaw: .92, chin: .96, cheek: 1.1, nose: 1.06, noseWidth: 1.16, mouth: 1.08, expression: .04 },
+        hair: ['crop', '#cfd8e6'], eyes: '#9fd4ff', age: .6,
+    },
+    delegate: {
+        tone: '#4fb7a8',
+        face: { width: 1.16, height: .96, jaw: .8, chin: .84, cheek: 1.14, brow: .8, nose: .7, eyeGap: 1.26, lid: 1.1, mouth: 1.16 },
+        hair: ['bald', '#2f8f86'], eyes: '#fff1a8', age: .2,
+    },
+    captain: {
+        tone: '#b98564',
+        face: { width: 1, height: 1.03, jaw: .98, chin: 1, cheek: 1.04, nose: 1, eyeGap: 1.02, lid: .9, expression: .06 },
+        hair: ['center', '#1c1814'], eyes: '#33261d', age: .36,
+    },
+    godin: {
+        tone: '#dcae90',
+        face: { width: .98, height: 1.04, jaw: 1.04, chin: 1.02, cheek: .96, brow: 1.06, nose: 1.02, lid: .9, expression: -.04 },
+        hair: ['crop', '#5a4632'], eyes: '#5d7480', age: .22, moustache: ['pencil', '#5a4632'],
+    },
+    sergeant: {
+        tone: '#d2a184',
+        face: { width: 1.08, height: .98, jaw: 1.14, chin: 1.04, cheek: 1.1, brow: 1.1, nose: 1.06, noseWidth: 1.1, expression: -.1 },
+        hair: ['crop', '#3b3028'], eyes: '#4d4238', age: .5, moustache: ['walrus', '#4a3d32'],
+    },
+    pensioner: {
+        tone: '#d9b39c',
+        face: { width: .95, height: 1.06, jaw: .92, chin: .96, cheek: .86, brow: 1.02, nose: 1.1, noseLength: 1.08, lid: .78, expression: -.16 },
+        hair: ['receding', '#cfc8bb'], eyes: '#6d7f86', age: .92, moustache: ['walrus', '#cfc8bb'], glasses: 'round',
+    },
+    neithardt: {
+        tone: '#dbb098',
+        face: { width: 1.06, height: 1.02, jaw: 1.06, chin: 1, cheek: 1.12, brow: 1.08, nose: 1.04, lid: .8, expression: -.12 },
+        hair: ['receding', '#9c958a'], eyes: '#56636a', age: .72, glasses: 'round', moustache: ['pencil', '#8d867b'],
+    },
+    reporter: {
+        tone: '#e0b79d',
+        face: { width: .96, height: 1.05, jaw: .96, chin: .98, cheek: .94, brow: .96, nose: 1.04, expression: .1 },
+        hair: ['part', '#6b4a2f'], eyes: '#4f6a52', age: .28, glasses: 'round',
+    },
+    layjudge: {
+        tone: '#d6a98c',
+        face: { width: 1.1, height: .98, jaw: 1.1, chin: 1.04, cheek: 1.16, brow: 1.02, nose: 1.02, noseWidth: 1.08, expression: -.02 },
+        hair: ['bald', '#8a8177'], eyes: '#4a4037', age: .66, beard: ['box', '#8a8177'],
+    },
+    papen: {
+        tone: '#dcb39a',
+        face: { width: .94, height: 1.1, jaw: .94, chin: 1.02, cheek: .9, brow: 1.04, nose: 1.14, noseLength: 1.1, lid: .84, expression: .12 },
+        hair: ['part', '#8d867c'], eyes: '#5a6a72', age: .62, moustache: ['pencil', '#7e776d'],
+    },
+    schleicher: {
+        tone: '#d8a88e',
+        face: { width: 1.08, height: 1, jaw: 1.08, chin: 1, cheek: 1.14, brow: 1.02, nose: 1, noseWidth: 1.06, lid: .82, expression: .02 },
+        hair: ['bald', '#8f867c'], eyes: '#55606a', age: .6,
+    },
+    haeften: {
+        tone: '#e0b294',
+        face: { width: .97, height: 1.05, jaw: .98, chin: 1, cheek: .94, brow: 1, nose: 1.02, expression: 0 },
+        hair: ['part', '#7a5a3a'], eyes: '#5b7482', age: .2,
+    },
+    fellgiebel: {
+        tone: '#d9ab90',
+        face: { width: 1.04, height: 1.02, jaw: 1.06, chin: 1.02, cheek: 1.04, brow: 1.1, nose: 1.06, lid: .8, expression: -.1 },
+        hair: ['receding', '#8c857b'], eyes: '#4f5c64', age: .64, glasses: 'round',
+    },
     stauffenberg: {
         tone: '#d9a98a',
         face: { width: .96, height: 1.08, jaw: 1.02, chin: 1.05, cheek: .92, brow: 1.18, nose: 1.12, noseLength: 1.08, lid: .82, expression: -.08 },
