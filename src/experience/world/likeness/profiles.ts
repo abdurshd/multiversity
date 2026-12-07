@@ -359,6 +359,37 @@ const portraits: Record<string, Study & { tone: string }> = {
 };
 
 const unpictured: Record<string, Study> = {
+    // Future Earth: invented characters
+    okafor: {
+        tone: '#7a4a32',
+        face: { width: 1.02, height: 1.04, jaw: .92, chin: .96, cheek: 1.1, nose: 1.06, noseWidth: 1.16, mouth: 1.08, expression: .12 },
+        hair: ['crop', '#1d1714'], eyes: '#3a2a1e', age: .5,
+    },
+    raskin: {
+        tone: '#e2b49a',
+        face: { width: 1.08, height: 1.02, jaw: 1.16, chin: 1.08, brow: 1.2, nose: 1.1, lid: .86, expression: -.16 },
+        hair: ['crop', '#8a8580'], eyes: '#5a6a74', age: .62, moustache: ['chevron', '#8a8580'], detail: 'scar',
+    },
+    lin: {
+        tone: '#e6c09e',
+        face: { width: .96, height: 1.03, jaw: .9, chin: .94, cheek: 1.04, nose: .92, eyeGap: 1.04, lid: .9, expression: .06 },
+        hair: ['center', '#1c1814'], eyes: '#2e2420', age: .38,
+    },
+    aura: {
+        tone: '#cfe4f2',
+        face: { width: .94, height: 1.06, jaw: .9, chin: .96, cheek: .96, nose: .9, lid: .92, expression: .1 },
+        hair: ['bald', '#e8f4ff'], eyes: '#64c8ff', age: .1,
+    },
+    envoy: {
+        tone: '#7f9fd0',
+        face: { width: 1.12, height: 1.16, jaw: .82, chin: .88, cheek: .9, brow: 1.28, nose: .8, eyeGap: 1.18, lid: .78, mouth: .82 },
+        hair: ['bald', '#5a6aa0'], eyes: '#e8d8ff', age: .2,
+    },
+    stauffenberg: {
+        tone: '#d9a98a',
+        face: { width: .96, height: 1.08, jaw: 1.02, chin: 1.05, cheek: .92, brow: 1.18, nose: 1.12, noseLength: 1.08, lid: .82, expression: -.08 },
+        hair: ['part', '#3b2d22'], eyes: '#4a5a66', age: .32, detail: 'scar',
+    },
     'pir-muhammad': {
         face: { width: 1.01, height: 1.05, jaw: 1.08, cheek: 1.07, brow: 1.23, noseWidth: 1.05 },
         hair: ['covered', DARK], age: .28, beard: ['box', '#483226'], moustache: ['pencil', '#483226'], headwear: 'turban',

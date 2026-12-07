@@ -42,6 +42,7 @@ const interiorBeats = new Set([
 ]);
 const interiorEnvironments = new Set([
     'assembly-1825', 'smolny-1917', 'union-hall-1991', 'versailles', 'compiegne', 'southwick-1944', 'fords-theatre',
+    'munich-court-1924', 'reich-office-1933', 'wolfsschanze-1944', 'white-house-1962',
 ]);
 
 function fitCast(position: THREE.Vector3, target: THREE.Vector3, cast: CastPlacement[], aspect: number, fov: number) {

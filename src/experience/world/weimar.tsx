@@ -1,0 +1,456 @@
+/* Rise of Hitler worlds: Odeonsplatz in Munich (1923), three interiors (the 1924 courtroom,
+   the Reich President's study, the Wolf's Lair briefing hut) and Berlin (Reichstag 1933,
+   Bendlerblock 1944). No Nazi symbols appear anywhere, by design. */
+import { useMemo } from 'react';
+import type { Vec3 } from '../types';
+import { Flag } from './civilwar';
+import { Fire } from './parts';
+import { Facade } from './greatwar';
+import { Batch, Grove, Surface, type Placement } from './greatwar/scenery';
+import { DispatchTable, PeriodFigure } from './greatwar/people';
+import { Motorcar } from './greatwar/sarajevo';
+import { pavingTexture, groundNoise } from './textures';
+import { b, Column, Crowd, InstancedBoxes, Lamps, RoomShell, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
+
+const stone = '#d8cbb2';
+const stoneDark = '#b9ab92';
+const civilians = ['#3d3a36', '#58504a', '#6b5d4c', '#2f3338', '#7a6f5f', '#4a4e44'];
+const policeGreen = '#3f5b4d';
+const brownShirts = ['#7a5a36', '#6e5233', '#82603a'];
+
+// ─── Munich, Odeonsplatz, November 1923 ────────────────────────────────────
+
+function Feldherrnhalle() {
+    const detail = useMemo(() => {
+        const items: Placement[] = [];
+        // three arches: piers between openings
+        for (const x of [-19, -6.6, 6.6, 19]) items.push(b(x, 11, -46, 3.4, 22, 4, stone));
+        // arch crowns
+        for (const x of [-12.8, 0, 12.8]) {
+            for (let i = 0; i < 9; i++) {
+                const a = (i / 8) * Math.PI;
+                items.push(b(x + Math.cos(a) * 4.6, 18 + Math.sin(a) * 4.2, -46, 1.4, 1.4, 4, stoneDark, [0, 0, a]));
+            }
+        }
+        items.push(b(0, 24, -46, 42, 4, 4.4, stone));
+        items.push(b(0, 26.4, -46, 43, 0.8, 5, stoneDark));
+        // balustrade on top
+        for (let x = -20; x <= 20; x += 1.6) items.push(b(x, 27.6, -45, 0.5, 1.6, 0.5, stone));
+        items.push(b(0, 28.6, -45, 42, 0.5, 1, stone));
+        // steps
+        for (let i = 0; i < 4; i++) items.push(b(0, 0.25 + i * 0.5, -40 - i * 1.3, 44 - i, 0.5, 1.4, i % 2 ? stoneDark : stone));
+        // back wall of the loggia
+        items.push(b(0, 12, -56, 40, 24, 1.5, '#9c9079'));
+        items.push(b(0, 2.2, -50, 40, 2.2, 10, '#c4b79d'));
+        // lion plinths
+        for (const x of [-15, 15]) items.push(b(x, 3.6, -41.5, 4, 2.4, 6, stoneDark));
+        return items;
+    }, []);
+    return (
+        <group>
+            <Batch items={detail} shadow />
+            {[-15, 15].map((x) => (
+                <group key={x} position={[x, 4.8, -41.5]} rotation={[0, 0, 0]}>
+                    <mesh castShadow position={[0, 1.4, -0.6]} scale={[1.2, 1.1, 2.4]}>
+                        <sphereGeometry args={[1, 12, 8]} />
+                        <meshStandardMaterial color="#8a8172" roughness={0.6} metalness={0.2} />
+                    </mesh>
+                    <mesh castShadow position={[0, 2.6, 1.4]} scale={[1.1, 1.2, 1.1]}>
+                        <sphereGeometry args={[1, 12, 8]} />
+                        <meshStandardMaterial color="#8a8172" roughness={0.6} metalness={0.2} />
+                    </mesh>
+                </group>
+            ))}
+            <Flag position={[-12, 29, -46]} kind="bavaria" height={8} size={1.4} />
+            <Flag position={[12, 29, -46]} kind="weimar" height={8} size={1.4} />
+        </group>
+    );
+}
+
+function Residenz() {
+    const items = useMemo(() => [
+        b(-48, 13, 10, 28, 26, 110, '#d9cdb5'),
+        b(-34, 26.5, 10, 1.2, 1, 110, stoneDark),
+        b(-34, 1.2, 10, 1.4, 2.4, 110, '#b3a68c'),
+        ...windowGrid({ axis: 'x', plane: -34, facing: 1, from: -40, to: 60, cols: 14, rows: 3, y0: 6, rowGap: 7, w: 2.6, h: 4.4, glass: '#5d6a6c', frame: '#ece2cb' }),
+    ], []);
+    return <Batch items={items} shadow />;
+}
+
+function Theatinerkirche() {
+    const ochre = '#d6a447';
+    const items = useMemo(() => [
+        b(52, 17, -40, 22, 34, 30, ochre),
+        b(40.6, 30, -40, 1.2, 2, 30, '#e7c37a'),
+        b(40.6, 16, -40, 1, 1.2, 30, '#e7c37a'),
+        ...[-58, -22].flatMap((z) => [
+            b(50, 25, z, 10, 50, 10, ochre),
+            b(50, 50.5, z, 11, 1.2, 11, '#e7c37a'),
+        ]),
+        ...windowGrid({ axis: 'x', plane: 41, facing: -1, from: -50, to: -30, cols: 3, rows: 2, y0: 9, rowGap: 12, w: 3, h: 6, glass: '#5b5148', frame: '#ecd29a' }),
+        b(40.8, 5, -40, 0.6, 9, 5, '#5a4232'),
+    ], []);
+    return (
+        <group>
+            <Batch items={items} shadow />
+            {[-58, -22].map((z) => (
+                <group key={z} position={[50, 51, z]}>
+                    <mesh castShadow position={[0, 4, 0]}>
+                        <sphereGeometry args={[5.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
+                        <meshStandardMaterial color="#5f7a69" roughness={0.6} metalness={0.25} />
+                    </mesh>
+                    <mesh castShadow position={[0, 10, 0]}>
+                        <coneGeometry args={[1.2, 5, 10]} />
+                        <meshStandardMaterial color="#5f7a69" roughness={0.6} metalness={0.25} />
+                    </mesh>
+                </group>
+            ))}
+            <mesh castShadow position={[64, 36, -40]}>
+                <cylinderGeometry args={[9, 9, 10, 20]} />
+                <meshStandardMaterial color={ochre} roughness={0.8} />
+            </mesh>
+            <mesh castShadow position={[64, 41, -40]}>
+                <sphereGeometry args={[9.4, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+                <meshStandardMaterial color="#5f7a69" roughness={0.6} metalness={0.25} />
+            </mesh>
+        </group>
+    );
+}
+
+function BanknoteCart({ at }: { at: Vec3 }) {
+    const items = useMemo(() => {
+        const list: Placement[] = [b(0, 1.5, 0, 3, 0.3, 4.6, '#6a4a32'), b(-1.5, 2.3, 0, 0.2, 1.6, 4.6, '#6a4a32'), b(1.5, 2.3, 0, 0.2, 1.6, 4.6, '#6a4a32'), b(0, 2.3, 2.3, 3, 1.6, 0.2, '#6a4a32'), b(0, 2.3, -2.3, 3, 1.6, 0.2, '#6a4a32')];
+        for (let i = 0; i < 26; i++) list.push(b(-0.9 + (i % 3) * 0.9, 1.9 + Math.floor(i / 9) * 0.45, -1.7 + (Math.floor(i / 3) % 3) * 1.6, 0.85, 0.42, 1.5, i % 2 ? '#c9b98e' : '#a7b28c', [0, (i % 5) * 0.05, 0]));
+        list.push(b(0, 0.8, 3.4, 0.2, 0.2, 3, '#5a3e2a', [0.5, 0, 0]));
+        return list;
+    }, []);
+    return (
+        <group position={at} rotation={[0, 0.5, 0]}>
+            <Batch items={items} shadow />
+            {[-1.8, 1.8].map((x) => (
+                <mesh key={x} position={[x, 1, -0.8]} rotation={[0, 0, Math.PI / 2]} castShadow>
+                    <torusGeometry args={[0.9, 0.12, 6, 16]} />
+                    <meshStandardMaterial color="#3a2c22" roughness={0.9} />
+                </mesh>
+            ))}
+            <PeriodFigure at={[1.2, 0, 3.8]} coat="#5b4c3d" facing={Math.PI} scale={2.3} pose="lean" />
+        </group>
+    );
+}
+
+function PoliceCordon({ z = -32, width = 30, scale = 2.4 }: { z?: number; width?: number; scale?: number }) {
+    const xs = useMemo(() => Array.from({ length: 13 }, (_, i) => -width / 2 + (i * width) / 12), [width]);
+    return (
+        <group>
+            {xs.map((x, i) => <PeriodFigure key={x} at={[x, 0, z + (i % 2) * 0.8]} wardrobe="soldier" coat={policeGreen} facing={0} scale={scale} />)}
+        </group>
+    );
+}
+
+export function Munich1923() {
+    const { id, ending } = useStage();
+    const police = ['explore-munich', 'putsch-choice', 'early-arrest', 'putsch-fails'].includes(id);
+    const column = id === 'putsch-choice' || id === 'putsch-wins' || ending === 'beer-hall-open';
+    const victory = id === 'putsch-wins';
+    const battle = id === 'odeon-battle';
+    const paving = useMemo(() => pavingTexture([10, 12]), []);
+    const lamps = useMemo<Vec3[]>(() => [[-24, 0, -20], [24, 0, -20], [-24, 0, 10], [24, 0, 10], [-24, 0, 40], [24, 0, 40]], []);
+    return (
+        <group>
+            <mesh receiveShadow position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+                <planeGeometry args={[140, 170]} />
+                <meshStandardMaterial map={paving} color="#9a907f" roughness={0.95} />
+            </mesh>
+            <Surface at={[0, 0.05, 20]} size={[22, 100]} kind="setts" tile={6} />
+            <Feldherrnhalle />
+            <Residenz />
+            <Theatinerkirche />
+            {[-6, 20].map((z, i) => (
+                <Facade key={z} position={[54, 0, z + 6]} rotation={-Math.PI / 2} width={24} height={20 + (i % 2) * 4} depth={14} color={['#d9c8a8', '#cdbb98', '#e0d2b4'][i]} roof="#7b4a37" rows={4} cols={6} />
+            ))}
+            <Lamps points={lamps} height={8} />
+            {!battle && <BanknoteCart at={[-16, 0, -3]} />}
+            {!battle && <Crowd spots={[
+                { at: [-22, 0, 22], count: 18, spread: 10, facing: 0.6 },
+                { at: [24, 0, 8], count: 22, spread: 12, facing: -0.9 },
+                { at: [26, 0, -14], count: 14, spread: 8, facing: -1.2 },
+                { at: [-20, 0, -18], count: 10, spread: 6, facing: 0.9 },
+            ]} palette={civilians} seed={23} />}
+            {battle && <Crowd spots={[{ at: [-30, 0, 30], count: 14, spread: 6, facing: 1.2 }, { at: [32, 0, 20], count: 14, spread: 6, facing: -1.3 }]} palette={civilians} seed={29} />}
+            {police && <PoliceCordon />}
+            {police && <group>
+                <PeriodFigure at={[-3, 0, -36]} wardrobe="soldier" coat="#2f463b" facing={0} scale={2.5} gesture={0.1} />
+                <Motorcar at={[-26, 0, -30]} angle={0.4} scale={1.9} />
+            </group>}
+            {column && <Crowd spots={[
+                { at: [-5, 0, victory ? -20 : 36], count: 30, spread: 9, facing: Math.PI },
+                { at: [5, 0, victory ? -10 : 46], count: 30, spread: 9, facing: Math.PI },
+                { at: [0, 0, victory ? 4 : 58], count: 30, spread: 12, facing: Math.PI },
+            ]} palette={['#5f5a47', '#6d6650', '#4f4c3f', '#3a3832']} seed={41} march={victory ? 2.2 : 0.9} />}
+            {victory && <>
+                <Flag position={[-10, 0, -8]} kind="bavaria" height={9} size={1.3} />
+                <Motorcar at={[8, 0, -30]} angle={Math.PI} scale={1.9} />
+            </>}
+            <hemisphereLight args={['#dfe3e6', '#6a6258', 0.45]} />
+        </group>
+    );
+}
+
+// ─── Interiors: the courtroom, the President's study, the Wolf's Lair ─────
+
+function Courtroom() {
+    const items = useMemo(() => [
+        b(0, 2.2, -12.5, 30, 4.4, 5, '#4a3324'),
+        b(0, 3.1, -10, 30, 6.2, 0.5, '#5a3e2b'),
+        b(0, 6.3, -10, 30.6, 0.3, 1.2, '#6d4c34'),
+        b(-15, 2, -1, 9, 4, 0.4, '#5a3e2b'),
+        b(-19.4, 2, 1.5, 0.4, 4, 5, '#5a3e2b'),
+        ...[6, 10, 14].flatMap((z) => [b(-8, 1.6, z, 14, 0.4, 2, '#5c4330'), b(-8, 2.6, z + 1, 14, 2, 0.3, '#5c4330'), b(10, 1.6, z, 14, 0.4, 2, '#5c4330'), b(10, 2.6, z + 1, 14, 2, 0.3, '#5c4330')]),
+        ...windowGrid({ axis: 'z', plane: -16, facing: 1, from: -16, to: 16, cols: 4, rows: 1, y0: 15, rowGap: 0, w: 4.6, h: 9, glass: '#d6dfe2', frame: '#e8e0cf', sill: false }),
+    ], []);
+    const judges: Vec3[] = [[-8, 4.4, -12.6], [-4, 4.4, -12.6], [0, 4.4, -12.6], [4, 4.4, -12.6], [8, 4.4, -12.6]];
+    return (
+        <group>
+            <RoomShell width={50} depth={32} height={26} floor="#6d5a46" wall="#c9bea6" trim="#4a3324" floorMap={groundNoise('#8a735b', [8, 8])} />
+            <Batch items={items} shadow />
+            {judges.map((at, i) => <PeriodFigure key={i} at={at} coat="#1d1e22" pose="seated" facing={0} scale={3} gesture={i === 2 ? 0.12 : 0} />)}
+            {[-17, -14].map((x) => <PeriodFigure key={x} at={[x, 0.2, 1.4]} coat="#3a3631" facing={0.35} scale={3} />)}
+            {[[-12, 6], [-6, 6], [4, 6], [12, 10], [-4, 14], [8, 14], [-12, 14]].map(([x, z], i) => (
+                <PeriodFigure key={i} at={[x, 0.2, z]} coat={civilians[i % civilians.length]} pose="seated" facing={Math.PI} scale={3} />
+            ))}
+            <DispatchTable at={[8, 0.2, -3]} width={8} papers={6} />
+            <TextPlate text="VOLKSGERICHT MÜNCHEN I" at={[0, 13, -15.5]} width={16} height={1.4} color="#e9dcc0" />
+            <directionalLight position={[0, 24, -10]} intensity={0.9} color="#fff3dc" />
+            <hemisphereLight args={['#f4e7cf', '#4b3a2c', 0.65]} />
+        </group>
+    );
+}
+
+function PresidentStudy() {
+    const shelves = useMemo(() => {
+        const items: Placement[] = [];
+        for (const side of [-1, 1]) {
+            items.push(b(side * 21, 7, -6, 3, 14, 14, '#4b3427'));
+            for (let r = 0; r < 5; r++) for (let i = 0; i < 12; i++) {
+                items.push(b(side * 19.6, 1.6 + r * 2.6, -12 + i * 1.05, 0.8, 1.6 + (i % 3) * 0.3, 0.9, ['#6b2d24', '#2f4a3a', '#7c6a45', '#3b3550'][(i + r) % 4]));
+            }
+        }
+        return items;
+    }, []);
+    const desk = useMemo(() => [
+        b(0, 3.4, -4, 15, 0.5, 6.4, '#4f3424'),
+        b(-5.6, 1.6, -4, 3.4, 3.2, 5.8, '#55392a'),
+        b(5.6, 1.6, -4, 3.4, 3.2, 5.8, '#55392a'),
+        b(0, 1.8, -6.9, 8, 2.8, 0.3, '#55392a'),
+        b(-2, 3.72, -3.4, 2.4, 0.08, 1.7, '#ece2cc', [0, 0.2, 0]),
+        b(1.4, 3.72, -3, 2.1, 0.08, 1.5, '#e4d7b8', [0, -0.1, 0]),
+        b(4.8, 3.95, -5.4, 0.4, 0.6, 0.4, '#2b2a28'),
+        b(4.8, 4.9, -5.2, 0.12, 1.6, 0.12, '#8a7346'),
+        b(4.8, 5.6, -4.8, 1.6, 0.6, 1.1, '#3f6b4c'),
+        b(0, 0.25, 2, 26, 0.1, 18, '#6e2f2b'),
+        b(0, 0.27, 2, 22, 0.1, 14, '#8a4335'),
+    ], []);
+    return (
+        <group>
+            <RoomShell width={46} depth={30} height={24} floor="#5d4634" wall="#3f5a4c" trim="#4b3427" floorMap={groundNoise('#7a5f45', [6, 6])} />
+            <Batch items={shelves} shadow />
+            <Batch items={desk} shadow />
+            <InstancedBoxes items={[b(0, 13, -14.9, 10, 14, 0.3, '#d8e1e6'), b(0, 13, -14.7, 0.3, 14, 0.2, '#e8dfc8'), b(0, 13, -14.7, 10, 0.3, 0.2, '#e8dfc8'),
+                b(-6.2, 12, -14.6, 2.4, 18, 0.6, '#6b2a26'), b(6.2, 12, -14.6, 2.4, 18, 0.6, '#6b2a26')]} glow={0.08} />
+            <InstancedBoxes items={[b(-11, 13, -14.6, 6, 7.6, 0.4, '#8a6d3b'), b(-11, 13, -14.4, 5, 6.6, 0.1, '#56513f')]} />
+            <Flag position={[-15, 0.2, -11]} kind="weimar" height={15} size={1.7} />
+            <PeriodFigure at={[-9, 0.2, -1]} coat="#2b2b2f" facing={0.6} scale={3} gesture={0.06} />
+            <directionalLight position={[0, 20, -18]} intensity={1.1} color="#fff0d6" />
+            <pointLight position={[4.8, 7, -4]} intensity={18} distance={20} color="#ffd59a" />
+            <hemisphereLight args={['#f2e5cb', '#3a3027', 0.6]} />
+        </group>
+    );
+}
+
+function BriefingHut({ blast }: { blast: 'none' | 'shielded' | 'full' }) {
+    const planks = useMemo(() => {
+        const items: Placement[] = [];
+        for (let y = 0; y < 13; y++) {
+            items.push(b(0, 0.9 + y * 1.6, -15.6, 44, 1.5, 0.5, y % 2 ? '#a68a65' : '#b0936c'));
+        }
+        // window frames on the left and back walls, open to the forest
+        for (const z of [-10, -2, 6]) items.push(b(-21.6, 9, z, 0.6, 7, 5.6, '#7a6248'), b(-21.6, 9, z, 0.8, 6, 4.6, '#cfe3d4'));
+        for (const x of [-12, 12]) items.push(b(x, 10, -15.2, 6, 7, 0.4, '#7a6248'), b(x, 10, -15.0, 5, 6, 0.2, '#cfe3d4'));
+        return items;
+    }, []);
+    const table = useMemo(() => {
+        const items: Placement[] = [
+            b(0, 3.7, -2, 26, 0.6, 7.4, '#6e4b2e'),
+            b(-6.5, 1.75, -2, 4.4, 3.5, 5.6, '#5b3d25'),
+            b(6.5, 1.75, -2, 4.4, 3.5, 5.6, '#5b3d25'),
+            b(-4, 4.04, -2.4, 9, 0.06, 5.6, '#cdbf8e', [0, 0.04, 0]),
+            b(5, 4.06, -1.8, 8, 0.06, 5, '#b8c298', [0, -0.06, 0]),
+            b(0, 4.1, -1, 1.2, 0.05, 0.8, '#ece2cc'),
+        ];
+        if (blast !== 'full') items.push(b(blast === 'shielded' ? 9.6 : 3.2, 0.95, blast === 'shielded' ? -1 : 1, 2.4, 1.6, 0.8, '#4a2f1f'));
+        if (blast !== 'none') items.push(b(2, 0.6, 4, 6, 0.4, 1.5, '#6e4b2e', [0.2, 0.6, 0.3]), b(-8, 0.4, 6, 4, 0.3, 1.2, '#6e4b2e', [0, -0.8, 0.2]));
+        return items;
+    }, [blast]);
+    const officers: [number, number, number][] = [[-9, -7, 0], [-4, -7, 0], [0, -7.2, 0], [4, -7, 0], [9, -7, 0], [-12, -2, 1.3], [12, -2, -1.3], [-7, 3, Math.PI], [-1, 3.4, Math.PI]];
+    return (
+        <group>
+            <RoomShell width={44} depth={32} height={21} floor="#8c7253" wall="#b0936c" ceiling="#9c8361" trim="#6c5539" floorMap={groundNoise('#a08463', [8, 6])} />
+            <Batch items={planks} />
+            <Batch items={table} shadow />
+            {officers.map(([x, z, f], i) => (
+                <PeriodFigure key={i} at={[x, 0.2, z]} wardrobe="soldier" coat={i === 2 ? '#56594b' : '#62664f'} facing={f} scale={3}
+                    pose={blast === 'none' ? (i === 2 ? 'lean' : 'stand') : i % 3 === 0 ? 'recoil' : 'stand'} />
+            ))}
+            <Grove positions={[[-34, 0, -14], [-40, 0, 0], [-36, 0, 14], [-12, 0, -34], [10, 0, -36], [26, 0, -32], [-28, 0, -30]]} style="forest" seed={17} />
+            {blast !== 'none' && <>
+                <SmokeColumn at={[1, 2, -2]} height={22} color="#5b5550" spread={1.6} />
+                <Fire position={[2, 0.4, 1]} scale={1.6} />
+            </>}
+            <directionalLight position={[-30, 26, 10]} intensity={1.3} color="#fff4d8" />
+            <hemisphereLight args={['#f2ecd6', '#4f4232', 0.6]} />
+        </group>
+    );
+}
+
+export function WeimarRoom({ room }: { room: 'court' | 'study' | 'hut' }) {
+    const { id, line } = useStage();
+    if (room === 'court') return <Courtroom />;
+    if (room === 'study') return <PresidentStudy />;
+    const blast = id === 'bomb-fails' ? (line > 0 ? 'shielded' : 'none') : id === 'bomb-kills' ? 'full' : 'none';
+    return <BriefingHut blast={blast} />;
+}
+
+// ─── Berlin: the Reichstag (1933) and the Bendlerblock (1944) ─────────────
+
+/** `imperial` flies the black-white-red flag the regime brought back in March 1933. */
+function Reichstag({ burning, imperial = false }: { burning: boolean; imperial?: boolean }) {
+    const glass = burning ? '#ff9b3d' : '#5c6a70';
+    const body = useMemo(() => [
+        b(0, 14, -90, 96, 28, 46, '#bfb39b'),
+        ...[-41, 41].flatMap((x) => [-67, -113].flatMap((z) => [b(x, 19, z, 16, 38, 16, '#b3a78f'), b(x, 38.6, z, 17, 1.2, 17, '#9d927c')])),
+        b(0, 28.6, -90, 98, 1.2, 48, '#a99d86'),
+        b(0, 1.2, -66, 98, 2.4, 2, '#a99d86'),
+        // portico
+        b(0, 24.6, -61, 34, 3.2, 8, '#c7bba3'),
+        b(0, 1.2, -60, 36, 2.4, 10, '#b5a990'),
+        ...Array.from({ length: 6 }, (_, i) => b(0, 0.25 + i * 0.5, -53 + i * 1.1, 36 - i, 0.5, 1.2, i % 2 ? '#a99d86' : '#b8ac93')),
+    ], []);
+    const windows = useMemo(() => [
+        ...windowGrid({ axis: 'z', plane: -67, facing: 1, from: -30, to: -18, cols: 3, rows: 2, y0: 9, rowGap: 9, w: 3, h: 5.4, glass, frame: '#d8cdb4' }),
+        ...windowGrid({ axis: 'z', plane: -67, facing: 1, from: 18, to: 30, cols: 3, rows: 2, y0: 9, rowGap: 9, w: 3, h: 5.4, glass, frame: '#d8cdb4' }),
+        ...windowGrid({ axis: 'z', plane: -59, facing: 1, from: -41, to: -41, cols: 1, rows: 3, y0: 8, rowGap: 9, w: 3.4, h: 5, glass, frame: '#c8bca3' }),
+        ...windowGrid({ axis: 'z', plane: -59, facing: 1, from: 41, to: 41, cols: 1, rows: 3, y0: 8, rowGap: 9, w: 3.4, h: 5, glass, frame: '#c8bca3' }),
+    ], [glass]);
+    return (
+        <group>
+            <Batch items={body} shadow />
+            <InstancedBoxes items={windows} glow={burning ? 0.9 : 0} />
+            {Array.from({ length: 6 }, (_, i) => <Column key={i} at={[-13 + i * 5.2, 2.4, -58]} height={20.6} radius={1.2} color="#cfc4ad" />)}
+            <mesh castShadow position={[0, 28.4, -58.6]} rotation={[0, 0, 0]} scale={[17, 5, 1]}>
+                <coneGeometry args={[1, 1, 3, 1]} />
+                <meshStandardMaterial color="#c7bba3" roughness={0.8} />
+            </mesh>
+            <TextPlate text="DEM DEUTSCHEN VOLKE" at={[0, 24.4, -56.9]} width={22} height={1.8} color="#4a4336" />
+            {/* the glass and iron dome over the plenary hall */}
+            <mesh castShadow position={[0, 33, -90]}>
+                <boxGeometry args={[26, 8, 26]} />
+                <meshStandardMaterial color="#b3a78f" roughness={0.8} />
+            </mesh>
+            <mesh position={[0, 37, -90]}>
+                <sphereGeometry args={[12.5, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+                <meshStandardMaterial color={glass} emissive={burning ? '#ff6a1a' : '#000000'} emissiveIntensity={burning ? 1.4 : 0} roughness={0.25} metalness={0.4} transparent opacity={burning ? 0.92 : 0.82} />
+            </mesh>
+            <mesh position={[0, 37, -90]}>
+                <sphereGeometry args={[12.7, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
+                <meshStandardMaterial color="#2f3434" wireframe roughness={0.5} />
+            </mesh>
+            {[-41, 41].map((x) => <Flag key={x} position={[x, 39.2, -67]} kind={imperial ? 'german-empire' : 'weimar'} height={7} size={1.3} />)}
+            {burning && <>
+                <Fire position={[0, 36, -90]} scale={9} />
+                <Fire position={[-8, 34, -84]} scale={5} />
+                <Fire position={[9, 34, -86]} scale={5.5} />
+                <Fire position={[-24, 19, -66.5]} scale={2.6} />
+                <Fire position={[24, 10, -66.5]} scale={2.2} />
+                <SmokeColumn at={[0, 46, -90]} height={90} color="#2a2422" spread={3.4} count={20} />
+                <pointLight position={[0, 46, -82]} intensity={260} distance={110} color="#ff7a2a" />
+            </>}
+        </group>
+    );
+}
+
+function Bendlerblock() {
+    const grey = '#9a968b';
+    const body = useMemo(() => [
+        b(0, 13, -80, 96, 26, 18, grey),
+        b(-40, 13, -50, 16, 26, 44, '#8f8b80'),
+        b(40, 13, -50, 16, 26, 44, '#8f8b80'),
+        b(0, 26.6, -80, 97, 1.2, 19, '#7c786e'),
+        ...windowGrid({ axis: 'z', plane: -71, facing: 1, from: -28, to: 28, cols: 11, rows: 4, y0: 5, rowGap: 5.6, w: 2.4, h: 3.6, glass: '#3f4648', frame: '#b6b2a6' }),
+        ...windowGrid({ axis: 'x', plane: -32, facing: 1, from: -66, to: -32, cols: 6, rows: 4, y0: 5, rowGap: 5.6, w: 2.4, h: 3.6, glass: '#3f4648', frame: '#b6b2a6' }),
+        ...windowGrid({ axis: 'x', plane: 32, facing: -1, from: -66, to: -32, cols: 6, rows: 4, y0: 5, rowGap: 5.6, w: 2.4, h: 3.6, glass: '#3f4648', frame: '#b6b2a6' }),
+        // rubble and bomb damage
+        b(-28, 1, 20, 9, 2, 6, '#7b746a', [0.1, 0.4, 0.05]),
+        b(30, 0.8, 30, 7, 1.6, 5, '#857e72', [0, -0.3, 0.1]),
+        b(44, 6, -32, 8, 12, 2, '#6f6b62', [0, 0, 0.25]),
+    ], []);
+    return (
+        <group>
+            <Batch items={body} shadow />
+            <Surface at={[0, 0.05, -45]} size={[64, 44]} kind="setts" tile={6} />
+            <SmokeColumn at={[-70, 0, -110]} height={60} color="#4b4746" spread={2.2} />
+            <SmokeColumn at={[90, 0, -40]} height={50} color="#59534e" spread={2} />
+        </group>
+    );
+}
+
+export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
+    const { id, ending } = useStage();
+    const lawn = useMemo(() => groundNoise('#748656', [10, 8]), []);
+    const lamps = useMemo<Vec3[]>(() => [[-30, 0, -36], [30, 0, -36], [-30, 0, -4], [30, 0, -4], [-30, 0, 28], [30, 0, 28]], []);
+    const marching = id === 'dictatorship';
+    const peaceful = ['golden-years', 'quiet-years', 'republic-holds', 'sa-crushed'].includes(id) || ending === 'republic-endures' || ending === 'republic-defended';
+    const troops = id === 'army-rule' || ending === 'generals' || ending === 'generals-decree';
+    if (variant === '1944') {
+        const victory = id === 'valkyrie-wins' || ending === 'valkyrie';
+        return (
+            <group>
+                <mesh receiveShadow position={[0, 0.03, -10]} rotation={[-Math.PI / 2, 0, 0]}>
+                    <planeGeometry args={[150, 150]} />
+                    <meshStandardMaterial map={pavingTexture([12, 12])} color="#8d867a" roughness={0.95} />
+                </mesh>
+                <Bendlerblock />
+                <Lamps points={lamps} height={8} />
+                {id !== 'bendler-battle' && <Crowd spots={[{ at: [-12, 0, -40], count: 14, spread: 10, facing: 0 }, { at: [14, 0, -36], count: 14, spread: 10, facing: 0 }]}
+                    palette={victory ? ['#666b55', '#5d6150', '#707560'] : ['#34383b', '#2d3133', '#3f4346']} seed={63} />}
+                {victory && <Flag position={[0, 26, -72]} kind="weimar" height={9} size={1.5} />}
+                <hemisphereLight args={['#d7dade', '#5a5650', 0.45]} />
+            </group>
+        );
+    }
+    return (
+        <group>
+            <mesh receiveShadow position={[0, 0.04, -10]} rotation={[-Math.PI / 2, 0, 0]}>
+                <planeGeometry args={[120, 90]} />
+                <meshStandardMaterial map={lawn} color="#7d8e5c" roughness={1} />
+            </mesh>
+            <Surface at={[0, 0.07, -16]} size={[14, 76]} kind="gravel" tile={6} />
+            <Surface at={[0, 0.06, -46]} size={[110, 12]} kind="gravel" tile={6} />
+            <Reichstag burning={variant === 'fire'} imperial={marching || troops} />
+            <Grove positions={[[-58, 0, -40], [-62, 0, -18], [-58, 0, 6], [-62, 0, 30], [58, 0, -40], [62, 0, -18], [58, 0, 6], [62, 0, 30], [-74, 0, -70], [76, 0, -72]]} seed={31} />
+            <Lamps points={lamps} height={8} lit={variant === 'fire'} />
+            {variant === 'fire' && <>
+                <Crowd spots={[{ at: [-18, 0, -20], count: 26, spread: 14, facing: Math.PI }, { at: [20, 0, -16], count: 26, spread: 14, facing: Math.PI }]} palette={civilians} seed={77} />
+                <Motorcar at={[-8, 0, -40]} angle={0.2} scale={2} taxi />
+                <Motorcar at={[10, 0, -42]} angle={-0.3} scale={2} taxi />
+            </>}
+            {peaceful && <>
+                <Crowd spots={[{ at: [-20, 0, -6], count: 16, spread: 14, facing: 0.4 }, { at: [18, 0, 4], count: 16, spread: 14, facing: -0.5 }, { at: [0, 0, 20], count: 10, spread: 10, facing: Math.PI }]} palette={civilians} seed={88} />
+                <Motorcar at={[-20, 0, -44]} angle={Math.PI / 2} scale={2} moving />
+                {id !== 'golden-years' && id !== 'quiet-years' && <Flag position={[0, 0.1, -30]} kind="weimar" height={14} size={1.8} />}
+            </>}
+            {troops && <Crowd spots={[{ at: [-10, 0, -34], count: 24, spread: 10, facing: 0 }, { at: [10, 0, -34], count: 24, spread: 10, facing: 0 }]} palette={['#5d6150', '#62664f']} seed={91} />}
+            {marching && <Crowd spots={[{ at: [-6, 0, 10], count: 34, spread: 6, facing: Math.PI / 2 }, { at: [6, 0, 18], count: 34, spread: 6, facing: Math.PI / 2 }]} palette={brownShirts} seed={95} march={2.4} />}
+            <hemisphereLight args={variant === 'fire' ? ['#6a5a6e', '#2a1d18', 0.35] : ['#e4e7e6', '#5b5a4c', 0.45]} />
+        </group>
+    );
+}

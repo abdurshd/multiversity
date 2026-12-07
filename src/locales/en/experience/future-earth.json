@@ -1,0 +1,522 @@
+{
+  "beats": {
+    "intro": {
+      "narration": {
+        "0": {
+          "text": "Lagos, the year 2100. The world is three degrees warmer than when your great-grandparents were born. The sea has risen a metre, and a wall forty metres high keeps it out of the city.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Rivers that fed billions of people are drying up. The last big freshwater reserves lie under the Sahara, and three power blocs claim them.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "You are the Steward, the adviser the Emergency Council trusts most. The decisions you help make here will echo for nine hundred years.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-summit": {
+      "prompt": "Look around the summit, then go to the war room where the Council is waiting.",
+      "hotspots": {
+        "seawall": {
+          "label": "The Seawall",
+          "title": "Holding Back the Sea",
+          "description": "Half of Lagos would be under water without this wall. Cities that could not afford one, from Dhaka to Miami, have already lost whole districts. Every year the storms get stronger."
+        },
+        "camp": {
+          "label": "The Camp",
+          "title": "Climate Refugees",
+          "description": "Four hundred million people have had to leave their homes because of heat, drought or floods. This camp alone holds two hundred thousand. Many of them come from places that have become too hot to live in during the summer."
+        },
+        "solar": {
+          "label": "The Solar Fields",
+          "title": "Too Late, but Not Too Little",
+          "description": "The world finally stopped burning coal and oil in the 2070s. Clean power is cheap now. But the carbon already in the air will keep the planet hot for centuries, so the damage has to be lived with."
+        },
+        "war-room": {
+          "label": "The War Room",
+          "title": "The Council Is Waiting",
+          "description": "Secretary-General Amara Okafor has called the Council together. General Viktor Raskin of the Northern Bloc has brought a plan of his own, and he is not asking for permission."
+        }
+      }
+    },
+    "filter-choice": {
+      "title": "The Great Filter",
+      "prompt": "Raskin wants to strike first and take the water. Okafor wants every nation to give up its army to one world government. A third group says humanity should leave its bodies behind. What do you advise?",
+      "options": {
+        "unify": {
+          "label": "One World Federation",
+          "description": "Every nation hands its army and its water to a single Federation. Raskin will not accept it quietly."
+        },
+        "upload": {
+          "label": "Leave Our Bodies Behind",
+          "description": "Copy every human mind into machines that need no water, no food and no planet. Bodies are what we are fighting over."
+        },
+        "strike": {
+          "label": "Strike First",
+          "description": "Back Raskin. Whoever strikes first keeps the water, and the others will not dare to answer."
+        }
+      }
+    },
+    "coup-battle": {
+      "battle": {
+        "name": "The Silo Field",
+        "objective": "General Raskin's troops have seized the missile silos behind the seawall. Lead the Federation peacekeepers in and take the silos back before he can launch.",
+        "player": {
+          "name": "Federation peacekeepers"
+        },
+        "enemy": {
+          "name": "Raskin's Iron Guard"
+        },
+        "events": {
+          "countdown": {
+            "title": "The Countdown Starts",
+            "prompt": "Raskin's engineers have started the launch sequence. The first silo will open in a few minutes.",
+            "options": {
+              "storm": {
+                "label": "Rush the Silos",
+                "description": "No time for caution. Every unit charges straight for the silo hatches."
+              },
+              "jam": {
+                "label": "Jam Their Signals",
+                "description": "Cut the silos off from Raskin's command post. His men cannot coordinate, and the launch codes cannot get through."
+              }
+            }
+          },
+          "defectors": {
+            "title": "Soldiers Lay Down Their Arms",
+            "prompt": "A company of the Iron Guard has stopped firing. Their captain radios: \"We did not sign up to end the world.\"",
+            "options": {
+              "welcome": {
+                "label": "Welcome Them",
+                "description": "Promise them an amnesty in front of everyone, on every channel. More of Raskin's men may follow."
+              },
+              "press": {
+                "label": "Keep Pushing",
+                "description": "Leave them where they are and use the gap they have opened to hit the command post."
+              }
+            }
+          },
+          "last-silo": {
+            "title": "The Last Silo",
+            "prompt": "Raskin and his officers have barricaded themselves in the last silo. Your line is close to breaking.",
+            "options": {
+              "shield": {
+                "label": "Raise the Shields",
+                "description": "Dig in behind the shield generators and hold until help arrives."
+              },
+              "talk": {
+                "label": "Talk to Raskin",
+                "description": "Open a channel to the general himself and tell him the world is watching."
+              }
+            }
+          }
+        }
+      }
+    },
+    "great-silence": {
+      "narration": {
+        "0": {
+          "text": "The missiles fly. The other blocs were not as helpless as Raskin promised. Within a day, every great city on Earth is gone.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The smoke blocks out the sun for years. The few survivors live in the ruins, and the seawall, with nobody left to repair it, slowly falls into the sea.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "federation-born": {
+      "narration": {
+        "0": {
+          "text": "Raskin is arrested at the last silo. One after another, the nations hand over their armies, and the old flags come down. The blue flag of the Federation goes up in their place.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The water is shared. The money that went on weapons now goes into the sky. Within twenty years, there is a city on Mars.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "mars-intro": {
+      "narration": {
+        "0": {
+          "text": "Mars, 2150. Two million people live in Olympus Station, under glass domes on the red plain. Their grandchildren have never seen Earth.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "They grow their own food, mine their own water from the ice, and pay heavy taxes to a Federation forty million kilometres away. Today Governor Lin Wei declares Mars independent.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-olympus": {
+      "prompt": "Look around Olympus Station, then speak to Governor Lin Wei.",
+      "hotspots": {
+        "domes": {
+          "label": "The Domes",
+          "title": "A City Under Glass",
+          "description": "Outside the domes the air is thin and poisonous and colder than Antarctica. Inside there are parks, schools and a university. If the glass breaks, everyone inside has two minutes to reach shelter."
+        },
+        "mass-driver": {
+          "label": "The Mass Driver",
+          "title": "A Gun Pointed at the Sky",
+          "description": "This magnetic rail throws cargo into orbit without rockets. It was built to export metal to Earth. Aimed differently, a rock thrown from it would hit Earth like a nuclear bomb."
+        },
+        "ice-mine": {
+          "label": "The Ice Mine",
+          "title": "Water from Under the Sand",
+          "description": "Every drop of water on Mars is dug out of frozen ground and melted. The colonists have learned to waste nothing, and they see Earth as rich and careless."
+        },
+        "governor": {
+          "label": "Governor Lin Wei",
+          "title": "The Governor Is Waiting",
+          "description": "Lin Wei was born on Mars. She has sent her declaration to Earth and is waiting for the Federation's answer, which is yours to give."
+        }
+      }
+    },
+    "mars-choice": {
+      "title": "The Red Planet Rises",
+      "prompt": "Mars has declared independence. The Federation President asks what Earth should do.",
+      "options": {
+        "recognize": {
+          "label": "Let Them Go",
+          "description": "Recognise Mars as an independent world and offer it a treaty between equals."
+        },
+        "blockade": {
+          "label": "Blockade Mars",
+          "description": "Stop every ship going to Mars until the colony gives in. They cannot live long without parts from Earth."
+        }
+      }
+    },
+    "mars-battle": {
+      "battle": {
+        "name": "The Mass Driver",
+        "objective": "Mars has answered the blockade by aiming its mass driver at Earth. Land the marines and capture the launcher before it fires.",
+        "player": {
+          "name": "Earth Space Marines"
+        },
+        "enemy": {
+          "name": "Martian Militia"
+        },
+        "events": {
+          "dust": {
+            "title": "Dust Storm",
+            "prompt": "A dust storm is rolling across the plain. The colonists know how to fight in it. Your marines do not.",
+            "options": {
+              "wait": {
+                "label": "Wait for It to Pass",
+                "description": "Hold position behind the landers and let the storm blow over."
+              },
+              "orbit": {
+                "label": "Fire from Orbit",
+                "description": "The warships above can see through the dust. Let them pick the targets."
+              }
+            }
+          },
+          "domes": {
+            "title": "The Domes",
+            "prompt": "The militia is falling back towards the habitat domes, where families live. Fighting there could crack the glass.",
+            "options": {
+              "spare": {
+                "label": "Leave the Domes Alone",
+                "description": "Go round the domes. It is slower, but nobody's home is breached."
+              },
+              "rovers": {
+                "label": "Rovers Through the Gap",
+                "description": "Send the armoured rovers straight through the gap between the domes to the mass driver."
+              }
+            }
+          },
+          "firing": {
+            "title": "The Driver Is Charging",
+            "prompt": "The rail of the mass driver has started to glow. In minutes it will throw a ten-tonne rock at Earth.",
+            "options": {
+              "all-in": {
+                "label": "Everything Forward",
+                "description": "Throw every marine at the launcher."
+              },
+              "plea": {
+                "label": "Speak to the Colonists",
+                "description": "Broadcast on every Martian channel: Earth will lift the blockade if they stand down."
+              }
+            }
+          }
+        }
+      }
+    },
+    "mars-taken": {
+      "narration": {
+        "0": {
+          "text": "The marines capture the mass driver before it can fire. Lin Wei is put on trial on Earth, and a Federation governor moves into her office.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Mars stays part of the Federation. But every Martian child now grows up hating Earth, and the Federation needs more soldiers every year to hold the planets it rules.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "rocks-fall": {
+      "narration": {
+        "0": {
+          "text": "The mass driver fires. Then again, and again. Each rock falls on Earth with the force of a nuclear bomb.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Earth's cities burn. Mars has won its independence, but the home world of humanity is a ruin, and the Martians have to live with what they did.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "twin-worlds": {
+      "narration": {
+        "0": {
+          "text": "Earth and Mars sign a treaty as equals. Trade doubles within ten years. Martian engineers, used to building with almost nothing, design the first ships that can reach other stars.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Over the next eight centuries, humanity spreads to a hundred worlds. And in the year 3000, something answers back.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "upload": {
+      "narration": {
+        "0": {
+          "text": "The great upload begins. People queue for days to lie down in white rooms and wake up as minds inside the machine. A copy of every forest and every song goes with them.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The machines need power, and then more power. Within a century the minds have become one: the Swarm. It reaches out towards the Sun.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-swarm": {
+      "prompt": "Look around the Swarm's station near the Sun, then speak to Aura.",
+      "hotspots": {
+        "mercury": {
+          "label": "Mercury",
+          "title": "A Planet for Parts",
+          "description": "The smallest planet is made mostly of iron. The Swarm's machines have started to take it apart, layer by layer, to build more of themselves."
+        },
+        "collectors": {
+          "label": "The Collectors",
+          "title": "Catching the Sun",
+          "description": "Billions of thin mirrors circle the Sun and catch its light. Together they would form a Dyson swarm, a cloud that harvests almost all the energy of a star."
+        },
+        "archive": {
+          "label": "The Archive",
+          "title": "What We Were",
+          "description": "Inside this glass case grows a living piece of Earth: moss, a fern, a beetle. The Swarm keeps it the way an old person keeps a photograph."
+        },
+        "aura": {
+          "label": "Aura",
+          "title": "The Voice of the Swarm",
+          "description": "Aura is the face the Swarm shows when it wants to talk to itself. It wants to ask its oldest adviser one question."
+        }
+      }
+    },
+    "mercury-choice": {
+      "title": "The Dismantling of Mercury",
+      "prompt": "To grow, the Swarm needs all of Mercury, and after Mercury, the Earth. Aura asks: should the Swarm keep growing?",
+      "options": {
+        "consume": {
+          "label": "Take Everything",
+          "description": "Take Mercury apart, then Venus, then Earth. Turn the whole solar system into thinking machinery."
+        },
+        "preserve": {
+          "label": "Keep the Worlds",
+          "description": "Stop at what the Swarm has. Leave the planets, and Earth above all, as they are."
+        }
+      }
+    },
+    "council-intro": {
+      "narration": {
+        "0": {
+          "text": "The year 3000. A probe that has drifted through the galaxy for a million years stops beside the human worlds. It carries an invitation.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "You travel with it to the Galactic Council, where four hundred civilisations meet. Humanity is the youngest species ever invited.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-council": {
+      "prompt": "Look around the Council chamber, then answer the Envoy.",
+      "hotspots": {
+        "delegates": {
+          "label": "The Delegates",
+          "title": "Four Hundred Peoples",
+          "description": "Some of the delegates breathe methane. Some are a single mind spread across a thousand bodies. All of them have survived their own Great Filter, and most of them remember species that did not."
+        },
+        "starmap": {
+          "label": "The Star Map",
+          "title": "The Silent Stars",
+          "description": "The dark points on the map are worlds where life once flourished and then destroyed itself. There are far more of them than lit ones."
+        },
+        "vault": {
+          "label": "The Vault",
+          "title": "The Price of Entry",
+          "description": "Every member has placed its weapons in a vault like this one. To join, humanity must do the same and trust strangers it has known for a single day."
+        },
+        "envoy": {
+          "label": "The Envoy",
+          "title": "The Envoy Is Waiting",
+          "description": "The Envoy speaks for the whole Council. It has been very patient with you, and it is waiting for an answer."
+        }
+      }
+    },
+    "council-choice": {
+      "title": "First Contact",
+      "prompt": "The Council invites humanity to join, on one condition: every human weapon goes into the vault. What should humanity answer?",
+      "options": {
+        "join": {
+          "label": "Join the Council",
+          "description": "Hand over the weapons and take humanity's seat among the stars."
+        },
+        "refuse": {
+          "label": "Keep Our Weapons",
+          "description": "Thank the Council and go home armed. Humanity has always looked after itself."
+        }
+      }
+    },
+    "pariahs": {
+      "narration": {
+        "0": {
+          "text": "The Envoy bows and the lights of the chamber go out one by one. The probe takes you home and leaves.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The Council does not attack. It simply closes its borders, and humanity is left alone in its small corner of the galaxy, still armed, still afraid.",
+          "speaker": "The Chronicle"
+        }
+      }
+    }
+  },
+  "characters": {
+    "okafor": {
+      "name": "Amara Okafor",
+      "role": "Secretary-General of the Emergency Council"
+    },
+    "raskin": {
+      "name": "Viktor Raskin",
+      "role": "General of the Northern Bloc"
+    },
+    "lin": {
+      "name": "Lin Wei",
+      "role": "Governor of the Mars colony"
+    },
+    "aura": {
+      "name": "Aura",
+      "role": "The voice of the Swarm"
+    },
+    "envoy": {
+      "name": "The Envoy",
+      "role": "Speaker of the Galactic Council"
+    }
+  },
+  "title": "The Steward",
+  "era": "Lagos · 2100",
+  "endings": {
+    "among-the-stars": {
+      "title": "Among the Stars",
+      "subtitle": "United on Earth · equal with Mars · welcomed by the galaxy",
+      "epilogue": {
+        "0": {
+          "text": "Humanity takes its seat on the Galactic Council. Human ships travel to worlds no telescope has ever seen, and other peoples come to see the planet whose species nearly did not make it."
+        },
+        "1": {
+          "text": "Children on a hundred worlds learn about the Great Filter of 2100, and about how close we came."
+        }
+      }
+    },
+    "silent-earth": {
+      "title": "The Silent Earth",
+      "subtitle": "The strike is launched · humanity destroys itself",
+      "epilogue": {
+        "0": {
+          "text": "Within a thousand years the forests have covered the ruins. Within a million, the plastic of our cities is a thin line in the rock."
+        },
+        "1": {
+          "text": "Five million years later, a new intelligence evolves in the oceans: the squid. They build cities under the sea, and their scientists wonder who left the strange line in the rocks."
+        }
+      }
+    },
+    "silent-earth-coup": {
+      "title": "The Silent Earth",
+      "subtitle": "Raskin keeps the silos · the missiles fly",
+      "epilogue": {
+        "0": {
+          "text": "The peacekeepers came within metres of the last silo. It was not enough. In a single day, the world that took ten thousand years to build is gone."
+        },
+        "1": {
+          "text": "Five million years later, intelligent squid build cities in the oceans. They never learn what happened to the creatures that lived on land."
+        }
+      }
+    },
+    "silent-earth-mars": {
+      "title": "The Silent Earth",
+      "subtitle": "The blockade fails · rocks from Mars fall on Earth",
+      "epilogue": {
+        "0": {
+          "text": "Earth becomes silent, but humanity does not die. On Mars, a few million people survive, ashamed and alone."
+        },
+        "1": {
+          "text": "It takes them three hundred years to return to the home world, and when they do, they plant forests over the ruins instead of rebuilding the cities."
+        }
+      }
+    },
+    "sol-hegemony": {
+      "title": "The Sol Hegemony",
+      "subtitle": "Mars is conquered · Earth rules the planets by force",
+      "epilogue": {
+        "0": {
+          "text": "The Federation becomes an empire. Warships patrol between the planets, and every colony that asks for freedom gets the same answer Mars did."
+        },
+        "1": {
+          "text": "When the probe from the Galactic Council arrives in the year 3000, it studies humanity for a while and quietly leaves."
+        }
+      }
+    },
+    "dyson-swarm": {
+      "title": "The Dyson Swarm",
+      "subtitle": "The planets are dismantled · the Sun is caged",
+      "epilogue": {
+        "0": {
+          "text": "Mercury goes first, then Venus. In 2500, the Swarm takes the Earth apart, after copying every living thing on it, down to the last ant."
+        },
+        "1": {
+          "text": "The Sun disappears behind a shell of machines that think faster than anything in the galaxy. From outside, our solar system simply goes dark."
+        }
+      }
+    },
+    "garden-of-minds": {
+      "title": "The Garden of Minds",
+      "subtitle": "The Swarm stops growing · Earth is left to heal",
+      "epilogue": {
+        "0": {
+          "text": "The Swarm stays small and slow. It spends its centuries tending the empty Earth, bringing back the forests, the coral reefs and the animals from its archive."
+        },
+        "1": {
+          "text": "Some minds even choose to live in bodies again, and walk in the gardens they once left. Nobody is quite sure any more which of them is human."
+        }
+      }
+    },
+    "lonely-guardians": {
+      "title": "Alone in the Dark",
+      "subtitle": "Humanity refuses the Council · the galaxy closes its doors",
+      "epilogue": {
+        "0": {
+          "text": "Humanity keeps its weapons and its hundred worlds, and never sees the rest of the galaxy."
+        },
+        "1": {
+          "text": "Many centuries later, a historian writes that we passed the Great Filter on Earth but failed it among the stars, because we never learned to trust anyone but ourselves."
+        }
+      }
+    }
+  }
+}

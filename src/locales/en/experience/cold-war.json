@@ -1,0 +1,567 @@
+{
+  "beats": {
+    "intro": {
+      "narration": {
+        "0": {
+          "text": "Berlin, June 1948. Three years after Hitler's defeat, the city is still mostly rubble, and it lies a hundred and sixty kilometres inside the Soviet zone of Germany.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The wartime allies have fallen out. Churchill has warned of an \"iron curtain\" across Europe. Now Stalin has closed every road, railway and canal into the western half of Berlin, to force the Americans, British and French out.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Two million people have food for thirty-six days and coal for forty-five. You will advise three American presidents across forty years of the Cold War. The first is Harry Truman.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-berlin": {
+      "prompt": "Look around Tempelhof airfield, then go to the map room to brief the President.",
+      "hotspots": {
+        "skymaster": {
+          "label": "The Skymaster",
+          "title": "Ten Tonnes per Flight",
+          "description": "A C-54 Skymaster can carry about ten tonnes of flour, coal or medicine. Feeding West Berlin takes at least four thousand tonnes a day. Could the city really be supplied from the air, for a whole winter?"
+        },
+        "candy": {
+          "label": "Children on the Rubble",
+          "title": "The Candy Bomber",
+          "description": "Children gather at the end of the runway to watch the planes. A young pilot, Gail Halvorsen, starts dropping chocolate to them on tiny handkerchief parachutes. Berliners call the planes \"raisin bombers\"."
+        },
+        "rubble": {
+          "label": "The Ruins",
+          "title": "Three Years After the War",
+          "description": "Berliners whose city was bombed by the Allies now depend on those same Allies to survive. Their mayor, Ernst Reuter, tells a crowd of three hundred thousand: \"People of the world, look upon this city!\""
+        },
+        "map-room": {
+          "label": "The Map Room",
+          "title": "Truman Must Decide",
+          "description": "General Lucius Clay, the American governor in Germany, wants to send an armed convoy down the autobahn to break the blockade. The Air Force thinks an airlift might work. Some in Washington say Berlin is not worth a war."
+        }
+      }
+    },
+    "berlin-choice": {
+      "title": "Truman's decision",
+      "prompt": "West Berlin is cut off. How should the United States respond to the blockade?",
+      "options": {
+        "airlift": {
+          "label": "Supply the City by Air",
+          "description": "Fly in everything two million people need, without firing a shot. If the Soviets want to stop it, they will have to shoot down unarmed planes."
+        },
+        "convoy": {
+          "label": "Send an Armed Convoy",
+          "description": "General Clay's plan: an armoured column drives down the autobahn and dares the Soviets to stop it."
+        },
+        "withdraw": {
+          "label": "Leave Berlin",
+          "description": "The city cannot be defended. Negotiate a dignified withdrawal and save the effort for western Germany."
+        }
+      }
+    },
+    "convoy-battle": {
+      "battle": {
+        "name": "The Armed Convoy",
+        "objective": "You command the armed convoy on the autobahn to Berlin. Force your way past the Soviet checkpoint and keep the road open.",
+        "player": {
+          "name": "US Army convoy"
+        },
+        "enemy": {
+          "name": "Soviet Group of Forces"
+        },
+        "events": {
+          "roadblock": {
+            "title": "Tanks Across the Road",
+            "prompt": "Soviet tanks have rolled across the autobahn. Their officer says the road is closed \"for technical repairs\".",
+            "options": {
+              "push": {
+                "label": "Push Through",
+                "description": "Send the engineers forward with the tanks to clear the roadblock under fire."
+              },
+              "air-cover": {
+                "label": "Fighters Overhead",
+                "description": "Call the P-80 jets from the American zone to fly low over the checkpoint."
+              }
+            }
+          },
+          "reinforce": {
+            "title": "More Divisions Coming",
+            "prompt": "Soviet reinforcements are moving up from Magdeburg. Every hour the road stays blocked, the Soviet position gets stronger.",
+            "options": {
+              "flank": {
+                "label": "Around the Flank",
+                "description": "Send the armoured cavalry off the road and through the fields."
+              },
+              "dig-in": {
+                "label": "Hold the Road",
+                "description": "Dig in along the autobahn and make them come to you."
+              }
+            }
+          },
+          "wavering": {
+            "title": "The Convoy Stalls",
+            "prompt": "Burning trucks block the road behind you. Washington is on the radio asking whether to call it off.",
+            "options": {
+              "keep-going": {
+                "label": "Keep Going",
+                "description": "General Clay told Washington the Soviets would back down. Prove him right."
+              },
+              "regroup": {
+                "label": "Regroup",
+                "description": "Pull the trucks into a defensive ring and wait for the guns to come up."
+              }
+            }
+          }
+        }
+      }
+    },
+    "convoy-through": {
+      "narration": {
+        "0": {
+          "text": "The Soviet tanks pull back. Stalin is not ready to fight America, which still has the only atomic bomb. The trucks roll into West Berlin, and the blockade collapses.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "But both sides have now fired on each other in the middle of Europe. The arms race starts faster, and the next crisis will be more dangerous.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "berlin-lost": {
+      "narration": {
+        "0": {
+          "text": "The Western garrisons leave Berlin. The whole city becomes the capital of a Soviet-run East Germany, and Stalin learns that pressure works.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Across Western Europe, people begin to wonder whether America will defend them either. Communist parties in France and Italy grow stronger every year.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "airlift": {
+      "narration": {
+        "0": {
+          "text": "For eleven months, American and British planes land in West Berlin around the clock, at one point every forty-five seconds. They bring in more than two million tonnes of supplies.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "In May 1949 Stalin gives up and lifts the blockade. A year later he has the atomic bomb too. The two superpowers now face each other with weapons that could end the world.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "cuba-intro": {
+      "narration": {
+        "0": {
+          "text": "Washington, 16 October 1962. A U-2 spy plane has photographed something new in the hills of western Cuba: launch sites for Soviet nuclear missiles, a hundred and fifty kilometres from Florida.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Nikita Khrushchev, the Soviet leader, sent them in secret, to protect Fidel Castro's revolution and to answer the American missiles in Turkey. Within days they could hit Washington.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "President John F. Kennedy gathers his closest advisers in the Cabinet Room. They will be called the ExComm.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-excomm": {
+      "prompt": "Study the evidence in the Cabinet Room, then give the President your advice.",
+      "hotspots": {
+        "photos": {
+          "label": "The U-2 Photographs",
+          "title": "Canvas Tents and Long Shapes",
+          "description": "To most people the photographs show fields and trucks. The analysts see launch erectors, fuel trailers and tents long enough for a twenty-metre missile. Some sites will be ready to fire within days."
+        },
+        "range-map": {
+          "label": "The Range Map",
+          "title": "Two Rings",
+          "description": "The smaller ring shows the missiles already in Cuba: they can reach Washington, Dallas and Atlanta. The larger ring shows longer-range missiles on their way. Those could reach almost every city in the United States."
+        },
+        "chiefs": {
+          "label": "The Joint Chiefs",
+          "title": "\"Fry It\"",
+          "description": "General Curtis LeMay, head of the Air Force, wants to bomb the sites and invade. He tells Kennedy that a blockade would be \"almost as bad as the appeasement at Munich\"."
+        },
+        "president": {
+          "label": "The President",
+          "title": "What Would Khrushchev Do?",
+          "description": "Kennedy keeps asking one question: if we do this, what will they do next? He has read a book about how the great powers stumbled into the First World War, and he is afraid of the same mistake."
+        }
+      }
+    },
+    "cuba-choice": {
+      "title": "Kennedy's decision",
+      "prompt": "Soviet missiles are being installed in Cuba. Kennedy asks for your advice.",
+      "options": {
+        "quarantine": {
+          "label": "Blockade the Island",
+          "description": "Ring Cuba with warships and stop any more missiles arriving. Call it a \"quarantine\", because a blockade is an act of war. It buys time for Khrushchev to back down."
+        },
+        "airstrike": {
+          "label": "Bomb and Invade",
+          "description": "The Joint Chiefs' plan: destroy the missile sites from the air, then land a hundred and fifty thousand troops."
+        },
+        "accept": {
+          "label": "Live With the Missiles",
+          "description": "American missiles in Turkey already sit next to the Soviet Union. A missile is a missile, wherever it is fired from. Protest, but do nothing."
+        }
+      }
+    },
+    "missiles-stay": {
+      "narration": {
+        "0": {
+          "text": "The missiles become operational at the end of October. Castro announces that Cuba is now protected by the nuclear umbrella of the Soviet Union.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Khrushchev concludes that Kennedy is weak. Within a year he moves on Berlin again, and this time the West has no answer.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "quarantine": {
+      "narration": {
+        "0": {
+          "text": "On 24 October, Soviet freighters approach the quarantine line. American destroyers wait for them. In Washington, Secretary of State Dean Rusk whispers: \"We're eyeball to eyeball, and I think the other fellow just blinked.\" The ships stop and turn back.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "But under the sea, things go wrong. American destroyers drop practice depth charges to force a Soviet submarine, B-59, to surface. Its crew cannot reach Moscow, and the captain believes the war has started.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "He orders the submarine's nuclear torpedo to be prepared. Launching it needs the agreement of three officers. One of them, Vasili Arkhipov, says no.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "black-saturday": {
+      "title": "Black Saturday",
+      "prompt": "27 October. A U-2 has been shot down over Cuba and the pilot is dead. Khrushchev has sent two letters: one offers to remove the missiles if America promises not to invade Cuba; the second also demands the American missiles out of Turkey.",
+      "options": {
+        "secret-deal": {
+          "label": "A Secret Deal",
+          "description": "Accept the first letter in public. In private, Robert Kennedy tells the Soviet ambassador that the missiles in Turkey will go within months, as long as it stays secret."
+        },
+        "strike": {
+          "label": "Strike the Missile Sites",
+          "description": "The Soviets have killed an American pilot. Bomb the anti-aircraft sites and the missiles, and send in the Marines."
+        }
+      }
+    },
+    "cuba-battle": {
+      "battle": {
+        "name": "Operation Plan 316",
+        "objective": "You command the Marines landing west of Havana. Get off the beach and reach the missile sites before the missiles can be fired.",
+        "player": {
+          "name": "US Marines and 82nd Airborne"
+        },
+        "enemy": {
+          "name": "Cuban and Soviet forces"
+        },
+        "events": {
+          "militia": {
+            "title": "Every Cuban a Soldier",
+            "prompt": "The CIA said the Cubans would welcome the invasion. Instead, a quarter of a million militiamen have been mobilised, and they are fighting for every village.",
+            "options": {
+              "naval-guns": {
+                "label": "Naval Gunfire",
+                "description": "The battleships offshore shell the defences in front of the beach."
+              },
+              "paratroopers": {
+                "label": "Drop the 82nd",
+                "description": "Paratroopers land behind the beaches to cut the roads to Havana."
+              }
+            }
+          },
+          "soviets": {
+            "title": "Not Militia",
+            "prompt": "The men in the trenches ahead wear Soviet uniforms. American intelligence estimated ten thousand Soviet troops on the island. The real number is forty-two thousand.",
+            "options": {
+              "press": {
+                "label": "Press the Attack",
+                "description": "The missile sites must be taken before anyone can launch."
+              },
+              "secure-beach": {
+                "label": "Secure the Beachhead",
+                "description": "Hold what you have and land the tanks before going further."
+              }
+            }
+          },
+          "heat": {
+            "title": "Casualties Mounting",
+            "prompt": "The Pentagon planned for eighteen thousand American casualties in the first ten days. You are ahead of the estimate.",
+            "options": {
+              "reserves": {
+                "label": "Land the Reserves",
+                "description": "Commit the second wave now, while there is still a beach to land on."
+              },
+              "dig": {
+                "label": "Dig In",
+                "description": "Fortify the beachhead and wait for air superiority."
+              }
+            }
+          }
+        }
+      }
+    },
+    "invasion-fails": {
+      "narration": {
+        "0": {
+          "text": "The beachhead is thrown back into the sea. For the second time in eighteen months, Castro has defeated an American invasion, and this time the whole world watched.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The missiles stay in Cuba. America's allies quietly begin to make their own arrangements with Moscow.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "luna-choice": {
+      "title": "The flash at Guantánamo",
+      "prompt": "The Marines have reached the missile sites. Then a Soviet commander, cut off from Moscow, fires a short-range nuclear rocket at the American base at Guantánamo. Nobody in Washington knew the Soviets had such weapons in Cuba. The Joint Chiefs want to retaliate.",
+      "options": {
+        "retaliate": {
+          "label": "Retaliate",
+          "description": "A nuclear attack must be answered in kind. Launch on the Soviet bases in Cuba, and put Strategic Air Command on alert for the rest."
+        },
+        "hold-fire": {
+          "label": "Call Moscow First",
+          "description": "Hold every bomber on the ground. Get a message to Khrushchev: this was not an order from the Kremlin, was it? Then stop."
+        }
+      }
+    },
+    "exchange": {
+      "narration": {
+        "0": {
+          "text": "The American strike on Cuba is answered from the Soviet Union. Missiles cross the Arctic in both directions. Nobody remembers afterwards who ordered what.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Within an hour, the cities of the northern hemisphere are burning.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "hold-fire": {
+      "narration": {
+        "0": {
+          "text": "For nine hours, the world waits. Then a message arrives from Moscow: the launch was not authorised, the commander has been arrested, and every Soviet soldier will leave Cuba.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Thousands of Americans are dead at Guantánamo. But the war stops there, because one president refused to answer the bomb with a bomb.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "detente": {
+      "narration": {
+        "0": {
+          "text": "On Sunday 28 October, Moscow Radio reads out Khrushchev's answer: the missiles will be dismantled and sent home. The world has never been closer to nuclear war, and both leaders know it.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "They install a hotline between Washington and Moscow and ban nuclear tests in the atmosphere. But the arms race goes on. By the 1980s, the two sides have more than sixty thousand nuclear warheads.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "In 1983, a Soviet officer named Stanislav Petrov sees his screens report five American missiles on their way. He decides it is a false alarm, and he is right. In 1985, a new Soviet leader, Mikhail Gorbachev, says the madness has to stop.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-reykjavik": {
+      "prompt": "Explore Höfði House, where the two leaders are meeting, then join President Reagan.",
+      "hotspots": {
+        "house": {
+          "label": "Höfði House",
+          "title": "A Haunted House",
+          "description": "The Icelandic government chose a white wooden house on the shore for the summit. Locals say it is haunted, and for two days the most powerful men on Earth sit at a small table in its front room."
+        },
+        "press": {
+          "label": "The Press",
+          "title": "Three Thousand Journalists",
+          "description": "Reykjavik has more reporters than hotel rooms. They stand outside in the cold rain waiting for news, and the first rumours say the two leaders are talking about abolishing nuclear weapons altogether."
+        },
+        "sdi": {
+          "label": "\"Star Wars\"",
+          "title": "The Strategic Defense Initiative",
+          "description": "Reagan dreams of a shield in space that would shoot down missiles before they land. Gorbachev fears it would let America strike first without fear of revenge. Everything at Reykjavik depends on this one programme."
+        },
+        "leaders": {
+          "label": "The Two Leaders",
+          "title": "The Final Session",
+          "description": "On the second afternoon, Gorbachev makes an astonishing offer: eliminate all strategic nuclear weapons within ten years. There is one condition: research on Star Wars must stay in the laboratory."
+        }
+      }
+    },
+    "reykjavik-choice": {
+      "title": "Reagan's decision",
+      "prompt": "Gorbachev will abolish nuclear weapons if America confines Star Wars to the laboratory. Reagan turns to you.",
+      "options": {
+        "hold-sdi": {
+          "label": "Keep Star Wars",
+          "description": "Reagan will not give up the space shield. The summit ends without a deal, and the leaders leave Höfði House grim-faced."
+        },
+        "grand-bargain": {
+          "label": "Abolish the Bombs",
+          "description": "Accept. Put Star Wars back in the laboratory and sign the most radical disarmament agreement in history."
+        }
+      }
+    },
+    "wall-falls": {
+      "narration": {
+        "0": {
+          "text": "Reykjavik looks like a failure, but it is not. The trust built there leads a year later to the first treaty that destroys a whole class of nuclear missiles.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Gorbachev stops propping up the communist governments of Eastern Europe. On 9 November 1989, crowds in Berlin climb onto the Wall that has divided their city since 1961, and start to tear it down.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "new-dawn": {
+      "narration": {
+        "0": {
+          "text": "The two leaders walk out of Höfði House together and announce that the nuclear age is ending. Their advisers are horrified. The rest of the world is stunned.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Over the next ten years, factories on both sides take thousands of warheads apart. The money saved goes into a joint mission to Mars.",
+          "speaker": "The Chronicle"
+        }
+      }
+    }
+  },
+  "characters": {
+    "truman": {
+      "name": "Harry S. Truman",
+      "role": "33rd President of the United States"
+    },
+    "kennedy": {
+      "name": "John F. Kennedy",
+      "role": "35th President of the United States"
+    },
+    "khrushchev": {
+      "name": "Nikita Khrushchev",
+      "role": "First Secretary of the Soviet Communist Party"
+    },
+    "castro": {
+      "name": "Fidel Castro",
+      "role": "Leader of revolutionary Cuba"
+    },
+    "reagan": {
+      "name": "Ronald Reagan",
+      "role": "40th President of the United States"
+    },
+    "gorbachev": {
+      "name": "Mikhail Gorbachev",
+      "role": "General Secretary of the Soviet Communist Party"
+    }
+  },
+  "title": "On the Brink",
+  "era": "Berlin · 1948",
+  "endings": {
+    "nuclear-war": {
+      "title": "Nuclear Apocalypse",
+      "subtitle": "The Cuban crisis turns into a nuclear exchange",
+      "epilogue": {
+        "0": {
+          "text": "Hundreds of millions die in the first day. The smoke from burning cities blocks out the sun, and crops fail across the world for years."
+        },
+        "1": {
+          "text": "Civilisation survives in the southern hemisphere, in places like Australia, Argentina and southern Africa. The Cold War is over, because there is nothing left to fight over."
+        }
+      }
+    },
+    "scarred-peace": {
+      "title": "The Day After Guantánamo",
+      "subtitle": "One nuclear weapon is used · the war stops there",
+      "epilogue": {
+        "0": {
+          "text": "The ruins of Guantánamo become a memorial that every world leader is expected to visit. Pictures of the mushroom cloud over Cuba hang in classrooms around the world."
+        },
+        "1": {
+          "text": "Terrified by how close they came, the superpowers agree to deep cuts in their arsenals in the 1960s. Fear, it turns out, can be a teacher."
+        }
+      }
+    },
+    "soviet-victory": {
+      "title": "Red World",
+      "subtitle": "Kennedy backs down · the missiles stay in Cuba",
+      "epilogue": {
+        "0": {
+          "text": "America's allies conclude that its promises are worthless. West Germany seeks its own deal with Moscow, and NATO slowly comes apart."
+        },
+        "1": {
+          "text": "The Soviet Union, rich in confidence if not in goods, dominates Europe for decades. Its economy is still weak, and it will not last forever, but it lasts much longer than in our history."
+        }
+      }
+    },
+    "soviet-victory-cuba": {
+      "title": "Red World",
+      "subtitle": "The invasion of Cuba fails · the missiles stay",
+      "epilogue": {
+        "0": {
+          "text": "Defeated in the Caribbean, America turns inward. Its allies conclude that its power is a bluff, and NATO slowly comes apart."
+        },
+        "1": {
+          "text": "The Soviet Union dominates Europe for decades. Its economy is still weak, and it will not last forever, but it lasts much longer than in our history."
+        }
+      }
+    },
+    "soviet-victory-berlin": {
+      "title": "Red World",
+      "subtitle": "The West abandons Berlin in 1948",
+      "epilogue": {
+        "0": {
+          "text": "Without Berlin, there is no symbol of Western resistance in the East and no airlift to remember. Communists win elections in Italy, and France leans towards neutrality."
+        },
+        "1": {
+          "text": "The Iron Curtain moves west, to the Rhine. The Soviet Union dominates Europe for two generations."
+        }
+      }
+    },
+    "soviet-victory-convoy": {
+      "title": "Red World",
+      "subtitle": "The armed convoy is beaten · Berlin is lost",
+      "epilogue": {
+        "0": {
+          "text": "The burned-out convoy on the autobahn becomes a symbol of American weakness. The Western garrisons leave Berlin, and Communists win elections in Italy."
+        },
+        "1": {
+          "text": "The Iron Curtain moves west, to the Rhine. The Soviet Union dominates Europe for two generations."
+        }
+      }
+    },
+    "coexistence": {
+      "title": "Coexistence",
+      "subtitle": "Reykjavik ends the nuclear age",
+      "epilogue": {
+        "0": {
+          "text": "By 1996 the last strategic warhead has been dismantled. The Soviet Union still changes, slowly and painfully, but without the fear that once hung over every crisis."
+        },
+        "1": {
+          "text": "In 2001 an American and a Soviet cosmonaut step onto Mars together. Children born that year have never heard an air-raid siren."
+        }
+      }
+    },
+    "wall-falls": {
+      "title": "The Wall Comes Down",
+      "subtitle": "The Cold War ends without a war",
+      "epilogue": {
+        "0": {
+          "text": "Germany is reunited in 1990. A year later, the Soviet Union itself breaks up into fifteen countries. The Cold War ends with hardly a shot fired between the superpowers."
+        },
+        "1": {
+          "text": "But it was not bloodless. Tens of millions died in wars fought by others in Korea, Vietnam, Afghanistan, Angola and elsewhere. And about twelve thousand nuclear warheads still exist today."
+        }
+      }
+    }
+  }
+}

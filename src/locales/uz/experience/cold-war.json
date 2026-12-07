@@ -1,0 +1,567 @@
+{
+  "beats": {
+    "intro": {
+      "narration": {
+        "0": {
+          "text": "Berlin, 1948-yil iyun. Gitler magʻlub boʻlganiga uch yil boʻldi, ammo shahar hamon asosan xarobazor va u Germaniyaning sovet zonasi ichida, chegaradan bir yuz oltmish kilometr narida joylashgan.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Urush yillaridagi ittifoqchilar aytishib qoldi. Cherchill Yevropa boʻylab “temir parda” tushayotgani haqida ogohlantirgan. Endi Stalin amerikaliklar, britaniyaliklar va fransuzlarni chiqarib yuborish uchun Gʻarbiy Berlinga olib boradigan barcha yoʻllar, temiryoʻllar va kanallarni yopib qoʻydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Ikki million kishining oʻttiz olti kunlik oziq-ovqati va qirq besh kunlik koʻmiri bor. Siz “Sovuq urush”ning qirq yili davomida uch Amerika prezidentiga maslahat berasiz. Birinchisi Garri Truman.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-berlin": {
+      "prompt": "Tempelhof aerodromini koʻzdan kechiring, soʻng Prezidentga axborot berish uchun xaritalar xonasiga boring.",
+      "hotspots": {
+        "skymaster": {
+          "label": "Skaymaster",
+          "title": "Har parvozda oʻn tonna",
+          "description": "C-54 Skaymaster samolyoti oʻn tonnaga yaqin un, koʻmir yoki dori-darmon olib keta oladi. Gʻarbiy Berlinni boqish uchun esa kuniga kamida toʻrt ming tonna kerak. Shaharni butun qish davomida havodan taʼminlab boʻlarmikan?"
+        },
+        "candy": {
+          "label": "Xarobalar ustidagi bolalar",
+          "title": "Konfet bombardimonchisi",
+          "description": "Bolalar samolyotlarni tomosha qilish uchun uchish yoʻlagining oxiriga yigʻiladi. Yosh uchuvchi Geyl Xalvorsen ularga dastroʻmoldan yasalgan kichkina parashyutlarda shokolad tashlay boshlaydi. Berlinliklar samolyotlarni “mayiz bombardimonchilari” deb atashadi."
+        },
+        "rubble": {
+          "label": "Xarobalar",
+          "title": "Urushdan uch yil keyin",
+          "description": "Ittifoqchilar bombalagan shahar aholisi endi omon qolish uchun aynan oʻsha ittifoqchilarga muhtoj. Ularning meri Ernst Royter uch yuz minglik olomonga murojaat qiladi: “Dunyo xalqlari, bu shaharga qarang!”"
+        },
+        "map-room": {
+          "label": "Xaritalar xonasi",
+          "title": "Truman qaror qilishi kerak",
+          "description": "Germaniyadagi Amerika gubernatori general Lyusius Kley blokadani yorib oʻtish uchun avtobanga qurolli kolonna yubormoqchi. Harbiy havo kuchlari havo koʻprigi ish berishi mumkin deb hisoblaydi. Vashingtondagi baʼzilar esa Berlin urushga arzimaydi, deydi."
+        }
+      }
+    },
+    "berlin-choice": {
+      "title": "Trumanning qarori",
+      "prompt": "Gʻarbiy Berlin qamal qilindi. Qoʻshma Shtatlar blokadaga qanday javob berishi kerak?",
+      "options": {
+        "airlift": {
+          "label": "Shaharni havodan taʼminlash",
+          "description": "Ikki million kishiga kerakli hamma narsani birorta ham oʻq uzmasdan samolyotda olib kelish. Sovetlar buni toʻxtatmoqchi boʻlsa, qurolsiz samolyotlarni urib tushirishiga toʻgʻri keladi."
+        },
+        "convoy": {
+          "label": "Qurolli kolonna yuborish",
+          "description": "General Kleyning rejasi: zirhli kolonna avtoban boʻylab yurib, sovetlarni uni toʻxtatib koʻrishga chorlaydi."
+        },
+        "withdraw": {
+          "label": "Berlindan chiqib ketish",
+          "description": "Shaharni himoya qilib boʻlmaydi. Obroʻli chekinish haqida kelishib, kuchni Gʻarbiy Germaniya uchun saqlab qolish."
+        }
+      }
+    },
+    "convoy-battle": {
+      "battle": {
+        "name": "Qurolli kolonna",
+        "objective": "Siz Berlinga ketayotgan avtobandagi qurolli kolonnaga qoʻmondonlik qilasiz. Sovet nazorat punktidan yorib oʻting va yoʻlni ochiq tuting.",
+        "player": {
+          "name": "AQSh armiyasi kolonnasi"
+        },
+        "enemy": {
+          "name": "Sovet qoʻshinlari guruhi"
+        },
+        "events": {
+          "roadblock": {
+            "title": "Yoʻl ustidagi tanklar",
+            "prompt": "Sovet tanklari avtobanni toʻsib qoʻydi. Ularning ofitseri yoʻl “texnik taʼmir uchun” yopiq, deydi.",
+            "options": {
+              "push": {
+                "label": "Yorib oʻtish",
+                "description": "Toʻsiqni oʻq ostida olib tashlash uchun muhandislarni tanklar bilan birga oldinga yuborish."
+              },
+              "air-cover": {
+                "label": "Osmonda qiruvchilar",
+                "description": "Amerika zonasidan P-80 reaktiv samolyotlarini chaqirib, nazorat punkti ustidan past uchirish."
+              }
+            }
+          },
+          "reinforce": {
+            "title": "Yangi diviziyalar kelmoqda",
+            "prompt": "Sovet qoʻshimcha kuchlari Magdeburgdan kelmoqda. Yoʻl toʻsiq boʻlib turgan har soatda sovetlarning mavqei kuchayib boradi.",
+            "options": {
+              "flank": {
+                "label": "Yonboshdan aylanib oʻtish",
+                "description": "Zirhli otliq qismni yoʻldan chiqarib, dalalar orqali yuborish."
+              },
+              "dig-in": {
+                "label": "Yoʻlni ushlab turish",
+                "description": "Avtoban boʻylab mustahkam joylashib, raqibni oʻzi kelishga majbur qilish."
+              }
+            }
+          },
+          "wavering": {
+            "title": "Kolonna toʻxtab qoldi",
+            "prompt": "Yonayotgan yuk mashinalari ortingizdagi yoʻlni toʻsib qoʻydi. Vashington radio orqali operatsiyani toʻxtatish kerakmi, deb soʻramoqda.",
+            "options": {
+              "keep-going": {
+                "label": "Oldinga davom etish",
+                "description": "General Kley Vashingtonga sovetlar chekinadi, degan edi. Uning haq ekanini isbotlang."
+              },
+              "regroup": {
+                "label": "Qayta saf tortish",
+                "description": "Yuk mashinalarini mudofaa halqasiga terib, toʻplar yetib kelishini kutish."
+              }
+            }
+          }
+        }
+      }
+    },
+    "convoy-through": {
+      "narration": {
+        "0": {
+          "text": "Sovet tanklari orqaga chekinadi. Stalin hali atom bombasiga yolgʻiz egalik qilayotgan Amerika bilan urushishga tayyor emas. Yuk mashinalari Gʻarbiy Berlinga kirib boradi va blokada barbod boʻladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ammo endi ikki tomon Yevropaning qoq markazida bir-biriga oʻq uzdi. Qurollanish poygasi tezroq boshlanadi va keyingi inqiroz yanada xavfli boʻladi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "berlin-lost": {
+      "narration": {
+        "0": {
+          "text": "Gʻarb garnizonlari Berlinni tark etadi. Butun shahar sovetlar boshqaradigan Sharqiy Germaniyaning poytaxtiga aylanadi, Stalin esa bosim ish berishini anglab yetadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Gʻarbiy Yevropa boʻylab odamlar Amerika bizni ham himoya qilarmikan, deb oʻylay boshlaydi. Fransiya va Italiyadagi kommunistik partiyalar yildan yilga kuchayadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "airlift": {
+      "narration": {
+        "0": {
+          "text": "Oʻn bir oy davomida Amerika va Britaniya samolyotlari Gʻarbiy Berlinga kechayu kunduz qoʻnadi, bir paytlar har qirq besh soniyada bittadan. Ular ikki million tonnadan ortiq yuk olib keladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "1949-yil mayida Stalin taslim boʻlib, blokadani olib tashlaydi. Bir yildan keyin uning ham atom bombasi boʻladi. Endi ikki super davlat dunyoni yoʻq qila oladigan qurollar bilan bir-biriga roʻpara turibdi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "cuba-intro": {
+      "narration": {
+        "0": {
+          "text": "Vashington, 1962-yil 16-oktabr. U-2 josus samolyoti Gʻarbiy Kuba tepaliklarida yangi bir narsani suratga oldi: Floridadan bir yuz ellik kilometr narida sovet yadroviy raketalari uchun uchirish maydonchalari.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Sovet rahbari Nikita Xrushchyov ularni Fidel Kastro inqilobini himoya qilish va Turkiyadagi Amerika raketalariga javob berish uchun yashirincha yuborgan. Bir necha kun ichida ular Vashingtonga yetib borishi mumkin.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Prezident Jon Kennedi eng yaqin maslahatchilarini Kabinet xonasiga yigʻadi. Ularni ExComm deb atashadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-excomm": {
+      "prompt": "Kabinet xonasidagi dalillarni oʻrganing, soʻng Prezidentga maslahatingizni bering.",
+      "hotspots": {
+        "photos": {
+          "label": "U-2 suratlari",
+          "title": "Brezent chodirlar va uzun shakllar",
+          "description": "Koʻpchilik suratlarda faqat dala va yuk mashinalarini koʻradi. Tahlilchilar esa uchirish moslamalari, yonilgʻi tirkamalari va yigirma metrlik raketa sigʻadigan uzun chodirlarni koʻradi. Baʼzi maydonchalar bir necha kunda uchirishga tayyor boʻladi."
+        },
+        "range-map": {
+          "label": "Masofa xaritasi",
+          "title": "Ikki halqa",
+          "description": "Kichik halqa Kubadagi raketalarni koʻrsatadi: ular Vashington, Dallas va Atlantaga yetadi. Katta halqa yoʻldagi uzoq masofali raketalarni koʻrsatadi. Ular Qoʻshma Shtatlardagi deyarli har bir shaharga yetib borishi mumkin."
+        },
+        "chiefs": {
+          "label": "Birlashgan shtab boshliqlari",
+          "title": "“Kuydirib tashlash kerak”",
+          "description": "Harbiy havo kuchlari boshligʻi general Kertis LeMey maydonchalarni bombalab, bostirib kirishni istaydi. U Kennediga blokada “deyarli Myunxendagi murosa kabi yomon” boʻladi, deydi."
+        },
+        "president": {
+          "label": "Prezident",
+          "title": "Xrushchyov nima qilardi?",
+          "description": "Kennedi bitta savolni qayta-qayta beradi: biz buni qilsak, ular keyin nima qiladi? U buyuk davlatlar Birinchi jahon urushiga qanday qoqilib kirib qolgani haqidagi kitobni oʻqigan va xuddi shu xatoni takrorlashdan qoʻrqadi."
+        }
+      }
+    },
+    "cuba-choice": {
+      "title": "Kennedining qarori",
+      "prompt": "Kubaga sovet raketalari oʻrnatilmoqda. Kennedi sizdan maslahat soʻramoqda.",
+      "options": {
+        "quarantine": {
+          "label": "Orolni blokadaga olish",
+          "description": "Kubani harbiy kemalar bilan oʻrab, yangi raketalar kelishini toʻxtatish. Buni “karantin” deb atash, chunki blokada urush harakati hisoblanadi. Bu Xrushchyovga chekinish uchun vaqt beradi."
+        },
+        "airstrike": {
+          "label": "Bombalash va bostirib kirish",
+          "description": "Shtab boshliqlarining rejasi: raketa maydonchalarini havodan yoʻq qilish, soʻng bir yuz ellik ming askar tushirish."
+        },
+        "accept": {
+          "label": "Raketalar bilan murosa qilish",
+          "description": "Turkiyadagi Amerika raketalari allaqachon Sovet Ittifoqi yonida turibdi. Raketa qayerdan uchirilmasin, baribir raketa. Norozilik bildirish, lekin hech narsa qilmaslik."
+        }
+      }
+    },
+    "missiles-stay": {
+      "narration": {
+        "0": {
+          "text": "Oktabr oxirida raketalar jangovar holatga keltiriladi. Kastro Kuba endi Sovet Ittifoqining yadroviy soyaboni ostida ekanini eʼlon qiladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Xrushchyov Kennedi zaif degan xulosaga keladi. Bir yil ichida u yana Berlinga tazyiq oʻtkazadi va bu safar Gʻarbning javobi boʻlmaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "quarantine": {
+      "narration": {
+        "0": {
+          "text": "24-oktabrda sovet yuk kemalari karantin chizigʻiga yaqinlashadi. Amerika esminetslari ularni kutib turibdi. Vashingtonda Davlat kotibi Din Rask pichirlaydi: “Biz koʻzma-koʻz turibmiz va menimcha, narigi tomon hozirgina koʻzini qisdi.” Kemalar toʻxtab, ortga qaytadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ammo dengiz ostida ishlar chappasiga ketadi. Amerika esminetslari sovet suv osti kemasi B-59ni suv yuziga chiqishga majburlash uchun mashgʻulot chuqurlik bombalarini tashlaydi. Ekipaj Moskva bilan bogʻlana olmaydi, kapitan esa urush boshlandi, deb oʻylaydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "U suv osti kemasining yadroviy torpedasini tayyorlashni buyuradi. Uni uchirish uchun uch ofitserning roziligi kerak. Ulardan biri, Vasiliy Arxipov, yoʻq deydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "black-saturday": {
+      "title": "Qora shanba",
+      "prompt": "27-oktabr. Kuba ustida U-2 urib tushirildi, uchuvchi halok boʻldi. Xrushchyov ikki xat yubordi: birinchisida Amerika Kubaga bostirib kirmaslikka vaʼda bersa, raketalarni olib ketishni taklif qiladi; ikkinchisida Turkiyadagi Amerika raketalarini ham olib ketishni talab qiladi.",
+      "options": {
+        "secret-deal": {
+          "label": "Maxfiy kelishuv",
+          "description": "Birinchi xatni ochiqchasiga qabul qilish. Yopiq tarzda esa Robert Kennedi sovet elchisiga Turkiyadagi raketalar bir necha oy ichida olib ketilishini aytadi, faqat bu sir boʻlib qolishi sharti bilan."
+        },
+        "strike": {
+          "label": "Raketa maydonchalariga zarba berish",
+          "description": "Sovetlar amerikalik uchuvchini oʻldirdi. Zenit pozitsiyalari va raketalarni bombalab, dengiz piyodalarini yuborish."
+        }
+      }
+    },
+    "cuba-battle": {
+      "battle": {
+        "name": "316-operatsiya rejasi",
+        "objective": "Siz Gavanadan gʻarbda qirgʻoqqa tushayotgan dengiz piyodalariga qoʻmondonlik qilasiz. Sohildan chiqib, raketalar uchirilishidan oldin maydonchalarga yetib boring.",
+        "player": {
+          "name": "AQSh dengiz piyodalari va 82-havo-desant diviziyasi"
+        },
+        "enemy": {
+          "name": "Kuba va sovet qoʻshinlari"
+        },
+        "events": {
+          "militia": {
+            "title": "Har bir kubalik askar",
+            "prompt": "Markaziy razvedka boshqarmasi kubaliklar bostirib kirganlarni kutib oladi, degan edi. Buning oʻrniga chorak million xalq lashkari safarbar qilindi va ular har bir qishloq uchun jang qilmoqda.",
+            "options": {
+              "naval-guns": {
+                "label": "Dengizdan oʻt ochish",
+                "description": "Qirgʻoq yaqinidagi linkorlar sohil oldidagi mudofaani toʻplardan oʻqqa tutadi."
+              },
+              "paratroopers": {
+                "label": "82-diviziyani tashlash",
+                "description": "Parashyutchilar Gavanaga boradigan yoʻllarni kesish uchun sohil ortiga tushadi."
+              }
+            }
+          },
+          "soviets": {
+            "title": "Bular lashkar emas",
+            "prompt": "Oldindagi xandaqlardagi odamlar sovet harbiy kiyimida. Amerika razvedkasi orolda oʻn ming sovet askari bor, deb hisoblagan edi. Aslida ular qirq ikki ming.",
+            "options": {
+              "press": {
+                "label": "Hujumni kuchaytirish",
+                "description": "Raketa maydonchalarini kimdir uchirib ulgurmasidan egallash kerak."
+              },
+              "secure-beach": {
+                "label": "Plasdarmni mustahkamlash",
+                "description": "Qoʻldagi joyni ushlab turish va oldinga siljishdan oldin tanklarni tushirish."
+              }
+            }
+          },
+          "heat": {
+            "title": "Yoʻqotishlar ortmoqda",
+            "prompt": "Pentagon dastlabki oʻn kunda oʻn sakkiz ming amerikalik halok yoki yarador boʻladi, deb rejalashtirgan edi. Siz bu hisobdan oshib ketyapsiz.",
+            "options": {
+              "reserves": {
+                "label": "Zaxirani tushirish",
+                "description": "Hali qoʻnish uchun sohil bor ekan, ikkinchi toʻlqinni hoziroq jangga kiritish."
+              },
+              "dig": {
+                "label": "Mustahkam joylashish",
+                "description": "Plasdarmni mustahkamlab, havoda ustunlik qoʻlga kiritilishini kutish."
+              }
+            }
+          }
+        }
+      }
+    },
+    "invasion-fails": {
+      "narration": {
+        "0": {
+          "text": "Plasdarm dengizga uloqtiriladi. Oʻn sakkiz oy ichida ikkinchi marta Kastro Amerika bosqinini qaytardi va bu safar butun dunyo buni koʻrib turdi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Raketalar Kubada qoladi. Amerikaning ittifoqchilari jimgina Moskva bilan oʻz kelishuvlarini tuza boshlaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "luna-choice": {
+      "title": "Guantanamodagi chaqnash",
+      "prompt": "Dengiz piyodalari raketa maydonchalariga yetib bordi. Shunda Moskva bilan aloqasi uzilgan sovet qoʻmondoni Guantanamodagi Amerika bazasiga qisqa masofali yadroviy raketa uchiradi. Vashingtonda hech kim sovetlarning Kubada bunday quroli borligini bilmagan. Shtab boshliqlari javob zarbasi berishni istaydi.",
+      "options": {
+        "retaliate": {
+          "label": "Javob zarbasi",
+          "description": "Yadroviy hujumga xuddi shunday javob berish kerak. Kubadagi sovet bazalariga zarba berish va Strategik aviatsiya qoʻmondonligini qolganlari uchun shay holatga keltirish."
+        },
+        "hold-fire": {
+          "label": "Avval Moskvaga qoʻngʻiroq qilish",
+          "description": "Barcha bombardimonchilarni yerda ushlab turish. Xrushchyovga xabar yetkazish: bu Kremlning buyrugʻi emas edi, shundaymi? Va shu yerda toʻxtash."
+        }
+      }
+    },
+    "exchange": {
+      "narration": {
+        "0": {
+          "text": "Amerikaning Kubaga zarbasiga Sovet Ittifoqidan javob qaytadi. Raketalar Arktika ustidan har ikki tomonga uchadi. Keyin hech kim nimani kim buyurganini eslay olmaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bir soat ichida shimoliy yarim sharning shaharlari yonmoqda.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "hold-fire": {
+      "narration": {
+        "0": {
+          "text": "Toʻqqiz soat davomida dunyo kutadi. Keyin Moskvadan xabar keladi: uchirishga ruxsat berilmagan, qoʻmondon hibsga olingan va barcha sovet askarlari Kubani tark etadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Guantanamoda minglab amerikaliklar halok boʻldi. Ammo urush shu yerda toʻxtaydi, chunki bir prezident bombaga bomba bilan javob berishdan bosh tortdi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "detente": {
+      "narration": {
+        "0": {
+          "text": "28-oktabr, yakshanba kuni Moskva radiosi Xrushchyovning javobini oʻqib eshittiradi: raketalar demontaj qilinib, qaytarib olib ketiladi. Dunyo hech qachon yadro urushiga bunchalik yaqin kelmagan va buni ikkala rahbar ham biladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ular Vashington bilan Moskva oʻrtasida “qaynoq liniya” oʻrnatib, atmosferada yadroviy sinovlarni taqiqlaydi. Ammo qurollanish poygasi davom etadi. 1980-yillarga kelib ikki tomonda oltmish mingdan ortiq yadroviy kallak bor.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "1983-yilda sovet ofitseri Stanislav Petrov ekranlarida beshta Amerika raketasi uchib kelayotganini koʻradi. U buni yolgʻon signal deb hal qiladi va haq boʻlib chiqadi. 1985-yilda yangi sovet rahbari Mixail Gorbachyov bu telbalikka chek qoʻyish kerak, deydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-reykjavik": {
+      "prompt": "Ikki rahbar uchrashayotgan Xyofdi uyini koʻzdan kechiring, soʻng Prezident Reyganning yoniga boring.",
+      "hotspots": {
+        "house": {
+          "label": "Xyofdi uyi",
+          "title": "Arvohli uy",
+          "description": "Islandiya hukumati sammit uchun qirgʻoqdagi oq yogʻoch uyni tanladi. Mahalliy aholi uyda arvoh bor, deydi va ikki kun davomida Yer yuzidagi eng qudratli odamlar uning old xonasida kichkina stol atrofida oʻtiradi."
+        },
+        "press": {
+          "label": "Matbuot",
+          "title": "Uch ming jurnalist",
+          "description": "Reykyavikda mehmonxona xonalaridan koʻra muxbirlar koʻp. Ular sovuq yomgʻirda tashqarida yangilik kutib turishibdi va ilk mish-mishlarga koʻra, ikki rahbar yadro qurolini butunlay yoʻq qilish haqida gaplashmoqda."
+        },
+        "sdi": {
+          "label": "“Yulduzlar urushi”",
+          "title": "Strategik mudofaa tashabbusi",
+          "description": "Reygan raketalarni yerga tushmasdan urib tushiradigan koinot qalqonini orzu qiladi. Gorbachyov esa bu Amerikaga qasosdan qoʻrqmasdan birinchi zarba berish imkonini berishidan xavotirda. Reykyavikdagi hamma narsa shu bitta dasturga bogʻliq."
+        },
+        "leaders": {
+          "label": "Ikki rahbar",
+          "title": "Yakuniy majlis",
+          "description": "Ikkinchi kuni tushdan keyin Gorbachyov hayratlanarli taklif qiladi: oʻn yil ichida barcha strategik yadro qurollarini yoʻq qilish. Bitta sharti bor: “Yulduzlar urushi” tadqiqotlari laboratoriyadan tashqariga chiqmasligi kerak."
+        }
+      }
+    },
+    "reykjavik-choice": {
+      "title": "Reyganning qarori",
+      "prompt": "Agar Amerika “Yulduzlar urushi”ni laboratoriya bilan cheklasa, Gorbachyov yadro qurolidan voz kechadi. Reygan sizga yuzlanadi.",
+      "options": {
+        "hold-sdi": {
+          "label": "“Yulduzlar urushi”ni saqlash",
+          "description": "Reygan koinot qalqonidan voz kechmaydi. Sammit kelishuvsiz tugaydi va rahbarlar Xyofdi uyini qovoq-tumshugʻi osilgan holda tark etadi."
+        },
+        "grand-bargain": {
+          "label": "Bombalarni yoʻq qilish",
+          "description": "Rozi boʻlish. “Yulduzlar urushi”ni laboratoriyaga qaytarib, tarixdagi eng keskin qurolsizlanish shartnomasini imzolash."
+        }
+      }
+    },
+    "wall-falls": {
+      "narration": {
+        "0": {
+          "text": "Reykyavik muvaffaqiyatsizlikka oʻxshaydi, lekin unday emas. U yerda paydo boʻlgan ishonch bir yildan keyin yadroviy raketalarning butun bir turini yoʻq qiladigan birinchi shartnomaga olib keladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Gorbachyov Sharqiy Yevropadagi kommunistik hukumatlarni qoʻllab-quvvatlashni toʻxtatadi. 1989-yil 9-noyabrda Berlindagi olomon 1961-yildan beri shaharni ikkiga boʻlib turgan Devor ustiga chiqib, uni buza boshlaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "new-dawn": {
+      "narration": {
+        "0": {
+          "text": "Ikki rahbar Xyofdi uyidan birga chiqib, yadro asri tugayotganini eʼlon qiladi. Ularning maslahatchilari dahshatga tushadi. Butun dunyo esa hayratda qoladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Keyingi oʻn yil ichida ikki tomondagi zavodlar minglab yadroviy kallaklarni qismlarga ajratadi. Tejalgan pul Marsga birgalikdagi ekspeditsiyaga sarflanadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    }
+  },
+  "characters": {
+    "truman": {
+      "name": "Garri Truman",
+      "role": "Qoʻshma Shtatlarning 33-prezidenti"
+    },
+    "kennedy": {
+      "name": "Jon Kennedi",
+      "role": "Qoʻshma Shtatlarning 35-prezidenti"
+    },
+    "khrushchev": {
+      "name": "Nikita Xrushchyov",
+      "role": "Sovet Ittifoqi Kommunistik partiyasining birinchi kotibi"
+    },
+    "castro": {
+      "name": "Fidel Kastro",
+      "role": "Inqilobiy Kuba rahbari"
+    },
+    "reagan": {
+      "name": "Ronald Reygan",
+      "role": "Qoʻshma Shtatlarning 40-prezidenti"
+    },
+    "gorbachev": {
+      "name": "Mixail Gorbachyov",
+      "role": "Sovet Ittifoqi Kommunistik partiyasining bosh kotibi"
+    }
+  },
+  "title": "Jar yoqasida",
+  "era": "Berlin · 1948",
+  "endings": {
+    "nuclear-war": {
+      "title": "Yadroviy qiyomat",
+      "subtitle": "Kuba inqirozi yadroviy almashinuvga aylanadi",
+      "epilogue": {
+        "0": {
+          "text": "Birinchi kuniyoq yuzlab million kishi halok boʻladi. Yonayotgan shaharlar tutuni quyoshni toʻsib qoʻyadi, yillar davomida butun dunyoda hosil nobud boʻladi."
+        },
+        "1": {
+          "text": "Sivilizatsiya janubiy yarim sharda, Avstraliya, Argentina va Janubiy Afrika kabi joylarda omon qoladi. “Sovuq urush” tugaydi, chunki talashadigan hech narsa qolmadi."
+        }
+      }
+    },
+    "scarred-peace": {
+      "title": "Guantanamodan keyingi kun",
+      "subtitle": "Bitta yadroviy qurol ishlatildi · urush shu yerda toʻxtadi",
+      "epilogue": {
+        "0": {
+          "text": "Guantanamo xarobalari har bir jahon yetakchisi ziyorat qilishi kerak boʻlgan yodgorlikka aylanadi. Kuba uzra koʻtarilgan qoʻziqorinsimon bulut suratlari dunyo boʻylab sinfxonalarda osilib turadi."
+        },
+        "1": {
+          "text": "Halokatga qanchalik yaqin kelganidan dahshatga tushgan super davlatlar 1960-yillardayoq qurol-yarogʻlarini keskin qisqartirishga kelishadi. Qoʻrquv ham ustoz boʻla olar ekan."
+        }
+      }
+    },
+    "soviet-victory": {
+      "title": "Qizil dunyo",
+      "subtitle": "Kennedi chekinadi · raketalar Kubada qoladi",
+      "epilogue": {
+        "0": {
+          "text": "Amerikaning ittifoqchilari uning vaʼdalari puch degan xulosaga keladi. Gʻarbiy Germaniya Moskva bilan oʻz kelishuvini qidiradi, NATO esa asta-sekin parchalanadi."
+        },
+        "1": {
+          "text": "Mol-mulkka boy boʻlmasa ham oʻziga ishonchi baland Sovet Ittifoqi oʻn yillar davomida Yevropada hukmronlik qiladi. Uning iqtisodiyoti hamon zaif va u abadiy yashamaydi, lekin bizning tariximizdagidan ancha uzoq yashaydi."
+        }
+      }
+    },
+    "soviet-victory-cuba": {
+      "title": "Qizil dunyo",
+      "subtitle": "Kubaga bostirib kirish barbod boʻladi · raketalar qoladi",
+      "epilogue": {
+        "0": {
+          "text": "Karib dengizida magʻlub boʻlgan Amerika oʻz ichiga yopiladi. Ittifoqchilari uning qudrati quruq doʻq degan xulosaga keladi, NATO esa asta-sekin parchalanadi."
+        },
+        "1": {
+          "text": "Sovet Ittifoqi oʻn yillar davomida Yevropada hukmronlik qiladi. Uning iqtisodiyoti hamon zaif va u abadiy yashamaydi, lekin bizning tariximizdagidan ancha uzoq yashaydi."
+        }
+      }
+    },
+    "soviet-victory-berlin": {
+      "title": "Qizil dunyo",
+      "subtitle": "Gʻarb 1948-yilda Berlinni tashlab ketadi",
+      "epilogue": {
+        "0": {
+          "text": "Berlinsiz Sharqda Gʻarb qarshiligining ramzi ham, eslab yurish uchun havo koʻprigi ham yoʻq. Italiyada kommunistlar saylovda gʻalaba qozonadi, Fransiya esa betaraflikka moyil boʻladi."
+        },
+        "1": {
+          "text": "“Temir parda” gʻarbga, Reyn daryosigacha suriladi. Sovet Ittifoqi ikki avlod davomida Yevropada hukmronlik qiladi."
+        }
+      }
+    },
+    "soviet-victory-convoy": {
+      "title": "Qizil dunyo",
+      "subtitle": "Qurolli kolonna magʻlub boʻldi · Berlin qoʻldan ketdi",
+      "epilogue": {
+        "0": {
+          "text": "Avtobanda yonib ketgan kolonna Amerika zaifligining ramziga aylanadi. Gʻarb garnizonlari Berlinni tark etadi, Italiyada esa kommunistlar saylovda gʻalaba qozonadi."
+        },
+        "1": {
+          "text": "“Temir parda” gʻarbga, Reyn daryosigacha suriladi. Sovet Ittifoqi ikki avlod davomida Yevropada hukmronlik qiladi."
+        }
+      }
+    },
+    "coexistence": {
+      "title": "Tinch-totuv yashash",
+      "subtitle": "Reykyavik yadro asriga chek qoʻyadi",
+      "epilogue": {
+        "0": {
+          "text": "1996-yilga kelib soʻnggi strategik yadroviy kallak demontaj qilinadi. Sovet Ittifoqi baribir oʻzgaradi, sekin va ogʻriqli, ammo bir paytlar har bir inqiroz ustida osilib turgan qoʻrquvsiz."
+        },
+        "1": {
+          "text": "2001-yilda amerikalik astronavt va sovet kosmonavti Marsga birga qadam qoʻyadi. Oʻsha yili tugʻilgan bolalar havo hujumi sirenasini hech qachon eshitmagan."
+        }
+      }
+    },
+    "wall-falls": {
+      "title": "Devor quladi",
+      "subtitle": "“Sovuq urush” urushsiz tugaydi",
+      "epilogue": {
+        "0": {
+          "text": "1990-yilda Germaniya qayta birlashadi. Bir yildan keyin Sovet Ittifoqining oʻzi oʻn besh davlatga boʻlinib ketadi. “Sovuq urush” super davlatlar oʻrtasida deyarli birorta oʻq uzilmasdan tugaydi."
+        },
+        "1": {
+          "text": "Ammo u qonsiz boʻlmadi. Koreya, Vyetnam, Afgʻoniston, Angola va boshqa joylarda boshqalar olib borgan urushlarda oʻn millionlab odamlar halok boʻldi. Bugun ham dunyoda oʻn ikki mingga yaqin yadroviy kallak bor."
+        }
+      }
+    }
+  }
+}

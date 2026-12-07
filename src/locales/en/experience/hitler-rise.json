@@ -1,0 +1,654 @@
+{
+  "beats": {
+    "intro": {
+      "narration": {
+        "0": {
+          "text": "Munich, November 1923. Germany is five years into a republic that many of its own citizens never wanted. The money has collapsed: a loaf of bread costs two hundred billion marks, and wages are paid twice a day so they can be spent before lunch.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Last night, in a beer hall across the river, a thirty-four-year-old agitator named Adolf Hitler fired a pistol into the ceiling and declared a \"national revolution\". He held the leaders of Bavaria at gunpoint until they promised to join him.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "They escaped in the night and ordered the police to stop him. This morning, about two thousand of his followers are marching on the city centre.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "You will stand at three moments where the Republic could still have been saved. The first is here, at the Feldherrnhalle.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-munich": {
+      "prompt": "Look around Odeonsplatz, then join the police cordon at the Feldherrnhalle.",
+      "hotspots": {
+        "banknotes": {
+          "label": "A Cart of Banknotes",
+          "title": "Hyperinflation",
+          "description": "In 1914 a dollar bought four marks. This month it buys four trillion. Families who saved all their lives have lost everything, and they blame the Republic. People like the men marching today promise to punish whoever is responsible."
+        },
+        "residenz": {
+          "label": "The Residenz",
+          "title": "A Government Held Hostage",
+          "description": "Gustav von Kahr, who governs Bavaria, spent last night at gunpoint in the beer hall and gave his word to join the putsch. Released on his honour, he broke it within hours and ordered the police and the army to resist."
+        },
+        "theatine": {
+          "label": "The Crowd",
+          "title": "Whose Side Is Munich On?",
+          "description": "Many people on the square cheer the marchers. Bavaria is full of veterans who believe the army was \"stabbed in the back\" in 1918 by politicians in Berlin, a lie that Hitler repeats in every speech."
+        },
+        "cordon": {
+          "label": "The Police Cordon",
+          "title": "About a Hundred Policemen",
+          "description": "Barely a hundred officers of the Bavarian State Police block the narrow way past the Feldherrnhalle. Behind them is the War Ministry, where the putschists want to link up with their comrades inside. The column is minutes away."
+        }
+      }
+    },
+    "putsch-choice": {
+      "title": "The column is coming",
+      "prompt": "Two thousand men are marching towards the cordon, some of them armed. What should the police do?",
+      "options": {
+        "hold": {
+          "label": "Hold the Cordon",
+          "description": "Stand across the street at the Feldherrnhalle and stop the march, by force if necessary."
+        },
+        "let-pass": {
+          "label": "Let Them Pass",
+          "description": "Nobody wants to fire on veterans. Step aside and leave the politicians to sort it out."
+        },
+        "arrest-leaders": {
+          "label": "Arrest the Leaders First",
+          "description": "Send detectives to seize Hitler, Göring and Ludendorff at the beer hall before the column can form up."
+        }
+      }
+    },
+    "odeon-battle": {
+      "battle": {
+        "name": "The Cordon at the Feldherrnhalle",
+        "objective": "You command the Bavarian State Police at the Feldherrnhalle. Hold the cordon and stop the march before it reaches the War Ministry.",
+        "player": {
+          "name": "Bavarian State Police"
+        },
+        "enemy": {
+          "name": "Putschist column"
+        },
+        "events": {
+          "ludendorff": {
+            "title": "The General in Front",
+            "prompt": "General Erich Ludendorff, the most famous soldier of the World War, walks at the head of the column. The marchers are betting that no policeman will dare to fire on him.",
+            "options": {
+              "stand-fast": {
+                "label": "Nobody Passes",
+                "description": "The order is the same for a general as for anyone else. The line locks shields and rifles and stays where it is."
+              },
+              "arrest-him": {
+                "label": "Let Him Through, Then Arrest Him",
+                "description": "Open a gap for the old man alone, close it behind him and take him into custody. The marchers lose their figurehead."
+              }
+            }
+          },
+          "reinforcements": {
+            "title": "Green Police from the Residenz",
+            "prompt": "A second company of State Police comes running out of the Residenz palace, where it has spent the night guarding the government quarter.",
+            "options": {
+              "flank": {
+                "label": "Into Their Flank",
+                "description": "Send the company down the side of the palace and into the flank of the column."
+              },
+              "second-line": {
+                "label": "A Second Line",
+                "description": "Form a second cordon behind the first, so that nobody who breaks through gets any further."
+              }
+            }
+          },
+          "wavering": {
+            "title": "The Cordon Wavers",
+            "prompt": "Some of your men are young and have never been under fire. A few look back towards the square, where the crowd is shouting at them.",
+            "options": {
+              "lieutenant": {
+                "label": "Officers to the Front",
+                "description": "The lieutenants step into the front rank themselves. Nobody wants to be the first to run."
+              },
+              "fall-back": {
+                "label": "Back to the Steps",
+                "description": "Pull the line back onto the steps of the Feldherrnhalle, where the marchers have to climb to reach you."
+              }
+            }
+          }
+        }
+      }
+    },
+    "early-arrest": {
+      "narration": {
+        "0": {
+          "text": "At dawn, police detectives walk into the beer hall, where the putschists are asleep among the tables. Hitler, Göring and the other leaders are arrested before the march can begin. Not a shot is fired.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Without martyrs, there is no legend of the \"fallen heroes of the Feldherrnhalle\". The leaders will go on trial in Munich in February.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "putsch-fails": {
+      "narration": {
+        "0": {
+          "text": "The column breaks at the cordon. As in our history, sixteen marchers and four policemen lie dead on the cobbles. Hitler dislocates his shoulder in the fall and is driven away. He is arrested two days later.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Ludendorff walks straight through the police line and is taken into custody. The putsch is over in less than a minute. The question now is what the Republic will do with the men who tried to overthrow it.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "putsch-wins": {
+      "narration": {
+        "0": {
+          "text": "The cordon opens and the column pours into the War Ministry. By evening, Hitler and Ludendorff have declared a \"national government\" from the balcony of the Residenz.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "They mean to march on Berlin, the way Mussolini marched on Rome a year earlier. This time, the army in Bavaria goes with them.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "trial": {
+      "title": "The judge's sentence",
+      "prompt": "Hitler has used the trial as a stage and the newspapers have printed every word. Judge Georg Neithardt must decide his punishment for high treason.",
+      "options": {
+        "lenient": {
+          "label": "Five Years, Early Parole",
+          "description": "The minimum sentence, in comfortable fortress confinement, with parole after a few months for good behaviour."
+        },
+        "deport": {
+          "label": "Deport Him to Austria",
+          "description": "Hitler is an Austrian citizen. The law says a foreigner convicted of treason must be expelled from Germany. Apply the law."
+        },
+        "full-term": {
+          "label": "Full Term, No Parole",
+          "description": "Treat the attack on the Republic as the crime it was. Every day of the sentence is served, in an ordinary prison."
+        }
+      }
+    },
+    "golden-years": {
+      "narration": {
+        "0": {
+          "text": "Hitler serves nine months in Landsberg fortress, where he dictates a book called Mein Kampf. Meanwhile the Republic recovers. A new currency ends the inflation, and American loans rebuild the factories.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Gustav Stresemann, the foreign minister, makes peace with France and wins the Nobel Peace Prize. In the 1928 election the Nazis get two point six per cent of the vote.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Then, in October 1929, Stresemann dies of a stroke at fifty-one. Three weeks later, Wall Street crashes. The loans stop, the factories close, and by 1932 six million Germans are out of work.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Desperate voters turn to the extremes. In July 1932, the Nazis become the largest party in the Reichstag.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "hindenburg-choice": {
+      "title": "The President's decision",
+      "prompt": "January 1933. No government can win a majority in the Reichstag. President Hindenburg, eighty-five years old, must choose the next chancellor.",
+      "options": {
+        "appoint": {
+          "label": "Appoint Hitler, Tame Him",
+          "description": "Franz von Papen's plan: make Hitler chancellor with only two other Nazis in the cabinet. \"In two months we will have pushed him into a corner so hard he will squeak.\""
+        },
+        "schleicher": {
+          "label": "Rule With the Army",
+          "description": "Keep General Kurt von Schleicher as chancellor, suspend the Reichstag and govern by emergency decree with the army behind him."
+        }
+      }
+    },
+    "army-rule": {
+      "narration": {
+        "0": {
+          "text": "Hindenburg signs the decree. Troops occupy the Reichstag and the party offices. The Nazis call for an uprising, but the army has the guns, and Hitler, who has always promised to win power legally, hesitates.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Germany is now a dictatorship of generals: harsh, unfree, but not murderous on a mass scale.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "quiet-years": {
+      "narration": {
+        "0": {
+          "text": "Without its leader, the Nazi party splits into quarrelling factions. A new currency ends the inflation, American loans rebuild the factories, and Gustav Stresemann makes peace with France.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "But the Great Depression comes anyway. Stresemann dies in 1929 and, by 1932, six million Germans are out of work. Communists and nationalists fight in the streets. The Republic faces its hardest test without Hitler, but not without enemies.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "republic-test": {
+      "title": "The President's decision",
+      "prompt": "1932. Six million unemployed, and the Reichstag is deadlocked. How should President Hindenburg govern through the crisis?",
+      "options": {
+        "public-works": {
+          "label": "A Grand Coalition and Public Works",
+          "description": "Bring the Social Democrats and the moderate right into one government, borrow money and put the unemployed to work building roads and houses."
+        },
+        "decree-rule": {
+          "label": "Govern by Decree",
+          "description": "Cut spending to balance the budget, and rule by emergency decree when the Reichstag refuses."
+        }
+      }
+    },
+    "republic-holds": {
+      "narration": {
+        "0": {
+          "text": "The coalition barely survives its first winter. But the work programmes bring wages back to millions of homes, and by 1935 the worst of the Depression is over.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The extremists lose votes in every election. The Weimar Republic, which so many had written off, lives to celebrate its twentieth birthday.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "reichstag-fire": {
+      "narration": {
+        "0": {
+          "text": "On 30 January 1933, Hindenburg appoints Hitler chancellor. Storm troopers march through Berlin with torches all night. Papen thinks he has hired Hitler. In fact Hitler has hired him.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Four weeks later, on the night of 27 February, the Reichstag is on fire. A young Dutch communist is found inside. Before the flames are out, the Nazi leaders are calling it the start of a communist revolution.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Joseph Goebbels, the party's propaganda chief, will turn the fire into the excuse they have been waiting for.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "decree-choice": {
+      "title": "The emergency decree",
+      "prompt": "28 February 1933. Hitler brings Hindenburg a decree \"for the protection of the people and the state\". It suspends freedom of speech, the press and assembly, and allows arrest without trial.",
+      "options": {
+        "sign": {
+          "label": "Sign the Decree",
+          "description": "Hindenburg signs. Thousands of communists and social democrats are arrested within days. The rights it suspends will never be restored under Hitler."
+        },
+        "refuse": {
+          "label": "Refuse, and Disarm the SA",
+          "description": "Demand a proper investigation of the fire, cancel the storm troopers' police powers and order the army to protect the Reichstag."
+        }
+      }
+    },
+    "sa-battle": {
+      "battle": {
+        "name": "The Battle for the Reichstag",
+        "objective": "You command the police and army units the President has sent to the Reichstag. Hold the building and break the storm troopers who have come to take it.",
+        "player": {
+          "name": "Prussian Police and Reichswehr"
+        },
+        "enemy": {
+          "name": "SA storm troopers"
+        },
+        "events": {
+          "auxiliary": {
+            "title": "Police Armbands",
+            "prompt": "Göring has sworn in fifty thousand storm troopers as \"auxiliary police\". Some of your men no longer know who is police and who is not.",
+            "options": {
+              "void": {
+                "label": "The Order Is Void",
+                "description": "Read out the President's decree cancelling the appointments. Anyone in an armband who attacks the Reichstag is a criminal."
+              },
+              "army": {
+                "label": "Bring Up the Army",
+                "description": "The Reichswehr guard regiment from Moabit marches in behind the police."
+              }
+            }
+          },
+          "crowd": {
+            "title": "The Workers Come Out",
+            "prompt": "The trade unions call a general strike, as they did in 1920 to defeat the Kapp Putsch. Thousands of Berliners walk towards the square.",
+            "options": {
+              "welcome": {
+                "label": "Open the Square",
+                "description": "Let the crowds stand behind your line. The storm troopers suddenly face a city, not a few policemen."
+              },
+              "keep-clear": {
+                "label": "Keep Civilians Out",
+                "description": "A street battle is no place for crowds. Close the bridges and keep the people back."
+              }
+            }
+          },
+          "line-bending": {
+            "title": "The Line Bends",
+            "prompt": "The storm troopers have got into the Tiergarten and are working round your flank.",
+            "options": {
+              "steps": {
+                "label": "Hold the Steps",
+                "description": "Fall back to the portico of the Reichstag and hold the doors."
+              },
+              "mounted": {
+                "label": "Mounted Police",
+                "description": "Send the mounted squadrons into the trees to clear the flank."
+              }
+            }
+          }
+        }
+      }
+    },
+    "sa-crushed": {
+      "narration": {
+        "0": {
+          "text": "The storm troopers break against the police lines. The army stays loyal to the President. Hitler is dismissed and the Nazi leaders are charged with insurrection.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The Republic has been wounded, and it will take years to heal. But it has shown that it can defend itself.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "dictatorship": {
+      "narration": {
+        "0": {
+          "text": "On 23 March 1933, the Reichstag votes for the Enabling Act, which lets Hitler make laws without parliament. Only the Social Democrats vote against. Their leader, Otto Wels, tells the Nazis: \"You can take our lives and our freedom, but not our honour.\"",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Within months every other party is banned, the unions are crushed and Jewish Germans are driven out of public life. When Hindenburg dies in 1934, the army swears an oath of loyalty to Hitler personally.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "In 1939, Hitler starts a world war. His regime murders six million Jews in the Holocaust, along with millions of others. By 1944 the war is lost, and a group of officers has decided to kill him.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-wolfsschanze": {
+      "prompt": "Look around the briefing hut at the Wolf's Lair, then decide what to do with the briefcase.",
+      "hotspots": {
+        "windows": {
+          "label": "Open Windows",
+          "title": "A Hot Day in East Prussia",
+          "description": "The conference has been moved from a concrete bunker to this wooden hut, and on such a hot day all the windows are open. A bomb in a sealed bunker would kill everyone. In here, much of the blast will escape."
+        },
+        "table": {
+          "label": "The Map Table",
+          "title": "Two Heavy Oak Supports",
+          "description": "The long table stands on two massive wooden blocks instead of legs. Whatever is placed on the wrong side of one will be shielded from the blast."
+        },
+        "telephone": {
+          "label": "The Signals Bunker",
+          "title": "General Fellgiebel's Task",
+          "description": "General Erich Fellgiebel, the army's chief of signals, is in the plot. After the explosion he must cut the Wolf's Lair off from the world, so that only the plotters' orders reach Berlin."
+        },
+        "briefcase": {
+          "label": "The Briefcase",
+          "title": "Two Packets of Explosive",
+          "description": "Colonel Claus von Stauffenberg has two one-kilogram packets of explosive in his briefcase. While he was arming them in a side room, a sergeant knocked at the door to hurry him. Only one fuse has been set."
+        }
+      }
+    },
+    "valkyrie-choice": {
+      "title": "Stauffenberg's choice",
+      "prompt": "12:37, 20 July 1944. The meeting has already started. Stauffenberg has a few seconds before he must go in.",
+      "options": {
+        "one-charge": {
+          "label": "Go In With One Charge",
+          "description": "There is no time. Take the briefcase in as it is, set it down near Hitler and leave the room on a pretext."
+        },
+        "two-charges": {
+          "label": "Arm the Second Packet",
+          "description": "Make the sergeant wait. Set the second fuse, and stay at the table long enough to keep the briefcase on Hitler's side of the support."
+        }
+      }
+    },
+    "bomb-fails": {
+      "narration": {
+        "0": {
+          "text": "A staff officer, Colonel Heinz Brandt, finds the briefcase in his way and pushes it to the far side of the oak support. At 12:42 the bomb explodes. Four men die. Hitler stands up with burst eardrums and a torn pair of trousers.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "In Berlin, the plotters hesitate for hours. That night Stauffenberg is shot in the courtyard of the Bendlerblock. Some two hundred people connected to the plot are executed in the months that follow.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "bomb-kills": {
+      "narration": {
+        "0": {
+          "text": "At 12:42 two kilograms of explosive go off a few steps from Hitler. This time there is no shield between him and the blast. Adolf Hitler is dead.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Stauffenberg flies back to Berlin, where Operation Valkyrie has begun: the Replacement Army is ordered to take control of the capital. But the SS and the party are not finished yet.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "bendler-battle": {
+      "battle": {
+        "name": "Valkyrie in Berlin",
+        "objective": "Hitler is dead. You command the Replacement Army units loyal to the plot. Take the government quarter before the SS can restore the regime.",
+        "player": {
+          "name": "Replacement Army"
+        },
+        "enemy": {
+          "name": "SS and Guard Battalion"
+        },
+        "events": {
+          "remer": {
+            "title": "Major Remer's Doubt",
+            "prompt": "Major Otto Ernst Remer commands the Guard Battalion. Goebbels tells him the Führer is alive and orders him to arrest the plotters. Remer hesitates.",
+            "options": {
+              "proof": {
+                "label": "Show Him the Truth",
+                "description": "Send an officer who was at the Wolf's Lair to tell Remer what he saw. Without Hitler, Remer has no one to be loyal to."
+              },
+              "arrest-goebbels": {
+                "label": "Arrest Goebbels",
+                "description": "Send troops straight to the Propaganda Ministry before Goebbels can make any more calls."
+              }
+            }
+          },
+          "radio": {
+            "title": "The Radio Station",
+            "prompt": "The national radio is still broadcasting the regime's version: an attempt on the Führer has failed. Every hour it runs, more officers drift back to the regime.",
+            "options": {
+              "broadcast": {
+                "label": "Seize the Transmitter",
+                "description": "Take the broadcasting house and tell Germany the truth: Hitler is dead and the war will end."
+              },
+              "armour": {
+                "label": "Bring In the Armour School",
+                "description": "The tank school at Krampnitz has orders to come into the city. Make sure they come for you."
+              }
+            }
+          },
+          "courtyard": {
+            "title": "Shots in the Courtyard",
+            "prompt": "Officers inside the Bendlerblock who are loyal to the regime have taken up arms against the plotters.",
+            "options": {
+              "secure": {
+                "label": "Secure the Building",
+                "description": "Disarm everyone inside before the fighting spreads through the corridors."
+              },
+              "press-on": {
+                "label": "Press On Regardless",
+                "description": "The government quarter matters more than the building. Leave a few men and push the rest forward."
+              }
+            }
+          }
+        }
+      }
+    },
+    "valkyrie-wins": {
+      "narration": {
+        "0": {
+          "text": "By midnight the army holds the government quarter. Himmler is arrested, Goebbels is dead, and the radio announces that the new government will seek an armistice.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The western Allies insist on unconditional surrender, but the death camps are opened months earlier than in our history, and the war in Europe ends in the autumn of 1944.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "valkyrie-crushed": {
+      "narration": {
+        "0": {
+          "text": "The SS holds Berlin. Heinrich Himmler names himself Hitler's successor and blames the assassination on the army. Hundreds of officers are shot.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Hitler is dead, but his regime fights on, and now it has a martyr.",
+          "speaker": "The Chronicle"
+        }
+      }
+    }
+  },
+  "characters": {
+    "hindenburg": {
+      "name": "Paul von Hindenburg",
+      "role": "Field marshal and President of the Reich"
+    },
+    "stresemann": {
+      "name": "Gustav Stresemann",
+      "role": "Foreign Minister, Nobel Peace Prize 1926"
+    },
+    "goebbels": {
+      "name": "Joseph Goebbels",
+      "role": "Nazi propaganda chief"
+    },
+    "stauffenberg": {
+      "name": "Claus von Stauffenberg",
+      "role": "Colonel, chief of staff of the Replacement Army"
+    }
+  },
+  "title": "The Republic's Last Line",
+  "era": "Munich · 1923",
+  "endings": {
+    "republic-endures": {
+      "title": "The Republic Endures",
+      "subtitle": "Hitler is stopped in time · German democracy survives",
+      "epilogue": {
+        "0": {
+          "text": "There is no Third Reich, no Second World War in Europe, and no Holocaust. Tens of millions of people who died in our history live out their lives."
+        },
+        "1": {
+          "text": "Germany stays a difficult, divided democracy, but a democracy. Its scientists, many of them Jewish, are never forced to flee, and Berlin remains one of the great cities of the world."
+        },
+        "2": {
+          "text": "Adolf Hitler is remembered, if at all, as a failed putschist from the 1920s."
+        }
+      }
+    },
+    "republic-defended": {
+      "title": "The Republic Endures",
+      "subtitle": "The emergency decree is refused · the SA is broken",
+      "epilogue": {
+        "0": {
+          "text": "In this world the Republic finds its nerve at the last possible moment. The Nazi leaders go to prison, and their voters drift back to the old parties as the economy recovers."
+        },
+        "1": {
+          "text": "There is no Holocaust and no Second World War in Europe. A free Germany grows up with the memory of how close it came."
+        }
+      }
+    },
+    "beer-hall": {
+      "title": "The Beer Hall Victory",
+      "subtitle": "The putsch succeeds · Hitler takes power in 1923",
+      "epilogue": {
+        "0": {
+          "text": "The march on Berlin plunges Germany into civil war. France and Belgium, already occupying the Ruhr, send their armies deeper into Germany."
+        },
+        "1": {
+          "text": "Hitler's regime comes ten years early, before Germany has rebuilt its army. It is violent and short-lived, and the country is partitioned by its neighbours."
+        }
+      }
+    },
+    "beer-hall-open": {
+      "title": "The Beer Hall Victory",
+      "subtitle": "The police step aside · Hitler takes power in 1923",
+      "epilogue": {
+        "0": {
+          "text": "The march on Berlin plunges Germany into civil war. France and Belgium, already occupying the Ruhr, send their armies deeper into Germany."
+        },
+        "1": {
+          "text": "Hitler's regime comes ten years early, before Germany has rebuilt its army. It is violent and short-lived, and the country is partitioned by its neighbours."
+        }
+      }
+    },
+    "generals": {
+      "title": "The Generals' Republic",
+      "subtitle": "The army takes control · the Nazis never reach power",
+      "epilogue": {
+        "0": {
+          "text": "Germany is ruled by soldiers and civil servants. Newspapers are censored and communists are jailed, but there are no death camps and no war of conquest."
+        },
+        "1": {
+          "text": "In the 1940s the generals hand power back to an elected parliament, the way several European dictatorships of the 1930s eventually did."
+        }
+      }
+    },
+    "generals-decree": {
+      "title": "The Generals' Republic",
+      "subtitle": "Rule by decree · the army takes control",
+      "epilogue": {
+        "0": {
+          "text": "Without Hitler, the Nazis never become a mass movement, but the Republic still dies. Germany is ruled by soldiers and civil servants for twenty years."
+        },
+        "1": {
+          "text": "It is a cold, unfree country, but it starts no world war and builds no death camps."
+        }
+      }
+    },
+    "valkyrie": {
+      "title": "Valkyrie Succeeds",
+      "subtitle": "Hitler is killed on 20 July 1944 · the war ends early",
+      "epilogue": {
+        "0": {
+          "text": "The war in Europe ends about eight months early. In our history, more German soldiers died in those last ten months than in all the years of the war before, and hundreds of thousands of prisoners died in the camps."
+        },
+        "1": {
+          "text": "Stauffenberg and his fellow conspirators are honoured in Germany as the men who tried to end the war, as they are in our history, but here they succeeded."
+        }
+      }
+    },
+    "himmler-reich": {
+      "title": "The Reich Without Hitler",
+      "subtitle": "The bomb kills Hitler · the SS crushes the coup",
+      "epilogue": {
+        "0": {
+          "text": "Himmler's regime fights on until the spring of 1945, when Germany is overrun from east and west, much as it was in our history."
+        },
+        "1": {
+          "text": "The bomb changed who gave the orders, but not the end of the war. A regime is more than one man."
+        }
+      }
+    },
+    "downfall": {
+      "title": "The Downfall",
+      "subtitle": "Valkyrie fails · the war goes on to May 1945",
+      "epilogue": {
+        "0": {
+          "text": "The war goes on for ten more months. Hitler kills himself in his Berlin bunker on 30 April 1945, and Germany surrenders a week later."
+        },
+        "1": {
+          "text": "The war in Europe has killed more than forty million people. Six million Jews were murdered in the Holocaust. Germany is divided for forty-five years."
+        },
+        "2": {
+          "text": "The Weimar Republic was not destroyed by one man. It fell because, at each turning point, the people who could have stopped him chose not to."
+        }
+      }
+    }
+  }
+}

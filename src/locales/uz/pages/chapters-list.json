@@ -174,6 +174,7 @@
         "Ikkinchi jahon urushi"
       ],
       "hook": "1923-yil. Natsistlar toʻntarishi barbod boʻldi. Shunga qaramay, Gitler qanday qilib hokimiyatga keldi?",
+      "role": "Siz Veymar Respublikasini hali qutqarib qolish mumkin boʻlgan uch lahzada hozir boʻlasiz.",
       "range": "1923–1945",
       "context": "Natsistlarning 1923-yilda hokimiyatni egallash urinishi muvaffaqiyatsiz tugadi. Oʻn yil oʻtib, iqtisodiy inqiroz va siyosiy zoʻravonlik kuchaygan paytda prezident Hindenburg Gitlerni kansler etib tayinladi. Natsistlar tuzumi demokratik institutlarni yoʻq qildi, muntazam taʼqib va ommaviy qirgʻinlarni amalga oshirdi.",
       "branch_copy": {
@@ -248,6 +249,7 @@
         "Berlin devori"
       ],
       "hook": "1962-yil. Kubada sovet raketalari aniqlandi. Tanglikni yadroviy urushsiz bartaraf etish mumkinmi?",
+      "role": "Siz Berlin havo koʻprigidan Reykyavikkacha uch Amerika prezidentiga maslahat berasiz.",
       "context": "1962-yil oktabrida AQSh Kubada Sovet yadroviy raketa qurilmalarini aniqladi. Vashington dengiz qamalini joriy qildi, yirik davlatlar oʻrtasidagi muzokaralar esa toʻqnashuvning yadroviy urushga aylanib ketishiga yoʻl qoʻymaslikka qaratildi."
     },
     "ussr_collapse": {
@@ -301,6 +303,7 @@
         "Insondan keyingi davr"
       ],
       "hook": "2100-yil. Insoniyat nimaga aylanadi?",
+      "role": "Siz Vasiysiz: insoniyatni 2100-yildan yulduzlargacha yetaklaysiz.",
       "context": "Olis kelajak haqidagi bu ssenariylar iqlim, koinotni oʻrganish va insonlar tayanadigan texnologiyalarga oid tanlovlardan boshlanadi. Ular bugungi qarorlar keyingi avlodlar hayotini qanday oʻzgartirishi mumkinligini tasavvur qiladi.",
       "turning_point": "Buyuk filtr",
       "branch_copy": {

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useCurrentBeat, useExperience } from '../store';
-import type { BattleEra, ExperienceChoice, TacticalOption } from '../types';
+import type { BattleEra, ExperienceChoice, OrderSet, TacticalOption } from '../types';
 import { ABILITIES, type AbilityId, applyModifier, triggerAbility, useBattleHud } from '../battle/battleSim';
 import { battleColors, simRef } from '../battle/BattleView';
 import { battleDeployment } from '../battle/deployment';
@@ -310,7 +310,7 @@ function BattleOverlay() {
     const colors = useMemo(() => battle && battleColors(battle), [battle]);
     if (!battle || !colors || beat?.kind !== 'battle') return null;
     const field = battleDeployment(beat);
-    const { era, icons } = orderStyle(battle.era);
+    const { era, icons } = orderStyle(battle.era, battle.orders);
     const outcome = hud.outcome;
 
     const pickTactic = (opt: TacticalOption) => {
@@ -428,9 +428,13 @@ const ABILITY_ICONS: Record<AbilityId, string> = { rally: '🚩', strike: '🎯'
 const MUSKET_ICONS: Record<AbilityId, string> = { rally: '🥁', strike: '💥', charge: '🗡️' };
 const MODERN_ICONS: Record<AbilityId, string> = { rally: '📯', strike: '💥', charge: '🪖' };
 const WW2_ICONS: Record<AbilityId, string> = { rally: '⛑️', strike: '✈️', charge: '🛡️' };
+const STREET_ICONS: Record<AbilityId, string> = { rally: '🛡️', strike: '🎯', charge: '🚔' };
+const FUTURE_ICONS: Record<AbilityId, string> = { rally: '🔰', strike: '🛰️', charge: '🚀' };
 const ABILITY_ORDER: AbilityId[] = ['rally', 'strike', 'charge'];
 
-function orderStyle(era: BattleEra | undefined) {
+function orderStyle(era: BattleEra | undefined, orders?: OrderSet) {
+    if (orders === 'street') return { era: 'street.', icons: STREET_ICONS };
+    if (orders === 'future') return { era: 'future.', icons: FUTURE_ICONS };
     if (era === 'ww2') return { era: 'ww2.', icons: WW2_ICONS };
     if (era === 'modern') return { era: 'modern.', icons: MODERN_ICONS };
     if (era === 'musket') return { era: 'musket.', icons: MUSKET_ICONS };
