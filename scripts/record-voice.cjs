@@ -15,6 +15,16 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 const EPISODES = {
+    'timur-legacy': 'timur',
+    'russian-empire': 'russianEmpire',
+    'us-independence': 'usIndependence',
+    'french-revolution': 'frenchRevolution',
+    'lincoln-era': 'lincolnEra',
+    'lenin-revolution': 'leninRevolution',
+    'world-war-1': 'worldWar1',
+    'world-war-2': 'worldWar2',
+    'korea-destiny': 'koreanWar',
+    'ussr-collapse': 'ussrCollapse',
     'hitler-rise': 'hitlerRise',
     'cold-war': 'coldWar',
     'future-earth': 'futureEarth',

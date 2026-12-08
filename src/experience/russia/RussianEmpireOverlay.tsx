@@ -4,6 +4,7 @@ import { useCurrentBeat, useExperience } from '../store';
 import { articleFlag, articleRounds, newNegotiation, negotiationOutcome, propose, PROPOSALS, reviseProposal, sealsBefore } from './negotiation';
 import { useRussiaStaging } from './staging';
 import { useRussiaText } from './text';
+import { useNarrate } from '../ui/useNarrate';
 import './russia.css';
 
 const stationIcons = { monument: Landmark, regiments: Flag, documents: FileText, room: LampDesk };
@@ -36,6 +37,7 @@ function SquareEvidence() {
         window.addEventListener('keydown', dismiss);
         return () => window.removeEventListener('keydown', dismiss);
     }, [activeId, open]);
+    useNarrate(beat?.kind === 'explore' ? beat.hotspots.find(spot => spot.id === activeId)?.description : undefined);
     if (beat?.kind !== 'explore') return null;
     const station = beat.hotspots.find(spot => spot.id === activeId);
 
@@ -88,10 +90,15 @@ function Negotiation() {
         return () => useRussiaStaging.setState({ round: 0, selection: null });
     }, [round, selection]);
 
-    if (beat?.kind !== 'choice') return null;
-    const result = beat.options.find(option => option.id === outcome);
     const labels = [[t.standDown, t.guarded], [t.civic, t.officers], [t.abolition, t.defer]];
     const descriptions = [[t.standDownText, t.guardedText], [t.civicText, t.officersText], [t.abolitionText, t.deferText]];
+    const result = beat?.kind === 'choice' ? beat.options.find(option => option.id === outcome) : undefined;
+    // the voice reads the accord's result, the proposal being weighed, or the task before the first pick
+    useNarrate(reviewing ? result && `${result.label}. ${result.description}`
+        : selection !== null && labels[round]?.[selection] ? `${labels[round][selection]}. ${descriptions[round][selection]}`
+            : beat?.kind === 'choice' && deal.round === 0 && editing === null ? beat.prompt : undefined);
+
+    if (beat?.kind !== 'choice') return null;
     const articles = [t.round1, t.round2, t.round3];
     const budget = sealsBefore(deal, round);
     const replacing = editing === null && carried.length > round && deal.round < PROPOSALS.length;

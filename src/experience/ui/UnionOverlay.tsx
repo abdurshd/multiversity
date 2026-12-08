@@ -3,6 +3,7 @@ import { Aperture, ArrowRight, Check, FileText, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useCurrentBeat, useExperience } from '../store';
 import { unionChoose, unionContinue, unionNarration, useUnionCamera } from './unionActions';
+import { useNarrateLines } from './useNarrate';
 import './union.css';
 
 const causes: Record<string, string[]> = {
@@ -24,6 +25,7 @@ export function UnionOverlay() {
     const s = useExperience();
     const request = useUnionCamera(state => state.request);
     const [selection, setSelection] = useState<{ beatId: string; optionId: string }>();
+    const [replyHeard, setReplyHeard] = useState<string>();
     const heading = useRef<HTMLHeadingElement>(null);
     const scroll = useRef<HTMLDivElement>(null);
     const reportButtons = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -41,11 +43,24 @@ export function UnionOverlay() {
         lastReport.current = reportId ?? null;
     }, [s.beatId, s.phase, s.narrationIndex, reportId]);
 
-    if (!s.script || !beat) return null;
-
-    const selected = beat.kind === 'choice' && selection?.beatId === beat.id
+    const selected = beat?.kind === 'choice' && selection?.beatId === beat.id
         ? beat.options.find(option => option.id === selection.optionId)
         : undefined;
+    const reply = (replies[beat?.id ?? ''] ?? []).find(flag => s.flags.includes(flag));
+    const replyText = reply ? t(`ui.consequences.${reply}`) : undefined;
+    // the voice first tells what the last decision led to, then reads what is on the page
+    const page = !beat ? undefined
+        : s.phase === 'cinematic' && beat.kind === 'cinematic' ? beat.narration[s.narrationIndex]?.text
+            : s.phase === 'explore' ? report?.description
+                : s.phase === 'choice' && beat.kind === 'choice' ? (selected ? `${selected.label}. ${selected.description}` : beat.prompt)
+                    : undefined;
+    const opensBeat = !selected && !report && s.narrationIndex === 0 && replyHeard !== beat?.id;
+    const spoken = [opensBeat && s.phase !== 'ending' && s.phase !== 'loading' ? replyText : undefined, page]
+        .filter((line): line is string => Boolean(line));
+    useNarrateLines(spoken.length ? spoken : undefined);
+
+    if (!s.script || !beat) return null;
+
     const closeReport = () => {
         s.openHotspot(null);
     };
@@ -57,7 +72,6 @@ export function UnionOverlay() {
     );
     const date = s.phase === 'ending' ? t(s.ending?.id === 'record' ? 'ui.historical' : 'ui.dates.departure')
         : s.phase === 'loading' ? t('ui.dates.opening') : t(`ui.dates.${beat.id}`);
-    const reply = (replies[beat.id] ?? []).find(flag => s.flags.includes(flag));
     const outcomeFlags = (causes[s.ending?.id ?? ''] ?? []).filter(flag => s.flags.includes(flag));
 
     return <div className="union-ui">
@@ -81,12 +95,12 @@ export function UnionOverlay() {
                 </header>
                 {s.phase === 'loading' && <p>{t('ui.intro')}</p>}
                 {s.phase === 'cinematic' && beat.kind === 'cinematic' && <p>{beat.narration[s.narrationIndex]?.text}</p>}
-                {reply && <p className="union-reply">{t(`ui.consequences.${reply}`)}</p>}
+                {replyText && <p className="union-reply">{replyText}</p>}
                 {s.phase === 'explore' && (report ? <p className="union-report-copy">{report.description}</p> : <>
                     <p className="union-muted">{t('ui.inspect')}</p>
                     <div className="union-reports">
                         {reports.map(h => <button key={h.id} ref={node => { reportButtons.current[h.id] = node; }} type="button"
-                            onClick={() => { s.visitHotspot(h.id); s.openHotspot(h.id); }}>
+                            onClick={() => { setReplyHeard(beat.id); s.visitHotspot(h.id); s.openHotspot(h.id); }}>
                             {s.visitedHotspots.includes(h.id) ? <Check aria-label={t('ui.reviewed')} /> : <FileText aria-hidden="true" />}
                             {h.label}
                         </button>)}
@@ -97,7 +111,7 @@ export function UnionOverlay() {
                     <fieldset className="union-options" aria-label={beat.prompt}>
                         {beat.options.map(o => <label key={o.id} className={o.id === 'record' ? 'union-record' : undefined}>
                             <input type="radio" name={`union-${beat.id}`} value={o.id} checked={selected?.id === o.id}
-                                onChange={() => setSelection({ beatId: beat.id, optionId: o.id })} />
+                                onChange={() => { setReplyHeard(beat.id); setSelection({ beatId: beat.id, optionId: o.id }); }} />
                             <span><strong>{o.label}</strong><small>{o.description}</small></span>
                         </label>)}
                     </fieldset>

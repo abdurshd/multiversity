@@ -16,7 +16,7 @@ import { MultiversePanel, SoundDirector, SoundToggle, WorldsFoundLine } from './
 import { sound } from '../audio/sound';
 import { voice } from '../audio/voice';
 import { PlaceTitle, WalkExplore } from './Narration';
-import { useNarrate } from './useNarrate';
+import { useNarrate, useNarrateLines } from './useNarrate';
 
 // ─── Loading / title screen ───────────────────────────────────────────────
 function StartScreen() {
@@ -619,6 +619,14 @@ function EndingOverlay() {
     );
 }
 
+/** Reads the epilogue aloud once the story reaches an ending, whichever layout shows it. */
+function EndingVoice() {
+    const ending = useExperience((s) => (s.phase === 'ending' ? s.ending : null));
+    const lines = useMemo(() => ending?.epilogue.map((line) => line.text), [ending]);
+    useNarrateLines(lines);
+    return null;
+}
+
 // ─── Root overlay ──────────────────────────────────────────────────────────
 export function ExperienceOverlay({ ready }: { ready: boolean }) {
     const russia = useExperience((s) => s.script?.chapterId === 'russian-empire');
@@ -631,6 +639,7 @@ export function ExperienceOverlay({ ready }: { ready: boolean }) {
         return (
             <>
                 {(phase !== 'cinematic' || ready) && <UnionOverlay />}
+                <EndingVoice />
                 <SoundDirector ready={ready} />
                 <SoundToggle />
             </>
@@ -640,6 +649,7 @@ export function ExperienceOverlay({ ready }: { ready: boolean }) {
         <div className={`absolute inset-0 pointer-events-none [&>*]:pointer-events-auto ${lenin ? 'lenin-overlay' : ''}`}>
             <SoundDirector ready={ready} />
             <SoundToggle />
+            <EndingVoice />
             {ready && phase !== 'loading' && <PlaceTitle />}
             {!lenin && phase === 'loading' && <StartScreen />}
             {!lenin && phase === 'cinematic' && ready && <CinematicOverlay key={beatId} />}

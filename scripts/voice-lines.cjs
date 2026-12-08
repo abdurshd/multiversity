@@ -16,7 +16,9 @@ const mod = require(path.resolve(__dirname, `../src/experience/scripts/${file}.t
 const source = Object.values(mod).find((value) => value && value.chapterId === chapterId);
 if (!source) throw new Error(`No script for ${chapterId} in ${file}.ts`);
 const { localizeScript } = require('../src/experience/localizeScript.ts');
-const locale = JSON.parse(fs.readFileSync(path.resolve(__dirname, `../src/locales/${lang}/experience/${chapterId}.json`), 'utf8'));
+// same file-name exception as EXPERIENCE_FILE in src/i18n.ts
+const localeFile = { 'timur-legacy': 'timur' }[chapterId] ?? chapterId;
+const locale = JSON.parse(fs.readFileSync(path.resolve(__dirname, `../src/locales/${lang}/experience/${localeFile}.json`), 'utf8'));
 const prefix = `experience-${chapterId}:`;
 const script = localizeScript(source, (key, options) => {
     const value = key.slice(prefix.length).split('.').reduce((node, part) => (node && typeof node === 'object' ? node[part] : undefined), locale);
@@ -46,6 +48,17 @@ for (const beat of Object.values(script.beats)) {
         add(beat.prompt);
         for (const option of beat.options ?? []) add(`${option.label}. ${option.description}`, option.speaker);
     }
+}
+for (const ending of script.endings ?? []) {
+    for (const line of ending.epilogue ?? []) add(line.text, line.speaker);
+}
+// lines spoken by the episodes that keep their own layout
+if (chapterId === 'russian-empire') {
+    const text = require('../src/experience/russia/text.ts').RUSSIA_TEXT[lang];
+    for (const name of ['standDown', 'guarded', 'civic', 'officers', 'abolition', 'defer']) add(`${text[name]}. ${text[`${name}Text`]}`);
+}
+if (chapterId === 'ussr-collapse') {
+    for (const consequence of Object.values(locale.ui?.consequences ?? {})) add(consequence);
 }
 const list = [...lines.values()];
 if (outFile) fs.writeFileSync(outFile, JSON.stringify(list, null, 1) + '\n');

@@ -32,3 +32,11 @@ export function useNarrate(text: string | null | undefined, speaker?: string, on
 
     return state;
 }
+
+/** Speaks several lines one after another, such as an ending's epilogue. */
+export function useNarrateLines(lines: readonly string[] | undefined) {
+    const key = lines?.join('\n') ?? '';
+    const [position, setPosition] = useState({ key, index: 0 });
+    const index = position.key === key ? position.index : 0;
+    useNarrate(lines?.[index], undefined, () => setPosition({ key, index: index + 1 }));
+}

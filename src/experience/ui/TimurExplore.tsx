@@ -3,6 +3,7 @@ import { ArrowRight, Check, Compass, Landmark, Minus, Plus, X } from 'lucide-rea
 import { useTranslation } from 'react-i18next';
 import { useCurrentBeat, useExperience } from '../store';
 import { useTimurNavigation } from './timurNavigation';
+import { useNarrate } from './useNarrate';
 
 export function TimurExplore() {
     const { t } = useTranslation('experience-timur-legacy');
@@ -30,6 +31,8 @@ export function TimurExplore() {
         window.addEventListener('keydown', dismiss);
         return () => window.removeEventListener('keydown', dismiss);
     }, [activeId, open]);
+
+    useNarrate(beat?.kind === 'explore' ? beat.hotspots.find(item => item.id === activeId)?.description : undefined);
 
     if (beat?.kind !== 'explore') return null;
     const hotspot = beat.hotspots.find(item => item.id === activeId);
