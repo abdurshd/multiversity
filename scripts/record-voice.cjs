@@ -2,7 +2,7 @@
    node scripts/record-voice.cjs <provider> <lang> [chapter-id ...]
 
    provider "cartesia": needs CARTESIA_API_KEY and CARTESIA_VOICE_ID (a voice for <lang>);
-                        optional CARTESIA_MODEL (default sonic-2) and CARTESIA_VERSION.
+                        optional CARTESIA_MODEL (default sonic-3.6) and CARTESIA_VERSION.
    provider "speko":    needs SPEKO_API_KEY and the @spekoai/sdk package (npm i --no-save @spekoai/sdk).
 
    Lines come from scripts/voice-lines.cjs. A clip is written to
@@ -26,6 +26,8 @@ const [provider, lang, ...wanted] = process.argv.slice(2);
 if (!['cartesia', 'speko'].includes(provider) || !lang) {
     throw new Error('usage: record-voice.cjs <cartesia|speko> <lang> [chapter-id ...]');
 }
+// characters per second a normal take falls in; Korean packs more sound into each character
+const PACE = { ko: [2.5, 14], en: [7, 26], uz: [7, 26] };
 const chapters = wanted.length ? wanted : Object.keys(EPISODES);
 const root = path.resolve(__dirname, '..');
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'voice-'));
@@ -41,14 +43,14 @@ async function cartesia(text) {
     const response = await fetch('https://api.cartesia.ai/tts/bytes', {
         method: 'POST',
         headers: {
-            'X-API-Key': need('CARTESIA_API_KEY'),
-            'Cartesia-Version': process.env.CARTESIA_VERSION || '2025-04-16',
+            Authorization: `Bearer ${need('CARTESIA_API_KEY')}`,
+            'Cartesia-Version': process.env.CARTESIA_VERSION || '2026-08-14',
             'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-            model_id: process.env.CARTESIA_MODEL || 'sonic-2',
+            model_id: process.env.CARTESIA_MODEL || 'sonic-3.6',
             transcript: text,
-            voice: { mode: 'id', id: need('CARTESIA_VOICE_ID') },
+            voice: { id: need('CARTESIA_VOICE_ID') },
             language: lang,
             output_format: { container: 'wav', encoding: 'pcm_s16le', sample_rate: 24000 },
         }),
@@ -68,8 +70,8 @@ async function speko(text) {
         language: lang,
         constraints: { allowedProviders: { tts: ['soniox:tts-rt-v2'] } },
     });
-    const audio = result.audio ?? result.bytes ?? result.data ?? result;
-    return { bytes: Buffer.from(audio instanceof ArrayBuffer ? audio : audio.buffer ?? audio), contentType: result.contentType || 'audio/wav' };
+    // result.audio is a Uint8Array that may be a view into a larger buffer
+    return { bytes: Buffer.from(result.audio), contentType: result.contentType || 'audio/wav' };
 }
 
 function toMp3({ bytes, contentType }, target) {
@@ -102,8 +104,11 @@ function seconds(file) {
                 try {
                     toMp3(await speak(line.text), target);
                     // a clip far too short or too long for its text is a failed take
-                    const pace = line.text.length / seconds(target);
-                    if (pace < 3 || pace > 40) throw new Error(`odd pace ${pace.toFixed(1)} chars/s`);
+                    const length = seconds(target);
+                    const pace = line.text.length / length;
+                    const [low, high] = PACE[lang] || [6, 30];
+                    // one-word lines carry fixed lead-in and tail silence, so only the length is checked
+                    if (length < 0.4 || (line.text.length >= 15 && (pace < low || pace > high))) throw new Error(`odd pace ${pace.toFixed(1)} chars/s`);
                     break;
                 } catch (error) {
                     fs.rmSync(target, { force: true });
