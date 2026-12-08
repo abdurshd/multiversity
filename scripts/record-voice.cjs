@@ -3,7 +3,8 @@
 
    provider "cartesia": needs CARTESIA_API_KEY and CARTESIA_VOICE_ID (a voice for <lang>);
                         optional CARTESIA_MODEL (default sonic-3.6) and CARTESIA_VERSION.
-   provider "speko":    needs SPEKO_API_KEY and the @spekoai/sdk package (npm i --no-save @spekoai/sdk).
+   provider "speko":    needs SPEKO_API_KEY and the @spekoai/sdk package (npm i --no-save @spekoai/sdk);
+                        optional SPEKO_TTS (default google-tts:gemini-3.8-flash-tts) and SPEKO_VOICE (default Charon).
 
    Lines come from scripts/voice-lines.cjs. A clip is written to
    public/voice/<chapter-id>/<lang>/<hash>.mp3 (24 kHz mono, 40 kbit/s, needs ffmpeg on the PATH);
@@ -75,10 +76,11 @@ async function speko(text) {
         const { Speko } = await import('@spekoai/sdk');
         spekoClient = new Speko({ apiKey: need('SPEKO_API_KEY') });
     }
-    // the same provider and model as the clips recorded first, so the narrator keeps one voice
+    // one provider, model and voice for every line, so the narrator keeps one voice
     const result = await spekoClient.synthesize(text, {
         language: lang,
-        constraints: { allowedProviders: { tts: ['soniox:tts-rt-v2'] } },
+        voice: process.env.SPEKO_VOICE || 'Charon',
+        constraints: { allowedProviders: { tts: [process.env.SPEKO_TTS || 'google-tts:gemini-3.8-flash-tts'] } },
     });
     // result.audio is a Uint8Array that may be a view into a larger buffer
     return { bytes: Buffer.from(result.audio), contentType: result.contentType || 'audio/wav' };
