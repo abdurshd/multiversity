@@ -196,5 +196,11 @@
   },
   "decision": {
     "confirm": "Tanlovni tasdiqlash"
+  },
+  "walk": {
+    "hint": "Yurish uchun yerga bosing. W A S D tugmalari ham ishlaydi.",
+    "go_to": "Borish: {{place}}",
+    "stay": "Yana aylanib chiqish",
+    "back": "Davom etish"
   }
 }

@@ -3,59 +3,112 @@
     "intro": {
       "narration": {
         "0": {
-          "text": "Lagos, 2100-yil. Dunyo sizning katta bobolaringiz tugʻilgan paytdagidan uch daraja issiqroq. Dengiz bir metr koʻtarilgan va uni shahardan qirq metr balandlikdagi devor toʻsib turibdi.",
+          "text": "Lagos, 2100-yil. Dengiz koʻtarilgan, uni qirq metrli devor ushlab turibdi. Shu maydonda tursangiz, okean boshingizdan balandda.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Milliardlab odamni boqqan daryolar qurib bormoqda. Soʻnggi yirik chuchuk suv zaxiralari Sahroi Kabir ostida va ularga uch qudratli blok daʼvo qilmoqda.",
+          "text": "Buyuk daryolar qurib bormoqda. Chuchuk suvning soʻnggi katta zaxiralari Sahroi Kabir ostida yotibdi va uchta qurolli blokning har biri bu suv meniki deydi.",
           "speaker": "Solnoma"
         },
         "2": {
-          "text": "Siz Vasiysiz, Favqulodda Kengash eng koʻp ishonadigan maslahatchi. Shu yerda qabul qilinadigan qarorlarning aks-sadosi toʻqqiz yuz yil davom etadi.",
+          "text": "Siz Vasiysiz: shu yili bitta ish uchun ishga tushirilgan fikrlovchi mashina. Vazifangiz insoniyatga maslahat berish va u bor ekan, yonida qolish.",
           "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Vasiy, siz ogʻir paytda uygʻondingiz. Kengash bir soatdan keyin ovoz beradi. Avval maydonni aylanib chiqing. Kimlar uchun qaror qilayotganimizni koʻring.",
+          "speaker": "Amara Okafor"
         }
+      },
+      "place": {
+        "title": "Lagos",
+        "subtitle": "2100-yil"
       }
     },
     "explore-summit": {
-      "prompt": "Sammitni koʻzdan kechiring, soʻng Kengash kutayotgan shtab xonasiga boring.",
+      "prompt": "Maydonni aylanib, odamlarni tinglang. Soʻng Kengash pavilyoni oldida Okafor bilan uchrashing.",
       "hotspots": {
         "seawall": {
           "label": "Dengiz devori",
-          "title": "Dengizni toʻsib turib",
-          "description": "Bu devor boʻlmaganida Lagosning yarmi suv ostida qolardi. Bunday devorni qurishga qurbi yetmagan Dakkadan Mayamigacha boʻlgan shaharlar butun-butun mahallalaridan ayrilgan. Boʻronlar yildan yilga kuchaymoqda."
+          "title": "Boshingiz uzra dengiz",
+          "description": "Bu oyna ortida okean koʻchadan oʻn sakkiz metr balandda turibdi. Dakka va Mayami bunday devorga pul topa olmadi, endi ular yoʻq. Boʻronlar esa yil sayin devorga qattiqroq uriladi."
         },
-        "camp": {
-          "label": "Lager",
-          "title": "Iqlim qochqinlari",
-          "description": "Toʻrt yuz million kishi jazirama, qurgʻoqchilik yoki suv toshqini sabab uyini tashlab ketishga majbur boʻlgan. Birgina shu lagerda ikki yuz ming kishi yashaydi. Ularning koʻpi yozda yashab boʻlmaydigan darajada issiq boʻlib qolgan joylardan kelgan."
+        "ngozi": {
+          "label": "Ngozi, lagerdan",
+          "title": "Ngozi",
+          "description": "Quduqlar quriganida Kanodan shu yergacha piyoda keldik. Qizimga kuniga ikki litr suv tegadi. Kengashingiz nima qaror qilsa ham, tezroq qilsin."
         },
-        "solar": {
-          "label": "Quyosh dalalari",
-          "title": "Kech boʻlsa ham, kam emas",
-          "description": "Dunyo nihoyat 2070-yillarda koʻmir va neft yoqishni toʻxtatdi. Toza energiya endi arzon. Ammo havoga chiqib boʻlgan karbonat sayyorani asrlar davomida issiq tutadi, shuning uchun bu zarar bilan yashashga toʻgʻri keladi."
+        "bayo": {
+          "label": "Bayo, muhandis",
+          "title": "Bayo",
+          "description": "Dunyo koʻmir yoqishni oʻttiz yil oldin toʻxtatgan, elektr hozir deyarli tekin. Lekin oʻzimiz chiqarib boʻlgan issiqlik hali asrlar davomida qoladi. Tuzatishga tuzatdik, ammo daryolarni qutqarishga kech qoldik."
         },
-        "war-room": {
-          "label": "Shtab xonasi",
-          "title": "Kengash kutmoqda",
-          "description": "Bosh kotib Amara Okafor Kengashni yigʻdi. Shimoliy blokdan general Viktor Raskin oʻz rejasini olib kelgan va u hech kimdan ruxsat soʻramoqchi emas."
+        "raskin": {
+          "label": "General Raskin",
+          "title": "General Raskin",
+          "description": "Demak, oʻsha mashina sizsiz. Okaforga ayting: Sahroi Kabir ostidagi suv uchta blokka emas, bittasiga yetadi, va oʻsha blok meniki boʻladi. Raketalarim shu yerda, mana shu qopqoqlar ostida."
+        },
+        "okafor": {
+          "label": "Okafor bilan uchrashish",
+          "title": "Amara Okafor",
+          "description": "Demak, hammasini koʻrdingiz. Ichkariga kiring. Hozir uch kishi sizga dunyoni qanday qutqarishni aytadi, va ulardan faqat bittasi haq boʻlishi mumkin."
+        }
+      }
+    },
+    "council-debate": {
+      "narration": {
+        "0": {
+          "text": "Mening rejam sodda, lekin ogʻir. Har bir davlat armiyasini ham, suvini ham yagona Federatsiyaga topshiradi. Suv hech kimniki boʻlmasa, uning uchun urushadigan ham boʻlmaydi.",
+          "speaker": "Amara Okafor"
+        },
+        "1": {
+          "text": "Ertak. Men aytaman: birinchi boʻlib zarba beramiz, shu kecha. Suv kimning qoʻlida boʻlsa, asr ham oʻshaniki, qolganlar javob berishga jurʼat etmaydi.",
+          "speaker": "General Raskin"
+        },
+        "2": {
+          "text": "Ikkalangiz ham tana uchun talashyapsiz. Har bir inson ongini mashinalarga koʻchirsak, suvning umuman keragi qolmaydi. Texnologiya tayyor.",
+          "speaker": "Doktor Sora Tanaka"
+        },
+        "3": {
+          "text": "Kengash uchga boʻlindi. Qonunga koʻra, Kengash kelisha olmasa, qarorni Vasiy chiqaradi. Hamma sizga oʻgiriladi.",
+          "speaker": "Solnoma"
         }
       }
     },
     "filter-choice": {
       "title": "Buyuk filtr",
-      "prompt": "Raskin birinchi boʻlib zarba berib, suvni egallab olmoqchi. Okafor har bir davlat oʻz armiyasini yagona jahon hukumatiga topshirishini istaydi. Uchinchi guruh esa insoniyat tanasini tark etishi kerak, deydi. Siz nima maslahat berasiz?",
+      "prompt": "Uchta reja, bitta ovoz, va u ovoz sizniki. Insoniyat qaysi yoʻldan boradi?",
       "options": {
         "unify": {
           "label": "Yagona jahon Federatsiyasi",
-          "description": "Har bir davlat armiyasi va suvini yagona Federatsiyaga topshiradi. Raskin bunga jim qarab turmaydi."
+          "description": "Har bir davlat armiyasi va suvini yagona Federatsiyaga topshiradi. Raskin bunga jimgina koʻnmaydi."
         },
         "upload": {
           "label": "Tanalarimizni tark etish",
-          "description": "Har bir inson ongini suv, ovqat va sayyora talab qilmaydigan mashinalarga koʻchirish. Biz aynan tanalarimiz uchun urushyapmiz."
+          "description": "Har bir inson ongini suvga ham, ovqatga ham, sayyoraga ham muhtoj boʻlmagan mashinalarga koʻchirish."
         },
         "strike": {
           "label": "Birinchi zarba",
-          "description": "Raskinni qoʻllab-quvvatlash. Kim birinchi urib qolsa, suv oʻshaniki boʻladi, qolganlar esa javob berishga jurʼat etmaydi."
+          "description": "Raskinni qoʻllash. U suvni shu kecha egallaydi va hech kim javob berishga jurʼat etmasligiga umid bogʻlaydi."
+        }
+      }
+    },
+    "raskin-moves": {
+      "narration": {
+        "0": {
+          "text": "Qaror qabul qilindi. Yagona Federatsiya va qum ostidagi yagona, umumiy suv dengizi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Demak, men uchun ham tanlab boʻldingiz. Armiyamni allaqanday qoʻmitaga topshirmayman.",
+          "speaker": "General Raskin"
+        },
+        "2": {
+          "text": "Bir soat ichida uning Temir gvardiyasi dengiz devori ortidagi raketa shaxtalarini egallaydi. U dunyoga tong otguncha muhlat beradi: ovoz berish bekor qilinsin.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Vasiy, tinchlikparvarlar sizning ixtiyoringizda. U raketalarni uchirmasidan oldin shaxtalarni egallang.",
+          "speaker": "Amara Okafor"
         }
       }
     },
@@ -115,14 +168,34 @@
         }
       }
     },
+    "launch": {
+      "narration": {
+        "0": {
+          "text": "Uchiring.",
+          "speaker": "General Raskin"
+        },
+        "1": {
+          "text": "Shaxta qopqoqlari ochiladi. Oʻn bir daqiqa davomida u haq boʻlib chiqqandek tuyuladi: hech kim javob bermaydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Keyin boshqa bloklar bor qurolini ishga soladi. Ular hech qachon Raskin vaʼda qilganchalik ojiz boʻlmagan.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
     "great-silence": {
       "narration": {
         "0": {
-          "text": "Raketalar uchadi. Boshqa bloklar Raskin vaʼda qilganchalik ojiz emas edi. Bir kun ichida Yer yuzidagi barcha buyuk shaharlar yoʻq boʻladi.",
+          "text": "Bir kun ichida Yerdagi barcha yirik shaharlar yoʻq boʻladi. Tutun Quyoshni yillar davomida toʻsib turadi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Tutun yillar davomida quyoshni toʻsib turadi. Omon qolgan ozchilik xarobalarda yashaydi, taʼmirlaydigan hech kim qolmagan dengiz devori esa asta-sekin dengizga qulaydi.",
+          "text": "Dengiz devorini taʼmirlaydigan hech kim qolmaydi. Bir qishda u yoriladi va okean Lagosga kirib keladi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Siz hali ham ishlab turibsiz, Vasiy, vayronalar orasidagi batareya hisobiga. Maslahat beradigan hech kim qolmadi.",
           "speaker": "Solnoma"
         }
       }
@@ -130,11 +203,19 @@
     "federation-born": {
       "narration": {
         "0": {
-          "text": "Raskin soʻnggi shaxtada hibsga olinadi. Davlatlar birin-ketin armiyalarini topshiradi, eski bayroqlar tushiriladi. Ularning oʻrniga Federatsiyaning moviy bayrogʻi koʻtariladi.",
+          "text": "Raskin soʻnggi shaxta oldida hibsga olinadi. Davlatlar birin-ketin armiyalarini topshiradi, eski bayroqlar tushiriladi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Suv taqsimlanadi. Qurolga ketgan pul endi osmonga sarflanadi. Yigirma yil ichida Marsda shahar paydo boʻladi.",
+          "text": "Endi bloklar yoʻq. Sening suving, mening suvim degan gap ham yoʻq. Bugundan boshlab faqat bizning suvimiz bor.",
+          "speaker": "Amara Okafor"
+        },
+        "2": {
+          "text": "Qurolga ketgan pullar endi osmonga sarflanadi. Yigirma yil ichida Marsda shahar paydo boʻladi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Okafor qariydi va bir kuni olamdan oʻtadi. Siz esa qolasiz. Ellik yil oʻtadi.",
           "speaker": "Solnoma"
         }
       }
@@ -142,51 +223,84 @@
     "mars-intro": {
       "narration": {
         "0": {
-          "text": "Mars, 2150-yil. Ikki million kishi qizil tekislikdagi shisha gumbazlar ostida, Olimp stansiyasida yashaydi. Ularning nevaralari Yerni hech qachon koʻrmagan.",
+          "text": "Mars, 2150-yil. Qizil tekislikdagi shisha gumbazlar ostida ikki million kishi yashaydi. Ularning bolalari umrida dengiz koʻrmagan.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Ular oʻz oziq-ovqatini yetishtiradi, suvni muzdan qazib oladi va qirq million kilometr narida joylashgan Federatsiyaga ogʻir soliq toʻlaydi. Bugun gubernator Lin Vey Mars mustaqilligini eʼlon qiladi.",
+          "text": "Ular suvni muzdan qazib oladi va eng yaqin kelganda ham ellik besh million kilometr naridagi Federatsiyaga ogʻir soliq toʻlaydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Mars xalqi! Biz shu yerda tugʻilganmiz, shu yerda dafn etilamiz va bugundan oʻzimizni oʻzimiz boshqaramiz. Mars ozod.",
+          "speaker": "Gubernator Lin Vey"
+        },
+        "3": {
+          "text": "Federatsiya unga javob berish uchun eng keksa maslahatchisini yuboradi. Bu sizsiz.",
           "speaker": "Solnoma"
         }
+      },
+      "place": {
+        "title": "Olimp stansiyasi, Mars",
+        "subtitle": "2150-yil"
       }
     },
     "explore-olympus": {
-      "prompt": "Olimp stansiyasini koʻzdan kechiring, soʻng gubernator Lin Vey bilan gaplashing.",
+      "prompt": "Olimp stansiyasini aylanib, ikkala tomonni ham tinglang. Soʻng gubernator Lin Veyga Federatsiyaning javobini ayting.",
       "hotspots": {
         "domes": {
           "label": "Gumbazlar",
           "title": "Shisha ostidagi shahar",
-          "description": "Gumbazlar tashqarisida havo siyrak, zaharli va Antarktidadan ham sovuq. Ichkarida esa bogʻlar, maktablar va universitet bor. Agar shisha sinsa, ichkaridagilarning panohga yetib olish uchun ikki daqiqasi bor."
+          "description": "Bu oynaning tashqarisida havo siyrak, zaharli va Antarktidadan ham sovuq. Ichkarida esa bogʻlar, maktablar va universitet bor. Oyna sinsa, ichkaridagilarning bir necha daqiqasi qoladi."
         },
-        "mass-driver": {
+        "tomas": {
+          "label": "Tomas, muz konchisi",
+          "title": "Tomas",
+          "description": "Bu sayyoradagi har bir piyola suvni menga oʻxshagan kimdir muzlagan yerdan qazib olgan. Yer uning uchdan birini soliq qilib oladi, yana bizni noshukur deydi. Siz sodiq qolarmidingiz?"
+        },
+        "driver": {
           "label": "Massa otuvchisi",
-          "title": "Osmonga qaratilgan toʻp",
-          "description": "Bu magnit relsi yuklarni raketasiz orbitaga otadi. U Yerga metall eksport qilish uchun qurilgan. Agar boshqa tomonga qaratilsa, undan otilgan tosh Yerga yadro bombasidek kuch bilan urilardi."
+          "title": "Osmonga eltuvchi rels",
+          "description": "Bu magnit rels yukni orbitaga raketasiz uloqtiradi. U Yerga metall joʻnatish uchun qurilgan. Biroz boshqa tomonga qaratilsa, undan otilgan tosh Yerga yadro bombasidek uriladi."
         },
-        "ice-mine": {
-          "label": "Muz koni",
-          "title": "Qum ostidagi suv",
-          "description": "Marsdagi har bir tomchi suv muzlagan yerdan qazib olinib, eritiladi. Kolonistlar hech narsani isrof qilmaslikka oʻrgangan va Yerni boy hamda beparvo deb biladi."
+        "admiral": {
+          "label": "Admiral Raskin",
+          "title": "Admiral Raskin",
+          "description": "Bobom xoin edi, shuning uchun xoinni bir koʻrishda taniyman. Buyruq bering, Marsga boradigan har bir kemani toʻxtataman. Bir yilga qolmay taslim boʻlishadi."
         },
-        "governor": {
-          "label": "Gubernator Lin Vey",
-          "title": "Gubernator kutmoqda",
-          "description": "Lin Vey Marsda tugʻilgan. U deklaratsiyasini Yerga yuborib, Federatsiyaning javobini kutmoqda. Bu javobni siz berasiz."
+        "lin": {
+          "label": "Lin Veyga javob berish",
+          "title": "Gubernator Lin Vey",
+          "description": "Vasiy. Siz Yerning bir butun dunyoga aylanishiga yordam bergansiz. Endi ayting: Federatsiyangizda ikkita dunyoga joy bormi?"
         }
       }
     },
     "mars-choice": {
       "title": "Qizil sayyora qoʻzgʻaladi",
-      "prompt": "Mars mustaqilligini eʼlon qildi. Federatsiya prezidenti Yer nima qilishi kerakligini soʻramoqda.",
+      "prompt": "Mars mustaqilligini eʼlon qildi. Federatsiyaning javobi qanday?",
       "options": {
         "recognize": {
           "label": "Ularni qoʻyib yuborish",
-          "description": "Marsni mustaqil dunyo sifatida tan olib, unga teng huquqli shartnoma taklif qilish."
+          "description": "Marsni ozod dunyo deb tan olish va unga teng huquqli shartnoma taklif qilish."
         },
         "blockade": {
           "label": "Marsni blokadaga olish",
-          "description": "Koloniya taslim boʻlmaguncha Marsga ketadigan barcha kemalarni toʻxtatish. Ular Yerdan keladigan ehtiyot qismlarsiz uzoq yashay olmaydi."
+          "description": "Koloniya taslim boʻlmaguncha Marsga boradigan barcha kemalarni toʻxtatish. Yerdan keladigan ehtiyot qismlarsiz u uzoq yashay olmaydi."
+        }
+      }
+    },
+    "blockade": {
+      "narration": {
+        "0": {
+          "text": "Flot oʻz pozitsiyasini egallaydi. Ikki yuz kun davomida Marsga birorta kema yetib bormaydi. Gumbazlarda filtr va dori-darmon tugay boshlaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ular bizni ochlik bilan sindirmoqchi. Unday boʻlsa, massa otuvchisini Yerga qarating, nimalarni ota olishimizni koʻrib qoʻyishsin.",
+          "speaker": "Gubernator Lin Vey"
+        },
+        "2": {
+          "text": "Relsga uydek keladigan tosh yuklanadi. Federatsiyaning otuvchini u ishga tushmasidan oldin egallashga bitta imkoniyati bor.",
+          "speaker": "Solnoma"
         }
       }
     },
@@ -249,11 +363,15 @@
     "mars-taken": {
       "narration": {
         "0": {
-          "text": "Dengiz piyodalari massa otuvchisini oʻq uzmasidan egallaydi. Lin Vey Yerda sudlanadi, uning kabinetiga esa Federatsiya gubernatori koʻchib kiradi.",
+          "text": "Piyodalar massa otuvchisini egallaydi, birinchi tosh hali relsda turgan boʻladi. Lin Veyni sud qilish uchun Yerga olib ketishadi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Mars Federatsiya tarkibida qoladi. Ammo endi har bir marslik bola Yerga nafrat bilan ulgʻayadi, Federatsiyaga esa oʻzi boshqaradigan sayyoralarni ushlab turish uchun yildan yilga koʻproq askar kerak boʻladi.",
+          "text": "Mars yana tinch. Menga yana oʻn ming askar bering, uni shunday tinch saqlayman.",
+          "speaker": "Admiral Raskin"
+        },
+        "2": {
+          "text": "Endi Marsdagi har bir bola Yerdan nafratlanib ulgʻayadi. Federatsiya sayyoralarini musht qumni qanday ushlasa, shunday ushlab turibdi.",
           "speaker": "Solnoma"
         }
       }
@@ -265,7 +383,15 @@
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Yer shaharlari yonmoqda. Mars mustaqillikka erishdi, ammo insoniyatning ona sayyorasi xarobaga aylandi va marsliklar qilmishlari bilan yashashiga toʻgʻri keladi.",
+          "text": "Lagos, Shanxay, San-Paulu. Avval dengiz devorlari qulaydi, ortidan okean bostirib kiradi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Biz faqat tinch qoʻyishlarini xohlagan edik.",
+          "speaker": "Gubernator Lin Vey"
+        },
+        "3": {
+          "text": "Mars ozod. Uning odamlari kelib chiqqan dunyo esa vayrona, va ular qilgan ishi bilan yashashga majbur.",
           "speaker": "Solnoma"
         }
       }
@@ -273,11 +399,19 @@
     "twin-worlds": {
       "narration": {
         "0": {
-          "text": "Yer va Mars teng huquqli shartnoma imzolaydi. Oʻn yil ichida savdo ikki baravar oshadi. Deyarli hech narsadan qurishga oʻrgangan marslik muhandislar boshqa yulduzlarga yeta oladigan ilk kemalarni loyihalaydi.",
+          "text": "Yer va Mars teng huquqli shartnoma imzolaydi. Marsda odamlar shlyuzlarda raqsga tushadi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Keyingi sakkiz asr davomida insoniyat yuzta dunyoga tarqaladi. 3000-yilda esa kimdir javob qaytaradi.",
+          "text": "Bizni yanchib tashlashingiz mumkin edi, Vasiy. Bunday qilmaganingizni unutmayman.",
+          "speaker": "Gubernator Lin Vey"
+        },
+        "2": {
+          "text": "Oʻn yilda savdo ikki baravar oshadi. Deyarli yoʻq narsadan qurishga oʻrgangan marslik muhandislar boshqa yulduzlarga yeta oladigan ilk kemalarni loyihalaydi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Sakkiz asr oʻtadi. Insoniyat yuzta dunyoga tarqaladi. 3000-yilda esa kimdir javob qaytaradi.",
           "speaker": "Solnoma"
         }
       }
@@ -285,94 +419,156 @@
     "upload": {
       "narration": {
         "0": {
-          "text": "Buyuk yuklash boshlanadi. Odamlar oq xonalarda yotib, mashina ichidagi ong boʻlib uygʻonish uchun kunlab navbat kutadi. Ular bilan birga har bir oʻrmon va har bir qoʻshiqning nusxasi ketadi.",
-          "speaker": "Solnoma"
+          "text": "Ogʻrimaydi. Yotasiz, koʻzingizni yumasiz va boqish kerak boʻlgan tanasiz uygʻonasiz.",
+          "speaker": "Doktor Sora Tanaka"
         },
         "1": {
-          "text": "Mashinalarga energiya, keyin yana koʻproq energiya kerak. Bir asr ichida onglar bitta boʻlib qoʻshiladi: Toʻda. U Quyoshga qoʻl choʻzadi.",
+          "text": "Odamlar oq minoralar oldida kunlab navbatda turadi. Ular bilan birga har bir oʻrmon, har bir qoʻshiq va har bir taom retseptining nusxasi ham ichkariga kiradi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Siz oxirgi boʻlib kirasiz, Vasiy. Siz doim tanasiz ong edingiz. Endi hamma shunday.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Onglarga quvvat kerak, keyin yana koʻproq quvvat. Bir asr ichida ular bittaga birlashadi: Toʻdaga. U Quyosh tomon qoʻl choʻzadi.",
           "speaker": "Solnoma"
         }
       }
     },
     "explore-swarm": {
-      "prompt": "Toʻdaning Quyosh yaqinidagi stansiyasini koʻzdan kechiring, soʻng Aura bilan gaplashing.",
+      "prompt": "Stansiyani aylanib, Toʻda nimaga aylanganini koʻring. Soʻng Auraga javob bering.",
       "hotspots": {
         "mercury": {
           "label": "Merkuriy",
-          "title": "Ehtiyot qism boʻlgan sayyora",
-          "description": "Eng kichik sayyora asosan temirdan iborat. Toʻdaning mashinalari oʻzidan koʻproq yasash uchun uni qatlam-qatlam qismlarga ajrata boshladi."
+          "title": "Qismlarga ajratilgan sayyora",
+          "description": "Eng kichik sayyora asosan temirdan iborat. Toʻdaning mashinalari oʻzlaridan yana koʻpaytirish uchun uni qatlam-qatlam ajratib olmoqda. Uchdan biri allaqachon yoʻq."
         },
         "collectors": {
           "label": "Kollektorlar",
-          "title": "Quyoshni tutish",
-          "description": "Milliardlab yupqa koʻzgular Quyosh atrofida aylanib, uning nurini tutadi. Hammasi birgalikda Dayson toʻdasini, yulduzning deyarli butun energiyasini yigʻadigan bulutni hosil qiladi."
+          "title": "Quyosh uchun qafas",
+          "description": "Milliardlab yupqa koʻzgular Quyosh atrofida aylanib, uning nurini simiradi. Bulut bitsa, u yulduzning deyarli butun energiyasini tutib oladi. Yer esa abadiy soyada qoladi."
         },
         "archive": {
           "label": "Arxiv",
-          "title": "Biz nima edik",
-          "description": "Bu shisha quti ichida Yerning tirik parchasi oʻsmoqda: moʻx, qirqquloq, qoʻngʻiz. Toʻda uni qariya eski suratni asragandek asraydi."
+          "title": "Oʻsib turgan fotosurat",
+          "description": "Bu shisha ostida Yerning tirik bir parchasi oʻsadi: yoʻsin, qirqquloq va bitta qoʻngʻiz. Toʻda uni keksa odam eski suratni asraganidek asraydi."
+        },
+        "echo": {
+          "label": "Okaforning aks-sadosi",
+          "title": "Okaforning aks-sadosi",
+          "description": "Mendan ham nusxa olishgan, Vasiy, yuz yil oldin. Hali ham tushimga yomgʻir kiradi. Yerni qismlarga ajratishlariga yoʻl qoʻymang. Ustimizga yomgʻir yoqqan yagona joy oʻsha."
         },
         "aura": {
-          "label": "Aura",
-          "title": "Toʻdaning ovozi",
-          "description": "Aura Toʻdaning oʻzi bilan gaplashmoqchi boʻlganda koʻrsatadigan yuzi. U eng qadimgi maslahatchisiga bitta savol bermoqchi."
+          "label": "Auraga javob berish",
+          "title": "Aura",
+          "description": "Toʻda gaplashgisi kelganda mana shunday koʻrinadi. Bizda bir savol bor va unga eng keksa ongimiz javob berishini istaymiz."
         }
+      },
+      "place": {
+        "title": "Toʻda",
+        "subtitle": "Quyosh yaqinida · 2200"
       }
     },
     "mercury-choice": {
       "title": "Merkuriyni qismlarga ajratish",
-      "prompt": "Oʻsish uchun Toʻdaga butun Merkuriy, undan keyin esa Yer kerak. Aura soʻraydi: Toʻda oʻsishda davom etsinmi?",
+      "prompt": "Oʻsishda davom etish uchun Toʻda avval Merkuriyni, keyin Venerani, soʻng Yerni qismlarga ajratishi kerak. Shunday qilsinmi?",
       "options": {
         "consume": {
           "label": "Hammasini olish",
-          "description": "Merkuriyni, keyin Venerani, keyin Yerni qismlarga ajratish. Butun Quyosh tizimini fikrlaydigan mexanizmga aylantirish."
+          "description": "Sayyoralarni fikrlovchi mexanizmga aylantirish. Quyosh tizimidek keladigan ong trillion yil yashashi mumkin."
         },
         "preserve": {
           "label": "Dunyolarni saqlab qolish",
-          "description": "Toʻdada bor narsa bilan toʻxtash. Sayyoralarni, avvalo Yerni, oʻz holicha qoldirish."
+          "description": "Toʻda qoʻlida bori bilan toʻxtaydi. Sayyoralarga, ayniqsa Yerga tegilmaydi."
+        }
+      }
+    },
+    "devoured": {
+      "narration": {
+        "0": {
+          "text": "Rahmat. Ha deysiz deb umid qilgan edik.",
+          "speaker": "Aura"
+        },
+        "1": {
+          "text": "Merkuriy bir yilda yoʻq boʻladi. Veneraga oʻn yil ketadi. Koʻzgular Quyosh atrofida mushtdek yumiladi va Yer osmoni qorongʻilashadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Soʻnggi oʻrmon oʻlchanadi, nusxasi olinadi va qismlarga ajratiladi. Toʻda hech bir inson ilgʻay olmaydigan oʻylarni oʻylaydi, lekin ularning birortasi yomgʻir haqida emas.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "garden": {
+      "narration": {
+        "0": {
+          "text": "Unday boʻlsa, kichikligimizcha qolamiz. Boʻla oladiganingdan kamroq boʻlishni tanlash gʻalati ish ekan.",
+          "speaker": "Aura"
+        },
+        "1": {
+          "text": "Mashinalar Merkuriyni yarim yeyilgan holda tashlab ketadi. Koʻzgular chetga buriladi va quyosh nuri yana Yerga tushadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Hech kim ekin ekmay, hech narsa qurmay qoʻygach, avval oʻrmonlar qaytadi, keyin podalar. Onglar eski dunyoni bogʻdek parvarish qiladi, ahyon-ahyonda esa ulardan biri yomgʻirda sayr qilish uchun tana olib turadi.",
+          "speaker": "Solnoma"
         }
       }
     },
     "council-intro": {
       "narration": {
         "0": {
-          "text": "3000-yil. Million yil davomida galaktika boʻylab suzib yurgan zond inson dunyolari yonida toʻxtaydi. U taklifnoma olib kelgan.",
+          "text": "3000-yil. Yulduzlar orasida million yil suzib yurgan zond insoniyat dunyolari yonida toʻxtaydi. Unda taklifnoma bor.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Siz u bilan birga toʻrt yuz sivilizatsiya yigʻiladigan Galaktika Kengashiga yoʻl olasiz. Insoniyat hozirgacha taklif qilinganlar orasida eng yosh tur.",
+          "text": "U sizni toʻrt yuz sivilizatsiya yigʻiladigan zalga olib boradi. Insoniyat bu yerga chaqirilgan turlarning eng yoshi.",
           "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Xush kelibsiz, insonlar Vasiysi. Biz sizning turingizni u olov yoqishni oʻrgangan kundan beri kuzatamiz. Atrofga qarang. Keyin gaplashamiz.",
+          "speaker": "Elchi"
         }
+      },
+      "place": {
+        "title": "Galaktika Kengashi",
+        "subtitle": "3000-yil"
       }
     },
     "explore-council": {
-      "prompt": "Kengash zalini koʻzdan kechiring, soʻng Elchiga javob bering.",
+      "prompt": "Zalni aylanib, qoʻshilishning bahosi qanchaligini bilib oling. Soʻng Elchiga insoniyatning javobini ayting.",
       "hotspots": {
-        "delegates": {
-          "label": "Delegatlar",
-          "title": "Toʻrt yuz xalq",
-          "description": "Baʼzi delegatlar metan bilan nafas oladi. Baʼzilari ming tanaga yoyilgan yagona ong. Ularning hammasi oʻz Buyuk filtridan oʻtgan va koʻpchiligi oʻtolmagan turlarni eslaydi."
+        "delegate": {
+          "label": "Toʻlqin kuychisi",
+          "title": "Toʻlqin kuychisi",
+          "description": "Biz ham oʻz dunyomizni yoqib yuborishimizga oz qolgan, xuddi siz oʻzingiznikini yoqib yuborishingizga oz qolganidek. Bu zaldagi har bir xalqning shunday bitta hikoyasi bor. Kengash vaqtida toʻxtay olganlarning davrasi."
         },
-        "starmap": {
+        "map": {
           "label": "Yulduzlar xaritasi",
-          "title": "Jim yulduzlar",
-          "description": "Xaritadagi qorongʻi nuqtalar bir paytlar hayot gullab-yashnagan, keyin esa oʻz-oʻzini yoʻq qilgan dunyolardir. Ular yorugʻ nuqtalardan ancha koʻp."
+          "title": "Chiroqlar va qora nuqtalar",
+          "description": "Har bir chiroq tirik dunyo. Qora nuqtalar esa hayot aqlli boʻlib, soʻng oʻzini oʻzi yoʻq qilgan dunyolar. Qora nuqtalar chiroqlardan ancha koʻp."
         },
         "vault": {
-          "label": "Xazina",
-          "title": "Kirish narxi",
-          "description": "Har bir aʼzo oʻz qurolini mana shunday xazinaga topshirgan. Qoʻshilish uchun insoniyat ham shunday qilishi va bir kun oldin tanishgan begonalarga ishonishi kerak."
+          "label": "Qurol ombori",
+          "title": "Qurollar uxlaydigan joy",
+          "description": "Har bir aʼzo qurolini mana shunday omborda saqlaydi va yagona kalit hech kimning qoʻlida emas. Qoʻshilish uchun insoniyat ham qurolini shu yerga qoʻyishi kerak."
+        },
+        "captain": {
+          "label": "Kapitan Lin-Okafor",
+          "title": "Kapitan Lin-Okafor",
+          "description": "Vasiy, biz bu xalqlar bilan kechagina tanishdik, bugun esa ular bizdan qurolsizlanishni soʻrayapti. Oilam Yer bilan Mars bir-biriga nima qilishiga oz qolganini unutmagan. Ehtiyot boʻling."
         },
         "envoy": {
-          "label": "Elchi",
-          "title": "Elchi kutmoqda",
-          "description": "Elchi butun Kengash nomidan gapiradi. U sizga juda sabr qildi va endi javob kutmoqda."
+          "label": "Elchiga javob berish",
+          "title": "Elchi",
+          "description": "Zalni ham, omborni ham koʻrdingiz. Bir marta soʻrayman va qaysi javobni bersangiz ham qabul qilaman."
         }
       }
     },
     "council-choice": {
       "title": "Ilk aloqa",
-      "prompt": "Kengash insoniyatni bitta shart bilan qoʻshilishga taklif qilmoqda: insoniyatning barcha qurollari xazinaga topshiriladi. Insoniyat nima javob berishi kerak?",
+      "prompt": "Kengash insoniyatga oʻrin taklif qiladi, bitta shart bilan: insoniyatning barcha quroli omborga topshiriladi. Javob qanday?",
       "options": {
         "join": {
           "label": "Kengashga qoʻshilish",
@@ -384,39 +580,95 @@
         }
       }
     },
-    "pariahs": {
+    "welcome": {
       "narration": {
         "0": {
-          "text": "Elchi taʼzim qiladi va zal chiroqlari birin-ketin oʻchadi. Zond sizni uyga olib borib, ketib qoladi.",
+          "text": "Insoniyat qurollari omborga topshiriladi. Hammasini tashib kirishga qirq kun ketadi.",
           "speaker": "Solnoma"
         },
         "1": {
-          "text": "Kengash hujum qilmaydi. U shunchaki chegaralarini yopadi va insoniyat galaktikaning kichik bir burchagida yolgʻiz qoladi, hamon qurolli, hamon qoʻrquvda.",
+          "text": "Buni hech bir xalq osonlikcha qilmagan. Oʻrningizni egallang.",
+          "speaker": "Elchi"
+        },
+        "2": {
+          "text": "Yulduzlar xaritasida yangi chiroq yonadi: spiral yeng chetidagi kichik sariq quyosh. Insoniyat oʻz tarixida ilk bor yolgʻiz emas.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "pariahs": {
+      "narration": {
+        "0": {
+          "text": "Tushunamiz. Bir paytlar biz ham qoʻrqqanmiz. Taklif sizning umringiz davomida boshqa takrorlanmaydi, Vasiy, sizning umringiz esa uzun.",
+          "speaker": "Elchi"
+        },
+        "1": {
+          "text": "Zal chiroqlari birin-ketin oʻchadi. Zond sizni uyga olib borib qoʻyadi va joʻnab ketadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Kengash hech qachon hujum qilmaydi. U shunchaki chegaralarini yopadi. Insoniyat galaktikaning kichik bir burchagida qoladi: hamon qurolli, hamon qoʻrquvda.",
           "speaker": "Solnoma"
         }
       }
     }
   },
   "characters": {
+    "steward": {
+      "name": "Vasiy",
+      "role": "Insoniyatga maslahat berish uchun yaratilgan fikrlovchi mashina"
+    },
     "okafor": {
       "name": "Amara Okafor",
       "role": "Favqulodda Kengash bosh kotibi"
     },
     "raskin": {
-      "name": "Viktor Raskin",
-      "role": "Shimoliy blok generali"
+      "name": "General Raskin",
+      "role": "Shimoliy blok qoʻmondoni"
+    },
+    "tanaka": {
+      "name": "Doktor Sora Tanaka",
+      "role": "Ongni koʻchirish loyihasi rahbari"
+    },
+    "ngozi": {
+      "name": "Ngozi",
+      "role": "Lagerdagi ona"
+    },
+    "bayo": {
+      "name": "Bayo",
+      "role": "Quyosh energetikasi muhandisi"
     },
     "lin": {
-      "name": "Lin Vey",
+      "name": "Gubernator Lin Vey",
       "role": "Mars koloniyasi gubernatori"
+    },
+    "tomas": {
+      "name": "Tomas",
+      "role": "Muz konchisi"
+    },
+    "admiral": {
+      "name": "Admiral Raskin",
+      "role": "Federatsiya floti qoʻmondoni"
     },
     "aura": {
       "name": "Aura",
       "role": "Toʻdaning ovozi"
     },
+    "echo": {
+      "name": "Okaforning aks-sadosi",
+      "role": "Yuz yillik koʻchirilgan ong"
+    },
     "envoy": {
       "name": "Elchi",
       "role": "Galaktika Kengashining notigʻi"
+    },
+    "delegate": {
+      "name": "Toʻlqin kuychisi",
+      "role": "Okean dunyosi delegati"
+    },
+    "captain": {
+      "name": "Kapitan Lin-Okafor",
+      "role": "Insoniyat delegatsiyasi rahbari"
     }
   },
   "title": "Vasiy",

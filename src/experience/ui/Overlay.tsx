@@ -14,6 +14,9 @@ import { TimurExplore } from './TimurExplore';
 import { LeninCouncil } from './LeninCouncil';
 import { MultiversePanel, SoundDirector, SoundToggle, WorldsFoundLine } from './GameLayer';
 import { sound } from '../audio/sound';
+import { voice } from '../audio/voice';
+import { PlaceTitle, WalkExplore } from './Narration';
+import { useNarrate } from './useNarrate';
 
 // ─── Loading / title screen ───────────────────────────────────────────────
 function StartScreen() {
@@ -48,6 +51,7 @@ function StartScreen() {
 }
 
 // ─── Cinematic narration ───────────────────────────────────────────────────
+/** Film-style subtitles. With sound on, a voice reads each line and the scene moves on by itself. */
 function CinematicOverlay() {
     const { t } = useTranslation('components-experience');
     const beat = useCurrentBeat();
@@ -55,32 +59,44 @@ function CinematicOverlay() {
     const advance = useExperience((s) => s.advanceNarration);
     const skip = useExperience((s) => s.skipCinematic);
     const line = beat?.kind === 'cinematic' ? beat.narration[narrationIndex] : undefined;
-    const [reveal, setReveal] = useState<typeof line>(undefined);
-    useEffect(() => {
-        if (!line) return;
-        const timer = window.setTimeout(() => setReveal(line), 850);
-        return () => window.clearTimeout(timer);
-    }, [line]);
-    if (!line) return null;
-    const revealed = line === reveal || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timer = useRef<number | null>(null);
+    const spoken = useNarrate(line?.text, line?.speaker, () => {
+        // a short breath after the voice, then the next line
+        timer.current = window.setTimeout(() => useExperience.getState().advanceNarration(), 650);
+    });
+    useEffect(() => () => {
+        if (timer.current) window.clearTimeout(timer.current);
+    }, [narrationIndex]);
 
+    useEffect(() => {
+        const onKey = (event: KeyboardEvent) => {
+            if (event.repeat || (event.key !== ' ' && event.key !== 'Enter' && event.key !== 'ArrowRight')) return;
+            const target = event.target as HTMLElement | null;
+            if (target && target.closest('button, a, select, input')) return;
+            event.preventDefault();
+            useExperience.getState().advanceNarration();
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, []);
+
+    if (!line) return null;
     return (
         <>
             <button type="button" onClick={skip} className="experience-skip mv-secondary">
                 {t('cinematic.skip')}
             </button>
             <div className="mv-caption-dock">
-                <div className="mv-panel mv-caption">
-                    <div className="mv-caption-copy" key={narrationIndex}>
-                        {line.speaker && <p className="mv-kicker">{line.speaker}</p>}
-                        <p className={revealed ? 'mv-narration' : 'mv-narration mv-narration-enter'}>
-                            {line.text}
-                        </p>
-                    </div>
-                    <button type="button" className="mv-primary" onClick={() => revealed ? advance() : setReveal(line)}>
-                        {t('cinematic.next')} <span aria-hidden="true">→</span>
-                    </button>
-                </div>
+                <button type="button" className="mv-subtitle" key={narrationIndex} onClick={() => advance()}
+                    aria-label={t('cinematic.next')}>
+                    <span className="mv-subtitle-copy">
+                        {line.speaker && <span className="mv-kicker">{line.speaker}</span>}
+                        <span className="mv-narration">{line.text}</span>
+                    </span>
+                    <span className="mv-subtitle-next" data-speaking={spoken === 'speaking'} aria-hidden="true">
+                        {spoken === 'speaking' ? <i /> : '▸'}
+                    </span>
+                </button>
             </div>
         </>
     );
@@ -114,7 +130,10 @@ function ExploreOverlay() {
         return () => window.removeEventListener('keydown', escape);
     }, [activeHotspotId, openHotspot]);
 
+    const speakable = beat?.kind === 'explore' && !beat.walk ? beat.hotspots.find((h) => h.id === activeHotspotId) : undefined;
+    useNarrate(speakable?.description, speakable?.speaker);
     if (beat?.kind !== 'explore') return null;
+    if (beat.walk) return <WalkExplore />;
     const hotspot = beat.hotspots.find((h) => h.id === activeHotspotId);
     // the one place that moves the story becomes the main button; the rest are optional looks
     const next = beat.hotspots.find((h) => h.advancesTo);
@@ -214,7 +233,13 @@ function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
     onConfirm: (option: T) => void;
 }) {
     const [selectedId, setSelectedId] = useState<string | null>(null);
+    const setFocus = useExperience((s) => s.setFocus);
+    const characters = useExperience((s) => s.script?.characters);
     const selected = options.find((option) => option.id === selectedId);
+    const speakerOf = (option: T | undefined) => (option && 'speaker' in option ? option.speaker : undefined);
+    // the question is read aloud first; picking an option reads that option's case
+    useNarrate(selected ? `${selected.label}. ${selected.description}` : prompt, speakerOf(selected));
+    useEffect(() => () => setFocus(null), [setFocus]);
 
     return (
         <div className="mv-panel mv-decision">
@@ -223,34 +248,43 @@ function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
                 <h2>{prompt}</h2>
             </header>
             <div className="mv-choice-options" style={{ '--option-count': options.length } as CSSProperties}>
-                {options.map((option) => (
-                    <button
-                        key={option.id}
-                        type="button"
-                        className="mv-option"
-                        aria-pressed={selectedId === option.id}
-                        aria-describedby={`mv-detail-${option.id}`}
-                        onClick={() => {
-                            sound.cue('tap');
-                            setSelectedId(option.id);
-                        }}
-                    >
-                        <span aria-hidden="true">{option.icon}</span>
-                        <strong>{option.label}</strong>
-                    </button>
-                ))}
-            </div>
-            <div className="mv-choice-detail" aria-live="polite">
-                {options.map((option) => (
-                    <p key={option.id} id={`mv-detail-${option.id}`}
-                        className={option.id === selectedId ? undefined : 'sr-only'}>
-                        {option.description}
-                    </p>
-                ))}
+                {options.map((option) => {
+                    const speaker = speakerOf(option);
+                    const who = speaker ? characters?.[speaker] : undefined;
+                    return (
+                        <button
+                            key={option.id}
+                            type="button"
+                            className="mv-option"
+                            aria-pressed={selectedId === option.id}
+                            onClick={() => {
+                                if (selectedId === option.id) {
+                                    voice.stop();
+                                    onConfirm(option);
+                                    return;
+                                }
+                                sound.cue('tap');
+                                setSelectedId(option.id);
+                                setFocus(speaker ?? null);
+                            }}
+                        >
+                            <span className="mv-option-head">
+                                <span aria-hidden="true">{option.icon}</span>
+                                <strong>{option.label}</strong>
+                            </span>
+                            {who && <span className="mv-option-who">{who.name}</span>}
+                            <span className="mv-option-detail">{option.description}</span>
+                        </button>
+                    );
+                })}
             </div>
             <button type="button" className="mv-primary mv-confirm" disabled={!selected}
-                onClick={() => selected && onConfirm(selected)}>
-                {action} <span aria-hidden="true">→</span>
+                onClick={() => {
+                    if (!selected) return;
+                    voice.stop();
+                    onConfirm(selected);
+                }}>
+                {selected ? `${action}: ${selected.label}` : action} <span aria-hidden="true">→</span>
             </button>
         </div>
     );
@@ -606,6 +640,7 @@ export function ExperienceOverlay({ ready }: { ready: boolean }) {
         <div className={`absolute inset-0 pointer-events-none [&>*]:pointer-events-auto ${lenin ? 'lenin-overlay' : ''}`}>
             <SoundDirector ready={ready} />
             <SoundToggle />
+            {ready && phase !== 'loading' && <PlaceTitle />}
             {!lenin && phase === 'loading' && <StartScreen />}
             {!lenin && phase === 'cinematic' && ready && <CinematicOverlay key={beatId} />}
             {phase === 'explore' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : timur ? <TimurExplore /> : <ExploreOverlay />)}

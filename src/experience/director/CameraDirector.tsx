@@ -9,6 +9,7 @@ import { useTimurNavigation } from '../ui/timurNavigation';
 import { simRef } from '../battle/BattleView';
 import { useBattleHud } from '../battle/battleSim';
 import { battleDeployment, deploymentCenter } from '../battle/deployment';
+import { walker } from '../walk/walkState';
 
 const v = (a: Vec3) => new THREE.Vector3(a[0], a[1], a[2]);
 const upright = new THREE.Vector3(0, 1, 0);
@@ -43,6 +44,7 @@ const interiorBeats = new Set([
 const interiorEnvironments = new Set([
     'assembly-1825', 'smolny-1917', 'union-hall-1991', 'versailles', 'compiegne', 'southwick-1944', 'fords-theatre',
     'munich-court-1924', 'reich-office-1933', 'wolfsschanze-1944', 'white-house-1962',
+    'ai-control', 'ai-datacenter', 'covid-hospital', 'covid-depot',
 ]);
 
 function fitCast(position: THREE.Vector3, target: THREE.Vector3, cast: CastPlacement[], aspect: number, fov: number) {
@@ -96,6 +98,9 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const portrait = size.width < 768 && size.width < size.height;
 
     const cinematic = phase === 'cinematic' && beat?.kind === 'cinematic';
+    const walking = beat?.kind === 'explore' && !!beat.walk;
+    const focusId = useExperience((s) => s.focusId);
+    const followTarget = useRef(new THREE.Vector3());
     const field = beat?.kind === 'battle' ? battleDeployment(beat) : null;
     const lineX = field ? field.player.at[0] - field.enemy.at[0] : 0;
     const lineZ = field ? field.player.at[1] - field.enemy.at[1] : 0;
@@ -111,6 +116,15 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     }, [beat]);
 
     const overview = useMemo(() => {
+        if (beat?.kind === 'explore' && beat.walk) {
+            // third-person start: keep the authored viewing direction, pull in behind the player
+            const target = v(beat.walk.start).add(new THREE.Vector3(0, 5.5, 0));
+            const offset = v(beat.camera.position).sub(v(beat.camera.target));
+            // rooms are small: stay close enough to remain inside the walls
+            offset.setLength(interior ? (portrait ? 32 : 25) : (portrait ? 44 : 34));
+            offset.y = Math.max(offset.y, interior ? 8.5 : 11);
+            return { position: target.clone().add(offset), target };
+        }
         if (beat?.kind === 'explore' || beat?.kind === 'choice') {
             const position = v(beat.camera.position);
             const target = v(beat.camera.target);
@@ -131,7 +145,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             };
         }
         return null;
-    }, [battleTurn, beat, field, lineX, lineZ, portrait, size.width, size.height]);
+    }, [battleTurn, beat, field, interior, lineX, lineZ, portrait, size.width, size.height]);
     const engagement = useMemo(() => overview && new THREE.Vector3(
         portrait ? 12 : 35, portrait ? 77 : 66, portrait ? 82 : 78,
     ).applyAxisAngle(upright, battleTurn).add(overview.target), [battleTurn, overview, portrait]);
@@ -215,7 +229,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     }, [narrationIndex]);
 
     useEffect(() => {
-        if (beat?.kind !== 'explore' || !overview) return;
+        if (beat?.kind !== 'explore' || !overview || beat.walk) return;
         if (!activeHotspotId) {
             transition.current = overview;
             return;
@@ -237,6 +251,21 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             transition.current = { position: target.clone().add(offset), target };
         }
     }, [activeHotspotId, beat, overview]);
+
+    // A selected option turns the camera part way to the adviser who argues for it.
+    useEffect(() => {
+        if (beat?.kind !== 'choice' || !overview) return;
+        const actor = focusId ? beat.cast?.find((member) => member.id === focusId) : undefined;
+        if (!actor) {
+            if (manualOrbit.current) return;
+            transition.current = overview;
+            return;
+        }
+        const face = v(actor.position).add(new THREE.Vector3(0, 6.2, 0));
+        const target = overview.target.clone().lerp(face, 0.34);
+        const offset = overview.position.clone().sub(overview.target).multiplyScalar(0.92);
+        transition.current = { position: target.clone().add(offset), target };
+    }, [beat, focusId, overview]);
 
     // Opt-in touch controls for the Timur slice. Requests move the camera only,
     // preserving visited landmarks, effects, and narrative progress.
@@ -297,6 +326,18 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 battleFraming.current = progress >= 1;
             }
         }
+        if (controls && walking && walker.active && beat?.kind === 'explore') {
+            // follow the player: move camera and orbit centre by the same step, so a manual orbit is kept
+            const wanted = followTarget.current.copy(walker.position);
+            wanted.y += 5.5;
+            const open = activeHotspotId && beat.hotspots.find((item) => item.id === activeHotspotId);
+            if (open) wanted.lerp(v(open.position).setY(open.position[1] + 4), 0.5);
+            const step = wanted.sub(controls.target).multiplyScalar(1 - Math.exp(-dt * 6));
+            controls.target.add(step);
+            camera.position.add(step);
+            controls.update();
+            return;
+        }
         const destination = transition.current;
         if (!controls || !destination) return;
         const alpha = 1 - Math.exp(-dt * 5);
@@ -308,6 +349,8 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     });
 
     const interactive = !cinematic && phase !== 'loading' && phase !== 'ending';
+    /** Outdoors the player may orbit all the way round; indoors the room's limits apply. */
+    const freeWalk = walking && !interior;
 
     return (
         <OrbitControls
@@ -319,10 +362,10 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             enablePan={false}
             enableDamping
             dampingFactor={0.08}
-            minDistance={orbitLimit?.minDistance ?? (phase === 'battle' ? 59 : 8)}
-            maxDistance={orbitLimit?.maxDistance ?? (phase === 'battle' ? 190 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0))}
-            minAzimuthAngle={orbitLimit?.minAzimuth ?? -Infinity}
-            maxAzimuthAngle={orbitLimit?.maxAzimuth ?? Infinity}
+            minDistance={freeWalk ? 16 : orbitLimit?.minDistance ?? (phase === 'battle' ? 59 : 8)}
+            maxDistance={freeWalk ? 70 : orbitLimit?.maxDistance ?? (phase === 'battle' ? 190 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0))}
+            minAzimuthAngle={freeWalk ? -Infinity : orbitLimit?.minAzimuth ?? -Infinity}
+            maxAzimuthAngle={freeWalk ? Infinity : orbitLimit?.maxAzimuth ?? Infinity}
             maxPolarAngle={orbitLimit?.maxPolar ?? Math.PI * (phase === 'battle' ? 0.36 : 0.48)}
             minPolarAngle={orbitLimit?.minPolar ?? 0.15}
         />

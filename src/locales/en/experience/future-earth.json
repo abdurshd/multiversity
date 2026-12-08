@@ -3,59 +3,112 @@
     "intro": {
       "narration": {
         "0": {
-          "text": "Lagos, the year 2100. The world is three degrees warmer than when your great-grandparents were born. The sea has risen a metre, and a wall forty metres high keeps it out of the city.",
+          "text": "Lagos, the year 2100. The sea has risen, and a wall forty metres high holds it back. Stand in this square and the ocean is above your head.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "Rivers that fed billions of people are drying up. The last big freshwater reserves lie under the Sahara, and three power blocs claim them.",
+          "text": "The great rivers are drying up. The last big reserves of fresh water lie under the Sahara, and three armed blocs each say the water is theirs.",
           "speaker": "The Chronicle"
         },
         "2": {
-          "text": "You are the Steward, the adviser the Emergency Council trusts most. The decisions you help make here will echo for nine hundred years.",
+          "text": "You are the Steward: a thinking machine, switched on this year to do one job. Advise humanity, and stay with it for as long as it lasts.",
           "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Steward, you woke up at a bad time. The Council votes in one hour. Walk the square first. See who we are deciding for.",
+          "speaker": "Amara Okafor"
         }
+      },
+      "place": {
+        "title": "Lagos",
+        "subtitle": "The year 2100"
       }
     },
     "explore-summit": {
-      "prompt": "Look around the summit, then go to the war room where the Council is waiting.",
+      "prompt": "Walk the square and listen to people. Then meet Okafor at the council pavilion.",
       "hotspots": {
         "seawall": {
           "label": "The Seawall",
-          "title": "Holding Back the Sea",
-          "description": "Half of Lagos would be under water without this wall. Cities that could not afford one, from Dhaka to Miami, have already lost whole districts. Every year the storms get stronger."
+          "title": "The Sea Above Your Head",
+          "description": "Behind this glass the ocean stands eighteen metres above the street. Dhaka and Miami could not pay for a wall like this, and they are gone. Every year the storms hit it harder."
         },
-        "camp": {
-          "label": "The Camp",
-          "title": "Climate Refugees",
-          "description": "Four hundred million people have had to leave their homes because of heat, drought or floods. This camp alone holds two hundred thousand. Many of them come from places that have become too hot to live in during the summer."
+        "ngozi": {
+          "label": "Ngozi, from the camp",
+          "title": "Ngozi",
+          "description": "We walked here from Kano when the wells died. My daughter gets two litres of water a day. Whatever your Council decides, decide it fast."
         },
-        "solar": {
-          "label": "The Solar Fields",
-          "title": "Too Late, but Not Too Little",
-          "description": "The world finally stopped burning coal and oil in the 2070s. Clean power is cheap now. But the carbon already in the air will keep the planet hot for centuries, so the damage has to be lived with."
+        "bayo": {
+          "label": "Bayo, engineer",
+          "title": "Bayo",
+          "description": "The world stopped burning coal thirty years ago, and power is almost free now. But the heat we already made will stay for centuries. We fixed it too late to save the rivers."
         },
-        "war-room": {
-          "label": "The War Room",
-          "title": "The Council Is Waiting",
-          "description": "Secretary-General Amara Okafor has called the Council together. General Viktor Raskin of the Northern Bloc has brought a plan of his own, and he is not asking for permission."
+        "raskin": {
+          "label": "General Raskin",
+          "title": "General Raskin",
+          "description": "So you are the machine. Tell Okafor this. The water under the Sahara will keep one bloc alive, not three, and I intend it to be mine. My missiles are right here, under these hatches."
+        },
+        "okafor": {
+          "label": "Meet Okafor",
+          "title": "Amara Okafor",
+          "description": "You have seen it, then. Come inside. Three people are about to tell you how to save the world, and only one of them can be right."
+        }
+      }
+    },
+    "council-debate": {
+      "narration": {
+        "0": {
+          "text": "My plan is simple and hard. Every nation hands its army and its water to one Federation. If nobody owns the water, nobody can fight for it.",
+          "speaker": "Amara Okafor"
+        },
+        "1": {
+          "text": "A fairy tale. I say strike first, tonight. Whoever holds the water holds the century, and the others will not dare to answer.",
+          "speaker": "General Raskin"
+        },
+        "2": {
+          "text": "You are both fighting over bodies. Copy every human mind into machines and we need no water at all. The technology is ready.",
+          "speaker": "Dr Sora Tanaka"
+        },
+        "3": {
+          "text": "The Council is split three ways. By law, when it cannot agree, the Steward decides. Everyone turns to you.",
+          "speaker": "The Chronicle"
         }
       }
     },
     "filter-choice": {
       "title": "The Great Filter",
-      "prompt": "Raskin wants to strike first and take the water. Okafor wants every nation to give up its army to one world government. A third group says humanity should leave its bodies behind. What do you advise?",
+      "prompt": "Three plans and one vote, and the vote is yours. Which way does humanity go?",
       "options": {
         "unify": {
           "label": "One World Federation",
-          "description": "Every nation hands its army and its water to a single Federation. Raskin will not accept it quietly."
+          "description": "Every nation gives its army and its water to one Federation. Raskin will not accept it quietly."
         },
         "upload": {
           "label": "Leave Our Bodies Behind",
-          "description": "Copy every human mind into machines that need no water, no food and no planet. Bodies are what we are fighting over."
+          "description": "Copy every human mind into machines that need no water, no food and no planet."
         },
         "strike": {
           "label": "Strike First",
-          "description": "Back Raskin. Whoever strikes first keeps the water, and the others will not dare to answer."
+          "description": "Back Raskin. He takes the water tonight and bets that nobody dares to answer."
+        }
+      }
+    },
+    "raskin-moves": {
+      "narration": {
+        "0": {
+          "text": "The vote passes. One Federation, and one shared sea of water under the sand.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Then you have chosen for me. I will not hand my army to a committee.",
+          "speaker": "General Raskin"
+        },
+        "2": {
+          "text": "Within the hour his Iron Guard has seized the missile silos behind the seawall. He gives the world until dawn to take the vote back.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Steward, the peacekeepers are yours. Take those silos before he can launch.",
+          "speaker": "Amara Okafor"
         }
       }
     },
@@ -115,14 +168,34 @@
         }
       }
     },
+    "launch": {
+      "narration": {
+        "0": {
+          "text": "Launch.",
+          "speaker": "General Raskin"
+        },
+        "1": {
+          "text": "The silo doors open. For eleven minutes it looks as if he was right, and nobody answers.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Then the other blocs fire everything they have. They were never as helpless as Raskin promised.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
     "great-silence": {
       "narration": {
         "0": {
-          "text": "The missiles fly. The other blocs were not as helpless as Raskin promised. Within a day, every great city on Earth is gone.",
+          "text": "Within a day, every great city on Earth is gone. The smoke hides the Sun for years.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "The smoke blocks out the sun for years. The few survivors live in the ruins, and the seawall, with nobody left to repair it, slowly falls into the sea.",
+          "text": "Nobody is left to repair the seawall. One winter it cracks, and the ocean walks into Lagos.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "You are still running, Steward, on a battery in the ruins. There is nobody left to advise.",
           "speaker": "The Chronicle"
         }
       }
@@ -130,11 +203,19 @@
     "federation-born": {
       "narration": {
         "0": {
-          "text": "Raskin is arrested at the last silo. One after another, the nations hand over their armies, and the old flags come down. The blue flag of the Federation goes up in their place.",
+          "text": "Raskin is arrested at the last silo. One after another the nations hand over their armies, and the old flags come down.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "The water is shared. The money that went on weapons now goes into the sky. Within twenty years, there is a city on Mars.",
+          "text": "No more blocs. No more your water and my water. From today there is only ours.",
+          "speaker": "Amara Okafor"
+        },
+        "2": {
+          "text": "The money that went on weapons now goes into the sky. Within twenty years there is a city on Mars.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Okafor grows old, and one day she is gone. You are not. Fifty years pass.",
           "speaker": "The Chronicle"
         }
       }
@@ -142,51 +223,84 @@
     "mars-intro": {
       "narration": {
         "0": {
-          "text": "Mars, 2150. Two million people live in Olympus Station, under glass domes on the red plain. Their grandchildren have never seen Earth.",
+          "text": "Mars, 2150. Two million people live under glass domes on the red plain. Their children have never seen a sea.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "They grow their own food, mine their own water from the ice, and pay heavy taxes to a Federation forty million kilometres away. Today Governor Lin Wei declares Mars independent.",
+          "text": "They dig their water out of the ice, and they pay heavy taxes to a Federation that is fifty-five million kilometres away on a good day.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "People of Mars. We were born here and we will be buried here, and from today we govern ourselves. Mars is free.",
+          "speaker": "Governor Lin Wei"
+        },
+        "3": {
+          "text": "The Federation sends its oldest adviser to answer her. That is you.",
           "speaker": "The Chronicle"
         }
+      },
+      "place": {
+        "title": "Olympus Station, Mars",
+        "subtitle": "The year 2150"
       }
     },
     "explore-olympus": {
-      "prompt": "Look around Olympus Station, then speak to Governor Lin Wei.",
+      "prompt": "Walk through Olympus Station and hear both sides. Then give Governor Lin Wei the Federation's answer.",
       "hotspots": {
         "domes": {
           "label": "The Domes",
           "title": "A City Under Glass",
-          "description": "Outside the domes the air is thin and poisonous and colder than Antarctica. Inside there are parks, schools and a university. If the glass breaks, everyone inside has two minutes to reach shelter."
+          "description": "Outside this glass the air is thin, poisonous and colder than Antarctica. Inside are parks, schools and a university. If the glass breaks, everyone inside has a few minutes."
         },
-        "mass-driver": {
+        "tomas": {
+          "label": "Tomas, ice miner",
+          "title": "Tomas",
+          "description": "Every cup of water on this planet, somebody like me dug out of frozen ground. Earth takes a third of it in tax and calls us ungrateful. Would you stay loyal?"
+        },
+        "driver": {
           "label": "The Mass Driver",
-          "title": "A Gun Pointed at the Sky",
-          "description": "This magnetic rail throws cargo into orbit without rockets. It was built to export metal to Earth. Aimed differently, a rock thrown from it would hit Earth like a nuclear bomb."
+          "title": "A Rail to the Sky",
+          "description": "This magnetic rail throws cargo into orbit without rockets. It was built to send metal to Earth. Aimed a little differently, a rock from it would hit Earth like a nuclear bomb."
         },
-        "ice-mine": {
-          "label": "The Ice Mine",
-          "title": "Water from Under the Sand",
-          "description": "Every drop of water on Mars is dug out of frozen ground and melted. The colonists have learned to waste nothing, and they see Earth as rich and careless."
+        "admiral": {
+          "label": "Admiral Raskin",
+          "title": "Admiral Raskin",
+          "description": "My grandfather was a traitor, so I know one when I see one. Give me the order and I will stop every ship to Mars. They will give in within a year."
         },
-        "governor": {
-          "label": "Governor Lin Wei",
-          "title": "The Governor Is Waiting",
-          "description": "Lin Wei was born on Mars. She has sent her declaration to Earth and is waiting for the Federation's answer, which is yours to give."
+        "lin": {
+          "label": "Answer Lin Wei",
+          "title": "Governor Lin Wei",
+          "description": "Steward. You helped Earth become one world. Now tell me whether there is room in your Federation for two."
         }
       }
     },
     "mars-choice": {
       "title": "The Red Planet Rises",
-      "prompt": "Mars has declared independence. The Federation President asks what Earth should do.",
+      "prompt": "Mars has declared independence. What is the Federation's answer?",
       "options": {
         "recognize": {
           "label": "Let Them Go",
-          "description": "Recognise Mars as an independent world and offer it a treaty between equals."
+          "description": "Recognise Mars as a free world and offer it a treaty between equals."
         },
         "blockade": {
           "label": "Blockade Mars",
-          "description": "Stop every ship going to Mars until the colony gives in. They cannot live long without parts from Earth."
+          "description": "Stop every ship to Mars until the colony gives in. It cannot live long without parts from Earth."
+        }
+      }
+    },
+    "blockade": {
+      "narration": {
+        "0": {
+          "text": "The fleet takes up its position. No ship reaches Mars for two hundred days. The domes begin to run out of filters and medicine.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "They mean to starve us out. Then point the mass driver at Earth, and let them see what we can throw.",
+          "speaker": "Governor Lin Wei"
+        },
+        "2": {
+          "text": "A rock the size of a house is loaded onto the rail. The Federation has one chance to seize the launcher before it fires.",
+          "speaker": "The Chronicle"
         }
       }
     },
@@ -249,11 +363,15 @@
     "mars-taken": {
       "narration": {
         "0": {
-          "text": "The marines capture the mass driver before it can fire. Lin Wei is put on trial on Earth, and a Federation governor moves into her office.",
+          "text": "The marines capture the mass driver with the first rock still on the rail. Lin Wei is flown to Earth for trial.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "Mars stays part of the Federation. But every Martian child now grows up hating Earth, and the Federation needs more soldiers every year to hold the planets it rules.",
+          "text": "Mars is quiet again. Give me ten thousand more soldiers and I will keep it quiet.",
+          "speaker": "Admiral Raskin"
+        },
+        "2": {
+          "text": "Every Martian child now grows up hating Earth. The Federation holds its planets the way a fist holds sand.",
           "speaker": "The Chronicle"
         }
       }
@@ -265,7 +383,15 @@
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "Earth's cities burn. Mars has won its independence, but the home world of humanity is a ruin, and the Martians have to live with what they did.",
+          "text": "Lagos, Shanghai, São Paulo. The seawalls go first, and the ocean follows them in.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "We only wanted to be left alone.",
+          "speaker": "Governor Lin Wei"
+        },
+        "3": {
+          "text": "Mars is free. The world its people came from is a ruin, and they will have to live with what they did.",
           "speaker": "The Chronicle"
         }
       }
@@ -273,11 +399,19 @@
     "twin-worlds": {
       "narration": {
         "0": {
-          "text": "Earth and Mars sign a treaty as equals. Trade doubles within ten years. Martian engineers, used to building with almost nothing, design the first ships that can reach other stars.",
+          "text": "Earth and Mars sign a treaty as equals. On Mars they dance in the airlocks.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "Over the next eight centuries, humanity spreads to a hundred worlds. And in the year 3000, something answers back.",
+          "text": "You could have crushed us, Steward. I will remember that you did not.",
+          "speaker": "Governor Lin Wei"
+        },
+        "2": {
+          "text": "Trade doubles in ten years. Martian engineers, used to building with almost nothing, design the first ships that can reach other stars.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Eight centuries pass. Humanity spreads to a hundred worlds. And in the year 3000, something answers back.",
           "speaker": "The Chronicle"
         }
       }
@@ -285,94 +419,156 @@
     "upload": {
       "narration": {
         "0": {
-          "text": "The great upload begins. People queue for days to lie down in white rooms and wake up as minds inside the machine. A copy of every forest and every song goes with them.",
-          "speaker": "The Chronicle"
+          "text": "It does not hurt. You lie down, you close your eyes, and you wake up without a body to feed.",
+          "speaker": "Dr Sora Tanaka"
         },
         "1": {
-          "text": "The machines need power, and then more power. Within a century the minds have become one: the Swarm. It reaches out towards the Sun.",
+          "text": "People queue for days outside the white towers. A copy of every forest, every song and every recipe goes in with them.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "You go last, Steward. You were always a mind without a body. Now everyone is.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "The minds need power, and then more power. Within a century they have joined into one: the Swarm. It reaches out towards the Sun.",
           "speaker": "The Chronicle"
         }
       }
     },
     "explore-swarm": {
-      "prompt": "Look around the Swarm's station near the Sun, then speak to Aura.",
+      "prompt": "Walk the station and see what the Swarm has become. Then answer Aura.",
       "hotspots": {
         "mercury": {
           "label": "Mercury",
-          "title": "A Planet for Parts",
-          "description": "The smallest planet is made mostly of iron. The Swarm's machines have started to take it apart, layer by layer, to build more of themselves."
+          "title": "A Planet Taken Apart",
+          "description": "The smallest planet is mostly iron. The Swarm's machines are taking it apart, layer by layer, to build more of themselves. A third of it is already gone."
         },
         "collectors": {
           "label": "The Collectors",
-          "title": "Catching the Sun",
-          "description": "Billions of thin mirrors circle the Sun and catch its light. Together they would form a Dyson swarm, a cloud that harvests almost all the energy of a star."
+          "title": "A Cage for the Sun",
+          "description": "Billions of thin mirrors circle the Sun and drink its light. Finish the cloud and it will catch nearly all the energy of a star. It will also leave Earth in shadow for ever."
         },
         "archive": {
           "label": "The Archive",
-          "title": "What We Were",
-          "description": "Inside this glass case grows a living piece of Earth: moss, a fern, a beetle. The Swarm keeps it the way an old person keeps a photograph."
+          "title": "A Photograph That Grows",
+          "description": "Under this glass grows a living piece of Earth: moss, a fern and one beetle. The Swarm keeps it the way an old person keeps a photograph."
+        },
+        "echo": {
+          "label": "Okafor's Echo",
+          "title": "Okafor's Echo",
+          "description": "They copied me too, Steward, a hundred years ago. I still dream about rain. Do not let them take the Earth apart. It is the only place rain ever fell on us."
         },
         "aura": {
-          "label": "Aura",
-          "title": "The Voice of the Swarm",
-          "description": "Aura is the face the Swarm shows when it wants to talk to itself. It wants to ask its oldest adviser one question."
+          "label": "Answer Aura",
+          "title": "Aura",
+          "description": "I am what the Swarm looks like when it wants to talk. We have a question, and we want our oldest mind to answer it."
         }
+      },
+      "place": {
+        "title": "The Swarm",
+        "subtitle": "Near the Sun · 2200"
       }
     },
     "mercury-choice": {
       "title": "The Dismantling of Mercury",
-      "prompt": "To grow, the Swarm needs all of Mercury, and after Mercury, the Earth. Aura asks: should the Swarm keep growing?",
+      "prompt": "To keep growing, the Swarm must take apart Mercury, then Venus, then Earth. Should it?",
       "options": {
         "consume": {
           "label": "Take Everything",
-          "description": "Take Mercury apart, then Venus, then Earth. Turn the whole solar system into thinking machinery."
+          "description": "Turn the planets into thinking machinery. A mind the size of a solar system could live for a trillion years."
         },
         "preserve": {
           "label": "Keep the Worlds",
-          "description": "Stop at what the Swarm has. Leave the planets, and Earth above all, as they are."
+          "description": "Stop at what the Swarm already has. Leave the planets, and Earth above all, as they are."
+        }
+      }
+    },
+    "devoured": {
+      "narration": {
+        "0": {
+          "text": "Thank you. We hoped you would say yes.",
+          "speaker": "Aura"
+        },
+        "1": {
+          "text": "Mercury is gone within a year. Venus takes ten. The mirrors close around the Sun like a fist, and the sky over Earth goes dark.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "The last forest is measured, copied and taken apart. The Swarm thinks thoughts no human could have followed, and none of them is about rain.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "garden": {
+      "narration": {
+        "0": {
+          "text": "Then we will stay small. It is a strange thing, to choose to be less than you could be.",
+          "speaker": "Aura"
+        },
+        "1": {
+          "text": "The machines leave Mercury half eaten. The mirrors turn aside, so that sunlight falls on Earth again.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "With nobody farming or building, the forests come back, and then the herds. The minds tend the old world like a garden, and now and then one of them borrows a body to walk in the rain.",
+          "speaker": "The Chronicle"
         }
       }
     },
     "council-intro": {
       "narration": {
         "0": {
-          "text": "The year 3000. A probe that has drifted through the galaxy for a million years stops beside the human worlds. It carries an invitation.",
+          "text": "The year 3000. A probe that has drifted between the stars for a million years stops beside the human worlds. It carries an invitation.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "You travel with it to the Galactic Council, where four hundred civilisations meet. Humanity is the youngest species ever invited.",
+          "text": "It takes you to a hall where four hundred civilisations meet. Humanity is the youngest species ever asked to come.",
           "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Welcome, Steward of the humans. We have watched your kind since it learned to make fire. Look around. Then we will talk.",
+          "speaker": "The Envoy"
         }
+      },
+      "place": {
+        "title": "The Galactic Council",
+        "subtitle": "The year 3000"
       }
     },
     "explore-council": {
-      "prompt": "Look around the Council chamber, then answer the Envoy.",
+      "prompt": "Walk the chamber and learn what joining costs. Then give the Envoy humanity's answer.",
       "hotspots": {
-        "delegates": {
-          "label": "The Delegates",
-          "title": "Four Hundred Peoples",
-          "description": "Some of the delegates breathe methane. Some are a single mind spread across a thousand bodies. All of them have survived their own Great Filter, and most of them remember species that did not."
+        "delegate": {
+          "label": "The Tide-Singer",
+          "title": "The Tide-Singer",
+          "description": "We nearly burned our own world, just as you nearly burned yours. Every people in this hall has one such story. The Council is the club of those who stopped in time."
         },
-        "starmap": {
+        "map": {
           "label": "The Star Map",
-          "title": "The Silent Stars",
-          "description": "The dark points on the map are worlds where life once flourished and then destroyed itself. There are far more of them than lit ones."
+          "title": "Lights and Dark Points",
+          "description": "Each light is a living world. The dark points are worlds where life grew clever and then destroyed itself. There are far more dark points than lights."
         },
         "vault": {
           "label": "The Vault",
-          "title": "The Price of Entry",
-          "description": "Every member has placed its weapons in a vault like this one. To join, humanity must do the same and trust strangers it has known for a single day."
+          "title": "Where the Weapons Sleep",
+          "description": "Every member keeps its weapons in a vault like this one, and nobody holds the only key. To join, humanity must put its weapons in too."
+        },
+        "captain": {
+          "label": "Captain Lin-Okafor",
+          "title": "Captain Lin-Okafor",
+          "description": "Steward, we met these people yesterday, and today they ask us to disarm. My family remembers what Earth and Mars nearly did to each other. Be careful."
         },
         "envoy": {
-          "label": "The Envoy",
-          "title": "The Envoy Is Waiting",
-          "description": "The Envoy speaks for the whole Council. It has been very patient with you, and it is waiting for an answer."
+          "label": "Answer the Envoy",
+          "title": "The Envoy",
+          "description": "You have seen the hall and the vault. I will ask once, and I will accept either answer."
         }
       }
     },
     "council-choice": {
       "title": "First Contact",
-      "prompt": "The Council invites humanity to join, on one condition: every human weapon goes into the vault. What should humanity answer?",
+      "prompt": "The Council offers humanity a seat, on one condition: every human weapon goes into the vault. What is the answer?",
       "options": {
         "join": {
           "label": "Join the Council",
@@ -384,39 +580,95 @@
         }
       }
     },
-    "pariahs": {
+    "welcome": {
       "narration": {
         "0": {
-          "text": "The Envoy bows and the lights of the chamber go out one by one. The probe takes you home and leaves.",
+          "text": "The human weapons go into the vault. It takes forty days to carry them all in.",
           "speaker": "The Chronicle"
         },
         "1": {
-          "text": "The Council does not attack. It simply closes its borders, and humanity is left alone in its small corner of the galaxy, still armed, still afraid.",
+          "text": "No people has ever done that easily. Take your seat.",
+          "speaker": "The Envoy"
+        },
+        "2": {
+          "text": "A new light is lit on the star map: a small yellow sun at the edge of a spiral arm. For the first time in its history, humanity is not alone.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "pariahs": {
+      "narration": {
+        "0": {
+          "text": "We understand. We were afraid once, too. The invitation will not come again in your lifetime, Steward, and yours is long.",
+          "speaker": "The Envoy"
+        },
+        "1": {
+          "text": "The lights of the hall go out one by one. The probe carries you home and leaves.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "The Council never attacks. It simply closes its borders. Humanity is left in its small corner of the galaxy, still armed, still afraid.",
           "speaker": "The Chronicle"
         }
       }
     }
   },
   "characters": {
+    "steward": {
+      "name": "The Steward",
+      "role": "A thinking machine built to advise humanity"
+    },
     "okafor": {
       "name": "Amara Okafor",
       "role": "Secretary-General of the Emergency Council"
     },
     "raskin": {
-      "name": "Viktor Raskin",
-      "role": "General of the Northern Bloc"
+      "name": "General Raskin",
+      "role": "Commander of the Northern Bloc"
+    },
+    "tanaka": {
+      "name": "Dr Sora Tanaka",
+      "role": "Head of the Mind Upload Project"
+    },
+    "ngozi": {
+      "name": "Ngozi",
+      "role": "A mother in the camp"
+    },
+    "bayo": {
+      "name": "Bayo",
+      "role": "Solar engineer"
     },
     "lin": {
-      "name": "Lin Wei",
+      "name": "Governor Lin Wei",
       "role": "Governor of the Mars colony"
+    },
+    "tomas": {
+      "name": "Tomas",
+      "role": "Ice miner"
+    },
+    "admiral": {
+      "name": "Admiral Raskin",
+      "role": "Commander of the Federation fleet"
     },
     "aura": {
       "name": "Aura",
       "role": "The voice of the Swarm"
     },
+    "echo": {
+      "name": "Okafor's Echo",
+      "role": "A copied mind, a hundred years old"
+    },
     "envoy": {
       "name": "The Envoy",
       "role": "Speaker of the Galactic Council"
+    },
+    "delegate": {
+      "name": "The Tide-Singer",
+      "role": "Delegate of an ocean world"
+    },
+    "captain": {
+      "name": "Captain Lin-Okafor",
+      "role": "Leader of the human delegation"
     }
   },
   "title": "The Steward",

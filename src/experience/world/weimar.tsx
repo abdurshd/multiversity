@@ -149,8 +149,8 @@ function PoliceCordon({ z = -32, width = 30, scale = 2.4 }: { z?: number; width?
 
 export function Munich1923() {
     const { id, ending } = useStage();
-    const police = ['explore-munich', 'putsch-choice', 'early-arrest', 'putsch-fails'].includes(id);
-    const column = id === 'putsch-choice' || id === 'putsch-wins' || ending === 'beer-hall-open';
+    const police = ['intro', 'explore-munich', 'putsch-approach', 'putsch-choice', 'early-arrest', 'putsch-fails'].includes(id);
+    const column = id === 'putsch-approach' || id === 'putsch-choice' || id === 'putsch-wins' || ending === 'beer-hall-open';
     const victory = id === 'putsch-wins';
     const battle = id === 'odeon-battle';
     const paving = useMemo(() => pavingTexture([10, 12]), []);
@@ -208,12 +208,13 @@ function Courtroom() {
         ...[6, 10, 14].flatMap((z) => [b(-8, 1.6, z, 14, 0.4, 2, '#5c4330'), b(-8, 2.6, z + 1, 14, 2, 0.3, '#5c4330'), b(10, 1.6, z, 14, 0.4, 2, '#5c4330'), b(10, 2.6, z + 1, 14, 2, 0.3, '#5c4330')]),
         ...windowGrid({ axis: 'z', plane: -16, facing: 1, from: -16, to: 16, cols: 4, rows: 1, y0: 15, rowGap: 0, w: 4.6, h: 9, glass: '#d6dfe2', frame: '#e8e0cf', sill: false }),
     ], []);
-    const judges: Vec3[] = [[-8, 4.4, -12.6], [-4, 4.4, -12.6], [0, 4.4, -12.6], [4, 4.4, -12.6], [8, 4.4, -12.6]];
+    // the middle chair stays empty: the player is the presiding judge
+    const judges: Vec3[] = [[-8, 4.4, -12.6], [-4, 4.4, -12.6], [4, 4.4, -12.6], [8, 4.4, -12.6]];
     return (
         <group>
             <RoomShell width={50} depth={32} height={26} floor="#6d5a46" wall="#c9bea6" trim="#4a3324" floorMap={groundNoise('#8a735b', [8, 8])} />
             <Batch items={items} shadow />
-            {judges.map((at, i) => <PeriodFigure key={i} at={at} coat="#1d1e22" pose="seated" facing={0} scale={3} gesture={i === 2 ? 0.12 : 0} />)}
+            {judges.map((at, i) => <PeriodFigure key={i} at={at} coat="#1d1e22" pose="seated" facing={0} scale={3} />)}
             {[-17, -14].map((x) => <PeriodFigure key={x} at={[x, 0.2, 1.4]} coat="#3a3631" facing={0.35} scale={3} />)}
             {[[-12, 6], [-6, 6], [4, 6], [12, 10], [-4, 14], [8, 14], [-12, 14]].map(([x, z], i) => (
                 <PeriodFigure key={i} at={[x, 0.2, z]} coat={civilians[i % civilians.length]} pose="seated" facing={Math.PI} scale={3} />
@@ -224,6 +225,19 @@ function Courtroom() {
             <hemisphereLight args={['#f4e7cf', '#4b3a2c', 0.65]} />
         </group>
     );
+}
+
+/** Reichstag election results on the study wall: the Nazi share rises to July 1932, then falls. */
+const ELECTION_SHARES = [2.6, 18.3, 37.3, 33.1];
+
+function ElectionChart() {
+    const items = useMemo(() => [
+        b(22.5, 9.5, 7, 0.3, 8.4, 10.4, '#4b3427'),
+        b(22.3, 9.5, 7, 0.1, 7.6, 9.6, '#efe6d0'),
+        b(22.2, 6.3, 7, 0.1, 0.12, 8.4, '#3a3530'),
+        ...ELECTION_SHARES.map((share, i) => b(22.2, 6.4 + share * 0.075, 10 - i * 2, 0.12, share * 0.15, 1.2, i === 3 ? '#9a3a30' : '#5a5148')),
+    ], []);
+    return <InstancedBoxes items={items} />;
 }
 
 function PresidentStudy() {
@@ -259,7 +273,7 @@ function PresidentStudy() {
                 b(-6.2, 12, -14.6, 2.4, 18, 0.6, '#6b2a26'), b(6.2, 12, -14.6, 2.4, 18, 0.6, '#6b2a26')]} glow={0.08} />
             <InstancedBoxes items={[b(-11, 13, -14.6, 6, 7.6, 0.4, '#8a6d3b'), b(-11, 13, -14.4, 5, 6.6, 0.1, '#56513f')]} />
             <Flag position={[-15, 0.2, -11]} kind="weimar" height={15} size={1.7} />
-            <PeriodFigure at={[-9, 0.2, -1]} coat="#2b2b2f" facing={0.6} scale={3} gesture={0.06} />
+            <ElectionChart />
             <directionalLight position={[0, 20, -18]} intensity={1.1} color="#fff0d6" />
             <pointLight position={[4.8, 7, -4]} intensity={18} distance={20} color="#ffd59a" />
             <hemisphereLight args={['#f2e5cb', '#3a3027', 0.6]} />
@@ -403,11 +417,26 @@ function Bendlerblock() {
     );
 }
 
+/** Torches carried above the marching column on the night of 30 January 1933. */
+function Torches() {
+    const flames = useMemo(() => Array.from({ length: 26 }, (_, i) => b(-30 + i * 2.6 + (i % 3) * 0.5, 7.4 + (i % 4) * 0.25, 8 + (i % 5) * 2.6, 0.45, 0.8, 0.45, i % 2 ? '#ffb347' : '#ff8a2a')), []);
+    const poles = useMemo(() => flames.map((flame) => b(flame.at[0], 5.6, flame.at[2], 0.14, 3, 0.14, '#3a2c20')), [flames]);
+    return (
+        <group>
+            <InstancedBoxes items={poles} />
+            <InstancedBoxes items={flames} glow={2.2} />
+            {[-22, 0, 22].map((x) => <pointLight key={x} position={[x, 9, 14]} intensity={90} distance={46} color="#ff9a3c" />)}
+        </group>
+    );
+}
+
 export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
     const { id, ending } = useStage();
     const lawn = useMemo(() => groundNoise('#748656', [10, 8]), []);
     const lamps = useMemo<Vec3[]>(() => [[-30, 0, -36], [30, 0, -36], [-30, 0, -4], [30, 0, -4], [-30, 0, 28], [30, 0, 28]], []);
-    const marching = id === 'dictatorship';
+    const torchlight = id === 'torchlight';
+    const marching = id === 'dictatorship' || torchlight;
+    const burning = variant === 'fire' && !torchlight;
     const peaceful = ['golden-years', 'quiet-years', 'republic-holds', 'sa-crushed'].includes(id) || ending === 'republic-endures' || ending === 'republic-defended';
     const troops = id === 'army-rule' || ending === 'generals' || ending === 'generals-decree';
     if (variant === '1944') {
@@ -420,7 +449,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
                 </mesh>
                 <Bendlerblock />
                 <Lamps points={lamps} height={8} />
-                {id !== 'bendler-battle' && <Crowd spots={[{ at: [-12, 0, -40], count: 14, spread: 10, facing: 0 }, { at: [14, 0, -36], count: 14, spread: 10, facing: 0 }]}
+                {id !== 'bendler-battle' && id !== 'war-years' && <Crowd spots={[{ at: [-12, 0, -40], count: 14, spread: 10, facing: 0 }, { at: [14, 0, -36], count: 14, spread: 10, facing: 0 }]}
                     palette={victory ? ['#666b55', '#5d6150', '#707560'] : ['#34383b', '#2d3133', '#3f4346']} seed={63} />}
                 {victory && <Flag position={[0, 26, -72]} kind="weimar" height={9} size={1.5} />}
                 <hemisphereLight args={['#d7dade', '#5a5650', 0.45]} />
@@ -435,10 +464,10 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
             </mesh>
             <Surface at={[0, 0.07, -16]} size={[14, 76]} kind="gravel" tile={6} />
             <Surface at={[0, 0.06, -46]} size={[110, 12]} kind="gravel" tile={6} />
-            <Reichstag burning={variant === 'fire'} imperial={marching || troops} />
+            <Reichstag burning={burning} imperial={(marching && !torchlight) || troops} />
             <Grove positions={[[-58, 0, -40], [-62, 0, -18], [-58, 0, 6], [-62, 0, 30], [58, 0, -40], [62, 0, -18], [58, 0, 6], [62, 0, 30], [-74, 0, -70], [76, 0, -72]]} seed={31} />
             <Lamps points={lamps} height={8} lit={variant === 'fire'} />
-            {variant === 'fire' && <>
+            {burning && <>
                 <Crowd spots={[{ at: [-18, 0, -20], count: 26, spread: 14, facing: Math.PI }, { at: [20, 0, -16], count: 26, spread: 14, facing: Math.PI }]} palette={civilians} seed={77} />
                 <Motorcar at={[-8, 0, -40]} angle={0.2} scale={2} taxi />
                 <Motorcar at={[10, 0, -42]} angle={-0.3} scale={2} taxi />
@@ -450,6 +479,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
             </>}
             {troops && <Crowd spots={[{ at: [-10, 0, -34], count: 24, spread: 10, facing: 0 }, { at: [10, 0, -34], count: 24, spread: 10, facing: 0 }]} palette={['#5d6150', '#62664f']} seed={91} />}
             {marching && <Crowd spots={[{ at: [-6, 0, 10], count: 34, spread: 6, facing: Math.PI / 2 }, { at: [6, 0, 18], count: 34, spread: 6, facing: Math.PI / 2 }]} palette={brownShirts} seed={95} march={2.4} />}
+            {torchlight && <Torches />}
             <hemisphereLight args={variant === 'fire' ? ['#6a5a6e', '#2a1d18', 0.35] : ['#e4e7e6', '#5b5a4c', 0.45]} />
         </group>
     );

@@ -132,6 +132,13 @@ class SoundEngine {
         this.listeners.forEach((fn) => fn());
     }
 
+    /** Pull music and ambience down while a voice is speaking. */
+    duck(on: boolean) {
+        if (this.ctx && this.master && !this.muted) {
+            this.master.gain.setTargetAtTime(on ? 0.38 : 0.9, this.ctx.currentTime, 0.25);
+        }
+    }
+
     // ── ambience ────────────────────────────────────────────────────────────
     setAmbience(kind: Ambience | null) {
         this.wantedAmbience = kind;

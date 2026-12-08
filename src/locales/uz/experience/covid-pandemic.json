@@ -1,231 +1,459 @@
 {
-  "title": "Tungi navbatchilik",
-  "era": "2020-yil 31-mart",
-  "ui": {
-    "disclaimer": "Bu xayoliy muvofiqlashtirish mashqi, epidemiologik bashorat yoki tibbiy maslahat emas. Mahalliy odamlar, hisobotlar, miqdorlar, tanlovlar va natijalar toʻqima.",
-    "intro": "Ogʻir kunlarni boshdan kechirayotgan tumanda bir kecha yuk tashish, navbatchilar va xalqqa beriladigan xabarlar uchun masʼulsiz.",
-    "start": "Navbatchilikni boshlash",
-    "next": "Davom etish",
-    "close": "Hisobotni yopish",
-    "reviewed": "Oʻqildi",
-    "dispatch": "Joʻnatish roʻyxatini ochish",
-    "confirm": "Yukni tasdiqlash",
-    "hospital": "Tuman shifoxonasi",
-    "clinic": "Mahalla poliklinikasi",
-    "outreach": "Mahallaga yetkazish",
-    "add": "Bitta quti qoʻshish",
-    "remove": "Bitta qutini olish",
-    "receipt": "Navbatchilik hisobotingiz",
-    "replay": "Yangi navbatchilik",
-    "exit": "Chiqish",
-    "sources": "Tarixiy manbalar va cheklovlar",
-    "sourceTimeline": "JSST: pandemiya xronologiyasi",
-    "sourceServices": "JSST: zarur xizmatlar, 2020-yil 30-mart",
-    "sourceTrust": "JSST: jamoatchilik bilan aloqa, 2020-yil 19-mart",
-    "fallback": "Bu qurilmada 3D mavjud emas. Quyida barcha qarorlar mashqini oʻynash mumkin.",
-    "view": "Sahna",
-    "overview": "Koʻrinishni tiklash",
-    "language": "Til",
-    "inspectTitle": "Tumandan kelgan xabarlar",
-    "shipmentTitle": "Olti quti. Uch manzil.",
-    "requestAndTarget": "Soʻraldi {{requested}} · Reja {{target}}",
-    "short": "{{amount}} quti kam",
-    "surplus": "Soʻrovdan {{amount}} quti ortiq",
-    "unassigned": "{{amount}} quti taqsimlanmagan",
-    "midnightDate": "2020-yil 1-aprel",
-    "sceneTitles": {
-      "arrival": "Tungi tuman",
-      "loading": "Yuk yoʻlga chiqadi",
-      "handover": "Yarim tunda navbat almashinuvi"
-    },
-    "destination": "Manzil",
-    "requested": "Soʻrov",
-    "target": "Reja",
-    "sent": "Ketdi",
-    "unmet": "Kam",
-    "shortNames": {
-      "hospital": "Shifoxona",
-      "clinic": "Poliklinika",
-      "outreach": "Mahalla"
-    },
-    "noDelivery": "Quti joʻnatilmagan",
-    "belowTarget": "Tungi rejadan kam",
-    "staffing": "Poliklinika navbatchilari",
-    "rosterKept": "Poliklinikaning keyingi navbatchilari belgilandi.",
-    "rosterDeferred": "Poliklinikaning keyingi navbatchilari hali belgilanmagan.",
-    "publicRecord": "Aholiga berilgan xabar",
-    "promiseVsDelivery": "Soʻralgan {{requested}} qutining hammasi vaʼda qilindi. Mashina {{sent}} quti olib ketdi, yana {{unmet}} quti kerak.",
-    "publicCorrection": "Tuzatilgan xabarda yana {{unmet}} quti kerakligi aytildi.",
-    "publicFacts": "Xabarda {{sent}} quti joʻnatilgani va yana {{unmet}} quti kerakligi aytildi.",
-    "callNone": "«{{requested}} quti soʻragandik. Mashinaga birortasi ortilmabdi. Kutib turganlarga nima deyman?»",
-    "callShort": "«{{requested}} quti soʻragandik. {{sent}} tasini joʻnatibsiz. Qolganlari qachon keladi?»",
-    "callers": {
-      "hospital": "Shifoxona navbatchisi",
-      "clinic": "Poliklinika masʼuli",
-      "outreach": "Mahalladagi koʻngilli"
-    },
-    "commit": {
-      "roster": "Navbatchilarni tasdiqlash",
-      "briefing": "Efirga chiqish",
-      "correction": "Javobni tasdiqlash"
-    },
-    "board": {
-      "roster": "Keyingi navbat",
-      "pending": "Roʻyxat hali tuzilmagan",
-      "covered": "Navbatchilar belgilandi",
-      "deferred": "Roʻyxat keyinga qoldi",
-      "ward": "Palata",
-      "clinic": "Poliklinika",
-      "dispatch": "Joʻnatish",
-      "ready": "Ortishga tayyor",
-      "loading": "Yuk ortilmoqda",
-      "loaded": "Yoʻlga tayyor",
-      "air": "Jonli efir",
-      "call": "Qoʻngʻiroq keldi",
-      "promise": "Hamma yuk vaʼda qilindi",
-      "unconfirmed": "Keyingi yuk hali nomaʼlum",
-      "facts": "Joʻnatma tasdiqlandi",
-      "update": "Keyingi xabar",
-      "request": "Soʻraldi",
-      "missing": "Yetishmaydi",
-      "corrected": "Xabar tuzatildi",
-      "log": "Navbatchilik daftari",
-      "delivery": "Joʻnatilgan quti",
-      "handoff": "Navbat qabul qilindi",
-      "bulletin": "Aholiga xabar",
-      "correctionReady": "Tuzatish efirga tayyor",
-      "stopsNotServed": "Quti olmagan manzillar"
-    }
-  },
   "beats": {
-    "arrival": {
+    "intro": {
       "narration": {
         "0": {
-          "speaker": "Tarixiy maʼlumot",
-          "text": "JSST 2020-yil 11-martda COVID-19ni pandemiya deb tavsifladi. 30-martda u pandemiyaga javob berish bilan birga zarur tibbiy xizmatlarni saqlashga chaqirdi."
+          "text": "Uxan, Xitoy, oʻn bir million aholili shahar. 2019-yil dekabrining soʻnggi haftasi, shoshilinch yordam boʻlimi nafas ololmayotgan bemorlar bilan toʻlib bormoqda.",
+          "speaker": "Solnoma"
         },
         "1": {
-          "speaker": "18:00",
-          "text": "Palata derazalarida yomgʻir tomchilari. Shifoxona, mahalla poliklinikasi va transporti yoʻq aholi yuk kutyapti. Yuklarni joʻnatish va odamlarga nimani kutish mumkinligini aytish uchun bir kechangiz bor."
+          "text": "Har bir suratda ularning oʻpkasi bir xil koʻrinadi, hech bir dori yordam bermayapti. Ularning bir nechtasi bitta dengiz mahsulotlari bozorida ishlagan.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Bugun tushdan keyin shifoxonaga laboratoriya xulosasi keldi. Undagi bir satr qizil bilan aylantirib qoʻyilgan: SARS koronavirusi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Siz shu yerdagi shoshilinch yordam shifokori, doktor Lin Meysiz. Lin Mey toʻqima qahramon. Ammo u hozir koʻradigan narsalarning hammasi chindan ham boʻlgan.",
+          "speaker": "Solnoma"
         }
+      },
+      "place": {
+        "title": "Uxan markaziy shifoxonasi",
+        "subtitle": "2019-yil 30-dekabr"
       }
     },
-    "reports": {
-      "prompt": "Uchta hisobotdan xohlaganingizni oʻqing yoki darrov yuk roʻyxatiga oʻting.",
+    "explore-hospital": {
+      "prompt": "Boʻlimingizni aylanib chiqing. Keyin stolingizga oʻtirib, bilganlaringizni nima qilishni hal eting.",
       "hotspots": {
-        "ward": {
-          "label": "Shifoxona stoli",
-          "title": "Karavotning oʻzi xizmat emas",
-          "description": "Palataga toʻrtta quti kerak. Navbatchi xodimlar yetishmayapti. Palata masʼuli sizdan navbatga kim chiqishini belgilab qoʻyishni soʻradi. Xodim yetishmasa, yuk kelgan taqdirda ham ayrim oʻrinlar boʻsh qoladi."
+        "report": {
+          "label": "Laboratoriya xulosasi",
+          "title": "Qizil bilan belgilangan",
+          "description": "Xulosada «SARS koronavirusi» deb yozilgan. SARS 2003-yilda sakkiz yuzga yaqin odamning umriga zomin boʻlgan. Agar bu oʻsha virusning yangi qarindoshi boʻlsa, u odamdan odamga yuqishi mumkin."
         },
-        "ledger": {
-          "label": "Poliklinika daftari",
-          "title": "Pandemiyadan tashqari yordam",
-          "description": "Poliklinika uchta quti soʻrayapti. Ertangi qabulga bemorlar yozilgan. Hamma xodim shifoxonaga oʻtsa, ularni qabul qiladigan hech kim qolmaydi."
+        "beds": {
+          "label": "Izolyator",
+          "title": "Yetti bemor",
+          "description": "Yetti bemorda bir xil zotiljam. Ularning koʻpi Xuanan dengiz mahsulotlari bozorida ishlagan. Ammo bittasi bozor ishchisining onasi, u esa bozorga umrida qadam bosmagan."
         },
-        "radio": {
-          "label": "Mahalla radiosi",
-          "title": "Navbatga kim yeta olmaydi?",
-          "description": "Koʻngillilar transporti yoʻq aholi uchun ikkita quti soʻrayapti. Ayrim oilalar yangilikni faqat radiodan eshitadi. Yuk hammaga yetadi degan gap tarqalgan, ammo keyingi mashina qachon kelishi hali nomaʼlum."
+        "chat": {
+          "label": "Shifokorlar chati",
+          "title": "Doʻstlarga ogohlantirish",
+          "description": "Shu shifoxonaning koʻz shifokori Li Venlyan hozirgina sobiq kursdoshlariga yozdi: SARSga oʻxshash yetti holat bor, oilangizni ehtiyot qiling. Bir necha soat ichida uning xabari butun internetga tarqaladi."
+        },
+        "chen": {
+          "label": "Hamshira Chen Jin",
+          "title": "Hamshira Chen Jin",
+          "description": "Doktor Lin, bugun ikki hamshiramiz isitmalab uyiga ketdi. Biz shamollashda taqiladigan oʻsha yupqa niqoblarda ishlayapmiz. Qolganlarga ham xavotir olinglar deb aytaymi?"
+        },
+        "zhao": {
+          "label": "Direktor Chjao",
+          "title": "Direktor Chjao",
+          "description": "Doktor, shahar sogʻliqni saqlash komissiyasi buyruq berdi. Bu kasallik haqida hech kim ruxsatsiz maʼlumot tarqatmasin. Bayram oldidan vahima koʻtarmang."
+        },
+        "desk": {
+          "label": "Stolingizga oʻtirish",
+          "title": "Siz bilgan narsa",
+          "description": "Bu shaharda qirq ming oila bayram ziyofatiga hozirlik koʻryapti, yana millionlab odam Yangi yil safariga yuk tugyapti. Siz ular bilmagan narsani bilasiz."
         }
       }
     },
-    "loading": {
+    "warning-choice": {
+      "title": "Siz bilgan narsa",
+      "prompt": "Siz xulosani ham, bemorlarni ham koʻrdingiz. Buyruq esa bitta: jim turish. Nima qilasiz?",
+      "options": {
+        "silence": {
+          "label": "Buyruqqa boʻysunish",
+          "description": "Bemorlarni davolash, xodimlarni qoʻldan kelgancha himoya qilish, eʼlon qilishni esa hokimiyatga qoldirish."
+        },
+        "warn": {
+          "label": "Bong urish",
+          "description": "Xulosani shu kechasiyoq shahardagi barcha shifoxonalarga va matbuotga oʻz nomingizdan yuborish."
+        }
+      }
+    },
+    "silence-outcome": {
       "narration": {
         "0": {
-          "speaker": "20:00",
-          "text": "Omborchilar oxirgi qutilarni mashinaga ortishmoqda. Shu payt poliklinikadan qoʻngʻiroq boʻldi. Ertangi navbatchilar hali belgilanmagan."
-        }
-      }
-    },
-    "roster": {
-      "title": "21:00 · Xizmatlar uzluksizligi",
-      "prompt": "Keyingi navbatchilikni qanday rejalashtirasiz?",
-      "options": {
-        "continuity": {
-          "label": "Zarur xizmat xodimlarini saqlash",
-          "description": "Poliklinika uchun aniq jadval qoldiring va qoʻshimcha yordam soʻrang. Bu kecha shifoxona barcha xodimlarni olmaydi."
+          "text": "Yanvarning ilk kunlarida politsiya sakkiz kishi mish-mish tarqatgani uchun jazolanganini eʼlon qiladi. Li Venlyanni yolgʻon gapirdim degan tilxatga imzo chekishga majbur qilishadi.",
+          "speaker": "Solnoma"
         },
-        "surge": {
-          "label": "Mavjud jamoani bir joyga yigʻish",
-          "description": "Rejalashtirish jamoasini shifoxonaga yoʻnaltiring. Poliklinika rejasi kechikadi; qoʻshimcha tayyor karavotlar bor demay, bu boʻshliqni qayd eting."
-        }
-      }
-    },
-    "briefing": {
-      "options": {
-        "transparent": {
-          "label": "Maʼlum va nomaʼlumni eʼlon qilish",
-          "description": "Haqiqiy roʻyxat, qondirilmagan soʻrovlar va keyingi xabar vaqtini ayting. Internet bilan birga radio va tarjima qilingan bosma eʼlonlardan foydalaning."
+        "1": {
+          "text": "Uch hafta davomida shaharga bu kasallik odamdan odamga yuqmaydi deb aytiladi. Shifoxonalar toʻlib ketadi, shifokor va hamshiralarning oʻzlari kasal boʻla boshlaydi.",
+          "speaker": "Solnoma"
         },
-        "certainty": {
-          "label": "Barcha soʻrovlar bajarilishini vaʼda qilish",
-          "description": "Tinchlantiruvchi sarlavha, ammo keyingi mashina tasdiqlanmagan. Vaʼda bilan roʻyxat oʻrtasidagi tafovutga javob berishingiz kerak boʻladi."
+        "2": {
+          "text": "Yigirmanchi yanvarda hukumat haqiqatni tan oladi. Uch kundan keyin Uxan yopiladi. Bu paytga kelib besh million odam bayram uchun shahardan chiqib ketgan boʻladi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Li Venlyan virusni bemoridan yuqtirib oladi va yettinchi fevralda oʻttiz uch yoshida vafot etadi. Oʻlimidan sal oldin u muxbirga sogʻlom jamiyatda bittadan ortiq ovoz boʻlishi kerak, degan edi.",
+          "speaker": "Solnoma"
         }
       },
-      "title": "22:00 · Ommaviy axborot",
-      "prompt": "Mikrofon yoqilgan. Nimani rost vaʼda qila olasiz?"
+      "place": {
+        "title": "Uxan",
+        "subtitle": "2020-yil yanvar"
+      }
     },
-    "correction": {
-      "options": {
-        "correct": {
-          "label": "Vaʼdani omma oldida tuzatish",
-          "description": "Xatoni tan oling, kamchiliklarni eʼlon qiling va keyingi xabar vaqtini belgilang. Tuzatish foydali, lekin oldingi vaʼdani oʻchirmaydi."
-        },
-        "silent": {
-          "label": "Sarlavhani oʻzgarishsiz qoldirish",
-          "description": "Bu kecha qiyin tuzatishdan qoching. Aholida joʻnatish hisoboti tasdiqlamaydigan kafolat qoladi."
-        }
-      },
-      "title": "23:00 · Qoʻngʻiroq qiluvchi vaʼdani soʻroq qiladi",
-      "prompt": "Keyingi mashina qachon kelishi hali nomaʼlum. Endi tinglovchilarga nima deysiz?"
-    },
-    "handover": {
+    "warn-outcome": {
       "narration": {
         "0": {
-          "speaker": "00:00",
-          "text": "Daftarni stolning narigi tomoniga uzatasiz. Ishni qabul qilgan xodim qutilar qayerga ketganini, poliklinikada kim navbatchiligini va aholiga nima deyilganini bilib oladi."
+          "text": "Tong otguncha xabaringiz Xitoyning barcha shifoxonalariga, kechga borib esa dunyo gazetalariga yetib boradi. Direktor Chjao sizni ishdan chetlatadi, lekin ogohlantirishni endi qaytarib olib boʻlmaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Butun dunyo kuzatib turgani uchun shahar harakatga keladi. Bozor yopiladi, ziyofatlar bekor qilinadi, Uxandan chiqish esa bizning tariximizdagidan uch hafta oldin toʻxtatiladi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Keyinchalik olimlar oʻsha uch haftaning qadrini hisoblab chiqishdi. Shuncha erta harakat qilinganida, Xitoydagi ilk kasallanishlar har yuztadan toʻqson beshtaga kamaygan boʻlar edi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Uxan",
+        "subtitle": "2020-yil yanvar"
+      }
+    },
+    "europe-intro": {
+      "narration": {
+        "0": {
+          "text": "Virus oʻzi haqidagi xabardan tezroq tarqaladi. Martga kelib u yuzdan ortiq mamlakatga yetib boradi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Shimoliy Italiyada shifoxonalarda avval oʻrinlar, keyin sunʼiy nafas apparatlari tugaydi. Bergamoda tobutlarni tunda harbiy yuk mashinalari olib ketadi, chunki shahar marhumlarini dafn etishga ulgurmay qoladi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Xitoy virus bilan allaqachon kurashgan shifokorlarini yordamga yubordi. Siz ulardan birisiz, bugun esa shu mamlakatning Bosh vaziri sizdan maslahat soʻrayapti.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Yevropa poytaxtlaridan biri",
+        "subtitle": "2020-yil mart"
+      }
+    },
+    "explore-city": {
+      "prompt": "Virus bu shaharni qay ahvolga solganini koʻring. Keyin Bosh vazirga maslahatingizni bering.",
+      "hotspots": {
+        "ambulances": {
+          "label": "Tez yordam navbati",
+          "title": "Toʻqqiz soat",
+          "description": "Bu tez yordam mashinalari bemorlarni tushirish uchun toʻqqiz soatdan beri kutyapti, chunki ichkarida boʻsh oʻrin yoʻq. Shifokorlar endi sunʼiy nafas apparati qaysi bemorga berilishini tanlashga majbur."
+        },
+        "rossi": {
+          "label": "Hamshira Elena Rossi",
+          "title": "Hamshira Elena Rossi",
+          "description": "Yigirma kundan beri dam olmay ishlayapman. Kecha bir odamning qulogʻiga telefon tutib turdim, qizi u bilan vidolashib olsin deb. Iltimos, doktor. Hammasini yopinglar deb ayting."
+        },
+        "board": {
+          "label": "Kasallanish tablosi",
+          "title": "Ikki baravar",
+          "description": "Bu yerda kasallanganlar soni har uch kunda ikki baravar koʻpayadi. Bugun ming boʻlsa, toʻqqiz kundan keyin sakkiz ming, oʻn sakkiz kundan keyin oltmish toʻrt ming boʻladi. Shifoxonalarda esa besh ming oʻrin bor."
+        },
+        "marco": {
+          "label": "Markoning qahvaxonasi",
+          "title": "Marko",
+          "description": "Bu qahvaxona otamdan qolgan. Ikki oyga yopsam, undan ayrilaman, sakkiz ofitsiantim esa maoshsiz qoladi. Nahotki bu balo bilan tirikchilikni toʻxtatmay kurashishning iloji boʻlmasa?"
+        },
+        "pm": {
+          "label": "Bosh vazirga maslahat berish",
+          "title": "Bosh vazir",
+          "description": "Doktor, mutaxassislarim bir-biriga zid gap aytyapti, men esa bir soatdan keyin xalqqa murojaat qilishim kerak. Siz bu kasallikni oʻz koʻzingiz bilan koʻrgansiz. Mening oʻrnimda nima qilgan boʻlardingiz?"
         }
       }
     },
-    "manifest": {
-      "prompt": "{{requests}} quti soʻralgan, omborda {{stock}} quti bor. Tungi reja boʻyicha har bir manzilga faqat bittadan quti yetishmaydi. Yukni boshqacha taqsimlash ham mumkin."
+    "lockdown-choice": {
+      "title": "Qaror uchun bir soat",
+      "prompt": "Kasallanganlar har uch kunda ikki baravar koʻpaymoqda, shifoxonalar toʻla. Nima maslahat berasiz?",
+      "options": {
+        "lockdown": {
+          "label": "Hammasini yopish",
+          "description": "Maktablar, doʻkonlar va chegaralarni yopish, shifoxonalar oʻzini oʻnglab olguncha hammani uyda oʻtirishga chaqirish."
+        },
+        "trace": {
+          "label": "Tekshirish va izlash",
+          "description": "Mamlakatni ochiq qoldirish, lekin isitmasi bor har bir kishini tekshirish, u uchrashgan hamma odamni topish va uyda oʻtirgani uchun ularga haq toʻlash."
+        },
+        "open": {
+          "label": "Ochiq qolish",
+          "description": "Keksalar va bemorlarni himoya qilish, qolganlar esa odatdagidek yashayversin. Iqtisodiyot toʻxtamasligi kerak."
+        }
+      }
+    },
+    "lockdown-outcome": {
+      "narration": {
+        "0": {
+          "text": "Ertasi kuni tongda mamlakat yopiq. Koʻchalar boʻm-boʻsh, maktablar jimjit, oilalar bir-biriga derazadan qoʻl silkiydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bu ish beradi. Bir oy ichida yangi kasallanishlar soni ikki baravar, keyin yana ikki baravar kamayadi. Shifoxonalar bardosh beradi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Ammo buning bahosi qimmat. Millionlab odam ishidan ayriladi, bolalar oylab maktabdan qoladi, koʻp keksalar umrining soʻnggi haftalarini yolgʻiz oʻtkazadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "trace-outcome": {
+      "narration": {
+        "0": {
+          "text": "Mamlakat ochiq qoladi va butun bir tekshiruvchilar qoʻshini ishga kirishadi. Isitmasi bor har bir kishi oʻsha kuniyoq tekshiriladi, u uchrashgan odamlarning hammasiga qorongʻi tushmasdan qoʻngʻiroq qilinadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bizning tariximizda Janubiy Koreya aynan shunday qilgan. U umummilliy karantin eʼlon qilmagan va birinchi yilda mingdan kam odamini yoʻqotgan.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Bu usul faqat tekshiruv erta boshlansa va odamlar qoʻngʻiroq qilganlarga ishonsa ish beradi. Bu yerda esa kech boshlandi. Epidemiya sekinlashadi, lekin toʻxtamaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "open-outcome": {
+      "narration": {
+        "0": {
+          "text": "Qahvaxonalar odamga toʻla, uch hafta davomida Bosh vazirning qarori dono koʻrinadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Keyin ikki baravar koʻpayish oʻz ishini qiladi. Bemorlar oʻrinlardan oʻn baravar koʻp keladi, odamlar uyida oʻla boshlaydi: virusdan ham, shifoxonalar endi davolay olmay qolgan boshqa dardlardan ham.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Oxir-oqibat koʻchalar baribir boʻshaydi, bu safar qoʻrquvdan. Mamlakat asrab qolmoqchi boʻlgan hayotlardan ham, iqtisodiyotdan ham ayriladi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "vaccine-intro": {
+      "narration": {
+        "0": {
+          "text": "2020-yil oʻn birinchi yanvarda xitoylik olimlar virusning genetik kodini butun dunyo oʻqishi uchun eʼlon qilishdi. Ikki kundan keyin vaksinaning loyihasi tayyor boʻldi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Uni sinovdan oʻtkazishga yilning qolgan qismi ketdi. Bungacha eng tez yaratilgan vaksinaga toʻrt yil kerak boʻlgan edi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Mana, ilk dozalar tayyor, yer yuzidagi har bir mamlakat ularni darhol olmoqchi. Jahon sogʻliqni saqlash tashkiloti sizdan kim birinchi olishi haqida maslahat soʻradi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Vaksina zavodi",
+        "subtitle": "2020-yil dekabr"
+      }
+    },
+    "explore-depot": {
+      "prompt": "Vaksina qanday tayyorlanishini va uni kimlar kutayotganini bilib oling. Keyin yuklash maydonchasida qaror qiling.",
+      "hotspots": {
+        "line": {
+          "label": "Quyish liniyasi",
+          "title": "Mikrob emas, xabar",
+          "description": "Har bir flakonda mRNK degan molekulaga yozilgan qisqa xabar bor. U hujayralaringizga virusni tanishni oʻrgatadi. Bungacha hech bir vaksina shu tarzda ishlamagan."
+        },
+        "freezers": {
+          "label": "Muzlatkichlar",
+          "title": "Yetmish daraja sovuq",
+          "description": "Dozalarni yetmish daraja sovuqda saqlash kerak, bu Antarktida qishidan ham sovuq. Boy mamlakatlar bunday muzlatkichlarni qura oladi. Koʻp qishloqlarda esa hatto elektr ham yoʻq."
+        },
+        "nkosi": {
+          "label": "Doktor Tabo Nkosi",
+          "title": "Doktor Tabo Nkosi",
+          "description": "Bu vaksinani sinashda mening mamlakatim ham yordam bergan, doktor. Hamshiralarimiz usiz oʻlib ketyapti. Menga esa ilk dozalarni bir yarim yildan keyin sotib olishingiz mumkin, deyishyapti."
+        },
+        "whitman": {
+          "label": "Kler Uitmen",
+          "title": "Kler Uitmen",
+          "description": "Biz natija bermasligi ham mumkin boʻlgan ishga ikki milliard dollar sarfladik. Oldindan pul toʻlagan mamlakatlar birinchi oladi. Bu ochkoʻzlik emas, doktor. Bu zavod faqat shuning uchun bor."
+        },
+        "dock": {
+          "label": "Yuklash maydonchasi",
+          "title": "Ilk million doza",
+          "description": "Ilk million doza qadoqlangan, yoʻlga chiqishni kutyapti. Yuk mashinalari qoida qayerga buyursa, oʻsha yerga boradi, bugun esa siz oʻsha qoidalarni yozishga yordam berasiz."
+        }
+      }
+    },
+    "vaccine-choice": {
+      "title": "Kim birinchi oladi?",
+      "prompt": "Dozalar hammaga yetmaydi. Dunyo ularni qanday taqsimlashi kerak?",
+      "options": {
+        "protect": {
+          "label": "Avval pul toʻlaganlarga",
+          "description": "Shartnomalarga amal qilish. Oldindan pul toʻlagan mamlakatlar butun aholisini emlaydi, qolgan dunyo navbatini kutadi."
+        },
+        "waive": {
+          "label": "Retseptni ulashish",
+          "description": "Patentlarni toʻxtatib turish va har bir qitʼadagi zavodlarga vaksina tayyorlashni oʻrgatish. Har bir mamlakatda avval shifokorlar, hamshiralar va keksalar emlanadi."
+        }
+      }
+    },
+    "protect-outcome": {
+      "narration": {
+        "0": {
+          "text": "Boy mamlakatlar bir necha oy ichida aholisini emlab boʻladi, u yerda hayot iziga tusha boshlaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bir yildan keyin eng qashshoq mamlakatlarda har oʻn kishidan bittasi ham hali birorta doza olmagan boʻladi. Virus u yerda tarqalishda davom etadi, har bir yangi yuqish esa unga oʻzgarish uchun yana bir imkon beradi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "2021-yil noyabrda Afrika janubida yangi variant, Omikron ilk bor aniqlanadi. Bir necha hafta ichida u hamma yoqqa tarqaladi va emlanganlarga ham yuqadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "waive-outcome": {
+      "narration": {
+        "0": {
+          "text": "Patentlar toʻxtatib turiladi. Muhandislar Hindiston, Janubiy Afrika va Braziliyadagi zavodlarga vaksina tayyorlashni oʻrgatgani uchib ketadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ish tarafdorlar umid qilganidan sekinroq boradi. Retsept hali zavod emas, yangi korxonalar ilk mahsulotini bergunicha toʻqqiz oy oʻtadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Ammo 2021-yil oxiriga kelib har bir mamlakatning shifokor va hamshiralari himoyalangan, virusning yashirinadigan joyi esa ancha kamaygan boʻladi.",
+          "speaker": "Solnoma"
+        }
+      }
     }
   },
+  "characters": {
+    "linmei": {
+      "name": "Doktor Lin Mey",
+      "role": "Uxan markaziy shifoxonasining shoshilinch yordam shifokori"
+    },
+    "chen": {
+      "name": "Hamshira Chen Jin",
+      "role": "Shoshilinch yordam boʻlimining katta hamshirasi"
+    },
+    "zhao": {
+      "name": "Direktor Chjao",
+      "role": "Shifoxonaning intizom boʻlimi"
+    },
+    "pm": {
+      "name": "Bosh vazir",
+      "role": "Hukumat rahbari"
+    },
+    "rossi": {
+      "name": "Hamshira Elena Rossi",
+      "role": "Reanimatsiya hamshirasi"
+    },
+    "marco": {
+      "name": "Marko",
+      "role": "Qahvaxona egasi"
+    },
+    "nkosi": {
+      "name": "Doktor Tabo Nkosi",
+      "role": "Afrika janubidan kelgan sogʻliqni saqlash vakili"
+    },
+    "whitman": {
+      "name": "Kler Uitmen",
+      "role": "Vaksina ishlab chiqaruvchi kompaniya rahbari"
+    }
+  },
+  "title": "Ogohlantirish",
+  "era": "Uxan · 2019",
   "endings": {
-    "shared": {
-      "title": "Keyingi navbat nimadan boshlashni biladi",
-      "subtitle": "Har bir manzil oʻz ulushini oldi. Poliklinikada navbatchilar tayin, aholi esa qaysi soʻrovlar hali qondirilmaganini biladi.",
+    "contained": {
+      "title": "Boʻlmagan epidemiya",
+      "subtitle": "Ogohlantirish eshitildi · virus Uxanda toʻxtatildi",
       "epilogue": {
         "0": {
-          "text": "Yana yuk yetkazish kerak. Ishni qabul qilgan xodim nimadan boshlashni va aholi nimani kutayotganini biladi."
+          "text": "Epidemiya 2020-yil bahorida bir necha ming oʻlim bilan tugaydi, ularning deyarli hammasi bitta viloyatda. Dunyoning koʻp qismi «koronavirus» soʻzini umuman eshitmaydi."
+        },
+        "1": {
+          "text": "Lin Mey ishdan chetlatiladi, keyinroq esa shovqinsiz ishiga qaytariladi. Li Venlyan bemorlarining koʻzini davolashda davom etadi."
+        },
+        "2": {
+          "text": "Erta ogohlantirish chindan ham yetarli boʻlarmidi, buni hech kim aniq ayta olmaydi. Aniq bir narsa bor: bizning tariximizda bu hech qachon sinab koʻrilmagan."
         }
       }
     },
-    "trust": {
-      "title": "Joʻnatma vaʼdaga yetmadi",
-      "subtitle": "Ishni qabul qilgan xodimga qondirilmagan soʻrovlar va efirda berilgan vaʼda qoldi.",
+    "hard-lesson": {
+      "title": "Achchiq saboq",
+      "subtitle": "Dahshatli bahor · keyin hamma bilan baham koʻrilgan davo",
       "epilogue": {
         "0": {
-          "text": "Keyingi xabarda aslida qancha yuk ketganini va yangilik qachon boʻlishini aytish kerak."
+          "text": "Ochiq qolgan mamlakat qoʻshnilarining har biridan koʻp odamini dafn etadi. 2020-yil bahorini u yerda boshqa mamlakatlar urushni eslagandek eslashadi."
+        },
+        "1": {
+          "text": "Balki shu sababdandir, u vaksinani ulashish uchun eng baland yangragan ovozga aylanadi. Retsept har bir qitʼaga yetib boradi, pandemiya esa bir yil oldin tugaydi."
+        },
+        "2": {
+          "text": "Elena Rossi bu kunni koʻradi. U bilan yonma-yon ishlaganlarning koʻpi esa koʻrolmaydi."
         }
       }
     },
-    "gap": {
-      "title": "Keyingi navbatga qolgan ishlar",
-      "subtitle": "Ishni qabul qilgan xodim qayerga yuk yoki navbatchi kerakligini koʻra oladi.",
+    "long-plague": {
+      "title": "Uzoq oʻlat",
+      "subtitle": "Karantin ham, ulashish ham yoʻq · virus oʻzgarishda davom etadi",
       "epilogue": {
         "0": {
-          "text": "Hisobotda qaysi manzilga quti bormagani va poliklinika navbatchilari belgilanganmi-yoʻqmi koʻrsatilgan."
+          "text": "Uni sekinlatadigan hech narsa yoʻq, dunyoning koʻp qismi emlanmagan, shu bois virus milliardlab odamga yuqadi. Har bir yuqish yana bir bor tashlangan qurʼa."
+        },
+        "1": {
+          "text": "2022-yilda vaksinalar umuman toʻxtata olmaydigan variant paydo boʻladi. Dunyo hammasini boshidan boshlashga majbur, bu safar u charchagan, qashshoqlashgan va gʻazabnok."
+        },
+        "2": {
+          "text": "Pandemiya oʻn yil davom etadi. Tarixchilar 2021-yilgi vaksina navbatini asrning eng qimmatga tushgan xatosi deb atashadi."
         }
       }
     },
-    "partial": {
-      "title": "Keyingi navbat toʻldira oladigan reja",
-      "subtitle": "Hisobotda qaysi manzilga tungi rejadagidan kam yuk ketgani koʻrsatilgan.",
+    "careful-country": {
+      "title": "Ehtiyotkor mamlakat",
+      "subtitle": "Tekshiruv bir xalqni asraydi · qolgan dunyo kutadi",
       "epilogue": {
         "0": {
-          "text": "Ishni qabul qilgan xodim keyingi mashinani yuklashda shu roʻyxatga qarab ish tutishi mumkin."
+          "text": "Tekshirish va izlash bu mamlakatdagi yoʻqotishlarni kam ushlab turadi, doʻkonlarini uzoq yopishga hech qachon toʻgʻri kelmaydi."
+        },
+        "1": {
+          "text": "Ammo vaksinalar baribir avval pul toʻlagan mamlakatlarga ketadi. 2021-yilda Omikron chetdan kirib keladi va hech qanday izlash unga yetib ololmaydi."
+        },
+        "2": {
+          "text": "Mamlakat bu sinovdan koʻpchilikdan yaxshiroq chiqadi. U yana bir narsani ham tushunib oladi: bir joyda yengilgan, boshqa joyda oʻz holiga tashlab qoʻyilgan virus albatta qaytib keladi."
+        }
+      }
+    },
+    "peoples-vaccine": {
+      "title": "Xalq vaksinasi",
+      "subtitle": "Retsept butun dunyo bilan baham koʻrildi",
+      "epilogue": {
+        "0": {
+          "text": "2022-yilga kelib vaksina zavodlari har bir qitʼada ishlab turadi, pandemiya esa bizning tariximizdagidan taxminan bir yil oldin tugaydi."
+        },
+        "1": {
+          "text": "Kompaniyalar kamroq daromad oladi, ayrim sarmoyadorlar keyingi vaksina uchun hech kim pul tikmaydi deb ogohlantiradi. Hukumatlar bunga javoban tadqiqotlarni oʻzlari moliyalashtiradi."
+        },
+        "2": {
+          "text": "Keyingi yangi virus paydo boʻlganida, unga qarshi vaksina retsepti bir hafta ichida eʼlon qilinadi va oʻttizta mamlakat uni oʻzi ishlab chiqara oladi."
+        }
+      }
+    },
+    "our-history": {
+      "title": "Biz bilgan dunyo",
+      "subtitle": "Sukut, karantinlar va vaksina navbati · oʻz tariximiz",
+      "epilogue": {
+        "0": {
+          "text": "Bu taxminan siz yashayotgan dunyoning oʻzi. Yetti million oʻlim qayd etilgan, haqiqiy son esa yigirma milliondan ham koʻp boʻlsa kerak."
+        },
+        "1": {
+          "text": "Vaksinalar tarixda eng tez yaratilgani boʻldi va birinchi yilining oʻzida taxminan oʻn toʻrt million hayotni saqlab qoldi. Ammo ular shu qadar notekis taqsimlandiki, virus qayta-qayta oʻzgarishga ulgurdi."
+        },
+        "2": {
+          "text": "2020-yilda Xitoy hukumati Li Venlyanni rasman oqladi. Odamlar uning soʻnggi yozuvi ostida hanuz har kuni xabar qoldiradi."
         }
       }
     }

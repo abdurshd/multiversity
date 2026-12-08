@@ -1,231 +1,459 @@
 {
-  "title": "The Night Shift",
-  "era": "31 March 2020",
-  "ui": {
-    "disclaimer": "An invented coordination exercise, not an epidemiological forecast or medical advice. All local people, reports, quantities, trade-offs and outcomes are fictional.",
-    "intro": "Coordinate deliveries, staffing and public updates for one night in a district under pressure.",
-    "start": "Begin night shift",
-    "next": "Continue",
-    "close": "Close report",
-    "reviewed": "Reviewed",
-    "dispatch": "Open dispatch manifest",
-    "confirm": "Seal shipment",
-    "hospital": "District hospital",
-    "clinic": "Neighborhood clinic",
-    "outreach": "Community delivery",
-    "add": "Add one crate",
-    "remove": "Remove one crate",
-    "receipt": "Your handover record",
-    "replay": "Start a new shift",
-    "exit": "Exit",
-    "sources": "Historical context and limits",
-    "sourceTimeline": "WHO: pandemic chronology",
-    "sourceServices": "WHO: essential services, 30 March 2020",
-    "sourceTrust": "WHO: public communication, 19 March 2020",
-    "fallback": "3D is unavailable on this device. The complete decision exercise remains playable below.",
-    "view": "Scene",
-    "overview": "Reset view",
-    "language": "Language",
-    "inspectTitle": "Reports from the district",
-    "shipmentTitle": "Six crates. Three destinations.",
-    "requestAndTarget": "Requested {{requested}} · Target {{target}}",
-    "short": "Unmet {{amount}}",
-    "surplus": "{{amount}} over the request",
-    "unassigned": "{{amount}} unassigned",
-    "midnightDate": "1 April 2020",
-    "sceneTitles": {
-      "arrival": "The district after dark",
-      "loading": "The crates go out",
-      "handover": "The midnight handover"
-    },
-    "destination": "Destination",
-    "requested": "Asked",
-    "target": "Target",
-    "sent": "Sent",
-    "unmet": "Unmet",
-    "shortNames": {
-      "hospital": "Hospital",
-      "clinic": "Clinic",
-      "outreach": "Outreach"
-    },
-    "noDelivery": "No crates sent",
-    "belowTarget": "Below the night plan",
-    "staffing": "Clinic staffing",
-    "rosterKept": "The clinic has a team for the next shift.",
-    "rosterDeferred": "The clinic still needs a roster for the next shift.",
-    "publicRecord": "Public record",
-    "promiseVsDelivery": "The guarantee covered all {{requested}} requested crates. The van took {{sent}} and {{unmet}} are still needed.",
-    "publicCorrection": "The public correction acknowledged {{unmet}} crates still needed.",
-    "publicFacts": "The update reported {{sent}} crates sent and {{unmet}} still needed.",
-    "callNone": "“We asked for {{requested}} crates. None are on the van. What do I tell the people waiting?”",
-    "callShort": "“We asked for {{requested}} crates. You’ve sent {{sent}}. When do we get the rest?”",
-    "callers": {
-      "hospital": "Hospital night lead",
-      "clinic": "Clinic coordinator",
-      "outreach": "Community delivery volunteer"
-    },
-    "commit": {
-      "roster": "Confirm the roster",
-      "briefing": "Go on air",
-      "correction": "Confirm the response"
-    },
-    "board": {
-      "roster": "Next shift",
-      "pending": "Roster pending",
-      "covered": "Clinic roster set",
-      "deferred": "Clinic roster deferred",
-      "ward": "Ward",
-      "clinic": "Clinic",
-      "dispatch": "Dispatch",
-      "ready": "Ready to load",
-      "loading": "Loading",
-      "loaded": "Ready to leave",
-      "air": "On air",
-      "call": "Incoming call",
-      "promise": "All requests guaranteed",
-      "unconfirmed": "Next truck unconfirmed",
-      "facts": "Dispatch confirmed",
-      "update": "Next update",
-      "request": "Requested",
-      "missing": "Still needed",
-      "corrected": "Correction issued",
-      "log": "Night shift log",
-      "delivery": "Crates sent",
-      "handoff": "Shift received",
-      "bulletin": "Public bulletin",
-      "correctionReady": "Correction ready",
-      "stopsNotServed": "Stops without crates"
-    }
-  },
   "beats": {
-    "arrival": {
+    "intro": {
       "narration": {
         "0": {
-          "speaker": "Historical context",
-          "text": "WHO characterized COVID-19 as a pandemic on 11 March 2020. On 30 March it called for maintaining essential health services alongside the response."
+          "text": "Wuhan, China, a city of eleven million people. It is the last week of December 2019, and the emergency ward is filling with patients who cannot breathe.",
+          "speaker": "The Chronicle"
         },
         "1": {
-          "speaker": "18:00",
-          "text": "Rain beads on the ward windows. A hospital, a neighborhood clinic and residents without transport are waiting. You have one night to get supplies out and tell people what they can count on."
+          "text": "Their lungs look alike on every scan, and no medicine helps. Several of them worked at the same seafood market.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "This afternoon a laboratory report reached the hospital. One line on it has been circled in red: SARS coronavirus.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "You are Dr Lin Mei, an emergency doctor here. Lin Mei is invented. Everything she is about to see really happened.",
+          "speaker": "The Chronicle"
         }
+      },
+      "place": {
+        "title": "Wuhan Central Hospital",
+        "subtitle": "30 December 2019"
       }
     },
-    "reports": {
-      "prompt": "Read any of the three reports, or go straight to the dispatch manifest.",
+    "explore-hospital": {
+      "prompt": "Look around your ward. Then sit down at your desk and decide what to do with what you know.",
       "hotspots": {
-        "ward": {
-          "label": "Hospital desk",
-          "title": "A bed is not a staffed service",
-          "description": "The ward asks for four crates. Its night lead is short on staff and asks you to keep a named team on the roster. Supplies alone will leave some beds idle."
+        "report": {
+          "label": "The Lab Report",
+          "title": "Circled in Red",
+          "description": "The report says \"SARS coronavirus\". SARS killed almost eight hundred people in 2003. If this is a new cousin of that virus, it can pass from one person to the next."
         },
-        "ledger": {
-          "label": "Clinic ledger",
-          "title": "Care beyond the outbreak",
-          "description": "The clinic asks for three crates. It already has patients booked for tomorrow. Moving the whole team to the hospital would leave those appointments uncovered."
+        "beds": {
+          "label": "The Isolation Beds",
+          "title": "Seven Patients",
+          "description": "Seven patients have the same pneumonia. Most of them worked at the Huanan seafood market. But one is the mother of a market worker, and she has never set foot there."
         },
-        "radio": {
-          "label": "Community radio",
-          "title": "Who cannot reach the queue?",
-          "description": "Volunteers ask for two crates for residents without transport. Some households only hear news on the radio. Listeners have heard that every delivery is guaranteed, but nobody has confirmed the next truck."
+        "chat": {
+          "label": "The Doctors' Chat",
+          "title": "A Warning to Friends",
+          "description": "An eye doctor at this hospital, Li Wenliang, has just written to his old classmates: seven cases like SARS, tell your families to take care. Within hours his message is all over the internet."
+        },
+        "chen": {
+          "label": "Nurse Chen Jing",
+          "title": "Nurse Chen Jing",
+          "description": "Dr Lin, two of our nurses went home with a fever today. We are wearing the same thin masks we wear for a cold. Should I tell the others to be afraid?"
+        },
+        "zhao": {
+          "label": "Director Zhao",
+          "title": "Director Zhao",
+          "description": "Doctor, the city health commission has given an order. Nobody may share information about this illness without permission. Do not start a panic before the holiday."
+        },
+        "desk": {
+          "label": "Sit Down at Your Desk",
+          "title": "What You Know",
+          "description": "In this city forty thousand families are preparing a holiday banquet, and millions more are packing to travel for the New Year. You know something that they do not."
         }
       }
     },
-    "loading": {
+    "warning-choice": {
+      "title": "What you know",
+      "prompt": "You have seen the report and the patients. The order is to say nothing. What do you do?",
+      "options": {
+        "silence": {
+          "label": "Obey the Order",
+          "description": "Treat your patients, protect your staff as well as you can, and leave the announcement to the authorities."
+        },
+        "warn": {
+          "label": "Sound the Alarm",
+          "description": "Send the report to every hospital in the city and to the press tonight, under your own name."
+        }
+      }
+    },
+    "silence-outcome": {
       "narration": {
         "0": {
-          "speaker": "20:00",
-          "text": "The crew rolls the last crates into the van. The clinic calls while they work. Tomorrow’s roster is still blank."
-        }
-      }
-    },
-    "roster": {
-      "title": "21:00 · Service continuity",
-      "prompt": "How will you plan the next shift?",
-      "options": {
-        "continuity": {
-          "label": "Protect essential-service staff",
-          "description": "Keep a named clinic roster and request additional support. The hospital does not get every available worker tonight."
+          "text": "In the first days of January the police announce that eight people have been punished for spreading rumours. Li Wenliang is made to sign a statement saying that he lied.",
+          "speaker": "The Chronicle"
         },
-        "surge": {
-          "label": "Concentrate the available team",
-          "description": "Move the planning team toward the hospital. The clinic’s continuity plan is deferred; record that gap rather than claiming extra staffed beds."
-        }
-      }
-    },
-    "briefing": {
-      "options": {
-        "transparent": {
-          "label": "Publish what is known and unknown",
-          "description": "Share the actual manifest, the unfilled requests and a next update time. Use radio and translated print notices as well as online channels."
+        "1": {
+          "text": "For three weeks the city is told that the illness does not spread between people. The hospitals fill up, and doctors and nurses begin to fall sick.",
+          "speaker": "The Chronicle"
         },
-        "certainty": {
-          "label": "Promise that all requests will be met",
-          "description": "A reassuring headline, but the next truck is unconfirmed. You will need to face the mismatch between the promise and the manifest."
+        "2": {
+          "text": "On the twentieth of January the government admits the truth. Three days later Wuhan is sealed off. By then five million people have already left for the holiday.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Li Wenliang catches the virus from a patient and dies on the seventh of February, aged thirty-three. Shortly before, he told a reporter that a healthy society should have more than one voice.",
+          "speaker": "The Chronicle"
         }
       },
-      "title": "22:00 · The public briefing",
-      "prompt": "The microphone is live. What can you honestly promise?"
+      "place": {
+        "title": "Wuhan",
+        "subtitle": "January 2020"
+      }
     },
-    "correction": {
-      "options": {
-        "correct": {
-          "label": "Correct the promise publicly",
-          "description": "Name the mistake, publish the gaps and set a new update time. The correction is useful, but does not erase the earlier promise."
-        },
-        "silent": {
-          "label": "Leave the headline unchanged",
-          "description": "Avoid a difficult correction tonight. Residents still have a guarantee that the dispatch record cannot support."
-        }
-      },
-      "title": "23:00 · A caller challenges the promise",
-      "prompt": "The next truck is still unconfirmed. What do you tell listeners now?"
-    },
-    "handover": {
+    "warn-outcome": {
       "narration": {
         "0": {
-          "speaker": "00:00",
-          "text": "You slide the notebook across the desk. The next coordinator can see where the crates went, who is staffing the clinic and what you told the district."
+          "text": "By morning your message has reached every hospital in China, and by night the newspapers of the world. Director Zhao suspends you, but the warning cannot be taken back.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "With the whole world watching, the city acts. The market is closed, the banquets are cancelled, and travel out of Wuhan stops three weeks sooner than it did in our history.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Researchers later worked out what those three weeks were worth. Acting that much sooner could have cut the early cases in China by ninety-five in every hundred.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Wuhan",
+        "subtitle": "January 2020"
+      }
+    },
+    "europe-intro": {
+      "narration": {
+        "0": {
+          "text": "The virus travels faster than the news about it. By March it is in more than a hundred countries.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "In northern Italy the hospitals run out of beds, and then of ventilators. In Bergamo army trucks carry the coffins away at night, because the city can no longer bury its dead.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "China has sent doctors who have already fought the virus to help. You are one of them, and today the Prime Minister of this country wants your advice.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "A European Capital",
+        "subtitle": "March 2020"
+      }
+    },
+    "explore-city": {
+      "prompt": "See what the virus has done to this city. Then give the Prime Minister your advice.",
+      "hotspots": {
+        "ambulances": {
+          "label": "The Ambulance Queue",
+          "title": "Nine Hours",
+          "description": "These ambulances have waited nine hours to unload, because there is no free bed inside. The doctors are now choosing which patients get a ventilator."
+        },
+        "rossi": {
+          "label": "Nurse Elena Rossi",
+          "title": "Nurse Elena Rossi",
+          "description": "I have worked twenty days without a day off. Yesterday I held a phone to a man's ear so that his daughter could say goodbye. Please, Doctor. Tell them to close everything."
+        },
+        "board": {
+          "label": "The Case Board",
+          "title": "Doubling",
+          "description": "The number of cases here doubles every three days. A thousand today means eight thousand in nine days and sixty-four thousand in eighteen. The hospitals have room for five thousand."
+        },
+        "marco": {
+          "label": "Marco's Café",
+          "title": "Marco",
+          "description": "This café was my father's. If I close for two months I lose it, and my eight waiters lose their wages. Is there no way to fight this thing that lets us live?"
+        },
+        "pm": {
+          "label": "Advise the Prime Minister",
+          "title": "The Prime Minister",
+          "description": "Doctor, my experts disagree with each other, and I must speak to the nation in an hour. You have seen this illness with your own eyes. What would you do?"
         }
       }
     },
-    "manifest": {
-      "prompt": "{{stock}} crates are available for {{requests}} requested. The night plan aims to leave each destination just one crate short. You can also send a different split."
+    "lockdown-choice": {
+      "title": "One hour to decide",
+      "prompt": "Cases double every three days and the hospitals are full. What do you advise?",
+      "options": {
+        "lockdown": {
+          "label": "Close Everything",
+          "description": "Shut the schools, shops and borders, and tell everyone to stay at home until the hospitals can cope."
+        },
+        "trace": {
+          "label": "Test and Trace",
+          "description": "Keep the country open, but test everyone who has a fever, find everyone they met, and pay them to stay at home."
+        },
+        "open": {
+          "label": "Stay Open",
+          "description": "Shield the old and the sick, and let everyone else carry on. The economy must not stop."
+        }
+      }
+    },
+    "lockdown-outcome": {
+      "narration": {
+        "0": {
+          "text": "By the next morning the country is closed. The streets are empty, the schools are silent, and families wave to each other through their windows.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "It works. Within a month the number of new cases falls by half, and then by half again. The hospitals hold.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "The price is high. Millions lose their work, children lose months of school, and many old people spend their last weeks alone.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "trace-outcome": {
+      "narration": {
+        "0": {
+          "text": "The country stays open, and an army of testers goes to work. Anyone with a fever is tested the same day, and everyone they met is called before nightfall.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "South Korea did exactly this in our history. It never ordered a national lockdown, and in the first year it lost fewer than a thousand people.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "It only works when the testing starts early and people trust the callers. Here it has started late. The outbreak slows, but it does not stop.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "open-outcome": {
+      "narration": {
+        "0": {
+          "text": "The cafés stay full, and for three weeks the Prime Minister's decision looks wise.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Then the doubling catches up. Ten times more patients arrive than there are beds, and people begin to die at home, of the virus and of everything else the hospitals can no longer treat.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "In the end the streets empty anyway, out of fear. The country loses both the lives and the economy it wanted to save.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "vaccine-intro": {
+      "narration": {
+        "0": {
+          "text": "On the eleventh of January 2020 Chinese scientists published the genetic code of the virus for the whole world to read. Two days later the design of a vaccine was finished.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Testing it took the rest of the year. Before this, the fastest vaccine ever made had taken four years.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Now the first doses are ready, and every country on Earth wants them at once. The World Health Organization has asked you to advise on who goes first.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "A Vaccine Plant",
+        "subtitle": "December 2020"
+      }
+    },
+    "explore-depot": {
+      "prompt": "Learn how the vaccine is made and who is waiting for it. Then decide at the loading dock.",
+      "hotspots": {
+        "line": {
+          "label": "The Filling Line",
+          "title": "A Message, Not a Germ",
+          "description": "Each vial holds a short message written in a molecule called mRNA. It teaches your own cells to recognise the virus. No vaccine before this one has worked that way."
+        },
+        "freezers": {
+          "label": "The Freezers",
+          "title": "Seventy Below",
+          "description": "The doses must be kept at seventy degrees below zero, colder than an Antarctic winter. Rich countries can build freezers like these. Many villages do not even have electricity."
+        },
+        "nkosi": {
+          "label": "Dr Thabo Nkosi",
+          "title": "Dr Thabo Nkosi",
+          "description": "My country helped to test this vaccine, Doctor. Our nurses are dying without it. And I am told we may buy our first doses in a year and a half."
+        },
+        "whitman": {
+          "label": "Claire Whitman",
+          "title": "Claire Whitman",
+          "description": "We spent two billion dollars on something that might have failed. The countries that paid in advance go first. That is not greed, Doctor. It is the only reason this factory exists."
+        },
+        "dock": {
+          "label": "The Loading Dock",
+          "title": "The First Million Doses",
+          "description": "The first million doses are packed and waiting. The trucks will go wherever the rules send them, and today you help to write the rules."
+        }
+      }
+    },
+    "vaccine-choice": {
+      "title": "Who goes first?",
+      "prompt": "There are not enough doses for everyone. How should the world share them?",
+      "options": {
+        "protect": {
+          "label": "Paying Countries First",
+          "description": "Honour the contracts. The countries that paid in advance vaccinate their whole population, and the rest of the world waits its turn."
+        },
+        "waive": {
+          "label": "Share the Recipe",
+          "description": "Suspend the patents and teach factories on every continent to make the vaccine. In every country doctors, nurses and the old go first."
+        }
+      }
+    },
+    "protect-outcome": {
+      "narration": {
+        "0": {
+          "text": "The rich countries vaccinate their people within months, and life there begins to return.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "A year later, in the poorest countries, fewer than one person in ten has had a single dose. The virus keeps spreading there, and every new infection gives it another chance to change.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "In November 2021 a new variant, Omicron, is first detected in southern Africa. Within weeks it is everywhere, and it infects the vaccinated too.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "waive-outcome": {
+      "narration": {
+        "0": {
+          "text": "The patents are suspended. Engineers fly out to teach factories in India, South Africa and Brazil to make the vaccine.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "It is slower than its supporters hoped. A recipe is not a factory, and the first new plants need nine months before they deliver.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "But by the end of 2021 the doctors and nurses of every country are protected, and the virus has far fewer places left to hide.",
+          "speaker": "The Chronicle"
+        }
+      }
     }
   },
+  "characters": {
+    "linmei": {
+      "name": "Dr Lin Mei",
+      "role": "Emergency doctor at Wuhan Central Hospital"
+    },
+    "chen": {
+      "name": "Nurse Chen Jing",
+      "role": "Head nurse of the emergency ward"
+    },
+    "zhao": {
+      "name": "Director Zhao",
+      "role": "Hospital discipline office"
+    },
+    "pm": {
+      "name": "The Prime Minister",
+      "role": "Head of the government"
+    },
+    "rossi": {
+      "name": "Nurse Elena Rossi",
+      "role": "Intensive care nurse"
+    },
+    "marco": {
+      "name": "Marco",
+      "role": "Café owner"
+    },
+    "nkosi": {
+      "name": "Dr Thabo Nkosi",
+      "role": "Health delegate from southern Africa"
+    },
+    "whitman": {
+      "name": "Claire Whitman",
+      "role": "Chief executive of the vaccine maker"
+    }
+  },
+  "title": "The Warning",
+  "era": "Wuhan · 2019",
   "endings": {
-    "shared": {
-      "title": "The next shift knows where to start",
-      "subtitle": "Every destination got a share. The clinic has a roster and residents know which requests are still open.",
+    "contained": {
+      "title": "The Outbreak That Wasn't",
+      "subtitle": "The warning is heard · the virus is stopped in Wuhan",
       "epilogue": {
         "0": {
-          "text": "Supplies are still owed. The next coordinator knows where to start and what the public expects."
+          "text": "The outbreak ends in the spring of 2020 with a few thousand deaths, nearly all of them in one province. Most of the world never learns the word \"coronavirus\"."
+        },
+        "1": {
+          "text": "Lin Mei is suspended, and later quietly given her job back. Li Wenliang goes on treating his patients' eyes."
+        },
+        "2": {
+          "text": "Nobody can be certain that an early warning would really have been enough. What is certain is that in our history it was never tried."
         }
       }
     },
-    "trust": {
-      "title": "A guarantee the shipment couldn’t keep",
-      "subtitle": "Your successor inherits unmet requests and a promise still on the air.",
+    "hard-lesson": {
+      "title": "The Hard Lesson",
+      "subtitle": "A terrible spring · then a cure shared with everyone",
       "epilogue": {
         "0": {
-          "text": "The next update needs to tell residents what actually went out and when to check again."
+          "text": "The country that stayed open buries more of its people than any of its neighbours. The spring of 2020 is remembered there the way other countries remember a war."
+        },
+        "1": {
+          "text": "Perhaps because of that, it becomes the loudest voice for sharing the vaccine. The recipe goes to every continent, and the pandemic ends a year early."
+        },
+        "2": {
+          "text": "Elena Rossi lives to see it. Many of the people she worked beside do not."
         }
       }
     },
-    "gap": {
-      "title": "Gaps for the next shift",
-      "subtitle": "The next coordinator can see where deliveries or staffing need attention first.",
+    "long-plague": {
+      "title": "The Long Plague",
+      "subtitle": "No lockdown and no sharing · the virus keeps changing",
       "epilogue": {
         "0": {
-          "text": "The record shows which destinations received nothing and whether the clinic has staff scheduled."
+          "text": "With nothing to slow it down and most of the world unvaccinated, the virus infects billions of people. Every infection is another roll of the dice."
+        },
+        "1": {
+          "text": "In 2022 a variant appears that the vaccines cannot stop at all. The world has to begin again, and this time it is tired, poor and angry."
+        },
+        "2": {
+          "text": "The pandemic lasts ten years. Historians come to call the vaccine queue of 2021 the costliest mistake of the century."
         }
       }
     },
-    "partial": {
-      "title": "A plan the next shift can repair",
-      "subtitle": "The receipt shows where your shipment fell below the night plan.",
+    "careful-country": {
+      "title": "The Careful Country",
+      "subtitle": "Testing saves one nation · the rest of the world waits",
       "epilogue": {
         "0": {
-          "text": "Your successor can use the dispatch record to prioritize the next truck."
+          "text": "Testing and tracing keep this country's losses low, and its shops never have to close for long."
+        },
+        "1": {
+          "text": "But the vaccines still go to the countries that paid first. In 2021 Omicron arrives from abroad, and no amount of tracing can keep up with it."
+        },
+        "2": {
+          "text": "The country comes through better than most. It also learns that a virus beaten in one place and left alone in another always comes back."
+        }
+      }
+    },
+    "peoples-vaccine": {
+      "title": "The People's Vaccine",
+      "subtitle": "The recipe is shared with the world",
+      "epilogue": {
+        "0": {
+          "text": "By 2022 vaccine factories are running on every continent, and the pandemic ends about a year sooner than it did in our history."
+        },
+        "1": {
+          "text": "The companies earn less, and some investors warn that nobody will pay for the next vaccine. Governments answer by funding the research themselves."
+        },
+        "2": {
+          "text": "When the next new virus appears, the recipe for its vaccine is published within a week, and thirty countries are able to make it."
+        }
+      }
+    },
+    "our-history": {
+      "title": "The World We Know",
+      "subtitle": "Silence, lockdowns and a queue for vaccines · our own history",
+      "epilogue": {
+        "0": {
+          "text": "This is, more or less, the world you live in. Seven million deaths were counted, and the real number is probably more than twenty million."
+        },
+        "1": {
+          "text": "The vaccines were the fastest ever made, and in their first year they saved an estimated fourteen million lives. They were also shared so unequally that the virus had time to change again and again."
+        },
+        "2": {
+          "text": "In 2020 the Chinese government officially cleared Li Wenliang's name. People still leave messages under his last post every day."
         }
       }
     }
