@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { sound } from '../audio/sound';
 import { useCurrentBeat, useExperience } from '../store';
 import type { Beat, EndingDef, ExperienceScript } from '../types';
+import { useNarrate } from './useNarrate';
 import './lenin.css';
 
 export function LeninCouncil() {
@@ -36,6 +37,8 @@ function CouncilSheet({ beat }: { beat: Extract<Beat, { kind: 'explore' | 'choic
     const hotspot = beat.kind === 'explore' ? beat.hotspots.find((spot) => spot.id === active) : undefined;
     const option = beat.kind === 'choice' ? beat.options.find((item) => item.id === selected) : undefined;
     const next = hotspot?.advancesTo;
+    useNarrate(hotspot?.description ?? (option ? `${option.label}. ${option.description}` : beat.kind === 'choice' ? beat.prompt : undefined),
+        hotspot?.speaker);
     const title = beat.kind === 'explore' ? t('ui.places') : beat.title;
     const choose = () => {
         const state = useExperience.getState();
@@ -132,6 +135,7 @@ function Narration({ beat }: { beat: Extract<Beat, { kind: 'cinematic' }> }) {
     const index = useExperience((s) => s.narrationIndex);
     const heading = useRef<HTMLHeadingElement>(null);
     const closing = beat.id === 'reflection';
+    useNarrate(beat.narration[index]?.text, beat.narration[index]?.speaker);
     useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [beat.id]);
     return <section className="lenin-council lenin-narration" aria-labelledby="lenin-caption-title">
         <div className="lenin-panel">
