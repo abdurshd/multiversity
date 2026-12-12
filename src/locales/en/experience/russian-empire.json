@@ -112,5 +112,35 @@
         }
       ]
     }
+  },
+  "dispatch": {
+    "charter": {
+      "destination": "Senate Square",
+      "text": "The courier carries a signed charter into the snow. The delegates have put limits on the next sovereign in writing."
+    },
+    "truce": {
+      "destination": "The regiments",
+      "text": "The soldiers can go home tonight. The succession papers still carry two conflicting claims."
+    },
+    "suppression": {
+      "destination": "The palace",
+      "text": "The palace receives an oath of loyalty. The petitioners leave the square without a hearing."
+    }
+  },
+  "street": {
+    "name": "Pavel · copyist",
+    "place": "Senate Square",
+    "voice": {
+      "first": "My father cannot leave his village without permission. Will anyone here speak for him?",
+      "middle": "I have brought a copy for the village.",
+      "safe": "Father read the charter aloud. This time the village could send a delegate.",
+      "cost": "The square is quiet. Father still needs a pass.",
+      "loss": "My petition is under the snow. I go home empty-handed."
+    },
+    "notes": {
+      "charter": "Petition · The village needs a voice as well as a promise of freedom.",
+      "truce": "Pavel · Sending the men home buys time but settles no rights.",
+      "suppression": "Seals · The officers alone cannot bind the village."
+    }
   }
 }

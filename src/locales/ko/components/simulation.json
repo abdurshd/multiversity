@@ -1,4 +1,13 @@
 {
+  "atlas": {
+    "imagined": "가상 시나리오 · 대략적인 위치",
+    "expand": "지도 확대",
+    "close": "확대 지도 닫기",
+    "legend": "대략적인 전선 · 게임 내 병력",
+    "follow": "전투 자동 추적",
+    "descend": "전장으로 이동",
+    "routes": "주요 경로 개략도"
+  },
   "controls": {
     "play": "재생",
     "pause": "일시정지",
@@ -150,6 +159,8 @@
     "dyson-swarm": "다이슨 군집"
   },
   "nodes": {
+    "alexandria": "알렉산드리아",
+    "cairo": "카이로",
     "samarkand": "사마르칸트",
     "herat": "헤라트",
     "tabriz": "타브리즈",

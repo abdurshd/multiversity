@@ -2,6 +2,7 @@
   "title": "Timeline Not Found",
   "description": "This timeline is not yet available.",
   "buttons": {
+    "campaign": "Strategy map",
     "back_to_chapters": "Back to Chapters",
     "back_to_chapter": "Back to Chapter",
     "compare_timelines": "Compare Timelines",

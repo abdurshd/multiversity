@@ -703,5 +703,48 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "speed-away": {
+      "destination": "Frans Iosif koʻchasi",
+      "text": "Mashina burilishdan oʻtdi. Adashib burilgan haydovchi ikki jonni asrab qoldi. Vena hali Bolqondagi inqirozni hal qilishi kerak."
+    },
+    "reverse": {
+      "destination": "Sohil yoʻli",
+      "text": "Haydovchi daryo boʻyidagi yoʻlga qaytmoqchi. Avtoulovlar bir zumga toʻxtab qoladi."
+    }
+  },
+  "street": {
+    "name": "Amir · tramvay chiptachisi",
+    "place": "Sarayevo",
+    "voice": {
+      "first": "Oʻgʻlim koʻprikda. Burilishdan koʻzingni uzma, dedim.",
+      "middle": "Yigitlar tramvayga harbiy kiyimda chiqadi. Faqat borishga chipta olishadi.",
+      "safe": "Yoʻnalishimda endi oʻgʻlim ishlaydi. Men bepul yuraman.",
+      "cost": "Oʻgʻlim oqsoqlanib qaytdi. Ertalabki smenada birga ishlaymiz.",
+      "loss": "Oʻgʻlimning chiptasi hamon choʻntagimda. U qaytmadi."
+    },
+    "notes": {
+      "speed-away": "Yoʻl varaqasi · Yangi yoʻl sohil boʻylab ketadi.",
+      "reverse": "Amir · Haydovchida hali eski yoʻriqnoma bor.",
+      "blank-cheque": "Telegramma · Vena shartsiz kafolat istayapti.",
+      "halt-in-belgrade": "Amir · Gazetalar hali ham vositachilik haqida yozyapti.",
+      "wheel": "Otkritka · Yigitlar haftalab yoʻl yurdi.",
+      "encircle": "Amir · Yana uzoq yurish, yana boʻsh oʻrindiqlar.",
+      "send": "Telegramma · Meksikadan tavakkal qilishni soʻrashyapti.",
+      "cancel": "Amir · Xatlarimizni allaqachon oʻqishyapti.",
+      "accept": "Ariza · Oilalar poyezdlar qaytishini kutyapti.",
+      "refuse": "Amir · Qishga koʻmir yoʻq."
+    },
+    "news": {
+      "blank-cheque": "Taʼtillar bekor qilindi. Amir oxirgi chiptalarni zaxiradagi askarlarga sotdi.",
+      "halt-in-belgrade": "Maktab sayohati yana jadvalga kiritildi.",
+      "wheel": "Odamlar vokzaldan piyoda qaytdi. Yoʻlkirasiga ovqat olishibdi.",
+      "encircle": "Yana bir tramvay yaradorlar uchun ajratildi.",
+      "send": "Telegramma gazetada chiqdi. Yoʻlovchilar uni indamay oʻqidi.",
+      "cancel": "Amir kechki poyezdda joʻnatish uchun yoʻlovchilardan xat yigʻdi.",
+      "accept": "Qaytgan ilk askarlar tramvay zinapoyasiga sigʻmayapti.",
+      "refuse": "Koʻmir tugadi. Amir pochta qopini olib, yoʻnalish boʻylab piyoda ketdi."
+    }
   }
 }

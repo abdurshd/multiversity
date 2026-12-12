@@ -86,7 +86,7 @@ const SimulationHub: React.FC = () => {
     // Handle Autoplay from query params
     useEffect(() => {
         const params = new URLSearchParams(location.search);
-        if (params.get('autoplay') === 'true' && mode === 'briefing') {
+        if (mode === 'briefing' && (params.get('autoplay') === 'true' || params.get('view') === 'campaign')) {
             startSimulation();
         }
     }, [location.search, mode, startSimulation]);
@@ -206,7 +206,7 @@ const SimulationHub: React.FC = () => {
                 </div>
             </div>
 
-            <div className="pt-24 px-4 sm:px-6 max-w-7xl mx-auto">
+            <div className="pt-20 px-2 sm:px-4 mx-auto">
                 <AnimatePresence mode="wait">
                     {mode === 'briefing' && (
                         <motion.div
@@ -279,11 +279,11 @@ const SimulationHub: React.FC = () => {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8"
+                            className="flex flex-col gap-6"
                         >
                             {/* Desktop Sidebar (Stats) */}
-                            <div className="lg:col-span-3 order-2 lg:order-1 space-y-4">
-                                <div className="grid grid-cols-2 lg:grid-cols-1 gap-4">
+                            <div className="order-2 space-y-4">
+                                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                                     <StatCard label={t('stats.freedom')} value={stats.freedom} color="text-blue-500" icon={<Globe className="w-6 h-6 text-blue-500" />} />
                                     <StatCard label={t('stats.chaos')} value={stats.chaos} color="text-red-500" icon={<Activity className="w-6 h-6 text-red-500" />} />
                                     <StatCard label={t('stats.diplomacy')} value={stats.diplomacy} color="text-purple-500" icon={<Shield className="w-6 h-6 text-purple-500" />} />
@@ -292,7 +292,7 @@ const SimulationHub: React.FC = () => {
                             </div>
 
                             {/* Main Scenario Runner */}
-                            <div className="lg:col-span-9 order-1 lg:order-2">
+                            <div className="w-full order-1">
                                 <ScenarioRunner
                                     chapterId={chapter.id}
                                     scenario={(() => {

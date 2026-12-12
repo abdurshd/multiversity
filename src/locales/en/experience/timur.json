@@ -565,5 +565,57 @@
     "close": "Back to the city",
     "council": "Go to the war council",
     "continue": "Enter the war council"
+  },
+  "dispatch": {
+    "east": {
+      "destination": "Otrar",
+      "text": "The merchants at the Registan hear your order. Their pack animals will carry winter supplies to Otrar."
+    },
+    "consolidate": {
+      "destination": "Samarkand",
+      "text": "The caravans stay in Samarkand. Now every prince wants to know who will inherit the city."
+    },
+    "west": {
+      "destination": "Anatolia",
+      "text": "Westward again. The people who rebuilt their homes after Ankara see your banners returning."
+    }
+  },
+  "street": {
+    "name": "Yusuf · court scribe",
+    "voice": {
+      "first": "My brother drives the pack train. His name is on this list. I left the return date blank.",
+      "middle": "Each prince wants the first copy. My seal can make one promise binding. Who will keep it?",
+      "winter": "My brother sent his tally from Otrar. There are fewer beasts than loads. Which bundles should he leave in the snow?",
+      "safe": "My brother is home. Today I taught his daughter to write the names of all the princes on a single page.",
+      "cost": "The court wants a book of victories. My brother is still away, so I am also keeping a book of the missing.",
+      "loss": "Three riders brought three orders. I hid the register under the tiles. It is the only proof that my brother is owed his pay.",
+      "west": "My brother came back from the straits with a bolt of silk. The dyer who made it is walking here under guard.",
+      "revolt": "The khans have signed. My brother guards the road now. His daughter learns his face from a drawing.",
+      "khan-crisis": "The men from Herat brought two copies of the treaty. Only one mentions the wages of the caravan drivers.",
+      "khan-crisis-pir": "Pir Muhammad’s men took the seals last night. My brother can get a letter past them. He would have to go alone.",
+      "khan-crisis-council": "Three princes have signed. My brother is still waiting at the gate. Each prince says another must pay for his horses."
+    },
+    "notes": {
+      "east": "Winter ledger · Grain for the army means less fodder for the pack train.",
+      "consolidate": "Yusuf · The succession writ has a name but no seals from the amirs.",
+      "west": "Merchant’s chest · The road west is open. The merchants still carry claims for losses at Ankara.",
+      "press-on": "Otrar tally · Loaded animals cannot carry the sick as well.",
+      "wait": "Yusuf · The physicians ask for a night. Rival heirs are already sending couriers.",
+      "shahrukh": "Herat register · Officials can keep taxes flowing. The army has promised nothing.",
+      "pir-muhammad": "Yusuf · The commanders know Pir Muhammad. The men who collect the taxes fear those commanders.",
+      "council-rule": "Three seals · Sharing power gives every absent prince a way to delay the vote.",
+      "negotiate": "Draft treaty · Titles cost less than a campaign. They also give the khans a permanent voice.",
+      "crush": "Yusuf · My brother can guide the column. No one else knows the mountain road home."
+    },
+    "place": "Samarkand",
+    "news": {
+      "wait": "The road closes. Yusuf clears his desk for lists of the sick.",
+      "press-on": "The second train leaves without a physician. Yusuf checks the names again.",
+      "shahrukh": "Clerks from Herat take over the desk. A single copy goes to the khans.",
+      "pir-muhammad": "The riders take the square. Yusuf has to ask their captain to release the mail.",
+      "council-rule": "Three delegates crowd around the register. No letter goes out with only one seal.",
+      "negotiate": "The road opens. The khans send their own men to witness the signing.",
+      "crush": "The square empties. Yusuf has to add his brother’s name to the levy."
+    }
   }
 }

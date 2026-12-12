@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowDown, GitBranch, MousePointer2, Split } from 'lucide-react';
+import { FirstVisit } from '../components/common/PlayGuide';
+import { finishLesson } from '../experience/tutorial';
+import { ArrowDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { playInfo } from '../experience/progress';
+import { MOMENTS } from '../data/moments';
 import MomentGrid from '../components/common/MomentGrid';
 
 const tunnelRings = [14, 29, 48, 76, 117, 182];
@@ -33,12 +38,8 @@ export default function LandingPage() {
     return () => visibility.disconnect();
   }, [allowVideo]);
 
-  const steps = [
-    { icon: MousePointer2, label: t('how.pick') },
-    { icon: Split, label: t('how.decide') },
-    { icon: GitBranch, label: t('how.see') },
-  ];
-
+  const first = MOMENTS.map(m => ({...m,...playInfo(m.id)})).sort((a,b)=>b.at-a.at)[0];
+  const title = t('pages-chapters-list:chapters.'+first.translationKey+'.title');
   return (
     <div className="min-h-screen bg-slate-950">
       <section ref={hero} className="relative isolate overflow-hidden border-b border-slate-800">
@@ -72,23 +73,19 @@ export default function LandingPage() {
         )}
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#070e1dee_0%,#070e1dd9_35%,#070e1d3d_100%),linear-gradient(0deg,#0b1223_0%,transparent_60%)]" />
         <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16 lg:py-20">
-          <h1 className="max-w-3xl text-5xl font-bold tracking-[-0.045em] text-white [word-break:keep-all] sm:text-7xl lg:text-8xl">{t('hero.title')}</h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 [word-break:keep-all] sm:text-xl">{t('hero.subtitle')}</p>
-          <a
-            href="#moments"
+          <h1 className="max-w-3xl text-[clamp(2.2rem,10vw,3rem)] font-bold tracking-[-0.045em] text-white [word-break:keep-all] sm:text-7xl lg:text-8xl">{t('hero.title')}</h1>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 [word-break:keep-all] sm:text-xl">{t('components-experience:journey.pitch')}</p>
+          <FirstVisit/>
+          <Link to={first.href} onClick={()=>finishLesson('intro')}
             className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-xl bg-amber-300 px-5 font-bold text-slate-950 transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 sm:mt-8"
           >
+            {t(first.saved?'components-experience:journey.return':'components-experience:journey.start',{title})} →
+          </Link>
+          <a href="#moments" onClick={()=>finishLesson('intro')} className="ml-3 inline-flex min-h-12 items-center gap-2 px-2 font-semibold text-sky-100 hover:underline">
             {t('hero.cta.primary')}
             <ArrowDown aria-hidden="true" className="size-5" />
           </a>
-          <ol className="mt-5 flex max-w-xl flex-wrap gap-x-3 gap-y-2 text-xs font-medium text-slate-200 sm:mt-8 sm:gap-x-5 sm:text-sm">
-            {steps.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-1.5">
-                <Icon aria-hidden="true" className="size-4 shrink-0 text-sky-300" />
-                {label}
-              </li>
-            ))}
-          </ol>
+
         </div>
       </section>
 

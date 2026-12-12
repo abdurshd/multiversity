@@ -342,30 +342,44 @@ function tricorne(y: number): THREE.BufferGeometry[] {
     ];
 }
 
-export function buildMusketeer(p: ArmyPalette): THREE.BufferGeometry {
+type Dress = 'colonial' | 'republic' | 'civil';
+function campaignHat(p: ArmyPalette, dress: Dress, y: number) {
+    if (dress === 'civil') return [
+        mpart(new THREE.CylinderGeometry(.17, .19, .145, 8), p.cloth, [0, y + .04, 0], [.21, 0, 0]),
+        mpart(new THREE.BoxGeometry(.27, .034, .16), TRICORN, [0, y - .025, .17], [.11, 0, 0]),
+    ];
+    if (dress === 'republic') return [
+        mpart(new THREE.SphereGeometry(.22, 7, 4), TRICORN, [0, y + .05, 0], undefined, [1.52, .69, .66]),
+        mpart(new THREE.BoxGeometry(.54, .15, .05), TRICORN, [0, y + .06, .115]),
+        mpart(new THREE.SphereGeometry(.054, 5, 3), p.accent, [.14, y + .1, .15]),
+    ];
+    return tricorne(y);
+}
+
+export function buildMusketeer(p: ArmyPalette, dress: Dress = 'colonial'): THREE.BufferGeometry {
     return merge([
         // breeches/gaiters + coat skirt
-        part(new THREE.CylinderGeometry(0.18, 0.22, 0.55, 8), BELT, [0, 0.28, 0]),
-        part(new THREE.CylinderGeometry(0.28, 0.4, 0.55, 8), p.cloth, [0, 0.72, 0]),
+        mpart(new THREE.CylinderGeometry(0.18, 0.22, 0.55, 8), dress === 'civil' ? '#637083' : BELT, [0, 0.28, 0]),
+        mpart(new THREE.CylinderGeometry(0.28, 0.4, 0.55, 8), p.cloth, [0, 0.72, 0]),
         // coat body with facings
-        part(new THREE.CylinderGeometry(0.3, 0.29, 0.55, 8), p.cloth, [0, 1.18, 0]),
-        part(new THREE.BoxGeometry(0.18, 0.5, 0.06), p.accent, [0, 1.18, 0.27]),
+        mpart(new THREE.CylinderGeometry(0.3, 0.29, 0.55, 8), p.cloth, [0, 1.18, 0]),
+        mpart(new THREE.BoxGeometry(0.18, 0.5, 0.06), p.accent, [0, 1.18, 0.27]),
         // white crossbelts
-        part(new THREE.BoxGeometry(0.07, 0.72, 0.04), BELT, [0, 1.12, 0.29], [0, 0, 0.6]),
-        part(new THREE.BoxGeometry(0.07, 0.72, 0.04), BELT, [0, 1.12, 0.29], [0, 0, -0.6]),
-        part(new THREE.SphereGeometry(0.12, 6, 5), p.cloth, [-0.3, 1.36, 0]),
-        part(new THREE.SphereGeometry(0.12, 6, 5), p.cloth, [0.3, 1.36, 0]),
-        part(new THREE.BoxGeometry(0.27, 0.34, 0.17), '#574737', [0, 1.2, -0.31]),
-        part(new THREE.CapsuleGeometry(0.074, 0.29, 2, 6), p.accent, [0, 1.4, -0.31], [0, 0, Math.PI / 2]),
+        mpart(new THREE.BoxGeometry(0.07, 0.72, 0.04), dress === 'civil' ? '#382d26' : BELT, [0, 1.12, 0.29], [0, 0, 0.6]),
+        mpart(new THREE.BoxGeometry(0.07, 0.72, 0.04), dress === 'civil' ? '#382d26' : BELT, [0, 1.12, 0.29], [0, 0, -0.6]),
+        mpart(new THREE.SphereGeometry(0.12, 6, 5), p.cloth, [-0.3, 1.36, 0]),
+        mpart(new THREE.SphereGeometry(0.12, 6, 5), p.cloth, [0.3, 1.36, 0]),
+        mpart(new THREE.BoxGeometry(0.27, 0.34, 0.17), '#574737', [0, 1.2, -0.31]),
+        mpart(new THREE.CapsuleGeometry(0.074, 0.29, 2, 6), p.accent, [0, 1.4, -0.31], [0, 0, Math.PI / 2]),
         // head + powdered queue + tricorne
-        part(new THREE.SphereGeometry(0.16, 8, 7), SKIN, [0, 1.56, 0]),
-        part(new THREE.SphereGeometry(0.1, 6, 5), '#e8e2d4', [0, 1.55, -0.12]),
-        ...tricorne(1.7),
+        mpart(new THREE.SphereGeometry(0.16, 8, 7), SKIN, [0, 1.56, 0]),
+        mpart(new THREE.SphereGeometry(0.1, 6, 5), dress === 'colonial' ? '#e8e2d4' : '#573e31', [0, 1.55, -0.12]),
+        ...campaignHat(p, dress, 1.7),
         // shouldered musket with bayonet
-        part(new THREE.CylinderGeometry(0.03, 0.035, 1.5, 5), WOOD, [0.34, 1.35, 0.02], [0.12, 0, 0]),
-        part(new THREE.CylinderGeometry(0.015, 0.015, 0.5, 4), STEEL, [0.34, 2.3, 0.14], [0.12, 0, 0]),
+        mpart(new THREE.CylinderGeometry(0.03, 0.035, 1.5, 5), WOOD, [0.34, 1.35, 0.02], [0.12, 0, 0]),
+        mpart(new THREE.CylinderGeometry(0.015, 0.015, 0.5, 4), STEEL, [0.34, 2.3, 0.14], [0.12, 0, 0]),
         // cartridge box
-        part(new THREE.BoxGeometry(0.22, 0.16, 0.1), '#2a1d14', [0.2, 0.92, -0.26]),
+        mpart(new THREE.BoxGeometry(0.22, 0.16, 0.1), '#2a1d14', [0.2, 0.92, -0.26]),
     ]);
 }
 
@@ -390,19 +404,34 @@ export function buildRifleman(p: ArmyPalette): THREE.BufferGeometry {
     ]);
 }
 
-// ─── Dragoon: horse + coated rider with helmet crest and sabre ─────────────
-export function buildDragoon(p: ArmyPalette, horseColor = '#5a3e28'): THREE.BufferGeometry {
-    const base = buildCavalry(p, horseColor);
-    // reuse the horse; swap the medieval rider details for a dragoon silhouette
-    const extras = merge([
-        part(new THREE.BoxGeometry(0.16, 0.34, 0.05), p.accent, [0, 1.98, 0.21]),
-        part(new THREE.BoxGeometry(0.06, 0.2, 0.36), '#1e1a17', [0, 2.6, -0.05]),
-        part(new THREE.CylinderGeometry(0.02, 0.02, 0.9, 4), STEEL, [0.38, 2.0, 0.25], [0.9, 0, 0]),
+/** Gold braid, epaulettes, sash and trimmed saddlecloth. These accents share
+ * the transform of an existing rider, including the fall and gait. */
+export function buildOfficerTrim(): THREE.BufferGeometry {
+    return merge([
+        mpart(new THREE.BoxGeometry(.115,.73,.067), '#efddaa', [0,1.88,.27], [0,0,.61]),
+        mpart(new THREE.CylinderGeometry(.296,.31,.095,9), '#ae3221', [0,1.68,0]),
+        ...[-1,1].flatMap(side=>[
+            mpart(new THREE.BoxGeometry(.212,.093,.3), '#f7be54', [side*.276,2.139,.032]),
+            mpart(new THREE.BoxGeometry(.081,.395,1.12), '#412f2e', [side*.435,1.12,-.14]),
+            mpart(new THREE.BoxGeometry(.084,.072,1.14), '#f2b34e', [side*.439,.932,-.14]),
+            mpart(new THREE.BoxGeometry(.093,.1,.79), '#e2af55', [side*.141,1.74,.698], [.05,side*.12,0]),
+        ]),
     ]);
-    const merged = mergeGeometries([base, extras], false)!;
-    base.dispose();
-    extras.dispose();
-    return merged;
+}
+
+// ─── Dragoon: horse and coated rider ─────────────────────────────────────
+export function buildDragoon(p: ArmyPalette, horseColor: string, dress: Dress): THREE.BufferGeometry {
+    return merge([
+        ...horseParts(p, horseColor),
+        mpart(new THREE.CylinderGeometry(.27, .3, .69, 7), p.cloth, [0, 1.86, 0]),
+        mpart(new THREE.BoxGeometry(.16, .51, .05), p.accent, [0, 1.93, .26]),
+        mpart(new THREE.SphereGeometry(.17, 7, 5), SKIN, [0, 2.32, 0]),
+        ...campaignHat(p, dress, 2.45),
+        ...[-1, 1].flatMap(side => [
+            mpart(new THREE.BoxGeometry(.18, .64, .22), '#342922', [side * .39, 1.28, .07]),
+            mpart(new THREE.BoxGeometry(.15, .56, .17), p.cloth, [side * .29, 1.92, .17], [-.86, 0, 0]),
+        ]),
+    ]);
 }
 
 // ─── Musket ball (projectile for the musket era) ───────────────────────────
@@ -713,4 +742,52 @@ export function buildTank(p: ArmyPalette, helmet: Helmet = 'm1'): THREE.BufferGe
         }
     }
     return merge(parts);
+}
+
+/** The second file of each infantry section. A low-poly silhouette keeps a
+ * whole extra rank below the cost of a few close-up figures. */
+export function buildRank(cloth: string, trim: string, cap: 'folded' | 'conical' | 'round') {
+    return merge([
+        ...[-1, 1].map(side => mpart(new THREE.BoxGeometry(.16, .69, .2), '#382e2a',
+            [side * .14, .35, side * .09], [side * .2, 0, 0])),
+        mpart(new THREE.CylinderGeometry(.28, .34, .82, 6), cloth, [0, 1, 0]),
+        mpart(new THREE.BoxGeometry(.76, .25, .34), cloth, [0, 1.24, 0]),
+        mpart(new THREE.BoxGeometry(.4, .38, .2), '#594839', [0, 1.11, -.26]),
+        mpart(new THREE.BoxGeometry(.45, .09, .24), trim, [0, 1.32, -.26]),
+        mpart(new THREE.BoxGeometry(.29, .3, .32), SKIN, [0, 1.53, 0]),
+        mpart(new THREE.CylinderGeometry(cap === 'conical' ? .02 : .14, cap === 'folded' ? .34 : .23,
+            cap === 'conical' ? .36 : .16, cap === 'folded' ? 3 : 7),
+        cap === 'folded' ? TRICORN : cap === 'conical' ? STEEL : cloth, [0, cap === 'conical' ? 1.78 : 1.7, 0]),
+    ]);
+}
+
+export function buildDrummer(cloth: string, civil: boolean) {
+    return merge([
+        buildRank(cloth, '#ecd797', civil ? 'round' : 'folded'),
+        mpart(new THREE.BoxGeometry(.09,.82,.04),'#f4e3bf',[0,1.14,.28],[0,0,.68]),
+        mpart(new THREE.CylinderGeometry(.34,.34,.54,10),'#a93927',[0,.83,.5]),
+        ...[.55,1.11].map(y => mpart(new THREE.CylinderGeometry(.36,.36,.065,10),'#ffdf95',[0,y,.5])),
+        ...[-1,1].map(s => mpart(new THREE.BoxGeometry(.04,.04,.5),'#dcb27e',[s*.19,1.24,.5],[.4,s*.4,0])),
+    ]);
+}
+
+/** Caparisoned elephants in the alternate western campaign. */
+export function buildElephant() {
+    const hide = '#706b67', shade = '#514e4a';
+    return merge([
+        mpart(new THREE.SphereGeometry(1,12,9),hide,[0,2.1,0],undefined,[1.15,1.34,1.93]),
+        mpart(new THREE.SphereGeometry(1,10,7),hide,[0,2.6,1.6],undefined,[.91,1,.91]),
+        ...[-1,1].flatMap(s => [
+            ...[-1,1].map(z => mpart(new THREE.CylinderGeometry(.39,.29,1.86,7),hide,[s*.63,.93,z*1.04],[z*.09,0,0])),
+            mpart(new THREE.SphereGeometry(1,7,5),shade,[s*.82,2.41,1.51],[0,s*.49,0],[.55,.91,.23]),
+            mpart(new THREE.SphereGeometry(.09,6,4),'#201d1c',[s*.53,2.64,2.26]),
+            mpart(new THREE.ConeGeometry(.15,1.22,7),'#fff3d4',[s*.43,1.98,2.63],[1.77,0,0]),
+        ]),
+        ...Array.from({ length: 10 },(_,i)=>mpart(new THREE.SphereGeometry(.34-i*.019,7,5),hide,
+            [0,2.53-i*.245+Math.max(0,i-7)*.32,2.26+i*.064+Math.max(0,i-6)*.12])),
+        mpart(new THREE.BoxGeometry(2.42,1.2,2.26),'#872833',[0,2.67,-.23]),
+        ...[2.12,3.27].map(y=>mpart(new THREE.BoxGeometry(2.48,.13,2.3),'#e7b554',[0,y,-.23])),
+        mpart(new THREE.BoxGeometry(1.71,.82,1.49),'#86552c',[0,3.69,-.23]),
+        buildRank('#922c29','#edb649','conical').translate(0,3.47,-.24),
+    ]);
 }

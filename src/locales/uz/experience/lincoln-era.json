@@ -838,5 +838,60 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "hold-firm": {
+      "destination": "Vashington",
+      "text": "Linkolnning vaʼdasi telegraf orqali tarqaladi. Yangi hududlarga qullik yoyilmaydi, ammo millionlab odamlar hamon qullikda."
+    },
+    "buyout-plan": {
+      "destination": "Kongress",
+      "text": "Taklifingiz Kongressga yetdi. Quldorlarga tovon puli vaʼda qilingan. Ozodlik kunini esa kim belgilaydi?"
+    }
+  },
+  "street": {
+    "name": "Isaak · telegrafchi",
+    "place": "Springfild",
+    "voice": {
+      "first": "Janubga bir necha daqiqada xabar joʻnata olaman. Uch yil avval xotinimni janubga sotishdi. Hali ham uning manzilini bilmayman.",
+      "middle": "Har poyezdda yaqinlarini izlayotganlar keladi. Gazetalarga xabar yuborishdan oldin ularning ismlarini yozib olaman.",
+      "safe": "Vokzalda bir ayol Isaakni soʻrabdi. Birinchi marta telegrafga javob bermay yugurdim. Xotinim meni topibdi.",
+      "cost": "Poyezdlar yana qatnayapti. Xotinimni izlab yozgan eʼlonim vokzal oynasida yana bir yil turdi.",
+      "loss": "Yangi chegara telegraf simini uzdi. Menga bitta chipta sotishsa ham, idishga ikki kishilik yoʻlkira yigʻdim.",
+      "buyout-choice": "Eski daftardan xotinim uchun toʻlangan pul miqdorini topdim. Narxga joy bor ekan. Ismiga joy ajratishmagan.",
+      "sumter-choice": "Charlstondan sinov ishoramga javob keldi. Bir zum u yerdagi telegrafchidan xotinimni izlab berishni soʻrasammikan, deb oʻyladim.",
+      "emancipation-choice": "Hamma farmon qaysi okruglarga tegishli ekanini soʻrayapti. Xaritani stol ustiga yoydim. Barmogʻim chegarada turibdi.",
+      "gettysburg-choice": "Bir koʻngilli xotinimni shimolga ketadigan yoʻlda koʻrgan ekan. Poyezdga chiqmoqchiman. Oʻrnimga keladigan telegrafchi esa ertalabgacha yetib kelolmaydi.",
+      "gettysburg-choice-delayed": "Olti bekatga xotinimning ismini yubordim. «U erkin yoʻlga chiqa oladimi?» deb soʻrashdi. Nima deb javob yozay?",
+      "fords-choice": "Urush xabarlari kamaydi. Necha yildan beri ilk bor stolim yonida oʻtirib, vokzal qoʻngʻirogʻini eshitdim."
+    },
+    "notes": {
+      "hold-firm": "Dastur · Vaʼda yangi hududlarga tegishli. Amaldagi quldorlik qonunlari saqlanadi.",
+      "buyout-plan": "Isaak · Pul kimga tegadi? Xotinimga hech kim yoʻlkira ham taklif qilgani yoʻq.",
+      "gradual": "Ariza · Chegaradagi shtatlar rozi boʻlishi mumkin. Janubdagi oilalar esa kutadi.",
+      "immediate": "Isaak · Har kuni yana kimdir sotilishi mumkin. Bugun ovoz bersak, taklif oʻtmay qolishi ham mumkin.",
+      "resupply": "Ombor daftari · Qalʼada oziq-ovqat tugayapti.",
+      "let-go": "Isaak · Qalʼadagilarni qaytarsak boʻladi. Ortimizda qolganlarga bu qanday xabar boʻladi?",
+      "sign": "Loyiha · Farmon isyonchi shtatlarga tegishli. Ittifoqqa sodiq quldor shtatlar bundan mustasno.",
+      "delay": "Isaak · Chegaradagi shtatlar qolishi mumkin. Men esa yana bir yil javobsiz xat joʻnataman.",
+      "hold-ridge": "Poyezd jadvali · Kechagi jang yaradorlari hali ham kelyapti.",
+      "attack-first": "Isaak · Gazetalar tez gʻalaba talab qilyapti. Kasalxona koʻproq oʻrin soʻrayapti.",
+      "go": "Afisha · Xalq bugun kechqurun prezidentni kutyapti.",
+      "grant-escort": "Isaak · Grant oilasini koʻrmoqchi. Poyezd kutyapti.",
+      "stay": "Pochta sumkasi · Tinchlik keldi, lekin stol arizalarga toʻla."
+    },
+    "news": {
+      "gradual": "Ilk xabarlar osildi. Oxirgi ozodlik sanasini Isaak bilmaydi.",
+      "immediate": "Ariza imzosiz qaytdi. Navbat tarqamadi.",
+      "resupply": "Isaakning oynasi koʻngillilar oilalaridan kelgan telegrammalarga toʻldi.",
+      "let-go": "Janub bilan aloqa uzildi. Isaak javobsiz xatlarni chetga oldi.",
+      "sign": "Farmon yoniga safga chaqiruv osildi. Isaak ikkinchi daftarni ochdi.",
+      "delay": "Boʻsh lavha oldiga odam yigʻildi. Farmon qachon kelishini hech kim bilmaydi.",
+      "hold-ridge": "Telegrafchi Pensilvaniya xabarlari uchun bitta liniyani boʻshatdi.",
+      "attack-first": "Jadval yana toʻldi. Avval sanitariya poyezdlari ketadi.",
+      "go": "Teatr afishasi oynaga osildi. Kechki xabar uning oʻrnini oladi.",
+      "grant-escort": "Grant rejasini oʻzgartirdi. Isaak yoʻlovchilar roʻyxatidan bir ismni oʻchirdi.",
+      "stay": "Vashingtonga bir quti ariza yetib bordi. Teatrdagi joylar boʻsh qoldi."
+    }
   }
 }

@@ -141,11 +141,14 @@ function RegimentColumns({ side, variant, action, beatId }: { side: -1 | 1; vari
     }), [costume]);
     const placements = useMemo(() => {
         const random = seeded(521 + variant * 11 + side * 883);
-        return Array.from({ length: 10 }, (_, index) => {
-            const i=index*3+variant;
+        const rows = window.innerWidth < 768 ? 5 : 10;
+        return Array.from({ length: rows * 4 }, (_, index) => {
+            const i = index * 3 + variant;
+            const file = Math.floor(i / 12);
+            const rank = i % 12;
             return {
-                x: side * (9.6 + Math.floor(i/10)*1.64) + (random()-.5)*.5,
-                z: -6.4 + (i%10)*1.32 + (random()-.5)*.56,
+                x: side * (9.6 + file * 1.53) + (random()-.5)*.5,
+                z: -6.4 + rank * 1.24 + (file > 3 ? 3.4 : 0) + (random()-.5)*.56,
                 height: .85 + random()*.19,
                 angle: -side*(.72 + random()*.51),
                 phase: random()*Math.PI*2,

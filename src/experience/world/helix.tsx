@@ -1,3 +1,4 @@
+import { DataPortals } from './LivingSets';
 /* AI Revolution worlds: the Helix Labs campus before dawn, Juno's control room, the capital
    three years later and the Northgate data centre. Every place and person here is invented. */
 /* eslint-disable react-refresh/only-export-components */
@@ -514,10 +515,36 @@ export function DataHall() {
     const { id, ending } = useStage();
     const armed = id === 'weapon-outcome';
     const mood: OrbMood = armed ? (ending === 'flash-war' ? 'dark' : 'alarm') : 'calm';
+    const signal = useRef<THREE.Group>(null);
+    const still = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+    useFrame(({ clock }) => {
+        if (!still && signal.current) signal.current.position.z = 2.5 - (clock.elapsedTime * (armed ? 6 : 3)) % 5;
+    });
+    const pulses = useMemo(() => [-1, 1].flatMap(side => Array.from({ length: 5 }, (_, i) =>
+        b(side * 2.6, .31, 17 - i * 5, .52, .075, 1.6, armed ? '#ff642f' : '#80ffeb'))), [armed]);
     const racks = useMemo(() => {
         const items: Placement[] = [];
         for (const side of [-1, 1]) for (let r = 0; r < 4; r++) for (let k = 0; k < 3; k++) {
+            for (let row = 0; row < 8; row++) {
+                items.push(b(side * (11 + r * 5.6), .84 + row * 1.2, -16.68 + k * 5.4, 2.73, .52, .12, '#394550'));
+                for (let col = 0; col < 5; col++) items.push(b(side * (11 + r * 5.6) + col * .47 - .94,
+                    .84 + row * 1.2, -16.6 + k * 5.4, .26, .34, .08, '#101e26'));
+            }
             items.push(b(side * (11 + r * 5.6), 5.2, -19 + k * 5.4, 3, 10.4, 4.6, '#1b222b'));
+        }
+        // A service gantry joins the cooling loops above the server aisles.
+        for (const side of [-1,1]) {
+            for (let k=0;k<4;k++) {
+                const x=side*(11+k*5.6);
+                items.push(b(x,11.44,-13.6,1.17,.23,16.9,'#475967'));
+                for (const lane of [-1,1]) items.push(
+                    b(x+lane*.32,11.74,-13.6,.31,.32,16.9,lane>0?'#229aaf':'#ca692d'),
+                    b(x+lane*.32,11.11,-5.27,.31,1.51,.31,lane>0?'#229aaf':'#ca692d'));
+                for(let j=0;j<7;j++) items.push(b(x,11.91,-6-j*2.5,1.32,.1,.24,'#1f333e'));
+                items.push(b(x,13.07,-17,.16,3.2,.16,'#a4bdc8'));
+            }
+            items.push(b(side*19,14.56,-17,23,.68,.78,'#334555'));
+            for(let j=0;j<9;j++) items.push(b(side*(10+j*2.5),14.45,-16.59,1.3,.28,.05,'#cfe9df'));
         }
         // cooling plant on the left wall
         for (let y = 0; y < 4; y++) items.push(b(-33.8, 4 + y * 3.2, 4, 1.3, 1.3, 30, y % 2 ? '#3f7fb0' : '#5b9ac8'));
@@ -536,6 +563,8 @@ export function DataHall() {
             const tone = armed ? (random() > 0.3 ? '#d8482e' : '#d89050') : random() > 0.25 ? '#3fb088' : '#3f9fd0';
             items.push(b(side * (11 + r * 5.6), 1.2 + y * 1.2, -19 + k * 5.4 + 2.36, 2.3, 0.14, 0.08, tone));
         }
+        for(const x of [-18,18]) for(let j=0;j<4;j++)
+            items.push(b(x,12.81,-18+j*4.9,19,.18,.18,armed?'#ee8e6e':'#8bddef'));
         // floor guides to the core
         items.push(b(-2.6, 0.24, 6, 0.2, 0.05, 30, '#3f9fd0'), b(2.6, 0.24, 6, 0.2, 0.05, 30, '#3f9fd0'));
         return items;
@@ -555,6 +584,7 @@ export function DataHall() {
             <RoomShell width={70} depth={44} height={26} floor="#28303c" wall="#2f3947" ceiling="#151a21" trim="#465468" />
             <InstancedBoxes shadow metal={0.4} items={racks} />
             <GlowBoxes items={leds} boost={1} />
+            <group ref={signal}><GlowBoxes items={pulses} boost={2.2} /></group>
             {ending !== 'flash-war' && ending !== 'paperclip' && <InstancedBoxes metal={0.5} items={drones.items} />}
             {ending !== 'flash-war' && ending !== 'paperclip' && <GlowBoxes items={drones.eyes} boost={armed ? 1.6 : 0.8} />}
             <mesh position={[-33, 5.2, 5.4]} rotation={[0, Math.PI / 2, 0]}>
@@ -562,6 +592,7 @@ export function DataHall() {
                 <meshStandardMaterial color="#c8432a" roughness={0.5} metalness={0.3} />
             </mesh>
             <Core mood={mood} />
+            <DataPortals alert={armed}/>
             <Sign text="NORTHGATE · CORE 1" at={[0, 23, -21.6]} width={14} height={1.2} color="#9fdcff" />
             <Crowd spots={[{ at: [-22, 0, -4], count: 1, spread: 0.4, facing: -1.2 }, { at: [22, 0, 12], count: 2, spread: 3, facing: 1.4 }]} palette={armed ? ['#4d5a3c', '#5a6648'] : ['#d8dde2', '#3d5a80']} seed={47} scale={6} />
             <pointLight position={[0, 21, 14]} intensity={armed ? 110 : 170} distance={90} decay={1.4} color={armed ? '#ff9a80' : '#dbe8ff'} />

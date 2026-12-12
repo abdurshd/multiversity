@@ -1,6 +1,9 @@
+import { useTranslation } from 'react-i18next';
+import { Coach } from '../ui/Coach';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, FileText, Flag, Landmark, LampDesk } from 'lucide-react';
 import { useCurrentBeat, useExperience } from '../store';
+import { Evidence, ReviewSources } from '../story/FieldNotes';
 import { articleFlag, articleRounds, newNegotiation, negotiationOutcome, propose, PROPOSALS, reviseProposal, sealsBefore } from './negotiation';
 import { useRussiaStaging } from './staging';
 import { useRussiaText } from './text';
@@ -76,6 +79,7 @@ function Negotiation() {
     const body = useRef<HTMLDivElement>(null);
     const submitted = useRef(false);
     const { deal, carried } = draft;
+    const { t: translate } = useTranslation('components-experience');
     const outcome = negotiationOutcome(deal);
     const round = editing ?? deal.round;
     const reviewing = editing === null && outcome !== null;
@@ -118,18 +122,19 @@ function Negotiation() {
     const send = () => {
         if (!result || submitted.current) return;
         submitted.current = true;
-        choose(result.effects, [...(result.flags ?? []), ...deal.choices.map(articleFlag)], result.next);
+        choose(result.effects, [...(result.flags ?? []), ...deal.choices.map(articleFlag)], result.next, result.id);
     };
 
     return <section className="russia-negotiation" aria-label={t.negotiationTitle}>
         <div className="russia-sheet russia-panel">
             <div className="russia-panel-body" ref={body}>
+                <Coach topic="seals"/>{round===0 && !replacing && <ReviewSources/>}
                 <div className="russia-heading-line">
                     <h2 tabIndex={-1} ref={heading}>{reviewing ? t.review : articles[round]}</h2>
                     {!reviewing && <span className="russia-budget">{budget === 1 ? t.oneRemaining : t.remaining.replace('{count}', String(budget))}</span>}
                 </div>
                 {reviewing ? <>
-                    <p className="russia-result"><strong>{result?.label}</strong> {result?.description}</p>
+                    <p className="russia-result"><strong>{result?.label}</strong> {result?.historical && <small>◆ {translate('dispatch.history')}</small>} {result?.description}{result && <Evidence option={result.id}/>}</p>
                     <ul className="russia-review">{articleRounds.map(index => {
                         const picked = PROPOSALS[index].findIndex(proposal => proposal.id === deal.choices[index]);
                         return <li key={index}><span>{labels[index][picked]}</span>

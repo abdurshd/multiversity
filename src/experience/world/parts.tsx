@@ -819,6 +819,7 @@ export function Banner({
     height?: number;
     standard?: 'player' | 'enemy';
 }) {
+    const reduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const clothRef = useRef<THREE.Mesh>(null!);
     const mast = useRef<THREE.Group>(null);
     const geom = useMemo(() => {
@@ -833,11 +834,11 @@ export function Banner({
         }
         return geometry;
     }, [standard]);
-    const fabric = useMemo(() => standard ? null : bannerTexture(color), [color, standard]);
+    const fabric = useMemo(() => bannerTexture(color), [color]);
     const phase = position[0] * 0.19 + position[2] * 0.73;
     useFrame(({ clock, camera }) => {
         if (!clothRef.current) return;
-        const t = clock.elapsedTime * 2.3 + phase;
+        const t = (reduced ? 0 : clock.elapsedTime * 2.3) + phase;
         const pos = clothRef.current.geometry.attributes.position;
         for (let i = 0; i < pos.count; i++) {
             const x = pos.getX(i);
@@ -868,7 +869,7 @@ export function Banner({
                 <mesh ref={clothRef} geometry={geom} position={[standard ? 3.35 : 1.66, 0, 0]}
                     scale={standard ? [2.55, 2.03, 1.7] : [1.25, 1.04, 1]} renderOrder={standard ? 3 : 0} castShadow>
                     {standard
-                        ? <meshBasicMaterial color={color} side={THREE.DoubleSide} transparent toneMapped={false} fog={false} />
+                        ? <meshBasicMaterial map={fabric} side={THREE.DoubleSide} toneMapped={false} fog={false} />
                         : <meshStandardMaterial map={fabric} side={THREE.DoubleSide} roughness={0.86} />}
                 </mesh>
             </group>
@@ -978,6 +979,7 @@ export function Particles({
 }) {
     const ref = useRef<THREE.Points>(null!);
     const sprite = useMemo(() => softSprite(), []);
+    const reduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const { positions, tones } = useMemo(() => {
         const random = mulberry32(79 + count);
         const positions = new Float32Array(count * 3);
@@ -994,6 +996,7 @@ export function Particles({
     }, [count, area, height, snow]);
 
     useFrame(({ clock }, delta) => {
+        if (reduced) return;
         const pos = ref.current.geometry.attributes.position;
         const t = clock.elapsedTime;
         for (let i = 0; i < count; i++) {

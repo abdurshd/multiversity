@@ -1,4 +1,13 @@
 {
+  "atlas": {
+    "imagined": "Muqobil ssenariy · Taxminiy joylashuv",
+    "expand": "Xaritani kengaytirish",
+    "close": "Kengaytirilgan xaritani yopish",
+    "legend": "Taxminiy front chiziqlari · Oʻyindagi qoʻshinlar",
+    "follow": "Jangni avtomatik kuzatish",
+    "descend": "Jang maydoniga oʻtish",
+    "routes": "Yoʻnalishlar sxemasi"
+  },
   "controls": {
     "play": "Ijro",
     "pause": "Pauza",
@@ -150,6 +159,8 @@
     "dyson-swarm": "Dayson toʻdasi"
   },
   "nodes": {
+    "alexandria": "Iskandariya",
+    "cairo": "Qohira",
     "samarkand": "Samarqand",
     "herat": "Hirot",
     "tabriz": "Tabriz",

@@ -1,0 +1,64 @@
+.mv-map-frame { position:relative; width:100%; height:100%; }
+.mv-map-dialog {
+  position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none;
+  margin:0; border:0; padding:0; background:#0c2431; color:#f8ecd5; overflow:hidden;
+}
+.mv-map-dialog::backdrop { background:#091e28; }
+.mv-map-toggle {
+  position:absolute; z-index:5; top:max(10px,env(safe-area-inset-top)); right:max(10px,env(safe-area-inset-right));
+  width:44px; height:44px; background:#0e202bf2; color:#fff3d4; display:grid;
+  place-items:center; border-radius:50%; cursor:pointer; border:1px solid #fff3d480;
+}
+.mv-theater { position:relative; height:100%; background:#0d2f3c; isolation:isolate; overflow:hidden; }
+.mv-theater-scroll { position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; }
+.mv-theater-sheet { min-width:820px; width:100%; height:100%; min-height:460px; display:block; }
+.mv-theater-legend { position:absolute; bottom:14px; right:14px; color:#ffedc8; background:#091c28ed;
+  border:1px solid #fedca649; padding:6px 12px; border-radius:6px; font-size:13px; pointer-events:none; }
+.mv-theater-march { animation:mv-map-march 3.8s ease-in-out infinite alternate; }
+.mv-theater-arrow { animation:mv-map-arrow 1.6s linear infinite; }
+.mv-theater-flare { animation:mv-map-flare 1.9s ease-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes mv-map-march { to { transform:translate(var(--march-x),var(--march-y)); } }
+@keyframes mv-map-arrow { to { stroke-dashoffset:-32; } }
+@keyframes mv-map-flare { from { opacity:1; transform:scale(.4); } to { opacity:0; transform:scale(1.7); } }
+.mv-map-intro { position:absolute; inset:0; background:#0d2f3c; z-index:40; }
+.mv-map-intro .mv-theater-sheet { min-width:min(820px,225%); }
+.mv-map-intro .mv-theater-legend { bottom:90px; }
+.mv-map-intro header, .mv-map-intro footer { position:absolute; left:0; right:0; display:flex; align-items:center; justify-content:center; text-align:center; }
+.mv-map-intro header { top:0; padding:20px 105px 32px; background:linear-gradient(#071a26f5,transparent); pointer-events:none; }
+.mv-map-intro h2 { font:600 clamp(18px,2.4vw,36px)/1.15 Georgia,serif; color:#fff5da; text-shadow:0 2px 6px #000; }
+.mv-map-intro footer { bottom:0; gap:18px; padding:30px 12px max(16px,env(safe-area-inset-bottom)); background:linear-gradient(transparent,#071a26 46%); }
+.mv-map-intro footer span { max-width:32%; font-size:clamp(12px,1.3vw,18px); font-weight:600; }
+.mv-map-intro footer button { min-height:44px; }
+.mv-map-intro.is-flying { animation:mv-map-away .95s ease-in forwards; pointer-events:none !important; }
+.mv-map-intro.is-flying .mv-theater-sheet { transition:transform .95s ease-in; transform:scale(5); }
+@keyframes mv-map-away { 55% { opacity:1 } 100% { opacity:0 } }
+@media (max-width:760px) {
+  .mv-map-intro header { padding:68px 12px 20px; }
+  .mv-map-intro footer { flex-wrap:wrap; gap:8px; padding-top:45px; }
+  .mv-map-intro footer button { order:3; width:100%; }
+  .mv-map-intro footer span { max-width:48%; }
+  .mv-map-intro .mv-theater-legend { bottom:150px; }
+  .mv-theater-legend { bottom:66px; font-size:12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mv-theater-march,.mv-theater-arrow,.mv-theater-flare,.mv-map-intro.is-flying { animation:none; }
+  .mv-map-intro.is-flying .mv-theater-sheet { transition:none; transform:none; }
+}
+.mv-map-dialog:has(.mv-deployment) { overflow:auto; padding: max(60px,env(safe-area-inset-top)) 12px 12px; }
+.mv-map-dialog .mv-deployment { width:min(100%, calc((100dvh - 166px) * 1.83)); min-width:min(100%,660px); margin:auto; }
+.mv-map-dialog .mv-deployment figcaption, .mv-map-dialog .mv-map-key li { font-size:clamp(14px,1.8vmin,19px); }
+.mv-map-dialog .mv-map-key { gap:8px; padding:10px; }
+@media (max-width:640px) {
+  .mv-map-dialog .mv-deployment { min-width:630px; }
+  .mv-map-dialog .mv-map-toggle { position:fixed; }
+  .mv-map-dialog .mv-map-key, .mv-map-dialog .mv-deployment figcaption { width:calc(100vw - 30px); position:sticky; left:0; }
+}
+
+@media (max-height:520px) and (orientation:landscape) {
+  .mv-map-intro header { padding:8px 105px 14px; }
+  .mv-map-intro .mv-theater-sheet { min-height:100%; min-width:100%; }
+  .mv-map-intro footer { flex-wrap:nowrap; padding:8px 10px 6px; }
+  .mv-map-intro footer button { width:auto; order:0; }
+  .mv-map-intro footer span { max-width:32%; }
+  .mv-map-intro .mv-theater-legend { bottom:64px; }
+}

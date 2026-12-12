@@ -1,3 +1,7 @@
+import { Evidence, ReviewSources } from '../story/FieldNotes';
+import { Coach } from './Coach';
+import { finishLesson } from '../tutorial';
+import { HistoryGauge } from './DispatchScene';
 import { useEffect, useRef, useState } from 'react';
 import { Aperture, ArrowRight, Check, FileText, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -107,16 +111,18 @@ export function UnionOverlay() {
                     </div>
                 </>)}
                 {s.phase === 'choice' && beat.kind === 'choice' && <>
+                    <Coach topic={beat.options.some(o=>o.historical) ? 'choice' : 'fictional'}/>
                     <p className="union-question">{beat.prompt}</p>
-                    <fieldset className="union-options" aria-label={beat.prompt}>
+                    <ReviewSources/><fieldset className="union-options" aria-label={beat.prompt}>
                         {beat.options.map(o => <label key={o.id} className={o.id === 'record' ? 'union-record' : undefined}>
                             <input type="radio" name={`union-${beat.id}`} value={o.id} checked={selected?.id === o.id}
                                 onChange={() => { setReplyHeard(beat.id); setSelection({ beatId: beat.id, optionId: o.id }); }} />
-                            <span><strong>{o.label}</strong><small>{o.description}</small></span>
+                            <span><strong>{o.label}</strong>{o.historical && <small>◆ {t('components-experience:dispatch.history')}</small>}<small>{o.description}</small><Evidence option={o.id}/></span>
                         </label>)}
                     </fieldset>
                 </>}
                 {s.phase === 'ending' && s.ending && <>
+                    <HistoryGauge/><Coach topic="ending" paths/>
                     <p className="union-subtitle">{s.ending.subtitle}</p>
                     {s.ending.id === 'fragmented' && outcomeFlags.length === 0
                         ? <p>{t('ui.endingWithoutChoices')}</p>
@@ -125,7 +131,7 @@ export function UnionOverlay() {
                         {outcomeFlags.map(flag => <li key={flag}>{t(`ui.consequences.${flag}`)}</li>)}
                     </ul>}
                     {s.decisions.length > 0 && <details>
-                        <summary>{t('ui.decisions')}</summary>
+                        <summary onClick={()=>finishLesson('ending')}>{t('ui.decisions')}</summary>
                         <ul className="union-trail">{s.decisions.map(decision => {
                             const choice = s.script?.beats[decision.beatId];
                             if (choice?.kind !== 'choice') return null;

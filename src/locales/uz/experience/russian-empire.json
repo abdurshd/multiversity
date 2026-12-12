@@ -112,5 +112,35 @@
         }
       ]
     }
+  },
+  "dispatch": {
+    "charter": {
+      "destination": "Senat maydoni",
+      "text": "Chopar imzolangan nizomni olib qorga qadam qoʻyadi. Vakillar boʻlajak hukmdor vakolatlarini yozma ravishda chekladi."
+    },
+    "truce": {
+      "destination": "Polklar",
+      "text": "Bugun askarlar uyiga qayta oladi. Taxt vorisligi haqidagi hujjatlarda hamon ikki zid daʼvo bor."
+    },
+    "suppression": {
+      "destination": "Saroy",
+      "text": "Saroyga sadoqat qasamyodi yetkazildi. Arzdorlar dardini ayta olmay maydonni tark etadi."
+    }
+  },
+  "street": {
+    "name": "Pavel · mirza",
+    "place": "Senat maydoni",
+    "voice": {
+      "first": "Otam ruxsatsiz qishlogʻidan chiqa olmaydi. Bu yerda uning nomidan kim gapiradi?",
+      "middle": "Qishloqqa bir nusxa olib keldim.",
+      "safe": "Otam nizomni ovoz chiqarib oʻqidi. Bu safar qishloq vakil yubora oldi.",
+      "cost": "Maydon tinch. Otamga hamon ruxsatnoma kerak.",
+      "loss": "Arizam qor ostida qoldi. Uyga quruq qoʻl bilan qaytyapman."
+    },
+    "notes": {
+      "charter": "Ariza · Qishloqqa ozodlik vaʼdasi ham, ovoz huquqi ham kerak.",
+      "truce": "Pavel · Odamlarni uyga qaytarish vaqt beradi, ammo huquq masalasini yechmaydi.",
+      "suppression": "Muhrlar · Zobitlarning oʻzi qishloq nomidan qaror qila olmaydi."
+    }
   }
 }

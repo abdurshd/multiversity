@@ -1,3 +1,7 @@
+import { readDiscovered, writeLocal } from './progress';
+export { readDiscovered } from './progress';
+import { finishLesson } from './tutorial';
+import { sites } from './story/sites';
 import { create } from 'zustand';
 import type {
     Beat,
@@ -30,27 +34,6 @@ export interface Checkpoint {
 export interface HistoryEcho {
     historical: boolean;
     at: number;
-}
-
-const WORLDS_KEY = (chapterId: string) => `mv:worlds:${chapterId}`;
-
-/** Ending ids the player has reached in this episode, across visits. */
-export function readDiscovered(chapterId: string): string[] {
-    try {
-        const raw = window.localStorage.getItem(WORLDS_KEY(chapterId));
-        const parsed: unknown = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
-    } catch {
-        return [];
-    }
-}
-
-function saveDiscovered(chapterId: string, ids: string[]) {
-    try {
-        window.localStorage.setItem(WORLDS_KEY(chapterId), JSON.stringify(ids));
-    } catch {
-        /* storage blocked: discoveries last for this visit only */
-    }
 }
 
 /** Share of decisions with a real counterpart that broke from history, 0-100. */
@@ -97,6 +80,10 @@ interface ExperienceState {
     activeHotspotId: string | null;
     /** Character the scene is paying attention to (the adviser whose option is selected). */
     focusId: string | null;
+    dispatchPending: boolean;
+    survey: boolean;
+    inspection: number;
+    recordOpen: boolean;
     setFocus: (id: string | null) => void;
     visitedHotspots: string[];
     /** Resolved ending (ending phase). */
@@ -111,6 +98,7 @@ interface ExperienceState {
     discovered: string[];
     /** The ending reached this run was new. */
     newWorld: boolean;
+    preview: boolean;
 
     // ── actions ──
     loadScript: (script: ExperienceScript) => void;
@@ -152,6 +140,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     narrationIndex: 0,
     activeHotspotId: null,
     focusId: null,
+    dispatchPending: false, survey: true, inspection: -1, recordOpen: false,
     visitedHotspots: [],
     ending: null,
     battleOutcome: null,
@@ -159,6 +148,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     decisions: [],
     checkpoints: [],
     echo: null,
+    preview: false,
     discovered: [],
     newWorld: false,
 
@@ -173,12 +163,14 @@ export const useExperience = create<ExperienceState>((set, get) => ({
             narrationIndex: 0,
             activeHotspotId: null,
             focusId: null,
+            dispatchPending: false, survey: true, inspection: -1, recordOpen: false,
             visitedHotspots: [],
             ending: null,
             battleOutcome: null,
             decisions: [],
             checkpoints: [],
             echo: null,
+            preview: false,
             discovered: typeof window === 'undefined' ? [] : readDiscovered(script.chapterId),
             newWorld: false,
         }),
@@ -213,6 +205,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
             narrationIndex: 0,
             activeHotspotId: null,
             focusId: null,
+            dispatchPending: false, survey: true, inspection: -1, recordOpen: false,
             battleRunKey: beat.kind === 'battle' ? s.battleRunKey + 1 : s.battleRunKey,
         }));
         if (beat.kind === 'ending') get().resolveEnding();
@@ -223,7 +216,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
         const beat = script?.beats[beatId];
         if (!beat || beat.kind !== 'cinematic') return;
         if (narrationIndex + 1 < beat.narration.length) {
-            set({ narrationIndex: narrationIndex + 1 });
+            set({ narrationIndex: narrationIndex + 1, dispatchPending:false });
         } else {
             get().gotoBeat(beat.next);
         }
@@ -235,7 +228,14 @@ export const useExperience = create<ExperienceState>((set, get) => ({
         if (beat?.kind === 'cinematic') get().gotoBeat(beat.next);
     },
 
-    openHotspot: (id) => set({ activeHotspotId: id }),
+    openHotspot: (id) => {
+        if(id) {
+            const { script, beatId }=get();
+            const beat=script?.beats[beatId];
+            if(beat?.kind==='explore' && beat.hotspots.some(h=>h.id===id && (h.speaker||h.advancesTo))) finishLesson('talk');
+        }
+        set({ activeHotspotId: id });
+    },
     setFocus: (id) => set({ focusId: id }),
 
     visitHotspot: (id) =>
@@ -256,6 +256,10 @@ export const useExperience = create<ExperienceState>((set, get) => ({
                 ?? beat.options.find((o) => o.next === next);
             if (option) {
                 const known = beat.options.some((o) => o.historical);
+                if(!get().preview) {
+                    finishLesson(known ? 'choice' : 'fictional');
+                    if (beat.id === 'negotiation') finishLesson('seals');
+                }
                 const historical = known ? option.historical === true : undefined;
                 set((s) => ({
                     decisions: [...s.decisions, { beatId, optionId: option.id, historical }],
@@ -265,7 +269,14 @@ export const useExperience = create<ExperienceState>((set, get) => ({
         }
         get().applyEffects(effects);
         if (flags?.length) get().addFlags(flags);
+        const site = script && sites[script.chapterId];
+        const decision = get().decisions[get().decisions.length - 1];
         get().gotoBeat(next);
+        // Commit the choice atomically. Show its effect on the home street
+        // before starting the destination scene or its battle clock.
+        if (site && beat?.kind === 'choice' && decision?.beatId === beatId) {
+            set({ dispatchPending: true });
+        }
     },
 
     applyEffects: (effects) => {
@@ -324,7 +335,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
         const known = get().discovered;
         const newWorld = !!ending && !known.includes(ending.id);
         const discovered = ending && newWorld ? [...known, ending.id] : known;
-        if (newWorld && typeof window !== 'undefined') saveDiscovered(script.chapterId, discovered);
+        if (!get().preview && newWorld && typeof window !== 'undefined') writeLocal('mv:worlds:'+script.chapterId, discovered);
         set({ ending, phase: 'ending', discovered, newWorld });
     },
 

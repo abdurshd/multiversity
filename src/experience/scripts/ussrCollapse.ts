@@ -457,6 +457,7 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "record",
+          "historical": true,
           "label": "Follow the historical record",
           "description": "See what happened in December.",
           "effects": {},

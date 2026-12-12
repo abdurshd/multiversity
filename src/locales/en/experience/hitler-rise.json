@@ -920,5 +920,59 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "hold": {
+      "destination": "Odeonsplatz",
+      "text": "The police stay in place. Herr Lechner pulls his cart away from the crowd. He still needs to buy bread."
+    },
+    "let-pass": {
+      "destination": "Munich",
+      "text": "The cordon opens. Shopkeepers close their shutters as the putschists take over the street."
+    },
+    "arrest-leaders": {
+      "destination": "The court",
+      "text": "The column stops. Witnesses give their names to the clerk. The next decision belongs to a court."
+    }
+  },
+  "street": {
+    "name": "Otto · bookseller",
+    "place": "Munich",
+    "voice": {
+      "first": "A neighbor asked me to hide his newspapers. He is afraid to walk home with them.",
+      "middle": "A customer wants the names of everyone who bought a certain book. I refuse.",
+      "safe": "My neighbor reads at the window again. I kept his papers.",
+      "cost": "My neighbor fled. I send his books a few at a time.",
+      "loss": "They took my neighbor. I keep his key. No one has come for it."
+    },
+    "notes": {
+      "hold": "Statement · Shopkeepers fear the marchers.",
+      "let-pass": "Otto · We have already shut our doors.",
+      "arrest-leaders": "Court file · Witnesses are willing to testify.",
+      "lenient": "Transcript · The accused uses the trial as a platform.",
+      "deport": "Otto · Exile will not erase the movement here.",
+      "full-term": "Verdict · Prison cannot settle a political crisis.",
+      "appoint": "Memo · The cabinet believes it can control Hitler.",
+      "schleicher": "Otto · A general is no substitute for a vote.",
+      "public-works": "Payroll · Thousands seek work.",
+      "decree-rule": "Otto · Who can challenge a decree?",
+      "sign": "Draft · Civil liberties would be suspended.",
+      "refuse": "Otto · My neighbor still needs protection.",
+      "one-charge": "Letter · Families fear reprisals.",
+      "two-charges": "Otto · Even a change of government cannot bring the dead back."
+    },
+    "news": {
+      "lenient": "The speeches are back in circulation. Otto takes the buyers’ ledger home.",
+      "deport": "The speaker leaves. His supporters still gather outside the shop.",
+      "full-term": "The shop reopens. Otto keeps the witness statements on file.",
+      "appoint": "The new chancellor’s name is in every window. A neighbor asks Otto to hide her books.",
+      "schleicher": "A new cabinet takes office. The reading group waits for news of elections.",
+      "public-works": "Workers return for the evening paper. Otto orders another bundle.",
+      "decree-rule": "New decrees cover the window. The reading group stops meeting.",
+      "sign": "The police request the customer list. Otto closes early.",
+      "refuse": "A lawyer arrives to take the neighbors’ statements.",
+      "one-charge": "Arrests follow. Another family disappears from Otto’s street.",
+      "two-charges": "Otto starts a list of the missing. The first page fills before noon."
+    }
   }
 }

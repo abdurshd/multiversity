@@ -280,5 +280,51 @@
       "name": "Vladimir Lenin",
       "role": "Bolsheviklar yetakchisi"
     }
+  },
+  "dispatch": {
+    "ledger": {
+      "destination": "Gʻalla ombori",
+      "text": "Har vagonga ikki imzo kerak. Endi non navbatidagilar raqamlarni temiryoʻl daftari bilan solishtira oladi."
+    },
+    "guards": {
+      "destination": "Dispetcherlik idorasi",
+      "text": "Poyezd kirib keladi. Kamomad haqida maʼlumot bera oladigan temiryoʻl vakillari esa ketmoqda."
+    },
+    "defer": {
+      "destination": "Vazirlik",
+      "text": "Ariza bir stoldan boshqasiga oʻtdi. Novvoyxona navbatining oxiridagilarga endi eshik ham koʻrinmaydi."
+    }
+  },
+  "street": {
+    "name": "Misha · hammol",
+    "place": "Petrograd",
+    "voice": {
+      "first": "Olti vagonni boʻshatdim. Novvoy toʻrttasiga imzo chekdi. Singlim hamon navbatda.",
+      "middle": "Kim imzo qoʻyganini bilaman. Gazetaga aytaymi?",
+      "safe": "Daftarni singlim oʻzi tekshirdi. Donni keyingi bekatdan topdik.",
+      "cost": "Non keldi. Qolganini soʻraganim uchun meni smenadan olishdi.",
+      "loss": "Daftarni olib ketishdi. Singlim qishloqqa qaytib ketdi."
+    },
+    "notes": {
+      "ledger": "Yuk xati · Ikki vagonning tilxati yoʻq.",
+      "guards": "Misha · Soqchilar vagonni siljitar. Hisobimizni tushunarmikan?",
+      "defer": "Vazirlik muhri · Javob sanasi yoʻq.",
+      "plural": "Majlis daftari · Kasaba uyushmalari oʻrin soʻrayapti.",
+      "party": "Misha · Bir buyruq bilan poyezd bugun joʻnashi mumkin.",
+      "election": "Saylov qutisi · Qishloq ovozlari kech yetib keladi.",
+      "protect": "Bayonnoma · Ochiq ovoz bilan qoʻmita qarori bekor boʻlishi mumkin.",
+      "censor": "Misha · Tilxatlarim bosmaxonada.",
+      "dissolve": "Misha · Singlim majlisga ovoz berdi.",
+      "delay": "Misha · Yangi sanani kim belgilaydi?"
+    },
+    "news": {
+      "plural": "Temiryoʻlchilar vakillari muzokaraga qoʻshildi. Misha ikkala tilxatni olib keldi.",
+      "party": "Partiya vakili daftarni oldi. Delegatlar tashqarida kutmoqda.",
+      "election": "Saylov qoplari pochta bilan keldi. Misha bir tokchani boʻshatdi.",
+      "protect": "Vokzalda bayonnoma osib qoʻyildi. Mishaning singlisi uni ovoz chiqarib oʻqiyapti.",
+      "censor": "Gazetada tilxatlar bosilishi kerak boʻlgan ustun boʻsh qoldi.",
+      "dissolve": "Delegatlar uyga qaytish uchun chipta navbatida. Misha hujjatlarini joylayapti.",
+      "delay": "Eʼlon taxtasidan sana oʻchirildi. Muhrlangan qoplar omborda qoldi."
+    }
   }
 }

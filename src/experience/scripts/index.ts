@@ -1,41 +1,27 @@
-import { aiRevolutionScript } from './aiRevolution';
 import type { ExperienceScript } from '../types';
-import { russianEmpireScript } from './russianEmpire';
-import { timurScript } from './timur';
-import { usIndependenceScript } from './usIndependence';
-import { frenchRevolutionScript } from './frenchRevolution';
-import { lincolnEraScript } from './lincolnEra';
-import { worldWar1Script } from './worldWar1';
-import { worldWar2Script } from './worldWar2';
-import { koreanWarScript } from './koreanWar';
+import type { EXPERIENCE_CHAPTER_IDS } from '../available';
 
-import { leninRevolutionScript } from './leninRevolution';
-import { ussrCollapseScript } from './ussrCollapse';
-import { covidPandemicScript } from './covidPandemic';
-import { hitlerRiseScript } from './hitlerRise';
-import { coldWarScript } from './coldWar';
-import { futureEarthScript } from './futureEarth';
-
-const SCRIPTS: Record<string, ExperienceScript> = {
-    'russian-empire': russianEmpireScript,
-    'ai-revolution': aiRevolutionScript,
-    'timur-legacy': timurScript,
-    'us-independence': usIndependenceScript,
-    'french-revolution': frenchRevolutionScript,
-    'lincoln-era': lincolnEraScript,
-    'world-war-1': worldWar1Script,
-    'world-war-2': worldWar2Script,
-    'korea-destiny': koreanWarScript,
-    'lenin-revolution': leninRevolutionScript,
-    'ussr-collapse': ussrCollapseScript,
-    'covid-pandemic': covidPandemicScript,
-    'hitler-rise': hitlerRiseScript,
-    'cold-war': coldWarScript,
-    'future-earth': futureEarthScript,
+type Chapter = typeof EXPERIENCE_CHAPTER_IDS[number];
+const scripts: Record<Chapter, () => Promise<ExperienceScript>> = {
+    'russian-empire': () => import('./russianEmpire').then(m => m.russianEmpireScript),
+    'ai-revolution': () => import('./aiRevolution').then(m => m.aiRevolutionScript),
+    'timur-legacy': () => import('./timur').then(m => m.timurScript),
+    'us-independence': () => import('./usIndependence').then(m => m.usIndependenceScript),
+    'french-revolution': () => import('./frenchRevolution').then(m => m.frenchRevolutionScript),
+    'lincoln-era': () => import('./lincolnEra').then(m => m.lincolnEraScript),
+    'world-war-1': () => import('./worldWar1').then(m => m.worldWar1Script),
+    'world-war-2': () => import('./worldWar2').then(m => m.worldWar2Script),
+    'korea-destiny': () => import('./koreanWar').then(m => m.koreanWarScript),
+    'lenin-revolution': () => import('./leninRevolution').then(m => m.leninRevolutionScript),
+    'ussr-collapse': () => import('./ussrCollapse').then(m => m.ussrCollapseScript),
+    'covid-pandemic': () => import('./covidPandemic').then(m => m.covidPandemicScript),
+    'hitler-rise': () => import('./hitlerRise').then(m => m.hitlerRiseScript),
+    'cold-war': () => import('./coldWar').then(m => m.coldWarScript),
+    'future-earth': () => import('./futureEarth').then(m => m.futureEarthScript),
 };
 
-export function getExperienceScript(chapterId: string): ExperienceScript | null {
-    return SCRIPTS[chapterId] ?? null;
+export async function getExperienceScript(chapterId: string): Promise<ExperienceScript | null> {
+    return Object.prototype.hasOwnProperty.call(scripts, chapterId) ? scripts[chapterId as Chapter]() : null;
 }
 
 export { hasExperience } from '../available';

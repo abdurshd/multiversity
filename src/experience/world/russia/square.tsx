@@ -261,7 +261,7 @@ export function SquareSet({ dusk, deserted }: { dusk: boolean; deserted: boolean
     const scene = useThree(state => state.scene);
     useLayoutEffect(() => {
         const original = scene.fog;
-        const haze = new THREE.Fog(fogColor, 34, 205);
+        const haze = new THREE.Fog(fogColor, 68, 242);
         scene.fog = haze;
         return () => { if (scene.fog === haze) scene.fog = original; };
     }, [fogColor, scene]);

@@ -770,5 +770,49 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "unify": {
+      "destination": "Lagos",
+      "text": "Butun federatsiya uchun yagona suv daftari ochildi. Ngozi birinchi sahifadan oʻz lagerini izlaydi."
+    },
+    "upload": {
+      "destination": "Arxiv",
+      "text": "Xotiralaringiz arxivga oʻtdi. Toʻgʻon ortida esa Ngozi hali ham ichimlik suviga muhtoj."
+    },
+    "strike": {
+      "destination": "Lagos",
+      "text": "Ovoz berish tugadi. Ngozining ismini yozib ulgurmay suv daftari yopildi."
+    }
+  },
+  "street": {
+    "name": "Ayo · arxivchi",
+    "place": "Yer · jonli arxiv",
+    "voice": {
+      "first": "Bu sohilni meros oladiganlar uchun ovozimni yozib qoldiryapman.",
+      "middle": "Siz ovozimning nusxasini eshityapsiz. Eski xaritamizdagi quduq hali bormi?",
+      "safe": "Kimdir nevaramning xaritasini qoʻshibdi. Quduq oʻrnida endi bogʻ bor.",
+      "cost": "Xarita saqlandi. Oilamning ovozini eshitishga ruxsat kerak.",
+      "loss": "Bu oxirgi yozuv. Javob beradigan odam qolmadi."
+    },
+    "notes": {
+      "unify": "Roʻyxat · Lagerlarga hali oʻrin berilmadi.",
+      "upload": "Ayo · Arxivimiz chanqogʻimizni qondirolmaydi.",
+      "strike": "Taxmin · Aloqa hech qachon oʻrnatilmasligi mumkin.",
+      "recognize": "Ariza · Mars oʻz sudini istaydi.",
+      "blockade": "Ayo · Har bir manzil yuk yetib kelishiga bogʻliq.",
+      "consume": "Tadqiqot · Sayyorani qayta yaratib boʻlmaydi.",
+      "preserve": "Ayo · Kutsak, yana bir avlod oʻtadi.",
+      "join": "Nizom · Aʼzolar umumiy qoidalarni qabul qiladi.",
+      "refuse": "Ayo · Mustaqillik yakkalanishga olib kelishi mumkin."
+    },
+    "news": {
+      "recognize": "Ayo Mars qonunlariga muvofiq ikkinchi arxivni ochdi.",
+      "blockade": "Marsdan hujjat kelmadi. Ayo bir sahifani boʻsh qoldirdi.",
+      "consume": "Ayo quduq yoʻqolganini qayd etdi. Koordinatalari saqlanib qoldi.",
+      "preserve": "Bir guruh tadqiqotchi quduqni tekshirish uchun piyoda qaytdi.",
+      "join": "Birinchi mehmon eski xaritaning nusxasini soʻradi.",
+      "refuse": "Arxiv faqat mahalliy aholi uchun ochiq. Ayo mehmonlar daftarini yopdi."
+    }
   }
 }

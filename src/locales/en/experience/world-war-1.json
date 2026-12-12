@@ -703,5 +703,48 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "speed-away": {
+      "destination": "Franz Joseph Street",
+      "text": "The car clears the corner. A wrong turn has spared two lives. Vienna still has a crisis in the Balkans."
+    },
+    "reverse": {
+      "destination": "The quay",
+      "text": "The driver tries to rejoin the route along the river. For a moment the motorcade stands still."
+    }
+  },
+  "street": {
+    "name": "Emir · tram conductor",
+    "place": "Sarajevo",
+    "voice": {
+      "first": "My son is on the bridge. I told him to watch the turn.",
+      "middle": "Young men board in uniform. They buy single tickets.",
+      "safe": "My son took over my route. Now I ride for free.",
+      "cost": "My son came back with a limp. We share the early shift.",
+      "loss": "My son’s ticket is still in my pocket. There was no return journey."
+    },
+    "notes": {
+      "speed-away": "Route sheet · The revised route follows the quay.",
+      "reverse": "Emir · The driver still has the old directions.",
+      "blank-cheque": "Cable · Vienna wants an unconditional pledge.",
+      "halt-in-belgrade": "Emir · The papers still talk of mediation.",
+      "wheel": "Postcard · The men have marched for weeks.",
+      "encircle": "Emir · Another long march means more empty seats.",
+      "send": "Cable · Mexico is being asked to take a risk.",
+      "cancel": "Emir · Our mail is already being read.",
+      "accept": "Petition · Families want the trains back.",
+      "refuse": "Emir · There is no coal for winter."
+    },
+    "news": {
+      "blank-cheque": "Leave is canceled. Emir sells the last seats to reservists.",
+      "halt-in-belgrade": "The school excursion is back on the timetable.",
+      "wheel": "Men come back from the station on foot. They spent their fare on food.",
+      "encircle": "Another tram is reserved for the wounded.",
+      "send": "The telegram makes the papers. Passengers read it in silence.",
+      "cancel": "Emir collects letters from passengers for the evening train.",
+      "accept": "The first returning soldiers crowd the tram steps.",
+      "refuse": "Coal runs out. Emir walks the route with a sack of post."
+    }
   }
 }

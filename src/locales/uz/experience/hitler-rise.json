@@ -920,5 +920,59 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "hold": {
+      "destination": "Odeonsplats",
+      "text": "Politsiya joyidan jilmaydi. Janob Lexner aravasini olomondan chetga tortadi. U hali non sotib olishi kerak."
+    },
+    "let-pass": {
+      "destination": "Myunxen",
+      "text": "Politsiya yoʻl ochadi. Isyonchilar koʻchani egallagach, doʻkondorlar deraza tavaqalarini yopadi."
+    },
+    "arrest-leaders": {
+      "destination": "Sud",
+      "text": "Yurish toʻxtadi. Guvohlar kotibga ism-sharifini aytadi. Endi qarorni sud chiqaradi."
+    }
+  },
+  "street": {
+    "name": "Otto · kitobfurush",
+    "place": "Myunxen",
+    "voice": {
+      "first": "Qoʻshnim gazetalarini yashirib turishimni soʻradi. Ularni uyiga olib ketishga qoʻrqyapti.",
+      "middle": "Bir xaridor bir kitobni kimlar sotib olganini soʻradi. Ismlarini bermadim.",
+      "safe": "Qoʻshnim yana deraza yonida gazeta oʻqiydi. Gazetalarini saqlab qoʻygandim.",
+      "cost": "Qoʻshnim qochib ketdi. Kitoblarini oz-ozdan joʻnataman.",
+      "loss": "Qoʻshnimni olib ketishdi. Kaliti menda. Hech kim soʻrab kelmadi."
+    },
+    "notes": {
+      "hold": "Guvohlik · Doʻkondorlar namoyishchilardan qoʻrqyapti.",
+      "let-pass": "Otto · Eshiklarni allaqachon yopdik.",
+      "arrest-leaders": "Sud ishi · Guvohlar koʻrsatma berishga tayyor.",
+      "lenient": "Bayonnoma · Ayblanuvchi sudni minbarga aylantirdi.",
+      "deport": "Otto · Surgun bilan bu yerdagi harakat yoʻqolmaydi.",
+      "full-term": "Hukm · Qamoq siyosiy inqirozni hal qilmaydi.",
+      "appoint": "Qayd · Hukumat Gitlerni nazorat qila olamiz deb oʻylaydi.",
+      "schleicher": "Otto · General ovoz berishning oʻrnini bosa olmaydi.",
+      "public-works": "Ish haqi daftari · Minglab odam ish izlayapti.",
+      "decree-rule": "Otto · Farmonga kim eʼtiroz bildira oladi?",
+      "sign": "Loyiha · Fuqarolik erkinliklari cheklanadi.",
+      "refuse": "Otto · Qoʻshnimga hali ham himoya kerak.",
+      "one-charge": "Maktub · Oilalar oʻch olishlaridan qoʻrqyapti.",
+      "two-charges": "Otto · Hukumat almashsa ham halok boʻlganlar qaytmaydi."
+    },
+    "news": {
+      "lenient": "Nutqlar yana tarqalmoqda. Otto xaridorlar daftarini uyiga olib ketdi.",
+      "deport": "Notiq ketdi. Tarafdorlari hamon doʻkon oldiga toʻplanmoqda.",
+      "full-term": "Doʻkon qayta ochildi. Otto guvohlarning koʻrsatmalarini saqlab qoʻydi.",
+      "appoint": "Har bir vitrinda yangi kanslerning ismi. Qoʻshnisi Ottodan kitoblarini yashirib qoʻyishni soʻradi.",
+      "schleicher": "Yangi hukumat ish boshladi. Kitobxonlar toʻgaragi saylov xabarini kutyapti.",
+      "public-works": "Ishchilar kechki gazetani olgani qaytdi. Otto yana bir bogʻlam buyurtma qildi.",
+      "decree-rule": "Yangi farmonlar oynani qoplagan. Kitobxonlar endi yigʻilmaydi.",
+      "sign": "Politsiya mijozlar roʻyxatini talab qildi. Otto doʻkonni erta yopdi.",
+      "refuse": "Advokat qoʻshnilarning koʻrsatmalarini yozib olgani keldi.",
+      "one-charge": "Hibsga olishlar boshlandi. Otto yashaydigan koʻchada yana bir oila gʻoyib boʻldi.",
+      "two-charges": "Otto yoʻqolganlar roʻyxatini tuza boshladi. Tushgacha bir sahifa toʻldi."
+    }
   }
 }

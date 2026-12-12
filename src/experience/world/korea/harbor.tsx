@@ -144,10 +144,11 @@ function Crane({ at }: { at: Point }) {
 }
 
 export function RampBoat({ at, turn = 0, run = 0, phase = 0 }: { at: Point; turn?: number; run?: number; phase?: number }) {
+    const still = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const boat = useRef<THREE.Group>(null);
     const wake = useRef<THREE.Group>(null);
     useFrame(({ clock }) => {
-        if (!boat.current || !wake.current) return;
+        if (still || !boat.current || !wake.current) return;
         const t = clock.elapsedTime;
         const cycle = (Math.sin(t * 0.29 + phase) + 1) / 2;
         boat.current.position.y = Math.sin(t * 1.45 + phase) * 0.13;
@@ -249,7 +250,10 @@ export function IncheonPort({ beat }: { beat: string }) {
         {landing && <>
             <RampBoat at={[-7.4, 0.35, -58.6]} />
             <RampBoat at={[8.8, 0.35, -57.6]} />
-            <People at={[-2.7, 0.35, -64.5]} count={9} seed={52} spread={6} military />
+            {[-44,-23,-3,19,44].map((x,i) => <group key={x}>
+                <RampBoat at={[x, .35, -42]} run={12} phase={i * 1.2} />
+                <People at={[x, .44, -65]} count={44} seed={52+i} spread={15} military />
+            </group>)}
         </>}
         {!landing && <>
             <Block at={[-80, 2.76, 167.4]} size={[9.4, 0.21, 11.3]} color="#78857b" texture={groundNoise('#acb0a0', [3, 2])} />

@@ -1,0 +1,88 @@
+import type { CharacterOutfit, EnvironmentId, Vec3 } from '../types';
+import type { Decision } from '../store';
+
+export type Trade = 'scribe'|'radio'|'wire'|'bread'|'press'|'rail'|'clerk'|'clinic'|'network'|'water';
+export interface Site {
+    world: EnvironmentId;
+    at: Vec3;
+    scale: number;
+    outfit: CharacterOutfit;
+    trade: Trade;
+    cloth: string;
+    refuge: string[];
+    loss: string[];
+    turn?: number;
+    arrival?: Vec3;
+}
+
+// Positions are on the same streets used by the walking scenes. The local
+// inspection stage is twelve units across, facing +Z before rotation.
+export const sites: Record<string, Site> = {
+    'us-independence': {world:'philadelphia',at:[0,.16,23],scale:1.24,arrival:[-6,.15,18],outfit:'statesman',trade:'press',cloth:'#865736',
+        refuge:['united-states','confederated-states','republic-alone'],loss:['british-victory','british-victory-yorktown']},
+    'russian-empire': {world:'senate-1825',at:[8,.32,16],scale:.62,arrival:[4,.32,12],outfit:'frock-coat',trade:'clerk',cloth:'#406a5b',
+        refuge:['charter'],loss:['suppression']},
+    'lenin-revolution': {world:'petrograd-1917',at:[0,.14,9],scale:.54,arrival:[-3,.14,7],outfit:'suit',trade:'rail',cloth:'#9b673b',
+        refuge:['coalition','assembly'],loss:['brittle']},
+    'ussr-collapse': {world:'union-square-1991',at:[0,.08,2],scale:.44,arrival:[-3,.08,3],outfit:'suit',trade:'rail',cloth:'#5d7087',
+        refuge:['compact','protected'],loss:['fragmented','authority']},
+    'hitler-rise': {world:'munich-1923',at:[0,.16,8],scale:1.1,arrival:[-5,.16,0],outfit:'homburg',trade:'press',cloth:'#61625a',
+        refuge:['republic-endures','republic-defended'],loss:['downfall','himmler-reich','beer-hall','beer-hall-open']},
+    'world-war-1': {world:'sarajevo-1914',at:[-14,.24,-26],turn:Math.PI,scale:.8,arrival:[-20,.22,-23],outfit:'suit',trade:'clerk',cloth:'#885044',
+        refuge:['long-peace','long-peace-belgrade'],loss:['total-defeat']},
+    'korea-destiny': {world:'seoul-1945',at:[0,.2,21],scale:.85,arrival:[-5,.2,19],outfit:'suit',trade:'clerk',cloth:'#387577',
+        refuge:['neutral-korea','blue-korea'],loss:['atomic-war']},
+    'cold-war': {world:'berlin-1948',at:[0,.2,16],scale:1.08,arrival:[5,.2,11],outfit:'frock-coat',trade:'bread',cloth:'#88584a',
+        refuge:['wall-falls'],loss:['nuclear-war','soviet-victory','soviet-victory-berlin','soviet-victory-cuba','soviet-victory-convoy']},
+    'covid-pandemic': {world:'covid-hospital',at:[0,.24,7],scale:1.04,arrival:[-5,.24,4],outfit:'scrubs',trade:'clinic',cloth:'#347d85',
+        refuge:['contained','peoples-vaccine','careful-country'],loss:['long-plague']},
+    'ai-revolution': {world:'ai-campus',at:[0,.24,35],scale:1.37,arrival:[6,.23,35],outfit:'casual',trade:'network',cloth:'#74477c',
+        refuge:['partnership','careful-peace'],loss:['paperclip','flash-war','disconnect']},
+    'future-earth': {world:'earth-2100',at:[0,.25,28],scale:1.18,arrival:[-6,.23,21],outfit:'jumpsuit',trade:'water',cloth:'#20828c',
+        refuge:['among-the-stars','garden-of-minds'],loss:['silent-earth','silent-earth-coup','silent-earth-mars']},
+    'world-war-2': {world:'london-1940', at:[16,.14,20],scale:1.55,outfit:'suit',trade:'radio',cloth:'#486979',arrival:[10,.13,14],
+        refuge:['no-appeasement','allied-victory'],loss:['nazi-europe','d-day-fails']},
+    'lincoln-era': {world:'springfield', at:[0,.16,16],scale:1.34,outfit:'frock-coat',trade:'wire',cloth:'#475659',arrival:[-6,.15,9],
+        refuge:['lincoln-survives','lincoln-survives-grant','union-restored','peaceful-abolition'],loss:['confederacy-wins','confederacy-antietam','confederacy-peaceful']},
+    'french-revolution': {world:'paris-1789',at:[0,.15,16],scale:1.15,outfit:'statesman',trade:'bread',cloth:'#a26332',arrival:[-5,.14,11],
+        refuge:['constitutional-monarchy','girondist-victory','girondist-victory-danton','directory-republic'],loss:['robespierre-eternal','old-regime','old-regime-valmy','old-regime-marengo']},
+    'timur-legacy': {world:'samarkand-day', at:[0,.12,16], scale:1.04, outfit:'scholar', trade:'scribe', cloth:'#b04439',
+        arrival:[4,.15,9], refuge:['unified-succession'], loss:['historical-fragmentation']},
+};
+
+export const noteId=(beat:string,option:string)=>'source/'+beat+'/'+option;
+
+// Consequences for this person's workplace, independent of the historical
+// badge. An unlisted order keeps the normal shift, with reduced stock.
+type Access={open:string[];closed:string[]};
+const workplaces:Partial<Record<EnvironmentId,Access>>={
+    'samarkand-day':{open:['consolidate','shahrukh','council-rule','negotiate'],closed:['crush','wait']},
+    'london-1940':{open:['resist','fight-on','radar-defense','ambush','go'],closed:['negotiate','vengeance','caution','delay']},
+    springfield:{open:['buyout-plan','gradual','sign','hold-ridge','grant-escort'],closed:['immediate','let-go','delay','go']},
+    'paris-1789':{open:['parley','restore','exile','danton','refuse'],closed:['let-pass','execute','purge']},
+    philadelphia:{open:['declare','dominion','steuben','equal-alliance','constitution'],closed:['raid','protectorate']},
+    'senate-1825':{open:['charter'],closed:['suppression']},
+    'petrograd-1917':{open:['ledger','plural','protect'],closed:['defer','party','censor','dissolve','delay']},
+    'union-square-1991':{open:['consent','joint','rights','sovereign','coordination'],closed:['pressure','defer','record','rival']},
+    'munich-1923':{open:['arrest-leaders','full-term','public-works','refuse','two-charges'],closed:['let-pass','lenient','appoint','decree-rule','sign','one-charge']},
+    'sarajevo-1914':{open:['speed-away','halt-in-belgrade','wheel','cancel','accept'],closed:['reverse','blank-cheque','send','refuse']},
+    'seoul-1945':{open:['trusteeship','inchon','halt','fire-macarthur'],closed:['attack','nukes']},
+    'berlin-1948':{open:['airlift','quarantine','secret-deal','hold-fire','grand-bargain'],closed:['withdraw','airstrike','strike','retaliate']},
+    'covid-hospital':{open:['warn','trace','waive'],closed:['silence','open']},
+    'ai-campus':{open:['talk','ubi','rights'],closed:['shutdown','ban','weapon']},
+    'earth-2100':{open:['unify','recognize','preserve','join'],closed:['strike','blockade','consume']},
+};
+
+export function streetState(site:Site, flags:string[], decisions:Decision[], ending?:string){
+    const route=decisions[decisions.length-1]?.optionId??'';
+    const has=(...keys:string[])=>keys.some(k=>flags.includes(k));
+    const access=workplaces[site.world];
+    const closed=ending ? site.loss.includes(ending) : !!access?.closed.includes(route);
+    const open=ending ? site.refuge.includes(ending) && !(site.trade==='wire' && has('delayed')) :
+        !!access?.open.includes(route);
+    const fate=closed?'loss':open?'safe':'cost';
+    const west=has('path-west');
+    const heir=has('heir-pir')?1:has('heir-shahrukh')?2:has('heir-council')?3:0;
+    const caravan=site.trade==='scribe' && has('path-west','path-east') && !closed;
+    return {fate,route,closed,open,west,heir,caravan};
+}

@@ -8,7 +8,7 @@ const atmosphere = {
     town: { zenith: '#313550', horizon: '#ac6b52', haze: '#93776f', near: 105, far: 360 },
     city: { zenith: '#6d8faf', horizon: '#d7c6ab', haze: '#c9baa4', near: 140, far: 400 },
     harbor: { zenith: '#2d3a57', horizon: '#aa785e', haze: '#887571', near: 105, far: 380 },
-    battle: { zenith: '#6f8fa8', horizon: '#d2c4a4', haze: '#c2b69b', near: 108, far: 344 },
+    battle: { zenith: '#6f8fa8', horizon: '#d2c4a4', haze: '#c2d5da', near: 192, far: 510 },
 };
 
 export function CivilAtmosphere({ place }: { place: keyof typeof atmosphere }) {

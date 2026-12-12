@@ -359,6 +359,24 @@ const portraits: Record<string, Study & { tone: string }> = {
 };
 
 const unpictured: Record<string, Study> = {
+    // Recurring fictional witnesses. Keep the same face on arrival and return.
+    'local-samarkand-day': {tone:'#bc845e',hair:['covered','#332420'],headwear:'turban',headwearColor:'#efe2c5',beard:['point','#47332a'],age:.42,face:{cheek:1.12,brow:1.14}},
+    'local-london-1940': {hair:['wave','#905435'],eyes:'#567784',glasses:'round',hat:'bare',age:.28,face:{height:1.09,jaw:.9}},
+    'local-springfield': {tone:'#804d38',hair:['crop','#19171a'],beard:['chinstrap','#221919'],hat:'bare',age:.36,face:{noseWidth:1.16,jaw:1.05,mouth:1.12}},
+    'local-paris-1789': {tone:'#cb9172',hair:['queue','#48302b'],moustache:['chevron','#462b1c'],hat:'bare',age:.5,face:{width:1.13,cheek:1.15}},
+    'local-philadelphia': {hair:['queue','#514030'],glasses:'oval',hat:'bare',age:.48},
+    'local-senate-1825': {hair:['wave','#412c1e'],beard:['whiskers','#44271e'],age:.3},
+    'local-petrograd-1917': {hair:['crop','#61412b'],moustache:['walrus','#69462e'],age:.46,detail:'weathered'},
+    'local-union-square-1991': {hair:['receding','#5d5044'],hat:'bare',age:.6,glasses:'square'},
+    'local-munich-1923': {hair:['part','#7d7464'],age:.54,glasses:'round'},
+    'local-sarajevo-1914': {hair:['crop','#342622'],moustache:['handlebar','#392925'],age:.4},
+    'local-seoul-1945': {hair:['part','#201b1a'],eyes:'#38241c',age:.23,face:{lid:.8,cheek:1.12}},
+    'local-berlin-1948': {hair:['wave','#754e35'],hat:'bare',age:.41},
+    'local-covid-hospital': {hair:['center','#19171b'],hat:'bare',eyes:'#321e1c',age:.28,face:{lid:.87,jaw:.87,cheek:1.1}},
+    'local-ai-campus': {hair:['wave','#251919'],glasses:'square',age:.22,tone:'#a56847'},
+    'local-earth-2100': {hair:['crop','#221916'],tone:'#724128',age:.46,face:{width:1.05,noseWidth:1.1}},
+    'isaac-family': {hair:['covered','#dac49a'],tone:'#764332',age:.33,hat:'bare',face:{jaw:.9,cheek:1.08}},
+
     // Future Earth: invented characters
     okafor: {
         tone: '#7a4a32',

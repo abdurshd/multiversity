@@ -22,7 +22,7 @@ export interface Unit {
     target: number;
     cooldown: number;
     lastAttack: number;
-    /** Time since death (for fall + sink animation). */
+    /** Time since death for the fall animation. */
     deadT: number;
     bobPhase: number;
 }
@@ -134,7 +134,7 @@ function spawnArmy(
     const heading = deployment ? formationHeading(deployment, side) : side === 'player' ? Math.PI : 0;
     const forwardX = Math.sin(heading);
     const forwardZ = Math.cos(heading);
-    const rowOffset = type === 'archer' ? 16 : type === 'cavalry' ? 8 : 0;
+    const rowOffset = type === 'archer' ? 19 : type === 'cavalry' ? 6 : 0;
     const specialist = type === 'cavalry' || (modern && type === 'archer');
     const spacing = type === 'cavalry' && armour ? 5.2 : specialist ? 3.9 : 3.2;
     const perRow = Math.max(2, Math.floor((anchor?.width ?? 70) / spacing));
@@ -146,10 +146,17 @@ function spawnArmy(
         // Fill the center out so reinforcements can extend a partial rank.
         const lane = col % 2 === 0 ? col / 2 : -(col + 1) / 2;
         const s = statsFor(type, musket, modern, armour);
-        const lateral = lane * spacing + (rnd() - 0.5) * 1.2;
-        const depth = rowOffset + row * (specialist ? spacing : 3);
-        const x = baseX + (anchor ? lateral * forwardZ - depth * forwardX : lateral);
-        const z = baseZ + (anchor ? -lateral * forwardX - depth * forwardZ : sign * depth) + (rnd() - 0.5) * 1.4;
+        // Separate companies and stagger their fronts. The central files
+        // keep their cadence through a wheel, with some drift on the wings.
+        const wing = Math.abs(lane) >= perRow / 6 ? Math.sign(lane) : 0;
+        const mounted = type === 'cavalry' && !armour;
+        const lateral = mounted ? Math.sign(lane || 1) * ((anchor?.width ?? 70) / 2 + 5 + Math.abs(lane % 3) * 3.4)
+            : lane * spacing + wing * (modern ? 6 : 4) + (rnd() - .5) * (modern ? .94 : .22);
+        const depth = mounted ? Math.floor(Math.abs(lane) / 3) * 5 + row * 17 :
+            rowOffset + row * (specialist ? spacing : 3) + Math.abs(wing) * (modern ? 6 : 3) + wing * lane * .22;
+        const bluff = deployment?.objective.terrain === 'beach' && anchor?.hold && side === 'enemy';
+        const x = baseX + (bluff ? wing * 14 : 0) + (anchor ? lateral * forwardZ - depth * forwardX : lateral);
+        const z = baseZ + (bluff ? 7 * Math.cos(x * .095) : 0) + (anchor ? -lateral * forwardX - depth * forwardZ : sign * depth) + (rnd() - 0.5) * (modern ? 1.2 : .25);
         units.push({
             side,
             type,
@@ -159,10 +166,10 @@ function spawnArmy(
             maxHp: s.hp * defense,
             dmg: s.dmg * attack,
             range: s.range,
-            speed: s.speed * (0.9 + rnd() * 0.2),
+            speed: s.speed * (specialist ? .92 + rnd() * .16 : .99 + rnd() * .02 + wing * .025),
             state: anchor?.hold ? 'hold' : 'advance',
             heading,
-            lane: lane * 2 / perRow,
+            lane: (lane + wing * .9) * 2 / perRow,
             waypoint: anchor?.route?.length ? 0 : undefined,
             post: anchor?.hold ? { x, z } : undefined,
             target: -1,
@@ -477,7 +484,12 @@ export function tick(state: BattleState, dt: number) {
             u.state = 'advance';
             const boost = surge ? (u.type === 'cavalry' ? 2 : 1.6) : 1;
             const step = u.speed * boost * dt;
-            if (waypoint && route && anchor && u.waypoint !== undefined) {
+            if (!waypoint && !surge && !post && u.type === 'infantry' && forms && dist > range + 12) {
+                const advance = formationHeading(forms, u.side);
+                const offset = (u.lane ?? 0) * (anchor?.width ?? 60) * .46;
+                const line = forms[u.side === 'player' ? 'enemy' : 'player'].at;
+                moveToward(u, line[0] + Math.cos(advance) * offset, line[1] - Math.sin(advance) * offset, step);
+            } else if (waypoint && route && anchor && u.waypoint !== undefined) {
                 const prev = route[u.waypoint - 1]?.at ?? anchor.at;
                 const next = route[u.waypoint + 1]?.at ?? waypoint.at;
                 const heading = Math.atan2(next[0] - prev[0], next[1] - prev[1]);
@@ -494,6 +506,21 @@ export function tick(state: BattleState, dt: number) {
         }
     }
 
+    // Distant bombardment during the approach. Cosmetic impacts only,
+    // kept off the combat RNG and out of the damage loop.
+    const interval = modern ? 1.85 : 3.35;
+    const wave = Math.floor(state.time / interval);
+    if (forms && musket && wave !== Math.floor((state.time - dt) / interval)) {
+        const { player, enemy } = forms;
+        for (let k = 0; k < 3; k++) {
+            const f = .22 + .56 * (.5 + .5 * Math.sin(wave * 2.37 + k * .36));
+            state.impacts.unshift({
+                x: player.at[0] * f + enemy.at[0] * (1 - f) + 32 * Math.sin(wave * 4.93) + k * 5,
+                z: player.at[1] * f + enemy.at[1] * (1 - f), t: 0, big: true,
+            });
+        }
+        state.fx.booms++;
+    }
     // projectiles
     for (const pr of state.projectiles) {
         if (!pr.alive) continue;
@@ -523,7 +550,7 @@ export function tick(state: BattleState, dt: number) {
     }
     for (const im of state.impacts) im.t += dt;
     for (const sm of state.smoke) sm.t += dt;
-    if (state.smoke.length) state.smoke = state.smoke.filter((sm) => sm.t < 2.4);
+    if (state.smoke.length) state.smoke = state.smoke.filter((sm) => sm.t < (modern ? 2.4 : 4.4));
     state.impacts = state.impacts.filter((im) => im.t < 1.6);
 
     // morale + rout + outcome
@@ -569,19 +596,27 @@ function moveToward(unit: Unit, x: number, z: number, step: number, turn = true)
         unit.z = z;
         return true;
     }
-    if (turn) unit.heading = Math.atan2(dx, dz);
+    if (turn) {
+        const angle = Math.atan2(dx, dz) - unit.heading;
+        unit.heading += Math.atan2(Math.sin(angle), Math.cos(angle)) * .24;
+    }
     unit.x += dx / distance * step;
     unit.z += dz / distance * step;
     return false;
 }
 
 // ─── Battle HUD store (UI ↔ sim bridge) ────────────────────────────────────
+type LineSnapshot = Record<BattleSide, ReturnType<typeof readLine>>;
 interface BattleHudState {
+    deploymentLines: LineSnapshot | null;
+    lines: LineSnapshot | null;
     paused: boolean;
     event: TacticalEvent | null;
     playerMorale: number;
     enemyMorale: number;
     intro: boolean;
+    descentAt: number;
+    manualView: boolean;
     ready: boolean;
     resolution: BattleResolution | null;
     outcome: BattleOutcome | null;
@@ -597,11 +632,15 @@ interface BattleHudState {
 }
 
 export const useBattleHud = create<BattleHudState>((set) => ({
+    deploymentLines: null,
+    lines: null,
     paused: false,
     event: null,
     playerMorale: 1,
     enemyMorale: 1,
     intro: true,
+    descentAt: 0,
+    manualView: false,
     ready: false,
     resolution: null,
     outcome: null,
@@ -613,3 +652,44 @@ export const useBattleHud = create<BattleHudState>((set) => ({
     targeting: null,
     setHud: (p) => set(p),
 }));
+
+/** Sample actual leading ranks in the formation's local frame. Detached
+ * reinforcements stay on the map but do not stretch the entire front. */
+export function readLine(sim: BattleState, side: BattleSide) {
+    const field = sim.deployment;
+    const anchor = field?.[side];
+    const [x, z] = anchor?.at ?? [0, 0];
+    const angle = field ? formationHeading(field, side) : 0;
+    const sin = Math.sin(angle), cos = Math.cos(angle);
+    const width = anchor?.width ?? 70;
+    const ranks: [number, number][] = [];
+    const front = new Array<number>(13).fill(-Infinity);
+    let count = 0;
+    let sumX = 0, sumZ = 0;
+    let dxSum = 0, dzSum = 0;
+    for (const unit of sim.units) {
+        if (unit.side !== side || unit.state === 'dead') continue;
+        count++;
+        ranks.push([unit.x, unit.z]);
+        sumX += unit.x;
+        sumZ += unit.z;
+        if (unit.state === 'advance' || unit.state === 'rout') {
+            dxSum += Math.sin(unit.heading);
+            dzSum += Math.cos(unit.heading);
+        }
+        if (unit.type !== 'infantry' || unit.state === 'rout') continue;
+        const dx = unit.x - x, dz = unit.z - z;
+        const index = Math.round(6 + (dx * cos - dz * sin) * 12 / width);
+        if (index >= 0 && index < front.length) front[index] = Math.max(front[index], dx * sin + dz * cos);
+    }
+    const edge: [number, number][] = [];
+    front.forEach((depth, index) => {
+        if (!Number.isFinite(depth)) return;
+        const lane = (index - 6) * width / 12;
+        const before = front[index - 1], after = front[index + 1];
+        const d = 2 + (depth * 2 + (Number.isFinite(before) ? before : depth) + (Number.isFinite(after) ? after : depth)) / 4;
+        edge.push([x + lane * cos + d * sin, z - lane * sin + d * cos]);
+    });
+    const motion = Math.hypot(dxSum, dzSum) > count * .18 ? Math.atan2(dxSum, dzSum) : null;
+    return { ranks, count, x: count ? sumX / count : x, z: count ? sumZ / count : z, edge, motion };
+}

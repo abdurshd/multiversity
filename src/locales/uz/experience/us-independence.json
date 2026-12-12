@@ -623,5 +623,50 @@
   },
   "objects": {
     "bellInscription": "OZODLIK EʼLON QILING"
+  },
+  "dispatch": {
+    "declare": {
+      "destination": "Bosmaxona",
+      "text": "Ovoz berish natijasi qogʻozga tushdi. Endi matbaachi mustaqillik dalillarini oʻtkinchiga ham yetkaza oladi."
+    },
+    "olive-branch": {
+      "destination": "London",
+      "text": "Bosmaxona jimib qoldi. Navbatdagi jang xabari Londonga yetmasidan Franklin Atlantikani kesib oʻtishi kerak."
+    }
+  },
+  "street": {
+    "name": "Elias · matbaachi",
+    "place": "Filadelfiya",
+    "voice": {
+      "first": "Bitta bosh sahifaga yetadigan harfim bor. Oʻgʻlim deklaratsiya, otam esa qirolga xat bosishimni istaydi.",
+      "middle": "Qogʻoz ikki baravar qimmatlashdi. Bedarak ketganlar ismini sahifa chetiga bosyapman.",
+      "safe": "Endi matbaa oʻgʻlimning qoʻlida. Otam hamon bizga eʼtiroz yozadi. Biz xatlarini bosamiz.",
+      "cost": "Yana gazeta chiqara olaman. Lekin yangi tartib tufayli ikkinchi dastgohimni sotdim.",
+      "loss": "Harflarimni olib ketishdi. Otam bir varaqni kamzuliga yashirib qoldi."
+    },
+    "notes": {
+      "declare": "Ariza · Mustaqil davlat bitim tuza oladi.",
+      "olive-branch": "Elias · Koʻp qoʻshnilarim hali ham Britaniyani vatan deb biladi.",
+      "dominion": "Loyiha · Qonun mahalliy, toj olisda.",
+      "walk-out": "Elias · Safardagi har kun bir sonimizni olib ketyapti.",
+      "steuben": "Qishki roʻyxat · Kasallik tufayli qarorgoh huvillab qoldi.",
+      "raid": "Elias · Bosib olingan shaharda oilalar qoldi.",
+      "equal-alliance": "Bitim · Ittifoqchi sulh muzokarasida qatnashmoqchi.",
+      "protectorate": "Elias · Ertangi sonni kim tasdiqlaydi?",
+      "go-alone": "Boʻsh hamyon · Qoʻshin maoshini olmagan.",
+      "constitution": "Hisob · Kongressga doimiy daromad kerak.",
+      "confederation": "Elias · Kichik shtatlar ovozi yetmay qolishidan qoʻrqadi."
+    },
+    "news": {
+      "dominion": "Elias mahalliy qonunlar sarlavhasiga qirolning ismini terdi.",
+      "walk-out": "Delegatlar bandargohga yetguncha Elias yangi sonni bosib chiqardi.",
+      "steuben": "Lagerdan mashgʻulot varaqalariga buyurtma keldi. Bosmaxona tun boʻyi ishladi.",
+      "raid": "Deraza tavaqalari yopildi. Elias muxbirlarining ismlarini yashirdi.",
+      "equal-alliance": "Birinchi sahifa ikki tilda chiqdi. Elias yana bir harf teruvchi yolladi.",
+      "protectorate": "Chet ellik amaldor sahifalarni bosishdan oldin koʻrsatishni talab qildi.",
+      "go-alone": "Elias soʻnggi taxlam qogʻozni yordam soʻrab yoziladigan murojaatlar uchun asradi.",
+      "constitution": "Yangi matnning barcha nusxalari sotildi. Elias ikkinchi adadni bosishga kirishdi.",
+      "confederation": "Har bir shtat boshqa matn yubordi. Bosmaxonada ish koʻpaydi."
+    }
   }
 }

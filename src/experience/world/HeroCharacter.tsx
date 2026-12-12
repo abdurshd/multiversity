@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { LikenessHead } from './likeness/Head';
 import { LikenessHeadpiece } from './likeness/Headpiece';
 import { getLikeness } from './likeness/profiles';
-import { softSprite } from './textures';
+import { feltTexture, softSprite } from './textures';
 import type { CastPlacement, CharacterDef, CharacterPose } from '../types';
 
 const FUR = '#6b4a32';
@@ -416,12 +416,12 @@ function FrockBody({ coat, accent, trousers, military, tunic = false, bowTie = f
             {/* knee-length skirt of the frock coat */}
             <mesh castShadow receiveShadow position={[0, tunic ? 1.3 : 1.02, 0]}>
                 <cylinderGeometry args={[0.5, tunic ? 0.58 : 0.66, tunic ? 0.64 : 1.2, 24, 1, true, Math.PI * (military ? 0.04 : 0.12), Math.PI * (military ? 1.92 : 1.76)]} />
-                <meshStandardMaterial color={coat} roughness={0.75} side={THREE.DoubleSide} />
+                <meshStandardMaterial color={coat} map={feltTexture('#fcfaf7', [4, 2])} roughness={0.75} side={THREE.DoubleSide} />
             </mesh>
             {/* chest */}
             <mesh castShadow position={[0, 1.94, -0.02]}>
                 <cylinderGeometry args={[0.52, 0.5, 0.8, 24, 1, true, Math.PI * (military ? 0.04 : 0.2), Math.PI * (military ? 1.92 : 1.6)]} />
-                <meshStandardMaterial color={coat} roughness={0.75} side={THREE.DoubleSide} />
+                <meshStandardMaterial color={coat} map={feltTexture('#fcfaf7', [4, 2])} roughness={0.75} side={THREE.DoubleSide} />
             </mesh>
             {military ? (
                 <>
@@ -444,7 +444,7 @@ function FrockBody({ coat, accent, trousers, military, tunic = false, bowTie = f
                 [-1, 1].map((sd) => (
                     <mesh key={sd} position={[sd * 0.2, 1.98, 0.44]} rotation={[-0.2, sd * 0.4, sd * 0.25]}>
                         <boxGeometry args={[0.14, 0.6, 0.04]} />
-                        <meshStandardMaterial color={coat} roughness={0.6} />
+                        <meshStandardMaterial color={coat} map={feltTexture('#fcfaf7', [4, 2])} roughness={0.6} />
                     </mesh>
                 ))
             )}
@@ -467,7 +467,7 @@ function FrockBody({ coat, accent, trousers, military, tunic = false, bowTie = f
                 <group key={sd} position={[sd * 0.49, 2.23, 0]}>
                     <mesh castShadow scale={[1.07, 0.62, 0.96]}>
                         <sphereGeometry args={[0.205, 12, 9]} />
-                        <meshStandardMaterial color={coat} roughness={0.75} />
+                        <meshStandardMaterial color={coat} map={feltTexture('#fcfaf7', [4, 2])} roughness={0.75} />
                     </mesh>
                     {military && (
                         <mesh position={[0, 0.2, 0]} rotation={[0, 0, sd * 0.2]}>
@@ -481,11 +481,11 @@ function FrockBody({ coat, accent, trousers, military, tunic = false, bowTie = f
     );
 }
 
-function CoatBody({ coat, accent, breeches, epaulettes }: { coat: string; accent: string; breeches: string; epaulettes: boolean }) {
+function CoatBody({ coat, accent, breeches, epaulettes, legs }: { legs: LegRefs; coat: string; accent: string; breeches: string; epaulettes: boolean }) {
     return (
         <group>
-            {[-0.22, 0.22].map((x) => (
-                <group key={x} position={[x, 0, 0]}>
+            {[-0.22, 0.22].map((x, i) => (
+                <group key={x} ref={legs[i]} position={[x, 1.2, 0]}><group position={[0,-1.2,0]}>
                     <mesh castShadow position={[0, 0.08, 0.06]}>
                         <boxGeometry args={[0.24, 0.14, 0.42]} />
                         <meshStandardMaterial color="#141414" roughness={0.5} />
@@ -504,7 +504,7 @@ function CoatBody({ coat, accent, breeches, epaulettes }: { coat: string; accent
                         <cylinderGeometry args={[0.2, 0.15, 0.5, 12]} />
                         <meshStandardMaterial color={breeches} roughness={0.8} />
                     </mesh>
-                </group>
+                </group></group>
             ))}
             {/* waistcoat */}
             <mesh castShadow position={[0, 1.55, 0.02]}>
@@ -514,7 +514,7 @@ function CoatBody({ coat, accent, breeches, epaulettes }: { coat: string; accent
             {/* coat: open skirt (C-shaped) + closed chest */}
             <mesh castShadow receiveShadow position={[0, 1.1, 0]}>
                 <cylinderGeometry args={[0.5, 0.7, 1.0, 24, 1, true, Math.PI * 0.16, Math.PI * 1.68]} />
-                <meshStandardMaterial color={coat} roughness={0.7} side={THREE.DoubleSide} />
+                <meshStandardMaterial color={coat} map={feltTexture('#fcfaf7', [4, 2])} roughness={0.7} side={THREE.DoubleSide} />
             </mesh>
             {/* facings along the opening */}
             {[-1, 1].map((sd) => (
@@ -525,7 +525,7 @@ function CoatBody({ coat, accent, breeches, epaulettes }: { coat: string; accent
             ))}
             <mesh castShadow position={[0, 1.98, -0.04]}>
                 <cylinderGeometry args={[0.52, 0.5, 0.72, 24, 1, true, Math.PI * 0.22, Math.PI * 1.56]} />
-                <meshStandardMaterial color={coat} roughness={0.7} side={THREE.DoubleSide} />
+                <meshStandardMaterial color={coat} map={feltTexture('#fcfaf7', [4, 2])} roughness={0.7} side={THREE.DoubleSide} />
             </mesh>
             {/* gilt buttons */}
             {[1.25, 1.45, 1.65, 1.85, 2.05].map((y) => (
@@ -547,7 +547,7 @@ function CoatBody({ coat, accent, breeches, epaulettes }: { coat: string; accent
                 <group key={sd} position={[sd * 0.56, 2.22, 0]}>
                     <mesh castShadow>
                         <sphereGeometry args={[0.22, 14, 12]} />
-                        <meshStandardMaterial color={coat} roughness={0.7} />
+                        <meshStandardMaterial color={coat} map={feltTexture('#fcfaf7', [4, 2])} roughness={0.7} />
                     </mesh>
                     {epaulettes && (
                         <group position={[0, 0.16, 0]}>
@@ -642,14 +642,14 @@ function ModernBody({ outfit, main, accent, trousers, legs }: {
             {[-1, 1].map((sd) => (
                 <mesh key={sd} castShadow position={[sd * 0.49, 2.23, 0]} scale={[1.07, 0.62, 0.96]}>
                     <sphereGeometry args={[0.205, 12, 9]} />
-                    <meshStandardMaterial color={coat} roughness={0.75} />
+                    <meshStandardMaterial color={coat} map={feltTexture('#fcfaf7', [4, 2])} roughness={0.75} />
                 </mesh>
             ))}
             {outfit === 'labcoat' && (
                 <>
                     <mesh castShadow position={[0, 1.5, 0]}>
                         <cylinderGeometry args={[0.55, 0.6, 1.7, 22, 1, true, Math.PI * 0.11, Math.PI * 1.78]} />
-                        <meshStandardMaterial color={coat} roughness={0.8} side={THREE.DoubleSide} />
+                        <meshStandardMaterial color={coat} map={feltTexture('#fcfaf7', [4, 2])} roughness={0.8} side={THREE.DoubleSide} />
                     </mesh>
                     <mesh position={[0.24, 1.95, 0.5]}>
                         <boxGeometry args={[0.16, 0.2, 0.03]} />
@@ -696,7 +696,7 @@ function ModernBody({ outfit, main, accent, trousers, legs }: {
             {outfit === 'casual' && (
                 <mesh position={[0, 2.3, -0.06]} rotation={[Math.PI / 2 - 0.25, 0, 0]}>
                     <torusGeometry args={[0.3, 0.11, 8, 20]} />
-                    <meshStandardMaterial color={coat} roughness={0.9} />
+                    <meshStandardMaterial color={coat} map={feltTexture('#fcfaf7', [4, 2])} roughness={0.9} />
                 </mesh>
             )}
             {outfit === 'fatigues' && (
@@ -809,6 +809,7 @@ export function HeroCharacter({
     const leftLeg = useRef<THREE.Group>(null);
     const rightLeg = useRef<THREE.Group>(null);
     const legs = useMemo<LegRefs>(() => [leftLeg, rightLeg], []);
+    const reduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const stride = useRef(0);
     const torso = useRef<THREE.Group>(null);
     const head = useRef<THREE.Group>(null);
@@ -824,7 +825,7 @@ export function HeroCharacter({
     const direction = useMemo(() => new THREE.Vector3(), []);
 
     useFrame(({ clock, camera }, delta) => {
-        const t = clock.elapsedTime + phase;
+        const t = (reduced ? 0 : clock.elapsedTime) + phase;
         const emphasis = stance === 'command' ? Math.sin(t * 1.55) * 0.17 : Math.sin(t * 1.15) * 0.045;
         if (torso.current) torso.current.scale.y = 1 + Math.sin(t * 1.6) * 0.012;
         if (rightArm.current) {
@@ -847,12 +848,16 @@ export function HeroCharacter({
             if (leftArm.current) leftArm.current.rotation.x = pose.left[0] - swing * 0.8;
             if (rightArm.current) rightArm.current.rotation.x = pose.right[0] + swing * 0.8;
         }
-        if (torso.current) torso.current.position.y = moving ? Math.abs(Math.cos(stride.current)) * 0.05 : 0;
+        if (torso.current) {
+            torso.current.position.y = moving && !reduced ? Math.abs(Math.cos(stride.current)) * .05 : 0;
+            torso.current.rotation.y = swing * .11;
+            torso.current.rotation.z = moving ? swing * .042 : Math.sin(t * .85) * .009;
+        }
         // Preserve the authored eyeline and only turn part way towards the camera.
         if (head.current && root.current) {
             direction.copy(camera.position);
             root.current.worldToLocal(direction);
-            const yaw = THREE.MathUtils.clamp(Math.atan2(direction.x, direction.z), -0.55, 0.55);
+            const yaw = motion ? 0 : THREE.MathUtils.clamp(Math.atan2(direction.x, direction.z), -0.55, 0.55);
             head.current.rotation.y = THREE.MathUtils.lerp(head.current.rotation.y, yaw + Math.sin(t * 0.62) * 0.065, 1 - Math.exp(-delta * 4));
             head.current.rotation.z = Math.sin(t * 0.7) * 0.035;
             head.current.rotation.x = (stance === 'think' ? 0.13 : -0.035) + Math.sin(t * 1.1) * 0.045;
@@ -895,7 +900,7 @@ export function HeroCharacter({
                 </group>
             ) : coatStyle ? (
                 <group ref={torso}>
-                    <CoatBody coat={def.robe} accent={def.accent} breeches={def.breeches ?? '#e7dcc0'} epaulettes={def.outfit === 'colonial-general' || def.outfit === 'napoleonic'} />
+                    <CoatBody legs={legs} coat={def.robe} accent={def.accent} breeches={def.breeches ?? '#e7dcc0'} epaulettes={def.outfit === 'colonial-general' || def.outfit === 'napoleonic'} />
                 </group>
             ) : (
             <>
@@ -910,7 +915,7 @@ export function HeroCharacter({
                 {/* long robe with a gold hem */}
                 <mesh castShadow receiveShadow position={[0, 0.98, 0]}>
                     <cylinderGeometry args={[0.46, 0.78, 1.7, 24]} />
-                    <meshStandardMaterial color={def.robe} roughness={0.7} />
+                    <meshStandardMaterial color={def.robe} map={feltTexture('#fff9ec', [5, 3])} roughness={0.7} />
                 </mesh>
                 <mesh position={[0, 0.16, 0]} rotation={[Math.PI / 2, 0, 0]}>
                     <torusGeometry args={[0.77, 0.05, 8, 32]} />
@@ -929,7 +934,7 @@ export function HeroCharacter({
                 {/* chest */}
                 <mesh castShadow position={[0, 1.98, 0]}>
                     <cylinderGeometry args={[0.52, 0.48, 0.7, 24]} />
-                    <meshStandardMaterial color={def.robe} roughness={0.7} />
+                    <meshStandardMaterial color={def.robe} map={feltTexture('#fff9ec', [5, 3])} roughness={0.7} />
                 </mesh>
                 {furCollar ? (
                     <mesh castShadow position={[0, 2.32, 0]} rotation={[Math.PI / 2, 0, 0]}>
@@ -945,13 +950,31 @@ export function HeroCharacter({
                 {[-1, 1].map((s) => (
                     <mesh key={s} castShadow position={[s * 0.56, 2.2, 0]}>
                         <sphereGeometry args={[0.22, 14, 12]} />
-                        <meshStandardMaterial color={def.robe} roughness={0.7} />
+                        <meshStandardMaterial color={def.robe} map={feltTexture('#fff9ec', [5, 3])} roughness={0.7} />
                     </mesh>
                 ))}
                 {def.outfit === 'king' && <ErmineCape color={def.accent} />}
             </group>
             </>
             )}
+            {def.id === 'witness' && <group position={[0, 1.7, -.5]} rotation-z={-.08}>
+                <mesh position={[0, .13, 0]} rotation-z={.72}>
+                    <boxGeometry args={[.092, 1.5, .08]} />
+                    <meshStandardMaterial color="#63442f" />
+                </mesh>
+                <mesh position={[.32, -.38, -.08]} castShadow>
+                    <boxGeometry args={[.74, .56, .26]} />
+                    <meshStandardMaterial color="#814e31" />
+                </mesh>
+                <mesh position={[.32, -.27, -.23]}>
+                    <boxGeometry args={[.77, .31, .06]} />
+                    <meshStandardMaterial color="#b07648" />
+                </mesh>
+                <mesh position={[.32, -.4, -.27]}>
+                    <boxGeometry args={[.11, .13, .04]} />
+                    <meshStandardMaterial color={GOLD} metalness={.63} roughness={.31} />
+                </mesh>
+            </group>}
             <Arm side={1} robe={def.robe} skin={skin} trim={def.accent} armRef={leftArm} elbowRef={leftElbow} />
             <Arm side={-1} robe={def.robe} skin={skin} trim={def.accent} armRef={rightArm} elbowRef={rightElbow} />
             <group ref={head} position={[0, 2.82, 0]}>

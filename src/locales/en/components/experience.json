@@ -22,6 +22,7 @@
   "battle": {
     "holding": "Holds position",
     "advancing": "Advances",
+    "field": "Battle map",
     "deployment": "Deployment",
     "retry": "Retry battle",
     "terrain": {
@@ -198,9 +199,89 @@
     "confirm": "Confirm choice"
   },
   "walk": {
+    "overview": "Overview",
+    "on_foot": "Walk",
+    "places": "Places",
     "hint": "Click or tap the ground to walk there. W A S D also works.",
     "go_to": "Go to: {{place}}",
     "stay": "Keep looking around",
     "back": "Carry on"
+  },
+  "dispatch": {
+    "history": "Historical choice",
+    "send": "Drag the seal to {{place}} or tap the destination.",
+    "inspect": "Inspect",
+    "open": "Open the dispatch",
+    "fiction": "Speculative route · No historical choice to score",
+    "scored": "{{different}} of {{total}} historical decisions changed",
+    "effect": "What followed"
+  },
+  "journey": {
+    "pitch": "Play through 15 turning points in 3D. Explore a place, make the call and see where your version of history leads.",
+    "start": "Play {{title}}",
+    "resume": "Continue",
+    "return": "Continue {{title}}",
+    "fresh": "Start over",
+    "time": "About {{minutes}} min",
+    "finished": "Finished",
+    "started": "In progress",
+    "found": "Endings found",
+    "load": [
+      "Loading the game",
+      "Preparing the story",
+      "Building the scene"
+    ],
+    "retry": "The scene couldn’t load. Try again or return to the episode.",
+    "resumeNote": "Your place is saved by scene. Battles resume at the briefing."
+  },
+  "guide": {
+    "fictional": "Pick an option, then confirm. This decision has no historical counterpart, so the gauge stays unchanged.",
+    "seals": "Spend seals on three articles. You can revise them before you send the agreement.",
+    "help": "How to play",
+    "skip": "Skip introduction",
+    "replay": "Replay tutorial",
+    "reset": "Hints will appear again as you play.",
+    "intro": "Walk the streets, hear witnesses and decide what happens next. In wartime, command the battle. At the end, compare your world with history.",
+    "walk": "Tap the ground to walk, or use W A S D. Drag to look around.",
+    "talk": "Approach a marker and tap its name to talk or inspect. Gold moves the story forward.",
+    "choice": "Pick an option, then confirm. ◆ marks the historical choice. The gauge counts how often you depart from history.",
+    "map": "The star marks the battle. Follow the colored routes, then enter the field.",
+    "orders": "Choose an order below. When it counts down, wait for it to recharge.",
+    "ending": "Open your record to see the worlds you found. Rewind a decision to try another path.",
+    "paths": "Check your decisions and revisit one to try a different path.",
+    "coach": "In-game hints",
+    "sound": "Use the speaker in the corner to turn voice and sound on or off."
+  },
+  "street": {
+    "location": "{{place}} · Street scene",
+    "look": "Inspect the scene",
+    "item0": "Register",
+    "item2": "Supplies",
+    "found": "Evidence",
+    "witness": "Fictional witness",
+    "decide": "Decide now",
+    "record": "See what changed",
+    "reinforcements": "Starting strength · {{change}}"
+  },
+  "tour": {
+    "open": "Take the guided tour",
+    "explore": "Explore Samarkand",
+    "walk": "Tap the square to walk. Follow a marker to hear a witness or examine an object.",
+    "decide": "Take your seat at the council",
+    "learn": "Send the caravan east or settle the succession first? What you discover appears beside your options.",
+    "change": "See what changed",
+    "return": "Watch the caravan leave or meet the new court. Return to the square at the end and compare your path with history."
+  },
+  "workplace": {
+    "scribe": "Caravan supplies",
+    "radio": "Radio desk",
+    "wire": "Telegraph",
+    "bread": "Bakery",
+    "press": "Printing press",
+    "rail": "Luggage",
+    "clerk": "Files",
+    "clinic": "Ward monitor",
+    "network": "Console",
+    "water": "Water records"
   }
 }

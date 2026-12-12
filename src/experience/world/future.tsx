@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
 import { Water } from './ww2/atmosphere';
-import { groundNoise } from './textures';
+import { groundNoise, softSprite } from './textures';
 import { mulberry32 } from './parts';
 import type { Placement } from './greatwar/scenery';
 import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, useStage } from './modern/kit';
@@ -412,12 +412,118 @@ function Lander({ at, color = '#f2f4f6', heading = 0 }: { at: Vec3; color?: stri
 function Rover({ at, heading = 0, color = '#d8dde2' }: { at: Vec3; heading?: number; color?: string }) {
     return (
         <group position={at} rotation={[0, heading, 0]} scale={1.4}>
-            <InstancedBoxes shadow items={[b(0, 1.6, 0, 2.6, 1.2, 5.4, color), b(0, 2.6, 0.8, 2.2, 1, 2.4, '#3a4a5a')]} />
+            <InstancedBoxes shadow metal={.24} items={[
+                b(0,1.6,0,2.6,1.2,5.4,color), b(0,2.6,.8,2.2,1,2.4,'#293e52'),
+                b(0,3.15,.8,2.44,.19,2.57,color), b(0,2.65,2.04,.12,.97,.11,color),
+                b(0,2.33,-1.7,2.21,.23,1.55,'#263d5a'),
+                ...Array.from({length:8},(_,i)=>b(-.98+i*.28,2.46,-1.7,.03,.028,1.55,'#8eacbf')),
+                b(-.95,3.4,-.79,.11,2.4,.11,'#67757d'), b(-.95,4.59,-.79,1.02,.41,.38,color),
+                ...[-1,1].flatMap(side=>[
+                    b(side*.94,1.81,2.72,.47,.29,.12,'#fcdfa2'), b(side*.95,1.4,-2.72,.41,.26,.12,'#c75334'),
+                    b(side*1.14,2.65,.32,.11,1,.13,color), b(side*1.32,1.39,0,.12,.27,5.27,'#c97c35'),
+                    ...[-1.8,0,1.8].map(z=>b(side*1.41,.94,z,.36,.33,1.33,'#8b8d84',[.22,0,0])),
+                ]),
+            ]} />
+            <InstancedBoxes items={[-1.5,1.5].flatMap(x=>Array.from({length:26},(_,j)=>
+                b(x,.059,-2.7-j*.42,.63,.016,.15,'#89512f',[0,x*.1,0])))} />
             {[-1.8, 0, 1.8].flatMap((z) => [-1, 1].map((s) => (
                 <mesh key={`${z}${s}`} position={[s * 1.5, 0.7, z]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.7, 0.7, 0.5, 12]} /><meshStandardMaterial color="#2a2b2c" /></mesh>
             )))}
         </group>
     );
+}
+
+function MarsHorizon() {
+    const drift = useRef<THREE.Group>(null);
+    const still = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+    useFrame(({ clock }) => {
+        if (drift.current && !still) drift.current.position.x = Math.sin(clock.elapsedTime * .13) * 19;
+    });
+    const mesas = useMemo(() => {
+        const random = mulberry32(2150);
+        return Array.from({ length: 38 }, (_, i) => {
+            const x = i * 10 - 190;
+            const height = 12 + 15 * Math.cos(i * .46) ** 2 + random() * 11;
+            return [x, height, -130 - random() * 30, 11 + random() * 12];
+        });
+    }, []);
+    return <>
+        <instancedMesh args={[undefined, undefined, mesas.length]} ref={mesh => {
+            if (!mesh) return;
+            const pose = new THREE.Object3D();
+            mesas.forEach(([x, h, z, width], i) => {
+                pose.position.set(x, h * .45, z);
+                pose.scale.set(width, h, width);
+                pose.rotation.y = i * .7;
+                pose.updateMatrix();
+                mesh.setMatrixAt(i, pose.matrix);
+                mesh.setColorAt(i, new THREE.Color(i % 2 ? '#9c5744' : '#8b4e3b'));
+            });
+            mesh.instanceMatrix.needsUpdate = true;
+            if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+            mesh.computeBoundingSphere();
+        }}>
+            <cylinderGeometry args={[.48, 1, 1, 7]} />
+            <meshStandardMaterial flatShading roughness={1} />
+        </instancedMesh>
+        <group ref={drift}>
+            {mesas.filter((_, i) => i % 4 === 0).map(([x, h], i) =>
+                <sprite key={i} position={[x, 3 + i % 3, -69 - i * 3]} scale={[114, h, 1]}>
+                    <spriteMaterial map={softSprite()} color="#efac79" opacity={.46} depthWrite={false} transparent />
+                </sprite>)}
+        </group>
+    </>;
+}
+
+function SolarYard(){
+    const convoy=useRef<THREE.Group>(null);
+    const dish=useRef<THREE.Group>(null);
+    const still=useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
+    const yard=useMemo(()=>{
+        const metal='#cab49d',blue='#273b60',parts:Placement[]=[];
+        for(const s of [-1,1])for(let i=0;i<3;i++){
+            const x=s*13+3,z=30-i*14;
+            parts.push(b(x,1.51,z,.7,3,.72,metal),b(x,3.06,z,9.36,.41,5.78,'#868a8b',[.44,0,0]));
+            for(let row=0;row<5;row++)for(let col=0;col<8;col++){
+                const dz=(row-2)*1.11;
+                parts.push(b(x+(col-3.5)*1.15,3.31-Math.sin(.44)*dz,z+Math.cos(.44)*dz,1.07,.14,1.04,
+                    (row+col)%3?blue:'#375981',[.44,0,0]));
+            }
+        }
+        for(const s of [-1,1])for(let i=0;i<17;i++){
+            const z=34-i*3.1,x=4+s*5;
+            parts.push(b(x,.16,z,.38,.16,2.38,i%3?'#ece7c4':'#f08d37'));
+            if(i%4===0)parts.push(b(x,.84,z,.47,1.36,.56,'#5a5148'),b(x,1.73,z,.43,.45,.47,'#a8e8ed'));
+        }
+        for(let i=0;i<15;i++)parts.push(b(-5+(i%3)*1.65,.81+Math.floor(i/6)*1.48,24+Math.floor(i%6/3)*1.67,1.5,1.42,1.52,i%3?'#d78533':'#d9b894'));
+        parts.push(b(-7,4.35,15,1.65,8.6,1.65,metal));
+        return parts;
+    },[]);
+    useFrame(({clock})=>{
+        if(still)return;
+        if(convoy.current){
+            const t=clock.elapsedTime*.23;
+            convoy.current.position.x=2+Math.sin(t)*13;
+            convoy.current.rotation.y=Math.atan(24*Math.cos(t));
+        }
+        if(dish.current)dish.current.rotation.y=.48*Math.sin(clock.elapsedTime*.43);
+    });
+    return <>
+        <InstancedBoxes items={yard} shadow metal={.32}/>
+        <group ref={dish} position={[-7,9,15]}>
+            <group rotation-x={.83}>
+                <mesh castShadow>
+                    <sphereGeometry args={[5,20,10,0,Math.PI*2,2.24,.90]}/>
+                    <meshStandardMaterial side={THREE.DoubleSide} color="#ffe9cc" metalness={.3}/>
+                </mesh>
+                <InstancedBoxes shadow items={[b(0,-2.36,0,.24,4.9,.24,'#666675'),b(0,0,0,.87,.72,.86,'#dd743e')]}/>
+            </group>
+        </group>
+        <group ref={convoy} position={[-7,0,-10]} rotation-y={1.57}><Rover at={[0,0,0]}/></group>
+        <Crowd spots={[-1,1].map(s=>({at:[4+7*s,.16,17],count:4,spread:4,facing:Math.PI}))}
+            palette={['#eee8df','#b86832','#d3c7b9']} scale={4.83} seed={49} stroll={8} suited/>
+        <pointLight position={[6,5,28]} distance={19} intensity={117} color="#9fe7ff"/>
+    </>;
 }
 
 export function Mars2150() {
@@ -445,6 +551,7 @@ export function Mars2150() {
                 <planeGeometry args={[260, 160]} />
                 <meshStandardMaterial map={regolith} color="#e6bd98" roughness={1} />
             </mesh>
+            <MarsHorizon />
             <Dome at={[-30, 0, -40]} radius={17} />
             <Dome at={[-56, 0, -18]} radius={12} />
             <Dome at={[-12, 0, -62]} radius={11} />
@@ -456,7 +563,7 @@ export function Mars2150() {
                 <mesh key={i} position={[-46 + i * 4.4, 3, 18]} castShadow><cylinderGeometry args={[1.8, 1.8, 6, 14]} /><meshStandardMaterial color="#d8dde2" metalness={0.3} /></mesh>
             ))}
             {!battle && <>
-                <Rover at={[16, 0, 8]} heading={-0.6} />
+                <SolarYard/>
                 <Rover at={[-14, 0, 22]} heading={0.9} color="#c8a080" />
             </>}
             <Lander at={[20, 0, -56]} color="#e8d8c8" />
@@ -468,7 +575,7 @@ export function Mars2150() {
                 ? [-6, 10].map((x) => <Flag key={x} position={[x, 0, -22]} kind="earth" height={13} size={1.4} />)
                 : !battle && <Flag position={[10, 0, -20]} kind="mars" height={13} size={1.4} />}
             {twin && <Flag position={[-6, 0, -22]} kind="earth" height={13} size={1.4} />}
-            {!battle && !firing && <Crowd spots={[{ at: [-6, 0, -6], count: twin ? 30 : 14, spread: 14, facing: Math.PI }]} palette={['#a8563a', '#d8c0a0', '#6e3a28', '#e8e2d6']} seed={121} />}
+            {!battle && !firing && <Crowd spots={[{ at: [-6, 0, -6], count: twin ? 30 : 14, spread: 14, facing: Math.PI }]} palette={['#a8563a', '#d8c0a0', '#6e3a28', '#e8e2d6']} seed={121} suited />}
             {/* Phobos and the blockade fleet in the sky */}
             <Glow at={[-160, 150, -300]} radius={9} color="#8a7a6a" intensity={0.2} />
             {(battle || conquered || id === 'mars-choice') && [-60, 0, 60].map((x, i) => (

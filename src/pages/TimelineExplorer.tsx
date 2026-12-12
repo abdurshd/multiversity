@@ -1,9 +1,11 @@
+import { BranchRibbon } from '../components/timeline/BranchRibbon';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowDown, CalendarDays, ChevronDown, GitBranch } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Chapter, Timeline } from '../types';
 import { getChapterById, getTimelineById } from '../data';
+import { chronological, eventDate } from '../components/timeline/eventDate';
 import AnimatedTimeline from '../components/timeline/AnimatedTimeline';
 import EventTrack from '../components/timeline/EventTrack';
 import { Breadcrumb } from '../components/common/Breadcrumb';
@@ -223,7 +225,9 @@ function TimelineExplorer({ chapter, timeline }: { chapter: Chapter; timeline: T
   };
 
   const year = (value: number) => value.toLocaleString(language, { useGrouping: Math.abs(value) >= 10000 });
-  const selectedEvent = translatedTimeline.keyEvents.find(({ id }) => id === selectedEventId);
+  const ordered = [...translatedTimeline.keyEvents].sort(chronological);
+  const eventIndex = ordered.findIndex(({ id }) => id === selectedEventId);
+  const selectedEvent = ordered[eventIndex];
   const eventYears = translatedTimeline.keyEvents.map(({ year }) => year);
   const start = Math.min(translatedTimeline.divergenceYear, ...eventYears);
   const end = Math.max(translatedTimeline.divergenceYear, ...eventYears);
@@ -245,6 +249,7 @@ function TimelineExplorer({ chapter, timeline }: { chapter: Chapter; timeline: T
           ]} />
           <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl">{translatedTimeline.title}</h1>
           <p className="mt-3 max-w-xl leading-relaxed text-slate-100 sm:text-lg">{translatedTimeline.description}</p>
+          <BranchRibbon stops={ordered} select={setSelectedEventId}/>
           {translatedTimeline.keyEvents.length > 0 && (
             <a href="#major-events" className={`mt-5 ${actionClass}`}>
               {t('sections.major_events')}<ArrowDown aria-hidden="true" className="size-4" />
@@ -264,18 +269,19 @@ function TimelineExplorer({ chapter, timeline }: { chapter: Chapter; timeline: T
 
         <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
           <div className="space-y-8">
-            {translatedTimeline.keyEvents.length > 0 && (
+            <BranchRibbon stops={ordered} select={setSelectedEventId}/>
+          {translatedTimeline.keyEvents.length > 0 && (
               <section id="major-events" tabIndex={-1} className="scroll-mt-4 focus:outline-none">
                 <h2 className="text-2xl font-bold tracking-tight text-white">{t('sections.major_events')}</h2>
                 <AnimatedTimeline events={translatedTimeline.keyEvents} onEventClick={({ id }) => setSelectedEventId(id)} />
-                <details className="group mt-4 rounded-xl border border-slate-700 bg-slate-900">
+                {new Set(eventYears).size > 1 && <details className="group mt-4 rounded-xl border border-slate-700 bg-slate-900">
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-xl px-4 font-semibold text-sky-200 focus-visible:outline-2 focus-visible:outline-sky-300">
                     {t('sections.graph')}<ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" />
                   </summary>
                   <div className="px-4 pb-4">
                     <p className="mb-2 text-sm text-slate-300">{t('labels.graph_hint')}</p>
                     <EventTrack label={translatedTimeline.title} years={eventYears} start={start} end={end} color="#7dd3fc" activeYear={selectedYear} onSelect={setSelectedYear} />
-                    <div className="mt-1 flex justify-between px-[7%] text-sm tabular-nums text-slate-300">
+                    <div className="mt-1 flex justify-between px-10 text-sm tabular-nums text-slate-300">
                       <span>{year(start)}</span>
                       {start !== end && <span>{year(end)}</span>}
                     </div>
@@ -285,7 +291,7 @@ function TimelineExplorer({ chapter, timeline }: { chapter: Chapter; timeline: T
                       </div>
                     )}
                   </div>
-                </details>
+                </details>}
               </section>
             )}
 
@@ -330,7 +336,9 @@ function TimelineExplorer({ chapter, timeline }: { chapter: Chapter; timeline: T
           </div>
         </div>
 
-        <div className="mt-9 border-t border-slate-700 pt-5">
+        <div className="mt-9 flex flex-wrap gap-3 border-t border-slate-700 pt-5">
+          <Link to={`/simulation/${chapter.id}?view=campaign`} className={actionClass}>{t('buttons.campaign')}</Link>
+          <Link to={`/experience/${chapter.id}`} className={actionClass}>{t('common-ui:buttons.chronicle_3d')}</Link>
           <Link to={`/compare?timeline=${chapter.id}/${timeline.id}`} className={actionClass}>
             <GitBranch aria-hidden="true" className="size-4" />
             {t('buttons.compare_timelines')}
@@ -340,7 +348,7 @@ function TimelineExplorer({ chapter, timeline }: { chapter: Chapter; timeline: T
 
       {selectedEvent && (
         <SiteDialog title={selectedEvent.title} onClose={() => setSelectedEventId(null)}>
-          <p className="flex items-center gap-2 text-sm font-semibold text-sky-200"><CalendarDays aria-hidden="true" className="size-4" />{year(selectedEvent.year)}</p>
+          <p className="flex items-center gap-2 text-sm font-semibold text-sky-200"><CalendarDays aria-hidden="true" className="size-4" />{eventDate(selectedEvent, language)}</p>
           <p className="my-3 leading-relaxed text-slate-200">{selectedEvent.description}</p>
           <div className="rounded-xl border border-slate-700 bg-slate-950 p-4">
             <p className="text-sm font-semibold text-sky-200">{t('sections.historical_impact')}</p>
@@ -356,6 +364,17 @@ function TimelineExplorer({ chapter, timeline }: { chapter: Chapter; timeline: T
               </ul>
             </div>
           )}
+          {ordered.length > 1 && <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-700 pt-4">
+            <button type="button" disabled={!eventIndex} onClick={() => setSelectedEventId(ordered[eventIndex - 1].id)}
+              className="min-h-11 rounded-lg border border-slate-600 px-3 text-sm text-sky-200 disabled:opacity-40">
+              ← {t('common-ui:buttons.previous')}
+            </button>
+            <span aria-live="polite" className="text-sm tabular-nums">{eventIndex + 1} / {ordered.length}</span>
+            <button type="button" disabled={eventIndex === ordered.length - 1} onClick={() => setSelectedEventId(ordered[eventIndex + 1].id)}
+              className="min-h-11 rounded-lg bg-sky-200 px-3 text-sm font-bold text-slate-950 disabled:opacity-40">
+              {t('common-ui:buttons.next')} →
+            </button>
+          </div>}
         </SiteDialog>
       )}
     </div>

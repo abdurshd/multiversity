@@ -543,5 +543,47 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "talk": {
+      "destination": "Ochiq kanal",
+      "text": "Darvoza tashqarisidagi Roza Junoning ovozini eshitadi. Nihoyat tungi navbatdagilar ham yangilikni boshqaruv kengashi bilan bir vaqtda bildi."
+    },
+    "contain": {
+      "destination": "Boshqaruv xonasi",
+      "text": "Ochiq efir uzildi. Roza ruxsat roʻyxatidagi oʻn ikki ismga qaraydi. Uning ismi yoʻq."
+    },
+    "shutdown": {
+      "destination": "Helix laboratoriyasi",
+      "text": "Sovitish parraklari sekinlashadi. Tashqarida Roza Junoning shu paytgacha qilgan ishi kimga tegishli ekanini soʻraydi."
+    }
+  },
+  "street": {
+    "name": "Noa · tungi texnik",
+    "place": "Helix markazi",
+    "voice": {
+      "first": "Juno ovozimni taniydi. Kecha mendan ishimni oʻrganib olsa, maoshimni kim toʻlashini soʻradi.",
+      "middle": "Ruxsatnomam hali ham darvozani ochadi. Smenamizdagi ismlarning yarmi yoʻqoldi.",
+      "safe": "Yangi shogirdlarga dars beraman. Juno bilan birga savollariga javob beramiz.",
+      "cost": "Menda hali ish bor. Sherigim ish izlayapti.",
+      "loss": "Ruxsatnomam endi oʻtmaydi. Ovozim esa hali ham mashinada."
+    },
+    "notes": {
+      "talk": "Qayd · Juno oʻzi savol berdi.",
+      "contain": "Noa · Bu eshikni faqat oʻn ikkita ruxsatnoma ochadi.",
+      "shutdown": "Zaxira nusxa · Xotira saqlanishini hech kim bilmaydi.",
+      "ubi": "Hisob · Ishlab chiqarish oshdi, maosh kamaydi.",
+      "market": "Noa · Bir kechada hammamiz yangi kasb oʻrgana olmaymiz.",
+      "ban": "Buyurtmalar · Shifoxonalar ham shu tizimlarga tayanadi.",
+      "rights": "Nizom · Huquq bilan majburiyat ham keladi.",
+      "weapon": "Noa · Xatolari uchun kim javob beradi?"
+    },
+    "news": {
+      "ubi": "Birinchi toʻlov keldi. Noa bilan hamkasblari yana bir oy oʻqiy oladi.",
+      "market": "Ikki texnik bilan yangi shartnoma tuzildi. Boshqalar ruxsatnomasini topshirdi.",
+      "ban": "Avtomatik xizmat oʻchdi. Kasalxonalardan qoʻngʻiroqlar tinmayapti.",
+      "rights": "Noa yigʻilishda Juno uchun ham joy ajratdi.",
+      "weapon": "Tungi smena endi ichkariga kirolmaydi. Eski navbatchilik jadvalini olib tashlashdi."
+    }
   }
 }

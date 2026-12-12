@@ -1,37 +1,109 @@
 /* World renderer: composes the stylized environments used by experience beats. */
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { lazy, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Environment, Html, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Beat, EnvironmentId, Hotspot, Vec3 } from '../types';
-import { useCurrentBeat, useExperience } from '../store';
+import { StreetDetails } from './StreetDetails';
+import { streets, useStreetBeat } from '../walk/streets';
+import { useExperience } from '../store';
 import { battleDeployment, formationHeading } from '../battle/deployment';
 import {
     Banner, Bazaar, Citizens, CityWalls, Fire, GreatMosque,
     Madrasah, Mausoleum, Minaret, PALETTE, Particles, Tents, Trees, mulberry32,
 } from './parts';
 import { groundNoise, pavingTexture, softSprite } from './textures';
-import { SenateSquare1825, Assembly1825 } from './russia';
 import { BasinRim, OtrarShelter, SamarkandDetails, SamarkandLandmarks, SetPieces, TimurCourt, TimurFigure, TimurSet } from './samarkandDetails';
 import { buildMarcher, figureMaterial } from './figures';
 import { Cast } from './HeroCharacter';
 import { PlayerWalker } from '../walk/PlayerWalker';
 import { useWalkHud, walkTo } from '../walk/walkState';
-import { MarengoField, ParisBastille, ParisTerror, ValmyField, Varennes } from './revolution';
-import { AntietamField, CharlestonHarbor, FordsTheatre, GettysburgField, Springfield, Washington1861 } from './civilwar';
-import { Berlin1914, Compiegne, Marne1914, Sarajevo1914, WesternFront } from './greatwar';
-import { ElAlamein, London1940, Midway1942, Normandy1944, Southwick1944, Sudeten1938 } from './ww2';
-import { Busan1950, Chosin1950, Incheon1950, Panmunjom1953, Seoul1945 } from './korea';
-import { London, Philadelphia, PhiladelphiaWinter, ValleyForge, Versailles, YorktownField } from './colonial';
 
 import { Petrograd1917 } from './petrograd';
-import { Union1991 } from './union1991';
-import { Berlin, Munich1923, WeimarRoom } from './weimar';
-import { Council3000, Earth2100, Mars2150, Space2200 } from './future';
-import { Capital, ControlRoom, DataHall, HelixCampus } from './helix';
-import { CovidCity, VaccinePlant, WuhanHospital } from './pandemic';
-import { Berlin1948, Caribbean1962, Cuba1962, Reykjavik1986, WhiteHouse1962 } from './coldwar';
+
+// Only load the sets needed by the current episode. Shared props stay in
+// Vite's common chunks when two periods use the same architecture.
+const russia = () => import('./russia');
+const SenateSquare1825 = lazy(() => russia().then(m => ({ default: m.SenateSquare1825 })));
+const Assembly1825 = lazy(() => russia().then(m => ({ default: m.Assembly1825 })));
+
+const revolution = () => import('./revolution');
+const MarengoField = lazy(() => revolution().then(m => ({ default: m.MarengoField })));
+const ParisBastille = lazy(() => revolution().then(m => ({ default: m.ParisBastille })));
+const ParisTerror = lazy(() => revolution().then(m => ({ default: m.ParisTerror })));
+const ValmyField = lazy(() => revolution().then(m => ({ default: m.ValmyField })));
+const Varennes = lazy(() => revolution().then(m => ({ default: m.Varennes })));
+
+const civilwar = () => import('./civilwar');
+const AntietamField = lazy(() => civilwar().then(m => ({ default: m.AntietamField })));
+const CharlestonHarbor = lazy(() => civilwar().then(m => ({ default: m.CharlestonHarbor })));
+const FordsTheatre = lazy(() => civilwar().then(m => ({ default: m.FordsTheatre })));
+const GettysburgField = lazy(() => civilwar().then(m => ({ default: m.GettysburgField })));
+const Springfield = lazy(() => civilwar().then(m => ({ default: m.Springfield })));
+const Washington1861 = lazy(() => civilwar().then(m => ({ default: m.Washington1861 })));
+
+const greatwar = () => import('./greatwar');
+const Berlin1914 = lazy(() => greatwar().then(m => ({ default: m.Berlin1914 })));
+const Compiegne = lazy(() => greatwar().then(m => ({ default: m.Compiegne })));
+const Marne1914 = lazy(() => greatwar().then(m => ({ default: m.Marne1914 })));
+const Sarajevo1914 = lazy(() => greatwar().then(m => ({ default: m.Sarajevo1914 })));
+const WesternFront = lazy(() => greatwar().then(m => ({ default: m.WesternFront })));
+
+const ww2 = () => import('./ww2');
+const ElAlamein = lazy(() => ww2().then(m => ({ default: m.ElAlamein })));
+const London1940 = lazy(() => ww2().then(m => ({ default: m.London1940 })));
+const Midway1942 = lazy(() => ww2().then(m => ({ default: m.Midway1942 })));
+const Normandy1944 = lazy(() => ww2().then(m => ({ default: m.Normandy1944 })));
+const Southwick1944 = lazy(() => ww2().then(m => ({ default: m.Southwick1944 })));
+const Sudeten1938 = lazy(() => ww2().then(m => ({ default: m.Sudeten1938 })));
+
+const korea = () => import('./korea');
+const Busan1950 = lazy(() => korea().then(m => ({ default: m.Busan1950 })));
+const Chosin1950 = lazy(() => korea().then(m => ({ default: m.Chosin1950 })));
+const Incheon1950 = lazy(() => korea().then(m => ({ default: m.Incheon1950 })));
+const Panmunjom1953 = lazy(() => korea().then(m => ({ default: m.Panmunjom1953 })));
+const Seoul1945 = lazy(() => korea().then(m => ({ default: m.Seoul1945 })));
+
+const colonial = () => import('./colonial');
+const London = lazy(() => colonial().then(m => ({ default: m.London })));
+const Philadelphia = lazy(() => colonial().then(m => ({ default: m.Philadelphia })));
+const PhiladelphiaWinter = lazy(() => colonial().then(m => ({ default: m.PhiladelphiaWinter })));
+const ValleyForge = lazy(() => colonial().then(m => ({ default: m.ValleyForge })));
+const Versailles = lazy(() => colonial().then(m => ({ default: m.Versailles })));
+const YorktownField = lazy(() => colonial().then(m => ({ default: m.YorktownField })));
+
+const union1991 = () => import('./union1991');
+const Union1991 = lazy(() => union1991().then(m => ({ default: m.Union1991 })));
+
+const weimar = () => import('./weimar');
+const Berlin = lazy(() => weimar().then(m => ({ default: m.Berlin })));
+const Munich1923 = lazy(() => weimar().then(m => ({ default: m.Munich1923 })));
+const WeimarRoom = lazy(() => weimar().then(m => ({ default: m.WeimarRoom })));
+
+const future = () => import('./future');
+const Council3000 = lazy(() => future().then(m => ({ default: m.Council3000 })));
+const Earth2100 = lazy(() => future().then(m => ({ default: m.Earth2100 })));
+const Mars2150 = lazy(() => future().then(m => ({ default: m.Mars2150 })));
+const Space2200 = lazy(() => future().then(m => ({ default: m.Space2200 })));
+
+const helix = () => import('./helix');
+const Capital = lazy(() => helix().then(m => ({ default: m.Capital })));
+const ControlRoom = lazy(() => helix().then(m => ({ default: m.ControlRoom })));
+const DataHall = lazy(() => helix().then(m => ({ default: m.DataHall })));
+const HelixCampus = lazy(() => helix().then(m => ({ default: m.HelixCampus })));
+
+const pandemic = () => import('./pandemic');
+const CovidCity = lazy(() => pandemic().then(m => ({ default: m.CovidCity })));
+const VaccinePlant = lazy(() => pandemic().then(m => ({ default: m.VaccinePlant })));
+const WuhanHospital = lazy(() => pandemic().then(m => ({ default: m.WuhanHospital })));
+
+const coldwar = () => import('./coldwar');
+const Berlin1948 = lazy(() => coldwar().then(m => ({ default: m.Berlin1948 })));
+const Caribbean1962 = lazy(() => coldwar().then(m => ({ default: m.Caribbean1962 })));
+const Cuba1962 = lazy(() => coldwar().then(m => ({ default: m.Cuba1962 })));
+const Reykjavik1986 = lazy(() => coldwar().then(m => ({ default: m.Reykjavik1986 })));
+const WhiteHouse1962 = lazy(() => coldwar().then(m => ({ default: m.WhiteHouse1962 })));
 
 // ─── Environment settings ──────────────────────────────────────────────────
 interface EnvDef {
@@ -152,7 +224,7 @@ const ENV: Record<EnvironmentId, EnvDef> = {
     },
     'springfield': {
         skyTop: '#1c2238', skyHorizon: '#a35a3a', fog: '#4a3e46', sun: '#ffb070',
-        sunPos: [-90, 26, 60], ambient: 0.34, ground: '#8a7a55', groundVar: '#76683f',
+        sunPos: [-90, 26, 60], ambient: 0.79, ground: '#ae9565', groundVar: '#85744f',
         disc: { pos: [-300, 70, 200], color: '#ffc488', size: 24 }, clouds: true,
     },
     'washington-1861': {
@@ -390,13 +462,15 @@ const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000']);
 
 const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950']);
 
-export function WorldScene({ environment }: { environment: EnvironmentId }) {
-    if (isTimurEnvironment(environment)) return <TimurWorld environment={environment} />;
+export function WorldScene({ environment, visiting=false }: { environment: EnvironmentId; visiting?:boolean }) {
+    const fighting = useExperience(s => !visiting && s.phase === 'battle');
+    const onFoot = useExperience(s => visiting || s.phase === 'explore');
+    if (isTimurEnvironment(environment)) return <TimurWorld environment={environment} visiting={visiting} />;
     const env = ENV[environment];
     return (
-        <group>
-            <fog attach="fog" args={[env.fog, 90, 340]} />
-            <SkyDome top={env.skyTop} horizon={env.skyHorizon} />
+        <>
+            {!VOID.has(environment) && <fog attach="fog" args={[env.fog, fighting ? 198 : WINTER.has(environment) ? 154 : 178, 490]} />}
+            <SkyDome top={env.skyTop} horizon={env.skyHorizon} disc={env.disc} haze={env.clouds} />
             {/* sun / moon disc */}
             <mesh position={env.disc.pos}>
                 <sphereGeometry args={[env.disc.size, 16, 12]} />
@@ -404,28 +478,36 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
             </mesh>
             {/* image-based light: a tiny procedural sky cube (rendered once, no download)
                 gives every PBR material soft sky fill and warm sun-side reflections */}
-            <Environment resolution={64} frames={1} environmentIntensity={0.55}>
+            <Environment resolution={64} frames={1} environmentIntensity={fighting ? .29 : .45}>
                 <color attach="background" args={[env.skyHorizon]} />
                 <Lightformer form="rect" intensity={2.2} color={env.skyTop} scale={[40, 40, 1]} position={[0, 18, 0]} rotation={[Math.PI / 2, 0, 0]} />
                 <Lightformer form="circle" intensity={5} color={env.sun} scale={6} position={[env.sunPos[0] / 10, env.sunPos[1] / 10, env.sunPos[2] / 10]} target={[0, 0, 0]} />
                 <Lightformer form="rect" intensity={0.8} color={env.ground} scale={[40, 40, 1]} position={[0, -8, 0]} rotation={[-Math.PI / 2, 0, 0]} />
             </Environment>
-            <ambientLight intensity={env.ambient * 0.45} />
+            <ambientLight intensity={env.ambient * (fighting ? .25 : .33)} />
             <directionalLight
-                position={env.sunPos}
-                intensity={environment === 'varennes' ? 0.7 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 1.3 : environment === 'compiegne' ? 1.2 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.5 : 2.1}
-                color={env.sun}
+                position={fighting ? [-116, 87, -75] : onFoot ? [env.sunPos[0]*1.3,env.sunPos[1],env.sunPos[2]*1.3] : env.sunPos}
+                intensity={fighting ? (environment === 'el-alamein' ? 1.65 : 3.45) : onFoot ? (WINTER.has(environment) ? 2.45 : 2.8) : environment === 'varennes' ? 0.7 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 1.3 : environment === 'compiegne' ? 1.2 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.5 : 2.1}
+                color={fighting ? (environment === 'el-alamein' ? '#a4b9ff' : WINTER.has(environment) ? '#f3faff' : '#ffe2b2') : env.sun}
                 castShadow
                 shadow-mapSize={[2048, 2048]}
                 shadow-bias={-0.0004}
-                shadow-normalBias={0.04}
+                shadow-normalBias={0.075}
+                shadow-radius={2}
+                shadow-camera-far={350}
                 shadow-camera-left={-130}
                 shadow-camera-right={130}
                 shadow-camera-top={130}
                 shadow-camera-bottom={-130}
             />
-            <hemisphereLight args={[env.skyHorizon, env.ground, 0.4]} />
-            {!VOID.has(environment) && <Terrain base={env.ground} variant={env.groundVar} winter={WINTER.has(environment)} flat={FLAT.has(environment)} />}
+            <hemisphereLight args={[env.skyHorizon, env.ground, 0.54]} />
+            {environment === 'springfield' && <>
+                <hemisphereLight args={['#bedaff', '#ffc189', 1.65]} />
+                <directionalLight color="#ffebce" position={[10, 24, 44]} intensity={1.42} />
+                <pointLight position={[-10, 7, 9]} color="#ffbd6a" intensity={140} distance={24} />
+            </>}
+            <directionalLight position={[-env.sunPos[0], 38, -env.sunPos[2]]} color="#c0ddff" intensity={env.ambient * (fighting ? .45 : .54)} />
+            {!VOID.has(environment) && <Terrain base={env.ground} variant={env.groundVar} winter={WINTER.has(environment)} flat={FLAT.has(environment)} detail />}
             {env.clouds && <Clouds dark={false} />}
             {(environment === 'varennes' || environment === 'springfield' || environment === 'berlin-fire-1933' || environment === 'ai-campus' || VOID.has(environment)) && <Stars />}
             {WINTER.has(environment) && <Clouds dark />}
@@ -450,7 +532,7 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
             ) : environment === 'philadelphia-winter' ? (
                 <PhiladelphiaWinter />
             ) : environment === 'paris-1789' ? (
-                <ParisBastille />
+                <ParisBastille visiting={visiting} />
             ) : environment === 'paris-terror' ? (
                 <ParisTerror />
             ) : environment === 'varennes' ? (
@@ -484,7 +566,7 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
             ) : environment === 'washington-1917' ? (
                 <Washington1861 year={1917} />
             ) : environment === 'london-1940' ? (
-                <London1940 />
+                <London1940 visiting={visiting} />
             ) : environment === 'sudeten-1938' ? (
                 <Sudeten1938 />
             ) : environment === 'midway-1942' ? (
@@ -496,7 +578,7 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
             ) : environment === 'normandy-1944' ? (
                 <Normandy1944 />
             ) : environment === 'seoul-1945' ? (
-                <Seoul1945 />
+                <Seoul1945 visiting={visiting} />
             ) : environment === 'busan-1950' ? (
                 <Busan1950 />
             ) : environment === 'incheon-1950' ? (
@@ -550,14 +632,13 @@ export function WorldScene({ environment }: { environment: EnvironmentId }) {
             ) : (
                 null
             )}
-            <HotspotMarkers />
-            <SceneCast />
-        </group>
+            {!visiting && <><HotspotMarkers /><SceneCast /></>}
+        </>
     );
 }
 
 // ─── Sky dome: vertical gradient shader ────────────────────────────────────
-function SkyDome({ top, horizon, haze = false }: { top: string; horizon: string; haze?: boolean }) {
+function SkyDome({ top, horizon, disc, haze = false }: { top: string; horizon: string; disc: EnvDef['disc']; haze?: boolean }) {
     const material = useMemo(() => {
         return new THREE.ShaderMaterial({
             side: THREE.BackSide,
@@ -566,6 +647,8 @@ function SkyDome({ top, horizon, haze = false }: { top: string; horizon: string;
             uniforms: {
                 topColor: { value: new THREE.Color(top) },
                 horizonColor: { value: new THREE.Color(horizon) },
+                sun: { value: new THREE.Vector3(...disc.pos).normalize() },
+                light: { value: new THREE.Color(disc.color) },
                 haze: { value: haze ? 1 : 0 },
             },
             vertexShader: /* glsl */ `
@@ -579,20 +662,28 @@ function SkyDome({ top, horizon, haze = false }: { top: string; horizon: string;
                 uniform vec3 topColor;
                 uniform vec3 horizonColor;
                 uniform float haze;
+                uniform vec3 light;
+                uniform vec3 sun;
                 varying vec3 vWorld;
                 void main() {
-                    float h = clamp(vWorld.y / 320.0, 0.0, 1.0);
+                    vec3 ray = normalize(vWorld - cameraPosition);
+                    float h = clamp(ray.y * 1.65, 0.0, 1.0);
                     h = pow(h, 0.62);
                     vec3 sky = mix(horizonColor, topColor, h);
-                    vec2 uv = vWorld.xz / 86.0;
+                    vec2 uv = ray.xz * 6.0 / max(.19, ray.y + .22);
+                    uv.y += .32 * sin(uv.x * 2.2 + sin(uv.y * 1.6));
                     float hazeMask = sin(uv.x + uv.y * 0.55) + 0.65 * sin(uv.x * 1.7 - uv.y * 0.82);
                     float wisps = smoothstep(0.4, 1.55, hazeMask) * (1.0 - smoothstep(0.34, 0.51, abs(h - 0.48)));
                     sky = mix(sky, vec3(0.79, 0.84, 0.88), haze * wisps * 0.16);
+                    float alignment = max(0., dot(ray, sun));
+                    sky += light * (.13 * pow(alignment, 8.) + .42 * pow(alignment, 115.));
                     gl_FragColor = vec4(sky, 1.0);
+                    #include <tonemapping_fragment>
+                    #include <colorspace_fragment>
                 }
             `,
         });
-    }, [top, horizon, haze]);
+    }, [top, horizon, haze, disc]);
     return (
         <mesh material={material}>
             <sphereGeometry args={[760, 24, 16]} />
@@ -604,7 +695,7 @@ function SkyDome({ top, horizon, haze = false }: { top: string; horizon: string;
 function Terrain({ base, variant, winter, flat = false, detail = false }: {
     base: string; variant: string; winter: boolean; flat?: boolean; detail?: boolean;
 }) {
-    const surface = useMemo(() => detail ? groundNoise('#f3eee4', [42, 42], 1405) : null, [detail]);
+    const surface = useMemo(() => detail ? groundNoise(winter ? '#f5faff' : '#fffaf2', [64, 64], winter ? 81 : 1405) : null, [detail, winter]);
     const geom = useMemo(() => {
         const g = new THREE.PlaneGeometry(1100, 1100, 90, 90);
         g.rotateX(-Math.PI / 2);
@@ -623,7 +714,7 @@ function Terrain({ base, variant, winter, flat = false, detail = false }: {
             const r = Math.sqrt(x * x + z * z);
             // flat playfield, hills rising beyond
             const rim = flat ? 0 : Math.max(0, r - 140);
-            const h = rim * 0.085 * (1 + noise(x, z) * 0.55) + (r > 140 && !flat ? noise(x * 2.3, z * 2.3) * 1.6 : 0);
+            const h = rim * 0.135 * (1 + noise(x, z) * 0.55 + Math.abs(noise(x * 2, z * 2)) * .34) + (r > 140 && !flat ? noise(x * 2.3, z * 2.3) * 1.6 : 0);
             pos.setY(i, h);
             const n = (noise(x * 3.1, z * 3.1) + 1.4) / 2.8 + (rand() - 0.5) * 0.06;
             const c = baseC.clone().lerp(varC, THREE.MathUtils.clamp(n, 0, 1));
@@ -642,7 +733,7 @@ function Terrain({ base, variant, winter, flat = false, detail = false }: {
     }, [base, variant, winter, flat]);
     return (
         <mesh geometry={geom} receiveShadow>
-            <meshStandardMaterial vertexColors map={surface} roughness={1} />
+            <meshStandardMaterial vertexColors map={surface} bumpMap={surface} bumpScale={winter ? .09 : .24} roughness={1} />
         </mesh>
     );
 }
@@ -651,6 +742,7 @@ function Terrain({ base, variant, winter, flat = false, detail = false }: {
 function Clouds({ dark }: { dark: boolean }) {
     const mesh = useRef<THREE.InstancedMesh>(null);
     const scratch = useMemo(() => new THREE.Object3D(), []);
+    const reduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const banks = useMemo(() => {
         const rand = mulberry32(dark ? 55 : 33);
         return Array.from({ length: 7 }, () => {
@@ -672,7 +764,7 @@ function Clouds({ dark }: { dark: boolean }) {
     useFrame(({ camera, clock }) => {
         const drawing = mesh.current;
         if (!drawing) return;
-        const time = clock.elapsedTime;
+        const time = reduced ? 0 : clock.elapsedTime;
         scratch.quaternion.copy(camera.quaternion);
         banks.forEach((bank, index) => {
             scratch.position.set((bank.x + time * bank.speed + 500) % 1000 - 500, bank.y, bank.z);
@@ -718,7 +810,7 @@ function Stars() {
 // ─── Hotspot markers (explore beats) ───────────────────────────────────────
 /** Historical figures placed in the current beat (or the battle commander). */
 function SceneCast() {
-    const beat = useCurrentBeat();
+    const beat = useStreetBeat();
     const previous = useExperience((s) => s.script?.beats[s.previousBeatId]);
     const characters = useExperience((s) => s.script?.characters);
     if (!beat) return null;
@@ -742,7 +834,7 @@ function SceneCast() {
             />
         );
     }
-    const player = beat.kind === 'explore' && beat.walk ? characters?.[beat.walk.player] : undefined;
+    const player = beat.kind === 'explore' && beat.walk ? characters?.[beat.walk.player] ?? streets[beat.environment]?.guide : undefined;
     return <>
         <Cast cast={beat.cast} characters={characters} scale={3} />
         {player && beat.kind === 'explore' && <PlayerWalker key={beat.id} beat={beat} def={player} />}
@@ -750,14 +842,15 @@ function SceneCast() {
 }
 
 function HotspotMarkers() {
-    const beat = useCurrentBeat();
+    const beat = useStreetBeat();
     const union = useExperience(s => s.script?.chapterId === 'ussr-collapse');
     const timur = useExperience(s => s.script?.chapterId === 'timur-legacy');
     const active = useExperience(s => s.activeHotspotId);
-    if (beat?.kind !== 'explore' || active) return null;
+    if (beat?.kind !== 'explore') return null;
     return (
         <group>
-            {beat.hotspots.filter(h => !union || !h.advancesTo).map((h) => (
+            {streets[beat.environment] && <StreetDetails place={beat.environment} />}
+            {!active && beat.hotspots.filter(h => !h.speaker?.startsWith('local-') && (!union || !h.advancesTo)).map((h) => (
                 <HotspotMarker key={h.id} hotspot={h} timur={timur} walk={!!beat.walk} />
             ))}
         </group>
@@ -769,9 +862,11 @@ function HotspotMarker({ hotspot, timur, walk = false }: { hotspot: Hotspot; tim
     const visited = useExperience((s) => s.visitedHotspots.includes(hotspot.id));
     const open = useExperience((s) => s.openHotspot);
     const visit = useExperience((s) => s.visitHotspot);
+    const still = useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
     const gemRef = useRef<THREE.Mesh>(null!);
     const ringRef = useRef<THREE.Mesh>(null!);
     useFrame(({ clock }) => {
+        if(still)return;
         const t = clock.elapsedTime;
         gemRef.current.position.y = hotspot.position[1] + (timur ? 1.6 : 4) + Math.sin(t * 2) * 0.35;
         gemRef.current.rotation.y = t * 1.2;
@@ -805,7 +900,7 @@ function HotspotMarker({ hotspot, timur, walk = false }: { hotspot: Hotspot; tim
                 <ringGeometry args={[1.6, 2.1, 32]} />
                 <meshBasicMaterial color={color} transparent opacity={timur ? 0.28 : 0.5} side={THREE.DoubleSide} />
             </mesh>
-            {walk && (
+            {walk && (near || hotspot.advancesTo) && (
                 <Html position={[0, hotspot.position[1] + 7.2, 0]} center zIndexRange={[18, 0]}>
                     <button
                         type="button"
@@ -827,9 +922,9 @@ type TimurEnvironment = 'samarkand-day' | 'samarkand-dusk' | 'winter-march' | 'g
 const isTimurEnvironment = (id: EnvironmentId): id is TimurEnvironment =>
     id === 'samarkand-day' || id === 'samarkand-dusk' || id === 'winter-march' || id === 'great-wall' || id === 'anatolia';
 
-function TimurWorld({ environment }: { environment: TimurEnvironment }) {
-    const beat = useCurrentBeat();
-    const phase = useExperience(s => s.phase);
+function TimurWorld({ environment, visiting }: { environment: TimurEnvironment; visiting:boolean }) {
+    const beat = useStreetBeat();
+    const phase = useExperience(s => visiting ? 'explore' : s.phase);
     const ending = useExperience(s => s.ending?.id);
     const narrationIndex = useExperience(s => s.narrationIndex);
     const city = environment === 'samarkand-day' || environment === 'samarkand-dusk';
@@ -840,22 +935,22 @@ function TimurWorld({ environment }: { environment: TimurEnvironment }) {
         : frontierRetreat ? 'great-wall' : environment;
     const env = ENV[stage];
     const dusk = stage === 'samarkand-dusk';
-    const id = phase === 'ending' ? ending ?? 'historical-fragmentation' : beat?.id ?? 'intro';
+    const id = visiting ? 'street' : phase === 'ending' ? ending ?? 'historical-fragmentation' : beat?.id ?? 'intro';
     const bedside = id === 'otrar-choice' || id === 'otrar-death';
     const viewWidth = useThree(s => s.size.width);
     const shadows = viewWidth >= 768 && navigator.hardwareConcurrency > 4;
 
     if (phase === 'loading') return null;
-    return <group>
-        <fog attach="fog" args={[env.fog, 95, 320]} />
-        <SkyDome top={bedside ? '#162434' : dusk ? '#3c455d' : env.skyTop}
+    return <>
+        <fog attach="fog" args={[env.fog, phase === 'battle' ? 192 : 164, 485]} />
+        <SkyDome disc={env.disc} top={bedside ? '#162434' : dusk ? '#3c455d' : env.skyTop}
             horizon={bedside ? '#687c94' : dusk ? '#a58a7b' : env.skyHorizon} haze={!bedside} />
         <mesh position={env.disc.pos}>
             <sphereGeometry args={[env.disc.size * 0.65, 16, 12]} />
             <meshBasicMaterial color={env.disc.color} fog={false} />
         </mesh>
-        <hemisphereLight args={[dusk ? '#c8d3ec' : '#dce9f1', env.ground, bedside ? 0.72 : dusk ? 1.22 : 1.52]} />
-        <directionalLight position={env.sunPos} intensity={bedside ? 0.7 : dusk ? 2.2 : 2.35} color={dusk ? '#ffcb97' : env.sun}
+        <hemisphereLight args={[dusk ? '#c8d3ec' : '#dce9f1', env.ground, bedside ? 0.72 : dusk ? 1.11 : 1.21]} />
+        <directionalLight position={env.sunPos} intensity={bedside ? 0.7 : dusk ? 2.2 : 3.05} color={dusk ? '#ffcb97' : env.sun}
             castShadow={shadows} shadow-mapSize={[1024, 1024]} shadow-normalBias={0.05}
             shadow-camera-left={-88} shadow-camera-right={88} shadow-camera-top={88} shadow-camera-bottom={-88} />
         <Terrain base={env.ground} variant={env.groundVar} winter={stage === 'winter-march'} detail />
@@ -865,11 +960,14 @@ function TimurWorld({ environment }: { environment: TimurEnvironment }) {
             : stage === 'winter-march' ? <WinterMarch id={id} />
             : stage === 'great-wall' ? <GreatWallField victory={id === 'beijing-falls' || id === 'immortal-emir'} retreat={frontierRetreat} />
             : <AnatoliaField id={id} />}
+        {!visiting && <>
         {city && <TimurCast beat={beat} />}
+        {city && beat?.kind === 'explore' && beat.walk && <PlayerWalker beat={beat} def={streets['samarkand-day']!.guide} />}
         {!city && beat?.kind === 'battle' && <TimurFigure outfit="emir" gesture="command" position={[-35, 0, 30]} facing={0.35} scale={2.5} />}
         <HotspotMarkers />
         {phase === 'ending' && <TimurEndingCamera ending={ending} />}
-    </group>;
+        </>}
+    </>;
 }
 
 function TimurHorizon({ cold }: { cold: boolean }) {
@@ -940,9 +1038,9 @@ function Samarkand({ dusk, id }: { dusk: boolean; id: string }) {
         <Mausoleum position={[-48, 0, 42]} rotation={[0, Math.PI / 5, 0]} />
         <Minaret height={22} position={[37, 0, 34]} />
         <SamarkandLandmarks />
-        {!aftermath && <Bazaar position={[-12, 0, 29]} />}
+        {!aftermath && <Bazaar position={id==='street'?[-24,0,20]:[-12, 0, 29]} />}
         <Trees count={26} innerRadius={46} outerRadius={86} />
-        {!aftermath && <Citizens count={36} radius={24} />}
+        {!aftermath && id !== 'street' && <Citizens count={36} radius={24} />}
         <CityWalls radius={96} />
         <Banner position={[-14, 0, 12]} color="#8c344b" />
         <Banner position={[14, 0, 12]} color="#b78851" />

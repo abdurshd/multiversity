@@ -15,8 +15,8 @@ function supportsWebGL2() {
 }
 
 /** Contain renderer failures only. Narrative state and DOM controls stay mounted. */
-export class RussianSceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+export class RussianSceneBoundary extends Component<{ children: ReactNode; ready:()=>void }, { failed: boolean }> {
     state = { failed: !supportsWebGL2() };
     static getDerivedStateFromError() { return { failed: true }; }
-    render() { return <>{this.state.failed ? <RussianRenderFallback /> : this.props.children}<RussiaEnding /></>; }
+    render() { return <>{this.state.failed ? <RussianRenderFallback ready={this.props.ready}/> : this.props.children}<RussiaEnding /></>; }
 }

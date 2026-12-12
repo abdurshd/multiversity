@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useExperience } from '../store';
+import { sound } from '../audio/sound';
 import { voice, type Spoken } from '../audio/voice';
+
+const subscribeMuted = (notify:()=>void) => sound.subscribe(notify);
 
 /**
  * Speaks `text` whenever it changes and stops when the caller unmounts.
@@ -10,13 +13,14 @@ import { voice, type Spoken } from '../audio/voice';
 export function useNarrate(text: string | null | undefined, speaker?: string, onSpoken?: () => void) {
     const { i18n } = useTranslation();
     const chapterId = useExperience((s) => s.script?.chapterId);
+    const muted = useSyncExternalStore(subscribeMuted, () => sound.muted, () => false);
     const lang = i18n.resolvedLanguage ?? i18n.language;
     const callback = useRef(onSpoken);
     callback.current = onSpoken;
     const [state, setState] = useState<Spoken | 'speaking'>('silent');
 
     useEffect(() => {
-        if (!text || !chapterId) return;
+        if (!text || !chapterId || muted) return;
         let live = true;
         setState('speaking');
         voice.speak(text, { chapterId, lang, speaker }).then((result) => {
@@ -28,9 +32,9 @@ export function useNarrate(text: string | null | undefined, speaker?: string, on
             live = false;
             voice.stop();
         };
-    }, [text, speaker, chapterId, lang]);
+    }, [text, speaker, chapterId, lang, muted]);
 
-    return state;
+    return muted ? 'silent' : state;
 }
 
 /** Speaks several lines one after another, such as an ending's epilogue. */

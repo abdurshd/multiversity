@@ -21,7 +21,6 @@ import { DesertGround, DetailMesh, ImpactScars, OmahaTerrain, Woodland, type Det
 import { coastHeight } from './ww2/coast';
 import { Dispatch, NightSquare, PlanningRoom, StoneFrontage, StreetDetail } from './ww2/sets';
 import { Portrait } from './ww2/portraits';
-import { FieldOpeningCamera } from './ww2/fieldCamera';
 
 const SAND = '#d9c08a';
 
@@ -470,11 +469,14 @@ function DoubleDecker({ position, rotation = 0 }: { position: Vec3; rotation?: n
     );
 }
 
-export function London1940() {
+export function London1940({visiting=false}:{visiting?:boolean}) {
+    const turf = useMemo(() => groundNoise('#819659', [7, 3], 61), []);
+    const gravel = useMemo(() => groundNoise('#b4a78b', [1, 5], 60), []);
+    useEffect(() => () => { turf.dispose(); gravel.dispose(); }, [turf, gravel]);
     const beat = useExperience(state => state.beatId);
-    const night = beat === 'the-blitz';
+    const night = useExperience(s=>visiting ? s.flags.includes('bombed-berlin') || s.flags.includes('negotiated-1940') || s.ending?.id==='d-day-fails' : beat==='the-blitz');
     const cabinet = beat === 'cabinet-1940' || beat === 'halifax-peace';
-    if (beat === 'pearl-harbor') return (
+    if (!visiting && beat === 'pearl-harbor') return (
         <group>
             <WeatherSky top="#4d7186" haze="#a8b6b7" warm="#e4c59b" />
             <Washington1861 year={1917} />
@@ -485,7 +487,7 @@ export function London1940() {
             <Soldiers spots={[[-6, -33, -.39], [6, -31, -2.7], [-7, -28, .26], [7, -28, -2.8]]} cloth="#4f5148" helmet="m1" />
         </group>
     );
-    if (cabinet || beat === 'battle-of-britain') return (
+    if (!visiting && (cabinet || beat === 'battle-of-britain')) return (
         <group>
             <PlanningRoom dark={beat === 'halifax-peace'} radar={beat === 'battle-of-britain'} />
             <Portrait officer="churchill" position={[-.9, 0, -3.8]} facing={.19} gesture={beat === 'halifax-peace' ? 'rest' : 'papers'} />
@@ -523,7 +525,11 @@ export function London1940() {
             </mesh>
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[10, 0.05, 26]} receiveShadow>
                 <planeGeometry args={[70, 30]} />
-                <meshStandardMaterial color="#6f8a4c" roughness={1} />
+                <meshStandardMaterial map={turf} roughness={1} />
+            </mesh>
+            <mesh position={[16, .08, 26]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+                <planeGeometry args={[7, 30]} />
+                <meshStandardMaterial map={gravel} />
             </mesh>
             <Parliament position={[-8, 0, -36]} night={night} />
             <ClockTower position={[66, 0, -32]} night={night} />
@@ -592,7 +598,6 @@ export function Sudeten1938() {
     }, []);
     return (
         <group>
-            {beat === 'sudeten-battle' && <FieldOpeningCamera field="border" />}
             <WeatherSky top="#4f6777" haze="#9eaa98" warm="#d8b28a" />
             <mesh position={[0, .062, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
                 <planeGeometry args={[266, 250]} /><meshStandardMaterial map={terrain} roughness={.98} />
@@ -784,7 +789,6 @@ export function ElAlamein() {
     }, [won]);
     return (
         <group>
-            {night && <FieldOpeningCamera field="desert" />}
             <WeatherSky top={night ? '#1d263e' : '#5c788b'} haze={night ? '#534b58' : '#c3ac82'} warm={night ? '#956448' : '#e0b17d'} />
             <DesertGround night={night} />
             {!night && <Dunes count={36} inner={105} outer={275} />}
@@ -1007,7 +1011,7 @@ function LandingCraft({ position, retreat = false, rotation = 0, beached = false
         [[0, 1.01, 0], [3.2, .32, 9.65], '#374445'],
         [[-1.59, 1.64, -.25], [.31, 1.28, 8.4], '#65736f'],
         [[1.59, 1.64, -.25], [.31, 1.28, 8.4], '#586661'],
-        [[0, 1.62, -4.55], [3.21, .21, 2.4], '#737e77', 0, beached ? .53 : 1.36],
+        [[0, beached ? .67 : 1.62, beached ? -5.84 : -4.55], [3.21, .21, beached ? 3.74 : 2.4], '#737e77', 0, beached ? -.31 : 1.36],
         [[0, 1.67, 4.06], [3.23, 1.18, 1.6], '#556560'],
         [[1.04, 2.42, 3.47], [1.14, 1.21, 1.27], '#63716a'],
         [[1.04, 2.7, 2.81], [.86, .41, .15], '#21363b'],
@@ -1029,6 +1033,7 @@ function LandingCraft({ position, retreat = false, rotation = 0, beached = false
 
 export function Normandy1944() {
     const beat = useExperience(state => state.beatId);
+    const fighting = useExperience(state => state.phase === 'battle');
     const loss = beat === 'dday-fails';
     const won = beat === 'liberation';
     const reduced = beat.endsWith('-b');
@@ -1065,10 +1070,19 @@ export function Normandy1944() {
         : [[-21, 104], [12, 123], [-51, 116], [44, 124], [76, 139], [-86, 144]];
     return (
         <group>
-            {beat.startsWith('omaha-') && !beat.includes('landing') && <FieldOpeningCamera key={beat} field="coast" />}
             <WeatherSky top={loss || delayed ? '#303d53' : '#566e7f'} haze={loss || delayed ? '#81858a' : '#aeb2a6'} warm={won ? '#dca66f' : '#bd9b80'} />
             <OmahaTerrain />
-            <Water z={642} y={.9} size={2500} depth={1180} color={delayed ? '#334456' : '#3f5861'} shore rough={delayed} />
+            <Water z={642} y={.9} size={2500} depth={1180} color={delayed ? '#203e58' : '#156276'} shore rough={delayed} />
+            {fighting && <>
+                {[-63,-32,-4,18,40,66].map((x,i) => <group key={x} position={[x,0,76 + 4*Math.sin(x*.035) + 2*Math.sin(x*.087)]} scale={1.6}>
+                    <LandingCraft position={[0,0,1]} rotation={i % 2 ? .11 : -.16} beached crewed={i % 2 === 0}/>
+                </group>)}
+                <Warship position={[-122,0,146]} rotation={1.28} length={83} />
+                <Warship position={[-73,0,177]} rotation={1.52} length={54} />
+                <Plume position={[-46,.4,81]} height={34} width={1.3} />
+                <Plume position={[-82,.5,154]} height={49} width={1.4} />
+                <Warplane radius={49} height={24} speed={.46} phase={2.2} color="#414947" center={[-31,18]} />
+            </>}
             {craft.map(([x, z], i) => <LandingCraft key={`${beat}-${x}`} position={[x, .25, z + (loss ? 8 : won ? -30 : 0)]} rotation={Math.sin(i) * .14} beached={won} retreat={loss} crewed={i === 0 || (i < 3 && beat.includes('landing'))} />)}
             <Warship position={[-111, 0, 233]} rotation={Math.PI / 2 + .25} length={100} />
             <Warship position={[100, 0, 279]} rotation={Math.PI / 2 + .1} length={74} />

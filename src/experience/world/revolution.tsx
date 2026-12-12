@@ -52,11 +52,13 @@ function Haze({ color, near, far }: { color: string; near: number; far: number }
     return null;
 }
 
-export function ParisBastille() {
-    const { beat } = useFrenchScene();
+export function ParisBastille({visiting=false}:{visiting?:boolean}) {
+    const scene = useFrenchScene();
+    const fallen = useExperience(s=>s.flags.includes('bastille:won'));
+    const beat = visiting ? fallen ? 'bastille-falls' : 'street' : scene.beat;
     return (
         <>
-            <Haze color={beat === 'bastille-massacre' ? '#b2a092' : '#c4bbaa'} near={beat === 'bastille-battle' ? 135 : 70} far={beat === 'bastille-battle' ? 375 : 310} />
+            <Haze color={beat === 'bastille-massacre' ? '#b2a092' : '#c4bbaa'} near={beat === 'bastille-battle' ? 181 : 95} far={beat === 'bastille-battle' ? 375 : 310} />
             <BastilleDistrict beat={beat} />
             {(beat === 'bastille-choice' || beat === 'explore-paris') && (
                 <Actor id="danton" at={beat === 'bastille-choice' ? [-1.8, 0.08, -18.5] : [-3.2, 0.08, -8]} facing={0.32} pose="command" scale={1.36} />
@@ -286,7 +288,7 @@ export function ValmyField() {
             </>
         );
     }
-    return <><Haze color="#bbc0b2" near={82} far={320} /><ValmyLandscape beat={beat} /></>;
+    return <><Haze color="#bbc0b2" near={180} far={482} /><ValmyLandscape beat={beat} /></>;
 }
 
 export function MarengoField() {
@@ -308,5 +310,5 @@ export function MarengoField() {
         );
     }
     if (beat === 'marengo-defeat' && index > 0) return <Seine restoration />;
-    return <><Haze color="#bdaf97" near={88} far={355} /><MarengoLandscape retreat={beat === 'marengo-defeat'} /></>;
+    return <><Haze color="#bdaf97" near={186} far={495} /><MarengoLandscape retreat={beat === 'marengo-defeat'} /></>;
 }

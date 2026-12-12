@@ -2,23 +2,28 @@
    scene read like a game instead of a page of text. */
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useCurrentBeat, useExperience } from '../store';
+import { useStreetBeat } from '../walk/streets';
+import { useExperience } from '../store';
 import { useNarrate } from './useNarrate';
+import { Coach } from './Coach';
+import { useLesson } from '../tutorial';
 import { sound } from '../audio/sound';
 import { useWalkHud, walkTo } from '../walk/walkState';
 
 /** "MUNICH · 9 NOVEMBER 1923": shown for a few seconds whenever the story moves somewhere new. */
 export function PlaceTitle() {
-    const beat = useCurrentBeat();
+    const beat = useStreetBeat();
     const place = beat && beat.kind !== 'ending' ? beat.place : undefined;
     const key = place ? `${place.title}|${place.subtitle ?? ''}` : '';
     const shown = useRef('');
     const [card, setCard] = useState<{ key: string; title: string; subtitle?: string } | null>(null);
 
     useEffect(() => {
-        if (!place || shown.current === key) return;
-        shown.current = key;
-        setCard({ key, ...place });
+        if (!place) { setCard(null); return; }
+        if (shown.current !== key) {
+            shown.current = key;
+            setCard({ key, ...place });
+        }
         const timer = window.setTimeout(() => setCard((current) => (current?.key === key ? null : current)), 4200);
         return () => window.clearTimeout(timer);
         // `place` is a fresh object every render; the key carries its content
@@ -36,14 +41,16 @@ export function PlaceTitle() {
 
 /** Explore HUD for scenes the player walks through. */
 export function WalkExplore() {
+    const [expanded,setExpanded]=useState(false);
     const { t } = useTranslation('components-experience');
-    const beat = useCurrentBeat();
+    const beat = useStreetBeat();
     const script = useExperience((s) => s.script);
     const activeId = useExperience((s) => s.activeHotspotId);
     const open = useExperience((s) => s.openHotspot);
     const visit = useExperience((s) => s.visitHotspot);
     const choose = useExperience((s) => s.choose);
     const nearId = useWalkHud((s) => s.nearId);
+    const learningWalk = useLesson('walk');
     const moved = useWalkHud((s) => s.moved);
     const explore = beat?.kind === 'explore' && beat.walk ? beat : null;
     const hotspot = explore?.hotspots.find((item) => item.id === activeId);
@@ -59,7 +66,7 @@ export function WalkExplore() {
             if (event.key === 'Escape' && state.activeHotspotId) open(null);
             if (event.key !== 'e' && event.key !== 'E' && event.key !== 'Enter' && event.key !== ' ') return;
             const target = event.target as HTMLElement | null;
-            if (target && target.closest('button, a, select, input')) return;
+            if (target && target.closest('button, a, select, input, summary')) return;
             const current = explore.hotspots.find((item) => item.id === state.activeHotspotId);
             if (current) {
                 if (current.advancesTo) choose(current.effects, undefined, current.advancesTo);
@@ -83,15 +90,16 @@ export function WalkExplore() {
 
     return (
         <>
-            <div className="mv-goal" role="status">
+            <button type="button" className="mv-goal" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>
                 <span aria-hidden="true">◆</span>
-                <p>{explore.prompt}</p>
-            </div>
-            {!hotspot && !moved && !near && (
-                <p className="mv-walk-hint">{t('walk.hint')}</p>
-            )}
+                <span className="mv-objective">{explore.prompt}</span>
+                <span aria-hidden="true">{expanded?'▲':'▼'}</span>
+            </button>
+            {!hotspot && !near && <Coach topic="walk"/>}
+            {!hotspot && !near && !learningWalk && !moved && <div className="mv-interact-dock"><Coach topic="talk"/></div>}
             {!hotspot && near && (
                 <div className="mv-interact-dock">
+                    <Coach topic={learningWalk ? "walk" : "talk"}/>
                     <button
                         type="button"
                         className="mv-interact"
@@ -109,6 +117,7 @@ export function WalkExplore() {
             )}
             {!hotspot && !near && goal && moved && (
                 <div className="mv-interact-dock">
+                    <Coach topic="talk"/>
                     <button type="button" className="mv-goal-jump" onClick={() => walkTo(goal.position[0], goal.position[2], goal.id)}>
                         {t('walk.go_to', { place: goal.label })} →
                     </button>
