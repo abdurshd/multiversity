@@ -623,5 +623,50 @@
   },
   "objects": {
     "bellInscription": "PROCLAIM LIBERTY"
+  },
+  "dispatch": {
+    "declare": {
+      "destination": "The print shop",
+      "text": "The vote leaves the chamber as ink on paper. Now a printer can put the case for independence in a stranger’s hands."
+    },
+    "olive-branch": {
+      "destination": "London",
+      "text": "The presses fall quiet. Franklin must cross the Atlantic before the next report of fighting reaches London."
+    }
+  },
+  "street": {
+    "name": "Elias · printer",
+    "place": "Philadelphia",
+    "voice": {
+      "first": "I have type for one front page. My son wants a declaration. My father wants a letter to the king.",
+      "middle": "Paper costs twice as much. I print the missing men’s names in the margins.",
+      "safe": "My son runs the press now. My father still writes letters disagreeing with us. We print them.",
+      "cost": "I can print again, but the new rules cost me my second press.",
+      "loss": "They took my type. Father saved a single page in his coat."
+    },
+    "notes": {
+      "declare": "Petition · A separate country could sign treaties.",
+      "olive-branch": "Elias · Many neighbors still call Britain home.",
+      "dominion": "Draft · Local laws, a distant crown.",
+      "walk-out": "Elias · Every day abroad costs us another edition.",
+      "steuben": "Winter roll · Illness empties the camp.",
+      "raid": "Elias · Families still live in the occupied city.",
+      "equal-alliance": "Treaty · An ally expects a say in peace talks.",
+      "protectorate": "Elias · Who will approve tomorrow’s paper?",
+      "go-alone": "Empty purse · The army is owed back pay.",
+      "constitution": "Accounts · Congress needs reliable revenue.",
+      "confederation": "Elias · Small states fear being outvoted."
+    },
+    "news": {
+      "dominion": "Elias sets the king’s name above the local laws.",
+      "walk-out": "Elias prints a new edition before the delegates reach the docks.",
+      "steuben": "The camp orders drill sheets. The press runs all night.",
+      "raid": "The shutters close. Elias hides the names of his correspondents.",
+      "equal-alliance": "Two languages share the front page. Elias hires another typesetter.",
+      "protectorate": "A foreign official asks to see proofs before printing.",
+      "go-alone": "Elias saves the last ream for appeals for funds.",
+      "constitution": "The new text sells out. Elias starts a second printing.",
+      "confederation": "Each state sends a different version. The print queue grows."
+    }
   }
 }

@@ -457,5 +457,42 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "silence": {
+      "destination": "Boʻlim",
+      "text": "Hisobot tortmaga solindi. Yangi navbatdagi xodimlar siz olgan ogohlantirishdan bexabar ish boshlaydi."
+    },
+    "warn": {
+      "destination": "Kasalxonalar",
+      "text": "Birinchi kasalxonadan javob qoʻngʻirogʻi keldi. Tungi hamshira ertalabki navbat uchun hisobot nusxasini soʻradi."
+    }
+  },
+  "street": {
+    "name": "Mei · tungi hamshira",
+    "place": "Uxan",
+    "voice": {
+      "first": "Keyingi smenani ogohlantirishga vaʼda bergandim. Hisobot hali ham stolimda.",
+      "middle": "Bemorlar roʻyxatida hamkasbimning ismini koʻrdim.",
+      "safe": "Yana birga tungi smenaga chiqdik. Bu safar boʻsh karavot bor edi.",
+      "cost": "Hamkasbim uyga qaytdi. Hali ham ikkala smenada ishlayman.",
+      "loss": "Shkafimizdagi ikkinchi ismni olib tashladim. Palata yana toʻldi."
+    },
+    "notes": {
+      "silence": "Qayd · Sabab hali nomaʼlum.",
+      "warn": "Mei · Keyingi smena bir necha daqiqada keladi.",
+      "lockdown": "Navbatchilik jadvali · Xodimlarga transport kerak.",
+      "trace": "Mei · Har bir qoʻngʻiroqqa vaqt ketadi.",
+      "open": "Jadval · Koʻp ishchilarning haq toʻlanadigan taʼtili yoʻq.",
+      "protect": "Shartnomalar · Avval toʻlaganlar birinchi boʻlishni kutyapti.",
+      "waive": "Mei · Ruxsat berish bilan zavodga ishchi topilmaydi."
+    },
+    "news": {
+      "lockdown": "Oxirgi avtobus ham qatnamay qoʻydi. Mei xodimlar xonasida tunadi.",
+      "trace": "Qoʻngʻiroqlarni ikkinchi guruh qabul qilyapti. Mei palataga qaytdi.",
+      "open": "Navbatdagilar roʻyxati uzaydi. Ikki hamkasbi betobligi sababli ishga kelolmadi.",
+      "protect": "Birinchi partiya band. Mei yetkazib berish sanasini oʻchirib tashladi.",
+      "waive": "Mahalliy ishlab chiqaruvchi telefon qildi. Mei birinchi partiya qachon tayyor boʻlishini soʻradi."
+    }
   }
 }

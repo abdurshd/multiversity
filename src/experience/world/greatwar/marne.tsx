@@ -10,7 +10,7 @@ import { DispatchTable, PeriodFigure } from './people';
 import { Motorcar } from './sarajevo';
 import { Batch, Box, Grove, Surface, type Placement } from './scenery';
 
-const roadZ = (x: number) => -31 - Math.sin((x + 4) * 0.032) * 18 - 0.26 * x;
+import { marneRoad as roadZ } from '../../battle/landforms';
 
 function Road({ offset, width, height, color }: { offset: number; width: number; height: number; color: string }) {
     const geometry = useMemo(() => {

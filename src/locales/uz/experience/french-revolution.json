@@ -733,5 +733,55 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "storm": {
+      "destination": "Bastiliya",
+      "text": "Non navbatidagilar koʻchaga oqib chiqadi. Olomonni koʻrgan komendant darvozalarni yopadi."
+    },
+    "parley": {
+      "destination": "Qalʼa komendanti",
+      "text": "Vakillar darvozaga yaqinlashadi. Novvoyxona oldidagi navbat esa tobora uzaymoqda."
+    }
+  },
+  "street": {
+    "place": "Parij",
+    "name": "Lyuk · novvoy",
+    "voice": {
+      "first": "Ilgari nonni tortardim. Endi birinchi nonni boʻlishdan avval tashqaridagi bolalarni sanayman.",
+      "middle": "Shogirdim arizaga imzo chekdi. Ismini soqchilar koʻradigan ishchilar roʻyxatiga yozaymi?",
+      "safe": "Endi shogirdimning ham kaliti bor. Ikkala tandirni yoqsak, navbatdagi oxirgi bola ham issiq non oladi.",
+      "cost": "Unning yarmini olib ketishdi. Shogirdim aravalar bilan joʻnadi. Fartugini saqlab qoʻydim.",
+      "loss": "Tandir ogʻziga muhr bosishdi. Shogirdim haqini olishga ham qaytib kelmadi.",
+      "varennes-choice": "Qirolning aravasini toʻxtatishdi. Ortidagi un ortilgan arava yetib kelmadi. Bir qop unim qoldi.",
+      "kings-trial": "Shogirdim sudni eshitgani bordi. Qaytib kelib, novvoyning gapini ham shunday tinglasharmikan, deb soʻradi.",
+      "brumaire-choice": "Bir askar ertangi non uchun pulni oldindan berib ketdi. Pulini olsam, maktabga non yetmaydi."
+    },
+    "notes": {
+      "storm": "Un daftari · Yana bir kun kutsak, ertalab ham non boʻlmaydi.",
+      "parley": "Lyuk · Shogirdim darvoza oldida. Elchilar qaytguncha kuting.",
+      "arrest": "Ariza · Qirol ketmoqchi boʻldi. Endi uning soʻziga ishonsa boʻladimi?",
+      "restore": "Lyuk · Ayrim xaridorlar ham konstitutsiya, ham qirol boʻlishini xohlaydi.",
+      "let-pass": "Arava hujjatlari · Chegaradan oʻtgach, qirol oilasi boshqa hukmdorlardan yordam soʻrashi mumkin.",
+      "execute": "Sud bayoni · Qirol tirik qolsa, respublika dushmanlarini birlashtirishi mumkin.",
+      "exile": "Lyuk · Uni qatl qilishsa ham non arzonlashmaydi.",
+      "purge": "Mahalla roʻyxati · Och qolgan qoʻshnini oziq yashirishda ayblashdi.",
+      "danton": "Lyuk · Afv shogirdimni qaytarishi mumkin. Balki ikkimiz ham keyingi roʻyxatga tusharmiz.",
+      "thermidor": "Boʻsh qoplar · Kutib oʻtgan har haftada bir karvonni boy beramiz.",
+      "coup": "Taʼminot daftari · Avval qoʻshinga berilsa, ular muntazam taʼminot vaʼda qilyapti.",
+      "refuse": "Lyuk · Keyingi saylovda deputatni almashtira olamiz. Generalni ham almashtira olamizmi?"
+    },
+    "news": {
+      "arrest": "Qirol eʼloni oʻrniga ariza osildi. Olomon majlis tomon ketdi.",
+      "restore": "Lyuk yana savdo boshladi. Qirol tarafdorlari ham, vatanparvarlar ham bir navbatda.",
+      "let-pass": "Arava ketdi. Chegara tekshiruvi unni ushlab qoldi.",
+      "execute": "Parijda doʻkonlar yopildi. Lyuk eshikdagi ismlarni olib tashladi.",
+      "exile": "Arizachilar nonini olishga qaytdi.",
+      "purge": "Ishchilar roʻyxatida shogirdning ismi yoʻq.",
+      "danton": "Shogird ikkinchi tandirni yoqishga qaytdi.",
+      "thermidor": "Doʻkonlar sekin ochilmoqda. Odamlar navbatga turishdan avval roʻyxatni tekshiryapti.",
+      "coup": "Keyingi yuk qoʻshinga ketadi. Qolgani novvoyga tegadi.",
+      "refuse": "Non tarqatishni mahalla kengashi oʻz zimmasiga oldi."
+    }
   }
 }

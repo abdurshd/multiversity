@@ -1,7 +1,7 @@
-import React, { ReactNode, useMemo } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
-import * as THREE from 'three';
-import { Vec3 } from '../../simulation/campaignTypes';
+import { useThree } from '@react-three/fiber';
+import { OrbitControls } from '@react-three/drei';
+import { useLayoutEffect, type ReactNode } from 'react';
+import type { Vec3 } from '../../simulation/campaignTypes';
 
 interface MicroSceneProps {
   active: boolean;
@@ -9,36 +9,19 @@ interface MicroSceneProps {
   children: ReactNode;
 }
 
-const DEFAULT_CAMERA = new THREE.Vector3(0, 8, 11);
+/** Frame once on a scene change. Orbit, zoom and pan then belong to the player. */
+export default function MicroScene({ active, target, children }: MicroSceneProps) {
+  const { camera, size } = useThree();
+  const [x, y, z] = target;
+  const distance = active ? 7 : Math.min(32, Math.max(14, 22 * size.height / size.width));
+  useLayoutEffect(() => {
+    camera.position.set(x, y + distance * 0.75, z + distance * 0.66);
+    camera.lookAt(x, y, z);
+  }, [camera, x, y, z, distance]);
 
-const MicroScene: React.FC<MicroSceneProps> = ({ active, target, children }) => {
-  const { camera } = useThree();
-
-  const targetVector = useMemo(() => new THREE.Vector3(target[0], target[1], target[2]), [target]);
-  const activeCameraPosition = useMemo(
-    () => new THREE.Vector3(target[0] + 3.8, target[1] + 3.4, target[2] + 4.2),
-    [target],
-  );
-
-  useFrame((_, delta) => {
-    const desired = active ? activeCameraPosition : DEFAULT_CAMERA;
-    const damping = 1 - Math.exp(-delta * 2.4);
-
-    camera.position.lerp(desired, damping);
-
-    if (active) {
-      const lookTarget = targetVector.clone();
-      camera.lookAt(lookTarget);
-    } else {
-      camera.lookAt(0, 0, 0);
-    }
-  });
-
-  return (
-    <group visible={active}>
-      {children}
-    </group>
-  );
-};
-
-export default MicroScene;
+  return <>
+    <group visible={active}>{children}</group>
+    <OrbitControls target={target} minDistance={3} maxDistance={34}
+      minPolarAngle={0.12} maxPolarAngle={Math.PI / 2.15} />
+  </>;
+}

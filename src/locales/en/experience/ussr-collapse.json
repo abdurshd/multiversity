@@ -291,5 +291,50 @@
     "in": "Zoom in",
     "out": "Zoom out",
     "overview": "Restore overview"
+  },
+  "dispatch": {
+    "consent": {
+      "destination": "The republics",
+      "text": "The replies arrive separately. A republic can agree to share a railway without agreeing to share a government."
+    },
+    "pressure": {
+      "destination": "Moscow",
+      "text": "One order leaves Moscow. At the freight yard two officials insist that only their signature counts."
+    }
+  },
+  "street": {
+    "name": "Anton · freight clerk",
+    "place": "Moscow",
+    "voice": {
+      "first": "My mother’s shop is across a new border. Does yesterday’s stamp still count?",
+      "middle": "The wagon has two bills and no driver.",
+      "safe": "Mother called. The doors are open and her shelves are full again.",
+      "cost": "I spend my wages on permits to visit her.",
+      "loss": "The last delivery never crossed. Mother closed the shop."
+    },
+    "notes": {
+      "consent": "Signatures · Each republic must reply.",
+      "pressure": "Anton · Whose stamp should the driver accept?",
+      "joint": "Manifest · The tracks cross three borders.",
+      "local": "Anton · Our shelves are empty too.",
+      "rights": "Appeal · A resident has been refused a ration.",
+      "defer": "Anton · Our permits expire before the next vote.",
+      "sovereign": "Agreement · Trade need not mean political union.",
+      "association": "Anton · One timetable would keep us moving.",
+      "record": "Archive · The December agreements are on file.",
+      "coordination": "Phone book · Replies need one address.",
+      "rival": "Anton · Both offices say they are in charge."
+    },
+    "news": {
+      "joint": "A shared manifest arrives. The driver accepts it.",
+      "local": "The nearest shop gets its flour. The next station calls again.",
+      "rights": "The refused ration card is stamped. The resident rejoins the queue.",
+      "defer": "The permits expire. Anton puts a row of files aside.",
+      "sovereign": "Anton replaces the old seal with a book of border agreements.",
+      "association": "The dispatchers issue a joint timetable. The first trucks leave.",
+      "record": "The files go to the archive. Drivers wait for new instructions.",
+      "coordination": "One office answers. Anton releases the waiting load.",
+      "rival": "Two offices cancel each other’s permits. The platform empties."
+    }
   }
 }

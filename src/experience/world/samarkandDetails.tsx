@@ -509,9 +509,10 @@ export function TimurFigure({ outfit, gesture, position, facing = 0, scale = 1, 
     outfit: Outfit; gesture: Gesture; position: V3; facing?: number; scale?: number; recline?: boolean;
 }) {
     const body = useRef<THREE.Group>(null);
+    const still=useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
     const build = useCallback(() => figureGeometry(outfit, gesture), [outfit, gesture]);
     useFrame(({ clock }) => {
-        if (body.current && !recline) body.current.rotation.z = Math.sin(clock.elapsedTime * 1.45 + position[0]) * 0.022;
+        if (body.current && !recline && !still) body.current.rotation.z = Math.sin(clock.elapsedTime * 1.45 + position[0]) * 0.022;
     });
     return <group position={position} rotation={[0, facing, 0]} scale={scale}>
         <group ref={body} rotation={[recline ? -Math.PI * 0.45 : 0, 0, 0]}>

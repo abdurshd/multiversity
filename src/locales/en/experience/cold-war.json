@@ -563,5 +563,55 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "airlift": {
+      "destination": "Tempelhof",
+      "text": "Flour comes in by air. Every sack unloaded at Tempelhof means a baker can light the oven again."
+    },
+    "convoy": {
+      "destination": "The autobahn",
+      "text": "The trucks leave the depot. In Berlin the baker waits to see whether the flour gets through."
+    },
+    "withdraw": {
+      "destination": "West Berlin",
+      "text": "The last trucks leave. At the bakery people fold up their ration cards and walk home."
+    }
+  },
+  "street": {
+    "name": "Karl · baker",
+    "place": "Berlin",
+    "voice": {
+      "first": "I have flour for one more morning. My daughter is counting the planes.",
+      "middle": "My daughter teaches now. Her pupils ask where to go if the sirens sound.",
+      "safe": "We carried bread across the street where the wall once stood.",
+      "cost": "My daughter still keeps a bag packed under her desk.",
+      "loss": "The ovens went cold. I lost touch with my daughter’s school."
+    },
+    "notes": {
+      "airlift": "Manifest · Coal competes with flour for space.",
+      "convoy": "Karl · The roads used to feed us.",
+      "withdraw": "Lease · Families have nowhere else to go.",
+      "quarantine": "Cable · Diplomats need time.",
+      "airstrike": "Karl · Who will warn the families?",
+      "accept": "Radio log · The public expects an answer.",
+      "secret-deal": "Letter · A public bargain may be impossible.",
+      "strike": "Karl · Our school closed this morning.",
+      "retaliate": "Record · The orders are contested.",
+      "hold-fire": "Karl · A call might save a city.",
+      "hold-sdi": "Budget · Research costs keep rising.",
+      "grand-bargain": "Karl · What future are we buying for our children?"
+    },
+    "news": {
+      "quarantine": "The bakery stays open. Karl keeps a radio by the scales.",
+      "airstrike": "Parents collect their children. The school’s bread order is canceled.",
+      "accept": "The school reopens. Parents demand an explanation at the gate.",
+      "secret-deal": "The all-clear reaches the bakery before the terms do.",
+      "strike": "Karl shuts the oven and goes to find his daughter.",
+      "retaliate": "The line breaks up. Nobody comes back for the loaves.",
+      "hold-fire": "Karl hears his daughter on the phone again.",
+      "hold-sdi": "The talks end. Karl pins another emergency notice to the door.",
+      "grand-bargain": "Teachers take down the emergency notices. A new term begins."
+    }
   }
 }

@@ -280,5 +280,51 @@
       "name": "Vladimir Lenin",
       "role": "Bolshevik leader"
     }
+  },
+  "dispatch": {
+    "ledger": {
+      "destination": "The grain depot",
+      "text": "Two signatures for each wagon. Now the bread queue can check the numbers against the railway ledger."
+    },
+    "guards": {
+      "destination": "Dispatch office",
+      "text": "The train pulls in. The railway delegates who could explain the shortfall are walking out."
+    },
+    "defer": {
+      "destination": "The ministry",
+      "text": "The request changes desks. Outside the bakery, the last people in line can no longer see the door."
+    }
+  },
+  "street": {
+    "name": "Misha · railway porter",
+    "place": "Petrograd",
+    "voice": {
+      "first": "I unloaded six wagons. The baker signed for four. My little sister is still in line.",
+      "middle": "I know who signed. May I tell the paper?",
+      "safe": "My sister checked the ledger herself. We found the grain at the next station.",
+      "cost": "The bread came. I lost my shift for asking about the rest.",
+      "loss": "They took the book. My sister has gone back to the village."
+    },
+    "notes": {
+      "ledger": "Manifest · Two wagons have no receipt.",
+      "guards": "Misha · The guards can move wagons. Can they read our tally?",
+      "defer": "Ministry seal · No reply date.",
+      "plural": "Meeting book · The unions want seats.",
+      "party": "Misha · One order might get a train moving today.",
+      "election": "Ballot box · Rural votes take time to arrive.",
+      "protect": "Minutes · A public vote can overturn the committee.",
+      "censor": "Misha · My receipts are at the print shop.",
+      "dissolve": "Misha · My sister voted for the assembly.",
+      "delay": "Misha · Who sets the new date?"
+    },
+    "news": {
+      "plural": "Rail delegates sit at the table. Misha brings both receipts.",
+      "party": "A party official takes the ledger. The delegates wait outside.",
+      "election": "Ballot sacks arrive with the mail. Misha clears a shelf.",
+      "protect": "The minutes go up at the station. Misha’s sister reads them aloud.",
+      "censor": "The paper comes back with a blank column where the receipts should be.",
+      "dissolve": "Delegates queue for tickets home. Misha packs their papers.",
+      "delay": "The date is erased from the board. The sealed sacks stay in storage."
+    }
   }
 }

@@ -55,6 +55,8 @@ export default function LanguageSwitcher() {
       await i18n.changeLanguage(language);
       if (root.current?.contains(document.activeElement)) trigger.current?.focus();
       setOpen(false);
+    } catch {
+      setFailed(true);
     } finally {
       setPending(false);
     }

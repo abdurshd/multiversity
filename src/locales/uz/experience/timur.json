@@ -565,5 +565,57 @@
     "close": "Shaharga qaytish",
     "council": "Harbiy kengashga borish",
     "continue": "Harbiy kengashga kirish"
+  },
+  "dispatch": {
+    "east": {
+      "destination": "Oʻtror",
+      "text": "Registondagi savdogarlarga farmoningiz yetib bordi. Endi ular qishki ozuqani ulovlariga ortib, Oʻtrorga eltadi."
+    },
+    "consolidate": {
+      "destination": "Samarqand",
+      "text": "Karvonlar Samarqandda qoladi. Endi har bir shahzodaning oʻyida bitta savol bor. Shahar kimga qoladi?"
+    },
+    "west": {
+      "destination": "Anadolu",
+      "text": "Yana gʻarbga yoʻl oldingiz. Anqara jangidan soʻng uylarini qayta tiklagan odamlar tugʻlaringizni yana koʻrmoqda."
+    }
+  },
+  "street": {
+    "name": "Yusuf · saroy kotibi",
+    "voice": {
+      "first": "Akam karvonni boshlab boradi. Mana, ismi roʻyxatda. Qaytish kunini boʻsh qoldirdim.",
+      "middle": "Har bir shahzoda birinchi nusxani soʻraydi. Muhrim bilan bir ahdni tasdiqlay olaman. Unga kim vafo qiladi?",
+      "winter": "Akam Oʻtrordan hisob yubordi. Yuk koʻp, ulov oz. Qaysi tugunni qorda qoldirsin?",
+      "safe": "Akam uyga qaytdi. Bugun jiyanimga hamma shahzodaning ismini bir varaqqa yozishni oʻrgatdim.",
+      "cost": "Saroy zafarnoma yozishimni buyurdi. Akam hali qaytmadi. Men bedarak ketganlarni ham alohida daftarga yozyapman.",
+      "loss": "Uch chopar uch xil buyruq keltirdi. Daftarni koshin tagiga yashirdim. Akamning haqqini faqat shu daftar bilan isbotlay olaman.",
+      "west": "Akam boʻgʻozdan bir toʻp ipak olib qaytdi. Uni boʻyagan ustani esa bu yerga soqchilar piyoda haydab kelishyapti.",
+      "revolt": "Xonlar imzo chekdi. Akam endi yoʻlni qoʻriqlaydi. Qizi otasini suratdan taniydi.",
+      "khan-crisis": "Hirotdan kelganlar bitimning ikki nusxasini keltirdi. Karvonchilar haqi faqat bittasida yozilgan.",
+      "khan-crisis-pir": "Kecha kechasi Pirmuhammadning odamlari muhrlarni olib ketdi. Akam ularga sezdirmay xatni yetkaza oladi. Lekin yolgʻiz borishiga toʻgʻri keladi.",
+      "khan-crisis-council": "Uch shahzoda ham imzo chekdi. Akam hali darvoza oldida kutyapti. Otlarning haqini toʻlashni har biri boshqasiga yuklayapti."
+    },
+    "notes": {
+      "east": "Qishki daftar · Qoʻshinga don ajratsak, karvon ulovlariga yem kam qoladi.",
+      "consolidate": "Yusuf · Vorisning ismi yozilgan, ammo amirlar hali muhr bosmagan.",
+      "west": "Savdogar sandigʻi · Gʻarb yoʻli ochiq. Savdogarlar Anqarada koʻrgan zararini hali ham undirolmagan.",
+      "press-on": "Oʻtror hisobi · Yuk ortilgan ulovga bemorlarni ham mindirib boʻlmaydi.",
+      "wait": "Yusuf · Tabiblar bir kecha soʻrayapti. Taxt daʼvogarlari esa chopar joʻnata boshladi.",
+      "shahrukh": "Hirot daftari · Devon soliq yigʻishni davom ettira oladi. Qoʻshin esa hech qanday vaʼda bermagan.",
+      "pir-muhammad": "Yusuf · Lashkarboshilar Pirmuhammadni yaxshi biladi. Soliqchilar esa ulardan choʻchiydi.",
+      "council-rule": "Uch muhr · Hamjihatlik shart boʻlsa, bitta shahzoda kelmay qolsa ham qaror kechikadi.",
+      "negotiate": "Bitim loyihasi · Unvon berish yurishdan arzon. Lekin xonlar bundan buyon har bir qarorga aralashadi.",
+      "crush": "Yusuf · Akam qoʻshinga yoʻl koʻrsata oladi. Uyga eltadigan togʻ yoʻlini undan boshqa hech kim bilmaydi."
+    },
+    "place": "Samarqand",
+    "news": {
+      "wait": "Yoʻl yopildi. Yusuf bemorlar roʻyxati uchun stolini boʻshatdi.",
+      "press-on": "Ikkinchi karvon tabibsiz yoʻlga chiqdi. Yusuf ismlarni qayta tekshirdi.",
+      "shahrukh": "Hirot kotiblari ishni qoʻlga oldi. Xonlarga bir nusxa yuborildi.",
+      "pir-muhammad": "Suvoriylar maydonni egalladi. Xatlarni joʻnatish uchun Yusuf ularning boshligʻidan ruxsat soʻrashi kerak.",
+      "council-rule": "Daftar atrofida uch vakil toʻplandi. Endi bitta muhr bilan xat ketmaydi.",
+      "negotiate": "Yoʻl ochildi. Xonlar imzo chekilishiga guvoh boʻlish uchun oʻz odamlarini yubordi.",
+      "crush": "Maydon huvillab qoldi. Yusuf akasini ham safarbarlik roʻyxatiga yozishga majbur."
+    }
   }
 }

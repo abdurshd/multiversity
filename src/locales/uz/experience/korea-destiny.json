@@ -555,5 +555,44 @@
     "wonsan": "Vonsan",
     "manchuria": "Manjuriya",
     "japan": "Yaponiya"
+  },
+  "dispatch": {
+    "trusteeship": {
+      "destination": "Qoʻshma komissiya",
+      "text": "Chiziqning ikki tomonidan kelgan vakillar joyiga oʻtiradi. Ular hali kim ovoz bera olishini kelishib olishi kerak."
+    },
+    "separate-gov": {
+      "destination": "Seul",
+      "text": "Janub uchun saylov byulletenlari chop etiladi. Chiziq ikki tomonga ajratgan oila birga ovoz bera olmaydi."
+    }
+  },
+  "street": {
+    "name": "Minsu · pochtachi",
+    "place": "Seul",
+    "voice": {
+      "first": "Otam chiziqning shimolida yashaydi. Xatini sumkamda olib yuraman.",
+      "middle": "Manzillar oʻzgarmadi. Yoʻllar oʻzgardi.",
+      "safe": "Eshikni otamning oʻzi ochdi. Xatlarni qoʻliga berdim.",
+      "cost": "Shimolga ketadigan xatlarni hali ham saralayman. Olib ketgani hech kim kelmaydi.",
+      "loss": "Otamning qishlogʻi roʻyxatdan oʻchdi. Manzilni yoddan yozaman."
+    },
+    "notes": {
+      "trusteeship": "Bayonnoma · Ittifoqchilar muddatni kelisha olmadi.",
+      "separate-gov": "Minsu · Otam bu yerda ovoz bera olmaydi.",
+      "inchon": "Bandargoh daftari · Oilalar sohilda kutyapti.",
+      "breakout": "Minsu · Janub yoʻllari hali ham qochqinlarga toʻla.",
+      "halt": "Xarita · Toʻxtasak, oilalar ajralganicha qoladi.",
+      "attack": "Minsu · Yana bir qish uydan uzoqdami?",
+      "nukes": "Aholi roʻyxati · Butun shaharlar xavf ostida.",
+      "fire-macarthur": "Minsu · Yangi qoʻmondon muzokarani tiklashi mumkin."
+    },
+    "news": {
+      "inchon": "Qayiq Inchxonga birinchi pochta qopini qaytarib olib keldi.",
+      "breakout": "Pochta idorasi bedarak ketgan oilalarni izlash uchun janubga bir xodim yubordi.",
+      "halt": "Minsu xatlarni hali ochiq yoʻllarga qarab saraladi.",
+      "attack": "Shimolga yana pochta joʻnatildi. Javob xatlari uchun ajratilgan tokcha boʻm-boʻsh.",
+      "nukes": "Xat tarqatish toʻxtadi. Minsu manzillar daftarini uyiga olib ketdi.",
+      "fire-macarthur": "Pochta idorasi qarindoshlarini izlayotganlarni roʻyxatga olyapti."
+    }
   }
 }

@@ -11,7 +11,7 @@ import { PeriodFigure } from './greatwar/people';
 import { TankProp } from './ww2';
 import { Water } from './ww2/atmosphere';
 import { ShipMotion, Wake } from './ww2/naval';
-import { FleetShip } from './korea/harbor';
+import { FleetShip, RampBoat } from './korea/harbor';
 import { MountainChain } from './korea/scenery';
 import { groundNoise, pavingTexture } from './textures';
 import { mulberry32 } from './parts';
@@ -399,6 +399,13 @@ export function Cuba1962() {
             <Water color="#2a7a9a" y={0.15} z={240} size={900} depth={400} shore />
             <MountainChain centers={[[-140, -200, 70, 40, 34], [-30, -230, 90, 50, 44], [110, -210, 80, 45, 38], [200, -170, 60, 40, 26]]} seed={67} />
             <Palms spots={palms} />
+            {battle && <>
+                {[-57,-36,-13,14,39,62].map((x,i) =>
+                    <RampBoat key={x} at={[x,.27,84+i%2*4]} turn={i % 2 ? .13 : -.09} phase={i} run={4}/>)}
+                <FleetShip at={[-102,.32,137]} turn={1.21} size={.89}/>
+                <SmokeColumn at={[-34,.1,33]} height={21}/>
+                <SmokeColumn at={[40,.1,-38]} height={28}/>
+            </>}
             {/* the missile site */}
             {[-36, -12, 12, 36].map((x, i) => <MissileLauncher key={x} at={[x, 0, -72]} raised={i === 1 || i === 2} />)}
             <InstancedBoxes shadow items={[

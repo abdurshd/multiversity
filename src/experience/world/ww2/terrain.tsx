@@ -32,15 +32,15 @@ export function DetailMesh({ parts, shadows = false, map }: { parts: Detail[]; s
 
 export function OmahaTerrain() {
     const geometry = useMemo(() => {
-        const geometry = new THREE.PlaneGeometry(740, 406, 112, 88);
+        const geometry = new THREE.PlaneGeometry(740, 406, 196, 128);
         geometry.rotateX(-Math.PI / 2);
         geometry.translate(0, 0, -101);
         const points = geometry.attributes.position;
         const colors = new Float32Array(points.count * 3);
-        const sand = new THREE.Color('#b5a383');
-        const wet = new THREE.Color('#796d5c');
+        const sand = new THREE.Color('#d7ba84');
+        const wet = new THREE.Color('#866147');
         const chalk = new THREE.Color('#8b8b70');
-        const scrub = new THREE.Color('#526641');
+        const scrub = new THREE.Color('#486732');
         const color = new THREE.Color();
         for (let i = 0; i < points.count; i++) {
             const x = points.getX(i), z = points.getZ(i);
@@ -48,6 +48,9 @@ export function OmahaTerrain() {
             const bank = 76 + 4 * Math.sin(x * .035) + 2 * Math.sin(x * .087);
             points.setY(i, y);
             color.copy(sand).lerp(wet, THREE.MathUtils.smoothstep(z, bank - 27, bank - 7));
+            // The dark contour runs directly under the loose shingle bank.
+            const bankDistance = Math.abs(z + 13.5 - 4 * Math.sin(x * .08));
+            color.lerp(wet, (1 - THREE.MathUtils.smoothstep(bankDistance, 1, 6)) * .81);
             color.lerp(chalk, THREE.MathUtils.smoothstep(y, .45, 7));
             color.lerp(scrub, THREE.MathUtils.smoothstep(y, 6, 17));
             color.multiplyScalar(.86 + .16 * Math.sin(x * .19 + z * .48) + .09 * Math.sin(x * .67 - z * .54));

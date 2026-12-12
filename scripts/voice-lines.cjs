@@ -60,6 +60,8 @@ if (chapterId === 'russian-empire') {
 if (chapterId === 'ussr-collapse') {
     for (const consequence of Object.values(locale.ui?.consequences ?? {})) add(consequence);
 }
+for (const reply of Object.values(locale.dispatch ?? {})) add(reply.text);
+for (const line of Object.values(locale.street?.voice ?? {})) add(line, locale.street.name);
 const list = [...lines.values()];
 if (outFile) fs.writeFileSync(outFile, JSON.stringify(list, null, 1) + '\n');
 console.log(`${chapterId} ${lang}: ${list.length} lines, ${list.reduce((sum, line) => sum + line.text.length, 0)} characters`);

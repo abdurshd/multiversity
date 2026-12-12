@@ -1,4 +1,13 @@
 {
+  "atlas": {
+    "imagined": "Alternate scenario · Approximate positions",
+    "expand": "Expand map",
+    "close": "Close expanded map",
+    "legend": "Approximate fronts · Game units",
+    "follow": "Follow the battle",
+    "descend": "View battlefield",
+    "routes": "Schematic routes"
+  },
   "controls": {
     "play": "Play",
     "pause": "Pause",
@@ -150,6 +159,8 @@
     "dyson-swarm": "Dyson Swarm"
   },
   "nodes": {
+    "alexandria": "Alexandria",
+    "cairo": "Cairo",
     "samarkand": "Samarkand",
     "herat": "Herat",
     "tabriz": "Tabriz",

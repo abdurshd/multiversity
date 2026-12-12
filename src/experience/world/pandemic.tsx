@@ -1,3 +1,5 @@
+import { useVisit } from '../story/visit';
+import { WardMonitor } from './LivingSets';
 /* COVID-19 worlds: the emergency ward of Wuhan Central Hospital (December 2019), a city street
    outside a hospital (Wuhan in January 2020, then a European capital in March) and a vaccine
    plant (December 2020). */
@@ -20,6 +22,12 @@ const row = (xs: number[], z: number, facing: number): CrowdSpot[] => xs.map((x)
 const BEDS = [-21, -13, -5, 3];
 
 function IsolationBeds() {
+    const scanner = useRef<THREE.Group>(null);
+    const still = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+    useFrame(({ clock }) => {
+        if (scanner.current && !still) scanner.current.position.x = (clock.elapsedTime * .85 % 1.8) - .9;
+    });
+    const sweep = useMemo(() => BEDS.map(x => b(x - 2.5, 6.25, -13.53, .048, 1.13, .04, '#bbffed')), []);
     const items = useMemo(() => BEDS.flatMap((x, i) => [
         b(x, 1.3, -11, 3.6, 0.5, 7.6, '#eef2f1'), b(x, 0.55, -11, 3.2, 1, 7, '#9aa6a8'),
         b(x, 2.2, -14.6, 3.6, 2.4, 0.3, '#cfd8d8'),
@@ -28,19 +36,78 @@ function IsolationBeds() {
         b(x, 2.45, -13.5, 1, 0.9, 1, ['#d9a583', '#c99272', '#e0b08e', '#cf9c7c'][i]),
         b(x, 2.9, -13.8, 1.06, 0.3, 0.7, i % 2 ? '#2b2624' : '#8a8580'),
         b(x, 2.45, -13.05, 0.8, 0.5, 0.12, '#e8f2f4'),
+        ...[-1, 1].flatMap(sign => [
+            b(x + sign * 1.76, 2.42, -10.6, .11, .13, 5.6, '#d6e5ec'),
+            ...[-13, -11, -9].map(z => b(x + sign * 1.76, 1.98, z, .1, .9, .1, '#adc2c6')),
+        ]),
+        b(x, 2.12, -7.22, 3.4, .94, .18, i % 2 ? '#277384' : '#287561'),
+        b(x, 2.1, -7.1, 1.55, .5, .08, '#eef4e2'),
+        ...Array.from({ length: i + 1 }, (_, j) => b(x + (j - i / 2) * .31, 2.1, -7.04, .16, .33, .05, '#28404e')),
         // drip stand and monitor
         b(x + 2.4, 4.2, -13.6, 0.14, 8.4, 0.14, '#b8c2c4'), b(x + 2.4, 0.2, -13.6, 1.4, 0.2, 1.4, '#9aa6a8'), b(x + 2.4, 7.6, -13.6, 0.9, 1.3, 0.3, '#dff0f2'),
         b(x - 2.5, 3.2, -14, 0.2, 6.4, 0.2, '#9aa6a8'), b(x - 2.5, 6.2, -13.8, 2.2, 1.6, 0.3, '#20282c'),
     ]), []);
     const traces = useMemo(() => BEDS.flatMap((x) => [
-        b(x - 2.5, 6.4, -13.62, 1.8, 0.1, 0.05, '#4fe08a'), b(x - 2.5, 5.9, -13.62, 1.2, 0.1, 0.05, '#ffd24a'),
+        ...[0, 0, .04, 0, -.09, .31, -.15, 0, 0, .08, 0, 0].map((y, i) =>
+            b(x - 3.34 + i * .15, 6.42 + y / 2, -13.6, .15, .06 + Math.abs(y), .045, '#4fe08a')),
+        b(x - 2.5, 5.9, -13.62, 1.2, 0.1, 0.05, '#ffd24a'),
     ]), []);
     return (
         <group>
             <InstancedBoxes shadow items={items} />
+            <group ref={scanner}><GlowBoxes items={sweep} /></group>
             <GlowBoxes items={traces} boost={1.2} />
         </group>
     );
+}
+
+function TriageLane(){
+    const visit=useVisit();
+    const still=useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
+    const screens=useMemo(()=>{
+        const items=[];
+        for(const x of [-16,-8,0,8]){
+            items.push(b(x,10.48,-12,.14,.18,12,'#637785'));
+            for(let i=0;i<17;i++){
+                const hue=i%2?'#73b7b3':'#50938d';
+                items.push(b(x+i%2*.18,5.25,-17+i*.45,.27,8.52,.47,hue),
+                    b(x+i%2*.18,9.91,-17+i*.45,.27,.87,.47,'#d4e5e5'));
+            }
+        }
+        for(const x of [-15,15])for(let i=0;i<14;i++){
+            items.push(b(x, .247,-3+i*1.7,.34,.036,1.3,'#267578'),
+                b(x,14.4,-3+i*1.7,.32,.12,1.6,'#ddeaea'));
+        }
+        return items;
+    },[]);
+    const trolley=useMemo(()=>{
+        const steel='#526575',rails='#e5edf1';
+        const pieces=[b(0,1.88,0,7.4,.51,3.38,steel),b(0,2.38,0,7.1,.54,3.21,'#e6e9de'),
+            b(1.02,2.67,0,5.12,.31,3.28,'#539aa7'),b(-2.51,2.88,0,1.59,.47,2.78,rails,[0,0,-.18]),
+            b(-3.41,3.79,-1.34,.1,6.6,.1,steel),b(-3.4,7.02,-1.34,1.61,.14,.13,steel),
+            b(-2.78,6.27,-1.34,.58,1.48,.5,'#c7e4ea'),b(-2.78,6.5,-1.06,.53,.27,.08,rails),
+            b(-2.78,4.37,-1.34,.045,2.44,.05,'#90ccde')];
+        for(const s of [-1,1]){
+            pieces.push(b(0,3.23,s*1.65,6,.16,.13,rails));
+            for(let i=-2;i<=2;i++)pieces.push(b(i*1.38,2.65,s*1.65,.14,1.25,.13,rails));
+            for(const end of [-1,1])pieces.push(b(end*2.88,1.25,s*1.38,.29,1.52,.28,steel),
+                b(end*2.88,.41,s*1.38,.66,.68,.39,'#202938'));
+        }
+        return pieces;
+    },[]);
+    return <>
+        <InstancedBoxes items={screens} shadow/>
+        <pointLight position={[-6,8,-9]} distance={19} intensity={105} color="#7abffa"/>
+        {!visit && <>
+            <group position={[-6.85,.24,7.66]} rotation-y={-.44}>
+                <InstancedBoxes items={trolley} metal={.24} shadow/>
+                <pointLight position={[-2,5,0]} distance={9} intensity={19} color="#c2faff"/>
+            </group>
+            <Crowd spots={[{at:[-7,.21,4.4],count:1,spread:0,facing:0},{at:[14,.22,0],count:2,spread:3,facing:-1.5}]}
+                scale={5.54} palette={WARD_STAFF} seed={42} stroll={still?0:1.55}/>
+            <Crowd spots={[{at:[-2,.21,1],count:2,spread:2,facing:1.57}]} scale={5.8} palette={WARD_STAFF} seed={21} stroll={still?0:18}/>
+        </>}
+    </>;
 }
 
 export function WuhanHospital() {
@@ -54,6 +121,14 @@ export function WuhanHospital() {
             // nurse station
             b(-19, 2, 6, 10, 4, 2.4, '#edf1f0'), b(-19, 4.1, 6, 10.6, 0.3, 3, '#7fb0ad'), b(-23, 2, 9.6, 2.4, 4, 5, '#edf1f0'), b(-23, 4.1, 9.6, 3, 0.3, 5.6, '#7fb0ad'),
             b(-20, 5.5, 6.2, 2.8, 2, 0.3, '#262d31'), b(-20, 4.5, 6.2, 0.4, 0.6, 0.4, '#262d31'),
+            // Supply trolley and stacked, colour-coded trays beside the station.
+            ...[.68,1.69,2.7].map(y=>b(-12.15,y,6,3,.18,2.26,'#9bafb4')),
+            ...[-1,1].flatMap(side=>[-1,1].flatMap(end=>[
+                b(-12.15+side*1.35,1.76,6+end,.12,3,.12,'#63787e'),
+                b(-12.15+side*1.35,.41,6+end,.38,.4,.3,'#334856'),
+            ])),
+            ...Array.from({length:12},(_,i)=>b(-13+(i%3)*.84,1+(i%2)*1.02,5.55+Math.floor(i/6)*.91,.73,.46,.74,i%2?'#3e928e':'#e6c46c')),
+            ...Array.from({length:10},(_,i)=>b(-13+i%5*.42,3.14,5.6+Math.floor(i/5)*.8,.29,.7,.33,i%2?'#daebe6':'#5898b6')),
             // Dr Lin's desk
             b(21, 3.2, 5, 4.4, 0.35, 9, '#c9b89a'), b(22.4, 1.6, 1.4, 1.6, 3.2, 1.6, '#b9a888'), b(22.4, 1.6, 8.6, 1.6, 3.2, 1.6, '#b9a888'),
             b(22.2, 4.7, 3.6, 0.3, 2, 2.8, '#262d31'), b(22.2, 3.6, 3.6, 0.4, 0.6, 0.4, '#262d31'),
@@ -100,6 +175,9 @@ export function WuhanHospital() {
                 <meshStandardMaterial color="#cfe8ee" transparent opacity={0.22} roughness={0.05} metalness={0.2} />
             </mesh>
             <IsolationBeds />
+            <TriageLane/>
+            <WardMonitor/>
+            <Crowd spots={[{at:[4,.15,-2.1],facing:1.57,count:1,spread:.1}]} palette={WARD_STAFF} seed={113} stroll={13} scale={5.9} />
             <Sign lit={false} text="EMERGENCY · 急诊" at={[-7, 13.2, -4.62]} width={15} height={1.9} color="#b5332a" />
             <Sign lit={false} text="ISOLATION" at={[13, 11.3, -4.6]} width={5.4} height={1} color="#b5332a" />
             <Crowd spots={[

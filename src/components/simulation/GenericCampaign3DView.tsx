@@ -1,10 +1,12 @@
+import { ExpandableMap } from '../theater/ExpandableMap';
+import { TheaterMap } from '../theater/TheaterMap';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Bloom, ChromaticAberration, EffectComposer, N8AO, Noise, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
-import { Environment, Html, Lightformer, Line, OrbitControls, Stars } from '@react-three/drei';
+import { Environment, Html, Lightformer, Line, Stars } from '@react-three/drei';
 import * as THREE from 'three';
-import { Pause, Play, Radio, SkipBack } from 'lucide-react';
+import { Focus, Map as MapIcon, Pause, Play, Radio, SkipBack } from 'lucide-react';
 import { BlendFunction, ToneMappingMode } from 'postprocessing';
 import {
   CampaignMicroSceneState,
@@ -15,6 +17,9 @@ import {
   TerrainProfile,
   Vec3,
 } from '../../simulation/campaignTypes';
+import { useReducedMotion } from 'framer-motion';
+import { canRenderUnion3D } from '../../experience/ui/unionWebGL';
+import { UnitPiece, Settlement } from './MapMiniatures';
 import MicroScene from './MicroScene';
 
 export interface CampaignViewTheme {
@@ -436,14 +441,13 @@ const CampaignMicroSceneVisual: React.FC<{ scene: CampaignMicroSceneState }> = (
   );
 };
 
-const pointOnQuadraticBezier = (a: Vec3, b: Vec3, c: Vec3, t: number): Vec3 => {
-  const omt = 1 - t;
-  return [
-    omt * omt * a[0] + 2 * omt * t * b[0] + t * t * c[0],
-    omt * omt * a[1] + 2 * omt * t * b[1] + t * t * c[1],
-    omt * omt * a[2] + 2 * omt * t * b[2] + t * t * c[2],
-  ];
-};
+function arc(start: Vec3, midpoint: Vec3, end: Vec3) {
+  const curve = new THREE.QuadraticBezierCurve3(
+    new THREE.Vector3(...start), new THREE.Vector3(...midpoint), new THREE.Vector3(...end),
+  );
+  return { curve, points: curve.getPoints(24), tangent: new THREE.Vector3() };
+}
+const up = new THREE.Vector3(0, 1, 0);
 
 const FrontlineArc: React.FC<{
   id: string;
@@ -463,48 +467,54 @@ const FrontlineArc: React.FC<{
     [end, start, tension],
   );
 
+  const { curve, tangent, points } = useMemo(() => arc(start, midpoint, end), [start, midpoint, end]);
+  const color = tension > 0.6 ? theme.frontHotColor : theme.frontCoolColor;
+  const still = useReducedMotion();
   useFrame(({ clock }) => {
     const marker = markerRef.current;
     if (!marker) {
       return;
     }
 
-    const travel = (clock.elapsedTime * (0.18 + tension * 0.32) + seededUnit(`${id}:flow`)) % 1;
-    const pos = pointOnQuadraticBezier(start, midpoint, end, travel);
-    marker.position.set(pos[0], pos[1], pos[2]);
+    const travel = ((still ? 0 : clock.elapsedTime) * (0.18 + tension * 0.32) + seededUnit(`${id}:flow`)) % 1;
+    curve.getPoint(travel, marker.position);
+    marker.quaternion.setFromUnitVectors(up, curve.getTangent(travel, tangent));
     marker.scale.setScalar(0.45 + tension * 0.55);
   });
 
   return (
     <group>
       <Line
-        points={[vecToArray(start), vecToArray(midpoint), vecToArray(end)]}
-        color={tension > 0.6 ? theme.frontHotColor : theme.frontCoolColor}
+        points={points}
+        color={color}
         lineWidth={1 + tension * 2.5}
         transparent
         opacity={0.48 + tension * 0.4}
       />
       <mesh ref={markerRef} position={vecToArray(start)}>
-        <sphereGeometry args={[0.08 + tension * 0.08, 10, 10]} />
-        <meshBasicMaterial color={theme.frontHotColor} transparent opacity={0.8} />
+        <coneGeometry args={[0.16, 0.5, 6]} />
+        <meshBasicMaterial color={color} />
       </mesh>
     </group>
   );
 };
 
 const DynamicUnitMarker: React.FC<{
+  chapter: string;
+  compact: boolean;
   unit: CampaignUnitState;
   nodeById: Map<string, CampaignNodeState>;
   index: number;
   replayProgress: number;
   chaosSignal: number;
-}> = ({ unit, nodeById, index, replayProgress, chaosSignal }) => {
+}> = ({ chapter, compact, unit, nodeById, index, replayProgress, chaosSignal }) => {
+  const still = useReducedMotion();
   const ref = useRef<THREE.Group>(null);
   const routePoints = useMemo(() => {
     const points = unit.route
       .map((nodeId) => nodeById.get(nodeId)?.position)
       .filter((point): point is Vec3 => Boolean(point));
-    if (points.length <= 2) {
+    if (points.length < 2 || points[0] === points[points.length - 1]) {
       return points;
     }
     return [...points, points[0]];
@@ -516,7 +526,7 @@ const DynamicUnitMarker: React.FC<{
       return;
     }
 
-    const t = clock.elapsedTime;
+    const t = still ? 0 : clock.elapsedTime;
     const baseSeed = seededUnit(`${unit.id}:${index}`);
 
     if (routePoints.length >= 2) {
@@ -544,14 +554,7 @@ const DynamicUnitMarker: React.FC<{
 
   return (
     <group ref={ref} position={vecToArray(unit.position)}>
-      <mesh castShadow>
-        <coneGeometry args={[unit.size, unit.size * 1.8, 8]} />
-        <meshStandardMaterial color={unit.color} emissive={unit.color} emissiveIntensity={0.24} />
-      </mesh>
-      <mesh position={[0, -unit.size * 0.6, 0]}>
-        <sphereGeometry args={[unit.size * 0.26, 10, 10]} />
-        <meshStandardMaterial color={unit.color} emissive={unit.color} emissiveIntensity={0.14} />
-      </mesh>
+      <UnitPiece unit={unit} chapter={chapter} compact={compact} />
     </group>
   );
 };
@@ -559,11 +562,12 @@ const DynamicUnitMarker: React.FC<{
 const PulseRing: React.FC<{ state: CampaignState }> = ({ state }) => {
   const ref = useRef<THREE.Mesh>(null);
   const materialRef = useRef<THREE.MeshStandardMaterial>(null);
+  const still = useReducedMotion();
 
   useFrame(({ clock }) => {
     const mesh = ref.current;
     const material = materialRef.current;
-    if (!mesh || !material) {
+    if (still || !mesh || !material) {
       return;
     }
 
@@ -596,29 +600,19 @@ const BranchRail: React.FC<{
 }> = ({ points, color, probability, seed }) => {
   const markerRef = useRef<THREE.Mesh>(null);
 
+  const { curve, points: path } = useMemo(() => arc(points[0], points[1], points[2]), [points]);
+  const still = useReducedMotion();
   useFrame(({ clock }) => {
     const marker = markerRef.current;
-    if (!marker) {
-      return;
-    }
-
-    const progress = (clock.elapsedTime * (0.15 + probability * 0.45) + seededUnit(seed)) % 1;
-    const first = points[0];
-    const second = points[1];
-    const third = points[2];
-    const p = pointOnQuadraticBezier(
-      [first[0], first[1], first[2]],
-      [second[0], second[1], second[2]],
-      [third[0], third[1], third[2]],
-      progress,
-    );
-    marker.position.set(p[0], p[1], p[2]);
+    if (!marker) return;
+    const progress = ((still ? 0 : clock.elapsedTime) * (0.15 + probability * 0.45) + seededUnit(seed)) % 1;
+    curve.getPoint(progress, marker.position);
     marker.scale.setScalar(0.55 + probability * 0.8);
   });
 
   return (
     <group>
-      <Line points={points} color={color} lineWidth={1.2 + probability * 2.6} transparent opacity={0.8} />
+      <Line points={path} color={color} lineWidth={1.2 + probability * 2.6} transparent opacity={0.8} />
       <mesh ref={markerRef} position={points[0]}>
         <sphereGeometry args={[0.07 + probability * 0.07, 10, 10]} />
         <meshBasicMaterial color={color} transparent opacity={0.92} />
@@ -663,6 +657,7 @@ const CampaignScene: React.FC<{
   MicroSceneComponent?: React.ComponentType<CampaignMicroSceneRenderProps>;
 }> = ({ state, theme, isMobile, TerrainComponent, SceneOverlayComponent, MicroSceneComponent }) => {
   const { t } = useTranslation('components-simulation');
+  const still = useReducedMotion();
   const nodeById = useMemo(() => new Map(state.nodes.map((node) => [node.id, node])), [state.nodes]);
   const chaosSignal = state.meta.statsSignal.chaos;
   const isCombatScene =
@@ -674,7 +669,7 @@ const CampaignScene: React.FC<{
   return (
     <>
       <color attach="background" args={[state.palette.ambient]} />
-      <fog attach="fog" args={[state.palette.fog, 8, 30 - state.terrain.fogDensity * 10]} />
+      <fog attach="fog" args={[state.palette.fog, 18, 54 - state.terrain.fogDensity * 10]} />
 
       {/* soft studio-style image lighting so materials read as solid, not flat */}
       <Environment resolution={64} frames={1} environmentIntensity={0.6}>
@@ -694,11 +689,11 @@ const CampaignScene: React.FC<{
       <pointLight color={state.pulse.color} intensity={0.45 + state.pulse.intensity * 0.6} position={[0, 4.5, 0]} />
 
       {(state.terrain.profile === 'space' || theme.particlePreset === 'stars') && (
-        <Stars radius={60} depth={30} count={2500} factor={4} fade speed={0.6} />
+        <Stars radius={60} depth={30} count={2500} factor={4} fade speed={still ? 0 : 0.6} />
       )}
 
       {TerrainComponent ? <TerrainComponent state={state} theme={theme} /> : <TerrainMesh state={state} />}
-      <AmbientParticles state={state} theme={theme} countScale={isMobile ? 0.45 : 1 + chaosSignal * 0.25} />
+      {!still && <AmbientParticles state={state} theme={theme} countScale={isMobile ? 0.35 : 1 + chaosSignal * 0.25} />}
       {SceneOverlayComponent && <SceneOverlayComponent state={state} theme={theme} />}
 
       {state.fronts.map((front) => {
@@ -732,13 +727,9 @@ const CampaignScene: React.FC<{
 
         return (
           <group key={node.id} position={vecToArray(node.position)}>
-            <mesh castShadow>
-              <sphereGeometry args={[0.24 + node.importance * 0.23, 16, 16]} />
-              <meshStandardMaterial color={nodeColor} emissive={nodeColor} emissiveIntensity={0.42} />
-            </mesh>
-
+            <Settlement color={nodeColor} importance={node.importance} />
             {shouldShowLabel && (
-              <Html position={[xOffset, 0.78, zOffset]} center distanceFactor={8.2}>
+              <Html position={[xOffset, 0.78, zOffset]} center distanceFactor={14} zIndexRange={[12, 0]} style={{ pointerEvents: 'none' }}>
                 <div className="rounded bg-slate-900/80 px-2 py-1 text-[10px] text-slate-100 shadow-md ring-1 ring-white/10 backdrop-blur-sm">
                   <div className="font-semibold">{t(`nodes.${node.id}`, { defaultValue: node.label })}</div>
                   {node.subtitle && (
@@ -757,6 +748,8 @@ const CampaignScene: React.FC<{
         <DynamicUnitMarker
           key={unit.id}
           unit={unit}
+          chapter={state.chapterId}
+          compact={isMobile}
           nodeById={nodeById}
           index={index}
           replayProgress={state.meta.replayProgress}
@@ -767,28 +760,16 @@ const CampaignScene: React.FC<{
       <BranchRails state={state} />
       <PulseRing state={state} />
 
-      {state.activeMicroScene && (
-        <MicroScene active={state.activeMicroScene.active} target={state.activeMicroScene.focalPoint}>
-          {MicroSceneComponent ? (
-            <MicroSceneComponent scene={state.activeMicroScene} state={state} />
-          ) : (
-            <CampaignMicroSceneVisual scene={state.activeMicroScene} />
-          )}
-        </MicroScene>
-      )}
+      <MicroScene key={state.activeMicroScene?.id ?? 'map'} active={!!state.activeMicroScene} target={state.activeMicroScene?.focalPoint ?? [0, 0, 0]}>
+        {state.activeMicroScene && (MicroSceneComponent ? (
+          <MicroSceneComponent scene={state.activeMicroScene} state={state} />
+        ) : (
+          <CampaignMicroSceneVisual scene={state.activeMicroScene} />
+        ))}
+      </MicroScene>
 
-      <OrbitControls
-        enablePan={false}
-        enableZoom
-        minDistance={7}
-        maxDistance={18}
-        minPolarAngle={Math.PI / 4}
-        maxPolarAngle={Math.PI / 2.15}
-        target={[0, 0, 0]}
-      />
-
-      <EffectComposer multisampling={0} enableNormalPass={false}>
-        {!isMobile ? <N8AO halfRes aoRadius={0.9} distanceFalloff={0.6} intensity={2} quality="medium" /> : <></>}
+      {!isMobile && <EffectComposer multisampling={0} enableNormalPass={false}>
+        <N8AO halfRes aoRadius={0.9} distanceFalloff={0.6} intensity={2} quality="medium" />
         <Bloom
           intensity={
             (0.42 + state.pulse.intensity * 0.58) *
@@ -826,7 +807,7 @@ const CampaignScene: React.FC<{
         />
         <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
         <SMAA />
-      </EffectComposer>
+      </EffectComposer>}
     </>
   );
 };
@@ -843,21 +824,14 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
   // up by indexing the returned object instead of t('educationalNotes.<sentence>') (the '.' would nest).
   const educationalNotesMap = t('educationalNotes', { returnObjects: true, defaultValue: {} }) as Record<string, string>;
   const translateNote = (note: string) => educationalNotesMap[note] ?? note;
-  const [isWebGLReady, setIsWebGLReady] = useState(true);
+  const [isWebGLReady] = useState(() => canRenderUnion3D());
   const [scrubIndex, setScrubIndex] = useState(0);
+  const [focusId, setFocusId] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLive, setIsLive] = useState(true);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
 
   const liveIndex = Math.max(snapshots.length - 1, 0);
-
-  useEffect(() => {
-    const canvas = document.createElement('canvas');
-    const supported = Boolean(
-      canvas.getContext('webgl') || canvas.getContext('experimental-webgl') || canvas.getContext('webgl2'),
-    );
-    setIsWebGLReady(supported);
-  }, []);
 
   useEffect(() => {
     const updateViewport = () => {
@@ -899,38 +873,23 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
     return null;
   }
 
-  const selectedIndex = isLive ? liveIndex : scrubIndex;
+  const selectedIndex = isLive ? liveIndex : Math.min(liveIndex, scrubIndex);
   const snapshot = snapshots[selectedIndex];
   const state = snapshot.state;
-
-  if (!isWebGLReady) {
-    return (
-      <div className="rounded-xl border border-blue-500/20 bg-slate-900/80 p-4 text-sm text-slate-200">
-        <h3 className="mb-2 text-base font-semibold text-blue-200">
-          {t('hud.unavailable_title', { defaultValue: '3D Simulation Unavailable' })}
-        </h3>
-        <p className="mb-2 text-slate-300">
-          {t('hud.unavailable_body', {
-            defaultValue: 'WebGL is not available in this browser context. Historical overlays remain available below.',
-          })}
-        </p>
-        <ul className="list-disc space-y-1 pl-4 text-xs text-slate-300">
-          {state.educationalNotes.slice(0, 3).map((note) => (
-            <li key={note}>{translateNote(note)}</li>
-          ))}
-        </ul>
-      </div>
-    );
-  }
+  const detail = state.activeMicroScene;
+  const focused = !!detail && focusId === detail.id;
 
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-600/70 bg-slate-950 shadow-2xl">
-      <div className="h-[360px] w-full md:h-[480px]">
+      <div className="relative isolate h-[clamp(440px,calc(100dvh-170px),1080px)] w-full">
+        {!focused || !isWebGLReady ? (
+          <ExpandableMap><TheaterMap chapter={state.chapterId} state={state} /></ExpandableMap>
+        ) : (
         <Canvas
           camera={{ position: [0, 8, 11], fov: 46 }}
-          dpr={isMobile ? [1, 1.3] : [1, 1.8]}
-          shadows="soft"
-          gl={{ antialias: false, toneMapping: THREE.NoToneMapping }}
+          dpr={isMobile ? 1 : [1, 1.5]}
+          shadows={isMobile ? false : 'soft'}
+          gl={{ antialias: false, toneMapping: isMobile ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping }}
         >
           <CampaignScene
             state={state}
@@ -940,9 +899,16 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
             SceneOverlayComponent={sceneOverlayComponent}
             MicroSceneComponent={microSceneComponent}
           />
-        </Canvas>
+        </Canvas>)}
+        {isWebGLReady && detail && <button type="button" aria-pressed={focused}
+          className="absolute bottom-3 left-3 z-20 flex min-h-11 max-w-[90%] items-center gap-2 rounded-lg border border-sky-300/50 bg-slate-950/95 px-3 text-left text-sm text-sky-100 hover:bg-sky-950"
+          onClick={() => setFocusId(focused ? null : detail.id)}>
+          {focused ? <MapIcon size={17} /> : <Focus size={17} />}
+          {focused ? t('pages-timeline-explorer:buttons.campaign') : t(`microScenes.${detail.id}`, { defaultValue: detail.title })}
+        </button>}
       </div>
 
+      {!isWebGLReady && <p className="p-3 text-sm text-slate-200">{t('hud.unavailable_body')}</p>}
       <div className="border-t border-slate-700/60 bg-slate-900/90 p-4 backdrop-blur-sm">
         <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
@@ -963,13 +929,14 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => {
                 setIsLive(false);
+                if (selectedIndex === liveIndex) setScrubIndex(0);
                 setIsPlaying((current) => !current);
               }}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-600 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-blue-400 hover:text-white"
+              className="inline-flex min-h-11 items-center gap-1 rounded-md border border-slate-600 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-blue-400 hover:text-white"
               type="button"
             >
               {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -984,7 +951,7 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
                 setIsPlaying(false);
                 setScrubIndex(0);
               }}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-600 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-blue-400 hover:text-white"
+              className="inline-flex min-h-11 items-center gap-1 rounded-md border border-slate-600 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-blue-400 hover:text-white"
               type="button"
             >
               <SkipBack className="h-3.5 w-3.5" />
@@ -996,7 +963,7 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
                 setIsLive(true);
                 setIsPlaying(false);
               }}
-              className={`inline-flex items-center gap-1 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex min-h-11 items-center gap-1 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
                 isLive
                   ? 'border-emerald-400/70 bg-emerald-400/10 text-emerald-200'
                   : 'border-slate-600 text-slate-200 hover:border-emerald-400/70 hover:text-emerald-200'
@@ -1019,7 +986,8 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
             setIsPlaying(false);
             setScrubIndex(Number(event.target.value));
           }}
-          className="h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-700"
+          aria-label={t('hud.snapshot', { current: selectedIndex + 1, total: liveIndex + 1 })}
+          className="h-11 w-full cursor-pointer accent-sky-300"
         />
 
         <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">

@@ -1,3 +1,5 @@
+import { landforms } from './landforms';
+import { cemeteryRidge } from '../world/civilwar/ridge';
 import type { BattleBeat, BattleDeployment, BattleSide, BattleTerrain, FieldPoint, FormationAnchor } from '../types';
 import { coastHeight } from '../world/ww2/coast';
 
@@ -29,9 +31,9 @@ const presets: Record<string, BattleDeployment> = {
     'antietam-battle': deployment(march(line(0, 33, 66), [-10, -20, 28]), line(-10, -67, 69, true),
         'road', [-10, -61], [[-86, -55], [-10, -63], [63, -71]]),
     'gettysburg-hold': deployment({ ...line(0, 45, 63, true), cover: 1.57 }, march(line(2, -50, 62), [3, 4, 34]),
-        'ridge', [-6, 38], [[-70, 42], [-6, 42], [-6, 34], [70, 34]]),
+        'ridge', [-6, 38], [[-70, 42], [-6, 42], [-6, 34], [70, 34]], cemeteryRidge),
     'gettysburg-attack': deployment(march(line(38, 56, 60), [43, 19, 18], [27, 0, 9], [2, -31, 24]), line(-6, -57, 68, true),
-        'road', [27, 0], [[-31, -75], [27, 0], [81, 67]]),
+        'road', [27, 0], [[-31, -75], [27, 0], [81, 67]], cemeteryRidge),
     'pusan-battle': deployment({ ...line(0, 42, 64, true), cover: 1.38 }, march(line(-8, -58, 55), [-4, -30, 6], [-4, 3, 5], [-4, 20, 18]),
         'river', [-4, -12], [[-112, -15], [-42, -10], [17, -15], [61, -12], [118, -3]],
         (x, z) => Math.abs(x + 4) < 3.9 && Math.abs(z + 12) < 13 ? 0.82 : 0),
@@ -74,11 +76,17 @@ const presets: Record<string, BattleDeployment> = {
 
 const openField = deployment(line(0, 45, 69), line(0, -42, 69), 'field', [0, 0]);
 
+const profiled = new WeakMap<BattleBeat, BattleDeployment>();
+
 export function battleDeployment(beat: BattleBeat): BattleDeployment {
-    return beat.battle.deployment
-        ?? presets[beat.id.replace(/-delayed$/, '')]
-        ?? presets[beat.battle.id]
-        ?? openField;
+    const cached = profiled.get(beat);
+    if (cached) return cached;
+    const field = beat.battle.deployment ?? presets[beat.id.replace(/-delayed$/, '')] ?? presets[beat.battle.id] ?? openField;
+    const elevation = landforms[beat.battle.id];
+    const result = elevation ? { ...field, elevation } : field;
+    // The camera and simulation use identity to detect a new field.
+    profiled.set(beat,result);
+    return result;
 }
 
 /** Highlight both starting lines and their terrain objective when framing the field. */

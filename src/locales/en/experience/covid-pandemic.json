@@ -457,5 +457,42 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "silence": {
+      "destination": "The ward",
+      "text": "The report goes into a drawer. The next shift starts without the warning you received."
+    },
+    "warn": {
+      "destination": "The hospitals",
+      "text": "The first hospital calls back. The night nurse wants a copy of the report for the morning shift."
+    }
+  },
+  "street": {
+    "name": "Mei · night nurse",
+    "place": "Wuhan",
+    "voice": {
+      "first": "I promised the next shift a warning. The report is still on my desk.",
+      "middle": "I recognize a colleague’s name on the admissions list.",
+      "safe": "We worked the night shift together again. This time there was an empty bed.",
+      "cost": "My colleague came home. I still cover both shifts.",
+      "loss": "I took the second name off our locker. The ward is full again."
+    },
+    "notes": {
+      "silence": "Memo · The cause is still uncertain.",
+      "warn": "Mei · The next shift arrives in minutes.",
+      "lockdown": "Duty list · Staff still need transport.",
+      "trace": "Mei · Every call takes time.",
+      "open": "Rota · Many workers have no paid leave.",
+      "protect": "Contracts · Early buyers expect priority.",
+      "waive": "Mei · Permission alone cannot staff a factory."
+    },
+    "news": {
+      "lockdown": "The last bus stops running. Mei sleeps in the staff room.",
+      "trace": "A second team takes the phones. Mei returns to the ward.",
+      "open": "More names appear on the waiting list. Two colleagues call in sick.",
+      "protect": "The first shipment is reserved. Mei crosses out a delivery date.",
+      "waive": "A local producer calls. Mei asks when the first batch will be ready."
+    }
   }
 }

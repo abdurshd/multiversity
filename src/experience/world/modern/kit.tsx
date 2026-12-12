@@ -138,11 +138,14 @@ export function InstancedBoxes({ items, glow = 0, shadow = false, metal = 0 }: {
 
 export interface CrowdSpot { at: Vec3; count?: number; spread?: number; facing?: number }
 
-/** Standing crowds that sway and shift in place (instanced box people at hero-world scale). */
-export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0 }: {
+/** A single faceted instance batch per crowd, with articulated legs and coat sleeves. */
+export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll = 0, suited = false }: {
     spots: CrowdSpot[]; palette: string[]; scale?: number; seed?: number;
     /** Units per second the whole crowd walks along its facing; 0 = stand. */
     march?: number;
+    /** Local back-and-forth path length, kept inside a pedestrian lane. */
+    stroll?: number;
+    suited?: boolean;
 }) {
     const mesh = useRef<THREE.InstancedMesh>(null);
     const people = useMemo(() => {
@@ -153,48 +156,70 @@ export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0 }: {
             coat: palette[Math.floor(rand() * palette.length)], hat: rand() < 0.6, phase: rand() * 6.28,
         })));
     }, [spots, palette, scale, seed]);
-    const parts = 5;
+    const parts = 11;
     const dummy = useMemo(() => new THREE.Object3D(), []);
+    const last = useRef(-1);
+    const still = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     useLayoutEffect(() => {
         const m = mesh.current;
         if (!m) return;
+        last.current = -1;
         const tint = new THREE.Color();
         people.forEach((p, i) => {
-            [p.coat, '#d2a27f', '#2c2a28', '#2c2a28', p.hat ? '#2b2926' : '#3d3127'].forEach((c, j) => m.setColorAt(i * parts + j, tint.set(c)));
+            const skin = suited ? '#223c4c' : ['#d29a72','#bc8360','#e3b58a','#a46c49'][i%4];
+            const trim = suited ? '#c1d9e8' : ['#cdc0a0','#793c34','#2e4a58'][i%3];
+            const cap = suited ? '#d9dedd' : p.hat ? '#26282c' : '#433025';
+            [p.coat, skin, '#32323b', '#32323b', cap, cap, p.coat, p.coat, trim, '#342f2b', suited ? '#3d636e' : p.coat]
+                .forEach((c,j) => m.setColorAt(i * parts + j, tint.set(c)));
         });
         if (m.instanceColor) m.instanceColor.needsUpdate = true;
-    }, [people]);
+    }, [people, suited, march, stroll]);
     useFrame(({ clock }) => {
         const m = mesh.current;
         if (!m) return;
-        const t = clock.elapsedTime;
-        people.forEach((p, i) => {
-            const h = p.height;
-            const walk = march ? ((t * march + p.phase * 3) % 40) - 20 : 0;
-            const ox = Math.sin(p.facing) * walk;
-            const oz = Math.cos(p.facing) * walk;
-            const sway = Math.sin(t * (march ? 6 : 1.3) + p.phase) * (march ? 0.35 : 0.05);
-            const pieces: [Vec3, Vec3, number][] = [
-                [[p.x + ox, p.y + h * 0.6, p.z + oz], [0.42 * h / 1.8, h * 0.42, 0.26 * h / 1.8], 0],
-                [[p.x + ox, p.y + h * 0.9, p.z + oz], [0.2 * h / 1.8, 0.23 * h / 1.8, 0.21 * h / 1.8], 0],
-                [[p.x + ox - Math.cos(p.facing) * 0.11 * h / 1.8, p.y + h * 0.2, p.z + oz + Math.sin(p.facing) * 0.11 * h / 1.8], [0.15 * h / 1.8, h * 0.42, 0.16 * h / 1.8], sway],
-                [[p.x + ox + Math.cos(p.facing) * 0.11 * h / 1.8, p.y + h * 0.2, p.z + oz - Math.sin(p.facing) * 0.11 * h / 1.8], [0.15 * h / 1.8, h * 0.42, 0.16 * h / 1.8], -sway],
-                [[p.x + ox, p.y + h * 1.0, p.z + oz], [0.24 * h / 1.8, 0.07 * h / 1.8, 0.25 * h / 1.8], 0],
-            ];
-            pieces.forEach(([pos, size, pitch], j) => {
-                dummy.position.set(...pos);
-                dummy.scale.set(...size);
-                dummy.rotation.set(pitch, p.facing, 0);
-                dummy.updateMatrix();
-                m.setMatrixAt(i * parts + j, dummy.matrix);
-            });
-        });
+        const t = still ? 0 : clock.elapsedTime;
+        if (last.current >= 0 && t - last.current < 1 / 30) return;
+        last.current = t;
+        // Dimensions and offsets are fractions of a person's height. A single
+        // transform is reused for every limb, including on the walking paths.
+        let x=0, y=0, z=0, h=1, sin=0, cos=0, yaw=0, index=0;
+        function part(dx:number, dy:number, dz:number, w:number, height:number, depth:number, pitch=0, turn=0) {
+            dummy.position.set(x+h*(dx*cos+dz*sin),y+h*dy,z+h*(dz*cos-dx*sin));
+            dummy.scale.set(h*w,h*height,h*depth);
+            dummy.rotation.set(pitch,yaw+turn,0,'YXZ');
+            dummy.updateMatrix();
+            m?.setMatrixAt(index++, dummy.matrix);
+        }
+        for (const p of people) {
+            const cycle = t * .48 + p.phase;
+            const walk = march ? ((t * march + p.phase * 3) % 40) - 20 : Math.sin(cycle)*stroll*.5;
+            const speed = march ? 1 : stroll ? Math.abs(Math.cos(cycle)) : 0;
+            const sway = Math.sin(t*5.6+p.phase)*speed;
+            const breath = Math.sin(t*1.6+p.phase)*.008;
+            yaw = p.facing + (stroll ? Math.PI/2 - Math.atan(12*Math.cos(cycle)) : 0);
+            sin=Math.sin(yaw);
+            cos=Math.cos(yaw);
+            h=p.height;
+            x=p.x+Math.sin(p.facing)*walk;
+            z=p.z+Math.cos(p.facing)*walk;
+            y=p.y;
+            part(0,.61+breath,0,.24,.42,.159);
+            part(0,.895+breath,.01,suited ? .21 : .128,.164,suited ? .22 : .14,0,.27*Math.sin(.82*t+p.phase));
+            for (const side of [-1,1]) part(side*.063,.213,side*sway*.078,.095,.426,.108,-side*sway*.39);
+            part(0,.974+breath,0,suited ? .225 : .152,p.hat ? .091 : .06,.166);
+            part(0,.948+breath,.014,p.hat && !suited ? .22 : .146,.021,p.hat ? .218 : .15);
+            for (const side of [-1,1]) part(side*.141,.641+breath,.034-side*sway*.048,.077,.332,.087,side*sway*.33-.19);
+            part(0,.807+breath,0,.188,.052,.167);
+            part(0,.506,0,.256,.039,.174);
+            if (suited) part(0,.62,-.116,.19,.305,.107);
+            else part(0,.427,0,.276,.15,.197);
+        }
         m.instanceMatrix.needsUpdate = true;
     });
     return (
-        <instancedMesh ref={mesh} args={[undefined, undefined, people.length * parts]} frustumCulled={false} castShadow>
-            <boxGeometry />
-            <meshStandardMaterial roughness={0.95} />
+        <instancedMesh ref={mesh} args={[undefined, undefined, people.length * parts]} frustumCulled={false} castShadow receiveShadow>
+            <cylinderGeometry args={[.46,.5,1,7]} />
+            <meshStandardMaterial roughness={.84} flatShading />
         </instancedMesh>
     );
 }

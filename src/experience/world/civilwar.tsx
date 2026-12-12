@@ -11,7 +11,9 @@ import { Citizens, Fire, Particles, Tents, Trees, mulberry32 } from './parts';
 import { Blocks, GroundDetail, LandmarkSign, WindowBay, type Block } from './civilwar/details';
 import { civilTexture } from './civilwar/textures';
 import { useLincolnScene, whiteHouseScenes } from './civilwar/useLincolnScene';
-import { AntietamCreek, FieldOpeningCamera, FieldSurface, Orchard } from './civilwar/fields';
+import { AntietamCreek, FieldSurface, Orchard } from './civilwar/fields';
+import { Farmland } from './civilwar/Farmland';
+import { cemeteryRidge } from './civilwar/ridge';
 import { CivilAtmosphere } from './civilwar/atmosphere';
 import { ReliefVessel } from './civilwar/harbor';
 import { PeriodFigure } from './civilwar/figures';
@@ -622,7 +624,7 @@ function OldStateCapitol({ position }: { position: [number, number, number] }) {
 }
 
 export function Springfield() {
-    const clear = useMemo(() => (x: number, z: number) => (Math.abs(x) < 36 && z > -86 && z < 40) || Math.abs(z - 62) < 12, []);
+    const clear = useMemo(() => (x: number, z: number) => (Math.abs(x) < 36 && z > -86 && z < 58) || Math.abs(z - 62) < 12, []);
     const id = useLincolnScene();
     const springfield = useExperience(s => s.script?.beats['explore-springfield']);
     const labels = springfield?.kind === 'explore' ? springfield.hotspots : [];
@@ -1096,7 +1098,6 @@ export function AntietamField() {
         <group>
             <CivilAtmosphere place="battle" />
             <FieldSurface antietam />
-            {id === 'antietam-battle' && <FieldOpeningCamera key={id} id={id} />}
             {lost && <>
                 <PeriodFigure person="lee" position={[-28, 0, -8]} facing={0.58} />
                 <MarchingRanks position={[-16, 0, -24]} angle={0.75} retreat columns={8} rows={3} />
@@ -1177,7 +1178,9 @@ export function GettysburgField() {
     const briefing = id.includes('gettysburg-choice') || id.startsWith('explore-gettysburg');
     const defending = id.startsWith('gettysburg-hold');
     const attacking = id.startsWith('gettysburg-attack');
-    const angle = defending ? 34 : 44;
+    const field = defending || attacking;
+    const height = field ? cemeteryRidge : () => 0;
+    const angle = field ? 34 : 44;
     const orchard = useMemo<[number, number, number][]>(() => {
         const random = mulberry32(34);
         return Array.from({ length: 34 }, (_, i) => [-137 + i * 7.9 + random() * 6, 0, -107 - random() * 29]);
@@ -1186,8 +1189,7 @@ export function GettysburgField() {
     return (
         <group>
             <CivilAtmosphere place="battle" />
-            <FieldSurface />
-            {!briefing && id.startsWith('gettysburg-') && !lost && <FieldOpeningCamera key={id} id={id} />}
+            {field ? <Farmland /> : <FieldSurface />}
             {briefing && <>
                 <MarchingRanks position={[-18, 0, 59]} columns={delayed ? 6 : 10} rows={3} />
                 {!delayed && <MarchingRanks position={[-62, 0, 69]} columns={8} rows={4} />}
@@ -1213,30 +1215,34 @@ export function GettysburgField() {
             <Hill position={[160, 0, 70]} radius={40} height={34} color="#567038" />
             <Hill position={[-130, 0, 70]} radius={36} height={14} color="#6c8549" />
             {/* the stone wall and the Angle */}
+            <group position-y={field ? 7.4 : 0}>
             <StoneWall from={[-70, angle + 8]} to={[-6, angle + 8]} />
             <StoneWall from={[-6, angle + 8]} to={[-6, angle]} />
             <StoneWall from={[-6, angle]} to={[70, angle]} />
+            </group>
             {defending && <>
-                <Flag position={[-7, 0, 46]} kind="us" height={7.6} size={1.35} />
-                <FieldGun position={[12, 0, 44]} rotation={Math.PI} />
+                <Flag position={[-7, height(-7, 46), 46]} kind="us" height={7.6} size={1.35} />
+                <FieldGun position={[12, height(12, 44), 44]} rotation={Math.PI} />
             </>}
             {attacking && <>
-                <Flag position={[-28, 0, 30]} kind="us" height={7.5} size={1.3} />
-                <Flag position={[9, 0, -40]} kind="csa-battle" height={8.0} size={1.4} />
-                {[-14, 0, 13].map(x => <FieldGun key={x} position={[x + 8, 0, -48]} />)}
+                <Flag position={[-28, height(-28, 30), 30]} kind="us" height={7.5} size={1.3} />
+                <Flag position={[9, height(9, -40), -40]} kind="csa-battle" height={8.0} size={1.4} />
+                {[-14, 0, 13].map(x => <FieldGun key={x} position={[x + 8, height(x+8,-48), -48]} />)}
             </>}
             {/* the copse of trees, the "High Water Mark" */}
-            <Orchard trees={copse} seed={39} />
+            <Orchard trees={field ? copse.map(([x,,z]) => [x, height(x,z), z]) : copse} seed={39} />
             {/* Union batteries along the crest */}
             {[-60, -40, -20, 30, 50, 70].map((x) => (
-                <FieldGun key={x} position={[x, 0, 60]} rotation={Math.PI} />
+                <FieldGun key={x} position={[x, height(x,60), 60]} rotation={Math.PI} />
             ))}
             {/* the Emmitsburg Road and its fences crossing the field */}
+            {!field && <>
             <GroundDetail width={9.8} length={320} position={[30, 0.059, 0]} yaw={0.68} tone="#c6b499" />
             <RailFence from={[-30, -67]} to={[19, -6]} />
             <RailFence from={[29, 6]} to={[80, 69]} />
             <RailFence from={[-22, -72]} to={[24, -16]} />
             <RailFence from={[34, -3]} to={[92, 69]} />
+            </>}
             <Trees count={27} innerRadius={148} outerRadius={188} seed={44} />
             <Orchard trees={orchard} seed={46} />
             {/* the Lutheran Seminary cupola and the town beyond */}
@@ -1275,10 +1281,10 @@ export function GettysburgField() {
                     <primitive object={m.brick} attach="material" />
                 </mesh>
             </group>
-            <Flag position={[-10, 0, 62]} kind="us" height={10} />
-            <Flag position={[40, 0, 58]} kind="us" height={10} />
-            <Flag position={[-30, 0, -100]} kind="csa-battle" height={10} />
-            <Flag position={[30, 0, -104]} kind="csa-battle" height={10} />
+            <Flag position={[-10, height(-10, 62), 62]} kind="us" height={10} />
+            <Flag position={[40, height(40, 58), 58]} kind="us" height={10} />
+            <Flag position={[-30, height(-30, -100), -100]} kind="csa-battle" height={10} />
+            <Flag position={[30, height(30, -104), -104]} kind="csa-battle" height={10} />
             {/* smoke of the great cannonade */}
             <Particles count={54} height={11} color="#d1c8b8" size={0.28} speed={0.25} />
         </group>

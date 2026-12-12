@@ -555,5 +555,44 @@
     "wonsan": "Wonsan",
     "manchuria": "Manchuria",
     "japan": "Japan"
+  },
+  "dispatch": {
+    "trusteeship": {
+      "destination": "Joint Commission",
+      "text": "Delegates from both sides of the parallel take their seats. They still have to agree who may vote."
+    },
+    "separate-gov": {
+      "destination": "Seoul",
+      "text": "Ballot papers are printed for the south. A family divided by the parallel cannot vote together."
+    }
+  },
+  "street": {
+    "name": "Min-su · postman",
+    "place": "Seoul",
+    "voice": {
+      "first": "My father lives north of the line. I carry his letter in my bag.",
+      "middle": "The addresses have not changed. The roads have.",
+      "safe": "Father opened his own door. I handed him the mail myself.",
+      "cost": "I still sort the northern mail. Nobody comes to collect it.",
+      "loss": "Father’s village is gone from the register. I write the address from memory."
+    },
+    "notes": {
+      "trusteeship": "Minutes · The allies disagree on a timetable.",
+      "separate-gov": "Min-su · My father cannot vote here.",
+      "inchon": "Port list · Families wait at the docks.",
+      "breakout": "Min-su · Refugees still crowd the roads south.",
+      "halt": "Map · A halt would leave families divided.",
+      "attack": "Min-su · Another winter away from home?",
+      "nukes": "Census · Whole cities lie at risk.",
+      "fire-macarthur": "Min-su · A new commander could reopen talks."
+    },
+    "news": {
+      "inchon": "A boat brings the first mailbag back to Incheon.",
+      "breakout": "The post office sends a clerk south to find the missing families.",
+      "halt": "Min-su sorts the letters by which roads are still open.",
+      "attack": "The northern bags go out again. The return shelf stays empty.",
+      "nukes": "Delivery stops. Min-su carries the address book home.",
+      "fire-macarthur": "The post office takes names for a family inquiry service."
+    }
   }
 }

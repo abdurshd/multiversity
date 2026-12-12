@@ -2,6 +2,7 @@
   "title": "Vaqt jadvali topilmadi",
   "description": "Bu vaqt jadvali hali mavjud emas.",
   "buttons": {
+    "campaign": "Strategiya xaritasi",
     "back_to_chapters": "Boblarga qaytish",
     "back_to_chapter": "Bobga qaytish",
     "compare_timelines": "Vaqt jadvallarini solishtirish",

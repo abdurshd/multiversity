@@ -930,5 +930,51 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "appease": {
+      "destination": "Prague",
+      "text": "The signatures are dry. The people in Prague must now read the terms of a meeting they could not attend."
+    },
+    "resist": {
+      "destination": "Prague",
+      "text": "Prague receives a promise of support. Families at the station are already deciding what to leave behind."
+    }
+  },
+  "street": {
+    "name": "Arthur · radio operator",
+    "place": "Westminster",
+    "voice": {
+      "first": "My sister teaches in Prague. She wants to know whether to pack schoolbooks or winter coats.",
+      "middle": "I read the news into this microphone. Afterwards I turn the dial and listen for my sister’s school.",
+      "safe": "A list of teachers came over the wire. I knew her handwriting would have changed. I still knew her name.",
+      "cost": "Another convoy, another night at the set. I still read every passenger list twice.",
+      "loss": "They brought the school register back in a suitcase. My sister’s last class is still on the page. I cannot reach her.",
+      "battle-of-britain": "The school sent a postcard in March. I still read it by the light of the dial when London goes dark.",
+      "midway-choice": "A mother came in with a photograph. I could give her a ship’s name, but I couldn’t tell her if her son was aboard.",
+      "dday-choice": "My sister used to make her pupils draw the Channel. Tonight I can hear the wind over it through the set."
+    },
+    "notes": {
+      "appease": "Guest list · Four governments sit at the table. Prague has no seat.",
+      "resist": "Arthur · My sister’s pupils practice leaving school in pairs. A promise from London may bring war today.",
+      "negotiate": "Cabinet minutes · Mediation could spare London. No one has seen the terms.",
+      "fight-on": "Arthur · The refugees say an agreement is only as good as the power willing to enforce it.",
+      "radar-defense": "Roster · Plotters and observers are already working through the night.",
+      "vengeance": "Arthur · The shelters are asking for news of a reply. They also need sleep.",
+      "ambush": "Signals log · The codebreakers agree on the place. Their timetable is an estimate.",
+      "caution": "Arthur · A carrier can be rebuilt. A trained crew takes years.",
+      "go": "Weather report · A short break in the storm. The next favorable tide is weeks away.",
+      "delay": "Arthur · The families at the quay would wait another month for a calmer sea."
+    },
+    "news": {
+      "negotiate": "The newsroom shutters come down. Arthur keeps one receiver on.",
+      "fight-on": "Arthur opens a second shift. Volunteers bring blankets and lists of spare rooms.",
+      "radar-defense": "The exchange stays lit. Reports arrive from the coast in time for the evening bulletin.",
+      "vengeance": "The night shift moves underground. The street is dark by teatime.",
+      "ambush": "The Pacific report brings a crowd. Arthur pins the list of missing crews beside it.",
+      "caution": "Shipping notices disappear from the window. Arthur must tell the families why.",
+      "go": "The coastal train leaves on time. Arthur sets aside the first hour for messages from home.",
+      "delay": "The gangway closes. The next storm catches the waiting ships."
+    }
   }
 }

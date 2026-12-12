@@ -1,3 +1,4 @@
+import { CourierTrack } from './Dispatches';
 import { useFrame } from '@react-three/fiber';
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three';
 import { useExperience } from '../store';
@@ -43,6 +44,7 @@ export function SenateSquare1825({ dusk = false }: { dusk?: boolean }) {
     const deserted = beatId === 'suppression' || (beatId === 'ending' && outcome === 'suppression');
     const finished = beatId === 'ending';
     return <>
+        {!deserted && <CourierTrack />}
         <SquareSet dusk={dusk || deserted || truce} deserted={deserted} />
         {!deserted && <Regiments action={truce ? 'truce' : 'gathered'} beatId={beatId} key={truce ? 'truce' : 'gathered'} />}
         {!dusk && !finished && <Person position={[-10.7,.23,16.5]} costume="courier" variant={1} angle={.74} moving={beatId==='intro'} key={beatId} />}

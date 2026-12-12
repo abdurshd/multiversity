@@ -22,6 +22,7 @@
   "battle": {
     "holding": "Safni ushlab turadi",
     "advancing": "Oldinga siljiydi",
+    "field": "Jang xaritasi",
     "deployment": "Qoʻshinlar joylashuvi",
     "retry": "Jangni qayta boshlash",
     "terrain": {
@@ -198,9 +199,89 @@
     "confirm": "Tanlovni tasdiqlash"
   },
   "walk": {
+    "overview": "Umumiy koʻrinish",
+    "on_foot": "Piyoda yurish",
+    "places": "Joylar",
     "hint": "Yurish uchun yerga bosing. W A S D tugmalari ham ishlaydi.",
     "go_to": "Borish: {{place}}",
     "stay": "Yana aylanib chiqish",
     "back": "Davom etish"
+  },
+  "dispatch": {
+    "history": "Tarixda shunday boʻlgan",
+    "send": "Muhrni «{{place}}» tomon suring yoki manzilni bosing.",
+    "inspect": "Koʻzdan kechirish",
+    "open": "Xabarni ochish",
+    "fiction": "Faraziy yoʻl · Tarix bilan solishtiriladigan qaror yoʻq",
+    "scored": "Tarixdagi {{total}} ta qarordan {{different}} tasi oʻzgardi",
+    "effect": "Qaror oqibati"
+  },
+  "journey": {
+    "pitch": "Tarixni oʻzgartirgan 15 voqeani 3D oʻyinda boshdan kechiring. Atrofni oʻrganing, qaror qabul qiling va tarix qaysi yoʻldan borishini koʻring.",
+    "start": "«{{title}}»ni oʻynash",
+    "resume": "Davom etish",
+    "return": "«{{title}}»ni davom ettirish",
+    "fresh": "Boshidan boshlash",
+    "time": "Taxminan {{minutes}} daqiqa",
+    "finished": "Yakunlangan",
+    "started": "Boshlangan",
+    "found": "Siz ochgan yakunlar",
+    "load": [
+      "Oʻyin yuklanmoqda",
+      "Hikoya tayyorlanmoqda",
+      "Sahna yaratilmoqda"
+    ],
+    "retry": "Sahnani yuklab boʻlmadi. Qayta urining yoki epizodga qayting.",
+    "resumeNote": "Oʻyin har bir sahnada saqlanadi. Janglar tayyorgarlik bosqichidan davom etadi."
+  },
+  "guide": {
+    "fictional": "Yoʻlni tanlab, tasdiqlang. Tarixda bunday tanlov boʻlmagan, shuning uchun koʻrsatkich oʻzgarmaydi.",
+    "seals": "Uchta band uchun muhrlarni taqsimlang. Bitimni joʻnatishdan oldin bandlarni oʻzgartirishingiz mumkin.",
+    "help": "Qanday oʻynaladi?",
+    "skip": "Kirishni oʻtkazib yuborish",
+    "replay": "Oʻrganishni qayta boshlash",
+    "reset": "Oʻyin davomida maslahatlar yana koʻrinadi.",
+    "intro": "Koʻchalarni kezing, guvohlarni tinglang va keyin nima boʻlishini hal qiling. Urushda qoʻshinga boshchilik qiling. Yakunda oʻz dunyongizni haqiqiy tarix bilan solishtiring.",
+    "walk": "Yurish uchun yerni bosing yoki W A S D tugmalaridan foydalaning. Atrofni koʻrish uchun ekranda barmogʻingizni suring.",
+    "talk": "Belgiga yaqinlashing va suhbatlashish yoki joyni koʻzdan kechirish uchun nomini bosing. Tillarang belgi voqeani davom ettiradi.",
+    "choice": "Bir yoʻlni tanlab, tasdiqlang. ◆ tarixda tanlangan yoʻlni bildiradi. Koʻrsatkich qarorlaringiz tarixdan qanchalik farq qilishini koʻrsatadi.",
+    "map": "Yulduzcha jang joyini bildiradi. Rangli yoʻllarni kuzatib, soʻng jang maydoniga oʻting.",
+    "orders": "Quyidan buyruq tanlang. Uni qayta berish uchun sanoq tugashini kuting.",
+    "ending": "Ochgan dunyolaringizni koʻrish uchun qaydlarni oching. Oldingi qarorga qaytib, boshqa yoʻlni sinang.",
+    "paths": "Qarorlaringizni koʻrib chiqing. Boshqa yoʻlni sinash uchun avvalgi qarorga qayting.",
+    "coach": "Oʻyin maslahatlari",
+    "sound": "Ovoz va hikoyani yoqish yoki oʻchirish uchun burchakdagi karnayni bosing."
+  },
+  "street": {
+    "location": "{{place}} · Voqea joyi",
+    "look": "Joyni koʻzdan kechirish",
+    "item0": "Daftar",
+    "item2": "Zaxiralar",
+    "found": "Dalil",
+    "witness": "Toʻqima qahramon",
+    "decide": "Qaror qilish",
+    "record": "Oʻzgarishlarni koʻrish",
+    "reinforcements": "Boshlangʻich kuch · {{change}}"
+  },
+  "tour": {
+    "open": "Oʻyin bilan tanishish",
+    "explore": "Samarqandni kezing",
+    "walk": "Yurish uchun maydonni bosing. Belgiga yaqinlashib, guvohni tinglang yoki buyumni koʻzdan kechiring.",
+    "decide": "Kengashda soʻz sizga",
+    "learn": "Karvonni sharqqa joʻnatasizmi yoki avval vorisni belgilaysizmi? Topgan maʼlumotlaringiz tanlovlar yonida koʻrinadi.",
+    "change": "Nimalar oʻzgarganini koʻring",
+    "return": "Karvon yoʻlga tushishini kuzating yoki yangi saroy ahli bilan tanishing. Yakunda maydonga qaytib, tanlagan yoʻlingizni tarix bilan solishtiring."
+  },
+  "workplace": {
+    "scribe": "Karvon yuki",
+    "radio": "Radio stoli",
+    "wire": "Telegraf",
+    "bread": "Novvoyxona",
+    "press": "Bosma dastgoh",
+    "rail": "Yuklar",
+    "clerk": "Hujjatlar",
+    "clinic": "Palata monitori",
+    "network": "Boshqaruv pulti",
+    "water": "Suv hisobi"
   }
 }

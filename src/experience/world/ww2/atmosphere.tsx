@@ -44,9 +44,11 @@ export function Water({ color, y, z, size, shore = false, rough = false, depth =
                     pigment += vec3(.26,.34,.34) * crest * swell * distanceFade;
                     if (shore > .5) {
                         float edge = distanceToBeach - tide;
-                        float froth = 1. - smoothstep(.15, 2. + b, edge);
+                        float froth = 1. - smoothstep(.4, 4.2 + b, edge);
+                        float breakers = sin(edge * .43 + a * .36 + time * 1.7);
+                        froth += smoothstep(.66, .98, breakers) * (1.-smoothstep(8.,40.,edge)) * .82;
                         froth += smoothstep(.87, 1., a*.8 + b*.2) * (1. - smoothstep(3., 16., edge)) * .58;
-                        pigment = mix(pigment,vec3(.48,.59,.57),clamp(froth * (.8 + .2*c),0.,.92));
+                        pigment = mix(pigment,vec3(.81,.94,.96),clamp(froth * (.8 + .2*c),0.,.92));
                     }
                     gl_FragColor = vec4(pigment,1.);
                     #include <tonemapping_fragment>

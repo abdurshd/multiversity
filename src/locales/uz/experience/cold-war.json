@@ -563,5 +563,55 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "airlift": {
+      "destination": "Tempelhof",
+      "text": "Un samolyotda keladi. Tempelhofda tushirilgan har bir qop yana bir novvoyga tandirini qizdirish imkonini beradi."
+    },
+    "convoy": {
+      "destination": "Avtoban",
+      "text": "Yuk mashinalari ombordan yoʻlga chiqdi. Berlinda novvoy un yetib kelarmikan deb kutmoqda."
+    },
+    "withdraw": {
+      "destination": "Gʻarbiy Berlin",
+      "text": "Oxirgi yuk mashinalari joʻnab ketdi. Novvoyxona oldidagilar oziq-ovqat kartochkalarini taxlab, uyiga qaytadi."
+    }
+  },
+  "street": {
+    "name": "Karl · novvoy",
+    "place": "Berlin",
+    "voice": {
+      "first": "Unim yana bir tongga yetadi. Qizim samolyotlarni sanayapti.",
+      "middle": "Qizim endi oʻqituvchi. Bolalar undan sirena chalsa qayerga borishni soʻrashadi.",
+      "safe": "Bir paytlar devor turgan joydan non olib oʻtdik.",
+      "cost": "Qizim hali ham stoli tagida tayyor sumka saqlaydi.",
+      "loss": "Tandirlar sovidi. Qizimning maktabidan xabar yoʻq."
+    },
+    "notes": {
+      "airlift": "Yuk xati · Koʻmir ham, un ham joy talab qiladi.",
+      "convoy": "Karl · Avvallari oziq-ovqat yoʻldan kelardi.",
+      "withdraw": "Ijara shartnomasi · Oilalarning boradigan joyi yoʻq.",
+      "quarantine": "Telegramma · Diplomatlarga vaqt kerak.",
+      "airstrike": "Karl · Oilalarni kim ogohlantiradi?",
+      "accept": "Radio daftari · Odamlar javob kutyapti.",
+      "secret-deal": "Maktub · Ochiq kelishuvning iloji boʻlmasligi mumkin.",
+      "strike": "Karl · Maktabimiz bugun ertalab yopildi.",
+      "retaliate": "Bayonnoma · Buyruqlar yuzasidan bahs bor.",
+      "hold-fire": "Karl · Bir qoʻngʻiroq shaharni saqlab qolishi mumkin.",
+      "hold-sdi": "Budjet · Tadqiqot xarajati oshyapti.",
+      "grand-bargain": "Karl · Bolalarimizga qanday kelajak qoldiryapmiz?"
+    },
+    "news": {
+      "quarantine": "Novvoyxona ochiq. Karl tarozi yoniga radio qoʻydi.",
+      "airstrike": "Ota-onalar bolalarini olib ketdi. Maktab non buyurtmasini bekor qildi.",
+      "accept": "Maktab yana ochildi. Darvoza oldida ota-onalar izoh talab qilmoqda.",
+      "secret-deal": "Novvoyxonaga avval xavf oʻtgani, keyin bitim shartlari haqida xabar keldi.",
+      "strike": "Karl tandirni oʻchirib, qizini izlashga ketdi.",
+      "retaliate": "Navbat tarqaldi. Nonini olgani hech kim qaytmadi.",
+      "hold-fire": "Karl telefonda yana qizining ovozini eshitdi.",
+      "hold-sdi": "Muzokara tugadi. Karl eshikka yana bir ogohlantirish ilib qoʻydi.",
+      "grand-bargain": "Oʻqituvchilar ogohlantirishlarni olib tashladi. Yangi chorak boshlandi."
+    }
   }
 }

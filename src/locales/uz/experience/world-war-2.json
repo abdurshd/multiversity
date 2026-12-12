@@ -930,5 +930,51 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "appease": {
+      "destination": "Praga",
+      "text": "Imzolar quridi. Praga aholisi endi oʻzi qatnasha olmagan uchrashuv shartlarini oʻqiydi."
+    },
+    "resist": {
+      "destination": "Praga",
+      "text": "Pragaga yordam vaʼdasi yetib keldi. Vokzaldagi oilalar hozirdanoq nimalarini qoldirib ketishni oʻylamoqda."
+    }
+  },
+  "street": {
+    "name": "Artur · radist",
+    "place": "Vestminster",
+    "voice": {
+      "first": "Singlim Pragada oʻqituvchi. U mendan darsliklarni olayinmi yoki qishki paltolarni, deb soʻrayapti.",
+      "middle": "Yangiliklarni shu mikrofondan oʻqiyman. Soʻng murvatni burab, singlimning maktabidan xabar kutaman.",
+      "safe": "Telegrafdan oʻqituvchilar roʻyxati keldi. Singlimning husnixati oʻzgargan boʻlsa kerak. Ismini esa darrov tanidim.",
+      "cost": "Yana bir karvon, yana bir tun radio yonida. Yoʻlovchilar roʻyxatini hamon ikki martadan oʻqiyman.",
+      "loss": "Maktab daftarini bir jomadonda keltirishdi. Singlimning soʻnggi darsi yozilgan sahifa turibdi. Oʻzidan esa darak yoʻq.",
+      "battle-of-britain": "Martda maktabdan otkritka keldi. London qorongʻilikka choʻmganda uni hali ham radio shkalasining yorugʻida oʻqiyman.",
+      "midway-choice": "Bir ona surat koʻtarib keldi. Unga kemaning nomini ayta oldim, lekin oʻgʻli kemadami, yoʻqmi, aytolmadim.",
+      "dday-choice": "Singlim oʻquvchilariga La-Mansh boʻgʻozini chizdirardi. Bugun tunda radiodan oʻsha yerdagi shamol eshitilyapti."
+    },
+    "notes": {
+      "appease": "Mehmonlar roʻyxati · Muzokarada toʻrt hukumat bor. Pragaga joy ajratilmagan.",
+      "resist": "Artur · Singlimning oʻquvchilari maktabdan juft boʻlib chiqishni mashq qilyapti. Londonning vaʼdasi bugunoq urushga sabab boʻlishi mumkin.",
+      "negotiate": "Majlis bayoni · Vositachilik Londonni asrab qolishi mumkin. Shartlarni esa hali hech kim koʻrmagan.",
+      "fight-on": "Artur · Qochqinlarning aytishicha, bitimga amal qildira oladigan kuch boʻlsagina undan naf bor.",
+      "radar-defense": "Navbatchilik jadvali · Kuzatuvchilar va xaritachilar allaqachon tun boʻyi ishlayapti.",
+      "vengeance": "Artur · Boshpanadagilar javob boʻldimi, deb soʻrayapti. Ular uyquga ham zor.",
+      "ambush": "Aloqa daftari · Shifrni yechganlar joy haqida bir fikrda. Vaqt esa taxminiy.",
+      "caution": "Artur · Kemani qayta qurish mumkin. Ekipaj tayyorlashga esa yillar ketadi.",
+      "go": "Ob-havo xabari · Boʻron qisqa muddatga tinadi. Keyingi qulay suv koʻtarilishigacha haftalar bor.",
+      "delay": "Artur · Sohilda kutayotgan oilalar dengiz tinchishi uchun yana bir oy kutishga rozi."
+    },
+    "news": {
+      "negotiate": "Tahririyat derazalari yopildi. Artur bitta radiopriyomnikni yoqib qoʻydi.",
+      "fight-on": "Artur ikkinchi smenani tuzdi. Koʻngillilar adyol va boʻsh xonalar roʻyxatini keltirdi.",
+      "radar-defense": "Aloqa markazida chiroq yoniq. Sohil xabarlari kechki eshittirishga ulgurdi.",
+      "vengeance": "Tungi smena yertoʻlaga koʻchdi. Kechki choygacha koʻcha qorongʻi boʻlib qoldi.",
+      "ambush": "Tinch okeanidan kelgan xabarga odam yigʻildi. Artur yoniga bedarak ketganlar roʻyxatini ildi.",
+      "caution": "Derazadan qatnov eʼlonlari olindi. Sababini oilalarga Artur tushuntiradi.",
+      "go": "Sohilga poyezd oʻz vaqtida ketdi. Artur birinchi soatni uydan kelgan xabarlarga ajratdi.",
+      "delay": "Trap yigʻildi. Navbatdagi boʻron kutib turgan kemalarni tutib qoldi."
+    }
   }
 }

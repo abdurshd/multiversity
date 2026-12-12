@@ -1,6 +1,7 @@
 import { lazy, Suspense, useLayoutEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import { hasExperience } from './experience/available';
+import { EpisodeLoading } from './components/common/EpisodeStatus';
 import NavigationHeader from './components/common/NavigationHeader';
 import { Footer } from './components/common/Footer';
 import LandingPage from './pages/LandingPage';
@@ -23,10 +24,19 @@ const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'));
 /** The old 2D simulation dashboard is superseded by the 3D episodes: send old links to the game. */
 function SimulationRoute() {
   const { chapterId = '' } = useParams<{ chapterId: string }>();
-  return hasExperience(chapterId) ? <Navigate to={`/experience/${chapterId}`} replace /> : <SimulationHub />;
+  const { search } = useLocation();
+  const campaign = new URLSearchParams(search).get('view') === 'campaign';
+  return hasExperience(chapterId) && !campaign ? <Navigate to={`/experience/${chapterId}`} replace /> : <SimulationHub key={chapterId} />;
 }
 
-const RouteFallback = () => <div className="min-h-[60vh]" aria-busy="true" />;
+function RouteFallback() {
+  const id = useLocation().pathname.match(/^\/experience\/([^/]+)/)?.[1];
+  return id && hasExperience(id)
+    ? <div className="fixed inset-0 z-[60] bg-slate-950"><EpisodeLoading id={id} stage={0}/></div>
+    : <div className="grid min-h-[60vh] place-content-center bg-slate-950" aria-busy="true">
+        <span className="size-9 rounded-full border-4 border-amber-100/25 border-t-amber-200 motion-safe:animate-spin"/>
+      </div>;
+}
 
 function ScrollToPage() {
   const { pathname } = useLocation();
@@ -38,10 +48,16 @@ function ScrollToPage() {
 
 function App() {
   return (
-    <Router>
+    <Router><Site/></Router>
+  );
+}
+
+function Site() {
+  const immersive = /^\/experience\/[^/]+\/?$/.test(useLocation().pathname);
+  return <>
       <ScrollToPage />
       <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
-        <NavigationHeader />
+        {!immersive && <NavigationHeader />}
         <main className="flex-grow">
           <Suspense fallback={<RouteFallback />}>
           <Routes>
@@ -64,10 +80,9 @@ function App() {
           </Routes>
           </Suspense>
         </main >
-        <Footer />
+        {!immersive && <Footer />}
       </div >
-    </Router >
-  );
+    </>;
 }
 
 export default App;

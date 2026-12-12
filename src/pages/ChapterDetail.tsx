@@ -8,6 +8,8 @@ import { loadChapterTranslations } from '../i18n';
 import AnimatedCharacter, { CharacterPortrait } from '../components/common/AnimatedCharacter';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import ChapterArtwork from '../components/common/ChapterArtwork';
+import { playInfo } from '../experience/progress';
+import { EpisodeStatus } from '../components/common/EpisodeStatus';
 import SiteDialog from '../components/common/SiteDialog';
 
 const primaryAction = 'inline-flex min-h-12 w-fit items-center gap-2 rounded-xl bg-amber-300 px-5 font-bold text-slate-950 transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300';
@@ -50,6 +52,7 @@ function Chapter({ chapter }: { chapter: NonNullable<ReturnType<typeof getChapte
     return () => { current = false; };
   }, [chapter.id, hasBundle, language]);
 
+  const info = playInfo(chapter.id);
   const playable = hasExperience(chapter.id);
   const key = `chapters.${chapter.id.replace(/-/g, '_')}`;
   const title = t(`${key}.title`);
@@ -98,10 +101,15 @@ function Chapter({ chapter }: { chapter: NonNullable<ReturnType<typeof getChapte
             <h1 className="mt-2 max-w-2xl text-4xl font-bold leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl">{title}</h1>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">{t(`${key}.hook`)}</p>
             {playable ? (
-              <Link to={`/experience/${chapter.id}`} className={`mt-5 ${primaryAction}`}>
+              <>
+              <p className="mt-2 text-slate-300">{t(`${key}.role`)}</p>
+              <EpisodeStatus id={chapter.id} detail/>
+              <Link to={info.href} className={`mt-5 ${primaryAction}`}>
                 <Play aria-hidden="true" className="size-4 fill-current" />
-                {t('card.play')}
+                {t(info.saved?'components-experience:journey.resume':'card.play')}
               </Link>
+              {info.saved && <Link className={secondaryAction+' ml-2'} to={`/experience/${chapter.id}?new=1`}>{t('components-experience:journey.fresh')}</Link>}
+              </>
             ) : (
               <a href="#alternate-timelines" className={`mt-5 ${primaryAction}`}>
                 <GitBranch aria-hidden="true" className="size-4" />

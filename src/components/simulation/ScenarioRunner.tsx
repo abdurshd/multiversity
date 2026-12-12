@@ -139,7 +139,7 @@ const ScenarioRunner: React.FC<ScenarioRunnerProps> = ({
   const has3DScene = Boolean(View3D && snapshots.length > 0);
 
   return (
-    <div className="w-full max-w-5xl mx-auto p-4 md:p-6">
+    <div className="w-full mx-auto">
       <div className="relative w-full min-h-[600px] h-auto rounded-2xl overflow-hidden shadow-2xl bg-slate-900 border border-slate-700">
         <motion.div
           className={`absolute inset-0 ${scenario.background || 'bg-slate-900'}`}
@@ -150,8 +150,8 @@ const ScenarioRunner: React.FC<ScenarioRunnerProps> = ({
 
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900/50 via-slate-900/80 to-slate-900 z-0" />
 
-        <div className="relative z-10 flex flex-col h-full p-6 md:p-10">
-          <div className="flex justify-between items-start mb-8 text-white/80">
+        <div className="relative z-10 flex flex-col h-full p-2">
+          <div className="flex justify-between items-start mb-2 text-white/80">
             <div className="flex items-center space-x-2">
               <span className="p-2 bg-white/10 rounded-lg backdrop-blur-sm">{getSceneIcon(scenario.sceneType)}</span>
               <span className="font-mono text-sm tracking-widest uppercase">{scenario.timelineEvent || t('header.eventFallback', { defaultValue: 'EVENT' })}</span>
@@ -159,7 +159,7 @@ const ScenarioRunner: React.FC<ScenarioRunnerProps> = ({
             <div className="font-mono text-sm opacity-70">{t('header.year', { defaultValue: `YEAR: ${scenario.timelineYear}`, value: scenario.timelineYear })}</div>
           </div>
 
-          <div className="flex-1 flex flex-col items-center max-w-4xl mx-auto w-full">
+          <div className="flex-1 flex flex-col items-center mx-auto w-full">
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}

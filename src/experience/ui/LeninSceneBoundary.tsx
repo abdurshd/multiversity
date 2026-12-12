@@ -1,4 +1,5 @@
 import { Component, useEffect, useRef, useState, type ComponentType, type PropsWithChildren } from 'react';
+import { ArrivalWitness } from '../story/WitnessStreet';
 import { Canvas, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useExperience } from '../store';
@@ -62,7 +63,7 @@ function LeninRenderer() {
                 frameloop={animate && !software ? 'always' : 'demand'}
                 gl={{ antialias: !software, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.12 }}>
                 {software && animate && <SoftwareFrameClock />}
-                <LeninWorld animate={animate} shadows={!software} />
+                <ArrivalWitness/><LeninWorld animate={animate} shadows={!software} />
             </Canvas>
         </div>
         {lost && <LeninRendererFallback />}

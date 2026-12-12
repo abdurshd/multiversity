@@ -3,11 +3,16 @@ import { Component, Suspense, type ReactNode, useCallback, useEffect, useMemo, u
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { EffectComposer, Bloom, N8AO, SMAA, ToneMapping, Vignette, HueSaturation } from '@react-three/postprocessing';
+import { EffectComposer, Bloom, N8AO, SMAA, ToneMapping, Vignette, HueSaturation, BrightnessContrast } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 import { useExperience, useCurrentBeat } from '../experience/store';
 import { getExperienceScript } from '../experience/scripts';
 import { localizeScript } from '../experience/localizeScript';
+import { WitnessStreet, ArrivalWitness } from '../experience/story/WitnessStreet';
+import { useMuster } from '../experience/story/forces';
+import { withWitness } from '../experience/story/arrival';
+import { openReview } from '../experience/story/review';
+import { useVisit } from '../experience/story/visit';
 import { WorldScene } from '../experience/world/WorldScene';
 import { BattleView } from '../experience/battle/BattleView';
 import { battleDeployment } from '../experience/battle/deployment';
@@ -17,9 +22,14 @@ import { CameraDirector } from '../experience/director/CameraDirector';
 import { ExperienceOverlay } from '../experience/ui/Overlay';
 import '../experience/ui/timur.css';
 import { RussianSceneBoundary } from '../experience/russia/RussianSceneBoundary';
+import { LeninStory } from '../experience/ui/LeninCouncil';
 import { LeninSceneBoundary } from '../experience/ui/LeninSceneBoundary';
-import type { EnvironmentId } from '../experience/types';
+import type { EnvironmentId, ExperienceScript } from '../experience/types';
 import { loadExperienceTranslations } from '../i18n';
+import { finishLesson } from '../experience/tutorial';
+import { resumeRun, trackRun } from '../experience/saveGame';
+import { EpisodeLoading } from '../components/common/EpisodeStatus';
+import { canRenderUnion3D } from '../experience/ui/unionWebGL';
 import { hasExperience } from '../experience/available';
 
 /** Episodes that ship their own overlay layout instead of the shared chronicle HUD. */
@@ -62,37 +72,43 @@ function SceneContent({ quality, ready }: { quality: 'low' | 'high'; ready: bool
     const beat = useCurrentBeat();
     const script = useExperience(s => s.script);
     const opening = script?.beats[script.startBeat];
+    const visit = useVisit();
     const battleRunKey = useExperience((s) => s.battleRunKey);
     const lastEnvRef = useRef<EnvironmentId>(opening && opening.kind !== 'ending' ? opening.environment : 'samarkand-day');
     if (beat && beat.kind !== 'ending') lastEnvRef.current = beat.environment;
     const environment = lastEnvRef.current;
+    const battle = beat?.kind === 'battle' ? beat.battle : null;
+    const forces=useMuster(battle);
+    const tint = !battle ? .055 : battle.era === 'musket' ? .19 : battle.era === 'ww2' ? .08 : battle.era === 'modern' ? -.045 : .155;
 
     return (
         <>
+            {visit ? <WitnessStreet/> : <>
             <WorldScene environment={environment} />
+            <ArrivalWitness/>
             {environment === 'samarkand-dusk' && (
                 <directionalLight position={[49, 26, 68]} color="#b9d8ff" intensity={0.72} />
             )}
-            {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={beat.battle} deployment={battleDeployment(beat)} compact={quality === 'low'} />}
+            {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={forces?.config ?? beat.battle} deployment={battleDeployment(beat)} compact={quality === 'low'} />}
             {script?.chapterId === 'ussr-collapse' ? <UnionCamera /> : <CameraDirector ready={ready} />}
+            </>}
             {/* Game-style grade: contact shadows (AO), bloom only on fire and lights,
                 filmic tone mapping, light saturation lift, edge vignette, SMAA. */}
             {quality === 'high' && <EffectComposer multisampling={0} enableNormalPass={false}>
-                <N8AO halfRes aoRadius={4} distanceFalloff={1.2} intensity={1.55} quality="medium" color="#252a31" />
-                <Bloom intensity={0.5} luminanceThreshold={0.9} luminanceSmoothing={0.2} mipmapBlur />
+                <N8AO halfRes aoRadius={2.8} distanceFalloff={1.1} intensity={1.35} quality="medium" color="#252a31" />
+                <Bloom intensity={0.38} luminanceThreshold={1.04} luminanceSmoothing={0.2} mipmapBlur />
                 <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-                <HueSaturation saturation={0.035} />
-                <Vignette offset={0.25} darkness={0.55} />
+                <HueSaturation saturation={tint} />
+                <BrightnessContrast contrast={battle ? .115 : .05} brightness={-.018} />
+                <Vignette offset={0.24} darkness={beat?.kind === 'battle' ? .32 : .5} />
                 <SMAA />
             </EffectComposer>}
         </>
     );
 }
 
-function HistoricalExperience3D() {
-    const { chapterId } = useParams<{ chapterId: string }>();
+function HistoricalExperience3D({ script }: { script: ExperienceScript | null }) {
     const { t, i18n } = useTranslation('components-experience');
-    const script = chapterId ? getExperienceScript(chapterId) : null;
     const loadScript = useExperience((s) => s.loadScript);
     const preset = useQualityTier();
     const [quality, setQuality] = useState(preset);
@@ -105,22 +121,54 @@ function HistoricalExperience3D() {
     const retryScene = () => {
         setSceneReady(false);
         lowerQuality();
+        setSupported(canRenderUnion3D());
         setSceneAttempt((attempt) => attempt + 1);
     };
 
     // ?beat=<id> opens the episode straight at one scene (handy for authoring and sharing)
-    const [searchParams] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams();
     const startBeat = searchParams.get('beat');
+    const reviewFlags=import.meta.env.DEV && startBeat ? searchParams.get('flags'):null;
+    const record=import.meta.env.DEV && searchParams.get('record')==='1';
+    const fresh = searchParams.get('new') === '1';
+    const visit = useVisit();
+    const auto = searchParams.get('play') === '1' || fresh;
+    const entry = useRef<string | null>(null);
+    const [supported,setSupported]=useState(()=>!script || (CUSTOM_UI_EPISODES.has(script.chapterId) && script.chapterId!=='lenin-revolution') || canRenderUnion3D());
 
     useEffect(() => {
         if (phase === 'loading') setSceneReady(false);
-    }, [phase]);
+        else if(!startBeat) finishLesson('intro');
+    }, [phase,startBeat]);
 
     useEffect(() => {
         if (!script) return;
-        loadScript(localizeScript(script, t));
-        if (startBeat && script.beats[startBeat]) useExperience.getState().gotoBeat(startBeat);
-    }, [script, loadScript, t, i18n.language, startBeat]);
+        const localized=withWitness(localizeScript(script,t),t);
+        const key=JSON.stringify([script.chapterId,startBeat,auto,reviewFlags,record]);
+        if (entry.current===key) {
+            const ending=useExperience.getState().ending;
+            useExperience.setState({script:localized,ending:localized.endings.find(e=>e.id===ending?.id)??null});
+            return;
+        }
+        entry.current=key;
+        loadScript(localized);
+        if (startBeat && script.beats[startBeat]?.id===startBeat) {
+            if(import.meta.env.DEV && (reviewFlags!==null || record))openReview(localized,startBeat,reviewFlags??'',record);
+            else useExperience.getState().gotoBeat(startBeat);
+        }
+        else if (fresh || !resumeRun(localized) && auto) useExperience.getState().begin();
+        // Consume an explicit restart once. Refreshing later resumes the new run.
+        if (fresh && !startBeat) {
+            const params = new URLSearchParams(searchParams);
+            params.delete('new');
+            params.set('play', '1');
+            setSearchParams(params, { replace: true });
+        }
+    }, [script, loadScript, t, i18n.language, startBeat, auto, fresh, reviewFlags, record, searchParams, setSearchParams]);
+
+    useEffect(()=>{
+        if(script && !startBeat) return trackRun(script.chapterId);
+    },[script,startBeat]);
 
     if (!script) {
         return (
@@ -155,13 +203,14 @@ function HistoricalExperience3D() {
 
     const loaded = activeScript === script.chapterId;
     const lenin = script.chapterId === 'lenin-revolution';
-    const showCanvas = loaded && !lenin && phase !== 'loading';
+    const showCanvas = loaded && (!lenin || !!visit) && phase !== 'loading';
     const retry = (
         <div className="mv-render-fallback">
+            <p role="alert">{t('journey.retry')}</p>
             <button type="button" className="mv-secondary" onClick={retryScene}>{t('page.retry_scene')}</button>
         </div>
     );
-    const scene = showCanvas && (
+    const scene = showCanvas && (!supported ? retry : (
         <Canvas
             key={sceneAttempt}
             fallback={CUSTOM_UI_EPISODES.has(script.chapterId) ? undefined : retry}
@@ -181,12 +230,12 @@ function HistoricalExperience3D() {
                 <SceneHealth expensive={quality === 'high'} onReady={markReady} onSlow={lowerQuality} />
             </Suspense>
         </Canvas>
-    );
+    ));
 
-    const world = lenin ? <LeninSceneBoundary /> : !showCanvas ? null : script.chapterId === 'ussr-collapse' ? (
-        <UnionSceneBoundary enabled>{scene}</UnionSceneBoundary>
+    const world = lenin && !visit ? <LeninSceneBoundary /> : !showCanvas ? null : script.chapterId === 'ussr-collapse' ? (
+        <UnionSceneBoundary enabled ready={markReady}>{scene}</UnionSceneBoundary>
     ) : script.chapterId === 'russian-empire' ? (
-        <RussianSceneBoundary>{scene}</RussianSceneBoundary>
+        <RussianSceneBoundary ready={markReady}>{scene}</RussianSceneBoundary>
     ) : (
         <ChronicleSceneBoundary key={sceneAttempt} fallback={retry}>{scene}</ChronicleSceneBoundary>
     );
@@ -200,10 +249,12 @@ function HistoricalExperience3D() {
                 }} />
             )}
             {world}
+            {lenin && visit && <LeninStory/>}
+            {showCanvas && !sceneReady && supported && <EpisodeLoading id={script.chapterId} stage={2}/>}
             {loaded && <ExperienceOverlay ready={sceneReady || lenin} />}
             {/* exit */}
             <Link
-                to={`/chapters/${script.chapterId}`}
+                replace to={`/chapters/${script.chapterId}`}
                 className="experience-exit absolute top-4 left-4 z-50 px-3 py-1.5 rounded-full bg-slate-950/70 backdrop-blur border border-slate-400/25 text-slate-300 text-sm hover:bg-slate-800/80"
             >
                 {t('page.exit', { defaultValue: '← Exit' })}
@@ -214,8 +265,13 @@ function HistoricalExperience3D() {
 
 export default function Experience3D() {
     const { chapterId } = useParams<{ chapterId: string }>();
+    const [params]=useSearchParams();
+    const previewStage=import.meta.env.DEV ? Number(params.get('loading')):0;
     const wanted = chapterId && hasExperience(chapterId) ? chapterId : null;
-    const [loaded, setLoaded] = useState<string | null>(null);
+    const [loaded, setLoaded] = useState<ExperienceScript | null>(null);
+    const [failed, setFailed] = useState<string>();
+    const [attempt, setAttempt] = useState(0);
+    const { t } = useTranslation('components-experience');
 
     // The episode is a fixed full-screen layer over the site; stop the page behind it from
     // scrolling (wheel zoom and touch drags otherwise scroll the hidden footer).
@@ -230,20 +286,40 @@ export default function Experience3D() {
     useEffect(() => {
         if (!wanted) return;
         let active = true;
-        loadExperienceTranslations(wanted).finally(() => {
-            if (active) setLoaded(wanted);
-        });
+        Promise.all([getExperienceScript(wanted), loadExperienceTranslations(wanted)]).then(([script]) => {
+            if (!active) return;
+            if (script) setLoaded(script);
+            else setFailed(wanted);
+        }).catch(() => { if (active) setFailed(wanted); });
         return () => {
             active = false;
         };
-    }, [wanted]);
+    }, [wanted, attempt]);
 
-    if (wanted && loaded !== wanted) {
-        return <div className="fixed inset-0 z-[60] bg-slate-950" aria-busy="true">
+    if (wanted && (previewStage===1 || previewStage===2 || previewStage===3)) {
+        return <div className="mv-experience fixed inset-0 z-[60] bg-slate-950">
+            <div className="mv-cover" style={{backgroundImage:'url(/images/chapters/'+wanted+'/main.png)'}}/>
+            <EpisodeLoading id={wanted} stage={previewStage===1?0:previewStage===2?1:2}/>
+            <Link className="experience-exit absolute left-4 top-4 z-50 min-h-11 rounded-full bg-slate-950/90 p-3 text-white"
+                to={'/chapters/'+wanted}>{t('page.exit')}</Link>
+        </div>;
+    }
+    if (wanted && failed === wanted) {
+        return <div className="mv-experience fixed inset-0 z-[60] grid place-content-center gap-4 bg-slate-950 text-white">
+            <button type="button" className="mv-secondary min-h-11" onClick={() => {
+                setFailed(undefined);
+                setAttempt(i => i + 1);
+            }}>{t('page.retry_scene')}</button>
+            <Link className="grid min-h-11 place-items-center" to={`/chapters/${wanted}`}>{t('page.exit')}</Link>
+        </div>;
+    }
+    if (wanted && loaded?.chapterId !== wanted) {
+        return <div className="fixed inset-0 z-[60] bg-slate-950">
+            <EpisodeLoading id={wanted} stage={1}/>
             <div className="mv-cover" style={{
                 backgroundImage: `linear-gradient(180deg, #111a2366, #111a23e6), url("/images/chapters/${wanted}/main.png")`,
             }} />
         </div>;
     }
-    return <HistoricalExperience3D key={chapterId} />;
+    return <HistoricalExperience3D key={chapterId} script={wanted ? loaded : null} />;
 }

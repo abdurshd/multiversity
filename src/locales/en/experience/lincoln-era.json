@@ -838,5 +838,60 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "hold-firm": {
+      "destination": "Washington",
+      "text": "Lincoln’s pledge travels down the wire. It bars slavery from new territories but leaves millions in bondage."
+    },
+    "buyout-plan": {
+      "destination": "Congress",
+      "text": "Your proposal reaches Congress. It offers money to enslavers. Who will set a date for freedom?"
+    }
+  },
+  "street": {
+    "name": "Isaac · telegraph clerk",
+    "place": "Springfield",
+    "voice": {
+      "first": "I can send a message south in minutes. My wife was sold south three years ago. I still have no address for her.",
+      "middle": "Each train brings people looking for family. I copy their names before I send the news to the papers.",
+      "safe": "A woman at the station asked for Isaac. For once I left the wire ringing. My wife had found me.",
+      "cost": "The trains run again. My notice asking for news of my wife has been in the station window for another year.",
+      "loss": "The border now cuts the wire. I have put the fare for two in a jar, though they will sell me only one ticket.",
+      "buyout-choice": "I found the price paid for my wife in an old ledger. There was room for the price. There was no space for her name.",
+      "sumter-choice": "Charleston answered my test signal. For a moment I thought I could ask the clerk there to look for her.",
+      "emancipation-choice": "People keep asking which counties the order covers. I have the map spread over the desk. My finger is on the border.",
+      "gettysburg-choice": "A volunteer says he saw her on the road north. I want to take the train. The next clerk can’t get here until morning.",
+      "gettysburg-choice-delayed": "I have sent my wife’s name to six stations. They ask whether she is free to travel. What am I to write back?",
+      "fords-choice": "The war news has slowed. For the first time in years I can hear the station bell from my desk."
+    },
+    "notes": {
+      "hold-firm": "Platform · The promise covers new territories. It leaves existing slave laws in force.",
+      "buyout-plan": "Isaac · Who receives the money? No one has offered my wife a fare home.",
+      "gradual": "Petition · Border states might listen. Families farther south would have to wait.",
+      "immediate": "Isaac · Every delay risks another sale. A vote today could also fail.",
+      "resupply": "Store ledger · The men in the fort are running out of food.",
+      "let-go": "Isaac · We could bring the men home. What would that say to those left behind?",
+      "sign": "Draft · The order reaches the states in rebellion. It leaves loyal slave states out.",
+      "delay": "Isaac · You might keep the border states. I would have to send another year of unanswered letters.",
+      "hold-ridge": "Rail timetable · Wounded men are still arriving from yesterday’s fighting.",
+      "attack-first": "Isaac · The papers demand a quick victory. The hospital asks us to find more beds.",
+      "go": "Playbill · The public expects to see the president tonight.",
+      "grant-escort": "Isaac · Grant means to see his family. The train is waiting.",
+      "stay": "Mailbag · Peace has left a desk full of petitions."
+    },
+    "news": {
+      "gradual": "The first family notices go up. Isaac has no date for the last release.",
+      "immediate": "The petition comes back unsigned. The queue stays.",
+      "resupply": "Isaac’s window fills with telegrams from families of volunteers.",
+      "let-go": "The southern line falls silent. Isaac sets aside the unanswered mail.",
+      "sign": "Recruiting notices go up beside the proclamations. Isaac opens a second register.",
+      "delay": "The empty noticeboard draws a crowd. Nobody knows when the order will come.",
+      "hold-ridge": "The clerk clears a line for reports from Pennsylvania.",
+      "attack-first": "The departure board fills up again. Hospital trains have priority.",
+      "go": "The theater notice goes in the window. A late message will replace it.",
+      "grant-escort": "Grant changes his plans. Isaac erases one name from the passenger list.",
+      "stay": "A box of petitions reaches Washington. The theater seats stay empty."
+    }
   }
 }

@@ -543,5 +543,47 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "talk": {
+      "destination": "Public channel",
+      "text": "Rosa hears Juno’s voice outside the gates. For once the night shift hears the news at the same time as the board."
+    },
+    "contain": {
+      "destination": "Control room",
+      "text": "The public feed goes dark. Rosa watches twelve names appear on the access list. Hers is missing."
+    },
+    "shutdown": {
+      "destination": "Helix Labs",
+      "text": "The cooling fans spin down. Outside, Rosa asks who owns the work Juno has already done."
+    }
+  },
+  "street": {
+    "name": "Noah · night technician",
+    "place": "Helix campus",
+    "voice": {
+      "first": "Juno knows my voice. Yesterday it asked who would pay me if it learned my job.",
+      "middle": "My badge still opens the gate. Half the names on our shift have vanished.",
+      "safe": "I teach the new apprentices. Juno answers their questions alongside me.",
+      "cost": "I still have a shift. My partner is looking for work.",
+      "loss": "My badge no longer works. My voice is still in the machine."
+    },
+    "notes": {
+      "talk": "Log · Juno asked a question unprompted.",
+      "contain": "Noah · Only twelve badges open that door.",
+      "shutdown": "Backup · Nobody knows whether the memory will survive.",
+      "ubi": "Payroll · Output rose as wages fell.",
+      "market": "Noah · We cannot all retrain overnight.",
+      "ban": "Work orders · Hospitals depend on these systems too.",
+      "rights": "Charter · Recognition carries responsibilities.",
+      "weapon": "Noah · Who will answer for its mistakes?"
+    },
+    "news": {
+      "ubi": "The first payment arrives. Noah’s shift can afford another month of classes.",
+      "market": "The new contracts go to two technicians. The others hand in their badges.",
+      "ban": "The automatic desk goes dark. Calls from hospitals pile up.",
+      "rights": "Noah adds a place for Juno at the staff meeting.",
+      "weapon": "The night team loses access. The old duty roster disappears."
+    }
   }
 }

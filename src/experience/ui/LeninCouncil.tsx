@@ -1,3 +1,7 @@
+import { Evidence, ReviewSources } from '../story/FieldNotes';
+import { Coach } from './Coach';
+import { finishLesson } from '../tutorial';
+import { HistoryGauge } from './DispatchScene';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { sound } from '../audio/sound';
@@ -44,10 +48,11 @@ function CouncilSheet({ beat }: { beat: Extract<Beat, { kind: 'explore' | 'choic
         const state = useExperience.getState();
         if (!option || state.beatId !== beat.id) return;
         sound.cue('choose');
-        state.choose(option.effects, option.flags, option.next);
+        state.choose(option.effects, option.flags, option.next, option.id);
     };
     return <section className="lenin-council" aria-label={title} onKeyDown={close}>
         <div ref={panel} className="lenin-panel">
+            {beat.kind==='choice' && <Coach topic={beat.options.some(o=>o.historical) ? 'choice' : 'fictional'}/>}
             {hotspot || option ? <>
                 <p className="lenin-eyebrow">{hotspot?.label ?? title}</p>
                 <h2 ref={heading} tabIndex={-1}>{hotspot?.title ?? option?.label}</h2>
@@ -66,7 +71,7 @@ function CouncilSheet({ beat }: { beat: Extract<Beat, { kind: 'explore' | 'choic
             </> : <>
                 <h2>{title}</h2>
                 <p className="lenin-description">{beat.prompt}</p>
-                <div className={beat.kind === 'explore' ? 'lenin-places' : 'lenin-options'}>
+                {beat.kind==='choice' && <ReviewSources/>}<div className={beat.kind === 'explore' ? 'lenin-places' : 'lenin-options'}>
                     {beat.kind === 'explore' ? beat.hotspots.map((spot) => {
                         const read = visited.includes(spot.id);
                         return <button type="button" id={`lenin-${spot.id}`} key={spot.id}
@@ -84,8 +89,8 @@ function CouncilSheet({ beat }: { beat: Extract<Beat, { kind: 'explore' | 'choic
                         className="lenin-option" onClick={() => setSelected(item.id)}>
                         <span>
                             <strong>{item.label}</strong>
-                            {item.historical && <span className="lenin-historical">{t('ui.historical')}</span>}
-                            <span className="lenin-tradeoff">{item.description}</span>
+                            {item.historical && <span className="lenin-historical">◆ {t('ui.historical')}</span>}
+                            <span className="lenin-tradeoff">{item.description}</span><Evidence option={item.id}/>
                         </span>
                         <span className="lenin-row-end" aria-hidden="true">→</span>
                     </button>)}
@@ -164,10 +169,12 @@ function Outcome({ ending, script }: { ending: EndingDef; script: ExperienceScri
         <div className="lenin-panel">
             <p className="lenin-eyebrow">{t(`ui.marks.${ending.id}`)}</p>
             <h1 ref={first} tabIndex={-1} id="lenin-outcome-title">{ending.title}</h1>
-            {ending.epilogue.map((line) => <p className="lenin-description" key={line.text}>{line.text}</p>)}
+            <HistoryGauge/><Coach topic="ending" paths/>
+                    {ending.epilogue.map((line) => <p className="lenin-description" key={line.text}>{line.text}</p>)}
             <DecisionSummary />
             <button type="button" className="lenin-primary" onClick={() => {
                 const state = useExperience.getState();
+                finishLesson('ending');
                 if (nearest >= 0) state.rewindTo(nearest);
                 else state.reset();
             }}>
@@ -175,7 +182,7 @@ function Outcome({ ending, script }: { ending: EndingDef; script: ExperienceScri
                 <span aria-hidden="true">{nearest >= 0 ? '↶' : '→'}</span>
             </button>
             <details className="lenin-replays">
-                <summary>{t('ui.outcomes')}</summary>
+                <summary onClick={()=>finishLesson('ending')}>{t('ui.outcomes')}</summary>
                 <ul>{script.endings.filter((item) => discovered.includes(item.id)).map((item) => <li key={item.id}>{item.title}</li>)}</ul>
                 {nearest >= 0 && <div className="lenin-replay-links">
                     {checkpoints.slice(0, nearest).map(({ beatId }, i) => {
@@ -195,7 +202,8 @@ export function LeninStory() {
     const phase = useExperience((s) => s.phase);
     const ending = useExperience((s) => s.ending);
     const beat = useCurrentBeat();
-    if (script?.chapterId !== 'lenin-revolution') return null;
+    const dispatchPending=useExperience(s=>s.dispatchPending || (s.phase==='choice' && s.survey) || (s.phase==='ending' && !s.recordOpen));
+    if (dispatchPending || script?.chapterId !== 'lenin-revolution') return null;
     if (phase === 'loading') return <Opening script={script} />;
     if (phase === 'ending' && ending) return <Outcome key={ending.id} ending={ending} script={script} />;
     if (phase === 'cinematic' && beat?.kind === 'cinematic') return <Narration beat={beat} />;

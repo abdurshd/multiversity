@@ -770,5 +770,49 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "unify": {
+      "destination": "Lagos",
+      "text": "One water register for the whole federation. Ngozi looks for her camp on the first page."
+    },
+    "upload": {
+      "destination": "The archive",
+      "text": "Your memories enter the archive. On the other side of the seawall, Ngozi still needs drinking water."
+    },
+    "strike": {
+      "destination": "Lagos",
+      "text": "The vote ends. The water register closes before anyone has taken down Ngozi’s name."
+    }
+  },
+  "street": {
+    "name": "Ayo · archive keeper",
+    "place": "Earth · living archive",
+    "voice": {
+      "first": "I am recording my voice for the people who will inherit this shore.",
+      "middle": "You are hearing a copy of me. Is the well on our old map still there?",
+      "safe": "Someone added my granddaughter’s map. The well is a garden now.",
+      "cost": "The map survives. To hear my family’s voices you need permission.",
+      "loss": "This is the last recording. There is nobody left to answer."
+    },
+    "notes": {
+      "unify": "Register · Camps have no seats yet.",
+      "upload": "Ayo · My archive cannot drink water for us.",
+      "strike": "Forecast · Contact may never come.",
+      "recognize": "Petition · Mars wants its own courts.",
+      "blockade": "Ayo · Every colony depends on shipments.",
+      "consume": "Survey · The planet cannot be rebuilt.",
+      "preserve": "Ayo · Waiting costs another generation.",
+      "join": "Charter · Members accept shared rules.",
+      "refuse": "Ayo · Independence can mean isolation."
+    },
+    "news": {
+      "recognize": "Ayo opens a second archive under Martian law.",
+      "blockade": "No records arrive from Mars. Ayo leaves a blank page.",
+      "consume": "Ayo marks the well as lost. Its coordinates survive.",
+      "preserve": "A team returns to survey the well on foot.",
+      "join": "The first visitor asks for a copy of the old map.",
+      "refuse": "The archive stays local. Ayo closes the visitors’ book."
+    }
   }
 }

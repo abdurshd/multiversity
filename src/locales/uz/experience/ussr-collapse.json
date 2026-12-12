@@ -291,5 +291,50 @@
     "in": "Yaqinlashtirish",
     "out": "Uzoqlashtirish",
     "overview": "Umumiy koʻrinish"
+  },
+  "dispatch": {
+    "consent": {
+      "destination": "Respublikalar",
+      "text": "Javoblar birin-ketin keladi. Respublika temiryoʻldan birga foydalanishga rozi boʻlsa ham, umumiy hukumatga rozi boʻlmasligi mumkin."
+    },
+    "pressure": {
+      "destination": "Moskva",
+      "text": "Moskvadan bitta buyruq keldi. Yuk bekatida esa ikki amaldorning har biri faqat oʻz imzosini haqiqiy deb biladi."
+    }
+  },
+  "street": {
+    "name": "Anton · yuk hisobchisi",
+    "place": "Moskva",
+    "voice": {
+      "first": "Onamning doʻkoni yangi chegaraning narigi tomonida. Kechagi muhr hali oʻtadimi?",
+      "middle": "Vagonga ikkita hisob yozildi, haydovchi esa yoʻq.",
+      "safe": "Onam qoʻngʻiroq qildi. Doʻkon ochiq, javonlari yana toʻla.",
+      "cost": "Onamni koʻrish uchun maoshim ruxsatnomalarga ketadi.",
+      "loss": "Oxirgi yuk chegaradan oʻtmadi. Onam doʻkonni yopdi."
+    },
+    "notes": {
+      "consent": "Imzolar · Har bir respublika javob berishi kerak.",
+      "pressure": "Anton · Haydovchi kimning muhrini qabul qiladi?",
+      "joint": "Yuk xati · Temiryoʻl uch chegaradan oʻtadi.",
+      "local": "Anton · Bizning javonlar ham boʻsh.",
+      "rights": "Shikoyat · Bir fuqaroga ulush berilmadi.",
+      "defer": "Anton · Ruxsatnomamiz keyingi ovozgacha tugaydi.",
+      "sovereign": "Bitim · Savdo siyosiy ittifoqni talab qilmaydi.",
+      "association": "Anton · Bitta jadval boʻlsa, qatnov toʻxtamaydi.",
+      "record": "Arxiv · Dekabr bitimlari saqlangan.",
+      "coordination": "Telefon daftari · Javoblar uchun bitta manzil kerak.",
+      "rival": "Anton · Ikkala idora ham boshliq biz deydi."
+    },
+    "news": {
+      "joint": "Umumiy yuk xati keldi. Haydovchi uni qabul qildi.",
+      "local": "Eng yaqin doʻkonga un yetdi. Keyingi bekatdan yana qoʻngʻiroq qilishdi.",
+      "rights": "Avval rad etilgan talonga muhr bosildi. Fuqaro navbatga qaytdi.",
+      "defer": "Ruxsatnomalar muddati tugadi. Anton bir qator jildni chetga olib qoʻydi.",
+      "sovereign": "Anton eski muhr oʻrniga chegara bitimlari toʻplamini qoʻydi.",
+      "association": "Dispetcherlar umumiy jadval tuzdi. Birinchi yuk mashinalari yoʻlga chiqdi.",
+      "record": "Hujjatlar arxivga oʻtdi. Haydovchilar yangi koʻrsatma kutmoqda.",
+      "coordination": "Bir idoradan javob keldi. Anton kutib turgan yukni joʻnatdi.",
+      "rival": "Ikki idora bir-birining ruxsatnomasini bekor qildi. Perron boʻshab qoldi."
+    }
   }
 }

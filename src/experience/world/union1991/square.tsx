@@ -1,3 +1,6 @@
+import { PavementMarket } from '../StreetLife';
+import { useVisit } from '../../story/visit';
+import { Trolleybus } from '../LivingSets';
 import { useMemo } from 'react';
 import { groundNoise, pavingTexture, softSprite } from '../textures';
 import { box, brass, cream, desk, ink, metalLine, oxblood, page, piece, stone, teal, wood, type Set } from './kit';
@@ -295,6 +298,12 @@ const residents: Citizen[] = [
     { position: [-8.87, .05, 9.06], facing: .57, variant: 17, pose: 'queue' },
 ];
 
+// The line at the counter extends into the square after local supplies run low.
+const waiting: Citizen[] = Array.from({length:8},(_,i)=>({
+    position:[8.31+.78*i,.05,8.48-i*.27+(i%2)*.24], facing:-1.6+(i%3)*.24,
+    variant:21+i, pose:i%3===0?'read':'queue',
+}));
+
 const contacts: Parameters<typeof FloorContacts>[0]['contacts'] = [
     { center: [0, .018, -11], width: 28, length: 4 },
     { center: [8.2, .018, 3.75], width: 5.5, length: 4.25 },
@@ -306,6 +315,8 @@ const contacts: Parameters<typeof FloorContacts>[0]['contacts'] = [
 ];
 
 export function Square({ late, shortage }: { late: boolean; shortage: boolean }) {
+    const visit=useVisit();
+    const line = useMemo(() => shortage ? residents.concat(waiting) : residents, [shortage]);
     const set = useMemo(() => buildSquare(late, shortage), [late, shortage]);
     return <>
         <mesh position={[0, .015, -3.7]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
@@ -318,7 +329,9 @@ export function Square({ late, shortage }: { late: boolean; shortage: boolean })
         </mesh>
         <FloorContacts contacts={contacts} />
         <Batch set={set} />
-        <Citizens people={residents} />
+        {!visit && <Trolleybus late={late}/>}
+        <PavementMarket shortage={shortage} late={late}/>
+        <Citizens key={line.length} people={line} />
         {late && <hemisphereLight args={['#bcd0e2', '#525f57', .44]} />}
         {late && <mesh position={[-5, .017, 10.05]} rotation={[-Math.PI / 2, 0, 0]}>
             <planeGeometry args={[9, 3]} />

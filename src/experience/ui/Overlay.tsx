@@ -1,5 +1,14 @@
+import { Coach } from './Coach';
+import { finishLesson, useLesson } from '../tutorial';
+import { Evidence, FieldNotes, ReviewSources } from '../story/FieldNotes';
+import { useMuster } from '../story/forces';
+import { useVisit } from '../story/visit';
+import { HistoryTrail, HistoryGauge } from './DispatchScene';
+import { TheaterMap } from '../../components/theater/TheaterMap';
+import { Wayfinder } from './Wayfinder';
+import { useStreetBeat } from '../walk/streets';
 /* DOM overlay for the 3D experience: narration, choices, battle HUD, endings. */
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useCurrentBeat, useExperience } from '../store';
@@ -88,8 +97,8 @@ function CinematicOverlay() {
             </button>
             <div className="mv-caption-dock">
                 <button type="button" className="mv-subtitle" key={narrationIndex} onClick={() => advance()}
-                    aria-label={t('cinematic.next')}>
-                    <span className="mv-subtitle-copy">
+                    aria-label={t('cinematic.next')} aria-describedby="mv-current-line">
+                    <span className="mv-subtitle-copy" id="mv-current-line" aria-live="polite">
                         {line.speaker && <span className="mv-kicker">{line.speaker}</span>}
                         <span className="mv-narration">{line.text}</span>
                     </span>
@@ -105,7 +114,7 @@ function CinematicOverlay() {
 // ─── Explore mode ──────────────────────────────────────────────────────────
 function ExploreOverlay() {
     const { t } = useTranslation('components-experience');
-    const beat = useCurrentBeat();
+    const beat = useStreetBeat();
     const activeHotspotId = useExperience((s) => s.activeHotspotId);
     const openHotspot = useExperience((s) => s.openHotspot);
     const choose = useExperience((s) => s.choose);
@@ -232,6 +241,7 @@ function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
     action: string;
     onConfirm: (option: T) => void;
 }) {
+    const { t } = useTranslation('components-experience');
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const setFocus = useExperience((s) => s.setFocus);
     const characters = useExperience((s) => s.script?.characters);
@@ -245,7 +255,10 @@ function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
         <div className="mv-panel mv-decision">
             <header>
                 <p className="mv-kicker">{title}</p>
+                {options.some(o => 'historical' in o) && <HistoryGauge/>}
                 <h2>{prompt}</h2>
+                {options.some(o=>'next' in o) && <ReviewSources/>}
+                {options.some(o=>'next' in o) && <Coach topic={options.some(o=>'historical' in o && o.historical) ? 'choice' : 'fictional'}/>}
             </header>
             <div className="mv-choice-options" style={{ '--option-count': options.length } as CSSProperties}>
                 {options.map((option) => {
@@ -271,9 +284,11 @@ function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
                             <span className="mv-option-head">
                                 <span aria-hidden="true">{option.icon}</span>
                                 <strong>{option.label}</strong>
+                                {'historical' in option && option.historical && <small className="text-teal-200">◆ {t('dispatch.history')}</small>}
                             </span>
                             {who && <span className="mv-option-who">{who.name}</span>}
                             <span className="mv-option-detail">{option.description}</span>
+                            {'next' in option && <Evidence option={option.id}/>}
                         </button>
                     );
                 })}
@@ -322,6 +337,7 @@ function LineStatus({ name, color, side, value }: {
             <span className="mv-line-color" aria-hidden="true" />
             <div>
                 <strong>{name}</strong>
+                <span aria-hidden="true" className="mv-strength"><i style={{ width: `${100 * value}%` }} /></span>
                 <span>{t(`battle.side.${side}`)} · {t(`battle.condition.${condition}`)}</span>
             </div>
         </div>
@@ -329,6 +345,10 @@ function LineStatus({ name, color, side, value }: {
 }
 
 function BattleOverlay() {
+    const chapter = useExperience(s => s.script?.chapterId);
+    const learningMap=useLesson('map');
+    const [stage, setStage] = useState<'map' | 'flight' | 'brief'>('map');
+    const reduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const { t } = useTranslation('components-experience');
     const beat = useCurrentBeat();
     const hud = useBattleHud();
@@ -337,10 +357,32 @@ function BattleOverlay() {
     const finishBattle = useExperience((s) => s.finishBattle);
     const retryBattle = useExperience((s) => s.retryBattle);
     const begin = useRef<HTMLButtonElement>(null);
+    const [showTable, setShowTable] = useState(false);
+    const [reading, setReading] = useState(false);
+    const descend = useCallback(() => {
+        if (reduced) setStage('brief');
+        else {
+            useBattleHud.setState({ descentAt: performance.now() });
+            setStage('flight');
+        }
+    }, [reduced]);
     useEffect(() => {
-        if (hud.intro && hud.ready) begin.current?.focus({ preventScroll: true });
-    }, [hud.intro, hud.ready]);
-    const battle = beat?.kind === 'battle' ? beat.battle : null;
+        if (!hud.intro || !hud.ready) return;
+        if (stage === 'brief') {
+            begin.current?.focus({ preventScroll: true });
+            return;
+        }
+        if (stage === 'flight') {
+            const timer = window.setTimeout(() => setStage('brief'), 2020);
+            return () => window.clearTimeout(timer);
+        }
+        if (reading) return;
+        const timer = window.setTimeout(descend, learningMap ? 10000 : 5200);
+        return () => window.clearTimeout(timer);
+    }, [stage, hud.intro, hud.ready, reading, descend, learningMap]);
+    const original = beat?.kind === 'battle' ? beat.battle : null;
+    const forces=useMuster(original);
+    const battle = forces?.config ?? original;
     const colors = useMemo(() => battle && battleColors(battle), [battle]);
     if (!battle || !colors || beat?.kind !== 'battle') return null;
     const field = battleDeployment(beat);
@@ -380,17 +422,37 @@ function BattleOverlay() {
                     </div>
                 )}
             </div>
-            {!hud.intro && !hud.event && !outcome && !hud.targeting && <details className="mv-battle-mission">
-                <summary>{t('battle.objective_label')}</summary>
+            {!hud.intro && !hud.event && !outcome && !hud.targeting && <details className="mv-battle-mission" onToggle={event => setShowTable(event.currentTarget.open)}>
+                <summary>{t('battle.field')}</summary>
                 <div className="mv-panel mv-mission-card">
                     <p>{battle.objective}</p>
-                    <DeploymentMap battle={battle} field={field} colors={colors} />
+                    {hud.manualView && <button className="mv-primary mb-2 min-h-11" type="button" onClick={event => {
+                        useBattleHud.setState({ manualView: false });
+                        const details = event.currentTarget.closest('details');
+                        if (details) details.open = false;
+                    }}>{t('components-simulation:atlas.follow')}</button>}
+                    {showTable && <DeploymentMap live battle={battle} field={field} colors={colors} />}
                 </div>
             </details>}
 
             {!hud.intro && !hud.event && !outcome && <AbilityBar era={era} icons={icons} />}
 
-            {hud.intro && (
+            {hud.intro && stage !== 'brief' && chapter && (
+                <section className={'mv-map-intro' + (stage === 'flight' ? ' is-flying' : '')}
+                    onPointerDown={() => setReading(true)} onFocus={() => setReading(true)} onWheel={() => setReading(true)}>
+                    <TheaterMap chapter={chapter} battle={battle} colors={colors} />
+                    <header><h2>{battle.name}</h2></header>
+                    <footer>
+                        {stage==='map' && <Coach topic="map"/>}
+                        <span style={{color:colors.player}}>{battle.player.name}</span>
+                        <button type="button" className="mv-primary" disabled={!hud.ready || stage === 'flight'} onClick={()=>{ finishLesson('map'); descend(); }}>
+                            {t('components-simulation:atlas.descend')}
+                        </button>
+                        <span style={{color:colors.enemy}}>{battle.enemy.name}</span>
+                    </footer>
+                </section>
+            )}
+            {hud.intro && stage === 'brief' && (
                 <div className="mv-brief-dock">
                     <section className="mv-panel mv-brief mv-deployment-brief" aria-labelledby="mv-battle-name">
                         <header><h2 id="mv-battle-name">{battle.name}</h2></header>
@@ -399,6 +461,7 @@ function BattleOverlay() {
                                 <div className="mv-brief-mission">
                                     <h3>{t('battle.objective_label')}</h3>
                                     <p className="mv-brief-objective">{battle.objective}</p>
+                                    {!!forces?.delta && <strong>{t('street.reinforcements',{change:(forces.delta>0?'+':'')+forces.delta})}</strong>}
                                 </div>
                                 <DeploymentMap battle={battle} field={field} colors={colors} />
                             </div>
@@ -417,6 +480,7 @@ function BattleOverlay() {
                         <footer>
                             <button ref={begin} type="button" className="mv-primary" disabled={!hud.ready} onClick={() => {
                                 sound.cue('order');
+                                finishLesson('map');
                                 useBattleHud.setState({ intro: false, paused: false });
                             }}>
                                 {!hud.ready ? t('battle.preparing') : t('battle.sound_drums')}
@@ -491,6 +555,7 @@ function AbilityBar({ era, icons }: { era: string; icons: Record<AbilityId, stri
             return;
         }
         if (triggerAbility(sim, id, target)) {
+            finishLesson('orders');
             sound.cue('order');
             const a = sim.abilities;
             useBattleHud.setState({
@@ -535,6 +600,7 @@ function AbilityBar({ era, icons }: { era: string; icons: Record<AbilityId, stri
                     {(order || tactic) && <p className="mv-order-feedback" role="status">
                         {order ? t('battle.order_sent', { order: t(`battle.abilities.${era}${order}.label`) }) : tactic}
                     </p>}
+                    <Coach topic="orders"/>
                     <div className="mv-orders">
                         {ABILITY_ORDER.map((id) => {
                             const cd = abilityCooldowns[id];
@@ -590,10 +656,12 @@ function EndingOverlay() {
                     <span>{t('ending.decision_log')}</span> <strong>{lastChoice.label}</strong>
                 </p>}
                 <div className="mv-epilogue" tabIndex={0}>
+                    <HistoryTrail/>
                     {ending.epilogue.map((line, index) => <p key={index}>{line.text}</p>)}
                 </div>
+                <Coach topic="ending"/>
                 <div className="mv-ending-actions">
-                    <button type="button" className="mv-secondary" aria-haspopup="dialog" onClick={() => record.current?.showModal()}>
+                    <button type="button" className="mv-secondary" aria-haspopup="dialog" onClick={() => { finishLesson('ending');record.current?.showModal(); }}>
                         {t(canRewind ? 'ending.rewind_title' : 'ending.record_title')}
                     </button>
                     {ending.linkedTimelineId ? (
@@ -631,10 +699,15 @@ function EndingVoice() {
 export function ExperienceOverlay({ ready }: { ready: boolean }) {
     const russia = useExperience((s) => s.script?.chapterId === 'russian-empire');
     const lenin = useExperience((s) => s.script?.chapterId === 'lenin-revolution');
+    const battleRunKey = useExperience(s => s.battleRunKey);
     const union = useExperience((s) => s.script?.chapterId === 'ussr-collapse');
     const timur = useExperience((s) => s.script?.chapterId === 'timur-legacy');
     const phase = useExperience((s) => s.phase);
     const beatId = useExperience((s) => s.beatId);
+    const routed = useStreetBeat();
+    const visit = useVisit();
+    const record = useExperience(s=>s.recordOpen);
+    if (visit && !record) return <><SoundDirector ready={ready}/><SoundToggle/><FieldNotes key={visit+beatId}/></>;
     if (union) {
         return (
             <>
@@ -653,10 +726,11 @@ export function ExperienceOverlay({ ready }: { ready: boolean }) {
             {ready && phase !== 'loading' && <PlaceTitle />}
             {!lenin && phase === 'loading' && <StartScreen />}
             {!lenin && phase === 'cinematic' && ready && <CinematicOverlay key={beatId} />}
-            {phase === 'explore' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : timur ? <TimurExplore /> : <ExploreOverlay />)}
+            {phase === 'explore' && <Wayfinder key={beatId} />}
+            {phase === 'explore' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : timur && routed?.kind === 'explore' && !routed.walk ? <TimurExplore /> : <ExploreOverlay />)}
             {phase === 'choice' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : <ChoiceOverlay />)}
-            {phase === 'battle' && <BattleOverlay />}
-            {!lenin && phase === 'ending' && <EndingOverlay key={beatId} />}
+            {phase === 'battle' && <BattleOverlay key={beatId + String(battleRunKey)} />}
+            {!russia && !lenin && phase === 'ending' && <EndingOverlay key={beatId} />}
         </div>
     );
 }

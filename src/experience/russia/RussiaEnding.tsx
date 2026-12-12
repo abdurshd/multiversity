@@ -1,14 +1,17 @@
+import { Coach } from '../ui/Coach';
+import { finishLesson } from '../tutorial';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { ArrowRight, ScrollText } from 'lucide-react';
 import { useExperience } from '../store';
 import { MultiversePanel } from '../ui/GameLayer';
 import { articleFlag, PROPOSALS } from './negotiation';
+import { HistoryGauge } from '../ui/DispatchScene';
 import { useRussiaText } from './text';
 
 export function RussiaEnding() {
     const t = useRussiaText();
     const beatId = useExperience(s => s.beatId);
-    const ending = useExperience(s => s.phase === 'ending' ? s.ending : null);
+    const ending = useExperience(s => s.phase === 'ending' && s.recordOpen ? s.ending : null);
     const script = useExperience(s => s.script);
     const flags = useExperience(s => s.flags);
     const reset = useExperience(s => s.reset);
@@ -34,6 +37,7 @@ export function RussiaEnding() {
         <div className="russia-ending-sheet russia-sheet">
             <div className="russia-ending-copy">
                 <h1 id="russia-ending-heading" ref={heading} tabIndex={-1}>{ending.title}</h1>
+                <HistoryGauge/><Coach topic="ending"/>
                 <p className="russia-ending-subtitle">{ending.subtitle}</p>
                 {ending.epilogue.map((line, index) => <p key={index}>{line.text}</p>)}
                 {terms.length > 0 && <div className="russia-terms">
@@ -42,7 +46,7 @@ export function RussiaEnding() {
                 </div>}
             </div>
             <div className="russia-actions russia-panel-actions">
-                <button className="russia-quiet" type="button" aria-haspopup="dialog" onClick={() => record.current?.showModal()}><ScrollText /> {t.worlds}</button>
+                <button className="russia-quiet" type="button" aria-haspopup="dialog" onClick={()=>{finishLesson('ending');record.current?.showModal();}}><ScrollText /> {t.worlds}</button>
                 <button className="russia-primary" type="button" onClick={reset}>{t.replay} <ArrowRight /></button>
             </div>
         </div>

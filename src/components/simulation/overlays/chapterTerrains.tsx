@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { CampaignTerrainRenderProps } from '../GenericCampaign3DView';
 
@@ -19,11 +20,16 @@ const MapShapeMesh: React.FC<{
       }
     });
     shape.closePath();
-    return new THREE.ShapeGeometry(shape, 80);
+    return new THREE.ExtrudeGeometry(shape, {
+      depth: 0.22, bevelThickness: 0.025, bevelSize: 0.035, bevelSegments: 1,
+    }).translate(0, 0, -0.245);
   }, [points]);
 
   return (
-    <mesh geometry={geometry} rotation={[-Math.PI / 2, 0, 0]} position={[0, positionY, 0]}>
+    <group>
+    <Line points={[...points, points[0]].map(([x, y]) => [x, positionY + 0.025, -y])}
+      color="#b4d6db" lineWidth={1.2} transparent opacity={opacity * 0.65} />
+    <mesh receiveShadow geometry={geometry} rotation={[-Math.PI / 2, 0, 0]} position={[0, positionY, 0]}>
       <meshStandardMaterial
         color={color}
         emissive={emissive}
@@ -33,6 +39,7 @@ const MapShapeMesh: React.FC<{
         side={THREE.DoubleSide}
       />
     </mesh>
+    </group>
   );
 };
 
@@ -43,12 +50,33 @@ const RidgeStrip: React.FC<{
   width?: number;
   height?: number;
   color?: string;
-}> = ({ position, rotationY, length, width = 0.38, height = 0.3, color = '#64748b' }) => (
-  <mesh position={position} rotation={[0, rotationY, 0]}>
-    <boxGeometry args={[length, height, width]} />
-    <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.09} />
-  </mesh>
-);
+}> = ({ position, rotationY, length, width = 0.38, height = 0.3, color = '#64748b' }) => {
+  const geometry = useMemo(() => {
+    const steps = Math.ceil(length * 4);
+    const vertices: number[] = [];
+    const indices: number[] = [];
+    for (let i = 0; i <= steps; i++) {
+      const x = length * (i / steps - 0.5);
+      const envelope = Math.sin(Math.PI * i / steps);
+      const crest = height * (0.82 + Math.sin(i * 2.8) * 0.39) * envelope;
+      const z = width * Math.sin(i * 1.4) * 0.28;
+      vertices.push(x, -height, z - width, x, crest, z, x, -height, z + width);
+      if (i === 0) continue;
+      for (let j = 0; j < 2; j++) {
+        const k = (i - 1) * 3 + j;
+        indices.push(k, k + 1, k + 3, k + 1, k + 4, k + 3);
+      }
+    }
+    const ridge = new THREE.BufferGeometry();
+    ridge.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+    ridge.setIndex(indices);
+    ridge.computeVertexNormals();
+    return ridge;
+  }, [length, height, width]);
+  return <mesh position={position} rotation={[0, rotationY, 0]} geometry={geometry} castShadow receiveShadow>
+    <meshStandardMaterial color={color} flatShading roughness={0.9} />
+  </mesh>;
+};
 
 export const CivilWarUSATerrain: React.FC<CampaignTerrainRenderProps> = ({ state }) => {
   const coast: [number, number][] = [

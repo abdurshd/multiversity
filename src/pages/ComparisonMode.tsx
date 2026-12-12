@@ -1,7 +1,9 @@
+import { BranchRibbon } from '../components/timeline/BranchRibbon';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, ChevronDown, GitBranch, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
+import { eventDate } from '../components/timeline/eventDate';
 import EventTrack from '../components/timeline/EventTrack';
 import { allChapters } from '../data';
 import { loadChapterTranslations } from '../i18n';
@@ -22,7 +24,8 @@ export default function ComparisonMode() {
   const preselected = params.get('timeline');
   const [selection, setSelection] = useState<string[]>(() => branches.some(({ key }) => key === preselected) && preselected ? [preselected] : []);
   const [pickerOpen, setPickerOpen] = useState(true);
-  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState({ language, text: '' });
+  const search = filter.language === language ? filter.text : '';
   const [mode, setMode] = useState<'events' | 'graph'>('events');
   const [activePoint, setActivePoint] = useState<{ branch: string; year: number } | null>(null);
   const [loadedLanguage, setLoadedLanguage] = useState('');
@@ -55,13 +58,15 @@ export default function ComparisonMode() {
   const query = search.trim().toLocaleLowerCase(language);
   const eventEntries = selected.flatMap((branch, lane) => branch.timeline.keyEvents.map((event) => ({ branch, event, lane })));
   const years = [...new Set(eventEntries.map(({ event }) => event.year))].sort((a, b) => a - b);
+  const featured = selected[0]?.chapter ?? branches[0].chapter;
   const start = years[0];
   const end = years[years.length - 1];
   const pointBranch = selected.find(({ key }) => key === activePoint?.branch);
-  const pointEvents = pointBranch?.timeline.keyEvents.filter(({ year }) => year === activePoint?.year) ?? [];
+  const pointEvents = eventEntries.filter(({ event }) => event.year === activePoint?.year);
   const formatYear = (year: number) => year.toLocaleString(language, { useGrouping: Math.abs(year) >= 10000 });
 
   const toggle = (key: string) => {
+    if (activePoint?.branch === key) setActivePoint(null);
     setSelection((previous) => previous.includes(key) ? previous.filter((item) => item !== key) : [...previous, key]);
   };
 
@@ -83,6 +88,12 @@ export default function ComparisonMode() {
           </div>
           <GitBranch aria-hidden="true" className="hidden size-20 shrink-0 text-sky-300/70 sm:block" strokeWidth={1} />
         </div>
+        {ready && pickerOpen && <div className="mx-auto -mt-7 max-w-6xl px-4 pb-6 sm:px-6">
+          <h2 className="font-semibold text-sky-200">{t('picker.title')} · {t('pages-chapters-list:chapters.'+featured.id.replace(/-/g,'_')+'.title',{defaultValue:featured.title})}</h2>
+          <BranchRibbon fork stops={branches.filter(b=>b.chapter===featured).map(branch=>({
+            id:branch.key, active:selection.includes(branch.key), year:branch.timeline.divergenceYear, title:translateBranch(branch).title
+          }))} select={toggle}/>
+        </div>}
       </header>
 
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
@@ -98,7 +109,7 @@ export default function ComparisonMode() {
                   type="search"
                   placeholder={t('picker.search')}
                   value={search}
-                  onChange={(event) => { setSearch(event.target.value); options.current?.scrollTo({ top: 0 }); }}
+                  onChange={(event) => { setFilter({ language, text: event.target.value }); options.current?.scrollTo({ top: 0 }); }}
                   className="min-h-12 w-full rounded-xl border border-slate-600 bg-slate-950 py-2 pl-11 pr-3 text-base text-white outline-none placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-sky-300"
                 />
               </label>
@@ -111,7 +122,11 @@ export default function ComparisonMode() {
                     .some((value) => value.toLocaleLowerCase(language).includes(query));
                 }).map((branch) => {
                   const localized = translateBranch(branch);
-                  const checked = selection.includes(branch.key);
+                  const lane = selection.indexOf(branch.key);
+                  const checked = lane !== -1;
+                  const dates = [...new Set(branch.timeline.keyEvents.map(e => e.year))];
+                  const first = Math.min(branch.timeline.divergenceYear, ...dates);
+                  const span = Math.max(1, Math.max(...dates) - first);
                   return (
                     <li key={branch.key}>
                       <button
@@ -120,6 +135,13 @@ export default function ComparisonMode() {
                         onClick={() => toggle(branch.key)}
                         className="flex min-h-[4rem] w-full items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-left transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-sky-300 aria-pressed:border-sky-700 aria-pressed:bg-sky-950"
                       >
+                        <svg aria-hidden="true" viewBox="0 0 84 44" className="hidden w-20 shrink-0 rounded-lg bg-slate-950 sm:block"
+                          color={checked ? laneColors[lane % laneColors.length] : '#94a3b8'}>
+                          <path d="M5 31H79" stroke="#475569" strokeDasharray="3 3" />
+                          <path d="M5 31Q14 31 16 22T26 13H79" fill="none" stroke="currentColor" />
+                          <circle cx="7" cy="31" r="3" fill="#fbbf24" />
+                          {dates.map(year => <circle key={year} cx={27 + 50 * (year - first) / span} cy="13" r="2.6" fill="currentColor" />)}
+                        </svg>
                         <span className="min-w-0 flex-1">
                           <span className="block break-words font-semibold text-white">{localized.title}</span>
                           <span className="mt-0.5 block text-sm text-slate-300">{localized.chapter} · {formatYear(branch.timeline.divergenceYear)}</span>
@@ -177,7 +199,7 @@ export default function ComparisonMode() {
                 return (
                   <li key={branch.key} className="flex items-start gap-2 rounded-xl border border-slate-700 bg-slate-950 p-2 pl-3" style={{ borderInlineStart: `3px solid ${laneColors[lane % laneColors.length]}` }}>
                     <div className="min-w-0 flex-1 py-1">
-                      <Link to={`/timeline/${branch.key}`} className="inline-flex items-start gap-1 rounded text-sm font-semibold text-slate-100 hover:text-sky-200 focus-visible:outline-2 focus-visible:outline-sky-300">
+                      <Link to={`/timeline/${branch.key}`} className="inline-flex min-h-11 items-center gap-1 rounded text-sm font-semibold text-slate-100 hover:text-sky-200 focus-visible:outline-2 focus-visible:outline-sky-300">
                         <span className="break-words">{localized.title}</span><ArrowUpRight aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-sky-300" />
                       </Link>
                       <p className="mt-1 text-xs text-slate-300">{localized.chapter} · {t('results.event_count', { count: branch.timeline.keyEvents.length })}</p>
@@ -193,7 +215,7 @@ export default function ComparisonMode() {
                           else (edit.current ?? results.current)?.focus();
                         });
                       }}
-                      className="grid size-10 shrink-0 place-items-center rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-300"
+                      className="grid size-11 shrink-0 place-items-center rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-300"
                     >
                       <X aria-hidden="true" className="size-4" />
                     </button>
@@ -206,7 +228,7 @@ export default function ComparisonMode() {
               <div className="mt-6">
                 <div className="inline-flex gap-1 rounded-xl border border-slate-700 bg-slate-950 p-1">
                   {(['events', 'graph'] as const).map((value) => (
-                    <button key={value} type="button" aria-pressed={mode === value} onClick={() => setMode(value)} className="min-h-10 rounded-lg px-4 text-sm font-semibold text-slate-300 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-300 aria-pressed:bg-slate-700 aria-pressed:text-white">
+                    <button key={value} type="button" aria-pressed={mode === value} onClick={() => setMode(value)} className="min-h-11 rounded-lg px-4 text-sm font-semibold text-slate-300 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-300 aria-pressed:bg-slate-700 aria-pressed:text-white">
                       {t(`results.${value}`)}
                     </button>
                   ))}
@@ -223,7 +245,7 @@ export default function ComparisonMode() {
                               <details key={`${branch.key}/${event.id}`} className="group rounded-xl border border-slate-700 bg-slate-950 open:border-slate-500" style={{ borderInlineStart: `3px solid ${laneColors[lane % laneColors.length]}` }}>
                                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-3 py-2 focus-visible:outline-2 focus-visible:outline-sky-300">
                                   <span>
-                                    <span className="block text-xs text-slate-300">{translateBranch(branch).title}</span>
+                                    <span className="block text-xs text-slate-300">{translateBranch(branch).title}{event.month && ` · ${eventDate(event, language)}`}</span>
                                     <span className="mt-1 block font-semibold text-white">{localized.title}</span>
                                   </span>
                                   <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-sky-200 group-open:rotate-180" />
@@ -251,22 +273,23 @@ export default function ComparisonMode() {
                             start={start}
                             end={end}
                             color={color}
-                            activeYear={activePoint?.branch === branch.key ? activePoint.year : null}
+                            activeYear={activePoint?.year ?? null}
                             onSelect={(year) => setActivePoint({ branch: branch.key, year })}
                           />
                         </div>
                       );
                     })}
-                    <div className="flex justify-between px-[7%] text-sm tabular-nums text-slate-300">
+                    <div className="flex justify-between px-10 text-sm tabular-nums text-slate-300">
                       <span>{start === undefined ? '' : formatYear(start)}</span>
                       {end !== undefined && end !== start && <span>{formatYear(end)}</span>}
                     </div>
                     {pointBranch && activePoint && (
                       <div aria-live="polite" className="mt-4 space-y-3 rounded-xl border border-slate-700 bg-slate-900 p-3">
-                        <h3 className="text-sm font-semibold text-sky-200">{translateBranch(pointBranch).title} · {formatYear(activePoint.year)}</h3>
-                        {pointEvents.map((event) => {
-                          const localized = eventDetail(pointBranch, event);
-                          return <div key={event.id}><p className="font-semibold text-white">{localized.title}</p><p className="mt-1 text-sm leading-relaxed text-slate-300">{localized.description}</p></div>;
+                        <h3 className="text-sm font-semibold text-sky-200">{formatYear(activePoint.year)}</h3>
+                        {pointEvents.map(({ branch, event, lane }) => {
+                          const localized = eventDetail(branch, event);
+                          return <div key={`${branch.key}/${event.id}`} className="border-l-2 pl-3" style={{ borderColor: laneColors[lane % laneColors.length] }}>
+                            <span className="text-sm text-slate-300">{translateBranch(branch).title}</span><p className="font-semibold text-white">{localized.title}</p><p className="mt-1 text-sm leading-relaxed text-slate-300">{localized.description}</p></div>;
                         })}
                       </div>
                     )}

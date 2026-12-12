@@ -1,5 +1,4 @@
 import { useMemo, useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '../../types';
 import { mulberry32 } from '../parts';
@@ -131,21 +130,4 @@ export function AntietamCreek() {
         </mesh>
         <Blocks pieces={stones} shadows={false} />
     </group>;
-}
-
-/** Sets the opening pose once, leaving the shared orbit controls in charge afterwards. */
-export function FieldOpeningCamera({ id }: { id: string }) {
-    const initialized = useRef(false);
-    const portrait = useThree(s => s.size.width < s.size.height);
-    const attack = id.includes('attack');
-    const antietam = id === 'antietam-battle';
-    useFrame(({ camera }) => {
-        if (initialized.current) return;
-        initialized.current = true;
-        if (antietam) camera.position.set(portrait ? 18 : -31, portrait ? 84 : 58, portrait ? 89 : 96);
-        else if (attack) camera.position.set(portrait ? 12 : -52, portrait ? 87 : 57, portrait ? 87 : 87);
-        else camera.position.set(portrait ? 24 : 43, portrait ? 91 : 58, portrait ? 97 : 106);
-        camera.lookAt(0, 1.5, 0);
-    });
-    return null;
 }

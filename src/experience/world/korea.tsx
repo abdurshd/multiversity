@@ -48,10 +48,11 @@ function useStagingBeat() {
     });
 }
 
-export function Seoul1945() {
+export function Seoul1945({visiting=false}:{visiting?:boolean}) {
     const beat = useStagingBeat();
     const briefing = ['division', 'truman', 'nuke-choice', 'atomic', 'macarthur-fired'].includes(beat);
     const crossing = useExperience(s => s.beatId === 'division' && s.narrationIndex === 2);
+    if(visiting)return <LiberationStreet beat="explore-seoul"/>;
     if (crossing) return <DivisionCrossing />;
     return <>
         {briefing ? <Briefing beat={beat} /> : <LiberationStreet beat={beat || 'intro'} />}

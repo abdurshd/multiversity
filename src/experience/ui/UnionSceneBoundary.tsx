@@ -1,4 +1,4 @@
-import { Component, useState, type ReactNode } from 'react';
+import { Component, useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { canRenderUnion3D } from './unionWebGL';
 
@@ -15,10 +15,14 @@ function SupportedScene({ children, fallback }: { children: ReactNode; fallback:
 }
 
 /** Opt in only this chapter. A renderer failure must not unmount the decision UI. */
-export function UnionSceneBoundary({ enabled, children }: { enabled: boolean; children: ReactNode }) {
-    const { t } = useTranslation('experience-ussr-collapse');
+function WithoutRenderer({ready}:{ready:()=>void}) {
+    const {t}=useTranslation('experience-ussr-collapse');
+    useEffect(ready,[ready]);
+    return <p className="union-webgl-notice" role="status">{t('ui.fallback')}</p>;
+}
+export function UnionSceneBoundary({ enabled, children, ready }: { enabled: boolean; children: ReactNode; ready:()=>void }) {
     if (!enabled) return <>{children}</>;
-    return <SupportedScene fallback={<p className="union-webgl-notice" role="status">{t('ui.fallback')}</p>}>
+    return <SupportedScene fallback={<WithoutRenderer ready={ready}/>}>
         {children}
     </SupportedScene>;
 }

@@ -4,7 +4,9 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useExperience } from '../store';
-import type { CharacterDef, ExploreBeat } from '../types';
+import { finishLesson } from '../tutorial';
+import { walkRoute } from './route';
+import type { CharacterDef, ExploreBeat, FieldPoint } from '../types';
 import { HeroCharacter, type FigureMotion } from '../world/HeroCharacter';
 import { useWalkHud, walker, walkTo } from './walkState';
 
@@ -20,12 +22,14 @@ const KEYS: Record<string, [number, number]> = {
 export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterDef }) {
     const zone = beat.walk!;
     const root = useRef<THREE.Group>(null);
+    const trail = useRef<THREE.InstancedMesh>(null);
     const ring = useRef<THREE.Mesh>(null);
     const motion = useRef<FigureMotion>({ speed: 0 });
     const held = useRef(new Set<string>());
     const heading = useRef(zone.facing ?? 0);
-    const stuck = useRef(0);
-    const scratch = useMemo(() => ({ forward: new THREE.Vector3(), step: new THREE.Vector3() }), []);
+    const planned = useRef<THREE.Vector3 | null>(null);
+    const route = useRef<FieldPoint[]>([]);
+    const scratch = useMemo(() => ({ matrix: new THREE.Matrix4(), forward: new THREE.Vector3(), step: new THREE.Vector3() }), []);
     const placement = useMemo(() => ({ id: def.id, position: zone.start, facing: zone.facing ?? 0 }), [def.id, zone]);
 
     useEffect(() => {
@@ -65,6 +69,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         const { forward, step } = scratch;
         step.set(0, 0, 0);
 
+        let stride = SPEED * dt;
         if (!open) {
             let kx = 0;
             let kz = 0;
@@ -81,27 +86,33 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 forward.normalize();
                 step.set(forward.x * kz - forward.z * kx, 0, forward.z * kz + forward.x * kx).normalize();
             } else if (walker.goal) {
-                step.copy(walker.goal).sub(position).setY(0);
-                const left = step.length();
-                const stopAt = walker.goalHotspot ? REACH : 0.6;
-                if (left <= stopAt) {
+                const goal = walker.goal;
+                if (planned.current !== goal) {
+                    planned.current = goal;
+                    route.current = walkRoute(zone, [position.x, position.z], [goal.x, goal.z],
+                        walker.goalHotspot ? REACH - .4 : .4);
+                }
+                const path = route.current;
+                while (path.length && Math.hypot(path[0][0] - position.x, path[0][1] - position.z) < .1) path.shift();
+                if (path.length) {
+                    step.set(path[0][0] - position.x, 0, path[0][1] - position.z);
+                    stride = Math.min(stride, step.length());
+                    step.normalize();
+                } else {
                     const id = walker.goalHotspot;
                     walker.goal = null;
                     walker.goalHotspot = null;
-                    step.set(0, 0, 0);
-                    if (id) {
+                    if (id && Math.hypot(position.x - goal.x, position.z - goal.z) <= REACH) {
                         state.visitHotspot(id);
                         state.openHotspot(id);
                     }
-                } else step.divideScalar(left);
+                }
             }
         }
 
         const moving = step.lengthSq() > 0;
         if (moving) {
-            const fromX = position.x;
-            const fromZ = position.z;
-            position.addScaledVector(step, SPEED * dt);
+            position.addScaledVector(step, stride);
             const [minX, maxX, minZ, maxZ] = zone.bounds;
             position.x = THREE.MathUtils.clamp(position.x, minX, maxX);
             position.z = THREE.MathUtils.clamp(position.z, minZ, maxZ);
@@ -114,23 +125,13 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                     position.z = bz + (dz / gap) * radius;
                 }
             }
-            // a wall or a prop is in the way of a clicked destination: count that as arriving
-            const made = Math.hypot(position.x - fromX, position.z - fromZ);
-            stuck.current = walker.goal && made < SPEED * dt * 0.3 ? stuck.current + dt : 0;
-            if (walker.goal && stuck.current > 0.35) {
-                const id = walker.goalHotspot;
-                walker.goal = null;
-                walker.goalHotspot = null;
-                stuck.current = 0;
-                if (id) {
-                    state.visitHotspot(id);
-                    state.openHotspot(id);
-                }
-            }
             let turn = Math.atan2(step.x, step.z) - heading.current;
             turn = Math.atan2(Math.sin(turn), Math.cos(turn));
             heading.current += turn * (1 - Math.exp(-dt * 12));
-            useWalkHud.getState().setMoved(true);
+            if (!useWalkHud.getState().moved) {
+                finishLesson('walk');
+                useWalkHud.getState().setMoved(true);
+            }
         }
         motion.current.speed = moving ? SPEED : 0;
 
@@ -140,7 +141,28 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         }
         if (ring.current) {
             ring.current.visible = !!walker.goal;
-            if (walker.goal) ring.current.position.set(walker.goal.x, 0.25, walker.goal.z);
+            if (walker.goal) ring.current.position.set(walker.goal.x, 0.32, walker.goal.z);
+        }
+        if (trail.current) {
+            const path = trail.current;
+            path.count = 0;
+            if (walker.goal) {
+                let x = position.x, z = position.z, offset = 1.8;
+                const spacing = Math.max(2.2, position.distanceTo(walker.goal) / 24);
+                for (const [tx, tz] of route.current) {
+                    const length = Math.hypot(tx - x, tz - z);
+                    while (offset < length && path.count < 28) {
+                        const { matrix } = scratch;
+                        matrix.makeTranslation(x + (tx - x) * offset / length, .32, z + (tz - z) * offset / length);
+                        path.setMatrixAt(path.count++, matrix);
+                        offset += spacing;
+                    }
+                    x = tx;
+                    z = tz;
+                    offset -= length;
+                }
+                path.instanceMatrix.needsUpdate = true;
+            }
         }
 
         let nearId: string | null = null;
@@ -157,7 +179,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
 
     return (
         <>
-            <HeroCharacter def={def} placement={placement} scale={2.49} motion={motion} rootRef={root} nameplate={false} />
+            <HeroCharacter def={def} placement={placement} scale={def.id === 'witness' ? 1.55 : 2.49} motion={motion} rootRef={root} nameplate={false} />
             {/* invisible floor that takes clicks and taps: go there */}
             <mesh
                 rotation={[-Math.PI / 2, 0, 0]}
@@ -172,6 +194,10 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 <planeGeometry args={[zone.bounds[1] - zone.bounds[0] + 8, zone.bounds[3] - zone.bounds[2] + 8]} />
                 <meshBasicMaterial />
             </mesh>
+            <instancedMesh ref={trail} args={[undefined, undefined, 28]} frustumCulled={false}>
+                <octahedronGeometry args={[.29, 0]} />
+                <meshBasicMaterial color="#ffdc8a" toneMapped={false} />
+            </instancedMesh>
             <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]} visible={false}>
                 <ringGeometry args={[0.9, 1.3, 28]} />
                 <meshBasicMaterial color="#ffe2a3" transparent opacity={0.85} depthWrite={false} />

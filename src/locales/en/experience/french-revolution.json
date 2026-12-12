@@ -733,5 +733,55 @@
         }
       }
     }
+  },
+  "dispatch": {
+    "storm": {
+      "destination": "Bastille",
+      "text": "The bread queue spills into the street. The governor sees the crowd approaching and closes the gates."
+    },
+    "parley": {
+      "destination": "The governor",
+      "text": "A delegation approaches the gate. Back at the bakery the queue is still growing."
+    }
+  },
+  "street": {
+    "place": "Paris",
+    "name": "Luc · baker",
+    "voice": {
+      "first": "I used to weigh the bread. Now I count the children outside before I cut the first loaf.",
+      "middle": "My apprentice signed a petition. Should I put his name on the work list where the guards can read it?",
+      "safe": "My apprentice has his own key now. When we open both ovens, the last child in line gets warm bread.",
+      "cost": "A requisition took half the flour. My apprentice left with the wagons. I am saving his apron.",
+      "loss": "They sealed the oven door. My apprentice never came back for his wages.",
+      "varennes-choice": "They stopped a royal carriage. The flour cart behind it never arrived. I have one sack left.",
+      "kings-trial": "My apprentice went to hear the trial. He came back asking if a baker could ever get a hearing like that.",
+      "brumaire-choice": "A soldier has paid for tomorrow’s bread in advance. If I take his money, the school gets no delivery."
+    },
+    "notes": {
+      "storm": "Flour ledger · One more day of waiting means another morning without bread.",
+      "parley": "Luc · My apprentice is at the gate. Give the messengers time to return.",
+      "arrest": "Petition · The king tried to leave. Can his word still bind him?",
+      "restore": "Luc · Some customers want the constitution and the king together.",
+      "let-pass": "Carriage papers · Across the frontier the royal family could appeal to foreign courts.",
+      "execute": "Trial record · A living king could rally the enemies of the republic.",
+      "exile": "Luc · Killing him will not make the bread cheaper.",
+      "purge": "Neighborhood list · A hungry neighbor has been reported for hoarding.",
+      "danton": "Luc · Mercy might bring my apprentice home. It might put us both on the next list.",
+      "thermidor": "Empty sacks · Every week of waiting costs another delivery.",
+      "coup": "Supply book · The army promises regular deliveries in return for priority.",
+      "refuse": "Luc · We can dismiss a deputy at the next election. Can we dismiss a general?"
+    },
+    "news": {
+      "arrest": "A petition replaces the royal notice. The crowd moves toward the assembly.",
+      "restore": "Luc reopens the counter. Royalists and patriots stand in the same queue.",
+      "let-pass": "The carriage has gone. A border inspection holds up the flour.",
+      "execute": "Paris shuts its shops. Luc takes the names off the door.",
+      "exile": "The petitioners come back to collect their bread.",
+      "purge": "The apprentice’s name is missing from the work list.",
+      "danton": "The apprentice comes back to light the second oven.",
+      "thermidor": "The shutters rise slowly. People check the list before joining the queue.",
+      "coup": "The next delivery goes to the army. The bakery gets what remains.",
+      "refuse": "The neighborhood council takes charge of distribution."
+    }
   }
 }

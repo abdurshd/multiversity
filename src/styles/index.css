@@ -358,8 +358,8 @@ body {
 .mv-battle-mission summary::after { content: '▾'; color: var(--mv-gold); }
 .mv-battle-mission[open] summary::after { content: '▴'; }
 .mv-mission-card {
-  width: min(100%, 300px);
-  max-height: min(53dvh, 380px);
+  width: 100%;
+  max-height: 60dvh;
   overflow: auto;
   margin-inline: auto;
   margin-top: 6px;
@@ -406,8 +406,8 @@ body {
 .mv-brief p, .mv-target p { color: var(--mv-muted); font-size: 13px; line-height: 1.35; }
 .mv-deployment-brief {
   grid-template-rows: auto minmax(0, 1fr) auto;
-  width: min(100%, 790px);
-  max-height: min(73dvh, calc(100dvh - var(--mv-top) - var(--mv-bottom) - 56px));
+  width: min(100%, 980px);
+  max-height: min(86dvh, calc(100dvh - var(--mv-top) - var(--mv-bottom) - 56px));
   gap: 0;
   padding: 0;
   overflow: hidden;
@@ -419,7 +419,7 @@ body {
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
-.mv-brief-overview { display: grid; grid-template-columns: 1fr minmax(0, 0.86fr); gap: 18px; }
+.mv-brief-overview { display: grid; grid-template-columns: minmax(0, .66fr) minmax(0, 1fr); gap: 18px; }
 .mv-brief-mission h3 { margin-bottom: 5px; color: var(--mv-gold); font-size: 13px; font-weight: 680; }
 .mv-brief .mv-brief-mission p { font-size: clamp(13px, 1.7vw, 16px); line-height: 1.44; }
 .mv-deployment-brief footer { display: flex; justify-content: flex-end; padding: 9px 18px; border-top: 1px solid var(--mv-border); }
@@ -443,8 +443,17 @@ body {
   background: #182628;
   color: #f5efdf;
 }
-.mv-deployment svg { display: block; width: 100%; height: clamp(86px, 16dvh, 128px); background: #303f35; }
-.mv-map-contour { fill: none; stroke: #a6b38b; stroke-width: 1.2; opacity: 0.23; }
+.mv-atlas { position: relative; overflow: hidden; background: #303f35; }
+.mv-atlas canvas, .mv-atlas svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mv-atlas canvas { filter: contrast(1.12); }
+.mv-line > div { flex: 1; }
+.mv-strength { height: 3px; background: #ffffff21; border-radius: 2px; overflow: hidden; }
+.mv-strength i { display: block; height: 100%; background: var(--army-color); }
+@media (prefers-reduced-motion: no-preference) {
+  .mv-map-route { animation: mv-advance 1s linear infinite; }
+  .mv-strength i { transition: width .2s linear; }
+}
+@keyframes mv-advance { to { stroke-dashoffset: -15; } }
 .mv-map-landmark { fill: none; stroke: #dcc38d; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 [data-terrain="river"] .mv-map-landmark { stroke: #80bcc6; stroke-width: 9; }
 [data-terrain="ridge"] .mv-map-landmark { stroke: #a8b67e; stroke-width: 8; }
@@ -452,8 +461,8 @@ body {
 [data-terrain="trench"] .mv-map-landmark { stroke: #b89a79; stroke-dasharray: 7 3; }
 [data-terrain="minefield"] .mv-map-landmark { stroke: #d7a36a; stroke-dasharray: 1 6; }
 [data-terrain="beach"] .mv-map-landmark { stroke: #b9c6ab; stroke-width: 6; }
-.mv-map-route { fill: none; stroke-width: 2.75; stroke-dasharray: 4.5 3; stroke-linecap: round; }
-.mv-map-unit { stroke: #14211f; stroke-width: 1.65; }
+.mv-map-route { fill: none; stroke-width: 2; stroke-dasharray: 4.5 3; stroke-linecap: round; }
+
 .mv-map-pin-ring { fill: #16221eda; stroke: #ffe4a0; stroke-width: 1.2; }
 .mv-map-pin { fill: #ffe4a0; }
 .mv-deployment figcaption {
@@ -861,4 +870,111 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .mv-subtitle, .mv-interact, .mv-walk-hint { animation: none; }
   .mv-place-card { animation-duration: 4200ms; animation-timing-function: step-end; }
+}
+
+.mv-wayfinder {
+  position: absolute;
+  z-index: 36;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: calc(var(--mv-bottom) + 86px);
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  pointer-events: none !important;
+}
+.mv-wayfinder :is(button, summary) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid #abb8c65c;
+  border-radius: 9px;
+  background: #10202cec;
+  color: #fff3da;
+  font-size: 13px;
+  cursor: pointer;
+  pointer-events: auto;
+  text-align: start;
+}
+.mv-wayfinder svg { flex: none; }
+.mv-wayfinder details > div {
+  position: absolute;
+  left: 0;
+  bottom: 50px;
+  overflow: auto;
+  max-height: 46dvh;
+  width: min(310px, 89vw);
+  background: #12222e;
+  padding: 5px;
+  border-radius: 12px;
+  pointer-events: auto;
+}
+.mv-wayfinder details button { width: 100%; border-color: transparent; color: #d3ebf6; }
+.mv-wayfinder button[data-next=true] { color: #ffd285; }
+.mv-wayfinder :is(button, summary):is(:hover, :focus-visible) { background: #354e5c; }
+.mv-wayfinder summary::-webkit-details-marker { display: none; }
+.mv-place-label, .mv-goal-jump { min-height: 44px; white-space: normal; }
+.mv-experience:has(.experience-explore-bar, .timur-discovery) .mv-wayfinder { top: 26%; bottom: auto; }
+
+@media (prefers-reduced-motion:no-preference) {
+  .mv-ribbon-line { animation:mv-flow 12s linear infinite; }
+  @keyframes mv-flow { to { stroke-dashoffset:-100 } }
+}
+
+.mv-preparing {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; z-index:34;
+  display:grid; gap:12px; width:min(430px,91vw); padding:22px; background:#0b182af0;
+  color:#e7edf5; border:1px solid #e6ca9266; border-radius:16px; overflow-wrap:anywhere;
+}
+.mv-preparing strong { font:600 24px/1.18 Georgia,serif; color:#fff1cf; }
+.mv-preparing progress { height:6px; }
+.mv-experience :is(button,summary,.mv-primary,.mv-secondary) { min-height:44px; }
+.mv-experience summary:focus-visible { outline:2px solid #7dd3fc; outline-offset:2px; }
+.mv-experience :is(button,p,h1,h2,h3), main :is(button,a,h1,h2,h3) { overflow-wrap:anywhere; }
+@media (max-height:430px) { .mv-preparing { gap:5px; padding:12px; font-size:14px; } }
+.mv-experience:has(.mv-render-fallback) .mv-preparing { display:none; }
+.mv-render-fallback { display:flex; background:#0b1526ec; padding:16px; border-radius:12px; width:min(92vw,430px); flex-direction:column; gap:12px; text-align:center; }
+
+.mv-experience .mv-coach {
+  display:block; width:fit-content; max-width:min(94vw,560px); margin:6px auto; padding:7px 12px;
+  color:#e7f8ff; background:#102f3ef5; border:1px solid #78c9d4a3; border-radius:9px;
+  text-align:center; font:500 clamp(12px,1vw,15px)/1.4 system-ui; text-transform:none;
+  letter-spacing:normal; pointer-events:none !important; overflow-wrap:anywhere;
+}
+.mv-coach-map { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); width:max-content !important; }
+.mv-experience .mv-coach-walk { position:absolute; bottom:calc(var(--mv-bottom) + 10px); z-index:34; left:50%; transform:translateX(-50%); width:max-content; }
+.mv-experience .mv-coach-choice { margin-left:0; text-align:left; }
+.mv-experience .mv-option-head { flex-wrap:wrap; }
+.mv-experience .mv-option-head small { line-height:1.2; }
+.mv-experience .mv-coach-map { bottom:74%; }
+.mv-experience .mv-interact-dock .mv-coach-walk { position:static; transform:none; }
+.mv-map-intro:has(.mv-coach) .mv-theater-legend { bottom:148px; }
+@media (max-width:760px) {
+  .mv-map-intro:has(.mv-coach) .mv-theater-legend { bottom:calc(100% - 58px); right:60px; font-size:11px; }
+  .mv-experience .mv-coach-map { bottom:88%; }
+}
+@media (max-height:490px) {
+  .mv-experience .mv-coach { padding:4px 8px; line-height:1.22; }
+  .mv-experience .mv-wayfinder { bottom:var(--mv-bottom); }
+  .mv-experience .mv-coach-walk { bottom:var(--mv-bottom); max-width:55vw; left:65%; }
+}
+
+.mv-experience button.mv-goal {
+  align-items:center; pointer-events:auto!important; text-align:left; cursor:pointer;
+  width:max-content; max-width:min(65vw,40rem); border-radius:14px;
+}
+.mv-goal .mv-objective { color:inherit; font-size:inherit; flex:1; min-width:0; overflow-wrap:anywhere; }
+.mv-goal[aria-expanded=false] .mv-objective {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+}
+@media (max-width:760px) {
+  .mv-experience button.mv-goal {
+    top:calc(var(--mv-top) + 52px); width:calc(100% - 24px); max-width:none;
+    padding:6px 10px; font-size:13px; background:#0b1528de;
+  }
+  .mv-experience .mv-wayfinder:has(+ .mv-interact-dock),
+  .mv-experience:has(.mv-interact-dock .mv-coach) .mv-wayfinder { bottom:calc(var(--mv-bottom) + 149px); }
+  .mv-experience:has(.mv-subtitle-lore) .mv-wayfinder { display:none; }
+  .mv-interact,.mv-goal-jump { max-width:94vw; white-space:normal; }
 }

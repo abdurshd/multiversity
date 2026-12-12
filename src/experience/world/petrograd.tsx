@@ -1,3 +1,6 @@
+import { BreadLine } from './StreetLife';
+import { NewsStand } from './LivingSets';
+import { WetStreet } from './Dispatches';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -40,7 +43,7 @@ function DistrictLandmarks() {
     const active = useExperience((s) => s.activeHotspotId);
     const visited = useExperience((s) => s.visitedHotspots);
     if (beat?.kind !== 'explore' || active) return null;
-    return <>{beat.hotspots.map((spot) => <Landmark key={spot.id} spot={spot} read={visited.includes(spot.id)} />)}</>;
+    return <>{beat.hotspots.filter(h=>!h.speaker?.startsWith('local-')).map((spot) => <Landmark key={spot.id} spot={spot} read={visited.includes(spot.id)} />)}</>;
 }
 
 function CitySky({ storm }: { storm: boolean }) {
@@ -111,6 +114,9 @@ export function Petrograd1917({ interior, animate = true }: { interior?: boolean
     const id = phase === 'loading' ? '' : beat?.id === 'election-bridge' && line === 1 ? 'election-pressure' : beat?.id ?? '';
     const inHall = interior ?? (id !== 'election-pressure' && (ending ? ending !== 'consolidation' && ending !== 'brittle' : beat?.kind !== 'ending' && beat?.environment === 'smolny-1917'));
     return inHall ? <SmolnyHall beat={id} ending={ending} animate={animate} /> : <>
+        <WetStreet animate={animate} />
+        <NewsStand/>
+        <BreadLine animate={animate} empty={id==='defer-result'||ending==='brittle'}/>
         <PetrogradStreet beat={id} ending={ending} animate={animate} />
         <DistrictLandmarks />
         {(id === 'defer-result' || ending === 'brittle') && <Rain animate={animate} />}
@@ -138,11 +144,11 @@ export function LeninWorld({ animate, shadows }: { animate: boolean; shadows: bo
     const keyLight = storm ? '#b8d4e1' : occupied ? '#efbd8c' : '#ffe2b9';
     return <>
         <color attach="background" args={[interior ? '#695846' : storm ? '#687b83' : '#a6b3b0']} />
-        <fog attach="fog" args={[storm ? '#708288' : '#a7b4b0', interior ? 38 : 37, interior ? 100 : 134]} />
+        <fog attach="fog" args={[storm ? '#708288' : '#a7b4b0', interior ? 46 : 68, interior ? 128 : 190]} />
         {!interior && <CitySky storm={storm} />}
-        <hemisphereLight args={[interior ? '#dce0d8' : occupied ? '#8e9bab' : '#c5e0ee', interior ? '#69503d' : '#8e7762', interior ? 1.39 : occupied ? 1.23 : 1.77]} />
-        <directionalLight position={interior ? [-4, 12, 2] : [12, 25, 14]} color={keyLight}
-            intensity={interior ? 1.32 : storm ? .72 : occupied ? 1.25 : 1.84} castShadow={shadows && !interior}
+        <hemisphereLight args={[interior ? '#dce0d8' : occupied ? '#8e9bab' : '#c5e0ee', interior ? '#69503d' : '#8e7762', interior ? 1.39 : occupied ? 1.09 : 1.44]} />
+        <directionalLight position={interior ? [-4, 12, 2] : [32, 29, 21]} color={keyLight}
+            intensity={interior ? 1.32 : storm ? 1.14 : occupied ? 1.69 : 2.52} castShadow={shadows && !interior}
             shadow-mapSize={[1024, 1024]} shadow-normalBias={.034} shadow-bias={-.00032}
             shadow-camera-left={-42} shadow-camera-right={42} shadow-camera-top={35} shadow-camera-bottom={-43} />
         <Petrograd1917 interior={interior} animate={animate} />

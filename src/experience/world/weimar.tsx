@@ -1,3 +1,5 @@
+import { NewsStand } from './LivingSets';
+import { LooseNotes } from './Dispatches';
 /* Rise of Hitler worlds: Odeonsplatz in Munich (1923), three interiors (the 1924 courtroom,
    the Reich President's study, the Wolf's Lair briefing hut) and Berlin (Reichstag 1933,
    Bendlerblock 1944). No Nazi symbols appear anywhere, by design. */
@@ -126,7 +128,8 @@ function BanknoteCart({ at }: { at: Vec3 }) {
     }, []);
     return (
         <group position={at} rotation={[0, 0.5, 0]}>
-            <Batch items={items} shadow />
+            <LooseNotes />
+        <Batch items={items} shadow />
             {[-1.8, 1.8].map((x) => (
                 <mesh key={x} position={[x, 1, -0.8]} rotation={[0, 0, Math.PI / 2]} castShadow>
                     <torusGeometry args={[0.9, 0.12, 6, 16]} />
@@ -163,12 +166,15 @@ export function Munich1923() {
             </mesh>
             <Surface at={[0, 0.05, 20]} size={[22, 100]} kind="setts" tile={6} />
             <Feldherrnhalle />
+            {!battle && !column && <NewsStand munich/>}
             <Residenz />
             <Theatinerkirche />
             {[-6, 20].map((z, i) => (
                 <Facade key={z} position={[54, 0, z + 6]} rotation={-Math.PI / 2} width={24} height={20 + (i % 2) * 4} depth={14} color={['#d9c8a8', '#cdbb98', '#e0d2b4'][i]} roof="#7b4a37" rows={4} cols={6} />
             ))}
             <Lamps points={lamps} height={8} />
+            {!battle && !column && <Crowd spots={[{at:[-11,.1,12],count:4,spread:3,facing:0},{at:[14,.1,-6],count:3,spread:3,facing:0}]}
+                palette={civilians} seed={132} stroll={16} scale={4.5}/>}
             {!battle && <BanknoteCart at={[-16, 0, -3]} />}
             {!battle && <Crowd spots={[
                 { at: [-22, 0, 22], count: 18, spread: 10, facing: 0.6 },
