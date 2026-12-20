@@ -1,5 +1,5 @@
 import { BranchRibbon } from '../components/timeline/BranchRibbon';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowDown, CalendarDays, ChevronDown, GitBranch } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +11,8 @@ import EventTrack from '../components/timeline/EventTrack';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import SiteDialog from '../components/common/SiteDialog';
 import { loadChapterTranslations } from '../i18n';
+
+const StrategyTable = lazy(() => import('../components/simulation/StrategyTable'));
 
 const actionClass = 'inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-amber-300 px-4 font-bold text-slate-950 hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300';
 
@@ -86,6 +88,7 @@ function TimelineExplorer({ chapter, timeline }: { chapter: Chapter; timeline: T
   const chapterNamespace = `chapter-${chapter.id}`;
   const hasBundle = i18n.hasResourceBundle(language, chapterNamespace);
   const [loadedLanguage, setLoadedLanguage] = useState('');
+  const [showTable, setShowTable] = useState(false);
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
 
@@ -337,13 +340,18 @@ function TimelineExplorer({ chapter, timeline }: { chapter: Chapter; timeline: T
         </div>
 
         <div className="mt-9 flex flex-wrap gap-3 border-t border-slate-700 pt-5">
-          <Link to={`/simulation/${chapter.id}?view=campaign`} className={actionClass}>{t('buttons.campaign')}</Link>
-          <Link to={`/experience/${chapter.id}`} className={actionClass}>{t('common-ui:buttons.chronicle_3d')}</Link>
+          <Link to={`/experience/${chapter.id}?play=1`} className={actionClass}>{t('common-nav:atlas.play')}</Link>
           <Link to={`/compare?timeline=${chapter.id}/${timeline.id}`} className={actionClass}>
             <GitBranch aria-hidden="true" className="size-4" />
             {t('buttons.compare_timelines')}
           </Link>
         </div>
+        {!!chapter.interactiveScenarios?.length && <details className="strategy" onToggle={event => setShowTable(event.currentTarget.open)}>
+          <summary>{t('common-nav:atlas.table')}</summary>
+          {showTable && <Suspense fallback={<p role="status">{t('common-ui:states.loading')}</p>}>
+            <StrategyTable chapter={chapter}/>
+          </Suspense>}
+        </details>}
       </div>
 
       {selectedEvent && (

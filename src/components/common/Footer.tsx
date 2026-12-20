@@ -25,7 +25,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-slate-800 bg-slate-950">
+    <footer className="colophon border-t border-slate-800 bg-slate-950">
       <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-10">
         <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-[2fr_1fr_1fr]">
           <div className="col-span-2 sm:col-span-1">

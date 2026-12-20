@@ -41,8 +41,7 @@ export default function LanguageSwitcher() {
     setFailed(false);
 
     const chapterId = matchPath('/chapters/:id', pathname)?.params.id
-      ?? matchPath('/timeline/:id/:branch', pathname)?.params.id
-      ?? matchPath('/simulation/:id', pathname)?.params.id;
+      ?? matchPath('/timeline/:id/:branch', pathname)?.params.id;
     const chapters = matchPath('/compare', pathname)
       ? allChapters.map(({ id }) => id)
       : chapterId && getChapterById(chapterId) ? [chapterId] : [];

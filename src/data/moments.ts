@@ -4,27 +4,23 @@ export interface Moment {
     id: string;
     translationKey: string;
     image: string;
+    year: number;
 }
 
 export const MOMENTS: Moment[] = [
-    'timur-legacy',
-    'us-independence',
-    'french-revolution',
-    'russian-empire',
-    'lincoln-era',
-    'world-war-1',
-    'lenin-revolution',
-    'hitler-rise',
-    'world-war-2',
-    'korea-destiny',
-    'cold-war',
-    'ussr-collapse',
-    'covid-pandemic',
-    'ai-revolution',
-    'future-earth',
-].map((id) => ({ id, translationKey: id.replace(/-/g, '_'), image: `/images/chapters/${id}/main.png` }));
-
-/** Where a moment's card leads: straight into the game when there is one. */
-export function momentHref(id: string, playable: boolean): string {
-    return playable ? `/experience/${id}` : `/chapters/${id}`;
-}
+    { id: 'timur-legacy', year: 1405 },
+    { id: 'us-independence', year: 1776 },
+    { id: 'french-revolution', year: 1789 },
+    { id: 'russian-empire', year: 1825 },
+    { id: 'lincoln-era', year: 1861 },
+    { id: 'world-war-1', year: 1914 },
+    { id: 'lenin-revolution', year: 1917 },
+    { id: 'hitler-rise', year: 1923 },
+    { id: 'world-war-2', year: 1938 },
+    { id: 'korea-destiny', year: 1945 },
+    { id: 'cold-war', year: 1962 },
+    { id: 'ussr-collapse', year: 1991 },
+    { id: 'covid-pandemic', year: 2020 },
+    { id: 'ai-revolution', year: 2032 },
+    { id: 'future-earth', year: 2100 },
+].map(({ id, year }) => ({ id, year, translationKey: id.replace(/-/g, '_'), image: `/images/chapters/${id}/main.png` }));

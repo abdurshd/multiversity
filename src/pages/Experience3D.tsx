@@ -27,6 +27,7 @@ import { LeninSceneBoundary } from '../experience/ui/LeninSceneBoundary';
 import type { EnvironmentId, ExperienceScript } from '../experience/types';
 import { loadExperienceTranslations } from '../i18n';
 import { finishLesson } from '../experience/tutorial';
+import { readRun } from '../experience/progress';
 import { resumeRun, trackRun } from '../experience/saveGame';
 import { EpisodeLoading } from '../components/common/EpisodeStatus';
 import { canRenderUnion3D } from '../experience/ui/unionWebGL';
@@ -114,6 +115,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
     const [quality, setQuality] = useState(preset);
     const phase = useExperience((s) => s.phase);
     const activeScript = useExperience((s) => s.script?.chapterId);
+    const [recovered, setRecovered] = useState(false);
     const [sceneReady, setSceneReady] = useState(false);
     const [sceneAttempt, setSceneAttempt] = useState(0);
     const markReady = useCallback(() => setSceneReady(true), []);
@@ -124,6 +126,12 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
         setSupported(canRenderUnion3D());
         setSceneAttempt((attempt) => attempt + 1);
     };
+
+    useEffect(() => {
+        if (!recovered) return;
+        const timer = window.setTimeout(() => setRecovered(false), 6000);
+        return () => window.clearTimeout(timer);
+    }, [recovered]);
 
     // ?beat=<id> opens the episode straight at one scene (handy for authoring and sharing)
     const [searchParams, setSearchParams] = useSearchParams();
@@ -156,7 +164,10 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
             if(import.meta.env.DEV && (reviewFlags!==null || record))openReview(localized,startBeat,reviewFlags??'',record);
             else useExperience.getState().gotoBeat(startBeat);
         }
-        else if (fresh || !resumeRun(localized) && auto) useExperience.getState().begin();
+        else if (fresh || !resumeRun(localized)) {
+            if (!fresh && readRun(script.chapterId)) setRecovered(true);
+            if (auto) useExperience.getState().begin();
+        }
         // Consume an explicit restart once. Refreshing later resumes the new run.
         if (fresh && !startBeat) {
             const params = new URLSearchParams(searchParams);
@@ -249,6 +260,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
                 }} />
             )}
             {world}
+            {recovered && <p className="recovery" role="status">{t('common-nav:atlas.reset')}</p>}
             {lenin && visit && <LeninStory/>}
             {showCanvas && !sceneReady && supported && <EpisodeLoading id={script.chapterId} stage={2}/>}
             {loaded && <ExperienceOverlay ready={sceneReady || lenin} />}

@@ -9,7 +9,7 @@
     "privacy": "Maxfiylik",
     "terms": "Shartlar",
     "accessibility": "Qulaylik",
-    "play": "Oʻynash"
+    "play": "Boblar"
   },
   "breadcrumb": {
     "home": "Bosh sahifa",
@@ -30,5 +30,23 @@
     "close_menu": "Menyuni yopish",
     "open_menu": "Menyuni ochish"
   },
-  "tagline": "Muqobil Tarix Laboratoriyasi"
+  "tagline": "Muqobil Tarix Laboratoriyasi",
+  "atlas": {
+    "episodes": "Boblar",
+    "collection": "Barcha boblar",
+    "all": "Barchasi",
+    "play": "3D oʻynash",
+    "table": "3D strategiya xaritasini koʻrish",
+    "tag": "3D olamda muqobil tarix",
+    "details": "Tafsilotlar",
+    "resume": "3D oʻyinni davom ettirish",
+    "era": "Yilni tanlang",
+    "next": "Keyingi bob",
+    "previous": "Oldingi bob",
+    "empty": "Hozircha bu yerda boblar yoʻq.",
+    "search": "Bob yoki yilni qidiring",
+    "outcome": "Siz yaratgan tarix",
+    "decision": "{{number}}-qaror",
+    "reset": "Bu saqlangan oʻyin avvalgi talqinga tegishli. Bob boshidan boshlanadi."
+  }
 }

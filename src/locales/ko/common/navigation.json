@@ -9,7 +9,7 @@
     "privacy": "개인정보 처리방침",
     "terms": "이용약관",
     "accessibility": "접근성",
-    "play": "플레이"
+    "play": "에피소드"
   },
   "breadcrumb": {
     "home": "홈",
@@ -30,5 +30,23 @@
     "close_menu": "메뉴 닫기",
     "open_menu": "메뉴 열기"
   },
-  "tagline": "대체 역사 연구소"
+  "tagline": "대체 역사 연구소",
+  "atlas": {
+    "episodes": "에피소드",
+    "collection": "모든 에피소드",
+    "all": "전체",
+    "play": "3D로 플레이",
+    "table": "3D 전략 지도 살펴보기",
+    "tag": "3D로 만나는 대체 역사",
+    "details": "자세히 보기",
+    "resume": "3D로 이어하기",
+    "era": "연도 선택",
+    "next": "다음 에피소드",
+    "previous": "이전 에피소드",
+    "empty": "아직 해당하는 에피소드가 없습니다.",
+    "search": "에피소드 또는 연도 검색",
+    "outcome": "나의 타임라인",
+    "decision": "{{number}}번째 선택",
+    "reset": "이전 버전에서 저장된 이야기입니다. 첫 장면부터 시작합니다."
+  }
 }

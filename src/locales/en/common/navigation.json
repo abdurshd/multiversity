@@ -9,7 +9,7 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "accessibility": "Accessibility",
-    "play": "Play"
+    "play": "Episodes"
   },
   "breadcrumb": {
     "home": "Home",
@@ -30,5 +30,23 @@
     "close_menu": "Close Menu",
     "open_menu": "Open Menu"
   },
-  "tagline": "Alternate History Lab"
+  "tagline": "Alternate History Lab",
+  "atlas": {
+    "episodes": "Episodes",
+    "collection": "All episodes",
+    "all": "All",
+    "play": "Play in 3D",
+    "table": "Explore the 3D strategy map",
+    "tag": "Alternate history in 3D",
+    "details": "Details",
+    "resume": "Resume in 3D",
+    "era": "Choose a year",
+    "next": "Next episode",
+    "previous": "Previous episode",
+    "empty": "No episodes here yet.",
+    "search": "Find an episode or year",
+    "outcome": "Your timeline",
+    "decision": "Decision {{number}}",
+    "reset": "This save belongs to an older story. Starting at the opening scene."
+  }
 }

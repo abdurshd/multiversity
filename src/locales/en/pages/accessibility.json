@@ -12,7 +12,7 @@
     {
       "id": "motion",
       "title": "Reading with less motion",
-      "content": "The home page skips background video when reduced motion is enabled. Chapter timelines and the event list in Compare can be read as text."
+      "content": "Reduced motion turns off the home page transitions. Timelines and the event list in Compare are available as text."
     },
     {
       "id": "report",

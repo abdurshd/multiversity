@@ -52,9 +52,9 @@ import koPagesTermsOfService from './locales/ko/pages/terms-of-service.json';
 import enPagesSupport from './locales/en/pages/support.json';
 import uzPagesSupport from './locales/uz/pages/support.json';
 import koPagesSupport from './locales/ko/pages/support.json';
-import enPagesSimulationHub from './locales/en/pages/simulation-hub.json';
-import uzPagesSimulationHub from './locales/uz/pages/simulation-hub.json';
-import koPagesSimulationHub from './locales/ko/pages/simulation-hub.json';
+import enStrategy from './locales/en/components/strategy.json';
+import uzStrategy from './locales/uz/components/strategy.json';
+import koStrategy from './locales/ko/components/strategy.json';
 
 // Import component namespaces
 import enComponentsErrorBoundary from './locales/en/components/error-boundary.json';
@@ -237,7 +237,7 @@ i18n
                 'components-interactive-story': enComponentsInteractiveStory,
                 'components-simulation': enComponentsSimulation,
                 'components-experience': enComponentsExperience,
-                'pages-simulation-hub': enPagesSimulationHub,
+                'strategy': enStrategy,
             },
             uz: {
                 translation: uzLegacy, // For backward compatibility
@@ -262,7 +262,7 @@ i18n
                 'components-interactive-story': uzComponentsInteractiveStory,
                 'components-simulation': uzComponentsSimulation,
                 'components-experience': uzComponentsExperience,
-                'pages-simulation-hub': uzPagesSimulationHub,
+                'strategy': uzStrategy,
             },
             ko: {
                 translation: koLegacy, // For backward compatibility
@@ -287,7 +287,7 @@ i18n
                 'components-interactive-story': koComponentsInteractiveStory,
                 'components-simulation': koComponentsSimulation,
                 'components-experience': koComponentsExperience,
-                'pages-simulation-hub': koPagesSimulationHub,
+                'strategy': koStrategy,
             },
         },
         defaultNS: 'translation',
@@ -318,7 +318,7 @@ i18n
             'components-interactive-story',
             'components-simulation',
             'components-experience',
-            'pages-simulation-hub',
+            'strategy',
         ],
         interpolation: {
             escapeValue: false, // not needed for react as it escapes by default

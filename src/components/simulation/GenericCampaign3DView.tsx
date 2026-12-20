@@ -826,7 +826,7 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
   const translateNote = (note: string) => educationalNotesMap[note] ?? note;
   const [isWebGLReady] = useState(() => canRenderUnion3D());
   const [scrubIndex, setScrubIndex] = useState(0);
-  const [focusId, setFocusId] = useState<string | null>(null);
+  const [showMap, setShowMap] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLive, setIsLive] = useState(true);
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
@@ -876,12 +876,11 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
   const selectedIndex = isLive ? liveIndex : Math.min(liveIndex, scrubIndex);
   const snapshot = snapshots[selectedIndex];
   const state = snapshot.state;
-  const detail = state.activeMicroScene;
-  const focused = !!detail && focusId === detail.id;
+  const focused = !showMap;
 
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-600/70 bg-slate-950 shadow-2xl">
-      <div className="relative isolate h-[clamp(440px,calc(100dvh-170px),1080px)] w-full">
+      <div className="relative isolate h-[clamp(275px,48dvh,580px)] w-full">
         {!focused || !isWebGLReady ? (
           <ExpandableMap><TheaterMap chapter={state.chapterId} state={state} /></ExpandableMap>
         ) : (
@@ -900,11 +899,11 @@ const GenericCampaign3DView: React.FC<GenericCampaign3DViewProps> = ({
             MicroSceneComponent={microSceneComponent}
           />
         </Canvas>)}
-        {isWebGLReady && detail && <button type="button" aria-pressed={focused}
+        {isWebGLReady && <button type="button" aria-pressed={focused}
           className="absolute bottom-3 left-3 z-20 flex min-h-11 max-w-[90%] items-center gap-2 rounded-lg border border-sky-300/50 bg-slate-950/95 px-3 text-left text-sm text-sky-100 hover:bg-sky-950"
-          onClick={() => setFocusId(focused ? null : detail.id)}>
+          onClick={() => setShowMap(focused)}>
           {focused ? <MapIcon size={17} /> : <Focus size={17} />}
-          {focused ? t('pages-timeline-explorer:buttons.campaign') : t(`microScenes.${detail.id}`, { defaultValue: detail.title })}
+          {focused ? t('pages-timeline-explorer:buttons.campaign') : t('common-nav:atlas.table')}
         </button>}
       </div>
 

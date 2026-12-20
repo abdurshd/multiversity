@@ -1,73 +1,63 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, BookOpen, Play } from 'lucide-react';
-import { MOMENTS, momentHref } from '../../data/moments';
-import { hasExperience } from '../../experience/available';
-import { EpisodeStatus } from './EpisodeStatus';
+import { ArrowUpRight, Check, Clock3, Play, Search } from 'lucide-react';
+import { MOMENTS } from '../../data/moments';
 import { playInfo } from '../../experience/progress';
 import ChapterArtwork from './ChapterArtwork';
 
-const playableMoments = MOMENTS.filter(({ id }) => hasExperience(id));
-const readingMoments = MOMENTS.filter(({ id }) => !hasExperience(id));
-
-export default function MomentGrid() {
+export default function MomentGrid({ library = false }: { library?: boolean }) {
   const { t } = useTranslation('pages-chapters-list');
-  const groups = [
-    { moments: playableMoments, heading: t('catalog.playable'), playable: true },
-    { moments: readingMoments, heading: t('catalog.stories'), playable: false },
-  ];
-  return (
-    <div className="space-y-10">
-      {groups.filter(({ moments }) => moments.length > 0).map(({ moments, heading, playable }) => (
-        <section key={String(playable)} aria-label={heading}>
-          <h2 className="mb-4 border-b border-slate-800 pb-3 text-base font-semibold text-slate-200 sm:text-lg">{heading}</h2>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {moments.map((moment, index) => {
-              const key = `chapters.${moment.translationKey}`;
-              const info = playInfo(moment.id);
-              const title = t(`${key}.title`);
-              return (
-                <li key={moment.id}>
-                  <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 transition-colors hover:border-slate-500">
-                    <div className="relative aspect-[2/1] overflow-hidden bg-slate-800">
-                      <ChapterArtwork id={moment.id} src={moment.image} priority={playable && index === 0} eager={playable && index < 3} />
-                      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-transparent to-transparent" />
-                    </div>
-                    <div className="flex flex-1 flex-col p-4 sm:p-5">
-                      <h3 className="text-xl font-bold leading-tight tracking-tight text-white [word-break:keep-all]">{title}</h3>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-300 [word-break:keep-all]">{t(`${key}.hook`)}</p>
-                      {playable && <>
-                        <p className="mt-2 text-sm leading-relaxed text-slate-200">{t(`${key}.role`)}</p>
-                        <EpisodeStatus id={moment.id}/>
-                      </>}
-                      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-700/70 pt-3">
-                        <Link
-                          to={playable ? info.href : momentHref(moment.id, false)}
-                          aria-label={info.saved ? t('components-experience:journey.return',{title}) : t(playable ? 'card.play_title' : 'card.read_title', { title })}
-                          className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${playable ? 'bg-amber-300 text-slate-950 hover:bg-amber-200' : 'bg-sky-950 text-sky-100 hover:bg-sky-900'}`}
-                        >
-                          {playable ? <Play aria-hidden="true" className="size-4 fill-current" /> : <BookOpen aria-hidden="true" className="size-4" />}
-                          {t(info.saved ? 'components-experience:journey.resume' : playable ? 'card.play' : 'card.read')}
-                        </Link>
-                        {playable && (
-                          <Link
-                            to={`/chapters/${moment.id}`}
-                            aria-label={t('card.about_title', { title })}
-                            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-sky-200 transition-colors hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-300"
-                          >
-                            {t('card.about')}
-                            <ArrowRight aria-hidden="true" className="size-3.5" />
-                          </Link>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
+  const [filter, setFilter] = useState('all');
+  const [query, setQuery] = useState('');
+  const Heading = library ? 'h1' : 'h2';
+  const filters = {
+    all: t('common-nav:atlas.all'),
+    saved: t('components-experience:journey.started'),
+    finished: t('components-experience:journey.finished'),
+  };
+  const episodes = MOMENTS.map(moment => {
+    const key = 'chapters.' + moment.translationKey;
+    return { ...moment, ...playInfo(moment.id), title: t(key+'.title'), hook: t(key+'.hook'), role: t(key+'.role') };
+  }).filter(m => (filter === 'all' || (filter === 'saved' ? m.saved : m.finished)) &&
+    [m.title,m.year,m.hook,m.role].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+
+  return <section id="moments" aria-labelledby="episodes-title">
+    <div className="catalog-head">
+      <Heading id="episodes-title">{t('common-nav:atlas.episodes')} <sup aria-live="polite">{episodes.length}</sup></Heading>
+      <div className="facets">
+        {Object.entries(filters).map(([id,label]) => <button key={id} type="button" onClick={()=>setFilter(id)} aria-pressed={filter===id}>{label}</button>)}
+      </div>
+      <label className="find"><Search size={17}/><input type="search" value={query} onChange={event => setQuery(event.target.value)}
+        placeholder={t('common-nav:atlas.search')} aria-label={t('common-nav:atlas.search')}/></label>
     </div>
-  );
+    {!episodes.length && <div className="nothing">
+      <p role="status">{t(query ? 'search.no_results' : 'common-nav:atlas.empty')}</p>
+      <button onClick={()=>{setFilter('all');setQuery('');}}>{t('filters.clear_filters')}</button>
+    </div>}
+    <ul className="prints">
+      {episodes.map(({id,title,hook,image,href,year,saved,finished,duration},i) =>
+        <li key={id}>
+          <article>
+            <Link className="print" to={href} aria-label={t(saved ? 'components-experience:journey.return' : 'card.play_title',{title})}>
+              <ChapterArtwork src={image} id={id} eager={i<3}/>
+              <div className="stamp">{year}</div>
+              <div className="print-caption">
+                <div>
+                  <span><Clock3 size={14}/>{t('components-experience:journey.time',{minutes:duration})}</span>
+                  <h3>{title}</h3>
+                </div>
+                <span className="play-seal"><Play size={16} fill="currentColor"/></span>
+              </div>
+            </Link>
+            <p>{hook}</p>
+            <div className="print-links">
+              <Link to={href}>{t(saved ? 'common-nav:atlas.resume' : 'common-nav:atlas.play')}<ArrowUpRight size={15}/></Link>
+              {finished && <span title={t('components-experience:journey.finished')}><Check size={16}/><span className="sr-only">{t('components-experience:journey.finished')}</span></span>}
+              <Link to={'/chapters/'+id} aria-label={t('card.about_title',{title})}>{t('common-nav:atlas.details')}</Link>
+            </div>
+          </article>
+        </li>)}
+    </ul>
+  </section>;
 }

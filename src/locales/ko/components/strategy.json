@@ -1,33 +1,9 @@
 {
-  "common": {
-    "loading": "시뮬레이션 데이터를 불러오는 중...",
-    "abort": "중단",
-    "return_to_modules": "모듈로 돌아가기",
-    "initialize_simulation": "시뮬레이션 초기화",
-    "re_run_simulation": "시뮬레이션 다시 실행",
-    "active": "시뮬레이션 진행 중",
-    "ready": "시뮬레이션 준비 완료"
-  },
-  "briefing": {
-    "start_simulation": "시뮬레이션 시작",
-    "based_on_history": "역사적 기록에 기반함",
-    "time_period": "시대",
-    "divergence_point": "분기점",
-    "no_scenarios": "이 모듈에 사용할 수 있는 시나리오가 없습니다"
-  },
   "stats": {
     "freedom": "자유",
     "chaos": "혼돈",
     "diplomacy": "외교",
     "strength": "힘"
-  },
-  "status": {
-    "simulation_active": "상태: 시뮬레이션 진행 중",
-    "divergence_prob": "분기 확률"
-  },
-  "analyzing": {
-    "detecting_divergence": "타임라인 분기를 감지하는 중...",
-    "analyzing_causality": "인과 관계 사슬을 분석하는 중"
   },
   "outcomes": {
     "destabilized": {

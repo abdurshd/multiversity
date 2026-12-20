@@ -1,11 +1,11 @@
 import { canRenderUnion3D } from '../../experience/ui/unionWebGL';
-import { Component, lazy, Suspense, useEffect, useState, type PropsWithChildren } from 'react';
+import { Component, lazy, Suspense, useState, type PropsWithChildren } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, Footprints, MessagesSquare, Split, Map, Flag, Orbit, Volume2 } from 'lucide-react';
 import { MOMENTS } from '../../data/moments';
 import { playInfo } from '../../experience/progress';
-import { finishLesson, replayGuide, useLesson } from '../../experience/tutorial';
+import { finishLesson, replayGuide } from '../../experience/tutorial';
 import SiteDialog from './SiteDialog';
 
 function openingEpisode() {
@@ -44,12 +44,6 @@ function GuidedStart({close}:{close:()=>void}){
                 : <button type="button" className={primary} onClick={()=>setStep(step+1)}>{t('cinematic.next')} →</button>}
         </div>
     </SiteDialog>;
-}
-
-export function FirstVisit() {
-    const [show,setShow]=useState(useLesson('intro'));
-    useEffect(()=>{ if(show) finishLesson('intro'); },[show]);
-    return show?<GuidedStart close={()=>setShow(false)}/>:null;
 }
 
 const lessons = [

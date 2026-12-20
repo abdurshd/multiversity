@@ -1,0 +1,34 @@
+{
+  "stats": {
+    "freedom": "Erkinlik",
+    "chaos": "Xaos",
+    "diplomacy": "Diplomatiya",
+    "strength": "Kuch"
+  },
+  "outcomes": {
+    "destabilized": {
+      "title": "Vaqt chizigʻi beqarorlashdi",
+      "desc": "Kritik entropiya darajasi. Reallik butunligi buzilgan."
+    },
+    "libertarian": {
+      "title": "Libertarian Utopiya",
+      "desc": "Ijtimoiy hamjihatlik evaziga maksimal individual erkinlikka erishildi."
+    },
+    "imperial": {
+      "title": "Imperial Gegemonlik",
+      "desc": "Absolyut kuch orqali tartib saqlanmoqda. Oʻzgacha fikr yoʻq qilindi."
+    },
+    "federation": {
+      "title": "Global Federatsiya",
+      "desc": "Misli koʻrilmagan hamkorlik va byurokratiya orqali tinchlikka erishildi."
+    },
+    "equilibrium": {
+      "title": "Tarixiy Muvozanat",
+      "desc": "Vaqt chizigʻi barqaror. Standart ogʻish qabul qilinadigan chegaralarda."
+    }
+  },
+  "world_status": {
+    "title": "Hozirgi Kundagi Holat",
+    "default": "Vaqt chizigʻi bizning tariximizga oʻxshash tarzda barqarorlashdi, kichik oʻzgarishlar bilan."
+  }
+}

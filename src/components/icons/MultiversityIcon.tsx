@@ -1,53 +1,9 @@
-import React from 'react';
-
-const MultiversityIcon: React.FC<{ className?: string }> = ({ className }) => {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
-      {/* Central universe */}
-      <circle
-        cx="12"
-        cy="12"
-        r="4"
-        fill="currentColor"
-        opacity="0.9"
-      />
-      
-      {/* Orbiting universes */}
-      <circle
-        cx="12"
-        cy="12"
-        r="8"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeDasharray="2 2"
-      />
-      
-      {/* Intersecting circles representing different timelines */}
-      <path
-        d="M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        transform="rotate(45 12 12)"
-      />
-      <path
-        d="M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        transform="rotate(-45 12 12)"
-      />
-      
-      {/* Small dots representing connection points */}
-      <circle cx="4" cy="12" r="1" fill="currentColor" />
-      <circle cx="20" cy="12" r="1" fill="currentColor" />
-      <circle cx="12" cy="4" r="1" fill="currentColor" />
-      <circle cx="12" cy="20" r="1" fill="currentColor" />
-    </svg>
-  );
-};
-
-export default MultiversityIcon;
+export default function MultiversityIcon({className}:{className?:string}) {
+  return <svg viewBox="0 0 48 48" className={className} aria-hidden="true" fill="none" stroke="currentColor">
+    <circle cx="24" cy="24" r="18"/>
+    <circle cx="24" cy="24" r="21" strokeDasharray="1 3.12"/>
+    <path d="M24 1 28 20 47 24 28 28 24 47 20 28 1 24 20 20Z" fill="currentColor"/>
+    <path d="m9 9 15 11L39 9 28 24l11 15-15-11L9 39l11-15Z"/>
+    <circle cx="24" cy="24" r="3" fill="#101819"/>
+  </svg>;
+}

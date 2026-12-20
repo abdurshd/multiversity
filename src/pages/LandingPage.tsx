@@ -1,97 +1,92 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FirstVisit } from '../components/common/PlayGuide';
-import { finishLesson } from '../experience/tutorial';
-import { ArrowDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock3, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { playInfo } from '../experience/progress';
 import { MOMENTS } from '../data/moments';
 import MomentGrid from '../components/common/MomentGrid';
 
-const tunnelRings = [14, 29, 48, 76, 117, 182];
+function Dial({ index }: { index: number }) {
+  return <svg className="dial" viewBox="-300 -300 600 600" aria-hidden="true" fill="none" stroke="currentColor">
+    {[233,239,257,280].map(r => <circle key={r} r={r} opacity={r===239 ? .93 : .45}/>)}
+    <g className="gear" style={{transform: 'rotate(' + index * 24 + 'deg)'}}>
+    <circle r="248" strokeWidth="7" strokeDasharray="1 5.4926"/>
+    {Array.from({ length: 48 }, (_,i) => <path key={i} d={i%4 ? 'M0 -240V-256' : 'M0 -234V-270'} transform={`rotate(${i*7.5})`}/>)}
+    {[0,120,240].map(angle => <g key={angle} transform={`rotate(${angle+30})`}>
+      <circle cy="-257" r="8" fill="#122629"/><circle cy="-257" r="3" fill="currentColor"/>
+    </g>)}
+    </g>
+    {[0,90,180,270].map(angle => <path key={angle} d="M0 -298 7 -257 0 -231 -7 -257Z" transform={`rotate(${angle})`} fill="#eac889"/>)}
+    <ellipse rx="420" ry="265" transform="rotate(-30)" opacity=".55"/>
+    <ellipse rx="560" ry="310" transform="rotate(18)" opacity=".36"/>
+    {[[301,-129],[-324,112],[293,151],[-282,-171]].map(([x,y]) =>
+      <g key={x} transform={`translate(${x} ${y})`}>
+        <circle r="11" strokeOpacity=".6"/>
+        <path fill="currentColor" d="M0 -19 2 -2 14 0 2 2 0 19 -2 2 -14 0 -2 -2Z"/>
+      </g>)}
+    <path d="M-470 0H-270M270 0H440M0 -350V-275M0 275V360" opacity=".55"/>
+  </svg>;
+}
 
 export default function LandingPage() {
-  const { t } = useTranslation('pages-landing');
-  const hero = useRef<HTMLElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
-  const [allowVideo, setAllowVideo] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(false);
+  const { t } = useTranslation('common-nav');
+  const [index, setIndex] = useState(() => {
+    const dates = MOMENTS.map(m => playInfo(m.id).at);
+    return dates.indexOf(Math.max(...dates));
+  });
+  const selected = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    const button = selected.current;
+    const track = button?.parentElement;
+    if (button && track) track.scrollLeft = button.offsetLeft + (button.offsetWidth - track.clientWidth) / 2;
+  }, [index]);
+  const moment = MOMENTS[index];
+  const info = playInfo(moment.id);
+  const prefix = 'pages-chapters-list:chapters.' + moment.translationKey;
+  const title = t(prefix + '.title');
+  const split = title.lastIndexOf(' ');
+  const step = (amount: number) => setIndex(current => (current + amount + MOMENTS.length) % MOMENTS.length);
 
-  useEffect(() => {
-    const query = window.matchMedia('(min-width: 640px) and (prefers-reduced-motion: no-preference)');
-    const sync = () => setAllowVideo(query.matches);
-    sync();
-    query.addEventListener('change', sync);
-    return () => query.removeEventListener('change', sync);
-  }, []);
-
-  useEffect(() => {
-    const element = video.current;
-    const section = hero.current;
-    if (!allowVideo || !element || !section) return;
-
-    const visibility = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) void element.play().catch(() => {});
-      else element.pause();
-    });
-    visibility.observe(section);
-    return () => visibility.disconnect();
-  }, [allowVideo]);
-
-  const first = MOMENTS.map(m => ({...m,...playInfo(m.id)})).sort((a,b)=>b.at-a.at)[0];
-  const title = t('pages-chapters-list:chapters.'+first.translationKey+'.title');
-  return (
-    <div className="min-h-screen bg-slate-950">
-      <section ref={hero} className="relative isolate overflow-hidden border-b border-slate-800">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_at_75%_44%,#164365_0%,#15223d_30%,#0b1121_64%)]">
-          <div className="absolute left-[79%] top-[47%] aspect-square w-[max(80vw,35rem)] -translate-x-1/2 -translate-y-1/2 rotate-[-18deg] scale-y-[0.58]">
-            {tunnelRings.map((size, index) => (
-              <div
-                key={size}
-                className="absolute left-1/2 top-1/2 aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-300/30 shadow-[0_0_34px_#38bdf826,inset_0_0_22px_#38bdf829]"
-                style={{ width: `${size}%`, borderRightColor: index % 2 === 0 ? '#fbbf2488' : '#38bdf822', borderWidth: index > 2 ? 2 : 1 }}
-              />
-            ))}
-            <div className="absolute inset-0 rounded-full bg-[repeating-conic-gradient(from_9deg,transparent_0deg_28deg,#7dd3fc33_28.1deg_28.35deg,transparent_29deg_39deg)]" />
-            <div className="absolute inset-[10%] rounded-full bg-[repeating-conic-gradient(from_20deg,#7dd3fc77_0deg_0.35deg,transparent_0.4deg_5deg)] [mask-image:radial-gradient(circle,transparent_0%_66%,black_67%_69%,transparent_70%)]" />
-            <div className="absolute left-1/2 top-1/2 size-[12%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300/35 blur-xl motion-safe:animate-[pulse_5s_ease-in-out_infinite]" />
+  return <>
+    <section className="observatory" aria-label={t('atlas.tag')}>
+      <div className="panorama" style={{ backgroundImage: 'url(' + moment.image + ')' }}/>
+      <div className="frame feature">
+        <div className="aperture">
+          <img key={moment.id} src={moment.image} fetchPriority="high" alt=""/>
+          <Dial index={index}/>
+        </div>
+        <div className="feature-copy" aria-live="polite" aria-atomic="true">
+          <p className="engraving">{t('atlas.tag')}</p>
+          <h1 key={moment.id}>{split < 0 ? title : <>{title.slice(0,split)} <em>{title.slice(split+1)}</em></>}</h1>
+          <p className="premise">{t(prefix + '.hook')}</p>
+          <div className="feature-actions">
+            <Link to={info.href} className="launch" aria-label={t(info.saved ? 'components-experience:journey.return' : 'components-experience:journey.start', { title })}>
+              <Play size={16} fill="currentColor"/>{t(info.saved ? 'atlas.resume' : 'atlas.play')}
+            </Link>
+            <Link className="more" to={'/chapters/' + moment.id}>{t('atlas.details')}<ArrowRight size={16}/></Link>
+            <span><Clock3 size={15}/>{t('components-experience:journey.time', { minutes: info.duration })}</span>
           </div>
         </div>
-        {allowVideo && (
-          <video
-            ref={video}
-            src="/Hero.mp4"
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-            onPlaying={() => setVideoPlaying(true)}
-            onError={() => setVideoPlaying(false)}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${videoPlaying ? 'opacity-100' : 'opacity-0'}`}
-          />
-        )}
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#070e1dee_0%,#070e1dd9_35%,#070e1d3d_100%),linear-gradient(0deg,#0b1223_0%,transparent_60%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16 lg:py-20">
-          <h1 className="max-w-3xl text-[clamp(2.2rem,10vw,3rem)] font-bold tracking-[-0.045em] text-white [word-break:keep-all] sm:text-7xl lg:text-8xl">{t('hero.title')}</h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 [word-break:keep-all] sm:text-xl">{t('components-experience:journey.pitch')}</p>
-          <FirstVisit/>
-          <Link to={first.href} onClick={()=>finishLesson('intro')}
-            className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-xl bg-amber-300 px-5 font-bold text-slate-950 transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 sm:mt-8"
-          >
-            {t(first.saved?'components-experience:journey.return':'components-experience:journey.start',{title})} →
-          </Link>
-          <a href="#moments" onClick={()=>finishLesson('intro')} className="ml-3 inline-flex min-h-12 items-center gap-2 px-2 font-semibold text-sky-100 hover:underline">
-            {t('hero.cta.primary')}
-            <ArrowDown aria-hidden="true" className="size-5" />
-          </a>
-
+      </div>
+      <div className="frame chronology">
+        <button aria-label={t('atlas.previous')} onClick={() => step(-1)}><ArrowLeft/></button>
+        <div role="group" aria-label={t('atlas.era')} onKeyDown={event => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          step(event.key === 'ArrowRight' ? 1 : -1);
+          requestAnimationFrame(() => selected.current?.focus({preventScroll:true}));
+        }}>
+          {MOMENTS.map(({id,year,translationKey},i) => {
+            const label = year + ' · ' + t('pages-chapters-list:chapters.' + translationKey + '.title');
+            return <button key={id} ref={i===index ? selected : undefined} aria-pressed={i===index}
+              tabIndex={index===i ? 0 : -1} aria-label={label} title={label} onClick={() => setIndex(i)}>{year}</button>;
+          })}
         </div>
-      </section>
-
-      <section id="moments" tabIndex={-1} className="mx-auto max-w-6xl scroll-mt-4 px-4 pb-14 pt-7 focus:outline-none sm:px-6 sm:pt-10">
-        <MomentGrid />
-      </section>
+        <button aria-label={t('atlas.next')} onClick={() => step(1)}><ArrowRight/></button>
+      </div>
+    </section>
+    <div className="frame shelf">
+      <MomentGrid/>
     </div>
-  );
+  </>;
 }

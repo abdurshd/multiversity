@@ -80,7 +80,7 @@ function Chapter({ chapter }: { chapter: NonNullable<ReturnType<typeof getChapte
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 [word-break:keep-all]">
-      <section className="relative isolate overflow-hidden border-b border-slate-800 bg-slate-900">
+      <section className="chapter-intro relative isolate overflow-hidden border-b border-slate-800 bg-slate-900">
         <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-5">
           <Breadcrumb items={[{ label: t('common-nav:nav.chapters'), path: '/chapters' }, { label: title }]} />
         </div>
@@ -106,7 +106,7 @@ function Chapter({ chapter }: { chapter: NonNullable<ReturnType<typeof getChapte
               <EpisodeStatus id={chapter.id} detail/>
               <Link to={info.href} className={`mt-5 ${primaryAction}`}>
                 <Play aria-hidden="true" className="size-4 fill-current" />
-                {t(info.saved?'components-experience:journey.resume':'card.play')}
+                {t(info.saved?'common-nav:atlas.resume':'common-nav:atlas.play')}
               </Link>
               {info.saved && <Link className={secondaryAction+' ml-2'} to={`/experience/${chapter.id}?new=1`}>{t('components-experience:journey.fresh')}</Link>}
               </>

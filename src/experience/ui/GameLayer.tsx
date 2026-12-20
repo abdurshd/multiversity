@@ -1,3 +1,4 @@
+import { Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useExperience, worldsOf } from '../store';
@@ -76,7 +77,7 @@ export function SoundToggle() {
             aria-pressed={!muted}
             className="experience-sound absolute top-[4.5rem] left-4 z-50 h-[34px] w-[34px] rounded-full bg-slate-950/70 backdrop-blur border border-slate-400/25 text-slate-200 text-sm hover:bg-slate-800/80 flex items-center justify-center"
         >
-            <span aria-hidden>{muted ? '🔇' : '🔊'}</span>
+            {muted ? <VolumeX size={19}/> : <Volume2 size={19}/>}
         </button>
     );
 }

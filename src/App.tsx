@@ -11,7 +11,6 @@ import { NotFoundPage } from './pages/NotFoundPage';
 
 // Heavy routes (three.js episodes, d3 views) load on demand so the landing page stays light.
 const TimelineExplorer = lazy(() => import('./pages/TimelineExplorer'));
-const SimulationHub = lazy(() => import('./pages/SimulationHub'));
 const Experience3D = lazy(() => import('./pages/Experience3D'));
 const ComparisonMode = lazy(() => import('./pages/ComparisonMode'));
 const DocumentationPage = lazy(() => import('./pages/DocumentationPage'));
@@ -21,12 +20,14 @@ const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const TermsOfServicePage = lazy(() => import('./pages/TermsOfServicePage'));
 const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'));
 
-/** The old 2D simulation dashboard is superseded by the 3D episodes: send old links to the game. */
-function SimulationRoute() {
-  const { chapterId = '' } = useParams<{ chapterId: string }>();
-  const { search } = useLocation();
-  const campaign = new URLSearchParams(search).get('view') === 'campaign';
-  return hasExperience(chapterId) && !campaign ? <Navigate to={`/experience/${chapterId}`} replace /> : <SimulationHub key={chapterId} />;
+function LegacyPlayLink() {
+  const { chapterId = '' } = useParams();
+  return <Navigate replace to={hasExperience(chapterId) ? `/experience/${chapterId}?play=1` : '/chapters'} />;
+}
+
+function EpisodeRoute() {
+  const { chapterId = '' } = useParams();
+  return hasExperience(chapterId) ? <Experience3D /> : <Navigate replace to="/chapters" />;
 }
 
 function RouteFallback() {
@@ -56,7 +57,7 @@ function Site() {
   const immersive = /^\/experience\/[^/]+\/?$/.test(useLocation().pathname);
   return <>
       <ScrollToPage />
-      <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
+      <div className={immersive ? "stage" : "atlas flex flex-col min-h-screen"}>
         {!immersive && <NavigationHeader />}
         <main className="flex-grow">
           <Suspense fallback={<RouteFallback />}>
@@ -65,8 +66,8 @@ function Site() {
             <Route path="/chapters" element={<ChaptersPage />} />
             <Route path="/play" element={<Navigate to="/chapters" replace />} />
             <Route path="/chapters/:id" element={<ChapterDetail />} />
-            <Route path="/simulation/:chapterId" element={<SimulationRoute />} />
-            <Route path="/experience/:chapterId" element={<Experience3D />} />
+            <Route path="/simulation/:chapterId?/*" element={<LegacyPlayLink />} />
+            <Route path="/experience/:chapterId?" element={<EpisodeRoute />} />
             <Route path="/timeline/:chapterId/:timelineId" element={<TimelineExplorer />} />
             <Route path="/compare" element={<ComparisonMode />} />
             <Route path="/documentation" element={<DocumentationPage />} />

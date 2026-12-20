@@ -18,7 +18,7 @@ export default function NavigationHeader() {
 
   return (
     <header
-      className="relative z-40 border-b border-slate-800 bg-slate-950 px-4 text-slate-100 sm:px-6"
+      className="masthead relative z-40 border-b border-slate-800 bg-slate-950 px-4 text-slate-100 sm:px-6"
       onKeyDown={(event) => {
         if (event.key !== 'Escape' || !open) return;
         setOpen(false);
@@ -26,7 +26,7 @@ export default function NavigationHeader() {
       }}
     >
       <div className="mx-auto flex min-h-16 max-w-6xl items-center gap-2 sm:min-h-20 sm:gap-4">
-        <Link to="/" onClick={() => setOpen(false)} className="mr-auto flex min-h-11 items-center gap-1.5 rounded-md font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 sm:gap-2 sm:text-xl">
+        <Link to="/" onClick={() => setOpen(false)} className="wordmark mr-auto flex min-h-11 items-center gap-1.5 rounded-md font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 sm:gap-2 sm:text-xl">
           <MultiversityIcon className="size-6 shrink-0 text-sky-300 sm:size-7" />
           <span>Multiversity</span>
         </Link>
@@ -42,7 +42,7 @@ export default function NavigationHeader() {
               onClick={() => setOpen(false)}
               className="flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-amber-300 aria-[current=page]:bg-sky-950 aria-[current=page]:text-sky-200"
             >
-              <Icon aria-hidden="true" className="size-4" />
+              <Icon aria-hidden="true" className="size-4 lg:hidden" />
               {label}
             </NavLink>
           ))}

@@ -67,6 +67,7 @@ function CinematicOverlay() {
     const narrationIndex = useExperience((s) => s.narrationIndex);
     const advance = useExperience((s) => s.advanceNarration);
     const skip = useExperience((s) => s.skipCinematic);
+    const lines = beat?.kind === 'cinematic' ? beat.narration.length : 0;
     const line = beat?.kind === 'cinematic' ? beat.narration[narrationIndex] : undefined;
     const timer = useRef<number | null>(null);
     const spoken = useNarrate(line?.text, line?.speaker, () => {
@@ -98,6 +99,7 @@ function CinematicOverlay() {
             <div className="mv-caption-dock">
                 <button type="button" className="mv-subtitle" key={narrationIndex} onClick={() => advance()}
                     aria-label={t('cinematic.next')} aria-describedby="mv-current-line">
+                    <span aria-hidden="true" className="line-meter" style={{ width: ((narrationIndex + 1) / lines * 100) + '%' }}/>
                     <span className="mv-subtitle-copy" id="mv-current-line" aria-live="polite">
                         {line.speaker && <span className="mv-kicker">{line.speaker}</span>}
                         <span className="mv-narration">{line.text}</span>
@@ -242,6 +244,7 @@ function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
     onConfirm: (option: T) => void;
 }) {
     const { t } = useTranslation('components-experience');
+    const decisionNumber = useExperience(s => s.decisions.length + 1);
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const setFocus = useExperience((s) => s.setFocus);
     const characters = useExperience((s) => s.script?.characters);
@@ -254,14 +257,14 @@ function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
     return (
         <div className="mv-panel mv-decision">
             <header>
-                <p className="mv-kicker">{title}</p>
+                <p className="mv-kicker">{options.some(o => 'next' in o) && <b>{t('common-nav:atlas.decision',{number:decisionNumber})} · </b>}{title}</p>
                 {options.some(o => 'historical' in o) && <HistoryGauge/>}
                 <h2>{prompt}</h2>
                 {options.some(o=>'next' in o) && <ReviewSources/>}
                 {options.some(o=>'next' in o) && <Coach topic={options.some(o=>'historical' in o && o.historical) ? 'choice' : 'fictional'}/>}
             </header>
             <div className="mv-choice-options" style={{ '--option-count': options.length } as CSSProperties}>
-                {options.map((option) => {
+                {options.map((option, index) => {
                     const speaker = speakerOf(option);
                     const who = speaker ? characters?.[speaker] : undefined;
                     return (
@@ -282,7 +285,7 @@ function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
                             }}
                         >
                             <span className="mv-option-head">
-                                <span aria-hidden="true">{option.icon}</span>
+                                <span aria-hidden="true" className="option-mark">{selectedId === option.id ? '✓' : String(index + 1).padStart(2,'0')}</span>
                                 <strong>{option.label}</strong>
                                 {'historical' in option && option.historical && <small className="text-teal-200">◆ {t('dispatch.history')}</small>}
                             </span>
@@ -649,6 +652,7 @@ function EndingOverlay() {
         <section className="experience-ending mv-ending" aria-labelledby="mv-ending-title">
             <div className="mv-ending-dock">
                 <div className="mv-ending-title">
+                    <div className="engraving">{t('common-nav:atlas.outcome')}</div>
                     <h1 id="mv-ending-title" ref={heading} tabIndex={-1}>{ending.title}</h1>
                     <p>{ending.subtitle}</p>
                 </div>
@@ -670,6 +674,7 @@ function EndingOverlay() {
                         </Link>
                     ) : <button type="button" onClick={reset} className="mv-primary">{t('ending.rewrite')}</button>}
                 </div>
+                <Link className="ending-library" to="/chapters">{t('common-nav:atlas.collection')} →</Link>
             </div>
             <dialog ref={record} className="mv-ending-dialog" aria-labelledby="mv-ending-record-title">
                 <header>
