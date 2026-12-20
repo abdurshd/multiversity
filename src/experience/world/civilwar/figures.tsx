@@ -1,3 +1,6 @@
+import { getLikeness } from '../likeness/profiles';
+import { LikenessHead } from '../likeness/Head';
+import { useMemo as useProfile } from 'react';
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -28,6 +31,7 @@ function Form({ position, size, color, rotation = 0, detail = 1 }: {
 export function PeriodFigure({ person, position, facing = 0, scale = 1, gesture = 'listen' }: {
     person: Person; position: Vec3; facing?: number; scale?: number; gesture?: Gesture;
 }) {
+    const profile=useProfile(()=>getLikeness({id:person}),[person]);
     const head = useRef<THREE.Group>(null);
     const arms = useRef<(THREE.Group | null)[]>([]);
     const forearms = useRef<(THREE.Group | null)[]>([]);
@@ -110,6 +114,7 @@ export function PeriodFigure({ person, position, facing = 0, scale = 1, gesture 
             </group>)}
             <group ref={head} position={[0, 4.23, 0]}>
                 <Form position={[0, 0.07, 0]} size={[0.33, 0.35, 0.31]} color={style.skin} />
+                 {['lincoln','grant','lee','douglass'].includes(person)?<group position={[0,.648,.066]} scale={1.61}><LikenessHead profile={profile}/></group>:<>
                 <Form position={[0, 0.76, -0.06]} size={[0.65, 0.77, 0.57]} color={style.hair} />
                 {manes && [-1, 1].flatMap(side => [0, 1, 2, 3].map(i =>
                     <Form key={`${side}-${i}`} position={[side * (0.45 + (i % 2) * 0.15), 0.55 + i * 0.22, -0.13]}
@@ -125,6 +130,7 @@ export function PeriodFigure({ person, position, facing = 0, scale = 1, gesture 
                     size={[0.47, person === 'lincoln' ? 0.26 : 0.36, 0.38]} color={style.beard} />}
                 {person === 'lincoln' && <Form position={[0, 0.41, 0.584]} size={[0.26, 0.105, 0.10]} color={style.skin} />}
                 <Form position={[0, 0.378, 0.649]} size={[0.17, 0.025, 0.018]} color="#5a3c32" />
+                </>}
                 {hat && <group position={[0, 1.21, 0]}>
                     <mesh>
                         <cylinderGeometry args={[0.82, 0.81, 0.12, 24]} />

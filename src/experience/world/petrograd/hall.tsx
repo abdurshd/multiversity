@@ -1,3 +1,4 @@
+import { Delegates } from '../places/Delegates';
 import { Suspense, useMemo } from 'react';
 import type { Vec3 } from '../../types';
 import { Actor, LeninSpeaker } from './figures';
@@ -159,6 +160,7 @@ export function SmolnyHall({ beat, ending, animate }: { beat: string; ending?: s
     return <group>
         <Scenery model={model} />
         <ContactShadows areas={floorShadows} />
+            {(beat==='plural-bridge'||beat==='plural-rights')&&<Delegates/>}
         <Surface finish="wood" size={[23.4, 27.2]} repeat={[4, 7]} position={[0, .006, -4.65]} rotation={flat} />
         <Surface finish="plaster" size={[22.7, 8.3]} repeat={[7, 3]} position={[0, 4.4, -16.893]} tint="#e7dbbf" />
         <Surface finish="wood" size={[6.67, 1.69]} repeat={[1.5, .5]} position={[0, 1.058, -4.48]} rotation={flat} tint="#ddba99" />

@@ -1,3 +1,4 @@
+import { RoadWatch } from './places/RoadWatch';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Fog, type Group } from 'three';
@@ -215,6 +216,7 @@ export function Varennes() {
         <>
             <Haze color="#26283d" near={24} far={119} />
             <VillageRoad />
+            <RoadWatch/>
             {((beat === 'varennes-intro' && index > 0) || beat === 'varennes-choice') && (
                 <>
                     <Actor id="louis" at={[-1.68, 0.08, 4.9]} facing={0.22} pose="think" outfit="statesman" />

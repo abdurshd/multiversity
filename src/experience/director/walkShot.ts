@@ -10,7 +10,7 @@ const streets: Partial<Record<EnvironmentId, [Vec3, Vec3, number]>> = {
     springfield: [[0, 10, 28], [0, 5.8, 0], 54],
     'paris-1789': [[0, 10, 26], [0, 5.7, 0], 54],
     'seoul-1945': [[1, 10, 28], [-1, 6, 0], 54],
-    'samarkand-day': [[3, 12, 20], [0, 5, 0], 55],
+    'samarkand-day': [[2, 6.4, 13], [0, 2.7, 0], 55],
     philadelphia: [[0, 12, 22], [0, 5, 0], 55],
     'berlin-1948': [[0, 12, 20], [0, 5, 0], 55],
 };

@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Berlin · 1948",
+    "context": "Road, rail and canal links to West Berlin were blocked. A bakery faced two shortages. It needed flour to make bread and fuel to fire the oven.",
+    "question": "What can a cargo flight accomplish?",
+    "answer": "Each flight carries only part of the city’s needs. Landing, unloading and clearing the runway must happen again and again. The aircraft on screen represent that cycle.",
+    "source": "Office of the Historian · Berlin Airlift",
+    "url": "https://history.state.gov/milestones/1945-1952/berlin-airlift",
+    "scenes": {
+      "cuba-intro": {
+        "place": "Washington · 1962",
+        "context": "The photos have reached the Cabinet Room. Every adviser sees the same prints.",
+        "question": "What is missing from the photographs?",
+        "answer": "They show equipment and construction. They cannot tell the advisers how the other side would respond to a blockade or an attack.",
+        "source": "JFK Presidential Library · October 16",
+        "url": "https://microsites.jfklibrary.org/cmc/oct16/index.html"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

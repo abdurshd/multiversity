@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Senat maydoni · 1825",
+    "context": "Rossiya taqvimi boʻyicha 14-dekabrda, Grigoriy taqvimi boʻyicha 26-dekabrda zobitlar mutlaq hokimiyatga qarshi chiqdi. Baʼzilari krepostnoylikni ham tugatmoqchi edi.",
+    "question": "Sadoqat qasamida nima yetishmaydi?",
+    "answer": "Qasam hukmdorni belgilaydi. Qaram dehqonlarning huquqlari ochiq qoladi. Uch modda va muhrlar oʻyindagi xayoliy muzokara vositalaridir.",
+    "source": "Президентская библиотека",
+    "url": "https://www.prlib.ru/node/619844",
+    "scenes": {
+      "charter": {
+        "place": "Majlis · 1825",
+        "context": "Bu majlis muzokaradan tugʻilgan muqobil yoʻlni koʻrsatadi. Aslida qoʻzgʻolon bostirilgan.",
+        "question": "Bu stoldan tashqariga nima chiqadi?",
+        "answer": "Imzolangan moddalarni yetkazish kerak. Chopar nizomni olib boradi, ammo amaldorlarni unga amal qilishga majburlay olmaydi.",
+        "source": "Президентская библиотека",
+        "url": "https://www.prlib.ru/node/619844"
+      }
+    }
+  },
   "title": "Ikki qasamyod orasidagi qish",
   "era": "Sankt-Peterburg · 1825-yil 26-dekabr (eski taqvimda 14-dekabr)",
   "beats": {

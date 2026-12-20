@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "라고스 · 2100년",
+    "context": "지금도 라고스 일부 지역에는 홍수가 납니다. 거대한 방벽과 물 위기, 관리자는 이야기를 위해 상상한 설정입니다. 미래 예측은 아닙니다.",
+    "question": "물 배급 명부에는 누가 오를까요?",
+    "answer": "단일 명부로 물 공급을 조율할 수 있습니다. 하지만 명부에서 빠진 가족은 모든 구역에서 물을 받지 못할 수도 있죠. 표결이 끝나면 응고지의 캠프를 찾아보세요.",
+    "source": "World Bank · Lagos Urban Transport Project",
+    "url": "https://documents1.worldbank.org/curated/en/217701468759313175/pdf/multi0page.pdf#page=13",
+    "scenes": {
+      "mars-intro": {
+        "place": "올림푸스 · 2150년",
+        "context": "정착지와 인구는 모두 허구입니다. 화면에는 급수 구역 한 곳만 보입니다.",
+        "question": "얼음에 대해 실제로 아는 것은 무엇인가요?",
+        "answer": "궤도 관측 결과 화성 일부 지역의 지하에 물이 얼어 있는 것으로 보입니다. 누가 이를 관리하고 세금을 거둘지는 이야기 속 문제입니다.",
+        "source": "NASA · SWIM ice map",
+        "url": "https://science.nasa.gov/resource/swim-map-shows-subsurface-water-ice-on-mars/"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

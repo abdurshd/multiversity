@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Lagos · 2100",
+    "context": "Bugun ham Lagosning ayrim joylarini suv bosadi. Baland toʻgʻon, suv inqirozi va Boshqaruvchi shu xayoliy kelajakka tegishli. Bu bashorat emas.",
+    "question": "Suv meʼyor bilan tarqatilsa, kimlar hisobga olinadi?",
+    "answer": "Yagona roʻyxat suv yetkazishni tartibga solishi mumkin. Undan tushib qolgan oila esa hamma tumanda suvsiz qolishi mumkin. Ovoz berishdan soʻng Ngozining lagerini qidiring.",
+    "source": "World Bank · Lagos Urban Transport Project",
+    "url": "https://documents1.worldbank.org/curated/en/217701468759313175/pdf/multi0page.pdf#page=13",
+    "scenes": {
+      "mars-intro": {
+        "place": "Olimp · 2150",
+        "context": "Manzilgoh ham, uning aholisi soni ham toʻqima. Bu yerda faqat bitta suv taʼminoti hududi koʻrinadi.",
+        "question": "Muz haqida aslida nima maʼlum?",
+        "answer": "Orbitadan olib borilgan kuzatuvlar Marsning ayrim joylarida yer ostida suv muzi borligini koʻrsatadi. Uni kim boshqarishi yoki kim soliq olishi hikoyaga tegishli.",
+        "source": "NASA · SWIM ice map",
+        "url": "https://science.nasa.gov/resource/swim-map-shows-subsurface-water-ice-on-mars/"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

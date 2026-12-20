@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Uxan · 30.12.2019",
+    "context": "31-dekabrda JSSTning Xitoydagi vakolatxonasi pnevmoniya holatlari haqida xabar oldi. 5-yanvar hisobotida sabab hali nomaʼlum edi. Doktor Lin, suhbat va qarorlar sahnalashtirilgan.",
+    "question": "Keyingi navbatchilar hisobotdan nimani bilishi mumkin?",
+    "answer": "Bir nechta oʻxshash holat kuzatuvlarni ulashish uchun asosdir. Bu sahnadagi hujjat sababni ham, ogohlantirish nimani oʻzgartirishini ham isbotlamaydi. Natijalar xayoliy.",
+    "source": "WHO · 5 January 2020",
+    "url": "https://www.who.int/Emergencies/Disease-Outbreak-News/Item/2020-DON229",
+    "scenes": {
+      "vaccine-intro": {
+        "place": "Yuk ombori · 2020",
+        "context": "Dastlabki yuklar tayyor. Taqsimotga oid bu yigʻilish toʻqima.",
+        "question": "Nega teng buyurtma teng imkoniyat bermaydi?",
+        "answer": "Ombordagi qutini hali yetkazish kerak. Reyslar bekor qilinsa, markazdan uzoq klinika buyurtma bergan boʻlsa ham koʻproq kutishi mumkin.",
+        "source": "UNICEF · Vaccine freight",
+        "url": "https://www.unicef.org/supply/stories/overcoming-covid-19-disruptions-transport-vaccines"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {
@@ -365,7 +383,7 @@
     }
   },
   "title": "Ogohlantirish",
-  "era": "Uxan · 2019",
+  "era": "Uxan · 30.12.2019",
   "endings": {
     "contained": {
       "title": "Boʻlmagan epidemiya",

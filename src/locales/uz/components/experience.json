@@ -1,4 +1,14 @@
 {
+  "journal": {
+    "notes": "Sahna izohlari",
+    "context": "Tarixiy vaziyat",
+    "future": "Tasavvurdagi voqealar",
+    "choices": "Tanlovlaringiz",
+    "record": "Tarixdagi qaror",
+    "alternate": "Muqobil yoʻl",
+    "model": "Simulyatsiya",
+    "scale": "Qahramonlar, suhbat va natijalar sahnalashtirilgan. Ekrandagi odamlar guruhlarni ifodalaydi, ularning umumiy sonini emas."
+  },
   "stats": {
     "chaos": "Tartibsizlik",
     "freedom": "Erkinlik",

@@ -1,4 +1,30 @@
 {
+  "journal": {
+    "place": "London · 1938",
+    "context": "The Munich agreement ceded the Sudetenland to Germany. Chamberlain returned to Britain with a separate declaration signed by Hitler. The crowds saw a promise of peace.",
+    "question": "Whose safety was missing from that promise?",
+    "answer": "Britain avoided immediate war. Czechoslovakia lost territory and the protection of its frontier. Compare the relief in London with the dispatch from Prague.",
+    "source": "Imperial War Museums · p. 40",
+    "url": "https://www.iwm.org.uk/sites/default/files/files/2023-10/holocaust_galleries_large_print_guide.pdf#page=40",
+    "scenes": {
+      "southwick-intro": {
+        "place": "Southwick · 1944",
+        "context": "The crossing depends on a break in the weather. Ships are already committed to the attempt.",
+        "question": "Why is a delay costly?",
+        "answer": "Ships at sea have to turn back or wait. In the alternate campaign, a longer fight in Africa has also left fewer craft to spare.",
+        "source": "Imperial War Museums · D-Day",
+        "url": "https://www.iwm.org.uk/sites/default/files/files/2023-10/second_world_war_galleries_large_print.pdf#page=96"
+      },
+      "southwick-intro-b": {
+        "place": "Southwick · 1944",
+        "context": "The crossing depends on a break in the weather. Ships are already committed to the attempt.",
+        "question": "Why is a delay costly?",
+        "answer": "Ships at sea have to turn back or wait. In the alternate campaign, a longer fight in Africa has also left fewer craft to spare.",
+        "source": "Imperial War Museums · D-Day",
+        "url": "https://www.iwm.org.uk/sites/default/files/files/2023-10/second_world_war_galleries_large_print.pdf#page=96"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

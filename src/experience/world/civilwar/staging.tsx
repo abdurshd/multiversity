@@ -42,7 +42,7 @@ export function TelegraphOffice({ label }: { label: string }) {
             <cylinderGeometry args={[0.23, 0.33, 0.54, 12]} />
             <meshStandardMaterial ref={signal} color="#ffc681" emissive="#f09a47" />
         </mesh>
-        <pointLight position={[-2.2, 4.45, 3.75]} color="#ffb267" intensity={115} distance={18} />
+        <pointLight position={[-2.2, 4.45, 3.75]} color="#ffb267" intensity={31} distance={18} />
     </group>;
 }
 

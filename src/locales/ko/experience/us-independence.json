@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "필라델피아 · 1776",
+    "context": "대륙회의가 독립에 표를 던진 날은 7월 2일이었다. 이틀 뒤 존 던랩이 활자로 조판할 문안이 승인됐다.",
+    "question": "서명한 양피지 대신 낱장 인쇄물을 보낸 이유는?",
+    "answer": "인쇄소는 하룻밤에 여러 부를 찍을 수 있었다. 전령은 똑같은 문장을 먼 의회와 군영에 전할 수 있었다. 표결만으로는 할 수 없는 일이었다.",
+    "source": "US National Archives",
+    "url": "https://www.archives.gov/founding-docs/declaration/how-did-it-happen",
+    "scenes": {
+      "valley-forge-intro": {
+        "place": "밸리포지 · 1777년",
+        "context": "병사들은 겨울을 날 오두막을 직접 지었습니다. 부대마다 옷이 부족한 정도는 달랐습니다.",
+        "question": "솥 앞에 선 줄은 무엇을 말해 줄까요?",
+        "answer": "오두막은 바람을 막아도 식량과 옷을 대신할 수 없습니다. 굶주린 병사들을 다시 출정시키면 무엇부터 잃게 될까요?",
+        "source": "National Park Service · Valley Forge",
+        "url": "https://www.nps.gov/vafo/learn/historyculture/valley-forge-history-and-significance.htm"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {
@@ -25,7 +43,7 @@
       "hotspots": {
         "bell": {
           "label": "주의사당의 종",
-          "title": "마당의 종",
+          "title": "첨탑 안의 종",
           "description": "1752년에 주조되어 첫 타종에 금이 간 이 종에는 레위기의 구절이 새겨져 있다. \"온 땅의 모든 거민에게 자유를 공포하라.\" 아직 아무도 이것을 자유의 종이라 부르지 않는다. 60년 뒤 노예제 폐지론자들이 그 이름을 붙일 것이다. 종에 새겨진 약속이 아직 모두에게 해당되지 않기 때문이다."
         },
         "print-shop": {

@@ -1,3 +1,4 @@
+import { Jongno } from '../places/Jongno';
 import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as THREE from 'three';
@@ -6,7 +7,7 @@ import { Flag } from '../civilwar';
 import { mulberry32 } from '../parts';
 import { brickTexture, groundNoise, pavingTexture } from '../textures';
 import { PeriodFigure } from './figures';
-import { Batch, Block, Grove, MountainChain, People, Ribbon, type Instance, type Point } from './scenery';
+import { Batch, Block, Grove, MountainChain, Ribbon, type Instance, type Point } from './scenery';
 
 const roofTiles = '#37474b';
 const greenPaint = '#416d5b';
@@ -79,7 +80,7 @@ function Gate() {
         return new THREE.ExtrudeGeometry(shape, { depth: 9, bevelEnabled: false, curveSegments: 12 });
     }, []);
     useEffect(() => () => arch.dispose(), [arch]);
-    return <group position={[0, 0, -28]}>
+    return <group position={[30, 0, -28]}>
         <mesh geometry={arch} position={[0, 0, -4.5]} castShadow receiveShadow>
             <meshStandardMaterial color="#b8ae97" roughness={0.98} side={THREE.DoubleSide} />
         </mesh>
@@ -161,6 +162,7 @@ function HanokRow() {
 
 export function LiberationStreet({ beat }: { beat: string }) {
     const crowd = beat === 'intro';
+    const returning=useExperience(s=>s.narrationIndex>=2);
     const coalition = beat === 'one-korea';
     const stones = useMemo(() => {
         const rand = mulberry32(97);
@@ -179,20 +181,19 @@ export function LiberationStreet({ beat }: { beat: string }) {
         <Grove count={110} seed={13} strips={[[-64, -55, 53, 80], [72, -44, 55, 93], [2, -128, 137, 17]]} />
         <HanokRow />
         <GovernmentBuilding />
+            <Jongno celebrate={crowd}/>
         <Gate />
         <Flag position={[12.5, 0, 4]} kind="korea" height={9.3} size={1.45} />
-        <Flag position={[-23.5, 0, -3]} kind="us-1917" height={8.2} />
+        {!crowd && <Flag position={[-23.5, 0, -3]} kind="us-1917" height={8.2} />}
         <Flag position={[-12, 0, -11]} kind="korea" height={8.1} size={1.2} />
-        <People at={[-10, 0.1, 15]} count={crowd ? 18 : 5} seed={5} military={!crowd} speed={crowd ? 0.72 : 0.31} spread={5} />
-        <People at={[11, 0.1, 4]} count={crowd ? 19 : 6} seed={9} heading={3.09} speed={0.62} spread={4.6} />
-        <FieldCar at={[-11, 0.03, 17]} turn={0.24} />
+        {!crowd && <group position={[-11,.1,9]} scale={1.82}><FieldCar at={[0,0,0]} turn={0.24}/></group>}
         {coalition ? <>
             <PeriodFigure id="rhee" at={[-2.4, 0.12, -5]} facing={0.51} gesture="read" />
             <PeriodFigure id="kim" at={[2.4, 0.12, -5.1]} facing={-0.59} />
             <Block at={[0, 1.84, -3.65]} size={[2.85, 0.19, 1.15]} color="#4d3c2c" />
             <Block at={[0, 0.92, -3.65]} size={[1.89, 1.81, 0.66]} color="#64503b" />
             <Block at={[0.22, 1.96, -3.61]} size={[0.52, 0.055, 0.73]} color="#d8c5a2" turn={0.19} />
-        </> : <PeriodFigure id="rhee" at={[0, 0.1, -6]} facing={0.28} gesture={beat === 'trusteeship-choice' ? 'read' : 'wait'} />}
+        </> : (!crowd||returning) && <PeriodFigure id="rhee" at={[0, 0.1, -6]} facing={0.28} gesture={beat === 'trusteeship-choice' ? 'read' : 'wait'} />}
         {beat === 'explore-seoul' && <group position={[-13.3, 1.48, 14.7]} rotation={[0, -0.14, 0]}><MapBoard mode="partition" w={3.8} h={3.3} /></group>}
     </>;
 }

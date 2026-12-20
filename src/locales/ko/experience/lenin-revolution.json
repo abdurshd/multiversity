@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "페트로그라드 · 1917",
+    "context": "러시아 임시정부와 페트로그라드 소비에트는 불안한 관계를 이어 갔다. 식량 부족은 이전 정부가 무너진 원인 중 하나였다.",
+    "question": "곡물 열차에 실린 양을 누가 확인할 수 있을까?",
+    "answer": "구역 장부를 보자. 첫 서명은 발송 기록이다. 두 번째 서명이 필요하면 받는 쪽도 수량에 이의를 제기할 수 있다. 열차와 구역 표결은 가상 설정이다.",
+    "source": "1914–1918 Online · Siobhan Peeling",
+    "url": "https://encyclopedia.1914-1918-online.net/article/provisional-government/",
+    "scenes": {
+      "plural-bridge": {
+        "place": "스몰니 · 1917년",
+        "context": "이 가상 회의에서는 대표들이 떠나지 않았습니다. 탁자 위에 여러 초안이 놓여 있습니다.",
+        "question": "두 번째 서명은 언제 의미가 있을까요?",
+        "answer": "공개적으로 반대할 수 있는 대표는 거짓 보고에 이의를 제기할 수 있습니다. 협박에 못 이긴 서명은 밖에서 기다리는 사람들을 지켜주기 어렵습니다.",
+        "source": "1914–1918 Online · Siobhan Peeling",
+        "url": "https://encyclopedia.1914-1918-online.net/article/provisional-government/"
+      }
+    }
+  },
   "beats": {
     "arrival": {
       "narration": {

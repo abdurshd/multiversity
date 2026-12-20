@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Senate Square · 1825",
+    "context": "On December 14 by Russia’s calendar, December 26 by the Gregorian calendar, officers challenged autocracy. Some also wanted to end serfdom.",
+    "question": "What is missing from a pledge of loyalty?",
+    "answer": "An oath names the ruler. It leaves the rights of serfs unresolved. The three articles and the seals you spend here are a fictional negotiation.",
+    "source": "Президентская библиотека",
+    "url": "https://www.prlib.ru/node/619844",
+    "scenes": {
+      "charter": {
+        "place": "Assembly · 1825",
+        "context": "This chamber shows a negotiated alternative. The uprising was suppressed in reality.",
+        "question": "What travels beyond this table?",
+        "answer": "The signed articles must leave the room. A courier can deliver a charter, but cannot make officials enforce it.",
+        "source": "Президентская библиотека",
+        "url": "https://www.prlib.ru/node/619844"
+      }
+    }
+  },
   "title": "The Winter Between Two Oaths",
   "era": "St Petersburg · 26 December 1825 (14 December O.S.)",
   "beats": {

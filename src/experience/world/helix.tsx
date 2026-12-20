@@ -1,3 +1,5 @@
+import { ServiceOrbits } from './places/ServiceOrbits';
+import { Lattice } from './places/Lattice';
 import { DataPortals } from './LivingSets';
 /* AI Revolution worlds: the Helix Labs campus before dawn, Juno's control room, the capital
    three years later and the Northgate data centre. Every place and person here is invented. */
@@ -272,6 +274,7 @@ export function HelixCampus() {
             ))}
             <Sign text="HELIX LABS" at={[0, 18.6, -39.7]} width={30} height={3.4} color="#eaf8ff" />
             <GrowthBoard />
+            <Lattice/>
             <Lamps lit points={lamps} height={7.5} color="#39424d" />
             <CityTrees night spots={[[-34, -14], [40, 18], [-36, 22], [36, 36], [-30, -30], [28, -30], [-40, 2]]} />
             {/* the night picket by the gate */}
@@ -592,6 +595,7 @@ export function DataHall() {
                 <meshStandardMaterial color="#c8432a" roughness={0.5} metalness={0.3} />
             </mesh>
             <Core mood={mood} />
+            {mood!=='dark' && <ServiceOrbits alarm={armed} still={still}/>}
             <DataPortals alert={armed}/>
             <Sign text="NORTHGATE · CORE 1" at={[0, 23, -21.6]} width={14} height={1.2} color="#9fdcff" />
             <Crowd spots={[{ at: [-22, 0, -4], count: 1, spread: 0.4, facing: -1.2 }, { at: [22, 0, 12], count: 2, spread: 3, facing: 1.4 }]} palette={armed ? ['#4d5a3c', '#5a6648'] : ['#d8dde2', '#3d5a80']} seed={47} scale={6} />

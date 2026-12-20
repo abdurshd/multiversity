@@ -1,3 +1,4 @@
+import { SceneNotes } from "./SceneNotes";
 import { Evidence, ReviewSources } from '../story/FieldNotes';
 import { Coach } from './Coach';
 import { finishLesson } from '../tutorial';
@@ -139,11 +140,13 @@ function Narration({ beat }: { beat: Extract<Beat, { kind: 'cinematic' }> }) {
     const { t } = useTranslation('experience-lenin-revolution');
     const index = useExperience((s) => s.narrationIndex);
     const heading = useRef<HTMLHeadingElement>(null);
+    const [reading,setReading]=useState(false);
     const closing = beat.id === 'reflection';
-    useNarrate(beat.narration[index]?.text, beat.narration[index]?.speaker);
+    useNarrate(reading?undefined:beat.narration[index]?.text, beat.narration[index]?.speaker);
     useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [beat.id]);
     return <section className="lenin-council lenin-narration" aria-labelledby="lenin-caption-title">
         <div className="lenin-panel">
+            <SceneNotes reading={reading} setReading={setReading}/>
             <div className="lenin-caption-copy" key={index} aria-live="polite">
                 <h2 ref={heading} tabIndex={-1} id="lenin-caption-title">{t(`ui.scenes.${beat.id}.${index}`)}</h2>
                 <p className="lenin-description">{beat.narration[index]?.text}</p>

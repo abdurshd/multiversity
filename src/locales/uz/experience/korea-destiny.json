@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Seul · 1945",
+    "context": "Koʻchaning sharqiga qarang. Mustamlaka maʼmuriyati Kvanxvamun darvozasini saroyning markaziy oʻqidan chetga surdi. Bu sahnada masofalar qisqartirilgan va ozodlikdan keyingi bir necha oy birlashtirilgan.",
+    "question": "Dekabr taklifi saylovni kafolatladimi?",
+    "answer": "Moskva bayonoti maslahatlashuv va besh yilgacha vasiylikni taklif qildi. Umummilliy saylov va yagona hukumat bu hikoyadagi ehtimoliy natijalardir.",
+    "source": "Jongno-gu · Gwanghwamun",
+    "url": "https://www.jongno.go.kr/English.do?menuId=6030&menuNo=6030",
+    "scenes": {
+      "armistice": {
+        "place": "Panmunjom · 1953",
+        "context": "Harbiy vakillar sulh bitimini imzolaydi. Ikki tomonga ajralgan oila esa hamon birlasha olmaydi.",
+        "question": "Imzolar qaysi muammoni hal qiladi?",
+        "answer": "Bitim janglarni toʻxtatib, harbiysizlashtirilgan hududni belgilaydi. Siyosiy kelishuv masalasi ochiq qoladi.",
+        "source": "US National Archives · Korean Armistice",
+        "url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

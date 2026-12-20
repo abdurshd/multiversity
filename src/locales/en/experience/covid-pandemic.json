@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Wuhan · 30 Dec 2019",
+    "context": "WHO’s China office was informed of a cluster of pneumonia on December 31. In its January 5 report, the cause was still unknown. Dr Lin, the dialogue and the decisions here are dramatizations.",
+    "question": "What can the next shift know from the report?",
+    "answer": "A cluster is a reason to share observations. The document in this scene cannot establish the cause or predict what a warning would have changed. The outcomes are fictional.",
+    "source": "WHO · 5 January 2020",
+    "url": "https://www.who.int/Emergencies/Disease-Outbreak-News/Item/2020-DON229",
+    "scenes": {
+      "vaccine-intro": {
+        "place": "Freight depot · 2020",
+        "context": "The first consignments are ready. The allocation hearing is fictional.",
+        "question": "Why can equal orders still mean unequal access?",
+        "answer": "A box on a pallet still needs transport. When flights disappear, a clinic far from the hub can wait longer even if it has an order.",
+        "source": "UNICEF · Vaccine freight",
+        "url": "https://www.unicef.org/supply/stories/overcoming-covid-19-disruptions-transport-vaccines"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {
@@ -365,7 +383,7 @@
     }
   },
   "title": "The Warning",
-  "era": "Wuhan · 2019",
+  "era": "Wuhan · 30 Dec 2019",
   "endings": {
     "contained": {
       "title": "The Outbreak That Wasn't",

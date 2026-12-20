@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Paris · 14 VII 1789",
+    "context": "Fear of food shortages drove up bread prices. Troops were gathering near Paris. At the bakery, those two threats meet.",
+    "question": "What did the crowd need from the Bastille?",
+    "answer": "The crowd had found weapons at the Invalides. The fortress held gunpowder. A delegation might secure it without a battle, but who could guarantee safe passage?",
+    "source": "Élysée · 14 juillet",
+    "url": "https://www.elysee.fr/la-presidence/la-fete-nationale-du-14-juillet",
+    "scenes": {
+      "varennes-intro": {
+        "place": "Varennes · 1791",
+        "context": "The royal family fled in disguise. The carriage has reached a blocked road.",
+        "question": "What happens when the king is recognised?",
+        "answer": "An ordinary travel check becomes a choice about who has authority to detain a king. The villagers and the checkpoint are dramatized.",
+        "source": "Château de Versailles · Flight to Varennes",
+        "url": "https://en.chateauversailles.fr/discover/history/great-characters/axel-von-fersen"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

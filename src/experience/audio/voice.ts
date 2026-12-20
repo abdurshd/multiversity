@@ -1,6 +1,4 @@
-/* Spoken narration. A recorded clip is used when the episode ships one for the line
-   (public/voice/<chapter>/<lang>/<hash>.mp3); otherwise the browser's own voice reads it.
-   When neither exists the line stays silent and the subtitle carries it alone. */
+/* Only play matching recordings. Unrecorded lines remain subtitled. */
 import { sound } from './sound';
 
 /** 32-bit FNV-1a of the trimmed line: the clip file name. Mirrored in scripts/voice-lines.cjs. */
@@ -20,18 +18,7 @@ interface SpeakOptions {
     chapterId: string;
     /** i18n language code: en, uz or ko. */
     lang: string;
-    /** Who is talking; the browser voice shifts pitch per speaker. */
     speaker?: string;
-}
-
-const LOCALE: Record<string, string> = { en: 'en', uz: 'uz', ko: 'ko' };
-const PREFERRED = /natural|neural|premium|enhanced|google|online/i;
-
-function speakerPitch(speaker: string | undefined): number {
-    if (!speaker) return 1;
-    let sum = 0;
-    for (let i = 0; i < speaker.length; i++) sum = (sum * 31 + speaker.charCodeAt(i)) % 997;
-    return 0.82 + (sum % 9) * 0.045;
 }
 
 class VoiceEngine {
@@ -58,19 +45,10 @@ class VoiceEngine {
         void this.manifest(chapterId, lang.slice(0, 2));
     }
 
-    private browserVoice(lang: string): SpeechSynthesisVoice | null {
-        if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
-        const wanted = LOCALE[lang] ?? lang;
-        const voices = window.speechSynthesis.getVoices().filter((voice) => voice.lang.toLowerCase().startsWith(wanted));
-        if (!voices.length) return null;
-        return voices.find((voice) => PREFERRED.test(voice.name)) ?? voices[0];
-    }
-
     stop() {
         this.token++;
         this.audio?.pause();
         this.audio = null;
-        if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
         sound.duck(false);
         const finish = this.finish;
         this.finish = null;
@@ -106,31 +84,8 @@ class VoiceEngine {
             });
         }
 
-        const voice = this.browserVoice(lang);
-        if (!voice) return 'silent';
-        return new Promise<Spoken>((resolve) => {
-            const utterance = new SpeechSynthesisUtterance(line);
-            const done = (result: Spoken) => {
-                if (this.finish !== done) return;
-                this.finish = null;
-                sound.duck(false);
-                resolve(result);
-            };
-            utterance.voice = voice;
-            utterance.lang = voice.lang;
-            utterance.rate = 0.97;
-            utterance.pitch = speakerPitch(options.speaker);
-            utterance.onend = () => done('spoken');
-            utterance.onerror = () => done('silent');
-            this.finish = done;
-            sound.duck(true);
-            window.speechSynthesis.speak(utterance);
-        });
+        return 'silent';
     }
 }
 
 export const voice = new VoiceEngine();
-if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    // Chrome fills the voice list asynchronously; asking once starts the load.
-    window.speechSynthesis.getVoices();
-}

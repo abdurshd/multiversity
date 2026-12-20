@@ -1,4 +1,19 @@
 {
+  "fieldNotes": {
+    "units": "Counts show simulation units. Historical army totals are uncertain.",
+    "legacy": "Pir Muhammad’s claim was contested. Powerful amirs gave Samarkand to Khalil Sultan. Timurid rule continued under Shah Rukh.",
+    "council": "This council is imagined. Timur’s expedition left for Ming China in late 1404.",
+    "mosque": "Clavijo witnessed work on the portal. The exact figures and repeated demolitions belong to the story.",
+    "registan": "In 1404 this was a market. The three madrasahs standing here today were built later.",
+    "notes": "Historical notes",
+    "city": "Samarkand · 1404",
+    "road": "Road to Otrar · 1404–05",
+    "fiction": "Alternate history",
+    "cityText": "The envoy Clavijo saw silks for sale and the great mosque’s portal being rebuilt. Follow the stalls from the Registan toward Bibi Khanum. The three schools familiar today came later. Ulugh Beg was ten. The council and its dialogue are imagined.",
+    "roadText": "You see one column of a much larger expedition. A figure of 200,000 fighters is reported for the whole force, but historians warn that such totals were inflated. Traders, families and baggage travelled with the army. No reliable headcount survives for this stretch of road.",
+    "fictionText": "This path departs from the record. The decisions, encounters and outcomes here are imagined. The historical expedition went east, and the question of succession outlived Timur.",
+    "date": "Timur left Samarkand in late 1404 for a campaign against Ming China. He died at Otrar in February 1405."
+  },
   "title": "The Iron Emir's Last Campaign",
   "era": "Samarkand · 1404 AD",
   "beats": {
@@ -596,9 +611,9 @@
       "khan-crisis-council": "Three princes have signed. My brother is still waiting at the gate. Each prince says another must pay for his horses."
     },
     "notes": {
-      "east": "Winter ledger · Grain for the army means less fodder for the pack train.",
-      "consolidate": "Yusuf · The succession writ has a name but no seals from the amirs.",
-      "west": "Merchant’s chest · The road west is open. The merchants still carry claims for losses at Ankara.",
+      "east": "Winter ledger · The horses need fodder all the way to Otrar. Every sack for the cavalry takes space on my brother’s pack train.",
+      "consolidate": "Yusuf · The draft names Timur’s grandson Pir Muhammad. Without the amirs’ seals, who will open Samarkand’s gates to him?",
+      "west": "Merchant’s chest · The accounts still show losses from Ankara in 1402. A second western campaign would put the same caravans at risk.",
       "press-on": "Otrar tally · Loaded animals cannot carry the sick as well.",
       "wait": "Yusuf · The physicians ask for a night. Rival heirs are already sending couriers.",
       "shahrukh": "Herat register · Officials can keep taxes flowing. The army has promised nothing.",

@@ -18,7 +18,7 @@ export interface Site {
 // Positions are on the same streets used by the walking scenes. The local
 // inspection stage is twelve units across, facing +Z before rotation.
 export const sites: Record<string, Site> = {
-    'us-independence': {world:'philadelphia',at:[0,.16,23],scale:1.24,arrival:[-6,.15,18],outfit:'statesman',trade:'press',cloth:'#865736',
+    'us-independence': {world:'philadelphia',at:[0,.16,23],scale:1.24,arrival:[-6,.15,18],outfit:'statesman',trade:'press',cloth:'#234757',
         refuge:['united-states','confederated-states','republic-alone'],loss:['british-victory','british-victory-yorktown']},
     'russian-empire': {world:'senate-1825',at:[8,.32,16],scale:.62,arrival:[4,.32,12],outfit:'frock-coat',trade:'clerk',cloth:'#406a5b',
         refuge:['charter'],loss:['suppression']},
@@ -28,13 +28,13 @@ export const sites: Record<string, Site> = {
         refuge:['compact','protected'],loss:['fragmented','authority']},
     'hitler-rise': {world:'munich-1923',at:[0,.16,8],scale:1.1,arrival:[-5,.16,0],outfit:'homburg',trade:'press',cloth:'#61625a',
         refuge:['republic-endures','republic-defended'],loss:['downfall','himmler-reich','beer-hall','beer-hall-open']},
-    'world-war-1': {world:'sarajevo-1914',at:[-14,.24,-26],turn:Math.PI,scale:.8,arrival:[-20,.22,-23],outfit:'suit',trade:'clerk',cloth:'#885044',
+    'world-war-1': {world:'sarajevo-1914',at:[-24,.24,-22],turn:Math.PI,scale:.65,arrival:[-20,.22,-23],outfit:'suit',trade:'clerk',cloth:'#885044',
         refuge:['long-peace','long-peace-belgrade'],loss:['total-defeat']},
     'korea-destiny': {world:'seoul-1945',at:[0,.2,21],scale:.85,arrival:[-5,.2,19],outfit:'suit',trade:'clerk',cloth:'#387577',
         refuge:['neutral-korea','blue-korea'],loss:['atomic-war']},
-    'cold-war': {world:'berlin-1948',at:[0,.2,16],scale:1.08,arrival:[5,.2,11],outfit:'frock-coat',trade:'bread',cloth:'#88584a',
+    'cold-war': {world:'berlin-1948',at:[0,.2,16],scale:.59,arrival:[5,.2,11],outfit:'frock-coat',trade:'bread',cloth:'#88584a',
         refuge:['wall-falls'],loss:['nuclear-war','soviet-victory','soviet-victory-berlin','soviet-victory-cuba','soviet-victory-convoy']},
-    'covid-pandemic': {world:'covid-hospital',at:[0,.24,7],scale:1.04,arrival:[-5,.24,4],outfit:'scrubs',trade:'clinic',cloth:'#347d85',
+    'covid-pandemic': {world:'covid-hospital',at:[0,.24,7],scale:1.17,arrival:[-5,.24,4],outfit:'scrubs',trade:'clinic',cloth:'#347d85',
         refuge:['contained','peoples-vaccine','careful-country'],loss:['long-plague']},
     'ai-revolution': {world:'ai-campus',at:[0,.24,35],scale:1.37,arrival:[6,.23,35],outfit:'casual',trade:'network',cloth:'#74477c',
         refuge:['partnership','careful-peace'],loss:['paperclip','flash-war','disconnect']},
@@ -44,9 +44,9 @@ export const sites: Record<string, Site> = {
         refuge:['no-appeasement','allied-victory'],loss:['nazi-europe','d-day-fails']},
     'lincoln-era': {world:'springfield', at:[0,.16,16],scale:1.34,outfit:'frock-coat',trade:'wire',cloth:'#475659',arrival:[-6,.15,9],
         refuge:['lincoln-survives','lincoln-survives-grant','union-restored','peaceful-abolition'],loss:['confederacy-wins','confederacy-antietam','confederacy-peaceful']},
-    'french-revolution': {world:'paris-1789',at:[0,.15,16],scale:1.15,outfit:'statesman',trade:'bread',cloth:'#a26332',arrival:[-5,.14,11],
+    'french-revolution': {world:'paris-1789',at:[0,.15,16],scale:.62,outfit:'statesman',trade:'bread',cloth:'#7d392d',arrival:[-5,.14,11],
         refuge:['constitutional-monarchy','girondist-victory','girondist-victory-danton','directory-republic'],loss:['robespierre-eternal','old-regime','old-regime-valmy','old-regime-marengo']},
-    'timur-legacy': {world:'samarkand-day', at:[0,.12,16], scale:1.04, outfit:'scholar', trade:'scribe', cloth:'#b04439',
+    'timur-legacy': {world:'samarkand-day', at:[0,.12,16], scale:.51, outfit:'scholar', trade:'scribe', cloth:'#b04439',
         arrival:[4,.15,9], refuge:['unified-succession'], loss:['historical-fragmentation']},
 };
 

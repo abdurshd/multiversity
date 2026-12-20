@@ -1,3 +1,5 @@
+import { SceneNotes } from './SceneNotes';
+import { TimurHistory } from './TimurHistory';
 import { Coach } from './Coach';
 import { finishLesson, useLesson } from '../tutorial';
 import { Evidence, FieldNotes, ReviewSources } from '../story/FieldNotes';
@@ -70,17 +72,19 @@ function CinematicOverlay() {
     const lines = beat?.kind === 'cinematic' ? beat.narration.length : 0;
     const line = beat?.kind === 'cinematic' ? beat.narration[narrationIndex] : undefined;
     const timer = useRef<number | null>(null);
-    const spoken = useNarrate(line?.text, line?.speaker, () => {
+    const timur = useExperience(s => s.script?.chapterId === 'timur-legacy');
+    const [reading, setReading] = useState(false);
+    const spoken = useNarrate(reading ? undefined : line?.text, line?.speaker, () => {
         // a short breath after the voice, then the next line
         timer.current = window.setTimeout(() => useExperience.getState().advanceNarration(), 650);
     });
     useEffect(() => () => {
         if (timer.current) window.clearTimeout(timer.current);
-    }, [narrationIndex]);
+    }, [narrationIndex, reading]);
 
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
-            if (event.repeat || (event.key !== ' ' && event.key !== 'Enter' && event.key !== 'ArrowRight')) return;
+            if (reading || event.repeat || (event.key !== ' ' && event.key !== 'Enter' && event.key !== 'ArrowRight')) return;
             const target = event.target as HTMLElement | null;
             if (target && target.closest('button, a, select, input')) return;
             event.preventDefault();
@@ -88,7 +92,7 @@ function CinematicOverlay() {
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, []);
+    }, [reading]);
 
     if (!line) return null;
     return (
@@ -97,6 +101,8 @@ function CinematicOverlay() {
                 {t('cinematic.skip')}
             </button>
             <div className="mv-caption-dock">
+                {!timur && <SceneNotes reading={reading} setReading={setReading}/>}
+                {timur && beat && <TimurHistory beat={beat.id} reading={reading} setReading={setReading} />}
                 <button type="button" className="mv-subtitle" key={narrationIndex} onClick={() => advance()}
                     aria-label={t('cinematic.next')} aria-describedby="mv-current-line">
                     <span aria-hidden="true" className="line-meter" style={{ width: ((narrationIndex + 1) / lines * 100) + '%' }}/>
@@ -244,6 +250,7 @@ function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
     onConfirm: (option: T) => void;
 }) {
     const { t } = useTranslation('components-experience');
+    const timur = useExperience(s => s.script?.chapterId === 'timur-legacy');
     const decisionNumber = useExperience(s => s.decisions.length + 1);
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const setFocus = useExperience((s) => s.setFocus);
@@ -288,6 +295,8 @@ function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
                                 <span aria-hidden="true" className="option-mark">{selectedId === option.id ? '✓' : String(index + 1).padStart(2,'0')}</span>
                                 <strong>{option.label}</strong>
                                 {'historical' in option && option.historical && <small className="text-teal-200">◆ {t('dispatch.history')}</small>}
+                                {timur && 'next' in option && !('historical' in option && option.historical) &&
+                                    <small className="text-amber-200">{t('experience-timur-legacy:fieldNotes.fiction')}</small>}
                             </span>
                             {who && <span className="mv-option-who">{who.name}</span>}
                             <span className="mv-option-detail">{option.description}</span>
@@ -391,6 +400,8 @@ function BattleOverlay() {
     const field = battleDeployment(beat);
     const { era, icons } = orderStyle(battle.era, battle.orders);
     const outcome = hud.outcome;
+    const units = chapter === 'timur-legacy' &&
+        <small className="timur-units">{t('experience-timur-legacy:fieldNotes.units')}</small>;
 
     const pickTactic = (opt: TacticalOption) => {
         const sim = simRef.state;
@@ -444,7 +455,7 @@ function BattleOverlay() {
                 <section className={'mv-map-intro' + (stage === 'flight' ? ' is-flying' : '')}
                     onPointerDown={() => setReading(true)} onFocus={() => setReading(true)} onWheel={() => setReading(true)}>
                     <TheaterMap chapter={chapter} battle={battle} colors={colors} />
-                    <header><h2>{battle.name}</h2></header>
+                    <header><h2>{battle.name}</h2>{units}</header>
                     <footer>
                         {stage==='map' && <Coach topic="map"/>}
                         <span style={{color:colors.player}}>{battle.player.name}</span>
@@ -464,6 +475,7 @@ function BattleOverlay() {
                                 <div className="mv-brief-mission">
                                     <h3>{t('battle.objective_label')}</h3>
                                     <p className="mv-brief-objective">{battle.objective}</p>
+                                    {units}
                                     {!!forces?.delta && <strong>{t('street.reinforcements',{change:(forces.delta>0?'+':'')+forces.delta})}</strong>}
                                 </div>
                                 <DeploymentMap battle={battle} field={field} colors={colors} />

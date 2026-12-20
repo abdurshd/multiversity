@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "뮌헨 · 1923",
+    "context": "11월 8~9일 히틀러와 동맹 세력은 쿠데타를 시도했다. 바이에른 정부를 장악한 뒤 베를린의 연방정부를 무너뜨리려 했다.",
+    "question": "행진을 막자 위협도 사라졌을까?",
+    "answer": "쿠데타는 실패했다. 히틀러는 체포되어 반역죄로 유죄 판결을 받았다. 다음 결정에서 책임이 경찰에서 법원으로 넘어가는 과정을 살펴보자. 군중 규모와 거리는 연출이다.",
+    "source": "US Holocaust Memorial Museum",
+    "url": "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/before-1933/beer-hall-putsch",
+    "scenes": {
+      "trial-intro": {
+        "place": "뮌헨 · 1924년",
+        "context": "폭동은 실패했지만 재판을 통해 주동자들의 주장이 전국에 알려집니다.",
+        "question": "판결이 내려져도 무엇이 남을까요?",
+        "answer": "유죄 판결을 받아도 처벌은 가벼울 수 있습니다. 1924년 4월 히틀러는 내란죄로 유죄 판결을 받았지만 그해 12월에 석방되었습니다.",
+        "source": "USHMM · Beer Hall Putsch",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/beer-hall-putsch-munich-putsch"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

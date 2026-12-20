@@ -145,8 +145,8 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-1789',
             next: 'explore-paris',
             shots: [
-                { path: [[-3, 5.8, 20], [-5, 4.7, 17]], lookPath: [[-11, 2.15, 7]], duration: 6, fov: 53 },
-                { path: [[-5, 4.7, 17], [-1, 7, 17], [5, 8, 17]], lookPath: [[-11, 2.15, 7], [8, 2.6, -5]], duration: 7, fov: 52 },
+                { path: [[-5.7, 3.95, 17], [-6, 3.43, 15]], lookPath: [[-12, 2.19, 6.7]], duration: 6, fov: 53 },
+                { path: [[-6, 3.43, 15], [-1, 7, 17], [5, 8, 17]], lookPath: [[-12, 2.19, 6.7], [8, 2.6, -5]], duration: 7, fov: 52 },
                 { path: [[5, 8, 17], [3, 9.2, 1]], lookPath: [[8, 2.6, -5], [0, 3.2, -16]], duration: 6, fov: 48 },
                 { path: [[3, 9.2, 1], [0, 15, -2], [2, 19, -9]], lookPath: [[0, 3.2, -16], [0, 13, -49]], duration: 7, fov: 55 },
             ],

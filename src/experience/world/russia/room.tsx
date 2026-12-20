@@ -10,13 +10,18 @@ import { papers } from './props';
 import { Surface } from './surfaces';
 
 function sash(b: Builder,x: number) {
-    const {box,profile}=b;
+    const {box}=b;
     const z=-9.73;
     box('#827364',[3.91,5.65,.4],[x,5.55,z-.27]);
     box('#7c94a4',[3.23,5.11,.18],[x,5.57,z-.11],undefined,'polished');
     box('#a7c3d2',[3.06,3.29,.11],[x,6.21,z+.005],undefined,'lit');
     box('#809ba8',[3.06,1.68,.11],[x,3.74,z+.012],undefined,'lit');
-    profile('#acbec8',[[-1.53,0],[-.76,.37],[.17,.29],[.77,.8],[1.53,.53],[1.53,0]],.013,[x,3.6,z+.08]);
+    for(let i=0;i<4;i++){
+        const a=x-1.11+i*.74,h=1.09+(i%3)*.2
+        box('#77909e',[.732,h,.034],[a,3.04+h/2,z+.091]);
+        box('#d7e1e4',[.744,.078,.042],[a,3.04+h,z+.102]);
+        for(const dx of [-.176,.176])box('#506776',[.138,.29,.035],[a+dx,2.64+h,z+.12]);
+    }
     box('#c4d3da',[2.98,.14,.04],[x,3.06,z+.122],undefined,'lit');
     for(const sx of [-1,1]){
         box(p.darkOak,[.25,5.39,.37],[x+sx*1.67,5.57,z]);
@@ -148,7 +153,7 @@ function buildRoom() {
         oval(p.oakEdge,[.201,.28,.217],[x,1.77,z]);
     }
     for (const x of [-4.16,0,4.16]) for (const side of [-1,1]) {
-        const z=side===1?3.68:-3.06;
+        const z=side===1?3.68:-4.16;
         chair(b,x+(side===1?.2:0),z,side>0?-1:1,x===0?'#69504a':'#47615c');
     }
     for(const x of [-10.77,10.82]) cabinet(b,x);
@@ -198,7 +203,7 @@ function CharterPaper({ signing, ending }: { signing: boolean; ending: boolean }
     });
     const build=useMemo(()=>()=>{
         const b=geometryBuilder();
-        papers(b,[.20,2.738,0],signed,1.02);
+        papers(b,[.20,2.738,-1.12],signed,1.02);
         return b.build();
     },[signed]);
     return <Scenery build={build} />;
@@ -224,8 +229,8 @@ export function MediationRoom({ signing, ending }: { signing: boolean; ending: b
         <directionalLight position={[-5,9,-7]} color="#c4dfff" intensity={1.26} />
         <pointLight position={[.48,5.48,4.8]} color="#ffdfb3" intensity={37} distance={17} decay={2} />
         <CharterPaper signing={signing} ending={ending} key={signing ? 'sign' : 'draft'} />
-        <Person position={[-3.72,.25,-1.6]} costume="courier" variant={2} angle={.47} pose={agree ? 'agree' : round === 1 || selection === 1 ? 'talk' : 'idle'} />
-        <Person position={[.2,.25,signing ? -.94 : -1.22]} costume="delegate" variant={1} angle={-.25} pose={signing ? 'sign' : round === 2 ? 'talk' : 'idle'} />
-        <Person position={[3.75,.25,-1.7]} costume="loyal" variant={3} angle={-.5} pose={agree ? 'agree' : round === 0 || selection === 0 ? 'talk' : 'idle'} />
+        <Person position={[-3.72,.25,-2.81]} costume="courier" variant={2} angle={.47} pose={agree ? 'agree' : round === 1 || selection === 1 ? 'talk' : 'idle'} />
+        <Person position={[.2,.25,-2.72]} costume="delegate" variant={1} angle={-.25} pose={signing ? 'sign' : round === 2 ? 'talk' : 'idle'} />
+        <Person position={[3.75,.25,-2.81]} costume="loyal" variant={3} angle={-.5} pose={agree ? 'agree' : round === 0 || selection === 0 ? 'talk' : 'idle'} />
     </>;
 }

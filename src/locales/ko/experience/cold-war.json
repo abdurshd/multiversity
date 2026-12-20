@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "베를린 · 1948",
+    "context": "서베를린으로 가는 도로와 철도, 운하가 막혔다. 빵집에서는 빵을 만들 밀가루와 화덕에 땔 연료가 모두 부족했다.",
+    "question": "수송기 한 대로 무엇을 할 수 있을까?",
+    "answer": "한 번에 도시가 필요로 하는 물자의 일부만 옮길 수 있다. 착륙하고 짐을 내리고 활주로를 비우는 일을 되풀이해야 한다. 화면 속 비행기는 이 과정을 보여 준다.",
+    "source": "Office of the Historian · Berlin Airlift",
+    "url": "https://history.state.gov/milestones/1945-1952/berlin-airlift",
+    "scenes": {
+      "cuba-intro": {
+        "place": "워싱턴 · 1962년",
+        "context": "사진이 각료 회의실에 도착했습니다. 참모들은 모두 같은 사진을 봅니다.",
+        "question": "사진으로 알 수 없는 것은 무엇일까요?",
+        "answer": "장비와 건설 현장은 보입니다. 하지만 봉쇄나 공격에 상대가 어떻게 대응할지는 알아낼 수 없습니다.",
+        "source": "JFK Presidential Library · October 16",
+        "url": "https://microsites.jfklibrary.org/cmc/oct16/index.html"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

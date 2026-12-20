@@ -1,4 +1,30 @@
 {
+  "journal": {
+    "place": "London · 1938",
+    "context": "Myunxen bitimi Sudet viloyatini Germaniyaga berdi. Chemberlen Gitler imzolagan alohida bayonot bilan Britaniyaga qaytdi. Olomon unda tinchlik vaʼdasini koʻrdi.",
+    "question": "Bu vaʼda kimning xavfsizligini chetda qoldirdi?",
+    "answer": "Britaniya darhol urushga kirmadi. Chexoslovakiya hudud va chegara mudofaasidan ayrildi. Londondagi yengillikni Pragadan kelgan xabar bilan solishtiring.",
+    "source": "Imperial War Museums · p. 40",
+    "url": "https://www.iwm.org.uk/sites/default/files/files/2023-10/holocaust_galleries_large_print_guide.pdf#page=40",
+    "scenes": {
+      "southwick-intro": {
+        "place": "Sautvik · 1944",
+        "context": "Boʻgʻozdan oʻtish uchun ob-havo yaxshilanishi kerak. Kemalar allaqachon safarbar qilingan.",
+        "question": "Kechikish nega qimmatga tushadi?",
+        "answer": "Dengizdagi kemalar qaytishi yoki kutishi kerak. Muqobil ssenariyda Afrikadagi janglar choʻzilib, zaxiradagi kemalar ham kamaygan.",
+        "source": "Imperial War Museums · D-Day",
+        "url": "https://www.iwm.org.uk/sites/default/files/files/2023-10/second_world_war_galleries_large_print.pdf#page=96"
+      },
+      "southwick-intro-b": {
+        "place": "Sautvik · 1944",
+        "context": "Boʻgʻozdan oʻtish uchun ob-havo yaxshilanishi kerak. Kemalar allaqachon safarbar qilingan.",
+        "question": "Kechikish nega qimmatga tushadi?",
+        "answer": "Dengizdagi kemalar qaytishi yoki kutishi kerak. Muqobil ssenariyda Afrikadagi janglar choʻzilib, zaxiradagi kemalar ham kamaygan.",
+        "source": "Imperial War Museums · D-Day",
+        "url": "https://www.iwm.org.uk/sites/default/files/files/2023-10/second_world_war_galleries_large_print.pdf#page=96"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

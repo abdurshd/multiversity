@@ -1,3 +1,5 @@
+import { MessLine } from './places/MessLine';
+import { PrintYard } from './places/Philadelphia';
 /* 18th-century North America: Philadelphia 1776, Valley Forge winter camp,
    and the Yorktown siege field. Same stylized-procedural approach as the
    Samarkand set: deterministic layouts, shared textured materials, and
@@ -7,7 +9,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useTranslation } from 'react-i18next';
 import * as THREE from 'three';
-import { Citizens, Fire, mulberry32 } from './parts';
+import { Fire, mulberry32 } from './parts';
 import { useExperience } from '../store';
 import { Arcade, Cathedral, ClockFace, FountainJets, Gate, LouverStage, PrintShop, YardDetails } from './colonial/architecture';
 import { Aftermath, CampDetails, Capture, Fleet, GroundPatch, Grove, River, SiegeWorks, Snowfall, Standard } from './colonial/field';
@@ -156,14 +158,11 @@ export function IndependenceHall({ position = [0, 0, 0] as [number, number, numb
                 <mesh position={[0, 22.3, 0]} material={m.trim}>
                     <boxGeometry args={[8.6, 0.6, 8.6]} />
                 </mesh>
-                {/* white wooden stage + clock faces */}
-                <mesh position={[0, 25, 0]} material={m.trim} castShadow>
-                    <boxGeometry args={[6.4, 5, 6.4]} />
-                </mesh>
-                {[0, 1, 2, 3].map(k => {
-                    const angle = k * Math.PI / 2;
-                    return <ClockFace key={k} at={[Math.sin(angle) * 3.24, 25.2, Math.cos(angle) * 3.24]} yaw={angle} />;
-                })}
+                <LibertyBell position={[0,22.6,0]} />
+                {[-1,1].flatMap(x=>[-1,1].map(z=><mesh key={x+','+z} material={m.trim} position={[x*2.83,25,z*2.83]}>
+                    <boxGeometry args={[.68,5.1,.68]}/>
+                </mesh>))}
+                <mesh material={m.trim} position={[0,27.28,0]}><boxGeometry args={[6.72,.47,6.72]}/></mesh>
                 {/* octagonal belfry, dome and spire */}
                 <mesh position={[0, 29.6, 0]} material={m.trim} castShadow>
                     <cylinderGeometry args={[2.6, 2.9, 4.2, 8]} />
@@ -286,14 +285,14 @@ function Steeple({ position }: { position: [number, number, number] }) {
     );
 }
 
-export function Philadelphia() {
+export function Philadelphia({visiting=false}:{visiting?:boolean}) {
     const paving = useMemo(() => pavingTexture([10, 10]), []);
     const beat = useExperience(s => s.beatId);
     const active = useExperience(s => s.activeHotspotId);
     const ending = useExperience(s => s.ending?.id);
-    if (beat === 'declaration-choice') return <MeetingRoom kind="assembly" />;
-    if (beat === 'convention-choice') return <MeetingRoom kind="convention" />;
-    if (beat === 'ending' && ending) {
+    if (!visiting && beat === 'declaration-choice') return <MeetingRoom kind="assembly" />;
+    if (!visiting && beat === 'convention-choice') return <MeetingRoom kind="convention" />;
+    if (!visiting && beat === 'ending' && ending) {
         const charter = ending === 'confederated-states' ? 'states' : ending === 'republic-alone' ? 'solo' : 'charter';
         return <><MeetingRoom kind="convention" /><Charter variant={charter} /></>;
     }
@@ -317,8 +316,7 @@ export function Philadelphia() {
             <Grove at={[-26, 0, 5]} count={7} span={[12, 22]} seed={82} />
             <Grove at={[31, 0, 19]} count={8} span={[12, 23]} seed={76} />
             <Grove at={[3, 0, -51]} count={24} span={[170, 12]} seed={71} />
-            {!active && <Citizens count={21} radius={21} style="colonial" />}
-            <LibertyBell position={[-14, 0, 14]} />
+            {!active && <PrintYard visiting={visiting}/>}
             {beat === 'explore-philadelphia' && !active && (
                 <>
                     <Actor role="franklin" at={[-11.6, 0.09, 0.05]} yaw={0.66} gesture="read" />
@@ -329,7 +327,7 @@ export function Philadelphia() {
     );
 }
 
-/** The bell hung in a small yard frame, so the hotspot has something to point at. */
+/** The State House Bell hung in the wooden steeple until 1777. */
 function LibertyBell({ position }: { position: [number, number, number] }) {
     const bell = useRef<THREE.Group>(null);
     const { t } = useTranslation('experience-us-independence');
@@ -486,6 +484,7 @@ export function ValleyForge() {
             <Grove at={[-55, 0, -12]} count={20} span={[17, 75]} snowy seed={41} />
             <Grove at={[54, 0, -12]} count={20} span={[17, 75]} snowy seed={462} />
             <CampDetails />
+            <MessLine/>
             <Snowfall center={-5} />
         </group>
     );

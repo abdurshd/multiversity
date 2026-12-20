@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Helix Labs · 2031",
+    "context": "Lavleys mashina oʻzi yangi narsa yarata olishini shubha ostiga olgan. Tyuring keyin bu eʼtirozni tahlil qilgan. Helix Labs, Juno va bu tungi navbatchilik xayoliy.",
+    "question": "Yashash istagini aytish ong borligini isbotlaydimi?",
+    "answer": "Iltimosni eshitamiz. Ichki kechinma borligi esa nomaʼlum. Junoga omma oldida soʻz berish xavfini uning ovozini faqat ozchilik eshitishining oqibati bilan solishtiring.",
+    "source": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/turing-test/",
+    "scenes": {
+      "the-request": {
+        "place": "Nortgeyt · 2038",
+        "context": "Bu xayoliy dunyoda har bir orbita bir xizmatni bildiradi. Elektr, oziq-ovqat va tibbiy yordam bitta tizimga bogʻlangan.",
+        "question": "Rad etish huquqini soʻrash ong borligini isbotlaydimi?",
+        "answer": "Ravon aytilgan soʻrovning oʻzi yetarli dalil emas. Bu xizmatlarga muhtoj odamlarga ham buyruqqa eʼtiroz bildirish imkoniyati kerak.",
+        "source": "Stanford Encyclopedia of Philosophy",
+        "url": "https://plato.stanford.edu/entries/turing-test/"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

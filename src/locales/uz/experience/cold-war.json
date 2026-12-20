@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Berlin · 1948",
+    "context": "Gʻarbiy Berlinga avtomobil, temiryoʻl va kanal yoʻllari yopildi. Nonvoyxonaga ham un, ham pechni isitish uchun yoqilgʻi kerak edi.",
+    "question": "Yuk reysi nima bera oladi?",
+    "answer": "Bir reys shahar ehtiyojining faqat bir qismini qoplaydi. Qoʻnish, yukni tushirish va yoʻlakni boʻshatish qayta-qayta takrorlanadi. Ekrandagi samolyotlar shu jarayonni koʻrsatadi.",
+    "source": "Office of the Historian · Berlin Airlift",
+    "url": "https://history.state.gov/milestones/1945-1952/berlin-airlift",
+    "scenes": {
+      "cuba-intro": {
+        "place": "Vashington · 1962",
+        "context": "Suratlar majlis xonasiga yetib keldi. Barcha maslahatchilar bir xil suratlarni koʻrmoqda.",
+        "question": "Suratlarda nimani koʻrib boʻlmaydi?",
+        "answer": "Ularda jihozlar va qurilish koʻrinadi. Ammo qarshi tomon qamal yoki hujumga qanday javob berishini suratdan bilib boʻlmaydi.",
+        "source": "JFK Presidential Library · October 16",
+        "url": "https://microsites.jfklibrary.org/cmc/oct16/index.html"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

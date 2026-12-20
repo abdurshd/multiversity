@@ -1,3 +1,5 @@
+import { FreightBays } from './places/FreightBays';
+import { Ward } from './places/Ward';
 import { useVisit } from '../story/visit';
 import { WardMonitor } from './LivingSets';
 /* COVID-19 worlds: the emergency ward of Wuhan Central Hospital (December 2019), a city street
@@ -110,7 +112,7 @@ function TriageLane(){
     </>;
 }
 
-export function WuhanHospital() {
+export function WuhanHospital({visiting=false}:{visiting?:boolean}) {
     const structure = useMemo(() => {
         const items: Placement[] = [
             // glass partition of the isolation ward, with its door, and the solid wall beside it
@@ -175,17 +177,17 @@ export function WuhanHospital() {
                 <meshStandardMaterial color="#cfe8ee" transparent opacity={0.22} roughness={0.05} metalness={0.2} />
             </mesh>
             <IsolationBeds />
-            <TriageLane/>
+            <Ward/>
+            {!visiting&&<TriageLane/>}
             <WardMonitor/>
-            <Crowd spots={[{at:[4,.15,-2.1],facing:1.57,count:1,spread:.1}]} palette={WARD_STAFF} seed={113} stroll={13} scale={5.9} />
             <Sign lit={false} text="EMERGENCY · 急诊" at={[-7, 13.2, -4.62]} width={15} height={1.9} color="#b5332a" />
             <Sign lit={false} text="ISOLATION" at={[13, 11.3, -4.6]} width={5.4} height={1} color="#b5332a" />
             <Crowd spots={[
                 { at: [-14, 0, -8], count: 1, spread: 0.4, facing: Math.PI }, { at: [0, 0, -9], count: 1, spread: 0.4, facing: -2.4 },
                 { at: [-24, 0, 12], count: 1, spread: 0.4, facing: 1.2 },
             ]} palette={WARD_STAFF} seed={11} scale={6} />
-            <Crowd spots={[...row([-18, -14, -8, -4], 18.2, Math.PI), ...row([6, 10, 16, 20], 18.2, Math.PI)]} palette={WINTER_COATS} seed={13} scale={5.2} />
-            <pointLight position={[0, 15, 6]} intensity={70} distance={70} decay={1.4} color="#fff8ee" />
+
+            <pointLight position={[0, 15, 6]} intensity={39} distance={70} decay={1.4} color="#fff8ee" />
             <pointLight position={[-7, 12, -11]} intensity={50} distance={40} decay={1.4} color="#e6f4ff" />
             <hemisphereLight args={['#f4f8f8', '#8a9698', 0.42]} />
         </group>
@@ -441,6 +443,7 @@ export function VaccinePlant() {
         <group>
             <RoomShell width={64} depth={40} height={22} floor="#7f9199" wall="#bfcbcd" ceiling="#dfe6e4" trim="#2f6f9c" />
             <InstancedBoxes shadow metal={0.15} items={plant} />
+            <FreightBays shipped={shipped} shared={id==="waive-outcome"}/>
             <InstancedBoxes key={pallets.length} shadow items={pallets} />
             <GlowBoxes items={lit} boost={1.05} />
             <Vials />

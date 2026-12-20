@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Petrograd · 1917",
+    "context": "Rossiya Muvaqqat hukumati bilan Petrograd Soveti oʻrtasidagi munosabat murakkab edi. Oziq-ovqat tanqisligi avvalgi hukumatning qulashiga hissa qoʻshgan edi.",
+    "question": "Gʻalla poyezdi yukini kim tekshira oladi?",
+    "answer": "Tuman daftarini koʻring. Bir imzo joʻnatmani qayd etadi. Ikkinchisi qabul qiluvchiga hisobni tekshirish imkonini beradi. Poyezd va bu ovoz berish xayoliy.",
+    "source": "1914–1918 Online · Siobhan Peeling",
+    "url": "https://encyclopedia.1914-1918-online.net/article/provisional-government/",
+    "scenes": {
+      "plural-bridge": {
+        "place": "Smolniy · 1917",
+        "context": "Bu muqobil yigʻilishda vakillar qolishdi. Stolda bir necha loyiha bor.",
+        "question": "Ikkinchi imzoni nima ahamiyatli qiladi?",
+        "answer": "Oshkora eʼtiroz bildira oladigan vakil yolgʻon hisobotni rad etishi mumkin. Tahdid ostida qoʻyilgan imzo navbatda turganlarni himoya qila olmaydi.",
+        "source": "1914–1918 Online · Siobhan Peeling",
+        "url": "https://encyclopedia.1914-1918-online.net/article/provisional-government/"
+      }
+    }
+  },
   "beats": {
     "arrival": {
       "narration": {

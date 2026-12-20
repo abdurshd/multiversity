@@ -226,7 +226,7 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'seoul-1945',
             next: 'explore-seoul',
             shots: [
-                { path: [[5, 15, 48], [3, 9, 26], [2, 5.8, 12]], lookPath: [[0, 10.4, -27], [0, 8.8, -19], [0, 4, -6]], duration: 18, fov: 48 },
+                { path: [[-7, 8.68, 34], [3, 9, 26], [2, 5.8, 12]], lookPath: [[9.6, 7.6, -27], [0, 8.8, -19], [0, 4, -6]], duration: 18, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Seoul, August 1945. Japan has surrendered, and after thirty-five years of colonial rule Koreans pour into the streets waving the flag that was banned for a generation.', hold: 4.2 },
@@ -254,8 +254,8 @@ export const koreanWarScript: ExperienceScript = {
                 },
                 {
                     id: 'gate',
-                    position: [0, 9, -23],
-                    closeUp: { path: [[12, 10, 13]], lookPath: [[0, 9.6, -25]], duration: 1 },
+                    position: [30, 9, -23],
+                    closeUp: { path: [[21, 14, 5]], lookPath: [[30, 10.1, -25]], duration: 1 },
                     label: 'Gwanghwamun',
                     icon: '⛩',
                     title: 'The Palace Gate',

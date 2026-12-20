@@ -375,7 +375,7 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'springfield',
             next: 'explore-springfield',
             shots: [
-                { path: [[28, 8, 16], [23, 6.6, 6]], lookPath: [[15, 4.7, -11]], duration: 5, fov: 49 },
+                { path: [[21.6, 6.05, 12.5], [23, 6.6, 6]], lookPath: [[15, 4.35, -11]], duration: 5, fov: 49 },
                 { path: [[23, 6.6, 6], [19, 5.5, -0.5]], lookPath: [[15, 3.9, -11]], duration: 5, fov: 49 },
                 { path: [[19, 5.5, -0.5], [16, 4.9, -1]], lookPath: [[14, 4.7, -11]], duration: 5, fov: 49 },
                 { path: [[23, 6.2, 4], [20, 5.8, 2]], lookPath: [[14.6, 4.4, -11]], duration: 5, fov: 49 },
@@ -408,7 +408,7 @@ export const lincolnEraScript: ExperienceScript = {
                 {
                     id: 'telegraph',
                     position: [15, 8.3, -12],
-                    closeUp: { path: [[24, 8, 10]], lookPath: [[15, 4.7, -11]], duration: 2 },
+                    closeUp: { path: [[24, 8, 10]], lookPath: [[15, 4.35, -11]], duration: 2 },
                     label: 'Telegraph Office',
                     icon: '⚡',
                     title: 'Wires from New York',
@@ -566,7 +566,7 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'charleston-harbor',
             next: 'sumter-choice',
             shots: [
-                { path: [[-36, 23, 83], [-29, 19, 67]], lookPath: [[2, 8, 8]], duration: 6, fov: 52 },
+                { path: [[-35, 18, 68], [-29, 16, 61]], lookPath: [[2, 8, 8]], duration: 6, fov: 52 },
                 { path: [[-29, 19, 67], [-40, 23, 35]], lookPath: [[-29, 8.5, -9]], duration: 5, fov: 55 },
                 { path: [[-20, 22, 102], [-15, 18.7, 96]], lookPath: [[10, 9, 24]], duration: 5, fov: 50 },
             ],

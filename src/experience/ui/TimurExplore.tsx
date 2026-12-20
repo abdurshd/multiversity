@@ -56,7 +56,10 @@ export function TimurExplore() {
                     <h3 id="timur-lore-title" ref={headingRef} tabIndex={-1}>{hotspot.title}</h3>
                     <button type="button" ref={closeRef} onClick={() => open(null)} aria-label={t('exploration.close')}><X size={18} /></button>
                 </div>
-                <p className="timur-description">{hotspot.description}</p>
+                <p className="timur-description">{hotspot.description}
+                    {['registan','mosque','council'].includes(hotspot.id) &&
+                        <span className="timur-annotation">{t('fieldNotes.'+hotspot.id)}</span>}
+                </p>
                 {destination && <button type="button" className="timur-continue" onClick={() => choose(hotspot.effects, undefined, destination)}>
                     {t('exploration.continue')} <ArrowRight size={19} aria-hidden="true" />
                 </button>}

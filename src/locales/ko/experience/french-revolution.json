@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "파리 · 1789. 7. 14.",
+    "context": "식량 부족에 대한 불안으로 빵값이 올랐다. 파리 외곽에는 군대가 모였다. 빵집 앞에서 두 위기가 만났다.",
+    "question": "사람들이 바스티유에서 찾던 것은?",
+    "answer": "사람들은 앵발리드에서 무기를 구했다. 화약은 요새에 있었다. 대표단이 싸움 없이 화약을 받아 올 수도 있지만 누가 안전을 보장할까?",
+    "source": "Élysée · 14 juillet",
+    "url": "https://www.elysee.fr/la-presidence/la-fete-nationale-du-14-juillet",
+    "scenes": {
+      "varennes-intro": {
+        "place": "바렌 · 1791년",
+        "context": "왕실 일가는 변장해 도망쳤습니다. 마차 앞의 길이 막혔습니다.",
+        "question": "왕을 알아보면 어떻게 될까요?",
+        "answer": "평범한 검문이 누가 왕을 붙잡을 권한을 가졌는지 묻는 순간이 됩니다. 마을 사람들과 검문 장면은 각색했습니다.",
+        "source": "Château de Versailles · Flight to Varennes",
+        "url": "https://en.chateauversailles.fr/discover/history/great-characters/axel-von-fersen"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

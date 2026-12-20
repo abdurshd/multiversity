@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Parij · 14 VII 1789",
+    "context": "Oziq-ovqat yetishmasligi xavfi non narxini oshirdi. Parij yaqinida qoʻshin toʻplanardi. Nonvoyxona oldida bu ikki xavf tutashdi.",
+    "question": "Olomonga Bastiliyadan nima kerak edi?",
+    "answer": "Olomon Invalidlar uyidan qurol topdi. Porox esa qalʼada edi. Vakillar uni jangsiz olishi mumkin, ammo ularning xavfsizligiga kim kafolat beradi?",
+    "source": "Élysée · 14 juillet",
+    "url": "https://www.elysee.fr/la-presidence/la-fete-nationale-du-14-juillet",
+    "scenes": {
+      "varennes-intro": {
+        "place": "Varenn · 1791",
+        "context": "Qirol oilasi qiyofasini oʻzgartirib qochdi. Arava yoʻli toʻsilgan joyga yetib keldi.",
+        "question": "Qirolni tanib qolishsa nima boʻladi?",
+        "answer": "Oddiy tekshiruv endi qirolni kim ushlab turishga haqli degan savolni qoʻyadi. Qishloq ahli va tekshiruv sahnasi badiiy talqin.",
+        "source": "Château de Versailles · Flight to Varennes",
+        "url": "https://en.chateauversailles.fr/discover/history/great-characters/axel-von-fersen"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

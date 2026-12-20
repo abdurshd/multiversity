@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "우한 · 2019. 12. 30.",
+    "context": "12월 31일 세계보건기구 중국 사무소에 폐렴 집단 발생이 보고됐다. 1월 5일 보고에서도 원인은 아직 알려지지 않았다. 린 의사와 대화, 결정은 극적 재구성이다.",
+    "question": "다음 근무조는 보고서로 무엇을 알 수 있을까?",
+    "answer": "집단 발생은 관찰 내용을 공유할 이유가 된다. 장면 속 문서만으로 원인을 확정하거나 경고의 효과를 예측할 수 없다. 결과는 가상 설정이다.",
+    "source": "WHO · 5 January 2020",
+    "url": "https://www.who.int/Emergencies/Disease-Outbreak-News/Item/2020-DON229",
+    "scenes": {
+      "vaccine-intro": {
+        "place": "물류 창고 · 2020년",
+        "context": "첫 화물이 준비됐습니다. 배분에 관한 이 회의는 가상입니다.",
+        "question": "주문량이 같아도 접근성이 다른 이유는 무엇일까요?",
+        "answer": "창고에 있는 상자도 운송편이 필요합니다. 항공편이 끊기면 물류 거점에서 먼 진료소는 주문을 마쳐도 더 오래 기다릴 수 있습니다.",
+        "source": "UNICEF · Vaccine freight",
+        "url": "https://www.unicef.org/supply/stories/overcoming-covid-19-disruptions-transport-vaccines"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {
@@ -365,7 +383,7 @@
     }
   },
   "title": "경고",
-  "era": "우한 · 2019",
+  "era": "우한 · 2019. 12. 30.",
   "endings": {
     "contained": {
       "title": "일어나지 않은 대유행",

@@ -1,10 +1,13 @@
+import { TimurFigure } from './TimurFigure';
+import { SetPieces, TimurSet } from './TimurSet';
+export { SetPieces, TimurSet, TimurFigure };
 /** Hand-built, chapter-local set dressing. Static props are merged by finish so
  * hundreds of architectural details cost only a handful of draw calls. */
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { mosaicTexture } from './textures';
+import { mosaicTexture, rosette } from './textures';
 import { mulberry32 } from './parts';
 
 const FINISHES = {
@@ -176,82 +179,12 @@ export function SamarkandDetails({ dusk }: { dusk: boolean }) {
     </group>;
 }
 
-/** Bake the small, opaque pieces of a set into one vertex-colored mesh. */
-class SetPieces {
-    private pieces: THREE.BufferGeometry[] = [];
-
-    add(color: string, source: THREE.BufferGeometry, position: V3, rotation: V3 = [0, 0, 0], scale: V3 = [1, 1, 1]) {
-        const g = source.index ? source.toNonIndexed() : source;
-        if (g !== source) source.dispose();
-        const matrix = new THREE.Matrix4().compose(
-            new THREE.Vector3(...position),
-            new THREE.Quaternion().setFromEuler(new THREE.Euler(...rotation)),
-            new THREE.Vector3(...scale),
-        );
-        g.applyMatrix4(matrix);
-        const tint = new THREE.Color(color);
-        const colors = new Float32Array(g.attributes.position.count * 3);
-        for (let i = 0; i < colors.length; i += 3) tint.toArray(colors, i);
-        g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-        this.pieces.push(g);
-    }
-
-    box(color: string, size: V3, p: V3, r?: V3) {
-        this.add(color, new THREE.BoxGeometry(...size), p, r);
-    }
-
-    cylinder(color: string, top: number, base: number, height: number, p: V3, sides = 12) {
-        this.add(color, new THREE.CylinderGeometry(top, base, height, sides), p);
-    }
-
-    orb(color: string, size: V3, p: V3, rotation?: V3) {
-        this.add(color, new THREE.SphereGeometry(1, 12, 8), p, rotation, size);
-    }
-
-    rod(color: string, a: V3, b: V3, radius: number) {
-        const start = new THREE.Vector3(...a);
-        const end = new THREE.Vector3(...b);
-        const axis = end.clone().sub(start);
-        const center = start.lerp(end, 0.5);
-        const rotation = new THREE.Euler().setFromQuaternion(
-            new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis.clone().normalize()),
-        );
-        this.add(color, new THREE.CylinderGeometry(radius, radius, axis.length(), 5), [center.x, center.y, center.z],
-            [rotation.x, rotation.y, rotation.z]);
-    }
-
-    finish() {
-        const geometry = mergeGeometries(this.pieces);
-        this.pieces.forEach(piece => piece.dispose());
-        if (!geometry) throw new Error('Unable to merge Timur set geometry');
-        return geometry;
-    }
-}
-
-export function TimurSet({ build, shadows = false }: { build: () => THREE.BufferGeometry; shadows?: boolean }) {
-    const geometry = useMemo(build, [build]);
-    useEffect(() => () => geometry.dispose(), [geometry]);
-    return <mesh geometry={geometry} castShadow={shadows} receiveShadow>
-        <meshStandardMaterial vertexColors roughness={0.89} side={THREE.DoubleSide} />
-    </mesh>;
-}
-
-export { SetPieces };
-
 const brick = '#a28261';
 const limestone = '#d2bb91';
 const lapis = '#224a71';
 const jade = '#2d807e';
 const gold = '#c68f4b';
 const walnut = '#50332a';
-
-function panel(set: SetPieces, x: number, y: number, z: number, color: string) {
-    set.box(limestone, [1.52, 2.32, 0.28], [x, y, z]);
-    set.box('#564633', [1.18, 1.68, 0.31], [x, y - 0.15, z]);
-    set.box(color, [0.59, 0.59, 0.33], [x, y + 0.73, z], [0, 0, Math.PI / 4]);
-    for (const dx of [-0.37, 0, 0.37]) set.box(gold, [0.075, 1.53, 0.34], [x + dx, y - 0.16, z]);
-    set.box(limestone, [1.62, 0.17, 0.62], [x, y - 1.17, z + 0.14]);
-}
 
 function skylineDome(set: SetPieces, radius: number, origin: V3, tall: boolean, color: string) {
     const [x, y, z] = origin;
@@ -283,7 +216,7 @@ function skylineDome(set: SetPieces, radius: number, origin: V3, tall: boolean, 
 function makeNeighborhood() {
     const set = new SetPieces();
     const rand = mulberry32(1404);
-    for (const [cx, cz] of [[-58, -35], [-62, 6], [-29, -65], [8, -66], [45, -27], [64, 20], [43, 53], [-28, 63], [8, 72], [-70, 34]]) {
+    for (const [cx, cz] of [[-58, -35], [-62, 6], [-29, -65], [8, -66], [68, -5], [64, 20], [43, 53], [-28, 63], [8, 72], [-70, 34]]) {
         for (let i = 0; i < 9; i++) {
             const x = cx + (i % 3 - 1) * 7.7 + (rand() - 0.5) * 1.4;
             const z = cz + (Math.floor(i / 3) - 1) * 7.4;
@@ -301,41 +234,6 @@ function makeNeighborhood() {
             }
         }
     }
-    return set.finish();
-}
-
-function makeLandmarkFacing() {
-    const set = new SetPieces();
-    const color = lapis;
-        for (const side of [-1, 1]) {
-            for (const x of [7.3, 9.45, 11.6]) {
-                for (const y of [2.38, 5.78]) panel(set, side * x, y, 3.27, color);
-            }
-            set.box(color, [5.9, 0.55, 0.4], [side * 9.3, 8.67, 3.15]);
-        }
-    for (const x of [-5.35, 5.35]) {
-        set.box(lapis, [0.58, 11.6, 0.24], [x, 6.8, 2.68]);
-        for (let i = 0; i < 12; i++) set.box(i % 2 ? gold : jade, [0.28, 0.28, 0.27], [x, 2 + i * 0.85, 2.69], [0, 0, Math.PI / 4]);
-    }
-    for (let i = 0; i < 3; i++) set.box(limestone, [10 + i * 0.8, 0.19, 0.62], [0, 0.13 + i * 0.18, 4.33 - i * 0.58]);
-    for (let i = -4; i <= 4; i++) panel(set, i * 2.65, 3.4, -11.57, jade);
-    return set.finish();
-}
-
-function makeMosqueRelief() {
-    const set = new SetPieces();
-    for (const x of [-15.05, 15.05]) {
-        for (const z of [-4, -8, -12, -16]) {
-            set.box(limestone, [0.5, 8.6, 0.76], [x, 4.5, z - 1.8]);
-            set.box(lapis, [0.25, 3.8, 1.76], [x, 5.7, z]);
-            set.box(gold, [0.3, 0.13, 1.77], [x, 3.67, z]);
-        }
-    }
-    for (const x of [-6.9, 6.9]) {
-        set.box(jade, [0.48, 16.5, 0.25], [x, 9, 3.2]);
-        for (let i = 0; i < 18; i++) set.box(i % 2 ? gold : lapis, [0.25, 0.25, 0.29], [x, 1.6 + i * 0.88, 3.34], [0, 0, Math.PI / 4]);
-    }
-    for (let i = 0; i < 3; i++) set.box(limestone, [13.2 - i * 0.7, 0.19, 1.35], [0, 0.13 + i * 0.18, 5.28 - i * 0.55]);
     return set.finish();
 }
 
@@ -375,10 +273,6 @@ function makeCityGate() {
 export function SamarkandLandmarks() {
     return <>
         <TimurSet build={makeNeighborhood} />
-        <group position={[0, 0, -32]}><TimurSet build={makeLandmarkFacing} /></group>
-        <group position={[-34, 0, 6]} rotation={[0, Math.PI / 2.4, 0]}><TimurSet build={makeLandmarkFacing} /></group>
-        <group position={[34, 0, 6]} rotation={[0, -Math.PI / 2.4, 0]}><TimurSet build={makeLandmarkFacing} /></group>
-        <group position={[52, 0, -52]} rotation={[0, -Math.PI / 4, 0]}><TimurSet build={makeMosqueRelief} /></group>
         <group position={[-48, 0, 42]} rotation={[0, Math.PI / 5, 0]}><TimurSet build={makeTombCladding} /></group>
         <group position={[0, 0, 95]}><TimurSet build={makeCityGate} /></group>
     </>;
@@ -445,86 +339,10 @@ export function TimurCourt({ position }: { position: V3 }) {
     </group>;
 }
 
-const outfits = {
-    emir: { cloth: '#584334', trim: '#e4aa51', skin: '#b98058', hair: '#aaa195', cap: '#e0cfaa' },
-    prince: { cloth: '#253f65', trim: '#d6a258', skin: '#c38b63', hair: '#48322b', cap: '#eee2c4' },
-    scholar: { cloth: '#514375', trim: '#65a49b', skin: '#b77d55', hair: '#3b2b29', cap: '#a99cb9' },
-    rider: { cloth: '#71454b', trim: '#b89565', skin: '#a46d4f', hair: '#62493c', cap: '#6e5f52' },
-};
-
-type Outfit = keyof typeof outfits;
-type Gesture = 'command' | 'listen' | 'read' | 'rest';
-
-function figureGeometry(outfit: Outfit, gesture: Gesture) {
-    const set = new SetPieces();
-    const { cloth, trim, skin, hair, cap } = outfits[outfit];
-    const shoulders = outfit === 'emir' ? 0.46 : 0.39;
-    const height = outfit === 'scholar' ? 1.82 : 1.98;
-    for (const x of [-0.13, 0.13]) {
-        set.orb('#302623', [0.11, 0.1, 0.17], [x, 0.14, 0.065]);
-        set.rod('#514038', [x, 0.15, 0], [x, 0.69, 0], 0.095);
-    }
-    set.cylinder(cloth, 0.23, shoulders * 0.88, 0.9, [0, 0.63, 0], 12);
-    set.cylinder(trim, shoulders * 0.86, shoulders * 0.88, 0.05, [0, 0.23, 0], 12);
-    set.cylinder(cloth, shoulders, 0.22, 0.48, [0, 1.18, 0], 12);
-    set.cylinder('#453228', 0.25, 0.265, 0.095, [0, 0.99, 0], 12);
-    set.box(trim, [0.115, 0.082, 0.037], [0, 0.99, 0.258]);
-    set.rod(trim, [-0.22, 1.36, 0.245], [0.15, 1.01, 0.23], 0.024);
-    set.rod(trim, [0.21, 1.36, 0.245], [0, 1.18, 0.301], 0.02);
-    set.cylinder(skin, 0.092, 0.098, 0.16, [0, height - 0.47, 0], 9);
-    set.orb(skin, [0.153, 0.196, 0.155], [0, height - 0.29, 0.03]);
-    set.orb(skin, [0.046, 0.048, 0.057], [0, height - 0.295, 0.17], [0.22, 0, 0]);
-    for (const x of [-0.062, 0.062]) {
-        set.orb('#322728', [0.027, 0.012, 0.015], [x, height - 0.268, 0.168]);
-        set.rod(hair, [x - 0.025, height - 0.237, 0.162], [x + 0.022, height - 0.229, 0.165], 0.011);
-    }
-    if (outfit !== 'scholar') set.orb(hair, [0.117, outfit === 'emir' ? 0.105 : 0.06, 0.095], [0, height - 0.423, 0.112]);
-    set.orb(cap, [0.185, 0.11, 0.181], [0, height - 0.12, 0.021]);
-    set.add(trim, new THREE.TorusGeometry(0.161, 0.022, 5, 24), [0, height - 0.15, 0.025], [Math.PI / 2, 0.08, 0.15]);
-    if (outfit === 'emir') {
-        set.orb('#2f6467', [0.047, 0.06, 0.027], [0, height - 0.118, 0.194]);
-        set.orb(cap, [0.039, 0.16, 0.037], [0.04, height + 0.043, 0.124], [0, 0, -0.35]);
-    }
-    if (outfit === 'rider') set.box('#b2946d', [0.39, 0.48, 0.18], [0, 1.1, -0.325]);
-    for (const sign of [-1, 1]) {
-        const shoulder: V3 = [sign * shoulders * 0.8, 1.38, 0];
-        const raised = gesture === 'command' && sign === -1;
-        const relaxed = gesture === 'rest' || (gesture === 'command' && !raised);
-        const elbow: V3 = [sign * (raised ? 0.58 : 0.41), raised ? 1.24 : 1.06, raised ? 0.16 : 0.12];
-        const hand: V3 = [sign * (raised ? 0.55 : relaxed ? 0.39 : 0.19), raised ? 1.61 : relaxed ? 0.81 : 1.03, relaxed ? 0.14 : 0.38];
-        set.rod(cloth, shoulder, elbow, 0.115);
-        set.orb(cloth, [0.115, 0.12, 0.115], elbow);
-        set.rod(cloth, elbow, hand, 0.091);
-        set.cylinder(trim, 0.084, 0.09, 0.06, [hand[0], hand[1] - 0.04, hand[2]]);
-        set.orb(skin, [0.057, 0.084, 0.052], hand, [0.3, 0, sign * -0.26]);
-    }
-    if (gesture === 'read') {
-        set.add('#d7bf94', new THREE.CylinderGeometry(0.052, 0.052, 0.52, 10), [0, 1.055, 0.39], [0, 0, Math.PI / 2]);
-        set.box('#dec7a4', [0.44, 0.035, 0.27], [0, 1.04, 0.43], [0.38, 0, 0]);
-    }
-    return set.finish();
-}
-
-export function TimurFigure({ outfit, gesture, position, facing = 0, scale = 1, recline = false }: {
-    outfit: Outfit; gesture: Gesture; position: V3; facing?: number; scale?: number; recline?: boolean;
-}) {
-    const body = useRef<THREE.Group>(null);
-    const still=useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
-    const build = useCallback(() => figureGeometry(outfit, gesture), [outfit, gesture]);
-    useFrame(({ clock }) => {
-        if (body.current && !recline && !still) body.current.rotation.z = Math.sin(clock.elapsedTime * 1.45 + position[0]) * 0.022;
-    });
-    return <group position={position} rotation={[0, facing, 0]} scale={scale}>
-        <group ref={body} rotation={[recline ? -Math.PI * 0.45 : 0, 0, 0]}>
-            <TimurSet build={build} />
-        </group>
-    </group>;
-}
-
 function makeOtrarShelter() {
     const set = new SetPieces();
     const stakes = [-5.7, 5.7];
-    const felt = '#73685d';
+    const felt = '#655041';
     const edge = '#a28b71';
     const canvas = new THREE.BufferGeometry();
     canvas.setAttribute('position', new THREE.Float32BufferAttribute([
@@ -546,6 +364,23 @@ function makeOtrarShelter() {
     set.box('#7e4646', [7.8, 0.11, 7.1], [0, 0.06, -1.6]);
     set.box('#d1a17b', [7.5, 0.023, 6.8], [0, 0.127, -1.6]);
     set.box('#6b3c48', [7.24, 0.025, 6.5], [0, 0.143, -1.6]);
+    for(const side of [-1,1]){
+        for(const z of [-5.5,-2.2,3.98]){
+            const x=side*3.93;
+            set.cylinder(walnut,.069,.096,1.81,[x,.905,z],10);
+            set.cylinder(gold,.112,.116,.21,[x,1.62,z],10);
+            set.rod(gold,[x,1.73,z],[side*2.85,2.77,z],.027);
+            set.rod(gold,[side*2.85,2.77,z],[side*2.85,2.24,z],.02);
+            set.cylinder('#d89543',.184,.176,.39,[side*2.85,2.05,z],8);
+            set.cylinder(gold,.055,.214,.16,[side*2.85,2.32,z],8);
+            set.cylinder('#694528',.215,.074,.15,[side*2.85,1.79,z],8);
+        }
+        for(let i=0;i<5;i++){
+            const z=-5.66+i*.62;
+            set.orb(i%2?'#9b5535':'#3e5a56',[.54,.224,.343],[side*3.13,.345,z]);
+            set.rod(gold,[side*3.16,.52,z-.21],[side*3.16,.52,z+.21],.022);
+        }
+    }
     set.box(walnut, [2.42, 0.35, 4.2], [0, 0.53, -0.4]);
     for (const x of [-1, 1]) for (const z of [-2.22, 1.38]) set.box(walnut, [0.16, 0.6, 0.17], [x, 0.32, z]);
     set.box('#c9b498', [2.22, 0.19, 3.96], [0, 0.79, -0.4]);
@@ -562,7 +397,19 @@ function makeOtrarShelter() {
 export function OtrarShelter({ lastNight }: { lastNight: boolean }) {
     return <group>
         <TimurSet build={makeOtrarShelter} />
-        <TimurFigure outfit="emir" gesture="rest" position={[0, lastNight ? 0.98 : 1.03, 0.62]} recline scale={1.42} />
+        <mesh position={[0,.163,-1.6]} rotation-x={-Math.PI/2}>
+            <planeGeometry args={[7.12,6.45]}/>
+            <meshStandardMaterial map={rosette('#7c2934','#214448','#c99565',[6,5])}/>
+        </mesh>
+        <mesh position={[0,1.97,-6.84]}>
+            <planeGeometry args={[3.1,3.8]}/>
+            <meshStandardMaterial map={rosette('#552134','#315967','#bd905a',[3,4])}/>
+        </mesh>
+        {[-1,1].map(side=><mesh key={side} position={[side*2.98,2.61,-1.47]} rotation={[-Math.PI/2,side*.73,0]}>
+            <planeGeometry args={[7.92,10.82]}/>
+            <meshStandardMaterial map={rosette('#523739','#583235','#ac8556',[6,9])} side={THREE.DoubleSide}/>
+        </mesh>)}
+        <TimurFigure outfit="emir" gesture="rest"  position={[0, lastNight ? 0.98 : 1.03, 0.62]} recline scale={1.42} />
         <TimurFigure outfit="rider" gesture={lastNight ? 'rest' : 'listen'} position={[2.3, 0.11, -0.3]} facing={-0.8} scale={1.23} />
         <mesh position={[-2.76, 0.8, 1.18]}>
             <cylinderGeometry args={[0.11, 0.13, 0.28, 8]} />

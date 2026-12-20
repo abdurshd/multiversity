@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Petrograd · 1917",
+    "context": "Russia’s Provisional Government shared an uneasy political landscape with the Petrograd Soviet. Food shortages had helped bring down the old government.",
+    "question": "Who can check the grain train’s cargo?",
+    "answer": "Try the district ledger. One signature records a shipment. A second lets someone at the other end contest the count. The train and this district vote are fictional.",
+    "source": "1914–1918 Online · Siobhan Peeling",
+    "url": "https://encyclopedia.1914-1918-online.net/article/provisional-government/",
+    "scenes": {
+      "plural-bridge": {
+        "place": "Smolny · 1917",
+        "context": "In this alternate meeting, the delegates have stayed. Several drafts are on the table.",
+        "question": "What would make a second signature meaningful?",
+        "answer": "A delegate who may disagree in public can challenge a false report. A signature made under threat offers little protection to the queue outside.",
+        "source": "1914–1918 Online · Siobhan Peeling",
+        "url": "https://encyclopedia.1914-1918-online.net/article/provisional-government/"
+      }
+    }
+  },
   "beats": {
     "arrival": {
       "narration": {

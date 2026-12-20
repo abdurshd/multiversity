@@ -304,7 +304,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             environment: 'southwick-1944',
             next: `explore-southwick${s}`,
             shots: [
-                { path: [[30, 14, 45], [19, 11, 33]], lookPath: [[0, 6, -23]], duration: 8, fov: 53 },
+                { path: [[12, 9.2, 31], [5, 7.8, 24]], lookPath: [[0, 6.1, -18]], duration: 8, fov: 53 },
                 { path: [[43, 42, 196], [33, 42, 185]], lookPath: [[-15, 34, 234]], duration: 8, fov: 54 },
                 { path: [[7.7, 5.3, 7], [6.9, 5.1, 4.8]], lookPath: [[1, 4.1, -12]], duration: 8, fov: 47 },
             ],
@@ -484,7 +484,7 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'london-1940',
             next: 'explore-london',
             shots: [
-                { path: [[76, 26, 104], [63, 25, 88]], lookPath: [[18, 24, -28]], duration: 7, fov: 49 },
+                { path: [[44, 13, 86], [42, 12, 72]], lookPath: [[49, 22.8, -26]], duration: 7, fov: 53 },
                 { path: [[8, 12, 99], [14, 10, 87]], lookPath: [[12, 12, -27]], duration: 6, fov: 43 },
                 { path: [[-12, 8, 19], [-5, 6, 15]], lookPath: [[-15, 2, 15], [-8, 3, 5]], duration: 6, fov: 49 },
                 { path: [[9, 4.8, 14], [8, 4.6, 10]], lookPath: [[4, 4.35, -4]], duration: 8, fov: 44 },

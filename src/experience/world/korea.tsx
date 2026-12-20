@@ -1,3 +1,4 @@
+import { PressLine } from './places/PressLine';
 import { useLayoutEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import type { PerspectiveCamera } from 'three';
@@ -85,6 +86,7 @@ export function Panmunjom1953() {
     const interior = useExperience(s => s.beatId === 'armistice' && s.narrationIndex > 0);
     return <>
         <SigningGround interior={interior} />
+            {!interior && <PressLine/>}
         <EndingView />
     </>;
 }

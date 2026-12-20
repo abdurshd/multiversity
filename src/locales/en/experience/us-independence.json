@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Philadelphia · 1776",
+    "context": "Congress voted for independence on July 2. Two days later it approved the words that John Dunlap would set in type.",
+    "question": "Why send a broadside instead of a signed parchment?",
+    "answer": "A printer could multiply the news overnight. A messenger could carry the same words to a distant assembly or an army camp. A vote alone could do neither.",
+    "source": "US National Archives",
+    "url": "https://www.archives.gov/founding-docs/declaration/how-did-it-happen",
+    "scenes": {
+      "valley-forge-intro": {
+        "place": "Valley Forge · 1777",
+        "context": "At winter camp, the army had to build its own shelter. Clothing shortages varied across units.",
+        "question": "What does the line by the kettle tell you?",
+        "answer": "A hut can hold off the wind. Its occupants still need food and clothing. Which will a hungry army lose first if you send it out again?",
+        "source": "National Park Service · Valley Forge",
+        "url": "https://www.nps.gov/vafo/learn/historyculture/valley-forge-history-and-significance.htm"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {
@@ -25,7 +43,7 @@
       "hotspots": {
         "bell": {
           "label": "The State House Bell",
-          "title": "The Bell in the Yard",
+          "title": "The Bell in the Steeple",
           "description": "Cast in 1752 and cracked on its very first ring, it bears a line from Leviticus: \"Proclaim LIBERTY throughout all the Land unto all the Inhabitants thereof.\" Nobody calls it the Liberty Bell yet. Abolitionists will give it that name sixty years from now, because the promise on it does not yet include everyone."
         },
         "print-shop": {

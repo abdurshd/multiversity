@@ -1,3 +1,4 @@
+import { GrainYard } from './places/GrainYard';
 import { BreadLine } from './StreetLife';
 import { NewsStand } from './LivingSets';
 import { WetStreet } from './Dispatches';
@@ -106,7 +107,7 @@ function Rain({ animate }: { animate: boolean }) {
 
 /** The shared world can mount this set using its environment flag. Lenin's own
  * renderer additionally supplies the chapter framing, grade and ending location. */
-export function Petrograd1917({ interior, animate = true }: { interior?: boolean; animate?: boolean }) {
+export function Petrograd1917({ interior, animate = true, visiting = false }: { interior?: boolean; animate?: boolean; visiting?: boolean }) {
     const beat = useCurrentBeat();
     const ending = useExperience((s) => s.ending?.id);
     const phase = useExperience((s) => s.phase);
@@ -115,7 +116,8 @@ export function Petrograd1917({ interior, animate = true }: { interior?: boolean
     const inHall = interior ?? (id !== 'election-pressure' && (ending ? ending !== 'consolidation' && ending !== 'brittle' : beat?.kind !== 'ending' && beat?.environment === 'smolny-1917'));
     return inHall ? <SmolnyHall beat={id} ending={ending} animate={animate} /> : <>
         <WetStreet animate={animate} />
-        <NewsStand/>
+        <GrainYard empty={id==='defer-result'||ending==='brittle'}/>
+        {!visiting && <NewsStand/>}
         <BreadLine animate={animate} empty={id==='defer-result'||ending==='brittle'}/>
         <PetrogradStreet beat={id} ending={ending} animate={animate} />
         <DistrictLandmarks />

@@ -144,3 +144,33 @@
 @media (prefers-reduced-motion: reduce) {
     .timur-experience .mv-narration-enter { animation: mv-reveal 1ms step-end both; }
 }
+
+.timur-experience .chronicle-ribbon {
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    width:min(100%,860px); margin-bottom:6px; color:#ffe5ac; font-size:12px;
+}
+.chronicle-ribbon span,.chronicle-ribbon button {
+    background:#08242afa; border:1px solid #e8c67a7a; border-radius:4px;
+    display:inline-flex; gap:8px; align-items:center; padding:0 13px; min-height:40px;
+}
+.chronicle-ribbon span {letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+.chronicle-ribbon span::before {content:'';width:8px;height:8px;transform:rotate(45deg);border:1px solid;box-shadow:inset 0 0 0 2px #08242a;background:#9bd6c6;flex:none}
+.chronicle-ribbon button {color:#f5efdc;min-height:44px}
+.chronicle-ribbon button:hover {background:#155559}
+.timur-experience dialog:has(.chronicle-study) {background:#0b252a;color:#f8eed8;border-color:#bf975d;border-radius:6px}
+.chronicle-study h3 {color:#edbd6d;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.chronicle-study p {margin:14px 0;line-height:1.55;font:normal 18px/1.5 var(--display)}
+.chronicle-study a {display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid #cbb58842;font-size:14px;color:#a6e2d4}
+.chronicle-study a:hover {text-decoration:underline}
+@media (max-width:550px) {
+    .chronicle-ribbon span, .chronicle-ribbon button {font-size:11px;padding:4px 8px;letter-spacing:0;gap:6px}
+    .chronicle-ribbon button {flex:none}
+}
+
+.timur-experience .timur-annotation {display:block;padding-top:8px;margin-top:8px;border-top:1px solid #d5b26166;color:#abdcd1;font:14px/1.45 system-ui,sans-serif}
+.stage .timur-experience .mv-subtitle.mv-subtitle-lore {grid-template-columns:1fr;gap:8px}
+.timur-experience .mv-subtitle-lore .mv-narration {max-height:36dvh;overflow:auto}
+
+.timur-experience .mv-map-intro header {flex-direction:column}
+.timur-units {display:block;margin-top:6px;color:#bce1de;font-size:12px;line-height:1.35}
+.timur-experience .mv-map-intro .timur-units {padding:5px 9px;border-radius:4px;background:#09252ee8}

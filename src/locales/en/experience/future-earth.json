@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Lagos · 2100",
+    "context": "Parts of Lagos already flood. The high seawall, the water crisis and the Steward belong to this fictional future. They are not forecasts.",
+    "question": "Who gets counted when water is rationed?",
+    "answer": "A single register could coordinate deliveries. A family missing from it could lose access across every district. Look for Ngozi’s camp when the vote is over.",
+    "source": "World Bank · Lagos Urban Transport Project",
+    "url": "https://documents1.worldbank.org/curated/en/217701468759313175/pdf/multi0page.pdf#page=13",
+    "scenes": {
+      "mars-intro": {
+        "place": "Olympus · 2150",
+        "context": "The settlement and population are invented. The view covers a single water district.",
+        "question": "What do we actually know about the ice?",
+        "answer": "Orbital observations indicate buried water ice in parts of Mars. Who could control it or tax this colony is a question for the story.",
+        "source": "NASA · SWIM ice map",
+        "url": "https://science.nasa.gov/resource/swim-map-shows-subsurface-water-ice-on-mars/"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

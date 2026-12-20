@@ -261,6 +261,10 @@ export function People({ people, walking = false }: { people: Person[]; walking?
             add(forms, 0, 1.62, 0, 0.68, 0.96, 0.43, coat);
             add(forms, 0, 1.14, -0.06, hat === 'bonnet' ? 0.78 : 0.56, 0.74, 0.43, coat);
             add(forms, 0, 2.2, 0, 0.37, 0.51, 0.39, skin);
+            add(forms,0,2.17,.19,.075,.119,.084,skin);
+            add(blocks,0,2.091,.188,.107,.016,.02,"#673827");
+            for(const sign of [-1,1]){add(forms,sign*.074,2.22,.182,.047,.027,.02,"#2b1d16");add(blocks,sign*.074,2.269,.177,.084,.02,.02,dark,sign*.18);}
+            add(forms,0,2.24,-.085,.414,.451,.319,dark);
             add(blocks, 0, 1.85, 0.21, 0.17, 0.34, 0.06, '#dbcbb1');
             for (const side of [-1, 1]) {
                 const legs: Piece[] = walking ? [] : blocks;

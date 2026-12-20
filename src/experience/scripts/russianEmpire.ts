@@ -11,7 +11,7 @@ export function makeRussianEmpireScript(t: RussiaText): ExperienceScript {
         initialStats: { chaos: 55, freedom: 15, diplomacy: 30, strength: 55 }, defaultEnding: 'suppression',
         beats: {
             intro: { kind: 'cinematic', id: 'intro', environment: 'senate-1825', next: 'square', shots: [
-                { path: [[-8,5.6,23.4], [-2.5,6.35,23.8]], lookPath: [[-7.3,3.7,5.8], [-5,4.5,3.6]], duration: 7, fov: 55 },
+                { path: [[-6.6,4.2,22.3], [-2.5,6.35,23.8]], lookPath: [[-8.3,3.45,3.8], [-5,4.5,3.6]], duration: 7, fov: 55 },
                 { path: [[-2.5,6.35,23.8], [4.7,8.4,25.7]], lookPath: [[-5,4.5,3.6], [0,5.3,-4.2]], duration: 7, fov: 53 },
                 { path: [[4.7,8.4,25.7], [8.5,12,30.5]], lookPath: [[0,5.3,-4.2], [-1,4.8,-4]], duration: 7, fov: 51 },
             ], narration: [{ speaker: t.historyLabel, text: t.intro1 }, { text: t.intro2 }, { text: t.intro3 }] },

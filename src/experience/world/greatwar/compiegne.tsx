@@ -1,3 +1,4 @@
+import { Signals } from '../places/Signals';
 import { useMemo } from 'react';
 import { Flag } from '../civilwar';
 import { mulberry32 } from '../parts';
@@ -133,6 +134,7 @@ export function CompiegneSet() {
     return (
         <group>
             <ForestTracks />
+            <Signals/>
             <Carriage at={[-5.6, 0.22, -4.7]} dining />
             <Carriage at={[6.6, 0.22, -22]} />
             <Flag position={[-11.3, 0, 1.7]} kind="france" height={6.75} size={0.64} />

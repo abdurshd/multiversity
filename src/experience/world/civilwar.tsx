@@ -1,3 +1,5 @@
+import { Relief } from './places/Relief';
+import { Returns } from './places/Returns';
 /* The American Civil War, 1860–1865: Springfield on election night, Washington
    under its unfinished dome, Fort Sumter in Charleston harbour, the cornfield
    and bridge at Antietam, Cemetery Ridge at Gettysburg and the inside of
@@ -640,6 +642,7 @@ export function Springfield() {
                     position: [side * 11.5, 0.11, -94 + i * 0.71], size: [2.65, 0.17, 0.68], color: ['#8d6d51', '#937357', '#9b7959'][i % 3],
                 })))} />
             <TelegraphOffice label={telegraphLabel} />
+            <Returns opening={id==="intro"}/>
             {(id === 'intro' || id === 'explore-springfield' || id === 'election-choice') &&
                 <PeriodFigure person="lincoln" position={id === 'intro' ? [14.2, 0.29, -11.2] : [13.6, 0, -5.5]} facing={0.52} />}
             <OldStateCapitol position={[0, 0, -78]} />
@@ -666,8 +669,6 @@ export function Springfield() {
             <Flag position={[8, 0, 8]} kind="us" height={11} />
             <Fire position={[-6, 0, 30]} scale={1.1} />
             <Fire position={[10, 0, -36]} scale={0.9} />
-            <group position={[-13, 0, 8]}><Citizens count={21} radius={8} seed={61} style="colonial" /></group>
-            <group position={[26, 0, -2]}><Citizens count={20} radius={6} seed={65} style="colonial" /></group>
             <pointLight position={[16, 7, -3]} color="#ffc49f" intensity={55} distance={30} decay={1.8} />
             <Trees count={50} innerRadius={90} outerRadius={190} seed={62} />
         </group>
@@ -1014,6 +1015,7 @@ export function CharlestonHarbor() {
             </mesh>
             <Blocks pieces={foam} shadows={false} />
             <FortSumter evacuating={evacuation} shelling={shelling} />
+            <Relief departing={evacuation}/>
             {[[-91, -60, 46], [103, -70, 49]].map(([x, z, width]) => <group key={x}>
                 <Hill position={[x, 0.12, z]} radius={width} height={3.6} color="#a28b69" />
                 <Hill position={[x + (x < 0 ? -19 : 19), 0.12, z - 25]} radius={width * 1.22} height={5.3} color="#756b50" />

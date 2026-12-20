@@ -90,6 +90,16 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const transition = useRef<{ position: THREE.Vector3; target: THREE.Vector3 } | null>(null);
     const activeHotspotId = useExperience((s) => s.activeHotspotId);
 
+    const landmark = useMemo(() => {
+        if (beat?.kind !== 'explore' || !beat.walk || !activeHotspotId) return null;
+        const steeple = beat.environment === 'philadelphia' && activeHotspotId === 'bell';
+        const palace = beat.environment === 'seoul-1945' && activeHotspotId === 'gate';
+        if (!timur && !steeple && !palace) return null;
+        const shot = beat.hotspots.find(item => item.id === activeHotspotId)?.closeUp;
+        if (!shot?.path.length || !shot.lookPath.length) return null;
+        return { position: v(shot.path[0]), target: v(shot.lookPath[0]) };
+    }, [activeHotspotId, beat, timur]);
+    const returnBoom = useRef<THREE.Vector3 | null>(null);
     const controlsRef = useRef<OrbitControlsImpl | null>(null);
     const clockRef = useRef(0);
     const shotPosition = useRef(new THREE.Vector3());
@@ -170,6 +180,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         clockRef.current = 0;
         transition.current = null;
         choiceOrbit.current = false;
+        returnBoom.current = null;
         if (field) useBattleHud.setState({ manualView: false });
         lastSample.current = -1;
         shot.current = null;
@@ -254,7 +265,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             transition.current = overview;
             return;
         }
-        const face = v(actor.position).add(new THREE.Vector3(0, 6.2, 0));
+        const face = v(actor.position).add(new THREE.Vector3(0, beat.environment === 'mars-2150' ? 3.9 : 6.2, 0));
         const target = overview.target.clone().lerp(face, 0.34);
         const offset = overview.position.clone().sub(overview.target).multiplyScalar(0.92);
         transition.current = { position: target.clone().add(offset), target };
@@ -358,6 +369,20 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             // follow the player: move camera and orbit centre by the same step, so a manual orbit is kept
             const wanted = followTarget.current.copy(walker.position);
             wanted.add(overview.aim);
+            // Show the actual building when a stop is only a vantage point.
+            // Retain the player's chosen orbit for the walk back.
+            if (landmark || returnBoom.current) {
+                if (!returnBoom.current) returnBoom.current = camera.position.clone().sub(controls.target);
+                arrivalTime.current = 4;
+                const eye = landmark?.position ?? shotPosition.current.copy(wanted).add(returnBoom.current);
+                const aim = landmark?.target ?? wanted;
+                const blend = reduced ? 1 : 1 - Math.exp(-dt * 7);
+                controls.target.lerp(aim, blend);
+                camera.position.lerp(eye, blend);
+                controls.update();
+                if (!landmark && controls.target.distanceToSquared(aim) < .001) returnBoom.current = null;
+                return;
+            }
             // Set the shot after OrbitControls updates. The establishing radius can
             // exceed the manual zoom limit, particularly at Westminster.
             if (arrivalTime.current < 4) {
@@ -395,7 +420,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     return (
         <OrbitControls
             ref={controlsRef}
-            enabled={interactive && !aiming && !(field && briefing)}
+            enabled={interactive && !landmark && !aiming && !(field && briefing)}
             onStart={() => {
                 transition.current = null;
                 if (overview && 'start' in overview && arrivalTime.current < 4) {
@@ -420,7 +445,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             enablePan={phase === 'battle'}
             enableDamping
             dampingFactor={0.08}
-            minDistance={freeWalk ? 16 : orbitLimit?.minDistance ?? (phase === 'battle' ? 13 : 8)}
+            minDistance={freeWalk ? (landmark ? 3 : timur ? 10 : 16) : orbitLimit?.minDistance ?? (phase === 'battle' ? 13 : 8)}
             maxDistance={freeWalk ? 70 : orbitLimit?.maxDistance ?? (phase === 'battle' ? 420 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0))}
             minAzimuthAngle={freeWalk ? -Infinity : orbitLimit?.minAzimuth ?? -Infinity}
             maxAzimuthAngle={freeWalk ? Infinity : orbitLimit?.maxAzimuth ?? Infinity}

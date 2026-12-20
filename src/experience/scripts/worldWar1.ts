@@ -237,7 +237,7 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'sarajevo-1914',
             next: 'explore-sarajevo',
             shots: [
-                { path: [[20, 23, -75], [12, 18, -66]], lookPath: [[-14, 7, -22]], fov: 54, duration: 8 },
+                { path: [[8, 11.6, -55], [5, 9.5, -46]], lookPath: [[-14, 4.32, -19]], fov: 54, duration: 8 },
                 { path: [[8, 11, -36], [1, 9, -32]], lookPath: [[-14, 3, -17]], fov: 52, duration: 8 },
                 { path: [[0, 8, -30], [-2, 7, -28]], lookPath: [[-14, 3, -16]], fov: 54, duration: 7 },
                 { path: [[-8, 7, -34], [-14, 6, -31]], lookPath: [[-23, 3.6, -15]], fov: 53, duration: 7 },
@@ -853,7 +853,7 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'compiegne',
             next: 'ending',
             shots: [
-                { path: [[12, 7, 26], [9, 6, 17]], lookPath: [[-5, 3, 1], [-5, 3, 0]], fov: 53, duration: 8 },
+                { path: [[8, 5.2, 17], [7, 4.7, 14]], lookPath: [[-5, 3, 1], [-5, 3, 0]], fov: 53, duration: 8 },
                 { path: [[5.6, 4.85, 1.1], [3.8, 4.72, 0.3]], lookPath: [[-5.3, 3.46, -0.6]], fov: 55, duration: 7 },
                 { path: [[12, 9, 17], [9, 12, 25]], lookPath: [[-5, 4, -3]], fov: 57, duration: 8 },
             ],

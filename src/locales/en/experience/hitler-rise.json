@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Munich · 1923",
+    "context": "On November 8–9, Hitler and his allies attempted a coup. Their plan was to seize the Bavarian government before moving against the federal government in Berlin.",
+    "question": "Did stopping the march end the threat?",
+    "answer": "The coup failed. Hitler was arrested and convicted of treason. Watch how the next decision shifts responsibility from the police line to the court. The crowd and distances here are illustrative.",
+    "source": "US Holocaust Memorial Museum",
+    "url": "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/before-1933/beer-hall-putsch",
+    "scenes": {
+      "trial-intro": {
+        "place": "Munich · 1924",
+        "context": "The putsch has failed. The trial gives its leaders a national audience.",
+        "question": "What can a verdict leave unresolved?",
+        "answer": "A conviction and a lenient sentence can coexist. In April 1924 the court found Hitler guilty of high treason. He was out of prison by December.",
+        "source": "USHMM · Beer Hall Putsch",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/beer-hall-putsch-munich-putsch"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

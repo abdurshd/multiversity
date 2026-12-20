@@ -25,8 +25,8 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
         registan: [0, -17], mosque: [17, -16], mausoleum: [-17, 26], council: [0, 40],
     }, [[0, 0, 6], [-12, 29, 4]]),
     philadelphia: street('statesman', '#344f6d', '#dbb574', [0, 25], [-38, 48, -9, 33], {
-        bell: [-13, 14], 'print-shop': [-35, 30], steeple: [46, 30], hall: [0, -9],
-    }, [[-14, 14, 3]]),
+        bell: [-3, 5], 'print-shop': [-35, 30], steeple: [46, 30], hall: [0, -9],
+    }, [[-12, 6, 3.8], [-9, 6, 3.8], [-6, 6, 3.8], [6, 15, 3.8], [9, 15, 3.8], [12, 15, 3.8]]),
     'paris-1789': street('statesman', '#714033', '#c4ae80', [0, 17], [-11, 11, -32, 22], {
         bakery: [-10, 5], cockade: [10, 5], barricade: [0, -13], bastille: [4, -31],
     }, [[-3.2, -8, 2]]),
@@ -40,8 +40,8 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
         commons: [-3, -14], 'big-ben': [49, -13], balloons: [32, -6], czechs: [-12, -8], churchill: [4, -4],
     }),
     'seoul-1945': street('suit', '#57534b', '#d7c391', [3, 26], [-12, 12, -48, 34], {
-        'gov-general': [0, -48], gate: [0, -20], parallel: [-11, 14], taegukgi: [11, 4], rhee: [0, -6],
-    }),
+        'gov-general': [0, -48], gate: [11, -20], parallel: [-11, 14], taegukgi: [11, 4], rhee: [0, -6],
+    }, [[-11.5, 6.8, 2.5], [-11, 9, 2.5], [-10.5, 11.2, 2.5]]),
     'berlin-1948': street('fatigues', '#52583c', '#ccae79', [0, 17], [-34, 30, -37, 22], {
         skymaster: [-15, -16], candy: [25, 9], rubble: [-32, 16], 'map-room': [0, -37],
     }, [[-6, -10, 4], [-12, 6, 3], [-5, -2, 4]]),

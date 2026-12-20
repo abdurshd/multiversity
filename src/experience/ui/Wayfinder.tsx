@@ -4,18 +4,19 @@ import { useTranslation } from 'react-i18next';
 import { useExperience } from '../store';
 import { streets, useStreetBeat, useStreetView } from '../walk/streets';
 import { dispatches } from '../dispatches';
-import { walkTo } from '../walk/walkState';
+import { useWalkHud, walkTo } from '../walk/walkState';
 
 export function Wayfinder() {
     const { t } = useTranslation('components-experience');
     const beat = useStreetBeat();
+    const ready = useWalkHud(s => s.ready);
     const open = useExperience(s => s.activeHotspotId);
     const visited = useExperience(s => s.visitedHotspots);
     const entry = useExperience(s => s.script && !s.decisions.length ? dispatches[s.script.chapterId] : null);
     const menu = useRef<HTMLDetailsElement>(null);
     // The overview belongs to this visit, never to the next city.
     useEffect(() => () => useStreetView.setState({ overhead: false }), []);
-    if (beat?.kind !== 'explore' || open) return null;
+    if (beat?.kind !== 'explore' || open || (beat.walk && !ready)) return null;
     const toggle = streets[beat.environment];
     if (!toggle && !beat.walk) return null;
     const clue = beat.hotspots.find(h=>h.id===entry?.evidence && !visited.includes(h.id));

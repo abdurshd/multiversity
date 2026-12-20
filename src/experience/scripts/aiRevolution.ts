@@ -65,7 +65,7 @@ export const aiRevolutionScript: ExperienceScript = {
                 { id: 'maya', position: [0, 0, 44], facing: 0.3, pose: 'idle' },
             ],
             shots: [
-                { path: [[30, 26, 104], [14, 15, 76]], lookPath: [[0, 12, -40], [0, 10, -40]], duration: 9, fov: 50 },
+                { path: [[-14, 14, 65], [-8, 12, 57]], lookPath: [[0, 9.4, -18], [0, 10, -24]], duration: 9, fov: 50 },
                 { path: [[-9, 7.5, 21], [-13, 8, 16]], lookPath: [[-20, 8, 6], [-20, 8, 6]], duration: 9, fov: 42 },
                 { path: [[9, 7.5, 21], [13, 8, 16]], lookPath: [[20, 8, 6], [20, 8, 6]], duration: 9, fov: 42 },
                 { path: [[14, 9, 18], [22, 9, 8]], lookPath: [[36, 7, -8], [36, 7, -8]], duration: 9, fov: 46 },

@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "모스크바 · 1991",
+    "context": "8월 쿠데타가 실패하고 고르바초프가 복귀했다. 그러나 공화국들은 각자의 권한을 주장하고 있었다. 이 이야기에서는 서로 다른 요구가 협상 테이블에 모인다.",
+    "question": "철도를 공유하려면 한 국가여야 할까?",
+    "answer": "주권 문제에 합의하지 않아도 화물 운송 협정으로 열차를 운행할 수 있다. 서비스에 동의하는 것과 헌법에 동의하는 것의 차이를 살펴보자. 협상안은 가상 설정이다.",
+    "source": "Office of the Historian · Soviet Union",
+    "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+    "scenes": {
+      "winter": {
+        "place": "가을 · 1991년",
+        "context": "이 가상 협상의 상호 의존 관계를 그린 도식입니다. 선 하나가 경계를 넘는 운송 경로 하나를 뜻합니다.",
+        "question": "지역 비축의 대가는 누가 치를까요?",
+        "answer": "가까운 가구들이 먼저 연료를 받을 수 있습니다. 이 시나리오에서 이웃 지역도 물자를 풀지 않으면 돌아오는 운송편이 끊길 수 있습니다.",
+        "source": "Office of the Historian · Soviet Union",
+        "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      }
+    }
+  },
   "title": "마지막 연방",
   "era": "1991 · 권력, 동의, 생존",
   "beats": {

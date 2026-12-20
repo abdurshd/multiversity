@@ -1,3 +1,5 @@
+import { BriefingFiles } from './places/BriefingFiles';
+import { Apron } from './places/Apron';
 /* Cold War worlds: Berlin (Tempelhof airlift 1948, the autobahn checkpoint, the Wall in 1989),
    the Cabinet Room in October 1962 (and a Kremlin study for the détente), the quarantine line
    in the Caribbean, the Cuban missile coast, and Höfði House in Reykjavik (1986). */
@@ -115,6 +117,7 @@ function Airfield({ soviet, busy }: { soviet: boolean; busy: boolean }) {
             </mesh>
             <Surface at={[0, 0.08, 34]} size={[240, 18]} kind="gravel" tile={8} />
             <Tempelhof soviet={soviet} />
+            {!soviet && <Apron/>}
             {!soviet && <>
                 <Skymaster at={[-24, 0, -18]} heading={0.15} />
                 <Skymaster at={[-70, 0, -24]} heading={0.35} />
@@ -123,12 +126,11 @@ function Airfield({ soviet, busy }: { soviet: boolean; busy: boolean }) {
                 <Truck at={[-12, 0, 6]} heading={0.4} />
                 <InstancedBoxes shadow items={sacks} />
                 <InstancedBoxes items={fence} />
-                <Crowd spots={[{ at: [28, 0, 19], count: 18, spread: 12, facing: Math.PI }]} palette={['#5a4c3e', '#3f4a58', '#6b5a48', '#704a3a']} scale={2.6} seed={21} />
-                <Crowd spots={[{ at: [-8, 0, -2], count: 8, spread: 6, facing: -1 }]} palette={['#4f5b3a', '#5a5a48']} seed={23} />
+
                 <CandyDrop center={[26, 2, 10]} />
-                <Skymaster at={[0, 4, -20]} fly={{ period: 16, phase: 0, from: 240, to: -260, high: 46 }} />
+                <Skymaster at={[0, 22, -18]} fly={{ period: 16, phase: 0, from: 240, to: -260, high: 46 }} />
                 {busy && <>
-                    <Skymaster at={[0, 4, -36]} fly={{ period: 16, phase: 0.45, from: 240, to: -260, high: 46 }} />
+                    <Skymaster at={[0, 27, -34]} fly={{ period: 16, phase: 0.45, from: 240, to: -260, high: 46 }} />
                     <Skymaster at={[0, 70, 40]} fly={{ period: 22, phase: 0.2, from: 260, to: -260, high: 0 }} />
                 </>}
             </>}
@@ -138,9 +140,9 @@ function Airfield({ soviet, busy }: { soviet: boolean; busy: boolean }) {
                 <Crowd spots={[{ at: [0, 0, -28], count: 26, spread: 10, facing: 0 }]} palette={[sovietGreen, '#5f6745']} seed={31} />
                 <Flag position={[0, 0, -10]} kind="ussr" height={14} size={1.8} />
             </>}
-            <Rubble at={[-36, 0, 18]} seed={4} />
+            <Rubble at={[-47, 0, 18]} seed={4} />
             <Rubble at={[-62, 0, 26]} seed={9} />
-            <Crowd spots={[{ at: [-32, 0, 22], count: 10, spread: 6, facing: 0.6 }]} palette={['#5d5248', '#6b6255', '#4d4840']} scale={3.6} seed={27} />
+            <Crowd spots={[{ at: [-32, 0, 22], count: 10, spread: 6, facing: 0.6 }]} palette={['#5d5248', '#6b6255', '#4d4840']} scale={2.6} seed={27} />
             {/* the operations table behind the president */}
             <InstancedBoxes shadow items={[
                 b(0, 1.7, -40, 14, 0.4, 6, '#5a4634'), ...[-6, 6].flatMap((x) => [b(x, 0.8, -42.4, 0.4, 1.6, 0.4, '#3b2e22'), b(x, 0.8, -37.6, 0.4, 1.6, 0.4, '#3b2e22')]),
@@ -311,11 +313,12 @@ function CabinetRoom({ kremlin }: { kremlin: boolean }) {
                 : <>
                     <Flag position={[-7, 0, -16.5]} kind="us-1960" height={10} size={1.1} />
                     <BriefingBoard at={[-14, 0, -12]} heading={0.45} kind="photos" />
+            <BriefingFiles/>
                     <BriefingBoard at={[14, 0, -12]} heading={-0.45} kind="range" />
-                    <PeriodFigure at={[-8, 0, 3]} wardrobe="soldier" coat="#4a5a3a" facing={Math.PI} scale={3} pose="seated" />
-                    <PeriodFigure at={[-12, 0, 3]} wardrobe="soldier" coat="#2c3a52" facing={Math.PI} scale={3} pose="seated" />
-                    <PeriodFigure at={[6, 0, 3]} wardrobe="diplomat" coat="#2f3338" facing={Math.PI} scale={3} pose="seated" />
-                    <PeriodFigure at={[10, 0, -5]} wardrobe="diplomat" coat="#3a3d42" facing={0} scale={3} pose="seated" />
+                    <PeriodFigure at={[-8, 0, 3]} wardrobe="soldier" coat="#4a5a3a" facing={Math.PI} scale={4.5} pose="seated" />
+                    <PeriodFigure at={[-12, 0, 3]} wardrobe="soldier" coat="#2c3a52" facing={Math.PI} scale={4.5} pose="seated" />
+                    <PeriodFigure at={[6, 0, 3]} wardrobe="diplomat" coat="#2f3338" facing={Math.PI} scale={4.5} pose="seated" />
+                    <PeriodFigure at={[10, 0, -5]} wardrobe="diplomat" coat="#3a3d42" facing={0} scale={4.5} pose="seated" />
                 </>}
             <pointLight position={[0, 14, -2]} intensity={60} distance={40} color="#ffe2b4" />
             <hemisphereLight args={['#fff4e2', '#4a3a2c', 0.55]} />

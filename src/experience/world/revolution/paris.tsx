@@ -1,3 +1,4 @@
+import { RueDuPain } from '../places/RueDuPain';
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
@@ -344,6 +345,7 @@ export function BastilleDistrict({ beat }: { beat: string }) {
             <Frontage distant={battle} />
             <Roofscape radius={battle ? 103 : 40} />
             <Bastille beat={beat} />
+            {!battle && <RueDuPain market={['intro','explore-paris'].includes(beat)}/>}
             {!battle && <Barricade scattered={defeat || surrender} />}
             {['intro', 'explore-paris'].includes(beat) && <Market />}
             {defeat ? (

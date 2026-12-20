@@ -1,3 +1,5 @@
+import { LikenessHead } from '../likeness/Head';
+import { getLikeness } from '../likeness/profiles';
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
@@ -54,7 +56,7 @@ function body(role: Person, seated = false) {
         ] : []),
         ...[-1, 1].map(s => piece('oval', [s * 0.62, 3.51 + y, 0], [0.43, 0.57, 0.47], coat)),
         // Shoe, sleeve and face geometry share the scene's palette and shading.
-        ...head(role, y, hair, skin),
+        ...(['franklin','jefferson','washington'].includes(role)?[]:head(role, y, hair, skin)),
     ];
 }
 
@@ -97,6 +99,7 @@ function head(role: Person, y: number, hair: string, skin: string) {
 export function Actor({ role, at, yaw = 0, gesture = 'listen', seated = false }: {
     role: Person; at: Vec3; yaw?: number; gesture?: Gesture; seated?: boolean;
 }) {
+    const portrait=useMemo(()=>getLikeness({id:role,...costumes[role]}),[role]);
     const hand = useRef<Group>(null);
     const figure = useRef<Group>(null);
     const { coat, cuff, skin } = costumes[role];
@@ -141,6 +144,9 @@ export function Actor({ role, at, yaw = 0, gesture = 'listen', seated = false }:
             </mesh>
             <group ref={figure}>
                 <Scenery pieces={costume} />
+                {['franklin','jefferson','washington'].includes(role) && <group position={[0,4.23+y,0.06]} scale={1.31}>
+                    <LikenessHead profile={portrait}/>
+                </group>}
                 <group ref={hand} position={[0, 3.51 + y, 0]}>
                     <Scenery pieces={arm} />
                 </group>

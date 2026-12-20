@@ -1,3 +1,4 @@
+import { Quay } from '../places/Quay';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -356,7 +357,7 @@ function HillsideTown() {
 
 const valleyTrees: Vec3[] = [[-68, 0, -29], [-76, 0, -25], [37, 0, -27], [44, 0, -24], [59, 0, -23], [-52, 0, 22], [-60, 0, 25], [39, 0, 19], [72, 0, 24]];
 
-export function SarajevoStreet() {
+export function SarajevoStreet({visiting=false}:{visiting?:boolean}) {
     const beat = useExperience((s) => s.beatId);
     const narration = useExperience((s) => s.narrationIndex);
     const incident = beat === 'shots';
@@ -388,6 +389,7 @@ export function SarajevoStreet() {
             <Miljacka />
             <Batch items={stonework} shadow />
             <LatinBridge />
+            <Quay quiet={visiting||incident||escape}/>
             <QuayHouse at={[-30, 0, -7]} width={19} height={10.5} color="#ccab7c" roof="#87503d" shop />
             <QuayHouse at={[1.5, 0, -7]} width={19} height={12.1} color="#d2baa0" roof="#92503f" />
             <QuayHouse at={[23, 0, -7]} width={19.5} height={10.1} color="#c69c85" roof="#7e4536" />
@@ -402,7 +404,7 @@ export function SarajevoStreet() {
             <pointLight position={[-18, 5, -22]} color="#ffe3bb" intensity={32} distance={15} decay={2} />
             <Motorcar at={carLocation} scale={1.68} incident={incident} moving={escape} />
             {[-42, -24, 4, 23].map((x) => <Flag key={x} position={[x, 8.2, -13]} kind="habsburg" height={3.1} size={0.71} />)}
-            {crowd.map((person, index) => <StreetWitness key={index} person={person} index={index} incident={incident} escape={escape} />)}
+            {crowd.filter(p=>!visiting||Math.abs(p.at[0]+24)>5).map((person, index) => <StreetWitness key={index} person={person} index={index} incident={incident} escape={escape} />)}
             {incident && narration >= 1 && <PeriodFigure at={[-12, 0.2, -21.1]} facing={-0.2} coat="#52635b" pose="reach" scale={1.33} />}
         </group>
     );

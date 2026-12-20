@@ -1,0 +1,118 @@
+.scene-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: min(100%, 860px);
+    margin-bottom: 6px;
+    color: #ffe5ac;
+    font-size: 12px;
+}
+.scene-ribbon span {
+    background: linear-gradient(115deg, #182829, #112025f5);
+    text-wrap: balance;
+}
+.scene-ribbon span::before {
+    background: var(--scene-accent, #efb567);
+}
+.mv-experience dialog:has(.scene-study) {
+    background: linear-gradient(155deg, #15333b, #091d24);
+    border: 1px solid #c29456;
+    border-radius: 6px;
+    text-align: left;
+}
+.scene-study details {
+    background: #0b1c21a6;
+    padding: 0 16px;
+    margin: 12px 0 20px;
+    border-left: 2px solid #e8ba6e;
+}
+.scene-study summary {
+    padding: 14px 0;
+    cursor: pointer;
+    color: #ffe6b7;
+    font-weight: 600;
+}
+.scene-study details p {
+    margin: 0;
+    padding: 0 0 18px;
+    font-size: 17px;
+}
+.scene-study article {
+    display: grid;
+    gap: 4px;
+    padding-block: 12px;
+    border-bottom: 1px solid #cbb58842;
+    font-size: 14px;
+}
+.scene-study article strong {
+    font-size: 17px;
+}
+.scene-study small {
+    display: block;
+    font-size: 13px;
+    color: #b9d1cd;
+    margin: 12px 0;
+}
+.scene-study article small {
+    margin: 0;
+    color: #edbd6d;
+}
+.mv-experience .decision-origin {
+    color: #ebc57f;
+    font-weight: 600;
+    font-size: 12px;
+}
+@media (max-height: 500px) {
+    .mv-caption-dock:has(.scene-ribbon) {
+        max-height: calc(100dvh - 65px);
+        overflow: auto;
+    }
+}
+.lenin-panel .scene-ribbon,
+.union-content .scene-ribbon {
+    color: #edd2a2;
+    font-size: 11px;
+    margin: 0 0 12px;
+}
+.lenin-panel .scene-ribbon span,
+.union-content .scene-ribbon span {
+    letter-spacing: 0;
+    padding: 4px 8px;
+    font-size: 11px;
+}
+.lenin-panel .scene-ribbon button,
+.union-content .scene-ribbon button {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 4px 9px;
+}
+.scene-study {
+    color: #f4ead6;
+}
+.mv-experience dialog:has(.scene-study) h2 {
+    color: #fff;
+    font-size: 24px;
+}
+.mv-experience button.decision-origin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.mv-experience button.decision-origin:hover {
+    color: #fff3ce;
+}
+.mv-statement:has(.decision-origin) {
+    max-height: 30dvh;
+}
+.mv-statement .scene-study {
+    text-align: left;
+    font: 400 16px/1.5 system-ui;
+}
+.mv-statement .scene-study strong {
+    font-size: 17px;
+}

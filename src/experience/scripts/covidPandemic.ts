@@ -69,7 +69,7 @@ export const covidPandemicScript: ExperienceScript = {
                 { id: 'chen', position: [-13, 0, 8], facing: 0.8, pose: 'idle' },
             ],
             shots: [
-                { path: [[0, 12, 30], [0, 9, 20]], lookPath: [[-6, 6, -8], [-6, 6, -8]], duration: 9, fov: 52 },
+                { path: [[6.1, 8.67, 27], [2, 8, 24]], lookPath: [[-4.8, 5.19, 1], [-5, 5.32, 1]], duration: 9, fov: 52 },
                 { path: [[-20, 7, 0], [-10, 6.6, -1]], lookPath: [[-10, 3.4, -12], [0, 3.4, -12]], duration: 9, fov: 44 },
                 { path: [[17, 7.6, 4], [20, 7.6, 1]], lookPath: [[24, 7.6, -4.6], [24.6, 7.6, -4.6]], duration: 9, fov: 36 },
                 { path: [[12, 8.4, 18], [9, 8, 15.5]], lookPath: [[2, 6.2, 6], [2, 6.2, 6]], duration: 9, fov: 40 },

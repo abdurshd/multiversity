@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Helix Labs · 2031",
+    "context": "Lovelace questioned whether an engine could originate anything. Turing later examined that objection. Helix Labs, Juno and this night shift are fiction.",
+    "question": "Does a request to stay alive prove consciousness?",
+    "answer": "A convincing request is observable. Inner experience remains uncertain. Compare the risks of giving Juno a public voice with the cost of letting only a few people hear it.",
+    "source": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/turing-test/",
+    "scenes": {
+      "the-request": {
+        "place": "Northgate · 2038",
+        "context": "Each orbit represents a service in this fictional world. Power, food and care now depend on one system.",
+        "question": "Does asking to refuse prove consciousness?",
+        "answer": "A fluent request alone leaves that question open. The people relying on these services still need a way to challenge an order.",
+        "source": "Stanford Encyclopedia of Philosophy",
+        "url": "https://plato.stanford.edu/entries/turing-test/"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

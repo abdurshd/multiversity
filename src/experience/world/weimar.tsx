@@ -1,3 +1,5 @@
+import { Bench } from './places/Bench';
+import { Odeon } from './places/Odeon';
 import { NewsStand } from './LivingSets';
 import { LooseNotes } from './Dispatches';
 /* Rise of Hitler worlds: Odeonsplatz in Munich (1923), three interiors (the 1924 courtroom,
@@ -96,7 +98,7 @@ function Theatinerkirche() {
         <group>
             <Batch items={items} shadow />
             {[-58, -22].map((z) => (
-                <group key={z} position={[50, 51, z]}>
+                <group key={z} position={[50, 47, z]}>
                     <mesh castShadow position={[0, 4, 0]}>
                         <sphereGeometry args={[5.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
                         <meshStandardMaterial color="#5f7a69" roughness={0.6} metalness={0.25} />
@@ -166,6 +168,7 @@ export function Munich1923() {
             </mesh>
             <Surface at={[0, 0.05, 20]} size={[22, 100]} kind="setts" tile={6} />
             <Feldherrnhalle />
+            {!battle&&<Odeon open={!column}/>}
             {!battle && !column && <NewsStand munich/>}
             <Residenz />
             <Theatinerkirche />
@@ -221,12 +224,13 @@ function Courtroom() {
             <RoomShell width={50} depth={32} height={26} floor="#6d5a46" wall="#c9bea6" trim="#4a3324" floorMap={groundNoise('#8a735b', [8, 8])} />
             <Batch items={items} shadow />
             {judges.map((at, i) => <PeriodFigure key={i} at={at} coat="#1d1e22" pose="seated" facing={0} scale={3} />)}
+            <Bench/>
             {[-17, -14].map((x) => <PeriodFigure key={x} at={[x, 0.2, 1.4]} coat="#3a3631" facing={0.35} scale={3} />)}
             {[[-12, 6], [-6, 6], [4, 6], [12, 10], [-4, 14], [8, 14], [-12, 14]].map(([x, z], i) => (
                 <PeriodFigure key={i} at={[x, 0.2, z]} coat={civilians[i % civilians.length]} pose="seated" facing={Math.PI} scale={3} />
             ))}
             <DispatchTable at={[8, 0.2, -3]} width={8} papers={6} />
-            <TextPlate text="VOLKSGERICHT MÜNCHEN I" at={[0, 13, -15.5]} width={16} height={1.4} color="#e9dcc0" />
+            <TextPlate text="VOLKSGERICHT MÜNCHEN I" at={[0, 13, -14.9]} width={7.4} height={1.4} color="#e9dcc0" />
             <directionalLight position={[0, 24, -10]} intensity={0.9} color="#fff3dc" />
             <hemisphereLight args={['#f4e7cf', '#4b3a2c', 0.65]} />
         </group>

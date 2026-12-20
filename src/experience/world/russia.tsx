@@ -1,3 +1,5 @@
+import { Accord } from './places/Accord';
+import { WinterWatch } from './places/WinterWatch';
 import { CourierTrack } from './Dispatches';
 import { useFrame } from '@react-three/fiber';
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three';
@@ -46,8 +48,9 @@ export function SenateSquare1825({ dusk = false }: { dusk?: boolean }) {
     return <>
         {!deserted && <CourierTrack />}
         <SquareSet dusk={dusk || deserted || truce} deserted={deserted} />
+            {!deserted && <WinterWatch/>}
         {!deserted && <Regiments action={truce ? 'truce' : 'gathered'} beatId={beatId} key={truce ? 'truce' : 'gathered'} />}
-        {!dusk && !finished && <Person position={[-10.7,.23,16.5]} costume="courier" variant={1} angle={.74} moving={beatId==='intro'} key={beatId} />}
+        {!dusk && !finished && <Person position={[-10.7,.23,16.5]} costume="courier" variant={1} angle={1.95} moving={beatId==='intro'} key={beatId} />}
         {!dusk && !finished && <Person position={[-18.2,.23,23.1]} costume="courier" variant={2} angle={-.21} />}
         {finished && <ClosingFrame outcome={truce ? 'truce' : 'suppression'} />}
     </>;
@@ -58,6 +61,7 @@ export function Assembly1825() {
     const ending = beatId === 'ending';
     return <>
         <MediationRoom signing={beatId === 'charter' || ending} ending={ending} />
+            <Accord/>
         {ending && <ClosingFrame outcome="charter" />}
     </>;
 }

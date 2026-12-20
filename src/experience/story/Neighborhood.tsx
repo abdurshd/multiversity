@@ -1,3 +1,4 @@
+import { Street } from '../world/places/Street';
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
@@ -8,7 +9,7 @@ import type { Site } from './sites';
 type Props={site:Site;closed:boolean;open:boolean;flags:string[];route?:string};
 const brass='#e1ae55', oak='#724629', chalk='#eddfbc';
 
-function Bakery({closed,open,flags}:Props){
+function Bakery({closed,open,flags,site}:Props){
     const oven=useMemo(()=>{
         const pieces=[b(0,.64,0,3.8,1.28,2.4,'#814331'),b(0,2.3,-.25,3.56,2,1.79,'#291c20'),
             b(0,3.9,0,1.24,2.54,1.15,'#85533f'),b(0,5.08,0,1.52,.23,1.42,'#ae7757')];
@@ -33,9 +34,8 @@ function Bakery({closed,open,flags}:Props){
                 </mesh>)}
             </>}
         </group>
-        {open && <Crowd spots={[{at:[3.02,0,-1.7],count:1,spread:0}]} palette={['#dbc8a4']} scale={3.86}/>}
-        <Crowd spots={Array.from({length:closed?2:open?4:9},(_,i)=>({at:[-3-i*.98,0,-3.3-.62*i],count:1,spread:.24,facing:1.04}))}
-            palette={['#37394c','#775336','#823f3e']} scale={3.65} stroll={.42}/>
+        <Street dress={site.world==='berlin-1948'?'coat':'worker'} height={4.19} floor={.02}
+            lanes={[[-11,-6.79,1.15,8.5,closed?2:open?3:5]]}/>
     </>;
 }
 
@@ -76,7 +76,7 @@ function Exchange({closed,open,site,flags}:Props){
                 <InstancedBoxes items={radio?[b(0,.23,0,.05,.44,.02,'#a23834')]:[b(1.16,0,0,2.44,.14,.21,brass),b(2.24,.14,0,.36,.28,.36,'#242028')]}/>
             </group>
         </group>
-        <group position={[-5.65,0,-2.62]} rotation-y={.29}><InstancedBoxes items={parts.board} shadow/></group>
+        {radio && <group position={[-7.55,0,-4.62]} rotation-y={.29}><InstancedBoxes items={parts.board} shadow/></group>}
         {!radio && flags.includes('emancipation') && <Crowd spots={[{at:[-3.1,0,-4],count:5,spread:4,facing:-.75}]} scale={4.25} palette={['#294473','#332e24']}/>}
         {radio && (flags.includes('bombed-berlin')||closed) && <>
             <SmokeColumn at={[-13,0,-26]} height={34} spread={2.2}/>

@@ -37,7 +37,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         walker.goal = null;
         walker.goalHotspot = null;
         walker.active = true;
-        useWalkHud.setState({ nearId: null, moved: false });
+        useWalkHud.setState({ ready: true, nearId: null, moved: false });
         const keys = held.current;
         const down = (event: KeyboardEvent) => {
             if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -53,6 +53,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         window.addEventListener('keyup', up);
         window.addEventListener('blur', clear);
         return () => {
+            useWalkHud.setState({ ready: false, nearId: null });
             walker.active = false;
             walker.goal = null;
             window.removeEventListener('keydown', down);
@@ -179,7 +180,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
 
     return (
         <>
-            <HeroCharacter def={def} placement={placement} scale={def.id === 'witness' ? 1.55 : 2.49} motion={motion} rootRef={root} nameplate={false} />
+            <HeroCharacter def={def} placement={placement} scale={beat.environment === 'mars-2150' ? 1.46 : beat.environment === 'samarkand-day' ? .74 : beat.environment === 'earth-2100' ? 1.66 : def.id === 'witness' ? 1.55 : 2.49} motion={motion} rootRef={root} nameplate={false} />
             {/* invisible floor that takes clicks and taps: go there */}
             <mesh
                 rotation={[-Math.PI / 2, 0, 0]}

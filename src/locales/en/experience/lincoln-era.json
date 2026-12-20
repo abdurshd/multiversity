@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Springfield · 1860",
+    "context": "On election night Lincoln waited in the Springfield telegraph office. News from distant places arrived in fragments. Even after victory seemed certain, he waited for the local returns.",
+    "question": "What could a telegram settle?",
+    "answer": "It could report who won. It could not tell an enslaved family when they would be free. In the proposed buyout, follow who gets paid and who gets to decide.",
+    "source": "Smithsonian · Daniel Stashower",
+    "url": "https://www.smithsonianmag.com/history/the-unsuccessful-plot-to-kill-abraham-lincoln-2013956/",
+    "scenes": {
+      "sumter-intro": {
+        "place": "Charleston · 1861",
+        "context": "Stores are running low inside Fort Sumter. The relief vessel is still outside.",
+        "question": "Can supplies reach the garrison without a fight?",
+        "answer": "Watch the gap between ship and fort. Even a cargo of food forces both sides to decide who controls the harbor.",
+        "source": "National Park Service · April 1861",
+        "url": "https://home.nps.gov/apco/april-1861.htm"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

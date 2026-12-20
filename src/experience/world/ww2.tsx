@@ -1,3 +1,6 @@
+import { WeatherPost } from './places/WeatherPost';
+import { Transit } from "./places/Street";
+import { Whitehall } from './places/Whitehall';
 /* The Second World War, 1938–1944: Westminster under barrage balloons, the
    Czechoslovak border forts in the autumn of 1938, a US carrier deck off
    Midway, the desert at El Alamein, Southwick House on the stormy night
@@ -430,7 +433,6 @@ function Parliament({ position, night = false }: { position: Vec3; night?: boole
 
 /** A period double-decker with a separate engine hood and rear boarding bay. */
 function DoubleDecker({ position, rotation = 0 }: { position: Vec3; rotation?: number }) {
-    const bus = useRef<THREE.Group>(null);
     const parts = useMemo<Detail[]>(() => {
         const body: Detail[] = [
             [[0, 2.06, -.84], [2.92, 1.57, 6.28], '#9b332d'],
@@ -454,9 +456,8 @@ function DoubleDecker({ position, rotation = 0 }: { position: Vec3; rotation?: n
         }
         return body;
     }, []);
-    useFrame(({ clock }) => { if (bus.current) bus.current.position.x = position[0] + Math.sin(clock.elapsedTime * .18) * 12; });
     return (
-        <group ref={bus} position={position} rotation={[0, rotation, 0]}>
+        <group position={position} rotation={[0, rotation, 0]}>
             <DetailMesh parts={parts} shadows />
             {[-1, 1].map(side => <group key={side}>
                 {[-2.34, 2.53].map(z => <group key={z} position={[side * 1.37, .76, z]} rotation={[0, 0, Math.PI / 2]}>
@@ -501,7 +502,7 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
         <group>
             <WeatherSky top={night ? '#1b2640' : '#4f687e'} haze={night ? '#414253' : '#aeb2a9'} warm={night ? '#a96656' : '#ddbb89'} />
             <StreetDetail />
-            <StoneFrontage />
+            <group position={[40,0,-28]}><StoneFrontage /></group>
             {night && <>
                 <NightSquare />
                 <Plume position={[-37, 2, -3]} height={49} color="#443940" />
@@ -532,12 +533,13 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
                 <meshStandardMaterial map={gravel} />
             </mesh>
             <Parliament position={[-8, 0, -36]} night={night} />
+            <Whitehall day={!night}/>
             <ClockTower position={[66, 0, -32]} night={night} />
             {/* government offices along Whitehall and the square */}
             <Facade position={[-70, 0, 34]} rotation={Math.PI} width={40} height={18} color="#d8d0bc" roof="#5d6a66" rows={4} cols={10} />
 
             <CityBlocks seed={41} count={60} inner={120} outer={240} palette={['#b9ad94', '#a89c84', '#c9bea6', '#8f857a']} clear={(_x, z) => z > -118 && z < 34} />
-            {!night && <DoubleDecker position={[-23, 0, 2]} rotation={Math.PI / 2} />}
+            {!night && <Transit from={[-128,0,2]} to={[132,0,2]} seconds={27}><group scale={1.87}><DoubleDecker position={[0,0,0]} rotation={Math.PI / 2} /></group></Transit>}
             {/* sandbagged ARP post with its anti-aircraft gun */}
             <Sandbags from={[-36, -14]} to={[-22, -14]} />
             <Sandbags from={[-36, -14]} to={[-36, -4]} />
@@ -909,7 +911,7 @@ function SouthwickHouse({ position }: { position: [number, number, number] }) {
                 <meshStandardMaterial color="#e6e2d6" roughness={0.8} />
             </mesh>
             <DetailMesh parts={trim} shadows />
-            <pointLight position={[0, 4, 17]} color="#ffcf8e" intensity={95} distance={19} />
+            <pointLight position={[3, 4, 17]} color="#ffcf8e" intensity={23} distance={19} />
         </group>
     );
 }
@@ -981,6 +983,7 @@ export function Southwick1944() {
                     <meshStandardMaterial map={yard} color="#83909a" roughness={.52} />
                 </mesh>
                 <SouthwickHouse position={[0, 0, -34]} />
+            <WeatherPost reduced={reduced}/>
                 <Jeep position={[-14, 0, -6]} rotation={.4} />
                 <Jeep position={[16, 0, -8]} rotation={-.6} />
                 <Soldiers spots={[[-22, -16, .2], [20, -18, -.65], [-8, -2, 1.13]]} cloth="#626950" helmet="m1" />
@@ -989,7 +992,7 @@ export function Southwick1944() {
                 <Portrait officer="eisenhower" position={[1, 0, -12]} facing={.34} gesture="papers" />
                 <Trees count={45} innerRadius={52} outerRadius={143} seed={71} />
                 <Rain center={[0, 0, -7]} />
-                <pointLight position={[0, 6, -16]} color="#ffc288" intensity={190} distance={31} />
+                <pointLight position={[-4, 4, -15]} color="#ffc288" intensity={24} distance={18} />
             </>}
             <Water z={830} y={28} size={1850} depth={1310} color="#293c4a" rough />
             {fleet.map(([x, z], i) => <Warship key={x} position={[x, 27.4, z]} rotation={Math.PI * .48 + i * .035} length={58 + i % 3 * 14} storm />)}

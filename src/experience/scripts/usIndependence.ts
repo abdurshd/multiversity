@@ -195,9 +195,9 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'philadelphia',
             next: 'explore-philadelphia',
             shots: [
-                { path: [[-43, 27, 92], [-36, 22, 82]], lookPath: [[0, 17, -17]], duration: 8, fov: 47 },
-                { path: [[-36, 22, 82], [-20, 16, 67]], lookPath: [[-4, 16, -15]], duration: 8, fov: 48 },
-                { path: [[-20, 16, 67], [-7, 12, 58]], lookPath: [[0, 18, -21]], duration: 7, fov: 48 },
+                { path: [[-14, 14, 58], [-9, 12, 49]], lookPath: [[0, 11, -12]], duration: 8, fov: 47 },
+                { path: [[-9, 12, 49], [-6, 10, 44]], lookPath: [[-4, 16, -15]], duration: 8, fov: 48 },
+                { path: [[-6, 10, 44], [-7, 12, 58]], lookPath: [[0, 18, -21]], duration: 7, fov: 48 },
                 { path: [[-7, 12, 58], [1, 9, 49]], lookPath: [[0, 16, -20]], duration: 8, fov: 47 },
             ],
             narration: [
@@ -217,11 +217,11 @@ export const usIndependenceScript: ExperienceScript = {
             hotspots: [
                 {
                     id: 'bell',
-                    closeUp: { path: [[-6, 7, 27]], lookPath: [[-14, 3.9, 14]], duration: 1 },
-                    position: [-14, 7, 14],
+                    closeUp: { path: [[1, 25.8, -23]], lookPath: [[0, 25.63, -32]], duration: 1 },
+                    position: [0, 26, -32],
                     label: 'The State House Bell',
                     icon: '🔔',
-                    title: 'The Bell in the Yard',
+                    title: 'The Bell in the Steeple',
                     description:
                         'Cast in 1752 and cracked on its very first ring, it bears a line from Leviticus: "Proclaim LIBERTY throughout all the Land unto all the Inhabitants thereof." Nobody calls it the Liberty Bell yet. Abolitionists will give it that name sixty years from now, because the promise on it does not yet include everyone.',
                     effects: { freedom: 2 },
@@ -364,7 +364,7 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'valley-forge',
             next: 'valley-forge-choice',
             shots: [
-                { path: [[29, 12.5, 46], [22, 10, 38]], lookPath: [[0, 3, -6]], duration: 7, fov: 51 },
+                { path: [[14, 8, 34], [9, 7, 29]], lookPath: [[0, 3.2, 8]], duration: 7, fov: 51 },
                 { path: [[18, 7.8, 33], [11.6, 6, 27]], lookPath: [[0, 3.1, 13]], duration: 8, fov: 47 },
                 { path: [[4.2, 6.7, 28], [1.7, 5.6, 25]], lookPath: [[0, 3.2, 11.5]], duration: 7.5, fov: 45 },
             ],

@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Filadelfiya · 1776",
+    "context": "Kongress 2-iyulda mustaqillik uchun ovoz berdi. Ikki kun oʻtib Jon Danlap bosmaxonada teradigan matnni tasdiqladi.",
+    "question": "Nega imzolangan pergament oʻrniga bosma varaq yuborishdi?",
+    "answer": "Bosmachi bir kechada xabarni koʻpaytira olardi. Chopar aynan shu soʻzlarni olisdagi majlis yoki harbiy qarorgohga yetkazardi. Ovoz berishning oʻzi bunga yetmasdi.",
+    "source": "US National Archives",
+    "url": "https://www.archives.gov/founding-docs/declaration/how-did-it-happen",
+    "scenes": {
+      "valley-forge-intro": {
+        "place": "Velli-Forj · 1777",
+        "context": "Qishki qarorgohda askarlar oʻzlariga kulba qurishdi. Ayrim boʻlinmalarda kiyim boshqalariga qaraganda kamroq edi.",
+        "question": "Qozon oldidagi navbat nimani bildiradi?",
+        "answer": "Kulba shamoldan saqlaydi. Ichkaridagilarga baribir ovqat va kiyim kerak. Och qoʻshinni yana yoʻlga solsangiz, avval nimadan ayriladi?",
+        "source": "National Park Service · Valley Forge",
+        "url": "https://www.nps.gov/vafo/learn/historyculture/valley-forge-history-and-significance.htm"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {
@@ -25,7 +43,7 @@
       "hotspots": {
         "bell": {
           "label": "Shtat uyining qoʻngʻirogʻi",
-          "title": "Hovlidagi qoʻngʻiroq",
+          "title": "Minoradagi qoʻngʻiroq",
           "description": "1752-yilda quyilgan va ilk zarbadayoq yorilgan bu qoʻngʻiroqda Levilar kitobidan satr bor: «Butun yurt boʻylab barcha aholiga OZODLIK eʼlon qiling». Uni hali hech kim Ozodlik qoʻngʻirogʻi demaydi. Bu nomni oltmish yildan soʻng qullikka qarshi kurashchilar beradi, chunki undagi vaʼda hali hammaga tegishli emas."
         },
         "print-shop": {

@@ -12,6 +12,8 @@ export const walker = {
 };
 
 interface WalkHud {
+    /** Wayfinding commands need a mounted walker to receive the destination. */
+    ready: boolean;
     /** Hotspot close enough to interact with. */
     nearId: string | null;
     /** The player has moved at least once in this scene (hides the how-to hint). */
@@ -21,6 +23,7 @@ interface WalkHud {
 }
 
 export const useWalkHud = create<WalkHud>((set) => ({
+    ready: false,
     nearId: null,
     moved: false,
     setNear: (nearId) => set((state) => (state.nearId === nearId ? state : { nearId })),

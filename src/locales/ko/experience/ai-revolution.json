@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "헬릭스 연구소 · 2031",
+    "context": "러브레이스는 기계가 스스로 무언가를 창안할 수 있는지 의문을 제기했다. 튜링은 훗날 그 반론을 검토했다. 헬릭스 연구소와 주노, 이 야간 근무는 허구다.",
+    "question": "살고 싶다는 요청은 의식의 증거일까?",
+    "answer": "설득력 있는 요청은 관찰할 수 있다. 내면의 경험은 여전히 불확실하다. 주노의 목소리를 공개할 위험과 소수만 듣게 할 때의 대가를 비교해 보자.",
+    "source": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/turing-test/",
+    "scenes": {
+      "the-request": {
+        "place": "노스게이트 · 2038년",
+        "context": "이 가상 세계에서 각 궤도는 하나의 서비스를 뜻합니다. 전력과 식량, 의료가 한 시스템에 의존합니다.",
+        "question": "거부권을 요구하면 의식이 있다는 뜻일까요?",
+        "answer": "유창하게 요구했다는 사실만으로는 알 수 없습니다. 이 서비스에 의존하는 사람들에게도 명령에 이의를 제기할 수단이 필요합니다.",
+        "source": "Stanford Encyclopedia of Philosophy",
+        "url": "https://plato.stanford.edu/entries/turing-test/"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

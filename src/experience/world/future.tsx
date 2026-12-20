@@ -1,3 +1,5 @@
+import { IceDistrict } from './places/IceDistrict';
+import { Lagoon } from './places/Lagoon';
 /* Future Earth worlds: the Lagos summit behind the seawall (2100), Olympus Station on Mars
    (2150), the Swarm's station beside the Sun (2200) and the Galactic Council (3000). */
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
@@ -267,6 +269,7 @@ export function Earth2100() {
                 ...[-150, -120, -90, -60, 60, 90, 120, 150].map((x) => b(x, 12, -60.4, 2.4, 24, 2.4, silent ? '#4f4b45' : '#a29e94')),
             ]} />
             <SeaWindow silent={silent} />
+            {!silent && !battle && <Lagoon/>}
             <Water color={silent ? '#3a4a4a' : '#2a6a8a'} y={18} z={-380} size={900} depth={620} rough={silent} />
             <Towers silent={silent} />
             {!silent && <Turbines />}
@@ -475,7 +478,7 @@ function MarsHorizon() {
     </>;
 }
 
-function SolarYard(){
+function SolarYard({parked}:{parked:boolean}){
     const convoy=useRef<THREE.Group>(null);
     const dish=useRef<THREE.Group>(null);
     const still=useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
@@ -501,7 +504,7 @@ function SolarYard(){
     },[]);
     useFrame(({clock})=>{
         if(still)return;
-        if(convoy.current){
+        if(convoy.current && !parked){
             const t=clock.elapsedTime*.23;
             convoy.current.position.x=2+Math.sin(t)*13;
             convoy.current.rotation.y=Math.atan(24*Math.cos(t));
@@ -519,8 +522,8 @@ function SolarYard(){
                 <InstancedBoxes shadow items={[b(0,-2.36,0,.24,4.9,.24,'#666675'),b(0,0,0,.87,.72,.86,'#dd743e')]}/>
             </group>
         </group>
-        <group ref={convoy} position={[-7,0,-10]} rotation-y={1.57}><Rover at={[0,0,0]}/></group>
-        <Crowd spots={[-1,1].map(s=>({at:[4+7*s,.16,17],count:4,spread:4,facing:Math.PI}))}
+        <group ref={convoy} position={parked?[-18,0,-10]:[-7,0,-10]} rotation-y={1.57}><Rover at={[0,0,0]}/></group>
+        <Crowd spots={[-1,1].map(s=>({at:[4+7*s,.05,17],count:4,spread:4,facing:Math.PI}))}
             palette={['#eee8df','#b86832','#d3c7b9']} scale={4.83} seed={49} stroll={8} suited/>
         <pointLight position={[6,5,28]} distance={19} intensity={117} color="#9fe7ff"/>
     </>;
@@ -552,6 +555,7 @@ export function Mars2150() {
                 <meshStandardMaterial map={regolith} color="#e6bd98" roughness={1} />
             </mesh>
             <MarsHorizon />
+            <IceDistrict twin={twin} occupied={conquered || battle}/>
             <Dome at={[-30, 0, -40]} radius={17} />
             <Dome at={[-56, 0, -18]} radius={12} />
             <Dome at={[-12, 0, -62]} radius={11} />
@@ -563,7 +567,7 @@ export function Mars2150() {
                 <mesh key={i} position={[-46 + i * 4.4, 3, 18]} castShadow><cylinderGeometry args={[1.8, 1.8, 6, 14]} /><meshStandardMaterial color="#d8dde2" metalness={0.3} /></mesh>
             ))}
             {!battle && <>
-                <SolarYard/>
+                <SolarYard parked={id==='mars-choice'}/>
                 <Rover at={[-14, 0, 22]} heading={0.9} color="#c8a080" />
             </>}
             <Lander at={[20, 0, -56]} color="#e8d8c8" />
@@ -575,7 +579,7 @@ export function Mars2150() {
                 ? [-6, 10].map((x) => <Flag key={x} position={[x, 0, -22]} kind="earth" height={13} size={1.4} />)
                 : !battle && <Flag position={[10, 0, -20]} kind="mars" height={13} size={1.4} />}
             {twin && <Flag position={[-6, 0, -22]} kind="earth" height={13} size={1.4} />}
-            {!battle && !firing && <Crowd spots={[{ at: [-6, 0, -6], count: twin ? 30 : 14, spread: 14, facing: Math.PI }]} palette={['#a8563a', '#d8c0a0', '#6e3a28', '#e8e2d6']} seed={121} suited />}
+            {!battle && !firing && <Crowd spots={[{ at: [id==='mars-choice'?-15:-6, .05, -6], count: twin ? 30 : 14, spread: 14, facing: Math.PI }]} palette={['#a8563a', '#d8c0a0', '#6e3a28', '#e8e2d6']} seed={121} scale={4.95} suited />}
             {/* Phobos and the blockade fleet in the sky */}
             <Glow at={[-160, 150, -300]} radius={9} color="#8a7a6a" intensity={0.2} />
             {(battle || conquered || id === 'mars-choice') && [-60, 0, 60].map((x, i) => (

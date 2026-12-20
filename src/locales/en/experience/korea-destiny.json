@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Seoul · 1945",
+    "context": "Look east of the avenue. Colonial authorities moved Gwanghwamun away from the palace axis. The street here compresses distances and several months of events after liberation.",
+    "question": "Did the December proposal guarantee an election?",
+    "answer": "The Moscow communiqué called for consultation and proposed a trusteeship of up to five years. A nationwide election and a united government are possible outcomes in this story.",
+    "source": "Jongno-gu · Gwanghwamun",
+    "url": "https://www.jongno.go.kr/English.do?menuId=6030&menuNo=6030",
+    "scenes": {
+      "armistice": {
+        "place": "Panmunjom · 1953",
+        "context": "The military delegations sign an armistice. A family on opposite sides still has no way home.",
+        "question": "What does the signature settle?",
+        "answer": "The agreement stops the fighting and establishes a demilitarized zone. A political settlement remains outside these doors.",
+        "source": "US National Archives · Korean Armistice",
+        "url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

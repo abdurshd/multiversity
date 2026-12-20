@@ -22,11 +22,11 @@ export const leninRevolutionScript: ExperienceScript = {
             "shots": [
                 {
                     "path": [
-                        [7.2, 5.75, 23.7],
+                        [1.46, 4.96, 23.7],
                         [6.1, 4.58, 18.76]
                     ],
                     "lookPath": [
-                        [-0.86, 5.2, -37]
+                        [6.1, 4.04, -19]
                     ],
                     "duration": 9,
                     "fov": 46

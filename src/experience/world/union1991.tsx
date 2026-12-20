@@ -1,3 +1,5 @@
+import { FreightBoard } from './places/FreightBoard';
+import { Barricades } from './places/Barricades';
 import { WireService } from './Dispatches';
 import { useCurrentBeat, useExperience } from '../store';
 import { Hall } from './union1991/hall';
@@ -9,6 +11,8 @@ export function Union1991({ hall = false }: { hall?: boolean }) {
     const shortage = useExperience(state => state.flags.includes('local'));
     return <>
         <WireService hall={hall} />
+            {hall && (beat?.id==='winter'||beat?.id==='distribution') && <FreightBoard restricted={shortage}/>}
+            {!hall&&beat?.id==='arrival'&&<Barricades/>}
         {hall ? <Hall record={beat?.id === 'december' || ending === 'record'} />
             : <Square late={beat?.id === 'departure' || beat?.kind === 'ending'} shortage={shortage} />}
     </>;

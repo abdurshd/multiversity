@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, BookOpen, MessageCircle, PackageOpen } from 'lucide-react';
 import { useExperience } from '../store';
 import { dispatches } from '../dispatches';
 import { useNarrate } from '../ui/useNarrate';
 import { noteId, sites, streetState } from './sites';
 import { inspect, useVisit } from './visit';
+import { SceneNotes } from '../ui/SceneNotes';
 import './visit.css';
 
 export function Evidence({option}:{option:string}){
@@ -58,7 +59,8 @@ export function FieldNotes(){
     const headline=effect && !first && selected ? t(prefix+'news.'+selected.id):null;
     const body=note || dispatch || headline || voice;
     const action=useRef<HTMLButtonElement>(null);
-    useNarrate(note || headline ? null : body,dispatch?undefined:'local-'+site.world);
+    const [reading, setReading] = useState(false);
+    useNarrate(reading || note || headline ? null : body,dispatch?undefined:'local-'+site.world);
     useEffect(()=>{
         action.current?.focus({preventScroll:true});
         const dismiss=(e:KeyboardEvent)=>{
@@ -81,6 +83,8 @@ export function FieldNotes(){
             <div className="mv-statement" aria-live="polite">
                 <strong>{note?t('street.found'):(dispatch||headline)?t('dispatch.effect'):name+' · '+t('street.witness')}</strong>
                 <p>{body}</p>
+                {visit==='result' && chapter!=='timur-legacy' && selected &&
+                    <SceneNotes result reading={reading} setReading={setReading}/>}
             </div>
             <div className="mv-finds">
                 {visit==='search' ? options.map((o,i)=>{

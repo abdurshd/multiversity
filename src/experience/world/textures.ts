@@ -244,3 +244,35 @@ export function bannerTexture(color: string): THREE.Texture {
         mineralGrain(ctx, size, rng(31), 0.14);
     });
 }
+
+// Eight-point rosettes with interlaced straps. The same repeat is used at
+// architectural scale in glazed brick and at a finer scale in woven silk.
+export function rosette(base:string, leaf:string, thread:string, repeat:[number,number]) {
+    return canvasTexture('samarqand'+base+leaf+thread,512,(c,size)=>{
+        c.fillStyle=base;
+        c.fillRect(0,0,size,size);
+        c.lineJoin='round';
+        for(const [x,y] of [[0,0],[512,0],[0,512],[512,512],[256,256]]){
+            c.save();
+            c.translate(x,y);
+            for(let i=0;i<8;i++){
+                c.rotate(Math.PI/4);
+                c.beginPath(); c.moveTo(0,56); c.lineTo(59,137); c.lineTo(0,207); c.lineTo(-59,137); c.closePath();
+                c.fillStyle=leaf; c.fill(); c.lineWidth=7; c.strokeStyle=thread; c.stroke();
+                c.beginPath(); c.moveTo(0,85); c.quadraticCurveTo(51,131,0,180); c.quadraticCurveTo(-51,131,0,85);
+                c.fillStyle=base; c.fill(); c.lineWidth=3; c.stroke();
+                c.beginPath(); c.arc(0,133,10,0,Math.PI*2); c.fillStyle=thread;c.fill();
+            }
+            for(const r of [112,88,49]){
+                c.beginPath();
+                for(let i=0;i<16;i++){
+                    const a=i*Math.PI/8, radius=r*(i%2?.62:1);
+                    c.lineTo(radius*Math.cos(a),radius*Math.sin(a));
+                }
+                c.closePath(); c.fillStyle=r===88?base:leaf;c.fill();c.lineWidth=6;c.stroke();
+            }
+            c.restore();
+        }
+        mineralGrain(c,size,rng(143),.28);
+    },{repeat});
+}

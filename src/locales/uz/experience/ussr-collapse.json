@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Moskva · 1991",
+    "context": "Avgust toʻntarishi barbod boʻldi. Gorbachyov lavozimiga qaytdi, ammo respublikalar oʻz hokimiyatini talab qilardi. Hikoyadagi yigʻilish bu daʼvolarni bir xonaga jamlaydi.",
+    "question": "Umumiy temiryoʻl uchun yagona davlat shartmi?",
+    "answer": "Yuk tashish bitimi suverenitet masalasini hal qilmasdan ham poyezdni yurgiza oladi. Xizmatga va konstitutsiyaga rozilik oʻrtasidagi farqni kuzating. Takliflar xayoliy.",
+    "source": "Office of the Historian · Soviet Union",
+    "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+    "scenes": {
+      "winter": {
+        "place": "Kuz · 1991",
+        "context": "Xaritada ushbu muzokaradagi oʻzaro bogʻliqlik tasvirlangan. Har bir chiziq chegara osha yuk yetkazish imkonini bildiradi.",
+        "question": "Mahalliy zaxiraning zararini kim koʻradi?",
+        "answer": "Yaqin atrofdagi oilalar yoqilgʻini birinchi boʻlib olishi mumkin. Bu ssenariyda qoʻshni tomon ham oʻz yuklarini ushlab qolsa, qaytish yoʻli uziladi.",
+        "source": "Office of the Historian · Soviet Union",
+        "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      }
+    }
+  },
   "title": "Soʻnggi Ittifoq",
   "era": "1991 · Hokimiyat, rozilik, omon qolish",
   "beats": {

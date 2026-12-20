@@ -31,6 +31,7 @@ export function PlaceTitle() {
     }, [key]);
 
     if (!card) return null;
+    if(beat?.kind==='cinematic'&&beat.environment==='covid-hospital'&&beat.id==='intro')return null;
     return (
         <div className="mv-place-card" key={card.key} role="status">
             <strong>{card.title}</strong>
@@ -127,7 +128,10 @@ export function WalkExplore() {
                 <div className="mv-caption-dock">
                     <div className="mv-subtitle mv-subtitle-lore">
                         <p className="mv-kicker">{speaker ? speaker.name : `${hotspot.icon ?? ''} ${hotspot.title}`}</p>
-                        <p className="mv-narration">{hotspot.description}</p>
+                        <p className="mv-narration">{hotspot.description}
+                            {script?.chapterId==='timur-legacy' && ['registan','mosque','council'].includes(hotspot.id) &&
+                                <span className="timur-annotation">{t('experience-timur-legacy:fieldNotes.'+hotspot.id)}</span>}
+                        </p>
                         <div className="mv-subtitle-actions">
                             {hotspot.advancesTo ? (
                                 <>

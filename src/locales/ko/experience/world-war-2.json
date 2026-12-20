@@ -1,4 +1,30 @@
 {
+  "journal": {
+    "place": "런던 · 1938",
+    "context": "뮌헨 협정으로 주데텐란트가 독일에 넘어갔다. 체임벌린은 히틀러가 서명한 별도의 선언문을 들고 영국에 돌아왔다. 군중은 그 안에서 평화의 약속을 보았다.",
+    "question": "그 약속에서 누구의 안전이 빠졌을까?",
+    "answer": "영국은 당장 전쟁을 피했다. 체코슬로바키아는 영토와 국경 방어선을 잃었다. 런던의 안도감과 프라하에서 온 소식을 비교해 보자.",
+    "source": "Imperial War Museums · p. 40",
+    "url": "https://www.iwm.org.uk/sites/default/files/files/2023-10/holocaust_galleries_large_print_guide.pdf#page=40",
+    "scenes": {
+      "southwick-intro": {
+        "place": "사우스윅 · 1944년",
+        "context": "해협을 건너려면 날씨가 개어야 합니다. 함선들은 이미 작전에 투입되었습니다.",
+        "question": "연기가 왜 부담이 될까요?",
+        "answer": "출항한 함선들은 돌아오거나 기다려야 합니다. 가상의 전개에서는 아프리카 전투가 길어져 예비 함정도 줄었습니다.",
+        "source": "Imperial War Museums · D-Day",
+        "url": "https://www.iwm.org.uk/sites/default/files/files/2023-10/second_world_war_galleries_large_print.pdf#page=96"
+      },
+      "southwick-intro-b": {
+        "place": "사우스윅 · 1944년",
+        "context": "해협을 건너려면 날씨가 개어야 합니다. 함선들은 이미 작전에 투입되었습니다.",
+        "question": "연기가 왜 부담이 될까요?",
+        "answer": "출항한 함선들은 돌아오거나 기다려야 합니다. 가상의 전개에서는 아프리카 전투가 길어져 예비 함정도 줄었습니다.",
+        "source": "Imperial War Museums · D-Day",
+        "url": "https://www.iwm.org.uk/sites/default/files/files/2023-10/second_world_war_galleries_large_print.pdf#page=96"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

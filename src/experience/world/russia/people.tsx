@@ -238,7 +238,8 @@ export function Person({ position, costume, variant = 0, angle = 0, pose = 'idle
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const geometry = useMemo(() => {
         const b = geometryBuilder();
-        body(b,costume,variant,false);
+        body(b,costume,variant,false,false);
+        const legs=[-1,1].map(side=>{const shape=geometryBuilder();leg(shape,costumes[costume].pants,side);return shape.build()[0].geometry});
         const skin = ['#bd8d71','#c69b80','#a87861','#cba68e'][variant%4];
         const arms = [-1,1].map(side=>{
             const arm = geometryBuilder();
@@ -248,7 +249,7 @@ export function Person({ position, costume, variant = 0, angle = 0, pose = 'idle
             const elbow: Vec3 = [side * .13, signing ? .11 : -.36, reaching ? .31 : .034];
             const wrist: Vec3 = [
                 side * (reaching ? -.105 : .104),
-                signing ? .26 : speaking ? .02 : -.85,
+                signing ? .006 : speaking ? .02 : -.85,
                 signing ? .98 : speaking ? .73 : .13,
             ];
             arm.beam(costumes[costume].coat,[0,0,0],elbow,.156,.124);
@@ -261,9 +262,9 @@ export function Person({ position, costume, variant = 0, angle = 0, pose = 'idle
             }
             return arm.build()[0].geometry;
         });
-        return { torso:b.build()[0].geometry, arms };
+        return { torso:b.build()[0].geometry, arms,legs };
     },[costume,variant,pose]);
-    useEffect(()=>()=>{ geometry.torso.dispose();geometry.arms.forEach(arm=>arm.dispose()); },[geometry]);
+    useEffect(()=>()=>{ geometry.torso.dispose();geometry.legs.forEach(l=>l.dispose());geometry.arms.forEach(arm=>arm.dispose()); },[geometry]);
     useFrame((_,dt)=>{
         if(!root.current || !gaze.current || !hand.current || reduced) return;
         moment.current += Math.min(dt,.25);
@@ -273,7 +274,12 @@ export function Person({ position, costume, variant = 0, angle = 0, pose = 'idle
             const walk = Math.min(1,time/5.5);
             root.current.position.x = position[0] + walk*5.4;
             root.current.position.z = position[2] - walk*2.2;
-            root.current.position.y = position[1] + (walk < 1 ? Math.abs(Math.sin(time*7))*.12 : 0);
+            for(let i=0;i<2;i++){
+                const limb=root.current.children[i];
+                const swing=walk<1?Math.sin(time*4.18+i*Math.PI)*.196:0;
+                limb.rotation.x=swing;
+                limb.position.y=1.45*Math.cos(swing)+(walk<1?Math.max(0,Math.cos(time*4.18+i*Math.PI))*.068:0);
+            }
             root.current.rotation.z = walk < 1 ? Math.sin(time*7)*.025 : 0;
         }
         gaze.current.rotation.y = breath*.026 + (pose==='talk' ? Math.sin(time*1.35)*.10 : 0);
@@ -282,6 +288,7 @@ export function Person({ position, costume, variant = 0, angle = 0, pose = 'idle
         hand.current.rotation.y = pose==='sign' ? Math.sin(time*3)*.12 : pose==='talk' ? breath*.11 : 0;
     });
     return <group ref={root} position={position} rotation={[0,angle,0]}>
+        {geometry.legs.map((l,i)=><mesh key={i} geometry={l} position={[i?.182:-.182,1.45,0]} castShadow><WorldMaterial finish="matte"/></mesh>)}
         <group ref={gaze}>
             <mesh geometry={geometry.torso} castShadow><WorldMaterial finish="matte" /></mesh>
             {geometry.arms.map((arm,i)=><group ref={i===1?hand:undefined} key={i} position={[i===0?-.416:.416,2.57,.025]}>

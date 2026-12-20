@@ -1,3 +1,5 @@
+import { Exhibit } from './Exhibit';
+import { TimurFigure } from '../world/TimurFigure';
 import { memo, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
@@ -8,7 +10,8 @@ import { PerspectiveCamera, Vector3 } from 'three';
 import { useExperience } from '../store';
 import { WorldScene } from '../world/WorldScene';
 import { HeroCharacter } from '../world/HeroCharacter';
-import { b, Crowd, InstancedBoxes } from '../world/modern/kit';
+import { Street } from '../world/places/Street';
+import { b, InstancedBoxes } from '../world/modern/kit';
 import { softSprite } from '../world/textures';
 import { Neighborhood } from './Neighborhood';
 import { Homecoming } from './Homecoming';
@@ -17,13 +20,15 @@ import { sites, streetState, type Site } from './sites';
 import { inspect, useVisit } from './visit';
 
 const stations=[-4.2,0,4.2];
-const crowdColors=['#305166','#897453','#572f33','#327275','#493852'];
+
 const paper='#f1d49a', timber='#734225';
 
 const Witness=memo(function Witness({site,pose='idle'}:{site:Site;pose?:'idle'|'think'|'command'}) {
     const def=useExperience(s=>s.script?.characters?.['local-'+site.world]);
-    return def?<HeroCharacter def={def} placement={{id:def.id,position:[0,0,0],facing:.1,pose}}
-        scale={1.52} nameplate={false}/>:null;
+    if(site.trade==='scribe')return <TimurFigure outfit="scholar" position={[0,0,0]} facing={.1} scale={2.7}
+        gesture={pose==='command'?'command':'read'}/>;
+    return def?<group scale={[.82,1,.95]}><HeroCharacter def={def} placement={{id:def.id,position:[0,0,0],facing:pose==='command'?-.38:pose==='think'?.55:.1,pose}}
+        scale={1.52} nameplate={false}/></group>:null;
 });
 
 /** Reappears in the same coat when the player returns to the street. */
@@ -94,6 +99,7 @@ function Cargo({closed,open}:{closed:boolean;open:boolean}) {
 
 function StreetCamera({site}:{site:Site}){
     const focus=useExperience(s=>s.inspection);
+    const returning=useVisit()==='result'&&site.trade!=='scribe';
     const camera=useThree(s=>s.camera);
     const aspect=useThree(s=>s.size.width/s.size.height);
     const still=useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
@@ -104,9 +110,14 @@ function StreetCamera({site}:{site:Site}){
         const x=stations[focus]??0;
         const point=(a:number,y:number,z:number)=>new Vector3(a,y,z).multiplyScalar(site.scale)
             .applyAxisAngle(new Vector3(0,1,0),site.turn??0).add(new Vector3(...site.at));
-        return {fov:small?62:46, eye:focus<0?point(.7,6,d):point(x*.5+.7,5.3,small?11:8),
-            aim:focus<0?point(0,small?1.78:2.08,0):point(x,focus===1?3:1.69,.1)};
-    },[aspect,site,focus]);
+        if(returning&&focus<0){
+            const left=['radio','press','wire','rail','water'].includes(site.trade)
+            const side=left?-1:1;
+            return {fov:small?55:43,eye:point(side*5.7,4.83,small?19:12.3),aim:point(side*1.58,small?1.77:2.06,0)};
+        }
+        return {fov:small?62:46, eye:focus<0?point(.7,6,d):focus===1 && site.trade!=='scribe'?point(-.79,4.59,small?6.3:5.7):point(x*.5+.7,5.3,small?11:8),
+            aim:focus<0?point(0,small?1.78:2.08,0):point(x,focus===1?(site.trade==='scribe'?3:3.64):1.69,.1)};
+    },[aspect,site,focus,returning]);
     useLayoutEffect(()=>{
         if(!(camera instanceof PerspectiveCamera))return;
         camera.clearViewOffset();
@@ -143,19 +154,20 @@ export function WitnessStreet(){
     return <>
         <WorldScene environment={world} visiting/>
         <group position={site.at} scale={site.scale} rotation-y={site.turn??0}>
-            <Crowd spots={[-1,1].map(s=>({at:[s*5,0,-9],count:closed?2:open?14:7,spread:7,facing:closed?s*1.57:-s*1.57}))}
-                scale={4.12} palette={crowdColors} seed={17} stroll={still?0:closed?8:3}/>
+            {site.trade!=='scribe' && <Street height={4.36} floor={.02}
+                dress={site.world==='philadelphia'?'colonial':site.world==='paris-1789'?'worker':site.trade==='clinic'?'medic':site.trade==='water'?'future':site.world==='senate-1825'?'imperial':site.trade==='wire'?'victorian':site.world==='seoul-1945'?'hanbok':site.trade==='network'||site.world==='union-square-1991'?'modern':'coat'}
+                lanes={[[-7,-18,0,12,closed?1:open?6:4,still?0:1.79],[6,-6,Math.PI,12,closed?1:open?6:4,still?0:1.93]]}/>}
             {site.trade==='scribe' && <Registan {...state}/>}
             <Homecoming site={site} flags={flags} ending={ending?.id} {...state}/>
-            <Desk site={site} closed={closed}/>
+            {site.trade==='scribe'?<Desk site={site} closed={closed}/>:<Exhibit site={site} {...state} result={visit==='result'}/>}
             <Witness site={site} pose={closed?'think':open?'command':'idle'}/>
             {site.trade==='scribe' ? <Cargo closed={closed} open={open}/> :
                 <Neighborhood site={site} flags={flags} {...state}/>}
             <mesh rotation-x={-Math.PI/2} position={[0,.1,0]}>
                 <planeGeometry args={[5,3]}/><meshBasicMaterial transparent opacity={.75} depthWrite={false} color="#1f1312" map={softSprite()}/>
             </mesh>
-            {closed && <InstancedBoxes items={[-1,1].flatMap(s=>[b(0,1.84,-4+s*.16,15,.53,.27,timber,[0,0,s*.14]),b(s*5,1.92,-4,.56,3.9,.63,'#452e25')])} shadow/>}
-            <pointLight position={[3,6,5]} color={light} distance={site.scale*17} intensity={site.scale**2*66}/>
+            {closed && !['clinic','network','water'].includes(site.trade) && <InstancedBoxes items={[-1,1].flatMap(s=>[b(0,1.84,-4+s*.16,15,.53,.27,timber,[0,0,s*.14]),b(s*5,1.92,-4,.56,3.9,.63,'#452e25')])} shadow/>}
+            <pointLight position={[3,6,5]} color={light} distance={site.scale*17} intensity={site.scale**2*(site.trade==='scribe'?66:24)}/>
             {focus===-1 && stations.slice(0,count).map((x,i)=><Html key={x} position={[x,i===1?6.6:3.85,0]} center zIndexRange={[21,0]}>
                 <button type="button" className="mv-source-mark" tabIndex={-1} aria-hidden="true" onClick={()=>inspect(i)}>{i+1}</button>
             </Html>)}

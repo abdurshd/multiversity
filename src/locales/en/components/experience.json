@@ -1,4 +1,14 @@
 {
+  "journal": {
+    "notes": "Scene notes",
+    "context": "Historical context",
+    "future": "Imagined scenario",
+    "choices": "Your choices",
+    "record": "Historical precedent",
+    "alternate": "Alternate path",
+    "model": "Simulation",
+    "scale": "People, dialogue and outcomes are dramatized. Figures on screen represent groups, not totals."
+  },
   "stats": {
     "chaos": "Chaos",
     "freedom": "Freedom",

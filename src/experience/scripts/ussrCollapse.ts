@@ -21,12 +21,12 @@ export const ussrCollapseScript: ExperienceScript = {
       "shots": [
         {
           "path": [
-            [5, 3.1, 3.4],
+            [.31, 2.2, 2.1],
             [3.1, 2.7, 1.3],
             [1.15, 2.36, -0.2]
           ],
           "lookPath": [
-            [-2.9, 2.0, -7.1],
+            [-4.53, 1.94, -8.67],
             [-2.55, 1.58, -6.55]
           ],
           "duration": 4.6,

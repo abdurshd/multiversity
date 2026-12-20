@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Myunxen · 1923",
+    "context": "8–9-noyabr kunlari Gitler va uning ittifoqchilari davlat toʻntarishiga urindi. Ular avval Bavariya hukumatini egallab, soʻng Berlindagi federal hukumatga qarshi chiqmoqchi edi.",
+    "question": "Yurish toʻxtashi bilan xavf tugadimi?",
+    "answer": "Toʻntarish barbod boʻldi. Gitler hibsga olinib, davlatga xiyonatda aybdor deb topildi. Keyingi qarorda masʼuliyat politsiyadan sudga oʻtadi. Olomon va masofalar shartli.",
+    "source": "US Holocaust Memorial Museum",
+    "url": "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/before-1933/beer-hall-putsch",
+    "scenes": {
+      "trial-intro": {
+        "place": "Myunxen · 1924",
+        "context": "Toʻntarish barbod boʻldi. Sud esa uning rahbarlarini butun mamlakatga tanitdi.",
+        "question": "Hukm qanday masalani ochiq qoldiradi?",
+        "answer": "Sud aybni tan olsa ham, yengil jazo berishi mumkin. 1924-yil aprelda sud Gitlerni davlatga xiyonatda aybdor deb topdi. Dekabrda u qamoqdan chiqdi.",
+        "source": "USHMM · Beer Hall Putsch",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/beer-hall-putsch-munich-putsch"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

@@ -153,7 +153,7 @@ export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll
         return spots.flatMap(({ at, count = 12, spread = 8, facing = 0 }) => Array.from({ length: count }, () => ({
             x: at[0] + (rand() - 0.5) * spread, y: at[1], z: at[2] + (rand() - 0.5) * spread * 0.6,
             facing: facing + (rand() - 0.5) * 0.7, height: (0.88 + rand() * 0.22) * scale,
-            coat: palette[Math.floor(rand() * palette.length)], hat: rand() < 0.6, phase: rand() * 6.28,
+            coat: palette[Math.floor(rand() * palette.length)], hat: rand() < 0.28, phase: rand() * 6.28,
         })));
     }, [spots, palette, scale, seed]);
     const parts = 11;
@@ -207,7 +207,7 @@ export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll
             part(0,.895+breath,.01,suited ? .21 : .128,.164,suited ? .22 : .14,0,.27*Math.sin(.82*t+p.phase));
             for (const side of [-1,1]) part(side*.063,.213,side*sway*.078,.095,.426,.108,-side*sway*.39);
             part(0,.974+breath,0,suited ? .225 : .152,p.hat ? .091 : .06,.166);
-            part(0,.948+breath,.014,p.hat && !suited ? .22 : .146,.021,p.hat ? .218 : .15);
+            part(0,.948+breath,p.hat && !suited ? .065 : .014,.146,.021,p.hat ? .157 : .15);
             for (const side of [-1,1]) part(side*.141,.641+breath,.034-side*sway*.048,.077,.332,.087,side*sway*.33-.19);
             part(0,.807+breath,0,.188,.052,.167);
             part(0,.506,0,.256,.039,.174);

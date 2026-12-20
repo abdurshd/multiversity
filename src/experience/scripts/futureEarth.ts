@@ -271,10 +271,10 @@ export const futureEarthScript: ExperienceScript = {
             next: 'explore-summit',
             cast: [{ id: 'okafor', position: [0, 0, -15], facing: 0, pose: 'idle' }],
             shots: [
-                { path: [[-90, 46, 60], [-40, 38, 70]], lookPath: [[0, 14, -64], [0, 12, -62]], duration: 9, fov: 52 },
+                { path: [[8, 20, 45], [4, 16, 30]], lookPath: [[0, 11, -42], [0, 10, -42]], duration: 9, fov: 52 },
                 { path: [[-30, 16, 20], [-6, 12, -22]], lookPath: [[0, 12, -64], [0, 13, -64]], duration: 9, fov: 50 },
                 { path: [[30, 20, 50], [10, 14, 30]], lookPath: [[0, 6, -10], [0, 6, -14]], duration: 8, fov: 50 },
-                { path: [[8, 9, 6], [4, 8, -2]], lookPath: [[0, 7, -15], [0, 7, -15]], duration: 8, fov: 44 },
+                { path: [[7, 6, 3], [3, 5, -4]], lookPath: [[0, 4.3, -15], [0, 4.3, -15]], duration: 8, fov: 44 },
             ],
             narration: [
                 say(C, 'Lagos, the year 2100. The sea has risen, and a wall forty metres high holds it back. Stand in this square and the ocean is above your head.'),
@@ -293,7 +293,12 @@ export const futureEarthScript: ExperienceScript = {
             walk: {
                 player: 'steward', start: [0, 0, 30], facing: Math.PI,
                 bounds: [-58, 58, -54, 40],
-                blocks: [[0, -32, 14.5], [-44, 15, 13], [43, 15, 14], [-16, 30, 3.6], [16, 30, 3.6], [-18, 6, 3.6], [18, -2, 3.6], [-50, -34, 3.6], [50, -30, 3.6], [-34, -44, 3.6], [52, 34, 3.6], [-33, 28, 3]],
+                blocks: [[0, -32, 14.5], [-44, 15, 13], [43, 15, 14], [-16, 30, 3.6], [16, 30, 3.6], [-18, 6, 3.6], [18, -2, 3.6], [-50, -34, 3.6], [50, -30, 3.6], [-34, -44, 3.6], [52, 34, 3.6], [-33, 28, 3],
+                    // Shade pylons and water tanks along the promenade.
+                    [-22, 18, 1.8], [-23.7, 3, 1.8], [-20.4, -12, 1.8], [-21.3, -27, 1.8],
+                    [22, 18, 1.8], [23.7, 3, 1.8], [20.4, -12, 1.8], [21.3, -27, 1.8],
+                    [-30, -35, 2.8], [-30, -12, 2.8], [-30, 9, 2.8], [-30, 24, 2.8],
+                    [30, -35, 2.8], [30, -12, 2.8], [30, 9, 2.8], [30, 24, 2.8]],
             },
             cast: [
                 { id: 'okafor', position: [0, 0, -15], facing: 0, pose: 'idle' },
@@ -485,12 +490,12 @@ export const futureEarthScript: ExperienceScript = {
             environment: 'mars-2150',
             place: { title: 'Olympus Station, Mars', subtitle: 'The year 2150' },
             next: 'explore-olympus',
-            cast: [{ id: 'lin', position: [2, 0, -16], facing: 0, pose: 'command' }],
+            cast: [{ id: 'lin', position: [2, .05, -16], facing: 0, pose: 'command' }],
             shots: [
-                { path: [[-70, 40, 90], [-40, 30, 70]], lookPath: [[-20, 8, -40]], duration: 9, fov: 52 },
+                { path: [[-60, 33, 72], [-46, 22, 55]], lookPath: [[-24, 8, -24]], duration: 9, fov: 52 },
                 { path: [[40, 16, 30], [30, 12, 10]], lookPath: [[-30, 8, -40], [-36, 6, 10]], duration: 9, fov: 50 },
-                { path: [[8, 9, 0], [5, 8.5, -5]], lookPath: [[2, 7, -16]], duration: 9, fov: 42 },
-                { path: [[0, 14, 30], [4, 10, 12]], lookPath: [[2, 7, -16]], duration: 8, fov: 50 },
+                { path: [[5.6, 5.3, -6], [3.8, 4.93, -9.4]], lookPath: [[2, 4, -16]], duration: 9, fov: 42 },
+                { path: [[0, 14, 30], [4, 10, 12]], lookPath: [[2, 4, -16]], duration: 8, fov: 50 },
             ],
             narration: [
                 say(C, 'Mars, 2150. Two million people live under glass domes on the red plain. Their children have never seen a sea.'),
@@ -507,14 +512,14 @@ export const futureEarthScript: ExperienceScript = {
             prompt: 'Walk through Olympus Station and hear both sides. Then give Governor Lin Wei the Federation\'s answer.',
             camera: { position: [6, 26, 66], target: [0, 6, -24] },
             walk: {
-                player: 'steward', start: [6, 0, 34], facing: Math.PI,
+                player: 'steward', start: [6, .05, 34], facing: Math.PI,
                 bounds: [-50, 46, -30, 42],
                 blocks: [[-30, -40, 19], [-38, 10, 5], [-42, 18, 6], [16, 8, 5], [-14, 22, 5]],
             },
             cast: [
-                { id: 'lin', position: [2, 0, -16], facing: 0, pose: 'idle' },
-                { id: 'tomas', position: [-28, 0, 22], facing: 1.9, pose: 'idle' },
-                { id: 'admiral', position: [26, 0, 22], facing: -2.2, pose: 'think' },
+                { id: 'lin', position: [2, .05, -16], facing: 0, pose: 'idle' },
+                { id: 'tomas', position: [-28, .05, 22], facing: 1.9, pose: 'idle' },
+                { id: 'admiral', position: [26, .05, 22], facing: -2.2, pose: 'think' },
             ],
             hotspots: [
                 {
@@ -523,7 +528,7 @@ export const futureEarthScript: ExperienceScript = {
                     description: 'Outside this glass the air is thin, poisonous and colder than Antarctica. Inside are parks, schools and a university. If the glass breaks, everyone inside has a few minutes.',
                 },
                 {
-                    id: 'tomas', position: [-28, 6, 22], label: 'Tomas, ice miner', icon: '🧊', speaker: 'tomas',
+                    id: 'tomas', position: [-28, 3, 22], label: 'Tomas, ice miner', icon: '🧊', speaker: 'tomas',
                     title: 'Tomas',
                     description: 'Every cup of water on this planet, somebody like me dug out of frozen ground. Earth takes a third of it in tax and calls us ungrateful. Would you stay loyal?',
                 },
@@ -533,12 +538,12 @@ export const futureEarthScript: ExperienceScript = {
                     description: 'This magnetic rail throws cargo into orbit without rockets. It was built to send metal to Earth. Aimed a little differently, a rock from it would hit Earth like a nuclear bomb.',
                 },
                 {
-                    id: 'admiral', position: [26, 6, 22], label: 'Admiral Raskin', icon: '🚀', speaker: 'admiral',
+                    id: 'admiral', position: [26, 3, 22], label: 'Admiral Raskin', icon: '🚀', speaker: 'admiral',
                     title: ADMIRAL,
                     description: 'My grandfather was a traitor, so I know one when I see one. Give me the order and I will stop every ship to Mars. They will give in within a year.',
                 },
                 {
-                    id: 'lin', position: [2, 6, -16], label: 'Answer Lin Wei', icon: '🚩', speaker: 'lin',
+                    id: 'lin', position: [2, 3, -16], label: 'Answer Lin Wei', icon: '🚩', speaker: 'lin',
                     title: LIN,
                     description: 'Steward. You helped Earth become one world. Now tell me whether there is room in your Federation for two.',
                     advancesTo: 'mars-choice',
@@ -553,10 +558,10 @@ export const futureEarthScript: ExperienceScript = {
             title: 'The Red Planet Rises',
             prompt: 'Mars has declared independence. What is the Federation\'s answer?',
             cast: [
-                { id: 'lin', position: [-3, 0, -16], facing: 0.25, pose: 'idle' },
-                { id: 'admiral', position: [8, 0, -15], facing: -0.3, pose: 'idle' },
+                { id: 'lin', position: [-3, .05, -16], facing: 0.25, pose: 'idle' },
+                { id: 'admiral', position: [8, .05, -15], facing: -0.3, pose: 'idle' },
             ],
-            camera: { position: [3, 11, 9], target: [2.5, 7, -16] },
+            camera: { position: [2.6, 4.7, 1], target: [2.5, .78, -16] },
             options: [
                 {
                     id: 'recognize', speaker: 'lin',
@@ -584,10 +589,10 @@ export const futureEarthScript: ExperienceScript = {
             id: 'blockade',
             environment: 'mars-2150',
             next: 'mars-battle',
-            cast: [{ id: 'lin', position: [2, 0, -16], facing: 0, pose: 'command' }],
+            cast: [{ id: 'lin', position: [2, .05, -16], facing: 0, pose: 'command' }],
             shots: [
                 { path: [[0, 20, 60], [0, 30, 80]], lookPath: [[0, 90, -140]], duration: 9, fov: 54 },
-                { path: [[8, 9, 0], [5, 8.5, -5]], lookPath: [[2, 7, -16]], duration: 8, fov: 42 },
+                { path: [[5.6, 5.3, -6], [3.8, 4.93, -9.4]], lookPath: [[2, 4, -16]], duration: 8, fov: 42 },
                 { path: [[10, 10, 10], [20, 12, 0]], lookPath: [[34, 10, -22]], duration: 9, fov: 50 },
             ],
             narration: [
@@ -604,10 +609,10 @@ export const futureEarthScript: ExperienceScript = {
             id: 'mars-taken',
             environment: 'mars-2150',
             next: 'ending',
-            cast: [{ id: 'admiral', position: [2, 0, -16], facing: 0, pose: 'command' }],
+            cast: [{ id: 'admiral', position: [2, .05, -16], facing: 0, pose: 'command' }],
             shots: [
                 { path: [[30, 18, 50], [14, 12, 20]], lookPath: [[0, 8, -40], [0, 8, -30]], duration: 9, fov: 50 },
-                { path: [[8, 9, 0], [5, 8.5, -5]], lookPath: [[2, 7, -16]], duration: 8, fov: 42 },
+                { path: [[5.6, 5.3, -6], [3.8, 4.93, -9.4]], lookPath: [[2, 4, -16]], duration: 8, fov: 42 },
                 { path: [[-20, 14, 30], [-40, 24, 50]], lookPath: [[-30, 8, -40]], duration: 9, fov: 52 },
             ],
             narration: [
@@ -622,11 +627,11 @@ export const futureEarthScript: ExperienceScript = {
             id: 'rocks-fall',
             environment: 'mars-2150',
             next: 'ending',
-            cast: [{ id: 'lin', position: [2, 0, -16], facing: 0, pose: 'think' }],
+            cast: [{ id: 'lin', position: [2, .05, -16], facing: 0, pose: 'think' }],
             shots: [
                 { path: [[20, 10, 30], [40, 30, 70]], lookPath: [[30, 30, -40], [20, 80, -120]], duration: 9, fov: 54 },
                 { path: [[30, 30, 60], [20, 40, 90]], lookPath: [[20, 90, -140]], duration: 8, fov: 56 },
-                { path: [[8, 9, 0], [5, 8.5, -5]], lookPath: [[2, 7, -16]], duration: 8, fov: 42 },
+                { path: [[5.6, 5.3, -6], [3.8, 4.93, -9.4]], lookPath: [[2, 4, -16]], duration: 8, fov: 42 },
                 { path: [[-20, 14, 30], [-50, 30, 70]], lookPath: [[-30, 8, -40]], duration: 9, fov: 52 },
             ],
             narration: [
@@ -642,10 +647,10 @@ export const futureEarthScript: ExperienceScript = {
             id: 'twin-worlds',
             environment: 'mars-2150',
             next: 'council-intro',
-            cast: [{ id: 'lin', position: [2, 0, -16], facing: 0, pose: 'command' }],
+            cast: [{ id: 'lin', position: [2, .05, -16], facing: 0, pose: 'command' }],
             shots: [
-                { path: [[24, 14, 34], [10, 11, 10]], lookPath: [[0, 10, -40], [2, 7, -16]], duration: 9, fov: 50 },
-                { path: [[8, 9, 0], [5, 8.5, -5]], lookPath: [[2, 7, -16]], duration: 8, fov: 42 },
+                { path: [[24, 14, 34], [10, 11, 10]], lookPath: [[0, 10, -40], [2, 4, -16]], duration: 9, fov: 50 },
+                { path: [[5.6, 5.3, -6], [3.8, 4.93, -9.4]], lookPath: [[2, 4, -16]], duration: 8, fov: 42 },
                 { path: [[-30, 16, 30], [-10, 20, 50]], lookPath: [[20, 14, -56], [20, 40, -56]], duration: 9, fov: 52 },
                 { path: [[0, 30, 60], [0, 60, 90]], lookPath: [[0, 60, -100], [0, 140, -200]], duration: 9, fov: 54 },
             ],

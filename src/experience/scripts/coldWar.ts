@@ -226,7 +226,7 @@ export const coldWarScript: ExperienceScript = {
             environment: 'berlin-1948',
             next: 'explore-berlin',
             shots: [
-                { path: [[-60, 40, 90], [-20, 24, 50], [0, 14, 30]], lookPath: [[0, 10, -60], [0, 8, -50], [0, 6, -40]], duration: 19, fov: 52 },
+                { path: [[-13, 11.6, 54], [-16, 14, 46], [0, 14, 30]], lookPath: [[-14, 8.44, -26], [0, 8, -50], [0, 6, -40]], duration: 19, fov: 52 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Berlin, June 1948. Three years after Hitler\'s defeat, the city is still mostly rubble, and it lies a hundred and sixty kilometres inside the Soviet zone of Germany.', hold: 4.4 },

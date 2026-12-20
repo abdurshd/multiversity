@@ -79,10 +79,10 @@ export const timurScript: ExperienceScript = {
                 { id: 'ulugh-beg', position: [2.48, 0, 12], facing: -0.39, pose: 'think' },
             ],
             shots: [
-                { path: [[28, 32, 69], [21, 25, 48]], lookPath: [[0, 10, -9]], duration: 8, fov: 54 },
-                { path: [[4, 4.3, 22], [1.2, 3.4, 19]], lookPath: [[0, 1.75, 13]], duration: 6, fov: 49 },
-                { path: [[37, 13, -28], [42, 11, -33]], lookPath: [[53, 11, -54], [52, 12, -55]], duration: 7, fov: 54 },
-                { path: [[16, 9, 69], [13, 7, 61]], lookPath: [[0, 1.8, 47]], duration: 6, fov: 50 },
+                { path: [[-21, 17, 29], [-10, 9.5, 18]], lookPath: [[24, 10, -20], [28, 8, -24]], duration: 8, fov: 51 },
+                { path: [[1.46, 2.67, 19.15], [.22, 2.29, 15.1]], lookPath: [[0, 1.53, 13], [0, 1.96, 13]], duration: 6, fov: 41 },
+                { path: [[16, 5, -17], [23, 8, -24]], lookPath: [[43, 14, -43], [43, 17, -43]], duration: 7, fov: 54 },
+                { path: [[11, 6, 25], [7, 4, 20]], lookPath: [[0, 2, 13]], duration: 6, fov: 50 },
                 { path: [[9, 12, 34], [4, 10, 29]], lookPath: [[0, 4, -12]], duration: 7, fov: 54 },
             ],
             narration: [
@@ -110,7 +110,7 @@ export const timurScript: ExperienceScript = {
                     id: 'registan',
                     position: [0, 4, -18],
                     label: 'Registan Square',
-                    closeUp: { path: [[3, 13, -4]], lookPath: [[0, 9, -32]], duration: 1 },
+                    closeUp: { path: [[3, 7.3, -6]], lookPath: [[0, 3.2, -28]], duration: 1 },
                     icon: '🕌',
                     title: 'The Registan',
                     description:
@@ -120,7 +120,7 @@ export const timurScript: ExperienceScript = {
                     id: 'mosque',
                     position: [48, 6, -44],
                     label: 'Bibi-Khanym Mosque',
-                    closeUp: { path: [[32, 15, -24]], lookPath: [[52, 13, -52]], duration: 1 },
+                    closeUp: { path: [[15, 7, -15]], lookPath: [[43, 9, -43]], duration: 1 },
                     icon: '🌙',
                     title: 'Bibi-Khanym Mosque',
                     description:
@@ -142,7 +142,7 @@ export const timurScript: ExperienceScript = {
                     id: 'council',
                     position: [0, 2, 47],
                     label: 'The War Council',
-                    closeUp: { path: [[3, 5.2, 61]], lookPath: [[0, 1.4, 47]], duration: 1 },
+                    closeUp: { path: [[2.7, 3.9, 54]], lookPath: [[0, .85, 47]], duration: 1 },
                     icon: '⚔️',
                     title: 'The Council of Samarkand',
                     description:
@@ -205,9 +205,9 @@ export const timurScript: ExperienceScript = {
             environment: 'winter-march',
             next: 'otrar-choice',
             shots: [
-                { path: [[-34, 7.6, 2], [-33, 6, -10]], lookPath: [[-27, 1.6, -30], [-26, 1.65, -44]], duration: 9, fov: 53 },
-                { path: [[0, 5, 20], [1, 4, 13]], lookPath: [[0, 2, 2]], duration: 6, fov: 55 },
-                { path: [[1.6, 5.3, 15], [0.55, 4.7, 11]], lookPath: [[0, 1.6, 0]], duration: 6, fov: 53 },
+                { path: [[-39, 7.8, 2], [-35, 4.2, -10]], lookPath: [[-27, 1.84, -25], [-26, 1.65, -35]], duration: 9, fov: 53 },
+                { path: [[.75, 3.8, 12], [.62, 3.18, 7.6]], lookPath: [[0, 1.57, -.52]], duration: 6, fov: 49 },
+                { path: [[-.72, 2.45, 5.12], [-.3, 2.13, 3.87]], lookPath: [[1.05, 1.47, -.62]], duration: 6, fov: 47 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'January 1405. The army follows the frozen Syr Darya east. Beyond the river lies Otrar.', hold: 3.2 },

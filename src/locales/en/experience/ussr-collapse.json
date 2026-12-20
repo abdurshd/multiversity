@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Moscow · 1991",
+    "context": "The August coup failed. Gorbachev returned to office, but the republics were asserting their own authority. The meeting in this story brings those competing claims into one room.",
+    "question": "Does a shared railway require a shared state?",
+    "answer": "A freight agreement can keep a train running without settling sovereignty. Watch the difference between consent to a service and consent to a constitution. The proposed deals are fictional.",
+    "source": "Office of the Historian · Soviet Union",
+    "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+    "scenes": {
+      "winter": {
+        "place": "Autumn · 1991",
+        "context": "The map sketches dependencies in this negotiation. Each line stands for a possible delivery across a border.",
+        "question": "Who pays for a local reserve?",
+        "answer": "The nearest households may get fuel first. In this scenario a neighbour can answer by withholding its own supplies and breaking a return route.",
+        "source": "Office of the Historian · Soviet Union",
+        "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      }
+    }
+  },
   "title": "The Last Union",
   "era": "1991 · Authority, consent, survival",
   "beats": {

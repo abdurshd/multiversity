@@ -1,3 +1,4 @@
+import { WorkClothes } from "./WorkClothes";
 import { useMemo, useRef, type CSSProperties, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useExperience } from '../store';
@@ -741,12 +742,13 @@ function Arm({ side, robe, skin, trim, armRef, elbowRef }: {
     return (
         <group ref={armRef} position={[side * 0.54, 2.22, 0]}>
             <mesh castShadow position={[0, -0.24, 0]}>
-                <capsuleGeometry args={[0.15, 0.33, 4, 8]} />
+                <capsuleGeometry args={[0.15, 0.33, 6, 14]} />
                 <meshStandardMaterial color={robe} roughness={0.78} />
             </mesh>
             <group ref={elbowRef} position={[0, -0.49, 0]}>
+                <mesh castShadow scale={[1,.92,1]}><sphereGeometry args={[.138,14,9]}/><meshStandardMaterial color={robe}/></mesh>
                 <mesh castShadow position={[0, -0.17, 0]}>
-                    <cylinderGeometry args={[0.135, 0.103, 0.38, 8]} />
+                    <cylinderGeometry args={[0.14, 0.103, 0.4, 14]} />
                     <meshStandardMaterial color={robe} roughness={0.78} />
                 </mesh>
                 <mesh position={[0, -0.351, 0]}>
@@ -754,7 +756,7 @@ function Arm({ side, robe, skin, trim, armRef, elbowRef }: {
                     <meshStandardMaterial color={trim} roughness={0.57} />
                 </mesh>
                 <group position={[0, -0.46, 0.015]} rotation={[0.18, -side * 0.25, 0]}>
-                    <mesh castShadow scale={[0.76, 1, 0.52]}>
+                    <mesh castShadow scale={[0.76, .86, 0.52]}>
                         <capsuleGeometry args={[0.101, 0.08, 4, 8]} />
                         <meshStandardMaterial color={skin} roughness={0.72} />
                     </mesh>
@@ -762,10 +764,10 @@ function Arm({ side, robe, skin, trim, armRef, elbowRef }: {
                         <capsuleGeometry args={[0.037, 0.073, 3, 6]} />
                         <meshStandardMaterial color={skin} roughness={0.72} />
                     </mesh>
-                    <mesh position={[0, -0.083, 0.031]} rotation={[0.45, 0, 0]} scale={[1.03, 1, 0.61]}>
-                        <capsuleGeometry args={[0.066, 0.057, 3, 8]} />
-                        <meshStandardMaterial color={skin} roughness={0.72} />
-                    </mesh>
+                    {[-1.5,-.5,.5,1.5].map(i=><mesh key={i} position={[i*.034,-.122+.011*i*i,.027]} rotation={[-.42,0,-.021*i]}>
+                        <capsuleGeometry args={[.019,.091-.008*i*i,3,7]}/>
+                        <meshStandardMaterial color={skin} roughness={.73}/>
+                    </mesh>)}
                 </group>
             </group>
         </group>
@@ -864,6 +866,7 @@ export function HeroCharacter({
         }
     });
 
+    const tailored=def.id.startsWith('local-')||['linmei','chen','maya','okafor'].includes(def.id);
     const skin = profile.skin;
     const furCollar = def.outfit === 'emir' || def.outfit === 'prince' || def.outfit === 'king';
     const frockStyle = def.outfit === 'stovepipe' || def.outfit === 'frock-coat' || def.outfit === 'civil-war-general' || def.outfit === 'pickelhaube' || def.outfit === 'plumed-helmet' || def.outfit === 'homburg' || def.outfit === 'peaked-cap' || def.outfit === 'beret';
@@ -882,7 +885,7 @@ export function HeroCharacter({
                 <planeGeometry args={[2.7, 2.25]} />
                 <meshBasicMaterial map={softSprite()} color="#161521" transparent opacity={0.5} depthWrite={false} />
             </mesh>
-            {modernStyle ? (
+            {tailored ? <group ref={torso}><WorkClothes def={def} skin={skin} pose={stance} legs={legs} arms={motion ? [leftArm,rightArm] : undefined}/></group> : modernStyle ? (
                 <group ref={torso}>
                     <ModernBody outfit={def.outfit as ModernOutfit} main={def.robe} accent={def.accent} trousers={def.breeches ?? '#2a2f3a'} legs={legs} />
                 </group>
@@ -975,9 +978,11 @@ export function HeroCharacter({
                     <meshStandardMaterial color={GOLD} metalness={.63} roughness={.31} />
                 </mesh>
             </group>}
+            {!tailored && <>
             <Arm side={1} robe={def.robe} skin={skin} trim={def.accent} armRef={leftArm} elbowRef={leftElbow} />
             <Arm side={-1} robe={def.robe} skin={skin} trim={def.accent} armRef={rightArm} elbowRef={rightElbow} />
-            <group ref={head} position={[0, 2.82, 0]}>
+            </>}
+            <group ref={head} position={[0, tailored?2.73:2.82, 0]} scale={tailored?.81:1}>
                 <mesh position={[0, -0.37, 0]}>
                     <cylinderGeometry args={[0.15, 0.183, 0.28, 9]} />
                     <meshStandardMaterial color={skin} roughness={0.8} />

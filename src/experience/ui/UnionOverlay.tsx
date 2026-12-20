@@ -1,3 +1,4 @@
+import { SceneNotes } from "./SceneNotes";
 import { Evidence, ReviewSources } from '../story/FieldNotes';
 import { Coach } from './Coach';
 import { finishLesson } from '../tutorial';
@@ -28,6 +29,7 @@ export function UnionOverlay() {
     const beat = useCurrentBeat();
     const s = useExperience();
     const request = useUnionCamera(state => state.request);
+    const [reading,setReading]=useState(false);
     const [selection, setSelection] = useState<{ beatId: string; optionId: string }>();
     const [replyHeard, setReplyHeard] = useState<string>();
     const heading = useRef<HTMLHeadingElement>(null);
@@ -61,7 +63,7 @@ export function UnionOverlay() {
     const opensBeat = !selected && !report && s.narrationIndex === 0 && replyHeard !== beat?.id;
     const spoken = [opensBeat && s.phase !== 'ending' && s.phase !== 'loading' ? replyText : undefined, page]
         .filter((line): line is string => Boolean(line));
-    useNarrateLines(spoken.length ? spoken : undefined);
+    useNarrateLines(!reading && spoken.length ? spoken : undefined);
 
     if (!s.script || !beat) return null;
 
@@ -93,6 +95,7 @@ export function UnionOverlay() {
             aria-labelledby="union-scene-heading"
         >
             <div className="union-content" ref={scroll}>
+                {(s.phase==="cinematic" || (beat.id==="winter" && !report)) && <SceneNotes reading={reading} setReading={setReading}/>}
                 <header className="union-header">
                     <span className="union-eyebrow">{report ? t('ui.dispatch') : date}</span>
                     <h1 id="union-scene-heading" ref={heading} tabIndex={-1}>{title}</h1>

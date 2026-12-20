@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "Springfild · 1860",
+    "context": "Saylov kechasida Linkoln Springfild telegrafxonasida kutdi. Uzoqdan xabarlar boʻlib-boʻlib kelardi. Gʻalaba aniqdek tuyulganda ham u mahalliy natijani kutdi.",
+    "question": "Telegramma nimani hal qila olardi?",
+    "answer": "U gʻolibni ayta olardi. Qul qilingan oila qachon ozod boʻlishini ayta olmasdi. Tovon rejasida kim pul olishi va kim qaror qilishiga eʼtibor bering.",
+    "source": "Smithsonian · Daniel Stashower",
+    "url": "https://www.smithsonianmag.com/history/the-unsuccessful-plot-to-kill-abraham-lincoln-2013956/",
+    "scenes": {
+      "sumter-intro": {
+        "place": "Charlston · 1861",
+        "context": "Samter qalʼasida oziq-ovqat tugayapti. Taʼminot kemasi hali tashqarida.",
+        "question": "Oziq-ovqatni jangsiz yetkazish mumkinmi?",
+        "answer": "Kema bilan qalʼa orasiga qarang. Hatto oziq-ovqat olib kelish uchun ham ikki tomon bandargoh kimning qoʻlida ekanini hal qilishi kerak.",
+        "source": "National Park Service · April 1861",
+        "url": "https://home.nps.gov/apco/april-1861.htm"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

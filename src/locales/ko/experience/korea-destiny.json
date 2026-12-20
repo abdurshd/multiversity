@@ -1,4 +1,22 @@
 {
+  "journal": {
+    "place": "서울 · 1945",
+    "context": "대로 동쪽을 보자. 일제는 광화문을 궁궐 중심축에서 동쪽으로 옮겼다. 이 장면은 실제 거리를 줄이고 해방 이후 여러 달의 사건을 한데 모았다.",
+    "question": "12월의 제안은 선거를 보장했을까?",
+    "answer": "모스크바 공동성명에는 협의 절차와 최장 5년의 신탁통치 구상이 담겼다. 전국 선거와 통일 정부 수립은 이 이야기에서 가능한 결과다.",
+    "source": "Jongno-gu · Gwanghwamun",
+    "url": "https://www.jongno.go.kr/English.do?menuId=6030&menuNo=6030",
+    "scenes": {
+      "armistice": {
+        "place": "판문점 · 1953년",
+        "context": "군 대표들이 정전협정에 서명합니다. 남북으로 갈린 가족들은 여전히 집으로 갈 길이 없습니다.",
+        "question": "서명으로 무엇이 결정되나요?",
+        "answer": "협정은 전투를 중단하고 비무장지대를 설정합니다. 정치적 해결은 여전히 과제로 남습니다.",
+        "source": "US National Archives · Korean Armistice",
+        "url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state"
+      }
+    }
+  },
   "beats": {
     "intro": {
       "narration": {

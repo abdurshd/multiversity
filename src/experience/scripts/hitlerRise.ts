@@ -355,7 +355,7 @@ export const hitlerRiseScript: ExperienceScript = {
             next: 'explore-munich',
             cast: [{ id: 'godin', position: [0, 0, 6], facing: 0.25, pose: 'idle' }],
             shots: [
-                { path: [[14, 30, 92], [6, 17, 52]], lookPath: [[0, 18, -50], [0, 13, -46]], duration: 9, fov: 50 },
+                { path: [[-13, 13, 54], [-7, 9.5, 37]], lookPath: [[1, 10, -28], [0, 8, -30]], duration: 9, fov: 50 },
                 { path: [[-20, 8, 20], [-10, 7, 10]], lookPath: [[-16, 3, -3], [-16, 3, -3]], duration: 8, fov: 46 },
                 { path: [[20, 14, 36], [8, 10, 20]], lookPath: [[0, 6, -32], [0, 6, -32]], duration: 8, fov: 50 },
                 { path: [[24, 22, 60], [12, 14, 40]], lookPath: [[0, 8, 0], [0, 7, -4]], duration: 8, fov: 52 },
