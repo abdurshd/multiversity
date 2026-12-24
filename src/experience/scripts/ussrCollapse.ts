@@ -1016,15 +1016,14 @@ export const ussrCollapseScript: ExperienceScript = {
       "shots": [
         {
           "path": [
-            [33, 6.2, 3.5],
-            [30.5, 5.8, 5.2],
-            [28.5, 5.5, 6.6]
+            [-20, 6.4, -9],
+            [-17.5, 5.7, -5]
           ],
           "lookPath": [
-            [6, 12, 60],
-            [4, 15, 80]
+            [-3, 13, 60],
+            [-3, 17, 85]
           ],
-          "duration": 4.6,
+          "duration": 9,
           "fov": 52
         }
       ],

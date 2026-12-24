@@ -15,7 +15,7 @@ const WINTER = ['winter-man', 'winter-woman', 'winter-man-2', 'winter-woman', 'c
 const COATS = ['#3d4654', '#5b4538', '#4a5548', '#6b5a48', '#3a3a40', '#6a3f3d', '#565b66'];
 const QUEUE = gather([
     ...Array.from({ length: 15 }, (_, i) => ({ at: [8.6 + i * .78, 6.5 + Math.sin(i * .8) * .4] as [number, number], count: 1, wide: .16, deep: .16, facing: -Math.PI / 2 })),
-    { at: [-1.5, 1], count: 7, wide: 6, deep: 5, facing: .4 }, { at: [-12, 4.6], count: 5, wide: 4, deep: 3, facing: 1 }, { at: [-6.4, 1.4], count: 4, wide: 3.4, deep: 1.4, facing: Math.PI },
+    { at: [11.4, -4.6], count: 6, wide: 4, deep: 3, facing: -.9 }, { at: [-12, 4.6], count: 5, wide: 4, deep: 3, facing: 1 }, { at: [-6.4, 1.4], count: 4, wide: 3.4, deep: 1.4, facing: Math.PI },
 ], 25, WINTER, COATS);
 /** On the evening of the 25th a few people stop and look up. */
 const WATCHING = gather([{ at: [-6.5, 17.6], count: 9, wide: 7, deep: 2.6, facing: .1, clip: 'breathe' }, { at: [2.6, 18.6], count: 5, wide: 4, deep: 2, facing: -.2, clip: 'look' }], 61, WINTER, COATS);
@@ -46,9 +46,9 @@ function StateFlag({ falling }: { falling: boolean }) {
     }), []);
     useEffect(() => () => { union.dispose(); russia.dispose(); }, [union, russia]);
     useFrame(({ clock }) => {
-        const t = clock.elapsedTime; start.current ??= t;
+        const t = clock.elapsedTime; if (falling) start.current ??= t + 1;
         for (const g of [union, russia]) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setZ(i, calm ? 0 : Math.sin(x * 1.25 - t * 3) * .42 * x / 7 + Math.sin(p.getY(i) + t) * .1); } p.needsUpdate = true; g.computeVertexNormals(); }
-        const k = falling ? calm ? 1 : Math.min(1, (t - start.current) / 26) : 0;
+        const k = falling && start.current !== null ? calm ? 1 : Math.min(1, Math.max(0, t - start.current) / 7) : 0;
         if (red.current) { red.current.position.y = 10.4 - Math.min(1, k / .55) * 9.4; red.current.visible = k < .56; }
         if (next.current) { next.current.position.y = 1 + Math.max(0, (k - .6) / .4) * 9.4; next.current.visible = k > .6; }
     });
@@ -86,7 +86,7 @@ export function December({ falling }: { falling: boolean }) {
         <Building build={buildDrifts} clean />
         <Wood trees={FIR} />
         <points geometry={bulbs}><pointsMaterial size={.3} map={softSprite()} vertexColors transparent depthWrite={false} blending={AdditiveBlending} /></points>
-        <pointLight position={[-6.6, 3, .8]} color="#ffc27a" intensity={60} distance={16} decay={2} />
+        <pointLight position={[-6.6, 3, .8]} color="#ffc27a" intensity={20} distance={16} decay={2} />
         <Crowd metre={.96} members={QUEUE} />
         {falling && <Crowd metre={.96} members={WATCHING} />}
         <Snowfall />

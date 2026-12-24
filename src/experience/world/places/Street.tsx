@@ -9,7 +9,7 @@ import type { Vec3 } from '../../types';
 export { SetPieces, TimurSet as SetMesh } from '../TimurSet';
 
 type Dress =
-    'colonial' | 'worker' | 'imperial' | 'victorian' | 'coat' | 'hanbok' | 'crew' | 'medic' | 'modern' | 'future';
+    'colonial' | 'worker' | 'imperial' | 'victorian' | 'coat' | 'hanbok' | 'crew' | 'medic' | 'modern' | 'winter' | 'future';
 /** Dyes that wool and linen really took: greys, browns, and only now and then a colour. */
 const WOOL = ['#8a6257', '#56646f', '#8d7f6c', '#61746b', '#66595f', '#a58c60', '#777b7c', '#76634f', '#4d5c68'];
 /** No list of people means whoever walked the streets of that year. */
@@ -23,6 +23,7 @@ const DRESS: Record<Dress, { kinds?: string[]; colors: string[] }> = {
     crew: { kinds: ['m1', 'sailor', 'm1', 'sailor', 'm1', 'm1'], colors: ['#68775f', '#6f7f7f', '#8a7a62', '#5b6a5d', '#64809b', '#6b706b'] },
     medic: { kinds: ['doctor-woman', 'nurse', 'medic', 'doctor', 'nurse', 'doctor-woman'], colors: ['#ebefef', '#6eaca7', '#689fad'] },
     modern: { kinds: townsfolk.modern, colors: WOOL },
+    winter: { kinds: ['winter-man', 'winter-woman', 'winter-man-2'], colors: WOOL },
     future: { kinds: ['future-man', 'future-woman', 'modern-man-3', 'future-woman', 'future-man', 'modern-woman-2'], colors: ['#3a8f97', '#d99a62', '#3f6d8a'] },
 };
 type Lane = [x: number, z: number, yaw: number, length: number, count: number, speed?: number];
