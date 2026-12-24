@@ -41,6 +41,17 @@ export function ambienceFor(env: EnvironmentId): Ambience {
     return 'city';
 }
 
+export type Ground = 'stone' | 'snow' | 'wood' | 'metal' | 'earth';
+
+/** What the player walks on, for the sound of the steps. */
+export function groundOf(env: EnvironmentId): Ground {
+    if (/winter|chosin|senate|valley-forge|petrograd|union-square|reykjavik/.test(env)) return 'snow';
+    if (/midway/.test(env)) return 'metal';
+    if (/hall|southwick|white-house|hospital|ward|office|court|control|depot/.test(env)) return 'wood';
+    if (/gettysburg|marne|front|springfield|antietam|steppe|mars/.test(env)) return 'earth';
+    return 'stone';
+}
+
 // Chords as frequencies (Hz). Low voicings keep the pad under the narration.
 const CHORDS: Record<Mood, number[]> = {
     calm: [110, 164.81, 246.94, 261.63], // A2 E3 B3 C4: open, a little wistful
@@ -75,6 +86,10 @@ class SoundEngine {
     private wantedAmbience: Ambience | null = null;
     private wantedMood: Mood | null = null;
     private lastCue: Record<string, number> = {};
+    private lifeTimer: number | null = null;
+    /** Five places from left to right; a shot is sent to the nearest one. */
+    private stage: StereoPannerNode[] = [];
+    private clash: { gain: GainNode; filter: BiquadFilterNode } | null = null;
     private listeners = new Set<() => void>();
     muted = typeof window !== 'undefined' ? readMuted() : false;
 
@@ -97,6 +112,12 @@ class SoundEngine {
             sfx.gain.value = 0.8;
             sfx.connect(master);
             this.sfxBus = sfx;
+            this.stage = [-.85, -.45, 0, .45, .85].map((pan) => {
+                const p = ctx.createStereoPanner();
+                p.pan.value = pan;
+                p.connect(sfx);
+                return p;
+            });
             const len = ctx.sampleRate * 2;
             const buf = ctx.createBuffer(1, len, ctx.sampleRate);
             const data = buf.getChannelData(0);
@@ -159,6 +180,10 @@ class SoundEngine {
             window.clearTimeout(this.distantTimer);
             this.distantTimer = null;
         }
+        if (this.lifeTimer) {
+            window.clearTimeout(this.lifeTimer);
+            this.lifeTimer = null;
+        }
         if (!kind) return;
 
         const src = ctx.createBufferSource();
@@ -210,6 +235,113 @@ class SoundEngine {
         gain.gain.setTargetAtTime(level, now, 1.2);
         this.amb = { src, gain, lfo, kind };
         if (kind === 'field') this.scheduleDistant();
+        this.scheduleLife(kind);
+    }
+
+    /** Now and then something nearby is heard: sparrows, a murmur of voices, gulls, a gust, a creaking floor. */
+    private scheduleLife(kind: Ambience) {
+        this.lifeTimer = window.setTimeout(() => {
+            const ctx = this.ctx;
+            if (!ctx || this.amb?.kind !== kind) return;
+            if (!this.muted && ctx.state === 'running' && !(this.clash && this.clash.gain.gain.value > .004)) this.life(kind, ctx.currentTime + .05);
+            this.scheduleLife(kind);
+        }, 2200 + Math.random() * 5200);
+    }
+
+    private life(kind: Ambience, t: number) {
+        const out = this.stage[Math.floor(Math.random() * 5)], luck = Math.random();
+        const birds = (low: number, vol: number) => {
+            const notes = 2 + Math.floor(Math.random() * 4);
+            for (let i = 0; i < notes; i++) this.tone(low + Math.random() * 900, t + i * (.09 + Math.random() * .05), .07, vol, 'sine', low * (.8 + Math.random() * .5), out);
+        };
+        const voices = () => {
+            // syllables without words: a few people talking across the street
+            const pitch = 320 + Math.random() * 260;
+            for (let i = 0; i < 9; i++) this.burst(t + i * (.13 + Math.random() * .07), .13, .016 + Math.random() * .012, 'bandpass', pitch + Math.random() * 220, 6, out);
+        };
+        switch (kind) {
+            case 'city':
+                if (luck < .4) birds(3400, .008);
+                else if (luck < .85) voices();
+                else for (let i = 0; i < 8; i++) this.burst(t + i * .21 + (i % 2) * .05, .05, .02, 'bandpass', 1150, 5, out); // hooves on stone
+                break;
+            case 'field':
+                if (luck < .6) birds(2700, .007);
+                else this.burst(t, 2.6, .012, 'bandpass', 5200, .5, out); // wind in dry grass
+                break;
+            case 'sea':
+                if (luck < .5) for (let i = 0; i < 3; i++) this.tone(1500, t + i * .34, .3, .008, 'triangle', 980, out);
+                else this.burst(t, 3.4, .04, 'lowpass', 700, .4, out);
+                break;
+            case 'interior':
+                if (luck < .35) this.burst(t, .16, .012, 'bandpass', 420, 9, out);
+                else if (luck < .7) voices();
+                break;
+            default:
+                this.burst(t, 3.2, .035, 'bandpass', 480 + Math.random() * 300, 1.2, out);
+        }
+    }
+
+    /** One footfall. `effort` runs from a slow walk (0) to a sprint (1). */
+    step(ground: Ground, effort: number) {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('step', .12)) return;
+        const t = ctx.currentTime, vol = .02 + effort * .035, side = this.stage[Math.random() < .5 ? 1 : 3] ?? this.sfxBus!;
+        switch (ground) {
+            case 'snow':
+                this.burst(t, .16, vol, 'bandpass', 2300, .8, side);
+                this.burst(t + .04, .12, vol * .7, 'bandpass', 3600, 1.4, side);
+                break;
+            case 'wood':
+                this.tone(120, t, .09, vol * 1.4, 'sine', 70, side);
+                this.burst(t, .05, vol, 'bandpass', 700, 1.5, side);
+                break;
+            case 'metal':
+                this.tone(210, t, .16, vol * .8, 'triangle', 150, side);
+                this.burst(t, .05, vol, 'bandpass', 1900, 3, side);
+                break;
+            case 'earth':
+                this.burst(t, .1, vol * 1.3, 'lowpass', 480, .7, side);
+                this.burst(t + .03, .08, vol * .4, 'highpass', 2400, .6, side);
+                break;
+            default:
+                this.burst(t, .045, vol * 1.2, 'bandpass', 1300, 1.3, side);
+                this.burst(t + .05, .07, vol * .5, 'highpass', 2600, .7, side);
+        }
+    }
+
+    /** The roar of a fight at close quarters, from 0 (none) to 1 (both lines locked together). */
+    melee(era: BattleEra | undefined, level: number) {
+        const ctx = this.ctx;
+        if (!ctx || !this.noise || !this.sfxBus) return;
+        if (!this.clash) {
+            if (level < .02) return;
+            const src = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), gain = ctx.createGain(), sway = ctx.createOscillator(), depth = ctx.createGain();
+            src.buffer = this.noise;
+            src.loop = true;
+            filter.type = 'bandpass';
+            filter.Q.value = 1.1;
+            filter.frequency.value = era === 'medieval' || !era ? 620 : 300;
+            gain.gain.value = 0;
+            sway.frequency.value = .37;
+            depth.gain.value = 130;
+            sway.connect(depth).connect(filter.frequency);
+            src.connect(filter).connect(gain).connect(this.sfxBus);
+            src.start();
+            sway.start();
+            this.clash = { gain, filter };
+        }
+        this.clash.gain.gain.setTargetAtTime(this.muted ? 0 : level * (era === 'medieval' || !era ? .075 : .05), ctx.currentTime, level ? .5 : 1.4);
+        if (level < .02 && this.clash.gain.gain.value < .001) this.clash.gain.gain.value = 0;
+    }
+
+    /** A single war drum. */
+    drum(force: number) {
+        const ctx = this.ctx;
+        if (!ctx || this.muted) return;
+        const t = ctx.currentTime;
+        this.tone(92, t, .42, .1 + force * .12, 'sine', 44);
+        this.burst(t, .07, .05 * force, 'lowpass', 900, .7);
     }
 
     /** Far-off guns rumbling now and then over a battlefield. */
@@ -277,7 +409,7 @@ class SoundEngine {
     }
 
     // ── one-shots ───────────────────────────────────────────────────────────
-    private tone(freq: number, start: number, dur: number, vol: number, type: OscillatorType = 'sine', glideTo?: number) {
+    private tone(freq: number, start: number, dur: number, vol: number, type: OscillatorType = 'sine', glideTo?: number, out: AudioNode = this.sfxBus!) {
         const ctx = this.ctx!;
         const o = ctx.createOscillator();
         o.type = type;
@@ -287,12 +419,12 @@ class SoundEngine {
         g.gain.setValueAtTime(0.0001, start);
         g.gain.exponentialRampToValueAtTime(vol, start + 0.015);
         g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-        o.connect(g).connect(this.sfxBus!);
+        o.connect(g).connect(out);
         o.start(start);
         o.stop(start + dur + 0.05);
     }
 
-    private burst(start: number, dur: number, vol: number, type: BiquadFilterType, freq: number, q = 0.8) {
+    private burst(start: number, dur: number, vol: number, type: BiquadFilterType, freq: number, q = 0.8, out: AudioNode = this.sfxBus!) {
         const ctx = this.ctx!;
         const src = ctx.createBufferSource();
         src.buffer = this.noise;
@@ -304,16 +436,18 @@ class SoundEngine {
         const g = ctx.createGain();
         g.gain.setValueAtTime(vol, start);
         g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-        src.connect(f).connect(g).connect(this.sfxBus!);
+        src.connect(f).connect(g).connect(out);
         src.start(start, Math.random() * 1.5);
         src.stop(start + dur + 0.05);
     }
 
-    private boom(vol: number, cutoff: number) {
+    private boom(vol: number, cutoff: number, out: AudioNode = this.sfxBus!) {
         if (!this.ctx) return;
         const t = this.ctx.currentTime;
-        this.tone(70, t, 0.9, vol * 1.4, 'sine', 32);
-        this.burst(t, 1.2, vol, 'lowpass', cutoff, 0.5);
+        this.tone(70, t, 0.9, vol * 1.4, 'sine', 32, out);
+        this.burst(t, 1.2, vol, 'lowpass', cutoff, 0.5, out);
+        // the echo comes back from the hills
+        this.burst(t + .5, 1.9, vol * .22, 'lowpass', cutoff * .45, 0.4);
     }
 
     /** Throttle: no more than one of each cue per `gap` seconds. */
@@ -378,29 +512,32 @@ class SoundEngine {
     }
 
     /** Battle effects, fed with how many shots, heavy impacts and hits happened this frame. */
-    battle(era: BattleEra | undefined, shots: number, booms: number, hits: number) {
+    battle(era: BattleEra | undefined, shots: number, booms: number, hits: number, away = 60, side = 0) {
         const ctx = this.ctx;
         if (!ctx || this.muted) return;
         const t = ctx.currentTime;
+        // near shots are sharp and to one side, far ones dull and small
+        const near = Math.min(1.6, 70 / (24 + away)), dull = Math.min(1, .35 + near * .6);
+        const at = (spread: number) => this.stage[Math.max(0, Math.min(4, Math.round(2 + (side + (Math.random() - .5) * spread) * 2.4)))] ?? this.sfxBus!;
         if (shots > 0 && this.allow('shot', era === 'modern' || era === 'ww2' ? 0.07 : 0.11)) {
             const n = Math.min(3, shots);
             for (let i = 0; i < n; i++) {
-                const at = t + Math.random() * 0.08;
+                const when = t + Math.random() * 0.08;
                 if (era === 'medieval' || !era) {
-                    this.burst(at, 0.18, 0.025, 'bandpass', 2500, 3); // arrow hiss
+                    this.burst(when, 0.18, 0.025 * near, 'bandpass', 2500, 3, at(1.4)); // arrow hiss
                 } else if (era === 'musket') {
-                    this.burst(at, 0.35, 0.07, 'lowpass', 1600, 0.6); // musket crack + smoke
+                    this.burst(when, 0.35, 0.07 * near, 'lowpass', 1900 * dull, 0.6, at(1.4)); // musket crack + smoke
                 } else {
-                    this.burst(at, 0.12, 0.06, 'highpass', 900, 0.7); // rifle snap
+                    this.burst(when, 0.12, 0.06 * near, 'bandpass', 2600 * dull, 0.7, at(1.4)); // rifle snap
                 }
             }
         }
-        if (booms > 0 && this.allow('boom', 0.18)) this.boom(0.3, era === 'medieval' || !era ? 400 : 700);
+        if (booms > 0 && this.allow('boom', 0.18)) this.boom(0.3 * Math.min(1.1, .4 + near * .6), (era === 'medieval' || !era ? 400 : 700) * dull, at(2));
         if (hits > 0 && this.allow('hit', 0.16)) {
             if (era === 'medieval' || !era) {
-                this.tone(1800 + Math.random() * 600, t, 0.12, 0.025, 'square'); // steel on steel
+                this.tone(1800 + Math.random() * 600, t, 0.12, 0.022 * near, 'square', undefined, at(1.2)); // steel on steel
             } else {
-                this.burst(t, 0.08, 0.03, 'bandpass', 600, 1);
+                this.burst(t, 0.08, 0.03 * near, 'bandpass', 600, 1, at(1.2));
             }
         }
     }

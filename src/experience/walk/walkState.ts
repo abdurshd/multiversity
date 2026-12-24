@@ -9,6 +9,11 @@ export const walker = {
     /** Hotspot to open on arrival at the goal. */
     goalHotspot: null as string | null,
     active: false,
+    /** Where the figure faces, and how fast it goes: 1 walking, up to 1.75 running. */
+    heading: 0,
+    pace: 0,
+    /** Run to the clicked place. */
+    hurry: false,
 };
 
 interface WalkHud {
@@ -31,7 +36,8 @@ export const useWalkHud = create<WalkHud>((set) => ({
 }));
 
 /** Send the player to a hotspot; it opens when they arrive. */
-export function walkTo(x: number, z: number, hotspotId?: string) {
+export function walkTo(x: number, z: number, hotspotId?: string, hurry = false) {
+    walker.hurry = hurry;
     walker.goal = new THREE.Vector3(x, 0, z);
     walker.goalHotspot = hotspotId ?? null;
 }

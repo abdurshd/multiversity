@@ -91,7 +91,7 @@ function muster(config: BattleConfig, sim: BattleState, compact: boolean) {
     return { men, horses, posts };
 }
 
-const MOVES: ClipName[] = ['breathe', 'aim', 'fire', 'reload', 'march', 'charge', 'run', 'thrust', 'draw', 'crouch', 'fall', 'fall2'];
+const MOVES: ClipName[] = ['breathe', 'aim', 'fire', 'reload', 'march', 'charge', 'run', 'thrust', 'draw', 'crouch', 'fall', 'fall2', 'cheer'];
 const RIDES: ClipName[] = ['ride', 'ride-charge'];
 const GAITS: ClipName[] = ['walk', 'run'];
 /** The riders' crowd moves the horses. */
@@ -134,6 +134,12 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
             const [aside, behind] = (modern ? LOOSE : FILE)[k];
             const sin = Math.sin(u.heading), cos = Math.cos(u.heading);
             let x = u.x + cos * aside - sin * behind + (luck - .5) * (modern ? 1.3 : .22), z = u.z - sin * aside - cos * behind + (noise(i + 5) - .5) * (modern ? 1.3 : .22);
+            if (u.state !== 'dead' && k < 2) {
+                // a blow throws the man back a step, his own carries him forward
+                const hurt = t - u.lastHit, struck = t - u.lastAttack, near = post.type !== 'archer' && !(firearms && post.type === 'infantry');
+                const lean = (hurt < .4 ? (hurt / .4 - 1) * .95 : 0) + (near && struck < .45 ? Math.sin(struck / .45 * Math.PI) * .8 : 0);
+                x += sin * lean; z += cos * lean;
+            }
             // walk round the tanks
             for (const tank of yard.values()) {
                 const dx = x - tank.x, dz = z - tank.z, gap = Math.hypot(dx, dz), room = 3.3;
@@ -195,6 +201,8 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                     if (c < .7) { clip = 'fire'; exact = c; }
                     else clip = !modern && c < 3.4 ? 'reload' : 'aim';
                 }
+            } else if (sim.outcome && u.state === 'hold') {
+                clip = luck < .72 ? 'cheer' : 'breathe'; rate = .85 + luck * .4;
             } else if (u.state === 'hold' && t > 0) {
                 clip = post.type === 'archer' && modern ? 'crouch' : firearms ? modern && luck < .45 ? 'crouch' : 'aim' : 'breathe';
             } else if (post.type === 'archer' && modern && u.state === 'hold') clip = 'crouch';
