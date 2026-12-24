@@ -2,9 +2,9 @@ import { buildCampTent } from './helix/capital';
 import { Many, type Spot } from './helix/Many';
 import { Towers } from './helix/Towers';
 import { buildCanopy, buildMast, buildPavilion, buildRotor, buildSeawall } from './future/lagos';
+import { buildRuins } from './future/ruin';
 import { Model } from './Model';
 import { Mood } from '../look/Mood';
-import { Quarter, type Plot } from '../look/Quarter';
 import { MushroomCloud } from './coldwar/Blast';
 import { Lagoon } from './places/Lagoon';
 /* Future Earth worlds: the Lagos summit behind the seawall (2100), Olympus Station on Mars
@@ -72,29 +72,17 @@ const TOWERS: [number, number][] = [[-70, -30], [-92, 0], [-64, 30], [-110, -40]
 const GARDEN_CITY = (() => { const random = mulberry32(101); return TOWERS.map(([x, z]): [number, number, number, number] => [x, z, 17 + random() * 9, 56 + random() * 74]); })();
 
 /** What a fire has left of the towers. */
+const FALLEN = (() => { const random = mulberry32(101); return TOWERS.map(([x, z]): [number, number, number, number] => [x, z, 15 + random() * 8, 44 + random() * 60]); })();
+const ruins = () => buildRuins(FALLEN);
+
 function Ruins() {
-    const { plots, trim } = useMemo(() => {
-        const random = mulberry32(101), plots: Plot[] = [], trim: Placement[] = [];
-        for (const [x, z] of TOWERS) {
-            const h = 40 + random() * 60, w = 12 + random() * 8;
-            {
-                // each tower has broken into quarters of different heights, with bent steel above
-                for (const [a, c] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-                    const high = h * (.3 + random() * .62);
-                    plots.push({ x: x + a * w / 4, z: z + c * w / 4, wide: w / 2, deep: w / 2, high });
-                    for (let i = 0; i < 3; i++) trim.push(b(x + a * w / 4 + (random() - .5) * w * .4, high + 1.6, z + c * w / 4 + (random() - .5) * w * .4, .28, 5 + random() * 5, .28, '#2b2725', [(random() - .5) * .9, 0, (random() - .5) * .9]));
-                }
-                for (let i = 0; i < 9; i++) trim.push(b(x + (random() - .5) * w * 2, .6, z + (random() - .5) * w * 2, 1.5 + random() * 3, 1 + random() * 1.6, 1.5 + random() * 3, random() > .5 ? '#4a443f' : '#3a3634', [random(), random() * 3, random()]));
-            }
-        }
-        return { plots, trim };
-    }, []);
     return <>
-        <Quarter plots={plots} style="tower" soot={.8} />
-        <InstancedBoxes shadow items={trim} />
+        <Model build={ruins} roughness={.94} metalness={.02} />
         {[[-92, 0], [74, -34], [-40, -120]].map(([x, z]) => <SmokeColumn key={x} at={[x, 30, z]} height={60} color="#2a2624" spread={2} />)}
     </>;
 }
+/** In the battle the ground on the camera's side of the field is open. */
+const FAR_SIDE = GARDEN_CITY.filter(([, z]) => z < -25);
 
 const MASTS: Spot[] = [-120, -70, 70, 120].map(x => ({ at: [x, 22, -66] }));
 function Turbines() {
@@ -275,7 +263,7 @@ export function Earth2100() {
             <SeaWindow silent={silent} />
             {!silent && !battle && <Lagoon/>}
             <Sea color={silent ? '#3a4a4a' : '#2a6a8a'} y={18} z={-380} size={900} depth={620} rough={silent} />
-            {silent ? <Ruins /> : <Towers spots={GARDEN_CITY} seed={12} metre={1.5} green lit={battle} frame="#e6ebe8" />}
+            {silent ? <Ruins /> : <Towers spots={battle ? FAR_SIDE : GARDEN_CITY} seed={12} metre={1.5} green lit={battle} frame="#e6ebe8" />}
             {!silent && <Turbines />}
             {/* the silo field the general wants to use */}
             <InstancedBoxes shadow items={[-30, -10, 10, 30].flatMap((x) => [b(x, 0.3, -50, 9, 0.6, 9, '#8a8a84'), b(x + 3.4, 1.2, -50, 1, 1.8, 1, '#c8432a')])} />

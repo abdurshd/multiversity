@@ -71,15 +71,16 @@ const SEATS: Place[] = [
     ...[-1, 1].flatMap(s => [0, 1, 2].flatMap(r => [0, 1, 2, 3, 4].map((k): Place => ({ at: [s * (5.6 + k * 2.4), 0, -9.4 + r * 3.1], turn: Math.PI - s * .16 })))),
 ];
 const PLACED: Member[] = [
-    { kind: 'officer', position: [-6.6, 0, AT - 2.1], facing: 0, tint: UN, clip: 'desk', phase: 1 }, { kind: 'officer', position: [6.6, 0, AT - 2.1], facing: 0, tint: NORTH, clip: 'desk', phase: 4 },
+    { kind: 'general', position: [-6.6, 0, AT - 2.1], facing: 0, tint: UN, clip: 'desk', phase: 1 }, { kind: 'general', position: [6.6, 0, AT - 2.1], facing: 0, tint: NORTH, clip: 'desk', phase: 4 },
     // aides who carry the copies from one side to the other
-    { kind: 'officer', position: [-9.4, 0, AT - 1.2], facing: 1.2, tint: UN, clip: 'look', phase: 2 }, { kind: 'officer', position: [-3.6, 0, AT - 2.6], facing: -.9, tint: '#6f7a86', clip: 'nod', phase: 3 },
-    { kind: 'officer', position: [9.5, 0, AT - 1.2], facing: -1.2, tint: CHINA, clip: 'look', phase: 5 }, { kind: 'officer', position: [3.7, 0, AT - 2.7], facing: .9, tint: NORTH, clip: 'listen', phase: 7 },
+    { kind: 'general', position: [-9.4, 0, AT - 1.2], facing: 1.2, tint: UN, clip: 'look', phase: 2 }, { kind: 'general', position: [-3.6, 0, AT - 2.6], facing: -.9, tint: '#6f7a86', clip: 'nod', phase: 3 },
+    { kind: 'general', position: [9.5, 0, AT - 1.2], facing: -1.2, tint: CHINA, clip: 'look', phase: 5 }, { kind: 'general', position: [3.7, 0, AT - 2.7], facing: .9, tint: NORTH, clip: 'listen', phase: 7 },
     // photographers and interpreters along the walls
     ...[-1, 1].flatMap(s => [0, 1, 2, 3].map((i): Member => ({ kind: PRESS_KINDS[(i * 3 + (s > 0 ? 1 : 0)) % 7], position: [s * (17.2 + i % 2 * 1.5), 0, -19.6 + i * 2.9], facing: s * -1.2, tint: SUITS[(i + (s > 0 ? 3 : 0)) % 6], clip: i % 2 ? 'look' : 'wait', phase: i * 2 + s }))),
-    ...SEATS.slice(2).map(({ at, turn }, i): Member => ({ kind: i % 5 === 3 ? 'suit-man' : 'officer', position: at, facing: turn, tint: at[0] < 0 ? [UN, '#6f7a86', '#87815f'][i % 3] : [NORTH, CHINA][i % 2], clip: 'sit', phase: i * 1.7 })),
+    ...SEATS.slice(2).map(({ at, turn }, i): Member => ({ kind: i % 5 === 3 ? 'suit-man' : 'general', position: at, facing: turn, tint: at[0] < 0 ? [UN, '#6f7a86', '#87815f'][i % 3] : [NORTH, CHINA][i % 2], clip: 'sit', phase: i * 1.7 })),
 ];
 const SHEETS: Spot[] = SIGNERS.map(x => ({ at: [x, .772 * M, AT + .1], turn: Math.PI, size: M })), BUNDLES: Spot[] = [{ at: [-8.7, .772 * M, AT - .3], turn: .3, size: M }, { at: [8.8, .772 * M, AT - .2], turn: -.2, size: M }], WATER: Spot[] = [{ at: [-4.6, .772 * M, AT], size: M }, { at: [4.7, .772 * M, AT], size: M }];
+const RAISED = .9;
 const LAMPS: Vec3[] = [[-7, 9.2, -12], [7, 9.2, -12], [-7, 9.2, -1], [7, 9.2, -1]];
 
 function Inside() {
@@ -89,7 +90,9 @@ function Inside() {
         return [buildTruceRoom(), buildTrucePanes(), wood, day] as const;
     }, []);
     useEffect(() => () => { room.dispose(); panes.dispose(); wood.dispose(); day.dispose(); }, [room, panes, wood, day]);
-    return <>
+    // the floor stands on blocks, clear of the grass
+    return <group position={[0, RAISED, 0]}>
+        <mesh position={[0, -.35, -6]}><boxGeometry args={[ROOM.wide * M, .4, 40]} /><meshStandardMaterial color="#4a3825" roughness={1} /></mesh>
         <group scale={M}><mesh geometry={room} material={wood} receiveShadow /><mesh geometry={panes} material={day} /></group>
         {SIGNERS.map(x => <Model key={x} build={deskGreen} position={[x, 0, AT]} scale={M} {...plain} />)}
         <Model build={deskMiddle} position={[0, 0, AT - 2.4]} scale={M} {...plain} /><Model build={buildCopies} position={[0, 0, AT - 2.4]} scale={M} {...plain} />
@@ -102,10 +105,10 @@ function Inside() {
             <mesh position-y={-.18}><sphereGeometry args={[.27, 14, 10]} /><meshBasicMaterial color="#ffe9bd" /></mesh>
             <mesh position-y={1.3}><cylinderGeometry args={[.03, .03, 2.2, 6]} /><meshStandardMaterial color="#26241f" /></mesh>
         </group>)}
-        <pointLight position={[0, 9, -9]} intensity={120} distance={44} color="#ffe6bd" />
+        <pointLight position={[0, 7.4, -6.5]} intensity={70} distance={40} color="#ffe6bd" />
         <directionalLight position={[-14, 12, -30]} intensity={1.1} color="#e6f1f8" />
         <hemisphereLight args={['#f3ecd8', '#7c6445', .9]} />
-    </>;
+    </group>;
 }
 
 export function Truce({ interior }: { interior: boolean }) {

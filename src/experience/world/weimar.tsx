@@ -1,3 +1,4 @@
+import { StudyDay } from './europe/StudyDay';
 import { Chairs, Table, type Place } from './Furniture';
 import { Model } from './Model';
 import { buildBankerLamp, buildDoors } from './joinery';
@@ -223,15 +224,11 @@ const STUDY: Place[] = [{ at: [0, 0.2, -9.2] }, { at: [-13, 0.2, 3.5], turn: 1.9
 
 function PresidentStudy() {
     const look = useMemo(studyLook, []);
-    const desk = useMemo(() => [
-        b(-2, 3.72, -3.4, 2.4, 0.08, 1.7, '#ece2cc', [0, 0.2, 0]),
-        b(1.4, 3.72, -3, 2.1, 0.08, 1.5, '#e4d7b8', [0, -0.1, 0]),
-        b(4.8, 3.95, -5.4, 0.4, 0.6, 0.4, '#2b2a28'),
-    ], []);
     return (
         <group>
             <Room width={46} depth={30} height={24} look={look} back={[STUDY_WINDOW]} />
-            <Wood trees={PARK} shadow />
+            <StudyDay />
+            <Chandelier at={[0, 24, 3]} scale={5} />
             <Sash at={[0, STUDY_WINDOW.y, -15]} w={STUDY_WINDOW.w} h={STUDY_WINDOW.h} cols={4} rows={6} frame="#e6dcc4" />
             <Drapes at={[0, 3.4, -14.7]} w={STUDY_WINDOW.w} h={16.2} cloth="#74302a" />
             <Bookcase at={[-21.9, .2, -5.6]} turn={Math.PI / 2} w={14} h={15.5} seed={2} />
@@ -240,7 +237,6 @@ function PresidentStudy() {
             <Model build={oakDoors} position={[-23, .2, 9]} rotation={[0, Math.PI / 2, 0]} scale={4.6} roughness={.45} metalness={.05} grain="none" />
             <Painting at={[-11.4, 13, -14.7]} size={[6, 6.6]} seed={6} />
             <Painting at={[11.4, 13, -14.7]} size={[6, 6.6]} seed={11} />
-            <Batch items={desk} shadow />
             <Table at={[0, 0.2, -4]} long={13} deep={6.2} high={3.48} legs="drawers" wood="#4f3424" inset="#33473a" scale={4.5} />
             <Chairs style="leather" cloth="#5a2a24" frame="#3a2418" scale={4.4} places={STUDY} />
             <Model build={buildBankerLamp} position={[4.6, 3.7, -4.6]} rotation={[0, Math.PI, 0]} scale={5} roughness={0.35} metalness={0.2} grain="none" />

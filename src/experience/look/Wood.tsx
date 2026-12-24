@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Color, InstancedMesh, Object3D } from 'three';
-import { barkMaterial, growTree, leafMaterial, wind, type Species } from './foliage';
+import { SNOWED, barkMaterial, growTree, leafMaterial, wind, type Species } from './foliage';
 
 export interface Planted {
     at: readonly [number, number, number];
@@ -20,7 +20,7 @@ const AIRY = { airy: true, wood: true };
 const LEAF: Record<Species, string> = {
     oak: '#66743f', linden: '#728046', poplar: '#6d7c42', cypress: '#3f5a38', pine: '#4d6640', spruce: '#3c5a44', palm: '#7d9446', bare: '#ffffff', bush: '#667a3c',
 };
-const VARIANTS = 3;
+const VARIANTS = 3, FROST = new Color(1.75, 1.18, 2.3);
 
 /** Woods, orchards and avenues. Every species and variant is one draw call for wood and one for leaves. */
 export function Wood({ trees, far = false, shadow = !far }: { trees: Planted[]; far?: boolean; shadow?: boolean }) {
@@ -49,7 +49,10 @@ export function Wood({ trees, far = false, shadow = !far }: { trees: Planted[]; 
                 wood.setMatrixAt(i, spot.matrix);
                 wood.setColorAt(i, colour.set(tree.bark ?? '#6a5746').offsetHSL(0, 0, (k - .5) * .06));
                 leaves?.setMatrixAt(i, spot.matrix);
-                leaves?.setColorAt(i, colour.set(tree.leaf ?? LEAF[species]).multiplyScalar(1.15).offsetHSL((h - .5) * .035, (k - .5) * .1, (k - .5) * .07));
+                colour.set(tree.leaf ?? LEAF[species]).multiplyScalar(1.15).offsetHSL((h - .5) * .035, (k - .5) * .1, (k - .5) * .07);
+                // snow takes the green out of the sheet
+                if (tree.leaf && SNOWED.includes(tree.leaf)) colour.multiply(FROST);
+                leaves?.setColorAt(i, colour);
             });
             return [wood, leaves].flatMap(mesh => {
                 if (!mesh) return [];

@@ -9,6 +9,7 @@ import { buildBrandenburg } from './europe/palaces';
 import { buildTempelhof, LIMESTONE_SLABS } from './landmarks';
 import { Wood, type Planted } from '../look/Wood';
 import { BriefingFiles } from './places/BriefingFiles';
+import { ExComm } from './coldwar/ExComm';
 import { Graffiti } from './coldwar/Graffiti';
 import { buildHofdi } from './coldwar/hofdi';
 import { buildBarrier, buildBoulders, buildBroadcastVan, buildCrowdRail, buildMissileTent, buildNet, buildSandbags, buildTanker, buildTvCamera, buildWatchtower, buildWire } from './coldwar/machines';
@@ -23,7 +24,6 @@ import * as THREE from 'three';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
 import { Grove, Surface } from './greatwar/scenery';
-import { PeriodFigure } from './greatwar/people';
 import { TankProp } from './ww2';
 import { Mood } from '../look/Mood';
 import { Sea } from '../look/Sea';
@@ -313,7 +313,7 @@ function ConferenceTable({ cloth }: { cloth?: string }) {
         <group>
             <Table at={[0, 0, -1]} long={28} deep={8.4} high={3.3} legs="pedestal" wood="#4e2f20" inset={cloth} scale={4.3} />
             <Chairs style="leather" cloth="#3a2a22" frame="#2c1d15" scale={4} places={COUNCIL} />
-            <InstancedBoxes items={PAPERS} />
+            {cloth && <InstancedBoxes items={PAPERS} />}
         </group>
     );
 }
@@ -366,10 +366,8 @@ function CabinetRoom({ kremlin }: { kremlin: boolean }) {
                     <BriefingBoard at={[-14, 0, -12]} heading={0.45} kind="photos" />
                     <BriefingFiles />
                     <BriefingBoard at={[14, 0, -12]} heading={-0.45} kind="range" />
-                    <PeriodFigure at={[-8, 0, 3]} wardrobe="soldier" coat="#4a5a3a" facing={Math.PI} scale={4.5} pose="seated" />
-                    <PeriodFigure at={[-12, 0, 3]} wardrobe="soldier" coat="#2c3a52" facing={Math.PI} scale={4.5} pose="seated" />
-                    <PeriodFigure at={[6, 0, 3]} wardrobe="diplomat" coat="#2f3338" facing={Math.PI} scale={4.5} pose="seated" />
-                    <PeriodFigure at={[10, 0, -5]} wardrobe="diplomat" coat="#3a3d42" facing={0} scale={4.5} pose="seated" />
+                    <ExComm />
+                    <Painting at={[-7, 10.6, -17.7]} size={[4.2, 5.4]} seed={5} /><Painting at={[7, 10.6, -17.7]} size={[4.2, 5.4]} seed={9} />
                 </>}
             <pointLight position={[0, 13, 4]} intensity={90} distance={46} color="#ffe6c0" />
             <hemisphereLight args={['#fff4e2', '#6a553f', 0.6]} />

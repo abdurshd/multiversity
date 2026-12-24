@@ -1,3 +1,4 @@
+import { buildCampusGate, buildCampusGateLight } from './helix/gate';
 import { Building } from './Building';
 import { buildBench, buildCampTent, buildClinic, buildParliament } from './helix/capital';
 import { Many, type Spot } from './helix/Many';
@@ -209,6 +210,8 @@ function GrowthBoard() {
     );
 }
 
+const GATE: Spot[] = [{ at: [0, .04, 58], size: 3.4 }];
+
 export function HelixCampus() {
     const paving = useMemo(() => pavingTexture([14, 14]), []);
     const lamps = useMemo<Vec3[]>(() => [[-8, 0, 40], [8, 0, 40], [-8, 0, 16], [8, 0, 16], [-8, 0, -30], [8, 0, -30], [-30, 0, -6]], []);
@@ -218,11 +221,6 @@ export function HelixCampus() {
         b(0, 22.6, -53, 88, 1.2, 27, '#2b3541'),
         b(0, 9.4, -37, 16, 0.6, 6.4, '#2b3541'), b(-7.4, 4.6, -34.4, 0.6, 9.2, 0.6, '#3a4654'), b(7.4, 4.6, -34.4, 0.6, 9.2, 0.6, '#3a4654'),
         b(34, 30, -84, 12, 60, 12, '#131a22'),
-        // gate and fence on the road side
-        b(-11, 3.4, 58, 1.6, 6.8, 1.6, '#2b3541'), b(11, 3.4, 58, 1.6, 6.8, 1.6, '#2b3541'),
-        b(-42, 2.2, 58, 60, 0.3, 0.3, '#2b3541'), b(42, 2.2, 58, 60, 0.3, 0.3, '#2b3541'),
-        b(-42, 3.6, 58, 60, 0.3, 0.3, '#2b3541'), b(42, 3.6, 58, 60, 0.3, 0.3, '#2b3541'),
-        ...Array.from({ length: 22 }, (_, i) => b((i < 11 ? -14 - i * 5.6 : 14 + (i - 11) * 5.6), 2, 58, 0.3, 4, 0.3, '#2b3541')),
         // plinths of the two memorials
         b(-20, 0.6, 6, 5.4, 1.2, 5.4, '#39424d'), b(20, 0.6, 6, 5.4, 1.2, 5.4, '#39424d'),
         // pools beside the path
@@ -258,6 +256,8 @@ export function HelixCampus() {
                 </mesh>
             ))}
             <Sign text="HELIX LABS" at={[0, 18.6, -39.7]} width={30} height={3.4} color="#eaf8ff" />
+            <Many build={buildCampusGate} spots={GATE} roughness={.42} metalness={.4} grain="none" /><Many build={buildCampusGateLight} spots={GATE} glow={1.9} shadow={false} />
+            <pointLight position={[19, 7.6, 51]} intensity={60} distance={26} color="#ffdcae" />
             <GrowthBoard />
             <Lattice/>
             <Lamps lit points={lamps} height={7.5} color="#39424d" />

@@ -127,7 +127,7 @@ HEROES = {
     'neithardt': dict(avatar='Male_Adult_14', garment='robe', beard=dict(style='goatee', color='#8f887c'), sash=False, materials=dict(cloth='#17181b', trim='#e9e4d6', sash='#17181b')),
     'reporter': dict(avatar='Male_Adult_07', garment='labcoat', shell=True, vest=.06, hat='fedora', dye={'thigh+calf': '#3d3329'}, held=['book'], materials=dict(cloth='#5a4a3a', hat='#4a3d30', hat2='#2b231b')),
     'layjudge': dict(avatar='Business_Male_04', garment='frock', cravat='bow', **uniform('#2f3136'), materials=dict(cloth='#2f3136', linen='#e9e4d8')),
-    'hindenburg': dict(avatar='Security_Male_01', cap=.05, garment='frock', shell=True, vest=.06, cravat=True, hair=dict(offset=.005), beard=dict(style='whiskers', color='#cfcac0'), dye={'torso': '#e8e3d7', 'thigh+calf': '#2a2b2e'}, materials=dict(cloth='#2d2f33', linen='#efe9dd', hair='#cfcac0')),
+    'hindenburg': dict(avatar='Business_Male_07', garment='frock', shell=True, vest=.07, cravat=True, hair=dict(offset=.005), beard=dict(style='moustache', color='#cfcac0'), dye={'torso': '#e8e3d7', 'thigh+calf': '#2a2b2e'}, materials=dict(cloth='#2d2f33', linen='#efe9dd', hair='#cfcac0')),
     'papen': dict(avatar='Male_Adult_03', garment='frock', cravat='bow', beard=dict(style='moustache', color='#7d766b'), **suit('#33302d', '#4a4640'), materials=dict(cloth='#33302d', linen='#d9d3c6')),
     'schleicher': dict(avatar='Pilot_Male_02', garment='tunic', stand=True, cap=.055, hat='peaked-cap', boots='#171412', **uniform('#62664f', '#55594a'), materials=dict(cloth='#62664f', hat='#5d6150', hat2='#33402f', trim='#33402f')),
     'stresemann': dict(avatar='Business_Male_04', garment='frock', cravat='bow', **uniform('#26272b', '#3a3b40'), materials=dict(cloth='#26272b', linen='#8c8f98')),
@@ -280,6 +280,8 @@ CROWD.update({
     'pva': dict(avatar='Business_Male_02', garment='tunic', shell=True, stand=True, belt=True, bottom=.2, sleeve=.03, folds=30, straps='single', hat='padded-cap', buttons=[0], rows=5, dye={'thigh+calf': '#cfc8b6', 'foot': '#3b3a34'}, tint=1, tinted=('thigh', 'calf'), held=['rifle'], dyed=('cloth', 'hat'), materials=dict(cloth='#d8d2c6', hat='#d8d2c6', fur='#5d4c39', strap='#b7aa88', leather='#4a3a2a', gold='#6a5a40')),
     # a staff officer of the forties and fifties, for every army: the tint gives the cloth of cap, coat and trousers
     'officer': dict(avatar='Pilot_Male_02', garment='tunic', shell=True, belt=True, cap=.055, hat='peaked-cap', buttons=[0], rows=4, dye={'thigh+calf': '#cfc8b6', 'foot': '#1b1815'}, tint=1, tinted=('thigh', 'calf'), dyed=('cloth', 'hat'), materials=dict(cloth='#d8d2c6', hat='#d8d2c6', hat2='#1f1b18')),
+    # the same bareheaded, for rooms
+    'general': dict(avatar='Business_Male_01', garment='tunic', shell=True, belt=True, buttons=[0], rows=4, dye={'thigh+calf': '#cfc8b6', 'foot': '#1b1815'}, tint=1, tinted=('thigh', 'calf'), dyed=('cloth',), materials=dict(cloth='#d8d2c6')),
     'future-man': dict(avatar='Business_Male_05', garment='tunic', shell=True, stand=True, belt=True, dye={'thigh+calf': '#c9d2da'}, materials=dict(cloth='#e6ebef', trim='#7fe0ff', leather='#3a4a5a')),
     'future-woman': dict(avatar='Female_Adult_14', garment='tunic', shell=True, stand=True, belt=True, dye={'thigh+calf': '#c9d2da'}, materials=dict(cloth='#e6ebef', trim='#7fe0ff', leather='#3a4a5a')),
 })

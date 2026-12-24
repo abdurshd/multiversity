@@ -75,3 +75,12 @@ export function buildNewsreel() {
     out.push(piece(box(.05, .05, .2), dark, [.12, 1.62, -.02]), cord([[-.09, 1.52, -.05], [-.15, 1.52, -.05], [-.16, 1.44, -.05]], .008, '#8f9699', 10));
     return join(out);
 }
+
+/** A table lamp with a turned foot and a cloth shade. */
+export function buildShadeLamp(foot = '#8a6b3c') {
+    return join([
+        piece(pipe(.075, .02, .085, 20), foot, [0, .01, 0]), piece(new SphereGeometry(.07, 18, 12), foot, [0, .11, 0], [0, 0, 0], [1, 1.25, 1]), piece(pipe(.012, .22, .018, 10), foot, [0, .27, 0]),
+        piece(new CylinderGeometry(.11, .185, .22, 28, 1, true), '#fff0d0', [0, .44, 0]), piece(new CylinderGeometry(.107, .182, .218, 28, 1, true).scale(-1, 1, 1), '#fff6df', [0, .44, 0]),
+        piece(new TorusGeometry(.185, .004, 5, 28), '#c9a96a', [0, .33, 0], AHEAD), piece(new TorusGeometry(.11, .004, 5, 28), '#c9a96a', [0, .55, 0], AHEAD),
+    ]);
+}
