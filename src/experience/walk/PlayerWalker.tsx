@@ -291,8 +291,10 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 nearId = hotspot.id;
             }
         }
-        // whatever lies closer to hand comes first; with full hands, whoever waits for the thing
-        const found = open || !beat.deeds ? null : actNear(openActs(beat.deeds, state.flags, load), [position.x, position.z], load ? arm : Math.min(arm, best));
+        // what the player was sent for or is busy with comes first, then whatever lies closest to hand; with full hands, whoever waits for the thing
+        const acts = open || !beat.deeds ? [] : openActs(beat.deeds, state.flags, load), here: FieldPoint = [position.x, position.z];
+        const meant = acts.filter(a => actKey(a) === (work.on ?? walker.goalAct));
+        const found = actNear(meant, here, arm) ?? actNear(acts, here, load ? arm : Math.min(arm, best));
         if (actKey(found) !== actKey(act)) useDeeds.setState({ near: found });
         useWalkHud.getState().setNear(open || found ? null : nearId);
         if (work.on && work.on !== actKey(found)) stopWork(true);
