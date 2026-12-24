@@ -36,6 +36,7 @@ import { Model } from './Model';
 import { Puddles } from './Puddles';
 import { Dispatch, PlanningRoom, StoneFrontage, StreetDetail } from './ww2/sets';
 import { Portrait } from './ww2/portraits';
+export { Harbour1940 } from './ww2/Harbour';
 export { Sudeten1938 } from './ww2/Sudeten';
 import { Batteries, FirstWave, Obstacles } from './ww2/Beach';
 import { buildAckAck } from './ww2/blitzKit';

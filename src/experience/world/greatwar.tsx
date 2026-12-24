@@ -101,6 +101,7 @@ export function Facade({ position, rotation = 0, width, height, depth = 10, colo
 
 // ─── Sarajevo, 28 June 1914 ─────────────────────────────────────────────────
 export { SarajevoStreet as Sarajevo1914 } from './greatwar/sarajevo';
+export { Konopiste } from './greatwar/Konopiste';
 export { BerlinSet as Berlin1914 } from './greatwar/berlin';
 
 export { MarneSet as Marne1914 } from './greatwar/marne';

@@ -75,6 +75,8 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     'fords-theatre': { film: 'candle' },
     // ── The Great War
     'sarajevo-1914': { top: '#2f75b8', horizon: '#dfe1cf', cover: .16, clouds: 'puffs', key: 1.16, air: .8, film: 'summer' },
+    'konopiste-1914': { top: '#3a78b6', horizon: '#e4dcbc', sun: '#ffe4b0', cover: .28, clouds: 'puffs', key: 1.14, film: 'summer' },
+    'konopiste-1916': { top: '#6b7f9c', horizon: '#d3d4d8', sun: '#ffe3c2', cover: .5, clouds: 'bank', haze: .0024, film: 'winter' },
     'berlin-1914': { top: '#5d8ab4', horizon: '#dbd8c8', cover: .44, clouds: 'towers', film: 'sepia' },
     'paris-1914': { top: '#5f7f9f', horizon: '#dcc8a4', sun: '#ffd9a0', cover: .4, clouds: 'mackerel', haze: .0014, film: 'sepia' },
     'marne-1914': { top: '#4d86ba', horizon: '#e4d9ae', sun: '#ffe2a6', cover: .3, clouds: 'towers', key: 1.14, haze: .0016, film: 'sepia' },
@@ -83,6 +85,8 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     'washington-1917': { top: '#4f8ac6', horizon: '#dde4e0', cover: .3, clouds: 'puffs', key: 1.1, air: .84, film: 'sepia' },
     // ── The Second World War
     'london-1940': { cover: .58, clouds: 'bank', haze: .002, film: 'grey' },
+    'harwich-1940': { cover: .86, clouds: 'bank', haze: .0036, film: 'storm' },
+    'scapa-1941': { cover: .7, clouds: 'towers', haze: .0018, film: 'grey' },
     'sudeten-1938': { clouds: 'bank', haze: .002, film: 'grey' },
     'midway-1942': { top: '#2868b4', horizon: '#d8e4e6', cover: .34, clouds: 'towers', key: 1.12, film: 'kodak' },
     'el-alamein': { clouds: 'streaks', high: .3, key: 1.1, film: 'dust' },

@@ -14,6 +14,7 @@ import { Batch, type Placement } from '../greatwar/scenery';
 import type { House } from '../houseKit';
 import { Houses } from '../Houses';
 import { Model } from '../Model';
+import { join, piece } from '../../battle/machines';
 import { mulberry32 } from '../parts';
 import { groundNoise } from '../textures';
 import { buildApron, buildHedgehog, buildLorry, buildSkoda, buildStores } from './army';
@@ -115,9 +116,27 @@ function Garrison({ mood }: { mood: 'ready' | 'glad' | 'beaten' }) {
     return <Crowd members={men} metre={M} />;
 }
 
+const at = (x: number, z: number, y = 0): Vec3 => [x, rise(x, z) + y, z];
+/** The night of the white towel: a prisoner by the fire, soup, a field telephone, and an officer from the other side. */
+const TRUCE: Member[] = [
+    { kind: 'stahlhelm', position: at(9.6, 64.4), facing: -2.4, clip: 'sit', phase: 1, tint: '#6f7674' }, { kind: 'adrian', position: at(12.2, 65.4), facing: -2.2, clip: 'wait', phase: 2, tint: '#6f7b52' },
+    { kind: 'officer', position: at(.4, 55.6), facing: .35, clip: 'breathe', phase: 1, tint: '#69706c' }, { kind: 'stahlhelm', position: at(-1.8, 53.4), facing: .2, clip: 'wait', phase: 3, tint: '#6f7674' },
+    { kind: 'adrian', position: at(17.6, 61.6), facing: -1.9, clip: 'listen', phase: 4, tint: '#67734c' }, { kind: 'adrian', position: at(-11.8, 62.6), facing: -1.2, clip: 'crouch', phase: 2, tint: '#788359' }, { kind: 'adrian', position: at(4.2, 60), facing: -2.7, clip: 'aim', phase: 5, tint: '#6f7b52' },
+];
+const TABLE: Member[] = [
+    { kind: 'general', position: [-3.4, .2, -5.4], facing: .2, clip: 'think', phase: 1, tint: '#6c736f' }, { kind: 'officer', position: [-.6, .2, -5.8], facing: 0, clip: 'present', phase: 3, tint: '#646c68' }, { kind: 'officer', position: [2.2, .2, -5.4], facing: -.2, clip: 'wait', phase: 5, tint: '#6c736f' },
+    { kind: 'suit-elder', position: [-6.8, .2, .4], facing: 1.4, clip: 'listen', phase: 2, tint: '#44464c' }, { kind: 'suit-man', position: [-6.6, .2, 2.8], facing: 1.7, clip: 'talk', phase: 4, tint: '#4d4a46' }, { kind: 'officer', position: [6.8, .2, -.4], facing: -1.5, clip: 'look', phase: 1, tint: '#7c7350' }, { kind: 'suit-hat', position: [6.6, .2, 2.4], facing: -1.7, clip: 'think', phase: 6, tint: '#4a4f58' },
+];
+/** Two metres of hazel stick with a barrack towel tied to it. */
+const towel = () => join([piece(new THREE.CylinderGeometry(.014, .02, 2, 7), '#6d5438', [0, 1, 0]), ...Array.from({ length: 7 }, (_, i) => piece(new THREE.BoxGeometry(.13, .56 - i * .02, .012), i % 2 ? '#f0ece0' : '#dedacb', [.07 + i * .115, 1.68 - i * .035, Math.sin(i * 1.3) * .045], [0, Math.cos(i * 1.3) * .4, 0]))]);
+const phone = () => join([piece(new THREE.BoxGeometry(.7, .5, .5), '#6d6846', [0, .25, 0]), piece(new THREE.BoxGeometry(.26, .2, .18), '#4a3a26', [0, .6, 0]), piece(new THREE.CylinderGeometry(.016, .016, .2, 8), '#1b1c1b', [0, .74, .02], [0, 0, Math.PI / 2]), ...[-1, 1].map(s => piece(new THREE.CylinderGeometry(.035, .03, .04, 10), '#1b1c1b', [s * .1, .72, .02]))]);
+/** An army dixie over a small fire, with mess tins on a box. */
+const kitchen = () => join([piece(new THREE.CylinderGeometry(.24, .21, .36, 18), '#3d4238', [0, .52, 0]), piece(new THREE.CylinderGeometry(.22, .22, .02, 18), '#8a5a30', [0, .69, 0]), ...[0, 2.1, 4.2].map(a => piece(new THREE.CylinderGeometry(.015, .015, .36, 6), '#2b2a28', [Math.sin(a) * .2, .17, Math.cos(a) * .2])), ...[0, 1, 2, 3, 4].map(i => piece(new THREE.CylinderGeometry(.03, .035, .4, 7), '#4a3322', [Math.sin(i * 1.25) * .08, .06, Math.cos(i * 1.25) * .08], [1.4, i * 1.25, 0])), piece(new THREE.BoxGeometry(.8, .56, .42), '#6d6846', [-.8, .28, .1]), ...[0, 1, 2].map(i => piece(new THREE.CylinderGeometry(.07, .06, .1, 12), '#8d9288', [-1 + i * .18, .61, .1]))]);
+
 export function Sudeten1938() {
     const beat = useExperience(state => state.beatId), fighting = useExperience(state => state.phase === 'battle');
-    const lost = beat === 'czech-falls', coup = beat === 'hitler-falls';
+    const lost = beat === 'czech-falls', truce = beat === 'explore-truce' || beat === 'truce-choice';
+    const terms = beat === 'terms-choice' || beat === 'first-ballot' || beat === 'generals-sign', coup = beat === 'hitler-falls' || terms;
     const { hogs, wire } = useMemo(() => {
         const hills = fighting ? landforms.sudeten : undefined, floor = (x: number, z: number) => Math.max(rise(x, z), hills?.(x, z) ?? 0);
         const random = mulberry32(5), hogs: Placed[] = [], wire: Placed[] = [];
@@ -143,10 +162,11 @@ export function Sudeten1938() {
         return out;
     }, []);
     return <group>
-        <Mood top="#4d6d8c" horizon={lost ? '#a79f92' : '#c9c1a6'} cover={lost ? .8 : .5} />
+        {truce && <Mood top="#16213a" horizon="#7f7280" sun="#a8badf" night cover={.55} power={.5} film="night" />}
+        {!truce && <Mood top="#4d6d8c" horizon={lost ? '#a79f92' : '#c9c1a6'} cover={lost ? .8 : .5} />}
         <Ground />
         <Woodland spots={forests} />
-        {coup && <group position={[-30, .1, -92]}><PlanningRoom dark region="bohemia" /><Dispatch position={[0, 0, 5.6]} cabinet sealed /></group>}
+        {coup && <group position={[-30, .1, -92]}><PlanningRoom dark region="bohemia" />{!terms && <Dispatch position={[0, 0, 5.6]} cabinet sealed />}{terms && <Crowd members={TABLE} metre={2.2} />}</group>}
         {FORTS.map(([x, z, turn], i) => <Model key={x} build={lost && !i ? broken : whole} position={[x, rise(x, z) - .1, z]} rotation={[0, Math.PI + turn, 0]} scale={M} roughness={.95} metalness={0} grain="none" both />)}
         <Batch items={ROCKS} shape="crown" shadow />
         <Many build={buildPillbox} items={POSTS} both />
@@ -154,6 +174,9 @@ export function Sudeten1938() {
         <Many build={buildHedgehog} items={hogs} grain="metal" roughness={.85} metalness={.15} />
         <Many build={buildApron} items={wire} shadow={false} roughness={.8} />
         {!fighting && <Garrison mood={lost ? 'beaten' : coup ? 'glad' : 'ready'} />}
+        {truce && <><Crowd members={TRUCE} metre={M} /><Model build={towel} position={at(1.5, 56)} rotation={[.05, .3, -.06]} scale={M} roughness={.9} metalness={0} grain="none" />
+            <Model build={phone} position={at(16.4, 60.6)} rotation={[0, -2.2, 0]} scale={M} roughness={.7} metalness={0} grain="none" /><Model build={kitchen} position={at(-13, 60.6)} rotation={[0, .3, 0]} scale={M} roughness={.7} metalness={.1} grain="none" /></>}
+        {([[-13, 60.6, '#ff9a4e'], [7.4, 65.6, '#ffc27a'], [2.6, 58.4, '#ffd9a0'], [16, 62.6, '#ffc98a']] as const).map(([x, z, colour], i) => <pointLight key={x} position={[x, i ? 4.4 : 2.2, z]} color={colour} intensity={truce ? (i ? 190 : 90) : 0} distance={30} decay={1.6} />)}
         {!lost && <Many build={paintGun} items={GUNS} grain="metal" roughness={.75} metalness={.1} />}
         <Model build={paintTank} position={[31, 0, 80]} rotation={[0, Math.PI + .25, 0]} scale={M} roughness={.78} metalness={.12} />
         <Model build={paintTank} position={[-31, 0, 82]} rotation={[0, Math.PI - .2, 0]} scale={M} roughness={.78} metalness={.12} />

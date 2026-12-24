@@ -69,6 +69,8 @@ const WesternFront = lazy(() => greatwar().then(m => ({ default: m.WesternFront 
 
 const ww2 = () => import('./ww2');
 const ElAlamein = lazy(() => ww2().then(m => ({ default: m.ElAlamein })));
+const Konopiste = lazy(() => greatwar().then(m => ({ default: m.Konopiste })));
+const Harbour1940 = lazy(() => ww2().then(m => ({ default: m.Harbour1940 })));
 const London1940 = lazy(() => ww2().then(m => ({ default: m.London1940 })));
 const Midway1942 = lazy(() => ww2().then(m => ({ default: m.Midway1942 })));
 const Normandy1944 = lazy(() => ww2().then(m => ({ default: m.Normandy1944 })));
@@ -296,6 +298,16 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [-60, 70, 60], ambient: 0.48, ground: '#7a7c6a', groundVar: '#6c6e5e',
         disc: { pos: [-240, 220, 220], color: '#fbf0dc', size: 22 }, clouds: true,
     },
+    'konopiste-1914': {
+        skyTop: '#4f8acb', skyHorizon: '#e6e2cc', fog: '#d2d6c4', sun: '#fff0cc',
+        sunPos: [-62, 74, 52], ambient: 0.52, ground: '#748a4a', groundVar: '#839655',
+        disc: { pos: [-240, 290, 200], color: '#fff6e0', size: 26 }, clouds: true,
+    },
+    'konopiste-1916': {
+        skyTop: '#7f90a8', skyHorizon: '#d9dde2', fog: '#cfd5dc', sun: '#f6e6d0',
+        sunPos: [-70, 40, 46], ambient: 0.5, ground: '#dfe6ee', groundVar: '#cfd8e2',
+        disc: { pos: [-260, 150, 170], color: '#f7ead6', size: 18 }, clouds: true,
+    },
     'paris-1914': {
         skyTop: '#6f8199', skyHorizon: '#dccdb4', fog: '#cdc3b1', sun: '#ffdfae',
         sunPos: [66, 48, 40], ambient: 0.46, ground: '#8f8a7c', groundVar: '#857f70',
@@ -330,6 +342,16 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         skyTop: '#5f86b4', skyHorizon: '#e6dcc4', fog: '#d2ccb8', sun: '#ffe2b0',
         sunPos: [-60, 60, 70], ambient: 0.5, ground: '#7d8a4c', groundVar: '#9a8a4a',
         disc: { pos: [-240, 200, 260], color: '#ffeccc', size: 24 }, clouds: true,
+    },
+    'harwich-1940': {
+        skyTop: '#5c6873', skyHorizon: '#b4bab9', fog: '#a3abab', sun: '#dfe0d8',
+        sunPos: [60, 60, 40], ambient: 0.5, ground: '#6d6f68', groundVar: '#63655f',
+        disc: { pos: [240, 220, 160], color: '#e8e8e0', size: 14 }, clouds: true,
+    },
+    'scapa-1941': {
+        skyTop: '#56636f', skyHorizon: '#c0c4c0', fog: '#a9b0b0', sun: '#ece4d2',
+        sunPos: [-64, 44, 30], ambient: 0.5, ground: '#6b7052', groundVar: '#5c624a',
+        disc: { pos: [-240, 160, 120], color: '#efe8d8', size: 16 }, clouds: true,
     },
     'midway-1942': {
         skyTop: '#3f79c2', skyHorizon: '#d6e6ee', fog: '#bfd3dd', sun: '#fff4dc',
@@ -551,7 +573,7 @@ const ENV: Record<EnvironmentId, EnvDef> = {
 /** Worlds floating in space: no ground at all. */
 const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000']);
 
-const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950']);
+const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916']);
 
 /** Rooms and halls, which bring their own lamps and need no country outside. */
 const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
@@ -691,6 +713,10 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <FordsTheatre />
             ) : environment === 'sarajevo-1914' ? (
                 <Sarajevo1914 visiting={visiting} />
+            ) : environment === 'konopiste-1914' || environment === 'konopiste-1916' ? (
+                <Konopiste winter={environment === 'konopiste-1916'} visiting={visiting} />
+            ) : environment === 'harwich-1940' || environment === 'scapa-1941' ? (
+                <Harbour1940 north={environment === 'scapa-1941'} visiting={visiting} />
             ) : environment === 'berlin-1914' ? (
                 <Berlin1914 />
             ) : environment === 'paris-1914' ? (

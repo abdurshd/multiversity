@@ -108,7 +108,10 @@ HEROES = {
     'kaiser': dict(avatar='Pilot_Male_02', garment='tunic', shell=True, stand=True, cap=.055, hat='pickelhaube', beard=dict(style='handlebar', color='#5d4c3b'), buttons=[-.05, .05], rows=6, epaulettes=True, belt=True,
                    dye={'thigh+calf': '#2e2f33'}, boots='#121113', materials=dict(cloth='#5f6553', trim='#b03a35')),
     'wilson': dict(avatar='Male_Adult_03', garment='labcoat', shell=True, vest=.064, bottom=.1, waist='#24262b', cravat='tie', head=dict(width=.96, length=1.05), glasses='pince-nez', dye={'torso': '#ece9e1', 'thigh+calf': '#2c2d31'}, materials=dict(cloth='#1f2024', linen='#ece9e1', tie='#3a4256')),
+    'sophie': dict(avatar='Female_Adult_08', garment='dress', flare=.26, folds=17, stand=True, hat='slouch', materials=dict(cloth='#efe7d8', sash='#b9a27c', hat='#eadfc8', gold='#7a4a56')),
+    'tisza': dict(avatar='Male_Adult_13', garment='greatcoat', shell=True, vest=.06, belt=False, cravat='bow', glasses='round', head=dict(width=.94, length=1.05), beard=dict(style='full', color='#5d5349', length=.014), dye={'torso': '#d9d2c4', 'thigh+calf': '#232428', 'foot': '#141314'}, materials=dict(cloth='#23252b', linen='#1b1c20')),
     # ── Second World War ──
+    'rathbone': dict(avatar='Female_Adult_02', garment='greatcoat', shell=True, belt=False, vest=.05, grey='#c9c4ba', age=.9, hat='slouch', dye={'torso': '#d9d4c8', 'thigh+calf': '#2a2a2e'}, materials=dict(cloth='#25262c', hat='#1e1f24', gold='#3a3a42')),
     'churchill': dict(avatar='Business_Male_07', garment='labcoat', shell=True, vest=.064, waist='#1d1e24', hat='homburg', cravat='bowtie', bottom=.12, dye={'torso': '#e9e6dc', 'thigh+calf': '#2a2a30'},
                       materials=dict(cloth='#1f2026', hat='#151517', hat2='#26262b', linen='#e9e6dc', tie='#23325a')),
     'roosevelt': dict(avatar='Male_Adult_03', garment='labcoat', shell=True, vest=.064, bottom=.1, waist='#2b3040', cravat='bowtie', head=dict(width=1.03, jaw=1.06), glasses='pince-nez', dye={'torso': '#ece9e1', 'thigh+calf': '#2b3040'}, materials=dict(cloth='#2b3040', linen='#ece9e1', tie='#1f2a48')),
@@ -249,6 +252,7 @@ HEROES = {
     'witness-reykjavik-1986': dict(avatar='Business_Female_01', garment='greatcoat', shell=True, vest=.06, belt=True, held=['book'], materials=dict(cloth='#a5483a')),
     'witness-petrograd-1917': dict(avatar='Male_Adult_13', garment='labcoat', shell=True, vest=.05, belt=True, hat='flatcap', boots='#1d1815', beard=dict(color='#3a2a1e', style='moustache'), dye={'torso': '#8a7a5e', 'thigh': '#3b3a36'}, held=['book'], materials=dict(cloth='#3f3229', hat='#4a4238', hat2='#1c1a18')),
     'witness-union-square-1991': dict(avatar='Business_Male_02', garment='greatcoat', shell=True, vest=.07, belt=False, held=['book'], dye={'thigh+calf': '#3c4048'}, materials=dict(cloth='#9a8a6c')),
+    'witness-sudeten-1938': dict(avatar='Medical_Male_01', cap=.05, garment='tunic', shell=True, belt=True, stand=True, hat='adrian', boots='#241c16', dye={'thigh': '#6d7650'}, pack=True, materials=dict(cloth='#6f7b52', trim='#8f3b32', hat='#66704a', helmet='#66704a', strap='#5a4430', pack='#6b4a30', pack2='#3a2a1e', leather='#2b211b')),
     'witness-gettysburg': dict(avatar='Male_Adult_02', garment='tunic', shell=True, belt=True, stand=True, hat='kepi', boots='#241c16', buttons=[0], dye={'thigh': '#7f9ab8', 'calf': '#7f9ab8'}, pack=True, materials=dict(cloth='#2c3d5c', trim='#d9b45a', hat='#2c3d5c', hat2='#1c1a18', pack='#5a4030', pack2='#2a1e16')),
 }
 

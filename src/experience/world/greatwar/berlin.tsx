@@ -1,6 +1,7 @@
 import { Column } from '../../people/Column';
 import { Crowd, type Member } from '../../people/Crowd';
 import { Notable } from '../../people/Figures';
+import { Mood } from '../../look/Mood';
 import { BoxGeometry } from 'three';
 import { buildFieldGun, join, piece } from '../../battle/machines';
 import { mulberry32 } from '../parts';
@@ -89,6 +90,26 @@ function Forecourt() {
         <Crowd metre={STREET} members={AUDIENCE} />
     </>;
 }
+const RESERVISTS: Member[] = [
+    ...Array.from({ length: 13 }, (_, i): Member => ({ kind: ['cap-man', 'coat-man', 'suit-man', 'cap-worker', 'suit-hat'][(i * 3) % 5], position: [9.4 + (i % 3) * 1.5 + Math.sin(i * 4) * .3, .1, 1 + Math.floor(i / 3) * 1.7], facing: -1.4 + (i % 4) * .5, clip: (['wait', 'talk', 'look', 'listen', 'breathe'] as const)[i % 5], phase: i * 1.3, tint: ['#5a5148', '#4b5058', '#6b5f4c', '#4c4640'][i % 4] })),
+    { kind: 'officer-1914', position: [8.2, .1, 8.8], facing: 1.2, clip: 'present', phase: 2, tint: '#6c7262' }, { kind: 'headscarf-woman', position: [8.6, .1, -1.4], facing: .6, clip: 'look', phase: 1, tint: '#6d5f56' }, { kind: 'girl', position: [7.6, .1, -1.6], facing: .7, clip: 'wait', phase: 4, tint: '#a08a7c' },
+    { kind: 'staff-1914', position: [-11, .1, -23.6], facing: 1.1, clip: 'present', phase: 1, tint: '#6c7262' }, { kind: 'officer-1914', position: [-9.4, .1, -24.6], facing: -.6, clip: 'listen', phase: 3, tint: '#5f6c78' }, { kind: 'officer-1914', position: [-12.4, .1, -25.2], facing: .7, clip: 'think', phase: 5, tint: '#6c7262' },
+    { kind: 'staff-1914', position: [10.2, .1, -45], facing: -1.1, clip: 'think', phase: 1, tint: '#5f6b66' }, { kind: 'officer-1914', position: [6.6, .1, -51.6], facing: -.4, clip: 'wait', phase: 2, tint: '#6c7262' },
+    ...[-2.6, 2.4].map((x, i): Member => ({ kind: 'pickelhaube', position: [x, .1, -59], facing: 0, clip: 'wait', phase: i, tint: '#5c6b7c' })),
+];
+/** Empty boxes for the clothes that the reservists will post home. */
+const PARCELS: Placed[] = Array.from({ length: 12 }, (_, i): Placed => ({ at: [9.9 + (i % 3) * 1.5 + Math.sin(i * 4) * .3, .1, 1.5 + Math.floor(i / 3) * 1.7], size: STREET, turn: i * .7 }));
+const parcel = () => join([piece(new BoxGeometry(.44, .24, .32), '#a98a5c', [0, .12, 0]), piece(new BoxGeometry(.45, .012, .03), '#d9ccaa', [0, .246, 0]), piece(new BoxGeometry(.03, .012, .33), '#d9ccaa', [0, .246, 0])]);
+const NIGHT_LAMPS: Vec3[] = [[8, 6.4, 4], [-9, 6.4, -23], [7, 6.4, -47], [0, 7, -58]];
+/** 1 August 1914 after dark: men with boxes, the railway section under a lamp, the palace door lit. */
+function LastEvening({ on }: { on: boolean }) {
+    return <>
+        {on && <><Mood top="#101a33" horizon="#3b4766" sun="#a9bce6" night cover={.5} power={.42} film="night" />
+            <Many build={parcel} items={PARCELS} /><Crowd metre={STREET} members={RESERVISTS} />
+            {NIGHT_LAMPS.map(at => <mesh key={at[0]} position={at}><sphereGeometry args={[.3, 14, 10]} /><meshBasicMaterial color="#ffe0a0" toneMapped={false} /></mesh>)}</>}
+        {NIGHT_LAMPS.map(at => <pointLight key={at[2]} position={at} color="#ffd08a" intensity={on ? 330 : 0} distance={38} decay={1.6} />)}
+    </>;
+}
 function Traffic() {
     return <>
         <Many build={buildBlackTourer} items={MOTORS} roughness={.45} metalness={.15} />
@@ -146,7 +167,7 @@ function useStage() {
     if (beat === 'conference') return line < 2 ? 'london' : 'study';
     if (beat === 'ending') return ending === 'long-peace-belgrade' ? 'london' : ending === 'total-defeat' ? 'occupied' : 'avenue';
     if (beat === 'july-crisis') return line < 1 ? 'avenue' : 'study';
-    return beat === 'crisis-choice' ? 'study' : beat === 'zimmermann-choice' ? 'ministry' : beat === 'armistice-choice' ? 'spa' : beat === 'last-stand' ? 'occupied' : 'avenue';
+    return beat === 'crisis-choice' || beat === 'trains-choice' ? 'study' : beat === 'zimmermann-choice' ? 'ministry' : beat === 'armistice-choice' ? 'spa' : beat === 'last-stand' ? 'occupied' : 'avenue';
 }
 
 export function BerlinSet() {
@@ -161,7 +182,7 @@ export function BerlinSet() {
                 <Palace occupation={stage === 'occupied'} />
                 <Gate />
                 <Avenue />
-                {stage !== 'occupied' && <><Forecourt /><Traffic /></>}
+                {stage !== 'occupied' && <>{beat !== 'explore-night-wires' && <Forecourt />}<Traffic /><LastEvening on={beat === 'explore-night-wires'} /></>}
                 {stage === 'occupied' && <Occupied />}
             </group>}
             {stage === 'london' && <ForeignOffice />}

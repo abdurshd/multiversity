@@ -6,6 +6,7 @@ import { useExperience } from '../../store';
 import type { Vec3 } from '../../types';
 import { Flag } from '../civilwar';
 import type { ClipName } from '../../people/clips';
+import { Column } from '../../people/Column';
 import { Crowd, type Member } from '../../people/Crowd';
 import { mulberry32 } from '../parts';
 import { Inscription } from '../places/Street';
@@ -268,6 +269,7 @@ export function SarajevoStreet({visiting=false}:{visiting?:boolean}) {
     const narration = useExperience((s) => s.narrationIndex);
     const incident = beat === 'shots';
     const escape = beat === 'escape';
+    const leaving = beat === 'manoeuvres';
     const stonework = useMemo(() => {
         const random = mulberry32(114);
         const pavers: Placement[] = [];
@@ -310,7 +312,9 @@ export function SarajevoStreet({visiting=false}:{visiting?:boolean}) {
             <Tram still={beat !== 'intro'} />
             <hemisphereLight args={['#e8ebda', '#8d7358', 0.2]} />
             <Motorcar at={carLocation} scale={1.45} incident={incident} moving={escape} />
-            <Townspeople quiet={visiting || incident || escape || beat === 'sarajevo-choice'} />
+            <Townspeople quiet={visiting || incident || escape || beat === 'sarajevo-choice' || beat === 'drina-choice'} />
+            {/* 1917: the reservists of the city march down to the station along the quay */}
+            {leaving && <Column kind="soldier-1914" from={[34, -27.6]} to={[-46, -27.6]} files={3} ranks={34} gap={1.5} metre={SARAJEVO_METRE} pace={1.1} tint="#8d99a5" />}
             {crowd.filter(p=>!visiting||Math.abs(p.at[0]+24)>5).map((person, index) => <StreetWitness key={index} person={person} index={index} incident={incident} escape={escape} />)}
             {incident && narration >= 1 && <PeriodFigure at={[-12, 0.2, -21.1]} facing={-0.2} coat="#8d9db0" kind="officer-1914" pose="reach" scale={1.3} />}
         </group>

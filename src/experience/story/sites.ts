@@ -30,7 +30,7 @@ export const sites: Record<string, Site> = {
     'hitler-rise': {world:'munich-1923',at:[0,.16,8],scale:1.1,arrival:[-5,.16,0],outfit:'homburg',trade:'press',cloth:'#61625a',
         refuge:['republic-endures','republic-defended'],loss:['downfall','himmler-reich','beer-hall','beer-hall-open']},
     'world-war-1': {world:'sarajevo-1914',at:[-24,.24,-22],turn:Math.PI,scale:.65,arrival:[-20,.22,-23],outfit:'suit',trade:'clerk',cloth:'#885044',
-        refuge:['long-peace','long-peace-belgrade'],loss:['total-defeat']},
+        refuge:['long-peace','long-peace-belgrade'],loss:['total-defeat','war-of-1917']},
     'korea-destiny': {world:'seoul-1945',at:[0,.2,21],scale:.85,arrival:[-5,.2,19],outfit:'suit',trade:'clerk',cloth:'#387577',
         refuge:['neutral-korea','blue-korea'],loss:['atomic-war']},
     'cold-war': {world:'berlin-1948',at:[0,.2,16],scale:.59,arrival:[5,.2,11],outfit:'frock-coat',trade:'bread',cloth:'#88584a',
@@ -42,7 +42,7 @@ export const sites: Record<string, Site> = {
     'future-earth': {world:'earth-2100',at:[0,.25,28],scale:1.18,arrival:[-6,.23,21],outfit:'jumpsuit',trade:'water',cloth:'#20828c',
         refuge:['among-the-stars','garden-of-minds'],loss:['silent-earth','silent-earth-coup','silent-earth-mars']},
     'world-war-2': {world:'london-1940', at:[16,.14,20],scale:1.55,outfit:'suit',trade:'radio',cloth:'#486979',arrival:[10,.13,14],
-        refuge:['no-appeasement','allied-victory'],loss:['nazi-europe','d-day-fails']},
+        refuge:['no-appeasement','allied-victory','generals-peace'],loss:['nazi-europe','d-day-fails']},
     'lincoln-era': {world:'springfield', at:[0,.16,16],scale:1.34,outfit:'frock-coat',trade:'wire',cloth:'#475659',arrival:[-6,.15,9],
         refuge:['lincoln-survives','lincoln-survives-grant','union-restored','peaceful-abolition'],loss:['confederacy-wins','confederacy-antietam','confederacy-peaceful']},
     'french-revolution': {world:'paris-1789',at:[0,.15,16],scale:.62,outfit:'statesman',trade:'bread',cloth:'#7d392d',arrival:[-5,.14,11],
@@ -67,7 +67,7 @@ spots['otrar-choice']={at:[6,.05,8],turn:.1,scale:.51};
 /** Decisions the witness has no part in: in studies, courts and tents where nobody would let them in, on the front, before the Tsar, in Siberia and in the bunker of 1983. */
 export const alone=new Set(['sheet-choice','letters-choice','james-choice','petrov-choice','last-call','reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border',
     'london-talks','paris-choice','crisis-choice','zimmermann-choice','armistice-choice','trial','republic-test','decree-choice','valkyrie-choice','incheon-choice','nuke-choice',
-    'vaccine-choice','line-choice','mercury-choice']);
+    'vaccine-choice','line-choice','mercury-choice','trains-choice','truce-choice','terms-choice']);
 /** Nobody at home hears of it: the player is the witness himself, or the decision stays secret in a submarine and in a dark hall. */
 export const himself=new Set(['reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border']);
 
@@ -90,7 +90,8 @@ export function witnessOf(chapter:string,site:Site,about:string):string{
 /** Decisions taken where the witness could never stand. The film cuts to their own street, where the news arrives. */
 const AT_HOME=new Set([...BERLIN_HEARS,'sumter-choice','buyout-choice','emancipation-choice','fords-choice','valley-forge-choice',
     'varennes-choice','kings-trial','terror-choice','brumaire-choice','schlieffen-choice','hindenburg-choice','yalu-choice',
-    'cabinet-1940','battle-of-britain','midway-choice','dday-choice','dday-choice-b','lockdown-choice','wave-choice','jobs-choice']);
+    'cabinet-1940','battle-of-britain','midway-choice','dday-choice','dday-choice-b','lockdown-choice','wave-choice','jobs-choice',
+    'file-choice','oath-choice','list-choice','fleet-choice']);
 
 /** The witness comes to where the decision is made. Away from their own street, they stand where that scene's camera looks. */
 export function meeting(site:Site,beat:Beat|null|undefined):{ground:Site;away:boolean}{
@@ -112,7 +113,7 @@ type Access={open:string[];closed:string[]};
 const berlin:Access={open:['airlift','quarantine','secret-deal','hold-fire','false-alarm','take-back','grand-bargain','b59-refuse','b59-wait','b59-stop'],closed:['withdraw','airstrike','strike','retaliate','confirm-launch','b59-fire']};
 const workplaces:Partial<Record<EnvironmentId,Access>>={
     'samarkand-day':{open:['consolidate','shahrukh','council-rule','negotiate'],closed:['crush','wait']},
-    'london-1940':{open:['resist','fight-on','radar-defense','ambush','go'],closed:['negotiate','vengeance','caution','delay']},
+    'london-1940':{open:['resist','fight-on','radar-defense','ambush','go','lose-list','sail-west','hold-fire','free-vote'],closed:['negotiate','vengeance','caution','delay','hand-list','lie-at-anchor','strike-on','army-state']},
     springfield:{open:['buyout-plan','gradual','sign','hold-ridge','grant-escort'],closed:['immediate','let-go','delay','go']},
     'paris-1789':{open:['parley','restore','exile','danton','refuse'],closed:['let-pass','execute','purge']},
     philadelphia:{open:['declare','dominion','steuben','equal-alliance','constitution'],closed:['raid','protectorate']},
@@ -120,7 +121,7 @@ const workplaces:Partial<Record<EnvironmentId,Access>>={
     'petrograd-1917':{open:['ledger','plural','protect'],closed:['defer','party','censor','dissolve','delay']},
     'union-square-1991':{open:['consent','joint','rights','sovereign','coordination','stand','crews','strike'],closed:['pressure','defer','record','rival','give-way','silence']},
     'munich-1923':{open:['arrest-leaders','full-term','public-works','refuse','two-charges'],closed:['let-pass','lenient','appoint','decree-rule','sign','one-charge']},
-    'sarajevo-1914':{open:['speed-away','halt-in-belgrade','wheel','cancel','accept'],closed:['reverse','blank-cheque','send','refuse']},
+    'sarajevo-1914':{open:['speed-away','halt-in-belgrade','wheel','cancel','accept','quiet-word','votes-for-all','stop-trains','meet-regent'],closed:['reverse','blank-cheque','send','refuse','open-demand','let-them-roll','let-conrad-march']},
     'seoul-1945':{open:['trusteeship','inchon','halt','fire-macarthur','on-air','give-place'],closed:['attack','nukes']},
     'berlin-1948':berlin,'berlin-1962':berlin,
     'covid-hospital':{open:['warn','trace','waive','brake'],closed:['silence','open','wait']},
