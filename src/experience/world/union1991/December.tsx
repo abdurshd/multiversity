@@ -38,7 +38,7 @@ function Snowfall() {
 /** The red flag of the Union on the dome of the Senate. On the last evening it is lowered and the white, blue and red one goes up. */
 function StateFlag({ falling }: { falling: boolean }) {
     const red = useRef<Group>(null), next = useRef<Group>(null), start = useRef<number | null>(null), calm = useMemo(still, []);
-    const [union, russia] = useMemo(() => [['#b3202a', '#b3202a', '#b3202a'], ['#eceae6', '#3a63a8', '#b52b33']].map(bands => {
+    const [union, russia] = useMemo(() => [['#a81220', '#a81220', '#a81220'], ['#eceae6', '#3a63a8', '#b52b33']].map(bands => {
         const g = new PlaneGeometry(7, 4.2, 18, 9).toNonIndexed(), p = g.attributes.position, paint = new Float32Array(p.count * 3), c = new Color();
         for (let i = 0; i < p.count; i += 6) { let y = 0; for (let k = 0; k < 6; k++) y += p.getY(i + k) / 6; c.set(bands[y > .7 ? 0 : y > -.7 ? 1 : 2]); for (let k = 0; k < 6; k++) c.toArray(paint, (i + k) * 3); }
         g.setAttribute('color', new BufferAttribute(paint, 3));
@@ -54,7 +54,7 @@ function StateFlag({ falling }: { falling: boolean }) {
     });
     return <group position={MAST}>
         <mesh position-y={6.4}><cylinderGeometry args={[.09, .16, 13, 8]} /><meshStandardMaterial color="#b9bcbd" metalness={.4} roughness={.4} /></mesh>
-        {[[red, union], [next, russia]].map(([ref, shape], i) => <group key={i} ref={ref as typeof red}><mesh geometry={shape as BufferGeometry}><meshStandardMaterial vertexColors side={DoubleSide} roughness={.8} emissive="#ffffff" emissiveIntensity={.05} /></mesh></group>)}
+        {[[red, union], [next, russia]].map(([ref, shape], i) => <group key={i} ref={ref as typeof red}><mesh geometry={shape as BufferGeometry}><meshStandardMaterial vertexColors side={DoubleSide} roughness={.8} emissive="#ffffff" emissiveIntensity={.01} /></mesh></group>)}
         {falling && <pointLight position={[2, 6, 16]} color="#fff0d8" intensity={900} distance={70} decay={2} />}
     </group>;
 }
