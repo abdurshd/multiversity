@@ -47,7 +47,7 @@ export function trackRun(chapter:string) {
     let queued=false;
     const unsubscribe=useExperience.subscribe((s,old)=>{
         if(queued || (s.beatId===old.beatId && s.narrationIndex===old.narrationIndex && s.phase===old.phase &&
-            s.visitedHotspots===old.visitedHotspots && s.dispatchPending===old.dispatchPending))return;
+            s.visitedHotspots===old.visitedHotspots && s.flags===old.flags && s.dispatchPending===old.dispatchPending))return;
         queued=true;
         queueMicrotask(()=>{if(queued)saveRun(chapter);queued=false;});
     });

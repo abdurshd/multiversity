@@ -834,6 +834,8 @@ body {
   background: #ffffff24;
   font: 700 13px/1 ui-monospace, monospace;
 }
+.mv-act { border-color: #ffe2a3b0; touch-action: none; user-select: none; }
+.mv-act kbd { background: linear-gradient(0deg, #ffcf7a var(--mv-work, 0%), #ffffff24 var(--mv-work, 0%)); }
 .mv-goal-jump {
   padding: 7px 16px;
   border-radius: 999px;

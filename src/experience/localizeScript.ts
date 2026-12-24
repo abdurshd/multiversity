@@ -3,6 +3,7 @@ import type {
     ArmyConfig,
     Beat,
     BattleConfig,
+    Deed,
     EndingDef,
     ExperienceChoice,
     ExperienceScript,
@@ -50,6 +51,17 @@ export function localizeScript(script: ExperienceScript, t: TFunction): Experien
             label: tr(`${base}.label`, hotspot.label),
             title: tr(`${base}.title`, hotspot.title),
             description: tr(`${base}.description`, hotspot.description),
+        };
+    };
+
+    const localizeDeed = (deed: Deed, beatId: string): Deed => {
+        const base = `beats.${beatId}.deeds.${deed.id}`;
+        return {
+            ...deed,
+            verb: tr(`${base}.verb`, deed.verb),
+            reply: tr(`${base}.reply`, deed.reply),
+            ...(deed.name && { name: tr(`${base}.name`, deed.name) }),
+            ...(deed.carry && { carry: { ...deed.carry, verb: tr(`${base}.give`, deed.carry.verb) } }),
         };
     };
 
@@ -124,6 +136,7 @@ export function localizeScript(script: ExperienceScript, t: TFunction): Experien
                     ...beat,
                     prompt: tr(`${base}.prompt`, beat.prompt),
                     hotspots: beat.hotspots.map((h) => localizeHotspot(h, beat.id)),
+                    ...(beat.deeds && { deeds: beat.deeds.map((d) => localizeDeed(d, beat.id)) }),
                 };
             case 'choice':
                 return {
@@ -176,6 +189,7 @@ export function localizeScript(script: ExperienceScript, t: TFunction): Experien
         era: tr('era', script.era),
         beats,
         endings: script.endings.map(localizeEnding),
+        ...(script.memories && { memories: script.memories.map((line, i) => ({ ...line, text: tr(`memories.${i}.text`, line.text) })) }),
         characters,
     };
 }

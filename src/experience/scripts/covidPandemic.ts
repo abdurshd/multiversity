@@ -21,6 +21,7 @@ export const covidPandemicScript: ExperienceScript = {
     startBeat: 'intro',
     initialStats: { chaos: 45, freedom: 50, diplomacy: 45, strength: 40 },
     defaultEnding: 'our-history',
+    memories: [{ when: 'soup-shared', text: 'Marco never asked for his soup pot back. It still stands in the kitchen of the night shift, and somebody still fills it.' }],
 
     characters: {
         linmei: {
@@ -243,13 +244,19 @@ export const covidPandemicScript: ExperienceScript = {
             walk: {
                 player: 'linmei', start: [0, 0, 30], facing: Math.PI,
                 bounds: [-44, 44, -33, 40],
-                blocks: [[-17, -28, 6.5], [-17, -15, 6.5], [-17, -2, 6.5], [-17, 11, 6.5], [22, -26, 8], [30, -14, 7], [-6, 4, 2.4], [30, 12, 2.4], [6, -30, 2.4], [38, 6, 2], [38, 12, 2], [38, 18, 2], [42, 9, 2], [42, 15, 2], [-40, 22, 3], [-40, -18, 3], [40, -28, 3], [-26, 34, 3], [26, 34, 3]],
+                blocks: [[-17, -28, 6.5], [-17, -15, 6.5], [-17, -2, 6.5], [-17, 11, 6.5], [22, -26, 8], [30, -14, 7], [-6, 4, 2.4], [30, 12, 2.4], [6, -30, 2.4], [38, 6, 2], [38, 12, 2], [38, 18, 2], [42, 9, 2], [42, 15, 2], [3, 9, 5.4], [9.7, 8.1, 1.2], [33.2, 17.4, 2], [-40, 22, 3], [-40, -18, 3], [40, -28, 3], [-26, 34, 3], [26, 34, 3]],
             },
             cast: [
                 { id: 'rossi', position: [-6, 0, 4], facing: 0.6, pose: 'idle' },
                 { id: 'marco', position: [30, 0, 12], facing: -0.9, pose: 'idle' },
                 { id: 'pm', position: [6, 0, -30], facing: 0.1, pose: 'think' },
             ],
+            deeds: [{
+                id: 'soup', at: [33.2, 3.3, 17.4], verb: 'Pick up',
+                carry: { thing: 'soup', to: [12.4, 0, 8.6], verb: 'Hand over' },
+                flag: 'soup-shared', name: 'Ward nurse',
+                reply: 'Hot soup? From Marco? I have not sat down to a meal since Tuesday.',
+            }],
             hotspots: [
                 {
                     id: 'ambulances', position: [-17, 8, -8], label: 'The Ambulance Queue', icon: '🚑',

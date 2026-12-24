@@ -183,6 +183,14 @@
           "title": "The Prime Minister",
           "description": "Doctor, my experts disagree with each other, and I must speak to the nation in an hour. You have seen this illness with your own eyes. What would you do?"
         }
+      },
+      "deeds": {
+        "soup": {
+          "verb": "Pick up",
+          "give": "Hand over",
+          "name": "Ward nurse",
+          "reply": "Hot soup? From Marco? I have not sat down to a meal since Tuesday."
+        }
       }
     },
     "lockdown-choice": {
@@ -688,6 +696,11 @@
       "door": "The gown goes into the red bin. Elena asks for twenty more and is given six.",
       "brake": "The ward has a quiet night. Nobody can remember the last one.",
       "wait": "The first ambulance of the autumn arrives. By Friday there is a queue."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Marco never asked for his soup pot back. It still stands in the kitchen of the night shift, and somebody still fills it."
     }
   }
 }

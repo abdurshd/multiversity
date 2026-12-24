@@ -64,6 +64,14 @@
           "title": "The Council of Samarkand",
           "description": "Around the fire sit the amirs of the tumens, the princes of the blood, the spymasters of three continents. Maps of China, of Anatolia, of the empire itself lie unrolled. The Emir raises his hand for silence. The moment of divergence has come."
         }
+      },
+      "deeds": {
+        "water": {
+          "verb": "Draw water",
+          "give": "Hand over",
+          "name": "Yusuf's brother",
+          "reply": "Eight days on the road from Bukhara, and nobody thought of the camels. God reward you."
+        }
       }
     },
     "council-choice": {
@@ -631,6 +639,11 @@
       "council-rule": "Three delegates crowd around the register. No letter goes out with only one seal.",
       "negotiate": "The road opens. The khans send their own men to witness the signing.",
       "crush": "The square empties. Yusuf has to add his brother’s name to the levy."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "The camel drivers of the square told it for years: on the day the council met, somebody from the court carried water to their animals."
     }
   }
 }

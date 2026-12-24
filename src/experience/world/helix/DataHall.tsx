@@ -15,6 +15,7 @@ import { buildCradle, buildCrown, buildDais, buildDrone, buildPipeRun, buildPump
 import { RackLamps } from './Glow';
 import { floorPlan } from './floor';
 import { Many, type Spot } from './Many';
+import { SpareRack } from './SpareRack';
 
 /** Scene units in a metre. */
 const M = 4.4;
@@ -170,6 +171,7 @@ export function DataHall() {
             <InstancedBoxes items={items} shadow clean metal={.35} />
             <mesh position={[0, HIGH / 2, FRONT + .5]}><boxGeometry args={[HALF * 2, HIGH, .8]} /><meshStandardMaterial color="#28323c" side={BackSide} userData-grain="none" /></mesh>
             <Many build={buildRack} spots={RACKS} roughness={.45} metalness={.5} />
+            <SpareRack dark={flash} />
             <RackLamps spots={RACKS} tones={armed ? ['#ff5a34', '#ffc08a'] : ['#4fe0c0', '#58b8ff']} rate={armed ? 2.4 : 1} power={flash ? .12 : 1.1} />
             <GlowBoxes items={lit} boost={flash ? .25 : 1.1} />
             <group ref={signal}><GlowBoxes items={pulses} boost={1.8} /></group>

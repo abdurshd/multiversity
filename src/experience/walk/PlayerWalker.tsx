@@ -7,7 +7,11 @@ import { useExperience } from '../store';
 import { groundOf, sound } from '../audio/sound';
 import { finishLesson } from '../tutorial';
 import { walkRoute } from './route';
-import { closeness, streets } from './streets';
+import { closeness, figureScale, streets } from './streets';
+import { actKey, actNear, beginWork, emptyHands, openActs, outcome, stopWork, useDeeds, work } from './deeds';
+import { DeedPlaces, Thing } from './DeedScene';
+import { THINGS } from './things';
+import type { Grip } from '../people/arms';
 import type { CharacterDef, ExploreBeat, FieldPoint } from '../types';
 import { HeroCharacter, type FigureMotion } from '../world/HeroCharacter';
 import { useWalkHud, walker, walkTo } from './walkState';
@@ -38,6 +42,11 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
     const heading = useRef(zone.facing ?? 0);
     const planned = useRef<THREE.Vector3 | null>(null);
     const route = useRef<FieldPoint[]>([]);
+    const metre = figureScale(def.id, beat.environment) * 1.83;
+    /** How near to a thing the player has to be to take hold of it. */
+    const arm = Math.max(3.2, metre * 2);
+    const carrying = useDeeds(s => beat.deeds?.find(d => d.id === s.carrying)?.carry?.thing);
+    const grip = useRef<Grip>({ weight: 0, half: .2, up: -.2, ahead: .4 });
     const scratch = useMemo(() => ({ matrix: new THREE.Matrix4(), forward: new THREE.Vector3(), step: new THREE.Vector3() }), []);
     const placement = useMemo(() => ({ id: def.id, position: zone.start, facing: zone.facing ?? 0 }), [def.id, zone]);
 
@@ -45,6 +54,8 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         walker.position.set(zone.start[0], zone.start[1], zone.start[2]);
         walker.goal = null;
         walker.goalHotspot = null;
+        walker.goalAct = null;
+        emptyHands();
         walker.active = true;
         walker.heading = heading.current;
         walker.pace = 0;
@@ -72,13 +83,14 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
             useWalkHud.setState({ ready: false, nearId: null });
             walker.active = false;
             walker.goal = null;
+            emptyHands();
             window.removeEventListener('keydown', down);
             window.removeEventListener('keyup', up);
             window.removeEventListener('blur', clear);
         };
     }, [zone]);
 
-    useFrame(({ camera }, delta) => {
+    useFrame(({ camera, clock }, delta) => {
         const dt = Math.min(delta, 0.1);
         const state = useExperience.getState();
         const open = state.activeHotspotId;
@@ -86,12 +98,14 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         const { forward, step } = scratch;
         step.set(0, 0, 0);
 
-        const g = gait.current, near = Math.max(.72, closeness(beat.environment));
-        const top = (sprint.current || walker.goal && walker.hurry ? SPRINT : SPEED) * near;
+        const g = gait.current, near = beat.environment === 'samarkand-day' ? .7 : Math.max(.72, closeness(beat.environment));
+        const load = useDeeds.getState().carrying;
+        // with full hands nobody runs
+        const top = load ? Math.min(SPEED * near * .64, metre * 2.6) : (sprint.current || walker.goal && walker.hurry ? SPRINT : SPEED) * near;
         // weight: he gathers speed, and brakes harder than he starts
         const pick = 30 * near * dt, brake = 44 * near * dt;
         let stride = 0, steering = false;
-        if (!open) {
+        if (!open && !(work.on && work.alone)) {
             let kx = 0;
             let kz = 0;
             for (const key of held.current) {
@@ -102,6 +116,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 // keys steer relative to the camera and cancel any click destination
                 walker.goal = null;
                 walker.goalHotspot = null;
+                stopWork(true);
                 camera.getWorldDirection(forward);
                 forward.y = 0;
                 forward.normalize();
@@ -113,7 +128,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 if (planned.current !== goal) {
                     planned.current = goal;
                     route.current = walkRoute(zone, [position.x, position.z], [goal.x, goal.z],
-                        walker.goalHotspot ? REACH - .4 : .4);
+                        walker.goalHotspot ? REACH - .4 : walker.goalAct ? Math.max(1.3, metre * .95) : .4);
                 }
                 const path = route.current;
                 while (path.length && Math.hypot(path[0][0] - position.x, path[0][1] - position.z) < .1) path.shift();
@@ -126,7 +141,9 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                     stride = Math.min(g.speed * dt, step.length());
                     step.normalize();
                 } else {
-                    const id = walker.goalHotspot;
+                    const id = walker.goalHotspot, act = useDeeds.getState().near;
+                    if (act && actKey(act) === walker.goalAct) beginWork(act, true);
+                    walker.goalAct = null;
                     walker.goal = null;
                     walker.goalHotspot = null;
                     if (id && Math.hypot(position.x - goal.x, position.z - goal.z) <= REACH) {
@@ -160,6 +177,11 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 const off = Math.atan2(spot.position[0] - position.x, spot.position[2] - position.z) - heading.current;
                 heading.current += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt * 4));
             }
+        }
+        const act = useDeeds.getState().near;
+        if (work.on && act && g.speed < 1) {
+            const off = Math.atan2(act.at[0] - position.x, act.at[2] - position.z) - heading.current;
+            heading.current += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt * 9));
         }
         const moving = step.lengthSq() > 0 && stride > 0;
         if (moving) {
@@ -241,12 +263,39 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 nearId = hotspot.id;
             }
         }
-        useWalkHud.getState().setNear(open ? null : nearId);
+        // whatever lies closer to hand comes first; with full hands, whoever waits for the thing
+        const found = open || !beat.deeds ? null : actNear(openActs(beat.deeds, state.flags, load), [position.x, position.z], load ? arm : Math.min(arm, best));
+        if (actKey(found) !== actKey(act)) useDeeds.setState({ near: found });
+        useWalkHud.getState().setNear(open || found ? null : nearId);
+        if (work.on && work.on !== actKey(found)) stopWork(true);
+        if (work.on && found) {
+            work.done = Math.min(1, work.done + dt / Math.max(.32, found.hold));
+            if (work.done === 1) {
+                const { carrying: next, flag } = outcome(found);
+                stopWork(true);
+                sound.cue(flag ? 'discover' : 'tap');
+                if (flag) {
+                    work.given = { id: found.deed.id, at: clock.elapsedTime };
+                    state.addFlags([flag]);
+                }
+                useDeeds.setState({ carrying: next, near: null, ...(flag && { answer: found.deed }) });
+            }
+        }
+        const hold = grip.current, thing = load && beat.deeds?.find(d => d.id === load)?.carry?.thing;
+        const busy = !!work.on, ease = 1 - Math.exp(-dt * 10);
+        hold.weight += ((thing || busy ? 1 : 0) - hold.weight) * ease;
+        if (thing || busy) {
+            const want = thing ? THINGS[thing].grip : { half: .11, up: -.38 + Math.sin(work.done * 22) * .05, ahead: .5 };
+            hold.half += (want.half - hold.half) * ease;
+            hold.up += (want.up - (thing && busy ? .14 : 0) - hold.up) * ease;
+            hold.ahead += (want.ahead + (thing && busy ? .12 : 0) - hold.ahead) * ease;
+        }
     });
 
     return (
         <>
-            <HeroCharacter def={def} model={def.id === 'witness' && beat.environment !== 'samarkand-day' ? streets[beat.environment]?.model ?? `witness-${beat.environment}` : def.id} placement={placement} scale={def.id === 'witness' && streets[beat.environment]?.scale || (beat.environment === 'mars-2150' ? 1.46 : beat.environment === 'samarkand-day' ? .74 : beat.environment === 'earth-2100' ? 1.66 : def.id === 'witness' ? 1.55 : 2.49)} motion={motion} rootRef={root} nameplate={false} />
+            <HeroCharacter def={def} model={def.id === 'witness' && beat.environment !== 'samarkand-day' ? streets[beat.environment]?.model ?? `witness-${beat.environment}` : def.id} placement={placement} scale={figureScale(def.id, beat.environment)} motion={motion} rootRef={root} nameplate={false} grip={grip} load={carrying && <Thing id={carrying} held />} />
+            {beat.deeds && <DeedPlaces deeds={beat.deeds} metre={metre} floor={zone.start[1]} />}
             {/* invisible floor that takes clicks and taps: go there */}
             <mesh
                 rotation={[-Math.PI / 2, 0, 0]}

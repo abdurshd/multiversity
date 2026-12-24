@@ -9,6 +9,7 @@ import { Coach } from './Coach';
 import { useLesson } from '../tutorial';
 import { sound } from '../audio/sound';
 import { useWalkHud, walkTo } from '../walk/walkState';
+import { beginWork, stopWork, useDeeds, work, type Act } from '../walk/deeds';
 
 /** "MUNICH · 9 NOVEMBER 1923": shown for a few seconds whenever the story moves somewhere new. */
 export function PlaceTitle() {
@@ -40,6 +41,46 @@ export function PlaceTitle() {
     );
 }
 
+/** Tap for a quick deed, hold for one that takes a moment: the key cap fills while the hands are busy. */
+function ActButton({ act }: { act: Act }) {
+    const cap = useRef<HTMLElement>(null);
+    useEffect(() => {
+        let frame = 0;
+        const draw = () => {
+            cap.current?.style.setProperty('--mv-work', `${Math.round(work.done * 100)}%`);
+            frame = requestAnimationFrame(draw);
+        };
+        draw();
+        return () => cancelAnimationFrame(frame);
+    }, []);
+    return <button type="button" className="mv-interact mv-act"
+        onPointerDown={() => { sound.cue('tap'); beginWork(act, !act.hold); }}
+        onPointerUp={() => stopWork()} onPointerLeave={() => stopWork()}
+        onClick={event => { if (!event.detail) beginWork(act, true); }}>
+        <kbd ref={cap} aria-hidden="true">E</kbd>
+        <span>{act.verb}</span>
+    </button>;
+}
+
+/** What somebody says when the thing is in their hands. It never stops the player. */
+function Answer({ raised }: { raised: boolean }) {
+    const answer = useDeeds(s => s.answer);
+    const character = useExperience(s => answer?.speaker ? s.script?.characters?.[answer.speaker] : undefined);
+    useNarrate(answer?.reply, answer?.speaker);
+    useEffect(() => {
+        if (!answer) return;
+        const timer = window.setTimeout(() => useDeeds.setState({ answer: null }), 3200 + answer.reply.length * 55);
+        return () => window.clearTimeout(timer);
+    }, [answer]);
+    if (!answer) return null;
+    return <div className="mv-caption-dock" style={raised ? { marginBottom: 74 } : undefined}>
+        <div className="mv-subtitle mv-subtitle-lore" role="status">
+            <p className="mv-kicker">{character?.name ?? answer.name}</p>
+            <p className="mv-narration">{answer.reply}</p>
+        </div>
+    </div>;
+}
+
 /** Explore HUD for scenes the player walks through. */
 export function WalkExplore() {
     const [expanded,setExpanded]=useState(false);
@@ -51,6 +92,7 @@ export function WalkExplore() {
     const visit = useExperience((s) => s.visitHotspot);
     const choose = useExperience((s) => s.choose);
     const nearId = useWalkHud((s) => s.nearId);
+    const act = useDeeds((s) => s.near);
     const learningWalk = useLesson('walk');
     const moved = useWalkHud((s) => s.moved);
     const explore = beat?.kind === 'explore' && beat.walk ? beat : null;
@@ -74,6 +116,13 @@ export function WalkExplore() {
                 else open(null);
                 return;
             }
+            const { near: deed } = useDeeds.getState();
+            if (deed) {
+                event.preventDefault();
+                sound.cue('tap');
+                beginWork(deed, !deed.hold);
+                return;
+            }
             const id = useWalkHud.getState().nearId;
             if (id) {
                 event.preventDefault();
@@ -82,8 +131,13 @@ export function WalkExplore() {
                 open(id);
             }
         };
+        const release = (event: KeyboardEvent) => { if (['e', 'E', 'Enter', ' '].includes(event.key)) stopWork(); };
         window.addEventListener('keydown', onKey);
-        return () => window.removeEventListener('keydown', onKey);
+        window.addEventListener('keyup', release);
+        return () => {
+            window.removeEventListener('keydown', onKey);
+            window.removeEventListener('keyup', release);
+        };
     }, [explore, open, visit, choose]);
 
     if (!explore) return null;
@@ -96,8 +150,10 @@ export function WalkExplore() {
                 <span className="mv-objective">{explore.prompt}</span>
                 <span aria-hidden="true">{expanded?'▲':'▼'}</span>
             </button>
-            {!hotspot && !near && <Coach topic="walk"/>}
-            {!hotspot && !near && !learningWalk && !moved && <div className="mv-interact-dock"><Coach topic="talk"/></div>}
+            {!hotspot && <Answer raised={!!(act || near)} />}
+            {!hotspot && act && <div className="mv-interact-dock"><ActButton key={act.verb} act={act} /></div>}
+            {!hotspot && !near && !act && <Coach topic="walk"/>}
+            {!hotspot && !near && !act && !learningWalk && !moved && <div className="mv-interact-dock"><Coach topic="talk"/></div>}
             {!hotspot && near && (
                 <div className="mv-interact-dock">
                     <Coach topic={learningWalk ? "walk" : "talk"}/>
@@ -116,7 +172,7 @@ export function WalkExplore() {
                     </button>
                 </div>
             )}
-            {!hotspot && !near && goal && moved && (
+            {!hotspot && !near && !act && goal && moved && (
                 <div className="mv-interact-dock">
                     <Coach topic="talk"/>
                     <button type="button" className="mv-goal-jump" onClick={() => walkTo(goal.position[0], goal.position[2], goal.id)}>

@@ -85,5 +85,37 @@ for (const [chapterId, file] of episodes) {
     }
 }
 
+// Deeds: carry it, hand it over, leave a flag that never decides an ending, and let go of nothing else on the way.
+console.log('deeds');
+const { openActs, actNear, outcome } = require('../src/experience/walk/deeds.ts');
+let deeds = 0;
+for (const file of ['timur', ...episodes.map(([, file]) => file)]) {
+    const script = Object.values(require(path.resolve(__dirname, `../src/experience/scripts/${file}.ts`))).find((value) => value && value.beats && value.endings);
+    const gates = new Set(script.endings.flatMap((e) => [...(e.requiresFlags ?? []), ...(e.forbidsFlags ?? [])]));
+    const recalled = new Set([...(script.memories ?? []), ...script.endings.flatMap((e) => e.epilogue)].map((line) => line.when).filter(Boolean));
+    for (const beat of Object.values(script.beats)) for (const deed of beat.deeds ?? []) {
+        deeds += 1;
+        const name = `${file}/${beat.id}/${deed.id}`, near = ([x, , z]) => [x + 1, z];
+        if (gates.has(deed.flag)) fail(`${name} decides an ending`);
+        if (!recalled.has(deed.flag)) fail(`${name} is never remembered`);
+        const zone = beat.walk;
+        for (const at of [deed.at, deed.carry?.to]) if (at && zone && (at[0] < zone.bounds[0] || at[0] > zone.bounds[1] || at[2] < zone.bounds[2] - 3 || at[2] > zone.bounds[3])) fail(`${name} lies outside the walk`);
+        let act = actNear(openActs(beat.deeds, [], null), near(deed.at), 3);
+        if (act?.deed !== deed || act.step !== 'start') { fail(`${name} cannot be begun`); continue; }
+        let after = outcome(act);
+        if (deed.carry) {
+            if (after.carrying !== deed.id || after.flag) fail(`${name} is not picked up`);
+            const open = openActs(beat.deeds, [], after.carrying);
+            if (open.length !== 1 || actNear(open, near(deed.at), 3)) fail(`${name}: full hands can only hand over`);
+            act = actNear(open, near(deed.carry.to), 3);
+            after = act ? outcome(act) : after;
+        }
+        if (after.carrying || after.flag !== deed.flag) fail(`${name} does not end`);
+        if (openActs(beat.deeds, [deed.flag], null).some((a) => a.deed === deed)) fail(`${name} comes back in a saved game`);
+    }
+}
+console.log(`  ${deeds} deeds can be begun, finished and remembered`);
+if (deeds < 3) fail('deeds are missing');
+
 if (failures) { console.error(`\n${failures} problem(s)`); process.exit(1); }
 console.log('\nall checks passed');

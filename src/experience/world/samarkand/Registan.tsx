@@ -6,6 +6,7 @@ import { domeTexture } from '../textures';
 import { brickwork } from '../masonry';
 import { band, banna, carpet, cotton, girih, vine } from './glaze';
 import { buildQuarter } from './quarter';
+import { Watering } from './Watering';
 import type { Finish } from './site';
 
 function skins(dusk: boolean): Record<Finish, MeshStandardMaterial> {
@@ -20,7 +21,7 @@ function skins(dusk: boolean): Record<Finish, MeshStandardMaterial> {
     };
 }
 
-const REST: Member[] = [[-17.6, 31, .5], [-13.6, 32.6, .9], [-9.6, 31.4, .2], [16.4, 33.4, -1.2]].map(([x, z, facing], i) => ({ kind: 'camel', position: [x, 0, z], facing, size: 1 + (i % 2) * .06, clip: 'idle', phase: i * 1.7 }));
+const REST: Member[] = [[16.4, 33.4, -1.2]].map(([x, z, facing], i) => ({ kind: 'camel', position: [x, 0, z], facing, size: 1 + (i % 2) * .06, clip: 'idle', phase: i * 1.7 }));
 const DONKEYS: Member[] = [[-24.4, 14.6, 1.9], [-23.6, 1.6, 1.2], [23.8, -7.2, -1.4]].map(([x, z, facing], i) => ({ kind: 'donkey', position: [x, 0, z], facing, clip: 'idle', phase: i * 1.3 }));
 const HEARTH: [number, number, number] = [-20.4, 1.4, 9];
 
@@ -32,7 +33,7 @@ export function Registan({ dusk, busy }: { dusk: boolean; busy: boolean }) {
     useEffect(() => () => Object.values(paints).forEach(m => m.dispose()), [paints]);
     return <>
         {parts.map(({ finish, geometry }) => <mesh key={finish} geometry={geometry} material={paints[finish]} castShadow={finish !== 'glow'} receiveShadow />)}
-        {busy && <><Crowd members={REST} metre={1.32} /><Crowd members={DONKEYS} metre={1.32} /></>}
+        {busy && <><Watering /><Crowd members={REST} metre={1.32} /><Crowd members={DONKEYS} metre={1.32} /></>}
         {busy && <SmokeColumn at={HEARTH} height={9} color="#cfc6b8" spread={.22} count={8} />}
     </>;
 }

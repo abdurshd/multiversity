@@ -183,6 +183,14 @@
           "title": "Bosh vazir",
           "description": "Doktor, mutaxassislarim bir-biriga zid gap aytyapti, men esa bir soatdan keyin xalqqa murojaat qilishim kerak. Siz bu kasallikni oʻz koʻzingiz bilan koʻrgansiz. Mening oʻrnimda nima qilgan boʻlardingiz?"
         }
+      },
+      "deeds": {
+        "soup": {
+          "verb": "Koʻtarish",
+          "give": "Topshirish",
+          "name": "Boʻlim hamshirasi",
+          "reply": "Issiq shoʻrvami? Markodanmi? Seshanbadan beri oʻtirib ovqatlanganim yoʻq."
+        }
       }
     },
     "lockdown-choice": {
@@ -688,6 +696,11 @@
       "door": "Xalat chiqindiga ketadi. Elena yana yigirmata soʻraydi, oltita berishadi.",
       "brake": "Boʻlimda tinch tun. Oxirgi marta qachon shunday boʻlganini hech kim eslolmaydi.",
       "wait": "Kuzning birinchi tez yordam mashinasi keldi. Jumagacha ular navbatga turadi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Marko shoʻrva qozonini qaytarib soʻramadi. Qozon hamon tungi navbatchilar oshxonasida turibdi, uni hamon kimdir toʻldirib qoʻyadi."
     }
   }
 }

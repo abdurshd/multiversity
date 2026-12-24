@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, type CSSProperties, type RefObject } from 'react';
+import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { Html } from '@react-three/drei';
 import type { Group } from 'three';
 import type { CastPlacement, CharacterDef } from '../types';
 import type { ClipName } from '../people/clips';
 import { Person } from '../people/Person';
+import type { Grip } from '../people/arms';
 import { useExperience } from '../store';
 import { subjects } from '../look/subjects';
 import { softSprite } from './textures';
@@ -27,6 +28,8 @@ export function HeroCharacter({
     rootRef,
     nameplate = true,
     clip: given,
+    grip,
+    load,
 }: {
     def: CharacterDef;
     /** Which body to draw, when it is not the character's own. */
@@ -39,6 +42,9 @@ export function HeroCharacter({
     nameplate?: boolean;
     /** A motion of the scene's own choosing. */
     clip?: ClipName;
+    /** What the figure has in its hands. */
+    grip?: RefObject<Grip | null>;
+    load?: ReactNode;
 }) {
     const ownRoot = useRef<Group>(null);
     const focused = useExperience((state) => state.focusId === def.id);
@@ -60,7 +66,7 @@ export function HeroCharacter({
                 <planeGeometry args={[2.5, 2.1]} />
                 <meshBasicMaterial map={softSprite()} color="#161521" transparent opacity={0.55} depthWrite={false} />
             </mesh>
-            <Person model={model} metre={METRE} clip={clip} phase={seed % 9} gait={motion} size={scale} talking={focused} watch={!motion} />
+            <Person model={model} metre={METRE} clip={clip} phase={seed % 9} gait={motion} size={scale} talking={focused} watch={!motion} grip={grip} load={load} />
             {nameplate && <Html position={[0, 4.02, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
                 <div className="mv-character-name" style={{ '--mv-character-accent': def.accent } as CSSProperties}>
                     {def.name}

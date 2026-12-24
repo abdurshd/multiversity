@@ -64,6 +64,14 @@
           "title": "Samarqand Kengashi",
           "description": "Olov atrofida tumanlarning amirlari, shahzodalar, uch qitʼaning josuslar boshliqlari oʻtiribdi. Xitoy, Anadolu va saltanatning oʻz xaritalari yoyilgan. Amir sukunat talab qilib qoʻlini koʻtaradi. Yoʻllar ayriligʻi fursati keldi."
         }
+      },
+      "deeds": {
+        "water": {
+          "verb": "Suv olish",
+          "give": "Topshirish",
+          "name": "Yusufning akasi",
+          "reply": "Buxorodan beri sakkiz kun yoʻldamiz, tuyalarni esa hech kim oʻylamadi. Xudo xayringizni bersin."
+        }
       }
     },
     "council-choice": {
@@ -631,6 +639,11 @@
       "council-rule": "Daftar atrofida uch vakil toʻplandi. Endi bitta muhr bilan xat ketmaydi.",
       "negotiate": "Yoʻl ochildi. Xonlar imzo chekilishiga guvoh boʻlish uchun oʻz odamlarini yubordi.",
       "crush": "Maydon huvillab qoldi. Yusuf akasini ham safarbarlik roʻyxatiga yozishga majbur."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Maydondagi tuyakashlar buni yillar davomida aytib yurishdi: kengash yigʻilgan kuni saroydan bir kishi ularning tuyalariga suv tashib bergan."
     }
   }
 }

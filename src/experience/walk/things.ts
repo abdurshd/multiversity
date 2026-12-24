@@ -1,0 +1,64 @@
+import { BoxGeometry, CylinderGeometry, LatheGeometry, SphereGeometry, TorusGeometry, Vector2, type BufferGeometry } from 'three';
+import { join, piece, pipe } from '../battle/machines';
+import type { ThingId } from '../types';
+
+/* What the player can carry, in metres, standing on its own foot. */
+const turned = (points: [number, number][], sides = 28) => new LatheGeometry(points.map(([r, y]) => new Vector2(r, y)), sides);
+
+/** A two-handled water jar of glazed clay, full to the neck. */
+export function buildJar() {
+    const out: BufferGeometry[] = [
+        piece(turned([[0, 0], [.095, 0], [.105, .02], [.17, .13], [.19, .23], [.165, .33], [.09, .41], [.068, .45], [.07, .5], [.095, .53], [.085, .535], [.058, .49], [0, .485]]), '#a4643c'),
+        piece(turned([[.172, .135], [.194, .23], [.17, .325]]), '#1f7f8c'),
+        piece(turned([[.196, .215], [.197, .245]]), '#e9ddc0'),
+        piece(new CylinderGeometry(.06, .06, .012, 20), '#4f9fb4', [0, .5, 0]),
+    ];
+    for (const s of [-1, 1]) out.push(piece(new TorusGeometry(.075, .014, 8, 18, Math.PI * 1.15), '#8d5230', [s * .11, .41, 0], [0, s > 0 ? 0 : Math.PI, -.9]));
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; out.push(piece(new SphereGeometry(.012, 6, 5), '#e9ddc0', [Math.sin(a) * .186, .275, Math.cos(a) * .186])); }
+    return join(out);
+}
+
+/** The café's big soup pot with its lid ajar and a ladle in it. */
+export function buildSoup() {
+    const steel = '#c3c9cc', dark = '#7d868b', out: BufferGeometry[] = [
+        piece(turned([[0, 0], [.2, 0], [.215, .015], [.215, .3], [.225, .305], [.225, .32], [.205, .32], [.203, .26], [0, .26]], 36), steel),
+        piece(new CylinderGeometry(.2, .2, .012, 32), '#c8662c', [0, .272, 0]),
+        piece(turned([[.219, .05], [.2195, .075]], 36), dark),
+        piece(turned([[0, .05], [.05, .045], [.19, .012], [.21, 0], [.205, .02], [.05, .056], [0, .06]], 36), steel, [.06, .33, -.05], [.12, 0, -.24]),
+        piece(new SphereGeometry(.026, 12, 9), '#1e2226', [.075, .405, -.045]),
+        piece(pipe(.009, .4, .009, 8), dark, [-.1, .42, .07], [.35, 0, .5]),
+    ];
+    for (const s of [-1, 1]) out.push(piece(new TorusGeometry(.05, .012, 8, 18, Math.PI), '#1e2226', [s * .212, .24, 0], [Math.PI / 2, 0, s > 0 ? -Math.PI / 2 : Math.PI / 2]));
+    return join(out);
+}
+
+/** A computing module on its tray: finned coolers, gold contacts and two handles. */
+export function buildModule() {
+    const out: BufferGeometry[] = [
+        piece(new BoxGeometry(.46, .03, .34), '#2b333b', [0, .015, 0]), piece(new BoxGeometry(.44, .012, .32), '#0f4f42', [0, .036, 0]),
+        piece(new BoxGeometry(.46, .1, .014), '#c5ced6', [0, .05, .17]), piece(new BoxGeometry(.36, .02, .03), '#d9a441', [0, .04, -.18]),
+    ];
+    for (const x of [-.11, .11]) {
+        out.push(piece(new BoxGeometry(.16, .02, .2), '#8d99a5', [x, .052, 0]));
+        for (let i = 0; i < 11; i++) out.push(piece(new BoxGeometry(.006, .06, .2), '#c98a4a', [x - .075 + i * .015, .09, 0]));
+    }
+    for (const s of [-1, 1]) out.push(piece(new TorusGeometry(.045, .01, 8, 16, Math.PI), '#e8842f', [s * .235, .03, 0], [Math.PI / 2, 0, s > 0 ? -Math.PI / 2 : Math.PI / 2]), piece(new BoxGeometry(.05, .02, .008), '#6fe0ff', [s * .15, .06, .178]));
+    return join(out);
+}
+
+interface ThingDef {
+    build: () => BufferGeometry;
+    /** Where the hands hold it: half the width between them, and the place before the chest, in metres. */
+    grip: { half: number; up: number; ahead: number };
+    /** Height of the hands above the foot of the thing. */
+    hands: number;
+    roughness: number;
+    metalness: number;
+    steam?: boolean;
+}
+
+export const THINGS: Record<ThingId, ThingDef> = {
+    jar: { build: buildJar, grip: { half: .17, up: -.24, ahead: .36 }, hands: .2, roughness: .42, metalness: 0 },
+    soup: { build: buildSoup, grip: { half: .24, up: -.27, ahead: .4 }, hands: .22, roughness: .32, metalness: .55, steam: true },
+    module: { build: buildModule, grip: { half: .26, up: -.2, ahead: .38 }, hands: .03, roughness: .4, metalness: .4 },
+};

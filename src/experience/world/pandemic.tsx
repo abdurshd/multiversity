@@ -1,3 +1,4 @@
+import { Canteen, KitchenAtTheDoor } from './pandemic/Canteen';
 import { Houses } from './Houses';
 import type { House } from './houseKit';
 import { Model } from './Model';
@@ -213,6 +214,7 @@ export function CovidCity() {
                 {open && <Ambulance at={[-20, 0, 45]} heading={Math.PI} />}
                 <Triage />
                 <CaseBoard />
+                {(id === 'explore-city' || id === 'lockdown-choice') && <Canteen />}
                 <Crowd spots={[{ at: [-8, 0, -30], count: 2, spread: 4, facing: 0.2 }]} palette={WARD_STAFF} seed={37} scale={6} />
                 {open && <Crowd spots={[{ at: [40, 0, 12], count: 16, spread: 12, facing: -1.4 }, { at: [8, 0, 22], count: 14, spread: 20, facing: 2 }, { at: [-30, 0, 24], count: 10, spread: 12, facing: 1 }]} palette={TODAY_PEOPLE} seed={39} scale={6} />}
             </>}
@@ -222,6 +224,7 @@ export function CovidCity() {
                 <CaseBoard />
             </>}
             {empty && <>
+                <KitchenAtTheDoor />
                 <Ambulance at={[-17, 0, -28]} heading={Math.PI} />
                 <Crowd spots={[{ at: [6, 0, -30], count: 2, spread: 3, facing: 0.3 }]} palette={WARD_STAFF} seed={41} scale={6} />
             </>}

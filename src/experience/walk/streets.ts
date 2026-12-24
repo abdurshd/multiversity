@@ -30,7 +30,7 @@ function street(outfit: CharacterDef['outfit'], robe: string, accent: string,
 export const streets: Partial<Record<EnvironmentId, Street>> = {
     'samarkand-day': street('scholar', '#1d6974', '#e7ac4e', [9, 14], [-19, 19, -20, 41], {
         registan: [0, -17], mosque: [17, -16], mausoleum: [-11, 25], council: [0, 40],
-    }, [[0, 2, 5], [-18.6, 16.4, 2.7], [18.4, 9.6, 2.7], [-20, 9, 3.4], [-17, 26, 3]]),
+    }, [[0, 2, 5], [-18.6, 16.4, 2.7], [18.4, 9.6, 2.7], [-20, 9, 3.4], [-17, 26, 3], [-11.4, 30.8, 2], [-11, 36, 3.4]]),
     'senate-1825': street('frock-coat', '#406a5b', '#c9a86a', [3, 25], [-24, 27, -20, 34], {
         monument: [-11.5, -13.5], regiments: [0, 1], documents: [1, 19], room: [-18.7, 20],
     }, [[-16, -8, 4.4], [-20.5, -8, 4.4], [-7.5, -8, 1], [6.7, -8, 1], [-7.5, 9, 1], [6.7, 9, 1], [1, 18, 1.7], [-19, 14.4, 5], [16, 12.4, 3],
@@ -95,6 +95,11 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
 
 /** How much smaller than usual the player's figure, and so the camera's distance, is in a scene. */
 export const closeness = (place: EnvironmentId) => Math.min(1, (streets[place]?.scale ?? 1.55) / 1.55) ** .8;
+
+/** Scale of the player's figure in a scene, and with it how long a metre is there. */
+export const figureScale = (id: string, place: EnvironmentId) => id === 'witness' && streets[place]?.scale
+    || (place === 'mars-2150' ? 1.46 : place === 'samarkand-day' ? .74 : place === 'earth-2100' ? 1.66 : id === 'witness' ? 1.55 : 2.49);
+export const metreOf = (id: string, place: EnvironmentId) => figureScale(id, place) * 1.83;
 
 export const useStreetView = create<{ overhead: boolean }>(() => ({ overhead: false }));
 

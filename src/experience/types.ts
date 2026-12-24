@@ -56,6 +56,30 @@ export interface Hotspot {
     effects?: StatEffects;
 }
 
+// ─── Deeds (things done by hand while walking) ─────────────────────────────
+
+/** Objects that a player can carry; `walk/things.ts` models them. */
+export type ThingId = 'jar' | 'soup' | 'module';
+
+/** Something the player does by hand in a walking scene. Never needed to go on with the story. */
+export interface Deed {
+    id: string;
+    /** Where the work is done, or where the thing waits to be picked up. */
+    at: Vec3;
+    /** One short verb for the key button. */
+    verb: string;
+    /** Seconds the key is held; absent or 0 means a tap. */
+    hold?: number;
+    /** What is picked up here, and where it is wanted. */
+    carry?: { thing: ThingId; to: Vec3; verb: string; hold?: number };
+    /** Added to the run when the deed is done. Later scenes and endings can ask for it. */
+    flag: string;
+    /** One line in answer, by a character of the episode or by somebody named here. */
+    reply: string;
+    speaker?: string;
+    name?: string;
+}
+
 // ─── Choices ───────────────────────────────────────────────────────────────
 
 export interface ExperienceChoice {
@@ -270,6 +294,7 @@ export interface ExploreBeat {
     environment: EnvironmentId;
     prompt: string;
     hotspots: Hotspot[];
+    deeds?: Deed[];
     /** Initial camera for the orbit controls. */
     camera: { position: Vec3; target: Vec3 };
 }
@@ -416,6 +441,8 @@ export interface ExperienceScript {
     initialStats: Record<StatKey, number>;
     beats: Record<string, Beat>;
     endings: EndingDef[];
+    /** Lines that join whichever ending is reached, before its last one, for players who carry their flag. */
+    memories?: (NarrationLine & { when: string })[];
     /** Historical figures who appear in the episode, by id. */
     characters?: Record<string, CharacterDef>;
     /** Fallback ending id if nothing matches. */
