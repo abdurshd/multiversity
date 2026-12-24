@@ -150,7 +150,7 @@ export function PeriodTheatre({ drape }: { drape: THREE.Texture }) {
             {(booth || escort) && <>
                 <PeriodFigure person="lincoln" position={[-1.64, 0, 0.26]} scale={0.67}
                     facing={-1.2} gesture={booth && narration > 0 ? 'rest' : 'listen'} />
-                {booth && (narration === 1 || ending) && <PeriodFigure person="visitor" position={[0.47, 0, -2.44]} scale={0.63} facing={-0.4} />}
+                {booth && (narration === 1 || ending) && <PeriodFigure person="booth" position={[0.47, 0, -2.44]} scale={0.63} facing={-0.4} />}
             </>}
             {escort && <>
                 <PeriodFigure person="escort" position={[-1.8, 0, 3.22]} scale={0.65} facing={-0.66} />

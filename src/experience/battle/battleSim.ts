@@ -1,7 +1,7 @@
 /* Real-time battle simulation: pure logic, rendered by BattleView. */
 import { create } from 'zustand';
-import type { BattleConfig, BattleDeployment, BattleModifier, BattleOutcome, BattleSide, TacticalEvent, UnitType } from '../types';
-import { batteryPositions, formationHeading } from './deployment';
+import type { BattleConfig, BattleDeployment, BattleModifier, BattleOutcome, BattleSide, StatKey, TacticalEvent, UnitType } from '../types';
+import { batteryPositions, crossingBounds, formationHeading } from './deployment';
 
 // ─── Unit ──────────────────────────────────────────────────────────────────
 export interface Unit {
@@ -21,7 +21,10 @@ export interface Unit {
     post?: { x: number; z: number };
     target: number;
     cooldown: number;
+    retargetAt: number;
+    advanceAt: number;
     lastAttack: number;
+    pendingDamage: number;
     /** Time since death (for fall + sink animation). */
     deadT: number;
     bobPhase: number;
@@ -68,6 +71,8 @@ export interface BattleState {
     time: number;
     firedEvents: string[];
     lastEventTime: number;
+    seed: number;
+    moraleShift: number;
     resolution: BattleResolution | null;
     playerAttackMult: number;
     playerDefenseMult: number;
@@ -80,7 +85,7 @@ export interface BattleState {
     /** Musket/cannon smoke puffs (musket era). */
     smoke: { x: number; z: number; dx: number; dz: number; t: number }[];
     /** Last strike target, for the impact marker. */
-    strikeTarget: { x: number; z: number; t: number } | null;
+    strikeTarget: { x: number; z: number; t: number; kind: 'air' | 'battery' } | null;
     /** Running counts of shots, heavy impacts and melee hits (the sound layer reads the deltas). */
     fx: { shots: number; booms: number; hits: number };
 }
@@ -117,17 +122,25 @@ function statsFor(type: UnitType, musket: boolean, modern: boolean, armour: bool
 
 const GRAVITY = 22;
 
-let seedCounter = 1;
-function rnd() {
-    // light deterministic-ish jitter
-    seedCounter = (seedCounter * 16807) % 2147483647;
-    return seedCounter / 2147483647;
+type CampaignStats = Record<StatKey, number>;
+
+export function campaignReadiness(current: CampaignStats, initial: CampaignStats) {
+    const strength = current.strength - initial.strength;
+    const diplomacy = current.diplomacy - initial.diplomacy;
+    const chaos = current.chaos - initial.chaos;
+    return Math.min(1.16, Math.max(0.88, 1 + strength * 0.004 + diplomacy * 0.002 - chaos * 0.003));
+}
+
+function random(state: Pick<BattleState, 'seed'>) {
+    state.seed = (state.seed * 16807) % 2147483647;
+    return state.seed / 2147483647;
 }
 
 function spawnArmy(
-    units: Unit[], side: BattleSide, type: UnitType, count: number, attack: number, defense: number, musket = false, modern = false, armour = false,
-    deployment?: BattleDeployment,
+    state: Pick<BattleState, 'units' | 'seed'>, side: BattleSide, type: UnitType, count: number,
+    attack: number, defense: number, musket: boolean, modern: boolean, armour: boolean, deployment?: BattleDeployment, startTime = 0,
 ) {
+    const { units } = state;
     const sign = side === 'player' ? 1 : -1;
     const anchor = deployment?.[side];
     const [baseX, baseZ] = anchor?.at ?? [0, side === 'player' ? 45 : -42];
@@ -135,6 +148,7 @@ function spawnArmy(
     const forwardX = Math.sin(heading);
     const forwardZ = Math.cos(heading);
     const rowOffset = type === 'archer' ? 16 : type === 'cavalry' ? 8 : 0;
+    const crossing = !anchor?.hold && crossingBounds(deployment);
     const specialist = type === 'cavalry' || (modern && type === 'archer');
     const spacing = type === 'cavalry' && armour ? 5.2 : specialist ? 3.9 : 3.2;
     const perRow = Math.max(2, Math.floor((anchor?.width ?? 70) / spacing));
@@ -146,10 +160,10 @@ function spawnArmy(
         // Fill the center out so reinforcements can extend a partial rank.
         const lane = col % 2 === 0 ? col / 2 : -(col + 1) / 2;
         const s = statsFor(type, musket, modern, armour);
-        const lateral = lane * spacing + (rnd() - 0.5) * 1.2;
+        const lateral = lane * spacing + (random(state) - 0.5) * 1.2;
         const depth = rowOffset + row * (specialist ? spacing : 3);
         const x = baseX + (anchor ? lateral * forwardZ - depth * forwardX : lateral);
-        const z = baseZ + (anchor ? -lateral * forwardX - depth * forwardZ : sign * depth) + (rnd() - 0.5) * 1.4;
+        const z = baseZ + (anchor ? -lateral * forwardX - depth * forwardZ : sign * depth) + (random(state) - 0.5) * 1.4;
         units.push({
             side,
             type,
@@ -159,47 +173,50 @@ function spawnArmy(
             maxHp: s.hp * defense,
             dmg: s.dmg * attack,
             range: s.range,
-            speed: s.speed * (0.9 + rnd() * 0.2),
-            state: anchor?.hold ? 'hold' : 'advance',
+            speed: s.speed * (0.9 + random(state) * 0.2),
+            state: anchor?.hold || crossing ? 'hold' : 'advance',
             heading,
             lane: lane * 2 / perRow,
             waypoint: anchor?.route?.length ? 0 : undefined,
             post: anchor?.hold ? { x, z } : undefined,
             target: -1,
-            cooldown: rnd(),
+            cooldown: random(state),
+            retargetAt: 0,
+            advanceAt: startTime + (crossing ? row * 0.33 + rowOffset * 0.14 : 0),
             lastAttack: -Infinity,
+            pendingDamage: 0,
             deadT: 0,
-            bobPhase: rnd() * Math.PI * 2,
+            bobPhase: random(state) * Math.PI * 2,
         });
     }
 }
 
-export function createBattle(config: BattleConfig, deployment = config.deployment): BattleState {
-    seedCounter = 1;
-    const units: Unit[] = [];
+export function createBattle(config: BattleConfig, deployment = config.deployment, readiness = 1): BattleState {
+    const state = { seed: 1, units: [] as Unit[] };
     const p = config.player;
     const e = config.enemy;
     const m = usesFirearms(config);
     const mo = isModernEra(config);
     const ar = config.era === 'ww2';
-    spawnArmy(units, 'player', 'infantry', p.infantry, p.attack, p.defense, m, mo, ar, deployment);
-    spawnArmy(units, 'player', 'cavalry', p.cavalry, p.attack, p.defense, m, mo, ar, deployment);
-    spawnArmy(units, 'player', 'archer', p.archers, p.attack, p.defense, m, mo, ar, deployment);
-    spawnArmy(units, 'enemy', 'infantry', e.infantry, e.attack, e.defense, m, mo, ar, deployment);
-    spawnArmy(units, 'enemy', 'cavalry', e.cavalry, e.attack, e.defense, m, mo, ar, deployment);
-    spawnArmy(units, 'enemy', 'archer', e.archers, e.attack, e.defense, m, mo, ar, deployment);
+    spawnArmy(state, 'player', 'infantry', p.infantry, p.attack, p.defense, m, mo, ar, deployment);
+    spawnArmy(state, 'player', 'cavalry', p.cavalry, p.attack, p.defense, m, mo, ar, deployment);
+    spawnArmy(state, 'player', 'archer', p.archers, p.attack, p.defense, m, mo, ar, deployment);
+    spawnArmy(state, 'enemy', 'infantry', e.infantry, e.attack, e.defense, m, mo, ar, deployment);
+    spawnArmy(state, 'enemy', 'cavalry', e.cavalry, e.attack, e.defense, m, mo, ar, deployment);
+    spawnArmy(state, 'enemy', 'archer', e.archers, e.attack, e.defense, m, mo, ar, deployment);
     return {
+        ...state,
         config,
         deployment,
-        units,
         projectiles: [],
         impacts: [],
         time: 0,
         firedEvents: [],
         lastEventTime: -Infinity,
+        moraleShift: 0,
         resolution: null,
-        playerAttackMult: 1,
-        playerDefenseMult: 1,
+        playerAttackMult: readiness,
+        playerDefenseMult: readiness,
         playerArcherMult: 1,
         enemyAttackMult: 1,
         fireArrows: false,
@@ -224,6 +241,7 @@ export function triggerAbility(state: BattleState, id: AbilityId, target?: { x: 
     a.active = ABILITIES[id].duration;
     a.uses += 1;
     if (id === 'rally') {
+        if (state.moraleShift < 0) state.moraleShift = Math.min(0, state.moraleShift + 0.04);
         for (const u of state.units) {
             if (u.side !== 'player') continue;
             if (u.state === 'rout') u.state = 'advance';
@@ -233,19 +251,19 @@ export function triggerAbility(state: BattleState, id: AbilityId, target?: { x: 
     if (id === 'strike') {
         const tx0 = target?.x ?? 0;
         const tz0 = target?.z ?? -40;
-        state.strikeTarget = { x: tx0, z: tz0, t: 0 };
+        const airStrike = state.config.era === 'ww2';
+        state.strikeTarget = { x: tx0, z: tz0, t: 0, kind: airStrike ? 'air' : 'battery' };
         const { positions } = batteryPositions(state.deployment, usesFirearms(state.config));
         for (let i = 0; i < 8; i++) {
-            const ang = rnd() * Math.PI * 2;
-            const rad = Math.sqrt(rnd()) * 7;
+            const ang = random(state) * Math.PI * 2;
+            const rad = Math.sqrt(random(state)) * 7;
             const tx = tx0 + Math.cos(ang) * rad;
             const tz = tz0 + Math.sin(ang) * rad;
-            const airStrike = state.config.era === 'ww2';
             const [cx, , cz] = positions[i % positions.length];
             const x0 = airStrike ? tx - 12 : cx;
-            const z0 = airStrike ? tz + 24 + rnd() * 9 : cz;
+            const z0 = airStrike ? tz + 24 + random(state) * 9 : cz;
             const y0 = airStrike ? 38 : 2;
-            const T = 2 + rnd() * 0.7;
+            const T = 2 + random(state) * 0.7;
             state.projectiles.push({
                 kind: 'stone',
                 x: x0, y: y0, z: z0,
@@ -261,27 +279,33 @@ export function triggerAbility(state: BattleState, id: AbilityId, target?: { x: 
 
 export function morale(state: BattleState, side: BattleSide): number {
     let alive = 0;
+    let survivors = 0;
     let total = 0;
     for (const u of state.units) {
         if (u.side !== side) continue;
         total += 1;
-        if (u.state !== 'dead') alive += u.hp / u.maxHp * 0.5 + 0.5;
+        if (u.state !== 'dead') {
+            alive += u.hp / u.maxHp * 0.5 + 0.5;
+            survivors++;
+        }
     }
-    return total === 0 ? 0 : alive / total;
+    if (total === 0) return 0;
+    const composure = side === 'player' ? state.moraleShift * survivors : 0;
+    return Math.min(1, Math.max(0, (alive + composure) / total));
 }
 
 export function applyModifier(state: BattleState, mod: BattleModifier) {
     const p = state.config.player;
     if (mod.flankCavalry) {
-        const sign = rnd() > 0.5 ? 1 : -1;
+        const sign = random(state) > 0.5 ? 1 : -1;
         const [fieldX, fieldZ] = state.deployment?.objective.at ?? [0, 0];
         for (let i = 0; i < mod.flankCavalry; i++) {
             const s = state.config.era === 'ww2' ? TANK : STATS.cavalry;
             state.units.push({
                 side: 'player',
                 type: 'cavalry',
-                x: fieldX + sign * (47 + rnd() * 10),
-                z: fieldZ - 10 + rnd() * 20,
+                x: fieldX + sign * (47 + random(state) * 10),
+                z: fieldZ - 10 + random(state) * 20,
                 hp: s.hp * p.defense,
                 maxHp: s.hp * p.defense,
                 dmg: s.dmg * p.attack * 1.2,
@@ -290,10 +314,13 @@ export function applyModifier(state: BattleState, mod: BattleModifier) {
                 state: 'advance',
                 heading: -sign * Math.PI / 2,
                 target: -1,
-                cooldown: rnd(),
+                cooldown: random(state),
+                retargetAt: 0,
+                advanceAt: state.time,
                 lastAttack: -Infinity,
+                pendingDamage: 0,
                 deadT: 0,
-                bobPhase: rnd() * Math.PI * 2,
+                bobPhase: random(state) * Math.PI * 2,
             });
         }
     }
@@ -305,11 +332,12 @@ export function applyModifier(state: BattleState, mod: BattleModifier) {
         // Lob stones from behind the player line at the enemy mass.
         const { positions } = batteryPositions(state.deployment, usesFirearms(state.config));
         const [enemyX, enemyZ] = state.deployment?.enemy.at ?? [0, -47];
+        state.strikeTarget = { x: enemyX, z: enemyZ, t: 0, kind: 'battery' };
         for (let i = 0; i < mod.catapultBarrage; i++) {
-            const tx = enemyX + (rnd() - 0.5) * 50;
-            const tz = enemyZ + (rnd() - 0.5) * 24;
+            const tx = enemyX + (random(state) - 0.5) * 50;
+            const tz = enemyZ + (random(state) - 0.5) * 24;
             const [x0, , z0] = positions[i % positions.length];
-            const T = 2.2 + rnd() * 0.8;
+            const T = 2.2 + random(state) * 0.8;
             state.projectiles.push({
                 kind: 'stone',
                 x: x0, y: 2, z: z0,
@@ -325,41 +353,81 @@ export function applyModifier(state: BattleState, mod: BattleModifier) {
     if (mod.enemyAttackMult) state.enemyAttackMult *= mod.enemyAttackMult;
     if (mod.enemyReinforcements) {
         const e = state.config.enemy;
-        spawnArmy(state.units, 'enemy', 'infantry', mod.enemyReinforcements, e.attack, e.defense,
-            usesFirearms(state.config), isModernEra(state.config), state.config.era === 'ww2', state.deployment);
+        spawnArmy(state, 'enemy', 'infantry', mod.enemyReinforcements, e.attack, e.defense,
+            usesFirearms(state.config), isModernEra(state.config), state.config.era === 'ww2', state.deployment, state.time);
     }
     if (mod.moraleShift) {
-        // Positive shifts restore wounded units. Negative shifts wear down the line.
-        const sign = Math.sign(mod.moraleShift);
-        const n = Math.floor(Math.abs(mod.moraleShift) * 40);
-        const players = state.units.filter((u) => u.side === 'player' && u.state !== 'dead'
-            && (sign > 0 ? u.hp < u.maxHp : u.hp > 1));
-        for (let i = 0; i < n && i < players.length; i++) {
-            const pick = i + Math.floor(rnd() * (players.length - i));
-            const u = players[pick];
-            players[pick] = players[i];
-            players[i] = u;
-            u.hp = Math.min(u.maxHp, Math.max(Math.min(1, u.maxHp), u.hp + sign * u.maxHp * 0.3));
-        }
+        state.moraleShift = Math.min(0.12, Math.max(-0.35, state.moraleShift + mod.moraleShift));
     }
 }
 
-/** Returns a tactical event that should fire now, if any. */
+const ROUT_MORALE = { player: 0.18, enemy: 0.22 };
+const EVENT_SPACING = 3;
+
+/** Poll in script order. A pressure trigger can bring its scheduled fallback forward. */
 export function dueEvent(state: BattleState): TacticalEvent | null {
-    if (state.time - state.lastEventTime < 3) return null;
+    if (state.time - state.lastEventTime < EVENT_SPACING) return null;
+    const event = state.config.events.find(candidate => !state.firedEvents.includes(candidate.id));
+    if (!event) return null;
     const player = morale(state, 'player');
     const enemy = morale(state, 'enemy');
-    for (const ev of state.config.events) {
-        if (state.firedEvents.includes(ev.id)) continue;
-        if (ev.atTime !== undefined) {
-            // Time is the normal trigger. Advance a late decision into the fighting
-            // when one line is weakening, before the rout becomes irreversible.
-            const underPressure = Math.min(player, enemy) < 0.55;
-            if (state.time >= ev.atTime || (underPressure && state.time >= Math.min(ev.atTime * 0.5, 12))) return ev;
-        }
-        if (ev.whenMoraleBelow && (ev.whenMoraleBelow.side === 'player' ? player : enemy) < ev.whenMoraleBelow.value) return ev;
+    const collapse = player < ROUT_MORALE.player || enemy < ROUT_MORALE.enemy;
+    if (collapse || (event.atTime !== undefined && state.time >= event.atTime)) return event;
+    const pressure = event.whenMoraleBelow;
+    const earliest = Math.max(10, (event.atTime ?? 0) - 8);
+    if (pressure && state.time >= earliest && (pressure.side === 'player' ? player : enemy) < pressure.value) {
+        return event;
     }
     return null;
+}
+
+type FormationGrid = Map<number, Unit[]>;
+const FORMATION_CELL = 5;
+const cellKey = (x: number, z: number) => x * 65536 + z;
+
+function formationGrid(units: Unit[]): FormationGrid {
+    const cells: FormationGrid = new Map();
+    for (const unit of units) {
+        if (unit.state === 'dead' || unit.state === 'rout') continue;
+        const key = cellKey(Math.floor(unit.x / FORMATION_CELL), Math.floor(unit.z / FORMATION_CELL));
+        const cell = cells.get(key);
+        if (cell) cell.push(unit);
+        else cells.set(key, [unit]);
+    }
+    return cells;
+}
+
+function spaceFormation(unit: Unit, cells: FormationGrid, step: number, armour: boolean, crossing: boolean) {
+    if (unit.post && unit.state === 'hold') return;
+    const cx = Math.floor(unit.x / FORMATION_CELL);
+    const cz = Math.floor(unit.z / FORMATION_CELL);
+    let dx = 0;
+    let dz = 0;
+    for (let x = cx - 1; x <= cx + 1; x++) {
+        for (let z = cz - 1; z <= cz + 1; z++) {
+            const neighbors = cells.get(cellKey(x, z));
+            if (!neighbors) continue;
+            for (const other of neighbors) {
+                if (other === unit || other.state === 'dead') continue;
+                const ox = unit.x - other.x;
+                const oz = unit.z - other.z;
+                const distance2 = ox * ox + oz * oz;
+                const heavy = armour && (unit.type === 'cavalry' || other.type === 'cavalry');
+                const spacing = unit.side !== other.side ? (heavy ? 2.6 : 1.1)
+                    : (heavy ? 4.1 : 2.6) * (crossing ? 1.18 : 1);
+                if (distance2 >= spacing * spacing) continue;
+                const distance = Math.sqrt(distance2);
+                const pressure = spacing - distance;
+                dx += distance > 0.001 ? ox * pressure / distance : Math.cos(unit.bobPhase) * pressure;
+                dz += distance > 0.001 ? oz * pressure / distance : Math.sin(unit.bobPhase) * pressure;
+            }
+        }
+    }
+    const displacement = Math.hypot(dx, dz);
+    if (displacement < 0.01) return;
+    const scale = Math.min(displacement * step, step * (crossing ? 2.35 : 1.7)) / displacement;
+    unit.x += dx * scale;
+    unit.z += dz * scale;
 }
 
 export function tick(state: BattleState, dt: number) {
@@ -380,6 +448,8 @@ export function tick(state: BattleState, dt: number) {
     const modern = isModernEra(state.config);
     const armour = state.config.era === 'ww2';
     const forms = state.deployment;
+    const cells = formationGrid(units);
+    const crossing = crossingBounds(forms);
 
     // retarget at staggered intervals, fight, move
     for (let i = 0; i < units.length; i++) {
@@ -393,11 +463,13 @@ export function tick(state: BattleState, dt: number) {
             u.z += Math.cos(u.heading) * u.speed * 1.4 * dt;
             continue;
         }
+        if (state.time < u.advanceAt) continue;
         u.cooldown -= dt;
 
         // (re)acquire target
         let t = u.target >= 0 ? units[u.target] : undefined;
-        if (!t || t.state === 'dead' || t.state === 'rout') {
+        if (!t || t.state === 'dead' || t.state === 'rout' || state.time >= u.retargetAt) {
+            u.retargetAt = state.time + 0.85 + u.bobPhase * 0.16;
             let best = -1;
             let bestD = Infinity;
             // sample stride keeps retargeting cheap
@@ -405,7 +477,9 @@ export function tick(state: BattleState, dt: number) {
             for (let j = (i % stride); j < units.length; j += stride) {
                 const v = units[j];
                 if (v.side === u.side || v.state === 'dead' || v.state === 'rout') continue;
-                const d = (v.x - u.x) ** 2 + (v.z - u.z) ** 2;
+                const lateral = u.lane !== undefined && v.lane !== undefined
+                    ? Math.abs(u.lane + v.lane) * 4 : 0;
+                const d = (v.x - u.x) ** 2 + (v.z - u.z) ** 2 + lateral * lateral;
                 if (d < bestD) { bestD = d; best = j; }
             }
             u.target = best;
@@ -429,7 +503,7 @@ export function tick(state: BattleState, dt: number) {
             u.state = 'fight';
             u.heading = Math.atan2(dx, dz);
             if (u.cooldown <= 0) {
-                u.cooldown = 0.8 + rnd() * 0.5;
+                u.cooldown = 0.8 + random(state) * 0.5;
                 u.lastAttack = state.time;
                 let dmg = u.dmg;
                 if (u.side === 'player') {
@@ -440,8 +514,8 @@ export function tick(state: BattleState, dt: number) {
                 } else {
                     dmg *= state.enemyAttackMult;
                 }
-                // modern infantry going over the top move in rushes behind the barrage: harder to hit
-                const rushing = modern && charging && t.type === 'infantry' ? 1.25 : 1;
+                // A rush leaves the infantry exposed until it reaches the opposing line.
+                const rushing = modern && charging && t.type === 'infantry' ? 0.82 : 1;
                 const shoots = u.type === 'archer' || (musket && u.type === 'infantry') || (armour && u.type === 'cavalry');
                 const inCover = t.post && (t.x - t.post.x) ** 2 + (t.z - t.post.z) ** 2 < 9;
                 const cover = inCover && shoots && dist > 6 ? forms?.[t.side].cover ?? 1 : 1;
@@ -451,7 +525,7 @@ export function tick(state: BattleState, dt: number) {
                 }
                 if (shoots && dist > 6) {
                     state.fx.shots += 1;
-                    // loose an arrow (visual); damage applies on a short delay via projectile hit
+                    // Render a tracer for the shot. Damage is resolved on this tick.
                     const T = modern ? Math.max(0.15, dist / 70) : Math.max(0.5, dist / 26);
                     state.projectiles.push({
                         kind: u.side === 'player' && state.fireArrows ? 'fire-arrow' : 'arrow',
@@ -463,11 +537,7 @@ export function tick(state: BattleState, dt: number) {
                     });
                 }
                 if (!(shoots && dist > 6)) state.fx.hits += 1;
-                t.hp -= dmg / (cover * defenseMult);
-                if (t.hp <= 0 && t.state !== 'dead') {
-                    t.state = 'dead';
-                    t.deadT = 0;
-                }
+                t.pendingDamage += dmg / (cover * defenseMult);
             }
         } else if (post && dist > range + 3) {
             u.state = 'hold';
@@ -482,15 +552,30 @@ export function tick(state: BattleState, dt: number) {
                 const next = route[u.waypoint + 1]?.at ?? waypoint.at;
                 const heading = Math.atan2(next[0] - prev[0], next[1] - prev[1]);
                 const offset = (u.lane ?? 0) * (waypoint.spread ?? anchor.width ?? 70) / 2;
-                if (moveToward(u, waypoint.at[0] + Math.cos(heading) * offset, waypoint.at[1] - Math.sin(heading) * offset, step)) {
-                    u.waypoint++;
-                }
+                const x = waypoint.at[0] + Math.cos(heading) * offset;
+                const z = waypoint.at[1] - Math.sin(heading) * offset;
+                if (moveToward(u, x, z, step)) u.waypoint++;
             } else if (post) {
                 const offset = Math.min(2.4, dist);
                 moveToward(u, post.x + dx / dist * offset, post.z + dz / dist * offset, step);
             } else {
                 moveToward(u, t.x, t.z, step);
             }
+        }
+        spaceFormation(u, cells, dt, armour, crossing !== undefined);
+        if (crossing && u.z > crossing.near && u.z < crossing.far) {
+            u.x = Math.min(crossing.right, Math.max(crossing.left, u.x));
+        }
+    }
+
+    // Both lines get to fire this step before applying casualties.
+    for (const unit of units) {
+        if (!unit.pendingDamage) continue;
+        unit.hp -= unit.pendingDamage;
+        unit.pendingDamage = 0;
+        if (unit.hp <= 0) {
+            unit.state = 'dead';
+            unit.deadT = 0;
         }
     }
 
@@ -529,9 +614,10 @@ export function tick(state: BattleState, dt: number) {
     // morale + rout + outcome
     const pm = morale(state, 'player');
     const em = morale(state, 'enemy');
-    if (!state.outcome) {
-        if (em < 0.22 || pm < 0.18) {
-            const losing: BattleSide = em < 0.22 && (pm >= 0.18 || em < pm) ? 'enemy' : 'player';
+    // Present the pending tactical response before committing either army to a rout.
+    if (!state.outcome && state.firedEvents.length === state.config.events.length) {
+        if (em < ROUT_MORALE.enemy || pm < ROUT_MORALE.player) {
+            const losing: BattleSide = em < ROUT_MORALE.enemy && (pm >= ROUT_MORALE.player || em < pm) ? 'enemy' : 'player';
             for (const u of units) {
                 if (u.side !== losing || u.state === 'dead' || u.state === 'rout') continue;
                 const [x, z] = forms?.[losing].at ?? [0, losing === 'player' ? 45 : -42];

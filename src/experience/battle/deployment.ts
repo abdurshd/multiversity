@@ -1,4 +1,4 @@
-import type { BattleBeat, BattleDeployment, BattleSide, BattleTerrain, FieldPoint, FormationAnchor } from '../types';
+import type { BattleBeat, BattleConfig, BattleDeployment, BattleSide, BattleTerrain, FieldPoint, FormationAnchor } from '../types';
 import { coastHeight } from '../world/ww2/coast';
 
 const line = (x: number, z: number, width: number, hold = false): FormationAnchor => ({ at: [x, z], width, hold });
@@ -32,7 +32,8 @@ const presets: Record<string, BattleDeployment> = {
         'ridge', [-6, 38], [[-70, 42], [-6, 42], [-6, 34], [70, 34]]),
     'gettysburg-attack': deployment(march(line(38, 56, 60), [43, 19, 18], [27, 0, 9], [2, -31, 24]), line(-6, -57, 68, true),
         'road', [27, 0], [[-31, -75], [27, 0], [81, 67]]),
-    'pusan-battle': deployment({ ...line(0, 42, 64, true), cover: 1.38 }, march(line(-8, -58, 55), [-4, -30, 6], [-4, 3, 5], [-4, 20, 18]),
+    'pusan-battle': deployment({ ...line(-4, 38, 64, true), cover: 1.38 },
+        march(line(-8, -53, 35), [-4, -34, 11], [-4, -26, 5.7], [-4, 2, 5.7], [-4, 14, 38]),
         'river', [-4, -12], [[-112, -15], [-42, -10], [17, -15], [61, -12], [118, -3]],
         (x, z) => Math.abs(x + 4) < 3.9 && Math.abs(z + 12) < 13 ? 0.82 : 0),
     'chosin-battle': deployment(line(5, 46, 57, true), march(line(-1, -56, 50), [6, -25, 12], [0, 14, 8]),
@@ -43,8 +44,9 @@ const presets: Record<string, BattleDeployment> = {
         'road', [32, -46], [[-80, 4], [-25, -12], [21, -47], [70, -62]]),
     'kaiserschlacht-battle': deployment(march(line(0, 48, 64), [10, 14, 28], [4, -17, 24]), line(0, -51, 67, true),
         'trench', [4, -49], [[-88, -52], [-55, -48], [-24, -51], [0, -49], [32, -52], [81, -48]]),
-    'sudeten-battle': deployment({ ...line(4, 65, 68, true), cover: 1.43 }, march(line(6, -37, 60), [6, 14, 9], [6, 40, 7]),
-        'trench', [6, 40], [[-88, 32], [-8, 32], [16, 32], [85, 32]]),
+    'sudeten-battle': deployment({ ...line(6, 57, 69, true), cover: 1.43 },
+        march(line(6, -31, 39), [6, 13, 29], [6, 22, 12], [6, 36, 12], [6, 44, 42]),
+        'trench', [6, 32], [[-88, 32], [-8, 32], [16, 32], [85, 32]]),
     'alamein-battle': deployment(march(line(-8, 43, 69), [12, 12, 23], [15, -17, 23]), line(2, -48, 75, true),
         'minefield', [15, -28], [[-83, -30], [-6, -28], [9, -28], [22, -28], [78, -30]]),
     yorktown: deployment(march(line(0, 39, 67), [8, 7, 34], [1, -33, 32]), line(0, -57, 67, true),
@@ -58,6 +60,13 @@ const presets: Record<string, BattleDeployment> = {
         'beach', [9, -43], [[-91, -42], [-59, -53], [-21, -57], [13, -45], [58, -47], [90, -57]], coastHeight),
 };
 
+/** Usable width between the bridge rails and between the border obstacles. */
+export function crossingBounds(field: BattleDeployment | undefined) {
+    if (field === presets['pusan-battle']) return { near: -25, far: 1, left: -7, right: -1 };
+    if (field === presets['sudeten-battle']) return { near: 22, far: 35, left: 0, right: 12 };
+    return undefined;
+}
+
 const openField = deployment(line(0, 45, 69), line(0, -42, 69), 'field', [0, 0]);
 
 export function battleDeployment(beat: BattleBeat): BattleDeployment {
@@ -68,7 +77,10 @@ export function battleDeployment(beat: BattleBeat): BattleDeployment {
 }
 
 /** Highlight both starting lines and their terrain objective when framing the field. */
-export function deploymentCenter({ player, enemy, objective }: BattleDeployment): FieldPoint {
+export function deploymentCenter(field: BattleDeployment): FieldPoint {
+    const { player, enemy, objective } = field;
+    if (field === presets['pusan-battle']) return [-4, 5];
+    if (field === presets['sudeten-battle']) return [6, 30];
     return [(player.at[0] + enemy.at[0] + objective.at[0]) / 3,
         (player.at[1] + enemy.at[1] + objective.at[1]) / 3];
 }
@@ -77,6 +89,36 @@ export function formationHeading(field: BattleDeployment, side: BattleSide): num
     const { at: [x, z], facing } = field[side];
     const [ox, oz] = field[side === 'player' ? 'enemy' : 'player'].at;
     return facing ?? Math.atan2(ox - x, oz - z);
+}
+
+type FieldGuide = { at: FieldPoint; kind: 'cover' | 'crossing' };
+
+export function fieldGuides(battle: BattleConfig): FieldGuide[] {
+    switch (battle.id) {
+        case 'philadelphia-raid':
+            return [{ at: [0, -62], kind: 'cover' }];
+        case 'antietam':
+            return [{ at: [91, 18], kind: 'crossing' }];
+        case 'chosin':
+            return [{ at: [-1, 14], kind: 'crossing' }, { at: [20, 58], kind: 'cover' }];
+        case 'yorktown':
+            return [[-17.3, -56], [17.3, -59]].map(([x, z]) => ({ at: [x, z], kind: 'cover' }));
+        case 'sudeten':
+            return [
+                { at: [6, 31], kind: 'crossing' },
+                ...[-40, 0, 40].map((x): FieldGuide => ({ at: [x, 68], kind: 'cover' })),
+            ];
+        case 'omaha': {
+            const late = battle.enemy.cavalry >= 8;
+            const reinforced = late || battle.player.infantry < 140;
+            const bunkers: FieldPoint[] = [[4, -48], [-46, -81], [48, -81]];
+            if (reinforced) bunkers.push([-28, -47], [29, -48]);
+            if (late && battle.player.infantry < 140) bunkers.push([9, -82]);
+            return bunkers.map(at => ({ at, kind: 'cover' }));
+        }
+        default:
+            return [];
+    }
 }
 
 /** A battery behind the player line, shared by the salvo and the rendered guns. */

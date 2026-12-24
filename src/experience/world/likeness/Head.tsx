@@ -2,12 +2,14 @@ import { useEffect, useMemo } from 'react';
 import type { Likeness } from './profiles';
 import { buildLikeness } from './sculpt';
 
-export function LikenessHead({ profile }: { profile: Likeness }) {
+export function LikenessHead({ profile, bronze }: { profile: Likeness; bronze?: string }) {
     const geometry = useMemo(() => buildLikeness(profile), [profile]);
     useEffect(() => () => geometry.dispose(), [geometry]);
     return (
-        <mesh name="likeness-head" geometry={geometry} castShadow>
-            <meshStandardMaterial vertexColors roughness={0.79} emissive={profile.skin} emissiveIntensity={0.075} />
+        <mesh name={`likeness-${profile.id}`} geometry={geometry} castShadow>
+            <meshStandardMaterial color={bronze} vertexColors={!bronze}
+                roughness={bronze ? .58 : .79} metalness={bronze ? .42 : 0}
+                emissive={bronze ?? profile.skin} emissiveIntensity={bronze ? .12 : .095} />
         </mesh>
     );
 }

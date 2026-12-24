@@ -598,7 +598,11 @@ export function Sudeten1938() {
                 <planeGeometry args={[266, 250]} /><meshStandardMaterial map={terrain} roughness={.98} />
             </mesh>
             <Woodland spots={forests} />
-            {coup && <group position={[-30, .1, -92]}><PlanningRoom dark /><Dispatch position={[0, 0, 5.6]} cabinet sealed /></group>}
+            {coup && <group position={[-30, .1, -92]}>
+                <PlanningRoom dark />
+                <Dispatch position={[0, 0, 5.6]} cabinet sealed />
+                <Portrait officer="hitler" position={[-1.35, .24, 2.91]} facing={.46} scale={.78} />
+            </group>}
             {lost && <>
                 <Plume position={[0, 2, 71]} height={34} />
                 <TankProp position={[9.5, 0, 64]} rotation={.9} helmet="adrian" color="#62704e" wrecked />

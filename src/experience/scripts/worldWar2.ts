@@ -21,7 +21,7 @@ const sudeten: BattleConfig = {
     objective:
         "1 October 1938. There was no deal at Munich, and the German army has crossed the border. Czechoslovakia has 1.25 million men under arms and a chain of new concrete forts in the mountains. Hold the line until France and Britain can strike from the west.",
     player: { ...CZECH_1938, name: 'Czechoslovak Army', infantry: 120, cavalry: 10, archers: 36, attack: 1.0, defense: 1.25 },
-    enemy: { ...GERMAN_GREY, name: 'German Second and Tenth Armies', infantry: 150, cavalry: 16, archers: 30, attack: 1.15, defense: 1.0 },
+    enemy: { ...GERMAN_GREY, name: 'German Second and Tenth Armies', infantry: 150, cavalry: 16, archers: 30, attack: 1.86, defense: 1.0 },
     onVictory: 'hitler-falls',
     onDefeat: 'czech-falls',
     events: [
@@ -51,7 +51,7 @@ const sudeten: BattleConfig = {
         },
         {
             id: 'generals-plot',
-            atTime: 28,
+            atTime: 24,
             title: "The Generals' Plot",
             prompt: "Rumours reach Prague that the chief of the German General Staff, Franz Halder, and other officers were ready to arrest Hitler if he dragged Germany into a war it could lose.",
             options: [
@@ -75,6 +75,7 @@ const sudeten: BattleConfig = {
         },
         {
             id: 'last-line',
+            atTime: 36,
             whenMoraleBelow: { side: 'player', value: 0.5 },
             title: 'The Forts Are Surrounded',
             prompt: 'German pioneers with flamethrowers have reached the first bunkers. Behind you lies the open plain of Bohemia.',
@@ -92,7 +93,7 @@ const sudeten: BattleConfig = {
                     label: 'Fall Back to Moravia',
                     icon: '↩️',
                     description: 'Give up the mountains, save the army, and fight on the next ridge.',
-                    mod: { moraleShift: 0.25 },
+                    mod: { moraleShift: -0.18, attackMult: 0.72, defenseMult: 0.73 },
                 },
             ],
         },
@@ -109,7 +110,7 @@ function alamein(): BattleConfig {
         objective:
             "23 October 1942, 9:40 in the evening. Rommel's army is dug in behind half a million mines, sixty kilometres from Alexandria. Break through the minefields and destroy the Panzer Army Africa before it can reach the Suez Canal.",
         player: { ...BRITISH_DESERT, name: 'British Eighth Army', infantry: 130, cavalry: 16, archers: 34, attack: 1.0, defense: 1.0 },
-        enemy: { ...AFRIKA_KORPS, name: 'Panzer Army Africa', infantry: 125, cavalry: 14, archers: 34, attack: 1.05, defense: 1.3 },
+        enemy: { ...AFRIKA_KORPS, name: 'Panzer Army Africa', infantry: 132, cavalry: 14, archers: 34, attack: 1.40, defense: 1.3 },
         onVictory: 'alamein-won',
         onDefeat: 'alamein-lost',
         events: [
@@ -125,7 +126,7 @@ function alamein(): BattleConfig {
                         icon: '💥',
                         description: 'The biggest British barrage since 1918 lights up the desert for twenty minutes.',
                         effects: { strength: 4 },
-                        mod: { catapultBarrage: 16 },
+                        mod: { catapultBarrage: 16, defenseMult: 0.65 },
                     },
                     {
                         id: 'sappers',
@@ -139,7 +140,7 @@ function alamein(): BattleConfig {
             },
             {
                 id: 'rommel-returns',
-                atTime: 26,
+                atTime: 22,
                 title: 'Rommel Returns',
                 prompt: 'Rommel was in an Austrian hospital when the battle began. He has flown back to Africa and is gathering his panzers for a counter-attack.',
                 options: [
@@ -149,7 +150,7 @@ function alamein(): BattleConfig {
                         icon: '🛡️',
                         description: 'Throw the armoured divisions at one narrow point and smash through, whatever it costs.',
                         effects: { strength: 4 },
-                        mod: { attackMult: 1.2, flankCavalry: 8 },
+                        mod: { attackMult: 0.90, flankCavalry: 5, defenseMult: 0.69, moraleShift: -0.22 },
                     },
                     {
                         id: 'crumbling',
@@ -162,6 +163,7 @@ function alamein(): BattleConfig {
             },
             {
                 id: 'no-retreat',
+                atTime: 34,
                 whenMoraleBelow: { side: 'player', value: 0.5 },
                 title: 'The Breakthrough Stalls',
                 prompt: 'Burning tanks fill the lanes through the minefields. The armoured commanders want to pull back and wait.',
@@ -172,7 +174,7 @@ function alamein(): BattleConfig {
                         icon: '🎖',
                         description: 'Montgomery has promised there will be no more retreats. The tanks go forward again.',
                         effects: { strength: 3 },
-                        mod: { moraleShift: 0.3, attackMult: 1.05 },
+                        mod: { moraleShift: 0.17, defenseMult: 0.79 },
                     },
                     {
                         id: 'desert-air-force',
@@ -205,7 +207,7 @@ function omaha(weather: 'go' | 'delay', alameinWon: boolean): BattleConfig {
             : alameinWon
                 ? "6 June 1944, 6:30 in the morning. The sea is rough and the bombers missed the bunkers, but the Germans did not expect a landing in this weather. Get off the beach and up the bluffs before the tide comes in."
                 : "6 June 1944, 6:30 in the morning. Rommel, who was never beaten in Africa, has turned this coast into a wall of mines, obstacles and bunkers. Get off the beach and up the bluffs before the tide comes in.",
-        player: { ...US_1944, name: 'US 1st and 29th Infantry Divisions', infantry: 140, cavalry: 10, archers: 30, attack: alameinWon ? 1.0 : 0.95, defense: 1.0 },
+        player: { ...US_1944, name: 'US 1st and 29th Infantry Divisions', infantry: alameinWon ? 140 : 128, cavalry: 10, archers: 30, attack: alameinWon ? 1.0 : 0.96, defense: 1.0 },
         enemy: {
             ...GERMAN_GREY,
             name: delayed ? '352nd Division and 21st Panzer' : '352nd and 716th Infantry Divisions',
@@ -213,8 +215,8 @@ function omaha(weather: 'go' | 'delay', alameinWon: boolean): BattleConfig {
             infantry: delayed ? (alameinWon ? 120 : 118) : alameinWon ? 112 : 110,
             cavalry: delayed ? 8 : alameinWon ? 0 : 6,
             archers: delayed || !alameinWon ? 40 : 44,
-            attack: 1.05,
-            defense: delayed ? 1.5 : alameinWon ? 1.45 : 1.4,
+            attack: delayed ? 1.43 : 1.39,
+            defense: delayed ? 1.50 : 1.42,
         },
         onVictory: 'liberation',
         onDefeat: 'dday-fails',
@@ -231,7 +233,7 @@ function omaha(weather: 'go' | 'delay', alameinWon: boolean): BattleConfig {
                         icon: '🌊',
                         description: 'Stick to the plan and launch them far out, out of range of the coastal guns.',
                         effects: { chaos: 4 },
-                        mod: { moraleShift: -0.05 },
+                        mod: { moraleShift: -0.19, defenseMult: 0.66 },
                     },
                     {
                         id: 'land-on-beach',
@@ -239,13 +241,13 @@ function omaha(weather: 'go' | 'delay', alameinWon: boolean): BattleConfig {
                         icon: '🛡️',
                         description: 'Keep the tanks on the landing craft and drop them straight onto the sand, under fire.',
                         effects: { strength: 3 },
-                        mod: { flankCavalry: 6 },
+                        mod: { flankCavalry: 6, defenseMult: 1.09 },
                     },
                 ],
             },
             {
                 id: 'destroyers',
-                atTime: 24,
+                atTime: 21,
                 title: 'Destroyers Close In',
                 prompt: "From the bridge of their ships, destroyer captains can see the infantry pinned on the sand. Their orders say not to come so close to the shore.",
                 options: [
@@ -255,7 +257,7 @@ function omaha(weather: 'go' | 'delay', alameinWon: boolean): BattleConfig {
                         icon: '🚢',
                         description: 'Bring the destroyers within a kilometre of the beach, scraping the sandbanks, and shoot at the bunkers point-blank.',
                         effects: { strength: 4 },
-                        mod: { catapultBarrage: 16 },
+                        mod: { catapultBarrage: 16, enemyAttackMult: 0.86 },
                     },
                     {
                         id: 'bangalore',
@@ -269,6 +271,7 @@ function omaha(weather: 'go' | 'delay', alameinWon: boolean): BattleConfig {
             },
             {
                 id: 'pinned',
+                atTime: 34,
                 whenMoraleBelow: { side: 'player', value: 0.5 },
                 title: 'Pinned at the Shingle',
                 prompt: 'Thousands of men are lying behind a low bank of stones, and the tide is rising behind them. Offshore, General Bradley is thinking about sending the next waves somewhere else.',
@@ -286,7 +289,7 @@ function omaha(weather: 'go' | 'delay', alameinWon: boolean): BattleConfig {
                         label: 'Hold On and Wait',
                         icon: '⛏',
                         description: 'Dig in behind the shingle and wait for the next wave and the navy\'s guns.',
-                        mod: { defenseMult: 1.25 },
+                        mod: { defenseMult: 1.12, attackMult: 0.68 },
                     },
                 ],
             },

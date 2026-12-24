@@ -76,7 +76,7 @@ function Carriage({ at, dining = false }: { at: Vec3; dining?: boolean }) {
                     <group scale={[1, 0.66, 1]}>
                         <DispatchTable at={[0, 0, 0]} width={3.72} papers={6} rotation={Math.PI / 2} />
                     </group>
-                    <PeriodFigure at={[-1.0, 0.39, -0.76]} wardrobe="soldier" coat="#546575" facing={0.87} pose="seated" scale={0.97} />
+                    <PeriodFigure person="ferdinand-foch" at={[-1.0, 0.39, -0.76]} wardrobe="soldier" coat="#546575" facing={0.87} pose="seated" scale={0.97} />
                     <PeriodFigure at={[-0.97, 0.21, 1.0]} wardrobe="soldier" coat="#68674f" facing={1.26} pose="reach" scale={0.9} />
                     <PeriodFigure at={[0.9, 0.38, -0.93]} wardrobe="diplomat" coat="#704e43" facing={-0.91} pose="seated" scale={0.94} />
                     <Box at={[-1.28, 0.49, -0.8]} size={[0.55, 0.86, 0.63]} color="#574133" />

@@ -46,7 +46,7 @@ const pusan: BattleConfig = {
         },
         {
             id: 'reinforcements',
-            atTime: 28,
+            atTime: 23,
             title: 'Ships in Pusan Harbour',
             prompt: 'Every day, more ships unload at Pusan: the 1st Provisional Marine Brigade, British troops from Hong Kong, and new M26 Pershing tanks that can finally fight a T-34 on equal terms.',
             options: [
@@ -70,6 +70,7 @@ const pusan: BattleConfig = {
         },
         {
             id: 'perimeter-cracks',
+            atTime: 34,
             whenMoraleBelow: { side: 'player', value: 0.5 },
             title: 'The Line Is Cracking',
             prompt: 'Taegu is under shellfire and refugees are crowding the roads to Pusan. Some officers want to plan an evacuation by sea.',
@@ -87,7 +88,7 @@ const pusan: BattleConfig = {
                     label: 'Shorten the Line',
                     icon: '↩️',
                     description: 'Pull back to the hills closer to Pusan, where the line is shorter and easier to hold.',
-                    mod: { defenseMult: 1.25 },
+                    mod: { defenseMult: 1.20, attackMult: 0.78, moraleShift: -0.15 },
                 },
             ],
         },
@@ -133,7 +134,7 @@ const chosin: BattleConfig = {
         },
         {
             id: 'funchilin',
-            atTime: 27,
+            atTime: 23,
             title: 'The Bridge at Funchilin Pass',
             prompt: 'The Chinese have blown the only bridge on the road south. Air Force cargo planes can drop new bridge sections by parachute, but no one has ever tried it.',
             options: [
@@ -157,6 +158,7 @@ const chosin: BattleConfig = {
         },
         {
             id: 'frozen',
+            atTime: 34,
             whenMoraleBelow: { side: 'player', value: 0.5 },
             title: 'Frozen Rifles',
             prompt: 'Weapons are jamming in the cold and morphine is freezing in the syrettes. A reporter asks General Oliver Smith if this is a retreat.',

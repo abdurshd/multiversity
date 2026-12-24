@@ -1,9 +1,9 @@
 import type { CharacterDef } from '../../types';
 
-export type HairForm = 'bald' | 'receding' | 'crop' | 'part' | 'wave' | 'queue' | 'wig' | 'pouf' | 'long' | 'mane' | 'center' | 'covered';
+export type HairForm = 'bald' | 'receding' | 'receding-curls' | 'crop' | 'part' | 'wave' | 'queue' | 'wig' | 'pouf' | 'long' | 'mane' | 'center' | 'covered';
 export type BeardForm = 'chinstrap' | 'box' | 'point' | 'long' | 'goatee' | 'whiskers';
-export type MoustacheForm = 'pencil' | 'chevron' | 'handlebar' | 'walrus';
-export type HeadwearForm = 'timurid-helm' | 'timurid-cap' | 'turban' | 'bicorne' | 'tricorne' | 'field-cap';
+export type MoustacheForm = 'pencil' | 'chevron' | 'handlebar' | 'walrus' | 'toothbrush';
+export type HeadwearForm = 'timurid-helm' | 'timurid-cap' | 'turban' | 'bicorne' | 'tricorne' | 'field-cap' | 'service-cap' | 'flat-cap';
 type GlassesForm = 'round' | 'oval' | 'square' | 'pince-nez';
 
 /** Proportions are relative to the base sculpt. Expression controls the height of the mouth corners. */
@@ -21,6 +21,13 @@ interface Anatomy {
     lid: number;
     mouth: number;
     expression: number;
+    asymmetry: number;
+    hollow: number;
+    eyelidTilt: number;
+    bridge: number;
+    browAngle: number;
+    lipGap: number;
+    hairline: number;
 }
 
 interface Study {
@@ -41,7 +48,7 @@ interface Study {
 const BASE_FACE: Anatomy = {
     width: 1, height: 1, jaw: 1, chin: 1, cheek: 1, brow: 1,
     nose: 1, noseWidth: 1, noseLength: 1, eyeGap: 1, lid: 1,
-    mouth: 1, expression: 0,
+    mouth: 1, expression: 0, asymmetry: 0, hollow: 1, eyelidTilt: .04, bridge: 1, browAngle: 1, lipGap: 0, hairline: 0,
 };
 
 const ASH = '#a69e90';
@@ -51,7 +58,8 @@ const DARK = '#4a3329';
 const STEEL = '#819398';
 
 const churchill: Study = {
-    face: { width: 1.18, height: .95, jaw: 1.18, cheek: 1.45, brow: 1.25, nose: .84, noseWidth: 1.18, lid: .7, mouth: .86, expression: -.23 },
+    face: { width: 1.19, height: .99, jaw: 1.26, cheek: 1.38, hollow: .23, brow: 1.41, nose: .89, noseWidth: 1.13,
+        eyeGap: 1.04, lid: 1.05, mouth: .79, expression: -.3, asymmetry: .26 },
     hair: ['receding', '#b3a392'], eyes: '#7d9aa4', age: .85, detail: 'cigar',
 };
 const truman: Study = {
@@ -59,8 +67,9 @@ const truman: Study = {
     hair: ['part', '#a19783'], eyes: STEEL, age: .77, glasses: 'round', hat: 'bare',
 };
 const stalin: Study = {
-    face: { width: 1.07, cheek: 1.2, jaw: 1.12, brow: 1.34, noseWidth: 1.15, lid: .82 },
-    hair: ['wave', '#302b27'], age: .47, moustache: ['walrus', '#332e29'],
+    face: { width: 1.09, height: 1.08, cheek: 1.39, jaw: 1.04, hollow: 1.51, brow: 1.52, nose: 1.24,
+        noseWidth: 1.17, lid: .78, browAngle: 1.31, asymmetry: .38 },
+    hair: ['wave', '#292624'], age: .54, moustache: ['walrus', '#282322'],
 };
 const gorbachev: Study = {
     face: { width: 1.12, height: .98, cheek: .94, noseWidth: 1.12, noseLength: 1.13, chin: .91, lid: .78, expression: -.1 },
@@ -73,69 +82,69 @@ const gorbachev: Study = {
 const portraits: Record<string, Study & { tone: string }> = {
     'timur-legacy/emir-timur': {
         tone: '#956044',
-        face: { width: 1.09, height: 1.06, jaw: 1.12, cheek: 1.45, brow: 1.55, nose: 1.3, noseWidth: 1.11, eyeGap: 1.06, lid: .69, expression: -.19 },
-        hair: ['covered', '#514436'], eyes: '#493426', age: 1, beard: ['long', '#8a7b66'],
-        moustache: ['chevron', '#86765f'], headwear: 'timurid-helm', detail: 'weathered',
+        face: { width: 1.035, height: 1.13, jaw: 1.13, cheek: 1.54, hollow: 2.05, brow: 1.62, nose: 1.29, bridge: 1.24, noseWidth: 1.07, lid: .69, expression: -.33, asymmetry: .86, browAngle: 1.44 },
+        hair: ['covered', '#514436'], eyes: '#493426', age: 1, beard: ['long', '#776b5d'],
+        moustache: ['chevron', '#86765f'], headwear: 'timurid-helm', detail: 'scar',
     },
     'timur-legacy/shahrukh': {
         tone: '#bc8351',
-        face: { width: .95, height: 1.1, cheek: .91, jaw: .88, brow: 1.12, nose: 1.12, noseLength: 1.19, lid: .88 },
-        hair: ['covered', '#555049'], age: .73, beard: ['point', '#948977'],
+        face: { width: 1.01, height: 1.13, cheek: 1.16, hollow: 1.14, jaw: .89, brow: 1.19, nose: 1.12, bridge: 1.34, noseLength: 1.19, noseWidth: .91, lid: .91, expression: -.24, asymmetry: -.4, browAngle: -.16 },
+        hair: ['covered', '#555049'], age: .73, beard: ['long', '#8b8070'],
         moustache: ['chevron', '#756a5a'], headwear: 'timurid-cap', headwearColor: '#454c4e',
     },
     'timur-legacy/ulugh-beg': {
         tone: '#a96a44',
-        face: { width: .94, height: 1.06, jaw: .92, cheek: 1.18, brow: 1.22, nose: 1.2, noseWidth: .91, noseLength: 1.12, lid: .79 },
-        hair: ['covered', '#342720'], age: .22, beard: ['point', '#3f3028'],
+        face: { width: .95, height: 1.13, jaw: .89, cheek: 1.23, hollow: 1.7, brow: 1.63, nose: 1.22, bridge: 1.47, noseWidth: .91, noseLength: 1.19, lid: .71, eyeGap: .98, expression: -.2, asymmetry: .28 },
+        hair: ['covered', '#342720'], age: .22, beard: ['long', '#48352b'],
         moustache: ['chevron', '#392920'], headwear: 'turban', headwearColor: '#62574a',
     },
     'us-independence/george-washington': {
         tone: '#d28f6b',
-        face: { width: .98, height: 1.1, jaw: 1.17, chin: 1.29, cheek: .95, nose: 1.23, noseLength: 1.14, lid: .78, mouth: .99, expression: -.08 },
+        face: { width: .99, height: 1.07, jaw: 1.24, chin: 1.32, cheek: .98, hollow: .65, brow: 1.15, nose: 1.29, bridge: 1.28, noseLength: 1.17, lid: .81, mouth: .91, expression: -.34 },
         hair: ['wig', POWDER], eyes: '#729196', age: .63, headwear: 'tricorne',
     },
     'us-independence/benjamin-franklin': {
         tone: '#ca906e',
-        face: { width: 1.08, height: 1.04, jaw: 1.09, chin: 1.14, cheek: 1.19, brow: 1.08, nose: 1.12, noseWidth: .92, lid: .83, expression: .13 },
+        face: { width: 1.07, height: 1.09, jaw: 1.19, chin: 1.23, cheek: 1.29, hollow: .5, brow: 1.16, nose: 1.16, bridge: 1.08, noseWidth: .93, lid: .83, expression: .28, asymmetry: .34, browAngle: .62 },
         hair: ['long', '#8d8275'], eyes: '#787a67', age: .86, glasses: 'round',
     },
     'us-independence/thomas-jefferson': {
         tone: '#c67d60',
-        face: { width: .93, height: 1.09, jaw: .9, chin: 1.19, cheek: 1.18, nose: 1.17, noseWidth: .89, lid: .8, mouth: 1.17 },
+        face: { hairline: .053, width: .94, height: 1.13, jaw: .92, chin: 1.25, cheek: 1.37, hollow: 1.88, brow: 1.26, nose: 1.2, bridge: 1.23, noseWidth: .91, lid: .79, mouth: 1.04, asymmetry: -.42, expression: -.2 },
         hair: ['queue', '#945845'], eyes: '#8b8066', age: .54,
     },
     'us-independence/king-george-iii': {
-        tone: '#ab6f4f',
-        face: { width: 1.06, height: 1.03, jaw: 1.04, cheek: 1.26, brow: 1.17, nose: 1.1, noseWidth: 1.23, lid: .85, expression: -.15 },
+        tone: '#be8d71',
+        face: { hairline: .092, width: 1.05, height: 1.16, jaw: 1.16, chin: .91, cheek: 1.35, hollow: .64, brow: 1.44, nose: 1.21, noseLength: 1.24, bridge: 1.19, noseWidth: 1.23, lid: .82, expression: -.38, asymmetry: -.38 },
         hair: ['wig', '#ada39a'], eyes: '#7a7261', age: .74, detail: 'rouge',
     },
     'french-revolution/louis-xvi': {
         tone: '#cb9776',
-        face: { width: 1.06, height: 1.04, cheek: 1.25, jaw: 1.17, chin: 1.03, nose: 1.26, noseWidth: 1.16, noseLength: 1.18, expression: -.17 },
+        face: { hairline: .068, width: 1.045, height: 1.1, cheek: 1.37, hollow: .49, jaw: 1.22, chin: 1.14, brow: 1.14, nose: 1.31, bridge: 1.2, noseWidth: 1.09, noseLength: 1.25, lid: .8, expression: -.44, asymmetry: -.34 },
         hair: ['wig', '#c8bead'], eyes: '#677e79', age: .52,
     },
     'french-revolution/marie-antoinette': {
         tone: '#f1c1b0',
-        face: { width: 1.02, height: 1.02, jaw: .91, chin: .94, cheek: 1.32, brow: .53, nose: .86, noseWidth: .82, mouth: .91, expression: .08 },
+        face: { width: .99, height: 1.09, jaw: .87, chin: 1.19, cheek: 1.47, hollow: .59, brow: .54, nose: .94, noseWidth: .82, lid: .87, mouth: 1.05, expression: .19, browAngle: -.37 },
         hair: ['pouf', '#d9d5cc'], eyes: '#748b94', age: .11, detail: 'rouge',
     },
     'french-revolution/robespierre': {
-        face: { width: .91, height: 1.09, jaw: .76, chin: .98, cheek: 1.24, brow: 1.33, nose: 1.14, noseWidth: .81, lid: .79, mouth: 1.02, expression: .12 },
-        hair: ['wig', '#9a8c78'], eyes: '#545040', age: .56, tone: '#ae835f',
+        face: { width: .88, height: 1.18, jaw: .71, chin: 1.32, cheek: 1.48, hollow: 2.7, brow: 1.24, nose: 1.19, bridge: 1.13, noseWidth: .82, lid: .78, mouth: .86, asymmetry: -.28, expression: .12 },
+        hair: ['receding', '#4b4336'], eyes: '#545040', age: .56, tone: '#b99479',
     },
     'french-revolution/jacques-danton': {
         tone: '#c6865d',
-        face: { width: 1.13, height: 1.03, jaw: 1.16, cheek: 1.42, brow: 1.46, nose: .8, noseWidth: 1.28, lid: .82, mouth: 1.15, expression: -.14 },
-        hair: ['wave', '#68513b'], eyes: '#675147', age: .53, detail: 'scar',
+        face: { hairline: .028, width: 1.13, height: 1.09, jaw: 1.2, cheek: 1.63, hollow: 1.35, brow: 1.72, nose: .91, bridge: .81, noseWidth: 1.44, lid: 1.02, mouth: 1.21, expression: -.32, asymmetry: .9, browAngle: 1.27, lipGap: .71 },
+        hair: ['receding-curls', '#7b6956'], eyes: '#675147', age: .53, detail: 'scar',
     },
     'french-revolution/napoleon-bonaparte': {
         tone: '#d29c74',
-        face: { width: .98, height: 1.09, jaw: 1.02, chin: 1.16, cheek: 1.17, brow: 1.29, nose: 1.35, noseWidth: .82, lid: .8, mouth: .92, expression: -.16 },
+        face: { width: .97, height: 1.1, jaw: 1.07, chin: 1.34, cheek: 1.09, hollow: 1.62, brow: 1.45, nose: 1.31, bridge: 1.19, noseWidth: .86, lid: .81, mouth: .94, expression: -.34, asymmetry: .42 },
         hair: ['part', '#34271f'], eyes: STEEL, age: .37, headwear: 'bicorne',
     },
     'lincoln-era/abraham-lincoln': {
         tone: '#cf9162',
-        face: { width: .88, height: 1.18, jaw: .98, chin: 1.24, cheek: 1.45, brow: 1.52, nose: 1.27, noseLength: 1.14, lid: .77, mouth: 1.09, expression: -.12 },
+        face: { hairline: .036, width: .88, height: 1.18, jaw: .98, chin: 1.24, cheek: 1.45, brow: 1.52, nose: 1.27, noseLength: 1.14, lid: .77, mouth: 1.09, expression: -.12 },
         hair: ['part', '#3c3028'], eyes: '#6e7876', age: .87, beard: ['chinstrap', '#40362e'],
     },
     'lincoln-era/frederick-douglass': {
@@ -155,66 +164,66 @@ const portraits: Record<string, Study & { tone: string }> = {
     },
     'world-war-1/archduke-franz-ferdinand': {
         tone: '#e2b08e',
-        face: { width: 1.05, height: .99, cheek: 1.23, nose: 1.1, noseWidth: 1.13, brow: 1.21, lid: .81 },
+        face: { width: 1.1, height: 1.03, jaw: 1.05, cheek: 1.31, brow: 1.5, nose: 1.08, noseWidth: 1.14, eyeGap: 1.06, lid: .98 },
         hair: ['crop', '#483329'], eyes: '#778994', age: .49, moustache: ['walrus', '#49342a'],
     },
     'world-war-1/kaiser-wilhelm-ii': {
         tone: '#e6b99a',
-        face: { width: .94, height: 1.11, jaw: 1.06, cheek: 1.21, nose: 1.16, brow: 1.2, lid: .84, expression: .08 },
-        hair: ['crop', '#6e5b47'], eyes: '#799197', age: .65, moustache: ['handlebar', '#6b5744'],
+        face: { width: .99, height: 1.1, jaw: 1.11, cheek: 1.22, hollow: 1.18, nose: 1.16, bridge: 1.12, brow: 1.44, lid: .95, expression: .12, eyeGap: 1.04 },
+        hair: ['crop', '#6e5b47'], eyes: '#799197', age: .65, moustache: ['handlebar', '#594533'],
     },
     'world-war-1/woodrow-wilson': {
         tone: '#e8bfa2',
-        face: { width: .9, height: 1.13, jaw: .99, chin: 1.31, nose: 1.09, noseWidth: .85, lid: .87, mouth: .91 },
-        hair: ['part', '#a69c91'], eyes: '#758b91', age: .73, glasses: 'pince-nez',
+        face: { width: .97, height: 1.1, jaw: 1.12, chin: 1.39, nose: 1.05, noseWidth: .87, lid: .98, mouth: 1.04, expression: .25, asymmetry: -.2 },
+        hair: ['crop', '#a69c91'], eyes: '#758b91', age: .73, glasses: 'pince-nez',
     },
     'world-war-2/winston-churchill': { ...churchill, tone: '#efc3a6' },
     'world-war-2/franklin-d-roosevelt': {
         tone: '#e9c0a2',
-        face: { width: .99, height: 1.06, cheek: 1.16, jaw: .96, chin: 1.1, nose: 1.19, noseWidth: .96, mouth: 1.23, expression: .32 },
+        face: { width: 1.01, height: 1.03, cheek: 1.23, jaw: 1.00, chin: 1.15, nose: 1.08, noseWidth: .96, mouth: 1.27, expression: .48, lid: 1.05, lipGap: .12 },
         hair: ['part', '#817b72'], eyes: '#77929b', age: .67, glasses: 'pince-nez',
     },
     'world-war-2/dwight-d-eisenhower': {
         tone: '#ecbf9e',
-        face: { width: 1.04, height: .99, jaw: 1.04, cheek: 1.24, brow: .9, nose: 1.01, mouth: 1.25, expression: .31 },
+        face: { width: 1.09, height: .99, jaw: 1.08, cheek: 1.32, brow: 1.03, nose: .96, mouth: 1.28, expression: .51, lid: 1.10, lipGap: .12 },
         hair: ['bald', '#a49b8e'], eyes: '#7a929d', age: .68,
     },
     'world-war-2/bernard-montgomery': {
         tone: '#e6b898',
-        face: { width: .93, height: 1.1, jaw: .82, cheek: 1.15, brow: 1.04, nose: 1.3, noseWidth: .88, lid: .82, mouth: .88 },
-        hair: ['crop', '#8a7c6b'], eyes: '#70878f', age: .68, moustache: ['pencil', '#8a7d70'],
+        face: { width: .97, height: 1.14, jaw: .85, chin: 1.17, cheek: 1.31, hollow: 1.53, brow: 1.2, nose: 1.12, noseWidth: .91, lid: 1.01, mouth: .91 },
+        hair: ['crop', '#8a7c6b'], eyes: '#70878f', age: .68, moustache: ['pencil', '#706253'],
     },
     'world-war-2/erwin-rommel': {
         tone: '#e4b494',
-        face: { width: .98, height: 1.05, jaw: 1.1, cheek: 1.22, brow: 1.21, nose: 1.2, noseWidth: .9, lid: .79, expression: -.16 },
+        face: { width: .99, height: 1.08, jaw: 1.09, cheek: 1.3, brow: 1.32, nose: 1.13, noseWidth: .88, lid: 1.03, mouth: .89, expression: -.08, browAngle: .22 },
         hair: ['crop', '#77614e'], eyes: '#7a9299', age: .59,
     },
     'korea-destiny/syngman-rhee': {
         tone: '#b5804c',
-        face: { width: 1.03, height: 1.05, jaw: .93, cheek: 1.28, brow: 1.08, nose: 1.13, noseWidth: 1.17, eyeGap: 1.08, lid: .6, expression: -.19 },
+        face: { width: 1.05, height: 1.08, jaw: .97, cheek: 1.3, hollow: .79, brow: 1.12, nose: 1.14, noseWidth: 1.18, eyeGap: 1.05, lid: .53, expression: -.48, asymmetry: .64, browAngle: .37 },
         hair: ['receding', '#aa9b88'], eyes: '#4b3827', age: .96, hat: 'bare', detail: 'weathered',
     },
     'korea-destiny/kim-il-sung': {
-        tone: '#be8b51',
-        face: { width: 1.15, height: 1.01, jaw: 1.14, cheek: 1.35, chin: 1.05, brow: 1.17, noseWidth: 1.21, eyeGap: 1.09, lid: .72, expression: -.08 },
+        tone: '#bb8b59',
+        face: { hairline: -.022, width: 1.12, height: 1.067, jaw: 1.21, cheek: 1.24, hollow: .44, chin: 1.02, brow: 1.34, nose: .97, noseWidth: 1.13, eyeGap: 1.08, lid: .69, eyelidTilt: .14, expression: -.21 },
         hair: ['part', '#302521'], eyes: '#483525', age: .31, hat: 'bare',
     },
     'korea-destiny/harry-s-truman': { ...truman, tone: '#ebbf9e' },
     'korea-destiny/douglas-macarthur': {
         tone: '#caa67c',
-        face: { width: .97, height: 1.11, jaw: 1.09, chin: 1.18, cheek: 1.22, brow: 1.18, nose: 1.3, lid: .71, expression: -.16 },
+        face: { width: 1.01, height: 1.13, jaw: 1.28, chin: 1.35, cheek: 1.39, brow: 1.49, nose: 1.38, noseLength: 1.22, noseWidth: .93, bridge: 1.17, lid: .86, expression: -.35, asymmetry: .44 },
         hair: ['crop', '#716354'], eyes: '#716c58', age: .85, headwear: 'field-cap', detail: 'pipe',
     },
     'korea-destiny/peng-dehuai': {
         tone: '#d8a882',
-        face: { width: 1.08, height: .99, jaw: 1.13, cheek: 1.24, brow: 1.35, noseWidth: 1.25, lid: .69, mouth: 1.1, expression: -.12 },
-        hair: ['crop', '#3c2c23'], eyes: '#4c3629', age: .65,
+        face: { width: 1.08, height: 1.026, jaw: 1.17, cheek: 1.19, brow: 1.52, noseWidth: 1.13, lid: .86, mouth: .99, expression: -.08, browAngle: 1.24 },
+        hair: ['crop', '#3c2c23'], eyes: '#4c3629', age: .65, headwear: 'field-cap',
     },
     'lenin-revolution/vladimir-lenin': {
         tone: '#c69e83',
-        face: { width: 1.03, height: 1.12, jaw: .89, cheek: 1.27, brow: 1.48, nose: 1.14, lid: .73, expression: -.04 },
+        face: { hairline: .016, width: 1.04, height: 1.16, jaw: .92, cheek: 1.31, hollow: 1.64, brow: 1.61, nose: 1.27, bridge: 1.13, noseWidth: 1.11, lid: .69, mouth: 1.01, asymmetry: -.58, expression: -.21 },
         hair: ['bald', '#594b42'], eyes: '#77766a', age: .63, moustache: ['chevron', '#564237'],
-        beard: ['goatee', '#5b4638'], hat: 'bare',
+        beard: ['goatee', '#5b4638'], headwear: 'flat-cap', headwearColor: '#514940',
     },
     'lenin-revolution/joseph-stalin': { ...stalin, tone: '#a8947a' },
     'lenin-revolution/leon-trotsky': {
@@ -254,7 +263,7 @@ const portraits: Record<string, Study & { tone: string }> = {
     },
     'russian-empire/peter-the-great': {
         tone: '#dd986c',
-        face: { width: 1.02, height: 1.14, cheek: 1.29, brow: 1.23, nose: 1.28, noseWidth: 1.14, lid: 1.07, mouth: 1.08 },
+        face: { hairline: -.02, width: .98, height: 1.14, jaw: .97, cheek: 1.37, brow: 1.36, nose: 1.28, bridge: 1.2, noseWidth: 1.05, eyeGap: 1.04, lid: 1.18, mouth: 1.04, asymmetry: .39, browAngle: .34 },
         hair: ['long', '#403028'], age: .43, moustache: ['handlebar', '#402e27'],
     },
     'ussr-collapse/boris-yeltsin': {
@@ -359,6 +368,51 @@ const portraits: Record<string, Study & { tone: string }> = {
 };
 
 const unpictured: Record<string, Study> = {
+    cornwallis: {
+        tone: '#c99c80', hair: ['wig', '#c6bca8'], eyes: '#74888d', age: .61, headwear: 'tricorne',
+        face: { width: 1.11, jaw: 1.22, cheek: 1.39, hollow: .55, lid: .84,
+            chin: 1.1, nose: 1.14, noseWidth: 1.23, expression: -.23, hairline: .052 },
+    },
+    booth: {
+        tone: '#c3967c', hair: ['wave', '#292222'], eyes: '#5a4539', age: .26,
+        face: { height: 1.09, jaw: .92, brow: 1.27, nose: 1.13, noseWidth: .86, expression: -.11 },
+        moustache: ['chevron', '#332721'],
+    },
+    'shah-malik': {
+        tone: '#a87551', hair: ['covered', '#3c3028'], eyes: '#453227', age: .52,
+        face: { width: 1.08, jaw: 1.12, cheek: 1.24, noseLength: 1.14, lid: .7 },
+        beard: ['box', '#584537'], moustache: ['chevron', '#514035'],
+        headwear: 'timurid-cap', headwearColor: '#62534a',
+    },
+    hitler: {
+        tone: '#c39779', hair: ['part', '#292021'], eyes: '#73818a', age: .55,
+        face: { hairline: .014, width: .94, height: 1.1, jaw: .91, chin: 1.13, hollow: 1.8, brow: 1.43, lid: .76, noseWidth: .91, expression: -.16 },
+        moustache: ['toothbrush', '#302521'],
+    },
+    'sophie-hohenberg': {
+        tone: '#d8ab93', hair: ['pouf', '#47362d'], eyes: '#645447', age: .45,
+        face: { width: 1.02, height: 1.02, jaw: .88, cheek: 1.29, brow: .83, noseWidth: .87, mouth: 1.08, expression: .19 },
+    },
+    'leopold-lojka': {
+        tone: '#c48d6c', hair: ['crop', '#54392a'], age: .34,
+        face: { width: 1.06, brow: 1.25, chin: .92, noseWidth: 1.14, lid: .87 },
+        moustache: ['chevron', '#4f3629'],
+    },
+    'gavrilo-princip': {
+        tone: '#c49577', hair: ['part', '#372a24'], age: .19,
+        face: { width: .85, height: 1.15, jaw: .81, chin: 1.16, hollow: 1.7, nose: 1.13, noseWidth: .84, lid: .78 },
+        moustache: ['pencil', '#4b3930'],
+    },
+    'alexander-hoyos': {
+        tone: '#d4a385', hair: ['receding', '#5d4434'], age: .51,
+        face: { width: .96, height: 1.14, cheek: 1.13, noseLength: 1.14, brow: 1.23, lid: .76 },
+        moustache: ['handlebar', '#604738'],
+    },
+    'ferdinand-foch': {
+        tone: '#d5a688', hair: ['crop', '#aaa093'], age: .89,
+        face: { width: .93, height: 1.09, jaw: .93, hollow: 1.85, brow: 1.25, nose: 1.24, lid: .7 },
+        moustache: ['walrus', '#a59d8e'],
+    },
     'pir-muhammad': {
         face: { width: 1.01, height: 1.05, jaw: 1.08, cheek: 1.07, brow: 1.23, noseWidth: 1.05 },
         hair: ['covered', DARK], age: .28, beard: ['box', '#483226'], moustache: ['pencil', '#483226'], headwear: 'turban',
@@ -410,7 +464,6 @@ const portraitById: Record<string, string> = {
     rasputin: 'russian-empire/grigori-rasputin',
     catherine: 'russian-empire/catherine-the-great',
     nicholas: 'russian-empire/nicholas-ii',
-
 };
 
 const uniquePortraitSlugs = new Map(
@@ -418,12 +471,12 @@ const uniquePortraitSlugs = new Map(
 );
 
 export interface Likeness extends Omit<Study, 'face'> {
+    id: string;
     face: Anatomy;
     skin: string;
 }
 
-type LikenessInput = Pick<CharacterDef, 'id' | 'skin' | 'hair' | 'balding'>
-    & Partial<Pick<CharacterDef, 'face' | 'name'>>;
+type LikenessInput = Pick<CharacterDef, 'id'> & Partial<Pick<CharacterDef, 'skin' | 'hair' | 'balding' | 'face' | 'name'>>;
 
 export function getLikeness(def: LikenessInput): Likeness {
     const asset = /^\/images\/chapters\/([^/]+)\/faces\/([^/]+)\.webp$/.exec(def.face ?? '');
@@ -435,6 +488,7 @@ export function getLikeness(def: LikenessInput): Likeness {
     const study = key ? portraits[key] : unpictured[def.id];
     return {
         ...study,
+        id: def.id,
         face: { ...BASE_FACE, ...study?.face },
         skin: study?.tone ?? def.skin ?? '#d9a77c',
         hair: study?.hair ?? [def.balding ? 'receding' : 'part', def.hair ?? DARK],

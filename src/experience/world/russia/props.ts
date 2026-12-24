@@ -45,7 +45,7 @@ export function lantern(b: Builder, x: number, z: number, dusk: boolean, y = .16
 }
 
 export function monument(b: Builder) {
-        const { box, oval, beam, profile } = b;
+    const { box, oval, beam, profile } = b;
     const x = -18, z = -8;
     box('#b2b8b7', [12, .21, 8], [x, .2, z]);
     box('#727a7b', [10.8, .26, 6.8], [x, .42, z]);
@@ -86,8 +86,7 @@ export function monument(b: Builder) {
     beam(bronze, [x - 1.84, 4.63, z + .22], [x - 2.26, 2.7, z + .7], .28, .13, 'metal');
     oval(recess, [1.0, .22, .62], [x + .8, 6.86, z], [0, 0, .22]);
     oval(bronze, [.44, .82, .43], [x + .78, 7.65, z], [0, 0, .1], 'metal');
-    oval(patina, [.295, .34, .28], [x + .73, 8.63, z], undefined, 'metal');
-    oval(recess, [.32, .15, .32], [x + .68, 8.86, z], undefined, 'metal');
+    oval(bronze, [.163, .23, .163], [x + .76, 8.32, z], [0, 0, -.11], 'metal');
     beam(bronze, [x + .8, 7.95, z + .34], [x + 1.55, 8.13, z + .55], .19, .13, 'metal');
     beam(patina, [x + 1.55, 8.13, z + .55], [x + 2.35, 8.28, z + .49], .13, .088, 'metal');
     oval(patina, [.18, .09, .11], [x + 2.41, 8.28, z + .49], undefined, 'metal');

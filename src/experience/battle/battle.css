@@ -1,0 +1,101 @@
+/* Keep battle controls legible in portrait while leaving room for the field. */
+.mv-experience .mv-deployment-brief .mv-map-unit {
+    stroke: #111b22;
+    stroke-width: 1.8;
+    paint-order: fill stroke;
+}
+
+.mv-battle-map-cover {
+    fill: #101a22;
+    fill-opacity: .85;
+    stroke: currentColor;
+    stroke-width: 1.25;
+}
+
+.mv-battle-map-gap {
+    fill: none;
+    stroke: #ffe4a0;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+}
+
+@media (max-width: 767px) {
+    .mv-experience .mv-deployment-brief {
+        max-height: min(46dvh, calc(100dvh - var(--mv-top) - var(--mv-bottom) - 60px));
+    }
+
+    .mv-experience .mv-deployment-brief .mv-deployment svg {
+        height: clamp(72px, 11dvh, 104px);
+    }
+
+    .mv-experience .mv-deployment-brief > header {
+        padding-block: 9px 7px;
+    }
+
+    .mv-experience .mv-tactical .mv-decision {
+        max-height: 38dvh;
+        gap: 6px;
+    }
+
+    .mv-experience .mv-tactical .mv-decision h2 {
+        font: 550 clamp(14px, 4vw, 17px)/1.25 system-ui, sans-serif;
+        overflow-wrap: anywhere;
+    }
+
+    .mv-experience .mv-tactical .mv-choice-options {
+        grid-template-columns: repeat(var(--option-count), minmax(0, 1fr));
+    }
+
+    .mv-experience .mv-tactical .mv-option {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        gap: 3px;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .mv-experience .mv-tactical .mv-choice-detail {
+        max-height: 8dvh;
+        overflow-wrap: anywhere;
+    }
+
+    .mv-experience .mv-tactical .mv-confirm {
+        position: sticky;
+        bottom: 0;
+    }
+
+    .mv-experience .mv-lines .mv-line {
+        padding: 5px 7px;
+        gap: 5px;
+        overflow-wrap: anywhere;
+        font-size: 11px;
+    }
+
+    .mv-experience .mv-orders button {
+        min-height: 56px;
+        padding: 6px;
+        overflow-wrap: anywhere;
+    }
+
+    .mv-experience .mv-orders .mv-order-icon {
+        display: inline;
+        margin-inline-end: 4px;
+        font-size: 13px;
+    }
+
+    .mv-experience .mv-orders strong {
+        display: inline;
+    }
+
+    .mv-experience .mv-orders .mv-order-meta {
+        line-height: 1.15;
+        margin-top: 3px;
+    }
+
+    .mv-experience .mv-order-feedback {
+        max-width: 100%;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+}

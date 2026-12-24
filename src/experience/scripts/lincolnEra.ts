@@ -17,7 +17,7 @@ const antietam: BattleConfig = {
     objective:
         '17 September 1862. Drive Lee out of Maryland before reinforcements arrive. Use your three field orders as the fighting shifts from the cornfield to the bridge.',
     player: { ...UNION, name: 'Army of the Potomac', infantry: 135, cavalry: 20, archers: 30, attack: 0.95, defense: 0.95 },
-    enemy: { ...CONFEDERATE, name: 'Army of Northern Virginia', infantry: 95, cavalry: 25, archers: 25, attack: 1.15, defense: 1.3 },
+    enemy: { ...CONFEDERATE, name: 'Army of Northern Virginia', infantry: 105, cavalry: 25, archers: 25, attack: 1.45, defense: 1.3 },
     onVictory: 'emancipation-choice',
     onDefeat: 'antietam-lost',
     events: [
@@ -41,13 +41,13 @@ const antietam: BattleConfig = {
                     icon: '🗡️',
                     description: 'Go in with the bayonet before the defenders can reload. The field will change hands fifteen times today.',
                     effects: { chaos: 4 },
-                    mod: { attackMult: 1.2, moraleShift: -0.06 },
+                    mod: { attackMult: 1.15, defenseMult: 0.78, moraleShift: -0.12 },
                 },
             ],
         },
         {
             id: 'reserve',
-            atTime: 32,
+            atTime: 24,
             title: 'The Sunken Road Breaks',
             prompt: 'Lee\'s centre is shattered. Bodies fill the Sunken Road, and Fitz John Porter\'s 12,000 men stand fresh in reserve.',
             options: [
@@ -70,6 +70,7 @@ const antietam: BattleConfig = {
         },
         {
             id: 'ap-hill',
+            atTime: 34,
             whenMoraleBelow: { side: 'player', value: 0.5 },
             title: 'A. P. Hill Arrives',
             prompt: 'Dust on the Harpers Ferry road. Seventeen miles at the double, Confederate reinforcements crash into your left flank.',
@@ -79,7 +80,7 @@ const antietam: BattleConfig = {
                     label: 'Hold Burnside\'s Bridge',
                     icon: '🌉',
                     description: 'Pull the left back across the stone bridge and make them come to you.',
-                    mod: { defenseMult: 1.35 },
+                    mod: { defenseMult: 1.26, enemyReinforcements: 32 },
                 },
                 {
                     id: 'rally-colours',
@@ -116,8 +117,8 @@ function gettysburg(stance: 'hold' | 'attack', freed: boolean): BattleConfig {
             ? { ...UNION, name: 'Army of the Potomac', infantry: 105 + extra, cavalry: 15, archers: 35, attack: 1.0, defense: 1.25 }
             : { ...UNION, name: 'Army of the Potomac', infantry: 125 + extra, cavalry: 25, archers: 25, attack: 1.0, defense: 1.0 },
         enemy: hold
-            ? { ...CONFEDERATE, name: 'Pickett, Pettigrew and Trimble', infantry: 135, cavalry: 15, archers: 30, attack: 1.15, defense: 1.0 }
-            : { ...CONFEDERATE, name: 'Army of Northern Virginia', infantry: 115, cavalry: 20, archers: 35, attack: 1.05, defense: 1.45 },
+            ? { ...CONFEDERATE, name: 'Pickett, Pettigrew and Trimble', infantry: 144, cavalry: 15, archers: 30, attack: 1.66, defense: 1.0 }
+            : { ...CONFEDERATE, name: 'Army of Northern Virginia', infantry: 115, cavalry: 20, archers: 35, attack: 1.27, defense: 1.45 },
         onVictory: 'fords-intro',
         onDefeat: 'gettysburg-lost',
         events: [
@@ -143,7 +144,7 @@ function gettysburg(stance: 'hold' | 'attack', freed: boolean): BattleConfig {
                               label: 'Duel Their Batteries',
                               icon: '💥',
                               description: 'Answer gun for gun and keep the men\'s spirits up, even if it empties the caissons.',
-                              mod: { attackMult: 1.08, moraleShift: 0.08 },
+                              mod: { attackMult: 1.06, moraleShift: -0.16 },
                           },
                       ]
                     : [
@@ -153,7 +154,7 @@ function gettysburg(stance: 'hold' | 'attack', freed: boolean): BattleConfig {
                               icon: '🏃',
                               description: 'Less time under the guns, more men out of breath when they reach the ridge.',
                               effects: { chaos: 3 },
-                              mod: { attackMult: 1.15, moraleShift: -0.05 },
+                              mod: { attackMult: 1.15, defenseMult: 0.85, moraleShift: -0.12 },
                           },
                           {
                               id: 'counter-battery',
@@ -167,7 +168,7 @@ function gettysburg(stance: 'hold' | 'attack', freed: boolean): BattleConfig {
             },
             {
                 id: 'the-angle',
-                atTime: 30,
+                atTime: 24,
                 title: hold ? 'The Angle' : 'Into the Trees',
                 prompt: hold
                     ? 'General Armistead, his hat on the point of his sword, leads a few hundred Virginians over the wall at the Angle.'
@@ -196,6 +197,7 @@ function gettysburg(stance: 'hold' | 'attack', freed: boolean): BattleConfig {
             },
             {
                 id: 'line-wavers',
+                atTime: 36,
                 whenMoraleBelow: { side: 'player', value: 0.5 },
                 title: 'The Line Wavers',
                 prompt: 'Men are falling back from the front. If this part of the line breaks, the whole army is cut in two.',

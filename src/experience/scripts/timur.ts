@@ -280,7 +280,7 @@ export const timurScript: ExperienceScript = {
                 },
                 enemy: {
                     side: 'enemy', name: 'Ming Border Army', color: '#3f5f8f', accentColor: '#7aa0c4',
-                    infantry: 150, cavalry: 30, archers: 60, attack: 1.03, defense: 1.08,
+                    infantry: 150, cavalry: 30, archers: 60, attack: 1.53, defense: 1.08,
                 },
                 onVictory: 'beijing-falls',
                 commander: 'timur',
@@ -338,12 +338,13 @@ export const timurScript: ExperienceScript = {
                                 icon: '🛡',
                                 description: 'Patience. A shield behind your line stiffens every spine in front of it.',
                                 effects: { diplomacy: 2 },
-                                mod: { defenseMult: 1.3 },
+                                mod: { defenseMult: 1.18, attackMult: 0.74 },
                             },
                         ],
                     },
                     {
                         id: 'rally',
+                        atTime: 27,
                         whenMoraleBelow: { side: 'player', value: 0.55 },
                         title: 'The Line Wavers',
                         prompt: 'Your center is bleeding. The Emir himself rides forward — what is the order?',
@@ -508,7 +509,7 @@ export const timurScript: ExperienceScript = {
                 },
                 enemy: {
                     side: 'enemy', name: 'Rebel Khans', color: '#6b5a8a', accentColor: '#9a86bd',
-                    infantry: 80, cavalry: 60, archers: 30, attack: 1.6, defense: 1.17,
+                    infantry: 80, cavalry: 60, archers: 30, attack: 2.25, defense: 1.17,
                 },
                 onVictory: 'succession-golden-by-sword',
                 commander: 'timur',
@@ -548,7 +549,7 @@ export const timurScript: ExperienceScript = {
                                 label: 'Bombard the Gate',
                                 icon: '🪨',
                                 description: 'Bring up the engines and crack the rebels\' last shell.',
-                                mod: { catapultBarrage: 10 },
+                                mod: { catapultBarrage: 10, enemyAttackMult: 1.16 },
                             },
                             {
                                 id: 'mercy-terms',
@@ -648,7 +649,7 @@ export const timurScript: ExperienceScript = {
                 },
                 enemy: {
                     side: 'enemy', name: 'Ottoman–Crusader Coalition', color: '#2f6f50', accentColor: '#74a78c',
-                    infantry: 140, cavalry: 45, archers: 50, attack: 1.42, defense: 1.22,
+                    infantry: 140, cavalry: 45, archers: 50, attack: 1.68, defense: 1.22,
                 },
                 onVictory: 'europe-opens',
                 commander: 'timur',
@@ -689,7 +690,7 @@ export const timurScript: ExperienceScript = {
                                 icon: '🪨',
                                 description: 'The engines speak. Elite infantry packed in close ranks make a generous target.',
                                 effects: { chaos: 3 },
-                                mod: { catapultBarrage: 14 },
+                                mod: { catapultBarrage: 14, defenseMult: 0.84 },
                             },
                             {
                                 id: 'fire-sky',
@@ -702,6 +703,7 @@ export const timurScript: ExperienceScript = {
                     },
                     {
                         id: 'west-rally',
+                        atTime: 27,
                         whenMoraleBelow: { side: 'player', value: 0.5 },
                         title: 'The Standard Falters',
                         prompt: 'The coalition fights with the desperation of men defending a continent. Your line is buckling.',

@@ -62,57 +62,86 @@ export function LikenessHeadpiece({ style, accent, hat }: { style: HeadwearForm;
             </group>
         );
     }
-    if (style === 'field-cap') {
-        const fabric = hat ?? '#736344';
+    if (style === 'flat-cap') {
+        const fabric = hat ?? '#4d4944';
         return (
-            <group position={[0, .315, -.018]} rotation={[-.085, 0, -.029]}>
-                <mesh castShadow position={[0, .134, -.019]} scale={[1, .33, .85]}>
-                    <sphereGeometry args={[.54, 32, 14]} />
+            <group position={[0, .373, -.019]} rotation={[-.059, 0, -.028]}>
+                <mesh position={[0, .036, .006]} scale={[1, .26, .93]} castShadow>
+                    <sphereGeometry args={[.429, 32, 16]} />
+                    <meshStandardMaterial color={fabric} roughness={.99} />
+                </mesh>
+                <mesh position={[0, -.035, .202]} rotation={[-.16, 0, 0]} scale={[1, .19, .64]}>
+                    <sphereGeometry args={[.361, 28, 12]} />
+                    <meshStandardMaterial color="#37322e" roughness={.89} />
+                </mesh>
+                <mesh position={[0, -.018, -.029]} scale={[1, 1, .9]}>
+                    <cylinderGeometry args={[.355, .349, .069, 28]} />
+                    <meshStandardMaterial color="#3b3631" roughness={.98} />
+                </mesh>
+            </group>
+        );
+    }
+    if (style === 'field-cap' || style === 'service-cap') {
+        const fabric = hat ?? '#736344';
+        const service = style === 'service-cap';
+        const brass = style === 'field-cap' && accent ? accent : GOLD;
+        return (
+            <group position={[0, .345, -.031]} rotation={[-.093, 0, -.028]}>
+                <mesh castShadow position={[0, .128, -.024]} scale={[1, .28, .91]}>
+                    <sphereGeometry args={[service ? .525 : .473, 32, 14]} />
                     <meshStandardMaterial color={fabric} roughness={.84} />
                 </mesh>
-                <mesh position={[0, .016, -.012]} scale={[1, 1, .91]}>
-                    <cylinderGeometry args={[.407, .404, .128, 30]} />
-                    <meshStandardMaterial color={fabric} roughness={.87} />
+                <mesh position={[0, .041, -.023]} scale={[1, 1, .96]}>
+                    <cylinderGeometry args={[.427, .386, .142, 30]} />
+                    <meshStandardMaterial color={fabric} roughness={.9} />
                 </mesh>
-                <mesh position={[0, -.063, .35]} rotation={[-.14, 0, 0]} scale={[1.08, 1, .72]}>
-                    <cylinderGeometry args={[.406, .412, .035, 30, 1, false, -1.18, 2.36]} />
-                    <meshStandardMaterial color="#503f2c" roughness={.52} metalness={.12} />
+                <mesh position={[0, -.013, -.021]} scale={[1, 1, .96]}>
+                    <cylinderGeometry args={[.398, .389, .051, 30]} />
+                    <meshStandardMaterial color={service ? '#3c3528' : new THREE.Color(fabric).multiplyScalar(.69)} roughness={.86} />
                 </mesh>
-                <mesh position={[0, -.031, .342]} rotation={[-.17, 0, 0]} scale={[1.09, 1, .73]}>
-                    <cylinderGeometry args={[.405, .407, .012, 26, 1, false, -1.15, 2.3]} />
-                    <meshStandardMaterial color={GOLD} roughness={.45} metalness={.42} />
+                <mesh position={[0, -.039, .084]} rotation={[-.22, 0, 0]} scale={[1.08, 1, 1.06]}>
+                    <cylinderGeometry args={[.454, .463, .035, 30, 1, false, -1.012, 2.024]} />
+                    <meshStandardMaterial color={service ? '#2b2926' : '#493d29'} roughness={.5} metalness={.12} />
                 </mesh>
-                <mesh position={[0, .098, .379]} scale={[1.22, .77, .34]}>
-                    <octahedronGeometry args={[.062]} />
-                    <meshStandardMaterial color={GOLD} roughness={.35} metalness={.47} />
+                <mesh position={[0, -.009, .079]} rotation={[-.225, 0, 0]} scale={[1.075, 1, 1.062]}>
+                    <cylinderGeometry args={[.45, .455, .011, 26, 1, false, -.99, 1.98]} />
+                    <meshStandardMaterial color={brass} roughness={.53} metalness={.36} />
                 </mesh>
+                <mesh position={[0, .087, .395]} scale={[1.19, .83, .33]}>
+                    <octahedronGeometry args={[.059]} />
+                    <meshStandardMaterial color={brass} roughness={.45} metalness={.42} />
+                </mesh>
+                {service && [-1, 1].map(side => <mesh key={side} position={[side * .08, .075, .39]} rotation={[0, side * .14, side * .23]} scale={[.072, .014, .013]}>
+                    <sphereGeometry args={[1, 10, 6]} />
+                    <meshStandardMaterial color={GOLD} roughness={.5} metalness={.4} />
+                </mesh>)}
             </group>
         );
     }
 
     const turban = style === 'turban';
     const helm = style === 'timurid-helm';
-    const cloth = hat ?? (turban ? '#ddd0b1' : helm ? '#39332c' : '#574735');
+    const cloth = hat ?? (turban ? '#ddd0b1' : helm ? '#30251e' : '#574735');
     return (
-        <group position={[0, .363, -.033]} rotation={[.035, 0, turban ? -.105 : .01]}>
-            <mesh castShadow position={[0, .095, 0]} scale={[1, helm ? .91 : .74, 1.02]}>
+        <group position={[0, helm ? .3 : .353, -.019]} rotation={[.035, 0, turban ? -.105 : .01]}>
+            <mesh castShadow position={[0, .111, 0]} scale={[1.08, helm ? .66 : .6, 1.03]}>
                 <sphereGeometry args={[.397, 28, 16]} />
-                <meshStandardMaterial color={helm ? STEEL : cloth} roughness={helm ? .53 : .92} metalness={helm ? .58 : 0} />
+                <meshStandardMaterial color={helm ? '#514b42' : cloth} roughness={helm ? .53 : .92} metalness={helm ? .31 : 0} />
             </mesh>
             {[0, 1, 2, 3].map((index) => (
-                <mesh key={index} castShadow position={[0, -.017 + index * .044, 0]} rotation={[Math.PI / 2 + (turban ? index * .09 : .012), index * .062, 0]} scale={[1, 1.02, turban ? .78 : .58]}>
-                    <torusGeometry args={[.39 - index * .012, turban ? .069 : .049, 9, 30]} />
+                <mesh key={index} castShadow position={[0, -.017 + index * .044, 0]} rotation={[Math.PI / 2 + (turban ? index * .09 : .012), index * .062, 0]} scale={[1, 1.02, turban ? .81 : .66]}>
+                    <torusGeometry args={[.39 - index * .012, turban ? .054 : .055, 9, 30]} />
                     <meshStandardMaterial color={index % 2 === 0 ? cloth : new THREE.Color(cloth).multiplyScalar(.81)} roughness={.93} />
                 </mesh>
             ))}
             {helm && (
                 <>
-                    <mesh castShadow position={[0, .378, 0]}>
-                        <cylinderGeometry args={[.016, .091, .216, 12]} />
+                    <mesh castShadow position={[0, .319, -.033]}>
+                        <cylinderGeometry args={[.019, .084, .157, 12]} />
                         <meshStandardMaterial color={STEEL} metalness={.65} roughness={.43} />
                     </mesh>
-                    <mesh position={[0, .457, 0]}>
-                        <sphereGeometry args={[.042, 12, 8]} />
+                    <mesh position={[0, .397, -.033]}>
+                        <sphereGeometry args={[.033, 12, 8]} />
                         <meshStandardMaterial color={GOLD} metalness={.65} roughness={.45} />
                     </mesh>
                     <mesh position={[0, .094, .419]} scale={[.61, 1.16, .35]} rotation={[.18, 0, 0]}>

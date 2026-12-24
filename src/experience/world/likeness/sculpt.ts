@@ -60,14 +60,20 @@ function createFace(profile: Likeness) {
     const age = profile.age ?? .35;
     const eyeX = .141 * f.eyeGap;
     const eyeY = .065;
-    const eyeSize = .06;
+    const eyeSize = .064;
     const noseY = -.065 * f.noseLength;
     const mouthY = -.185 - .033 * (f.noseLength - 1);
     const mouthWidth = .102 * f.mouth;
-    const mouthLine = (x: number) => mouthY + .036 * f.expression * (x / mouthWidth) ** 2
-        - .006 * bell(x, .019);
-    const eyeLine = (x: number) => eyeY + (Math.abs(x) - eyeX) * .04;
-    const halfWidth = (y: number) => (.36 + (.008 + .098 * (f.jaw - 1)) * (1 - smooth(y, -.31, -.045))) * f.width;
+    const mouthLine = (x: number) => mouthY + .056 * f.expression * (x / mouthWidth) ** 2
+        - .006 * bell(x, .019) + f.asymmetry * x * .035;
+    const eyeLine = (x: number) => eyeY + (Math.abs(x) - eyeX) * f.eyelidTilt + Math.sign(x) * f.asymmetry * .009;
+    const browLine = (x: number) => {
+        const outer = (Math.abs(x) - eyeX) / .081;
+        return .127 + .02 * Math.max(0, 1 - outer ** 2)
+            - outer * .016 * f.browAngle + Math.sign(x) * f.asymmetry * .014;
+    };
+    const noseAxis = (y: number) => f.asymmetry * (.011 - y * .062);
+    const halfWidth = (y: number) => (.36 + (.008 + .141 * (f.jaw - 1)) * (1 - smooth(y, -.31, -.045))) * f.width;
     const breadth = (y: number) => {
         const latitude = (y - .025) / .423;
         const ellipse = Math.sqrt(Math.max(0, 1 - latitude ** 2));
@@ -79,22 +85,22 @@ function createFace(profile: Likeness) {
     const skin = tone(profile.skin);
     const warm = skin.clone().lerp(tone(profile.detail === 'rouge' ? '#c3545d' : '#a94f46'), profile.detail === 'rouge' ? .67 : .48);
     const shade = skin.clone().multiplyScalar(.68);
-    const darkLip = skin.clone().lerp(tone('#482b26'), .66);
+    const darkLip = skin.clone().lerp(tone('#391f1d'), .74);
     const teeth = tone('#d9c5ae');
     const portWine = tone('#93454e');
-    const pink = skin.clone().lerp(tone('#b95f60'), profile.detail === 'rouge' ? .6 : .32);
+    const pink = skin.clone().lerp(tone('#b95f60'), profile.detail === 'rouge' ? .72 : .52);
     const noseWidth = f.noseWidth;
-    const mouthOpening = f.expression > .2 ? .013 + f.expression * .013 : .0045;
+    const mouthOpening = .0045 + .044 * f.lipGap + .062 * Math.max(0, f.expression - .18);
     const skinColor = (x: number, y: number, z: number) => {
         const a = Math.abs(x);
         const color = skin.clone();
         const front = smooth(z, .05, .272);
-        const cheekTint = profile.detail === 'rouge' ? .72 : profile.detail === 'weathered' ? .38 : .24;
+        const cheekTint = profile.detail === 'rouge' ? .66 : profile.detail === 'weathered' || profile.detail === 'scar' ? .51 : .34;
         const cheeks = oval(a - .207, y + .08, .069, .087);
-        const noseTint = oval(x, y - noseY, .072, .054);
-        const socket = oval(a - eyeX, y - eyeY, .078, .052);
+        const noseTint = oval(x - noseAxis(y), y - noseY, .072, .054);
+        const socket = oval(a - eyeX, y - eyeLine(x), .078, .055);
         color.lerp(warm, front * (cheeks * cheekTint + noseTint * .19));
-        color.lerp(shade, front * socket * (.17 + age * .18));
+        color.lerp(shade, front * socket * (.18 + age * .26));
         color.multiplyScalar(1 + .045 * skinGrain(x, y) * (.35 + age * .45));
         const forehead = bell(x, .17) * bell(y - .219, .063);
         const furrow = .63 * bell(x - .033 + (y - .17) * .38, .009) + .51 * bell(x + .028 - (y - .17) * .32, .008);
@@ -106,14 +112,19 @@ function createFace(profile: Likeness) {
             + crowFoot * .107 * bell(Math.sin((y + outerEye * .39) * 158), .29)
         ));
         const nasolabial = oval(a - foldX(y), y + .14, .009, .067);
-        color.lerp(shade, front * nasolabial * age * .38);
+        color.lerp(shade, front * nasolabial * age * .52);
+        const underEye = oval(a - eyeX - .015, y - eyeLine(x) + .041, .064, .012);
+        color.lerp(shade, front * underEye * age * .39);
         const lipEnvelope = 1 - smooth(a, mouthWidth * .67, mouthWidth * 1.04);
         const d = y - mouthLine(x);
-        const lip = bell(d, d > 0 ? .012 : .021) * lipEnvelope;
-        color.lerp(pink, front * lip * .85);
-        color.lerp(darkLip, front * lipEnvelope * .94 * bell(d, mouthOpening));
-        if (mouthOpening > .01 && d > 0 && d < .008) color.lerp(teeth, front * lipEnvelope * .6 * bell(x, mouthWidth * .64));
-        color.lerp(shade, front * .6 * oval(a - .046 * noseWidth, y - noseY + .022, .016, .011));
+        const lip = bell(d, d > 0 ? .016 + mouthOpening : .023 + mouthOpening) * lipEnvelope;
+        color.lerp(pink, front * lip * .88);
+        color.lerp(darkLip, front * lipEnvelope * .98 * bell(d, mouthOpening));
+        if (mouthOpening > .015 && d > .003 && d < mouthOpening * .72) {
+            color.lerp(teeth, front * .77 * lipEnvelope * bell(x, mouthWidth * .74));
+        }
+        const nostril = oval(Math.abs(x - noseAxis(y)) - .042 * noseWidth, y - noseY + .023, .014, .009);
+        color.lerp(darkLip, front * .57 * nostril);
         if (profile.detail === 'birthmark') {
             const silhouette = oval(x - .083, y - .333, .039, .042)
                 + .69 * oval(x - .139, y - .288, .031, .033)
@@ -124,31 +135,38 @@ function createFace(profile: Likeness) {
         }
         if (profile.detail === 'scar' || profile.detail === 'weathered') {
             const weathered = profile.detail === 'weathered';
-            color.lerp(warm, front * (weathered ? .12 : .36) * oval(x + .18 - (y + .02) * .42, y + .027, .006, .056));
+            const line = x + .187 - (y + .02) * .34 + .005 * Math.sin(y * 56);
+            const scar = oval(line, y + .025, .006, weathered ? .042 : .092);
+            color.lerp(darkLip, front * (weathered ? .25 : .71) * scar);
+            color.lerp(pink, front * (weathered ? .14 : .42) * oval(line - .009, y + .025, .005, .079));
         }
         return color;
     };
     const displacement = (x: number, y: number) => {
         const a = Math.abs(x);
-        const tip = .107 * f.nose * oval(x, y - noseY, .046 * noseWidth, .044);
-        const bridge = .085 * f.nose * oval(x, y - .014, .051 * noseWidth, .104 * f.noseLength);
-        const wing = .034 * oval(a - .049 * noseWidth, y - noseY + .014, .029 * noseWidth, .031);
-        const cheekbone = .058 * f.cheek * oval(a - .192, y + .029, .105, .105);
-        const lowerCheek = .015 * f.jaw * oval(a - .186, y + .207, .071, .109);
-        const temples = .015 * oval(a - .274, y - .123, .052, .067);
-        const hollow = .012 * oval(a - .207, y + .153, .072, .105) * (.5 + age);
-        const brow = .034 * f.brow * oval(a - eyeX, y - .129 + (a - eyeX) * .17, .091, .045);
-        const socket = .035 * oval(a - eyeX, y - eyeLine(x), .074, .04);
-        const bags = .018 * age * oval(a - eyeX, y - .016, .083, .023);
+        const noseX = x - noseAxis(y);
+        const tip = .082 * f.nose * oval(noseX, y - noseY, .047 * noseWidth, .041);
+        const bridge = .095 * f.nose * f.bridge * oval(noseX, y - .016, .045 * noseWidth, .116 * f.noseLength);
+        const wing = .034 * oval(Math.abs(noseX) - .049 * noseWidth, y - noseY + .014, .029 * noseWidth, .031);
+        const cheekbone = .052 * f.cheek * oval(a - .201, y + .011, .079, .081);
+        const lowerCheek = .022 * f.jaw * oval(a - .165, y + .215, .073, .089);
+        const temples = .019 * oval(a - .274, y - .123, .052, .067);
+        const hollow = .03 * f.hollow * oval(a - .219, y + .151 - x * f.asymmetry * .12, .068, .092) * (.5 + age);
+        const brow = .034 * f.brow * oval(a - eyeX, y - browLine(x), .099, .041);
+        const socket = .043 * oval(a - eyeX, y - eyeLine(x), .078, .043);
+        const bags = .023 * age * oval(a - eyeX, y - .016, .083, .023);
         const ridge = .022 * oval(x, y - .153, .047, .06);
-        const lips = .04 * oval(x, y - mouthLine(x), mouthWidth * 1.2, .057)
-            + .013 * oval(x, y - mouthLine(x) + .018, mouthWidth * .94, .018);
+        const lipY = y - mouthLine(x);
+        const lips = .019 * oval(x, lipY - .016 - mouthOpening * .68, mouthWidth * .91, .016)
+            + .024 * oval(x, lipY + .022 + mouthOpening * .55, mouthWidth * .94, .021)
+            - .017 * oval(x, lipY, mouthWidth * .93, mouthOpening + .002);
         const philtrum = .012 * oval(x, y - mouthY - .034, .017, .021);
         const chin = .07 * f.chin * oval(x, y + .278, .142 * f.jaw, .075);
-        const fold = .009 * age * oval(a - foldX(y), y + .147, .013, .074);
+        const fold = .017 * age * oval(a - foldX(y), y + .147, .013, .074);
         const forehead = .0028 * age * bell(x, .17) * bell(y - .228, .096) * Math.sin(y * 147 - x * x * 87);
         return tip + bridge + wing + cheekbone + lowerCheek - temples - hollow + brow - socket
-            + bags + ridge + lips - philtrum + chin - fold + forehead;
+            + bags + ridge + lips - philtrum + chin - fold + forehead
+            - (profile.detail === 'scar' ? .009 * oval(x + .187 - (y + .02) * .34, y + .025, .008, .086) : 0);
     };
     const frontZ = (x: number, y: number) => {
         const z = base(x, y);
@@ -160,14 +178,14 @@ function createFace(profile: Likeness) {
         const z = Math.cos(angle) * ring * .339;
         return [x, y, z - .019 + smooth(z, .08, .239) * displacement(x, y)];
     };
-    return { f, age, eyeX, eyeY, eyeSize, eyeLine, mouthY, mouthWidth, noseY, frontZ, skull, skin, shade, warm, skinColor };
+    return { f, age, eyeX, eyeY, eyeSize, eyeLine, browLine, mouthY, mouthWidth, noseY, frontZ, skull, skin, shade, warm, skinColor };
 }
 
 type Face = ReturnType<typeof createFace>;
 
 function eyes(face: Face, profile: Likeness, parts: THREE.BufferGeometry[]) {
-    const { f, eyeX, eyeY, eyeSize, eyeLine, frontZ, skin, age } = face;
-    const white = tone('#e6dbca');
+    const { f, eyeX, eyeSize, eyeLine, browLine, frontZ, skin, age } = face;
+    const white = tone('#d6c6b6');
     const iris = tone(profile.eyes ?? '#614937');
     const pupil = tone('#171518');
     const wet = white.clone().lerp(tone('#ffffff'), .6);
@@ -180,11 +198,14 @@ function eyes(face: Face, profile: Likeness, parts: THREE.BufferGeometry[]) {
         parts.push(patch(44, 26, (u, v) => {
             const x = side * eyeX + mix(-eyeSize, eyeSize, u);
             const y = mix(lid(x, false), lid(x, true), v);
-            const d = Math.hypot(x - side * (eyeX - .003), y - eyeY - .001);
-            const color = white.clone().lerp(lidColor, .42 * (Math.abs(u - .5) * 2) ** 3);
-            color.lerp(iris, 1 - smooth(d, .017, .021));
-            color.lerp(pupil, (1 - smooth(d, .0175, .023)) * (smooth(d, .015, .021) + 1 - smooth(d, .008, .01)));
-            color.lerp(wet, .92 * oval(x - side * eyeX + .009, y - eyeY - .008, .0035, .0031));
+            const dx = x - side * (eyeX - .003);
+            const dy = y - eyeLine(side * eyeX) - .001;
+            const d = Math.hypot(dx, dy);
+            const spokes = .09 * Math.cos(Math.atan2(dy, dx) * 11);
+            const color = white.clone().lerp(lidColor, .47 * (Math.abs(u - .5) * 2) ** 3);
+            color.lerp(iris.clone().multiplyScalar(.91 + spokes), 1 - smooth(d, .021, .026));
+            color.lerp(pupil, (1 - smooth(d, .021, .026)) * (.59 * smooth(d, .019, .024) + 1 - smooth(d, .007, .01)));
+            color.lerp(wet, .62 * oval(dx + .007, dy - .007, .0039, .0032));
             return [[x, y, eyeZ(x, y)], color];
         }));
         for (const upper of [true, false]) {
@@ -211,7 +232,7 @@ function eyes(face: Face, profile: Likeness, parts: THREE.BufferGeometry[]) {
             const outer = side === 1 ? u : 1 - u;
             const arc = Math.sin(outer * Math.PI);
             const width = (.008 + .014 * f.brow) * arc ** .6 * (1.28 - outer * .64);
-            const y = .122 + .015 * arc - (outer - .4) * .028 * f.brow + (v - .5) * width;
+            const y = browLine(x) + (v - .5) * width;
             const color = skin.clone().lerp(brow, .88 * arc ** .32 * Math.sin(v * Math.PI) ** .43);
             color.multiplyScalar(1 + .09 * Math.sin(u * 102 + v * 1.8));
             return [[x, y, frontZ(x, y) + .003 + .008 * arc * Math.sin(v * Math.PI)], color];
@@ -238,12 +259,12 @@ function hair(face: Face, profile: Likeness, parts: THREE.BufferGeometry[]) {
     const color = tone(hex);
     const ash = color.clone().lerp(tone('#c1ab96'), .25 * face.age);
     const long = form === 'long' || form === 'center';
-    const curled = form === 'mane' || form === 'wig' || form === 'pouf';
+    const curled = form === 'mane' || form === 'wig' || form === 'pouf' || form === 'receding-curls';
     const low = long || form === 'mane' ? -.26 : form === 'covered' ? .012 : -.158;
-    const foreheads = { bald: .29, receding: .288, covered: .38, crop: .245, part: .266, wave: .27, queue: .26, wig: .275, pouf: .261, long: .25, mane: .245, center: .204 };
-    const volume = { bald: .012, receding: .027, covered: .024, crop: .041, part: .076, wave: .096, queue: .071, wig: .105, pouf: .17, long: .064, mane: .137, center: .076 };
-    const sparse = form === 'bald' || form === 'receding' || form === 'long';
-    const margin = form === 'bald' ? 1.23 : form === 'receding' ? .98 : 1.03;
+    const foreheads = { bald: .29, receding: .302, 'receding-curls': .29, covered: .38, crop: .245, part: .266, wave: .27, queue: .26, wig: .275, pouf: .261, long: .25, mane: .245, center: .204 };
+    const volume = { bald: .012, receding: .032, 'receding-curls': .055, covered: .019, crop: .034, part: .046, wave: .066, queue: .055, wig: .061, pouf: .126, long: .058, mane: .102, center: .065 };
+    const sparse = form === 'bald' || form === 'receding' || form === 'receding-curls' || form === 'long';
+    const margin = form === 'bald' ? 1.23 : form === 'receding-curls' ? .86 : form === 'receding' ? .98 : 1.03;
     const density = sparse ? 64 : 94;
     parts.push(patch(density, 29, (u, v) => {
         const angle = sparse ? mix(margin, TAU - margin, u) : (u - .5) * TAU;
@@ -251,19 +272,20 @@ function hair(face: Face, profile: Likeness, parts: THREE.BufferGeometry[]) {
         const side = smooth(a, .57, 1.64);
         const part = form === 'part' ? .052 * bell(angle + .43, .18) - .04 * bell(angle - .31, .27)
             : form === 'center' ? .075 * bell(angle, .22) : .013 * Math.sin(angle * 7);
-        const edge = clamp(mix(foreheads[form] + part, low, side), -.31, .435);
+        const edge = clamp(mix(foreheads[form] + part + face.f.hairline, low, side), -.31, .435);
         const latitude = Math.asin((edge - .025) / .423);
         // A bare crown ends below the front hairline. Full hair converges at one crown point.
         const sparseEdge = Math.sin(Math.PI * u) ** .42;
         const upper = sparse ? mix(latitude, form === 'bald' ? .87 : 1.22, sparseEdge) : Math.PI / 2;
         const yaw = mix(latitude, upper, v);
         const [x, y, z] = face.skull(angle, .025 + Math.sin(yaw) * .423);
-        const lock = Math.sin(angle * (curled ? 22 : 13) + v * (curled ? 11 : 6));
+        const lock = Math.sin(angle * (curled ? 22 : 13) + v * (curled ? 11 : 6) + Math.sin(angle * 3) * 1.25);
         const strand = Math.sin(angle * (curled ? 68 : 104) + v * 11 + lock * .8);
         const sweep = smooth(v, 0, .31) * (sparse ? sparseEdge : 1);
         const taper = Math.cos(yaw) * (sparse ? 1 - smooth(v, .69, 1) : 1);
-        const bulge = (.0015 + (.038 + .013 * lock + .004 * strand) * sweep * taper) * (sparse ? sparseEdge : 1);
-        const height = volume[form] * sweep * (sparse ? taper : smooth(yaw, .13, 1.49));
+        const bulge = (.0015 + (.025 + .014 * lock + .004 * strand) * sweep * taper) * (sparse ? sparseEdge : 1);
+        const crest = form === 'wig' || form === 'queue' ? 1 + .19 * lock + Math.sin(angle) * .13 : 1;
+        const height = volume[form] * crest * sweep * (sparse ? taper : smooth(yaw, .13, 1.49));
         const tint = color.clone().lerp(ash, clamp(.28 + .22 * lock + .14 * strand, 0, 1));
         tint.multiplyScalar(.96 + .115 * lock + .058 * strand);
         if (sparse && (v > .85 || sparseEdge < .29)) tint.lerp(face.skin, .9 * Math.max(smooth(v, .85, 1), 1 - smooth(sparseEdge, 0, .29)));
@@ -292,10 +314,10 @@ function hair(face: Face, profile: Likeness, parts: THREE.BufferGeometry[]) {
             for (let i = 0; i < sides; i++) {
                 const y = .09 - i * (curled ? .049 : .071);
                 const x = side * (.325 * face.f.width + (curled ? .02 : 0) - i * .004);
-                const z = .015 - .021 * i;
+                const z = .048 - .018 * i + (form === 'receding-curls' ? side * .024 : 0);
                 const roll = new THREE.SphereGeometry(1, 14, 10)
                     .scale(form === 'mane' ? .093 : .064, .046, curled ? .123 : .082)
-                    .rotateY(side * -.39).rotateZ(side * .34).translate(x, y, z);
+                    .rotateY(side * (-.39 + .09 * i)).rotateZ(side * (.34 + .12 * (i % 2))).translate(x, y, z);
                 parts.push(colorPart(roll, color.clone().lerp(ash, (i % 3) * .27)));
             }
         }
@@ -312,49 +334,50 @@ function facialHair(face: Face, profile: Likeness, parts: THREE.BufferGeometry[]
         const [form, hex] = profile.beard;
         const beard = tone(hex);
         const beardWidth = { point: .311, long: .325, goatee: .107, chinstrap: .329, whiskers: .341, box: .329 }[form] * f.width;
-        const length = { point: .295, long: .38, goatee: .207, chinstrap: .151, whiskers: .135, box: .198 }[form];
-        const slim = form === 'point' || form === 'goatee' || form === 'long';
-        parts.push(patch(73, 34, (u, v) => {
+        const length = { point: .275, long: .368, goatee: .257, chinstrap: .22, whiskers: .158, box: .244 }[form];
+        const full = form === 'long' || form === 'point' || form === 'goatee';
+        const goatee = form === 'goatee';
+        parts.push(patch(80, 42, (u, v) => {
             const along = 2 * u - 1;
             const edge = Math.abs(along);
-            const goatee = form === 'goatee';
-            const top = mouthY - (form === 'chinstrap' ? .066 : .044)
-                + edge ** (goatee ? 2 : 2.4) * (goatee ? .011 : .275);
-            const bottom = mouthY - length + edge ** 1.96 * (length - (goatee ? -.038 : .056));
-            const y = mix(bottom, top, v);
-            const taper = slim ? .69 + .31 * v : .86 + .14 * v;
+            const top = mouthY - (form === 'chinstrap' ? .075 : .051)
+                + edge ** (goatee ? 2 : 2.1) * (goatee ? -.047 : .245);
+            const rounding = full ? 1.35 : 3.7;
+            const bottom = mouthY - length + edge ** rounding * (length - (goatee ? .075 : .023));
+            const taper = full ? .52 + .48 * smooth(v, 0, .62) : .79 + .21 * v;
             const x = along * beardWidth * taper;
-            const underChin = .232 * (1 - smooth(y, -.405, -.305)) * (1 - edge ** 1.75);
-            const tuft = Math.sin(along * 43 + (1 - v) * 1.64 + Math.sin(along * 9) * 1.6);
-            const fine = Math.sin(along * 141 - v * 16);
-            const border = smooth(edge, .80, 1) * (1 - smooth(v, .15, .62));
-            const envelope = Math.sin(v * Math.PI) ** .72;
-            const yWithEnds = y + .006 * (tuft + fine * .34) * (1 - v) ** 5;
-            const aboveSkin = frontZ(x, y) + .006 + envelope * (.028 + tuft * .003 + fine * .0017);
-            const rear = .028 + underChin - edge * .024;
-            const color = beard.clone().lerp(tone('#a8947c'), (.12 + age * .22) * clamp(tuft * .33 + fine * .2, 0, 1));
-            color.multiplyScalar(.98 + tuft * .082 + fine * .057);
-            color.lerp(face.skin, .6 * Math.max(smooth(v, .936, 1), border));
-            if (form === 'whiskers') color.lerp(face.skin, 1 - smooth(edge, .49, .67));
-            return [[x, yWithEnds, Math.max(aboveSkin, rear)], color];
+            const tuft = Math.sin(along * 29 + (1 - v) * 3.4 + Math.sin(along * 9 + v) * 1.6);
+            const fine = Math.sin(along * 138 - v * 17 + tuft);
+            const root = smooth(v, .76, 1);
+            const y = mix(bottom, top, v) + .011 * tuft * (1 - v) ** 4 + .006 * fine * root;
+            const forward = .339 - .19 * edge ** 1.84 - .084 * smooth(-y, .325, .625);
+            const surface = mix(forward, frontZ(x, y) + .007, root);
+            const z = Math.max(frontZ(x, y) + .004, surface) + (1 - root) * (.006 * tuft + .0025 * fine);
+            const gray = (.20 + age * .18) * clamp(.36 + tuft * .42 + fine * .22 + (1 - v) * .17, 0, 1);
+            const color = beard.clone().lerp(tone('#c8b7a3'), gray);
+            color.multiplyScalar(.90 + tuft * .085 + fine * .083);
+            color.lerp(face.skin, .8 * smooth(v, .963, 1) * (1 - .4 * Math.abs(tuft)));
+            if (form === 'whiskers') color.lerp(face.skin, 1 - smooth(edge, .45, .67));
+            return [[x, y, z], color];
         }));
     }
     if (profile.moustache) {
         const [form, hex] = profile.moustache;
         const color = tone(hex);
-        const width = { pencil: .113, chevron: .146, handlebar: .187, walrus: .171 }[form] * f.width;
-        const thickness = { pencil: .018, chevron: .044, handlebar: .041, walrus: .06 }[form];
+        const width = { pencil: .104, chevron: .147, handlebar: .213, walrus: .175, toothbrush: .052 }[form] * f.width;
+        const thickness = { pencil: .018, chevron: .044, handlebar: .047, walrus: .066, toothbrush: .034 }[form];
         for (const side of [-1, 1]) {
             parts.push(patch(29, 12, (u, v) => {
                 const along = side === 1 ? u : 1 - u;
                 const x = side * mix(.004, width, along);
-                const lift = form === 'handlebar' ? .065 * along ** 5 : -.019 * along;
+                const lift = form === 'handlebar' ? .102 * along ** 3 : form === 'toothbrush' ? 0 : -.024 * along;
                 const middle = mouthY + .036 + lift + .008 * Math.sin(along * Math.PI);
-                const breadth = (Math.sin(Math.PI * along) * .79 + (1 - along) * .48) ** .73;
+                const breadth = form === 'toothbrush' ? .87 * (1 - smooth(along, .85, 1)) :
+                    (Math.sin(Math.PI * along) * .79 + (1 - along) * .48) ** .73;
                 const y = middle + (v - .5) * thickness * breadth;
                 const strand = Math.sin(along * 72 - v * 10);
                 const z = frontZ(x, y) + .008 + (.014 + .003 * strand) * Math.sin(v * Math.PI) * breadth;
-                return [[x, y, z], color.clone().multiplyScalar(.96 + .21 * strand + .06 * Math.sin(along * 194))];
+                return [[x, y, z], color.clone().multiplyScalar(.94 + .23 * strand + .07 * Math.sin(along * 194))];
             }));
         }
     }

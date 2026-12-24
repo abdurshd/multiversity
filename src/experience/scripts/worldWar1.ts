@@ -31,8 +31,8 @@ function marne(route: 'wheel' | 'encircle'): BattleConfig {
             ? { ...GERMAN_1914, name: 'German First Army', infantry: 120, cavalry: 25, archers: 30, attack: 1.0, defense: 1.0 }
             : { ...GERMAN_1914, name: 'German Right Wing', infantry: 130, cavalry: 25, archers: 30, attack: 1.0, defense: 1.0 },
         enemy: wheel
-            ? { ...FRENCH_1914, name: 'French Sixth Army and the BEF', infantry: 120, cavalry: 20, archers: 30, attack: 1.1, defense: 1.3 }
-            : { ...FRENCH_1914, name: 'Army of Paris', infantry: 125, cavalry: 15, archers: 30, attack: 1.1, defense: 1.35 },
+            ? { ...FRENCH_1914, name: 'French Sixth Army and the BEF', infantry: 127, cavalry: 20, archers: 30, attack: 1.36, defense: 1.3 }
+            : { ...FRENCH_1914, name: 'Army of Paris', infantry: 125, cavalry: 15, archers: 30, attack: 1.42, defense: 1.35 },
         onVictory: 'paris-falls',
         onDefeat: 'race-to-the-sea',
         events: [
@@ -58,13 +58,13 @@ function marne(route: 'wheel' | 'encircle'): BattleConfig {
                         icon: '⚔️',
                         description: 'Speed is everything in the Schlieffen Plan. Keep marching and trust that the French are beaten.',
                         effects: { chaos: 4 },
-                        mod: { attackMult: 1.15, moraleShift: -0.05 },
+                        mod: { attackMult: 1.12, defenseMult: wheel ? 0.70 : 0.75, moraleShift: -0.14 },
                     },
                 ],
             },
             {
                 id: 'taxis',
-                atTime: 28,
+                atTime: 21,
                 title: 'The Taxis of the Marne',
                 prompt: 'General Gallieni has commandeered the taxis of Paris. Some six hundred cabs are carrying about five thousand fresh soldiers to the front, their meters still running.',
                 options: [
@@ -82,12 +82,13 @@ function marne(route: 'wheel' | 'encircle'): BattleConfig {
                         icon: '🏃',
                         description: 'Throw everything at the French line now, before the new men can reach it.',
                         effects: { chaos: 3 },
-                        mod: { attackMult: 1.12, enemyReinforcements: wheel ? 24 : 16 },
+                        mod: { attackMult: 1.08, enemyReinforcements: wheel ? 40 : 32 },
                     },
                 ],
             },
             {
                 id: 'hentsch',
+                atTime: 30,
                 whenMoraleBelow: { side: 'player', value: 0.5 },
                 title: 'Colonel Hentsch Arrives',
                 prompt: 'A staff officer has driven from headquarters with authority to order a retreat if he thinks the army is in danger. He thinks it is.',
@@ -98,7 +99,7 @@ function marne(route: 'wheel' | 'encircle'): BattleConfig {
                         icon: '🚩',
                         description: '"Paris is forty kilometres away." The officers blow their whistles and the exhausted regiments go forward again.',
                         effects: { strength: 3 },
-                        mod: { moraleShift: 0.3, attackMult: 1.08 },
+                        mod: { moraleShift: 0.10, attackMult: 1.12, defenseMult: 0.87 },
                     },
                     {
                         id: 'dig-in',
@@ -125,7 +126,7 @@ const kaiserschlacht: BattleConfig = {
     objective:
         '21 March 1918 · The Somme. The British Fifth Army defends the approaches to the Amiens rail junction. German divisions have arrived from the east. American reinforcements are on the way.',
     player: { ...GERMAN_1918, name: 'German Spring Offensive', infantry: 135, cavalry: 0, archers: 40, attack: 1.05, defense: 1.0 },
-    enemy: { ...BRITISH_1918, name: 'British Fifth Army', infantry: 115, cavalry: 10, archers: 32, attack: 1.05, defense: 1.3 },
+    enemy: { ...BRITISH_1918, name: 'British Fifth Army', infantry: 126, cavalry: 10, archers: 32, attack: 1.38, defense: 1.3 },
     onVictory: 'peace-1918',
     onDefeat: 'hundred-days',
     events: [
@@ -155,7 +156,7 @@ const kaiserschlacht: BattleConfig = {
         },
         {
             id: 'americans',
-            atTime: 30,
+            atTime: 24,
             title: 'Fresh Troops',
             prompt: 'You have advanced further in a week than anyone on the Western Front since 1914. But British reserves and the first American divisions are coming up to plug the line.',
             options: [
@@ -173,12 +174,13 @@ const kaiserschlacht: BattleConfig = {
                     icon: '🛡',
                     description: 'Bring up the guns and supplies across the old Somme battlefield before going on. Steadier, but the enemy gets time.',
                     effects: { strength: 3 },
-                    mod: { defenseMult: 1.15, enemyReinforcements: 26 },
+                    mod: { defenseMult: 1.10, enemyReinforcements: 48, enemyAttackMult: 1.27 },
                 },
             ],
         },
         {
             id: 'exhaustion',
+            atTime: 34,
             whenMoraleBelow: { side: 'player', value: 0.5 },
             title: 'The Attack Runs Out of Steam',
             prompt: 'The best men were in the first waves, and many of them are dead. The survivors are hungry and far from their guns.',
@@ -196,7 +198,7 @@ const kaiserschlacht: BattleConfig = {
                     label: 'Hold the New Line',
                     icon: '⛏',
                     description: 'Dig in on the ground you have taken and let the British counter-attack into your machine guns.',
-                    mod: { defenseMult: 1.2 },
+                    mod: { defenseMult: 1.14, attackMult: 0.61, moraleShift: -0.18 },
                 },
             ],
         },

@@ -403,7 +403,7 @@ export function SarajevoStreet() {
             <Motorcar at={carLocation} scale={1.68} incident={incident} moving={escape} />
             {[-42, -24, 4, 23].map((x) => <Flag key={x} position={[x, 8.2, -13]} kind="habsburg" height={3.1} size={0.71} />)}
             {crowd.map((person, index) => <StreetWitness key={index} person={person} index={index} incident={incident} escape={escape} />)}
-            {incident && narration >= 1 && <PeriodFigure at={[-12, 0.2, -21.1]} facing={-0.2} coat="#52635b" pose="reach" scale={1.33} />}
+            {incident && narration >= 1 && <PeriodFigure person="gavrilo-princip" at={[-12, 0.2, -21.1]} facing={-0.2} coat="#52635b" pose="reach" scale={1.33} />}
         </group>
     );
 }

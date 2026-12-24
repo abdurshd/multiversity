@@ -674,14 +674,15 @@ export function HeroCharacter({
         }
         if (rightElbow.current) rightElbow.current.rotation.x = pose.elbow[0] - emphasis * 0.55;
         if (leftElbow.current) leftElbow.current.rotation.x = pose.elbow[1] + Math.sin(t) * 0.07;
-        // Preserve the authored eyeline and only turn part way towards the camera.
+        // Turn the head just enough to keep the eyes visible in close staging.
         if (head.current && root.current) {
             direction.copy(camera.position);
             root.current.worldToLocal(direction);
-            const yaw = THREE.MathUtils.clamp(Math.atan2(direction.x, direction.z), -0.55, 0.55);
-            head.current.rotation.y = THREE.MathUtils.lerp(head.current.rotation.y, yaw + Math.sin(t * 0.62) * 0.065, 1 - Math.exp(-delta * 4));
-            head.current.rotation.z = Math.sin(t * 0.7) * 0.035;
-            head.current.rotation.x = (stance === 'think' ? 0.13 : -0.035) + Math.sin(t * 1.1) * 0.045;
+            const yaw = THREE.MathUtils.clamp(Math.atan2(direction.x, direction.z), -.55, .55);
+            const nod = stance === 'think' ? .095 : stance === 'command' ? -.065 : -.03;
+            head.current.rotation.y = THREE.MathUtils.damp(head.current.rotation.y, yaw + Math.sin(t * .62) * .038, 4, delta);
+            head.current.rotation.z = Math.sin(t * .7) * .028;
+            head.current.rotation.x = nod + Math.sin(t * 1.1) * .031;
         }
     });
 

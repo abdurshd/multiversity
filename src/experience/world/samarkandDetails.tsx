@@ -1,3 +1,6 @@
+import { LikenessHeadpiece } from './likeness/Headpiece';
+import { LikenessHead } from './likeness/Head';
+import { useLikeness } from './likeness/useLikeness';
 /** Hand-built, chapter-local set dressing. Static props are merged by finish so
  * hundreds of architectural details cost only a handful of draw calls. */
 import { useCallback, useEffect, useMemo, useRef } from 'react';
@@ -446,20 +449,20 @@ export function TimurCourt({ position }: { position: V3 }) {
 }
 
 const outfits = {
-    emir: { cloth: '#584334', trim: '#e4aa51', skin: '#b98058', hair: '#aaa195', cap: '#e0cfaa' },
-    prince: { cloth: '#253f65', trim: '#d6a258', skin: '#c38b63', hair: '#48322b', cap: '#eee2c4' },
-    scholar: { cloth: '#514375', trim: '#65a49b', skin: '#b77d55', hair: '#3b2b29', cap: '#a99cb9' },
-    rider: { cloth: '#71454b', trim: '#b89565', skin: '#a46d4f', hair: '#62493c', cap: '#6e5f52' },
+    emir: { cloth: '#584334', trim: '#e4aa51' },
+    prince: { cloth: '#253f65', trim: '#d6a258' },
+    scholar: { cloth: '#514375', trim: '#65a49b' },
+    rider: { cloth: '#71454b', trim: '#b89565' },
 };
 
+const courtCast = { emir: 'timur', prince: 'shahrukh', scholar: 'ulugh-beg', rider: 'pir-muhammad' } as const;
 type Outfit = keyof typeof outfits;
 type Gesture = 'command' | 'listen' | 'read' | 'rest';
 
-function figureGeometry(outfit: Outfit, gesture: Gesture) {
+function figureGeometry(outfit: Outfit, gesture: Gesture, skin: string) {
     const set = new SetPieces();
-    const { cloth, trim, skin, hair, cap } = outfits[outfit];
+    const { cloth, trim } = outfits[outfit];
     const shoulders = outfit === 'emir' ? 0.46 : 0.39;
-    const height = outfit === 'scholar' ? 1.82 : 1.98;
     for (const x of [-0.13, 0.13]) {
         set.orb('#302623', [0.11, 0.1, 0.17], [x, 0.14, 0.065]);
         set.rod('#514038', [x, 0.15, 0], [x, 0.69, 0], 0.095);
@@ -471,20 +474,7 @@ function figureGeometry(outfit: Outfit, gesture: Gesture) {
     set.box(trim, [0.115, 0.082, 0.037], [0, 0.99, 0.258]);
     set.rod(trim, [-0.22, 1.36, 0.245], [0.15, 1.01, 0.23], 0.024);
     set.rod(trim, [0.21, 1.36, 0.245], [0, 1.18, 0.301], 0.02);
-    set.cylinder(skin, 0.092, 0.098, 0.16, [0, height - 0.47, 0], 9);
-    set.orb(skin, [0.153, 0.196, 0.155], [0, height - 0.29, 0.03]);
-    set.orb(skin, [0.046, 0.048, 0.057], [0, height - 0.295, 0.17], [0.22, 0, 0]);
-    for (const x of [-0.062, 0.062]) {
-        set.orb('#322728', [0.027, 0.012, 0.015], [x, height - 0.268, 0.168]);
-        set.rod(hair, [x - 0.025, height - 0.237, 0.162], [x + 0.022, height - 0.229, 0.165], 0.011);
-    }
-    if (outfit !== 'scholar') set.orb(hair, [0.117, outfit === 'emir' ? 0.105 : 0.06, 0.095], [0, height - 0.423, 0.112]);
-    set.orb(cap, [0.185, 0.11, 0.181], [0, height - 0.12, 0.021]);
-    set.add(trim, new THREE.TorusGeometry(0.161, 0.022, 5, 24), [0, height - 0.15, 0.025], [Math.PI / 2, 0.08, 0.15]);
-    if (outfit === 'emir') {
-        set.orb('#2f6467', [0.047, 0.06, 0.027], [0, height - 0.118, 0.194]);
-        set.orb(cap, [0.039, 0.16, 0.037], [0.04, height + 0.043, 0.124], [0, 0, -0.35]);
-    }
+    set.cylinder(skin, .073, .084, .177, [0, 1.48, -.008], 12);
     if (outfit === 'rider') set.box('#b2946d', [0.39, 0.48, 0.18], [0, 1.1, -0.325]);
     for (const sign of [-1, 1]) {
         const shoulder: V3 = [sign * shoulders * 0.8, 1.38, 0];
@@ -505,17 +495,31 @@ function figureGeometry(outfit: Outfit, gesture: Gesture) {
     return set.finish();
 }
 
-export function TimurFigure({ outfit, gesture, position, facing = 0, scale = 1, recline = false }: {
-    outfit: Outfit; gesture: Gesture; position: V3; facing?: number; scale?: number; recline?: boolean;
+export function TimurFigure({ outfit, gesture, position, facing = 0, scale = 1, recline = false, attendant = false }: {
+    outfit: Outfit; gesture: Gesture; position: V3; facing?: number; scale?: number; recline?: boolean; attendant?: boolean;
 }) {
     const body = useRef<THREE.Group>(null);
-    const build = useCallback(() => figureGeometry(outfit, gesture), [outfit, gesture]);
-    useFrame(({ clock }) => {
-        if (body.current && !recline) body.current.rotation.z = Math.sin(clock.elapsedTime * 1.45 + position[0]) * 0.022;
+    const head = useRef<THREE.Group>(null);
+    const eyeline = useMemo(() => new THREE.Vector3(), []);
+    const profile = useLikeness(attendant ? 'shah-malik' : courtCast[outfit]);
+    const { skin } = profile;
+    const build = useCallback(() => figureGeometry(outfit, gesture, skin), [outfit, gesture, skin]);
+    useFrame(({ clock, camera }, delta) => {
+        if (!body.current || !head.current || recline) return;
+        const time = clock.elapsedTime + position[0];
+        body.current.rotation.z = Math.sin(time * 1.45) * .022;
+        body.current.worldToLocal(eyeline.copy(camera.position));
+        const yaw = THREE.MathUtils.clamp(Math.atan2(eyeline.x, eyeline.z), -.31, .31);
+        head.current.rotation.y = THREE.MathUtils.damp(head.current.rotation.y, yaw, 4, delta);
+        head.current.rotation.x = (gesture === 'read' ? .105 : -.03) + Math.sin(time * 1.04) * .031;
     });
     return <group position={position} rotation={[0, facing, 0]} scale={scale}>
         <group ref={body} rotation={[recline ? -Math.PI * 0.45 : 0, 0, 0]}>
             <TimurSet build={build} />
+            <group ref={head} position={[0, 1.705, .028]} scale={.435} rotation={[recline ? .48 : gesture === 'read' ? .12 : 0, recline ? .19 : 0, 0]}>
+                <LikenessHead profile={profile} />
+                {profile.headwear && <LikenessHeadpiece style={profile.headwear} accent={outfits[outfit].trim} hat={profile.headwearColor} />}
+            </group>
         </group>
     </group>;
 }
@@ -562,7 +566,7 @@ export function OtrarShelter({ lastNight }: { lastNight: boolean }) {
     return <group>
         <TimurSet build={makeOtrarShelter} />
         <TimurFigure outfit="emir" gesture="rest" position={[0, lastNight ? 0.98 : 1.03, 0.62]} recline scale={1.42} />
-        <TimurFigure outfit="rider" gesture={lastNight ? 'rest' : 'listen'} position={[2.3, 0.11, -0.3]} facing={-0.8} scale={1.23} />
+        <TimurFigure outfit="rider" attendant gesture={lastNight ? 'rest' : 'listen'} position={[2.3, 0.11, -0.3]} facing={-0.8} scale={1.23} />
         <mesh position={[-2.76, 0.8, 1.18]}>
             <cylinderGeometry args={[0.11, 0.13, 0.28, 8]} />
             <meshStandardMaterial color="#d89a63" emissive="#ffab5c" emissiveIntensity={2} />

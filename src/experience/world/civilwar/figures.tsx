@@ -1,19 +1,22 @@
+import { LikenessHead } from '../likeness/Head';
+import { useLikeness } from '../likeness/useLikeness';
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '../../types';
 import { Blocks, type Block } from './details';
 
-type Person = 'lincoln' | 'douglass' | 'lee' | 'grant' | 'escort' | 'visitor';
+type Person = 'lincoln' | 'douglass' | 'lee' | 'grant' | 'escort' | 'visitor' | 'booth';
 type Gesture = 'listen' | 'speak' | 'sign' | 'oath' | 'walk' | 'rest';
 
 const look = {
-    lincoln: { skin: '#bf9274', hair: '#372e2b', coat: '#252b31', vest: '#3c4248', beard: '#403531' },
-    douglass: { skin: '#8e5b43', hair: '#c4bbad', coat: '#303d47', vest: '#4e5149', beard: '#b6ada2' },
-    lee: { skin: '#c09174', hair: '#ccc1b7', coat: '#747e83', vest: '#596666', beard: '#d8cdc3' },
-    grant: { skin: '#ad7b60', hair: '#4e352b', coat: '#334958', vest: '#293944', beard: '#604136' },
-    escort: { skin: '#ab765d', hair: '#382b26', coat: '#314754', vest: '#263840', beard: '#382b26' },
-    visitor: { skin: '#a17766', hair: '#312a26', coat: '#352a32', vest: '#30282c', beard: '#312a26' },
+    lincoln: { skin: '#bf9274', hair: '#372e2b', coat: '#252b31', vest: '#3c4248' },
+    douglass: { skin: '#8e5b43', hair: '#c4bbad', coat: '#303d47', vest: '#4e5149' },
+    lee: { skin: '#c09174', hair: '#ccc1b7', coat: '#747e83', vest: '#596666' },
+    grant: { skin: '#ad7b60', hair: '#4e352b', coat: '#334958', vest: '#293944' },
+    escort: { skin: '#ab765d', hair: '#382b26', coat: '#314754', vest: '#263840' },
+    booth: { skin: '#bb896d', hair: '#302721', coat: '#352a32', vest: '#30282c' },
+    visitor: { skin: '#a17766', hair: '#312a26', coat: '#352a32', vest: '#30282c' },
 };
 
 function Form({ position, size, color, rotation = 0, detail = 1 }: {
@@ -34,9 +37,11 @@ export function PeriodFigure({ person, position, facing = 0, scale = 1, gesture 
     const legs = useRef<(THREE.Group | null)[]>([]);
     const body = useRef<THREE.Group>(null);
     const style = look[person];
+    const named = person !== 'escort' && person !== 'visitor';
+    const profile = useLikeness(person, style.skin);
+    const skin = named ? profile.skin : style.skin;
     const uniform = person === 'lee' || person === 'grant' || person === 'escort';
     const civilian = !uniform;
-    const manes = person === 'douglass';
     const hat = person === 'lincoln' || uniform || person === 'visitor';
     useFrame(({ clock }, delta) => {
         const t = clock.elapsedTime + position[0] * 0.22;
@@ -101,7 +106,7 @@ export function PeriodFigure({ person, position, facing = 0, scale = 1, gesture 
                 <group position={[0, -0.86, 0]} ref={node => { forearms.current[i] = node; }}>
                     <Form position={[0, -0.43, 0]} size={[0.25, 0.55, 0.24]} color={style.coat} />
                     <Form position={[0, -0.76, 0.02]} size={[0.22, 0.13, 0.22]} color={civilian ? '#d6ccb5' : style.vest} />
-                    <Form position={[0, -0.94, 0.04]} size={[0.19, 0.27, 0.17]} color={style.skin} />
+                    <Form position={[0, -0.94, 0.04]} size={[0.19, 0.27, 0.17]} color={skin} />
                     {gesture === 'sign' && i === 0 && <mesh position={[0.1, -1.08, 0.22]} rotation={[0.55, 0, -0.3]}>
                         <cylinderGeometry args={[0.022, 0.035, 0.64, 5]} />
                         <meshStandardMaterial color="#c2a57c" />
@@ -109,22 +114,19 @@ export function PeriodFigure({ person, position, facing = 0, scale = 1, gesture 
                 </group>
             </group>)}
             <group ref={head} position={[0, 4.23, 0]}>
-                <Form position={[0, 0.07, 0]} size={[0.33, 0.35, 0.31]} color={style.skin} />
-                <Form position={[0, 0.76, -0.06]} size={[0.65, 0.77, 0.57]} color={style.hair} />
-                {manes && [-1, 1].flatMap(side => [0, 1, 2, 3].map(i =>
-                    <Form key={`${side}-${i}`} position={[side * (0.45 + (i % 2) * 0.15), 0.55 + i * 0.22, -0.13]}
-                        size={[0.35, 0.28, 0.45]} color={i % 2 ? '#d9d2c1' : style.hair} rotation={side * 0.36} />))}
-                <Form position={[0, 0.68, 0.22]} size={[person === 'lincoln' ? 0.46 : 0.52, 0.64, 0.43]} color={style.skin} />
-                <Form position={[0, 0.46, 0.43]} size={[0.14, 0.24, 0.22]} color={style.skin} rotation={-0.06} />
-                {[-1, 1].map(side => <group key={side}>
-                    <Form position={[side * 0.47, 0.60, 0.19]} size={[0.13, 0.21, 0.14]} color={style.skin} />
-                    <Form position={[side * 0.21, 0.72, 0.56]} size={[0.13, 0.051, 0.043]} color={style.hair} rotation={side * 0.1} />
-                    <Form position={[side * 0.2, 0.641, 0.58]} size={[0.086, 0.037, 0.029]} color="#393335" />
-                </group>)}
-                {person !== 'escort' && person !== 'visitor' && <Form position={[0, 0.28, 0.35]}
-                    size={[0.47, person === 'lincoln' ? 0.26 : 0.36, 0.38]} color={style.beard} />}
-                {person === 'lincoln' && <Form position={[0, 0.41, 0.584]} size={[0.26, 0.105, 0.10]} color={style.skin} />}
-                <Form position={[0, 0.378, 0.649]} size={[0.17, 0.025, 0.018]} color="#5a3c32" />
+                <Form position={[0, 0.07, 0]} size={[0.33, 0.35, 0.31]} color={skin} />
+                {named ? (
+                    <group position={[0, .67, .071]} scale={1.36}>
+                        <LikenessHead profile={profile} />
+                    </group>
+                ) : (
+                    <>
+                        <Form position={[0, .76, -.06]} size={[.59, .68, .53]} color={style.hair} />
+                        <Form position={[0, .68, .17]} size={[.49, .59, .40]} color={skin} />
+                        <Form position={[0, .54, .52]} size={[.13, .18, .16]} color={skin} />
+                        {[-1, 1].map(side => <Form key={side} position={[side * .20, .74, .55]} size={[.086, .036, .027]} color="#393335" />)}
+                    </>
+                )}
                 {hat && <group position={[0, 1.21, 0]}>
                     <mesh>
                         <cylinderGeometry args={[0.82, 0.81, 0.12, 24]} />

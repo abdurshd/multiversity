@@ -28,8 +28,8 @@ function yorktown(variant: 'allied' | 'protectorate' | 'alone'): BattleConfig {
                   ? { ...CONTINENTAL, name: 'Continental Army', infantry: 110, cavalry: 15, archers: 40, attack: 1.0, defense: 1.0 }
                   : { ...CONTINENTAL, name: 'Continental & French Army', infantry: 130, cavalry: 25, archers: 40, attack: 1.05, defense: 1.05 },
         enemy: alone
-            ? { ...BRITISH, name: 'Cornwallis\'s Army', infantry: 125, cavalry: 25, archers: 30, attack: 1.05, defense: 1.15 }
-            : { ...BRITISH, name: 'Cornwallis\'s Army', infantry: 140, cavalry: 20, archers: 30, attack: 1.05, defense: 1.2 },
+            ? { ...BRITISH, name: 'Cornwallis\'s Army', infantry: 125, cavalry: 25, archers: 30, attack: 1.32, defense: 1.20 }
+            : { ...BRITISH, name: 'Cornwallis\'s Army', infantry: 140, cavalry: 20, archers: 30, attack: 1.40, defense: 1.31 },
         onVictory: variant === 'protectorate' ? 'french-victory' : alone ? 'surrender-alone' : 'surrender',
         onDefeat: 'yorktown-defeat',
         events: [
@@ -59,7 +59,7 @@ function yorktown(variant: 'allied' | 'protectorate' | 'alone'): BattleConfig {
             },
             {
                 id: 'redoubts',
-                atTime: 28,
+                atTime: 20,
                 title: 'Redoubts 9 and 10',
                 prompt: 'Two earth forts guard the end of the British line. They must fall tonight.',
                 options: [
@@ -76,14 +76,14 @@ function yorktown(variant: 'allied' | 'protectorate' | 'alone'): BattleConfig {
                         label: 'Pound Them First',
                         icon: '🎯',
                         description: 'Safer for your men, slower, and the British get time to reinforce.',
-                        mod: { catapultBarrage: 10, enemyReinforcements: 10 },
+                        mod: { catapultBarrage: 8, enemyReinforcements: 60, enemyAttackMult: 1.75 },
                     },
                 ],
             },
             alone
                 ? {
                       id: 'relief-fleet',
-                      atTime: 46,
+                      atTime: 31,
                       title: 'Sails on the Horizon',
                       prompt: 'Without a French fleet to stop it, a Royal Navy squadron is coming up the bay with fresh regiments.',
                       options: [
@@ -93,7 +93,7 @@ function yorktown(variant: 'allied' | 'protectorate' | 'alone'): BattleConfig {
                               icon: '⚔️',
                               description: 'Everything at once, before the ships can land a single man.',
                               effects: { chaos: 4, strength: 2 },
-                              mod: { attackMult: 1.2, moraleShift: -0.12 },
+                              mod: { attackMult: 1.15, defenseMult: 0.67, moraleShift: -0.22 },
                           },
                           {
                               id: 'fire-ships',
@@ -101,13 +101,13 @@ function yorktown(variant: 'allied' | 'protectorate' | 'alone'): BattleConfig {
                               icon: '🔥',
                               description: 'Burning hulks drift at the anchored squadron. If they catch, the relief never lands.',
                               effects: { chaos: 3 },
-                              mod: { enemyAttackMult: 0.85, enemyReinforcements: 12 },
+                              mod: { enemyAttackMult: 0.77 },
                           },
                       ],
                   }
                 : {
                       id: 'escape',
-                      atTime: 46,
+                      atTime: 31,
                       title: 'Cornwallis Tries the River',
                       prompt: 'At night the British load boats to slip across the York River to Gloucester Point. A storm is rising.',
                       options: [
@@ -117,7 +117,7 @@ function yorktown(variant: 'allied' | 'protectorate' | 'alone'): BattleConfig {
                               icon: '⚓',
                               description: 'De Grasse\'s ships close the river mouth. There is nowhere left to run.',
                               effects: { diplomacy: 4 },
-                              mod: { enemyAttackMult: 0.75, moraleShift: 0.2 },
+                              mod: { enemyAttackMult: 0.85, moraleShift: 0.12, attackMult: 0.78 },
                           },
                           {
                               id: 'press',
@@ -131,6 +131,7 @@ function yorktown(variant: 'allied' | 'protectorate' | 'alone'): BattleConfig {
                   },
             {
                 id: 'sortie',
+                atTime: 39,
                 whenMoraleBelow: { side: 'player', value: 0.55 },
                 title: 'The British Sortie',
                 prompt: 'Redcoats burst out of their works and spike your guns. Your line is giving ground.',
@@ -434,7 +435,7 @@ export const usIndependenceScript: ExperienceScript = {
                                 icon: '🌨',
                                 description: 'Surprise is the only advantage a hungry army has.',
                                 effects: { chaos: 3 },
-                                mod: { attackMult: 1.2, moraleShift: -0.08 },
+                                mod: { attackMult: 1.14, defenseMult: 0.75, moraleShift: -0.18 },
                             },
                             {
                                 id: 'guns-first',
@@ -448,7 +449,7 @@ export const usIndependenceScript: ExperienceScript = {
                     },
                     {
                         id: 'stone-house',
-                        atTime: 30,
+                        atTime: 20,
                         title: 'The Stone House',
                         prompt: 'British light infantry have barricaded themselves in a stone mansion behind their line. At Germantown, a house exactly like this one cost Washington the battle.',
                         options: [
@@ -472,6 +473,7 @@ export const usIndependenceScript: ExperienceScript = {
                     },
                     {
                         id: 'frostbite',
+                        atTime: 29,
                         whenMoraleBelow: { side: 'player', value: 0.5 },
                         title: 'The Line Is Freezing',
                         prompt: 'Men are dropping from cold as much as from musket balls.',

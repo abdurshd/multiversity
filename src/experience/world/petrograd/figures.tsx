@@ -1,5 +1,8 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
-import { useFrame, useLoader } from '@react-three/fiber';
+import { LikenessHeadpiece } from '../likeness/Headpiece';
+import { LikenessHead } from '../likeness/Head';
+import { useLikeness } from '../likeness/useLikeness';
+import { useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '../../types';
 import { build, makeModel } from './model';
@@ -70,10 +73,9 @@ export function Actor({ position, facing, role, variation, animate, action }: {
     </group>;
 }
 
-const leninFace = '/images/chapters/lenin-revolution/faces/vladimir-lenin.webp';
-
 export function LeninSpeaker({ animate }: { animate: boolean }) {
-    const map = useLoader(THREE.TextureLoader, leninFace, (loader) => loader.setCrossOrigin('anonymous'));
+    const profile = useLikeness('lenin');
+    const { skin } = profile;
     const armRef = useRef<THREE.Group>(null);
     const headRef = useRef<THREE.Group>(null);
     const body = useMemo(() => {
@@ -89,13 +91,10 @@ export function LeninSpeaker({ animate }: { animate: boolean }) {
             b.box([side * .133, .085, .08], [.18, .17, .31], '#292524');
         }
         b.pole([.258, 1.17, .03], [.146, .48, .154], '#393634', [-.12, 0, .13]);
-        b.head([.26, .921, .08], [.133, .16, .135], '#c59878');
+        b.head([.26, .921, .08], [.133, .16, .135], skin);
+        b.pole([0, 1.51, .01], [.126, .172, .127], skin);
         return model;
-    }, []);
-    useLayoutEffect(() => {
-        map.colorSpace = THREE.SRGBColorSpace;
-        map.needsUpdate = true;
-    }, [map]);
+    }, [skin]);
     useFrame(({ clock }) => {
         if (!animate) return;
         if (armRef.current) armRef.current.rotation.x = -.73 - .32 * Math.sin(clock.elapsedTime * 1.6);
@@ -103,15 +102,9 @@ export function LeninSpeaker({ animate }: { animate: boolean }) {
     });
     return <group position={[0, .39, -11.14]} rotation={[0, -.12, 0]}>
         <Scenery model={body} />
-        <group ref={headRef} position={[0, 1.67, 0]}>
-            <mesh scale={[1, 1.22, .96]}>
-                <sphereGeometry args={[.18, 16, 12]} />
-                <meshStandardMaterial color="#c69678" />
-            </mesh>
-            <mesh position={[0, -.002, .172]}>
-                <planeGeometry args={[.272, .375]} />
-                <meshStandardMaterial map={map} transparent alphaTest={.2} roughness={.94} />
-            </mesh>
+        <group ref={headRef} position={[0, 1.705, .022]} scale={.475}>
+            <LikenessHead profile={profile} />
+            {profile.headwear && <LikenessHeadpiece style={profile.headwear} accent="#806c5b" hat={profile.headwearColor} />}
         </group>
         <group ref={armRef} position={[-.253, 1.36, 0]} rotation={[-.7, 0, -.23]}>
             <mesh position={[0, -.21, 0]}>
@@ -120,7 +113,7 @@ export function LeninSpeaker({ animate }: { animate: boolean }) {
             </mesh>
             <mesh position={[0, -.43, 0]}>
                 <sphereGeometry args={[.076, 10, 8]} />
-                <meshStandardMaterial color="#c59878" />
+                <meshStandardMaterial color={skin} />
             </mesh>
         </group>
     </group>;

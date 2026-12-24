@@ -1,3 +1,6 @@
+import { LikenessHeadpiece } from '../likeness/Headpiece';
+import { LikenessHead } from '../likeness/Head';
+import { useLikeness } from '../likeness/useLikeness';
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -7,11 +10,11 @@ type Officer = 'rhee' | 'kim' | 'truman' | 'macarthur' | 'peng';
 type Gesture = 'wait' | 'read' | 'signal';
 
 const uniforms = {
-    rhee: { skin: '#ad795b', fabric: '#293745', trim: '#50616b', hair: '#b9b4a4', tie: '#713e37', jaw: 0.86, brow: 0.95 },
-    kim: { skin: '#be8762', fabric: '#4c5638', trim: '#6b7047', hair: '#34281f', tie: '#8e3430', jaw: 1.12, brow: 1.05 },
-    truman: { skin: '#cc9a7c', fabric: '#433c3b', trim: '#62504c', hair: '#bab0a0', tie: '#52687a', jaw: 0.9, brow: 1 },
-    macarthur: { skin: '#b78360', fabric: '#9c8a65', trim: '#b8a480', hair: '#8a7662', tie: '#60513a', jaw: 0.92, brow: 1.04 },
-    peng: { skin: '#aa7458', fabric: '#656a4b', trim: '#81805d', hair: '#3d3028', tie: '#833a31', jaw: 1.02, brow: 0.86 },
+    rhee: { skin: '#ad795b', fabric: '#293745', trim: '#50616b', tie: '#713e37' },
+    kim: { skin: '#be8762', fabric: '#4c5638', trim: '#6b7047', tie: '#8e3430' },
+    truman: { skin: '#cc9a7c', fabric: '#433c3b', trim: '#62504c', tie: '#52687a' },
+    macarthur: { skin: '#b78360', fabric: '#9c8a65', trim: '#b8a480', tie: '#60513a' },
+    peng: { skin: '#aa7458', fabric: '#656a4b', trim: '#81805d', tie: '#833a31' },
 };
 
 function Oval({ at, size, color, pitch = 0, roll = 0, metal = 0 }: { at: Point; size: Point; color: string; pitch?: number; roll?: number; metal?: number }) {
@@ -25,9 +28,10 @@ export function PeriodFigure({ id, at, facing = 0, gesture = 'wait' }: { id: Off
     const torso = useRef<THREE.Group>(null);
     const head = useRef<THREE.Group>(null);
     const hand = useRef<THREE.Group>(null);
-    const { skin, fabric, trim, hair, tie, jaw, brow } = uniforms[id];
+    const { skin: costumeSkin, fabric, trim, tie } = uniforms[id];
+    const profile = useLikeness(id, costumeSkin);
+    const { skin } = profile;
     const civilian = id === 'rhee' || id === 'truman';
-    const spectacles = id === 'truman' || id === 'rhee';
     const coat = id === 'peng' ? 1.93 : 1.57;
     useFrame(({ clock }) => {
         const t = clock.elapsedTime;
@@ -67,32 +71,10 @@ export function PeriodFigure({ id, at, facing = 0, gesture = 'wait' }: { id: Off
             {(id === 'macarthur' || id === 'kim') && <Block at={[-0.43, 3.06, 0.469]} size={[0.35, 0.09, 0.06]} color={id === 'kim' ? '#953d34' : '#9e7039'} />}
             {id === 'macarthur' && <Oval at={[0.51, 3.01, 0.46]} size={[0.18, 0.065, 0.038]} color="#b49a62" metal={0.5} />}
             <group ref={head} position={[0, 4.36, 0.02]}>
-                <Oval at={[0, 0.09, -0.13]} size={[0.57 * brow, 0.63, 0.52]} color={hair} />
-                <Oval at={[0, -0.085, 0.11]} size={[0.49 * jaw, 0.57, 0.46]} color={skin} />
-                <Oval at={[0, 0.015, 0.511]} size={[0.112, 0.172, 0.144]} color={skin} pitch={0.2} />
-                <Oval at={[0, -0.31, 0.493]} size={[0.167, 0.025, 0.032]} color="#765146" />
-                <Oval at={[0, -0.39, 0.4]} size={[0.248 * jaw, 0.18, 0.14]} color={skin} />
-                {[-1, 1].map(side => <group key={side}>
-                    <Oval at={[side * 0.475 * jaw, -0.1, 0.045]} size={[0.105, 0.155, 0.098]} color={skin} />
-                    <Oval at={[side * 0.204, 0.091, 0.487]} size={[0.108, 0.042, 0.028]} color="#d4bca5" />
-                    <Oval at={[side * 0.194, 0.094, 0.515]} size={[0.038, 0.037, 0.019]} color="#392a29" />
-                    <Oval at={[side * 0.208, 0.185, 0.48]} size={[0.14, 0.03, 0.033]} color={hair} roll={side * 0.13} />
-                    {spectacles && <mesh position={[side * 0.219, 0.101, 0.522]} rotation={[0, side * 0.14, 0]} scale={[1.15, 0.78, 1]}>
-                        <torusGeometry args={[0.134, id === 'truman' ? 0.022 : 0.012, 5, 15]} />
-                        <meshStandardMaterial color={id === 'truman' ? '#392e26' : '#8f704b'} metalness={0.4} roughness={0.47} />
-                    </mesh>}
-                </group>)}
-                {spectacles && <Block at={[0, 0.146, 0.55]} size={[0.151, 0.024, 0.022]} color="#634f36" />}
-                {id === 'rhee' && <>
-                    <Oval at={[0, 0.405, -0.03]} size={[0.72, 0.055, 0.58]} color="#35383b" />
-                    <Oval at={[0, 0.56, -0.025]} size={[0.471, 0.31, 0.45]} color="#35383b" />
-                    <Oval at={[0, 0.47, -0.023]} size={[0.478, 0.105, 0.457]} color="#262b31" />
-                </>}
-                {!civilian && <>
-                    <Oval at={[0, 0.419, 0.03]} size={[id === 'peng' ? 0.56 : 0.655, 0.22, 0.58]} color={fabric} pitch={-0.14} />
-                    <Oval at={[0, 0.293, 0.3]} size={[0.544, 0.119, 0.395]} color={id === 'peng' ? trim : '#343331'} pitch={0.17} />
-                    <Oval at={[0, 0.454, 0.541]} size={[0.097, 0.093, 0.029]} color={id === 'peng' ? '#a34337' : '#c5a264'} metal={0.22} />
-                </>}
+                <group scale={1.37}>
+                    <LikenessHead profile={profile} />
+                    {profile.headwear && <LikenessHeadpiece style={profile.headwear} accent={id === 'peng' ? '#973f36' : '#ba9a5d'} hat={fabric} />}
+                </group>
             </group>
         </group>
     </group>;

@@ -1,10 +1,13 @@
+import { LikenessHeadpiece } from '../likeness/Headpiece';
+import { LikenessHead } from '../likeness/Head';
+import { useLikeness } from '../likeness/useLikeness';
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import type { Group } from 'three';
+import { MathUtils, Vector3, type Group } from 'three';
 import type { Vec3 } from '../../types';
 import { beam, box, piece, place, Scenery } from './geometry';
 
-export type Person = 'franklin' | 'jefferson' | 'washington' | 'king' | 'louis' | 'british' | 'continental' | 'french' | 'delegate';
+export type Person = 'franklin' | 'jefferson' | 'washington' | 'king' | 'louis' | 'cornwallis' | 'british' | 'continental' | 'french' | 'delegate';
 type Gesture = 'listen' | 'offer' | 'read' | 'sign' | 'warm' | 'yield' | 'guard';
 
 const costumes = {
@@ -13,19 +16,24 @@ const costumes = {
     washington: { coat: '#293d63', cuff: '#d0ab67', vest: '#d3b989', hair: '#d7d2c3', skin: '#c28a6d' },
     king: { coat: '#8d2337', cuff: '#d4af5c', vest: '#efe2be', hair: '#c7c0b1', skin: '#ba846d' },
     louis: { coat: '#365b76', cuff: '#d6b26a', vest: '#f1dfba', hair: '#d5cbb8', skin: '#c7997c' },
+    cornwallis: { coat: '#a12e35', cuff: '#dfc38b', vest: '#ede4c5', hair: '#c6bca8', skin: '#c99c80' },
     british: { coat: '#a12e35', cuff: '#dfc38b', vest: '#ede4c5', hair: '#5f4333', skin: '#c68b6a' },
     continental: { coat: '#354964', cuff: '#b39367', vest: '#ccc2a7', hair: '#554536', skin: '#a66f53' },
     french: { coat: '#d4cfb9', cuff: '#486181', vest: '#b9a481', hair: '#b6aca1', skin: '#b18166' },
     delegate: { coat: '#4a5b4b', cuff: '#b29675', vest: '#d2bc96', hair: '#5c4b44', skin: '#bf876c' },
 };
 
+const cast = {
+    franklin: 'franklin', jefferson: 'jefferson', washington: 'washington', king: 'king-george', louis: 'louis', cornwallis: 'cornwallis',
+} as const satisfies Partial<Record<Person, string>>;
+
 const ink = '#211f23';
 const linen = '#e9dfc6';
 
-function body(role: Person, seated = false) {
-    const { coat, cuff, vest, hair, skin } = costumes[role];
+function body(role: Person, seated: boolean, skin: string) {
+    const { coat, cuff, vest } = costumes[role];
     const king = role === 'king' || role === 'louis';
-    const uniform = role === 'washington' || role === 'continental' || role === 'french' || role === 'british';
+    const uniform = role === 'washington' || role === 'continental' || role === 'french' || role === 'british' || role === 'cornwallis';
     const y = seated ? -1.1 : 0;
     return [
         ...[-0.36, 0.36].flatMap(x => [
@@ -53,45 +61,44 @@ function body(role: Person, seated = false) {
             box([-0.52, 3.16 + y, 0.46], [0.18, 1.32, 0.16], linen, [0, 0, -0.26]),
         ] : []),
         ...[-1, 1].map(s => piece('oval', [s * 0.62, 3.51 + y, 0], [0.43, 0.57, 0.47], coat)),
-        // Shoe, sleeve and face geometry share the scene's palette and shading.
-        ...head(role, y, hair, skin),
     ];
 }
 
 function head(role: Person, y: number, hair: string, skin: string) {
-    const franklin = role === 'franklin';
-    const crown = role === 'king';
-    const hat = ['washington', 'continental', 'british', 'french'].includes(role);
+    const hat = role !== 'delegate';
     return [
-        piece('oval', [0, 4.24 + y, -0.09], [0.88, 1.08, 0.77], franklin ? skin : hair),
+        piece('oval', [0, 4.24 + y, -0.09], [0.88, 1.08, 0.77], hair),
         piece('oval', [0, 4.23 + y, 0.13], [0.76, 0.96, 0.65], skin),
         piece('oval', [0, 3.97 + y, 0.26], [0.59, 0.42, 0.46], skin),
         piece('oval', [0, 4.19 + y, 0.48], [0.17, 0.24, 0.19], '#c59476', [-0.16, 0, 0]),
         box([0, 4 + y, 0.485], [0.22, 0.032, 0.032], '#804f45'),
         ...[-1, 1].flatMap(s => [
             piece('oval', [s * 0.38, 4.2 + y, 0.03], [0.15, 0.24, 0.16], skin),
-            piece('oval', [s * 0.35, 4.23 + y, -0.12], [0.19, franklin ? 0.82 : 0.52, 0.43], hair),
+            piece('oval', [s * 0.35, 4.23 + y, -0.12], [0.19, 0.52, 0.43], hair),
             piece('oval', [s * 0.15, 4.29 + y, 0.42], [0.146, 0.074, 0.041], '#e9d8c5'),
             piece('oval', [s * 0.143, 4.29 + y, 0.442], [0.051, 0.059, 0.022], ink),
             box([s * 0.15, 4.37 + y, 0.423], [0.16, 0.031, 0.05], hair, [0, 0, s * -0.1]),
-            ...(franklin ? [piece('ring', [s * 0.16, 4.27 + y, 0.468], [0.28, 0.235, 0.21], '#6d6146')] : []),
         ]),
-        ...(franklin ? [box([0, 4.3 + y, 0.47], [0.11, 0.019, 0.024], '#6d6146')] : []),
         ...(hat ? [
             piece('oval', [0, 4.62 + y, 0.01], [1.21, 0.13, 0.93], '#a68752'),
             piece('oval', [0, 4.68 + y, -0.025], [1.19, 0.15, 0.91], ink),
             piece('oval', [0, 4.82 + y, -0.11], [0.77, 0.38, 0.64], '#332c29'),
             box([0, 4.75 + y, 0.42], [0.94, 0.13, 0.11], ink, [0, 0, 0.05]),
         ] : []),
-        ...(crown ? [
-            piece('post', [0, 4.73 + y, 0.01], [0.91, 0.16, 0.82], '#c6a053'),
-            piece('oval', [0, 4.81 + y, -0.01], [0.71, 0.34, 0.67], '#6a2636'),
-            ...Array.from({ length: 8 }, (_, i) => {
-                const angle = i * Math.PI / 4;
-                return piece('cone', [Math.sin(angle) * 0.38, 4.91 + y, Math.cos(angle) * 0.35], [0.19, 0.32, 0.18], '#e5bf6a');
-            }),
-        ] : []),
+
     ];
+}
+
+function Crown({ y }: { y: number }) {
+    const pieces = [
+        piece('post', [0, 4.72 + y, 0], [.99, .16, .9], '#c6a053'),
+        piece('oval', [0, 4.84 + y, -.02], [.87, .42, .78], '#6a2636'),
+        ...Array.from({ length: 8 }, (_, index) => {
+            const angle = index * Math.PI / 4;
+            return piece('cone', [Math.sin(angle) * .413, 4.97 + y, Math.cos(angle) * .37], [.19, .32, .18], '#e5bf6a');
+        }),
+    ];
+    return <Scenery pieces={pieces} />;
 }
 
 export function Actor({ role, at, yaw = 0, gesture = 'listen', seated = false }: {
@@ -99,16 +106,22 @@ export function Actor({ role, at, yaw = 0, gesture = 'listen', seated = false }:
 }) {
     const hand = useRef<Group>(null);
     const figure = useRef<Group>(null);
-    const { coat, cuff, skin } = costumes[role];
+    const headPivot = useRef<Group>(null);
+    const eyeline = useMemo(() => new Vector3(), []);
+    const { coat, cuff, hair, skin: costumeSkin } = costumes[role];
+    const named = role in cast;
+    const profile = useLikeness(named ? cast[role as keyof typeof cast] : role, costumeSkin);
+    const skin = named ? profile.skin : costumeSkin;
     const isPaper = gesture === 'read';
     const signing = gesture === 'sign';
     const offered = gesture === 'offer' || gesture === 'yield' || gesture === 'warm';
     const y = seated ? -1.1 : 0;
     const costume = useMemo(() => [
-        ...body(role, seated),
+        ...body(role, seated, skin),
+        ...(named ? [] : head(role, y, hair, skin)),
         beam([-0.61, 3.58 + y, 0], [-0.78, 2.55 + y, 0.15], 0.35, coat),
         piece('oval', [-0.76, 2.43 + y, 0.21], [0.22, 0.35, 0.23], skin),
-    ], [coat, role, seated, skin, y]);
+    ], [coat, hair, named, role, seated, skin, y]);
     const elbow: Vec3 = [0.72, offered ? -0.53 : -0.72, 0.21];
     const palm: Vec3 = signing
         ? [0.29, -0.14, 1.33]
@@ -125,13 +138,18 @@ export function Actor({ role, at, yaw = 0, gesture = 'listen', seated = false }:
             box([0.64, -0.57, 2], [0.09, 0.06, 1.3], '#b7b8b2'),
         ] : []),
     ];
-    useFrame(({ clock }) => {
+    useFrame(({ clock, camera }, delta) => {
         const time = clock.elapsedTime + at[0] * 0.19;
         if (hand.current) {
             hand.current.rotation.x = Math.sin(time * (signing ? 3 : 1.35)) * (signing || gesture === 'listen' ? 0.05 : 0.16);
             hand.current.rotation.y = Math.sin(time * 0.76) * 0.09;
         }
         if (figure.current) figure.current.rotation.z = Math.sin(time * 0.87) * 0.014;
+        if (headPivot.current && figure.current) {
+            figure.current.worldToLocal(eyeline.copy(camera.position));
+            const turn = MathUtils.clamp(Math.atan2(eyeline.x, eyeline.z), -.28, .28);
+            headPivot.current.rotation.y = MathUtils.damp(headPivot.current.rotation.y, turn, 4, delta);
+        }
     });
     return (
         <group position={at} rotation={[0, yaw, 0]}>
@@ -141,6 +159,11 @@ export function Actor({ role, at, yaw = 0, gesture = 'listen', seated = false }:
             </mesh>
             <group ref={figure}>
                 <Scenery pieces={costume} />
+                {named && <group ref={headPivot} position={[0, 4.23 + y, .055]} scale={1.08} rotation={[signing ? .13 : 0, 0, 0]}>
+                    <LikenessHead profile={profile} />
+                    {profile.headwear && <LikenessHeadpiece style={profile.headwear} accent={cuff} />}
+                </group>}
+                {role === 'king' && <Crown y={y} />}
                 <group ref={hand} position={[0, 3.51 + y, 0]}>
                     <Scenery pieces={arm} />
                 </group>

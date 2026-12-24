@@ -1,3 +1,5 @@
+import { LikenessHead } from '../likeness/Head';
+import { useLikeness } from '../likeness/useLikeness';
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -254,6 +256,13 @@ const squareContacts: [number,number,number,number,number][] = [
         .map(([x,z]): [number,number,number,number,number] => [x,.255,z,1.15,.85]),
 ];
 
+function MonumentRiderHead() {
+    const profile = useLikeness('peter-the-great');
+    return <group position={[-17.25, 8.65, -7.96]} rotation={[.045, 1.09, -.075]} scale={.78}>
+        <LikenessHead profile={profile} bronze="#678e79" />
+    </group>;
+}
+
 export function SquareSet({ dusk, deserted }: { dusk: boolean; deserted: boolean }) {
     const architecture = useMemo(() => () => buildArchitecture(dusk), [dusk]);
     const skyline = useMemo(() => () => buildRiverCity(dusk), [dusk]);
@@ -269,6 +278,7 @@ export function SquareSet({ dusk, deserted }: { dusk: boolean; deserted: boolean
         <Surface kind="snow" width={170} depth={113} position={[0,.205,16]} repeat={[12,12]} />
         <Surface kind="ice" width={320} depth={35} position={[0,.197,-59]} repeat={[22,4]} />
         <Scenery build={architecture} castShadow />
+        <MonumentRiderHead />
         <Scenery build={skyline} />
         <Scenery build={buildGround} />
         <ContactPatches patches={squareContacts} strength={.35} />

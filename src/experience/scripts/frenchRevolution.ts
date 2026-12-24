@@ -20,9 +20,9 @@ function valmy(variant: 'republic' | 'monarchy' | 'abroad'): BattleConfig {
                   : 'September 1792. The Duke of Brunswick has promised to raze Paris if the royal family is harmed. Between his Prussians and the capital stands a ridge, a windmill, and an army of volunteers who have never seen a battle.',
         player: abroad
             ? { ...FRENCH, name: 'Armies of the North and Centre', infantry: 110, cavalry: 20, archers: 30, attack: 1.0, defense: 1.0 }
-            : { ...FRENCH, name: 'Armies of the North and Centre', color: variant === 'monarchy' ? '#466b94' : '#31569f', infantry: 125, cavalry: 20, archers: 30, attack: 1.0, defense: 1.05 },
+            : { ...FRENCH, name: 'Armies of the North and Centre', color: variant === 'monarchy' ? '#abb4b0' : '#4168af', infantry: 125, cavalry: 20, archers: 30, attack: 1.0, defense: 1.05 },
         enemy: abroad
-            ? { ...PRUSSIAN, name: 'Prussians and Émigrés', accentColor: '#ece2c5', infantry: 130, cavalry: 35, archers: 20, attack: 1.1, defense: 1.1 }
+            ? { ...PRUSSIAN, name: 'Prussians and Émigrés', color: '#665c6f', accentColor: '#ece2c5', infantry: 130, cavalry: 35, archers: 20, attack: 1.1, defense: 1.1 }
             : { ...PRUSSIAN, name: 'Brunswick\'s Prussians', infantry: 120, cavalry: 30, archers: 20, attack: 1.1, defense: 1.05 },
         onVictory: variant === 'monarchy' ? 'constitution-cinematic' : abroad ? 'terror-intro' : 'kings-trial',
         onDefeat: 'brunswick-paris',
@@ -62,7 +62,7 @@ function valmy(variant: 'republic' | 'monarchy' | 'abroad'): BattleConfig {
                         icon: '🗡️',
                         description: 'Volunteers against veterans, downhill, with the "Ça ira" on their lips.',
                         effects: { chaos: 3, strength: 2 },
-                        mod: { attackMult: 1.2, moraleShift: -0.06 },
+                        mod: { attackMult: 1.15, defenseMult: 0.80, moraleShift: -0.13 },
                     },
                     {
                         id: 'dragoons',
@@ -76,6 +76,7 @@ function valmy(variant: 'republic' | 'monarchy' | 'abroad'): BattleConfig {
             },
             {
                 id: 'vive-la-nation',
+                atTime: 31,
                 whenMoraleBelow: { side: 'player', value: 0.55 },
                 title: 'An Ammunition Wagon Explodes',
                 prompt: 'A shell hits the powder carts behind the windmill. Panic runs down the line.',
@@ -253,7 +254,7 @@ export const frenchRevolutionScript: ExperienceScript = {
                 objective:
                     'Afternoon, 14 July 1789. Insurgents and mutinous French Guards against a garrison behind twenty-four-metre walls. Break the defenders before the King\'s regiments march in from the Champ de Mars.',
                 player: { ...FRENCH, name: 'Parisians and French Guards', color: '#3e4f86', infantry: 95, cavalry: 0, archers: 30, attack: 0.95, defense: 0.85 },
-                enemy: { side: 'enemy', name: 'The Bastille Garrison', color: '#e6e2d6', accentColor: '#c4232f', infantry: 55, cavalry: 0, archers: 30, attack: 1.05, defense: 1.6 },
+                enemy: { side: 'enemy', name: 'The Bastille Garrison', color: '#e6e2d6', accentColor: '#c4232f', infantry: 55, cavalry: 0, archers: 30, attack: 1.37, defense: 1.6 },
                 onVictory: 'bastille-falls',
                 onDefeat: 'bastille-massacre',
                 events: [
@@ -270,7 +271,7 @@ export const frenchRevolutionScript: ExperienceScript = {
                                 description: 'The bridge crashes down, and the crowd floods into the outer courtyard.',
                                 effects: { chaos: 4 },
                                 flags: ['bastille-chains-cut'],
-                                mod: { attackMult: 1.2, moraleShift: -0.05 },
+                                mod: { attackMult: 1.14, defenseMult: 0.84, moraleShift: -0.12 },
                             },
                             {
                                 id: 'cannon',
@@ -284,7 +285,7 @@ export const frenchRevolutionScript: ExperienceScript = {
                     },
                     {
                         id: 'white-flag',
-                        atTime: 30,
+                        atTime: 22,
                         title: 'A Note Through the Gate',
                         prompt: 'De Launay threatens to blow up the powder store, and the fortress with it, unless the garrison is allowed to surrender with honour.',
                         options: [
@@ -302,12 +303,13 @@ export const frenchRevolutionScript: ExperienceScript = {
                                 icon: '🔥',
                                 description: 'They fired on the people. Let them face the people.',
                                 effects: { chaos: 8 },
-                                mod: { attackMult: 1.15 },
+                                mod: { attackMult: 1.10, enemyAttackMult: 1.23 },
                             },
                         ],
                     },
                     {
                         id: 'volley',
+                        atTime: 32,
                         whenMoraleBelow: { side: 'player', value: 0.5 },
                         title: 'Fire from the Towers',
                         prompt: 'The Swiss pour volleys into the courtyard. Dozens are down and the crowd is wavering.',
@@ -716,6 +718,7 @@ export const frenchRevolutionScript: ExperienceScript = {
                     },
                     {
                         id: 'retreat',
+                        atTime: 33,
                         whenMoraleBelow: { side: 'player', value: 0.5 },
                         title: 'The Line Is Breaking',
                         prompt: 'By mid-afternoon your army is retreating across the plain. Messengers are already riding to tell Paris the battle is lost.',

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { BattleConfig, BattleDeployment, BattleSide, FieldPoint } from '../types';
-import { formationHeading } from './deployment';
+import { fieldGuides, formationHeading } from './deployment';
 
 const sides: BattleSide[] = ['player', 'enemy'];
 const points = (route: FieldPoint[]) => route.map(([x, z]) => `${x},${z}`).join(' ');
@@ -13,8 +13,9 @@ export function DeploymentMap({ battle, field, colors }: {
     const { t } = useTranslation('components-experience');
     const { at: [x, z], terrain } = field.objective;
     const landmarks = field.landmark ?? [];
+    const guides = fieldGuides(battle);
     const visiblePoints = [
-        field.player.at, field.enemy.at, field.objective.at, ...landmarks,
+        field.player.at, field.enemy.at, field.objective.at, ...landmarks, ...guides.map(guide => guide.at),
         ...sides.flatMap(side => field[side].route?.map(point => point.at) ?? []),
     ];
     const xs = visiblePoints.map(point => point[0]);
@@ -35,6 +36,13 @@ export function DeploymentMap({ battle, field, colors }: {
                             ${minX + width} ${minZ + height * (0.63 + i * 0.19)}`} />
                 ))}
                 {landmarks.length > 0 && <polyline className="mv-map-landmark" points={points(landmarks)} />}
+                {guides.map(({ at: [gx, gz], kind }) => (
+                    <g key={`${gx},${gz}`} transform={`translate(${gx} ${gz})`} color={colors.enemy}>
+                        {kind === 'cover'
+                            ? <path className="mv-battle-map-cover" d="M -5 3 V -2 L -2 -4 H 2 L 5 -2 V 3 Z M -2 0 H 2" />
+                            : <path className="mv-battle-map-gap" d="M -5 -3 H 5 M -5 3 H 5" />}
+                    </g>
+                ))}
                 <circle cx={x} cy={z} r="8" className="mv-map-pin-ring" />
                 <path d={`M ${x},${z - 4.3} l4.3,4.3 -4.3,4.3 -4.3,-4.3 Z`} className="mv-map-pin" />
                 {sides.map(side => {

@@ -515,7 +515,7 @@ export function Aftermath({ mode }: { mode: 'allied' | 'alone' | 'french' | 'def
             ) : (
                 <>
                     <Actor role={french ? 'french' : 'washington'} at={[-1.52, 0.07, -13.8]} yaw={0.81} gesture="offer" />
-                    <Actor role="british" at={[1.55, 0.07, -14.2]} yaw={-0.91} gesture="yield" />
+                    <Actor role={french ? 'cornwallis' : 'british'} at={[1.55, 0.07, -14.2]} yaw={-0.91} gesture="yield" />
                 </>
             )}
             <Standard side={french ? 'french' : 'continental'} at={[-5.4, 0, -21.6]} height={8.5} />
