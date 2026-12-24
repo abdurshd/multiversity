@@ -33,6 +33,24 @@ export interface Unit {
     order?: { x: number; z: number; hold: boolean };
     /** Sent somewhere by the commander: out of its prepared cover, and able to strike a flank. */
     moved?: boolean;
+    /** Has followed the commander in person, and whether it was told to hold its ground before that. */
+    led?: boolean;
+    stands?: boolean;
+}
+
+/** The commander himself, while the player leads from among his men. */
+export interface Leader {
+    x: number; z: number;
+    heading: number;
+    mounted: boolean;
+    /** Company that follows him, or -1. */
+    follow: number;
+    /** Where he stood when that company was last told to close up. */
+    ledAt: { x: number; z: number } | null;
+    /** Fire and steel around him now, from 0 to 1. */
+    danger: number;
+    /** What he has taken: at 1 his men carry him to the rear. */
+    hurt: number;
 }
 
 export interface Projectile {
@@ -96,6 +114,10 @@ export interface BattleState {
     marches: ({ x: number; z: number; t: number } | null)[];
     /** Last strike target, for the impact marker. */
     strikeTarget: { x: number; z: number; t: number } | null;
+    /** Null while the battle is watched from the hill. */
+    leader: Leader | null;
+    /** When he was last carried back wounded. */
+    carriedAt: number;
     /** Running counts of shots, heavy impacts and melee hits (the sound layer reads the deltas). */
     fx: { shots: number; booms: number; hits: number };
 }
@@ -187,6 +209,7 @@ function spawnArmy(
             lane: (lane + wing * .9) * 2 / perRow,
             waypoint: anchor?.route?.length ? 0 : undefined,
             post: anchor?.hold ? { x, z } : undefined,
+            stands: !!anchor?.hold,
             target: -1,
             cooldown: rnd(),
             lastAttack: -Infinity,
@@ -237,6 +260,8 @@ export function createBattle(config: BattleConfig, deployment = config.deploymen
         strikeTarget: null,
         fx: { shots: 0, booms: 0, hits: 0 },
         smoke: [],
+        leader: null,
+        carriedAt: -Infinity,
         marches: new Array(COMPANIES).fill(null),
     };
 }
@@ -262,14 +287,100 @@ export function commandCompany(state: BattleState, company: number, x: number, z
     const reach = Math.max(...men.map((u) => Math.hypot(u.x - cx, u.z - cz)), 1);
     const close = Math.min(1, (company === 3 && state.config.era === 'ww2' ? 13 : 10) / reach);
     for (const u of men) {
-        u.order = { x: x + (u.x - cx) * close, z: z + (u.z - cz) * close, hold: !!u.post || !!u.order?.hold };
+        u.order = { x: x + (u.x - cx) * close, z: z + (u.z - cz) * close, hold: u.led ? !!u.stands : !!u.post || !!u.order?.hold };
+        u.led = false;
         u.moved = true;
         u.post = undefined;
         u.waypoint = undefined;
         u.target = -1;
     }
     state.marches[company] = { x, z, t: 0 };
+    if (state.leader?.follow === company) state.leader.follow = -1;
     return true;
+}
+
+// ─── The commander on the ground ───────────────────────────────────────────
+/** Within this distance his men stand firmer. */
+export const PRESENCE = 14;
+/** Seconds the surgeons keep him after a wound. */
+export const TENDED = 12;
+
+export function joinField(state: BattleState, x: number, z: number, heading: number, mounted: boolean): boolean {
+    if (state.outcome || state.leader || state.time - state.carriedAt < TENDED) return false;
+    state.leader = { x, z, heading, mounted, follow: -1, ledAt: null, danger: 0, hurt: 0 };
+    return true;
+}
+
+export function leaveField(state: BattleState) {
+    if (state.leader) callCompany(state, -1);
+    state.leader = null;
+}
+
+/** The nearest company of his own, or the one that already follows him. */
+export function companyAtHand(state: BattleState): number {
+    const l = state.leader;
+    if (!l) return -1;
+    if (l.follow >= 0) return l.follow;
+    let best = -1, gap = Infinity;
+    companies(state, []).forEach((c, i) => {
+        const d = c.count ? Math.hypot(c.x - l.x, c.z - l.z) : Infinity;
+        if (d < gap) { gap = d; best = i; }
+    });
+    return best;
+}
+
+/** A company closes up behind him and goes where he goes; -1 lets it carry on by itself. */
+export function callCompany(state: BattleState, company: number) {
+    const l = state.leader;
+    if (!l) return;
+    if (l.follow >= 0 && l.follow !== company) for (const u of state.units) {
+        if (u.side !== 'player' || u.company !== l.follow || !u.led) continue;
+        if (!u.stands) u.post = u.order = undefined;
+        u.led = false;
+    }
+    l.follow = company;
+    l.ledAt = null;
+}
+
+function closeUp(state: BattleState, l: Leader) {
+    if (l.follow < 0 || l.ledAt && Math.hypot(l.x - l.ledAt.x, l.z - l.ledAt.z) < 5) return;
+    const { x: cx, z: cz, count } = companies(state, [])[l.follow];
+    if (!count) { l.follow = -1; return; }
+    l.ledAt = { x: l.x, z: l.z };
+    const men = state.units.filter(u => u.side === 'player' && u.company === l.follow && u.state !== 'dead' && u.state !== 'rout');
+    const reach = Math.max(...men.map(u => Math.hypot(u.x - cx, u.z - cz)), 1), close = Math.min(1, 9 / reach);
+    const back = l.mounted ? 9 : 7, x = l.x - Math.sin(l.heading) * back, z = l.z - Math.cos(l.heading) * back;
+    for (const u of men) {
+        u.order = { x: x + (u.x - cx) * close, z: z + (u.z - cz) * close, hold: true };
+        u.moved = u.led = true;
+        u.post = u.waypoint = undefined;
+        u.target = -1;
+    }
+}
+
+/** His voice steadies whoever is near; the enemy near him is felt. */
+function command(state: BattleState, l: Leader, dt: number) {
+    closeUp(state, l);
+    let guard = 0, threat = 0;
+    for (const u of state.units) {
+        if (u.state === 'dead') continue;
+        const gap = Math.hypot(u.x - l.x, u.z - l.z);
+        if (u.side === 'player') {
+            if (gap < 6) guard++;
+            if (gap > PRESENCE) continue;
+            if (u.state === 'rout') {
+                if (gap > 10 || state.outcome) continue;
+                u.state = 'advance';
+                u.hp = Math.max(u.hp, u.maxHp * .4);
+            } else if (u.hp < u.maxHp * .7) u.hp += u.maxHp * .022 * dt;
+        } else if (u.state === 'fight') threat += gap < 4.5 ? .34 : gap < u.range + 5 && u.range > 6 ? .02 : 0;
+    }
+    l.danger = Math.min(1, threat / (1 + guard * .22) * (l.mounted ? 1.15 : 1));
+    l.hurt = Math.max(0, l.hurt + (l.danger > .12 ? l.danger * .36 : -.09) * dt);
+    if (l.hurt >= 1) {
+        leaveField(state);
+        state.carriedAt = state.time;
+    }
 }
 
 /** Fire a commander ability. Returns false if it is still cooling down. */
@@ -445,6 +556,10 @@ export function tick(state: BattleState, dt: number) {
     const armour = state.config.era === 'ww2';
     const forms = state.deployment;
 
+    const near = state.leader;
+    if (near && !state.outcome) command(state, near, dt);
+    const heartened = (u: Unit) => !!near && u.side === 'player' && (u.x - near.x) ** 2 + (u.z - near.z) ** 2 < PRESENCE ** 2;
+
     // retarget at staggered intervals, fight, move
     for (let i = 0; i < units.length; i++) {
         const u = units[i];
@@ -496,7 +611,7 @@ export function tick(state: BattleState, dt: number) {
             // the march goes on past distant enemies; only contact stops it, unless the way leads out of the melee
             if (dist > (armour && u.type === 'cavalry' ? 8 : 3.2) || dx * ox + dz * oz < 0) {
                 u.state = 'advance';
-                if (!moveToward(u, x, z, u.speed * (surge ? (u.type === 'cavalry' ? 2 : 1.6) : 1.2) * dt)) continue;
+                if (!moveToward(u, x, z, u.speed * (surge ? (u.type === 'cavalry' ? 2 : 1.6) : u.led ? 1.55 : 1.2) * dt)) continue;
                 u.order = undefined;
                 if (hold) u.post = { x, z };
                 continue;
@@ -514,6 +629,7 @@ export function tick(state: BattleState, dt: number) {
                     dmg *= state.playerAttackMult;
                     if (u.type === 'archer') dmg *= state.playerArcherMult;
                     if (rallying) dmg *= 1.15;
+                    if (heartened(u)) dmg *= 1.1;
                     if (charging && (u.type === 'cavalry' || (musket && u.type === 'infantry'))) dmg *= 1.4;
                 } else {
                     dmg *= state.enemyAttackMult;
@@ -525,7 +641,7 @@ export function tick(state: BattleState, dt: number) {
                 if (u.moved && u.side === 'player' && Math.sin(t.heading) * dx + Math.cos(t.heading) * dz > dist * 0.2) dmg *= 1.3;
                 const inCover = !t.moved && t.post && (t.x - t.post.x) ** 2 + (t.z - t.post.z) ** 2 < 9;
                 const cover = inCover && shoots && dist > 6 ? forms?.[t.side].cover ?? 1 : 1;
-                const defenseMult = t.side === 'player' ? state.playerDefenseMult * (rallying ? 1.2 : 1) * rushing : 1;
+                const defenseMult = t.side === 'player' ? state.playerDefenseMult * (rallying ? 1.2 : 1) * (heartened(t) ? 1.12 : 1) * rushing : 1;
                 if (shoots && musket && dist > 6 && state.smoke.length < 220) {
                     state.smoke.push({ x: u.x + dx / dist, z: u.z + dz / dist, dx: dx / dist, dz: dz / dist, t: 0 });
                 }
@@ -605,6 +721,7 @@ export function tick(state: BattleState, dt: number) {
         if (pr.y <= 0) {
             pr.alive = false;
             state.impacts.push({ x: pr.x, z: pr.z, t: 0, big: pr.kind === 'stone' });
+            if (pr.kind === 'stone' && state.leader) state.leader.hurt += .22 * Math.max(0, 1 - Math.hypot(pr.x - state.leader.x, pr.z - state.leader.z) / 8);
             if (pr.kind === 'stone') {
                 state.fx.booms += 1;
                 // splash damage to nearby enemies
@@ -689,6 +806,13 @@ function moveToward(unit: Unit, x: number, z: number, step: number, turn = true)
 // ─── Battle HUD store (UI ↔ sim bridge) ────────────────────────────────────
 type LineSnapshot = Record<BattleSide, ReturnType<typeof readLine>>;
 interface BattleHudState {
+    /** The player stands on the field with his men instead of watching from the hill. */
+    ground: boolean;
+    /** What the commander has taken, 0 to 1, and the company that follows him. */
+    hurt: number;
+    follow: number;
+    /** Seconds until he can go down again after a wound. */
+    tended: number;
     deploymentLines: LineSnapshot | null;
     lines: LineSnapshot | null;
     paused: boolean;
@@ -713,6 +837,10 @@ interface BattleHudState {
 }
 
 export const useBattleHud = create<BattleHudState>((set) => ({
+    ground: false,
+    hurt: 0,
+    follow: -1,
+    tended: 0,
     deploymentLines: null,
     lines: null,
     paused: false,

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { sound } from '../audio/sound';
-import { commandCompany, companies, useBattleHud, type BattleState } from './battleSim';
+import { commandCompany, companies, companyAtHand, useBattleHud, type BattleState } from './battleSim';
 
 /** The company the pointer speaks to, read by the renderer that lights up its men. */
 export const picked = { company: -1 };
@@ -47,6 +47,8 @@ export function Command({ sim, elevation }: { sim: BattleState; elevation: (x: n
     useEffect(() => {
         if (!open) return;
         const nearest = (x: number, z: number) => {
+            // among his men he speaks to those beside him
+            if (sim.leader) return { best: companyAtHand(sim), gap: Infinity };
             let best = -1, gap = Infinity;
             companies(sim, groups).forEach((c, i) => {
                 const d = c.count ? Math.hypot(c.x - x, c.z - z) : Infinity;

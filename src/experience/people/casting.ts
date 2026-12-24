@@ -106,8 +106,8 @@ export const armed = (kind: string) => Object.values(soldiery).some(kinds => kin
 /** Ground covered in a second by each gait, in metres, for a person of average height. */
 export const STEP = { stroll: .8, walk: 1.1, march: 1.05, run: 2.85, charge: 2.85 } as const;
 
-/** Metres covered in a second by a horse's walk and gallop. */
-export const HOOF = { walk: .96, run: 6 } as const;
+/** Metres covered in a second by a horse's walk, trot and gallop. */
+export const HOOF = { walk: .96, trot: 2.74, run: 6 } as const;
 /** How far a rider is lifted off the ground, in metres. */
 export const SADDLE = { horse: .64, 'horse-light': .64, 'horse-dark': .64, 'horse-grey': .64, camel: .84, donkey: .3 } as const;
 

@@ -3,18 +3,19 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import type { BattleConfig, BattleDeployment, BattleSide } from '../types';
+import type { BattleConfig, BattleDeployment, BattleSide, EnvironmentId } from '../types';
 import {
     ABILITIES, type BattleState, createBattle, dueEvent, isModernEra, morale, readLine, tick, useBattleHud, usesFirearms,
 } from './battleSim';
 import { calm, jolt } from '../director/shake';
 import { batteryPositions } from './deployment';
 import { Command, groundAt, picked } from './Command';
+import { Commander } from './Commander';
+import { Colours } from './Colours';
 import { Effects } from './Effects';
 import { FieldDetails } from './FieldDetails';
 import { HELMETS } from '../people/casting';
 import { Crowd, type Member } from '../people/Crowd';
-import { Banner } from '../world/parts';
 import { softSprite } from '../world/textures';
 import { sound } from '../audio/sound';
 import { buildArrow, buildBall, buildBarrel, buildBullet, buildCarriage, buildFieldGun, buildQuickBarrel, buildThrower, buildThrowerArm, paintedMetal } from './machines';
@@ -67,8 +68,8 @@ function flushInstances(mesh: THREE.InstancedMesh | null, count: number) {
     mesh.instanceMatrix.needsUpdate = true;
 }
 
-export function BattleView({ config, deployment, compact = false }: {
-    config: BattleConfig; deployment: BattleDeployment; compact?: boolean;
+export function BattleView({ config, deployment, environment = 'yorktown', compact = false }: {
+    config: BattleConfig; deployment: BattleDeployment; environment?: EnvironmentId; compact?: boolean;
 }) {
     const sim = useMemo(() => createBattle(config, deployment), [config, deployment]);
     const elevation = deployment.elevation ?? level;
@@ -76,20 +77,22 @@ export function BattleView({ config, deployment, compact = false }: {
     const modern = isModernEra(config);
     const firearms = usesFirearms(config);
 
-    const clock = useRef({ behind: 0, lastHud: 0, after: 0, broke: false, pulse: 0, fx: { shots: 0, booms: 0, hits: 0 } });
+    const clock = useRef({ behind: 0, lastHud: 0, after: 0, broke: false, bed: false, pulse: 0, fx: { shots: 0, booms: 0, hits: 0 } });
     useEffect(() => {
         simRef.state = sim;
         useBattleHud.setState({
             deploymentLines: { player: readLine(sim, 'player'), enemy: readLine(sim, 'enemy') },
             lines: null, paused: true, intro: true, manualView: false, descentAt: 0, ready: false, event: null, outcome: null, resolution: null,
             order: null, tactic: null, aim: null, targeting: null, playerMorale: 1, enemyMorale: 1,
+            ground: false, hurt: 0, follow: -1, tended: 0,
             abilityCooldowns: { rally: 0, strike: 0, charge: 0 },
             abilityActive: { rally: false, strike: false, charge: false },
         });
-        clock.current = { behind: 0, lastHud: 0, after: 0, broke: false, pulse: 0, fx: { ...sim.fx } };
+        clock.current = { behind: 0, lastHud: 0, after: 0, broke: false, bed: false, pulse: 0, fx: { ...sim.fx } };
         calm();
         return () => {
             sound.melee(undefined, 0);
+            sound.bed(null);
             if (simRef.state === sim) {
                 simRef.state = null;
                 useBattleHud.setState({ deploymentLines: null, ready: false, intro: true, event: null, outcome: null });
@@ -128,6 +131,10 @@ export function BattleView({ config, deployment, compact = false }: {
         }
 
         const { fx } = c;
+        if (!c.bed) {
+            c.bed = true;
+            sound.bed(config.orders === 'future' ? 'future' : armour ? 'armour' : modern ? 'guns' : firearms ? 'musket' : 'steppe');
+        }
         // hear the fight from where the camera stands
         let near = Infinity, side = 0, fighting = 0;
         camera.getWorldDirection(_dir);
@@ -138,7 +145,7 @@ export function BattleView({ config, deployment, compact = false }: {
             const dx = u.x - camera.position.x, dz = u.z - camera.position.z, gap = Math.hypot(dx, dz, camera.position.y);
             if (gap < near) { near = gap; side = (dz * _dir.x - dx * _dir.z) / gap; }
         }
-        sound.battle(config.era, sim.fx.shots - fx.shots, sim.fx.booms - fx.booms, sim.fx.hits - fx.hits, Number.isFinite(near) ? near : 90, side);
+        sound.battle(config.era, sim.fx.shots - fx.shots, sim.fx.booms - fx.booms, sim.fx.hits - fx.hits, Number.isFinite(near) ? near : 90, side, config.orders === 'future');
         sound.melee(config.era, Math.min(1, fighting / 60));
         Object.assign(fx, sim.fx);
         // a drum under the last stand, quicker as the weaker line gives way
@@ -152,7 +159,7 @@ export function BattleView({ config, deployment, compact = false }: {
             sound.cue('stinger');
             jolt(0.3);
         }
-        if (sim.outcome) sound.melee(config.era, 0);
+        if (sim.outcome) { sound.melee(config.era, 0); sound.bed(null); }
         if (sim.outcome) sound.cue(sim.outcome === 'defeat' ? 'defeat' : 'victory');
 
         if (sim.outcome || sim.time - c.lastHud >= 0.15) {
@@ -229,6 +236,10 @@ export function BattleView({ config, deployment, compact = false }: {
         const contact = contactRef.current;
         const rally = rallyRef.current;
         const charge = chargeRef.current;
+        // among the men the marks under their feet step back
+        const near = !!sim.leader;
+        if (front.current) (front.current.material as THREE.MeshBasicMaterial).opacity = near ? .22 : .75;
+        if (contact) (contact.material as THREE.MeshBasicMaterial).opacity = near ? .1 : .34;
         const rallying = sim.abilities.rally.active > 0;
         const charging = sim.abilities.charge.active > 0;
         let index = 0;
@@ -360,6 +371,7 @@ export function BattleView({ config, deployment, compact = false }: {
             <FieldDetails compact={compact} sim={sim} reduced={reduced} />
             <AbilityEffects sim={sim} />
             <Command sim={sim} elevation={elevation} />
+            <Commander sim={sim} environment={environment} elevation={elevation} />
             {config.era === 'ww2' && <StrikeFlyover sim={sim} />}
 
             {/* siege engines behind the player line */}
@@ -368,16 +380,17 @@ export function BattleView({ config, deployment, compact = false }: {
                 return <Battery key={i} sim={sim} position={position} heading={heading} delay={i * 0.13} />;
             })}
             <FieldObjective field={deployment} />
-            {!compact && <>
-                <FormationStandard sim={sim} side="player" color={colors.player} lane={0.62} />
-                <FormationStandard sim={sim} side="enemy" color={colors.enemy} lane={-0.62} />
+            {!compact && !modern && <>
+                <Colours sim={sim} side="player" color={colors.player} lane={0.62} />
+                <Colours sim={sim} side="enemy" color={colors.enemy} lane={-0.62} />
             </>}
-            <FormationStandard sim={sim} side="player" color={colors.player} lane={-0.48} />
-            <FormationStandard sim={sim} side="enemy" color={colors.enemy} lane={0.48} />
+            <Colours sim={sim} side="player" color={colors.player} lane={-0.48} />
+            <Colours sim={sim} side="enemy" color={colors.enemy} lane={0.48} />
         </group>
     );
 }
 
+/** The place both armies want: a ring on the ground and a small golden arrow turning above it. */
 function FieldObjective({ field }: { field: BattleDeployment }) {
     const [x, z] = field.objective.at;
     const y = field.elevation?.(x, z) ?? 0;
@@ -385,43 +398,20 @@ function FieldObjective({ field }: { field: BattleDeployment }) {
     useFrame(({ clock }) => {
         if (!marker.current) return;
         marker.current.rotation.y = clock.elapsedTime * 0.8;
-        marker.current.position.y = 5.2 + Math.sin(clock.elapsedTime * 1.7) * 0.46;
+        marker.current.position.y = 7.4 + Math.sin(clock.elapsedTime * 1.7) * 0.3;
     });
     return (
         <group position={[x, y + 0.2, z]}>
-            <mesh ref={marker} position-y={5.2}>
-                <octahedronGeometry args={[1.35]} />
-                <meshBasicMaterial color="#ffe4a0" toneMapped={false} />
+            <mesh ref={marker} position-y={7.4} rotation-x={Math.PI}>
+                <coneGeometry args={[.8, 1.9, 4]} />
+                <meshStandardMaterial color="#e2b04a" emissive="#c98a1e" emissiveIntensity={.55} roughness={.4} metalness={.3} flatShading />
             </mesh>
             <mesh rotation-x={-Math.PI / 2}>
-                <ringGeometry args={[4.8, 5.1, 32]} />
-                <meshBasicMaterial color="#ffe4a0" opacity={0.65} transparent depthWrite={false} toneMapped={false} />
+                <ringGeometry args={[4.86, 5.1, 40]} />
+                <meshBasicMaterial color="#ffe4a0" opacity={0.5} transparent depthWrite={false} toneMapped={false} />
             </mesh>
         </group>
     );
-}
-
-function FormationStandard({ sim, side, color, lane }: { sim: BattleState; side: BattleSide; color: string; lane: number }) {
-    const stand = useRef<THREE.Group>(null);
-    const initialized = useRef(false);
-    const bearers = useMemo(() => sim.units.filter(unit => unit.side === side && unit.type === 'infantry')
-        .slice(0, 27).sort((a, b) => Math.abs((a.lane ?? 0) - lane) - Math.abs((b.lane ?? 0) - lane)),
-    [sim, side, lane]);
-    useFrame((_, delta) => {
-        if (!stand.current) return;
-        const bearer = bearers.find(unit => unit.state !== 'dead');
-        stand.current.visible = !!bearer;
-        if (!bearer) return;
-        const x = bearer.x - Math.sin(bearer.heading) * 1.1;
-        const z = bearer.z - Math.cos(bearer.heading) * 1.1;
-        const y = sim.deployment?.elevation?.(x, z) ?? 0;
-        const smooth = initialized.current ? 1 - Math.exp(-Math.min(delta, 0.1) * 8) : 1;
-        stand.current.position.x = THREE.MathUtils.lerp(stand.current.position.x, x, smooth);
-        stand.current.position.y = THREE.MathUtils.lerp(stand.current.position.y, y, smooth);
-        stand.current.position.z = THREE.MathUtils.lerp(stand.current.position.z, z, smooth);
-        initialized.current = true;
-    });
-    return <group ref={stand} visible={false}><Banner height={9.8} color={color} standard={side} /></group>;
 }
 
 /** Click target for the strike ability, aim reticle, and marked impact area. */

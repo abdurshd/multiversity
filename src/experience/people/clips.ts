@@ -6,7 +6,9 @@ export type ClipName =
     | 'talk' | 'talk2' | 'argue' | 'urge' | 'listen' | 'nod' | 'think' | 'present'
     | 'cheer' | 'clap' | 'crouch' | 'sit' | 'desk'
     | 'aim' | 'fire' | 'reload' | 'march' | 'charge' | 'thrust' | 'slash' | 'draw'
-    | 'ride' | 'ride-charge' | 'fall' | 'fall2' | 'kneel';
+    | 'ride' | 'ride-charge' | 'fall' | 'fall2' | 'kneel'
+    /** Horses only. */
+    | 'trot' | 'rear' | 'tumble';
 
 export interface Motion {
     clip: AnimationClip;

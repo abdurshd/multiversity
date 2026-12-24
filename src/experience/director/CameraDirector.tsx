@@ -16,6 +16,8 @@ import { walkShot } from './walkShot';
 import { shake } from './shake';
 import { clearWay, surveyStreet, type Clearance } from '../walk/clearance';
 import { walker } from '../walk/walkState';
+import { captain } from '../battle/leadership';
+import { FIELD_METRE } from '../battle/Troops';
 
 const UPWARD = new THREE.Vector3(0, 1, 0);
 const v = (a: Vec3) => new THREE.Vector3(a[0], a[1], a[2]);
@@ -82,6 +84,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const phase = useExperience((s) => s.phase);
     const aiming = useBattleHud((s) => s.targeting === 'strike');
     const briefing = useBattleHud((s) => s.intro);
+    const afoot = useBattleHud((s) => s.ground);
     const chapter = useExperience((s) => s.script?.chapterId);
     const timur = chapter === 'timur-legacy';
     const opening = useExperience((s) => s.script?.beats[s.script.startBeat]);
@@ -133,6 +136,9 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const scene = useThree((s) => s.scene);
     const boom = useRef({ free: 1, held: false, full: new THREE.Vector3() });
     const dragging = useRef(false);
+    /** The step down from the hill to the commander: where the lens came from, and how far it has got. */
+    const descent = useRef({ t: 0, landed: false, fov: 38, eye: new THREE.Vector3(), aim: new THREE.Vector3() });
+    const pressed = useRef(false);
     /** Seconds since the player last turned the view by hand. */
     const handsOff = useRef(9);
     const field = beat?.kind === 'battle' ? battleDeployment(beat) : null;
@@ -362,6 +368,82 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         }
 
         const controls = controlsRef.current;
+        if (controls && field && useBattleHud.getState().ground && simRef.state?.leader) {
+            // behind the commander's shoulder, among his men
+            const from = descent.current, height = field.elevation?.(captain.x, captain.z) ?? 0, metre = FIELD_METRE * (captain.mounted ? 1.5 : 1);
+            const side = shotPosition.current.copy(camera.position).sub(controls.target).setY(0).normalize();
+            const wanted = followTarget.current.set(captain.x + side.z * .5 * metre, height + (captain.mounted ? 2.35 : 1.62) * FIELD_METRE, captain.z - side.x * .5 * metre);
+            if (captain.since < .05 || !from.landed && from.t === 0) {
+                from.t = 0;
+                from.eye.copy(camera.position);
+                from.aim.copy(controls.target);
+                from.fov = camera.fov;
+                from.landed = false;
+                handsOff.current = 9;
+                if (!captain.plan) captain.plan = surveyStreet(scene, [-110, 110, -110, 110], 0, false, FIELD_METRE);
+            }
+            if (!from.landed) {
+                from.t = Math.min(1, from.t + (reduced ? 1 : dt / 1.05));
+                const t = ease(from.t), back = 4.7 * metre;
+                shotPosition.current.set(captain.x - Math.sin(captain.heading) * back, height + 1.62 * FIELD_METRE + 1.15 * metre, captain.z - Math.cos(captain.heading) * back);
+                controls.target.lerpVectors(from.aim, wanted, t);
+                camera.position.lerpVectors(from.eye, shotPosition.current, t);
+                camera.position.y = Math.max(camera.position.y, (field.elevation?.(camera.position.x, camera.position.z) ?? 0) + 1.6);
+                camera.fov = THREE.MathUtils.lerp(from.fov, portrait ? 66 : 52, t);
+                camera.updateProjectionMatrix();
+                camera.lookAt(controls.target);
+                if (from.t < 1) return;
+                from.landed = true;
+                boom.current.free = 1;
+            }
+            const pace = captain.speed / FIELD_METRE;
+            handsOff.current = pressed.current ? 0 : handsOff.current + dt;
+            if (!reduced && pace > .4 && handsOff.current > 1.1) {
+                const back = shotPosition.current.copy(camera.position).sub(controls.target);
+                let off = captain.heading + Math.PI - Math.atan2(back.x, back.z);
+                off = Math.atan2(Math.sin(off), Math.cos(off));
+                if (Math.abs(off) < 2.5) {
+                    back.applyAxisAngle(UPWARD, off * (1 - Math.exp(-dt * Math.min(1.5, .35 + pace * .2))));
+                    camera.position.copy(controls.target).add(back);
+                }
+            }
+            const lens = (portrait ? 66 : 52) + (reduced ? 0 : Math.min(1, pace / 10) * 11 + (1 - boom.current.free) * 12);
+            if (Math.abs(camera.fov - lens) > .05) {
+                camera.fov = THREE.MathUtils.lerp(camera.fov, lens, 1 - Math.exp(-dt * 3));
+                camera.updateProjectionMatrix();
+            }
+            const step = wanted.sub(controls.target).multiplyScalar(1 - Math.exp(-dt * 11));
+            controls.target.add(step);
+            camera.position.add(step);
+            controls.update();
+            const ground = (field.elevation?.(camera.position.x, camera.position.z) ?? 0) + 1.1;
+            if (camera.position.y < ground) { camera.position.y = ground; camera.lookAt(controls.target); }
+            const free = captain.plan ? Math.max(.3, clearWay(captain.plan, controls.target, camera.position)) : 1;
+            boom.current.free += (free - boom.current.free) * (1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
+            if (boom.current.free < .995) {
+                boom.current.full.copy(camera.position);
+                boom.current.held = true;
+                camera.position.lerpVectors(controls.target, boom.current.full, boom.current.free);
+                camera.lookAt(controls.target);
+            }
+            if (!reduced) shake(camera, dt);
+            return;
+        }
+        if (descent.current.landed || descent.current.t) {
+            // back up the hill
+            descent.current.landed = false;
+            descent.current.t = 0;
+            boom.current.held = false;
+            boom.current.free = 1;
+            shot.current = null;
+        }
+        if (controls && field && !briefing) {
+            const lens = fieldFov(aspect);
+            if (Math.abs(camera.fov - lens) > .05) {
+                camera.fov = reduced ? lens : THREE.MathUtils.lerp(camera.fov, lens, 1 - Math.exp(-dt * 3));
+                camera.updateProjectionMatrix();
+            }
+        }
         if (controls && field && useBattleHud.getState().manualView) {
             // Lens framing can aim below the ground. Keep manual zoom above
             // the surface even after panning from the road onto a ridge.
@@ -502,13 +584,12 @@ export function CameraDirector({ ready }: { ready: boolean }) {
 
     // On a battlefield a click gives an order. Only a drag or the wheel takes the camera out of the director's hands.
     const canvas = useThree((s) => s.gl.domElement);
-    const pressed = useRef(false);
     useEffect(() => {
         if (!field) return;
         let travel = 0;
         const take = () => {
             const hud = useBattleHud.getState(), target = controlsRef.current?.target;
-            if (hud.manualView || hud.intro || !target) return;
+            if (hud.manualView || hud.intro || hud.ground || !target) return;
             const y = (field.elevation?.(target.x, target.z) ?? 0) + 2;
             if (target.y < y && camera.position.y > y) target.lerp(camera.position, (y - target.y) / (camera.position.y - target.y));
             useBattleHud.setState({ manualView: true });
@@ -552,15 +633,15 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             onEnd={() => { pressed.current = dragging.current = false; }}
             touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN }}
             rotateSpeed={portrait ? 0.65 : 1}
-            enablePan={phase === 'battle'}
+            enablePan={phase === 'battle' && !afoot}
             enableDamping
             dampingFactor={0.08}
-            minDistance={freeWalk ? (landmark ? 3 : timur ? 10 : 16 * closeness(beat.environment)) : orbitLimit?.minDistance ?? (phase === 'battle' ? 13 : 8)}
-            maxDistance={freeWalk ? 70 : orbitLimit?.maxDistance ?? (phase === 'battle' ? 420 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0))}
+            minDistance={field && afoot ? 6 : freeWalk ? (landmark ? 3 : timur ? 10 : 16 * closeness(beat.environment)) : orbitLimit?.minDistance ?? (phase === 'battle' ? 13 : 8)}
+            maxDistance={field && afoot ? 24 : freeWalk ? 70 : orbitLimit?.maxDistance ?? (phase === 'battle' ? 420 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0))}
             minAzimuthAngle={freeWalk ? -Infinity : orbitLimit?.minAzimuth ?? -Infinity}
             maxAzimuthAngle={freeWalk ? Infinity : orbitLimit?.maxAzimuth ?? Infinity}
-            maxPolarAngle={orbitLimit?.maxPolar ?? Math.PI * (phase === 'battle' ? 0.47 : walking && beat.environment === 'london-1940' ? .56 : 0.48)}
-            minPolarAngle={orbitLimit?.minPolar ?? 0.15}
+            maxPolarAngle={field && afoot ? 1.62 : orbitLimit?.maxPolar ?? Math.PI * (phase === 'battle' ? 0.47 : walking && beat.environment === 'london-1940' ? .56 : 0.48)}
+            minPolarAngle={field && afoot ? .7 : orbitLimit?.minPolar ?? 0.15}
         />
     );
 }

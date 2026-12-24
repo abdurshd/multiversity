@@ -6,12 +6,16 @@ import { jolt } from '../director/shake';
 import { isModernEra, usesFirearms, type BattleState } from './battleSim';
 import { FIELD_METRE, MACHINE_METRE } from './Troops';
 import { Pool } from './particles';
+import { sinceVolley } from './drill';
+import { sound } from '../audio/sound';
 
 const c = (hex: string) => new THREE.Color(hex);
 const FLASH = c('#ffc069'), CORE = c('#fff0cf'), EMBER = c('#ff8a35'), SPARK = c('#ffdf9a');
 const SNOW = new Set(['chosin', 'philadelphia-raid']);
 const STREET = new Set(['odeon', 'sa', 'bendler', 'bastille', 'convoy', 'coup']);
 const SAND = new Set(['alamein', 'cuba', 'gates-of-europe', 'omaha']);
+
+const gaze = new THREE.Vector3();
 
 /** Small repeatable scatter, so that no random numbers are drawn from the battle's own sequence. */
 let roll = 7;
@@ -94,22 +98,19 @@ export function Effects({ sim, compact, reduced, elevation }: {
             });
         }
 
-        // powder smoke: a jet out of the barrel, then a bank that hangs over the line and drifts away
+        // rifle and tank smoke; the muskets fire by rank, below
         for (const sm of sim.smoke) {
             if (sm.seen) continue;
             sm.seen = true;
-            const y = elevation(sm.x, sm.z) + 1.35 * FIELD_METRE;
-            const x = sm.x + sm.dx * 1.6, z = sm.z + sm.dz * 1.6;
-            const color = modern ? powder.grey : powder.white;
-            smoke.add({ x, y, z, vx: sm.dx * (modern ? 5 : 12), vy: .3, vz: sm.dz * (modern ? 5 : 12), life: modern ? .9 : 1.7, from: .5, to: modern ? 1.6 : 4.2, opacity: modern ? .4 : .62, color, drag: 3.2 });
-            if (!modern || r() < .3) smoke.add({
-                x: x + sm.dx * 2.6, y: y + .3, z: z + sm.dz * 2.6, vx: sm.dx * 1.4 + spread(.5), vy: .35 + r() * .4, vz: sm.dz * 1.4 + spread(.5),
-                life: modern ? 4 : 9 + r() * 7, from: 1.6, to: modern ? 4.5 : 6.5 + r() * 4, opacity: modern ? .16 : .36, color, drag: .7,
-            }, .2);
+            if (!modern) continue;
+            const y = elevation(sm.x, sm.z) + 1.35 * FIELD_METRE, x = sm.x + sm.dx * 1.6, z = sm.z + sm.dz * 1.6;
+            smoke.add({ x, y, z, vx: sm.dx * 5, vy: .3, vz: sm.dz * 5, life: .9, from: .5, to: 1.6, opacity: .4, color: powder.grey, drag: 3.2 });
+            if (r() < .3) smoke.add({ x: x + sm.dx * 2.6, y: y + .3, z: z + sm.dz * 2.6, vx: sm.dx * 1.4 + spread(.5), vy: .35 + r() * .4, vz: sm.dz * 1.4 + spread(.5), life: 4, from: 1.6, to: 4.5, opacity: .16, color: powder.grey, drag: .7 }, .2);
         }
 
         const step = now - before;
         let volley = 0, vx = 0, vz = 0;
+        const ranks = [0, 0], heard = { near: Infinity, x: 0, z: 0 };
         for (const u of sim.units) {
             const tank = armour && u.type === 'cavalry';
             const horse = !armour && u.type === 'cavalry';
@@ -132,12 +133,30 @@ export function Effects({ sim, compact, reduced, elevation }: {
                 }
                 continue;
             }
+            if (config.era === 'musket' && u.type === 'infantry' && u.state === 'fight') {
+                const foe = u.target >= 0 ? sim.units[u.target] : undefined;
+                if (foe && Math.hypot(foe.x - u.x, foe.z - u.z) > 5) for (const pair of [0, 1]) {
+                    // a rank levels, fires, and disappears in its own smoke, which hangs over the line and drifts off
+                    if (sinceVolley(u, pair, now) >= step || u.hp < u.maxHp * .3 && pair) continue;
+                    const sin = Math.sin(u.heading), cos = Math.cos(u.heading), up = y + (pair ? 1.42 : .98) * FIELD_METRE, reach = (pair ? .4 : 1.1) * FIELD_METRE;
+                    const at = { x: u.x + sin * reach + cos * spread(.8), y: up, z: u.z + cos * reach - sin * spread(.8) };
+                    glow.add({ ...at, vx: sin * 7, vz: cos * 7, life: .13, from: 1.1, to: 3, opacity: 1, color: FLASH });
+                    glow.add({ ...at, life: .07, from: .7, to: 1.5, opacity: 1, color: CORE });
+                    smoke.add({ ...at, vx: sin * 13, vy: .2, vz: cos * 13, life: 1.5, from: .5, to: 3.8, opacity: .7, color: powder.white, drag: 3.4 });
+                    if (r() < .8) smoke.add({ x: at.x + sin * 4, y: up + .2, z: at.z + cos * 4, vx: sin * 1.2 + spread(.4), vy: .22 + r() * .3, vz: cos * 1.2 + spread(.4), life: 8 + r() * 7, from: 2, to: 7 + r() * 4, opacity: .32, color: powder.white, drag: .6 }, .15);
+                    ranks[pair]++;
+                    volley++; vx += at.x; vz += at.z;
+                    const away = Math.hypot(at.x - eye.x, at.y - eye.y, at.z - eye.z);
+                    if (away < heard.near) Object.assign(heard, { near: away, x: at.x, z: at.z });
+                    if (away < 22) jolt(.018);
+                }
+            }
             const struck = u.lastAttack > before && u.lastAttack <= now;
             if (struck) {
                 const foe = u.target >= 0 ? sim.units[u.target] : undefined;
                 const gap = foe ? Math.hypot(foe.x - u.x, foe.z - u.z) : 99;
                 const sin = Math.sin(u.heading), cos = Math.cos(u.heading);
-                if (tank || firearms && gap > 6 && !horse) {
+                if (tank || modern && gap > 6 && !horse) {
                     const reach = tank ? 3.95 * MACHINE_METRE : 1.15 * FIELD_METRE, up = tank ? 1.93 * MACHINE_METRE : 1.42 * FIELD_METRE;
                     const at = { x: u.x + sin * reach, y: y + up, z: u.z + cos * reach };
                     glow.add({ ...at, vx: sin * 7, vz: cos * 7, life: .15, from: tank ? 3 : 1.2, to: tank ? 7.5 : 3.1, opacity: 1, color: FLASH });
@@ -161,11 +180,20 @@ export function Effects({ sim, compact, reduced, elevation }: {
                 const beat = horse || tank ? 3 : .8, t = now * beat + u.bobPhase;
                 if (Math.floor(t) === Math.floor(t - step * beat)) continue;
                 const big = horse || tank;
+                if (big && r() < (tank ? .9 : .45)) for (let i = 0; i < (tank ? 3 : 1); i++) clods.add({
+                    x: u.x - Math.sin(u.heading) * (tank ? 4 : 1.8) + Math.cos(u.heading) * (tank ? (i % 2 ? 1.5 : -1.5) : spread(.6)), y: y + .15, z: u.z - Math.cos(u.heading) * (tank ? 4 : 1.8) - Math.sin(u.heading) * (tank ? (i % 2 ? 1.5 : -1.5) : spread(.6)),
+                    vx: -Math.sin(u.heading) * (3 + r() * 3) + spread(1.2), vy: 3 + r() * 4, vz: -Math.cos(u.heading) * (3 + r() * 3) + spread(1.2), life: 3 + r() * 3, from: .16 + r() * .2, to: .16 + r() * .2, opacity: 1, color: soil.clod, drag: .3, fall: 22,
+                });
                 smoke.add({
                     x: u.x - Math.sin(u.heading) * (big ? 2 : .8) + spread(big ? 1 : 1.6), y: y + .25, z: u.z - Math.cos(u.heading) * (big ? 2 : .8) + spread(big ? 1 : 1.6),
                     vx: -Math.sin(u.heading) * 1.6 + spread(.6), vy: .7 + r() * .8, vz: -Math.cos(u.heading) * 1.6 + spread(.6), life: 1.9 + r() * 1.7, from: big ? 1 : .6, to: big ? 4.8 : 2.9, opacity: big ? .4 : .24, color: soil.dust, drag: 1.4,
                 });
             }
+        }
+        if (ranks[0] + ranks[1] > 0) {
+            camera.getWorldDirection(gaze);
+            const dx = heard.x - eye.x, dz = heard.z - eye.z;
+            sound.volley(ranks[0] + ranks[1], heard.near, (dz * gaze.x - dx * gaze.z) / Math.max(1, heard.near));
         }
         if (volley > 2) flare(vx / volley, elevation(vx / volley, vz / volley) + 4.5, vz / volley, 90 + volley * 45);
     });

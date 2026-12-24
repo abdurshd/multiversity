@@ -170,7 +170,14 @@
       "playerRout": "Qoʻshiningiz safi bosimga dosh bera olmadi.",
       "timeLimit": "Vaqt tugadi. Safini yaxshiroq saqlagan tomon maydonni egalladi."
     },
-    "last_tactic": "Soʻnggi taktik qaror · {{tactic}}"
+    "last_tactic": "Soʻnggi taktik qaror · {{tactic}}",
+    "ground": {
+      "join": "Askarlar orasiga tushish",
+      "hill": "Tepalikka qaytish",
+      "follow": "Ortimdan!",
+      "stay": "Shu yerda turing",
+      "carried": "Yaralandingiz. Askarlar sizni orqaga olib chiqishmoqda."
+    }
   },
   "ending": {
     "record_title": "Kashf etilgan olamlar",
@@ -259,6 +266,7 @@
     "choice": "Bir yoʻlni tanlab, tasdiqlang. ◆ tarixda tanlangan yoʻlni bildiradi. Koʻrsatkich qarorlaringiz tarixdan qanchalik farq qilishini koʻrsatadi.",
     "map": "Yulduzcha jang joyini bildiradi. Rangli yoʻllarni kuzatib, soʻng jang maydoniga oʻting.",
     "orders": "Maydonning istalgan joyini bosing: eng yaqin boʻlinma oʻsha yerga yuradi. Quyidagi buyruqlarni qayta berish uchun biroz kutish kerak.",
+    "field": "Yurish uchun W A S D, yugurish uchun Shift. Atrofga qarash uchun sichqonchani bosib suring. Hujum joyini bosib koʻrsating.",
     "ending": "Ochgan dunyolaringizni koʻrish uchun qaydlarni oching. Oldingi qarorga qaytib, boshqa yoʻlni sinang.",
     "paths": "Qarorlaringizni koʻrib chiqing. Boshqa yoʻlni sinash uchun avvalgi qarorga qayting.",
     "coach": "Oʻyin maslahatlari",

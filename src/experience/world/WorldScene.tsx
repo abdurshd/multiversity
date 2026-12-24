@@ -12,7 +12,6 @@ import { Turf } from '../look/Turf';
 import { wear } from '../look/surfaces';
 import { streets, useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
-import { battleDeployment, formationHeading } from '../battle/deployment';
 import {
     Banner, CityWalls, Fire,
     PALETTE, Particles, Tents, Trees, mulberry32,
@@ -792,7 +791,7 @@ function Stars() {
 }
 
 // ─── Hotspot markers (explore beats) ───────────────────────────────────────
-/** Historical figures placed in the current beat (or the battle commander). */
+/** Historical figures placed in the current beat. */
 function SceneCast() {
     const beat = useStreetBeat();
     const previous = useExperience((s) => s.script?.beats[s.previousBeatId]);
@@ -801,23 +800,8 @@ function SceneCast() {
     if (beat.kind === 'ending') {
         return previous && 'cast' in previous ? <Cast cast={previous.cast} characters={characters} scale={previous.environment === "mars-2150" ? 1.76 : 3} /> : null;
     }
-    if (beat.kind === 'battle') {
-        const id = beat.battle.commander;
-        if (!id) return null;
-        const field = battleDeployment(beat);
-        const [x, z] = field.player.at;
-        const heading = formationHeading(field, 'player');
-        const flank = (field.player.width ?? 60) * 0.48 + 7;
-        const px = x + Math.cos(heading) * flank - Math.sin(heading) * 8;
-        const pz = z - Math.sin(heading) * flank - Math.cos(heading) * 8;
-        return (
-            <Cast
-                characters={characters}
-                cast={[{ id, position: [px, field.elevation?.(px, pz) ?? 0, pz], facing: heading, pose: 'command' }]}
-                scale={2.15}
-            />
-        );
-    }
+    // on a battlefield he moves with his line, see battle/Commander.tsx
+    if (beat.kind === 'battle') return null;
     const player = beat.kind === 'explore' && beat.walk ? characters?.[beat.walk.player] ?? streets[beat.environment]?.guide : undefined;
     return <>
         <Cast cast={beat.cast} characters={characters} scale={beat.environment === "mars-2150" ? 1.76 : beat.environment === "munich-1923" ? 1.96 : beat.environment === "reykjavik-1986" && player ? 1.72 : beat.environment === "earth-2100" ? 2 : beat.environment === "covid-hospital" || beat.environment === "covid-ward" ? 2.45 : 3} />
@@ -950,7 +934,6 @@ function TimurWorld({ environment, visiting, fine }: { environment: TimurEnviron
         {!visiting && <>
         {city && <TimurCast beat={beat} />}
         {city && beat?.kind === 'explore' && beat.walk && <PlayerWalker beat={beat} def={streets['samarkand-day']!.guide} />}
-        {!city && beat?.kind === 'battle' && <TimurFigure outfit="emir" gesture="command" position={[-35, 0, 30]} facing={0.35} scale={2.5} />}
         <HotspotMarkers />
         {phase === 'ending' && <TimurEndingCamera ending={ending} />}
         </>}

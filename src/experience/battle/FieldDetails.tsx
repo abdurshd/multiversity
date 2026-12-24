@@ -5,7 +5,7 @@ import { b, InstancedBoxes } from '../world/modern/kit';
 import { mulberry32 } from '../world/parts';
 import { buildElephant } from './machines';
 import { landforms } from './landforms';
-import { groundNoise, softSprite } from '../world/textures';
+import { groundNoise } from '../world/textures';
 import { useBattleHud, type BattleState } from './battleSim';
 import type { BattleDeployment, BattleSide } from '../types';
 
@@ -198,24 +198,22 @@ function Elephants({ sim, side }: { sim: BattleState; side: BattleSide }) {
 
 function Salvos({ sim }: { sim: BattleState }) {
     const trails = useRef<THREE.InstancedMesh>(null);
-    const smoke = useRef<THREE.InstancedMesh>(null);
     const helper = useMemo(() => new THREE.Object3D(), []);
     const glow = useMemo(() => new THREE.Color(), []);
     const modern = sim.config.era !== 'musket';
     const field = sim.deployment!;
     const sea = sim.config.id === 'omaha';
-    useFrame(({camera}) => {
-        const dust = smoke.current, lines = trails.current;
-        if (!dust || !lines) return;
+    useFrame(() => {
+        const lines = trails.current;
+        if (!lines) return;
         const t = sim.time;
         const fronts = useBattleHud.getState().lines;
         if (!fronts || sim.outcome) {
             lines.count = 0;
-            dust.count = 0;
             return;
         }
-        let n = 0, m = 0;
-        // Thin instanced streaks and drifting smoke above the distant lines.
+        let n = 0;
+        // Thin streaks between the distant lines.
         for (let i = 0; i < 18; i++) {
             const f = (t * (modern ? 1.58 : .39) + i * .37) % 1;
             const side = i % 2 && !sea ? 'player' : 'enemy';
@@ -234,26 +232,14 @@ function Salvos({ sim }: { sim: BattleState }) {
                 lines.setMatrixAt(n,helper.matrix);
                 lines.setColorAt(n++,glow.set(i%2 ? '#ffc259' : '#fff3b1'));
             }
-            if (i < 9) {
-                const age = (t * .24 + i * .321) % 1;
-                helper.position.set(start + age * 10,ground + 2.1 + age*6,sz - 1 + age*4);
-                helper.quaternion.copy(camera.quaternion);
-                helper.scale.set(7+age*19,3+age*9,1).multiplyScalar(Math.sin(Math.PI*age));
-                helper.updateMatrix();
-                dust.setMatrixAt(m++,helper.matrix);
-            }
         }
-        dust.count=m;
         lines.count=n;
-        dust.instanceMatrix.needsUpdate=lines.instanceMatrix.needsUpdate=true;
+        lines.instanceMatrix.needsUpdate=true;
         if (lines.instanceColor) lines.instanceColor.needsUpdate=true;
     });
     return <>
         <instancedMesh frustumCulled={false} ref={trails} args={[undefined,undefined,128]}>
             <boxGeometry /><meshBasicMaterial toneMapped={false}/>
-        </instancedMesh>
-        <instancedMesh frustumCulled={false} ref={smoke} args={[undefined,undefined,9]}>
-            <planeGeometry /><meshBasicMaterial map={softSprite()} color={modern ? '#685c50' : '#f3eddb'} transparent opacity={.44} depthWrite={false}/>
         </instancedMesh>
     </>;
 }

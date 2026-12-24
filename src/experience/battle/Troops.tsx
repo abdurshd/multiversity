@@ -3,11 +3,13 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { ArmyConfig, BattleConfig, BattleSide } from '../types';
-import { gaitFor, HELMETS, HOOF, SADDLE } from '../people/casting';
+import { HELMETS, HOOF, SADDLE, STEP } from '../people/casting';
 import type { ClipName } from '../people/clips';
 import { Crowd, type Live, type Member } from '../people/Crowd';
 import { isModernEra, usesFirearms, type BattleState, type Unit } from './battleSim';
 import { buildMachineGun, buildTank, paintedMetal } from './machines';
+import { sinceVolley } from './drill';
+import { captain, shut } from './leadership';
 
 /** Scene units in one metre on the battlefields. */
 export const FIELD_METRE = 1.85;
@@ -92,11 +94,16 @@ function muster(config: BattleConfig, sim: BattleState, compact: boolean) {
     return { men, horses, posts };
 }
 
-const MOVES: ClipName[] = ['breathe', 'aim', 'fire', 'reload', 'march', 'charge', 'run', 'thrust', 'draw', 'crouch', 'fall', 'fall2', 'cheer', 'slash'];
+const MOVES: ClipName[] = ['breathe', 'aim', 'fire', 'reload', 'march', 'charge', 'run', 'thrust', 'draw', 'crouch', 'kneel', 'fall', 'fall2', 'cheer', 'slash'];
 const RIDES: ClipName[] = ['ride', 'ride-charge'];
-const GAITS: ClipName[] = ['walk', 'run'];
+const GAITS: ClipName[] = ['walk', 'trot', 'run', 'rear', 'tumble', 'crouch'];
+/** Metres a second at which a soldier breaks into a jog. */
+const JOG = 1.8;
 /** The riders' crowd moves the horses. */
 const led = () => undefined;
+
+/** Something that men on foot walk round: its place, its long axis, half its length and half its breadth. */
+interface Bulk { x: number; z: number; sin: number; cos: number; long: number; wide: number }
 
 export function Troops({ sim, config, compact, elevation, shadow = true }: {
     sim: BattleState; config: BattleConfig; compact: boolean; elevation: (x: number, z: number) => number; shadow?: boolean;
@@ -105,8 +112,12 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
     const herd = useRef<Live[] | null>(null);
     const guns = useRef<THREE.InstancedMesh>(null);
     const modern = isModernEra(config), firearms = usesFirearms(config);
-    /** Seconds into the current motion, and whether the man has been put on the field yet. */
-    const film = useMemo(() => ({ phase: Float32Array.from(men, (_, i) => noise(i) * 9), placed: new Uint8Array(men.length), last: 0 }), [men]);
+    const deep = compact ? 2 : modern ? 3 : 4;
+    /** For each man: seconds into the current motion, his pace in metres a second, whether he is on the field yet, when he fell and which way. */
+    const film = useMemo(() => ({
+        phase: Float32Array.from(men, (_, i) => noise(i) * 9), pace: new Float32Array(men.length), placed: new Uint8Array(men.length),
+        fell: new Float32Array(men.length).fill(-1), last: 0,
+    }), [men]);
     const crews = useMemo(() => modern ? sim.units.filter(u => u.type === 'archer').length : 0, [modern, sim]);
     const gun = useMemo(() => crews ? buildMachineGun() : null, [crews]);
     const metal = useMemo(paintedMetal, []);
@@ -114,93 +125,150 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
     useEffect(() => () => metal.dispose(), [metal]);
 
     const yard = useMemo<Yard>(() => new Map(), []);
+    /** The line from the lens to the commander, which has to stay open. */
+    const lens = useMemo(() => ({ x: 0, y: 0, z: 0, dx: 0, dz: 1, reach: 0, drop: 0 }), []);
     const drive = useCallback((live: Live[], now: number, delta: number) => {
         const t = sim.time;
         // before the first shot the ranks breathe in real time, afterwards everything follows the battle's clock
         const dt = t === 0 ? delta : Math.min(Math.max(t - film.last, 0), .2);
         film.last = t;
-        const ease = 1 - Math.exp(-Math.min(delta, .1) * 13);
+        const settle = 1 - Math.exp(-dt * 7);
         const roll = { player: { infantry: [], cavalry: [], archer: [] }, enemy: { infantry: [], cavalry: [], archer: [] } } as Record<BattleSide, Record<Unit['type'], Unit[]>>;
         for (const u of sim.units) roll[u.side][u.type].push(u);
-        park(sim, yard, delta);
-        const charging = sim.abilities.charge.active > 0;
-        let tripods = 0;
+        park(sim, yard, t === 0 ? 0 : dt, elevation);
+        const bulks: Bulk[] = [];
+        for (const m of yard.values()) if (!m.gone) bulks.push({ x: m.x, z: m.z, sin: Math.sin(m.heading), cos: Math.cos(m.heading), long: m.tank ? 4.6 : 2.4, wide: m.tank ? 3 : 1.25 });
+        if (captain.sim === sim) bulks.push({ x: captain.x, z: captain.z, sin: Math.sin(captain.heading), cos: Math.cos(captain.heading), long: captain.mounted ? 2.9 : 1.5, wide: captain.mounted ? 1.7 : 1.3 });
+        const charging = sim.abilities.charge.active > 0, surgeSide = 'player';
+        const down = sim.leader ? lens : null;
+        let tripods = 0, i = -1;
 
-        posts.forEach((post, i) => {
-            const l = live[i], u = roll[post.side][post.type][post.n];
+        for (const post of posts) {
+            const l = live[++i], u = roll[post.side][post.type][post.n];
             const mount = post.horse === undefined ? undefined : herd.current?.[post.horse];
             l.hidden = !u;
-            if (!u) { if (mount) mount.hidden = true; return; }
-            const luck = noise(i + 17), { k } = post;
-            const [aside, behind] = (modern ? LOOSE : FILE)[k];
+            if (!u) { if (mount) mount.hidden = true; continue; }
+            const luck = noise(i + 17), { k } = post, foot = post.type === 'infantry';
             const sin = Math.sin(u.heading), cos = Math.cos(u.heading);
-            let x = u.x + cos * aside - sin * behind + (luck - .5) * (modern ? 1.3 : .22), z = u.z - sin * aside - cos * behind + (noise(i + 5) - .5) * (modern ? 1.3 : .22);
-            if (u.state !== 'dead' && k < 2) {
-                // a blow throws the man back a step, his own carries him forward
-                const hurt = t - u.lastHit, struck = t - u.lastAttack, near = post.type !== 'archer' && !(firearms && post.type === 'infantry');
-                const lean = (hurt < .4 ? (hurt / .4 - 1) * .95 : 0) + (near && struck < .45 ? Math.sin(struck / .45 * Math.PI) * .8 : 0);
-                x += sin * lean; z += cos * lean;
-            }
-            // walk round the tanks
-            for (const tank of yard.values()) {
-                const dx = x - tank.x, dz = z - tank.z, gap = Math.hypot(dx, dz), room = 3.3;
-                if (gap < room && u.state !== 'dead') {
-                    const s = Math.sin(tank.heading), c = Math.cos(tank.heading), side = Math.sign(dx * c - dz * s || 1), across = Math.abs(dx * c - dz * s);
-                    x += c * side * (room - across);
-                    z -= s * side * (room - across);
-                    break;
-                }
-            }
-            const dead = u.state === 'dead' && u.deadT > k * .22 + luck * .25;
-            const fresh = !film.placed[i];
-            if (fresh || Math.abs(l.x - x) + Math.abs(l.z - z) > 9) { l.x = x; l.z = z; l.facing = u.heading; film.placed[i] = 1; }
-            if (!dead) {
-                l.x += (x - l.x) * ease;
-                l.z += (z - l.z) * ease;
-                l.facing += Math.atan2(Math.sin(u.heading - l.facing), Math.cos(u.heading - l.facing)) * ease * .6;
-            }
-            l.y = elevation(l.x, l.z);
+            const surge = charging && post.side === surgeSide && (post.type === 'cavalry' || firearms && foot);
 
-            const moving = t > 0 && (u.state === 'advance' || u.state === 'rout');
-            const surge = charging && post.side === 'player' && (post.type === 'cavalry' || firearms && post.type === 'infantry');
+            if (post.horse !== undefined) {
+                // ── riders: the horse carries the man, and runs on without him ──
+                const m = yard.get(u);
+                if (!m || !mount) { l.hidden = true; continue; }
+                const metres = m.speed / FIELD_METRE, dead = u.state === 'dead';
+                const rear = m.rear < 1.7;
+                const gait: ClipName = m.gone ? 'tumble' : rear ? 'rear' : metres > 3.9 ? 'run' : metres > 1.6 ? 'trot' : metres > .2 ? 'walk' : dead && m.loose > 11 ? 'crouch' : 'idle';
+                if (mount.clip !== gait) film.phase[i] = gait === 'tumble' || gait === 'rear' ? 0 : luck * 2;
+                film.phase[i] += dt * (gait === 'run' ? metres / HOOF.run : gait === 'trot' ? metres / HOOF.trot : gait === 'walk' ? Math.max(.6, metres / HOOF.walk) : 1);
+                Object.assign(mount, { x: m.x, y: elevation(m.x, m.z), z: m.z, facing: m.heading, size: l.size, hidden: false, clip: gait, rate: 1, since: now - film.phase[i] });
+                if (!dead) {
+                    const beat = gait === 'run' ? film.phase[i] : gait === 'trot' ? film.phase[i] * 1.5 : film.phase[i];
+                    const up = rear ? Math.sin(m.rear / 1.7 * Math.PI) : 0;
+                    l.clip = gait === 'run' || u.state === 'fight' ? 'ride-charge' : 'ride';
+                    l.x = m.x - Math.sin(m.heading) * up * .5; l.z = m.z - Math.cos(m.heading) * up * .5; l.facing = m.heading;
+                    l.y = mount.y + SADDLE.horse * FIELD_METRE * l.size + up * .5;
+                    l.pitch = -up * .35;
+                    l.since = now - (gait === 'idle' ? film.phase[i] * .4 : beat);
+                    film.fell[i] = -1;
+                } else {
+                    if (film.fell[i] < 0) { film.fell[i] = t - u.deadT; l.facing += (luck - .5) * 2.4; l.pitch = 0; }
+                    l.clip = luck > .5 ? 'fall' : 'fall2';
+                    l.y = Math.max(elevation(l.x, l.z), mount.y + SADDLE.horse * FIELD_METRE * l.size - u.deadT ** 2 * 9);
+                    l.since = now - u.deadT;
+                }
+                l.rate = 1;
+                continue;
+            }
+
+            // ── how many of the file still stand, and which place this man takes: those behind step up ──
+            const files = foot && post.n < roll[post.side].infantry.length ? deep : 1;
+            const left = u.state === 'dead' ? 0 : Math.max(1, Math.ceil(u.hp / u.maxHp * files - .001));
+            const turnToFall = (k + post.n) % files;
+            const falls = turnToFall >= left || u.state === 'dead' && u.deadT > k * .22 + luck * .25;
+            if (falls && film.fell[i] < 0) {
+                film.fell[i] = t;
+                if (film.placed[i]) l.facing += (luck - .5) * 2.2;
+            } else if (!falls && film.fell[i] >= 0 && u.hp > u.maxHp * (turnToFall + .35) / files) film.fell[i] = -1;
+            let slot = k;
+            for (let j = 0; j < k; j++) if ((j + post.n) % files >= left) slot--;
+
+            if (film.fell[i] >= 0) {
+                if (!film.placed[i]) { l.x = u.x; l.z = u.z; l.facing = u.heading; film.placed[i] = 1; }
+                // some sink to their knees first
+                const since = (t - film.fell[i]) * (.8 + luck * .45), knees = (luck * 7) % 1 < .3 ? .75 : 0;
+                l.clip = since < knees ? 'crouch' : (luck * 3) % 1 > .5 ? 'fall' : 'fall2';
+                l.since = now - (since < knees ? since : since - knees);
+                l.y = elevation(l.x, l.z);
+                l.rate = 1;
+                film.pace[i] = 0;
+                continue;
+            }
+
+            const [aside, behind] = (modern ? LOOSE : FILE)[slot];
+            let x = u.x + cos * aside - sin * behind + (luck - .5) * (modern ? 1.3 : .22), z = u.z - sin * aside - cos * behind + (noise(i + 5) - .5) * (modern ? 1.3 : .22);
             const foe = u.target >= 0 ? sim.units[u.target] : undefined;
             const apart = foe ? Math.hypot(foe.x - u.x, foe.z - u.z) : 99;
-            const pace = u.speed * (u.state === 'rout' ? 1.4 : surge ? post.type === 'cavalry' ? 2 : 1.6 : 1) / FIELD_METRE;
-            let clip: ClipName = 'breathe', rate = 1, exact = -1;
+            const close = u.state === 'fight' && apart < 5 && post.type !== 'archer';
+            // one walks round horses, tanks and the general
+            for (const m of bulks) {
+                const dx = x - m.x, dz = z - m.z;
+                if (Math.abs(dx) > 5 || Math.abs(dz) > 5) continue;
+                const fore = dx * m.sin + dz * m.cos, across = dx * m.cos - dz * m.sin;
+                if (Math.abs(fore) > m.long || Math.abs(across) > m.wide) continue;
+                const push = (m.wide - Math.abs(across)) * (Math.sign(across) || 1);
+                x += m.cos * push; z -= m.sin * push;
+            }
+            if (!film.placed[i] || Math.abs(l.x - x) + Math.abs(l.z - z) > 16) { l.x = x; l.z = z; l.facing = u.heading; film.placed[i] = 1; }
 
-            if (mount) {
-                const gallop = moving && pace > 2.4;
-                clip = gallop || u.state === 'fight' ? 'ride-charge' : 'ride';
-                rate = moving ? 1 : u.state === 'fight' ? .7 : .35;
-                Object.assign(mount, { x: l.x, y: l.y, z: l.z, facing: l.facing, size: l.size, hidden: false });
-                const gait: ClipName = gallop ? 'run' : moving ? 'walk' : 'idle';
-                mount.since = now - film.phase[i];
-                mount.clip = gait;
-                mount.rate = gait === 'idle' ? 1 : pace / HOOF[gait];
-                l.y += SADDLE.horse * FIELD_METRE * l.size;
-                if (u.state === 'dead') {
-                    // the rider drops and the horse bolts
-                    const gone = u.deadT * 9;
-                    mount.x += sin * gone; mount.z += cos * gone;
-                    mount.y = elevation(mount.x, mount.z);
-                    mount.clip = 'run'; mount.rate = .9;
-                    mount.hidden = u.deadT > 5;
-                    l.y = Math.max(elevation(l.x, l.z), l.y - u.deadT ** 2 * 9);
-                }
-            } else if (moving) {
-                ({ clip, rate } = gaitFor(pace, u.state !== 'rout'));
-                if (u.state === 'rout') clip = 'run';
+            // ── his own legs carry him to his place; nobody glides ──
+            const dx = x - l.x, dz = z - l.z, gap = Math.hypot(dx, dz);
+            const moving = t > 0 && (u.state === 'advance' || u.state === 'rout');
+            const drill = u.speed * (u.state === 'rout' ? 1.4 : surge ? 1.6 : u.led ? 1.55 : u.order ? 1.2 : 1);
+            const fast = Math.max(drill * 1.45, 4.6);
+            let v = gap < (moving ? .05 : .3) ? 0 : Math.min(fast, gap * 3 + (moving ? 0 : .35));
+            if (v * dt > gap) v = dt > 0 ? gap / dt : 0;
+            if (v > 0 && dt > 0) {
+                const nx = l.x + dx / gap * v * dt, nz = l.z + dz / gap * v * dt;
+                if (gap < 7 && shut(nx, nz, l.y)) {
+                    // along the wall, not through it
+                    if (!shut(nx, l.z, l.y)) l.x = nx; else if (!shut(l.x, nz, l.y)) l.z = nz; else v = 0;
+                } else { l.x = nx; l.z = nz; }
+            }
+            film.pace[i] += (v / FIELD_METRE - film.pace[i]) * settle;
+            const going = v > 1.4 && gap > .9 ? Math.atan2(dx, dz) : u.heading;
+            const turn = Math.atan2(Math.sin(going - l.facing), Math.cos(going - l.facing));
+            l.facing += turn * settle * (Math.abs(turn) > 2 ? .5 : .9);
+            l.y = elevation(l.x, l.z);
+            l.pitch = 0;
+
+            const pace = film.pace[i];
+            let clip: ClipName = 'breathe', rate = 1, exact = -1;
+            if (pace > .3 && dt > 0 || moving && dt === 0 && pace > .3) {
+                clip = u.state === 'rout' ? 'run' : pace > JOG ? firearms && !surge && !modern && apart > 26 ? 'march' : 'charge' : 'march';
+                rate = clip === 'march' ? Math.min(1.75, Math.max(.6, pace / STEP.march)) : Math.min(1.75, Math.max(.62, pace / STEP.run));
             } else if (u.state === 'fight') {
                 const since = t - u.lastAttack;
                 if (post.type === 'archer' && !firearms) clip = 'draw';
                 else if (post.type === 'archer' && modern) clip = 'crouch';
-                else if (!firearms || apart < 5) { clip = 'thrust'; rate = .8 + luck * .4; }
-                else if (k === 0 && since < .7) { clip = 'fire'; exact = since; }
+                else if (!firearms || close) {
+                    // blow for blow with the man opposite; whoever is struck gives ground
+                    if (slot === 0 && since < .9) { clip = 'thrust'; exact = since * 1.1; }
+                    else if (slot < 2) { clip = 'thrust'; rate = .7 + luck * .5; }
+                    else clip = firearms ? 'aim' : 'breathe';
+                } else if (!modern) {
+                    const ready = sinceVolley(u, slot < 2 ? 0 : 1, t);
+                    if (slot < 2) { clip = ready > .5 && ready < 2.6 && luck > .5 ? 'crouch' : 'kneel'; }
+                    else if (ready < .75) { clip = 'fire'; exact = ready; }
+                    else clip = ready < 3.9 ? 'reload' : 'aim';
+                } else if (luck < .4) clip = 'kneel';
                 else {
-                    // the rest of the file fire in turn: load, level, shoot
-                    const turn = modern ? 2.6 : 5.2, c = (t + luck * turn + k) % turn;
-                    if (c < .7) { clip = 'fire'; exact = c; }
-                    else clip = !modern && c < 3.4 ? 'reload' : 'aim';
+                    const c = slot === 0 && since < .7 ? since : (t + luck * 2.6 + k) % 2.6;
+                    if (c < .7) { clip = 'fire'; exact = c; } else clip = 'aim';
+                }
+                if (slot < 2) {
+                    const hurt = t - u.lastHit, lean = (hurt < .4 ? (hurt / .4 - 1) * (close ? .55 : .2) : 0) + (close && since < .45 ? Math.sin(since / .45 * Math.PI) * .5 : 0);
+                    l.pitch = lean * .16;
                 }
             } else if (sim.outcome && u.state === 'hold') {
                 // arms and weapons go up, some leap, and the ranks loosen: it has to read from high above
@@ -208,16 +276,21 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                 l.y += Math.max(0, Math.sin((now + luck * 9) * (4.6 + luck * 2)) - .35) * (luck < .86 && (luck * 10) % 1 < .6 ? .55 : 0) * FIELD_METRE;
                 l.facing += Math.sin(luck * 40) * .035 * Math.max(0, 1 - Math.abs(Math.sin(u.heading - l.facing)) * 1.1);
             } else if (u.state === 'hold' && t > 0) {
-                clip = post.type === 'archer' && modern ? 'crouch' : firearms ? modern && luck < .45 ? 'crouch' : 'aim' : 'breathe';
+                clip = post.type === 'archer' && modern ? 'crouch' : firearms ? modern && luck < .5 || !modern && slot < 2 ? 'kneel' : 'aim' : 'breathe';
             } else if (post.type === 'archer' && modern && u.state === 'hold') clip = 'crouch';
-            if (dead) { clip = luck > .5 ? 'fall' : 'fall2'; exact = u.deadT - k * .22 - luck * .25; }
 
             if (exact >= 0) film.phase[i] = exact;
             else if (l.clip !== clip) film.phase[i] = luck * 3;
             else film.phase[i] += dt * rate;
             l.clip = clip;
             l.since = now - film.phase[i];
-            if (mount) { mount.since = now - film.phase[i] * mount.rate; mount.rate = 1; }
+            l.rate = 1;
+
+            // on the ground nobody's back fills the picture
+            if (down) {
+                const ex = l.x - down.x, ez = l.z - down.z, along = ex * down.dx + ez * down.dz;
+                l.hidden = along > -1.5 && along < down.reach && Math.abs(ex * down.dz - ez * down.dx) < 1.15 && l.y + 1.9 * FIELD_METRE > down.y - along * down.drop - .7;
+            }
 
             if (guns.current && clip === 'crouch' && post.type === 'archer' && k === 0 && tripods < crews) {
                 const reach = .95 * FIELD_METRE;
@@ -227,9 +300,15 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                 spot.updateMatrix();
                 guns.current.setMatrixAt(tripods++, spot.matrix);
             }
-        });
+        }
         if (guns.current) { guns.current.count = tripods; guns.current.instanceMatrix.needsUpdate = true; }
-    }, [sim, posts, film, elevation, modern, firearms, crews, yard]);
+    }, [sim, posts, film, elevation, modern, firearms, crews, yard, deep, lens]);
+
+    useFrame(({ camera }) => {
+        if (!sim.leader) return;
+        const dx = captain.x - camera.position.x, dz = captain.z - camera.position.z, far = Math.hypot(dx, dz) || 1;
+        Object.assign(lens, { x: camera.position.x, y: camera.position.y, z: camera.position.z, dx: dx / far, dz: dz / far, reach: far - 1.6, drop: (camera.position.y - captain.y - FIELD_METRE) / far });
+    });
 
     return <group userData={AIRY}>
         <Crowd members={men} metre={FIELD_METRE} clips={horses.length ? [...MOVES, ...RIDES] : MOVES} drive={drive} detail={20} shadow={shadow} />
@@ -244,26 +323,80 @@ const rise = new THREE.Vector3();
 const UP = new THREE.Vector3(0, 1, 0);
 const tilt = new THREE.Quaternion();
 
-/** Where each tank is drawn. The simulation lets them share a spot, the eye does not. */
-type Yard = Map<Unit, { x: number; z: number; heading: number }>;
+/** Where each tank and each horse is drawn. The simulation lets them share a spot and turn on it, the eye does not. */
+interface Mount {
+    x: number; z: number; heading: number; speed: number; tank: boolean;
+    /** Seconds since the horse lost its rider, since it last rose on its hind legs, and whether it was brought down itself. */
+    loose: number; rear: number; gone: boolean;
+    /** Where a loose horse runs. */
+    flee: number;
+}
+type Yard = Map<Unit, Mount>;
+const near = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
-function park(sim: BattleState, yard: Yard, delta: number) {
-    if (sim.config.era !== 'ww2') return;
-    const step = Math.min(delta, .1), ease = 1 - Math.exp(-step * 5);
+function park(sim: BattleState, yard: Yard, step: number, elevation: (x: number, z: number) => number) {
+    const armour = sim.config.era === 'ww2';
+    let n = 0;
     for (const u of sim.units) {
         if (u.type !== 'cavalry') continue;
+        const luck = noise(++n + (u.side === 'player' ? 40 : 90));
         let p = yard.get(u);
-        if (!p) yard.set(u, p = { x: u.x, z: u.z, heading: u.heading });
-        if (u.state === 'dead') continue;
-        p.x += (u.x - p.x) * ease;
-        p.z += (u.z - p.z) * ease;
-        p.heading += Math.atan2(Math.sin(u.heading - p.heading), Math.cos(u.heading - p.heading)) * ease * .4;
+        if (!p) yard.set(u, p = { x: u.x, z: u.z, heading: u.heading, speed: 0, tank: armour, loose: 0, rear: 9, gone: false, flee: 0 });
+        if (!step) continue;
+        p.rear += step;
+        const dead = u.state === 'dead';
+        if (armour) {
+            if (dead) continue;
+            const ease = 1 - Math.exp(-step * 5), fromX = p.x, fromZ = p.z;
+            p.x += (u.x - p.x) * ease;
+            p.z += (u.z - p.z) * ease;
+            p.speed += (Math.hypot(p.x - fromX, p.z - fromZ) / step - p.speed) * (1 - Math.exp(-step * 4));
+            p.heading += near(u.heading - p.heading) * ease * .4;
+            continue;
+        }
+        let want: number, top: number;
+        if (dead) {
+            if (!p.loose) {
+                p.gone = luck < .28;
+                // away from the noise, to the nearer flank and back
+                const home = sim.deployment?.[u.side].at ?? [0, 0], centre = sim.deployment?.objective.at ?? [0, 0];
+                p.flee = Math.atan2((p.x > centre[0] ? 1 : -1) * (30 + luck * 40), (home[1] - centre[1]) * (.4 + luck * .8));
+            }
+            p.loose += step;
+            if (p.gone) { p.speed = 0; continue; }
+            want = p.flee + Math.sin(p.loose * .7 + luck * 9) * .35;
+            top = p.loose < 4 + luck * 3 ? 15 : p.loose < 8 ? 5.5 : p.loose < 11 ? 1.6 : 0;
+        } else {
+            // in the melee the horse stops a length short, so that the rider can strike
+            const hold = u.state === 'fight' ? 1.7 : 0;
+            const dx = u.x - Math.sin(u.heading) * hold - p.x, dz = u.z - Math.cos(u.heading) * hold - p.z, gap = Math.hypot(dx, dz);
+            if (gap > 26) { p.x = u.x; p.z = u.z; p.heading = u.heading; }
+            const surge = sim.abilities.charge.active > 0 && u.side === 'player' ? 2 : 1;
+            const close = gap < 1.3;
+            want = close ? u.heading : Math.atan2(dx, dz);
+            top = close ? 0 : Math.min(u.speed * surge * 1.35, gap * 1.9);
+            // hit, or brought up short before the pikes: some rise on their hind legs
+            if (p.rear > 6 && p.speed < 7 && (sim.time - u.lastHit < .1 && luck < .5 || u.state === 'fight' && Math.sin(sim.time * .9 + luck * 60) > .995)) p.rear = 0;
+        }
+        const off = near(want - p.heading);
+        const aim = p.rear < 1.7 ? 0 : top * Math.max(.2, Math.cos(Math.min(Math.abs(off) * .85, 1.45)));
+        p.speed = p.speed < aim ? Math.min(aim, p.speed + 13 * step) : Math.max(aim, p.speed - 24 * step);
+        const swing = THREE.MathUtils.lerp(3, 1.5, Math.min(1, p.speed / 18)) * step;
+        p.heading = near(p.heading + THREE.MathUtils.clamp(off, -swing, swing));
+        const nx = p.x + Math.sin(p.heading) * p.speed * step, nz = p.z + Math.cos(p.heading) * p.speed * step, y = elevation(p.x, p.z);
+        if (!shut(nx, nz, y) || shut(p.x, p.z, y)) { p.x = nx; p.z = nz; }
+        else if (dead) { p.flee += Math.PI * .6 * (luck > .5 ? 1 : -1); p.speed *= .5; }
+        else if (!shut(nx, p.z, y)) p.x = nx;
+        else if (!shut(p.x, nz, y)) p.z = nz;
     }
-    const all = [...yard.values()], room = 7.6;
-    for (let round = 0; round < 3; round++) for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
-        const a = all[i], b = all[j], dx = b.x - a.x || .01 * (i - j), dz = b.z - a.z, gap = Math.hypot(dx, dz) || .01;
+    const all = [...yard.values()].filter(m => !m.gone), room = armour ? 7.6 : 2.9;
+    const rounds = armour ? 3 : 1;
+    if (step) for (let round = 0; round < rounds; round++) for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+        const a = all[i], b = all[j], dx = b.x - a.x || .01 * (i - j), dz = b.z - a.z;
+        if (Math.abs(dx) > room || Math.abs(dz) > room) continue;
+        const gap = Math.hypot(dx, dz) || .01;
         if (gap >= room) continue;
-        const push = (room - gap) / gap * .25;
+        const push = (room - gap) / gap * (armour ? .25 : .12);
         a.x -= dx * push; a.z -= dz * push;
         b.x += dx * push; b.z += dz * push;
     }

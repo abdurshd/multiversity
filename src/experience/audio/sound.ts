@@ -75,11 +75,13 @@ interface PadVoice {
     mood: Mood;
 }
 
-class SoundEngine {
+export class SoundEngine {
     private ctx: AudioContext | null = null;
     private master: GainNode | null = null;
     private sfxBus: GainNode | null = null;
     private noise: AudioBuffer | null = null;
+    private echo: ConvolverNode | null = null;
+    private field: { gain: GainNode; stop: () => void; timer: number } | null = null;
     private amb: AmbienceVoice | null = null;
     private pad: PadVoice | null = null;
     private distantTimer: number | null = null;
@@ -99,35 +101,64 @@ class SoundEngine {
         if (!this.ctx) {
             const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
             if (!Ctor) return;
-            const ctx = new Ctor();
-            this.ctx = ctx;
-            const master = ctx.createGain();
-            master.gain.value = this.muted ? 0 : 0.9;
-            const comp = ctx.createDynamicsCompressor();
-            comp.threshold.value = -14;
-            comp.ratio.value = 4;
-            master.connect(comp).connect(ctx.destination);
-            this.master = master;
-            const sfx = ctx.createGain();
-            sfx.gain.value = 0.8;
-            sfx.connect(master);
-            this.sfxBus = sfx;
-            // older browsers cannot place a sound left or right: there everything comes from the middle
-            if (typeof ctx.createStereoPanner === 'function') this.stage = [-.85, -.45, 0, .45, .85].map((pan) => {
-                const p = ctx.createStereoPanner();
-                p.pan.value = pan;
-                p.connect(sfx);
-                return p;
-            });
-            const len = ctx.sampleRate * 2;
-            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-            const data = buf.getChannelData(0);
-            for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-            this.noise = buf;
+            this.attach(new Ctor());
         }
-        if (this.ctx.state === 'suspended') void this.ctx.resume();
+        if (this.ctx!.state === 'suspended') void this.ctx!.resume();
         if (this.wantedAmbience) this.setAmbience(this.wantedAmbience);
         if (this.wantedMood) this.setMood(this.wantedMood);
+    }
+
+    /** Builds the mixing desk on a sound card, or on a rendering that is only measured. */
+    attach(ctx: AudioContext) {
+        this.ctx = ctx;
+        const master = ctx.createGain();
+        master.gain.value = this.muted ? 0 : 0.9;
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -14;
+        comp.ratio.value = 4;
+        // whatever still gets through is held just under full scale
+        const limit = ctx.createDynamicsCompressor();
+        limit.threshold.value = -5;
+        limit.knee.value = 2;
+        limit.ratio.value = 20;
+        limit.attack.value = .001;
+        limit.release.value = .12;
+        const trim = ctx.createGain();
+        trim.gain.value = .7;
+        master.connect(comp).connect(trim).connect(limit).connect(ctx.destination);
+        this.master = master;
+        const sfx = ctx.createGain();
+        sfx.gain.value = 0.8;
+        sfx.connect(master);
+        this.sfxBus = sfx;
+        // older browsers cannot place a sound left or right: there everything comes from the middle
+        if (typeof ctx.createStereoPanner === 'function') this.stage = [-.85, -.45, 0, .45, .85].map((pan) => {
+            const p = ctx.createStereoPanner();
+            p.pan.value = pan;
+            p.connect(sfx);
+            return p;
+        });
+        const len = ctx.sampleRate * 2;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        this.noise = buf;
+        // the open field answers: a sparse echo that rolls away
+        const echo = ctx.createConvolver(), size = Math.floor(ctx.sampleRate * 2.2), answer = ctx.createBuffer(2, size, ctx.sampleRate);
+        for (let side = 0; side < 2; side++) {
+            const out = answer.getChannelData(side);
+            let low = 0;
+            for (let i = 0; i < size; i++) {
+                const at = i / size, rise = Math.min(1, i / (ctx.sampleRate * .06));
+                low += ((Math.random() * 2 - 1) - low) * (.5 - .42 * at);
+                out[i] = low * rise * Math.exp(-at * 5.2) * (1 + .7 * Math.sin(at * 23 + side));
+            }
+        }
+        echo.buffer = answer;
+        const back = ctx.createGain();
+        back.gain.value = .5;
+        echo.connect(back).connect(sfx);
+        this.echo = echo;
     }
 
     get ready() {
@@ -284,10 +315,18 @@ class SoundEngine {
     }
 
     /** One footfall. `effort` runs from a slow walk (0) to a sprint (1). */
-    step(ground: Ground, effort: number) {
+    step(ground: Ground, effort: number, gait: 'foot' | 'hoof' = 'foot') {
         const ctx = this.ctx;
         if (!ctx || this.muted || !this.allow('step', .12)) return;
-        const t = ctx.currentTime, vol = .02 + effort * .035, side = this.stage[Math.random() < .5 ? 1 : 3] ?? this.sfxBus!;
+        const t = ctx.currentTime, vol = .03 + effort * .035, side = this.stage[Math.random() < .5 ? 1 : 3] ?? this.sfxBus!;
+        if (gait === 'hoof') {
+            // two of the four hooves, close together: a dull blow, and the shoe on stone or the turf thrown up
+            for (const [at, part] of [[0, 1], [.075 - effort * .02, .7]]) {
+                this.tone(82 + Math.random() * 14, t + at, .12, vol * 1.7 * part, 'sine', 50, side);
+                this.burst(t + at, ground === 'stone' ? .05 : .09, vol * 1.2 * part, 'bandpass', ground === 'stone' ? 1500 : ground === 'snow' ? 900 : 420, ground === 'stone' ? 2.4 : .7, side);
+            }
+            return;
+        }
         switch (ground) {
             case 'snow':
                 this.burst(t, .16, vol, 'bandpass', 2300, .8, side);
@@ -341,7 +380,7 @@ class SoundEngine {
         const ctx = this.ctx;
         if (!ctx || this.muted) return;
         const t = ctx.currentTime;
-        this.tone(92, t, .42, .1 + force * .12, 'sine', 44);
+        this.tone(92, t, .42, .09 + force * .09, 'sine', 44);
         this.burst(t, .07, .05 * force, 'lowpass', 900, .7);
     }
 
@@ -425,7 +464,7 @@ class SoundEngine {
         o.stop(start + dur + 0.05);
     }
 
-    private burst(start: number, dur: number, vol: number, type: BiquadFilterType, freq: number, q = 0.8, out: AudioNode = this.sfxBus!) {
+    private burst(start: number, dur: number, vol: number, type: BiquadFilterType, freq: number, q = 0.8, out: AudioNode = this.sfxBus!, send = false) {
         const ctx = this.ctx!;
         const src = ctx.createBufferSource();
         src.buffer = this.noise;
@@ -435,9 +474,12 @@ class SoundEngine {
         f.frequency.value = freq;
         f.Q.value = q;
         const g = ctx.createGain();
-        g.gain.setValueAtTime(vol, start);
+        // two thousandths of a second of rise: still a crack, no longer a click
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.linearRampToValueAtTime(vol, start + Math.min(.002, dur * .2));
         g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
         src.connect(f).connect(g).connect(out);
+        if (send && this.echo) g.connect(this.echo);
         src.start(start, Math.random() * 1.5);
         src.stop(start + dur + 0.05);
     }
@@ -445,10 +487,11 @@ class SoundEngine {
     private boom(vol: number, cutoff: number, out: AudioNode = this.sfxBus!) {
         if (!this.ctx) return;
         const t = this.ctx.currentTime;
-        this.tone(70, t, 0.9, vol * 1.4, 'sine', 32, out);
-        this.burst(t, 1.2, vol, 'lowpass', cutoff, 0.5, out);
-        // the echo comes back from the hills
-        this.burst(t + .5, 1.9, vol * .22, 'lowpass', cutoff * .45, 0.4);
+        this.tone(64, t, 1.1, vol * 1.25, 'sine', 30, out);
+        this.burst(t, .09, vol * .5, 'lowpass', cutoff * 2.4, .5, out);
+        this.burst(t, 1.1, vol * .8, 'lowpass', cutoff, .5, out, true);
+        // earth and stones come down again
+        if (cutoff > 380) for (let i = 0; i < 5; i++) this.burst(t + .45 + Math.random() * .8, .05 + Math.random() * .05, vol * .07, 'bandpass', 700 + Math.random() * 1100, 1.2, out);
     }
 
     /** Throttle: no more than one of each cue per `gap` seconds. */
@@ -513,39 +556,162 @@ class SoundEngine {
     }
 
     /** Battle effects, fed with how many shots, heavy impacts and hits happened this frame. */
-    battle(era: BattleEra | undefined, shots: number, booms: number, hits: number, away = 60, side = 0) {
+    battle(era: BattleEra | undefined, shots: number, booms: number, hits: number, away = 60, side = 0, future = false) {
         const ctx = this.ctx;
         if (!ctx || this.muted) return;
-        const t = ctx.currentTime;
+        const t = ctx.currentTime, old = era === 'medieval' || !era;
         // near shots are sharp and to one side, far ones dull and small
-        const near = Math.min(1.6, 70 / (24 + away)), dull = Math.min(1, .35 + near * .6);
+        const near = Math.min(1.5, 62 / (22 + away)), dull = Math.min(1, .3 + near * .6);
         const at = (spread: number) => this.stage[Math.max(0, Math.min(4, Math.round(2 + (side + (Math.random() - .5) * spread) * 2.4)))] ?? this.sfxBus!;
-        if (shots > 0 && this.allow('shot', era === 'modern' || era === 'ww2' ? 0.07 : 0.11)) {
+        if (shots > 0 && this.allow('shot', old ? .09 : era === 'musket' ? .16 : .08)) {
             const n = Math.min(3, shots);
             for (let i = 0; i < n; i++) {
-                const when = t + Math.random() * 0.08;
-                if (era === 'medieval' || !era) {
-                    this.burst(when, 0.18, 0.025 * near, 'bandpass', 2500, 3, at(1.4)); // arrow hiss
-                } else if (era === 'musket') {
-                    this.burst(when, 0.35, 0.07 * near, 'lowpass', 1900 * dull, 0.6, at(1.4)); // musket crack + smoke
-                } else {
-                    this.burst(when, 0.12, 0.06 * near, 'bandpass', 2600 * dull, 0.7, at(1.4)); // rifle snap
+                const when = t + Math.random() * .1, out = at(1.4), force = near * (.7 + Math.random() * .5);
+                if (old) {
+                    // the string, then the shaft through the air
+                    this.tone(170, when, .07, .02 * force, 'triangle', 110, out);
+                    this.burst(when + .02, .2, .034 * force, 'bandpass', 2100 * dull, 1.6, out);
+                } else if (future) {
+                    this.tone(1250 * dull, when, .1, .028 * force, 'triangle', 240, out);
+                    this.burst(when, .07, .03 * force, 'bandpass', 2600 * dull, 1.4, out, i === 0);
+                } else if (era === 'musket') this.musket(when, force, dull, out, i === 0);
+                else {
+                    this.burst(when, .035, .1 * force, 'bandpass', 2700 * dull, .8, out);
+                    this.burst(when, .16, .075 * force, 'lowpass', 620 * dull, .7, out, i === 0);
                 }
             }
         }
-        if (booms > 0 && this.allow('boom', 0.18)) this.boom(0.3 * Math.min(1.1, .4 + near * .6), (era === 'medieval' || !era ? 400 : 700) * dull, at(2));
-        if (hits > 0 && this.allow('hit', 0.16)) {
-            if (era === 'medieval' || !era) {
-                this.tone(1800 + Math.random() * 600, t, 0.12, 0.022 * near, 'square', undefined, at(1.2)); // steel on steel
-            } else {
-                this.burst(t, 0.08, 0.03 * near, 'bandpass', 600, 1, at(1.2));
+        // a machine gun somewhere along the line
+        if (shots > 0 && !old && era !== 'musket' && !future && this.allow('mg', 2.4 + Math.random() * 2)) {
+            const out = at(2), rounds = 5 + Math.floor(Math.random() * 6);
+            for (let i = 0; i < rounds; i++) {
+                this.burst(t + i * .105, .03, .05 * near, 'bandpass', 2100 * dull, .9, out);
+                this.burst(t + i * .105, .08, .045 * near, 'lowpass', 480, .8, out, i === rounds - 1);
             }
         }
+        if (booms > 0 && this.allow('boom', .22)) this.boom(.3 * Math.min(1.1, .35 + near * .55), (old ? 340 : 620) * dull, at(2));
+        if (hits > 0 && this.allow('hit', .13)) {
+            const out = at(1.2), force = near * (.6 + Math.random() * .6);
+            if (old) {
+                // steel rings on several notes that do not belong together
+                const pitch = 1500 + Math.random() * 900;
+                [1, 1.51, 2.27].forEach((k, i) => this.tone(pitch * k, t, .2 - i * .04, .017 * force / (i + 1), 'sine', pitch * k * .985, out));
+                this.burst(t, .03, .03 * force, 'bandpass', 3400, 1.2, out);
+            } else {
+                this.tone(150, t, .07, .03 * force, 'triangle', 85, out);
+                this.burst(t, .06, .04 * force, 'bandpass', 700, 1, out);
+            }
+        }
+    }
+
+    private musket(when: number, force: number, dull: number, out: AudioNode, send = false) {
+        this.burst(when, .05, .1 * force, 'bandpass', 1700 * dull, .6, out);
+        this.burst(when + .004, .3, .085 * force, 'lowpass', 720 * dull, .6, out, send);
+        this.tone(105, when, .16, .06 * force, 'sine', 52, out);
+    }
+
+    /** A rank fires together, the shots running along the line. */
+    volley(men: number, away: number, side: number) {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('volley', .3)) return;
+        const near = Math.min(1.5, 62 / (22 + away)), dull = Math.min(1, .3 + near * .6), n = Math.min(9, 3 + men);
+        for (let i = 0; i < n; i++) {
+            const out = this.stage[Math.max(0, Math.min(4, Math.round(2 + (side + (i / n - .5) * .9) * 2.2)))] ?? this.sfxBus!;
+            this.musket(ctx.currentTime + i * .035 + Math.random() * .03, near * .62, dull, out, i % 3 === 0);
+        }
+    }
+
+    /** Something passes close by the commander's head. */
+    whiz(era: BattleEra | undefined, side: number) {
+        const ctx = this.ctx;
+        if (!ctx || !this.noise || this.muted || !this.allow('whiz', .2)) return;
+        const old = era === 'medieval' || !era, t = ctx.currentTime, long = old ? .34 : .17;
+        const src = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), gain = ctx.createGain();
+        src.buffer = this.noise;
+        filter.type = 'bandpass';
+        filter.Q.value = old ? 3 : 7;
+        filter.frequency.setValueAtTime(old ? 2300 : 4300, t);
+        filter.frequency.exponentialRampToValueAtTime(old ? 1300 : 1700, t + long);
+        gain.gain.setValueAtTime(.0001, t);
+        gain.gain.exponentialRampToValueAtTime(old ? .07 : .11, t + long * .4);
+        gain.gain.exponentialRampToValueAtTime(.0001, t + long);
+        src.connect(filter).connect(gain);
+        if (typeof ctx.createStereoPanner === 'function') {
+            const pan = ctx.createStereoPanner(), from = side < 0 ? -1 : 1;
+            pan.pan.setValueAtTime(from * .9, t);
+            pan.pan.linearRampToValueAtTime(-from * .7, t + long);
+            gain.connect(pan).connect(this.sfxBus!);
+        } else gain.connect(this.sfxBus!);
+        src.start(t, Math.random());
+        src.stop(t + long + .05);
+        // and strikes the ground behind him
+        this.burst(t + long, .06, .05, 'lowpass', 900, .8, this.stage[side < 0 ? 3 : 1]);
+    }
+
+    /** A blow he takes himself. */
+    thud() {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('thud', .3)) return;
+        this.tone(88, ctx.currentTime, .24, .2, 'sine', 40);
+        this.burst(ctx.currentTime, .12, .1, 'lowpass', 340, .8);
+    }
+
+    /** What lies under the whole battle: wind and a far drum, rolling guns, or the hum of machines. Null ends it. */
+    bed(kind: 'steppe' | 'musket' | 'guns' | 'armour' | 'future' | null) {
+        const ctx = this.ctx;
+        if (this.field) {
+            const old = this.field;
+            this.field = null;
+            window.clearInterval(old.timer);
+            if (ctx) old.gain.gain.setTargetAtTime(0, ctx.currentTime, .9);
+            window.setTimeout(old.stop, 5200);
+        }
+        if (!kind || !ctx || !this.noise || !this.sfxBus) return;
+        const gain = ctx.createGain(), running: AudioScheduledSourceNode[] = [];
+        gain.gain.value = 0;
+        gain.gain.setTargetAtTime(1, ctx.currentTime, 1.4);
+        gain.connect(this.sfxBus);
+        const noise = (type: BiquadFilterType, pitch: number, level: number, sway: number, depth: number) => {
+            const src = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), d = ctx.createGain();
+            src.buffer = this.noise; src.loop = true;
+            filter.type = type; filter.frequency.value = pitch; filter.Q.value = .6;
+            g.gain.value = level; lfo.frequency.value = sway; d.gain.value = level * depth;
+            lfo.connect(d).connect(g.gain);
+            src.connect(filter).connect(g).connect(gain);
+            src.start(0, Math.random()); lfo.start();
+            running.push(src, lfo);
+        };
+        const hum = (type: OscillatorType, pitch: number, level: number) => {
+            const osc = ctx.createOscillator(), soft = ctx.createBiquadFilter(), g = ctx.createGain();
+            osc.type = type; osc.frequency.value = pitch; soft.type = 'lowpass'; soft.frequency.value = 190; g.gain.value = level;
+            osc.connect(soft).connect(g).connect(gain);
+            osc.start();
+            running.push(osc);
+        };
+        // the murmur of thousands of men, whatever the age
+        noise('bandpass', 380, .034, .13, .5);
+        if (kind === 'steppe') noise('bandpass', 720, .02, .09, .7);
+        else if (kind === 'musket') noise('lowpass', 130, .11, .21, .6);
+        else if (kind === 'guns') noise('lowpass', 95, .2, .17, .8);
+        else if (kind === 'armour') { noise('lowpass', 95, .13, .19, .7); hum('sawtooth', 41, .022); hum('sawtooth', 43.4, .022); }
+        else { hum('sine', 55, .045); hum('sine', 82.7, .03); noise('bandpass', 1300, .008, .07, .6); }
+        let beat = 0;
+        const play = () => {
+            if (this.muted || ctx.state !== 'running') return;
+            const t = ctx.currentTime + .05, left = this.stage[1] ?? this.sfxBus!, right = this.stage[3] ?? this.sfxBus!;
+            beat++;
+            if (kind === 'steppe') { this.tone(74, t, .5, .035, 'sine', 48, left); if (beat % 2) this.tone(74, t + .42, .4, .022, 'sine', 50, left); }
+            else if (kind === 'musket') for (let i = 0; i < (beat % 4 ? 3 : 9); i++) this.burst(t + i * (beat % 4 ? .3 : .075), .06, .012 + (i % 3 ? 0 : .006), 'bandpass', 1250, 1.1, left);
+            else if (kind === 'guns' || kind === 'armour') { if (Math.random() < .6) { this.tone(48, t, .9, .06, 'sine', 30, Math.random() < .5 ? left : right); this.burst(t, 1.3, .035, 'lowpass', 180, .5, right); } }
+            else if (beat % 3 === 0) this.tone(660, t, .5, .006, 'sine', 655, right);
+        };
+        this.field = { gain, timer: window.setInterval(play, kind === 'steppe' ? 1700 : 1300), stop: () => running.forEach(node => node.stop()) };
     }
 
     stopAll() {
         this.setAmbience(null);
         this.setMood(null);
+        this.bed(null);
     }
 }
 

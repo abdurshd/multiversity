@@ -87,7 +87,7 @@ function SceneContent({ quality, ready }: { quality: Tier; ready: boolean }) {
             {environment === 'samarkand-dusk' && (
                 <directionalLight position={[49, 26, 68]} color="#b9d8ff" intensity={0.72} />
             )}
-            {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={forces?.config ?? beat.battle} deployment={battleDeployment(beat)} compact={quality === 'low'} />}
+            {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={forces?.config ?? beat.battle} deployment={battleDeployment(beat)} environment={environment} compact={quality === 'low'} />}
             <CameraDirector ready={ready} />
             </>}
             {/* Game-style grade: contact shadows (AO), bloom only on fire and lights,

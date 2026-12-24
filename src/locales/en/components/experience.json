@@ -170,7 +170,14 @@
       "playerRout": "Your line broke under pressure.",
       "timeLimit": "The battle ended when time ran out. The stronger line held the field."
     },
-    "last_tactic": "Last tactical decision · {{tactic}}"
+    "last_tactic": "Last tactical decision · {{tactic}}",
+    "ground": {
+      "join": "Join your men",
+      "hill": "Back to the hill",
+      "follow": "Follow me",
+      "stay": "Stay here",
+      "carried": "You are hit. Your men carry you back."
+    }
   },
   "ending": {
     "record_title": "Discovered worlds",
@@ -259,6 +266,7 @@
     "choice": "Pick an option, then confirm. ◆ marks the historical choice. The gauge counts how often you depart from history.",
     "map": "The star marks the battle. Follow the colored routes, then enter the field.",
     "orders": "Click the field to send the nearest men there. The orders below need time to recharge.",
+    "field": "W A S D to move, Shift to run. Drag to look around. Click where your men should attack.",
     "ending": "Open your record to see the worlds you found. Rewind a decision to try another path.",
     "paths": "Check your decisions and revisit one to try a different path.",
     "coach": "In-game hints",

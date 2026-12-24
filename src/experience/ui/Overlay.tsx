@@ -17,6 +17,7 @@ import { useCurrentBeat, useExperience } from '../store';
 import type { BattleEra, ExperienceChoice, OrderSet, TacticalOption } from '../types';
 import { ABILITIES, type AbilityId, applyModifier, triggerAbility, useBattleHud } from '../battle/battleSim';
 import { battleColors, simRef } from '../battle/BattleView';
+import { beckon, changeView } from '../battle/leadership';
 import { battleDeployment } from '../battle/deployment';
 import { DeploymentMap } from '../battle/DeploymentMap';
 import { RussianEmpireOverlay } from '../russia/RussianEmpireOverlay';
@@ -447,6 +448,7 @@ function BattleOverlay() {
                 </div>
             </details>}
 
+            {hud.ground && <Peril hurt={hud.hurt} />}
             {!hud.intro && !hud.event && !outcome && <AbilityBar era={era} icons={icons} />}
 
             {hud.intro && stage !== 'brief' && chapter && (
@@ -552,9 +554,42 @@ function orderStyle(era: BattleEra | undefined, orders?: OrderSet) {
     return { era: '', icons: ABILITY_ICONS };
 }
 
+/** Dirt and dark at the edges of the picture, closing in as the danger does. */
+function Peril({ hurt }: { hurt: number }) {
+    return <div className="mv-peril" aria-hidden="true" style={{ opacity: Math.min(1, hurt * 1.25) }}><i style={{ opacity: hurt > .45 ? 1 : 0 }} /></div>;
+}
+
+/** One button and the V key: down to the men, and back up the hill. */
+function ViewSwitch() {
+    const { t } = useTranslation('components-experience');
+    const { ground, tended, follow } = useBattleHud();
+    useEffect(() => {
+        const onKey = (event: KeyboardEvent) => {
+            if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+            if (event.code === 'KeyV') changeView();
+            if (event.code === 'KeyF') beckon();
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, []);
+    return <>
+        {!ground && tended > 0 && <p className="mv-order-feedback" role="status">{t('battle.ground.carried')}</p>}
+        {ground && <Coach topic="field"/>}
+        <div className="mv-view-switch">
+            {ground && <button type="button" className="mv-interact" aria-keyshortcuts="F" data-next={follow < 0} onClick={beckon}>
+                <kbd>F</kbd>{t(follow < 0 ? 'battle.ground.follow' : 'battle.ground.stay')}
+            </button>}
+            <button type="button" className="mv-interact" aria-keyshortcuts="V" disabled={!ground && tended > 0} onClick={changeView}>
+                <kbd>V</kbd>{t(ground ? 'battle.ground.hill' : 'battle.ground.join')}
+                {!ground && tended > 0 && <span className="mv-order-meta">{t('battle.cooldown', { seconds: tended })}</span>}
+            </button>
+        </div>
+    </>;
+}
+
 function AbilityBar({ era, icons }: { era: string; icons: Record<AbilityId, string> }) {
     const { t } = useTranslation('components-experience');
-    const { abilityCooldowns, abilityActive, targeting, aim, order, tactic } = useBattleHud();
+    const { abilityCooldowns, abilityActive, targeting, aim, order, tactic, ground } = useBattleHud();
 
     const cancel = () => useBattleHud.setState({ targeting: null, aim: null });
     const fire = (id: AbilityId, target?: { x: number; z: number }) => {
@@ -598,7 +633,7 @@ function AbilityBar({ era, icons }: { era: string; icons: Record<AbilityId, stri
         && (unit.x - aim.x) ** 2 + (unit.z - aim.z) ** 2 < 13 ** 2) ? 'enemyInRange' : 'emptyTarget';
 
     return (
-        <div className="mv-order-dock">
+        <div className="mv-order-dock" data-ground={ground}>
             {targeting ? (
                 <div className="mv-panel mv-target">
                     <p role="status">{t(aim ? `battle.${targetingStatus}` : 'battle.aim')}</p>
@@ -613,7 +648,8 @@ function AbilityBar({ era, icons }: { era: string; icons: Record<AbilityId, stri
                     {(order || tactic) && <p className="mv-order-feedback" role="status">
                         {order ? t('battle.order_sent', { order: t(`battle.abilities.${era}${order}.label`) }) : tactic}
                     </p>}
-                    <Coach topic="orders"/>
+                    {!ground && <Coach topic="orders"/>}
+                    <ViewSwitch />
                     <div className="mv-orders">
                         {ABILITY_ORDER.map((id) => {
                             const cd = abilityCooldowns[id];
