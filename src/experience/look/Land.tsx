@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import type { EnvironmentId } from '../types';
-import { SITES } from './places';
+import { siteOf } from './places';
+import { useStreetBeat } from '../walk/streets';
 import { blockMesh, facade, SCALE, type Block } from './city';
 import { Wood, type Planted } from './Wood';
 import { RIME, type Species } from './foliage';
@@ -140,7 +141,7 @@ export function Land({ environment, base, variant, winter = false, night = false
     /** Lowers the middle, for a scene that brings its own ground. */
     sunk?: number;
 }) {
-    const site = SITES[environment];
+    const site = siteOf(environment, useStreetBeat()?.id);
     const { lift = 0, turn = 0, clear = 150, tint = .8, woods = 0, city } = site ?? {};
     const ground = useGround(site?.place);
     const blocks = useBlocks(city ? site?.place : undefined);

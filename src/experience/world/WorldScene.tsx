@@ -27,6 +27,7 @@ import { Breeze, Wood, type Planted } from '../look/Wood';
 import { Building } from './Building';
 import { passName } from './textures';
 import { buildCastle, buildCrag, buildSteppeCitadel, buildWallPass, CASTLE_STONE, MUD_BRICK, WALL_BRICK } from './strongholds';
+import { Strait } from './timur/Strait';
 import { BasinRim, OtrarShelter, SamarkandDetails, SetPieces, TimurCourt, TimurFigure, TimurSet } from './samarkandDetails';
 import { BazaarCrowd, TimurColumn } from './TimurCrowds';
 import { Cast } from './HeroCharacter';
@@ -1158,82 +1159,11 @@ export function GreatWallField({ victory = false, retreat = false }: { victory?:
 const castle = () => buildCastle(false), fallenCastle = () => buildCastle(true);
 const steppeCitadel = () => buildSteppeCitadel(false), fallenSteppeCitadel = () => buildSteppeCitadel(true);
 
-function makeCoast() {
-    const set = new SetPieces();
-    const rand = mulberry32(105);
-    const shore = new THREE.PlaneGeometry(1, 1, 12, 38).rotateX(-Math.PI / 2);
-    const points = shore.attributes.position;
-    for (let i = 0; i < points.count; i++) {
-        const z = points.getZ(i) * 315 - 24;
-        const u = points.getX(i) + 0.5;
-        const west = 50 + Math.sin(z * 0.056) * 10;
-        const east = 128 + Math.sin(z * 0.035 - 0.7) * 22;
-        points.setXYZ(i, THREE.MathUtils.lerp(west, east, u), 0.085, z);
-    }
-    shore.computeVertexNormals();
-    set.add('#54808a', shore, [0, 0, 0]);
-    for (let i = 0; i < 130; i++) {
-        const z = rand() * 296 - 166;
-        const a = 51 + Math.sin(z * 0.056) * 10;
-        const e = 128 + Math.sin(z * 0.035 - 0.7) * 22;
-        const x = a + 2 + rand() * (e - a - 8);
-        set.box(i % 4 === 0 ? '#91aca8' : '#658b93', [2 + rand() * 7.5, 0.025, 0.17 + rand() * 0.2], [x, 0.105, z], [0, 0.055, 0]);
-        if (i % 2 === 0) {
-            const side = i % 4 === 0 ? a - 3 : e + 5;
-            set.add('#9e8c6f', new THREE.DodecahedronGeometry(1, 0), [side, 0, z], [0, i, 0],
-                [1.6 + rand() * 4.8, 0.5 + rand() * 1.3, 1.1 + rand() * 1.7]);
-        }
-    }
-    for (const p of [[139, 4, -56], [153, 4, -91], [155, 5, -128]] as Vec3[]) {
-        set.add('#968b78', new THREE.DodecahedronGeometry(1, 0), p, [0, 0.45, 0.12], [19, 7 + rand() * 7, 25]);
-    }
-    return set.finish();
-}
-
 const steppeTrees = (() => {
     const rand = mulberry32(224);
     return [[-46, 5], [-37, -40], [39, -23], [18, 53], [-38, 74], [38, -90]].flatMap(([cx, cz]) => Array.from({ length: 6 }, (): Planted => (
         { at: [cx + (rand() - 0.5) * 12, 0, cz + (rand() - 0.5) * 11], tall: 6 + rand() * 6, species: rand() < .6 ? 'poplar' : 'oak', leaf: '#6f7f4c' })));
 })();
-
-function makeSailboat() {
-    const set = new SetPieces();
-    set.orb('#6a4640', [1.17, 0.67, 4.01], [0, 0.46, 0]);
-    set.orb('#947959', [1.02, 0.31, 3.69], [0, 0.92, 0]);
-    set.rod('#674c41', [0, 0.89, 0], [0, 6.1, 0], 0.11);
-    set.rod('#674c41', [0, 3.2, -2.1], [0, 5.6, 2.03], 0.085);
-    const sail = new THREE.BufferGeometry();
-    sail.setAttribute('position', new THREE.Float32BufferAttribute([
-        0, 3.2, -2.1, 0.55, 1.2, -1.27, 0.66, 3.96, 0.14,
-        0, 3.2, -2.1, 0.66, 3.96, 0.14, 0, 5.6, 2.03,
-        0.66, 3.96, 0.14, 0.55, 1.2, -1.27, 0.17, 2.72, 2.09,
-        0.66, 3.96, 0.14, 0.17, 2.72, 2.09, 0, 5.6, 2.03,
-    ], 3));
-    sail.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(24), 2));
-    sail.computeVertexNormals();
-    set.add('#e3cf9e', sail, [0, 0, 0]);
-    set.rod('#897057', [0, 5.62, 2], [0, 1.02, 3.29], 0.035);
-    set.rod('#897057', [0, 3.2, -2.1], [0, 0.99, -3.25], 0.035);
-    return set.finish();
-}
-
-function StraitBoats() {
-    const group = useRef<THREE.Group>(null);
-    useFrame(({ clock }) => {
-        group.current?.children.forEach((boat, i) => {
-            const t = clock.elapsedTime;
-            boat.position.x = 66 + i * 9.3 + Math.sin(t * 0.18 + i) * 2.4;
-            boat.position.y = 0.11 + Math.sin(t * 1.24 + i * 0.7) * 0.13;
-            boat.rotation.x = Math.sin(t * 1.24 + i * 0.9) * 0.029;
-        });
-    });
-    return <group ref={group}>
-        {[0, 1, 2, 3, 4].map(i => <group key={i} position={[66 + i * 9.3, 0.11, -42 - i * 11.5]}
-            rotation={[0, 1.04 + i * 0.11, 0]} scale={1 + (i % 2) * 0.32}>
-            <TimurSet build={makeSailboat} />
-        </group>)}
-    </group>;
-}
 
 function Crag({ colour }: { colour: string }) {
     const rock = useMemo(buildCrag, []);
@@ -1255,13 +1185,11 @@ export function AnatoliaField({ id }: { id: string }) {
             <Building build={build} at={[0, 0, -62]} courses={steppe ? MUD_BRICK : CASTLE_STONE} />
             <Banner position={[-8.9, 19.6, -43.6]} height={6} color={broken ? '#94465c' : steppe ? '#746091' : '#477459'} />
         </group>
-        {!steppe && <TimurSet build={makeCoast} />}
+        {!steppe && <Strait ships={broken || id === 'gates-battle'} />}
         <Wood trees={steppeTrees} />
         {id === 'west-march' && <TimurColumn coastal />}
         {id === 'west-defeat' && <><TimurColumn retreat coastal /><AbandonedRoad position={[-11, 0, 22]} /></>}
-        {broken && !steppe && <StraitBoats />}
         {broken && steppe && <><AbandonedRoad position={[0, 0, -26]} /><TimurColumn coastal /></>}
-        {id === 'gates-battle' && <StraitBoats />}
         {battle && <Tents position={[-65, 0, 54]} count={4} color="#b8a590" />}
         <Particles count={105} color="#dcc18d" size={0.18} />
     </group>;

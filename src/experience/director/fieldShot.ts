@@ -4,19 +4,22 @@ import type { BattleDeployment } from '../types';
 
 export const fieldFov = (aspect: number) => aspect < .85 ? 60 : 38;
 
+/** Turned away from the usual side of the field, and raised above the usual height, in radians. */
+export interface Vantage { turn: number; rise: number }
+
 /** Fit both lines in perspective, including the near corners. Solve each
  * edge of the safe rectangle for the minimum camera distance. Only called
  * at the line sampling cadence, never per soldier per animation frame. */
-export function fieldShot(field: BattleDeployment, aspect: number, decision: boolean, sim?: BattleState) {
+export function fieldShot(field: BattleDeployment, aspect: number, decision: boolean, sim?: BattleState, vantage?: Vantage) {
     const [px, pz] = field.player.at, [ex, ez] = field.enemy.at;
     const narrow = aspect < .85;
     const coast = field.objective.terrain === 'beach';
     const street = ['bastille', 'odeon', 'sa', 'bendler', 'coup', 'convoy'].includes(sim?.config.id ?? '');
     // Look along the surf at first, then rise and turn toward the bluff.
     const landing = Math.min(1, (sim?.time ?? 0) / 17);
-    const turn = Math.atan2(px - ex, pz - ez) + (narrow ? .08 : street ? .78 : coast ? 1.48 - landing * .47 : -1.24);
-    const pitch = narrow ? .83 : street ? .48 : sim?.config.id === 'valmy' ? .51
-        : coast ? .35 + landing * .125 : decision ? .31 : .355;
+    const turn = Math.atan2(px - ex, pz - ez) + (narrow ? .08 : street ? .78 : coast ? 1.48 - landing * .47 : -1.24) + (vantage?.turn ?? 0);
+    const pitch = (narrow ? .83 : street ? .48 : sim?.config.id === 'valmy' ? .51
+        : coast ? .35 + landing * .125 : decision ? .31 : .355) + (vantage?.rise ?? 0);
     const back = new Vector3(Math.sin(turn) * Math.cos(pitch), Math.sin(pitch), Math.cos(turn) * Math.cos(pitch));
     const right = new Vector3(Math.cos(turn), 0, -Math.sin(turn));
     const up = back.clone().cross(right);

@@ -19,7 +19,7 @@ interface Site {
     woods?: number;
 }
 
-export const SITES: Partial<Record<EnvironmentId, Site>> = {
+const SITES: Partial<Record<EnvironmentId, Site>> = {
     'samarkand-day': { place: 'samarkand', lift: 2.2, city: 'mud', clear: 150, woods: 12 },
     'samarkand-dusk': { place: 'samarkand', lift: 2.2, city: 'mud', clear: 150, woods: 12 },
     'winter-march': { place: 'otrar', lift: 2.5, woods: 4 },
@@ -79,3 +79,9 @@ export const SITES: Partial<Record<EnvironmentId, Site>> = {
     'ai-city': { place: 'washington', lift: 1.2, city: 'tower', clear: 170, woods: 18 },
     'earth-2100': { place: 'lagos', lift: 1.2, city: 'tower', clear: 180, woods: 26 },
 };
+
+/** The checkpoint on the motorway to Berlin stands in open country, not in the city. */
+const MOTORWAY: Site = { place: 'marne', lift: 1.3, woods: 60 };
+
+export const siteOf = (environment: EnvironmentId, beat?: string): Site | undefined =>
+    environment === 'berlin-1948' && beat?.startsWith('convoy-') ? MOTORWAY : SITES[environment];
