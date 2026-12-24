@@ -42,6 +42,7 @@ import { DeckLife } from './ww2/FlightDeck';
 import { Staff } from './ww2/Staff';
 import { Yard } from './ww2/Yard';
 import { BlitzNight } from './ww2/BlitzNight';
+import { DiveBombers } from './ww2/Ablaze';
 import { MunichCrisis } from './ww2/Westminster1938';
 import { DesertByDay } from './ww2/Alamein';
 import { buildBurntTank, buildLorry } from './ww2/army';
@@ -383,8 +384,7 @@ export function Midway1942() {
                     <PacificCarrier position={[0, 0, 155]} rotation={-.29} burning />
                     <PacificCarrier position={[-125, 0, 214]} rotation={-.38} burning />
                     <PacificCarrier position={[151, 0, 240]} rotation={-.21} burning />
-                    <Warplane radius={64} height={36} speed={.32} phase={1.7} color="#78858b" center={[8, 100]} />
-                    <Warplane radius={80} height={47} speed={.34} phase={1.45} color="#647981" center={[0, 124]} />
+                    <DiveBombers />
                     <Warship position={[-67, 0, 98]} rotation={.1} length={39} />
                 </>
             ) : (
