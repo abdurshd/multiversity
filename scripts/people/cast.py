@@ -127,7 +127,7 @@ HEROES = {
     'neithardt': dict(avatar='Male_Adult_14', garment='robe', beard=dict(style='goatee', color='#8f887c'), sash=False, materials=dict(cloth='#17181b', trim='#e9e4d6', sash='#17181b')),
     'reporter': dict(avatar='Male_Adult_07', garment='labcoat', shell=True, vest=.06, hat='fedora', dye={'thigh+calf': '#3d3329'}, held=['book'], materials=dict(cloth='#5a4a3a', hat='#4a3d30', hat2='#2b231b')),
     'layjudge': dict(avatar='Business_Male_04', garment='frock', cravat='bow', **uniform('#2f3136'), materials=dict(cloth='#2f3136', linen='#e9e4d8')),
-    'hindenburg': dict(avatar='Business_Male_07', garment='frock', shell=True, vest=.07, cravat=True, hair=dict(offset=.005), beard=dict(style='moustache', color='#cfcac0'), dye={'torso': '#e8e3d7', 'thigh+calf': '#2a2b2e'}, materials=dict(cloth='#2d2f33', linen='#efe9dd', hair='#cfcac0')),
+    'hindenburg': dict(avatar='Business_Male_07', garment='frock', shell=True, vest=.07, cravat=True, hair=dict(offset=.0025), beard=dict(style='moustache', color='#cfcac0'), dye={'torso': '#e8e3d7', 'thigh+calf': '#2a2b2e'}, materials=dict(cloth='#2d2f33', linen='#efe9dd', hair='#8d887e')),
     'papen': dict(avatar='Male_Adult_03', garment='frock', cravat='bow', beard=dict(style='moustache', color='#7d766b'), **suit('#33302d', '#4a4640'), materials=dict(cloth='#33302d', linen='#d9d3c6')),
     'schleicher': dict(avatar='Pilot_Male_02', garment='tunic', stand=True, cap=.055, hat='peaked-cap', boots='#171412', **uniform('#62664f', '#55594a'), materials=dict(cloth='#62664f', hat='#5d6150', hat2='#33402f', trim='#33402f')),
     'stresemann': dict(avatar='Business_Male_04', garment='frock', cravat='bow', **uniform('#26272b', '#3a3b40'), materials=dict(cloth='#26272b', linen='#8c8f98')),

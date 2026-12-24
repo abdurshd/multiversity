@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import type { EnvironmentId } from '../types';
 import { siteOf } from './places';
 import { useStreetBeat } from '../walk/streets';
+import { useSkyMood } from './skyMood';
 import { blockMesh, facade, SCALE, type Block } from './city';
 import { Wood, type Planted } from './Wood';
 import { RIME, type Species } from './foliage';
@@ -149,13 +150,17 @@ export function Land({ environment, base, variant, winter = false, night = false
     const geometry = useMemo(() => groundMesh(map, base, variant, winter, lift ? tint : 0, clear, !!ground, sunk), [map, base, variant, winter, tint, clear, ground, lift, sunk]);
     useEffect(() => () => geometry.dispose(), [geometry]);
 
+    const burnt = useSkyMood(s => !!s.mood?.burnt);
     const outskirts = useMemo(() => {
         if (!blocks || !city || !ground) return null;
-        const mesh = new THREE.Mesh(blockMesh(blocks, map, city, turn, clear, fine ? 2600 : 900), facade(city, night ? .42 : 0));
+        // stumps of different heights are left of a burnt city
+        const standing = burnt ? blocks.map((b, i) => ({ ...b, height: 5 + (i * 37 % 23) ** 1.35 * (i % 5 ? .4 : 1) })) : blocks;
+        const mesh = new THREE.Mesh(blockMesh(standing, map, city, turn, clear, fine ? 2600 : 900), facade(city, night ? .42 : 0));
+        if (burnt) mesh.material.color.set('#4d4038');
         mesh.castShadow = fine;
         mesh.receiveShadow = true;
         return mesh;
-    }, [blocks, city, map, ground, turn, clear, night, fine]);
+    }, [blocks, city, map, ground, turn, clear, night, fine, burnt]);
     useEffect(() => () => { outskirts?.geometry.dispose(); (outskirts?.material as THREE.Material | undefined)?.dispose(); }, [outskirts]);
 
     const trees = useMemo<Planted[]>(() => {

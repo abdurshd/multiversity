@@ -22,7 +22,7 @@ const SHEETS: Spot[] = [at(-.2, -5.2), at(3.2, -3.2, .3), at(12.6, -9.2, .1, SID
 const PHONES: Spot[] = [at(2.6, -5.8, .3), at(-2.9, -5.9, -.2)], WATER: Spot[] = [at(5.4, -2.8, .6)], MACHINE: Spot[] = [at(14.6, -9.5, Math.PI, SIDE)], LAMP: Spot[] = [at(17.2, -10.2, 0, SIDE)];
 const CLERK: Place[] = [{ at: [14.6, .2, -11.7] }];
 const GARDEN: Planted[] = [[-26, -46, 22], [-13, -40, 19], [-4, -64, 24], [9, -48, 21], [21, -42, 20], [34, -58, 25], [-40, -60, 25], [2, -76, 26]].map(([x, z, tall]) => ({ at: [x, 0, z], tall, species: 'bare' }));
-const STREET: House[] = [-3, -2, -1, 0, 1, 2, 3].map(i => ({ at: [i * 6.2, 0, -26], wide: 6.1, deep: 3, floors: 2 + Math.abs(i) % 2, wall: ['#b9ad94', '#a79f8f', '#c4b8a0'][(i + 3) % 3], roof: '#c9d0d4', seed: i + 12 }));
+const STREET: House[] = [-3, -2, -1, 0, 1, 2, 3].map(i => ({ at: [i * 9.4, 0, -58], wide: 9.2, deep: 5, floors: 1 + Math.abs(i) % 2, wall: ['#b9ad94', '#a79f8f', '#c4b8a0'][(i + 3) % 3], roof: '#c9d0d4', seed: i + 12 }));
 
 export function StudyDay() {
     return <>
@@ -35,7 +35,7 @@ export function StudyDay() {
         <pointLight position={[17.2, SIDE + 2.2, -9.9]} intensity={22} distance={18} color="#ffd59a" />
         <mesh position={[0, .12, -66]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[190, 100]} /><meshStandardMaterial color="#e3e9ee" roughness={.95} /></mesh>
         <Wood trees={GARDEN} shadow />
-        <Houses list={STREET} metre={3.6} lit={.3} />
+        <Houses list={STREET} metre={2} lit={.3} />
         <group position={[0, 0, -58]}><Particles count={620} area={78} height={32} color="#f4f7fa" size={.42} speed={.8} snow /></group>
     </>;
 }

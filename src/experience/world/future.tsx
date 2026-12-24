@@ -298,7 +298,7 @@ export function Earth2100() {
                 <Crowd spots={[{ at: [-26, 0, -8], count: 30, spread: 6, facing: Math.PI }, { at: [26, 0, -8], count: 30, spread: 6, facing: Math.PI }]} palette={citizens} seed={117} march={1.6} />
             </>}
             {silent && <>
-                <Mood top="#3b2f36" horizon="#a8704e" sun="#ffae78" cover={.78} />
+                <Mood top="#3b2f36" horizon="#a8704e" sun="#ffae78" cover={.78} burnt />
                 <MushroomCloud at={[-160, 0, -460]} size={1.3} />
                 <MushroomCloud at={[140, 0, -560]} size={1.1} delay={3} />
                 <SmokeColumn at={[-70, 60, -30]} height={50} color="#2e2a28" />
