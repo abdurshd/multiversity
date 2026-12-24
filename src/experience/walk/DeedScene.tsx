@@ -31,7 +31,19 @@ export function Thing({ id, held = false }: { id: ThingId; held?: boolean }) {
     return <group position-y={held ? -hands : 0}>
         <Model build={build} roughness={roughness} metalness={metalness} grain="none" />
         {steam && <Steam at={[0, .34, 0]} wide={.2} high={.55} />}
+        {id === 'stretcher' && <Casualty carried={held} />}
     </group>;
+}
+
+/** The wounded man on the litter, and the comrade who takes the front end once somebody has the other. */
+function Casualty({ carried }: { carried: boolean }) {
+    const gait = useRef({ speed: 0 });
+    useFrame(() => { gait.current.speed = carried ? walker.pace * 2.2 : 0; });
+    return <>
+        <group position={[0, .95, 2.12]} rotation={[-Math.PI / 2, 0, 0]}><Person model="c-civilwar-b" clip="breathe" /></group>
+        <mesh position={[0, .97, 1.62]} scale={[.28, .13, .62]} castShadow><sphereGeometry args={[1, 20, 12]} /><meshStandardMaterial color="#6d6a5f" roughness={1} /></mesh>
+        <Person model="c-civilwar" position={[0, 0, 2.72]} rotation={carried ? 0 : Math.PI} gait={gait} clip={carried ? 'breathe' : 'look'} />
+    </>;
 }
 
 /** A pool of light on the ground that breathes, in the colour of the player's own path. */

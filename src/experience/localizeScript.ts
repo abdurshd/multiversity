@@ -137,6 +137,7 @@ export function localizeScript(script: ExperienceScript, t: TFunction): Experien
                     prompt: tr(`${base}.prompt`, beat.prompt),
                     hotspots: beat.hotspots.map((h) => localizeHotspot(h, beat.id)),
                     ...(beat.deeds && { deeds: beat.deeds.map((d) => localizeDeed(d, beat.id)) }),
+                    ...(beat.murmurs && { murmurs: beat.murmurs.map((m) => ({ ...m, line: tr(`${base}.murmurs.${m.id}`, m.line) })) }),
                 };
             case 'choice':
                 return {

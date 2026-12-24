@@ -40,6 +40,18 @@
     },
     "explore-sarajevo": {
       "prompt": "The motorcade has stopped at the wrong turn. Look around the quay or speak to the Archduke.",
+      "deeds": {
+        "route": {
+          "verb": "Take the route sheet",
+          "give": "Show the officer",
+          "name": "Officer of the escort",
+          "reply": "Straight on along the quay? So the General did change the route. And nobody told the drivers. Nobody!"
+        }
+      },
+      "murmurs": {
+        "bomb": "A bomb this morning, and now he comes back the same way. Who is in charge here?",
+        "waved": "She waved at my little girl! The Duchess herself!"
+      },
       "hotspots": {
         "bridge": {
           "label": "The Latin Bridge",
@@ -132,6 +144,10 @@
     },
     "explore-berlin": {
       "prompt": "Look around Berlin, then hear the Kaiser’s answer to Austria.",
+      "murmurs": {
+        "leaves": "Home before the leaves fall. That is what everyone says.",
+        "karl": "My Karl has gone to sign up. He is seventeen, and he told them twenty."
+      },
       "hotspots": {
         "palace": {
           "label": "The City Palace",
@@ -208,6 +224,10 @@
     },
     "explore-marne": {
       "prompt": "Survey the Marne valley, then meet the high command to choose a route around Paris.",
+      "murmurs": {
+        "opera": "For twenty years I have driven people to the opera. Tonight I drive the infantry.",
+        "five": "Five of us to a cab, and the meter is running!"
+      },
       "hotspots": {
         "eiffel": {
           "label": "Paris",
@@ -818,6 +838,9 @@
     },
     "1": {
       "text": "The treasury settled the meters of the Marne cabs: about seventy thousand francs in all. One driver never sent in his bill. He said he had come too late."
+    },
+    "2": {
+      "text": "The sheet with the right route lay in a police file in Sarajevo. Someone had written on it: found on the quay, too late."
     }
   }
 }

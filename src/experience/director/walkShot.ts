@@ -1,41 +1,39 @@
 import { Vector3 } from 'three';
-import { closeness } from '../walk/streets';
-import type { EnvironmentId, ExploreBeat, Vec3, WalkZone } from '../types';
+import { metreOf } from '../walk/streets';
+import type { EnvironmentId, ExploreBeat, WalkZone } from '../types';
 
-// Camera and aim relative to the arriving player, in world axes. The quay
-// faces back across the road from the bridge. Westminster looks diagonally
-// along the square so the clock tower keeps its full silhouette.
-const streets: Partial<Record<EnvironmentId, [Vec3, Vec3, number]>> = {
-    'sarajevo-1914': [[5, 8.5, -22], [-.8, 5, 0], 52],
-    'london-1940': [[-12, 4, 21], [0, 8.3, 0], 71],
-    springfield: [[0, 10, 28], [0, 5.8, 0], 54],
-    'paris-1789': [[0, 10, 26], [0, 5.7, 0], 54],
-    'seoul-1945': [[1, 10, 28], [-1, 6, 0], 54],
-    'samarkand-day': [[2, 6.4, 13], [0, 2.7, 0], 55],
-    'senate-1825': [[0, 9, 23], [0, 5.6, 0], 55],
-    'senate-1825-dusk': [[0, 9, 23], [0, 5.6, 0], 55],
-    philadelphia: [[0, 12, 22], [0, 5, 0], 55],
-    'berlin-1948': [[0, 12, 20], [0, 5, 0], 55],
-    'berlin-1914': [[0, 9, 25], [0, 6.6, 0], 56],
-    'marne-1914': [[7, 9, 24], [0, 5.4, 0], 56],
-    'western-front': [[-4, 10, 24], [0, 4.4, 0], 56],
-    'midway-1942': [[-3, 9.5, 24], [0, 5, 0], 56],
-    'b59-1962': [[0, 8.7, 13.4], [0, 6.2, 0], 64],
-    'burgerbrau-1939': [[0, 9.6, 20], [0, 5.8, 0], 56],
-    gettysburg: [[9, 9.5, 22], [0, 5, 0], 56],
+// Where the lens waits, seen from the arriving player in world axes: only the side matters, the distance is the same everywhere.
+// The quay faces back across the road from the bridge. Westminster looks diagonally along the square and a little upward,
+// so the clock tower keeps its full silhouette.
+const streets: Partial<Record<EnvironmentId, { from: [number, number]; up?: number; back?: number; rise?: number; fov?: number }>> = {
+    'sarajevo-1914': { from: [5, -22] },
+    'london-1940': { from: [-12, 21], up: 2.5, back: 7, rise: -.75, fov: 66 },
+    'samarkand-day': { from: [2, 13] },
+    'marne-1914': { from: [7, 24] },
+    'western-front': { from: [-4, 24] },
+    'midway-1942': { from: [-3, 24] },
+    gettysburg: { from: [9, 22] },
+    'b59-1962': { from: [0, 1], up: 1.36, back: 2.94, rise: .55, fov: 64 },
+    'burgerbrau-1939': { from: [0, 1], up: 1.4, back: 4.6, rise: .8 },
+    'incheon-1950': { from: [2, 24], back: 5.4 },
+    ...Object.fromEntries((['springfield', 'paris-1789', 'seoul-1945', 'senate-1825', 'senate-1825-dusk', 'philadelphia', 'berlin-1948', 'berlin-1914'] as const).map(place => [place, { from: [0, 1] }])),
 };
+/** A lens at the walker's shoulder: metres behind him, above the point it looks at, and that point's height above the ground. */
+const BACK = 6, RISE = .72, LOOK = 1.72;
 
 export function walkShot(beat: ExploreBeat, zone: WalkZone, portrait: boolean, interior: boolean) {
     const start = new Vector3(...beat.camera.position);
     const look = new Vector3(...beat.camera.target);
     const street = streets[beat.environment];
-    const near = closeness(beat.environment);
-    const aim = (street ? new Vector3(...street[1]) : new Vector3(0, 5.5, 0)).multiplyScalar(near);
+    const metre = metreOf(zone.player, beat.environment);
+    const aim = new Vector3(0, (interior ? Math.min(5.5 / metre, 2.1) : street?.up ?? LOOK) * metre, 0);
     const target = new Vector3(...zone.start).add(aim);
-    const boom = street ? new Vector3(...street[0]).multiplyScalar(near).sub(aim)
-        : start.clone().sub(look).setLength(interior ? (portrait ? 25 : 21) : (portrait ? 30 : 27) * near);
-    if (!street) boom.y = Math.max(boom.y, interior ? 7.5 : 8.8 * near);
+    const boom = street ? new Vector3(street.from[0], 0, street.from[1]) : start.clone().sub(look);
+    if (interior) {
+        boom.setLength(Math.min(portrait ? 25 : 21, metre * 8.5));
+        boom.y = Math.max(boom.y, Math.min(7.5, metre * 2.4));
+    } else boom.setY(0).setLength((street?.back ?? BACK) * metre * (portrait ? 1.15 : 1)).setY((street?.rise ?? RISE) * metre);
     const lens = portrait ? 65 : 50;
-    return { start, look, lens, boom, aim, position: target.clone().add(boom), target,
-        fov: portrait ? (beat.environment==='london-1940'?74:66) : street?.[2] ?? lens };
+    return { start, look, lens, boom, aim, metre, position: target.clone().add(boom), target,
+        fov: portrait ? (beat.environment === 'london-1940' ? 74 : 66) : street?.fov ?? (interior ? lens : 55) };
 }

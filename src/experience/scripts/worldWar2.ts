@@ -479,6 +479,7 @@ export const worldWar2Script: ExperienceScript = {
     memories: [
         { when: 'omaha-boat-early', text: 'The coxswain made nine trips that day. He never found out how many of the first thirty came home.' },
         { when: 'omaha-boat-late', text: 'Years later, two men from the same landing craft met by chance at a railway station. What both of them remembered was how young the boy at the wheel had been.' },
+        { when: 'raised-sandbags', text: 'The sandbags before Parliament rotted in their first winter and were filled again. One warden always claimed that the lowest row had been laid by a passer-by.' },
     ],
 
     characters: {
@@ -536,6 +537,18 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'london-1940',
             prompt: 'Look around Westminster. Speak to Churchill when you’re ready for Munich.',
             camera: { position: [36, 26, 115], target: [22, 19, -23] },
+            deeds: [
+                {
+                    id: 'sandbag', at: [11.4, 1.21, 12], verb: 'Pick up a sandbag',
+                    carry: { thing: 'sandbag', to: [9, 0.16, -8.6], verb: 'Add it to the wall' },
+                    flag: 'raised-sandbags', name: 'Air-raid warden',
+                    reply: 'Filled in Hyde Park this morning, where they are digging the trenches. If the bombers come, this door will hold a little longer than the rest.',
+                },
+            ],
+            murmurs: [
+                { id: 'somme', kind: 'suit-hat', at: [21.4, 0.16, 14.6], facing: -0.8, clip: 'wait', tint: '#4a4d55', line: 'I still have my helmet from the Somme. I hoped my boy would never ask for it.' },
+                { id: 'masks', kind: 'coat-woman', at: [1.6, 0.16, 9], facing: 0.7, clip: 'wait', tint: '#6a4f58', line: 'We tried on our gas masks last night. They had none small enough for the baby.' },
+            ],
             hotspots: [
                 {
                     id: 'commons',

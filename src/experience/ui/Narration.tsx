@@ -9,6 +9,7 @@ import { Coach } from './Coach';
 import { useLesson } from '../tutorial';
 import { sound } from '../audio/sound';
 import { useWalkHud, walkTo } from '../walk/walkState';
+import { Glasses } from '../walk/Glasses';
 import { beginWork, stopWork, takeUp, useDeeds, work, type Act } from '../walk/deeds';
 
 /** "MUNICH · 9 NOVEMBER 1923": shown for a few seconds whenever the story moves somewhere new. */
@@ -147,6 +148,7 @@ export function WalkExplore() {
                 <span className="mv-objective">{explore.prompt}</span>
                 <span aria-hidden="true">{expanded?'▲':'▼'}</span>
             </button>
+            {hotspot?.glasses && <Glasses />}
             {!hotspot && <Answer raised={!!(act || near)} />}
             {!hotspot && act && <div className="mv-interact-dock"><ActButton key={act.verb} act={act} /></div>}
             {!hotspot && !near && !act && !told && <Coach topic="walk"/>}

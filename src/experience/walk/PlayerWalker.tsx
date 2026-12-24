@@ -4,13 +4,17 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useExperience } from '../store';
-import { groundOf, sound } from '../audio/sound';
+import { sound } from '../audio/sound';
+import { groundUnder } from './ground';
 import { finishLesson } from '../tutorial';
 import { openUp, surveyStreet, walled } from './clearance';
 import { walkAround, walkRoute } from './route';
 import { closeness, figureScale, streets } from './streets';
 import { actKey, actNear, beginWork, emptyHands, openActs, outcome, stopWork, useDeeds, work } from './deeds';
 import { DeedPlaces, Thing } from './DeedScene';
+import { Errands } from './Errands';
+import { Murmurs } from './Murmurs';
+import { StreetLife } from './StreetLife';
 import { THINGS } from './things';
 import type { Grip } from '../people/arms';
 import type { CharacterDef, ExploreBeat, FieldPoint } from '../types';
@@ -143,7 +147,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 if (planned.current !== goal) {
                     planned.current = goal;
                     const here: FieldPoint = [position.x, position.z], there: FieldPoint = [goal.x, goal.z];
-                    const reach = walker.goalHotspot ? REACH - .4 : walker.goalAct ? Math.max(1.3, metre * .95) : .4;
+                    const reach = walker.goalHotspot ? (zone.reach ?? REACH - .4) : walker.goalAct ? Math.max(1.3, metre * .95) : .4;
                     const around = plan && walkAround(zone, here, there, reach, (x, z) => walled(plan, x, z));
                     if (plan && !around && import.meta.env.DEV) console.warn('No free way in', beat.id, 'to', walker.goalHotspot ?? walker.goalAct ?? there);
                     route.current = around ?? walkRoute(zone, here, there, reach);
@@ -235,7 +239,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
             const metre = 2.84 * near, jog = g.speed > 7 * near;
             if (g.stride > (jog ? 1.3 : .8) * metre) {
                 g.stride = 0;
-                sound.step(groundOf(beat.environment), g.speed / (SPRINT * near));
+                sound.step(groundUnder(beat.environment, position.x, position.z), g.speed / (SPRINT * near));
             }
             if (wish && !useWalkHud.getState().moved) {
                 finishLesson('walk');
@@ -322,6 +326,9 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         <>
             <HeroCharacter def={def} model={def.id === 'witness' && beat.environment !== 'samarkand-day' ? streets[beat.environment]?.model ?? `witness-${beat.environment}` : def.id} placement={placement} scale={figureScale(def.id, beat.environment)} motion={motion} rootRef={root} nameplate={false} grip={grip} load={carrying && <Thing id={carrying} held />} />
             {beat.deeds && <DeedPlaces deeds={beat.deeds} metre={metre} floor={zone.start[1]} />}
+            {beat.deeds && <Errands deeds={beat.deeds} metre={metre} floor={zone.start[1]} />}
+            {beat.murmurs && <Murmurs murmurs={beat.murmurs} metre={metre} />}
+            <StreetLife place={beat.environment} metre={metre} floor={zone.start[1]} />
             {/* invisible floor that takes clicks and taps: go there */}
             <mesh
                 rotation={[-Math.PI / 2, 0, 0]}

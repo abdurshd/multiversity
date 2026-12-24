@@ -40,6 +40,18 @@
     },
     "explore-springfield": {
       "prompt": "Linkoln saylovda gʻolib chiqdi. Springfildni koʻzdan kechirib, janubiy shtatlarning Ittifoqdan chiqishiga qanday javob berishni hal qiling.",
+      "deeds": {
+        "telegram": {
+          "verb": "Telegrammani olish",
+          "give": "Meriga berish",
+          "name": "Meri Linkoln",
+          "reply": "Pensilvaniya bizniki! Demak, endi gap faqat Nyu-Yorkda qoldi. Janob Linkolnga ayting, qancha kech boʻlmasin, chiroqni oʻchirmay kutaman."
+        }
+      },
+      "murmurs": {
+        "ballots": "Janubdagi oʻnta shtatda uning ismi yozilgan byulleten bosilmagan ham.",
+        "cousins": "Singlim Kentukkida. U hali ozod emas, bu xabarni eshitolmaydi. Bir kuni oʻzim aytib beraman."
+      },
       "hotspots": {
         "home": {
           "label": "Linkolnlar uyi",
@@ -326,6 +338,18 @@
     },
     "explore-gettysburg": {
       "prompt": "Dala tuzilishini oʻrganing. Tosh devor Ittifoq mudofaasining tayanchi, yoʻl esa ochiq dala orqali Li turgan qirga olib boradi.",
+      "deeds": {
+        "stretcher": {
+          "verb": "Zambilni koʻtarish",
+          "give": "Yerga qoʻyish",
+          "name": "Polk jarrohi",
+          "reply": "Mana shu yerga, sekin qoʻying. Kecha kechqurundan beri dalada yotibdi. Shu oftobda yana bir soat qolsa, bekorga koʻtargan boʻlardingiz."
+        }
+      },
+      "murmurs": {
+        "water": "Suvingizni tejang. Kecha peshinga yetmay bir qultum ham qolmagandi.",
+        "quiet": "Eshityapsizmi? Jimjit. Ular jim boʻlib qolsa, menga yoqmaydi."
+      },
       "hotspots": {
         "round-top": {
           "label": "Kichik Raund-Top",
@@ -356,6 +380,18 @@
     },
     "explore-gettysburg-delayed": {
       "prompt": "Ozodlik eʼloni kechiktirildi. Ittifoqning askari kamroq, London esa urushga aralashish masalasini koʻrib chiqmoqda.",
+      "deeds": {
+        "stretcher": {
+          "verb": "Zambilni koʻtarish",
+          "give": "Yerga qoʻyish",
+          "name": "Polk jarrohi",
+          "reply": "Mana shu yerga, sekin qoʻying. Kecha kechqurundan beri dalada yotibdi. Shu oftobda yana bir soat qolsa, bekorga koʻtargan boʻlardingiz."
+        }
+      },
+      "murmurs": {
+        "water": "Suvingizni tejang. Kecha peshinga yetmay bir qultum ham qolmagandi.",
+        "quiet": "Eshityapsizmi? Jimjit. Ular jim boʻlib qolsa, menga yoqmaydi."
+      },
       "hotspots": {
         "round-top": {
           "label": "Kichik Raund-Top",
@@ -910,6 +946,14 @@
       "go": "Teatr afishasi oynaga osildi. Kechki xabar uning oʻrnini oladi.",
       "grant-escort": "Grant rejasini oʻzgartirdi. Isaak yoʻlovchilar roʻyxatidan bir ismni oʻchirdi.",
       "stay": "Vashingtonga bir quti ariza yetib bordi. Teatrdagi joylar boʻsh qoldi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Meri Linkoln Pensilvaniyadan kelgan telegrammani umrbod tortmasida saqladi. Chiroq esa Springfildda qoldi."
+    },
+    "1": {
+      "text": "Meyndagi bir fermer ikkinchi oʻgʻliga notanish odamning ismini qoʻydi. U haqda bilgani shu edi: Gettisbergda zambilning bir uchidan tutgan."
     }
   }
 }

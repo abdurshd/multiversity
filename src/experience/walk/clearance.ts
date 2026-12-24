@@ -3,7 +3,7 @@ import { InstancedMesh, Matrix4, Mesh, Vector3, type Material, type Object3D } f
 /* A coarse plan of everything solid around a street: for each square of ground, from what height to what height it is
    filled. Made once when the walk begins, so that keeping the camera out of the walls costs nothing while walking. */
 const CELL = 1.2;
-const place = new Matrix4();
+const place = new Matrix4(), stands = new Matrix4();
 const a = new Vector3(), b = new Vector3(), c = new Vector3(), ab = new Vector3(), ac = new Vector3();
 
 export interface Clearance {
@@ -14,7 +14,9 @@ export interface Clearance {
 
 function solid(node: Object3D): node is Mesh {
     const mesh = node as Mesh & { isInstancedMesh?: boolean; isSkinnedMesh?: boolean };
-    if (!mesh.isMesh || mesh.isInstancedMesh || mesh.isSkinnedMesh || mesh.userData.twin || !mesh.geometry.attributes.position) return false;
+    if (!mesh.isMesh || mesh.isSkinnedMesh || mesh.userData.twin || !mesh.geometry.attributes.position || mesh.geometry.attributes.skinIndex) return false;
+    // stalls, awnings and wagons are often drawn as many copies of one box
+    if (mesh.isInstancedMesh && (mesh.geometry.attributes.position.count > 220 || (node as InstancedMesh).count > 1600 || node.parent?.userData.wood)) return false;
     const skins = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as Material[];
     return skins.every(m => m.visible && !m.transparent && m.depthWrite);
 }
@@ -32,13 +34,16 @@ export function surveyStreet(scene: Object3D, bounds: readonly [number, number, 
         if (!node.visible) return;
         if (solid(node)) {
             const { attributes: { position }, index } = node.geometry;
-            const count = (index ? index.count : position.count) / 3;
+            const each = (index ? index.count : position.count) / 3, copies = (node as unknown as InstancedMesh).isInstancedMesh ? node as unknown as InstancedMesh : null;
+            const count = each * (copies ? copies.count : 1);
             budget -= count;
             for (let t = 0; budget > 0 && t < count; t++) {
-                const i = t * 3;
-                a.fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(node.matrixWorld);
-                b.fromBufferAttribute(position, index ? index.getX(i + 1) : i + 1).applyMatrix4(node.matrixWorld);
-                c.fromBufferAttribute(position, index ? index.getX(i + 2) : i + 2).applyMatrix4(node.matrixWorld);
+                const i = t % each * 3;
+                if (!copies) stands.copy(node.matrixWorld);
+                else if (!i) { copies.getMatrixAt(Math.floor(t / each), stands); stands.premultiply(node.matrixWorld); }
+                a.fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(stands);
+                b.fromBufferAttribute(position, index ? index.getX(i + 1) : i + 1).applyMatrix4(stands);
+                c.fromBufferAttribute(position, index ? index.getX(i + 2) : i + 2).applyMatrix4(stands);
                 const max = Math.max(a.y, b.y, c.y), min = Math.min(a.y, b.y, c.y);
                 if (max < floor + 1.4 || Math.max(a.x, b.x, c.x) < left || Math.min(a.x, b.x, c.x) > right || Math.max(a.z, b.z, c.z) < top || Math.min(a.z, b.z, c.z) > bottom) continue;
                 ab.subVectors(b, a); ac.subVectors(c, a);
@@ -55,7 +60,7 @@ export function surveyStreet(scene: Object3D, bounds: readonly [number, number, 
                     if (min < low[k]) low[k] = min;
                     if (max > high[k]) high[k] = max;
                     const y = a.y + ab.y * s + ac.y * r;
-                    if (metre && y > knee && y < chest) wall[k] = 1;
+                    if (metre && !copies && y > knee && y < chest) wall[k] = 1;
                 }
             }
         }
@@ -78,6 +83,15 @@ export function surveyStreet(scene: Object3D, bounds: readonly [number, number, 
     };
     visit(scene);
     return { left, top, wide, deep, low, high, wall };
+}
+
+const beside = new Vector3();
+/** The same for a lens that is not a point: also a little to its left and right, so that no wall or awning cuts into the picture. */
+export function clearLens(plan: Clearance, from: Vector3, to: Vector3, wide: number) {
+    const dx = to.x - from.x, dz = to.z - from.z, flat = Math.max(.001, Math.hypot(dx, dz));
+    let free = clearWay(plan, from, to);
+    for (const side of [-1, 1]) free = Math.min(free, clearWay(plan, from, beside.set(to.x - dz / flat * wide * side, to.y, to.z + dx / flat * wide * side)));
+    return free;
 }
 
 /** How much of the way from the walker's head to the lens is free, from 0 to 1. */

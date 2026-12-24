@@ -97,6 +97,10 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
     'reykjavik-1986': street('suit', '#a5483a', '#d9cfbf', [-4, 22], [-31, 34, -20, 28], {
         house: [-14, -21], press: [25, 9], sdi: [-27, 12], leaders: [.5, -11],
     }, [[-24, 22, 4.6], [-29, 7, 3.6], [21, 4, 4.4], [27, 4, 4.4], [33, 4, 4.4], [-3, -12, 1.8], [4, -12, 1.8]], 0.1, 1.4),
+    // the flag bridge of the command ship, twenty metres long and wide, thirty units above the sea
+    'incheon-1950': { ...street('fatigues', '#5c6248', '#c9b98f', [-30, 253.4], [-47, -13, 236, 262.4], {
+        wolmido: [-46.3, 240.9], 'sea-wall': [-13.7, 240.9], tides: [-22.3, 238.9], fleet: [-19.4, 259.4], macarthur: [-34.5, 239.7],
+    }, [[-34.5, 239.7, 1.7], [-22.3, 238.9, 1.7], [-46.3, 240.9, .9], [-13.7, 240.9, .9]], 30.08, .957), model: 'witness-midway-1942' },
     gettysburg: street('civil-war-general', '#2c3d5c', '#d9b45a', [26, 72], [-64, 72, 54.5, 76], {
         'round-top': [68, 60], copse: [4, 58], seminary: [36, 53], usct: [-48, 66], london: [-48, 66], ridge: [-14, 54],
     }, [[12, 60, 7], [-23, 61.5, 4.4], [-15, 61.5, 4.4], [-62, 71, 7], [-60, 60, 2.6], [-40, 60, 2.6], [30, 60, 2.6], [50, 60, 2.6], [70, 60, 2.6]], 0.05, 1.1),
@@ -122,10 +126,10 @@ export function useStreetBeat(): Beat | null {
         if (!route) return beat;
         return {
             ...beat,
-            walk: beat.environment === 'sarajevo-1914' ? { ...route.zone, facing: 0 } : route.zone,
+            walk: beat.environment === 'sarajevo-1914' ? { ...route.zone, facing: 0 } : beat.environment === 'incheon-1950' ? { ...route.zone, reach: 1.9 } : route.zone,
             hotspots: beat.hotspots.map(spot => {
                 const stop = route.stops[spot.id];
-                return stop ? { ...spot, position: [stop[0], 1, stop[1]] } : spot;
+                return stop ? { ...spot, position: [stop[0], route.zone.start[1] > 2 ? route.zone.start[1] + .4 : 1, stop[1]] } : spot;
             }),
         };
     }, [beat, overhead]);

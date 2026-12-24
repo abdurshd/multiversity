@@ -8,12 +8,9 @@ import { buildDestroyer, buildLandingCraft } from '../ships';
 import { Building } from '../Building';
 import { mason } from '../mason';
 import type { Courses } from '../masonry';
-import { Flag } from '../civilwar';
-import { groundNoise } from '../textures';
 import { Flyover } from './aircraft';
-import { PeriodFigure } from './figures';
 import { Batch, Block, DriftingSmoke, Grove, MountainChain, People, Ribbon, type Point } from './scenery';
-import { MapBoard } from './civic';
+import { CommandShip } from './McKinley';
 import { buildPort } from './port';
 
 export function HarborWater({ at: [x, y, z], width, length, cold = false }: { at: Point; width: number; length: number; cold?: boolean }) {
@@ -134,7 +131,7 @@ export function IncheonPort({ beat }: { beat: string }) {
     const landing = beat === 'landing';
     const chart = beat === 'incheon-choice';
     return <>
-        <HarborWater at={[0, 0.3, 93]} width={800} length={376} />
+        {landing ? <HarborWater at={[0, 0.3, 93]} width={800} length={376} /> : <HarborWater at={[0, 0.3, 420]} width={1800} length={1030} />}
         <Ribbon points={[[-120, 0.38, -55], [-64, 0.39, -55], [0, 0.4, -53], [56, 0.39, -58], [121, 0.38, -56]]} color="#7d6b53" width={landing ? 14 : 31} wet />
         <Ribbon points={[[-120, 0.42, -51], [-64, 0.43, -47], [0, 0.45, -45], [56, 0.42, -47], [121, 0.43, -53]]} color="#96846a" width={3.6} wet />
         <HarborFront landing={landing} />
@@ -143,9 +140,11 @@ export function IncheonPort({ beat }: { beat: string }) {
         <Block at={[-87, 3.42, -9.16]} size={[5.9, 0.49, 0.15]} color="#454840" turn={0.12} />
         <Block at={[-87, 4.47, -12]} size={[10.7, 0.52, 6.03]} color="#938b72" turn={0.12} />
         <Grove count={26} seed={29} strips={[[0, -136, 140, 24], [-107, -16, 20, 12]]} />
-        <FleetShip at={[-80, 0.27, 141]} />
-        <FleetShip at={[66, 0.31, 158]} turn={0.1} size={0.93} />
-        <FleetShip at={[128, 0.31, 111]} turn={-0.15} size={0.72} />
+        {landing ? <>
+            <FleetShip at={[-80, 0.27, 141]} />
+            <FleetShip at={[66, 0.31, 158]} turn={0.1} size={0.93} />
+            <FleetShip at={[128, 0.31, 111]} turn={-0.15} size={0.72} />
+        </> : <CommandShip chart={chart} />}
         {[[-20, -38], [2.7, -48], [18, -35], [43, -24], [-35, 0]].map(([x, z], i) => (
             <RampBoat key={i} at={[x, 0.32, z]} turn={i % 2 ? 0.03 : -0.09} run={landing ? 10 : 3} phase={i * 0.4} />
         ))}
@@ -157,12 +156,6 @@ export function IncheonPort({ beat }: { beat: string }) {
                 <People at={[x, .44, -65]} count={44} seed={52+i} spread={15} military />
             </group>)}
         </>}
-        {!landing && <>
-            <Block at={[-80, 2.76, 167.4]} size={[9.4, 0.21, 11.3]} color="#78857b" texture={groundNoise('#acb0a0', [3, 2])} />
-            <PeriodFigure id="macarthur" at={[-82.1, 2.88, 167.6]} facing={0.45} gesture={chart ? 'read' : 'wait'} />
-            <Flag position={[-83.5, 2.85, 163.9]} kind="un" height={7.3} size={0.92} />
-        </>}
-        {chart && <group position={[-77.9, 5.24, 168.4]} rotation={[0, 0.4, 0]}><MapBoard mode="incheon" w={4.7} h={4.2} /></group>}
         <DriftingSmoke at={[-20, 5, -101]} height={landing ? 21 : 14} />
         <DriftingSmoke at={[31, 5, -99]} height={24} phase={0.27} />
         <Flyover center={[2, 0, -62]} radius={68} height={22} phase={1.49} />

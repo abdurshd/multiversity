@@ -48,6 +48,18 @@
     },
     "explore-london": {
       "prompt": "Look around Westminster. Speak to Churchill when you’re ready for Munich.",
+      "deeds": {
+        "sandbag": {
+          "verb": "Pick up a sandbag",
+          "give": "Add it to the wall",
+          "name": "Air-raid warden",
+          "reply": "Filled in Hyde Park this morning, where they are digging the trenches. If the bombers come, this door will hold a little longer than the rest."
+        }
+      },
+      "murmurs": {
+        "somme": "I still have my helmet from the Somme. I hoped my boy would never ask for it.",
+        "masks": "We tried on our gas masks last night. They had none small enough for the baby."
+      },
       "hotspots": {
         "commons": {
           "label": "Parliament",
@@ -1105,6 +1117,9 @@
     },
     "1": {
       "text": "Years later, two men from the same landing craft met by chance at a railway station. What both of them remembered was how young the boy at the wheel had been."
+    },
+    "2": {
+      "text": "The sandbags before Parliament rotted in their first winter and were filled again. One warden always claimed that the lowest row had been laid by a passer-by."
     }
   }
 }

@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
-import { closeness, useStreetBeat } from '../walk/streets';
+import { useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
 import type { CameraShot, CastPlacement, Vec3 } from '../types';
 import { useTimurNavigation } from '../ui/timurNavigation';
@@ -14,7 +14,7 @@ import { bestVantage } from './vantage';
 import { battleDeployment } from '../battle/deployment';
 import { walkShot } from './walkShot';
 import { shake } from './shake';
-import { clearWay, surveyStreet, type Clearance } from '../walk/clearance';
+import { clearLens, clearWay, surveyStreet, type Clearance } from '../walk/clearance';
 import { walker } from '../walk/walkState';
 import { captain, layOut } from '../battle/leadership';
 import { FIELD_METRE } from '../battle/Troops';
@@ -104,10 +104,10 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         if (beat?.kind !== 'explore' || !beat.walk || !activeHotspotId) return null;
         const steeple = beat.environment === 'philadelphia' && activeHotspotId === 'bell';
         const palace = beat.environment === 'seoul-1945' && activeHotspotId === 'gate';
-        if (!timur && !steeple && !palace) return null;
-        const shot = beat.hotspots.find(item => item.id === activeHotspotId)?.closeUp;
+        const spot = beat.hotspots.find(item => item.id === activeHotspotId), shot = spot?.closeUp;
+        if (!timur && !steeple && !palace && !spot?.glasses) return null;
         if (!shot?.path.length || !shot.lookPath.length) return null;
-        return { position: v(shot.path[0]), target: v(shot.lookPath[0]) };
+        return { position: v(shot.path[0]), target: v(shot.lookPath[0]), glasses: spot?.glasses ? shot.fov ?? 14 : 0 };
     }, [activeHotspotId, beat, timur]);
     const returnBoom = useRef<THREE.Vector3 | null>(null);
     const controlsRef = useRef<OrbitControlsImpl | null>(null);
@@ -140,6 +140,9 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     /** The step down from the hill to the commander: where the lens came from, and how far it has got. */
     const descent = useRef({ t: 0, landed: false, fov: 38, eye: new THREE.Vector3(), aim: new THREE.Vector3() });
     const pressed = useRef(false);
+    /** How far the lens looks ahead of the walker, and the turn that takes it out from behind a wall. */
+    const lead = useRef(new THREE.Vector3());
+    const dodge = useRef({ turn: 0, wait: 0 });
     /** Seconds since the player last turned the view by hand. */
     const handsOff = useRef(9);
     const field = beat?.kind === 'battle' ? battleDeployment(beat) : null;
@@ -518,6 +521,11 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             // follow the player: move camera and orbit centre by the same step, so a manual orbit is kept
             const wanted = followTarget.current.copy(walker.position);
             wanted.add(overview.aim);
+            if (!interior && !reduced) {
+                const ahead = Math.min(1.3, walker.pace) * walker.metre * .85;
+                shotPosition.current.set(Math.sin(walker.heading) * ahead, 0, Math.cos(walker.heading) * ahead);
+                wanted.add(lead.current.lerp(shotPosition.current, 1 - Math.exp(-dt * 1.7)));
+            }
             // Show the actual building when a stop is only a vantage point.
             // Retain the player's chosen orbit for the walk back.
             if (landmark || returnBoom.current) {
@@ -526,6 +534,23 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 const eye = landmark?.position ?? shotPosition.current.copy(wanted).add(returnBoom.current);
                 const aim = landmark?.target ?? wanted;
                 const blend = reduced ? 1 : 1 - Math.exp(-dt * 7);
+                if (landmark?.glasses) {
+                    // the eye goes to the glass at once, and the hand is never quite still
+                    clockRef.current += dt;
+                    controls.target.copy(aim);
+                    if (!reduced) controls.target.add(shotTarget.current.set(Math.sin(clockRef.current * .7) * 1.6, Math.sin(clockRef.current * 1.1) * .5, 0));
+                    camera.position.copy(eye);
+                    camera.fov = landmark.glasses;
+                    camera.lookAt(controls.target);
+                    camera.updateProjectionMatrix();
+                    return;
+                }
+                if (camera.fov < 30) {
+                    camera.position.copy(eye);
+                    controls.target.copy(aim);
+                    camera.fov = overview.fov;
+                    camera.updateProjectionMatrix();
+                }
                 controls.target.lerp(aim, blend);
                 camera.position.lerp(eye, blend);
                 controls.update();
@@ -547,13 +572,35 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             const open = activeHotspotId && beat.hotspots.find((item) => item.id === activeHotspotId);
             // It swings round behind the walker's shoulder, unless the player holds the view or walks towards the lens.
             handsOff.current = dragging.current ? 0 : handsOff.current + dt;
-            if (!open && !interior && !reduced && walker.pace > .5 && handsOff.current > 1.6) {
-                const back = shotPosition.current.copy(camera.position).sub(controls.target);
+            const plan = interior ? null : walker.plan, wide = walker.metre * .42;
+            const back = shotPosition.current.copy(camera.position).sub(controls.target);
+            // out from behind a wall: the lens goes round to the nearest side with a view
+            const out = dodge.current;
+            if (plan && !open && !reduced && handsOff.current > .9) {
+                out.wait -= dt;
+                if (out.wait < 0) {
+                    out.wait = .3;
+                    out.turn = 0;
+                    let best = clearLens(plan, controls.target, camera.position, wide);
+                    if (best < .72) for (const turn of [.35, -.35, .7, -.7, 1.1, -1.1, 1.5, -1.5]) {
+                        const free = clearLens(plan, controls.target, lookRef.current.copy(back).applyAxisAngle(UPWARD, turn).add(controls.target), wide) - Math.abs(turn) * .16;
+                        if (free > best + .1) { best = free; out.turn = turn; }
+                    }
+                }
+                if (out.turn) {
+                    const turn = out.turn * (1 - Math.exp(-dt * 1.8));
+                    out.turn -= turn;
+                    camera.position.copy(controls.target).add(back.applyAxisAngle(UPWARD, turn));
+                }
+            } else out.turn = 0;
+            if (!open && !interior && !reduced && !out.turn && walker.pace > .35 && handsOff.current > 1.3) {
                 let off = walker.heading + Math.PI - Math.atan2(back.x, back.z);
                 off = Math.atan2(Math.sin(off), Math.cos(off));
                 if (Math.abs(off) < 2.4) {
-                    back.applyAxisAngle(UPWARD, off * (1 - Math.exp(-dt * .55 * walker.pace)));
-                    camera.position.copy(controls.target).add(back);
+                    back.applyAxisAngle(UPWARD, off * (1 - Math.exp(-dt * .75 * walker.pace)));
+                    lookRef.current.copy(controls.target).add(back);
+                    // not into a wall that it has just come round
+                    if (!plan || clearLens(plan, controls.target, lookRef.current, wide) > .7 || boom.current.free < .7) camera.position.copy(lookRef.current);
                 }
             }
             if (!reduced) {
@@ -571,7 +618,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             controls.update();
             // stay on this side of the walls: the lens comes closer, and goes back out when the way is free
             if (!interior) {
-                const free = walker.plan ? Math.max(.34, clearWay(walker.plan, controls.target, camera.position)) : 1;
+                const free = walker.plan ? Math.max(.2, clearLens(walker.plan, controls.target, camera.position, walker.metre * .42)) : 1;
                 boom.current.free += (free - boom.current.free) * (1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
                 if (boom.current.free < .995) {
                     boom.current.full.copy(camera.position);
@@ -648,7 +695,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             enablePan={phase === 'battle' && !afoot}
             enableDamping
             dampingFactor={0.08}
-            minDistance={field && afoot ? 6 : freeWalk ? (landmark ? 3 : timur ? 10 : 16 * closeness(beat.environment)) : orbitLimit?.minDistance ?? (phase === 'battle' ? 13 : 8)}
+            minDistance={field && afoot ? 6 : freeWalk ? (landmark ? 3 : overview && 'metre' in overview ? overview.metre * 2.8 : 10) : orbitLimit?.minDistance ?? (phase === 'battle' ? 13 : 8)}
             maxDistance={field && afoot ? 24 : freeWalk ? 70 : orbitLimit?.maxDistance ?? (phase === 'battle' ? 420 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0))}
             minAzimuthAngle={freeWalk ? -Infinity : orbitLimit?.minAzimuth ?? -Infinity}
             maxAzimuthAngle={freeWalk ? Infinity : orbitLimit?.maxAzimuth ?? Infinity}

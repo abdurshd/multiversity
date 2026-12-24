@@ -24,7 +24,7 @@ interface Lines {
 }
 
 /** A hull drawn through its stations, with a boot-topping line, bulwark lip and cambered deck. */
-function hull({ long, beam, deck, entry, stern, flare, side, below, planks, band = '#1c1f22' }: Lines) {
+export function hull({ long, beam, deck, entry, stern, flare, side, below, planks, band = '#1c1f22' }: Lines) {
     const stations = 64, rows = [-2.4, -.9, .25, .75, 1, 2, 3];
     const half = (s: number, up: number) => {
         const bow = ease((1 - s) / entry), aft = mix(stern, 1, ease(s / .22));
@@ -71,7 +71,7 @@ function hull({ long, beam, deck, entry, stern, flare, side, below, planks, band
 
 const box = (colour: string, size: Triple, at: Triple, turn?: Triple) => piece(new BoxGeometry(...size), colour, at, turn);
 
-function rails(out: BufferGeometry[], half: (s: number, up: number) => number, long: number, deck: (s: number) => number, colour: string, from = .02, to = .96) {
+export function rails(out: BufferGeometry[], half: (s: number, up: number) => number, long: number, deck: (s: number) => number, colour: string, from = .02, to = .96) {
     const posts = Math.round(long * (to - from) / 3.4);
     for (const flank of [-1, 1]) for (let i = 0; i < posts; i++) {
         const s = mix(from, to, i / posts), n = mix(from, to, (i + 1) / posts);
@@ -83,11 +83,11 @@ function rails(out: BufferGeometry[], half: (s: number, up: number) => number, l
 }
 
 /** Windows along a wall that faces +z. */
-function ports(out: BufferGeometry[], count: number, wide: number, y: number, z: number, size = .7) {
+export function ports(out: BufferGeometry[], count: number, wide: number, y: number, z: number, size = .7) {
     for (let i = 0; i < count; i++) out.push(box('#22333c', [wide / count * .72, size, .12], [(i - (count - 1) / 2) * wide / count, y, z]));
 }
 
-function funnel(out: BufferGeometry[], at: Triple, tall: number, wide: number, colour: string, cap: string, lean = -.12) {
+export function funnel(out: BufferGeometry[], at: Triple, tall: number, wide: number, colour: string, cap: string, lean = -.12) {
     const [x, y, z] = at;
     out.push(piece(new CylinderGeometry(wide * .92, wide, tall, 22), colour, [x, y + tall / 2, z + lean * tall / 2], [lean, 0, 0], [.72, 1, 1.25]));
     out.push(piece(new CylinderGeometry(wide * .97, wide * .95, tall * .16, 22), cap, [x, y + tall * .98, z + lean * tall], [lean, 0, 0], [.72, 1, 1.25]));
@@ -95,7 +95,7 @@ function funnel(out: BufferGeometry[], at: Triple, tall: number, wide: number, c
     out.push(piece(pipe(.13, tall * 1.05, .13, 8), cap, [x, y + tall * .55, z + wide * 1.3 + lean * tall * .5], [lean, 0, 0]));
 }
 
-function turret(out: BufferGeometry[], at: Triple, face: number, barrels: number, size: number, colour: string) {
+export function turret(out: BufferGeometry[], at: Triple, face: number, barrels: number, size: number, colour: string) {
     const [x, y, z] = at, dark = '#4b565a';
     out.push(piece(new CylinderGeometry(size * .92, size, .5, 22), dark, [x, y + .25, z]));
     out.push(piece(slab([[size * .95, .3], [size * .8, 1.5], [size * .2, 2.15], [-size * .85, 2.15], [-size, 1.7], [-size, .3]], size * 1.55, .12), colour, [x, y + .1, z], [0, face > 0 ? 0 : Math.PI, 0]));

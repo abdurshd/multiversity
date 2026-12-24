@@ -207,7 +207,7 @@ function lives(members: Member[]): Live[] {
 /** Motions that leave a person free to step aside or to look round. */
 const FREE = new Set<ClipName>(['idle', 'breathe', 'look', 'wait', 'talk', 'talk2', 'listen', 'nod', 'think', 'walk', 'stroll', 'argue', 'cheer', 'clap']);
 const GOING = new Set<ClipName>(['walk', 'stroll']);
-const player = new Vector3();
+const player = new Vector3(), lens = new Vector3();
 
 /** People make way for the player and turn towards him as he comes near. Writes [aside x, aside z, turn] for each; false when nobody stirs. */
 function makeWay(state: Live[], ways: Float32Array, metre: number, dt: number) {
@@ -217,12 +217,22 @@ function makeWay(state: Live[], ways: Float32Array, metre: number, dt: number) {
         const l = state[i], a = i * 3;
         let x = 0, z = 0, turned = 0;
         if (walker.active && !l.hidden && FREE.has(l.clip)) {
+            // nobody stands between the lens and the player
+            const ex = player.x - lens.x, ez = player.z - lens.z, far = Math.hypot(ex, ez);
+            const along = ((l.x - lens.x) * ex + (l.z - lens.z) * ez) / Math.max(.001, far * far);
+            if (far < metre * 11 && along > -.05 && along < .9) {
+                const aside = ((l.x - lens.x) * ez - (l.z - lens.z) * ex) / Math.max(.001, far), room = metre * (.95 - along * .3);
+                if (Math.abs(aside) < room) {
+                    const push = (aside < 0 ? -room - aside : room - aside) / Math.max(.001, far);
+                    x = ez * push; z = -ex * push;
+                }
+            }
             const dx = l.x - player.x, dz = l.z - player.z, gap = Math.hypot(dx, dz) / metre;
             if (gap < 3.4 && Math.abs(l.y - player.y) < metre * 2) {
                 const room = 1.05;
                 if (gap < room) {
                     const push = (room - gap) * metre / Math.max(.05, gap * metre);
-                    x = dx * push; z = dz * push;
+                    x += dx * push; z += dz * push;
                 }
                 if (!GOING.has(l.clip)) {
                     const off = Math.atan2(-dx, -dz) - l.facing, near = Math.atan2(Math.sin(off), Math.cos(off));
@@ -311,6 +321,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
         let stirred = false;
         if (home && !frozen && walker.active) {
             player.copy(walker.position).applyMatrix4(world.copy(home.matrixWorld).invert());
+            lens.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(world);
             stirred = makeWay(state, ways, metre, Math.min(delta, .1));
         }
         if (!drive && !stirred && tick.current++ % 20) return;
@@ -326,6 +337,8 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
                 if (l.hidden) continue;
                 at.set(l.x + ways[i * 3], l.y, l.z + ways[i * 3 + 1]);
                 const away = at.distanceTo(eye) / metre;
+                // a body right against the lens is only a dark shape across the picture
+                if (walker.active && Math.hypot(at.x - eye.x, at.z - eye.z) < metre * .8) continue;
                 const level = away < Math.min(fine, detail) ? 0 : away < detail ? 1 : 2;
                 const part = parts[level];
                 const slot = count[level]++;

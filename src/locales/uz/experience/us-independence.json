@@ -40,6 +40,17 @@
     },
     "explore-philadelphia": {
       "prompt": "Atrofga qarash uchun ekranni suring. Biror yodgorlikni tanlang yoki Kongressga qoʻshilish uchun Shtat uyiga kiring.",
+      "deeds": {
+        "ring": {
+          "verb": "Qoʻngʻiroqni chalish",
+          "name": "Endryu Maknayr, eshik qorovuli",
+          "reply": "Dengizchidek tortasiz-a! Endi delegatlar joyiga qaytadi, ular bilan Filadelfiyaning yarmi ham keladi. Birov soʻrasa, men chalganman."
+        }
+      },
+      "murmurs": {
+        "windows": "Ertalabdan beri hamma derazani yopib oʻtirishibdi. Shu issiqda-ya!",
+        "aloud": "Bittasi hammasini yozib chiqqan emish. Ovoz chiqarib oʻqishsa, bir eshitardim."
+      },
       "hotspots": {
         "bell": {
           "label": "Shtat uyining qoʻngʻirogʻi",
@@ -848,6 +859,9 @@
     },
     "1": {
       "text": "Qamal qogʻozlari orasida York daryosi boʻyidagi toʻplarning kichik roʻyxati qoldi. Ularni kim sanagani yozilmagan edi."
+    },
+    "2": {
+      "text": "Shtat uyi eshik qorovuli oʻsha hafta arqonga oʻzidan boshqa hech kim tegmaganini umrining oxirigacha aytib yurdi."
     }
   }
 }

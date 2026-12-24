@@ -13,6 +13,9 @@ export const leninRevolutionScript: ExperienceScript = {
         "strength": 40
     },
     "defaultEnding": "brittle",
+    memories: [
+        { when: 'shared-bread', text: 'Two children from the bread queue were old people when somebody asked them about that autumn. They did not remember the speeches. They remembered the bread.' },
+    ],
     "beats": {
         "arrival": {
             "id": "arrival",
@@ -76,6 +79,18 @@ export const leninRevolutionScript: ExperienceScript = {
                 "target": [0.88, 7, -17.5]
             },
             "prompt": "What does the district need before you can bargain?",
+            deeds: [
+                {
+                    id: 'loaf', at: [15.6, 1.65, -1], verb: 'Take the bread',
+                    carry: { thing: 'loaf', to: [-12.9, 0.24, 12.4], verb: 'Share it out' },
+                    flag: 'shared-bread', name: 'Woman in the queue',
+                    reply: 'For the whole queue? Then a piece each, and the children first. Yesterday we stood here until dark and went home with nothing.',
+                },
+            ],
+            murmurs: [
+                { id: 'front', kind: 'greatcoat-1917', at: [4.6, 0.24, 13.4], facing: -0.6, clip: 'wait', tint: '#6b6a5c', line: 'I walked home from the front. Nobody stopped me. They were walking too.' },
+                { id: 'votes', kind: 'cap-worker', at: [-8.4, 0.24, -13], facing: 1.4, clip: 'look', tint: '#4f4a42', line: 'In our factory we vote on everything now. Yesterday, on the soup.' },
+            ],
             "hotspots": [
                 {
                     "id": "lenin-bread",

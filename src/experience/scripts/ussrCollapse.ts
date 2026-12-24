@@ -12,6 +12,9 @@ export const ussrCollapseScript: ExperienceScript = {
     "diplomacy": 40,
     "strength": 45
   },
+  memories: [
+    { when: 'tea-for-the-crew', text: 'The driver of the tank with the flag went home in September. In his bag he found an enamel mug that belonged to nobody in his crew.' },
+  ],
   "beats": {
     "coup": {
       "kind": "cinematic",
@@ -87,6 +90,18 @@ export const ussrCollapseScript: ExperienceScript = {
         "target": [0.0, 2.62, -10.5]
       },
       "prompt": "Before midnight",
+      deeds: [
+        {
+          id: 'flask', at: [10.6, 1.44, 15.4], verb: 'Take the hot tea',
+          carry: { thing: 'flask', to: [-5.1, 0.03, 13.2], verb: 'Give it to the crew' },
+          flag: 'tea-for-the-crew', name: 'Tank driver',
+          reply: 'Hot tea! You are the ninth tonight, and I love you all. Stand by the engine, it is still warm. If they come, we will hear them first.',
+        },
+      ],
+      murmurs: [
+        { id: 'library', kind: 'modern-woman-2', at: [7.4, 0.03, 7.6], facing: -0.5, clip: 'wait', tint: '#5c6f8c', line: 'My mother thinks I am at the library.' },
+        { id: 'arms', kind: 'modern-man-3', at: [-13.4, 0.03, -3.4], facing: 1, clip: 'look', tint: '#54604f', line: 'When you see headlights, link arms and do not run.' },
+      ],
       "hotspots": [
         {
           "id": "aug-bus",

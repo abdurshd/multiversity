@@ -1,5 +1,7 @@
 // ─── Multiversity 3D Experience: core types ────────────────────────────────
 
+import type { ClipName } from './people/clips';
+
 export type Vec3 = [number, number, number];
 
 export type ExperiencePhase =
@@ -41,6 +43,8 @@ export interface NarrationLine {
 // ─── Hotspots (free exploration) ───────────────────────────────────────────
 
 export interface Hotspot {
+    /** The close-up is seen through a pair of big binoculars. */
+    glasses?: boolean;
     id: string;
     position: Vec3;
     label: string;
@@ -60,7 +64,7 @@ export interface Hotspot {
 // ─── Deeds (things done by hand while walking) ─────────────────────────────
 
 /** Objects that a player can carry; `walk/things.ts` models them. */
-export type ThingId = 'jar' | 'soup' | 'module' | 'basket' | 'poster' | 'mug' | 'case';
+export type ThingId = 'jar' | 'soup' | 'module' | 'basket' | 'poster' | 'telegram' | 'keg' | 'route' | 'sandbag' | 'loaf' | 'flask' | 'stretcher' | 'mug' | 'case';
 
 /** Something the player does by hand in a walking scene. Never needed to go on with the story. */
 export interface Deed {
@@ -79,6 +83,19 @@ export interface Deed {
     reply: string;
     speaker?: string;
     name?: string;
+}
+
+/** Somebody in the street with one line to say. */
+export interface Murmur {
+    id: string;
+    /** Crowd figure who says it. */
+    kind: string;
+    at: Vec3;
+    facing?: number;
+    /** What he or she does before the player comes. */
+    clip?: ClipName;
+    tint?: string;
+    line: string;
 }
 
 // ─── Choices ───────────────────────────────────────────────────────────────
@@ -271,6 +288,8 @@ export interface WalkZone {
     bounds: [number, number, number, number];
     /** Solid circles to walk around: [x, z, radius]. */
     blocks?: [number, number, number][];
+    /** Where the player stops short of a place, in scene units, if it is not the usual distance. */
+    reach?: number;
 }
 
 export interface CinematicBeat {
@@ -300,6 +319,8 @@ export interface ExploreBeat {
     prompt: string;
     hotspots: Hotspot[];
     deeds?: Deed[];
+    /** People who say one line as the player comes close. */
+    murmurs?: Murmur[];
     /** Initial camera for the orbit controls. */
     camera: { position: Vec3; target: Vec3 };
 }

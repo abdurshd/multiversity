@@ -231,6 +231,18 @@ function gettysburgExplore(freed: boolean): ExploreBeat {
             ? 'Read the ground. The stone wall anchors the Union line, and the road crosses open fields toward Lee’s ridge.'
             : 'Emancipation is still on hold. The Union has fewer troops, and London is considering intervening.',
         camera: { position: [61, 63, 115], target: [8, 3, 11] },
+        deeds: [
+            {
+                id: 'stretcher', at: [-2, 0.05, 59], verb: 'Lift the stretcher',
+                carry: { thing: 'stretcher', to: [38.8, 0.05, 68.4], verb: 'Set him down' },
+                flag: 'carried-the-wounded', name: 'Regimental surgeon',
+                reply: 'Set him down here, gently. He has been lying out there since yesterday evening. One more hour in this sun and you would have carried him for nothing.',
+            },
+        ],
+        murmurs: [
+            { id: 'water', kind: 'civilwar', at: [19.4, 0.05, 67.4], facing: 0.8, clip: 'sit', tint: '#3f4f74', line: 'Save your water. Yesterday we had none left by noon.' },
+            { id: 'quiet', kind: 'civilwar-b', at: [45.6, 0.05, 60.4], facing: 2.8, clip: 'look', tint: '#46557a', line: 'Hear that? Nothing. I do not like it when they are quiet.' },
+        ],
         hotspots: [
             {
                 id: 'round-top',
@@ -367,6 +379,10 @@ export const lincolnEraScript: ExperienceScript = {
         },
     },
 
+    memories: [
+        { when: 'told-mary', text: 'Mary Lincoln kept the telegram from Pennsylvania in a drawer for the rest of her life. The lamp stayed behind in Springfield.' },
+        { when: 'carried-the-wounded', text: 'A farmer in Maine named his second son after a stranger. All he knew of the man was that he had held one end of a stretcher at Gettysburg.' },
+    ],
     beats: {
         // ── ACT I: Springfield, election night 1860 ───────────────────────
         intro: {
@@ -394,6 +410,18 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'springfield',
             prompt: 'Lincoln has won the election. Look around Springfield, then decide how to answer secession.',
             camera: { position: [75, 44, 93], target: [2, 4, 13] },
+            deeds: [
+                {
+                    id: 'telegram', at: [8.2, 2.46, -11], verb: 'Take the telegram',
+                    carry: { thing: 'telegram', to: [-14.9, 0.16, -3.2], verb: 'Give it to Mary' },
+                    flag: 'told-mary', name: 'Mary Lincoln',
+                    reply: 'Pennsylvania is ours! Then it only needs New York. Tell Mr. Lincoln I will keep a lamp burning, however late it gets.',
+                },
+            ],
+            murmurs: [
+                { id: 'ballots', kind: 'victorian-gent', at: [5.6, 0.05, -19], facing: 0.3, clip: 'look', tint: '#3f4350', line: 'In ten Southern states they did not even print a ballot with his name on it.' },
+                { id: 'cousins', kind: 'victorian-free', at: [-7.4, 0.05, 10.6], facing: 0.9, clip: 'wait', tint: '#5b4d3c', line: 'I have a sister in Kentucky. She is not free to hear this news. I will tell her one day.' },
+            ],
             hotspots: [
                 {
                     id: 'home',

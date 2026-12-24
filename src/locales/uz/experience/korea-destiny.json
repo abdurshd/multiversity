@@ -40,6 +40,17 @@
     },
     "explore-seoul": {
       "prompt": "Ozodlikka chiqqan Seulni kezib, Li Sin Man bilan suhbatlashing.",
+      "deeds": {
+        "hoist": {
+          "verb": "Bayroqni koʻtarish",
+          "name": "Chol",
+          "reply": "Oʻttiz besh yil uyimda yashirin yotdi. Xotinim har qishda uni koʻrpa ichiga qayta tikib qoʻyardi. Balandroq, balandroq! Saroydan ham koʻrishsin."
+        }
+      },
+      "murmurs": {
+        "look": "Bu bayroq tushirilganda yigit edim. Yana ozgina tomosha qilay.",
+        "name": "Men yana Kim Suniman. Maktabda meni Kaneko deb chaqirishardi."
+      },
       "hotspots": {
         "gov-general": {
           "label": "General-gubernatorlik",
@@ -216,6 +227,16 @@
     },
     "explore-incheon": {
       "prompt": "Flot turgan joydan Inchxon bandargohini kuzating, soʻng Makartur bilan suhbatlashing.",
+      "deeds": {
+        "lamp": {
+          "verb": "Kemalarga ishora berish",
+          "name": "Signalchi",
+          "reply": "Oʻqishdi, ser. Butun saf javob beryapti. Suv koʻtarilganda har bir kema oʻz joyini biladi."
+        }
+      },
+      "murmurs": {
+        "typhoon": "Oʻtgan hafta toʻfon, endi esa bu. Onam meni Tokioda deb oʻylaydi."
+      },
       "hotspots": {
         "tides": {
           "label": "Loyqa sayozlik",
@@ -758,6 +779,12 @@
     },
     "2": {
       "text": "2015-yilda YUNESKO oʻsha yozdagi yozuvlarni “Jahon xotirasi” reyestriga kiritdi. Tasmalardan birida pochtachi eshik oldida chetga oʻtib, keksa ayolga yoʻl beradi."
+    },
+    "3": {
+      "text": "Jongnodagi eski bayroqning cheti igna izlari bilan toʻla edi: yashirilgan har bir qish uchun bir qator."
+    },
+    "4": {
+      "text": "Oʻsha sentyabr tongidagi signal jurnalida bitta xabar notanish dastxat bilan yozilgan. Unga hamma kema javob bergan edi."
     }
   }
 }

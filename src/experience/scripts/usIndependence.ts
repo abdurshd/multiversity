@@ -166,6 +166,7 @@ export const usIndependenceScript: ExperienceScript = {
     memories: [
         { when: 'served-the-table', text: 'The officers who drank at that table in Yorktown remembered the wine for years. None of them could say who had poured it.' },
         { when: 'counted-guns', text: 'Among the siege papers lay a small list of the guns on the York River. It did not say who had counted them.' },
+        { when: 'rang-the-bell', text: 'The doorkeeper of the State House swore to the end of his days that he alone had touched the rope that week.' },
     ],
 
     characters: {
@@ -230,6 +231,17 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'philadelphia',
             prompt: 'Drag to look around. Choose a landmark to explore it, or enter the State House to join Congress.',
             camera: { position: [14, 24, 67], target: [0, 10, -15] },
+            deeds: [
+                {
+                    id: 'ring', at: [4.2, 2.2, -10.4], verb: 'Ring the bell', hold: 2,
+                    flag: 'rang-the-bell', name: 'Andrew McNair, doorkeeper',
+                    reply: 'You pull like a sailor! That calls the delegates back to their seats, and half of Philadelphia with them. If anyone asks, it was me.',
+                },
+            ],
+            murmurs: [
+                { id: 'windows', kind: 'colonial-woman', at: [-7.4, 0.05, 12], facing: 1.2, clip: 'look', tint: '#7a5a52', line: 'They have kept every window shut since morning. In this heat!' },
+                { id: 'aloud', kind: 'colonial-worker', at: [8.6, 0.05, 21], facing: -2.4, clip: 'wait', tint: '#5f6a52', line: 'They say one of them has written it all down. I want to hear it read out loud.' },
+            ],
             hotspots: [
                 {
                     id: 'bell',

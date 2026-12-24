@@ -37,6 +37,18 @@
     },
     "district": {
       "prompt": "What does the district need before you can bargain?",
+      "deeds": {
+        "loaf": {
+          "verb": "Take the bread",
+          "give": "Share it out",
+          "name": "Woman in the queue",
+          "reply": "For the whole queue? Then a piece each, and the children first. Yesterday we stood here until dark and went home with nothing."
+        }
+      },
+      "murmurs": {
+        "front": "I walked home from the front. Nobody stopped me. They were walking too.",
+        "votes": "In our factory we vote on everything now. Yesterday, on the soup."
+      },
       "hotspots": {
         "lenin-bread": {
           "label": "Bread queue",
@@ -329,6 +341,11 @@
       "censor": "The paper comes back with a blank column where the receipts should be.",
       "dissolve": "Delegates queue for tickets home. Misha packs their papers.",
       "delay": "The date is erased from the board. The sealed sacks stay in storage."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Two children from the bread queue were old people when somebody asked them about that autumn. They did not remember the speeches. They remembered the bread."
     }
   }
 }

@@ -40,6 +40,18 @@
     },
     "explore-paris": {
       "prompt": "Parijni kashf eting: atrofga qarash uchun suring va yonib turgan belgilarni bosing. Olomon Bastiliya oldida toʻplanmoqda.",
+      "deeds": {
+        "keg": {
+          "verb": "Poroxni olish",
+          "give": "Toʻpchiga berish",
+          "name": "Fransuz gvardiyasi toʻpchisi",
+          "reply": "Nihoyat porox! Invalidlar saroyidan oʻttiz mingta miltiq oldik, ammo oʻqlashga porox deyarli yoʻq edi. Qolgani oʻsha devor ortida. Quloqni berkiting!"
+        }
+      },
+      "murmurs": {
+        "roof": "Akam bolta koʻtarib anavi tomga chiqib ketdi. Onamga aytib qoʻymang.",
+        "loaf": "Bitta nonga oʻn toʻrt yarim su! Erim kun boʻyi ishlab yigirma su topadi."
+      },
       "hotspots": {
         "bakery": {
           "label": "Non navbati",
@@ -800,6 +812,11 @@
       "thermidor": "Doʻkonlar sekin ochilmoqda. Odamlar navbatga turishdan avval roʻyxatni tekshiryapti.",
       "coup": "Keyingi yuk qoʻshinga ketadi. Qolgani novvoyga tegadi.",
       "refuse": "Non tarqatishni mahalla kengashi oʻz zimmasiga oldi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Oʻn toʻrtinchi iyul qahramonlari roʻyxatida bitta joy boʻsh qoldi: porox koʻtarib kelgan odam ismini yozdirgani kelmadi."
     }
   }
 }

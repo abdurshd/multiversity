@@ -3,6 +3,7 @@ import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as THREE from 'three';
 import { useExperience } from '../../store';
+import { useDone } from '../../walk/deeds';
 import { Flag } from '../civilwar';
 import { buildArmyTruck } from '../coldwar/machines';
 import { Model } from '../Model';
@@ -164,7 +165,7 @@ function HanokRow() {
 }
 
 export function LiberationStreet({ beat }: { beat: string }) {
-    const crowd = beat === 'intro';
+    const crowd = beat === 'intro', hoisted = useDone('raised-the-taegukgi');
     const returning=useExperience(s=>s.narrationIndex>=2);
     const coalition = beat === 'one-korea';
     const stones = useMemo(() => {
@@ -185,7 +186,7 @@ export function LiberationStreet({ beat }: { beat: string }) {
         <GovernmentBuilding />
             <Jongno celebrate={crowd}/>
         <Gate />
-        <Flag position={[12.5, 0, 4]} kind="korea" height={9.3} size={1.45} />
+        <Flag position={[12.5, 0, 4]} kind="korea" height={9.3} size={1.45} lower={beat === 'explore-seoul' && !hoisted} />
         {!crowd && <Flag position={[-23.5, 0, -3]} kind="us-1917" height={8.2} />}
         <Flag position={[-12, 0, -11]} kind="korea" height={8.1} size={1.2} />
         {!crowd && <group position={[-11,.1,9]} scale={1.82}><FieldCar at={[0,0,0]} turn={0.24}/></group>}

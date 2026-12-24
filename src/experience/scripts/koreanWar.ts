@@ -203,6 +203,8 @@ export const koreanWarScript: ExperienceScript = {
         { when: 'poster-up', text: 'One of the posters on Yeouido gave no telephone number. It said at what time a postman comes down the main street of Jongno, every day except Sunday.' },
         { when: 'on-air', text: 'In 2015 UNESCO entered the recordings of that summer in its Memory of the World. On one of the tapes a postman and his sister hold two halves of a photograph together.' },
         { when: 'gave-place', text: 'In 2015 UNESCO entered the recordings of that summer in its Memory of the World. On one of the tapes a postman steps aside at a door and lets an old woman go first.' },
+        { when: 'raised-the-taegukgi', text: 'The old flag from Jongno had needle holes all along its edge, one row for every winter it had been hidden.' },
+        { when: 'signalled', text: 'In the signal log of that September morning one message stands in an unknown hand. Every ship had answered it.' },
     ],
 
     characters: {
@@ -263,6 +265,17 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'seoul-1945',
             prompt: "Explore liberated Seoul, then speak with Syngman Rhee.",
             camera: { position: [6, 14.5, 58], target: [0, 8.2, -27] },
+            deeds: [
+                {
+                    id: 'hoist', at: [11.9, 1.2, 4.4], verb: 'Raise the flag', hold: 2,
+                    flag: 'raised-the-taegukgi', name: 'Old man',
+                    reply: 'Thirty-five years it lay hidden in my house. Every winter my wife sewed it back into a quilt. Higher, higher! Let them see it from the palace.',
+                },
+            ],
+            murmurs: [
+                { id: 'look', kind: 'seoul-elder', at: [9, 0.12, 6.6], facing: 1.6, clip: 'look', tint: '#d8d2c2', line: 'I was a young man when that flag came down. Let me look a little longer.' },
+                { id: 'name', kind: 'hanbok-woman', at: [-6.6, 0.12, 20.4], facing: 0.8, clip: 'wait', tint: '#c9d3d8', line: 'I am Kim Sun-i again. At school they made me answer to Kaneko.' },
+            ],
             hotspots: [
                 {
                     id: 'gov-general',
@@ -454,12 +467,23 @@ export const koreanWarScript: ExperienceScript = {
             id: 'explore-incheon',
             environment: 'incheon-1950',
             prompt: "Survey Incheon from the fleet, then speak with MacArthur.",
-            camera: { position: [-77.4, 20, 198], target: [-76, 6.2, 80] },
+            camera: { position: [-3, 44, 300], target: [-36, 27, 190] },
+            deeds: [
+                {
+                    id: 'lamp', at: [-46.2, 31, 246.1], verb: 'Signal the ships', hold: 1.8,
+                    flag: 'signalled', name: 'Signalman',
+                    reply: 'They have read it, sir. The whole line answers. Every ship knows where to be when the tide turns.',
+                },
+            ],
+            murmurs: [
+                { id: 'typhoon', kind: 'sailor', at: [-25.6, 30.08, 256.8], facing: -2.2, clip: 'look', tint: '#6f86ad', line: 'A typhoon last week, and now this. My mother thinks I am in Tokyo.' },
+            ],
             hotspots: [
                 {
                     id: 'tides',
                     position: [4, 1.3, -49],
-                    closeUp: { path: [[10, 9.4, -16]], lookPath: [[4.2, 2.4, -55]], duration: 1 },
+                    glasses: true,
+                    closeUp: { path: [[-24, 35, 238]], lookPath: [[4, 1.8, -50]], duration: 1, fov: 13 },
                     label: 'The Mudflats',
                     icon: '🌊',
                     title: 'Ten-Metre Tides',
@@ -468,7 +492,8 @@ export const koreanWarScript: ExperienceScript = {
                 {
                     id: 'wolmido',
                     position: [-90, 11.5, -18],
-                    closeUp: { path: [[-70, 15.4, 37]], lookPath: [[-92, 7, -17]], duration: 1 },
+                    glasses: true,
+                    closeUp: { path: [[-46.3, 32.8, 240.4]], lookPath: [[-91, 7, -18]], duration: 1, fov: 13 },
                     label: 'Wolmido',
                     icon: '🏝',
                     title: 'Moon Tip Island',
@@ -477,7 +502,8 @@ export const koreanWarScript: ExperienceScript = {
                 {
                     id: 'sea-wall',
                     position: [34, 5.7, -70],
-                    closeUp: { path: [[36, 8.4, -42]], lookPath: [[34.5, 4.85, -70]], duration: 1 },
+                    glasses: true,
+                    closeUp: { path: [[-13.7, 32.8, 240.4]], lookPath: [[24, 6.4, -71]], duration: 1, fov: 10 },
                     label: 'The Sea Wall',
                     icon: '🪜',
                     title: 'Ladders, Not Beaches',
@@ -486,7 +512,8 @@ export const koreanWarScript: ExperienceScript = {
                 {
                     id: 'fleet',
                     position: [65, 10, 154],
-                    closeUp: { path: [[94, 21, 112]], lookPath: [[66, 5.4, 158]], duration: 1 },
+                    glasses: true,
+                    closeUp: { path: [[-19, 33.4, 256]], lookPath: [[118, 7, 256]], duration: 1, fov: 34 },
                     label: 'The Fleet',
                     icon: '🚢',
                     title: 'Operation Chromite',
@@ -495,7 +522,7 @@ export const koreanWarScript: ExperienceScript = {
                 {
                     id: 'macarthur',
                     position: [-82.1, 6.1, 167.6],
-                    closeUp: { path: [[-76.6, 8.6, 185]], lookPath: [[-82.1, 6.2, 167.6]], duration: 1 },
+                    closeUp: { path: [[-31, 34.6, 233]], lookPath: [[-34.5, 32.5, 240]], duration: 1 },
                     label: 'MacArthur',
                     icon: '⭐',
                     title: 'The American Caesar',
@@ -511,7 +538,7 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'incheon-1950',
             title: "Where should the UN strike?",
             prompt: "The Navy doubts it can land at Incheon. MacArthur wants to surprise the North Korean army behind its lines.",
-            camera: { position: [-76, 9.6, 189], target: [-80, 6.6, 166.5] },
+            camera: { position: [-29.6, 34.1, 250.2], target: [-36.2, 32.3, 238.5] },
             options: [
                 {
                     id: 'inchon', historical: true,

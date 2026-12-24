@@ -11,6 +11,8 @@ import { useTranslation } from 'react-i18next';
 import * as THREE from 'three';
 import { Fire } from './parts';
 import { useExperience } from '../store';
+import { sound } from '../audio/sound';
+import { sinceDone, work } from '../walk/deeds';
 import { Cathedral, FountainJets, Gate, PrintShop, YardDetails } from './colonial/architecture';
 import { Aftermath, CampDetails, Capture, Fleet, GroundPatch, Grove, River, SiegeWorks, Snowfall, Standard } from './colonial/field';
 import { beam, box, piece, Scenery } from './colonial/geometry';
@@ -186,8 +188,17 @@ function LibertyBell({ position }: { position: [number, number, number] }) {
         box([0, 4.77, 0], [4.42, 0.19, 0.76], '#8b6d4c'),
         ...[-0.42, 0.42].map(x => box([x, 4.43, 0], [0.21, 0.62, 0.76], '#444744')),
     ], []);
-    useFrame(({ clock }) => {
-        if (bell.current) bell.current.rotation.z = Math.sin(clock.elapsedTime * 1.06) * 0.09;
+    const swing = useRef({ force: 0, turn: 0, side: 1 });
+    useFrame(({ clock }, delta) => {
+        // the player's pull on the rope sets it going; it swings out by itself
+        const s = swing.current, since = sinceDone('ring', clock.elapsedTime), dt = Math.min(delta, .1);
+        const wanted = work.on === 'ring:start' ? .35 + work.done * .3 : since < 18 ? .72 * (1 - since / 18) : 0;
+        s.force += (wanted - s.force) * (1 - Math.exp(-dt * 3));
+        s.turn += dt * (1.06 + Math.min(1, s.force * 4) * 1.7);
+        const side = Math.sign(Math.cos(s.turn));
+        if (side !== s.side && s.force > .2) sound.toll(Math.min(1, s.force * 1.5));
+        s.side = side;
+        if (bell.current) bell.current.rotation.z = Math.sin(s.turn) * (.09 + s.force);
     });
     return (
         <group position={position}>

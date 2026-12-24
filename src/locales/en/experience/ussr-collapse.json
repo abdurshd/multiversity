@@ -51,6 +51,18 @@
         "subtitle": "Night of 20–21 August 1991"
       },
       "prompt": "Before midnight",
+      "deeds": {
+        "flask": {
+          "verb": "Take the hot tea",
+          "give": "Give it to the crew",
+          "name": "Tank driver",
+          "reply": "Hot tea! You are the ninth tonight, and I love you all. Stand by the engine, it is still warm. If they come, we will hear them first."
+        }
+      },
+      "murmurs": {
+        "library": "My mother thinks I am at the library.",
+        "arms": "When you see headlights, link arms and do not run."
+      },
       "hotspots": {
         "aug-bus": {
           "label": "Trolleybuses",
@@ -531,6 +543,11 @@
       "record": "The files go to the archive. Drivers wait for new instructions.",
       "coordination": "One office answers. Anton releases the waiting load.",
       "rival": "Two offices cancel each other’s permits. The platform empties."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "The driver of the tank with the flag went home in September. In his bag he found an enamel mug that belonged to nobody in his crew."
     }
   }
 }

@@ -40,6 +40,17 @@
     },
     "explore-seoul": {
       "prompt": "Explore liberated Seoul, then speak with Syngman Rhee.",
+      "deeds": {
+        "hoist": {
+          "verb": "Raise the flag",
+          "name": "Old man",
+          "reply": "Thirty-five years it lay hidden in my house. Every winter my wife sewed it back into a quilt. Higher, higher! Let them see it from the palace."
+        }
+      },
+      "murmurs": {
+        "look": "I was a young man when that flag came down. Let me look a little longer.",
+        "name": "I am Kim Sun-i again. At school they made me answer to Kaneko."
+      },
       "hotspots": {
         "gov-general": {
           "label": "The Government-General",
@@ -216,6 +227,16 @@
     },
     "explore-incheon": {
       "prompt": "Survey Incheon from the fleet, then speak with MacArthur.",
+      "deeds": {
+        "lamp": {
+          "verb": "Signal the ships",
+          "name": "Signalman",
+          "reply": "They have read it, sir. The whole line answers. Every ship knows where to be when the tide turns."
+        }
+      },
+      "murmurs": {
+        "typhoon": "A typhoon last week, and now this. My mother thinks I am in Tokyo."
+      },
       "hotspots": {
         "tides": {
           "label": "The Mudflats",
@@ -758,6 +779,12 @@
     },
     "2": {
       "text": "In 2015 UNESCO entered the recordings of that summer in its Memory of the World. On one of the tapes a postman steps aside at a door and lets an old woman go first."
+    },
+    "3": {
+      "text": "The old flag from Jongno had needle holes all along its edge, one row for every winter it had been hidden."
+    },
+    "4": {
+      "text": "In the signal log of that September morning one message stands in an unknown hand. Every ship had answered it."
     }
   }
 }

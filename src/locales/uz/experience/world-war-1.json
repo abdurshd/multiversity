@@ -40,6 +40,18 @@
     },
     "explore-sarajevo": {
       "prompt": "Mashinalar notoʻgʻri koʻchaga burilib, toʻxtab qoldi. Daryo boʻyini koʻzdan kechiring yoki archgersog bilan gaplashing.",
+      "deeds": {
+        "route": {
+          "verb": "Yoʻnalish varagʻini olish",
+          "give": "Zobitga koʻrsatish",
+          "name": "Kuzatuv zobiti",
+          "reply": "Sohil boʻylab toʻgʻri yurish kerak ekanmi? Demak, general yoʻnalishni oʻzgartirgan. Haydovchilarga esa hech kim aytmagan. Hech kim!"
+        }
+      },
+      "murmurs": {
+        "bomb": "Ertalab bomba otishdi, u esa yana shu yoʻldan qaytyapti. Bu yerda kim xoʻjayin oʻzi?",
+        "waved": "Qizchamga qoʻl siltadi! Gersoginyaning oʻzi-ya!"
+      },
       "hotspots": {
         "bridge": {
           "label": "Lotin koʻprigi",
@@ -132,6 +144,10 @@
     },
     "explore-berlin": {
       "prompt": "Berlinni koʻzdan kechiring, soʻng kayzerning Avstriyaga javobini eshiting.",
+      "murmurs": {
+        "leaves": "Barglar toʻkilguncha uyda boʻlamiz. Hamma shunday deyapti.",
+        "karl": "Karlim yozilgani ketdi. Oʻn yettida, ularga yigirmadaman debdi."
+      },
       "hotspots": {
         "palace": {
           "label": "Shahar saroyi",
@@ -208,6 +224,10 @@
     },
     "explore-marne": {
       "prompt": "Marna vodiysini koʻzdan kechiring, keyin Parijni qaysi tomondan aylanib oʻtishni qoʻmondonlik bilan hal qiling.",
+      "murmurs": {
+        "opera": "Yigirma yildan beri odamlarni operaga tashiyman. Bugun kechasi esa piyoda askarlarni.",
+        "five": "Bir taksiga besh kishimiz, hisoblagich esa ishlab turibdi!"
+      },
       "hotspots": {
         "eiffel": {
           "label": "Parij",
@@ -818,6 +838,9 @@
     },
     "1": {
       "text": "Xazina Marna taksilarining haqini hisoblagich boʻyicha toʻladi: jami yetmish ming frankka yaqin. Haydovchilardan biri pul soʻrab bormadi. Kech qolgandim, dedi."
+    },
+    "2": {
+      "text": "Toʻgʻri yoʻnalish yozilgan varaq Sarayevo politsiyasi hujjatlari orasida yotardi. Ustiga kimdir yozib qoʻygan: sohildan topildi, kech."
     }
   }
 }

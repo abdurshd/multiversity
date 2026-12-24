@@ -51,6 +51,18 @@
         "subtitle": "1991-yil 20-avgustdan 21-avgustga oʻtar kechasi"
       },
       "prompt": "Yarim tungacha",
+      "deeds": {
+        "flask": {
+          "verb": "Issiq choyni olish",
+          "give": "Ekipajga berish",
+          "name": "Tank haydovchisi",
+          "reply": "Issiq choy! Bu kecha toʻqqizinchisiz, hammangizga rahmat. Dvigatel yoniga keling, hali issiq. Kelishsa, birinchi biz eshitamiz."
+        }
+      },
+      "murmurs": {
+        "library": "Onam meni kutubxonada deb oʻylayapti.",
+        "arms": "Chiroqlarni koʻrsangiz, qoʻl ushlashing, faqat qochmang."
+      },
       "hotspots": {
         "aug-bus": {
           "label": "Trolleybuslar",
@@ -531,6 +543,11 @@
       "record": "Hujjatlar arxivga oʻtdi. Haydovchilar yangi koʻrsatma kutmoqda.",
       "coordination": "Bir idoradan javob keldi. Anton kutib turgan yukni joʻnatdi.",
       "rival": "Ikki idora bir-birining ruxsatnomasini bekor qildi. Perron boʻshab qoldi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Bayroq bogʻlangan tank haydovchisi sentyabrda uyiga qaytdi. Xaltasidan sirlangan krujka chiqdi, u ekipajdagilarning hech birinikiga oʻxshamasdi."
     }
   }
 }

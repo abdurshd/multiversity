@@ -40,6 +40,17 @@
     },
     "explore-philadelphia": {
       "prompt": "Drag to look around. Choose a landmark to explore it, or enter the State House to join Congress.",
+      "deeds": {
+        "ring": {
+          "verb": "Ring the bell",
+          "name": "Andrew McNair, doorkeeper",
+          "reply": "You pull like a sailor! That calls the delegates back to their seats, and half of Philadelphia with them. If anyone asks, it was me."
+        }
+      },
+      "murmurs": {
+        "windows": "They have kept every window shut since morning. In this heat!",
+        "aloud": "They say one of them has written it all down. I want to hear it read out loud."
+      },
       "hotspots": {
         "bell": {
           "label": "The State House Bell",
@@ -848,6 +859,9 @@
     },
     "1": {
       "text": "Among the siege papers lay a small list of the guns on the York River. It did not say who had counted them."
+    },
+    "2": {
+      "text": "The doorkeeper of the State House swore to the end of his days that he alone had touched the rope that week."
     }
   }
 }

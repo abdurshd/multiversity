@@ -37,6 +37,18 @@
     },
     "district": {
       "prompt": "Muzokara oldidan tumanga nima kerakligini bilib oling.",
+      "deeds": {
+        "loaf": {
+          "verb": "Nonni olish",
+          "give": "Ulashish",
+          "name": "Navbatdagi ayol",
+          "reply": "Butun navbatgami? Unda hammaga bir burdadan, avval bolalarga. Kecha qorongʻi tushguncha turib, quruq qoʻl bilan ketgandik."
+        }
+      },
+      "murmurs": {
+        "front": "Frontdan uyga piyoda keldim. Hech kim toʻxtatmadi. Ularning oʻzi ham ketayotgan edi.",
+        "votes": "Zavodimizda endi hamma narsaga ovoz beramiz. Kecha shoʻrvaga ovoz berdik."
+      },
       "hotspots": {
         "lenin-bread": {
           "label": "Non navbati",
@@ -329,6 +341,11 @@
       "censor": "Gazetada tilxatlar bosilishi kerak boʻlgan ustun boʻsh qoldi.",
       "dissolve": "Delegatlar uyga qaytish uchun chipta navbatida. Misha hujjatlarini joylayapti.",
       "delay": "Eʼlon taxtasidan sana oʻchirildi. Muhrlangan qoplar omborda qoldi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Non navbatida turgan ikki bola keksayganda, ulardan oʻsha kuz haqida soʻrashdi. Nutqlar esida qolmagan ekan. Non esida qolibdi."
     }
   }
 }

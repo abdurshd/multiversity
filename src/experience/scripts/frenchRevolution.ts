@@ -137,6 +137,9 @@ export const frenchRevolutionScript: ExperienceScript = {
         },
     },
 
+    memories: [
+        { when: 'brought-powder', text: 'Among the men and women honoured for the fourteenth of July, one place was left empty: whoever had carried the powder never came to be counted.' },
+    ],
     beats: {
         // ── ACT I: Paris, July 1789 ───────────────────────────────────────
         intro: {
@@ -164,6 +167,18 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-1789',
             prompt: 'Explore Paris: drag to look around and click the glowing markers. The crowd is gathering at the Bastille.',
             camera: { position: [0, 28, 63], target: [0, 6, -11] },
+            deeds: [
+                {
+                    id: 'keg', at: [6.4, 1.04, -3], verb: 'Take the powder',
+                    carry: { thing: 'keg', to: [2, 0.16, -12.7], verb: 'Give it to the gunner' },
+                    flag: 'brought-powder', name: 'Gunner of the French Guards',
+                    reply: 'Powder, at last! The Invalides gave us thirty thousand muskets and hardly a charge to put in them. The rest is behind those walls. Cover your ears!',
+                },
+            ],
+            murmurs: [
+                { id: 'roof', kind: 'sansculotte', at: [-3.4, 0.16, 12.4], facing: 0.4, clip: 'look', tint: '#6b5540', line: 'My brother is up there on the roof with an axe. Do not tell our mother.' },
+                { id: 'loaf', kind: 'colonial-woman-3', at: [5.4, 0.16, 8.6], facing: -1.9, clip: 'wait', tint: '#8a6f6a', line: 'Fourteen and a half sous for a loaf! My husband earns twenty in a whole day.' },
+            ],
             hotspots: [
                 {
                     id: 'bakery',

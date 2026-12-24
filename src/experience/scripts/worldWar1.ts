@@ -214,6 +214,7 @@ export const worldWar1Script: ExperienceScript = {
     memories: [
         { when: 'taxis-early', text: 'The treasury settled the meters of the Marne cabs: about seventy thousand francs in all. One driver had his receipt framed.' },
         { when: 'taxis-late', text: 'The treasury settled the meters of the Marne cabs: about seventy thousand francs in all. One driver never sent in his bill. He said he had come too late.' },
+        { when: 'found-the-new-route', text: 'The sheet with the right route lay in a police file in Sarajevo. Someone had written on it: found on the quay, too late.' },
     ],
 
     characters: {
@@ -261,6 +262,18 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'sarajevo-1914',
             prompt: 'The motorcade has stopped at the wrong turn. Look around the quay or speak to the Archduke.',
             camera: { position: [9, 13, -64], target: [-15, 5.5, -22] },
+            deeds: [
+                {
+                    id: 'route', at: [-17.4, 0.85, -25.4], verb: 'Take the route sheet',
+                    carry: { thing: 'route', to: [-6.6, 0.16, -20.2], verb: 'Show the officer' },
+                    flag: 'found-the-new-route', name: 'Officer of the escort',
+                    reply: 'Straight on along the quay? So the General did change the route. And nobody told the drivers. Nobody!',
+                },
+            ],
+            murmurs: [
+                { id: 'bomb', kind: 'fez-man', at: [-25, 0.16, -21.4], facing: 0.6, clip: 'look', tint: '#5a5148', line: 'A bomb this morning, and now he comes back the same way. Who is in charge here?' },
+                { id: 'waved', kind: 'blouse-woman', at: [-1.4, 0.16, -22.2], facing: -0.6, clip: 'look', tint: '#e6ddca', line: 'She waved at my little girl! The Duchess herself!' },
+            ],
             hotspots: [
                 {
                     id: 'bridge',
@@ -406,6 +419,10 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'berlin-1914',
             prompt: 'Look around Berlin, then hear the Kaiser’s answer to Austria.',
             camera: { position: [9, 16, 4], target: [0, 15, -65] },
+            murmurs: [
+                { id: 'leaves', kind: 'suit-hat', at: [4.4, 0.16, 11], facing: -2.4, clip: 'look', tint: '#4b4540', line: 'Home before the leaves fall. That is what everyone says.' },
+                { id: 'karl', kind: 'blouse-woman', at: [-4.6, 0.16, -16], facing: 1, clip: 'wait', tint: '#d9cfc0', line: 'My Karl has gone to sign up. He is seventeen, and he told them twenty.' },
+            ],
             hotspots: [
                 {
                     id: 'palace',
@@ -534,6 +551,10 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'marne-1914',
             prompt: 'Survey the Marne valley, then meet the high command to choose a route around Paris.',
             camera: { position: [7, 35, 113], target: [0, 10, -3] },
+            murmurs: [
+                { id: 'opera', kind: 'cap-man', at: [-13.2, 0.1, -13.4], facing: 0.9, clip: 'wait', tint: '#4a4038', line: 'For twenty years I have driven people to the opera. Tonight I drive the infantry.' },
+                { id: 'five', kind: 'soldier-1914', at: [5.6, 0.1, 29.6], facing: 0.4, clip: 'look', tint: '#6f7f9c', line: 'Five of us to a cab, and the meter is running!' },
+            ],
             hotspots: [
                 {
                     id: 'eiffel',

@@ -51,7 +51,7 @@ export function ambienceFor(env: EnvironmentId): Ambience {
     return 'city';
 }
 
-export type Ground = 'stone' | 'snow' | 'wood' | 'metal' | 'earth';
+export type Ground = 'stone' | 'snow' | 'wood' | 'metal' | 'earth' | 'grass' | 'gravel';
 
 /** What the player walks on, for the sound of the steps. */
 export function groundOf(env: EnvironmentId): Ground {
@@ -356,10 +356,43 @@ export class SoundEngine {
                 this.burst(t, .1, vol * 1.3, 'lowpass', 480, .7, side);
                 this.burst(t + .03, .08, vol * .4, 'highpass', 2400, .6, side);
                 break;
+            case 'grass':
+                this.burst(t, .09, vol * .8, 'lowpass', 380, .7, side);
+                this.burst(t + .02, .15, vol * .45, 'bandpass', 4200, .7, side);
+                break;
+            case 'gravel':
+                for (let i = 0; i < 4; i++) this.burst(t + i * .022 + Math.random() * .012, .035, vol * (1 - i * .18), 'bandpass', 1500 + Math.random() * 1900, 2.2, side);
+                break;
             default:
                 this.burst(t, .045, vol * 1.2, 'bandpass', 1300, 1.3, side);
                 this.burst(t + .05, .07, vol * .5, 'highpass', 2600, .7, side);
         }
+    }
+
+    /** A flock goes up: many small wings at once, thinning out. */
+    wings() {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('wings', 1.2)) return;
+        for (let i = 0; i < 15; i++) this.burst(ctx.currentTime + i * .055 + Math.random() * .03, .05, .05 * (1 - i / 17), 'bandpass', 900 + Math.random() * 700, 1.2, this.stage[1 + i % 3] ?? this.sfxBus!);
+    }
+
+    /** A dog greets somebody. */
+    bark() {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('bark', 2.5)) return;
+        for (const at of [0, .24]) {
+            this.tone(430, ctx.currentTime + at, .13, .05, 'sawtooth', 210);
+            this.burst(ctx.currentTime + at, .1, .05, 'bandpass', 780, 1.6);
+        }
+    }
+
+    /** A great bronze bell in a tower, once. */
+    toll(force = 1) {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('toll', .6)) return;
+        const t = ctx.currentTime;
+        for (const [part, loud, long] of [[.5, .5, 5.5], [1, 1, 4.2], [1.19, .55, 3], [1.5, .4, 2.4], [2, .5, 2], [2.66, .22, 1.1], [3.95, .12, .6]]) this.tone(233 * part, t, long, .075 * loud * force, 'sine');
+        this.burst(t, .05, .06 * force, 'bandpass', 2100, 1.4);
     }
 
     /** One beat of a hoof. `force` runs from a walk (0) to a gallop (1). */

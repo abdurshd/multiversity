@@ -81,6 +81,64 @@ export function buildCase() {
     return join(out);
 }
 
+/** A telegraph form, folded once, with the clerk's hand on it. */
+export function buildTelegram() {
+    const out: BufferGeometry[] = [piece(new BoxGeometry(.25, .17, .004), '#efe3c2', [0, .085, 0]), piece(new BoxGeometry(.21, .016, .002), '#3b3226', [0, .148, .003]), piece(new BoxGeometry(.25, .003, .006), '#c9b98f', [0, .085, 0])];
+    for (let i = 0; i < 4; i++) out.push(piece(new BoxGeometry(.19 - i % 3 * .035, .006, .002), '#4c4334', [-.01, .12 - i * .025, .003]));
+    return join(out);
+}
+
+/** Half a barrel of gunpowder with hoops of hazel, as they lay in the arsenals. */
+export function buildKeg() {
+    const out: BufferGeometry[] = [piece(turned([[0, 0], [.125, 0], [.135, .01], [.162, .12], [.168, .2], [.162, .28], [.135, .39], [.125, .4], [.12, .385], [0, .385]], 26), '#8d6840')];
+    for (const [y, r] of [[.035, .145], [.07, .154], [.105, .163], [.295, .163], [.33, .154], [.365, .145]]) out.push(piece(new TorusGeometry(r, .008, 7, 28), '#5f452a', [0, y, 0], [Math.PI / 2, 0, 0]));
+    for (let i = 0; i < 13; i++) { const a = i / 13 * Math.PI * 2; out.push(piece(new BoxGeometry(.004, .17, .004), '#5b4227', [Math.sin(a) * .1675, .2, Math.cos(a) * .1675])); }
+    out.push(piece(new CylinderGeometry(.018, .018, .03, 10), '#3f2d1c', [0, .2, .172], [Math.PI / 2, 0, 0]));
+    return join(out);
+}
+
+/** The new order of the route: a printed sheet with the quay as one red line. */
+export function buildRoute() {
+    const out: BufferGeometry[] = [piece(new BoxGeometry(.27, .36, .004), '#f4eedd', [0, .18, 0]), piece(new BoxGeometry(.17, .02, .002), '#2a2f45', [0, .325, .003]), piece(new BoxGeometry(.21, .012, .002), '#b3271e', [0, .1, .004], [0, 0, .12]), piece(new BoxGeometry(.012, .09, .002), '#6f7787', [.03, .15, .003])];
+    for (let i = 0; i < 5; i++) out.push(piece(new BoxGeometry(.21 - i % 2 * .05, .007, .002), '#4a4f60', [-.01 * (i % 2), .29 - i * .022, .003]));
+    return join(out);
+}
+
+/** One filled bag of sacking, tied at one end. */
+export function buildSandbag() {
+    return join([
+        piece(new SphereGeometry(.25, 22, 14), '#a8906a', [0, .11, 0], [0, 0, 0], [1.1, .44, .68]), piece(new BoxGeometry(.46, .012, .012), '#806a48', [0, .215, .02]),
+        piece(new SphereGeometry(.05, 10, 8), '#9a8159', [.285, .115, 0], [0, 0, 0], [1.1, .8, 1.5]), piece(new TorusGeometry(.036, .009, 6, 12), '#5f4d33', [.255, .115, 0], [0, Math.PI / 2, 0]),
+    ]);
+}
+
+/** Four round loaves of black bread on a baker's board. */
+export function buildLoaf() {
+    const out: BufferGeometry[] = [piece(new BoxGeometry(.62, .024, .3), '#a98457', [0, .012, 0])];
+    for (const [x, z, y, t] of [[-.17, .02, .075, .3], [.02, -.03, .075, 1.2], [.2, .02, .075, 2], [-.07, 0, .175, .8]]) {
+        out.push(piece(new SphereGeometry(.105, 18, 12), '#5c3a20', [x, y, z], [0, t, 0], [1, .62, .92]));
+        for (const o of [-.03, .03]) out.push(piece(new BoxGeometry(.012, .012, .1), '#a37a4c', [x + o * Math.cos(t), y + .058, z - o * Math.sin(t)], [0, t, 0]));
+    }
+    return join(out);
+}
+
+/** Two vacuum flasks and a stack of enamel mugs on a tin tray. */
+export function buildFlask() {
+    const out: BufferGeometry[] = [piece(turned([[0, 0], [.2, 0], [.215, .02], [.208, .02], [.195, .008], [0, .008]], 32), '#8c979c', [0, 0, 0], [0, 0, 0], [1.15, 1, .8])];
+    for (const [x, colour] of [[-.09, '#9b2f2a'], [.03, '#2f5a7a']] as const) out.push(piece(turned([[0, 0], [.052, 0], [.055, .01], [.055, .24], [.04, .27], [.036, .28], [0, .28]], 22), colour, [x, .01, -.02]), piece(turned([[.0565, .05], [.0565, .2]], 22), '#e5dfcd', [x, .01, -.02], [0, 0, 0], [1, .12, 1]), piece(new CylinderGeometry(.036, .042, .075, 18), '#d8dcdd', [x, .32, -.02]));
+    for (let i = 0; i < 3; i++) out.push(piece(turned([[0, 0], [.036, 0], [.042, .07], [.045, .072], [.039, .065], [.033, .008], [0, .008]], 18), i % 2 ? '#e8e6dc' : '#7fa08d', [.15, .01 + i * .03, .03]), piece(new TorusGeometry(.022, .005, 6, 12), '#e8e6dc', [.195, .045 + i * .03, .03]));
+    return join(out);
+}
+
+/** An army litter: two ash poles with canvas between them. The bearer stands at the near end. */
+export function buildStretcher() {
+    const out: BufferGeometry[] = [piece(new BoxGeometry(.52, .014, 1.85), '#b9ab86', [0, .83, 1.25])];
+    for (const s of [-1, 1]) out.push(piece(new CylinderGeometry(.021, .021, 2.62, 10), '#7d5b38', [s * .27, .85, 1.25], [Math.PI / 2, 0, 0]), piece(new CylinderGeometry(.034, .034, 1.85, 10), '#a99b77', [s * .27, .85, 1.25], [Math.PI / 2, 0, 0]));
+    for (const z of [.36, 2.14]) out.push(piece(new BoxGeometry(.56, .03, .035), '#6b4c2e', [0, .81, z]));
+    out.push(piece(new BoxGeometry(.4, .09, .28), '#59616e', [0, .87, .5]));
+    return join(out);
+}
+
 interface ThingDef {
     build: () => BufferGeometry;
     /** Where the hands hold it: half the width between them, and the place before the chest, in metres. */
@@ -99,5 +157,12 @@ export const THINGS: Record<ThingId, ThingDef> = {
     module: { build: buildModule, grip: { half: .26, up: -.2, ahead: .38 }, hands: .03, roughness: .4, metalness: .4 },
     mug: { build: buildMug, grip: { half: .06, up: -.16, ahead: .34 }, hands: .05, roughness: .35, metalness: .1 },
     case: { build: buildCase, grip: { half: .16, up: -.3, ahead: .34 }, hands: .2, roughness: .7, metalness: 0 },
+    telegram: { build: buildTelegram, grip: { half: .13, up: -.14, ahead: .33 }, hands: .06, roughness: .95, metalness: 0 },
+    keg: { build: buildKeg, grip: { half: .19, up: -.24, ahead: .34 }, hands: .16, roughness: .85, metalness: 0 },
+    route: { build: buildRoute, grip: { half: .145, up: -.14, ahead: .34 }, hands: .14, roughness: .95, metalness: 0 },
+    sandbag: { build: buildSandbag, grip: { half: .24, up: -.26, ahead: .34 }, hands: .08, roughness: .97, metalness: 0 },
+    loaf: { build: buildLoaf, grip: { half: .3, up: -.24, ahead: .36 }, hands: .02, roughness: .85, metalness: 0 },
+    flask: { build: buildFlask, grip: { half: .235, up: -.22, ahead: .37 }, hands: .02, roughness: .4, metalness: .25, steam: true },
+    stretcher: { build: buildStretcher, grip: { half: .28, up: -.52, ahead: .2 }, hands: .85, roughness: .9, metalness: 0 },
     basket: { build: buildBasket, grip: { half: .22, up: -.26, ahead: .38 }, hands: .17, roughness: .8, metalness: 0 },
 };

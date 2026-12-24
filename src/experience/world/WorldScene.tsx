@@ -11,7 +11,7 @@ import type { Beat, EnvironmentId, Hotspot, Vec3 } from '../types';
 import { StreetDetails } from './StreetDetails';
 import { Turf } from '../look/Turf';
 import { wear } from '../look/surfaces';
-import { streets, useStreetBeat } from '../walk/streets';
+import { metreOf, streets, useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
 import {
     Banner, CityWalls, Fire,
@@ -898,13 +898,13 @@ function HotspotMarkers() {
         <group>
             {streets[beat.environment] && <StreetDetails place={beat.environment} />}
             {!active && beat.hotspots.filter(h => !h.speaker?.startsWith('local-')).map((h) => (
-                <HotspotMarker key={h.id} hotspot={h} timur={timur} walk={!!beat.walk} />
+                <HotspotMarker key={h.id} hotspot={h} timur={timur} walk={!!beat.walk} wide={beat.walk && !timur ? Math.min(1, metreOf(beat.walk.player, beat.environment) / 3.4) : 1} />
             ))}
         </group>
     );
 }
 
-function HotspotMarker({ hotspot, timur, walk = false }: { hotspot: Hotspot; timur: boolean; walk?: boolean }) {
+function HotspotMarker({ hotspot, timur, walk = false, wide = 1 }: { hotspot: Hotspot; timur: boolean; walk?: boolean; /** Size of the marker beside people of this scene. */ wide?: number }) {
     const near = useWalkHud((s) => walk && s.nearId === hotspot.id);
     const visited = useExperience((s) => s.visitedHotspots.includes(hotspot.id));
     const open = useExperience((s) => s.openHotspot);
@@ -915,7 +915,7 @@ function HotspotMarker({ hotspot, timur, walk = false }: { hotspot: Hotspot; tim
     useFrame(({ clock, camera }) => {
         if(still)return;
         const t = clock.elapsedTime;
-        gemRef.current.position.y = hotspot.position[1] + (timur ? 1.6 : 4) + Math.sin(t * 2) * 0.35;
+        gemRef.current.position.y = hotspot.position[1] + (timur ? 1.6 : 4 * (wide + 1) / 2) + Math.sin(t * 2) * 0.35 * wide;
         gemRef.current.rotation.y = t * 1.2;
         if (walk) {
             // a marker between the lens and the player's figure clears the view
@@ -926,7 +926,7 @@ function HotspotMarker({ hotspot, timur, walk = false }: { hotspot: Hotspot; tim
             skin.opacity += ((veiled ? .1 : .92) - skin.opacity) * .12;
         }
         const s = 1 + Math.sin(t * 2.4) * (timur ? 0.08 : 0.18);
-        ringRef.current.scale.set(s, s, s);
+        ringRef.current.scale.setScalar(s * wide);
     });
     const color = hotspot.advancesTo ? '#ffb83d' : visited ? '#6dd5c8' : '#4cc3ff';
     return (
@@ -934,6 +934,7 @@ function HotspotMarker({ hotspot, timur, walk = false }: { hotspot: Hotspot; tim
             <mesh
                 ref={gemRef}
                 position={[0, hotspot.position[1] + (timur ? 1.6 : 4), 0]}
+                scale={wide}
             >
                 <octahedronGeometry args={[timur ? 0.7 : 1.1, 0]} />
                 <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.9} transparent opacity={0.92} />
@@ -956,7 +957,7 @@ function HotspotMarker({ hotspot, timur, walk = false }: { hotspot: Hotspot; tim
                 <meshBasicMaterial color={color} transparent opacity={timur ? 0.28 : 0.5} side={THREE.DoubleSide} />
             </mesh>
             {walk && (near || hotspot.advancesTo) && (
-                <Html position={[0, hotspot.position[1] + 7.2, 0]} center zIndexRange={[18, 0]}>
+                <Html position={[0, hotspot.position[1] + (wide < 1 ? 2.6 + 4.2 * wide : 7.2), 0]} center zIndexRange={[18, 0]}>
                     <button
                         type="button"
                         className="mv-place-label"

@@ -48,6 +48,18 @@
     },
     "explore-london": {
       "prompt": "Vestminsterni aylanib koʻring. Myunxen masalasiga oʻtishga tayyor boʻlsangiz, Cherchill bilan suhbatlashing.",
+      "deeds": {
+        "sandbag": {
+          "verb": "Qum qopini olish",
+          "give": "Devorga qoʻyish",
+          "name": "Havo hujumidan mudofaa nazoratchisi",
+          "reply": "Bugun ertalab Hayd-parkda toʻldirilgan, u yerda xandaq qazishyapti. Bombardimonchilar kelsa, shu eshik boshqalaridan sal koʻproq dosh beradi."
+        }
+      },
+      "murmurs": {
+        "somme": "Sommadan qolgan dubulgʻam hali bor. Oʻgʻlim uni hech qachon soʻramasin, degandim.",
+        "masks": "Kecha kechqurun gazniqoblarni kiyib koʻrdik. Chaqaloqqa mosi yoʻq ekan."
+      },
       "hotspots": {
         "commons": {
           "label": "Parlament",
@@ -1105,6 +1117,9 @@
     },
     "1": {
       "text": "Oradan yillar oʻtib, bitta desant qayigʻida borgan ikki kishi vokzalda tasodifan uchrashib qoldi. Ikkalasining ham esida qolgani bitta edi: ruldagi yigitcha juda yosh ekan."
+    },
+    "2": {
+      "text": "Parlament oldidagi qum qoplari birinchi qishdayoq chirib, qayta toʻldirildi. Bir nazoratchi esa eng pastki qatorni oʻtkinchi terganini aytib yurardi."
     }
   }
 }
