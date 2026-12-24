@@ -1,12 +1,13 @@
 import { useExperience } from '../store';
-import { sites, noteId } from './sites';
+import { alone, sites, noteId } from './sites';
 
 export function useVisit() {
     return useExperience(s=>{
         if (!s.script || !sites[s.script.chapterId]) return null;
         if (s.dispatchPending) return 'result';
-        if (s.phase==='ending') return 'return';
-        if (s.phase==='choice' && s.survey) return 'search';
+        // the witness first, then the ending's own place behind the last page
+        if (s.phase==='ending') return s.recordOpen ? null : 'return';
+        if (s.phase==='choice' && s.survey && !alone.has(s.beatId??'')) return 'search';
         return null;
     });
 }

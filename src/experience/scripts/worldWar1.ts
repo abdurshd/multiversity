@@ -349,7 +349,7 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'sarajevo-1914',
             next: 'ending',
             shots: [
-                { path: [[-11.4, 5.4, -32.5], [-11.6, 5, 7.5]], lookPath: [[-14, 3.4, -12], [-14.2, 3.9, 34]], fov: 52, duration: 8 },
+                { path: [[-13.4, 5.4, -32.5], [-14, 5, 7.5]], lookPath: [[-14, 3.4, -12], [-14.2, 3.9, 34]], fov: 52, duration: 8 },
                 { path: [[-10.4, 8.6, 46], [-11.4, 7.4, 41]], lookPath: [[-15, 3.4, 14], [-14.6, 3.2, 14]], fov: 50, duration: 7 },
                 { path: [[-11, 4.2, 27.4], [-11.6, 4, 26.4]], lookPath: [[-14.5, 2.9, 20.8]], fov: 42, duration: 7 },
             ],

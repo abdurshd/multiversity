@@ -4,7 +4,7 @@ import { Check, BookOpen, MessageCircle, PackageOpen } from 'lucide-react';
 import { useExperience } from '../store';
 import { dispatches } from '../dispatches';
 import { useNarrate } from '../ui/useNarrate';
-import { meeting, noteId, sites, streetState } from './sites';
+import { alone, meeting, noteId, sites, streetState } from './sites';
 import { inspect, useVisit } from './visit';
 import { SceneNotes } from '../ui/SceneNotes';
 import { symbols } from './symbols';
@@ -21,7 +21,8 @@ export function Evidence({option}:{option:string}){
 export function ReviewSources(){
     const chapter=useExperience(s=>s.script?.chapterId);
     const {t}=useTranslation('components-experience');
-    if(!chapter || !sites[chapter])return null;
+    const own=useExperience(s=>alone.has(s.beatId??''));
+    if(!chapter || !sites[chapter] || own)return null;
     return <button type="button" className="mv-revisit" onClick={()=>useExperience.setState({survey:true,inspection:-1})}>
         <BookOpen size={16}/> {t('street.look')}
     </button>;

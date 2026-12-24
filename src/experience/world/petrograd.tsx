@@ -11,6 +11,7 @@ import { SmolnyHall, SmolnyRoom } from './petrograd/hall';
 import { seeded } from './petrograd/model';
 import { October } from './petrograd/October';
 import { PetrogradStreet } from './petrograd/street';
+import { Returning } from './petrograd/Returning';
 
 /** The set is measured in metres; the story's people and cameras stand in a scene this much larger. */
 const METRE = 1.75;
@@ -60,5 +61,6 @@ export function Petrograd1917({ interior, animate = true, visiting = false }: { 
         {!uprising && <BreadLine animate={animate} empty={hungry} />}
         <PetrogradStreet beat={id} ending={ending} animate={animate} uprising={uprising} />
         {hungry && <Rain animate={animate} />}
+        {id === 'election-street' && !visiting && <Returning />}
     </group>;
 }

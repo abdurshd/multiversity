@@ -183,7 +183,7 @@ function FallingSnow({ dusk }: { dusk: boolean }) {
 
 const squareContacts: [number,number,number,number,number][] = [
     [-18,.273,-8,7.5,5.6], [-19,.266,19,5.8,5.1], [14.5,.262,12.2,4.6,2.4], [1,.268,18,2.9,1.95],
-        ...[[-28,-16],[-7,-20],[15,-20],[31,-12],[-13,16],[7,20],[25,13]]
+        ...[[-28,-16],[-7,-20],[15,-20],[31,-12],[-13,16],[14.4,21],[25,13]]
         .map(([x,z]): [number,number,number,number,number] => [x,.255,z,1.15,.85]),
 ];
 
@@ -251,7 +251,7 @@ export function SquareSet({ dusk, deserted, broken = false }: { dusk: boolean; d
         {dusk && <>
             <hemisphereLight args={[deserted ? '#9fb7d8' : '#ced8ef', '#6b5b65', deserted ? .38 : .54]} />
             <pointLight position={[-13,4.93,16]} color="#ffab57" intensity={39} distance={17} decay={2} />
-            <pointLight position={[7,4.93,20]} color="#ffb26e" intensity={46} distance={21} decay={2} />
+            <pointLight position={[14.4,4.93,21]} color="#ffb26e" intensity={46} distance={21} decay={2} />
             <pointLight position={[-7,4.93,-20]} color="#ffae64" intensity={40} distance={16} decay={2} />
         </>}
         <pointLight position={[-19,2.9,22.5]} color="#ffd2a3" intensity={dusk ? 31 : 16} distance={13} decay={2} />

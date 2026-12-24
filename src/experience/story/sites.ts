@@ -67,8 +67,11 @@ const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
     'note-choice':{at:[-4,.2,4.2],turn:.1,scale:.85},negotiation:{at:[-4,.2,4.2],turn:.1,scale:.85},'dusk-choice':{at:[-3.4,.23,12.6],turn:.1,scale:.62},
 };
 
-/** Decisions taken at sea, where there is nowhere to stand, before the Tsar and in Siberia, where Pavel never went. */
-const afloat=new Set(['incheon-choice','sumter-choice','sheet-choice','letters-choice']);
+/** Decisions taken at sea, where there is nowhere to stand. */
+const afloat=new Set(['incheon-choice','sumter-choice']);
+
+/** Decisions the witness has no part in: before the Tsar, and in Siberia, where Pavel never went. */
+export const alone=new Set(['sheet-choice','letters-choice']);
 
 /** The witness comes to where the decision is made. Away from their own street, they stand where that scene's camera looks. */
 export function meeting(site:Site,beat:Beat|null|undefined):{ground:Site;away:boolean}{

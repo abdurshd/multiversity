@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three';
 import type { Vec3 } from '../types';
+import { Mood } from '../look/Mood';
 import { useExperience } from '../store';
 import { Breath, SquareAction } from './russia/action';
 import { battalions, hollowSquare } from './russia/drill';
@@ -52,19 +53,24 @@ function ClosingFrame({ outcome }: { outcome: string }) {
     return null;
 }
 
+/** Months and years after the day itself, when Pavel is met on an ordinary square. */
+const AFTER = new Set(['palace', 'sheet-choice', 'cell', 'road', 'letters-choice', 'post', 'lesson']);
 /** The regiments have gone home or been carried away: only the snow is left. */
 const EMPTY = new Set(['suppression', 'long-night', 'swords']);
 
-export function SenateSquare1825({ dusk = false }: { dusk?: boolean }) {
+export function SenateSquare1825({ dusk = false, visiting = false }: { dusk?: boolean; visiting?: boolean }) {
     const beatId = useExperience(s => s.beatId);
     const outcome = useExperience(s => s.ending?.id) ?? '';
     const finished = beatId === 'ending';
+    const night = useExperience(s => s.beatId === 'dark' && s.narrationIndex > 0) || (finished && outcome === 'long-night');
     const truce = beatId === 'truce' || beatId === 'march-back' || (finished && (outcome === 'truce' || outcome === 'mercy'));
     const deserted = beatId === 'suppression' || (finished && EMPTY.has(outcome));
     const stage = finished && outcome === 'morning' ? 'dark' : beatId ?? '';
     const ranks = useMemo(() => [...hollowSquare(11), ...battalions(12)], []);
     const early = beatId === 'intro' || beatId === 'square';
+    if (AFTER.has(beatId ?? '')) return <SquareSet dusk={false} deserted={false} />;
     return <>
+        {night && <Mood top="#0f1a30" horizon="#34405a" sun="#9fb4dc" cover={.4} night />}
         {!deserted && <CourierTrack />}
         <SquareSet dusk={dusk || deserted || truce} deserted={deserted} broken={beatId === 'guns'} />
         {!deserted && <WinterWatch/>}
@@ -73,7 +79,7 @@ export function SenateSquare1825({ dusk = false }: { dusk?: boolean }) {
         <SquareAction stage={stage} dusk={dusk || truce} deserted={deserted} leaving={truce} />
         {early && <Person position={[-10.7,.23,16.5]} costume="courier" variant={1} angle={1.95} moving={beatId==='intro'} key={beatId} />}
         {!dusk && !finished && <Person position={[-18.2,.23,23.1]} costume="courier" variant={2} angle={-.21} />}
-        {finished && <ClosingFrame outcome={outcome} />}
+        {finished && !visiting && <ClosingFrame outcome={outcome} />}
     </>;
 }
 

@@ -35,12 +35,12 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
     'samarkand-day': street('scholar', '#1d6974', '#e7ac4e', [9, 14], [-19, 19, -20, 41], {
         registan: [0, -17], mosque: [17, -16], mausoleum: [-11, 25], council: [0, 40],
     }, [[0, 2, 5], [-18.6, 16.4, 2.7], [18.4, 9.6, 2.7], [-20, 9, 3.4], [-17, 26, 3], [-11.4, 30.8, 2], [-11, 36, 3.4]]),
-    'senate-1825': street('frock-coat', '#406a5b', '#c9a86a', [3, 25], [-24, 27, -20, 34], {
+    'senate-1825': { ...street('frock-coat', '#406a5b', '#c9a86a', [3, 25], [-24, 27, -20, 34], {
         monument: [-11.5, -13.5], regiments: [0, 1], documents: [1, 19], room: [-18.7, 20],
-    }, SENATE, .23, .95),
+    }, SENATE, .23, .95), model: 'courier-1825' },
     'senate-1825-dusk': { ...street('frock-coat', '#406a5b', '#c9a86a', [3, 25], [-24, 27, -20, 34], {
         space: [-8.2, -5.4], roofs: [23, 22.5], guns: [6.6, -4.4], drummer: [-5.8, 12.4], officers: [-7, 16.4],
-    }, [...SENATE, [9.6, -2.6, 2], [9.4, 1.6, 2], [9.6, 5.8, 2], [-9.9, 15.4, 1.5], [14.6, 21.8, 2.6]], .23, .95), model: 'witness-senate-1825' },
+    }, [...SENATE, [9.6, -2.6, 2], [9.4, 1.6, 2], [9.6, 5.8, 2], [-9.9, 15.4, 1.5], [14.6, 21.8, 2.6]], .23, .95), model: 'courier-1825' },
     // the three below are laid out in metres and stand in a scene 1.75 times as large
     'petrograd-1917': street('suit', '#5f6b52', '#c9a86a', [1, 24], [-15.5, 28, -56, 28], {
         'lenin-bread': [-12, 9], 'lenin-rail': [20.5, -4], 'lenin-press': [-13, -23], 'lenin-council': [0, -55],
@@ -65,7 +65,7 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
     }),
     'sarajevo-1914': street('homburg', '#544a3b', '#d2bc9e', [-22.5, -24.4], [-31, 5, -29, -2], {
         bridge: [-12.6, -28.4], deli: [-29, -19], car: [-8, -16], flags: [4, -19], reformer: [-16, -18],
-    }, [[-10, -16, 3]]),
+    }, [[-10, -16, 3], ...[-34, -26.6, -1.6, 6].map((x): Block => [x, -3.4, 6.9]), [-21.8, -6.8, 2.5], [-6.2, -6.8, 2.5]]),
     'london-1940': street('homburg', '#364459', '#9c896a', [16, 22], [-20, 51, -14, 26], {
         commons: [-3, -14], 'big-ben': [49, -13], balloons: [32, -6], czechs: [-12, -8], churchill: [4, -4],
     }),

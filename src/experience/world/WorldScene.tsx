@@ -539,7 +539,7 @@ function Weather({ environment, env, sunAt, fighting, fine }: { environment: Env
 export function WorldScene({ environment, visiting=false, fine=true }: { environment: EnvironmentId; visiting?:boolean; fine?:boolean }) {
     const fighting = useExperience(s => !visiting && s.phase === 'battle');
     const onFoot = useExperience(s => visiting || s.phase === 'explore');
-    const dark = useSkyMood(s => !!s.mood?.night) && (environment === 'petrograd-1917' || environment === 'union-square-1991');
+    const dark = useSkyMood(s => !!s.mood?.night) && (environment === 'petrograd-1917' || environment === 'union-square-1991' || environment === 'senate-1825-dusk');
     const env = ENV[environment];
     const sunAt = useMemo<[number, number, number]>(() => fighting ? [-116, 87, -75] : onFoot ? [env.sunPos[0]*1.3,env.sunPos[1],env.sunPos[2]*1.3] : env.sunPos, [fighting, onFoot, env]);
     // a set may lower the sun for one moment of its story
@@ -578,7 +578,7 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
             {!space && <Land environment={environment} base={env.ground} variant={env.groundVar} winter={winter} night={NIGHT.has(environment)} fine={fine} sunk={environment === 'western-front' && !fighting ? 6 : 0} />}
             <Turf environment={environment} fine={fine} />
             {environment === 'senate-1825' || environment === 'senate-1825-dusk' ? (
-                <SenateSquare1825 dusk={environment === 'senate-1825-dusk'} />
+                <SenateSquare1825 dusk={environment === 'senate-1825-dusk'} visiting={visiting} />
             ) : environment === 'assembly-1825' ? (
                 <Assembly1825 />
             ) : environment === 'winter-palace-1825' || environment === 'fortress-1826' || environment === 'siberia-1828' ? (

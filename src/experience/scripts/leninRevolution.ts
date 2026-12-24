@@ -436,14 +436,15 @@ export const leninRevolutionScript: ExperienceScript = {
             "shots": [
                 {
                     "path": [
-                        [-2.6, 5.9, -13.6],
-                        [-4.2, 5.4, -15.4]
+                        [5.6, 3.9, 2.4],
+                        [4.4, 3.7, 0.6]
                     ],
                     "lookPath": [
-                        [-15.4, 3.06, -33.07]
+                        [-1.6, 3.5, -30],
+                        [-1.9, 3.5, -30]
                     ],
                     "duration": 7,
-                    "fov": 40
+                    "fov": 42
                 }
             ],
             "narration": [

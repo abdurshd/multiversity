@@ -47,7 +47,7 @@ export function lantern(b: Builder, x: number, z: number, dusk: boolean, y = .16
 export function streetProps(b: Builder, dusk: boolean) {
     const { box, column, beam, profile, add } = b;
     const random = seeded(71);
-    for (const [x, z] of [[-28,-16],[-7,-20],[15,-20],[31,-12],[-13,16],[7,20],[25,13]]) lantern(b, x, z, dusk);
+    for (const [x, z] of [[-28,-16],[-7,-20],[15,-20],[31,-12],[-13,16],[14.4,21],[25,13]]) lantern(b, x, z, dusk);
 
     const x = -19, z = 19;
     box(p.graniteDark, [7.8,.32,6.3], [x,.27,z]);

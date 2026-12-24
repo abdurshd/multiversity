@@ -51,7 +51,8 @@ export function buildCorners(): Built {
 
     // the bay opposite
     const at: Triple = [-8.5 / k, 0, -12.5 / k], r = 1.75, wall = '#dce3e4', copper = '#6f9a88';
-    m.add(new ConeGeometry(r, 1.5, 20).rotateX(Math.PI), LIGHT, [at[0], 3.6, at[2]]);
+    // a stepped corbel carries the bay over the pavement
+    m.add(new LatheGeometry([[0, 0], [.2, .02], [.34, .16], [.36, .3], [.62, .36], [.66, .5], [.98, .66], [1.02, .82], [1.36, .98], [1.4, 1.14], [r - .04, 1.32], [r + .06, 1.5]].map(([a, y]) => new Vector2(a, y)), 28), wall, [at[0], 2.85, at[2]]);
     m.add(new CylinderGeometry(r, r, 8.4, 24), wall, [at[0], 8.5, at[2]]);
     for (const y of [4.35, 7.7, 11.1, 12.7]) m.add(new CylinderGeometry(r + .14, r + .14, .2, 24), LIGHT, [at[0], y, at[2]]);
     for (const turn of [Math.PI, Math.PI * 1.25, Math.PI * 1.5]) { const f = m.face([at[0] + Math.sin(turn) * (r - .03), 0, at[2] + Math.cos(turn) * (r - .03)], turn); for (const y of [5.85, 9.3]) f.sash(0, y, .86, 1.95, { cols: 2, rows: 4, head: y < 7 ? 'keystone' : 'arch', trim: LIGHT }); f.sash(0, 11.95, .6, .6, { cols: 2, rows: 2, trim: LIGHT }); }
