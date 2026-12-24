@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Wood, type Planted } from '../../look/Wood';
 import { SNOWED } from '../../look/foliage';
+import { fractal } from '../../look/relief';
 import { gaitFor } from '../../people/casting';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
 import { mulberry32 } from '../parts';
@@ -52,46 +53,51 @@ export function Block({ at, size, color, turn = 0, texture, shadow = true }: { a
 }
 
 /** Uneven overlapping massifs. Both the ridge profile and the snow line follow the slope. */
+/** Ranges on the horizon: ridges run down from each summit, gullies between them, rock where it is steep. */
 export function MountainChain({ centers, snow = false, seed = 31 }: { centers: [number, number, number, number, number][]; snow?: boolean; seed?: number }) {
     const geometry = useMemo(() => {
-        const rand = mulberry32(seed);
-        const vertices: number[] = [];
-        const colors: number[] = [];
-        const tint = new THREE.Color();
-        const steps = 24;
-        const rings = 12;
-        for (const [x, z, width, length, peak] of centers) {
-            const phase = rand() * 7;
-            const sample = (radial: number, index: number): Point => {
-                const angle = index * 2 * Math.PI / steps;
-                const radius = radial / rings;
-                const rim = 1 + 0.14 * Math.sin(5 * angle + phase) + 0.15 * Math.cos(3 * angle - phase);
-                const ridge = 1 + radius * (0.29 * Math.cos(5 * angle + radius * 2 + phase) + 0.44 * Math.sin(2 * angle + phase));
-                const shoulder = radius * (1 - radius) * 0.19 * Math.cos(angle - phase);
-                const rise = (1 - radius ** 1.48) ** 1.63 * ridge + shoulder;
-                return [x + Math.cos(angle) * width * radius * rim, -2 + peak * rise, z + Math.sin(angle) * length * radius * rim];
+        const steps = 150, rings = 60;
+        const position: number[] = [], colour: number[] = [], uv: number[] = [], index: number[] = [];
+        const relief = fractal(256, 5, 6, seed, .52);
+        const sample = (u: number, v: number) => {
+            const x = ((u % 1 + 1) % 1) * 256, y = ((v % 1 + 1) % 1) * 256, i = Math.floor(x), j = Math.floor(y), s = x - i, t = y - j;
+            const at = (a: number, b: number) => relief[(b & 255) * 256 + (a & 255)];
+            return (at(i, j) * (1 - s) + at(i + 1, j) * s) * (1 - t) + (at(i, j + 1) * (1 - s) + at(i + 1, j + 1) * s) * t;
+        };
+        const ridged = (u: number, v: number) => 1 - Math.abs(sample(u, v) * 2 - 1) * 2.6;
+        const grass = new THREE.Color(snow ? '#7d8a8c' : '#5c7043'), rock = new THREE.Color(snow ? '#5d666c' : '#7c7867'), cap = new THREE.Color(snow ? '#e8eef2' : '#8d9068'), tint = new THREE.Color();
+        centers.forEach(([x, z, wide, long, peak], n) => {
+            const first = position.length / 3, off = n * .37 + seed * .013;
+            const height = (px: number, pz: number) => {
+                const u = px / (wide * 1.2), v = pz / (long * 1.2), r = Math.min(1, Math.hypot(u, v) * (1 + (sample(u * .3 + off, v * .3) - .5) * .7));
+                const dome = (1 - r) ** 1.25 * (1 + .7 * r), edge = 1 - r ** 4;
+                return -2 + peak * (dome * (.72 + .42 * ridged(px / 150 + off, pz / 150 + off)) + (sample(px / 46 + off, pz / 46) - .5) * .16 * edge * (1 - dome * .4));
             };
-            const triangle = (a: Point, b: Point, c: Point) => {
-                const height = ((a[1] + b[1] + c[1]) / 3) / peak;
-                const exposure = Math.sin((a[0] + a[2]) * 0.18) * 0.1;
-                tint.set(snow ? height + exposure > 0.23 ? '#c6d0d5' : '#74858b' : height + exposure > 0.59 ? '#717a60' : '#4c654e');
-                tint.multiplyScalar(0.9 + rand() * 0.16 + height * 0.09);
-                vertices.push(...a, ...b, ...c);
-                for (let j = 0; j < 3; j++) colors.push(tint.r, tint.g, tint.b);
-            };
-            for (let r = 0; r < rings; r++) for (let a = 0; a < steps; a++) {
-                triangle(sample(r, a), sample(r + 1, a + 1), sample(r + 1, a));
-                if (r > 0) triangle(sample(r, a), sample(r, a + 1), sample(r + 1, a + 1));
+            for (let i = 0; i <= rings; i++) for (let k = 0; k <= steps; k++) {
+                const angle = k / steps * Math.PI * 2, r = (i / rings) ** .9 * 1.2;
+                const px = Math.cos(angle) * wide * 1.2 * r, pz = Math.sin(angle) * long * 1.2 * r, y = height(px, pz);
+                const slope = Math.hypot(height(px + 1.2, pz) - y, height(px, pz + 1.2) - y) / 1.2;
+                position.push(x + px, i === rings ? Math.min(y, -2) : y, z + pz);
+                uv.push(px / 21, pz / 21);
+                tint.copy(grass).lerp(cap, THREE.MathUtils.smoothstep(y / peak + (sample(px / 30, pz / 30) - .5) * .5, snow ? .12 : .55, snow ? .4 : 1))
+                    .lerp(rock, THREE.MathUtils.smoothstep(slope, .75, 1.5) * .85).multiplyScalar(.82 + sample(px / 24 + .3, pz / 24) * .36);
+                tint.toArray(colour, colour.length);
+                if (i && k < steps) {
+                    const p = first + i * (steps + 1) + k, q = p - steps - 1;
+                    index.push(q, q + 1, p, q + 1, p + 1, p);
+                }
             }
-        }
+        });
         const mesh = new THREE.BufferGeometry();
-        mesh.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-        mesh.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+        mesh.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
+        mesh.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+        mesh.setAttribute('color', new THREE.Float32BufferAttribute(colour, 3));
+        mesh.setIndex(index);
         mesh.computeVertexNormals();
         return mesh;
     }, [centers, seed, snow]);
     useLayoutEffect(() => () => geometry.dispose(), [geometry]);
-    return <mesh geometry={geometry} receiveShadow><meshStandardMaterial vertexColors roughness={1} flatShading /></mesh>;
+    return <mesh geometry={geometry} receiveShadow><meshStandardMaterial vertexColors roughness={1} userData-grain="ground" /></mesh>;
 }
 
 export function Grove({ strips, count, seed, snow = false }: { strips: [number, number, number, number][]; count: number; seed: number; snow?: boolean }) {

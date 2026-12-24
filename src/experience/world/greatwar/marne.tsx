@@ -7,7 +7,11 @@ import { Flag } from '../civilwar';
 import { gableGeometry } from '../colonial';
 import { mulberry32 } from '../parts';
 import { DispatchTable, PeriodFigure } from './people';
+import { Quarter, type Plot } from '../../look/Quarter';
+import { Column } from '../../people/Column';
+import { Model } from '../Model';
 import { Motorcar } from './sarajevo';
+import { buildTower } from './tower';
 import { Batch, Box, Grove, Surface, type Placement } from './scenery';
 
 import { marneRoad as roadZ } from '../../battle/landforms';
@@ -31,68 +35,21 @@ function Road({ offset, width, height, color }: { offset: number; width: number;
     );
 }
 
-function ParisTower() {
-    const framework = useMemo(() => {
-        const items: Placement[] = [];
-        const post = (from: Vec3, to: Vec3, width: number, color: string) => {
-            const direction = new THREE.Vector3(...to).sub(new THREE.Vector3(...from));
-            const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.clone().normalize());
-            const r = new THREE.Euler().setFromQuaternion(q);
-            items.push({ at: [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2],
-                size: [width, direction.length(), width], rotation: [r.x, r.y, r.z], color });
-        };
-        const frames = [[0, 9.8], [8, 7.65], [15, 6.1], [22, 4.9], [29, 3.85], [37, 2.65], [45, 1.65], [52, 0.92], [56, 0.62]];
-        for (let ring = 0; ring < frames.length - 1; ring++) {
-            const [y, radius] = frames[ring];
-            const [top, smaller] = frames[ring + 1];
-            for (const side of [[-1, -1], [-1, 1], [1, 1], [1, -1]]) {
-                const [x, z] = side;
-                const [xx, zz] = z === x ? [-x, z] : [x, -z];
-                post([x * radius, y, z * radius], [x * smaller, top, z * smaller], radius * 0.11, '#665a4c');
-                if (ring > 0) {
-                    post([x * radius, y, z * radius], [xx * smaller, top, zz * smaller], 0.24, '#786a56');
-                    post([xx * radius, y, zz * radius], [x * smaller, top, z * smaller], 0.23, '#786a56');
-                    post([x * radius, y, z * radius], [xx * radius, y, zz * radius], 0.31, '#7f6e59');
-                }
-            }
-        }
-        return items;
-    }, []);
-    return (
-        <group position={[-54, 9, -190]} rotation={[0, 0.2, 0]}>
-            <Batch items={framework} />
-            {[[15, 13], [29, 8.7], [55.5, 2.65]].map(([y, width]) => <Box key={y} at={[0, y, 0]} size={[width, y < 30 ? 0.79 : 0.66, width]} color="#796752" />)}
-            {[0, Math.PI / 2, Math.PI, -Math.PI / 2].map((angle) => (
-                <mesh key={angle} rotation={[0, angle, 0]} position={[Math.sin(angle) * 7.8, 1.7, Math.cos(angle) * 7.8]} scale={[1, 0.86, 1]}>
-                    <torusGeometry args={[8.45, 0.39, 6, 18, Math.PI]} />
-                    <meshStandardMaterial color="#77634f" roughness={0.8} />
-                </mesh>
-            ))}
-            <Box at={[0, 57.2, 0]} size={[0.8, 2.5, 0.8]} color="#75644e" />
-        </group>
-    );
-}
+/** Paris on the horizon. The haze between makes up for the real distance. */
+const PARIS: Plot[] = (() => {
+    const random = mulberry32(30);
+    return Array.from({ length: 150 }, (_, i) => ({
+        x: -250 + (i % 38) * 10.5 + random() * 5, z: -205 - Math.floor(i / 38) * 19 - random() * 9,
+        wide: 7 + random() * 6, deep: 8 + random() * 5, high: 6 + random() * 7, turn: (random() - .5) * .5,
+    }));
+})();
+const rise = (x: number, z: number) => Math.max(0, Math.hypot(x, z) - 140) * .05;
 
-function ParisSkyline() {
-    const city = useMemo(() => {
-        const random = mulberry32(30);
-        const blocks: Placement[] = [];
-        for (let row = 0; row < 4; row++) {
-            for (let i = 0; i < 36; i++) {
-                const x = -168 + i * 6.4 + random() * 3 + row * 2.5;
-                const z = -170 - row * 17 - random() * 8;
-                const w = 4.4 + random() * 3;
-                const y = 3.6 + random() * 7;
-                const ground = Math.max(0, Math.hypot(x, z) - 140) * 0.102;
-                const color = ['#998b77', '#afa389', '#aa9782', '#b2a68e'][Math.floor(random() * 4)];
-                blocks.push({ at: [x, ground + y / 2, z], size: [w, y, 5.8], color });
-                blocks.push({ at: [x, ground + y + 0.6, z], size: [w * 0.83, 1.22, 4.4], color: '#7e7165' });
-                blocks.push({ at: [x + w * 0.24, ground + y + 1.38, z + 0.9], size: [0.56, 1.84, 0.55], color: '#847163' });
-            }
-        }
-        return blocks;
-    }, []);
-    return <Batch items={city} />;
+function Paris() {
+    return <>
+        <Quarter plots={PARIS} style="stone" height={rise} shadow={false} />
+        <Model build={buildTower} position={[-54, 3, -240]} rotation={[0, .2, 0]} scale={.24} roughness={.9} metalness={0} grain="none" />
+    </>;
 }
 
 const villageBuildings: [number, number, number][] = [
@@ -218,25 +175,8 @@ function Convoy() {
     );
 }
 
-function March({ occupation = false }: { occupation?: boolean }) {
-    const column = useRef<THREE.Group>(null);
-    useFrame(({ clock }) => {
-        if (column.current) column.current.position.z = Math.sin(clock.elapsedTime * 0.48) * 1.35;
-    });
-    return (
-        <group ref={column}>
-            {Array.from({ length: 10 }, (_, i) => (
-                <PeriodFigure key={i} at={[(i % 2 ? 1 : -1) * (1.08 + (i % 3) * 0.16), 0.11, (occupation ? -65 : 13) + Math.floor(i / 2) * 2.6]}
-                    wardrobe="soldier" coat={i % 2 ? '#626b55' : '#77725d'} facing={Math.PI} scale={1.18 + (i % 4) * 0.055} pose={i % 3 ? 'lean' : 'stand'} />
-            ))}
-        </group>
-    );
-}
-
 export function MarneSet() {
     const beat = useExperience((s) => s.beatId);
-    const ending = useExperience((s) => s.ending?.id);
-    const occupation = beat === 'paris-falls' || beat === 'ending' && ending === 'german-victory';
     const battle = beat === 'marne-wheel' || beat === 'marne-encircle';
     const showTable = ['explore-marne', 'schlieffen-choice', 'guns-of-august'].includes(beat);
     return (
@@ -251,21 +191,13 @@ export function MarneSet() {
             <Grove positions={roadsideTrees} style="poplar" seed={45} />
             <WheatField />
             <Village />
-            <ParisSkyline />
-            <ParisTower />
+            <Paris />
             <Convoy />
             {showTable && <RouteTable />}
             {battle && <Flag position={[-29, 0.1, 49]} kind="german-empire" height={6.7} size={0.63} />}
-            {beat === 'guns-of-august' && <March />}
-            {!occupation && <Flag position={[-11, 0.1, -56]} kind="france" height={6.4} size={0.62} />}
-            {!occupation && <Flag position={[31, 0.1, -43]} kind="uk" height={6} size={0.57} />}
-            {occupation && (
-                <>
-                    <March occupation />
-                    <Flag position={[-4, 0, -66]} kind="german-empire" height={8.4} size={0.84} />
-                    <Flag position={[6.4, 0, -66]} kind="german-empire" height={8.15} size={0.83} />
-                </>
-            )}
+            {beat === 'guns-of-august' && <Column kind="pickelhaube" from={[-1, 52]} to={[3, -44]} ranks={16} metre={1.3} tint="#7d8170" />}
+            <Flag position={[-11, 0.1, -56]} kind="france" height={6.4} size={0.62} />
+            <Flag position={[31, 0.1, -43]} kind="uk" height={6} size={0.57} />
             <hemisphereLight args={['#d5dece', '#857052', 0.37]} />
         </group>
     );

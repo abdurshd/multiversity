@@ -408,11 +408,11 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
         [`storm${s}`]: {
             kind: 'cinematic',
             id: `storm${s}`,
-            environment: 'southwick-1944',
+            environment: 'channel-1944',
             next: `omaha-delay${s}`,
             shots: [
-                { path: [[34, 36, 184], [37, 39, 178]], lookPath: [[-14, 35, 233]], duration: 9, fov: 57 },
-                { path: [[61, 40, 215], [52, 44, 208]], lookPath: [[-3, 37, 270]], duration: 8, fov: 56 },
+                { path: [[17, 6.5, 30], [11, 7.6, 25]], lookPath: [[-9, 4.5, -26]], duration: 9, fov: 52 },
+                { path: [[62, 13, 24], [50, 17, 16]], lookPath: [[-10, 9, -46]], duration: 8, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'On 19 June, the date of the next good tides, the worst Channel storm in forty years blows for four days. The invasion is postponed again, into July.', hold: 4 },

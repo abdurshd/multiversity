@@ -127,10 +127,10 @@ export function ShipMotion({ position, rotation = 0, speed = 0, travel = 40, sto
         const distance = travel * (1 - Math.exp(-t * Math.abs(speed) / travel)) * Math.sign(speed);
         const heading = rotation + turn * (1 - Math.exp(-t * .24));
         ref.current.position.set(position[0] + Math.sin(heading) * distance,
-            position[1] + Math.sin(t * 1.5 + position[0]) * (storm ? .72 : .14),
+            position[1] + Math.sin(t * 1.5 + position[0]) * (storm ? 1.05 : .14),
             position[2] + Math.cos(heading) * distance);
-        ref.current.rotation.set(Math.sin(t * 1.22 + position[2]) * (storm ? .07 : .012), heading,
-            Math.cos(t * 1.7 + position[0]) * (storm ? .045 : .01));
+        ref.current.rotation.set(Math.sin(t * 1.22 + position[2]) * (storm ? .1 : .012), heading,
+            Math.cos(t * 1.7 + position[0]) * (storm ? .085 : .01));
     });
     return <group ref={ref} position={position} rotation={[0, rotation, 0]}>{children}</group>;
 }

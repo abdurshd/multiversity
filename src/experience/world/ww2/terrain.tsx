@@ -66,48 +66,62 @@ export function OmahaTerrain() {
     return <mesh geometry={geometry} receiveShadow><meshStandardMaterial map={surface} vertexColors roughness={.91} /></mesh>;
 }
 
-/** Shell scars sit nearly flush with the field so they stay clear of formations. */
-export function ImpactScars({ coast = false, seed }: { coast?: boolean; seed: number }) {
-    const spots = useMemo(() => {
-        const random = mulberry32(seed);
-        return Array.from({ length: 28 }, () => {
-            const x = (random() - .5) * 176;
-            const z = coast ? -32 + random() * 82 : (random() - .5) * 107;
-            return [x, z, .9 + random() * 2.1, random() * Math.PI] as const;
-        });
-    }, [coast, seed]);
-    return (
-        <group>
-            <instancedMesh args={[undefined, undefined, spots.length]} ref={(mesh) => {
-                if (!mesh) return;
-                const dummy = new THREE.Object3D();
-                const color = new THREE.Color();
-                for (const [index, [x, z, size, angle]] of spots.entries()) {
-                    dummy.position.set(x, coast ? coastHeight(x, z) + .12 : .12, z);
-                    dummy.rotation.set(-Math.PI / 2, 0, angle);
-                    dummy.scale.set(size, size * (.6 + index % 5 * .1), 1);
-                    dummy.updateMatrix();
-                    mesh.setMatrixAt(index, dummy.matrix);
-                    color.set(index % 2 ? '#5f554a' : '#756551');
-                    mesh.setColorAt(index, color);
-                }
-                mesh.instanceMatrix.needsUpdate = true;
-            }}>
-                <circleGeometry args={[1, 12]} />
-                <meshStandardMaterial color="#ffffff" roughness={1} />
-            </instancedMesh>
-        </group>
-    );
+/** A shell hole: scorched bowl, thrown-up rim, then a skirt that runs into the ground. */
+function buildCrater() {
+    const rings: [number, number, string][] = [[0, .03, '#4a4036'], [.45, .05, '#54483c'], [.78, .22, '#6e604f'], [.98, .4, '#8a7a63'], [1.12, .37, '#93836a'], [1.5, .1, '#a3937a'], [1.95, -.12, '#a89a80']];
+    const sides = 30, at: number[] = [], paint: number[] = [], index: number[] = [], tint = new THREE.Color();
+    rings.forEach(([r, y, colour], k) => {
+        for (let i = 0; i <= sides; i++) {
+            const a = i / sides * Math.PI * 2, rag = k > 1 ? 1 + Math.sin(a * 3 + 1) * .07 + Math.sin(a * 7 + k) * .05 : 1;
+            at.push(Math.cos(a) * r * rag, y * (k > 1 && k < 6 ? .82 + Math.sin(a * 5 + k * 2) * .2 : 1), Math.sin(a) * r * rag);
+            tint.set(colour).multiplyScalar(.94 + Math.sin(a * 11 + k * 5) * .07).toArray(paint, paint.length);
+            if (k && i < sides) { const n = k * (sides + 1) + i, m = n - sides - 1; index.push(m, m + 1, n, m + 1, n + 1, n); }
+        }
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(paint, 3));
+    g.setIndex(index);
+    g.computeVertexNormals();
+    return g;
 }
 
-export function Woodland({ spots, seed = 831 }: { spots: [number, number, number][]; seed?: number }) {
+/** Shell holes stay low so they keep clear of formations. */
+export function ImpactScars({ coast = false, seed }: { coast?: boolean; seed: number }) {
+    const holes = useMemo(() => {
+        const random = mulberry32(seed), spot = new THREE.Object3D(), tint = new THREE.Color();
+        const mesh = new THREE.InstancedMesh(buildCrater(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 44);
+        mesh.material.userData.grain = 'ground';
+        const up = new THREE.Vector3(0, 1, 0), lean = new THREE.Vector3(), spin = new THREE.Quaternion();
+        for (let i = 0; i < mesh.count; i++) {
+            const x = (random() - .5) * 190, z = coast ? -36 + random() * 84 : (random() - .5) * 112, size = .9 + random() ** 2 * 2.6;
+            const y = coast ? coastHeight(x, z) : 0;
+            if (coast) lean.set(coastHeight(x - 1, z) - coastHeight(x + 1, z), 2, coastHeight(x, z - 1) - coastHeight(x, z + 1)).normalize();
+            else lean.copy(up);
+            spot.position.set(x, y + .02, z);
+            spot.quaternion.setFromUnitVectors(up, lean).multiply(spin.setFromAxisAngle(up, random() * 6.3));
+            spot.scale.set(size, .7 + size * .22, size * (.85 + random() * .3));
+            spot.updateMatrix();
+            mesh.setMatrixAt(i, spot.matrix);
+            mesh.setColorAt(i, tint.set(coast ? '#ffffff' : '#fff2da').multiplyScalar(.9 + random() * .25));
+        }
+        mesh.receiveShadow = true;
+        mesh.frustumCulled = false;
+        return mesh;
+    }, [coast, seed]);
+    useEffect(() => () => { holes.geometry.dispose(); holes.material.dispose(); holes.dispose(); }, [holes]);
+    return <primitive object={holes} />;
+}
+
+export function Woodland({ spots, seed = 831, summer = false }: { spots: [number, number, number][]; seed?: number; summer?: boolean }) {
     const trees = useMemo(() => {
         const random = mulberry32(seed);
         return spots.map((at): Planted => {
             const kind = random();
+            if (summer) return { at, tall: 6 + random() * 9, species: kind < .62 ? 'oak' : 'linden' };
             return { at, tall: 9 + random() * 11, species: kind < .55 ? 'spruce' : kind < .7 ? 'pine' : 'oak', leaf: kind > .86 ? '#94793f' : undefined };
         });
-    }, [spots, seed]);
+    }, [spots, seed, summer]);
     return <Wood trees={trees} far={spots.length > 60} shadow />;
 }
 

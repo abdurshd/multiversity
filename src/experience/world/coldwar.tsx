@@ -1,3 +1,4 @@
+import { MushroomCloud } from './coldwar/Blast';
 import { Chairs, Table, type Place } from './Furniture';
 import { BriefingFiles } from './places/BriefingFiles';
 import { Apron } from './places/Apron';
@@ -12,6 +13,7 @@ import { Flag } from './civilwar';
 import { Grove, Surface } from './greatwar/scenery';
 import { PeriodFigure } from './greatwar/people';
 import { TankProp } from './ww2';
+import { Mood } from '../look/Mood';
 import { Sea } from '../look/Sea';
 import { ShipMotion, Wake } from './ww2/naval';
 import { FleetShip, RampBoat } from './korea/harbor';
@@ -21,7 +23,7 @@ import { mulberry32 } from './parts';
 import { townsfolk } from '../people/casting';
 import { Painting } from './modern/Painting';
 import { b, Crowd, InstancedBoxes, Lamps, RoomShell, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
-import { BriefingBoard, Freighter, MissileLauncher, MushroomCloud, Palms, Sedan, Skymaster, Submarine, Truck } from './coldwar/props';
+import { BriefingBoard, Freighter, MissileLauncher, Palms, Sedan, Skymaster, Submarine, Truck } from './coldwar/props';
 
 const civilians = ['#3d3a36', '#58504a', '#6b5d4c', '#2f3338', '#7a6f5f', '#4a4e44'];
 const sovietGreen = '#56603e';
@@ -391,7 +393,6 @@ export function Cuba1962() {
     const exchange = id === 'exchange' || ending === 'nuclear-war';
     const battle = id === 'cuba-battle';
     const beaten = id === 'invasion-fails' || ending === 'soviet-victory-cuba';
-    const field = useMemo(() => groundNoise('#6f8a44', [26, 12]), []);
     const palms = useMemo<Vec3[]>(() => {
         const random = mulberry32(61);
         return [
@@ -401,10 +402,6 @@ export function Cuba1962() {
     }, []);
     return (
         <group>
-            <mesh receiveShadow position={[0, 0.04, -120]} rotation={[-Math.PI / 2, 0, 0]}>
-                <planeGeometry args={[700, 310]} />
-                <meshStandardMaterial map={field} color="#86a050" roughness={1} />
-            </mesh>
             <mesh receiveShadow position={[0, 0.06, 58]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[320, 66]} />
                 <meshStandardMaterial color="#e2cf9c" roughness={1} />
@@ -439,6 +436,7 @@ export function Cuba1962() {
                 <Flag position={[0, 0, 30]} kind="cuba" height={12} size={1.3} />
             </>}
             {exchange && <>
+                <Mood top="#3a2f3c" horizon="#b8764c" sun="#ffb27a" cover={.62} />
                 <MushroomCloud at={[-120, 0, -520]} size={1.4} />
                 <MushroomCloud at={[160, 0, -620]} size={1.1} delay={3} />
                 <MushroomCloud at={[30, 0, -760]} size={1.6} delay={6} />

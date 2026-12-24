@@ -1,3 +1,5 @@
+import { Column } from '../people/Column';
+import { Truck } from './coldwar/props';
 import { WeatherPost } from './places/WeatherPost';
 import { Transit } from "./places/Street";
 import { Whitehall } from './places/Whitehall';
@@ -891,12 +893,8 @@ export function Jeep({ position, rotation = 0 }: { position: [number, number, nu
 export function Southwick1944() {
     const beat = useExperience(state => state.beatId);
     const reduced = beat.endsWith('-b');
-    const storm = beat.startsWith('storm');
     const briefing = beat.startsWith('dday-choice');
     const yard = useMemo(() => groundNoise('#5b5e56', [9, 7], 71), []);
-    const fleet: [number, number][] = reduced
-        ? [[-16, 232], [-64, 264], [70, 295]]
-        : [[-16, 232], [-64, 264], [70, 264], [3, 300], [113, 305], [-104, 315]];
     if (briefing) return (
         <group>
             <PlanningRoom dark naval subdued={reduced} />
@@ -907,7 +905,6 @@ export function Southwick1944() {
     return (
         <group>
             <Mood top="#26384d" horizon="#647783" />
-            {!storm && <>
                 <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, .07, 0]} receiveShadow>
                     <planeGeometry args={[78, 52]} />
                     <meshStandardMaterial map={yard} color="#83909a" roughness={.52} />
@@ -923,15 +920,6 @@ export function Southwick1944() {
                 <Trees count={45} innerRadius={52} outerRadius={143} seed={71} />
                 <Rain center={[0, 0, -7]} />
                 <pointLight position={[-4, 4, -15]} color="#ffc288" intensity={24} distance={18} />
-            </>}
-            <Sea z={830} y={28} size={1850} depth={1310} color="#293c4a" rough />
-            {fleet.map(([x, z], i) => <Warship key={x} position={[x, 27.4, z]} rotation={Math.PI * .48 + i * .035} length={58 + i % 3 * 14} storm />)}
-            {storm && <>
-                <Rain center={[0, 27, 223]} span={160} />
-                <Rain center={[3, 27, 298]} span={126} />
-                <BarrageBalloon position={[-55, 61, 250]} />
-                <BarrageBalloon position={[78, 66, 292]} phase={2} />
-            </>}
         </group>
     );
 }
@@ -939,11 +927,11 @@ export function Southwick1944() {
 // ─── Omaha Beach, 6 June 1944 ───────────────────────────────────────────────
 const beachedCraft = () => buildLandingCraft(true);
 
-function LandingCraft({ position, retreat = false, rotation = 0, beached = false, crewed = false }: {
-    position: Vec3; retreat?: boolean; rotation?: number; beached?: boolean; crewed?: boolean;
+function LandingCraft({ position, retreat = false, rotation = 0, beached = false, crewed = false, gale = false }: {
+    position: Vec3; retreat?: boolean; rotation?: number; beached?: boolean; crewed?: boolean; gale?: boolean;
 }) {
     return (
-        <ShipMotion position={position} rotation={rotation + (retreat ? Math.PI : 0)} speed={beached ? 0 : -3.65} travel={retreat ? 42 : 13}>
+        <ShipMotion position={position} rotation={rotation + (retreat ? Math.PI : 0)} speed={beached ? 0 : gale ? -1.1 : -3.65} travel={retreat ? 42 : 13} storm={gale}>
             <Model build={beached ? beachedCraft : buildLandingCraft} position={[0, .55, 0]} rotation={[0, Math.PI, 0]} scale={1.08} roughness={.82} />
             {crewed && <group position={[0, 1.36, 0]}>
                 <Soldiers spots={[[-.63, -2.2, 2.83], [.55, -1.6, 2.75], [-.55, -.69, 3.08], [.61, .43, -2.9], [-.52, 1.39, 2.95]]}
@@ -952,6 +940,45 @@ function LandingCraft({ position, retreat = false, rotation = 0, beached = false
             {!beached && <Wake position={[0, 1.35, 4.1]} length={24} width={11} />}
         </ShipMotion>
     );
+}
+
+/** The Channel in the June gale: warships in line, landing craft thrown about in front of them. */
+export function Channel1944() {
+    const reduced = useExperience(state => state.beatId).endsWith('-b');
+    const fleet: [number, number][] = reduced
+        ? [[-34, -52], [44, -96], [-120, -140]]
+        : [[-34, -52], [44, -96], [-120, -140], [118, -168], [-20, -190], [-210, -230]];
+    return (
+        <group>
+            <Mood top="#26343f" horizon="#6d7a83" />
+            <Sea z={-160} y={1} size={900} color="#22394a" rough />
+            {fleet.map(([x, z], i) => <Warship key={x} position={[x, -.2, z]} rotation={Math.PI * .46 + i * .04} length={58 + i % 3 * 14} storm />)}
+            <LandingCraft position={[-3, 1.1, 2]} rotation={.5} gale crewed />
+            <LandingCraft position={[-26, 1.1, -14]} rotation={.36} gale crewed />
+            {!reduced && <LandingCraft position={[22, 1.1, -24]} rotation={.62} gale crewed />}
+            <Rain center={[4, 0, 0]} span={90} />
+            <Rain center={[0, 0, -60]} span={160} />
+            <BarrageBalloon position={[-46, 40, -60]} />
+            <BarrageBalloon position={[66, 46, -110]} phase={2} />
+        </group>
+    );
+}
+
+/** Gun posts are cut into the slope: the floor sits at the lowest corner. */
+const dugIn = (x: number, z: number) => Math.min(...[[-6, 5], [6, 5], [0, 6], [-6, -3], [6, -3]].map(([a, b]) => coastHeight(x + a, z + b))) - .25;
+
+/** The evening of the landing: columns climb the draw past the captured guns while the beach fills up. */
+function BeachHeld() {
+    const climb = (x: number, z: number) => coastHeight(x, z);
+    return <>
+        <Column kind="m1" from={[22, 62]} to={[8, -118]} files={2} ranks={26} gap={2.2} abreast={1.8} metre={2.13} pace={1.05} tint="#7c8560" height={climb} />
+        <Column kind="m1" from={[-30, 66]} to={[-74, -96]} files={2} ranks={18} gap={2.4} abreast={1.8} metre={2.13} pace={.95} tint="#747c5a" height={climb} />
+        {([[2, -14, 2.9], [-6, -26, 3.05], [31, 9, 2.7]] as const).map(([x, z, turn]) => <TankProp key={x} position={[x, coastHeight(x, z), z]} rotation={turn} color="#5d6b3c" />)}
+        {([[38, -8, 2.8], [45, 6, 3.1], [-22, 14, -2.8], [-15, 27, 3]] as const).map(([x, z, turn]) => <Truck key={x} at={[x, coastHeight(x, z), z]} heading={turn} color="#5d6843" canvas="#76795a" />)}
+        <BarrageBalloon position={[-62, 44, 62]} />
+        <BarrageBalloon position={[34, 52, 84]} phase={2} />
+        <BarrageBalloon position={[96, 47, 70]} phase={4} />
+    </>;
 }
 
 export function Normandy1944() {
@@ -1014,23 +1041,23 @@ export function Normandy1944() {
             <DetailMesh parts={stakes} shadows />
             {[-94, -46, 4, 48, 92].map((x, i) => {
                 const z = i === 2 ? -48 : -73 - (i % 2) * 8;
-                return <Bunker key={x} position={[x, coastHeight(x, z) - .3, z]} rotation={i % 2 ? -.2 : .16} size={i === 2 ? 1.5 : 1.9} damaged={won && i < 3} />;
+                return <Bunker key={x} position={[x, dugIn(x, z), z]} rotation={i % 2 ? -.2 : .16} size={i === 2 ? 1.5 : 1.9} damaged={won && i < 3} />;
             })}
             {reinforced && <>
-                <Bunker position={[-28, coastHeight(-28, -47), -47]} size={1.6} />
-                <Bunker position={[29, coastHeight(29, -48), -48]} size={1.6} rotation={-.31} />
+                <Bunker position={[-28, dugIn(-28, -47), -47]} size={1.6} />
+                <Bunker position={[29, dugIn(29, -48), -48]} size={1.6} rotation={-.31} />
                 <Sandbags from={[-27, -40]} to={[-10, -34]} rows={3} />
                 <Sandbags from={[25, -38]} to={[44, -43]} rows={3} />
             </>}
-            {defenses === 2 && <Bunker position={[9, coastHeight(9, -82) - .1, -82]} size={1.4} rotation={.24} />}
+            {defenses === 2 && <Bunker position={[9, dugIn(9, -82), -82]} size={1.4} rotation={.24} />}
             {delayed && <>
                 <TankProp position={[24, coastHeight(24, -51), -51]} helmet="stahlhelm" color="#5f655c" />
                 <TankProp position={[-34, coastHeight(-34, -62), -62]} helmet="stahlhelm" color="#5f655c" />
             </>}
-            <Woodland spots={trees} />
+            <Woodland spots={trees} summer />
             <ImpactScars coast seed={441} />
             {!loss && <Flag position={[16, coastHeight(16, won ? -55 : 58), won ? -55 : 58]} kind="us-1917" height={won ? 12 : 8} size={1.15} />}
-            {won && <Soldiers spots={[[8, -37, Math.PI], [11, -31, Math.PI], [14, -23, -2.8], [4, -28, 3.1]]} cloth="#68734e" />}
+            {won && <BeachHeld />}
             {loss && <Soldiers spots={[[-19, 61, .18], [-14, 58, -.3], [-10, 65, .35], [-21, 65, .17]]} cloth="#68734e" />}
             {loss ? <>
                 <Plume position={[-12, .5, 39]} height={30} width={1.2} />

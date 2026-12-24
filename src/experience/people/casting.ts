@@ -50,10 +50,10 @@ export function periodOf(environment: EnvironmentId): Period {
         case 'paris-1789': case 'paris-terror': case 'varennes': case 'valmy': case 'marengo': return 'revolution';
         case 'senate-1825': case 'senate-1825-dusk': case 'assembly-1825': return 'imperial';
         case 'springfield': case 'washington-1861': case 'charleston-harbor': case 'antietam': case 'gettysburg': case 'fords-theatre': return 'victorian';
-        case 'sarajevo-1914': case 'berlin-1914': case 'marne-1914': case 'western-front': case 'compiegne': case 'washington-1917': return 'edwardian';
+        case 'sarajevo-1914': case 'berlin-1914': case 'marne-1914': case 'paris-1914': case 'western-front': case 'compiegne': case 'washington-1917': return 'edwardian';
         case 'petrograd-1917': case 'smolny-1917': return 'petrograd';
         case 'munich-1923': case 'munich-court-1924': case 'reich-office-1933': case 'berlin-1933': case 'berlin-fire-1933': case 'wolfsschanze-1944': case 'berlin-1944': return 'interwar';
-        case 'london-1940': case 'sudeten-1938': case 'midway-1942': case 'el-alamein': case 'southwick-1944': case 'normandy-1944': return 'wartime';
+        case 'london-1940': case 'sudeten-1938': case 'midway-1942': case 'el-alamein': case 'southwick-1944': case 'channel-1944': case 'normandy-1944': return 'wartime';
         case 'seoul-1945': case 'busan-1950': case 'incheon-1950': case 'chosin-1950': case 'panmunjom-1953': return 'korea';
         case 'mars-2150': return 'mars';
         case 'earth-2100': case 'space-2200': case 'council-3000': return 'future';

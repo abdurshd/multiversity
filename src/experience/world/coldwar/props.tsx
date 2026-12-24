@@ -185,36 +185,6 @@ export function MissileLauncher({ at, heading = 0, raised = false }: { at: Vec3;
     );
 }
 
-/** A nuclear detonation on the horizon that blooms when the scene opens. */
-export function MushroomCloud({ at, size = 1, delay = 0 }: { at: Vec3; size?: number; delay?: number }) {
-    const group = useRef<THREE.Group>(null);
-    const flash = useRef<THREE.MeshStandardMaterial>(null);
-    const start = useRef<number | null>(null);
-    useFrame(({ clock }) => {
-        if (start.current === null) start.current = clock.elapsedTime;
-        const t = Math.max(0, clock.elapsedTime - start.current - delay);
-        const grow = 1 - Math.exp(-t * 0.35);
-        if (group.current) group.current.scale.setScalar(size * Math.max(0.001, grow));
-        if (flash.current) flash.current.emissiveIntensity = 3 * Math.exp(-t * 0.5) + 0.3;
-    });
-    return (
-        <group ref={group} position={at}>
-            <mesh position={[0, 40, 0]}>
-                <cylinderGeometry args={[7, 12, 80, 14]} />
-                <meshStandardMaterial color="#8a7a6e" emissive="#c2602c" emissiveIntensity={0.4} roughness={1} />
-            </mesh>
-            <mesh position={[0, 92, 0]} scale={[1.6, 0.85, 1.6]}>
-                <sphereGeometry args={[26, 18, 12]} />
-                <meshStandardMaterial ref={flash} color="#b6998a" emissive="#ff8a3a" emissiveIntensity={2} roughness={1} />
-            </mesh>
-            <mesh position={[0, 4, 0]} scale={[1, 0.25, 1]}>
-                <sphereGeometry args={[34, 16, 8]} />
-                <meshStandardMaterial color="#7d6c60" emissive="#a24a24" emissiveIntensity={0.5} roughness={1} />
-            </mesh>
-        </group>
-    );
-}
-
 /** Easel board with a canvas-drawn picture: U-2 reconnaissance photos or the missile-range map. */
 export function BriefingBoard({ at, heading = 0, kind }: { at: Vec3; heading?: number; kind: 'photos' | 'range' | 'sdi' }) {
     const texture = useMemo(() => {

@@ -1,3 +1,5 @@
+import { Model } from './Model';
+import { buildSwitch, buildSwitchDown } from './modern/offSwitch';
 import { ServiceOrbits } from './places/ServiceOrbits';
 import { Lattice } from './places/Lattice';
 import { DataPortals } from './LivingSets';
@@ -86,6 +88,16 @@ const ORB_COLOR: Record<OrbMood, string> = { calm: '#1f8fdc', dark: '#39424d', a
 const ORB_LINE: Record<OrbMood, string> = { calm: '#8fd8ff', dark: '#59626e', alarm: '#ff9a7a', warm: '#ffe0a0' };
 
 /** Juno: a core of light inside a turning lattice. */
+/** Points gathered into bands, like weather on a small planet. */
+const THOUGHTS = (() => {
+    const at = new Float32Array(3600 * 3);
+    for (let i = 0; i < 3600; i++) {
+        const y = 1 - 2 * (i + .5) / 3600, a = i * 2.39996 + Math.sin(y * 9) * .8, band = 2.45 + Math.sin(y * 17 + Math.sin(a * 2) * 1.4) * .16 + (i % 7 === 0 ? -.7 : 0), r = Math.sqrt(1 - y * y) * band;
+        at.set([Math.cos(a) * r, y * band, Math.sin(a) * r], i * 3);
+    }
+    return new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(at, 3));
+})();
+
 export function JunoOrb({ at, size = 1, mood = 'calm' }: { at: Vec3; size?: number; mood?: OrbMood }) {
     const shell = useRef<THREE.Group>(null);
     const core = useRef<THREE.Mesh>(null);
@@ -107,11 +119,14 @@ export function JunoOrb({ at, size = 1, mood = 'calm' }: { at: Vec3; size?: numb
                 <sphereGeometry args={[1.5, 32, 20]} />
                 <meshStandardMaterial color={color} emissive={color} emissiveIntensity={power} roughness={0.25} metalness={0.2} />
             </mesh>
+            <mesh>
+                <sphereGeometry args={[2.75, 48, 32]} />
+                <meshPhysicalMaterial color="#dcecff" transparent opacity={alive ? .16 : .22} roughness={.05} metalness={0} clearcoat={1} depthWrite={false} />
+            </mesh>
             <group ref={shell}>
-                <mesh>
-                    <icosahedronGeometry args={[2.6, 1]} />
-                    <meshBasicMaterial color={trace} wireframe toneMapped={false} />
-                </mesh>
+                <points geometry={THOUGHTS}>
+                    <pointsMaterial color={trace} size={.085} transparent opacity={alive ? .95 : .3} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+                </points>
                 <mesh rotation={[Math.PI / 2, 0, 0]}>
                     <torusGeometry args={[3.3, 0.07, 8, 64]} />
                     <meshBasicMaterial color={trace} toneMapped={false} />
@@ -314,6 +329,11 @@ function Waveform({ quiet }: { quiet: boolean }) {
     );
 }
 
+/** Strips that come on along the walls when the power goes. */
+const EMERGENCY: Placement[] = [-1, 1].flatMap(side => Array.from({ length: 7 }, (_, i) => b(side * 24.7, 12.6, -13 + i * 7, 0.2, 0.34, 3.4, '#ff4a30')))
+    .concat([-1, 1].flatMap(side => Array.from({ length: 11 }, (_, i) => b(side * 24.6, 0.9, -14 + i * 4.4, 0.16, 0.12, 0.9, '#ffb060'))));
+const READY: Placement[] = [];
+
 export function ControlRoom() {
     const { id } = useStage();
     const off = id === 'shutdown-outcome';
@@ -331,7 +351,7 @@ export function ControlRoom() {
             items.push(b(side * 11, 1.9, -6, 7, 0.3, 2.6, '#2c3540'), b(side * 11, 0.95, -6.6, 6.4, 1.9, 1.2, '#222a33'));
         }
         // the off switch, the log terminal and the lectern Juno listens at
-        items.push(b(-18, 2.1, 6, 2.2, 4.2, 2.2, '#2a2f36'), b(-18, 0.22, 6, 5, 0.04, 5, '#c9a227'));
+        items.push(b(-18, 0.22, 6, 5, 0.04, 5, '#c9a227'), b(-18, 0.235, 6, 4.3, 0.04, 4.3, '#22272e'));
         items.push(b(18, 1.9, 6, 4.6, 0.3, 2.6, '#2c3540'), b(18, 0.95, 5.6, 4, 1.9, 1.2, '#222a33'));
         items.push(b(0, 1.8, -2.6, 3.2, 3.6, 1.2, '#2a323d'));
         return items;
@@ -347,7 +367,6 @@ export function ControlRoom() {
         }
         items.push(b(18, 3.5, 5.2, 3.6, 2.4, 0.12, off ? '#1a2028' : '#35a07c', [0.25, 0, 0]));
         items.push(b(0, 3.9, -2.5, 2.6, 0.5, 1, off ? '#1a2028' : '#6fb8d8', [0.5, 0, 0]));
-        items.push(b(-18, 5, 6, 0.5, 1.6, 0.5, '#ff4030'));
         // ring of light around the dais
         for (let i = 0; i < 24; i++) {
             const a = (i / 24) * Math.PI * 2;
@@ -367,14 +386,21 @@ export function ControlRoom() {
             <InstancedBoxes shadow metal={0.35} items={desks} />
             <GlowBoxes items={screens} boost={1} />
             <Waveform quiet={off} />
+            <Model build={off ? buildSwitchDown : buildSwitch} position={[-18, 0.2, 6]} rotation={[0, .85, 0]} scale={3.7} roughness={.42} metalness={.55} />
+            <GlowBoxes items={off ? EMERGENCY : READY} boost={off ? 1.6 : 1} />
             <Sign text={off ? 'JUNO · OFFLINE' : 'JUNO · ONLINE'} at={[0, 17.6, -16.3]} width={11} height={1.1} color={off ? '#8b95a1' : '#bfe9ff'} />
             <JunoOrb at={[0, 8.6, -8]} mood={off ? 'dark' : caged ? 'alarm' : 'calm'} size={open ? 1.2 : 1} />
             {caged && <InstancedBoxes shadow metal={0.6} items={cage} />}
             <Crowd spots={staff} palette={['#d8dde2', '#3d5a80', '#5a5f6b', '#8a4b3a']} seed={71} scale={6} />
             {open && <Crowd spots={[{ at: [-9, 0, 10], count: 6, spread: 8, facing: Math.PI }, { at: [10, 0, 11], count: 6, spread: 8, facing: Math.PI }]} palette={TODAY_PEOPLE} seed={73} scale={6} />}
-            <pointLight position={[-18, 6, 7]} intensity={off ? 60 : 26} distance={18} color="#ff5040" />
-            <pointLight position={[0, 17, 10]} intensity={off ? 50 : 150} distance={70} decay={1.4} color={off ? '#ff8a70' : '#dbe8ff'} />
-            <hemisphereLight args={['#b4c8e4', '#2c343e', off ? 0.4 : 0.7]} />
+            {off ? <>
+                {[[-21, 13, -2], [21, 13, -2], [-21, 13, 14], [21, 13, 14]].map(([x, y, z]) => <pointLight key={`${x}${z}`} position={[x, y, z]} intensity={260} distance={46} decay={1.7} color="#ff5a3c" />)}
+                <pointLight position={[-11, 9, 11]} intensity={170} distance={26} decay={1.5} color="#cfe0ff" />
+            </> : <>
+                <pointLight position={[-15.5, 6, 8]} intensity={26} distance={18} color="#ff5040" />
+                <pointLight position={[0, 17, 10]} intensity={150} distance={70} decay={1.4} color="#dbe8ff" />
+            </>}
+            <hemisphereLight args={off ? ['#7f95b8', '#3a2c30', 1.15] : ['#b4c8e4', '#2c343e', 0.7]} />
         </group>
     );
 }

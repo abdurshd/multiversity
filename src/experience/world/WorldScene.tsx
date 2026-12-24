@@ -65,6 +65,8 @@ const London1940 = lazy(() => ww2().then(m => ({ default: m.London1940 })));
 const Midway1942 = lazy(() => ww2().then(m => ({ default: m.Midway1942 })));
 const Normandy1944 = lazy(() => ww2().then(m => ({ default: m.Normandy1944 })));
 const Southwick1944 = lazy(() => ww2().then(m => ({ default: m.Southwick1944 })));
+const Concorde1914 = lazy(() => import('./greatwar/concorde').then(m => ({ default: m.Concorde1914 })));
+const Channel1944 = lazy(() => ww2().then(m => ({ default: m.Channel1944 })));
 const Sudeten1938 = lazy(() => ww2().then(m => ({ default: m.Sudeten1938 })));
 
 const korea = () => import('./korea');
@@ -271,6 +273,11 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [-60, 70, 60], ambient: 0.48, ground: '#7a7c6a', groundVar: '#6c6e5e',
         disc: { pos: [-240, 220, 220], color: '#fbf0dc', size: 22 }, clouds: true,
     },
+    'paris-1914': {
+        skyTop: '#6f8199', skyHorizon: '#dccdb4', fog: '#cdc3b1', sun: '#ffdfae',
+        sunPos: [66, 48, 40], ambient: 0.46, ground: '#8f8a7c', groundVar: '#857f70',
+        disc: { pos: [280, 220, 240], color: '#fff2d2', size: 24 }, clouds: true,
+    },
     'marne-1914': {
         skyTop: '#6d8fb8', skyHorizon: '#e4dcc4', fog: '#d4cfbc', sun: '#ffeac0',
         sunPos: [70, 70, 60], ambient: 0.5, ground: '#86964f', groundVar: '#9c9a55',
@@ -315,6 +322,11 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         skyTop: '#3e4652', skyHorizon: '#8e939a', fog: '#7d838a', sun: '#c9ccd2',
         sunPos: [-40, 70, 60], ambient: 0.42, ground: '#566b42', groundVar: '#4a5c3a',
         disc: { pos: [-200, 220, 260], color: '#d6d9de', size: 14 }, clouds: true,
+    },
+    'channel-1944': {
+        skyTop: '#2c3743', skyHorizon: '#79858d', fog: '#6d7a83', sun: '#bfc8d0',
+        sunPos: [-60, 62, -80], ambient: 0.4, ground: '#1f3440', groundVar: '#1b2f3a',
+        disc: { pos: [-200, 220, -260], color: '#c6ccd2', size: 12 }, clouds: true,
     },
     'normandy-1944': {
         skyTop: '#6a7c90', skyHorizon: '#cfd0c8', fog: '#bfc1ba', sun: '#f2e8d4',
@@ -481,13 +493,13 @@ const NIGHT = new Set<EnvironmentId>(['varennes', 'berlin-fire-1933', 'ai-campus
 
 /** How closed the sky is where it is not simply clear or fair. */
 const COVER: Partial<Record<EnvironmentId, number>> = {
-    'western-front': .86, 'southwick-1944': .92, 'reykjavik-1986': .74, 'munich-1923': .68, 'berlin-1944': .55, 'london-1940': .5, london: .62, 'paris-terror': .62, 'chosin-1950': .8,
-    'normandy-1944': .74, 'berlin-1914': .5, varennes: .34, 'petrograd-1917': .74, 'senate-1825': .5, 'el-alamein': .08, 'mars-2150': 0, springfield: .36, 'charleston-harbor': .4,
+    'western-front': .86, 'southwick-1944': .92, 'channel-1944': .96, 'reykjavik-1986': .74, 'munich-1923': .68, 'berlin-1944': .55, 'london-1940': .5, london: .62, 'paris-terror': .62, 'chosin-1950': .8,
+    'normandy-1944': .74, 'paris-1914': .58, 'berlin-1914': .5, varennes: .34, 'petrograd-1917': .74, 'senate-1825': .5, 'el-alamein': .08, 'mars-2150': 0, springfield: .36, 'charleston-harbor': .4,
 };
 
 /** Haze: the share of light lost over a unit of distance. */
 const HAZE: Partial<Record<EnvironmentId, number>> = {
-    'western-front': .0026, 'southwick-1944': .0019, 'reykjavik-1986': .0016, varennes: .0024, compiegne: .003, 'chosin-1950': .0019, 'valley-forge': .0021, 'petrograd-1917': .0026, 'berlin-fire-1933': .0024, 'munich-1923': .0021,
+    'western-front': .0026, 'southwick-1944': .0019, 'paris-1914': .00062, 'channel-1944': .0034, 'reykjavik-1986': .0016, varennes: .0024, compiegne: .003, 'chosin-1950': .0019, 'valley-forge': .0021, 'petrograd-1917': .0026, 'berlin-fire-1933': .0024, 'munich-1923': .0021,
 };
 
 function Weather({ environment, env, sunAt, fighting, fine }: { environment: EnvironmentId; env: EnvDef; sunAt: [number, number, number]; fighting: boolean; fine: boolean }) {
@@ -590,6 +602,8 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <Sarajevo1914 visiting={visiting} />
             ) : environment === 'berlin-1914' ? (
                 <Berlin1914 />
+            ) : environment === 'paris-1914' ? (
+                <Concorde1914 />
             ) : environment === 'marne-1914' ? (
                 <Marne1914 />
             ) : environment === 'western-front' ? (
@@ -606,6 +620,8 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <Midway1942 />
             ) : environment === 'el-alamein' ? (
                 <ElAlamein />
+            ) : environment === 'channel-1944' ? (
+                <Channel1944 />
             ) : environment === 'southwick-1944' ? (
                 <Southwick1944 />
             ) : environment === 'normandy-1944' ? (

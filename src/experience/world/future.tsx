@@ -1,3 +1,4 @@
+import { MushroomCloud } from './coldwar/Blast';
 import { IceDistrict } from './places/IceDistrict';
 import { Lagoon } from './places/Lagoon';
 /* Future Earth worlds: the Lagos summit behind the seawall (2100), Olympus Station on Mars
@@ -13,7 +14,6 @@ import { groundNoise, softSprite } from './textures';
 import { mulberry32 } from './parts';
 import type { Placement } from './greatwar/scenery';
 import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, useStage } from './modern/kit';
-import { MushroomCloud } from './coldwar/props';
 
 const citizens = ['#e8e2d6', '#2f6d8a', '#d9a441', '#7a3a52', '#3e7a5a', '#c45a3a', '#4a4e6a'];
 
