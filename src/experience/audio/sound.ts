@@ -112,7 +112,8 @@ class SoundEngine {
             sfx.gain.value = 0.8;
             sfx.connect(master);
             this.sfxBus = sfx;
-            this.stage = [-.85, -.45, 0, .45, .85].map((pan) => {
+            // older browsers cannot place a sound left or right: there everything comes from the middle
+            if (typeof ctx.createStereoPanner === 'function') this.stage = [-.85, -.45, 0, .45, .85].map((pan) => {
                 const p = ctx.createStereoPanner();
                 p.pan.value = pan;
                 p.connect(sfx);

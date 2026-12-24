@@ -56,6 +56,9 @@ function Lens() {
 }
 
 export function Finish({ ultra, tint, contrast, edge }: { ultra: boolean; tint: number; contrast: number; edge: number }) {
+    // the composer switches the renderer's own clearing off; when a slow machine drops these effects it has to come back on
+    const gl = useThree(s => s.gl);
+    useEffect(() => () => { gl.autoClear = true; }, [gl]);
     return (
         <EffectComposer key={ultra ? 'ultra' : 'high'} multisampling={ultra ? 4 : 0} enableNormalPass={false}>
             <N8AO halfRes={!ultra} aoRadius={2.8} distanceFalloff={1.1} intensity={1.35} quality={ultra ? 'high' : 'medium'} color="#252a31" />

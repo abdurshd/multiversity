@@ -101,7 +101,7 @@ export function Effects({ sim, compact, reduced, elevation }: {
             const y = elevation(sm.x, sm.z) + 1.35 * FIELD_METRE;
             const x = sm.x + sm.dx * 1.6, z = sm.z + sm.dz * 1.6;
             const color = modern ? powder.grey : powder.white;
-            smoke.add({ x, y, z, vx: sm.dx * (modern ? 5 : 12), vy: .3, vz: sm.dz * (modern ? 5 : 12), life: modern ? .9 : 1.7, from: .5, to: modern ? 1.6 : 3.6, opacity: modern ? .4 : .85, color, drag: 3.2 });
+            smoke.add({ x, y, z, vx: sm.dx * (modern ? 5 : 12), vy: .3, vz: sm.dz * (modern ? 5 : 12), life: modern ? .9 : 1.7, from: .5, to: modern ? 1.6 : 4.2, opacity: modern ? .4 : .62, color, drag: 3.2 });
             if (!modern || r() < .3) smoke.add({
                 x: x + sm.dx * 2.6, y: y + .3, z: z + sm.dz * 2.6, vx: sm.dx * 1.4 + spread(.5), vy: .35 + r() * .4, vz: sm.dz * 1.4 + spread(.5),
                 life: modern ? 4 : 9 + r() * 7, from: 1.6, to: modern ? 4.5 : 6.5 + r() * 4, opacity: modern ? .16 : .36, color, drag: .7,
