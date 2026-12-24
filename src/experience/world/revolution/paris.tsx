@@ -38,7 +38,7 @@ export function ParisRoad({ wide = false }: { wide?: boolean }) {
     return (
         <>
             <Surface at={[0, 0.019, -36]} size={[wide ? 236 : 171, 178]} color="#a49886" style="dirt" repeat={[17, 17]} />
-            <Surface at={[0, 0.046, -34]} size={[width, 186]} color="#ac9b89" style="cobbles" repeat={[wide ? 34 : 15, wide ? 44 : 43]} />
+            <Surface at={[0, 0.046, -34]} size={[width, 186]} color="#b7b3a8" style="cobbles" repeat={[wide ? 34 : 15, wide ? 44 : 43]} />
             {/* the gutter down the middle of an old street */}
             <Surface at={[0, 0.061, -34]} size={[1.5, 184]} color="#8b7f6e" style="limestone" repeat={[1, 60]} />
             <Surface at={[0, 0.066, -34]} size={[0.5, 184]} color="#4d4a41" style="cobbles" repeat={[0.12, 43]} wet />

@@ -238,7 +238,7 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
         const charge = chargeRef.current;
         // among the men the marks under their feet step back
         const near = !!sim.leader;
-        if (front.current) (front.current.material as THREE.MeshBasicMaterial).opacity = near ? .22 : .75;
+        if (front.current) front.current.visible = !near;
         if (contact) (contact.material as THREE.MeshBasicMaterial).opacity = near ? .1 : .34;
         const rallying = sim.abilities.rally.active > 0;
         const charging = sim.abilities.charge.active > 0;

@@ -16,7 +16,7 @@ import { walkShot } from './walkShot';
 import { shake } from './shake';
 import { clearWay, surveyStreet, type Clearance } from '../walk/clearance';
 import { walker } from '../walk/walkState';
-import { captain } from '../battle/leadership';
+import { captain, layOut } from '../battle/leadership';
 import { FIELD_METRE } from '../battle/Troops';
 
 const UPWARD = new THREE.Vector3(0, 1, 0);
@@ -380,7 +380,6 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 from.fov = camera.fov;
                 from.landed = false;
                 handsOff.current = 9;
-                if (!captain.plan) captain.plan = surveyStreet(scene, [-110, 110, -110, 110], 0, false, FIELD_METRE);
             }
             if (!from.landed) {
                 from.t = Math.min(1, from.t + (reduced ? 1 : dt / 1.05));
@@ -465,6 +464,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 if (post?.sim !== sim || post.surveys < 2 && sim.time > 1) {
                     // a second look once everything on the field has loaded
                     const map = surveyStreet(scene, [-110, 110, -110, 110], 2, true);
+                    layOut(sim, surveyStreet(scene, [-110, 110, -110, 110], 0, false, FIELD_METRE));
                     post = watch.current = { sim, map, at: -9, surveys: post?.sim === sim ? 2 : 1, from: post?.sim === sim ? post.from : { turn: 0, rise: 0 } };
                 }
                 if (Math.abs(sim.time - post.at) > 2.5) {

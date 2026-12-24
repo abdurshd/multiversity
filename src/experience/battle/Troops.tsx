@@ -7,9 +7,9 @@ import { HELMETS, HOOF, SADDLE, STEP } from '../people/casting';
 import type { ClipName } from '../people/clips';
 import { Crowd, type Live, type Member } from '../people/Crowd';
 import { isModernEra, usesFirearms, type BattleState, type Unit } from './battleSim';
-import { buildMachineGun, buildTank, paintedMetal } from './machines';
+import { buildMachineGun, buildRover, buildTank, paintedMetal } from './machines';
 import { sinceVolley } from './drill';
-import { captain, shut } from './leadership';
+import { captain, outside, shut } from './leadership';
 
 /** Scene units in one metre on the battlefields. */
 export const FIELD_METRE = 1.85;
@@ -24,7 +24,7 @@ interface Uniforms { foot: string[]; shooters: string[]; rider: string; horse: '
 function dress(config: BattleConfig, side: BattleSide): Uniforms {
     const army: ArmyConfig = config[side];
     const horse = side === 'player' ? 'horse' : 'horse-dark';
-    if (config.id === 'mars') return { foot: ['spacesuit-armed'], shooters: ['spacesuit-armed'], rider: 'spacesuit-armed', horse };
+    if (config.orders === 'future') return { foot: ['spacesuit-armed'], shooters: ['spacesuit-armed'], rider: 'spacesuit-armed', horse };
     if (config.id === 'chosin' && side === 'enemy') return { foot: ['pva'], shooters: ['pva'], rider: 'pva', horse };
     if (config.id === 'sa' || config.id === 'odeon') {
         if (side === 'player') return { foot: ['police-armed'], shooters: ['police-armed', 'stahlhelm'], rider: 'police-armed', horse };
@@ -46,7 +46,10 @@ function dress(config: BattleConfig, side: BattleSide): Uniforms {
 
 /** What the army wore, where the map's marker colour is too far from it. */
 const CLOTH: Partial<Record<string, Partial<Record<BattleSide, string>>>> = {
-    chosin: { player: '#6d7052', enemy: '#a08d68' }, pusan: { player: '#6d7052' }, marne: { player: '#6c7468' }, convoy: { enemy: '#8a7a4f' },
+    chosin: { player: '#8d8f6c', enemy: '#b39f78' }, pusan: { player: '#94946e', enemy: '#a99a6c' }, marne: { player: '#8d968a' }, kaiserschlacht: { player: '#8d968a', enemy: '#ab9a6c' },
+    convoy: { player: '#9b9a70', enemy: '#a8935c' }, cuba: { player: '#8f976c', enemy: '#9c9a62' }, omaha: { player: '#a39d74', enemy: '#87917f' }, alamein: { enemy: '#b3a477' },
+    sudeten: { player: '#a09a68', enemy: '#87917f' }, sa: { player: '#628a72', enemy: '#a5814f' }, odeon: { player: '#628a72', enemy: '#8f8a6c' }, bendler: { player: '#949c8c', enemy: '#737d86' },
+    coup: { player: '#dfe6ec', enemy: '#5d646e' },
 };
 const clothOf = (config: BattleConfig, side: BattleSide) => CLOTH[config.id]?.[side] ?? config[side].color;
 
@@ -117,6 +120,8 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
     const film = useMemo(() => ({
         phase: Float32Array.from(men, (_, i) => noise(i) * 9), pace: new Float32Array(men.length), placed: new Uint8Array(men.length),
         fell: new Float32Array(men.length).fill(-1), last: 0,
+        // how far he has stepped aside for his neighbours
+        ox: new Float32Array(men.length), oz: new Float32Array(men.length), afoot: new Uint8Array(men.length),
     }), [men]);
     const crews = useMemo(() => modern ? sim.units.filter(u => u.type === 'archer').length : 0, [modern, sim]);
     const gun = useMemo(() => crews ? buildMachineGun() : null, [crews]);
@@ -135,7 +140,7 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
         const settle = 1 - Math.exp(-dt * 7);
         const roll = { player: { infantry: [], cavalry: [], archer: [] }, enemy: { infantry: [], cavalry: [], archer: [] } } as Record<BattleSide, Record<Unit['type'], Unit[]>>;
         for (const u of sim.units) roll[u.side][u.type].push(u);
-        park(sim, yard, t === 0 ? 0 : dt, elevation);
+        park(sim, yard, t === 0 ? 0 : dt);
         const bulks: Bulk[] = [];
         for (const m of yard.values()) if (!m.gone) bulks.push({ x: m.x, z: m.z, sin: Math.sin(m.heading), cos: Math.cos(m.heading), long: m.tank ? 4.6 : 2.4, wide: m.tank ? 3 : 1.25 });
         if (captain.sim === sim) bulks.push({ x: captain.x, z: captain.z, sin: Math.sin(captain.heading), cos: Math.cos(captain.heading), long: captain.mounted ? 2.9 : 1.5, wide: captain.mounted ? 1.7 : 1.3 });
@@ -202,6 +207,7 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                 l.y = elevation(l.x, l.z);
                 l.rate = 1;
                 film.pace[i] = 0;
+                film.afoot[i] = 0;
                 continue;
             }
 
@@ -210,6 +216,7 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
             const foe = u.target >= 0 ? sim.units[u.target] : undefined;
             const apart = foe ? Math.hypot(foe.x - u.x, foe.z - u.z) : 99;
             const close = u.state === 'fight' && apart < 5 && post.type !== 'archer';
+            x += film.ox[i]; z += film.oz[i];
             // one walks round horses, tanks and the general
             for (const m of bulks) {
                 const dx = x - m.x, dz = z - m.z;
@@ -219,7 +226,8 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                 const push = (m.wide - Math.abs(across)) * (Math.sign(across) || 1);
                 x += m.cos * push; z -= m.sin * push;
             }
-            if (!film.placed[i] || Math.abs(l.x - x) + Math.abs(l.z - z) > 16) { l.x = x; l.z = z; l.facing = u.heading; film.placed[i] = 1; }
+            ({ x, z } = outside(x, z));
+            if (!film.placed[i] || Math.abs(l.x - x) + Math.abs(l.z - z) > 22) { l.x = x; l.z = z; l.facing = u.heading; film.placed[i] = 1; }
 
             // ── his own legs carry him to his place; nobody glides ──
             const dx = x - l.x, dz = z - l.z, gap = Math.hypot(dx, dz);
@@ -230,9 +238,9 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
             if (v * dt > gap) v = dt > 0 ? gap / dt : 0;
             if (v > 0 && dt > 0) {
                 const nx = l.x + dx / gap * v * dt, nz = l.z + dz / gap * v * dt;
-                if (gap < 7 && shut(nx, nz, l.y)) {
+                if (gap < 9 && shut(nx, nz) && !shut(l.x, l.z)) {
                     // along the wall, not through it
-                    if (!shut(nx, l.z, l.y)) l.x = nx; else if (!shut(l.x, nz, l.y)) l.z = nz; else v = 0;
+                    if (!shut(nx, l.z)) l.x = nx; else if (!shut(l.x, nz)) l.z = nz; else v = 0;
                 } else { l.x = nx; l.z = nz; }
             }
             film.pace[i] += (v / FIELD_METRE - film.pace[i]) * settle;
@@ -241,6 +249,7 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
             l.facing += turn * settle * (Math.abs(turn) > 2 ? .5 : .9);
             l.y = elevation(l.x, l.z);
             l.pitch = 0;
+            film.afoot[i] = 1;
 
             const pace = film.pace[i];
             let clip: ClipName = 'breathe', rate = 1, exact = -1;
@@ -289,7 +298,7 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
             // on the ground nobody's back fills the picture
             if (down) {
                 const ex = l.x - down.x, ez = l.z - down.z, along = ex * down.dx + ez * down.dz;
-                l.hidden = along > -1.5 && along < down.reach && Math.abs(ex * down.dz - ez * down.dx) < 1.15 && l.y + 1.9 * FIELD_METRE > down.y - along * down.drop - .7;
+                l.hidden = ex * ex + ez * ez < 15 || along > -1.5 && along < down.reach && Math.abs(ex * down.dz - ez * down.dx) < 1.15 && l.y + 1.9 * FIELD_METRE > down.y - along * down.drop - .7;
             }
 
             if (guns.current && clip === 'crouch' && post.type === 'archer' && k === 0 && tripods < crews) {
@@ -299,6 +308,24 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                 spot.scale.setScalar(FIELD_METRE * 1.1);
                 spot.updateMatrix();
                 guns.current.setMatrixAt(tripods++, spot.matrix);
+            }
+        }
+        // nobody stands inside another: men who come too close give each other room, and drift back when there is some
+        if (dt > 0) {
+            const room = modern ? 2 : 1.05, grid = new Map<number, number[]>(), calm = Math.exp(-dt * .35), give = Math.min(.5, dt * 5);
+            for (let a = 0; a < posts.length; a++) {
+                if (!film.afoot[a] || live[a].hidden && !sim.leader) continue;
+                film.ox[a] *= calm; film.oz[a] *= calm;
+                const cx = Math.floor(live[a].x / room), cz = Math.floor(live[a].z / room);
+                for (let gx = cx - 1; gx <= cx + 1; gx++) for (let gz = cz - 1; gz <= cz + 1; gz++) for (const b of grid.get(gx * 4096 + gz) ?? []) {
+                    const dx = live[a].x - live[b].x || .01, dz = live[a].z - live[b].z || .01, gap = Math.hypot(dx, dz);
+                    if (gap >= room) continue;
+                    const push = (room - gap) / gap * give * .5;
+                    film.ox[a] = THREE.MathUtils.clamp(film.ox[a] + dx * push, -5, 5); film.oz[a] = THREE.MathUtils.clamp(film.oz[a] + dz * push, -5, 5);
+                    film.ox[b] = THREE.MathUtils.clamp(film.ox[b] - dx * push, -5, 5); film.oz[b] = THREE.MathUtils.clamp(film.oz[b] - dz * push, -5, 5);
+                }
+                const key = cx * 4096 + cz, cell = grid.get(key);
+                if (cell) cell.push(a); else grid.set(key, [a]);
             }
         }
         if (guns.current) { guns.current.count = tripods; guns.current.instanceMatrix.needsUpdate = true; }
@@ -334,7 +361,7 @@ interface Mount {
 type Yard = Map<Unit, Mount>;
 const near = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
-function park(sim: BattleState, yard: Yard, step: number, elevation: (x: number, z: number) => number) {
+function park(sim: BattleState, yard: Yard, step: number) {
     const armour = sim.config.era === 'ww2';
     let n = 0;
     for (const u of sim.units) {
@@ -383,11 +410,11 @@ function park(sim: BattleState, yard: Yard, step: number, elevation: (x: number,
         p.speed = p.speed < aim ? Math.min(aim, p.speed + 13 * step) : Math.max(aim, p.speed - 24 * step);
         const swing = THREE.MathUtils.lerp(3, 1.5, Math.min(1, p.speed / 18)) * step;
         p.heading = near(p.heading + THREE.MathUtils.clamp(off, -swing, swing));
-        const nx = p.x + Math.sin(p.heading) * p.speed * step, nz = p.z + Math.cos(p.heading) * p.speed * step, y = elevation(p.x, p.z);
-        if (!shut(nx, nz, y) || shut(p.x, p.z, y)) { p.x = nx; p.z = nz; }
+        const nx = p.x + Math.sin(p.heading) * p.speed * step, nz = p.z + Math.cos(p.heading) * p.speed * step;
+        if (!shut(nx, nz) || shut(p.x, p.z)) { p.x = nx; p.z = nz; }
         else if (dead) { p.flee += Math.PI * .6 * (luck > .5 ? 1 : -1); p.speed *= .5; }
-        else if (!shut(nx, p.z, y)) p.x = nx;
-        else if (!shut(p.x, nz, y)) p.z = nz;
+        else if (!shut(nx, p.z)) p.x = nx;
+        else if (!shut(p.x, nz)) p.z = nz;
     }
     const all = [...yard.values()].filter(m => !m.gone), room = armour ? 7.6 : 2.9;
     const rounds = armour ? 3 : 1;
@@ -406,7 +433,8 @@ function park(sim: BattleState, yard: Yard, step: number, elevation: (x: number,
 function Armour({ sim, side, yard, elevation }: { sim: BattleState; side: BattleSide; yard: Yard; elevation: (x: number, z: number) => number }) {
     const ref = useRef<THREE.InstancedMesh>(null);
     const { helmet } = sim.config[side], color = clothOf(sim.config, side);
-    const shape = useMemo(() => buildTank(color, helmet ?? (side === 'enemy' ? 'stahlhelm' : 'm1')), [color, helmet, side]);
+    const future = sim.config.orders === 'future', { accentColor } = sim.config[side];
+    const shape = useMemo(() => future ? buildRover(color, accentColor) : buildTank(color, helmet ?? (side === 'enemy' ? 'stahlhelm' : 'm1')), [future, accentColor, color, helmet, side]);
     const paint = useMemo(paintedMetal, []);
     const size = useMemo(() => sim.units.filter(u => u.side === side && u.type === 'cavalry').length + EXTRA / 2, [sim, side]);
     useEffect(() => () => shape.dispose(), [shape]);

@@ -134,7 +134,7 @@ export function Commander({ sim, environment, elevation }: { sim: BattleState; e
             const nx = THREE.MathUtils.clamp(captain.x + Math.sin(captain.heading) * speed * dt, -EDGE, EDGE), nz = THREE.MathUtils.clamp(captain.z + Math.cos(captain.heading) * speed * dt, -EDGE, EDGE);
             const step = (x: number, z: number) => {
                 const y = elevation(x, z);
-                if (y - captain.y > Math.max(.9, speed * dt * 1.6) || shut(x, z, y) && !shut(captain.x, captain.z, captain.y)) return false;
+                if (y - captain.y > Math.max(.9, speed * dt * 1.6) || shut(x, z) && !shut(captain.x, captain.z)) return false;
                 captain.x = x; captain.z = z;
                 return true;
             };
@@ -192,7 +192,8 @@ export function Commander({ sim, environment, elevation }: { sim: BattleState; e
         }
         if (horse && !crowd && riding !== wantRide) setRiding(wantRide);
         if (ring.current) {
-            ring.current.visible = !hud.ground && !hud.intro && !sim.outcome;
+            ring.current.visible = !hud.intro && !sim.outcome;
+            (ring.current.material as THREE.MeshBasicMaterial).opacity = hud.ground ? .16 : .9;
             ring.current.position.set(captain.x, captain.y + .3, captain.z);
             ring.current.scale.setScalar(1 + Math.sin(now * 2.2) * .06);
         }

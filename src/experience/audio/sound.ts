@@ -318,11 +318,11 @@ export class SoundEngine {
     step(ground: Ground, effort: number, gait: 'foot' | 'hoof' = 'foot') {
         const ctx = this.ctx;
         if (!ctx || this.muted || !this.allow('step', .12)) return;
-        const t = ctx.currentTime, vol = .03 + effort * .035, side = this.stage[Math.random() < .5 ? 1 : 3] ?? this.sfxBus!;
+        const t = ctx.currentTime, vol = .05 + effort * .045, side = this.stage[Math.random() < .5 ? 1 : 3] ?? this.sfxBus!;
         if (gait === 'hoof') {
             // two of the four hooves, close together: a dull blow, and the shoe on stone or the turf thrown up
             for (const [at, part] of [[0, 1], [.075 - effort * .02, .7]]) {
-                this.tone(82 + Math.random() * 14, t + at, .12, vol * 1.7 * part, 'sine', 50, side);
+                this.tone(82 + Math.random() * 14, t + at, .12, vol * part, 'sine', 50, side);
                 this.burst(t + at, ground === 'stone' ? .05 : .09, vol * 1.2 * part, 'bandpass', ground === 'stone' ? 1500 : ground === 'snow' ? 900 : 420, ground === 'stone' ? 2.4 : .7, side);
             }
             return;
@@ -534,11 +534,11 @@ export class SoundEngine {
                 break;
             case 'order':
                 // brass call
-                this.tone(392, t, 0.25, 0.07, 'sawtooth');
-                this.tone(523.25, t + 0.18, 0.45, 0.07, 'sawtooth');
+                this.brass(392, t, .22, .075);
+                this.brass(523.25, t + .19, .5, .085);
                 break;
             case 'victory':
-                [392, 523.25, 659.25, 783.99].forEach((f, i) => this.tone(f, t + i * 0.16, 0.8, 0.07, 'sawtooth'));
+                [392, 523.25, 659.25, 783.99].forEach((f, i) => this.brass(f, t + i * .16, .8, .06));
                 this.tone(1046.5, t + 0.64, 1.6, 0.06, 'triangle');
                 break;
             case 'defeat':
@@ -552,6 +552,32 @@ export class SoundEngine {
                 this.tone(300, t, 0.6, 0.06, 'sine', 1200);
                 this.burst(t, 0.6, 0.05, 'bandpass', 2400, 2);
                 break;
+        }
+    }
+
+    /** A horn: it speaks softly, opens, and closes again. */
+    private brass(freq: number, start: number, dur: number, vol: number) {
+        const ctx = this.ctx;
+        if (!ctx || !this.sfxBus) return;
+        const filter = ctx.createBiquadFilter(), gain = ctx.createGain();
+        filter.type = 'lowpass';
+        filter.Q.value = .8;
+        filter.frequency.setValueAtTime(freq * 1.2, start);
+        filter.frequency.linearRampToValueAtTime(freq * 3.6, start + Math.min(.09, dur * .3));
+        filter.frequency.linearRampToValueAtTime(freq * 1.6, start + dur);
+        gain.gain.setValueAtTime(.0001, start);
+        gain.gain.linearRampToValueAtTime(vol, start + .035);
+        gain.gain.setTargetAtTime(vol * .6, start + .05, dur * .4);
+        gain.gain.linearRampToValueAtTime(.0001, start + dur + .12);
+        filter.connect(gain).connect(this.sfxBus);
+        for (const [pitch, share] of [[1, .7], [1.004, .5]]) {
+            const osc = ctx.createOscillator(), level = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.value = freq * pitch;
+            level.gain.value = share;
+            osc.connect(level).connect(filter);
+            osc.start(start);
+            osc.stop(start + dur + .15);
         }
     }
 
@@ -569,15 +595,15 @@ export class SoundEngine {
                 const when = t + Math.random() * .1, out = at(1.4), force = near * (.7 + Math.random() * .5);
                 if (old) {
                     // the string, then the shaft through the air
-                    this.tone(170, when, .07, .02 * force, 'triangle', 110, out);
-                    this.burst(when + .02, .2, .034 * force, 'bandpass', 2100 * dull, 1.6, out);
+                    this.tone(170, when, .07, .045 * force, 'triangle', 110, out);
+                    this.burst(when + .02, .2, .1 * force, 'bandpass', 2100 * dull, 1.6, out);
                 } else if (future) {
-                    this.tone(1250 * dull, when, .1, .028 * force, 'triangle', 240, out);
-                    this.burst(when, .07, .03 * force, 'bandpass', 2600 * dull, 1.4, out, i === 0);
+                    this.tone(1250 * dull, when, .1, .045 * force, 'triangle', 240, out);
+                    this.burst(when, .07, .08 * force, 'bandpass', 2600 * dull, 1.4, out, i === 0);
                 } else if (era === 'musket') this.musket(when, force, dull, out, i === 0);
                 else {
-                    this.burst(when, .035, .1 * force, 'bandpass', 2700 * dull, .8, out);
-                    this.burst(when, .16, .075 * force, 'lowpass', 620 * dull, .7, out, i === 0);
+                    this.burst(when, .035, .19 * force, 'bandpass', 2700 * dull, .8, out);
+                    this.burst(when, .16, .2 * force, 'lowpass', 620 * dull, .7, out, i === 0);
                 }
             }
         }
@@ -585,29 +611,29 @@ export class SoundEngine {
         if (shots > 0 && !old && era !== 'musket' && !future && this.allow('mg', 2.4 + Math.random() * 2)) {
             const out = at(2), rounds = 5 + Math.floor(Math.random() * 6);
             for (let i = 0; i < rounds; i++) {
-                this.burst(t + i * .105, .03, .05 * near, 'bandpass', 2100 * dull, .9, out);
-                this.burst(t + i * .105, .08, .045 * near, 'lowpass', 480, .8, out, i === rounds - 1);
+                this.burst(t + i * .105, .03, .11 * near, 'bandpass', 2100 * dull, .9, out);
+                this.burst(t + i * .105, .08, .13 * near, 'lowpass', 480, .8, out, i === rounds - 1);
             }
         }
-        if (booms > 0 && this.allow('boom', .22)) this.boom(.3 * Math.min(1.1, .35 + near * .55), (old ? 340 : 620) * dull, at(2));
+        if (booms > 0 && this.allow('boom', .22)) this.boom(.25 * Math.min(1.1, .35 + near * .55), (old ? 340 : 620) * dull, at(2));
         if (hits > 0 && this.allow('hit', .13)) {
             const out = at(1.2), force = near * (.6 + Math.random() * .6);
             if (old) {
                 // steel rings on several notes that do not belong together
                 const pitch = 1500 + Math.random() * 900;
-                [1, 1.51, 2.27].forEach((k, i) => this.tone(pitch * k, t, .2 - i * .04, .017 * force / (i + 1), 'sine', pitch * k * .985, out));
-                this.burst(t, .03, .03 * force, 'bandpass', 3400, 1.2, out);
+                [1, 1.51, 2.27].forEach((k, i) => this.tone(pitch * k, t, .24 - i * .04, .042 * force / (i + 1), 'sine', pitch * k * .985, out));
+                this.burst(t, .03, .08 * force, 'bandpass', 3400, 1.2, out);
             } else {
-                this.tone(150, t, .07, .03 * force, 'triangle', 85, out);
-                this.burst(t, .06, .04 * force, 'bandpass', 700, 1, out);
+                this.tone(150, t, .07, .05 * force, 'triangle', 85, out);
+                this.burst(t, .06, .09 * force, 'bandpass', 700, 1, out);
             }
         }
     }
 
     private musket(when: number, force: number, dull: number, out: AudioNode, send = false) {
-        this.burst(when, .05, .1 * force, 'bandpass', 1700 * dull, .6, out);
-        this.burst(when + .004, .3, .085 * force, 'lowpass', 720 * dull, .6, out, send);
-        this.tone(105, when, .16, .06 * force, 'sine', 52, out);
+        this.burst(when, .05, .16 * force, 'bandpass', 1700 * dull, .6, out);
+        this.burst(when + .004, .3, .17 * force, 'lowpass', 720 * dull, .6, out, send);
+        this.tone(105, when, .16, .1 * force, 'sine', 52, out);
     }
 
     /** A rank fires together, the shots running along the line. */
@@ -633,7 +659,7 @@ export class SoundEngine {
         filter.frequency.setValueAtTime(old ? 2300 : 4300, t);
         filter.frequency.exponentialRampToValueAtTime(old ? 1300 : 1700, t + long);
         gain.gain.setValueAtTime(.0001, t);
-        gain.gain.exponentialRampToValueAtTime(old ? .07 : .11, t + long * .4);
+        gain.gain.exponentialRampToValueAtTime(old ? .18 : .3, t + long * .4);
         gain.gain.exponentialRampToValueAtTime(.0001, t + long);
         src.connect(filter).connect(gain);
         if (typeof ctx.createStereoPanner === 'function') {
@@ -689,12 +715,12 @@ export class SoundEngine {
             running.push(osc);
         };
         // the murmur of thousands of men, whatever the age
-        noise('bandpass', 380, .034, .13, .5);
-        if (kind === 'steppe') noise('bandpass', 720, .02, .09, .7);
+        noise('bandpass', 380, .055, .13, .5);
+        if (kind === 'steppe') noise('bandpass', 720, .045, .09, .7);
         else if (kind === 'musket') noise('lowpass', 130, .11, .21, .6);
         else if (kind === 'guns') noise('lowpass', 95, .2, .17, .8);
         else if (kind === 'armour') { noise('lowpass', 95, .13, .19, .7); hum('sawtooth', 41, .022); hum('sawtooth', 43.4, .022); }
-        else { hum('sine', 55, .045); hum('sine', 82.7, .03); noise('bandpass', 1300, .008, .07, .6); }
+        else { hum('sine', 55, .013); hum('sine', 82.7, .008); noise('bandpass', 1300, .008, .07, .6); }
         let beat = 0;
         const play = () => {
             if (this.muted || ctx.state !== 'running') return;

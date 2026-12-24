@@ -50,7 +50,14 @@ function eagle(g: CanvasRenderingContext2D, x: number, y: number, ink: string) {
     g.fillStyle = ink;
     g.beginPath(); g.ellipse(x, y + 4, 11, 26, 0, 0, 7); g.fill();
     disc(g, x, y - 26, 8);
-    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x, y - 14); g.quadraticCurveTo(x + s * 30, y - 44, x + s * 46, y - 22); g.lineTo(x + s * 40, y + 6); g.lineTo(x + s * 26, y - 2); g.lineTo(x + s * 22, y + 16); g.lineTo(x, y + 8); g.fill(); }
+    g.fillRect(x - 17, y - 29, 14, 5);
+    // wings spread feather by feather, tail and claws below
+    for (const s of [-1, 1]) {
+        for (let i = 0; i < 6; i++) { const a = -.95 + i * .4; g.beginPath(); g.ellipse(x + s * (18 + Math.cos(a) * 22), y - 8 + Math.sin(a) * 24, 25 - i * 1.6, 4.4, s * a, 0, 7); g.fill(); }
+        g.beginPath(); g.ellipse(x + s * 8, y + 36, 4, 15, -s * .35, 0, 7); g.fill();
+        g.beginPath(); g.ellipse(x + s * 19, y + 24, 3.4, 12, -s * .95, 0, 7); g.fill();
+    }
+    g.beginPath(); g.ellipse(x, y + 38, 4.5, 16, 0, 0, 7); g.fill();
 }
 
 const CARRIED: Record<string, [FlagKind | keyof typeof painted, FlagKind | keyof typeof painted]> = {
@@ -109,7 +116,7 @@ export function Colours({ sim, side, color, lane }: { sim: BattleState; side: Ba
     [sim, side, lane]);
     const flat = useMemo(() => Float32Array.from(sheet.attributes.position.array), [sheet]);
 
-    useFrame(({ clock }, delta) => {
+    useFrame(({ clock, camera }, delta) => {
         const group = stand.current, c = carried.current;
         if (!group) return;
         const dt = Math.min(delta, .1), t = clock.elapsedTime + lane * 7;
@@ -135,6 +142,8 @@ export function Colours({ sim, side, color, lane }: { sim: BattleState; side: Ba
         group.rotation.set(c.lean + c.lie * 1.44, u.heading, 0, 'YXZ');
         // the wind crosses the field, whichever way the bearer looks
         if (cloth.current) cloth.current.rotation.y = -u.heading * (1 - c.lie) + .5 + Math.sin(t * .6) * .16;
+        // on the ground the cloth never hangs before the lens
+        if (cloth.current) cloth.current.visible = !sim.leader || Math.hypot(camera.position.x - group.position.x, camera.position.z - group.position.z) > 11;
         if (down) return;
         const x = u.x - Math.sin(u.heading) * .5, z = u.z - Math.cos(u.heading) * .5, ease = c.set ? 1 - Math.exp(-dt * 6) : 1;
         c.set = true;

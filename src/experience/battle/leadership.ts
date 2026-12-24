@@ -1,6 +1,5 @@
 /* The player's own commander: who he is, where he stands, and the step down from the hill to his men. */
 import type { Clearance } from '../walk/clearance';
-import { walled } from '../walk/clearance';
 import type { BattleConfig } from '../types';
 import type { SADDLE } from '../people/casting';
 import { sound } from '../audio/sound';
@@ -24,7 +23,7 @@ const COMMANDERS: Record<string, Commander> = {
     sudeten: { model: 'c-officer', tint: '#8f8a62' }, alamein: { model: 'montgomery' },
     omaha: { model: 'c-m1', tint: '#8a8c66' }, pusan: { model: 'c-m1', tint: '#8a8c66' }, chosin: { model: 'c-m1', tint: '#8a8c66' }, convoy: { model: 'c-m1', tint: '#8a8c66' }, cuba: { model: 'c-m1', tint: '#8a8c66' },
     odeon: { model: 'godin' }, sa: { model: 'sergeant' }, bendler: { model: 'stauffenberg' },
-    coup: { model: 'c-spacesuit-armed', tint: '#e8edf0' }, mars: { model: 'c-spacesuit-armed', tint: '#f2f4f4' },
+    coup: { model: 'c-spacesuit-armed', tint: '#7fa9dd' }, mars: { model: 'c-spacesuit-armed', tint: '#7fa9dd' },
 };
 export const commanderOf = (config: BattleConfig): Commander => COMMANDERS[config.id] ?? { model: 'c-officer' };
 
@@ -42,12 +41,62 @@ export const captain = {
     plan: null as Clearance | null,
 };
 
+/** For every square of the plan the nearest one where a man can stand under the open sky. */
+let open: Int32Array | null = null;
+/** Where armies pass under an arch, a roof does not close the way. */
+const GATES = new Set(['china-campaign', 'bastille']);
+
+/** Measures what stands on the field, once the scene is there. */
+export function layOut(sim: BattleState, plan: Clearance) {
+    const { wide, deep, wall, low, high, left, top } = plan, roofs = !GATES.has(sim.config.id);
+    const height = sim.deployment?.elevation, next = new Int32Array(wide * deep).fill(-1), queue: number[] = [];
+    for (let k = 0; k < next.length; k++) {
+        const ground = height?.(left + (k % wide + .5) * CELL, top + (Math.floor(k / wide) + .5) * CELL) ?? 0;
+        const closed = wall[k] && high[k] - ground > 2.4 || roofs && high[k] - ground > 5 && low[k] - ground < 16;
+        if (!closed) { next[k] = k; queue.push(k); }
+    }
+    for (let i = 0; i < queue.length; i++) {
+        const k = queue[i], x = k % wide;
+        for (const n of [x ? k - 1 : -1, x < wide - 1 ? k + 1 : -1, k - wide, k + wide]) if (n >= 0 && n < next.length && next[n] < 0) { next[n] = next[k]; queue.push(n); }
+    }
+    captain.plan = plan;
+    open = next;
+}
+
+const CELL = 1.2;
+const square = (plan: Clearance, x: number, z: number) => {
+    const u = Math.floor((x - plan.left) / CELL), v = Math.floor((z - plan.top) / CELL);
+    return u < 0 || v < 0 || u >= plan.wide || v >= plan.deep ? -1 : v * plan.wide + u;
+};
 /** A house, a wall or a wreck higher than a man's waist stands here. */
-export function shut(x: number, z: number, ground: number) {
+export function shut(x: number, z: number) {
     const { plan } = captain;
-    if (!plan || !walled(plan, x, z)) return false;
-    const u = Math.floor((x - plan.left) / 1.2), v = Math.floor((z - plan.top) / 1.2);
-    return plan.high[v * plan.wide + u] - ground > 2.4;
+    if (!plan || !open) return false;
+    const k = square(plan, x, z);
+    return k >= 0 && open[k] !== k;
+}
+const way = { x: 0, z: 0 };
+/** The nearest open ground; the result is reused. */
+export function outside(x: number, z: number) {
+    const { plan } = captain, k = plan && open ? square(plan, x, z) : -1;
+    way.x = x; way.z = z;
+    if (plan && open && k >= 0 && open[k] !== k && open[k] >= 0) {
+        way.x = plan.left + (open[k] % plan.wide + .5) * CELL;
+        way.z = plan.top + (Math.floor(open[k] / plan.wide) + .5) * CELL;
+    }
+    return way;
+}
+/** A place near by with room around him and a free view from behind. */
+function clearing(sim: BattleState) {
+    const from = { x: captain.x, z: captain.z }, face = towardsFoe(sim), back = captain.mounted ? 11 : 8;
+    for (let ring = 0; ring < 16; ring++) for (let i = 0; i < Math.max(1, ring * 5); i++) {
+        const a = face + Math.PI + (i % 2 ? 1 : -1) * Math.ceil(i / 2) / Math.max(1, ring * 5) * Math.PI * 2, x = from.x + Math.sin(a) * ring * 2.2, z = from.z + Math.cos(a) * ring * 2.2;
+        let free = Math.abs(x) < 98 && Math.abs(z) < 98;
+        for (let d = 0; free && d <= back; d += 1) free = !shut(x - Math.sin(face) * d, z - Math.cos(face) * d);
+        for (let d = 2; free && d <= 14; d += 2) free = !shut(x + Math.sin(face) * d, z + Math.cos(face) * d);
+        for (let k = 0; free && k < 6; k++) free = !shut(x + Math.sin(k) * 2.2, z + Math.cos(k) * 2.2);
+        if (free) { captain.x = x; captain.z = z; return; }
+    }
 }
 
 /** The way to the enemy from where he stands, leaning towards those who are closest. */
@@ -69,6 +118,7 @@ export function changeView() {
         leaveField(sim);
         useBattleHud.setState({ ground: false, manualView: false, follow: -1, hurt: 0 });
     } else {
+        clearing(sim);
         captain.heading = towardsFoe(sim);
         captain.speed = 0;
         if (!joinField(sim, captain.x, captain.z, captain.heading, captain.mounted)) return;

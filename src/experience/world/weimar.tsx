@@ -426,7 +426,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
             <group>
                 <mesh receiveShadow position={[0, 0.03, -10]} rotation={[-Math.PI / 2, 0, 0]}>
                     <planeGeometry args={[150, 150]} />
-                    <meshStandardMaterial map={pavingTexture([12, 12])} color="#8d867a" roughness={0.95} />
+                    <meshStandardMaterial map={pavingTexture([30, 30])} color="#b3b1a8" roughness={0.95} />
                 </mesh>
                 <Bendlerblock />
                 <Lamps points={lamps} height={8} />
