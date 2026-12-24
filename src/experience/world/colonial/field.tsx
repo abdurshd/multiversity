@@ -12,6 +12,7 @@ import { mulberry32 } from '../parts';
 import { groundNoise, softSprite } from '../textures';
 import { beam, box, piece, place, Scenery, type Piece } from './geometry';
 import { Actor, Formation } from './people';
+import { HUT_SMOKE } from './huts';
 
 type Colors = 'british' | 'french' | 'continental';
 
@@ -376,32 +377,31 @@ export function SiegeWorks() {
 export function CampDetails() {
     const supplies = useMemo(() => {
         const rand = mulberry32(522);
+        const barrel = (x: number, z: number, lying = false) => [
+            piece('post', [x, lying ? 0.72 : 0.98, z], [1.34, 1.96, 1.34], '#75583f', lying ? [Math.PI / 2, 0, 0.3] : undefined),
+            ...[-0.62, 0.62].map(d => piece('post', lying ? [x, 0.72, z + d] : [x, 0.98 + d, z], [1.4, 0.12, 1.4], '#4b4640', lying ? [Math.PI / 2, 0, 0.3] : undefined)),
+            piece('oval', [x, lying ? 1.38 : 1.98, z], [1.2, 0.3, lying ? 1.7 : 1.2], '#e4ecf2'),
+        ];
         return [
-            ...Array.from({ length: 24 }, (_, i) => {
-                const x = (rand() - 0.5) * 66;
-                const z = 18 - rand() * 47;
-                return i % 3 === 0
-                    ? piece('post', [x, 0.68, z], [1.04, 1.34, 1.04], '#80654f')
-                    : box([x, 0.39, z], [1.24, 0.79, 0.94], i % 2 ? '#776451' : '#8b7359', [0, rand() * 3, 0]);
+            // the commissary's last barrels, two of them empty
+            ...barrel(12.6, 11.2), ...barrel(14.2, 10.5), ...barrel(13.5, 13), ...barrel(-9.2, 8.2, true), ...barrel(-11, 9.6),
+            ...Array.from({ length: 14 }, (_, i) => piece('post', [-9.4 + (i % 5) * 0.56, 0.3 + Math.floor(i / 5) * 0.5, 17.4], [0.5, 3.6, 0.5], i % 3 ? '#5d4837' : '#6b523d', [Math.PI / 2, 0, 0])),
+            piece('oval', [-8.3, 1.75, 17.4], [3, 0.42, 3.5], '#e4ecf2'),
+            // forked sticks over the fire, with a kettle that holds mostly water
+            beam([-4.1, 0, 12], [-4, 3, 12], 0.17, '#493121'), beam([-0.9, 0, 12], [-1, 3, 12], 0.17, '#493121'), beam([-4.3, 2.92, 12], [-0.7, 2.92, 12], 0.16, '#38291f'),
+            beam([-2.5, 2.9, 12], [-2.5, 2.1, 12], 0.05, '#2b2723'), piece('oval', [-2.5, 1.65, 12], [1.25, 1.1, 1.25], '#2c2826'), piece('post', [-2.5, 2.02, 12], [1.1, 0.1, 1.1], '#54483b'),
+            ...[-2.9, 1.6].map((x, i) => beam([x - 0.9, 0.32, 15.6 + i * 0.6], [x + 0.93, 0.36, 15.6 + i * 0.6], 0.6, '#6d5340')),
+            ...Array.from({ length: 14 }, (_, i) => {
+                const a = i * Math.PI / 7;
+                return piece('stone', [-2.5 + Math.sin(a) * 1.05, 0.17, 12 + Math.cos(a) * 1.05], [0.5 + rand() * 0.2, 0.36, 0.46], i % 3 ? '#74675d' : '#8f8b81');
             }),
-            ...[-2.9, 1.6].map((x, i) => beam([x - 0.7, 0.32, 10.4 + i * 3], [x + 0.73, 0.36, 10.4 + i * 3], 0.53, '#6d5340')),
-            ...Array.from({ length: 12 }, (_, i) => {
-                const a = i * Math.PI / 6;
-                return piece('stone', [-2.5 + Math.sin(a) * 0.85, 0.17, 12 + Math.cos(a) * 0.85], [0.48, 0.34, 0.42], i % 3 ? '#74675d' : '#8f8b81');
-            }),
-            ...[-1, 1].flatMap(s => [
-                beam([-3.13, 0.22, 12 + s * 0.32], [-1.86, 0.18, 12 - s * 0.21], 0.26, '#493b32'),
-                piece('oval', [-2.5 + s * 0.24, 0.16, 12], [0.48, 0.18, 0.56], '#b8693c'),
-            ]),
         ];
     }, []);
     return (
         <>
             <Scenery pieces={supplies} shadow />
             <Actor role="washington" at={[0.45, 0.02, 10.15]} yaw={0.05} gesture="offer" />
-            <Actor role="continental" at={[-4.15, 0.04, 10.6]} yaw={0.64} gesture="warm" />
-            <Formation role="continental" at={[2.5, 0, 2.4]} yaw={-0.22} count={4} columns={2} march />
-            <ChimneySmoke sources={[[5.4, 5, -2], [-11.4, 5.2, -15], [13.5, 5.1, -26], [-24.3, 5.3, -11]]} />
+            <ChimneySmoke sources={HUT_SMOKE} />
             <ChimneySmoke sources={[[-2.5, 0.35, 12]]} embers />
         </>
     );

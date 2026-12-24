@@ -1,4 +1,5 @@
-import { SilkRoad } from './SilkRoad';
+import { Registan } from './samarkand/Registan';
+import { Spindrift } from './colonial/winter';
 /* World renderer: composes the stylized environments used by experience beats. */
 import { lazy, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
@@ -14,7 +15,7 @@ import { useExperience } from '../store';
 import { battleDeployment, formationHeading } from '../battle/deployment';
 import {
     Banner, CityWalls, Fire,
-    Mausoleum, Minaret, PALETTE, Particles, Tents, Trees, mulberry32,
+    PALETTE, Particles, Tents, Trees, mulberry32,
 } from './parts';
 import { pavingTexture } from './textures';
 import { Sky, type SkyLook } from '../look/Sky';
@@ -26,7 +27,7 @@ import { Breeze, Wood, type Planted } from '../look/Wood';
 import { Building } from './Building';
 import { passName } from './textures';
 import { buildCastle, buildCrag, buildSteppeCitadel, buildWallPass, CASTLE_STONE, MUD_BRICK, WALL_BRICK } from './strongholds';
-import { BasinRim, OtrarShelter, SamarkandDetails, SamarkandLandmarks, SetPieces, TimurCourt, TimurFigure, TimurSet } from './samarkandDetails';
+import { BasinRim, OtrarShelter, SamarkandDetails, SetPieces, TimurCourt, TimurFigure, TimurSet } from './samarkandDetails';
 import { BazaarCrowd, TimurColumn } from './TimurCrowds';
 import { Cast } from './HeroCharacter';
 import { PlayerWalker } from '../walk/PlayerWalker';
@@ -168,8 +169,8 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         disc: { pos: [-420, 90, 280], color: '#ffb066', size: 42 }, clouds: false,
     },
     'winter-march': {
-        skyTop: '#1c2738', skyHorizon: '#8fa5b8', fog: '#a8bac8', sun: '#dfe9f2',
-        sunPos: [40, 60, -60], ambient: 0.42, ground: '#e6edf1', groundVar: '#c6d4dd',
+        skyTop: '#22304a', skyHorizon: '#b9b6bb', fog: '#a7b4c3', sun: '#ffe0bd',
+        sunPos: [62, 26, -44], ambient: 0.4, ground: '#e0e8ef', groundVar: '#becddb',
         disc: { pos: [180, 300, -340], color: '#f2f6fa', size: 24 }, clouds: false,
     },
     'great-wall': {
@@ -188,8 +189,8 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         disc: { pos: [250, 330, 200], color: '#fff6dc', size: 26 }, clouds: true,
     },
     'valley-forge': {
-        skyTop: '#3a4a5e', skyHorizon: '#b6c2cc', fog: '#bcc8d2', sun: '#e8eef4',
-        sunPos: [-50, 55, -70], ambient: 0.44, ground: '#e6edf1', groundVar: '#c6d4dd',
+        skyTop: '#33435a', skyHorizon: '#c3b9b4', fog: '#aeb9c6', sun: '#ffd3a6',
+        sunPos: [-82, 27, 22], ambient: 0.4, ground: '#dfe7ee', groundVar: '#bccbd8',
         disc: { pos: [-220, 260, -320], color: '#f0f4f8', size: 22 }, clouds: false,
     },
     'yorktown': {
@@ -933,26 +934,25 @@ function TimurWorld({ environment, visiting, fine }: { environment: TimurEnviron
     </>;
 }
 
-const gardenCypresses = [-22, 22].flatMap(x => [-17, -6, 13].map((z): Planted => ({ at: [x, .4, z], tall: 10.5, species: 'cypress', girth: 1.15 })));
+/** Mulberry and plane trees shade the edge of the square; poplars stand behind the roofs. */
+const gardenTrees: Planted[] = [...[[-21, -15], [21, -10], [-20.5, -3], [20.5, 3]].map(([x, z], i): Planted => ({ at: [x, .4, z], tall: 8.5 + i % 2, species: i % 2 ? 'oak' : 'linden' })),
+    ...[[-41, -20], [-42, 10], [42, 14], [41, 27], [-20, -44], [6, -45], [-37, -40], [26, 62], [-27, 74], [27, 82], [-60, 14], [62, -6]].map(([x, z], i): Planted => ({ at: [x, 0, z], tall: 14 + i % 4 * 1.6, species: 'poplar' }))];
 
 function Samarkand({ dusk, id }: { dusk: boolean; id: string }) {
-    const paving = useMemo(() => pavingTexture([7, 7]), []);
+    const paving = useMemo(() => pavingTexture([13, 13]), []);
     const court = ['explore-city', 'council-choice', 'consolidate-cinematic', 'heir-choice', 'khan-crisis', 'khan-crisis-pir', 'khan-crisis-council', 'succession-golden',
         'unified-succession'].includes(id);
     const aftermath = id === 'succession-collapse' || (id === 'street' && dusk);
     return <group>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]} receiveShadow>
-            <circleGeometry args={[28, 48]} />
-            <meshStandardMaterial map={paving} color="#dcc9a9" roughness={0.95} />
+            <circleGeometry args={[46, 64]} />
+            <meshStandardMaterial map={paving} color="#e3d2b2" roughness={0.95} />
         </mesh>
         <BasinRim />
         <SamarkandDetails dusk={dusk} />
-        <SilkRoad />
+        <Registan dusk={dusk} busy={!aftermath} />
         {!aftermath && <BazaarCrowd/>}
-        <Mausoleum position={[-48, 0, 42]} rotation={[0, Math.PI / 5, 0]} />
-        <Minaret height={22} position={[37, 0, 34]} />
-        <SamarkandLandmarks />
-        <Wood trees={gardenCypresses} />
+        <Wood trees={gardenTrees} />
         <Trees count={40} innerRadius={91} outerRadius={95} />
         <CityWalls radius={117} />
         <Banner position={[-14, 0, 12]} color="#8c344b" />
@@ -1105,7 +1105,7 @@ const riverTrees = (() => {
     return Array.from({ length: 58 }, (_, i): Planted => {
         const z = (random() - 0.5) * 205;
         const x = (i % 3 === 0 ? riverCenter(z) + 18 + random() * 28 : -50 - random() * 53) + Math.sin(z * 0.09) * 8;
-        return { at: [x, 0, z], tall: 5 + random() * 11, species: i % 4 ? 'spruce' : 'bare', leaf: SNOWED[i % 3] };
+        return { at: [x, 0, z], tall: 5 + random() * 11, species: i % 6 ? 'bare' : 'spruce', leaf: SNOWED[i % 3] };
     });
 })();
 
@@ -1126,7 +1126,8 @@ function WinterMarch({ id }: { id: string }) {
             <group position={[-20, 0, -21]} rotation={[0, -0.23, 0]}><TimurSet build={makeWagon} /></group>
             {abandoned ? <AbandonedRoad position={[-25, 0, 0]} /> : <Banner position={[-21, 0, -10]} color="#8e4052" height={6} />}
         </>}
-        <Particles count={bedside ? 75 : 370} snow color="#eef3fa" size={0.23} />
+        <Particles count={bedside ? 75 : 620} snow color="#eef3fa" size={0.23} speed={bedside ? .6 : 1.3} />
+        {!bedside && <Spindrift centre={[-22, 0, -12]} area={120} count={150} pace={10} />}
     </group>;
 }
 

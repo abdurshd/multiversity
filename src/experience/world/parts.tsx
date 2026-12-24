@@ -5,7 +5,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Wood, type Planted } from '../look/Wood';
 import { SNOWED } from '../look/foliage';
-import { bannerTexture, brickTexture, domeTexture, feltTexture, groundNoise, mosaicTexture, softSprite } from './textures';
+import { bannerTexture, brickTexture, domeTexture, feltTexture, mosaicTexture, softSprite } from './textures';
 import { resting, townsfolk } from '../people/casting';
 import { Crowd, type Live, type Member } from '../people/Crowd';
 
@@ -66,28 +66,6 @@ export function sharedMats() {
         }),
     };
     return _mats;
-}
-
-// ─── Tile band: mosaic strip around buildings ──────────────────────────────
-export function TileBand({
-    width,
-    height = 0.8,
-    depth = 0.15,
-    position = [0, 0, 0] as [number, number, number],
-    glow = false,
-}: {
-    width: number;
-    height?: number;
-    depth?: number;
-    position?: [number, number, number];
-    glow?: boolean;
-}) {
-    const mats = sharedMats();
-    return (
-        <mesh position={position} material={glow ? mats.mosaicGlow : mats.mosaic}>
-            <boxGeometry args={[width, height, depth]} />
-        </mesh>
-    );
 }
 
 // ─── Dome (drum with windows + glazed cap) ────────────────────────────────
@@ -241,8 +219,28 @@ export function Minaret({
     );
 }
 
-// ─── Iwan portal (pishtaq with recessed arch + muqarnas steps) ─────────────
-export function IwanPortal({
+function TileBand({
+    width,
+    height = 0.8,
+    depth = 0.15,
+    position = [0, 0, 0] as [number, number, number],
+    glow = false,
+}: {
+    width: number;
+    height?: number;
+    depth?: number;
+    position?: [number, number, number];
+    glow?: boolean;
+}) {
+    const mats = sharedMats();
+    return (
+        <mesh position={position} material={glow ? mats.mosaicGlow : mats.mosaic}>
+            <boxGeometry args={[width, height, depth]} />
+        </mesh>
+    );
+}
+
+function IwanPortal({
     width = 12,
     height = 14,
     depth = 4,
@@ -369,55 +367,6 @@ export function Madrasah({
     );
 }
 
-// ─── Great mosque (Bibi-Khanym scale) ─────────────────────────────────────
-export function GreatMosque({
-    position = [0, 0, 0] as [number, number, number],
-    rotation = [0, 0, 0] as [number, number, number],
-}: {
-    position?: [number, number, number];
-    rotation?: [number, number, number];
-}) {
-    const mats = sharedMats();
-    return (
-        <group position={position} rotation={rotation}>
-            <IwanPortal width={16} height={20} depth={6} />
-            <mesh position={[0, 5, -10]} material={mats.brick} castShadow>
-                <boxGeometry args={[30, 10, 16]} />
-            </mesh>
-            <TileBand width={30} height={1} position={[0, 9.4, -1.94]} glow />
-            {/* flanking side domes */}
-            <Dome radius={2.6} drumHeight={1.8} position={[-10, 10, -10]} color={PALETTE.turquoise} />
-            <Dome radius={2.6} drumHeight={1.8} position={[10, 10, -10]} color={PALETTE.turquoise} />
-            <Dome radius={5.6} drumHeight={4} position={[0, 10, -10]} color={PALETTE.lapis} onion />
-            <Minaret height={22} position={[-9.5, 0, 3]} />
-            <Minaret height={22} position={[9.5, 0, 3]} />
-        </group>
-    );
-}
-
-// ─── Mausoleum with onion dome (Gur-e-Amir) ────────────────────────────────
-export function Mausoleum({
-    position = [0, 0, 0] as [number, number, number],
-    rotation = [0, 0, 0] as [number, number, number],
-}: {
-    position?: [number, number, number];
-    rotation?: [number, number, number];
-}) {
-    const mats = sharedMats();
-    return (
-        <group position={position} rotation={rotation}>
-            <mesh position={[0, 4, 0]} material={mats.brick} castShadow>
-                <cylinderGeometry args={[7, 7.4, 8, 8]} />
-            </mesh>
-            <mesh position={[0, 7.8, 0]} material={mats.mosaicGlow}>
-                <cylinderGeometry args={[7.15, 7.1, 1.4, 8]} />
-            </mesh>
-            <Dome radius={4.6} drumHeight={3.5} position={[0, 8.4, 0]} color={PALETTE.lapis} onion />
-            <IwanPortal width={8} height={10} depth={3} position={[0, 0, 8]} />
-        </group>
-    );
-}
-
 // ─── City walls: polygon ring with crenellated towers ─────────────────────
 export function CityWalls({ radius = 95, gateAngle = Math.PI / 2 }: { radius?: number; gateAngle?: number }) {
     const mats = sharedMats();
@@ -495,217 +444,6 @@ export function CityWalls({ radius = 95, gateAngle = Math.PI / 2 }: { radius?: n
                     </group>
                 )
             )}
-        </group>
-    );
-}
-
-// ─── Instanced houses with flat roofs + window cubes ──────────────────────
-export function Houses({
-    count = 140,
-    innerRadius = 42,
-    outerRadius = 88,
-    seed = 7,
-}: {
-    count?: number;
-    innerRadius?: number;
-    outerRadius?: number;
-    seed?: number;
-}) {
-    const data = useMemo(() => {
-        const rand = mulberry32(seed);
-        const dummy = new THREE.Object3D();
-        const base = [new THREE.Color('#cdb087'), new THREE.Color('#bfa071'), new THREE.Color('#d9c49a')];
-        const bodies: { m: THREE.Matrix4; c: THREE.Color }[] = [];
-        const trims: THREE.Matrix4[] = [];
-        const domes: THREE.Matrix4[] = [];
-        const apertures: THREE.Matrix4[] = [];
-        const facade = new THREE.Object3D();
-        const inset = new THREE.Object3D();
-        for (let i = 0; i < count; i++) {
-            const a = rand() * Math.PI * 2;
-            const r = innerRadius + Math.sqrt(rand()) * (outerRadius - innerRadius);
-            const w = 3 + rand() * 4;
-            const h = 2.5 + rand() * 3.5;
-            const d = 3 + rand() * 4;
-            const rot = rand() * Math.PI;
-            dummy.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r);
-            dummy.rotation.set(0, rot, 0);
-            dummy.scale.set(w, h, d);
-            dummy.updateMatrix();
-            bodies.push({ m: dummy.matrix.clone(), c: base[Math.floor(rand() * base.length)] });
-            facade.position.copy(dummy.position);
-            facade.rotation.copy(dummy.rotation);
-            facade.updateMatrix();
-            const openings = [[0, -h * 0.29, 0.78, h * 0.42]];
-            if (w > 4.2 && h > 3.4) {
-                openings.push([-w * 0.26, h * 0.18, 0.68, 0.8], [w * 0.26, h * 0.18, 0.68, 0.8]);
-            }
-            for (const [x, y, width, height] of openings) {
-                inset.position.set(x, y, d / 2 + 0.008);
-                inset.scale.set(width, height, 0.035);
-                inset.updateMatrix();
-                apertures.push(new THREE.Matrix4().multiplyMatrices(facade.matrix, inset.matrix));
-            }
-            // roof parapet trim
-            dummy.scale.set(w * 1.06, 0.25, d * 1.06);
-            dummy.position.y = h + 0.1;
-            dummy.updateMatrix();
-            trims.push(dummy.matrix.clone());
-            // some houses get a small dome
-            if (rand() > 0.72) {
-                dummy.scale.setScalar(Math.min(w, d) * 0.32);
-                dummy.position.y = h + 0.2;
-                dummy.updateMatrix();
-                domes.push(dummy.matrix.clone());
-            }
-        }
-        return { bodies, trims, domes, apertures };
-    }, [count, innerRadius, outerRadius, seed]);
-
-    return (
-        <group>
-            <instancedMesh
-                ref={(mesh) => {
-                    if (!mesh) return;
-                    data.apertures.forEach((matrix, index) => mesh.setMatrixAt(index, matrix));
-                    mesh.instanceMatrix.needsUpdate = true;
-                }}
-                args={[undefined, undefined, data.apertures.length]}
-            >
-                <boxGeometry args={[1, 1, 1]} />
-                <meshStandardMaterial color="#524134" roughness={0.96} />
-            </instancedMesh>
-            <instancedMesh
-                ref={(m) => {
-                    if (!m) return;
-                    data.bodies.forEach((t, i) => {
-                        m.setMatrixAt(i, t.m);
-                        m.setColorAt(i, t.c);
-                    });
-                    m.instanceMatrix.needsUpdate = true;
-                    if (m.instanceColor) m.instanceColor.needsUpdate = true;
-                }}
-                args={[undefined, undefined, data.bodies.length]}
-            >
-                <boxGeometry args={[1, 1, 1]} />
-                <meshStandardMaterial roughness={0.95} />
-            </instancedMesh>
-            <instancedMesh
-                ref={(m) => {
-                    if (!m) return;
-                    data.trims.forEach((t, i) => m.setMatrixAt(i, t));
-                    m.instanceMatrix.needsUpdate = true;
-                }}
-                args={[undefined, undefined, data.trims.length]}
-            >
-                <boxGeometry args={[1, 1, 1]} />
-                <meshStandardMaterial color="#a8895c" roughness={1} />
-            </instancedMesh>
-            <instancedMesh
-                ref={(m) => {
-                    if (!m) return;
-                    data.domes.forEach((t, i) => m.setMatrixAt(i, t));
-                    m.instanceMatrix.needsUpdate = true;
-                }}
-                args={[undefined, undefined, Math.max(1, data.domes.length)]}
-                count={data.domes.length}
-            >
-                <sphereGeometry args={[1, 10, 7, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                <meshStandardMaterial color="#cbb795" roughness={0.9} />
-            </instancedMesh>
-        </group>
-    );
-}
-
-// ─── Bazaar: stalls with awnings, goods and carpets ───────────────────────
-export function Bazaar({ position = [0, 0, 0] as [number, number, number] }) {
-    const stalls = useMemo(() => {
-        const rand = mulberry32(11);
-        const colors = [PALETTE.crimson, PALETTE.gold, PALETTE.turquoise, '#7d5ba6'];
-        return Array.from({ length: 10 }, (_, i) => ({
-            x: (i % 5) * 6 - 12,
-            z: Math.floor(i / 5) * 7 - 3.5,
-            color: colors[Math.floor(rand() * colors.length)],
-            rot: (rand() - 0.5) * 0.4,
-            goods: Array.from({ length: 4 }, () => ({
-                gx: (rand() - 0.5) * 2.6,
-                gz: (rand() - 0.5) * 1.4,
-                s: 0.18 + rand() * 0.22,
-                c: colors[Math.floor(rand() * colors.length)],
-                round: rand() > 0.5,
-            })),
-        }));
-    }, []);
-    const drape = useMemo(() => {
-        const cloth = new THREE.PlaneGeometry(4.2, 3, 12, 5);
-        cloth.rotateX(-Math.PI / 2);
-        const points = cloth.attributes.position;
-        for (let i = 0; i < points.count; i++) {
-            const x = points.getX(i);
-            const z = points.getZ(i);
-            const slope = 1 - Math.abs(z) / 1.5;
-            points.setY(i, slope * 0.42 + Math.sin(z * 4.2 + x * 1.9) * 0.045);
-        }
-        cloth.computeVertexNormals();
-        return cloth;
-    }, []);
-    const jar = useMemo(() => new THREE.LatheGeometry([
-        new THREE.Vector2(0, 0),
-        new THREE.Vector2(0.47, 0),
-        new THREE.Vector2(0.72, 0.3),
-        new THREE.Vector2(0.66, 0.67),
-        new THREE.Vector2(0.38, 0.94),
-        new THREE.Vector2(0.46, 1),
-        new THREE.Vector2(0.37, 1.04),
-        new THREE.Vector2(0.32, 0.93),
-        new THREE.Vector2(0.32, 0.82),
-    ], 12), []);
-    return (
-        <group position={position}>
-            {stalls.map((s, i) => (
-                <group key={i} position={[s.x, 0, s.z]} rotation={[0, s.rot, 0]}>
-                    {/* counter */}
-                    <mesh position={[0, 0.47, 0]} castShadow>
-                        <boxGeometry args={[3.26, 0.98, 1.98]} />
-                        <meshStandardMaterial color="#84604c" roughness={1} />
-                    </mesh>
-                    <mesh position={[0, 1.07, 0]} castShadow>
-                        <boxGeometry args={[3.55, 0.22, 2.22]} />
-                        <meshStandardMaterial map={groundNoise('#9b7656', [1, 1], 7)} roughness={0.93} />
-                    </mesh>
-                    {/* goods on the counter */}
-                    {s.goods.map((g, k) => (
-                        <mesh key={k} position={[g.gx, g.round ? 1.18 : 1.18 + g.s / 2, g.gz]}
-                            geometry={g.round ? jar : undefined} scale={g.round ? g.s * 2.4 : 1}>
-                            {!g.round && <boxGeometry args={[g.s * 1.6, g.s, g.s * 1.2]} />}
-                            <meshStandardMaterial color={g.round ? '#a77357' : g.c} roughness={g.round ? 0.62 : 0.89} />
-                        </mesh>
-                    ))}
-                    {/* posts + scalloped awning */}
-                    {[-1.5, 1.5].map((x) =>
-                        [-1, 1].map((z) => (
-                            <mesh key={`${x}${z}`} position={[x, 1.6, z * 0.9]}>
-                                <cylinderGeometry args={[0.07, 0.07, 2.2, 6]} />
-                                <meshStandardMaterial color={PALETTE.wood} />
-                            </mesh>
-                        ))
-                    )}
-                    <mesh geometry={drape} position={[0, 2.72 + (i % 3) * 0.04, 0]} rotation={[0, 0, 0.035]}>
-                        <meshStandardMaterial map={feltTexture(s.color, [1, 1])} roughness={0.92} side={THREE.DoubleSide} />
-                    </mesh>
-                    {[-1.6, -0.8, 0, 0.8, 1.6].map((x) => (
-                        <mesh key={x} position={[x, 2.62, 1.5]}>
-                            <sphereGeometry args={[0.22, 6, 5, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
-                            <meshStandardMaterial color={s.color} roughness={0.85} side={THREE.DoubleSide} />
-                        </mesh>
-                    ))}
-                    {/* carpet in front */}
-                    <mesh position={[0, 0.03, 2]} rotation={[-Math.PI / 2, 0, 0]}>
-                        <planeGeometry args={[2.6, 1.6]} />
-                        <meshStandardMaterial map={mosaicTexture([1, 1], 40 + i)} roughness={0.95} />
-                    </mesh>
-                </group>
-            ))}
         </group>
     );
 }

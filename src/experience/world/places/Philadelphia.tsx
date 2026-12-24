@@ -1,56 +1,53 @@
-import { crates } from './crates';
-import { Street, Inscription, SetMesh, SetPieces, Drift } from './Street';
-function yard() {
-    const s = new SetPieces();
-    for (const x of [-9, 9]) {
-        const z = x < 0 ? 6 : 15;
-        for (const a of [-4, 4])
-            for (const b of [-1.8, 1.8]) {
-                s.box('#543829', [0.18, 7.2, 0.18], [x + a, 3.6, z + b]);
-                s.box('#604633', [0.32, 2.4, 0.32], [x + a, 1.2, z + b]);
-            }
-        for (let i = 0; i < 11; i++) {
-            const c = i % 2 ? '#eed39b' : x < 0 ? '#874131' : '#32555b';
-            s.box(c, [0.84, 0.12, 5], [x - 4.2 + i * 0.84, 6.94, z], [0.19, 0, 0]);
-            s.box(c, [0.84, 0.72, 0.12], [x - 4.2 + i * 0.84, 6.18, z + 2.42]);
-        }
-        s.box('#895335', [8.9, 0.26, 3.9], [x, 2.46, z]);
-        for (let i = -3; i <= 3; i++) {
-            s.box('#e9cfa0', [0.97, 0.2 + 0.06 * i, 1.45], [x + i, 2.7, z + 0.61]);
-            for (let l = 0; l < 7; l++)
-                s.box('#66503a', [0.7, 0.014, 0.051], [x + i, 2.805 + 0.03 * i, z + 0.2 + l * 0.13]);
-        }
-        crates(s, x - 2, 0.07, z, 3);
-        for (let i = 0; i < 9; i++) {
-            const dx = (i - 4) * 2;
-            s.box('#675039', [0.23, 2.62, 0.23], [x * 1.88 + dx, 1.31, 24]);
-        }
-        for (const y of [0.7, 2]) s.box('#815a3d', [16, 0.21, 0.25], [x * 1.88, y, 24]);
-    }
-    for (const x of [-4.95, 4.95])
-        for (let i = 0; i < 28; i++) s.box('#c8aa82', [0.36, 0.16, 1.94], [x, 0.102, 33 - i * 2]);
-    return s.finish();
+import { useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import type { Group } from 'three';
+import type { Vec3 } from '../../types';
+import { Crowd, type Member } from '../../people/Crowd';
+import { Model } from '../Model';
+import { buildChaise, buildFence, buildStall, buildWagon } from '../colonial/market';
+import { Street, Inscription, Drift } from './Street';
+
+const METRE = 2.47;
+const STALLS: { at: Vec3; turn: number; build: () => ReturnType<typeof buildStall> }[] = [
+    { at: [-11, 0, 7], turn: .42, build: () => buildStall(true, 3) },
+    { at: [11.4, 0, 8.5], turn: -.42, build: () => buildStall(false, 8) },
+    { at: [13, 0, 18.4], turn: -.8, build: () => buildStall(false, 21) },
+];
+const fence = () => buildFence(16.5);
+const TEAM: Member[] = [[-.5, 2.5, 0], [.5, 2.5, 1]].map(([x, z, phase]) => ({ kind: 'draught', position: [x, 0, z] as const, clip: 'idle', phase }));
+const HACK: Member[] = [{ kind: 'horse', position: [0, 0, 2.15], clip: 'walk' }];
+const RIDER: Member[] = [{ kind: 'colonial-man', position: [0, .62, -.1], clip: 'sit', tint: '#44546a' }];
+
+/** The chaise that trots up and down the High Street. */
+function Chaise() {
+    const group = useRef<Group>(null);
+    useFrame(({ clock }) => { const t = (clock.elapsedTime * 2.4 + 34) % 124; group.current?.position.set(-62 + t, .06, 32.6); });
+    return <group ref={group} rotation-y={Math.PI / 2} scale={METRE}><Model build={buildChaise} roughness={.7} metalness={.05} grain="none" /><Crowd members={HACK} metre={1} /><Crowd members={RIDER} metre={1} /></group>;
 }
+
 export function PrintYard({ visiting }: { visiting: boolean }) {
+    const lanes = useMemo<Parameters<typeof Street>[0]['lanes']>(() => [
+        [1.89, -14, 0, visiting ? 27 : 48, visiting ? 4 : 6, 2.93],
+        [-2, visiting ? 13 : 34, Math.PI, visiting ? 26 : 47, visiting ? 4 : 6, 3.2],
+        [-27, 28.6, 1.571, 51, visiting ? 0 : 9, 3.3],
+        [27, 26.4, -1.571, 51, visiting ? 0 : 7, 2.8],
+        [8, 11.8, 1.57, 6, 3],
+        [8.4, 17.3, 1.2, 5, 2],
+        [-12.6, 11, 1.7, 7, 4],
+        [-14, -8, 0, 9, 4],
+        [12, -9, 0, 15, 5],
+    ], [visiting]);
     return (
         <>
-            <SetMesh build={yard} shadows />
-            <Inscription lines={['PHILADELPHIA', 'GAZETTE']} at={[-9, 4.79, 7.99]} size={[5.2, 1.96]} />
-            <Street
-                height={4.45}
-                floor={0.075}
-                dress="colonial"
-                lanes={[
-                    [1.89, -14, 0, visiting ? 27 : 48, visiting ? 4 : 7, 2.93],
-                    [-2, visiting ? 13 : 34, Math.PI, visiting ? 26 : 47, visiting ? 4 : 7, 3.2],
-                    [-27, 29, 1.571, 51, visiting ? 0 : 10, 3.3],
-                    [6, 12.4, 1.57, 6, 3],
-                    [6, 18.3, 1.57, 7, 3],
-                    [-13, 9.3, 1.57, 8, 4],
-                    [-14, -8, 0, 9, 4],
-                    [12, -9, 0, 15, 5],
-                ]}
-            />
+            {STALLS.map(({ at, turn, build }) => <Model key={at.join()} build={build} position={at} rotation={[0, turn, 0]} scale={METRE} roughness={.92} metalness={0} grain="none" both />)}
+            {[-1, 1].map(s => <Model key={s} build={fence} position={[s * 26, 0, 24.4]} scale={METRE * .8} roughness={.95} metalness={0} grain="none" />)}
+            <group position={[25, 0, 36.6]} rotation={[0, -Math.PI / 2 - .12, 0]} scale={METRE}>
+                <Model build={buildWagon} roughness={.9} metalness={0} grain="none" both />
+                <group position={[0, 0, 1.2]}><Crowd members={TEAM} metre={1} /></group>
+            </group>
+            {!visiting && <Chaise />}
+            <Inscription lines={['PENNSYLVANIA', 'GAZETTE']} at={[-10.1, 5, 9.1]} yaw={.42} size={[3.4, 1.05]} />
+            <Street height={4.45} floor={0.075} dress="colonial" lanes={lanes} />
             <Drift at={[-34, 21, -24]} width={4.5} />
             <Drift at={[36, 18, -23]} width={5} />
         </>
