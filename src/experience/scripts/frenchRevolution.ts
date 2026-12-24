@@ -459,7 +459,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             title: 'The Trial of Citizen Capet · January 1793',
             prompt: 'The Republic has put its former king on trial for treason. The deputies give their verdicts aloud. What will you vote for?',
-            camera: { position: [0, 5.05, 12.3], target: [0, 2.77, -3.1] },
+            camera: { position: [1.9, 4.6, 10.4], target: [-0.3, 3.7, -8] },
             options: [
                 {
                     id: 'execute', historical: true,
@@ -589,8 +589,8 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             next: 'brumaire-choice',
             shots: [
-                { path: [[2.7, 6.4, 13], [2, 5.5, 8]], lookPath: [[0, 3.75, -4.8]], duration: 6, fov: 52 },
-                { path: [[2, 5.5, 8], [0.2, 5.4, 9.4]], lookPath: [[0, 3.75, -4.8], [0, 3.25, -4.8]], duration: 6, fov: 50 },
+                { path: [[4.4, 6.6, 9.4], [2.6, 4.3, 3.2]], lookPath: [[0, 4.2, -9], [0, 3.6, -7]], duration: 7, fov: 56 },
+                { path: [[-3.4, 6.4, 10.5], [-1.2, 5.6, 8.4]], lookPath: [[1.2, 4.2, -5.4], [2, 4.3, -5]], duration: 7, fov: 54 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Danton dies in April. In July, the deputies who fear they are next shout Robespierre down in the Convention. He is guillotined the following evening, on the same square.', hold: 3.8 },
@@ -605,7 +605,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             title: 'Château de Saint-Cloud · 18 Brumaire, November 1799',
             prompt: 'Bonaparte wants to replace the Directory and make himself First Consul. The deputies resist. His grenadiers are at the doors. Do you back him?',
-            camera: { position: [0.5, 5.0, 11.8], target: [0.12, 2.83, -2.1] },
+            camera: { position: [2.4, 4.5, 9.6], target: [-0.7, 3.5, -8] },
             options: [
                 {
                     id: 'coup', historical: true,
@@ -777,8 +777,8 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             next: 'ending',
             shots: [
-                { path: [[0.5, 5.5, 11.5], [1.65, 4.0, 9.8]], lookPath: [[0, 3.55, -0.75]], duration: 6, fov: 50 },
-                { path: [[1.65, 4.0, 9.8], [-1.35, 6.0, 10.6]], lookPath: [[0, 3.55, -0.75], [-2, 3.5, -8.2]], duration: 6, fov: 52 },
+                { path: [[3.6, 5.2, 9.8], [2.2, 3.8, 7.4]], lookPath: [[0, 3.4, -3], [0, 3, -0.6]], duration: 6, fov: 54 },
+                { path: [[-1.6, 4.6, 8.6], [-0.4, 7.2, 12.6]], lookPath: [[0, 3.2, -6], [-1, 4, -16]], duration: 7, fov: 56 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The coup collapses in the orangery of Saint-Cloud. Bonaparte faints when the deputies jostle him, and his brother cannot persuade the grenadiers to march.', hold: 3.8 },
