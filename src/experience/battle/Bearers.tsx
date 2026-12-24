@@ -86,12 +86,23 @@ export function Bearers({ sim, compact, elevation, shadow }: { sim: BattleState;
                 man.rate = loaded ? 1.35 : .95;
                 man.hidden = hidden;
             });
+            // the middle pair has no litter: one man takes the wounded one under the arms and drags him back
+            const drags = n % 3 === 1;
+            if (drags) {
+                rear.hidden = true;
+                if (loaded || lifting) {
+                    front.facing = heading + Math.PI;
+                    front.x = x + sin * .72 * FIELD_METRE; front.z = z + cos * .72 * FIELD_METRE;
+                    front.y = elevation(front.x, front.z);
+                    front.rate = -.8;
+                }
+            }
             const height = lifting ? .16 + Math.max(0, team.clock - 1.2) * .9 : loaded ? HIGH : .75;
             wounded.x = x - sin * .18 * FIELD_METRE; wounded.z = z - cos * .18 * FIELD_METRE;
-            wounded.y = elevation(x, z) + height * FIELD_METRE;
+            wounded.y = elevation(x, z) + (drags ? .06 : height) * FIELD_METRE;
             wounded.facing = heading;
             wounded.hidden = hidden || step === 'out' || lifting && team.clock < .7;
-            if (hidden) mesh.setMatrixAt(n, away);
+            if (hidden || drags) mesh.setMatrixAt(n, away);
             else {
                 spot.position.set(x, elevation(x, z) + height * FIELD_METRE, z);
                 spot.rotation.set(0, heading, 0);

@@ -790,7 +790,7 @@ export function tick(state: BattleState, dt: number) {
     // kept off the combat RNG and out of the damage loop.
     const interval = modern ? 1.85 : 3.35;
     const wave = Math.floor(state.time / interval);
-    if (forms && musket && wave !== Math.floor((state.time - dt) / interval)) {
+    if (forms && musket && state.config.orders !== 'street' && wave !== Math.floor((state.time - dt) / interval)) {
         const { player, enemy } = forms;
         for (let k = 0; k < 3; k++) {
             const f = .22 + .56 * (.5 + .5 * Math.sin(wave * 2.37 + k * .36));

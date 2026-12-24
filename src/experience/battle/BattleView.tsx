@@ -19,6 +19,7 @@ import { HELMETS } from '../people/casting';
 import { Crowd, type Member } from '../people/Crowd';
 import { softSprite } from '../world/textures';
 import { sound } from '../audio/sound';
+import { NightSky } from './NightSky';
 import { buildArrow, buildBall, buildBarrel, buildBullet, buildCarriage, buildFieldGun, buildQuickBarrel, buildThrower, buildThrowerArm, paintedMetal } from './machines';
 import { FIELD_METRE, MACHINE_METRE, Troops } from './Troops';
 
@@ -206,7 +207,7 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
     useEffect(() => () => { missiles.plain.dispose(); missiles.lit.dispose(); }, [missiles]);
     useEffect(() => () => { arrowMat.dispose(); fireArrowMat.dispose(); }, [arrowMat, fireArrowMat]);
 
-    useFrame(() => {
+    useFrame(({ camera }) => {
         if (!useBattleHud.getState().ready) useBattleHud.setState({ ready: true });
         // A broken stripe along each advancing front, sampled at the HUD
         // cadence. Leave gaps where an entire section has fallen or routed.
@@ -224,7 +225,7 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
                         const px = x + (u - x) * t, pz = z + (v - z) * t;
                         _dummy.position.set(px, elevation(px, pz) + .21, pz);
                         _dummy.rotation.set(-Math.PI / 2, -Math.atan2(v - z, u - x), 0, 'YXZ');
-                        _dummy.scale.set(distance * .38, .52, 1);
+                        _dummy.scale.set(distance * .38, .3, 1);
                         _dummy.updateMatrix();
                         front.current.setMatrixAt(n, _dummy.matrix);
                         front.current.setColorAt(n++, contactColors[side]);
@@ -244,8 +245,13 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
         const charge = chargeRef.current;
         // among the men the marks under their feet step back
         const near = !!sim.leader;
-        if (front.current) front.current.visible = !near;
-        if (contact) (contact.material as THREE.MeshBasicMaterial).opacity = near ? .1 : .34;
+        // from low down they would be paint on the grass; from the hill they tell friend from foe
+        const high = THREE.MathUtils.smoothstep(camera.position.y - elevation(camera.position.x, camera.position.z), 8, 30);
+        if (front.current) {
+            front.current.visible = !near && high > .02;
+            (front.current.material as THREE.MeshBasicMaterial).opacity = .4 * high;
+        }
+        if (contact) (contact.material as THREE.MeshBasicMaterial).opacity = near ? .08 : high * (modern ? .3 : .17);
         const rallying = sim.abilities.rally.active > 0;
         const charging = sim.abilities.charge.active > 0;
         let index = 0;
@@ -310,7 +316,7 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
         for (const pr of sim.projectiles) {
             if (!pr.alive) continue;
             if (pr.kind === 'stone') {
-                if (!stonesRef.current || stoneI >= MAX_PROJECTILES) continue;
+                if (!stonesRef.current || stoneI >= MAX_PROJECTILES || config.orders === 'street') continue;
                 _dummy.position.set(pr.x + pr.vx * lead, Math.max(0, pr.y + pr.vy * lead) + elevation(pr.x, pr.z), pr.z + pr.vz * lead);
                 _dummy.rotation.set(t * 3, t * 2, 0);
                 _dummy.scale.setScalar(1);
@@ -368,13 +374,14 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
                     </>
                 ) : (
                     <>
-                        <dodecahedronGeometry args={[0.9, 0]} />
-                        <meshStandardMaterial color="#6e675c" roughness={1} flatShading />
+                        <icosahedronGeometry args={[.56, 2]} />
+                        <meshStandardMaterial color="#7d7466" roughness={1} />
                     </>
                 )}
             </instancedMesh>
             <Effects sim={sim} compact={compact} reduced={reduced} elevation={elevation} />
             <FieldDetails compact={compact} sim={sim} reduced={reduced} />
+            {config.id === 'alamein' && !reduced && <NightSky sim={sim} elevation={elevation} />}
             <AbilityEffects sim={sim} />
             <Command sim={sim} elevation={elevation} />
             <Commander sim={sim} environment={environment} elevation={elevation} color={colors.player} />

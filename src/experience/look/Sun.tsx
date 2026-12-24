@@ -4,6 +4,7 @@ import { DirectionalLight, Matrix4, MathUtils, Object3D, Vector3 } from 'three';
 import { daylight } from './subjects';
 import { sunRadius } from './air';
 import { useTier } from './tier';
+import { smokeLight } from './puffs';
 
 const forward = new Vector3(), focus = new Vector3(), side = new Vector3(), up = new Vector3(), turn = new Matrix4();
 const HIGH = new Vector3(0, 1, 0), NONE = new Vector3();
@@ -22,9 +23,16 @@ export function Sun({ from, colour, intensity, shadow = true, open = true }: {
         Object.assign(daylight, { colour, open });
         return () => { daylight.open = false; };
     }, [direction, colour, open]);
-    useFrame(({ camera }) => {
+    useFrame(({ camera, scene }) => {
         const sun = light.current;
         if (!sun) return;
+        // smoke is lit by the same sun, and by the haze around it
+        direction.toArray(smokeLight.sunWay.value);
+        for (const [i, k] of (['r', 'g', 'b'] as const).entries()) {
+            // paler than the sun itself: a cloud scatters the light about
+            smokeLight.sunTone.value[i] = (sun.color[k] * .62 + .34) * intensity * .3;
+            smokeLight.skyTone.value[i] = (scene.fog?.color[k] ?? .6) * .5;
+        }
         camera.getWorldDirection(forward);
         const high = Math.max(camera.position.y, 2);
         // how far away the middle of the picture touches the ground

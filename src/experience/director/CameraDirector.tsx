@@ -11,6 +11,7 @@ import { simRef } from '../battle/BattleView';
 import { useBattleHud, type BattleState } from '../battle/battleSim';
 import { fieldFov, fieldShot, type Vantage } from './fieldShot';
 import { bestVantage } from './vantage';
+import { cutIn, overture, touched, triumph } from './fieldMoves';
 import { battleDeployment } from '../battle/deployment';
 import { walkShot } from './walkShot';
 import { shake } from './shake';
@@ -125,6 +126,8 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     /** Where the fight is watched from, on a plan of the buildings and trees around it. */
     const watch = useRef<{ sim: BattleState; map: Clearance; at: number; surveys: number; from: Vantage } | null>(null);
     const wasChoosing = useRef(false);
+    /** When the day was decided, and whether a cut has just ended. */
+    const outcomeAt = useRef(0), cutOver = useRef(false);
     const aspect = size.width / Math.max(1, size.height);
     const portrait = size.width < 768 && size.width < size.height;
 
@@ -448,13 +451,12 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             boom.current.free = 1;
             shot.current = null;
         }
-        if (controls && field && !briefing) {
-            const lens = fieldFov(aspect);
-            if (Math.abs(camera.fov - lens) > .05) {
-                camera.fov = reduced ? lens : THREE.MathUtils.lerp(camera.fov, lens, 1 - Math.exp(-dt * 3));
-                camera.updateProjectionMatrix();
-            }
-        }
+        /** The lens of the field, unless a cut has its own. */
+        const lensTo = (fov: number, at: number) => {
+            if (Math.abs(camera.fov - fov) < .05) return;
+            camera.fov = THREE.MathUtils.lerp(camera.fov, fov, at);
+            camera.updateProjectionMatrix();
+        };
         if (controls && field && useBattleHud.getState().manualView) {
             // Lens framing can aim below the ground. Keep manual zoom above
             // the surface even after panning from the road onto a ridge.
@@ -464,10 +466,13 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 p.y = floor;
                 controls.update();
             }
+            lensTo(fieldFov(aspect), reduced ? 1 : 1 - Math.exp(-dt * 3));
             if (!reduced) shake(camera, dt);
             return;
         }
-        if (controls && field && !useBattleHud.getState().manualView && !aiming) {
+        // while the player aims the picture stands still, once it has come back from a cut or a flight
+        const away = !!shot.current && (cutOver.current || camera.position.distanceTo(shot.current.position) > 14);
+        if (controls && field && !useBattleHud.getState().manualView && (!aiming || away)) {
             const sim = simRef.state;
             if (!sim || sim.deployment !== field) return;
             const choosing = !!useBattleHud.getState().event;
@@ -487,14 +492,47 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 lastSample.current = sim.time;
                 wasChoosing.current = choosing;
             }
-            const frame = shot.current;
-            const alpha = reduced || briefing ? 1 : 1 - Math.exp(-dt * (choosing ? 7 : 2.65));
+            const frame = shot.current, map = watch.current!.map, wide = fieldFov(aspect);
+            // the opening flight, a cut into the thick of it, or the cheering men at the end
+            if (!reduced && !portrait) {
+                const now = performance.now();
+                if (sim.outcome && !outcomeAt.current) outcomeAt.current = now;
+                if (!sim.outcome) outcomeAt.current = 0;
+                const flight = overture(sim, field, map, { ...frame, fov: wide }, briefing, dt);
+                const cutting = flight ? null : cutIn(sim, field, map, !briefing && !choosing && !aiming, dt);
+                const end = sim.outcome ? triumph(sim, field, map, (now - outcomeAt.current) / 1000) : null;
+                const special = flight ?? cutting?.frame ?? end;
+                if (special) {
+                    // cuts are hard, the flight has its own ease, and the last picture is a slow way down
+                    const at = flight || cutting ? 1 : 1 - Math.exp(-dt * 1.5);
+                    camera.position.lerp(special.position, at);
+                    controls.target.lerp(special.target, at);
+                    if (briefing) {
+                        const { descentAt } = useBattleHud.getState();
+                        if (descentAt) camera.position.y += (1 - ease(THREE.MathUtils.clamp((performance.now() - descentAt - 540) / 1400, 0, 1))) * 190;
+                    }
+                    lensTo(special.fov, at);
+                    camera.lookAt(controls.target);
+                    if (cutting) cutOver.current = true;
+                    shake(camera, dt);
+                    return;
+                }
+                if (cutOver.current) {
+                    // back to the hill with one more cut, not a flight through the ranks
+                    cutOver.current = false;
+                    camera.position.copy(frame.position);
+                    controls.target.copy(frame.target);
+                    lensTo(wide, 1);
+                }
+            }
+            const alpha = reduced || briefing ? 1 : 1 - Math.exp(-dt * (choosing ? 7 : sim.time < 12 ? 2.2 : 1.25));
+            lensTo(wide, reduced || briefing ? 1 : 1 - Math.exp(-dt * 3));
             controls.target.lerp(frame.target, alpha);
             const surge = sim.abilities.charge.active > 0;
             const volley = sim.units.some(u => sim.time - u.lastAttack < .2);
             // the lens closes in while a line gives way, and leans towards a company on the march
             const breaking = sim.routTimer > 0 && !sim.outcome;
-            const push = reduced || choosing ? 0 : breaking ? .3 : sim.outcome ? .2 : surge ? .17 : volley ? .1 : 0;
+            const push = reduced || choosing ? 0 : breaking ? .2 : sim.outcome ? .12 : surge ? .12 : volley ? .05 : 0;
             shotPosition.current.copy(frame.position).lerp(frame.target, push);
             const march = reduced || choosing ? undefined : sim.marches.find(m => m && m.t < 3.2);
             if (march) {
@@ -652,14 +690,21 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         };
         const down = () => { travel = 0; };
         const move = (event: PointerEvent) => {
+            const way = Math.hypot(event.movementX, event.movementY);
+            if (way) touched(way);
             if (!pressed.current) return;
-            travel += Math.hypot(event.movementX, event.movementY);
+            travel += way;
             if (travel > 7) take();
         };
+        const key = () => { if (!useBattleHud.getState().intro) touched(); };
         canvas.addEventListener('pointerdown', down);
         window.addEventListener('pointermove', move);
+        window.addEventListener('keydown', key);
         canvas.addEventListener('wheel', take, { passive: true });
+        canvas.addEventListener('wheel', key, { passive: true });
         return () => {
+            window.removeEventListener('keydown', key);
+            canvas.removeEventListener('wheel', key);
             canvas.removeEventListener('pointerdown', down);
             window.removeEventListener('pointermove', move);
             canvas.removeEventListener('wheel', take);

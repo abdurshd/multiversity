@@ -5,46 +5,51 @@ import { b, InstancedBoxes } from '../world/modern/kit';
 import { mulberry32 } from '../world/parts';
 import { buildElephant } from './machines';
 import { landforms } from './landforms';
+import { groundPhoto } from '../look/photo';
+import { soilTexture } from '../look/relief';
 import { groundNoise } from '../world/textures';
 import { useBattleHud, type BattleState } from './battleSim';
 import type { BattleDeployment, BattleSide } from '../types';
 
 const earth = '#765337', shadow = '#3a302a', straw = '#c29852';
 
-const palettes: Record<string,string[]> = {
-    chosin: ['#9dacbe','#e1eaf2','#d3e2e5'],
-    alamein: ['#a47b49','#d7ad72','#d2a162'],
-    cuba: ['#346542','#87a746','#7c9739'],
-    kaiserschlacht: ['#463b34','#7e6a51','#695744'],
-    marne: ['#677232','#a8a249','#cfab54'],
-    pusan: ['#3e5b34','#86a248','#95aa63'],
+/** The skin of the ground each battle is fought on: the colours of the land around it, and a drier one for the crowns of the hills. */
+const GROUNDS: Record<string, [base: string, other: string, crown: string]> = {
+    marne: ['#86964f', '#9c9a55', '#a89c58'], pusan: ['#6f8a44', '#8a9a4c', '#8f9552'], yorktown: ['#7f9150', '#9a8a52', '#a3965c'],
+    'steppe-revolt': ['#ad9c78', '#90805f', '#b7a47c'], 'gates-of-europe': ['#b5a077', '#998357', '#b8a274'], 'china-campaign': ['#ad9c78', '#90805f', '#b9a780'],
+    chosin: ['#e6e9ee', '#d4d9e0', '#f2f5f8'], kaiserschlacht: ['#5a4a38', '#4a3d2e', '#6a5a45'], alamein: ['#e2d6c0', '#d5c4a4', '#efe4cd'], cuba: ['#6f8a44', '#8a9a4c', '#93994f'], sudeten: ['#7d8a4c', '#9a8a4a', '#97934f'],
 };
+const earthy = (hex: string) => { const c = new THREE.Color(hex), { h, s, l } = c.getHSL({ h: 0, s: 0, l: 0 }); return c.setHSL(h, s * .72, l); };
 
+/** The low hills of the field, in the same skin as the land they rise from, so that no edge shows. */
 function Crests({id, compact}:{id:string; compact:boolean}) {
-    const texture=useMemo(()=>groundNoise('#fff9dc',[27,20],170),[]);
+    const sand = id === 'alamein';
+    const texture = useMemo(() => sand ? groundNoise('#c4ad86', [260 / 19, 194 / 19], 163) : soilTexture(groundPhoto(GROUNDS[id][0]) === 'grass'), [id, sand]);
     const terrain=useMemo(()=>{
-        const resolution=compact ? 92 : 150;
+        const resolution=compact ? 92 : 170;
         const geo=new THREE.PlaneGeometry(260,194,resolution,Math.round(resolution*.75)).rotateX(-Math.PI/2);
-        const vertices=geo.attributes.position;
+        const vertices=geo.attributes.position, uv=geo.attributes.uv;
         const colors=new THREE.BufferAttribute(new Float32Array(vertices.count*4),4);
-        const palette=(palettes[id] ?? ['#716136','#b7a261','#899342']).map(c=>new THREE.Color(c));
-        const tone=new THREE.Color();
+        const [base, other, crown] = GROUNDS[id].map(earthy), tone = new THREE.Color();
         const height=landforms[id]!;
+        const wave = (x: number, z: number) => Math.sin(x * .021) * Math.cos(z * .017) + Math.sin(x * .043 + 1.7) * Math.cos(z * .037 + .6) * .5;
         for(let i=0;i<vertices.count;i++){
             const x=vertices.getX(i),z=vertices.getZ(i),h=height(x,z);
             // Sink unused faces. Keep the existing crossing surface above this mesh.
-            vertices.setY(i,h<=.06 || (id==='pusan' && Math.abs(x+4)<4) ? -.54 : h);
-            const stripe=Math.sin(x*.48+z*.28)*.09;
-            tone.copy(palette[0]).lerp(palette[x+z>2 ? 1 : 2],Math.min(1,.38+h*.12+stripe));
-            // the foot of each hill dissolves into the field around it
-            colors.setXYZW(i,tone.r,tone.g,tone.b,THREE.MathUtils.smoothstep(h,.08,1.7));
+            vertices.setY(i,h<=.03 || (id==='pusan' && Math.abs(x+4)<4) ? -.54 : h);
+            if (!sand) uv.setXY(i, x / 21, z / 21);
+            // the open slopes dry out, the folds stay darker
+            const steep = Math.hypot(height(x + 2, z) - height(x - 2, z), height(x, z + 2) - height(x, z - 2)) / 4, patch = Math.sin(x * .19 + Math.sin(z * .11) * 2) * Math.sin(z * .17 + Math.sin(x * .09) * 2);
+            tone.copy(base).lerp(other, THREE.MathUtils.clamp((wave(x * 3.1, z * 3.1) + 1.4) / 2.8, 0, 1)).lerp(crown, THREE.MathUtils.clamp(h * .09 + patch * .3, 0, .7)).multiplyScalar(1 - Math.min(.22, steep * .4));
+            colors.setXYZW(i,tone.r,tone.g,tone.b,THREE.MathUtils.smoothstep(h,.04,.95));
         }
         geo.setAttribute('color',colors);
         geo.computeVertexNormals();
         return geo;
-    },[id,compact]);
+    },[id,compact,sand]);
+    useEffect(() => () => terrain.dispose(), [terrain]);
     return <mesh geometry={terrain} receiveShadow castShadow>
-        <meshStandardMaterial map={texture} vertexColors alphaHash roughness={.96} userData={{ grain: 'ground' }} />
+        <meshStandardMaterial map={texture} vertexColors transparent roughness={.96} userData={{ grain: 'ground' }} />
     </mesh>;
 }
 

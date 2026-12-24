@@ -6,14 +6,14 @@ import type { ArmyConfig, BattleConfig, BattleSide } from '../types';
 import { HELMETS, HOOF, SADDLE, STEP } from '../people/casting';
 import type { ClipName } from '../people/clips';
 import { Crowd, type Live, type Member } from '../people/Crowd';
-import { isModernEra, usesFirearms, type BattleState, type Unit } from './battleSim';
+import { ABILITIES, isModernEra, usesFirearms, type BattleState, type Unit } from './battleSim';
 import { buildDrum, buildMachineGun, buildRover, buildTank, paintedMetal } from './machines';
 import { Bearers } from './Bearers';
 import { sinceVolley } from './drill';
 import { captain, outside, shut } from './leadership';
+import { FIELD_METRE } from './scale';
 
-/** Scene units in one metre on the battlefields. */
-export const FIELD_METRE = 1.85;
+export { FIELD_METRE };
 /** Tanks and guns are drawn a little smaller than life so that a battalion fits its frontage. */
 export const MACHINE_METRE = 1.3;
 /** Room for flanking cavalry and reinforcements. */
@@ -103,7 +103,7 @@ function muster(config: BattleConfig, sim: BattleState, compact: boolean) {
     return { men, horses, posts };
 }
 
-const MOVES: ClipName[] = ['breathe', 'aim', 'fire', 'reload', 'march', 'charge', 'run', 'thrust', 'draw', 'crouch', 'kneel', 'fall', 'fall2', 'blast', 'cheer', 'slash', 'clap', 'urge', 'prone', 'prone-fire'];
+const MOVES: ClipName[] = ['breathe', 'aim', 'fire', 'reload', 'march', 'charge', 'run', 'thrust', 'draw', 'crouch', 'kneel', 'fall', 'fall2', 'blast', 'cheer', 'slash', 'clap', 'urge', 'prone', 'prone-fire', 'trudge', 'captive', 'rest', 'look'];
 /** Seconds a man takes to come to rest once he is hit, and how much room his body takes. */
 const SINK = .9, BODY = 2.6;
 /** Paved streets, where men kneel at corners rather than lie in the open. */
@@ -133,7 +133,7 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
         // how far he has stepped aside for his neighbours
         ox: new Float32Array(men.length), oz: new Float32Array(men.length), afoot: new Uint8Array(men.length),
         // how he falls, and where he comes to rest beside those who fell before him
-        way: new Uint8Array(men.length), rx: new Float32Array(men.length), rz: new Float32Array(men.length), graves: new Map<number, number[]>(),
+        way: new Uint8Array(men.length), broke: new Float32Array(men.length).fill(-1), rx: new Float32Array(men.length), rz: new Float32Array(men.length), graves: new Map<number, number[]>(),
     }), [men]);
     const drums = useRef<THREE.InstancedMesh>(null);
     const drummers = useMemo(() => posts.filter(p => p.staff === 'drummer').length, [posts]);
@@ -161,6 +161,8 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
         for (const m of yard.values()) if (!m.gone) bulks.push({ x: m.x, z: m.z, sin: Math.sin(m.heading), cos: Math.cos(m.heading), long: m.tank ? 4.6 : 2.4, wide: m.tank ? 3 : 1.25 });
         if (captain.sim === sim) bulks.push({ x: captain.x, z: captain.z, sin: Math.sin(captain.heading), cos: Math.cos(captain.heading), long: captain.mounted ? 2.9 : 1.5, wide: captain.mounted ? 1.7 : 1.3 });
         const charging = sim.abilities.charge.active > 0, surgeSide = 'player';
+        // men who can see their commander turn their heads when he comes, and when he gives an order
+        const calls = sim.leader && (captain.since < 4.5 || sim.abilities.rally.active > ABILITIES.rally.duration - 2.6 || sim.marches.some(m => m && m.t < 1.8)) ? sim.leader : null;
         const down = sim.leader ? lens : null;
         let tripods = 0, beating = 0, i = -1;
 
@@ -218,7 +220,7 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                 if (film.placed[i]) {
                     const shell = sim.impacts.find(im => im.big && im.t < .5 && (im.x - l.x) ** 2 + (im.z - l.z) ** 2 < 62);
                     // a shell throws him away from where it struck; a man who runs falls forward; others sink where they stand
-                    film.way[i] = shell ? 4 : l.clip === 'prone' || l.clip === 'prone-fire' ? 3 : (luck * 7) % 1 < .3 ? 2 : (luck * 3) % 1 > .5 ? 1 : 0;
+                    film.way[i] = shell ? 4 : l.clip === 'prone' || l.clip === 'prone-fire' ? 3 : (luck * 11) % 1 < .14 ? 5 : (luck * 7) % 1 < .3 ? 2 : (luck * 3) % 1 > .5 ? 1 : 0;
                     if (shell) l.facing = Math.atan2(shell.x - l.x, shell.z - l.z) + (luck - .5) * .8;
                     else if (film.way[i] !== 3) l.facing += (luck - .5) * (film.pace[i] > 1.5 ? 1 : 2.4);
                     const on = film.pace[i] > 1.5 && !shell ? 1.6 : 0, at = lay(film.graves, l.x + Math.sin(l.facing) * on, l.z + Math.cos(l.facing) * on, luck);
@@ -231,8 +233,9 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
             if (film.fell[i] >= 0) {
                 if (!film.placed[i]) { l.x = film.rx[i] = u.x; l.z = film.rz[i] = u.z; l.facing = u.heading; film.placed[i] = 1; }
                 // some sink to their knees first
-                const gone = t - film.fell[i], way = film.way[i], since = gone * (way === 4 ? .85 : .8 + luck * .45), knees = way === 2 ? .75 : 0;
-                l.clip = way === 4 ? 'blast' : way === 3 ? 'prone' : since < knees ? 'crouch' : way === 1 ? 'fall' : 'fall2';
+                const gone = t - film.fell[i], way = film.way[i], since = gone * (way === 4 ? .85 : .8 + luck * .45), knees = way === 2 ? .75 : way === 5 ? 1.2 : 0;
+                // a few only sit down and hold the wound until the bearers come
+                l.clip = way === 4 ? 'blast' : way === 3 ? 'prone' : since < knees ? 'crouch' : way === 5 ? 'rest' : way === 1 ? 'fall' : 'fall2';
                 l.since = way === 3 ? now : now - (since < knees ? since : since - knees);
                 if (gone < SINK + .1) { const k = Math.min(1, dt * 5); l.x += (film.rx[i] - l.x) * k; l.z += (film.rz[i] - l.z) * k; }
                 l.y = elevation(l.x, l.z);
@@ -243,7 +246,16 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
             }
 
             const [aside, behind] = post.staff === 'officer' ? modern ? [1.6, -3] : [.8, -2.5] : post.staff ? [0, firearms ? 5.6 : 6] : (modern ? LOOSE : FILE)[slot];
-            let x = u.x + cos * aside - sin * behind + (luck - .5) * (modern ? 1.3 : .22), z = u.z - sin * aside - cos * behind + (noise(i + 5) - .5) * (modern ? 1.3 : .22);
+            // no line is a ruler: it bows with the ground, and every man stands where he found room; a line under way frays
+            const under = u.state === 'advance' && t > 0, lane = u.lane ?? 0, own = post.type === 'infantry' ? modern ? 1.7 : firearms ? .62 : .8 : modern ? 1.3 : .5, fray = own * (under ? 1.35 : 1);
+            const bow = modern || !foot ? 0 : (Math.sin(lane * 6.1 + (post.side === 'player' ? .8 : 2.9)) + Math.sin(lane * 14.3 + post.n * .02) * .6) * (under ? .95 : .55);
+            const sideways = aside + (luck - .5) * fray + (under ? Math.sin(t * .7 + luck * 19) * .22 : 0), depth = behind + (noise(i + 5) - .5) * fray * 1.15 + bow + (under ? Math.sin(t * .53 + luck * 31) * .3 : 0);
+            let x = u.x + cos * sideways - sin * depth, z = u.z - sin * sideways - cos * depth;
+            // whoever breaks runs his own way; a few limp, and some throw up their hands
+            const broken = u.state === 'rout';
+            if (broken && film.broke[i] < 0) film.broke[i] = t; else if (!broken) film.broke[i] = -1;
+            const fled = broken ? t - film.broke[i] : 0, lame = broken && luck < .14, yields = broken && firearms && luck > .88 && fled > .5;
+            if (broken) { const off = Math.min(12, fled * 1.7); x += Math.sin(luck * 47) * off; z += Math.cos(luck * 47) * off * .6; }
             const foe = u.target >= 0 ? sim.units[u.target] : undefined;
             const apart = foe ? Math.hypot(foe.x - u.x, foe.z - u.z) : 99;
             const close = u.state === 'fight' && apart < 5 && post.type !== 'archer';
@@ -258,7 +270,8 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                 x += m.cos * push; z -= m.sin * push;
             }
             ({ x, z } = outside(x, z));
-            if (!film.placed[i] || Math.abs(l.x - x) + Math.abs(l.z - z) > 22) { l.x = x; l.z = z; l.facing = u.heading; film.placed[i] = 1; }
+            if (yields) { x = l.x; z = l.z; }
+            if (!film.placed[i] || !lame && Math.abs(l.x - x) + Math.abs(l.z - z) > 22) { l.x = x; l.z = z; l.facing = u.heading; film.placed[i] = 1; }
 
             // ── his own legs carry him to his place; nobody glides ──
             const dx = x - l.x, dz = z - l.z, gap = Math.hypot(dx, dz);
@@ -266,6 +279,7 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
             const drill = u.speed * (u.state === 'rout' ? 1.4 : surge ? 1.6 : u.led ? 1.55 : u.order ? 1.2 : u.squad !== undefined ? 1.5 : 1);
             const fast = Math.max(drill * 1.45, 4.6);
             let v = gap < (moving ? .05 : .3) ? 0 : Math.min(fast, gap * 3 + (moving ? 0 : .35));
+            if (lame) v = Math.min(v, 2.6);
             if (v * dt > gap) v = dt > 0 ? gap / dt : 0;
             if (v > 0 && dt > 0) {
                 const nx = l.x + dx / gap * v * dt, nz = l.z + dz / gap * v * dt;
@@ -275,7 +289,8 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                 } else { l.x = nx; l.z = nz; }
             }
             film.pace[i] += (v / FIELD_METRE - film.pace[i]) * settle;
-            const going = v > 1.4 && gap > .9 ? Math.atan2(dx, dz) : u.heading;
+            const hails = calls && v < .6 && foot && !broken && (l.x - calls.x) ** 2 + (l.z - calls.z) ** 2 < 150 && (luck * 5) % 1 < .62;
+            const going = v > 1.4 && gap > .9 ? Math.atan2(dx, dz) : hails ? Math.atan2(calls.x - l.x, calls.z - l.z) : u.heading;
             const turn = Math.atan2(Math.sin(going - l.facing), Math.cos(going - l.facing));
             l.facing += turn * settle * (Math.abs(turn) > 2 ? .5 : .9);
             l.y = elevation(l.x, l.z);
@@ -284,8 +299,10 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
 
             const pace = film.pace[i];
             let clip: ClipName = 'breathe', rate = 1, exact = -1;
-            if (pace > .3 && dt > 0 || moving && dt === 0 && pace > .3) {
-                clip = u.state === 'rout' ? 'run' : pace > JOG ? firearms && !surge && !modern && apart > 26 ? 'march' : 'charge' : 'march';
+            if (yields) clip = 'captive';
+            else if (hails && u.state !== 'fight') clip = luck > .7 ? 'cheer' : 'look';
+            else if (pace > .3 && dt > 0 || moving && dt === 0 && pace > .3) {
+                clip = lame ? 'trudge' : u.state === 'rout' ? 'run' : pace > JOG ? firearms && !surge && !modern && apart > 26 ? 'march' : 'charge' : 'march';
                 rate = clip === 'march' ? Math.min(1.75, Math.max(.6, pace / STEP.march)) : Math.min(1.75, Math.max(.62, pace / STEP.run));
             } else if (post.staff && u.state !== 'rout' && !sim.outcome) {
                 // the officer points the way with his sword, the drummer beats

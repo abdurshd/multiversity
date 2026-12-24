@@ -7,6 +7,7 @@ import {
     PlaneGeometry, ShaderMaterial, Sphere, UniformsLib, UniformsUtils, Vector3, type PointLight,
 } from 'three';
 import { join, piece } from '../battle/machines';
+import { PUFF, PUFF_AT, puffSheet, smokeLight } from '../look/puffs';
 
 type Spot = [number, number, number];
 /** Seconds, shared by all flames. */
@@ -137,30 +138,38 @@ export function SmokeColumn({ at, height = 30, color = '#4a4644', spread = 1, co
     const [x, , z] = at;
     const [shape, material] = useMemo(() => {
         const puffs: number[] = [];
-        for (let i = 0; i < count; i++) puffs.push(0, i / count, chance(i + x * 13 + z * 7) - .5, chance(i * 3.7 + x));
-        return [cloud(puffs, new Vector3(height * .15, height * .5, 0), height * .85 + 4 * spread), new ShaderMaterial({
+        // more, smaller clouds make one body; far ones first keeps the column whole
+        const many = Math.round(count * 1.8);
+        for (let i = 0; i < many; i++) puffs.push(0, i / many, chance(i + x * 13 + z * 7) - .5, chance(i * 3.7 + x));
+        return [cloud(puffs, new Vector3(height * .35, height * .5, 0), height * 1.05 + 4 * spread), new ShaderMaterial({
             transparent: true, depthWrite: false, fog: true, premultipliedAlpha: true, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor,
-            uniforms: { ...UniformsUtils.clone(UniformsLib.fog), time: clock, paint: { value: new Color(color) }, tall: { value: height }, spread: { value: spread } },
-            vertexShader: /* glsl */ `attribute vec4 puff; uniform float time, tall, spread; varying vec2 vUv; varying float vLife, vSeed;
+            uniforms: { ...UniformsUtils.clone(UniformsLib.fog), time: clock, puffs: { value: puffSheet() }, ...smokeLight, paint: { value: new Color(color) }, tall: { value: height }, spread: { value: spread } },
+            vertexShader: /* glsl */ `attribute vec4 puff; uniform float time, tall, spread; varying vec2 vUv, vTurn; varying float vLife, vSeed; varying vec3 vEye;
                 #ifdef USE_FOG
                     varying float vFogDepth;
                 #endif
                 void main() {
-                    float life = fract(puff.y + time * .12), big = length(modelMatrix[1].xyz); vLife = life; vSeed = puff.w * 40.;
-                    vec4 eye = modelViewMatrix * vec4(puff.z * life * tall * .5 + life * life * tall * .25, life * tall, puff.z * 4., 1.);
-                    float a = puff.w * 6.28 + life * (puff.z * 2.4), s = sin(a), c = cos(a);
-                    vUv = uv; eye.xy += mat2(c, s, -s, c) * position.xy * (3.4 + life * tall * .48) * spread * big;
+                    float life = fract(puff.y + time * .075), big = length(modelMatrix[1].xyz), t = time * .35 + puff.w * 9.; vLife = life; vSeed = puff.w * 40.;
+                    // it climbs fast and narrow, then bends over in the wind and spreads
+                    float up = 1. - pow(1. - life, 1.7);
+                    vec4 eye = modelViewMatrix * vec4(puff.z * up * tall * .2 + life * life * tall * .62 + sin(t) * up * spread, up * tall, puff.z * 3. * up * spread + cos(t * .8) * up * spread + life * life * tall * .16, 1.);
+                    float a = puff.w * 6.28 + life * puff.z * 1.4, s = sin(a), c = cos(a);
+                    vTurn = vec2(c, s); vUv = uv;
+                    vec2 q = position.xy * (1.7 + pow(life, .8) * tall * .42) * spread * big;
+                    eye.xy += vec2(q.x * c - q.y * s, q.x * s + q.y * c);
+                    vEye = eye.xyz;
                     #ifdef USE_FOG
                         vFogDepth = -eye.z;
                     #endif
                     gl_Position = projectionMatrix * eye;
                 }`,
-            fragmentShader: `uniform vec3 paint; uniform float time; varying vec2 vUv; varying float vLife, vSeed;\n#include <fog_pars_fragment>\n${NOISE}` + /* glsl */ `
+            fragmentShader: `uniform vec3 paint; uniform float time; varying vec2 vUv, vTurn; varying float vLife, vSeed; varying vec3 vEye;\n#include <fog_pars_fragment>\n${PUFF}\n${PUFF_AT}` + /* glsl */ `
                 void main() {
-                    vec2 q = vUv * 2. - 1.; float n = fbm(q * 1.5 + vSeed + time * .04);
-                    float a = smoothstep(1., .15, length(q) + (n - .5) * .9) * smoothstep(0., .08, vLife) * smoothstep(1., .55, vLife) * .62;
+                    vec4 lump = texture2D(puffs, puffAt(vUv, vSeed));
+                    float rub = vLife * .8 - .32, a = lump.a * smoothstep(rub, rub + .4, lump.b) * smoothstep(0., .05, vLife) * pow(1. - vLife, .9) * .82;
                     if (a < .004) discard;
-                    gl_FragColor = vec4(paint * (.62 + n * .85) * a, a);
+                    vec3 tone = paint * (.8 + vLife * .5) * puffLight(lump, vEye, vTurn, 1. - a) + vec3(.9, .3, .06) * exp(-vLife * 26.) * lump.b;
+                    gl_FragColor = vec4(tone * a, a);
                     ${VEIL}
                 }`,
         })] as const;

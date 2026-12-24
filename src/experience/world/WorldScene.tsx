@@ -570,6 +570,9 @@ const COVER: Partial<Record<EnvironmentId, number>> = {
     'normandy-1944': .74, 'paris-1914': .58, 'berlin-1914': .5, varennes: .34, 'petrograd-1917': .74, 'senate-1825': .5, 'senate-1825-dusk': .56, 'siberia-1828': .3, 'el-alamein': .08, 'mars-2150': 0, springfield: .36, 'charleston-harbor': .4, 'barricade-1991': .8, 'sargasso-1962': .5, 'konstanz-1939': .7,
 };
 
+/** Where the full moon stands over a battle by night. */
+const MOON: [number, number, number] = [92, 58, -28];
+
 /** Haze: the share of light lost over a unit of distance. */
 const HAZE: Partial<Record<EnvironmentId, number>> = {
     'western-front': .0026, 'southwick-1944': .0019, 'paris-1914': .00062, 'channel-1944': .0034, 'reykjavik-1986': .0016, varennes: .0024, compiegne: .003, 'chosin-1950': .0019, 'valley-forge': .0021, 'petrograd-1917': .0026, 'berlin-fire-1933': .0024, 'munich-1923': .0021, 'barricade-1991': .0019, 'sargasso-1962': .0011, 'konstanz-1939': .0042,
@@ -605,6 +608,8 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
     const key = useSkyMood(s => s.mood?.power) ?? lit.key ?? 1, burning = useSkyMood(s => s.mood?.sun), glare = useSkyMood(s => s.mood?.glare), burnt = useSkyMood(s => !!s.mood?.burnt);
     // a set may lower the sun for one moment of its story
     const low = useSkyMood(state => state.mood?.sunAt);
+    // a battle by night is lit by the moon
+    const moonlit = useSkyMood(s => !!s.mood?.night) && fighting;
     useLayoutEffect(() => { wear.value = CLEAN[environment] ?? .8; }, [environment]);
     if (isTimurEnvironment(environment)) return <TimurWorld environment={environment} visiting={visiting} fine={fine} />;
     const winter = WINTER.has(environment), indoors = INDOORS.has(environment), space = VOID.has(environment);
@@ -627,11 +632,11 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
             </>}
             <ambientLight intensity={env.ambient * (indoors || space ? .33 : .07) * (lit.fill ?? 1)} />
             <Sun
-                from={low ?? sunAt}
+                from={low ?? (moonlit ? MOON : sunAt)}
                 open={!indoors && !space && !NIGHT.has(environment)}
                 shadow={fine}
-                intensity={key * (environment === 'barricade-1991' ? 1.1 : dark ? .55 : fighting ? (environment === 'el-alamein' ? 3.1 : 3.6) : onFoot ? (winter ? 2.9 : 3.6) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'berlin-fire-1933' ? 1.35 : environment === 'ai-campus' ? 1.5 : environment === 'western-front' ? 2.7 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 2.4 : 3.3)}
-                colour={fighting ? (environment === 'el-alamein' ? '#ffe9c6' : winter ? '#f3faff' : '#ffe2b2') : low ? glare ?? '#b9d2ff' : burning ?? lit.sun ?? env.sun}
+                intensity={key * (environment === 'barricade-1991' ? 1.1 : dark ? .55 : fighting ? (moonlit ? 1.55 : environment === 'el-alamein' ? 3.1 : 3.6) : onFoot ? (winter ? 2.9 : 3.6) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'berlin-fire-1933' ? 1.35 : environment === 'ai-campus' ? 1.5 : environment === 'western-front' ? 2.7 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 2.4 : 3.3)}
+                colour={fighting ? (moonlit ? '#b3c7f2' : environment === 'el-alamein' ? '#ffe9c6' : winter ? '#f3faff' : '#ffe2b2') : low ? glare ?? '#b9d2ff' : burning ?? lit.sun ?? env.sun}
             />
             <hemisphereLight args={[indoors || space ? env.skyHorizon : lit.top ?? env.skyTop, indoors ? '#7d6a55' : env.ground, (indoors || space ? .54 : .3) * (lit.fill ?? 1)]} />
             {environment === 'springfield' && <pointLight position={[-10, 7, 9]} color="#ffbd6a" intensity={140} distance={24} />}

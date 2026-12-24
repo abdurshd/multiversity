@@ -11,6 +11,7 @@ import type { EnvironmentId } from '../types';
 import { mulberry32 } from '../world/parts';
 import { wind } from './foliage';
 import { useTier } from './tier';
+import { TREAD, tread } from './tread';
 
 interface Growth {
     tall: number;
@@ -179,6 +180,7 @@ const GROW_HEAD = /* glsl */ `#include <common>
         attribute vec3 petal;
     #endif
     uniform vec3 turfMid; uniform float turfWide; uniform vec4 turfArea; uniform sampler2D turfMap; uniform vec3 turfGrowth; uniform float wind;
+    ${TREAD}
     vec2 turfTurn(vec2 p) { float a = seed.w * 6.283, c = cos(a), s = sin(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }`;
 
 const GROW = /* glsl */ `
@@ -195,13 +197,18 @@ const GROW = /* glsl */ `
         vec2 round = turfTurn(position.xz) * 1.25 * size;
         float up = position.y * size, gust = sin(wind * 1.1 + spot.x * .06 + spot.y * .04) * .6 + sin(wind * 2.7 + spot.x * .21 + position.y * 5.) * .25;
         round += (vec2(.07, .045) * gust + sin(wind * 6. + position.x * 41. + spot.x) * .012) * position.y * position.y * size;
+        // trodden blades lie flat, and a burst bows them outward
+        float under = trodden(spot);
+        vec3 blown = blast(spot);
+        up *= (1. - under * .84) * (1. - min(.7, blown.z * .75));
+        round = round * (1. + under * .8) + blown.xy * position.y * size * 1.3;
         transformed = vec3(spot.x + round.x, soil.a + up - .02, spot.y + round.y);
         #ifdef PETALS
             vColor = petal;
         #else
             float straw = step(1. - turfGrowth.z * (.55 - patchy * .4), fract(seed.z * 91. + seed.x * 13.));
             vec3 green = soil.rgb * vec3(.92, 1.16, .72), dry = max(max(soil.r, soil.g), soil.b) * vec3(1.35, 1.12, .66);
-            vColor *= mix(green, dry, straw) * (.86 + fract(seed.w * 17.) * .4);
+            vColor *= mix(green, dry, max(straw, under * .55)) * (.86 + fract(seed.w * 17.) * .4) * (1. - under * .3);
         #endif
     }`;
 
@@ -217,7 +224,7 @@ function Grown({ growth }: { growth: Growth }) {
         const target = new WebGLRenderTarget(ultra ? 2048 : 1400, ultra ? 2048 : 1400, { type: HalfFloatType, minFilter: NearestFilter, magFilter: NearestFilter });
         const uniforms = {
             turfMid: { value: new Vector3() }, turfWide: { value: wide }, turfArea: { value: new Vector4(-REACH / 2, -REACH / 2, REACH, REACH) }, turfMap: { value: target.texture },
-            turfGrowth: { value: new Vector3(growth.tall, growth.thick, growth.dry ?? 0) }, wind,
+            turfGrowth: { value: new Vector3(growth.tall, growth.thick, growth.dry ?? 0) }, wind, ...tread,
         };
         const material = (petals: boolean) => {
             const blades: MeshStandardMaterial & { defines?: Record<string, string> } = new MeshStandardMaterial({ vertexColors: true, roughness: petals ? .8 : .95, side: DoubleSide });

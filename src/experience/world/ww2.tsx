@@ -437,8 +437,8 @@ function DesertByNight() {
     }, []);
     return (
         <group>
-            <Mood top="#33456e" horizon="#a58f86" night />
-            <hemisphereLight args={['#aebbe0', '#8a7055', .95]} />
+            <Mood top="#0d1835" horizon="#36435f" sun="#d3dffc" cover={.14} night />
+            <hemisphereLight args={['#8fa5dc', '#5d5148', .8]} />
             <DesertGround night />
             <ImpactScars seed={211} />
             <DetailMesh parts={markers} shadows />

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { sound } from '../audio/sound';
+import { inset } from '../director/fieldMoves';
 import { captain } from './leadership';
 import { commandCompany, companies, companyAtHand, useBattleHud, type BattleState } from './battleSim';
 
@@ -63,6 +64,8 @@ export function Command({ sim, elevation }: { sim: BattleState; elevation: (x: n
         };
         let down: { id: number; x: number; y: number } | null = null;
         const start = (event: PointerEvent) => {
+            // the first click during a cut brings the field back; it is no order
+            if (inset.on) { inset.skip(); return; }
             if (event.isPrimary && event.button === 0) down = { id: event.pointerId, x: event.clientX, y: event.clientY };
         };
         const move = (event: PointerEvent) => {
