@@ -71,7 +71,7 @@ export const MARCHERS = [196, 560].map((z, i): Thing => ({ id: `march-${i}`, z, 
 export const CARTS = [318, 338, 592].map((z, i): Thing => ({ id: `cart-${i}`, z, off: 2.6, radius: 1, long: 3, pace: -.85, blow: 'cart', loss: .62 }));
 
 const marne: Course = {
-    metre: 1.5, par: 80, boom: [6.6, 3, 9], room: 7, mount: CAB,
+    metre: 1.5, par: 80, boom: [7.2, 4, 11.5], room: 7, mount: CAB,
     lay: {
         seed: 1914, long: 880, half: 3.7, verge: 5.5,
         bends: [[34, 88, 1.1], [14, 41, .2], [4, 19, 2.2]], waves: [[2.8, 96, .6], [.8, 31, 2]],

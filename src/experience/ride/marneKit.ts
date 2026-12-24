@@ -35,6 +35,9 @@ export const buildLantern = () => join([box([.03, 1.7, .03], [0, .85, 0], '#3a36
 export const buildKit = () => join([
     ...[[-.4, -1.5, .3], [.15, -1.7, 1.2], [.42, -1.1, 2]].map(([x, z, a]) => box([.42, .24, .34], [x, 2.43, z], '#4a4b3c', [0, a, 0])), ...[-.25, -.15].map(x => piece(pipe(.022, 1.25, .016, 6), '#4b3524', [x, 2.36, -.6], [Math.PI / 2, 0, .06])),
     piece(pipe(.07, .5, .07, 9), '#6b6f7a', [-.05, 2.46, -1.15], [0, .4, Math.PI / 2]),
+    // the leather hood seen from behind: ribs under it, a brass rail, the frame of the little window, the number
+    ...[-.62, -.36, .36, .62].flatMap(x => [box([.045, .4, .03], [x, 1.71, -2.345], '#6a625a'), box([.045, .42, .03], [x, 2.07, -2.2], '#6a625a', [.61, 0, 0])]), box([1.56, .04, .05], [0, 1.5, -2.35], '#c79a4a'), box([1.5, .03, .04], [0, 1.91, -2.34], '#7a7067'), box([.62, .035, .03], [0, 1.88, -2.36], '#c79a4a'), box([.62, .035, .03], [0, 1.58, -2.36], '#c79a4a'), box([.44, .13, .02], [.02, .98, -2.38], '#e6dfcd'),
+    ...[-1, 1].flatMap(s => [box([.035, .32, .03], [s * .3, 1.73, -2.36], '#c79a4a'), box([.13, .2, .13], [s * .86, 1.72, -.42], '#c79a4a'), box([.17, .03, .17], [s * .86, 1.84, -.42], '#8f6d31')]),
 ]);
 
 /** The church of a village north-east of Paris: a plain nave and a square tower with a slate spire. */

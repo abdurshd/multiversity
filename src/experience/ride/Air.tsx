@@ -2,10 +2,10 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import {
-    AdditiveBlending, BufferAttribute, Color, DynamicDrawUsage, InstancedMesh, MeshStandardMaterial, NormalBlending, Object3D, PlaneGeometry, Points, ShaderMaterial, BufferGeometry, type Vector3,
+    AdditiveBlending, BufferAttribute, Color, DoubleSide, DynamicDrawUsage, InstancedMesh, MeshStandardMaterial, NormalBlending, Object3D, PlaneGeometry, Points, ShaderMaterial, BufferGeometry, type Mesh, type MeshBasicMaterial, type Vector3,
 } from 'three';
 import { softSprite } from '../world/textures';
-import { useRun } from './run';
+import { useRun, type Run } from './run';
 
 const TAIL = /* glsl */`
     #include <tonemapping_fragment>
@@ -51,6 +51,19 @@ export function Drift({ count, colour, size, wind, box = [44, 18, 60], dense = .
         uniforms.size.value = size * metre * view.height;
     });
     return <primitive object={points} />;
+}
+
+/** Air so thick that it hides the sky: `level` is 0 when it is clear and 1 when nothing can be seen above the fog. */
+export function Veil({ colour, level }: { colour: string; level: (run: Run) => number }) {
+    const run = useRun(), dome = useRef<Mesh>(null);
+    useFrame(() => {
+        const thick = level(run), d = dome.current;
+        if (!d) return;
+        d.visible = thick > .01;
+        d.position.set(run.going.x, run.going.y, run.going.z);
+        (d.material as MeshBasicMaterial).opacity = thick;
+    });
+    return <mesh ref={dome} visible={false} renderOrder={-6}><sphereGeometry args={[1100, 20, 14]} /><meshBasicMaterial color={colour} transparent opacity={0} side={DoubleSide} depthWrite={false} fog={false} /></mesh>;
 }
 
 /** The clouds that `run.puff` throws up. */

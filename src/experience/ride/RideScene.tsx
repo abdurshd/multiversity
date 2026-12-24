@@ -39,8 +39,8 @@ const LIGHTS: Record<RideId, Light> = {
         haze: '#ddd0c8', thick: [.0011, .0011], sun: { colour: '#ffd2a0', power: 3.3 }, fill: { sky: '#a9c3e6', ground: '#dfe6f0', power: .42 }, air: .72, wear: .7,
     },
     marne: {
-        sky: { top: '#0c1628', horizon: '#33435c', ground: '#1c2430', sun: '#c9d8f2', sunAt: [-52, 50, -46], cover: .36, disc: 1.4, night: true },
-        haze: '#25324a', thick: [.0036, .0036], sun: { colour: '#b4caf0', power: 2.5 }, fill: { sky: '#5b739d', ground: '#2a3240', power: 1 }, air: 1.25, wear: .8,
+        sky: { top: '#13213a', horizon: '#455874', ground: '#1c2430', sun: '#c9d8f2', sunAt: [-52, 50, -46], cover: .36, disc: 1.4, night: true },
+        haze: '#31425e', thick: [.0029, .0029], sun: { colour: '#c3d6f6', power: 4.6 }, fill: { sky: '#7f98c4', ground: '#4a4d52', power: 1.7 }, air: 1.7, wear: .8,
     },
     mars: {
         sky: { top: '#8d6a55', horizon: '#dda57a', ground: '#9a5b3a', sun: '#fff0dc', sunAt: [66, 34, 60], cover: .15, disc: .9 },
@@ -154,7 +154,7 @@ function Ride({ run, ready }: { run: Run; ready: boolean }) {
         camera.updateMatrixWorld();
         l.set = true;
         const fog = state.scene.fog;
-        if (fog && 'density' in fog && run.id !== 'airlift') { const [a, b] = LIGHTS[run.id].thick; fog.density = a === b ? a : MathUtils.lerp(a, b, smooth(go.done, .3, .6) - smooth(go.done, .78, .95) * .45); }
+        if (fog && 'density' in fog && run.id !== 'airlift') { const [a, b] = LIGHTS[run.id].thick; fog.density = run.air * (a === b ? a : MathUtils.lerp(a, b, smooth(go.done, .3, .6) - smooth(go.done, .78, .95) * .45)); }
     }, -5);
     return null;
 }

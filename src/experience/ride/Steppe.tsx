@@ -1,19 +1,22 @@
 /* The road to Otrar, January 1405: frozen steppe, two arms of the river, a caravan going home, wolves on a ridge, the tents of the army. */
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { Color } from 'three';
+import { sound } from '../audio/sound';
 import { photographed } from '../look/photo';
 import { Crowd, type Live, type Member } from '../people/Crowd';
 import { SADDLE } from '../people/casting';
 import { Model } from '../world/Model';
 import { Banner, Fire } from '../world/parts';
-import { Drift, Puffs, Smoke, Trail } from './Air';
+import { Drift, Puffs, Smoke, Trail, Veil } from './Air';
 import { CAMELS, COURSES } from './courses';
 import { place } from './drive';
 import { Land, type Soil } from './Land';
 import { Rider } from './Rider';
 import { Ridge } from './Ridge';
+import { buildCrack, buildWolf, buildWolfLeg } from './rockKit';
 import { useRun, type Run } from './run';
-import { Movers, Scatter, Stage, type Spot } from './Scatter';
+import { Movers, Scatter, Stage, type Pose, type Spot } from './Scatter';
 import { buildBalbal, buildBoulder, buildBrokenCart, buildDrift, buildFloes, buildGrass, buildGreatYurt, buildLoad, buildMarker, buildOtrar, buildPlainYurt, buildReeds, buildSacks, buildSaxaul, buildScrub, buildThinIce } from './steppeKit';
 import { dice, smooth, type Track } from './track';
 
@@ -138,25 +141,99 @@ function Caravan() {
     </>;
 }
 
-const PACK: Member[] = Array.from({ length: 6 }, (_, i) => ({ kind: 'dog', position: [0, 0, 0], clip: 'run', phase: i * .23, size: 1.35 - (i % 3) * .1, tint: ['#8d8f94', '#75777c', '#9c988f'][i % 3] }));
+const PACK = 7, HIPS = [[.11, .56, .3], [-.11, .56, .3], [.09, .62, -.42], [-.09, .62, -.42]] as const, foreleg = buildWolfLeg(false), hindleg = buildWolfLeg(true);
 /** Wolves keep pace on the high ground for a while and then think better of it. */
 function Wolves() {
     const run = useRun();
-    const drive = (live: Live[]) => {
-        const { z, speed } = run.going, near = smooth(z, 500, 548) * (1 - smooth(z, 640, 690));
-        live.forEach((l, i) => {
-            l.hidden = near <= 0 || z < 495;
-            const along = z + 21 - i * 3.6 + Math.sin(run.clock * .4 + i * 2) * 2.2, off = 46 - near * 24 + (i % 2) * 2.6 + Math.sin(run.clock * .3 + i) * 1.4;
-            l.x = run.track.x(along) + off;
-            l.z = along;
-            l.y = run.track.ground(l.x, along);
-            l.facing = Math.atan(run.track.turn(along)) - .08;
-            l.rate = 1;
-            if (speed < 1) l.clip = 'idle'; else l.clip = 'run';
-        });
+    const wolf = (i: number, p: Pose) => {
+        const { track, going: { z, speed }, clock } = run, near = smooth(z, 496, 548) * (1 - smooth(z, 640, 700));
+        if (near <= 0 || z < 490) return false;
+        const along = z + 24 - i * 4.3 + Math.sin(clock * .4 + i * 2) * 2.4, off = 42 - near * 26 + (i % 3) * 2.3 + Math.sin(clock * .3 + i) * 1.4, beat = clock * (speed < 1 ? 0 : 11.5) + i * 1.3;
+        p.x = track.x(along) + off; p.z = along; p.size = 1.16 - (i % 3) * .09; p.turn = Math.atan(track.turn(along)) - .1 + Math.sin(clock * .3 + i) * .05;
+        p.y = track.ground(p.x, along) - .04 + Math.max(0, Math.sin(beat)) * .1; p.pitch = Math.cos(beat) * .1;
+        return true;
     };
-    return <Crowd members={PACK} clips={['idle']} drive={drive} />;
+    const leg = (hind: number) => (n: number, p: Pose) => {
+        const i = Math.floor(n / 2), k = hind * 2 + n % 2, beat = run.clock * (run.going.speed < 1 ? 0 : 11.5) + i * 1.3;
+        if (!wolf(i, p)) return false;
+        const [x, y, z] = HIPS[k], size = p.size ?? 1, nod = p.pitch ?? 0, sin = Math.sin(p.turn), cos = Math.cos(p.turn);
+        p.x += (cos * x + sin * z) * size; p.z += (-sin * x + cos * z) * size; p.y += (y + z * nod) * size;
+        p.pitch = nod + Math.sin(beat + (hind ? 2.5 : 0) + (n % 2) * .7) * .85;
+        return true;
+    };
+    return <>
+        <Movers build={buildWolf} count={PACK} pose={wolf} grain="none" roughness={.95} metalness={0} />
+        <Movers build={foreleg} count={PACK * 2} pose={leg(0)} grain="none" roughness={.95} metalness={0} />
+        <Movers build={hindleg} count={PACK * 2} pose={leg(1)} grain="none" roughness={.95} metalness={0} />
+    </>;
 }
+
+// ─── What passes by on the long stretches ──────────────────────────────────
+const RIDERS = 6, HORSES = ['horse-dark', 'horse', 'horse-grey', 'horse', 'horse-light', 'horse-dark'];
+const PATROL: Member[] = [...HORSES.map((kind, i): Member => ({ kind, position: [0, 0, 0], clip: 'run', phase: i * .31, size: 1.04 })), ...HORSES.map((_, i): Member => ({ kind: i % 3 === 1 ? 'timurid-archer' : 'timurid-spear', position: [0, 0, 0], clip: 'ride', phase: i * .4, tint: ['#5f6f86', '#7b2f33', '#6a5b48'][i % 3] }))];
+/** A patrol gallops the other way, first out of the squall and later away from the camp. */
+const MEETINGS = [[212, 7.4], [566, -7.6]] as const;
+function Patrol() {
+    const run = useRun(), heard = useRef(0);
+    const drive = (live: Live[]) => {
+        const { going: { z }, track } = run, [from, off] = MEETINGS[z < 420 ? 0 : 1], gone = z - from, on = gone > 0 && gone < 74;
+        live.forEach((l, n) => {
+            const i = n % RIDERS, rides = n >= RIDERS, at = from + 130 - gone * 1.75 + Math.floor(i / 2) * 5.2 + (i % 2) * 1.8, aside = off + (i % 2) * 2.3 * Math.sign(off), beat = Math.sin((run.clock + i * .31) * 9.6);
+            l.hidden = !on;
+            if (!on) return;
+            l.x = track.x(at) + aside; l.z = at; l.y = track.ground(l.x, at) + (rides ? SADDLE.horse * 1.04 + beat * .04 : 0); l.facing = Math.atan(track.turn(at)) + Math.PI; l.rate = 1.25;
+            if (rides) l.pitch = .2 + beat * .03;
+            else if (run.random() < .16) run.puff({ x: l.x, y: l.y + .1, z: at, vy: 1.5 + run.random(), vz: -3, size: .3, grow: 1.6, life: .8, dense: .4 });
+        });
+        if (on && run.clock - heard.current > .11 && Math.abs(130 - gone * 2.75) < 60) { heard.current = run.clock; sound.hoof('snow', .5); }
+    };
+    return <Crowd members={PATROL} drive={drive} detail={24} />;
+}
+
+const FAR = 13, TRAIN: Member[] = Array.from({ length: FAR }, (_, i) => ({ kind: i % 6 === 3 ? 'timurid-man' : 'camel', position: [0, 0, 0], clip: 'walk', phase: i * .43, size: i % 6 === 3 ? 1 : 1.08, tint: i % 6 === 3 ? '#6b5640' : undefined }));
+/** A second caravan crosses the plain a long way off. */
+function FarCaravan() {
+    const run = useRun(), at = (i: number, p: { x: number; y: number; z: number }) => { const z = 452 - run.going.time * .7 + i * 4.8 + 60, off = -36 - i * 1.9 - Math.sin(i * .7) * 1.5; p.x = run.track.x(z) + off; p.z = z; p.y = run.track.ground(p.x, z); return Math.abs(z - run.going.z) < 200; };
+    return <>
+        <Crowd members={TRAIN} drive={live => live.forEach((l, i) => { l.hidden = !at(i, l); l.facing = Math.PI + .38; })} detail={10} />
+        <Movers build={buildLoad} count={FAR} grain="none" roughness={.9} pose={(i, p) => { if (i % 6 === 3 || !at(i, p)) return false; p.y += .28; p.turn = Math.PI + .38; p.roll = Math.sin(run.clock * 1.7 + i * 2) * .035; return true; }} />
+    </>;
+}
+
+/** The river ice answers the hooves: cracks run out behind the horse and ahead of it. */
+const CRACKS = 34;
+function Cracks() {
+    const run = useRun(), stars = useRef<{ x: number; y: number; z: number; turn: number; size: number; at: number }[]>([]), last = useRef(0);
+    useFrame(() => {
+        const { going: go, track, random, clock } = run;
+        if (go.over || go.speed < 2 || go.gone - last.current < 2.1 || track.bed(go.x, go.z) < .6) return;
+        last.current = go.gone;
+        const ahead = 3 + random() * 9, aside = (random() - .5) * 7, x = go.x + Math.sin(go.head) * ahead + aside, z = go.z + Math.cos(go.head) * ahead;
+        if (track.bed(x, z) < .6) return;
+        stars.current.push({ x, y: track.ground(x, z) + .035, z, turn: random() * 6.28, size: .7 + random() * .8, at: clock });
+        if (stars.current.length > CRACKS) stars.current.shift();
+        sound.bump('ice', .08 + random() * .16);
+        for (let i = 0; i < 5; i++) run.puff({ x, y: .1 + track.ground(x, z), z, vx: (random() - .5) * 2, vy: 1.4 + random(), vz: (random() - .5) * 2, size: .1, grow: .5, life: .5, dense: .7 });
+    });
+    return <Movers build={buildCrack} count={CRACKS} grain="none" roughness={.3} metalness={0} pose={(i, p) => {
+        const s = stars.current[i];
+        if (!s) return false;
+        p.x = s.x; p.y = s.y; p.z = s.z; p.turn = s.turn; p.size = s.size * (.12 + .88 * smooth(run.clock - s.at, 0, .35));
+        return true;
+    }} />;
+}
+
+/** A squall between the first river and the second: for some seconds there is only the road. */
+const squall = (z: number) => smooth(z, 292, 336) * (1 - smooth(z, 388, 440));
+function Squall() {
+    const run = useRun();
+    useFrame(() => { run.air = 1 + squall(run.going.z) * 10.5; if (!run.going.over && squall(run.going.z) > .1) sound.wind(.45 + squall(run.going.z) * .5); });
+    return <>
+        <Veil colour="#ddd0c8" level={r => squall(r.going.z) * .97} />
+        <Stage from={286} to={446}><Drift count={1500} colour="#ffffff" size={.12} wind={GALE} dense={.95} /></Stage>
+    </>;
+}
+const GALE: [number, number, number] = [17, -2.4, -11];
 
 // ─── The winter camp before Otrar ──────────────────────────────────────────
 function camp(track: Track) {
@@ -221,6 +298,10 @@ export function Steppe() {
         <Hazards />
         <Caravan />
         <Wolves />
+        <Patrol />
+        <FarCaravan />
+        <Cracks />
+        <Squall />
         <Stage from={track.long - 300}><Goal /></Stage>
         <Rider />
         <Trail step={1.35} sides={FEET} size={HOOVES} colour="#5f7390" dense={.75} back={.3} />

@@ -22,6 +22,8 @@ export interface Run {
     puff: (from: Partial<Puff>) => void;
     random: () => number;
     still: boolean;
+    /** How much thicker the air is than usual: a snow squall, a bank of fog. */
+    air: number;
     /** The lens is put here, in metres, when the scene has something to show that the player is not part of. */
     view: { eye: [number, number, number]; aim: [number, number, number]; fov: number } | null;
 }
@@ -39,7 +41,7 @@ export function startRun(id: RideId): Run {
     // whoever starts further down the road has been riding for a while
     going.time = from * course.par;
     return {
-        id, course, track, going, clock: going.time, blows: [], puffs, random, view: null, still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        id, course, track, going, clock: going.time, blows: [], puffs, random, view: null, air: 1, still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         puff: from => {
             Object.assign(puffs[next], { vx: 0, vy: 0, vz: 0, size: .4, grow: 1.4, life: .9, dense: .5, light: 1 }, from, { age: 0 });
             next = (next + 1) % PUFFS;

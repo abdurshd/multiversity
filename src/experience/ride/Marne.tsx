@@ -1,11 +1,13 @@
 /* The road to the Ourcq, night of 6 September 1914: a column of Paris cabs with their lamps low, infantry on the verge, carts coming the other way, gunfire below the horizon. */
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, Color, type Group, type Mesh, type MeshBasicMaterial } from 'three';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, DoubleSide, type Group, type Mesh, type MeshBasicMaterial } from 'three';
 import { sound } from '../audio/sound';
 import { photographed } from '../look/photo';
 import { Wood, type Planted } from '../look/Wood';
 import { Crowd, type Live, type Member } from '../people/Crowd';
+import { SADDLE } from '../people/casting';
+import { Fire } from '../world/parts';
 import { AXLES, TREAD, buildCab, buildCarWheel, buildCart, buildTaxi } from '../world/greatwar/motors';
 import { Houses } from '../world/Houses';
 import type { House } from '../world/houseKit';
@@ -23,7 +25,7 @@ import { buildGrass } from './steppeKit';
 import { dice, smooth, type Track } from './track';
 import { Headlamps, Vehicle, type Axle } from './Vehicle';
 
-const STUBBLE = new Color('#8d7a4c'), CLOVER = new Color('#4d6138'), PLOUGH = new Color('#5c4a38');
+const STUBBLE = new Color('#94835c'), CLOVER = new Color('#5b604e'), PLOUGH = new Color('#5c4a38');
 const SOIL: Soil = {
     patch: 5, roughness: .95, print: () => photographed('grass', '#ffffff', [1, 1], { contrast: .8 }),
     paint: (out, x, z, off, _slope, track) => {
@@ -44,7 +46,7 @@ const SOIL: Soil = {
 function sow(track: Track) {
     const random = dice(track.lay.seed + 1), out = { grass: [] as Spot[], stooks: [] as Spot[], stones: [] as Spot[], poles: [] as Spot[] };
     const put = (z: number, off: number, extra: Partial<Spot> = {}): Spot => { const slope = track.turn(z), k = Math.sqrt(1 + slope * slope), x = track.x(z) + off / k, at = z - off * slope / k; return { x, y: track.ground(x, at), z: at, turn: random() * 6.28, ...extra }; };
-    for (let z = -50; z < track.long + 90; z += .34) { const s = random() < .5 ? -1 : 1; out.grass.push(put(z, s * (track.half + .5 + random() ** 1.6 * 9), { size: .55 + random() * .7, tint: random() < .5 ? '#6d7f45' : '#8d8a55' })); }
+    for (let z = -50; z < track.long + 90; z += .34) { const s = random() < .5 ? -1 : 1; out.grass.push(put(z, s * (track.half + .5 + random() ** 1.6 * 9), { size: .55 + random() * .7, tint: random() < .5 ? '#757a62' : '#8f8a6c' })); }
     for (let z = -40; z < track.long + 160; z += 1) for (const s of [-1, 1]) {
         const strip = Math.floor(z / 74 + (s > 0 ? 3 : 0)), field = Math.abs((strip * 7 + (s > 0 ? 2 : 0)) % 3);
         if (field === 0 && z % 9 === 0) for (let r = 0; r < 6; r++) out.stooks.push(put(z + random() * 1.5, s * (15 + r * 9 + random() * 1.4), { size: .9 + random() * .25 }));
@@ -63,7 +65,7 @@ function Avenue() {
         for (let z = -60; z < track.long - 40; z += 11.5) for (const s of [-1, 1]) {
             if (random() < .12 || (z > 560 && z < 760 && s > 0) || Math.abs(z - 640) < 8) continue;
             const x = track.x(z) + s * (8.8 + random() * .5), n = Math.floor((z + 60) / STRETCH);
-            (out[n] ??= []).push({ at: [x, track.ground(x, z) - .1, z], tall: 12.5 + random() * 4.5, species: 'poplar', leaf: ['#2f3b30', '#364336', '#3d4836'][Math.floor(random() * 3)], bark: '#6d6458', girth: .85 + random() * .2 });
+            (out[n] ??= []).push({ at: [x, track.ground(x, z) - .1, z], tall: 12.5 + random() * 4.5, species: 'poplar', leaf: ['#3d423e', '#454a45', '#4b4e48'][Math.floor(random() * 3)], bark: '#6d6458', girth: .85 + random() * .2 });
         }
         return out;
     }, [track]);
@@ -215,8 +217,8 @@ function Goal() {
     const x = track.x(long), light = (z: number, off: number) => [x + off, track.ground(x + off, long + z) + 2.4, long + z] as [number, number, number];
     const show = (list: 'early' | 'late') => (live: Live[]) => { const ok = (run.going.time <= course.par) === (list === 'early') && run.going.z > long - 170; for (const l of live) l.hidden = !ok; };
     return <>
-        <Houses list={near} lit={.07} />
-        <Houses list={far} lit={.16} />
+        <Houses list={near} lit={.3} />
+        <Houses list={far} lit={.5} />
         <Model build={buildChurch} position={[x + 19, track.ground(x + 19, long + 40), long + 40]} rotation={[0, Math.PI + .62, 0]} roughness={.92} metalness={0} grain="none" />
         <Scatter build={buildBarrier} spots={spots.barriers} />
         <Scatter build={buildFallen} spots={spots.fallen} />
@@ -246,8 +248,78 @@ function Cab() {
         <Crowd members={CREW} detail={40} />
         {[-.5, .5].map(s => <mesh key={s} position={[s, .98, 2.12]}><sphereGeometry args={[.085, 10, 8]} /><meshBasicMaterial color="#ffdca0" /></mesh>)}
         <mesh position={[.6, .86, -2.38]}><sphereGeometry args={[.05, 8, 6]} /><meshBasicMaterial color="#ff4a30" /></mesh>
-        <Headlamps at={[0, 3.4, 1.4]} colour="#ffca84" power={330} reach={30} open={.34} />
+        <Headlamps at={[0, 3.4, 1.4]} colour="#ffca84" power={620} reach={32} open={.4} />
+        <Beams />
     </Vehicle>;
+}
+
+/** Dust hangs over the road, so that the lamps of the cab cut two warm shafts out of the dark. */
+const shaft = () => canvasTexture('ride-shaft', 128, (ctx, s) => {
+    const image = ctx.createImageData(s, s);
+    for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) { const along = y / s, across = Math.abs(x / s * 2 - 1), k = (y * s + x) * 4; image.data[k] = image.data[k + 1] = image.data[k + 2] = 255; image.data[k + 3] = 255 * (1 - smooth(across, .1, 1)) * along ** 1.7 * (1 - smooth(along, .96, 1) * .4); }
+    ctx.putImageData(image, 0, 0);
+});
+/** A flat fan from the lamp at z 0 to `long` metres ahead, seen from above and from the side. */
+function fan(long: number, open: number) {
+    const at: number[] = [], uv: number[] = [];
+    for (const [ux, uy] of [[1, 0], [0, 1], [.7, .7], [.7, -.7]]) for (const [z, s, v] of [[0, -1, 1], [0, 1, 1], [long, -1, 0], [long, -1, 0], [0, 1, 1], [long, 1, 0]]) { const w = .07 + (z ? open : 0); at.push(ux * s * w, uy * s * w - (z ? .5 : 0), z); uv.push(s * .5 + .5, v); }
+    const g = new BufferGeometry();
+    g.setAttribute('position', new BufferAttribute(new Float32Array(at), 3)); g.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2));
+    return g;
+}
+/** Two soldiers against the lamp inside, seen through the little window at the back. */
+const inside = () => canvasTexture('ride-window', 128, (ctx, s) => {
+    const g = ctx.createRadialGradient(s * .5, s * .3, 4, s * .5, s * .4, s * .75);
+    g.addColorStop(0, '#ffd595'); g.addColorStop(1, '#a5622a'); ctx.fillStyle = g; ctx.fillRect(0, 0, s, s);
+    ctx.fillStyle = '#2b1c16';
+    for (const x of [.29, .72]) { ctx.beginPath(); ctx.ellipse(s * x, s * .98, s * .2, s * .3, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(s * x, s * .62, s * .095, s * .17, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#4a1f1a'; ctx.fillRect(s * (x - .1), s * .34, s * .2, s * .17); ctx.fillStyle = '#2b1c16'; ctx.fillRect(s * (x - .1), s * .47, s * .2, s * .05); }
+});
+/** Where the light of our own lamps lies on the gravel: how far ahead, how wide, how long, how bright. */
+const POOLS = [[6.4, 5.4, 8, .5], [12.5, 10.5, 14, .55], [22, 14, 20, .36]] as const;
+function Beams() {
+    const shape = useMemo(() => fan(17, 2.3), []);
+    useEffect(() => () => shape.dispose(), [shape]);
+    const run = useRun(), pools = useRef<Group>(null);
+    useFrame(() => pools.current?.children.forEach((pool, i) => {
+        // the lamps look the way the front wheels do; the light follows the ground, not the springs of the cab
+        const { going: go, track } = run, [ahead] = POOLS[i], turn = go.steer * .16, x = Math.sin(turn) * ahead, z = Math.cos(turn) * ahead, wx = go.x + Math.cos(go.head) * x + Math.sin(go.head) * z, wz = go.z - Math.sin(go.head) * x + Math.cos(go.head) * z;
+        pool.position.set(x, track.ground(wx, wz) - go.y - Math.sin(go.pitch) * z + .1 + i * .02, z);
+        pool.rotation.set(-Math.PI / 2 - Math.atan((track.y(wz + 2) - track.y(wz - 2)) / 4) + go.pitch, 0, turn, 'YXZ');
+    }));
+    return <>
+        <group ref={pools}>{POOLS.map(([ahead, wide, long, dense]) => <mesh key={ahead} renderOrder={3}><planeGeometry args={[wide, long]} /><meshBasicMaterial map={softSprite()} color="#f0a34e" transparent opacity={dense} blending={AdditiveBlending} depthWrite={false} fog={false} /></mesh>)}</group>
+        <mesh position={[0, 1.73, -2.352]} rotation={[0, Math.PI, 0]}><planeGeometry args={[.58, .28]} /><meshBasicMaterial map={inside()} /></mesh>
+        {[-.86, .86].map(x => <mesh key={x} position={[x, 1.72, -.42]}><boxGeometry args={[.1, .14, .145]} /><meshBasicMaterial color="#ffc56e" /></mesh>)}
+        {[-.5, .5].map(s => <mesh key={s} geometry={shape} position={[s, .98, 2.16]} rotation={[0, s * .1, 0]} renderOrder={4}><meshBasicMaterial map={shaft()} color="#ffc37a" transparent opacity={.3} blending={AdditiveBlending} side={DoubleSide} depthWrite={false} fog={false} /></mesh>)}
+        {[-.5, .5].map(s => <sprite key={s} position={[s, .98, 2.2]} scale={.8}><spriteMaterial map={softSprite()} color="#ffc37a" transparent opacity={.5} blending={AdditiveBlending} depthWrite={false} /></sprite>)}
+    </>;
+}
+
+// ─── Halts beside the road ─────────────────────────────────────────────────
+/** Men who have marched all day sit round small fires; the light shows their faces. */
+const HALTS = [[92, -9.6], [262, 10.4], [486, -10.2]] as const;
+function Halts() {
+    const { track } = useRun();
+    const halts = useMemo(() => HALTS.map(([z, off], h) => {
+        const x = track.x(z) + off, y = track.ground(x, z), men = Array.from({ length: 7 }, (_, i): Member => { const a = i / 7 * 6.28 + h, r = i % 3 === 2 ? 2.3 : 1.55, mx = x + Math.cos(a) * r, mz = z + Math.sin(a) * r; return { kind: i === 5 ? 'officer-1914' : 'soldier-1914', position: [mx, track.ground(mx, mz), mz], facing: Math.atan2(x - mx, z - mz), clip: (['crouch', 'kneel', 'wait', 'crouch', 'talk', 'listen', 'crouch'] as const)[i], phase: i * 1.7 + h, tint: BLUE[i % 3] }; });
+        return { x, y, z, men };
+    }), [track]);
+    return <>{halts.map(({ x, y, z, men }) => <Stage key={z} from={z - 190} to={z + 24}>
+        <Fire position={[x, y, z]} scale={.34} />
+        <Crowd members={men} detail={24} />
+        <pointLight position={[x, y + 1.3, z]} color="#ff9f4e" intensity={34} distance={16} decay={1.4} />
+    </Stage>)}</>;
+}
+
+/** Cavalry goes up on the other verge at a trot. */
+const SQUAD = 7, HORSEMEN: Member[] = [...Array.from({ length: SQUAD }, (_, i): Member => ({ kind: i % 2 ? 'horse-dark' : 'horse', position: [0, 0, 0], clip: 'trot', phase: i * .27, size: 1.02 })), ...Array.from({ length: SQUAD }, (_, i): Member => ({ kind: 'soldier-1914', position: [0, 0, 0], clip: 'ride', phase: i * .5, tint: BLUE[i % 3] }))];
+function Horsemen() {
+    const run = useRun();
+    return <Crowd members={HORSEMEN} detail={20} drive={live => live.forEach((l, n) => {
+        const i = n % SQUAD, rides = n >= SQUAD, z = 344 + run.going.time * 3.6 + i * 4.1, beat = Math.sin((run.clock + i * .27) * 8);
+        l.hidden = z < run.going.z - 24 || z > run.going.z + 170 || z > 640;
+        l.x = run.track.x(z) + 5.4 + (i % 2) * .7; l.z = z; l.y = run.track.ground(l.x, z) + (rides ? SADDLE.horse * 1.02 + beat * .03 : 0); l.facing = Math.atan(run.track.turn(z));
+    })} />;
 }
 
 const TYRES = [-.84, .84], TREADS: [number, number] = [.2, 1], AIR: [number, number, number] = [.4, -.05, .2];
@@ -265,6 +337,8 @@ export function Marne() {
         <Avenue />
         <Column />
         <Walkers />
+        <Halts />
+        <Horsemen />
         <Stage from={track.long - 300}><Goal /></Stage>
         <Cab />
         <Trail step={.62} sides={TYRES} size={TREADS} colour="#15130f" dense={.3} count={300} back={1.7} />

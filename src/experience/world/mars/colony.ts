@@ -133,7 +133,9 @@ export const buildRover = (coat = SHELL, wheels = true) => () => {
         out.push(piece(pipe(.12, .1, .13, 14), '#fff3cf', [s * .62, 1.28, 2.42], AHEAD), piece(box(.3, .14, .08, .03), '#d2442f', [s * .7, 1.35, -2.36]), piece(box(.5, .42, .9, .06), '#5a6166', [s * .62, 3.12, -.9]));
         out.push(hose([[s * .95, 2.75, -1.6], [s * .98, 3.02, -1.4], [s * .98, 3.02, 1], [s * .85, 2.78, 1.25]], .03, STEEL, 6, 20));
     }
-    out.push(piece(box(.95, 1.35, .1, .1), '#8f999e', [0, 1.95, -2.56]), piece(pipe(.34, .06, .34, 20), '#16222b', [0, 2.25, -2.62], AHEAD), piece(box(1.1, .06, .5, .02), STEEL, [0, .82, -2.7]));
+    // the airlock stands out behind the round end of the cabin
+    out.push(piece(pipe(.82, .96, .82, 30), coat, [0, 1.98, -2.36], AHEAD), piece(new TorusGeometry(.82, .05, 8, 34), STEEL, [0, 1.98, -2.82]), piece(box(.98, 1.2, .1, .14), '#8f999e', [0, 1.96, -2.86]), piece(box(.8, 1.02, .05, .1), '#a7b0b3', [0, 1.96, -2.92]));
+    out.push(piece(pipe(.21, .05, .21, 20), '#16222b', [0, 2.24, -2.94], AHEAD), piece(new TorusGeometry(.22, .03, 7, 22), STEEL, [0, 2.24, -2.96]), piece(new TorusGeometry(.13, .02, 6, 18), DARK, [0, 1.78, -2.99]), piece(box(.24, .03, .02, .005), DARK, [0, 1.78, -2.98]), piece(box(1.1, .06, .5, .02), STEEL, [0, .98, -2.95]));
     out.push(piece(pipe(.02, 1.7, .012, 6), DARK, [.7, 3.8, -.4]), piece(lathe([[0, 0], [.2, .03], [.34, .13], [.36, .13], [.2, -.01], [0, -.04]], 20), SHELL, [-.5, 3.35, .5], [-.7, .3, 0]), piece(pipe(.03, .35, .03, 6), STEEL, [-.5, 3.12, .45]));
     for (let i = 0; i < 6; i++) out.push(piece(box(.9, .035, .1, .01), '#2a3f63', [0, 3.03, -.05 + i * .13]));
     return join(out);

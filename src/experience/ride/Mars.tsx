@@ -5,7 +5,7 @@ import { AdditiveBlending, BoxGeometry, Color, CylinderGeometry, DoubleSide, Sha
 import { join, piece, pipe } from '../battle/machines';
 import { photographed } from '../look/photo';
 import { Crowd, type Live, type Member } from '../people/Crowd';
-import { buildBollard, buildBollardLight, buildDerrick, buildDomeFrame, buildIce, buildPanel, buildRailBay, buildRock, buildRover, buildRoverWheel, buildTrestle, buildTunnel, buildWaterTank } from '../world/mars/colony';
+import { buildBollard, buildBollardLight, buildDerrick, buildDomeFrame, buildIce, buildPanel, buildRailBay, buildRover, buildRoverWheel, buildTrestle, buildTunnel, buildWaterTank } from '../world/mars/colony';
 import { Model } from '../world/Model';
 import { softSprite } from '../world/textures';
 import { Drift, Puffs, Trail } from './Air';
@@ -13,6 +13,7 @@ import { DEVILS } from './courses';
 import { place } from './drive';
 import { Land, type Soil } from './Land';
 import { Ridge } from './Ridge';
+import { buildBrokenRock } from './rockKit';
 import { useRun, type Run } from './run';
 import { Movers, Scatter, Stage, type Spot } from './Scatter';
 import { dice, smooth, type Track } from './track';
@@ -39,7 +40,7 @@ const SOIL: Soil = {
     },
 };
 
-const rocks = [3, 8, 14].map(buildRock);
+const rocks = [3, 8, 14].map(seed => buildBrokenRock(seed, false)), boulders = [21, 34, 55].map(seed => buildBrokenRock(seed)), face = () => photographed('rock', '#ffffff', [1, 1], { contrast: 1.1 });
 function sow(track: Track) {
     const random = dice(track.lay.seed + 1), stones: Spot[][] = [[], [], []], posts: Spot[] = [], panels: Spot[] = [];
     const put = (z: number, off: number, extra: Partial<Spot> = {}): Spot => { const slope = track.turn(z), k = Math.sqrt(1 + slope * slope), x = track.x(z) + off / k, at = z - off * slope / k; return { x, y: track.ground(x, at), z: at, turn: random() * 6.28, ...extra }; };
@@ -61,13 +62,14 @@ const buildCrate = () => join([
 
 function Hazards() {
     const run = useRun(), { track, course } = run;
-    const { boulders, crates } = useMemo(() => {
-        const boulders: Spot[][] = [[], [], []], crates: Spot[] = [];
+    const print = useMemo(face, []);
+    const { spots, crates } = useMemo(() => {
+        const spots: Spot[][] = [[], [], []], crates: Spot[] = [];
         for (const [i, thing] of course.things.entries()) {
-            const [x, z] = place(thing, 0, track), spot: Spot = { x, y: track.ground(x, z) + (thing.id.startsWith('rock') ? .16 : 0), z, turn: i * 2.1, size: thing.radius * 1.08 };
-            if (thing.id.startsWith('rock')) boulders[i % 3].push(spot); else if (thing.id.startsWith('crate')) crates.push({ ...spot, size: 1.15 });
+            const [x, z] = place(thing, 0, track), spot: Spot = { x, y: track.ground(x, z) + 0, z, turn: i * 2.1, size: thing.radius * .98 };
+            if (thing.id.startsWith('rock')) spots[i % 3].push(spot); else if (thing.id.startsWith('crate')) crates.push({ ...spot, size: 1.15 });
         }
-        return { boulders, crates };
+        return { spots, crates };
     }, [course, track]);
     const hauler = useMemo(() => course.things.filter(t => t.id === 'hauler'), [course]);
     /** `ahead` metres from the middle of the train: the tractor in front, the sledge with the ice behind it. */
@@ -79,7 +81,7 @@ function Hazards() {
         return true;
     };
     return <>
-        {boulders.map((spots, i) => <Scatter key={i} build={rocks[i]} spots={spots} roughness={1} />)}
+        {spots.map((spots, i) => <Scatter key={i} build={boulders[i]} spots={spots} roughness={1} map={print} />)}
         <Scatter build={buildCrate} spots={crates} roughness={.7} />
         <Movers build={haulerBody} count={1} pose={pose(2.6)} />
         <Movers build={sledge} count={1} pose={pose(-3.6)} grain="none" roughness={.25} metalness={.05} />
@@ -167,7 +169,7 @@ const BAYS = 26, CLIMB = .13;
 const buildGlow = () => join([piece(new CylinderGeometry(1.86, 1.86, .22, 34, 1, true), '#ff9a4a', [0, 1.5, 0], [Math.PI / 2, 0, 0])]);
 const buildFlood = () => join([piece(pipe(.09, 6, .07, 8), '#8c9297', [0, 3, 0]), piece(new BoxGeometry(1.1, .5, .16), '#4d5458', [0, 6, .1], [.5, 0, 0])]);
 const buildFloodGlass = () => join([piece(new BoxGeometry(1, .4, .04), '#fff2d8', [0, 5.95, .2], [.5, 0, 0])]);
-const trestles = [6, 10, 15].map(buildTrestle), goalRock = buildRock(21);
+const trestles = [6, 10, 15].map(buildTrestle), goalRock = buildBrokenRock(77);
 function crew(run: Run): Member[] {
     const { track } = run, { long } = track, out: Member[] = [];
     const put = (z: number, off: number, facing: number, clip: Member['clip'], tint: string) => { const x = track.x(long + z) + off; out.push({ kind: 'spacesuit', position: [x, track.ground(x, long + z), long + z], facing, clip, phase: z + off, tint }); };
@@ -238,6 +240,7 @@ const TYRES = [-1.42, 1.42], TREADS: [number, number] = [.5, 1.1], GRIT: [number
 const moon = new SphereGeometry(1, 20, 14);
 
 export function Mars() {
+    const print = useMemo(face, []);
     const { track } = useRun(), land = useMemo(() => sow(track), [track]);
     return <>
         <Land soil={SOIL} />
@@ -245,7 +248,7 @@ export function Mars() {
         <Station />
         <Front />
         <Pall />
-        {land.stones.map((spots, i) => <Scatter key={i} build={rocks[i]} spots={spots} roughness={1} ahead={140} behind={12} />)}
+        {land.stones.map((spots, i) => <Scatter key={i} build={rocks[i]} spots={spots} roughness={1} map={print} ahead={140} behind={12} />)}
         <Scatter build={buildPanel} spots={land.panels} roughness={.3} metalness={.4} />
         <Scatter build={buildBollard} spots={land.posts} ahead={150} behind={10} />
         <Scatter build={buildBollardLight} spots={land.lights} ahead={260} behind={10} glow={3.4} shadow={false} />
