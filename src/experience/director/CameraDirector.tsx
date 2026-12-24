@@ -50,7 +50,7 @@ const interiorBeats = new Set([
     'crisis-choice', 'zimmermann-choice', 'armistice-choice', 'battle-of-britain',
 ]);
 const interiorEnvironments = new Set([
-    'assembly-1825', 'smolny-1917', 'union-hall-1991', 'versailles', 'compiegne', 'southwick-1944', 'fords-theatre',
+    'assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'union-hall-1991', 'versailles', 'compiegne', 'southwick-1944', 'fords-theatre',
     'munich-court-1924', 'reich-office-1933', 'wolfsschanze-1944', 'white-house-1962',
     'ai-control', 'ai-datacenter', 'covid-hospital', 'covid-ward', 'covid-depot',
 ]);

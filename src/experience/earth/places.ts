@@ -91,6 +91,8 @@ const SCENES: Partial<Record<EnvironmentId, PlaceId>> = {
     'senate-1825': 'senate-square',
     'senate-1825-dusk': 'senate-square',
     'assembly-1825': 'senate-square',
+    'winter-palace-1825': 'senate-square',
+    'fortress-1826': 'senate-square',
     springfield: 'springfield',
     'washington-1861': 'washington',
     'washington-1917': 'washington-1917',

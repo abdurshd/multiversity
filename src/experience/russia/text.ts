@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { storyEn, storyKo, storyUz } from './story';
 
 export const en = {
     fallback: 'The 3D scene is unavailable. You can continue below.',
@@ -34,6 +35,7 @@ export const en = {
     submit: 'Send the accord', reset: 'Start these talks again', close: 'Close', edit: 'Revise',
     revise: 'Revise article', reviseNotice: 'With the new terms, this clause needs a fresh choice.',
     accordRecord: 'Terms you sent', worlds: 'Worlds and rewind', replay: 'Play again',
+    ...storyEn,
 };
 
 export type RussiaText = { [K in keyof typeof en]: string };
@@ -72,6 +74,7 @@ export const uz: RussiaText = {
     submit: 'Bitimni joʻnatish', reset: 'Muzokarani qayta boshlash', close: 'Yopish', edit: 'Oʻzgartirish',
     revise: 'Bandni oʻzgartirish', reviseNotice: 'Yangi shartlarga mos taklifni qaytadan tanlang.',
     accordRecord: 'Siz yuborgan shartlar', worlds: 'Yakunlar va ortga qaytish', replay: 'Qayta oʻynash',
+    ...storyUz,
 };
 
 export const ko: RussiaText = {
@@ -108,6 +111,7 @@ export const ko: RussiaText = {
     submit: '협약 전달', reset: '협상 다시 시작', close: '닫기', edit: '수정',
     revise: '조항 수정', reviseNotice: '조건이 바뀌었습니다. 이 조항을 다시 선택하세요.',
     accordRecord: '전달한 협약 조항', worlds: '결말 목록 및 되감기', replay: '다시 플레이',
+    ...storyKo,
 };
 
 export const RUSSIA_TEXT = { en, uz, ko };

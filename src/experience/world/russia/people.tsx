@@ -4,10 +4,9 @@ import * as THREE from 'three';
 import type { ClipName } from '../../people/clips';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
 import type { Vec3 } from '../../types';
+import { battalions, HOLLOW, hollowSquare, METRE } from './drill';
 import { palette as p, seeded } from './geometry';
 
-/** The set is built about 1.72 units to the metre. */
-const METRE = 1.72;
 type Costume = 'rebel' | 'loyal' | 'courier' | 'delegate';
 const costumes: Record<Costume, { kind: string; tint: string }> = {
     rebel: { kind: 'guard-1825', tint: '#4f7563' },
@@ -60,14 +59,10 @@ function RegimentColumns({ side, action, beatId }: { side: -1 | 1; action: Squar
     const costume = costumes[side < 0 ? 'rebel' : 'loyal'];
     const members = useMemo(() => {
         const random = seeded(521 + side * 883);
-        const files = window.innerWidth < 768 ? 5 : 10;
-        return Array.from({ length: files * 12 }, (_, i): Member => {
-            const file = Math.floor(i / 12), rank = i % 12;
-            return {
-                ...costume, size: .96 + random() * .08, clip: 'breathe', phase: random() * 9, facing: -side * (.9 + random() * .16),
-                position: [side * (9.6 + file * 1.53) + (random() - .5) * .22, .23, -6.4 + rank * 1.24 + (file > 3 ? 3.4 : 0) + (random() - .5) * .2],
-            };
-        });
+        const small = window.innerWidth < 768;
+        return (side < 0 ? hollowSquare(small ? 7 : 11) : battalions(small ? 7 : 12)).map((post): Member => ({
+            ...costume, size: .96 + random() * .08, clip: 'breathe', phase: random() * 9, facing: post.facing, position: [post.x, .23, post.z],
+        }));
     }, [side, costume]);
     const progress = useRef({ action, beatId, time: 0 });
     const drive = useCallback((live: Live[], now: number, delta: number) => {
@@ -76,7 +71,7 @@ function RegimentColumns({ side, action, beatId }: { side: -1 | 1; action: Squar
         const away = (Math.PI / 2 + .28) * side;
         live.forEach((soldier, i) => {
             const { position: [x, , z], facing = 0 } = members[i];
-            const lag = action === 'truce' ? Math.max(0, time - Math.floor(i / 12) * .5 - i % 12 * .06) : 0;
+            const lag = action === 'truce' ? Math.max(0, time - Math.floor(i / 33) * .5 - i % 33 * .04) : 0;
             const distance = Math.min(23, Math.max(0, lag - .6) * METRE * 1.05);
             const walking = distance > 0 && distance < 23;
             soldier.x = x + side * distance;
@@ -99,15 +94,15 @@ export function Regiments({ action, beatId }: { action: SquareAction; beatId: st
         const progress = reduced ? 13 : Math.min(23,Math.max(0,elapsed.current-.65)*2.16);
         for (const [i, flag] of banners.current.children.entries()) {
             const side = i===0?-1:1;
-            flag.position.x = side * (9.2 + (action==='truce'?progress:0));
+            flag.position.x = (side < 0 ? HOLLOW.x + 1.5 : 12.6) + side * (action==='truce'?progress:0);
             flag.position.z = 4.8 - (action==='truce'?progress*.32:0);
         }
     });
     return <>
         {([-1, 1] as const).map(side => <RegimentColumns key={side} side={side} action={action} beatId={beatId} />)}
         <group ref={banners} key={action}>
-            <Standard side={-1} position={[-9.2,.21,4.8]} planted={action==='gathered'} />
-            <Standard side={1} position={[9.2,.21,4.8]} planted={action==='gathered'} />
+            <Standard side={-1} position={[HOLLOW.x + 1.5,.21,4.8]} planted={action==='gathered'} />
+            <Standard side={1} position={[12.6,.21,4.8]} planted={action==='gathered'} />
         </group>
     </>;
 }
