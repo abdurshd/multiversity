@@ -88,7 +88,7 @@ export function buildFreezer() {
 export function buildForklift(lift = .1) {
     const out: BufferGeometry[] = [];
     const side = slab([[-1.0, .28], [-1.0, .82], [-.9, 1.0], [-.45, 1.02], [-.38, .72], [.1, .6], [.34, .62], [.5, .9], [.62, .9], [.7, .5], [.7, .28]], .84, .03);
-    out.push(piece(side, YELLOW, [0, 0, 0], [0, -Math.PI / 2, 0]), piece(box(.98, .56, .34, .08), '#3a4146', [0, .62, -.98]), piece(box(1, .1, 1.5, .02), '#2b3238', [0, .28, -.05]));
+    out.push(piece(side, YELLOW), piece(box(.98, .56, .34, .08), '#3a4146', [0, .62, -.98]), piece(box(1, .1, 1.5, .02), '#2b3238', [0, .28, -.05]));
     for (const [z, r, w] of [[.42, .3, .24], [-.68, .24, .2]]) for (const s of [-1, 1]) out.push(piece(new TorusGeometry(r * .7, r * .3, 12, 30), '#15181a', [s * .44, r, z], [0, Math.PI / 2, 0], [1, 1, w / (r * .6)]), piece(pipe(r * .56, w * .8, r * .56, 24), '#d8dcd8', [s * .45, r, z], [0, 0, Math.PI / 2]), piece(pipe(r * .2, w * .92, r * .2, 14), '#59646a', [s * .45, r, z], [0, 0, Math.PI / 2]));
     // overhead guard, seat, wheel
     for (const s of [-1, 1]) out.push(bend([[s * .42, .9, .58], [s * .42, 1.5, .44], [s * .4, 2.02, .22], [s * .4, 2.08, .1], [s * .4, 2.08, -.7], [s * .41, 1.95, -.84], [s * .42, 1.0, -.92]], .032, '#2b3238'));

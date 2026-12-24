@@ -1,3 +1,8 @@
+import { buildCampTent } from './helix/capital';
+import { Many, type Spot } from './helix/Many';
+import { Towers } from './helix/Towers';
+import { buildCanopy, buildMast, buildPavilion, buildRotor, buildSeawall } from './future/lagos';
+import { Model } from './Model';
 import { Mood } from '../look/Mood';
 import { Quarter, type Plot } from '../look/Quarter';
 import { MushroomCloud } from './coldwar/Blast';
@@ -5,7 +10,7 @@ import { IceDistrict } from './places/IceDistrict';
 import { Lagoon } from './places/Lagoon';
 /* Future Earth worlds: the Lagos summit behind the seawall (2100), Olympus Station on Mars
    (2150), the Swarm's station beside the Sun (2200) and the Galactic Council (3000). */
-import { useMemo, useRef, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Wood, type Planted } from '../look/Wood';
@@ -66,13 +71,15 @@ function AirTraffic({ count, height, span, seed }: { count: number; height: numb
 
 const TOWERS: [number, number][] = [[-70, -30], [-92, 0], [-64, 30], [-110, -40], [-120, 20], [74, -34], [96, -4], [70, 34], [118, -30], [124, 16], [40, -110], [-40, -120], [0, -140]];
 
-/** Glass towers with hanging gardens, or what a fire has left of them. */
-function Towers({ silent }: { silent: boolean }) {
+const GARDEN_CITY = (() => { const random = mulberry32(101); return TOWERS.map(([x, z]): [number, number, number, number] => [x, z, 17 + random() * 9, 56 + random() * 74]); })();
+
+/** What a fire has left of the towers. */
+function Ruins() {
     const { plots, trim } = useMemo(() => {
         const random = mulberry32(101), plots: Plot[] = [], trim: Placement[] = [];
         for (const [x, z] of TOWERS) {
             const h = 40 + random() * 60, w = 12 + random() * 8;
-            if (silent) {
+            {
                 // each tower has broken into quarters of different heights, with bent steel above
                 for (const [a, c] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
                     const high = h * (.3 + random() * .62);
@@ -80,72 +87,48 @@ function Towers({ silent }: { silent: boolean }) {
                     for (let i = 0; i < 3; i++) trim.push(b(x + a * w / 4 + (random() - .5) * w * .4, high + 1.6, z + c * w / 4 + (random() - .5) * w * .4, .28, 5 + random() * 5, .28, '#2b2725', [(random() - .5) * .9, 0, (random() - .5) * .9]));
                 }
                 for (let i = 0; i < 9; i++) trim.push(b(x + (random() - .5) * w * 2, .6, z + (random() - .5) * w * 2, 1.5 + random() * 3, 1 + random() * 1.6, 1.5 + random() * 3, random() > .5 ? '#4a443f' : '#3a3634', [random(), random() * 3, random()]));
-                continue;
             }
-            plots.push({ x, z, wide: w, deep: w, high: h * .7 }, { x, z, wide: w * .74, deep: w * .74, high: h });
-            for (let y = 8; y < h * .7; y += 8) {
-                trim.push(b(x, y, z, w + 1.4, .5, w + 1.4, '#e8eef2'));
-                for (const side of [-1, 1]) if (random() > .35) trim.push(b(x + (random() - .5) * w * .5, y + .8, z + side * (w / 2 + .3), w * (.3 + random() * .3), 1.1, .9, random() > .5 ? '#4f8a4a' : '#3f7440'));
-            }
-            trim.push(b(x, h + 1.5, z, w * .4, 3, w * .4, '#dfe8ec'));
         }
         return { plots, trim };
-    }, [silent]);
+    }, []);
     return <>
-        <Quarter plots={plots} style="tower" soot={silent ? .8 : 0} />
+        <Quarter plots={plots} style="tower" soot={.8} />
         <InstancedBoxes shadow items={trim} />
-        {silent && [[-92, 0], [74, -34], [-40, -120]].map(([x, z]) => <SmokeColumn key={x} at={[x, 30, z]} height={60} color="#2a2624" spread={2} />)}
+        {[[-92, 0], [74, -34], [-40, -120]].map(([x, z]) => <SmokeColumn key={x} at={[x, 30, z]} height={60} color="#2a2624" spread={2} />)}
     </>;
 }
 
+const MASTS: Spot[] = [-120, -70, 70, 120].map(x => ({ at: [x, 22, -66] }));
 function Turbines() {
     const blades = useRef<THREE.Group>(null);
     useFrame((_, dt) => { blades.current?.children.forEach((c) => { c.rotation.z += dt * 0.9; }); });
     const xs = [-120, -70, 70, 120];
     return (
         <group>
-            <InstancedBoxes items={xs.map((x) => b(x, 46, -66, 1.4, 44, 1.4, '#e8ecee'))} />
+            <Many build={buildMast} spots={MASTS} roughness={.4} metalness={.1} grain="none" />
             <group ref={blades}>
-                {xs.map((x) => (
-                    <group key={x} position={[x, 68, -64.6]}>
-                        {[0, 1, 2].map((k) => <mesh key={k} rotation={[0, 0, (k * Math.PI * 2) / 3]} position={[0, 0, 0]}><boxGeometry args={[1, 26, 0.3]} /><meshStandardMaterial color="#f4f6f8" /></mesh>)}
-                    </group>
-                ))}
+                {xs.map((x) => <group key={x} position={[x, 68, -64.4]}><Model build={buildRotor} roughness={.36} grain="none" /></group>)}
             </group>
         </group>
     );
 }
 
-/** The council pavilion: a round glass hall with the planet turning at its back. */
+const PAVILION = [buildPavilion(false), buildPavilion(true)] as const, SEAWALL = [buildSeawall(false), buildSeawall(true)] as const;
+
+/** The council pavilion: a woven timber roof with the planet turning at its back. */
 function Pavilion({ dark }: { dark: boolean }) {
-    // open towards the square, so the hall can be seen into and walked up to
-    const columns = useMemo(() => Array.from({ length: 12 }, (_, i) => (i / 12) * Math.PI * 2 + Math.PI / 12)
-        .filter((a) => Math.sin(a) < 0.55)
-        .map((a) => b(Math.cos(a) * 12, 6.6, Math.sin(a) * 12 - 32, 0.7, 13, 0.7, dark ? '#55524c' : '#f1f4f5')), [dark]);
+    const panes = useMemo(buildCanopy, []);
+    useEffect(() => () => panes.dispose(), [panes]);
     return (
         <group>
-            <mesh receiveShadow position={[0, 0.18, -32]}>
-                <cylinderGeometry args={[13.4, 14, 0.36, 48]} />
-                <meshStandardMaterial color={dark ? '#4b4843' : '#eef1f2'} roughness={0.5} />
-            </mesh>
-            <mesh position={[0, 0.4, -32]} rotation={[-Math.PI / 2, 0, 0]}>
-                <ringGeometry args={[9.2, 9.6, 48]} />
+            <Model key={String(dark)} build={PAVILION[+dark]} position={[0, 0, -32]} roughness={.62} metalness={.06} grain="none" />
+            {!dark && <mesh geometry={panes} position={[0, 0, -32]}><meshStandardMaterial color="#d8f0f4" transparent opacity={.2} roughness={.06} metalness={.35} side={THREE.DoubleSide} depthWrite={false} userData-grain="none" /></mesh>}
+            <mesh position={[0, 0.42, -32]} rotation={[-Math.PI / 2, 0, 0]}>
+                <ringGeometry args={[6.4, 6.6, 64]} />
                 <meshStandardMaterial color="#64c8ff" emissive="#64c8ff" emissiveIntensity={dark ? 0 : 1.6} />
             </mesh>
-            <InstancedBoxes shadow items={columns} />
-            <mesh position={[0, 13.3, -32]}>
-                <cylinderGeometry args={[14.2, 13.2, 0.5, 48]} />
-                <meshStandardMaterial color={dark ? '#3d3a36' : '#dff1f8'} transparent opacity={dark ? 0.9 : 0.34} roughness={0.1} metalness={0.2} />
-            </mesh>
-            <mesh position={[0, 13.7, -32]} rotation={[Math.PI / 2, 0, 0]}>
-                <torusGeometry args={[13.8, 0.28, 8, 64]} />
-                <meshStandardMaterial color={dark ? '#3d3a36' : '#f4f6f7'} roughness={0.4} metalness={0.3} />
-            </mesh>
+            {!dark && <pointLight position={[0, 9, -33]} color="#ffdca8" intensity={130} distance={30} decay={1.6} />}
             {/* the planet model the three plans are argued over */}
-            <mesh castShadow position={[0, 1.4, -40.5]}>
-                <cylinderGeometry args={[1.5, 2.2, 2.4, 20]} />
-                <meshStandardMaterial color="#2a3038" roughness={0.5} metalness={0.4} />
-            </mesh>
             {!dark && <Spin speed={0.3} position={[0, 7.4, -40.5]}>
                 <mesh><sphereGeometry args={[3.4, 24, 16]} /><meshStandardMaterial color="#8fdcff" emissive="#3aa0ff" emissiveIntensity={1.5} wireframe /></mesh>
                 <mesh><sphereGeometry args={[3.1, 24, 16]} /><meshStandardMaterial color="#2a7ab8" emissive="#2a7ab8" emissiveIntensity={0.7} transparent opacity={0.4} /></mesh>
@@ -237,6 +220,8 @@ function Launch() {
 
 const LAGOS_PLANTERS: [number, number][] = [[-16, 30], [16, 30], [-18, 6], [18, -2], [-50, -34], [50, -30], [-34, -44], [52, 34], [-56, 38]];
 
+const SHELTERS: Spot[] = Array.from({ length: 16 }, (_, i) => ({ at: [-53 + i % 4 * 6 + Math.sin(i * 5) * .6, 0, 6 + Math.floor(i / 4) * 6 + Math.cos(i * 3) * .5], turn: .6 + Math.sin(i * 9) * .5, size: 2.1, tint: i % 3 ? '#e6e2d6' : '#a9c4cf' }));
+
 export function Earth2100() {
     const { id, ending } = useStage();
     const silent = id === 'great-silence' || (ending?.startsWith('silent-earth') ?? false);
@@ -247,7 +232,6 @@ export function Earth2100() {
     const launching = id === 'launch';
     const tents = useMemo(() => {
         const out: Placement[] = [];
-        for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) out.push(b(-53 + c * 6, 0.8, 6 + r * 6, 3.2, 3.2, 4.6, (r + c) % 2 ? '#e8e4da' : '#d6d0c2', [0, 0, Math.PI / 4]));
         // the water point every family queues at
         out.push(b(-33, 3, 28, 3.4, 6, 3.4, '#3f8fb8'), b(-33, 6.3, 28, 3.8, 0.5, 3.8, '#e8ecee'), b(-33, 1.2, 25.8, 1.6, 0.3, 1, '#9aa0a8'));
         return out;
@@ -275,16 +259,12 @@ export function Earth2100() {
             <InstancedBoxes items={lines} />
             {!silent && <InstancedBoxes glow={1.5} items={[b(-3.2, 0.1, 9, 0.28, 0.04, 56, '#64c8ff'), b(3.2, 0.1, 9, 0.28, 0.04, 56, '#64c8ff')]} />}
             {/* the seawall, with the raised sea behind it */}
-            <InstancedBoxes shadow items={[
-                b(-103, 12, -64, 134, 24, 6, silent ? '#5a5650' : '#b8b4aa'), b(103, 12, -64, 134, 24, 6, silent ? '#5a5650' : '#b8b4aa'),
-                b(0, 24.6, -64, 340, 1.2, 7, silent ? '#4a4640' : '#8e8a80'),
-                b(-103, 3, -59, 134, 6, 4, silent ? '#4f4b45' : '#a6a298', [0.5, 0, 0]), b(103, 3, -59, 134, 6, 4, silent ? '#4f4b45' : '#a6a298', [0.5, 0, 0]),
-                ...[-150, -120, -90, -60, 60, 90, 120, 150].map((x) => b(x, 12, -60.4, 2.4, 24, 2.4, silent ? '#4f4b45' : '#a29e94')),
-            ]} />
+            {[-103, 103].map(x => <Model key={`${x}-${silent}`} build={SEAWALL[+silent]} position={[x, 0, -61]} roughness={.8} metalness={.04} />)}
+            <InstancedBoxes shadow items={[b(0, 24.6, -64, 72, 1.2, 7, silent ? '#4a4640' : '#8e8a80')]} />
             <SeaWindow silent={silent} />
             {!silent && !battle && <Lagoon/>}
             <Sea color={silent ? '#3a4a4a' : '#2a6a8a'} y={18} z={-380} size={900} depth={620} rough={silent} />
-            <Towers silent={silent} />
+            {silent ? <Ruins /> : <Towers spots={GARDEN_CITY} seed={12} metre={1.5} green lit={battle} frame="#e6ebe8" />}
             {!silent && <Turbines />}
             {/* the silo field the general wants to use */}
             <InstancedBoxes shadow items={[-30, -10, 10, 30].flatMap((x) => [b(x, 0.3, -50, 9, 0.6, 9, '#8a8a84'), b(x + 3.4, 1.2, -50, 1, 1.8, 1, '#c8432a')])} />
@@ -296,6 +276,7 @@ export function Earth2100() {
             <Planters spots={LAGOS_PLANTERS} dead={silent} />
             {!battle && !silent && <>
                 <InstancedBoxes shadow items={tents} />
+                <Many build={buildCampTent} spots={SHELTERS} roughness={.86} metalness={0} grain="none" />
                 <InstancedBoxes items={panels} metal={0.5} />
                 <Crowd spots={[{ at: [-42, 0, 32], count: 14, spread: 7, facing: 0.4 }, { at: [-40, 0, 2], count: 8, spread: 6, facing: 1.2 }, { at: [16, 0, 22], count: 5, spread: 4, facing: -1 }]} palette={citizens} seed={111} />
                 <AirTraffic count={6} height={38} span={320} seed={7} />
