@@ -56,7 +56,7 @@ async function measure(url: string): Promise<Lips | null> {
         const hiss = Math.min(1, Math.max(0, bright[i] - .55) / .5);
         const goal = Math.pow(level, .75) * (1 - hiss * .75);
         jaw += (goal - jaw) * (goal > jaw ? .62 : .42);
-        lips += ((level > .08 ? Math.min(1, Math.max(-1, (bright[i] - .24) * 4.5)) : 0) - lips) * .4;
+        lips += ((level > .08 ? Math.min(1, Math.max(-1, (bright[i] - .17) * 4)) : 0) - lips) * .4;
         open[i] = jaw;
         wide[i] = lips;
     }

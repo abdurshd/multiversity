@@ -112,7 +112,7 @@ HEROES = {
     'rhee': dict(avatar='Business_Male_02', hat='homburg', hair=dict(), **suit('#2a2c30'), materials=dict(hat='#2a2a2e', hat2='#1b1b1e', hair='#cfcac1')),
     'kim': dict(avatar='Business_Male_02', garment='tunic', shell=True, stand=True, hat='peaked-cap', buttons=[0], rows=5, boots='#191614', dye={'thigh+calf': '#4a5240'}, materials=dict(cloth='#55603f', hat='#4a5240', hat2='#9a2a2a', trim='#9a2a2a')),
     # Truman, 1950: grey hair, round lenses, a pale double-breasted suit and a bow tie, bareheaded in his office
-    'truman': dict(avatar='Male_Adult_03', glasses='round', cravat='bowtie', shirt='#eeece6', buttons=[-.052, .052], head=dict(width=1.02), dye={'torso+arm+thigh+calf': '#5a6274'},
+    'truman': dict(avatar='Male_Adult_03', glasses='round', cravat='bowtie', shirt='#eeece6', buttons=[-.052, .052], head=dict(width=1.02), dye={'torso+arm+thigh+calf': ('#4d5462', dict(contrast=.55))},
                    materials=dict(linen='#eeece6', tie='#27345c', gold='#23262e', rim='#77767a')),
     'macarthur': dict(avatar='Pilot_Male_02', cap=.055, hat='peaked-cap', glasses='square', **uniform('#a8956c', '#a18e64'), materials=dict(hat='#7a6e52', hat2='#c79a4a')),
     'peng': dict(avatar='Business_Male_02', garment='tunic', shell=True, stand=True, hat='forage', buttons=[0], rows=5, puttees='#6f7348', dye={'thigh+calf': '#6f7348'}, materials=dict(cloth='#6f7348', hat='#6a6e46', hat2='#6a6e46')),
@@ -139,8 +139,8 @@ HEROES = {
     'haeften': dict(avatar='Business_Male_01', garment='tunic', shell=True, stand=True, hat='peaked-cap', buttons=[0], boots='#171412', dye={'thigh+calf': '#55594a'}, materials=dict(cloth='#686c55', hat='#5d6150', hat2='#33402f', trim='#33402f')),
     'fellgiebel': dict(avatar='Security_Male_01', garment='tunic', shell=True, stand=True, cap=.05, hat='peaked-cap', glasses='round', buttons=[0], boots='#171412', dye={'thigh+calf': '#55594a'}, materials=dict(cloth='#5c604b', hat='#5d6150', hat2='#33402f', trim='#33402f')),
     # ── Russia ──
-    # Nicholas I in December 1825, aged twenty-nine: the dark green of the Guards, red facings, whiskers to the jaw
-    'nicholas': dict(avatar='Business_Male_03', garment='tailcoat', shell=True, stand=True, cuffs=True, epaulettes=True, buttons=[-.05, .05], boots='#141210', beard=dict(color='#3a2a20', style='whiskers', density=.75), head=dict(width=.98, length=1.04),
+    # Nicholas I in December 1825, aged twenty-nine: the dark green of the Guards, red facings, clean-shaven
+    'nicholas': dict(avatar='Business_Male_03', garment='tailcoat', shell=True, stand=True, cuffs=True, epaulettes=True, buttons=[-.05, .05], boots='#141210', head=dict(width=.98, length=1.04),
                      dye={'thigh+calf': '#e6e0d2'}, materials=dict(cloth='#1f3a2c', trim='#a8302f', gold='#d0a650')),
     'lenin': dict(avatar='Male_Adult_14', garment='labcoat', shell=True, vest=.07, cravat='tie', beard=dict(style='goatee', length=.02, color='#6a3f26'), dye={'torso': '#343a40', 'thigh+calf': '#30363a'}, materials=dict(cloth='#30353b', linen='#e4dfd2', tie='#33405c')),
     # ── Pandemic ──
