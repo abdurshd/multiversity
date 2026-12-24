@@ -22,7 +22,7 @@ export const sites: Record<string, Site> = {
     'us-independence': {world:'philadelphia',at:[0,.16,23],scale:1.24,arrival:[-6,.15,18],outfit:'statesman',trade:'press',cloth:'#234757',
         refuge:['united-states','confederated-states','republic-alone'],loss:['british-victory','british-victory-yorktown']},
     'russian-empire': {world:'senate-1825',at:[8,.32,16],scale:.62,arrival:[4,.32,12],outfit:'frock-coat',trade:'clerk',cloth:'#406a5b',
-        refuge:['charter','mercy','morning','school'],loss:['suppression','swords','long-night']},
+        refuge:['charter'],loss:['suppression','swords','long-night']},
     'lenin-revolution': {world:'petrograd-1917',at:[0,.24,15.8],scale:.945,arrival:[-5.2,.24,12.2],outfit:'suit',trade:'rail',cloth:'#9b673b',
         refuge:['coalition','assembly'],loss:['brittle']},
     'ussr-collapse': {world:'union-square-1991',at:[0,.14,3.5],scale:.77,arrival:[-5.2,.14,5.2],outfit:'suit',trade:'rail',cloth:'#5d7087',
@@ -64,10 +64,11 @@ const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
     'night-choice':{at:[4.2,.05,-9.4],turn:.1,scale:.72},'morning-choice':{at:[-6,.05,33],turn:0,scale:.8},
     'door-choice':{at:[1.7,.05,7.4],turn:0,scale:1.5},
     'fords-choice':{at:[-1.6,.2,.6],turn:0,scale:.5},
+    'note-choice':{at:[-4,.2,4.2],turn:.1,scale:.85},'dusk-choice':{at:[-3.4,.23,12.6],turn:.1,scale:.62},
 };
 
-/** Decisions taken at sea, where there is nowhere to stand. */
-const afloat=new Set(['incheon-choice','sumter-choice']);
+/** Decisions taken at sea, where there is nowhere to stand, before the Tsar and in Siberia, where Pavel never went. */
+const afloat=new Set(['incheon-choice','sumter-choice','sheet-choice','letters-choice']);
 
 /** The witness comes to where the decision is made. Away from their own street, they stand where that scene's camera looks. */
 export function meeting(site:Site,beat:Beat|null|undefined):{ground:Site;away:boolean}{
