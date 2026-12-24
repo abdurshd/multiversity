@@ -963,7 +963,7 @@ export const ussrCollapseScript: ExperienceScript = {
           "flags": [
             "record"
           ],
-          "next": "ending"
+          "next": "departure"
         }
       ]
     },
