@@ -33,7 +33,7 @@ function curves(flat: boolean) {
     return map;
 }
 
-function Screen({ at, turn = [0, 0, 0], w, h, flat = false }: { at: [number, number, number]; turn?: [number, number, number]; w: number; h: number; flat?: boolean }) {
+export function Screen({ at, turn = [0, 0, 0], w, h, flat = false }: { at: [number, number, number]; turn?: [number, number, number]; w: number; h: number; flat?: boolean }) {
     const map = useMemo(() => curves(flat), [flat]), mesh = useRef<Mesh>(null);
     useEffect(() => () => map.dispose(), [map]);
     useFrame(({ clock }) => {

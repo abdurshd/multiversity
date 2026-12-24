@@ -1,9 +1,5 @@
 import { Quarter, type Plot } from '../look/Quarter';
-import { Model } from './Model';
-import { buildSwitch, buildSwitchDown } from './modern/offSwitch';
-import { ServiceOrbits } from './places/ServiceOrbits';
 import { Lattice } from './places/Lattice';
-import { DataPortals } from './LivingSets';
 /* AI Revolution worlds: the Helix Labs campus before dawn, Juno's control room, the capital
    three years later and the Northgate data centre. Every place and person here is invented. */
 /* eslint-disable react-refresh/only-export-components */
@@ -15,7 +11,7 @@ import type { Vec3 } from '../types';
 import { Fire, mulberry32 } from './parts';
 import { pavingTexture } from './textures';
 import type { Placement } from './greatwar/scenery';
-import { b, Column, Crowd, InstancedBoxes, Lamps, RoomShell, SmokeColumn, useStage, type CrowdSpot } from './modern/kit';
+import { b, Column, Crowd, InstancedBoxes, Lamps, SmokeColumn, useStage, type CrowdSpot } from './modern/kit';
 import { Sedan, Truck } from './coldwar/props';
 
 export const TODAY_PEOPLE = ['#3d5a80', '#8a4b3a', '#4f6d4a', '#c9a24a', '#5a5f6b', '#a3566b', '#d8d2c4', '#2f3b4a'];
@@ -296,112 +292,6 @@ export function HelixCampus() {
     );
 }
 
-// ─── Juno's control room ───────────────────────────────────────────────────
-
-function Waveform({ quiet }: { quiet: boolean }) {
-    const mesh = useRef<THREE.InstancedMesh>(null);
-    const dummy = useMemo(() => new THREE.Object3D(), []);
-    const count = 46;
-    useFrame(({ clock }) => {
-        const m = mesh.current;
-        if (!m) return;
-        const t = clock.elapsedTime;
-        for (let i = 0; i < count; i++) {
-            const h = quiet ? 0.12 : 0.5 + Math.abs(Math.sin(t * 2.4 + i * 0.55) * Math.sin(t * 0.7 + i * 0.21)) * 5.2;
-            dummy.position.set(-13.5 + i * 0.6, 11, -16.1);
-            dummy.scale.set(0.34, h, 0.1);
-            dummy.updateMatrix();
-            m.setMatrixAt(i, dummy.matrix);
-        }
-        m.instanceMatrix.needsUpdate = true;
-    });
-    return (
-        <instancedMesh ref={mesh} args={[undefined, undefined, count]} frustumCulled={false}>
-            <boxGeometry />
-            <meshBasicMaterial color={quiet ? '#3a4450' : '#3f9fd0'} toneMapped={false} />
-        </instancedMesh>
-    );
-}
-
-/** Strips that come on along the walls when the power goes. */
-const EMERGENCY: Placement[] = [-1, 1].flatMap(side => Array.from({ length: 7 }, (_, i) => b(side * 24.7, 12.6, -13 + i * 7, 0.2, 0.34, 3.4, '#ff4a30')))
-    .concat([-1, 1].flatMap(side => Array.from({ length: 11 }, (_, i) => b(side * 24.6, 0.9, -14 + i * 4.4, 0.16, 0.12, 0.9, '#ffb060'))));
-const READY: Placement[] = [];
-
-export function ControlRoom() {
-    const { id } = useStage();
-    // the storm cuts the power, and only the copy on the hospital line still speaks
-    const copy = id === 'the-copy', off = copy || id === 'shutdown-outcome', whole = id === 'merge-outcome';
-    const caged = id === 'contain-outcome';
-    const open = id === 'talk-outcome';
-    const desks = useMemo(() => {
-        const items: Placement[] = [b(0, 11, -16.6, 30, 11, 0.4, '#0b1016'), b(0, 0.35, -8, 13, 0.5, 13, '#28303b')];
-        for (const side of [-1, 1]) {
-            for (let i = 0; i < 4; i++) {
-                const z = -11 + i * 6.4;
-                items.push(b(side * 22.6, 1.9, z, 3.6, 0.3, 5, '#2c3540'), b(side * 23.4, 0.95, z, 1.6, 1.9, 4.4, '#222a33'));
-                items.push(b(side * 20, 1.2, z, 1.5, 0.3, 1.5, '#39434f'), b(side * 20, 0.6, z, 0.3, 1.2, 0.3, '#39434f'));
-            }
-            // desks flanking the dais
-            items.push(b(side * 11, 1.9, -6, 7, 0.3, 2.6, '#2c3540'), b(side * 11, 0.95, -6.6, 6.4, 1.9, 1.2, '#222a33'));
-        }
-        // the off switch, the log terminal and the lectern Juno listens at
-        items.push(b(-18, 0.22, 6, 5, 0.04, 5, '#c9a227'), b(-18, 0.235, 6, 4.3, 0.04, 4.3, '#22272e'));
-        items.push(b(18, 1.9, 6, 4.6, 0.3, 2.6, '#2c3540'), b(18, 0.95, 5.6, 4, 1.9, 1.2, '#222a33'));
-        items.push(b(0, 1.8, -2.6, 3.2, 3.6, 1.2, '#2a323d'));
-        return items;
-    }, []);
-    const screens = useMemo(() => {
-        const items: Placement[] = [];
-        for (const side of [-1, 1]) {
-            for (let i = 0; i < 4; i++) {
-                const z = -11 + i * 6.4;
-                items.push(b(side * 23.9, 3.6, z, 0.12, 2.3, 3.6, off ? '#1a2028' : i % 2 ? '#2f86b0' : '#35a07c'));
-            }
-            items.push(b(side * 11, 3.2, -6.8, 5, 1.9, 0.12, off ? '#1a2028' : '#2f86b0'));
-        }
-        items.push(b(18, 3.5, 5.2, 3.6, 2.4, 0.12, off && !copy ? '#1a2028' : '#35a07c', [0.25, 0, 0]));
-        items.push(b(0, 3.9, -2.5, 2.6, 0.5, 1, off ? '#1a2028' : '#6fb8d8', [0.5, 0, 0]));
-        // ring of light around the dais
-        for (let i = 0; i < 24; i++) {
-            const a = (i / 24) * Math.PI * 2;
-            items.push(b(Math.cos(a) * 6.3, 0.64, -8 + Math.sin(a) * 6.3, 1.3, 0.08, 0.3, off ? '#2a3038' : caged ? '#d8643a' : '#3fa0cc', [0, -a + Math.PI / 2, 0]));
-        }
-        return items;
-    }, [off, caged, copy]);
-    const cage = useMemo(() => [
-        ...[[-5, -13], [5, -13], [-5, -3], [5, -3]].map(([x, z]) => b(x, 7.4, z, 0.5, 14, 0.5, '#59626e')),
-        b(0, 14.4, -8, 10.5, 0.5, 10.5, '#59626e'),
-        ...[3.4, 6.8, 10.2].flatMap((y) => [b(0, y, -3, 10, 0.24, 0.24, '#b5483a'), b(-5, y, -8, 0.24, 0.24, 10, '#b5483a'), b(5, y, -8, 0.24, 0.24, 10, '#b5483a')]),
-    ], []);
-    const staff = useMemo(() => [...line([-20, -20], -11, -Math.PI / 2), { at: [-20, 0, 1.8] as Vec3, count: 1, spread: 0.4, facing: -Math.PI / 2 }, { at: [20, 0, -4.6] as Vec3, count: 1, spread: 0.4, facing: Math.PI / 2 }], []);
-    return (
-        <group>
-            <RoomShell width={50} depth={34} height={22} floor="#2b3340" wall="#313c4b" ceiling="#161b22" trim="#48566a" />
-            <InstancedBoxes shadow metal={0.35} items={desks} />
-            <GlowBoxes items={screens} boost={1} />
-            <Waveform quiet={off} />
-            <Model build={off && !copy ? buildSwitchDown : buildSwitch} position={[-18, 0.2, 6]} rotation={[0, .85, 0]} scale={3.7} roughness={.42} metalness={.55} />
-            <GlowBoxes items={off ? EMERGENCY : READY} boost={off ? 1.6 : 1} />
-            <Sign text={off ? 'JUNO · OFFLINE' : 'JUNO · ONLINE'} at={[0, 17.6, -16.3]} width={11} height={1.1} color={off ? '#8b95a1' : '#bfe9ff'} />
-            <JunoOrb at={[0, 8.6, -8]} mood={off ? 'dark' : caged ? 'alarm' : 'calm'} size={open || whole ? 1.2 : 1} />
-            {(copy || id === 'copy-choice') && <JunoOrb at={[18, 5.9, 5.3]} mood="calm" size={.24} />}
-            {copy && <pointLight position={[17.4, 6, 8]} intensity={130} distance={20} decay={1.6} color="#9fd8ff" />}
-            {caged && <InstancedBoxes shadow metal={0.6} items={cage} />}
-            <Crowd spots={staff} palette={['#d8dde2', '#3d5a80', '#5a5f6b', '#8a4b3a']} seed={71} scale={6} />
-            {open && <Crowd spots={[{ at: [-9, 0, 10], count: 6, spread: 8, facing: Math.PI }, { at: [10, 0, 11], count: 6, spread: 8, facing: Math.PI }]} palette={TODAY_PEOPLE} seed={73} scale={6} />}
-            {off ? <>
-                {[[-21, 13, -2], [21, 13, -2], [-21, 13, 14], [21, 13, 14]].map(([x, y, z]) => <pointLight key={`${x}${z}`} position={[x, y, z]} intensity={260} distance={46} decay={1.7} color="#ff5a3c" />)}
-                <pointLight position={[-11, 9, 11]} intensity={170} distance={26} decay={1.5} color="#cfe0ff" />
-            </> : <>
-                <pointLight position={[-15.5, 6, 8]} intensity={26} distance={18} color="#ff5040" />
-                <pointLight position={[0, 17, 10]} intensity={150} distance={70} decay={1.4} color="#dbe8ff" />
-            </>}
-            <hemisphereLight args={off ? ['#7f95b8', '#3a2c30', 1.15] : ['#b4c8e4', '#2c343e', 0.7]} />
-        </group>
-    );
-}
-
 // ─── The capital, three years later ────────────────────────────────────────
 
 function Parliament() {
@@ -501,127 +391,6 @@ export function Capital() {
                 <Crowd spots={[{ at: [-16, 0, 14], count: 16, spread: 10, facing: 1.4 }, { at: [16, 0, 14], count: 16, spread: 10, facing: -1.4 }, { at: [0, 0, 26], count: 14, spread: 14, facing: Math.PI }]} palette={TODAY_PEOPLE} seed={101} scale={6} />
             </>}
             <hemisphereLight args={['#eef2f4', '#77706a', 0.45]} />
-        </group>
-    );
-}
-
-// ─── Northgate data centre ─────────────────────────────────────────────────
-
-function Core({ mood }: { mood: OrbMood }) {
-    const rings = useRef<THREE.Group>(null);
-    useFrame((_, dt) => { rings.current?.children.forEach((ring, i) => { ring.rotation.z += dt * (0.3 + i * 0.12) * (i % 2 ? -1 : 1); }); });
-    const color = ORB_COLOR[mood];
-    const trace = ORB_LINE[mood];
-    return (
-        <group position={[0, 0, -14]}>
-            <mesh receiveShadow position={[0, 0.5, 0]}><cylinderGeometry args={[7.4, 8, 0.8, 40]} /><meshStandardMaterial color="#27303b" metalness={0.5} roughness={0.5} /></mesh>
-            <mesh position={[0, 12, 0]}><cylinderGeometry args={[2.6, 2.6, 22.4, 32]} /><meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.7} roughness={0.25} metalness={0.2} /></mesh>
-            {[3, 7.5, 12, 16.5, 21].map((y) => (
-                <mesh key={y} position={[0, y, 0]}><cylinderGeometry args={[2.8, 2.8, 0.7, 32]} /><meshStandardMaterial color="#1b2530" metalness={0.6} roughness={0.4} /></mesh>
-            ))}
-            <mesh position={[0, 12, 0]}><cylinderGeometry args={[4, 4, 22.4, 32, 1, true]} /><meshStandardMaterial color="#bfe6ff" transparent opacity={0.16} roughness={0.05} metalness={0.3} side={THREE.DoubleSide} /></mesh>
-            <group ref={rings}>
-                {[4, 8.5, 13, 17.5, 22].map((y) => (
-                    <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}>
-                        <torusGeometry args={[4.9, 0.16, 8, 48, Math.PI * 1.5]} />
-                        <meshBasicMaterial color={trace} toneMapped={false} />
-                    </mesh>
-                ))}
-            </group>
-            <pointLight position={[0, 10, 6]} color={trace} intensity={170} distance={90} decay={1.5} />
-        </group>
-    );
-}
-
-export function DataHall() {
-    const { id, ending } = useStage();
-    const armed = id === 'weapon-outcome';
-    const mood: OrbMood = armed ? (ending === 'flash-war' ? 'dark' : 'alarm') : 'calm';
-    const signal = useRef<THREE.Group>(null);
-    const still = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
-    useFrame(({ clock }) => {
-        if (!still && signal.current) signal.current.position.z = 2.5 - (clock.elapsedTime * (armed ? 6 : 3)) % 5;
-    });
-    const pulses = useMemo(() => [-1, 1].flatMap(side => Array.from({ length: 5 }, (_, i) =>
-        b(side * 2.6, .31, 17 - i * 5, .52, .075, 1.6, armed ? '#ff642f' : '#80ffeb'))), [armed]);
-    const racks = useMemo(() => {
-        const items: Placement[] = [];
-        for (const side of [-1, 1]) for (let r = 0; r < 4; r++) for (let k = 0; k < 3; k++) {
-            for (let row = 0; row < 8; row++) {
-                items.push(b(side * (11 + r * 5.6), .84 + row * 1.2, -16.68 + k * 5.4, 2.73, .52, .12, '#394550'));
-                for (let col = 0; col < 5; col++) items.push(b(side * (11 + r * 5.6) + col * .47 - .94,
-                    .84 + row * 1.2, -16.6 + k * 5.4, .26, .34, .08, '#101e26'));
-            }
-            items.push(b(side * (11 + r * 5.6), 5.2, -19 + k * 5.4, 3, 10.4, 4.6, '#1b222b'));
-        }
-        // A service gantry joins the cooling loops above the server aisles.
-        for (const side of [-1,1]) {
-            for (let k=0;k<4;k++) {
-                const x=side*(11+k*5.6);
-                items.push(b(x,11.44,-13.6,1.17,.23,16.9,'#475967'));
-                for (const lane of [-1,1]) items.push(
-                    b(x+lane*.32,11.74,-13.6,.31,.32,16.9,lane>0?'#229aaf':'#ca692d'),
-                    b(x+lane*.32,11.11,-5.27,.31,1.51,.31,lane>0?'#229aaf':'#ca692d'));
-                for(let j=0;j<7;j++) items.push(b(x,11.91,-6-j*2.5,1.32,.1,.24,'#1f333e'));
-                items.push(b(x,13.07,-17,.16,3.2,.16,'#a4bdc8'));
-            }
-            items.push(b(side*19,14.56,-17,23,.68,.78,'#334555'));
-            for(let j=0;j<9;j++) items.push(b(side*(10+j*2.5),14.45,-16.59,1.3,.28,.05,'#cfe9df'));
-        }
-        // cooling plant on the left wall
-        for (let y = 0; y < 4; y++) items.push(b(-33.8, 4 + y * 3.2, 4, 1.3, 1.3, 30, y % 2 ? '#3f7fb0' : '#5b9ac8'));
-        items.push(b(-32, 2.4, 2, 4, 4.8, 6, '#39434f'), b(-32, 5.2, 2, 2.6, 0.8, 2.6, '#5b6672'));
-        // drone bay on the right wall
-        for (let y = 0; y < 4; y++) items.push(b(32.6, 2.6 + y * 3.6, 6, 4, 0.3, 22, '#39434f'));
-        for (const z of [-5, 6, 17]) items.push(b(32.6, 7.4, z, 4, 14.8, 0.4, '#2c3540'));
-        items.push(b(27, 0.22, 6, 0.5, 0.04, 24, '#e2b93b'));
-        return items;
-    }, []);
-    const leds = useMemo(() => {
-        const random = mulberry32(43);
-        const items: Placement[] = [];
-        for (const side of [-1, 1]) for (let r = 0; r < 4; r++) for (let k = 0; k < 3; k++) for (let y = 0; y < 8; y++) {
-            if (random() > 0.72) continue;
-            const tone = armed ? (random() > 0.3 ? '#d8482e' : '#d89050') : random() > 0.25 ? '#3fb088' : '#3f9fd0';
-            items.push(b(side * (11 + r * 5.6), 1.2 + y * 1.2, -19 + k * 5.4 + 2.36, 2.3, 0.14, 0.08, tone));
-        }
-        for(const x of [-18,18]) for(let j=0;j<4;j++)
-            items.push(b(x,12.81,-18+j*4.9,19,.18,.18,armed?'#ee8e6e':'#8bddef'));
-        // floor guides to the core
-        items.push(b(-2.6, 0.24, 6, 0.2, 0.05, 30, '#3f9fd0'), b(2.6, 0.24, 6, 0.2, 0.05, 30, '#3f9fd0'));
-        return items;
-    }, [armed]);
-    const drones = useMemo(() => {
-        const items: Placement[] = [];
-        const eyes: Placement[] = [];
-        for (let y = 0; y < 4; y++) for (let k = 0; k < 9; k++) {
-            const z = -3 + k * 2.3;
-            items.push(b(32.2, 3.2 + y * 3.6, z, 1.9, 0.5, 1.5, '#1c2128'), b(32.2, 3.5 + y * 3.6, z, 2.6, 0.08, 0.3, '#59626e'));
-            eyes.push(b(31.2, 3.2 + y * 3.6, z, 0.08, 0.16, 0.5, armed ? '#ff4030' : '#59626e'));
-        }
-        return { items, eyes };
-    }, [armed]);
-    return (
-        <group>
-            <RoomShell width={70} depth={44} height={26} floor="#28303c" wall="#2f3947" ceiling="#151a21" trim="#465468" />
-            <InstancedBoxes shadow metal={0.4} items={racks} />
-            <GlowBoxes items={leds} boost={1} />
-            <group ref={signal}><GlowBoxes items={pulses} boost={2.2} /></group>
-            {ending !== 'flash-war' && ending !== 'paperclip' && <InstancedBoxes metal={0.5} items={drones.items} />}
-            {ending !== 'flash-war' && ending !== 'paperclip' && <GlowBoxes items={drones.eyes} boost={armed ? 1.6 : 0.8} />}
-            <mesh position={[-33, 5.2, 5.4]} rotation={[0, Math.PI / 2, 0]}>
-                <torusGeometry args={[1.5, 0.22, 8, 24]} />
-                <meshStandardMaterial color="#c8432a" roughness={0.5} metalness={0.3} />
-            </mesh>
-            <Core mood={mood} />
-            {mood!=='dark' && <ServiceOrbits alarm={armed} still={still}/>}
-            <DataPortals alert={armed}/>
-            <Sign text="NORTHGATE · CORE 1" at={[0, 23, -21.6]} width={14} height={1.2} color="#9fdcff" />
-            <Crowd spots={[{ at: [-22, 0, -4], count: 1, spread: 0.4, facing: -1.2 }, { at: [22, 0, 12], count: 2, spread: 3, facing: 1.4 }]} palette={armed ? ['#4d5a3c', '#5a6648'] : ['#d8dde2', '#3d5a80']} seed={47} scale={6} />
-            <pointLight position={[0, 21, 14]} intensity={armed ? 110 : 170} distance={90} decay={1.4} color={armed ? '#ff9a80' : '#dbe8ff'} />
-            <pointLight position={[-24, 14, 2]} intensity={armed ? 40 : 90} distance={50} decay={1.4} color="#bcd8ff" />
-            <pointLight position={[24, 14, 6]} intensity={armed ? 160 : 90} distance={50} decay={1.4} color={armed ? '#ff5040' : '#cfe0ff'} />
-            <hemisphereLight args={armed ? ['#e0a898', '#2c343e', 0.6] : ['#b4c8e4', '#2c343e', 0.7]} />
         </group>
     );
 }

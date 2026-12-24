@@ -97,21 +97,21 @@ const Munich1923 = lazy(() => weimar().then(m => ({ default: m.Munich1923 })));
 const WeimarRoom = lazy(() => weimar().then(m => ({ default: m.WeimarRoom })));
 
 const future = () => import('./future');
-const Council3000 = lazy(() => future().then(m => ({ default: m.Council3000 })));
+const Council3000 = lazy(() => import('./future/Council').then(m => ({ default: m.Council3000 })));
 const Earth2100 = lazy(() => future().then(m => ({ default: m.Earth2100 })));
 const Mars2150 = lazy(() => future().then(m => ({ default: m.Mars2150 })));
-const Space2200 = lazy(() => future().then(m => ({ default: m.Space2200 })));
+const Space2200 = lazy(() => import('./future/Swarm').then(m => ({ default: m.Space2200 })));
 
 const helix = () => import('./helix');
 const Capital = lazy(() => helix().then(m => ({ default: m.Capital })));
-const ControlRoom = lazy(() => helix().then(m => ({ default: m.ControlRoom })));
-const DataHall = lazy(() => helix().then(m => ({ default: m.DataHall })));
+const ControlRoom = lazy(() => import('./helix/ControlRoom').then(m => ({ default: m.ControlRoom })));
+const DataHall = lazy(() => import('./helix/DataHall').then(m => ({ default: m.DataHall })));
 const HelixCampus = lazy(() => helix().then(m => ({ default: m.HelixCampus })));
 
 const pandemic = () => import('./pandemic');
 const CovidCity = lazy(() => pandemic().then(m => ({ default: m.CovidCity })));
-const VaccinePlant = lazy(() => pandemic().then(m => ({ default: m.VaccinePlant })));
-const WuhanHospital = lazy(() => pandemic().then(m => ({ default: m.WuhanHospital })));
+const VaccinePlant = lazy(() => import('./pandemic/Plant').then(m => ({ default: m.VaccinePlant })));
+const WuhanHospital = lazy(() => import('./pandemic/Wuhan').then(m => ({ default: m.WuhanHospital })));
 const IntensiveCare = lazy(() => import('./pandemic/IntensiveCare').then(m => ({ default: m.IntensiveCare })));
 
 const coldwar = () => import('./coldwar');
