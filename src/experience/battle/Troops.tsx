@@ -91,7 +91,7 @@ function muster(config: BattleConfig, sim: BattleState, compact: boolean) {
         for (let n = 0; n < count('archer'); n++) for (let k = 0; k < (modern && !compact ? 2 : 1); k++) add('archer', n, k, kit.shooters[n % kit.shooters.length]);
         if (!armour) {
             const riders = count('cavalry');
-            for (let n = 0; n < riders + EXTRA / 2; n++) add('cavalry', n, 0, kit.rider, n % 7 === 3 ? 'horse-light' : n % 11 === 5 ? 'horse-grey' : kit.horse);
+            for (let n = 0; n < riders + EXTRA / 2; n++) add('cavalry', n, 0, kit.rider, n % 7 === 3 ? 'horse-light' : n % 11 === 5 && config.era !== 'musket' ? 'horse-grey' : kit.horse);
         }
     }
     return { men, horses, posts };
@@ -183,6 +183,12 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                     l.since = now - u.deadT;
                 }
                 l.rate = 1;
+                if (down) {
+                    // a horse is long: it leaves the picture sooner than a man would
+                    const ex = m.x - down.x, ez = m.z - down.z, along = ex * down.dx + ez * down.dz;
+                    mount.hidden = ex * ex + ez * ez < 34 || along > 0 && along < down.reach - 1 && Math.abs(ex * down.dz - ez * down.dx) < 2;
+                    l.hidden = mount.hidden && !dead;
+                }
                 continue;
             }
 

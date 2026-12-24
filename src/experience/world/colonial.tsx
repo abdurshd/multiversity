@@ -281,6 +281,7 @@ export function YorktownField() {
     const ending = useExperience(s => s.ending?.id);
     const mode = lost || ending === 'british-victory-yorktown' ? 'defeat'
         : french || ending === 'french-america' ? 'french' : alone ? 'alone' : 'allied';
+    const fighting = useExperience(s => s.phase === 'battle');
     const aftermath = beat === 'surrender' || beat === 'surrender-alone' || beat === 'french-victory'
         || beat === 'yorktown-defeat' || beat === 'ending';
     return (
@@ -290,7 +291,7 @@ export function YorktownField() {
             <SiegeWorks />
             <River at={[0, 0.53, -119]} width={540} depth={49} />
             <Fleet mode={mode} />
-            {!aftermath && <Actor role={french ? 'french' : 'washington'} at={[-22, 0, 24]} yaw={2.44} gesture="offer" />}
+            {!aftermath && !fighting && <Actor role={french ? 'french' : 'washington'} at={[-22, 0, 24]} yaw={2.44} gesture="offer" />}
             <RailFence sturdy from={[-88, 22]} to={[-47, 59]} />
             <RailFence sturdy from={[41, 13]} to={[92, 51]} />
             <RailFence sturdy from={[-90, -25]} to={[-51, -12]} />
@@ -504,6 +505,7 @@ function StoneHouse({ position }: { position: [number, number, number] }) {
 export function PhiladelphiaWinter() {
     const beat = useExperience(s => s.beatId);
     const ending = useExperience(s => s.ending?.id);
+    const fighting = useExperience(s => s.phase === 'battle');
     const captured = beat === 'captured' || ending === 'british-victory';
     return (
         <group>
@@ -521,7 +523,7 @@ export function PhiladelphiaWinter() {
             <Grove at={[0, 0, -91]} count={27} span={[108, 19]} snowy seed={61} />
             <Grove at={[-69, 0, -21]} count={27} span={[24, 104]} snowy seed={11} />
             <Grove at={[69, 0, -25]} count={24} span={[26, 101]} snowy seed={53} />
-            {captured ? <Capture /> : <Actor role="washington" at={[-23, 0, 24]} yaw={2.58} gesture="offer" />}
+            {captured ? <Capture /> : !fighting && <Actor role="washington" at={[-23, 0, 24]} yaw={2.58} gesture="offer" />}
             {beat === 'ending' && <EndingFrame scene="prisoner" />}
             <Snowfall center={-34} count={900} />
         </group>

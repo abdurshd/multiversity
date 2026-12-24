@@ -319,7 +319,7 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
                 _dummy.quaternion.setFromUnitVectors(UP, _dir);
                 _dummy.scale.setScalar(1);
                 _dummy.updateMatrix();
-                if (modern) _dummy.matrix.scale(_dir.set(1.3, 26, 1.3));
+                if (modern) _dummy.matrix.scale(sim.leader ? _dir.set(.45, 15, .45) : _dir.set(1.3, 26, 1.3));
                 mesh.setMatrixAt(idx, _dummy.matrix);
                 if (pr.kind === 'fire-arrow') fireI++; else arrowI++;
             }
@@ -357,7 +357,7 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
             <instancedMesh ref={stonesRef} args={[undefined, undefined, MAX_PROJECTILES]} frustumCulled={false}>
                 {config.era === 'musket' || config.era === 'modern' || config.era === 'ww2' ? (
                     <>
-                        <sphereGeometry args={[0.5, 10, 8]} />
+                        <sphereGeometry args={[0.3, 10, 8]} />
                         <meshStandardMaterial color="#26282c" roughness={0.45} metalness={0.7} />
                     </>
                 ) : (
@@ -375,10 +375,7 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
             {config.era === 'ww2' && <StrikeFlyover sim={sim} />}
 
             {/* siege engines behind the player line */}
-            {config.id !== 'omaha' && positions.map((position, i) => {
-                const Battery = modern ? FieldGun : firearms ? Cannon : Catapult;
-                return <Battery key={i} sim={sim} position={position} heading={heading} delay={i * 0.13} />;
-            })}
+            {config.id !== 'omaha' && <Batteries sim={sim} positions={positions} heading={heading} />}
             <FieldObjective field={deployment} />
             {!compact && !modern && <>
                 <Colours sim={sim} side="player" color={colors.player} lane={0.62} />
@@ -537,8 +534,6 @@ function StrikeFlyover({ sim }: { sim: BattleState }) {
     );
 }
 
-type BatteryProps = { position: [number, number, number]; sim: BattleState; heading: number; delay: number };
-
 const metal = paintedMetal();
 const bronze = new THREE.MeshStandardMaterial({ color: '#a67c3f', roughness: .32, metalness: .85 });
 const smoothbore = { carriage: buildCarriage(), barrel: buildBarrel() };
@@ -550,74 +545,54 @@ function quickGun(paint: string) {
     return gun;
 }
 
-/** Two or three gunners serve each piece. */
-function Gunners({ sim, spots }: { sim: BattleState; spots: [number, number, number][] }) {
-    const { config } = sim;
-    const kind = config.era === undefined || config.era === 'medieval' ? 'timurid-man' : isModernEra(config) ? config.id === 'mars' ? 'spacesuit-armed' : HELMETS[config.player.helmet ?? 'm1']
-        : ['antietam', 'gettysburg'].includes(config.id) ? 'civilwar' : 'colonial-worker';
-    const crew = useMemo(() => spots.map(([x, z, facing], i): Member => (
-        { kind, position: [x, 0, z], facing, clip: (['look', 'crouch', 'wait'] as const)[i % 3], tint: config.player.color, phase: i * 1.7 })), [spots, kind, config]);
-    return <Crowd members={crew} metre={FIELD_METRE} />;
-}
-
-function salvoTime(sim: BattleState, delay: number) {
-    return (sim.strikeTarget?.t ?? -1) - delay;
-}
-
 const GUN_CREW: [number, number, number][] = [[1.7, -.6, -1.4], [-1.8, 1.4, 2.2], [2.1, 3.2, 3]];
 const THROWER_CREW: [number, number, number][] = [[2.6, 2.4, -2.2], [-2.7, 1.6, 1.8], [2.8, -1.6, -1.2]];
+const seat = new THREE.Object3D(), pivot = new THREE.Object3D(), whole = new THREE.Matrix4();
+seat.rotation.order = 'YXZ';
 
-/** Smoothbore field gun: the barrel jumps back when it fires. */
-function Cannon({ position, sim, heading, delay }: BatteryProps) {
-    const barrel = useRef<THREE.Mesh>(null!);
+/** The guns or stone throwers behind the player's line, each served by three men: one draw call for the carriages, one for what recoils. */
+function Batteries({ sim, positions, heading }: { sim: BattleState; positions: [number, number, number][]; heading: number }) {
+    const { config } = sim, modern = isModernEra(config), firearms = usesFirearms(config);
+    const base = useRef<THREE.InstancedMesh>(null), moving = useRef<THREE.InstancedMesh>(null);
+    const [frame, part, skin] = modern ? [quickGun(config.player.color).carriage, quickGun(config.player.color).barrel, metal]
+        : firearms ? [smoothbore.carriage, smoothbore.barrel, bronze] : [thrower.frame, thrower.arm, metal];
+    const size = MACHINE_METRE * (firearms ? 1.15 : 1.35);
+    const crew = useMemo(() => {
+        const kind = !firearms ? 'timurid-man' : config.orders === 'future' ? 'spacesuit-armed' : modern ? HELMETS[config.player.helmet ?? 'm1']
+            : ['antietam', 'gettysburg'].includes(config.id) ? 'civilwar' : 'colonial-worker';
+        return positions.flatMap(([px, py, pz], n) => (firearms ? GUN_CREW : THROWER_CREW).map(([x, z, facing], i): Member => ({
+            kind, position: [px + Math.cos(heading) * x + Math.sin(heading) * z, py, pz - Math.sin(heading) * x + Math.cos(heading) * z], facing: facing + heading,
+            clip: (['look', 'crouch', 'wait'] as const)[(i + n) % 3], tint: config.player.color, phase: i * 1.7 + n * .9,
+        })));
+    }, [positions, heading, firearms, modern, config]);
     useFrame(() => {
-        const t = salvoTime(sim, delay);
-        barrel.current.position.z = t < 0 ? 0 : -(t < 0.14 ? t * 3 : Math.max(0, 0.42 - (t - 0.14) * 0.7));
+        const under = base.current, over = moving.current;
+        if (!under || !over) return;
+        positions.forEach((position, i) => {
+            const t = config.era === 'ww2' ? -1 : (sim.strikeTarget?.t ?? -1) - i * .13;
+            seat.position.set(...position);
+            seat.rotation.set(0, heading, 0);
+            seat.scale.setScalar(size);
+            seat.updateMatrix();
+            under.setMatrixAt(i, seat.matrix);
+            if (firearms) {
+                // the barrel jumps back when it fires, and is run out again
+                const back = t < 0 ? 0 : modern ? t < .12 ? t * 5 : Math.max(0, .6 - (t - .12) * 1.2) : t < .14 ? t * 3 : Math.max(0, .42 - (t - .14) * .7);
+                pivot.position.set(0, 1.02, (modern ? .1 : .3) - back);
+                pivot.rotation.set(modern ? -.09 : -.06, 0, 0);
+            } else {
+                // cocked low at the back, thrown up against the crossbar, then wound down again
+                pivot.position.set(0, 1.72, .3);
+                pivot.rotation.set(t < 0 ? -.35 : t < .18 ? -.35 + t * 9.2 : Math.max(-.35, 1.3 - (t - .18) * .7), 0, 0);
+            }
+            pivot.updateMatrix();
+            over.setMatrixAt(i, whole.multiplyMatrices(seat.matrix, pivot.matrix));
+        });
+        under.instanceMatrix.needsUpdate = over.instanceMatrix.needsUpdate = true;
     });
-    return (
-        <group position={position} rotation-y={heading}>
-            <group scale={MACHINE_METRE * 1.15}>
-                <mesh geometry={smoothbore.carriage} material={metal} dispose={null} castShadow receiveShadow />
-                <group position={[0, 1.02, .3]} rotation-x={-.06}><mesh ref={barrel} geometry={smoothbore.barrel} material={bronze} dispose={null} castShadow /></group>
-            </group>
-            <Gunners sim={sim} spots={GUN_CREW} />
-        </group>
-    );
-}
-
-/** Quick-firing field gun (the French 75 or British 18-pounder) behind its shield. */
-function FieldGun({ position, sim, heading, delay }: BatteryProps) {
-    const barrel = useRef<THREE.Mesh>(null!);
-    const gun = quickGun(sim.config.player.color);
-    useFrame(() => {
-        const t = sim.config.era === 'ww2' ? -1 : salvoTime(sim, delay);
-        barrel.current.position.z = t < 0 ? 0 : -(t < 0.12 ? t * 5 : Math.max(0, 0.6 - (t - 0.12) * 1.2));
-    });
-    return (
-        <group position={position} rotation-y={heading}>
-            <group scale={MACHINE_METRE * 1.15}>
-                <mesh geometry={gun.carriage} material={metal} dispose={null} castShadow receiveShadow />
-                <group position={[0, 1.02, .1]} rotation-x={-.09}><mesh ref={barrel} geometry={gun.barrel} material={metal} dispose={null} castShadow /></group>
-            </group>
-            <Gunners sim={sim} spots={GUN_CREW} />
-        </group>
-    );
-}
-
-function Catapult({ position, sim, heading, delay }: BatteryProps) {
-    const arm = useRef<THREE.Mesh>(null!);
-    useFrame(() => {
-        const t = salvoTime(sim, delay);
-        // cocked low at the back, thrown up against the crossbar, then wound down again
-        arm.current.rotation.x = t < 0 ? -.35 : t < 0.18 ? -.35 + t * 9.2 : Math.max(-.35, 1.3 - (t - 0.18) * 0.7);
-    });
-    return (
-        <group position={position} rotation-y={heading}>
-            <group scale={MACHINE_METRE * 1.35}>
-                <mesh geometry={thrower.frame} material={metal} dispose={null} castShadow receiveShadow />
-                <mesh ref={arm} position={[0, 1.72, .3]} geometry={thrower.arm} material={metal} dispose={null} castShadow />
-            </group>
-            <Gunners sim={sim} spots={THROWER_CREW} />
-        </group>
-    );
+    return <>
+        <instancedMesh ref={base} args={[frame, metal, positions.length]} dispose={null} frustumCulled={false} castShadow receiveShadow />
+        <instancedMesh ref={moving} args={[part, skin, positions.length]} dispose={null} frustumCulled={false} castShadow />
+        <Crowd members={crew} metre={FIELD_METRE} />
+    </>;
 }

@@ -55,7 +55,7 @@ function works(id: string, field: BattleDeployment) {
     const coast = id === 'omaha';
     const desert = id === 'alamein' || id === 'mars';
     const winter = id === 'chosin' || id === 'philadelphia-raid';
-    const rubble = ['odeon', 'sa', 'bendler', 'bastille', 'convoy', 'coup', 'philadelphia-raid'].includes(id);
+    const rubble = ['odeon', 'sa', 'bendler', 'bastille', 'convoy', 'coup'].includes(id);
     if (coast) {
         for (let i = 0; i < 980; i++) {
             const x = rand() * 212 - 106, z = -17 + Math.sin(x * .08) * 4 + rand() * 7;
@@ -90,15 +90,23 @@ function works(id: string, field: BattleDeployment) {
                 b(x + Math.sin(a)*2,2,z + Math.cos(a)*2,.41,4.7,.41,shadow,[.36,a,0]));
         }
     }
-    if (rubble) for (const side of [-1,1]) {
-        for (let j = 0; j < 5; j++) {
-            const cx = side * (19 + rand() * 14), cz = field.objective.at[1] + (j-2) * 15;
-            for (let i = 0; i < 35; i++) {
-                const x = cx + rand()*9, z = cz + rand()*5;
-                (i % 3 ? pieces : rocks).push(b(x,y(x,z)+rand()*.45,z,1.2,.72,.74,i % 2 ? '#8b6550' : '#9a9186',[rand(),rand(),rand()]));
-            }
-            if (id==='bastille') for (let i=0;i<5;i++) pieces.push(b(cx+i*1.6,1.8,cz,1.45,3.8,.46,earth,[.32,0,-.2]));
+    // broken paving beside the fight, low enough to step over
+    if (rubble && id !== 'convoy') for (const side of [-1,1]) for (let j = 0; j < 4; j++) {
+        const cx = side * (20 + rand() * 14), cz = field.objective.at[1] + (j-1.5) * 17;
+        for (let i = 0; i < 26; i++) {
+            const far = rand() * rand() * 4.4, turn = rand() * 6.3, x = cx + Math.cos(turn) * far, z = cz + Math.sin(turn) * far * .7, s = .22 + rand() * .42;
+            rocks.push(b(x, y(x,z) + Math.max(0, .5 - far * .16) * rand(), z, s * 1.5, s, s * 1.2, ['#8b7566','#9a9186','#84796c'][i % 3], [rand(),rand()*6,rand()]));
         }
+        if (id==='bastille') for (let i=0;i<5;i++) pieces.push(b(cx+i*1.6,1.8,cz,1.45,3.8,.46,earth,[.32,0,-.2]));
+    }
+    // sandbags in front of those who hold the ground
+    const bags: Partial<Record<string, [number, number, number][]>> = {
+        odeon: [[-13, -15.5, 11], [13, -15.5, 11]], sa: [[-20, -38, 15], [20, -38, 15], [-42, -40, 10], [42, -40, 10]],
+        bendler: [[-15, -43, 14], [15, -43, 14]], convoy: [[-13, -42, 11], [13, -42, 11]],
+    };
+    for (const [cx, cz, long] of bags[id] ?? []) for (let row = 0; row < 3; row++) for (let deep = 0; deep < 2 - (row >> 1); deep++) for (let i = 0; i < long; i++) {
+        const along = (i - (long - 1) / 2 + (row % 2) * .5) * 1.12, x = cx + along, z = cz - deep * .8 - (along * along) * .012 * Math.sign(cz > -30 ? -1 : 1) + (rand() - .5) * .14;
+        rocks.push(b(x, y(x,z) + .26 + row * .4, z, 1.02, .5, .8, ['#a8976f','#9c8a62','#b3a37c'][(i + row) % 3], [(rand()-.5)*.12, (rand()-.5)*.25, (rand()-.5)*.1]));
     }
     if (!coast && !rubble && id !== 'gettysburg') {
         for (let i=0;i<400;i++) {
@@ -206,6 +214,8 @@ function Salvos({ sim }: { sim: BattleState }) {
     useFrame(() => {
         const lines = trails.current;
         if (!lines) return;
+        // seen from among the men they would be planks in the air
+        lines.visible = !sim.leader;
         const t = sim.time;
         const fronts = useBattleHud.getState().lines;
         if (!fronts || sim.outcome) {

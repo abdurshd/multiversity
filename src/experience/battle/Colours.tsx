@@ -142,8 +142,10 @@ export function Colours({ sim, side, color, lane }: { sim: BattleState; side: Ba
         group.rotation.set(c.lean + c.lie * 1.44, u.heading, 0, 'YXZ');
         // the wind crosses the field, whichever way the bearer looks
         if (cloth.current) cloth.current.rotation.y = -u.heading * (1 - c.lie) + .5 + Math.sin(t * .6) * .16;
-        // on the ground the cloth never hangs before the lens
-        if (cloth.current) cloth.current.visible = !sim.leader || Math.hypot(camera.position.x - group.position.x, camera.position.z - group.position.z) > 11;
+        // on the ground neither cloth nor pole stands before the lens
+        const near = sim.leader ? Math.hypot(camera.position.x - group.position.x, camera.position.z - group.position.z) : 99;
+        if (cloth.current) cloth.current.visible = near > 11;
+        group.visible = near > 7;
         if (down) return;
         const x = u.x - Math.sin(u.heading) * .5, z = u.z - Math.cos(u.heading) * .5, ease = c.set ? 1 - Math.exp(-dt * 6) : 1;
         c.set = true;
@@ -152,8 +154,8 @@ export function Colours({ sim, side, color, lane }: { sim: BattleState; side: Ba
         group.position.y = sim.deployment?.elevation?.(group.position.x, group.position.z) ?? 0;
     });
     return <group ref={stand} visible={false}>
-        <mesh geometry={pole} castShadow><meshStandardMaterial vertexColors roughness={.7} /></mesh>
-        <mesh ref={cloth} geometry={sheet} position-y={HIGH - DEEP / 2 - .2} castShadow>
+        <mesh geometry={pole}><meshStandardMaterial vertexColors roughness={.7} /></mesh>
+        <mesh ref={cloth} geometry={sheet} position-y={HIGH - DEEP / 2 - .2}>
             <meshStandardMaterial map={map} roughness={.85} side={THREE.DoubleSide} />
         </mesh>
     </group>;

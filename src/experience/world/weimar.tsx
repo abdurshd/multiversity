@@ -428,6 +428,8 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
                     <planeGeometry args={[150, 150]} />
                     <meshStandardMaterial map={pavingTexture([30, 30])} color="#b3b1a8" roughness={0.95} />
                 </mesh>
+                <Surface at={[0, 0.045, 6]} size={[150, 22]} kind="setts" tile={6} />
+                <Surface at={[0, 0.05, 40]} size={[20, 48]} kind="setts" tile={6} />
                 <Bendlerblock />
                 <Lamps points={lamps} height={8} />
                 {id !== 'bendler-battle' && id !== 'war-years' && <Crowd spots={[{ at: [-12, 0, -40], count: 14, spread: 10, facing: 0 }, { at: [14, 0, -36], count: 14, spread: 10, facing: 0 }]}
