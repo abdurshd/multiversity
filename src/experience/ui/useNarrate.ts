@@ -3,8 +3,18 @@ import { useTranslation } from 'react-i18next';
 import { useExperience } from '../store';
 import { sound } from '../audio/sound';
 import { voice, type Spoken } from '../audio/voice';
+import { speech } from '../audio/speech';
 
 const subscribeMuted = (notify:()=>void) => sound.subscribe(notify);
+
+/** A line names its speaker by id or by the name shown on screen. */
+function characterOf(speaker: string | undefined): string | null {
+    if (!speaker) return null;
+    const characters = useExperience.getState().script?.characters ?? {};
+    if (characters[speaker]) return speaker;
+    const known = Object.values(characters).find(c => c.name === speaker);
+    return known?.id ?? (/^[a-z][a-z0-9-]*$/.test(speaker) ? speaker : null);
+}
 
 /**
  * Speaks `text` whenever it changes and stops when the caller unmounts.
@@ -18,6 +28,9 @@ export function useNarrate(text: string | null | undefined, speaker?: string, on
     const callback = useRef(onSpoken);
     callback.current = onSpoken;
     const [state, setState] = useState<Spoken | 'speaking'>('silent');
+
+    // the figure who says this line moves its lips, with or without sound; the narrator is nobody on the stage
+    useEffect(() => text ? speech.say(characterOf(speaker), text, !muted) : undefined, [text, speaker, muted]);
 
     useEffect(() => {
         if (!text || !chapterId || muted) return;

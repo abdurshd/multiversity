@@ -467,14 +467,14 @@ def box(piece, centre, half, weights, axes=None):
     return grid(piece, rows, [weights] * (n * len(rows)), uvscale=(1, 1))
 
 
-def glasses(body, style='round'):
+def glasses(body, style='round', material=None):
     j = body.j
     e = (j['Bip01 LEye'] + j['Bip01 REye']) / 2
     half = abs(j['Bip01 LEye'][0] - j['Bip01 REye'][0]) / 2
     rx, rz = {'round': (.0205, .0205), 'oval': (.0235, .0165), 'square': (.026, .0185), 'pince-nez': (.019, .018)}[style]
     y = e[1] - .024
     w = {'Bip01 Head': 1.0}
-    p = Piece('gold' if style in ('round', 'pince-nez') else 'leather')
+    p = Piece(material or ('gold' if style in ('round', 'pince-nez') else 'leather'))
     a = np.linspace(0, 2 * math.pi, 23)
     for s in (-1, 1):
         k = 1 if style != 'square' else (1.12 - .12 * np.abs(np.sin(2 * a)) * -1)

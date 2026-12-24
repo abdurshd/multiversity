@@ -26,6 +26,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 TORSO = ('Spine', 'Clavicle', 'Neck', 'Pelvis')
 ARM = ('UpperArm', 'Forearm')
 FACE = ('Eye', 'Mouth', 'Lip', 'Cheek', 'Nose', 'Masseter', 'Caninus', 'brow', 'Tongue')
+# what src/experience/people/face.ts moves. A crowd only blinks and speaks.
+LIVELY = tuple(f'Bip01 {s}{b}' for b in ('Eye', 'EyeBlinkTop', 'EyeBlinkBottom', 'InnerEyebrow', 'OuterEyebrow', 'MouthCorner') for s in 'LR') + ('Bip01 MUpperLip', 'Bip01 MBottomLip')
+BLINKS = ('Bip01 LEyeBlinkTop', 'Bip01 REyeBlinkTop')
 
 
 def rgb(h):
@@ -504,31 +507,56 @@ class Person:
         self.pieces.append(G.grid(G.Piece(material), rows, [{'Bip01 Spine2': .8, 'Bip01 Neck': .2}] * (36 * 9), uvscale=(8, 2)))
 
     # ── hair ──
-    def scalp(self, material, offset=.012, low=.0, face=.055, wave=.0, length=.0):
-        """A layer of hair or a powdered wig grown from the skull, cut along a hairline."""
+    def scalp(self, material, offset=.012, low=.0, face=.055, wave=.0, length=.0, part=None):
+        """A layer of hair or a powdered wig grown from the skull, cut along a hairline.
+        Hair is combed back from the forehead, thins towards its edge and is drawn in strands on the skin there.
+        part puts a side parting that far from the middle."""
         b = self.body
+        rng = np.random.default_rng(11)
+        bumps = rng.random((3, 6)) * 2 * math.pi
+        wig = offset > .0105
 
-        def cut(c):
-            back = np.clip((c[:, 1] - (b.skull_y - b.skull[1] * .55)) / .05, 0, 1)
-            side = np.clip((np.abs(c[:, 0]) - .045) / .03, 0, 1)
-            line = b.eye + face + side * .012 - back * (face - low) - .05 * np.clip((c[:, 1] - b.skull_y) / .06, 0, 1)
-            return c[:, 2] - line
+        def line(c):
+            back = np.clip((c[..., 1] - (b.skull_y - b.skull[1] * .55)) / .05, 0, 1)
+            x = np.abs(c[..., 0])
+            side = np.clip((x - .045) / .03, 0, 1)
+            temple = 0 if wig else .007 * np.clip((x - .012) / .034, 0, 1) - .006 * np.clip((x - .05) / .02, 0, 1) + .0015 * np.sin(c[..., 0] * 310 + 1)
+            return c[..., 2] - (b.eye + face + side * .012 + temple - back * (face - low) - .05 * np.clip((c[..., 1] - b.skull_y) / .06, 0, 1))
         before = len(self.pieces)
-        self.shell(material, ('head',), offset, cut, relax=3, part='head')
+        self.shell(material, ('head',), offset, lambda c: line(c) + (0 if wig else .003), relax=3, part='head')
         p = self.pieces[before]
         v = np.array(p.v)
+        brow = np.array([0, -.995, .1])          # combed back: strands fan out from the forehead and meet at the nape
+        right = np.array([1.0, 0, 0])
+        up = np.cross(right, brow)
+        d = v - np.array([0, b.skull_y, b.eye + .02])
+        d /= np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-6)
+        turn, fall_ = np.arctan2(d @ right, d @ up), np.arccos(np.clip(d @ brow, -1, 1))
+        if len(v) and not wig:
+            edge = np.clip((line(v)) / .022, 0, 1)
+            locks = sum(np.sin(turn * n + fall_ * 3 + q) for n, q in zip((7, 11, 17, 23), bumps[0])) / 4
+            v += d * ((offset * .55 * locks + offset * .5) * edge - offset * 1.05 * (1 - edge) ** 1.5)[:, None]
+            if part is not None:
+                v -= d * (np.exp(-((v[:, 0] - part) / .0035) ** 2) * (v[:, 1] < b.skull_y + .03) * (v[:, 2] > b.eye + .05) * offset * .8)[:, None]
+                v += d * (np.exp(-((v[:, 0] - part + .02) / .016) ** 2) * (v[:, 1] < b.skull_y) * offset * .7 * edge)[:, None]
         if len(v) and wave:
-            d = v - np.array([0, b.skull_y, b.eye + .02])
-            d /= np.linalg.norm(d, axis=1, keepdims=True)
             v += d * (wave * np.sin(v[:, 2:3] * 150 + np.abs(v[:, :1]) * 60))
-            p.v = [tuple(x) for x in v]
         if len(v) and length:  # hair that falls to the collar at the back and sides
-            v = np.array(p.v)
             fall = np.clip((b.eye - .0 - v[:, 2]) / .04, 0, 1) * np.clip((v[:, 1] - b.skull_y + .02) / .04, 0, 1)
             v[:, 2] -= length * fall
             v[:, :2] *= (1 + .12 * fall)[:, None]
-            p.v = [tuple(x) for x in v]
-        p.uv = [[((p.v[i][0] + p.v[i][1]) * 9, p.v[i][2] * 7) for i in f] for f in p.f]
+        p.v = [tuple(x) for x in v]
+        p.uv = []
+        for f in p.f:
+            a = turn[list(f)] / (2 * math.pi)
+            a = np.where(a - a[0] > .5, a - 1, np.where(a - a[0] < -.5, a + 1, a))
+            p.uv.append([(x * 4, y * .5) for x, y in zip(a, fall_[list(f)])])
+        if not wig:  # the first strands on the skin
+            pos, nor, hit = self.maps['head']
+            s_ = self.hairline(5)
+            near = G.smooth(-.012, .006, line(pos) + .004 * s_) * (pos[..., 2] > b.eye - .05)
+            shade = rgb(self.colour(material))
+            self.paint('head', np.clip(near * (1.1 + .3 * s_) - .1, 0, 1) * .85, shade * np.clip(1 + .18 * s_, .5, 1.5)[..., None])
 
     def curls(self, material):
         """Side rolls and a tied queue for a powdered wig."""
@@ -548,7 +576,7 @@ class Person:
 
     def beard(self, color, length=.0, style='full', density=1.0):
         """Painted with strands and a soft edge. A longer beard also gets a body of hair below the chin.
-        style: full, chin (no moustache), goatee, moustache, walrus, whiskers, stubble"""
+        style: full, chin (no moustache), goatee, moustache, handlebar, walrus, whiskers, stubble"""
         j = self.joints
         pos, nor, hit = self.maps['head']
         x, y, z = np.abs(pos[..., 0]), pos[..., 1], pos[..., 2]
@@ -567,21 +595,31 @@ class Person:
         droop = S(half + .016, half + .006, x) * S(half - .012, half - .004, x) * S(mz - .022, mz - .01, z) * S(mz + .012, mz + .004, z)
         m = {
             'full': np.maximum(jaw, tash), 'chin': np.maximum(jaw * S(half - .002, half + .008, x), chin * S(mz - .012, mz - .02, z)),
-            'goatee': np.maximum(chin, tash), 'moustache': tash, 'walrus': np.maximum(tash, droop),
+            'goatee': np.maximum(chin, tash), 'moustache': tash, 'handlebar': tash, 'walrus': np.maximum(tash, droop),
             'whiskers': np.maximum(jaw * S(half + .004, half + .016, x), tash), 'stubble': np.maximum(jaw, tash) * .45,
         }[style] * skin
         s = self.hairline()
         a = np.clip(m * (1.25 + .28 * s) - .16, 0, 1) * density
         base = rgb(color)
         self.paint('head', a, base * np.clip(1 + .16 * s, .55, 1.5)[..., None])
-        if style in ('walrus', 'moustache', 'whiskers', 'full', 'goatee'):
+        if style in ('walrus', 'handlebar', 'moustache', 'whiskers', 'full', 'goatee'):
             def cut(c):
                 ax = np.abs(c[:, 0])
-                wide = half + (.016 if style == 'walrus' else .008)
+                wide = half + (.016 if style in ('walrus', 'handlebar') else .008)
                 lowest = mz + (.001 if style == 'walrus' else .004) - (.012 if style == 'walrus' else .004) * np.clip(ax / wide, 0, 1) ** 2
                 return np.minimum.reduce([(nose + .001 - c[:, 2]), (c[:, 2] - lowest), wide - ax, self.body.skull_y - .03 - c[:, 1]])
-            self.shell('beard', ('head',), .0065 if style == 'walrus' else .0035, cut, relax=1, part='head')
-            self.taper(self.pieces[-1])
+            self.shell('beard', ('head',), .005 if style in ('walrus', 'handlebar') else .0035, cut, relax=1, part='head')
+            p = self.pieces[-1]
+            self.taper(p)
+            # it hangs from the upper lip and never follows the jaw
+            p.w = [_sum([{(k if k != 'Bip01 MJaw' and 'Bottom' not in k and 'Tongue' not in k else 'Bip01 MUpperLip'): x} for k, x in w.items()]) for w in p.w]
+            v = np.array(p.v)
+            if len(v):
+                out = np.clip(np.abs(v[:, 0]) / (half + .012), 0, 1.2)
+                v[:, 1] -= (.003 if style in ('walrus', 'handlebar') else .0015) * np.clip(1 - out ** 2, 0, 1) * np.clip(np.abs(v[:, 0]) / .006, .35, 1)
+                if style == 'handlebar':  # the ends sweep up over the cheeks
+                    v[:, 2] += .005 * np.clip(out, 0, 1) ** 2.4 - .003 * np.exp(-((out - .45) / .25) ** 2)
+                p.v = [tuple(q) for q in v]
         if length:
             def cut(c):
                 ax = np.abs(c[:, 0])
@@ -664,7 +702,7 @@ class Person:
         else:
             out = out * (mean_t / np.maximum(np.median(out[core], 0), 1)) ** .75
         low = cv2.GaussianBlur(out, (0, 0), n / 9)
-        out = out / np.maximum(low, 1) * (low * .5 + mean_t * .5)  # lift painted studio shadows
+        out = out / np.maximum(low, 1) * (low * .24 + mean_t * .76)  # lift painted studio shadows
         a = cv2.GaussianBlur(alpha, (0, 0), 2)[..., None] * strength
         t = t * (1 - a) + np.clip(out, 0, 255) * a
         if tone:
@@ -675,6 +713,29 @@ class Person:
             b = self.tex['body', 'color'].astype(np.float32)
             s2 = cv2.GaussianBlur(self.skin(self.tex['body', 'color']).astype(np.float32), (0, 0), 2)[..., None] * self.mask(('hand', 'torso', 'arm'))[..., None]
             self.tex['body', 'color'] = np.clip(b * (1 + (gain - 1) * s2), 0, 255).astype(np.uint8)
+        self.tex['head', 'color'] = np.clip(t, 0, 255).astype(np.uint8)
+
+    def lids(self):
+        """Skin in the fold above the eyes, which only shows when the lids close. Painted there is deep shadow."""
+        pos, nor, hit = self.maps['head']
+        n = self.size
+        balls = np.zeros((n, n), np.uint8)
+        for i, f in enumerate(self.faces):
+            if self.part(i) == 'head' and all(self.dom[v] in ('Bip01 LEye', 'Bip01 REye') for v in f):
+                uv = np.stack([self.fuv[i][:, 0], 1 - self.fuv[i][:, 1]], 1) * n
+                cv2.fillPoly(balls, [np.round(uv * 8).astype(np.int32)], 1, shift=3)
+        t = self.tex['head', 'color'].astype(np.float32)
+        for side in 'LR':
+            e, cheek = self.joints[f'Bip01 {side}Eye'], self.joints[f'Bip01 {side}Cheek']
+            near = hit & (np.linalg.norm(pos - cheek, axis=2) < .014)
+            if not near.any():
+                continue
+            tone = np.median(t[near], 0) * (.8, .74, .72)
+            a = 1 - np.sqrt(((pos[..., 0] - e[0]) / .021) ** 2 + ((pos[..., 2] - e[2] - .0062) / .0068) ** 2)
+            a = np.clip(a / .45, 0, 1) * hit * (pos[..., 1] < e[1]) * (balls == 0)
+            a = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 1.2) * (balls == 0) * .72
+            a = a * np.clip((tone.mean() - t.mean(2)) / 26, 0, 1)
+            t = t * (1 - a[..., None]) + tone * a[..., None]
         self.tex['head', 'color'] = np.clip(t, 0, 255).astype(np.uint8)
 
     def reshape(self, width=1.0, jaw=1.0, length=1.0):
@@ -795,11 +856,12 @@ class Person:
         obj.parent = self.arm
         obj.matrix_parent_inverse = self.obj.matrix_parent_inverse.copy()
         obj.matrix_basis = self.obj.matrix_basis.copy()
+        kept = BLINKS if self.spec.get('crowd') else LIVELY
         groups = {}
         for i, w in enumerate(weights):
             acc = {}
             for b, x in w.items():
-                if b != 'Bip01 MJaw' and any(k in b for k in FACE):
+                if b != 'Bip01 MJaw' and b not in kept and any(k in b for k in FACE):
                     b = 'Bip01 MJaw' if any(k in b for k in ('MouthBottom', 'MBottomLip', 'Tongue')) else 'Bip01 Head'
                 if any(b.endswith(k) for k in ('Finger02', 'Finger12', 'Finger22', 'Finger32', 'Finger42')):
                     b = b[:-1] + '1'
@@ -816,7 +878,7 @@ class Person:
         mod.object = self.arm
 
     def trim(self):
-        """The face is driven by the head and jaw only, so the spare bones can go."""
+        """Bones that move nothing can go: finger tips, and the parts of the face that attach() gave to head and jaw."""
         bpy.data.objects.remove(self.obj)
         bpy.context.view_layer.objects.active = self.arm
         bpy.ops.object.mode_set(mode='EDIT')
@@ -940,11 +1002,22 @@ def dress(p):
         for i in range(len(p.faces)):
             if p.part(i) == 'opacity':
                 p.drop[i] = True
+    shirt = None
+    if s.get('shirt'):  # the dark red shirt of Male_Adult_03 shows in the opening of his jacket
+        hsv = cv2.cvtColor(p.tex['body', 'color'], cv2.COLOR_RGB2HSV).astype(np.float32)
+        red = (hsv[..., 1] > 105) & ((hsv[..., 0] > 165) | (hsv[..., 0] < 5)) & p.mask(('torso',))
+        at = p.maps['body'][0]
+        red &= (np.abs(at[..., 0]) < .085) & (at[..., 1] < j['Bip01 Spine2'][1]) & (at[..., 2] > top)
+        shirt = cv2.GaussianBlur(cv2.morphologyEx(red.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 1)
+        light = p.tex['body', 'color'].astype(np.float32).mean(2)
+        light = np.clip(1 + (light / max(float(np.median(light[red])) if red.any() else 1, 1) - 1) * .22, .72, 1.12)
     for region, color in s.get('dye', {}).items():
         opts = {}
         if isinstance(color, (list, tuple)):
             color, opts = color
         p.dye(region.split('+'), color, **opts)
+    if shirt is not None:
+        p.paint('body', shirt, rgb(s['shirt']) * light[..., None])
     pos, nor, _ = p.maps['body']
     z = pos[..., 2]
     legs = p.mask(('calf', 'foot', 'thigh')).astype(np.float32)
@@ -1052,11 +1125,14 @@ def dress(p):
                 q.v = [(-x, 2 * cy - y, zz) for x, y, zz in q.v]
             p.pieces += ap
             p.pieces.append(G.ring(p.body, 'cloth2', top + .02, .03, .03, bulge=.002))
+    elif s.get('buttons'):  # a double-breasted jacket
+        p.buttons('gold', s['buttons'], s.get('rows', 3), top + .13, top - .0, offset=.002, r=.0085)
     if g not in ('robe', 'open-robe', 'dress') and s.get('stand'):
         p.collar('trim' if colour.get('trim') else 'cloth', .04, .006)
     if s.get('cravat'):
-        p.collar('linen', .05, .003)
-        p.bow('linen', .024 if s['cravat'] == 'bow' else .03, 0 if s['cravat'] == 'bow' else .1)
+        if s['cravat'] != 'bowtie':  # that one closes the shirt's own collar
+            p.collar('linen', .05, .003)
+        p.bow('tie' if 'tie' in colour else 'linen', .024 if s['cravat'] != True else .03, 0 if s['cravat'] != True else .1)
     if s.get('sashover'):
         p.pieces.append(G.ring(p.body, 'sash', top + .03, .075, .02, bulge=.01))
     if s.get('fur'):
@@ -1073,7 +1149,7 @@ def dress(p):
     if s.get('hat'):
         p.pieces += G.headwear(s['hat'], p.body)
     if s.get('glasses'):
-        p.pieces.append(G.glasses(p.body, s['glasses']))
+        p.pieces.append(G.glasses(p.body, s['glasses'], 'rim' if 'rim' in colour else None))
     if s.get('eyepatch'):
         p.pieces.append(G.eyepatch(p.body))
     if s.get('birthmark'):
@@ -1107,6 +1183,7 @@ def main():
             if spec.get('face'):
                 p.likeness(os.path.join(ROOT, 'public/images/chapters', spec['face']['image']), spec['face']['marks'],
                            spec['face'].get('strength', .8), spec['face'].get('tone'))
+            p.lids()
             if spec.get('head'):
                 p.reshape(**spec['head'])
             dress(p)

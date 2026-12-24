@@ -5,7 +5,7 @@ import {
     MeshBasicMaterial, PlaneGeometry, type BufferGeometry, type WebGLProgramParametersWithUniforms,
 } from 'three';
 import { softSprite } from '../world/textures';
-import { bakeFigure, useFigures, type Bake, type Figure } from './models';
+import { bakeFigure, isBeast, useFigures, type Bake, type Figure } from './models';
 import type { ClipName } from './clips';
 import { walker } from '../walk/walkState';
 import { useTier, type Tier } from '../look/tier';
@@ -65,6 +65,31 @@ const HEAD = /* glsl */`
     }
 `;
 
+/** Each member's own head and colouring, from one number: broad or long, fair or dark, brown or grey. Zero leaves the model as it is. */
+const KIN = /* glsl */`
+    attribute float crowdHead;
+    uniform vec3 crowdNeck;
+    varying vec4 vKin;
+    vec3 crowdShape(vec3 p) {
+        float s = crowdTime.z;
+        vKin = vec4(step(.001, s), fract(s * 17.31), fract(s * 29.77), fract(s * 43.13));
+        vec3 k = (fract(s * vec3(7.13, 11.71, 23.37)) - .5) * vec3(.15, .11, .12) * vKin.x;
+        return p + (p - crowdNeck) * k * crowdHead;
+    }
+`;
+const KIN_COLOUR = /* glsl */`
+    {
+        // the head has the upper right quarter of the picture, loose hair the lower left
+        float head = step(.5, vMapUv.x) * step(vMapUv.y, .5), locks = step(vMapUv.x, .5) * step(.5, vMapUv.y);
+        float light = dot(diffuseColor.rgb, vec3(.3, .55, .15));
+        float hair = max(locks, head * (1. - smoothstep(.05, .16, light))) * vKin.x;
+        float grey = smoothstep(.84, 1., vKin.w) * .8;
+        vec3 strand = diffuseColor.rgb * mix(vec3(.55), vec3(2.1, 1.65, 1.25), vKin.z * vKin.z);
+        diffuseColor.rgb = mix(diffuseColor.rgb, mix(strand, vec3(light * 1.5 + .1), grey), hair * .9);
+        diffuseColor.rgb *= mix(vec3(1.), mix(vec3(.74, .69, .65), vec3(1.1, 1.07, 1.06), vKin.y), head * (1. - hair) * vKin.x);
+    }
+`;
+
 /** Folds and a woollen grain for the sewn-on garments, which have no picture of their own. */
 const WEAVE = /* glsl */`
     varying vec3 vCrowdTint;
@@ -94,15 +119,17 @@ const WEAVE = /* glsl */`
 const clock = { value: 0 };
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boolean) {
+function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boolean, neck?: Vector3) {
     shader.uniforms.crowdBones = { value: bake.texture };
     shader.uniforms.crowdClock = clock;
     let vertex = shader.vertexShader.replace('#include <common>', `#include <common>\n${HEAD}\n${lit ? 'attribute vec2 uv1; attribute vec3 crowdTint; varying vec3 vCrowdTint; varying vec4 vCloth;' : ''}`);
     if (lit) {
+        shader.uniforms.crowdNeck = { value: neck };
+        vertex = vertex.replace('void main() {', `${KIN}\nvoid main() {`);
         vertex = vertex.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat4 crowdM = crowdSkin(); objectNormal = mat3(crowdM) * objectNormal;')
-            .replace('#include <begin_vertex>', 'vec3 transformed = (crowdM * vec4(position, 1.)).xyz; vCrowdTint = mix(vec3(1.), crowdTint, uv1.x); vCloth = vec4(position, step(.9, uv1.x));');
-        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n${WEAVE}`)
-            .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= vCrowdTint; float crowdFold = vCloth.w > .5 ? clothHeight(vCloth.xyz) : 0.; diffuseColor.rgb *= 1. + crowdFold * .13;')
+            .replace('#include <begin_vertex>', 'vec3 transformed = (crowdM * vec4(crowdShape(position), 1.)).xyz; vCrowdTint = mix(vec3(1.), crowdTint, uv1.x); vCloth = vec4(position, step(.9, uv1.x));');
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vKin;\n${WEAVE}`)
+            .replace('#include <color_fragment>', '#include <color_fragment>\n' + KIN_COLOUR + ' diffuseColor.rgb *= vCrowdTint; float crowdFold = vCloth.w > .5 ? clothHeight(vCloth.xyz) : 0.; diffuseColor.rgb *= 1. + crowdFold * .13;')
             .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n if (vCloth.w > .5) normal = clothNormal(normal, crowdFold);');
     } else {
         vertex = vertex.replace('#include <begin_vertex>', 'vec3 transformed = (crowdSkin() * vec4(position, 1.)).xyz;');
@@ -119,7 +146,7 @@ function build(bake: Bake, geometry: BufferGeometry, count: number) {
     shape.setAttribute('crowdTime', time);
     shape.setAttribute('crowdTint', tint);
     const material = bake.material.clone();
-    material.onBeforeCompile = shader => inject(shader, bake, true);
+    material.onBeforeCompile = shader => inject(shader, bake, true, geometry.userData.neck as Vector3);
     material.customProgramCacheKey = () => 'crowd';
     const mesh = new InstancedMesh(shape, material, count);
     mesh.instanceMatrix.setUsage(DynamicDrawUsage);
@@ -133,8 +160,17 @@ function build(bake: Bake, geometry: BufferGeometry, count: number) {
     return { mesh, clip, time, tint };
 }
 
+/** Kinds that come with more than one face. Members take turns, so that neighbours differ. */
+const TWINS: Record<string, readonly string[]> = Object.fromEntries([
+    'brodie', 'adrian', 'stahlhelm', 'soldier-1914', 'm1', 'pva', 'civilwar', 'greatcoat-1917', 'musketeer', 'grenadier', 'timurid-man', 'timurid-spear', 'timurid-woman', 'hanbok-man', 'hanbok-woman',
+].map(kind => [kind, [kind, `${kind}-b`]]));
+/** Scatters small whole numbers over 0 to 1. */
+const scatter = (n: number) => { const s = Math.sin(n * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); };
+
 interface Squad {
     bake: Bake;
+    /** Animals keep the coat they were given. */
+    beast: boolean;
     ids: number[];
     /** Finest shape first, as in the bake. */
     parts: ReturnType<typeof build>[];
@@ -210,7 +246,12 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
 }) {
     // callers often write the list inline: compare what it says, not which array it is
     const text = JSON.stringify(given);
-    const members = useMemo(() => JSON.parse(text) as Member[], [text]);
+    const members = useMemo(() => (JSON.parse(text) as Member[]).map((m, i) => {
+        const faces = TWINS[m.kind];
+        // someone who stands alone gets a face by his place
+        return faces ? { ...m, kind: faces[(i ? i + (i >> 1) + (i >> 3) : Math.floor(scatter(m.position[0] * 1.3 + m.position[2] * .7) * 9)) % faces.length] } : m;
+    }), [text]);
+    const kin = useMemo(() => members.map((m, i) => .02 + scatter(i * 1.7 + m.position[0] * .31 + m.position[2] * .17) * .97), [members]);
     const frozen = useMemo(still, []);
     const fine = FINE[useTier(s => s.tier)];
     const kinds = useMemo(() => [...new Set(members.map(m => `c-${m.kind}`))].sort(), [members]);
@@ -227,7 +268,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
             const ids = members.flatMap((m, i) => `c-${m.kind}` === kind ? [i] : []);
             const names = [...ids.map(i => members[i].clip ?? 'idle'), ...(extra ? extra.split(',') as ClipName[] : [])];
             const bake = bakeFigure(figure, names);
-            return [{ bake, ids, parts: bake.levels.map(shape => build(bake, shape, ids.length)) }];
+            return [{ bake, beast: isBeast(kind), ids, parts: bake.levels.map(shape => build(bake, shape, ids.length)) }];
         });
     }, [figures, kinds, members, extra]);
     useEffect(() => () => {
@@ -265,7 +306,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
         }
         if (!drive && !stirred && tick.current++ % 20) return;
         let steps = 0;
-        for (const { bake, ids, parts } of squads) {
+        for (const { bake, beast, ids, parts } of squads) {
             const parent = parts[0].mesh.parent;
             if (!parent) continue;
             const count = [0, 0, 0];
@@ -280,7 +321,8 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
                 const part = parts[level];
                 const slot = count[level]++;
                 turn.setFromEuler(angles.set(l.pitch, l.facing + ways[i * 3 + 2], 0));
-                matrix.compose(at, turn, scale.setScalar(l.size * metre));
+                const height = l.size * metre, girth = beast ? height : height * (.955 + kin[i] * .1);
+                matrix.compose(at, turn, scale.set(girth, height, girth));
                 part.mesh.setMatrixAt(slot, matrix);
                 if (!l.pitch) {
                     matrix.elements[13] += .025 * metre;
@@ -288,7 +330,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
                 }
                 const row = bake.clips[l.clip] ?? bake.clips.idle!;
                 part.clip.setXYZW(slot, row[0], row[1], row[2], 0);
-                part.time.setXYZ(slot, l.since, l.rate, 0);
+                part.time.setXYZ(slot, l.since, l.rate, beast ? 0 : kin[i]);
                 part.tint.setXYZ(slot, l.tint.r, l.tint.g, l.tint.b);
             }
             for (const [level, part] of parts.entries()) {

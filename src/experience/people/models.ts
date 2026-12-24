@@ -1,15 +1,16 @@
 import {
     AnimationMixer, CanvasTexture, DataTexture, DoubleSide, FloatType, LinearFilter, LinearMipmapLinearFilter, LoopOnce, Matrix4, Mesh, MeshStandardMaterial,
-    NearestFilter, NoColorSpace, RepeatWrapping, RGBAFormat, SkinnedMesh, Vector2, type BufferGeometry, type Object3D, type Texture,
+    Float32BufferAttribute, NearestFilter, NoColorSpace, RepeatWrapping, RGBAFormat, SkinnedMesh, SRGBColorSpace, Vector2, Vector3, type BufferGeometry, type Object3D, type Texture,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { useEffect, useState } from 'react';
-import { loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
+import { crowdFace } from './face';
+import { boneName, loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
 
 /** Women's models move with the female clips. Everything else uses the male set, which also has the drill. */
 const WOMEN = new Set(['marie-antoinette', 'josephine', 'c-court-lady', 'linmei', 'chen', 'rossi', 'anna', 'anna-gown', 'whitman', 'maya', 'rosa', 'ada', 'steward', 'tanaka', 'aura', 'envoy', 'captain', 'isaac-family', 'local-covid-hospital', 'witness-london-1940', 'witness-southwick-1944', 'witness-reykjavik-1986',
-    'c-timurid-woman', 'c-colonial-woman', 'c-victorian-woman', 'c-coat-woman', 'c-headscarf-woman', 'c-hanbok-woman', 'c-suit-woman', 'c-nurse', 'c-doctor-woman', 'c-future-woman',
+    'c-timurid-woman', 'c-timurid-woman-b', 'c-hanbok-woman-b', 'c-colonial-woman', 'c-victorian-woman', 'c-coat-woman', 'c-headscarf-woman', 'c-hanbok-woman', 'c-suit-woman', 'c-nurse', 'c-doctor-woman', 'c-future-woman',
     'c-modern-woman-1', 'c-modern-woman-2', 'c-modern-woman-3', 'c-modern-woman-4', 'c-modern-woman-5', 'c-modern-woman-6', 'c-modern-woman-7', 'c-modern-girl', 'c-girl',
     'c-colonial-woman-2', 'c-colonial-woman-3', 'c-victorian-woman-2', 'c-victorian-woman-3', 'c-tailored-woman', 'c-skirt-woman', 'c-cloche-woman', 'c-blouse-woman', 'c-winter-woman']);
 
@@ -18,6 +19,7 @@ const BEASTS: Record<string, MotionSet> = {
     'c-camel': 'camel', 'c-donkey': 'donkey', 'c-sheep': 'sheep', 'c-dog': 'dog',
 };
 
+export const isBeast = (model: string) => model in BEASTS;
 export const motionsOf = (model: string): MotionSet => BEASTS[model] ?? (WOMEN.has(model) ? 'female' : 'male');
 
 export interface Figure {
@@ -74,7 +76,29 @@ function hairRelief() {
     }, 1.1);
 }
 
-const CLOTH = new Set(['cloth', 'cloth2', 'trim', 'sash', 'hat', 'hat2', 'linen', 'pack', 'pack2', 'strap']);
+let shades: Texture | undefined;
+
+/** Light and dark strands, multiplied with the hair's own colour. */
+function hairShades() {
+    if (shades) return shades;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 256;
+    const context = canvas.getContext('2d')!;
+    for (let x = 0; x < 256; x++) {
+        const lock = .5 + .5 * Math.sin(x * TAU / 256 * 9 + Math.sin(x * TAU / 256 * 4) * 2);
+        const v = Math.round(255 * Math.min(1, .6 + seeded(x + 9) * .3 + lock * .1)), shine = context.createLinearGradient(0, 0, 0, 256);
+        for (const [at, k] of [[0, .82], [.3 + seeded(x) * .1, 1], [.55, .8], [1, .82]]) shine.addColorStop(at, `rgb(${v * k},${v * k},${v * k})`);
+        context.fillStyle = shine;
+        context.fillRect(x, 0, 1, 256);
+    }
+    shades = new CanvasTexture(canvas);
+    shades.wrapS = shades.wrapT = RepeatWrapping;
+    shades.colorSpace = SRGBColorSpace;
+    shades.minFilter = LinearMipmapLinearFilter;
+    return shades;
+}
+
+const CLOTH = new Set(['cloth', 'cloth2', 'trim', 'sash', 'hat', 'hat2', 'linen', 'tie', 'pack', 'pack2', 'strap']);
 const HAIR = new Set(['hair', 'beard', 'fur', 'plume']);
 
 function finish(material: MeshStandardMaterial) {
@@ -95,9 +119,43 @@ function finish(material: MeshStandardMaterial) {
         } else if (HAIR.has(name)) {
             material.normalMap = hairRelief();
             material.normalScale = new Vector2(1.3, 1.3);
+            if (name === 'hair' || name === 'beard') {
+                material.map = hairShades();
+                material.color.multiplyScalar(1.45);
+                material.roughness = .5;
+            }
         }
     }
     if (material.map) material.map.anisotropy = 8;
+}
+
+// ─── Eyes and skin ──────────────────────────────────────────────────────────
+/** Wet eyes with a window's light in them, and skin that glows a little where light passes its edge. */
+function enliven(mesh: SkinnedMesh) {
+    const material = mesh.material as MeshStandardMaterial;
+    if (material.name.split('.')[0] !== 'head') return;
+    const { geometry } = mesh, { position, skinIndex, skinWeight } = geometry.attributes;
+    const eyes = new Set(mesh.skeleton.bones.flatMap((bone, i) => /[LR]Eye$/.test(bone.name) ? [i] : []));
+    const wet = new Float32Array(position.count);
+    if (eyes.size) for (let i = 0; i < position.count; i++) for (let k = 0; k < 4; k++)
+        if (eyes.has(skinIndex.getComponent(i, k)) && skinWeight.getComponent(i, k) > .9) wet[i] = 1;
+    geometry.setAttribute('wet', new Float32BufferAttribute(wet, 1));
+    material.onBeforeCompile = shader => {
+        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float wet; varying float vWet;')
+            .replace('#include <begin_vertex>', '#include <begin_vertex>\n vWet = wet;');
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vWet;')
+            .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, .14, vWet);')
+            .replace('#include <opaque_fragment>', `
+                {
+                    vec3 toEye = normalize(vViewPosition), lit = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
+                    float edge = pow(1. - clamp(dot(normal, toEye), 0., 1.), 3.);
+                    outgoingLight += lit * vec3(.5, .16, .08) * edge * (1. - vWet);
+                    float window = smoothstep(.955, .985, dot(reflect(-toEye, normal), normalize(vec3(-.32, .52, .79))));
+                    outgoingLight += vWet * window * (.12 + min(1.2, dot(lit, vec3(2.4))));
+                }
+                #include <opaque_fragment>`);
+    };
+    material.customProgramCacheKey = () => 'face';
 }
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -114,6 +172,7 @@ export function loadFigure(model: string) {
                 node.castShadow = node.receiveShadow = true;
                 node.frustumCulled = false;
                 for (const material of Array.isArray(node.material) ? node.material : [node.material]) finish(material as MeshStandardMaterial);
+                if (node instanceof SkinnedMesh) enliven(node);
             });
             const value = { model, scene: gltf.scene, motions };
             ready.set(model, value);
@@ -163,6 +222,25 @@ export interface Bake {
 
 const bakes = new Map<string, Bake>();
 
+const HEAD_BONES = new Set(['Bip01 Head', 'Bip01 MJaw', 'Bip01 LEyeBlinkTop', 'Bip01 REyeBlinkTop'].map(boneName));
+
+/** Marks what belongs to the head (hair and hat too), so that a crowd's heads can differ in shape. */
+function markHead(mesh: SkinnedMesh) {
+    const { geometry } = mesh, { position, skinIndex, skinWeight } = geometry.attributes;
+    if (geometry.attributes.crowdHead) return;
+    const head = new Set(mesh.skeleton.bones.flatMap((bone, i) => HEAD_BONES.has(bone.name) ? [i] : []));
+    const share = new Float32Array(position.count), middle = new Vector3(), low = new Vector3(0, Infinity, 0);
+    let n = 0;
+    for (let i = 0; i < position.count; i++) {
+        for (let k = 0; k < 4; k++) if (head.has(skinIndex.getComponent(i, k))) share[i] += skinWeight.getComponent(i, k);
+        if (share[i] < .9) continue;
+        middle.x += position.getX(i); middle.z += position.getZ(i); n++;
+        low.y = Math.min(low.y, position.getY(i));
+    }
+    geometry.setAttribute('crowdHead', new Float32BufferAttribute(share, 1));
+    geometry.userData.neck = n ? new Vector3(middle.x / n, low.y, middle.z / n) : new Vector3();
+}
+
 export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
     const wanted = [...new Set<ClipName>(['idle', ...names])].filter(n => figure.motions[n]).sort();
     const key = `${figure.model}:${wanted.join()}`;
@@ -171,6 +249,7 @@ export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
 
     const levels: SkinnedMesh[] = [];
     figure.scene.traverse(node => { if (node instanceof SkinnedMesh) levels.push(node); });
+    levels.forEach(markHead);
     levels.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
     // animals carry two shapes, people three
     const near = levels[0], far = levels[levels.length - 1], middle = levels.length > 2 ? levels[1] : near;
@@ -181,7 +260,7 @@ export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
     const data = new Float32Array(width * rows * 4);
     const clips: Bake['clips'] = {};
     const matrix = new Matrix4();
-    const mixer = new AnimationMixer(figure.scene);
+    const mixer = new AnimationMixer(figure.scene), face = crowdFace(figure.scene, bones);
     let row = 0;
     for (const name of wanted) {
         const motion = figure.motions[name]!;
@@ -192,6 +271,7 @@ export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
         clips[name] = [row, motion.frames, motion.loop ? motion.fps : -motion.fps];
         for (let f = 0; f < motion.frames; f++) {
             mixer.setTime(Math.min(f / motion.fps, motion.clip.duration - 1e-4));
+            face.pose(name, f / motion.fps, motion.clip.duration);
             figure.scene.updateMatrixWorld(true);
             for (let b = 0; b < bones.length; b++) {
                 const e = matrix.multiplyMatrices(bones[b].matrixWorld, inverses[b]).multiply(near.bindMatrix).elements;
