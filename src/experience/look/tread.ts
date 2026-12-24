@@ -1,10 +1,11 @@
 /* What feet, hooves, tracks and shells do to standing grass: a small map of trodden ground that the grass reads, and the rings that
    a burst sends through it. Nothing happens where no battle is fought. */
-import { DataTexture, LinearFilter, RedFormat, UnsignedByteType, Vector4 } from 'three';
+import { DataTexture, LinearFilter, RGFormat, UnsignedByteType, Vector4 } from 'three';
 
 const CELLS = 220, HALF = 110;
-const map = new Uint8Array(CELLS * CELLS);
-const sheet = new DataTexture(map, CELLS, CELLS, RedFormat, UnsignedByteType);
+/** Trodden in red, burnt in green. */
+const map = new Uint8Array(CELLS * CELLS * 2);
+const sheet = new DataTexture(map, CELLS, CELLS, RGFormat, UnsignedByteType);
 sheet.minFilter = sheet.magFilter = LinearFilter;
 sheet.needsUpdate = true;
 /** Place, moment and strength of the last three bursts. */
@@ -13,17 +14,20 @@ let next = 0, dirty = false, wait = 0;
 
 export const tread = { treadMap: { value: sheet }, treadRings: { value: rings }, treadNow: { value: 0 } };
 
-/** Treads down a round patch; `much` is 0 to 1 and adds up. */
-export function flatten(x: number, z: number, radius: number, much: number) {
+function press(x: number, z: number, radius: number, much: number, channel: 0 | 1) {
     const u = x + HALF, v = z + HALF;
     for (let j = Math.max(0, Math.floor(v - radius)); j <= Math.min(CELLS - 1, Math.ceil(v + radius)); j++) for (let i = Math.max(0, Math.floor(u - radius)); i <= Math.min(CELLS - 1, Math.ceil(u + radius)); i++) {
         const far = Math.hypot(i + .5 - u, j + .5 - v) / radius;
         if (far >= 1) continue;
-        const k = j * CELLS + i;
+        const k = (j * CELLS + i) * 2 + channel;
         map[k] = Math.min(255, map[k] + 255 * much * Math.min(1, (1 - far) * 2));
     }
     dirty = true;
 }
+/** Treads down a round patch; `much` is 0 to 1 and adds up. */
+export const flatten = (x: number, z: number, radius: number, much: number) => press(x, z, radius, much, 0);
+/** Burns a round patch black. */
+export const char = (x: number, z: number, radius: number, much: number) => press(x, z, radius, much, 1);
 
 export function shock(x: number, z: number, now: number, strength: number) {
     rings[next++ % rings.length].set(x, z, now, strength);

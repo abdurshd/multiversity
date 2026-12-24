@@ -12,10 +12,17 @@ export function jolt(amount: number) {
     if (amount >= .28 && performance.now() / 1000 - blow.at > 1.6) { blow.at = performance.now() / 1000; blow.force = Math.min(1, amount * 1.3); }
 }
 
+let stunned = 0;
+/** A burst close by: for some seconds the world sways. 1 is right beside him. */
+export function daze(amount: number) { stunned = Math.min(1, Math.max(stunned, amount)); }
+
 /** Turn the settled camera a little; call after it has been aimed for this frame. */
 export function shake(camera: Camera, dt: number) {
-    if (strength < .004) { strength = 0; return; }
+    if (strength < .004 && stunned < .01) { strength = stunned = 0; return; }
     clock += dt;
+    camera.rotateZ(Math.sin(clock * 2.3) * stunned * .045);
+    camera.rotateX(Math.sin(clock * 1.7 + 1) * stunned * .022);
+    stunned *= Math.exp(-dt * .75);
     const k = strength * strength * .022 + strength * .005;
     camera.rotateX((Math.sin(clock * 47) + Math.sin(clock * 31.7 + 1)) * k * .6);
     camera.rotateY(Math.sin(clock * 38.3 + 2) * k * .5);
@@ -23,4 +30,4 @@ export function shake(camera: Camera, dt: number) {
     strength *= Math.exp(-dt * 3.4);
 }
 
-export const calm = () => { strength = 0; };
+export const calm = () => { strength = stunned = 0; };

@@ -2,15 +2,16 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { jolt } from '../director/shake';
+import { daze, jolt } from '../director/shake';
 import { isModernEra, usesFirearms, type BattleState } from './battleSim';
 import { FIELD_METRE, MACHINE_METRE } from './Troops';
 import { Pool } from './particles';
+import { Ground } from './Ground';
 import { sinceVolley } from './drill';
 import { sound } from '../audio/sound';
 import { smokeLight } from '../look/puffs';
 import { useTier } from '../look/tier';
-import { flatten, growBack, shock, treadOn } from '../look/tread';
+import { char, flatten, growBack, shock, treadOn } from '../look/tread';
 
 const c = (hex: string) => new THREE.Color(hex);
 /** Fire is brighter than white paper: these run over into the bloom of the lens. */
@@ -54,6 +55,7 @@ function Craters({ sim, elevation, earth, paved }: { sim: BattleState; elevation
     const dig = (x: number, z: number, size: number) => {
         const m = mesh.current;
         if (!m) return;
+        flatten(x, z, size * 2.3, .8);
         const y = elevation(x, z), step = 1.2;
         slope.set(elevation(x - step, z) - elevation(x + step, z), step * 2, elevation(x, z - step) - elevation(x, z + step)).normalize();
         hole.position.set(x, y + .015, z);
@@ -104,14 +106,13 @@ export function Effects({ sim, compact, reduced, elevation }: {
         return SNOW.has(id) ? { dust: c('#e8edf2'), earth: c('#b9bfc4'), clod: c('#8f8a84') }
             : id === 'mars' ? { dust: c('#c98a62'), earth: c('#8f5236'), clod: c('#6b3a26') }
             : SAND.has(id) ? { dust: c('#dcc496'), earth: c('#a98a5e'), clod: c('#7d6442') }
-            : STREET.has(id) ? { dust: c('#c4bcae'), earth: c('#8d857a'), clod: c('#6d655c') }
+            : STREET.has(id) ? { dust: c('#c4bcae'), earth: c('#5f574d'), clod: c('#574f46') }
             : { dust: c('#cdb891'), earth: c('#6f5a41'), clod: c('#43352a') };
     }, [config.id]);
     const powder = useMemo(() => ({ white: c('#f0ede6'), grey: c('#b7b2a8'), dark: c('#6b655d'), black: c('#2b2623') }), []);
     const lamp = useRef<THREE.PointLight>(null);
     const lit = useRef(0);
     useLayoutEffect(() => {
-        growBack();
         // the armies have marched up through the grass and stand in it
         for (const u of sim.units) for (let back = 0; back < 5; back++) flatten(u.x - Math.sin(u.heading) * back * 3.6, u.z - Math.cos(u.heading) * back * 3.6, 2, .34 - back * .04);
         return growBack;
@@ -162,7 +163,15 @@ export function Effects({ sim, compact, reduced, elevation }: {
             }
             jolt(Math.min(.8, 26 / (18 + away)));
             const burst = firearms ? 1 : .62, floor = y;
+            if (sim.leader && away < 24) {
+                // beside the viewer: the ears ring, a sheet of dust rolls past the lens and earth patters down around him
+                const near = 1 - away / 24, dx = (eye.x - im.x) / away, dz = (eye.z - im.z) / away;
+                if (firearms) { daze(near); sound.ring(near); }
+                for (let i = 0; i < 9; i++) smoke.add({ x: im.x + dx * 4 + spread(4), y: y + .8 + r() * 2, z: im.z + dz * 4 + spread(4), vx: dx * (13 + r() * 9) + spread(3), vy: 1 + r() * 1.6, vz: dz * (13 + r() * 9) + spread(3), life: 2.6 + r() * 2, from: 1.4, to: 6.4, opacity: .34, color: soil.dust, drag: 1.5, floor });
+                for (let i = 0; i < 26; i++) clods.add({ x: eye.x + spread(7), y: eye.y + 7 + r() * 9, z: eye.z + spread(7), vx: spread(1.5), vy: -2 - r() * 4, vz: spread(1.5), life: 6 + r() * 5, from: .07 + r() * .12, to: .07 + r() * .12, opacity: 1, color: i % 3 ? soil.clod : soil.earth, drag: .2, fall: 20 }, .35 + r() * .8);
+            }
             flatten(im.x, im.z, firearms ? 5.2 : 3.4, 1);
+            if (firearms) char(im.x, im.z, 8.5, .95);
             shock(im.x, im.z, sim.time, firearms ? 1 : .6);
             rings.add({ x: im.x, y: y + .35, z: im.z, life: firearms ? .62 : .5, from: 2, to: firearms ? 27 : 14, opacity: .55, color: soil.dust });
             if (firearms) {
@@ -310,6 +319,7 @@ export function Effects({ sim, compact, reduced, elevation }: {
     });
 
     return <group>
+        <Ground field={sim.deployment!} tone={SNOW.has(config.id) ? soil.clod : soil.earth} kind={STREET.has(config.id) ? 'street' : SNOW.has(config.id) || SAND.has(config.id) || config.id === 'mars' ? 'loose' : 'soil'} compact={compact} />
         {firearms && config.orders !== 'street' && <Craters sim={sim} elevation={elevation} earth={soil.earth} paved={STREET.has(config.id)} />}
         <primitive object={pools.rings.mesh} dispose={null} />
         <primitive object={pools.clods.mesh} dispose={null} />

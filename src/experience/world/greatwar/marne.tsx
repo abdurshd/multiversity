@@ -22,7 +22,8 @@ import { Model } from '../Model';
 import { buildCart, buildFieldTourer, buildTaxi } from './motors';
 import { buildTower } from './tower';
 import { MarneFields } from './MarneFields';
-import { Batch, Grove, Surface, type Placement } from './scenery';
+import { Grove, Surface } from './scenery';
+import { buildStook } from './marneKit';
 
 import { marneRoad as roadZ } from '../../battle/landforms';
 
@@ -102,25 +103,13 @@ const roadsideTrees: Vec3[] = Array.from({ length: 24 }, (_, i): Vec3 => {
     return [x, 0, roadZ(x) - 6.2 - (i % 3) * 1.43];
 });
 
+/** Shocks of cut corn in rows, as the reapers left them in the first week of September. */
+const SHOCKS: Placed[] = (() => {
+    const random = mulberry32(19);
+    return Array.from({ length: 45 }, (_, i) => ({ at: [-64 + Math.floor(i / 7) * 6.37 + random() * 1.6, .05, i % 7 * 5.7 + random() * 1.6], turn: .3 + random() * .5, size: M * (.86 + random() * .2) }));
+})();
 function WheatField() {
-    const wheat = useMemo(() => {
-        const items: Placement[] = [];
-        const random = mulberry32(19);
-        for (let i = 0; i < 45; i++) {
-            const x = -64 + Math.floor(i / 7) * 6.37 + random() * 3;
-            const z = 0 + (i % 7) * 5.7 + random() * 3;
-            const scale = 0.71 + random() * 0.45;
-            for (let n = 0; n < 7; n++) {
-                const angle = n * 0.9;
-                items.push({ at: [x + Math.sin(angle) * 0.37, 0.57 * scale, z + Math.cos(angle) * 0.34],
-                    size: [0.28 * scale, (0.83 + random() * 0.57) * scale, 0.34 * scale],
-                    rotation: [Math.cos(angle) * 0.34, angle, Math.sin(angle) * 0.34], color: ['#b5985d', '#c3a365', '#a18450'][n % 3] });
-            }
-            items.push({ at: [x, 0.82 * scale, z], size: [0.74 * scale, 0.1, 0.8 * scale], color: '#8a7449' });
-        }
-        return items;
-    }, []);
-    return <><Surface at={[-43, 0.06, 19]} size={[49, 44]} kind="stubble" tile={10} /><Batch items={wheat} shape="bag" shadow /></>;
+    return <><Surface at={[-43, 0.06, 19]} size={[49, 44]} kind="stubble" tile={10} /><Many build={buildStook} items={SHOCKS} /></>;
 }
 
 const ROUTES: Drawing = {

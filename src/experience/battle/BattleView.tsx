@@ -251,7 +251,7 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
             front.current.visible = !near && high > .02;
             (front.current.material as THREE.MeshBasicMaterial).opacity = .4 * high;
         }
-        if (contact) (contact.material as THREE.MeshBasicMaterial).opacity = near ? .08 : high * (modern ? .3 : .17);
+        if (contact) (contact.material as THREE.MeshBasicMaterial).opacity = near ? .08 : high * (modern ? .2 : .17);
         const rallying = sim.abilities.rally.active > 0;
         const charging = sim.abilities.charge.active > 0;
         let index = 0;

@@ -879,6 +879,24 @@ export class SoundEngine {
         this.burst(ctx.currentTime, .12, .1, 'lowpass', 340, .8);
     }
 
+    /** The ears ring after a burst close by, and earth patters down around him. */
+    ring(close: number) {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || close < .2 || !this.allow('ring', 3.5)) return;
+        const t = ctx.currentTime, long = 1.6 + close * 2.2;
+        for (const [pitch, level] of [[3150, .02], [3172, .014], [5230, .005]]) {
+            const tone = ctx.createOscillator(), gain = ctx.createGain();
+            tone.frequency.value = pitch;
+            gain.gain.setValueAtTime(.0001, t);
+            gain.gain.exponentialRampToValueAtTime(level * close, t + .12);
+            gain.gain.exponentialRampToValueAtTime(.0001, t + long);
+            tone.connect(gain).connect(this.sfxBus!);
+            tone.start(t);
+            tone.stop(t + long + .05);
+        }
+        for (let i = 0; i < 9; i++) this.burst(t + .5 + Math.random() * 1.1, .04, .03 * close, 'bandpass', 900 + Math.random() * 900, 1.4, this.stage[i % 5]);
+    }
+
     /** What lies under the whole battle: wind and a far drum, rolling guns, or the hum of machines. Null ends it. */
     bed(kind: 'steppe' | 'musket' | 'guns' | 'armour' | 'future' | null) {
         const ctx = this.ctx;

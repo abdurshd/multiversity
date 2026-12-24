@@ -6,6 +6,7 @@ import { mulberry32 } from '../world/parts';
 import { buildElephant } from './machines';
 import { landforms } from './landforms';
 import { groundPhoto } from '../look/photo';
+import { Wood, type Planted } from '../look/Wood';
 import { soilTexture } from '../look/relief';
 import { groundNoise } from '../world/textures';
 import { useBattleHud, type BattleState } from './battleSim';
@@ -48,7 +49,7 @@ function Crests({id, compact}:{id:string; compact:boolean}) {
         return geo;
     },[id,compact,sand]);
     useEffect(() => () => terrain.dispose(), [terrain]);
-    return <mesh geometry={terrain} receiveShadow castShadow>
+    return <mesh geometry={terrain} receiveShadow castShadow renderOrder={-2}>
         <meshStandardMaterial map={texture} vertexColors transparent roughness={.96} userData={{ grain: 'ground' }} />
     </mesh>;
 }
@@ -210,6 +211,17 @@ function Elephants({ sim, side }: { sim: BattleState; side: BattleSide }) {
     </instancedMesh>;
 }
 
+const AIRY = { airy: true };
+/** A round in flight: two crossed slivers of light, bright at the head and gone at the tail. */
+const streak = (() => {
+    const at: number[] = [], paint: number[] = [];
+    for (const [x, y] of [[.5, 0], [0, .5]]) for (const [cx, cy, cz, k] of [[x, y, .3, .35], [-x, -y, .3, .35], [0, 0, -.5, 0], [x, y, .3, .35], [0, 0, .5, 1], [-x, -y, .3, .35]]) { at.push(cx, cy, cz); paint.push(k, k, k); }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(paint, 3));
+    return g;
+})();
+
 function Salvos({ sim }: { sim: BattleState }) {
     const trails = useRef<THREE.InstancedMesh>(null);
     const helper = useMemo(() => new THREE.Object3D(), []);
@@ -217,11 +229,11 @@ function Salvos({ sim }: { sim: BattleState }) {
     const modern = sim.config.era !== 'musket';
     const field = sim.deployment!;
     const sea = sim.config.id === 'omaha';
-    useFrame(() => {
+    useFrame(({ camera }) => {
         const lines = trails.current;
         if (!lines) return;
         // seen from among the men they would be planks in the air
-        lines.visible = !sim.leader;
+        lines.visible = !sim.leader && camera.position.y - (field.elevation?.(camera.position.x, camera.position.z) ?? 0) > 9;
         const t = sim.time;
         const fronts = useBattleHud.getState().lines;
         if (!fronts || sim.outcome) {
@@ -242,22 +254,44 @@ function Salvos({ sim }: { sim: BattleState }) {
             const lift = modern ? 1.4 : 15;
             if (f < .91 && (modern || i < 4) && n < 128) {
                 helper.position.set(x, (ground + 3.6) * (1-f) + (field.elevation?.(x,z) ?? 0)*f + 4*lift*f*(1-f), z);
-                helper.rotation.set(Math.PI/2 - Math.atan2(4*lift*(1-2*f)-ground,Math.hypot(tx-start,tz-sz)),Math.atan2(tx-start,tz-sz),0,'YXZ');
-                helper.scale.set(.055,modern ? 5.2 : .3,.055);
+                helper.rotation.set(-Math.atan2(4*lift*(1-2*f)-ground,Math.hypot(tx-start,tz-sz)),Math.atan2(tx-start,tz-sz),0,'YXZ');
+                helper.scale.set(modern ? .13 : .3, modern ? .13 : .3, modern ? 6.4 : .5);
                 helper.updateMatrix();
                 lines.setMatrixAt(n,helper.matrix);
-                lines.setColorAt(n++,glow.set(i%2 ? '#ffc259' : '#fff3b1'));
+                lines.setColorAt(n++,glow.set(i%2 ? '#ffb24a' : '#ffdf9a').multiplyScalar(2.4));
             }
         }
         lines.count=n;
         lines.instanceMatrix.needsUpdate=true;
         if (lines.instanceColor) lines.instanceColor.needsUpdate=true;
     });
-    return <>
-        <instancedMesh frustumCulled={false} ref={trails} args={[undefined,undefined,128]}>
-            <boxGeometry /><meshBasicMaterial toneMapped={false}/>
-        </instancedMesh>
-    </>;
+    return <instancedMesh frustumCulled={false} ref={trails} args={[streak, undefined, 128]} dispose={null} renderOrder={4} userData={AIRY}>
+        <meshBasicMaterial vertexColors transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} side={THREE.DoubleSide} />
+    </instancedMesh>;
+}
+
+/** Hedgerows between the fields, on the wings and behind the lines where nobody marches: from, to, and how often a tree stands in them. */
+const HEDGES: Record<string, [number, number, number, number, number][]> = {
+    marengo: [[58, -54, 63, 14, 5], [63, 14, 100, 22, 6], [-60, -52, -64, 6, 6], [-64, 6, -100, 2, 5], [-14, 21, 40, 26, 7], [66, -30, 104, -34, 6], [-66, -24, -104, -28, 6]],
+    valmy: [[8, 30, 82, -2, 6], [82, -2, 104, 18, 5], [-96, 18, -62, 46, 6], [-104, -62, -72, -92, 5], [8, 30, 14, 74, 7], [-62, 46, -20, 60, 7]],
+    marne: [[62, 6, 66, 60, 6], [66, 60, 104, 66, 6], [-66, 48, -104, 40, 6]],
+    convoy: [[44, -44, 47, 60, 5], [-46, -40, -48, 62, 6]],
+};
+function Hedges({ id, field }: { id: string; field: BattleDeployment }) {
+    const plants = useMemo(() => {
+        const random = mulberry32(id.length * 31), out: Planted[] = [], warm = id === 'marengo';
+        for (const [x, z, u, v, every] of HEDGES[id]) {
+            const long = Math.hypot(u - x, v - z), n = Math.round(long / 2.1), gate = 3 + Math.floor(random() * (n - 6));
+            for (let i = 0; i < n; i++) {
+                // a gap where carts go through
+                if (Math.abs(i - gate) < 2) continue;
+                const f = (i + random() * .6) / n, px = x + (u - x) * f + random() * 1.1 - .55, pz = z + (v - z) * f + random() * 1.1 - .55, tree = i % (every * 2) === every;
+                out.push({ at: [px, (field.elevation?.(px, pz) ?? 0) - .1, pz], tall: tree ? 7 + random() * 4 : 2.2 + random() * 1.5, species: tree ? 'oak' : 'bush', leaf: (warm ? ['#5d7434', '#6d7f3a', '#75803f'] : ['#586b35', '#6d7539', '#7d7140'])[Math.floor(random() * 3)] });
+            }
+        }
+        return out;
+    }, [id, field]);
+    return <Wood trees={plants} shadow />;
 }
 
 export function FieldDetails({ sim, reduced, compact }: {sim: BattleState; reduced: boolean; compact: boolean}) {
@@ -265,6 +299,7 @@ export function FieldDetails({ sim, reduced, compact }: {sim: BattleState; reduc
     const { pieces, rocks, tufts } = useMemo(() => works(id,sim.deployment!), [id,sim]);
     return <>
         {landforms[id] && <Crests id={id} compact={compact} />}
+        {HEDGES[id] && <Hedges id={id} field={sim.deployment!} />}
         {rocks.length > 0 && <Scatter items={rocks} shape="boulder" />}
         {tufts.length > 0 && <Scatter items={tufts} shape="tuft" />}
         {pieces.length > 0 && <InstancedBoxes items={pieces} shadow />}
