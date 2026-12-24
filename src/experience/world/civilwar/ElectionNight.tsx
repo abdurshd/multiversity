@@ -7,6 +7,7 @@ import { gaitFor } from '../../people/casting';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
 import { Building } from '../Building';
 import { Model } from '../Model';
+import { Puddles } from '../Puddles';
 import { Particles } from '../parts';
 import { Inscription } from '../places/Street';
 import { softSprite } from '../textures';
@@ -156,13 +157,13 @@ export function Depot({ label }: { label: string }) {
 }
 const HEADLIGHT: Vec3[] = [[-10.4, 6.96, 0]];
 
-const PUDDLES = [[-3.4, 6, 3.4, 1.2], [4.6, -8, 2.6, 1], [-5.4, -14, 2.2, 1.5], [6.2, 11, 3.8, 1.1], [1.6, -30, 3, 1.3], [-6, 24, 4.2, 1.2], [9, 21, 3.2, .9]] as const;
+const PUDDLES = [[-3.4, 6, 6.8, 2.4], [4.6, -8, 5.2, 2], [-5.4, -14, 4.4, 3], [6.2, 11, 7.6, 2.2], [1.6, -30, 6, 2.6], [-6, 24, 8.4, 2.4], [9, 21, 6.4, 1.8]] as const;
 
 /** Everything that this one night adds to the town. */
 export function ElectionNight({ opening = false }: { opening?: boolean }) {
     return <group>
         {[-1, 1].map(s => <Model key={s} build={walk} position={[s * 11.9, 0, -20]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={M} roughness={.82} metalness={0} grain="none" />)}
-        {PUDDLES.map(([x, z, w, d]) => <mesh key={x} position={[x, .075, z]} rotation-x={-Math.PI / 2} scale={[w, d, 1]}><circleGeometry args={[1, 26]} /><meshStandardMaterial color="#6b7899" roughness={.14} metalness={.85} /></mesh>)}
+        <Puddles pools={PUDDLES} height={.075} color="#6b7899" opacity={.9} roughness={.14} metalness={.85} />
         <WideAwakes x={-1.4} from={44} />
         <BrassBand at={[-10.4, 0, -7]} />
         <Crowd members={opening ? ASIDE : CROWD} metre={M} />

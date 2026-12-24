@@ -17,9 +17,10 @@ const Y = 8.5, M = 1.5;
 /** Jersey colours told the trades apart: yellow directs, blue pushes, red arms, green arrests, brown readies. */
 const YELLOW = '#d8b23e', BLUE = '#4f74a8', RED = '#b04436', GREEN = '#5f8454', BROWN = '#7a5a3c', WHITE = '#dcd9cc';
 
+// the planks between 30 and 60 stay free: that is where the visitor comes aboard
 const PARKED: [number, number, number, boolean][] = [
     [-7.4, -53, .5, false], [6, -42, -.42, false], [-7, -29, .46, false], [5.6, -17, -.4, false],
-    [-6.4, 26, .12, true], [5.4, 39, -.1, true], [-6, 52, .1, true], [5.8, 65, -.12, true], [-5.6, 78, .08, true],
+    [-7.4, 24, .2, true], [5.8, 67, -.12, true], [-5.6, 80, .08, true],
 ];
 
 /** A shaded disc in place of blades that turn too fast to see. */

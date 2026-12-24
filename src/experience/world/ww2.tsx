@@ -33,6 +33,7 @@ import { coastHeight } from './ww2/coast';
 import { buildJeep } from './vehicles';
 import { buildDestroyer, buildLandingCraft } from './ships';
 import { Model } from './Model';
+import { Puddles } from './Puddles';
 import { Dispatch, PlanningRoom, StoneFrontage, StreetDetail } from './ww2/sets';
 import { Portrait } from './ww2/portraits';
 export { Sudeten1938 } from './ww2/Sudeten';
@@ -466,7 +467,7 @@ export function Jeep({ position, rotation = 0 }: { position: [number, number, nu
     return <Model build={buildJeep} position={position} rotation={[0, rotation, 0]} scale={2.5} roughness={.68} metalness={.15} />;
 }
 
-/** Standing water on the drive: flat, dark and mirror-smooth. */
+/** Standing water on the drive. */
 const PUDDLES: [number, number, number, number][] = [[-7, 4, 5.2, 2.1], [8, 9, 6.4, 1.8], [3, -6, 3.6, 1.4], [-17, 12, 4.6, 2.4], [20, 1, 4.4, 2.2], [-2, 17, 7, 2.2], [13, -11, 3, 1.2], [-13, -9, 3.8, 1.5]];
 
 export function Southwick1944() {
@@ -492,10 +493,7 @@ export function Southwick1944() {
                 <planeGeometry args={[88, 62]} />
                 <meshStandardMaterial map={yard.map} bumpMap={yard.bump} bumpScale={2.4} color="#dcdad2" roughness={.5} userData-grain="none" />
             </mesh>
-            {PUDDLES.map(([x, z, rx, rz], i) => <mesh key={i} rotation={[-Math.PI / 2, 0, i * .4]} position={[x, .085, z]} scale={[rx, rz, 1]} receiveShadow>
-                <circleGeometry args={[.5, 26]} />
-                <meshStandardMaterial color="#2c343a" roughness={.03} transparent opacity={.72} userData-grain="none" />
-            </mesh>)}
+            <Puddles pools={PUDDLES} height={.085} color="#2c343a" />
             <Building build={buildSouthwick} at={[0, 0, -46]} lit={.42} clean />
             <pointLight position={[0, 5.6, -24]} color="#ffcf8e" intensity={150} distance={34} />
             <WeatherPost />
