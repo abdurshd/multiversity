@@ -144,7 +144,7 @@ const airlift: Course = {
 const LANDING_CRAFT: Mount = { top: 8.4, cruise: 6.4, slow: 4.4, gain: .42, brake: .5, turn: .5, grip: 1.05, half: 1.65, reach: 4.4, wild: .8, gravity: 9.8, lean: .05, craft: 'boat' };
 
 /** Boats of the same wave, to both sides and in front. */
-export const WAVE = ([[34, 19, 6.5, 575], [58, -17, 6.7, 588], [16, 41, 6.3, 566], [30, -44, 6.6, 580], [84, 48, 6.6, 590], [96, -58, 6.4, 577], [66, 78, 6.2, 560], [122, 24, 6.9, 596]] as const).map(([z, off, pace, until], i): Thing => ({ id: `boat-${i}`, z, off, radius: 1.7, long: 3.6, pace, until, blow: 'cart', loss: .4 }));
+export const WAVE = ([[34, 19, 6.5, 606], [58, -17, 6.7, 609], [16, 41, 6.3, 604], [30, -44, 6.6, 608], [84, 48, 6.6, 610], [96, -58, 6.4, 605], [66, 78, 6.2, 603], [122, 24, 6.9, 611]] as const).map(([z, off, pace, until], i): Thing => ({ id: `boat-${i}`, z, off, radius: 1.7, long: 3.6, pace, until, blow: 'cart', loss: .4 }));
 /** Shells that fall into the water ahead of the bow. */
 export const SHELLS = ([[112, 4], [151, -7], [206, 1.5], [248, 8], [281, -4], [322, 5], [352, -8], [394, 0], [431, 7], [470, -5], [522, 6]] as const).map(([z, off], i): Thing => ({ id: `shell-${i}`, z, off, radius: 2, blow: 'wave', loss: .3, soft: true }));
 /** Steel and timber below the tide mark, with a gap in every row. */
@@ -154,14 +154,14 @@ export const HOGS = ([[571, 5], [573, -6.6], [588, 9], [590, -10]] as const).map
 export const WRECKS = ([[372, 9.5], [441, -9]] as const).map(([z, off], i): Thing => ({ id: `wreck-${i}`, z, off, radius: 1.9, long: 1.6, blow: 'cart', loss: .5 }));
 
 const omaha: Course = {
-    metre: 1.5, par: 92, boom: [9.4, 4.9, 15], mount: LANDING_CRAFT,
+    metre: 1.5, par: 92, boom: [8.8, 6.1, 13], mount: LANDING_CRAFT,
     lay: {
         seed: 606, long: 600, half: 13, verge: 70,
         bends: [[13, 74, .8]], waves: [],
         // the sea bed, the wide flat sand of low water, a bank of shingle and a way up between the bluffs
         fall: z => {
             const d = z - 600 - SHORE;
-            return d < 0 ? Math.max(-7, d * .034) : Math.min(d, 118) * .022 + smooth(d, 96, 104) * 1.5 - smooth(d, 108, 116) * .7 + Math.max(0, d - 130) * .09;
+            return d < 0 ? Math.max(-7, d * .02 - Math.max(0, -d - 40) * .02) - smooth(-d, 0, 9) * .42 : Math.min(d, 118) * .022 + smooth(d, 96, 104) * 1.5 - smooth(d, 108, 116) * .7 + Math.max(0, d - 130) * .09;
         },
         relief: rough => (x, z) => {
             const d = z - 600 - SHORE, foot = 134 + rough(x / 60, 3, 2) * 16;

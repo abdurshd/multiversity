@@ -54,7 +54,7 @@ const LIGHTS: Record<RideId, Light> = {
     // half past six under low cloud, with the sun somewhere behind it
     omaha: {
         sky: { top: '#6f7d88', horizon: '#bcc3c4', ground: '#59666a', sun: '#e9dcc4', sunAt: [64, 20, 30], cover: .97, disc: 1.2 },
-        haze: '#a5afb1', thick: [.0024, .0034], sun: { colour: '#e8dfce', power: 1.5 }, fill: { sky: '#b9c6cc', ground: '#5d6a6c', power: .8 }, air: 1, wear: .85,
+        haze: '#a5afb1', thick: [.0017, .0013], sun: { colour: '#e8dfce', power: 1.5 }, fill: { sky: '#b9c6cc', ground: '#5d6a6c', power: .8 }, air: 1, wear: .85,
     },
 };
 
@@ -68,7 +68,7 @@ const LENS: Record<RideId, { lean: number; tremble: number; end: [round: number,
     marne: { lean: -.3, tremble: .13, end: [.82, .22, -.24, 0, .3] },
     mars: { lean: -.25, tremble: .12, end: [.82, .22, -.24, 0, .3] },
     airlift: { lean: .42, tremble: .05, end: [2.45, -.08, -.6, 3.4, .94] },
-    omaha: { lean: .5, tremble: .05, end: [0, -.5, -.3, .4, .3] },
+    omaha: { lean: .5, tremble: .05, end: [0, -.9, -.47, -.1, .3] },
 };
 
 /** Moves the ride on and shows it: runs before everything that is drawn. */

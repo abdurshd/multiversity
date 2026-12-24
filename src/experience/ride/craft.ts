@@ -4,7 +4,7 @@ import { swell } from './swell';
 import { mix, smooth, type Track } from './track';
 
 /** Metres behind the goal at which the water's edge lies. */
-export const SHORE = 22;
+export const SHORE = 46;
 
 /** The tide runs along the coast and carries every boat to the left. */
 const tide = (z: number, long: number) => smooth(z, long * .2, long * .45) * (1 - smooth(z, long * .82, long * .95));

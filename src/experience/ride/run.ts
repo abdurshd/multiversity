@@ -26,7 +26,7 @@ export interface Run {
     view: { eye: [number, number, number]; aim: [number, number, number]; fov: number } | null;
 }
 
-const PUFFS = 260;
+const PUFFS = 420;
 
 /** `?along=.6` starts further down the road while the game is being built. */
 const along = () => import.meta.env.DEV ? Math.min(.99, Math.max(0, Number(new URLSearchParams(window.location.search).get('along')) || 0)) : 0;
