@@ -970,9 +970,7 @@ body {
 .mv-experience .mv-option-head small { line-height:1.2; }
 .mv-experience .mv-coach-map { bottom:74%; }
 .mv-experience .mv-interact-dock .mv-coach-walk { position:static; transform:none; }
-.mv-map-intro:has(.mv-coach) .mv-theater-legend { bottom:148px; }
 @media (max-width:760px) {
-  .mv-map-intro:has(.mv-coach) .mv-theater-legend { bottom:calc(100% - 58px); right:60px; font-size:11px; }
   .mv-experience .mv-coach-map { bottom:88%; }
 }
 @media (max-height:490px) {

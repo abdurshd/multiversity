@@ -454,8 +454,8 @@ function BattleOverlay() {
             {hud.intro && stage !== 'brief' && chapter && (
                 <section className={'mv-map-intro' + (stage === 'flight' ? ' is-flying' : '')}
                     onPointerDown={() => setReading(true)} onFocus={() => setReading(true)} onWheel={() => setReading(true)}>
-                    <TheaterMap chapter={chapter} battle={battle} colors={colors} />
-                    <header><h2>{battle.name}</h2>{units}</header>
+                    <TheaterMap battle={battle} colors={colors} />
+                    <header><h2>{battle.name}</h2></header>
                     <footer>
                         {stage==='map' && <Coach topic="map"/>}
                         <span style={{color:colors.player}}>{battle.player.name}</span>
