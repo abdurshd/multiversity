@@ -233,7 +233,7 @@ function gettysburgExplore(freed: boolean): ExploreBeat {
         camera: { position: [61, 63, 115], target: [8, 3, 11] },
         deeds: [
             {
-                id: 'stretcher', at: [-2, 0.05, 59], verb: 'Lift the stretcher',
+                id: 'stretcher', at: [14.4, 0.05, 73], verb: 'Lift the stretcher',
                 carry: { thing: 'stretcher', to: [38.8, 0.05, 68.4], verb: 'Set him down' },
                 flag: 'carried-the-wounded', name: 'Regimental surgeon',
                 reply: 'Set him down here, gently. He has been lying out there since yesterday evening. One more hour in this sun and you would have carried him for nothing.',

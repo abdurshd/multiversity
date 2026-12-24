@@ -233,7 +233,7 @@ export const usIndependenceScript: ExperienceScript = {
             camera: { position: [14, 24, 67], target: [0, 10, -15] },
             deeds: [
                 {
-                    id: 'ring', at: [4.2, 2.2, -10.4], verb: 'Ring the bell', hold: 2,
+                    id: 'ring', at: [7.8, 2.2, -9.8], verb: 'Ring the bell', hold: 2,
                     flag: 'rang-the-bell', name: 'Andrew McNair, doorkeeper',
                     reply: 'You pull like a sailor! That calls the delegates back to their seats, and half of Philadelphia with them. If anyone asks, it was me.',
                 },

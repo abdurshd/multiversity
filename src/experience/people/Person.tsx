@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AnimationMixer, LoopOnce, LoopRepeat, MathUtils, Vector3, type AnimationAction, type Bone, type Group } from 'three';
+import { AnimationMixer, BufferGeometry, Color, Float32BufferAttribute, LoopOnce, LoopRepeat, MathUtils, Mesh, Vector3, type AnimationAction, type Bone, type Group, type MeshStandardMaterial } from 'three';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { useFigure } from './models';
 import type { ClipName } from './clips';
@@ -22,9 +22,32 @@ const facingPlayer = () => {
     return script?.beats[beatId]?.kind !== 'cinematic';
 };
 
+/** Crowd figures come in undyed cloth, marked in their second picture coordinates; one person's own copy gets its colour here. */
+function dye(scene: Group, tint: string) {
+    const made: { dispose: () => void }[] = [], colour = new Color(tint);
+    scene.traverse(node => {
+        const mark = node instanceof Mesh && (node.geometry as BufferGeometry).attributes.uv1;
+        if (!mark) return;
+        // the two coarser shapes are for far crowds
+        if (/level[12]/.test(node.name)) { node.visible = false; return; }
+        const mesh = node as Mesh<BufferGeometry, MeshStandardMaterial>, shape = new BufferGeometry(), cloth = mesh.material.clone(), tone = new Float32Array(mark.count * 3), own = mesh.geometry.attributes.color;
+        for (let i = 0; i < mark.count; i++) for (const [k, c] of [colour.r, colour.g, colour.b].entries()) tone[i * 3 + k] = MathUtils.lerp(1, c, mark.getX(i)) * (own ? own.getComponent(i, k) : 1);
+        for (const [name, attribute] of Object.entries(mesh.geometry.attributes)) shape.setAttribute(name, attribute);
+        shape.setIndex(mesh.geometry.index);
+        shape.setAttribute('color', new Float32BufferAttribute(tone, 3));
+        shape.boundingSphere = mesh.geometry.boundingSphere; shape.boundingBox = mesh.geometry.boundingBox;
+        cloth.vertexColors = true;
+        mesh.geometry = shape; mesh.material = cloth;
+        made.push(cloth);
+    });
+    return () => made.forEach(m => m.dispose());
+}
+
 /** A named character: full detail model with crossfaded motions and a living face. */
-export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle', phase = 0, gait, talking = false, watch = false, mood, position, rotation = 0, rootRef, grip, load, children }: {
+export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle', phase = 0, gait, talking = false, watch = false, mood, position, rotation = 0, rootRef, grip, load, tint, children }: {
     model: string;
+    /** Colour of the cloth, for crowd figures only. */
+    tint?: string;
     /** Id of the character in the script, when the body goes by another name. Lines spoken by that id move the lips. */
     who?: string;
     /** Scene units in one metre. */
@@ -52,15 +75,16 @@ export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle',
     const figure = useFigure(model);
     const body = useMemo(() => {
         if (!figure) return null;
-        const scene = clone(figure.scene);
+        const scene = clone(figure.scene) as Group;
+        const undye = tint ? dye(scene, tint) : null;
         const bones = new Map<string, Bone>();
         scene.traverse(node => { if ((node as Bone).isBone) bones.set(node.name, node as Bone); });
-        return { scene, mixer: new AnimationMixer(scene), face: new Face(scene, bones, phase, who), arms: armsOf(scene, bones) };
+        return { scene, undye, mixer: new AnimationMixer(scene), face: new Face(scene, bones, phase, who), arms: armsOf(scene, bones) };
         // the phase only seeds the blinking
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [figure, who]);
+    }, [figure, who, tint]);
     const playing = useRef<{ name: ClipName; action: AnimationAction } | null>(null);
-    useEffect(() => { body?.face.enter(); return () => { body?.face.leave(); body?.mixer.stopAllAction(); playing.current = null; }; }, [body]);
+    useEffect(() => { body?.face.enter(); return () => { body?.face.leave(); body?.mixer.stopAllAction(); body?.undye?.(); playing.current = null; }; }, [body]);
 
     useFrame(({ camera, clock }, delta) => {
         if (!body || !figure) return;

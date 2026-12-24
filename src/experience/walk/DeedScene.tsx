@@ -28,7 +28,8 @@ export function Steam({ at = [0, 0, 0], wide = .16, high = .5 }: { at?: Vec3; wi
 /** The object itself, on its foot or hanging from the hands that hold it. */
 export function Thing({ id, held = false }: { id: ThingId; held?: boolean }) {
     const { build, hands, roughness, metalness, steam } = THINGS[id];
-    return <group position-y={held ? -hands : 0}>
+    // a litter on the ground turns its near handles to whoever comes
+    return <group position-y={held ? -hands : 0} rotation-y={id === 'stretcher' && !held ? Math.PI : 0}>
         <Model build={build} roughness={roughness} metalness={metalness} grain="none" />
         {steam && <Steam at={[0, .34, 0]} wide={.2} high={.55} />}
         {id === 'stretcher' && <Casualty carried={held} />}
@@ -40,9 +41,9 @@ function Casualty({ carried }: { carried: boolean }) {
     const gait = useRef({ speed: 0 });
     useFrame(() => { gait.current.speed = carried ? walker.pace * 2.2 : 0; });
     return <>
-        <group position={[0, .95, 2.12]} rotation={[-Math.PI / 2, 0, 0]}><Person model="c-civilwar-b" clip="breathe" /></group>
+        <group position={[0, .95, 2.12]} rotation={[-Math.PI / 2, 0, 0]}><Person model="c-civilwar-b" tint="#46557a" clip="breathe" /></group>
         <mesh position={[0, .97, 1.62]} scale={[.28, .13, .62]} castShadow><sphereGeometry args={[1, 20, 12]} /><meshStandardMaterial color="#6d6a5f" roughness={1} /></mesh>
-        <Person model="c-civilwar" position={[0, 0, 2.72]} rotation={carried ? 0 : Math.PI} gait={gait} clip={carried ? 'breathe' : 'look'} />
+        <Person model="c-civilwar" tint="#3f4f74" position={[0, 0, 2.72]} rotation={carried ? 0 : Math.PI} gait={gait} clip={carried ? 'breathe' : 'look'} />
     </>;
 }
 
@@ -89,8 +90,8 @@ export function DeedPlaces({ deeds, metre, floor }: { deeds: readonly Deed[]; me
 }
 
 /** The person who waits for the thing: looks up as it comes, takes it with both hands, and turns back to work. */
-export function Taker({ deed, flag, thing, model, at, facing = 0, metre, before = 'wait', thanks = 'nod', after = 'talk' }: {
-    deed: string; flag: string; thing: ThingId; model: string; at: Vec3; facing?: number; metre: number; before?: ClipName; thanks?: ClipName; after?: ClipName;
+export function Taker({ deed, flag, thing, model, tint, at, facing = 0, metre, before = 'wait', thanks = 'nod', after = 'talk' }: {
+    deed: string; flag: string; thing: ThingId; model: string; tint?: string; at: Vec3; facing?: number; metre: number; before?: ClipName; thanks?: ClipName; after?: ClipName;
 }) {
     const root = useRef<Group>(null), turn = useRef(facing);
     const grip = useRef<Grip>({ weight: 0, ...THINGS[thing].grip }) as RefObject<Grip>;
@@ -110,7 +111,7 @@ export function Taker({ deed, flag, thing, model, at, facing = 0, metre, before 
         const g = grip.current, reaching = awaited && gap < metre * 2.6;
         g.weight += ((since >= 0 && since < THANKS ? 1 : reaching ? .85 : 0) - g.weight) * (1 - Math.exp(-dt * 7));
     });
-    return <Person model={model} rootRef={root} position={at} metre={metre} clip={mood === 'before' ? before : mood === 'thanks' ? thanks : after} talking={mood === 'thanks'} watch
+    return <Person model={model} tint={tint} rootRef={root} position={at} metre={metre} clip={mood === 'before' ? before : mood === 'thanks' ? thanks : after} talking={mood === 'thanks'} watch
         grip={grip} load={mood === 'thanks' && <Thing id={thing} held />}>
         <mesh rotation-x={-Math.PI / 2} position-y={.03 * metre} renderOrder={1}>
             <planeGeometry args={[1.3 * metre, 1.1 * metre]} /><meshBasicMaterial map={softSprite()} color="#15131a" transparent opacity={.5} depthWrite={false} />

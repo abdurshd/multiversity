@@ -48,15 +48,15 @@ const FROM: Record<string, { on: keyof typeof stand; turn?: number }> = {
     telegram: { on: 'table', turn: -.4 }, keg: { on: 'crate', turn: .3 }, route: { on: 'crate', turn: .2 }, sandbag: { on: 'bags', turn: .6 }, loaf: { on: 'table', turn: 1.2 }, flask: { on: 'table', turn: -.5 },
 };
 
-interface Waiting { model: string; at: [number, number]; facing: number; before?: ClipName; thanks?: ClipName; after?: ClipName }
+interface Waiting { model: string; tint?: string; at: [number, number]; facing: number; before?: ClipName; thanks?: ClipName; after?: ClipName }
 const TAKERS: Record<string, Waiting> = {
-    telegram: { model: 'c-victorian-woman-2', at: [-16.9, -3.2], facing: 1.4, before: 'look', thanks: 'nod', after: 'clap' },
-    keg: { model: 'c-guard-1793', at: [2.5, -14.2], facing: .5, before: 'urge', thanks: 'nod', after: 'look' },
-    route: { model: 'c-officer-1914', at: [-5.6, -19], facing: .4, before: 'look', thanks: 'nod', after: 'urge' },
-    sandbag: { model: 'c-cap-worker', at: [9.6, -10.9], facing: .3, before: 'wait', thanks: 'nod', after: 'look' },
-    loaf: { model: 'c-headscarf-woman', at: [-14.4, 13.4], facing: 1.7, before: 'wait', thanks: 'nod', after: 'talk' },
+    telegram: { model: 'c-victorian-woman-2', tint: '#5f3b57', at: [-16.9, -3.2], facing: 1.4, before: 'look', thanks: 'nod', after: 'clap' },
+    keg: { model: 'c-guard-1793', tint: '#3f5490', at: [2.5, -14.2], facing: .5, before: 'urge', thanks: 'nod', after: 'look' },
+    route: { model: 'c-officer-1914', tint: '#7d92b0', at: [-5.6, -19], facing: .4, before: 'look', thanks: 'nod', after: 'urge' },
+    sandbag: { model: 'c-cap-worker', tint: '#4b525c', at: [9.6, -10.9], facing: .3, before: 'wait', thanks: 'nod', after: 'look' },
+    loaf: { model: 'c-headscarf-woman', tint: '#5d4d47', at: [-14.4, 13.4], facing: 1.7, before: 'wait', thanks: 'nod', after: 'talk' },
     flask: { model: 'c-tanker-1991', at: [-6.4, 14.4], facing: 1.5, before: 'listen', thanks: 'nod', after: 'talk' },
-    stretcher: { model: 'c-civilwar-b', at: [40.6, 69.4], facing: -1.2, before: 'look', thanks: 'nod', after: 'think' },
+    stretcher: { model: 'c-civilwar-b', tint: '#3c4a6b', at: [40.6, 69.4], facing: -1.2, before: 'look', thanks: 'nod', after: 'think' },
 };
 
 interface Scene { metre: number; floor: number }
@@ -131,7 +131,7 @@ function TankCrew({ metre }: Scene) {
 }
 
 /** The rope that hangs down the tower from the belfry of the State House; it jerks while the bell swings. */
-const BELFRY: Vec3 = [1.6, 27, -13.2], ROPE_END: Vec3 = [4.2, 2.2, -10.4];
+const BELFRY: Vec3 = [1.6, 27, -13.2], ROPE_END: Vec3 = [7.8, 2.2, -9.8];
 const buildRope = () => {
     const pieces: BufferGeometry[] = [], n = 14;
     let last = BELFRY;
@@ -161,7 +161,7 @@ const AFTER: Partial<Record<string, (scene: Scene) => ReactNode>> = {
 
 /** Where a thing rests once the taker has put it down. */
 const REST: Partial<Record<string, { at: Vec3; turn: number; size?: number }>> = {
-    keg: { at: [3.4, 0, -13], turn: .6 }, loaf: { at: [-13.1, 0, 14.9], turn: 1.2 }, flask: { at: [-5.3, 0, 13], turn: .8 }, stretcher: { at: [42.6, 0, 66], turn: .35 },
+    keg: { at: [3.4, 0, -13], turn: .6 }, loaf: { at: [-13.1, 0, 14.9], turn: 1.2 }, flask: { at: [-5.3, 0, 13], turn: .8 }, stretcher: { at: [43.4, 0, 70.6], turn: .3 },
 };
 
 function Errand({ deed, metre, floor }: { deed: Deed } & Scene) {
@@ -169,7 +169,7 @@ function Errand({ deed, metre, floor }: { deed: Deed } & Scene) {
     const down = useSettled(deed.id, deed.flag);
     return <>
         {base && <Model build={base.build} position={[deed.at[0], floor, deed.at[2]]} rotation={[0, from.turn ?? 0, 0]} scale={metre} {...rough} />}
-        {waiting && deed.carry && <Taker deed={deed.id} flag={deed.flag} thing={deed.carry.thing} metre={metre} model={waiting.model} at={[waiting.at[0], floor, waiting.at[1]]} facing={waiting.facing} before={waiting.before} thanks={waiting.thanks} after={waiting.after} />}
+        {waiting && deed.carry && <Taker deed={deed.id} flag={deed.flag} thing={deed.carry.thing} metre={metre} model={waiting.model} tint={waiting.tint} at={[waiting.at[0], floor, waiting.at[1]]} facing={waiting.facing} before={waiting.before} thanks={waiting.thanks} after={waiting.after} />}
         {rest && down && deed.carry && <group position={[rest.at[0], floor, rest.at[2]]} rotation-y={rest.turn} scale={metre * (rest.size ?? 1)}>
             {deed.id !== 'stretcher' && <Model build={buildCrate} {...rough} />}
             <group position-y={deed.id === 'stretcher' ? -.42 : .5}><Thing id={deed.carry.thing} /></group>
