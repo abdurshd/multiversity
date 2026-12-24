@@ -760,10 +760,10 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'fords-theatre',
             next: 'fords-choice',
             shots: [
-                { path: [[-1, 8.7, 12], [0, 7.9, 7]], lookPath: [[3.5, 6.1, -16]], duration: 5, fov: 52 },
+                { path: [[-2.4, 9.4, 14.6], [-0.6, 8.2, 8.6]], lookPath: [[2.4, 6.6, -14]], duration: 7, fov: 60 },
                 { path: [[0, 7.9, 7], [2, 6.4, 6]], lookPath: [[11.5, 7.4, -8]], duration: 5, fov: 52 },
-                { path: [[2, 6.4, 6], [3.1, 6.4, 6.7]], lookPath: [[6, 4.7, -7.4]], duration: 5, fov: 49 },
-                { path: [[3.1, 6.4, 6.7], [4.3, 5.9, 6.1]], lookPath: [[6, 4.05, -6]], duration: 5, fov: 49 },
+                { path: [[2, 6.4, 6], [3.2, 4.6, 3.4]], lookPath: [[7, 5, -7.4], [5.6, 3.2, -4.4]], duration: 6, fov: 49 },
+                { path: [[3.2, 4.6, 3.4], [4.6, 3.9, 2.6]], lookPath: [[5.6, 3.2, -4.4]], duration: 6, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Union wins at Gettysburg. Vicksburg falls to Ulysses S. Grant the next day, and Lincoln puts Grant in charge of all Union armies.', hold: 4 },
@@ -779,7 +779,7 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'fords-theatre',
             title: 'Ford’s Theatre · Washington',
             prompt: 'Mary wants to see the play. Grant may leave town, and your guard often leaves his post.',
-            camera: { position: [3.9, 5.5, 8.6], target: [6.05, 2.28, -6.8] },
+            camera: { position: [3.4, 4.3, 3.8], target: [6.2, 3.6, -6.8] },
             options: [
                 {
                     id: 'go', historical: true,

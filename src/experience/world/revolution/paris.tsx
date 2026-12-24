@@ -248,7 +248,8 @@ export function BastilleDistrict({ beat }: { beat: string }) {
                 <People people={[
                     ...crowd(-6.4, surrender ? -31 : -6, 17, 77, 6, 10, Math.PI),
                     ...crowd(6.4, surrender ? -32 : -5, 18, 57, 7, 10, Math.PI),
-                    ...crowd(0, surrender ? -26 : -16, 11, 52, 9, 2.9, Math.PI),
+                    ...crowd(0, surrender ? -26 : -14, 9, 52, 9, 2.6, Math.PI),
+                    ...(surrender ? crowd(-15, -30, 9, 21, 7, 8, 1.4) : [...crowd(-9, -26, 16, 23, 13, 10, Math.PI), ...crowd(9.5, -25, 16, 29, 12, 10, Math.PI)]),
                 ]} />
             )}
             {surrender && (

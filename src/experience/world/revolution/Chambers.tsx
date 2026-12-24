@@ -126,7 +126,7 @@ function Lustre({ at }: { at: Triple }) {
 
 const ANGRY: ClipName[] = ['argue', 'urge', 'cheer', 'talk2', 'argue', 'urge'];
 const man = (i: number) => i % 3 ? 'colonial-man' : 'colonial-man-2';
-const SCARLET = ['#a32f2b', '#96302c', '#ad3a30', '#8c2a2a'], SOBER = ['#4b4640', '#5a4a3c', '#3f4650', '#5b5348', '#493a3a', '#3a4238'];
+const GUARD = '#2f4274', SCARLET = ['#a32f2b', '#96302c', '#ad3a30', '#8c2a2a'], SOBER = ['#4b4640', '#5a4a3c', '#3f4650', '#5b5348', '#493a3a', '#3a4238'];
 
 /** Those who sit in rows, some on their feet. */
 function seated(places: { x: number; y: number; z: number; turn: number }[], seed: number, coats: string[], unrest: number, empty: number): Member[] {
@@ -147,8 +147,8 @@ export function Orangery({ calm = false, children }: { calm?: boolean; children?
         // the president and his clerks on the platform
         out.push({ kind: 'colonial-man-2', position: [0, 1.07, -15.35], facing: 0, clip: 'urge', phase: 2, tint: '#a32f2b' }, { kind: 'colonial-man', position: [-2, 1.07, -14.4], facing: .5, clip: 'argue', phase: 4, tint: '#96302c' }, { kind: 'colonial-man', position: [2.1, 1.07, -14.5], facing: -.4, clip: 'talk', phase: 1, tint: '#4b4640' });
         // grenadiers come in by the inner door
-        for (let i = 0; i < 7; i++) out.push({ kind: 'grenadier', position: [5.6 - (i % 2) * .85 + Math.floor(i / 2) * (i < 4 ? .1 : .95), 0, DOOR_BAY - .4 + (i % 2) * .7 + (i < 4 ? (i - 1) * .85 : 0)], facing: -Math.PI / 2 - .2, clip: i % 3 ? 'wait' : 'look', phase: i * 1.3 });
-        out.push({ kind: 'grenadier', position: [5.3, 0, 1.7], facing: -1.9, clip: 'wait', phase: 3 }, { kind: 'grenadier', position: [5.35, 0, 3.1], facing: -1.9, clip: 'look', phase: 5 });
+        for (let i = 0; i < 7; i++) out.push({ kind: 'grenadier', tint: GUARD, position: [5.6 - (i % 2) * .85 + Math.floor(i / 2) * (i < 4 ? .1 : .95), 0, DOOR_BAY - .4 + (i % 2) * .7 + (i < 4 ? (i - 1) * .85 : 0)], facing: -Math.PI / 2 - .2, clip: i % 3 ? 'wait' : 'look', phase: i * 1.3 });
+        out.push({ kind: 'grenadier', tint: GUARD, position: [5.3, 0, 1.7], facing: -1.9, clip: 'wait', phase: 3 }, { kind: 'grenadier', tint: GUARD, position: [5.35, 0, 3.1], facing: -1.9, clip: 'look', phase: 5 });
         // two deputies have already chosen the window
         out.push({ kind: 'colonial-man', position: [-5.75, 0, -4.1], facing: -Math.PI / 2 - .3, clip: 'look', phase: 1, tint: '#ad3a30' }, { kind: 'colonial-man-2', position: [-8.6, 0, -6.6], facing: -2.2, clip: 'run', phase: 3, tint: '#96302c' });
         return out;
@@ -169,7 +169,7 @@ export function Orangery({ calm = false, children }: { calm?: boolean; children?
             <Lustre at={[0, 7.4, -8.5]} /><Lustre at={[0, 7.4, -.5]} />
             <Flames at={TRIBUNE_FLAMES} />
             <Shafts x={-ORANGERY.half - .3} holes={ORANGERY_BAYS} wide={2.4} low={.5} high={4.5} sun={MORNING} power={.026} />
-            <Crowd members={people} detail={7} />
+            <Crowd members={people} detail={17} />
             <mesh rotation-x={-Math.PI / 2} position={[-36, -.03, -6]} receiveShadow><planeGeometry args={[60, 60]} /><meshStandardMaterial color="#a2946f" roughness={1} userData-grain="ground" /></mesh>
         </group>
         {children}
@@ -194,12 +194,12 @@ export function Convention({ uproar = false, bar = false, children }: { uproar?:
         out.push({ kind: 'colonial-man-2', position: [0, 1.74, -13.5], facing: 0, clip: uproar ? 'urge' : 'listen', phase: 3, tint: '#4b4640' }, { kind: 'colonial-man', position: [-1.7, 1.74, -13.3], facing: .3, clip: 'think', phase: 1, tint: '#3f4650' }, { kind: 'colonial-man', position: [1.8, 1.74, -13.3], facing: -.3, clip: 'talk', phase: 5, tint: '#5a4a3c' });
         for (const [x, z, t] of [[-1, -8.3, 0], [1, -8.3, -.1], [-1, -6.45, Math.PI]] as const) out.push({ kind: man(x + 3), position: [x, 0, z], facing: t, clip: 'desk', phase: x + z + 12, tint: '#493a3a' });
         // guards at the bar and beside the tribune
-        for (const s of [-1, 1]) out.push({ kind: 'grenadier', position: [s * 2.75, 0, -9.9], facing: -s * .3, clip: 'wait', phase: 2 + s });
-        if (bar) for (const s of [-1, 1]) out.push({ kind: 'grenadier', position: [s * 1.62, 0, -.55], facing: -s * .25, clip: 'wait', phase: 4 + s });
+        for (const s of [-1, 1]) out.push({ kind: 'grenadier', tint: GUARD, position: [s * 2.75, 0, -9.9], facing: -s * .3, clip: 'wait', phase: 2 + s });
+        if (bar) for (const s of [-1, 1]) out.push({ kind: 'grenadier', tint: GUARD, position: [s * 1.62, 0, -.55], facing: -s * .25, clip: 'wait', phase: 4 + s });
         if (uproar) {
             const ring: [number, number, ClipName][] = [[-1.7, -3.9, 'cheer'], [1.8, -3.7, 'urge'], [-2.5, -2.5, 'argue'], [2.6, -2.3, 'cheer'], [-.7, -4.9, 'argue'], [.9, -5.1, 'cheer'], [2.9, -.9, 'urge'], [-2.9, -.8, 'cheer']];
             ring.forEach(([x, z, clip], i) => out.push({ kind: man(i), position: [x, 0, z], facing: Math.atan2(-x, -2 - z), clip, phase: i * 1.3, tint: SOBER[i % 6] }));
-            for (const s of [-1, 1]) out.push({ kind: 'grenadier', position: [s * 1.15, 0, -2.75], facing: -s * .8, clip: 'look', phase: 6 + s });
+            for (const s of [-1, 1]) out.push({ kind: 'grenadier', tint: GUARD, position: [s * 1.15, 0, -2.75], facing: -s * .8, clip: 'look', phase: 6 + s });
         }
         return out;
     }, [uproar, bar]);
@@ -212,7 +212,7 @@ export function Convention({ uproar = false, bar = false, children }: { uproar?:
             {[-1, 1].flatMap(s => [[1.95, nationalColour, .3], [2.35, s > 0 ? austrian : spanish, .52], [2.8, s > 0 ? spanish : austrian, .74]].map(([x, build, lean], i) => <Model key={`${s}${i}`} build={build as () => BufferGeometry} position={[s * (x as number), 4.6, CONVENTION.back + .5]} rotation={[.3, s > 0 ? 0 : Math.PI, s > 0 ? -(lean as number) : lean as number]} {...cotton} />))}
             <Lustre at={[0, 9.4, -8]} /><Lustre at={[0, 9.4, -.6]} />
             <Shafts x={-CONVENTION.half - .3} holes={[-12.4, -8, -3.6, .8, 5.2]} wide={1.9} low={7} high={8.3} sun={LONG} power={.021} />
-            <Crowd members={people} detail={7} />
+            <Crowd members={people} detail={17} />
         </group>
         {children}
         <Particles count={60} area={24} height={15} color="#ffe6b4" size={.05} speed={.05} />
