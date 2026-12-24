@@ -459,7 +459,10 @@ function Armour({ sim, side, yard, elevation }: { sim: BattleState; side: Battle
             const kick = Math.max(0, 1 - (sim.time - u.lastAttack) / .45);
             const dead = u.state === 'dead';
             spot.position.set(x - Math.sin(facing) * kick * .3, y - (dead ? .1 : 0), z - Math.cos(facing) * kick * .3);
-            spot.rotation.set(-kick * .05 + (dead ? .05 : Math.sin(sim.time * 5 + u.bobPhase) * (u.state === 'advance' ? .012 : 0)), facing, dead ? .07 : 0, 'YXZ');
+            // the hull nods over every furrow, dips when it stops and rears a little as it pulls away
+            const roll = dead ? 0 : Math.min(1, p.speed / 4), nod = Math.sin(sim.time * 4.3 + u.bobPhase * 3) * .017 + Math.sin(sim.time * 9.1 + u.bobPhase) * .008;
+            spot.position.y += roll * Math.abs(Math.sin(sim.time * 6.7 + u.bobPhase)) * .05;
+            spot.rotation.set(-kick * .06 + (dead ? .05 : nod * roll), facing, dead ? .07 : Math.sin(sim.time * 3.1 + u.bobPhase * 2) * .014 * roll, 'YXZ');
             spot.quaternion.premultiply(tilt.setFromUnitVectors(UP, rise));
             spot.scale.setScalar(MACHINE_METRE);
             spot.updateMatrix();

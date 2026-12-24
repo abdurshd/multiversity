@@ -78,14 +78,18 @@ const FRAGMENT = /* glsl */`
             if (r > .34 || tint.a < .5) discard;
             gl_FragColor = vec4(tint.rgb * (.65 + at.y * .7), 1.);
         #else
-            float soft = texture2D(sprite, at).a;
             #ifdef GLOW
+                float soft = texture2D(sprite, at).a;
                 gl_FragColor = vec4(tint.rgb, soft * tint.a);
             #else
                 // billows: the edge is eaten away as the puff thins, and the top catches the light
                 vec2 q = at * 3.2 + seed * 50.;
                 float n = noise(q + young) * .6 + noise(q * 2.3) * .28 + noise(q * 5.1) * .12;
-                float body = smoothstep(.02 + young * .16, .95, soft * (.5 + n));
+                // pushed about by the same turbulence, so that no puff is a ball
+                vec2 bent = at + (vec2(noise(q * .7 + 3.7 + young * .6), noise(q * .7 + 19.1 - young * .6)) - .5) * .5;
+                bent = (bent - .5) * (1.08 + seed * .3) + .5;
+                float soft = texture2D(sprite, bent).a * smoothstep(.5, .34, length(at - .5));
+                float body = smoothstep(.08 + young * .22, 1., soft * (.42 + n * 1.1));
                 gl_FragColor = vec4(tint.rgb * (.7 + n * .42), body * tint.a);
             #endif
         #endif

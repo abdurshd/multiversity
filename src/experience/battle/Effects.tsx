@@ -57,9 +57,10 @@ export function Effects({ sim, compact, reduced, elevation }: {
         if (now <= before || reduced) return;
         const eye = camera.position;
         const flare = (x: number, y: number, z: number, power: number) => {
-            if (!light || power < lit.current) return;
-            light.position.set(x, y, z);
-            lit.current = power;
+            if (!light || power * 1.7 < lit.current) return;
+            // held well above every head: a lamp that touches a helmet is brighter than the picture can count, and one such point blackens the frame
+            light.position.set(x, Math.max(y, elevation(x, z) + 9), z);
+            lit.current = Math.min(1500, power * 1.7);
         };
 
         for (const im of sim.impacts) {
@@ -143,7 +144,7 @@ export function Effects({ sim, compact, reduced, elevation }: {
                     glow.add({ ...at, vx: sin * 7, vz: cos * 7, life: .13, from: 1.1, to: 3, opacity: 1, color: FLASH });
                     glow.add({ ...at, life: .07, from: .7, to: 1.5, opacity: 1, color: CORE });
                     smoke.add({ ...at, vx: sin * 13, vy: .2, vz: cos * 13, life: 1.5, from: .5, to: 3.8, opacity: .7, color: powder.white, drag: 3.4 });
-                    if (r() < .8) smoke.add({ x: at.x + sin * 4, y: up + .2, z: at.z + cos * 4, vx: sin * 1.2 + spread(.4), vy: .22 + r() * .3, vz: cos * 1.2 + spread(.4), life: 8 + r() * 7, from: 2, to: 7 + r() * 4, opacity: .32, color: powder.white, drag: .6 }, .15);
+                    if (r() < .8) smoke.add({ x: at.x + sin * 4, y: up + .2, z: at.z + cos * 4, vx: sin * 1.2 + spread(.4), vy: .22 + r() * .3, vz: cos * 1.2 + spread(.4), life: 8 + r() * 7, from: 2.4, to: 9 + r() * 5, opacity: .3, color: powder.white, drag: .6 }, .15);
                     ranks[pair]++;
                     volley++; vx += at.x; vz += at.z;
                     const away = Math.hypot(at.x - eye.x, at.y - eye.y, at.z - eye.z);
@@ -202,6 +203,6 @@ export function Effects({ sim, compact, reduced, elevation }: {
         <primitive object={pools.clods.mesh} dispose={null} />
         <primitive object={pools.smoke.mesh} dispose={null} />
         <primitive object={pools.glow.mesh} dispose={null} />
-        {firearms && !compact && <pointLight ref={lamp} color="#ffb469" intensity={0} distance={46} decay={1.5} />}
+        {firearms && !compact && <pointLight ref={lamp} color="#ffb469" intensity={0} distance={54} decay={1.5} />}
     </group>;
 }

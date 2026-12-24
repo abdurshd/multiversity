@@ -392,9 +392,11 @@ function FieldObjective({ field }: { field: BattleDeployment }) {
     const [x, z] = field.objective.at;
     const y = field.elevation?.(x, z) ?? 0;
     const marker = useRef<THREE.Mesh>(null);
-    useFrame(({ clock }) => {
+    useFrame(({ clock, camera }) => {
         if (!marker.current) return;
         marker.current.rotation.y = clock.elapsedTime * 0.8;
+        // no larger in the picture when one stands beneath it
+        marker.current.scale.setScalar(THREE.MathUtils.clamp(Math.hypot(camera.position.x - x, camera.position.z - z) / 75, .3, 1));
         marker.current.position.y = 7.4 + Math.sin(clock.elapsedTime * 1.7) * 0.3;
     });
     return (
