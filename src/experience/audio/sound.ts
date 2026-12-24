@@ -44,7 +44,7 @@ export function ambienceFor(env: EnvironmentId): Ambience {
     if (/winter|chosin|senate|valley-forge/.test(env)) return 'snow';
     if (/harbor|incheon|midway|busan|normandy/.test(env)) return 'sea';
     if (/front|marne|antietam|gettysburg|valmy|marengo|alamein|sudeten|yorktown|great-wall|anatolia|varennes/.test(env)) return 'field';
-    if (/hall|smolny|assembly|southwick|compiegne|fords|versailles|briefing|control|datacenter|hospital|depot|court|office|wolfsschanze|white-house|council|serpukhov|washington-1950|moscow-1950/.test(env)) return 'interior';
+    if (/hall|smolny|assembly|southwick|compiegne|fords|versailles|briefing|control|datacenter|hospital|depot|court|office|wolfsschanze|white-house|council|serpukhov|b59|burgerbrau|washington-1950|moscow-1950/.test(env)) return 'interior';
     if (/caribbean|cuba|reykjavik/.test(env)) return 'sea';
     if (/mars|space/.test(env)) return 'wind';
     if (/steppe|campus/.test(env)) return 'wind';
@@ -57,7 +57,7 @@ export type Ground = 'stone' | 'snow' | 'wood' | 'metal' | 'earth';
 export function groundOf(env: EnvironmentId): Ground {
     if (/winter|chosin|senate|valley-forge|petrograd|union-square|reykjavik/.test(env)) return 'snow';
     if (/midway/.test(env)) return 'metal';
-    if (/hall|southwick|white-house|serpukhov|hospital|ward|office|court|control|depot/.test(env)) return 'wood';
+    if (/hall|southwick|white-house|serpukhov|burgerbrau|hospital|ward|office|court|control|depot/.test(env)) return 'wood';
     if (/gettysburg|marne|front|springfield|antietam|steppe|mars/.test(env)) return 'earth';
     return 'stone';
 }

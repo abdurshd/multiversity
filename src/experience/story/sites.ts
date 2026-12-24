@@ -34,7 +34,7 @@ export const sites: Record<string, Site> = {
     'korea-destiny': {world:'seoul-1945',at:[0,.2,21],scale:.85,arrival:[-5,.2,19],outfit:'suit',trade:'clerk',cloth:'#387577',
         refuge:['neutral-korea','blue-korea'],loss:['atomic-war']},
     'cold-war': {world:'berlin-1948',at:[0,.2,16],scale:.59,arrival:[5,.2,11],outfit:'frock-coat',trade:'bread',cloth:'#88584a',
-        refuge:['wall-falls'],loss:['nuclear-war','nuclear-war-1983','soviet-victory','soviet-victory-berlin','soviet-victory-cuba','soviet-victory-convoy']},
+        refuge:['wall-falls'],loss:['nuclear-war','nuclear-war-1983','nuclear-war-b59','soviet-victory','soviet-victory-berlin','soviet-victory-cuba','soviet-victory-convoy']},
     'covid-pandemic': {world:'covid-hospital',at:[0,.24,7],scale:1.17,arrival:[-5,.24,4],outfit:'scrubs',trade:'clinic',cloth:'#347d85',
         refuge:['contained','peoples-vaccine','careful-country','open-door'],loss:['long-plague']},
     'ai-revolution': {world:'ai-campus',at:[0,.24,35],scale:1.37,arrival:[6,.23,35],outfit:'casual',trade:'network',cloth:'#74477c',
@@ -74,9 +74,9 @@ spots['otrar-choice']={at:[6,.05,8],turn:.1,scale:.51};
 const afloat=new Set(['incheon-choice','sumter-choice','nuke-choice']);
 
 /** Decisions the witness has no part in: before the Tsar, in Siberia, where Pavel never went, in Cornwallis's tent, and in the bunker of 1983. */
-export const alone=new Set(['sheet-choice','letters-choice','james-choice','petrov-choice','last-call','reunion-choice']);
-/** The player is the witness himself, so there is nobody at home to bring the news to. */
-export const himself=new Set(['reunion-choice']);
+export const alone=new Set(['sheet-choice','letters-choice','james-choice','petrov-choice','last-call','reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border']);
+/** Nobody at home hears of it: the player is the witness himself, or the decision stays secret in a submarine and in a dark hall. */
+export const himself=new Set(['reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border']);
 
 /** Karl never leaves Berlin: he hears of every later decision in front of his own shop, in the street that the Wall cut in two. */
 const BERLIN:Partial<Site>={world:'berlin-1962',at:[0,.1,0],scale:.9};
@@ -105,7 +105,7 @@ export const noteId=(beat:string,option:string)=>'source/'+beat+'/'+option;
 // Consequences for this person's workplace, independent of the historical
 // badge. An unlisted order keeps the normal shift, with reduced stock.
 type Access={open:string[];closed:string[]};
-const berlin:Access={open:['airlift','quarantine','secret-deal','hold-fire','false-alarm','take-back','grand-bargain'],closed:['withdraw','airstrike','strike','retaliate','confirm-launch']};
+const berlin:Access={open:['airlift','quarantine','secret-deal','hold-fire','false-alarm','take-back','grand-bargain','b59-refuse','b59-wait','b59-stop'],closed:['withdraw','airstrike','strike','retaliate','confirm-launch','b59-fire']};
 const workplaces:Partial<Record<EnvironmentId,Access>>={
     'samarkand-day':{open:['consolidate','shahrukh','council-rule','negotiate'],closed:['crush','wait']},
     'london-1940':{open:['resist','fight-on','radar-defense','ambush','go'],closed:['negotiate','vengeance','caution','delay']},

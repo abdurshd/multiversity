@@ -1,5 +1,6 @@
 /* Cold War interactive episode: the Berlin Airlift (1948) → the Cuban Missile Crisis (1962)
-   → the false alarm of 1983 → Reykjavik (1986). The player advises the American president, and for one night is Stanislav Petrov. */
+   → the submarine B-59 (1962) → the false alarm of 1983 → Reykjavik (1986). The player advises the American president, and is twice
+   a Soviet officer who must say yes or no: Vasili Arkhipov and Stanislav Petrov. */
 import type { BattleConfig, ExperienceScript, WalkZone } from '../types';
 
 const US = { side: 'player' as const, color: '#566b48', accentColor: '#a9c48e', helmet: 'm1' as const };
@@ -12,6 +13,14 @@ const HALL: WalkZone['blocks'] = [
     ...[-26, -12.6, .9].flatMap(z => [-27.4, -18.9, -10.4, 10.4, 18.9, 27.4].map((x): [number, number, number] => [x, z, 4.2])),
     [-4.6, 16.4, 2.6], [0, 16.4, 2.6], [4.6, 16.4, 2.6], [25.4, 26, 2.6], [31, 26, 2.6], [40, -19, 4], [40, -11.6, 4], [-40, 4, 3.6], [-40, 11, 3.6],
     ...[-31, -26, -21, -16, -11].map((z): [number, number, number] => [-44, z, 3]), ...[2, 6, 10, 14, 18].map((z): [number, number, number] => [44, z, 2.6]),
+];
+
+/** What stands in the way inside B-59, from the torpedo racks to the bunks: 4.5 units are a metre, the bow is at -z. */
+const BOAT: WalkZone['blocks'] = [
+    ...[-34, -38, -42, -46, -50, -54, -58, -62].flatMap((z): [number, number, number][] => [[-7.8, z, 3.4], [7.8, z, 3.4]]),
+    ...[-27, 22.5].flatMap((z): [number, number, number][] => [[-5.5, z, 2.1], [5.5, z, 2.1]]), [5, -23, 1.3], [5, 26.4, 1.3],
+    [0, -10.35, 1.5], [5.7, .4, 1.9], [5.7, 5.9, 1.9], [5.8, -18.9, 1.8], [-7.2, -18.5, 3.2], [-5.8, .9, 1.4], [-4.8, -6.75, 1.4], [-3.8, -15.75, 1.4], [-5.2, 18.4, 1.5],
+    [-6.2, 32.8, 2], [-6.2, 42.7, 2], [-6.8, 51, 1.9], [3.9, -38.7, 1.2], [-4.1, -53.5, 1.2],
 ];
 
 /** The Helmstedt autobahn checkpoint, summer 1948. */
@@ -198,6 +207,11 @@ export const coldWarScript: ExperienceScript = {
         { when: 'near-miss', text: 'The major who looked at the radar once more never spoke about it. His name is in no book.' },
         { when: 'airlift-smooth', text: 'Gail Halvorsen, the first pilot to drop sweets on handkerchiefs, kept coming back to Berlin until he was very old. Grandparents who had once stood on the rubble queued to shake his hand.' },
         { when: 'airlift-rough', text: 'A foreman at Tempelhof cut two pairs of shoe soles from a burst aircraft tyre. His daughters wore them until the blockade was over.' },
+        { when: 'b59-refused', text: 'Vasili Arkhipov hardly ever spoke about that afternoon in B-59, not even to his wife.' },
+        { when: 'b59-waited', text: 'An hour is missing from the log of B-59. Nobody ever asked Vasili Arkhipov what he had been waiting for.' },
+        { when: 'b59-stopped', text: 'Only a handful of men knew that Vasili Arkhipov had first said yes. They kept it to themselves.' },
+        { when: 'b59-water', text: 'The sailor with the headphones forgot the depth and the date. He never forgot the officer who carried a mug of water to him through the whole boat.' },
+        { when: 'b59-valve', text: 'One valve on B-59 stayed as it was until the boat was scrapped. An officer had shut it with his own hands, and nobody wanted to touch it.' },
     ],
 
     characters: {
@@ -221,6 +235,10 @@ export const coldWarScript: ExperienceScript = {
             face: '/images/chapters/cold-war/faces/fidel-castro.webp',
             outfit: 'peaked-cap', hat: '#5c6140', robe: '#636845', accent: '#3d4229', breeches: '#5c6140',
         },
+        arkhipov: { id: 'arkhipov', name: 'Vasili Arkhipov', role: 'Chief of staff of the submarine flotilla', face: '', outfit: 'suit', robe: '#d9d2bd', accent: '#1f2a3c', breeches: '#1f2a3c' },
+        savitsky: { id: 'savitsky', name: 'Valentin Savitsky', role: 'Captain of the submarine B-59', face: '', outfit: 'peaked-cap', hat: '#1f2a3c', robe: '#c9c4b2', accent: '#1f2a3c', breeches: '#1f2a3c' },
+        maslennikov: { id: 'maslennikov', name: 'Ivan Maslennikov', role: 'Political officer of B-59', face: '', outfit: 'suit', robe: '#4a4f45', accent: '#b5a14a' },
+        listener: { id: 'listener', name: 'Hydrophone operator', role: 'Listens to the sea for B-59', face: '', outfit: 'suit', robe: '#d9d2bd', accent: '#1f2a3c' },
         petrov: {
             id: 'petrov', name: 'Stanislav Petrov', role: 'Lieutenant colonel, Soviet missile warning service',
             face: '', outfit: 'suit', robe: '#6a6c48', accent: '#b5a14a', breeches: '#2f3a4a',
@@ -542,16 +560,272 @@ export const coldWarScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'quarantine',
             environment: 'caribbean-1962',
-            next: 'black-saturday',
+            next: 'b59-intro',
             shots: [
                 { path: [[-64, 13, 14], [-54, 10, 6]], lookPath: [[2, 5, -110], [8, 4, -120]], duration: 10, fov: 50 },
                 { path: [[30, 5, 16], [24, 4, 6]], lookPath: [[6, 4, -40], [8, 4, -34]], duration: 9, fov: 50 },
-                { path: [[34, 6, -2], [28, 5, -8]], lookPath: [[8, 5, -26], [8, 5, -25]], duration: 9, fov: 42 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'On 24 October, Soviet freighters approach the quarantine line. American destroyers wait for them. In Washington, Secretary of State Dean Rusk whispers: "We\'re eyeball to eyeball, and I think the other fellow just blinked." The ships stop and turn back.', hold: 5 },
                 { speaker: 'The Chronicle', text: 'But under the sea, things go wrong. American destroyers drop practice depth charges to force a Soviet submarine, B-59, to surface. Its crew cannot reach Moscow, and the captain believes the war has started.', hold: 4.6 },
+            ],
+        },
+
+        // ── B-59, the afternoon of 27 October ──────────────────────────────
+        'b59-intro': {
+            kind: 'cinematic',
+            id: 'b59-intro',
+            environment: 'b59-1962',
+            place: { title: 'Submarine B-59', subtitle: 'Sargasso Sea, 27 October 1962' },
+            next: 'explore-b59',
+            cast: [{ id: 'savitsky', position: [-2.6, 0, -5.6], facing: .5, pose: 'command' }, { id: 'arkhipov', position: [2.6, 0, -4.2], facing: -.5, pose: 'idle' }],
+            shots: [
+                { path: [[-1.6, 8.8, 19], [-.8, 8.4, 11]], lookPath: [[1.4, 6.6, -12], [1, 6.8, -12]], duration: 9, fov: 50 },
+                { path: [[1.4, 8.6, 56], [.6, 8.2, 47]], lookPath: [[-1.6, 5.4, 26], [-1.4, 5.4, 22]], duration: 9, fov: 52 },
+                { path: [[4.6, 8, 4.4], [3.4, 8.1, 3.4]], lookPath: [[-2.8, 7.5, -6], [-2.7, 7.6, -6]], duration: 7, fov: 36 },
+                { path: [[-3.6, 9.2, -50], [-2.6, 8.9, -54]], lookPath: [[6, 7, -61], [6.4, 7.1, -62.4]], duration: 9, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'You are Vasili Arkhipov, chief of staff of the submarine flotilla, on board B-59. For days there has been no word from Moscow.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'The batteries are almost empty, and the fans are off. It is forty-eight degrees in here. Each man gets one glass of water a day.', hold: 4 },
+                { speaker: 'Valentin Savitsky', text: 'Like sitting in an iron barrel, and somebody outside has a hammer!', hold: 3.2 },
+                { speaker: 'The Chronicle', text: 'In the bow lies a torpedo with a purple nose. The Americans above have no idea that it is there.', hold: 4 },
+            ],
+        },
+
+        'explore-b59': {
+            kind: 'explore',
+            id: 'explore-b59',
+            environment: 'b59-1962',
+            prompt: 'Walk through the boat. Then give the captain your answer.',
+            camera: { position: [0, 9.2, 60], target: [0, 6, 40] },
+            walk: { player: 'arkhipov', start: [0, 0, 49], facing: Math.PI, bounds: [-6.2, 6.2, -60, 55], blocks: BOAT },
+            deeds: [
+                {
+                    id: 'water', at: [6.2, 3.96, 29.6], verb: 'Take a mug of water', hold: 1.2, flag: 'b59-water', speaker: 'listener',
+                    carry: { thing: 'mug', to: [3.2, 0, -17.6], verb: 'Give him the water', hold: .8 },
+                    reply: 'For me? But that is your glass for today, Comrade Captain.',
+                },
+                {
+                    id: 'valve', at: [6, 0, 41.8], verb: 'Shut the valve', hold: 2.6, flag: 'b59-valve', speaker: 'arkhipov',
+                    reply: 'There. One thing on this boat that does what it is told.',
+                },
+            ],
+            hotspots: [
+                {
+                    id: 'b59-heat', position: [8.6, 6, 50.4], label: 'The Thermometer', icon: '🌡️',
+                    title: 'Forty-Eight Degrees',
+                    description: 'By the motors it is over sixty. Men stand watch there for half an hour, and then the next one is carried out. Nobody talks. Talking uses up the air.',
+                },
+                {
+                    id: 'b59-ears', position: [5.2, 6, -18.9], label: 'The Hydrophone', icon: '🎧', speaker: 'listener',
+                    title: 'Five Bangs',
+                    description: 'Destroyers, Comrade Captain, all round us. The bangs come in fives. Then a pause, then five again. If they want to hit us, why do they count?',
+                },
+                {
+                    id: 'b59-political', position: [-3.6, 6, -15.75], label: 'The Political Officer', icon: '⭐', speaker: 'maslennikov',
+                    title: 'Two Voices',
+                    description: 'I am with the captain. On any other boat that would be enough. But you are on this one, Vasili Alexandrovich, so it takes three of us.',
+                },
+                {
+                    id: 'b59-special', position: [5.4, 6, -50], label: 'The Special Torpedo', icon: '☢️',
+                    title: 'The Purple Nose',
+                    description: 'Its warhead is almost as strong as the bomb that fell on Hiroshima. One officer looks after it. He has slept beside it since they left the Arctic, with a pistol on his belt.',
+                },
+                {
+                    id: 'b59-captain', position: [-4.4, 6, -6.75], label: 'The Captain', icon: '⚓', speaker: 'savitsky',
+                    title: 'Perhaps It Has Started',
+                    description: 'No orders, no radio, and they are beating on my boat. Maybe the war has already begun up there, while we turn somersaults down here! I want that torpedo ready. Maslennikov says yes. And you?',
+                    advancesTo: 'b59-choice',
+                },
+            ],
+        },
+
+        'b59-choice': {
+            kind: 'choice',
+            id: 'b59-choice',
+            environment: 'b59-1962',
+            title: 'The Third Voice',
+            prompt: 'The captain wants the special torpedo made ready. The political officer agrees. Without your word, nothing happens.',
+            cast: [{ id: 'savitsky', position: [-2.4, 0, -5.4], facing: .35, pose: 'command' }, { id: 'arkhipov', position: [2.5, 0, -5.8], facing: -.35, pose: 'think' }],
+            camera: { position: [.6, 8.8, 12.6], target: [0, 6.6, -10] },
+            options: [
+                {
+                    id: 'b59-refuse', historical: true,
+                    label: 'Say No',
+                    icon: '✋',
+                    description: 'Go up instead, into the middle of their guns, and find out whether there is a war at all.',
+                    effects: { diplomacy: 6, chaos: -4 },
+                    flags: ['b59-refused'],
+                    next: 'b59-no',
+                },
+                {
+                    id: 'b59-wait',
+                    label: 'Ask for One More Hour',
+                    icon: '⏳',
+                    description: 'Say neither yes nor no, and let tempers cool. But the air is bad, and men are fainting.',
+                    effects: { chaos: 3 },
+                    flags: ['b59-waited'],
+                    next: 'b59-deep',
+                },
+                {
+                    id: 'b59-agree',
+                    label: 'Say Yes',
+                    icon: '☢️',
+                    description: 'If the war has begun, you may be the last who can still answer. He is the captain, and he is no fool.',
+                    effects: { chaos: 14, strength: 4 },
+                    flags: ['b59-agreed'],
+                    next: 'b59-ready',
+                },
+            ],
+        },
+
+        'b59-no': {
+            kind: 'cinematic',
+            id: 'b59-no',
+            environment: 'b59-1962',
+            next: 'b59-night',
+            cast: [{ id: 'savitsky', position: [-2.4, 0, -5.4], facing: 1.2, pose: 'command' }, { id: 'arkhipov', position: [2.5, 0, -5.8], facing: -1.3, pose: 'command' }],
+            shots: [
+                { path: [[-.6, 8.8, 12], [-.4, 8.5, 8]], lookPath: [[0, 6.8, -8], [0, 7, -8]], duration: 9, fov: 46 },
+                { path: [[-3.6, 8.5, 1.8], [-2.6, 8.3, .8]], lookPath: [[2.6, 7.5, -6], [2.6, 7.6, -6]], duration: 8, fov: 34 },
+                { path: [[4.4, 8.1, .6], [3.4, 8.1, 0]], lookPath: [[-2.6, 7.6, -5.6], [-2.5, 7.6, -5.5]], duration: 7, fov: 34 },
+            ],
+            narration: [
                 { speaker: 'The Chronicle', text: 'He orders the submarine\'s nuclear torpedo to be prepared. Launching it needs the agreement of three officers. One of them, Vasili Arkhipov, says no.', hold: 4.2 },
+                { speaker: 'Vasili Arkhipov', text: 'They count, Valentin. Five, and a pause. A man who wants to kill you does not knock first. We go up.', hold: 4 },
+                { speaker: 'Valentin Savitsky', text: 'And if you are wrong, I will never be able to tell you so. All right. Blow the tanks!', hold: 3.6 },
+            ],
+        },
+
+        'b59-deep': {
+            kind: 'cinematic',
+            id: 'b59-deep',
+            environment: 'b59-1962',
+            next: 'b59-night',
+            cast: [{ id: 'savitsky', position: [1.4, 0, -13.4], facing: 2.2, pose: 'idle' }, { id: 'arkhipov', position: [-1.6, 0, -8], facing: 2.6, pose: 'think' }],
+            shots: [
+                { path: [[1.2, 7.4, 55], [.6, 7, 49]], lookPath: [[-2.6, 4, 36], [-2.4, 4, 34]], duration: 9, fov: 48 },
+                { path: [[-3.4, 8.2, -10.6], [-2.4, 8, -11.6]], lookPath: [[5, 6, -19], [5.2, 6, -19]], duration: 8, fov: 38 },
+                { path: [[4.4, 8, -21.4], [3.8, 8, -20.4]], lookPath: [[1.2, 7.5, -13], [1.2, 7.5, -13]], duration: 7, fov: 42 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Another hour in the dark. Two men faint at the motors. Outside it goes on: five bangs, a pause, five bangs.', hold: 4 },
+                { speaker: 'Hydrophone operator', text: 'Comrade Captain, it is a signal. I think they are knocking.', hold: 3.4 },
+                { speaker: 'Valentin Savitsky', text: 'Knocking! Then somebody had better open the door. Blow the tanks!', hold: 3.4 },
+            ],
+        },
+
+        'b59-ready': {
+            kind: 'cinematic',
+            id: 'b59-ready',
+            environment: 'b59-1962',
+            next: 'b59-last',
+            cast: [{ id: 'savitsky', position: [-2.4, 0, -5.4], facing: .3, pose: 'command' }, { id: 'arkhipov', position: [2.5, 0, -7.4], facing: -.6, pose: 'idle' }],
+            shots: [
+                { path: [[3, 8.2, 3.4], [1.8, 8.2, 2]], lookPath: [[-2.4, 7.5, -5.6], [-2.4, 7.6, -5.6]], duration: 7, fov: 38 },
+                { path: [[-1.2, 8.9, -36], [-.6, 8.5, -41]], lookPath: [[2.2, 6.6, -60], [2.2, 6.6, -62]], duration: 10, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'Valentin Savitsky', text: 'Tube one! We may die, but we will not disgrace our fleet!', hold: 3.2 },
+                { speaker: 'The Chronicle', text: 'The torpedo slides into its tube. The officer who sleeps beside it turns his key. Now everybody is looking at the captain, and the captain is looking at you.', hold: 4.4 },
+            ],
+        },
+
+        'b59-last': {
+            kind: 'choice',
+            id: 'b59-last',
+            environment: 'b59-1962',
+            title: 'Tube One',
+            prompt: 'One order is still missing. You gave your word a minute ago. You can take it back.',
+            cast: [{ id: 'savitsky', position: [-2.4, 0, -5.4], facing: .45, pose: 'command' }, { id: 'arkhipov', position: [2.5, 0, -5.8], facing: -.35, pose: 'think' }],
+            camera: { position: [-.8, 8.6, 11.4], target: [0, 6.6, -10] },
+            options: [
+                {
+                    id: 'b59-stop',
+                    label: 'Take It Back',
+                    icon: '✋',
+                    description: 'Say in front of the whole crew that you were wrong. He may not listen any more.',
+                    effects: { diplomacy: 3, chaos: 6 },
+                    flags: ['b59-stopped'],
+                    next: 'b59-stopped',
+                },
+                {
+                    id: 'b59-fire',
+                    label: 'Let Him Give the Order',
+                    icon: '🚀',
+                    description: 'Four destroyers and an aircraft carrier are above you. It will be over in a few minutes, for them and for you.',
+                    effects: { chaos: 45, strength: 6 },
+                    flags: ['b59-launch'],
+                    next: 'b59-fired',
+                },
+            ],
+        },
+
+        'b59-stopped': {
+            kind: 'cinematic',
+            id: 'b59-stopped',
+            environment: 'b59-1962',
+            next: 'b59-night',
+            cast: [{ id: 'savitsky', position: [-2.4, 0, -5.4], facing: 1.2, pose: 'idle' }, { id: 'arkhipov', position: [2.5, 0, -5.8], facing: -1.3, pose: 'command' }],
+            shots: [
+                { path: [[-3.6, 8.5, 1.8], [-2.6, 8.3, .8]], lookPath: [[2.6, 7.5, -6], [2.6, 7.6, -6]], duration: 8, fov: 34 },
+                { path: [[4.4, 8.1, .6], [3.4, 8.1, 0]], lookPath: [[-2.6, 7.6, -5.6], [-2.5, 7.6, -5.5]], duration: 9, fov: 36 },
+            ],
+            narration: [
+                { speaker: 'Vasili Arkhipov', text: 'Stop. I said yes, and now I say no. If this is a war, Valentin, it can wait ten minutes for us.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'For a while only the dripping of the pipes can be heard. Then the captain lowers his hand. "Pull it out of the tube," he says. "And blow the tanks."', hold: 4.4 },
+            ],
+        },
+
+        'b59-fired': {
+            kind: 'cinematic',
+            id: 'b59-fired',
+            environment: 'b59-1962',
+            next: 'b59-flash',
+            cast: [{ id: 'savitsky', position: [-2.4, 0, -5.4], facing: .3, pose: 'idle' }, { id: 'arkhipov', position: [2.5, 0, -5.8], facing: -.35, pose: 'think' }],
+            shots: [
+                { path: [[-.6, 8.9, -40], [-.2, 8.6, -44]], lookPath: [[2, 6.6, -62], [2, 6.6, -64]], duration: 7, fov: 46 },
+                { path: [[-3.4, 8.2, -10.6], [-2.4, 8, -11.6]], lookPath: [[5, 6, -19], [5.2, 6, -19]], duration: 8, fov: 38 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The boat gives a jump as the torpedo leaves.', hold: 3 },
+                { speaker: 'The Chronicle', text: 'The sailor at the hydrophone follows it with his ears. He counts the seconds aloud. Then he tears the headphones off his head.', hold: 4.2 },
+            ],
+        },
+
+        'b59-flash': {
+            kind: 'cinematic',
+            id: 'b59-flash',
+            environment: 'sargasso-1962',
+            next: 'exchange',
+            shots: [
+                { path: [[0, 9, 60], [0, 14, 80]], lookPath: [[20, 90, -400], [24, 130, -400]], duration: 11, fov: 52 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Where the American ships were, the sea stands up. In Washington nobody asks which captain it was, or how long he had been without orders. Before evening the bombers are on their way to Cuba.', hold: 5 },
+            ],
+        },
+
+        'b59-night': {
+            kind: 'cinematic',
+            id: 'b59-night',
+            environment: 'sargasso-1962',
+            place: { title: 'Sargasso Sea', subtitle: '27 October 1962, night' },
+            next: 'black-saturday',
+            shots: [
+                { path: [[-34, 9, 66], [-25, 12, 52]], lookPath: [[2, 12, 14], [3, 14, 16]], duration: 10, fov: 50 },
+                { path: [[-14, 25, -8], [-10, 25, -2]], lookPath: [[28, 13, 24], [36, 12, 27]], duration: 9, fov: 48 },
+                { path: [[51, 13.6, 29], [54, 13, 28.6]], lookPath: [[68, 11.4, 27], [68, 11.6, 27]], duration: 9, fov: 44 },
+                { path: [[14, 23, 28], [11, 22.6, 26]], lookPath: [[0, 20.8, 19.4], [0, 21, 19.4]], duration: 7, fov: 32 },
+                { path: [[-40, 20, -56], [-52, 27, -78]], lookPath: [[4, 10, 14], [6, 10, 24]], duration: 10, fov: 50 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'B-59 comes up into the night, in the middle of the American ships. The hatch opens, and the men breathe.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'Searchlights, aircraft, guns. No war. And over the water comes music.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'On the deck of a destroyer a jazz band is playing. The sailors of B-59 talked about it for the rest of their lives.', hold: 4.2 },
+                { speaker: 'Valentin Savitsky', text: 'They are asking whether we need help. Tell them: no. We are only getting some air.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'What lies in the bow of the boat, America will learn forty years later. Tonight, in the White House, nobody knows how close it was.', hold: 4.4 },
             ],
         },
 
@@ -1039,6 +1313,21 @@ export const coldWarScript: ExperienceScript = {
             epilogue: [
                 { text: 'Hundreds of millions die in the first day. The smoke from burning cities blocks out the sun, and crops fail across the world for years.', hold: 4.4 },
                 { text: 'Civilisation survives in the southern hemisphere, in places like Australia, Argentina and southern Africa. The Cold War is over, because there is nothing left to fight over.', hold: 4.4 },
+            ],
+        },
+        {
+            id: 'nuclear-war-b59',
+            title: 'Nuclear Apocalypse',
+            subtitle: 'It began with one torpedo from a boat without orders',
+            icon: '☢️',
+            color: '#7F1D1D',
+            linkedTimelineId: 'nuclear-war',
+            priority: 12,
+            requiresFlags: ['b59-launch'],
+            epilogue: [
+                { text: 'The three officers in the control room were sure that the war had already begun. It began with them.', hold: 4.2 },
+                { text: 'The Americans had told Moscow what five small bangs meant: come up, we will not shoot. Nobody had passed it on to the boats.', hold: 4.4 },
+                { text: 'Hundreds of millions die in the first day. The smoke of the burning cities hides the sun, and for years the harvests fail.', hold: 4.4 },
             ],
         },
         {

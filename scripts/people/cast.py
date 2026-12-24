@@ -134,6 +134,9 @@ HEROES = {
     'stalin': dict(avatar='Male_Adult_03', garment='tunic', shell=True, pockets=True, stand=True, buttons=[0], rows=5, boots='#171412', grey='#8b857b', hair=dict(offset=.009, wave=.001), beard=dict(style='walrus', color='#6f685f'), dye={'thigh+calf': '#8d8b80'}, materials=dict(cloth='#b9b5a6', hair='#837d74')),
     # Min-su in the summer of 1983, sixty years old, with the mail bag he never gave back
     'minsu': dict(avatar='Business_Male_02', garment='waistcoat', shell=True, vest=.06, pack=True, grey='#a5a096', age=.75, glasses='square', dye={'torso+arm': '#e9e5da', 'thigh+calf': '#6b665b'}, materials=dict(cloth='#4c7c7d', pack='#7a4e2e', pack2='#8d6038')),
+    # aboard B-59, 27 October 1962, in more than forty-five degrees: open shirts, and the captain's white-topped cap
+    'arkhipov': dict(avatar='Construction_Male_06', hair=dict(offset=.007), dye={'torso+arm': ('#d3d3c6', dict(keep='skin', contrast=.45)), 'thigh+calf': ('#262c3a', dict(contrast=.5)), 'foot': '#191a1d'}, materials=dict(hair='#241c18')),
+    'savitsky': dict(avatar='Construction_Male_05', cap=.05, hat='peaked-cap', dye={'torso+arm': ('#c3c6bb', dict(keep='skin', contrast=.4)), 'thigh+calf': '#232836', 'foot': '#191a1d'}, materials=dict(hat='#e6e4da', hat2='#1b1e27')),
     # ── Weimar ──
     'godin': dict(avatar='Pilot_Male_01', garment='tunic', shell=True, belt=True, pockets=True, cap=.055, hat='peaked-cap', epaulettes='flat', buttons=[0], rows=5, boots='#171412', dye={'thigh+calf': '#34493e'}, materials=dict(cloth='#3f5b4d', trim='#2f4439', hat='#34493e', hat2='#222f28', gold='#b9b3a0', leather='#2b211b')),
     'sergeant': dict(avatar='Business_Male_06', garment='tunic', shell=True, belt=True, pockets=True, hat='peaked-cap', epaulettes='flat', buttons=[0], rows=5, boots='#171412', beard=dict(style='moustache', color='#5a432f'), dye={'thigh+calf': '#34493e'}, materials=dict(cloth='#46624f', trim='#2f4439', hat='#34493e', hat2='#222f28', gold='#b9b3a0', leather='#2b211b')),
@@ -149,6 +152,8 @@ HEROES = {
     'stauffenberg': dict(avatar='Pilot_Male_01', garment='tunic', shell=True, belt=True, pockets=True, cap=.055, hat='peaked-cap', epaulettes='flat', buttons=[0], rows=5, boots='#171412', eyepatch=True, dye={'thigh+calf': '#55594a'}, materials=dict(cloth='#686c55', trim='#33402f', hat='#5d6150', hat2='#33402f', gold='#b9b3a0', leather='#2b211b')),
     'haeften': dict(avatar='Business_Male_03', garment='tunic', shell=True, belt=True, pockets=True, cap=.055, hat='peaked-cap', epaulettes='flat', buttons=[0], rows=5, boots='#171412', dye={'thigh+calf': '#55594a'}, materials=dict(cloth='#686c55', trim='#33402f', hat='#5d6150', hat2='#33402f', gold='#b9b3a0', leather='#2b211b')),
     'fellgiebel': dict(avatar='Business_Male_04', garment='tunic', shell=True, belt=True, pockets=True, hat='peaked-cap', epaulettes='flat', buttons=[0], rows=5, boots='#171412', glasses='round', dye={'thigh+calf': '#55594a'}, materials=dict(cloth='#5c604b', trim='#33402f', hat='#5d6150', hat2='#33402f', gold='#b9b3a0', leather='#2b211b')),
+    # Georg Elser, carpenter, thirty-six years old in the autumn of 1939
+    'elser': dict(avatar='Male_Adult_07', garment='labcoat', shell=True, vest=.055, belt=False, hair=dict(offset=.011, wave=.003), head=dict(width=.95, length=1.04), dye={'torso': ('#8c8573', dict(contrast=.3)), 'thigh+calf': '#3c3832', 'foot': '#2a211b'}, materials=dict(cloth='#4b4a42', hair='#2c211a')),
     # ── Russia ──
     # Nicholas I in December 1825, aged twenty-nine: the dark green of the Guards, red facings, clean-shaven
     'nicholas': dict(avatar='Business_Male_03', garment='tailcoat', shell=True, stand=True, cuffs=True, epaulettes=True, buttons=[-.05, .05], boots='#141210', head=dict(width=.98, length=1.04),

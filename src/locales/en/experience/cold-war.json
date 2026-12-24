@@ -249,10 +249,6 @@
         "1": {
           "text": "But under the sea, things go wrong. American destroyers drop practice depth charges to force a Soviet submarine, B-59, to surface. Its crew cannot reach Moscow, and the captain believes the war has started.",
           "speaker": "The Chronicle"
-        },
-        "2": {
-          "text": "He orders the submarine's nuclear torpedo to be prepared. Launching it needs the agreement of three officers. One of them, Vasili Arkhipov, says no.",
-          "speaker": "The Chronicle"
         }
       }
     },
@@ -683,6 +679,207 @@
           "text": "Not every flight ends this well. About a hundred people lose their lives in accidents during the airlift. The planes keep coming."
         }
       }
+    },
+    "b59-intro": {
+      "narration": {
+        "0": {
+          "text": "You are Vasili Arkhipov, chief of staff of the submarine flotilla, on board B-59. For days there has been no word from Moscow.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The batteries are almost empty, and the fans are off. It is forty-eight degrees in here. Each man gets one glass of water a day.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Like sitting in an iron barrel, and somebody outside has a hammer!",
+          "speaker": "Valentin Savitsky"
+        },
+        "3": {
+          "text": "In the bow lies a torpedo with a purple nose. The Americans above have no idea that it is there.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Submarine B-59",
+        "subtitle": "Sargasso Sea, 27 October 1962"
+      }
+    },
+    "explore-b59": {
+      "prompt": "Walk through the boat. Then give the captain your answer.",
+      "hotspots": {
+        "b59-heat": {
+          "label": "The Thermometer",
+          "title": "Forty-Eight Degrees",
+          "description": "By the motors it is over sixty. Men stand watch there for half an hour, and then the next one is carried out. Nobody talks. Talking uses up the air."
+        },
+        "b59-ears": {
+          "label": "The Hydrophone",
+          "title": "Five Bangs",
+          "description": "Destroyers, Comrade Captain, all round us. The bangs come in fives. Then a pause, then five again. If they want to hit us, why do they count?"
+        },
+        "b59-political": {
+          "label": "The Political Officer",
+          "title": "Two Voices",
+          "description": "I am with the captain. On any other boat that would be enough. But you are on this one, Vasili Alexandrovich, so it takes three of us."
+        },
+        "b59-special": {
+          "label": "The Special Torpedo",
+          "title": "The Purple Nose",
+          "description": "Its warhead is almost as strong as the bomb that fell on Hiroshima. One officer looks after it. He has slept beside it since they left the Arctic, with a pistol on his belt."
+        },
+        "b59-captain": {
+          "label": "The Captain",
+          "title": "Perhaps It Has Started",
+          "description": "No orders, no radio, and they are beating on my boat. Maybe the war has already begun up there, while we turn somersaults down here! I want that torpedo ready. Maslennikov says yes. And you?"
+        }
+      },
+      "deeds": {
+        "water": {
+          "verb": "Take a mug of water",
+          "reply": "For me? But that is your glass for today, Comrade Captain.",
+          "give": "Give him the water"
+        },
+        "valve": {
+          "verb": "Shut the valve",
+          "reply": "There. One thing on this boat that does what it is told."
+        }
+      }
+    },
+    "b59-choice": {
+      "title": "The Third Voice",
+      "prompt": "The captain wants the special torpedo made ready. The political officer agrees. Without your word, nothing happens.",
+      "options": {
+        "b59-refuse": {
+          "label": "Say No",
+          "description": "Go up instead, into the middle of their guns, and find out whether there is a war at all."
+        },
+        "b59-wait": {
+          "label": "Ask for One More Hour",
+          "description": "Say neither yes nor no, and let tempers cool. But the air is bad, and men are fainting."
+        },
+        "b59-agree": {
+          "label": "Say Yes",
+          "description": "If the war has begun, you may be the last who can still answer. He is the captain, and he is no fool."
+        }
+      }
+    },
+    "b59-no": {
+      "narration": {
+        "0": {
+          "text": "He orders the submarine's nuclear torpedo to be prepared. Launching it needs the agreement of three officers. One of them, Vasili Arkhipov, says no.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "They count, Valentin. Five, and a pause. A man who wants to kill you does not knock first. We go up.",
+          "speaker": "Vasili Arkhipov"
+        },
+        "2": {
+          "text": "And if you are wrong, I will never be able to tell you so. All right. Blow the tanks!",
+          "speaker": "Valentin Savitsky"
+        }
+      }
+    },
+    "b59-deep": {
+      "narration": {
+        "0": {
+          "text": "Another hour in the dark. Two men faint at the motors. Outside it goes on: five bangs, a pause, five bangs.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Comrade Captain, it is a signal. I think they are knocking.",
+          "speaker": "Hydrophone operator"
+        },
+        "2": {
+          "text": "Knocking! Then somebody had better open the door. Blow the tanks!",
+          "speaker": "Valentin Savitsky"
+        }
+      }
+    },
+    "b59-ready": {
+      "narration": {
+        "0": {
+          "text": "Tube one! We may die, but we will not disgrace our fleet!",
+          "speaker": "Valentin Savitsky"
+        },
+        "1": {
+          "text": "The torpedo slides into its tube. The officer who sleeps beside it turns his key. Now everybody is looking at the captain, and the captain is looking at you.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "b59-last": {
+      "title": "Tube One",
+      "prompt": "One order is still missing. You gave your word a minute ago. You can take it back.",
+      "options": {
+        "b59-stop": {
+          "label": "Take It Back",
+          "description": "Say in front of the whole crew that you were wrong. He may not listen any more."
+        },
+        "b59-fire": {
+          "label": "Let Him Give the Order",
+          "description": "Four destroyers and an aircraft carrier are above you. It will be over in a few minutes, for them and for you."
+        }
+      }
+    },
+    "b59-stopped": {
+      "narration": {
+        "0": {
+          "text": "Stop. I said yes, and now I say no. If this is a war, Valentin, it can wait ten minutes for us.",
+          "speaker": "Vasili Arkhipov"
+        },
+        "1": {
+          "text": "For a while only the dripping of the pipes can be heard. Then the captain lowers his hand. \"Pull it out of the tube,\" he says. \"And blow the tanks.\"",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "b59-fired": {
+      "narration": {
+        "0": {
+          "text": "The boat gives a jump as the torpedo leaves.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The sailor at the hydrophone follows it with his ears. He counts the seconds aloud. Then he tears the headphones off his head.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "b59-flash": {
+      "narration": {
+        "0": {
+          "text": "Where the American ships were, the sea stands up. In Washington nobody asks which captain it was, or how long he had been without orders. Before evening the bombers are on their way to Cuba.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "b59-night": {
+      "narration": {
+        "0": {
+          "text": "B-59 comes up into the night, in the middle of the American ships. The hatch opens, and the men breathe.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Searchlights, aircraft, guns. No war. And over the water comes music.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "On the deck of a destroyer a jazz band is playing. The sailors of B-59 talked about it for the rest of their lives.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "They are asking whether we need help. Tell them: no. We are only getting some air.",
+          "speaker": "Valentin Savitsky"
+        },
+        "4": {
+          "text": "What lies in the bow of the boat, America will learn forty years later. Tonight, in the White House, nobody knows how close it was.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Sargasso Sea",
+        "subtitle": "27 October 1962, night"
+      }
     }
   },
   "characters": {
@@ -702,13 +899,21 @@
       "name": "Fidel Castro",
       "role": "Leader of revolutionary Cuba"
     },
-    "reagan": {
-      "name": "Ronald Reagan",
-      "role": "40th President of the United States"
+    "arkhipov": {
+      "name": "Vasili Arkhipov",
+      "role": "Chief of staff of the submarine flotilla"
     },
-    "gorbachev": {
-      "name": "Mikhail Gorbachev",
-      "role": "General Secretary of the Soviet Communist Party"
+    "savitsky": {
+      "name": "Valentin Savitsky",
+      "role": "Captain of the submarine B-59"
+    },
+    "maslennikov": {
+      "name": "Ivan Maslennikov",
+      "role": "Political officer of B-59"
+    },
+    "listener": {
+      "name": "Hydrophone operator",
+      "role": "Listens to the sea for B-59"
     },
     "petrov": {
       "name": "Stanislav Petrov",
@@ -729,6 +934,14 @@
     "line-officer": {
       "name": "Telephone officer",
       "role": "Keeps the line to Moscow open"
+    },
+    "reagan": {
+      "name": "Ronald Reagan",
+      "role": "40th President of the United States"
+    },
+    "gorbachev": {
+      "name": "Mikhail Gorbachev",
+      "role": "General Secretary of the Soviet Communist Party"
     }
   },
   "title": "On the Brink",
@@ -743,6 +956,36 @@
         },
         "1": {
           "text": "Civilisation survives in the southern hemisphere, in places like Australia, Argentina and southern Africa. The Cold War is over, because there is nothing left to fight over."
+        }
+      }
+    },
+    "nuclear-war-b59": {
+      "title": "Nuclear Apocalypse",
+      "subtitle": "It began with one torpedo from a boat without orders",
+      "epilogue": {
+        "0": {
+          "text": "The three officers in the control room were sure that the war had already begun. It began with them."
+        },
+        "1": {
+          "text": "The Americans had told Moscow what five small bangs meant: come up, we will not shoot. Nobody had passed it on to the boats."
+        },
+        "2": {
+          "text": "Hundreds of millions die in the first day. The smoke of the burning cities hides the sun, and for years the harvests fail."
+        }
+      }
+    },
+    "nuclear-war-1983": {
+      "title": "Nuclear Apocalypse",
+      "subtitle": "A false alarm is answered with real missiles",
+      "epilogue": {
+        "0": {
+          "text": "The missiles that the satellites saw were sunlight on clouds. The ones that answered them were real."
+        },
+        "1": {
+          "text": "The two sides have more than fifty thousand warheads. Smoke from the burning cities hides the sun, and in the north nothing ripens for years."
+        },
+        "2": {
+          "text": "The records of that night burn with everything else. Nobody who survives ever learns how it began."
         }
       }
     },
@@ -835,21 +1078,6 @@
           "text": "But it was not bloodless. Tens of millions died in wars fought by others in Korea, Vietnam, Afghanistan, Angola and elsewhere. And about twelve thousand nuclear warheads still exist today."
         }
       }
-    },
-    "nuclear-war-1983": {
-      "title": "Nuclear Apocalypse",
-      "subtitle": "A false alarm is answered with real missiles",
-      "epilogue": {
-        "0": {
-          "text": "The missiles that the satellites saw were sunlight on clouds. The ones that answered them were real."
-        },
-        "1": {
-          "text": "The two sides have more than fifty thousand warheads. Smoke from the burning cities hides the sun, and in the north nothing ripens for years."
-        },
-        "2": {
-          "text": "The records of that night burn with everything else. Nobody who survives ever learns how it began."
-        }
-      }
     }
   },
   "dispatch": {
@@ -874,7 +1102,10 @@
       "middle": "My daughter teaches now. Her pupils ask where to go if the sirens sound.",
       "safe": "We carried bread across the street where the wall once stood.",
       "cost": "My daughter still keeps a bag packed under her desk.",
-      "loss": "The ovens went cold. I lost touch with my daughter’s school."
+      "loss": "The ovens went cold. I lost touch with my daughter’s school.",
+      "black-saturday": "They took everything before eight. Flour, candles, salt. Nobody said what for.",
+      "luna-choice": "My daughter is here with her suitcase. If it comes, she says, then all of us in one kitchen.",
+      "reykjavik-choice": "My granddaughter paints flowers on the Wall. I still get up at three, and nobody has to queue any more."
     },
     "notes": {
       "airlift": "Manifest · Coal competes with flour for space.",
@@ -893,7 +1124,12 @@
       "wait-radar": "Radar · Nothing yet. Fifteen minutes.",
       "report-attack": "Instruction · Every launch is reported at once.",
       "take-back": "Telephone · The line to Moscow is still open.",
-      "confirm-launch": "Computer · Reliability: highest."
+      "confirm-launch": "Computer · Reliability: highest.",
+      "b59-refuse": "Hydrophone · Five bangs, a pause, five bangs.",
+      "b59-wait": "Thermometer · Forty-eight degrees, and still climbing.",
+      "b59-agree": "Captain · Not a word from Moscow for days.",
+      "b59-stop": "Torpedo officer · The key is still in my hand.",
+      "b59-fire": "Political officer · I will not stand in your way."
     },
     "news": {
       "quarantine": "The bakery stays open. Karl keeps a radio by the scales.",
@@ -909,7 +1145,12 @@
       "wait-radar": "Karl lights the oven at four, as always. The radio plays dance music.",
       "report-attack": "A siren starts in the east of the city and stops again. Karl stands at the window with flour on his hands.",
       "take-back": "Karl opens the shop on time. There is nothing in the newspaper.",
-      "confirm-launch": "Every siren in Berlin starts at once. Karl rings his daughter. The line is dead."
+      "confirm-launch": "Every siren in Berlin starts at once. Karl rings his daughter. The line is dead.",
+      "b59-refuse": "Berlin never hears of it. Karl pushes the last tray into the oven.",
+      "b59-wait": "Karl cannot sleep. He goes downstairs and starts the dough an hour early.",
+      "b59-agree": "Karl lets a whole tray of rolls burn. That has never happened to him before.",
+      "b59-stop": "The radio is playing dance music. Karl leaves it on all night.",
+      "b59-fire": "The radio stops in the middle of a song."
     }
   },
   "memories": {
@@ -927,6 +1168,21 @@
     },
     "4": {
       "text": "A foreman at Tempelhof cut two pairs of shoe soles from a burst aircraft tyre. His daughters wore them until the blockade was over."
+    },
+    "5": {
+      "text": "Vasili Arkhipov hardly ever spoke about that afternoon in B-59, not even to his wife."
+    },
+    "6": {
+      "text": "An hour is missing from the log of B-59. Nobody ever asked Vasili Arkhipov what he had been waiting for."
+    },
+    "7": {
+      "text": "Only a handful of men knew that Vasili Arkhipov had first said yes. They kept it to themselves."
+    },
+    "8": {
+      "text": "The sailor with the headphones forgot the depth and the date. He never forgot the officer who carried a mug of water to him through the whole boat."
+    },
+    "9": {
+      "text": "One valve on B-59 stayed as it was until the boat was scrapped. An officer had shut it with his own hands, and nobody wanted to touch it."
     }
   }
 }

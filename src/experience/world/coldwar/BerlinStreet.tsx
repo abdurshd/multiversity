@@ -1,10 +1,13 @@
 /* A street in the west of Berlin after August 1961: the baker's shop, neighbours round a wireless, and the Wall where the
-   street used to go on. Laid out in metres; the witness stands at the origin and the street runs away to -z. */
+   street used to go on. It is seen on four days: the first week of the Cuban crisis, the Saturday when everybody bought bread, the
+   evening after the first bomb, and in 1986. Laid out in metres; the witness stands at the origin and the street runs away to -z. */
 import { useMemo } from 'react';
 import { CylinderGeometry, SphereGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { join, piece, pipe, slab, type Triple } from '../../battle/machines';
+import { Mood } from '../../look/Mood';
 import { Crowd, type Member } from '../../people/Crowd';
 import { useExperience } from '../../store';
+import { buildCase } from '../../walk/things';
 import type { Vec3 } from '../../types';
 import type { House } from '../houseKit';
 import { Houses } from '../Houses';
@@ -16,6 +19,7 @@ import { Many, type Spot } from '../helix/Many';
 import { Model } from '../Model';
 import { b, InstancedBoxes, Lamps } from '../modern/kit';
 import { canvasTexture } from '../textures';
+import { Graffiti } from './Graffiti';
 import { buildWatchtower, buildWire } from './machines';
 
 const M = 2.5, WALL = -30;
@@ -61,6 +65,44 @@ function buildWireless() {
     return join([...out, piece(pipe(.006, .62, .004, 6), '#c9cbc6', [.26, 1.48, -.08], [0, 0, -.25])]);
 }
 
+/** A small square car of the seventies and eighties. */
+function buildHatchback(paint: string) {
+    const out: BufferGeometry[] = [], glass = '#1f282c', dark = '#1c1e20';
+    out.push(piece(slab([[1.86, .34], [1.9, .62], [1.78, .8], [.82, .92], [.3, 1.38], [-1.28, 1.42], [-1.82, .86], [-1.86, .36]], 1.44, .07), paint));
+    for (const s of [-1, 1]) {
+        for (const z of [1.18, -1.22]) out.push(piece(new TorusGeometry(.225, .09, 10, 22), '#151617', [s * .69, .31, z], [0, Math.PI / 2, 0]), piece(pipe(.15, .05, .15, 14), '#a9adab', [s * .73, .31, z], ACROSS));
+        out.push(piece(slab([[.7, .93], [.27, 1.3], [-.36, 1.33], [-.36, .93]], .02, .004), glass, [s * .79, 0, 0]), piece(slab([[-.42, .93], [-.42, 1.33], [-1.2, 1.34], [-1.4, .93]], .02, .004), glass, [s * .79, 0, 0]));
+        out.push(piece(box(.03, .1, 2.6, .01), dark, [s * .8, .5, 0]), piece(pipe(.11, .04, .11, 18), '#f0f1ea', [s * .52, .66, 1.93], AHEAD), piece(box(.2, .22, .03), '#a3261f', [s * .56, .72, -1.92]), piece(box(.06, .1, .16, .02), dark, [s * .86, .96, .62]));
+    }
+    out.push(piece(box(1.2, .5, .02), glass, [0, 1.13, .62], [-.72, 0, 0]), piece(box(1.14, .46, .02), glass, [0, 1.15, -1.62], [.72, 0, 0]), piece(box(1.1, .16, .03), dark, [0, .66, 1.92]));
+    for (const z of [1.95, -1.93]) out.push(piece(box(1.5, .14, .1, .03), dark, [0, .42, z]));
+    return join([...out, piece(box(.5, .11, .015), '#f0eee4', [0, .43, 2.01])]);
+}
+const hatchGreen = () => buildHatchback('#54705a'), hatchYellow = () => buildHatchback('#c99b2e');
+/** A mattress, two cases and a cot, tied to a roof. */
+const buildLuggage = () => join([piece(box(1.1, .16, 1.75, .06), '#cfc4a8', [0, 1.6, -.35], [.02, 0, 0]), piece(box(.62, .22, .42, .03), '#6b4a30', [-.2, 1.79, -.1], [0, .1, 0]), piece(box(.5, .2, .38, .03), '#4a5a50', [.2, 1.78, -.72], [0, -.2, 0]), ...[-.75, .1].map(z => piece(box(1.16, .02, .03), '#2a2520', [0, 1.7, z]))]);
+
+/** A television set on the folding table; the picture is laid over it. */
+function buildSet(late: boolean) {
+    const wood = late ? '#2b2c2e' : '#6d4128', out = [piece(box(.92, .035, .56, .01), '#8a6a48', [0, .75, 0])];
+    for (const x of [-.4, .4]) for (const z of [-.22, .22]) out.push(piece(box(.035, .74, .035), '#6b5138', [x, .37, z], [0, 0, x > 0 ? .06 : -.06]));
+    out.push(piece(box(.78, .56, .4, .04), wood, [0, 1.05, 0]), piece(box(.6, .47, .02, .03), '#15181a', [-.06, 1.06, .2]), piece(box(.44, .34, .16, .05), '#2a2522', [0, 1.05, -.24]));
+    for (let i = 0; i < 3; i++) out.push(piece(pipe(.022, .03, .026, 14), late ? '#8c9092' : '#e5d9b8', [.32, 1.2 - i * .09, .21], AHEAD));
+    for (const x of [-.2, .2]) out.push(piece(pipe(.005, .58, .003, 6), '#c9cbc6', [x * .8, 1.58, -.06], [0, 0, -x * 2]));
+    return join(out);
+}
+const setOld = () => buildSet(false), setLate = () => buildSet(true);
+/** What is on: a warship and an aeroplane on Saturday, a warning in white letters after the bomb, and two men in front of a white house in 1986. */
+const ON_AIR = (day: Day) => canvasTexture(`karl-tv-${day}`, 256, (c, s) => {
+    const colour = day === 'late'; c.fillStyle = colour ? '#7f93a6' : '#aeb4b4'; c.fillRect(0, 0, s, s);
+    if (day === 'bomb') { c.fillStyle = '#0c0e0f'; c.fillRect(0, 0, s, s); c.fillStyle = '#e9efee'; c.textAlign = 'center'; c.font = 'bold 34px Arial, sans-serif'; ['BLEIBEN SIE', 'IM KELLER', '1. PROGRAMM'].forEach((w, i) => c.fillText(w, s / 2, 92 + i * 48)); }
+    else if (colour) {
+        c.fillStyle = '#4e6a4a'; c.fillRect(0, 170, s, 90); c.fillStyle = '#f2f2ec'; c.fillRect(66, 84, 124, 92); c.fillStyle = '#5b6670'; c.beginPath(); c.moveTo(56, 86); c.lineTo(128, 48); c.lineTo(200, 86); c.fill(); c.fillStyle = '#39454f'; for (let i = 0; i < 4; i++) c.fillRect(80 + i * 27, 104, 14, 24);
+        for (const [x, coat] of [[98, '#2a2f3a'], [156, '#53483c']] as const) { c.fillStyle = coat; c.fillRect(x - 20, 142, 40, 90); c.fillStyle = '#d9a987'; c.beginPath(); c.arc(x, 126, 15, 0, 7); c.fill(); } c.fillStyle = '#d9a987'; c.fillRect(116, 168, 24, 8);
+    } else { c.fillStyle = '#5f6769'; c.fillRect(0, 158, s, 100); c.fillStyle = '#2a2e30'; c.beginPath(); c.moveTo(24, 146); c.lineTo(236, 138); c.lineTo(216, 172); c.lineTo(44, 172); c.fill(); c.fillRect(96, 110, 60, 34); c.fillRect(120, 70, 6, 44); c.beginPath(); c.moveTo(150, 44); c.lineTo(222, 34); c.lineTo(224, 40); c.lineTo(150, 52); c.fill(); c.fillRect(180, 26, 10, 34); }
+    c.fillStyle = 'rgba(0,0,0,.16)'; for (let y = 0; y < s; y += 5) c.fillRect(0, y, s, 2);
+});
+
 /** Hollow blocks, laid in a hurry, with mortar squeezed out of the joints. */
 function wall(open: boolean) {
     const out: Placement[] = [], tones = ['#a5a297', '#98958a', '#b0ada2', '#8d8a80', '#a29a8c'];
@@ -72,6 +114,10 @@ function wall(open: boolean) {
     for (let i = -17; i <= 9; i++) if (!open || Math.abs(i + 3) > 3) out.push(b(i, 3.62, WALL, 1.02, .16, .42, i % 2 ? '#8a877d' : '#96938a'));
     return out;
 }
+
+/** The Wall of the later years: smooth slabs with a round pipe on top, so that no hand finds a hold. */
+const SMOOTH: Placement[] = Array.from({ length: 22 }, (_, i) => b(-17 + i * 1.22, 1.8, WALL, 1.2, 3.6, .22, i % 3 ? '#c6c4ba' : '#bdbbb1'));
+const PASTED: Placement[] = [b(5.24, 1.55, -9.4, .06, 2.3, 2.7, '#8a6a45'), ...[0, 1, 2, 3].map(i => b(5.19, .62 + i * .62, -9.4, .05, .5, 2.72, i % 2 ? '#9a7850' : '#83633f')), ...Array.from({ length: 42 }, (_, i) => b(4.75 + (Math.floor(i / 14) % 2) * .05, .15 + Math.floor(i / 14) * .24, -11.4 + (i % 14) * .36 + (Math.floor(i / 14) % 2) * .16, .42, .22, .4, ['#a08d66', '#93815c', '#ab976e'][i % 3], [0, i * .7 % .3, 0]))];
 
 const KERBS: Placement[] = [b(-3.3, .06, -11, .24, .16, 50, '#8d8a80'), b(-10.7, .06, -11, .24, .16, 50, '#8d8a80'), ...Array.from({ length: 24 }, (_, i) => b(-7, .055, 12 - i * 2, .1, .01, .9, '#c9c5b6'))];
 
@@ -107,18 +153,49 @@ const THROUGH: Member[] = Array.from({ length: 14 }, (_, i) => ({
     clip: (['cheer', 'clap', 'talk', 'look', 'cheer', 'talk2', 'clap'] as const)[i % 7], phase: i * 1.3 % 8, tint: ['#6a5a4a', '#8a4a44', '#4a5662', '#7c7458', '#5a4a62', '#7a6a5a'][i % 6],
 }));
 
+type Day = 'first' | 'saturday' | 'bomb' | 'late';
+const DAYS: Partial<Record<string, Day>> = { 'black-saturday': 'saturday', 'luna-choice': 'bomb', 'reykjavik-choice': 'late' };
+
+/** The Saturday: a queue that begins at the baker's door and goes round behind the set. */
+const QUEUE: Member[] = (() => {
+    const kinds = ['headscarf-woman', 'coat-man', 'coat-woman', 'elder-coat', 'blouse-woman', 'cap-man', 'suit-woman', 'suit-hat', 'coat-woman', 'headscarf-woman', 'cap-man', 'coat-man', 'elder-coat', 'suit-woman'];
+    const tints = ['#6d5a52', '#4a4e52', '#7d6a58', '#5b554c', '#6b5560', '#5c5648', '#6a5a66', '#4c5058'];
+    return kinds.map((kind, i): Member => { const t = i / 13, x = 4.5 - 7.2 * t ** 1.25, z = -6.9 - 3.1 * Math.sin(t * 2.6); return { kind, position: [x, 0, z], facing: 1.75 + t * .5, clip: (['wait', 'look', 'breathe', 'wait', 'think', 'talk'] as const)[i % 6], phase: i * 1.7 % 9, tint: tints[i % 8] }; });
+})();
+/** After the bomb: the daughter with her case, and two people who are in a hurry. */
+const LEAVING: Member[] = [
+    { kind: 'coat-woman', position: [1.75, 0, -1.3], facing: -.5, clip: 'talk', phase: 2, tint: '#8a4f46' }, { kind: 'boy', position: [2.5, 0, -1.9], facing: -.4, clip: 'look', phase: 4, size: .7 },
+    { kind: 'coat-man', position: [-3.3, 0, -10.2], facing: -1.6, clip: 'crouch', phase: 1, tint: '#4a4e52' }, { kind: 'headscarf-woman', position: [-5.7, 0, -8.6], facing: 1.2, clip: 'urge', phase: 5, tint: '#6d5a52' }, { kind: 'cap-man', position: [-8.2, 0, -19], facing: .2, clip: 'run', phase: 1, tint: '#5c5648' },
+];
+/** 1986: the daughter, grown grey herself, her girl at the Wall with a brush, and people in the clothes of the eighties. */
+const LATE: Member[] = [
+    { kind: 'modern-woman-2', position: [1.7, 0, -1.4], facing: -.6, clip: 'talk', phase: 2 }, { kind: 'modern-girl', position: [-1.7, 0, WALL + .75], facing: Math.PI, clip: 'present', phase: 1 }, { kind: 'modern-boy', position: [-4.2, 0, WALL + .8], facing: Math.PI, clip: 'present', phase: 4 },
+    { kind: 'modern-man-7', position: [-2.3, 0, -5.2], facing: 1.2, clip: 'listen', phase: 3 }, { kind: 'modern-woman-6', position: [-1.2, 0, -6.4], facing: .2, clip: 'think', phase: 6 }, { kind: 'modern-man-2', position: [.2, 0, -6.1], facing: -.5, clip: 'listen', phase: 1 }, { kind: 'elder-coat', position: [.7, 0, -4.8], facing: -1.4, clip: 'nod', phase: 5, tint: '#6b6457' },
+    { kind: 'modern-man-1', position: [-11.7, 0, -7], facing: 0, clip: 'talk', phase: 3 }, { kind: 'modern-woman-3', position: [-11.7, 0, -5.8], facing: Math.PI, clip: 'talk2', phase: 3 }, { kind: 'modern-man-3', position: [-5.4, 0, -26.8], facing: Math.PI, clip: 'look', phase: 2 },
+];
+
+/** Which day it is, by the decision that is being made; the endings lie after 1986 or, if it never came to that, in 1962. */
+function useDay(): Day {
+    return useExperience(s => s.phase === 'ending' ? s.decisions.some(d => d.beatId === 'reykjavik-choice') ? 'late' : 'first' : DAYS[s.beatId ?? ''] ?? 'first');
+}
+
 export function BerlinStreet() {
+    const day = useDay(), late = day === 'late';
     const open = useExperience(s => s.phase === 'ending' && ['wall-falls', 'coexistence'].includes(s.ending?.id ?? ''));
-    const blocks = useMemo(() => wall(open), [open]), people = useMemo(() => [...LISTENERS, ...(open ? THROUGH : PASSERS)], [open]);
+    const blocks = useMemo(() => late && !open ? SMOOTH : wall(open), [open, late]);
+    const people = useMemo(() => day === 'bomb' ? LEAVING : late && !open ? LATE : [...(day === 'saturday' ? [...LISTENERS.slice(4), ...QUEUE] : LISTENERS), ...(open ? THROUGH : PASSERS)], [open, day, late]);
     const road = useMemo(() => { const { map, bump, span } = tarmac('#6d6c69'), m = map.clone(), n = bump.clone(); for (const t of [m, n]) t.repeat.set(7.4 * M / span, 60 * M / span); return { m, n }; }, []);
     return <group>
+        {day === 'bomb' && <Mood top="#39415a" horizon="#b7785a" sun="#ffb07a" cover={.72} sunAt={[-70, 16, -60]} />}
         <Surface at={[-3 * M, .02, -14 * M]} size={[44 * M, 74 * M]} kind="limestone" tile={7} />
         <mesh rotation-x={-Math.PI / 2} position={[-7 * M, .08, (WALL + 25) * M]} receiveShadow><planeGeometry args={[7.2 * M, 50 * M]} /><meshStandardMaterial map={road.m} bumpMap={road.n} bumpScale={1.2} roughness={.82} userData-grain="none" /></mesh>
         <Houses list={RIGHT} metre={M} lit={.3} /><Houses list={LEFT} metre={M} lit={.16} /><Houses list={EAST} metre={M} lit={0} />
         <Lamps points={LAMP_SPOTS} height={11} color="#39443d" />
         <Sign text="BÄCKEREI" at={[5.38 * M, 3.42 * M, -6.8 * M]} width={5 * M} height={.62 * M} rotation={[0, -Math.PI / 2, 0]} color="#f1dfb2" lit={false} />
         <group scale={M}>
-            <InstancedBoxes items={KERBS} /><InstancedBoxes items={blocks} shadow />
+            <InstancedBoxes items={KERBS} /><InstancedBoxes key={late ? 'smooth' : 'laid'} items={blocks} shadow />
+            {late && !open && <><mesh position={[-4.2, 3.66, WALL]} rotation-z={Math.PI / 2} castShadow><cylinderGeometry args={[.2, .2, 26.8, 16]} /><meshStandardMaterial color="#b9b7ac" roughness={.9} /></mesh><group scale={1 / M}><Graffiti at={[-4.2 * M, 1.75 * M, (WALL + .125) * M]} long={26.4 * M} high={3.3 * M} /></group></>}
+            {day === 'bomb' && <><InstancedBoxes items={PASTED} shadow /><Model build={buildLuggage} position={[-4.45, .03, -11.6]} roughness={.85} metalness={0} grain="none" /><Model build={buildCase} position={[1.25, 0, -.9]} rotation={[0, .4, 0]} scale={1.25} roughness={.7} metalness={0} grain="none" /></>}
             <Many build={wire} spots={WIRES} roughness={.6} metalness={.4} />
             <InstancedBoxes items={JAMBS} shadow />
             <Model build={buildWatchtower} position={[2.6, 0, WALL - 7]} rotation={[0, .3, 0]} roughness={.85} metalness={0} />
@@ -127,10 +204,11 @@ export function BerlinStreet() {
                 <mesh position={[0, 2, .034]}><planeGeometry args={[2.24, 1.66]} /><meshStandardMaterial map={NOTICE} roughness={.75} userData-grain="none" /></mesh>
                 {[-.95, .95].map(x => <mesh key={x} position={[x, .6, -.04]} castShadow><boxGeometry args={[.09, 1.3, .09]} /><meshStandardMaterial color="#6b6455" /></mesh>)}
             </group>
-            <Model build={beetleGrey} position={[-4.45, .03, -11.6]} rotation={[0, .02, 0]} roughness={.28} metalness={.3} grain="none" />
-            <Model build={beetleRed} position={[-9.6, .03, -5.4]} rotation={[0, Math.PI, 0]} roughness={.28} metalness={.3} grain="none" />
+            <Model build={late ? hatchGreen : beetleGrey} position={[-4.45, .03, -11.6]} rotation={[0, .02, 0]} roughness={.28} metalness={.3} grain="none" />
+            <Model build={late ? hatchYellow : beetleRed} position={[-9.6, .03, -5.4]} rotation={[0, Math.PI, 0]} roughness={.28} metalness={.3} grain="none" />
             <Model build={buildColumn} position={[-2.1, 0, -13.6]} roughness={.9} metalness={0} grain="none" />
-            <Model build={buildWireless} position={[-1, 0, -4.7]} rotation={[0, .2, 0]} roughness={.5} metalness={.05} grain="none" />
+            {day === 'first' ? <Model build={buildWireless} position={[-1, 0, -4.7]} rotation={[0, .2, 0]} roughness={.5} metalness={.05} grain="none" />
+                : <group position={[-1, 0, -4.4]} rotation-y={.2}><Model build={late ? setLate : setOld} roughness={.45} metalness={.05} grain="none" /><mesh position={[-.06, 1.06, .213]}><planeGeometry args={[.52, .4]} /><meshBasicMaterial map={ON_AIR(day)} toneMapped={false} /></mesh></group>}
             <Crowd members={people} />
         </group>
         <pointLight position={[-1 * M, 1.1 * M, -4.3 * M]} intensity={6} distance={7} color="#ffce86" />

@@ -570,6 +570,237 @@
         }
       }
     },
+    "elser-intro": {
+      "narration": {
+        "0": {
+          "text": "Autumn 1939. Poland has fallen in five weeks, and the great war is only beginning. In a beer hall in Munich, a light goes on after midnight.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "You are Georg Elser, a carpenter from Königsbronn. Nobody sent you, and nobody knows. Every evening you eat your supper here, hide upstairs, and wait until the doors are locked.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "On the eighth of November he will stand there, in front of this pillar. If nobody stops him, he will never stop.",
+          "speaker": "Georg Elser"
+        }
+      },
+      "place": {
+        "title": "Bürgerbräukeller, Munich",
+        "subtitle": "Autumn 1939, after midnight"
+      }
+    },
+    "explore-keller": {
+      "prompt": "Look round the hall, and leave nothing behind. Then go back to the pillar.",
+      "hotspots": {
+        "keller-tables": {
+          "label": "The Long Tables",
+          "title": "Who Sits Here",
+          "description": "Three thousand people come on that evening. Most of them wore the uniform long before it paid. But somebody also has to play the music, and somebody has to carry the beer."
+        },
+        "keller-store": {
+          "label": "The Gallery",
+          "title": "The Hiding Place",
+          "description": "Up there is a storeroom full of boxes. You crouch behind them until the last guest has gone. The dog in the yard knows you. You share your supper with him."
+        },
+        "keller-stand": {
+          "label": "The Speaker's Stand",
+          "title": "Always the Same Evening",
+          "description": "Every year, on the eighth of November, he talks here about the putsch of 1923. He begins at half past eight and stops at ten. He has never missed it."
+        },
+        "keller-clocks": {
+          "label": "The Two Clocks",
+          "title": "In Case One Stops",
+          "description": "I used to work in a clock factory. There are two of them, in case one stops. They do what you tell them, and then you cannot tell them anything else."
+        },
+        "keller-pillar": {
+          "label": "The Pillar",
+          "title": "A Door That Is Not There",
+          "description": "You have built a small door into the oak. When it is shut, the best carpenter in Bavaria would walk past it. Now it stands wide open. And somebody is turning a key in the side door."
+        }
+      },
+      "deeds": {
+        "torch": {
+          "verb": "Hang a blue cloth over the torch",
+          "reply": "Blue. From the yard it looks like moonlight."
+        },
+        "dust": {
+          "verb": "Sweep up the sawdust",
+          "reply": "Every morning I carry a piece of this pillar through Munich, and nobody asks what is in the case.",
+          "give": "Put the case by the back door"
+        }
+      }
+    },
+    "elser-round": {
+      "title": "The Watchman",
+      "prompt": "A lantern comes into the hall. The little door in the pillar is open, and your knees are white with dust.",
+      "options": {
+        "elser-still": {
+          "label": "Put Out the Torch",
+          "description": "Pull the door shut and do not breathe. He has walked past you on thirty nights. Tonight he is slower than usual."
+        },
+        "elser-talk": {
+          "label": "Step Out and Say Something",
+          "description": "You fell asleep over your beer, and now you cannot find your cap. He will look at your hands. Perhaps he will look at your knees."
+        },
+        "elser-leave": {
+          "label": "Take Your Tools and Go",
+          "description": "Out through the kitchen, and never come back. Somebody else will do it. There are eighty million Germans."
+        }
+      }
+    },
+    "elser-morning": {
+      "narration": {
+        "0": {
+          "text": "The lantern goes past. The old man tries a door, coughs, and is gone. It takes a quarter of an hour before the carpenter dares to move his feet.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Thirty-five nights. I can hardly kneel any more. Now it is only a question of the clock.",
+          "speaker": "Georg Elser"
+        }
+      }
+    },
+    "elser-seen": {
+      "narration": {
+        "0": {
+          "text": "Your cap? You are holding it, man. Go home. And next time, sleep in a bed.",
+          "speaker": "Watchman"
+        },
+        "1": {
+          "text": "He lifts the lantern once more, to the white knees. He has been a workman himself. He says nothing, not that night and not the next morning.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "elser-gone": {
+      "narration": {
+        "0": {
+          "text": "In the morning there is a man on the train to Königsbronn, with a heavy case on his knees. On the eighth of November the speaker stands in front of an oak pillar like any other. Nobody else has come.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "elser-clock": {
+      "title": "What Time?",
+      "prompt": "The last night. When the clocks run and the door is shut, nobody can take it back, not even you.",
+      "options": {
+        "elser-late": {
+          "label": "Twenty Past Nine",
+          "description": "In the middle of the speech. That is how it has been every year, and he is a man of habits."
+        },
+        "elser-early": {
+          "label": "Nine O'Clock",
+          "description": "This year there is a war. Perhaps he will be in a hurry. But before nine the waitresses are still among the tables."
+        },
+        "elser-stop": {
+          "label": "Let Them Stand Still",
+          "description": "A girl here always gives you a second potato and does not write it down. On that evening she will be working."
+        }
+      }
+    },
+    "elser-empty": {
+      "narration": {
+        "0": {
+          "text": "I have done the sum every night. There are always people left over on the other side.",
+          "speaker": "Georg Elser"
+        },
+        "1": {
+          "text": "He shuts the little door from outside. On the eighth of November the hall is full, the speech is short, and in the pillar two clocks stand still. The war goes on.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "elser-border": {
+      "title": "Thirty Metres",
+      "prompt": "Konstanz, 8 November, a quarter to nine. Behind the fence is Switzerland. At the open window the customs men are listening to the wireless. It is his voice.",
+      "options": {
+        "elser-go": {
+          "label": "Go Now",
+          "description": "They are listening to him, not to you. In one minute you will be in another country."
+        },
+        "elser-wait": {
+          "label": "Lie Down in the Leaves",
+          "description": "Wait until the speech is over and they shut the window. It is cold, and every quarter of an hour somebody walks along the fence."
+        }
+      }
+    },
+    "elser-caught": {
+      "narration": {
+        "0": {
+          "text": "He has almost reached the wire when somebody calls out. They empty his pockets on a table: a pair of pliers, a few screws, and a picture postcard of a beer hall in Munich.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "I was only looking for somebody I know.",
+          "speaker": "Georg Elser"
+        }
+      }
+    },
+    "elser-over": {
+      "narration": {
+        "0": {
+          "text": "The window is shut, and the light goes out. A man climbs over a fence and tears his trousers. On the other side, for the first time in weeks, he walks upright.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "elser-blast": {
+      "narration": {
+        "0": {
+          "text": "In Munich there is fog. No aeroplane will fly tonight, so he has to take the train. He begins early, he is brief, and at seven minutes past nine he leaves the hall.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The musicians stay. So do the waitresses. One of them, Maria Henle, is collecting the empty glasses in front of the stand.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Thirteen minutes later the pillar bursts, and the ceiling comes down. Maria Henle dies, and seven others with her. The man it was meant for is sitting in his train.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Bürgerbräukeller, Munich",
+        "subtitle": "8 November 1939"
+      }
+    },
+    "elser-cell": {
+      "narration": {
+        "0": {
+          "text": "The police will not believe that one carpenter did this alone. He draws every joint and every hinge for them, until they have to. Then they lock him up, without a trial and without a name.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "elser-newspaper": {
+      "narration": {
+        "0": {
+          "text": "In a Swiss village a carpenter reads the newspaper standing up. Eight dead. He reads their names twice. The one he is looking for is not among them.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "elser-nine": {
+      "narration": {
+        "0": {
+          "text": "In Munich there is fog. No aeroplane will fly tonight, so he has to take the train, and he talks faster than in other years.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "He means to stop in a few minutes. Then it is nine o'clock.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "It takes an hour until the dust has settled. He is dead. So are people who came to play music, and to carry beer. In the street nobody cheers. Everybody is waiting to be told what to think.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Bürgerbräukeller, Munich",
+        "subtitle": "8 November 1939"
+      }
+    },
     "war-years": {
       "narration": {
         "0": {
@@ -808,6 +1039,10 @@
       "name": "Joseph Goebbels",
       "role": "Nazi propaganda chief"
     },
+    "elser": {
+      "name": "Georg Elser",
+      "role": "Carpenter from Königsbronn"
+    },
     "stauffenberg": {
       "name": "Claus von Stauffenberg",
       "role": "Colonel, chief of staff of the Replacement Army"
@@ -824,6 +1059,27 @@
   "title": "The Republic's Last Line",
   "era": "Munich · 1923",
   "endings": {
+    "carpenter": {
+      "title": "The Carpenter",
+      "subtitle": "Hitler dies in Munich on 8 November 1939",
+      "epilogue": {
+        "0": {
+          "text": "Hermann Göring takes his place. The soldiers swear a new oath, and the newspapers write that it was the British."
+        },
+        "1": {
+          "text": "His generals never wanted to march into France that winter. Now they have a reason to wait. Through Sweden, a first careful question goes to London."
+        },
+        "2": {
+          "text": "Georg Elser is shot before Christmas. Nobody tells him that he was right about the time."
+        },
+        "3": {
+          "text": "In a Swiss village a man with a Swabian accent builds doors. People say they shut better than any others."
+        },
+        "4": {
+          "text": "In Poland the shootings go on, because one man was never the whole of it. Nobody in this world will ever know how many people are alive tonight who should have been dead."
+        }
+      }
+    },
     "republic-endures": {
       "title": "The Republic Endures",
       "subtitle": "Hitler is stopped in time · German democracy survives",
@@ -907,6 +1163,9 @@
           "text": "The war in Europe ends about eight months early. In our history, more German soldiers died in those last ten months than in all the years of the war before, and hundreds of thousands of prisoners died in the camps."
         },
         "1": {
+          "text": "In Dachau a door is unlocked, and a carpenter is told that he can go home. He asks what day it is."
+        },
+        "2": {
           "text": "Stauffenberg and his fellow conspirators are honoured in Germany as the men who tried to end the war, as they are in our history, but here they succeeded."
         }
       }
@@ -919,6 +1178,9 @@
           "text": "Himmler's regime fights on until the spring of 1945, when Germany is overrun from east and west, much as it was in our history."
         },
         "1": {
+          "text": "Georg Elser is shot in the camp at Dachau on 9 April 1945, twenty days before the Americans come. For many years hardly anybody in Germany wants to hear his name."
+        },
+        "2": {
           "text": "The bomb changed who gave the orders, but not the end of the war. A regime is more than one man."
         }
       }
@@ -934,6 +1196,12 @@
           "text": "The war in Europe has killed more than forty million people. Six million Jews were murdered in the Holocaust. Germany is divided for forty-five years."
         },
         "2": {
+          "text": "Georg Elser is shot in the camp at Dachau on 9 April 1945, twenty days before the Americans come. For many years hardly anybody in Germany wants to hear his name."
+        },
+        "3": {
+          "text": "In a Swiss village a carpenter hears on the wireless that it is over. He switches it off and goes on planing his door."
+        },
+        "4": {
           "text": "The Weimar Republic was not destroyed by one man. It fell because, at each turning point, the people who could have stopped him chose not to."
         }
       }
@@ -977,7 +1245,15 @@
       "sign": "Draft · Civil liberties would be suspended.",
       "refuse": "Otto · My neighbor still needs protection.",
       "one-charge": "Letter · Families fear reprisals.",
-      "two-charges": "Otto · Even a change of government cannot bring the dead back."
+      "two-charges": "Otto · Even a change of government cannot bring the dead back.",
+      "elser-still": "Carpenter · He has never looked behind the pillar.",
+      "elser-talk": "Watchman · I know every cap that gets left here.",
+      "elser-leave": "Timetable · Half past six, to Königsbronn.",
+      "elser-late": "Newspaper · He speaks until ten, as in every year.",
+      "elser-early": "Newspaper · This year the evening will be kept short.",
+      "elser-stop": "Waitress · Shall I give you a second potato?",
+      "elser-go": "Customs house · The wireless is turned up loud.",
+      "elser-wait": "Garden · Wet leaves, and a dog on the other side."
     },
     "news": {
       "lenient": "The speeches are back in circulation. Otto takes the buyers’ ledger home.",
@@ -990,7 +1266,32 @@
       "sign": "The police request the customer list. Otto closes early.",
       "refuse": "A lawyer arrives to take the neighbors’ statements.",
       "one-charge": "Arrests follow. Another family disappears from Otto’s street.",
-      "two-charges": "Otto starts a list of the missing. The first page fills before noon."
+      "two-charges": "Otto starts a list of the missing. The first page fills before noon.",
+      "elser-still": "At five in the morning a car stops in Otto’s street. Then it drives on.",
+      "elser-talk": "A watchman buys a crime novel from Otto. He says he likes the quiet ones.",
+      "elser-leave": "Otto puts the newspaper in the window. It says what it said yesterday.",
+      "elser-late": "Otto winds the clock over the door and goes to bed.",
+      "elser-early": "The clock over Otto’s door is a few minutes fast. He leaves it like that.",
+      "elser-stop": "Otto’s clock has stopped. He notices it only in the evening.",
+      "elser-go": "Police stand at the station and look at every pair of hands.",
+      "elser-wait": "Somebody has pushed a Swiss postcard under Otto’s door. There is nothing written on it."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "The women who swept the Bürgerbräukeller in the autumn of 1939 never noticed anything on the floor. They remembered that, later, when they were asked."
+    },
+    "1": {
+      "text": "A neighbour in the Rosenheimer Straße had seen a blue light in the hall at night. She took it for the moon."
+    },
+    "2": {
+      "text": "A night watchman in Munich once sent a man home to bed. He told his wife about it many years later, and nobody else."
+    },
+    "3": {
+      "text": "The Bürgerbräukeller was pulled down in 1979. In one of its pillars the workmen found a small door, and behind it a hole."
+    },
+    "4": {
+      "text": "The Bürgerbräukeller was pulled down in 1979. In one of its pillars the workmen found two clocks. Nobody could explain them."
     }
   }
 }

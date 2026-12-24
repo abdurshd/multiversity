@@ -65,6 +65,22 @@ export function buildPoster() {
     return join(out);
 }
 
+/** A tin mug full of water. */
+export function buildMug() {
+    return join([
+        piece(turned([[0, 0], [.044, 0], [.047, .008], [.047, .095], [.049, .1], [.044, .1], [.043, .07], [0, .07]], 26), '#e4e0d2'), piece(new TorusGeometry(.046, .003, 6, 26), '#2f4a6b', [0, .1, 0], [Math.PI / 2, 0, 0]),
+        piece(new CylinderGeometry(.043, .043, .004, 22), '#8fb7c2', [0, .084, 0]), piece(new TorusGeometry(.028, .006, 7, 16, Math.PI), '#e4e0d2', [.047, .052, 0], [0, 0, -Math.PI / 2]),
+    ]);
+}
+
+/** A small workman's case with worn corners. */
+export function buildCase() {
+    const out: BufferGeometry[] = [piece(new BoxGeometry(.46, .3, .15), '#6b4a30', [0, .16, 0]), piece(new BoxGeometry(.468, .012, .158), '#3c2819', [0, .235, 0]), piece(new TorusGeometry(.055, .011, 8, 18, Math.PI), '#3c2819', [0, .312, 0])];
+    for (const x of [-.13, .13]) out.push(piece(new BoxGeometry(.035, .05, .01), '#b89a58', [x, .235, .08]));
+    for (const x of [-.215, .215]) for (const y of [.03, .29]) out.push(piece(new BoxGeometry(.045, .045, .162), '#4a3120', [x, y, 0]));
+    return join(out);
+}
+
 interface ThingDef {
     build: () => BufferGeometry;
     /** Where the hands hold it: half the width between them, and the place before the chest, in metres. */
@@ -81,5 +97,7 @@ export const THINGS: Record<ThingId, ThingDef> = {
     soup: { build: buildSoup, grip: { half: .24, up: -.27, ahead: .4 }, hands: .22, roughness: .32, metalness: .55, steam: true },
     poster: { build: buildPoster, grip: { half: .24, up: -.12, ahead: .36 }, hands: .3, roughness: .95, metalness: 0 },
     module: { build: buildModule, grip: { half: .26, up: -.2, ahead: .38 }, hands: .03, roughness: .4, metalness: .4 },
+    mug: { build: buildMug, grip: { half: .06, up: -.16, ahead: .34 }, hands: .05, roughness: .35, metalness: .1 },
+    case: { build: buildCase, grip: { half: .16, up: -.3, ahead: .34 }, hands: .2, roughness: .7, metalness: 0 },
     basket: { build: buildBasket, grip: { half: .22, up: -.26, ahead: .38 }, hands: .17, roughness: .8, metalness: 0 },
 };

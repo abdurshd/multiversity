@@ -440,7 +440,7 @@ const CASES = [[-26, -44, .3], [-23.4, -45.6, .2], [-25, -44.8, .3], [14, -52, -
 
 export function Cuba1962() {
     const { id, line, ending } = useStage();
-    const exchange = id === 'exchange' || ending === 'nuclear-war';
+    const exchange = id === 'exchange' || ending === 'nuclear-war' || ending === 'nuclear-war-b59';
     const battle = id === 'cuba-battle';
     const beaten = id === 'invasion-fails' || ending === 'soviet-victory-cuba';
     const palms = useMemo<Vec3[]>(() => {
