@@ -124,9 +124,9 @@ function buildTent() {
 }
 
 function Television({ wide, at }: { wide: number; at: Vec3 }) {
-    const face = useRef<MeshBasicMaterial>(null);
+    const face = useRef<MeshBasicMaterial>(null), given = useStage().id === 'given';
     useFrame(({ clock }) => { face.current?.color.setScalar(.92 + .06 * Math.sin(clock.elapsedTime * 11) * Math.sin(clock.elapsedTime * 3.1)); });
-    return <mesh position={at}><planeGeometry args={[wide, wide * .76]} /><meshBasicMaterial ref={face} map={SPLIT()} toneMapped={false} /></mesh>;
+    return <mesh position={at}><planeGeometry args={[wide, wide * .76]} /><meshBasicMaterial ref={face} map={SPLIT(given)} toneMapped={false} /></mesh>;
 }
 
 export function Yeouido() {
