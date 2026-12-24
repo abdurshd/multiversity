@@ -20,6 +20,8 @@ import { Surface } from './scenery';
 
 /** Scene units for a metre: the usual size of the player's figure. */
 export const M = 2.84;
+/** A constant, so that the sky is set once. */
+const LOW: [number, number, number] = [-90, 26, 60];
 type Hour = 'day' | 'night' | 'dusk' | 'snow' | 'blue';
 
 // ── the garden ──
@@ -118,7 +120,7 @@ export function Konopiste({ winter = false, visiting = false }: { winter?: boole
     return <group>
         {hour === 'night' && <Mood top="#0f1a34" horizon="#33456a" sun="#a9c0f0" night cover={.3} power={.42} film="night" />}
         {hour === 'blue' && <Mood top="#1b2947" horizon="#5b6c8e" sun="#b4c6ee" night cover={.5} power={.5} film="night" />}
-        {hour === 'dusk' && <Mood horizon="#eec48c" sun="#ffcf90" cover={.3} sunAt={[-90, 26, 60]} glare="#ffc98a" film="dusk" />}
+        {hour === 'dusk' && <Mood horizon="#eec48c" sun="#ffcf90" cover={.3} sunAt={LOW} glare="#ffc98a" film="dusk" />}
         <Wood trees={trees} />
         <group scale={M}>
             <mesh rotation-x={-Math.PI / 2} position={[0, .012, 6]} receiveShadow><planeGeometry args={[88, 60]} /><meshStandardMaterial map={lawn} color={snow ? '#f4f7fb' : '#ffffff'} roughness={1} /></mesh>
@@ -142,8 +144,8 @@ export function Konopiste({ winter = false, visiting = false }: { winter?: boole
             {!visiting && <Crowd key={moment} members={people} />}
             {!visiting && <Company moment={moment} />}
         </group>
-        <pointLight position={[0, 3 * M, -9.4 * M]} color="#ffd08a" intensity={night ? 460 : 0} distance={52} decay={1.6} />
-        <pointLight position={[2.6 * M, 2.8 * M, 5 * M]} color="#ffd08a" intensity={night ? 420 : 0} distance={46} decay={1.6} />
+        <pointLight position={[0, 3 * M, -9.4 * M]} color="#ffd08a" intensity={night ? 170 : 0} distance={52} decay={1.6} />
+        <pointLight position={[2.6 * M, 2.8 * M, 5 * M]} color="#ffd08a" intensity={night ? 130 : 0} distance={46} decay={1.6} />
         <pointLight position={[-10.2 * M, 1.4 * M, -8.6 * M]} color="#ff9a4a" intensity={snow ? 90 : 0} distance={20} decay={1.7} />
     </group>;
 }

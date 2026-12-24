@@ -968,6 +968,236 @@
           "text": "Bugun tongda oqim qayiqlarning koʻpini ancha sharqqa surib yubordi. Qumdagilarning deyarli hech biri rejada koʻrsatilgan joyida emas."
         }
       }
+    },
+    "explore-harwich": {
+      "place": {
+        "title": "Harvich, Parkeston bandargohi",
+        "subtitle": "1940-yil 21-iyul"
+      },
+      "prompt": "Siz Chet elliklar boʻlimining xizmatchisisiz. Germaniya bilan tuzilgan sulhda «nomi koʻrsatilgan shaxslar» haqida band bor, ismlar esa sizning stolingizda. Avval bandargohni aylanib chiqing.",
+      "hotspots": {
+        "children": {
+          "label": "Ombor yonidagi skameyka",
+          "title": "Ipga taqilgan raqamlar",
+          "description": "Britaniyaga toʻqqiz oyda oʻn ming bola keldi, koʻpchiligi shu bandargohdan oʻtgan. Har birida bitta jomadon va ipga taqilgan raqam. Bu hafta baʼzi tutingan ota-onalar Londondan xat oldi va bolalarni qaytarib olib keldi."
+        },
+        "rathbone": {
+          "label": "Eleonor Ratbon, deputat",
+          "title": "Qochqinlar nomidan",
+          "description": "Menga «tartib shunaqa» demang, qizim. Shu roʻyxatdagi bolaning holi nima kechadi, deb parlamentda soʻradim. Vazir qogʻozlariga tikilib oldi. U biladi. Siz ham bilasiz, boʻlmasa bugun kechasi uxlagan boʻlardingiz."
+        },
+        "captain": {
+          "label": "Gollandiyalik shturman yordamchisi",
+          "title": "Oqshomga bugʻ tayyor",
+          "description": "Yuk kemasining may oyidan beri oʻz porti yoʻq. Kanadagacha yetadigan koʻmiri bor, tryumi boʻsh, yoʻlovchilar uchun hujjati yoʻq. «Kapitan yashiklarni sanaydi, — deydi dengizchi. — Odamlarni sanamaydi. Suv koʻtarilganda, soat toʻqqizda joʻnaymiz»."
+        },
+        "list": {
+          "label": "Sizning stolingiz",
+          "title": "Toʻrt yuz oʻn ikki ism",
+          "description": "Uch nusxada koʻchirilgan. Professorlar, kasaba uyushmasi vakillari, ikki ravvin, kabare qoʻshiqchisi. 88-raqam toʻqqiz yoshda. Fransiya ham iyunda xuddi shunday bandga imzo chekkan. Germaniya komissiyasining mashinasi soat oltida keladi."
+        }
+      },
+      "deeds": {
+        "tea": {
+          "verb": "Bir krujka choy oling",
+          "reply": "Rahmat, miss. Endi uyga ketarmishmiz, rostmi? Onam yozmay qoʻydi. Men shu yerda qolsam, deyman.",
+          "give": "Bolaga bering",
+          "name": "88-raqamli bola"
+        }
+      },
+      "murmurs": {
+        "constable": "Oʻttiz sakkizinchi yilda ular kelganda ham shu darvozada turgan edim. Baʼzilarini qoʻlimda koʻtarib oʻtganman. Yana shu yerda turasan, deb hech kim aytmagan edi.",
+        "professor": "Leypsigda oʻttiz yil kimyodan dars berdim. Endi esa men bitta bandman."
+      }
+    },
+    "fleet-stays": {
+      "narration": {
+        "0": {
+          "text": "Ekipajlar bilan seshanba kuni hisob-kitob qilinadi. Dengizchilar qoplarini yelkalab pirsdan tushib keladi. Orkestr chalmaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Nazoratchilar yomgʻirpoʻsh kiygan xushmuomala odamlar. Ular snaryadlarni sanaydi. Shifrxonadagi har bir tortmani ochib koʻradi va kimdir u yerni top-toza qilib supurganini payqaydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Oʻsha kecha seld ovlaydigan qayiq toʻrsiz dengizga chiqadi: oʻn toʻqqiz odam, bitta sekstant va bir quti signal kitoblari. Ular yulduzlarga qarab shimoli-gʻarbga suzadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "fleet-choice": {
+      "place": {
+        "title": "Skapa-Flou, Orkney orollari",
+        "subtitle": "1941-yil 24-may"
+      },
+      "title": "Skapa-Flou · Soʻnggi flot",
+      "prompt": "Tinchlikka bir yil toʻldi. Berlin Ona flot oʻn kun ichida nemis nazoratchilari qoʻl ostida qurolsizlantirilishini talab qilyapti. Londondagi hukumat rozi. Admiral Tovi kapitanlarini pirsga chaqirdi.",
+      "options": {
+        "sail-west": {
+          "label": "«Signal bering: ortimdan yuring»",
+          "description": "Buyruqsiz flotni Kanadaga olib keting. Bu isyon, badalini qirgʻoqdagi oilalar toʻlaydi. Lekin bu kemalar hech qachon Gitlerniki boʻlmaydi."
+        },
+        "lie-at-anchor": {
+          "label": "«Biz parlamentga boʻysunamiz»",
+          "description": "Langarda qoling va nazoratchilarni kemaga qoʻying. 1919-yilda nemis floti xuddi shu koʻrfazda topshirilishdan koʻra oʻzini choʻktirishni afzal koʻrgan."
+        }
+      }
+    },
+    "generals-sign": {
+      "narration": {
+        "0": {
+          "text": "Oʻn bir daqiqa ketadi. Hammasi oʻz ruchkasi bilan imzo chekadi. Biri armiya yangi tanklarini oʻzida qoldira oladimi, deb soʻraydi. Kimdir «koʻramiz» deydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Kechki ovqatga qolmay toʻplar jim boʻladi. Simning narigi tomonida ham odamlar kuylayapti. Balki oʻsha qoʻshiqning oʻzidir.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "terms-choice": {
+      "title": "Sulh · Germaniya nomidan kim imzo chekadi?",
+      "prompt": "Gitler kamerada. Generallar ikki narsani saqlab qolmoqchi: armiyani va hukumatni. Chex vakili sizdan soʻraydi, chunki bu odamlarning koʻziga siz tik qaragansiz.",
+      "options": {
+        "free-vote": {
+          "label": "«Avval yana saylov oʻtkazsin»",
+          "description": "Qamoqxonalar ochilmaguncha va taqiqlangan barcha partiyalar byulletenga qaytmaguncha sulh yoʻq. Generallar stoldan turib ketishi mumkin, unda urush davom etadi."
+        },
+        "army-state": {
+          "label": "«Generallar boshqaraversin»",
+          "description": "Bugun imzolang, ertaga hech kim oʻlmaydi. Gitlerning armiyasini qurgan zobitlar uni oʻzida qoldiradi va tinch yurishga vaʼda beradi."
+        }
+      }
+    },
+    "first-ballot": {
+      "narration": {
+        "0": {
+          "text": "Generallar ikki marta stoldan turib ketadi. Uchinchi safar joyida qoladi. Hujjatni oʻqish uchun lagerdan keksa bir sotsial-demokrat olib kelinadi va u har bir satrni oʻqib chiqadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Istehkomdagilar buni dala telefonidan eshitadi. Svikaulik yigit byulletenni nima qilishini soʻraydi. U hech qachon byulleten ushlab koʻrmagan.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "list-handed-over": {
+      "narration": {
+        "0": {
+          "text": "Ismlar yuk mashinasi yonida oʻqib eshittiriladi. Bu ellik daqiqa choʻziladi. Baʼzilar inglizcha javob beradi: qanchalik yaxshi oʻrganganini koʻrsatmoqchi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Soat oʻnga borib bandargoh boʻm-boʻsh. Koʻtarishga ogʻirlik qilgan narsalar toshlar ustida qolib ketdi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Toʻrt yuz oʻn ikki, janob spiker. Palatadan shu raqamni yozib qoʻyishni soʻrayman. Bir kun kelib kimdir bizdan nimani bilganimizni soʻraydi.",
+          "speaker": "Eleonor Ratbon"
+        }
+      }
+    },
+    "list-lost": {
+      "narration": {
+        "0": {
+          "text": "Hech kim yugurmaydi. Trap yonidagi konstebl suv koʻtarilishi jadvalini oʻrganyapti. «Zinaga ehtiyot boʻling», deydi u. Toʻrt yuz oʻn ikki marta.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Yuk kemasi chiroqlarini oʻchirib joʻnaydi. Eleonor Ratbon bandargoh chetida hech narsa koʻrinmay qolguncha turadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Bir xizmatchi, bir gulxan va kranlarni tomosha qilishni afzal koʻrgan konstebl. Hisobotda shunday yozilgan: roʻyxat yomgʻirda yaroqsiz holga kelgan.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-truce": {
+      "place": {
+        "title": "Bohemiya, chegara istehkomlari",
+        "subtitle": "1938-yil 23-oktabr, tong oldi"
+      },
+      "prompt": "Siz nemischani biladigan chex leytenantisiz. Uch haftalik jangdan soʻng bir mayor oq sochiq koʻtarib simdan oʻtib keldi. Atrofni aylanib chiqing, soʻng uning gapini eshiting.",
+      "hotspots": {
+        "prisoner": {
+          "label": "Asir",
+          "title": "Svikaudan, oʻn toʻqqiz yoshda",
+          "description": "«Bizga sizlarni gul bilan kutib oladi, deyishgan edi», deydi u. Etigi teshik, choʻntagida joʻnatilmagan xati bor. Meni hozir otasizlarmi yo ertalab, deb soʻraydi."
+        },
+        "fort": {
+          "label": "Istehkom",
+          "title": "Boʻr bilan chizilgan belgilar",
+          "description": "Tashqarida uch haftalik oʻqdan beton oʻyilib ketgan. Ichkarida, eshik yonida boʻr bilan chizilgan belgilar bor: har bir kunga bittadan, yonida esa maydaroq, har bir halok boʻlgan odamga bittadan."
+        },
+        "telephone": {
+          "label": "Dala telefoni",
+          "title": "Praga simda",
+          "description": "Shtab qarshi hujumni soat oltiga belgiladi. Fransuzlar Saar viloyatida. Naridagilarga birinchi marta hamma narsa yetishmayapti: benzin, snaryad, uyqu."
+        },
+        "major": {
+          "label": "Sochiq koʻtargan mayor",
+          "title": "Qirq sakkiz soat",
+          "description": "«Berlinda uni hibsga oladigan zobitlar bor, — deydi u. — General Galderning tortmasida buyruq tayyor. Lekin soat oltida hujum qilsangiz, ularga kerakli polklarning hammasi bu yoqqa joʻnatiladi. Bizga ikki tinch kecha bering»."
+        }
+      },
+      "deeds": {
+        "soup": {
+          "verb": "Shoʻrvani oling",
+          "reply": "Shoʻrva, goʻshti ham bor-a! Drezdendan beri bunday ovqat yemadik. Bilasizmi, siz men gaplashgan birinchi chexsiz. Men boshqacha odamlarni kutgan edim.",
+          "give": "Asirga bering",
+          "name": "Asir"
+        }
+      },
+      "murmurs": {
+        "corporal": "Uch hafta, leytenant. Gazetalar bizga uch kun bergan edi.",
+        "gunner": "Shunday jimjitki, soyning ovozi eshitilyapti. Bu yerda soy borligini unutib yuborgan ekanman."
+      }
+    },
+    "list-choice": {
+      "title": "Harvich · Nomi koʻrsatilgan shaxslar haqidagi band",
+      "prompt": "Komissiya mashinasi port darvozasida. Roʻyxat nima boʻladi?",
+      "options": {
+        "hand-list": {
+          "label": "«Endi qonun shunday»",
+          "description": "Komissiyaga nusxasini bering. Britaniya sulhni birinchi oydayoq buzsa, bombardimonchilar bir soatda yetib keladi."
+        },
+        "lose-list": {
+          "label": "«Qanaqa roʻyxat?»",
+          "description": "Ismlarni olovga, odamlarni tryumga. Buning uchun ishingizdan, balki ozodligingizdan ham ayrilasiz."
+        }
+      }
+    },
+    "truce-choice": {
+      "title": "Istehkomlar · Ikki tinch kecha",
+      "prompt": "Bu Gitlerning oxiri boʻlishi mumkin. Toʻplarni yaqinlashtirish uchun hiyla boʻlishi ham mumkin. Hujum soat oltiga belgilangan.",
+      "options": {
+        "hold-fire": {
+          "label": "«Seshanbagacha hech kim otmaydi»",
+          "description": "Eshitganingizni Pragaga yetkazing, tagiga oʻz ismingizni yozing va toʻplarni ikki kecha jim saqlang. Agar u yolgʻon gapirayotgan boʻlsa, badalini istehkomlar toʻlaydi."
+        },
+        "strike-on": {
+          "label": "«Soat oltida hujum»",
+          "description": "Bu urush bergan yagona qulay fursatdan foydalaning. Mayor boshqa asirlar qatori yertoʻlaga tushadi."
+        }
+      }
+    },
+    "fleet-sails": {
+      "narration": {
+        "0": {
+          "text": "Tongda soat toʻrtda bayroqdor kemadan bitta chiroq miltillaydi: ortimdan yuring. Qirgʻoqda qolayotganlar shapkasini yechadi, soʻng kimdir olqishlab yuboradi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ona flot qayerdaligini olti kun davomida qirgʻoqda hech kim bilmaydi. Berlin tahdid qiladi, London yolvoradi. Radio xonalari hammasini eshitadi va hech biriga javob bermaydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Yangi Shotlandiya, Galifaks. Butun shahar bandargohda. Vashingtonda Ruzvelt xabarni ikki marta oʻqiydi va sharqiy sohildagi qaysi kemasozlik zavodlarida joy borligini soʻraydi.",
+          "speaker": "Solnoma"
+        }
+      }
     }
   },
   "characters": {
@@ -990,6 +1220,10 @@
     "rommel": {
       "name": "Ervin Rommel",
       "role": "«Afrika» tank armiyasi qoʻmondoni"
+    },
+    "rathbone": {
+      "name": "Eleonor Ratbon",
+      "role": "Parlamentning mustaqil aʼzosi"
     }
   },
   "title": "Eng shonli soat",
@@ -1007,6 +1241,9 @@
         },
         "2": {
           "text": "Cherchill haq boʻlib chiqqan odamga aylanadi, 30-sentyabr esa Pragada demokratiyalar jasorat topgan kun sifatida eslanadi."
+        },
+        "3": {
+          "text": "1939-yil martda nemislar ovoz berish uchun navbatda turadi. Daxau darvozasi kinoxronika kameralari oldida ochiladi va birinchi chiqqan odam bugun qaysi kun, deb soʻraydi."
         }
       }
     },
@@ -1022,6 +1259,12 @@
         },
         "2": {
           "text": "Cherchill 1940-yil mayida haq edi: Gitler bilan tinchlik faqat sekinroq magʻlubiyat edi."
+        },
+        "3": {
+          "text": "Toʻrt yuz oʻn ikki odam Kanadada qariydi. Har iyulda Harvichga, beparvoligi uchun ishdan boʻshatilgan xizmatchi nomiga otkritka keladi."
+        },
+        "4": {
+          "text": "Roʻyxatning nusxasi 1970-yilda Ichki ishlar vazirligi yertoʻlasidan topildi. Kimdir 88-raqam yoniga qalam bilan belgi qoʻyib, keyin oʻchirib tashlagan."
         }
       }
     },
@@ -1063,6 +1306,42 @@
           "text": "Ammo Yevropa «temir parda» bilan oʻrtasidan boʻlinadi va urushda gʻolib chiqqan ikki super davlat deyarli yarim asr davom etadigan «sovuq urush»ni boshlaydi."
         }
       }
+    },
+    "fleet-overseas": {
+      "title": "Quvgʻindagi flot",
+      "subtitle": "Britaniya imzo chekdi · Qirollik floti Kanadaga ketdi",
+      "epilogue": {
+        "0": {
+          "text": "Londondagi hukumat ularni isyonchi deb eʼlon qiladi va maoshini toʻxtatadi. Kanadada esa ularni koʻmir, payvandchilar va qirq ming koʻngilli kutib turadi."
+        },
+        "1": {
+          "text": "Sharqda, nemis fronti ortida yahudiylarni oʻldirish davom etadi: qishloqma-qishloq, lagerma-lager. Ularga hech bir kema yetib bora olmaydi. Bu sulhning bahosida shu ham bor."
+        },
+        "2": {
+          "text": "Amerika urushga 1943-yilda qoʻshiladi, chunki qoʻshilsa boʻladigan flot hali bor. Nihoyat desant qayiqlari yoʻlga chiqqanda, eng keksa dengizchilar sohilni taniydi. Bu ularning oʻz sohili."
+        },
+        "3": {
+          "text": "Bayroqdor kemadagi tarjimon oʻshanda oʻn uch yoshda, ismim Garri, deydi. Choʻntagida 88-raqamli ipni olib yuradi."
+        },
+        "4": {
+          "text": "Roʻyxatning nusxasi 1970-yilda Ichki ishlar vazirligi yertoʻlasidan topildi. Kimdir 88-raqam yoniga qalam bilan belgi qoʻyib, keyin oʻchirib tashlagan."
+        }
+      }
+    },
+    "generals-peace": {
+      "title": "Generallar sulhi",
+      "subtitle": "1938-yilda Gitler yiqiladi · armiyasi qoladi",
+      "epilogue": {
+        "0": {
+          "text": "Natsistlar partiyasi taqiqlanadi, yahudiylarga qarshi qonunlar esa «koʻrib chiqilmoqda». Ular olti yil koʻrib chiqiladi. Har uch yahudiy oilasidan biri ketadi, lekin kuppa-kunduzi va uy-anjomi bilan."
+        },
+        "1": {
+          "text": "1944-yilda generallar Dansigni qaytarib olmoqchi boʻladi va buning uchun urush boshlanadi: besh oy, toʻrt yuz ming halok boʻlgan. Odamlar uni dahshatli deydi. U dunyoda boshqasini hech kim bilmaydi."
+        },
+        "2": {
+          "text": "Chex istehkomlaridan boshqa oʻq uzilmaydi. Oʻquvchilar eshik yonidagi boʻr belgilarini sanaydi."
+        }
+      }
     }
   },
   "dispatch": {
@@ -1086,7 +1365,11 @@
       "loss": "Maktab daftarini bir jomadonda keltirishdi. Singlimning soʻnggi darsi yozilgan sahifa turibdi. Oʻzidan esa darak yoʻq.",
       "battle-of-britain": "Martda maktabdan otkritka keldi. London qorongʻilikka choʻmganda uni hali ham radio shkalasining yorugʻida oʻqiyman.",
       "midway-choice": "Bir ona surat koʻtarib keldi. Unga kemaning nomini ayta oldim, lekin oʻgʻli kemadami, yoʻqmi, aytolmadim.",
-      "dday-choice": "Singlim oʻquvchilariga La-Mansh boʻgʻozini chizdirardi. Bugun tunda radiodan oʻsha yerdagi shamol eshitilyapti."
+      "dday-choice": "Singlim oʻquvchilariga La-Mansh boʻgʻozini chizdirardi. Bugun tunda radiodan oʻsha yerdagi shamol eshitilyapti.",
+      "list-choice": "Bandni sim orqali ikki marta oʻqib berishdi, xato ketmasin deb. Singlimning maktabida ham shunday familiyali ikki oʻqituvchi bor edi.",
+      "fleet-choice": "Flot toʻlqini jim boʻlib qoldi. Bunday jimlikni bilaman: u yoqda kimdir nafasini ichiga yutib turibdi.",
+      "truce-choice": "Istehkomlardan hech qanday ovoz yoʻq. Apparatni ikki marta tekshirdim, ishlayapti. Shunchaki otishmayapti.",
+      "terms-choice": "Singlim xat yozdi. Dushanbadan maktab ochilarkan. Eski xaritalarni yana ishlatsam boʻladimi, deb soʻrayapti."
     },
     "notes": {
       "appease": "Mehmonlar roʻyxati · Muzokarada toʻrt hukumat bor. Pragaga joy ajratilmagan.",
@@ -1098,7 +1381,15 @@
       "ambush": "Aloqa daftari · Shifrni yechganlar joy haqida bir fikrda. Vaqt esa taxminiy.",
       "caution": "Artur · Kemani qayta qurish mumkin. Ekipaj tayyorlashga esa yillar ketadi.",
       "go": "Ob-havo xabari · Boʻron qisqa muddatga tinadi. Keyingi qulay suv koʻtarilishigacha haftalar bor.",
-      "delay": "Artur · Sohilda kutayotgan oilalar dengiz tinchishi uchun yana bir oy kutishga rozi."
+      "delay": "Artur · Sohilda kutayotgan oilalar dengiz tinchishi uchun yana bir oy kutishga rozi.",
+      "hand-list": "Band · «Talab qilinganda topshiriladi». Kim talab qilishini hech kim soʻramadi.",
+      "lose-list": "Suv koʻtarilishi jadvali · Eng baland nuqta 21:04. Kimdir tagiga chizib qoʻygan.",
+      "sail-west": "Signal daftari · «Ortimdan yuring». Vaqti yozilgan, manzili yoʻq.",
+      "lie-at-anchor": "Roʻyxat · 381 mm snaryadlar: narigi tomon sanaydi.",
+      "hold-fire": "Dala buyrugʻi · Seshanbagacha oʻt ochilmasin. Bitta leytenant imzolagan.",
+      "strike-on": "Vaqt jadvali · 05:58, hushtaklar. 06:00, hamma.",
+      "free-vote": "Qoralama · «Barcha partiyalar». «Barcha» soʻzi oʻchirilib, yana yozilgan.",
+      "army-state": "Qoralama · «Tartibni armiya taʼminlaydi». Qanday tartib, aytilmagan."
     },
     "news": {
       "negotiate": "Tahririyat derazalari yopildi. Artur bitta radiopriyomnikni yoqib qoʻydi.",
@@ -1108,7 +1399,15 @@
       "ambush": "Tinch okeanidan kelgan xabarga odam yigʻildi. Artur yoniga bedarak ketganlar roʻyxatini ildi.",
       "caution": "Derazadan qatnov eʼlonlari olindi. Sababini oilalarga Artur tushuntiradi.",
       "go": "Sohilga poyezd oʻz vaqtida ketdi. Artur birinchi soatni uydan kelgan xabarlarga ajratdi.",
-      "delay": "Trap yigʻildi. Navbatdagi boʻron kutib turgan kemalarni tutib qoldi."
+      "delay": "Trap yigʻildi. Navbatdagi boʻron kutib turgan kemalarni tutib qoldi.",
+      "hand-list": "Kechki yangiliklarda bitta xabar aytilmadi. Artur vaqtni toʻldirish uchun ob-havoni ikki marta oʻqidi.",
+      "lose-list": "Artur bir kema sohil stansiyasiga boshqa nom aytganini eshitdi. Uni yozib qoʻymadi.",
+      "sail-west": "Arturga har soatda kemalarni ortga chaqirish buyurildi. U chaqiryapti, lekin «iltimos» demayapti.",
+      "lie-at-anchor": "Raqs orkestri odatdagidan bir soat koʻp chaldi. Skapa haqida nima deyishni Arturga hech kim aytmadi.",
+      "hold-fire": "Artur tun boʻyi jim turgan radio yonida oʻtirdi. Ertalab Berlin Betxovenni qoʻydi, nutq esa yoʻq.",
+      "strike-on": "Axborotda «siljish bor» deyilgan. Artur bu soʻzni yaxshi biladi. U roʻyxatlarni soʻradi.",
+      "free-vote": "Artur efirda partiyalar nomini oʻqidi. Ikkitasidan keyin yutinib olib davom etdi.",
+      "army-state": "Soat oltida sulh eʼlon qilindi. Artur ikkinchi gapni kutdi. U aytilmadi."
     }
   },
   "memories": {
@@ -1120,6 +1419,12 @@
     },
     "2": {
       "text": "Parlament oldidagi qum qoplari birinchi qishdayoq chirib, qayta toʻldirildi. Bir nazoratchi esa eng pastki qatorni oʻtkinchi terganini aytib yurardi."
+    },
+    "3": {
+      "text": "Harvichdagi krujka yana topildi, cheti uchgan ekan. Tagiga kimdir raqam oʻyib yozgan: 88."
+    },
+    "4": {
+      "text": "Svikaudagi bir novvoy kartoshka shoʻrvasiga zira solardi. Buni qayerdan oʻrgangansiz, deb soʻrashsa, bir zobitdan, derdi."
     }
   }
 }

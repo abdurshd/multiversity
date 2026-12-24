@@ -968,6 +968,236 @@
           "text": "The tide has carried most of the boats too far east this morning. Hardly anyone on the sand stands where the plan had put him."
         }
       }
+    },
+    "explore-harwich": {
+      "place": {
+        "title": "Harwich, Parkeston Quay",
+        "subtitle": "21 July 1940"
+      },
+      "prompt": "You are a clerk of the Aliens Department. The peace with Germany has a clause about \"named persons\", and the names are on your table. Look around the quay first.",
+      "hotspots": {
+        "children": {
+          "label": "The Bench by the Shed",
+          "title": "Numbers on a String",
+          "description": "Ten thousand children came to Britain in nine months, most of them over this quay, each with one case and a number on a string. This week some foster parents had a letter from London, and have brought them back."
+        },
+        "rathbone": {
+          "label": "Eleanor Rathbone, MP",
+          "title": "The Member for the Refugees",
+          "description": "Do not say \"procedure\" to me, young woman. I asked in the House what happens to a child on that list, and the Minister looked at his papers. He knows. So do you, or you would have slept last night."
+        },
+        "captain": {
+          "label": "The Dutch Mate",
+          "title": "Steam by Evening",
+          "description": "The freighter has no home port since May. She has coal for Canada, an empty hold and no papers for passengers. \"The captain counts crates,\" says the mate. \"He does not count heads. We sail with the tide, at nine.\""
+        },
+        "list": {
+          "label": "Your Table",
+          "title": "Four Hundred and Twelve Names",
+          "description": "Typed in triplicate. Professors, trade union men, two rabbis, a cabaret singer. Number 88 is nine years old. France had to sign the same clause in June. The German commission's car is due at six."
+        }
+      },
+      "deeds": {
+        "tea": {
+          "verb": "Take a mug of tea",
+          "reply": "Thank you, miss. Is it true that we go home now? My mother does not write any more. I would like better to stay here.",
+          "give": "Give it to the boy",
+          "name": "The boy with number 88"
+        }
+      },
+      "murmurs": {
+        "constable": "I stood at this gate when they came, in thirty-eight. I carried some of them. Nobody told me I would be standing here again.",
+        "professor": "I taught chemistry in Leipzig for thirty years. Now I am a clause."
+      }
+    },
+    "fleet-stays": {
+      "narration": {
+        "0": {
+          "text": "They pay the crews off on a Tuesday. The men come down the pier with their kitbags, and no band plays.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The inspectors are polite men in raincoats. They count shells. They open every drawer in the code room, and find that somebody has swept it very clean.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "That night a herring boat goes out without nets: nineteen men, one sextant and a crate of signal books. They steer north-west by the stars.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "fleet-choice": {
+      "place": {
+        "title": "Scapa Flow, Orkney",
+        "subtitle": "24 May 1941"
+      },
+      "title": "Scapa Flow · The Last Fleet",
+      "prompt": "After a year of peace, Berlin wants the Home Fleet disarmed under German inspectors within ten days. The government in London says yes. Admiral Tovey has asked his captains to the pier.",
+      "options": {
+        "sail-west": {
+          "label": "\"Signal: Follow Me.\"",
+          "description": "Take the fleet to Canada without orders. It is mutiny, and the families ashore will pay for it. But Hitler will never have these ships."
+        },
+        "lie-at-anchor": {
+          "label": "\"We Obey Parliament.\"",
+          "description": "Stay at the buoys and let the inspectors aboard. In this same bay the German fleet sank itself in 1919 rather than be handed over."
+        }
+      }
+    },
+    "generals-sign": {
+      "narration": {
+        "0": {
+          "text": "It takes eleven minutes. They use their own pens. One of them asks whether the army may keep its new tanks, and somebody says: we shall see.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The guns are silent before supper. On the other side of the wire men are singing too. It could be the same song.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "terms-choice": {
+      "title": "Armistice · Who Signs for Germany?",
+      "prompt": "Hitler is in a cell. The generals want to keep two things: the army, and the government. The Czech delegate asks you, because you have looked these men in the eye.",
+      "options": {
+        "free-vote": {
+          "label": "\"First, They Vote Again.\"",
+          "description": "No peace until the prisons are open and every banned party is back on the ballot paper. The generals may get up from the table, and then the war goes on."
+        },
+        "army-state": {
+          "label": "\"Let the Generals Govern.\"",
+          "description": "Sign tonight, and nobody dies tomorrow. The officers who built Hitler's army keep it, and promise to behave."
+        }
+      }
+    },
+    "first-ballot": {
+      "narration": {
+        "0": {
+          "text": "The generals get up from the table twice. The third time they stay seated. An old Social Democrat is brought from a camp to read the paper, and he reads every line.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "In the forts the men hear it on the field telephone. The boy from Zwickau asks what one does with a ballot paper. He has never held one.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "list-handed-over": {
+      "narration": {
+        "0": {
+          "text": "The names are read out beside a lorry. It takes fifty minutes. Some people answer in English, to show how well they have learned it.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "By ten the quay is empty. Whatever was too heavy to carry has stayed on the stones.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Four hundred and twelve, Mr Speaker. I ask the House to write that number down. One day somebody will ask us what we knew.",
+          "speaker": "Eleanor Rathbone"
+        }
+      }
+    },
+    "list-lost": {
+      "narration": {
+        "0": {
+          "text": "Nobody runs. The constable at the gangway studies the tide table. \"Mind the step,\" he says, four hundred and twelve times.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The freighter goes out without lights. Eleanor Rathbone stays on the edge of the quay until there is nothing left to see.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "A clerk, a fire, and a constable who prefers to look at the cranes. In the report it says: list spoiled by rain.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-truce": {
+      "place": {
+        "title": "The Border Forts, Bohemia",
+        "subtitle": "23 October 1938, before dawn"
+      },
+      "prompt": "You are a Czech lieutenant, and you speak German. After three weeks of fighting a major has come through the wire with a white towel. Look around, then hear him.",
+      "hotspots": {
+        "prisoner": {
+          "label": "The Prisoner",
+          "title": "Nineteen, from Zwickau",
+          "description": "\"They told us you would throw flowers,\" he says. He has a hole in his boot and a letter that he wants posted. He asks if you will shoot him now or in the morning."
+        },
+        "fort": {
+          "label": "The Blockhouse",
+          "title": "Marks in Chalk",
+          "description": "Outside, the concrete is pitted by three weeks of shells. Inside there are marks in chalk by the door: one for each day, and next to them, smaller, one for each man."
+        },
+        "telephone": {
+          "label": "The Field Telephone",
+          "title": "Prague on the Line",
+          "description": "Headquarters has set the counter-attack for six. The French are in the Saarland. For the first time the men over there are short of everything: petrol, shells, sleep."
+        },
+        "major": {
+          "label": "The Major with the Towel",
+          "title": "Forty-Eight Hours",
+          "description": "\"There are officers in Berlin who will arrest him,\" he says. \"General Halder has the order in his desk. But if you attack at six, every regiment they need will be on its way here. Give us two quiet nights.\""
+        }
+      },
+      "deeds": {
+        "soup": {
+          "verb": "Take the soup",
+          "reply": "Soup, with meat in it! We have had none since Dresden. You know, you are the first Czech I have ever talked to. I had expected something else.",
+          "give": "Give it to the prisoner",
+          "name": "The prisoner"
+        }
+      },
+      "murmurs": {
+        "corporal": "Three weeks, Lieutenant. In the newspapers they gave us three days.",
+        "gunner": "It is so quiet that I can hear the brook. I had forgotten that there was a brook."
+      }
+    },
+    "list-choice": {
+      "title": "Harwich · The Clause About Named Persons",
+      "prompt": "The commission's car is at the dock gate. What happens to the list?",
+      "options": {
+        "hand-list": {
+          "label": "\"It Is the Law Now.\"",
+          "description": "Give the commission its copy. If Britain breaks the peace in the first month, the bombers are an hour away."
+        },
+        "lose-list": {
+          "label": "\"What List?\"",
+          "description": "Put the names in the fire and the people in the hold. It will cost you your post, and perhaps your freedom."
+        }
+      }
+    },
+    "truce-choice": {
+      "title": "The Forts · Two Quiet Nights",
+      "prompt": "It could be the end of Hitler. It could be a trick to bring up guns. The attack is set for six o'clock.",
+      "options": {
+        "hold-fire": {
+          "label": "\"Nobody Fires Until Tuesday.\"",
+          "description": "Tell Prague what you have heard, put your name under it and keep the guns quiet for two nights. If he is lying, the forts will pay for it."
+        },
+        "strike-on": {
+          "label": "\"We Attack at Six.\"",
+          "description": "Use the one good hour that this war has given you. The major goes down to the cellar with the other prisoners."
+        }
+      }
+    },
+    "fleet-sails": {
+      "narration": {
+        "0": {
+          "text": "At four in the morning one lamp blinks from the flagship: follow me. On the pier the men who stay behind take off their caps, and then somebody starts to cheer.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "For six days nobody ashore knows where the Home Fleet is. Berlin threatens, London begs. The wireless rooms hear all of it and answer nothing.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Halifax, Nova Scotia. The whole town is on the quay. In Washington, Roosevelt reads the signal twice, and asks which dockyards on the east coast have room.",
+          "speaker": "The Chronicle"
+        }
+      }
     }
   },
   "characters": {
@@ -990,6 +1220,10 @@
     "rommel": {
       "name": "Erwin Rommel",
       "role": "Commander of the Panzer Army Africa"
+    },
+    "rathbone": {
+      "name": "Eleanor Rathbone",
+      "role": "Independent Member of Parliament"
     }
   },
   "title": "Their Finest Hour",
@@ -1007,6 +1241,9 @@
         },
         "2": {
           "text": "Churchill becomes the man who was right, and 30 September is remembered in Prague as the day democracies found their nerve."
+        },
+        "3": {
+          "text": "In March 1939 Germans stand in line to vote. The gates of Dachau are opened in front of the newsreel cameras, and the first man out asks what day it is."
         }
       }
     },
@@ -1022,6 +1259,12 @@
         },
         "2": {
           "text": "Churchill was right in May 1940: a peace with Hitler was only a slower defeat."
+        },
+        "3": {
+          "text": "Four hundred and twelve people grow old in Canada. Every July a postcard comes to Harwich, for a clerk who was dismissed for carelessness."
+        },
+        "4": {
+          "text": "A carbon copy of the list turns up in 1970 in a cellar of the Home Office. Somebody had put a pencil cross against number 88, and then rubbed it out."
         }
       }
     },
@@ -1063,6 +1306,42 @@
           "text": "But Europe is split down the middle by an Iron Curtain, and the two superpowers that won the war begin a Cold War that will last almost half a century."
         }
       }
+    },
+    "fleet-overseas": {
+      "title": "The Fleet in Exile",
+      "subtitle": "Britain signs · the Royal Navy sails to Canada",
+      "epilogue": {
+        "0": {
+          "text": "The government in London calls them mutineers and stops their pay. In Canada they find coal, welders and forty thousand volunteers."
+        },
+        "1": {
+          "text": "Behind the German front in the east the murder of the Jews goes on, village by village and camp by camp. No ship can reach them. That is part of the price of this peace."
+        },
+        "2": {
+          "text": "America joins the war in 1943, because there is still a fleet to join. When the landing boats go in at last, the oldest sailors know the coast. It is their own."
+        },
+        "3": {
+          "text": "The interpreter on the flagship is thirteen by then, and calls himself Harry. In his pocket he keeps a string with the number 88."
+        },
+        "4": {
+          "text": "A carbon copy of the list turns up in 1970 in a cellar of the Home Office. Somebody had put a pencil cross against number 88, and then rubbed it out."
+        }
+      }
+    },
+    "generals-peace": {
+      "title": "The Generals' Peace",
+      "subtitle": "Hitler falls in 1938 · his army stays",
+      "epilogue": {
+        "0": {
+          "text": "The Nazi party is banned, and the laws against the Jews are \"under review\". They stay under review for six years. Every third Jewish family leaves, but in daylight, and with its furniture."
+        },
+        "1": {
+          "text": "In 1944 the generals want Danzig back, and they get a war for it: five months, four hundred thousand dead. People call it terrible. Nobody in that world knows the other one."
+        },
+        "2": {
+          "text": "The Czech forts never fire again. School classes count the chalk marks by the door."
+        }
+      }
     }
   },
   "dispatch": {
@@ -1086,7 +1365,11 @@
       "loss": "They brought the school register back in a suitcase. My sister’s last class is still on the page. I cannot reach her.",
       "battle-of-britain": "The school sent a postcard in March. I still read it by the light of the dial when London goes dark.",
       "midway-choice": "A mother came in with a photograph. I could give her a ship’s name, but I couldn’t tell her if her son was aboard.",
-      "dday-choice": "My sister used to make her pupils draw the Channel. Tonight I can hear the wind over it through the set."
+      "dday-choice": "My sister used to make her pupils draw the Channel. Tonight I can hear the wind over it through the set.",
+      "list-choice": "They read us the clause over the wire, twice, for the spelling. My sister’s school had two teachers with names like that.",
+      "fleet-choice": "The Navy’s wavelength has gone quiet. I know that kind of quiet. Somebody up there is holding his breath.",
+      "truce-choice": "There is nothing on the line from the forts. I have checked the set twice. It works. They are simply not shooting.",
+      "terms-choice": "My sister wrote. School opens on Monday. She asks whether she may use the old maps again."
     },
     "notes": {
       "appease": "Guest list · Four governments sit at the table. Prague has no seat.",
@@ -1098,7 +1381,15 @@
       "ambush": "Signals log · The codebreakers agree on the place. Their timetable is an estimate.",
       "caution": "Arthur · A carrier can be rebuilt. A trained crew takes years.",
       "go": "Weather report · A short break in the storm. The next favorable tide is weeks away.",
-      "delay": "Arthur · The families at the quay would wait another month for a calmer sea."
+      "delay": "Arthur · The families at the quay would wait another month for a calmer sea.",
+      "hand-list": "Clause · “Shall surrender on demand.” Nobody has asked who demands.",
+      "lose-list": "Tide table · High water 21:04. Somebody has underlined it.",
+      "sail-west": "Signal pad · “Follow me.” The time is filled in. The destination is not.",
+      "lie-at-anchor": "Inventory · Shells, 15-inch: to be counted by the other side.",
+      "hold-fire": "Field order · No firing before Tuesday. Signed by one lieutenant.",
+      "strike-on": "Watch list · 05:58, whistles. 06:00, everybody.",
+      "free-vote": "Draft · “All parties.” The word “all” has been crossed out and written in again.",
+      "army-state": "Draft · “The Army will ensure order.” Nobody has defined order."
     },
     "news": {
       "negotiate": "The newsroom shutters come down. Arthur keeps one receiver on.",
@@ -1108,7 +1399,15 @@
       "ambush": "The Pacific report brings a crowd. Arthur pins the list of missing crews beside it.",
       "caution": "Shipping notices disappear from the window. Arthur must tell the families why.",
       "go": "The coastal train leaves on time. Arthur sets aside the first hour for messages from home.",
-      "delay": "The gangway closes. The next storm catches the waiting ships."
+      "delay": "The gangway closes. The next storm catches the waiting ships.",
+      "hand-list": "The evening bulletin leaves out one item. Arthur reads the weather twice to fill the time.",
+      "lose-list": "Arthur hears a ship give the wrong name to a coast station. He does not write it down.",
+      "sail-west": "Arthur is told to call the ships home every hour. He does, and never says please.",
+      "lie-at-anchor": "The dance band plays an hour longer than usual. Nobody has told Arthur what to say about Scapa.",
+      "hold-fire": "Arthur sits by a silent receiver all night. In the morning Berlin plays Beethoven and no speeches.",
+      "strike-on": "The communiqué says “progress”. Arthur knows the word. He asks for the lists.",
+      "free-vote": "Arthur reads the names of the parties on the air. Two of them make him swallow before he goes on.",
+      "army-state": "Peace is announced at six. Arthur waits for the second sentence. There is none."
     }
   },
   "memories": {
@@ -1120,6 +1419,12 @@
     },
     "2": {
       "text": "The sandbags before Parliament rotted in their first winter and were filled again. One warden always claimed that the lowest row had been laid by a passer-by."
+    },
+    "3": {
+      "text": "The mug from Harwich turned up again, with a chipped rim. On the bottom somebody had scratched a number: 88."
+    },
+    "4": {
+      "text": "A baker in Zwickau put caraway in his potato soup. When people asked him where he had learned that, he said: from an officer."
     }
   }
 }

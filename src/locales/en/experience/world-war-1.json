@@ -670,6 +670,296 @@
           "speaker": "The Chronicle"
         }
       }
+    },
+    "explore-accession": {
+      "prompt": "The new Emperor has sent for you again. Listen to both sides of the garden before you go to him.",
+      "hotspots": {
+        "delegates": {
+          "label": "The Men by the Basin",
+          "title": "Hodža and Vaida",
+          "description": "Milan Hodža is a Slovak, Alexandru Vaida-Voevod a Romanian from Transylvania. For ten years they have sent the Archduke memoranda. \"In Hungary six people in a hundred may vote,\" says Hodža. \"Now count how many of the six are ours.\""
+        },
+        "tisza": {
+          "label": "Count Tisza",
+          "title": "The Law of Hungary",
+          "description": "Hungary must crown its King within six months, and first he must swear to its laws and its borders. I am not asking a favour. If he puts it off, I take the night train home, and I do not answer for Budapest."
+        },
+        "straw": {
+          "label": "Roses in Straw",
+          "title": "What the Gardener Knows",
+          "description": "\"Wrap them too early and they rot,\" the gardener says. \"Too late, and they freeze. His Majesty has asked me three times today how one can tell.\""
+        },
+        "emperor": {
+          "label": "The Emperor",
+          "title": "Two Drawers",
+          "description": "In my left drawer there is a plan, ten years old: votes for everyone, and all the nations under one roof. In my right drawer is the oath. I cannot sign both. Which of them would you have carried here?"
+        }
+      },
+      "deeds": {
+        "tea": {
+          "verb": "Take a mug of tea",
+          "reply": "For me? I have stood here for six hours, and you are the first. The Count has not eaten either, you know. He only cleans his glasses.",
+          "give": "Give it to the driver",
+          "name": "The Count's driver"
+        }
+      },
+      "murmurs": {
+        "guard": "The Hungarians came by the front gate, the others through the farmyard. Nobody told them to.",
+        "maid": "My brother votes in Vienna. My cousin in Pressburg may not. It is the same family and the same tram line."
+      }
+    },
+    "file-choice": {
+      "title": "Konopiště · The File from Sarajevo",
+      "prompt": "The trail leads into the Serbian army, but not to its government. What should the Archduke do with three names?",
+      "options": {
+        "quiet-word": {
+          "label": "\"Send Pašić the Names. Nobody Else.\"",
+          "description": "Serbia's Prime Minister fears these officers too. Give him the proof in secret and let him break the Black Hand himself. Vienna will call it weakness."
+        },
+        "open-demand": {
+          "label": "\"Print It, and Give Belgrade a Date.\"",
+          "description": "Publish the file, demand the three men within a month and let Conrad call up two corps. Everyone will see who is guilty, and who is holding the gun."
+        }
+      }
+    },
+    "boat-on-the-drina": {
+      "narration": {
+        "0": {
+          "text": "Last time somebody shouted that we should back up. Straight on, Lojka. To the river.",
+          "speaker": "Archduke Franz Ferdinand"
+        },
+        "1": {
+          "text": "It takes forty minutes. Two men in a flat ferry in the middle of the Drina, and on each bank three hundred rifles that nobody may load. On the quay in Sarajevo the crowd waits for the telegraph.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "At six the cathedral bells begin, then the Orthodox ones, and then the muezzin calls from the Emperor's Mosque. Nobody has ordered it.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "drina-choice": {
+      "title": "Franz Joseph Street · 28 June 1917",
+      "prompt": "Three years to the day, the Emperor has his car stopped at the same corner. Conrad has three corps on the Drina, \"for manoeuvres\". Regent Alexander of Serbia offers to meet him in the middle of the river.",
+      "options": {
+        "meet-regent": {
+          "label": "\"Get Me a Boat.\"",
+          "description": "Send the three corps home and meet Alexander on the Drina without a guard. One bad shot from either bank, and all this was for nothing."
+        },
+        "let-conrad-march": {
+          "label": "\"Let Conrad Have His Manoeuvres.\"",
+          "description": "Show Serbia that the empire is not afraid. But Russia's new army is ready this year, and nobody there has forgotten the last time."
+        }
+      }
+    },
+    "oath-sworn": {
+      "narration": {
+        "0": {
+          "text": "Hungary keeps its word to those who keep theirs. Your Majesty will be crowned before the lilac is out.",
+          "speaker": "Count István Tisza"
+        },
+        "1": {
+          "text": "Hodža folds his memorandum along the old creases. \"We will come back,\" he says. The three men walk to the gate, and nobody offers them a car.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "In March the straw comes off. Half of the bushes are black to the root. The Emperor has been crowned in Budapest, and the plan is still in the left drawer.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "oath-choice": {
+      "title": "Konopiště · The Crown of Saint Stephen",
+      "prompt": "Tisza wants the oath. Hodža wants the vote. The Emperor can give only one of them this winter.",
+      "options": {
+        "swear-oath": {
+          "label": "\"I Will Swear.\"",
+          "description": "Be crowned in Budapest and keep the peace with Tisza. The Slovaks, the Romanians and the South Slavs will have to wait, again."
+        },
+        "votes-for-all": {
+          "label": "\"First, Everyone Votes.\"",
+          "description": "Put off the coronation and decree the vote for every grown man in Hungary. Half of Budapest will cheer. The other half has an army."
+        }
+      }
+    },
+    "manoeuvres": {
+      "narration": {
+        "0": {
+          "text": "On 3 July 1917 a patrol loses its way in the fog on the Drina. Nobody ever finds out who fired first.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "This time Russia needs only days to call up its army. Germany's trains leave the same evening. In Sarajevo the tram conductors hand in their ticket punches and are given rifles.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "At the corner by the delicatessen a mother has a parcel for her son. She looks for him in a column in which everybody has the same face.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "old-emperor-dies": {
+      "place": {
+        "title": "Konopiště Castle",
+        "subtitle": "December 1916"
+      },
+      "narration": {
+        "0": {
+          "text": "On 21 November 1916 Franz Joseph dies at Schönbrunn. He had reigned for almost sixty-eight years. The heir is not in Vienna. He is here, with his roses in straw.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The officers who never looked at Sophie bow to her now. By law she is still not Empress. He gives her his arm in front of all of them.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "He will not hold court in Vienna yet. He asks the quarrel to come to him: Budapest on one side of the garden, everybody else on the other.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "names-in-a-letter": {
+      "narration": {
+        "0": {
+          "text": "The letter leaves at night, in an envelope with no crown on it. In Belgrade, Nikola Pašić reads three names, burns the envelope and says nothing for nine days.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Then he moves. Colonel Apis is arrested at his own desk, and half the officer corps has to be paid to look away. Conrad asks for war once more, and is sent on leave.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "On the first of August 1914 nothing happens. The harvest comes in. Families come home from the sea with sunburnt children, and nobody writes the date down.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-konopiste": {
+      "place": {
+        "title": "Konopiště Castle, Bohemia",
+        "subtitle": "Sunday, 19 July 1914"
+      },
+      "prompt": "You have carried the judge's file from Sarajevo for two days. Look around the garden, then hand it to the Archduke.",
+      "hotspots": {
+        "children": {
+          "label": "The Children's Table",
+          "title": "The Duchess of Hohenberg",
+          "description": "At court I walk in behind every archduchess, and these three can never inherit. Here nobody walks behind anybody. In Sarajevo I picked a splinter of the bomb out of my collar. Please do not bring him a war."
+        },
+        "papers": {
+          "label": "Sunday's Newspapers",
+          "title": "Other People's Troubles",
+          "description": "Not a word about Serbia on the front page. In Ireland two private armies are drilling over Home Rule. In Paris the wife of a former prime minister goes on trial tomorrow for shooting an editor. In St Petersburg the strikers are turning over trams."
+        },
+        "conrad": {
+          "label": "General Conrad",
+          "title": "Twenty-Five Times",
+          "description": "Franz Conrad von Hötzendorf, Chief of the General Staff, asked for war against Serbia some twenty-five times last year. He looks at your case. \"Are the names in there? Then let him give me the word.\""
+        },
+        "archduke": {
+          "label": "The Archduke",
+          "title": "The File",
+          "description": "Judge Pfeffer writes a clean hand. Pistols from Belgium, bombs from a Serbian army depot, and three names: Ciganović, Major Tankosić, and a colonel they call Apis. So it was not a few schoolboys. Walk with me."
+        }
+      },
+      "deeds": {
+        "roses": {
+          "verb": "Take the basket",
+          "reply": "Put them by Ernst, please. Since we came home from Bosnia he follows his father from room to room, and he will not say why.",
+          "give": "Set it on the table"
+        }
+      },
+      "murmurs": {
+        "gardener": "He knows every rose here by name. He does not know mine, and I have been here nine years.",
+        "aide": "Two days on the train with that case on your knees? Then you know more than the ministers do."
+      }
+    },
+    "names-in-the-papers": {
+      "narration": {
+        "0": {
+          "text": "Two corps to the Drina, General. Not one step over it. I want them frightened, not dead.",
+          "speaker": "Archduke Franz Ferdinand"
+        },
+        "1": {
+          "text": "Russia calls up four districts, and for eleven nights the wires run hot. Then Sir Edward Grey gets the ambassadors round one table in London, as he did the year before. Belgrade hands over two of the three.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "The soldiers come home in October. The gardener's elder boy is not with them. A nervous sentry shot him at a ford. And in St Petersburg the generals swear that they have backed down for the last time.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "votes-decreed": {
+      "narration": {
+        "0": {
+          "text": "Tisza puts on his gloves, bows exactly as low as the law requires, and drives to the night train. By morning Hungary has no government.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "For nine days the telegrams from Budapest say two things: a hundred thousand workers are in the streets, and the soldiers on the bridges have been given two different orders.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Nobody fires first. In February the counties send their delegates: a Slovak teacher, a Romanian priest, a Serb miller, a tram driver from Budapest. They stand among the wrapped roses and argue in five languages.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "trains-choice": {
+      "title": "City Palace · 1 August 1914, 7 p.m.",
+      "prompt": "At seven the first trains are due to cross into Luxembourg. Moltke says the plan cannot be stopped any more. The Kaiser has a pencil in his hand.",
+      "options": {
+        "stop-trains": {
+          "label": "\"Then Stop the Timetable.\"",
+          "description": "Order Moltke to hold every train where it stands. He says it cannot be done. Nobody has ever told him to try."
+        },
+        "let-them-roll": {
+          "label": "\"Then Do as You Have Planned.\"",
+          "description": "Leave it to the soldiers. A halt in Belgrade is a fine idea, but the plan has no page for it."
+        }
+      }
+    },
+    "explore-night-wires": {
+      "place": {
+        "title": "Berlin, Unter den Linden",
+        "subtitle": "1 August 1914, evening"
+      },
+      "prompt": "Austria's army stands at the Danube, and Russia is calling up its men. The Kaiser wants to stop at Belgrade. You carry telegrams between him and his generals tonight.",
+      "hotspots": {
+        "reservists": {
+          "label": "Men with Cardboard Boxes",
+          "title": "For the Clothes They Came In",
+          "description": "Every reservist brings an empty box. The army gives him a uniform, and he posts his own suit home in the box. The girl at the post office has run out of string."
+        },
+        "timetable": {
+          "label": "The Railway Section",
+          "title": "Eleven Thousand Trains",
+          "description": "Every German train for the next two weeks is on one sheet of paper: ten minutes apart, day and night, two thirds of them to the west. \"A year of work,\" says the major. \"Move one, and the rest fall over.\""
+        },
+        "moltke": {
+          "label": "General von Moltke",
+          "title": "A Man with Wet Eyes",
+          "description": "The Chief of the General Staff has come out for air. \"His Majesty wants me to stop,\" he says, to nobody. \"One cannot improvise the movement of a million men.\" Then he sees you, and straightens his back."
+        },
+        "kaiser-night": {
+          "label": "The Palace Door",
+          "title": "Come In, Then",
+          "description": "The adjutant holds the door open. \"He wants someone in the room who is not a general,\" he says. \"You will do.\""
+        }
+      },
+      "deeds": {
+        "nicky": {
+          "verb": "Take the telegram",
+          "reply": "From the Tsar, in English again. \"Our long proved friendship must succeed, with God's help, in avoiding bloodshed.\" Signed \"Nicky\". Go on, hurry. No, wait. I will take it to him myself.",
+          "give": "Give it to the adjutant",
+          "name": "The Kaiser's adjutant"
+        }
+      },
+      "murmurs": {
+        "lamp": "I light four hundred lamps every night. Tonight they asked me to leave the ones by the station dark.",
+        "student": "This afternoon everybody sang. Have you noticed? Nobody is singing now."
+      }
     }
   },
   "characters": {
@@ -684,6 +974,14 @@
     "wilson": {
       "name": "Woodrow Wilson",
       "role": "28th President of the United States"
+    },
+    "sophie": {
+      "name": "Sophie, Duchess of Hohenberg",
+      "role": "Wife of Franz Ferdinand"
+    },
+    "tisza": {
+      "name": "Count István Tisza",
+      "role": "Prime Minister of Hungary"
     }
   },
   "title": "The Guns of August",
@@ -701,6 +999,12 @@
         },
         "2": {
           "text": "The European empires last far longer than in our history, and they are only slowly forced to give up their colonies over the course of the century."
+        },
+        "3": {
+          "text": "Nobody ever learns how close the summer of 1914 came. The letter to Pašić lies in a Belgrade archive in a folder marked \"private\"."
+        },
+        "4": {
+          "text": "In the garden at Konopiště there is a stone with one name on it: the gardener's boy, shot at a ford in 1914. He is the whole list of the fallen."
         }
       }
     },
@@ -787,6 +1091,51 @@
           "text": "A French marshal, Ferdinand Foch, reads the treaty and says: \"This is not peace. It is an armistice for twenty years.\" He is out by sixty-five days."
         }
       }
+    },
+    "locked-rooms": {
+      "title": "The House with Locked Rooms",
+      "subtitle": "The oath is sworn · peace without reform",
+      "epilogue": {
+        "0": {
+          "text": "The Emperor keeps his oath, and the oath keeps him. When the pact with Hungary comes up for renewal in 1927, Slovaks, Romanians, Croats and Czechs all bring their own keys."
+        },
+        "1": {
+          "text": "There is no great war. The empire comes apart room by room, with strikes, court cases and a few dead in every town, and it takes twenty years."
+        },
+        "2": {
+          "text": "Milan Hodža becomes prime minister of a Slovakia that was on no map when he was born. In the hall he hangs his old memorandum, creases and all."
+        },
+        "3": {
+          "text": "Nobody ever learns how close the summer of 1914 came. The letter to Pašić lies in a Belgrade archive in a folder marked \"private\"."
+        },
+        "4": {
+          "text": "In the garden at Konopiště there is a stone with one name on it: the gardener's boy, shot at a ford in 1914. He is the whole list of the fallen."
+        }
+      }
+    },
+    "war-of-1917": {
+      "title": "The War That Waited",
+      "subtitle": "The Archduke lives · the armies march in 1917",
+      "epilogue": {
+        "0": {
+          "text": "The war that did not come in 1914 comes in 1917, with three more years of guns behind it. Russia has its new artillery, and Germany no longer dares to wait."
+        },
+        "1": {
+          "text": "It lasts as long as the one we know. Only the names on the stones are different: boys who were still at school in the summer of 1914."
+        },
+        "2": {
+          "text": "Franz Ferdinand is remembered as the man who was saved at a street corner and lost everything at a river."
+        },
+        "3": {
+          "text": "The delegates from the garden vote against the war credits, in five languages. They are sent home, and the parliament they had just won is locked."
+        },
+        "4": {
+          "text": "In 1914 one letter had been enough. It to Pašić lies in a Belgrade archive in a folder marked \"private\"."
+        },
+        "5": {
+          "text": "In the garden at Konopiště there is a stone with one name on it: the gardener's boy, shot at a ford in 1914. For three years he was the whole list of the fallen."
+        }
+      }
     }
   },
   "dispatch": {
@@ -807,7 +1156,11 @@
       "middle": "Young men board in uniform. They buy single tickets.",
       "safe": "My son took over my route. Now I ride for free.",
       "cost": "My son came back with a limp. We share the early shift.",
-      "loss": "My son’s ticket is still in my pocket. There was no return journey."
+      "loss": "My son’s ticket is still in my pocket. There was no return journey.",
+      "file-choice": "The Archduke’s driver tipped me a whole crown. For being here on an ordinary Monday, he said.",
+      "oath-choice": "There is a new face on the coins. My passengers hold them up to the light, as if he might say something.",
+      "drina-choice": "The same corner, the same car. I have stopped my tram. This time I am watching the crowd, not him.",
+      "trains-choice": "Berlin has eleven thousand trains. Sarajevo has six trams, and I can stop any of them with one hand."
     },
     "notes": {
       "speed-away": "Route sheet · The revised route follows the quay.",
@@ -819,7 +1172,15 @@
       "send": "Cable · Mexico is being asked to take a risk.",
       "cancel": "Emir · Our mail is already being read.",
       "accept": "Petition · Families want the trains back.",
-      "refuse": "Emir · There is no coal for winter."
+      "refuse": "Emir · There is no coal for winter.",
+      "quiet-word": "Letter · To be opened by the Prime Minister himself. No copy.",
+      "open-demand": "Proof sheet · Three names in bold. A space for the date.",
+      "swear-oath": "Protocol · The King rides up the hill and points his sword to the four winds.",
+      "votes-for-all": "Hodža · Six in a hundred may vote. Please check the figure, nobody believes it.",
+      "meet-regent": "Ferryman · The boat takes two, and one of them has to row.",
+      "let-conrad-march": "Order of the day · Live ammunition will be issued \"for safety\".",
+      "stop-trains": "Railway section · To stop: see page … There is no such page.",
+      "let-them-roll": "Timetable · 19:00, first train. No return column."
     },
     "news": {
       "blank-cheque": "Leave is canceled. Emir sells the last seats to reservists.",
@@ -829,7 +1190,15 @@
       "send": "The telegram makes the papers. Passengers read it in silence.",
       "cancel": "Emir collects letters from passengers for the evening train.",
       "accept": "The first returning soldiers crowd the tram steps.",
-      "refuse": "Coal runs out. Emir walks the route with a sack of post."
+      "refuse": "Coal runs out. Emir walks the route with a sack of post.",
+      "quiet-word": "Nothing in the papers. Emir’s son asks for Sunday off, to go swimming.",
+      "open-demand": "Three names on every kiosk. Soldiers ride Emir’s tram to the station and do not pay.",
+      "swear-oath": "Flags for the coronation. In the last car somebody whistles a song that is not allowed.",
+      "votes-for-all": "Emir’s passengers argue about candidates. For the first time nobody lowers his voice.",
+      "meet-regent": "The bells ring all evening. Emir lets people ride home without tickets.",
+      "let-conrad-march": "Emir’s son has been given a number and a rifle. The number is easier to remember.",
+      "stop-trains": "For one night every train in Germany stands still. Somebody opens a window and hears crickets.",
+      "let-them-roll": "Emir hears it from a railwayman: in the west the carriages are already coming back empty."
     }
   },
   "memories": {
@@ -841,6 +1210,15 @@
     },
     "2": {
       "text": "The sheet with the right route lay in a police file in Sarajevo. Someone had written on it: found on the quay, too late."
+    },
+    "3": {
+      "text": "A pressed rose from Konopiště lay between the pages of Ernst's school atlas. He could not say any more who had brought it."
+    },
+    "4": {
+      "text": "Count Tisza's driver told the story all his life: while two halves of an empire quarrelled in a garden, somebody brought him tea."
+    },
+    "5": {
+      "text": "The form signed \"Nicky\" came back from the palace with a coffee ring on it. The night messenger was allowed to keep the envelope."
     }
   }
 }

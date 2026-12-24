@@ -27,6 +27,8 @@ import { Many, type Placed } from './Many';
 export const M = 2.84;
 export const QUAY = 8.5;
 const EDGE = -6, WATER = (.7 - QUAY) / M;
+/** A constant, so that the sky is set once. */
+const LOW: [number, number, number] = [-90, 20, -50];
 type Hour = 'grey' | 'evening' | 'night' | 'clear';
 
 const p = (kind: string, x: number, z: number, facing: number, clip: ClipName, tint?: string, phase = 0, y = 0): Member => ({ kind, position: [x, y, z], facing, clip, tint, phase });
@@ -93,7 +95,7 @@ export function Harbour1940({ north = false, visiting = false }: { north?: boole
     const cases = moment === 'quay' || moment === 'names' ? CASES : moment === 'empty' || moment === 'question' ? LEFT : null;
     return <group>
         {night && <Mood top="#0f1826" horizon="#34445a" sun="#9fb6dd" night cover={.6} power={.4} film="night" />}
-        {hour === 'evening' && <Mood top="#33425c" horizon="#8d8791" sun="#d9b48c" cover={.62} sunAt={[-90, 20, -50]} glare="#d8b08a" film="dusk" power={.75} />}
+        {hour === 'evening' && <Mood top="#33425c" horizon="#8d8791" sun="#d9b48c" cover={.62} sunAt={LOW} glare="#d8b08a" film="dusk" power={.75} />}
         <Sea y={.7} z={-900} size={3200} depth={1860} color={north ? '#2f5262' : '#4a5f62'} calm={!north} />
         <group position={[0, QUAY, 0]}>
             <Surface at={[0, 0, 26 * M]} size={[160 * M, 64 * M]} kind={north ? 'gravel' : 'setts'} tile={9} />
