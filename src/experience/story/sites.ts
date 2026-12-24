@@ -36,7 +36,7 @@ export const sites: Record<string, Site> = {
     'cold-war': {world:'berlin-1948',at:[0,.2,16],scale:.59,arrival:[5,.2,11],outfit:'frock-coat',trade:'bread',cloth:'#88584a',
         refuge:['wall-falls'],loss:['nuclear-war','soviet-victory','soviet-victory-berlin','soviet-victory-cuba','soviet-victory-convoy']},
     'covid-pandemic': {world:'covid-hospital',at:[0,.24,7],scale:1.17,arrival:[-5,.24,4],outfit:'scrubs',trade:'clinic',cloth:'#347d85',
-        refuge:['contained','peoples-vaccine','careful-country'],loss:['long-plague']},
+        refuge:['contained','peoples-vaccine','careful-country','open-door'],loss:['long-plague']},
     'ai-revolution': {world:'ai-campus',at:[0,.24,35],scale:1.37,arrival:[6,.23,35],outfit:'casual',trade:'network',cloth:'#74477c',
         refuge:['partnership','careful-peace','candle'],loss:['paperclip','flash-war','disconnect']},
     'future-earth': {world:'earth-2100',at:[0,.25,28],scale:1.18,arrival:[-6,.23,21],outfit:'jumpsuit',trade:'water',cloth:'#20828c',
@@ -58,6 +58,7 @@ const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
     'dday-choice':{at:[-2,.1,-4.6],turn:.15,scale:1},'dday-choice-b':{at:[-2,.1,-4.6],turn:.15,scale:1},
     mandate:{at:[-5.4,.2,-11.5],turn:0,scale:.8},'plural-rights':{at:[-5,.2,-1.6],turn:.22,scale:.8},'party-rights':{at:[7.4,.2,-14.5],turn:0,scale:.7},'election-rights':{at:[-5,.2,-1.6],turn:.22,scale:.8},
     logistics:{at:[-4,.05,4],turn:.2,scale:.8},distribution:{at:[-4,.05,4],turn:.2,scale:.8},settlement:{at:[4.6,.05,4],turn:-.2,scale:.8},safety:{at:[4.6,.05,4],turn:-.2,scale:.8},
+    'door-choice':{at:[1.7,.05,7.4],turn:0,scale:1.5},
     'fords-choice':{at:[-1.6,.2,.6],turn:0,scale:.5},
 };
 
@@ -94,7 +95,7 @@ const workplaces:Partial<Record<EnvironmentId,Access>>={
     'sarajevo-1914':{open:['speed-away','halt-in-belgrade','wheel','cancel','accept'],closed:['reverse','blank-cheque','send','refuse']},
     'seoul-1945':{open:['trusteeship','inchon','halt','fire-macarthur'],closed:['attack','nukes']},
     'berlin-1948':{open:['airlift','quarantine','secret-deal','hold-fire','grand-bargain'],closed:['withdraw','airstrike','strike','retaliate']},
-    'covid-hospital':{open:['warn','trace','waive'],closed:['silence','open']},
+    'covid-hospital':{open:['warn','trace','waive','brake'],closed:['silence','open','wait']},
     'ai-campus':{open:['talk','ubi','rights'],closed:['shutdown','ban','weapon']},
     'earth-2100':{open:['unify','recognize','preserve','join'],closed:['strike','blockade','consume']},
 };

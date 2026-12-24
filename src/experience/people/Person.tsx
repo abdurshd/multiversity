@@ -60,9 +60,13 @@ export function Person({ model, metre = 1, size = 1, clip = 'idle', phase = 0, g
         }
         // feet keep up with the ground, within what still looks like a person walking
         playing.current.action.timeScale = pace > .1 && motion.speed ? MathUtils.clamp(pace / motion.speed, .7, 1.9) : 1;
+        // the mixer leaves a bone alone while its track stands still, so the turn added last frame has to come off first
+        const posed = body.head && (body.head.userData.posed as Quaternion | undefined);
+        if (posed) body.head!.quaternion.copy(posed);
         body.mixer.update(dt);
         if (watch && body.head) {
             const head = body.head;
+            (head.userData.posed ??= new Quaternion()).copy(head.quaternion);
             head.updateWorldMatrix(true, false);
             body.scene.getWorldQuaternion(inverse).invert();
             aim.setFromMatrixPosition(camera.matrixWorld).sub(from.setFromMatrixPosition(head.matrixWorld)).applyQuaternion(inverse);

@@ -111,6 +111,7 @@ const pandemic = () => import('./pandemic');
 const CovidCity = lazy(() => pandemic().then(m => ({ default: m.CovidCity })));
 const VaccinePlant = lazy(() => pandemic().then(m => ({ default: m.VaccinePlant })));
 const WuhanHospital = lazy(() => pandemic().then(m => ({ default: m.WuhanHospital })));
+const IntensiveCare = lazy(() => import('./pandemic/IntensiveCare').then(m => ({ default: m.IntensiveCare })));
 
 const coldwar = () => import('./coldwar');
 const Berlin1948 = lazy(() => coldwar().then(m => ({ default: m.Berlin1948 })));
@@ -421,6 +422,11 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [10, 70, 40], ambient: 0.42, ground: '#8ea3a5', groundVar: '#8ea3a5',
         disc: { pos: [0, 400, -600], color: '#e4e8e6', size: 4 }, clouds: false,
     },
+    'covid-ward': {
+        skyTop: '#10181f', skyHorizon: '#1b2830', fog: '#16222a', sun: '#54636c',
+        sunPos: [10, 70, 40], ambient: 0.2, ground: '#33454b', groundVar: '#33454b',
+        disc: { pos: [0, 400, -600], color: '#1b2830', size: 4 }, clouds: false,
+    },
     'covid-city': {
         skyTop: '#7f97b0', skyHorizon: '#dcdfda', fog: '#c9cfce', sun: '#fff0dc',
         sunPos: [-50, 70, 60], ambient: 0.55, ground: '#8f948c', groundVar: '#858a82',
@@ -484,11 +490,11 @@ const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000']);
 const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950']);
 
 /** Rooms and halls, which bring their own lamps and need no country outside. */
-const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'smolny-1917', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'covid-hospital', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
+const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'smolny-1917', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'covid-hospital', 'covid-ward', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
 
 /** Places kept clean: laboratories, wards, offices and the cities of the coming centuries. */
 const CLEAN: Partial<Record<EnvironmentId, number>> = {
-    'covid-hospital': .16, 'covid-depot': .16, 'covid-city': .4, 'ai-control': .12, 'ai-datacenter': .12, 'ai-campus': .3, 'ai-city': .35, 'earth-2100': .3, 'mars-2150': .3, 'space-2200': .12,
+    'covid-hospital': .16, 'covid-ward': .2, 'covid-depot': .16, 'covid-city': .4, 'ai-control': .12, 'ai-datacenter': .12, 'ai-campus': .3, 'ai-city': .35, 'earth-2100': .3, 'mars-2150': .3, 'space-2200': .12,
     'council-3000': .12, 'white-house-1962': .2, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'union-hall-1991': .25, 'smolny-1917': .4, 'reykjavik-1986': .5, 'fords-theatre': .35,
 };
 
@@ -661,6 +667,8 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <Reykjavik1986 />
             ) : environment === 'covid-hospital' ? (
                 <WuhanHospital visiting={visiting} />
+            ) : environment === 'covid-ward' ? (
+                <IntensiveCare />
             ) : environment === 'covid-city' ? (
                 <CovidCity />
             ) : environment === 'covid-depot' ? (
@@ -796,7 +804,7 @@ function SceneCast() {
     }
     const player = beat.kind === 'explore' && beat.walk ? characters?.[beat.walk.player] ?? streets[beat.environment]?.guide : undefined;
     return <>
-        <Cast cast={beat.cast} characters={characters} scale={beat.environment === "mars-2150" ? 1.76 : beat.environment === "munich-1923" ? 1.96 : beat.environment === "reykjavik-1986" && player ? 1.72 : beat.environment === "earth-2100" ? 2 : beat.environment === "covid-hospital" ? 2.45 : 3} />
+        <Cast cast={beat.cast} characters={characters} scale={beat.environment === "mars-2150" ? 1.76 : beat.environment === "munich-1923" ? 1.96 : beat.environment === "reykjavik-1986" && player ? 1.72 : beat.environment === "earth-2100" ? 2 : beat.environment === "covid-hospital" || beat.environment === "covid-ward" ? 2.45 : 3} />
         {player && beat.kind === 'explore' && <PlayerWalker key={beat.id} beat={beat} def={player} />}
     </>;
 }

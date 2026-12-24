@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
 
 /** Women's models move with the female clips. Everything else uses the male set, which also has the drill. */
-const WOMEN = new Set(['marie-antoinette', 'linmei', 'chen', 'rossi', 'whitman', 'maya', 'rosa', 'ada', 'steward', 'tanaka', 'aura', 'envoy', 'captain', 'isaac-family', 'local-covid-hospital', 'witness-london-1940', 'witness-southwick-1944', 'witness-reykjavik-1986',
+const WOMEN = new Set(['marie-antoinette', 'linmei', 'chen', 'rossi', 'anna', 'anna-gown', 'whitman', 'maya', 'rosa', 'ada', 'steward', 'tanaka', 'aura', 'envoy', 'captain', 'isaac-family', 'local-covid-hospital', 'witness-london-1940', 'witness-southwick-1944', 'witness-reykjavik-1986',
     'c-timurid-woman', 'c-colonial-woman', 'c-victorian-woman', 'c-coat-woman', 'c-headscarf-woman', 'c-hanbok-woman', 'c-suit-woman', 'c-nurse', 'c-doctor-woman', 'c-future-woman',
     'c-modern-woman-1', 'c-modern-woman-2', 'c-modern-woman-3', 'c-modern-woman-4', 'c-modern-woman-5', 'c-modern-woman-6', 'c-modern-woman-7', 'c-modern-girl', 'c-girl',
     'c-colonial-woman-2', 'c-colonial-woman-3', 'c-victorian-woman-2', 'c-victorian-woman-3', 'c-tailored-woman', 'c-skirt-woman', 'c-cloche-woman', 'c-blouse-woman']);

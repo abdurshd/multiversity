@@ -305,10 +305,12 @@ export function CovidCity() {
     const { id } = useStage();
     const wuhan = id === 'silence-outcome' || id === 'warn-outcome';
     const sealed = id === 'warn-outcome';
-    const empty = id === 'lockdown-outcome';
+    const empty = id === 'lockdown-outcome' || id === 'brake-outcome';
+    // October: the tables are out again, and the square has come to be asked
+    const autumn = id.startsWith('autumn') || id === 'wave-choice';
     const tracing = id === 'trace-outcome';
     const open = id === 'open-outcome';
-    const crisis = !wuhan && !empty && !tracing;
+    const crisis = !wuhan && !empty && !tracing && !autumn;
     const paving = useMemo(() => pavingTexture([12, 12]), []);
     const hospital = useMemo(() => {
         const items: Placement[] = [
@@ -348,7 +350,7 @@ export function CovidCity() {
             <Hospital wuhan={wuhan} lit={empty} />
             <StreetRow side={-1} wuhan={wuhan} lit={empty} />
             <StreetRow side={1} wuhan={wuhan} lit={empty} />
-            {!wuhan && <Terrace closed={!open && !tracing} />}
+            {!wuhan && <Terrace closed={!open && !tracing && !autumn} />}
             <CityTrees spots={[[-40, 22], [-40, -18], [40, -28], [-26, 34], [26, 34]]} night={false} />
             <Lamps lit={empty} points={[[-12, 0, 30], [12, 0, 30], [-12, 0, 4], [12, 0, 4], [-34, 0, -2], [34, 0, 0]]} height={8} color="#3a4048" />
             {wuhan && <Lanterns />}
@@ -369,6 +371,11 @@ export function CovidCity() {
                 <CaseBoard />
                 <Crowd spots={[{ at: [20, 0, -18], count: 3, spread: 5, facing: 0.4 }, { at: [-8, 0, -30], count: 2, spread: 4, facing: 0.2 }]} palette={WARD_STAFF} seed={37} scale={6} />
                 {open && <Crowd spots={[{ at: [40, 0, 12], count: 16, spread: 12, facing: -1.4 }, { at: [8, 0, 22], count: 14, spread: 20, facing: 2 }, { at: [-30, 0, 24], count: 10, spread: 12, facing: 1 }]} palette={TODAY_PEOPLE} seed={39} scale={6} />}
+            </>}
+            {autumn && <>
+                <Crowd spots={[{ at: [16, 0, 1], count: 24, spread: 26, deep: .34, facing: -.5 }, { at: [-20, 0, -2], count: 16, spread: 20, deep: .4, facing: .7 }, { at: [40, 0, 14], count: 8, spread: 10, facing: -1.5 }]} palette={WINTER_COATS} seed={47} scale={6} />
+                <Ambulance at={[-24, 0, -27]} heading={Math.PI} />
+                <CaseBoard />
             </>}
             {empty && <>
                 <Ambulance at={[-17, 0, -28]} heading={Math.PI} />

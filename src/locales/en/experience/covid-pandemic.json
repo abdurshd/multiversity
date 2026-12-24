@@ -251,6 +251,154 @@
         }
       }
     },
+    "door-intro": {
+      "narration": {
+        "0": {
+          "text": "Your team has flown home, but you stayed. You work the nights now, beside Elena Rossi, on the ward where the sickest patients lie.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "In the middle bed is Marco, who owns the café across the square. A machine has been breathing for him for nine days. Tonight his heart is giving up.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "His daughter is at the door, Doctor. She has walked across the whole city. Nobody may come in. That is the rule, and I helped to write it.",
+          "speaker": "Nurse Elena Rossi"
+        },
+        "3": {
+          "text": "Please. I do not have to touch him. I only want him to know that he is not alone.",
+          "speaker": "Anna"
+        }
+      },
+      "place": {
+        "title": "The City Hospital",
+        "subtitle": "A night in April 2020"
+      }
+    },
+    "door-choice": {
+      "title": "The rule about visitors",
+      "prompt": "Marco has an hour left, perhaps two. His daughter Anna is standing at the glass. What do you do?",
+      "options": {
+        "phone": {
+          "label": "Keep the Rule",
+          "description": "Nobody comes in. Elena will hold a phone to his ear, so that he can hear Anna from the other side of the glass."
+        },
+        "door": {
+          "label": "Open the Door",
+          "description": "Dress her in the last clean gown on the ward, the one that was meant for you, and let her sit with him."
+        }
+      }
+    },
+    "phone-outcome": {
+      "narration": {
+        "0": {
+          "text": "Elena holds the phone to his ear. On the other side of the glass Anna talks for forty minutes. She tells him what she is going to cook on Sunday.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "At ten past four the line on the screen goes flat. Elena does not take the phone away, because Anna is still talking.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "That spring people said goodbye like this all over the world. In the next two years several American states passed laws so that nobody would have to again.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "door-outcome": {
+      "narration": {
+        "0": {
+          "text": "The gown is too big for her. She sits down, takes his hand through two pairs of gloves, and tells him what she is going to cook on Sunday.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "He cannot answer. But on the screen his heart grows calm, and it stays calm until it stops, at ten past four.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "You finish the night in a gown that has been worn before. Nine days later you have a fever, and for two weeks the ward is a doctor short.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "autumn-wary": {
+      "narration": {
+        "0": {
+          "text": "Summer comes, and the virus seems to go away. The tables on the square are full again. Then, in October, the numbers begin to double, exactly as they did in March.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "You kept me out of my father's room, and I obeyed. Now you want to close his café as well. Why should anyone on this square still listen to you?",
+          "speaker": "Anna"
+        }
+      },
+      "place": {
+        "title": "The Same Square",
+        "subtitle": "October 2020"
+      }
+    },
+    "autumn-trusted": {
+      "narration": {
+        "0": {
+          "text": "Summer comes, and the virus seems to go away. The tables on the square are full again. Then, in October, the numbers begin to double, exactly as they did in March.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "This is my café now. You opened a door for me when nobody would have blamed you for keeping it shut. Tell me what you need, and I will tell the square.",
+          "speaker": "Anna"
+        }
+      },
+      "place": {
+        "title": "The Same Square",
+        "subtitle": "October 2020"
+      }
+    },
+    "wave-choice": {
+      "title": "The second wave",
+      "prompt": "The scientists want to close everything for two weeks, now, while there are still few cases. The Prime Minister would rather wait. What do you say?",
+      "options": {
+        "brake": {
+          "label": "Two Weeks, Now",
+          "description": "Close for fourteen days before the hospitals fill, pay every wage, and tell people today on which morning it will end."
+        },
+        "wait": {
+          "label": "Wait and See",
+          "description": "People are exhausted, and the shops are only just alive. Leave everything open until the hospitals ask for help."
+        }
+      }
+    },
+    "brake-outcome": {
+      "narration": {
+        "0": {
+          "text": "For fourteen days the square is dark, and every wage is paid. On the fifteenth morning Anna takes down her shutters, on exactly the day that was promised.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The wave has broken before it could rise. One bed in three stays empty, and Elena Rossi sleeps at home.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "In our history scientists asked the British government for two weeks like these on the twenty-first of September 2020. The government decided to wait.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "wait-outcome": {
+      "narration": {
+        "0": {
+          "text": "For four weeks nothing seems to happen. Then the hospitals ask for help, all in the same week.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "By now fourteen days are not enough. The country closes for a whole month, and nobody can promise that it will open again for Christmas.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "It went the same way in our history. British scientists asked for two weeks on the twenty-first of September 2020. England closed on the fifth of November, for four.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
     "vaccine-intro": {
       "narration": {
         "0": {
@@ -373,6 +521,10 @@
       "name": "Marco",
       "role": "Café owner"
     },
+    "anna": {
+      "name": "Anna",
+      "role": "Marco's daughter"
+    },
     "nkosi": {
       "name": "Dr Thabo Nkosi",
       "role": "Health delegate from southern Africa"
@@ -383,7 +535,7 @@
     }
   },
   "title": "The Warning",
-  "era": "Wuhan · 30 Dec 2019",
+  "era": "Wuhan · 2019",
   "endings": {
     "contained": {
       "title": "The Outbreak That Wasn't",
@@ -445,6 +597,21 @@
         }
       }
     },
+    "open-door": {
+      "title": "The Open Door",
+      "subtitle": "A goodbye, a promise kept, a vaccine for everyone",
+      "epilogue": {
+        "0": {
+          "text": "When the vaccine arrives, Anna turns her father's café into a clinic for the evenings. The queue goes twice around the square, and nobody has to be ordered to stand in it."
+        },
+        "1": {
+          "text": "The recipe goes to every continent, and the pandemic ends about a year early. On this square people say that it began to end on a night in April, with a door."
+        },
+        "2": {
+          "text": "In our own history researchers compared 177 countries. Fewer infections did not go with better plans or more hospitals. They went with trust: in the government, and in each other."
+        }
+      }
+    },
     "peoples-vaccine": {
       "title": "The People's Vaccine",
       "subtitle": "The recipe is shared with the world",
@@ -494,7 +661,9 @@
       "middle": "I recognize a colleague’s name on the admissions list.",
       "safe": "We worked the night shift together again. This time there was an empty bed.",
       "cost": "My colleague came home. I still cover both shifts.",
-      "loss": "I took the second name off our locker. The ward is full again."
+      "loss": "I took the second name off our locker. The ward is full again.",
+      "door-choice": "In January I worked on a ward like this one. We had no rule then, only the glass.",
+      "wave-choice": "Everybody I know is tired. The virus is not."
     },
     "notes": {
       "silence": "Memo · The cause is still uncertain.",
@@ -503,14 +672,22 @@
       "trace": "Mei · Every call takes time.",
       "open": "Rota · Many workers have no paid leave.",
       "protect": "Contracts · Early buyers expect priority.",
-      "waive": "Mei · Permission alone cannot staff a factory."
+      "waive": "Mei · Permission alone cannot staff a factory.",
+      "phone": "Ward rules · No visitors, without exception.",
+      "door": "Elena · There is one clean gown left.",
+      "brake": "Case board · It looks exactly like the first week of March.",
+      "wait": "Café ledger · Three good months after four empty ones."
     },
     "news": {
       "lockdown": "The last bus stops running. Mei sleeps in the staff room.",
       "trace": "A second team takes the phones. Mei returns to the ward.",
       "open": "More names appear on the waiting list. Two colleagues call in sick.",
       "protect": "The first shipment is reserved. Mei crosses out a delivery date.",
-      "waive": "A local producer calls. Mei asks when the first batch will be ready."
+      "waive": "A local producer calls. Mei asks when the first batch will be ready.",
+      "phone": "Elena writes down the last thing Anna said. She keeps the page in her locker.",
+      "door": "The gown goes into the red bin. Elena asks for twenty more and is given six.",
+      "brake": "The ward has a quiet night. Nobody can remember the last one.",
+      "wait": "The first ambulance of the autumn arrives. By Friday there is a queue."
     }
   }
 }

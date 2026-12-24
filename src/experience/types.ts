@@ -360,6 +360,7 @@ export type EnvironmentId =
     | 'union-square-1991'
     | 'union-hall-1991'
     | 'covid-hospital'
+    | 'covid-ward'
     | 'covid-depot'
     | 'covid-city'
     | 'munich-1923'

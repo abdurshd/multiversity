@@ -131,8 +131,12 @@ HEROES = {
     'chen': dict(avatar='Medical_Female_01'),
     'zhao': dict(avatar='Business_Male_02', **suit('#2b2f36')),
     'pm': dict(avatar='Male_Adult_03', **suit('#1f2a44', '#1a2238')),
-    'rossi': dict(avatar='Business_Female_04', garment='labcoat', shell=True, vest=.06, dye={'thigh+calf': '#3f6fa8'}, materials=dict(cloth='#3f6fa8')),
-    'marco': dict(avatar='Male_Adult_02', dye={'torso+arm': ('#7a3a36', dict(keep='skin'))}),
+    'rossi': dict(avatar='Female_Adult_08', dye={'torso+arm': ('#3f6fa8', dict(keep='skin', contrast=.08)), 'thigh+calf': ('#3a669b', dict(contrast=.35))}),
+    'marco': dict(avatar='Male_Adult_02', dye={'torso+arm': '#7a3a36'}),
+    # Marco in his last week, in a hospital shirt under the covers; his daughter, in the cafe's colour and then in a borrowed gown
+    'marco-abed': dict(avatar='Male_Adult_02', dye={'torso+arm': ('#c9d8d6', dict(contrast=.2)), 'thigh+calf': '#c4d2d0'}),
+    'anna': dict(avatar='Female_Adult_07', dye={'torso+arm': ('#7a3a36', dict(keep='skin'))}),
+    'anna-gown': dict(avatar='Female_Adult_07', garment='dress', flare=.1, hem=.16, stand=True, dye={'arm': '#a9cbc8'}, materials=dict(cloth='#a9cbc8', sash='#8fb3b0', trim='#a9cbc8')),
     'nkosi': dict(avatar='Business_Male_05', **suit('#3d5560', '#2c3a42'), glasses='square'),
     'whitman': dict(avatar='Business_Female_01', dye={'torso+arm': ('#5a2f45', dict(keep='light'))}),
     # ── Artificial intelligence ──
@@ -183,7 +187,7 @@ HEROES = {
     'local-seoul-1945': dict(avatar='Business_Male_02', garment='labcoat', shell=True, vest=.06, hair=dict(), dye={'torso': '#e2dccd', 'thigh+calf': '#4a4e52'}, materials=dict(cloth='#387577', hair='#201b1a')),
     'local-berlin-1948': dict(avatar='Male_Adult_14', garment='waistcoat', shell=True, vest=.08, apron=True, hat='flatcap', dye={'torso+arm': ('#e6e0d2', dict(keep='skin')), 'thigh+calf': '#45413c'}, materials=dict(cloth='#88584a', cloth2='#efe9dc', hat='#6a5a4a')),
     'local-union-square-1991': dict(avatar='Male_Adult_14', garment='labcoat', shell=True, vest=.06, glasses='square', dye={'torso': '#8a7a66', 'thigh+calf': '#3c4048'}, materials=dict(cloth='#5d7087')),
-    'local-covid-hospital': dict(avatar='Female_Adult_11', garment='labcoat', shell=True, vest=.05, stand=True, dye={'thigh+calf': '#347d85'}, materials=dict(cloth='#347d85')),
+    'local-covid-hospital': dict(avatar='Medical_Female_01', dye={'torso+arm': ('#347d85', dict(keep='skin')), 'thigh+calf': '#2c6b72'}),
     'local-ai-campus': dict(avatar='Male_Adult_12', glasses='square', dye={'torso+arm': ('#74477c', dict(keep='skin'))}),
     'local-earth-2100': dict(avatar='Male_Adult_12', garment='tunic', shell=True, stand=True, belt=True, dye={'thigh+calf': '#2d4a50'}, materials=dict(cloth='#20828c', trim='#ffcf8a', leather='#3a2a22')),
     'isaac-family': dict(avatar='Business_Female_01', garment='dress', flare=.3, folds=15, apron=True, hat='bonnet', materials=dict(cloth='#724358', cloth2='#ede7da', sash='#ede7da', hat='#dac49a', hat2='#dac49a')),

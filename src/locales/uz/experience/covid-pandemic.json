@@ -251,6 +251,154 @@
         }
       }
     },
+    "door-intro": {
+      "narration": {
+        "0": {
+          "text": "Jamoangiz uyga uchib ketdi, siz esa qoldingiz. Endi Elena Rossi bilan birga tungi smenada, eng ogʻir bemorlar yotadigan boʻlimda ishlaysiz.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Oʻrtadagi karavotda Marko yotibdi, maydon narigi tomonidagi qahvaxonaning egasi. Toʻqqiz kundan beri uning oʻrniga apparat nafas olyapti. Bu kecha esa yuragi ham toliqdi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Doktor, eshik oldida qizi turibdi. Butun shaharni piyoda kesib oʻtibdi. Hech kim kirishi mumkin emas. Qoida shunday, uni yozganlardan biri oʻzimman.",
+          "speaker": "Hamshira Elena Rossi"
+        },
+        "3": {
+          "text": "Iltimos. Qoʻlini ushlashim shart emas. Faqat yolgʻiz emasligini bilsin, xolos.",
+          "speaker": "Anna"
+        }
+      },
+      "place": {
+        "title": "Shahar shifoxonasi",
+        "subtitle": "2020-yil aprel, tun"
+      }
+    },
+    "door-choice": {
+      "title": "Tashrif haqidagi qoida",
+      "prompt": "Markoning bir, nari borsa ikki soat umri qoldi. Qizi Anna oyna ortida turibdi. Nima qilasiz?",
+      "options": {
+        "phone": {
+          "label": "Qoidaga amal qilish",
+          "description": "Hech kim kirmaydi. Elena telefonni bemorning qulogʻiga tutib turadi, u Annaning ovozini oynaning narigi tomonidan eshitadi."
+        },
+        "door": {
+          "label": "Eshikni ochish",
+          "description": "Boʻlimdagi oxirgi toza xalatni, aslida sizga atalganini, unga kiydirish va otasining yonida oʻtirishiga qoʻyib berish."
+        }
+      }
+    },
+    "phone-outcome": {
+      "narration": {
+        "0": {
+          "text": "Elena telefonni bemorning qulogʻiga tutadi. Oynaning narigi tomonida Anna qirq daqiqa gapiradi. Yakshanba kuni nima pishirishini aytib beradi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Toʻrtdan oʻn daqiqa oʻtganda ekrandagi chiziq tekislanadi. Elena telefonni olmaydi, chunki Anna hali gapiryapti.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Oʻsha bahorda butun dunyoda odamlar mana shunday vidolashdi. Keyingi ikki yil ichida AQShning bir necha shtati bu hech kimning boshiga qayta tushmasin deb qonun qabul qildi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "door-outcome": {
+      "narration": {
+        "0": {
+          "text": "Xalat unga katta. Anna oʻtiradi, ikki qavat qoʻlqop ustidan otasining qoʻlini ushlaydi va yakshanba kuni nima pishirishini aytib beradi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Marko javob qaytarolmaydi. Lekin ekranda yuragi tinchlangani koʻrinadi va toʻrtdan oʻn daqiqa oʻtib toʻxtaguncha tinch uradi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Smenani avval kiyilgan xalatda tugatasiz. Toʻqqiz kundan keyin isitmangiz koʻtariladi va boʻlim ikki hafta bitta shifokorsiz ishlaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "autumn-wary": {
+      "narration": {
+        "0": {
+          "text": "Yoz keladi va virus ham chekingandek boʻladi. Maydondagi stollar yana odamga toʻla. Oktabrda esa kasallanganlar soni xuddi martdagidek ikki baravardan koʻpaya boshlaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Siz meni otamning xonasiga kiritmadingiz, men boʻysundim. Endi uning qahvaxonasini ham yopmoqchisiz. Bu maydondagilar nega yana sizga quloq solishi kerak?",
+          "speaker": "Anna"
+        }
+      },
+      "place": {
+        "title": "Oʻsha maydon",
+        "subtitle": "2020-yil oktabr"
+      }
+    },
+    "autumn-trusted": {
+      "narration": {
+        "0": {
+          "text": "Yoz keladi va virus ham chekingandek boʻladi. Maydondagi stollar yana odamga toʻla. Oktabrda esa kasallanganlar soni xuddi martdagidek ikki baravardan koʻpaya boshlaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bu qahvaxona endi meniki. Eshikni ochmasangiz ham hech kim sizni ayblamasdi, lekin siz ochdingiz. Nima kerakligini ayting, maydonga oʻzim yetkazaman.",
+          "speaker": "Anna"
+        }
+      },
+      "place": {
+        "title": "Oʻsha maydon",
+        "subtitle": "2020-yil oktabr"
+      }
+    },
+    "wave-choice": {
+      "title": "Ikkinchi toʻlqin",
+      "prompt": "Olimlar kasallanganlar hali kam ekan, hoziroq hammasini ikki haftaga yopishni soʻrayapti. Bosh vazir esa kutib turmoqchi. Siz nima deysiz?",
+      "options": {
+        "brake": {
+          "label": "Hoziroq ikki hafta",
+          "description": "Shifoxonalar toʻlmasidan oldin oʻn toʻrt kunga yopish, hammaning maoshini toʻlash va qaysi kuni ertalab tugashini bugunoq aytish."
+        },
+        "wait": {
+          "label": "Kutib koʻrish",
+          "description": "Odamlar charchagan, doʻkonlar zoʻrgʻa kun koʻryapti. Shifoxonalar yordam soʻramaguncha hammasini ochiq qoldirish."
+        }
+      }
+    },
+    "brake-outcome": {
+      "narration": {
+        "0": {
+          "text": "Maydon oʻn toʻrt kun qorongʻi, lekin hamma maoshini oladi. Oʻn beshinchi kuni ertalab, xuddi vaʼda qilingan kunda, Anna darpardalarni koʻtaradi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Toʻlqin koʻtarilmasdan sinadi. Har uch karavotdan bittasi boʻsh turadi, Elena Rossi esa uyida uxlaydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Bizning tariximizda olimlar Britaniya hukumatidan ana shunday ikki haftani 2020-yil 21-sentabrda soʻrashgan. Hukumat kutib turishga qaror qilgan.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "wait-outcome": {
+      "narration": {
+        "0": {
+          "text": "Toʻrt hafta davomida hech narsa oʻzgarmagandek tuyuladi. Keyin shifoxonalar bir haftaning ichida birdaniga yordam soʻraydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Endi oʻn toʻrt kun kamlik qiladi. Mamlakat butun bir oyga yopiladi, Rojdestvogacha ochilishiga esa hech kim vaʼda berolmaydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Bizning tariximizda ham shunday boʻlgan. Britaniya olimlari 2020-yil 21-sentabrda ikki hafta soʻrashgan. Angliya esa 5-noyabrda yopilgan, toʻrt haftaga.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
     "vaccine-intro": {
       "narration": {
         "0": {
@@ -373,6 +521,10 @@
       "name": "Marko",
       "role": "Qahvaxona egasi"
     },
+    "anna": {
+      "name": "Anna",
+      "role": "Markoning qizi"
+    },
     "nkosi": {
       "name": "Doktor Tabo Nkosi",
       "role": "Afrika janubidan kelgan sogʻliqni saqlash vakili"
@@ -445,6 +597,21 @@
         }
       }
     },
+    "open-door": {
+      "title": "Ochiq eshik",
+      "subtitle": "Vidolashuv, bajarilgan vaʼda va hamma uchun vaksina",
+      "epilogue": {
+        "0": {
+          "text": "Vaksina yetib kelganda Anna otasining qahvaxonasini kechqurunlari emlash punktiga aylantiradi. Navbat maydonni ikki marta aylanib oʻtadi, hech kimni majburlab turgʻizishga toʻgʻri kelmaydi."
+        },
+        "1": {
+          "text": "Retsept har bir qitʼaga yetib boradi va pandemiya bir yilcha oldin tugaydi. Bu maydonda uning oxiri aprel tunida, bir eshikdan boshlangan, deyishadi."
+        },
+        "2": {
+          "text": "Bizning tariximizda tadqiqotchilar 177 mamlakatni solishtirib chiqishgan. Kasallanish kamroq boʻlgan joylarni puxtaroq rejalar yoki koʻproq shifoxonalar ajratib turmagan. Ularni ishonch ajratib turgan: hukumatga va bir-biriga boʻlgan ishonch."
+        }
+      }
+    },
     "peoples-vaccine": {
       "title": "Xalq vaksinasi",
       "subtitle": "Retsept butun dunyo bilan baham koʻrildi",
@@ -494,7 +661,9 @@
       "middle": "Bemorlar roʻyxatida hamkasbimning ismini koʻrdim.",
       "safe": "Yana birga tungi smenaga chiqdik. Bu safar boʻsh karavot bor edi.",
       "cost": "Hamkasbim uyga qaytdi. Hali ham ikkala smenada ishlayman.",
-      "loss": "Shkafimizdagi ikkinchi ismni olib tashladim. Palata yana toʻldi."
+      "loss": "Shkafimizdagi ikkinchi ismni olib tashladim. Palata yana toʻldi.",
+      "door-choice": "Yanvarda men ham shunday boʻlimda ishlardim. Unda qoida yoʻq edi, faqat oyna bor edi.",
+      "wave-choice": "Tanishlarimning hammasi charchagan. Virus esa charchamagan."
     },
     "notes": {
       "silence": "Qayd · Sabab hali nomaʼlum.",
@@ -503,14 +672,22 @@
       "trace": "Mei · Har bir qoʻngʻiroqqa vaqt ketadi.",
       "open": "Jadval · Koʻp ishchilarning haq toʻlanadigan taʼtili yoʻq.",
       "protect": "Shartnomalar · Avval toʻlaganlar birinchi boʻlishni kutyapti.",
-      "waive": "Mei · Ruxsat berish bilan zavodga ishchi topilmaydi."
+      "waive": "Mei · Ruxsat berish bilan zavodga ishchi topilmaydi.",
+      "phone": "Boʻlim qoidasi · Tashrif taqiqlanadi, istisno yoʻq.",
+      "door": "Elena · Bitta toza xalat qoldi.",
+      "brake": "Tablo · Xuddi mart oyining birinchi haftasiga oʻxshaydi.",
+      "wait": "Kassa daftari · Toʻrt oylik zarardan keyin uch oy foyda."
     },
     "news": {
       "lockdown": "Oxirgi avtobus ham qatnamay qoʻydi. Mei xodimlar xonasida tunadi.",
       "trace": "Qoʻngʻiroqlarni ikkinchi guruh qabul qilyapti. Mei palataga qaytdi.",
       "open": "Navbatdagilar roʻyxati uzaydi. Ikki hamkasbi betobligi sababli ishga kelolmadi.",
       "protect": "Birinchi partiya band. Mei yetkazib berish sanasini oʻchirib tashladi.",
-      "waive": "Mahalliy ishlab chiqaruvchi telefon qildi. Mei birinchi partiya qachon tayyor boʻlishini soʻradi."
+      "waive": "Mahalliy ishlab chiqaruvchi telefon qildi. Mei birinchi partiya qachon tayyor boʻlishini soʻradi.",
+      "phone": "Elena Annaning oxirgi gapini yozib oladi. Bu varaq uning shkafida turadi.",
+      "door": "Xalat chiqindiga ketadi. Elena yana yigirmata soʻraydi, oltita berishadi.",
+      "brake": "Boʻlimda tinch tun. Oxirgi marta qachon shunday boʻlganini hech kim eslolmaydi.",
+      "wait": "Kuzning birinchi tez yordam mashinasi keldi. Jumagacha ular navbatga turadi."
     }
   }
 }

@@ -69,7 +69,7 @@ export function periodOf(environment: EnvironmentId): Period {
         case 'mars-2150': return 'mars';
         case 'earth-2100': case 'space-2200': case 'council-3000': return 'future';
         case 'ai-campus': case 'ai-control': case 'ai-datacenter': case 'ai-city':
-        case 'covid-hospital': case 'covid-depot': case 'covid-city': return 'modern';
+        case 'covid-hospital': case 'covid-ward': case 'covid-depot': case 'covid-city': return 'modern';
         default: return 'postwar';
     }
 }
