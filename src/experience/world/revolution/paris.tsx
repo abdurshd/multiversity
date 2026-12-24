@@ -102,7 +102,7 @@ function Bastille({ beat }: { beat: string }) {
             {/* the ditch: still, dark water between its two walls */}
             <mesh rotation-x={-Math.PI / 2} position={[0, 0.09, 15]} receiveShadow>
                 <planeGeometry args={[61.5, 11.7]} />
-                <meshStandardMaterial color="#2c352b" roughness={0.12} metalness={0.05} userData-grain="none" />
+                <meshStandardMaterial color="#2c352b" roughness={0.5} metalness={0} envMapIntensity={0.3} userData-grain="none" />
             </mesh>
             {surrendered && <pointLight position={[0, 5, 2]} color="#ffcf90" intensity={60} distance={18} />}
             <Standard at={[defeat ? -22 : -8.3, RAMPART, 8]} height={8} colors={surrendered ? ['#eee9d7'] : bourbon} royal={!surrendered} />
@@ -175,6 +175,8 @@ function Barricade({ scattered = false }: { scattered?: boolean }) {
 }
 
 const lanterns = () => buildLanterns(21, [{ z: 21, y: 10.4 }, { z: 1.5, y: 11.2 }, { z: -21, y: 10.6 }]);
+/** The camera flies through where the nearest one hangs. */
+const fewerLanterns = () => buildLanterns(21, [{ z: 21, y: 10.4 }, { z: 1.5, y: 11.2 }]);
 
 function Market() {
     return (
@@ -231,7 +233,7 @@ export function BastilleDistrict({ beat }: { beat: string }) {
             {!battle && <RueDuPain market={['intro','explore-paris'].includes(beat)}/>}
             {!battle && <Barricade scattered={defeat || surrender} />}
             {!battle && <Model build={buildStreetGoods} scale={PARIS_METRE} position={[0, 0.02, 0]} roughness={0.85} metalness={0} grain="none" />}
-            {!battle && <Model build={lanterns} roughness={0.6} metalness={0} grain="none" both />}
+            {!battle && <Model build={surrender ? fewerLanterns : lanterns} roughness={0.6} metalness={0} grain="none" both />}
             {['intro', 'explore-paris'].includes(beat) && <Market />}
             {defeat ? (
                 <>
