@@ -8,7 +8,7 @@ import type { Vec3 } from '../../types';
 import { Flag } from '../civilwar';
 import { Many, type Spot } from '../helix/Many';
 import { Model } from '../Model';
-import { Crowd, SmokeColumn, useStage } from '../modern/kit';
+import { Crowd, useStage } from '../modern/kit';
 import { mulberry32 } from '../parts';
 import { groundNoise, softSprite } from '../textures';
 import {
@@ -178,6 +178,9 @@ function DustDevil({ at, high }: { at: Vec3; high: number }) {
 
 const FLEET: Spot[] = [{ at: [-74, 118, -170], turn: 1.1, size: .95 }, { at: [30, 136, -210], turn: 1.25, size: 1.15 }, { at: [118, 112, -190], turn: 1.0, size: .9 }, { at: [-20, 176, -330], turn: 1.2, size: 1 }];
 
+/** Dust that the engines drive out over the ground. */
+const BLAST = Array.from({ length: 16 }, (_, i) => ({ x: Math.sin(i * 2.4) * (7 + i * 1.5), z: Math.cos(i * 2.4) * (7 + i * 1.5), size: 16 + i * 1.3 }));
+
 /** A ship climbing on a white flame. */
 function Departure({ at }: { at: Vec3 }) {
     const ship = useRef<Group>(null), stop = useMemo(still, []);
@@ -187,7 +190,7 @@ function Departure({ at }: { at: Vec3 }) {
             <mesh position={[0, -7, 0]} rotation-x={Math.PI}><coneGeometry args={[4, 26, 20, 1, true]} /><meshBasicMaterial color={[2.4, 2, 1.7]} transparent opacity={.75} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} /></mesh>
             <pointLight position={[0, -8, 0]} color="#ffd9b0" intensity={2600} distance={160} />
         </group>
-        <SmokeColumn at={[at[0], 1, at[2]]} height={34} color="#e3b795" spread={2.6} />
+        {BLAST.map(({ x, z, size }) => <sprite key={x} position={[at[0] + x, size * .16, at[2] + z]} scale={[size, size * .42, 1]}><spriteMaterial map={softSprite()} color="#c99a7c" transparent opacity={.3} depthWrite={false} /></sprite>)}
     </>;
 }
 const landerWhite = buildLander('#2f5d8a'), landerRed = buildLander();

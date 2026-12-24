@@ -29,8 +29,8 @@ const JEEPS: Spot[] = [{ at: [-27, .05, 8], turn: .5, size: M }, { at: [-35, .05
 /** Two files of guards with the path between them, each looking at the other side. */
 const GUARDS: Member[] = [
     ...Array.from({ length: 7 }, (_, i): Member => ({ kind: 'm1', position: [-5, .05, -10 + i * 3.6], facing: Math.PI / 2, tint: UN, clip: 'idle', phase: i * .37 })),
-    ...Array.from({ length: 7 }, (_, i): Member => ({ kind: 'police-armed', position: [5, .05, -10 + i * 3.6], facing: -Math.PI / 2, tint: NORTH, clip: 'idle', phase: i * .31 + 2 })),
-    ...HUTS.flatMap(([x, , z]): Member[] => [-1, 1].map(s => ({ kind: x < 0 ? 'm1' : 'police-armed', position: [x + s * 3.4, .05, z + 19.4], facing: 0, tint: x < 0 ? UN : NORTH, clip: 'idle', phase: x + s * 2 + 60 }))),
+    ...Array.from({ length: 7 }, (_, i): Member => ({ kind: 'officer', position: [5, .05, -10 + i * 3.6], facing: -Math.PI / 2, tint: NORTH, clip: 'idle', phase: i * .31 + 2 })),
+    ...HUTS.flatMap(([x, , z]): Member[] => [-1, 1].map(s => ({ kind: x < 0 ? 'm1' : 'officer', position: [x + s * 3.4, .05, z + 19.4], facing: 0, tint: x < 0 ? UN : NORTH, clip: 'idle', phase: x + s * 2 + 60 }))),
 ];
 const PRESS_KINDS = ['suit-hat', 'suit-man', 'coat-man', 'suit-broad', 'suit-hat', 'cap-man', 'suit-woman', 'officer'], SUITS = ['#8c8272', '#5c646c', '#b8ab90', '#6e6350', '#9aa0a0', '#c9bda2'];
 const PRESS: Member[] = Array.from({ length: 34 }, (_, i): Member => {
