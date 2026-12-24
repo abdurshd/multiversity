@@ -18,12 +18,13 @@ const M = 3.72;
 const BAYS = [-23, -17, -11, -5, 1, 7].map(x => x / M), DEEP = -4.5, GLASS = -5 / M, HEAD = DEEP + 1.2, HIGH = 4.72;
 const cotton = { roughness: .92, metalness: 0, grain: 'none' } as const, smooth = { roughness: .4, metalness: .1, grain: 'none' } as const;
 const SICK = ['modern-man-2', 'modern-woman-3', 'modern-man-5', 'modern-woman-1', 'modern-man-7', 'modern-man-4'];
-const beds: Spot[] = BAYS.map(x => ({ at: [x, 0, HEAD] })), pillows: Spot[] = BAYS.map(x => ({ at: [x, .92, HEAD - .84] })), drips: Spot[] = BAYS.map((x, i) => ({ at: [x + .68, 0, HEAD - .55], turn: i })), masks: Spot[] = BAYS.map(x => ({ at: [x, 1.07, HEAD - .65] }));
-const rails: Spot[] = BAYS.slice(0, 5).map((x, i) => ({ at: [(x + BAYS[i + 1]) / 2 + .1, 0, HEAD - .2] }));
-const heads: Spot[] = [-20, -5.5, 4].map(x => ({ at: [x / M, 0, DEEP + .06] }));
-const pillow = () => buildPillow(), curtain = () => buildCurtain(1.7, 1.86, 1.1), drawn = () => buildCurtain(.9, 1.86, 2), seats = () => buildSeats(4), seat = () => buildChair();
 /** The blanket lies a little high, clear of sleeves and pockets. */
 const COVER: [number, number, number] = [1.05, 1.045, 1];
+const beds: Spot[] = BAYS.map(x => ({ at: [x, 0, HEAD] })), pillows: Spot[] = BAYS.map(x => ({ at: [x, .92, HEAD - .84] })), drips: Spot[] = BAYS.map((x, i) => ({ at: [x + .68, 0, HEAD - .55], turn: i })), masks: Spot[] = BAYS.map(x => ({ at: [x, 1.07, HEAD - .74] }));
+const rails: Spot[] = BAYS.slice(0, 5).map((x, i) => ({ at: [(x + BAYS[i + 1]) / 2 + .1, 0, HEAD - .2] }));
+const covers: Spot[] = BAYS.map(x => ({ at: [x, 0, HEAD], size: COVER }));
+const heads: Spot[] = [-20, -5.5, 4].map(x => ({ at: [x / M, 0, DEEP + .06] }));
+const pillow = () => buildPillow(), curtain = () => buildCurtain(1.7, 1.86, 1.1), drawn = () => buildCurtain(.9, 1.86, 2), seats = () => buildSeats(4), seat = () => buildChair();
 const SEATS: [number, number, number][] = [[-6.9, 3.5, Math.PI / 2], [6.95, 3.9, -Math.PI / 2]];
 
 /** One film: ribs, spine, heart, and the white cloud that should not be there. */
@@ -72,7 +73,7 @@ function Print({ map, at, turn = [0, 0, 0], size, glow = 1 }: { map: CanvasTextu
 /** Six patients under thin blankets, all breathing too fast. */
 function Patients() {
     const all = useRef<Group>(null);
-    useFrame(({ clock }) => all.current?.children.forEach((g, i) => { g.scale.y = 1 + Math.sin(clock.elapsedTime * (2.1 + i * .23) + i * 1.7) * .016; }));
+    useFrame(({ clock }) => { if (all.current) all.current.scale.y = 1 + Math.sin(clock.elapsedTime * 2.3) * .014; });
     return <>
         <Many build={buildBed} spots={beds} {...smooth} />
         <Many build={pillow} spots={pillows} {...cotton} />
@@ -80,8 +81,8 @@ function Patients() {
         <Many build={buildMask} spots={masks} {...smooth} />
         <Many build={curtain} spots={rails} {...cotton} both />
         <Many build={buildHeadwall} spots={heads} {...smooth} />
-        <group ref={all}>{BAYS.map(x => <group key={x} position={[x, 0, HEAD]}><Model build={buildBlanket} scale={COVER} both {...cotton} /></group>)}</group>
-        {BAYS.map((x, i) => <group key={x} position={[x, .73, HEAD + .9]} rotation-x={-1.47} scale={.95}><Extra kind={SICK[i]} at={[0, 0, 0]} facing={0} clip="breathe" tint="#a9c9cf" /></group>)}
+        <group ref={all}><Many build={buildBlanket} spots={covers} both {...cotton} /></group>
+        {BAYS.map((x, i) => <group key={x} position={[x, .73, HEAD + .84]} rotation-x={-1.42}><Extra kind={SICK[i]} at={[0, 0, 0]} facing={0} clip="breathe" tint="#a9c9cf" /></group>)}
         {BAYS.map(x => <Screen key={x} at={[x - .1, 2.05, DEEP + .2]} turn={[.12, 0, 0]} w={.62} h={.38} />)}
     </>;
 }
@@ -144,8 +145,8 @@ export function WuhanHospital({ visiting = false }: { visiting?: boolean }) {
             <Print map={report} at={[6.72, 2.03, GLASS + .125]} size={[.5, .72]} glow={.92} />
             {/* the seventh patient lies in the corridor, for want of a bay */}
             {!visiting && <group position={[-1.7, 0, 2.2]} rotation-y={1.2}>
-                <Model build={buildBed} {...smooth} /><Model build={pillow} position={[0, .92, -.84]} {...cotton} /><Model build={buildBlanket} scale={COVER} both {...cotton} /><Model build={buildMask} position={[0, 1.07, -.65]} {...smooth} />
-                <group position={[0, .73, .9]} rotation-x={-1.47} scale={.95}><Extra kind="modern-woman-5" at={[0, 0, 0]} facing={0} clip="breathe" tint="#c9b6a8" /></group>
+                <Model build={buildBed} {...smooth} /><Model build={pillow} position={[0, .92, -.84]} {...cotton} /><Model build={buildBlanket} scale={COVER} both {...cotton} /><Model build={buildMask} position={[0, 1.07, -.74]} {...smooth} />
+                <group position={[0, .73, .84]} rotation-x={-1.42}><Extra kind="modern-woman-5" at={[0, 0, 0]} facing={0} clip="breathe" tint="#c9b6a8" /></group>
                 <Model build={buildDrip} position={[-.7, 0, -.6]} {...smooth} />
             </group>}
             <Model build={buildOxygen} position={[-3.1, 0, .5]} rotation={[0, .5, 0]} {...smooth} />
