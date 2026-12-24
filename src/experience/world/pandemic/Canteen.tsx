@@ -5,7 +5,7 @@ import { join, piece, pipe } from '../../battle/machines';
 import { Crowd, type Member } from '../../people/Crowd';
 import { Notable } from '../../people/Figures';
 import { Steam, Taker, Thing } from '../../walk/DeedScene';
-import { useDone } from '../../walk/deeds';
+import { useDone, useSettled } from '../../walk/deeds';
 import type { Vec3 } from '../../types';
 import { Model } from '../Model';
 
@@ -55,7 +55,7 @@ const EATING: Member[] = [
 ];
 
 export function Canteen() {
-    const done = useDone('soup-shared');
+    const done = useSettled('soup', 'soup-shared');
     return <>
         <group position={[3, 0, 9]} rotation-y={.2} scale={M}>
             <Model build={buildBoard} roughness={.6} metalness={.1} grain="none" />

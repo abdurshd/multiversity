@@ -5,7 +5,7 @@ import { BoxGeometry, SphereGeometry, type BufferGeometry, type Mesh } from 'thr
 import { join, piece } from '../../battle/machines';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
 import { Taker, Thing } from '../../walk/DeedScene';
-import { sinceDone, useDone } from '../../walk/deeds';
+import { sinceDone, useDone, useSettled } from '../../walk/deeds';
 import { Model } from '../Model';
 
 const M = 1.354, X = -10.8, Z = 30.5;
@@ -25,7 +25,7 @@ const looks = ([x, z]: readonly [number, number]) => Math.atan2(X - x, Z - z);
 const CAMELS: Member[] = HERD.map(({ from }, i) => ({ kind: 'camel', position: [from[0], 0, from[1]], facing: looks(from) + [.5, -.35, .4][i], size: 1 + (i % 2) * .06, phase: i * 1.9 }));
 
 export function Watering() {
-    const done = useDone('camels-watered'), water = useRef<Mesh>(null);
+    const done = useDone('camels-watered'), settled = useSettled('water', 'camels-watered'), water = useRef<Mesh>(null);
     const drive = useMemo(() => (herd: Live[], now: number) => {
         const since = done ? sinceDone('water', now) : -1;
         herd.forEach((l, i) => {
@@ -49,7 +49,7 @@ export function Watering() {
         <group position={[X, 0, Z]} scale={M}>
             <Model build={buildTrough} roughness={.92} metalness={0} grain="none" />
             <mesh ref={water} rotation-x={-Math.PI / 2} visible={false}><planeGeometry args={[2.36, .62]} /><meshStandardMaterial color="#3f8fa0" roughness={.06} metalness={.35} userData-grain="none" /></mesh>
-            {done && <group position={[-1.7, 0, -.3]}><Thing id="jar" /></group>}
+            {settled && <group position={[-1.7, 0, -.3]}><Thing id="jar" /></group>}
         </group>
         <Taker deed="water" flag="camels-watered" thing="jar" model="c-timurid-man" at={[X + 1.4, 0, Z - 1.5]} facing={.4} metre={M} before="wait" after="look" />
     </>;

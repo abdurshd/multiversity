@@ -8,7 +8,7 @@ import type { Grip } from '../people/arms';
 import { softSprite } from '../world/textures';
 import { Model } from '../world/Model';
 import type { Deed, ThingId, Vec3 } from '../types';
-import { sinceDone, useDeeds, useDone } from './deeds';
+import { sinceDone, THANKS, useDeeds, useDone } from './deeds';
 import { THINGS } from './things';
 import { walker, walkTo } from './walkState';
 
@@ -87,7 +87,7 @@ export function Taker({ deed, flag, thing, model, at, facing = 0, metre, before 
     useEffect(() => { if (!done) setMood('before'); }, [done]);
     useFrame(({ clock }, delta) => {
         const dt = Math.min(delta, .1), since = done ? sinceDone(deed, clock.elapsedTime) : -1;
-        const now = since < 0 ? 'before' : since < 3.4 ? 'thanks' : 'after';
+        const now = since < 0 ? 'before' : since < THANKS ? 'thanks' : 'after';
         if (now !== mood) setMood(now);
         const awaited = useDeeds.getState().carrying === deed, gap = Math.hypot(walker.position.x - at[0], walker.position.z - at[2]);
         const seen = walker.active && (awaited && gap < metre * 9 || since >= 0 && since < 6);
@@ -96,7 +96,7 @@ export function Taker({ deed, flag, thing, model, at, facing = 0, metre, before 
         turn.current += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt * 4));
         if (root.current) root.current.rotation.y = turn.current;
         const g = grip.current, reaching = awaited && gap < metre * 2.6;
-        g.weight += ((since >= 0 && since < 3.4 ? 1 : reaching ? .85 : 0) - g.weight) * (1 - Math.exp(-dt * 7));
+        g.weight += ((since >= 0 && since < THANKS ? 1 : reaching ? .85 : 0) - g.weight) * (1 - Math.exp(-dt * 7));
     });
     return <Person model={model} rootRef={root} position={at} metre={metre} clip={mood === 'before' ? before : mood === 'thanks' ? thanks : after} talking={mood === 'thanks'} watch
         grip={grip} load={mood === 'thanks' && <Thing id={thing} held />}>

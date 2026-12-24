@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { create } from 'zustand';
 import { useExperience } from '../store';
 import { walker, walkTo } from './walkState';
@@ -89,3 +91,17 @@ export const sinceDone = (id: string, now: number) => work.given.id === id ? now
 
 /** True once the deed is part of this run's story. */
 export const useDone = (flag: string) => useExperience(s => s.flags.includes(flag));
+
+/** Seconds for which the taker holds the thing before it is put down. */
+export const THANKS = 3.4;
+
+/** True from the moment the thing has left the taker's hands, and in every later scene. */
+export function useSettled(id: string, flag: string) {
+    const done = useDone(flag);
+    const [settled, setSettled] = useState(done);
+    useFrame(({ clock }) => {
+        const now = done && sinceDone(id, clock.elapsedTime) > THANKS;
+        if (now !== settled) setSettled(now);
+    });
+    return settled;
+}

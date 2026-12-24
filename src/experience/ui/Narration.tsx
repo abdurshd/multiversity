@@ -67,11 +67,6 @@ function Answer({ raised }: { raised: boolean }) {
     const answer = useDeeds(s => s.answer);
     const character = useExperience(s => answer?.speaker ? s.script?.characters?.[answer.speaker] : undefined);
     useNarrate(answer?.reply, answer?.speaker);
-    useEffect(() => {
-        if (!answer) return;
-        const timer = window.setTimeout(() => useDeeds.setState({ answer: null }), 3200 + answer.reply.length * 55);
-        return () => window.clearTimeout(timer);
-    }, [answer]);
     if (!answer) return null;
     return <div className="mv-caption-dock" style={raised ? { marginBottom: 74 } : undefined}>
         <div className="mv-subtitle mv-subtitle-lore" role="status">
@@ -157,7 +152,7 @@ export function WalkExplore() {
             {!hotspot && !near && !act && !told && !learningWalk && !moved && <div className="mv-interact-dock"><Coach topic="talk"/></div>}
             {!hotspot && near && (
                 <div className="mv-interact-dock">
-                    <Coach topic={learningWalk ? "walk" : "talk"}/>
+                    {!told && <Coach topic={learningWalk ? "walk" : "talk"}/>}
                     <button
                         type="button"
                         className="mv-interact"

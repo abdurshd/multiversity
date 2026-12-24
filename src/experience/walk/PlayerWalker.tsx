@@ -285,6 +285,8 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 useDeeds.setState({ carrying: next, near: null, ...(flag && { answer: found.deed }) });
             }
         }
+        const { answer } = useDeeds.getState();
+        if (answer && clock.elapsedTime - work.given.at > 3.4 + answer.reply.length * .055) useDeeds.setState({ answer: null });
         const hold = grip.current, thing = load && beat.deeds?.find(d => d.id === load)?.carry?.thing;
         const busy = !!work.on, ease = 1 - Math.exp(-dt * 10);
         hold.weight += ((thing || busy ? 1 : 0) - hold.weight) * ease;
@@ -310,7 +312,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                     event.stopPropagation();
                     // a click on the ground beside a thing means the thing
                     const { carrying: full } = useDeeds.getState();
-                    const act = actNear(openActs(beat.deeds, useExperience.getState().flags, full), [event.point.x, event.point.z], Math.max(1.6, metre * .8));
+                    const act = actNear(openActs(beat.deeds, useExperience.getState().flags, full), [event.point.x, event.point.z], Math.max(2.4, metre * .8));
                     if (act) walkTo(act.at[0], act.at[2], undefined, false, actKey(act)!);
                     else walkTo(event.point.x, event.point.z);
                 }}
