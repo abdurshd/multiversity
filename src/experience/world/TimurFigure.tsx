@@ -41,7 +41,7 @@ export function TimurFigure({
                 </mesh>
             )}
             <group rotation-x={recline ? -Math.PI * 0.45 : 0}>
-                <Person model={wardrobe[outfit]} metre={1.03} clip={recline ? 'breathe' : gestures[gesture]} phase={phase} watch={!recline} />
+                <Person model={recline ? 'timur-abed' : wardrobe[outfit]} metre={1.03} clip={recline ? 'breathe' : gestures[gesture]} phase={phase} watch={!recline} />
             </group>
         </group>
     );

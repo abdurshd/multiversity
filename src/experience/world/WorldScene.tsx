@@ -1,13 +1,13 @@
 import { SilkRoad } from './SilkRoad';
 /* World renderer: composes the stylized environments used by experience beats. */
-import { lazy, useCallback, useLayoutEffect, useMemo, useRef } from 'react';
+import { lazy, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Environment, Html, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Beat, EnvironmentId, Hotspot, Vec3 } from '../types';
 import { StreetDetails } from './StreetDetails';
-import { SceneMeadow } from '../look/Meadow';
+import { Turf } from '../look/Turf';
 import { wear } from '../look/surfaces';
 import { streets, useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
@@ -23,6 +23,9 @@ import { SNOWED } from '../look/foliage';
 import { Sun } from '../look/Sun';
 import { Land } from '../look/Land';
 import { Breeze, Wood, type Planted } from '../look/Wood';
+import { Building } from './Building';
+import { passName } from './textures';
+import { buildCastle, buildCrag, buildSteppeCitadel, buildWallPass, CASTLE_STONE, MUD_BRICK, WALL_BRICK } from './strongholds';
 import { BasinRim, OtrarShelter, SamarkandDetails, SamarkandLandmarks, SetPieces, TimurCourt, TimurFigure, TimurSet } from './samarkandDetails';
 import { BazaarCrowd, TimurColumn } from './TimurCrowds';
 import { Cast } from './HeroCharacter';
@@ -555,7 +558,7 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
             {environment === 'springfield' && <pointLight position={[-10, 7, 9]} color="#ffbd6a" intensity={140} distance={24} />}
             <directionalLight position={[-env.sunPos[0], 38, -env.sunPos[2]]} color="#c0ddff" intensity={env.ambient * (indoors || space ? .54 : .3)} />
             {!space && <Land environment={environment} base={env.ground} variant={env.groundVar} winter={winter} night={NIGHT.has(environment)} fine={fine} sunk={environment === 'western-front' && !fighting ? 6 : 0} />}
-            <SceneMeadow environment={environment} fine={fine} />
+            <Turf environment={environment} fine={fine} />
             {environment === 'senate-1825' || environment === 'senate-1825-dusk' ? (
                 <SenateSquare1825 dusk={environment === 'senate-1825-dusk'} />
             ) : environment === 'assembly-1825' ? (
@@ -907,6 +910,7 @@ function TimurWorld({ environment, visiting, fine }: { environment: TimurEnviron
         <hemisphereLight args={[dusk ? '#c8d3ec' : '#dce9f1', city ? '#d3a592' : env.ground, bedside ? 0.72 : dusk ? .5 : .42]} />
         <Sun from={env.sunPos} intensity={bedside ? 0.7 : dusk ? 2.6 : 3.4} colour={dusk ? '#ffcb97' : env.sun} shadow={fine} open={!bedside} />
         <Land environment={stage} base={env.ground} variant={env.groundVar} winter={winter} night={dusk} fine={fine} />
+        <Turf environment={stage} fine={fine} />
         {stage === 'samarkand-day' || stage === 'samarkand-dusk' ? <Samarkand dusk={dusk} id={id} />
             : stage === 'winter-march' ? <WinterMarch id={id} />
             : stage === 'great-wall' ? <GreatWallField victory={id === 'beijing-falls' || id === 'immortal-emir'} retreat={frontierRetreat} />
@@ -1118,93 +1122,18 @@ function WinterMarch({ id }: { id: string }) {
     </group>;
 }
 
-function makeFrontierWall(victory: boolean) {
-    const set = new SetPieces();
-    const stone = '#948477';
-    const dark = '#645954';
-    const trim = '#b3a18a';
-    const roof = '#42616a';
-    const roofEdge = '#375361';
-    for (let i = -5; i <= 5; i++) {
-        if (i === 0) continue;
-        const x = i * 19.6;
-        const z = -56 - Math.abs(i) * 3.2 - ((i + 5) % 2) * 1.4;
-        const h = 9.5 + Math.abs(i) * 1.25;
-        const rotation: Vec3 = [0, Math.sign(i) * 0.16, 0];
-        set.box(stone, [20.5, h, 6.2], [x, h / 2, z], rotation);
-        set.box(trim, [20.5, 0.39, 6.8], [x, h - 0.45, z], rotation);
-        for (let row = 1; row < 4; row++) {
-            for (let j = -2; j < 3; j++) {
-                const dx = j * 3.8 + (row % 2) * 0.96;
-                set.box(j % 2 ? '#a89a88' : '#81756a', [2.05, 0.43, 0.105],
-                    [x + dx, h * 0.23 * row, z + 3.12 - dx * Math.sin(rotation[1])], rotation);
-            }
-        }
-        for (const side of [-1, 1]) {
-            set.box(dark, [20.5, 0.55, 0.49], [x, h + 0.16, z + side * 2.79], rotation);
-            for (let j = -3; j <= 3; j++) {
-                const dx = j * 2.75;
-                set.box(trim, [1.48, 0.96, 0.72], [x + dx, h + 0.66, z + side * 2.83 - dx * Math.sin(rotation[1])], rotation);
-            }
-        }
-    }
-    for (const x of [-23, 23, -62, 62]) {
-        const z = Math.abs(x) > 40 ? -67 : -58;
-        const height = Math.abs(x) > 40 ? 17.5 : 15.5;
-        set.box(stone, [12.4, height, 11.4], [x, height / 2, z]);
-        set.box(trim, [12.9, 0.54, 11.9], [x, 3.1, z]);
-        set.box(dark, [13.4, 0.55, 12.4], [x, height - 0.4, z]);
-        for (const dx of [-3.6, 0, 3.6]) {
-            set.box(trim, [1.72, 2.64, 0.61], [x + dx, height - 3.08, z + 5.77]);
-            set.box('#3f3535', [1.07, 1.98, 0.64], [x + dx, height - 3.11, z + 5.81]);
-            set.box('#8d5746', [0.13, 1.89, 0.65], [x + dx, height - 3.1, z + 5.88]);
-        }
-        for (const [y, w] of [[height, 10.8], [height + 4.9, 7.8]]) {
-            set.add(roofEdge, new THREE.CylinderGeometry(w * 0.83, w, 0.64, 4),
-                [x, y + 0.26, z], [0, Math.PI / 4, 0], [1, 1, 0.86]);
-            set.add(roof, new THREE.CylinderGeometry(w * 0.22, w * 0.86, 2.65, 4),
-                [x, y + 1.54, z], [0, Math.PI / 4, 0], [1, 1, 0.86]);
-            set.box('#704840', [w, 1.9, w * 0.7], [x, y + 3.17, z]);
-            set.box(dark, [w * 0.54, 1.24, 0.1], [x, y + 3.29, z + w * 0.35 + 0.06]);
-            set.rod(trim, [x - w * 0.45, y + 2.96, z], [x + w * 0.45, y + 2.96, z], 0.15);
-        }
-    }
-    for (const x of [-9.6, 9.6]) {
-        set.box(stone, [11.7, 10.6, 7.4], [x, 5.28, -56]);
-        set.box(trim, [1.05, 7.5, 7.64], [x * 0.46, 3.74, -56]);
-    }
-    set.box(dark, [11.8, 3.45, 7.75], [0, 8.87, -56]);
-    set.box(trim, [15, 0.51, 8], [0, 10.51, -56]);
-    set.box('#806b53', [7.65, 0.105, 53], [0, 0.059, -57]);
-    if (!victory) {
-        for (const x of [-1.84, 1.84]) {
-            set.box('#6a4437', [3.57, 7.2, 0.49], [x, 3.65, -53.1]);
-            set.box('#ba916b', [3.38, 0.17, 0.12], [x, 2.12, -52.77]);
-            set.box('#ba916b', [3.38, 0.17, 0.12], [x, 5.18, -52.77]);
-        }
-    } else {
-        for (let i = 0; i < 23; i++) {
-            const x = Math.sin(i * 3.8) * (4.5 + i % 4);
-            const z = -49 + Math.cos(i * 2.4) * 7.8;
-            set.box(i % 3 ? stone : trim, [0.54 + i % 3 * 0.3, 0.49, 0.65], [x, 0.25, z], [0.2, i * 0.9, i * 0.26]);
-        }
-        for (const x of [-15, 0, 15]) {
-            const z = -118 - (x === 0 ? 11 : 0);
-            set.box('#a1836a', [10.3, 6.9, 8.5], [x, 3.45, z]);
-            set.add(roof, new THREE.CylinderGeometry(2, 8.3, 3.7, 4), [x, 8.5, z], [0, Math.PI / 4, 0]);
-            set.box('#55413a', [3.16, 3.7, 0.22], [x, 2, z + 4.22]);
-        }
-    }
-    return set.finish();
-}
+const wallPass = () => buildWallPass(false), breachedPass = () => buildWallPass(true);
 
 export function GreatWallField({ victory = false, retreat = false }: { victory?: boolean; retreat?: boolean }) {
-    const build = useCallback(() => makeFrontierWall(victory), [victory]);
     return <group>
         <group position={[0, 0, victory || retreat ? 0 : -18]}>
-            <TimurSet build={build} />
-            <Banner position={[-23, 22, -52]} height={4} color={victory ? PALETTE.crimson : '#466c8c'} />
-            <Banner position={[23, 22, -52]} height={4} color={victory ? PALETTE.crimson : '#466c8c'} />
+            <Building build={victory ? breachedPass : wallPass} courses={WALL_BRICK} />
+            <mesh position={[0, 10.6, -51.76]}>
+                <planeGeometry args={[7.5, 1.7]} />
+                <meshStandardMaterial map={passName()} roughness={.6} userData={{ grain: 'none' }} />
+            </mesh>
+            <Banner position={[-11, 13.2, -53.6]} height={6.4} color={victory ? PALETTE.crimson : '#466c8c'} />
+            <Banner position={[11, 13.2, -53.6]} height={6.4} color={victory ? PALETTE.crimson : '#466c8c'} />
         </group>
         <Tents position={[-62, 0, 56]} count={5} color="#b8a28b" />
         {victory ? <>
@@ -1217,53 +1146,8 @@ export function GreatWallField({ victory = false, retreat = false }: { victory?:
     </group>;
 }
 
-function makeCitadel(steppe: boolean, broken: boolean) {
-    const set = new SetPieces();
-    const base = steppe ? '#80694f' : '#8f8370';
-    const wall = steppe ? '#ac8864' : '#b5aa92';
-    const rim = steppe ? '#d7ae7e' : '#d4cbb5';
-    const roof = steppe ? '#2f6669' : '#594b46';
-    const z = -62;
-    set.cylinder(base, 28, 35, 4.5, [0, 2.19, z], 14);
-    const entryX = [-9.3, 9.3, -22, 22];
-    for (const x of entryX) {
-        const dz = Math.abs(x) > 16 ? -5 : 0;
-        const h = Math.abs(x) > 16 ? 11.5 : 15.5;
-        set.cylinder(wall, 2.6, 3.3, h, [x, h / 2 + 3.7, z + 18 + dz], steppe ? 8 : 12);
-        set.cylinder(rim, 2.9, 2.63, 0.75, [x, h + 3.4, z + 18 + dz]);
-        for (let i = 0; i < 8; i++) {
-            const angle = i / 8 * Math.PI * 2;
-            set.box(rim, [0.82, 0.94, 0.67], [x + Math.sin(angle) * 2.61, h + 4.12, z + 18 + dz + Math.cos(angle) * 2.61], [0, angle, 0]);
-        }
-        set.box('#524944', [0.74, 2.4, 0.21], [x, h + 0.94, z + 20.63 + dz]);
-    }
-    for (const sign of [-1, 1]) {
-        set.box(wall, [12.2, 9.2, 3.6], [sign * 16.1, 8.4, z + 17], [0, sign * 0.36, 0]);
-        set.box(rim, [12.4, 0.39, 4], [sign * 16.1, 13.1, z + 17], [0, sign * 0.36, 0]);
-        set.box(wall, [3.4, 9.55, 4.45], [sign * 5.4, 8.5, z + 18]);
-        set.box(rim, [0.72, 8.5, 4.75], [sign * 3.85, 8.08, z + 18]);
-    }
-    set.box(wall, [8.1, 3.2, 4.55], [0, 11.9, z + 18]);
-    set.box(rim, [8.3, 0.52, 4.8], [0, 13.51, z + 18]);
-    if (!broken) set.box('#61493a', [6.9, 7.1, 0.76], [0, 7.32, z + 17.8]);
-    set.add('#a19178', new THREE.BoxGeometry(7.8, 23.5, 0.3), [0, 1.8, z + 32], [-1.42, 0, 0]);
-    set.box(wall, [18, 17, 15.2], [0, 12.5, z - 5]);
-    set.box(rim, [18.4, 0.64, 15.5], [0, 20.85, z - 5]);
-    set.box(base, [13.8, 1.05, 0.41], [0, 15.6, z + 2.61]);
-    for (let i = -2; i <= 2; i++) {
-        set.box(rim, [1.62, 3.65, 0.46], [i * 2.85, 16.08, z + 2.66]);
-        set.box('#554943', [0.91, 3.1, 0.49], [i * 2.85, 16, z + 2.72]);
-    }
-    if (!steppe) {
-        set.cylinder('#7c7871', 4.15, 4.6, 1.4, [0, 21.48, z - 5]);
-        set.orb(roof, [4.2, 3.68, 4.2], [0, 22.6, z - 5]);
-        set.cylinder('#ac8758', 0.08, 0.23, 1.65, [0, 26.35, z - 5], 8);
-    } else {
-        set.box(roof, [13.4, 0.65, 11.6], [0, 21.18, z - 5]);
-        for (const x of [-6.3, -3.15, 0, 3.15, 6.3]) set.box(rim, [1.45, 1.18, 0.71], [x, 21.57, z + 0.5]);
-    }
-    return set.finish();
-}
+const castle = () => buildCastle(false), fallenCastle = () => buildCastle(true);
+const steppeCitadel = () => buildSteppeCitadel(false), fallenSteppeCitadel = () => buildSteppeCitadel(true);
 
 function makeCoast() {
     const set = new SetPieces();
@@ -1342,16 +1226,25 @@ function StraitBoats() {
     </group>;
 }
 
+function Crag({ colour }: { colour: string }) {
+    const rock = useMemo(buildCrag, []);
+    useLayoutEffect(() => () => rock.dispose(), [rock]);
+    return <mesh geometry={rock} position={[0, 0, -62]} castShadow receiveShadow>
+        <meshStandardMaterial color={colour} roughness={1} userData={{ grain: 'ground' }} />
+    </mesh>;
+}
+
 export function AnatoliaField({ id }: { id: string }) {
     const sword = id === 'succession-golden-by-sword' || id === 'unified-succession-by-sword';
     const steppe = id === 'revolt-battle' || sword;
     const broken = id === 'europe-opens' || id === 'western-campaign' || sword;
-    const build = useCallback(() => makeCitadel(steppe, broken), [steppe, broken]);
+    const build = steppe ? broken ? fallenSteppeCitadel : steppeCitadel : broken ? fallenCastle : castle;
     const battle = id === 'revolt-battle' || id === 'gates-battle';
     return <group>
         <group position={[0, 0, battle ? -36 : 0]}>
-            <TimurSet build={build} />
-            <Banner position={[-9, 19, -44]} height={4.4} color={broken ? '#94465c' : steppe ? '#746091' : '#477459'} />
+            <Crag colour={steppe ? '#a5835e' : '#9d9280'} />
+            <Building build={build} at={[0, 0, -62]} courses={steppe ? MUD_BRICK : CASTLE_STONE} />
+            <Banner position={[-8.9, 19.6, -43.6]} height={6} color={broken ? '#94465c' : steppe ? '#746091' : '#477459'} />
         </group>
         {!steppe && <TimurSet build={makeCoast} />}
         <Wood trees={steppeTrees} />

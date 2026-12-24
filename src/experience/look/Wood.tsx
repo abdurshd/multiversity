@@ -15,6 +15,8 @@ export interface Planted {
     girth?: number;
 }
 
+/** Crowns are looked through when the ground is mapped from above. */
+const AIRY = { airy: true };
 const LEAF: Record<Species, string> = {
     oak: '#66743f', linden: '#728046', poplar: '#6d7c42', cypress: '#3f5a38', pine: '#4d6640', spruce: '#3c5a44', palm: '#7d9446', bare: '#ffffff', bush: '#667a3c',
 };
@@ -59,7 +61,7 @@ export function Wood({ trees, far = false, shadow = !far }: { trees: Planted[]; 
         });
     }, [trees, far, shadow]);
     useEffect(() => () => meshes.forEach(m => m.dispose()), [meshes]);
-    return <group>{meshes.map(m => <primitive key={m.uuid} object={m} />)}</group>;
+    return <group userData={AIRY}>{meshes.map(m => <primitive key={m.uuid} object={m} />)}</group>;
 }
 
 /** Drives the breeze for every tree and blade of grass. Mounted once with the world. */

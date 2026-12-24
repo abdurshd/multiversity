@@ -1,14 +1,21 @@
-/* Floors, boards and rugs drawn once and repeated. Every pattern comes with a matching relief. */
+/* Floors, boards and rugs, photographed or drawn once and repeated. Every pattern comes with a matching relief. */
 import { CanvasTexture, Color, RepeatWrapping, SRGBColorSpace, type Texture } from 'three';
+import { photographed, reliefOf, type Photo } from '../look/photo';
 import { mulberry32 } from './parts';
 
 export interface Laid { map: Texture; bump: Texture; /** Scene units covered by one repeat. */ span: number }
 
 const made = new Map<string, Laid>();
 
-function lay(key: string, size: number, span: number, draw: (paint: CanvasRenderingContext2D, relief: CanvasRenderingContext2D, size: number, random: () => number) => void): Laid {
+function lay(key: string, size: number, span: number, photo: { name: Photo; tint: string; turned?: boolean } | null, draw: (paint: CanvasRenderingContext2D, relief: CanvasRenderingContext2D, size: number, random: () => number) => void): Laid {
     const known = made.get(key);
     if (known) return known;
+    const print = photo && photographed(photo.name, photo.tint, [1, 1], { turned: photo.turned, flat: true }), relief = photo && reliefOf(photo.name, photo.turned);
+    if (print && relief) {
+        const out = { map: print, bump: relief, span };
+        made.set(key, out);
+        return out;
+    }
     const sheets = [0, 1].map(() => {
         const canvas = document.createElement('canvas');
         canvas.width = canvas.height = size;
@@ -71,7 +78,7 @@ function board(paint: CanvasRenderingContext2D, relief: CanvasRenderingContext2D
 }
 
 /** Straight boards of random length. */
-export const planks = (colour: string, rows = 8, span = 9) => lay(`planks-${colour}-${rows}-${span}`, 1024, span, (paint, relief, size, random) => {
+export const planks = (colour: string, rows = 8, span = 9) => lay(`planks-${colour}-${rows}-${span}`, 1024, span, { name: 'boards', tint: colour, turned: true }, (paint, relief, size, random) => {
     const tone = new Color(colour), tall = size / rows;
     for (let r = 0; r < rows; r++) {
         const cut = random() * size, half = size * (.38 + random() * .24);
@@ -80,7 +87,7 @@ export const planks = (colour: string, rows = 8, span = 9) => lay(`planks-${colo
 });
 
 /** Oak blocks laid in a herringbone. */
-export const herringbone = (colour: string, span = 9.6) => lay(`herringbone-${colour}-${span}`, 1024, span, (paint, relief, size) => {
+export const herringbone = (colour: string, span = 9.6) => lay(`herringbone-${colour}-${span}`, 1024, span, { name: 'herringbone', tint: colour }, (paint, relief, size) => {
     const tone = new Color(colour), w = size / 24, long = w * 4;
     for (let i = -28; i < 54; i++) for (let j = -5; j < 6; j++) {
         const x = i * w + j * long * 2, y = i * w, key = (((i % 24) + 24) % 24) * 57 + ((((x / w) % 24) + 24) % 24) * 13;
@@ -91,7 +98,7 @@ export const herringbone = (colour: string, span = 9.6) => lay(`herringbone-${co
 });
 
 /** Smooth stone squares, two tones turn about. */
-export const flagstones = (light: string, dark: string, span = 9) => lay(`flags-${light}-${dark}-${span}`, 1024, span, (paint, relief, size, random) => {
+export const flagstones = (light: string, dark: string, span = 9) => lay(`flags-${light}-${dark}-${span}`, 1024, span, null, (paint, relief, size, random) => {
     const n = 4, s = size / n;
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
         paint.fillStyle = shift(new Color((i + j) % 2 ? dark : light), (random() - .5) * .04);
@@ -116,7 +123,7 @@ export const flagstones = (light: string, dark: string, span = 9) => lay(`flags-
 });
 
 /** A hand-knotted rug: a field of small flowers, a medallion and running borders. One repeat is the whole rug. */
-export const rug = (ground: string, border: string, light: string, plain = false) => lay(`rug-${ground}-${border}-${light}-${plain}`, 1024, 1, (paint, relief, size, random) => {
+export const rug = (ground: string, border: string, light: string, plain = false) => lay(`rug-${ground}-${border}-${light}-${plain}`, 1024, 1, null, (paint, relief, size, random) => {
     const flower = (x: number, y: number, r: number, petal: string, heart: string, n = 8) => {
         paint.fillStyle = petal;
         for (let i = 0; i < n; i++) {
@@ -149,7 +156,7 @@ export const rug = (ground: string, border: string, light: string, plain = false
 });
 
 /** Large concrete slabs with tarred joints, oil and tyre marks. */
-export const tarmac = (colour: string, span = 48) => lay(`tarmac-${colour}-${span}`, 1024, span, (paint, relief, size, random) => {
+export const tarmac = (colour: string, span = 48) => lay(`tarmac-${colour}-${span}`, 1024, span, null, (paint, relief, size, random) => {
     const n = 6, s = size / n, tone = new Color(colour);
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
         paint.fillStyle = shift(tone, (random() - .5) * .05);
@@ -180,7 +187,7 @@ export const tarmac = (colour: string, span = 48) => lay(`tarmac-${colour}-${spa
 });
 
 /** Raked gravel, for drives and yards. */
-export const gravel = (colour: string, span = 14) => lay(`gravel-${colour}-${span}`, 1024, span, (paint, relief, size, random) => {
+export const gravel = (colour: string, span = 14) => lay(`gravel-${colour}-${span}`, 1024, span, { name: 'gravel', tint: colour }, (paint, relief, size, random) => {
     const tone = new Color(colour);
     paint.fillStyle = shift(tone, -.1); paint.fillRect(0, 0, size, size);
     relief.fillStyle = '#4a4a4a'; relief.fillRect(0, 0, size, size);

@@ -3,10 +3,12 @@ import { SetPieces, TimurSet } from './TimurSet';
 export { SetPieces, TimurSet, TimurFigure };
 /** Hand-built, chapter-local set dressing. Static props are merged by finish so
  * hundreds of architectural details cost only a handful of draw calls. */
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { Extra } from '../people/Figures';
 import { mosaicTexture, rosette } from './textures';
 import { mulberry32 } from './parts';
 
@@ -353,6 +355,7 @@ function makeOtrarShelter() {
         }
         set.rod('#665449', [x, 0.12, 4], [x, 0.12, -7], 0.115);
     }
+    set.box('#6b5a4a', [11.7, .06, 10.9], [0, .03, -1.5]);
     set.box('#7e4646', [7.8, 0.11, 7.1], [0, 0.06, -1.6]);
     set.box('#d1a17b', [7.5, 0.023, 6.8], [0, 0.127, -1.6]);
     set.box('#6b3c48', [7.24, 0.025, 6.5], [0, 0.143, -1.6]);
@@ -375,14 +378,73 @@ function makeOtrarShelter() {
     }
     set.box(walnut, [2.42, 0.35, 4.2], [0, 0.53, -0.4]);
     for (const x of [-1, 1]) for (const z of [-2.22, 1.38]) set.box(walnut, [0.16, 0.6, 0.17], [x, 0.32, z]);
-    set.box('#c9b498', [2.22, 0.19, 3.96], [0, 0.79, -0.4]);
-    set.orb('#ddd0bb', [0.88, 0.24, 0.47], [0, 0.99, -1.89]);
-    set.orb('#7e4851', [1.07, 0.24, 1.23], [0, 0.96, 0.4]);
-    set.box(gold, [1.86, 0.055, 0.11], [0, 1.178, 0.27]);
     set.box(walnut, [1.14, 0.6, 1], [-2.16, 0.31, -0.87]);
     set.cylinder(gold, 0.26, 0.15, 0.15, [-2.16, 0.69, -0.95]);
     set.cylinder('#4f756d', 0.21, 0.2, 0.02, [-2.16, 0.776, -0.95]);
     set.cylinder('#9c6c44', 0.13, 0.18, 0.38, [-2.47, 0.8, -0.53]);
+    return set.finish();
+}
+
+const soft = (from: number, to: number, v: number) => THREE.MathUtils.smoothstep(v, from, to);
+
+/** A quilt laid over the sleeper: it lies on chest, legs and feet and falls over the sides of the bed. */
+function quilt(from: number, to: number, lift: number) {
+    const g = new THREE.PlaneGeometry(1, 1, 72, 90), p = g.attributes.position, uv = g.attributes.uv;
+    for (let i = 0; i < p.count; i++) {
+        const u = p.getX(i) * 3.5, z = from + (.5 - p.getY(i)) * (to - from), side = Math.abs(u), edge = 1.2;
+        // the body rises towards the head, the toes stand up at the foot
+        const body = (.4 - .2 * soft(-.3, .6, z) + .2 * soft(.28, .56, z) * (1 - soft(.7, 1.02, z))) + Math.max(0, .62 - z) * .156;
+        const over = (1 - soft(.6, 1.08, side)) * (1 - soft(.8, 1.22, z)), legs = .1 * soft(-.3, .2, z) * Math.exp(-(u * u) / .012);
+        const crease = Math.sin(u * 7 + z * 3.1) * .014 + Math.sin(z * 9 - u * 5 + Math.sin(u * 4) * 1.6) * .013 + Math.sin(u * 17 + z * 6) * .006;
+        const lying = .985 + lift + over * (body - legs) + crease * (1 + (1 - over));
+        const x = Math.sign(u) * Math.min(side, edge + soft(edge, 1.75, side) * .09), hang = Math.max(0, side - edge), foot = Math.max(0, z - 1.62);
+        p.setXYZ(i, x + (hang ? Math.sign(u) * Math.sin(z * 11) * .025 : 0), Math.max(.2, lying - hang * 1.05 - foot * 1.1), Math.min(z, 1.62 + soft(1.62, 2.2, z) * .08));
+        uv.setXY(i, u * .52, z * .52);
+    }
+    g.computeVertexNormals();
+    return g;
+}
+
+function Bedding() {
+    const cover = useMemo(() => quilt(-.86, 2.1, 0), []), fold = useMemo(() => quilt(-.92, -.56, .024), []);
+    const cloth = useMemo(() => {
+        const map = rosette('#5d1f2e', '#23445a', '#c39a5c', [1, 1]);
+        return { map, bed: new RoundedBoxGeometry(2.28, .22, 3.98, 4, .09), pillow: new RoundedBoxGeometry(1.36, .3, .66, 5, .14), roll: new THREE.CapsuleGeometry(.17, 1.5, 6, 18).rotateZ(Math.PI / 2) };
+    }, []);
+    useEffect(() => () => { [cover, fold, cloth.bed, cloth.pillow, cloth.roll].forEach(g => g.dispose()); }, [cover, fold, cloth]);
+    return <>
+        <mesh geometry={cloth.bed} position={[0, .82, -.4]} receiveShadow><meshStandardMaterial color="#d9cbb0" roughness={.95} userData={SMOOTH} /></mesh>
+        <mesh geometry={cloth.roll} position={[0, 1.02, -2.16]} castShadow receiveShadow><meshStandardMaterial color="#274a5c" roughness={.8} userData={SMOOTH} /></mesh>
+        <mesh geometry={cloth.pillow} position={[0, 1.06, -1.78]} rotation-x={.2} castShadow receiveShadow><meshStandardMaterial color="#e6dcc6" roughness={.9} userData={SMOOTH} /></mesh>
+        <mesh geometry={cover} castShadow receiveShadow><meshStandardMaterial map={cloth.map} roughness={.86} side={THREE.DoubleSide} userData={SMOOTH} /></mesh>
+        <mesh geometry={fold} castShadow receiveShadow><meshStandardMaterial color="#e2d3b2" roughness={.9} side={THREE.DoubleSide} userData={SMOOTH} /></mesh>
+    </>;
+}
+
+const SMOOTH = { grain: 'none' };
+
+/** A brass stand with three candles, tall enough to light the bed. */
+function Candles({ at }: { at: V3 }) {
+    return <group position={at}>
+        <TimurSet build={makeCandles} />
+        {CANDLES.map(([x, y, z]) => <mesh key={x} position={[x, y + .33, z]} scale={[1, 2.1, 1]}>
+            <sphereGeometry args={[.028, 10, 8]} />
+            <meshStandardMaterial color="#ffd9a0" emissive="#ffab5c" emissiveIntensity={6} />
+        </mesh>)}
+    </group>;
+}
+
+const CANDLES: V3[] = [[-.24, 1.12, 0], [0, 1.27, 0], [.24, 1.12, 0]];
+function makeCandles() {
+    const set = new SetPieces();
+    set.cylinder(gold, .05, .3, .12, [0, .06, 0], 24);
+    set.cylinder(gold, .035, .045, 1.05, [0, .6, 0], 14);
+    for (const y of [.3, .62, .94]) set.orb(gold, [.085, .06, .085], [0, y, 0]);
+    set.rod(gold, [-.24, 1, 0], [.24, 1, 0], .02);
+    for (const [x, y, z] of CANDLES) {
+        set.cylinder(gold, .075, .03, .06, [x, y - .03, z], 16);
+        set.cylinder('#efe4c8', .035, .038, .27, [x, y + .13, z], 14);
+    }
     return set.finish();
 }
 
@@ -402,11 +464,10 @@ export function OtrarShelter({ lastNight }: { lastNight: boolean }) {
             <meshStandardMaterial map={rosette('#523739','#583235','#ac8556',[6,9])} side={THREE.DoubleSide}/>
         </mesh>)}
         <TimurFigure outfit="emir" gesture="rest"  position={[0, lastNight ? 0.98 : 1.03, 0.62]} recline scale={1.42} />
-        <TimurFigure outfit="rider" gesture={lastNight ? 'rest' : 'listen'} position={[2.3, 0.11, -0.3]} facing={-0.8} scale={1.23} />
-        <mesh position={[-2.76, 0.8, 1.18]}>
-            <cylinderGeometry args={[0.11, 0.13, 0.28, 8]} />
-            <meshStandardMaterial color="#d89a63" emissive="#ffab5c" emissiveIntensity={2} />
-        </mesh>
+        <Bedding />
+        <TimurFigure outfit="rider" gesture={lastNight ? 'rest' : 'listen'} position={lastNight ? [1.85, .11, -2.9] : [2.3, .11, -.3]} facing={-.8} scale={1.23} />
+        <Extra kind="timurid-elder" at={[-1.9, .15, -3.3]} facing={.55} metre={1.28} clip="listen" />
+        <Candles at={[-2.7, .13, 1.05]} />
         <pointLight position={[-2.6, 2.2, 2]} color="#ffb178" intensity={44} distance={14} decay={2} />
         <pointLight position={[2, 3, 2.8]} color="#a0bedf" intensity={14} distance={10} decay={2} />
     </group>;

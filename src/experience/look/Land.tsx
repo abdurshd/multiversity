@@ -6,6 +6,7 @@ import { SITES } from './places';
 import { blockMesh, facade, SCALE, type Block } from './city';
 import { Wood, type Planted } from './Wood';
 import type { Species } from './foliage';
+import { groundPhoto } from './photo';
 import { soilTexture } from './relief';
 
 const CELLS = 161, SPAN = 16000;
@@ -175,7 +176,7 @@ export function Land({ environment, base, variant, winter = false, night = false
 
     return <>
         <mesh geometry={geometry} receiveShadow>
-            <meshStandardMaterial vertexColors map={soilTexture()} roughness={1} userData-grain="ground" />
+            <meshStandardMaterial vertexColors map={soilTexture(!winter && groundPhoto(base) === 'grass')} roughness={1} userData-grain="ground" />
         </mesh>
         {outskirts && <primitive object={outskirts} />}
         {trees.length > 0 && <Wood trees={trees} far />}

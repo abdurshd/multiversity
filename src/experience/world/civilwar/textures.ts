@@ -1,11 +1,17 @@
 import * as THREE from 'three';
+import { photographed } from '../../look/photo';
 import { mulberry32 } from '../parts';
 
-const textures = new Map<string, THREE.CanvasTexture>();
+const textures = new Map<string, THREE.Texture>();
 
 export function civilTexture(kind: 'timber' | 'road' | 'water' | 'scenery' | 'portrait') {
     const cached = textures.get(kind);
     if (cached) return cached;
+    const photo = kind === 'timber' ? photographed('boards', '#95704f', [8, 8], { turned: true }) : kind === 'road' ? photographed('dirt', '#9e8d71', [8, 8]) : null;
+    if (photo) {
+        textures.set(kind, photo);
+        return photo;
+    }
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 256;
     const ctx = canvas.getContext('2d')!;

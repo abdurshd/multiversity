@@ -140,6 +140,7 @@ interface Squad {
 }
 
 /** Metres from the eye within which a person gets the finest shape. */
+const AIRY = { airy: true };
 const FINE: Record<Tier, number> = { low: 0, high: 7, ultra: 16 };
 
 const at = new Vector3();
@@ -257,5 +258,5 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
         feet.instanceMatrix.needsUpdate = true;
     });
 
-    return <group><primitive object={feet} />{squads.map(s => <group key={s.parts[0].mesh.uuid}>{s.parts.map(part => <primitive key={part.mesh.uuid} object={part.mesh} />)}</group>)}</group>;
+    return <group userData={AIRY}><primitive object={feet} />{squads.map(s => <group key={s.parts[0].mesh.uuid}>{s.parts.map(part => <primitive key={part.mesh.uuid} object={part.mesh} />)}</group>)}</group>;
 }

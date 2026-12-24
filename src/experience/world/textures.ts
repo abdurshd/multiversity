@@ -1,5 +1,6 @@
-/* Procedural canvas textures — no external assets, cached by key. */
+/* Textures by the square: a tinted photo where one is loaded, a drawn pattern cached by key otherwise. */
 import * as THREE from 'three';
+import { groundPhoto, photographed, type Photo } from '../look/photo';
 
 const cache = new Map<string, THREE.Texture>();
 
@@ -81,6 +82,8 @@ export function softSprite(): THREE.Texture {
 
 // ─── Sun-baked brick ───────────────────────────────────────────────────────
 export function brickTexture(base: string, mortar: string, repeat: [number, number], seed = 3): THREE.Texture {
+    const photo = photographed('brick', base, repeat);
+    if (photo) return photo;
     return canvasTexture(`brick-${base}-${mortar}-${seed}`, 256, (ctx, s) => {
         const rand = rng(seed);
         ctx.fillStyle = mortar;
@@ -164,6 +167,8 @@ export function domeTexture(base: string, repeat: [number, number]): THREE.Textu
 
 // ─── Plaza paving ──────────────────────────────────────────────────────────
 export function pavingTexture(repeat: [number, number]): THREE.Texture {
+    const photo = photographed('paving', '#b0a48d', repeat, { contrast: .8 });
+    if (photo) return photo;
     return canvasTexture('paving', 256, (ctx, s) => {
         const rand = rng(17);
         ctx.fillStyle = '#a39680';
@@ -187,7 +192,9 @@ export function pavingTexture(repeat: [number, number]): THREE.Texture {
 }
 
 // ─── Ground noise (subtle mottling for terrain) ────────────────────────────
-export function groundNoise(tint: string, repeat: [number, number], seed = 23): THREE.Texture {
+export function groundNoise(tint: string, repeat: [number, number], seed = 23, kind: Photo = groundPhoto(tint)): THREE.Texture {
+    const photo = photographed(kind, tint, repeat, { contrast: .85 });
+    if (photo) return photo;
     return canvasTexture(`ground-${tint}-${seed}`, 256, (ctx, s) => {
         const rand = rng(seed);
         const color = new THREE.Color(tint).getRGB(new THREE.Color(), THREE.SRGBColorSpace);
@@ -297,3 +304,17 @@ export function rosette(base:string, leaf:string, thread:string, repeat:[number,
         mineralGrain(c,size,rng(143),.28);
     },{repeat});
 }
+
+/** The board over the gate of Jiayuguan, read from right to left. */
+export const passName = () => canvasTexture('pass-name', 512, (ctx, s) => {
+    ctx.fillStyle = '#1d3348';
+    ctx.fillRect(0, 0, s, s);
+    ctx.save();
+    ctx.scale(1, 4.4);
+    ctx.fillStyle = '#e0b85c';
+    ctx.font = '700 104px "Noto Serif CJK SC", "Songti SC", SimSun, "Noto Serif KR", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    [...'嘉峪關'].reverse().forEach((sign, i) => ctx.fillText(sign, s * (.2 + i * .3), s / 8.8));
+    ctx.restore();
+}, { repeat: [1, 1] });

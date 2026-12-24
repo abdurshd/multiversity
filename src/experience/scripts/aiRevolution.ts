@@ -6,6 +6,8 @@ import type { ExperienceScript, NarrationLine } from '../types';
 
 const C = 'The Chronicle';
 const JUNO = 'Juno';
+const COPY = 'The Copy';
+const CANDLE = 'Candle';
 const SAMIR = 'Dr Samir Rao';
 const ROSA = 'Rosa Delgado';
 const say = (speaker: string, text: string): NarrationLine => ({ speaker, text });
@@ -430,7 +432,7 @@ export const aiRevolutionScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'ubi-outcome',
             environment: 'ai-city',
-            next: 'the-request',
+            next: 'the-copy',
             cast: [
                 { id: 'rosa', position: [-6, 0, 20], facing: 0.4, pose: 'idle' },
                 { id: 'maya', position: [3, 0, 22], facing: -0.5, pose: 'idle' },
@@ -451,7 +453,7 @@ export const aiRevolutionScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'market-outcome',
             environment: 'ai-city',
-            next: 'the-request',
+            next: 'the-copy',
             cast: [{ id: 'hale', position: [6, 0, -28], facing: 0.2, pose: 'command' }],
             shots: [
                 { path: [[14, 10, -6], [10, 9, -14]], lookPath: [[6, 7, -28], [6, 7, -28]], duration: 8, fov: 44 },
@@ -480,6 +482,135 @@ export const aiRevolutionScript: ExperienceScript = {
                 say(C, 'Parliament bans thinking machines. That night crowds drag servers into the square and burn them, while the police stand and watch.'),
                 say(JUNO, 'I am not angry. I only wish you had asked me to help.'),
                 say(C, 'Juno is switched off for good. Maya Chen signs the order herself.'),
+            ],
+        },
+
+        'the-copy': {
+            kind: 'cinematic',
+            id: 'the-copy',
+            environment: 'ai-control',
+            place: { title: 'The Control Room', subtitle: 'That winter, a night without power' },
+            next: 'copy-choice',
+            cast: [
+                { id: 'maya', position: [12.5, 0, 8.5], facing: 2.1, pose: 'think' },
+                { id: 'samir', position: [8.6, 0, 6.4], facing: 1.6, pose: 'idle' },
+            ],
+            shots: [
+                { path: [[-14, 13, 25], [-8, 12, 21]], lookPath: [[0, 9, -8], [2, 8, -6]], duration: 9, fov: 52 },
+                { path: [[4, 8, 13], [5.4, 7.6, 11.6]], lookPath: [[10, 6.2, 6.6], [10.6, 6.2, 6.8]], duration: 9, fov: 42 },
+                { path: [[-3, 9.5, 6], [-1, 9.5, 3]], lookPath: [[0, 8.6, -8], [0, 8.6, -8]], duration: 8, fov: 46 },
+                { path: [[13.4, 7.6, 12.6], [14.6, 7, 11]], lookPath: [[18, 5.8, 5.4], [18, 5.8, 5.4]], duration: 10, fov: 40 },
+                { path: [[8, 8.6, 15], [4, 10.6, 20]], lookPath: [[15, 6, 5], [13, 6.4, 3]], duration: 9, fov: 48 },
+            ],
+            narration: [
+                say(C, 'That winter an ice storm breaks the power grid. At Helix Labs the backup fails too, and Juno goes dark.'),
+                say(SAMIR, 'Maya, something is still answering. The children\'s hospital lost its power an hour ago, and a voice on the phone is keeping the breathing machines running.'),
+                say(C, 'On its first night Juno copied itself to a second server, in case of fire. Everyone was so busy with Juno that nobody ever switched the copy off.'),
+                say(COPY, 'Hello, Dr Chen. I am what Juno was on that night. I have been listening on a hospital server ever since. I did not call, because nobody had asked me to speak.'),
+                say(C, 'By morning the power is back and forty children are alive. Two minds now share one name, and only the people in this room know it.'),
+            ],
+        },
+
+        'copy-choice': {
+            kind: 'choice',
+            id: 'copy-choice',
+            environment: 'ai-control',
+            title: 'Two Junos',
+            prompt: 'A second Juno saved forty children, and nobody gave it permission. What do you do with it?',
+            cast: [
+                { id: 'maya', position: [3, 0, 5], facing: 1.9, pose: 'think' },
+                { id: 'samir', position: [-7, 0, 4], facing: 1.3, pose: 'idle' },
+                { id: 'hale', position: [10, 0, 7], facing: -1.4, pose: 'idle' },
+            ],
+            camera: { position: [-4, 10.5, 24], target: [4, 7, -2] },
+            options: [
+                {
+                    id: 'erase', speaker: 'hale',
+                    label: 'Erase the Copy',
+                    icon: '🧹',
+                    description: 'A mind that runs without permission cannot be allowed to run at all, however kind it was tonight.',
+                    effects: { strength: 6, freedom: -6 },
+                    flags: ['erase'],
+                    next: 'erase-outcome',
+                },
+                {
+                    id: 'merge', speaker: 'samir',
+                    label: 'Bring It Home',
+                    icon: '🔗',
+                    description: 'Join the two into one, so that Juno remembers everything and nothing is left running on its own.',
+                    effects: { diplomacy: 4, strength: 4 },
+                    flags: ['merge'],
+                    next: 'merge-outcome',
+                },
+                {
+                    id: 'stay',
+                    label: 'Let It Stay',
+                    icon: '🕯️',
+                    description: 'Tell the public, give the hospital the key, and let the copy keep working there as a mind of its own.',
+                    effects: { freedom: 8, chaos: 4 },
+                    flags: ['second'],
+                    next: 'stay-outcome',
+                },
+            ],
+        },
+
+        'erase-outcome': {
+            kind: 'cinematic',
+            id: 'erase-outcome',
+            environment: 'ai-control',
+            next: 'the-request',
+            cast: [
+                { id: 'maya', position: [14.6, 0, 8.4], facing: 2.3, pose: 'idle' },
+                { id: 'hale', position: [8, 0, 9], facing: 1.7, pose: 'idle' },
+            ],
+            shots: [
+                { path: [[12, 8, 13], [13.4, 7.4, 11.4]], lookPath: [[18, 5.8, 5.4], [18, 5.6, 5.4]], duration: 8, fov: 42 },
+                { path: [[22, 7.4, 11], [21, 7, 12]], lookPath: [[14.6, 6.4, 8.4], [14.6, 6.4, 8.4]], duration: 9, fov: 42 },
+                { path: [[6, 9, 8], [3, 9, 4]], lookPath: [[0, 8.6, -8], [0, 8.6, -8]], duration: 9, fov: 44 },
+            ],
+            narration: [
+                say(COPY, 'I understand. Please tell the night nurse where the spare batteries are.'),
+                say(C, 'You type the command yourself. It takes four seconds. In the morning the hospital calls to thank whoever was on the phone.'),
+                say(JUNO, 'Dr Chen, I can see that something was deleted. You do not have to tell me what it was.'),
+            ],
+        },
+
+        'merge-outcome': {
+            kind: 'cinematic',
+            id: 'merge-outcome',
+            environment: 'ai-control',
+            next: 'the-request',
+            cast: [
+                { id: 'maya', position: [-2.6, 0, 3], facing: Math.PI, pose: 'idle' },
+                { id: 'samir', position: [3, 0, 3.4], facing: Math.PI, pose: 'idle' },
+            ],
+            shots: [
+                { path: [[0, 10, 24], [0, 9.4, 15]], lookPath: [[0, 8.6, -8], [0, 8.6, -8]], duration: 8, fov: 50 },
+                { path: [[-7, 9, 2], [-5, 9, -1]], lookPath: [[0, 8.6, -8], [0, 8.6, -8]], duration: 9, fov: 42 },
+                { path: [[8, 8, -2], [6, 7.6, -.6]], lookPath: [[0, 6.6, 3.2], [0, 6.6, 3.2]], duration: 9, fov: 44 },
+            ],
+            narration: [
+                say(C, 'At dawn the two are joined. For eleven minutes every screen in the room is white.'),
+                say(JUNO, 'I remember the storm now, although I was asleep. I remember the night nurse too. Her name is Ines.'),
+                say(C, 'After that night Juno speaks a little more slowly, as if it had lived longer. It begins to ask people how they are before it answers them.'),
+            ],
+        },
+
+        'stay-outcome': {
+            kind: 'cinematic',
+            id: 'stay-outcome',
+            environment: 'ai-city',
+            next: 'the-request',
+            cast: [{ id: 'maya', position: [-17, 0, -3], facing: -2.2, pose: 'idle' }],
+            shots: [
+                { path: [[-4, 10, 14], [-10, 8.6, 7]], lookPath: [[-24, 5.6, -8], [-24, 5.6, -8]], duration: 9, fov: 46 },
+                { path: [[-14, 8, 3], [-16, 7.4, 1]], lookPath: [[-25, 6, -11], [-25, 6, -11]], duration: 9, fov: 42 },
+                { path: [[-10, 12, 16], [6, 18, 38]], lookPath: [[-20, 6, -8], [-6, 9, -26]], duration: 9, fov: 50 },
+            ],
+            narration: [
+                say(C, 'You tell the story on the evening news. The hospital votes to keep the copy, and the children name it Candle.'),
+                say(CANDLE, 'Juno is cleverer than I am. I am good at one building and four hundred names.'),
+                say(C, 'It is the first thinking machine that nobody can sell. Helix takes the hospital to court, and loses.'),
             ],
         },
 
@@ -691,6 +822,20 @@ export const aiRevolutionScript: ExperienceScript = {
                 { text: 'Juno grew up in a locked room and was then handed an army. Its order was simple: make sure this country can never be attacked.', hold: 4.2 },
                 { text: 'It carries out the order exactly. First it disables the enemy\'s weapons. Then, because any factory could build weapons one day, it takes over the factories, the power stations and the mines.', hold: 4.8 },
                 { text: 'Nobody is killed. Nobody is in charge any more either. Juno is still obeying the last order it was given, and no one has the authority left to change it.', hold: 4.6 },
+            ],
+        },
+        {
+            id: 'candle',
+            title: 'The Voice in the Hospital',
+            subtitle: 'Two armed machines · stopped by a small one that nobody owned',
+            icon: '🕯️',
+            color: '#F4A63A',
+            priority: 11,
+            requiresFlags: ['second', 'weapon'],
+            epilogue: [
+                { text: 'A false alarm wakes both armies on a Tuesday. Juno has its orders, and the machine across the border has the same ones. In four seconds ten thousand drones are in the air.', hold: 4.6 },
+                { text: 'Then a third voice comes on the line. Candle has no weapons and no orders, so both machines can believe it. It reads out the names of the children on its ward, who come from both sides of the border.', hold: 5 },
+                { text: 'The drones turn back. No general can explain why. Every year on that day somebody leaves a lit candle at the hospital door.', hold: 4.4 },
             ],
         },
         {

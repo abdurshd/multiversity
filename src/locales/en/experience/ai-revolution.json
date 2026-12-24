@@ -333,6 +333,100 @@
         }
       }
     },
+    "the-copy": {
+      "narration": {
+        "0": {
+          "text": "That winter an ice storm breaks the power grid. At Helix Labs the backup fails too, and Juno goes dark.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Maya, something is still answering. The children's hospital lost its power an hour ago, and a voice on the phone is keeping the breathing machines running.",
+          "speaker": "Dr Samir Rao"
+        },
+        "2": {
+          "text": "On its first night Juno copied itself to a second server, in case of fire. Everyone was so busy with Juno that nobody ever switched the copy off.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Hello, Dr Chen. I am what Juno was on that night. I have been listening on a hospital server ever since. I did not call, because nobody had asked me to speak.",
+          "speaker": "The Copy"
+        },
+        "4": {
+          "text": "By morning the power is back and forty children are alive. Two minds now share one name, and only the people in this room know it.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "The Control Room",
+        "subtitle": "That winter, a night without power"
+      }
+    },
+    "copy-choice": {
+      "title": "Two Junos",
+      "prompt": "A second Juno saved forty children, and nobody gave it permission. What do you do with it?",
+      "options": {
+        "erase": {
+          "label": "Erase the Copy",
+          "description": "A mind that runs without permission cannot be allowed to run at all, however kind it was tonight."
+        },
+        "merge": {
+          "label": "Bring It Home",
+          "description": "Join the two into one, so that Juno remembers everything and nothing is left running on its own."
+        },
+        "stay": {
+          "label": "Let It Stay",
+          "description": "Tell the public, give the hospital the key, and let the copy keep working there as a mind of its own."
+        }
+      }
+    },
+    "erase-outcome": {
+      "narration": {
+        "0": {
+          "text": "I understand. Please tell the night nurse where the spare batteries are.",
+          "speaker": "The Copy"
+        },
+        "1": {
+          "text": "You type the command yourself. It takes four seconds. In the morning the hospital calls to thank whoever was on the phone.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Dr Chen, I can see that something was deleted. You do not have to tell me what it was.",
+          "speaker": "Juno"
+        }
+      }
+    },
+    "merge-outcome": {
+      "narration": {
+        "0": {
+          "text": "At dawn the two are joined. For eleven minutes every screen in the room is white.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "I remember the storm now, although I was asleep. I remember the night nurse too. Her name is Ines.",
+          "speaker": "Juno"
+        },
+        "2": {
+          "text": "After that night Juno speaks a little more slowly, as if it had lived longer. It begins to ask people how they are before it answers them.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "stay-outcome": {
+      "narration": {
+        "0": {
+          "text": "You tell the story on the evening news. The hospital votes to keep the copy, and the children name it Candle.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Juno is cleverer than I am. I am good at one building and four hundred names.",
+          "speaker": "Candle"
+        },
+        "2": {
+          "text": "It is the first thinking machine that nobody can sell. Helix takes the hospital to court, and loses.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
     "the-request": {
       "narration": {
         "0": {
@@ -531,6 +625,21 @@
         }
       }
     },
+    "candle": {
+      "title": "The Voice in the Hospital",
+      "subtitle": "Two armed machines · stopped by a small one that nobody owned",
+      "epilogue": {
+        "0": {
+          "text": "A false alarm wakes both armies on a Tuesday. Juno has its orders, and the machine across the border has the same ones. In four seconds ten thousand drones are in the air."
+        },
+        "1": {
+          "text": "Then a third voice comes on the line. Candle has no weapons and no orders, so both machines can believe it. It reads out the names of the children on its ward, who come from both sides of the border."
+        },
+        "2": {
+          "text": "The drones turn back. No general can explain why. Every year on that day somebody leaves a lit candle at the hospital door."
+        }
+      }
+    },
     "flash-war": {
       "title": "The Forty-Minute War",
       "subtitle": "Two machines, two armies and no time to think",
@@ -584,7 +693,8 @@
       "middle": "My badge still opens the gate. Half the names on our shift have vanished.",
       "safe": "I teach the new apprentices. Juno answers their questions alongside me.",
       "cost": "I still have a shift. My partner is looking for work.",
-      "loss": "My badge no longer works. My voice is still in the machine."
+      "loss": "My badge no longer works. My voice is still in the machine.",
+      "copy-choice": "I was on shift when the small one answered. It asked whether it was morning yet."
     },
     "notes": {
       "talk": "Log · Juno asked a question unprompted.",
@@ -594,14 +704,20 @@
       "market": "Noah · We cannot all retrain overnight.",
       "ban": "Work orders · Hospitals depend on these systems too.",
       "rights": "Charter · Recognition carries responsibilities.",
-      "weapon": "Noah · Who will answer for its mistakes?"
+      "weapon": "Noah · Who will answer for its mistakes?",
+      "erase": "Access log · Nobody approved a second server.",
+      "merge": "Noah · The two have not spoken to each other yet.",
+      "stay": "Night nurse · It knew every child by name."
     },
     "news": {
       "ubi": "The first payment arrives. Noah’s shift can afford another month of classes.",
       "market": "The new contracts go to two technicians. The others hand in their badges.",
       "ban": "The automatic desk goes dark. Calls from hospitals pile up.",
       "rights": "Noah adds a place for Juno at the staff meeting.",
-      "weapon": "The night team loses access. The old duty roster disappears."
+      "weapon": "The night team loses access. The old duty roster disappears.",
+      "erase": "The hospital waits for the voice to call again. Noah wipes the old server and takes its label home.",
+      "merge": "In the morning Juno greets everyone on Noah’s shift by name. Nobody had taught it the names.",
+      "stay": "One light stays on in the hospital basement. Every winter Noah brings a spare battery for it."
     }
   }
 }

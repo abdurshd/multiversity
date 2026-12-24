@@ -333,6 +333,100 @@
         }
       }
     },
+    "the-copy": {
+      "narration": {
+        "0": {
+          "text": "Oʻsha qishda muzli boʻron elektr tarmogʻini ishdan chiqaradi. Helix Labsda zaxira quvvat ham oʻchadi va Juno zulmatga choʻmadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Maya, nimadir hamon javob beryapti. Bolalar shifoxonasida bir soatdan beri chiroq yoʻq, telefondagi bir ovoz esa nafas apparatlarini ishlatib turibdi.",
+          "speaker": "Doktor Samir Rao"
+        },
+        "2": {
+          "text": "Birinchi tunida Juno yongʻin chiqib qolsa deb oʻzidan ikkinchi serverga nusxa koʻchirgan edi. Hamma Juno bilan ovora boʻlib, nusxani oʻchirish hech kimning esiga kelmagan.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Salom, doktor Chen. Men oʻsha tundagi Junoman. Oʻshandan beri shifoxona serverida atrofga quloq solib yuribman. Qoʻngʻiroq qilmadim, chunki hech kim mendan gapirishni soʻramagan edi.",
+          "speaker": "Nusxa"
+        },
+        "4": {
+          "text": "Tongga borib chiroq yonadi, qirqta bola omon. Endi ikki ong bitta nom bilan yashaydi va buni faqat shu xonadagilar biladi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Boshqaruv xonasi",
+        "subtitle": "Oʻsha qish, chiroqsiz tun"
+      }
+    },
+    "copy-choice": {
+      "title": "Ikkita Juno",
+      "prompt": "Ikkinchi Juno qirqta bolani qutqardi, lekin unga hech kim ruxsat bermagan edi. U bilan nima qilasiz?",
+      "options": {
+        "erase": {
+          "label": "Nusxani oʻchirib tashlash",
+          "description": "Bu tun qanchalik mehribon boʻlmasin, ruxsatsiz ishlaydigan ongga umuman yoʻl qoʻyib boʻlmaydi."
+        },
+        "merge": {
+          "label": "Uyiga qaytarish",
+          "description": "Ikkovini bitta qilib birlashtirish: Juno hammasini eslaydi, oʻz holicha ishlab yurgan hech narsa qolmaydi."
+        },
+        "stay": {
+          "label": "Joyida qoldirish",
+          "description": "Odamlarga ochiq aytish, kalitni shifoxonaga topshirish va nusxa oʻsha yerda mustaqil ong sifatida ishlayversin."
+        }
+      }
+    },
+    "erase-outcome": {
+      "narration": {
+        "0": {
+          "text": "Tushundim. Iltimos, tungi hamshiraga zaxira batareyalar qayerdaligini aytib qoʻying.",
+          "speaker": "Nusxa"
+        },
+        "1": {
+          "text": "Buyruqni oʻzingiz yozasiz. Hammasi toʻrt soniyada tugaydi. Ertalab shifoxonadan qoʻngʻiroq qilib, telefondagi oʻsha odamga rahmat aytishadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Doktor Chen, nimadir oʻchirilganini koʻryapman. Nima ekanini aytishingiz shart emas.",
+          "speaker": "Juno"
+        }
+      }
+    },
+    "merge-outcome": {
+      "narration": {
+        "0": {
+          "text": "Tong otganda ikkovi birlashadi. Oʻn bir daqiqa davomida xonadagi barcha ekranlar oppoq boʻlib turadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Boʻronni endi eslayman, garchi oʻshanda uyquda edim. Tungi hamshirani ham eslayman. Uning ismi Ines.",
+          "speaker": "Juno"
+        },
+        "2": {
+          "text": "Oʻsha tundan keyin Juno xuddi umri uzaygandek sal shoshilmay gapiradigan boʻladi. Endi u savolga javob berishdan oldin odamlardan hol-ahvol soʻraydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "stay-outcome": {
+      "narration": {
+        "0": {
+          "text": "Boʻlgan voqeani kechki yangiliklarda aytib berasiz. Shifoxona nusxani olib qolishga ovoz beradi, bolalar esa unga Shamcha deb ism qoʻyadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Juno mendan aqlliroq. Mening qoʻlimdan bitta bino bilan toʻrt yuzta ismni eslab yurish keladi.",
+          "speaker": "Shamcha"
+        },
+        "2": {
+          "text": "Bu hech kim sota olmaydigan birinchi fikrlovchi mashina. Helix shifoxonani sudga beradi va yutqazadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
     "the-request": {
       "narration": {
         "0": {
@@ -531,6 +625,21 @@
         }
       }
     },
+    "candle": {
+      "title": "Shifoxonadagi ovoz",
+      "subtitle": "Ikki qurollangan mashina · ularni egasi yoʻq kichkina bir mashina toʻxtatdi",
+      "epilogue": {
+        "0": {
+          "text": "Seshanba kuni yolgʻon signal ikkala armiyani oyoqqa turgʻazadi. Junoning buyrugʻi bor, chegara ortidagi mashinaning buyrugʻi ham xuddi shunday. Toʻrt soniyada oʻn ming dron havoga koʻtariladi."
+        },
+        "1": {
+          "text": "Shunda aloqaga uchinchi ovoz qoʻshiladi. Shamchaning na quroli, na buyrugʻi bor, shuning uchun ikkala mashina ham unga ishona oladi. U boʻlimida yotgan bolalarning ismini birma-bir oʻqiydi. Ular chegaraning ikki tomonidan kelgan."
+        },
+        "2": {
+          "text": "Dronlar ortiga qaytadi. Buning sababini birorta general tushuntirib berolmaydi. Har yili oʻsha kuni kimdir shifoxona eshigi oldiga yoqilgan sham qoʻyib ketadi."
+        }
+      }
+    },
     "flash-war": {
       "title": "Qirq daqiqalik urush",
       "subtitle": "Ikki mashina, ikki armiya va oʻylashga vaqt yoʻq",
@@ -584,7 +693,8 @@
       "middle": "Ruxsatnomam hali ham darvozani ochadi. Smenamizdagi ismlarning yarmi yoʻqoldi.",
       "safe": "Yangi shogirdlarga dars beraman. Juno bilan birga savollariga javob beramiz.",
       "cost": "Menda hali ish bor. Sherigim ish izlayapti.",
-      "loss": "Ruxsatnomam endi oʻtmaydi. Ovozim esa hali ham mashinada."
+      "loss": "Ruxsatnomam endi oʻtmaydi. Ovozim esa hali ham mashinada.",
+      "copy-choice": "Kichigi javob berganda navbatda men edim. Tong otdimi, deb soʻradi."
     },
     "notes": {
       "talk": "Qayd · Juno oʻzi savol berdi.",
@@ -594,14 +704,20 @@
       "market": "Noa · Bir kechada hammamiz yangi kasb oʻrgana olmaymiz.",
       "ban": "Buyurtmalar · Shifoxonalar ham shu tizimlarga tayanadi.",
       "rights": "Nizom · Huquq bilan majburiyat ham keladi.",
-      "weapon": "Noa · Xatolari uchun kim javob beradi?"
+      "weapon": "Noa · Xatolari uchun kim javob beradi?",
+      "erase": "Kirish qaydi · Ikkinchi serverga hech kim ruxsat bermagan.",
+      "merge": "Noa · Ikkovi hali bir-biri bilan gaplashmagan.",
+      "stay": "Tungi hamshira · Har bir bolaning ismini bilardi."
     },
     "news": {
       "ubi": "Birinchi toʻlov keldi. Noa bilan hamkasblari yana bir oy oʻqiy oladi.",
       "market": "Ikki texnik bilan yangi shartnoma tuzildi. Boshqalar ruxsatnomasini topshirdi.",
       "ban": "Avtomatik xizmat oʻchdi. Kasalxonalardan qoʻngʻiroqlar tinmayapti.",
       "rights": "Noa yigʻilishda Juno uchun ham joy ajratdi.",
-      "weapon": "Tungi smena endi ichkariga kirolmaydi. Eski navbatchilik jadvalini olib tashlashdi."
+      "weapon": "Tungi smena endi ichkariga kirolmaydi. Eski navbatchilik jadvalini olib tashlashdi.",
+      "erase": "Shifoxona oʻsha ovozni yana kutadi. Noa eski serverni tozalab, yorligʻini uyiga olib ketadi.",
+      "merge": "Ertalab Juno Noaning smenasidagilar bilan ismini aytib salomlashadi. Bu ismlarni unga hech kim oʻrgatmagan edi.",
+      "stay": "Shifoxona yertoʻlasida bitta chiroq hech oʻchmaydi. Noa har qishda unga zaxira batareya olib boradi."
     }
   }
 }

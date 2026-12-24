@@ -14,6 +14,7 @@ export const FIELD_METRE = 1.85;
 /** Tanks and guns are drawn a little smaller than life so that a battalion fits its frontage. */
 export const MACHINE_METRE = 1.3;
 /** Room for flanking cavalry and reinforcements. */
+const AIRY = { airy: true };
 export const EXTRA = 80;
 
 interface Uniforms { foot: string[]; shooters: string[]; rider: string; horse: 'horse' | 'horse-dark' | 'horse-light' | 'horse-grey' }
@@ -218,12 +219,12 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
         if (guns.current) { guns.current.count = tripods; guns.current.instanceMatrix.needsUpdate = true; }
     }, [sim, posts, film, elevation, modern, firearms, crews, yard]);
 
-    return <>
+    return <group userData={AIRY}>
         <Crowd members={men} metre={FIELD_METRE} clips={horses.length ? [...MOVES, ...RIDES] : MOVES} drive={drive} detail={20} shadow={shadow} />
         {horses.length > 0 && <Crowd members={horses} metre={FIELD_METRE} clips={GAITS} live={herd} drive={led} detail={20} shadow={shadow} />}
         {gun && <instancedMesh ref={guns} args={[gun, metal, crews]} frustumCulled={false} castShadow />}
         {config.era === 'ww2' && <><Armour sim={sim} side="player" yard={yard} elevation={elevation} /><Armour sim={sim} side="enemy" yard={yard} elevation={elevation} /></>}
-    </>;
+    </group>;
 }
 
 const spot = new THREE.Object3D();

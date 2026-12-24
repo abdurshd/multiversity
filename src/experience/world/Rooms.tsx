@@ -137,7 +137,7 @@ export function Room({ width, depth, height, look, back = [], left = [], right =
     return (
         <group>
             <mesh geometry={ground} receiveShadow>
-                <meshStandardMaterial map={floor.map} bumpMap={floor.bump} bumpScale={1.4} roughness={polish} userData-grain="none" />
+                <meshStandardMaterial map={floor.map} bumpMap={floor.bump} bumpScale={.55} roughness={polish} userData-grain="none" />
             </mesh>
             <mesh geometry={walls} castShadow receiveShadow>
                 <meshStandardMaterial key={boarded ? 'boards' : 'paint'} color={wall} map={boarded?.map} bumpMap={boarded?.bump} bumpScale={2} roughness={.88} userData-grain="none" />

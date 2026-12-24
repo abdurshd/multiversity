@@ -38,7 +38,7 @@ export const sites: Record<string, Site> = {
     'covid-pandemic': {world:'covid-hospital',at:[0,.24,7],scale:1.17,arrival:[-5,.24,4],outfit:'scrubs',trade:'clinic',cloth:'#347d85',
         refuge:['contained','peoples-vaccine','careful-country'],loss:['long-plague']},
     'ai-revolution': {world:'ai-campus',at:[0,.24,35],scale:1.37,arrival:[6,.23,35],outfit:'casual',trade:'network',cloth:'#74477c',
-        refuge:['partnership','careful-peace'],loss:['paperclip','flash-war','disconnect']},
+        refuge:['partnership','careful-peace','candle'],loss:['paperclip','flash-war','disconnect']},
     'future-earth': {world:'earth-2100',at:[0,.25,28],scale:1.18,arrival:[-6,.23,21],outfit:'jumpsuit',trade:'water',cloth:'#20828c',
         refuge:['among-the-stars','garden-of-minds'],loss:['silent-earth','silent-earth-coup','silent-earth-mars']},
     'world-war-2': {world:'london-1940', at:[16,.14,20],scale:1.55,outfit:'suit',trade:'radio',cloth:'#486979',arrival:[10,.13,14],

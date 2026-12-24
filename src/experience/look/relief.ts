@@ -1,4 +1,5 @@
-import { DataTexture, LinearFilter, LinearMipmapLinearFilter, NoColorSpace, RGBAFormat, RepeatWrapping, SRGBColorSpace, UnsignedByteType } from 'three';
+import { type Texture, DataTexture, LinearFilter, LinearMipmapLinearFilter, NoColorSpace, RGBAFormat, RepeatWrapping, SRGBColorSpace, UnsignedByteType } from 'three';
+import { photographed } from './photo';
 
 /** Smooth noise that repeats after `cells`, sampled for a whole square at once. */
 function layer(size: number, cells: number, seed: number) {
@@ -65,16 +66,23 @@ export function detailTexture() {
     return detail;
 }
 
-let soil: DataTexture | undefined;
+let soil: Texture | undefined;
+let lawn: Texture | undefined;
 /** Bare soil in greys, to be tinted by the ground's own colours. */
-export function soilTexture() {
+/** The skin of open land, to be multiplied with its colour. Grassland gets the grass photo. */
+export function soilTexture(grassy = false) {
+    if (grassy) lawn ??= photographed('grass', '#e6e8dc', [3.5, 3.5], { contrast: .9 }) ?? undefined;
+    if (grassy && lawn) return lawn;
     if (soil) return soil;
+    const photo = photographed('dirt', '#ebe6dc', [3.5, 3.5], { contrast: .8 });
+    if (photo) return soil = photo;
     const size = 256, a = fractal(size, 6, 5, 23), b = fractal(size, 40, 2, 51), data = new Uint8Array(size * size * 4);
     for (let i = 0; i < a.length; i++) {
         const k = 235 * (.72 + a[i] * .34 + b[i] * .16);
         data.set([Math.min(255, k * 1.02), Math.min(255, k), Math.min(255, k * .96), 255], i * 4);
     }
-    soil = new DataTexture(data, size, size);
+    const drawn = new DataTexture(data, size, size);
+    soil = drawn;
     soil.wrapS = soil.wrapT = RepeatWrapping;
     soil.colorSpace = SRGBColorSpace;
     soil.magFilter = LinearFilter;

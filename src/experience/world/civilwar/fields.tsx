@@ -10,7 +10,7 @@ const grass = new Map<boolean, THREE.Texture>();
 function fieldGrain(antietam: boolean) {
     const cached = grass.get(antietam);
     if (cached) return cached;
-    const map = groundNoise('#f4efd9', [26, 26], antietam ? 1862 : 1863);
+    const map = groundNoise('#e8eadc', [52, 52], antietam ? 1862 : 1863, 'grass');
     grass.set(antietam, map);
     return map;
 }

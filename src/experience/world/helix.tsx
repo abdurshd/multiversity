@@ -330,7 +330,8 @@ const READY: Placement[] = [];
 
 export function ControlRoom() {
     const { id } = useStage();
-    const off = id === 'shutdown-outcome';
+    // the storm cuts the power, and only the copy on the hospital line still speaks
+    const copy = id === 'the-copy', off = copy || id === 'shutdown-outcome', whole = id === 'merge-outcome';
     const caged = id === 'contain-outcome';
     const open = id === 'talk-outcome';
     const desks = useMemo(() => {
@@ -359,7 +360,7 @@ export function ControlRoom() {
             }
             items.push(b(side * 11, 3.2, -6.8, 5, 1.9, 0.12, off ? '#1a2028' : '#2f86b0'));
         }
-        items.push(b(18, 3.5, 5.2, 3.6, 2.4, 0.12, off ? '#1a2028' : '#35a07c', [0.25, 0, 0]));
+        items.push(b(18, 3.5, 5.2, 3.6, 2.4, 0.12, off && !copy ? '#1a2028' : '#35a07c', [0.25, 0, 0]));
         items.push(b(0, 3.9, -2.5, 2.6, 0.5, 1, off ? '#1a2028' : '#6fb8d8', [0.5, 0, 0]));
         // ring of light around the dais
         for (let i = 0; i < 24; i++) {
@@ -367,7 +368,7 @@ export function ControlRoom() {
             items.push(b(Math.cos(a) * 6.3, 0.64, -8 + Math.sin(a) * 6.3, 1.3, 0.08, 0.3, off ? '#2a3038' : caged ? '#d8643a' : '#3fa0cc', [0, -a + Math.PI / 2, 0]));
         }
         return items;
-    }, [off, caged]);
+    }, [off, caged, copy]);
     const cage = useMemo(() => [
         ...[[-5, -13], [5, -13], [-5, -3], [5, -3]].map(([x, z]) => b(x, 7.4, z, 0.5, 14, 0.5, '#59626e')),
         b(0, 14.4, -8, 10.5, 0.5, 10.5, '#59626e'),
@@ -380,10 +381,12 @@ export function ControlRoom() {
             <InstancedBoxes shadow metal={0.35} items={desks} />
             <GlowBoxes items={screens} boost={1} />
             <Waveform quiet={off} />
-            <Model build={off ? buildSwitchDown : buildSwitch} position={[-18, 0.2, 6]} rotation={[0, .85, 0]} scale={3.7} roughness={.42} metalness={.55} />
+            <Model build={off && !copy ? buildSwitchDown : buildSwitch} position={[-18, 0.2, 6]} rotation={[0, .85, 0]} scale={3.7} roughness={.42} metalness={.55} />
             <GlowBoxes items={off ? EMERGENCY : READY} boost={off ? 1.6 : 1} />
             <Sign text={off ? 'JUNO · OFFLINE' : 'JUNO · ONLINE'} at={[0, 17.6, -16.3]} width={11} height={1.1} color={off ? '#8b95a1' : '#bfe9ff'} />
-            <JunoOrb at={[0, 8.6, -8]} mood={off ? 'dark' : caged ? 'alarm' : 'calm'} size={open ? 1.2 : 1} />
+            <JunoOrb at={[0, 8.6, -8]} mood={off ? 'dark' : caged ? 'alarm' : 'calm'} size={open || whole ? 1.2 : 1} />
+            {(copy || id === 'copy-choice') && <JunoOrb at={[18, 5.9, 5.3]} mood="calm" size={.24} />}
+            {copy && <pointLight position={[17.4, 6, 8]} intensity={130} distance={20} decay={1.6} color="#9fd8ff" />}
             {caged && <InstancedBoxes shadow metal={0.6} items={cage} />}
             <Crowd spots={staff} palette={['#d8dde2', '#3d5a80', '#5a5f6b', '#8a4b3a']} seed={71} scale={6} />
             {open && <Crowd spots={[{ at: [-9, 0, 10], count: 6, spread: 8, facing: Math.PI }, { at: [10, 0, 11], count: 6, spread: 8, facing: Math.PI }]} palette={TODAY_PEOPLE} seed={73} scale={6} />}

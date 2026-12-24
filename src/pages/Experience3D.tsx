@@ -19,6 +19,7 @@ import { ExperienceOverlay } from '../experience/ui/Overlay';
 import { Finish } from '../experience/look/Finish';
 import { pickTier, useTier, type Tier } from '../experience/look/tier';
 import { installSurfaces } from '../experience/look/surfaces';
+import { loadPhotos } from '../experience/look/photo';
 import '../experience/ui/timur.css';
 import { RussianSceneBoundary } from '../experience/russia/RussianSceneBoundary';
 import type { EnvironmentId, ExperienceScript } from '../experience/types';
@@ -295,7 +296,7 @@ export default function Experience3D() {
     useEffect(() => {
         if (!wanted) return;
         let active = true;
-        Promise.all([getExperienceScript(wanted), loadExperienceTranslations(wanted)]).then(([script]) => {
+        Promise.all([getExperienceScript(wanted), loadExperienceTranslations(wanted), loadPhotos()]).then(([script]) => {
             if (!active) return;
             if (script) setLoaded(script);
             else setFailed(wanted);

@@ -1,5 +1,6 @@
 /* Brick and cut stone drawn by the graphics card, so courses stay sharp close up and melt into an even wall far away. */
 import { Color, MeshStandardMaterial } from 'three';
+import { detailPhotos } from '../look/photo';
 
 export interface Courses {
     /** Colour of the wall. Leave out for a model that carries colours in its vertices. */
@@ -26,10 +27,11 @@ export function brickwork({ colour, mortar = '#b7a78f', course = .19, long = 3, 
         shader.uniforms.wallSize = size;
         shader.uniforms.wallJoint = tint;
         shader.uniforms.wallGap = gap;
+        shader.uniforms.wallPhotos = detailPhotos;
         shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWallAt; varying vec3 vWallN;')
             .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWallAt = position; vWallN = normal;');
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', /* glsl */ `#include <common>
-            uniform vec4 wallSize; uniform vec3 wallJoint; uniform float wallGap;
+            uniform vec4 wallSize; uniform vec3 wallJoint; uniform float wallGap; uniform highp sampler2DArray wallPhotos;
             varying vec3 vWallAt; varying vec3 vWallN;
             vec2 wallSlope; float wallNear;
             float wallHash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -57,7 +59,7 @@ export function brickwork({ colour, mortar = '#b7a78f', course = .19, long = 3, 
                 vec2 gap = min(vec2(u, v), 1. - vec2(u, v)) * vec2(wide, tall);
                 float edge = min(gap.x, gap.y) / tall, line = smoothstep(wallGap * .5, wallGap * 1.1 + blur * .5, edge);
                 float a = wallHash(vec2(id, row) + 3.1), b = wallHash(vec2(id, row) + 17.7);
-                float grit = wallNoise(at * 9. / tall) - .5, stain = wallNoise(at * .22 / tall * .4) * .6 + wallNoise(at * .07 / tall * .4) * .4;
+                float grit = (texture(wallPhotos, vec3(at * .33, 2.)).z - .5) * 1.5, stain = wallNoise(at * .22 / tall * .4) * .6 + wallNoise(at * .07 / tall * .4) * .4;
                 vec3 face = diffuseColor.rgb * (1. + ((a - .5) * .5 * wallSize.w + (b > .9 ? -.26 : 0.) * wallSize.w + grit * .3) * mix(.25, 1., wallNear));
                 face.r *= 1. + (b - .5) * .12 * wallSize.w * wallNear;
                 vec3 seam = wallJoint * (.86 + grit * .3);
@@ -65,7 +67,7 @@ export function brickwork({ colour, mortar = '#b7a78f', course = .19, long = 3, 
                 diffuseColor.rgb *= .8 + stain * .36;
                 // rain and soil darken the foot of a wall
                 diffuseColor.rgb *= mix(.72, 1., smoothstep(0., tall * 9., at.y + wallNoise(vec2(at.x * .6 / tall * .3, 1.)) * tall * 3.));
-                float rise = smoothstep(0., wallGap * 1.7, edge) * min(1., wallGap * 9.);
+                float rise = smoothstep(0., wallGap * 1.7, edge) * min(1., wallGap * 9.) + grit * .5;
                 wallSlope = vec2(dFdx(rise), dFdy(rise)) * wallNear;
             }`)
             .replace('#include <normal_fragment_maps>', /* glsl */ `#include <normal_fragment_maps>

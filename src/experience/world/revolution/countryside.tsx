@@ -6,7 +6,7 @@ import { Wood, type Planted } from '../../look/Wood';
 import type { Vec3 } from '../../types';
 import { Sea } from '../../look/Sea';
 import { mulberry32 } from '../parts';
-import { softSprite } from '../textures';
+import { groundNoise, softSprite } from '../textures';
 import { Arch, Batch, Beam, Block, People, Standard, Surface, Torch, Wall } from './scenery';
 import { CannonProp, Cart, Frontage, Wheel } from './paris';
 import { bourbon, crowd, gold, iron, oak, piece, prussian, slate, stone, tricolor, trim } from './sceneData';
@@ -149,7 +149,7 @@ export function Air({ at, area, color, density = 10, opacity = 0.2, sparks = fal
         for (let i = 0; i < density; i++) {
             const phase = (base[i * 3 + 1] + t * (sparks ? 0.28 : 0.042)) % 1;
             coordinates[i * 3] = base[i * 3] + Math.sin(phase * 6) * (sparks ? 0.85 : 3.6);
-            coordinates[i * 3 + 1] = phase * (sparks ? 6.1 : 2.6);
+            coordinates[i * 3 + 1] = sparks ? phase * 6.1 : 4.8 + phase * 2.6;
             coordinates[i * 3 + 2] = base[i * 3 + 2] + phase * (sparks ? 1.5 : 10.3);
         }
         geometry.attributes.position.needsUpdate = true;
@@ -243,9 +243,10 @@ function GroundMesh({ style }: { style: 'ridge' | 'farm' }) {
         return geometry;
     }, [style]);
     useEffect(() => () => mesh.dispose(), [mesh]);
+    const grass = useMemo(() => groundNoise('#e6e8dc', [46, 45], 61, 'grass'), []);
     return (
         <mesh geometry={mesh} receiveShadow>
-            <meshStandardMaterial vertexColors roughness={1} />
+            <meshStandardMaterial vertexColors map={grass} roughness={1} />
         </mesh>
     );
 }

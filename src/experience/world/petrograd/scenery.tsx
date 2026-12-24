@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Crowd } from '../../people/Crowd';
 import type { Vec3 } from '../../types';
 
+import { photographed } from '../../look/photo';
 import { seeded, type Model, type Part, type Shape } from './model';
 
 const shapes: Shape[] = ['box', 'taper', 'pole', 'head', 'rim', 'light'];
@@ -48,6 +49,8 @@ export function Scenery({ model }: { model: Model }) {
 type Finish = 'cobble' | 'brick' | 'wood' | 'plaster';
 
 function surfaceMap(finish: Finish, repeat: [number, number]) {
+    const photo = finish === 'cobble' && photographed('setts', '#5a5f60', repeat);
+    if (photo) return photo;
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 256;
     const ctx = canvas.getContext('2d');

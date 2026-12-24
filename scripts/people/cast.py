@@ -24,6 +24,11 @@ HEROES = {
     'timur': dict(avatar='Male_Adult_05', garment='open-robe', hat='fur-crown', fur=True, beard=dict(color='#7c7264', style='full', length=.05),
                   face=face('timur-legacy/emir-timur', (.334, .366), (.606, .371), (.49, .714), (.457, .56), tone='#93603f'),
                   materials=dict(cloth='#5d4a22', cloth2='#7a2a22', trim='#c9973a', sash='#26544f', hat='#5a2320', fur='#3c2b1f')),
+    # the last night at Otrar: a linen shirt, so nothing stands up under the covers
+    'timur-abed': dict(avatar='Male_Adult_05', hat='skullcap', beard=dict(color='#7c7264', style='full', length=.05),
+                       dye={'torso+arm': ('#ded3bc', dict(keep='skin', contrast=.15)), 'thigh+calf': '#d5c9b0'},
+                       face=face('timur-legacy/emir-timur', (.334, .366), (.606, .371), (.49, .714), (.457, .56), tone='#93603f'),
+                       materials=dict(hat='#e4dac4', hat2='#b8954f')),
     'shahrukh': dict(avatar='Male_Adult_05', garment='open-robe', hat='turban', beard=dict(color='#8a8274', style='full', length=.07),
                      face=face('timur-legacy/shahrukh', (.354, .38), (.651, .38), (.5, .766), (.463, .634), tone='#aa764e'),
                      materials=dict(cloth='#24477a', cloth2='#d9cba4', trim='#d9a441', sash='#7d2a2a', hat='#e8e0cc', hat2='#24477a')),

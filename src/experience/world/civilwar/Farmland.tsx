@@ -82,7 +82,7 @@ function meadow() {
 export function Farmland() {
     const geo = useMemo(fields, []);
     const { timber, trees, tufts } = useMemo(meadow, []);
-    const grain = useMemo(() => groundNoise('#fff9ec', [33, 29], 188), []);
+    const grain = useMemo(() => groundNoise('#e8eadc', [44, 39], 188, 'grass'), []);
     return <>
         <mesh geometry={geo} receiveShadow><meshStandardMaterial map={grain} bumpMap={grain} bumpScale={.25} vertexColors roughness={.95} /></mesh>
         <mesh geometry={tufts}><meshBasicMaterial side={2} color="#758737" /></mesh>

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { photographed, type Photo } from '../../look/photo';
 import { Wood, type Planted } from '../../look/Wood';
 import { mulberry32 } from '../parts';
 import type { Vec3 } from '../../types';
@@ -58,11 +59,18 @@ const surfaceColors: Record<SurfaceKind, [string, string, string]> = {
     forest: ['#63563d', '#847452', '#4a4638'],
 };
 
+const PHOTO: Record<SurfaceKind, Photo> = { setts: 'setts', limestone: 'paving', gravel: 'gravel', mud: 'mud', pasture: 'grass', stubble: 'dirt', forest: 'dirt' };
+
+/** The photos show less ground than the drawn patterns. */
+const CLOSE: Record<SurfaceKind, number> = { setts: .42, limestone: .6, gravel: .6, mud: .9, pasture: .8, stubble: .8, forest: .8 };
+
 export function Surface({ at, size, kind, tile = 8, softEdge = false }: {
     at: Vec3; size: [number, number]; kind: SurfaceKind; tile?: number; softEdge?: boolean;
 }) {
     const [width, depth] = size;
     const texture = useMemo(() => {
+        const photo = photographed(PHOTO[kind], surfaceColors[kind][0], [width / tile / CLOSE[kind], depth / tile / CLOSE[kind]], { flat: softEdge });
+        if (photo) return photo;
         const side = 256;
         const canvas = document.createElement('canvas');
         canvas.width = canvas.height = side;
@@ -117,7 +125,7 @@ export function Surface({ at, size, kind, tile = 8, softEdge = false }: {
         map.repeat.set(width / tile, depth / tile);
         map.anisotropy = 4;
         return map;
-    }, [kind, width, depth, tile]);
+    }, [kind, width, depth, tile, softEdge]);
 
     const edge = useMemo(() => {
         if (!softEdge) return null;

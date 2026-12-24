@@ -489,7 +489,7 @@ function Hofdi() {
 export function Reykjavik1986() {
     const { id, ending } = useStage();
     const triumph = id === 'new-dawn' || ending === 'coexistence';
-    const grass = useMemo(() => groundNoise('#a3a77f', [12, 10]), []);
+    const grass = useMemo(() => groundNoise('#8b9560', [44, 21]), []);
     const rocks = useMemo(() => {
         const random = mulberry32(83);
         return Array.from({ length: 50 }, () => b(-130 + random() * 260, 0.6, -62 + random() * 6, 2 + random() * 4, 1 + random() * 2, 2 + random() * 3, random() > 0.5 ? '#3c3d3c' : '#4c4a46', [0, random() * 3, 0]));

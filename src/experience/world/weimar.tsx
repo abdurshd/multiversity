@@ -452,7 +452,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
         <group>
             <mesh receiveShadow position={[0, 0.04, -10]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[120, 90]} />
-                <meshStandardMaterial map={lawn} color="#7d8e5c" roughness={1} />
+                <meshStandardMaterial map={lawn} color="#dfe6cc" roughness={1} />
             </mesh>
             <Surface at={[0, 0.07, -16]} size={[14, 76]} kind="gravel" tile={6} />
             <Surface at={[0, 0.06, -46]} size={[110, 12]} kind="gravel" tile={6} />

@@ -117,7 +117,7 @@ export function Grove({ strips, count, seed, snow = false }: { strips: [number, 
     return <Wood trees={trees} far={count > 60} shadow />;
 }
 
-export function Ribbon({ points, width, color, repeat = [3, 13], wet = false }: { points: Point[]; width: number; color: string; repeat?: [number, number]; wet?: boolean }) {
+export function Ribbon({ points, width, color, repeat, wet = false }: { points: Point[]; width: number; color: string; repeat?: [number, number]; wet?: boolean }) {
     const geometry = useMemo(() => {
         const curve = new THREE.CatmullRomCurve3(points.map((point) => new THREE.Vector3(...point)));
         const vertices: number[] = [];
@@ -146,8 +146,10 @@ export function Ribbon({ points, width, color, repeat = [3, 13], wet = false }: 
         return geometry;
     }, [points, width]);
     useLayoutEffect(() => () => geometry.dispose(), [geometry]);
+    const [across, along] = repeat ?? [width / 6, points.slice(1).reduce((sum, [x, , z], i) => sum + Math.hypot(x - points[i][0], z - points[i][2]), 0) / 6];
+    const surface = useMemo(() => groundNoise(color, [across, along], 52), [color, across, along]);
     return <mesh geometry={geometry} receiveShadow>
-        <meshStandardMaterial map={groundNoise(color, repeat, 52)} roughness={wet ? 0.28 : 0.98} side={THREE.DoubleSide} />
+        <meshStandardMaterial map={surface} roughness={wet ? 0.28 : 0.98} side={THREE.DoubleSide} />
     </mesh>;
 }
 

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { photographed } from '../../look/photo';
 import type { Vec3 } from '../../types';
 import { resting } from '../../people/casting';
 import { Crowd, type Member } from '../../people/Crowd';
@@ -71,12 +72,18 @@ export function Beam({ from, to, width, color }: { from: Vec3; to: Vec3; width: 
 }
 
 type SurfaceStyle = 'cobbles' | 'limestone' | 'dirt';
-const surfaces = new Map<string, THREE.CanvasTexture>();
+const surfaces = new Map<string, THREE.Texture>();
+const PRINT = { cobbles: ['setts', '#85796a'], limestone: ['blocks', '#978b7b'], dirt: ['dirt', '#7f7466'] } as const;
 
 function surfaceTexture(style: SurfaceStyle, repeat: [number, number]) {
     const key = [style, ...repeat].join('/');
     const cached = surfaces.get(key);
     if (cached) return cached;
+    const photo = photographed(PRINT[style][0], PRINT[style][1], repeat);
+    if (photo) {
+        surfaces.set(key, photo);
+        return photo;
+    }
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 256;
     const ctx = canvas.getContext('2d')!;

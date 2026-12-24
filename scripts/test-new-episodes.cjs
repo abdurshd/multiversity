@@ -75,6 +75,14 @@ for (const [chapterId, file] of episodes) {
         if (missing.length || extra.length) fail(`${lng}: ${missing.length} missing, ${extra.length} extra keys (${[...missing, ...extra].slice(0, 3).join(', ')})`);
         else console.log(`  ${lng}: ${other.size} keys, full parity`);
     }
+
+    // The witness comments on every option, and on every outcome but the first, which has its own dispatch.
+    const street = JSON.parse(fs.readFileSync(path.resolve(__dirname, `../src/locales/en/experience/${chapterId}.json`), 'utf8')).street;
+    const choices = Object.values(beats).filter((beat) => beat.kind === 'choice');
+    for (const [i, choice] of choices.entries()) for (const { id } of choice.options) {
+        if (!street?.notes?.[id]) fail(`no street note for ${choice.id}/${id}`);
+        if (i && !street?.news?.[id]) fail(`no street news for ${choice.id}/${id}`);
+    }
 }
 
 if (failures) { console.error(`\n${failures} problem(s)`); process.exit(1); }
