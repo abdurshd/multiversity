@@ -1,18 +1,26 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { DirectionalLight, Matrix4, MathUtils, Object3D, Vector3 } from 'three';
+import { daylight } from './subjects';
+import { useTier } from './tier';
 
 const forward = new Vector3(), focus = new Vector3(), side = new Vector3(), up = new Vector3(), turn = new Matrix4();
 const HIGH = new Vector3(0, 1, 0), NONE = new Vector3();
 
 /** Sunlight whose shadow map stays on what the camera is looking at, so that shadows are crisp up close. */
-export function Sun({ from, colour, intensity, shadow = true, size = 2048 }: {
-    from: readonly [number, number, number]; colour: string; intensity: number; shadow?: boolean; size?: number;
+export function Sun({ from, colour, intensity, shadow = true, open = true }: {
+    from: readonly [number, number, number]; colour: string; intensity: number; shadow?: boolean; /** False under a roof. */ open?: boolean;
 }) {
+    const size = useTier(s => s.tier) === 'ultra' ? 4096 : 2048;
     const light = useRef<DirectionalLight>(null);
     const target = useMemo(() => new Object3D(), []);
     const direction = useMemo(() => new Vector3(...from).normalize(), [from]);
-    useLayoutEffect(() => { if (light.current) light.current.target = target; }, [target]);
+    useLayoutEffect(() => { if (light.current) light.current.target = target; }, [target, size]);
+    useLayoutEffect(() => {
+        daylight.from.copy(direction);
+        Object.assign(daylight, { colour, open });
+        return () => { daylight.open = false; };
+    }, [direction, colour, open]);
     useFrame(({ camera }) => {
         const sun = light.current;
         if (!sun) return;
@@ -41,7 +49,7 @@ export function Sun({ from, colour, intensity, shadow = true, size = 2048 }: {
         }
     }, -1);
     return <>
-        <directionalLight ref={light} color={colour} intensity={intensity} castShadow={shadow} shadow-mapSize={[size, size]}
+        <directionalLight key={size} ref={light} color={colour} intensity={intensity} castShadow={shadow} shadow-mapSize={[size, size]}
             shadow-bias={-.0004} shadow-normalBias={.05} shadow-radius={2.5} shadow-camera-near={20} shadow-camera-far={700} />
         <primitive object={target} />
     </>;

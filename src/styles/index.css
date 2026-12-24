@@ -196,7 +196,7 @@ body {
   min-height: 44px;
   padding: 0 14px;
 }
-@media (max-width: 640px) {
+@media (max-width: 1100px) {
   .mv-experience .experience-place { padding: 0; justify-content: center; }
   .mv-experience .experience-place span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }

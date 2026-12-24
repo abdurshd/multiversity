@@ -534,6 +534,7 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
             <ambientLight intensity={env.ambient * (indoors || space ? .33 : .12)} />
             <Sun
                 from={sunAt}
+                open={!indoors && !space && !NIGHT.has(environment)}
                 shadow={fine}
                 intensity={fighting ? (environment === 'el-alamein' ? 1.65 : 3.6) : onFoot ? (winter ? 2.6 : 3.2) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 1.5 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.9 : 2.7}
                 colour={fighting ? (environment === 'el-alamein' ? '#a4b9ff' : winter ? '#f3faff' : '#ffe2b2') : env.sun}
@@ -889,7 +890,7 @@ function TimurWorld({ environment, visiting, fine }: { environment: TimurEnviron
         <fogExp2 attach="fog" args={[dusk ? '#b98a6c' : env.fog, winter ? .0021 : phase === 'battle' ? .0009 : .0011]} />
         <Sky look={look} fine={fine} light={bedside ? .55 : dusk ? .95 : .82} />
         <hemisphereLight args={[dusk ? '#c8d3ec' : '#dce9f1', city ? '#d3a592' : env.ground, bedside ? 0.72 : dusk ? .5 : .42]} />
-        <Sun from={env.sunPos} intensity={bedside ? 0.7 : dusk ? 2.6 : 3.4} colour={dusk ? '#ffcb97' : env.sun} shadow={fine} />
+        <Sun from={env.sunPos} intensity={bedside ? 0.7 : dusk ? 2.6 : 3.4} colour={dusk ? '#ffcb97' : env.sun} shadow={fine} open={!bedside} />
         <Land environment={stage} base={env.ground} variant={env.groundVar} winter={winter} night={dusk} fine={fine} />
         {stage === 'samarkand-day' || stage === 'samarkand-dusk' ? <Samarkand dusk={dusk} id={id} />
             : stage === 'winter-march' ? <WinterMarch id={id} />

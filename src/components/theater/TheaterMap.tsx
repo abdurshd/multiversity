@@ -39,11 +39,13 @@ export const TheaterMap = memo(function TheaterMap({ battle, colors }: { battle:
     useLayoutEffect(() => {
         const el = scroll.current;
         if (!el) return;
+        const sheet = el.firstElementChild;
+        if (!(sheet instanceof SVGSVGElement)) return;
         const centre = () => {
-            const scale = Math.max(el.scrollWidth / 1200, el.scrollHeight / 720);
-            const left = el.scrollWidth / 2 + (focus[0] - 500) * scale, top = el.scrollHeight / 2 + (focus[1] - 300) * scale;
+            const wide = sheet.clientWidth, high = sheet.clientHeight, scale = Math.max(wide / 1200, high / 720);
+            const left = wide / 2 + (focus[0] - 500) * scale, top = high / 2 + (focus[1] - 300) * scale;
             el.scrollLeft = left - el.clientWidth / 2;
-            el.scrollTop = top - el.clientHeight / 2;
+            el.scrollTop = parseFloat(getComputedStyle(sheet).marginTop) + top - el.clientHeight / 2;
             el.style.setProperty('--pin', `${left}px ${top}px`);
         };
         centre();

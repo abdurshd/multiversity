@@ -1,10 +1,8 @@
 /* Full-screen cinematic 3D experience: /experience/:chapterId */
-import { Component, Suspense, lazy, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, Suspense, lazy, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { EffectComposer, Bloom, N8AO, SMAA, ToneMapping, Vignette, HueSaturation, BrightnessContrast } from '@react-three/postprocessing';
-import { ToneMappingMode } from 'postprocessing';
 import { useExperience, useCurrentBeat } from '../experience/store';
 import { getExperienceScript } from '../experience/scripts';
 import { localizeScript } from '../experience/localizeScript';
@@ -20,6 +18,8 @@ import { UnionSceneBoundary } from '../experience/ui/UnionSceneBoundary';
 import { UnionCamera } from '../experience/director/UnionCamera';
 import { CameraDirector } from '../experience/director/CameraDirector';
 import { ExperienceOverlay } from '../experience/ui/Overlay';
+import { Finish } from '../experience/look/Finish';
+import { pickTier, useTier, type Tier } from '../experience/look/tier';
 import { installSurfaces } from '../experience/look/surfaces';
 import '../experience/ui/timur.css';
 import { RussianSceneBoundary } from '../experience/russia/RussianSceneBoundary';
@@ -34,6 +34,7 @@ import { EpisodeLoading } from '../components/common/EpisodeStatus';
 import { canRenderUnion3D } from '../experience/ui/unionWebGL';
 import { hasExperience } from '../experience/available';
 import { placeOf } from '../experience/earth/places';
+import { useClearLabels } from '../experience/ui/labels';
 import { Globe2 } from 'lucide-react';
 
 /** Episodes that ship their own overlay layout instead of the shared chronicle HUD. */
@@ -43,24 +44,15 @@ const RealPlace = lazy(() => import('../experience/earth/RealPlace'));
 
 installSurfaces();
 
-/** Coarse device tier: phones and low-core machines skip the costly passes. */
-function useQualityTier(): 'low' | 'high' {
-    return useMemo(() => {
-        if (typeof window === 'undefined') return 'high';
-        const small = window.innerWidth < 768;
-        const cores = navigator.hardwareConcurrency ?? 8;
-        return small || cores <= 4 ? 'low' : 'high';
-    }, []);
-}
-
 class ChronicleSceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
     state = { failed: false };
     static getDerivedStateFromError() { return { failed: true }; }
     render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-function SceneHealth({ expensive, onReady, onSlow }: {
-    expensive: boolean;
+function SceneHealth({ limit, onReady, onSlow }: {
+    /** Seconds a frame may take before it counts as slow; 0 when there is nothing left to give up. */
+    limit: number;
     onReady: () => void;
     onSlow: () => void;
 }) {
@@ -69,14 +61,14 @@ function SceneHealth({ expensive, onReady, onSlow }: {
         const current = limits.current;
         if (current.frames === 1) onReady();
         current.frames++;
-        if (!expensive || current.frames < 20 || document.hidden) return;
-        current.slow = delta > 0.065 ? current.slow + 1 : Math.max(0, current.slow - 2);
-        if (current.slow === 24) onSlow();
+        if (!limit || current.frames < 90 || document.hidden) return;
+        current.slow = delta > limit ? current.slow + 1 : Math.max(0, current.slow - 2);
+        if (current.slow === 40) onSlow();
     });
     return null;
 }
 
-function SceneContent({ quality, ready }: { quality: 'low' | 'high'; ready: boolean }) {
+function SceneContent({ quality, ready }: { quality: Tier; ready: boolean }) {
     const beat = useCurrentBeat();
     const script = useExperience(s => s.script);
     const opening = script?.beats[script.startBeat];
@@ -92,7 +84,7 @@ function SceneContent({ quality, ready }: { quality: 'low' | 'high'; ready: bool
     return (
         <>
             {visit ? <WitnessStreet/> : <>
-            <WorldScene environment={environment} fine={quality === 'high'} />
+            <WorldScene environment={environment} fine={quality !== 'low'} />
             <ArrivalWitness/>
             {environment === 'samarkand-dusk' && (
                 <directionalLight position={[49, 26, 68]} color="#b9d8ff" intensity={0.72} />
@@ -102,15 +94,7 @@ function SceneContent({ quality, ready }: { quality: 'low' | 'high'; ready: bool
             </>}
             {/* Game-style grade: contact shadows (AO), bloom only on fire and lights,
                 filmic tone mapping, light saturation lift, edge vignette, SMAA. */}
-            {quality === 'high' && <EffectComposer multisampling={0} enableNormalPass={false}>
-                <N8AO halfRes aoRadius={2.8} distanceFalloff={1.1} intensity={1.35} quality="medium" color="#252a31" />
-                <Bloom intensity={0.38} luminanceThreshold={1.04} luminanceSmoothing={0.2} mipmapBlur />
-                <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-                <HueSaturation saturation={tint} />
-                <BrightnessContrast contrast={battle ? .07 : .05} brightness={-.018} />
-                <Vignette offset={0.24} darkness={beat?.kind === 'battle' ? .3 : .38} />
-                <SMAA />
-            </EffectComposer>}
+            {quality !== 'low' && <Finish ultra={quality === 'ultra'} tint={tint} contrast={battle ? .07 : .05} edge={beat?.kind === 'battle' ? .3 : .38} />}
         </>
     );
 }
@@ -118,15 +102,21 @@ function SceneContent({ quality, ready }: { quality: 'low' | 'high'; ready: bool
 function HistoricalExperience3D({ script }: { script: ExperienceScript | null }) {
     const { t, i18n } = useTranslation('components-experience');
     const loadScript = useExperience((s) => s.loadScript);
-    const preset = useQualityTier();
-    const [quality, setQuality] = useState(preset);
+    const [quality, setQuality] = useState(() => {
+        const tier = pickTier();
+        useTier.setState({ tier });
+        return tier;
+    });
+    useLayoutEffect(() => { useTier.setState({ tier: quality }); }, [quality]);
     const phase = useExperience((s) => s.phase);
     const activeScript = useExperience((s) => s.script?.chapterId);
     const [recovered, setRecovered] = useState(false);
     const [sceneReady, setSceneReady] = useState(false);
+    useClearLabels(sceneReady);
     const [sceneAttempt, setSceneAttempt] = useState(0);
     const markReady = useCallback(() => setSceneReady(true), []);
     const lowerQuality = useCallback(() => setQuality('low'), []);
+    const easeQuality = useCallback(() => setQuality(now => now === 'ultra' ? 'high' : 'low'), []);
     const retryScene = () => {
         setSceneReady(false);
         lowerQuality();
@@ -237,7 +227,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
             frameloop={away ? 'never' : 'always'}
             fallback={CUSTOM_UI_EPISODES.has(script.chapterId) ? undefined : retry}
             shadows={quality === 'low' ? false : 'soft'}
-            dpr={quality === 'low' ? 1 : [1, 1.5]}
+            dpr={quality === 'low' ? 1 : [1, quality === 'ultra' ? 2 : 1.5]}
             camera={{ position: [170, 95, 170], fov: 50, near: 0.5, far: 4200 }}
             gl={{ antialias: quality === 'low', powerPreference: 'high-performance' }}
             onCreated={({ gl }) => {
@@ -249,7 +239,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
         >
             <Suspense fallback={null}>
                 <SceneContent quality={quality} ready={sceneReady} />
-                <SceneHealth expensive={quality === 'high'} onReady={markReady} onSlow={lowerQuality} />
+                <SceneHealth key={quality} limit={quality === 'ultra' ? .034 : quality === 'high' ? .065 : 0} onReady={markReady} onSlow={easeQuality} />
             </Suspense>
         </Canvas>
     ));

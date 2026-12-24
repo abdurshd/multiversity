@@ -3,7 +3,10 @@
 import { useEffect, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Color, MeshStandardMaterial, type WebGLProgramParametersWithUniforms } from 'three';
+import { Mirror } from './Mirror';
+import { mirror } from './reflection';
 import { detailTexture } from './relief';
+import { useTier } from './tier';
 
 const WAVES = /* glsl */ `
     uniform float seaTime;
@@ -41,6 +44,21 @@ const NORMAL = /* glsl */ `
     normal = normalize((viewMatrix * vec4(normalize(vec3(-seaSlope.x, 1., -seaSlope.y)), 0.)).xyz);
 `;
 
+/* On strong machines the water shows what stands over it, not only the sky. */
+const SHOWN = /* glsl */ `
+    #ifdef SEA_MIRROR
+        if (seaMirrorMode > .5) {
+            vec3 seaEye = normalize(cameraPosition - vSea);
+            vec4 seaSpot = seaMirrorMatrix * vec4(vSea.x, seaLevel, vSea.z, 1.);
+            vec2 seaAt = seaSpot.xy / seaSpot.w - seaSlope * vec2(.11, .2) * (1. - smoothstep(40., 500., seaAway) * .8);
+            vec3 seaShown = textureLod(seaMirrorMap, clamp(seaAt, .002, .998), smoothstep(20., 400., seaAway) * 1.5).rgb;
+            float seaGraze = pow(1. - max(dot(seaEye, normalize(vec3(-seaSlope.x, 1.6, -seaSlope.y))), 0.), 4.);
+            outgoingLight = mix(outgoingLight, seaShown, clamp((.05 + seaGraze * .9) * (1. - seaFoam), 0., .92));
+        }
+    #endif
+    #include <opaque_fragment>
+`;
+
 const COLOUR = /* glsl */ `
     float seaAway = length(cameraPosition - vSea);
     vec3 seaTop = seaWaves(vSea.xz, length(fwidth(vSea.xz)));
@@ -74,36 +92,40 @@ interface Water {
 }
 
 /** Water for any surface. Only a wide sheet heaves; a river's own shape is left alone. */
-export function useWater({ color, shore = false, rough = false, calm = false }: Water, heave = false) {
+export function useWater({ color, shore = false, rough = false, calm = false }: Water, heave = false, level?: number) {
     const [material, time] = useMemo(() => {
         const clock = { value: 0 };
-        const water = new MeshStandardMaterial({ color: new Color(color), roughness: .12, metalness: 0, envMapIntensity: 1.15 });
+        const water = new MeshStandardMaterial({ color: new Color(color), roughness: .12, metalness: 0, envMapIntensity: level === undefined ? 1.15 : .7 });
         water.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
             shader.uniforms.seaTime = clock;
             shader.uniforms.seaSwell = { value: rough ? 1.7 : calm ? .3 : .85 };
+            Object.assign(shader.uniforms, { seaMirrorMap: mirror.map, seaMirrorMatrix: mirror.matrix, seaMirrorMode: mirror.mode, seaLevel: { value: level ?? 0 } });
             shader.uniforms.seaDetail = { value: detailTexture() };
             shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\n${WAVES}`)
                 .replace('#include <begin_vertex>', `#include <begin_vertex>
                     vSea = (modelMatrix * vec4(position, 1.)).xyz;
                     ${heave ? 'transformed.z += seaWaves(vSea.xz, 7.).x * seaSwell * 1.5;' : ''}`);
-            shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n${shore ? '#define SEA_SHORE' : ''}\nuniform sampler2D seaDetail;\n${WAVES}`)
-                .replace('#include <color_fragment>', `#include <color_fragment>\n${COLOUR}`)
+            shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n${shore ? '#define SEA_SHORE' : ''}\n${level === undefined ? '' : '#define SEA_MIRROR'}\nuniform sampler2D seaDetail, seaMirrorMap;\nuniform mat4 seaMirrorMatrix;\nuniform float seaMirrorMode, seaLevel;\n${WAVES}`)
+                .replace('#include <color_fragment>', `#include <color_fragment>\n#ifdef SEA_MIRROR\nif (seaMirrorMode > 1.5) discard;\n#endif\n${COLOUR}`)
+                .replace('#include <opaque_fragment>', SHOWN)
                 .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor + smoothstep(40., 900., seaAway) * .26, .9, clamp(seaFoam, 0., 1.));')
                 .replace('#include <normal_fragment_maps>', NORMAL);
         };
-        water.customProgramCacheKey = () => `sea-${shore}-${heave}`;
+        water.customProgramCacheKey = () => `sea-${shore}-${heave}-${level !== undefined}`;
         return [water, clock];
-    }, [color, shore, rough, calm, heave]);
+    }, [color, shore, rough, calm, heave, level]);
     useEffect(() => () => material.dispose(), [material]);
     useFrame(({ clock }) => { time.value = clock.elapsedTime; });
     return material;
 }
 
 export function Sea({ x = 0, y, z, size, depth = size, ...water }: Water & { x?: number; y: number; z: number; size: number; depth?: number }) {
-    const material = useWater(water, true);
-    return (
+    const mirrors = useTier(s => s.tier) === 'ultra';
+    const material = useWater(water, true, mirrors ? y : undefined);
+    return <>
+        {mirrors && <Mirror y={y} />}
         <mesh position={[x, y, z]} rotation={[-Math.PI / 2, 0, 0]} material={material} receiveShadow>
             <planeGeometry args={[size, depth, 150, 150]} />
         </mesh>
-    );
+    </>;
 }

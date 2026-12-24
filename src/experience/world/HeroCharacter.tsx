@@ -1,10 +1,11 @@
-import { useMemo, useRef, type CSSProperties, type RefObject } from 'react';
+import { useEffect, useMemo, useRef, type CSSProperties, type RefObject } from 'react';
 import { Html } from '@react-three/drei';
 import type { Group } from 'three';
 import type { CastPlacement, CharacterDef } from '../types';
 import type { ClipName } from '../people/clips';
 import { Person } from '../people/Person';
 import { useExperience } from '../store';
+import { subjects } from '../look/subjects';
 import { softSprite } from './textures';
 
 export interface FigureMotion {
@@ -42,8 +43,16 @@ export function HeroCharacter({
     const speaking = focused || placement.pose === 'command';
     const clip = speaking ? SPEECH[seed % SPEECH.length] : placement.pose === 'think' ? 'think' : QUIET[seed % QUIET.length];
 
+    const body = rootRef ?? ownRoot;
+    useEffect(() => {
+        const group = body.current;
+        if (!group) return;
+        subjects.add(group);
+        return () => { subjects.delete(group); };
+    }, [body]);
+
     return (
-        <group ref={rootRef ?? ownRoot} name={def.id} position={placement.position} rotation={[0, placement.facing ?? 0, 0]} scale={scale}>
+        <group ref={body} name={def.id} position={placement.position} rotation={[0, placement.facing ?? 0, 0]} scale={scale}>
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]} renderOrder={1}>
                 <planeGeometry args={[2.5, 2.1]} />
                 <meshBasicMaterial map={softSprite()} color="#161521" transparent opacity={0.55} depthWrite={false} />
