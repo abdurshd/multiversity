@@ -574,7 +574,8 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'chosin-1950',
             next: 'chosin-battle',
             shots: [
-                { path: [[6, 10, -24], [3, 6.6, -33.1], [1.3, 5.9, -37.2]], lookPath: [[0, 4.9, -54], [-0.38, 4.1, -47.7]], duration: 13, fov: 48 },
+                { path: [[13, 3.6, -30], [9, 3.4, -38]], lookPath: [[-6, 3.6, -66], [-8, 3.4, -64]], duration: 12, fov: 50 },
+                { path: [[4.6, 5, -33], [2.6, 4.6, -37.4]], lookPath: [[-1, 4.2, -52], [-.4, 4, -47.4]], duration: 12, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'They were already there. Since 19 October, about two hundred thousand Chinese soldiers have crossed the Yalu at night, marching without lights and hiding in the forests by day. American air reconnaissance has seen almost nothing.', hold: 4.4 },

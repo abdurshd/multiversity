@@ -1,11 +1,15 @@
-import { useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Sea } from '../../look/Sea';
+import { Crowd, type Live, type Member } from '../../people/Crowd';
 import { Model } from '../Model';
-import { buildDestroyer } from '../ships';
+import { buildDestroyer, buildLandingCraft } from '../ships';
+import { Building } from '../Building';
+import { mason } from '../mason';
+import type { Courses } from '../masonry';
 import { Flag } from '../civilwar';
-import { brickTexture, groundNoise } from '../textures';
+import { groundNoise } from '../textures';
 import { Flyover } from './aircraft';
 import { PeriodFigure } from './figures';
 import { Batch, Block, DriftingSmoke, Grove, MountainChain, People, Ribbon, type Point } from './scenery';
@@ -26,48 +30,45 @@ function Ladder({ at, height = 6.7 }: { at: Point; height?: number }) {
     </group>;
 }
 
-function LadderCrew({ at, phase }: { at: Point; phase: number }) {
-    const ref = useRef<THREE.Group>(null);
-    useFrame(({ clock }) => {
-        if (!ref.current) return;
-        const height = 0.6 + (clock.elapsedTime * 0.46 + phase) % 4.6;
-        ref.current.position.y = height;
-        ref.current.position.z = -height * 0.17 + 0.37;
-        ref.current.rotation.z = Math.sin(height * 11) * 0.07;
-    });
-    return <group position={at}>
-        <group ref={ref}>
-            <Batch items={[
-                { at: [0, 0.91, 0], size: [0.56, 0.7, 0.41], color: '#677758' },
-                { at: [0, 1.42, 0], size: [0.37, 0.27, 0.37], color: '#565d47' },
-                { at: [0, 0.92, 0.29], size: [0.44, 0.6, 0.19], color: '#968360' },
-                { at: [-0.28, 1.05, -0.15], size: [0.19, 0.57, 0.31], color: '#677758', tilt: 0.48 },
-                { at: [0.27, 1.18, -0.17], size: [0.19, 0.51, 0.25], color: '#677758', tilt: -0.58 },
-                { at: [-0.13, 0.36, 0], size: [0.18, 0.49, 0.21], color: '#4b5144', tilt: -0.33 },
-                { at: [0.14, 0.46, -0.1], size: [0.18, 0.47, 0.21], color: '#4b5144', tilt: 0.44 },
-            ]} />
-        </group>
-    </group>;
+const RUNGS = [-11, -2.5, 6.5, 14];
+
+/** Marines going up the sea wall, two to a ladder. */
+function LadderCrew() {
+    const members = useMemo(() => RUNGS.flatMap((x, i) => [0, 1].map((k): Member => ({
+        kind: 'm1', position: [x, 0, -68.2], facing: Math.PI, size: 1, tint: k ? '#6c7753' : '#7b8654', clip: 'walk', phase: i * 1.3 + k * .6,
+    }))), []);
+    const drive = useCallback((live: Live[], time: number) => live.forEach((p, n) => {
+        const high = (time * .46 + (n >> 1) * 1.23 + (n % 2) * 2.7) % 5.4;
+        p.y = .1 + high;
+        p.z = -68.2 - high * .18;
+        p.rate = .7;
+    }), []);
+    return <Crowd members={members} metre={1.08} drive={drive} />;
 }
 
+/** Rough granite blocks, dark and weedy where the tide stands. */
+const GRANITE: Courses = { mortar: '#5d584c', course: .62, long: 1.8, flemish: false, vary: .55, joint: .07 };
+const buildSeaWall = (stone: string, weed: string, cap: string) => {
+    const m = mason(15);
+    m.wall([251, 3.5, 2.6], [0, 3.4, 0], stone); m.wall([251.4, 1.8, 2.9], [0, .8, 0], weed);
+    for (let i = 0; i < 26; i++) m.wall([1.3, 5, .5], [(i - 12.5) * 9.7 + 2, 2.5, 1.45], stone);
+    for (let i = 0; i < 84; i++) m.box([2.94, .42, 3], [(i - 41.5) * 2.99, 5.32, .1], i % 3 ? cap : '#a39c89');
+    return m.done();
+};
+const seaWall = () => buildSeaWall('#a59b85', '#5c5f4a', '#b3ab97'), winterWall = () => buildSeaWall('#8f938e', '#565d58', '#c3c9c8');
+
 export function HarborFront({ landing = false, cold = false, at = [0, 0, 0] }: { landing?: boolean; cold?: boolean; at?: Point }) {
-    const brick = brickTexture('#b3aa90', '#746f61', [24, 3], 25);
     const quay = cold ? '#858b85' : '#a29a85';
     return <group position={at}>
         <Block at={[0, 2.5, -100]} size={[252, 5, 58]} color={quay} />
-        <Block at={[0, 2.55, -72]} size={[251, 5.2, 2.6]} color="#b0a792" texture={brick} />
-        <Block at={[0, 1.32, -70.64]} size={[252, 1.5, 0.21]} color="#77766a" texture={brick} />
-        <Block at={[0, 5.16, -70.52]} size={[253, 0.42, 1.51]} color={cold ? '#b0b6b3' : '#aaa18d'} />
-        <Batch items={Array.from({ length: 36 }, (_, i) => ({
-            at: [(i - 17.5) * 6.7, 2.95, -70.47], size: [0.52, 4.3, 0.53], color: i % 2 ? '#9b917b' : '#908572',
-        }))} />
+        <Building build={cold ? winterWall : seaWall} at={[0, 0, -72]} courses={GRANITE} />
         <Batch items={Array.from({ length: 22 }, (_, i) => ({
             at: [(i - 10.5) * 10, 5.55, -70.83], size: [0.49, 0.63, 0.49], color: '#4b4740',
         }))} />
-        {landing && [-11, -2.5, 6.5, 14].map((x, i) => <group key={x}>
-            <Ladder at={[x, 0.1, -68.65]} />
-            <LadderCrew at={[x, 0.1, -68.64]} phase={i * 1.23} />
-        </group>)}
+        {landing && <>
+            {RUNGS.map(x => <Ladder key={x} at={[x, 0.1, -68.65]} />)}
+            <LadderCrew />
+        </>}
         <Town />
     </group>;
 }
@@ -139,21 +140,7 @@ export function RampBoat({ at, turn = 0, run = 0, phase = 0 }: { at: Point; turn
     });
     return <group position={at} rotation={[0, turn, 0]}>
         <group ref={boat}>
-            <Block at={[0, 0.55, 0.45]} size={[4.85, 1.35, 11.4]} color="#546261" />
-            <Block at={[0, 0.81, 0.7]} size={[4.27, 0.18, 10.7]} color="#829088" />
-            <Block at={[0, 0.42, -5.53]} size={[4.2, 0.21, 4.3]} color="#6c7973" />
-            <Batch items={Array.from({ length: 8 }, (_, i) => ({
-                at: [0, 0.56, -7.4 + i * 0.48], size: [3.95, 0.055, 0.14], color: '#909990',
-            }))} />
-            <Batch shadow items={[-1, 1].flatMap(side => [
-                { at: [2.38 * side, 1.45, 0.3], size: [0.43, 1.5, 10.8], color: '#697874' },
-                { at: [2.38 * side, 2.18, 0.3], size: [0.54, 0.16, 11], color: '#98a096' },
-                { at: [1.83 * side, 1.03, -3.9], size: [0.14, 0.33, 2.99], color: '#514f44' },
-            ])} />
-            <Block at={[1.06, 2.36, 3.71]} size={[1.69, 1.54, 2.17]} color="#66746f" />
-            <Block at={[1.06, 2.7, 2.6]} size={[1.35, 0.54, 0.08]} color="#3d4d4d" />
-            <Block at={[1.06, 3.16, 3.71]} size={[1.84, 0.17, 2.31]} color="#919b8d" />
-            <Block at={[1.73, 3.85, 4.2]} size={[0.11, 1.6, 0.12]} color="#5d695e" />
+            <Model build={buildLandingCraft} position={[0, .4, 0]} rotation={[0, Math.PI, 0]} scale={1.3} roughness={.82} />
             {run > 0 && <group ref={wake} position={[0, 0, 0]}>
                 <Batch items={[-1, 1].flatMap(side => Array.from({ length: 9 }, (_, i) => ({
                     at: [side * (1.85 + i * 0.35), 0.035, 3.05 + i * 1.91], size: [1.14 + i * 0.13, 0.026, 1.85], turn: side * 0.32, color: ['#849e95', '#9fb1a5', '#748f87'][i % 3],

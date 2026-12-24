@@ -220,14 +220,15 @@ function Autobahn({ through }: { through: boolean }) {
             {/* the board across both carriageways */}
             <InstancedBoxes shadow items={[b(-19.6, 6, -70, .5, 12, .5, '#4a4d45'), b(19.6, 6, -70, .5, 12, .5, '#4a4d45'), b(0, 11.4, -70, 40, .35, .35, '#4a4d45'), b(0, 9, -70, 40, .35, .35, '#4a4d45'), b(0, 10.2, -69.9, 25, 3, .2, '#2f3a2e'), b(0, 11.6, -69.8, 25, .16, .1, '#ded8c4'), b(0, 8.8, -69.8, 25, .16, .1, '#ded8c4')]} />
             <TextPlate text="KONTROLLPUNKT · КПП" at={[0, 10.2, -69.7]} width={22} height={2.4} color="#f0ece2" />
-            <TextPlate text="BERLIN 160 km" at={[-23, 5.4, -20]} width={8} height={1.8} color="#f0ece2" background="#2b4a7a" />
+            <TextPlate text="HELMSTEDT · MARIENBORN" at={[0, 10.2, -70.1]} width={22} height={2.4} color="#f0ece2" rotation={[0, Math.PI, 0]} />
+            <TextPlate text="BERLIN" at={[-23, 5.4, -20]} width={8} height={1.8} color="#f0ece2" background="#2b4a7a" />
             <InstancedBoxes shadow items={[b(-26.4, 2.8, -20.1, .3, 5.6, .3, '#8b8d87'), b(-19.6, 2.8, -20.1, .3, 5.6, .3, '#8b8d87')]} />
             <SovietTank at={[through ? -36 : -13, 0, through ? -52 : -78]} heading={through ? .9 : .1} />
             <SovietTank at={[through ? 39 : 13, 0, through ? -48 : -80]} heading={through ? -.9 : -.1} />
             {through && <SovietTank at={[44, 0, -68]} heading={-1.2} />}
             {through ? <>
                 {Array.from({ length: 6 }, (_, i) => <Truck key={i} at={[i % 2 ? 7 : 14, 0, 62 - i * 14]} heading={Math.PI} drive={{ speed: 9, span: 130 }} />)}
-                <Crowd spots={[{ at: [-6, 0, -34], count: 9, spread: 9, facing: 1.4 }, { at: [21, 0, -26], count: 7, spread: 6, facing: -1.3 }]} palette={['#5b6040', '#646746']} seed={14} troops />
+                <Crowd spots={[{ at: [-6, 0, -34], count: 9, spread: 9, facing: 1.4 }, { at: [31, 0, -40], count: 7, spread: 6, facing: -1.3 }]} palette={['#5b6040', '#646746']} seed={14} troops />
             </> : <>
                 {Array.from({ length: 6 }, (_, i) => <Truck key={i} at={[i % 2 ? 7 : 14, 0, 56 + i * 9]} heading={Math.PI} />)}
             </>}
@@ -523,7 +524,7 @@ export function Reykjavik1986() {
             {/* the drive and the forecourt in front of the steps */}
             <Surface at={[-14, .075, -14]} size={[34, 13]} kind="gravel" tile={8} softEdge />
             <Surface at={[-29, .07, 16]} size={[19, 66]} kind="gravel" tile={8} softEdge />
-            <Surface at={[-1, .08, 4]} size={[7, 40]} kind="setts" tile={6} />
+            <Surface at={[-1, .08, 13]} size={[7, 60]} kind="setts" tile={6} />
             <Model build={seaWall} position={[0, 0, -56]} scale={2.3} roughness={.92} metalness={0} grain="none" />
             <Model build={headland} position={[58, 0, -48]} rotation={[0, .5, 0]} scale={2.1} roughness={.92} metalness={0} grain="none" />
             <Model build={headland} position={[-70, 0, -47]} rotation={[0, -.4, 0]} scale={2.1} roughness={.92} metalness={0} grain="none" />

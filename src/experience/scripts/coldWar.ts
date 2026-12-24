@@ -329,8 +329,8 @@ export const coldWarScript: ExperienceScript = {
             environment: 'berlin-1948',
             next: 'cuba-intro',
             shots: [
-                { path: [[24, 7, 20], [19, 5.2, -6]], lookPath: [[8, 4, -40], [7, 5, -58]], duration: 12, fov: 52 },
-                { path: [[-9, 4.6, -92], [-3, 6.2, -84]], lookPath: [[9, 5, -50], [11, 4.4, -44]], duration: 11, fov: 50 },
+                { path: [[27, 9, 22], [21, 6.4, -6]], lookPath: [[8, 4, -40], [7, 5, -58]], duration: 12, fov: 52 },
+                { path: [[-1, 3.8, -102], [1, 4.6, -92]], lookPath: [[11, 3.6, -66], [11, 4.2, -60]], duration: 11, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Soviet tanks pull back. Stalin is not ready to fight America, which still has the only atomic bomb. The trucks roll into West Berlin, and the blockade collapses.', hold: 4.4 },
@@ -478,8 +478,8 @@ export const coldWarScript: ExperienceScript = {
             next: 'ending',
             cast: [{ id: 'castro', position: [6, 0, -10], facing: -0.3, pose: 'command' }],
             shots: [
-                { path: [[17, 5.6, 9], [11, 4.6, 0]], lookPath: [[-2, 15, -56], [2, 10, -40]], duration: 12, fov: 50 },
-                { path: [[-27, 4.4, -28], [-24, 5, -38]], lookPath: [[-15, 15, -60], [-16, 23, -60]], duration: 11, fov: 54 },
+                { path: [[21, 5.4, 18], [15, 4.4, 8]], lookPath: [[2, 9, -40], [3, 8, -36]], duration: 12, fov: 50 },
+                { path: [[10, 4, -27], [6, 4.6, -38]], lookPath: [[-13, 12, -60], [-15, 19, -60]], duration: 11, fov: 54 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The missiles become operational at the end of October. Castro announces that Cuba is now protected by the nuclear umbrella of the Soviet Union.', hold: 4.4 },
