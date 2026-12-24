@@ -25,6 +25,14 @@ export interface Unit {
     /** Time since death for the fall animation. */
     deadT: number;
     bobPhase: number;
+    /** When the last blow or bullet struck, for the recoil. */
+    lastHit: number;
+    /** Which part of the army the commander moves with one click; -1 stays with its guns. */
+    company: number;
+    /** Where the commander sent this file. */
+    order?: { x: number; z: number; hold: boolean };
+    /** Sent somewhere by the commander: out of its prepared cover, and able to strike a flank. */
+    moved?: boolean;
 }
 
 export interface Projectile {
@@ -36,7 +44,12 @@ export interface Projectile {
 
 export interface Impact {
     x: number; z: number; t: number; big: boolean;
+    /** Already drawn. */
+    seen?: boolean;
 }
+
+/** Left wing, centre, right wing, horse on the left (or the tanks), horse on the right. */
+export const COMPANIES = 5;
 
 // ─── Commander abilities (player-triggered, real time) ─────────────────────
 export type AbilityId = 'rally' | 'strike' | 'charge';
@@ -78,7 +91,9 @@ export interface BattleState {
     routTimer: number;
     abilities: Record<AbilityId, AbilityState>;
     /** Musket/cannon smoke puffs (musket era). */
-    smoke: { x: number; z: number; dx: number; dz: number; t: number }[];
+    smoke: { x: number; z: number; dx: number; dz: number; t: number; seen?: boolean }[];
+    /** Companies on their way to a place the commander clicked. */
+    marches: ({ x: number; z: number; t: number } | null)[];
     /** Last strike target, for the impact marker. */
     strikeTarget: { x: number; z: number; t: number } | null;
     /** Running counts of shots, heavy impacts and melee hits (the sound layer reads the deltas). */
@@ -177,6 +192,8 @@ function spawnArmy(
             lastAttack: -Infinity,
             deadT: 0,
             bobPhase: rnd() * Math.PI * 2,
+            lastHit: -Infinity,
+            company: type === 'archer' ? -1 : mounted ? lane < 0 ? 3 : 4 : type === 'cavalry' ? 3 : wing + 1,
         });
     }
 }
@@ -220,7 +237,39 @@ export function createBattle(config: BattleConfig, deployment = config.deploymen
         strikeTarget: null,
         fx: { shots: 0, booms: 0, hits: 0 },
         smoke: [],
+        marches: new Array(COMPANIES).fill(null),
     };
+}
+
+/** The middle of each of the player's companies that still stands, for picking and for the arrow on the ground. */
+export function companies(state: BattleState, out: { x: number; z: number; count: number }[]) {
+    for (let i = 0; i < COMPANIES; i++) Object.assign(out[i] ??= { x: 0, z: 0, count: 0 }, { x: 0, z: 0, count: 0 });
+    for (const u of state.units) {
+        if (u.side !== 'player' || u.company < 0 || u.state === 'dead' || u.state === 'rout') continue;
+        const c = out[u.company];
+        c.x += u.x; c.z += u.z; c.count++;
+    }
+    for (const c of out) if (c.count) { c.x /= c.count; c.z /= c.count; }
+    return out;
+}
+
+/** Send one company to a place on the field. It marches there, then holds or fights on from there. */
+export function commandCompany(state: BattleState, company: number, x: number, z: number): boolean {
+    if (state.outcome) return false;
+    const { x: cx, z: cz, count } = companies(state, [])[company] ?? { x: 0, z: 0, count: 0 };
+    if (!count) return false;
+    const men = state.units.filter((u) => u.side === 'player' && u.company === company && u.state !== 'dead' && u.state !== 'rout');
+    const reach = Math.max(...men.map((u) => Math.hypot(u.x - cx, u.z - cz)), 1);
+    const close = Math.min(1, (company === 3 && state.config.era === 'ww2' ? 13 : 10) / reach);
+    for (const u of men) {
+        u.order = { x: x + (u.x - cx) * close, z: z + (u.z - cz) * close, hold: !!u.post || !!u.order?.hold };
+        u.moved = true;
+        u.post = undefined;
+        u.waypoint = undefined;
+        u.target = -1;
+    }
+    state.marches[company] = { x, z, t: 0 };
+    return true;
 }
 
 /** Fire a commander ability. Returns false if it is still cooling down. */
@@ -301,6 +350,8 @@ export function applyModifier(state: BattleState, mod: BattleModifier) {
                 lastAttack: -Infinity,
                 deadT: 0,
                 bobPhase: rnd() * Math.PI * 2,
+                lastHit: -Infinity,
+                company: sign < 0 || state.config.era === 'ww2' ? 3 : 4,
             });
         }
     }
@@ -380,6 +431,12 @@ export function tick(state: BattleState, dt: number) {
         state.strikeTarget.t += dt;
         if (state.strikeTarget.t > 4) state.strikeTarget = null;
     }
+    for (let i = 0; i < state.marches.length; i++) {
+        const m = state.marches[i];
+        if (!m) continue;
+        m.t += dt;
+        if (m.t > 1.5 && !units.some((u) => u.company === i && u.side === 'player' && u.order && u.state !== 'dead' && u.state !== 'rout')) state.marches[i] = null;
+    }
     const rallying = state.abilities.rally.active > 0;
     const charging = state.abilities.charge.active > 0;
     // in the musket era the charge is a bayonet charge: the line infantry surges too
@@ -402,6 +459,8 @@ export function tick(state: BattleState, dt: number) {
         }
         u.cooldown -= dt;
 
+        // men on the march look again for the nearest enemy, not the one they left behind
+        if (u.order && (state.time + u.bobPhase) % 0.5 < dt) u.target = -1;
         // (re)acquire target
         let t = u.target >= 0 ? units[u.target] : undefined;
         if (!t || t.state === 'dead' || t.state === 'rout') {
@@ -418,7 +477,7 @@ export function tick(state: BattleState, dt: number) {
             u.target = best;
             t = best >= 0 ? units[best] : undefined;
         }
-        if (!t) { u.state = 'advance'; continue; }
+        if (!t) { u.state = state.outcome ? 'hold' : 'advance'; continue; }
 
         const dx = t.x - u.x;
         const dz = t.z - u.z;
@@ -431,6 +490,18 @@ export function tick(state: BattleState, dt: number) {
         const anchor = forms?.[u.side];
         const route = anchor?.route;
         const waypoint = u.waypoint === undefined ? undefined : route?.[u.waypoint];
+
+        if (u.order) {
+            const { x, z, hold } = u.order, ox = x - u.x, oz = z - u.z;
+            // the march goes on past distant enemies; only contact stops it, unless the way leads out of the melee
+            if (dist > (armour && u.type === 'cavalry' ? 8 : 3.2) || dx * ox + dz * oz < 0) {
+                u.state = 'advance';
+                if (!moveToward(u, x, z, u.speed * (surge ? (u.type === 'cavalry' ? 2 : 1.6) : 1.2) * dt)) continue;
+                u.order = undefined;
+                if (hold) u.post = { x, z };
+                continue;
+            }
+        }
 
         if (dist <= range && (!waypoint || dist < 4)) {
             u.state = 'fight';
@@ -450,7 +521,9 @@ export function tick(state: BattleState, dt: number) {
                 // modern infantry going over the top move in rushes behind the barrage: harder to hit
                 const rushing = modern && charging && t.type === 'infantry' ? 1.25 : 1;
                 const shoots = u.type === 'archer' || (musket && u.type === 'infantry') || (armour && u.type === 'cavalry');
-                const inCover = t.post && (t.x - t.post.x) ** 2 + (t.z - t.post.z) ** 2 < 9;
+                // a company led round the side strikes men who are looking the other way
+                if (u.moved && u.side === 'player' && Math.sin(t.heading) * dx + Math.cos(t.heading) * dz > dist * 0.2) dmg *= 1.3;
+                const inCover = !t.moved && t.post && (t.x - t.post.x) ** 2 + (t.z - t.post.z) ** 2 < 9;
                 const cover = inCover && shoots && dist > 6 ? forms?.[t.side].cover ?? 1 : 1;
                 const defenseMult = t.side === 'player' ? state.playerDefenseMult * (rallying ? 1.2 : 1) * rushing : 1;
                 if (shoots && musket && dist > 6 && state.smoke.length < 220) {
@@ -470,6 +543,7 @@ export function tick(state: BattleState, dt: number) {
                     });
                 }
                 if (!(shoots && dist > 6)) state.fx.hits += 1;
+                t.lastHit = state.time;
                 t.hp -= dmg / (cover * defenseMult);
                 if (t.hp <= 0 && t.state !== 'dead') {
                     t.state = 'dead';
@@ -583,6 +657,13 @@ export function tick(state: BattleState, dt: number) {
         if (!state.outcome && state.time > 150) {
             state.resolution = 'timeLimit';
             state.outcome = pm >= em ? 'pyrrhic' : 'defeat';
+            // the weaker army leaves the field
+            for (const u of units) {
+                if (u.side === (pm >= em ? 'player' : 'enemy') || u.state === 'dead') continue;
+                const [x, z] = forms?.[u.side].at ?? [0, u.side === 'player' ? 45 : -42];
+                u.heading = Math.hypot(x - u.x, z - u.z) > 6 ? Math.atan2(x - u.x, z - u.z) : u.heading + Math.PI;
+                u.state = 'rout';
+            }
         }
     }
 }

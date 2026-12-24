@@ -4,6 +4,7 @@ import { AnimationMixer, LoopOnce, LoopRepeat, MathUtils, Quaternion, Vector3, t
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { useFigure } from './models';
 import { boneName, type ClipName } from './clips';
+import { walker } from '../walk/walkState';
 
 export interface Gait {
     /** Scene units a second. */
@@ -69,7 +70,11 @@ export function Person({ model, metre = 1, size = 1, clip = 'idle', phase = 0, g
             (head.userData.posed ??= new Quaternion()).copy(head.quaternion);
             head.updateWorldMatrix(true, false);
             body.scene.getWorldQuaternion(inverse).invert();
-            aim.setFromMatrixPosition(camera.matrixWorld).sub(from.setFromMatrixPosition(head.matrixWorld)).applyQuaternion(inverse);
+            from.setFromMatrixPosition(head.matrixWorld);
+            // on a street they look at the player who comes up to them, elsewhere at the viewer
+            if (walker.active && Math.hypot(walker.position.x - from.x, walker.position.z - from.z) < 16) aim.set(walker.position.x, from.y, walker.position.z);
+            else aim.setFromMatrixPosition(camera.matrixWorld);
+            aim.sub(from).applyQuaternion(inverse);
             const yaw = Math.atan2(aim.x, aim.z), pitch = -Math.atan2(aim.y, Math.hypot(aim.x, aim.z));
             const seen = Math.abs(yaw) < 1.25;
             const k = 1 - Math.exp(-dt * 3);

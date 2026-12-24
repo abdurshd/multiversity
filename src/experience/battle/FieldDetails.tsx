@@ -215,21 +215,6 @@ function Salvos({ sim }: { sim: BattleState }) {
             return;
         }
         let n = 0, m = 0;
-        for (const impact of sim.impacts) {
-            if (!impact.big) continue;
-            for(let i=0;i<10 && n<120;i++) {
-                const a = impact.t, r = a * (3 + i * .58);
-                const x = impact.x + Math.cos(i * 2.4) * r, z = impact.z + Math.sin(i * 2.4) * r;
-                const y = .2 + (field.elevation?.(x,z) ?? 0) + a * (9 + i * 1.35 - 13 * a);
-                if (y < 0) continue;
-                helper.position.set(x,y,z);
-                helper.rotation.set(a * 4,i,.8 * Math.cos(i));
-                helper.scale.set(.36, 1.25, .41);
-                helper.updateMatrix();
-                lines.setMatrixAt(n,helper.matrix);
-                lines.setColorAt(n++,glow.set(i % 3 ? '#493129' : '#b8996a'));
-            }
-        }
         // Thin instanced streaks and drifting smoke above the distant lines.
         for (let i = 0; i < 18; i++) {
             const f = (t * (modern ? 1.58 : .39) + i * .37) % 1;

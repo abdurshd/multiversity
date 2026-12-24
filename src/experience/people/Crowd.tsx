@@ -7,6 +7,7 @@ import {
 import { softSprite } from '../world/textures';
 import { bakeFigure, useFigures, type Bake, type Figure } from './models';
 import type { ClipName } from './clips';
+import { walker } from '../walk/walkState';
 import { useTier, type Tier } from '../look/tier';
 
 export interface Member {
@@ -158,6 +159,42 @@ function lives(members: Member[]): Live[] {
     }));
 }
 
+/** Motions that leave a person free to step aside or to look round. */
+const FREE = new Set<ClipName>(['idle', 'breathe', 'look', 'wait', 'talk', 'talk2', 'listen', 'nod', 'think', 'walk', 'stroll', 'argue', 'cheer', 'clap']);
+const GOING = new Set<ClipName>(['walk', 'stroll']);
+const player = new Vector3();
+
+/** People make way for the player and turn towards him as he comes near. Writes [aside x, aside z, turn] for each; false when nobody stirs. */
+function makeWay(state: Live[], ways: Float32Array, metre: number, dt: number) {
+    let stirred = false;
+    const k = 1 - Math.exp(-dt * 6), slow = 1 - Math.exp(-dt * 3.2);
+    for (let i = 0; i < state.length; i++) {
+        const l = state[i], a = i * 3;
+        let x = 0, z = 0, turned = 0;
+        if (walker.active && !l.hidden && FREE.has(l.clip)) {
+            const dx = l.x - player.x, dz = l.z - player.z, gap = Math.hypot(dx, dz) / metre;
+            if (gap < 3.4 && Math.abs(l.y - player.y) < metre * 2) {
+                const room = 1.05;
+                if (gap < room) {
+                    const push = (room - gap) * metre / Math.max(.05, gap * metre);
+                    x = dx * push; z = dz * push;
+                }
+                if (!GOING.has(l.clip)) {
+                    const off = Math.atan2(-dx, -dz) - l.facing, near = Math.atan2(Math.sin(off), Math.cos(off));
+                    if (Math.abs(near) < 2.3) turned = Math.max(-1.1, Math.min(1.1, near)) * Math.min(1, (3.4 - gap) * .8);
+                }
+            }
+        }
+        if (!x && !z && !turned && !ways[a] && !ways[a + 1] && !ways[a + 2]) continue;
+        ways[a] += (x - ways[a]) * k;
+        ways[a + 1] += (z - ways[a + 1]) * k;
+        ways[a + 2] += (turned - ways[a + 2]) * slow;
+        if (Math.abs(ways[a]) + Math.abs(ways[a + 1]) + Math.abs(ways[a + 2]) < .002 && !turned) ways[a] = ways[a + 1] = ways[a + 2] = 0;
+        stirred = true;
+    }
+    return stirred;
+}
+
 /** People drawn by the hundred: skinned on the graphics card, in at most three draw calls for each kind. */
 export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, shadow = true, live: shared }: {
     members: Member[];
@@ -212,6 +249,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
     }, [members.length]);
     useEffect(() => () => { feet.geometry.dispose(); (feet.material as MeshBasicMaterial).dispose(); feet.dispose(); }, [feet]);
     const tick = useRef(0);
+    const ways = useMemo(() => new Float32Array(members.length * 3), [members.length]);
     useEffect(() => { tick.current = 0; }, [squads, shadow, detail, fine]);
 
     useFrame(({ camera, clock: c }, delta) => {
@@ -219,7 +257,13 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
         clock.value = now;
         drive?.(state, now, frozen ? 0 : delta);
         // standing crowds only need sorting by distance now and then
-        if (!drive && tick.current++ % 20) return;
+        const home = squads[0]?.parts[0].mesh.parent;
+        let stirred = false;
+        if (home && !frozen && (walker.active || ways.some(Boolean))) {
+            player.copy(walker.position).applyMatrix4(world.copy(home.matrixWorld).invert());
+            stirred = makeWay(state, ways, metre, Math.min(delta, .1));
+        }
+        if (!drive && !stirred && tick.current++ % 20) return;
         let steps = 0;
         for (const { bake, ids, parts } of squads) {
             const parent = parts[0].mesh.parent;
@@ -230,12 +274,12 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
             for (const i of ids) {
                 const l = state[i];
                 if (l.hidden) continue;
-                at.set(l.x, l.y, l.z);
+                at.set(l.x + ways[i * 3], l.y, l.z + ways[i * 3 + 1]);
                 const away = at.distanceTo(eye) / metre;
                 const level = away < Math.min(fine, detail) ? 0 : away < detail ? 1 : 2;
                 const part = parts[level];
                 const slot = count[level]++;
-                turn.setFromEuler(angles.set(l.pitch, l.facing, 0));
+                turn.setFromEuler(angles.set(l.pitch, l.facing + ways[i * 3 + 2], 0));
                 matrix.compose(at, turn, scale.setScalar(l.size * metre));
                 part.mesh.setMatrixAt(slot, matrix);
                 if (!l.pitch) {

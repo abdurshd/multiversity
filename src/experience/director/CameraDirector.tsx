@@ -12,8 +12,10 @@ import { useBattleHud } from '../battle/battleSim';
 import { fieldFov, fieldShot } from './fieldShot';
 import { battleDeployment } from '../battle/deployment';
 import { walkShot } from './walkShot';
+import { shake } from './shake';
 import { walker } from '../walk/walkState';
 
+const UPWARD = new THREE.Vector3(0, 1, 0);
 const v = (a: Vec3) => new THREE.Vector3(a[0], a[1], a[2]);
 
 
@@ -121,6 +123,9 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const arrivalTime = useRef(0);
     const focusId = useExperience((s) => s.focusId);
     const followTarget = useRef(new THREE.Vector3());
+    const dragging = useRef(false);
+    /** Seconds since the player last turned the view by hand. */
+    const handsOff = useRef(9);
     const field = beat?.kind === 'battle' ? battleDeployment(beat) : null;
     const interior = beat && (beat.kind === 'explore' || beat.kind === 'choice')
         && (interiorEnvironments.has(beat.environment) || interiorBeats.has(beat.id));
@@ -330,6 +335,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 p.y = floor;
                 controls.update();
             }
+            if (!reduced) shake(camera, dt);
             return;
         }
         if (controls && field && !useBattleHud.getState().manualView && !aiming) {
@@ -346,24 +352,26 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             controls.target.lerp(frame.target, alpha);
             const surge = sim.abilities.charge.active > 0;
             const volley = sim.units.some(u => sim.time - u.lastAttack < .2);
-            const push = reduced || choosing ? 0 : surge ? .17 : volley ? .1 : 0;
+            // the lens closes in while a line gives way, and leans towards a company on the march
+            const breaking = sim.routTimer > 0 && !sim.outcome;
+            const push = reduced || choosing ? 0 : breaking ? .3 : sim.outcome ? .2 : surge ? .17 : volley ? .1 : 0;
             shotPosition.current.copy(frame.position).lerp(frame.target, push);
+            const march = reduced || choosing ? undefined : sim.marches.find(m => m && m.t < 3.2);
+            if (march) {
+                const lean = Math.sin(march.t / 3.2 * Math.PI) * .3;
+                followTarget.current.set(march.x, field.elevation?.(march.x, march.z) ?? 0, march.z).sub(frame.target).multiplyScalar(lean);
+                shotPosition.current.add(followTarget.current);
+                controls.target.addScaledVector(followTarget.current, alpha);
+            }
             const descentAt = useBattleHud.getState().descentAt;
             if (briefing && descentAt && !reduced) {
                 const remaining = 1 - ease(THREE.MathUtils.clamp((performance.now() - descentAt - 540) / 1400, 0, 1));
                 shotPosition.current.lerp(frame.target, remaining * .72);
                 shotPosition.current.y += remaining * 226;
             }
-            if (!reduced && !choosing) {
-                const burst = sim.impacts.find(i => i.big && i.t < .36);
-                if (burst) {
-                    const kick = (1 - burst.t / .36) * 1.25;
-                    shotPosition.current.y += Math.sin(burst.t * 53) * kick;
-                    shotPosition.current.x += Math.cos(burst.t * 61) * kick;
-                }
-            }
             camera.position.lerp(shotPosition.current, alpha);
             controls.update();
+            if (!reduced) shake(camera, dt);
             return;
         }
         if (controls && walker.active && beat?.kind === 'explore' && overview && 'start' in overview) {
@@ -397,6 +405,25 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 return;
             }
             const open = activeHotspotId && beat.hotspots.find((item) => item.id === activeHotspotId);
+            // It swings round behind the walker's shoulder, unless the player holds the view or walks towards the lens.
+            handsOff.current = dragging.current ? 0 : handsOff.current + dt;
+            if (!open && !interior && !reduced && walker.pace > .5 && handsOff.current > 1.6) {
+                const back = shotPosition.current.copy(camera.position).sub(controls.target);
+                let off = walker.heading + Math.PI - Math.atan2(back.x, back.z);
+                off = Math.atan2(Math.sin(off), Math.cos(off));
+                if (Math.abs(off) < 2.4) {
+                    back.applyAxisAngle(UPWARD, off * (1 - Math.exp(-dt * .55 * walker.pace)));
+                    camera.position.copy(controls.target).add(back);
+                }
+            }
+            if (!reduced) {
+                // a longer lens at rest, a wider one at a run
+                const lens = overview.fov + Math.max(0, walker.pace - 1) * 9;
+                if (Math.abs(camera.fov - lens) > .05) {
+                    camera.fov = THREE.MathUtils.lerp(camera.fov, lens, 1 - Math.exp(-dt * 3));
+                    camera.updateProjectionMatrix();
+                }
+            }
             if (open) wanted.lerp(v(open.position).setY(open.position[1] + 4), 0.5);
             const step = wanted.sub(controls.target).multiplyScalar(1 - Math.exp(-dt * 6));
             controls.target.add(step);
@@ -413,6 +440,35 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             && controls.target.distanceToSquared(destination.target) < 0.0025) transition.current = null;
         controls.update();
     });
+
+    // On a battlefield a click gives an order. Only a drag or the wheel takes the camera out of the director's hands.
+    const canvas = useThree((s) => s.gl.domElement);
+    const pressed = useRef(false);
+    useEffect(() => {
+        if (!field) return;
+        let travel = 0;
+        const take = () => {
+            const hud = useBattleHud.getState(), target = controlsRef.current?.target;
+            if (hud.manualView || hud.intro || !target) return;
+            const y = (field.elevation?.(target.x, target.z) ?? 0) + 2;
+            if (target.y < y && camera.position.y > y) target.lerp(camera.position, (y - target.y) / (camera.position.y - target.y));
+            useBattleHud.setState({ manualView: true });
+        };
+        const down = () => { travel = 0; };
+        const move = (event: PointerEvent) => {
+            if (!pressed.current) return;
+            travel += Math.hypot(event.movementX, event.movementY);
+            if (travel > 7) take();
+        };
+        canvas.addEventListener('pointerdown', down);
+        window.addEventListener('pointermove', move);
+        canvas.addEventListener('wheel', take, { passive: true });
+        return () => {
+            canvas.removeEventListener('pointerdown', down);
+            window.removeEventListener('pointermove', move);
+            canvas.removeEventListener('wheel', take);
+        };
+    }, [camera, canvas, field]);
 
     const interactive = !cinematic && phase !== 'loading' && phase !== 'ending';
     /** Outdoors the player may orbit all the way round; indoors the room's limits apply. */
@@ -431,16 +487,10 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                     camera.fov = overview.fov;
                     camera.updateProjectionMatrix();
                 }
-                const target = controlsRef.current?.target;
-                if (field && target && !useBattleHud.getState().manualView) {
-                    const y = (field.elevation?.(target.x,target.z) ?? 0) + 2;
-                    if (target.y < y && camera.position.y > y) {
-                        target.lerp(camera.position,(y-target.y)/(camera.position.y-target.y));
-                    }
-                }
-                if (field) useBattleHud.setState({ manualView: true });
-                else choiceOrbit.current = true;
+                if (field) pressed.current = true;
+                else choiceOrbit.current = dragging.current = true;
             }}
+            onEnd={() => { pressed.current = dragging.current = false; }}
             touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN }}
             rotateSpeed={portrait ? 0.65 : 1}
             enablePan={phase === 'battle'}
