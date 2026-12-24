@@ -23,7 +23,7 @@ export const townsfolk: Record<Period, string[]> = {
     modern: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-2', 'modern-man-3', 'modern-woman-4', 'modern-man-4', 'modern-woman-3', 'modern-man-7', 'modern-woman-6', 'modern-man-8'],
     clinic: ['nurse', 'doctor', 'medic', 'doctor-woman'],
     future: ['future-man', 'future-woman', 'modern-man-3', 'future-woman', 'modern-woman-2'],
-    mars: ['suited'],
+    mars: ['future-man', 'future-woman', 'modern-woman-2', 'modern-man-3'],
 };
 
 /** The people of a peaceful street, with a few children among them. */
@@ -50,7 +50,7 @@ export const soldiery: Record<Period, string[]> = {
     modern: ['police'],
     clinic: ['medic'],
     future: ['suited'],
-    mars: ['suited'],
+    mars: ['spacesuit-armed'],
 };
 
 export function periodOf(environment: EnvironmentId): Period {

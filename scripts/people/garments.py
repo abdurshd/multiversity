@@ -389,6 +389,21 @@ def headwear(kind, body):
         pass
     elif kind == 'hardhood':
         P.append(lathe(body, 'hat', [(1.4, .045), (1.24, .05), (1.22, .1), (.95, .165), (.45, .195), (.01, .2)], tilt=-.06, dy=.004))
+    elif kind == 'padded-cap':  # quilted winter cap: the fur flap turned up in front, the ear flaps hanging
+        P.append(lathe(body, 'hat', [(1.08, .04), (1.14, .07), (1.17, .11), (1.08, .155), (.7, .182), (.01, .188)]))
+        front = lambda ang, x, y, z, rad, h: (x, y * (1 + .05 * np.cos(ang)), z + .012 * np.cos(ang * 2))
+        P.append(lathe(body, 'fur', [(1.12, .044), (1.24, .05), (1.27, .085), (1.22, .118), (1.12, .122)], shape=front))
+        def ears(ang, x, y, z, rad, h):  # down over the ears and the neck, open at the face
+            shut = np.clip((.38 - np.cos(ang)) / .3, 0, 1)
+            return x, y, np.where(h < .05, .05 + (h - .05) * shut, z)
+        P.append(lathe(body, 'hat', [(1.13, .06), (1.2, .0), (1.22, -.05), (1.2, -.085), (1.12, -.085), (1.1, .0), (1.08, .05)], shape=ears))
+    elif kind == 'space-helmet':  # a round shell with a gilded visor, on a neck ring
+        P.append(lathe(body, 'hat', [(1.5, -.15), (1.78, -.1), (1.98, -.02), (2.0, .05), (1.82, .13), (1.35, .195), (.7, .226), (.01, .233)], dy=.006))
+        glass = lambda ang, x, y, z, rad, h: (np.sin(((ang + math.pi) % (2 * math.pi) - math.pi) * .44) * body.skull[0] * rad, -np.cos(((ang + math.pi) % (2 * math.pi) - math.pi) * .44) * body.skull[1] * rad, z)
+        P.append(lathe(body, 'visor', [(1.8, -.09), (1.93, -.075), (2.06, -.02), (2.08, .05), (1.95, .115), (1.74, .145)], shape=glass, dy=.004))
+        P.append(lathe(body, 'metal', [(1.45, -.175), (1.72, -.17), (1.74, -.14), (1.5, -.13)], dy=.008))
+        for side in (-1, 1):
+            P.append(box(Piece('metal'), (side * body.skull[0] * 1.98, body.skull_y + .02, body.eye + .02), (.014, .03, .03), {'Bip01 Head': 1.0}))
     return P
 
 

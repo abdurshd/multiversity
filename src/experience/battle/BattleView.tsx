@@ -563,7 +563,7 @@ function quickGun(paint: string) {
 /** Two or three gunners serve each piece. */
 function Gunners({ sim, spots }: { sim: BattleState; spots: [number, number, number][] }) {
     const { config } = sim;
-    const kind = config.era === undefined || config.era === 'medieval' ? 'timurid-man' : isModernEra(config) ? config.id === 'mars' ? 'suited' : HELMETS[config.player.helmet ?? 'm1']
+    const kind = config.era === undefined || config.era === 'medieval' ? 'timurid-man' : isModernEra(config) ? config.id === 'mars' ? 'spacesuit-armed' : HELMETS[config.player.helmet ?? 'm1']
         : ['antietam', 'gettysburg'].includes(config.id) ? 'civilwar' : 'colonial-worker';
     const crew = useMemo(() => spots.map(([x, z, facing], i): Member => (
         { kind, position: [x, 0, z], facing, clip: (['look', 'crouch', 'wait'] as const)[i % 3], tint: config.player.color, phase: i * 1.7 })), [spots, kind, config]);

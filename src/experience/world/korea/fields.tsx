@@ -246,8 +246,8 @@ export function Reservoir({ beat }: { beat: string }) {
         </>}
         {march && <>
             <PeriodFigure id="peng" at={[-0.4, 0.19, -47.4]} facing={0.19} gesture="signal" />
-            <People at={[-6.4, 0.18, -47]} count={34} seed={22} winter only="greatcoat-1917" spread={5} speed={1.5} metre={2.1} />
-            <People at={[8.6, 0.18, -45]} count={34} seed={29} winter only="greatcoat-1917" spread={6} speed={1.7} metre={2.1} />
+            <People at={[-6.4, 0.18, -47]} count={34} seed={22} winter only="pva" spread={5} speed={1.5} metre={2.1} />
+            <People at={[8.6, 0.18, -45]} count={34} seed={29} winter only="pva" spread={6} speed={1.7} metre={2.1} />
         </>}
         {north && <>
             <Flag position={[-1.2, 0.19, -79]} kind="un" height={10.8} size={1.5} />

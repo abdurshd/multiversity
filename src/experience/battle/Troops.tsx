@@ -22,7 +22,8 @@ interface Uniforms { foot: string[]; shooters: string[]; rider: string; horse: '
 function dress(config: BattleConfig, side: BattleSide): Uniforms {
     const army: ArmyConfig = config[side];
     const horse = side === 'player' ? 'horse' : 'horse-dark';
-    if (config.id === 'mars') return { foot: ['suited'], shooters: ['suited'], rider: 'suited', horse };
+    if (config.id === 'mars') return { foot: ['spacesuit-armed'], shooters: ['spacesuit-armed'], rider: 'spacesuit-armed', horse };
+    if (config.id === 'chosin' && side === 'enemy') return { foot: ['pva'], shooters: ['pva'], rider: 'pva', horse };
     if (config.id === 'sa' || config.id === 'odeon') {
         if (side === 'player') return { foot: ['police-armed'], shooters: ['police-armed', 'stahlhelm'], rider: 'police-armed', horse };
         // brown shirts and field caps, without badges

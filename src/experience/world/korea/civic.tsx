@@ -48,7 +48,7 @@ function TiledRoof({ w, d, h, y, color = roofTiles }: { w: number; d: number; h:
             const edge = Math.abs(z) / (d / 2);
             const tip = Math.abs(x) / (w / 2);
             const hip = Math.max(0, (tip - 0.65) / 0.35);
-            positions.setY(i, h * ((1 - edge) ** 1.5 * (1 - hip * 0.88) + tip ** 7 * edge * 0.3));
+            positions.setY(i, h * (Math.max(0, 1 - edge) ** 1.5 * (1 - hip * 0.88) + tip ** 7 * edge * 0.3));
             positions.setX(i, x * (0.91 + edge * 0.09));
         }
         g.computeVertexNormals();

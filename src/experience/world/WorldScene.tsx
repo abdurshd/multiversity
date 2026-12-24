@@ -101,7 +101,7 @@ const WeimarRoom = lazy(() => weimar().then(m => ({ default: m.WeimarRoom })));
 const future = () => import('./future');
 const Council3000 = lazy(() => import('./future/Council').then(m => ({ default: m.Council3000 })));
 const Earth2100 = lazy(() => future().then(m => ({ default: m.Earth2100 })));
-const Mars2150 = lazy(() => future().then(m => ({ default: m.Mars2150 })));
+const Mars2150 = lazy(() => import('./mars/Olympus').then(m => ({ default: m.Mars2150 })));
 const Space2200 = lazy(() => import('./future/Swarm').then(m => ({ default: m.Space2200 })));
 
 const helix = () => import('./helix');
@@ -535,6 +535,8 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
     const onFoot = useExperience(s => visiting || s.phase === 'explore');
     const env = ENV[environment];
     const sunAt = useMemo<[number, number, number]>(() => fighting ? [-116, 87, -75] : onFoot ? [env.sunPos[0]*1.3,env.sunPos[1],env.sunPos[2]*1.3] : env.sunPos, [fighting, onFoot, env]);
+    // a set may lower the sun for one moment of its story
+    const low = useSkyMood(state => state.mood?.sunAt);
     useLayoutEffect(() => { wear.value = CLEAN[environment] ?? .8; }, [environment]);
     if (isTimurEnvironment(environment)) return <TimurWorld environment={environment} visiting={visiting} fine={fine} />;
     const winter = WINTER.has(environment), indoors = INDOORS.has(environment), space = VOID.has(environment);
@@ -557,11 +559,11 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
             </>}
             <ambientLight intensity={env.ambient * (indoors || space ? .33 : .12)} />
             <Sun
-                from={sunAt}
+                from={low ?? sunAt}
                 open={!indoors && !space && !NIGHT.has(environment)}
                 shadow={fine}
                 intensity={fighting ? (environment === 'el-alamein' ? 3.1 : 3.6) : onFoot ? (winter ? 2.6 : 3.2) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 2.5 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.9 : 2.7}
-                colour={fighting ? (environment === 'el-alamein' ? '#d9dcf0' : winter ? '#f3faff' : '#ffe2b2') : env.sun}
+                colour={fighting ? (environment === 'el-alamein' ? '#d9dcf0' : winter ? '#f3faff' : '#ffe2b2') : low ? '#b9d2ff' : env.sun}
             />
             <hemisphereLight args={[env.skyHorizon, indoors ? '#7d6a55' : env.ground, indoors || space ? .54 : .3]} />
             {environment === 'springfield' && <pointLight position={[-10, 7, 9]} color="#ffbd6a" intensity={140} distance={24} />}
