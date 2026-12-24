@@ -5,7 +5,7 @@ export const ussrCollapseScript: ExperienceScript = {
   "chapterId": "ussr-collapse",
   "title": "The Last Union",
   "era": "1991 · Authority, consent, survival",
-  "startBeat": "arrival",
+  "startBeat": "coup",
   "initialStats": {
     "chaos": 45,
     "freedom": 40,
@@ -13,6 +13,493 @@ export const ussrCollapseScript: ExperienceScript = {
     "strength": 45
   },
   "beats": {
+    "coup": {
+      "kind": "cinematic",
+      "id": "coup",
+      "environment": "barricade-1991",
+      "place": {
+        "title": "The White House, Moscow",
+        "subtitle": "19–20 August 1991"
+      },
+      "next": "barricade",
+      "shots": [
+        {
+          "path": [
+            [-11.38, 2.62, -6.12],
+            [-7.35, 2.36, -8.75]
+          ],
+          "lookPath": [
+            [8.75, 3.68, -35.0]
+          ],
+          "duration": 7,
+          "fov": 46
+        },
+        {
+          "path": [
+            [6.3, 3.6, 5.25],
+            [3.15, 3.85, 7.7]
+          ],
+          "lookPath": [
+            [0.9, 4.9, 21],
+            [0.6, 4.7, 21]
+          ],
+          "duration": 8,
+          "fov": 37
+        },
+        {
+          "path": [
+            [15.75, 20.3, 50.75],
+            [8.75, 13.65, 38.5]
+          ],
+          "lookPath": [
+            [-5.25, 2.1, -17.5],
+            [0.0, 2.45, -21.0]
+          ],
+          "duration": 8,
+          "fov": 50
+        }
+      ],
+      "narration": [
+        {
+          "text": "Monday, 19 August 1991. Tanks drive into Moscow. An emergency committee announces that President Gorbachev is ill and that it now rules the country.",
+          "hold": 5
+        },
+        {
+          "text": "At midday Boris Yeltsin, the president of Russia, climbs onto a tank outside his government’s building. He calls the takeover illegal and asks the country to strike.",
+          "hold": 5
+        },
+        {
+          "text": "By Tuesday night thousands of people stand around the building. It is raining. A curfew begins at eleven, and nobody goes home.",
+          "hold": 5
+        }
+      ]
+    },
+    "barricade": {
+      "kind": "explore",
+      "id": "barricade",
+      "environment": "barricade-1991",
+      "place": {
+        "title": "The barricades",
+        "subtitle": "Night of 20–21 August 1991"
+      },
+      "camera": {
+        "position": [14.0, 22.75, 59.5],
+        "target": [0.0, 2.62, -10.5]
+      },
+      "prompt": "Before midnight",
+      "hotspots": [
+        {
+          "id": "aug-bus",
+          "icon": "🚎",
+          "position": [-24.5, 4.55, -16.1],
+          "label": "Trolleybuses",
+          "title": "A wall of buses",
+          "description": "Trolleybuses stand across the road. People add benches, pipes and paving stones. It would not stop a tank for long. It only tells the crew that someone is standing behind it.",
+          "closeUp": {
+            "path": [
+              [-16.45, 3.68, -6.3],
+              [-16.45, 3.68, -6.3]
+            ],
+            "lookPath": [
+              [-25.55, 2.27, -16.8]
+            ],
+            "duration": 2,
+            "fov": 44
+          }
+        },
+        {
+          "id": "aug-leaflets",
+          "icon": "📄",
+          "position": [23.45, 3.32, 11.2],
+          "label": "Leaflets",
+          "title": "The news by hand",
+          "description": "The committee has closed most of the newspapers. So people copy Yeltsin’s decree and pass it on: the committee has no legal power, do not obey it. The sheets are on lamp posts, buses and tanks.",
+          "closeUp": {
+            "path": [
+              [18.55, 3.32, 16.8],
+              [18.55, 3.32, 16.8]
+            ],
+            "lookPath": [
+              [23.28, 1.57, 11.03]
+            ],
+            "duration": 2,
+            "fov": 44
+          }
+        },
+        {
+          "id": "aug-crew",
+          "icon": "🌼",
+          "position": [-5.95, 5.42, 19.95],
+          "label": "The crew that turned",
+          "title": "A tank on this side",
+          "description": "On Monday evening a few tank crews came over to guard the building. Someone tied a flag to this one. The driver has slept two hours since Sunday, and people keep bringing him soup.",
+          "closeUp": {
+            "path": [
+              [-11.9, 3.5, 11.9],
+              [-11.9, 3.5, 11.9]
+            ],
+            "lookPath": [
+              [-4.55, 2.98, 20.65]
+            ],
+            "duration": 2,
+            "fov": 44
+          }
+        },
+        {
+          "id": "aug-radio",
+          "icon": "📻",
+          "position": [19.95, 3.15, 8.05],
+          "label": "A small radio",
+          "title": "Swan Lake",
+          "description": "On Monday state television showed ballet and read out the committee’s orders. The news comes from this radio on a crate. When the station is cut off, someone finds another one.",
+          "closeUp": {
+            "path": [
+              [16.45, 2.62, 11.55],
+              [16.45, 2.62, 11.55]
+            ],
+            "lookPath": [
+              [19.95, 1.31, 8.05]
+            ],
+            "duration": 2,
+            "fov": 40
+          }
+        },
+        {
+          "id": "aug-line",
+          "icon": "🤝",
+          "position": [10.85, 4.55, -16.45],
+          "label": "The gap in the barricade",
+          "title": "Engines",
+          "description": "There is one gap left, and people are filling it with themselves. Beyond them, headlights. Take your place in the line.",
+          "advancesTo": "night-choice"
+        }
+      ]
+    },
+    "night-choice": {
+      "kind": "choice",
+      "id": "night-choice",
+      "environment": "barricade-1991",
+      "camera": {
+        "position": [6.3, 4.38, -8.05],
+        "target": [14.0, 2.62, -29.75]
+      },
+      "title": "The engines start",
+      "prompt": "It is past midnight. Armoured vehicles are moving in the dark. What do you do?",
+      "options": [
+        {
+          "id": "stand",
+          "historical": true,
+          "label": "Link arms and stay",
+          "description": "Stand in the gap with the others. No stones, no shouting. Let the soldiers see who they would have to drive over.",
+          "effects": {
+            "freedom": 14,
+            "strength": 6,
+            "chaos": 4
+          },
+          "flags": [
+            "stood"
+          ],
+          "next": "night-stand"
+        },
+        {
+          "id": "crews",
+          "label": "Walk out to the soldiers",
+          "description": "Take tea and a leaflet to the first tank. One frightened man with a gun could change everything.",
+          "effects": {
+            "diplomacy": 14,
+            "freedom": 8,
+            "chaos": -4
+          },
+          "flags": [
+            "crews"
+          ],
+          "next": "night-crews"
+        },
+        {
+          "id": "give-way",
+          "label": "Open the barricade",
+          "description": "Send people home before anyone is killed. The building will be left with almost no one to guard it.",
+          "effects": {
+            "freedom": -14,
+            "chaos": -6,
+            "strength": -10
+          },
+          "flags": [
+            "opened"
+          ],
+          "next": "night-opened"
+        }
+      ]
+    },
+    "night-stand": {
+      "kind": "cinematic",
+      "id": "night-stand",
+      "environment": "barricade-1991",
+      "next": "dawn",
+      "place": {
+        "title": "The gap",
+        "subtitle": "21 August 1991, after midnight"
+      },
+      "shots": [
+        {
+          "path": [
+            [3.85, 2.8, -23.45],
+            [7.7, 2.71, -22.75]
+          ],
+          "lookPath": [
+            [11.55, 2.54, -16.45]
+          ],
+          "duration": 7,
+          "fov": 42
+        },
+        {
+          "path": [
+            [-4.38, 4.2, -6.65],
+            [-1.75, 3.68, -8.05]
+          ],
+          "lookPath": [
+            [12.25, 2.45, -26.25],
+            [15.75, 2.8, -33.25]
+          ],
+          "duration": 7,
+          "fov": 46
+        }
+      ],
+      "narration": [
+        {
+          "text": "You take the arm of a student on your left and a tram driver on your right. The headlights come on. Nobody moves.",
+          "hold": 5
+        },
+        {
+          "text": "An hour passes, then another. The engines run, but the vehicles stay where they are. The order to storm the building is not carried out.",
+          "hold": 5
+        }
+      ]
+    },
+    "night-crews": {
+      "kind": "cinematic",
+      "id": "night-crews",
+      "environment": "barricade-1991",
+      "next": "dawn",
+      "place": {
+        "title": "The first tank",
+        "subtitle": "21 August 1991, after midnight"
+      },
+      "shots": [
+        {
+          "path": [
+            [9.45, 3.06, -21.7],
+            [11.55, 2.98, -22.75]
+          ],
+          "lookPath": [
+            [17.15, 2.62, -28.7]
+          ],
+          "duration": 7,
+          "fov": 42
+        },
+        {
+          "path": [
+            [25.2, 4.02, -23.45],
+            [23.45, 4.2, -25.2]
+          ],
+          "lookPath": [
+            [16.1, 4.2, -34.3]
+          ],
+          "duration": 7,
+          "fov": 44
+        }
+      ],
+      "narration": [
+        {
+          "text": "A sergeant looks down from the hatch. He is nineteen. He was told that there were extremists here. He sees his mother’s age, his sister’s age, and a pot of tea.",
+          "hold": 5
+        },
+        {
+          "text": "He reads the leaflet twice and speaks into his radio. Then he switches off the engine. Behind him, another one stops.",
+          "hold": 5
+        }
+      ]
+    },
+    "dawn": {
+      "kind": "cinematic",
+      "id": "dawn",
+      "environment": "barricade-1991",
+      "next": "arrival",
+      "place": {
+        "title": "The White House, Moscow",
+        "subtitle": "21 August 1991"
+      },
+      "shots": [
+        {
+          "path": [
+            [-8.4, 2.27, -4.55],
+            [-7.0, 1.93, -5.95]
+          ],
+          "lookPath": [
+            [-4.38, 0.7, -11.2]
+          ],
+          "duration": 8,
+          "fov": 42
+        },
+        {
+          "path": [
+            [-12.25, 5.6, 8.05],
+            [-7.7, 4.73, 4.2]
+          ],
+          "lookPath": [
+            [10.5, 3.85, -24.5],
+            [14.0, 4.2, -38.5]
+          ],
+          "duration": 8,
+          "fov": 50
+        }
+      ],
+      "narration": [
+        {
+          "text": "Three men were killed that night, a few streets from here: Dmitry Komar, Vladimir Usov and Ilya Krichevsky. In the morning people lay flowers.",
+          "hold": 6
+        },
+        {
+          "text": "The army is ordered out of Moscow. The tanks turn round, and people walk beside them. The takeover has lasted three days.",
+          "hold": 5
+        }
+      ]
+    },
+    "night-opened": {
+      "kind": "cinematic",
+      "id": "night-opened",
+      "environment": "barricade-1991",
+      "next": "morning-choice",
+      "place": {
+        "title": "The open road",
+        "subtitle": "21 August 1991 · What if"
+      },
+      "shots": [
+        {
+          "path": [
+            [2.8, 2.62, -9.45],
+            [2.1, 2.8, -4.55]
+          ],
+          "lookPath": [
+            [10.85, 2.62, -22.75],
+            [10.85, 2.62, -8.75]
+          ],
+          "duration": 8,
+          "fov": 46
+        },
+        {
+          "path": [
+            [-15.75, 6.3, 45.5],
+            [-8.75, 5.6, 52.5]
+          ],
+          "lookPath": [
+            [5.25, 8.75, 98.0],
+            [5.25, 12.25, 115.5]
+          ],
+          "duration": 8,
+          "fov": 48
+        }
+      ],
+      "narration": [
+        {
+          "text": "People pick up their bags and leave in silence. The first vehicle rolls through the gap, over the leaflets.",
+          "hold": 5
+        },
+        {
+          "text": "By two o’clock there are soldiers on the steps. No one is hurt here tonight. Inside, the lights go out floor by floor.",
+          "hold": 5
+        }
+      ]
+    },
+    "morning-choice": {
+      "kind": "choice",
+      "id": "morning-choice",
+      "environment": "barricade-1991",
+      "place": {
+        "title": "The morning after",
+        "subtitle": "21 August 1991 · What if"
+      },
+      "camera": {
+        "position": [-14.88, 5.08, 26.25],
+        "target": [8.75, 4.2, 54.25]
+      },
+      "title": "The building has fallen",
+      "prompt": "The committee holds the White House. Moscow is quiet, and people are waiting to see who speaks first.",
+      "options": [
+        {
+          "id": "strike",
+          "label": "Call the city out on strike",
+          "description": "Go to the depots and the factories. If the trains and the lines stop, an order is only paper.",
+          "effects": {
+            "freedom": 12,
+            "chaos": 12,
+            "strength": 6
+          },
+          "flags": [
+            "strike"
+          ],
+          "next": "strike-bridge"
+        },
+        {
+          "id": "silence",
+          "label": "Go home and wait",
+          "description": "Keep your family out of it. The committee will take the silence for consent.",
+          "effects": {
+            "freedom": -20,
+            "chaos": 4
+          },
+          "flags": [
+            "silence"
+          ],
+          "next": "ending"
+        }
+      ]
+    },
+    "strike-bridge": {
+      "kind": "cinematic",
+      "id": "strike-bridge",
+      "environment": "barricade-1991",
+      "next": "arrival",
+      "place": {
+        "title": "The city stops",
+        "subtitle": "August 1991 · What if"
+      },
+      "shots": [
+        {
+          "path": [
+            [-13.12, 3.5, -7.88],
+            [-7.88, 3.68, -9.1]
+          ],
+          "lookPath": [
+            [-1.75, 4.2, 8.75]
+          ],
+          "duration": 7,
+          "fov": 48
+        },
+        {
+          "path": [
+            [22.75, 14.7, -22.75],
+            [15.75, 11.55, -26.25]
+          ],
+          "lookPath": [
+            [-1.75, 5.95, 24.5],
+            [-1.75, 10.5, 59.5]
+          ],
+          "duration": 8,
+          "fov": 50
+        }
+      ],
+      "narration": [
+        {
+          "text": "The metro stops first. By noon the factories are empty and the square is full again, ten times fuller than before.",
+          "hold": 5
+        },
+        {
+          "text": "The generals argue about whose order it was. After six days the soldiers go back to barracks, and the committee is gone.",
+          "hold": 5
+        }
+      ]
+    },
     "arrival": {
       "kind": "cinematic",
       "id": "arrival",
@@ -530,16 +1017,16 @@ export const ussrCollapseScript: ExperienceScript = {
       "shots": [
         {
           "path": [
-            [-24.5, 5.4, 30.5],
-            [-20.5, 4.7, 28],
-            [-17.5, 4.3, 26.4]
+            [6.6, 7.4, -17],
+            [4.4, 6.2, -12.4],
+            [3.2, 5.4, -8.8]
           ],
           "lookPath": [
-            [-3, 4.6, 2],
-            [-2, 4.2, 6]
+            [-1, 10.5, 40],
+            [-2, 12.5, 60]
           ],
           "duration": 4.6,
-          "fov": 49
+          "fov": 52
         }
       ],
       "narration": [
@@ -556,9 +1043,35 @@ export const ussrCollapseScript: ExperienceScript = {
   },
   "endings": [
     {
+      "id": "committee",
+      "environment": "barricade-1991",
+      "camera": {
+        "position": [-22.75, 9.1, -1.75],
+        "target": [7.0, 7.7, 70.0],
+        "fov": 48
+      },
+      "title": "A quiet city",
+      "subtitle": "Counterfactual · The committee stays",
+      "icon": "◈",
+      "color": "#8ad6d0",
+      "priority": 110,
+      "requiresFlags": [
+        "silence"
+      ],
+      "forbidsFlags": [],
+      "epilogue": [
+        {
+          "text": "The newspapers print one text. Gorbachev is still under guard in Crimea, and his illness is announced again every week."
+        },
+        {
+          "text": "But the republics do not obey. Estonia and Latvia have already declared full independence. The Union falls apart anyway, later and with more fear."
+        }
+      ]
+    },
+    {
       "id": "record",
-      "environment": "union-hall-1991",
-      "camera": { "position": [5.53, 5.04, 0.54], "target": [2.89, 1.99, -3.31], "fov": 39 },
+      "environment": "union-square-1991",
+      "camera": { "position": [1.2, 4.1, 21.5], "target": [-16.5, 33, 150], "fov": 40 },
       "historical": true,
       "title": "December, as documented",
       "subtitle": "21–25 December 1991",
@@ -617,6 +1130,18 @@ export const ussrCollapseScript: ExperienceScript = {
       "epilogue": [
         {
           "text": "The republics keep a limited association under discussion. New votes and enforceable agreements are the next steps."
+        },
+        {
+          "text": "People who linked arms that night in August still greet each other in the street.",
+          "when": "stood"
+        },
+        {
+          "text": "The sergeant from the first tank comes home in winter. He sends you a card: he never fired a shot.",
+          "when": "crews"
+        },
+        {
+          "text": "Nobody forgets how much it cost to win back what was given away in one night.",
+          "when": "strike"
         }
       ]
     },
@@ -640,6 +1165,18 @@ export const ussrCollapseScript: ExperienceScript = {
       "epilogue": [
         {
           "text": "The republics separate with agreements in place to protect deliveries, uphold civilian rights, and keep agencies in contact."
+        },
+        {
+          "text": "People who linked arms that night in August still greet each other in the street.",
+          "when": "stood"
+        },
+        {
+          "text": "The sergeant from the first tank comes home in winter. He sends you a card: he never fired a shot.",
+          "when": "crews"
+        },
+        {
+          "text": "Nobody forgets how much it cost to win back what was given away in one night.",
+          "when": "strike"
         }
       ]
     },
@@ -669,6 +1206,18 @@ export const ussrCollapseScript: ExperienceScript = {
         {
           "text": "Competing commands leave civilian agencies unsure whose instructions to follow.",
           "when": "rival"
+        },
+        {
+          "text": "People who linked arms that night in August still greet each other in the street.",
+          "when": "stood"
+        },
+        {
+          "text": "The sergeant from the first tank comes home in winter. He sends you a card: he never fired a shot.",
+          "when": "crews"
+        },
+        {
+          "text": "Nobody forgets how much it cost to win back what was given away in one night.",
+          "when": "strike"
         }
       ]
     }

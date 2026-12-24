@@ -10,7 +10,7 @@ function freight() {
             s.cylinder('#413934', 0.145, 0.481, 0.23, [x, 5.96, z]);
             s.orb('#f1c778', [0.195, 0.217, 0.195], [x, 5.83, z]);
         }
-    for (const x of [1.46, 2.1]) s.box('#272624', [0.035, 0.035, 61], [x, 7.03, -4]);
+    for (const x of [1.46, 2.1]) s.box('#272624', [0.035, 0.035, 45.6], [x, 7.03, 3.7]);
     for (const z of [-14, -8]) {
         crates(s, 9, 0.14, z, 5);
         // sacks of grain: a standing row and a few laid across it

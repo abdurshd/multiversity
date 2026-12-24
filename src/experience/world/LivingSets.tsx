@@ -42,6 +42,7 @@ export function NewsStand({ munich = false }: { munich?: boolean }) {
     </group>;
 }
 
+const wrapped = ['winter-man','winter-woman','winter-man-2','winter-woman','coat-man'];
 const trolleybus = () => buildTrolleybus();
 
 /** A late-Soviet trolleybus crossing the foreground, clear of the square. */
@@ -53,7 +54,7 @@ export function Trolleybus({ late }: { late:boolean }) {
     });
     return <>
         <Crowd spots={[{at:[-6,0,6.8],count:5,spread:4,facing:1.57},{at:[7,0,6],count:4,spread:3,facing:-1.57}]}
-            seed={52} scale={1.86} palette={coats} stroll={5}/>
+            seed={52} scale={1.86} palette={coats} kinds={late?wrapped:undefined} stroll={5}/>
         <InstancedBoxes items={[-1,1].map(s=>b(0,5.43,12.2+s*.46,122,.048,.048,'#33383b'))}/>
         <group ref={bus} position={[-13,0,12.2]}>
             <Model build={trolleybus} rotation={[0, Math.PI / 2, 0]} roughness={.42} grain="none"/>

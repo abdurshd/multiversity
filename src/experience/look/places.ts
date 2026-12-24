@@ -74,6 +74,7 @@ const SITES: Partial<Record<EnvironmentId, Site>> = {
     'cuba-1962': { place: 'cuba', lift: 1.3, woods: 40 },
     'reykjavik-1986': { place: 'reykjavik', lift: 0 },
     'union-square-1991': { place: 'moscow', lift: 1.2, city: 'modern', clear: 170, woods: 14 },
+    'barricade-1991': { place: 'moscow', lift: 0, city: 'modern', clear: 400, woods: 0 },
     'covid-city': { place: 'bergamo', lift: 1, city: 'modern', clear: 150, woods: 16 },
     'ai-campus': { place: 'washington', lift: 1.2, city: 'tower', clear: 190, woods: 16 },
     'ai-city': { place: 'washington', lift: 1.2, city: 'tower', clear: 170, woods: 18 },

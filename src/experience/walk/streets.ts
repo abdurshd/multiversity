@@ -42,6 +42,9 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
     'union-square-1991': street('suit', '#4f6b7c', '#c9a86a', [0, -1], [-24, 24, -15, 24], {
         mandates: [-13.5, -9], queues: [11, 13], radio: [9.5, -10], 'square-continue': [0, -14.5],
     }, [[14.4, 6.6, 5], [-8.2, 20, 5], [8.1, -14.3, 2.2]], .09, .95),
+    'barricade-1991': { ...street('suit', '#4f6b7c', '#c9a86a', [2, 8], [-30, 30, -14.6, 40], {
+        'aug-bus': [-24, -12.5], 'aug-leaflets': [20.5, 10.5], 'aug-crew': [-4, 14.5], 'aug-radio': [17.5, 6], 'aug-line': [6.6, -12.4],
+    }, [[-3.5, 21, 4.2], [-26.2, 15.8, 1.6], [21, 21, 1.6], [3.5, 36.8, 1.6], [-15.8, 7, 2.2], [23.4, 11.2, 1.8], [20, 8, 1]], .03, .95), model: 'witness-union-square-1991' },
     'union-hall-1991': { ...street('suit', '#4f6b7c', '#c9a86a', [1, 6], [-18, 18, -12, 15], {
         freight: [-10, 2.6], households: [11.5, -10.5], rights: [0, 2.4], 'winter-continue': [3, -11],
     }, [-10, -6, -2, 2, 6, 10].map((x): Block => [x, -3.3, 3.2]), .05, .95), model: 'witness-union-square-1991' },

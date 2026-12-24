@@ -384,6 +384,7 @@ export type EnvironmentId =
     | 'smolny-1917'
     | 'union-square-1991'
     | 'union-hall-1991'
+    | 'barricade-1991'
     | 'covid-hospital'
     | 'covid-ward'
     | 'covid-depot'

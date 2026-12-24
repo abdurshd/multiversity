@@ -120,6 +120,7 @@ HEROES = {
     'castro': dict(avatar='Male_Adult_02', garment='tunic', shell=True, belt=True, hat='kepi', beard=dict(style='full', length=.05, color='#241c17'), bald=True, boots='#191614', dye={'thigh+calf': '#5c6140'}, materials=dict(cloth='#636845', hat='#5c6140', hat2='#5c6140')),
     'reagan': dict(avatar='Business_Male_03', hair=dict(offset=.01, wave=.001), **suit('#3a2f2a'), materials=dict(hair='#3a2820')),
     'gorbachev': dict(avatar='Male_Adult_14', birthmark=True, garment='labcoat', shell=True, vest=.065, bottom=.1, cravat=True, dye={'torso': ('#e9e6df', dict(contrast=.4)), 'thigh+calf': '#3c3f44'}, materials=dict(cloth='#3c3f44', linen='#6d2f35')),
+    'yeltsin': dict(avatar='Male_Adult_03', garment='labcoat', shell=True, vest=.065, bottom=.1, cravat=True, hair=dict(offset=.012, wave=.002), dye={'torso': ('#e6e3dc', dict(contrast=.4)), 'thigh+calf': '#474549'}, materials=dict(cloth='#4a474b', linen='#3a3f58', hair='#d9d6cd')),
     # ── Weimar ──
     'godin': dict(avatar='Pilot_Male_01', garment='tunic', stand=True, cap=.055, hat='peaked-cap', boots='#171412', **uniform('#3f5b4d', '#34493e'), materials=dict(cloth='#3f5b4d', hat='#34493e', hat2='#222f28', trim='#2f4439')),
     'sergeant': dict(avatar='Police_Male_01', garment='tunic', stand=True, cap=.05, hat='peaked-cap', boots='#171412', beard=dict(style='moustache', color='#5a432f'), **uniform('#46624f', '#34493e'), materials=dict(cloth='#46624f', hat='#34493e', hat2='#222f28')),
@@ -314,6 +315,13 @@ CROWD.update({
     'boy': dict(avatar='Male_Child_01', hat='flatcap', dye={'torso+arm': ('#b9b0a0', dict(contrast=0)), 'thigh+calf': '#5b5348', 'foot': '#33271e'}, tint=.8, materials=dict(hat='#6a6054')),
     'girl': dict(avatar='Female_Child_01', garment='dress', flare=.14, hem=.3, folds=13, dye={'thigh+calf': '#d8d0c0', 'foot': '#33271e'}, materials=dict(cloth='#e8e2d6', sash='#a9543f')),
     'modern-boy': dict(avatar='Male_Child_01', tint=.4), 'modern-girl': dict(avatar='Female_Child_01', tint=.4), 'modern-boy-2': dict(avatar='Male_Child_02', tint=.3),
+    # Moscow, August 1991: a conscript in his side cap, a tank driver in black overalls and padded helmet
+    'soldat-1991': dict(avatar='Business_Male_06', garment='tunic', shell=True, stand=True, belt=True, hat='forage', buttons=[0], rows=5, boots='#1b1815', dye={'thigh+calf': '#7a7450'}, materials=dict(cloth='#7f7953', hat='#746e4a', hat2='#746e4a')),
+    'tanker-1991': dict(avatar='Male_Adult_06', garment='tunic', shell=True, stand=True, belt=True, hat='skullcap', boots='#171513', dye={'thigh+calf': '#2b2e30'}, materials=dict(cloth='#303436', trim='#25282a', sash='#25282a', hat='#1d1e20', hat2='#2e3033')),
+    # Moscow in December: heavy coats, fur hats, a woollen shawl
+    'winter-man': dict(avatar='Male_Adult_14', garment='greatcoat', shell=True, vest=.05, belt=False, hat='papakha', boots='#1f1b18', dye={'thigh+calf': '#34363a'}, materials=dict(cloth='#d8d2c6', fur='#3b2f27')),
+    'winter-man-2': dict(avatar='Male_Adult_06', garment='labcoat', shell=True, vest=.06, belt=True, hat='papakha', boots='#1f1b18', dye={'torso': '#7a6a5a', 'thigh+calf': '#3b4049'}, materials=dict(cloth='#d8d2c6', fur='#6d6a66')),
+    'winter-woman': dict(avatar='Female_Adult_11', garment='greatcoat', shell=True, vest=.05, belt=True, hat='papakha', materials=dict(cloth='#d8d2c6', fur='#8a7460', leather='#3a2f2a')),
     'modern-man-7': dict(avatar='Male_Adult_06', tint=.7), 'modern-man-8': dict(avatar='Male_Adult_10', tint=.5), 'modern-woman-6': dict(avatar='Female_Adult_01', tint=.6), 'modern-woman-7': dict(avatar='Female_Adult_15', tint=.6),
 })
 

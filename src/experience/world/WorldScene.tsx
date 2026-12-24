@@ -92,6 +92,7 @@ const YorktownField = lazy(() => colonial().then(m => ({ default: m.YorktownFiel
 
 const union1991 = () => import('./union1991');
 const Union1991 = lazy(() => union1991().then(m => ({ default: m.Union1991 })));
+const August1991 = lazy(() => import('./union1991/August').then(m => ({ default: m.August1991 })));
 
 const weimar = () => import('./weimar');
 const Berlin = lazy(() => weimar().then(m => ({ default: m.Berlin })));
@@ -150,6 +151,7 @@ const ENV: Record<EnvironmentId, EnvDef> = {
     },
     'petrograd-1917': { skyTop: '#263e51', skyHorizon: '#aab5b3', fog: '#82939a', sun: '#ffd3a0', sunPos: [-60, 35, 45], ambient: .55, ground: '#535b59', groundVar: '#646d69', disc: { pos: [-300, 170, 220], color: '#ffe1b3', size: 22 }, clouds: true },
     'smolny-1917': { skyTop: '#1b2a3b', skyHorizon: '#72838b', fog: '#5f6c71', sun: '#f8d6a0', sunPos: [20, 60, 30], ambient: .65, ground: '#474b48', groundVar: '#535952', disc: { pos: [170, 300, 170], color: '#c4d8e1', size: 14 }, clouds: false },
+    'barricade-1991': { skyTop: '#121b2e', skyHorizon: '#3b4152', fog: '#2f3644', sun: '#a9bde0', sunPos: [-46, 52, -60], ambient: .5, ground: '#4a4d4c', groundVar: '#54564f', disc: { pos: [-220, 260, -260], color: '#c9d6ec', size: 14 }, clouds: true },
     'union-square-1991': {
         skyTop: '#344f69', skyHorizon: '#c8b99d', fog: '#9da9ac', sun: '#ffe4b4',
         sunPos: [-40, 45, 35], ambient: 0.65, ground: '#6e797b', groundVar: '#747e80',
@@ -501,17 +503,17 @@ const CLEAN: Partial<Record<EnvironmentId, number>> = {
     'council-3000': .12, 'white-house-1962': .2, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'union-hall-1991': .25, 'smolny-1917': .4, 'reykjavik-1986': .5, 'fords-theatre': .35,
 };
 
-const NIGHT = new Set<EnvironmentId>(['varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre']);
+const NIGHT = new Set<EnvironmentId>(['varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991']);
 
 /** How closed the sky is where it is not simply clear or fair. */
 const COVER: Partial<Record<EnvironmentId, number>> = {
     'western-front': .86, 'southwick-1944': .92, 'channel-1944': .96, 'reykjavik-1986': .74, 'munich-1923': .68, 'berlin-1944': .55, 'london-1940': .5, london: .62, 'paris-terror': .62, 'chosin-1950': .8,
-    'normandy-1944': .74, 'paris-1914': .58, 'berlin-1914': .5, varennes: .34, 'petrograd-1917': .74, 'senate-1825': .5, 'el-alamein': .08, 'mars-2150': 0, springfield: .36, 'charleston-harbor': .4,
+    'normandy-1944': .74, 'paris-1914': .58, 'berlin-1914': .5, varennes: .34, 'petrograd-1917': .74, 'senate-1825': .5, 'el-alamein': .08, 'mars-2150': 0, springfield: .36, 'charleston-harbor': .4, 'barricade-1991': .8,
 };
 
 /** Haze: the share of light lost over a unit of distance. */
 const HAZE: Partial<Record<EnvironmentId, number>> = {
-    'western-front': .0026, 'southwick-1944': .0019, 'paris-1914': .00062, 'channel-1944': .0034, 'reykjavik-1986': .0016, varennes: .0024, compiegne: .003, 'chosin-1950': .0019, 'valley-forge': .0021, 'petrograd-1917': .0026, 'berlin-fire-1933': .0024, 'munich-1923': .0021,
+    'western-front': .0026, 'southwick-1944': .0019, 'paris-1914': .00062, 'channel-1944': .0034, 'reykjavik-1986': .0016, varennes: .0024, compiegne: .003, 'chosin-1950': .0019, 'valley-forge': .0021, 'petrograd-1917': .0026, 'berlin-fire-1933': .0024, 'munich-1923': .0021, 'barricade-1991': .0019,
 };
 
 function Weather({ environment, env, sunAt, fighting, fine }: { environment: EnvironmentId; env: EnvDef; sunAt: [number, number, number]; fighting: boolean; fine: boolean }) {
@@ -533,6 +535,7 @@ function Weather({ environment, env, sunAt, fighting, fine }: { environment: Env
 export function WorldScene({ environment, visiting=false, fine=true }: { environment: EnvironmentId; visiting?:boolean; fine?:boolean }) {
     const fighting = useExperience(s => !visiting && s.phase === 'battle');
     const onFoot = useExperience(s => visiting || s.phase === 'explore');
+    const dark = useSkyMood(s => !!s.mood?.night) && (environment === 'petrograd-1917' || environment === 'union-square-1991');
     const env = ENV[environment];
     const sunAt = useMemo<[number, number, number]>(() => fighting ? [-116, 87, -75] : onFoot ? [env.sunPos[0]*1.3,env.sunPos[1],env.sunPos[2]*1.3] : env.sunPos, [fighting, onFoot, env]);
     // a set may lower the sun for one moment of its story
@@ -562,7 +565,7 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 from={low ?? sunAt}
                 open={!indoors && !space && !NIGHT.has(environment)}
                 shadow={fine}
-                intensity={fighting ? (environment === 'el-alamein' ? 3.1 : 3.6) : onFoot ? (winter ? 2.6 : 3.2) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 2.5 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.9 : 2.7}
+                intensity={environment === 'barricade-1991' ? 1.1 : dark ? .55 : fighting ? (environment === 'el-alamein' ? 3.1 : 3.6) : onFoot ? (winter ? 2.6 : 3.2) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 2.5 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.9 : 2.7}
                 colour={fighting ? (environment === 'el-alamein' ? '#d9dcf0' : winter ? '#f3faff' : '#ffe2b2') : low ? '#b9d2ff' : env.sun}
             />
             <hemisphereLight args={[env.skyHorizon, indoors ? '#7d6a55' : env.ground, indoors || space ? .54 : .3]} />
@@ -578,6 +581,8 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <Petrograd1917 visiting={visiting} interior={environment === 'smolny-1917'} />
             ) : environment === 'union-square-1991' || environment === 'union-hall-1991' ? (
                 <Union1991 hall={environment === 'union-hall-1991'} />
+            ) : environment === 'barricade-1991' ? (
+                <August1991 />
             ) : environment === 'philadelphia' ? (
                 <Philadelphia visiting={visiting} />
             ) : environment === 'valley-forge' ? (

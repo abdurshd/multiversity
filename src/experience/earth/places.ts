@@ -130,6 +130,7 @@ const SCENES: Partial<Record<EnvironmentId, PlaceId>> = {
     'caribbean-1962': 'havana',
     'cuba-1962': 'cuba',
     'reykjavik-1986': 'reykjavik',
+    'barricade-1991': 'moscow',
     'union-square-1991': 'moscow',
     'union-hall-1991': 'moscow',
     'covid-hospital': 'wuhan',

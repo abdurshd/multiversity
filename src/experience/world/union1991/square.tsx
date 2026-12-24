@@ -13,6 +13,7 @@ import { BLOCKS, buildCouncil } from './buildings';
 import { Batch } from './Batch';
 import { Citizens, type Citizen } from './people';
 import { FloorContacts } from './surfaces';
+import { December, Kremlin } from './December';
 
 const van = () => buildDeliveryVan();
 
@@ -41,7 +42,7 @@ function tree(x: number, z: number, h: number, late: boolean): Planted {
 /** The lindens of the square and the park behind it. */
 function plant(late: boolean) {
     return [
-        ...Array.from({ length: 12 }, (_, i) => tree((i - 5) * 8.1 + 1.9, 22 + i % 2 * 2.8, 3.5 + i % 4 * .57, late)),
+        ...Array.from({ length: 12 }, (_, i) => tree((i < 6 ? i - 10 : i - 1) * 6.4 + 1.9, 24 + i % 2 * 5, 3.5 + i % 4 * .57, late)),
         ...[-14.6, 14.6].flatMap(x => [-8, 2, 10].map(z => tree(x, z - 2.13, 3.45 + Math.abs(z) * .08, late))),
         ...Array.from({ length: 24 }, (_, i) => tree(i * 4.8 - 55, -33 - i % 3 * 3, 3.7 + i % 5 * .65, late)),
     ];
@@ -174,7 +175,7 @@ const contacts: Parameters<typeof FloorContacts>[0]['contacts'] = [
     })),
 ];
 
-export function Square({ late, shortage }: { late: boolean; shortage: boolean }) {
+export function Square({ late, shortage, falling = false }: { late: boolean; shortage: boolean; falling?: boolean }) {
     const visit=useVisit();
     const line = useMemo(() => shortage ? residents.concat(waiting) : residents, [shortage]);
     const set = useMemo(() => buildSquare(late, shortage), [late, shortage]);
@@ -189,15 +190,16 @@ export function Square({ late, shortage }: { late: boolean; shortage: boolean })
             <meshStandardMaterial map={groundNoise('#4f5756', [18, 2])} roughness={.83} />
         </mesh>
         <FloorContacts contacts={contacts} />
-        <Building build={buildCouncil} at={[0, 0, -12.8]} lit={late ? .5 : .18} />
-        <Houses list={BLOCKS} lit={late ? .4 : .12} />
+        <Building build={buildCouncil} at={[0, 0, -12.8]} lit={late ? .7 : .18} />
+        <Houses list={BLOCKS} lit={late ? .55 : .12} />
         <Batch set={set} />
         <Model build={van} position={[-4.9, .02, 11.9]} rotation={[0, Math.PI / 2, 0]} roughness={.5} grain="none" />
         <Wood trees={trees} />
         {!visit && <Trolleybus late={late}/>}
         <PavementMarket shortage={shortage} late={late}/>
-        <Citizens key={line.length} people={line} />
-        {late && <hemisphereLight args={['#bcd0e2', '#525f57', .44]} />}
+        <Citizens key={`${line.length}${late}`} people={line} winter={late} />
+        <Kremlin dusk={late} falling={falling} />
+        {late && <December falling={falling} />}
         {late && <mesh position={[-5, .017, 10.05]} rotation={[-Math.PI / 2, 0, 0]}>
             <planeGeometry args={[9, 3]} />
             <meshBasicMaterial color="#c7b580" map={softSprite()} transparent opacity={.16} depthWrite={false} />
