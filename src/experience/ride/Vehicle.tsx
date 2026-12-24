@@ -43,13 +43,13 @@ export function Vehicle({ body, wheel, wheels, radius, sway = 1, roughness = .5,
     </group>;
 }
 
-/** The light that a pair of headlamps throws on the road ahead. */
+/** The light that a pair of headlamps throws on the road ahead. It hangs higher than the lamps, or it would only graze the ground. */
 export function Headlamps({ at, colour, power, reach, open = .42 }: { at: [number, number, number]; colour: string; power: number; reach: number; open?: number }) {
     const run = useRun(), aim = useRef<Group>(null), lamp = useRef<Group>(null);
     useFrame(() => {
         const spot = lamp.current?.children[0];
         if (spot && 'target' in spot && aim.current) spot.target = aim.current;
-        aim.current?.position.set(run.going.steer * reach * .1, -.8, reach * .6);
+        aim.current?.position.set(run.going.steer * reach * .1, -at[1], reach * .5);
     });
     return <group position={at}>
         <group ref={lamp}><spotLight color={colour} intensity={power} distance={reach * run.course.metre * 1.6} angle={open} penumbra={.85} decay={1.4} /></group>

@@ -84,6 +84,8 @@ export interface Going {
 }
 
 const START_SPEED = .62;
+/** Where everybody comes to a halt, in metres behind the goal. */
+export const HALT = 11;
 
 export function setOff(track: Track, mount: Mount, from = 0): Going {
     const z = from * track.long, x = track.x(z) , head = Math.atan(track.turn(z));
@@ -174,7 +176,12 @@ export function drive(go: Going, reins: Reins, dt: number, track: Track, mount: 
     }
     wanted *= mix(1, mount.wild, go.wild) * soft * (1 - Math.min(.35, Math.max(-.12, go.pitch * .9)));
     go.speed += (wanted - go.speed) * follow(wanted > go.speed ? mount.gain * (go.since < 1.2 ? .55 : 1) : go.over ? .95 : reins.gas < 0 ? mount.brake : mount.brake * .55);
-    if (go.over && go.speed < .12) go.speed = 0;
+    if (go.over) {
+        // it rolls out and stops at the same place, however fast it came
+        const left = track.long + HALT - go.z;
+        go.speed = left < .15 ? 0 : Math.min(go.speed + dt * 4, left * Math.max(.75, go.speed / (left + 2)));
+        if (go.speed < .12) go.speed = 0;
+    }
     go.x += Math.sin(go.way) * go.speed * dt;
     go.z += Math.cos(go.way) * go.speed * dt;
     go.gone += go.speed * dt;

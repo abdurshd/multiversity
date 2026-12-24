@@ -10,7 +10,7 @@ import { AXLES, TREAD, buildCab, buildCarWheel, buildCart, buildTaxi } from '../
 import { Houses } from '../world/Houses';
 import type { House } from '../world/houseKit';
 import { Model } from '../world/Model';
-import { softSprite } from '../world/textures';
+import { canvasTexture, softSprite } from '../world/textures';
 import { Drift, Puffs, Trail } from './Air';
 import { CARTS, COLUMN, MARCHERS, RETURNING } from './courses';
 import { place, type Thing } from './drive';
@@ -63,7 +63,7 @@ function Avenue() {
         for (let z = -60; z < track.long - 40; z += 11.5) for (const s of [-1, 1]) {
             if (random() < .12 || (z > 560 && z < 760 && s > 0) || Math.abs(z - 640) < 8) continue;
             const x = track.x(z) + s * (8.8 + random() * .5), n = Math.floor((z + 60) / STRETCH);
-            (out[n] ??= []).push({ at: [x, track.ground(x, z) - .1, z], tall: 12.5 + random() * 4.5, species: 'poplar', leaf: ['#4a5a34', '#53633a', '#5e6a3c'][Math.floor(random() * 3)], bark: '#6d6458', girth: .85 + random() * .2 });
+            (out[n] ??= []).push({ at: [x, track.ground(x, z) - .1, z], tall: 12.5 + random() * 4.5, species: 'poplar', leaf: ['#2f3b30', '#364336', '#3d4836'][Math.floor(random() * 3)], bark: '#6d6458', girth: .85 + random() * .2 });
         }
         return out;
     }, [track]);
@@ -165,6 +165,13 @@ function Walkers() {
 }
 const household = () => buildCart(0), sacks = () => buildCart(1);
 
+const glare = () => canvasTexture('ride-glare', 128, (ctx, s) => {
+    const g = ctx.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    for (let i = 0; i <= 10; i++) g.addColorStop(i / 10, `rgba(255,255,255,${(Math.cos(i / 10 * Math.PI) * .5 + .5) ** 2.4})`);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, s, s);
+});
+
 /** Guns beyond the horizon: the clouds light up, the sound comes later. */
 const GUNS = [[-150, 11], [-60, 7], [40, 13], [130, 8], [230, 10]] as const;
 function Gunfire() {
@@ -176,22 +183,22 @@ function Gunfire() {
         g.children.forEach((flash, i) => {
             const beat = run.clock * (.42 + i * .07) + i * 3.7, n = Math.floor(beat), t = beat - n, fires = Math.abs(Math.sin(n * 12.9 + i * 78.2)) > .52;
             const light = fires ? Math.max(0, 1 - t * 9) + Math.max(0, 1 - Math.abs(t - .16) * 14) * .7 : 0;
-            ((flash as Mesh).material as MeshBasicMaterial).opacity = (run.still ? Math.min(light, .3) : light) * (.34 + run.going.done * .4);
+            ((flash as Mesh).material as MeshBasicMaterial).opacity = (run.still ? Math.min(light, .3) : light) * (.26 + run.going.done * .24);
             if (fires && t < .05 && due.current[i] !== n) { due.current[i] = n; if (i % 2 === 0) sound.drum(.18 + run.going.done * .3); }
         });
     });
-    return <group ref={group}>{GUNS.map(([x, y], i) => <mesh key={x} position={[x, y, 0]} rotation-y={Math.PI} renderOrder={-4}><planeGeometry args={[210 - i * 14, 78]} /><meshBasicMaterial map={softSprite()} color={i % 2 ? '#ffb469' : '#ffd9a0'} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} fog={false} /></mesh>)}</group>;
+    return <group ref={group}>{GUNS.map(([x, y], i) => <mesh key={x} position={[x, y, 0]} rotation-y={Math.PI} renderOrder={-4}><planeGeometry args={[300 - i * 14, 190]} /><meshBasicMaterial map={glare()} color={i % 2 ? '#ffb469' : '#ffd9a0'} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} fog={false} /></mesh>)}</group>;
 }
 
 // ─── The end of the drive ──────────────────────────────────────────────────
 function crew(run: Run) {
     const { track } = run, { long } = track, always: Member[] = [], early: Member[] = [], late: Member[] = [];
     const put = (list: Member[], kind: string, z: number, off: number, facing: number, clip: Member['clip'], tint?: string) => { const x = track.x(long + z) + off; list.push({ kind, position: [x, track.ground(x, long + z), long + z], facing, clip, phase: z * 1.3 + off, tint }); };
-    put(always, 'officer-1914', 9.5, 1.5, Math.PI - .25, 'urge', '#4d5f86'); put(always, 'soldier-1914', 10.5, 3, Math.PI + .3, 'wait', BLUE[1]);
+    put(always, 'officer-1914', 14.6, 1.7, Math.PI - .25, 'urge', '#4d5f86'); put(always, 'soldier-1914', 15.6, 3.1, Math.PI + .3, 'wait', BLUE[1]);
     put(always, 'coat-man', 20, 3.2, 2.4, 'talk', '#51483c'); put(always, 'coat-man', 21.2, 4.3, 5.4, 'listen', '#474d52'); put(always, 'elder-coat', 4, -7.2, 1.2, 'look', '#4c4741'); put(always, 'headscarf-woman', 5, -7.6, 1.5, 'wait', '#5b4a4c');
     // in good time a platoon stands ready; too late there are only the men who have come back
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) put(early, 'soldier-1914', 15 + r * 1.5, 7.4 + i * .95, Math.PI + .5, r ? 'wait' : 'idle', BLUE[(i + r) % 3]);
-    for (const [z, off, clip] of [[14, 6.6, 'sit'], [15.4, 6.8, 'crouch'], [17.2, 6.4, 'sit'], [18.6, 7, 'kneel'], [12.6, 7.4, 'wait'], [21, 6.6, 'crouch']] as const) put(late, 'soldier-1914', z, off, -Math.PI / 2, clip, '#66718a');
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) put(early, 'soldier-1914', 11 + i * .95, 5.6 + r * 1.4, -Math.PI / 2, r ? 'wait' : 'idle', BLUE[(i + r) % 3]);
+    for (const [z, off, clip] of [[11, 5.8, 'kneel'], [12.6, 6.2, 'crouch'], [14.2, 5.9, 'kneel'], [17.6, 6.4, 'crouch'], [9.4, 6.6, 'wait'], [19, 6.2, 'look']] as const) put(late, 'soldier-1914', z, off, -Math.PI / 2, clip, '#66718a');
     return { always, early, late };
 }
 const BARRIER_LIGHTS = [[706, -2.6], [728, 2.6]] as const;
@@ -239,7 +246,7 @@ function Cab() {
         <Crowd members={CREW} detail={40} />
         {[-.5, .5].map(s => <mesh key={s} position={[s, .98, 2.12]}><sphereGeometry args={[.085, 10, 8]} /><meshBasicMaterial color="#ffdca0" /></mesh>)}
         <mesh position={[.6, .86, -2.38]}><sphereGeometry args={[.05, 8, 6]} /><meshBasicMaterial color="#ff4a30" /></mesh>
-        <Headlamps at={[0, 1.05, 2.2]} colour="#ffcf8e" power={150} reach={34} />
+        <Headlamps at={[0, 3.4, 1.4]} colour="#ffca84" power={330} reach={30} open={.34} />
     </Vehicle>;
 }
 

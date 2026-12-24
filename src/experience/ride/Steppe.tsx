@@ -170,7 +170,7 @@ const GUARDS = (run: Run): Member[] => {
     const { track } = run, long = track.long, out: Member[] = [];
     const put = (kind: string, z: number, off: number, facing: number, clip: Member['clip'], tint?: string, lift = 0) => { const x = track.x(long + z) + off; out.push({ kind, position: [x, track.ground(x, long + z) + lift, long + z], facing, clip, phase: out.length * 1.3, tint }); };
     for (const s of [-1, 1]) { put('timurid-spear', 15, s * 6.2, Math.PI, 'idle', '#5f6f86'); put('timurid-spear', 25, s * 4.8, Math.PI - s * .3, 'wait', '#5f6f86'); }
-    put('timurid-man', 12.6, 1.7, Math.PI + .1, 'wait', '#7b2f33'); put('timurid-elder', 14, -1.5, Math.PI - .1, 'look', '#3d5a52');
+    put('timurid-man', 14.4, .9, Math.PI + .1, 'talk', '#7b2f33'); put('timurid-elder', 15.4, -2.4, Math.PI - .1, 'look', '#3d5a52');
     put('timurid-man', 7, 6.6, 3.9, 'talk', '#6d5a46'); put('timurid-man', 8, 7.8, 5.2, 'listen', '#4e5a66'); put('timurid-man', 3, -7.4, 2.4, 'crouch', '#7a5a3c'); put('timurid-archer', -14, -7.6, 2.6, 'idle', '#6a5b48'); put('timurid-archer', -34, 7.2, 3.6, 'look', '#6a5b48'); put('timurid-woman', -20, 8.8, 4, 'walk', '#7d4a55'); put('timurid-man', 26, 3.2, 2.9, 'talk2', '#54616e');
     for (const [z, off, facing, kind] of [[-6, 7.8, 1.3, 'horse-dark'], [-3.6, 8.2, 1.5, 'horse'], [-1.2, 7.9, 1.7, 'horse-grey'], [20, 9.4, 4.4, 'horse-light'], [22.6, 9.2, 4.7, 'horse'], [32, -8, .8, 'camel'], [35, -9.6, 1.4, 'camel']] as const) put(kind, z, off, facing, 'idle');
     return out;
