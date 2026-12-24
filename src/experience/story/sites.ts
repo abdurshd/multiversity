@@ -1,4 +1,5 @@
-import type { CharacterOutfit, EnvironmentId, Vec3 } from '../types';
+import type { Beat, CharacterOutfit, EnvironmentId, Vec3 } from '../types';
+import { streets } from '../walk/streets';
 import type { Decision } from '../store';
 
 export type Trade = 'scribe'|'radio'|'wire'|'bread'|'press'|'rail'|'clerk'|'clinic'|'network'|'water';
@@ -22,9 +23,9 @@ export const sites: Record<string, Site> = {
         refuge:['united-states','confederated-states','republic-alone'],loss:['british-victory','british-victory-yorktown']},
     'russian-empire': {world:'senate-1825',at:[8,.32,16],scale:.62,arrival:[4,.32,12],outfit:'frock-coat',trade:'clerk',cloth:'#406a5b',
         refuge:['charter'],loss:['suppression']},
-    'lenin-revolution': {world:'petrograd-1917',at:[0,.14,9],scale:.54,arrival:[-3,.14,7],outfit:'suit',trade:'rail',cloth:'#9b673b',
+    'lenin-revolution': {world:'petrograd-1917',at:[0,.24,15.8],scale:.945,arrival:[-5.2,.24,12.2],outfit:'suit',trade:'rail',cloth:'#9b673b',
         refuge:['coalition','assembly'],loss:['brittle']},
-    'ussr-collapse': {world:'union-square-1991',at:[0,.08,2],scale:.44,arrival:[-3,.08,3],outfit:'suit',trade:'rail',cloth:'#5d7087',
+    'ussr-collapse': {world:'union-square-1991',at:[0,.14,3.5],scale:.77,arrival:[-5.2,.14,5.2],outfit:'suit',trade:'rail',cloth:'#5d7087',
         refuge:['compact','protected'],loss:['fragmented','authority']},
     'hitler-rise': {world:'munich-1923',at:[0,.16,8],scale:1.1,arrival:[-5,.16,0],outfit:'homburg',trade:'press',cloth:'#61625a',
         refuge:['republic-endures','republic-defended'],loss:['downfall','himmler-reich','beer-hall','beer-hall-open']},
@@ -35,9 +36,9 @@ export const sites: Record<string, Site> = {
     'cold-war': {world:'berlin-1948',at:[0,.2,16],scale:.59,arrival:[5,.2,11],outfit:'frock-coat',trade:'bread',cloth:'#88584a',
         refuge:['wall-falls'],loss:['nuclear-war','soviet-victory','soviet-victory-berlin','soviet-victory-cuba','soviet-victory-convoy']},
     'covid-pandemic': {world:'covid-hospital',at:[0,.24,7],scale:1.17,arrival:[-5,.24,4],outfit:'scrubs',trade:'clinic',cloth:'#347d85',
-        refuge:['contained','peoples-vaccine','careful-country'],loss:['long-plague']},
+        refuge:['contained','peoples-vaccine','careful-country','open-door'],loss:['long-plague']},
     'ai-revolution': {world:'ai-campus',at:[0,.24,35],scale:1.37,arrival:[6,.23,35],outfit:'casual',trade:'network',cloth:'#74477c',
-        refuge:['partnership','careful-peace'],loss:['paperclip','flash-war','disconnect']},
+        refuge:['partnership','careful-peace','candle'],loss:['paperclip','flash-war','disconnect']},
     'future-earth': {world:'earth-2100',at:[0,.25,28],scale:1.18,arrival:[-6,.23,21],outfit:'jumpsuit',trade:'water',cloth:'#20828c',
         refuge:['among-the-stars','garden-of-minds'],loss:['silent-earth','silent-earth-coup','silent-earth-mars']},
     'world-war-2': {world:'london-1940', at:[16,.14,20],scale:1.55,outfit:'suit',trade:'radio',cloth:'#486979',arrival:[10,.13,14],
@@ -49,6 +50,32 @@ export const sites: Record<string, Site> = {
     'timur-legacy': {world:'samarkand-day', at:[0,.12,16], scale:.51, outfit:'scholar', trade:'scribe', cloth:'#b04439',
         arrival:[4,.15,9], refuge:['unified-succession'], loss:['historical-fragmentation']},
 };
+
+/** Spots chosen by hand where the choice's own camera would put the witness on top of something. */
+const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
+    'cuba-choice':{at:[1,.2,12.5],turn:0,scale:.72},'black-saturday':{at:[1,.2,12.5],turn:0,scale:.72},'luna-choice':{at:[1,.2,12.5],turn:0,scale:.72},
+    'kings-trial':{at:[4.4,.2,3.4],turn:.1,scale:.5},'terror-choice':{at:[-4.6,.2,3.2],turn:-.1,scale:.5},'brumaire-choice':{at:[4.4,.2,3],turn:.1,scale:.5},
+    'dday-choice':{at:[-2,.1,-4.6],turn:.15,scale:1},'dday-choice-b':{at:[-2,.1,-4.6],turn:.15,scale:1},
+    mandate:{at:[-5.4,.2,-11.5],turn:0,scale:.8},'plural-rights':{at:[-5,.2,-1.6],turn:.22,scale:.8},'party-rights':{at:[7.4,.2,-14.5],turn:0,scale:.7},'election-rights':{at:[-5,.2,-1.6],turn:.22,scale:.8},
+    logistics:{at:[-4,.05,4],turn:.2,scale:.8},distribution:{at:[-4,.05,4],turn:.2,scale:.8},settlement:{at:[4.6,.05,4],turn:-.2,scale:.8},safety:{at:[4.6,.05,4],turn:-.2,scale:.8},
+    'door-choice':{at:[1.7,.05,7.4],turn:0,scale:1.5},
+    'fords-choice':{at:[-1.6,.2,.6],turn:0,scale:.5},
+};
+
+/** Decisions taken at sea, where there is nowhere to stand. */
+const afloat=new Set(['incheon-choice','sumter-choice']);
+
+/** The witness comes to where the decision is made. Away from their own street, they stand where that scene's camera looks. */
+export function meeting(site:Site,beat:Beat|null|undefined):{ground:Site;away:boolean}{
+    if(beat?.kind!=='choice' || site.trade==='scribe' || beat.environment===site.world || afloat.has(beat.id))return {ground:site,away:false};
+    const by=spots[beat.id];
+    const {position:[x,,z],target:[u,,v]}=beat.camera;
+    const dx=u-x, dz=v-z, reach=Math.hypot(dx,dz);
+    const scale=by?.scale ?? Math.min(1.1,Math.max(.5,reach/15));
+    const floor=streets[beat.environment]?.zone.start[1] ?? .2;
+    const at:Vec3=by?.at ?? [x+dx/reach*15*scale, floor, z+dz/reach*15*scale];
+    return {away:true,ground:{...site,world:beat.environment,at,scale,turn:by?.turn ?? Math.atan2(-dx,-dz)}};
+}
 
 export const noteId=(beat:string,option:string)=>'source/'+beat+'/'+option;
 
@@ -68,7 +95,7 @@ const workplaces:Partial<Record<EnvironmentId,Access>>={
     'sarajevo-1914':{open:['speed-away','halt-in-belgrade','wheel','cancel','accept'],closed:['reverse','blank-cheque','send','refuse']},
     'seoul-1945':{open:['trusteeship','inchon','halt','fire-macarthur'],closed:['attack','nukes']},
     'berlin-1948':{open:['airlift','quarantine','secret-deal','hold-fire','grand-bargain'],closed:['withdraw','airstrike','strike','retaliate']},
-    'covid-hospital':{open:['warn','trace','waive'],closed:['silence','open']},
+    'covid-hospital':{open:['warn','trace','waive','brake'],closed:['silence','open','wait']},
     'ai-campus':{open:['talk','ubi','rights'],closed:['shutdown','ban','weapon']},
     'earth-2100':{open:['unify','recognize','preserve','join'],closed:['strike','blockade','consume']},
 };

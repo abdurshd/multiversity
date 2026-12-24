@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
 import type { EnvironmentId } from '../types';
+import { armed, families } from '../people/casting';
 import { b, InstancedBoxes, Crowd, type CrowdSpot } from './modern/kit';
 import { softSprite } from './textures';
 import { mulberry32 } from './parts';
@@ -102,6 +103,42 @@ function pedestrians(place: EnvironmentId): CrowdSpot[] {
     }
 }
 
+interface Company { spots: CrowdSpot[]; /** Height of an adult. */ tall: number; palette: string[]; kinds?: string[]; stroll?: number }
+
+const wool = ['#58606a', '#5e666f', '#525a63'], dress = ['#4b4238', '#3c4654', '#6b5846', '#74706a', '#5d3a34', '#2f3438'];
+const at = (x: number, y: number, z: number, count: number, facing: number, spread = 3): CrowdSpot => ({ at: [x, y, z], count, facing, spread });
+
+/** Everyone who was there: passers-by, deck crews, sentries and waiting infantry. */
+const companies: Partial<Record<EnvironmentId, Company[]>> = {
+    'senate-1825': [
+        { spots: [at(-5.6, .23, 24, 5, 2.6, 3), at(9.5, .23, 22, 6, -2.8, 4), at(3, .23, -17, 7, 0, 7)], tall: 3.05, palette: ['#6b5846', '#4b5868', '#74503f', '#8a7f6c', '#54604f'] },
+        { spots: [at(0, .23, -21, 5, Math.PI / 2, 4)], tall: 3.05, palette: ['#6b5846', '#4b5868', '#74503f'], stroll: 26 },
+    ],
+    'berlin-1914': [
+        { spots: [at(-20, .3, -28, 6, 0, 4), at(20.4, .3, -12, 6, 0, 4), at(-20, .3, 26, 6, 0, 4), at(20.4, .3, 38, 6, 0, 4)], tall: 3.05, palette: dress, stroll: 13, kinds: families('edwardian') },
+        { spots: [at(-12, .2, -57, 11, Math.PI, 7), at(12, .2, -57, 11, Math.PI, 7), at(0, .2, -61, 8, Math.PI, 7)], tall: 3.05, palette: dress },
+    ],
+    'marne-1914': [
+        { spots: [at(-22, .1, -7, 9, 2.3, 5), at(-41, .1, 2, 8, 2.2, 5), at(22, .1, -22, 9, -2.4, 6)], tall: 2.75, palette: ['#4b5f86', '#556a92', '#43577d'], kinds: ['soldier-1914'] },
+        { spots: [at(36, .1, 8, 5, .5, 5)], tall: 2.75, palette: dress },
+    ],
+    'western-front': [
+        { spots: [-28, -21, -5, 6, 24, 33].map((x, i) => at(x, 0, 60.4 + i % 2, 3, i % 3 ? Math.PI : 1.4, 3.6)), tall: 2.8, palette: wool, kinds: ['stahlhelm'] },
+    ],
+    'midway-1942': [
+        { spots: [at(-2, 8.5, -49, 3, 2.8), at(9, 8.5, -37, 3, -2.4), at(-10, 8.5, -24, 3, 1.7), at(8, 8.5, -13, 3, -1.8), at(-11.5, 8.5, 33, 4, 1.4), at(8, 8.5, 34, 3, -2)], tall: 2.6, palette: ['#7d97b4', '#5f7f9f', '#d8cf9a', '#b8553f', '#6e8e62'], kinds: ['sailor'] },
+        { spots: [at(-12, 8.5, 2, 3, 0, 1.6)], tall: 2.6, palette: ['#7d97b4', '#d8cf9a'], kinds: ['sailor'], stroll: 18 },
+    ],
+    gettysburg: [
+        { spots: [-34, -26, -8, 4, 20, 28, 40, 56, 63].map((x, i) => at(x, 0, 52.4 + i % 2 * .7, 4, Math.PI, 5.4)), tall: 3.5, palette: ['#46597a', '#3d5071', '#4f6382'], kinds: ['civilwar'] },
+        { spots: [at(-44, 0, 73, 5, 1.6, 4), at(44, 0, 70, 5, -1.5, 4)], tall: 3.5, palette: ['#46597a', '#3d5071'], kinds: ['civilwar'] },
+    ],
+    'reykjavik-1986': [
+        { spots: [at(27, .1, 12, 9, Math.PI + .5, 7), at(16, .1, 15, 6, Math.PI + .2, 5)], tall: 4.1, palette: ['#6f7d8f', '#a5685a', '#5d6a78', '#b39c78', '#6d8069', '#c9c2ae'], kinds: families('eighties') },
+        { spots: [at(-10, .1, -13, 2, .2, 3), at(9, .1, -13, 2, -.2, 3)], tall: 4.3, palette: ['#39424f'], kinds: ['police'] },
+    ],
+};
+
 export function StreetDetails({ place }: { place: EnvironmentId }) {
     const lanes = useMemo(() => pedestrians(place), [place]);
     const props = useMemo(() => fittings(place), [place]);
@@ -110,6 +147,9 @@ export function StreetDetails({ place }: { place: EnvironmentId }) {
     useFrame(({ clock }) => {
         if (cloud.current && !reduced) cloud.current.position.x = Math.sin(clock.elapsedTime * .17) * 4;
     });
+    const present = companies[place];
+    if (present) return <>{present.map(({ spots, tall, palette, kinds, stroll }, i) =>
+        <Crowd key={i} spots={spots} scale={tall} palette={palette} kinds={kinds} stroll={stroll} troops={!!kinds && kinds.some(armed)} seed={place.length * 7 + i} />)}</>;
     if (!props.length) return null;
     return <>
         <InstancedBoxes items={props} shadow />

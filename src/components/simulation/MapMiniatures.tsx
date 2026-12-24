@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { InstancedMesh, Matrix4 } from 'three';
-import { buildRank } from '../../experience/world/figures';
+import { buildMapSoldier } from './mapSoldier';
 import type { CampaignUnitState } from '../../simulation/campaignTypes';
 
 // Only these routes represent troop movements. Keep fleets, trade and civic
@@ -16,7 +16,7 @@ const columns = new Set([
 
 function Column({ color, chapter, compact }: { color: string; chapter: string; compact: boolean }) {
   const mesh = useRef<InstancedMesh>(null);
-  const rank = useMemo(() => buildRank(color, '#f4da9e', chapter === 'timur-legacy' ? 'conical' :
+  const rank = useMemo(() => buildMapSoldier(color, '#f4da9e', chapter === 'timur-legacy' ? 'conical' :
     ['us-independence', 'french-revolution'].includes(chapter) ? 'folded' : 'round'), [chapter, color]);
   const files = compact ? 6 : 9;
   useLayoutEffect(() => {

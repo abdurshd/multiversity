@@ -153,7 +153,7 @@ function spawnArmy(
         const lateral = mounted ? Math.sign(lane || 1) * ((anchor?.width ?? 70) / 2 + 5 + Math.abs(lane % 3) * 3.4)
             : lane * spacing + wing * (modern ? 6 : 4) + (rnd() - .5) * (modern ? .94 : .22);
         const depth = mounted ? Math.floor(Math.abs(lane) / 3) * 5 + row * 17 :
-            rowOffset + row * (specialist ? spacing : 3) + Math.abs(wing) * (modern ? 6 : 3) + wing * lane * .22;
+            rowOffset + row * (armour && type === 'cavalry' ? 9.4 : specialist ? spacing : 3) + Math.abs(wing) * (modern ? 6 : 3) + wing * lane * .22;
         const bluff = deployment?.objective.terrain === 'beach' && anchor?.hold && side === 'enemy';
         const x = baseX + (bluff ? wing * 14 : 0) + (anchor ? lateral * forwardZ - depth * forwardX : lateral);
         const z = baseZ + (bluff ? 7 * Math.cos(x * .095) : 0) + (anchor ? -lateral * forwardX - depth * forwardZ : sign * depth) + (rnd() - 0.5) * (modern ? 1.2 : .25);

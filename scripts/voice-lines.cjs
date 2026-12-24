@@ -57,9 +57,6 @@ if (chapterId === 'russian-empire') {
     const text = require('../src/experience/russia/text.ts').RUSSIA_TEXT[lang];
     for (const name of ['standDown', 'guarded', 'civic', 'officers', 'abolition', 'defer']) add(`${text[name]}. ${text[`${name}Text`]}`);
 }
-if (chapterId === 'ussr-collapse') {
-    for (const consequence of Object.values(locale.ui?.consequences ?? {})) add(consequence);
-}
 for (const reply of Object.values(locale.dispatch ?? {})) add(reply.text);
 for (const line of Object.values(locale.street?.voice ?? {})) add(line, locale.street.name);
 const list = [...lines.values()];

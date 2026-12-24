@@ -1,3 +1,6 @@
+import { Quarter, type Plot } from '../look/Quarter';
+import { Model } from './Model';
+import { buildSwitch, buildSwitchDown } from './modern/offSwitch';
 import { ServiceOrbits } from './places/ServiceOrbits';
 import { Lattice } from './places/Lattice';
 import { DataPortals } from './LivingSets';
@@ -7,6 +10,7 @@ import { DataPortals } from './LivingSets';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { Wood, type Planted } from '../look/Wood';
 import type { Vec3 } from '../types';
 import { Fire, mulberry32 } from './parts';
 import { pavingTexture } from './textures';
@@ -85,6 +89,16 @@ const ORB_COLOR: Record<OrbMood, string> = { calm: '#1f8fdc', dark: '#39424d', a
 const ORB_LINE: Record<OrbMood, string> = { calm: '#8fd8ff', dark: '#59626e', alarm: '#ff9a7a', warm: '#ffe0a0' };
 
 /** Juno: a core of light inside a turning lattice. */
+/** Points gathered into bands, like weather on a small planet. */
+const THOUGHTS = (() => {
+    const at = new Float32Array(3600 * 3);
+    for (let i = 0; i < 3600; i++) {
+        const y = 1 - 2 * (i + .5) / 3600, a = i * 2.39996 + Math.sin(y * 9) * .8, band = 2.45 + Math.sin(y * 17 + Math.sin(a * 2) * 1.4) * .16 + (i % 7 === 0 ? -.7 : 0), r = Math.sqrt(1 - y * y) * band;
+        at.set([Math.cos(a) * r, y * band, Math.sin(a) * r], i * 3);
+    }
+    return new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(at, 3));
+})();
+
 export function JunoOrb({ at, size = 1, mood = 'calm' }: { at: Vec3; size?: number; mood?: OrbMood }) {
     const shell = useRef<THREE.Group>(null);
     const core = useRef<THREE.Mesh>(null);
@@ -106,11 +120,14 @@ export function JunoOrb({ at, size = 1, mood = 'calm' }: { at: Vec3; size?: numb
                 <sphereGeometry args={[1.5, 32, 20]} />
                 <meshStandardMaterial color={color} emissive={color} emissiveIntensity={power} roughness={0.25} metalness={0.2} />
             </mesh>
+            <mesh>
+                <sphereGeometry args={[2.75, 48, 32]} />
+                <meshPhysicalMaterial color="#dcecff" transparent opacity={alive ? .16 : .22} roughness={.05} metalness={0} clearcoat={1} depthWrite={false} />
+            </mesh>
             <group ref={shell}>
-                <mesh>
-                    <icosahedronGeometry args={[2.6, 1]} />
-                    <meshBasicMaterial color={trace} wireframe toneMapped={false} />
-                </mesh>
+                <points geometry={THOUGHTS}>
+                    <pointsMaterial color={trace} size={.085} transparent opacity={alive ? .95 : .3} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+                </points>
                 <mesh rotation={[Math.PI / 2, 0, 0]}>
                     <torusGeometry args={[3.3, 0.07, 8, 64]} />
                     <meshBasicMaterial color={trace} toneMapped={false} />
@@ -127,18 +144,13 @@ export function JunoOrb({ at, size = 1, mood = 'calm' }: { at: Vec3; size?: numb
 
 /** Round-crowned trees in low planters. */
 export function CityTrees({ spots, night = false }: { spots: [number, number][]; night?: boolean }) {
+    const trees = useMemo(() => spots.map(([x, z], i): Planted => ({ at: [x, 1, z], tall: 11 + i % 3 * 1.5, species: i % 3 ? 'linden' : 'oak' })), [spots]);
     return (
         <group>
             <InstancedBoxes shadow items={spots.flatMap(([x, z]) => [
                 b(x, 0.5, z, 4.6, 1, 4.6, night ? '#3a4048' : '#cfd3cf'),
-                b(x, 3.4, z, 0.6, 5, 0.6, night ? '#2a231d' : '#6a4a32'),
             ])} />
-            {spots.map(([x, z], i) => (
-                <group key={i} position={[x, 7.6, z]}>
-                    <mesh castShadow scale={[1, 0.82, 1]}><icosahedronGeometry args={[3, 1]} /><meshStandardMaterial color={night ? '#1f3a2a' : '#4f9a4a'} roughness={0.9} flatShading /></mesh>
-                    <mesh castShadow position={[1.5, 1.2, 0.5]}><icosahedronGeometry args={[1.8, 1]} /><meshStandardMaterial color={night ? '#27452f' : '#63ad52'} roughness={0.9} flatShading /></mesh>
-                </group>
-            ))}
+            <Wood trees={trees} />
         </group>
     );
 }
@@ -155,27 +167,20 @@ function Placards({ spots, board, text, ink = '#1c1d20' }: { spots: [number, num
 
 /** Towers of a modern skyline, with lit or dead windows. */
 function Skyline({ spots, lit, tone, seed }: { spots: [number, number, number, number][]; lit: boolean; tone: string; seed: number }) {
-    const { blocks, windows } = useMemo(() => {
-        const random = mulberry32(seed);
-        const blocks: Placement[] = [];
-        const windows: Placement[] = [];
+    const { plots, roofs } = useMemo(() => {
+        const random = mulberry32(seed), plots: Plot[] = [], roofs: Placement[] = [];
         for (const [x, z, w, h] of spots) {
-            blocks.push(b(x, h / 2, z, w, h, w, tone), b(x, h + 1.4, z, w * 0.5, 2.8, w * 0.5, '#3b434c'));
-            for (let y = 5; y < h - 2; y += 4.4) {
-                const on = random() > (lit ? 0.25 : 0.86);
-                windows.push(b(x, y, z + w / 2 + 0.06, w * 0.86, 1.7, 0.1, on ? '#ffd9a0' : '#1f2933'));
-                windows.push(b(x - w / 2 - 0.06, y, z, 0.1, 1.7, w * 0.86, on ? '#ffd9a0' : '#1f2933'));
-                windows.push(b(x + w / 2 + 0.06, y, z, 0.1, 1.7, w * 0.86, random() > (lit ? 0.4 : 0.9) ? '#bfe6ff' : '#1f2933'));
-            }
+            const turn = (random() - .5) * .16, step = random() > .4;
+            plots.push({ x, z, wide: w, deep: w, high: step ? h * .72 : h, turn });
+            if (step) plots.push({ x: x + (random() - .5) * 2, z, wide: w * .72, deep: w * .72, high: h * 1.08, turn });
+            roofs.push(b(x, h * (step ? 1.08 : 1) + 1.4, z, w * .34, 2.8, w * .34, tone, [0, turn, 0]), b(x + w * .1, h * 1.08 + 5, z, .3, 8, .3, '#8f999f'));
         }
-        return { blocks, windows };
-    }, [spots, lit, tone, seed]);
-    return (
-        <group>
-            <InstancedBoxes shadow metal={0.3} items={blocks} />
-            <GlowBoxes items={windows} boost={lit ? 1.25 : 0.9} />
-        </group>
-    );
+        return { plots, roofs };
+    }, [spots, tone, seed]);
+    return <group>
+        <Quarter plots={plots} style="tower" lamps={lit ? .5 : .04} />
+        <InstancedBoxes shadow metal={.3} items={roofs} />
+    </group>;
 }
 
 /** Delivery drones crossing the sky on fixed loops. */
@@ -318,9 +323,15 @@ function Waveform({ quiet }: { quiet: boolean }) {
     );
 }
 
+/** Strips that come on along the walls when the power goes. */
+const EMERGENCY: Placement[] = [-1, 1].flatMap(side => Array.from({ length: 7 }, (_, i) => b(side * 24.7, 12.6, -13 + i * 7, 0.2, 0.34, 3.4, '#ff4a30')))
+    .concat([-1, 1].flatMap(side => Array.from({ length: 11 }, (_, i) => b(side * 24.6, 0.9, -14 + i * 4.4, 0.16, 0.12, 0.9, '#ffb060'))));
+const READY: Placement[] = [];
+
 export function ControlRoom() {
     const { id } = useStage();
-    const off = id === 'shutdown-outcome';
+    // the storm cuts the power, and only the copy on the hospital line still speaks
+    const copy = id === 'the-copy', off = copy || id === 'shutdown-outcome', whole = id === 'merge-outcome';
     const caged = id === 'contain-outcome';
     const open = id === 'talk-outcome';
     const desks = useMemo(() => {
@@ -335,7 +346,7 @@ export function ControlRoom() {
             items.push(b(side * 11, 1.9, -6, 7, 0.3, 2.6, '#2c3540'), b(side * 11, 0.95, -6.6, 6.4, 1.9, 1.2, '#222a33'));
         }
         // the off switch, the log terminal and the lectern Juno listens at
-        items.push(b(-18, 2.1, 6, 2.2, 4.2, 2.2, '#2a2f36'), b(-18, 0.22, 6, 5, 0.04, 5, '#c9a227'));
+        items.push(b(-18, 0.22, 6, 5, 0.04, 5, '#c9a227'), b(-18, 0.235, 6, 4.3, 0.04, 4.3, '#22272e'));
         items.push(b(18, 1.9, 6, 4.6, 0.3, 2.6, '#2c3540'), b(18, 0.95, 5.6, 4, 1.9, 1.2, '#222a33'));
         items.push(b(0, 1.8, -2.6, 3.2, 3.6, 1.2, '#2a323d'));
         return items;
@@ -349,16 +360,15 @@ export function ControlRoom() {
             }
             items.push(b(side * 11, 3.2, -6.8, 5, 1.9, 0.12, off ? '#1a2028' : '#2f86b0'));
         }
-        items.push(b(18, 3.5, 5.2, 3.6, 2.4, 0.12, off ? '#1a2028' : '#35a07c', [0.25, 0, 0]));
+        items.push(b(18, 3.5, 5.2, 3.6, 2.4, 0.12, off && !copy ? '#1a2028' : '#35a07c', [0.25, 0, 0]));
         items.push(b(0, 3.9, -2.5, 2.6, 0.5, 1, off ? '#1a2028' : '#6fb8d8', [0.5, 0, 0]));
-        items.push(b(-18, 5, 6, 0.5, 1.6, 0.5, '#ff4030'));
         // ring of light around the dais
         for (let i = 0; i < 24; i++) {
             const a = (i / 24) * Math.PI * 2;
             items.push(b(Math.cos(a) * 6.3, 0.64, -8 + Math.sin(a) * 6.3, 1.3, 0.08, 0.3, off ? '#2a3038' : caged ? '#d8643a' : '#3fa0cc', [0, -a + Math.PI / 2, 0]));
         }
         return items;
-    }, [off, caged]);
+    }, [off, caged, copy]);
     const cage = useMemo(() => [
         ...[[-5, -13], [5, -13], [-5, -3], [5, -3]].map(([x, z]) => b(x, 7.4, z, 0.5, 14, 0.5, '#59626e')),
         b(0, 14.4, -8, 10.5, 0.5, 10.5, '#59626e'),
@@ -371,14 +381,23 @@ export function ControlRoom() {
             <InstancedBoxes shadow metal={0.35} items={desks} />
             <GlowBoxes items={screens} boost={1} />
             <Waveform quiet={off} />
+            <Model build={off && !copy ? buildSwitchDown : buildSwitch} position={[-18, 0.2, 6]} rotation={[0, .85, 0]} scale={3.7} roughness={.42} metalness={.55} />
+            <GlowBoxes items={off ? EMERGENCY : READY} boost={off ? 1.6 : 1} />
             <Sign text={off ? 'JUNO · OFFLINE' : 'JUNO · ONLINE'} at={[0, 17.6, -16.3]} width={11} height={1.1} color={off ? '#8b95a1' : '#bfe9ff'} />
-            <JunoOrb at={[0, 8.6, -8]} mood={off ? 'dark' : caged ? 'alarm' : 'calm'} size={open ? 1.2 : 1} />
+            <JunoOrb at={[0, 8.6, -8]} mood={off ? 'dark' : caged ? 'alarm' : 'calm'} size={open || whole ? 1.2 : 1} />
+            {(copy || id === 'copy-choice') && <JunoOrb at={[18, 5.9, 5.3]} mood="calm" size={.24} />}
+            {copy && <pointLight position={[17.4, 6, 8]} intensity={130} distance={20} decay={1.6} color="#9fd8ff" />}
             {caged && <InstancedBoxes shadow metal={0.6} items={cage} />}
             <Crowd spots={staff} palette={['#d8dde2', '#3d5a80', '#5a5f6b', '#8a4b3a']} seed={71} scale={6} />
             {open && <Crowd spots={[{ at: [-9, 0, 10], count: 6, spread: 8, facing: Math.PI }, { at: [10, 0, 11], count: 6, spread: 8, facing: Math.PI }]} palette={TODAY_PEOPLE} seed={73} scale={6} />}
-            <pointLight position={[-18, 6, 7]} intensity={off ? 60 : 26} distance={18} color="#ff5040" />
-            <pointLight position={[0, 17, 10]} intensity={off ? 50 : 150} distance={70} decay={1.4} color={off ? '#ff8a70' : '#dbe8ff'} />
-            <hemisphereLight args={['#b4c8e4', '#2c343e', off ? 0.4 : 0.7]} />
+            {off ? <>
+                {[[-21, 13, -2], [21, 13, -2], [-21, 13, 14], [21, 13, 14]].map(([x, y, z]) => <pointLight key={`${x}${z}`} position={[x, y, z]} intensity={260} distance={46} decay={1.7} color="#ff5a3c" />)}
+                <pointLight position={[-11, 9, 11]} intensity={170} distance={26} decay={1.5} color="#cfe0ff" />
+            </> : <>
+                <pointLight position={[-15.5, 6, 8]} intensity={26} distance={18} color="#ff5040" />
+                <pointLight position={[0, 17, 10]} intensity={150} distance={70} decay={1.4} color="#dbe8ff" />
+            </>}
+            <hemisphereLight args={off ? ['#7f95b8', '#3a2c30', 1.15] : ['#b4c8e4', '#2c343e', 0.7]} />
         </group>
     );
 }

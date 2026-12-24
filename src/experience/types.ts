@@ -31,6 +31,8 @@ export interface CameraShot {
 export interface NarrationLine {
     speaker?: string;
     text: string;
+    /** An ending's line told only to players who carry this flag. */
+    when?: string;
     /** Seconds before this line yields to the next (after typing finishes). */
     hold?: number;
 }
@@ -337,6 +339,7 @@ export type EnvironmentId =
     | 'sarajevo-1914'
     | 'berlin-1914'
     | 'marne-1914'
+    | 'paris-1914'
     | 'western-front'
     | 'compiegne'
     | 'washington-1917'
@@ -345,6 +348,7 @@ export type EnvironmentId =
     | 'midway-1942'
     | 'el-alamein'
     | 'southwick-1944'
+    | 'channel-1944'
     | 'normandy-1944'
     | 'seoul-1945'
     | 'busan-1950'
@@ -356,6 +360,7 @@ export type EnvironmentId =
     | 'union-square-1991'
     | 'union-hall-1991'
     | 'covid-hospital'
+    | 'covid-ward'
     | 'covid-depot'
     | 'covid-city'
     | 'munich-1923'
@@ -394,6 +399,9 @@ export interface EndingDef {
     statGates?: Partial<Record<StatKey, ['<' | '>=', number]>>;
     /** Higher wins when several endings match. */
     priority: number;
+    /** Where the ending is shown, when that is not where the last scene was. */
+    environment?: EnvironmentId;
+    camera?: { position: Vec3; target: Vec3; fov?: number };
     /** This ending is (roughly) the world that really happened. */
     historical?: boolean;
 }

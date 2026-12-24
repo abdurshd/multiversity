@@ -18,37 +18,38 @@ export const leninRevolutionScript: ExperienceScript = {
             "id": "arrival",
             "kind": "cinematic",
             "environment": "petrograd-1917",
+            "place": { "title": "Petrograd", "subtitle": "September 1917" },
             "next": "district",
             "shots": [
                 {
                     "path": [
-                        [1.46, 4.96, 23.7],
-                        [6.1, 4.58, 18.76]
+                        [2.55, 8.68, 41.48],
+                        [10.67, 8.02, 32.83]
                     ],
                     "lookPath": [
-                        [6.1, 4.04, -19]
+                        [10.67, 7.07, -33.25]
                     ],
                     "duration": 9,
                     "fov": 46
                 },
                 {
                     "path": [
-                        [-4.5, 2.8, 14],
-                        [-5.4, 2.7, 12]
+                        [-7.88, 4.9, 24.5],
+                        [-9.45, 4.73, 21]
                     ],
                     "lookPath": [
-                        [-10.5, 2.35, 3]
+                        [-18.38, 4.11, 5.25]
                     ],
                     "duration": 7,
                     "fov": 46
                 },
                 {
                     "path": [
-                        [8.6, 5.1, -12],
-                        [6.7, 4.6, -16]
+                        [15.05, 8.92, -21],
+                        [11.72, 8.05, -28]
                     ],
                     "lookPath": [
-                        [0, 5.5, -38]
+                        [0, 9.62, -66.5]
                     ],
                     "duration": 7,
                     "fov": 42
@@ -71,24 +72,25 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "explore",
             "environment": "petrograd-1917",
             "camera": {
-                "position": [6.5, 12, 33],
-                "target": [0.5, 4, -10]
+                "position": [11.38, 21, 57.75],
+                "target": [0.88, 7, -17.5]
             },
             "prompt": "What does the district need before you can bargain?",
             "hotspots": [
                 {
                     "id": "lenin-bread",
-                    "position": [-10.5, 0.18, 6],
+                    "icon": "🍞",
+                    "position": [-18.38, 0.32, 10.5],
                     "label": "Bread queue",
                     "title": "A city cannot eat a slogan",
                     "description": "The bakery is running short. A worker asks who can check the rations if another wagon fails to arrive.",
                     "closeUp": {
                         "path": [
-                            [-4.4, 3.2, 12],
-                            [-4.4, 3.2, 12]
+                            [-7.7, 5.6, 21],
+                            [-7.7, 5.6, 21]
                         ],
                         "lookPath": [
-                            [-11, 2.25, 3.4]
+                            [-19.25, 3.94, 5.95]
                         ],
                         "duration": 0.65,
                         "fov": 46
@@ -96,17 +98,18 @@ export const leninRevolutionScript: ExperienceScript = {
                 },
                 {
                     "id": "lenin-rail",
-                    "position": [13.2, 0.18, -3],
+                    "icon": "🚂",
+                    "position": [23.1, 0.32, -5.25],
                     "label": "Railway dispatch",
                     "title": "The line that feeds Petrograd",
                     "description": "The dispatch crew will move the grain if elected workers and residents can inspect what reaches the city.",
                     "closeUp": {
                         "path": [
-                            [7.8, 3.35, 6.8],
-                            [7.8, 3.35, 6.8]
+                            [13.65, 5.86, 11.9],
+                            [13.65, 5.86, 11.9]
                         ],
                         "lookPath": [
-                            [15, 2.1, -4.7]
+                            [26.25, 3.68, -8.22]
                         ],
                         "duration": 0.65,
                         "fov": 46
@@ -114,17 +117,18 @@ export const leninRevolutionScript: ExperienceScript = {
                 },
                 {
                     "id": "lenin-press",
-                    "position": [-9.3, 0.18, -13],
+                    "icon": "📰",
+                    "position": [-16.28, 0.32, -22.75],
                     "label": "Printing room",
                     "title": "Who may disagree?",
                     "description": "The printers want to keep publishing criticism whoever takes power. Will the next government let them?",
                     "closeUp": {
                         "path": [
-                            [-3.5, 2.85, -8.6],
-                            [-3.5, 2.85, -8.6]
+                            [-6.12, 4.99, -15.05],
+                            [-6.12, 4.99, -15.05]
                         ],
                         "lookPath": [
-                            [-10.8, 2.2, -15.5]
+                            [-18.9, 3.85, -27.12]
                         ],
                         "duration": 0.65,
                         "fov": 43
@@ -132,17 +136,18 @@ export const leninRevolutionScript: ExperienceScript = {
                 },
                 {
                     "id": "lenin-council",
-                    "position": [0, 0.18, -31],
+                    "icon": "🏛",
+                    "position": [0, 0.32, -54.25],
                     "label": "Enter negotiations",
                     "title": "The council is waiting",
                     "description": "Supply, authority and the right to oppose are on the table. What you promise here will affect who stands with you later.",
                     "closeUp": {
                         "path": [
-                            [4.8, 5, -19],
-                            [4.8, 5, -19]
+                            [8.4, 8.75, -33.25],
+                            [8.4, 8.75, -33.25]
                         ],
                         "lookPath": [
-                            [0, 5, -36]
+                            [0, 8.75, -63]
                         ],
                         "duration": 0.65,
                         "fov": 43
@@ -156,8 +161,8 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "choice",
             "environment": "petrograd-1917",
             "camera": {
-                "position": [7.2, 3.6, 9.5],
-                "target": [15.3, 2.15, -6]
+                "position": [12.6, 6.3, 16.62],
+                "target": [26.78, 3.76, -10.5]
             },
             "title": "Bread before power",
             "prompt": "A grain train waits outside Petrograd. Who should control its delivery?",
@@ -209,15 +214,16 @@ export const leninRevolutionScript: ExperienceScript = {
             "id": "ledger-result",
             "kind": "cinematic",
             "environment": "petrograd-1917",
+            "place": { "title": "Railway dispatch", "subtitle": "Joint inspection" },
             "next": "mandate",
             "shots": [
                 {
                     "path": [
-                        [9.1, 2.8, 1.8],
-                        [10.4, 2.5, 0.4]
+                        [15.92, 4.9, 3.15],
+                        [18.2, 4.38, 0.7]
                     ],
                     "lookPath": [
-                        [14.2, 1.6, -4]
+                        [24.85, 2.8, -7]
                     ],
                     "duration": 7,
                     "fov": 40
@@ -233,15 +239,16 @@ export const leninRevolutionScript: ExperienceScript = {
             "id": "guards-result",
             "kind": "cinematic",
             "environment": "petrograd-1917",
+            "place": { "title": "Railway dispatch", "subtitle": "Under guard" },
             "next": "mandate",
             "shots": [
                 {
                     "path": [
-                        [17.9, 2.9, -.35],
-                        [17.2, 2.77, -1.6]
+                        [28.4, 5.08, -0.2],
+                        [27.2, 4.85, -1.6]
                     ],
                     "lookPath": [
-                        [14.8, 1.8, -8.9]
+                        [25.6, 3.15, -15.58]
                     ],
                     "duration": 7,
                     "fov": 43
@@ -257,15 +264,16 @@ export const leninRevolutionScript: ExperienceScript = {
             "id": "defer-result",
             "kind": "cinematic",
             "environment": "petrograd-1917",
+            "place": { "title": "Bakery", "subtitle": "Still waiting" },
             "next": "mandate",
             "shots": [
                 {
                     "path": [
-                        [-3.8, 2.7, 16.4],
-                        [-4.4, 2.65, 14.7]
+                        [-6.65, 4.73, 28.7],
+                        [-7.7, 4.64, 25.72]
                     ],
                     "lookPath": [
-                        [-10.6, 1.5, 9]
+                        [-18.55, 2.62, 15.75]
                     ],
                     "duration": 7,
                     "fov": 44
@@ -282,8 +290,8 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "choice",
             "environment": "smolny-1917",
             "camera": {
-                "position": [1.9, 2.98, -2.2],
-                "target": [0.37, 1.80, -10.7]
+                "position": [3.32, 5.21, -3.85],
+                "target": [0.65, 3.15, -18.72]
             },
             "title": "Who should govern?",
             "prompt": "Lenin calls for a transfer of power. Socialist rivals fear one-party rule. Whose authority will you back?",
@@ -334,15 +342,16 @@ export const leninRevolutionScript: ExperienceScript = {
             "id": "plural-bridge",
             "kind": "cinematic",
             "environment": "smolny-1917",
+            "place": { "title": "Smolny", "subtitle": "The delegates stay" },
             "next": "plural-rights",
             "shots": [
                 {
                     "path": [
-                        [4.88, 2.38, -.05],
-                        [4.27, 2.18, -.55]
+                        [8.54, 4.17, -0.09],
+                        [7.47, 3.82, -0.96]
                     ],
                     "lookPath": [
-                        [-.97, 1.35, -4.81]
+                        [-1.7, 2.36, -8.42]
                     ],
                     "duration": 7,
                     "fov": 42
@@ -358,26 +367,27 @@ export const leninRevolutionScript: ExperienceScript = {
             "id": "party-bridge",
             "kind": "cinematic",
             "environment": "petrograd-1917",
+            "place": { "title": "Petrograd", "subtitle": "6–7 November 1917" },
             "next": "party-rights",
             "shots": [
                 {
                     "path": [
-                        [10.85, 5.68, -9.9],
-                        [10.3, 5.13, -12.1]
+                        [8.4, 8.2, -27],
+                        [6.2, 7.4, -31]
                     ],
                     "lookPath": [
-                        [.65, 4.8, -34.8]
+                        [1.14, 8.4, -60.9]
                     ],
                     "duration": 7,
                     "fov": 42
                 },
                 {
                     "path": [
-                        [-4.1, 2.65, -26.3],
-                        [-3.45, 2.5, -27.4]
+                        [-7.17, 4.64, -46.02],
+                        [-6.04, 4.38, -47.95]
                     ],
                     "lookPath": [
-                        [0, 2.8, -35.7]
+                        [0, 4.9, -62.48]
                     ],
                     "duration": 7,
                     "fov": 45
@@ -396,35 +406,47 @@ export const leninRevolutionScript: ExperienceScript = {
             "id": "election-bridge",
             "kind": "cinematic",
             "environment": "smolny-1917",
+            "place": { "title": "Smolny", "subtitle": "The decision to wait" },
+            "next": "election-street",
+            "shots": [
+                {
+                    "path": [
+                        [9.62, 4.38, 1.57],
+                        [8.22, 3.97, 0.35]
+                    ],
+                    "lookPath": [
+                        [2.62, 2.59, -7.88]
+                    ],
+                    "duration": 7,
+                    "fov": 39
+                }
+            ],
+            "narration": [
+                {
+                    "text": "Your committee will wait for a national vote. The ballot box settles who may govern once the votes are counted."
+                }
+            ]
+        },
+        "election-street": {
+            "id": "election-street",
+            "kind": "cinematic",
+            "environment": "petrograd-1917",
+            "place": { "title": "Outside Smolny", "subtitle": "War and land" },
             "next": "election-rights",
             "shots": [
                 {
                     "path": [
-                        [5.5, 2.5, 0.9],
-                        [4.7, 2.27, 0.2]
+                        [-2.6, 5.9, -13.6],
+                        [-4.2, 5.4, -15.4]
                     ],
                     "lookPath": [
-                        [1.5, 1.48, -4.5]
-                    ],
-                    "duration": 7,
-                    "fov": 39
-                },
-                {
-                    "path": [
-                        [-3.9, 2.8, -9.45],
-                        [-4.7, 2.62, -10.0]
-                    ],
-                    "lookPath": [
-                        [-8.8, 1.75, -18.9]
+                        [-15.4, 3.06, -33.07]
                     ],
                     "duration": 7,
                     "fov": 40
                 }
             ],
             "narration": [
-                {
-                    "text": "Your committee will wait for a national vote. The ballot box settles who may govern once the votes are counted."
-                },
                 {
                     "text": "Outside, soldiers are leaving the front and disputes over land are spreading. Those problems will be waiting for whoever wins."
                 }
@@ -435,8 +457,8 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "choice",
             "environment": "smolny-1917",
             "camera": {
-                "position": [-6.8, 2.7, -1.05],
-                "target": [-2.55, 1.5, -4.12]
+                "position": [-11.9, 4.73, -1.84],
+                "target": [-4.46, 2.62, -7.21]
             },
             "title": "The right to oppose",
             "prompt": "A newspaper attacks your committee. Can your partners challenge you publicly?",
@@ -473,8 +495,8 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "choice",
             "environment": "smolny-1917",
             "camera": {
-                "position": [6.3, 2.7, -2],
-                "target": [7.15, 1.9, -11.8]
+                "position": [11.03, 4.73, -3.5],
+                "target": [12.51, 3.32, -20.65]
             },
             "title": "Who can challenge the new government?",
             "prompt": "The elected Constituent Assembly claims the right to govern. What will you concede to it?",
@@ -513,8 +535,8 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "choice",
             "environment": "smolny-1917",
             "camera": {
-                "position": [5.25, 2.52, -0.55],
-                "target": [1.72, 1.48, -4.5]
+                "position": [9.19, 4.41, -0.96],
+                "target": [3.01, 2.59, -7.88]
             },
             "title": "A promise needs a date",
             "prompt": "Will you commit to the election or put it off until the emergency passes?",
@@ -551,15 +573,16 @@ export const leninRevolutionScript: ExperienceScript = {
             "id": "reflection",
             "kind": "cinematic",
             "environment": "smolny-1917",
+            "place": { "title": "Smolny", "subtitle": "Decisions on record" },
             "next": "end",
             "shots": [
                 {
                     "path": [
-                        [1.3, 3.25, -0.2],
-                        [0.95, 3, -0.75]
+                        [2.27, 5.69, -0.35],
+                        [1.66, 5.25, -1.31]
                     ],
                     "lookPath": [
-                        [-0.4, 1.37, -4.5]
+                        [-0.7, 2.4, -7.88]
                     ],
                     "duration": 7,
                     "fov": 42
@@ -579,6 +602,8 @@ export const leninRevolutionScript: ExperienceScript = {
     "endings": [
         {
             "id": "coalition",
+            "environment": "smolny-1917",
+            "camera": { "position": [6.51, 4.62, -0.19], "target": [-1.14, 2.68, -8.61], "fov": 46 },
             "title": "A table with more than one voice",
             "subtitle": "Counterfactual · accountable coalition",
             "icon": "◈",
@@ -597,6 +622,8 @@ export const leninRevolutionScript: ExperienceScript = {
         },
         {
             "id": "assembly",
+            "environment": "smolny-1917",
+            "camera": { "position": [6.33, 4.25, -1.05], "target": [3.08, 2.48, -8.14], "fov": 42 },
             "title": "The ballot remains open",
             "subtitle": "Counterfactual · an electoral bargain",
             "icon": "◈",
@@ -615,6 +642,8 @@ export const leninRevolutionScript: ExperienceScript = {
         },
         {
             "id": "limited",
+            "environment": "smolny-1917",
+            "camera": { "position": [10.33, 4.73, -8.21], "target": [12.69, 3.26, -21.4], "fov": 43 },
             "title": "Power accepts a boundary",
             "subtitle": "Counterfactual · a constrained victory",
             "icon": "◈",
@@ -632,6 +661,8 @@ export const leninRevolutionScript: ExperienceScript = {
         },
         {
             "id": "consolidation",
+            "environment": "petrograd-1917",
+            "camera": { "position": [-5.42, 5.18, -49.35], "target": [0.0, 5.77, -64.28], "fov": 42 },
             "historical": true,
             "title": "Power without a rival mandate",
             "subtitle": "Historical direction · assembly dissolved",
@@ -650,6 +681,8 @@ export const leninRevolutionScript: ExperienceScript = {
         },
         {
             "id": "brittle",
+            "environment": "petrograd-1917",
+            "camera": { "position": [-8.14, 4.62, 23.62], "target": [-17.59, 2.54, 14.63], "fov": 46 },
             "title": "Promises without trust",
             "subtitle": "Counterfactual · a fragile settlement",
             "icon": "◈",

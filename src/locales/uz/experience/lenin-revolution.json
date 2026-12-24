@@ -19,6 +19,10 @@
   },
   "beats": {
     "arrival": {
+      "place": {
+        "title": "Petrograd",
+        "subtitle": "1917-yil sentabr"
+      },
       "narration": {
         "0": {
           "text": "Monarxiya quladi. Non yetishmayapti, urush davom etyapti. Muvaqqat hukumat ham, saylangan sovetlar ham boshqaruv huquqini talab qilmoqda."
@@ -75,6 +79,10 @@
       }
     },
     "ledger-result": {
+      "place": {
+        "title": "Vokzal",
+        "subtitle": "Birgalikdagi nazorat"
+      },
       "narration": {
         "0": {
           "text": "Birinchi vagon birgalikdagi tekshiruv ostida boʻshatiladi. Qoʻmita mustaqil qaror qilish vakolatining bir qismidan voz kechadi, temiryoʻl vakillari esa muzokarada qoladi."
@@ -82,6 +90,10 @@
       }
     },
     "guards-result": {
+      "place": {
+        "title": "Vokzal",
+        "subtitle": "Qurolli soqchilar"
+      },
       "narration": {
         "0": {
           "text": "Don qurolli soqchilar bilan keladi. Temiryoʻl vakillarining ayrimlari ketadi. Yukni oldingiz, ammo yoningizda qolishga tayyor odamlar kamaydi."
@@ -89,6 +101,10 @@
       }
     },
     "defer-result": {
+      "place": {
+        "title": "Nonvoyxona",
+        "subtitle": "Navbat davom etmoqda"
+      },
       "narration": {
         "0": {
           "text": "Vazirlik chora koʻrishga vaʼda beradi. Non navbati uzayadi. Siz Smolniyga don yetkazish boʻyicha kelishuvsiz borasiz."
@@ -114,6 +130,10 @@
       }
     },
     "plural-bridge": {
+      "place": {
+        "title": "Smolniy",
+        "subtitle": "Vakillar muzokarada qoladi"
+      },
       "narration": {
         "0": {
           "text": "Boshqa sotsialistik vakillar muzokarada qoladi. Ular hukumatni tanqid qilganida ham gapirish huquqiga ega boʻlishini bilmoqchi."
@@ -121,6 +141,10 @@
       }
     },
     "party-bridge": {
+      "place": {
+        "title": "Petrograd",
+        "subtitle": "1917-yil 6–7-noyabr"
+      },
       "narration": {
         "0": {
           "text": "6–7-noyabrda bolsheviklar boshchiligidagi kuchlar Petrogradning muhim nuqtalarini egalladi."
@@ -131,11 +155,23 @@
       }
     },
     "election-bridge": {
+      "place": {
+        "title": "Smolniy",
+        "subtitle": "Saylovni kutish qarori"
+      },
       "narration": {
         "0": {
           "text": "Qoʻmitangiz umumxalq saylovini kutadi. Ovozlar sanalgach, mamlakatni kim boshqarishi maʼlum boʻladi."
-        },
-        "1": {
+        }
+      }
+    },
+    "election-street": {
+      "place": {
+        "title": "Smolniy tashqarisi",
+        "subtitle": "Urush va yer"
+      },
+      "narration": {
+        "0": {
           "text": "Askarlar frontni tark etmoqda, yer talashlari esa avj olyapti. Kim saylovda yutsa ham, bu muammolar uning oldida turadi."
         }
       }
@@ -183,6 +219,10 @@
       }
     },
     "reflection": {
+      "place": {
+        "title": "Smolniy",
+        "subtitle": "Qayd etilgan qarorlar"
+      },
       "narration": {
         "0": {
           "text": "Kengash yakuniy qaroringizni eshitdi. Vakillar muzokaradan shu majburiyatlar bilan chiqadi."
@@ -239,60 +279,6 @@
   },
   "title": "Petrograd: vaʼdaning ogʻirligi",
   "era": "Petrograd · 1917-yil sentabr – 1918-yil yanvar",
-  "ui": {
-    "enter": "Petrogradga kirish",
-    "next": "Davom etish",
-    "seeEnding": "Natijani koʻrish",
-    "places": "Petrograd tumani",
-    "back": "Tumanga qaytish",
-    "continue": "Muzokarani boshlash",
-    "confirm": "Qarorni tasdiqlash",
-    "cancel": "Qayta oʻylash",
-    "commitments": "Qarorlaringiz",
-    "rewindTo": "Qaytish · {{choice}}",
-    "restart": "Qayta oʻynash",
-    "outcomes": "Boshqa yakunlar va qaytish yoʻllari",
-    "historical": "Tarixdagi yoʻl",
-    "visited": "Xabar oʻqildi",
-    "start": "Siz bolsheviklarning tuman vakilisiz. Shaharga nima kerakligini bilib oling va qaysi vakolatlarni boʻlishishga tayyor ekaningizni hal qiling.",
-    "scenes": {
-      "arrival": [
-        "Petrograd · 1917-yil sentabr",
-        "Non navbati",
-        "Murosa taklifi"
-      ],
-      "ledger-result": [
-        "Vokzal · Birgalikdagi nazorat"
-      ],
-      "guards-result": [
-        "Vokzal · Qurolli soqchilar"
-      ],
-      "defer-result": [
-        "Nonvoyxona · Navbat davom etmoqda"
-      ],
-      "plural-bridge": [
-        "Smolniy · Vakillar muzokarada qoladi"
-      ],
-      "party-bridge": [
-        "Petrograd · 1917-yil 6–7-noyabr",
-        "Smolniy · Qoʻzgʻolondan keyin"
-      ],
-      "election-bridge": [
-        "Smolniy · Saylovni kutish qarori",
-        "Smolniy tashqarisi · Urush va yer"
-      ],
-      "reflection": [
-        "Smolniy · Qayd etilgan qarorlar"
-      ]
-    },
-    "marks": {
-      "coalition": "Muxolifat oʻrinlarini saqlab qoldi",
-      "assembly": "Qoʻmita qarorni saylovchilarga havola qiladi",
-      "limited": "Majlis vakolatlarini saqlab qoldi",
-      "consolidation": "Majlis tarqatib yuborildi",
-      "brittle": "Kelishuv tarafdorlarini yoʻqotdi"
-    }
-  },
   "characters": {
     "lenin": {
       "name": "Vladimir Lenin",

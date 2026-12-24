@@ -1,8 +1,11 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
+import { photographed } from '../../look/photo';
 import { palette, seeded } from './geometry';
 
 function surfaceTexture(kind: 'snow' | 'ice' | 'plaster' | 'timber') {
+    const photo = kind === 'snow' ? photographed('snow', '#dae4ec', [1, 1], { contrast: .8 }) : kind === 'timber' ? photographed('boards', '#6c4937') : null;
+    if (photo) return photo;
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 256;
     const ctx = canvas.getContext('2d');

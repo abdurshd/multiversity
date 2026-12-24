@@ -1,23 +1,8 @@
+import { Building } from '../Building';
+import { buildStores } from '../civilwar/buildings';
 import { Street, SetMesh, SetPieces, Inscription, Drift } from './Street';
-function block(opening = false) {
+function block() {
     const s = new SetPieces();
-    for (const x of opening ? [2, 28, 41, 54] : [28, 41, 54]) {
-        const h = x === 28 ? 15 : 12;
-        s.box(x % 2 ? '#844631' : '#66483e', [12.8, h, 14], [x, h / 2, -15.8]);
-        for (const y of [5.65, h - 0.2, h + 0.19]) s.box('#c39160', [13.14, 0.31, 0.79], [x, y, -8.6]);
-        for (const dx of [-5.5, 5.5]) s.box('#412e25', [0.46, 6, 0.47], [x + dx, 3, -8.15]);
-        for (const dx of [-4, -1.34, 1.34, 4])
-            for (const y of [2.83, 8.48]) {
-                s.box('#edd3a2', [2.32, 3.83, 0.125], [x + dx, y, -8.68]);
-                for (let i = 0; i < 6; i++)
-                    s.box(
-                        i % 2 && x > 2 ? '#e7aa5f' : '#623b2a',
-                        [0.9, 1.08, 0.146],
-                        [x + dx + (i % 2) - 0.5, y + Math.floor(i / 2) * 1.17 - 1.17, -8.57],
-                    );
-            }
-        s.box('#533e35', [1.27, 3, 1.27], [x + 3, h, -14]);
-    }
     for (let i = -5; i <= 5; i++) {
         s.box('#755038', [0.95, 0.36, 2.1], [15 + i, 0.18, -7]);
         s.box('#b38859', [0.91, 0.083, 2.1], [15 + i, 0.37, -7]);
@@ -36,21 +21,23 @@ function block(opening = false) {
     for (const z of [-8, -7.6]) s.box('#deae72', [12.94, 0.16, 0.28], [15, 8.86, z]);
     return s.finish();
 }
-const election = () => block(true);
+const CORNER = buildStores(1, 5), PARADE = buildStores(4, 8);
 export function Returns({ opening }: { opening: boolean }) {
     return (
         <>
-            <SetMesh build={opening ? election : block} shadows />
+            <SetMesh build={block} shadows />
+            {opening && <Building build={CORNER} at={[2, 0, -15.8]} lit={.7} />}
+            <Building build={PARADE} at={[41, 0, -15.8]} lit={.6} />
             {opening && (
                 <Inscription
                     lines={['DRY GOODS']}
-                    at={[2, 5.71, -8.03]}
-                    size={[9, 1.28]}
+                    at={[2, 5.25, -8.2]}
+                    size={[6.4, .62]}
                     paper="#244040"
                     ink="#edd298"
                 />
             )}
-            <Inscription lines={['BOOKS  &  STATIONERY']} at={[28, 5.71, -8.03]} size={[10, 1.23]} />
+            <Inscription lines={['BOOKS  &  STATIONERY']} at={[27.6, 5.25, -8.2]} size={[7, .62]} />
             {opening && <Drift at={[5, 13, -14]} width={3.3} />}
             <Street
                 height={5.12}

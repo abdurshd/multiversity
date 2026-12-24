@@ -622,12 +622,12 @@ export const worldWar1Script: ExperienceScript = {
         'paris-falls': {
             kind: 'cinematic',
             id: 'paris-falls',
-            environment: 'marne-1914',
+            environment: 'paris-1914',
             next: 'ending',
             shots: [
-                { path: [[16, 11, -44], [8, 16, -68]], lookPath: [[-2, 7, -83], [-30, 17, -163]], fov: 56, duration: 8 },
-                { path: [[-7, 20, -84], [-12, 18, -92]], lookPath: [[-42, 19, -161]], fov: 55, duration: 7 },
-                { path: [[8, 8, -46], [4, 7, -51]], lookPath: [[-2, 3, -66]], fov: 55, duration: 7 },
+                { path: [[74, 6, 18], [66, 7, 24]], lookPath: [[-30, 14, 26]], fov: 46, duration: 8 },
+                { path: [[30, 5, 44], [18, 6, 46]], lookPath: [[-14, 6, 10]], fov: 48, duration: 7 },
+                { path: [[88, 26, -44], [80, 30, -36]], lookPath: [[-60, 14, 26]], fov: 44, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The French line breaks. Within a week, German cavalry rides past the Paris forts and the city is surrounded, as it was in 1870.', hold: 3.8 },

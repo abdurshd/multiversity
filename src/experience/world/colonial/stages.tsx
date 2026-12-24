@@ -1,38 +1,28 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { PerspectiveCamera, type Group } from 'three';
+import { PerspectiveCamera, type Group, type SpotLight } from 'three';
 import type { Vec3 } from '../../types';
-import { mulberry32 } from '../parts';
-import { beam, box, piece, place, Scenery, type Piece } from './geometry';
+import { beam, box, piece, Scenery, type Piece } from './geometry';
 import { Actor, Formation } from './people';
 import { Standard } from './field';
+import { Chairs, Table, type Place } from '../Furniture';
+import { Model } from '../Model';
+import { buildUrn } from '../joinery';
+import { Building } from '../Building';
+import { herringbone, planks, rug } from '../floors';
+import { Chandelier, Drapes, Room as Hall, Rug, Sash, type Opening, type RoomLook } from '../Rooms';
+import { buildTerraces, type Row } from './buildings';
 
 type Chamber = 'assembly' | 'convention' | 'george' | 'talks' | 'dominion' | 'versailles';
 
 const ivory = '#e5d6b5';
 const walnut = '#503528';
 const gold = '#c9a064';
-const oak = '#87614a';
 const paper = '#e6d4a9';
 
-function desk(at: Vec3, w: number, d: number, cloth = '#40584c') {
-    return place([
-        box([0, 2.04, 0], [w, 0.23, d], walnut),
-        box([0, 2.18, 0], [w * 0.78, 0.07, d * 0.97], cloth),
-        box([0, 1.81, 0], [w * 0.94, 0.34, d * 0.87], oak),
-        ...[-1, 1].flatMap(x => [-1, 1].map(z => box([x * (w / 2 - 0.24), 0.94, z * (d / 2 - 0.24)], [0.24, 1.86, 0.24], walnut))),
-    ], at, 0);
-}
-
-function seat(at: Vec3, yaw = 0, color = '#49604d') {
-    return place([
-        box([0, 1.11, 0], [1.25, 0.24, 1.26], walnut),
-        box([0, 1.25, 0], [1.12, 0.17, 1.15], color),
-        box([0, 2.21, -0.59], [1.14, 1.35, 0.15], walnut),
-        box([0, 2.25, -0.49], [0.82, 0.93, 0.13], color),
-        ...[-0.5, 0.5].flatMap(x => [-0.49, 0.49].map(z => box([x, 0.57, z], [0.19, 1.15, 0.19], walnut))),
-    ], at, yaw);
-}
+const METRE = 2.84;
+/** The furniture of a room is collected next to its scenery. */
+interface Room { pieces: Piece[]; seats: Place[]; tables: { at: Vec3; long: number; deep: number }[] }
 
 function documents(x: number, z: number, y = 2.24) {
     return [
@@ -67,73 +57,26 @@ function Candles({ at }: { at: Vec3 }) {
     );
 }
 
-function chamberDecor(kind: Chamber) {
+function chamberDecor(kind: Chamber): Room {
+    const seats: Place[] = [], tables: Room['tables'] = [];
+    const desk = (at: Vec3, long: number, deep: number) => { tables.push({ at, long, deep }); };
+    const seat = (at: Vec3, turn = 0) => { seats.push({ at, turn }); };
     const civic = kind === 'assembly' || kind === 'convention';
-    const french = kind === 'versailles';
-    const wall = civic ? '#a7a68a' : french ? '#556c68' : '#744b46';
-    const panels = civic ? '#617368' : french ? '#36514e' : '#532e33';
-    const trim = civic ? ivory : gold;
-    const wood = mulberry32(18);
-    const pieces: Piece[] = [
-        box([0, -0.12, 1], [34, 0.23, 31], walnut),
-        box([0, 11.83, -3.4], [34, 0.34, 17.55], civic ? '#d1c8a9' : '#c3af87'),
-        ...[-12, -6, 0, 6, 12].map(x => box([x, 11.57, -3.5], [0.4, 0.31, 17.2], trim)),
-        ...(french ? [
-            box([0, 1.24, -12.02], [34, 2.48, 0.6], wall),
-            box([0, 10.45, -12.02], [34, 2.30, 0.6], wall),
-        ] : [box([0, 5.8, -12.02], [34, 11.6, 0.6], wall)]),
-        box([0, 1.44, -11.65], [34, 2.88, 0.19], panels),
-        box([0, 2.99, -11.48], [34, 0.27, 0.26], trim),
-        box([0, 10.95, -11.47], [34, 0.36, 0.43], trim),
-        box([0, 11.5, -11.2], [34, 0.41, 0.8], ivory),
-        ...Array.from({ length: 33 }, (_, i) => {
-            const tints = ['#73513d', '#85614a', '#927156', '#77553e', '#9a7455'];
-            return box([i - 16, 0.01, 1], [0.97, 0.055, 30], tints[Math.floor(wood() * tints.length)]);
-        }),
-        ...[-17, 17].flatMap(x => [
-            box([x, 5.8, -6], [0.52, 11.65, 12], wall),
-            box([x * 0.98, 1.38, -6], [0.19, 2.76, 12], panels),
-            box([x * 0.976, 2.99, -6], [0.31, 0.26, 12], trim),
-        ]),
-        ...[-14.2, -7.15, 0, 7.15, 14.2].flatMap(x => [
-            ...(!french ? [box([x, 6.69, -11.6], [3.59, 6.7, 0.26], trim)] : []),
-            ...(french ? [
-                box([x - 1.65, 6.69, -11.42], [0.18, 6.4, 0.18], trim),
-                box([x + 1.65, 6.69, -11.42], [0.18, 6.4, 0.18], trim),
-            ] : [
-                box([x, 6.69, -11.44], [3.27, 6.22, 0.19], civic ? '#849e9d' : '#385052'),
-                box([x, 5.29, -11.29], [3.19, 3.15, 0.09], civic ? '#b5bc9d' : '#7d9e9a'),
-            ]),
-            box([x, 7.66, -11.23], [3.22, 0.18, 0.14], trim),
-            box([x, 5.65, -11.23], [3.22, 0.14, 0.14], trim),
-            ...[-1.04, 0, 1.04].map(dx => box([x + dx, 6.7, -11.23], [0.095, 6.28, 0.13], trim)),
-            box([x, 3.39, -11.09], [3.9, 0.23, 0.6], trim),
-            ...[-1.76, 1.76].flatMap(dx => [
-                box([x + dx, 7.23, -10.97], [0.47, 5.83, 0.63], civic ? '#656c58' : french ? '#294643' : '#813b42', [0, 0, dx * 0.07]),
-                box([x + dx, 7.11, -10.56], [0.52, 0.11, 0.17], trim),
-            ]),
-        ]),
-    ];
+    const pieces: Piece[] = [];
 
     if (civic) {
         const convention = kind === 'convention';
         pieces.push(
-            box([0, 0.095, -0.5], [11, 0.07, 17], '#46574b'),
-            box([0, 0.136, -0.5], [9.9, 0.018, 15.8], convention ? '#59695a' : '#6c6253'),
-            ...desk([0, 0.1, 0.85], convention ? 7.3 : 5.9, 2.62),
             ...documents(-0.5, 0.86, 2.34),
-            ...seat([0, 0.12, -3.78], 0, '#515d49'),
-            ...[-1, 1].flatMap(s => [
-                ...desk([s * 8.9, 0, -3.3], 5.3, 2.5),
-                ...desk([s * 8.9, 0, -7.25], 5.3, 2.2),
-                ...documents(s * 8.8, -3.3),
-                ...documents(s * 8.8, -7.25),
-                ...[-1.32, 1.32].flatMap(x => [
-                    ...seat([s * 8.9 + x, 0, -4.85]),
-                    ...seat([s * 8.9 + x, 0, -8.68]),
-                ]),
-            ]),
+            ...[-1, 1].flatMap(s => [...documents(s * 8.8, -3.3), ...documents(s * 8.8, -7.25)]),
         );
+        desk([0, 0.1, 0.85], convention ? 7.3 : 5.9, 2.62);
+        seat([0, 0.12, -3.78]);
+        for (const s of [-1, 1]) {
+            desk([s * 8.9, 0, -3.3], 5.3, 2.5);
+            desk([s * 8.9, 0, -7.25], 5.3, 2.2);
+            for (const x of [-1.32, 1.32]) { seat([s * 8.9 + x, 0, -4.85]); seat([s * 8.9 + x, 0, -8.68]); }
+        }
         if (convention) pieces.push(
             piece('oval', [0, 2.89, -4.36], [0.89, 0.7, 0.08], gold),
             ...Array.from({ length: 9 }, (_, i) => {
@@ -142,40 +85,66 @@ function chamberDecor(kind: Chamber) {
             }),
         );
     } else {
-        const carpet = french ? '#293f5c' : '#6c303c';
         pieces.push(
-            box([0, 0.082, 0], [14.2, 0.07, 17], carpet),
-            box([0, 0.126, 0], [13.5, 0.025, 16.36], '#ad8656'),
-            box([0, 0.148, 0], [13.15, 0.022, 15.95], carpet),
-            ...desk([0, 0.1, 0.56], 5.15, 2.7, french ? '#37495a' : '#694043'),
             ...documents(kind === 'dominion' ? 1.58 : -0.25, 0.64, 2.34),
-            ...seat([-2.38, 0.11, -2.95], 0.4, carpet),
-            ...seat([2.38, 0.11, -2.68], -0.45, carpet),
             ...[-1, 1].flatMap(s => [
                 box([s * 10.55, 0.23, -5.6], [2.7, 0.46, 2.4], walnut),
-                piece('post', [s * 10.55, 1.47, -5.6], [1.16, 2.3, 1.1], trim),
-                piece('oval', [s * 10.55, 3.22, -5.6], [1.82, 1.78, 1.72], french ? '#73978b' : '#b08457'),
-                ...Array.from({ length: 6 }, (_, i) => box([s * (5.5 - i * 0.92), 0.17, 6.8], [0.48, 0.016, 0.48], gold, [0, Math.PI / 4, 0])),
             ]),
-            piece('ring', [0, 8.6, -2], [3.38, 3.38, 1.34], gold, [Math.PI / 2, 0, 0]),
-            beam([0, 8.56, -2], [0, 11.25, -2], 0.11, gold),
-            ...Array.from({ length: 8 }, (_, i) => {
-                const angle = i * Math.PI / 4;
-                const x = Math.cos(angle) * 1.55;
-                const z = -2 + Math.sin(angle) * 1.55;
-                return piece('post', [x, 8.96, z], [0.13, 0.61, 0.13], ivory);
-            }),
         );
+        desk([0, 0.1, 0.56], 5.15, 2.7);
+        seat([-2.38, 0.11, -2.95], 0.4);
+        seat([2.38, 0.11, -2.68], -0.45);
     }
-    return pieces;
+    return { pieces, seats, tables };
+}
+
+const urns = { versailles: () => buildUrn('#2f5f8a'), london: () => buildUrn('#8b3a34') };
+
+const COURT_WINDOWS: Opening[] = [-13.6, -6.8, 0, 6.8, 13.6].map(at => ({ at, y: .5, w: 3.9, h: 9.3 }));
+const HALL_WINDOWS: Opening[] = [-13.4, -6.7, 0, 6.7, 13.4].map(at => ({ at, y: 3.2, w: 3.1, h: 6.6 }));
+const STREET: Row[] = [{ at: [0, -1.6, -38], turn: 0, count: 15 }];
+const street = () => buildTerraces(STREET, 'philadelphia', 1.35), mall = () => buildTerraces(STREET, 'london', 1.35);
+
+function chamberLook(kind: Chamber): RoomLook {
+    if (kind === 'versailles') return { wall: '#e6dfcd', ceiling: '#f0ead9', trim: '#c9a25a', floor: herringbone('#8a5c38', 9), polish: .28, panels: 'full', dado: '#ded5bf' };
+    if (kind === 'assembly' || kind === 'convention') return { wall: '#b7bcae', ceiling: '#e6e1d1', trim: '#cfd0c1', floor: planks('#85623f', 9, 10), polish: .6, panels: 'full', dado: '#a9afa1' };
+    return { wall: '#7d2f34', ceiling: '#e9dfc8', trim: '#c4a062', floor: herringbone('#6e4830', 9), polish: .34, panels: 'full', dado: '#e0d5bd' };
+}
+
+/** The panelled chamber itself, its tall windows looking out on the court or the street. */
+function ChamberShell({ kind }: { kind: Chamber }) {
+    const look = useMemo(() => chamberLook(kind), [kind]);
+    const court = kind === 'versailles', civic = kind === 'assembly' || kind === 'convention', windows = court ? COURT_WINDOWS : HALL_WINDOWS;
+    const sun = useRef<SpotLight>(null);
+    useEffect(() => { const light = sun.current; if (light) { light.target.position.set(1, 0, 2); light.target.updateMatrixWorld(); } }, []);
+    return <group>
+        <group position-y={-.17}>
+            <Hall width={34} depth={24} height={civic ? 12.4 : 13.4} look={look} back={windows} />
+            {windows.map(({ at, y, w, h }) => <group key={at}>
+                <Sash at={[at, y, -12]} w={w} h={h} cols={court ? 2 : 4} rows={6} frame={court ? '#e9e1cc' : '#e4e0d0'} />
+                <Drapes at={[at, y - (court ? .2 : 1), -11.7]} w={w} h={h + (court ? .4 : 1)} cloth={court ? '#2c4a78' : civic ? '#4f6a52' : '#8a2f34'} />
+            </group>)}
+            <Rug at={[0, .18, -.2]} w={civic ? 12 : 15} d={civic ? 15 : 16} pattern={court ? rug('#29436b', '#8a6a34', '#dcc38a') : civic ? rug('#4e5d4c', '#6c5138', '#c3b48c', true) : rug('#6c2730', '#2d3a4b', '#cfae6d')} />
+            {!civic && <Chandelier at={[0, 13.4, -2.4]} scale={3.3} />}
+        </group>
+        {!court && <Building build={civic ? street : mall} />}
+        <spotLight ref={sun} position={[-15, 27, -40]} angle={.55} penumbra={.25} decay={0} intensity={civic ? 5 : 4.4} color="#ffe6bd" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-.0004} shadow-camera-near={10} shadow-camera-far={80} />
+    </group>;
 }
 
 export function MeetingRoom({ kind }: { kind: Chamber }) {
-    const model = useMemo(() => chamberDecor(kind), [kind]);
+    const room = useMemo(() => chamberDecor(kind), [kind]);
     const civic = kind === 'assembly' || kind === 'convention';
     return (
         <group>
-            <Scenery pieces={model} shadow />
+            <ChamberShell kind={kind} />
+            <Scenery pieces={room.pieces} shadow />
+            <Chairs style={civic ? 'georgian' : 'gilt'} cloth={civic ? '#49604d' : kind === 'versailles' ? '#33507a' : '#7a2f38'}
+                frame={civic ? walnut : gold} scale={METRE} places={room.seats} />
+            {room.tables.map(({ at, long, deep }) => <Table key={at.join()} at={at} long={long} deep={deep} high={2.12} scale={METRE}
+                wood={walnut} inset={civic ? '#40584c' : kind === 'versailles' ? '#37495a' : '#694043'} />)}
+            {!civic && [-1, 1].map(s => <Model key={s} build={urns[kind === 'versailles' ? 'versailles' : 'london']} position={[s * 10.55, 0.44, -5.6]} scale={METRE * .95}
+                roughness={.22} metalness={.05} grain="none" />)}
             <pointLight position={[0, 6.7, 4]} color={civic ? '#ffd6a0' : '#ffbf85'} intensity={38} distance={19} />
             <Candles at={[-2.15, 2.35, 0.76]} />
             <Candles at={[2, 2.35, 0.8]} />

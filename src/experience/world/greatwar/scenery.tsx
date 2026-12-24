@@ -1,5 +1,7 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { photographed, type Photo } from '../../look/photo';
+import { Wood, type Planted } from '../../look/Wood';
 import { mulberry32 } from '../parts';
 import type { Vec3 } from '../../types';
 
@@ -57,11 +59,18 @@ const surfaceColors: Record<SurfaceKind, [string, string, string]> = {
     forest: ['#63563d', '#847452', '#4a4638'],
 };
 
+const PHOTO: Record<SurfaceKind, Photo> = { setts: 'setts', limestone: 'paving', gravel: 'gravel', mud: 'mud', pasture: 'grass', stubble: 'dirt', forest: 'dirt' };
+
+/** The photos show less ground than the drawn patterns. */
+const CLOSE: Record<SurfaceKind, number> = { setts: .42, limestone: .6, gravel: .6, mud: .9, pasture: .8, stubble: .8, forest: .8 };
+
 export function Surface({ at, size, kind, tile = 8, softEdge = false }: {
     at: Vec3; size: [number, number]; kind: SurfaceKind; tile?: number; softEdge?: boolean;
 }) {
     const [width, depth] = size;
     const texture = useMemo(() => {
+        const photo = photographed(PHOTO[kind], surfaceColors[kind][0], [width / tile / CLOSE[kind], depth / tile / CLOSE[kind]], { flat: softEdge });
+        if (photo) return photo;
         const side = 256;
         const canvas = document.createElement('canvas');
         canvas.width = canvas.height = side;
@@ -116,7 +125,7 @@ export function Surface({ at, size, kind, tile = 8, softEdge = false }: {
         map.repeat.set(width / tile, depth / tile);
         map.anisotropy = 4;
         return map;
-    }, [kind, width, depth, tile]);
+    }, [kind, width, depth, tile, softEdge]);
 
     const edge = useMemo(() => {
         if (!softEdge) return null;
@@ -146,36 +155,19 @@ export function Grove({ positions, style = 'linden', seed = 13 }: {
     style?: 'linden' | 'poplar' | 'forest';
     seed?: number;
 }) {
-    const { trunks, crowns } = useMemo(() => {
+    const trees = useMemo(() => {
         const random = mulberry32(seed);
-        const trunks: Placement[] = [];
-        const crowns: Placement[] = [];
-        const colors = style === 'poplar' ? ['#67764c', '#7f8850', '#4c623d', '#9b995c'] : ['#4b6448', '#63794c', '#7e8653', '#405740'];
-        for (const [x, y, z] of positions) {
-            const s = 0.7 + random() * 0.65;
-            const narrow = style === 'poplar';
-            const tall = style === 'forest';
-            const stem = (narrow ? 5 : tall ? 11 : 6) * s;
-            trunks.push({ at: [x, y + stem / 2, z], size: [0.68 * s, stem, 0.68 * s], color: '#5b4939' });
-            for (let lobe = 0; lobe < 6; lobe++) {
-                const angle = random() * Math.PI * 2;
-                const offset = narrow ? random() * 0.9 : random() * 2.9;
-                const crownY = stem * 0.69 + lobe * (narrow ? 1.14 : 0.66) * s;
-                const radius = (narrow ? 1.34 : tall ? 2.7 : 2.55) * (0.64 + random() * 0.52) * s;
-                crowns.push({
-                    at: [x + Math.cos(angle) * offset * s, y + crownY, z + Math.sin(angle) * offset * s],
-                    size: [radius, radius * (narrow ? 1.9 : 1.12), radius * 0.9],
-                    color: colors[Math.floor(random() * colors.length)],
-                    rotation: [0.12, angle, -0.17],
-                });
-                if (lobe < 3 && !narrow) {
-                    trunks.push({ at: [x + offset * 0.25, y + stem * 0.76, z + offset * 0.18], size: [0.36 * s, 3.1 * s, 0.36 * s], rotation: [0.5, angle, -0.6], color: '#5b4939' });
-                }
-            }
-        }
-        return { trunks, crowns };
+        return positions.map((at): Planted => style === 'poplar' ? { at, tall: 15 + random() * 7, species: 'poplar' }
+            : style === 'forest' ? { at, tall: 15 + random() * 11, species: random() < .3 ? 'pine' : 'oak', leaf: random() < .3 ? '#8a7440' : undefined }
+            : { at, tall: 10 + random() * 6, species: 'linden' });
     }, [positions, seed, style]);
-    return <><Batch items={trunks} shape="trunk" shadow /><Batch items={crowns} shape="crown" shadow /></>;
+    // a large wood keeps its full leaves only where the camera stands
+    const [near, far] = useMemo(() => {
+        if (trees.length <= 70) return [trees, []];
+        const ranked = [...trees].sort((one, two) => Math.hypot(one.at[0], one.at[2]) - Math.hypot(two.at[0], two.at[2]));
+        return [ranked.slice(0, 26), ranked.slice(26)];
+    }, [trees]);
+    return <><Wood trees={near} shadow />{far.length > 0 && <Wood trees={far} far />}</>;
 }
 
 export function Box({ at, size, color, rotation, metalness = 0, shadow = false }: Placement & { metalness?: number; shadow?: boolean }) {

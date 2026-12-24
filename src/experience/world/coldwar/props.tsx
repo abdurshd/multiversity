@@ -3,10 +3,13 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { Wood, type Planted } from '../../look/Wood';
 import type { Vec3 } from '../../types';
 import { mulberry32 } from '../parts';
 import { b, InstancedBoxes } from '../modern/kit';
-import type { Placement } from '../greatwar/scenery';
+import { Model } from '../Model';
+import { buildFreighter, buildSubmarine } from '../ships';
+import { buildLimousine } from '../vehicles';
 
 const aluminium = '#b9bec2';
 
@@ -130,86 +133,28 @@ export function Truck({ at, heading = 0, color = '#4f5b3a', canvas = '#6b6d4f', 
 
 /** A 1960s black sedan (Reykjavik motorcade, Washington). */
 export function Sedan({ at, heading = 0, color = '#151719' }: { at: Vec3; heading?: number; color?: string }) {
-    return (
-        <group position={at} rotation={[0, heading, 0]} scale={1.6}>
-            <InstancedBoxes metal={0.5} shadow items={[
-                b(0, 0.85, 0, 2.2, 0.8, 5.4, color), b(0, 1.55, -0.3, 2, 0.7, 2.8, color),
-                b(0, 1.55, 1.12, 1.9, 0.55, 0.05, '#3c4d58'), b(0, 1.55, -1.72, 1.9, 0.55, 0.05, '#3c4d58'),
-                b(1.01, 1.55, -0.3, 0.05, 0.5, 2.5, '#3c4d58'), b(-1.01, 1.55, -0.3, 0.05, 0.5, 2.5, '#3c4d58'),
-                b(0, 0.7, 2.72, 2, 0.25, 0.08, '#c9ccce'),
-            ]} />
-            {[1.7, -1.7].flatMap((z) => [-1, 1].map((s) => (
-                <mesh key={`${z}${s}`} position={[s * 1.05, 0.42, z]} rotation={[0, 0, Math.PI / 2]}>
-                    <cylinderGeometry args={[0.42, 0.42, 0.3, 12]} />
-                    <meshStandardMaterial color="#1b1b1c" />
-                </mesh>
-            )))}
-        </group>
-    );
+    const car = useMemo(() => ({ shape: buildLimousine(color), paint: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .3, metalness: .35 }) }), [color]);
+    useEffect(() => () => { car.shape.dispose(); car.paint.dispose(); }, [car]);
+    return <mesh geometry={car.shape} material={car.paint} castShadow receiveShadow position={at} rotation={[0, heading, 0]} scale={2.2} />;
 }
 
 /** Soviet freighter with covered deck cargo, as photographed off Cuba. */
-export function Freighter({ crates = true }: { crates?: boolean }) {
-    return (
-        <group>
-            <InstancedBoxes shadow items={[
-                b(0, 1.6, 0, 11, 5.2, 70, '#262729'), b(0, -0.4, 0, 11.2, 1.2, 70.2, '#7a2a24'),
-                b(0, 4.3, 30, 10, 1, 10, '#262729'),
-                b(0, 6.4, -24, 10.4, 4.6, 12, '#e7e3d8'), b(0, 9.4, -24, 8, 1.6, 9, '#e7e3d8'),
-                b(0, 10.4, -21, 7.8, 0.8, 1, '#30373d'),
-                b(0, 12.4, -28, 2.6, 4, 2.6, '#7a2a24'), b(0, 14.5, -28, 2.7, 0.6, 2.7, '#1d1e20'),
-                ...(crates ? [-1, 1].flatMap((s) => [2, 16].map((z) => b(s * 2.6, 5.2, z, 4.4, 2.4, 11, '#5c6448'))) : []),
-                b(0, 10, 8, 0.4, 12, 0.4, '#5a5a56'), b(0, 13, 8, 7, 0.3, 0.3, '#5a5a56'),
-            ]} />
-        </group>
-    );
+export function Freighter() {
+    return <Model build={buildFreighter} scale={.5} />;
 }
 
 /** Foxtrot-class submarine B-59 breaking the surface. */
 export function Submarine() {
-    return (
-        <group>
-            <mesh castShadow rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 0.75]}>
-                <capsuleGeometry args={[2.4, 40, 6, 14]} />
-                <meshStandardMaterial color="#2a2c2e" roughness={0.6} metalness={0.3} />
-            </mesh>
-            <InstancedBoxes shadow items={[
-                b(0, 3.6, 4, 2.6, 4.2, 9, '#2c2e30'), b(0, 5.9, 4.4, 2.3, 0.4, 7, '#1d1e20'),
-                b(0, 7.2, 6, 0.3, 2.6, 0.3, '#3c3f42'), b(0, 7.6, 3.4, 0.4, 3.4, 0.4, '#3c3f42'),
-                b(0, 1.9, -6, 3.6, 0.4, 18, '#3a3b3c'),
-            ]} />
-        </group>
-    );
+    return <Model build={buildSubmarine} scale={.55} roughness={.45} />;
 }
 
 /** Coconut palm with drooping fronds. */
 export function Palms({ spots, seed = 5 }: { spots: Vec3[]; seed?: number }) {
-    const items = useMemo(() => {
+    const trees = useMemo(() => {
         const random = mulberry32(seed);
-        const trunk: Placement[] = [];
-        const fronds: Placement[] = [];
-        for (const [x, y, z] of spots) {
-            const h = 12 + random() * 8;
-            const lean = (random() - 0.5) * 0.3;
-            const yaw = random() * Math.PI * 2;
-            for (let i = 0; i < 6; i++) {
-                const k = i / 6;
-                trunk.push({ at: [x + Math.cos(yaw) * lean * h * k * k, y + h * (k + 1 / 12), z + Math.sin(yaw) * lean * h * k * k], size: [0.7 - k * 0.2, h / 6 + 0.2, 0.7 - k * 0.2], color: i % 2 ? '#8a7356' : '#7a644a' });
-            }
-            const top: Vec3 = [x + Math.cos(yaw) * lean * h, y + h, z + Math.sin(yaw) * lean * h];
-            for (let f = 0; f < 9; f++) {
-                const a = (f / 9) * Math.PI * 2 + random() * 0.3;
-                fronds.push({ at: [top[0] + Math.cos(a) * 3, top[1] - 0.8, top[2] + Math.sin(a) * 3], size: [6.4, 0.12, 1.3], color: f % 2 ? '#3f6a2e' : '#4d7a34', rotation: [0, -a, -0.45] });
-            }
-        }
-        return { trunk, fronds };
+        return spots.map((at): Planted => ({ at, tall: 13 + random() * 9, species: 'palm' }));
     }, [spots, seed]);
-    return (
-        <group>
-            <InstancedBoxes shadow items={items.trunk} />
-            <InstancedBoxes shadow items={items.fronds} />
-        </group>
-    );
+    return <Wood trees={trees} />;
 }
 
 /** R-12 medium-range missile on its trailer; `raised` stands it on the launch pad. */
@@ -236,36 +181,6 @@ export function MissileLauncher({ at, heading = 0, raised = false }: { at: Vec3;
                     </mesh>
                 ))}
             </group>
-        </group>
-    );
-}
-
-/** A nuclear detonation on the horizon that blooms when the scene opens. */
-export function MushroomCloud({ at, size = 1, delay = 0 }: { at: Vec3; size?: number; delay?: number }) {
-    const group = useRef<THREE.Group>(null);
-    const flash = useRef<THREE.MeshStandardMaterial>(null);
-    const start = useRef<number | null>(null);
-    useFrame(({ clock }) => {
-        if (start.current === null) start.current = clock.elapsedTime;
-        const t = Math.max(0, clock.elapsedTime - start.current - delay);
-        const grow = 1 - Math.exp(-t * 0.35);
-        if (group.current) group.current.scale.setScalar(size * Math.max(0.001, grow));
-        if (flash.current) flash.current.emissiveIntensity = 3 * Math.exp(-t * 0.5) + 0.3;
-    });
-    return (
-        <group ref={group} position={at}>
-            <mesh position={[0, 40, 0]}>
-                <cylinderGeometry args={[7, 12, 80, 14]} />
-                <meshStandardMaterial color="#8a7a6e" emissive="#c2602c" emissiveIntensity={0.4} roughness={1} />
-            </mesh>
-            <mesh position={[0, 92, 0]} scale={[1.6, 0.85, 1.6]}>
-                <sphereGeometry args={[26, 18, 12]} />
-                <meshStandardMaterial ref={flash} color="#b6998a" emissive="#ff8a3a" emissiveIntensity={2} roughness={1} />
-            </mesh>
-            <mesh position={[0, 4, 0]} scale={[1, 0.25, 1]}>
-                <sphereGeometry args={[34, 16, 8]} />
-                <meshStandardMaterial color="#7d6c60" emissive="#a24a24" emissiveIntensity={0.5} roughness={1} />
-            </mesh>
         </group>
     );
 }

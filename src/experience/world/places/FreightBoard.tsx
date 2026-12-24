@@ -44,8 +44,8 @@ function routes(restricted: boolean) {
         s.orb('#cc6445', [0.108, 0.108, 0.042], [x, y, -6.917]);
         s.orb('#fff3bc', [0.063, 0.063, 0.046], [x, y, -6.9]);
     }
-    for (let i = 0; i < 8; i++) s.box('#80664b', [0.96, 0.008, 0.009], [-4.35, 1.166, -2.16 + i * 0.081]);
-    for (let i = 0; i < 5; i++) s.box('#88583c', [0.013, 0.008, 0.64], [-4.79 + i * 0.23, 1.168, -1.89]);
+    for (let i = 0; i < 8; i++) s.box('#80664b', [0.96, 0.008, 0.009], [-4.35, 0.896, -2.16 + i * 0.081]);
+    for (let i = 0; i < 5; i++) s.box('#88583c', [0.013, 0.008, 0.64], [-4.79 + i * 0.23, 0.898, -1.89]);
     return s.finish();
 }
 export function FreightBoard({ restricted }: { restricted: boolean }) {
@@ -61,7 +61,7 @@ export function FreightBoard({ restricted }: { restricted: boolean }) {
                 ink="#251c17"
             />
             {active === 'freight' && (
-                <pointLight position={[-4.4, 2.08, -1.91]} color="#ffce76" intensity={1.46} distance={2.2} />
+                <pointLight position={[-4.4, 2.08, -1.91]} color="#ffce76" intensity={4.5} distance={3.9} />
             )}
         </>
     );

@@ -1,8 +1,10 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { Crowd } from '../../people/Crowd';
 import type { Vec3 } from '../../types';
 
+import { photographed } from '../../look/photo';
 import { seeded, type Model, type Part, type Shape } from './model';
 
 const shapes: Shape[] = ['box', 'taper', 'pole', 'head', 'rim', 'light'];
@@ -38,12 +40,17 @@ function Batch({ items, shape }: { items: Part[]; shape: Shape }) {
 }
 
 export function Scenery({ model }: { model: Model }) {
-    return <>{shapes.map((shape) => model[shape].length > 0 && <Batch key={shape} items={model[shape]} shape={shape} />)}</>;
+    return <>
+        {shapes.map((shape) => model[shape].length > 0 && <Batch key={shape} items={model[shape]} shape={shape} />)}
+        {model.people.length > 0 && <Crowd members={model.people} metre={.97} />}
+    </>;
 }
 
 type Finish = 'cobble' | 'brick' | 'wood' | 'plaster';
 
 function surfaceMap(finish: Finish, repeat: [number, number]) {
+    const photo = finish === 'cobble' && photographed('setts', '#5a5f60', repeat);
+    if (photo) return photo;
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 256;
     const ctx = canvas.getContext('2d');

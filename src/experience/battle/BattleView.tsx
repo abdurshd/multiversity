@@ -3,19 +3,19 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import type { BattleConfig, BattleDeployment, BattleSide, UnitType } from '../types';
+import type { BattleConfig, BattleDeployment, BattleSide } from '../types';
 import {
     ABILITIES, type BattleState, createBattle, dueEvent, isModernEra, morale, readLine, tick, useBattleHud, usesFirearms,
 } from './battleSim';
 import { batteryPositions } from './deployment';
 import { FieldDetails } from './FieldDetails';
+import { HELMETS } from '../people/casting';
+import { Crowd, type Member } from '../people/Crowd';
 import { Banner } from '../world/parts';
 import { softSprite } from '../world/textures';
 import { sound } from '../audio/sound';
-import {
-    buildOfficerTrim, buildRank, buildArcher, buildArrow, buildBullet, buildCatapultFrame, buildCavalry, buildDragoon, buildFieldSilhouette, buildGunWheel, buildHorseLeg, buildInfantry, buildMachineGunner, buildModernCavalry, buildMusketBall, buildMusketeer, buildRifleman, buildTank, buildTrenchSoldier,
-    figureMaterial,
-} from '../world/figures';
+import { buildArrow, buildBall, buildBarrel, buildBullet, buildCarriage, buildFieldGun, buildQuickBarrel, buildThrower, buildThrowerArm, paintedMetal } from './machines';
+import { FIELD_METRE, MACHINE_METRE, Troops } from './Troops';
 
 /** Live sim handle so the DOM overlay can apply tactical modifiers. */
 export const simRef: { state: BattleState | null } = { state: null };
@@ -48,12 +48,9 @@ const MAX_PROJECTILES = 400;
 const MAX_IMPACTS = 60;
 
 const _dummy = new THREE.Object3D();
-const _leg = new THREE.Object3D();
-const _legMatrix = new THREE.Matrix4();
 const _dir = new THREE.Vector3();
 const UP = new THREE.Vector3(0, 1, 0);
 const SIM_STEP = 1 / 30;
-const HORSE_COATS = { player: new THREE.Color('#8d6647'), enemy: new THREE.Color('#57463b') };
 const MAX_ORDER_MARKS = 36;
 const MAX_FLASHES = 90;
 const CHARGE_CHEVRON = new THREE.Shape([
@@ -141,44 +138,16 @@ export function BattleView({ config, deployment, compact = false }: {
         };
     }, [sim, config.era]);
 
-    // instanced mesh refs, one per side+type, plus projectiles/impacts
-    const meshRefs = {
-        player: {
-            infantry: useRef<THREE.InstancedMesh>(null),
-            cavalry: useRef<THREE.InstancedMesh>(null),
-            archer: useRef<THREE.InstancedMesh>(null),
-        },
-        enemy: {
-            infantry: useRef<THREE.InstancedMesh>(null),
-            cavalry: useRef<THREE.InstancedMesh>(null),
-            archer: useRef<THREE.InstancedMesh>(null),
-        },
-    } as const;
-    const ranks = { player: useRef<THREE.InstancedMesh>(null), enemy: useRef<THREE.InstancedMesh>(null) };
     const front = useRef<THREE.InstancedMesh>(null);
     const previousLines = useRef<ReturnType<typeof useBattleHud.getState>['lines']>(null);
     const dustRef = useRef<THREE.InstancedMesh>(null);
     const reduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
-    const rankModels = useMemo(() => {
-        const folded = config.era === 'musket' && !['gettysburg', 'antietam', 'marengo'].includes(config.id);
-        const cap = folded ? 'folded' : firearms ? 'round' : 'conical';
-        return {
-            player: buildRank(config.player.color, config.player.accentColor, cap),
-            enemy: buildRank(config.enemy.color, config.enemy.accentColor, cap),
-        };
-    }, [config, firearms]);
-    useEffect(() => () => {
-        rankModels.player.dispose();
-        rankModels.enemy.dispose();
-    }, [rankModels]);
     const arrowsRef = useRef<THREE.InstancedMesh>(null);
     const fireArrowsRef = useRef<THREE.InstancedMesh>(null);
     const stonesRef = useRef<THREE.InstancedMesh>(null);
     const impactsRef = useRef<THREE.InstancedMesh>(null);
     const puffsRef = useRef<THREE.InstancedMesh>(null);
-    const shadeRef = useRef<THREE.InstancedMesh>(null);
     const contactRef = useRef<THREE.InstancedMesh>(null);
-    const legsRef = useRef<THREE.InstancedMesh>(null);
     const flashesRef = useRef<THREE.InstancedMesh>(null);
     const rallyRef = useRef<THREE.InstancedMesh>(null);
     const chargeRef = useRef<THREE.InstancedMesh>(null);
@@ -186,97 +155,17 @@ export function BattleView({ config, deployment, compact = false }: {
     const colors = useMemo(() => battleColors(config), [config]);
     const contactColors = useMemo(() => ({ player: new THREE.Color(colors.player), enemy: new THREE.Color(colors.enemy) }), [colors]);
 
-    // detailed merged figure geometries, one per side+type (single draw call each)
-    const figures = useMemo(() => {
-        const pPal = { cloth: config.player.color, accent: colors.player };
-        const ePal = { cloth: config.enemy.color, accent: colors.enemy };
-        if (compact && (config.era === 'modern' || config.era === 'ww2')) {
-            const armour = config.era === 'ww2';
-            const playerHelmet = config.player.helmet ?? (armour ? 'm1' : 'brodie');
-            const enemyHelmet = config.enemy.helmet ?? 'stahlhelm';
-            const formation = (palette: typeof pPal, helmet: typeof playerHelmet) => ({
-                infantry: buildFieldSilhouette(palette, helmet, 'infantry', armour),
-                archer: buildFieldSilhouette(palette, helmet, 'archer', armour),
-                cavalry: buildFieldSilhouette(palette, helmet, 'cavalry', armour),
-            });
-            return {
-                player: formation(pPal, playerHelmet),
-                enemy: formation(ePal, enemyHelmet),
-                arrow: buildBullet(),
-                fireArrow: buildBullet(),
-            };
-        }
-        if (config.era === 'ww2') {
-            const ph = config.player.helmet ?? 'm1';
-            const eh = config.enemy.helmet ?? 'stahlhelm';
-            return {
-                player: { infantry: buildTrenchSoldier(pPal, ph), archer: buildMachineGunner(pPal, ph), cavalry: buildTank(pPal, ph) },
-                enemy: { infantry: buildTrenchSoldier(ePal, eh), archer: buildMachineGunner(ePal, eh), cavalry: buildTank(ePal, eh) },
-                arrow: buildBullet(),
-                fireArrow: buildBullet(),
-            };
-        }
-        if (config.era === 'modern') {
-            const ph = config.player.helmet ?? 'brodie';
-            const eh = config.enemy.helmet ?? 'stahlhelm';
-            return {
-                player: { infantry: buildTrenchSoldier(pPal, ph), archer: buildMachineGunner(pPal, ph), cavalry: buildModernCavalry(pPal, ph, '#6b4a2f') },
-                enemy: { infantry: buildTrenchSoldier(ePal, eh), archer: buildMachineGunner(ePal, eh), cavalry: buildModernCavalry(ePal, eh, '#473325') },
-                arrow: buildBullet(),
-                fireArrow: buildBullet(),
-            };
-        }
-        if (config.era === 'musket') {
-            const dress = ['antietam', 'gettysburg'].includes(config.id) ? 'civil'
-                : ['valmy', 'marengo'].includes(config.id) ? 'republic' : 'colonial';
-            return {
-                player: { infantry: buildMusketeer(pPal, dress), archer: buildRifleman(pPal), cavalry: buildDragoon(pPal, '#6b4a2f', dress) },
-                enemy: { infantry: buildMusketeer(ePal, dress), archer: buildRifleman(ePal), cavalry: buildDragoon(ePal, '#473325', dress) },
-                arrow: buildMusketBall(),
-                fireArrow: buildMusketBall(),
-            };
-        }
-        return {
-            player: { infantry: buildInfantry(pPal), archer: buildArcher(pPal), cavalry: buildCavalry(pPal, '#6b4a2f') },
-            enemy: { infantry: buildInfantry(ePal), archer: buildArcher(ePal), cavalry: buildCavalry(ePal, '#473325') },
-            arrow: buildArrow('#d9c8a4'),
-            fireArrow: buildArrow('#ff8a2a'),
-        };
-    }, [config, compact, colors]);
-    const figureMat = useMemo(() => figureMaterial(), []);
-    const officers = useRef<THREE.InstancedMesh>(null);
-    const trim = useMemo(() => config.era === 'musket' && config.id !== 'bastille' ? buildOfficerTrim() : null, [config]);
-    useEffect(() => () => trim?.dispose(), [trim]);
-    const horseLeg = useMemo(() => armour ? null : buildHorseLeg(), [armour]);
-    const arrowMat = useMemo(() => modern ? new THREE.MeshBasicMaterial({ color: '#ffcb65', toneMapped: false }) : figureMaterial(), [modern]);
+    const missiles = useMemo(() => modern ? { plain: buildBullet(), lit: buildBullet() } : firearms ? { plain: buildBall(), lit: buildBall() }
+        : { plain: buildArrow('#d9c8a4'), lit: buildArrow('#ff8a2a') }, [modern, firearms]);
+    const arrowMat = useMemo(() => modern ? new THREE.MeshBasicMaterial({ color: '#ffcb65', toneMapped: false }) : paintedMetal(), [modern]);
     const fireArrowMat = useMemo(() => {
-        const m = figureMaterial();
+        const m = paintedMetal();
         m.emissive = new THREE.Color('#ff6a00');
         m.emissiveIntensity = 1.6;
         return m;
     }, []);
-    useEffect(() => () => {
-        for (const side of [figures.player, figures.enemy]) {
-            for (const geometry of Object.values(side)) geometry.dispose();
-        }
-        figures.arrow.dispose();
-        figures.fireArrow.dispose();
-        horseLeg?.dispose();
-    }, [figures, horseLeg]);
-    useEffect(() => () => {
-        figureMat.dispose();
-        arrowMat.dispose();
-        fireArrowMat.dispose();
-    }, [figureMat, arrowMat, fireArrowMat]);
-
-    const capacity = useMemo(() => {
-        const cap = (side: BattleSide, type: UnitType) =>
-            sim.units.filter((u) => u.side === side && u.type === type).length + MAX_EXTRA;
-        return {
-            player: { infantry: cap('player', 'infantry'), cavalry: cap('player', 'cavalry'), archer: cap('player', 'archer') },
-            enemy: { infantry: cap('enemy', 'infantry'), cavalry: cap('enemy', 'cavalry'), archer: cap('enemy', 'archer') },
-        };
-    }, [sim]);
+    useEffect(() => () => { missiles.plain.dispose(); missiles.lit.dispose(); }, [missiles]);
+    useEffect(() => () => { arrowMat.dispose(); fireArrowMat.dispose(); }, [arrowMat, fireArrowMat]);
 
     useFrame(({ camera }) => {
         if (!useBattleHud.getState().ready) useBattleHud.setState({ ready: true });
@@ -308,98 +197,35 @@ export function BattleView({ config, deployment, compact = false }: {
         }
         // ── write instance matrices ──
         const t = sim.time;
-        const counters: Record<BattleSide, Record<UnitType, number>> = {
-            player: { infantry: 0, cavalry: 0, archer: 0 },
-            enemy: { infantry: 0, cavalry: 0, archer: 0 },
-        };
-
-        const files = { player: 0, enemy: 0 };
         let dustCount = 0;
         const dust = dustRef.current;
         let contactCount = 0;
-        let legCount = 0;
-        let officerCount = 0;
         let flashCount = 0;
         let rallyCount = 0;
         let chargeCount = 0;
         const contact = contactRef.current;
-        const legs = legsRef.current;
         const flashes = flashesRef.current;
         const rally = rallyRef.current;
         const charge = chargeRef.current;
         const rallying = sim.abilities.rally.active > 0;
         const charging = sim.abilities.charge.active > 0;
+        let index = 0;
         for (const u of sim.units) {
-            const mesh = meshRefs[u.side][u.type].current;
-            if (!mesh) continue;
-            const i = counters[u.side][u.type]++;
-            if (i >= capacity[u.side][u.type]) continue;
-
+            const i = index++;
             const dying = u.state === 'dead';
             const tank = armour && u.type === 'cavalry';
             const horse = !armour && u.type === 'cavalry';
             const crew = modern && u.type === 'archer';
             const bow = !firearms && u.type === 'archer';
-            const skirmisher = config.era === 'musket' && u.type === 'archer';
             const marching = sim.time > 0 && (u.state === 'advance' || u.state === 'rout');
             const player = u.side === 'player';
             const surging = charging && player && (u.type === 'cavalry' || (firearms && u.type === 'infantry'));
             const sinceAttack = sim.time - u.lastAttack;
-            const recoil = Math.max(0, 1 - sinceAttack / (tank ? 0.42 : 0.27));
-            const drawBow = bow && u.state === 'fight' ? THREE.MathUtils.clamp(1 - u.cooldown / 0.42, 0, 1) : 0;
-            const gait = t * (horse ? (surging ? 14 : 10) : (surging ? 11 : 7)) + u.bobPhase;
-            const step = marching ? Math.sin(gait) : 0;
-            const tankPitch = marching ? Math.sin(t * 2.4 + u.bobPhase) * 0.05 : 0;
-            const fall = dying ? Math.min(1, u.deadT * 2.2) * (tank ? 0.12 : 1) : 0;
-            const rest = dying ? fall * (tank ? 0 : .37) : 0;
-            const bob = Math.abs(step) * (horse ? 0.27 : crew ? 0.035 : tank ? 0.015 : 0.15);
-            const sway = tank || crew ? 0 : step * (horse ? 0.085 : 0.11);
             const face = u.heading;
             const ground = elevation(u.x, u.z);
             const sin = Math.sin(face);
             const cos = Math.cos(face);
-            const fires = tank || crew || bow || firearms;
-            const lunge = dying ? 0 : recoil * (fires ? (crew ? -0.19 : tank ? -0.36 : -0.23) : 0.45);
-            const lean = dying ? fall * Math.PI / 2 : tank ? tankPitch - recoil * 0.075
-                : horse ? step * 0.19 + (surging ? 0.1 : 0)
-                    : crew ? recoil * -0.12 : skirmisher ? 0.19 - recoil * 0.2
-                        : (marching ? 0.09 : 0) + (bow ? 0.18 * drawBow - 0.23 * recoil : 0.27 * recoil);
-            const officer = horse && trim && i < 2;
-            const scale = officer ? 1.46 : tank ? 1 : horse ? 1.22 : 1.3;
-            _dummy.position.set(u.x + sin * lunge, ground + bob + rest, u.z + cos * lunge);
-            _dummy.rotation.set(lean, face, sway, 'YXZ');
-            // Slightly exaggerated profiles hold up across a whole formation on a phone.
-            _dummy.scale.set(scale * (crew ? 1.43 : 1.24), scale * (tank ? 1.14 : skirmisher ? 1.32 : horse ? 1.50 : 1.65),
-                scale * (horse || crew ? 1.54 : 1.20));
-            _dummy.updateMatrix();
-            mesh.setMatrixAt(i, _dummy.matrix);
-            if (officer && officers.current) officers.current.setMatrixAt(officerCount++, _dummy.matrix);
-            // Infantry are sections, not additional damage dealers. Keep the
-            // companion on the same side of its leader through turns and losses.
-            const rank = ranks[u.side].current;
-            if (rank && u.type === 'infantry' && (!compact || u.bobPhase < Math.PI)) {
-                const rx = u.x + cos * 1.52 - sin * .77;
-                const rz = u.z - sin * 1.52 - cos * .77;
-                const floor = elevation(rx, rz);
-                if (Math.abs(floor - ground) < 1) {
-                    _dummy.position.set(rx, floor + bob * .65 + rest, rz);
-                    _dummy.rotation.set(lean, face + .06, -sway, 'YXZ');
-                    _dummy.scale.set(1.2 * scale, (1.42 + u.bobPhase * .025) * scale, 1.2 * scale);
-                    _dummy.updateMatrix();
-                    rank.setMatrixAt(files[u.side]++, _dummy.matrix);
-                }
-            }
-            if (horse && legs) {
-                for (let leg = 0; leg < 4; leg++) {
-                    _leg.position.set(leg % 2 === 0 ? -0.24 : 0.24, 0.92, leg < 2 ? 0.55 : -0.58);
-                    _leg.rotation.x = marching ? Math.sin(gait + leg * 2.05) * 0.64 : leg < 2 ? -0.1 : 0.12;
-                    _leg.updateMatrix();
-                    _legMatrix.multiplyMatrices(_dummy.matrix, _leg.matrix);
-                    legs.setMatrixAt(legCount, _legMatrix);
-                    legs.setColorAt(legCount++, HORSE_COATS[u.side]);
-                }
-            }
-
+            const fires = tank || crew || firearms;
             if (dust && !reduced && marching && (horse || tank || i % 5 === 0) && dustCount < (compact ? 46 : 135)) {
                 const age = (t * .91 + u.bobPhase) % 1;
                 const size = Math.sin(age * Math.PI) * (surging ? 5 : horse || tank ? 3.6 : 2);
@@ -411,11 +237,11 @@ export function BattleView({ config, deployment, compact = false }: {
                 dust.setMatrixAt(dustCount++, _dummy.matrix);
             }
             if (flashes && !reduced && !dying && !bow && fires && !horse && sinceAttack < 0.23 && flashCount < MAX_FLASHES) {
-                const reach = tank ? 3.65 : crew ? 2.55 : 1.3;
-                const burst = (1 - sinceAttack / 0.23) * (tank ? 3.2 : crew ? 1.9 : 1.35);
-                _dummy.position.set(u.x + sin * reach, ground + (tank ? 2.15 : crew ? 1.42 : 2.6), u.z + cos * reach);
-                _dummy.rotation.set(Math.PI / 2, face, 0, 'YXZ');
-                _dummy.scale.set(burst, burst * 1.6, burst);
+                const reach = tank ? 3.95 * MACHINE_METRE : (crew ? 1.95 : 1.1) * FIELD_METRE;
+                const burst = (1 - sinceAttack / 0.23) * (tank ? 6.5 : crew ? 2.6 : 2.2);
+                _dummy.position.set(u.x + sin * reach, ground + (tank ? 1.93 * MACHINE_METRE : (crew ? .7 : 1.42) * FIELD_METRE), u.z + cos * reach);
+                _dummy.quaternion.copy(camera.quaternion);
+                _dummy.scale.set(burst * 1.5, burst, 1);
                 _dummy.updateMatrix();
                 flashes.setMatrixAt(flashCount++, _dummy.matrix);
             }
@@ -426,13 +252,6 @@ export function BattleView({ config, deployment, compact = false }: {
                 _dummy.scale.set(tank ? 4.4 : crew ? 3.1 : 1.9, tank ? 5.6 : horse || crew ? 3.75 : 2.15, 1);
                 _dummy.updateMatrix();
                 contact.setMatrixAt(contactCount, _dummy.matrix);
-                if (shadeRef.current) {
-                    _dummy.position.set(u.x + 1.52, ground + .17, u.z + 1);
-                    _dummy.rotation.set(-Math.PI / 2, -.58, 0, 'YXZ');
-                    _dummy.scale.set(tank || horse ? 8.6 : 6.4, tank || horse ? 3.4 : 2.55, 1);
-                    _dummy.updateMatrix();
-                    shadeRef.current.setMatrixAt(contactCount, _dummy.matrix);
-                }
                 contact.setColorAt(contactCount++, contactColors[u.side]);
             }
             if (dying || !player) continue;
@@ -454,12 +273,7 @@ export function BattleView({ config, deployment, compact = false }: {
                 charge.setMatrixAt(chargeCount++, _dummy.matrix);
             }
         }
-        flushInstances(shadeRef.current, contactCount);
-        flushInstances(ranks.player.current, files.player);
-        flushInstances(ranks.enemy.current, files.enemy);
         flushInstances(dust, dustCount);
-        flushInstances(legs, legCount);
-        if (legs?.instanceColor) legs.instanceColor.needsUpdate = true;
         flushInstances(rally, rallyCount);
         flushInstances(charge, chargeCount);
         if (contact) {
@@ -467,15 +281,6 @@ export function BattleView({ config, deployment, compact = false }: {
             contact.instanceMatrix.needsUpdate = true;
             if (contact.instanceColor) contact.instanceColor.needsUpdate = true;
         }
-
-        (['player', 'enemy'] as const).forEach((side) => {
-            (['infantry', 'cavalry', 'archer'] as const).forEach((type) => {
-                const mesh = meshRefs[side][type].current;
-                if (!mesh) return;
-                mesh.count = Math.min(counters[side][type], capacity[side][type]);
-                mesh.instanceMatrix.needsUpdate = true;
-            });
-        });
 
         // projectiles
         let arrowI = 0, fireI = 0, stoneI = 0;
@@ -497,7 +302,7 @@ export function BattleView({ config, deployment, compact = false }: {
                 _dummy.quaternion.setFromUnitVectors(UP, _dir);
                 _dummy.scale.setScalar(1);
                 _dummy.updateMatrix();
-                if (modern) _dummy.matrix.scale(_dir.set(3.2, 21, 3.2));
+                if (modern) _dummy.matrix.scale(_dir.set(1.3, 26, 1.3));
                 mesh.setMatrixAt(idx, _dummy.matrix);
                 if (pr.kind === 'fire-arrow') fireI++; else arrowI++;
             }
@@ -522,8 +327,8 @@ export function BattleView({ config, deployment, compact = false }: {
                 if (im.big && flashes && im.t < 0.4 && flashCount < MAX_FLASHES) {
                     const fade = 1 - im.t / 0.4;
                     _dummy.position.set(im.x, ground + 1.6, im.z);
-                    _dummy.rotation.set(0, t, -0.3, 'YXZ');
-                    _dummy.scale.set(3.5 * fade, 5.6 * fade, 3.5 * fade);
+                    _dummy.quaternion.copy(camera.quaternion);
+                    _dummy.scale.set(13 * fade, 11 * fade, 1);
                     _dummy.updateMatrix();
                     flashes.setMatrixAt(flashCount++, _dummy.matrix);
                 }
@@ -549,7 +354,6 @@ export function BattleView({ config, deployment, compact = false }: {
             puffsRef.current.count = np;
             puffsRef.current.instanceMatrix.needsUpdate = true;
         }
-        flushInstances(officers.current, officerCount);
         flushInstances(flashes, flashCount);
     });
 
@@ -557,36 +361,20 @@ export function BattleView({ config, deployment, compact = false }: {
 
     return (
         <group>
-            {trim && <instancedMesh ref={officers} args={[trim, figureMat, 4]} frustumCulled={false} />}
+            <Troops sim={sim} config={config} compact={compact} elevation={elevation} />
             <instancedMesh ref={front} args={[undefined, undefined, 48]} count={0} frustumCulled={false}>
                 <planeGeometry />
                 <meshBasicMaterial transparent opacity={.75} depthWrite={false} toneMapped={false} />
             </instancedMesh>
-            <instancedMesh ref={shadeRef} args={[undefined, undefined, contactCapacity]} frustumCulled={false}>
-                <planeGeometry />
-                <meshBasicMaterial map={softSprite()} color="#181726" transparent opacity={.88} depthWrite={false} />
-            </instancedMesh>
             <instancedMesh ref={contactRef} args={[undefined, undefined, contactCapacity]} frustumCulled={false}>
                 <planeGeometry />
-                <meshBasicMaterial map={softSprite()} color="#ffffff" transparent opacity={0.68} depthWrite={false} toneMapped={false} />
+                <meshBasicMaterial map={softSprite()} color="#ffffff" transparent opacity={0.34} depthWrite={false} toneMapped={false} />
             </instancedMesh>
             <instancedMesh ref={dustRef} args={[undefined, undefined, 135]} frustumCulled={false}>
                 <planeGeometry />
                 <meshBasicMaterial map={softSprite()} color={['chosin', 'philadelphia-raid', 'omaha'].includes(config.id) ? '#edf3ff' : '#ead1a2'}
                     transparent opacity={.32} depthWrite={false} />
             </instancedMesh>
-            {(['player', 'enemy'] as const).map(side =>
-                <instancedMesh key={side} ref={ranks[side]} args={[rankModels[side], figureMat, capacity[side].infantry]} frustumCulled={false} />
-            )}
-            {/* ── armies: detailed merged figures, one draw call per side+type ── */}
-            <instancedMesh ref={meshRefs.player.infantry} args={[figures.player.infantry, figureMat, capacity.player.infantry]} frustumCulled={false} castShadow />
-            <instancedMesh ref={meshRefs.player.archer} args={[figures.player.archer, figureMat, capacity.player.archer]} frustumCulled={false} castShadow />
-            <instancedMesh ref={meshRefs.player.cavalry} args={[figures.player.cavalry, figureMat, capacity.player.cavalry]} frustumCulled={false} castShadow />
-            <instancedMesh ref={meshRefs.enemy.infantry} args={[figures.enemy.infantry, figureMat, capacity.enemy.infantry]} frustumCulled={false} castShadow />
-            <instancedMesh ref={meshRefs.enemy.archer} args={[figures.enemy.archer, figureMat, capacity.enemy.archer]} frustumCulled={false} castShadow />
-            <instancedMesh ref={meshRefs.enemy.cavalry} args={[figures.enemy.cavalry, figureMat, capacity.enemy.cavalry]} frustumCulled={false} castShadow />
-            {horseLeg && <instancedMesh ref={legsRef}
-                args={[horseLeg, figureMat, 4 * (capacity.player.cavalry + capacity.enemy.cavalry)]} frustumCulled={false} />}
             <instancedMesh ref={rallyRef} args={[undefined, undefined, MAX_ORDER_MARKS]} frustumCulled={false}>
                 <ringGeometry args={[0.78, 1, 24]} />
                 <meshBasicMaterial color="#ffce61" transparent opacity={0.82} depthWrite={false} toneMapped={false} />
@@ -596,13 +384,13 @@ export function BattleView({ config, deployment, compact = false }: {
                 <meshBasicMaterial color="#7de7ff" transparent opacity={0.87} depthWrite={false} toneMapped={false} />
             </instancedMesh>
             <instancedMesh ref={flashesRef} args={[undefined, undefined, MAX_FLASHES]} frustumCulled={false}>
-                <octahedronGeometry args={[1, 0]} />
-                <meshBasicMaterial color="#ffd698" toneMapped={false} />
+                <planeGeometry />
+                <meshBasicMaterial map={softSprite()} color="#ffcf8a" transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
             </instancedMesh>
 
             {/* ── projectiles ── */}
-            <instancedMesh ref={arrowsRef} args={[figures.arrow, arrowMat, MAX_PROJECTILES]} frustumCulled={false} />
-            <instancedMesh ref={fireArrowsRef} args={[figures.fireArrow, fireArrowMat, MAX_PROJECTILES]} frustumCulled={false} />
+            <instancedMesh ref={arrowsRef} args={[missiles.plain, arrowMat, MAX_PROJECTILES]} frustumCulled={false} />
+            <instancedMesh ref={fireArrowsRef} args={[missiles.lit, fireArrowMat, MAX_PROJECTILES]} frustumCulled={false} />
             <instancedMesh ref={stonesRef} args={[undefined, undefined, MAX_PROJECTILES]} frustumCulled={false}>
                 {config.era === 'musket' || config.era === 'modern' || config.era === 'ww2' ? (
                     <>
@@ -617,8 +405,8 @@ export function BattleView({ config, deployment, compact = false }: {
                 )}
             </instancedMesh>
             <instancedMesh ref={impactsRef} args={[undefined, undefined, MAX_IMPACTS]} frustumCulled={false}>
-                <ringGeometry args={[0.82, 1, 20]} />
-                <meshBasicMaterial color="#cbb795" transparent opacity={0.55} side={THREE.DoubleSide} depthWrite={false} />
+                <planeGeometry args={[2.4, 2.4]} />
+                <meshBasicMaterial map={softSprite()} color="#4b3d30" transparent opacity={0.55} depthWrite={false} />
             </instancedMesh>
             <instancedMesh ref={puffsRef} args={[undefined, undefined, MAX_IMPACTS]} frustumCulled={false}>
                 <planeGeometry />
@@ -832,78 +620,67 @@ function StrikeFlyover({ sim }: { sim: BattleState }) {
 
 type BatteryProps = { position: [number, number, number]; sim: BattleState; heading: number; delay: number };
 
-const gunWheels = { cannon: buildGunWheel(0.9), field: buildGunWheel(0.85), catapult: buildGunWheel(0.62) };
-const wheelMaterial = figureMaterial();
-const catapultFrame = buildCatapultFrame();
+const metal = paintedMetal();
+const bronze = new THREE.MeshStandardMaterial({ color: '#a67c3f', roughness: .32, metalness: .85 });
+const smoothbore = { carriage: buildCarriage(), barrel: buildBarrel() };
+const thrower = { frame: buildThrower(), arm: buildThrowerArm() };
+const quick = new Map<string, { carriage: THREE.BufferGeometry; barrel: THREE.BufferGeometry }>();
+function quickGun(paint: string) {
+    let gun = quick.get(paint);
+    if (!gun) quick.set(paint, gun = { carriage: buildFieldGun(paint), barrel: buildQuickBarrel(paint) });
+    return gun;
+}
+
+/** Two or three gunners serve each piece. */
+function Gunners({ sim, spots }: { sim: BattleState; spots: [number, number, number][] }) {
+    const { config } = sim;
+    const kind = config.era === undefined || config.era === 'medieval' ? 'timurid-man' : isModernEra(config) ? config.id === 'mars' ? 'suited' : HELMETS[config.player.helmet ?? 'm1']
+        : ['antietam', 'gettysburg'].includes(config.id) ? 'civilwar' : 'colonial-worker';
+    const crew = useMemo(() => spots.map(([x, z, facing], i): Member => (
+        { kind, position: [x, 0, z], facing, clip: (['look', 'crouch', 'wait'] as const)[i % 3], tint: config.player.color, phase: i * 1.7 })), [spots, kind, config]);
+    return <Crowd members={crew} metre={FIELD_METRE} />;
+}
 
 function salvoTime(sim: BattleState, delay: number) {
     return (sim.strikeTarget?.t ?? -1) - delay;
 }
 
-/** Field gun: wheeled carriage + bronze barrel aimed at the enemy line. */
+const GUN_CREW: [number, number, number][] = [[1.7, -.6, -1.4], [-1.8, 1.4, 2.2], [2.1, 3.2, 3]];
+const THROWER_CREW: [number, number, number][] = [[2.6, 2.4, -2.2], [-2.7, 1.6, 1.8], [2.8, -1.6, -1.2]];
+
+/** Smoothbore field gun: the barrel jumps back when it fires. */
 function Cannon({ position, sim, heading, delay }: BatteryProps) {
-    const barrel = useRef<THREE.Group>(null!);
+    const barrel = useRef<THREE.Mesh>(null!);
     useFrame(() => {
         const t = salvoTime(sim, delay);
-        barrel.current.position.z = t < 0 ? 0 : t < 0.14 ? t * 5 : Math.max(0, 0.7 - (t - 0.14) * 1.15);
+        barrel.current.position.z = t < 0 ? 0 : -(t < 0.14 ? t * 3 : Math.max(0, 0.42 - (t - 0.14) * 0.7));
     });
     return (
-        <group position={position} rotation-y={heading + Math.PI}>
-            <mesh position={[0, 0.9, 0.4]} castShadow>
-                <boxGeometry args={[1.2, 0.5, 3]} />
-                <meshStandardMaterial color="#5b4129" roughness={1} />
-            </mesh>
-            {[-0.85, 0.85].map((x) => (
-                <mesh key={x} position={[x, 0.9, 0]} rotation-y={Math.PI / 2}
-                    geometry={gunWheels.cannon} material={wheelMaterial} dispose={null} />
-            ))}
-            <group ref={barrel}>
-                <mesh position={[0, 1.45, -0.6]} rotation={[Math.PI / 2 - 0.1, 0, 0]} castShadow>
-                    <cylinderGeometry args={[0.24, 0.34, 3, 12]} />
-                    <meshStandardMaterial color="#9c7a3c" roughness={0.35} metalness={0.8} />
-                </mesh>
-                <mesh position={[0, 1.59, -2.1]} rotation-x={Math.PI / 2 - 0.1}>
-                    <torusGeometry args={[0.21, 0.056, 5, 12]} />
-                    <meshStandardMaterial color="#bc964e" roughness={0.58} metalness={0.54} />
-                </mesh>
+        <group position={position} rotation-y={heading}>
+            <group scale={MACHINE_METRE * 1.15}>
+                <mesh geometry={smoothbore.carriage} material={metal} dispose={null} castShadow receiveShadow />
+                <group position={[0, 1.02, .3]} rotation-x={-.06}><mesh ref={barrel} geometry={smoothbore.barrel} material={bronze} dispose={null} castShadow /></group>
             </group>
+            <Gunners sim={sim} spots={GUN_CREW} />
         </group>
     );
 }
 
-/** Quick-firing field gun (the French 75 or British 18-pounder): grey steel, gun shield, recoil. */
+/** Quick-firing field gun (the French 75 or British 18-pounder) behind its shield. */
 function FieldGun({ position, sim, heading, delay }: BatteryProps) {
-    const barrel = useRef<THREE.Group>(null!);
+    const barrel = useRef<THREE.Mesh>(null!);
+    const gun = quickGun(sim.config.player.color);
     useFrame(() => {
         const t = sim.config.era === 'ww2' ? -1 : salvoTime(sim, delay);
-        barrel.current.position.z = t < 0 ? 0 : t < 0.12 ? t * 5 : Math.max(0, 0.6 - (t - 0.12) * 1.2);
+        barrel.current.position.z = t < 0 ? 0 : -(t < 0.12 ? t * 5 : Math.max(0, 0.6 - (t - 0.12) * 1.2));
     });
     return (
-        <group position={position} rotation-y={heading + Math.PI}>
-            {/* trail resting on the ground */}
-            <mesh position={[0, 0.5, 1.6]} rotation={[-0.25, 0, 0]} castShadow>
-                <boxGeometry args={[0.4, 0.3, 3.2]} />
-                <meshStandardMaterial color="#4e5546" roughness={0.8} />
-            </mesh>
-            {[-0.9, 0.9].map((x) => (
-                <mesh key={x} position={[x, 0.85, 0]} rotation-y={Math.PI / 2}
-                    geometry={gunWheels.field} material={wheelMaterial} dispose={null} />
-            ))}
-            {/* armoured gun shield */}
-            <mesh position={[0, 1.5, -0.25]} castShadow>
-                <boxGeometry args={[2.0, 1.5, 0.08]} />
-                <meshStandardMaterial color="#59614f" roughness={0.6} metalness={0.4} />
-            </mesh>
-            <group ref={barrel}>
-                <mesh position={[0, 1.45, -1.3]} rotation={[Math.PI / 2 - 0.06, 0, 0]} castShadow>
-                    <cylinderGeometry args={[0.11, 0.16, 2.8, 12]} />
-                    <meshStandardMaterial color="#3a3e40" roughness={0.4} metalness={0.8} />
-                </mesh>
-                <mesh position={[0, 1.4, 0.15]} castShadow>
-                    <boxGeometry args={[0.42, 0.4, 0.9]} />
-                    <meshStandardMaterial color="#2f3335" roughness={0.5} metalness={0.7} />
-                </mesh>
+        <group position={position} rotation-y={heading}>
+            <group scale={MACHINE_METRE * 1.15}>
+                <mesh geometry={gun.carriage} material={metal} dispose={null} castShadow receiveShadow />
+                <group position={[0, 1.02, .1]} rotation-x={-.09}><mesh ref={barrel} geometry={gun.barrel} material={metal} dispose={null} castShadow /></group>
             </group>
+            <Gunners sim={sim} spots={GUN_CREW} />
         </group>
     );
 }
@@ -965,33 +742,19 @@ function MusketSmoke({ sim, color = '#efeae0' }: { sim: BattleState; color?: str
 }
 
 function Catapult({ position, sim, heading, delay }: BatteryProps) {
-    const armRef = useRef<THREE.Group>(null!);
+    const arm = useRef<THREE.Mesh>(null!);
     useFrame(() => {
         const t = salvoTime(sim, delay);
-        const angle = t < 0 ? -1 : t < 0.3 ? -1 + t * 4 : 0.2 - (t - 0.3) * 0.69;
-        armRef.current.rotation.x = Math.max(-1.05, Math.min(0.25, angle));
+        // cocked low at the back, thrown up against the crossbar, then wound down again
+        arm.current.rotation.x = t < 0 ? -.35 : t < 0.18 ? -.35 + t * 9.2 : Math.max(-.35, 1.3 - (t - 0.18) * 0.7);
     });
     return (
-        <group position={position} rotation-y={heading + Math.PI}>
-            <mesh geometry={catapultFrame} material={wheelMaterial} dispose={null} castShadow />
-            <group ref={armRef} position={[0, 2.85, 0.42]}>
-                <mesh position={[0, 0, -1.6]}>
-                    <boxGeometry args={[0.44, 0.43, 5.45]} />
-                    <meshStandardMaterial color="#8a6a44" roughness={1} />
-                </mesh>
-                <mesh position={[0, 0.38, -4.28]}>
-                    <dodecahedronGeometry args={[0.52]} />
-                    <meshStandardMaterial color="#817568" roughness={1} />
-                </mesh>
-                <mesh position={[0, -0.43, 1.06]}>
-                    <boxGeometry args={[1.26, 0.49, 0.92]} />
-                    <meshStandardMaterial color="#65503d" roughness={0.92} />
-                </mesh>
+        <group position={position} rotation-y={heading}>
+            <group scale={MACHINE_METRE * 1.35}>
+                <mesh geometry={thrower.frame} material={metal} dispose={null} castShadow receiveShadow />
+                <mesh ref={arm} position={[0, 1.72, .3]} geometry={thrower.arm} material={metal} dispose={null} castShadow />
             </group>
-            {[[-1.6, 1.9], [1.6, 1.9], [-1.6, -1.9], [1.6, -1.9]].map(([x, z], i) => (
-                <mesh key={i} position={[x, 0.62, z]} rotation-y={Math.PI / 2}
-                    geometry={gunWheels.catapult} material={wheelMaterial} dispose={null} />
-            ))}
+            <Gunners sim={sim} spots={THROWER_CREW} />
         </group>
     );
 }

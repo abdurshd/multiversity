@@ -9,7 +9,7 @@
 .mv-local-name { white-space:nowrap; min-width:44px; cursor:pointer; }
 .mv-local-name:hover,.mv-local-name:focus-visible { background:#275263; }
 @media(max-width:720px) { .mv-local-name span { display:none; } }
-.mv-experience .mv-source-mark { border-radius:50%; width:44px; height:44px; font-size:18px; font-weight:700; color:#ffecbe; box-shadow:0 0 0 5px #ffd97a55; cursor:pointer; }
+.mv-experience .mv-source-mark { border-radius:50%; width:44px; height:44px; padding:0; color:#ffecbe; box-shadow:0 0 0 5px #ffd97a55; cursor:pointer; }
 .mv-source-mark:hover,.mv-finds button[aria-pressed=true] { border-color:#fbb953; background:#154960; }
 .mv-finds button svg { flex:none; }
 .mv-experience .mv-learned { display:block; font-size:13px; font-weight:500; line-height:1.4; padding:6px; background:#185855; color:#edfff8; margin-top:5px; border-radius:6px; }

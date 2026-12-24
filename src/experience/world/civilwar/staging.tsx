@@ -1,7 +1,17 @@
-import { useMemo, useRef } from 'react';
+import { Chairs, Table, type Place } from '../Furniture';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { resting } from '../../people/casting';
+import { Crowd, type Member } from '../../people/Crowd';
 import { useExperience } from '../../store';
+import { Building } from '../Building';
+import { buildTerraces } from '../colonial/buildings';
+import { planks, rug } from '../floors';
+import { buildFireplace } from '../joinery';
+import { MapSheet } from '../MapSheet';
+import { Model } from '../Model';
+import { Bookcase, Chandelier, Drapes, Room, Rug, Sash, type Opening, type RoomLook } from '../Rooms';
 import type { Vec3 } from '../../types';
 import { mulberry32 } from '../parts';
 import { Blocks, LandmarkSign, WindowBay, type Block } from './details';
@@ -46,19 +56,26 @@ export function TelegraphOffice({ label }: { label: string }) {
     </group>;
 }
 
+const LINCOLN_WINDOWS: Opening[] = [-10.4, -5.4, 5.4, 10.4].map(at => ({ at, y: 2.8, w: 2.7, h: 7 }));
+const hearth = () => buildFireplace('#dcd4c4');
+const LAFAYETTE = () => buildTerraces([{ at: [0, -3.4, -33], turn: 0, count: 13 }], 'philadelphia', 1.35);
+const CABINET: Place[] = [{ at: [-2.8, 0, -3.4] }, { at: [2.6, 0, -3.5] }, { at: [-6.6, 0, .4], turn: 1.4 }, { at: [6.7, 0, .2], turn: -1.7 }];
+
 export function CouncilTable({ document, interior = false }: {
     document: 'contract' | 'dispatch' | 'draft' | 'signed' | 'closed' | 'breakfast'; interior?: boolean;
 }) {
-    const floor = civilTexture('timber');
+    const look = useMemo<RoomLook>(() => ({ wall: '#59705f', ceiling: '#e2dac6', trim: '#d6cbb0', floor: planks('#6e4a31', 9, 10), polish: .5, panels: 'low', dado: '#4b3426' }), []);
+    const sun = useRef<THREE.SpotLight>(null);
+    useEffect(() => {
+        // the lamp aims through the windows at the table, wherever the room stands
+        const light = sun.current;
+        if (!light) return;
+        light.parent!.updateWorldMatrix(true, false);
+        light.target.position.set(1, 0, 2).applyMatrix4(light.parent!.matrixWorld);
+        light.target.updateMatrixWorld();
+    }, [interior]);
     const paper = document !== 'closed' && document !== 'breakfast';
     const top = useMemo<Block[]>(() => [
-        { position: [0, 2.62, 0], size: [9.2, 0.3, 3.75], color: '#795138' },
-        { position: [0, 2.4, 0], size: [8.8, 0.19, 3.4], color: '#a37a4f' },
-        { position: [0, 2.17, 0], size: [8.5, 0.30, 3.1], color: '#654531' },
-        ...[-3.7, 3.7].flatMap(x => [-1.35, 1.35].flatMap(z => [
-            { position: [x, 1.10, z] as Vec3, size: [0.42, 2.2, 0.44] as Vec3, color: '#4b3128' },
-            { position: [x, 0.22, z] as Vec3, size: [0.56, 0.21, 0.58] as Vec3, color: '#7b563c' },
-        ])),
         ...(document === 'closed' ? [
             { position: [0.31, 2.85, 0.18] as Vec3, size: [2.2, 0.14, 1.5] as Vec3, yaw: -0.11, color: '#52615a' },
             { position: [0.27, 2.94, 0.18] as Vec3, size: [0.13, 0.04, 1.5] as Vec3, yaw: -0.11, color: '#b99c68' },
@@ -77,46 +94,32 @@ export function CouncilTable({ document, interior = false }: {
     ], [document, paper]);
     return <group>
         {interior && <>
-            <mesh position={[0, 0.045, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-                <planeGeometry args={[33, 23]} />
-                <meshStandardMaterial map={floor} color="#baa88f" roughness={0.82} />
+            <group position-y={-.17}>
+            <Room width={32} depth={19} height={12.6} look={look} back={LINCOLN_WINDOWS} />
+            {LINCOLN_WINDOWS.map(({ at, y, w, h }) => <group key={at}>
+                <Sash at={[at, y, -9.5]} w={w} h={h} cols={3} rows={6} frame="#e3dac4" />
+                <Drapes at={[at, y - 1, -9.2]} w={w} h={h + 1} cloth="#6d2a2c" />
+            </group>)}
+            <Rug at={[0, .18, 1]} w={21} d={14} pattern={rug('#41523f', '#6d3a2c', '#c9b27c')} />
+            <Model build={hearth} position={[0, .2, -9.4]} scale={3.4} roughness={.4} metalness={.05} grain="none" />
+            <mesh position={[0, 7.4, -9.2]}>
+                <boxGeometry args={[3.3, 3.5, .22]} />
+                <meshStandardMaterial color="#9a7743" metalness={.5} roughness={.42} userData-grain="none" />
             </mesh>
-            <mesh position={[0, 0.064, 1.1]} rotation={[-Math.PI / 2, 0, 0]}>
-                <planeGeometry args={[15, 10]} />
-                <meshStandardMaterial color="#535e51" roughness={1} />
-            </mesh>
-            <Blocks pieces={[
-                { position: [0, 5.7, -6.4], size: [32, 11.4, 0.5], color: '#535e58' },
-                { position: [0, 11.54, 4.8], size: [32, 0.31, 23], color: '#685b51' },
-                ...[-15.8, 15.8].flatMap((x): Block[] => [
-                    { position: [x, 5.7, 4.5], size: [0.39, 11.4, 22.5], color: '#61695e' },
-                    { position: [x * 0.98, 1.7, 4.5], size: [0.26, 3.4, 22.4], color: '#514034' },
-                    { position: [x * 0.976, 3.47, 4.5], size: [0.28, 0.21, 22.5], color: '#b3976a' },
-                ]),
-                { position: [0, 5.38, -5.36], size: [4.0, 0.24, 0.76], color: '#957654' },
-                { position: [0, 1.7, -6.06], size: [32, 3.4, 0.26], color: '#514034' },
-                { position: [0, 3.46, -5.89], size: [32, 0.20, 0.28], color: '#b3976a' },
-                { position: [0, 10.78, -6.0], size: [32, 0.35, 0.32], color: '#c3a87a' },
-                ...Array.from({ length: 13 }, (_, i): Block => ({
-                    position: [-15 + i * 2.48, 1.7, -5.91], size: [0.18, 3.4, 0.24], color: '#8f7357',
-                })),
-                { position: [-6.3, 3.8, -5.77], size: [0.97, 7.6, 0.50], color: '#6c3d3a' },
-                { position: [6.3, 3.8, -5.77], size: [0.97, 7.6, 0.50], color: '#6c3d3a' },
-                { position: [0, 4.9, -5.73], size: [3.4, 1.1, 0.41], color: '#5d4435' },
-                { position: [0, 1.93, -5.49], size: [3.5, 3.85, 0.44], color: '#655444' },
-                { position: [0, 1.2, -5.23], size: [2.25, 2.28, 0.17], color: '#2e2827' },
-            ]}/>
-            <mesh position={[0, 7.13, -5.44]}>
-                <boxGeometry args={[2.66, 2.82, 0.19]} />
-                <meshStandardMaterial color="#977349" roughness={0.62} />
-            </mesh>
-            <mesh position={[0, 7.13, -5.33]}>
-                <planeGeometry args={[2.28, 2.46]} />
+            <mesh position={[0, 7.4, -9.07]}>
+                <planeGeometry args={[2.7, 2.9]} />
                 <meshStandardMaterial map={civilTexture('portrait')} roughness={0.9} />
             </mesh>
-            {[-10, -5, 5, 10].map(x => <group key={x} position={[x, 6.4, -5.75]} scale={[1.6, 2.2, 1]}><WindowBay glow /></group>)}
+            <Bookcase at={[-15.1, .2, -3.4]} turn={Math.PI / 2} w={9} h={9} wood="#4a2f20" seed={4} />
+            <MapSheet region="potomac" at={[15.8, 6.6, -2.6]} rotation={[Math.PI / 2, 0, Math.PI / 2]} size={[8.4, 4.8]} />
+            <Chandelier at={[0, 12.6, .6]} scale={3} />
+            </group>
+            <Building build={LAFAYETTE} />
+            <spotLight ref={sun} position={[-13, 24, -36]} angle={.5} penumbra={.25} decay={0} intensity={4.6} color="#ffe2b6" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-.0004} shadow-camera-near={10} shadow-camera-far={80} />
             <pointLight position={[3, 6.0, 5]} color="#ffcd91" intensity={68} distance={23} />
         </>}
+        <Table at={[0, 0, 0]} long={9.2} deep={3.75} high={2.73} scale={3.3} wood="#6b4530" inset={interior ? '#3e5246' : undefined} />
+        {interior && <Chairs style="georgian" cloth="#5b3034" scale={3.2} places={CABINET} />}
         <Blocks pieces={top} />
         <mesh position={[2.8, 2.95, -0.26]}>
             <cylinderGeometry args={[0.21, 0.24, 0.33, 10]} />
@@ -155,7 +158,7 @@ export function WashingtonAction({ id }: { id: string }) {
         const refused = id === 'buyout-refused';
         const accepted = id === 'buyout-success' || id === 'peaceful-abolition';
         return <group position={[0, 0, -49]}>
-            <CouncilTable document={refused ? 'dispatch' : accepted ? 'signed' : 'contract'} />
+            <CouncilTable interior document={refused ? 'dispatch' : accepted ? 'signed' : 'contract'} />
             <PeriodFigure person="lincoln" position={[-2.8, 0, -1.68]} facing={0.45} gesture={refused ? 'sign' : 'listen'} />
             {!refused && <PeriodFigure person="douglass" position={[2.56, 0, -1.72]} facing={-0.56}
                 gesture={accepted && line < 2 ? 'listen' : 'speak'} />}
@@ -192,34 +195,27 @@ export function MarchingRanks({ position, columns = 5, rows = 3, retreat = false
     position: Vec3; columns?: number; rows?: number; retreat?: boolean; angle?: number; confederate?: boolean;
 }) {
     const motion = useRef<THREE.Group>(null);
-    const pieces = useMemo(() => {
+    const members = useMemo(() => {
         const rand = mulberry32(71);
-        const unit: Block[] = [];
-        for (let i = 0; i < columns * rows; i++) {
-            const x = (i % columns - (columns - 1) / 2) * 1.6 + (rand() - 0.5) * (retreat ? 1.2 : 0.25);
-            const z = Math.floor(i / columns) * 2.05 + (rand() - 0.5) * (retreat ? 2.6 : 0.30);
-            const coat = confederate ? '#726960' : i % 3 ? '#344c61' : '#395366';
-            const cap = confederate ? '#81715b' : '#29394a';
-            unit.push(
-                { position: [x, 1.24, z], size: [0.61, 0.85, 0.40], color: coat },
-                { position: [x, 1.84, z], size: [0.37, 0.40, 0.30], color: i % 4 ? '#af8769' : '#704b38' },
-                { position: [x, 2.06, z], size: [0.41, 0.16, 0.42], color: cap },
-                { position: [x - 0.17, 0.50, z + 0.12], size: [0.23, 0.74, 0.26], color: '#504e49', pitch: 0.21 },
-                { position: [x + 0.17, 0.50, z - 0.12], size: [0.23, 0.74, 0.26], color: '#504e49', pitch: -0.21 },
-                { position: [x + 0.34, 1.50, z + 0.16], size: [0.11, 1.91, 0.11], color: '#68543c', pitch: 0.23 },
-                { position: [x, 1.37, z - 0.28], size: [0.47, 0.55, 0.23], color: '#776556' },
-            );
-        }
-        return unit;
+        const cloth = confederate ? ['#8d8878', '#9a917c', '#7f7a6c', '#a08c6c'] : ['#3d5373', '#445b7c', '#394d6b'];
+        return Array.from({ length: columns * rows }, (_, i): Member => ({
+            kind: 'civilwar',
+            position: [
+                (i % columns - (columns - 1) / 2) * 1.75 + (rand() - .5) * (retreat ? 1.2 : .25), 0,
+                Math.floor(i / columns) * 2.3 + (rand() - .5) * (retreat ? 2.6 : .3),
+            ],
+            facing: (retreat ? 0 : Math.PI) + (rand() - .5) * (retreat ? .7 : .16),
+            size: .95 + rand() * .1,
+            clip: retreat ? 'walk' : resting(i, true),
+            phase: rand() * 9,
+            tint: cloth[i % cloth.length],
+        }));
     }, [columns, rows, retreat, confederate]);
     useFrame(({ clock }) => {
-        if (!motion.current || !retreat) return;
-        const t = clock.elapsedTime;
-        motion.current.position.z = Math.min(16, t * 0.38);
-        motion.current.position.y = Math.sin(t * 5) * 0.06;
+        if (motion.current && retreat) motion.current.position.z = Math.min(26, clock.elapsedTime * .9);
     });
     return <group position={position} rotation={[0, angle, 0]}>
-        <group ref={motion}><Blocks pieces={pieces} /></group>
+        <group ref={motion}><Crowd members={members} metre={2} /></group>
     </group>;
 }
 

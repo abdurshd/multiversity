@@ -4,9 +4,10 @@ import { Check, BookOpen, MessageCircle, PackageOpen } from 'lucide-react';
 import { useExperience } from '../store';
 import { dispatches } from '../dispatches';
 import { useNarrate } from '../ui/useNarrate';
-import { noteId, sites, streetState } from './sites';
+import { meeting, noteId, sites, streetState } from './sites';
 import { inspect, useVisit } from './visit';
 import { SceneNotes } from '../ui/SceneNotes';
+import { symbols } from './symbols';
 import './visit.css';
 
 export function Evidence({option}:{option:string}){
@@ -26,7 +27,6 @@ export function ReviewSources(){
     </button>;
 }
 
-const symbols=[BookOpen, MessageCircle, PackageOpen];
 export function FieldNotes(){
     const {t}=useTranslation('components-experience');
     const visit=useVisit();
@@ -42,6 +42,7 @@ export function FieldNotes(){
     const first=decision?.beatId===dispatches[chapter]?.beat;
     const state=streetState(site,s.flags,s.decisions,s.ending?.id);
     const prefix='experience-'+chapter+':street.';
+    const {away}=meeting(site,visit==='search'?choice:null);
     const name=t(prefix+'name');
     const fate=s.ending?.id==='western-campaign'?'west':s.ending?.id==='unified-succession-by-sword'?'revolt':state.fate;
     const scene=choice?.id==='dday-choice-b'?'dday-choice':choice?.id;
@@ -76,12 +77,12 @@ export function FieldNotes(){
     };
     return <section className="mv-investigate">
         <div className="mv-field-heading">
-            <small>{t(prefix+'place')}{visit==='search' && ' · '+t('street.look')}</small>
+            <small>{!away && t(prefix+'place')}{visit==='search' && (away?'':' · ')+t('street.look')}</small>
             <strong>{visit==='return'?s.ending?.title:visit==='result'?selected?.label:choice?.kind==='choice'?choice.title:''}</strong>
         </div>
         <div className="mv-field-notes">
             <div className="mv-statement" aria-live="polite">
-                <strong>{note?t('street.found'):(dispatch||headline)?t('dispatch.effect'):name+' · '+t('street.witness')}</strong>
+                <strong>{note?t('street.found'):(dispatch||headline)?t('dispatch.effect'):name}</strong>
                 <p>{body}</p>
                 {visit==='result' && chapter!=='timur-legacy' && selected &&
                     <SceneNotes result reading={reading} setReading={setReading}/>}
@@ -90,7 +91,7 @@ export function FieldNotes(){
                 {visit==='search' ? options.map((o,i)=>{
                     const Icon=s.visitedHotspots.includes(noteId(choice.id,o.id))?Check:symbols[i]??BookOpen;
                     return <button key={o.id} type="button" aria-pressed={i===index} onClick={()=>inspect(i)}>
-                        <Icon size={16}/>{i+1} · {i===1?name:t(prefix+'notes.'+o.id).split(' · ')[0]}
+                        <Icon size={16}/>{i===1?name:t(prefix+'notes.'+o.id).split(' · ')[0]}
                     </button>;
                 }) : <>
                     {selected && <button type="button" aria-pressed={index===0} onClick={()=>inspect(0)}>

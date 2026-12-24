@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { useExperience } from '../store';
 import { finishLesson } from '../tutorial';
 import { walkRoute } from './route';
+import { closeness, streets } from './streets';
 import type { CharacterDef, ExploreBeat, FieldPoint } from '../types';
 import { HeroCharacter, type FigureMotion } from '../world/HeroCharacter';
 import { useWalkHud, walker, walkTo } from './walkState';
@@ -70,7 +71,8 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         const { forward, step } = scratch;
         step.set(0, 0, 0);
 
-        let stride = SPEED * dt;
+        const speed = SPEED * Math.max(.72, closeness(beat.environment));
+        let stride = speed * dt;
         if (!open) {
             let kx = 0;
             let kz = 0;
@@ -134,7 +136,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 useWalkHud.getState().setMoved(true);
             }
         }
-        motion.current.speed = moving ? SPEED : 0;
+        motion.current.speed = moving ? speed : 0;
 
         if (root.current) {
             root.current.position.copy(position);
@@ -142,7 +144,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         }
         if (ring.current) {
             ring.current.visible = !!walker.goal;
-            if (walker.goal) ring.current.position.set(walker.goal.x, 0.32, walker.goal.z);
+            if (walker.goal) ring.current.position.set(walker.goal.x, zone.start[1] + .16, walker.goal.z);
         }
         if (trail.current) {
             const path = trail.current;
@@ -154,7 +156,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                     const length = Math.hypot(tx - x, tz - z);
                     while (offset < length && path.count < 28) {
                         const { matrix } = scratch;
-                        matrix.makeTranslation(x + (tx - x) * offset / length, .32, z + (tz - z) * offset / length);
+                        matrix.makeTranslation(x + (tx - x) * offset / length, zone.start[1] + .16, z + (tz - z) * offset / length);
                         path.setMatrixAt(path.count++, matrix);
                         offset += spacing;
                     }
@@ -180,11 +182,11 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
 
     return (
         <>
-            <HeroCharacter def={def} placement={placement} scale={beat.environment === 'mars-2150' ? 1.46 : beat.environment === 'samarkand-day' ? .74 : beat.environment === 'earth-2100' ? 1.66 : def.id === 'witness' ? 1.55 : 2.49} motion={motion} rootRef={root} nameplate={false} />
+            <HeroCharacter def={def} model={def.id === 'witness' && beat.environment !== 'samarkand-day' ? streets[beat.environment]?.model ?? `witness-${beat.environment}` : def.id} placement={placement} scale={def.id === 'witness' && streets[beat.environment]?.scale || (beat.environment === 'mars-2150' ? 1.46 : beat.environment === 'samarkand-day' ? .74 : beat.environment === 'earth-2100' ? 1.66 : def.id === 'witness' ? 1.55 : 2.49)} motion={motion} rootRef={root} nameplate={false} />
             {/* invisible floor that takes clicks and taps: go there */}
             <mesh
                 rotation={[-Math.PI / 2, 0, 0]}
-                position={[(zone.bounds[0] + zone.bounds[1]) / 2, 0.06, (zone.bounds[2] + zone.bounds[3]) / 2]}
+                position={[(zone.bounds[0] + zone.bounds[1]) / 2, zone.start[1] - .1, (zone.bounds[2] + zone.bounds[3]) / 2]}
                 visible={false}
                 onClick={(event) => {
                     if (event.delta > 6 || useExperience.getState().activeHotspotId) return;

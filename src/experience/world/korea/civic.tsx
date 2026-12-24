@@ -7,7 +7,7 @@ import { Flag } from '../civilwar';
 import { mulberry32 } from '../parts';
 import { brickTexture, groundNoise, pavingTexture } from '../textures';
 import { PeriodFigure } from './figures';
-import { Batch, Block, Grove, MountainChain, Ribbon, type Instance, type Point } from './scenery';
+import { Batch, Block, Grove, Ribbon, type Instance, type Point } from './scenery';
 
 const roofTiles = '#37474b';
 const greenPaint = '#416d5b';
@@ -177,7 +177,6 @@ export function LiberationStreet({ beat }: { beat: string }) {
         <Batch items={stones} />
         <Ribbon points={[[-17.4, 0.086, -20], [-17, 0.086, 23], [-17.4, 0.086, 92]]} width={3.9} color="#8f856f" />
         <Ribbon points={[[17.3, 0.086, -20], [17.9, 0.086, 20], [17.4, 0.086, 92]]} width={3.9} color="#8f856f" />
-        <MountainChain centers={[[-122, -212, 116, 101, 56], [-39, -234, 116, 103, 52], [42, -241, 135, 124, 79], [138, -222, 133, 89, 53], [-236, -173, 101, 83, 39]]} />
         <Grove count={110} seed={13} strips={[[-64, -55, 53, 80], [72, -44, 55, 93], [2, -128, 137, 17]]} />
         <HanokRow />
         <GovernmentBuilding />
@@ -467,6 +466,5 @@ export function SigningGround({ interior = false }: { interior?: boolean }) {
         </group>)}
         <Ribbon points={[[-75, 0.12, -4.5], [0, 0.12, -4.5], [75, 0.12, -4.5]]} width={2.1} color="#c6b795" />
         <Grove count={75} seed={51} strips={[[0, -47, 115, 14], [-52, -6, 14, 64], [53, -6, 14, 64]]} />
-        <MountainChain centers={[[-109, -120, 98, 55, 36], [30, -134, 120, 83, 43], [126, -131, 98, 59, 29]]} />
     </>;
 }

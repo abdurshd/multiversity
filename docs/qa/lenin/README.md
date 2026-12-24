@@ -33,7 +33,7 @@ Passed locally:
 - `npx tsc --noEmit`.
 - `npm run build` (Vite emitted its existing large bundle warning).
 - Focused ESLint across all modified/new application TypeScript and TSX files.
-- `node scripts/test-lenin.cjs`: graph has no cycles or missing destinations; all 15 beats reachable; all 18 paths complete; all five endings reached; every path exercised with full narration and cinematic skip, then repeated with identical stats/flags/outcome; reset clears flags, ending and visits; repeated hotspot discovery is idempotent; all localized narrative keys exist, and translation preserves graph/effect shape.
+- `node scripts/test-new-episodes.cjs` (replaces `test-lenin.cjs` since 2026-12-24, when the episode moved to the shared engine): graph has no cycles or missing destinations; all 15 beats reachable; all 18 paths complete; all five endings reached; every path exercised with full narration and cinematic skip, then repeated with identical stats/flags/outcome; reset clears flags, ending and visits; repeated hotspot discovery is idempotent; all localized narrative keys exist, and translation preserves graph/effect shape.
 
 Not passed / blocked:
 - Actual browser DOM interaction and responsive screenshots. An isolated headless Chromium attempt failed **before page load** with `socket() failed: Operation not permitted` and a crashpad database error. No security flags/settings were changed to bypass this. Consequently focus, overflow and double-click checks in the DOM fixture have not executed in a real browser here.
@@ -45,7 +45,7 @@ Not passed / blocked:
 1. `npm ci && npm run dev`.
 2. Open `/experience/lenin-revolution` and complete each strategic route. Test intro skip and replay, lore close/Escape, exit/re-entry, language change, choice preview/cancel, rapid commit taps and ending replay. Existing engine language changes restart the run; no persistence change is introduced here.
 3. Inspect street and interior camera views, orbit boundaries and large-font/mobile layouts at 390×844, 360×640 and landscape 844×390. Check all ending screens and English, Uzbek and Korean text.
-4. DOM-only fixture: `/scripts/lenin-ui.html?test=1&lang=en` (also `uz`, `ko`). It deliberately does not mount WebGL. A successful run appends `#qa-result` with `PASS`; failures set `data-qa-failure` on the body. It tests preview/cancel, Escape/focus return, same-handler double commit, lore dismissal/revisit, reset, horizontal overflow and minimum touch target height. `?beat=mandate&lang=ko` previews a chosen panel. Fixture is not part of the production entry point.
+4. The DOM-only fixture was removed with the episode's own overlay on 2026-12-24.
 
 ## Historical sources and boundaries
 

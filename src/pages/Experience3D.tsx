@@ -1,10 +1,8 @@
 /* Full-screen cinematic 3D experience: /experience/:chapterId */
-import { Component, Suspense, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, Suspense, lazy, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { EffectComposer, Bloom, N8AO, SMAA, ToneMapping, Vignette, HueSaturation, BrightnessContrast } from '@react-three/postprocessing';
-import { ToneMappingMode } from 'postprocessing';
 import { useExperience, useCurrentBeat } from '../experience/store';
 import { getExperienceScript } from '../experience/scripts';
 import { localizeScript } from '../experience/localizeScript';
@@ -16,14 +14,14 @@ import { useVisit } from '../experience/story/visit';
 import { WorldScene } from '../experience/world/WorldScene';
 import { BattleView } from '../experience/battle/BattleView';
 import { battleDeployment } from '../experience/battle/deployment';
-import { UnionSceneBoundary } from '../experience/ui/UnionSceneBoundary';
-import { UnionCamera } from '../experience/director/UnionCamera';
 import { CameraDirector } from '../experience/director/CameraDirector';
 import { ExperienceOverlay } from '../experience/ui/Overlay';
+import { Finish } from '../experience/look/Finish';
+import { pickTier, useTier, type Tier } from '../experience/look/tier';
+import { installSurfaces } from '../experience/look/surfaces';
+import { loadPhotos } from '../experience/look/photo';
 import '../experience/ui/timur.css';
 import { RussianSceneBoundary } from '../experience/russia/RussianSceneBoundary';
-import { LeninStory } from '../experience/ui/LeninCouncil';
-import { LeninSceneBoundary } from '../experience/ui/LeninSceneBoundary';
 import type { EnvironmentId, ExperienceScript } from '../experience/types';
 import { loadExperienceTranslations } from '../i18n';
 import { finishLesson } from '../experience/tutorial';
@@ -32,19 +30,16 @@ import { resumeRun, trackRun } from '../experience/saveGame';
 import { EpisodeLoading } from '../components/common/EpisodeStatus';
 import { canRenderUnion3D } from '../experience/ui/unionWebGL';
 import { hasExperience } from '../experience/available';
+import { placeOf } from '../experience/earth/places';
+import { useClearLabels } from '../experience/ui/labels';
+import { Globe2 } from 'lucide-react';
 
 /** Episodes that ship their own overlay layout instead of the shared chronicle HUD. */
-const CUSTOM_UI_EPISODES = new Set(['russian-empire', 'lenin-revolution', 'ussr-collapse']);
+const CUSTOM_UI_EPISODES = new Set(['russian-empire']);
 
-/** Coarse device tier: phones and low-core machines skip the costly passes. */
-function useQualityTier(): 'low' | 'high' {
-    return useMemo(() => {
-        if (typeof window === 'undefined') return 'high';
-        const small = window.innerWidth < 768;
-        const cores = navigator.hardwareConcurrency ?? 8;
-        return small || cores <= 4 ? 'low' : 'high';
-    }, []);
-}
+const RealPlace = lazy(() => import('../experience/earth/RealPlace'));
+
+installSurfaces();
 
 class ChronicleSceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
     state = { failed: false };
@@ -52,8 +47,9 @@ class ChronicleSceneBoundary extends Component<{ children: ReactNode; fallback: 
     render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-function SceneHealth({ expensive, onReady, onSlow }: {
-    expensive: boolean;
+function SceneHealth({ limit, onReady, onSlow }: {
+    /** Seconds a frame may take before it counts as slow; 0 when there is nothing left to give up. */
+    limit: number;
     onReady: () => void;
     onSlow: () => void;
 }) {
@@ -62,48 +58,41 @@ function SceneHealth({ expensive, onReady, onSlow }: {
         const current = limits.current;
         if (current.frames === 1) onReady();
         current.frames++;
-        if (!expensive || current.frames < 20 || document.hidden) return;
-        current.slow = delta > 0.065 ? current.slow + 1 : Math.max(0, current.slow - 2);
-        if (current.slow === 24) onSlow();
+        if (!limit || current.frames < 90 || document.hidden) return;
+        current.slow = delta > limit ? current.slow + 1 : Math.max(0, current.slow - 2);
+        if (current.slow === 40) onSlow();
     });
     return null;
 }
 
-function SceneContent({ quality, ready }: { quality: 'low' | 'high'; ready: boolean }) {
+function SceneContent({ quality, ready }: { quality: Tier; ready: boolean }) {
     const beat = useCurrentBeat();
     const script = useExperience(s => s.script);
+    const ended = useExperience(s => s.phase === 'ending' ? s.ending?.environment : undefined);
     const opening = script?.beats[script.startBeat];
     const visit = useVisit();
     const battleRunKey = useExperience((s) => s.battleRunKey);
     const lastEnvRef = useRef<EnvironmentId>(opening && opening.kind !== 'ending' ? opening.environment : 'samarkand-day');
     if (beat && beat.kind !== 'ending') lastEnvRef.current = beat.environment;
-    const environment = lastEnvRef.current;
+    const environment = ended ?? lastEnvRef.current;
     const battle = beat?.kind === 'battle' ? beat.battle : null;
     const forces=useMuster(battle);
-    const tint = !battle ? .055 : battle.era === 'musket' ? .19 : battle.era === 'ww2' ? .08 : battle.era === 'modern' ? -.045 : .155;
+    const tint = battle?.era === 'modern' ? -.1 : -.03;
 
     return (
         <>
             {visit ? <WitnessStreet/> : <>
-            <WorldScene environment={environment} />
+            <WorldScene environment={environment} fine={quality !== 'low'} />
             <ArrivalWitness/>
             {environment === 'samarkand-dusk' && (
                 <directionalLight position={[49, 26, 68]} color="#b9d8ff" intensity={0.72} />
             )}
             {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={forces?.config ?? beat.battle} deployment={battleDeployment(beat)} compact={quality === 'low'} />}
-            {script?.chapterId === 'ussr-collapse' ? <UnionCamera /> : <CameraDirector ready={ready} />}
+            <CameraDirector ready={ready} />
             </>}
             {/* Game-style grade: contact shadows (AO), bloom only on fire and lights,
                 filmic tone mapping, light saturation lift, edge vignette, SMAA. */}
-            {quality === 'high' && <EffectComposer multisampling={0} enableNormalPass={false}>
-                <N8AO halfRes aoRadius={2.8} distanceFalloff={1.1} intensity={1.35} quality="medium" color="#252a31" />
-                <Bloom intensity={0.38} luminanceThreshold={1.04} luminanceSmoothing={0.2} mipmapBlur />
-                <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-                <HueSaturation saturation={tint} />
-                <BrightnessContrast contrast={battle ? .115 : .05} brightness={-.018} />
-                <Vignette offset={0.24} darkness={beat?.kind === 'battle' ? .32 : .5} />
-                <SMAA />
-            </EffectComposer>}
+            {quality !== 'low' && <Finish ultra={quality === 'ultra'} tint={tint} contrast={battle ? .07 : .05} edge={beat?.kind === 'battle' ? .3 : .38} />}
         </>
     );
 }
@@ -111,15 +100,21 @@ function SceneContent({ quality, ready }: { quality: 'low' | 'high'; ready: bool
 function HistoricalExperience3D({ script }: { script: ExperienceScript | null }) {
     const { t, i18n } = useTranslation('components-experience');
     const loadScript = useExperience((s) => s.loadScript);
-    const preset = useQualityTier();
-    const [quality, setQuality] = useState(preset);
+    const [quality, setQuality] = useState(() => {
+        const tier = pickTier();
+        useTier.setState({ tier });
+        return tier;
+    });
+    useLayoutEffect(() => { useTier.setState({ tier: quality }); }, [quality]);
     const phase = useExperience((s) => s.phase);
     const activeScript = useExperience((s) => s.script?.chapterId);
     const [recovered, setRecovered] = useState(false);
     const [sceneReady, setSceneReady] = useState(false);
+    useClearLabels(sceneReady);
     const [sceneAttempt, setSceneAttempt] = useState(0);
     const markReady = useCallback(() => setSceneReady(true), []);
     const lowerQuality = useCallback(() => setQuality('low'), []);
+    const easeQuality = useCallback(() => setQuality(now => now === 'ultra' ? 'high' : 'low'), []);
     const retryScene = () => {
         setSceneReady(false);
         lowerQuality();
@@ -140,9 +135,11 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
     const record=import.meta.env.DEV && searchParams.get('record')==='1';
     const fresh = searchParams.get('new') === '1';
     const visit = useVisit();
+    const beat = useCurrentBeat();
+    const [away, setAway] = useState(false);
     const auto = searchParams.get('play') === '1' || fresh;
     const entry = useRef<string | null>(null);
-    const [supported,setSupported]=useState(()=>!script || (CUSTOM_UI_EPISODES.has(script.chapterId) && script.chapterId!=='lenin-revolution') || canRenderUnion3D());
+    const [supported,setSupported]=useState(()=>!script || CUSTOM_UI_EPISODES.has(script.chapterId) || canRenderUnion3D());
 
     useEffect(() => {
         if (phase === 'loading') setSceneReady(false);
@@ -213,8 +210,8 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
     }
 
     const loaded = activeScript === script.chapterId;
-    const lenin = script.chapterId === 'lenin-revolution';
-    const showCanvas = loaded && (!lenin || !!visit) && phase !== 'loading';
+    const place = beat && beat.kind !== 'ending' && !visit && phase !== 'loading' ? placeOf(beat.environment) : undefined;
+    const showCanvas = loaded && phase !== 'loading';
     const retry = (
         <div className="mv-render-fallback">
             <p role="alert">{t('journey.retry')}</p>
@@ -224,10 +221,11 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
     const scene = showCanvas && (!supported ? retry : (
         <Canvas
             key={sceneAttempt}
+            frameloop={away ? 'never' : 'always'}
             fallback={CUSTOM_UI_EPISODES.has(script.chapterId) ? undefined : retry}
             shadows={quality === 'low' ? false : 'soft'}
-            dpr={quality === 'low' ? 1 : [1, 1.5]}
-            camera={{ position: [170, 95, 170], fov: 50, near: 0.5, far: 1200 }}
+            dpr={quality === 'low' ? 1 : [1, quality === 'ultra' ? 2 : 1.5]}
+            camera={{ position: [170, 95, 170], fov: 50, near: 0.5, far: 4200 }}
             gl={{ antialias: quality === 'low', powerPreference: 'high-performance' }}
             onCreated={({ gl }) => {
                 const context = gl.getContext();
@@ -238,14 +236,12 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
         >
             <Suspense fallback={null}>
                 <SceneContent quality={quality} ready={sceneReady} />
-                <SceneHealth expensive={quality === 'high'} onReady={markReady} onSlow={lowerQuality} />
+                <SceneHealth key={quality} limit={quality === 'ultra' ? .034 : quality === 'high' ? .065 : 0} onReady={markReady} onSlow={easeQuality} />
             </Suspense>
         </Canvas>
     ));
 
-    const world = lenin && !visit ? <LeninSceneBoundary /> : !showCanvas ? null : script.chapterId === 'ussr-collapse' ? (
-        <UnionSceneBoundary enabled ready={markReady}>{scene}</UnionSceneBoundary>
-    ) : script.chapterId === 'russian-empire' ? (
+    const world = !showCanvas ? null : script.chapterId === 'russian-empire' ? (
         <RussianSceneBoundary ready={markReady}>{scene}</RussianSceneBoundary>
     ) : (
         <ChronicleSceneBoundary key={sceneAttempt} fallback={retry}>{scene}</ChronicleSceneBoundary>
@@ -261,16 +257,18 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
             )}
             {world}
             {recovered && <p className="recovery" role="status">{t('common-nav:atlas.reset')}</p>}
-            {lenin && visit && <LeninStory/>}
             {showCanvas && !sceneReady && supported && <EpisodeLoading id={script.chapterId} stage={2}/>}
-            {loaded && <ExperienceOverlay ready={sceneReady || lenin} />}
-            {/* exit */}
-            <Link
-                replace to={`/chapters/${script.chapterId}`}
-                className="experience-exit absolute top-4 left-4 z-50 px-3 py-1.5 rounded-full bg-slate-950/70 backdrop-blur border border-slate-400/25 text-slate-300 text-sm hover:bg-slate-800/80"
-            >
-                {t('page.exit', { defaultValue: '← Exit' })}
-            </Link>
+            {loaded && <ExperienceOverlay ready={sceneReady} />}
+            <div className="experience-corner">
+                <Link replace to={`/chapters/${script.chapterId}`}
+                    className="experience-exit px-3 py-1.5 rounded-full bg-slate-950/70 backdrop-blur border border-slate-400/25 text-slate-300 text-sm hover:bg-slate-800/80">
+                    {t('page.exit', { defaultValue: '← Exit' })}
+                </Link>
+                {place && <button type="button" className="experience-place" onClick={() => setAway(true)}>
+                    <Globe2 size={18} aria-hidden="true"/><span>{t('page.real_place')}</span>
+                </button>}
+            </div>
+            {away && place && <Suspense fallback={null}><RealPlace id={place} onClose={() => setAway(false)}/></Suspense>}
         </div>
     );
 }
@@ -298,7 +296,7 @@ export default function Experience3D() {
     useEffect(() => {
         if (!wanted) return;
         let active = true;
-        Promise.all([getExperienceScript(wanted), loadExperienceTranslations(wanted)]).then(([script]) => {
+        Promise.all([getExperienceScript(wanted), loadExperienceTranslations(wanted), loadPhotos()]).then(([script]) => {
             if (!active) return;
             if (script) setLoaded(script);
             else setFailed(wanted);

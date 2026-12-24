@@ -1,144 +1,31 @@
-import { useMemo } from 'react';
+import { Chairs, type Place } from '../Furniture';
 import { useExperience } from '../../store';
 import type { Vec3 } from '../../types';
 import { Flag } from '../civilwar';
-import { gableGeometry } from '../colonial';
+import { Building } from '../Building';
+import { buildBrandenburg, buildSchloss, SANDSTONE } from '../europe/palaces';
+import type { House } from '../houseKit';
+import { Houses } from '../Houses';
 import { Batch, Box, Grove, Surface, type Placement } from './scenery';
 import { DispatchTable, PeriodFigure } from './people';
 import { Motorcar } from './sarajevo';
 
-const stone = '#cbbb9e';
-const highlight = '#ead9b7';
-const patina = '#556f65';
-const facadeZ = -70;
+
+/** Blocks of flats and ministries along the avenue. */
+const AVENUE: House[] = [-1, 1].flatMap((side) => ['#c3b294', '#d3c2a3', '#b3b4a4', '#cbb08c', '#bfb6a0', '#d2bf9c', '#b9a88c'].map((wall, i): House => ({
+    at: [side * 43, 0, -27 + i * 16.9], turn: -side * Math.PI / 2, wide: 13, deep: 12.1, floors: 3 + (i + (side > 0 ? 1 : 0)) % 2, wall, trim: '#e0d3b8', roof: i % 3 ? '#596066' : '#66594f', balconies: i % 2 === 0, shop: i % 3 === 1 ? '#3b3f3a' : undefined, seed: i * 3 + side,
+})));
+const GATE = buildBrandenburg();
 
 function Palace({ occupation }: { occupation: boolean }) {
-    const detail = useMemo(() => {
-        const items: Placement[] = [];
-        for (let i = -12; i <= 12; i++) {
-            if (Math.abs(i) < 3) continue;
-            const x = i * 3.5;
-            for (const [j, y] of [3.3, 8.8, 14.4, 19.25].entries()) {
-                const window = ['#5b6969', '#6f7875', '#4a5558', '#5f6156'][(i + j + 16) % 4];
-                items.push(
-                    { at: [x, y, facadeZ + 0.08], size: [2.06, 3.5, 0.22], color: highlight },
-                    { at: [x, y, facadeZ + 0.215], size: [1.59, 2.91, 0.09], color: window },
-                    { at: [x, y, facadeZ + 0.28], size: [0.071, 2.92, 0.055], color: '#a0967e' },
-                    { at: [x, y + 0.42, facadeZ + 0.28], size: [1.61, 0.066, 0.055], color: '#a0967e' },
-                    { at: [x, y - 1.56, facadeZ + 0.32], size: [2.24, 0.19, 0.63], color: highlight },
-                );
-                if (j === 2) items.push({ at: [x, y + 1.74, facadeZ + 0.39], size: [2.33, 0.26, 0.66], color: highlight });
-            }
-            if (i % 3 === 0) items.push({ at: [x + 1.57, 11, facadeZ + 0.13], size: [0.5, 22, 0.34], color: '#c1ad91' });
-        }
-        for (const [y, height, depth] of [[1.15, 0.35, 0.49], [5.43, 0.24, 0.43], [11, 0.34, 0.57], [16.75, 0.23, 0.48], [21.8, 0.4, 0.95], [22.55, 0.48, 1.55]]) {
-            items.push({ at: [0, y, facadeZ + 0.31], size: [91, height, depth], color: highlight });
-        }
-        for (let i = -26; i <= 26; i++) {
-            if (Math.abs(i) < 6) continue;
-            items.push({ at: [i * 1.65, 22.09, facadeZ + 0.62], size: [0.28, 0.3, 0.47], color: '#b2a083' });
-        }
-        for (const x of [-9.4, -6.5, 6.5, 9.4]) {
-            items.push(
-                { at: [x, 6.2, -65.9], size: [1.43, 11.2, 1.12], color: '#dbc9ab' },
-                { at: [x, 1, -65.71], size: [1.91, 0.66, 1.62], color: highlight },
-                { at: [x, 11.7, -65.72], size: [1.85, 0.8, 1.49], color: highlight },
-            );
-        }
-        for (let i = -7; i <= 7; i++) {
-            items.push({ at: [i * 0.45, 3.03, -65.84], size: [0.052, 5.3, 0.06], color: '#806a50' });
-        }
-        for (let i = 0; i < 5; i++) {
-            items.push({ at: [0, 0.09 + i * 0.11, -63.2 - i * 0.29], size: [17.8 - i * 0.31, 0.17 + i * 0.22, 0.37], color: i % 2 ? '#beb19b' : '#d2c5aa' });
-        }
-        return items;
-    }, []);
-    return (
-        <group>
-            <Box at={[0, 11, -90]} size={[90, 22, 40]} color={stone} shadow />
-            <Box at={[0, 13.15, -68.5]} size={[22.5, 0.9, 6]} color={highlight} shadow />
-            <Box at={[0, 19, -68.75]} size={[22.7, 7.9, 4.7]} color={stone} shadow />
-            <Box at={[0, 23.2, -68.2]} size={[24.6, 0.9, 5.9]} color={highlight} shadow />
-            <Box at={[0, 3.62, -66.57]} size={[7.4, 6.95, 0.26]} color="#534537" />
-            <Box at={[0, 3.28, -66.11]} size={[6.4, 5.5, 0.28]} color="#4a3b31" />
-            <mesh position={[0, 6.42, -66.39]} scale={[1, 0.76, 0.19]}>
-                <sphereGeometry args={[3.71, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                <meshStandardMaterial color="#675642" roughness={0.82} />
-            </mesh>
-            <mesh position={[0, 6.35, -66.18]}>
-                <torusGeometry args={[4.02, 0.28, 7, 21, Math.PI]} />
-                <meshStandardMaterial color={highlight} roughness={0.9} />
-            </mesh>
-            <mesh position={[0, 17.1, -65.9]} scale={[4.5, 1.54, 0.46]}>
-                <sphereGeometry args={[1, 16, 8]} />
-                <meshStandardMaterial color="#aa977a" roughness={0.78} />
-            </mesh>
-            <Batch items={detail} shadow />
-            <group position={[0, 0, -77]}>
-                <mesh position={[0, 26.2, 0]}>
-                    <cylinderGeometry args={[7.6, 8.4, 7, 20]} />
-                    <meshStandardMaterial color={highlight} roughness={0.87} />
-                </mesh>
-                <Batch items={Array.from({ length: 16 }, (_, i): Placement => {
-                    const angle = i * Math.PI / 8;
-                    return { at: [7.64 * Math.sin(angle), 26.6, 7.64 * Math.cos(angle)], size: [1.45, 3.5, 0.34], rotation: [0, angle, 0], color: '#617170' };
-                })} />
-                <mesh position={[0, 29.43, 0]}>
-                    <cylinderGeometry args={[8.1, 8.1, 0.45, 24]} />
-                    <meshStandardMaterial color="#bcaa8f" roughness={0.85} />
-                </mesh>
-                <mesh position={[0, 29.55, 0]} scale={[1, 1.15, 1]} castShadow>
-                    <sphereGeometry args={[7.6, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                    <meshStandardMaterial color={patina} metalness={0.23} roughness={0.57} />
-                </mesh>
-                {Array.from({ length: 9 }, (_, i) => (
-                    <mesh key={i} position={[0, 29.55, 0]} rotation={[0, i * Math.PI / 9, 0]} scale={[1, 1.15, 1]}>
-                        <torusGeometry args={[7.61, 0.079, 4, 20, Math.PI]} />
-                        <meshStandardMaterial color="#8a9a83" metalness={0.21} roughness={0.6} />
-                    </mesh>
-                ))}
-                <mesh position={[0, 39.05, 0]}>
-                    <cylinderGeometry args={[0.8, 1.15, 2.1, 12]} />
-                    <meshStandardMaterial color="#837858" roughness={0.7} />
-                </mesh>
-                {!occupation && <Flag position={[0, 40.15, 0]} kind="german-empire" height={4} size={0.54} />}
-            </group>
-        </group>
-    );
+    return <>
+        <Building build={buildSchloss} at={[0, 0, -90]} courses={SANDSTONE} />
+        {!occupation && <Flag position={[0, 41.2, -77]} kind="german-empire" height={4} size={0.54} />}
+    </>;
 }
 
 function Gate() {
-    return (
-        <group position={[0, 0, 112]} rotation={[0, Math.PI, 0]}>
-            {[-15, -9, -3, 3, 9, 15].map((x) => (
-                <group key={x}>
-                    <Box at={[x, 0.41, 0]} size={[2.7, 0.82, 3.1]} color={highlight} />
-                    <mesh position={[x, 6.9, 0]} castShadow>
-                        <cylinderGeometry args={[0.83, 1.06, 12.25, 12]} />
-                        <meshStandardMaterial color={stone} roughness={0.85} flatShading />
-                    </mesh>
-                    <Box at={[x, 13.06, 0]} size={[2.32, 0.58, 2.88]} color={highlight} />
-                </group>
-            ))}
-            <Box at={[0, 14.56, 0]} size={[35.4, 2.45, 5.4]} color={stone} shadow />
-            <Box at={[0, 15.93, 0]} size={[36.45, 0.47, 5.87]} color={highlight} />
-            <Box at={[0, 16.97, 0]} size={[12, 1.73, 4.02]} color={stone} />
-            <Box at={[0, 18, 0.23]} size={[4, 0.47, 1.85]} color={patina} />
-            <Batch shape="crown" items={[-2.22, -0.75, 0.75, 2.22].flatMap((x): Placement[] => [
-                { at: [x, 19.44, 0.92], size: [0.56, 0.69, 1.29], color: patina },
-                { at: [x, 20.02, 1.72], size: [0.32, 0.66, 0.45], rotation: [0.5, 0, 0], color: patina },
-                { at: [x, 20.43, 2.09], size: [0.29, 0.31, 0.48], color: patina },
-                { at: [x - 0.18, 18.93, 1.48], size: [0.13, 0.91, 0.18], rotation: [-0.56, 0, 0], color: patina },
-                { at: [x + 0.21, 18.96, 0.13], size: [0.13, 0.78, 0.18], rotation: [0.44, 0, 0], color: patina },
-            ])} />
-            <Batch items={[
-                { at: [0, 19.6, -1.02], size: [0.52, 2.18, 0.43], color: patina, rotation: [-0.08, 0, 0] },
-                { at: [-0.67, 20.2, -1.06], size: [0.22, 1.58, 0.56], color: patina, rotation: [0.2, 0, -0.78] },
-                { at: [0.67, 20.2, -1.06], size: [0.22, 1.58, 0.56], color: patina, rotation: [0.2, 0, 0.78] },
-                { at: [0.42, 20.64, -0.79], size: [0.073, 2.44, 0.073], color: patina },
-            ]} />
-        </group>
-    );
+    return <group position={[0, 0, 112]} rotation={[0, Math.PI, 0]} scale={0.95}><Building build={GATE} /></group>;
 }
 
 const avenueTrees: Vec3[] = Array.from({ length: 10 }, (_, i): Vec3[] => [[-16.5, 0, -34 + i * 13], [16.5, 0, -31 + i * 13]]).flat();
@@ -222,6 +109,8 @@ function TelegraphDesk() {
     );
 }
 
+const CHAIRS: Place[] = Array.from({ length: 8 }, (_, i) => ({ at: [[-2.35, -.9, .9, 2.45][i % 4], .2, i < 4 ? -53.1 : -56.95], turn: i < 4 ? Math.PI : 0 }));
+
 export function BerlinSet() {
     const beat = useExperience((s) => s.beatId);
     const ending = useExperience((s) => s.ending?.id);
@@ -230,25 +119,12 @@ export function BerlinSet() {
     const telegraph = beat === 'zimmermann-choice';
     const council = beat === 'july-crisis' || beat === 'crisis-choice' || beat === 'explore-berlin';
     const abdication = beat === 'armistice-choice';
-    const chairs: Placement[] = Array.from({ length: 8 }, (_, i) => ({
-        at: [(i % 4 - 1.5) * 1.18, 0.85, i < 4 ? -52.5 : -57.28],
-        size: [0.67, 1.7, 0.16], color: '#604636',
-    }));
-    const roof = useMemo(() => gableGeometry(16, 4.2, 35), []);
     return (
         <group>
             <Palace occupation={occupation} />
             <Gate />
             <Avenue />
-            {[-1, 1].flatMap((side) => [-18, 22, 63].map((z, i) => (
-                <group key={`${side}:${z}`} position={[side * 43, 0, z]}>
-                    <Box at={[0, 7, 0]} size={[15.8, 14, 34.3]} color={['#bdac94', '#cebd9f', '#aab0a3'][i]} shadow />
-                    <mesh geometry={roof} position={[0, 14, 0]} castShadow><meshStandardMaterial color="#5f6562" roughness={0.87} /></mesh>
-                    <Batch items={Array.from({ length: 21 }, (_, n): Placement => ({
-                        at: [-side * 8, 2.9 + Math.floor(n / 7) * 4.34, (n % 7 - 3) * 4.4], size: [0.26, 2.67, 1.88], color: n % 3 ? '#656e66' : '#aaa18a',
-                    }))} />
-                </group>
-            )))}
+            <Houses list={AVENUE} metre={1.3} lit={.1} />
             {council && (
                 <>
                     <DispatchTable at={[0.9, 0, -57]} papers={4} />
@@ -263,7 +139,7 @@ export function BerlinSet() {
                 <>
                     <CabinetRoom variant="conference" />
                     <DispatchTable at={[0, 0, -55]} papers={10} width={7.1} />
-                    <Batch items={chairs} />
+                    <Chairs style="gilt" cloth="#7a3a3c" scale={1.7} places={CHAIRS} />
                     <PeriodFigure at={[-2.35, 0.25, -56.82]} wardrobe="kaiser" coat="#596049" scale={1.54} pose="seated" />
                     <PeriodFigure at={[0, 0.25, -56.82]} wardrobe="diplomat" coat="#55545b" scale={1.55} pose="reach" facing={0.22} />
                     <PeriodFigure at={[2.45, 0.25, -56.82]} wardrobe="diplomat" coat="#7a5648" scale={1.5} pose="seated" facing={-0.26} />

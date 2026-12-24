@@ -35,7 +35,7 @@
       ]
     },
     "square": {
-      "prompt": "원로원 광장",
+      "prompt": "대치한 두 군대 사이를 둘러보고, 중재실로 들어가 협상을 시작하세요.",
       "hotspots": {
         "monument": {
           "label": "청동 기마상",

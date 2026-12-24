@@ -6,17 +6,24 @@ import type { Beat, CharacterDef, EnvironmentId, FieldPoint, WalkZone } from '..
 interface Street {
     zone: WalkZone;
     guide: CharacterDef;
+    /** Size of the player's figure, to match the people already in the scene. */
+    scale?: number;
     stops: Record<string, FieldPoint>;
+    /** The player's figure, where it is not the one named after this place. */
+    model?: string;
 }
+
+type Block = [number, number, number];
 
 // Anonymous witnesses carry the player through the scene. The stop is a
 // vantage on the street, often quite separate from the building itself.
 function street(outfit: CharacterDef['outfit'], robe: string, accent: string,
-    start: FieldPoint, bounds: WalkZone['bounds'], stops: Street['stops'], blocks?: WalkZone['blocks']): Street {
+    start: FieldPoint, bounds: WalkZone['bounds'], stops: Street['stops'], blocks?: WalkZone['blocks'], floor = .16, scale?: number): Street {
     return {
         guide: { id: 'witness', name: '', role: '', face: '', outfit, robe, accent, hair: '#382820' },
-        zone: { player: 'witness', facing: Math.PI, start: [start[0], .16, start[1]], bounds, blocks },
+        zone: { player: 'witness', facing: Math.PI, start: [start[0], floor, start[1]], bounds, blocks },
         stops,
+        scale,
     };
 }
 
@@ -24,6 +31,20 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
     'samarkand-day': street('scholar', '#1d6974', '#e7ac4e', [9, 14], [-19, 19, -20, 41], {
         registan: [0, -17], mosque: [17, -16], mausoleum: [-17, 26], council: [0, 40],
     }, [[0, 0, 6], [-12, 29, 4]]),
+    'senate-1825': street('frock-coat', '#406a5b', '#c9a86a', [3, 25], [-24, 27, -20, 34], {
+        monument: [-11.5, -13.5], regiments: [0, 1], documents: [1, 19], room: [-18.7, 20],
+    }, [[-16, -8, 4.4], [-20.5, -8, 4.4], [-7.5, -8, 1], [6.7, -8, 1], [-7.5, 9, 1], [6.7, 9, 1], [1, 18, 1.7], [-19, 14.4, 5], [16, 12.4, 3],
+        ...[-5, -1, 3, 6.5].flatMap((z): Block[] => [[-12.5, z, 3.4], [12.5, z, 3.4], [-18, z + 3, 4], [18, z + 1, 4], [23, z + 1, 4]])], .23, .95),
+    // the three below are laid out in metres and stand in a scene 1.75 times as large
+    'petrograd-1917': street('suit', '#5f6b52', '#c9a86a', [1, 24], [-15.5, 28, -56, 28], {
+        'lenin-bread': [-12, 9], 'lenin-rail': [20.5, -4], 'lenin-press': [-13, -23], 'lenin-council': [0, -55],
+    }, [[25, -8.5, 3], [32, -14, 3.4], [32, -20, 3.4], [32, -26, 3.4], [32, -32, 3.4], [32, -38, 3.4]], .24, .95),
+    'union-square-1991': street('suit', '#4f6b7c', '#c9a86a', [0, -1], [-24, 24, -15, 24], {
+        mandates: [-13.5, -9], queues: [11, 13], radio: [9.5, -10], 'square-continue': [0, -14.5],
+    }, [[14.4, 6.6, 5], [-8.2, 20, 5], [8.1, -14.3, 2.2]], .09, .95),
+    'union-hall-1991': { ...street('suit', '#4f6b7c', '#c9a86a', [1, 6], [-18, 18, -12, 15], {
+        freight: [-10, 2.6], households: [11.5, -10.5], rights: [0, 2.4], 'winter-continue': [3, -11],
+    }, [-10, -6, -2, 2, 6, 10].map((x): Block => [x, -3.3, 3.2]), .05, .95), model: 'witness-union-square-1991' },
     philadelphia: street('statesman', '#344f6d', '#dbb574', [0, 25], [-38, 48, -9, 33], {
         bell: [-3, 5], 'print-shop': [-35, 30], steeple: [46, 30], hall: [0, -9],
     }, [[-12, 6, 3.8], [-9, 6, 3.8], [-6, 6, 3.8], [6, 15, 3.8], [9, 15, 3.8], [12, 15, 3.8]]),
@@ -45,7 +66,35 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
     'berlin-1948': street('fatigues', '#52583c', '#ccae79', [0, 17], [-34, 30, -37, 22], {
         skymaster: [-15, -16], candy: [25, 9], rubble: [-32, 16], 'map-room': [0, -37],
     }, [[-6, -10, 4], [-12, 6, 3], [-5, -2, 4]]),
+    'berlin-1914': street('homburg', '#4a5568', '#d2bc9e', [0, -4], [-20, 20, -60, 98], {
+        palace: [18, -50], linden: [12, 5], gate: [0, 97], telegraph: [-11, -47], decide: [1, -55],
+    }, [[1, -57, 3], [-7, -42, 3.4],
+        ...[-35, -22, -9, 4, 18, 31, 43, 57, 71, 83].map((z): Block => [-17, z, 1.5]), ...[-32, -19, -5, 7, 21, 33, 47, 61, 73, 87].map((z): Block => [17, z, 1.5])], 0.16, 0.98),
+    'marne-1914': street('fatigues', '#727968', '#8f2f2a', [9, 38], [-60, 58, -32, 64], {
+        eiffel: [10, -20], taxis: [-19, -18], village: [31, -33], wheat: [-28, 16], decide: [0, 60],
+    }, [[-19, -18.5, 3], [-26, -14, 3], [-33.5, -8.5, 3], [-49, -2, 3], [-55.5, -.4, 3], [0, 60, 2.6]], 0.1, 0.9),
+    'western-front': street('fatigues', '#686f60', '#8d8468', [3, 73], [-44, 44, 57.6, 75], {
+        trench: [-12, 56], wire: [16, 56], tank: [-32, 56], sky: [34, 62], decide: [0, 60],
+    }, [[0, 60, 2.6], [-7, 62.5, 3], [17, 69.5, 3.4]], 0.12, 0.92),
+    'midway-1942': street('fatigues', '#7a5236', '#c9b98f', [3, 43], [-14, 14, -62, 58], {
+        codebreakers: [12.5, 6], dauntless: [-6, -53], yorktown: [-11, 13], 'kido-butai': [13, 22],
+    }, [[-6, -53, 5], [5, -42, 5], [-6, -29, 5], [4, -18, 5], [-7, 26, 5], [12.5, 0, 3.6], [12.5, 5, 3.6], [12.5, 10, 3.6], [12.5, 15, 3.6]], 8.68, 0.82),
+    'southwick-1944': street('fatigues', '#4c5f7d', '#c8a24a', [0, 21], [-20, 20, -17, 25], {
+        'map-room': [-15, -17], fleet: [7, -14], tides: [15, -17], note: [-10, -11], ike: [1, -12],
+    }, [[-9.5, .6, 1.8], [-13, .6, 2], [-17, .6, 2], [9.5, .6, 1.8], [13, .6, 2], [17, .6, 2], [-14, -6, 2.6], [15.5, -8, 2.6]], 0.12, 1.35),
+    'white-house-1962': street('suit', '#3b4048', '#8a7f6a', [3, 14.5], [-21, 20, -13.5, 16], {
+        photos: [-15, -12], 'range-map': [15, -12], chiefs: [-9, 7], president: [0, -9],
+    }, [[-9.5, 0, 8], [-3.2, 0, 8], [3.2, 0, 8], [9.5, 0, 8], [0, -9, 2]], 0.2, 2.49),
+    'reykjavik-1986': street('suit', '#a5483a', '#d9cfbf', [-4, 22], [-31, 34, -20, 28], {
+        house: [-14, -21], press: [25, 9], sdi: [-27, 12], leaders: [.5, -11],
+    }, [[-24, 22, 4.6], [-29, 7, 3.6], [21, 4, 4.4], [27, 4, 4.4], [33, 4, 4.4], [-3, -12, 1.8], [4, -12, 1.8]], 0.1, 1.4),
+    gettysburg: street('civil-war-general', '#2c3d5c', '#d9b45a', [26, 72], [-64, 72, 54.5, 76], {
+        'round-top': [68, 60], copse: [4, 58], seminary: [36, 53], usct: [-48, 66], london: [-48, 66], ridge: [-14, 54],
+    }, [[12, 60, 7], [-23, 61.5, 4.4], [-15, 61.5, 4.4], [-62, 71, 7], [-60, 60, 2.6], [-40, 60, 2.6], [30, 60, 2.6], [50, 60, 2.6], [70, 60, 2.6]], 0.05, 1.1),
 };
+
+/** How much smaller than usual the player's figure, and so the camera's distance, is in a scene. */
+export const closeness = (place: EnvironmentId) => Math.min(1, (streets[place]?.scale ?? 1.55) / 1.55) ** .8;
 
 export const useStreetView = create<{ overhead: boolean }>(() => ({ overhead: false }));
 

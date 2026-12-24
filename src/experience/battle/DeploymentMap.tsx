@@ -35,8 +35,6 @@ export function DeploymentMap({ battle, field, colors, live = false }: {
     const width = Math.max(130, height * 1.83, Math.max(...xs) - Math.min(...xs) + 50);
     const left = centerX - width / 2;
     const size = width / 260;
-    const remaining = (side: BattleSide) => lines?.[side].count ??
-        (battle[side].infantry + battle[side].archers + battle[side].cavalry);
     // The deployment landmark marks the defenses. Match the separate
     // shoreline in the 3D water shader at mid-tide.
     const shore: FieldPoint[] = beach ? Array.from({ length: 64 }, (_, i) => {
@@ -111,16 +109,6 @@ export function DeploymentMap({ battle, field, colors, live = false }: {
                         <circle r="7" className="mv-map-pin-ring" />
                         <path d="M0 -4.3 l4.3,4.3 -4.3,4.3 -4.3,-4.3 Z" className="mv-map-pin" />
                     </g>
-                    {sides.map(side => {
-                        const [sx, sz] = field[side].at;
-                        const right = sx > centerX || (sx === centerX && side === 'enemy');
-                        const cx = left + (right ? width - 21 * size : 21 * size);
-                        return <g key={side} transform={`translate(${cx} ${sz}) scale(${size})`}>
-                            <rect x="-15" y="-8" width="30" height="16" rx={side === 'player' ? 8 : 2}
-                                stroke={colors[side]} fill="#101c24" />
-                            <text textAnchor="middle" y="3.3" fontSize="10" fontWeight="700" fill="white">{remaining(side)}</text>
-                        </g>;
-                    })}
                 </svg>
             </div>
             <figcaption>
@@ -131,7 +119,7 @@ export function DeploymentMap({ battle, field, colors, live = false }: {
                 {sides.map(side => (
                     <li key={side}>
                         <i aria-hidden="true" data-side={side} style={{ background: colors[side] }} />
-                        <span><b>{remaining(side)}</b> · {battle[side].name} {!live && <small>· {t(field[side].hold ? 'battle.holding' : 'battle.advancing')}</small>}</span>
+                        <span>{battle[side].name} {!live && <small>· {t(field[side].hold ? 'battle.holding' : 'battle.advancing')}</small>}</span>
                     </li>
                 ))}
             </ul>

@@ -195,7 +195,8 @@
     "unavailable_description": "The immersive 3D episode for this chapter isn't ready yet. Twelve other chapters already have one, starting with Timur's Legacy.",
     "play_timur": "⚔ Play Timur's Legacy",
     "all_chapters": "All Chapters",
-    "exit": "← Exit"
+    "exit": "← Exit",
+    "real_place": "Real place"
   },
   "game": {
     "sound_on": "Sound on",
@@ -253,6 +254,7 @@
     "reset": "Hints will appear again as you play.",
     "intro": "Walk the streets, hear witnesses and decide what happens next. In wartime, command the battle. At the end, compare your world with history.",
     "walk": "Tap the ground to walk, or use W A S D. Drag to look around.",
+    "walkTouch": "Tap the ground to walk. Drag to look around.",
     "talk": "Approach a marker and tap its name to talk or inspect. Gold moves the story forward.",
     "choice": "Pick an option, then confirm. ◆ marks the historical choice. The gauge counts how often you depart from history.",
     "map": "The star marks the battle. Follow the colored routes, then enter the field.",

@@ -1,5 +1,5 @@
 /* COVID-19 interactive episode: "The Warning". Wuhan Central Hospital on 30 December 2019, a
-   European capital in March 2020 and a vaccine plant in December 2020. The player is Dr Lin
+   European capital from March to October 2020 and a vaccine plant in December 2020. The player is Dr Lin
    Mei, an invented emergency doctor; the events around her are real. Li Wenliang appears
    only in the Chronicle's factual narration. */
 import type { ExperienceScript, NarrationLine } from '../types';
@@ -10,6 +10,7 @@ const ZHAO = 'Director Zhao';
 const ROSSI = 'Nurse Elena Rossi';
 const NKOSI = 'Dr Thabo Nkosi';
 const WHITMAN = 'Claire Whitman';
+const ANNA = 'Anna';
 const PM = 'The Prime Minister';
 const say = (speaker: string, text: string): NarrationLine => ({ speaker, text });
 
@@ -45,6 +46,10 @@ export const covidPandemicScript: ExperienceScript = {
         marco: {
             id: 'marco', name: 'Marco', role: 'Café owner',
             face: '', outfit: 'casual', robe: '#7a3a36', accent: '#f4efe2', breeches: '#2b2f36',
+        },
+        anna: {
+            id: 'anna', name: ANNA, role: 'Marco\'s daughter',
+            face: '', outfit: 'casual', robe: '#7a3a36', accent: '#f0c9a0', breeches: '#4a5560',
         },
         nkosi: {
             id: 'nkosi', name: NKOSI, role: 'Health delegate from southern Africa',
@@ -323,7 +328,7 @@ export const covidPandemicScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'lockdown-outcome',
             environment: 'covid-city',
-            next: 'vaccine-intro',
+            next: 'door-intro',
             cast: [{ id: 'rossi', position: [4, 0, -28], facing: 0.2, pose: 'idle' }],
             shots: [
                 { path: [[20, 20, 70], [6, 13, 50]], lookPath: [[0, 8, 0], [0, 9, -30]], duration: 9, fov: 52 },
@@ -341,7 +346,7 @@ export const covidPandemicScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'trace-outcome',
             environment: 'covid-city',
-            next: 'vaccine-intro',
+            next: 'door-intro',
             cast: [{ id: 'linmei', position: [12, 0, 6], facing: -0.6, pose: 'idle' }],
             shots: [
                 { path: [[12, 12, 30], [0, 9, 16]], lookPath: [[-6, 4, -6], [-6, 4, -8]], duration: 9, fov: 48 },
@@ -359,7 +364,7 @@ export const covidPandemicScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'open-outcome',
             environment: 'covid-city',
-            next: 'vaccine-intro',
+            next: 'door-intro',
             cast: [{ id: 'marco', position: [32, 0, 12], facing: -1, pose: 'idle' }],
             shots: [
                 { path: [[20, 8, 24], [24, 7.6, 20]], lookPath: [[36, 5, 12], [38, 5, 12]], duration: 9, fov: 46 },
@@ -370,6 +375,221 @@ export const covidPandemicScript: ExperienceScript = {
                 say(C, 'The cafés stay full, and for three weeks the Prime Minister\'s decision looks wise.'),
                 say(C, 'Then the doubling catches up. Ten times more patients arrive than there are beds, and people begin to die at home, of the virus and of everything else the hospitals can no longer treat.'),
                 say(C, 'In the end the streets empty anyway, out of fear. The country loses both the lives and the economy it wanted to save.'),
+            ],
+        },
+
+        // ── A night in April: the rule about visitors ──────────────────────
+        'door-intro': {
+            kind: 'cinematic',
+            id: 'door-intro',
+            environment: 'covid-ward',
+            place: { title: 'The City Hospital', subtitle: 'A night in April 2020' },
+            next: 'door-choice',
+            cast: [
+                { id: 'linmei', position: [-3.6, 0, 9.5], facing: 1.9, pose: 'idle' },
+                { id: 'rossi', position: [-5.4, 0, 6], facing: 1.2, pose: 'idle' },
+                { id: 'anna', position: [4.6, 0, 3.6], facing: -2.4, pose: 'idle' },
+            ],
+            shots: [
+                { path: [[-26, 7.4, 13.5], [-13, 7.2, 13.5]], lookPath: [[-4, 5.4, 0], [0, 5, -4]], duration: 9, fov: 46 },
+                { path: [[3.4, 8, -4.6], [2.4, 7.4, -7]], lookPath: [[-4.6, 4.2, -16], [-4.4, 4.2, -15.6]], duration: 9, fov: 42 },
+                { path: [[3, 6.6, 14.6], [1.4, 6.4, 12.6]], lookPath: [[-5.2, 5.4, 6], [-5, 5.6, 6]], duration: 9, fov: 36 },
+                { path: [[-3.4, 6.2, -3.4], [-2.2, 6.1, -2.4]], lookPath: [[4.6, 5.6, 3.6], [4.6, 5.7, 3.6]], duration: 9, fov: 36 },
+            ],
+            narration: [
+                say(C, 'Your team has flown home, but you stayed. You work the nights now, beside Elena Rossi, on the ward where the sickest patients lie.'),
+                say(C, 'In the middle bed is Marco, who owns the café across the square. A machine has been breathing for him for nine days. Tonight his heart is giving up.'),
+                say(ROSSI, 'His daughter is at the door, Doctor. She has walked across the whole city. Nobody may come in. That is the rule, and I helped to write it.'),
+                say(ANNA, 'Please. I do not have to touch him. I only want him to know that he is not alone.'),
+            ],
+        },
+
+        'door-choice': {
+            kind: 'choice',
+            id: 'door-choice',
+            environment: 'covid-ward',
+            title: 'The rule about visitors',
+            prompt: 'Marco has an hour left, perhaps two. His daughter Anna is standing at the glass. What do you do?',
+            cast: [
+                { id: 'linmei', position: [-2.4, 0, 8.6], facing: 0.9, pose: 'think' },
+                { id: 'rossi', position: [-6.4, 0, 5], facing: 1.1, pose: 'idle' },
+                { id: 'anna', position: [4.8, 0, 3.8], facing: -1.9, pose: 'idle' },
+            ],
+            camera: { position: [0.6, 7.4, 21], target: [-0.6, 5.4, 0] },
+            options: [
+                {
+                    id: 'phone', historical: true, speaker: 'rossi',
+                    label: 'Keep the Rule',
+                    icon: '📱',
+                    description: 'Nobody comes in. Elena will hold a phone to his ear, so that he can hear Anna from the other side of the glass.',
+                    effects: { strength: 4, freedom: -4 },
+                    flags: ['phone'],
+                    next: 'phone-outcome',
+                },
+                {
+                    id: 'door', speaker: 'anna',
+                    label: 'Open the Door',
+                    icon: '🚪',
+                    description: 'Dress her in the last clean gown on the ward, the one that was meant for you, and let her sit with him.',
+                    effects: { freedom: 6, chaos: 4 },
+                    flags: ['door'],
+                    next: 'door-outcome',
+                },
+            ],
+        },
+
+        'phone-outcome': {
+            kind: 'cinematic',
+            id: 'phone-outcome',
+            environment: 'covid-ward',
+            next: 'autumn-wary',
+            cast: [
+                { id: 'rossi', position: [-0.9, 0, -15.4], facing: -1.2, pose: 'idle' },
+                { id: 'anna', position: [1.2, 0, 2], facing: -2.9, pose: 'idle' },
+            ],
+            shots: [
+                { path: [[4.4, 7, 10.5], [4, 6.8, 8.4]], lookPath: [[-1.6, 5, -8], [-2, 4.9, -10]], duration: 9, fov: 44 },
+                { path: [[-6.6, 6.2, -8.4], [-6, 6, -9.4]], lookPath: [[-2.4, 4.8, -16.5], [-2.6, 5, -16.5]], duration: 9, fov: 44 },
+                { path: [[-1.4, 5.8, -6.6], [-1, 5.9, -5.6]], lookPath: [[1.2, 5.5, 2], [1.2, 5.6, 2]], duration: 9, fov: 38 },
+            ],
+            narration: [
+                say(C, 'Elena holds the phone to his ear. On the other side of the glass Anna talks for forty minutes. She tells him what she is going to cook on Sunday.'),
+                say(C, 'At ten past four the line on the screen goes flat. Elena does not take the phone away, because Anna is still talking.'),
+                say(C, 'That spring people said goodbye like this all over the world. In the next two years several American states passed laws so that nobody would have to again.'),
+            ],
+        },
+
+        'door-outcome': {
+            kind: 'cinematic',
+            id: 'door-outcome',
+            environment: 'covid-ward',
+            next: 'autumn-trusted',
+            cast: [
+                { id: 'linmei', position: [3.2, 0, 3.4], facing: 3.4, pose: 'idle' },
+                { id: 'rossi', position: [6, 0, -11], facing: -1.6, pose: 'idle' },
+            ],
+            shots: [
+                { path: [[5.6, 6.4, -7.4], [4.2, 6, -9]], lookPath: [[-2.4, 4.4, -15], [-2.6, 4.2, -15]], duration: 9, fov: 42 },
+                { path: [[-1, 9.4, -5], [-2, 8.6, -7]], lookPath: [[-3, 5, -16.8], [-3, 5.4, -17.4]], duration: 9, fov: 44 },
+                { path: [[-3, 6.6, -5.4], [-1.8, 6.4, -4.2]], lookPath: [[3.2, 5.6, 3.4], [3.2, 5.8, 3.4]], duration: 9, fov: 38 },
+            ],
+            narration: [
+                say(C, 'The gown is too big for her. She sits down, takes his hand through two pairs of gloves, and tells him what she is going to cook on Sunday.'),
+                say(C, 'He cannot answer. But on the screen his heart grows calm, and it stays calm until it stops, at ten past four.'),
+                say(C, 'You finish the night in a gown that has been worn before. Nine days later you have a fever, and for two weeks the ward is a doctor short.'),
+            ],
+        },
+
+        // ── October: the second wave ───────────────────────────────────────
+        'autumn-wary': {
+            kind: 'cinematic',
+            id: 'autumn-wary',
+            environment: 'covid-city',
+            place: { title: 'The Same Square', subtitle: 'October 2020' },
+            next: 'wave-choice',
+            cast: [
+                { id: 'linmei', position: [-3, 0, 12], facing: 1.3, pose: 'idle' },
+                { id: 'anna', position: [5, 0, 13], facing: -1.4, pose: 'command' },
+                { id: 'pm', position: [-9, 0, 8], facing: 0.9, pose: 'think' },
+            ],
+            shots: [
+                { path: [[34, 22, 74], [20, 13, 52]], lookPath: [[0, 6, 6], [2, 6, 8]], duration: 9, fov: 50 },
+                { path: [[-4.6, 8.4, 20.5], [-3.6, 8, 19]], lookPath: [[6, 6.8, 11], [6, 7, 11]], duration: 9, fov: 40 },
+            ],
+            narration: [
+                say(C, 'Summer comes, and the virus seems to go away. The tables on the square are full again. Then, in October, the numbers begin to double, exactly as they did in March.'),
+                say(ANNA, 'You kept me out of my father\'s room, and I obeyed. Now you want to close his café as well. Why should anyone on this square still listen to you?'),
+            ],
+        },
+
+        'autumn-trusted': {
+            kind: 'cinematic',
+            id: 'autumn-trusted',
+            environment: 'covid-city',
+            place: { title: 'The Same Square', subtitle: 'October 2020' },
+            next: 'wave-choice',
+            cast: [
+                { id: 'linmei', position: [-3, 0, 12], facing: 1.3, pose: 'idle' },
+                { id: 'anna', position: [5, 0, 13], facing: -1.4, pose: 'command' },
+                { id: 'pm', position: [-9, 0, 8], facing: 0.9, pose: 'think' },
+            ],
+            shots: [
+                { path: [[34, 22, 74], [20, 13, 52]], lookPath: [[0, 6, 6], [2, 6, 8]], duration: 9, fov: 50 },
+                { path: [[-4.6, 8.4, 20.5], [-3.6, 8, 19]], lookPath: [[6, 6.8, 11], [6, 7, 11]], duration: 9, fov: 40 },
+            ],
+            narration: [
+                say(C, 'Summer comes, and the virus seems to go away. The tables on the square are full again. Then, in October, the numbers begin to double, exactly as they did in March.'),
+                say(ANNA, 'This is my café now. You opened a door for me when nobody would have blamed you for keeping it shut. Tell me what you need, and I will tell the square.'),
+            ],
+        },
+
+        'wave-choice': {
+            kind: 'choice',
+            id: 'wave-choice',
+            environment: 'covid-city',
+            title: 'The second wave',
+            prompt: 'The scientists want to close everything for two weeks, now, while there are still few cases. The Prime Minister would rather wait. What do you say?',
+            cast: [
+                { id: 'linmei', position: [-2, 0, 10], facing: 0.3, pose: 'think' },
+                { id: 'pm', position: [-10, 0, 9], facing: 0.8, pose: 'idle' },
+                { id: 'anna', position: [7, 0, 9], facing: -0.7, pose: 'idle' },
+            ],
+            camera: { position: [0, 10.4, 36], target: [0, 6.6, 4] },
+            options: [
+                {
+                    id: 'brake', speaker: 'anna',
+                    label: 'Two Weeks, Now',
+                    icon: '✋',
+                    description: 'Close for fourteen days before the hospitals fill, pay every wage, and tell people today on which morning it will end.',
+                    effects: { diplomacy: 6, chaos: -6 },
+                    flags: ['brake'],
+                    next: 'brake-outcome',
+                },
+                {
+                    id: 'wait', historical: true, speaker: 'pm',
+                    label: 'Wait and See',
+                    icon: '⏳',
+                    description: 'People are exhausted, and the shops are only just alive. Leave everything open until the hospitals ask for help.',
+                    effects: { chaos: 10, freedom: 4 },
+                    flags: ['wait'],
+                    next: 'wait-outcome',
+                },
+            ],
+        },
+
+        'brake-outcome': {
+            kind: 'cinematic',
+            id: 'brake-outcome',
+            environment: 'covid-city',
+            next: 'vaccine-intro',
+            cast: [{ id: 'anna', position: [31, 0, 12], facing: -1.1, pose: 'idle' }],
+            shots: [
+                { path: [[-22, 17, 52], [-8, 12, 40]], lookPath: [[6, 6, 0], [10, 6, 0]], duration: 9, fov: 50 },
+                { path: [[4, 8, 26], [2, 9, 20]], lookPath: [[-4, 7, -34], [-2, 8, -40]], duration: 9, fov: 46 },
+                { path: [[20, 8, 22], [21.5, 7.6, 19]], lookPath: [[32, 6.2, 11], [32, 6.4, 11]], duration: 9, fov: 42 },
+            ],
+            narration: [
+                say(C, 'For fourteen days the square is dark, and every wage is paid. On the fifteenth morning Anna takes down her shutters, on exactly the day that was promised.'),
+                say(C, 'The wave has broken before it could rise. One bed in three stays empty, and Elena Rossi sleeps at home.'),
+                say(C, 'In our history scientists asked the British government for two weeks like these on the twenty-first of September 2020. The government decided to wait.'),
+            ],
+        },
+
+        'wait-outcome': {
+            kind: 'cinematic',
+            id: 'wait-outcome',
+            environment: 'covid-city',
+            next: 'vaccine-intro',
+            cast: [{ id: 'rossi', position: [-6, 0, 4], facing: 0.6, pose: 'think' }],
+            shots: [
+                { path: [[30, 16, 46], [16, 12, 40]], lookPath: [[2, 6, 0], [-4, 6, -4]], duration: 9, fov: 50 },
+                { path: [[6, 9, 24], [2, 8, 17]], lookPath: [[-13, 5, 0], [-14, 5, -10]], duration: 9, fov: 46 },
+                { path: [[-1, 7.6, 15], [-2, 7.4, 13]], lookPath: [[-6, 6.6, 4], [-6, 6.6, 4]], duration: 9, fov: 42 },
+            ],
+            narration: [
+                say(C, 'For four weeks nothing seems to happen. Then the hospitals ask for help, all in the same week.'),
+                say(C, 'By now fourteen days are not enough. The country closes for a whole month, and nobody can promise that it will open again for Christmas.'),
+                say(C, 'It went the same way in our history. British scientists asked for two weeks on the twenty-first of September 2020. England closed on the fifth of November, for four.'),
             ],
         },
 
@@ -578,6 +798,20 @@ export const covidPandemicScript: ExperienceScript = {
                 { text: 'Testing and tracing keep this country\'s losses low, and its shops never have to close for long.', hold: 4 },
                 { text: 'But the vaccines still go to the countries that paid first. In 2021 Omicron arrives from abroad, and no amount of tracing can keep up with it.', hold: 4.6 },
                 { text: 'The country comes through better than most. It also learns that a virus beaten in one place and left alone in another always comes back.', hold: 4.6 },
+            ],
+        },
+        {
+            id: 'open-door',
+            title: 'The Open Door',
+            subtitle: 'A goodbye, a promise kept, a vaccine for everyone',
+            icon: '🚪',
+            color: '#14B8A6',
+            priority: 9,
+            requiresFlags: ['door', 'brake', 'waive'],
+            epilogue: [
+                { text: 'When the vaccine arrives, Anna turns her father\'s café into a clinic for the evenings. The queue goes twice around the square, and nobody has to be ordered to stand in it.', hold: 4.8 },
+                { text: 'The recipe goes to every continent, and the pandemic ends about a year early. On this square people say that it began to end on a night in April, with a door.', hold: 4.6 },
+                { text: 'In our own history researchers compared 177 countries. Fewer infections did not go with better plans or more hospitals. They went with trust: in the government, and in each other.', hold: 5 },
             ],
         },
         {

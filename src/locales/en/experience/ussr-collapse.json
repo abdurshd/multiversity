@@ -21,6 +21,10 @@
   "era": "1991 · Authority, consent, survival",
   "beats": {
     "arrival": {
+      "place": {
+        "title": "Moscow",
+        "subtitle": "August 1991"
+      },
       "narration": {
         "0": {
           "text": "The coup against Mikhail Gorbachev has failed. The government in Moscow survives the immediate crisis, but leaders across the republics are pressing their own claims to authority."
@@ -70,6 +74,10 @@
       }
     },
     "dialogue": {
+      "place": {
+        "title": "Delegates’ hall",
+        "subtitle": "After the coup"
+      },
       "narration": {
         "0": {
           "text": "Delegates accept your invitation and bring their own mandates. Some will discuss cooperation only as sovereign partners. The meeting can begin."
@@ -77,6 +85,10 @@
       }
     },
     "pressure": {
+      "place": {
+        "title": "Radio desk",
+        "subtitle": "After the coup"
+      },
       "narration": {
         "0": {
           "text": "Your directive reaches the offices. Officials dispute who can authorize it, and civilian services are delayed while the order sits unsigned."
@@ -84,6 +96,10 @@
       }
     },
     "winter": {
+      "place": {
+        "title": "Working hall",
+        "subtitle": "Autumn 1991"
+      },
       "prompt": "Autumn dispatches",
       "hotspots": {
         "freight": {
@@ -137,6 +153,10 @@
       }
     },
     "december": {
+      "place": {
+        "title": "Working hall",
+        "subtitle": "December 1991"
+      },
       "narration": {
         "0": {
           "text": "On 1 December, more than 90 percent of participating Ukrainian voters support independence. On 8 December, the leaders of Belarus, Russia, and Ukraine sign the agreement creating the CIS."
@@ -165,6 +185,10 @@
       }
     },
     "safety": {
+      "place": {
+        "title": "Communications desk",
+        "subtitle": "December 1991"
+      },
       "title": "Keep civilian services in contact",
       "prompt": "When orders conflict, how will public agencies know whom to call?",
       "options": {
@@ -179,6 +203,10 @@
       }
     },
     "departure": {
+      "place": {
+        "title": "Civic square",
+        "subtitle": "December 1991"
+      },
       "narration": {
         "0": {
           "text": "The meeting is over. Outside, households still need deliveries and public offices still have to answer the phone. This is where the agreement goes to work."
@@ -232,83 +260,18 @@
       "epilogue": {
         "0": {
           "text": "The transition goes ahead. Here is what your package still leaves unresolved."
+        },
+        "1": {
+          "text": "Local stockpiles leave cross-border deliveries exposed to shortages."
+        },
+        "2": {
+          "text": "Families are left waiting for decisions on residency and passage."
+        },
+        "3": {
+          "text": "Competing commands leave civilian agencies unsure whose instructions to follow."
         }
       }
     }
-  },
-  "ui": {
-    "historical": "Historical record",
-    "intro": "As the Soviet Union unravels, you are the liaison between republics. Talk through supplies, rights, and the terms of a separation.",
-    "begin": "Begin the briefing",
-    "next": "Continue",
-    "inspect": "Open any dispatch for context, or go straight to the meeting.",
-    "close": "Close dispatch",
-    "meeting": "Go to the meeting",
-    "decisions": "Your decision trail",
-    "replay": "Start a new negotiation",
-    "sources": "Historical sources",
-    "alma": "CIS · Alma-Ata Declaration, 21 December 1991 (primary text)",
-    "ukraine": "Ukrainian Parliament · 1 December referendum",
-    "resignation": "Office of the Historian · Gorbachev’s resignation",
-    "economy": "IMF · Annual Report 1992, economic disruption",
-    "fallback": "3D is unavailable on this device. All reports, choices and endings remain playable below.",
-    "confirm": "Confirm choice",
-    "openRecord": "Open historical record",
-    "dispatch": "Dispatch",
-    "reviewed": "Reviewed",
-    "revisit": "Revisit: {{decision}}",
-    "dates": {
-      "opening": "USSR · 1991",
-      "arrival": "August 1991 · Moscow",
-      "square": "August 1991 · Civic square",
-      "mandate": "August 1991 · Civic square",
-      "dialogue": "After the coup · Delegates’ hall",
-      "pressure": "After the coup · Radio desk",
-      "winter": "Autumn 1991 · Working hall",
-      "logistics": "Autumn 1991 · Supply desk",
-      "distribution": "Autumn 1991 · Working hall",
-      "december": "December 1991 · Working hall",
-      "settlement": "December 1991 · Working hall",
-      "safety": "December 1991 · Communications desk",
-      "departure": "December 1991 · Civic square"
-    },
-    "headings": {
-      "arrival": {
-        "0": "The coup has failed",
-        "1": "Your task in the square"
-      },
-      "dialogue": {
-        "0": "Delegates take their seats"
-      },
-      "pressure": {
-        "0": "The order stalls"
-      },
-      "december": {
-        "0": "The vote for independence",
-        "1": "What can you still offer?"
-      },
-      "departure": {
-        "0": "Back in the square"
-      }
-    },
-    "consequences": {
-      "pressure": "The emergency order stalled when offices disputed who could issue it.",
-      "supply": "Shared schedules help keep freight moving across borders.",
-      "local": "Local stockpiles leave cross-border deliveries exposed to shortages.",
-      "rights": "Families have written protections for passage and a way to appeal.",
-      "defer": "Families are left waiting for decisions on residency and passage.",
-      "sovereign": "The republics will negotiate as sovereign partners.",
-      "association": "Each republic will decide whether to join.",
-      "coordination": "The agreed contact channels keep civilian services in touch.",
-      "rival": "Competing commands leave civilian agencies unsure whose instructions to follow."
-    },
-    "endingWithoutChoices": "The republics still need agreements on supply, residency, and whom to contact when orders conflict.",
-    "camera": "Camera controls",
-    "left": "Orbit left",
-    "right": "Orbit right",
-    "in": "Zoom in",
-    "out": "Zoom out",
-    "overview": "Restore overview"
   },
   "dispatch": {
     "consent": {

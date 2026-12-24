@@ -48,13 +48,13 @@ export function BreadLine({empty,animate}:{empty:boolean;animate:boolean}){
                 <cylinderGeometry args={[.68,.55,.42,14]}/><meshStandardMaterial color="#403834" metalness={.5}/>
             </mesh>
             {!still && !empty && <SmokeColumn at={[1.05,3.8,-.46]} height={5} spread={.55} count={7} color="#c6bdab"/>}
-            <pointLight position={[-1.2,2.35,1.3]} color="#ffa34b" distance={7} intensity={10}/>
+            <pointLight position={[-1.2,2.35,1.3]} color="#ffa34b" distance={12.2} intensity={30.6}/>
             <LampPool color="#ff9a49" width={7}/>
         </group>
         <Crowd spots={Array.from({length:empty?14:9},(_,i)=>({at:[4.43+.75*Math.sin(i*.48),.17,10.6-i*1.25],count:1,spread:.36,facing:1.75}))}
-            palette={coats} scale={2.2} stroll={still?0:.73}/>
+            palette={coats} scale={1.74} stroll={still?0:.73}/>
         <Crowd spots={[{at:[-.6,.16,1.5],count:7,spread:3,facing:Math.PI},{at:[2.8,.16,-14],count:6,spread:3}]}
-            palette={coats} scale={2.29} seed={41} stroll={still?0:16}/>
+            palette={coats} scale={1.74} seed={41} stroll={still?0:16}/>
     </>;
 }
 
@@ -102,7 +102,7 @@ export function PavementMarket({shortage,late}:{shortage:boolean;late:boolean}){
         </group>
         {[-1,1].map(s=><group key={s} position={[4.8*s,0,1]}>
             <LampPool width={6} color={late?'#ffa149':'#ffce87'}/>
-            <pointLight position={[0,2.13,.1]} intensity={late?6:3} distance={5} color="#ffcd84"/>
+            <pointLight position={[0,2.13,.1]} intensity={late?18.4:9.2} distance={8.8} color="#ffcd84"/>
         </group>)}
         <Crowd spots={[-1,1].map(s=>({at:[s*4.8,0,-1.34],count:2,spread:1.8,facing:0}))} scale={1.95} palette={coats}/>
         <Crowd spots={Array.from({length:shortage?13:7},(_,i)=>({at:[2.3-.45*Math.sin(i),0,1.22-i*1.1],count:1,spread:.44,facing:1.65}))}

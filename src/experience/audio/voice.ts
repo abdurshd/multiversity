@@ -25,6 +25,7 @@ class VoiceEngine {
     private token = 0;
     private audio: HTMLAudioElement | null = null;
     private manifests = new Map<string, Promise<Set<string>>>();
+    private held = false;
     private finish: ((result: Spoken) => void) | null = null;
 
     private manifest(chapterId: string, lang: string): Promise<Set<string>> {
@@ -55,6 +56,13 @@ class VoiceEngine {
         finish?.('cancelled');
     }
 
+    /** Pause mid-line while another view covers the story, and pick the line up again afterwards. */
+    hold(on: boolean) {
+        this.held = on;
+        if (on) this.audio?.pause();
+        else this.audio?.play().catch(() => this.finish?.('silent'));
+    }
+
     /** Speak one line. Resolves when it ends, is cancelled, or cannot be voiced at all. */
     async speak(text: string, options: SpeakOptions): Promise<Spoken> {
         this.stop();
@@ -80,7 +88,7 @@ class VoiceEngine {
                 audio.onended = () => done('spoken');
                 audio.onerror = () => done('silent');
                 sound.duck(true);
-                audio.play().catch(() => done('silent'));
+                if (!this.held) audio.play().catch(() => done('silent'));
             });
         }
 

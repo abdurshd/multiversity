@@ -232,12 +232,12 @@ button:enabled,summary {cursor:pointer}
 @media(max-width:800px){.table-layout{grid-template-columns:minmax(0,1fr)}}
 /* The stage stays transparent outside the controls so scene hit targets remain available. */
 .stage .mv-experience {--mv-gold:var(--foil);--mv-paper:#fff6e2;--mv-border:#e5c18152;--mv-muted:#ccdad5}
-.stage .mv-experience :is(.experience-exit,.experience-skip,.experience-sound) {
+.stage .mv-experience :is(.experience-exit,.experience-place,.experience-skip,.experience-sound) {
  color:var(--vellum);background:#091b20e8;border:1px solid #e8cd9673;border-radius:4px;
  box-shadow:0 3px 12px #07141b33;font-size:14px;font-weight:550;display:flex;align-items:center;justify-content:center;
 }
 .stage .mv-experience .experience-sound {color:var(--foil);border-radius:50%}
-.stage .mv-experience :is(.experience-exit,.experience-skip,.experience-sound):hover {background:#214044}
+.stage .mv-experience :is(.experience-exit,.experience-place,.experience-skip,.experience-sound):hover {background:#214044}
 .stage .mv-experience .mv-primary,.stage .mv-experience .mv-secondary {border-radius:4px}
 .stage .mv-experience .mv-secondary {background:#11272ced;border-color:#d6bb8780}
 .stage .mv-experience .mv-secondary:hover {background:#234247}
@@ -283,8 +283,8 @@ button:enabled,summary {cursor:pointer}
 .stage .mv-epilogue {font:normal 18px/1.48 var(--display);max-height:none;overflow:visible}
 .stage .ending-library {display:flex;justify-content:center;align-items:center;min-height:44px;color:#b3ded5;font-size:14px;margin-top:8px}
 .stage .ending-library:hover {text-decoration:underline}
-.stage .mv-experience :is(.union-panel,.russia-sheet,.lenin-panel) {border-top:3px solid #cfa565;border-radius:5px;box-shadow:0 16px 38px #09171955}
-.stage .mv-experience :is(.union-panel,.russia-sheet,.lenin-panel) :is(h1,h2) {font-family:var(--display);letter-spacing:-.02em}
+.stage .mv-experience .russia-sheet {border-top:3px solid #cfa565;border-radius:5px;box-shadow:0 16px 38px #09171955}
+.stage .mv-experience .russia-sheet :is(h1,h2) {font-family:var(--display);letter-spacing:-.02em}
 .recovery {position:absolute;z-index:55;top:70px;left:50%;transform:translateX(-50%);padding:10px 15px;border:1px solid var(--foil);background:var(--ink);font-size:14px;width:max-content;max-width:90%;pointer-events:none}
 @media(min-width:850px) and (min-height:650px){
  .stage .mv-experience .mv-decision {padding:22px;gap:14px;max-height:68dvh}

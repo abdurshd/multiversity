@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { geometryBuilder, palette as p, seeded, type Builder } from './geometry';
 import { ContactPatches } from './grounding';
@@ -257,14 +257,6 @@ const squareContacts: [number,number,number,number,number][] = [
 export function SquareSet({ dusk, deserted }: { dusk: boolean; deserted: boolean }) {
     const architecture = useMemo(() => () => buildArchitecture(dusk), [dusk]);
     const skyline = useMemo(() => () => buildRiverCity(dusk), [dusk]);
-    const fogColor = deserted ? '#77859b' : dusk ? '#a6a1a7' : '#a8b7c7';
-    const scene = useThree(state => state.scene);
-    useLayoutEffect(() => {
-        const original = scene.fog;
-        const haze = new THREE.Fog(fogColor, 68, 242);
-        scene.fog = haze;
-        return () => { if (scene.fog === haze) scene.fog = original; };
-    }, [fogColor, scene]);
     return <>
         <Surface kind="snow" width={170} depth={113} position={[0,.205,16]} repeat={[12,12]} />
         <Surface kind="ice" width={320} depth={35} position={[0,.197,-59]} repeat={[22,4]} />

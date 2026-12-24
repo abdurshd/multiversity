@@ -1,9 +1,20 @@
+import { MushroomCloud } from './coldwar/Blast';
+import { Chairs, Table, type Place } from './Furniture';
+import { Bookcase, Chandelier, Drapes, Room, Rug, Sash, type Opening, type RoomLook } from './Rooms';
+import { herringbone, rug, tarmac } from './floors';
+import { buildDoors, buildFireplace } from './joinery';
+import { Model } from './Model';
+import { Building } from './Building';
+import { buildBrandenburg } from './europe/palaces';
+import { buildTempelhof, LIMESTONE_SLABS } from './landmarks';
+import { Wood, type Planted } from '../look/Wood';
 import { BriefingFiles } from './places/BriefingFiles';
+import { Graffiti } from './coldwar/Graffiti';
 import { Apron } from './places/Apron';
 /* Cold War worlds: Berlin (Tempelhof airlift 1948, the autobahn checkpoint, the Wall in 1989),
    the Cabinet Room in October 1962 (and a Kremlin study for the détente), the quarantine line
    in the Caribbean, the Cuban missile coast, and Höfði House in Reykjavik (1986). */
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '../types';
@@ -11,16 +22,18 @@ import { Flag } from './civilwar';
 import { Grove, Surface } from './greatwar/scenery';
 import { PeriodFigure } from './greatwar/people';
 import { TankProp } from './ww2';
-import { Water } from './ww2/atmosphere';
+import { Mood } from '../look/Mood';
+import { Sea } from '../look/Sea';
 import { ShipMotion, Wake } from './ww2/naval';
 import { FleetShip, RampBoat } from './korea/harbor';
 import { MountainChain } from './korea/scenery';
-import { groundNoise, pavingTexture } from './textures';
+import { groundNoise, pavingTexture, softSprite } from './textures';
 import { mulberry32 } from './parts';
-import { b, Crowd, InstancedBoxes, Lamps, RoomShell, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
-import { BriefingBoard, Freighter, MissileLauncher, MushroomCloud, Palms, Sedan, Skymaster, Submarine, Truck } from './coldwar/props';
+import { townsfolk } from '../people/casting';
+import { Painting } from './modern/Painting';
+import { b, Column, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
+import { BriefingBoard, Freighter, MissileLauncher, Palms, Sedan, Skymaster, Submarine, Truck } from './coldwar/props';
 
-const civilians = ['#3d3a36', '#58504a', '#6b5d4c', '#2f3338', '#7a6f5f', '#4a4e44'];
 const sovietGreen = '#56603e';
 
 function SovietTank({ at, heading = 0 }: { at: Vec3; heading?: number }) {
@@ -31,25 +44,9 @@ function SovietTank({ at, heading = 0 }: { at: Vec3; heading?: number }) {
 
 /** Tempelhof's curved terminal with its cantilevered hangar roof. */
 function Tempelhof({ soviet }: { soviet: boolean }) {
-    const items = useMemo(() => {
-        const out = [];
-        const cx = 0, cz = 70, r = 120;
-        for (let i = -6; i <= 6; i++) {
-            const a = i * 0.085;
-            const x = cx + Math.sin(a) * r, z = cz - Math.cos(a) * r;
-            out.push(b(x, 8, z, 10.4, 16, 14, '#cfc6b2', [0, -a, 0]));
-            out.push(b(x + Math.sin(a) * 9, 15.4, z + Math.cos(a) * 9, 10.6, 0.8, 8, '#9e9686', [0, -a, 0]));
-            out.push(b(x + Math.sin(a) * 7.1, 6.5, z + Math.cos(a) * 7.1, 9.6, 9, 0.2, '#3f4a50', [0, -a, 0]));
-            out.push(b(x + Math.sin(a) * 12.5 + Math.cos(a) * 5.2, 7.7, z + Math.cos(a) * 12.5 - Math.sin(a) * 5.2, 0.5, 15.4, 0.5, '#8c8576', [0, -a, 0]));
-            for (let row = 0; row < 3; row++) out.push(b(x + Math.sin(a) * 7.05, 11.2 + row * 1.4 - 4.2, z + Math.cos(a) * 7.05, 9.6, 0.3, 0.1, '#a8a191', [0, -a, 0]));
-        }
-        out.push(b(0, 12, -58, 34, 24, 18, '#d8cfba'), b(0, 24.6, -58, 35, 1.2, 19, '#a69e8c'));
-        return out;
-    }, []);
-    const facade = useMemo(() => windowGrid({ axis: 'x', plane: -48.9, facing: 1, from: -14, to: 14, cols: 7, rows: 3, y0: 12, rowGap: 4, w: 2.4, h: 2.6, glass: '#3c4850', frame: '#aea590' }), []);
     return (
         <group>
-            <InstancedBoxes shadow items={[...items, ...facade]} />
+            <Building build={buildTempelhof} at={[0, 0, -56]} lit={.12} courses={LIMESTONE_SLABS} clean />
             <TextPlate text="BERLIN-TEMPELHOF" at={[0, 22, -48.8]} width={26} height={2.2} color="#2b2a27" />
             {soviet
                 ? [-12, 0, 12].map((x) => <Flag key={x} position={[x, 25.2, -54]} kind="ussr" height={8} size={1.4} />)
@@ -103,6 +100,11 @@ function CandyDrop({ center }: { center: Vec3 }) {
 }
 
 function Airfield({ soviet, busy }: { soviet: boolean; busy: boolean }) {
+    const apron = useMemo(() => {
+        const { map, bump, span } = tarmac('#8f8d86'), sheets = { map: map.clone(), bump: bump.clone() };
+        for (const t of [sheets.map, sheets.bump]) t.repeat.set(240 / span, 150 / span);
+        return sheets;
+    }, []);
     const fence = useMemo(() => [
         ...Array.from({ length: 16 }, (_, i) => b(12 + i * 2.2, 1.6, 14, 0.15, 3.2, 0.15, '#5a5c58')),
         b(28.5, 3, 14, 33, 0.1, 0.1, '#6a6c68'), b(28.5, 1.6, 14, 33, 0.1, 0.1, '#6a6c68'),
@@ -113,7 +115,7 @@ function Airfield({ soviet, busy }: { soviet: boolean; busy: boolean }) {
         <group>
             <mesh receiveShadow position={[0, 0.05, -10]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[240, 150]} />
-                <meshStandardMaterial map={pavingTexture([20, 14])} color="#a29d90" roughness={0.95} />
+                <meshStandardMaterial map={apron.map} bumpMap={apron.bump} bumpScale={1.6} roughness={.86} userData-grain="none" />
             </mesh>
             <Surface at={[0, 0.08, 34]} size={[240, 18]} kind="gravel" tile={8} />
             <Tempelhof soviet={soviet} />
@@ -198,51 +200,39 @@ function Autobahn({ through }: { through: boolean }) {
     );
 }
 
-function BrandenburgGate() {
-    const parts = useMemo(() => {
-        const out = [b(0, 1, -82, 74, 2, 16, '#c9bc9c')];
-        out.push(b(0, 31, -82, 74, 6, 15, '#d6c9a8'), b(0, 34.6, -82, 76, 1.2, 16, '#c0b393'), b(0, 37.5, -82, 40, 5, 12, '#d6c9a8'));
-        out.push(b(0, 41.8, -82, 10, 3.6, 5, '#4e6e5a'));
-        for (const x of [-34, 34]) out.push(b(x, 14, -82, 10, 28, 18, '#cfc2a1'));
-        return out;
-    }, []);
-    return (
-        <group>
-            <InstancedBoxes shadow items={parts} />
-            {[-25, -15, -5, 5, 15, 25].flatMap((x) => [-86, -78].map((z) => (
-                <mesh key={`${x}${z}`} castShadow position={[x, 15, z]}>
-                    <cylinderGeometry args={[1.6, 1.8, 26, 14]} />
-                    <meshStandardMaterial color="#ddd1b2" roughness={0.8} />
-                </mesh>
-            )))}
-            {/* quadriga: four horses and the chariot, in weathered copper */}
-            <InstancedBoxes items={[-3.6, -1.2, 1.2, 3.6].flatMap((x) => [b(x, 45.2, -80, 1.2, 2.4, 4.4, '#4e6e5a'), b(x, 47, -78, 0.9, 2, 1, '#4e6e5a')])} />
-        </group>
-    );
-}
+const GATE = buildBrandenburg();
+const BrandenburgGate = () => <group position={[0, 0, -82]} scale={2.05}><Building build={GATE} /></group>;
+
+const EIGHTIES = ['#4a6d94', '#8f3b3a', '#5b6b58', '#c9a14e', '#6d6f78', '#a8b0b6', '#7a4f6b'];
+
+// the top of the Wall is wide enough for two rows; the square below fills up towards the gap
+const ON_THE_WALL = [-62, -46, -30, 24, 40, 56].map((x) => ({ at: [x, 8.9, -46] as [number, number, number], count: 13, spread: 15, deep: .06, facing: 0 }));
+const BELOW_THE_WALL = [
+    ...[-78, -56, -36, 30, 50, 72].map((x, i) => ({ at: [x, 0, -32 + i % 2 * 3] as [number, number, number], count: 34, spread: 22, facing: Math.PI })),
+    { at: [-46, 0, -14] as [number, number, number], count: 16, spread: 34, facing: Math.PI }, { at: [48, 0, -12] as [number, number, number], count: 16, spread: 34, facing: Math.PI },
+];
+const THROUGH_THE_GAP = [{ at: [-4, 0, -40] as [number, number, number], count: 26, spread: 12, facing: 0 }, { at: [-2, 0, -20] as [number, number, number], count: 22, spread: 24, facing: 0 }];
 
 /** The Berlin Wall on 9 November 1989, with people climbing on it. */
 function WallNight() {
-    const wall = useMemo(() => {
-        const random = mulberry32(19);
-        const graffiti = ['#d9433a', '#3a7bd9', '#f2c84a', '#4ab06a', '#e07ad0', '#ffffff'];
-        const out = [];
-        for (let i = 0; i < 34; i++) {
-            const x = -132 + i * 8;
-            const broken = Math.abs(x + 4) < 9;
-            if (broken) continue;
-            out.push(b(x, 4, -46, 7.8, 8, 1.2, '#cfcbc0'));
-            for (let g = 0; g < 3; g++) out.push(b(x - 3 + random() * 6, 1.5 + random() * 5, -45.35, 1 + random() * 3, 0.6 + random() * 2, 0.06, graffiti[Math.floor(random() * graffiti.length)]));
-        }
-        return out;
-    }, []);
+    // L-shaped concrete pieces side by side, two of them already lifted out
+    const wall = useMemo(() => Array.from({ length: 34 }, (_, i) => -132 + i * 8).filter((x) => Math.abs(x + 4) >= 9).flatMap((x, i) => [
+        b(x, 4, -46, 7.94, 8, 1, ['#c9c6bb', '#d0ccc1', '#c3c0b5'][i % 3]), b(x, 0.35, -44.9, 7.94, 0.7, 1.6, '#b9b5a9'),
+    ]), []);
     return (
         <group>
+            <Mood top="#141c34" horizon="#4a4452" night />
+            {/* floodlights on the gate, television lamps on the crowd at the gap */}
+            {[-30, 0, 30].map((x) => <pointLight key={x} position={[x, 5, -64]} color="#ffe2b0" intensity={900} distance={70} />)}
+            <pointLight position={[-16, 11, -30]} color="#eef2ff" intensity={420} distance={48} />
+            <pointLight position={[18, 11, -28]} color="#fff0d8" intensity={420} distance={48} />
             <mesh receiveShadow position={[0, 0.05, -20]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[260, 180]} />
                 <meshStandardMaterial map={pavingTexture([22, 16])} color="#8f8a80" roughness={0.95} />
             </mesh>
             <InstancedBoxes shadow items={wall} />
+            <Graffiti at={[-75.5, 4.1, -45.47]} long={121} high={6.8} />
+            <Graffiti at={[71.5, 4.1, -45.47]} long={129} high={6.8} shift={0.37} />
             {Array.from({ length: 33 }, (_, i) => -132 + i * 8).filter((x) => Math.abs(x + 4) >= 9).map((x) => (
                 <mesh key={x} position={[x, 8.2, -46]} rotation={[0, 0, Math.PI / 2]}>
                     <cylinderGeometry args={[0.8, 0.8, 8, 10]} />
@@ -250,8 +240,9 @@ function WallNight() {
                 </mesh>
             ))}
             <BrandenburgGate />
-            <Crowd spots={[{ at: [-40, 8.9, -46], count: 22, spread: 26, facing: 0 }, { at: [40, 8.9, -46], count: 22, spread: 26, facing: 0 }]} palette={civilians} scale={3.4} seed={41} />
-            <Crowd spots={[{ at: [-30, 0, -26], count: 40, spread: 26, facing: Math.PI }, { at: [30, 0, -24], count: 40, spread: 26, facing: Math.PI }, { at: [0, 0, -36], count: 24, spread: 10, facing: 0 }]} palette={civilians} seed={43} />
+            <Crowd spots={ON_THE_WALL} palette={EIGHTIES} kinds={townsfolk.eighties} scale={3.4} seed={41} festive />
+            <Crowd spots={BELOW_THE_WALL} palette={EIGHTIES} kinds={townsfolk.eighties} seed={43} festive />
+            <Crowd spots={THROUGH_THE_GAP} palette={EIGHTIES} kinds={townsfolk.eighties} seed={47} stroll={16} />
             <Lamps points={[[-50, 0, -10], [50, 0, -10], [-20, 0, 10], [20, 0, 10]]} height={10} lit />
             <Flag position={[-14, 8.6, -46]} kind="weimar" height={6} size={1.1} />
         </group>
@@ -273,58 +264,81 @@ export function Berlin1948() {
 
 // ─── Washington: the Cabinet Room (and a Kremlin study) ───────────────────
 
-function ConferenceTable({ cloth }: { cloth: string }) {
-    const chairs = useMemo(() => [
-        ...[-10, -6, -2, 2, 6, 10].flatMap((x) => [-1, 1].map((s) => b(x, 2.4, -1 + s * 5, 2.2, 4.8, 0.5, '#4b3326'))),
-        ...[-10, -6, -2, 2, 6, 10].flatMap((x) => [-1, 1].map((s) => b(x, 1.5, -1 + s * 4.3, 2.2, 0.5, 2, '#5a3d2c'))),
-        ...[-10, -2, 6].map((x, i) => b(x + i, 3.32, -1 + (i % 2 ? 1.6 : -1.6), 1.6, 0.06, 2.2, '#efe9db')),
-        b(4, 3.32, -0.6, 2.2, 0.06, 1.4, '#d8c7a2'), b(-5, 3.33, 0.8, 1.2, 0.3, 0.9, '#3a4e6a'),
-    ], []);
+const PAPERS = [
+    ...[-10, -2, 6].map((x, i) => b(x + i, 3.36, -1 + (i % 2 ? 1.6 : -1.6), 1.6, 0.05, 2.2, '#efe9db')),
+    b(4, 3.36, -0.6, 2.2, 0.05, 1.4, '#d8c7a2'), b(-5, 3.42, 0.8, 1.2, 0.16, 0.9, '#3a4e6a'),
+];
+const COUNCIL: Place[] = [-12, -8, -4, 0, 6, 10].flatMap(x => [{ at: [x, 0, 3.5], turn: Math.PI }, { at: [x, 0, -5.5] }] as Place[]);
+
+function ConferenceTable({ cloth }: { cloth?: string }) {
     return (
         <group>
-            <mesh castShadow receiveShadow position={[0, 3.1, -1]} scale={[1, 1, 0.3]}>
-                <cylinderGeometry args={[14, 14, 0.4, 40]} />
-                <meshStandardMaterial color={cloth} roughness={0.5} />
-            </mesh>
-            <InstancedBoxes shadow items={[b(-8, 1.5, -1, 1.2, 3, 1.2, '#3b2a20'), b(8, 1.5, -1, 1.2, 3, 1.2, '#3b2a20'), ...chairs]} />
+            <Table at={[0, 0, -1]} long={28} deep={8.4} high={3.3} legs="pedestal" wood="#4e2f20" inset={cloth} scale={4.3} />
+            <Chairs style="leather" cloth="#3a2a22" frame="#2c1d15" scale={4} places={COUNCIL} />
+            <InstancedBoxes items={PAPERS} />
         </group>
     );
 }
 
+const CABINET_WINDOWS: Opening[] = [-14, 0, 14].map(at => ({ at, y: 2, w: 6, h: 11.4 }));
+const usCabinet = (): RoomLook => ({ wall: '#e8e0cb', ceiling: '#f1ecdf', trim: '#f5f1e6', floor: herringbone('#8a6240'), polish: .34, panels: 'full' });
+const kremlinStudy = (): RoomLook => ({ wall: '#dccf9f', ceiling: '#efe8d3', trim: '#f0e9d6', floor: herringbone('#74492c'), polish: .26, panels: 'full', dado: '#55704f' });
+const GARDEN: Planted[] = [[-34, -58, 17], [-17, -74, 21], [4, -66, 18], [19, -52, 14], [33, -70, 22], [-52, -80, 24], [52, -84, 24], [-3, -96, 25]].map(([x, z, tall], i) => ({ at: [x, 0, z], tall, species: i % 3 ? 'oak' : 'linden', leaf: i % 2 ? '#a8803a' : undefined }));
+
+/** What can be seen from the windows: the colonnade and Rose Garden, or the Kremlin's own wall. */
+function Outlook({ kremlin }: { kremlin: boolean }) {
+    const items = useMemo(() => kremlin ? [
+        b(0, 7, -96, 220, 14, 4, '#8a3f30'), b(0, 14.4, -95.6, 220, .8, 5, '#d9cbb0'),
+        ...Array.from({ length: 44 }, (_, i) => b(-107 + i * 5, 16.4, -96, 2.6, 4, 2.4, '#93463a')),
+    ] : [
+        b(0, .3, -23, 90, .5, 8, '#c9bfae'), b(0, 16.4, -26.4, 90, 2.2, 2, '#efece3'), b(0, 17.6, -23, 90, .6, 9, '#e5e0d4'),
+        ...[-40, -20, 0, 20, 40].flatMap(x => [b(x + x * .3, 1.2, -44, 17, 2.4, 2.2, '#3f5a34'), b(x, .8, -36, 14, 1.6, 1.2, '#4a663b')]),
+    ], [kremlin]);
+    return <>
+        <InstancedBoxes shadow items={items} />
+        {!kremlin && [-35, -21, -7, 7, 21, 35].map(x => <Column key={x} at={[x, .5, -26.4]} height={15} radius={.95} color="#f3f0e8" />)}
+        <Wood trees={GARDEN} shadow />
+    </>;
+}
+
 function CabinetRoom({ kremlin }: { kremlin: boolean }) {
-    const wall = kremlin ? '#d9d0ae' : '#e9e2cf';
-    const windows = useMemo(() => [-14, 0, 14].flatMap((x) => [
-        b(x, 8.6, -17.9, 6, 11, 0.1, kremlin ? '#7d8a98' : '#1d2a44'),
-        b(x, 8.6, -17.75, 6.6, 0.4, 0.3, '#f4f0e6'), b(x, 14.2, -17.75, 6.8, 0.5, 0.3, '#f4f0e6'), b(x, 3, -17.75, 6.8, 0.5, 0.3, '#f4f0e6'),
-        b(x - 3.2, 8.6, -17.75, 0.4, 11.6, 0.3, '#f4f0e6'), b(x + 3.2, 8.6, -17.75, 0.4, 11.6, 0.3, '#f4f0e6'), b(x, 8.6, -17.8, 0.25, 11, 0.2, '#f4f0e6'),
-        b(x - 4.4, 8.6, -17.6, 1.8, 13, 0.5, kremlin ? '#7a2a24' : '#5b6e46'), b(x + 4.4, 8.6, -17.6, 1.8, 13, 0.5, kremlin ? '#7a2a24' : '#5b6e46'),
-    ]), [kremlin]);
+    const look = useMemo(() => kremlin ? kremlinStudy() : usCabinet(), [kremlin]);
     return (
         <group>
-            <RoomShell width={48} depth={36} height={17} floor={kremlin ? '#6a4a32' : '#5d6b52'} wall={wall} ceiling="#efe9dc" trim={kremlin ? '#4e6a4e' : '#f4f0e6'} />
-            <InstancedBoxes items={[
-                ...windows,
-                b(-23.5, 7, 0, 0.3, 4, 10, '#c9bfa5'), b(23.5, 7, -4, 0.3, 4, 8, '#c9bfa5'),
-                ...(kremlin ? [b(0, 1.8, -17.8, 48, 3.6, 0.3, '#4e6a4e')] : [b(-22, 4, 8, 3, 8, 6, '#efe9db'), b(-21.2, 2.6, 8, 1.6, 4, 3.6, '#2a211c')]),
-            ]} />
-            <ConferenceTable cloth={kremlin ? '#3e6248' : '#5a3b28'} />
+            <Room width={48} depth={36} height={17} look={look} back={CABINET_WINDOWS} />
+            <Outlook kremlin={kremlin} />
+            {CABINET_WINDOWS.map(({ at, y, w, h }) => <group key={at}>
+                <Sash at={[at, y, -18]} w={w} h={h} cols={3} rows={kremlin ? 4 : 6} />
+                <Drapes at={[at, y - 1, -17.7]} w={w} h={h + 1} cloth={kremlin ? '#7d2822' : '#4c6b4b'} />
+            </group>)}
+            <Rug at={[0, .18, -1]} w={38} d={22} pattern={kremlin ? rug('#7a2a24', '#2f3b34', '#d6b878') : rug('#4b5f4c', '#c9b582', '#e0d3a8', true)} />
+            <Model build={buildFireplace} position={[-24, .2, 6]} rotation={[0, Math.PI / 2, 0]} scale={4.8} roughness={.4} metalness={.05} grain="none" />
+            <Model build={whiteDoors} position={[24, .2, 8]} rotation={[0, -Math.PI / 2, 0]} scale={4.6} roughness={.5} metalness={.05} grain="none" />
+            <Painting at={[-23.6, 11.6, 6]} size={[7.6, 4.8]} turn={Math.PI / 2} seed={3} />
+            {!kremlin && <Painting at={[23.6, 9.4, -5]} size={[8, 5]} turn={-Math.PI / 2} seed={8} />}
+            <ConferenceTable cloth={kremlin ? '#3e6248' : undefined} />
             {kremlin
-                ? <Flag position={[-7, 0, -16.5]} kind="ussr" height={10} size={1.1} />
+                ? <>
+                    <Flag position={[-7, 0, -16]} kind="ussr" height={10} size={1.1} />
+                    <Chandelier at={[0, 17, -3]} scale={4.4} />
+                    <Bookcase at={[23, .2, -9]} turn={-Math.PI / 2} w={9} h={11.5} wood="#5b3a26" seed={5} />
+                </>
                 : <>
-                    <Flag position={[-7, 0, -16.5]} kind="us-1960" height={10} size={1.1} />
+                    <Flag position={[-7, 0, -16]} kind="us-1960" height={10} size={1.1} />
                     <BriefingBoard at={[-14, 0, -12]} heading={0.45} kind="photos" />
-            <BriefingFiles/>
+                    <BriefingFiles />
                     <BriefingBoard at={[14, 0, -12]} heading={-0.45} kind="range" />
                     <PeriodFigure at={[-8, 0, 3]} wardrobe="soldier" coat="#4a5a3a" facing={Math.PI} scale={4.5} pose="seated" />
                     <PeriodFigure at={[-12, 0, 3]} wardrobe="soldier" coat="#2c3a52" facing={Math.PI} scale={4.5} pose="seated" />
                     <PeriodFigure at={[6, 0, 3]} wardrobe="diplomat" coat="#2f3338" facing={Math.PI} scale={4.5} pose="seated" />
                     <PeriodFigure at={[10, 0, -5]} wardrobe="diplomat" coat="#3a3d42" facing={0} scale={4.5} pose="seated" />
                 </>}
-            <pointLight position={[0, 14, -2]} intensity={60} distance={40} color="#ffe2b4" />
-            <hemisphereLight args={['#fff4e2', '#4a3a2c', 0.55]} />
+            <pointLight position={[0, 13, 4]} intensity={90} distance={46} color="#ffe6c0" />
+            <hemisphereLight args={['#fff4e2', '#6a553f', 0.6]} />
         </group>
     );
 }
+const whiteDoors = () => buildDoors('#f1ece0');
 
 export function WhiteHouse1962() {
     const { id } = useStage();
@@ -333,20 +347,28 @@ export function WhiteHouse1962() {
 
 // ─── The quarantine line ───────────────────────────────────────────────────
 
+/** Columns of white water where the depth charges go off, one after another. */
 function DepthCharges({ at }: { at: Vec3 }) {
     const group = useRef<THREE.Group>(null);
+    const drops = useMemo(() => {
+        const random = mulberry32(27);
+        return Array.from({ length: 66 }, (_, i) => ({
+            burst: i % 3, side: (random() - .5) * 2, deep: (random() - .5) * 2, tall: .35 + random() * .65, wide: 1.6 + random() * 2.6,
+            material: new THREE.SpriteMaterial({ map: softSprite(), color: '#eef5f6', transparent: true, depthWrite: false, opacity: 0, rotation: random() * 6 }),
+        }));
+    }, []);
+    useEffect(() => () => drops.forEach(({ material }) => material.dispose()), [drops]);
     useFrame(({ clock }) => {
-        group.current?.children.forEach((c, i) => {
-            const t = ((clock.elapsedTime * 0.3 + i * 0.33) % 1);
-            c.scale.set(2 + t * 3, Math.sin(t * Math.PI) * 9 + 0.01, 2 + t * 3);
-            c.position.set(at[0] + (i - 1) * 12, at[1], at[2] + (i % 2) * 8);
+        group.current?.children.forEach((sprite, i) => {
+            const { burst, side, deep, tall, wide, material } = drops[i];
+            const t = ((clock.elapsedTime * .22 + burst / 3) % 1) * 2.6, rise = Math.min(1, t);
+            const height = Math.max(0, 4 * t * (1.25 - t)) * 9 * tall;
+            sprite.position.set((burst - 1) * 14 + side * (1.2 + t * 3), height, (burst % 2) * 9 + deep * (1.2 + t * 3));
+            sprite.scale.setScalar(wide * (.7 + t * 1.5));
+            material.opacity = rise * Math.max(0, 1 - t / 1.5) * .85;
         });
     });
-    return (
-        <group ref={group}>
-            {[0, 1, 2].map((i) => <mesh key={i}><sphereGeometry args={[1, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#eef3f4" transparent opacity={0.85} /></mesh>)}
-        </group>
-    );
+    return <group ref={group} position={at}>{drops.map(({ material }) => <sprite key={material.uuid} material={material} />)}</group>;
 }
 
 export function Caribbean1962() {
@@ -354,7 +376,7 @@ export function Caribbean1962() {
     const showdown = id === 'quarantine';
     return (
         <group>
-            <Water color="#1f5a78" y={0.2} z={-200} size={1400} depth={900} />
+            <Sea color="#1f5a78" y={0.2} z={-200} size={1400} depth={900} />
             <ShipMotion position={[-34, 0, -24]} rotation={0.9}><FleetShip at={[0, 0, 0]} size={0.8} /></ShipMotion>
             <ShipMotion position={[44, 0, -64]} rotation={-0.6}><FleetShip at={[0, 0, 0]} size={0.8} /></ShipMotion>
             <ShipMotion position={[-90, 0, -110]} rotation={1.3}><FleetShip at={[0, 0, 0]} size={0.8} /></ShipMotion>
@@ -381,7 +403,6 @@ export function Cuba1962() {
     const exchange = id === 'exchange' || ending === 'nuclear-war';
     const battle = id === 'cuba-battle';
     const beaten = id === 'invasion-fails' || ending === 'soviet-victory-cuba';
-    const field = useMemo(() => groundNoise('#6f8a44', [26, 12]), []);
     const palms = useMemo<Vec3[]>(() => {
         const random = mulberry32(61);
         return [
@@ -391,15 +412,11 @@ export function Cuba1962() {
     }, []);
     return (
         <group>
-            <mesh receiveShadow position={[0, 0.04, -120]} rotation={[-Math.PI / 2, 0, 0]}>
-                <planeGeometry args={[700, 310]} />
-                <meshStandardMaterial map={field} color="#86a050" roughness={1} />
-            </mesh>
             <mesh receiveShadow position={[0, 0.06, 58]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[320, 66]} />
                 <meshStandardMaterial color="#e2cf9c" roughness={1} />
             </mesh>
-            <Water color="#2a7a9a" y={0.15} z={240} size={900} depth={400} shore />
+            <Sea color="#2a7a9a" y={0.15} z={240} size={900} depth={400} shore />
             <MountainChain centers={[[-140, -200, 70, 40, 34], [-30, -230, 90, 50, 44], [110, -210, 80, 45, 38], [200, -170, 60, 40, 26]]} seed={67} />
             <Palms spots={palms} />
             {battle && <>
@@ -429,6 +446,7 @@ export function Cuba1962() {
                 <Flag position={[0, 0, 30]} kind="cuba" height={12} size={1.3} />
             </>}
             {exchange && <>
+                <Mood top="#3a2f3c" horizon="#b8764c" sun="#ffb27a" cover={.62} />
                 <MushroomCloud at={[-120, 0, -520]} size={1.4} />
                 <MushroomCloud at={[160, 0, -620]} size={1.1} delay={3} />
                 <MushroomCloud at={[30, 0, -760]} size={1.6} delay={6} />
@@ -441,13 +459,17 @@ export function Cuba1962() {
 
 // ─── Reykjavik, Höfði House ───────────────────────────────────────────────
 
+const OFFICIALS = ['suit-man', 'suit-broad', 'suit-elder'];
+
 function Hofdi() {
     const parts = useMemo(() => {
         const out = [b(0, 5, 0, 24, 10, 13, '#f4f2ec'), b(0, 0.4, 0, 25, 0.8, 14, '#7c7a74')];
         out.push(b(0, 10.3, 0, 25, 0.6, 14, '#dad7cf'));
         out.push(b(-14, 4, 2, 6, 8, 8, '#f4f2ec'), b(0, 2.2, 7.8, 5, 4.4, 3, '#f4f2ec'), b(0, 4.6, 8, 5.6, 0.4, 3.6, '#4c5258'));
-        out.push(b(0, 1.8, 6.55, 2, 3.6, 0.1, '#5a4636'));
-        out.push(...windowGrid({ axis: 'x', plane: 6.55, facing: 1, from: -10, to: 10, cols: 6, rows: 2, y0: 3.4, rowGap: 4, w: 1.8, h: 2.6, glass: '#3e4a52', frame: '#ffffff' }).filter((w) => Math.abs(w.at[0]) > 2.6 || w.at[1] > 5));
+        out.push(b(0, 2, 9.35, 1.9, 3.6, 0.12, '#4d3a2c'), b(-1.15, 2, 9.34, 0.2, 3.9, 0.2, '#ffffff'), b(1.15, 2, 9.34, 0.2, 3.9, 0.2, '#ffffff'), b(0, 4, 9.34, 2.5, 0.2, 0.2, '#ffffff'));
+        for (const x of [-11.9, 11.9]) out.push(b(x, 5, 6.55, 0.4, 10, 0.3, '#ffffff'));
+        out.push(b(0, 5.35, 6.55, 24, 0.3, 0.3, '#ffffff'));
+        out.push(...windowGrid({ axis: 'z', plane: 6.5, facing: 1, from: -10, to: 10, cols: 6, rows: 2, y0: 3.4, rowGap: 4, w: 1.8, h: 2.6, glass: '#3e4a52', frame: '#ffffff' }).filter((w) => Math.abs(w.at[0]) > 2.6 || w.at[1] > 5));
         return out;
     }, []);
     return (
@@ -467,7 +489,7 @@ function Hofdi() {
 export function Reykjavik1986() {
     const { id, ending } = useStage();
     const triumph = id === 'new-dawn' || ending === 'coexistence';
-    const grass = useMemo(() => groundNoise('#5d6650', [12, 10]), []);
+    const grass = useMemo(() => groundNoise('#8b9560', [44, 21]), []);
     const rocks = useMemo(() => {
         const random = mulberry32(83);
         return Array.from({ length: 50 }, () => b(-130 + random() * 260, 0.6, -62 + random() * 6, 2 + random() * 4, 1 + random() * 2, 2 + random() * 3, random() > 0.5 ? '#3c3d3c' : '#4c4a46', [0, random() * 3, 0]));
@@ -476,11 +498,11 @@ export function Reykjavik1986() {
         <group>
             <mesh receiveShadow position={[0, 0.04, 0]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[280, 130]} />
-                <meshStandardMaterial map={grass} color="#6c7458" roughness={1} />
+                <meshStandardMaterial map={grass} color="#ffffff" roughness={1} userData={{ grain: 'ground' }} />
             </mesh>
-            <Surface at={[-4, 0.07, -6]} size={[10, 50]} kind="gravel" tile={6} />
+            <Surface at={[-4, 0.07, -6]} size={[7, 46]} kind="setts" tile={6} />
             <InstancedBoxes shadow items={rocks} />
-            <Water color="#3a5566" y={0.1} z={-370} size={900} depth={620} />
+            <Sea color="#3a5566" y={0.1} z={-370} size={900} depth={620} />
             <MountainChain centers={[[-120, -420, 120, 40, 46], [40, -440, 140, 46, 56], [200, -410, 90, 36, 38]]} snow seed={89} />
             <Hofdi />
             {[{ x: 2, k: 'us-1960' as const }, { x: 8, k: 'iceland' as const }, { x: 14, k: 'ussr' as const }].map(({ x, k }) => (
@@ -496,10 +518,10 @@ export function Reykjavik1986() {
                 ...[20, 25, 30].flatMap((x) => [b(x, 3.2, 4, 1.4, 1, 2, '#2a2b2c'), b(x, 1.5, 4, 0.2, 3, 0.2, '#3c3d3e')]),
                 b(40, 3, 14, 6, 6, 12, '#e8e6e0'), b(40, 7, 18, 0.3, 4, 0.3, '#9a9c9e'),
             ]} />
-            <Crowd spots={[{ at: [26, 0, 8], count: triumph ? 30 : 22, spread: 10, facing: -2.3 }]} palette={['#2f3338', '#4a4e54', '#6b5d4c', '#7a3a32', '#2a3a52']} seed={91} />
+            <Crowd spots={[{ at: [26, 0, 8], count: triumph ? 30 : 22, spread: 10, facing: -2.3 }]} palette={['#5a626c', '#767b82', '#9a8566', '#a34f42', '#46618a']} kinds={townsfolk.eighties} seed={91} />
             <BriefingBoard at={[-28, 0, 8]} heading={0.6} kind="sdi" />
-            <Crowd spots={[{ at: [-50, 0, 30], count: 10, spread: 10, facing: -2 }]} palette={['#2a2c30', '#2a2c30']} seed={93} />
-            {triumph && <Crowd spots={[{ at: [0, 0, 22], count: 40, spread: 30, facing: Math.PI }]} palette={['#7a3a32', '#2a3a52', '#d8c8a8', '#4a6a8a', '#3a5a3a']} seed={95} />}
+            <Crowd spots={[{ at: [-50, 0, 30], count: 10, spread: 10, facing: -2 }]} palette={['#5a5c60', '#4c4f55']} kinds={OFFICIALS} seed={93} />
+            {triumph && <Crowd spots={[{ at: [0, 0, 22], count: 40, spread: 30, facing: Math.PI }]} palette={['#a34f42', '#46618a', '#d8c8a8', '#5f86aa', '#55805a']} kinds={townsfolk.eighties} seed={95} />}
             <Lamps points={[[-10, 0, -14], [6, 0, -14], [-10, 0, 10], [6, 0, 10]]} height={7} />
             <hemisphereLight args={['#dfe6ec', '#4a5040', 0.5]} />
         </group>

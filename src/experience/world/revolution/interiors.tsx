@@ -1,9 +1,14 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { DoubleSide, PlaneGeometry, type Group } from 'three';
+import type { Group } from 'three';
+import { Building } from '../Building';
+import { buildColonnade } from '../europe/palaces';
 import type { Vec3 } from '../../types';
-import { Arch, Batch, Beam, Block, People, Standard, Surface, Wall } from './scenery';
-import { crowd, gold, oak, piece, slate, stone, tricolor, trim } from './sceneData';
+import { Sea } from '../../look/Sea';
+import { Model } from '../Model';
+import { buildFrigate } from '../ships';
+import { Arch, Batch, Block, People, Standard, Surface, Wall } from './scenery';
+import { crowd, gold, oak, piece, stone, tricolor, trim } from './sceneData';
 
 type HallStyle = 'assembly' | 'orangery' | 'directory' | 'cathedral';
 
@@ -211,71 +216,52 @@ export function CoronationRegalia() {
     );
 }
 
-function ShipSails() {
-    const { main, lower } = useMemo(() => {
-        const curve = (width: number, height: number, belly: number) => {
-            const geometry = new PlaneGeometry(width, height, 12, 8);
-            const positions = geometry.attributes.position;
-            for (let i = 0; i < positions.count; i++) {
-                const x = positions.getX(i) * 2 / width;
-                const y = positions.getY(i) * 2 / height;
-                const fullness = (1 - x * x) * (1 - y * y);
-                positions.setZ(i, fullness * belly);
-                positions.setY(i, positions.getY(i) + (1 - x * x) * (1 - y) * 0.15);
-            }
-            geometry.computeVertexNormals();
-            return geometry;
-        };
-        return { main: curve(4.9, 3.4, 0.56), lower: curve(4.1, 2.76, 0.47) };
-    }, []);
-    useEffect(() => () => {
-        main.dispose();
-        lower.dispose();
-    }, [main, lower]);
+const buildAtlantic = () => buildFrigate('#c79a4b');
+
+/** A ship at her moorings, riding the harbour swell. */
+function Moored({ at, yaw, size, phase = 0 }: { at: Vec3; yaw: number; size: number; phase?: number }) {
+    const ref = useRef<Group>(null);
+    useFrame(({ clock }) => {
+        if (!ref.current) return;
+        ref.current.position.y = Math.sin(clock.elapsedTime * 0.8 + phase) * 0.07;
+        ref.current.rotation.z = Math.sin(clock.elapsedTime * 0.55 + phase) * 0.009;
+    });
     return (
-        <>
-            {[-7.4, 0, 7.2].map((x, i) => (
-                <group key={x} position={[x, -(i % 2) * 0.8, 0]}>
-                    <mesh position={[0, 9.31, 0.67]} geometry={main}>
-                        <meshStandardMaterial color="#d1bf9a" side={DoubleSide} roughness={0.94} />
-                    </mesh>
-                    <mesh position={[0, 6.07, 0.63]} geometry={lower}>
-                        <meshStandardMaterial color="#c4ae8e" side={DoubleSide} roughness={0.94} />
-                    </mesh>
-                    <Beam from={[0, 12.1, 0]} to={[-3.14, 2.54, 2.03]} width={0.055} color="#554e43" />
-                    <Beam from={[0, 12.1, 0]} to={[2.9, 2.54, 2.03]} width={0.057} color="#615649" />
-                </group>
-            ))}
-            <Beam from={[-10.2, 2.43, -0.05]} to={[6.8, 13.46, -0.1]} width={0.06} color="#5a4f45" />
-        </>
+        <group position={at} rotation={[0, yaw, 0]}>
+            <group ref={ref}><Model build={buildAtlantic} scale={size} roughness={0.86} metalness={0} grain="none" both /></group>
+        </group>
     );
 }
 
 export function Port() {
     return (
         <>
-            <Surface at={[0, 0.065, -25]} size={[100, 70]} color="#79949e" style="water" repeat={[7, 5]} wet />
-            <Surface at={[0, 0.08, 8]} size={[100, 15]} color="#afa18c" style="cobbles" repeat={[9, 2]} />
-            <Wall at={[0, 0.17, 0.7]} size={[100, 0.34, 1.1]} color="#b5a68d" />
-            <group position={[0, 0, -10]} rotation={[0, -0.18, 0]}>
-                <Batch shape="oval" pieces={[
-                    piece([0, 0.31, 0], [23, 2.2, 5.3], '#42363a'),
-                    piece([0, 1.25, 0], [23.3, 2.6, 5.35], '#674936'),
-                    piece([0, 2.32, 0], [21, 1.25, 4.5], '#876148'),
+            <Sea y={0.1} z={-37} size={260} depth={74} color="#2f5d78" calm />
+            <Surface at={[0, 0.08, 9]} size={[140, 17]} color="#afa18c" style="cobbles" repeat={[13, 2]} />
+            <Batch pieces={Array.from({ length: 47 }, (_, i) => piece([-69 + i * 3, 0.1, 0.62], [2.94, 0.62, 1.2], ['#b5a68d', '#a99a82', '#bdae96'][i % 3]))} shadows />
+            <Moored at={[-6, -0.75, -9.6]} yaw={1.44} size={0.82} />
+            <Moored at={[-58, -0.6, -46]} yaw={0.7} size={0.8} phase={2} />
+            <Moored at={[52, -0.6, -58]} yaw={-0.9} size={0.8} phase={4} />
+            <Standard at={[9.4, 0.1, 2.2]} colors={tricolor} height={6.2} />
+            {/* the gangway with its cleats and rope rail */}
+            <group position={[2.2, 1.85, -1.5]} rotation={[0.52, 0, 0]}>
+                <Batch pieces={[
+                    piece([0, 0, 0], [1.7, 0.14, 7], '#84603f'),
+                    ...Array.from({ length: 12 }, (_, i) => piece([0, 0.11, -3.2 + i * 0.58], [1.6, 0.08, 0.1], '#5e4430')),
+                    ...[-0.8, 0.8].flatMap((x) => [...[-3.2, -1.1, 1.1, 3.2].map((z) => piece([x, 0.6, z], [0.09, 1.2, 0.09], oak)), piece([x, 1.12, 0], [0.06, 0.06, 6.6], '#b79b6c')]),
                 ]} shadows />
-                <Batch pieces={[-7.4, 0, 7.2].flatMap((x, i) => [
-                    piece([x, 8.0, 0], [0.24, 12.16, 0.23], oak),
-                    piece([x, 11.1 - i % 2, 0.32], [5.3, 0.22, 0.22], oak),
-                    piece([x, 7.6 - i % 2, 0.45], [4.8, 0.17, 0.17], oak),
-                    ...[-1.4, 1.4].map((z) => piece([x, 2.53, z], [5.0, 0.17, 0.075], '#ac855d')),
-                ])} />
-                <ShipSails />
-                <Standard at={[-9.8, 2.1, 0]} colors={tricolor} height={4.6} />
-                <Block at={[1, 0.68, 4.1]} size={[1.7, 0.31, 7.4]} color={oak} rotate={[0.19, 0, 0.03]} />
             </group>
-            <Batch shape="round" pieces={[-9, -5, 4, 8].map((x) => piece([x, 0.91, 1.58], [0.54, 1.77, 0.54], oak))} />
-            <People people={[...crowd(-5, 4.3, 6, 3, 4.7, 2.5, Math.PI), ...crowd(5.8, 4.3, 5, 13, 4.6, 2.2, Math.PI)]} />
-            <pointLight position={[2, 4, 5]} color="#d5b485" intensity={60} distance={19} />
+            <Batch shape="round" pieces={[
+                ...[-13, -7, 5.4, 12].flatMap((x) => [piece([x, 0.6, 1.5], [0.6, 1.1, 0.6], '#34302e'), piece([x, 1.2, 1.5], [0.82, 0.2, 0.82], '#3e3936')]),
+                ...[[-9.2, 3.1], [-8.1, 3.4], [-8.7, 4.3], [10.6, 4.1], [11.7, 3.8]].flatMap(([x, z]) => [
+                    piece([x, 0.75, z], [0.95, 1.3, 0.95], '#7d5a3a'), piece([x, 0.42, z], [1.02, 0.09, 1.02], '#38322d'), piece([x, 1.08, z], [1.02, 0.09, 1.02], '#38322d'),
+                ]),
+            ]} />
+            <Batch pieces={[
+                piece([-11.4, 0.75, 4], [1.6, 1.3, 1.3], '#94714a', [0, 0.2, 0]), piece([-11.2, 1.85, 4.05], [1.2, 0.9, 1], '#a57f55', [0, -0.25, 0]),
+                piece([13.2, 0.7, 5], [1.5, 1.2, 1.2], '#8b6843', [0, -0.4, 0]), piece([4.4, 0.5, 4.4], [1.25, 0.75, 0.75], '#5b3b2a', [0, 0.6, 0]), piece([4.4, 0.92, 4.4], [1.3, 0.12, 0.8], '#6b4831', [0, 0.6, 0]),
+            ]} shadows />
+            <People people={[...crowd(-5, 4.3, 6, 3, 4.7, 2.5, Math.PI), ...crowd(6.6, 5, 5, 13, 4.2, 2.2, Math.PI)]} />
         </>
     );
 }
@@ -316,26 +302,7 @@ const ironClasp = '#3a3434';
 export function SquareArchitecture() {
     return (
         <>
-            {[-20, 20].map((x) => (
-                <group key={x} position={[x, 0, -30.5]}>
-                    <Wall at={[0, 6.9, -1.7]} size={[28, 13.8, 6.2]} color="#ad9d89" courses={[2, 1]} />
-                    <Batch shape="roof" pieces={[piece([0, 14.8, -1.6], [28.4, 3.8, 7.0], slate)]} shadows />
-                    <Batch pieces={[
-                        piece([0, 13.7, 1.84], [28.7, 0.6, 1.67], trim),
-                        piece([0, 6, 1.85], [28.3, 0.42, 1.27], trim),
-                        ...Array.from({ length: 8 }, (_, i) => piece([-11.9 + 3.4 * i, 9.5, 1.51], [1.24, 2.8, 0.21], '#594f49')),
-                    ]} />
-                    <Batch shape="round" pieces={Array.from({ length: 9 }, (_, i) =>
-                        piece([-13.6 + i * 3.4, 9.78, 2.05], [0.56, 6.95, 0.56], trim)
-                    )} />
-                    {Array.from({ length: 7 }, (_, i) => (
-                        <group key={i} position={[-10.2 + i * 3.4, 0, 1.64]}>
-                            <Block at={[0, 1.57, -0.09]} size={[1.81, 2.77, 0.17]} color="#635953" />
-                            <Arch radius={0.88} spring={2.76} width={0.23} depth={0.3} count={9} />
-                        </group>
-                    ))}
-                </group>
-            ))}
+            {[-21.5, 21.5].map((x) => <Building key={x} build={buildColonnade} at={[x, 0, -33]} />)}
             <group position={[-10.5, 0, -10]} rotation={[0, 0.22, 0]}>
                 <Batch pieces={[
                     piece([0, 0.17, 0], [3.7, 0.29, 3.7], '#898077'),

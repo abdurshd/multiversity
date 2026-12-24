@@ -1,3 +1,4 @@
+import { Chairs, Table, type Place } from '../Furniture';
 import { useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useRussiaStaging } from '../../russia/staging';
@@ -40,22 +41,6 @@ function sash(b: Builder,x: number) {
     }
     b.beam(p.brass,[x-3.03,8.87,z+.48],[x+3.03,8.87,z+.48],.062);
     for(const side of [-1,1]) b.oval(p.brass,[.15,.11,.11],[x+side*3.08,8.87,z+.48],undefined,'metal');
-}
-
-function chair(b: Builder,x:number,z:number, side:number, swatch:string) {
-    const {box,beam,oval} = b;
-    box(p.darkOak,[1.47,.24,1.26],[x,1.26,z]);
-    box(swatch,[1.29,.16,1.12],[x,1.42,z]);
-    for (const dx of [-.63,.63]) {
-        beam(p.oak,[x+dx,.19,z+.46*side],[x+dx*.88,1.23,z+.43*side],.081,.113);
-        beam(p.oak,[x+dx,.19,z-.48*side],[x+dx,2.94,z-.68*side],.074,.092);
-        oval(p.oakEdge,[.103,.124,.11],[x+dx,2.94,z-.68*side]);
-    }
-    const back = z-.61*side;
-    box(p.darkOak,[1.28,1.19,.10],[x,2.31,back],[side*.069,0,0]);
-    box(swatch,[1.07,.86,.11],[x,2.31,back+.072*side],[side*.069,0,0]);
-    box(p.oakEdge,[1.31,.16,.16],[x,2.94,z-.67*side]);
-    for(let pin=0;pin<8;pin++) oval(p.brass,[.025,.025,.018],[x-.49+pin*.14,2.68,back+side*.139]);
 }
 
 function carpet(b: Builder) {
@@ -140,22 +125,6 @@ function buildRoom() {
         }
     }
     carpet(b);
-    box(p.darkOak,[10.63,.27,4.6],[0,2.467,0]);
-    box(p.oakEdge,[10.83,.125,4.81],[0,2.645,0],undefined,'polished');
-    for(const side of [-1,1]){
-        box(p.darkOak,[9.87,.39,.19],[0,2.18,side*1.99]);
-        box(p.oakEdge,[10.13,.061,.16],[0,2.02,side*2.07],undefined,'polished');
-        box('#75513c',[.18,.33,3.84],[side*4.76,2.201,0]);
-    }
-    for (const x of [-4.37,4.37]) for (const z of [-1.77,1.77]) {
-        column(p.oak,.16,.22,1.66,[x,1.25,z]);
-        for (const y of [.42,.64,1.84,2.05]) column(p.darkOak,.257,.257,.105,[x,y,z]);
-        oval(p.oakEdge,[.201,.28,.217],[x,1.77,z]);
-    }
-    for (const x of [-4.16,0,4.16]) for (const side of [-1,1]) {
-        const z=side===1?3.68:-4.16;
-        chair(b,x+(side===1?.2:0),z,side>0?-1:1,x===0?'#69504a':'#47615c');
-    }
     for(const x of [-10.77,10.82]) cabinet(b,x);
     for(const x of [-3.7,3.7]) {
         column(p.brass,.235,.42,.092,[x,2.76,-.36],16,undefined,'metal');
@@ -214,6 +183,8 @@ const roomContacts: [number,number,number,number,number][] = [
     [-10.8,.233,-8.5,2.8,1.2], [10.8,.233,-8.5,2.8,1.2],
 ];
 
+const chairs: Place[] = [-4.16, 0, 4.16].flatMap(x => [{ at: [x + .2, .22, 3.6], turn: Math.PI }, { at: [x, .22, -4.1] }] as Place[]);
+
 export function MediationRoom({ signing, ending }: { signing: boolean; ending: boolean }) {
     const round = useRussiaStaging(s => s.round);
     const selection = useRussiaStaging(s => s.selection);
@@ -223,6 +194,8 @@ export function MediationRoom({ signing, ending }: { signing: boolean; ending: b
         <Surface kind="timber" width={10.66} depth={4.66} position={[0,2.711,0]} repeat={[2.8,3.5]} />
         <Surface kind="plaster" width={26.9} depth={12.8} position={[0,6.54,-9.992]} repeat={[6,3]} vertical />
         <Scenery build={buildRoom} castShadow />
+        <Table at={[0,.22,0]} long={10.8} deep={4.8} high={2.46} scale={3} wood="#5b3b28" />
+        <Chairs style="gilt" cloth="#47615c" frame="#6b4a2c" scale={2.9} places={chairs} />
         <ContactPatches patches={roomContacts} strength={.41} />
         <Flame x={-3.7} /><Flame x={3.7} />
         <hemisphereLight args={['#f9d4a5','#624652',.72]} />

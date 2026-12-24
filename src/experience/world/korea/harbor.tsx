@@ -1,37 +1,18 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { Sea } from '../../look/Sea';
+import { Model } from '../Model';
+import { buildDestroyer } from '../ships';
 import { Flag } from '../civilwar';
-import { mulberry32 } from '../parts';
 import { brickTexture, groundNoise } from '../textures';
 import { Flyover } from './aircraft';
 import { PeriodFigure } from './figures';
 import { Batch, Block, DriftingSmoke, Grove, MountainChain, People, Ribbon, type Point } from './scenery';
 import { MapBoard } from './civic';
 
-export function HarborWater({ at, width, length, cold = false }: { at: Point; width: number; length: number; cold?: boolean }) {
-    const group = useRef<THREE.Group>(null);
-    const flecks = useMemo(() => {
-        const rand = mulberry32(482);
-        return Array.from({ length: 220 }, () => ({
-            at: [(rand() - 0.5) * (width - 7), 0.024 + rand() * 0.033, (rand() - 0.5) * (length - 7)] as Point,
-            size: [1.4 + rand() * 6.8, 0.009, 0.055 + rand() * 0.16] as Point,
-            color: ['#a0aa9c', '#728c8b', '#8ea49a', '#56797c'][Math.floor(rand() * 4)],
-            turn: (rand() - 0.5) * 0.17,
-        }));
-    }, [length, width]);
-    useFrame(({ clock }) => {
-        if (!group.current) return;
-        group.current.position.x = Math.sin(clock.elapsedTime * 0.5) * 2;
-        group.current.position.z = Math.cos(clock.elapsedTime * 0.34) * 1.8;
-    });
-    return <group position={at}>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-            <planeGeometry args={[width, length]} />
-            <meshStandardMaterial map={groundNoise(cold ? '#62848d' : '#54787d', [11, 14], 163)} color={cold ? '#b6bfb7' : '#c5c8aa'} roughness={0.27} metalness={0.27} />
-        </mesh>
-        <group ref={group}><Batch items={flecks} /></group>
-    </group>;
+export function HarborWater({ at: [x, y, z], width, length, cold = false }: { at: Point; width: number; length: number; cold?: boolean }) {
+    return <Sea x={x} y={y} z={z} size={width} depth={length} color={cold ? '#4f6d76' : '#3f666b'} calm />;
 }
 
 function Ladder({ at, height = 6.7 }: { at: Point; height?: number }) {
@@ -184,48 +165,7 @@ export function RampBoat({ at, turn = 0, run = 0, phase = 0 }: { at: Point; turn
 }
 
 export function FleetShip({ at, turn = 0, size = 1 }: { at: Point; turn?: number; size?: number }) {
-    const hull = useMemo(() => {
-        const shape = new THREE.Shape().moveTo(0, -38).quadraticCurveTo(4.8, -34, 5.15, -18)
-            .lineTo(5.25, 26).quadraticCurveTo(4.85, 32.5, 3.5, 34).lineTo(-3.5, 34)
-            .quadraticCurveTo(-4.85, 32.5, -5.25, 26).lineTo(-5.15, -18).quadraticCurveTo(-4.8, -34, 0, -38);
-        return new THREE.ExtrudeGeometry(shape, { depth: 1.85, bevelThickness: 0.42, bevelSize: 0.27, bevelSegments: 1, steps: 1, curveSegments: 6 }).rotateX(-Math.PI / 2);
-    }, []);
-    useEffect(() => () => hull.dispose(), [hull]);
-    return <group position={at} scale={size} rotation={[0, turn + Math.PI, 0]}>
-        <mesh geometry={hull} position={[0, 0.22, 0]} castShadow receiveShadow>
-            <meshStandardMaterial color="#58696b" roughness={0.7} metalness={0.14} />
-        </mesh>
-        <mesh geometry={hull} position={[0, 2.14, 0]} scale={[0.98, 0.17, 0.975]} receiveShadow>
-            <meshStandardMaterial color="#83918a" roughness={0.75} />
-        </mesh>
-        <Block at={[0, 3.6, -8.7]} size={[7.4, 2.57, 22]} color="#768681" />
-        <Block at={[0, 5.17, 0.08]} size={[6.6, 2.3, 7.2]} color="#87958f" />
-        <Block at={[0, 6.41, 0]} size={[7.12, 0.37, 7.8]} color="#8c9990" />
-        <Batch items={Array.from({ length: 7 }, (_, i) => ({
-            at: [(i - 3) * 0.84, 5.67, 3.7], size: [0.6, 0.62, 0.1], color: '#465b5b',
-        }))} />
-        <Batch items={[-1, 1].flatMap(side => Array.from({ length: 13 }, (_, i) => ({
-            at: [side * 4.98, 2.84, -23 + i * 3.9], size: [0.1, 0.85, 0.11], color: '#a7af9f',
-        })))} />
-        {[-1, 1].map(side => <Block key={side} at={[side * 4.99, 3.22, 0]} size={[0.095, 0.097, 49]} color="#a2aa9b" />)}
-        {[-20, 25].map(z => <group key={z} position={[0, 2.51, z]} rotation={[0, z > 0 ? Math.PI : 0, 0]}>
-            <Block at={[0, 0.72, 0]} size={[4.5, 1.44, 3.65]} color="#697a75" />
-            <Block at={[0, 1.47, -0.17]} size={[4.05, 0.28, 3.2]} color="#818f87" />
-            {[-1, 1].map(side => <group key={side} position={[side * 0.59, 1, -3.6]} rotation={[Math.PI / 2, 0, 0]}>
-                <mesh castShadow>
-                    <cylinderGeometry args={[0.127, 0.18, 4.3, 8]} />
-                    <meshStandardMaterial color="#4f605b" roughness={0.65} />
-                </mesh>
-            </group>)}
-        </group>)}
-        <Block at={[0, 8.41, -1.7]} size={[0.27, 4.85, 0.24]} color="#53615b" />
-        <Block at={[0, 9.15, -1.7]} size={[4.64, 0.15, 0.16]} color="#53615b" />
-        <Block at={[0, 6.18, -8.2]} size={[2.1, 3.6, 1.71]} color="#66716b" />
-        <Block at={[0, 8.04, -8.2]} size={[2.3, 0.39, 1.94]} color="#464e4c" />
-        <Batch items={[-1, 1].flatMap(side => [-15, -12.7, 12, 15, 18].map(z => ({
-            at: [side * 3.67, 2.62, z], size: [1.01, 0.27, 1.37], color: '#9b9f8d',
-        })))} />
-    </group>;
+    return <Model build={buildDestroyer} position={at} rotation={[0, turn + Math.PI, 0]} scale={size * .63} />;
 }
 
 export function IncheonPort({ beat }: { beat: string }) {

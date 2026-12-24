@@ -20,9 +20,7 @@ import { battleColors, simRef } from '../battle/BattleView';
 import { battleDeployment } from '../battle/deployment';
 import { DeploymentMap } from '../battle/DeploymentMap';
 import { RussianEmpireOverlay } from '../russia/RussianEmpireOverlay';
-import { UnionOverlay } from './UnionOverlay';
 import { TimurExplore } from './TimurExplore';
-import { LeninCouncil } from './LeninCouncil';
 import { MultiversePanel, SoundDirector, SoundToggle, WorldsFoundLine } from './GameLayer';
 import { sound } from '../audio/sound';
 import { voice } from '../audio/voice';
@@ -454,8 +452,8 @@ function BattleOverlay() {
             {hud.intro && stage !== 'brief' && chapter && (
                 <section className={'mv-map-intro' + (stage === 'flight' ? ' is-flying' : '')}
                     onPointerDown={() => setReading(true)} onFocus={() => setReading(true)} onWheel={() => setReading(true)}>
-                    <TheaterMap chapter={chapter} battle={battle} colors={colors} />
-                    <header><h2>{battle.name}</h2>{units}</header>
+                    <TheaterMap battle={battle} colors={colors} />
+                    <header><h2>{battle.name}</h2></header>
                     <footer>
                         {stage==='map' && <Coach topic="map"/>}
                         <span style={{color:colors.player}}>{battle.player.name}</span>
@@ -715,9 +713,7 @@ function EndingVoice() {
 // ─── Root overlay ──────────────────────────────────────────────────────────
 export function ExperienceOverlay({ ready }: { ready: boolean }) {
     const russia = useExperience((s) => s.script?.chapterId === 'russian-empire');
-    const lenin = useExperience((s) => s.script?.chapterId === 'lenin-revolution');
     const battleRunKey = useExperience(s => s.battleRunKey);
-    const union = useExperience((s) => s.script?.chapterId === 'ussr-collapse');
     const timur = useExperience((s) => s.script?.chapterId === 'timur-legacy');
     const phase = useExperience((s) => s.phase);
     const beatId = useExperience((s) => s.beatId);
@@ -725,29 +721,19 @@ export function ExperienceOverlay({ ready }: { ready: boolean }) {
     const visit = useVisit();
     const record = useExperience(s=>s.recordOpen);
     if (visit && !record) return <><SoundDirector ready={ready}/><SoundToggle/><FieldNotes key={visit+beatId}/></>;
-    if (union) {
-        return (
-            <>
-                {(phase !== 'cinematic' || ready) && <UnionOverlay />}
-                <EndingVoice />
-                <SoundDirector ready={ready} />
-                <SoundToggle />
-            </>
-        );
-    }
     return (
-        <div className={`absolute inset-0 pointer-events-none [&>*]:pointer-events-auto ${lenin ? 'lenin-overlay' : ''}`}>
+        <div className="absolute inset-0 pointer-events-none [&>*]:pointer-events-auto">
             <SoundDirector ready={ready} />
             <SoundToggle />
             <EndingVoice />
             {ready && phase !== 'loading' && <PlaceTitle />}
-            {!lenin && phase === 'loading' && <StartScreen />}
-            {!lenin && phase === 'cinematic' && ready && <CinematicOverlay key={beatId} />}
+            {phase === 'loading' && <StartScreen />}
+            {phase === 'cinematic' && ready && <CinematicOverlay key={beatId} />}
             {phase === 'explore' && <Wayfinder key={beatId} />}
-            {phase === 'explore' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : timur && routed?.kind === 'explore' && !routed.walk ? <TimurExplore /> : <ExploreOverlay />)}
-            {phase === 'choice' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : <ChoiceOverlay />)}
+            {phase === 'explore' && (russia && routed?.kind === 'explore' && !routed.walk ? <RussianEmpireOverlay key="russia" /> : timur && routed?.kind === 'explore' && !routed.walk ? <TimurExplore /> : <ExploreOverlay />)}
+            {phase === 'choice' && (russia ? <RussianEmpireOverlay key="russia" /> : <ChoiceOverlay />)}
             {phase === 'battle' && <BattleOverlay key={beatId + String(battleRunKey)} />}
-            {!russia && !lenin && phase === 'ending' && <EndingOverlay key={beatId} />}
+            {!russia && phase === 'ending' && <EndingOverlay key={beatId} />}
         </div>
     );
 }

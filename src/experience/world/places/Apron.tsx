@@ -1,5 +1,5 @@
 import { crates } from './crates';
-import { Street, Transit, SetMesh, SetPieces, Inscription } from './Street';
+import { Street, Transit, SetMesh, SetPieces } from './Street';
 import { Truck } from '../coldwar/props';
 function depot() {
     const s = new SetPieces();
@@ -16,26 +16,12 @@ function depot() {
             s.box('#6e644c', [0.124, 0.714, 1.08], [a, y, 2]);
         }
     }
-    for (const x of [-12, 12]) {
-        s.box('#655b51', [1.14, 17, 1.42], [x, 8.5, -36]);
-        for (let i = 0; i < 7; i++) s.box(i % 2 ? '#f5e1c2' : '#943e29', [1.19, 0.77, 1.47], [x, 13 + i * 0.83, -36]);
-    }
-    for (let i = -16; i <= 16; i++) {
-        s.box('#3f5055', [3, 1.56, 1.04], [i * 3.1, 13.43, -37 + Math.abs(i) * 0.67]);
-    }
     return s.finish();
 }
 export function Apron() {
     return (
         <>
             <SetMesh build={depot} shadows />
-            <Inscription
-                lines={['TEMPELHOF']}
-                at={[0, 13.46, -36.22]}
-                size={[18, 1.59]}
-                paper="#374347"
-                ink="#edd298"
-            />
             <Street
                 height={2.48}
                 floor={0.12}
@@ -51,7 +37,7 @@ export function Apron() {
             <Street
                 height={2.54}
                 floor={0.12}
-                dress="coat"
+                dress="coat" calm
                 lanes={[
                     [22, 17, 1.57, 13, 9],
                     [23, 20, 1.57, 12, 8],

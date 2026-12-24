@@ -1,4 +1,4 @@
-/* Regression checks for the Hitler, Cold War, Future Earth, AI and COVID episodes:
+/* Regression checks for the Hitler, Cold War, Future Earth, AI, COVID, Lenin and USSR episodes:
    node scripts/test-new-episodes.cjs
    - every beat link points at a real beat, and every beat is reachable from the start
    - every ending can be reached by some path (battles can be won or lost)
@@ -10,7 +10,7 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText, filename);
 
-const episodes = [['hitler-rise', 'hitlerRise'], ['cold-war', 'coldWar'], ['future-earth', 'futureEarth'], ['ai-revolution', 'aiRevolution'], ['covid-pandemic', 'covidPandemic']];
+const episodes = [['hitler-rise', 'hitlerRise'], ['cold-war', 'coldWar'], ['future-earth', 'futureEarth'], ['ai-revolution', 'aiRevolution'], ['covid-pandemic', 'covidPandemic'], ['lenin-revolution', 'leninRevolution'], ['ussr-collapse', 'ussrCollapse']];
 let failures = 0;
 const fail = (message) => { failures += 1; console.error('  ✗', message); };
 
@@ -74,6 +74,14 @@ for (const [chapterId, file] of episodes) {
         const extra = [...other].filter((k) => !en.has(k));
         if (missing.length || extra.length) fail(`${lng}: ${missing.length} missing, ${extra.length} extra keys (${[...missing, ...extra].slice(0, 3).join(', ')})`);
         else console.log(`  ${lng}: ${other.size} keys, full parity`);
+    }
+
+    // The witness comments on every option, and on every outcome but the first, which has its own dispatch.
+    const street = JSON.parse(fs.readFileSync(path.resolve(__dirname, `../src/locales/en/experience/${chapterId}.json`), 'utf8')).street;
+    const choices = Object.values(beats).filter((beat) => beat.kind === 'choice');
+    for (const [i, choice] of choices.entries()) for (const { id } of choice.options) {
+        if (!street?.notes?.[id]) fail(`no street note for ${choice.id}/${id}`);
+        if (i && !street?.news?.[id]) fail(`no street news for ${choice.id}/${id}`);
     }
 }
 

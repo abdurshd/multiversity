@@ -85,7 +85,7 @@ export function WireService({ hall }: { hall: boolean }) {
         <sprite position={[5.22, 1.397, -7.87]} scale={[.82, .35, 1]}>
             <spriteMaterial map={softSprite()} color="#ffb445" opacity={.52} transparent depthWrite={false} />
         </sprite>
-        <pointLight position={[4.24, 2.36, -7.6]} color="#ffe0a2" intensity={2.8} distance={4} />
+        <pointLight position={[4.24, 2.36, -7.6]} color="#ffe0a2" intensity={8.6} distance={7} />
     </>;
 }
 

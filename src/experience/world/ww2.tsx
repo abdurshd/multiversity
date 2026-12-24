@@ -1,3 +1,5 @@
+import { Column } from '../people/Column';
+import { Truck } from './coldwar/props';
 import { WeatherPost } from './places/WeatherPost';
 import { Transit } from "./places/Street";
 import { Whitehall } from './places/Whitehall';
@@ -7,21 +9,32 @@ import { Whitehall } from './places/Whitehall';
    before D-Day, and Omaha Beach. Same stylized-procedural approach as the
    other worlds. No Nazi flags or emblems anywhere: German forces are shown
    only by field grey and the plain cross on their vehicles. */
-import { useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Trees, mulberry32 } from './parts';
 import { WindowGrid, gableGeometry } from './colonial';
+import { Building } from './Building';
+import { ANSTON, buildClockTower, buildParliament } from './europe/westminster';
+import { buildSouthwick } from './landmarks';
+import { gravel } from './floors';
 import { Flag, Washington1861 } from './civilwar';
 import { CityBlocks, Facade } from './greatwar';
-import { buildTank, buildTrenchSoldier, figureMaterial } from './figures';
+import { HELMETS, resting } from '../people/casting';
+import { Crowd } from '../people/Crowd';
+import { buildTank, paintedMetal } from '../battle/machines';
 import type { Helmet, Vec3 } from '../types';
 import { useExperience } from '../store';
-import { brickTexture, groundNoise } from './textures';
-import { Plume, Rain, Water, WeatherSky } from './ww2/atmosphere';
-import { CarrierDeck, CarrierIsland, Hull, PacificCarrier, ShipMotion, Wake } from './ww2/naval';
+import { groundNoise } from './textures';
+import { Mood } from '../look/Mood';
+import { Plume, Rain } from './ww2/atmosphere';
+import { Sea } from '../look/Sea';
+import { CarrierDeck, CarrierIsland, PacificCarrier, ShipMotion, Wake } from './ww2/naval';
 import { DesertGround, DetailMesh, ImpactScars, OmahaTerrain, Woodland, type Detail } from './ww2/terrain';
 import { coastHeight } from './ww2/coast';
+import { buildDauntless, buildJeep } from './vehicles';
+import { buildDestroyer, buildLandingCraft } from './ships';
+import { Model } from './Model';
 import { Dispatch, NightSquare, PlanningRoom, StoneFrontage, StreetDetail } from './ww2/sets';
 import { Portrait } from './ww2/portraits';
 
@@ -31,40 +44,24 @@ const SAND = '#d9c08a';
 
 /** A static tank prop built from the same merged geometry the battles use. */
 export function TankProp({ position, rotation = 0, helmet = 'm1', color = '#556b2f', wrecked = false }: { position: [number, number, number]; rotation?: number; helmet?: Helmet; color?: string; wrecked?: boolean }) {
-    const geom = useMemo(() => buildTank({ cloth: color, accent: color }, helmet), [helmet, color]);
+    const geom = useMemo(() => buildTank(color, helmet), [helmet, color]);
     const mat = useMemo(() => {
-        const m = figureMaterial();
+        const m = paintedMetal();
         if (wrecked) m.color = new THREE.Color('#5a5650');
         return m;
     }, [wrecked]);
     useEffect(() => () => { geom.dispose(); }, [geom]);
     useEffect(() => () => { mat.dispose(); }, [mat]);
     return (
-        <group position={position} rotation={[wrecked ? 0.06 : 0, rotation, wrecked ? -0.1 : 0]} scale={1.15}>
+        <group position={position} rotation={[wrecked ? 0.06 : 0, rotation, wrecked ? -0.1 : 0]} scale={1.05}>
             <mesh geometry={geom} material={mat} castShadow receiveShadow />
         </group>
     );
 }
 
 /** A few soldiers standing about (same figure as the battle infantry). */
-function Soldiers({ spots, cloth, accent = '#8a2a2a', helmet = 'm1', scale = 2.2 }: { spots: Vec3[]; cloth: string; accent?: string; helmet?: Helmet; scale?: number }) {
-    const geom = useMemo(() => buildTrenchSoldier({ cloth, accent }, helmet), [cloth, accent, helmet]);
-    const mat = useMemo(() => figureMaterial(), []);
-    useEffect(() => () => { geom.dispose(); }, [geom]);
-    useEffect(() => () => { mat.dispose(); }, [mat]);
-    const fill = (mesh: THREE.InstancedMesh | null) => {
-        if (!mesh) return;
-        const d = new THREE.Object3D();
-        spots.forEach(([x, z, rot], i) => {
-            d.position.set(x, 0, z);
-            d.rotation.set(0, rot, 0);
-            d.scale.setScalar(scale);
-            d.updateMatrix();
-            mesh.setMatrixAt(i, d.matrix);
-        });
-        mesh.instanceMatrix.needsUpdate = true;
-    };
-    return <instancedMesh ref={fill} args={[geom, mat, spots.length]} castShadow />;
+function Soldiers({ spots, cloth, helmet = 'm1', scale = 2.2 }: { spots: Vec3[]; cloth: string; helmet?: Helmet; scale?: number }) {
+    return <Crowd metre={scale * .97} members={spots.map(([x, z, facing], i) => ({ kind: HELMETS[helmet], position: [x, 0, z], facing, tint: cloth, clip: resting(i, true), phase: i * 2.3 % 9 }))} />;
 }
 
 /** A barrage balloon tethered on its cable, bobbing gently. */
@@ -153,27 +150,10 @@ function Warship({ position, rotation = 0, length = 60, color = '#66757e', storm
     position: Vec3; rotation?: number; length?: number; color?: string; storm?: boolean;
 }) {
     const beam = length * .13;
-    const parts = useMemo<Detail[]>(() => {
-        const result: Detail[] = [
-            [[0, 5.1, -length * .11], [beam * .85, 2.6, length * .43], color],
-            [[0, 7.8, -length * .12], [beam * .66, 2.9, length * .15], '#687780'],
-            [[0, 9.5, -length * .12], [beam * .74, .44, length * .17], '#424e55'],
-            [[0, 8.1, length * .095], [beam * .33, 5.2, 3.8], '#48535b'],
-            [[0, 10.72, length * .095], [beam * .39, .51, 4.3], '#2c3338'],
-            [[0, 12, -length * .12], [.42, 9.3, .42], '#3a4347'],
-            [[0, 13.4, -length * .12], [beam * .9, .2, .22], '#3a4347'],
-        ];
-        for (let i = -2; i <= 2; i++) result.push([[i * beam * .11, 8.16, -length * .197], [beam * .08, .57, .12], '#253943']);
-        for (const z of [-length * .34, length * .34]) {
-            result.push([[0, 4.9, z], [beam * .52, 1.6, 4.6], color]);
-            for (const x of [-.72, .72]) result.push([[x, 5.17, z + Math.sign(z) * 3.1], [.21, .22, 4], '#39444a']);
-        }
-        return result;
-    }, [beam, color, length]);
+    const build = useCallback(() => buildDestroyer(color), [color]);
     return (
         <ShipMotion position={position} rotation={rotation} speed={storm ? -.8 : -2} storm={storm}>
-            <Hull length={length} width={beam} height={3.9} color={color} />
-            <DetailMesh parts={parts} shadows />
+            <Model build={build} position={[0, .9, 0]} rotation={[0, Math.PI, 0]} scale={length / 115} />
             <Wake length={length * 1.25} width={beam * 3.5} position={[0, storm ? 2.1 : 1.56, length * .44]} />
             {storm && <mesh position={[0, 8.6, -length * .21]}><sphereGeometry args={[.36, 8, 6]} /><meshBasicMaterial color="#e6af74" /></mesh>}
         </ShipMotion>
@@ -282,47 +262,15 @@ export function Sandbags({ from, to, rows = 3 }: { from: [number, number]; to: [
 
 /** Elizabeth Tower ("Big Ben"): square shaft, clock stage with four faces, belfry and spire. */
 function ClockTower({ position, night = false }: { position: Vec3; night?: boolean }) {
-    const stone = useMemo(() => brickTexture(night ? '#786d76' : '#b4a78b', night ? '#665969' : '#9e9178', [4, 4], 187), [night]);
-    const moldings = useMemo<Detail[]>(() => {
-        const parts: Detail[] = [];
-        for (const y of [5, 16, 29, 41, 43.7, 53.9, 59.8, 61.4]) {
-            const width = y > 41 ? 9.8 : 8.42;
-            parts.push([[0, y, 0], [width, .32, width], '#aa9d7e']);
-        }
-        for (const side of [-1, 1]) {
-            for (const offset of [-2.56, -1, 1, 2.56]) {
-                for (const y of [31.5, 56.9]) {
-                    parts.push([[offset, y, side * (y > 50 ? 3.84 : 4.01)], [.56, y > 50 ? 2.58 : 9.2, .12], '#6d6757']);
-                    parts.push([[side * (y > 50 ? 3.84 : 4.01), y, offset], [.12, y > 50 ? 2.58 : 9.2, .56], '#6d6757']);
-                }
-            }
-        }
-        return parts;
-    }, []);
     return (
         <group position={position}>
-            <mesh castShadow position={[0, 22, 0]}>
-                <boxGeometry args={[8, 44, 8]} />
-                <meshStandardMaterial map={stone} roughness={0.85} />
-            </mesh>
-            <DetailMesh parts={moldings} shadows />
-            {/* vertical Gothic panelling */}
-            {[-1, 1].map((sx) => [-1, 1].map((sz) => (
-                <mesh key={`${sx}${sz}`} castShadow position={[sx * 3.9, 24, sz * 3.9]}>
-                    <boxGeometry args={[0.7, 48, 0.7]} />
-                    <meshStandardMaterial color="#bfb28e" roughness={0.85} />
-                </mesh>
-            )))}
-            <mesh castShadow position={[0, 49, 0]}>
-                <boxGeometry args={[9.4, 10, 9.4]} />
-                <meshStandardMaterial color="#c8bb94" roughness={0.8} />
-            </mesh>
+            <Building build={buildClockTower} courses={ANSTON} lit={night ? 0 : .04} />
             {/* four clock dials */}
             {[0, Math.PI / 2, Math.PI, -Math.PI / 2].map((a) => (
                 <group key={a} rotation={[0, a, 0]}>
                     <mesh position={[0, 49, 4.75]}>
                         <circleGeometry args={[3.4, 32]} />
-                        <meshStandardMaterial color="#f4ecd2" emissive="#f6e7b0" emissiveIntensity={0.25} roughness={0.4} />
+                        <meshStandardMaterial color="#f4ecd2" emissive="#f6e7b0" emissiveIntensity={night ? 0.04 : 0.2} roughness={0.4} />
                     </mesh>
                     <mesh position={[0, 49, 4.73]}>
                         <ringGeometry args={[3.4, 3.9, 32]} />
@@ -345,88 +293,6 @@ function ClockTower({ position, night = false }: { position: Vec3; night?: boole
                     </mesh>
                 </group>
             ))}
-            <mesh castShadow position={[0, 57, 0]}>
-                <boxGeometry args={[7.6, 6, 7.6]} />
-                <meshStandardMaterial color="#bdb08a" roughness={0.85} />
-            </mesh>
-            <mesh castShadow position={[0, 66, 0]} rotation={[0, Math.PI / 4, 0]}>
-                <coneGeometry args={[5.6, 12, 4]} />
-                <meshStandardMaterial color="#59625e" roughness={0.6} metalness={0.3} />
-            </mesh>
-            <mesh castShadow position={[0, 74, 0]}>
-                <coneGeometry args={[0.6, 5, 6]} />
-                <meshStandardMaterial color="#c9a24a" metalness={0.7} roughness={0.35} />
-            </mesh>
-        </group>
-    );
-}
-
-/** The Palace of Westminster: long Gothic river front with pinnacles and Victoria Tower. */
-function Parliament({ position, night = false }: { position: Vec3; night?: boolean }) {
-    const pinnacles = useMemo(() => Array.from({ length: 23 }, (_, i) => -66 + i * 6), []);
-    const stone = useMemo(() => brickTexture(night ? '#746874' : '#a99c81', night ? '#5b5563' : '#958b75', [12, 2], 925), [night]);
-    const trim = useMemo<Detail[]>(() => {
-        const parts: Detail[] = [];
-        for (let x = -65; x < 68; x += 3.25) {
-            const pier = Math.round(x / 3.25) % 2 === 0;
-            if (pier) parts.push([[x, 9.4, 11.3], [.49, 16.5, 1.02], '#aca288']);
-            for (const y of [3.17, 7.8, 12.4]) {
-                parts.push([[x, y, 11.47], [1.55, 2.9, .32], '#786d57']);
-                parts.push([[x, y, 11.66], [1.22, 2.32, .13], '#434a48']);
-                parts.push([[x, y + 1.27, 11.74], [1.09, .17, .17], '#b6a889']);
-                parts.push([[x, y, 11.75], [.11, 2.53, .2], '#a79b81']);
-                parts.push([[x, y - .29, 11.73], [1.46, .12, .17], '#a79b81']);
-            }
-        }
-        for (const y of [1.1, 5.4, 10.15, 15.05, 17.86]) parts.push([[0, y, 11.45], [139, .4, 1.23], '#a89c83']);
-        return parts;
-    }, []);
-    return (
-        <group position={position}>
-            <mesh castShadow receiveShadow position={[0, 9, 0]}>
-                <boxGeometry args={[140, 18, 22]} />
-                <meshStandardMaterial map={stone} roughness={0.85} />
-            </mesh>
-            <mesh castShadow position={[0, 19.5, 0]}>
-                <boxGeometry args={[136, 3, 18]} />
-                <meshStandardMaterial color="#5d6a66" roughness={0.6} metalness={0.2} />
-            </mesh>
-            {pinnacles.map((x) => (
-                <group key={x}>
-                    <mesh castShadow position={[x, 20, 11.2]}>
-                        <boxGeometry args={[0.9, 4, 0.9]} />
-                        <meshStandardMaterial color="#c2b58f" roughness={0.85} />
-                    </mesh>
-                    <mesh castShadow position={[x, 23, 11.2]}>
-                        <coneGeometry args={[0.6, 2.4, 4]} />
-                        <meshStandardMaterial color="#c2b58f" roughness={0.85} />
-                    </mesh>
-                </group>
-            ))}
-            <DetailMesh parts={trim} shadows />
-            {/* the central lantern over the Lobby */}
-            <mesh castShadow position={[0, 27, 0]}>
-                <cylinderGeometry args={[3.4, 3.8, 12, 8]} />
-                <meshStandardMaterial color="#c2b58f" roughness={0.85} />
-            </mesh>
-            <mesh castShadow position={[0, 37, 0]}>
-                <coneGeometry args={[3.6, 9, 8]} />
-                <meshStandardMaterial color="#59625e" roughness={0.6} />
-            </mesh>
-            {/* Victoria Tower at the south end */}
-            <group position={[-62, 0, -2]}>
-                <mesh castShadow position={[0, 30, 0]}>
-                    <boxGeometry args={[16, 60, 16]} />
-                    <meshStandardMaterial color="#c4b790" roughness={0.85} />
-                </mesh>
-                {[-1, 1].map((sx) => [-1, 1].map((sz) => (
-                    <mesh key={`${sx}${sz}`} castShadow position={[sx * 7.6, 64, sz * 7.6]}>
-                        <cylinderGeometry args={[0.9, 1.1, 8, 8]} />
-                        <meshStandardMaterial color="#c4b790" roughness={0.85} />
-                    </mesh>
-                )))}
-                <WindowGrid width={12} rows={6} cols={3} y0={14} rowGap={6.5} z={8.05} />
-            </group>
         </group>
     );
 }
@@ -479,7 +345,7 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
     const cabinet = beat === 'cabinet-1940' || beat === 'halifax-peace';
     if (!visiting && beat === 'pearl-harbor') return (
         <group>
-            <WeatherSky top="#4d7186" haze="#a8b6b7" warm="#e4c59b" />
+            <Mood top="#4d7186" horizon="#a8b6b7" />
             <Washington1861 year={1917} />
             <Portrait officer="roosevelt" position={[0, .6, -41]} facing={.1} gesture="speech" />
             <Dispatch position={[0, .42, -38.8]} />
@@ -500,9 +366,9 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
         : [[-31, -6, .24], [-26, -9, -.9], [38, -8, .75], [22, 7, 2.61]];
     return (
         <group>
-            <WeatherSky top={night ? '#1b2640' : '#4f687e'} haze={night ? '#414253' : '#aeb2a9'} warm={night ? '#a96656' : '#ddbb89'} />
+            <Mood top={night ? '#1b2640' : '#4f687e'} horizon={night ? '#414253' : '#aeb2a9'} night={night} />
             <StreetDetail />
-            <group position={[40,0,-28]}><StoneFrontage /></group>
+            <group position={[40,0,-28]}><StoneFrontage night={night} /></group>
             {night && <>
                 <NightSquare />
                 <Plume position={[-37, 2, -3]} height={49} color="#443940" />
@@ -532,11 +398,11 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
                 <planeGeometry args={[7, 30]} />
                 <meshStandardMaterial map={gravel} />
             </mesh>
-            <Parliament position={[-8, 0, -36]} night={night} />
+            <Building build={buildParliament} at={[-8, 0, -36]} courses={ANSTON} lit={night ? 0 : .06} />
             <Whitehall day={!night}/>
             <ClockTower position={[66, 0, -32]} night={night} />
             {/* government offices along Whitehall and the square */}
-            <Facade position={[-70, 0, 34]} rotation={Math.PI} width={40} height={18} color="#d8d0bc" roof="#5d6a66" rows={4} cols={10} />
+            <Facade position={[-70, 0, 34]} rotation={Math.PI} width={40} height={18} color="#d8d0bc" roof="#565d63" cols={10} />
 
             <CityBlocks seed={41} count={60} inner={120} outer={240} palette={['#b9ad94', '#a89c84', '#c9bea6', '#8f857a']} clear={(_x, z) => z > -118 && z < 34} />
             {!night && <Transit from={[-128,0,2]} to={[132,0,2]} seconds={27}><group scale={1.87}><DoubleDecker position={[0,0,0]} rotation={Math.PI / 2} /></group></Transit>}
@@ -600,12 +466,12 @@ export function Sudeten1938() {
     }, []);
     return (
         <group>
-            <WeatherSky top="#4f6777" haze="#9eaa98" warm="#d8b28a" />
+            <Mood top="#4f6777" horizon="#9eaa98" />
             <mesh position={[0, .062, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
                 <planeGeometry args={[266, 250]} /><meshStandardMaterial map={terrain} roughness={.98} />
             </mesh>
             <Woodland spots={forests} />
-            {coup && <group position={[-30, .1, -92]}><PlanningRoom dark /><Dispatch position={[0, 0, 5.6]} cabinet sealed /></group>}
+            {coup && <group position={[-30, .1, -92]}><PlanningRoom dark region="bohemia" /><Dispatch position={[0, 0, 5.6]} cabinet sealed /></group>}
             {lost && <>
                 <Plume position={[0, 2, 71]} height={34} />
                 <TankProp position={[9.5, 0, 64]} rotation={.9} helmet="adrian" color="#62704e" wrecked />
@@ -661,53 +527,11 @@ export function Sudeten1938() {
 }
 
 // ─── Midway, 4 June 1942: the flight deck of a US carrier ───────────────────
-/** SBD Dauntless dive bomber parked with wings out (static). */
-function ParkedPlane({ position, rotation = 0, color = '#5d6f7d' }: { position: [number, number, number]; rotation?: number; color?: string }) {
-    return (
-        <group position={position} rotation={[0, rotation, 0]}>
-            <mesh castShadow position={[0, 1.4, 0]} rotation={[Math.PI / 2 - 0.12, 0, 0]}>
-                <cylinderGeometry args={[0.55, 0.25, 7.5, 10]} />
-                <meshStandardMaterial color={color} roughness={0.55} />
-            </mesh>
-            <mesh castShadow position={[0, 1.1, 0.8]} scale={[1, 0.08, 0.3]}>
-                <sphereGeometry args={[6.2, 14, 6]} />
-                <meshStandardMaterial color={color} roughness={0.55} />
-            </mesh>
-            <mesh castShadow position={[0, 2.2, -3.2]}>
-                <boxGeometry args={[0.1, 1.3, 1]} />
-                <meshStandardMaterial color={color} roughness={0.55} />
-            </mesh>
-            <mesh position={[0, 1.7, -3.3]} scale={[1, 0.08, 0.3]}>
-                <sphereGeometry args={[1.8, 10, 5]} />
-                <meshStandardMaterial color={color} roughness={0.55} />
-            </mesh>
-            <mesh position={[0, 2.05, 0.4]} scale={[0.55, 0.45, 1.8]}>
-                <sphereGeometry args={[0.6, 10, 8]} />
-                <meshStandardMaterial color="#9fb6c4" roughness={0.1} metalness={0.4} />
-            </mesh>
-            <mesh position={[0, 1.54, 3.48]} rotation={[Math.PI / 2, 0, 0]}>
-                <cylinderGeometry args={[.62, .56, .48, 15]} /><meshStandardMaterial color="#35434a" roughness={.7} />
-            </mesh>
-            {[0, -.52, .5].map(z => <mesh key={z} position={[0, 2.13, z]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[.27, .029, 5, 14]} /><meshStandardMaterial color="#526670" /></mesh>)}
-            {/* Fleet markings on the wings. */}
-            {[-1, 1].map((s) => (
-                <mesh key={s} position={[s * 4, 1.48, 0.6]} rotation={[-Math.PI / 2, 0, 0]}>
-                    <circleGeometry args={[0.7, 14]} />
-                    <meshStandardMaterial color="#1f3264" />
-                </mesh>
-            ))}
-            {[-1, 1].map((s) => (
-                <mesh key={s} position={[s * 1.2, 0.45, 1.2]}>
-                    <cylinderGeometry args={[0.4, 0.4, 0.2, 10]} />
-                    <meshStandardMaterial color="#1a1a1a" />
-                </mesh>
-            ))}
-            <mesh position={[0, 1.6, 4]}>
-                <boxGeometry args={[3, 0.2, 0.06]} />
-                <meshStandardMaterial color="#1a1a1a" />
-            </mesh>
-        </group>
-    );
+/** SBD Dauntless dive bombers parked on the deck. */
+function ParkedPlanes({ spots }: { spots: [number, number, number][] }) {
+    const plane = useMemo(() => ({ shape: buildDauntless(), paint: paintedMetal() }), []);
+    useEffect(() => () => { plane.shape.dispose(); plane.paint.dispose(); }, [plane]);
+    return <>{spots.map(([x, z, turn]) => <mesh key={z} geometry={plane.shape} material={plane.paint} castShadow receiveShadow position={[x, 8.48, z]} rotation={[0, turn, 0]} scale={1.3} />)}</>;
 }
 
 export function Midway1942() {
@@ -716,8 +540,8 @@ export function Midway1942() {
     const withdraw = beat === 'midway-defeat';
     return (
         <group>
-            <WeatherSky top="#4b7289" haze="#9bb3b4" warm="#d7c59c" />
-            <Water color="#295568" y={.78} z={0} size={2400} />
+            <Mood top="#4b7289" horizon="#9bb3b4" />
+            <Sea color="#295568" y={.78} z={0} size={2400} />
             {strike ? (
                 <>
                     <PacificCarrier position={[0, 0, 155]} rotation={-.29} burning />
@@ -733,9 +557,7 @@ export function Midway1942() {
                         <CarrierDeck />
                         <CarrierIsland position={[12.5, 8.45, 6]} />
                         <Flag position={[12.5, 24.7, 10]} kind="us-1917" height={4.8} size={1.12} />
-                        {[[-6, -53, .1], [5, -42, -.1], [-6, -29, .17], [4, -18, 0], [-7, 26, -.31]].map(([x, z, turn], i) => (
-                            <ParkedPlane key={i} position={[x, 8.48, z]} rotation={turn} />
-                        ))}
+                        <ParkedPlanes spots={[[-6, -53, .1], [5, -42, -.1], [-6, -29, .17], [4, -18, 0], [-7, 26, -.31]]} />
                         <Wake position={[0, 1.85, 92]} length={135} width={62} />
                     </ShipMotion>
                     <Warship position={[49, 0, -7]} rotation={Math.PI - .16} length={57} />
@@ -791,7 +613,7 @@ export function ElAlamein() {
     }, [won]);
     return (
         <group>
-            <WeatherSky top={night ? '#1d263e' : '#5c788b'} haze={night ? '#534b58' : '#c3ac82'} warm={night ? '#956448' : '#e0b17d'} />
+            <Mood top={night ? '#1d263e' : '#5c788b'} horizon={night ? '#534b58' : '#c3ac82'} night={night} />
             <DesertGround night={night} />
             {!night && <Dunes count={36} inner={105} outer={275} />}
             <ImpactScars seed={211} />
@@ -860,113 +682,23 @@ export function ElAlamein() {
 }
 
 // ─── Southwick House, 4–5 June 1944: Eisenhower's headquarters ──────────────
-function SouthwickHouse({ position }: { position: [number, number, number] }) {
-    const roof = useMemo(() => gableGeometry(44, 4, 18), []);
-    const trim = useMemo<Detail[]>(() => {
-        const parts: Detail[] = [];
-        for (const y of [1.1, 6.75, 10.7, 13.95]) parts.push([[0, y, 8.13], [42.8, .34, .48], '#cec8b7']);
-        for (const x of [-18, -14, -10, 10, 14, 18]) {
-            for (const y of [3.55, 8.48, 11.8]) {
-                parts.push([[x, y, 8.19], [2.05, 2.73, .21], '#c9c3b3']);
-                parts.push([[x, y, 8.33], [1.66, 2.36, .19], y < 9 && Math.abs(x) !== 18 ? '#c7a16d' : '#3f5062']);
-                parts.push([[x, y, 8.45], [.115, 2.38, .14], '#bab2a2']);
-                parts.push([[x, y, 8.45], [1.72, .14, .14], '#bab2a2']);
-                parts.push([[x, y - 1.23, 8.47], [2.01, .18, .43], '#a29d90']);
-            }
-        }
-        parts.push([[0, .14, 17.05], [14.5, .29, 3.3], '#8a887e']);
-        parts.push([[0, .33, 16.69], [14, .34, 2.75], '#9a9788']);
-        parts.push([[0, .55, 16.27], [13.6, .37, 2.3], '#b1a999']);
-        parts.push([[0, 3.1, 15.11], [4.9, 5.7, .45], '#8b8170']);
-        parts.push([[0, 2.93, 15.41], [3.68, 5.25, .16], '#383833']);
-        parts.push([[0, 5.21, 15.54], [3.26, .67, .12], '#be9a68']);
-        parts.push([[0, 3.12, 15.54], [.13, 4.99, .12], '#82725a']);
-        return parts;
-    }, []);
-    return (
-        <group position={position}>
-            <mesh castShadow receiveShadow position={[0, 7, 0]}>
-                <boxGeometry args={[42, 14, 16]} />
-                <meshStandardMaterial color="#efece2" roughness={0.85} />
-            </mesh>
-            <mesh castShadow geometry={roof} position={[0, 14, 0]}>
-                <meshStandardMaterial color="#4f5459" roughness={0.8} />
-            </mesh>
-            {/* curved central bow with its colonnade */}
-            <mesh castShadow position={[0, 7, 8]}>
-                <cylinderGeometry args={[7, 7, 14, 24, 1, false, -Math.PI / 2, Math.PI]} />
-                <meshStandardMaterial color="#efece2" roughness={0.85} />
-            </mesh>
-            {Array.from({ length: 7 }, (_, i) => {
-                const a = -Math.PI / 2 + (i / 6) * Math.PI;
-                return (
-                    <mesh key={i} castShadow position={[Math.sin(a) * 9, 3.2, 8 + Math.cos(a) * 9]}>
-                        <cylinderGeometry args={[0.4, 0.45, 6.4, 10]} />
-                        <meshStandardMaterial color="#f6f3ea" roughness={0.7} />
-                    </mesh>
-                );
-            })}
-            <mesh castShadow position={[0, 6.6, 8]}>
-                <cylinderGeometry args={[9.6, 9.6, 0.6, 24, 1, false, -Math.PI / 2, Math.PI]} />
-                <meshStandardMaterial color="#e6e2d6" roughness={0.8} />
-            </mesh>
-            <DetailMesh parts={trim} shadows />
-            <pointLight position={[3, 4, 17]} color="#ffcf8e" intensity={23} distance={19} />
-        </group>
-    );
-}
-
-const JEEP_TRIM: Detail[] = [
-    [[0, 1.22, 1.97], [1.62, .56, .12], '#333b31'],
-    [[0, .86, 2.03], [1.88, .14, .2], '#3b4538'],
-    [[-.61, 1.34, 2.05], [.3, .28, .16], '#c7b998'],
-    [[.61, 1.34, 2.05], [.3, .28, .16], '#c7b998'],
-    [[0, 1.98, .71], [1.4, .08, .09], '#535a4d'],
-    [[-.71, 1.7, .71], [.083, .57, .11], '#535a4d'],
-    [[.71, 1.7, .71], [.083, .57, .11], '#535a4d'],
-    ...[-.38, -.25, -.12, 0, .12, .25, .38].map(x => [[x, 1.22, 2.057], [.057, .35, .08], '#777865'] satisfies Detail),
-];
-
 /** A US jeep. */
 export function Jeep({ position, rotation = 0 }: { position: [number, number, number]; rotation?: number }) {
-    return (
-        <group position={position} rotation={[0, rotation, 0]}>
-            <mesh castShadow position={[0, 1, 0]}>
-                <boxGeometry args={[1.6, 0.7, 3.4]} />
-                <meshStandardMaterial color="#4e5634" roughness={0.8} />
-            </mesh>
-            <mesh castShadow position={[0, 1.1, 1.4]}>
-                <boxGeometry args={[1.5, 0.5, 1]} />
-                <meshStandardMaterial color="#4e5634" roughness={0.8} />
-            </mesh>
-            <mesh position={[0, 1.7, 0.75]} rotation={[-0.2, 0, 0]}>
-                <boxGeometry args={[1.5, 0.6, 0.05]} />
-                <meshStandardMaterial color="#9fb6c4" transparent opacity={0.5} />
-            </mesh>
-            <mesh position={[0, 1.36, 1.15]} rotation={[-Math.PI / 2, 0, 0]}>
-                <circleGeometry args={[0.3, 5]} />
-                <meshStandardMaterial color="#e8e4d6" />
-            </mesh>
-            <DetailMesh parts={JEEP_TRIM} />
-            {[[-0.8, 1.1], [0.8, 1.1], [-0.8, -1.1], [0.8, -1.1]].map(([x, z]) => (
-                <mesh key={`${x}${z}`} position={[x, 0.42, z]} rotation={[0, 0, Math.PI / 2]}>
-                    <cylinderGeometry args={[0.42, 0.42, 0.3, 12]} />
-                    <meshStandardMaterial color="#151515" />
-                </mesh>
-            ))}
-        </group>
-    );
+    return <Model build={buildJeep} position={position} rotation={[0, rotation, 0]} scale={2.5} roughness={.68} metalness={.15} />;
 }
+
+/** Standing water on the drive: flat, dark and mirror-smooth. */
+const PUDDLES: [number, number, number, number][] = [[-7, 4, 5.2, 2.1], [8, 9, 6.4, 1.8], [3, -6, 3.6, 1.4], [-17, 12, 4.6, 2.4], [20, 1, 4.4, 2.2], [-2, 17, 7, 2.2], [13, -11, 3, 1.2], [-13, -9, 3.8, 1.5]];
 
 export function Southwick1944() {
     const beat = useExperience(state => state.beatId);
     const reduced = beat.endsWith('-b');
-    const storm = beat.startsWith('storm');
     const briefing = beat.startsWith('dday-choice');
-    const yard = useMemo(() => groundNoise('#5b5e56', [9, 7], 71), []);
-    const fleet: [number, number][] = reduced
-        ? [[-16, 232], [-64, 264], [70, 295]]
-        : [[-16, 232], [-64, 264], [70, 264], [3, 300], [113, 305], [-104, 315]];
+    const yard = useMemo(() => {
+        const { map, bump, span } = gravel('#8b8578'), sheets = { map: map.clone(), bump: bump.clone() };
+        for (const t of [sheets.map, sheets.bump]) t.repeat.set(88 / span, 62 / span);
+        return sheets;
+    }, []);
     if (briefing) return (
         <group>
             <PlanningRoom dark naval subdued={reduced} />
@@ -976,13 +708,17 @@ export function Southwick1944() {
     );
     return (
         <group>
-            <WeatherSky top="#26384d" haze="#647783" warm="#8f8990" />
-            {!storm && <>
-                <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, .07, 0]} receiveShadow>
-                    <planeGeometry args={[78, 52]} />
-                    <meshStandardMaterial map={yard} color="#83909a" roughness={.52} />
-                </mesh>
-                <SouthwickHouse position={[0, 0, -34]} />
+            <Mood top="#3b4c5f" horizon="#8996a0" />
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, .07, -3]} receiveShadow>
+                <planeGeometry args={[88, 62]} />
+                <meshStandardMaterial map={yard.map} bumpMap={yard.bump} bumpScale={2.4} color="#dcdad2" roughness={.5} userData-grain="none" />
+            </mesh>
+            {PUDDLES.map(([x, z, rx, rz], i) => <mesh key={i} rotation={[-Math.PI / 2, 0, i * .4]} position={[x, .085, z]} scale={[rx, rz, 1]} receiveShadow>
+                <circleGeometry args={[.5, 26]} />
+                <meshStandardMaterial color="#2c343a" roughness={.03} transparent opacity={.72} userData-grain="none" />
+            </mesh>)}
+            <Building build={buildSouthwick} at={[0, 0, -46]} lit={.42} clean />
+            <pointLight position={[0, 5.6, -24]} color="#ffcf8e" intensity={150} distance={34} />
             <WeatherPost reduced={reduced}/>
                 <Jeep position={[-14, 0, -6]} rotation={.4} />
                 <Jeep position={[16, 0, -8]} rotation={-.6} />
@@ -990,48 +726,68 @@ export function Southwick1944() {
                 <Flag position={[-25, 0, -20]} kind="us-1917" height={12} size={1.1} />
                 <Flag position={[25, 0, -20]} kind="uk" height={12} size={1.1} />
                 <Portrait officer="eisenhower" position={[1, 0, -12]} facing={.34} gesture="papers" />
-                <Trees count={45} innerRadius={52} outerRadius={143} seed={71} />
+                <Trees count={45} innerRadius={64} outerRadius={143} seed={71} />
                 <Rain center={[0, 0, -7]} />
                 <pointLight position={[-4, 4, -15]} color="#ffc288" intensity={24} distance={18} />
-            </>}
-            <Water z={830} y={28} size={1850} depth={1310} color="#293c4a" rough />
-            {fleet.map(([x, z], i) => <Warship key={x} position={[x, 27.4, z]} rotation={Math.PI * .48 + i * .035} length={58 + i % 3 * 14} storm />)}
-            {storm && <>
-                <Rain center={[0, 27, 223]} span={160} />
-                <Rain center={[3, 27, 298]} span={126} />
-                <BarrageBalloon position={[-55, 61, 250]} />
-                <BarrageBalloon position={[78, 66, 292]} phase={2} />
-            </>}
         </group>
     );
 }
 
 // ─── Omaha Beach, 6 June 1944 ───────────────────────────────────────────────
-function LandingCraft({ position, retreat = false, rotation = 0, beached = false, crewed = false }: {
-    position: Vec3; retreat?: boolean; rotation?: number; beached?: boolean; crewed?: boolean;
+const beachedCraft = () => buildLandingCraft(true);
+
+function LandingCraft({ position, retreat = false, rotation = 0, beached = false, crewed = false, gale = false }: {
+    position: Vec3; retreat?: boolean; rotation?: number; beached?: boolean; crewed?: boolean; gale?: boolean;
 }) {
-    const details = useMemo<Detail[]>(() => [
-        [[0, 1.01, 0], [3.2, .32, 9.65], '#374445'],
-        [[-1.59, 1.64, -.25], [.31, 1.28, 8.4], '#65736f'],
-        [[1.59, 1.64, -.25], [.31, 1.28, 8.4], '#586661'],
-        [[0, beached ? .67 : 1.62, beached ? -5.84 : -4.55], [3.21, .21, beached ? 3.74 : 2.4], '#737e77', 0, beached ? -.31 : 1.36],
-        [[0, 1.67, 4.06], [3.23, 1.18, 1.6], '#556560'],
-        [[1.04, 2.42, 3.47], [1.14, 1.21, 1.27], '#63716a'],
-        [[1.04, 2.7, 2.81], [.86, .41, .15], '#21363b'],
-        [[-1.59, 2.34, -.28], [.18, .11, 8.25], '#8b9387'],
-        [[1.59, 2.34, -.28], [.18, .11, 8.25], '#8b9387'],
-    ], [beached]);
     return (
-        <ShipMotion position={position} rotation={rotation + (retreat ? Math.PI : 0)} speed={beached ? 0 : -3.65} travel={retreat ? 42 : 13}>
-            <Hull length={10.3} width={3.78} height={1.03} color="#4e625f" />
-            <DetailMesh parts={details} shadows />
-            {crewed && <group position={[0, 1.11, 0]}>
+        <ShipMotion position={position} rotation={rotation + (retreat ? Math.PI : 0)} speed={beached ? 0 : gale ? -1.1 : -3.65} travel={retreat ? 42 : 13} storm={gale}>
+            <Model build={beached ? beachedCraft : buildLandingCraft} position={[0, .55, 0]} rotation={[0, Math.PI, 0]} scale={1.08} roughness={.82} />
+            {crewed && <group position={[0, 1.36, 0]}>
                 <Soldiers spots={[[-.63, -2.2, 2.83], [.55, -1.6, 2.75], [-.55, -.69, 3.08], [.61, .43, -2.9], [-.52, 1.39, 2.95]]}
                     scale={.88} cloth="#657056" helmet="m1" />
             </group>}
             {!beached && <Wake position={[0, 1.35, 4.1]} length={24} width={11} />}
         </ShipMotion>
     );
+}
+
+/** The Channel in the June gale: warships in line, landing craft thrown about in front of them. */
+export function Channel1944() {
+    const reduced = useExperience(state => state.beatId).endsWith('-b');
+    const fleet: [number, number][] = reduced
+        ? [[-34, -52], [44, -96], [-120, -140]]
+        : [[-34, -52], [44, -96], [-120, -140], [118, -168], [-20, -190], [-210, -230]];
+    return (
+        <group>
+            <Mood top="#26343f" horizon="#6d7a83" />
+            <Sea z={-160} y={1} size={900} color="#22394a" rough />
+            {fleet.map(([x, z], i) => <Warship key={x} position={[x, -.2, z]} rotation={Math.PI * .46 + i * .04} length={58 + i % 3 * 14} storm />)}
+            <LandingCraft position={[-3, 1.1, 2]} rotation={.5} gale crewed />
+            <LandingCraft position={[-26, 1.1, -14]} rotation={.36} gale crewed />
+            {!reduced && <LandingCraft position={[22, 1.1, -24]} rotation={.62} gale crewed />}
+            <Rain center={[4, 0, 0]} span={90} />
+            <Rain center={[0, 0, -60]} span={160} />
+            <BarrageBalloon position={[-46, 40, -60]} />
+            <BarrageBalloon position={[66, 46, -110]} phase={2} />
+        </group>
+    );
+}
+
+/** Gun posts are cut into the slope: the floor sits at the lowest corner. */
+const dugIn = (x: number, z: number) => Math.min(...[[-6, 5], [6, 5], [0, 6], [-6, -3], [6, -3]].map(([a, b]) => coastHeight(x + a, z + b))) - .25;
+
+/** The evening of the landing: columns climb the draw past the captured guns while the beach fills up. */
+function BeachHeld() {
+    const climb = (x: number, z: number) => coastHeight(x, z);
+    return <>
+        <Column kind="m1" from={[22, 62]} to={[8, -118]} files={2} ranks={26} gap={2.2} abreast={1.8} metre={2.13} pace={1.05} tint="#7c8560" height={climb} />
+        <Column kind="m1" from={[-30, 66]} to={[-74, -96]} files={2} ranks={18} gap={2.4} abreast={1.8} metre={2.13} pace={.95} tint="#747c5a" height={climb} />
+        {([[2, -14, 2.9], [-6, -26, 3.05], [31, 9, 2.7]] as const).map(([x, z, turn]) => <TankProp key={x} position={[x, coastHeight(x, z), z]} rotation={turn} color="#5d6b3c" />)}
+        {([[38, -8, 2.8], [45, 6, 3.1], [-22, 14, -2.8], [-15, 27, 3]] as const).map(([x, z, turn]) => <Truck key={x} at={[x, coastHeight(x, z), z]} heading={turn} color="#5d6843" canvas="#76795a" />)}
+        <BarrageBalloon position={[-62, 44, 62]} />
+        <BarrageBalloon position={[34, 52, 84]} phase={2} />
+        <BarrageBalloon position={[96, 47, 70]} phase={4} />
+    </>;
 }
 
 export function Normandy1944() {
@@ -1073,9 +829,9 @@ export function Normandy1944() {
         : [[-21, 104], [12, 123], [-51, 116], [44, 124], [76, 139], [-86, 144]];
     return (
         <group>
-            <WeatherSky top={loss || delayed ? '#303d53' : '#566e7f'} haze={loss || delayed ? '#81858a' : '#aeb2a6'} warm={won ? '#dca66f' : '#bd9b80'} />
+            <Mood top={loss || delayed ? '#303d53' : '#566e7f'} horizon={loss || delayed ? '#81858a' : '#aeb2a6'} />
             <OmahaTerrain />
-            <Water z={642} y={.9} size={2500} depth={1180} color={delayed ? '#203e58' : '#156276'} shore rough={delayed} />
+            <Sea z={642} y={.9} size={2500} depth={1180} color={delayed ? '#203e58' : '#156276'} shore rough={delayed} />
             {fighting && <>
                 {[-63,-32,-4,18,40,66].map((x,i) => <group key={x} position={[x,0,76 + 4*Math.sin(x*.035) + 2*Math.sin(x*.087)]} scale={1.6}>
                     <LandingCraft position={[0,0,1]} rotation={i % 2 ? .11 : -.16} beached crewed={i % 2 === 0}/>
@@ -1094,23 +850,23 @@ export function Normandy1944() {
             <DetailMesh parts={stakes} shadows />
             {[-94, -46, 4, 48, 92].map((x, i) => {
                 const z = i === 2 ? -48 : -73 - (i % 2) * 8;
-                return <Bunker key={x} position={[x, coastHeight(x, z) - .3, z]} rotation={i % 2 ? -.2 : .16} size={i === 2 ? 1.5 : 1.9} damaged={won && i < 3} />;
+                return <Bunker key={x} position={[x, dugIn(x, z), z]} rotation={i % 2 ? -.2 : .16} size={i === 2 ? 1.5 : 1.9} damaged={won && i < 3} />;
             })}
             {reinforced && <>
-                <Bunker position={[-28, coastHeight(-28, -47), -47]} size={1.6} />
-                <Bunker position={[29, coastHeight(29, -48), -48]} size={1.6} rotation={-.31} />
+                <Bunker position={[-28, dugIn(-28, -47), -47]} size={1.6} />
+                <Bunker position={[29, dugIn(29, -48), -48]} size={1.6} rotation={-.31} />
                 <Sandbags from={[-27, -40]} to={[-10, -34]} rows={3} />
                 <Sandbags from={[25, -38]} to={[44, -43]} rows={3} />
             </>}
-            {defenses === 2 && <Bunker position={[9, coastHeight(9, -82) - .1, -82]} size={1.4} rotation={.24} />}
+            {defenses === 2 && <Bunker position={[9, dugIn(9, -82), -82]} size={1.4} rotation={.24} />}
             {delayed && <>
                 <TankProp position={[24, coastHeight(24, -51), -51]} helmet="stahlhelm" color="#5f655c" />
                 <TankProp position={[-34, coastHeight(-34, -62), -62]} helmet="stahlhelm" color="#5f655c" />
             </>}
-            <Woodland spots={trees} />
+            <Woodland spots={trees} summer />
             <ImpactScars coast seed={441} />
             {!loss && <Flag position={[16, coastHeight(16, won ? -55 : 58), won ? -55 : 58]} kind="us-1917" height={won ? 12 : 8} size={1.15} />}
-            {won && <Soldiers spots={[[8, -37, Math.PI], [11, -31, Math.PI], [14, -23, -2.8], [4, -28, 3.1]]} cloth="#68734e" />}
+            {won && <BeachHeld />}
             {loss && <Soldiers spots={[[-19, 61, .18], [-14, 58, -.3], [-10, 65, .35], [-21, 65, .17]]} cloth="#68734e" />}
             {loss ? <>
                 <Plume position={[-12, .5, 39]} height={30} width={1.2} />

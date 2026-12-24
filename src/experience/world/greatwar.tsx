@@ -1,8 +1,11 @@
 /* Great War sets and the scenery helpers also used by the WWII worlds. */
-import { useMemo, useRef } from 'react';
+import { useMemo, useState } from 'react';
 import * as THREE from 'three';
 import { mulberry32 } from './parts';
-import { WindowGrid, gableGeometry } from './colonial';
+import { Building } from './Building';
+import { buildBlocks, type Block } from './europe/houses';
+import type { House } from './houseKit';
+import { Houses } from './Houses';
 
 /** Instanced shell craters: dark mud bowls with raised rims. */
 export function Craters({ count, area, clear, seed = 7 }: { count: number; area: number; clear?: (x: number, z: number) => boolean; seed?: number }) {
@@ -68,76 +71,32 @@ export function BarbedWire({ z, length = 200 }: { z: number; length?: number }) 
     );
 }
 
-/** Habsburg-era city blocks: pastel stucco, red tile roofs, rows of windows. */
+/** City blocks all round, near enough to show windows, roofs and chimneys. */
 export function CityBlocks({ seed, count, inner, outer, clear, palette }: { seed: number; count: number; inner: number; outer: number; clear?: (x: number, z: number) => boolean; palette: string[] }) {
-    const bodyRef = useRef<THREE.InstancedMesh>(null);
-    const roofRef = useRef<THREE.InstancedMesh>(null);
-    const blocks = useMemo(() => {
-        const rand = mulberry32(seed);
-        const out: { x: number; z: number; w: number; h: number; d: number; rot: number; c: number }[] = [];
+    const [build] = useState(() => {
+        const rand = mulberry32(seed), out: Block[] = [];
         let guard = 0;
         while (out.length < count && guard++ < count * 30) {
-            const a = rand() * Math.PI * 2;
-            const r = inner + rand() * (outer - inner);
-            const x = Math.cos(a) * r;
-            const z = Math.sin(a) * r;
-            if (clear?.(x, z)) continue;
-            if (out.some((b) => Math.hypot(b.x - x, b.z - z) < 13)) continue;
-            out.push({ x, z, w: 10 + rand() * 6, h: 7 + rand() * 7, d: 9 + rand() * 4, rot: Math.round(rand() * 4) * (Math.PI / 2), c: rand() });
+            const a = rand() * Math.PI * 2, r = inner + rand() * (outer - inner), x = Math.cos(a) * r, z = Math.sin(a) * r;
+            if (clear?.(x, z) || out.some((b) => Math.hypot(b.x - x, b.z - z) < 21)) continue;
+            out.push({ x, z, w: 15 + rand() * 8, h: 13 + rand() * 9, d: 11 + rand() * 4, turn: Math.round(rand() * 4) * (Math.PI / 2), wall: palette[Math.floor(rand() * palette.length)], roof: ['#565c62', '#5f5a57', '#4f565c'][out.length % 3] });
         }
-        return out;
-    }, [seed, count, inner, outer, clear]);
-    const colors = useMemo(() => palette.map((c) => new THREE.Color(c)), [palette]);
-    const roofGeom = useMemo(() => gableGeometry(1, 0.38, 1), []);
-    const fill = () => {
-        const d = new THREE.Object3D();
-        blocks.forEach((b, i) => {
-            d.position.set(b.x, b.h / 2, b.z);
-            d.rotation.set(0, b.rot, 0);
-            d.scale.set(b.w, b.h, b.d);
-            d.updateMatrix();
-            bodyRef.current?.setMatrixAt(i, d.matrix);
-            bodyRef.current?.setColorAt(i, colors[Math.floor(b.c * colors.length)]);
-            d.position.set(b.x, b.h, b.z);
-            d.scale.set(b.w * 1.04, b.d * 1.0, b.d * 1.04);
-            d.updateMatrix();
-            roofRef.current?.setMatrixAt(i, d.matrix);
-        });
-        if (bodyRef.current) { bodyRef.current.instanceMatrix.needsUpdate = true; if (bodyRef.current.instanceColor) bodyRef.current.instanceColor.needsUpdate = true; }
-        if (roofRef.current) roofRef.current.instanceMatrix.needsUpdate = true;
-    };
-    return (
-        <group>
-            <instancedMesh ref={(m) => { bodyRef.current = m; fill(); }} args={[undefined, undefined, blocks.length]} castShadow receiveShadow>
-                <boxGeometry args={[1, 1, 1]} />
-                <meshStandardMaterial roughness={0.85} />
-            </instancedMesh>
-            <instancedMesh ref={(m) => { roofRef.current = m; fill(); }} args={[roofGeom, undefined, blocks.length]} castShadow>
-                <meshStandardMaterial color="#9a4a32" roughness={0.9} />
-            </instancedMesh>
-        </group>
-    );
+        return buildBlocks(out, 1.35, seed);
+    });
+    return <Building build={build} lit={.03} />;
 }
 
-/** A facade with windows, used for buildings the camera sees up close. */
-export function Facade({ position, rotation = 0, width, height, depth = 10, color, roof = '#9a4a32', rows, cols }: { position: [number, number, number]; rotation?: number; width: number; height: number; depth?: number; color: string; roof?: string; rows: number; cols: number }) {
-    const roofGeom = useMemo(() => gableGeometry(width + 0.6, 3, depth + 0.6), [width, depth]);
-    return (
-        <group position={position} rotation={[0, rotation, 0]}>
-            <mesh castShadow receiveShadow position={[0, height / 2, 0]}>
-                <boxGeometry args={[width, height, depth]} />
-                <meshStandardMaterial color={color} roughness={0.85} />
-            </mesh>
-            <mesh castShadow geometry={roofGeom} position={[0, height, 0]}>
-                <meshStandardMaterial color={roof} roughness={0.9} />
-            </mesh>
-            <mesh position={[0, 4, depth / 2 + 0.05]}>
-                <boxGeometry args={[width + 0.2, 0.4, 0.3]} />
-                <meshStandardMaterial color="#efe9da" roughness={0.7} />
-            </mesh>
-            <WindowGrid width={width - 2} rows={rows} cols={cols} y0={2.2} rowGap={3.4} z={depth / 2 + 0.02} />
-        </group>
-    );
+const FACADE_METRE = 1.35;
+
+/** A terrace of street houses filling a front of this size; `cols` counts the windows across. */
+export function Facade({ position, rotation = 0, width, height, depth = 10, color, roof = '#9a4a32', cols, tiled = false }: { position: [number, number, number]; rotation?: number; width: number; height: number; depth?: number; color: string; roof?: string; cols: number; tiled?: boolean }) {
+    const list = useMemo(() => {
+        const count = Math.max(1, Math.round(width / 17)), each = width / count;
+        return Array.from({ length: count }, (_, i): House => ({
+            at: [(i - (count - 1) / 2) * each, 0, 0], wide: each / FACADE_METRE, deep: depth / FACADE_METRE, floors: Math.max(1, Math.round((height / FACADE_METRE - 4.1) / 3.35)), wall: color, roof, pitched: tiled, balconies: i % 2 === 0, shutters: tiled ? '#5d6b58' : undefined, seed: i * 5 + cols,
+        }));
+    }, [width, height, depth, color, roof, cols, tiled]);
+    return <group position={position} rotation={[0, rotation, 0]}><Houses list={list} metre={FACADE_METRE} lit={.08} /></group>;
 }
 
 // ─── Sarajevo, 28 June 1914 ─────────────────────────────────────────────────

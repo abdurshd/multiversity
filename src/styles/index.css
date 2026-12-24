@@ -179,6 +179,27 @@ body {
 }
 
 .mv-experience .experience-exit { left: max(12px, env(safe-area-inset-left)); }
+.mv-experience .experience-corner {
+  position: absolute;
+  top: var(--mv-top);
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 52;
+  display: flex;
+  gap: 8px;
+}
+.mv-experience .experience-corner .experience-exit { position: static; }
+.mv-experience .experience-place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+}
+@media (max-width: 1100px) {
+  .mv-experience .experience-place { padding: 0; justify-content: center; }
+  .mv-experience .experience-place span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 .mv-experience .experience-sound { left: auto; right: max(12px, env(safe-area-inset-right)); width: 44px; }
 .mv-experience .experience-skip { right: max(64px, calc(env(safe-area-inset-right) + 52px)); }
 
@@ -597,12 +618,6 @@ body {
   .mv-experience .experience-ending.mv-ending { justify-content: center; padding-inline: 10px; }
   .mv-ending-dock { max-height: 52dvh; padding: 12px; }
   .mv-epilogue { max-height: 15dvh; }
-  .mv-experience .lenin-outcome .lenin-panel { max-height: 53dvh; }
-  .mv-experience .lenin-outcome .lenin-panel > .lenin-primary {
-    position: sticky;
-    bottom: 0;
-    z-index: 1;
-  }
 }
 
 .mv-experience .mv-character-name {
@@ -949,9 +964,7 @@ body {
 .mv-experience .mv-option-head small { line-height:1.2; }
 .mv-experience .mv-coach-map { bottom:74%; }
 .mv-experience .mv-interact-dock .mv-coach-walk { position:static; transform:none; }
-.mv-map-intro:has(.mv-coach) .mv-theater-legend { bottom:148px; }
 @media (max-width:760px) {
-  .mv-map-intro:has(.mv-coach) .mv-theater-legend { bottom:calc(100% - 58px); right:60px; font-size:11px; }
   .mv-experience .mv-coach-map { bottom:88%; }
 }
 @media (max-height:490px) {

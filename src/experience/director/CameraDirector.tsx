@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
-import { useStreetBeat } from '../walk/streets';
+import { closeness, useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
 import type { CameraShot, CastPlacement, Vec3 } from '../types';
 import { useTimurNavigation } from '../ui/timurNavigation';
@@ -47,7 +47,7 @@ const interiorBeats = new Set([
 const interiorEnvironments = new Set([
     'assembly-1825', 'smolny-1917', 'union-hall-1991', 'versailles', 'compiegne', 'southwick-1944', 'fords-theatre',
     'munich-court-1924', 'reich-office-1933', 'wolfsschanze-1944', 'white-house-1962',
-    'ai-control', 'ai-datacenter', 'covid-hospital', 'covid-depot',
+    'ai-control', 'ai-datacenter', 'covid-hospital', 'covid-ward', 'covid-depot',
 ]);
 
 function fitCast(position: THREE.Vector3, target: THREE.Vector3, cast: CastPlacement[], aspect: number, fov: number) {
@@ -81,6 +81,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const timur = chapter === 'timur-legacy';
     const opening = useExperience((s) => s.script?.beats[s.script.startBeat]);
     const previous = useExperience((s) => s.script?.beats[s.previousBeatId]);
+    const endingShot = useExperience((s) => s.ending?.camera);
     const narrationIndex = useExperience((s) => s.narrationIndex);
     const battleRunKey = useExperience((s) => s.battleRunKey);
     const command = useTimurNavigation((s) => s.command);
@@ -124,7 +125,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const interior = beat && (beat.kind === 'explore' || beat.kind === 'choice')
         && (interiorEnvironments.has(beat.environment) || interiorBeats.has(beat.id));
     const siege = field?.objective.terrain === 'wall' || beat?.kind === 'battle' && beat.environment === 'yorktown';
-    const directedEnding = beat?.kind === 'ending' && !beat.camera && (timur || chapter === 'korea-destiny');
+    const directedEnding = beat?.kind === 'ending' && !beat.camera && !endingShot && (timur || chapter === 'korea-destiny');
 
     const compiled = useMemo<CompiledShot[]>(() => {
         if (beat?.kind === 'cinematic') return compileShots(beat.shots, 50);
@@ -189,7 +190,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             if (directedEnding) return;
             const shot = previous?.kind === 'cinematic' ? previous.shots[previous.shots.length - 1]
                 : !framed.current && opening?.kind === 'cinematic' ? opening.shots[0] : undefined;
-            const authored = beat.camera ?? (shot && {
+            const authored = beat.camera ?? endingShot ?? (shot && {
                 position: shot.path[shot.path.length - 1],
                 target: shot.lookPath[shot.lookPath.length - 1],
                 fov: shot.fov,
@@ -200,7 +201,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             }
             const fov = authored?.fov ?? 50;
             camera.fov = portrait ? Math.max(fov, 64) : fov;
-            if (portrait && !beat.camera && previous && 'cast' in previous && previous.cast?.length) {
+            if (portrait && !beat.camera && !endingShot && previous && 'cast' in previous && previous.cast?.length) {
                 fitCast(camera.position, lookRef.current, previous.cast, size.width / size.height, camera.fov);
             }
             controlsRef.current?.target.copy(lookRef.current);
@@ -226,7 +227,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         const baseFov = compiled[0]?.fov ?? 50;
         camera.fov = overview && 'start' in overview ? (reduced ? overview.fov : overview.lens) : field ? fieldFov(aspect) : portrait ? Math.max(baseFov, 63) : baseFov;
         camera.updateProjectionMatrix();
-    }, [reduced, aspect, field, battleRunKey, beat, camera, compiled, directedEnding, opening, overview, portrait, previous, size.width, size.height]);
+    }, [reduced, aspect, field, battleRunKey, beat, endingShot, camera, compiled, directedEnding, opening, overview, portrait, previous, size.width, size.height]);
 
     useLayoutEffect(() => {
         clockRef.current = 0;
@@ -445,7 +446,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             enablePan={phase === 'battle'}
             enableDamping
             dampingFactor={0.08}
-            minDistance={freeWalk ? (landmark ? 3 : timur ? 10 : 16) : orbitLimit?.minDistance ?? (phase === 'battle' ? 13 : 8)}
+            minDistance={freeWalk ? (landmark ? 3 : timur ? 10 : 16 * closeness(beat.environment)) : orbitLimit?.minDistance ?? (phase === 'battle' ? 13 : 8)}
             maxDistance={freeWalk ? 70 : orbitLimit?.maxDistance ?? (phase === 'battle' ? 420 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0))}
             minAzimuthAngle={freeWalk ? -Infinity : orbitLimit?.minAzimuth ?? -Infinity}
             maxAzimuthAngle={freeWalk ? Infinity : orbitLimit?.maxAzimuth ?? Infinity}

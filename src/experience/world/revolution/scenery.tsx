@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { photographed } from '../../look/photo';
 import type { Vec3 } from '../../types';
+import { resting } from '../../people/casting';
+import { Crowd, type Member } from '../../people/Crowd';
 import { mulberry32 } from '../parts';
 import { gold, iron, oak, piece, trim, type Person, type Piece } from './sceneData';
 
@@ -68,18 +71,24 @@ export function Beam({ from, to, width, color }: { from: Vec3; to: Vec3; width: 
     );
 }
 
-type SurfaceStyle = 'cobbles' | 'limestone' | 'dirt' | 'water';
-const surfaces = new Map<string, THREE.CanvasTexture>();
+type SurfaceStyle = 'cobbles' | 'limestone' | 'dirt';
+const surfaces = new Map<string, THREE.Texture>();
+const PRINT = { cobbles: ['setts', '#85796a'], limestone: ['blocks', '#978b7b'], dirt: ['dirt', '#7f7466'] } as const;
 
 function surfaceTexture(style: SurfaceStyle, repeat: [number, number]) {
     const key = [style, ...repeat].join('/');
     const cached = surfaces.get(key);
     if (cached) return cached;
+    const photo = photographed(PRINT[style][0], PRINT[style][1], repeat);
+    if (photo) {
+        surfaces.set(key, photo);
+        return photo;
+    }
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 256;
     const ctx = canvas.getContext('2d')!;
     const random = mulberry32(112);
-    ctx.fillStyle = style === 'water' ? '#537b80' : '#7a7063';
+    ctx.fillStyle = '#7a7063';
     ctx.fillRect(0, 0, 256, 256);
     if (style === 'cobbles' || style === 'limestone') {
         const mortar = style === 'limestone' ? 2 : 3;
@@ -98,9 +107,9 @@ function surfaceTexture(style: SurfaceStyle, repeat: [number, number]) {
     for (let i = 0; i < 4200; i++) {
         const x = random() * 256;
         const y = random() * 256;
-        const long = style === 'water' ? 3 + random() * 30 : 1 + random() * 2;
+        const long = 1 + random() * 2;
         ctx.fillStyle = random() < 0.56 ? '#1e211f24' : '#efe4ca29';
-        ctx.fillRect(x, y, long, style === 'water' ? 0.55 : 1.3);
+        ctx.fillRect(x, y, long, 1.3);
     }
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
@@ -206,96 +215,16 @@ export function Standard({ at, colors, height = 8, turned = 0, royal = false }: 
     );
 }
 
-type Step = Piece & { heading: number; phase: number; tilt: number };
-
-function WalkingLegs({ steps }: { steps: Step[] }) {
-    const mesh = useRef<THREE.InstancedMesh>(null);
-    const transform = useMemo(() => new THREE.Object3D(), []);
-    useLayoutEffect(() => {
-        if (!mesh.current) return;
-        const color = new THREE.Color();
-        steps.forEach((step, i) => mesh.current?.setColorAt(i, color.set(step.color)));
-        if (mesh.current.instanceColor) mesh.current.instanceColor.needsUpdate = true;
-    }, [steps]);
-    useFrame(({ clock }) => {
-        const batch = mesh.current;
-        if (!batch) return;
-        steps.forEach(({ at, size, heading, phase, tilt }, i) => {
-            const stride = Math.sin(clock.elapsedTime * 7.3 + phase);
-            transform.position.set(
-                at[0] + Math.sin(heading) * stride * 0.24,
-                at[1] + Math.max(0, stride) * 0.12,
-                at[2] + Math.cos(heading) * stride * 0.24,
-            );
-            transform.rotation.set(0, heading, 0);
-            transform.rotateX(stride * tilt);
-            transform.scale.set(...size);
-            transform.updateMatrix();
-            batch.setMatrixAt(i, transform.matrix);
-        });
-        batch.instanceMatrix.needsUpdate = true;
-    });
-    return (
-        <instancedMesh ref={mesh} args={[geometries.block, undefined, steps.length]} frustumCulled={false}>
-            <meshStandardMaterial roughness={0.88} />
-        </instancedMesh>
-    );
-}
 
 export function People({ people, walking = false }: { people: Person[]; walking?: boolean }) {
-    const shapes = useMemo(() => {
-        const blocks: Piece[] = [];
-        const forms: Piece[] = [];
-        const steps: Step[] = [];
-        people.forEach(({ at, angle, coat, scale = 1, hat = 'bicorne', gesture }, i) => {
-            const random = mulberry32(i + 487);
-            const skin = ['#aa7557', '#cb9474', '#d3a788', '#a06c53'][i % 4];
-            const dark = ['#36333a', '#514439', '#3c4244'][i % 3];
-            const add = (to: Piece[], x: number, y: number, z: number, w: number, h: number, d: number, color: string, tilt = 0) => {
-                to.push(piece([
-                    at[0] + scale * (x * Math.cos(angle) + z * Math.sin(angle)),
-                    at[1] + scale * y,
-                    at[2] + scale * (z * Math.cos(angle) - x * Math.sin(angle)),
-                ], [w * scale, h * scale, d * scale], color, [0, angle, tilt]));
-            };
-            add(forms, 0, 1.62, 0, 0.68, 0.96, 0.43, coat);
-            add(forms, 0, 1.14, -0.06, hat === 'bonnet' ? 0.78 : 0.56, 0.74, 0.43, coat);
-            add(forms, 0, 2.2, 0, 0.37, 0.51, 0.39, skin);
-            add(forms,0,2.17,.19,.075,.119,.084,skin);
-            add(blocks,0,2.091,.188,.107,.016,.02,"#673827");
-            for(const sign of [-1,1]){add(forms,sign*.074,2.22,.182,.047,.027,.02,"#2b1d16");add(blocks,sign*.074,2.269,.177,.084,.02,.02,dark,sign*.18);}
-            add(forms,0,2.24,-.085,.414,.451,.319,dark);
-            add(blocks, 0, 1.85, 0.21, 0.17, 0.34, 0.06, '#dbcbb1');
-            for (const side of [-1, 1]) {
-                const legs: Piece[] = walking ? [] : blocks;
-                add(legs, side * 0.16, 0.54, side * 0.05, 0.21, 0.89, 0.25, dark);
-                add(legs, side * 0.16, 0.14, 0.15 + side * 0.05, 0.24, 0.22, 0.36, iron);
-                if (walking) {
-                    const phase = i * 1.4 + (side < 0 ? Math.PI : 0);
-                    steps.push({ ...legs[0], phase, heading: angle, tilt: 0.42 }, { ...legs[1], phase, heading: angle, tilt: 0.16 });
-                }
-                const lifted = side === 1 && Boolean(gesture);
-                const tilt = lifted ? gesture === 'raise' ? 0.49 : -0.93 : side * (0.09 + random() * 0.08);
-                add(forms, side * (lifted ? 0.53 : 0.34), lifted ? 1.87 : 1.52, lifted ? 0.13 : 0, 0.27, 0.68, 0.29, coat, tilt);
-                add(forms, side * (lifted ? 0.77 : 0.38), lifted ? 2.06 : 1.16, 0.11, 0.19, 0.23, 0.21, skin);
-            }
-            if (hat === 'bicorne') {
-                add(forms, 0, 2.47, 0, 0.72, 0.34, 0.36, iron, 0.08);
-                add(forms, 0.05, 2.46, 0.18, 0.12, 0.12, 0.065, '#a04e38');
-            } else {
-                add(forms, 0, 2.43, -0.04, 0.49, 0.36, 0.46, hat === 'bonnet' ? '#d1b892' : dark);
-            }
-            if (gesture === 'guard') add(blocks, 0.68, 1.5, 0.2, 0.1, 2.3, 0.12, oak, -0.18);
-        });
-        return { blocks, forms, steps };
-    }, [people, walking]);
-    return (
-        <>
-            <Batch pieces={shapes.blocks} />
-            <Batch pieces={shapes.forms} shape="oval" />
-            {shapes.steps.length > 0 && <WalkingLegs steps={shapes.steps} />}
-        </>
-    );
+    const members = people.map(({ at, angle, coat, scale = 1, hat = 'bicorne', gesture }, i): Member => {
+        const kind = gesture === 'guard' ? 'grenadier' : hat === 'bonnet' ? 'colonial-woman' : hat === 'cap' ? (i % 2 ? 'sansculotte' : 'colonial-worker') : 'colonial-man';
+        return {
+            kind, position: at, facing: angle, size: scale, tint: coat, phase: (i * 2.7) % 9,
+            clip: walking ? 'walk' : gesture === 'raise' && kind !== 'colonial-woman' ? 'cheer' : gesture === 'point' ? 'present' : resting(i + people.length, gesture === 'guard'),
+        };
+    });
+    return <Crowd members={members} metre={1.36} />;
 }
 
 export function Torch({ at, height = 3, power = 0 }: { at: Vec3; height?: number; power?: number }) {

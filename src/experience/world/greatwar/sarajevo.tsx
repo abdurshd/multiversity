@@ -6,8 +6,11 @@ import { useExperience } from '../../store';
 import type { Vec3 } from '../../types';
 import { Flag } from '../civilwar';
 import { Minaret, mulberry32 } from '../parts';
-import { gableGeometry } from '../colonial';
-import { Batch, Box, Grove, Surface, type Placement } from './scenery';
+import { Building } from '../Building';
+import { buildHillside } from '../europe/houses';
+import type { House } from '../houseKit';
+import { Houses } from '../Houses';
+import { Batch, Grove, Surface, type Placement } from './scenery';
 import { PeriodFigure } from './people';
 
 const carLocation: Vec3 = [-14, 0.15, -17];
@@ -148,8 +151,8 @@ export function Motorcar({ at, angle = 0, scale = 1, taxi = false, incident = fa
                         <meshStandardMaterial color="#352c25" roughness={0.7} />
                     </mesh>
                     <PeriodFigure at={[-0.35, 1.14, 0.11]} wardrobe="driver" coat="#434d4c" scale={0.83} />
-                    <PeriodFigure at={[-0.38, 1.13, -1.25]} wardrobe="archduke" pose={incident ? 'recoil' : 'lean'} gesture={incident ? -0.41 : 0.07} scale={0.96} />
-                    <PeriodFigure at={[0.43, 1.15, -1.26]} wardrobe="sophie" pose={incident ? 'recoil' : 'seated'} gesture={incident ? -0.33 : 0} scale={0.87} />
+                    <PeriodFigure at={[-0.38, 1.13, -1.25]} wardrobe="archduke" pose={incident ? 'recoil' : 'lean'} scale={0.96} />
+                    <PeriodFigure at={[0.43, 1.15, -1.26]} wardrobe="sophie" pose={incident ? 'recoil' : 'seated'} scale={0.87} />
                     <Flag position={[0.68, 1.18, 2.32]} kind="habsburg" height={0.78} size={0.25} />
                 </>
             )}
@@ -234,55 +237,17 @@ void main() {
     );
 }
 
-function QuayHouse({ at, width, height, color, roof, shop = false }: {
-    at: Vec3; width: number; height: number; color: string; roof: string; shop?: boolean;
-}) {
-    const gable = useMemo(() => gableGeometry(width + 1.0, 2.6, 11.7), [width]);
-    const trim = '#dfcdb2';
-    const front: Placement[] = [
-        { at: [0, 0.47, -5.58], size: [width, 0.94, 0.25], color: '#9a856d' },
-        { at: [0, 3.75, -5.64], size: [width, 0.26, 0.29], color: trim },
-        { at: [0, height - 0.24, -5.67], size: [width + 0.2, 0.37, 0.42], color: trim },
-    ];
-    const cols = Math.round(width / 3);
-    for (let level = shop ? 1 : 0; level < Math.round(height / 3); level++) {
-        for (let col = 0; col < cols; col++) {
-            const x = (col - (cols - 1) / 2) * width / cols;
-            const y = 2.1 + level * 3.1;
-            front.push(
-                { at: [x, y, -5.66], size: [1.85, 2.18, 0.18], color: trim },
-                { at: [x, y, -5.78], size: [1.38, 1.78, 0.11], color: ['#45575a', '#5f6660', '#536260'][(level + col) % 3] },
-                { at: [x, y, -5.86], size: [0.068, 1.78, 0.084], color: '#9d9278' },
-                { at: [x, y + 0.26, -5.86], size: [1.41, 0.07, 0.084], color: '#a79880' },
-                { at: [x, y - 1.02, -5.87], size: [2.03, 0.17, 0.4], color: '#e8d8bf' },
-            );
-        }
-    }
-    if (shop) {
-        front.push(
-            { at: [0, 1.76, -5.68], size: [width - 0.6, 3.25, 0.22], color: '#456560' },
-            { at: [0, 3.24, -5.89], size: [width - 0.9, 0.49, 0.09], color: '#304b46' },
-        );
-        for (let i = -3; i <= 3; i++) {
-            front.push(
-                { at: [i * 2.33, 1.63, -5.84], size: [1.96, 2.06, 0.12], color: i === 2 ? '#694d39' : '#92816b' },
-                { at: [i * 2.33, 1.99, -5.92], size: [1.78, 0.88, 0.09], color: i % 2 ? '#4c5b56' : '#5d6f68' },
-            );
-        }
-        for (let i = -13; i <= 13; i++) {
-            front.push({ at: [i * 0.57, 3.02, -6.56], size: [0.575, 0.1, 1.61], rotation: [-0.27, 0, 0], color: i % 2 ? '#b56b52' : '#e3ccaa' });
-            front.push({ at: [i * 0.57, 2.79, -7.33], size: [0.56, 0.31, 0.09], color: i % 2 ? '#ad674d' : '#dac09a' });
-        }
-    }
-    return (
-        <group position={at}>
-            <Box at={[0, height / 2, 0]} size={[width, height, 11]} color={color} shadow />
-            <mesh geometry={gable} position={[0, height, 0]} castShadow><meshStandardMaterial color={roof} roughness={0.92} /></mesh>
-            <Box at={[width * 0.23, height + 1.76, 0.35]} size={[0.76, 2.55, 0.86]} color="#a8795e" shadow />
-            <Batch items={front} shadow />
-        </group>
-    );
-}
+/** Houses along the quay and up the street from the bridge; the first one is Schiller's delicatessen. */
+const QUAY: House[] = [
+    { at: [-30, 0, -7], turn: Math.PI, wide: 14.6, deep: 8.46, floors: 2, wall: '#d0ac78', trim: '#e9dcc2', roof: '#95553f', shop: '#35564e', awning: '#a9553f', pitched: true, balconies: true, seed: 4 },
+    { at: [1.5, 0, -7], turn: Math.PI, wide: 14.6, deep: 8.46, floors: 2, wall: '#d6bda2', trim: '#ece0cb', roof: '#9b5a44', shutters: '#5c6f60', pitched: true, seed: 7 },
+    { at: [23, 0, -7], turn: Math.PI, wide: 15, deep: 8.46, floors: 2, wall: '#c9977c', trim: '#ead8c0', roof: '#854c3a', shop: '#5a3a2a', pitched: true, seed: 9 },
+    { at: [-52, 0, -7], turn: Math.PI, wide: 15.8, deep: 8.46, floors: 2, wall: '#aeb396', trim: '#e4dfc9', roof: '#87523f', balconies: true, pitched: true, seed: 12 },
+    { at: [-28, 0, 13], turn: Math.PI, wide: 10.8, deep: 8.46, floors: 2, wall: '#c8ab86', trim: '#e8dabf', roof: '#935846', shutters: '#6b5a45', pitched: true, seed: 15 },
+    { at: [2, 0, 15], turn: Math.PI, wide: 10.8, deep: 8.46, floors: 1, wall: '#cbbd9e', trim: '#ece2cc', roof: '#8f5646', shutters: '#50685f', pitched: true, seed: 18 },
+    { at: [44, 0, -7], turn: Math.PI, wide: 15, deep: 8.46, floors: 1, wall: '#d8c59c', trim: '#efe5cc', roof: '#8f523d', shutters: '#6d4c3d', pitched: true, seed: 21 },
+    { at: [-74, 0, -7], turn: Math.PI, wide: 15, deep: 8.46, floors: 1, wall: '#cfa58a', trim: '#ecdcc6', roof: '#95553f', shop: '#40523f', pitched: true, seed: 24 },
+];
 
 const crowd: { at: Vec3; coat: string; facing: number; scale: number }[] = [
     { at: [-20.8, 0.1, -17.2], coat: '#48585a', facing: 0.9, scale: 1.28 },
@@ -321,39 +286,8 @@ function StreetWitness({ person, index, incident, escape }: { person: typeof cro
     );
 }
 
-function HillsideTown() {
-    const rooftops = useMemo(() => {
-        const random = mulberry32(429);
-        const colors = ['#b3a590', '#bfaa91', '#b7b19d', '#b89988'];
-        const tiles = ['#936456', '#8c5c4e', '#a47765'];
-        const details: Placement[] = [];
-        for (let row = 0; row < 3; row++) {
-            for (let i = -7; i <= 8; i++) {
-                const x = i * (row === 0 ? 11.4 : 12.4) + random() * 5;
-                if (Math.abs(x + 14) < 13) continue;
-                const z = 28 + row * 15 + random() * 7.1;
-                const width = 4.2 + random() * 4.1;
-                const depth = 5.15 + random() * 3.8;
-                const height = 3.2 + random() * 4.6;
-                const base = Math.max(0, Math.hypot(x, z) - 140) * 0.093;
-                const roof = tiles[(i + row + tiles.length * 3) % tiles.length];
-                details.push({ at: [x, base + height / 2, z], size: [width, height, depth], color: colors[(i + row + colors.length * 3) % colors.length] });
-                for (const side of [-1, 1]) {
-                    details.push({ at: [x + side * width * 0.245, base + height + width * 0.11, z], size: [width * 0.59, 0.32, depth + 0.46], color: roof, rotation: [0, 0, -side * 0.4] });
-                }
-                details.push(
-                    { at: [x + width * 0.19, base + height + 1.61, z], size: [0.59, 1.55, 0.62], color: '#997563' },
-                    { at: [x, base + height + width * 0.24, z], size: [0.25, 0.32, depth + 0.51], color: roof },
-                );
-                for (const offset of [-0.26, 0, 0.26]) {
-                    details.push({ at: [x + offset * width, base + height * 0.70, z - depth * 0.51], size: [0.71, 0.98, 0.17], color: '#696b61' });
-                }
-            }
-        }
-        return details;
-    }, []);
-    return <Batch items={rooftops} shadow />;
-}
+/** The old town climbs both sides of the street from the bridge. */
+const HILLSIDE = buildHillside((x) => Math.abs(x + 14) < 13);
 
 const valleyTrees: Vec3[] = [[-68, 0, -29], [-76, 0, -25], [37, 0, -27], [44, 0, -24], [59, 0, -23], [-52, 0, 22], [-60, 0, 25], [39, 0, 19], [72, 0, 24]];
 
@@ -390,13 +324,8 @@ export function SarajevoStreet({visiting=false}:{visiting?:boolean}) {
             <Batch items={stonework} shadow />
             <LatinBridge />
             <Quay quiet={visiting||incident||escape}/>
-            <QuayHouse at={[-30, 0, -7]} width={19} height={10.5} color="#ccab7c" roof="#87503d" shop />
-            <QuayHouse at={[1.5, 0, -7]} width={19} height={12.1} color="#d2baa0" roof="#92503f" />
-            <QuayHouse at={[23, 0, -7]} width={19.5} height={10.1} color="#c69c85" roof="#7e4536" />
-            <QuayHouse at={[-52, 0, -7]} width={20.5} height={11.7} color="#aeb29a" roof="#7b4e3e" />
-            <QuayHouse at={[-28, 0, 13]} width={14} height={10.6} color="#bfa485" roof="#935846" />
-            <QuayHouse at={[2, 0, 15]} width={14} height={9.5} color="#c2b396" roof="#8f5646" />
-            <HillsideTown />
+            <Houses list={QUAY} metre={1.3} lit={.08} />
+            <Building build={HILLSIDE} lit={.05} />
             <Minaret position={[-27, 0, 32]} height={26} />
             <Minaret position={[42, 0, 50]} height={21} />
             <Grove positions={valleyTrees} style="linden" seed={72} />
