@@ -116,7 +116,6 @@ function buildArms() {
     }
     return join(out);
 }
-const WARDS: [number, number, number, number, number][] = [[0, 0, 60, 64, .08], [0, -30, 42, 34, .13]];
 
 export function Council3000() {
     const { id, ending } = useStage();
@@ -144,8 +143,6 @@ export function Council3000() {
             {[1.2, 8.8].map(y => <mesh key={y} position-y={y} rotation-x={Math.PI / 2}><torusGeometry args={[4.75, .09, 6, 6]} /><meshBasicMaterial color={dim ? '#5a2a3a' : '#ff8a7a'} toneMapped={false} /></mesh>)}
             <pointLight position={[0, 5, 0]} color="#ff7a6a" intensity={dim ? 20 : 90} distance={20} decay={1.7} />
         </group>
-        {/* light falls through the ring onto the floor */}
-        {!dim && WARDS.map(([x, z, r, h, o]) => <mesh key={r} position={[x, h, MIDDLE + z * .1]}><cylinderGeometry args={[r * .3, r * .52, h * 2, 48, 1, true]} /><meshBasicMaterial color="#b9a8ff" transparent opacity={o * .32} side={DoubleSide} depthWrite={false} blending={AdditiveBlending} /></mesh>)}
         {welcomed && <Flag position={[-8, 0, -22]} kind="earth" height={13} size={1.4} />}
         <pointLight position={[0, 40, 16]} intensity={dim ? 80 : 760} distance={110} decay={1.5} color="#e8dcff" />
         <pointLight position={[0, 26, -52]} intensity={dim ? 60 : 1500} distance={150} decay={1.4} color="#ffd3a0" />
