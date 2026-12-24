@@ -99,7 +99,7 @@ function Ride({ run, ready }: { run: Run; ready: boolean }) {
         if (ready && opening === 0) l.swing = 0;
         l.side += ((go.over ? smooth(go.rest, .3, 5) : 0) - l.side) * follow(1.6);
         const angle = l.turn + Math.PI + opening * 2.2 + l.side * .82, far = back * (1 - opening * .12 + l.side * .22 + (run.still ? 0 : pace * .1)), high = up * (1 - opening * .42 - l.side * .24);
-        const x = go.x + Math.sin(angle) * far, z = go.z + Math.cos(angle) * far;
+        const z = go.z + Math.cos(angle) * far, room = course.room ?? Infinity, x = MathUtils.clamp(go.x + Math.sin(angle) * far, track.x(z) - room, track.x(z) + room);
         l.up += (go.y - l.up) * follow(go.air ? 3 : 7);
         eye.set(x, Math.max(l.up + high, track.ground(x, z) + .75), z);
         const look = ahead * (1 - opening * .92) * (1 - l.side * .3);

@@ -208,7 +208,7 @@ function Goal() {
     const near = useMemo(() => street(track, 676, 10, 13, 13.4), [track]), far = useMemo(() => street(track, long - 34, 14, 12.4, 12.6).filter((_, i) => i !== 7 && i !== 9), [track, long]);
     const spots = useMemo(() => {
         const at = (z: number, off: number, extra: Partial<Spot> = {}): Spot => { const x = track.x(z) + off; return { x, y: track.ground(x, z), z, turn: Math.atan(track.turn(z)), ...extra }; };
-        const lanterns = [at(long + 7, 3.6), at(long + 13, 5.4), at(long + 24, 5), at(long - 12, -5.2), at(708, -4.7), at(726, 4.7)];
+        const lanterns = [at(long + 7, 3.6), at(long + 13, 5.4), at(long + 24, 5), at(long + 5, -6.2), at(708, -4.7), at(726, 4.7)];
         return { barriers: BARRIER_LIGHTS.map(([z, off]) => at(z, off)), fallen: [at(640, -3.4)], lanterns, flames: [...lanterns.map(l => ({ ...l, y: l.y + 1.69, z: l.z + .12, size: 1.1 })), ...BARRIER_LIGHTS.map(([z, off]) => { const b = at(z, off); return { ...b, x: b.x + 1.35, y: b.y + 1.12, z: b.z + .12 }; })] };
     }, [track, long]);
     const sentries = useMemo(() => ([[709, -4.2, Math.PI + .3, 'urge'], [712, -5, Math.PI, 'wait'], [729, 4.3, Math.PI - .3, 'wait']] as const).map(([z, off, facing, clip], i): Member => { const x = track.x(z) + off; return { kind: 'soldier-1914', position: [x, track.ground(x, z), z], facing: facing + Math.atan(track.turn(z)), clip, phase: i * 2, tint: BLUE[i] }; }), [track]);
@@ -227,7 +227,7 @@ function Goal() {
         <Crowd members={early} drive={show('early')} />
         <Crowd members={late} drive={show('late')} />
         <pointLight position={light(8, 3.4)} color="#ffb868" intensity={46} distance={34} decay={1.5} />
-        <pointLight position={light(18, 6)} color="#ffb868" intensity={40} distance={34} decay={1.5} />
+        <pointLight position={light(4.6, -5.6)} color="#ffb868" intensity={44} distance={34} decay={1.5} />
     </>;
 }
 
