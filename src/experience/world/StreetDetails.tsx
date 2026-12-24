@@ -138,7 +138,7 @@ export function StreetDetails({ place }: { place: EnvironmentId }) {
     if (!props.length) return null;
     return <>
         <InstancedBoxes items={props} shadow />
-        {!!lanes.length && <Crowd spots={lanes} scale={4.55} stroll={10} seed={place.length * 7}
+        {!!lanes.length && <Crowd spots={lanes} scale={place === 'paris-1789' ? 2.76 : 4.55} stroll={10} seed={place.length * 7}
             palette={place==='berlin-1948' ? ['#555e45','#6f7054','#7d8058'] :
                 ['#784133','#344e60','#957055','#304340','#595057','#b99a66']} />}
         <group ref={cloud}>

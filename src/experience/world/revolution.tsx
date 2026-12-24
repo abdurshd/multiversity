@@ -7,6 +7,9 @@ import type { CastPlacement, CharacterDef, Vec3 } from '../types';
 import { useExperience } from '../store';
 import { HeroCharacter } from './HeroCharacter';
 import { Air, Berline, Groves, MarengoLandscape, ValmyLandscape, VillageRoad } from './revolution/countryside';
+import { Convention, Orangery } from './revolution/Chambers';
+import { DirectorySalon, SALON_METRE } from './revolution/DirectorySalon';
+import { CHAMBER_METRE } from './revolution/hallKit';
 import { CoronationRegalia, Hall, Port, Scaffold, SquareArchitecture } from './revolution/interiors';
 import { BastilleDistrict, Frontage, ParisRoad, Roofscape } from './revolution/paris';
 import { Arch, Batch, People, Standard, Surface, Wall } from './revolution/scenery';
@@ -32,6 +35,9 @@ function useFrenchScene() {
     };
     return { beat: finalBeats[ending] ?? ending, index: 1 };
 }
+
+/** A named figure in a hall is as tall as the people round it. */
+const INDOORS = CHAMBER_METRE / 1.83;
 
 function Actor({ id, at, facing = 0, pose = 'idle', scale = 1.21, outfit }: {
     id: string; at: Vec3; facing?: number; pose?: CastPlacement['pose']; scale?: number; outfit?: CharacterDef['outfit'];
@@ -86,41 +92,27 @@ export function ParisTerror() {
     switch (beat) {
         case 'kings-trial':
             return (
-                <>
-                    <Hall style="assembly" />
-                    <Actor id="louis" at={[0, 0.08, -1.3]} facing={0.08} pose="think" outfit="statesman" />
-                    <Actor id="robespierre" at={[-3.2, 0.08, -3.55]} facing={0.66} pose="command" />
-                    <Actor id="danton" at={[3.2, 0.08, -3.55]} facing={-0.55} />
-                </>
+                <Convention bar>
+                    <Actor id="louis" at={[0, 0.08, 0.1]} facing={-0.3} pose="think" outfit="statesman" scale={INDOORS} />
+                    <Actor id="robespierre" at={[-2.1, 0.08, -8.2]} facing={0.25} pose="command" scale={INDOORS} />
+                    <Actor id="danton" at={[4.7, 0.08, -4.6]} facing={-0.75} scale={INDOORS} />
+                </Convention>
             );
         case 'thermidor-cinematic':
             return index === 0 ? (
-                <>
-                    <Hall style="assembly" arrest />
-                    <Actor id="robespierre" at={[0, 0.62, -4.22]} facing={0.34} pose="think" />
-                    <People people={[
-                        { at: [-1.85, 0.07, -3.25], angle: 0.72, coat: '#364763', gesture: 'guard' },
-                        { at: [1.89, 0.07, -3.15], angle: -0.72, coat: '#364763', gesture: 'guard' },
-                    ]} />
-                </>
+                <Convention uproar>
+                    <Actor id="robespierre" at={[0, 0.08, -4.5]} facing={0.3} pose="think" scale={INDOORS} />
+                </Convention>
             ) : (
-                <>
-                    <Hall style="directory" />
-                    <People people={Array.from({ length: 5 }, (_, i) =>
-                        ({ at: [-2.4 + i * 1.2, 0.07, -4.8] as Vec3, angle: 0.05, coat: '#644c4c', hat: 'bicorne' as const })
-                    )} />
-                </>
+                <DirectorySalon>
+                    <Actor id="napoleon" at={[4.6, 0.2, 0.6]} facing={-0.7} pose="think" scale={SALON_METRE / 1.83} />
+                </DirectorySalon>
             );
         case 'brumaire-choice':
             return (
-                <>
-                    <Hall style="orangery" />
-                    <Actor id="napoleon" at={[-0.5, 0.08, 0]} facing={0.37} pose="command" scale={1.37} />
-                    <People people={[
-                        { at: [-3.5, 0.08, -2.2], angle: 1.02, coat: '#76463d', gesture: 'point' },
-                        { at: [3.05, 0.08, -2.3], angle: -1.12, coat: '#655044', gesture: 'raise' },
-                    ]} />
-                </>
+                <Orangery>
+                    <Actor id="napoleon" at={[-0.3, 0.08, 0.2]} facing={0.3} pose="command" scale={INDOORS} />
+                </Orangery>
             );
         case 'directory-cinematic':
             return <FailedCoup departure={index > 0} />;
@@ -184,14 +176,10 @@ function FailedCoup({ departure }: { departure: boolean }) {
     });
     return (
         <>
-            <Hall style="orangery" refusal />
+            <Orangery calm={departure} />
             <group ref={actor} key={String(departure)}>
-                <Actor id="napoleon" at={[0, 0.07, departure ? -1.1 : 1.1]} facing={departure ? Math.PI - 0.32 : 0.47} pose={departure ? 'idle' : 'think'} />
+                <Actor id="napoleon" at={[0, 0.07, departure ? -1.1 : 0.5]} facing={departure ? Math.PI - 0.32 : 0.47} pose={departure ? 'idle' : 'think'} scale={INDOORS} />
             </group>
-            <People people={[
-                { at: [-2.35, 0.07, -1.05], angle: 1.2, coat: '#76463d', gesture: 'point' },
-                { at: [2.75, 0.07, -0.8], angle: -1.2, coat: '#655044', gesture: 'raise' },
-            ]} />
         </>
     );
 }

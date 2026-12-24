@@ -3,13 +3,14 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
 import type { Vec3 } from '../../types';
-import { Sea } from '../../look/Sea';
 import { mulberry32 } from '../parts';
 import { useExperience } from '../../store';
 import { Building } from '../Building';
+import { Model } from '../Model';
+import { BASTILLE_STONE, buildBarricade, buildBastille, buildLanterns, buildStreetGoods, RAMPART } from './bastille';
 import { buildBlocks, PARIS_METRE, STREETS, type Block as Plot } from '../europe/houses';
-import { Arch, Batch, Beam, Block, People, Standard, Surface, Torch, Wall } from './scenery';
-import { bourbon, crowd, gold, iron, oak, piece, stone, tricolor, trim } from './sceneData';
+import { Batch, Beam, People, Standard, Surface, Torch } from './scenery';
+import { bourbon, crowd, gold, iron, oak, piece, tricolor, type Person } from './sceneData';
 
 export function Frontage({ village = false, plaza = false, distant = false }: {
     village?: boolean; plaza?: boolean; distant?: boolean;
@@ -36,63 +37,20 @@ export function ParisRoad({ wide = false }: { wide?: boolean }) {
     return (
         <>
             <Surface at={[0, 0.019, -36]} size={[wide ? 236 : 171, 178]} color="#a49886" style="dirt" repeat={[17, 17]} />
-            <Surface at={[0, 0.046, -34]} size={[width, 186]} color="#ac9b89" style="cobbles" repeat={[wide ? 14 : 7, 17]} />
-            <Surface at={[0, 0.061, -34]} size={[11, 184]} color="#978979" style="cobbles" repeat={[1, 17]} />
+            <Surface at={[0, 0.046, -34]} size={[width, 186]} color="#ac9b89" style="cobbles" repeat={[wide ? 34 : 15, wide ? 44 : 43]} />
+            {/* the gutter down the middle of an old street */}
+            <Surface at={[0, 0.061, -34]} size={[1.5, 184]} color="#8b7f6e" style="limestone" repeat={[1, 60]} />
+            <Surface at={[0, 0.066, -34]} size={[0.5, 184]} color="#4d4a41" style="cobbles" repeat={[0.12, 43]} wet />
             <Batch pieces={[-1, 1].flatMap((side) => [
                 piece([side * (width / 2 - 3), 0.1, -28], [5, 0.2, 168], '#a39584'),
                 piece([side * (width / 2 - 5.65), 0.17, -28], [0.44, 0.3, 168], '#b7a78e'),
-                piece([side * 6, 0.063, -34], [0.24, 0.03, 182], '#706257'),
             ])} />
         </>
     );
 }
 
-function BastilleTowers({ occupied }: { occupied: boolean }) {
-    const groups = useMemo(() => {
-        const rounds: ReturnType<typeof piece>[] = [];
-        const blocks: typeof rounds = [];
-        const rand = mulberry32(75);
-        for (const z of [-9, 9]) {
-            for (const [index, x] of [-22, -8.3, 8.3, 22].entries()) {
-                const h = 23.4 + index % 2;
-                const diameter = 8.9;
-                rounds.push(piece([x, h / 2, z], [diameter, h, diameter], '#918271'));
-                for (let j = 0; j < 14; j++) {
-                    const shade = ['#857765', '#a2937e', '#968672', '#9d8d78'][Math.floor(rand() * 4)];
-                    rounds.push(piece([x, j * 1.62 + 0.85, z], [diameter + 0.07, 1.5, diameter + 0.07], shade));
-                }
-                rounds.push(piece([x, h - 0.35, z], [10.1, 1.17, 10.1], stone));
-                rounds.push(piece([x, 0.7, z], [10.35, 1.5, 10.35], '#655c50'));
-                for (let i = 0; i < 12; i++) {
-                    const a = i * Math.PI / 6;
-                    blocks.push(piece([x + Math.cos(a) * 4.65, h + 0.63, z + Math.sin(a) * 4.65], [1.4, 1.23, 0.95], trim, [0, Math.PI / 2 - a, 0]));
-                    blocks.push(piece([x + Math.cos(a) * 4.49, h - 1.21, z + Math.sin(a) * 4.49], [0.63, 0.85, 0.64], '#776a59', [0, Math.PI / 2 - a, 0]));
-                }
-                for (const y of [6.5, 12.6, 18.8]) {
-                    blocks.push(piece([x, y, z + 4.49], [0.52, 1.62, 0.17], '#373331'));
-                    blocks.push(piece([x, y - 0.87, z + 4.55], [0.84, 0.2, 0.31], '#b6a386'));
-                }
-            }
-        }
-        for (let i = 0; i < 15; i++) blocks.push(piece([-22 + i * 3.2, 20, 9], [1.75, 1.4, 1.05], stone));
-        return { rounds, blocks };
-    }, []);
-    return (
-        <>
-            <Wall at={[0, 9.7, -9]} size={[46, 19.4, 1.9]} color="#bbb1a0" courses={[5, 2]} />
-            <Wall at={[-11.6, 9.7, 9]} size={[17, 19.4, 2.4]} color="#b0a698" />
-            <Wall at={[11.6, 9.7, 9]} size={[17, 19.4, 2.4]} color="#b0a698" />
-            <Wall at={[0, 13.8, 9]} size={[8, 11.2, 2.4]} color="#b6ab97" />
-            <Wall at={[-23, 9.7, 0]} size={[1.9, 19.4, 18]} color="#a09582" />
-            <Wall at={[23, 9.7, 0]} size={[1.9, 19.4, 18]} color="#a09582" />
-            <Batch shape="round" pieces={groups.rounds} shadows />
-            <Batch pieces={groups.blocks} shadows />
-            {occupied && <People people={[-22, -8.3, 8.3, 22].flatMap((x) =>
-                [-1.8, 0, 1.8].map((offset) => ({ at: [x + offset, 23.8, 11.8], angle: 0, coat: '#e3d5b9', gesture: 'guard' }))
-            )} />}
-        </>
-    );
-}
+/** The garrison on the battlements. */
+const GARRISON: Person[] = [-22, -8.3, 8.3, 22].flatMap((x) => [-1.9, 0, 1.9].map((offset): Person => ({ at: [x + offset, RAMPART, 11.6], angle: 0, coat: '#e3d5b9', gesture: 'guard' })));
 
 function Bridge({ state }: { state: 'closed' | 'open' | 'battle' }) {
     const deck = useRef<Group>(null);
@@ -136,21 +94,18 @@ function Bastille({ beat }: { beat: string }) {
     const battle = beat === 'bastille-battle';
     return (
         <group position={[0, 0, battle ? -98 : -57]}>
-            <BastilleTowers occupied={!surrendered} />
+            <Building build={buildBastille} courses={BASTILLE_STONE} />
+            {!surrendered && <People people={GARRISON} />}
             <group position={[0, 0, 10.47]}>
-                <Arch radius={3.25} spring={4.65} width={0.84} depth={0.68} />
-                <Batch pieces={[-3.61, 3.61].map((x) => piece([x, 2.33, 0], [0.8, 4.65, 0.66], trim))} />
-                <Block at={[0, 3.52, -1.1]} size={[6.75, 7.4, 0.14]} color="#2c2727" />
                 <Bridge state={surrendered ? 'open' : battle ? 'battle' : 'closed'} />
             </group>
-            <Sea y={0.073} z={15} size={62} depth={11.7} color="#4c625c" calm />
-            <Batch pieces={[
-                piece([0, 0.27, 21.03], [62, 0.47, 0.68], '#746858'),
-                piece([0, 0.19, 9.03], [62, 0.32, 0.52], '#625b50'),
-                piece([-31, 0.26, 15], [0.68, 0.47, 12], '#746858'),
-                piece([31, 0.26, 15], [0.68, 0.47, 12], '#746858'),
-            ]} />
-            <Standard at={[defeat ? -20 : -8.3, 24.8, 8]} height={8} colors={surrendered ? ['#eee9d7'] : bourbon} royal={!surrendered} />
+            {/* the ditch: still, dark water between its two walls */}
+            <mesh rotation-x={-Math.PI / 2} position={[0, 0.09, 15]} receiveShadow>
+                <planeGeometry args={[61.5, 11.7]} />
+                <meshStandardMaterial color="#2c352b" roughness={0.12} metalness={0.05} userData-grain="none" />
+            </mesh>
+            {surrendered && <pointLight position={[0, 5, 2]} color="#ffcf90" intensity={60} distance={18} />}
+            <Standard at={[defeat ? -22 : -8.3, RAMPART, 8]} height={8} colors={surrendered ? ['#eee9d7'] : bourbon} royal={!surrendered} />
             {surrendered && (
                 <>
                     <People people={[-5, -3.2, 3.2, 5].map((x) => ({ at: [x, 0.1, 22.7], angle: x > 0 ? -0.4 : 0.4, coat: '#d7c9ad' }))} />
@@ -204,23 +159,22 @@ export function CannonProp({ at, turn = 0 }: { at: Vec3; turn?: number }) {
     );
 }
 
+const leftHeap = () => buildBarricade(-1), rightHeap = () => buildBarricade(1);
+
 function Barricade({ scattered = false }: { scattered?: boolean }) {
     return (
-        <group position={[0, 0, -17]}>
-            <Cart at={[-6.2, scattered ? 1.2 : 0, 0]} turn={1.4} tipped={scattered} />
-            <Cart at={[6.5, 0, -0.2]} turn={-1.2} />
-            <Batch pieces={[-10, -8.5, -3.8, 4.1, 9, 10.3].flatMap((x, i) => [
-                piece([x, 0.65, i % 2 - 0.5], [1.2, 1.26, 1.17], i % 2 ? '#997252' : '#795c43'),
-                piece([x, 0.71, i % 2 + 0.11], [1.58, 0.18, 0.08], '#ae8863', [0, 0, i % 2 ? 0.66 : -0.66]),
-            ])} />
-            <Batch shape="round" pieces={[-9.4, -4.1, 5.1, 9.6].flatMap((x, i) => [
-                piece([x, 0.7, 1.3 - i % 2], [1, 1.4, 1], '#8b6746'),
-                ...[0.32, 1.08].map((y) => piece([x, y, 1.3 - i % 2], [1.04, 0.15, 1.04], iron)),
-            ])} />
-            <CannonProp at={[0, 0.08, 2.15]} turn={-0.09} />
+        <group position={[0, 0.06, -17]}>
+            <Cart at={[-9.6, scattered ? 1.2 : 0, 0.4]} turn={1.4} tipped={scattered} />
+            <Cart at={[10.4, 0, -0.2]} turn={-1.2} />
+            <Model build={leftHeap} roughness={0.8} metalness={0} grain="none" />
+            <Model build={rightHeap} roughness={0.8} metalness={0} grain="none" />
+            <CannonProp at={[0, 0.02, 2.15]} turn={-0.09} />
+            <Standard at={[-5.2, 0.6, -0.4]} colors={tricolor} height={6.4} turned={0.25} />
         </group>
     );
 }
+
+const lanterns = () => buildLanterns(21, [{ z: 21, y: 10.4 }, { z: 1.5, y: 11.2 }, { z: -21, y: 10.6 }]);
 
 function Market() {
     return (
@@ -276,6 +230,8 @@ export function BastilleDistrict({ beat }: { beat: string }) {
             <Bastille beat={beat} />
             {!battle && <RueDuPain market={['intro','explore-paris'].includes(beat)}/>}
             {!battle && <Barricade scattered={defeat || surrender} />}
+            {!battle && <Model build={buildStreetGoods} scale={PARIS_METRE} position={[0, 0.02, 0]} roughness={0.85} metalness={0} grain="none" />}
+            {!battle && <Model build={lanterns} roughness={0.6} metalness={0} grain="none" both />}
             {['intro', 'explore-paris'].includes(beat) && <Market />}
             {defeat ? (
                 <>
