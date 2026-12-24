@@ -853,7 +853,8 @@
       "middle": "You are hearing a copy of me. Is the well on our old map still there?",
       "safe": "Someone added my granddaughter’s map. The well is a garden now.",
       "cost": "The map survives. To hear my family’s voices you need permission.",
-      "loss": "This is the last recording. There is nobody left to answer."
+      "loss": "This is the last recording. There is nobody left to answer.",
+      "council-choice": "My voice has travelled longer than any of us lived. It still asks about the well."
     },
     "notes": {
       "unify": "Register · Camps have no seats yet.",

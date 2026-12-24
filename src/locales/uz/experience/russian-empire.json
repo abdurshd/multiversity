@@ -651,7 +651,10 @@
       "middle": "Qishloqqa bir nusxa olib keldim.",
       "safe": "Otam nizomni ovoz chiqarib oʻqidi. Bu safar qishloq vakil yubora oldi.",
       "cost": "Maydon tinch. Otamga hamon ruxsatnoma kerak.",
-      "loss": "Arizam qor ostida qoldi. Uyga quruq qoʻl bilan qaytyapman."
+      "loss": "Arizam qor ostida qoldi. Uyga quruq qoʻl bilan qaytyapman.",
+      "note-choice": "Bu xatni kechasi toʻrt marta koʻchirdim. Unda qishlogʻim haqida bir ogʻiz ham gap yoʻq.",
+      "pistol-choice": "General askarlar bilan oʻz oʻgʻillaridek gaplashyapti. Baʼzilari yigʻlab turibdi.",
+      "dusk-choice": "Siyohim muzlab qoldi. Sobor quruvchilari podshoning otliqlariga oʻtin otishyapti."
     },
     "notes": {
       "charter": "Ariza · Qishloqqa ozodlik vaʼdasi ham, ovoz huquqi ham kerak.",

@@ -509,7 +509,10 @@
       "cost": "I spend my wages on permits to visit her.",
       "loss": "The last delivery never crossed. Mother closed the shop.",
       "night-choice": "I came to look, and then someone handed me a brick. My hands are cold, but I am staying.",
-      "morning-choice": "They let us walk home. Nobody on the trolleybus said a word."
+      "morning-choice": "They let us walk home. Nobody on the trolleybus said a word.",
+      "distribution": "Flour in Moscow, coal in Donetsk. On paper both have already been delivered.",
+      "settlement": "The stamps show three countries now. My wagon still runs on one railway.",
+      "safety": "They sent me home early tonight. Nobody will say what the next train is carrying."
     },
     "notes": {
       "stand": "Umbrella · There is room for two more under it.",

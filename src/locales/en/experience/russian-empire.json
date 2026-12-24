@@ -651,7 +651,10 @@
       "middle": "I have brought a copy for the village.",
       "safe": "Father read the charter aloud. This time the village could send a delegate.",
       "cost": "The square is quiet. Father still needs a pass.",
-      "loss": "My petition is under the snow. I go home empty-handed."
+      "loss": "My petition is under the snow. I go home empty-handed.",
+      "note-choice": "I copied this note four times tonight. It does not say one word about my village.",
+      "pistol-choice": "The general talks to the men as if they were his sons. Some of them are crying.",
+      "dusk-choice": "My ink has frozen. The builders at the cathedral are throwing firewood at the Tsar’s horsemen."
     },
     "notes": {
       "charter": "Petition · The village needs a voice as well as a promise of freedom.",

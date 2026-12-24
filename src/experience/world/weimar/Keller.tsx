@@ -1,6 +1,6 @@
 /* The Bürgerbräukeller, autumn 1939: the hall after midnight, when only a carpenter and a watchman are in it; the same hall on the
    evening of 8 November; and what the blast left of it. No signs of the party are shown. Laid out in metres, the stand at -z. */
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { type Group, Object3D, type PointLight, type SpotLight, type Sprite } from 'three';
 import { Crowd, type Member } from '../../people/Crowd';
@@ -8,6 +8,7 @@ import { Notable } from '../../people/Figures';
 import type { Vec3 } from '../../types';
 import { useDone } from '../../walk/deeds';
 import { walker } from '../../walk/walkState';
+import { Explosion } from '../Explosion';
 import { planks } from '../floors';
 import type { Placement } from '../greatwar/scenery';
 import { Many, type Spot } from '../helix/Many';
@@ -23,7 +24,7 @@ const M = 4.5, WIDE = 12, HIGH = 7.6, BACK = -13, FRONT = 17, EDGE = -8.6, FLOOR
 type Hour = 'night' | 'evening' | 'ruin';
 function useHour(): { hour: Hour; id: string; line: number; early: boolean } {
     const { id, line, ending } = useStage(), early = id === 'elser-nine' || ending === 'carpenter';
-    const hour = ending || (id === 'elser-blast' || id === 'elser-nine') && line > 1 ? 'ruin' : id === 'elser-blast' || id === 'elser-nine' || id === 'elser-gone' ? 'evening' : 'night';
+    const hour = ending ? 'ruin' : id === 'elser-blast' || id === 'elser-nine' || id === 'elser-gone' ? 'evening' : 'night';
     return { hour, id, line, early };
 }
 
@@ -144,8 +145,8 @@ const HELPERS: Member[] = [
     { kind: 'cap-worker', position: [-3.6, 0, -2.6], facing: 2.8, clip: 'crouch', phase: 1 }, { kind: 'coat-man', position: [2.9, 0, -2.2], facing: 3.4, clip: 'look', phase: 4, tint: '#5c5a55' }, { kind: 'cap-man', position: [4.1, 0, -2.8], facing: 3.8, clip: 'wait', phase: 2, tint: '#6b6457' }, { kind: 'coat-woman', position: [-6.2, 0, .2], facing: 2.5, clip: 'breathe', phase: 3, tint: '#8a8478' },
 ];
 
-export function Keller() {
-    const { hour, id, early } = useHour(), night = hour === 'night', ruin = hour === 'ruin', evening = hour === 'evening';
+function Hall({ hour, id, early }: { hour: Hour; id: string; early: boolean }) {
+    const night = hour === 'night', ruin = hour === 'ruin', evening = hour === 'evening';
     const items = useMemo(() => shell(ruin), [ruin]), rubble = useMemo(wreck, []);
     const floor = useMemo(() => { const { map, bump, span } = planks('#6f4c30'), m = map.clone(), n = bump.clone(); for (const t of [m, n]) t.repeat.set(WIDE * 2 * M / span, 30 * M / span); return { m, n }; }, []);
     useEffect(() => () => { floor.m.dispose(); floor.n.dispose(); }, [floor]);
@@ -178,15 +179,32 @@ export function Keller() {
             {id === 'elser-empty' && <><pointLight position={[-2.6 * M, 2.6 * M, -3.4 * M]} color="#ffcb8a" intensity={150} distance={60} decay={1.4} /><Moon z={-6} i={0} /></>}
             <hemisphereLight args={['#8ba4d4', '#382a1e', working ? .5 : 1.15]} />
         </>}
-        {evening && <>
-            {[[-6, 0], [6, 0], [0, 7.5]].map(([x, z]) => <pointLight key={x} position={[x * M, 5.6 * M, z * M]} color="#ffd59a" intensity={620} distance={92} decay={1.45} />)}
-            <pointLight position={[0, 3.4 * M, -5.4 * M]} color="#ffdcae" intensity={210} distance={40} decay={1.5} /><hemisphereLight args={['#ffe2b8', '#5a3f2a', .55]} />
-        </>}
-        {ruin && <>
-            <pointLight position={[-5 * M, 3.4 * M, -2 * M]} color="#ffd8a0" intensity={420} distance={70} decay={1.5} /><pointLight position={[5 * M, 6 * M, -10 * M]} color="#9fb6e0" intensity={360} distance={70} decay={1.5} />
-            <hemisphereLight args={['#a7b2c4', '#463a2e', .55]} />
-        </>}
     </group>;
+}
+
+const PILLAR: Vec3 = [0, 1.7 * M, EDGE * M], LOW: Vec3 = [-WIDE * M + .5, 0, BACK * M + .5], TALL: Vec3 = [WIDE * M - .5, HIGH * M, 11 * M], QUIET = 1.2;
+const PLASTER = ['#8d8377', '#b9ad98', '#7b4836', '#4a3020', '#a3947c'];
+
+export function Keller() {
+    const { hour, id, line, early } = useHour(), due = (id === 'elser-blast' || id === 'elser-nine') && line > 1;
+    const [struck, strike] = useState(false), born = useRef<number | null>(null), over = hour === 'ruin' || due && struck, lit = hour === 'evening' && !over;
+    useFrame(({ clock }) => {
+        if (!due) { born.current = null; if (struck) strike(false); return; }
+        born.current ??= clock.elapsedTime;
+        if (!struck && clock.elapsedTime - born.current > QUIET + .05) strike(true);
+    });
+    // both halls stand ready from the evening on, and so do their lamps, so that nothing has to be built in the moment of the flash
+    return <>
+        {hour !== 'ruin' && <group visible={!over}><Hall hour={hour} id={id} early={early} /></group>}
+        {hour !== 'night' && <group visible={over}><Hall hour="ruin" id={id} early={early} /></group>}
+        {due && <Explosion at={PILLAR} low={LOW} high={TALL} metre={M} wait={QUIET} puffs={140} splinters={230} papers={26} wood={PLASTER} tone="#b9ab94" shade="#574c40" seed={39} />}
+        {hour !== 'night' && <>
+            {[[-6, 0], [6, 0], [0, 7.5]].map(([x, z]) => <pointLight key={x} position={[x * M, 5.6 * M, z * M]} color="#ffd59a" intensity={lit ? 620 : 0} distance={92} decay={1.45} />)}
+            <pointLight position={[0, 3.4 * M, -5.4 * M]} color="#ffdcae" intensity={lit ? 210 : 0} distance={40} decay={1.5} />
+            <pointLight position={[-5 * M, 3.4 * M, -2 * M]} color="#ffd8a0" intensity={lit ? 0 : 420} distance={70} decay={1.5} /><pointLight position={[5 * M, 6 * M, -10 * M]} color="#9fb6e0" intensity={lit ? 0 : 360} distance={70} decay={1.5} />
+            <hemisphereLight color={lit ? '#ffe2b8' : '#a7b2c4'} groundColor={lit ? '#5a3f2a' : '#463a2e'} intensity={.55} />
+        </>}
+    </>;
 }
 
 /** Moonlight through one window: a pale beam on the floor. */

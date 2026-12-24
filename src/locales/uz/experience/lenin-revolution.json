@@ -319,7 +319,9 @@
       "middle": "Kim imzo qoʻyganini bilaman. Gazetaga aytaymi?",
       "safe": "Daftarni singlim oʻzi tekshirdi. Donni keyingi bekatdan topdik.",
       "cost": "Non keldi. Qolganini soʻraganim uchun meni smenadan olishdi.",
-      "loss": "Daftarni olib ketishdi. Singlim qishloqqa qaytib ketdi."
+      "loss": "Daftarni olib ketishdi. Singlim qishloqqa qaytib ketdi.",
+      "party-rights": "Onam shu majlisga ovoz berish uchun ikki soat piyoda yurdi. Oʻqishni bilmaydi, qaysi roʻyxat kimniki ekanini men aytib berdim.",
+      "election-rights": "Bekatda garov oʻynashyapti: avval non keladimi yoki saylovmi? Men ikkalasini ham xohlayman."
     },
     "notes": {
       "ledger": "Yuk xati · Ikki vagonning tilxati yoʻq.",

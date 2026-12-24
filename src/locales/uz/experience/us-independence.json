@@ -822,7 +822,8 @@
       "middle": "Qogʻoz ikki baravar qimmatlashdi. Bedarak ketganlar ismini sahifa chetiga bosyapman.",
       "safe": "Endi matbaa oʻgʻlimning qoʻlida. Otam hamon bizga eʼtiroz yozadi. Biz xatlarini bosamiz.",
       "cost": "Yana gazeta chiqara olaman. Lekin yangi tartib tufayli ikkinchi dastgohimni sotdim.",
-      "loss": "Harflarimni olib ketishdi. Otam bir varaqni kamzuliga yashirib qoldi."
+      "loss": "Harflarimni olib ketishdi. Otam bir varaqni kamzuliga yashirib qoldi.",
+      "convention-choice": "Qogʻoz pulimiz oʻzi bosilgan qogʻozdan ham arzon. Har bir shtat oʻzinikini chiqarmoqchi."
     },
     "notes": {
       "declare": "Ariza · Mustaqil davlat bitim tuza oladi.",

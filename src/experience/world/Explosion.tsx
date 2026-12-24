@@ -25,7 +25,7 @@ const VERTEX = /* glsl */ `
         float size = metre * (.5 + out1 * (1.7 + seed.y * 1.5) + min(t, 9.) * .09);
         vec4 eye = modelViewMatrix * vec4(inside, 1.);
         // a puff in front of the lens would hide everything
-        vLife = smoothstep(0., .05, t) * mix(1., .13, smoothstep(.5, 8., t)) * smoothstep(1.2 * metre, 3.4 * metre, -eye.z);
+        vLife = smoothstep(0., .05, t) * mix(1., .13, smoothstep(.5, 6.5, t)) * smoothstep(1.2 * metre, 3.4 * metre, -eye.z);
         vHot = exp(-t * 6.);
         vSeed = seed.z * 90.;
         vAt = uv;
@@ -44,7 +44,7 @@ const FRAGMENT = /* glsl */ `
         vec2 p = vAt * 2. - 1.;
         float n = noise(vAt * 3.2 + vSeed) * .55 + noise(vAt * 7.1 + vSeed) * .3 + noise(vAt * 15. + vSeed) * .15;
         float body = smoothstep(1., .1, length(p) + (n - .5) * .9);
-        float a = body * vLife * .8;
+        float a = body * vLife * .66;
         if (a < .004) discard;
         vec3 colour = mix(shade, tone, clamp(n * .9 + p.y * .28 + .25, 0., 1.));
         colour = mix(colour, vec3(1.9, .86, .3), vHot * .75);

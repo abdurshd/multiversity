@@ -853,7 +853,8 @@
       "middle": "Siz ovozimning nusxasini eshityapsiz. Eski xaritamizdagi quduq hali bormi?",
       "safe": "Kimdir nevaramning xaritasini qoʻshibdi. Quduq oʻrnida endi bogʻ bor.",
       "cost": "Xarita saqlandi. Oilamning ovozini eshitishga ruxsat kerak.",
-      "loss": "Bu oxirgi yozuv. Javob beradigan odam qolmadi."
+      "loss": "Bu oxirgi yozuv. Javob beradigan odam qolmadi.",
+      "council-choice": "Ovozim har birimizning umrimizdan uzoqroq yoʻl bosdi. U hali ham oʻsha quduqni soʻraydi."
     },
     "notes": {
       "unify": "Roʻyxat · Lagerlarga hali oʻrin berilmadi.",

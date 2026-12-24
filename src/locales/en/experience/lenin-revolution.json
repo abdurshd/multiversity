@@ -319,7 +319,9 @@
       "middle": "I know who signed. May I tell the paper?",
       "safe": "My sister checked the ledger herself. We found the grain at the next station.",
       "cost": "The bread came. I lost my shift for asking about the rest.",
-      "loss": "They took the book. My sister has gone back to the village."
+      "loss": "They took the book. My sister has gone back to the village.",
+      "party-rights": "My mother walked two hours to vote for this Assembly. She cannot read, so I told her which list was which.",
+      "election-rights": "At the station they are betting on what comes first, bread or the vote. I would like both."
     },
     "notes": {
       "ledger": "Manifest · Two wagons have no receipt.",

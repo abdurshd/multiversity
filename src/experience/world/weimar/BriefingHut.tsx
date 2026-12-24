@@ -144,7 +144,6 @@ export function BriefingHut() {
             {/* scorched boards where it stood */}
             {[[7, .75], [3.6, .95]].map(([wide, dark], i) => <mesh key={i} rotation-x={-Math.PI / 2} position={[at[0], .235 + i * .004, at[2]]} renderOrder={1}><planeGeometry args={[wide, wide * .8]} /><meshBasicMaterial map={softSprite()} color="#120d09" transparent opacity={dark} depthWrite={false} /></mesh>)}
             <Flames spots={[[[at[0] + .4, .4, at[2] - .3], 1.5], [[at[0] - 1.8, .5, at[2] + .6], .8]]} />
-            <pointLight position={[at[0], 2, at[2]]} color="#ff8a3a" intensity={46} distance={17} decay={1.6} />
         </group>}
         <Model build={doors} position={[22, .2, 12]} rotation={[0, -Math.PI / 2, 0]} scale={3.3} roughness={.7} metalness={.03} grain="none" />
         <Crowd members={staff} metre={METRE} clips={['blast', 'fall', 'fall2', 'crouch', 'kneel']} drive={fall} />
