@@ -44,6 +44,7 @@ const add = (text, speaker) => {
 for (const beat of Object.values(script.beats)) {
     for (const line of beat.narration ?? []) add(line.text, line.speaker);
     for (const hotspot of beat.hotspots ?? []) add(hotspot.description, hotspot.speaker ? script.characters?.[hotspot.speaker]?.name : undefined);
+    if (beat.kind === 'ride') for (const line of [...beat.calls, ...beat.arrivals.early.narration, ...beat.arrivals.late.narration]) add(line.text, line.speaker);
     if (beat.kind === 'choice') {
         add(beat.prompt);
         for (const option of beat.options ?? []) add(`${option.label}. ${option.description}`, option.speaker);

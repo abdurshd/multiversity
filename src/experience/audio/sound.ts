@@ -92,6 +92,8 @@ export class SoundEngine {
     /** Five places from left to right; a shot is sent to the nearest one. */
     private stage: StereoPannerNode[] = [];
     private clash: { gain: GainNode; filter: BiquadFilterNode } | null = null;
+    private engine: { kind: 'cab' | 'rover'; gain: GainNode; pitch: AudioParam[]; stop: () => void } | null = null;
+    private rush: { gain: GainNode; filter: BiquadFilterNode; src: AudioBufferSourceNode } | null = null;
     private listeners = new Set<() => void>();
     muted = typeof window !== 'undefined' ? readMuted() : false;
 
@@ -347,6 +349,106 @@ export class SoundEngine {
             default:
                 this.burst(t, .045, vol * 1.2, 'bandpass', 1300, 1.3, side);
                 this.burst(t + .05, .07, vol * .5, 'highpass', 2600, .7, side);
+        }
+    }
+
+    /** One beat of a hoof. `force` runs from a walk (0) to a gallop (1). */
+    hoof(ground: Ground | 'ice', force: number) {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('hoof', .05)) return;
+        const t = ctx.currentTime, vol = .035 + force * .06, out = this.stage[Math.random() < .5 ? 1 : 3] ?? this.sfxBus!;
+        if (ground === 'ice') {
+            this.tone(330 + Math.random() * 60, t, .09, vol * .7, 'triangle', 190, out);
+            this.burst(t, .05, vol, 'bandpass', 2400, 2, out);
+            return;
+        }
+        this.tone(84, t, .13, vol * 1.5, 'sine', 48, out);
+        this.burst(t, .09, vol, 'lowpass', ground === 'snow' ? 700 : 1100, .7, out);
+        if (ground === 'snow') this.burst(t + .03, .12, vol * .5, 'bandpass', 2600, .9, out);
+    }
+
+    /** A motor that runs on until it is called with null; `effort` is 0 standing and 1 flat out. */
+    motor(kind: 'cab' | 'rover' | null, effort = 0) {
+        const ctx = this.ctx;
+        if (!ctx || !this.sfxBus) return;
+        if (this.engine && this.engine.kind !== kind) {
+            const old = this.engine;
+            old.gain.gain.setTargetAtTime(0, ctx.currentTime, .3);
+            window.setTimeout(old.stop, 1800);
+            this.engine = null;
+        }
+        if (!kind) return;
+        if (!this.engine) {
+            const gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = kind === 'cab' ? 420 : 900;
+            gain.gain.value = 0;
+            filter.connect(gain).connect(this.sfxBus);
+            const voices = (kind === 'cab' ? [['sawtooth', 34, .5], ['square', 17, .5], ['triangle', 68, .3]] : [['sine', 92, .6], ['triangle', 184, .22], ['sawtooth', 46, .18]]) as [OscillatorType, number, number][];
+            const oscs = voices.map(([type, pitch, share]) => {
+                const osc = ctx.createOscillator(), level = ctx.createGain();
+                osc.type = type;
+                osc.frequency.value = pitch;
+                level.gain.value = share;
+                osc.connect(level).connect(filter);
+                osc.start();
+                return osc;
+            });
+            this.engine = { kind, gain, pitch: oscs.map(o => o.frequency), stop: () => oscs.forEach(o => o.stop()) };
+        }
+        const base = kind === 'cab' ? [34, 17, 68] : [92, 184, 46], t = ctx.currentTime;
+        this.engine.pitch.forEach((p, i) => p.setTargetAtTime(base[i] * (kind === 'cab' ? .8 + effort * 1.15 : .6 + effort * 1.7), t, .18));
+        this.engine.gain.gain.setTargetAtTime(this.muted ? 0 : kind === 'cab' ? .05 + effort * .04 : .02 + effort * .035, t, .2);
+    }
+
+    /** Air and snow or dust rushing past a rider; 0 is standing still. */
+    wind(level: number) {
+        const ctx = this.ctx;
+        if (!ctx || !this.noise || !this.sfxBus) return;
+        if (!this.rush) {
+            if (level < .02) return;
+            const src = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), gain = ctx.createGain();
+            src.buffer = this.noise;
+            src.loop = true;
+            filter.type = 'bandpass';
+            filter.Q.value = .6;
+            gain.gain.value = 0;
+            src.connect(filter).connect(gain).connect(this.sfxBus);
+            src.start();
+            this.rush = { gain, filter, src };
+        }
+        const { gain, filter, src } = this.rush, t = ctx.currentTime;
+        filter.frequency.setTargetAtTime(260 + level * 760, t, .3);
+        gain.gain.setTargetAtTime(this.muted ? 0 : level * .07, t, .3);
+        if (level <= 0) {
+            this.rush = null;
+            window.setTimeout(() => src.stop(), 2500);
+        }
+    }
+
+    /** Running into something on a ride. */
+    bump(what: 'cart' | 'stone' | 'ice' | 'reeds' | 'drift' | 'shy', force: number) {
+        const ctx = this.ctx;
+        if (!ctx || this.muted) return;
+        const t = ctx.currentTime, vol = .05 + force * .13;
+        switch (what) {
+            case 'ice':
+                this.burst(t, .1, vol, 'highpass', 2600, 1);
+                this.tone(1250, t, .18, vol * .35, 'triangle', 420);
+                this.burst(t + .06, .5, vol * .9, 'lowpass', 900, .6);
+                this.burst(t + .16, .3, vol * .5, 'bandpass', 3200, 2);
+                break;
+            case 'reeds': this.burst(t, .45, vol * .7, 'highpass', 3000, .6); break;
+            case 'drift': this.burst(t, .4, vol, 'lowpass', 1200, .5); break;
+            case 'shy':
+                // a horse or a camel protests, or somebody shouts
+                this.tone(620, t, .4, vol * .22, 'sawtooth', 310);
+                this.burst(t, .2, vol * .7, 'lowpass', 700, .7);
+                break;
+            default:
+                this.tone(110, t, .28, vol * 1.5, 'sine', 48);
+                this.burst(t, .12, vol * 1.2, 'bandpass', what === 'cart' ? 700 : 380, .9);
+                this.burst(t + .07, .2, vol * .5, 'bandpass', what === 'cart' ? 1700 : 900, 2);
         }
     }
 

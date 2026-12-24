@@ -108,6 +108,48 @@
         }
       }
     },
+    "ride-otrar": {
+      "place": {
+        "title": "The road to Otrar",
+        "subtitle": "Winter of 1404–1405"
+      },
+      "prompt": "You carry a sealed letter to the Emir. Steer with A and D, W to gallop, S to rein in. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "text": "Poles mark the safe ice. Where it is dark, it will not carry a horse."
+        },
+        "1": {
+          "speaker": "Camel driver",
+          "text": "Pass on the right, courier! The second river is worse than the first."
+        },
+        "2": {
+          "text": "Wolves on the high ground. They are waiting for a horse that falls."
+        },
+        "3": {
+          "text": "Smoke over the tents of Otrar. The guards have seen you."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Amir Shah Malik",
+          "text": "You made good time. He is awake. Put it in his hand yourself."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The Emir breaks the seal and reads. Samarkand has counted the grain: enough to winter here, or enough to march to the wall. Not enough for both."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Amir Shah Malik",
+          "text": "We looked for you all day. The fever is back, and he cannot hold a letter now."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "They bring a lamp and read it to him. Samarkand has counted the grain: enough to winter here, or enough to march to the wall. Not enough for both. Nobody can tell how much he heard."
+        }
+      }
+    },
     "otrar-choice": {
       "title": "Otrar · February 1405",
       "prompt": "The fever is rising. Will the army wait or march at dawn?",
@@ -644,6 +686,12 @@
   "memories": {
     "0": {
       "text": "The camel drivers of the square told it for years: on the day the council met, somebody from the court carried water to their animals."
+    },
+    "1": {
+      "text": "The courier of that winter lived to be old. He liked to tell how the Emir had broken the seal with his own thumb."
+    },
+    "2": {
+      "text": "The courier of that winter never forgave himself the hours he lost on the ice. By the time he came, others had to read the letter aloud."
     }
   }
 }

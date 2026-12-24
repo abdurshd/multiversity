@@ -23,6 +23,7 @@
   },
   "cinematic": {
     "skip": "Skip cinematic",
+    "skip_ride": "Skip ride",
     "next": "Continue"
   },
   "explore": {

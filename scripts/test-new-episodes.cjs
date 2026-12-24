@@ -38,6 +38,11 @@ for (const [chapterId, file] of episodes) {
         seen.add(key);
         if (beat.kind === 'ending') { finals.push(flags); return; }
         if (beat.kind === 'cinematic') return walk(beat.byFlag?.find(([flag]) => flags.has(flag))?.[1] ?? beat.next, flags, depth + 1);
+        if (beat.kind === 'ride') {
+            // skipped, early or late: all three lead on
+            for (const { flag } of [{}, beat.arrivals.early, beat.arrivals.late]) walk(beat.next, new Set(flag ? [...flags, flag] : flags), depth + 1);
+            return;
+        }
         if (beat.kind === 'explore') {
             const exit = beat.hotspots.find((h) => h.advancesTo);
             if (!exit) return fail(`${id} has no exit hotspot`);
@@ -116,6 +121,66 @@ for (const file of ['timur', ...episodes.map(([, file]) => file)]) {
 }
 console.log(`  ${deeds} deeds can be begun, finished and remembered`);
 if (deeds < 3) fail('deeds are missing');
+
+// Rides: nobody fails one, a good rider comes early and an idle one late, and the time of arrival is remembered but never decides an ending.
+console.log('rides');
+const { COURSES } = require('../src/experience/ride/courses.ts');
+const { layTrack } = require('../src/experience/ride/track.ts');
+const { drive, place, setOff } = require('../src/experience/ride/drive.ts');
+const DRIVERS = {
+    idle: () => ({ steer: 0, gas: 0 }),
+    wild: (go) => ({ steer: Math.sin(go.time * .9) > 0 ? 1 : -1, gas: 1 }),
+    lost: () => ({ steer: 1, gas: 1 }),
+    // looks ahead, picks the freest lane and steers for it
+    good: (go, track, mount, things) => {
+        let lane = 0, best = -Infinity;
+        for (let l = -track.half + mount.half + .2; l <= track.half - mount.half - .2; l += .4) {
+            let worth = -Math.abs(l - go.off) * .35 - Math.abs(l) * .05;
+            for (const thing of things) {
+                const [x, z] = place(thing, go.time, track), away = z - go.z, closing = go.speed - (thing.pace ?? 0);
+                if (away < -3 || away - (thing.long ?? 0) > closing * 2.6 + 8) continue;
+                const gap = Math.abs(track.off(x, z) - l) - thing.radius - mount.half;
+                if (gap < .3) worth -= (thing.soft ? 6 : 20) * (1 - gap) * (1 - Math.max(0, away) / 90);
+            }
+            if (worth > best) { best = worth; lane = l; }
+        }
+        const z = go.z + Math.max(9, go.speed * 1.25), turn = Math.atan2(track.x(z) + lane - go.x, z - go.z) - go.head;
+        return { steer: Math.max(-1, Math.min(1, turn * 3.2)), gas: Math.abs(turn) > .5 ? -.3 : 1 };
+    },
+};
+for (const file of ['timur', 'worldWar1', 'futureEarth']) {
+    const script = Object.values(require(path.resolve(__dirname, `../src/experience/scripts/${file}.ts`))).find((value) => value && value.beats && value.endings);
+    const gates = new Set(script.endings.flatMap((e) => [...(e.requiresFlags ?? []), ...(e.forbidsFlags ?? [])]));
+    const recalled = new Set([...(script.memories ?? []), ...script.endings.flatMap((e) => e.epilogue)].map((line) => line.when).filter(Boolean));
+    const rides = Object.values(script.beats).filter((beat) => beat.kind === 'ride');
+    if (!rides.length) fail(`${file} has no ride`);
+    for (const beat of rides) {
+        const name = `${file}/${beat.id}`;
+        for (const { flag, narration } of Object.values(beat.arrivals)) {
+            if (gates.has(flag)) fail(`${name}: ${flag} decides an ending`);
+            if (!recalled.has(flag)) fail(`${name}: ${flag} is never remembered`);
+            if (!narration.length) fail(`${name}: nothing is said on arrival`);
+        }
+        if (beat.calls.some(({ at }, i) => at <= (beat.calls[i - 1]?.at ?? .05) || at > .95)) fail(`${name}: calls are out of order`);
+        const localeFile = file === 'timur' ? 'timur' : script.chapterId;
+        for (const lng of ['en', 'uz', 'ko']) {
+            const text = JSON.parse(fs.readFileSync(path.resolve(__dirname, `../src/locales/${lng}/experience/${localeFile}.json`), 'utf8')), told = text.beats[beat.id];
+            const whole = told?.prompt && told.place?.title && beat.calls.every((_, i) => told.calls?.[i]?.text) && ['early', 'late'].every((time) => beat.arrivals[time].narration.every((_, i) => told[time]?.[i]?.text));
+            if (!whole) fail(`${name}: ${lng} text is incomplete`);
+            for (const [i, line] of (script.memories ?? []).entries()) if (!text.memories?.[i]?.text) fail(`${file}: ${lng} memory ${line.when} is missing`);
+        }
+        const course = COURSES[beat.course], track = layTrack(course.lay), times = {};
+        for (const [driver, hands] of Object.entries(DRIVERS)) {
+            const go = setOff(track, course.mount);
+            while (!go.over && go.time < 240) drive(go, hands(go, track, course.mount, course.things), 1 / 60, track, course.mount, course.things);
+            times[driver] = Math.round(go.time);
+            if (!go.over) fail(`${name}: the ${driver} driver never arrives`);
+        }
+        if (times.good > course.par || times.good < 50) fail(`${name}: a good driver needs ${times.good} s, early is ${course.par} s`);
+        if (times.idle <= course.par || times.idle > 135) fail(`${name}: without a hand on the reins it takes ${times.idle} s`);
+        console.log(`  ${name}: ${Object.entries(times).map(([driver, time]) => `${driver} ${time} s`).join(', ')}; early within ${course.par} s`);
+    }
+}
 
 if (failures) { console.error(`\n${failures} problem(s)`); process.exit(1); }
 console.log('\nall checks passed');

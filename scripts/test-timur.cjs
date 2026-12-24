@@ -30,6 +30,7 @@ function walk(id) {
     if (b.kind === 'explore') b.hotspots.forEach(h => { if (h.advancesTo) walk(h.advancesTo); });
     if (b.kind === 'choice') b.options.forEach(o => walk(o.next));
     if (b.kind === 'battle') { walk(b.battle.onVictory); walk(b.battle.onDefeat); }
+    if (b.kind === 'ride') walk(b.next);
 }
 walk(script.startBeat);
 check(visited.size === Object.keys(script.beats).length, 'All beats reachable from title');
@@ -51,21 +52,28 @@ const before = JSON.stringify({stats:state().stats, beatId:state().beatId, visit
 for (const command of ['in','out','overview','overview']) useTimurNavigation.getState().request(command);
 check(before === JSON.stringify({stats:state().stats, beatId:state().beatId, visited:state().visitedHotspots}), 'Camera controls preserve story progress');
 state().openHotspot(null); check(state().activeHotspotId === null, 'Dismiss returns to map');
-council(); choice('east'); state().skipCinematic(); choice('wait'); state().skipCinematic();
+council(); choice('east'); state().skipCinematic(); check(state().phase === 'ride', 'The road east is ridden'); state().skipRide(); choice('wait'); state().skipCinematic();
 check(state().ending.id === 'historical-fragmentation', 'East / winter produces historical ending');
 start(); council(); choice('consolidate'); state().skipCinematic(); choice('shahrukh'); choice('negotiate'); state().skipCinematic();
 check(state().ending.id === 'unified-succession', 'Diplomatic succession ending');
 for (const [branch, battleId, expected] of [['east','china-campaign','immortal-emir'],['west','gates-of-europe','western-campaign']]) {
-    start(); council(); choice(branch); state().skipCinematic(); if (branch === 'east') choice('press-on');
+    start(); council(); choice(branch); state().skipCinematic(); if (branch === 'east') { state().skipRide(); choice('press-on'); }
     const beat = script.beats[state().beatId];
     check(beat.kind === 'battle', `${branch} reaches battle`);
     // Test graph outcome wiring, not real-time combat or balance.
     state().addFlags([`${battleId}:victory`, `${battleId}:won`]); state().finishBattle('victory', beat.battle.onVictory); state().skipCinematic();
     check(state().ending.id === expected, `${branch} victory ending`);
-    start(); council(); choice(branch); state().skipCinematic(); if (branch === 'east') choice('press-on');
+    start(); council(); choice(branch); state().skipCinematic(); if (branch === 'east') { state().skipRide(); choice('press-on'); }
     const defeatBeat = script.beats[state().beatId];
     state().addFlags([`${battleId}:defeat`]); state().finishBattle('defeat', defeatBeat.battle.onDefeat); state().skipCinematic();
     check(state().ending.id === 'historical-fragmentation', `${branch} defeat ending`);
+}
+for (const time of ['early', 'late']) {
+    start(); council(); choice('east'); state().skipCinematic(); state().arrive(time);
+    const { flag, narration } = script.beats['ride-otrar'].arrivals[time];
+    check(state().flags.includes(flag) && state().phase === 'ride', `Arriving ${time} is remembered and told`);
+    narration.forEach(() => state().advanceNarration());
+    check(state().beatId === 'otrar-choice' && state().rideTime === null, `Arriving ${time} leads on to the decision`);
 }
 state().reset();
 check(state().phase === 'loading' && !state().ending && state().flags.length === 0 && state().visitedHotspots.length === 0, 'Replay resets run');

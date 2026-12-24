@@ -202,6 +202,11 @@ export const futureEarthScript: ExperienceScript = {
     initialStats: { chaos: 55, freedom: 50, diplomacy: 45, strength: 45 },
     defaultEnding: 'among-the-stars',
 
+    memories: [
+        { when: 'answer-early', text: 'On Mars, children still climb on a boulder they call the Answer. It was meant for Earth once.' },
+        { when: 'answer-late', text: 'The key of the old mass driver hangs in a museum on Mars. The label says that nobody ever turned it. It does not say how long somebody held it.' },
+    ],
+
     characters: {
         steward: {
             id: 'steward', name: 'The Steward', role: 'A thinking machine built to advise humanity',
@@ -570,7 +575,7 @@ export const futureEarthScript: ExperienceScript = {
                     description: 'Recognise Mars as a free world and offer it a treaty between equals.',
                     effects: { diplomacy: 10, freedom: 10 },
                     flags: ['recognize'],
-                    next: 'twin-worlds',
+                    next: 'ride-mars',
                 },
                 {
                     id: 'blockade', speaker: 'admiral',
@@ -640,6 +645,38 @@ export const futureEarthScript: ExperienceScript = {
                 say(LIN, 'We only wanted to be left alone.'),
                 say(C, 'Mars is free. The world its people came from is a ruin, and they will have to live with what they did.'),
             ],
+        },
+
+        'ride-mars': {
+            kind: 'ride',
+            id: 'ride-mars',
+            place: { title: 'The road to the mass driver', subtitle: 'Mars, 2150' },
+            environment: 'mars-2150',
+            course: 'mars',
+            prompt: 'You carry Earth’s answer to the crew of the mass driver. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.',
+            calls: [
+                { at: 0.12, speaker: 'Governor Lin Wei', text: 'The storm is taking the radio. They have a rock on the rail, Steward, in case Earth says no.' },
+                { at: 0.4, text: 'The dust has reached the plain. Follow the lights.' },
+                { at: 0.63, text: 'Crates on the road. A hauler lost them when the wind rose.' },
+                { at: 0.87, text: 'The rail. Its coils have begun to glow.' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'answer-early',
+                    narration: [
+                        { speaker: 'Crew chief', text: 'Free? Say that again. Then get this rock off the rail!' },
+                        { speaker: 'The Chronicle', text: 'The coils go dark. The rock never flies. The first children born on a free Mars will climb on it.' },
+                    ],
+                },
+                late: {
+                    flag: 'answer-late',
+                    narration: [
+                        { speaker: 'Crew chief', text: 'The deadline passed nine minutes ago. My hand was on the key. I could not turn it.' },
+                        { speaker: 'The Chronicle', text: 'The coils go dark. Nobody on Earth will ever hear how close it was.' },
+                    ],
+                },
+            },
+            next: 'twin-worlds',
         },
 
         'twin-worlds': {

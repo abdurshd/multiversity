@@ -108,6 +108,48 @@
         }
       }
     },
+    "ride-otrar": {
+      "place": {
+        "title": "Oʻtror yoʻlida",
+        "subtitle": "1404–1405-yil qishi"
+      },
+      "prompt": "Sizda Amirga atalgan muhrli maktub bor. A va D bilan buriling, W bilan ot choptiring, S bilan jilovni torting. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "text": "Xodalar mustahkam muzni bildiradi. Qoraygan muz otni koʻtarmaydi."
+        },
+        "1": {
+          "speaker": "Tuyakash",
+          "text": "Oʻngdan oʻt, chopar! Ikkinchi daryoning muzi bundan ham yomon."
+        },
+        "2": {
+          "text": "Tepalikda boʻrilar. Ular yiqiladigan otni poylab turibdi."
+        },
+        "3": {
+          "text": "Oʻtror chodirlari ustidan tutun koʻtarilyapti. Soqchilar sizni koʻrdi."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Amir Shoh Malik",
+          "text": "Tez yetib kelding. Hazratim uygʻoq. Maktubni oʻz qoʻling bilan ber."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Amir muhrni sindirib, maktubni oʻqiydi. Samarqand gʻallani hisoblab chiqibdi: u yo shu yerda qishlashga, yo devorgacha yurishga yetadi. Ikkalasiga yetmaydi."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Amir Shoh Malik",
+          "text": "Seni kun boʻyi kutdik. Isitma yana koʻtarildi, endi u qoʻlida maktub ushlay olmaydi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Chiroq keltirib, maktubni unga oʻqib berishadi. Samarqand gʻallani hisoblab chiqibdi: u yo shu yerda qishlashga, yo devorgacha yurishga yetadi. Ikkalasiga yetmaydi. Uning qanchasini eshitgani hech kimga maʼlum emas."
+        }
+      }
+    },
     "otrar-choice": {
       "title": "Oʻtror · 1405-yil fevral",
       "prompt": "Temurning isitmasi koʻtarilmoqda. Qoʻshin kutadimi yoki tongda yoʻlga chiqadimi?",
@@ -644,6 +686,12 @@
   "memories": {
     "0": {
       "text": "Maydondagi tuyakashlar buni yillar davomida aytib yurishdi: kengash yigʻilgan kuni saroydan bir kishi ularning tuyalariga suv tashib bergan."
+    },
+    "1": {
+      "text": "Oʻsha qishdagi chopar uzoq umr koʻrdi. Amir muhrni oʻz barmogʻi bilan sindirganini aytib berishni yaxshi koʻrardi."
+    },
+    "2": {
+      "text": "Oʻsha qishdagi chopar muz ustida yoʻqotgan soatlari uchun oʻzini hech kechirmadi. U yetib kelganda maktubni boshqalar ovoz chiqarib oʻqishga majbur boʻldi."
     }
   }
 }

@@ -24,6 +24,7 @@ import { battleDeployment } from '../battle/deployment';
 import { DeploymentMap } from '../battle/DeploymentMap';
 import { RussianEmpireOverlay } from '../russia/RussianEmpireOverlay';
 import { TimurExplore } from './TimurExplore';
+import { RideOverlay } from '../ride/RideOverlay';
 import { MultiversePanel, SoundDirector, SoundToggle, WorldsFoundLine } from './GameLayer';
 import { sound } from '../audio/sound';
 import { voice } from '../audio/voice';
@@ -772,6 +773,7 @@ export function ExperienceOverlay({ ready }: { ready: boolean }) {
             {opening ? <OpeningTitle /> : ready && phase !== 'loading' && <PlaceTitle told={opened} />}
             {phase === 'loading' && <StartScreen />}
             {phase === 'cinematic' && ready && !opening && <CinematicOverlay key={beatId} />}
+            {phase === 'ride' && ready && <RideOverlay key={beatId} />}
             {phase === 'explore' && <Wayfinder key={beatId} />}
             {phase === 'explore' && (accord && routed?.kind === 'explore' && !routed.walk ? <RussianEmpireOverlay key="russia" /> : timur && routed?.kind === 'explore' && !routed.walk ? <TimurExplore /> : <ExploreOverlay />)}
             {phase === 'choice' && (accord ? <RussianEmpireOverlay key="russia" /> : <ChoiceOverlay />)}

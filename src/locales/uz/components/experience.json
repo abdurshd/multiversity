@@ -23,6 +23,7 @@
   },
   "cinematic": {
     "skip": "Lavhani oʻtkazib yuborish",
+    "skip_ride": "Yoʻlni oʻtkazib yuborish",
     "next": "Davom etish"
   },
   "explore": {

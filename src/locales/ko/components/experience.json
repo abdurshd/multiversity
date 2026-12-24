@@ -23,6 +23,7 @@
   },
   "cinematic": {
     "skip": "장면 건너뛰기",
+    "skip_ride": "이동 건너뛰기",
     "next": "계속"
   },
   "explore": {

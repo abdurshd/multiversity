@@ -43,7 +43,11 @@ export const timurScript: ExperienceScript = {
     startBeat: 'intro',
     initialStats: { chaos: 20, freedom: 40, diplomacy: 50, strength: 65 },
     defaultEnding: 'historical-fragmentation',
-    memories: [{ when: 'camels-watered', text: 'The camel drivers of the square told it for years: on the day the council met, somebody from the court carried water to their animals.' }],
+    memories: [
+        { when: 'camels-watered', text: 'The camel drivers of the square told it for years: on the day the council met, somebody from the court carried water to their animals.' },
+        { when: 'letter-early', text: 'The courier of that winter lived to be old. He liked to tell how the Emir had broken the seal with his own thumb.' },
+        { when: 'letter-late', text: 'The courier of that winter never forgave himself the hours he lost on the ice. By the time he came, others had to read the letter aloud.' },
+    ],
 
     characters: {
         timur: {
@@ -210,7 +214,7 @@ export const timurScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'east-march',
             environment: 'winter-march',
-            next: 'otrar-choice',
+            next: 'ride-otrar',
             shots: [
                 { path: [[-39, 7.8, 2], [-35, 4.2, -10]], lookPath: [[-27, 1.84, -25], [-26, 1.65, -35]], duration: 9, fov: 53 },
                 { path: [[.75, 3.8, 12], [.62, 3.18, 7.6]], lookPath: [[0, 1.57, -.52]], duration: 6, fov: 49 },
@@ -221,6 +225,38 @@ export const timurScript: ExperienceScript = {
                 { speaker: 'The Chronicle', text: 'At Otrar, fever confines the Emir to his tent. Outside, the army waits for word.', hold: 3.5 },
                 { speaker: 'Amir Shah Malik', text: 'My lord, we can winter here. Or we can cross while the river still holds our weight.', hold: 3.5 },
             ],
+        },
+
+        'ride-otrar': {
+            kind: 'ride',
+            id: 'ride-otrar',
+            place: { title: 'The road to Otrar', subtitle: 'Winter of 1404–1405' },
+            environment: 'winter-march',
+            course: 'steppe',
+            prompt: 'You carry a sealed letter to the Emir. Steer with A and D, W to gallop, S to rein in. Or hold the mouse to the left or right.',
+            calls: [
+                { at: 0.17, text: 'Poles mark the safe ice. Where it is dark, it will not carry a horse.' },
+                { at: 0.35, speaker: 'Camel driver', text: 'Pass on the right, courier! The second river is worse than the first.' },
+                { at: 0.66, text: 'Wolves on the high ground. They are waiting for a horse that falls.' },
+                { at: 0.87, text: 'Smoke over the tents of Otrar. The guards have seen you.' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'letter-early',
+                    narration: [
+                        { speaker: 'Amir Shah Malik', text: 'You made good time. He is awake. Put it in his hand yourself.' },
+                        { speaker: 'The Chronicle', text: 'The Emir breaks the seal and reads. Samarkand has counted the grain: enough to winter here, or enough to march to the wall. Not enough for both.' },
+                    ],
+                },
+                late: {
+                    flag: 'letter-late',
+                    narration: [
+                        { speaker: 'Amir Shah Malik', text: 'We looked for you all day. The fever is back, and he cannot hold a letter now.' },
+                        { speaker: 'The Chronicle', text: 'They bring a lamp and read it to him. Samarkand has counted the grain: enough to winter here, or enough to march to the wall. Not enough for both. Nobody can tell how much he heard.' },
+                    ],
+                },
+            },
+            next: 'otrar-choice',
         },
 
         'otrar-choice': {

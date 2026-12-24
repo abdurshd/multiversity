@@ -250,10 +250,57 @@
         }
       }
     },
+    "ride-marne": {
+      "place": {
+        "title": "The road to Nanteuil",
+        "subtitle": "Night of 6 September 1914"
+      },
+      "prompt": "You drive a Paris taxi with five soldiers for the front. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "speaker": "Soldier",
+          "text": "My first ride in a taxi, and the army is paying."
+        },
+        "1": {
+          "text": "Carts are coming the other way. Keep to the right and leave the lamps low."
+        },
+        "2": {
+          "speaker": "Soldier",
+          "text": "Hear that? That is not thunder."
+        },
+        "3": {
+          "speaker": "Sentry",
+          "text": "Slowly through the barrier! Left first, then right!"
+        },
+        "4": {
+          "text": "Lanterns by the church. This is where they get out."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Captain",
+          "text": "Here already? Good. Form up behind the church, and quietly."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "About six hundred cabs carry a few thousand men this way in two nights, with the meters running. It is a small part of the Army of Paris. Your five are in the line before sunrise."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Captain",
+          "text": "Where have you been? The battalion marched an hour ago."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "About six hundred cabs carry a few thousand men this way in two nights, with the meters running. It is a small part of the Army of Paris. Your five run after their battalion, and the sky is already light."
+        }
+      }
+    },
     "marne-wheel": {
       "battle": {
         "name": "The First Battle of the Marne",
-        "objective": "6 September 1914 · East of Paris. The French Sixth Army has struck your exposed flank on the Ourcq. Hold the First Army together as the French advance.",
+        "objective": "7 September 1914 · East of Paris. The French Sixth Army has struck your exposed flank on the Ourcq. Hold the First Army together as the French advance.",
         "player": {
           "name": "German First Army"
         },
@@ -763,6 +810,14 @@
       "cancel": "Emir collects letters from passengers for the evening train.",
       "accept": "The first returning soldiers crowd the tram steps.",
       "refuse": "Coal runs out. Emir walks the route with a sack of post."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "The treasury settled the meters of the Marne cabs: about seventy thousand francs in all. One driver had his receipt framed."
+    },
+    "1": {
+      "text": "The treasury settled the meters of the Marne cabs: about seventy thousand francs in all. One driver never sent in his bill. He said he had come too late."
     }
   }
 }

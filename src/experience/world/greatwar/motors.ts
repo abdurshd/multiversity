@@ -87,8 +87,8 @@ const parked = (paint: string) => () => join([...phaeton(paint), ...allWheels()]
 export const buildGreenTourer = parked('#2a4a3c'), buildBlackTourer = parked('#22262e'), buildFieldTourer = parked('#5d6455'), buildWineTourer = parked('#5a2428');
 
 /** The Renault cabs of Paris, 1914: a bonnet like a coal scuttle, the driver in the open, four in the back. */
-export function buildTaxi() {
-    const out: BufferGeometry[] = [...allWheels()], red = '#a3372c', frame = '#24211f';
+function cab() {
+    const out: BufferGeometry[] = [], red = '#a3372c', frame = '#24211f';
     for (const s of [-1, 1]) {
         out.push(piece(slab([[2.3, .56], [2.3, .66], [-2.3, .7], [-2.4, .56]], .07, .01), frame, [s * .42, 0, 0]));
         out.push(strip([[2.36, .66], ...arc(1.75, .52, .62, .4, 2.5), [1.02, .66], [.82, .44]], .28, s * .86, BLACK), strip([[-.86, .44], [-1.02, .7], ...arc(-1.68, .52, .62, .5, 2.7), [-2.32, .62]], .28, s * .86, BLACK), box([.28, .035, 1.72], [s * .86, .43, -.02], '#3a3128'));
@@ -106,8 +106,11 @@ export function buildTaxi() {
     out.push(piece(new TorusGeometry(.21, .02, 8, 20), '#2b211a', [.3, 1.42, .58], [-.8, 0, 0]), piece(pipe(.018, .5, .018, 6), '#3b3e40', [.3, 1.24, .74], [-.7, 0, 0]));
     // the meter with its flag
     out.push(box([.16, .22, .16], [-.62, 1.42, .66], '#d8d0b8'), box([.12, .08, .01], [-.62, 1.46, .745], '#1b1b1b'), box([.2, .1, .01], [-.62, 1.62, .66], '#b33a2c'));
-    return join(out);
+    return out;
 }
+export const buildTaxi = () => join([...allWheels(), ...cab()]);
+/** The same cab without its wheels, for one that has to roll. */
+export const buildCab = () => join(cab());
 
 /** The electric car of the Sarajevo tramway, on four wheels with open platforms. Runs along z. */
 export function buildTram() {

@@ -25,7 +25,7 @@ function marne(route: 'wheel' | 'encircle'): BattleConfig {
         era: 'modern',
         theme: 'colonial',
         objective: wheel
-            ? '6 September 1914 · East of Paris. The French Sixth Army has struck your exposed flank on the Ourcq. Hold the First Army together as the French advance.'
+            ? '7 September 1914 · East of Paris. The French Sixth Army has struck your exposed flank on the Ourcq. Hold the First Army together as the French advance.'
             : '6 September 1914 · West of Paris. Your troops are exhausted after a month on the march. The Army of Paris stands between your spread-out right wing and the city.',
         player: wheel
             ? { ...GERMAN_1914, name: 'German First Army', infantry: 120, cavalry: 25, archers: 30, attack: 1.0, defense: 1.0 }
@@ -210,6 +210,11 @@ export const worldWar1Script: ExperienceScript = {
     startBeat: 'intro',
     initialStats: { chaos: 45, freedom: 20, diplomacy: 40, strength: 45 },
     defaultEnding: 'versailles',
+
+    memories: [
+        { when: 'taxis-early', text: 'The treasury settled the meters of the Marne cabs: about seventy thousand francs in all. One driver had his receipt framed.' },
+        { when: 'taxis-late', text: 'The treasury settled the meters of the Marne cabs: about seventy thousand francs in all. One driver never sent in his bill. He said he had come too late.' },
+    ],
 
     characters: {
         'franz-ferdinand': {
@@ -602,7 +607,7 @@ export const worldWar1Script: ExperienceScript = {
                     description: 'Von Kluck\'s way: a shorter march to catch the French army. It leaves the First Army\'s flank open to the Paris garrison.',
                     effects: { chaos: 6 },
                     flags: ['wheeled'],
-                    next: 'marne-wheel',
+                    next: 'ride-marne',
                 },
                 {
                     id: 'encircle',
@@ -614,6 +619,39 @@ export const worldWar1Script: ExperienceScript = {
                     next: 'marne-encircle',
                 },
             ],
+        },
+
+        'ride-marne': {
+            kind: 'ride',
+            id: 'ride-marne',
+            place: { title: 'The road to Nanteuil', subtitle: 'Night of 6 September 1914' },
+            environment: 'marne-1914',
+            course: 'marne',
+            prompt: 'You drive a Paris taxi with five soldiers for the front. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.',
+            calls: [
+                { at: 0.12, speaker: 'Soldier', text: 'My first ride in a taxi, and the army is paying.' },
+                { at: 0.31, text: 'Carts are coming the other way. Keep to the right and leave the lamps low.' },
+                { at: 0.52, speaker: 'Soldier', text: 'Hear that? That is not thunder.' },
+                { at: 0.73, speaker: 'Sentry', text: 'Slowly through the barrier! Left first, then right!' },
+                { at: 0.9, text: 'Lanterns by the church. This is where they get out.' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'taxis-early',
+                    narration: [
+                        { speaker: 'Captain', text: 'Here already? Good. Form up behind the church, and quietly.' },
+                        { speaker: 'The Chronicle', text: 'About six hundred cabs carry a few thousand men this way in two nights, with the meters running. It is a small part of the Army of Paris. Your five are in the line before sunrise.' },
+                    ],
+                },
+                late: {
+                    flag: 'taxis-late',
+                    narration: [
+                        { speaker: 'Captain', text: 'Where have you been? The battalion marched an hour ago.' },
+                        { speaker: 'The Chronicle', text: 'About six hundred cabs carry a few thousand men this way in two nights, with the meters running. It is a small part of the Army of Paris. Your five run after their battalion, and the sky is already light.' },
+                    ],
+                },
+            },
+            next: 'marne-wheel',
         },
 
         'marne-wheel': { kind: 'battle', id: 'marne-wheel', environment: 'marne-1914', battle: marne('wheel') },

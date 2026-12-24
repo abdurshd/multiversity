@@ -10,6 +10,7 @@ import type {
     EndingDef,
     ExperiencePhase,
     ExperienceScript,
+    RideTime,
     StatEffects,
     StatKey,
 } from './types';
@@ -90,6 +91,8 @@ interface ExperienceState {
     /** Resolved ending (ending phase). */
     ending: EndingDef | null;
     battleOutcome: BattleOutcome | null;
+    /** How a ride ended, once the goal is reached; its last lines are being told. */
+    rideTime: RideTime | null;
     /** Bumped to force-remount the battle view per battle beat. */
     battleRunKey: number;
     decisions: Decision[];
@@ -107,6 +110,8 @@ interface ExperienceState {
     gotoBeat: (beatId: string) => void;
     advanceNarration: () => void;
     skipCinematic: () => void;
+    arrive: (time: RideTime) => void;
+    skipRide: () => void;
     openHotspot: (id: string | null) => void;
     visitHotspot: (id: string) => void;
     choose: (effects: StatEffects | undefined, flags: string[] | undefined, next: string, optionId?: string) => void;
@@ -127,6 +132,7 @@ function phaseFor(beat: Beat): ExperiencePhase {
         case 'explore': return 'explore';
         case 'choice': return 'choice';
         case 'battle': return 'battle';
+        case 'ride': return 'ride';
         case 'ending': return 'ending';
     }
 }
@@ -148,6 +154,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     visitedHotspots: [],
     ending: null,
     battleOutcome: null,
+    rideTime: null,
     battleRunKey: 0,
     decisions: [],
     checkpoints: [],
@@ -159,6 +166,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     loadScript: (script) =>
         set({
             script,
+            rideTime: null,
             phase: 'loading',
             beatId: script.startBeat,
             previousBeatId: '',
@@ -207,6 +215,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
             previousBeatId: s.beatId === beatId ? s.previousBeatId : s.beatId,
             phase,
             narrationIndex: 0,
+            rideTime: null,
             activeHotspotId: null,
             focusId: null,
             dispatchPending: false, survey: true, inspection: -1,
@@ -218,8 +227,13 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     },
 
     advanceNarration: () => {
-        const { script, beatId, narrationIndex } = get();
+        const { script, beatId, narrationIndex, rideTime } = get();
         const beat = script?.beats[beatId];
+        if (beat?.kind === 'ride' && rideTime) {
+            if (narrationIndex + 1 < beat.arrivals[rideTime].narration.length) set({ narrationIndex: narrationIndex + 1 });
+            else get().gotoBeat(beat.next);
+            return;
+        }
         if (!beat || beat.kind !== 'cinematic') return;
         if (narrationIndex + 1 < beat.narration.length) {
             set({ narrationIndex: narrationIndex + 1, dispatchPending:false });
@@ -232,6 +246,20 @@ export const useExperience = create<ExperienceState>((set, get) => ({
         const { script, beatId } = get();
         const beat = script?.beats[beatId];
         if (beat?.kind === 'cinematic') get().gotoBeat(following(beat, get().flags));
+    },
+
+    arrive: (time) => {
+        const { script, beatId, rideTime } = get();
+        const beat = script?.beats[beatId];
+        if (beat?.kind !== 'ride' || rideTime) return;
+        get().addFlags([beat.arrivals[time].flag]);
+        set({ rideTime: time, narrationIndex: 0 });
+    },
+
+    skipRide: () => {
+        const { script, beatId } = get();
+        const beat = script?.beats[beatId];
+        if (beat?.kind === 'ride') get().gotoBeat(beat.next);
     },
 
     openHotspot: (id) => {

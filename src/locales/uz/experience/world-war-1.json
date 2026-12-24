@@ -250,10 +250,57 @@
         }
       }
     },
+    "ride-marne": {
+      "place": {
+        "title": "Nantoy yoʻlida",
+        "subtitle": "1914-yil 6-sentabr, tun"
+      },
+      "prompt": "Siz Parij taksisini haydayapsiz, ichida frontga ketayotgan besh askar bor. A va D bilan buriling, W tezlatadi, S sekinlatadi. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "speaker": "Askar",
+          "text": "Umrimda birinchi marta taksiga tushdim, puli armiyadan."
+        },
+        "1": {
+          "text": "Qarshidan aravalar kelyapti. Oʻngdan yuring, chiroqlarni koʻtarmang."
+        },
+        "2": {
+          "speaker": "Askar",
+          "text": "Eshityapsizmi? Bu momaqaldiroq emas."
+        },
+        "3": {
+          "speaker": "Soqchi",
+          "text": "Toʻsiqdan sekin oʻting! Avval chapga, keyin oʻngga!"
+        },
+        "4": {
+          "text": "Cherkov yonida fonarlar. Askarlar shu yerda tushadi."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Kapitan",
+          "text": "Yetib keldingizmi? Yaxshi. Cherkov orqasida saf torting, shovqin qilmang."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Olti yuzga yaqin taksi ikki kechada bu yoʻldan bir necha ming askarni olib oʻtadi, hisoblagichlari esa ishlab turadi. Bu Parij armiyasining kichik bir qismi. Sizning besh askaringiz quyosh chiqmasdan safga turadi."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Kapitan",
+          "text": "Qayerda qolib ketdingiz? Batalyon bir soat oldin yoʻlga chiqdi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Olti yuzga yaqin taksi ikki kechada bu yoʻldan bir necha ming askarni olib oʻtadi, hisoblagichlari esa ishlab turadi. Bu Parij armiyasining kichik bir qismi. Sizning besh askaringiz batalyoni ortidan yuguradi, osmon esa allaqachon yorishgan."
+        }
+      }
+    },
     "marne-wheel": {
       "battle": {
         "name": "Marnadagi birinchi jang",
-        "objective": "1914-yil 6-sentabr · Parij sharqi. Fransiyaning Oltinchi armiyasi Urk daryosi boʻyida ochiq qanotingizga hujum qildi. Fransuzlar siljiyotgan paytda Birinchi armiyani bir safda saqlang.",
+        "objective": "1914-yil 7-sentabr · Parij sharqi. Fransiyaning Oltinchi armiyasi Urk daryosi boʻyida ochiq qanotingizga hujum qildi. Fransuzlar siljiyotgan paytda Birinchi armiyani bir safda saqlang.",
         "player": {
           "name": "Nemis Birinchi armiyasi"
         },
@@ -763,6 +810,14 @@
       "cancel": "Amir kechki poyezdda joʻnatish uchun yoʻlovchilardan xat yigʻdi.",
       "accept": "Qaytgan ilk askarlar tramvay zinapoyasiga sigʻmayapti.",
       "refuse": "Koʻmir tugadi. Amir pochta qopini olib, yoʻnalish boʻylab piyoda ketdi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Xazina Marna taksilarining haqini hisoblagich boʻyicha toʻladi: jami yetmish ming frankka yaqin. Haydovchilardan biri tilxatini ramkaga solib, devorga osib qoʻydi."
+    },
+    "1": {
+      "text": "Xazina Marna taksilarining haqini hisoblagich boʻyicha toʻladi: jami yetmish ming frankka yaqin. Haydovchilardan biri pul soʻrab bormadi. Kech qolgandim, dedi."
     }
   }
 }

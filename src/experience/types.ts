@@ -8,6 +8,7 @@ export type ExperiencePhase =
     | 'explore'
     | 'choice'
     | 'battle'
+    | 'ride'
     | 'ending';
 
 export type StatKey = 'chaos' | 'freedom' | 'diplomacy' | 'strength';
@@ -322,13 +323,38 @@ export interface BattleBeat {
     battle: BattleConfig;
 }
 
+/** Which road is ridden; `ride/courses` lays it out. */
+export type RideId = 'steppe' | 'marne' | 'mars';
+export type RideTime = 'early' | 'late';
+
+/** What waits at the end of a ride. The flag is remembered in later lines and never decides an ending. */
+export interface RideArrival {
+    flag: string;
+    narration: NarrationLine[];
+}
+
+/** The player steers a horse, a car or a rover from behind. Nobody can fail it. */
+export interface RideBeat {
+    kind: 'ride';
+    id: string;
+    place?: PlaceCard;
+    environment: EnvironmentId;
+    course: RideId;
+    /** One line that says who you are and how to steer. */
+    prompt: string;
+    /** Said along the way; `at` is the share of the road behind the rider. */
+    calls: (NarrationLine & { at: number })[];
+    arrivals: Record<RideTime, RideArrival>;
+    next: string;
+}
+
 export interface EndingBeat {
     kind: 'ending';
     id: string;
     camera?: { position: Vec3; target: Vec3; fov?: number };
 }
 
-export type Beat = CinematicBeat | ExploreBeat | ChoiceBeat | BattleBeat | EndingBeat;
+export type Beat = CinematicBeat | ExploreBeat | ChoiceBeat | BattleBeat | RideBeat | EndingBeat;
 
 // ─── Environments ──────────────────────────────────────────────────────────
 

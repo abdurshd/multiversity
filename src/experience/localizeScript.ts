@@ -150,6 +150,16 @@ export function localizeScript(script: ExperienceScript, t: TFunction): Experien
                     ...beat,
                     battle: localizeBattle(beat.battle, beat.id),
                 };
+            case 'ride':
+                return {
+                    ...beat,
+                    prompt: tr(`${base}.prompt`, beat.prompt),
+                    calls: localizeNarration(beat.calls, `${base}.calls`).map((line, i) => ({ ...line, at: beat.calls[i].at })),
+                    arrivals: {
+                        early: { ...beat.arrivals.early, narration: localizeNarration(beat.arrivals.early.narration, `${base}.early`) },
+                        late: { ...beat.arrivals.late, narration: localizeNarration(beat.arrivals.late.narration, `${base}.late`) },
+                    },
+                };
             case 'ending':
                 return { ...beat };
         }

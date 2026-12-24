@@ -870,6 +870,26 @@ body {
 }
 .mv-goal span { color: var(--mv-gold); font-size: 9px; }
 
+.ride-call {
+  position: absolute;
+  z-index: 30;
+  inset-inline: 0;
+  bottom: calc(var(--mv-bottom) + 14px);
+  width: fit-content;
+  max-width: min(88vw, 46rem);
+  margin: 0 auto;
+  padding: 9px 20px;
+  border-radius: 14px;
+  background: #0b1219b8;
+  color: #f4ead6;
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: center;
+  pointer-events: none !important;
+  animation: mv-subtitle-in 400ms ease-out both;
+}
+.ride-call .mv-kicker { display: block; }
+
 .mv-walk-hint {
   position: absolute;
   z-index: 30;
@@ -974,7 +994,7 @@ body {
   .mv-place-label { font-size: 11.5px; padding: 3px 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mv-subtitle, .mv-interact, .mv-walk-hint { animation: none; }
+  .mv-subtitle, .mv-interact, .mv-walk-hint, .ride-call { animation: none; }
   .mv-place-card { animation-duration: 4200ms; animation-timing-function: step-end; }
 }
 

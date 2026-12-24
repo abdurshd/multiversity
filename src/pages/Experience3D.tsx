@@ -40,6 +40,7 @@ import { Globe2 } from 'lucide-react';
 const CUSTOM_UI_EPISODES = new Set(['russian-empire']);
 
 const RealPlace = lazy(() => import('../experience/earth/RealPlace'));
+const RideScene = lazy(() => import('../experience/ride/RideScene'));
 
 installSurfaces();
 
@@ -89,7 +90,7 @@ function SceneContent({ quality, ready }: { quality: Tier; ready: boolean }) {
 
     return (
         <>
-            {visit ? <WitnessStreet/> : <>
+            {visit ? <WitnessStreet/> : beat?.kind === 'ride' ? <RideScene key={beat.id} beat={beat} ready={ready} fine={quality !== 'low'} /> : <>
             <WorldScene environment={environment} fine={quality !== 'low'} />
             <ArrivalWitness/>
             {environment === 'samarkand-dusk' && (

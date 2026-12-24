@@ -121,14 +121,14 @@ const wheel = (x: number, z: number, r = .52, wide = .42): BufferGeometry[] => {
     return out;
 };
 /** A pressurised rover for six: round cabin with a wide windscreen, six sprung wheels, a rack on the roof and a hatch at the back. */
-export const buildRover = (coat = SHELL) => () => {
+export const buildRover = (coat = SHELL, wheels = true) => () => {
     const out: BufferGeometry[] = [];
     out.push(piece(new CapsuleGeometry(1.12, 2.9, 10, 26), coat, [0, 1.95, -.1], AHEAD, [1.06, 1, .92]), piece(box(2.1, .4, 4.6, .12), '#4d5357', [0, 1.05, 0]), piece(box(2.32, .16, 4.2, .06), OCHRE, [0, 1.42, -.1]));
     // windscreen and its frame, side ports
     out.push(piece(new SphereGeometry(1.03, 26, 14, 0, Math.PI, .55, 1.05), '#16222b', [0, 1.98, 1.42], [0, 0, 0], [1.05, .92, 1.04]), piece(box(.07, .9, .08, .02), coat, [0, 2.12, 2.44], [-.3, 0, 0]));
     for (const s of [-1, 1]) {
         for (const z of [-.95, 0, .85]) out.push(piece(pipe(.27, .08, .27, 20), '#16222b', [s * 1.16, 2.1, z], ACROSS), piece(new TorusGeometry(.29, .045, 8, 22), STEEL, [s * 1.17, 2.1, z], [0, Math.PI / 2, 0]));
-        for (const z of [-1.75, 0, 1.75]) { out.push(...wheel(s * 1.42, z)); out.push(hose([[s * .8, 1.05, z * .8], [s * 1.12, .95, z], [s * 1.3, .55, z]], .07, STEEL, 7, 10)); }
+        for (const z of [-1.75, 0, 1.75]) { if (wheels) out.push(...wheel(s * 1.42, z)); out.push(hose([[s * .8, 1.05, z * .8], [s * 1.12, .95, z], [s * 1.3, .55, z]], .07, STEEL, 7, 10)); }
         out.push(piece(slab([[2.4, 1.05], [2.4, 1.2], [-2.5, 1.2], [-2.5, 1.05]], .5, .02), coat, [s * 1.42, .12, 0]));
         out.push(piece(pipe(.12, .1, .13, 14), '#fff3cf', [s * .62, 1.28, 2.42], AHEAD), piece(box(.3, .14, .08, .03), '#d2442f', [s * .7, 1.35, -2.36]), piece(box(.5, .42, .9, .06), '#5a6166', [s * .62, 3.12, -.9]));
         out.push(hose([[s * .95, 2.75, -1.6], [s * .98, 3.02, -1.4], [s * .98, 3.02, 1], [s * .85, 2.78, 1.25]], .03, STEEL, 6, 20));
@@ -138,6 +138,9 @@ export const buildRover = (coat = SHELL) => () => {
     for (let i = 0; i < 6; i++) out.push(piece(box(.9, .035, .1, .01), '#2a3f63', [0, 3.03, -.05 + i * .13]));
     return join(out);
 };
+
+/** One of its wheels, turning about its own middle. */
+export const buildRoverWheel = () => join(wheel(0, 0)).translate(0, -.52, 0);
 
 /** A ship that lands on its tail: 19 m of steel on four legs, dark tiles down its weather side. */
 export const buildLander = (band = OCHRE) => () => {
