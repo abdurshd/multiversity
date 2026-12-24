@@ -1,4 +1,5 @@
 import { MessLine } from './places/MessLine';
+import { Camp } from './Camp';
 import { PrintYard } from './places/Philadelphia';
 /* 18th-century North America: Philadelphia 1776, Valley Forge winter camp,
    and the Yorktown siege field. Same stylized-procedural approach as the
@@ -394,34 +395,6 @@ function LibertyBell({ position }: { position: [number, number, number] }) {
 }
 
 // ─── Valley Forge: log huts in the snow ────────────────────────────────────
-function CampTents({ at, count = 6 }: { at: [number, number, number]; count?: number }) {
-    const geometry = useMemo(() => gableGeometry(3.72, 2.36, 5.7), []);
-    const fastening = useMemo(() => Array.from({ length: count }, (_, i) => {
-        const x = (i % 3) * 8;
-        const z = Math.floor(i / 3) * -7.3;
-        return [
-            piece('canvasOpening', [x, 0.82, z + 2.86], [2.17, 1.58, 1], '#675d4e'),
-            beam([x - 1.14, 0.06, z + 2.94], [x, 1.66, z + 2.94], 0.115, '#b8aa91'),
-            beam([x + 1.14, 0.06, z + 2.94], [x, 1.66, z + 2.94], 0.115, '#b8aa91'),
-            ...[-1, 1].flatMap(s => [
-                beam([x - 2.4, 0.13, z + s * 3.19], [x - 1.12, 0.96, z + s * 2.32], 0.05, '#887962'),
-                beam([x + 2.3, 0.13, z + s * 3.19], [x + 1.1, 0.96, z + s * 2.32], 0.05, '#887962'),
-                box([x + s * 2.25, 0.15, z + 3.14], [0.13, 0.25, 0.13], '#6e5840'),
-            ]),
-        ];
-    }).flat(), [count]);
-    return (
-        <group position={at}>
-            {Array.from({ length: count }, (_, i) => (
-                <mesh key={i} position={[(i % 3) * 8, 0.02, Math.floor(i / 3) * -7.3]} rotation={[0, Math.PI / 2, 0]} geometry={geometry} castShadow>
-                    <meshStandardMaterial color={i % 3 ? '#d5cbb2' : '#bab9a7'} roughness={1} />
-                </mesh>
-            ))}
-            <Scenery pieces={fastening} />
-        </group>
-    );
-}
-
 export function ValleyForge() {
     const huts = useMemo(() => {
         const rand = mulberry32(72);
@@ -479,7 +452,7 @@ export function ValleyForge() {
             <Fire position={[-24, 0, 16]} scale={0.85} />
             <Fire position={[22, 0, 14]} scale={0.77} />
             <Standard side="continental" at={[6.9, 0.04, 7.6]} height={6.8} />
-            <CampTents at={[-32, 0, 22]} />
+            <Camp at={[-25, 0, 15]} long={3} rows={2} scale={1.75} bells={false} />
             <Grove at={[0, 0, -54]} count={41} span={[171, 19]} snowy seed={8} />
             <Grove at={[-55, 0, -12]} count={20} span={[17, 75]} snowy seed={41} />
             <Grove at={[54, 0, -12]} count={20} span={[17, 75]} snowy seed={462} />
@@ -553,7 +526,7 @@ export function YorktownField() {
             <RailFence sturdy from={[-88, 22]} to={[-47, 59]} />
             <RailFence sturdy from={[41, 13]} to={[92, 51]} />
             <RailFence sturdy from={[-90, -25]} to={[-51, -12]} />
-            <CampTents at={[-21, 0, 59]} count={6} />
+            <Camp at={[-13, 0, 52]} long={3} rows={2} scale={1.75} bells={false} />
             <Standard side={french ? 'french' : 'continental'} at={[-27, 0, 48]} />
             {mode === 'allied' && <Standard side="french" at={[22, 0, 49]} />}
             <Grove at={[-69, 0, -52]} count={21} span={[28, 69]} seed={19} />
@@ -886,7 +859,7 @@ export function PhiladelphiaWinter() {
             <RailFence sturdy from={[30, -16]} to={[59, 4]} />
             <RailFence sturdy from={[-31, -54]} to={[-15, -65]} />
             <RailFence sturdy from={[14, -64]} to={[30, -55]} />
-            <CampTents at={[-26, 0, 56]} count={4} />
+            <Camp at={[-18, 0, 50]} long={3} rows={2} scale={1.75} bells={false} />
             <Fire position={[-13, 0, 59]} scale={0.86} />
             <Standard side="british" at={[8.8, 0.03, -64]} height={7.3} />
             <Grove at={[0, 0, -91]} count={27} span={[108, 19]} snowy seed={61} />

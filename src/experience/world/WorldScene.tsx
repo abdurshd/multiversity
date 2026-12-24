@@ -232,7 +232,7 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         disc: { pos: [300, 340, 160], color: '#fff3d4', size: 28 }, clouds: true,
     },
     'springfield': {
-        skyTop: '#1c2238', skyHorizon: '#a35a3a', fog: '#4a3e46', sun: '#ffb070',
+        skyTop: '#232c48', skyHorizon: '#a9745c', fog: '#4c4650', sun: '#ffd0a4',
         sunPos: [-90, 26, 60], ambient: 0.79, ground: '#ae9565', groundVar: '#85744f',
         disc: { pos: [-300, 70, 200], color: '#ffc488', size: 24 }, clouds: true,
     },

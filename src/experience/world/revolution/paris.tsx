@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
 import type { Vec3 } from '../../types';
+import { Sea } from '../../look/Sea';
 import { mulberry32 } from '../parts';
 import { useExperience } from '../../store';
 import { Arch, Batch, Beam, Block, People, Standard, Surface, Torch, Wall } from './scenery';
@@ -214,7 +215,7 @@ function Bastille({ beat }: { beat: string }) {
                 <Block at={[0, 3.52, -1.1]} size={[6.75, 7.4, 0.14]} color="#2c2727" />
                 <Bridge state={surrendered ? 'open' : battle ? 'battle' : 'closed'} />
             </group>
-            <Surface at={[0, 0.073, 15]} size={[62, 11.7]} color="#769595" style="water" repeat={[5, 1]} wet />
+            <Sea y={0.073} z={15} size={62} depth={11.7} color="#4c625c" calm />
             <Batch pieces={[
                 piece([0, 0.27, 21.03], [62, 0.47, 0.68], '#746858'),
                 piece([0, 0.19, 9.03], [62, 0.32, 0.52], '#625b50'),

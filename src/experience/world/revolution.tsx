@@ -2,6 +2,7 @@ import { RoadWatch } from './places/RoadWatch';
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { type Group } from 'three';
+import { Sea } from '../look/Sea';
 import type { CastPlacement, CharacterDef, Vec3 } from '../types';
 import { useExperience } from '../store';
 import { HeroCharacter } from './HeroCharacter';
@@ -214,7 +215,7 @@ export function Varennes() {
 function Seine({ occupied = false, restoration = false }: { occupied?: boolean; restoration?: boolean }) {
     return (
         <>
-            <Surface at={[0, 0.045, -27]} size={[114, 35]} color="#749099" style="water" repeat={[9, 3]} wet />
+            <Sea y={0.05} z={-27} size={150} depth={35} color="#4a6a6c" calm />
             <Surface at={[0, 0.048, 2]} size={[101, 25]} color="#aa9c83" style="cobbles" repeat={[10, 2]} />
             <Wall at={[0, 0.44, -10]} size={[102, 0.88, 1.0]} color="#a69076" courses={[9, 1]} />
             <Wall at={[0, 1.06, -9.6]} size={[102, 0.45, 0.77]} color="#b0a087" courses={[9, 1]} />

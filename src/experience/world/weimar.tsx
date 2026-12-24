@@ -9,6 +9,8 @@ import { LooseNotes } from './Dispatches';
    the Reich President's study, the Wolf's Lair briefing hut) and Berlin (Reichstag 1933,
    Bendlerblock 1944). No Nazi symbols appear anywhere, by design. */
 import { useMemo } from 'react';
+import { BufferAttribute, BufferGeometry } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
 import { Fire } from './parts';
@@ -404,25 +406,79 @@ function Reichstag({ burning, imperial = false }: { burning: boolean; imperial?:
     );
 }
 
+/** Hipped roof over a wing, its ridge along the longer side. */
+function wingRoof(x: number, z: number, wide: number, deep: number, base: number, rise: number) {
+    const w = wide / 2, d = deep / 2, along = wide > deep, inset = Math.min(w, d);
+    const ridge: Vec3[] = along ? [[x - w + inset, base + rise, z], [x + w - inset, base + rise, z]] : [[x, base + rise, z - d + inset], [x, base + rise, z + d - inset]];
+    const [p, q, r, s]: Vec3[] = [[x - w, base, z - d], [x + w, base, z - d], [x + w, base, z + d], [x - w, base, z + d]], [m, n] = ridge;
+    const faces = along ? [[p, m, n], [p, n, q], [r, n, m], [r, m, s], [s, m, p], [q, n, r]] : [[p, m, q], [q, m, n], [q, n, r], [r, n, s], [s, n, m], [s, m, p]];
+    const shape = new BufferGeometry();
+    shape.setAttribute('position', new BufferAttribute(new Float32Array(faces.flat(2)), 3));
+    shape.computeVertexNormals();
+    return shape;
+}
+
+const buildBendlerRoofs = () => mergeGeometries([
+    wingRoof(0, -80, 100, 22, 27.8, 7.5), wingRoof(-40, -49, 20, 48, 27.8, 6.5), wingRoof(40, -49, 20, 48, 27.8, 6.5),
+]);
+
 function Bendlerblock() {
-    const grey = '#9a968b';
-    const body = useMemo(() => [
-        b(0, 13, -80, 96, 26, 18, grey),
-        b(-40, 13, -50, 16, 26, 44, '#8f8b80'),
-        b(40, 13, -50, 16, 26, 44, '#8f8b80'),
-        b(0, 26.6, -80, 97, 1.2, 19, '#7c786e'),
-        ...windowGrid({ axis: 'z', plane: -71, facing: 1, from: -28, to: 28, cols: 11, rows: 4, y0: 5, rowGap: 5.6, w: 2.4, h: 3.6, glass: '#3f4648', frame: '#b6b2a6' }),
-        ...windowGrid({ axis: 'x', plane: -32, facing: 1, from: -66, to: -32, cols: 6, rows: 4, y0: 5, rowGap: 5.6, w: 2.4, h: 3.6, glass: '#3f4648', frame: '#b6b2a6' }),
-        ...windowGrid({ axis: 'x', plane: 32, facing: -1, from: -66, to: -32, cols: 6, rows: 4, y0: 5, rowGap: 5.6, w: 2.4, h: 3.6, glass: '#3f4648', frame: '#b6b2a6' }),
-        // rubble and bomb damage
-        b(-28, 1, 20, 9, 2, 6, '#7b746a', [0.1, 0.4, 0.05]),
-        b(30, 0.8, 30, 7, 1.6, 5, '#857e72', [0, -0.3, 0.1]),
-        b(44, 6, -32, 8, 12, 2, '#6f6b62', [0, 0, 0.25]),
-    ], []);
+    const stone = '#aaa495', wing = '#a39d8e', trim = '#c2bbaa', glass = '#2f393d';
+    const body = useMemo(() => {
+        const row = { rows: 4, y0: 6.4, rowGap: 5.6, h: 3.4, glass, frame: trim };
+        const courses = [2.9, 9.6, 15.2, 20.8];
+        return [
+            b(0, 13, -80, 96, 26, 18, stone),
+            b(-40, 13, -50, 16, 26, 44, wing),
+            b(40, 13, -50, 16, 26, 44, wing),
+            // plinth, string courses and cornice run round the whole court
+            ...courses.flatMap((y, i) => {
+                const out = i ? 0.35 : 0.8, tall = i ? 0.42 : 0.7;
+                return [
+                    b(0, y, -71 + out / 2, 64, tall, out, trim),
+                    ...[-1, 1].flatMap((side) => [
+                        b(side * (32 - out / 2), y, -49.5, out, tall, 43, trim),
+                        b(side * 40, y, -28 + out / 2, 16 + out * 2, tall, out, trim),
+                    ]),
+                ];
+            }),
+            b(0, 26.9, -80, 99.6, 1.8, 21.6, trim), b(-40, 26.9, -49, 19.6, 1.8, 47.6, trim), b(40, 26.9, -49, 19.6, 1.8, 47.6, trim),
+            // corner stones, alternately long and short
+            ...[-48, -32, 32, 48].flatMap((x) => Array.from({ length: 18 }, (_, i) => b(x, 1.2 + i * 1.42, -28, i % 2 ? 1.5 : 2.3, 1.3, i % 2 ? 2.3 : 1.5, i % 3 ? '#b3ad9d' : '#a8a292'))),
+            ...windowGrid({ ...row, axis: 'z', plane: -71, facing: 1, from: -27, to: -9, cols: 4, w: 2.4 }),
+            ...windowGrid({ ...row, axis: 'z', plane: -71, facing: 1, from: 9, to: 27, cols: 4, w: 2.4 }),
+            ...windowGrid({ ...row, axis: 'z', plane: -71, facing: 1, from: -4.2, to: 4.2, cols: 3, rows: 2, y0: 17.6, w: 2.2 }),
+            ...windowGrid({ ...row, axis: 'x', plane: -32, facing: 1, from: -66, to: -32, cols: 7, w: 2.4 }),
+            ...windowGrid({ ...row, axis: 'x', plane: 32, facing: -1, from: -66, to: -32, cols: 7, w: 2.4 }),
+            ...[-40, 40].flatMap((x) => windowGrid({ ...row, axis: 'z' as const, plane: -28, facing: 1, from: x - 4.7, to: x + 4.7, cols: 3, w: 2.2 })),
+            // the portal: steps, pilasters, balcony and tall doors
+            b(0, 7.4, -70.4, 13, 14.8, 1.8, '#b5ae9d'), b(0, 6, -69.4, 6.2, 11.4, 0.5, '#241f1b'),
+            b(-1.5, 5.6, -69.1, 2.8, 10.4, 0.3, '#4a3a2b'), b(1.5, 5.6, -69.1, 2.8, 10.4, 0.3, '#4a3a2b'),
+            ...[-5.2, -3.9, 3.9, 5.2].map((x) => b(x, 6.6, -69.2, 0.9, 13.2, 0.9, trim)),
+            b(0, 14.1, -68.6, 14.4, 1.1, 4.2, trim), b(0, 15.9, -66.8, 14, 0.35, 0.4, trim),
+            ...Array.from({ length: 15 }, (_, i) => b(-6.65 + i * 0.95, 15.1, -66.8, 0.3, 1.5, 0.3, '#b0a998')),
+            ...Array.from({ length: 4 }, (_, i) => b(0, 0.25 + i * 0.32, -65.4 - i * 0.9, 13 - i * 0.8, 0.5 + i * 0.02, 5 - i * 0.6, '#9d978a')),
+            // dormers and chimneys
+            ...[-26, -13, 0, 13, 26].flatMap((x) => [b(x, 30, -72.6, 3, 3.2, 3.6, '#8f897c'), b(x, 30.1, -70.75, 1.8, 2, 0.12, glass), b(x, 31.8, -72.4, 3.6, 0.4, 4.4, '#4d4a4a')]),
+            ...[-34, -7, 7, 34].map((x) => b(x, 35, -81, 1.8, 5.5, 1.4, '#7c4f40')),
+            ...[-40, 40].map((x) => b(x, 34, -52, 1.6, 5, 1.4, '#7c4f40')),
+        ];
+    }, []);
+    // bricks shaken loose by the bombing, swept into heaps against the walls
+    const rubble = useMemo(() => [[-26, 24, 6], [31, 32, 7], [45, -22, 5], [-29, -30, 4]].flatMap(([x, z, wide], heap) => Array.from({ length: 70 }, (_, i) => {
+        const roll = (n: number) => { const v = Math.sin(heap * 91.7 + i * 12.9 + n * 78.2) * 43758.5; return v - Math.floor(v); };
+        const away = Math.sqrt(roll(1)) * wide, turn = roll(2) * 6.28, size = 0.5 + roll(3) * 0.9;
+        return b(x + Math.cos(turn) * away, 0.15 + (1 - away / wide) * 1.7 * roll(4), z + Math.sin(turn) * away * 0.7, size * 1.4, size * 0.7, size, ['#8a5a48', '#7b746a', '#97897a', '#6f6b62'][i % 4], [roll(5), roll(6) * 3, roll(7)]);
+    })), []);
     return (
         <group>
             <Batch items={body} shadow />
+            <Batch items={rubble} shadow />
+            <Model build={buildBendlerRoofs} roughness={0.9} metalness={0} grain="none" both paint="#5a4f4c" />
             <Surface at={[0, 0.05, -45]} size={[64, 44]} kind="setts" tile={6} />
+            <Grove positions={[[-19, 0, -56], [19, 0, -56], [-19, 0, -38], [19, 0, -38]]} seed={44} />
+            <Motorcar at={[-24, 0.1, -20]} angle={0.5} scale={1.5} />
+            <Motorcar at={[23, 0.1, -44]} angle={-1.6} scale={1.5} />
             <SmokeColumn at={[-70, 0, -110]} height={60} color="#4b4746" spread={2.2} />
             <SmokeColumn at={[90, 0, -40]} height={50} color="#59534e" spread={2} />
         </group>

@@ -492,7 +492,7 @@ export function Reykjavik1986() {
                 <planeGeometry args={[280, 130]} />
                 <meshStandardMaterial map={grass} color="#ffffff" roughness={1} userData={{ grain: 'ground' }} />
             </mesh>
-            <Surface at={[-4, 0.07, -6]} size={[10, 50]} kind="gravel" tile={6} />
+            <Surface at={[-4, 0.07, -6]} size={[7, 46]} kind="setts" tile={6} />
             <InstancedBoxes shadow items={rocks} />
             <Sea color="#3a5566" y={0.1} z={-370} size={900} depth={620} />
             <MountainChain centers={[[-120, -420, 120, 40, 46], [40, -440, 140, 46, 56], [200, -410, 90, 36, 38]]} snow seed={89} />

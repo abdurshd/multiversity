@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Wood, type Planted } from '../../look/Wood';
 import type { Vec3 } from '../../types';
+import { Sea } from '../../look/Sea';
 import { mulberry32 } from '../parts';
 import { softSprite } from '../textures';
 import { Arch, Batch, Beam, Block, People, Standard, Surface, Torch, Wall } from './scenery';
@@ -321,7 +322,7 @@ export function ValmyLandscape({ beat }: { beat: string }) {
 function Crossing({ at }: { at: Vec3 }) {
     return (
         <group position={at}>
-            <Surface at={[0, 0.046, 0]} size={[285, 17]} color="#658696" style="water" repeat={[18, 2]} wet />
+            <Sea y={0.05} z={0} size={285} depth={17} color="#476a72" calm />
             <Batch pieces={[-1, 1].flatMap((side) => [
                 piece([0, 0.23, side * 8.9], [285, 0.53, 2.89], '#6e7352'),
                 piece([0, 0.27, side * 8.56], [285, 0.27, 0.59], '#9e9477'),

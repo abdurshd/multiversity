@@ -7,7 +7,7 @@ import {
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Helmet } from '../types';
 
-type Triple = [number, number, number];
+export type Triple = [number, number, number];
 const tone = new Color();
 const place = new Matrix4();
 const spin = new Quaternion();

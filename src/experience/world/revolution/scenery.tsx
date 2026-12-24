@@ -70,7 +70,7 @@ export function Beam({ from, to, width, color }: { from: Vec3; to: Vec3; width: 
     );
 }
 
-type SurfaceStyle = 'cobbles' | 'limestone' | 'dirt' | 'water';
+type SurfaceStyle = 'cobbles' | 'limestone' | 'dirt';
 const surfaces = new Map<string, THREE.CanvasTexture>();
 
 function surfaceTexture(style: SurfaceStyle, repeat: [number, number]) {
@@ -81,7 +81,7 @@ function surfaceTexture(style: SurfaceStyle, repeat: [number, number]) {
     canvas.width = canvas.height = 256;
     const ctx = canvas.getContext('2d')!;
     const random = mulberry32(112);
-    ctx.fillStyle = style === 'water' ? '#537b80' : '#7a7063';
+    ctx.fillStyle = '#7a7063';
     ctx.fillRect(0, 0, 256, 256);
     if (style === 'cobbles' || style === 'limestone') {
         const mortar = style === 'limestone' ? 2 : 3;
@@ -100,9 +100,9 @@ function surfaceTexture(style: SurfaceStyle, repeat: [number, number]) {
     for (let i = 0; i < 4200; i++) {
         const x = random() * 256;
         const y = random() * 256;
-        const long = style === 'water' ? 3 + random() * 30 : 1 + random() * 2;
+        const long = 1 + random() * 2;
         ctx.fillStyle = random() < 0.56 ? '#1e211f24' : '#efe4ca29';
-        ctx.fillRect(x, y, long, style === 'water' ? 0.55 : 1.3);
+        ctx.fillRect(x, y, long, 1.3);
     }
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;

@@ -55,6 +55,7 @@ export const sites: Record<string, Site> = {
 const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
     'cuba-choice':{at:[1,.2,12.5],turn:0,scale:.72},'black-saturday':{at:[1,.2,12.5],turn:0,scale:.72},'luna-choice':{at:[1,.2,12.5],turn:0,scale:.72},
     'kings-trial':{at:[4.4,.2,3.4],turn:.1,scale:.5},'terror-choice':{at:[-4.6,.2,3.2],turn:-.1,scale:.5},'brumaire-choice':{at:[4.4,.2,3],turn:.1,scale:.5},
+    'dday-choice':{at:[-2,.1,-4.6],turn:.15,scale:1},'dday-choice-b':{at:[-2,.1,-4.6],turn:.15,scale:1},
     'fords-choice':{at:[-1.6,.2,.6],turn:0,scale:.5},
 };
 

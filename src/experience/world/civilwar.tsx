@@ -9,7 +9,8 @@ import { Returns } from './places/Returns';
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { Citizens, Fire, Particles, Tents, Trees, mulberry32 } from './parts';
+import { Camp } from './Camp';
+import { Citizens, Fire, Particles, Trees, mulberry32 } from './parts';
 import { brickTexture } from './textures';
 import { Blocks, GroundDetail, LandmarkSign, WindowBay, type Block } from './civilwar/details';
 import { useLincolnScene, whiteHouseScenes } from './civilwar/useLincolnScene';
@@ -856,8 +857,8 @@ export function Washington1861({ year = 1861 }: { year?: 1861 | 1917 }) {
                 )}
             </group>
             {/* Union volunteers camped on the Mall */}
-            {!modern && <Tents position={[60, 0, -20]} count={18} color="#efeadc" seed={7} />}
-            {!modern && <Tents position={[-60, 0, -24]} count={14} color="#efeadc" seed={8} />}
+            {!modern && <Camp at={[62, 0, 6]} turn={-1.2} rows={3} long={7} seed={7} />}
+            {!modern && <Camp at={[-64, 0, 2]} turn={1.2} rows={2} long={7} seed={8} />}
             {[[-16, 10], [16, 10], [-16, 40], [16, 40]].map(([x, z]) => (
                 <Flag key={`${x}${z}`} position={[x, 0, z]} kind={usFlag} height={9} />
             ))}

@@ -1,4 +1,5 @@
 import { useMemo, useRef } from 'react';
+import { Sea } from '../../look/Sea';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '../../types';
@@ -349,38 +350,6 @@ function cityModel(beat: string, ending?: string) {
     return model;
 }
 
-function Water({ animate }: { animate: boolean }) {
-    const material = useRef<THREE.ShaderMaterial>(null);
-    const uniforms = useMemo(() => ({ time: { value: 0 } }), []);
-    useFrame((_, delta) => { if (animate && material.current) uniforms.time.value += Math.min(delta, .07); });
-    return <mesh position={[-29, -.29, -15]} rotation={flat}>
-        <planeGeometry args={[14.1, 111]} />
-        <shaderMaterial ref={material} uniforms={uniforms}
-            vertexShader={`
-                varying vec2 vUv;
-                void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
-            `}
-            fragmentShader={`
-                uniform float time;
-                varying vec2 vUv;
-                void main() {
-                    float t = time * 0.32;
-                    float waves = sin(612.0 * vUv.y + sin(vUv.x * 22.0 + t) * 3.4 + t * 2.0);
-                    float chop = sin(247.0 * vUv.y + vUv.x * 31.0 - t * 1.16);
-                    float ripple = pow(max(0.0, (waves + chop * .39) * .72), 5.0);
-                    float shadow = smoothstep(0.0, 0.3, vUv.x) * (1.0 - smoothstep(0.7, 1.0, vUv.x));
-                    float reflected = pow(max(0.0, sin(vUv.x * 20.0 + sin(vUv.y * 92.0 + t) * .24)), 8.0);
-                    vec3 c = mix(vec3(.052,.086,.103), vec3(.102,.162,.181), shadow);
-                    c += ripple * shadow * vec3(.024,.038,.049);
-                    c += reflected * vec3(.052,.031,.018) * (.45 + ripple);
-                    gl_FragColor = vec4(c, 1.0);
-                    #include <tonemapping_fragment>
-                    #include <colorspace_fragment>
-                }
-            `} />
-    </mesh>;
-}
-
 function Exhaust({ animate, steam }: { animate: boolean; steam: boolean }) {
     const ref = useRef<THREE.Group>(null);
     const sources: Vec3[] = steam ? [[29, 16.65, -23.2], [32.1, 19.15, -43.2], [18.4, 3.66, -7.47]] : [[29, 16.65, -23.2], [32.1, 19.15, -43.2]];
@@ -425,7 +394,7 @@ export function PetrogradStreet({ beat, ending, animate }: { beat: string; endin
         <Surface finish="brick" position={[28.4, 3.63, -14.247]} size={[12, 7.1]} repeat={[5, 3]} />
         <Surface finish="brick" position={[22.392, 3.65, -23]} size={[17.5, 7]} repeat={[7, 3]} rotation={[0, -Math.PI / 2, 0]} />
         <Surface finish="brick" position={[22.392, 3.65, -43]} size={[17.5, 7]} repeat={[7, 3]} rotation={[0, -Math.PI / 2, 0]} />
-        <Water animate={animate} />
+        <Sea x={-29} y={-.29} z={-15} size={14.1} depth={111} color="#1f3a42" calm />
         <Banner position={[-5.42, 8.20, -36.11]} width={1.2} length={3.1} outside animate={animate} />
         <Banner position={[5.42, 8.20, -36.11]} width={1.2} length={3.1} outside animate={animate} />
         <Actor key={late ? 'late' : 'bread'} position={[-9.64, .14, 6.18]} facing={-2.46} role="worker" variation={4} animate={animate} action={late ? 'wait' : 'exchange'} />

@@ -153,7 +153,13 @@ export function Grove({ positions, style = 'linden', seed = 13 }: {
             : style === 'forest' ? { at, tall: 15 + random() * 11, species: random() < .3 ? 'pine' : 'oak', leaf: random() < .3 ? '#8a7440' : undefined }
             : { at, tall: 10 + random() * 6, species: 'linden' });
     }, [positions, seed, style]);
-    return <Wood trees={trees} far={trees.length > 70} shadow />;
+    // a large wood keeps its full leaves only where the camera stands
+    const [near, far] = useMemo(() => {
+        if (trees.length <= 70) return [trees, []];
+        const ranked = [...trees].sort((one, two) => Math.hypot(one.at[0], one.at[2]) - Math.hypot(two.at[0], two.at[2]));
+        return [ranked.slice(0, 26), ranked.slice(26)];
+    }, [trees]);
+    return <><Wood trees={near} shadow />{far.length > 0 && <Wood trees={far} far />}</>;
 }
 
 export function Box({ at, size, color, rotation, metalness = 0, shadow = false }: Placement & { metalness?: number; shadow?: boolean }) {
