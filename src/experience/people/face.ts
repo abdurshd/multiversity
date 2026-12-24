@@ -23,6 +23,11 @@ const MOODS: Partial<Record<ClipName, Mood>> = {
     argue: 'stern', urge: 'stern', aim: 'stern', charge: 'stern', thrust: 'stern', slash: 'stern', draw: 'stern', fire: 'stern', 'ride-charge': 'stern',
     cheer: 'glad', clap: 'glad', think: 'worried', crouch: 'worried', kneel: 'grieving',
 };
+/** What some faces show when nothing else is going on. */
+const NATURE: Record<string, Mood> = {
+    kaiser: 'stern', timur: 'stern', robespierre: 'stern', macarthur: 'stern', goebbels: 'stern', schleicher: 'stern', raskin: 'stern', whitlock: 'stern', nicholas: 'stern', hindenburg: 'stern',
+    'marco-abed': 'worried', anna: 'worried', 'anna-gown': 'grieving', pensioner: 'worried', chen: 'worried', rossi: 'worried', tanaka: 'worried', 'timur-abed': 'grieving',
+};
 /** Motions that carry the head with them: the figure looks where it is going. */
 const BUSY = new Set<ClipName>(['run', 'fire', 'aim', 'reload', 'charge', 'thrust', 'slash', 'draw', 'fall', 'fall2', 'ride-charge']);
 
@@ -164,7 +169,9 @@ export class Face {
     /** The mixer leaves a bone alone while its track stands still, so the turn added last frame has to come off first. */
     relax() { if (this.posed && this.head) { this.head.quaternion.copy(this.posed); this.posed = null; } }
 
-    private speaks() { const by = speech.by; return by !== null && (this.who === by || this.who.startsWith(by + '-')); }
+    private speaks() { return speech.isBy(this.who); }
+
+    private feels(clip: ClipName, mood?: Mood): Mood { return mood ?? MOODS[clip] ?? NATURE[this.who] ?? 'calm'; }
 
     /** After the mixer has posed the body. */
     update(now: Moment) {
@@ -258,7 +265,7 @@ export class Face {
             yaw = MathUtils.clamp(Math.atan2(aim.x, aim.z), -.8, .8) * share;
             pitch = MathUtils.clamp(-Math.atan2(aim.y, Math.hypot(aim.x, aim.z)), -.3, .35) * share * .8;
         } else if (free) { yaw = plan.yaw * .4; pitch = plan.pitch * .4; }
-        pitch += LOOKS[mood ?? MOODS[clip] ?? 'calm'].gaze;
+        pitch += LOOKS[this.feels(clip, mood)].gaze;
         this.yaw += (yaw - this.yaw) * ease(dt, 3.2);
         this.pitch += (pitch - this.pitch) * ease(dt, 3.2);
         // a little life while speaking: the head marks the stressed words
@@ -324,7 +331,7 @@ export class Face {
     }
 
     private moveBrows({ dt, clip, mood }: Moment) {
-        const goal = LOOKS[mood ?? MOODS[clip] ?? 'calm'], look = this.look;
+        const goal = LOOKS[this.feels(clip, mood)], look = this.look;
         const k = ease(dt, 1.4);
         for (const key of Object.keys(goal) as (keyof Look)[]) look[key] += (goal[key] - look[key]) * k;
         const lift = this.stress * 3.4 + Math.max(0, -this.eyePitch) * 5;

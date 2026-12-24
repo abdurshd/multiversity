@@ -7,13 +7,17 @@ import { speech } from '../audio/speech';
 
 const subscribeMuted = (notify:()=>void) => sound.subscribe(notify);
 
-/** A line names its speaker by id or by the name shown on screen. */
+const slug = (name: string) => name.toLowerCase().normalize('NFKD').replace(/[̀-ͯʻʼ'.]/g, '').normalize('NFC').trim().replace(/\s+/g, '-');
+/** Speakers who have no entry among an episode's characters, by the name on screen. */
+const KNOWN: Record<string, string> = { 'nikolay-i': 'nicholas', '니콜라이-1세': 'nicholas' };
+
+/** A line names its speaker by id or by the name shown on screen. Returns every name a figure on the stage may go by. */
 function characterOf(speaker: string | undefined): string | null {
-    if (!speaker) return null;
+    if (!speaker || speaker === 'The Chronicle') return null;
     const characters = useExperience.getState().script?.characters ?? {};
-    if (characters[speaker]) return speaker;
-    const known = Object.values(characters).find(c => c.name === speaker);
-    return known?.id ?? (/^[a-z][a-z0-9-]*$/.test(speaker) ? speaker : null);
+    const known = characters[speaker] ?? Object.values(characters).find(c => c.name === speaker);
+    const name = slug(speaker);
+    return [...new Set([known?.id, known && slug(known.name), name, KNOWN[name]])].filter(Boolean).join(' ');
 }
 
 /**

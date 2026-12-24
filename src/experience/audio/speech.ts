@@ -119,7 +119,7 @@ let line: Line | null = null;
 let murmur: Lips | null = null;
 
 export const speech = {
-    /** A line appears on screen. `by` is the id of the character who says it, null for the narrator. Returns the way to end it. */
+    /** A line appears on screen. `by` holds the names of the character who says it, parted by spaces, and is null for the narrator. Returns the way to end it. */
     say(by: string | null, text: string, aloud: boolean): () => void {
         const mine: Line = { by, text, words: null, recorded: null, audio: null, state: aloud ? 'waiting' : 'words', since: performance.now() };
         line = mine;
@@ -140,8 +140,12 @@ export const speech = {
         line.audio = null;
         line.since = performance.now();
     },
-    /** Id of the character who is speaking, null for the narrator or silence. */
+    /** Names of the character who is speaking, null for the narrator or silence. */
     get by() { return line?.by ?? null; },
+    /** Whether the line belongs to a figure: `lincoln` and `lincoln-indoors` both say what Abraham Lincoln says. */
+    isBy(who: string) {
+        return !!line?.by && line.by.split(' ').some(name => name === who || who.startsWith(`${name}-`) || `-${name}-`.includes(`-${who}-`));
+    },
     /** True while any line is on screen, also the narrator's. */
     get busy() { return !!line; },
     /** The speaker's mouth now. The object is reused by the next call. */

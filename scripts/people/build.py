@@ -495,6 +495,21 @@ class Person:
                 w += [{'Bip01 Spine2': 1.0}] * 7
             self.pieces.append(G.grid(G.Piece(material), rows, w, closed=False))
 
+    def necktie(self, material='tie', offset=.007):
+        """A knotted tie that lies on the shirt."""
+        z0, z1 = self.joints['Bip01 Neck'][2] + .006, self.body.waist + .02
+        chest = self.co[[('Spine' in d or 'Neck' in d) for d in self.dom]]
+        rows, w = [], []
+        for t in np.r_[0, .035, .07, .09, np.linspace(.16, .93, 9), 1]:
+            z = z0 + (z1 - z0) * t
+            half = .0125 if t < .05 else .0085 if t < .1 else .009 + .027 * t if t < .95 else .002
+            near = chest[(np.abs(chest[:, 2] - z) < .025) & (np.abs(chest[:, 0]) < .04)]
+            y = (near[:, 1].min() if len(near) else -.1) - offset - (.007 if t < .05 else .002)
+            rows.append(np.array([(-half, y + .003, z), (0, y - .002, z), (half, y + .003, z)]))
+            k = float(np.clip((z - self.joints['Bip01 Spine1'][2]) / .16, 0, 1))
+            w += [{'Bip01 Spine1': 1 - k, 'Bip01 Spine2': k}] * 3
+        self.pieces.append(G.grid(G.Piece(material), rows, w, closed=False, uvscale=(1, 4)))
+
     def fur(self, material='fur', r=.035):
         """A thick collar lying over the shoulders."""
         a = np.linspace(0, 2 * math.pi, 36, endpoint=False)
@@ -700,10 +715,17 @@ class Person:
             L = out.mean(2, keepdims=True)
             out = L / max(float(np.median(L[core])), 1) * mean_t
         else:
-            out = out * (mean_t / np.maximum(np.median(out[core], 0), 1)) ** .75
+            out = out * (mean_t / np.maximum(np.median(out[core], 0), 1))
         low = cv2.GaussianBlur(out, (0, 0), n / 9)
-        out = out / np.maximum(low, 1) * (low * .24 + mean_t * .76)  # lift painted studio shadows
-        a = cv2.GaussianBlur(alpha, (0, 0), 2)[..., None] * strength
+        light = np.maximum(low.mean(2, keepdims=True), 1)
+        out = out * (light * .42 + float(mean_t.mean()) * .58) / light  # lift painted studio shadows, keep the colour of cheeks and nose
+        base = float(mean_t.mean())
+        L = out.mean(2, keepdims=True)
+        soft = np.where(L > base, base + (L - base) * .5, L)  # a studio lamp's shine is not white skin
+        out = out * (soft / np.maximum(L, 1)) * .45 + soft * mean_t / base * .55
+        # hair and shadow beside the painted cheek stay out of the face
+        beside = np.clip((np.abs(pos[..., 0]) - .036) / .014, 0, 1) * np.clip((.8 - cv2.GaussianBlur(L[..., 0], (0, 0), n / 160) / base) / .2, 0, 1)
+        a = cv2.GaussianBlur(alpha * (1 - beside), (0, 0), 3)[..., None] * strength
         t = t * (1 - a) + np.clip(out, 0, 255) * a
         if tone:
             goal = rgb(tone) * 255
@@ -1003,9 +1025,9 @@ def dress(p):
             if p.part(i) == 'opacity':
                 p.drop[i] = True
     shirt = None
-    if s.get('shirt'):  # the dark red shirt of Male_Adult_03 shows in the opening of his jacket
+    if s.get('shirt'):  # a coloured shirt shows in the opening of the jacket
         hsv = cv2.cvtColor(p.tex['body', 'color'], cv2.COLOR_RGB2HSV).astype(np.float32)
-        red = (hsv[..., 1] > 105) & ((hsv[..., 0] > 165) | (hsv[..., 0] < 5)) & p.mask(('torso',))
+        red = (hsv[..., 1] > 105) & ((hsv[..., 0] > 165) | (hsv[..., 0] < 14)) & p.mask(('torso',))
         at = p.maps['body'][0]
         red &= (np.abs(at[..., 0]) < .085) & (at[..., 1] < j['Bip01 Spine2'][1]) & (at[..., 2] > top)
         shirt = cv2.GaussianBlur(cv2.morphologyEx(red.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 1)
@@ -1131,8 +1153,11 @@ def dress(p):
         p.collar('trim' if colour.get('trim') else 'cloth', .04, .006)
     if s.get('cravat'):
         if s['cravat'] != 'bowtie':  # that one closes the shirt's own collar
-            p.collar('linen', .05, .003)
-        p.bow('tie' if 'tie' in colour else 'linen', .024 if s['cravat'] != True else .03, 0 if s['cravat'] != True else .1)
+            p.collar('linen', *(.034, .001) if s['cravat'] == 'tie' else (.05, .003))
+        if s['cravat'] == 'tie':
+            p.necktie()
+        else:
+            p.bow('tie' if 'tie' in colour else 'linen', .024 if s['cravat'] != True else .03, 0 if s['cravat'] != True else .1)
     if s.get('sashover'):
         p.pieces.append(G.ring(p.body, 'sash', top + .03, .075, .02, bulge=.01))
     if s.get('fur'):

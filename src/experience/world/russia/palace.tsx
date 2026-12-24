@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { BoxGeometry, CylinderGeometry, LatheGeometry, SphereGeometry, Vector2 } from 'three';
 import { join, piece, pipe, type Triple } from '../../battle/machines';
 import { Crowd, type Member } from '../../people/Crowd';
+import { Notable } from '../../people/Figures';
 import type { Vec3 } from '../../types';
 import { Chairs, Table, type Place } from '../Furniture';
 import { flagstones, herringbone, rug } from '../floors';
@@ -42,8 +43,6 @@ export function WinterPalace() {
     const mine = id === 'sheet-choice' || line >= 3;
     const look = useMemo(HALL, []), carpet = useMemo(() => rug('#2f4a4c', '#3a2226', '#c9a65a'), []);
     const people = useMemo((): Member[] => [
-        // the Tsar, twenty-nine years old, behind his desk
-        { kind: 'officer-1825-bare', position: [2.9, F, -2.75], facing: -.42, clip: mine ? 'present' : 'talk', tint: GREEN, size: 1.07, phase: 1 },
         // a prince on his knees, then a clerk on his feet
         ...(mine ? [{ kind: 'victorian-gent', position: [-1.5, F, 2.2], facing: 2.5, clip: 'wait', tint: '#406a5b', phase: 3 } as Member] : [{ kind: 'officer-1825-bare', position: [-2.4, F, 2.2], facing: 2.4, clip: line >= 2 ? 'kneel' : 'listen', tint: '#31415c', phase: line >= 2 ? 0 : 4 } as Member]),
         { kind: 'guard-1825', position: [-4.8, F, 3.6], facing: 2.1, clip: 'breathe', tint: '#4a5f50', phase: 1 }, { kind: 'guard-1825', position: [.2, F, 4.6], facing: 2.8, clip: 'breathe', tint: '#4a5f50', phase: 3 },
@@ -68,6 +67,8 @@ export function WinterPalace() {
         <pointLight position={[-3.4, 9.6, 3.4]} color="#ffd29a" intensity={58} distance={30} decay={1.8} />
         <pointLight position={[-6, 6, 11]} color="#ffcf9c" intensity={36} distance={28} decay={1.8} />
         <hemisphereLight args={['#c79a78', '#33221e', .24]} />
+        {/* the Tsar, twenty-nine years old, behind his desk */}
+        <Notable model="nicholas" at={[2.9, F, -2.75]} facing={-.42} metre={M * 1.07} clip={mine ? 'present' : 'talk'} />
         <Crowd key={mine ? 'mine' : 'prince'} metre={M} members={people} />
     </>;
 }

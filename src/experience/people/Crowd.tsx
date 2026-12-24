@@ -162,7 +162,7 @@ function build(bake: Bake, geometry: BufferGeometry, count: number) {
 
 /** Kinds that come with more than one face. Members take turns, so that neighbours differ. */
 const TWINS: Record<string, readonly string[]> = Object.fromEntries([
-    'brodie', 'adrian', 'stahlhelm', 'soldier-1914', 'm1', 'pva', 'civilwar', 'greatcoat-1917', 'musketeer', 'grenadier', 'timurid-man', 'timurid-spear', 'timurid-woman', 'hanbok-man', 'hanbok-woman',
+    'brodie', 'adrian', 'stahlhelm', 'soldier-1914', 'm1', 'pva', 'civilwar', 'greatcoat-1917', 'musketeer', 'grenadier', 'timurid-man', 'timurid-spear', 'timurid-woman', 'hanbok-man', 'hanbok-woman', 'guard-1825', 'officer-1825-bare', 'victorian-gent', 'victorian-free', 'general', 'suit-man',
 ].map(kind => [kind, [kind, `${kind}-b`]]));
 /** Scatters small whole numbers over 0 to 1. */
 const scatter = (n: number) => { const s = Math.sin(n * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); };
