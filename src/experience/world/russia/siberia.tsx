@@ -105,8 +105,8 @@ function buildYard() {
     for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { log(out, 1.4, .09, [-3.4, .1 + i * .17, 5.8 + s * .6], 'x', i); log(out, 1.4, .09, [-3.4 + s * .6, .18 + i * .17, 5.8], 'z', i + 1); }
     out.push(piece(pipe(.11, 3.2, .1, 8), LOGS[0], [-5, 1.6, 5.8]), piece(pipe(.07, 5.2, .05, 8), LOGS[1], [-4.2, 3.3, 5.8], [0, 0, -1.25]), piece(pipe(.012, 2.2, .012, 5), '#8d7a5c', [-1.8, 3, 5.8]), piece(pipe(.16, .3, .19, 12), '#6a4e38', [-1.8, 1.8, 5.8]));
     for (const z of [1.1, 2.3]) out.push(piece(new BoxGeometry(2.6, .08, .32), '#8a6746', [4, .46, z]), piece(new BoxGeometry(.1, .44, .28), LOGS[0], [3, .22, z]), piece(new BoxGeometry(.1, .44, .28), LOGS[0], [5, .22, z]));
-    out.push(piece(new BoxGeometry(1.3, .9, .06), '#23302c', [6.4, 1.4, .1], [0, -.5, 0]), piece(new BoxGeometry(1.42, 1.02, .04), '#6a4e38', [6.41, 1.4, .07], [0, -.5, 0]), ...[-.5, .5].map(k => piece(new BoxGeometry(.07, 1.9, .07), '#6a4e38', [6.4 + k * .9, .95, .04 + k * .5])));
-    for (let i = 0; i < 6; i++) out.push(piece(new BoxGeometry(.1, .02 + i % 2 * .07, .01), '#e7e2d4', [6.02 + i * .14, 1.55, .32 + i * -.0 - .19 + i * .075], [0, -.5, i * .4]));
+    out.push(piece(new BoxGeometry(1.3, .9, .06), '#23302c', [4.2, 1.4, -.5], [0, -.5, 0]), piece(new BoxGeometry(1.42, 1.02, .04), '#6a4e38', [4.21, 1.4, -.53], [0, -.5, 0]), ...[-.5, .5].map(k => piece(new BoxGeometry(.07, 1.9, .07), '#6a4e38', [4.2 + k * .9, .95, -.56 + k * .5])));
+    for (let i = 0; i < 6; i++) out.push(piece(new BoxGeometry(.1, .02 + i % 2 * .07, .01), '#e7e2d4', [3.82 + i * .14, 1.55, -.47 + i * .075], [0, -.5, i * .4]));
     return join(out);
 }
 /** Trodden paths and sledge ruts in the snow, and banks beside them. */
@@ -141,8 +141,8 @@ export function Siberia1828() {
         ...(leaving ? [{ kind: 'coat-man', position: [-13.6, .16 + .5 * M, 7.3], facing: -Math.PI / 2, clip: 'sit', tint: '#6b5846' } as Member] : [{ kind: 'coat-man', position: [-6.6, .16, 9.1], facing: -2.4, clip: 'wait', tint: '#6b5846', phase: 1 } as Member]),
         // the lesson: a teacher at the board and children on the benches
         ...(lesson || id === 'letters-choice' ? [
-            { kind: 'victorian-gent', position: [9.9, .16, 1.4], facing: -.5, clip: lesson ? 'present' : 'wait', tint: '#4e5964', phase: 2 } as Member, { kind: 'victorian-woman-2', position: [4, .16, .9], facing: 1.2, clip: 'nod', tint: '#5a3f56', phase: 6 } as Member,
-            ...Array.from({ length: 8 }, (_, i): Member => ({ kind: i % 2 ? 'girl' : 'boy', position: [5.6 + (i % 4) * 1.04, .16, (i > 3 ? 3.95 : 1.9)], facing: 2.5, clip: 'sit', phase: i * 1.3, tint: wool[i % 5], size: .96 + i % 3 * .05 })),
+            { kind: 'victorian-gent', position: [5.5, .16, -.3], facing: .35, clip: lesson ? 'present' : 'wait', tint: '#4e5964', phase: 2 } as Member, { kind: 'victorian-woman-2', position: [3.2, .16, 1.7], facing: 1.4, clip: 'nod', tint: '#5a3f56', phase: 6 } as Member,
+            ...Array.from({ length: 8 }, (_, i): Member => ({ kind: i % 2 ? 'girl' : 'boy', position: [5.6 + (i % 4) * 1.04, .16, (i > 3 ? 3.95 : 1.9)], facing: 3.2, clip: 'sit', phase: i * 1.3, tint: wool[i % 5], size: .96 + i % 3 * .05 })),
         ] : []),
     ], [id, line, lesson, leaving]);
     const horses = useMemo((): Member[] => [0, 1].map((k): Member => ({ kind: k ? 'horse-dark' : 'horse', position: [leaving ? -18.8 : -13, .16, 7.05 + (k ? 1.15 : -.9)], facing: -Math.PI / 2, clip: leaving ? 'walk' : 'idle', phase: k * 2 })), [leaving]);
