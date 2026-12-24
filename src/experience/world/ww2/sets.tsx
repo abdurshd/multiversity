@@ -10,7 +10,6 @@ import { Bookcase, Drapes, Room, Rug, Sash, type Opening, type RoomLook } from '
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { DetailMesh, type Detail } from './terrain';
-import { groundNoise } from '../textures';
 import type { Vec3 } from '../../types';
 
 const PLANNERS: Place[] = [-3, 1.8].flatMap(z => [{ at: [-7.2, .2, z], turn: Math.PI / 2 }, { at: [7.2, .2, z], turn: -Math.PI / 2 }] as Place[]);
@@ -137,26 +136,3 @@ export function StreetDetail() {
 /** Portland stone offices closing the east side of the square. */
 const OFFICES: House[] = [-15.5, 1, 17.5].map((z, i) => ({ at: [69.2, 0, z], turn: -Math.PI / 2, wide: 12.2, deep: 7.6, floors: 3, wall: ['#b5ab96', '#a99f8b', '#bbb19b'][i], trim: '#cfc6b2', roof: '#4f565c', balconies: i === 1, seed: i + 30 }));
 export const StoneFrontage = ({ night = false }: { night?: boolean }) => <Houses list={OFFICES} metre={1.35} lit={night ? 0 : .12} />;
-
-export function NightSquare() {
-    const pavement = useMemo(() => groundNoise('#322f32', [32, 22], 143), []);
-    return (
-        <group>
-            <mesh position={[0, .27, 10]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-                <planeGeometry args={[260, 92]} />
-                <meshStandardMaterial map={pavement} roughness={.68} color="#54464b" />
-            </mesh>
-            <group position={[-12, 0, 18]}>
-                <mesh position={[0, 1.08, 0]} castShadow>
-                    <boxGeometry args={[6.6, 2.16, 4.8]} />
-                    <meshStandardMaterial color="#303630" />
-                </mesh>
-                <mesh position={[0, 2.31, .1]}><boxGeometry args={[7.5, .24, 5.5]} /><meshStandardMaterial color="#41453c" /></mesh>
-                <mesh position={[0, .87, 2.43]}><boxGeometry args={[2.25, 1.8, .14]} /><meshBasicMaterial color="#221b19" /></mesh>
-                <mesh position={[0, 1.96, 2.59]}><boxGeometry args={[2.76, .15, .15]} /><meshBasicMaterial color="#edaa62" /></mesh>
-                <pointLight position={[0, 2.3, 3.4]} color="#ff9b4d" intensity={50} distance={16} />
-            </group>
-            <pointLight position={[-35, 6, -6]} color="#e9754d" intensity={350} distance={39} />
-        </group>
-    );
-}
