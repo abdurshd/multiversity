@@ -8,17 +8,17 @@ const pick = <T,>(list: T[], v: number) => list[Math.floor(v * list.length) % li
 const WALL = .9, WIDE = 6.52;
 
 /** A round vessel turned on a wheel. `line` is [radius, height] from the foot up. */
-const turned = (line: [number, number][], sides = 14) => new LatheGeometry(line.map(([r, h]) => new Vector2(r, h)), sides);
-const JAR: [number, number][] = [[0, 0], [.2, 0], [.34, .2], [.4, .45], [.34, .72], [.18, .88], [.17, 1], [.23, 1.05], [.19, 1.04], [.14, .95], [0, .9]];
+export const turned = (line: [number, number][], sides = 14) => new LatheGeometry(line.map(([r, h]) => new Vector2(r, h)), sides);
+export const JAR: [number, number][] = [[0, 0], [.2, 0], [.34, .2], [.4, .45], [.34, .72], [.18, .88], [.17, 1], [.23, 1.05], [.19, 1.04], [.14, .95], [0, .9]];
 const BOWL: [number, number][] = [[0, 0], [.1, 0], [.12, .05], [.25, .15], [.32, .26], [.3, .26], [.2, .13], [0, .08]];
 const EWER: [number, number][] = [[0, 0], [.13, 0], [.09, .06], [.2, .2], [.23, .36], [.14, .52], [.06, .64], [.07, .82], [.11, .88], [.05, .86], [0, .8]];
 
-function sack(f: Front, x: number, y: number, z: number, heap: string, rand: () => number) {
+export function sack(f: Front, x: number, y: number, z: number, heap: string, rand: () => number) {
     const s = .8 + rand() * .3;
     f.put('cloth', turned([[0, 0], [.33, 0], [.42, .16], [.42, .42], [.36, .56], [.4, .62], [.34, .6], [.3, .52]], 12), '#c9b388', [x, y, z], [0, rand() * 3, 0], [s, s, s], .6);
     f.put('plain', new SphereGeometry(.36, 14, 7, 0, 7, 0, Math.PI / 2), heap, [x, y + .5 * s, z], undefined, [s, s * (.7 + rand() * .3), s]);
 }
-function basket(f: Front, x: number, y: number, z: number, heap: string, rand: () => number, fruit = 0) {
+export function basket(f: Front, x: number, y: number, z: number, heap: string, rand: () => number, fruit = 0) {
     f.drum('cloth', .32, .44, .26, [x, y + .13, z], '#a07a49', 14, 5, 1);
     f.drum('plain', .47, .47, .05, [x, y + .27, z], '#8a653a', 14);
     if (!fruit) { f.put('plain', new ConeGeometry(.41, .34, 16), heap, [x, y + .43, z]); return; }

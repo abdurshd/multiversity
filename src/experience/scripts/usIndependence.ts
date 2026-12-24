@@ -195,9 +195,9 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'philadelphia',
             next: 'explore-philadelphia',
             shots: [
-                { path: [[33, 4.2, 50], [21, 5.4, 47]], lookPath: [[4, 9.5, -20], [2, 12, -26]], duration: 8, fov: 50 },
-                { path: [[-3.8, 5, 17], [-5.6, 4.6, 14.6]], lookPath: [[-11.4, 3.5, 6.6]], duration: 8, fov: 44 },
-                { path: [[2.4, 3.6, 12], [.8, 4.2, 0]], lookPath: [[0, 9, -30], [0, 13, -36]], duration: 7, fov: 54 },
+                { path: [[17, 4.3, 51], [9, 5, 45]], lookPath: [[3, 9.5, -20], [1, 12, -26]], duration: 8, fov: 52 },
+                { path: [[-19, 5.2, 8.2], [-17.6, 4.8, 8.8]], lookPath: [[-8, 3.4, 11.4]], duration: 8, fov: 46 },
+                { path: [[-4.4, 3.4, 5], [-4, 3.9, -5]], lookPath: [[0, 9, -30], [0, 13, -36]], duration: 7, fov: 56 },
                 { path: [[-7, 17, 60], [1, 10, 49]], lookPath: [[0, 14, -20]], duration: 8, fov: 47 },
             ],
             narration: [

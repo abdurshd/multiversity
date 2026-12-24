@@ -40,9 +40,9 @@ function patchEdges() {
     return patchAlpha;
 }
 
-export function GroundPatch({ at, size, color, seed = 4 }: { at: Vec3; size: [number, number]; color: string; seed?: number }) {
+export function GroundPatch({ at, size, color, seed = 4, snow = false }: { at: Vec3; size: [number, number]; color: string; seed?: number; snow?: boolean }) {
     const [width, depth] = size;
-    const texture = useMemo(() => groundNoise(color, [Math.max(1, width / 8), Math.max(1, depth / 8)], seed), [color, depth, seed, width]);
+    const texture = useMemo(() => groundNoise(color, [Math.max(1, width / 8), Math.max(1, depth / 8)], seed, snow ? 'snow' : undefined), [color, depth, seed, snow, width]);
     return (
         <mesh position={at} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
             <planeGeometry args={size} />

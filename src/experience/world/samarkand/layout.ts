@@ -16,4 +16,4 @@ export const BAYS: Bay[] = [
 ];
 export const GATE = { x: 0, z: -31 };
 export const MOSQUE = { x: 43, z: -43, turn: -Math.PI / 4 };
-export const TOMB = { x: -48, z: 42, turn: Math.PI * .72 };
+export const TOMB = { x: -48, z: 42, turn: Math.PI / 5 };

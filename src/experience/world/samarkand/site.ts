@@ -126,17 +126,19 @@ export function minaret(f: Front, [x, y, z]: Triple, r: number, high: number, cu
     ribbedDome(f, [x, top + r * 2.66, z], r * .92, { drum: 0, ribs: 16 });
 }
 
-/** Honeycomb vaulting that fills the head of a deep niche. */
+/** Honeycomb vaulting: tiers of little niches that step forward until they meet the head of the arch. */
 function honeycomb(f: Front, open: number, spring: number, from: number, to: number) {
-    const rows = 7, head = open * .6;
+    const rows = 9, head = open * .62, low = spring - head * .12, tall = (spring + head - low) / rows;
     for (let j = 0; j < rows; j++) {
-        const t = j / (rows - 1), y = spring - open * .06 + t * head * .94, half = open / 2 * Math.sqrt(Math.max(0, 1 - ((y - spring) / (head * 1.04)) ** 2 * (y > spring ? 1 : 0))) * (1 - t * .12);
-        const z = from + (to - from) * t ** 1.3, n = Math.max(3, Math.round(half * 2 / (open * .105))), cell = half * 2 / n;
+        const y = low + (j + .5) * tall, up = Math.max(0, y + tall * .3 - spring) / head;
+        const half = open / 2 * Math.sqrt(Math.max(.02, 1 - up ** 1.7)), z = from + (to - from) * (j / rows) ** 1.25, n = Math.max(2, Math.round(half * 2 / (open * .085))), cell = half * 2 / n;
+        f.box('plain', [half * 2, tall * 1.02, .5 * tall], [0, y, z - tall * .2], j % 2 ? '#e3d9c2' : '#ece4d2');
+        f.box('plain', [half * 2, tall * .1, tall * .34], [0, y + tall * .48, z + tall * .1], HUE.bone);
         for (let i = 0; i < n; i++) {
-            const u = -half + (i + .5) * cell, side = 1 - Math.abs(u) / (half || 1);
-            f.ball(j % 3 === 1 ? 'glaze' : 'plain', [cell * .54, head / rows * .82, cell * .6], [u, y, z + (1 - side) * (to - from) * .22], j % 3 === 1 ? HUE.turquoise : j % 3 ? HUE.bone : '#cfe0da', 7);
+            const x = -half + (i + .5) * cell;
+            f.blind('glaze', cell * .74, tall * .34, x, y - tall * .47, z + tall * .03, j % 3 === 1 ? HUE.lapis : j % 3 ? HUE.turquoise : '#c99f55');
+            f.put('plain', new CylinderGeometry(cell * .1, cell * .02, tall * .55, 6), '#f0e9d9', [-half + i * cell, y - tall * .25, z + tall * .14]);
         }
-        f.box('plain', [half * 2, .08, .3], [0, y - head / rows * .5, z], HUE.bone);
     }
 }
 

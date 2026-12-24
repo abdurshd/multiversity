@@ -138,9 +138,12 @@ function RillWater({ dusk }: { dusk: boolean }) {
             uniform vec3 sky;
             varying vec3 vPosition;
             void main() {
-                float ripple = sin(length(vPosition.xz - vec2(0.0, 2.0)) * 11.0 - time * 1.6);
-                float wave = sin(vPosition.x * 3.2 + vPosition.z * 4.1 + time * 0.7);
-                float sheen = smoothstep(0.72, 1.0, ripple * wave) * 0.38;
+                vec2 p = vPosition.xz;
+                float ring = length(p - vec2(0.0, 2.0));
+                float ripple = sin(ring * 9.0 - time * 2.2) * exp(-ring * 0.55);
+                float a = sin(p.x * 5.1 + p.y * 1.7 + time * 0.9 + sin(p.y * 2.3 - time * 0.4) * 1.7);
+                float b = sin(p.y * 6.3 - p.x * 2.9 - time * 0.7 + sin(p.x * 3.1 + time * 0.5) * 1.9);
+                float sheen = 0.09 * a * b + 0.16 * ripple + 0.22 * smoothstep(0.82, 1.0, a * b);
                 gl_FragColor = vec4(mix(deep, sky, 0.2 + sheen), 1.0);
                 #include <tonemapping_fragment>
                 #include <colorspace_fragment>
@@ -182,7 +185,10 @@ export function BasinRim() {
             set.box(gold, [0.09, 0.07, 0.45], [Math.sin(a) * 3.38, 0.57, 2 + Math.cos(a) * 3.38], [0, a, 0]);
         }
         set.cylinder(limestone, 0.39, 0.71, 0.65, [0, 0.66, 2], 8);
-        set.orb(jade, [0.5, 0.2, 0.5], [0, 1, 2]);
+        set.cylinder('#e6dcc6', 0.95, 0.3, 0.3, [0, 1.12, 2], 20);
+        set.cylinder('#5b9ba0', 0.86, 0.86, 0.04, [0, 1.26, 2], 20);
+        set.cylinder('#e6dcc6', 0.12, 0.17, 0.5, [0, 1.45, 2], 10);
+        set.orb('#e6dcc6', [0.2, 0.16, 0.2], [0, 1.74, 2]);
         return set.finish();
     }, []);
     return <TimurSet build={build} />;

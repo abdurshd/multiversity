@@ -5,7 +5,7 @@ import type { EnvironmentId } from '../types';
 import { SITES } from './places';
 import { blockMesh, facade, SCALE, type Block } from './city';
 import { Wood, type Planted } from './Wood';
-import type { Species } from './foliage';
+import { SNOWED, type Species } from './foliage';
 import { groundPhoto } from './photo';
 import { soilTexture } from './relief';
 
@@ -131,6 +131,8 @@ function groundMesh(map: ReturnType<typeof survey>, base: string, variant: strin
 }
 
 // ─── Together ───────────────────────────────────────────────────────────────
+/** Winters whose far woods carry snow. */
+const RIMED = new Set<EnvironmentId>(['valley-forge', 'philadelphia-winter', 'winter-march']);
 const COLD = new Set<EnvironmentId>(['chosin-1950', 'winter-march', 'sudeten-1938', 'wolfsschanze-1944']);
 
 export function Land({ environment, base, variant, winter = false, night = false, fine = true, sunk = 0 }: {
@@ -169,7 +171,7 @@ export function Land({ environment, base, variant, winter = false, night = false
             if (rand() > leafy) continue;
             const species: Species = winter ? (rand() < .55 ? 'spruce' : 'bare') : COLD.has(environment) ? (rand() < .7 ? 'spruce' : 'pine')
                 : environment === 'cuba-1962' || environment === 'earth-2100' ? (rand() < .4 ? 'palm' : 'oak') : rand() < .7 ? 'oak' : 'linden';
-            list.push({ at: [x, map.height(x, z) - .3, z], tall: 13 + rand() * 13, species });
+            list.push({ at: [x, map.height(x, z) - .3, z], tall: 13 + rand() * 13, species, leaf: species === 'spruce' && RIMED.has(environment) ? SNOWED[i % 3] : undefined });
         }
         return list;
     }, [ground, woods, clear, map, fine, winter, environment]);

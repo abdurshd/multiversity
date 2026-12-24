@@ -29,8 +29,8 @@ function street(outfit: CharacterDef['outfit'], robe: string, accent: string,
 
 export const streets: Partial<Record<EnvironmentId, Street>> = {
     'samarkand-day': street('scholar', '#1d6974', '#e7ac4e', [9, 14], [-19, 19, -20, 41], {
-        registan: [0, -17], mosque: [17, -16], mausoleum: [-17, 26], council: [0, 40],
-    }, [[0, 0, 6], [-12, 29, 4]]),
+        registan: [0, -17], mosque: [17, -16], mausoleum: [-11, 25], council: [0, 40],
+    }, [[0, 2, 5], [-18.6, 16.4, 2.7], [18.4, 9.6, 2.7], [-20, 9, 3.4], [-17, 26, 3]]),
     'senate-1825': street('frock-coat', '#406a5b', '#c9a86a', [3, 25], [-24, 27, -20, 34], {
         monument: [-11.5, -13.5], regiments: [0, 1], documents: [1, 19], room: [-18.7, 20],
     }, [[-16, -8, 4.4], [-20.5, -8, 4.4], [-7.5, -8, 1], [6.7, -8, 1], [-7.5, 9, 1], [6.7, 9, 1], [1, 18, 1.7], [-19, 14.4, 5], [16, 12.4, 3],
@@ -47,7 +47,7 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
     }, [-10, -6, -2, 2, 6, 10].map((x): Block => [x, -3.3, 3.2]), .05, .95), model: 'witness-union-square-1991' },
     philadelphia: street('statesman', '#344f6d', '#dbb574', [0, 25], [-38, 48, -9, 33], {
         bell: [-3, 5], 'print-shop': [-35, 30], steeple: [46, 30], hall: [0, -9],
-    }, [[-12, 6, 3.8], [-9, 6, 3.8], [-6, 6, 3.8], [6, 15, 3.8], [9, 15, 3.8], [12, 15, 3.8]]),
+    }, [[-11, 7, 4], [11.4, 8.5, 4], [13, 18.4, 4]]),
     'paris-1789': street('statesman', '#714033', '#c4ae80', [0, 17], [-11, 11, -32, 22], {
         bakery: [-10, 5], cockade: [10, 5], barricade: [0, -13], bastille: [4, -31],
     }, [[-3.2, -8, 2]]),

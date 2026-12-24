@@ -214,13 +214,13 @@ function LibertyBell({ position }: { position: [number, number, number] }) {
 export function ValleyForge() {
     return (
         <group>
-            <GroundPatch at={[1.4, 0.028, -20]} size={[12, 96]} color="#b4b9b8" seed={9} />
-            <GroundPatch at={[0, 0.019, 17]} size={[84, 9]} color="#c0c6c6" seed={73} />
+            <GroundPatch at={[1.4, 0.028, -20]} size={[12, 96]} color="#b9c4cf" seed={9} snow />
+            <GroundPatch at={[0, 0.019, 17]} size={[84, 9]} color="#c3cdd7" seed={73} snow />
             <WinterCamp />
             <Fire position={[-2.5, 0, 12]} scale={0.78} />
             <Fire position={[-23, 0, 13]} scale={0.85} />
             <Fire position={[21, 0, 15]} scale={0.8} />
-            <Standard side="continental" at={[8.6, 0.04, 9.4]} height={9.4} />
+            <Standard side="continental" at={[8.6, 0.04, -1]} height={10.4} />
             <Camp at={[-31, 0, 26]} long={3} rows={1} scale={2.28} bells={false} />
             <Grove at={[0, 0, -86]} count={46} span={[190, 22]} snowy seed={8} />
             <Grove at={[-76, 0, -20]} count={24} span={[17, 95]} snowy seed={41} />
@@ -507,8 +507,8 @@ export function PhiladelphiaWinter() {
     const captured = beat === 'captured' || ending === 'british-victory';
     return (
         <group>
-            <GroundPatch at={[0, 0.03, -15]} size={[11.4, 134]} color="#bfc2ba" seed={73} />
-            <GroundPatch at={[-24, 0.025, -66]} size={[65, 12]} color="#cac9bd" seed={88} />
+            <GroundPatch at={[0, 0.03, -15]} size={[11.4, 134]} color="#b9c4cf" seed={73} snow />
+            <GroundPatch at={[-24, 0.025, -66]} size={[65, 12]} color="#c3cdd7" seed={88} snow />
             <StoneHouse position={[0, 0, -71]} />
             <Rowhouses district="winter" />
             <RailFence sturdy from={[-53, -9]} to={[-31, 18]} />

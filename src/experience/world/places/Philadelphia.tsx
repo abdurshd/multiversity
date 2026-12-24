@@ -41,12 +41,12 @@ export function PrintYard({ visiting }: { visiting: boolean }) {
         <>
             {STALLS.map(({ at, turn, build }) => <Model key={at.join()} build={build} position={at} rotation={[0, turn, 0]} scale={METRE} roughness={.92} metalness={0} grain="none" both />)}
             {[-1, 1].map(s => <Model key={s} build={fence} position={[s * 26, 0, 24.4]} scale={METRE * .8} roughness={.95} metalness={0} grain="none" />)}
-            <group position={[25, 0, 36.6]} rotation={[0, -Math.PI / 2 - .12, 0]} scale={METRE}>
+            <group position={[34, 0, 36.6]} rotation={[0, -Math.PI / 2 - .12, 0]} scale={METRE}>
                 <Model build={buildWagon} roughness={.9} metalness={0} grain="none" both />
                 <group position={[0, 0, 1.2]}><Crowd members={TEAM} metre={1} /></group>
             </group>
             {!visiting && <Chaise />}
-            <Inscription lines={['PENNSYLVANIA', 'GAZETTE']} at={[-10.1, 5, 9.1]} yaw={.42} size={[3.4, 1.05]} />
+            <Inscription lines={['PENNSYLVANIA', 'GAZETTE']} at={[-9.76, 6.1, 9.75]} yaw={.42} size={[4.4, 1.3]} />
             <Street height={4.45} floor={0.075} dress="colonial" lanes={lanes} />
             <Drift at={[-34, 21, -24]} width={4.5} />
             <Drift at={[36, 18, -23]} width={5} />

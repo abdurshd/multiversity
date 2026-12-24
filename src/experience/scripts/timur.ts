@@ -131,7 +131,7 @@ export const timurScript: ExperienceScript = {
                     id: 'mausoleum',
                     position: [-44, 5, 38],
                     label: 'Gur-e-Amir',
-                    closeUp: { path: [[-30, 11, 68]], lookPath: [[-48, 10, 43]], duration: 1 },
+                    closeUp: { path: [[-23, 8, 78]], lookPath: [[-46, 9.5, 45]], duration: 1 },
                     icon: '⚱️',
                     title: 'Gur-e-Amir — the Tomb That Waits',
                     description:
