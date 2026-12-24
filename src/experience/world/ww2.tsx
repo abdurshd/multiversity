@@ -39,6 +39,7 @@ export { Sudeten1938 } from './ww2/Sudeten';
 import { Batteries, FirstWave, Obstacles } from './ww2/Beach';
 import { DeckLife } from './ww2/FlightDeck';
 import { Staff } from './ww2/Staff';
+import { Yard } from './ww2/Yard';
 import { MunichCrisis } from './ww2/Westminster1938';
 import { DesertByDay } from './ww2/Alamein';
 import { buildBurntTank, buildLorry } from './ww2/army';
@@ -508,7 +509,7 @@ export function Southwick1944() {
             <WeatherPost reduced={reduced}/>
                 <Jeep position={[-14, 0, -6]} rotation={.4} />
                 <Jeep position={[16, 0, -8]} rotation={-.6} />
-                <Soldiers spots={[[-22, -16, .2], [20, -18, -.65], [-8, -2, 1.13]]} cloth="#626950" helmet="m1" />
+                <Yard />
                 <Flag position={[-25, 0, -20]} kind="us-1917" height={12} size={1.1} />
                 <Flag position={[25, 0, -20]} kind="uk" height={12} size={1.1} />
                 <Portrait officer="eisenhower" position={[1, 0, -12]} facing={.34} gesture="papers" />
