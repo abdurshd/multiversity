@@ -95,9 +95,9 @@ export function Chosin1950() {
 }
 
 export function Panmunjom1953() {
-    const interior = useExperience(s => s.beatId === 'armistice' && s.narrationIndex > 0);
+    const signing = useExperience(s => s.beatId === 'armistice'), interior = useExperience(s => s.beatId === 'armistice' && s.narrationIndex > 0);
     return <>
-        <Truce interior={interior} />
+        <Truce interior={interior} signing={signing} />
         <EndingView />
     </>;
 }

@@ -37,7 +37,7 @@ export function TimurHistory({
     return (
         <>
             <div className="chronicle-ribbon">
-                <span>{t(scene)}</span>
+                {scene !== 'fiction' && <span>{t(scene)}</span>}
                 <button type="button" onClick={() => setReading(true)} aria-haspopup="dialog">
                     <BookOpen size={16} aria-hidden />
                     {t('notes')}
@@ -46,7 +46,7 @@ export function TimurHistory({
             {reading && (
                 <SiteDialog title={t('notes')} onClose={() => setReading(false)}>
                     <section className="chronicle-study">
-                        <h3>{t(scene)}</h3>
+                        {scene !== 'fiction' && <h3>{t(scene)}</h3>}
                         <p>{t(scene + 'Text')}</p>
                         <p>{t('date')}</p>
                         {beat === 'otrar-death' && <p>{t('legacy')}</p>}

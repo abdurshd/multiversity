@@ -111,6 +111,10 @@ function Inside() {
     </group>;
 }
 
-export function Truce({ interior }: { interior: boolean }) {
-    return interior ? <Inside /> : <Outside />;
+/** `signing`: the camera goes in with the second line, so the hall is filled before it does. */
+export function Truce({ interior, signing }: { interior: boolean; signing: boolean }) {
+    return <>
+        {!interior && <Outside />}
+        {signing && <group visible={interior}><Inside /></group>}
+    </>;
 }

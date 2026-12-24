@@ -275,7 +275,7 @@ CROWD = {
     'coat-man': dict(avatar='Medical_Male_03', garment='greatcoat', shell=True, vest=.06, cravat='tie', belt=False, hat='fedora', dye={'torso': '#ddd6c6', 'thigh+calf': '#45413c', 'foot': '#2a211b'}, materials=dict(cloth='#d8d2c6', hat='#4a443c', hat2='#26231f', linen='#ddd6c6', tie='#4a2f2e')),
     'coat-woman': dict(avatar='Female_Adult_09', garment='dress', flare=.1, hem=.24, folds=9, hat='bowler', materials=dict(cloth='#d8d2c6', sash='#3a3230', hat='#7a6a58', hat2='#2e2723')),
     'headscarf-woman': dict(avatar='Female_Adult_02', garment='dress', flare=.12, hem=.1, folds=11, bald=True, hat='platok', age=.45, dyed=('cloth',), materials=dict(cloth='#d8d2c6', sash='#4a4038', hat='#8d5a4a', linen='#d9d2c2')),
-    'hanbok-woman': dict(avatar='Female_Adult_11', garment='hanbok', folds=17, materials=dict(cloth='#eee8dc', cloth2='#f1ece1', sash='#b8453f', linen='#faf7f0')),
+    'hanbok-woman': dict(avatar='Female_Adult_03', bald=True, hair=dict(offset=.006), garment='hanbok', folds=17, materials=dict(cloth='#eee8dc', cloth2='#f1ece1', sash='#b8453f', linen='#faf7f0', hair='#1a1715')),
     'hanbok-man': dict(avatar='Business_Male_02', garment='robe', hem=.16, hat='gat', materials=dict(cloth='#eee8dc', trim='#f6f2e8', linen='#faf7f0', sash='#8c94a0', hat='#1a1a1c', hat2='#1a1a1c')),
     'soldier-1914': dict(avatar='Medical_Male_03', garment='tunic', shell=True, stand=True, pockets=True, belt=True, straps='pack', pack=True, hat='kepi', puttees='#8c8672', dye={'thigh+calf': '#c9c4b8'}, tint=1, tinted=('thigh', 'calf'), held=['rifle'], dyed=('cloth', 'hat'), materials=dict(cloth='#d8d2c6', hat='#d8d2c6', hat2='#7a2a28', strap='#5a4430')),
 }
@@ -379,7 +379,7 @@ CROWD.update({
     'seoul-elder': dict(avatar='Business_Male_02', grey='#bdb8ad', age=.8, glasses='square', dye={'torso+arm': ('#e3dfd2', dict(contrast=.2)), 'thigh+calf': '#7a7466'}, tint=.6),
     'seoul-woman': dict(avatar='Business_Female_03', dye={'torso+arm+thigh+calf': ('#ded8cc', dict(keep='skin', contrast=.35))}, tint=.8, tinted=('torso', 'arm', 'thigh', 'calf')),
     'seoul-woman-2': dict(avatar='Female_Adult_03', garment='dress', flare=.13, hem=.36, folds=9, materials=dict(cloth='#d8d2c6', sash='#5a6472')),
-    'seoul-mother': dict(avatar='Female_Adult_11', garment='hanbok', folds=17, grey='#b9b4aa', age=.95, materials=dict(cloth='#d8d2c6', cloth2='#eee8dc', sash='#7f93a2', linen='#faf7f0')),
+    'seoul-mother': dict(avatar='Female_Adult_03', bald=True, hair=dict(offset=.006), garment='hanbok', folds=17, age=.95, materials=dict(hair='#b9b4aa', cloth='#d8d2c6', cloth2='#eee8dc', sash='#7f93a2', linen='#faf7f0')),
     'seoul-host': dict(avatar='Business_Male_02', **suit('#2f3a52')),
     # Officers of the North Korean and Chinese armies at Panmunjom
     'east-officer': dict(avatar='Business_Male_02', garment='tunic', shell=True, belt=True, pockets=True, hat='peaked-cap', buttons=[0], rows=5, boots='#1b1815', dye={'thigh+calf': '#cfc8b6'}, tint=1, tinted=('thigh', 'calf'), dyed=('cloth', 'hat'), materials=dict(cloth='#d8d2c6', hat='#d8d2c6', hat2='#7d2a24')),
@@ -421,7 +421,7 @@ CROWD.update({f'{k}-b': dict(CROWD[k], **more) for k, more in {
     'east-officer': dict(avatar='Male_Adult_10', bald=True),
     'east-general': dict(avatar='Male_Adult_10', age=None),
     'hanbok-man': dict(avatar='Male_Adult_10', bald=True, beard=dict(color='#2b2622', style='goatee', length=.012)),
-    'hanbok-woman': dict(avatar='Female_Adult_03', bald=True, hair=dict(offset=.006), materials=dict(cloth='#eee8dc', cloth2='#ece4d2', sash='#3f5f8a', linen='#faf7f0', hair='#1a1715')),
+    'hanbok-woman': dict(avatar='Business_Female_03', bald=True, hair=dict(offset=.006), materials=dict(cloth='#eee8dc', cloth2='#ece4d2', sash='#3f5f8a', linen='#faf7f0', hair='#1a1715')),
 }.items()})
 
 CAST = [dict(v, id=k) for k, v in HEROES.items()] + [dict(v, id='c-' + k, crowd=True) for k, v in CROWD.items()]

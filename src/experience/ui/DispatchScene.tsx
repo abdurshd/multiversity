@@ -15,7 +15,7 @@ export function HistoryGauge() {
             <span>{t('ending.divergence')} · {value}%</span>
             <meter min={0} max={100} value={value} aria-label={t('ending.divergence')}/>
             <small>{t('dispatch.scored',{total,different})}</small>
-        </> : decisions.length ? t('dispatch.fiction') : null}
+        </> : null}
         {ending && <small>{t(ending.historical?'ending.real_world':'ending.new_world')}</small>}
     </div>;
 }

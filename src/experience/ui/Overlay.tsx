@@ -252,7 +252,6 @@ function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
     onConfirm: (option: T) => void;
 }) {
     const { t } = useTranslation('components-experience');
-    const timur = useExperience(s => s.script?.chapterId === 'timur-legacy');
     const decisionNumber = useExperience(s => s.decisions.length + 1);
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const setFocus = useExperience((s) => s.setFocus);
@@ -297,8 +296,6 @@ function DecisionPanel<T extends ExperienceChoice | TacticalOption>({
                                 <span aria-hidden="true" className="option-mark">{selectedId === option.id ? '✓' : String(index + 1).padStart(2,'0')}</span>
                                 <strong>{option.label}</strong>
                                 {'historical' in option && option.historical && <small className="text-teal-200">◆ {t('dispatch.history')}</small>}
-                                {timur && 'next' in option && !('historical' in option && option.historical) &&
-                                    <small className="text-amber-200">{t('experience-timur-legacy:fieldNotes.fiction')}</small>}
                             </span>
                             {who && <span className="mv-option-who">{who.name}</span>}
                             <span className="mv-option-detail">{option.description}</span>

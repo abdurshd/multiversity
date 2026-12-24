@@ -215,15 +215,20 @@ export function useFigure(model: string) {
 
 export function useFigures(models: string[]) {
     const key = models.join('|');
-    const [loaded, setLoaded] = useState<{ key: string; list: Figure[] } | null>(null);
+    // those who have been on screen before are there from the first frame
+    const [loaded, setLoaded] = useState<{ key: string; list: Figure[] } | null>(() => {
+        const list = models.flatMap(m => ready.get(m) ?? []);
+        return list.length === models.length ? { key, list } : null;
+    });
     useEffect(() => {
+        if (loaded?.key === key) return;
         let live = true;
         const names = key ? key.split('|') : [];
         void Promise.allSettled(names.map(loadFigure)).then(all => {
             if (live) setLoaded({ key, list: all.flatMap(r => r.status === 'fulfilled' ? [r.value] : []) });
         });
         return () => { live = false; };
-    }, [key]);
+    }, [key, loaded]);
     // the last set stays on screen while a new one loads
     return loaded?.list ?? null;
 }
