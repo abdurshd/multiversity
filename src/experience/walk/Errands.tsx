@@ -154,7 +154,7 @@ function BellRope() {
 }
 
 /** Litters set down beside the surgeon's tent wagon. */
-const SURGEONS: Member[] = [{ kind: 'civilwar', position: [42.4, .05, 71.6], facing: -.6, clip: 'crouch', tint: '#4a5876' }, { kind: 'civilwar-b', position: [38.4, .05, 73.4], facing: 1.4, clip: 'sit', phase: 3 }];
+const SURGEONS: Member[] = [{ kind: 'civilwar', position: [42.4, .05, 71.6], facing: -.6, clip: 'crouch', tint: '#4a5876' }, { kind: 'civilwar-b', position: [38.4, .05, 73.4], facing: 1.4, clip: 'sit', phase: 3, tint: '#46557a' }];
 const AFTER: Partial<Record<string, (scene: Scene) => ReactNode>> = {
     ring: BellRope, telegram: HomeLamp, keg: Cannonade, sandbag: SandbagWall, loaf: Children, flask: TankCrew, stretcher: ({ metre }) => <Crowd members={SURGEONS} metre={metre} />,
 };
