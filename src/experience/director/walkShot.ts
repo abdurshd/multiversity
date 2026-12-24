@@ -6,7 +6,7 @@ import type { EnvironmentId, ExploreBeat, Vec3, WalkZone } from '../types';
 // faces back across the road from the bridge. Westminster looks diagonally
 // along the square so the clock tower keeps its full silhouette.
 const streets: Partial<Record<EnvironmentId, [Vec3, Vec3, number]>> = {
-    'sarajevo-1914': [[3.6, 6, -15], [-.6, 3.1, 0], 52],
+    'sarajevo-1914': [[5, 8.5, -22], [-.8, 5, 0], 52],
     'london-1940': [[-12, 4, 21], [0, 8.3, 0], 71],
     springfield: [[0, 10, 28], [0, 5.8, 0], 54],
     'paris-1789': [[0, 10, 26], [0, 5.7, 0], 54],

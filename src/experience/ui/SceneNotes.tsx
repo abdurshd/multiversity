@@ -46,13 +46,13 @@ export function SceneNotes({
                 </button>
             ) : (
                 <div className="chronicle-ribbon scene-ribbon">
-                    <span>
-                        {onLocation || beatId === script.startBeat
-                            ? t(prefix + 'place')
-                            : decisions.length
-                              ? t('journal.choices') + ' · ' + decisions.length
-                              : t('journal.notes')}
-                    </span>
+                    {(onLocation || beatId === script.startBeat || decisions.length > 0) && (
+                        <span>
+                            {onLocation || beatId === script.startBeat
+                                ? t(prefix + 'place')
+                                : t('journal.choices') + ' · ' + decisions.length}
+                        </span>
+                    )}
                     <button type="button" onClick={() => setReading(true)} aria-haspopup="dialog">
                         <BookOpen size={16} aria-hidden />
                         {t('journal.notes')}

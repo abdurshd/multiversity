@@ -8,6 +8,9 @@
     color: #ffe5ac;
     font-size: 12px;
 }
+.scene-ribbon button {
+    margin-left: auto;
+}
 .scene-ribbon span {
     background: linear-gradient(115deg, #182829, #112025f5);
     text-wrap: balance;

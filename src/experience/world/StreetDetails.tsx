@@ -124,6 +124,9 @@ const companies: Partial<Record<EnvironmentId, Company[]>> = {
     ],
 };
 
+/** Height of the passers-by where the streets are built smaller than usual. */
+const WALKERS: Partial<Record<EnvironmentId, number>> = { 'paris-1789': 3.05, 'sarajevo-1914': 2.4, 'berlin-1948': 3.08 };
+
 export function StreetDetails({ place }: { place: EnvironmentId }) {
     const lanes = useMemo(() => pedestrians(place), [place]);
     const props = useMemo(() => fittings(place), [place]);
@@ -138,7 +141,7 @@ export function StreetDetails({ place }: { place: EnvironmentId }) {
     if (!props.length) return null;
     return <>
         <InstancedBoxes items={props} shadow />
-        {!!lanes.length && <Crowd spots={lanes} scale={place === 'paris-1789' ? 3.05 : 4.55} stroll={10} seed={place.length * 7}
+        {!!lanes.length && <Crowd spots={lanes} scale={WALKERS[place] ?? 4.55} stroll={10} seed={place.length * 7}
             palette={place==='berlin-1948' ? ['#555e45','#6f7054','#7d8058'] :
                 ['#784133','#344e60','#957055','#304340','#595057','#b99a66']} />}
         <group ref={cloud}>

@@ -5,7 +5,7 @@ import { memo, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import { Check, MessageCircle } from 'lucide-react';
-import { useStreetBeat } from '../walk/streets';
+import { figureScale, streets, useStreetBeat } from '../walk/streets';
 import { walkTo } from '../walk/walkState';
 import { PerspectiveCamera, Vector3 } from 'three';
 import { useExperience } from '../store';
@@ -25,12 +25,15 @@ const stations=[-4.2,0,4.2];
 
 const paper='#f1d49a', timber='#734225';
 
+/** The witness's size on the inspection stage, before the stage itself is scaled. */
+const FIGURE=1.52;
+
 const Witness=memo(function Witness({site,pose='idle'}:{site:Site;pose?:'idle'|'think'|'command'}) {
     const def=useExperience(s=>s.script?.characters?.['local-'+sites[s.script.chapterId].world]);
     if(site.trade==='scribe')return <TimurFigure outfit="scholar" position={[0,0,0]} facing={.1} scale={2.7}
         gesture={pose==='command'?'command':'read'}/>;
     return def?<group scale={[.82,1,.95]}><HeroCharacter def={def} placement={{id:def.id,position:[0,0,0],facing:pose==='command'?-.38:pose==='think'?.55:.1,pose}}
-        scale={1.52} nameplate={false}/></group>:null;
+        scale={FIGURE} nameplate={false}/></group>:null;
 });
 
 /** Reappears in the same coat when the player returns to the street. */
@@ -51,7 +54,9 @@ export function ArrivalWitness() {
             state.openHotspot(person.id);
         }
     };
-    return <group position={site.arrival} rotation-y={site.turn??0} scale={site.scale}>
+    // on a street they are as tall as the one who walks up to them
+    const size=site.trade!=='scribe' && streets[beat.environment] ? figureScale('witness',beat.environment)/FIGURE : site.scale;
+    return <group position={site.arrival} rotation-y={site.turn??0} scale={size}>
         <Witness site={site}/>
         {!active && <Html center position={[0,6.63,0]} zIndexRange={[16,0]}>
             <button type="button" className="mv-local-name" onClick={talk} aria-label={person.label}>

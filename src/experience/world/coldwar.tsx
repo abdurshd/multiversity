@@ -147,7 +147,7 @@ function Airfield({ soviet, busy }: { soviet: boolean; busy: boolean }) {
             </>}
             <Rubble at={[-47, 0, 18]} seed={4} />
             <Rubble at={[-62, 0, 26]} seed={9} />
-            <Crowd spots={[{ at: [-32, 0, 22], count: 10, spread: 6, facing: 0.6 }]} palette={['#5d5248', '#6b6255', '#4d4840']} scale={2.6} seed={27} />
+            <Crowd spots={[{ at: [-32, 0, 22], count: 10, spread: 6, facing: 0.6 }]} palette={['#5d5248', '#6b6255', '#4d4840']} scale={3.08} seed={27} />
             {/* the operations table behind the president */}
             <InstancedBoxes shadow items={[
                 b(0, 1.7, -40, 14, 0.4, 6, '#5a4634'), ...[-6, 6].flatMap((x) => [b(x, 0.8, -42.4, 0.4, 1.6, 0.4, '#3b2e22'), b(x, 0.8, -37.6, 0.4, 1.6, 0.4, '#3b2e22')]),
