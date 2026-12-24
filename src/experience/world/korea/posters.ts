@@ -54,23 +54,41 @@ export function buildSheets(list: readonly Sheet[]) {
     return g;
 }
 
-/** Two studios side by side: a man in Seoul, a woman in Busan. */
-export const SPLIT = (given = false) => canvasTexture(given ? 'yeouido-split-given' : 'yeouido-split', 512, (c, s) => {
-    const half = s / 2, bust = (x: number, wall: string, cloth: string, hair: string, long: boolean) => {
-        const g = c.createLinearGradient(x, 0, x + half, s); g.addColorStop(0, wall); g.addColorStop(1, '#31404e'); c.fillStyle = g; c.fillRect(x, 0, half, s);
-        const m = x + half / 2; c.fillStyle = cloth; c.beginPath(); c.ellipse(m, s * .98, 104, 150, 0, Math.PI, 0); c.fill();
-        c.fillStyle = hair; c.beginPath(); c.ellipse(m, s * .43, long ? 66 : 58, long ? 84 : 72, 0, 0, 7); c.fill();
-        c.fillStyle = '#d9a980'; c.fillRect(m - 20, s * .53, 40, 60); c.beginPath(); c.ellipse(m, s * .47, 47, 62, 0, 0, 7); c.fill();
-        c.fillStyle = hair; c.beginPath(); c.ellipse(m, s * .37, 50, 26, 0, Math.PI, 0); c.fill();
-        c.fillStyle = '#3a2a22'; for (const e of [-18, 18]) { c.beginPath(); c.ellipse(m + e, s * .465, 6, 3.4, 0, 0, 7); c.fill(); c.fillRect(m + e - 10, s * .438, 20, 3); }
-        c.fillStyle = '#9a5a4a'; c.fillRect(m - 12, s * .54, 24, 4); c.fillStyle = 'rgba(120,70,50,.35)'; c.beginPath(); c.moveTo(m, s * .47); c.lineTo(m + 7, s * .51); c.lineTo(m - 3, s * .512); c.fill();
+/** Two studios side by side, as the monitors showed them: Min-su in Seoul and a woman in Busan, or an old woman and her son in Daegu. */
+export function SPLIT(given = false) {
+    const name = given ? 'yeouido-given' : 'yeouido-found', size = 640, half = size / 2;
+    let paper: CanvasRenderingContext2D | undefined;
+    const snapshot = new Image();
+    const front = (c: CanvasRenderingContext2D) => {
         // the piece of a photograph that each of them holds up; the old woman and her son have none
-        if (given) return;
-        c.fillStyle = '#efe9d8'; c.fillRect(m - 40, s * .66, 80, 74); c.fillStyle = '#8d8474'; c.fillRect(m - 34, s * .67, 68, 62); c.fillStyle = '#c9bda6'; c.beginPath(); c.ellipse(m, s * .735, 12, 15, 0, 0, 7); c.fill();
+        if (!given) for (const side of [0, 1]) {
+            const x = side ? half + 104 : 118, y = 400, w = 98, h = 118; // the screen is wider than this square sheet
+            c.save(); c.translate(x + w / 2, y + h / 2); c.scale(.76, 1); c.rotate(side ? .07 : -.06); c.translate(-w / 2, -h / 2);
+            c.beginPath();
+            // one torn edge each: together they make the whole picture
+            if (side) { c.moveTo(w, 0); c.lineTo(w, h); for (let k = 0; k <= 8; k++) c.lineTo(5 * Math.sin(k * 2.3), h - k * h / 8); } else { c.moveTo(0, 0); for (let k = 8; k >= 0; k--) c.lineTo(w + 5 * Math.sin(k * 2.3), h - k * h / 8); c.lineTo(0, h); }
+            c.closePath(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 9; c.shadowOffsetY = 4; c.fillStyle = '#e9e1cc'; c.fill(); c.shadowColor = 'transparent'; c.clip();
+            const tone = c.createLinearGradient(0, 0, 0, h); tone.addColorStop(0, '#a79a80'); tone.addColorStop(1, '#6d614c'); c.fillStyle = tone; c.fillRect(side ? 0 : 8, 8, w - 8, h - 24);
+            // mother and child, parted by the tear
+            if (snapshot.width) c.drawImage(snapshot, side ? snapshot.width / 2 : 0, 0, snapshot.width / 2, snapshot.height, side ? 0 : 8, 8, w - 8, h - 24);
+            c.restore();
+        }
+        c.fillStyle = '#f4f1e6'; c.fillRect(half - 4, 0, 8, size);
+        c.fillStyle = 'rgba(20,40,90,.86)'; c.fillRect(0, size - 92, size, 62); c.fillStyle = '#fff6d8'; c.font = 'bold 40px "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif'; c.textAlign = 'center'; c.fillText('서울', half / 2, size - 47); c.fillText(given ? '대구' : '부산', half * 1.5, size - 47);
+        c.fillStyle = 'rgba(0,0,0,.16)'; for (let y = 0; y < size; y += 5) c.fillRect(0, y, size, 2);
     };
-    if (given) { bust(0, '#7fa0b4', '#eee8dc', '#c9c5bc', true); bust(half, '#c2a57c', '#6d86a0', '#1f1b1a', false); }
-    else { bust(0, '#7fa0b4', '#5e6a64', '#8b8780', false); bust(half, '#c2a57c', '#d8cfc2', '#2b2422', true); }
-    c.fillStyle = '#f4f1e6'; c.fillRect(half - 3, 0, 6, s);
-    c.fillStyle = 'rgba(20,40,90,.86)'; c.fillRect(0, s - 74, s, 50); c.fillStyle = '#fff6d8'; c.font = 'bold 32px "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif'; c.textAlign = 'center'; c.fillText('서울', half / 2, s - 38); c.fillText(given ? '대구' : '부산', half * 1.5, s - 38);
-    c.fillStyle = 'rgba(0,0,0,.16)'; for (let y = 0; y < s; y += 5) c.fillRect(0, y, s, 2);
-});
+    const picture = canvasTexture(name, size, c => {
+        paper = c;
+        for (const [x, wall] of [[0, '#7fa0b4'], [half, '#c2a57c']] as const) { const g = c.createLinearGradient(x, 0, x + half, size); g.addColorStop(0, wall); g.addColorStop(1, '#31404e'); c.fillStyle = g; c.fillRect(x, 0, half, size); }
+        front(c);
+    });
+    const sheet = paper;
+    if (sheet) {
+        const people = new Image();
+        const paint = () => { if (!people.width || !given && !snapshot.width) return; sheet.drawImage(people, 0, 0, size, size); front(sheet); picture.needsUpdate = true; };
+        people.onload = snapshot.onload = paint;
+        people.src = `/images/portraits/${name}.webp`;
+        if (!given) snapshot.src = '/images/portraits/yeouido-photo.webp';
+    }
+    return picture;
+}

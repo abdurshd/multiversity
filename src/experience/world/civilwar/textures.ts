@@ -12,6 +12,13 @@ export function civilTexture(kind: 'timber' | 'road' | 'water' | 'scenery' | 'po
         textures.set(kind, photo);
         return photo;
     }
+    if (kind === 'portrait') { // George Washington in oils
+        const painting = new THREE.TextureLoader().load('/images/portraits/washington.webp');
+        painting.colorSpace = THREE.SRGBColorSpace;
+        painting.anisotropy = 4;
+        textures.set(kind, painting);
+        return painting;
+    }
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 256;
     const ctx = canvas.getContext('2d')!;
@@ -41,24 +48,6 @@ export function civilTexture(kind: 'timber' | 'road' | 'water' | 'scenery' | 'po
         ctx.moveTo(140, 128); ctx.lineTo(174, 102); ctx.lineTo(207, 128); ctx.fill();
         ctx.fillRect(169, 148, 9, 24);
         ctx.fillRect(155, 137, 8, 10); ctx.fillRect(185, 137, 8, 10);
-    } else if (kind === 'portrait') {
-        const vignette = ctx.createRadialGradient(126, 100, 30, 128, 128, 170);
-        vignette.addColorStop(0, '#97836b');
-        vignette.addColorStop(1, '#292323');
-        ctx.fillStyle = vignette;
-        ctx.fillRect(0, 0, 256, 256);
-        const oval = (x: number, y: number, w: number, h: number, fill: string, r = 0) => {
-            ctx.fillStyle = fill;
-            ctx.beginPath(); ctx.ellipse(x, y, w, h, r, 0, Math.PI * 2); ctx.fill();
-        };
-        oval(128, 238, 86, 84, '#28313a');
-        oval(122, 167, 18, 28, '#e1d4b7', -0.24);
-        oval(113, 109, 29, 45, '#ccc4ac', -0.16);
-        oval(137, 122, 19, 33, '#b9b4a4', 0.2);
-        oval(112, 131, 20, 28, '#bf9276', -0.17);
-        oval(97, 124, 9, 8, '#bf9276');
-        oval(109, 122, 4, 2, '#433632');
-        oval(111, 142, 8, 2, '#835d52');
     } else if (kind === 'water') {
         const pixels = ctx.createImageData(256, 256);
         const turn = Math.PI * 2;
