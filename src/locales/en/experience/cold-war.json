@@ -635,6 +635,54 @@
           "speaker": "The Chronicle"
         }
       }
+    },
+    "ride-tempelhof": {
+      "place": {
+        "title": "The air corridor to Berlin",
+        "subtitle": "October 1948"
+      },
+      "prompt": "You fly ten tonnes of coal into Berlin. Follow the plane ahead: A and D bank, W goes down, S climbs. Or hold the mouse where you want to fly.",
+      "calls": {
+        "0": {
+          "speaker": "Co-pilot",
+          "text": "Soviet Yaks. They only want to see if we blink. Hold your course."
+        },
+        "1": {
+          "speaker": "Berlin radar",
+          "text": "Big Easy two-four, you are right in the corridor. Come down through the cloud."
+        },
+        "2": {
+          "text": "Berlin. Whole streets without roofs, and two million people waiting for coal."
+        },
+        "3": {
+          "speaker": "Flight engineer",
+          "text": "The children are on the rubble again. Press Space and I let the handkerchiefs go."
+        },
+        "4": {
+          "speaker": "Co-pilot",
+          "text": "Over the fence. Now S, nose up, gently!"
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Foreman",
+          "text": "Coal! Get the doors open. In ten minutes she is empty and on her way back."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The next plane is already over the rooftops. The children of Tempelhof call them raisin bombers."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Foreman",
+          "text": "That was a hard one. The tyre is finished, but the coal does not mind."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "Not every flight ends this well. About a hundred people lose their lives in accidents during the airlift. The planes keep coming."
+        }
+      }
     }
   },
   "characters": {
@@ -873,6 +921,12 @@
     },
     "2": {
       "text": "The major who looked at the radar once more never spoke about it. His name is in no book."
+    },
+    "3": {
+      "text": "Gail Halvorsen, the first pilot to drop sweets on handkerchiefs, kept coming back to Berlin until he was very old. Grandparents who had once stood on the rubble queued to shake his hand."
+    },
+    "4": {
+      "text": "A foreman at Tempelhof cut two pairs of shoe soles from a burst aircraft tyre. His daughters wore them until the blockade was over."
     }
   }
 }

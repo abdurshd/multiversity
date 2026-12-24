@@ -423,7 +423,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             kind: 'cinematic',
             id: `omaha-landing${s}`,
             environment: 'normandy-1944',
-            next: `omaha-go${s}`,
+            next: `ride-omaha${s}`,
             shots: [
                 { path: [[-14, 4.2, 127], [-14, 5.6, 116]], lookPath: [[-23, 2.3, 101], [-22, 3, 94]], duration: 8, fov: 52 },
                 { path: [[-8, 9, 72], [-8, 17, 57]], lookPath: [[2, 12, -54]], duration: 8, fov: 54 },
@@ -434,6 +434,34 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
                     : 'Normandy, dawn on 6 June 1944. Some landing craft are still in the Mediterranean after the long war in Africa. A smaller first wave heads for Omaha.', hold: 4 },
                 { speaker: 'The Chronicle', text: 'At Omaha, the bombers have dropped their loads too far inland in the cloud. The bunkers on the bluffs are untouched, and German machine gunners are waiting.', hold: 4 },
             ],
+        },
+        [`ride-omaha${s}`]: {
+            kind: 'ride', id: `ride-omaha${s}`, environment: 'normandy-1944', course: 'omaha', next: `omaha-go${s}`,
+            place: { title: 'Off Omaha Beach', subtitle: '6 June 1944, before half past six' },
+            prompt: 'You steer a landing craft with thirty men aboard. A and D turn the wheel, W faster, S slower. Or hold the mouse to the left or right.',
+            calls: [
+                { at: 0.17, speaker: 'Young soldier', text: 'Is it far? I only want to stand on something that keeps still.' },
+                { at: 0.36, speaker: 'Sergeant', text: 'Those are our battleships. Heads down, boys, and keep your rifles dry.' },
+                { at: 0.53, speaker: 'Sergeant', text: 'The tide is carrying us east. Steer against it, coxswain.' },
+                { at: 0.75, text: 'Steel and timber, half under water. Mines are tied to the posts.' },
+                { at: 0.94, speaker: 'Sergeant', text: 'Sand! Stand by the ramp!' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'omaha-boat-early',
+                    narration: [
+                        { speaker: 'Sergeant', text: 'Ramp down! Go, and keep apart!' },
+                        { speaker: 'The Chronicle', text: 'Thirty men wade towards the sand. You have to turn back at once, because the next thirty are already waiting at the ship.' },
+                    ],
+                },
+                late: {
+                    flag: 'omaha-boat-late',
+                    narration: [
+                        { speaker: 'Sergeant', text: 'This is not our stretch of beach. Never mind. Ramp down!' },
+                        { speaker: 'The Chronicle', text: 'The tide has carried most of the boats too far east this morning. Hardly anyone on the sand stands where the plan had put him.' },
+                    ],
+                },
+            },
         },
         [`omaha-go${s}`]: { kind: 'battle', id: `omaha-go${s}`, environment: 'normandy-1944', battle: omaha('go', alameinWon) },
         [`omaha-delay${s}`]: { kind: 'battle', id: `omaha-delay${s}`, environment: 'normandy-1944', battle: omaha('delay', alameinWon) },
@@ -447,6 +475,11 @@ export const worldWar2Script: ExperienceScript = {
     startBeat: 'intro',
     initialStats: { chaos: 50, freedom: 40, diplomacy: 45, strength: 35 },
     defaultEnding: 'allied-victory',
+
+    memories: [
+        { when: 'omaha-boat-early', text: 'The coxswain made nine trips that day. He never found out how many of the first thirty came home.' },
+        { when: 'omaha-boat-late', text: 'Years later, two men from the same landing craft met by chance at a railway station. What both of them remembered was how young the boy at the wheel had been.' },
+    ],
 
     characters: {
         churchill: {

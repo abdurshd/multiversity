@@ -860,6 +860,102 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "ride-omaha": {
+      "place": {
+        "title": "Omaxa sohili yaqinida",
+        "subtitle": "1944-yil 6-iyun, soat olti yarimga yaqin"
+      },
+      "prompt": "Siz oʻttiz askar tushgan desant qayigʻini boshqaryapsiz. A va D bilan rulni burang, W tezlatadi, S sekinlatadi. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "speaker": "Yosh askar",
+          "text": "Hali uzoqmi? Qimirlamaydigan biror narsaning ustida tursam bas edi."
+        },
+        "1": {
+          "speaker": "Serjant",
+          "text": "Bu bizning kemalar otyapti. Boshni egib oʻtiringlar, miltiqlarni hoʻl qilmanglar."
+        },
+        "2": {
+          "speaker": "Serjant",
+          "text": "Oqim bizni sharqqa surib ketyapti. Teskarisiga bur, rulchi."
+        },
+        "3": {
+          "text": "Poʻlat va yogʻoch toʻsiqlar yarmigacha suv ostida. Qoziqlarga mina bogʻlab qoʻyilgan."
+        },
+        "4": {
+          "speaker": "Serjant",
+          "text": "Qumga tegdik! Trapga tayyorlaning!"
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Serjant",
+          "text": "Trapni tushir! Olgʻa, bir joyga toʻplanmanglar!"
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Oʻttiz kishi suv kechib qumga qarab boradi. Siz esa darhol orqaga qaytishingiz kerak: kema yonida keyingi oʻttiz kishi kutib turibdi."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Serjant",
+          "text": "Bu bizga aytilgan joy emas. Mayli. Trapni tushir!"
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Bugun tongda oqim qayiqlarning koʻpini ancha sharqqa surib yubordi. Qumdagilarning deyarli hech biri rejada koʻrsatilgan joyida emas."
+        }
+      }
+    },
+    "ride-omaha-b": {
+      "place": {
+        "title": "Omaxa sohili yaqinida",
+        "subtitle": "1944-yil 6-iyun, soat olti yarimga yaqin"
+      },
+      "prompt": "Siz oʻttiz askar tushgan desant qayigʻini boshqaryapsiz. A va D bilan rulni burang, W tezlatadi, S sekinlatadi. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "speaker": "Yosh askar",
+          "text": "Hali uzoqmi? Qimirlamaydigan biror narsaning ustida tursam bas edi."
+        },
+        "1": {
+          "speaker": "Serjant",
+          "text": "Bu bizning kemalar otyapti. Boshni egib oʻtiringlar, miltiqlarni hoʻl qilmanglar."
+        },
+        "2": {
+          "speaker": "Serjant",
+          "text": "Oqim bizni sharqqa surib ketyapti. Teskarisiga bur, rulchi."
+        },
+        "3": {
+          "text": "Poʻlat va yogʻoch toʻsiqlar yarmigacha suv ostida. Qoziqlarga mina bogʻlab qoʻyilgan."
+        },
+        "4": {
+          "speaker": "Serjant",
+          "text": "Qumga tegdik! Trapga tayyorlaning!"
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Serjant",
+          "text": "Trapni tushir! Olgʻa, bir joyga toʻplanmanglar!"
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Oʻttiz kishi suv kechib qumga qarab boradi. Siz esa darhol orqaga qaytishingiz kerak: kema yonida keyingi oʻttiz kishi kutib turibdi."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Serjant",
+          "text": "Bu bizga aytilgan joy emas. Mayli. Trapni tushir!"
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Bugun tongda oqim qayiqlarning koʻpini ancha sharqqa surib yubordi. Qumdagilarning deyarli hech biri rejada koʻrsatilgan joyida emas."
+        }
+      }
     }
   },
   "characters": {
@@ -1001,6 +1097,14 @@
       "caution": "Derazadan qatnov eʼlonlari olindi. Sababini oilalarga Artur tushuntiradi.",
       "go": "Sohilga poyezd oʻz vaqtida ketdi. Artur birinchi soatni uydan kelgan xabarlarga ajratdi.",
       "delay": "Trap yigʻildi. Navbatdagi boʻron kutib turgan kemalarni tutib qoldi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Qayiq rulchisi oʻsha kuni toʻqqiz marta borib keldi. Birinchi oʻttiz kishidan nechtasi uyiga qaytganini hech qachon bilolmadi."
+    },
+    "1": {
+      "text": "Oradan yillar oʻtib, bitta desant qayigʻida borgan ikki kishi vokzalda tasodifan uchrashib qoldi. Ikkalasining ham esida qolgani bitta edi: ruldagi yigitcha juda yosh ekan."
     }
   }
 }

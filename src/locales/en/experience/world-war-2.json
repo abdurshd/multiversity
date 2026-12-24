@@ -860,6 +860,102 @@
           "speaker": "The Chronicle"
         }
       }
+    },
+    "ride-omaha": {
+      "place": {
+        "title": "Off Omaha Beach",
+        "subtitle": "6 June 1944, before half past six"
+      },
+      "prompt": "You steer a landing craft with thirty men aboard. A and D turn the wheel, W faster, S slower. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "speaker": "Young soldier",
+          "text": "Is it far? I only want to stand on something that keeps still."
+        },
+        "1": {
+          "speaker": "Sergeant",
+          "text": "Those are our battleships. Heads down, boys, and keep your rifles dry."
+        },
+        "2": {
+          "speaker": "Sergeant",
+          "text": "The tide is carrying us east. Steer against it, coxswain."
+        },
+        "3": {
+          "text": "Steel and timber, half under water. Mines are tied to the posts."
+        },
+        "4": {
+          "speaker": "Sergeant",
+          "text": "Sand! Stand by the ramp!"
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Sergeant",
+          "text": "Ramp down! Go, and keep apart!"
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "Thirty men wade towards the sand. You have to turn back at once, because the next thirty are already waiting at the ship."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Sergeant",
+          "text": "This is not our stretch of beach. Never mind. Ramp down!"
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The tide has carried most of the boats too far east this morning. Hardly anyone on the sand stands where the plan had put him."
+        }
+      }
+    },
+    "ride-omaha-b": {
+      "place": {
+        "title": "Off Omaha Beach",
+        "subtitle": "6 June 1944, before half past six"
+      },
+      "prompt": "You steer a landing craft with thirty men aboard. A and D turn the wheel, W faster, S slower. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "speaker": "Young soldier",
+          "text": "Is it far? I only want to stand on something that keeps still."
+        },
+        "1": {
+          "speaker": "Sergeant",
+          "text": "Those are our battleships. Heads down, boys, and keep your rifles dry."
+        },
+        "2": {
+          "speaker": "Sergeant",
+          "text": "The tide is carrying us east. Steer against it, coxswain."
+        },
+        "3": {
+          "text": "Steel and timber, half under water. Mines are tied to the posts."
+        },
+        "4": {
+          "speaker": "Sergeant",
+          "text": "Sand! Stand by the ramp!"
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Sergeant",
+          "text": "Ramp down! Go, and keep apart!"
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "Thirty men wade towards the sand. You have to turn back at once, because the next thirty are already waiting at the ship."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Sergeant",
+          "text": "This is not our stretch of beach. Never mind. Ramp down!"
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The tide has carried most of the boats too far east this morning. Hardly anyone on the sand stands where the plan had put him."
+        }
+      }
     }
   },
   "characters": {
@@ -1001,6 +1097,14 @@
       "caution": "Shipping notices disappear from the window. Arthur must tell the families why.",
       "go": "The coastal train leaves on time. Arthur sets aside the first hour for messages from home.",
       "delay": "The gangway closes. The next storm catches the waiting ships."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "The coxswain made nine trips that day. He never found out how many of the first thirty came home."
+    },
+    "1": {
+      "text": "Years later, two men from the same landing craft met by chance at a railway station. What both of them remembered was how young the boy at the wheel had been."
     }
   }
 }

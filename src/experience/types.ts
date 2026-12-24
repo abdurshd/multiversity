@@ -324,7 +324,7 @@ export interface BattleBeat {
 }
 
 /** Which road is ridden; `ride/courses` lays it out. */
-export type RideId = 'steppe' | 'marne' | 'mars';
+export type RideId = 'steppe' | 'marne' | 'mars' | 'airlift' | 'omaha';
 export type RideTime = 'early' | 'late';
 
 /** What waits at the end of a ride. The flag is remembered in later lines and never decides an ending. */
@@ -333,7 +333,7 @@ export interface RideArrival {
     narration: NarrationLine[];
 }
 
-/** The player steers a horse, a car or a rover from behind. Nobody can fail it. */
+/** The player steers a horse, a car, a rover, a boat or an aircraft from behind. Nobody can fail it. */
 export interface RideBeat {
     kind: 'ride';
     id: string;

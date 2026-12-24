@@ -341,8 +341,15 @@ export function buildIsland() {
     return join(out);
 }
 
+/** The steel door in the bow, hinged at its lower edge. */
+export function buildLandingRamp() {
+    const ramp: BufferGeometry[] = [box('#6d7a78', [2.9, 2.5, .12], [0, 1.25, 0])];
+    for (let i = 0; i < 6; i++) ramp.push(box('#55615f', [2.8, .09, .1], [0, .3 + i * .4, -.1]));
+    for (const x of [-1.36, 0, 1.36]) ramp.push(box('#55615f', [.12, 2.5, .1], [x, 1.25, .1]));
+    return join(ramp);
+}
 /** A Higgins boat, 11 metres of plywood behind a steel ramp. The deck inside is .75 above the water. */
-export function buildLandingCraft(open = false) {
+export function buildLandingCraft(open: boolean | 'no ramp' = false) {
     const out: BufferGeometry[] = [], side = '#5d6a66', inner = '#4a5654', steel = '#6d7a78', high = 2.15;
     for (const flank of [-1, 1]) {
         // sides flare out and sweep up a little towards the ramp
@@ -363,9 +370,6 @@ export function buildLandingCraft(open = false) {
     for (let i = 0; i < 9; i++) out.push(box('#6a6254', [2.8, .04, .1], [0, .79, -2 + i * .78]));
     // coxswain's stand, wheel and engine box
     out.push(box(steel, [.95, 1.15, .1], [-.9, high + .55, -2.3]), piece(new TorusGeometry(.27, .035, 6, 16), '#23282a', [-.9, high + .75, -2.52], [.4, 0, 0]), piece(pipe(.03, 2.3, .04, 6), '#23282a', [1.1, high + 1.1, -4.6]));
-    const ramp: BufferGeometry[] = [box(steel, [2.9, 2.5, .12], [0, 1.25, 0])];
-    for (let i = 0; i < 6; i++) ramp.push(box('#55615f', [2.8, .09, .1], [0, .3 + i * .4, -.1]));
-    for (const x of [-1.36, 0, 1.36]) ramp.push(box('#55615f', [.12, 2.5, .1], [x, 1.25, .1]));
-    for (const part of ramp) out.push(part.rotateX(open ? 1.86 : -.12).translate(0, open ? .7 : .55, 4.86));
+    if (open !== 'no ramp') out.push(buildLandingRamp().rotateX(open ? 1.86 : -.12).translate(0, open ? .7 : .55, 4.86));
     return join(out);
 }

@@ -635,6 +635,54 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "ride-tempelhof": {
+      "place": {
+        "title": "Berlinga havo yoʻlagi",
+        "subtitle": "1948-yil, oktabr"
+      },
+      "prompt": "Siz Berlinga oʻn tonna koʻmir olib uchyapsiz. Oldingi samolyot ortidan boring: A va D bilan buriling, W pastlatadi, S koʻtaradi. Yoki sichqonchani uchmoqchi boʻlgan tomoningizda bosib turing.",
+      "calls": {
+        "0": {
+          "speaker": "Ikkinchi uchuvchi",
+          "text": "Sovet «Yak»lari. Qoʻrqarmikan deb koʻrishyapti, xolos. Yoʻldan burilma."
+        },
+        "1": {
+          "speaker": "Berlin radari",
+          "text": "«Big Izi» yigirma toʻrt, yoʻlak oʻrtasidasiz. Bulut orqali pastlayvering."
+        },
+        "2": {
+          "text": "Berlin. Butun-butun koʻchalarda tom yoʻq, ikki million odam koʻmir kutyapti."
+        },
+        "3": {
+          "speaker": "Bort muhandisi",
+          "text": "Bolalar yana vayrona tepaga chiqib olishibdi. Probelni bossangiz, dastroʻmolchalarni tashlayman."
+        },
+        "4": {
+          "speaker": "Ikkinchi uchuvchi",
+          "text": "Devordan oʻtdik. Endi S, tumshugʻini koʻtar, ohista!"
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Brigadir",
+          "text": "Koʻmir! Eshiklarni oching. Oʻn daqiqada boʻshatib, orqaga joʻnatamiz."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Keyingi samolyot allaqachon tomlar ustida. Tempelxof bolalari ularni «mayiz bombardimonchilari» deb atashadi."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Brigadir",
+          "text": "Qattiq qoʻndingiz-da. Gʻildirak tamom boʻpti, koʻmirga esa baribir."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Hamma parvoz ham bunchalik eson-omon tugamaydi. Havo koʻprigi davrida halokatlarda yuzga yaqin odam halok boʻladi. Samolyotlar esa kelaveradi."
+        }
+      }
     }
   },
   "characters": {
@@ -873,6 +921,12 @@
     },
     "2": {
       "text": "Radarga yana bir bor qaragan mayor bu haqda hech kimga ogʻiz ochmadi. Uning ismi birorta kitobda yoʻq."
+    },
+    "3": {
+      "text": "Dastroʻmolchaga shirinlik bogʻlab birinchi boʻlib tashlagan uchuvchi Geyl Halvorsen keksayib qolganida ham Berlinga kelib turardi. Bir paytlar vayrona tepada turgan bobo-buvilar uning qoʻlini qisish uchun navbat kutishardi."
+    },
+    "4": {
+      "text": "Tempelxofdagi brigadir samolyotning yorilgan gʻildiragidan ikki juft tagcharm qirqib oldi. Qizlari blokada tugaguncha oʻsha poyabzalda yurishdi."
     }
   }
 }

@@ -196,6 +196,8 @@ export const coldWarScript: ExperienceScript = {
         { when: 'petrov-quiet', text: 'Stanislav Petrov lived in a small flat near Moscow until 2017. When people called him a hero, he answered that he had only been the right man in the right place.' },
         { when: 'petrov-wait', text: 'Nobody ever thanked Stanislav Petrov for the quarter of an hour in which he said neither yes nor no.' },
         { when: 'near-miss', text: 'The major who looked at the radar once more never spoke about it. His name is in no book.' },
+        { when: 'airlift-smooth', text: 'Gail Halvorsen, the first pilot to drop sweets on handkerchiefs, kept coming back to Berlin until he was very old. Grandparents who had once stood on the rubble queued to shake his hand.' },
+        { when: 'airlift-rough', text: 'A foreman at Tempelhof cut two pairs of shoe soles from a burst aircraft tyre. His daughters wore them until the blockade was over.' },
     ],
 
     characters: {
@@ -319,7 +321,7 @@ export const coldWarScript: ExperienceScript = {
                     description: 'Fly in everything two million people need, without firing a shot. If the Soviets want to stop it, they will have to shoot down unarmed planes.',
                     effects: { diplomacy: 6, freedom: 4 },
                     flags: ['airlift'],
-                    next: 'airlift',
+                    next: 'ride-tempelhof',
                 },
                 {
                     id: 'convoy',
@@ -373,6 +375,34 @@ export const coldWarScript: ExperienceScript = {
             ],
         },
 
+        'ride-tempelhof': {
+            kind: 'ride', id: 'ride-tempelhof', environment: 'berlin-1948', course: 'airlift', next: 'airlift',
+            place: { title: 'The air corridor to Berlin', subtitle: 'October 1948' },
+            prompt: 'You fly ten tonnes of coal into Berlin. Follow the plane ahead: A and D bank, W goes down, S climbs. Or hold the mouse where you want to fly.',
+            calls: [
+                { at: 0.15, speaker: 'Co-pilot', text: 'Soviet Yaks. They only want to see if we blink. Hold your course.' },
+                { at: 0.33, speaker: 'Berlin radar', text: 'Big Easy two-four, you are right in the corridor. Come down through the cloud.' },
+                { at: 0.53, text: 'Berlin. Whole streets without roofs, and two million people waiting for coal.' },
+                { at: 0.72, speaker: 'Flight engineer', text: 'The children are on the rubble again. Press Space and I let the handkerchiefs go.' },
+                { at: 0.825, speaker: 'Co-pilot', text: 'Over the fence. Now S, nose up, gently!' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'airlift-smooth',
+                    narration: [
+                        { speaker: 'Foreman', text: 'Coal! Get the doors open. In ten minutes she is empty and on her way back.' },
+                        { speaker: 'The Chronicle', text: 'The next plane is already over the rooftops. The children of Tempelhof call them raisin bombers.' },
+                    ],
+                },
+                late: {
+                    flag: 'airlift-rough',
+                    narration: [
+                        { speaker: 'Foreman', text: 'That was a hard one. The tyre is finished, but the coal does not mind.' },
+                        { speaker: 'The Chronicle', text: 'Not every flight ends this well. About a hundred people lose their lives in accidents during the airlift. The planes keep coming.' },
+                    ],
+                },
+            },
+        },
         airlift: {
             kind: 'cinematic',
             id: 'airlift',

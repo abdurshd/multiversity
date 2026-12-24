@@ -6,6 +6,16 @@ import type { BattleEra, EnvironmentId } from '../types';
 
 export type Ambience = 'city' | 'wind' | 'snow' | 'sea' | 'field' | 'interior';
 export type Mood = 'calm' | 'tense' | 'battle' | 'resolve' | 'dark';
+type Motor = 'cab' | 'rover' | 'props' | 'diesel';
+/** How each motor is built up: its voices, how dull it is, and how pitch and loudness follow the effort. */
+const MOTORS: Record<Motor, { voices: [OscillatorType, number, number][]; dull: number; pitch: [number, number]; level: [number, number] }> = {
+    cab: { voices: [['sawtooth', 34, .5], ['square', 17, .5], ['triangle', 68, .3]], dull: 420, pitch: [.8, 1.15], level: [.05, .04] },
+    rover: { voices: [['sine', 92, .6], ['triangle', 184, .22], ['sawtooth', 46, .18]], dull: 900, pitch: [.6, 1.7], level: [.02, .035] },
+    // four big radials that never run quite together
+    props: { voices: [['sawtooth', 61, .4], ['sawtooth', 62.3, .4], ['triangle', 91.6, .4], ['square', 30.4, .24]], dull: 340, pitch: [.55, .6], level: [.035, .05] },
+    diesel: { voices: [['square', 23, .5], ['sawtooth', 46.4, .45], ['triangle', 92.5, .3]], dull: 520, pitch: [.75, .85], level: [.05, .05] },
+};
+
 export type Cue =
     | 'tap'
     | 'hover'
@@ -92,7 +102,7 @@ export class SoundEngine {
     /** Five places from left to right; a shot is sent to the nearest one. */
     private stage: StereoPannerNode[] = [];
     private clash: { gain: GainNode; filter: BiquadFilterNode } | null = null;
-    private engine: { kind: 'cab' | 'rover'; gain: GainNode; pitch: AudioParam[]; stop: () => void } | null = null;
+    private engine: { kind: Motor; gain: GainNode; pitch: AudioParam[]; stop: () => void } | null = null;
     private rush: { gain: GainNode; filter: BiquadFilterNode; src: AudioBufferSourceNode } | null = null;
     private listeners = new Set<() => void>();
     muted = typeof window !== 'undefined' ? readMuted() : false;
@@ -368,7 +378,7 @@ export class SoundEngine {
     }
 
     /** A motor that runs on until it is called with null; `effort` is 0 standing and 1 flat out. */
-    motor(kind: 'cab' | 'rover' | null, effort = 0) {
+    motor(kind: Motor | null, effort = 0) {
         const ctx = this.ctx;
         if (!ctx || !this.sfxBus) return;
         if (this.engine && this.engine.kind !== kind) {
@@ -381,11 +391,10 @@ export class SoundEngine {
         if (!this.engine) {
             const gain = ctx.createGain(), filter = ctx.createBiquadFilter();
             filter.type = 'lowpass';
-            filter.frequency.value = kind === 'cab' ? 420 : 900;
+            filter.frequency.value = MOTORS[kind].dull;
             gain.gain.value = 0;
             filter.connect(gain).connect(this.sfxBus);
-            const voices = (kind === 'cab' ? [['sawtooth', 34, .5], ['square', 17, .5], ['triangle', 68, .3]] : [['sine', 92, .6], ['triangle', 184, .22], ['sawtooth', 46, .18]]) as [OscillatorType, number, number][];
-            const oscs = voices.map(([type, pitch, share]) => {
+            const oscs = MOTORS[kind].voices.map(([type, pitch, share]) => {
                 const osc = ctx.createOscillator(), level = ctx.createGain();
                 osc.type = type;
                 osc.frequency.value = pitch;
@@ -396,9 +405,9 @@ export class SoundEngine {
             });
             this.engine = { kind, gain, pitch: oscs.map(o => o.frequency), stop: () => oscs.forEach(o => o.stop()) };
         }
-        const base = kind === 'cab' ? [34, 17, 68] : [92, 184, 46], t = ctx.currentTime;
-        this.engine.pitch.forEach((p, i) => p.setTargetAtTime(base[i] * (kind === 'cab' ? .8 + effort * 1.15 : .6 + effort * 1.7), t, .18));
-        this.engine.gain.gain.setTargetAtTime(this.muted ? 0 : kind === 'cab' ? .05 + effort * .04 : .02 + effort * .035, t, .2);
+        const { voices, pitch: [low, more], level: [soft, loud] } = MOTORS[kind], t = ctx.currentTime;
+        this.engine.pitch.forEach((p, i) => p.setTargetAtTime(voices[i][1] * (low + effort * more), t, .18));
+        this.engine.gain.gain.setTargetAtTime(this.muted ? 0 : soft + effort * loud, t, .2);
     }
 
     /** Air and snow or dust rushing past a rider; 0 is standing still. */
@@ -427,7 +436,7 @@ export class SoundEngine {
     }
 
     /** Running into something on a ride. */
-    bump(what: 'cart' | 'stone' | 'ice' | 'reeds' | 'drift' | 'shy', force: number) {
+    bump(what: 'cart' | 'stone' | 'ice' | 'reeds' | 'drift' | 'shy' | 'gust' | 'wave' | 'mine' | 'tyres', force: number) {
         const ctx = this.ctx;
         if (!ctx || this.muted) return;
         const t = ctx.currentTime, vol = .05 + force * .13;
@@ -440,6 +449,26 @@ export class SoundEngine {
                 break;
             case 'reeds': this.burst(t, .45, vol * .7, 'highpass', 3000, .6); break;
             case 'drift': this.burst(t, .4, vol, 'lowpass', 1200, .5); break;
+            case 'gust':
+                this.burst(t, 1.1, vol * .8, 'lowpass', 420, .6);
+                this.tone(58, t + .1, .4, vol * .8, 'sine', 38);
+                break;
+            case 'wave':
+                // the bow falls on the water, and the water falls on the deck
+                this.tone(74, t, .3, vol * 1.4, 'sine', 36);
+                this.burst(t + .04, .9, vol * 1.1, 'lowpass', 1500, .5);
+                this.burst(t + .3, .8, vol * .5, 'highpass', 2600, .5);
+                break;
+            case 'mine':
+                this.tone(62, t, 1.1, vol * 2.4, 'sine', 24);
+                this.burst(t, .9, vol * 1.7, 'lowpass', 520, .5);
+                this.burst(t + .5, 1.5, vol * .6, 'highpass', 1900, .5);
+                break;
+            case 'tyres':
+                this.burst(t, .34, vol, 'bandpass', 1500, 3);
+                this.tone(90, t, .3, vol * 1.3, 'sine', 44);
+                this.burst(t + .12, .5, vol * .5, 'lowpass', 600, .7);
+                break;
             case 'shy':
                 // a horse or a camel protests, or somebody shouts
                 this.tone(620, t, .4, vol * .22, 'sawtooth', 310);

@@ -1,7 +1,8 @@
-/* The three roads: how the land lies, what one rides, and what is in the way. In metres and seconds; + is the left-hand side. */
+/* The five ways: how the land lies, what one rides, and what is in the way. In metres and seconds; + is the left-hand side. */
 import type { RideId } from '../types';
-import type { Mount, Thing } from './drive';
-import { dice, smooth, type Lay } from './track';
+import { FIELD, SHORE, smoothly } from './craft';
+import type { Going, Mount, Thing } from './drive';
+import { dice, mix, smooth, type Lay } from './track';
 
 export interface Course {
     lay: Lay;
@@ -15,7 +16,12 @@ export interface Course {
     boom: [back: number, up: number, ahead: number];
     /** How far from the middle of the way the lens may stand: houses are beyond it. */
     room?: number;
+    /** Decides how one has arrived, where the clock does not. */
+    judge?: (go: Going) => boolean;
 }
+
+/** Early, or well: the better of the two ways to arrive. */
+export const arrivesWell = (course: Course, go: Going) => course.judge ? course.judge(go) : go.time <= course.par;
 
 // ─── The frozen steppe before Otrar, January 1405 ──────────────────────────
 const HORSE: Mount = { top: 13.2, cruise: 8.4, slow: 3.6, gain: .75, brake: 1.7, turn: 1.3, grip: 6.5, half: .5, reach: 1.15, wild: .66, gravity: 9.8, lean: .34 };
@@ -115,4 +121,54 @@ const mars: Course = {
     ],
 };
 
-export const COURSES: Record<RideId, Course> = { steppe, marne, mars };
+// ─── Down the corridor to Tempelhof, October 1948 ──────────────────────────
+const SKYMASTER: Mount = { top: 54, cruise: 47, slow: 42, gain: .3, brake: .24, turn: .24, grip: 1.5, half: 9, reach: 6, wild: 1, gravity: 9.8, lean: 1, craft: 'plane' };
+
+/** Dark towers of cloud in the corridor. */
+export const CELLS = [[250, 6, 30], [430, -34, 34], [560, 30, 30], [720, -8, 28], [905, 36, 34], [1040, -30, 32], [1210, 10, 28]].map(([z, off, radius], i): Thing => ({ id: `cell-${i}`, z, off, radius, blow: 'gust', loss: .1, soft: true }));
+
+const airlift: Course = {
+    metre: 1, par: 100, boom: [36, 8.5, 60], mount: SKYMASTER, judge: smoothly,
+    lay: {
+        seed: 1948, long: 3560, half: 60, verge: 40, straight: 1650,
+        bends: [[60, 330, .4], [26, 170, 2]], waves: [],
+        fall: z => z < FIELD.sill ? 6 + 206 * (1 - smooth(z, 1000, 1240) * .06) * (1 - mix(smooth(z, 1040, FIELD.sill), Math.min(1, Math.max(0, (z - 1040) / (FIELD.sill - 1040))), .7)) : Math.max(0, 6 - (z - FIELD.sill) * .06),
+        relief: () => () => 0,
+        // low hills and woods, then the flat city; only the hill of rubble by the fence stands out
+        land: (x, z, rough) => rough(x / 420, z / 420, 3) * 16 * (1 - smooth(z, 1300, 1600)),
+    },
+    things: CELLS,
+};
+
+// ─── The run in to Omaha Beach, 6 June 1944 ────────────────────────────────
+const LANDING_CRAFT: Mount = { top: 8.4, cruise: 6.4, slow: 4.4, gain: .42, brake: .5, turn: .5, grip: 1.05, half: 1.65, reach: 4.4, wild: .8, gravity: 9.8, lean: .05, craft: 'boat' };
+
+/** Boats of the same wave, to both sides and in front. */
+export const WAVE = ([[34, 19, 6.5, 575], [58, -17, 6.7, 588], [16, 41, 6.3, 566], [30, -44, 6.6, 580], [84, 48, 6.6, 590], [96, -58, 6.4, 577], [66, 78, 6.2, 560], [122, 24, 6.9, 596]] as const).map(([z, off, pace, until], i): Thing => ({ id: `boat-${i}`, z, off, radius: 1.7, long: 3.6, pace, until, blow: 'cart', loss: .4 }));
+/** Shells that fall into the water ahead of the bow. */
+export const SHELLS = ([[112, 4], [151, -7], [206, 1.5], [248, 8], [281, -4], [322, 5], [352, -8], [394, 0], [431, 7], [470, -5], [522, 6]] as const).map(([z, off], i): Thing => ({ id: `shell-${i}`, z, off, radius: 2, blow: 'wave', loss: .3, soft: true }));
+/** Steel and timber below the tide mark, with a gap in every row. */
+export const STEEL = ([[466, -7.5], [466, 9.5], [488, -.5], [488, -13]] as const).map(([z, off], i): Thing => ({ id: `gate-${i}`, z, off, radius: 1.5, blow: 'cart', loss: .5 }));
+export const STAKES = ([[503, 7], [505, -7.5], [521, -2.6], [523, 12], [536, 4.4], [538, -9.4], [553, -3], [555, 8.6]] as const).map(([z, off], i): Thing => ({ id: `stake-${i}`, z, off, radius: .8, blow: 'mine', loss: .6 }));
+export const HOGS = ([[571, 5], [573, -6.6], [588, 9], [590, -10]] as const).map(([z, off], i): Thing => ({ id: `hog-${i}`, z, off, radius: 1.1, blow: 'stone', loss: .45 }));
+export const WRECKS = ([[372, 9.5], [441, -9]] as const).map(([z, off], i): Thing => ({ id: `wreck-${i}`, z, off, radius: 1.9, long: 1.6, blow: 'cart', loss: .5 }));
+
+const omaha: Course = {
+    metre: 1.5, par: 92, boom: [9.4, 4.9, 15], mount: LANDING_CRAFT,
+    lay: {
+        seed: 606, long: 600, half: 13, verge: 70,
+        bends: [[13, 74, .8]], waves: [],
+        // the sea bed, the wide flat sand of low water, a bank of shingle and a way up between the bluffs
+        fall: z => {
+            const d = z - 600 - SHORE;
+            return d < 0 ? Math.max(-7, d * .034) : Math.min(d, 118) * .022 + smooth(d, 96, 104) * 1.5 - smooth(d, 108, 116) * .7 + Math.max(0, d - 130) * .09;
+        },
+        relief: rough => (x, z) => {
+            const d = z - 600 - SHORE, foot = 134 + rough(x / 60, 3, 2) * 16;
+            return d < 60 ? 0 : smooth(d, foot, foot + 74) * (27 + rough(x / 90, z / 90, 3) * 14) - Math.max(0, d - 130) * .09 * smooth(d, 130, 180) + rough(x / 11, z / 11, 2) * 1.2 * smooth(d, foot, foot + 20);
+        },
+    },
+    things: [...WAVE, ...SHELLS, ...WRECKS, ...STEEL, ...STAKES, ...HOGS],
+};
+
+export const COURSES: Record<RideId, Course> = { steppe, marne, mars, airlift, omaha };

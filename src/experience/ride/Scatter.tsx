@@ -1,18 +1,20 @@
 /* Scenery by the thousand: only the stretch around the rider is sent to the graphics card, in one draw call for each kind. */
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Color, DoubleSide, DynamicDrawUsage, FrontSide, InstancedBufferAttribute, InstancedMesh, Matrix4, MeshStandardMaterial, Object3D, type BufferGeometry, type Group } from 'three';
+import { Color, DoubleSide, DynamicDrawUsage, FrontSide, InstancedBufferAttribute, InstancedMesh, Matrix4, MeshStandardMaterial, Object3D, type BufferGeometry, type Group, type Texture } from 'three';
 import { sway } from '../look/foliage';
 import { useRun } from './run';
 
 export interface Spot { x: number; y: number; z: number; turn?: number; lean?: number; size?: number; tall?: number; tint?: string }
 
-export function Scatter({ build, spots, ahead = 170, behind = 24, sways = 0, both = false, glow = 0, shadow = true, roughness = .85, metalness = 0, grain = 'none' }: {
+export function Scatter({ build, spots, ahead = 170, behind = 24, sways = 0, both = false, glow = 0, shadow = true, roughness = .85, metalness = 0, grain = 'none', map, cut = 0 }: {
     build: () => BufferGeometry; spots: Spot[]; ahead?: number; behind?: number;
     /** How far it bends in the wind. */
     sways?: number; both?: boolean; glow?: number; shadow?: boolean; roughness?: number; metalness?: number; grain?: 'none' | 'metal';
+    /** A picture for models that carry their place on it, and how clear it may be before it counts as a hole. */
+    map?: Texture | null; cut?: number;
 }) {
-    const { going } = useRun();
+    const run = useRun(), { going } = run;
     const { mesh, all, tints, zs } = useMemo(() => {
         const sorted = [...spots].sort((a, b) => a.z - b.z), all = new Float32Array(sorted.length * 16), tints = new Float32Array(sorted.length * 3), spot = new Object3D(), colour = new Color();
         spot.rotation.order = 'YXZ';
@@ -27,7 +29,7 @@ export function Scatter({ build, spots, ahead = 170, behind = 24, sways = 0, bot
         const zs = Float32Array.from(sorted, s => s.z);
         let most = 1;
         for (let i = 0, j = 0; j < zs.length; j++) { while (zs[j] - zs[i] > ahead + behind + 40) i++; most = Math.max(most, j - i + 1); }
-        const material = new MeshStandardMaterial({ vertexColors: true, roughness, metalness, side: both ? DoubleSide : FrontSide });
+        const material = new MeshStandardMaterial({ vertexColors: true, roughness, metalness, side: both ? DoubleSide : FrontSide, map: map ?? null, alphaTest: cut });
         if (glow) { material.emissive.set('#ffffff'); material.emissiveIntensity = glow; }
         material.userData.grain = grain;
         if (sways || glow) {
@@ -46,17 +48,19 @@ export function Scatter({ build, spots, ahead = 170, behind = 24, sways = 0, bot
         mesh.frustumCulled = false;
         mesh.count = 0;
         return { mesh, all, tints, zs };
-    }, [build, spots, ahead, behind, sways, both, glow, shadow, roughness, metalness, grain]);
+    }, [build, spots, ahead, behind, sways, both, glow, shadow, roughness, metalness, grain, map, cut]);
     useEffect(() => () => { mesh.geometry.dispose(); (mesh.material as MeshStandardMaterial).dispose(); mesh.dispose(); }, [mesh]);
     const last = useRef(NaN);
     useEffect(() => { last.current = NaN; }, [mesh]);
     useFrame(() => {
-        if (Math.abs(going.z - last.current) < 10) return;
-        last.current = going.z;
+        // the lens may have gone somewhere else and look back
+        const here = run.view ? run.view.eye[2] : going.z, back = run.view ? ahead : behind;
+        if (Math.abs(here - last.current) < 10) return;
+        last.current = here;
         let a = 0, b = 0;
-        while (a < zs.length && zs[a] < going.z - behind - 10) a++;
+        while (a < zs.length && zs[a] < here - back - 10) a++;
         b = a;
-        while (b < zs.length && zs[b] < going.z + ahead + 10) b++;
+        while (b < zs.length && zs[b] < here + ahead + 10) b++;
         mesh.count = Math.min(b - a, mesh.instanceMatrix.count);
         mesh.visible = mesh.count > 0;
         mesh.instanceMatrix.array.set(all.subarray(a * 16, (a + mesh.count) * 16));

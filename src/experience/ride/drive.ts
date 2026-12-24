@@ -1,4 +1,5 @@
 /* How a mount moves: speed, weight, grip and what happens when it runs into something. Metres and seconds, no drawing. */
+import { fly, sail } from './craft';
 import { mix, smooth, type Track } from './track';
 
 export interface Mount {
@@ -22,9 +23,11 @@ export interface Mount {
     gravity: number;
     /** Lean into a turn, in radians. */
     lean: number;
+    /** What it goes on when it has neither feet nor wheels on the road; see `craft`. */
+    craft?: 'boat' | 'plane';
 }
 
-export type Blow = 'cart' | 'stone' | 'ice' | 'reeds' | 'drift' | 'shy';
+export type Blow = 'cart' | 'stone' | 'ice' | 'reeds' | 'drift' | 'shy' | 'gust' | 'wave' | 'mine' | 'tyres';
 
 /** Something on or beside the road. */
 export interface Thing {
@@ -81,6 +84,11 @@ export interface Going {
     rest: number;
     /** Things pushed aside for good. */
     struck: Set<string>;
+    /** Of an aircraft: approaches broken off, how hard and how far from the middle it came down, and whether it is climbing away. */
+    rounds: number;
+    sink: number;
+    aside: number;
+    away: boolean;
 }
 
 const START_SPEED = .62;
@@ -88,14 +96,14 @@ const START_SPEED = .62;
 export const HALT = 11;
 
 export function setOff(track: Track, mount: Mount, from = 0): Going {
-    const z = from * track.long, x = track.x(z) , head = Math.atan(track.turn(z));
+    const z = from * track.long, x = track.x(z) , head = Math.atan(track.turn(z)), flies = mount.craft === 'plane' && track.y(z) > 3;
     return {
-        x, z, y: track.ground(x, z), rise: 0, air: false, head, way: head, speed: mount.cruise * START_SPEED, steer: 0, lean: 0, pitch: 0, time: 0, gone: 0, off: 0, wild: 0, done: from,
-        since: 9, hits: 0, idle: 0, over: false, rest: 0, struck: new Set(),
+        x, z, y: flies ? track.y(z) : mount.craft ? 0 : track.ground(x, z), rise: 0, air: flies, head, way: head, speed: mount.cruise * (flies ? 1 : START_SPEED), steer: 0, lean: 0, pitch: 0, time: 0, gone: 0, off: 0, wild: 0, done: from,
+        since: 9, hits: 0, idle: 0, over: false, rest: 0, struck: new Set(), rounds: 0, sink: mount.craft === 'plane' && !flies ? 1 : 0, aside: 0, away: false,
     };
 }
 
-const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+export const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
 /** Where a thing is now. */
 export function place(thing: Thing, time: number, track: Track): [x: number, z: number] {
@@ -108,8 +116,55 @@ export function place(thing: Thing, time: number, track: Track): [x: number, z: 
 
 export interface Reins { steer: number; gas: number }
 
+/** Soft things that still cost something. */
+const HEAVY = new Set<Blow>(['ice', 'gust', 'wave', 'mine']);
+
+/** Runs into what is in the way, or through it. Returns the share of the speed that is left while inside something soft. */
+export function meet(go: Going, dt: number, track: Track, mount: Mount, things: readonly Thing[], road: number, hits: Hit[]) {
+    const fast = go.speed / mount.top, follow = (rate: number) => 1 - Math.exp(-dt * rate);
+    let soft = 1;
+    for (const thing of things) {
+        if (go.struck.has(thing.id) && !thing.soft) continue;
+        const long = (thing.long ?? 0), [tx, tz] = place(thing, go.time, track);
+        if (Math.abs(tz - go.z) > long + thing.radius + mount.reach + 3) continue;
+        const slope = Math.atan(track.turn(tz)), sin = Math.sin(slope), cos = Math.cos(slope);
+        // the nearest point of its long middle line to the front and to the back of the mount
+        let near = 9, nx = 0, nz = 1;
+        for (const end of thing.soft ? [.4] : [1, 0, -.8]) {
+            const px = go.x + Math.sin(go.head) * mount.reach * end - tx, pz = go.z + Math.cos(go.head) * mount.reach * end - tz;
+            const along = Math.max(-long, Math.min(long, px * sin + pz * cos)), dx = px - sin * along, dz = pz - cos * along, d = Math.hypot(dx, dz) - thing.radius - mount.half;
+            if (d < near) { near = d; const l = Math.hypot(dx, dz) || 1; nx = dx / l; nz = dz / l; }
+        }
+        if (near >= 0 || go.over) continue;
+        if (thing.soft) {
+            soft = Math.min(soft, 1 - thing.loss);
+            if (!go.struck.has(thing.id)) {
+                go.struck.add(thing.id);
+                if (HEAVY.has(thing.blow)) { go.hits++; go.since = 0; go.speed *= 1 - thing.loss; }
+                hits.push({ blow: thing.blow, force: fast * (HEAVY.has(thing.blow) ? 1 : .35), x: tx, z: tz, id: thing.id });
+            }
+            continue;
+        }
+        go.x -= nx * near;
+        go.z -= nz * near;
+        const into = -(Math.sin(go.way) * nx + Math.cos(go.way) * nz);
+        // it slides off instead of standing against it
+        if (into > 0) go.way = wrap(go.way + wrap(Math.atan2(nx, nz) - go.way) * .2 * into);
+        go.head = wrap(go.head + wrap(road + Math.sign(nx * Math.cos(road) - nz * Math.sin(road) || 1) * .5 - go.head) * follow(3));
+        if (go.since > 1 && into > .12) {
+            const force = Math.min(1, fast * (.35 + into));
+            go.speed *= 1 - thing.loss * Math.min(1, .35 + into);
+            go.since = 0;
+            go.hits++;
+            hits.push({ blow: thing.blow, force, x: go.x - nx * mount.half, z: go.z - nz * mount.half, id: thing.id });
+        }
+    }
+    return soft;
+}
+
 /** Advances the ride by a short step and tells what was hit. */
 export function drive(go: Going, reins: Reins, dt: number, track: Track, mount: Mount, things: readonly Thing[]): Hit[] {
+    if (mount.craft) return (mount.craft === 'boat' ? sail : fly)(go, reins, dt, track, mount, things);
     const hits: Hit[] = [], follow = (rate: number) => 1 - Math.exp(-dt * rate);
     go.time += go.over ? 0 : dt;
     go.since += dt;
@@ -137,43 +192,8 @@ export function drive(go: Going, reins: Reins, dt: number, track: Track, mount: 
     go.way = wrap(go.way + wrap(go.head - go.way) * follow(mount.grip * mix(1, .26, ice) * (go.air ? .1 : 1)));
 
     // the pace
-    let soft = 1, wanted = go.over ? 0 : reins.gas > 0 ? mix(mount.cruise, mount.top, reins.gas) : reins.gas < 0 ? mix(mount.cruise, mount.slow, -reins.gas) : mount.cruise;
-    for (const thing of things) {
-        if (go.struck.has(thing.id) && !thing.soft) continue;
-        const long = (thing.long ?? 0), [tx, tz] = place(thing, go.time, track);
-        if (Math.abs(tz - go.z) > long + thing.radius + mount.reach + 3) continue;
-        const slope = Math.atan(track.turn(tz)), sin = Math.sin(slope), cos = Math.cos(slope);
-        // the nearest point of its long middle line to the front and to the back of the mount
-        let near = 9, nx = 0, nz = 1;
-        for (const end of thing.soft ? [.4] : [1, 0, -.8]) {
-            const px = go.x + Math.sin(go.head) * mount.reach * end - tx, pz = go.z + Math.cos(go.head) * mount.reach * end - tz;
-            const along = Math.max(-long, Math.min(long, px * sin + pz * cos)), dx = px - sin * along, dz = pz - cos * along, d = Math.hypot(dx, dz) - thing.radius - mount.half;
-            if (d < near) { near = d; const l = Math.hypot(dx, dz) || 1; nx = dx / l; nz = dz / l; }
-        }
-        if (near >= 0 || go.over) continue;
-        if (thing.soft) {
-            soft = Math.min(soft, 1 - thing.loss);
-            if (!go.struck.has(thing.id)) {
-                go.struck.add(thing.id);
-                if (thing.blow === 'ice') { go.hits++; go.since = 0; go.speed *= 1 - thing.loss; }
-                hits.push({ blow: thing.blow, force: fast * (thing.blow === 'ice' ? 1 : .35), x: tx, z: tz, id: thing.id });
-            }
-            continue;
-        }
-        go.x -= nx * near;
-        go.z -= nz * near;
-        const into = -(Math.sin(go.way) * nx + Math.cos(go.way) * nz);
-        // it slides off instead of standing against it
-        if (into > 0) go.way = wrap(go.way + wrap(Math.atan2(nx, nz) - go.way) * .2 * into);
-        go.head = wrap(go.head + wrap(road + Math.sign(nx * Math.cos(road) - nz * Math.sin(road) || 1) * .5 - go.head) * follow(3));
-        if (go.since > 1 && into > .12) {
-            const force = Math.min(1, fast * (.35 + into));
-            go.speed *= 1 - thing.loss * Math.min(1, .35 + into);
-            go.since = 0;
-            go.hits++;
-            hits.push({ blow: thing.blow, force, x: go.x - nx * mount.half, z: go.z - nz * mount.half, id: thing.id });
-        }
-    }
+    let wanted = go.over ? 0 : reins.gas > 0 ? mix(mount.cruise, mount.top, reins.gas) : reins.gas < 0 ? mix(mount.cruise, mount.slow, -reins.gas) : mount.cruise;
+    const soft = meet(go, dt, track, mount, things, road, hits);
     wanted *= mix(1, mount.wild, go.wild) * soft * (1 - Math.min(.35, Math.max(-.12, go.pitch * .9)));
     go.speed += (wanted - go.speed) * follow(wanted > go.speed ? mount.gain * (go.since < 1.2 ? .55 : 1) : go.over ? .95 : reins.gas < 0 ? mount.brake : mount.brake * .55);
     if (go.over) {

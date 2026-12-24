@@ -124,7 +124,7 @@ if (deeds < 3) fail('deeds are missing');
 
 // Rides: nobody fails one, a good rider comes early and an idle one late, and the time of arrival is remembered but never decides an ending.
 console.log('rides');
-const { COURSES } = require('../src/experience/ride/courses.ts');
+const { COURSES, arrivesWell } = require('../src/experience/ride/courses.ts');
 const { layTrack } = require('../src/experience/ride/track.ts');
 const { drive, place, setOff } = require('../src/experience/ride/drive.ts');
 const DRIVERS = {
@@ -148,7 +148,12 @@ const DRIVERS = {
         return { steer: Math.max(-1, Math.min(1, turn * 3.2)), gas: Math.abs(turn) > .5 ? -.3 : 1 };
     },
 };
-for (const file of ['timur', 'worldWar1', 'futureEarth']) {
+/** Flies down the glide path and pulls up over the runway. */
+const pilot = (go, track) => {
+    const turn = (Math.atan(track.turn(go.z + 40)) - go.head - go.off * .004) * 4, high = go.y + go.rise * 1.2 - track.y(go.z + 60);
+    return { steer: Math.max(-1, Math.min(1, turn)), gas: go.z > 3015 ? (go.y < 9 ? -1 : 0) : Math.max(-1, Math.min(1, high * .12)) };
+};
+for (const file of ['timur', 'worldWar1', 'worldWar2', 'coldWar', 'futureEarth']) {
     const script = Object.values(require(path.resolve(__dirname, `../src/experience/scripts/${file}.ts`))).find((value) => value && value.beats && value.endings);
     const gates = new Set(script.endings.flatMap((e) => [...(e.requiresFlags ?? []), ...(e.forbidsFlags ?? [])]));
     const recalled = new Set([...(script.memories ?? []), ...script.endings.flatMap((e) => e.epilogue)].map((line) => line.when).filter(Boolean));
@@ -169,15 +174,16 @@ for (const file of ['timur', 'worldWar1', 'futureEarth']) {
             if (!whole) fail(`${name}: ${lng} text is incomplete`);
             for (const [i, line] of (script.memories ?? []).entries()) if (!text.memories?.[i]?.text) fail(`${file}: ${lng} memory ${line.when} is missing`);
         }
-        const course = COURSES[beat.course], track = layTrack(course.lay), times = {};
-        for (const [driver, hands] of Object.entries(DRIVERS)) {
+        const course = COURSES[beat.course], track = layTrack(course.lay), times = {}, well = {}, flies = course.mount.craft === 'plane';
+        for (const [driver, hands] of Object.entries(flies ? { ...DRIVERS, good: pilot } : DRIVERS)) {
             const go = setOff(track, course.mount);
             while (!go.over && go.time < 240) drive(go, hands(go, track, course.mount, course.things), 1 / 60, track, course.mount, course.things);
             times[driver] = Math.round(go.time);
+            well[driver] = arrivesWell(course, go);
             if (!go.over) fail(`${name}: the ${driver} driver never arrives`);
         }
-        if (times.good > course.par || times.good < 50) fail(`${name}: a good driver needs ${times.good} s, early is ${course.par} s`);
-        if (times.idle <= course.par || times.idle > 135) fail(`${name}: without a hand on the reins it takes ${times.idle} s`);
+        if (!well.good || times.good < 50) fail(`${name}: a good driver needs ${times.good} s, early is ${course.par} s`);
+        if (well.idle || times.idle > 135) fail(`${name}: without a hand on the reins it takes ${times.idle} s`);
         console.log(`  ${name}: ${Object.entries(times).map(([driver, time]) => `${driver} ${time} s`).join(', ')}; early within ${course.par} s`);
     }
 }

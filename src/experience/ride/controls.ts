@@ -5,7 +5,8 @@ const LEFT = new Set(['KeyA', 'ArrowLeft']), RIGHT = new Set(['KeyD', 'ArrowRigh
 /** For keyboards and tools that send no key position. */
 const NAMED: Record<string, string> = { a: 'KeyA', d: 'KeyD', w: 'KeyW', s: 'KeyS', arrowleft: 'ArrowLeft', arrowright: 'ArrowRight', arrowup: 'ArrowUp', arrowdown: 'ArrowDown' };
 
-export function takeReins(canvas: HTMLElement) {
+/** `flies`: the mouse points to where one wants to go, up or down as well. */
+export function takeReins(canvas: HTMLElement, flies = false) {
     const down = new Set<string>(), reins: Reins = { steer: 0, gas: 0 };
     let held: [number, number] | null = null;
     const which = (event: KeyboardEvent) => event.code || NAMED[event.key.toLowerCase()] || '';
@@ -41,7 +42,7 @@ export function takeReins(canvas: HTMLElement) {
             if (held) {
                 const [x, y] = held;
                 if (!reins.steer && Math.abs(x) > .06) reins.steer = -Math.sign(x) * Math.min(1, (Math.abs(x) - .06) / .5);
-                if (!reins.gas) reins.gas = y < .55 ? 1 : y > .82 ? -1 : 0;
+                if (!reins.gas) reins.gas = flies ? Math.max(-1, Math.min(1, (Math.abs(y - .5) < .07 ? 0 : y - .5) * 2.8)) : y < .55 ? 1 : y > .82 ? -1 : 0;
             }
             return reins;
         },

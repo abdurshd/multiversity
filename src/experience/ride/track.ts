@@ -55,6 +55,12 @@ export interface Lay {
     /** Metres of verge between the road and the country. */
     verge: number;
     crossings?: readonly Crossing[];
+    /** Height of the way itself: a sea bed that rises to a beach, or the path an aircraft should follow. */
+    fall?: (z: number) => number;
+    /** The ground, where it has nothing to do with the way above it. */
+    land?: (x: number, z: number, rough: Rough) => number;
+    /** Metres before the goal from which the way is straight, if more than the usual hundred and twenty. */
+    straight?: number;
 }
 
 export interface Track {
@@ -89,7 +95,7 @@ export function layTrack(lay: Lay): Track {
         return sum / all;
     };
     // the first metres and the last stretch run straight
-    const calm = (z: number) => smooth(z, 10, 95) * (1 - smooth(z, long - 120, long - 20));
+    const last = lay.straight ?? 20, calm = (z: number) => smooth(z, 10, 95) * (1 - smooth(z, long - last - 100, long - last));
     const count = Math.ceil((BEFORE + long + AFTER) / STEP) + 1;
     const xs = new Float32Array(count), ys = new Float32Array(count);
     for (let i = 0; i < count; i++) {
@@ -99,7 +105,7 @@ export function layTrack(lay: Lay): Track {
         for (const [reach, wave, phase] of lay.bends) slope += reach / wave * Math.cos(z / wave + phase);
         for (const [reach, wave, phase] of lay.waves) y += reach * Math.sin(z / wave + phase);
         xs[i] = (i ? xs[i - 1] : 0) + slope * k * STEP;
-        ys[i] = y * (.25 + .75 * k);
+        ys[i] = y * (.25 + .75 * k) + (lay.fall?.(z) ?? 0);
     }
     const zero = xs[Math.round(BEFORE / STEP)];
     for (let i = 0; i < count; i++) xs[i] -= zero;
@@ -130,7 +136,8 @@ export function layTrack(lay: Lay): Track {
     const y = (z: number) => read(ys, z) - dip(x(z), z);
     const relief = lay.relief(rough);
     const ground = (px: number, z: number) => {
-        const d = off(px, z), a = Math.abs(d), bank = smooth(a, half + .4, half + lay.verge), base = read(ys, z) * (1 - smooth(a, 60, 320)), low = dip(px, z);
+        if (lay.land) return lay.land(px, z, rough);
+        const d = off(px, z), a = Math.abs(d), bank = smooth(a, half + .4, half + lay.verge), base = read(ys, z) * (lay.fall ? 1 : 1 - smooth(a, 60, 320)), low = dip(px, z);
         if (!bank) return base - low;
         const land = relief(px, z, d);
         // a bed is cut level through the hills
