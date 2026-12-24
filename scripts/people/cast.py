@@ -278,6 +278,8 @@ CROWD.update({
     'spacesuit-armed': dict(avatar='Construction_Male_06', cap=.05, hat='space-helmet', pack=True, held=['rifle'], **uniform('#e6eaee'), tint=.95, tinted=('torso', 'arm', 'thigh', 'calf'), dyed=('hat', 'pack'), materials=dict(hat='#eceeee', visor='#4a3a22', metal='#5d666c', pack='#d9dcdc', pack2='#8d969c', wood='#2b3036')),
     # Chinese People's Volunteers, winter 1950: quilted cotton, canvas shoes, a cap with ear flaps
     'pva': dict(avatar='Business_Male_02', garment='tunic', shell=True, stand=True, belt=True, bottom=.2, sleeve=.03, folds=30, straps='single', hat='padded-cap', buttons=[0], rows=5, dye={'thigh+calf': '#cfc8b6', 'foot': '#3b3a34'}, tint=1, tinted=('thigh', 'calf'), held=['rifle'], dyed=('cloth', 'hat'), materials=dict(cloth='#d8d2c6', hat='#d8d2c6', fur='#5d4c39', strap='#b7aa88', leather='#4a3a2a', gold='#6a5a40')),
+    # a staff officer of the forties and fifties, for every army: the tint gives the cloth of cap, coat and trousers
+    'officer': dict(avatar='Pilot_Male_02', garment='tunic', shell=True, belt=True, cap=.055, hat='peaked-cap', buttons=[0], rows=4, dye={'thigh+calf': '#cfc8b6', 'foot': '#1b1815'}, tint=1, tinted=('thigh', 'calf'), dyed=('cloth', 'hat'), materials=dict(cloth='#d8d2c6', hat='#d8d2c6', hat2='#1f1b18')),
     'future-man': dict(avatar='Business_Male_05', garment='tunic', shell=True, stand=True, belt=True, dye={'thigh+calf': '#c9d2da'}, materials=dict(cloth='#e6ebef', trim='#7fe0ff', leather='#3a4a5a')),
     'future-woman': dict(avatar='Female_Adult_14', garment='tunic', shell=True, stand=True, belt=True, dye={'thigh+calf': '#c9d2da'}, materials=dict(cloth='#e6ebef', trim='#7fe0ff', leather='#3a4a5a')),
 })

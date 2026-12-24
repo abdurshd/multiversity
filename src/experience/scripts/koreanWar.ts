@@ -678,7 +678,7 @@ export const koreanWarScript: ExperienceScript = {
             next: 'ending',
             shots: [
                 { path: [[6, 13, 44], [4, 8.2, 23]], lookPath: [[0, 5.9, -17], [0, 4.4, -18]], duration: 6, fov: 50 },
-                { path: [[2.4, 5.8, -3.7], [2, 4.9, -6.9]], lookPath: [[0, 2.55, -15]], duration: 5, fov: 48 },
+                { path: [[3.4, 8.2, 5], [1.6, 5.9, -4.6]], lookPath: [[0, 3.4, -17]], duration: 7, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Panmunjom, 27 July 1953. After two years of talks, the armistice is signed in a hall built for the occasion. Kim Il-sung and Peng Dehuai countersign it later. Syngman Rhee refuses to sign at all.', hold: 4.4 },

@@ -493,7 +493,7 @@ export const futureEarthScript: ExperienceScript = {
             cast: [{ id: 'lin', position: [2, .05, -16], facing: 0, pose: 'command' }],
             shots: [
                 { path: [[-176, 74, 196], [-128, 50, 168]], lookPath: [[-8, 6, 10]], duration: 9, fov: 50 },
-                { path: [[-104, 9, 80], [-108, 7, 62]], lookPath: [[-128, 12, 30]], duration: 9, fov: 50 },
+                { path: [[-80, 12, 112], [-88, 9, 96]], lookPath: [[-126, 11, 30]], duration: 9, fov: 50 },
                 { path: [[5.6, 5.3, -6], [3.8, 4.93, -9.4]], lookPath: [[2, 4, -16]], duration: 9, fov: 42 },
                 { path: [[0, 14, 30], [4, 10, 12]], lookPath: [[2, 4, -16]], duration: 8, fov: 50 },
             ],

@@ -4,6 +4,9 @@ import { useTranslation } from 'react-i18next';
 import * as THREE from 'three';
 import { useExperience } from '../../store';
 import { Flag } from '../civilwar';
+import { buildArmyTruck } from '../coldwar/machines';
+import { Model } from '../Model';
+import { buildJeep } from '../vehicles';
 import { mulberry32 } from '../parts';
 import { brickTexture, groundNoise, pavingTexture } from '../textures';
 import { PeriodFigure } from './figures';
@@ -197,24 +200,9 @@ export function LiberationStreet({ beat }: { beat: string }) {
     </>;
 }
 
+const jeep = () => buildJeep(), truckLoad = () => buildArmyTruck();
 export function FieldCar({ at, turn = 0, truck = false }: { at: Point; turn?: number; truck?: boolean }) {
-    const length = truck ? 5.5 : 3.6;
-    return <group position={at} rotation={[0, turn, 0]}>
-        <Block at={[0, 0.76, 0]} size={[1.62, 0.37, length]} color="#56594a" />
-        <Block at={[0, 1.04, length * 0.32]} size={[1.57, 0.62, length * 0.38]} color={truck ? '#686f57' : '#4c614a'} />
-        <Block at={[0, 1.12, length * 0.505]} size={[1.23, 0.43, 0.09]} color="#383f37" />
-        <Batch items={Array.from({ length: 8 }, (_, i) => ({ at: [(i - 3.5) * 0.14, 1.13, length * 0.52], size: [0.048, 0.32, 0.055], color: '#858a6c' }))} />
-        <Block at={[0, 1.77, length * 0.11]} size={[1.61, 0.68, 0.12]} color="#66716d" />
-        <Block at={[0, 1.78, length * 0.127]} size={[1.36, 0.51, 0.12]} color="#96a4a0" />
-        <Block at={[0, 1.77, length * 0.149]} size={[0.083, 0.67, 0.08]} color="#676c58" />
-        <Block at={[0, truck ? 1.65 : 1.17, -length * 0.24]} size={[1.61, truck ? 1.33 : 0.43, length * 0.51]} color={truck ? '#898670' : '#575747'} />
-        {!truck && <Block at={[0, 1.52, -length * 0.26]} size={[1.45, 0.5, 0.18]} color="#757354" />}
-        {[-1, 1].flatMap(side => [-1, 1].map(end => <group key={side * 2 + end} position={[side * 0.82, 0.51, end * length * 0.32]} rotation={[0, 0, Math.PI / 2]}>
-            <mesh castShadow><cylinderGeometry args={[0.49, 0.49, 0.3, 14]} /><meshStandardMaterial color="#303331" roughness={1} /></mesh>
-            <mesh position={[0, -side * 0.165, 0]}><cylinderGeometry args={[0.235, 0.235, 0.045, 10]} /><meshStandardMaterial color="#676d5d" roughness={0.72} /></mesh>
-        </group>))}
-        <Batch items={[-1, 1].map(side => ({ at: [side * 0.66, 1.22, length * 0.528], size: [0.26, 0.24, 0.13], color: '#d5cba2' }))} />
-    </group>;
+    return <Model build={truck ? truckLoad : jeep} position={at} rotation={[0, turn, 0]} scale={1.08} roughness={.7} metalness={.12} />;
 }
 
 type MapMode = 'partition' | 'un' | 'incheon' | 'yalu' | 'halt' | 'atomic' | 'fire';
@@ -420,51 +408,5 @@ export function Briefing({ beat }: { beat: string }) {
             <PeriodFigure id={division ? 'kim' : 'truman'} at={[-0.95, 0.19, -1.44]} facing={0.14} gesture={division ? 'signal' : 'read'} />
         </>}
         <hemisphereLight args={['#edcdb0', '#57433e', 0.58]} />
-    </>;
-}
-
-export function SigningGround({ interior = false }: { interior?: boolean }) {
-    if (interior) return <>
-        <Block at={[0, 7.45, -23.3]} size={[25, 14.9, 0.65]} color="#77776c" />
-        {[-1, 1].map(side => <Block key={side} at={[side * 12.45, 7.45, -12.24]} size={[0.42, 14.9, 22.4]} color="#6e6c60" />)}
-        <Block at={[0, 1.66, -22.9]} size={[25, 3.32, 0.18]} color="#6a695c" />
-        <Block at={[0, 0.12, -12]} size={[25, 0.26, 26]} color="#817160" texture={pavingTexture([5, 5])} />
-        <Batch items={[-8, -5, -2, 1, 4, 7].flatMap(x => [
-            { at: [x, 5, -22.92], size: [2.32, 2.2, 0.09], color: '#b4b6a3' },
-            { at: [x, 5, -22.85], size: [0.082, 2.2, 0.085], color: '#828374' },
-            { at: [x, 3.88, -22.84], size: [2.43, 0.14, 0.32], color: '#a4a290' },
-            { at: [x, 5.01, -22.85], size: [2.32, 0.08, 0.09], color: '#858676' },
-        ])} />
-        <Block at={[0, 1.85, -15]} size={[9.6, 0.23, 3.9]} color="#566254" />
-        <Block at={[0, 0.93, -15]} size={[7.8, 1.72, 2.85]} color="#4d594d" />
-        <Batch items={[-2.25, 2.25].flatMap(x => [
-            { at: [x, 2.0, -14.6], size: [1.7, 0.1, 1.4], color: '#383b35' },
-            { at: [x, 2.07, -14.6], size: [1.49, 0.045, 1.15], color: '#d4c9ad' },
-            { at: [x + 0.7, 2.112, -14.52], size: [0.06, 0.055, 0.66], turn: 0.21, color: '#514539' },
-            { at: [x, 1.65, -17.8], size: [1.05, 2.5, 0.28], color: '#4b4237' },
-        ])} />
-        <Flag position={[-9, 0.28, -21]} kind="un" height={5.8} size={0.78} />
-        <Flag position={[6, 0.28, -21]} kind="un" height={5.8} size={0.78} />
-    </>;
-    return <>
-        <group position={[0, 0, -22]}>
-            <Block at={[0, 3.7, 0]} size={[30, 7.4, 16]} color="#b7ad91" texture={groundNoise('#c7bda3', [4, 2])} />
-            <TiledRoof w={33} d={19.2} h={2.85} y={7.25} color="#626b63" />
-            <Block at={[0, 0.38, 8.37]} size={[18, 0.74, 2.1]} color="#a09883" />
-            <Block at={[0, 3, 8.08]} size={[4.6, 5.1, 0.27]} color="#4b5046" />
-            <Batch items={[-11, -8, -5, 5, 8, 11].flatMap(x => [
-                { at: [x, 4.07, 8.09], size: [2.03, 2.36, 0.17], color: '#625a49' },
-                { at: [x, 4.08, 8.2], size: [1.72, 2.02, 0.06], color: '#8c9990' },
-                { at: [x, 4.09, 8.28], size: [0.08, 2.06, 0.04], color: '#5a5142' },
-            ])} />
-        </group>
-        {[-1, 1].map(side => <group position={[side * 20, 0, -12]} key={side}>
-            <Block at={[0, 2.08, 0]} size={[9.5, 4.25, 6.5]} color="#527581" texture={groundNoise('#537983', [3, 2])} />
-            <TiledRoof w={10.7} d={7.64} h={1.32} y={4.25} color="#41555e" />
-            <Block at={[0, 1.5, 3.3]} size={[1.24, 3, 0.14]} color="#3a4d50" />
-            <Batch items={[-3.1, 3.1].map(x => ({ at: [x, 2.45, 3.32], size: [1.45, 1.42, 0.13], color: '#a6b0a2' }))} />
-        </group>)}
-        <Ribbon points={[[-75, 0.12, -4.5], [0, 0.12, -4.5], [75, 0.12, -4.5]]} width={2.1} color="#c6b795" />
-        <Grove count={75} seed={51} strips={[[0, -47, 115, 14], [-52, -6, 14, 64], [53, -6, 14, 64]]} />
     </>;
 }

@@ -1,11 +1,11 @@
-import { PressLine } from './places/PressLine';
 import { useLayoutEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import type { PerspectiveCamera } from 'three';
 import { useExperience } from '../store';
-import { Briefing, LiberationStreet, SigningGround } from './korea/civic';
+import { Briefing, LiberationStreet } from './korea/civic';
 import { DivisionCrossing, Evacuation, Reservoir, RiverFront } from './korea/fields';
 import { IncheonPort } from './korea/harbor';
+import { Truce } from './korea/Truce';
 import type { Point } from './korea/scenery';
 
 const finaleViews = {
@@ -85,8 +85,7 @@ export function Chosin1950() {
 export function Panmunjom1953() {
     const interior = useExperience(s => s.beatId === 'armistice' && s.narrationIndex > 0);
     return <>
-        <SigningGround interior={interior} />
-            {!interior && <PressLine/>}
+        <Truce interior={interior} />
         <EndingView />
     </>;
 }

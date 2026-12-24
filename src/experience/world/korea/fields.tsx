@@ -251,8 +251,9 @@ export function Reservoir({ beat }: { beat: string }) {
         </>}
         {north && <>
             <Flag position={[-1.2, 0.19, -79]} kind="un" height={10.8} size={1.5} />
-            <People at={[6, 0.2, -83]} count={23} seed={37} winter military spread={5.8} speed={0.59} />
-            <MovingConvoy at={[-1.35, 0.19, -64]} heading={Math.PI} phase={0.52}><FieldCar at={[0, 0, 0]} truck /></MovingConvoy>
+            <People at={[7.4, 0.2, -66]} count={26} seed={37} winter military spread={6.4} speed={1.2} metre={2.1} />
+            <People at={[-7.6, 0.2, -70]} count={20} seed={41} winter military spread={5} speed={1.2} metre={2.1} />
+            <MovingConvoy at={[0, 0.19, -84]} heading={Math.PI} phase={0.52}><group scale={1.9}><FieldCar at={[0, 0, 0]} truck /></group></MovingConvoy>
             <DriftingSmoke at={[-23, 0.33, -103]} color="#647374" height={16} phase={0.35} />
         </>}
     </>;

@@ -14,6 +14,7 @@ import { Flyover } from './aircraft';
 import { PeriodFigure } from './figures';
 import { Batch, Block, DriftingSmoke, Grove, MountainChain, People, Ribbon, type Point } from './scenery';
 import { MapBoard } from './civic';
+import { buildPort } from './port';
 
 export function HarborWater({ at: [x, y, z], width, length, cold = false }: { at: Point; width: number; length: number; cold?: boolean }) {
     return <Sea x={x} y={y} z={z} size={width} depth={length} color={cold ? '#4f6d76' : '#3f666b'} calm />;
@@ -73,38 +74,12 @@ export function HarborFront({ landing = false, cold = false, at = [0, 0, 0] }: {
     </group>;
 }
 
+/** Old brick, laid close and worn by salt. */
+const PORT_BRICK: Courses = { mortar: '#8b7f70', course: .09, long: 3, flemish: false, vary: .5, joint: .012 };
+
 function Town() {
-    const walls = ['#aa8970', '#bfad92', '#9c8c74', '#a77e66', '#909589'];
     return <group position={[0, 5.1, -87]}>
-        {Array.from({ length: 19 }, (_, i) => {
-            const x = (i - 9) * 12;
-            const h = 4.55 + i % 4 * 0.92;
-            const w = 8.5 + (i * 3) % 4;
-            return <group key={i} position={[x, 0, (i * 5 % 4 - 2) * 2.3]}>
-                <Block at={[0, h / 2, -0.3]} size={[w, h, 9.5]} color={walls[i % walls.length]} texture={groundNoise('#e0d2ae', [2, 2], 79)} />
-                <mesh position={[0, h + 0.73, -0.3]} rotation={[0, Math.PI / 4, 0]} scale={[w * 0.77, 1.65, 7.65]} castShadow>
-                    <cylinderGeometry args={[0.31, 1, 1, 4]} />
-                    <meshStandardMaterial color={i % 3 === 1 ? '#66594b' : '#505853'} roughness={0.87} />
-                </mesh>
-                <Block at={[0, 1.64, 4.5]} size={[w * 0.53, 3.28, 0.31]} color="#5e5749" />
-                <Batch items={[-1, 1].flatMap(side => [
-                    { at: [side * w * 0.37, h - 1.3, 4.53], size: [1.03, 1.52, 0.19], color: '#404742' },
-                    { at: [side * w * 0.32, 0.7, 5.41], size: [0.64, 1.37, 0.57], color: '#8b765a' },
-                    { at: [side * w * 0.15, 1.53, 4.68], size: [0.075, 2.78, 0.07], color: '#8b7e65' },
-                ])} />
-            </group>;
-        })}
-        <group position={[24, 0, -16]}>
-            <Block at={[0, 4.3, 0]} size={[6.4, 8.6, 8.1]} color="#98806d" />
-            <Block at={[0, 9.6, 1.25]} size={[3.44, 5.1, 3.48]} color="#ab9076" />
-            <Block at={[0, 9.8, 3.03]} size={[0.77, 1.7, 0.15]} color="#4d4844" />
-            <Block at={[0, 11.8, 1.25]} size={[4, 0.37, 4]} color="#978371" />
-            <mesh position={[0, 15.3, 1.25]} rotation={[0, Math.PI / 4, 0]} castShadow>
-                <coneGeometry args={[2.78, 6.8, 4]} /><meshStandardMaterial color="#785342" roughness={0.84} />
-            </mesh>
-            <Block at={[0, 19.2, 1.25]} size={[0.13, 1.2, 0.13]} color="#524942" />
-            <Block at={[0, 19.29, 1.25]} size={[0.71, 0.15, 0.15]} color="#524942" />
-        </group>
+        <Building build={buildPort} courses={PORT_BRICK} lit={.06} />
         <Crane at={[-29, 0, 10]} />
         <Crane at={[51, 0, 10]} />
     </group>;

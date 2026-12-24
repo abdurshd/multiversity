@@ -78,6 +78,8 @@ function Dome({ at = [0, 0, 0], radius, metre, seed, cells, rise = 1, dusk, squa
         const random = mulberry32(seed * 7), out: Planted[] = [], n = square ? 46 : far ? 22 : 26;
         for (let i = 0; out.length < n && i < n * 8; i++) {
             const a = random() * Math.PI * 2, r = (square ? .44 + random() * .16 : .12 + random() * .5) * radius, x = Math.sin(a) * r, z = Math.cos(a) * r;
+            // the avenue in front of the square stays open to the eye
+            if (square && z > 0 && Math.abs(x) < 21) continue;
             if (Math.min(Math.abs(x), Math.abs(z)) < radius * .07 || out.some(t => Math.hypot(t.at[0] - x, t.at[2] - z) < radius * .07)) continue;
             const kind = Math.floor(random() * 5);
             out.push({ at: [x, 0, z], tall: metre * ([7, 5.4, 6.4, 7.6, 5][kind] + random() * 2), species: (['palm', 'linden', 'cypress', 'palm', 'oak'] as const)[kind], leaf: kind === 1 && random() < .5 ? '#d98a9c' : undefined });
@@ -199,7 +201,7 @@ export function Mars2150() {
     const dusk = conquered || firing || twin, blockade = battle || conquered || id === 'blockade' || id === 'mars-choice', town: Vec3 = battle ? [-30, 0, -235] : [0, 0, 0];
     const soil = useMemo(() => groundNoise('#c98f62', [44, 44]), []);
     return <group>
-        {dusk && <Mood top="#3a3540" horizon="#a47b6c" sun="#8fc4ff" cover={0} sunAt={DUSK} />}
+        {dusk && <Mood top="#3a3540" horizon="#8c7067" sun="#4796ff" cover={0} sunAt={DUSK} />}
         <mesh receiveShadow position={[0, .03, 0]} rotation-x={-Math.PI / 2}><circleGeometry args={[182, 72]} /><meshStandardMaterial map={soil} color="#dca67c" roughness={1} /></mesh>
         <Model build={buildMesaRing} position={[0, -.2, 0]} roughness={1} metalness={0} grain="none" />
         <Moons /><DustDevil at={[-250, 0, -120]} high={70} /><DustDevil at={[190, 0, 170]} high={46} />
