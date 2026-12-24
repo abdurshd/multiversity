@@ -6,7 +6,7 @@ import { buildCart } from '../greatwar/motors';
 import { buildSandbags } from '../coldwar/machines';
 import { buildStack, buildSibley, buildWedge } from '../shelters';
 import { buildBurntTank, buildLorry, buildMapTable, buildMarquee, buildStores } from '../ww2/army';
-import { buildAmbulance, buildJeep } from '../vehicles';
+import { buildJeep } from '../vehicles';
 
 /** A field gun off one wheel, its muzzle in the dirt, the wheel beside it. */
 const brokenGun = () => join([
@@ -45,7 +45,7 @@ export const PROPS = {
     brokenGun, brokenHowitzer, covered, bundles, payTable, stretcher: () => buildStretcher(), fire: buildFire, crate: buildCrate, stack: buildStack,
     goods: () => buildCart(0), sacks: () => buildCart(1), forage: () => buildCart(2), wedge: () => buildWedge(), sibley: () => buildSibley(),
     marquee: () => buildMarquee('#7c7a58'), linen: () => buildMarquee('#cfc6ad'), map: buildMapTable, stores: () => buildStores(7),
-    jeep: () => buildJeep('#4f5636'), ambulance: () => buildAmbulance(), lorry: () => buildLorry('#565d3f', '#74734f'), burnt: () => buildBurntTank('m1'), burntRed: () => buildBurntTank('stahlhelm'),
+    jeep: () => buildJeep('#4f5636'), lorry: () => buildLorry('#565d3f', '#74734f'), burnt: () => buildBurntTank('m1'), burntRed: () => buildBurntTank('stahlhelm'),
     bags: () => buildSandbags(2.6),
 } satisfies Record<string, () => BufferGeometry>;
 export type PropName = keyof typeof PROPS;

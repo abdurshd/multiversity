@@ -12,7 +12,9 @@ type Spot = [x: number, z: number];
 export interface Walk { kinds: string[]; from: Spot; to: Spot; count: number; files?: number; gap?: number; clip?: ClipName; tints?: string[]; mount?: boolean }
 export interface Litter { kinds: [bearer: string, wounded: string]; from: Spot; to: Spot; tint?: string; phase?: number }
 export interface Moment {
-    at: Vec3; people: Member[]; walks?: Walk[]; litters?: Litter[];
+    at: Vec3; people: Member[];
+    /** Turns the whole place, for a picture taken from another side. */
+    turn?: number; walks?: Walk[]; litters?: Litter[];
     props?: [name: PropName, x: number, z: number, turn?: number][];
     heroes?: { model: string; x: number; z: number; y?: number; facing: number; clip: ClipName; talking?: boolean }[];
     fires?: Spot[]; flags?: [kind: FlagKind, x: number, z: number, high?: number][]; smoke?: [x: number, z: number, high: number, color?: string][];
@@ -67,14 +69,14 @@ export const MOMENTS: Record<string, Moment[] | undefined> = {
     }],
     'pusan-holds': [{
         at: [-2, 0, 60],
-        walks: [{ kinds: ['general'], from: [-5, -20], to: [1.2, 9], count: 16, files: 2, gap: 1.9, clip: 'captive', tints: [KPA, '#8f8054', '#a8986a'] }, { kinds: FAMILY, from: [8, 9], to: [2.4, -22], count: 12, files: 2, gap: 2.2, clip: 'walk' }],
+        walks: [{ kinds: ['seoul-man', 'seoul-man-2'], from: [-5, -20], to: [1.2, 9], count: 16, files: 2, gap: 1.9, clip: 'captive', tints: [KPA, '#8f8054', '#a8986a'] }, { kinds: FAMILY, from: [8, 9], to: [2.4, -22], count: 12, files: 2, gap: 2.2, clip: 'walk' }],
         litters: [{ kinds: ['general', 'm1'], from: [-8, -14], to: [-4.4, 7], phase: .1 }],
         people: [...all('m1', GI, [[-2.6, 1.8, .9, 'aim'], [-4.8, 1.6, .9, 'rest'], [-5.8, .4, 1.1, 'rest'], [-6.2, 2.6, 1.4, 'rest'], [2.9, -2.6, -1.2, 'breathe'], [6.4, 1.2, -1, 'rest']]), ...all('general', GI, [[5.4, 2, -2.4, 'crouch']]), ...all('m1', GI, [[4.9, .9, .7, 'lie']])],
-        props: [['burntRed', -8, -6, .7], ['ambulance', 10.4, -7.4, -.6], ['stores', 7.4, 2.8, .4], ['bags', -7.2, 4.4, .2]], smoke: [[-9, -7, 9, '#2f2c2a'], [-34, -52, 15], [28, -58, 18]],
+        props: [['burntRed', -8, -6, .7], ['lorry', 10.4, -7.4, -.6], ['stores', 7.4, 2.8, .4], ['bags', -7.2, 4.4, .2]], smoke: [[-9, -7, 9, '#2f2c2a'], [-34, -52, 15], [28, -58, 18]],
     }, {
         at: [30, 0, 92], heroes: [{ model: 'macarthur', x: -.35, z: -1.15, facing: .1, clip: 'present', talking: true }],
         people: [...all('officer', '#8b8058', [[1.5, -.9, -.6, 'think'], [-1.9, -.7, .9, 'listen']]), ...all('sailor', undefined, [[2.4, .3, -1.5, 'listen']]), ...all('general', '#8b8058', [[-2.5, .6, 1.6, 'nod']]), ...all('m1', GI, [[4.4, 1.2, .1, 'breathe'], [-4.4, 1.2, 0, 'breathe']])],
-        props: [['map', 0, 0], ['marquee', 0, -2.6], ['jeep', 6.2, .4, -.7], ['stores', -5.8, -.8, .7]], flags: [['un', -5.4, 1.2, 5], ['us-1960', 5.6, -2.4, 5]],
+        props: [['map', 0, 0], ['marquee', 0, -5.6], ['jeep', 6.2, .4, -.7], ['stores', -5.8, -.8, .7]], flags: [['un', -5.4, 1.2, 5], ['us-1960', 5.6, -2.4, 5]],
     }],
     'slow-march': [{
         at: [-5, 0, -48], walks: [{ kinds: ['m1'], from: [3, 10], to: [-6, -26], count: 30, files: 2, gap: 2.3, tints: GI_TINTS }, { kinds: FAMILY, from: [-9, -22], to: [-4.4, 8], count: 10, files: 1, gap: 2.4, clip: 'walk' }],
@@ -150,17 +152,18 @@ export const MOMENTS: Record<string, Moment[] | undefined> = {
             ...all('officer', '#9b916a', [[6.6, .4, -1.2, 'look']]), ...all('soviet-officer', undefined, [[-1.4, -5.6, .1, 'breathe'], [.4, -5.8, 0, 'talk']])],
         props: [['lorry', 7.4, -3.4, 1.9], ['lorry', 4.6, -9, 2.2], ['jeep', -7, -3.6, 1.1], ['stores', 3.6, .6, .5]],
     }, {
-        // a meeting of strikers: plain red flags, a man on a crate
+        // a meeting of strikers round a man on a crate
         at: [62, 0, 22], people: [...all('worker', undefined, [[0, -.6, .1, 'argue', .94]]), ...all('coat-man', '#5b5148', [[-1.6, 1.2, 2.6, 'listen'], [.3, 1.6, 3.1, 'clap'], [2, 1.1, -2.6, 'cheer'], [-3.1, 1.9, 2.4, 'cheer'], [3.5, 2, -2.4, 'listen'], [-4.4, .4, 1.8, 'clap'], [-2.6, 3.1, 2.7, 'listen'], [1.2, 3, -2.9, 'cheer']]),
             ...all('cap-worker', undefined, [[-.8, 2.5, 2.9, 'cheer'], [2.9, .2, -2.1, 'clap'], [4.6, .8, -2, 'cheer'], [-2.6, .3, 2, 'listen'], [-3.8, 3.4, 2.6, 'clap'], [2.8, 3.4, -2.7, 'listen']]), ...all('coat-woman', undefined, [[-1.9, 2.2, 2.8, 'clap'], [4, 3.2, -2.5, 'listen']]), ...all('cap-man', undefined, [[-5.2, 1.8, 2.1, 'listen'], [5.6, 2.2, -2.1, 'clap'], [-1.8, -1.6, .4, 'breathe'], [1.8, -1.7, -.4, 'breathe']])],
         props: [['crate', 0, -.6, 0]],
     }],
     'invasion-fails': [{
-        at: [2, 0, 22], walks: [{ kinds: ['general'], from: [-14, -2.4], to: [14, -4.4], count: 20, files: 2, gap: 1.8, clip: 'captive', tints: GI_TINTS }],
+        // seen from the land: the prisoners pass along the beach, the wrecks burn at the water
+        at: [14, 0, 30], turn: Math.PI, walks: [{ kinds: ['general'], from: [-14, -2.4], to: [14, -4.4], count: 20, files: 2, gap: 1.8, clip: 'captive', tints: GI_TINTS }],
         people: [...all('m1', GI, [[-4.4, .8, .7, 'rest'], [-5.4, 0, .9, 'rest'], [-3.8, -.4, .5, 'lie']]), ...all('police-armed', '#7a7c55', [[-2.4, .4, 2.9, 'aim'], [2.8, .2, 3.1, 'aim'], [5.4, -.6, 2.8, 'breathe'], [4, 1.6, -.6, 'cheer']]), ...all('worker', '#7a7c55', [[.4, 1.2, -.3, 'cheer'], [1.4, .8, -.6, 'cheer']]), ...all('general', GI, [[-3, -.8, -1.4, 'crouch']])],
-        props: [['burnt', 6.8, -6.6, .8], ['covered', -7.6, 1.4, .5], ['stores', 7, 1, .5], ['brokenHowitzer', -8, -5, .9]], flags: [['cuba', 5.8, -3, 5.4]], smoke: [[6.8, -6.6, 10, '#2c2a29'], [-12, -18, 13, '#34302e'], [14, -22, 15]],
+        props: [['burnt', 6.8, -6.6, .8], ['covered', -7.6, 1.4, .5], ['stores', 7, 1, .5], ['brokenHowitzer', -8, -5, .9]], smoke: [[6.8, -6.6, 10, '#2c2a29']],
     }, {
-        at: [-15, 0, -34],
+        at: [-15, 0, -34], heroes: [{ model: 'castro', x: .1, z: -.2, facing: .7, clip: 'talk', talking: true }],
         people: [...all('soviet-officer', undefined, [[1.4, -.2, -1.1, 'talk']]), ...all('soviet-officer-2', undefined, [[2.4, .6, -1.5, 'listen']]), ...all('cap-worker', undefined, [[-3.2, -2.4, .8, 'listen'], [4.4, -3, -.6, 'breathe'], [5.4, -2.2, -.8, 'talk']]), ...all('police-armed', '#7a7c55', [[-2.6, .6, 1.2, 'breathe'], [-4.4, 1.2, 1.2, 'listen']])],
         props: [['map', .1, -1.5], ['jeep', -6.2, -1.8, .7], ['stores', 4.6, .6, .3]],
     }],
@@ -170,6 +173,6 @@ export const MOMENTS: Record<string, Moment[] | undefined> = {
     }, {
         at: [-31, 0, 6], litters: [{ kinds: ['general', 'm1'], from: [-4, -8], to: [5.4, 3.4], phase: .1 }],
         people: [...all('m1', GI, [[-2.2, .8, 2.7, 'think'], [.4, 1.4, 3, 'look'], [4.6, -.6, -1, 'rest'], [5.4, .6, -1.3, 'rest']]), ...all('police-armed', '#7d7850', [[-1.8, -6.6, .1, 'breathe'], [.4, -7, 0, 'look'], [2.6, -6.6, -.2, 'breathe']]), ...all('soviet-officer', undefined, [[-.6, -5.8, .1, 'look']])],
-        props: [['burnt', -5.2, -2.8, .7], ['burntRed', 5, -5.4, -.9], ['covered', -1, -.6, .1], ['ambulance', 7.6, -1.4, -.5]], smoke: [[-5.2, -2.8, 9, '#2c2a29'], [5, -5.4, 11, '#2c2a29']],
+        props: [['burnt', -5.2, -2.8, .7], ['burntRed', 5, -5.4, -.9], ['covered', -1, -.6, .1], ['lorry', 8.6, -2.4, -.5]], smoke: [[-5.2, -2.8, 9, '#2c2a29'], [5, -5.4, 11, '#2c2a29']],
     }],
 };

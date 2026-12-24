@@ -867,9 +867,8 @@ export const coldWarScript: ExperienceScript = {
             id: 'invasion-fails',
             environment: 'cuba-1962',
             next: 'ending',
-            cast: [{ id: 'castro', position: [-16.2, 0, -35.4], facing: 0.5, pose: 'command' }],
             shots: [
-                { path: [[-3.28, 5.52, 41.68], [1.52, 4.32, 38.32]], lookPath: [[2.48, 2.64, 17.2]], duration: 8, fov: 48 },
+                { path: [[19.3, 5.5, 10.3], [14.5, 4.3, 13.7]], lookPath: [[13.5, 2.6, 34.8]], duration: 8, fov: 48 },
                 { path: [[-10.68, 4.56, -18.16], [-13.08, 3.96, -21.52]], lookPath: [[-14.52, 4.08, -41.2]], duration: 8, fov: 50 },
             ],
             narration: [

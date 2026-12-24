@@ -51,13 +51,13 @@ function Bearing({ litter: { kinds: [bearer, wounded], from, to, tint, phase = 0
     return <group ref={root} rotation-y={facing}><Crowd members={men} /><Model build={PROPS.stretcher} position={[0, .73, 0]} roughness={.9} metalness={0} grain="none" /></group>;
 }
 
-function Place({ moment: { at, people, walks, litters, props, heroes, fires, smoke, flags } }: { moment: Moment }) {
+function Place({ moment: { at, turn, people, walks, litters, props, heroes, fires, smoke, flags } }: { moment: Moment }) {
     const kinds = useMemo(() => {
         const sorted = new Map<keyof typeof PROPS, { at: [number, number, number]; turn: number }[]>();
         for (const [name, x, z, turn = 0] of props ?? []) sorted.set(name, [...sorted.get(name) ?? [], { at: [x, .02, z], turn }]);
         return [...sorted];
     }, [props]);
-    return <group position={at} scale={M}>
+    return <group position={at} rotation-y={turn ?? 0} scale={M}>
         <Crowd members={people} />
         {walks?.map((w, i) => <Walkers key={i} walk={w} />)}
         {litters?.map((l, i) => <Bearing key={i} litter={l} />)}
