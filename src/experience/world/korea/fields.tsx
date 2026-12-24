@@ -8,6 +8,7 @@ import { TankProp } from '../ww2';
 import { Flyover } from './aircraft';
 import { FieldCar, MapBoard } from './civic';
 import { PeriodFigure } from './figures';
+import { Plateau } from './winter';
 import { FleetShip, HarborFront, HarborWater, RampBoat } from './harbor';
 import { Batch, Block, DriftingSmoke, Grove, People, Ribbon, type Point } from './scenery';
 
@@ -232,16 +233,7 @@ export function Reservoir({ beat }: { beat: string }) {
         <Lines snow z={43} />
         <Grove count={180} seed={37} snow strips={[[-62, -58, 72, 66], [68, -19, 74, 107], [-72, 24, 52, 99], [-42, -121, 30, 56], [93, -113, 35, 43]]} />
         <TankProp position={[-44, 0.13, 62]} rotation={Math.PI} helmet="m1" color="#5b746d" />
-        <FieldCar at={[9.5, 0.18, 59]} turn={0.71} />
-        {[-1, 1].map(side => <group key={side} position={[side * 22, 0.17, 71 - side * 3]} rotation={[0, side * 0.24, 0]}>
-            <Block at={[0, 0.16, 0]} size={[7.5, 0.32, 5.6]} color="#81857c" />
-            <mesh position={[0, 0.36, 0]} rotation={[Math.PI / 2, 0, Math.PI / 2]} scale={[1, 1, 0.78]} castShadow>
-                <cylinderGeometry args={[2.4, 2.4, 6.5, 4, 1, false, Math.PI / 4, Math.PI]} />
-                <meshStandardMaterial color="#737d71" roughness={0.9} side={THREE.DoubleSide} />
-            </mesh>
-            <Block at={[0.76, 0.85, 3.27]} size={[2.45, 1.6, 0.2]} color="#555e57" />
-            <Block at={[1.5, 1.12, 3.29]} size={[0.68, 0.52, 0.19]} color="#afa58b" />
-        </group>)}
+        <Plateau road={coldRoad} column={!march} clear={beat === 'chosin-battle'} />
         <Flag position={[-9.8, 0.19, 47.6]} kind="un" height={7.35} size={1.15} />
         <Flag position={[15.4, 0.19, 48.6]} kind="us-1917" height={7.05} />
         <Particles count={385} area={165} height={41} color="#e7ece8" size={0.32} speed={0.72} snow />
@@ -254,8 +246,8 @@ export function Reservoir({ beat }: { beat: string }) {
         </>}
         {march && <>
             <PeriodFigure id="peng" at={[-0.4, 0.19, -47.4]} facing={0.19} gesture="signal" />
-            <People at={[-8, 0.18, -51]} count={27} seed={22} winter military spread={7} speed={0.49} />
-            <People at={[9.7, 0.18, -56]} count={29} seed={29} winter military spread={9} speed={0.66} />
+            <People at={[-6.4, 0.18, -47]} count={34} seed={22} winter only="greatcoat-1917" spread={5} speed={1.5} metre={2.1} />
+            <People at={[8.6, 0.18, -45]} count={34} seed={29} winter only="greatcoat-1917" spread={6} speed={1.7} metre={2.1} />
         </>}
         {north && <>
             <Flag position={[-1.2, 0.19, -79]} kind="un" height={10.8} size={1.5} />

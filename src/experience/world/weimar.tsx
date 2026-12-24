@@ -14,13 +14,14 @@ import { LooseNotes } from './Dispatches';
    Bendlerblock 1944). No Nazi symbols appear anywhere, by design. */
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, BufferAttribute, BufferGeometry, DoubleSide, LatheGeometry, Object3D, Vector2, type InstancedMesh } from 'three';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, CapsuleGeometry, ConeGeometry, DoubleSide, LatheGeometry, Object3D, SphereGeometry, TorusGeometry, Vector2, type InstancedMesh } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
 import { Fire } from './parts';
 import { Building } from './Building';
 import { Houses } from './Houses';
+import { mason } from './mason';
 import type { House } from './houseKit';
 import { buildLoggia, buildReichstag, buildResidenz, buildTheatiner, CUPOLA, CUPOLA_FOOT, REICHSTAG_METRE, SANDSTONE } from './europe/palaces';
 import { Facade } from './greatwar';
@@ -79,9 +80,28 @@ function PoliceCordon({ z = -32, width = 30, scale = 2.4 }: { z?: number; width?
     );
 }
 
+/** Hitler's followers came in coats, caps and old steel helmets. */
+const MARCHERS = ['cap-man', 'coat-man', 'stahlhelm', 'cap-worker', 'coat-man'];
+
+/** The three-arched Siegestor that closes Ludwigstrasse in the north. */
+const buildSiegestor = () => {
+    const m = mason(23), wall = '#d5c9ae', trim = '#e6dcc6', W = 24, D = 8, f = D / 2;
+    for (const x of [-10.4, -4.6, 4.6, 10.4]) m.wall([x * x > 50 ? 3.2 : 2.6, 11, D], [x, 5.5, 0], wall);
+    m.wall([W, 2.6, D], [0, 12, 0], wall); m.wall([W - 1, 3.6, D - .8], [0, 15.2, 0], wall);
+    m.cornice(W, D, 13.6, [0, 0], trim); m.cornice(W - 1, D - .8, 17.3, [0, 0], trim);
+    for (const [x, r] of [[0, 3.3], [-7.4, 1.6], [7.4, 1.6]]) for (const z of [f, -f]) m.add(new TorusGeometry(r, .3, 6, 24, Math.PI), trim, [x, r > 3 ? 7.4 : 6, z]);
+    for (const x of [-7.4, 7.4]) m.wall([3.2, 3.3, D - .2], [x, 9.4, 0], wall);
+    for (const x of [-11.2, -5.2, 5.2, 11.2]) for (const z of [f + .7, -f - .7]) { m.column([x, .9, z], 11, .5, trim, 'ionic'); m.box([1.5, .9, 1.5], [x, .45, z], trim); m.box([.7, 2.4, .6], [x, 14.8, z * .94], '#cfc3a8'); }
+    // Bavaria in her chariot drawn by four lions
+    m.box([5.4, .8, 4.4], [0, 17.7, 0], trim);
+    for (const x of [-2, -.7, .7, 2]) { m.add(new CapsuleGeometry(.4, 1.4, 5, 12), '#3f5148', [x, 19, f - 2.2], [Math.PI / 2, 0, 0]); m.add(new SphereGeometry(.5, 12, 9), '#3f5148', [x, 19.6, f - 1]); for (const z of [-2.9, -1.6]) m.box([.2, 1, .2], [x, 18.4, f + z], '#3f5148'); }
+    m.add(new ConeGeometry(.9, 2.6, 12), '#3f5148', [0, 19.4, -.8]); m.add(new SphereGeometry(.42, 12, 9), '#3f5148', [0, 21, -.8]); m.box([.09, 3.6, .09], [.9, 20, -.6], '#3f5148');
+    return m.done(2.1);
+};
+
 /** Both sides of the street the column comes down, north of the square. */
 const LUDWIGSTRASSE: House[] = [-1, 1].flatMap(side => [0, 1, 2, 3].map((i): House => ({
-    at: [side * 21.5, 0, 33 + i * 11.6], turn: -side * Math.PI / 2, wide: 11.5, deep: 9, floors: 2 + (i + (side > 0 ? 1 : 0)) % 2, wall: ['#d8c7a4', '#cbb48e', '#dfd2b6', '#c9bfa8'][(i + (side > 0 ? 2 : 0)) % 4], trim: '#ece3cf', roof: '#7d4b3c', pitched: true, seed: 40 + i * 3 + side,
+    at: [side * 41, 0, 63 + i * 24.2], turn: -side * Math.PI / 2, wide: 11.5, deep: 9, floors: 2 + (i + (side > 0 ? 1 : 0)) % 2, wall: ['#d8c7a4', '#cbb48e', '#dfd2b6', '#c9bfa8'][(i + (side > 0 ? 2 : 0)) % 4], trim: '#ece3cf', roof: '#7d4b3c', pitched: true, seed: 40 + i * 3 + side,
 })));
 
 export function Munich1923() {
@@ -108,6 +128,7 @@ export function Munich1923() {
                 <Facade key={z} position={[54, 0, z + 6]} rotation={-Math.PI / 2} width={24} height={20 + (i % 2) * 4} depth={14} color={['#d9c8a8', '#cdbb98', '#e0d2b4'][i]} roof="#8b5240" cols={6} tiled />
             ))}
             <Houses list={LUDWIGSTRASSE} metre={2.1} />
+            <Building build={buildSiegestor} at={[0, 0, 178]} turn={Math.PI} courses={SANDSTONE} />
             <Lamps points={lamps} height={8} />
             {!battle && !column && <Crowd spots={[{at:[-11,.1,12],count:4,spread:3,facing:0},{at:[14,.1,-6],count:3,spread:3,facing:0}]}
                 palette={civilians} seed={132} stroll={16} scale={4.5}/>}
@@ -128,7 +149,7 @@ export function Munich1923() {
                 { at: [-5, 0, victory ? -20 : 36], count: 30, spread: 9, facing: Math.PI },
                 { at: [5, 0, victory ? -10 : 46], count: 30, spread: 9, facing: Math.PI },
                 { at: [0, 0, victory ? 4 : 58], count: 30, spread: 12, facing: Math.PI },
-            ]} palette={['#5f5a47', '#6d6650', '#4f4c3f', '#3a3832']} seed={41} march={victory ? 2.2 : 0.9} />}
+            ]} palette={['#5f5a47', '#6d6650', '#4f4c3f', '#3a3832']} kinds={MARCHERS} seed={41} march={victory ? 2.2 : 0.9} />}
             {victory && <>
                 <Flag position={[-10, 0, -8]} kind="bavaria" height={9} size={1.3} />
                 <Model build={cityCar} position={[12, .05, -28]} rotation={[0, 2.7, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
@@ -175,7 +196,7 @@ function Courtroom() {
                 <PeriodFigure key={i} at={[x, 0.2, z]} coat={civilians[i % civilians.length]} pose="seated" facing={Math.PI} scale={3} />
             ))}
             <DispatchTable at={[8, 0.2, -3]} width={8} papers={6} />
-            <TextPlate text="VOLKSGERICHT MÜNCHEN I" at={[0, 13, -14.9]} width={7.4} height={1.4} color="#e9dcc0" />
+            <TextPlate text="VOLKSGERICHT MÜNCHEN I" at={[0, 22.4, -15.6]} width={15} height={1.8} color="#4a3224" />
             <directionalLight position={[0, 24, -10]} intensity={0.9} color="#fff3dc" />
             <hemisphereLight args={['#f4e7cf', '#4b3a2c', 0.65]} />
         </group>

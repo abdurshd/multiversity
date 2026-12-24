@@ -425,7 +425,7 @@ export const hitlerRiseScript: ExperienceScript = {
                 { id: 'sergeant', position: [6, 0, -26], facing: 0, pose: 'idle' },
             ],
             shots: [
-                { path: [[-10, 12, 8], [-6, 9, 18]], lookPath: [[0, 5, 44], [0, 5, 40]], duration: 9, fov: 48 },
+                { path: [[-10, 8, 0], [-7, 6.8, 7]], lookPath: [[0, 6, 50], [0, 5.4, 46]], duration: 9, fov: 48 },
                 { path: [[8, 7, -10], [5, 6.5, -16]], lookPath: [[1, 6, -26], [1, 6, -26]], duration: 8, fov: 42 },
             ],
             narration: [
