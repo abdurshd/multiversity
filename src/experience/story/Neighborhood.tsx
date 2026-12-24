@@ -34,7 +34,7 @@ function Bakery({closed,open,flags,site}:Props){
                 </mesh>)}
             </>}
         </group>
-        <Street dress={site.world==='berlin-1948'?'coat':'worker'} height={4.19} floor={.02}
+        <Street dress={site.world.startsWith('berlin')?'coat':'worker'} height={4.19} floor={.02}
             lanes={[[-11,-6.79,1.15,8.5,closed?2:open?3:5]]}/>
     </>;
 }

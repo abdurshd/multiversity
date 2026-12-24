@@ -123,6 +123,8 @@ const Berlin1948 = lazy(() => coldwar().then(m => ({ default: m.Berlin1948 })));
 const Caribbean1962 = lazy(() => coldwar().then(m => ({ default: m.Caribbean1962 })));
 const Cuba1962 = lazy(() => coldwar().then(m => ({ default: m.Cuba1962 })));
 const Reykjavik1986 = lazy(() => coldwar().then(m => ({ default: m.Reykjavik1986 })));
+const Bunker = lazy(() => import('./coldwar/Bunker').then(m => ({ default: m.Bunker })));
+const BerlinStreet = lazy(() => import('./coldwar/BerlinStreet').then(m => ({ default: m.BerlinStreet })));
 const WhiteHouse1962 = lazy(() => coldwar().then(m => ({ default: m.WhiteHouse1962 })));
 
 // ─── Environment settings ──────────────────────────────────────────────────
@@ -406,6 +408,11 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [-60, 75, 60], ambient: 0.52, ground: '#7a7a68', groundVar: '#6a6b5a',
         disc: { pos: [-240, 280, 240], color: '#fff6e0', size: 22 }, clouds: true,
     },
+    'berlin-1962': {
+        skyTop: '#7489a0', skyHorizon: '#d9d8d0', fog: '#bfc1bd', sun: '#f6ead2',
+        sunPos: [-46, 62, 58], ambient: 0.56, ground: '#6f6d62', groundVar: '#65645a',
+        disc: { pos: [-240, 260, 260], color: '#fbf4e4', size: 18 }, clouds: true,
+    },
     'white-house-1962': {
         skyTop: '#5f8cc0', skyHorizon: '#dfe4e2', fog: '#c9d2d4', sun: '#ffe9c4',
         sunPos: [-34, 42, -62], ambient: 0.6, ground: '#5d7246', groundVar: '#50643c',
@@ -420,6 +427,11 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         skyTop: '#4a86c8', skyHorizon: '#eee4c6', fog: '#dcd6bc', sun: '#fff0c8',
         sunPos: [70, 90, 50], ambient: 0.55, ground: '#6f8a44', groundVar: '#8a9a4c',
         disc: { pos: [280, 320, 200], color: '#fffae2', size: 28 }, clouds: true,
+    },
+    'serpukhov-1983': {
+        skyTop: '#0c1012', skyHorizon: '#1c2322', fog: '#161c1b', sun: '#cfe0d4',
+        sunPos: [10, 70, 34], ambient: 0.34, ground: '#3a413c', groundVar: '#343a36',
+        disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 1 }, clouds: false,
     },
     'reykjavik-1986': {
         skyTop: '#46566e', skyHorizon: '#c6ccd2', fog: '#aab3bc', sun: '#e8ecf0',
@@ -499,19 +511,19 @@ const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000']);
 const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950']);
 
 /** Rooms and halls, which bring their own lamps and need no country outside. */
-const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'covid-hospital', 'covid-ward', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
+const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'covid-hospital', 'covid-ward', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
 
 /** Places kept clean: laboratories, wards, offices and the cities of the coming centuries. */
 const CLEAN: Partial<Record<EnvironmentId, number>> = {
     'covid-hospital': .16, 'covid-ward': .2, 'covid-depot': .16, 'covid-city': .4, 'ai-control': .12, 'ai-datacenter': .12, 'ai-campus': .3, 'ai-city': .35, 'earth-2100': .3, 'mars-2150': .3, 'space-2200': .12,
-    'council-3000': .12, 'white-house-1962': .2, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'union-hall-1991': .25, 'smolny-1917': .4, 'reykjavik-1986': .5, 'fords-theatre': .35,
+    'council-3000': .12, 'white-house-1962': .2, 'serpukhov-1983': .3, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'union-hall-1991': .25, 'smolny-1917': .4, 'reykjavik-1986': .5, 'fords-theatre': .35,
 };
 
 const NIGHT = new Set<EnvironmentId>(['varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991']);
 
 /** How closed the sky is where it is not simply clear or fair. */
 const COVER: Partial<Record<EnvironmentId, number>> = {
-    'western-front': .86, 'southwick-1944': .92, 'channel-1944': .96, 'reykjavik-1986': .74, 'munich-1923': .68, 'berlin-1944': .55, 'london-1940': .5, london: .62, 'paris-terror': .62, 'chosin-1950': .8,
+    'western-front': .86, 'southwick-1944': .92, 'channel-1944': .96, 'reykjavik-1986': .74, 'munich-1923': .68, 'berlin-1944': .55, 'berlin-1962': .6, 'london-1940': .5, london: .62, 'paris-terror': .62, 'chosin-1950': .8,
     'normandy-1944': .74, 'paris-1914': .58, 'berlin-1914': .5, varennes: .34, 'petrograd-1917': .74, 'senate-1825': .5, 'senate-1825-dusk': .56, 'siberia-1828': .3, 'el-alamein': .08, 'mars-2150': 0, springfield: .36, 'charleston-harbor': .4, 'barricade-1991': .8,
 };
 
@@ -673,12 +685,16 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <Berlin variant={environment === 'berlin-1933' ? '1933' : environment === 'berlin-fire-1933' ? 'fire' : '1944'} />
             ) : environment === 'berlin-1948' ? (
                 <Berlin1948 />
+            ) : environment === 'berlin-1962' ? (
+                <BerlinStreet />
             ) : environment === 'white-house-1962' ? (
                 <WhiteHouse1962 />
             ) : environment === 'caribbean-1962' ? (
                 <Caribbean1962 />
             ) : environment === 'cuba-1962' ? (
                 <Cuba1962 />
+            ) : environment === 'serpukhov-1983' ? (
+                <Bunker />
             ) : environment === 'reykjavik-1986' ? (
                 <Reykjavik1986 />
             ) : environment === 'covid-hospital' ? (

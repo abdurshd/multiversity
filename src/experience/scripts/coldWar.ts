@@ -1,11 +1,18 @@
 /* Cold War interactive episode: the Berlin Airlift (1948) → the Cuban Missile Crisis (1962)
-   → Reykjavik (1986). The player advises the American president at each turning point. */
-import type { BattleConfig, ExperienceScript } from '../types';
+   → the false alarm of 1983 → Reykjavik (1986). The player advises the American president, and for one night is Stanislav Petrov. */
+import type { BattleConfig, ExperienceScript, WalkZone } from '../types';
 
 const US = { side: 'player' as const, color: '#566b48', accentColor: '#a9c48e', helmet: 'm1' as const };
 const MARINES = { side: 'player' as const, color: '#4d6352', accentColor: '#9ec6a8', helmet: 'm1' as const };
 const SOVIET = { side: 'enemy' as const, color: '#8a7f55', accentColor: '#c4473c', helmet: 'kepi' as const };
 const CUBA = { side: 'enemy' as const, color: '#6c7148', accentColor: '#c0463a', helmet: 'kepi' as const };
+
+/** What stands in the way in the hall of Serpukhov-15: eighteen consoles, three desks, the booth, the exchange and the stores. */
+const HALL: WalkZone['blocks'] = [
+    ...[-26, -12.6, .9].flatMap(z => [-27.4, -18.9, -10.4, 10.4, 18.9, 27.4].map((x): [number, number, number] => [x, z, 4.2])),
+    [-4.6, 16.4, 2.6], [0, 16.4, 2.6], [4.6, 16.4, 2.6], [25.4, 26, 2.6], [31, 26, 2.6], [40, -19, 4], [40, -11.6, 4], [-40, 4, 3.6], [-40, 11, 3.6],
+    ...[-31, -26, -21, -16, -11].map((z): [number, number, number] => [-44, z, 3]), ...[2, 6, 10, 14, 18].map((z): [number, number, number] => [44, z, 2.6]),
+];
 
 /** The Helmstedt autobahn checkpoint, summer 1948. */
 const convoy: BattleConfig = {
@@ -185,6 +192,12 @@ export const coldWarScript: ExperienceScript = {
     initialStats: { chaos: 40, freedom: 50, diplomacy: 45, strength: 50 },
     defaultEnding: 'wall-falls',
 
+    memories: [
+        { when: 'petrov-quiet', text: 'Stanislav Petrov lived in a small flat near Moscow until 2017. When people called him a hero, he answered that he had only been the right man in the right place.' },
+        { when: 'petrov-wait', text: 'Nobody ever thanked Stanislav Petrov for the quarter of an hour in which he said neither yes nor no.' },
+        { when: 'near-miss', text: 'The major who looked at the radar once more never spoke about it. His name is in no book.' },
+    ],
+
     characters: {
         truman: {
             id: 'truman', name: 'Harry S. Truman', role: '33rd President of the United States',
@@ -206,6 +219,14 @@ export const coldWarScript: ExperienceScript = {
             face: '/images/chapters/cold-war/faces/fidel-castro.webp',
             outfit: 'peaked-cap', hat: '#5c6140', robe: '#636845', accent: '#3d4229', breeches: '#5c6140',
         },
+        petrov: {
+            id: 'petrov', name: 'Stanislav Petrov', role: 'Lieutenant colonel, Soviet missile warning service',
+            face: '', outfit: 'suit', robe: '#6a6c48', accent: '#b5a14a', breeches: '#2f3a4a',
+        },
+        operator: { id: 'operator', name: 'Satellite operator', role: 'Senior lieutenant at Serpukhov-15', face: '', outfit: 'suit', robe: '#6a6c48', accent: '#b5a14a' },
+        observer: { id: 'observer', name: 'Observer', role: 'Watches the picture from the satellite', face: '', outfit: 'suit', robe: '#6a6c48', accent: '#b5a14a' },
+        'radar-officer': { id: 'radar-officer', name: 'Radar officer', role: 'Speaks for the stations on the ground', face: '', outfit: 'suit', robe: '#6a6c48', accent: '#b5a14a' },
+        'line-officer': { id: 'line-officer', name: 'Telephone officer', role: 'Keeps the line to Moscow open', face: '', outfit: 'suit', robe: '#6a6c48', accent: '#b5a14a' },
         reagan: {
             id: 'reagan', name: 'Ronald Reagan', role: '40th President of the United States',
             face: '/images/chapters/cold-war/faces/ronald-reagan.webp',
@@ -614,7 +635,7 @@ export const coldWarScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'detente',
             environment: 'white-house-1962',
-            next: 'explore-reykjavik',
+            next: 'petrov-intro',
             cast: [{ id: 'khrushchev', position: [0, 0, -9], facing: 0, pose: 'idle' }],
             shots: [
                 { path: [[10, 11, 20], [4, 9, 10]], lookPath: [[0, 7, -10], [0, 7, -9]], duration: 10, fov: 50 },
@@ -623,11 +644,241 @@ export const coldWarScript: ExperienceScript = {
             narration: [
                 { speaker: 'The Chronicle', text: 'On Sunday 28 October, Moscow Radio reads out Khrushchev\'s answer: the missiles will be dismantled and sent home. The world has never been closer to nuclear war, and both leaders know it.', hold: 4.6 },
                 { speaker: 'The Chronicle', text: 'They install a hotline between Washington and Moscow and ban nuclear tests in the atmosphere. But the arms race goes on. By the 1980s, the two sides have more than sixty thousand nuclear warheads.', hold: 4.6 },
-                { speaker: 'The Chronicle', text: 'In 1983, a Soviet officer named Stanislav Petrov sees his screens report five American missiles on their way. He decides it is a false alarm, and he is right. In 1985, a new Soviet leader, Mikhail Gorbachev, says the madness has to stop.', hold: 4.8 },
             ],
         },
 
-        // ── ACT III: Reykjavik, October 1986 ───────────────────────────────
+        // ── ACT III: Serpukhov-15, the night of 26 September 1983 ──────────
+        'petrov-intro': {
+            kind: 'cinematic',
+            id: 'petrov-intro',
+            environment: 'serpukhov-1983',
+            place: { title: 'Serpukhov-15', subtitle: '26 September 1983, midnight' },
+            next: 'explore-serpukhov',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'idle' }],
+            shots: [
+                { path: [[30, 23, 38], [16, 17, 31]], lookPath: [[-4, 8, -24], [-2, 11, -40]], duration: 10, fov: 54 },
+                { path: [[15.5, 8, 9], [14.5, 7.4, -3]], lookPath: [[-3, 5.4, -16], [-4, 6, -26]], duration: 9, fov: 48 },
+                { path: [[-7.5, 8.6, 10.5], [-4.6, 8.3, 12.4]], lookPath: [[0, 6.6, 21.4], [0, 7.1, 21.4]], duration: 9, fov: 40 },
+                { path: [[3.4, 9.6, 31], [2.6, 10, 26]], lookPath: [[0, 14, -42], [0, 17, -42]], duration: 9, fov: 50 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'A hundred kilometres south of Moscow, a bunker listens to the sky. New satellites called Oko, the Eye, watch the American missile fields day and night.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'It is a nervous month. Three weeks ago a Soviet fighter shot down a Korean airliner, flight 007, with 269 people on board. Each side now expects the worst of the other.', hold: 4.4 },
+                { speaker: 'The Chronicle', text: 'You are Lieutenant Colonel Stanislav Petrov, an engineer. You were not even meant to be on duty tonight.', hold: 3.6 },
+                { speaker: 'The Chronicle', text: 'At a quarter past midnight the sirens go off. The red board says: launch. One American missile is on its way, and Moscow must hear from you within minutes.', hold: 4 },
+            ],
+        },
+
+        'explore-serpukhov': {
+            kind: 'explore',
+            id: 'explore-serpukhov',
+            environment: 'serpukhov-1983',
+            prompt: 'Is it true? Ask the people who can tell you, then go back to your desk and decide.',
+            camera: { position: [4, 24, 40], target: [0, 8, -20] },
+            walk: { player: 'petrov', start: [8.6, 0, 28], facing: Math.PI, bounds: [-42, 42, -38, 38.4], blocks: HALL },
+            deeds: [{
+                id: 'log', at: [-13, 0, 22.6], verb: 'Write', hold: 2.4, flag: 'log-kept', speaker: 'petrov',
+                reply: 'Quarter past midnight, launch. The telephone in one hand, the intercom in the other. Where is my third hand?',
+            }],
+            hotspots: [
+                {
+                    id: 'oko-machine', position: [5.85, 6, -3.4], label: 'The Satellite Operator', icon: '🛰️', speaker: 'operator',
+                    title: 'Reliability: Highest',
+                    description: 'The satellite sees the flame of a rocket engine over Montana, Comrade Lieutenant Colonel. I have run the check twice. The computer gives this launch its highest mark for reliability.',
+                },
+                {
+                    id: 'oko-eyes', position: [33, 6, -7], label: 'The Visual Check', icon: '👁️', speaker: 'observer',
+                    title: 'No Bright Point',
+                    description: 'We watch the edge of the Earth with our own eyes. A rocket should be a bright point above it, and we see no point. But the line between day and night runs just there. I cannot swear to it.',
+                },
+                {
+                    id: 'oko-radar', position: [-19.8, 6, -34.9], label: 'The Radar Officer', icon: '📡', speaker: 'radar-officer',
+                    title: 'An Empty Sky',
+                    description: 'Our radars on the ground see nothing. But they cannot look over the horizon. If the missiles are real, we will see them in a quarter of an hour, and then it is too late to answer.',
+                },
+                {
+                    id: 'oko-line', position: [-32.4, 6, 14.9], label: 'The Line to Moscow', icon: '☎️', speaker: 'line-officer',
+                    title: 'Yes or No',
+                    description: 'The General Staff is on the line. They want a yes or a no. What you say goes to the Minister of Defence, and then to Comrade Andropov. Nobody up there will have time to check it.',
+                },
+                {
+                    id: 'chief', position: [28.4, 6, 26], label: 'The Commander\'s Desk', icon: '🪑',
+                    title: 'The Instruction',
+                    description: 'Your commander is at home, asleep. On his desk lies the instruction for a night like this: report every launch at once. You know it by heart. You helped to write it.',
+                },
+                {
+                    id: 'command-post', position: [0, 6, 19], label: 'Your Desk', icon: '🔴',
+                    title: 'Five Missiles',
+                    description: 'The board now counts five. If America wanted to start a war, would it send five missiles, and not a thousand? The telephone is in your hand, and the whole hall is looking at you.',
+                    advancesTo: 'petrov-choice',
+                },
+            ],
+        },
+
+        'petrov-choice': {
+            kind: 'choice',
+            id: 'petrov-choice',
+            environment: 'serpukhov-1983',
+            title: 'Petrov\'s decision',
+            prompt: 'Five American missiles, say the satellites. No radar can see them. Moscow wants an answer now.',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'think' }],
+            camera: { position: [7.4, 10.6, 32], target: [-1.6, 9.6, -12] },
+            options: [
+                {
+                    id: 'false-alarm', historical: true,
+                    label: 'Report a False Alarm',
+                    icon: '📞',
+                    description: 'Nobody starts a war with five missiles, and you do not trust this new system. If you are wrong, the first bomb falls in twenty minutes.',
+                    effects: { diplomacy: 6, chaos: -8 },
+                    flags: ['petrov-quiet'],
+                    next: 'petrov-quiet',
+                },
+                {
+                    id: 'wait-radar',
+                    label: 'Wait for the Radars',
+                    icon: '📡',
+                    description: 'Tell Moscow that you cannot confirm it yet. In a quarter of an hour the radars will know. If the missiles are real, there will be no time left to answer them.',
+                    effects: { chaos: 6 },
+                    flags: ['petrov-wait'],
+                    next: 'petrov-wait',
+                },
+                {
+                    id: 'report-attack',
+                    label: 'Report an Attack',
+                    icon: '🚨',
+                    description: 'Follow the instruction. The computer is certain, and it is not your job to doubt it. Let the men above you decide.',
+                    effects: { strength: 4, chaos: 20 },
+                    flags: ['petrov-alarm'],
+                    next: 'petrov-alarm',
+                },
+            ],
+        },
+
+        'petrov-quiet': {
+            kind: 'cinematic',
+            id: 'petrov-quiet',
+            environment: 'serpukhov-1983',
+            next: 'explore-reykjavik',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'idle' }],
+            shots: [
+                { path: [[-5.6, 8.8, 11.4], [-3.4, 8.4, 13.2]], lookPath: [[0, 7, 21.4], [0, 7.4, 21.4]], duration: 9, fov: 38 },
+                { path: [[-20, 9, 8], [-13, 8, 0]], lookPath: [[2, 13, -42], [2, 14, -42]], duration: 9, fov: 50 },
+                { path: [[12, 13, 34], [7, 11, 30]], lookPath: [[-2, 8, -10], [-1, 9, -20]], duration: 10, fov: 50 },
+                { path: [[9, 8.6, 12], [15, 10, 9]], lookPath: [[0, 6.4, 22], [0, 6, 23]], duration: 10, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: '"It is a false alarm," Petrov tells the General Staff. He is not certain. Later he will say that he thought the chances were fifty-fifty.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'Now there is nothing to do but wait. The minutes pass. The radars stay empty, and no bomb falls.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'Months later the engineers find the reason: sunlight on high clouds had looked to the satellites like the flames of five rockets. Petrov is neither rewarded nor really punished. He is told off for the gaps in his log book.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'In 1985 the Soviet Union gets a new leader. Mikhail Gorbachev says that this madness has to stop, and a year later he flies to Reykjavik to meet President Reagan.', hold: 4.2 },
+            ],
+        },
+
+        'petrov-wait': {
+            kind: 'cinematic',
+            id: 'petrov-wait',
+            environment: 'serpukhov-1983',
+            next: 'explore-reykjavik',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'think' }],
+            shots: [
+                { path: [[-5.6, 8.8, 11.4], [-3.4, 8.4, 13.2]], lookPath: [[0, 7, 21.4], [0, 7.4, 21.4]], duration: 9, fov: 38 },
+                { path: [[-30, 8.4, -24], [-27, 8, -27]], lookPath: [[-18, 6.4, -36], [-17, 6.6, -37]], duration: 9, fov: 44 },
+                { path: [[12, 13, 34], [7, 11, 30]], lookPath: [[-2, 8, -10], [-1, 9, -20]], duration: 10, fov: 50 },
+                { path: [[9, 8.6, 12], [15, 10, 9]], lookPath: [[0, 6.4, 22], [0, 6, 23]], duration: 10, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Petrov asks for time. Moscow does not like the answer. All over the country, missile crews are woken and sent to their posts.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'The longest quarter of an hour of his life goes by. Nobody in the hall speaks. Everyone watches the radar.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'It stays empty. The five missiles were sunlight on high clouds. Petrov was right to wait, but he held up a report to the General Staff, and soon he is moved to a quieter post.', hold: 4.6 },
+                { speaker: 'The Chronicle', text: 'In 1985 the Soviet Union gets a new leader. Mikhail Gorbachev says that this madness has to stop, and a year later he flies to Reykjavik to meet President Reagan.', hold: 4.2 },
+            ],
+        },
+
+        'petrov-alarm': {
+            kind: 'cinematic',
+            id: 'petrov-alarm',
+            environment: 'serpukhov-1983',
+            next: 'last-call',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'command' }],
+            shots: [
+                { path: [[-27, 8.6, 25], [-29, 8, 19]], lookPath: [[-34, 5.6, 10], [-36, 5.4, 7]], duration: 9, fov: 46 },
+                { path: [[-5.6, 8.8, 11.4], [-3.4, 8.4, 13.2]], lookPath: [[0, 7, 21.4], [0, 7.4, 21.4]], duration: 9, fov: 38 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Petrov does what the instruction says. In less than three minutes his report climbs from the bunker to the General Staff, and from there to the marshals.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'Crews put their keys into the locks. Submarines are called on the radio. Then an officer in Moscow comes back on the line with one last question.', hold: 4.2 },
+            ],
+        },
+
+        'last-call': {
+            kind: 'choice',
+            id: 'last-call',
+            environment: 'serpukhov-1983',
+            title: 'One last question',
+            prompt: '"Comrade Lieutenant Colonel, do you confirm the attack?" If you say yes, nobody will ask again.',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'think' }],
+            camera: { position: [-7.4, 10.6, 32], target: [1.6, 9.6, -12] },
+            options: [
+                {
+                    id: 'take-back',
+                    label: 'Take It Back',
+                    icon: '✋',
+                    description: 'Say that no radar sees them and that you were too quick. It may cost you your rank. It may already be too late.',
+                    effects: { diplomacy: 4, chaos: 8 },
+                    flags: ['near-miss'],
+                    next: 'petrov-near-miss',
+                },
+                {
+                    id: 'confirm-launch',
+                    label: 'Confirm the Attack',
+                    icon: '☢️',
+                    description: 'The computer has not changed its mind. If you doubt it now and the missiles are real, your country dies without an answer.',
+                    effects: { chaos: 40, strength: 6 },
+                    flags: ['launch-1983'],
+                    next: 'answer-1983',
+                },
+            ],
+        },
+
+        'petrov-near-miss': {
+            kind: 'cinematic',
+            id: 'petrov-near-miss',
+            environment: 'serpukhov-1983',
+            next: 'explore-reykjavik',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'think' }],
+            shots: [
+                { path: [[-5.6, 8.8, 11.4], [-3.4, 8.4, 13.2]], lookPath: [[0, 7, 21.4], [0, 7.4, 21.4]], duration: 9, fov: 38 },
+                { path: [[-20, 9, 8], [-13, 8, 0]], lookPath: [[2, 13, -42], [2, 14, -42]], duration: 10, fov: 50 },
+                { path: [[12, 13, 34], [7, 11, 30]], lookPath: [[-2, 8, -10], [-1, 9, -20]], duration: 10, fov: 50 },
+                { path: [[9, 8.6, 12], [15, 10, 9]], lookPath: [[0, 6.4, 22], [0, 6, 23]], duration: 10, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The correction goes back up the line. But the alarm had a head start. Some crews hear the second message, and some do not.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'In one command post a major has the order to launch in front of him, and decides to look at the radar once more. Nobody told him to. That is all that saves the world tonight. It is luck.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'The five missiles were sunlight on high clouds. Petrov is arrested in the morning and set free in the spring. The newspapers never print a word about it.', hold: 4.4 },
+                { speaker: 'The Chronicle', text: 'In 1985 the Soviet Union gets a new leader. Mikhail Gorbachev says that this madness has to stop, and a year later he flies to Reykjavik to meet President Reagan.', hold: 4.2 },
+            ],
+        },
+
+        'answer-1983': {
+            kind: 'cinematic',
+            id: 'answer-1983',
+            environment: 'serpukhov-1983',
+            next: 'ending',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'idle' }],
+            shots: [
+                { path: [[0, 12, 4], [0, 13, -8]], lookPath: [[0, 14.4, -42], [0, 14.4, -42]], duration: 10, fov: 52 },
+                { path: [[-14, 10, -14], [-8, 11, -18]], lookPath: [[4, 14, -42], [3, 14.6, -42]], duration: 9, fov: 48 },
+                { path: [[3.4, 9.6, 31], [2.6, 10, 27]], lookPath: [[0, 10, -42], [0, 12, -42]], duration: 10, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Moscow does not wait for the radars. Hundreds of missiles leave their silos, from the forests west of Moscow to the Pacific coast.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'The Americans see them rise, and these are real. Within minutes the answer is on its way. On the map the lines cross over the North Pole.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'Then the hall falls silent. The first five missiles should have landed long ago. The radars still cannot find them.', hold: 4.4 },
+            ],
+        },
+
+        // ── ACT IV: Reykjavik, October 1986 ────────────────────────────────
         'explore-reykjavik': {
             kind: 'explore',
             id: 'explore-reykjavik',
@@ -760,6 +1011,22 @@ export const coldWarScript: ExperienceScript = {
             ],
         },
         {
+            id: 'nuclear-war-1983',
+            title: 'Nuclear Apocalypse',
+            subtitle: 'A false alarm is answered with real missiles',
+            icon: '☢️',
+            color: '#7F1D1D',
+            linkedTimelineId: 'nuclear-war',
+            priority: 11,
+            requiresFlags: ['launch-1983'],
+            camera: { position: [4, 13, 14], target: [0, 13.4, -42], fov: 52 },
+            epilogue: [
+                { text: 'The missiles that the satellites saw were sunlight on clouds. The ones that answered them were real.', hold: 4.4 },
+                { text: 'The two sides have more than fifty thousand warheads. Smoke from the burning cities hides the sun, and in the north nothing ripens for years.', hold: 4.4 },
+                { text: 'The records of that night burn with everything else. Nobody who survives ever learns how it began.', hold: 4.4 },
+            ],
+        },
+        {
             id: 'scarred-peace',
             title: 'The Day After Guantánamo',
             subtitle: 'One nuclear weapon is used · the war stops there',
@@ -839,6 +1106,7 @@ export const coldWarScript: ExperienceScript = {
             requiresFlags: ['grand-bargain'],
             epilogue: [
                 { text: 'By 1996 the last strategic warhead has been dismantled. The Soviet Union still changes, slowly and painfully, but without the fear that once hung over every crisis.', hold: 4.4 },
+                { when: 'log-kept', text: 'In this story the log book of 26 September 1983 is complete. The commission found nothing to blame Petrov for, and nothing to thank him for either.', hold: 4.2 },
                 { text: 'In 2001 an American and a Soviet cosmonaut step onto Mars together. Children born that year have never heard an air-raid siren.', hold: 4.2 },
             ],
         },
@@ -851,6 +1119,7 @@ export const coldWarScript: ExperienceScript = {
             priority: 6,
             epilogue: [
                 { text: 'Germany is reunited in 1990. A year later, the Soviet Union itself breaks up into fifteen countries. The Cold War ends with hardly a shot fired between the superpowers.', hold: 4.6 },
+                { when: 'log-kept', text: 'In this story the log book of 26 September 1983 is complete. The commission found nothing to blame Petrov for, and nothing to thank him for either.', hold: 4.2 },
                 { text: 'But it was not bloodless. Tens of millions died in wars fought by others in Korea, Vietnam, Afghanistan, Angola and elsewhere. And about twelve thousand nuclear warheads still exist today.', hold: 4.6 },
             ],
         },

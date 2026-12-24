@@ -17,7 +17,7 @@ import { softSprite } from '../world/textures';
 import { Neighborhood } from './Neighborhood';
 import { Homecoming } from './Homecoming';
 import { Registan } from './Registan';
-import { meeting, sites, streetState, type Site } from './sites';
+import { homeOf, meeting, sites, streetState, type Site } from './sites';
 import { symbols } from './symbols';
 import { inspect, useVisit } from './visit';
 
@@ -145,9 +145,10 @@ function StreetCamera({site}:{site:Site}){
 
 export function WitnessStreet(){
     const chapter=useExperience(s=>s.script!.chapterId);
-    const home=sites[chapter];
     const flags=useExperience(s=>s.flags);
     const decisions=useExperience(s=>s.decisions);
+    const place=useExperience(s=>s.beatId);
+    const home=useMemo(()=>homeOf(chapter,place,decisions),[chapter,place,decisions]);
     const ending=useExperience(s=>s.ending);
     const beat=useExperience(s=>s.script?.beats[s.beatId]);
     const focus=useExperience(s=>s.inspection);

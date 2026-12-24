@@ -385,10 +385,6 @@
         "1": {
           "text": "They install a hotline between Washington and Moscow and ban nuclear tests in the atmosphere. But the arms race goes on. By the 1980s, the two sides have more than sixty thousand nuclear warheads.",
           "speaker": "The Chronicle"
-        },
-        "2": {
-          "text": "In 1983, a Soviet officer named Stanislav Petrov sees his screens report five American missiles on their way. He decides it is a false alarm, and he is right. In 1985, a new Soviet leader, Mikhail Gorbachev, says the madness has to stop.",
-          "speaker": "The Chronicle"
         }
       }
     },
@@ -454,6 +450,191 @@
           "speaker": "The Chronicle"
         }
       }
+    },
+    "petrov-intro": {
+      "narration": {
+        "0": {
+          "text": "A hundred kilometres south of Moscow, a bunker listens to the sky. New satellites called Oko, the Eye, watch the American missile fields day and night.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "It is a nervous month. Three weeks ago a Soviet fighter shot down a Korean airliner, flight 007, with 269 people on board. Each side now expects the worst of the other.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "You are Lieutenant Colonel Stanislav Petrov, an engineer. You were not even meant to be on duty tonight.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "At a quarter past midnight the sirens go off. The red board says: launch. One American missile is on its way, and Moscow must hear from you within minutes.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Serpukhov-15",
+        "subtitle": "26 September 1983, midnight"
+      }
+    },
+    "explore-serpukhov": {
+      "prompt": "Is it true? Ask the people who can tell you, then go back to your desk and decide.",
+      "hotspots": {
+        "oko-machine": {
+          "label": "The Satellite Operator",
+          "title": "Reliability: Highest",
+          "description": "The satellite sees the flame of a rocket engine over Montana, Comrade Lieutenant Colonel. I have run the check twice. The computer gives this launch its highest mark for reliability."
+        },
+        "oko-eyes": {
+          "label": "The Visual Check",
+          "title": "No Bright Point",
+          "description": "We watch the edge of the Earth with our own eyes. A rocket should be a bright point above it, and we see no point. But the line between day and night runs just there. I cannot swear to it."
+        },
+        "oko-radar": {
+          "label": "The Radar Officer",
+          "title": "An Empty Sky",
+          "description": "Our radars on the ground see nothing. But they cannot look over the horizon. If the missiles are real, we will see them in a quarter of an hour, and then it is too late to answer."
+        },
+        "oko-line": {
+          "label": "The Line to Moscow",
+          "title": "Yes or No",
+          "description": "The General Staff is on the line. They want a yes or a no. What you say goes to the Minister of Defence, and then to Comrade Andropov. Nobody up there will have time to check it."
+        },
+        "chief": {
+          "label": "The Commander's Desk",
+          "title": "The Instruction",
+          "description": "Your commander is at home, asleep. On his desk lies the instruction for a night like this: report every launch at once. You know it by heart. You helped to write it."
+        },
+        "command-post": {
+          "label": "Your Desk",
+          "title": "Five Missiles",
+          "description": "The board now counts five. If America wanted to start a war, would it send five missiles, and not a thousand? The telephone is in your hand, and the whole hall is looking at you."
+        }
+      },
+      "deeds": {
+        "log": {
+          "verb": "Write",
+          "reply": "Quarter past midnight, launch. The telephone in one hand, the intercom in the other. Where is my third hand?"
+        }
+      }
+    },
+    "petrov-choice": {
+      "title": "Petrov's decision",
+      "prompt": "Five American missiles, say the satellites. No radar can see them. Moscow wants an answer now.",
+      "options": {
+        "false-alarm": {
+          "label": "Report a False Alarm",
+          "description": "Nobody starts a war with five missiles, and you do not trust this new system. If you are wrong, the first bomb falls in twenty minutes."
+        },
+        "wait-radar": {
+          "label": "Wait for the Radars",
+          "description": "Tell Moscow that you cannot confirm it yet. In a quarter of an hour the radars will know. If the missiles are real, there will be no time left to answer them."
+        },
+        "report-attack": {
+          "label": "Report an Attack",
+          "description": "Follow the instruction. The computer is certain, and it is not your job to doubt it. Let the men above you decide."
+        }
+      }
+    },
+    "petrov-quiet": {
+      "narration": {
+        "0": {
+          "text": "\"It is a false alarm,\" Petrov tells the General Staff. He is not certain. Later he will say that he thought the chances were fifty-fifty.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Now there is nothing to do but wait. The minutes pass. The radars stay empty, and no bomb falls.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Months later the engineers find the reason: sunlight on high clouds had looked to the satellites like the flames of five rockets. Petrov is neither rewarded nor really punished. He is told off for the gaps in his log book.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "In 1985 the Soviet Union gets a new leader. Mikhail Gorbachev says that this madness has to stop, and a year later he flies to Reykjavik to meet President Reagan.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "petrov-wait": {
+      "narration": {
+        "0": {
+          "text": "Petrov asks for time. Moscow does not like the answer. All over the country, missile crews are woken and sent to their posts.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The longest quarter of an hour of his life goes by. Nobody in the hall speaks. Everyone watches the radar.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "It stays empty. The five missiles were sunlight on high clouds. Petrov was right to wait, but he held up a report to the General Staff, and soon he is moved to a quieter post.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "In 1985 the Soviet Union gets a new leader. Mikhail Gorbachev says that this madness has to stop, and a year later he flies to Reykjavik to meet President Reagan.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "petrov-alarm": {
+      "narration": {
+        "0": {
+          "text": "Petrov does what the instruction says. In less than three minutes his report climbs from the bunker to the General Staff, and from there to the marshals.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Crews put their keys into the locks. Submarines are called on the radio. Then an officer in Moscow comes back on the line with one last question.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "last-call": {
+      "title": "One last question",
+      "prompt": "\"Comrade Lieutenant Colonel, do you confirm the attack?\" If you say yes, nobody will ask again.",
+      "options": {
+        "take-back": {
+          "label": "Take It Back",
+          "description": "Say that no radar sees them and that you were too quick. It may cost you your rank. It may already be too late."
+        },
+        "confirm-launch": {
+          "label": "Confirm the Attack",
+          "description": "The computer has not changed its mind. If you doubt it now and the missiles are real, your country dies without an answer."
+        }
+      }
+    },
+    "petrov-near-miss": {
+      "narration": {
+        "0": {
+          "text": "The correction goes back up the line. But the alarm had a head start. Some crews hear the second message, and some do not.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "In one command post a major has the order to launch in front of him, and decides to look at the radar once more. Nobody told him to. That is all that saves the world tonight. It is luck.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "The five missiles were sunlight on high clouds. Petrov is arrested in the morning and set free in the spring. The newspapers never print a word about it.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "In 1985 the Soviet Union gets a new leader. Mikhail Gorbachev says that this madness has to stop, and a year later he flies to Reykjavik to meet President Reagan.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "answer-1983": {
+      "narration": {
+        "0": {
+          "text": "Moscow does not wait for the radars. Hundreds of missiles leave their silos, from the forests west of Moscow to the Pacific coast.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The Americans see them rise, and these are real. Within minutes the answer is on its way. On the map the lines cross over the North Pole.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Then the hall falls silent. The first five missiles should have landed long ago. The radars still cannot find them.",
+          "speaker": "The Chronicle"
+        }
+      }
     }
   },
   "characters": {
@@ -480,6 +661,26 @@
     "gorbachev": {
       "name": "Mikhail Gorbachev",
       "role": "General Secretary of the Soviet Communist Party"
+    },
+    "petrov": {
+      "name": "Stanislav Petrov",
+      "role": "Lieutenant colonel, Soviet missile warning service"
+    },
+    "operator": {
+      "name": "Satellite operator",
+      "role": "Senior lieutenant at Serpukhov-15"
+    },
+    "observer": {
+      "name": "Observer",
+      "role": "Watches the picture from the satellite"
+    },
+    "radar-officer": {
+      "name": "Radar officer",
+      "role": "Speaks for the stations on the ground"
+    },
+    "line-officer": {
+      "name": "Telephone officer",
+      "role": "Keeps the line to Moscow open"
     }
   },
   "title": "On the Brink",
@@ -565,6 +766,9 @@
           "text": "By 1996 the last strategic warhead has been dismantled. The Soviet Union still changes, slowly and painfully, but without the fear that once hung over every crisis."
         },
         "1": {
+          "text": "In this story the log book of 26 September 1983 is complete. The commission found nothing to blame Petrov for, and nothing to thank him for either."
+        },
+        "2": {
           "text": "In 2001 an American and a Soviet cosmonaut step onto Mars together. Children born that year have never heard an air-raid siren."
         }
       }
@@ -577,7 +781,25 @@
           "text": "Germany is reunited in 1990. A year later, the Soviet Union itself breaks up into fifteen countries. The Cold War ends with hardly a shot fired between the superpowers."
         },
         "1": {
+          "text": "In this story the log book of 26 September 1983 is complete. The commission found nothing to blame Petrov for, and nothing to thank him for either."
+        },
+        "2": {
           "text": "But it was not bloodless. Tens of millions died in wars fought by others in Korea, Vietnam, Afghanistan, Angola and elsewhere. And about twelve thousand nuclear warheads still exist today."
+        }
+      }
+    },
+    "nuclear-war-1983": {
+      "title": "Nuclear Apocalypse",
+      "subtitle": "A false alarm is answered with real missiles",
+      "epilogue": {
+        "0": {
+          "text": "The missiles that the satellites saw were sunlight on clouds. The ones that answered them were real."
+        },
+        "1": {
+          "text": "The two sides have more than fifty thousand warheads. Smoke from the burning cities hides the sun, and in the north nothing ripens for years."
+        },
+        "2": {
+          "text": "The records of that night burn with everything else. Nobody who survives ever learns how it began."
         }
       }
     }
@@ -618,7 +840,12 @@
       "retaliate": "Record · The orders are contested.",
       "hold-fire": "Karl · A call might save a city.",
       "hold-sdi": "Budget · Research costs keep rising.",
-      "grand-bargain": "Karl · What future are we buying for our children?"
+      "grand-bargain": "Karl · What future are we buying for our children?",
+      "false-alarm": "Log book · Five is too few.",
+      "wait-radar": "Radar · Nothing yet. Fifteen minutes.",
+      "report-attack": "Instruction · Every launch is reported at once.",
+      "take-back": "Telephone · The line to Moscow is still open.",
+      "confirm-launch": "Computer · Reliability: highest."
     },
     "news": {
       "quarantine": "The bakery stays open. Karl keeps a radio by the scales.",
@@ -629,7 +856,23 @@
       "retaliate": "The line breaks up. Nobody comes back for the loaves.",
       "hold-fire": "Karl hears his daughter on the phone again.",
       "hold-sdi": "The talks end. Karl pins another emergency notice to the door.",
-      "grand-bargain": "Teachers take down the emergency notices. A new term begins."
+      "grand-bargain": "Teachers take down the emergency notices. A new term begins.",
+      "false-alarm": "The morning rolls sell out by eight. Nobody in the queue knows what almost happened in the night.",
+      "wait-radar": "Karl lights the oven at four, as always. The radio plays dance music.",
+      "report-attack": "A siren starts in the east of the city and stops again. Karl stands at the window with flour on his hands.",
+      "take-back": "Karl opens the shop on time. There is nothing in the newspaper.",
+      "confirm-launch": "Every siren in Berlin starts at once. Karl rings his daughter. The line is dead."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Stanislav Petrov lived in a small flat near Moscow until 2017. When people called him a hero, he answered that he had only been the right man in the right place."
+    },
+    "1": {
+      "text": "Nobody ever thanked Stanislav Petrov for the quarter of an hour in which he said neither yes nor no."
+    },
+    "2": {
+      "text": "The major who looked at the radar once more never spoke about it. His name is in no book."
     }
   }
 }

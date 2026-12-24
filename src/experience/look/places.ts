@@ -70,6 +70,7 @@ const SITES: Partial<Record<EnvironmentId, Site>> = {
     'chosin-1950': { place: 'chosin', lift: 1.1, woods: 34 },
     'panmunjom-1953': { place: 'panmunjom', lift: 1.4, woods: 30 },
     'berlin-1948': { place: 'tempelhof', lift: 1, city: 'stone', clear: 190, woods: 10 },
+    'berlin-1962': { place: 'tempelhof', lift: .4, city: 'stone', clear: 150, woods: 6 },
     'caribbean-1962': { place: 'havana', lift: 0 },
     'cuba-1962': { place: 'cuba', lift: 1.3, woods: 40 },
     'reykjavik-1986': { place: 'reykjavik', lift: 0 },

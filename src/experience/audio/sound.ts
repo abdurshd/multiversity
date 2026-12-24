@@ -34,7 +34,7 @@ export function ambienceFor(env: EnvironmentId): Ambience {
     if (/winter|chosin|senate|valley-forge/.test(env)) return 'snow';
     if (/harbor|incheon|midway|busan|normandy/.test(env)) return 'sea';
     if (/front|marne|antietam|gettysburg|valmy|marengo|alamein|sudeten|yorktown|great-wall|anatolia|varennes/.test(env)) return 'field';
-    if (/hall|smolny|assembly|southwick|compiegne|fords|versailles|briefing|control|datacenter|hospital|depot|court|office|wolfsschanze|white-house|council/.test(env)) return 'interior';
+    if (/hall|smolny|assembly|southwick|compiegne|fords|versailles|briefing|control|datacenter|hospital|depot|court|office|wolfsschanze|white-house|council|serpukhov|washington-1950|moscow-1950/.test(env)) return 'interior';
     if (/caribbean|cuba|reykjavik/.test(env)) return 'sea';
     if (/mars|space/.test(env)) return 'wind';
     if (/steppe|campus/.test(env)) return 'wind';
@@ -47,7 +47,7 @@ export type Ground = 'stone' | 'snow' | 'wood' | 'metal' | 'earth';
 export function groundOf(env: EnvironmentId): Ground {
     if (/winter|chosin|senate|valley-forge|petrograd|union-square|reykjavik/.test(env)) return 'snow';
     if (/midway/.test(env)) return 'metal';
-    if (/hall|southwick|white-house|hospital|ward|office|court|control|depot/.test(env)) return 'wood';
+    if (/hall|southwick|white-house|serpukhov|hospital|ward|office|court|control|depot/.test(env)) return 'wood';
     if (/gettysburg|marne|front|springfield|antietam|steppe|mars/.test(env)) return 'earth';
     return 'stone';
 }
@@ -373,6 +373,26 @@ export class SoundEngine {
         }
         this.clash.gain.gain.setTargetAtTime(this.muted ? 0 : level * (era === 'medieval' || !era ? .075 : .05), ctx.currentTime, level ? .5 : 1.4);
         if (level < .02 && this.clash.gain.gain.value < .001) this.clash.gain.gain.value = 0;
+    }
+
+    /** Blasts of a klaxon in a command bunker. */
+    klaxon(times = 3) {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('klaxon', 1.5)) return;
+        for (let i = 0; i < times; i++) {
+            const t = ctx.currentTime + i * .66;
+            this.tone(432, t, .46, .035, 'sawtooth', 396);
+            this.tone(648, t, .46, .014, 'square', 590);
+            this.burst(t, .4, .012, 'bandpass', 900, 3);
+        }
+    }
+
+    /** An old telephone rings somewhere in the room. */
+    bell(place = 2) {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('bell', .8)) return;
+        const out = this.stage[place] ?? this.sfxBus!;
+        for (let k = 0; k < 2; k++) for (let i = 0; i < 9; i++) this.tone(i % 2 ? 1240 : 1490, ctx.currentTime + k * .75 + i * .045, .07, .012, 'triangle', undefined, out);
     }
 
     /** A single war drum. */

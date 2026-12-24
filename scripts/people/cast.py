@@ -130,6 +130,11 @@ HEROES = {
     'reagan': dict(avatar='Business_Male_03', **suit('#3a2f2a'), head=dict(length=1.02), materials=dict(hair='#3a2820')),
     'gorbachev': dict(avatar='Male_Adult_14', birthmark=True, garment='labcoat', shell=True, vest=.065, bottom=.1, cravat='tie', dye={'torso': ('#e9e6df', dict(contrast=.4)), 'thigh+calf': '#3c3f44'}, materials=dict(cloth='#3c3f44', linen='#eeece6', tie='#6d2f35')),
     'yeltsin': dict(avatar='Male_Adult_03', garment='labcoat', shell=True, vest=.065, bottom=.1, cravat='tie', hair=dict(offset=.009, wave=.001), head=dict(width=1.06, jaw=1.05), dye={'torso': ('#e6e3dc', dict(contrast=.4)), 'thigh+calf': '#474549'}, materials=dict(cloth='#4a474b', linen='#edebe5', tie='#3a3f58', hair='#d9d6cd')),
+    # the night of 26 September 1983: a lieutenant colonel of the Air Defence Forces, tunic open over shirt and tie
+    'petrov': dict(avatar='Business_Male_01', buttons=[0], rows=3, dye={'torso+arm': ('#4f4c38', dict(keep='light')), 'thigh+calf': '#3b3a2e'}, materials=dict(gold='#b8a05a', trim='#4d5134')),
+    'stalin': dict(avatar='Male_Adult_03', garment='tunic', shell=True, stand=True, buttons=[0], rows=5, boots='#171412', hair=dict(offset=.012, wave=.002), beard=dict(style='moustache', color='#6f685f'), dye={'thigh+calf': '#8d8b80'}, materials=dict(cloth='#b9b5a6', hair='#837d74')),
+    # Min-su in the summer of 1983, sixty years old, with the mail bag he never gave back
+    'minsu': dict(avatar='Business_Male_02', garment='waistcoat', shell=True, vest=.08, pack=True, hair=dict(offset=.009), glasses='square', dye={'torso+arm': ('#e9e5da', dict(keep='skin', contrast=.3)), 'thigh+calf': '#6b665b'}, materials=dict(cloth='#4c7c7d', hair='#b5b0a6', pack='#7a4e2e', pack2='#8d6038')),
     # ── Weimar ──
     'godin': dict(avatar='Pilot_Male_01', garment='tunic', stand=True, cap=.055, hat='peaked-cap', boots='#171412', **uniform('#3f5b4d', '#34493e'), materials=dict(cloth='#3f5b4d', hat='#34493e', hat2='#222f28', trim='#2f4439')),
     'sergeant': dict(avatar='Police_Male_01', garment='tunic', stand=True, cap=.05, hat='peaked-cap', boots='#171412', beard=dict(style='moustache', color='#5a432f'), **uniform('#46624f', '#34493e'), materials=dict(cloth='#46624f', hat='#34493e', hat2='#222f28')),
@@ -354,6 +359,20 @@ CROWD.update({
     'court-lady': dict(avatar='Female_Adult_09', garment='dress', flare=.16, folds=15, stand=True, hat=None, materials=dict(cloth='#f1e9da', sash='#c99a3e', trim='#c99a3e', gold='#d8ab4c')),
 })
 
+CROWD.update({
+    # the hall at Serpukhov-15
+    'soviet-officer': dict(avatar='Business_Male_04', epaulettes='flat', dye={'torso+arm': ('#62633f', dict(keep='light')), 'thigh+calf': '#565a3c'}, materials=dict(gold='#b8a05a')),
+    'soviet-officer-2': dict(avatar='Business_Male_06', epaulettes='flat', dye={'torso+arm': ('#676846', dict(keep='light')), 'thigh+calf': '#5a5e40'}, materials=dict(gold='#b8a05a')),
+    'soviet-signals': dict(avatar='Business_Female_03', epaulettes='flat', dye={'torso+arm': ('#666845', dict(keep='light')), 'thigh+calf': '#565a3c'}, materials=dict(gold='#b8a05a')),
+    # Seoul in the summer of 1983
+    'seoul-man': dict(avatar='Male_Adult_10', dye={'torso+arm': ('#e6e2d6', dict(contrast=.25)), 'thigh+calf': '#5d5a52'}, tint=.75),
+    'seoul-man-2': dict(avatar='Business_Male_02', garment='waistcoat', shell=True, vest=.09, dye={'torso+arm': ('#ebe8de', dict(contrast=.2)), 'thigh+calf': '#6c675b'}, materials=dict(cloth='#d8d2c6')),
+    'seoul-elder': dict(avatar='Business_Male_02', hair=dict(offset=.009), glasses='square', dye={'torso+arm': ('#e3dfd2', dict(contrast=.2)), 'thigh+calf': '#7a7466'}, tint=.6, materials=dict(hair='#c4bfb4')),
+    'seoul-woman': dict(avatar='Medical_Female_02', garment='dress', flare=.16, hem=.1, folds=11, materials=dict(cloth='#d8d2c6', sash='#5a6472', trim='#eee8dc')),
+    'seoul-woman-2': dict(avatar='Female_Adult_14', dye={'torso+arm': ('#ded8cc', dict(contrast=.35)), 'thigh+calf': '#59606e'}, tint=.8, tinted=('torso', 'arm')),
+    'seoul-mother': dict(avatar='Female_Adult_11', garment='dress', flare=.3, folds=17, hair=dict(offset=.009), materials=dict(cloth='#eee8dc', sash='#8fa3b0', trim='#eee8dc', hair='#b3aea4')),
+    'seoul-host': dict(avatar='Business_Male_02', **suit('#2f3a52')),
+})
 # A second face for the kinds that fill whole ranks and squares. Crowd.tsx (TWINS) lets the members take turns.
 _tash = lambda color: dict(beard=dict(style='moustache', color=color))
 CROWD.update({f'{k}-b': dict(CROWD[k], **more) for k, more in {
