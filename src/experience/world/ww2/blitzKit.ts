@@ -25,10 +25,9 @@ export function buildShelter() {
         out.push(box(['#7a4c3c', '#6d4335', '#84553f', '#5c3a30'][Math.floor(random() * 4)], [.205, .125, .05], [x, .09 + r * .146, 1.56]));
     }
     out.push(box('#0f0d0c', [1.05, 2, .1], [1.5, 1, 1.56]), box('#6b4b34', [.1, 2.1, .16], [.95, 1.05, 1.6]), box('#6b4b34', [.1, 2.1, .16], [2.05, 1.05, 1.6]), box('#6b4b34', [1.2, .12, .16], [1.5, 2.08, 1.6]));
-    // white-painted edges for the blackout, the S for shelter on a black board, a shaded lamp
+    // white-painted edges for the blackout, a black board for the sign, a shaded lamp
     for (const x of [-3.2, 3.2]) out.push(box('#d8d3c4', [.12, 1.1, .1], [x, .55, 1.58]));
-    out.push(box('#141413', [1.5, .62, .06], [-1.3, 1.75, 1.61]), box('#e9e3cf', [.09, .42, .02], [-1.75, 1.75, 1.65]), ...[[-.45, .19], [-.45, 0], [-.45, -.19]].map(([, y]) => box('#e9e3cf', [.26, .06, .02], [-1.75, 1.75 + y, 1.655])));
-    for (let i = 0; i < 6; i++) out.push(box('#e9e3cf', [.075, .3, .02], [-1.42 + i * .16, 1.75, 1.65]), box('#e9e3cf', [.12, .05, .02], [-1.4 + i * .16, 1.75 + (i % 3 - 1) * .11, 1.652]));
+    out.push(box('#141413', [1.9, .62, .06], [-1.3, 1.75, 1.61]));
     bags(out, [-3.3, 1.95], [.7, 1.95], 5, 3); bags(out, [2.35, 1.95], [3.4, 1.95], 5, 4); bags(out, [3.55, 1.9], [3.55, -1.4], 6, 5); bags(out, [-3.55, 1.9], [-3.55, -1.4], 6, 6);
     // buckets of sand and water, a stirrup pump
     for (const [x, tone] of [[.42, '#8f2a22'], [.02, '#8f2a22'], [2.5, '#5a6063']] as const) out.push(piece(new CylinderGeometry(.17, .12, .3, 14, 1, true), tone, [x, .16, 2.35]), piece(new CylinderGeometry(.155, .15, .02, 14), x > 2 ? '#2b3a42' : '#b69a66', [x, .27, 2.35]), piece(new TorusGeometry(.16, .01, 4, 14, Math.PI), '#2a2a28', [x, .31, 2.35]));

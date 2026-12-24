@@ -321,7 +321,7 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
                 <Plume position={[39, 8, -29]} height={62} color="#3d3845" />
             </>}
             {!night && <Portrait officer="churchill" position={[4, 0, -4]} facing={.18} gesture={beat === 'the-few' ? 'speech' : beat === 'munich-choice' ? 'papers' : 'rest'} />}
-            {(visiting || CRISIS.has(beat)) && !night && <MunichCrisis peace={beat === 'peace-for-our-time'} />}
+            {!visiting && CRISIS.has(beat) && !night && <MunichCrisis peace={beat === 'peace-for-our-time'} />}
             {/* the Thames behind the palace, Westminster Bridge at the north end */}
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.12, -80]} receiveShadow>
                 <planeGeometry args={[700, 70]} />
