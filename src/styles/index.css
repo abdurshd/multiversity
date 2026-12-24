@@ -377,6 +377,11 @@ body {
   pointer-events: auto;
 }
 .mv-battle-mission summary::after { content: '▾'; color: var(--mv-gold); }
+@media (max-width: 590px) {
+  /* between the globe and the sound button, whatever the length of the word */
+  .mv-battle-mission { text-align: end; }
+  .mv-battle-mission summary { margin-inline-end: 52px; }
+}
 .mv-battle-mission[open] summary::after { content: '▴'; }
 .mv-mission-card {
   width: 100%;
