@@ -6,7 +6,11 @@ const CELL = 1.2;
 const place = new Matrix4();
 const a = new Vector3(), b = new Vector3(), c = new Vector3(), ab = new Vector3(), ac = new Vector3();
 
-export interface Clearance { left: number; top: number; wide: number; deep: number; low: Float32Array; high: Float32Array }
+export interface Clearance {
+    left: number; top: number; wide: number; deep: number; low: Float32Array; high: Float32Array;
+    /** Squares where something stands between a walker's knees and shoulders. */
+    wall: Uint8Array;
+}
 
 function solid(node: Object3D): node is Mesh {
     const mesh = node as Mesh & { isInstancedMesh?: boolean; isSkinnedMesh?: boolean };
@@ -15,11 +19,13 @@ function solid(node: Object3D): node is Mesh {
     return skins.every(m => m.visible && !m.transparent && m.depthWrite);
 }
 
-/** With trees the crowns count as well, for a lens that hangs high over a field instead of walking under them. */
-export function surveyStreet(scene: Object3D, bounds: readonly [number, number, number, number], floor: number, trees = false): Clearance {
+/** With trees the crowns count as well, for a lens that hangs high over a field instead of walking under them.
+    With a metre the plan also says where a walker of that scale cannot pass. */
+export function surveyStreet(scene: Object3D, bounds: readonly [number, number, number, number], floor: number, trees = false, metre = 0): Clearance {
     const margin = 42, left = bounds[0] - margin, top = bounds[2] - margin;
     const wide = Math.ceil((bounds[1] - bounds[0] + margin * 2) / CELL), deep = Math.ceil((bounds[3] - bounds[2] + margin * 2) / CELL);
-    const low = new Float32Array(wide * deep).fill(Infinity), high = new Float32Array(wide * deep).fill(-Infinity);
+    const low = new Float32Array(wide * deep).fill(Infinity), high = new Float32Array(wide * deep).fill(-Infinity), wall = new Uint8Array(wide * deep);
+    const knee = floor + metre * .55, chest = floor + metre * 1.5;
     const right = left + wide * CELL, bottom = top + deep * CELL;
     let budget = 900000;
     const visit = (node: Object3D) => {
@@ -48,6 +54,8 @@ export function surveyStreet(scene: Object3D, bounds: readonly [number, number, 
                     const k = z * wide + x;
                     if (min < low[k]) low[k] = min;
                     if (max > high[k]) high[k] = max;
+                    const y = a.y + ab.y * s + ac.y * r;
+                    if (metre && y > knee && y < chest) wall[k] = 1;
                 }
             }
         }
@@ -69,7 +77,7 @@ export function surveyStreet(scene: Object3D, bounds: readonly [number, number, 
         for (const child of node.children) visit(child);
     };
     visit(scene);
-    return { left, top, wide, deep, low, high };
+    return { left, top, wide, deep, low, high, wall };
 }
 
 /** How much of the way from the walker's head to the lens is free, from 0 to 1. */
@@ -84,4 +92,16 @@ export function clearWay(plan: Clearance, from: Vector3, to: Vector3) {
         if (y > plan.low[k] && y < plan.high[k]) return Math.max(0, t - 1.6 / length);
     }
     return 1;
+}
+
+export function walled(plan: Clearance, x: number, z: number) {
+    const u = Math.floor((x - plan.left) / CELL), v = Math.floor((z - plan.top) / CELL);
+    return u >= 0 && v >= 0 && u < plan.wide && v < plan.deep && plan.wall[v * plan.wide + u] === 1;
+}
+
+/** Opens the squares around a place that has to stay within reach, such as a thing to pick up. */
+export function openUp(plan: Clearance, x: number, z: number, reach: number) {
+    for (let v = 0; v < plan.deep; v++) for (let u = 0; u < plan.wide; u++) {
+        if (Math.hypot(plan.left + (u + .5) * CELL - x, plan.top + (v + .5) * CELL - z) < reach) plan.wall[v * plan.wide + u] = 0;
+    }
 }

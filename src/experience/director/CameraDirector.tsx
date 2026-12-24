@@ -126,10 +126,11 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const cinematic = phase === 'cinematic' && beat?.kind === 'cinematic';
     const walking = beat?.kind === 'explore' && !!beat.walk;
     const arrivalTime = useRef(0);
+    /** Where the lens stands as the last picture opens, seen from what it looks at once it drifts. */
+    const farewell = useRef(new THREE.Vector3());
     const focusId = useExperience((s) => s.focusId);
     const followTarget = useRef(new THREE.Vector3());
     const scene = useThree((s) => s.scene);
-    const plan = useRef<{ beat: string; map: Clearance } | null>(null);
     const boom = useRef({ free: 1, held: false, full: new THREE.Vector3() });
     const dragging = useRef(false);
     /** Seconds since the player last turned the view by hand. */
@@ -222,6 +223,8 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             controlsRef.current?.target.copy(lookRef.current);
             camera.lookAt(lookRef.current);
             camera.updateProjectionMatrix();
+            framed.current = !!authored;
+            farewell.current.copy(camera.position);
             return;
         }
         framed.current = true;
@@ -313,6 +316,22 @@ export function CameraDirector({ ready }: { ready: boolean }) {
 
     useFrame((_, delta) => {
         const dt = Number.isFinite(delta) ? THREE.MathUtils.clamp(delta, 0, 0.25) : 0;
+
+        // behind the last page the picture stays alive: a slow drift towards what is left
+        if (beat?.kind === 'ending' && !directedEnding && framed.current) {
+            if (!ready || reduced) return;
+            if (!clockRef.current) {
+                // some sets frame their own last picture
+                if (camera.position.distanceToSquared(farewell.current) > 1e-4) { framed.current = false; return; }
+                farewell.current.sub(lookRef.current);
+            }
+            clockRef.current += dt;
+            const near = 1 - .09 * (1 - Math.exp(-clockRef.current / 22));
+            shotPosition.current.copy(farewell.current).multiplyScalar(near).applyAxisAngle(UPWARD, .075 * Math.sin(clockRef.current * .055));
+            camera.position.copy(lookRef.current).add(shotPosition.current);
+            camera.lookAt(lookRef.current);
+            return;
+        }
 
         if (cinematic && compiled.length > 0) {
             if (!ready) return;
@@ -458,8 +477,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             controls.update();
             // stay on this side of the walls: the lens comes closer, and goes back out when the way is free
             if (!interior) {
-                if (plan.current?.beat !== beat.id) plan.current = { beat: beat.id, map: surveyStreet(scene, beat.walk!.bounds, beat.walk!.start[1], true) };
-                const free = Math.max(.34, clearWay(plan.current.map, controls.target, camera.position));
+                const free = walker.plan ? Math.max(.34, clearWay(walker.plan, controls.target, camera.position)) : 1;
                 boom.current.free += (free - boom.current.free) * (1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
                 if (boom.current.free < .995) {
                     boom.current.full.copy(camera.position);

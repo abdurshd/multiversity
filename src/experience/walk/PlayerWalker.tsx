@@ -6,7 +6,8 @@ import * as THREE from 'three';
 import { useExperience } from '../store';
 import { groundOf, sound } from '../audio/sound';
 import { finishLesson } from '../tutorial';
-import { walkRoute } from './route';
+import { openUp, surveyStreet, walled } from './clearance';
+import { walkAround, walkRoute } from './route';
 import { closeness, figureScale, streets } from './streets';
 import { actKey, actNear, beginWork, emptyHands, openActs, outcome, stopWork, useDeeds, work } from './deeds';
 import { DeedPlaces, Thing } from './DeedScene';
@@ -41,6 +42,8 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
     /** Speed now, how far the body leans into a turn, and ground covered since the last footfall. */
     const gait = useRef({ speed: 0, lean: 0, tilt: 0, stride: 0 });
     const heading = useRef(zone.facing ?? 0);
+    /** Frames until the set stands and can be measured. */
+    const settling = useRef(0);
     const planned = useRef<THREE.Vector3 | null>(null);
     const route = useRef<FieldPoint[]>([]);
     const metre = figureScale(def.id, beat.environment) * 1.83;
@@ -56,6 +59,8 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         walker.goal = null;
         walker.goalHotspot = null;
         walker.goalAct = null;
+        walker.plan = null;
+        settling.current = 0;
         emptyHands();
         walker.active = true;
         walker.metre = metre;
@@ -94,8 +99,14 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         };
     }, [zone, metre]);
 
-    useFrame(({ camera, clock }, delta) => {
+    useFrame(({ camera, clock, scene }, delta) => {
         const dt = Math.min(delta, 0.1);
+        if (!walker.plan && ++settling.current > 3) {
+            const plan = surveyStreet(scene, zone.bounds, zone.start[1], true, metre);
+            for (const { at, carry } of beat.deeds ?? []) for (const [x, , z] of carry ? [at, carry.to] : [at]) openUp(plan, x, z, metre * 1.7);
+            walker.plan = plan;
+        }
+        const plan = walker.plan;
         const state = useExperience.getState();
         const open = state.activeHotspotId;
         const position = walker.position;
@@ -131,8 +142,11 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 const goal = walker.goal;
                 if (planned.current !== goal) {
                     planned.current = goal;
-                    route.current = walkRoute(zone, [position.x, position.z], [goal.x, goal.z],
-                        walker.goalHotspot ? REACH - .4 : walker.goalAct ? Math.max(1.3, metre * .95) : .4);
+                    const here: FieldPoint = [position.x, position.z], there: FieldPoint = [goal.x, goal.z];
+                    const reach = walker.goalHotspot ? REACH - .4 : walker.goalAct ? Math.max(1.3, metre * .95) : .4;
+                    const around = plan && walkAround(zone, here, there, reach, (x, z) => walled(plan, x, z));
+                    if (plan && !around && import.meta.env.DEV) console.warn('No free way in', beat.id, 'to', walker.goalHotspot ?? walker.goalAct ?? there);
+                    route.current = around ?? walkRoute(zone, here, there, reach);
                 }
                 const path = route.current;
                 while (path.length && Math.hypot(path[0][0] - position.x, path[0][1] - position.z) < .1) path.shift();
@@ -202,6 +216,12 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                     position.x = bx + (dx / gap) * radius;
                     position.z = bz + (dz / gap) * radius;
                 }
+            }
+            // a wall stops whoever steers by hand; along it he slides on
+            if (steering && plan && walled(plan, position.x, position.z) && !walled(plan, fromX, fromZ)) {
+                if (!walled(plan, position.x, fromZ)) position.z = fromZ;
+                else if (!walled(plan, fromX, position.z)) position.x = fromX;
+                else position.set(fromX, position.y, fromZ);
             }
             // nobody runs on the spot against a wall
             const went = Math.hypot(position.x - fromX, position.z - fromZ);

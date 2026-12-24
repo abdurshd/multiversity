@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import * as THREE from 'three';
+import type { Clearance } from './clearance';
 
 /** Per-frame walking state, read by the camera and written by the player figure. Not React state. */
 export const walker = {
@@ -18,6 +19,8 @@ export const walker = {
     pace: 0,
     /** Run to the clicked place. */
     hurry: false,
+    /** What stands around the street, once the set is up. */
+    plan: null as Clearance | null,
 };
 
 interface WalkHud {
