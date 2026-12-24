@@ -134,7 +134,7 @@ HEROES = {
     'petrov': dict(avatar='Business_Male_01', buttons=[0], rows=3, dye={'torso+arm': ('#4f4c38', dict(keep='light')), 'thigh+calf': '#3b3a2e'}, materials=dict(gold='#b8a05a', trim='#4d5134')),
     'stalin': dict(avatar='Male_Adult_03', garment='tunic', shell=True, stand=True, buttons=[0], rows=5, boots='#171412', hair=dict(offset=.012, wave=.002), beard=dict(style='moustache', color='#6f685f'), dye={'thigh+calf': '#8d8b80'}, materials=dict(cloth='#b9b5a6', hair='#837d74')),
     # Min-su in the summer of 1983, sixty years old, with the mail bag he never gave back
-    'minsu': dict(avatar='Business_Male_02', garment='waistcoat', shell=True, vest=.08, pack=True, hair=dict(offset=.009), glasses='square', dye={'torso+arm': ('#e9e5da', dict(keep='skin', contrast=.3)), 'thigh+calf': '#6b665b'}, materials=dict(cloth='#4c7c7d', hair='#b5b0a6', pack='#7a4e2e', pack2='#8d6038')),
+    'minsu': dict(avatar='Business_Male_02', garment='waistcoat', shell=True, vest=.08, pack=True, hair=dict(offset=.016, wave=.001), glasses='square', dye={'torso+arm': ('#e9e5da', dict(keep='skin', contrast=.3)), 'thigh+calf': '#6b665b'}, materials=dict(cloth='#4c7c7d', hair='#b5b0a6', pack='#7a4e2e', pack2='#8d6038')),
     # ── Weimar ──
     'godin': dict(avatar='Pilot_Male_01', garment='tunic', stand=True, cap=.055, hat='peaked-cap', boots='#171412', **uniform('#3f5b4d', '#34493e'), materials=dict(cloth='#3f5b4d', hat='#34493e', hat2='#222f28', trim='#2f4439')),
     'sergeant': dict(avatar='Police_Male_01', garment='tunic', stand=True, cap=.05, hat='peaked-cap', boots='#171412', beard=dict(style='moustache', color='#5a432f'), **uniform('#46624f', '#34493e'), materials=dict(cloth='#46624f', hat='#34493e', hat2='#222f28')),

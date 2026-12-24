@@ -1,7 +1,7 @@
 import { readDiscovered, writeLocal } from './progress';
 export { readDiscovered } from './progress';
 import { finishLesson } from './tutorial';
-import { sites } from './story/sites';
+import { himself, sites } from './story/sites';
 import { create } from 'zustand';
 import type {
     Beat,
@@ -278,7 +278,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
         get().gotoBeat(next);
         // Commit the choice atomically. Show its effect on the home street
         // before starting the destination scene or its battle clock.
-        if (site && beat?.kind === 'choice' && decision?.beatId === beatId) {
+        if (site && beat?.kind === 'choice' && decision?.beatId === beatId && !himself.has(beatId)) {
             set({ dispatchPending: true });
         }
     },

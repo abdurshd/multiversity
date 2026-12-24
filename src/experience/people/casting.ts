@@ -64,6 +64,7 @@ export function periodOf(environment: EnvironmentId): Period {
         case 'petrograd-1917': case 'smolny-1917': return 'petrograd';
         case 'munich-1923': case 'munich-court-1924': case 'reich-office-1933': case 'berlin-1933': case 'berlin-fire-1933': case 'wolfsschanze-1944': case 'berlin-1944': return 'interwar';
         case 'london-1940': case 'sudeten-1938': case 'midway-1942': case 'el-alamein': case 'southwick-1944': case 'channel-1944': case 'normandy-1944': return 'wartime';
+        case 'seoul-1983': return 'eighties';
         case 'seoul-1945': case 'busan-1950': case 'incheon-1950': case 'chosin-1950': case 'panmunjom-1953': return 'korea';
         case 'reykjavik-1986': return 'eighties';
         case 'mars-2150': return 'mars';

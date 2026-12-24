@@ -70,11 +70,13 @@ const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
 for(const id of ['khan-crisis','khan-crisis-pir','khan-crisis-council'])spots[id]={at:[5,.1,51.5],turn:.2,scale:.51};
 spots['otrar-choice']={at:[6,.05,8],turn:.1,scale:.51};
 
-/** Decisions taken at sea, where there is nowhere to stand. */
-const afloat=new Set(['incheon-choice','sumter-choice']);
+/** Decisions taken at sea, where there is nowhere to stand, or by a President who never asked a postman. */
+const afloat=new Set(['incheon-choice','sumter-choice','nuke-choice']);
 
 /** Decisions the witness has no part in: before the Tsar, in Siberia, where Pavel never went, in Cornwallis's tent, and in the bunker of 1983. */
-export const alone=new Set(['sheet-choice','letters-choice','james-choice','petrov-choice','last-call']);
+export const alone=new Set(['sheet-choice','letters-choice','james-choice','petrov-choice','last-call','reunion-choice']);
+/** The player is the witness himself, so there is nobody at home to bring the news to. */
+export const himself=new Set(['reunion-choice']);
 
 /** Karl never leaves Berlin: he hears of every later decision in front of his own shop, in the street that the Wall cut in two. */
 const BERLIN:Partial<Site>={world:'berlin-1962',at:[0,.1,0],scale:.9};
@@ -115,7 +117,7 @@ const workplaces:Partial<Record<EnvironmentId,Access>>={
     'union-square-1991':{open:['consent','joint','rights','sovereign','coordination','stand','crews','strike'],closed:['pressure','defer','record','rival','give-way','silence']},
     'munich-1923':{open:['arrest-leaders','full-term','public-works','refuse','two-charges'],closed:['let-pass','lenient','appoint','decree-rule','sign','one-charge']},
     'sarajevo-1914':{open:['speed-away','halt-in-belgrade','wheel','cancel','accept'],closed:['reverse','blank-cheque','send','refuse']},
-    'seoul-1945':{open:['trusteeship','inchon','halt','fire-macarthur'],closed:['attack','nukes']},
+    'seoul-1945':{open:['trusteeship','inchon','halt','fire-macarthur','on-air','give-place'],closed:['attack','nukes']},
     'berlin-1948':berlin,'berlin-1962':berlin,
     'covid-hospital':{open:['warn','trace','waive','brake'],closed:['silence','open','wait']},
     'ai-campus':{open:['talk','ubi','rights'],closed:['shutdown','ban','weapon']},

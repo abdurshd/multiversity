@@ -68,6 +68,7 @@ const SITES: Partial<Record<EnvironmentId, Site>> = {
     'busan-1950': { place: 'naktong', lift: 1.15, woods: 24 },
     'incheon-1950': { place: 'incheon', lift: 0 },
     'chosin-1950': { place: 'chosin', lift: 1.1, woods: 34 },
+    'seoul-1983': { place: 'seoul', lift: 0, city: 'modern', clear: 175, woods: 14 },
     'panmunjom-1953': { place: 'panmunjom', lift: 1.4, woods: 30 },
     'berlin-1948': { place: 'tempelhof', lift: 1, city: 'stone', clear: 190, woods: 10 },
     'berlin-1962': { place: 'tempelhof', lift: .4, city: 'stone', clear: 150, woods: 6 },

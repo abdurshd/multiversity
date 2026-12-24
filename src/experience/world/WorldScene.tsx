@@ -81,6 +81,9 @@ const Busan1950 = lazy(() => korea().then(m => ({ default: m.Busan1950 })));
 const Chosin1950 = lazy(() => korea().then(m => ({ default: m.Chosin1950 })));
 const Incheon1950 = lazy(() => korea().then(m => ({ default: m.Incheon1950 })));
 const Panmunjom1953 = lazy(() => korea().then(m => ({ default: m.Panmunjom1953 })));
+const Moscow1950 = lazy(() => korea().then(m => ({ default: m.Moscow1950 })));
+const Washington1950 = lazy(() => korea().then(m => ({ default: m.Washington1950 })));
+const Seoul1983 = lazy(() => korea().then(m => ({ default: m.Seoul1983 })));
 const Seoul1945 = lazy(() => korea().then(m => ({ default: m.Seoul1945 })));
 
 const colonial = () => import('./colonial');
@@ -398,6 +401,21 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [46, 58, 62], ambient: 0.3, ground: '#3e4634', groundVar: '#353c2d',
         disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 14 }, clouds: false,
     },
+    'moscow-1950': {
+        skyTop: '#93a9bd', skyHorizon: '#dfe4e2', fog: '#cfd4d2', sun: '#fff0d4',
+        sunPos: [-26, 40, -58], ambient: 0.5, ground: '#6a6458', groundVar: '#5f594e',
+        disc: { pos: [-200, 260, -300], color: '#fff3d8', size: 14 }, clouds: false,
+    },
+    'washington-1950': {
+        skyTop: '#8fb0cc', skyHorizon: '#e4e8e2', fog: '#cfd5d2', sun: '#fff0d4',
+        sunPos: [-18, 42, 30], ambient: 0.5, ground: '#5d5a4e', groundVar: '#545146',
+        disc: { pos: [-200, 260, -300], color: '#fff3d8', size: 14 }, clouds: false,
+    },
+    'seoul-1983': {
+        skyTop: '#4b5f8c', skyHorizon: '#f0b588', fog: '#c9a792', sun: '#ffc48c',
+        sunPos: [-78, 30, 34], ambient: 0.5, ground: '#8f897a', groundVar: '#837d6f',
+        disc: { pos: [-300, 90, 160], color: '#ffd9a8', size: 24 }, clouds: true,
+    },
     'berlin-1944': {
         skyTop: '#6c7a8a', skyHorizon: '#d6c2a2', fog: '#b9ab96', sun: '#ffdcaa',
         sunPos: [-70, 45, 60], ambient: 0.5, ground: '#7c766a', groundVar: '#6c665b',
@@ -511,12 +529,12 @@ const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000']);
 const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950']);
 
 /** Rooms and halls, which bring their own lamps and need no country outside. */
-const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'covid-hospital', 'covid-ward', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
+const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
 
 /** Places kept clean: laboratories, wards, offices and the cities of the coming centuries. */
 const CLEAN: Partial<Record<EnvironmentId, number>> = {
     'covid-hospital': .16, 'covid-ward': .2, 'covid-depot': .16, 'covid-city': .4, 'ai-control': .12, 'ai-datacenter': .12, 'ai-campus': .3, 'ai-city': .35, 'earth-2100': .3, 'mars-2150': .3, 'space-2200': .12,
-    'council-3000': .12, 'white-house-1962': .2, 'serpukhov-1983': .3, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'union-hall-1991': .25, 'smolny-1917': .4, 'reykjavik-1986': .5, 'fords-theatre': .35,
+    'council-3000': .12, 'white-house-1962': .2, 'serpukhov-1983': .3, 'moscow-1950': .25, 'washington-1950': .2, 'seoul-1983': .45, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'union-hall-1991': .25, 'smolny-1917': .4, 'reykjavik-1986': .5, 'fords-theatre': .35,
 };
 
 const NIGHT = new Set<EnvironmentId>(['varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991']);
@@ -673,6 +691,12 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <Chosin1950 />
             ) : environment === 'panmunjom-1953' ? (
                 <Panmunjom1953 />
+            ) : environment === 'moscow-1950' ? (
+                <Moscow1950 />
+            ) : environment === 'washington-1950' ? (
+                <Washington1950 />
+            ) : environment === 'seoul-1983' ? (
+                <Seoul1983 />
             ) : environment === 'munich-1923' ? (
                 <Munich1923 />
             ) : environment === 'munich-court-1924' ? (

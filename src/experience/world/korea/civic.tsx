@@ -8,7 +8,7 @@ import { buildArmyTruck } from '../coldwar/machines';
 import { Model } from '../Model';
 import { buildJeep } from '../vehicles';
 import { mulberry32 } from '../parts';
-import { brickTexture, groundNoise, pavingTexture } from '../textures';
+import { brickTexture } from '../textures';
 import { PeriodFigure } from './figures';
 import { Batch, Block, Grove, Ribbon, type Instance, type Point } from './scenery';
 
@@ -327,86 +327,5 @@ export function MapBoard({ mode, w = 9, h = 7, response = false }: { mode: MapMo
             <planeGeometry args={[w, h]} />
             <meshBasicMaterial map={texture} color={texture ? '#f4ead8' : '#b1b9ac'} />
         </mesh>
-    </>;
-}
-
-function CongressRostrum() {
-    const wood = groundNoise('#8d6a50', [6, 3], 98);
-    return <>
-        <Block at={[0, 0.06, -1]} size={[39, 0.42, 39]} color="#514640" texture={wood} />
-        <Block at={[0, 8.5, -8.2]} size={[39, 17, 1]} color="#6a6660" />
-        <Block at={[0, 9.25, -7.64]} size={[39, 0.46, 0.44]} color="#b0a184" />
-        <Block at={[0, 5.8, -7.54]} size={[16, 7.85, 0.22]} color="#5b4c46" />
-        <Batch items={Array.from({ length: 23 }, (_, i) => ({
-            at: [(i - 11) * 0.66, 5.8, -7.37 + (i % 2) * 0.042], size: [0.45, 7.87, 0.19], color: i % 2 ? '#67544c' : '#786457',
-        }))} />
-        {[-14, -9, 9, 14].map(x => <group key={x} position={[x, 0, -6.72]}>
-            <mesh position={[0, 4.65, 0]} castShadow>
-                <cylinderGeometry args={[0.53, 0.57, 9.2, 11]} />
-                <meshStandardMaterial color="#ac9b80" roughness={0.82} />
-            </mesh>
-            <Block at={[0, 0.53, 0]} size={[1.45, 0.51, 1.42]} color="#a2927b" />
-            <Block at={[0, 8.97, 0]} size={[1.46, 0.41, 1.48]} color="#ac9b83" />
-        </group>)}
-        <Block at={[0, 0.53, -1.6]} size={[18, 0.68, 10.7]} color="#594439" texture={wood} />
-        <Block at={[0, 1.7, -0.61]} size={[3.85, 1.99, 2.46]} color="#775741" texture={wood} />
-        <Block at={[0, 2.85, -0.61]} size={[4.35, 0.3, 2.68]} color="#9b7754" />
-        <Block at={[0.28, 3.02, -0.82]} size={[1.96, 0.045, 0.89]} color="#e3d4af" turn={0.16} />
-        <mesh position={[-1.24, 3.27, 0.03]} rotation={[-0.4, 0, -0.11]} castShadow>
-            <cylinderGeometry args={[0.054, 0.075, 0.67, 9]} />
-            <meshStandardMaterial color="#434644" roughness={0.61} metalness={0.38} />
-        </mesh>
-        <Flag position={[-6.9, 0.4, -5.38]} kind="us-1917" height={7.4} size={1.01} />
-        <Flag position={[5.9, 0.4, -5.48]} kind="us-1917" height={7.4} size={1.01} />
-        <PeriodFigure id="macarthur" at={[-0.75, 0.88, -2.25]} facing={0.12} gesture="signal" />
-        <hemisphereLight args={['#ece0c8', '#4c3e3a', 0.45]} />
-    </>;
-}
-
-export function Briefing({ beat }: { beat: string }) {
-    const atomic = beat === 'atomic';
-    const hearing = beat === 'macarthur-fired';
-    const later = useExperience(s => s.narrationIndex > 0 || s.phase === 'ending');
-    if (hearing && later) return <CongressRostrum />;
-    const division = beat === 'division';
-    const mode: MapMode = atomic ? 'atomic' : hearing || beat === 'nuke-choice' ? 'fire' : division ? 'partition' : 'un';
-    return <>
-        <Block at={[0, -0.08, 2]} size={[37, 0.34, 31]} color="#d0b99b" texture={pavingTexture([8, 7])} />
-        <Block at={[0, 9, -8.4]} size={[37, 18, 1.25]} color={division ? '#748179' : atomic ? '#535750' : '#75604c'} />
-        <Block at={[0, 1.67, -7.65]} size={[37, 3.34, 0.41]} color="#483c31" />
-        <Batch items={[-15, -11, -7, -3, 1, 5, 9, 13].flatMap(x => [0, 1].map(row => ({
-            at: [x, row ? 6.7 : 1.69, -7.64], size: [3.5, row ? 5.9 : 2.65, 0.13], color: row ? '#84705a' : '#5a493a',
-        })))} />
-        <Block at={[0, 10.22, -7.61]} size={[37, 0.45, 0.6]} color="#aa967a" />
-        <Block at={[-18.45, 8.65, 0.3]} size={[0.65, 17.5, 16.2]} color="#76614e" />
-        <Block at={[18.45, 8.65, 0.3]} size={[0.65, 17.5, 16.2]} color="#685748" />
-        <Block at={[0, 12.9, 0.2]} size={[37, 0.65, 17.5]} color="#82715e" />
-        {!atomic && <group position={[-8, 5.8, -7.33]}>
-            <Block at={[0, 0, -0.2]} size={[6, 6.2, 0.3]} color="#554536" />
-            <Block at={[0, 0, 0]} size={[5.45, 5.61, 0.12]} color="#afbfba" />
-            <Batch items={[-1, 0, 1].flatMap(i => [
-                { at: [i * 1.49, 0, 0.16], size: [0.13, 5.72, 0.13], color: '#756551' },
-                { at: [0, i * 1.56, 0.16], size: [5.52, 0.13, 0.13], color: '#756551' },
-            ])} />
-            <Block at={[0, -2.95, 0.23]} size={[6.6, 0.25, 0.52]} color="#bcaa91" />
-            {!division && <Batch shadow items={[-1, 1].flatMap(side => Array.from({ length: 6 }, (_, i) => ({
-                at: [side * (2.35 + i * 0.2), 0.18, 0.26 + (i % 2) * 0.09], size: [0.24, 6.75 - i * 0.12, 0.29],
-                color: ['#796846', '#aa915d', '#938057'][i % 3],
-            })))} />}
-        </group>}
-        <group position={[atomic ? 0 : 4.8, atomic ? 5.65 : 5.6, -7.06]}><MapBoard mode={mode} response={atomic && later} w={atomic ? 11.65 : 8.9} h={atomic ? 9.2 : 7.7} /></group>
-        <Block at={[0, 0.13, 0]} size={[23, 0.09, 14]} color={division ? '#666f62' : '#73544b'} texture={groundNoise('#977568', [5, 4])} />
-        {!atomic && <>
-            <Block at={[0, 1.96, 1.26]} size={[9.7, 0.28, 3.5]} color="#604435" texture={groundNoise('#977055', [4, 2])} />
-            <Block at={[0, 1, 1.97]} size={[9, 1.72, 1.52]} color="#5e4536" />
-            <Block at={[0, 1.07, 2.75]} size={[7.6, 1.35, 0.07]} color="#775b44" />
-            <Block at={[1.28, 2.135, 1.33]} size={[1.48, 0.06, 1.08]} turn={0.16} color="#dfcdaa" />
-            <Block at={[-1.17, 2.15, 1.56]} size={[1.2, 0.055, 0.96]} turn={-0.17} color="#a6a899" />
-            <Block at={[-3.3, 2.23, 1.25]} size={[0.82, 0.17, 0.6]} color="#413d36" />
-            <Block at={[-3.3, 2.39, 1.19]} size={[0.78, 0.14, 0.24]} color="#262825" turn={0.15} />
-            <Flag position={[-5, 0.18, -5.2]} kind={division ? 'un' : 'us-1917'} height={6.6} size={0.9} />
-            <PeriodFigure id={division ? 'kim' : 'truman'} at={[-0.95, 0.19, -1.44]} facing={0.14} gesture={division ? 'signal' : 'read'} />
-        </>}
-        <hemisphereLight args={['#edcdb0', '#57433e', 0.58]} />
     </>;
 }

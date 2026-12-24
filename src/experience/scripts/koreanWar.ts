@@ -1,11 +1,20 @@
 /* Korean War interactive episode: liberation in 1945 → six realities. The
    player steers the southern side and the UN Command. */
-import type { BattleConfig, ExperienceScript } from '../types';
+import type { BattleConfig, ExperienceScript, WalkZone } from '../types';
 
 const UN_1950 = { side: 'player' as const, color: '#557971', accentColor: '#8fc8c0', helmet: 'm1' as const };
 const MARINES_1950 = { side: 'player' as const, color: '#426371', accentColor: '#99c9d3', helmet: 'm1' as const };
 const KPA = { side: 'enemy' as const, color: '#927052', accentColor: '#ba6748', helmet: 'kepi' as const };
 const PVA = { side: 'enemy' as const, color: '#8b6854', accentColor: '#c27b56', helmet: 'kepi' as const };
+
+/** On the square before KBS: boards, trees, tables, people with signs and the television sets. */
+const SQUARE: WalkZone['blocks'] = [
+    [-67.5, -36, 5.4], [-51.3, -41.4, 5.4], [-74, -6.8, 5.4], [55.8, -42.3, 5.4], [73, -34.2, 5.4], [79, -4.5, 5.4],
+    [-47, -14.4, 3], [-56, 24.8, 3], [50.4, -16.2, 3], [60.3, 23.4, 3], [-88, 49.5, 3], [90, 52, 3], [-92, -49, 3], [94, -54, 3],
+    [-23.4, 24.3, 3.6], [78, 29, 7], [-70, 40.5, 7.6], [-94, -24, 10],
+    [-19.8, -52, 1.8], [-14, -43, 1.8], [14.9, -60.3, 1.8], [21, -46.8, 1.8], [-34.6, -21.6, 1.8], [37.8, -25, 1.8], [-25, 6.8, 1.8], [30, 10.8, 1.8], [10, -24.3, 1.8], [-10.8, -19, 1.8],
+    [-35.6, 33.6, 3.4], [65, 37.8, 3], [61, 43, 3], [68, 47, 3], [57, 36, 2.4],
+];
 
 /** The Pusan Perimeter, August–September 1950. */
 const pusan: BattleConfig = {
@@ -190,7 +199,19 @@ export const koreanWarScript: ExperienceScript = {
     initialStats: { chaos: 45, freedom: 40, diplomacy: 45, strength: 30 },
     defaultEnding: 'armistice',
 
+    memories: [
+        { when: 'poster-up', text: 'One of the posters on Yeouido gave no telephone number. It said at what time a postman comes down the main street of Jongno, every day except Sunday.' },
+        { when: 'on-air', text: 'In 2015 UNESCO entered the recordings of that summer in its Memory of the World. On one of the tapes a postman and his sister hold two halves of a photograph together.' },
+        { when: 'gave-place', text: 'In 2015 UNESCO entered the recordings of that summer in its Memory of the World. On one of the tapes a postman steps aside at a door and lets an old woman go first.' },
+    ],
+
     characters: {
+        minsu: {
+            id: 'minsu', name: 'Min-su', role: 'Postman in Jongno, Seoul',
+            face: '', outfit: 'suit', hair: '#8b8780', robe: '#3c6a6a', accent: '#c9a45a', breeches: '#4a4c50',
+        },
+        grandmother: { id: 'grandmother', name: 'The old woman', role: 'Looks for the son she lost on the road south', face: '', outfit: 'suit', robe: '#eee8dc', accent: '#8fa3b0' },
+        usher: { id: 'usher', name: 'Studio usher', role: 'Calls the numbers at the doors of KBS', face: '', outfit: 'suit', robe: '#d8d2c6', accent: '#5a6472' },
         rhee: {
             id: 'rhee', name: 'Syngman Rhee', role: 'Independence leader, first President of South Korea',
             face: '/images/chapters/korea-destiny/faces/syngman-rhee.webp',
@@ -339,14 +360,27 @@ export const koreanWarScript: ExperienceScript = {
         division: {
             kind: 'cinematic',
             id: 'division',
-            environment: 'seoul-1945',
-            next: 'truman',
+            environment: 'moscow-1950',
+            next: 'crossing',
             shots: [
-                { path: [[1.3, 6.7, 15.3], [2.2, 5.6, 11.7], [0.8, 5.5, 9.5]], lookPath: [[1.4, 5.15, -4.5], [1.5, 4.75, -4.8], [-0.2, 4.04, -2.8]], duration: 14, fov: 48 },
+                { path: [[13, 9.6, 17], [7.6, 8.8, 11]], lookPath: [[-1.6, 6.8, -12], [-0.6, 7, -12]], duration: 10, fov: 50 },
+                { path: [[-1.6, 8.4, 4.4], [-0.2, 8.2, 1]], lookPath: [[0.4, 7.2, -10], [0.9, 7.1, -10]], duration: 10, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The trusteeship collapses. In 1948 there are two Koreas: the Republic of Korea under Rhee in the south, and the Democratic People\'s Republic under Kim Il-sung in the north. Each claims the whole peninsula.', hold: 4.4 },
                 { speaker: 'The Chronicle', text: 'Kim asks Stalin again and again for permission to unify Korea by force. In the spring of 1950 Stalin finally agrees, and Mao Zedong promises help if it is needed.', hold: 4 },
+            ],
+        },
+
+        crossing: {
+            kind: 'cinematic',
+            id: 'crossing',
+            environment: 'seoul-1945',
+            next: 'truman',
+            shots: [
+                { path: [[2.2, 5.6, 11.7], [0.8, 5.5, 9.5]], lookPath: [[1.5, 4.75, -4.8], [-0.2, 4.04, -2.8]], duration: 10, fov: 48 },
+            ],
+            narration: [
                 { speaker: 'The Chronicle', text: 'At four in the morning on 25 June 1950, the North Korean army crosses the 38th parallel with more than two hundred Soviet-built tanks. Seoul falls in three days.', hold: 4.2 },
             ],
         },
@@ -354,10 +388,12 @@ export const koreanWarScript: ExperienceScript = {
         truman: {
             kind: 'cinematic',
             id: 'truman',
-            environment: 'seoul-1945',
+            environment: 'washington-1950',
             next: 'pusan-intro',
             shots: [
-                { path: [[0.9, 6.8, 15], [-0.85, 5.7, 11.6]], lookPath: [[0.3, 4.72, -3.4], [-0.8, 4.2, -1.5]], duration: 12, fov: 49 },
+                { path: [[9, 9.8, 15], [5.4, 9, 8]], lookPath: [[-0.6, 6.4, -13], [0, 6.8, -15]], duration: 9, fov: 50 },
+                { path: [[-8.6, 8.8, 3.4], [-6, 8.2, 0]], lookPath: [[2.4, 6.2, -11], [1.6, 6.5, -13]], duration: 9, fov: 48 },
+                { path: [[1, 8.6, 7], [4.6, 7.8, 3.6]], lookPath: [[12.4, 6.7, -1.7], [12.8, 6.8, -1.7]], duration: 9, fov: 44 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'In Washington, President Harry Truman decides within days that the invasion must be stopped. "If we let Korea down," he says, "the Soviets will keep right on going."', hold: 4.2 },
@@ -617,10 +653,10 @@ export const koreanWarScript: ExperienceScript = {
         'nuke-choice': {
             kind: 'choice',
             id: 'nuke-choice',
-            environment: 'seoul-1945',
+            environment: 'washington-1950',
             title: "Truman’s decision",
             prompt: "MacArthur wants to strike China and has publicly challenged the president’s orders.",
-            camera: { position: [1.9, 6.8, 16.9], target: [0.3, 5.25, -2.8] },
+            camera: { position: [6.4, 9.8, 13], target: [-0.8, 7.4, -15] },
             options: [
                 {
                     id: 'nukes',
@@ -646,10 +682,11 @@ export const koreanWarScript: ExperienceScript = {
         atomic: {
             kind: 'cinematic',
             id: 'atomic',
-            environment: 'seoul-1945',
+            environment: 'washington-1950',
             next: 'ending',
             shots: [
-                { path: [[1.15, 6.7, 19.1], [0.65, 6.1, 17.5], [0.45, 6.15, 16.2]], lookPath: [[0.27, 5.64, -7.06]], duration: 12, fov: 47 },
+                { path: [[13, 13.4, 20], [8, 12, 14]], lookPath: [[-1, 5, -5], [0, 6.4, -12]], duration: 10, fov: 50 },
+                { path: [[-2, 9.4, 7], [0, 9.6, 1.6]], lookPath: [[0, 10.4, -22], [0, 10.6, -22]], duration: 10, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The first atomic bombs since Nagasaki fall on Manchuria in the spring of 1951. Stalin has had the bomb since 1949, and he is bound by treaty to defend China.', hold: 4.2 },
@@ -660,10 +697,11 @@ export const koreanWarScript: ExperienceScript = {
         'macarthur-fired': {
             kind: 'cinematic',
             id: 'macarthur-fired',
-            environment: 'seoul-1945',
+            environment: 'washington-1950',
             next: 'armistice',
             shots: [
-                { path: [[-1.6, 6.7, 16], [0.6, 6.1, 10.6]], lookPath: [[0, 4.9, -3.8], [-0.6, 4.55, -1.5]], duration: 10, fov: 50 },
+                { path: [[-7.6, 8.8, 3], [-4.4, 8.3, -2.4]], lookPath: [[-1, 6.6, -15], [-1.6, 6.9, -16]], duration: 9, fov: 44 },
+                { path: [[11, 15, 28], [4.4, 12, 9]], lookPath: [[0, 9.6, -20], [0, 10, -22.6]], duration: 11, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: "On 11 April 1951, Truman relieves MacArthur of his command. The decision costs Truman public support, but it keeps the war within Korea.", hold: 4.4 },
@@ -675,7 +713,7 @@ export const koreanWarScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'armistice',
             environment: 'panmunjom-1953',
-            next: 'ending',
+            next: 'reunion-intro',
             shots: [
                 { path: [[6, 13, 44], [4, 8.2, 23]], lookPath: [[0, 5.9, -17], [0, 4.4, -18]], duration: 6, fov: 50 },
                 { path: [[3.4, 9, 4], [1.6, 7, -4.6]], lookPath: [[0, 4.3, -17]], duration: 7, fov: 50 },
@@ -683,6 +721,160 @@ export const koreanWarScript: ExperienceScript = {
             narration: [
                 { speaker: 'The Chronicle', text: 'Panmunjom, 27 July 1953. After two years of talks, the armistice is signed in a hall built for the occasion. Kim Il-sung and Peng Dehuai countersign it later. Syngman Rhee refuses to sign at all.', hold: 4.4 },
                 { speaker: 'The Chronicle', text: 'The new line runs close to the old 38th parallel. No peace treaty is ever signed, and the two Koreas are still technically at war.', hold: 4 },
+            ],
+        },
+
+        // ── ACT V: Yeouido, the summer of 1983 ────────────────────────────
+        'reunion-intro': {
+            kind: 'cinematic',
+            id: 'reunion-intro',
+            environment: 'seoul-1983',
+            place: { title: 'Yeouido, Seoul', subtitle: 'Summer 1983' },
+            next: 'explore-yeouido',
+            cast: [{ id: 'minsu', position: [-25, 0, 32], facing: 0.55, pose: 'think' }],
+            shots: [
+                { path: [[56, 32, 66], [36, 22, 46]], lookPath: [[-6, 9, -56], [-4, 11, -70]], duration: 10, fov: 54 },
+                { path: [[3, 9.4, -16], [0, 8.8, -46]], lookPath: [[0, 13, -84], [-1, 11, -120]], duration: 10, fov: 52 },
+                { path: [[-80, 7.8, -60], [-58, 7.6, -61]], lookPath: [[-54, 6.6, -81], [-36, 6.6, -81]], duration: 10, fov: 48 },
+                { path: [[-14.6, 9, 48], [-17.4, 8.4, 43.6]], lookPath: [[-24.6, 6.9, 32], [-24.8, 7.1, 32]], duration: 9, fov: 40 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Thirty years pass, and nobody crosses the line. In every town of the South there are people who do not know whether a brother, a daughter or a mother is still alive.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'On 30 June 1983 the broadcaster KBS opens its studio to them for one evening. The programme is planned to last ninety-five minutes. It will go on for 453 hours.', hold: 4.4 },
+                { speaker: 'The Chronicle', text: 'People come from all over the country with sheets of paper. The walls around the building fill up, then the trees, and then the ground.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'You are Min-su, the postman, and your hair is grey. Your father\'s last letter came from the north with half of a photograph. Your sister Sun-i kept the other half.', hold: 4.2 },
+            ],
+        },
+
+        'explore-yeouido': {
+            kind: 'explore',
+            id: 'explore-yeouido',
+            environment: 'seoul-1983',
+            prompt: 'Write your poster and find a place for it. Then go to the studio doors, where your number will be called.',
+            camera: { position: [10, 30, 62], target: [0, 8, -50] },
+            walk: { player: 'minsu', start: [-14, 0, 38], facing: Math.PI, bounds: [-90, 90, -77.4, 58], blocks: SQUARE },
+            deeds: [{
+                id: 'poster', at: [-25.8, 3.52, 24.9], verb: 'Write', hold: 2.2,
+                carry: { thing: 'poster', to: [-42.3, 0, -76.6], verb: 'Put up', hold: 1.2 },
+                flag: 'poster-up', name: 'Woman at the wall',
+                reply: 'I read them all, one after another, until I find mine. From today I will look for yours as well.',
+            }],
+            hotspots: [
+                {
+                    id: 'wall', position: [-60, 6, -76], label: 'The Wall of Posters', icon: '📜',
+                    title: 'A Hundred Thousand Names',
+                    description: 'A name, a village, a scar above the eye. The station platform where one hand slipped out of another. More than a hundred thousand people will ask for help this summer, and over ten thousand families will find each other.',
+                },
+                {
+                    id: 'grandmother', position: [14.9, 6, -60.3], label: 'The Old Woman', icon: '🪧', speaker: 'grandmother',
+                    title: 'Four Days',
+                    description: 'I have been here for four days. My boy was six when I lost him in the crowd, on the road south. He had a burn on his left hand. He must be thirty-nine now. Would I know his face?',
+                },
+                {
+                    id: 'sets', position: [62, 6, 37], label: 'The Television Sets', icon: '📺',
+                    title: 'Two Halves of One Screen',
+                    description: '"Was there a persimmon tree behind our house?" "There was. You fell out of it." One of them stands in Seoul, the other in Busan. All over the square people are weeping for somebody they have never met.',
+                },
+                {
+                    id: 'desk', position: [16.2, 6, -75.2], label: 'The Woman with the List', icon: '☎️', speaker: 'usher',
+                    title: 'The Telephones',
+                    description: 'We thought it would be one evening. Now the telephones ring all night, and nobody wants to go home. You are the postman, sir? Do you have anything with you that your sister would know?',
+                },
+                {
+                    id: 'studio', position: [0, 6, -77], label: 'The Studio Doors', icon: '🎙️',
+                    title: 'Your Number',
+                    description: 'Your number is called. A woman has rung the studio in Busan. She says that she has half of a photograph. At the door you look round, and the old woman is still standing there with her sign.',
+                    advancesTo: 'reunion-choice',
+                },
+            ],
+        },
+
+        'reunion-choice': {
+            kind: 'choice',
+            id: 'reunion-choice',
+            environment: 'seoul-1983',
+            title: 'The last place tonight',
+            prompt: 'There is one place left on the air tonight, and it is yours. The old woman behind you has waited for four days, and nobody has called her number.',
+            cast: [{ id: 'minsu', position: [-2, 0, -70], facing: 2.6, pose: 'think' }],
+            camera: { position: [6.6, 10.4, -45], target: [-1.6, 9.4, -92] },
+            options: [
+                {
+                    id: 'on-air',
+                    label: 'Go on the Air',
+                    icon: '📷',
+                    description: 'Hold up your half of the photograph in front of the camera. You have waited for thirty-three years. The line to Busan is open now, and it may not be open tomorrow.',
+                    effects: { freedom: 3 },
+                    flags: ['on-air'],
+                    next: 'reunited',
+                },
+                {
+                    id: 'give-place',
+                    label: 'Give Her Your Place',
+                    icon: '🪑',
+                    description: 'She is close to eighty, and she has only the sign in her hands. You have a poster on the wall and good legs. Ask the usher to write her name over yours.',
+                    effects: { diplomacy: 3 },
+                    flags: ['gave-place'],
+                    next: 'given',
+                },
+            ],
+        },
+
+        reunited: {
+            kind: 'cinematic',
+            id: 'reunited',
+            environment: 'seoul-1983',
+            next: 'letter',
+            cast: [{ id: 'minsu', position: [-8.8, 2.55, -121], facing: 0.1, pose: 'idle' }],
+            shots: [
+                { path: [[4, 10.4, -102], [11, 11.4, -112]], lookPath: [[20.7, 12.4, -133], [20.7, 12.8, -133]], duration: 10, fov: 42 },
+                { path: [[-1, 10.4, -103], [-5, 10, -108]], lookPath: [[-11, 8.8, -122], [-10.4, 9.2, -121.6]], duration: 10, fov: 42 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'On the left half of the screen stands Min-su. On the right, in Busan, a woman of fifty holds up a piece of a photograph. The two torn edges fit.', hold: 4.4 },
+                { speaker: 'The Chronicle', text: '"What was the name of our dog?" she asks. That is how it goes all summer: a dog, a nickname, a well behind the house. After that nobody needs to ask any more.', hold: 4.6 },
+            ],
+        },
+
+        letter: {
+            kind: 'cinematic',
+            id: 'letter',
+            environment: 'seoul-1983',
+            next: 'ending',
+            cast: [{ id: 'minsu', position: [-25.6, 0, 16.4], facing: 1.05, pose: 'think' }],
+            shots: [
+                { path: [[-12, 9.4, 34], [-15.4, 8.4, 29]], lookPath: [[-23, 6.4, 17.6], [-23.2, 6.8, 17.6]], duration: 12, fov: 42 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Sun-i came south in the first winter of the war. Their father had stayed behind to look after the house. That night Min-su takes the letter out of his bag, and for the first time he does not read it alone.', hold: 5 },
+            ],
+        },
+
+        given: {
+            kind: 'cinematic',
+            id: 'given',
+            environment: 'seoul-1983',
+            next: 'unclaimed',
+            shots: [
+                { path: [[-1, 10.4, -103], [-4.4, 9.8, -108]], lookPath: [[-11, 8.8, -122], [-10.6, 9, -121.6]], duration: 10, fov: 42 },
+                { path: [[4, 10.4, -102], [10, 11.2, -110]], lookPath: [[20.7, 11.4, -128], [20.7, 12, -130]], duration: 10, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The old woman goes on the air in Min-su\'s place. She has one sentence for the whole country: "My son was six years old, and he had a burn on his left hand."', hold: 4.4 },
+                { speaker: 'The Chronicle', text: 'Eleven minutes later a telephone rings. A bus driver in Daegu, thirty-nine years old, is looking at his left hand and cannot speak.', hold: 4.6 },
+            ],
+        },
+
+        unclaimed: {
+            kind: 'cinematic',
+            id: 'unclaimed',
+            environment: 'seoul-1983',
+            next: 'ending',
+            cast: [{ id: 'minsu', position: [-37.6, 0, -73.6], facing: -2.5, pose: 'idle' }],
+            shots: [
+                { path: [[-24, 9.2, -56], [-28, 8.6, -61]], lookPath: [[-41, 6.4, -80], [-41.4, 6.6, -80]], duration: 12, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The woman in Busan rang only once. When they call her back, nobody answers. Min-su\'s poster stays on the wall until the rain of November, and he goes on sorting the letters for the north.', hold: 5 },
             ],
         },
 
@@ -766,6 +958,7 @@ export const koreanWarScript: ExperienceScript = {
             icon: '🕊',
             color: '#047857',
             priority: 8,
+            environment: 'seoul-1983',
             epilogue: [
                 { text: 'About three million Koreans, Chinese, Americans and others have died, most of them civilians. Seoul changed hands four times.', hold: 4 },
                 { text: 'The two Koreas go separate ways. The South, desperately poor in 1953, becomes one of the richest democracies in the world. The North becomes the most closed country on Earth, ruled by three generations of the Kim family.', hold: 4.4 },

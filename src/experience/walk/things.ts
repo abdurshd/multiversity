@@ -58,6 +58,13 @@ export function buildBasket() {
     return join(out);
 }
 
+/** A sheet of paper with a few lines on it, held by its two sides. */
+export function buildPoster() {
+    const out: BufferGeometry[] = [piece(new BoxGeometry(.46, .54, .006), '#f3eddb', [0, .27, 0]), piece(new BoxGeometry(.36, .05, .002), '#b3271e', [0, .47, .004]), piece(new BoxGeometry(.12, .15, .002), '#8f897d', [-.13, .33, .004])];
+    for (let i = 0; i < 6; i++) out.push(piece(new BoxGeometry(i < 3 ? .2 : .36 - i % 2 * .07, .016, .002), '#2a2f45', [i < 3 ? .08 : -.01, .4 - i * .055, .004]));
+    return join(out);
+}
+
 interface ThingDef {
     build: () => BufferGeometry;
     /** Where the hands hold it: half the width between them, and the place before the chest, in metres. */
@@ -72,6 +79,7 @@ interface ThingDef {
 export const THINGS: Record<ThingId, ThingDef> = {
     jar: { build: buildJar, grip: { half: .17, up: -.24, ahead: .36 }, hands: .2, roughness: .42, metalness: 0 },
     soup: { build: buildSoup, grip: { half: .24, up: -.27, ahead: .4 }, hands: .22, roughness: .32, metalness: .55, steam: true },
+    poster: { build: buildPoster, grip: { half: .24, up: -.12, ahead: .36 }, hands: .3, roughness: .95, metalness: 0 },
     module: { build: buildModule, grip: { half: .26, up: -.2, ahead: .38 }, hands: .03, roughness: .4, metalness: .4 },
     basket: { build: buildBasket, grip: { half: .22, up: -.26, ahead: .38 }, hands: .17, roughness: .8, metalness: 0 },
 };

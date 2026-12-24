@@ -103,10 +103,6 @@
         "1": {
           "text": "Kim asks Stalin again and again for permission to unify Korea by force. In the spring of 1950 Stalin finally agrees, and Mao Zedong promises help if it is needed.",
           "speaker": "The Chronicle"
-        },
-        "2": {
-          "text": "At four in the morning on 25 June 1950, the North Korean army crosses the 38th parallel with more than two hundred Soviet-built tanks. Seoul falls in three days.",
-          "speaker": "The Chronicle"
         }
       }
     },
@@ -457,6 +453,130 @@
           "speaker": "The Chronicle"
         }
       }
+    },
+    "crossing": {
+      "narration": {
+        "0": {
+          "text": "At four in the morning on 25 June 1950, the North Korean army crosses the 38th parallel with more than two hundred Soviet-built tanks. Seoul falls in three days.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "reunion-intro": {
+      "narration": {
+        "0": {
+          "text": "Thirty years pass, and nobody crosses the line. In every town of the South there are people who do not know whether a brother, a daughter or a mother is still alive.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "On 30 June 1983 the broadcaster KBS opens its studio to them for one evening. The programme is planned to last ninety-five minutes. It will go on for 453 hours.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "People come from all over the country with sheets of paper. The walls around the building fill up, then the trees, and then the ground.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "You are Min-su, the postman, and your hair is grey. Your father's last letter came from the north with half of a photograph. Your sister Sun-i kept the other half.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Yeouido, Seoul",
+        "subtitle": "Summer 1983"
+      }
+    },
+    "explore-yeouido": {
+      "prompt": "Write your poster and find a place for it. Then go to the studio doors, where your number will be called.",
+      "hotspots": {
+        "wall": {
+          "label": "The Wall of Posters",
+          "title": "A Hundred Thousand Names",
+          "description": "A name, a village, a scar above the eye. The station platform where one hand slipped out of another. More than a hundred thousand people will ask for help this summer, and over ten thousand families will find each other."
+        },
+        "grandmother": {
+          "label": "The Old Woman",
+          "title": "Four Days",
+          "description": "I have been here for four days. My boy was six when I lost him in the crowd, on the road south. He had a burn on his left hand. He must be thirty-nine now. Would I know his face?"
+        },
+        "sets": {
+          "label": "The Television Sets",
+          "title": "Two Halves of One Screen",
+          "description": "\"Was there a persimmon tree behind our house?\" \"There was. You fell out of it.\" One of them stands in Seoul, the other in Busan. All over the square people are weeping for somebody they have never met."
+        },
+        "desk": {
+          "label": "The Woman with the List",
+          "title": "The Telephones",
+          "description": "We thought it would be one evening. Now the telephones ring all night, and nobody wants to go home. You are the postman, sir? Do you have anything with you that your sister would know?"
+        },
+        "studio": {
+          "label": "The Studio Doors",
+          "title": "Your Number",
+          "description": "Your number is called. A woman has rung the studio in Busan. She says that she has half of a photograph. At the door you look round, and the old woman is still standing there with her sign."
+        }
+      },
+      "deeds": {
+        "poster": {
+          "verb": "Write",
+          "reply": "I read them all, one after another, until I find mine. From today I will look for yours as well.",
+          "name": "Woman at the wall",
+          "give": "Put up"
+        }
+      }
+    },
+    "reunion-choice": {
+      "title": "The last place tonight",
+      "prompt": "There is one place left on the air tonight, and it is yours. The old woman behind you has waited for four days, and nobody has called her number.",
+      "options": {
+        "on-air": {
+          "label": "Go on the Air",
+          "description": "Hold up your half of the photograph in front of the camera. You have waited for thirty-three years. The line to Busan is open now, and it may not be open tomorrow."
+        },
+        "give-place": {
+          "label": "Give Her Your Place",
+          "description": "She is close to eighty, and she has only the sign in her hands. You have a poster on the wall and good legs. Ask the usher to write her name over yours."
+        }
+      }
+    },
+    "reunited": {
+      "narration": {
+        "0": {
+          "text": "On the left half of the screen stands Min-su. On the right, in Busan, a woman of fifty holds up a piece of a photograph. The two torn edges fit.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "\"What was the name of our dog?\" she asks. That is how it goes all summer: a dog, a nickname, a well behind the house. After that nobody needs to ask any more.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "letter": {
+      "narration": {
+        "0": {
+          "text": "Sun-i came south in the first winter of the war. Their father had stayed behind to look after the house. That night Min-su takes the letter out of his bag, and for the first time he does not read it alone.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "given": {
+      "narration": {
+        "0": {
+          "text": "The old woman goes on the air in Min-su's place. She has one sentence for the whole country: \"My son was six years old, and he had a burn on his left hand.\"",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Eleven minutes later a telephone rings. A bus driver in Daegu, thirty-nine years old, is looking at his left hand and cannot speak.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "unclaimed": {
+      "narration": {
+        "0": {
+          "text": "The woman in Busan rang only once. When they call her back, nobody answers. Min-su's poster stays on the wall until the rain of November, and he goes on sorting the letters for the north.",
+          "speaker": "The Chronicle"
+        }
+      }
     }
   },
   "characters": {
@@ -479,6 +599,18 @@
     "peng": {
       "name": "Peng Dehuai",
       "role": "Commander of the Chinese People's Volunteers"
+    },
+    "minsu": {
+      "name": "Min-su",
+      "role": "Postman in Jongno, Seoul"
+    },
+    "grandmother": {
+      "name": "The old woman",
+      "role": "Looks for the son she lost on the road south"
+    },
+    "usher": {
+      "name": "Studio usher",
+      "role": "Calls the numbers at the doors of KBS"
     }
   },
   "title": "The 38th Parallel",
@@ -602,7 +734,9 @@
       "halt": "Map · A halt would leave families divided.",
       "attack": "Min-su · Another winter away from home?",
       "nukes": "Census · Whole cities lie at risk.",
-      "fire-macarthur": "Min-su · A new commander could reopen talks."
+      "fire-macarthur": "Min-su · A new commander could reopen talks.",
+      "on-air": "Photograph · One edge is torn.",
+      "give-place": "List · Her number is four days old."
     },
     "news": {
       "inchon": "A boat brings the first mailbag back to Incheon.",
@@ -610,7 +744,20 @@
       "halt": "Min-su sorts the letters by which roads are still open.",
       "attack": "The northern bags go out again. The return shelf stays empty.",
       "nukes": "Delivery stops. Min-su carries the address book home.",
-      "fire-macarthur": "The post office takes names for a family inquiry service."
+      "fire-macarthur": "The post office takes names for a family inquiry service.",
+      "on-air": "The post office in Jongno has a television set on the counter today. Nobody comes for stamps.",
+      "give-place": "In Daegu a bus stands at its stop with the doors open. The driver has gone to the telephone."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "One of the posters on Yeouido gave no telephone number. It said at what time a postman comes down the main street of Jongno, every day except Sunday."
+    },
+    "1": {
+      "text": "In 2015 UNESCO entered the recordings of that summer in its Memory of the World. On one of the tapes a postman and his sister hold two halves of a photograph together."
+    },
+    "2": {
+      "text": "In 2015 UNESCO entered the recordings of that summer in its Memory of the World. On one of the tapes a postman steps aside at a door and lets an old woman go first."
     }
   }
 }
