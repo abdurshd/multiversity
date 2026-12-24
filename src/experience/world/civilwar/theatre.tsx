@@ -68,7 +68,7 @@ function audience(laughing: boolean, seed: number): Member[] {
         });
     };
     for (const { at, turn = 0 } of STALLS) if (random() < .74) sit(at, turn);
-    for (const y of TIERS) for (let i = 0; i < 26; i++) if (random() < .85) { const p = rim(.03 + i / 25 * .94, -.62); sit([p.x, y, p.z], Math.atan2(-p.x * .7, -9 - p.z)); }
+    for (const y of TIERS) for (let i = 0; i < 26; i++) if (random() < .85) { const p = rim(.03 + i / 25 * .94, .72); sit([p.x, y, p.z], Math.atan2(-p.x * .7, -9 - p.z)); }
     return out;
 }
 
