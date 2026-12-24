@@ -13,6 +13,7 @@ import { DeedPlaces, Thing } from './DeedScene';
 import { THINGS } from './things';
 import type { Grip } from '../people/arms';
 import type { CharacterDef, ExploreBeat, FieldPoint } from '../types';
+import { lensRoom } from '../look/foliage';
 import { HeroCharacter, type FigureMotion } from '../world/HeroCharacter';
 import { useWalkHud, walker, walkTo } from './walkState';
 
@@ -58,6 +59,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         emptyHands();
         walker.active = true;
         walker.metre = metre;
+        lensRoom.value = metre * 2.2;
         walker.heading = heading.current;
         walker.pace = 0;
         gait.current = { speed: 0, lean: 0, tilt: 0, stride: 0 };
@@ -83,6 +85,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         return () => {
             useWalkHud.setState({ ready: false, nearId: null });
             walker.active = false;
+            lensRoom.value = 0;
             walker.goal = null;
             emptyHands();
             window.removeEventListener('keydown', down);

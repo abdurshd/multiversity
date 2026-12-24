@@ -92,7 +92,7 @@ function muster(config: BattleConfig, sim: BattleState, compact: boolean) {
     return { men, horses, posts };
 }
 
-const MOVES: ClipName[] = ['breathe', 'aim', 'fire', 'reload', 'march', 'charge', 'run', 'thrust', 'draw', 'crouch', 'fall', 'fall2', 'cheer'];
+const MOVES: ClipName[] = ['breathe', 'aim', 'fire', 'reload', 'march', 'charge', 'run', 'thrust', 'draw', 'crouch', 'fall', 'fall2', 'cheer', 'slash'];
 const RIDES: ClipName[] = ['ride', 'ride-charge'];
 const GAITS: ClipName[] = ['walk', 'run'];
 /** The riders' crowd moves the horses. */
@@ -203,7 +203,10 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                     else clip = !modern && c < 3.4 ? 'reload' : 'aim';
                 }
             } else if (sim.outcome && u.state === 'hold') {
-                clip = luck < .72 ? 'cheer' : 'breathe'; rate = .85 + luck * .4;
+                // arms and weapons go up, some leap, and the ranks loosen: it has to read from high above
+                clip = luck < .4 ? 'slash' : luck < .86 ? 'cheer' : 'breathe'; rate = clip === 'slash' ? .5 + luck * .4 : .85 + luck * .4;
+                l.y += Math.max(0, Math.sin((now + luck * 9) * (4.6 + luck * 2)) - .35) * (luck < .86 && (luck * 10) % 1 < .6 ? .55 : 0) * FIELD_METRE;
+                l.facing += Math.sin(luck * 40) * .035 * Math.max(0, 1 - Math.abs(Math.sin(u.heading - l.facing)) * 1.1);
             } else if (u.state === 'hold' && t > 0) {
                 clip = post.type === 'archer' && modern ? 'crouch' : firearms ? modern && luck < .45 ? 'crouch' : 'aim' : 'breathe';
             } else if (post.type === 'archer' && modern && u.state === 'hold') clip = 'crouch';
