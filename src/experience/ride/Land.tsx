@@ -15,7 +15,7 @@ export interface Soil {
     roughness: number;
 }
 
-const ROW = 2, CHUNK = 50, BEFORE = 140, AFTER = 400;
+const ROW = 2, CHUNK = 90, BEFORE = 140, AFTER = 400;
 const side = [0, .8, 1.6, 2.4, 3.2, 4, 4.8, 5.6, 6.5, 7.6, 9, 11, 13.5, 16.5, 20, 25, 31, 38, 47, 58, 72, 90, 112, 140, 176, 222, 280, 352, 440, 560];
 const COLUMNS = [...side.slice(1).reverse().map(v => -v), ...side];
 

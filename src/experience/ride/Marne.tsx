@@ -18,7 +18,7 @@ import { Land, type Soil } from './Land';
 import { buildBarrier, buildChurch, buildFallen, buildFlame, buildKit, buildLantern, buildMilestone, buildStook, buildTail, buildTelegraph } from './marneKit';
 import { Ridge } from './Ridge';
 import { useRun, type Run } from './run';
-import { Movers, Scatter, type Pose, type Spot } from './Scatter';
+import { Movers, Scatter, Stage, type Pose, type Spot } from './Scatter';
 import { buildGrass } from './steppeKit';
 import { dice, smooth, type Track } from './track';
 import { Headlamps, Vehicle, type Axle } from './Vehicle';
@@ -265,7 +265,7 @@ export function Marne() {
         <Avenue />
         <Column />
         <Walkers />
-        <Goal />
+        <Stage from={track.long - 300}><Goal /></Stage>
         <Cab />
         <Trail step={.62} sides={TYRES} size={TREADS} colour="#15130f" dense={.3} count={300} back={1.7} />
         <Drift count={240} colour="#8fa0bd" size={.022} wind={AIR} dense={.4} />

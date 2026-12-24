@@ -13,7 +13,7 @@ import { Land, type Soil } from './Land';
 import { Rider } from './Rider';
 import { Ridge } from './Ridge';
 import { useRun, type Run } from './run';
-import { Movers, Scatter, type Spot } from './Scatter';
+import { Movers, Scatter, Stage, type Spot } from './Scatter';
 import { buildBalbal, buildBoulder, buildBrokenCart, buildDrift, buildFloes, buildGrass, buildGreatYurt, buildLoad, buildMarker, buildOtrar, buildPlainYurt, buildReeds, buildSacks, buildSaxaul, buildScrub, buildThinIce } from './steppeKit';
 import { dice, smooth, type Track } from './track';
 
@@ -94,7 +94,7 @@ function Hazards() {
         <Scatter build={buildDrift} spots={fixed.drifts} roughness={.7} />
         <Scatter build={buildBrokenCart} spots={fixed.cart} />
         <Scatter build={buildSacks} spots={fixed.sacks} />
-        <Scatter build={buildThinIce} spots={fixed.ice} roughness={.42} shadow={false} />
+        <Scatter build={buildThinIce} spots={fixed.ice} roughness={.95} shadow={false} />
         <Movers build={buildFloes} count={thin.length} grain="none" roughness={.25} pose={(i, p) => {
             if (!run.going.struck.has(thin[i].id)) return false;
             const spot = fixed.ice[i];
@@ -221,7 +221,7 @@ export function Steppe() {
         <Hazards />
         <Caravan />
         <Wolves />
-        <Goal />
+        <Stage from={track.long - 300}><Goal /></Stage>
         <Rider />
         <Trail step={1.35} sides={FEET} size={HOOVES} colour="#5f7390" dense={.75} back={.3} />
         <Drift count={900} colour="#ffffff" size={.075} wind={SNOW} />

@@ -1,7 +1,7 @@
 /* Scenery by the thousand: only the stretch around the rider is sent to the graphics card, in one draw call for each kind. */
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Color, DoubleSide, DynamicDrawUsage, FrontSide, InstancedBufferAttribute, InstancedMesh, Matrix4, MeshStandardMaterial, Object3D, type BufferGeometry } from 'three';
+import { Color, DoubleSide, DynamicDrawUsage, FrontSide, InstancedBufferAttribute, InstancedMesh, Matrix4, MeshStandardMaterial, Object3D, type BufferGeometry, type Group } from 'three';
 import { sway } from '../look/foliage';
 import { useRun } from './run';
 
@@ -109,4 +109,11 @@ export function Movers({ build, count, pose, roughness = .6, metalness = .2, glo
         mesh.instanceMatrix.needsUpdate = true;
     });
     return <primitive object={mesh} />;
+}
+
+/** A place along the road that is only drawn while the rider is between two points. */
+export function Stage({ from = -Infinity, to = Infinity, children }: { from?: number; to?: number; children: ReactNode }) {
+    const { going } = useRun(), group = useRef<Group>(null);
+    useFrame(() => { if (group.current) group.current.visible = going.z > from && going.z < to; });
+    return <group ref={group}>{children}</group>;
 }

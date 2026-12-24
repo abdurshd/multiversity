@@ -14,7 +14,7 @@ import { place } from './drive';
 import { Land, type Soil } from './Land';
 import { Ridge } from './Ridge';
 import { useRun, type Run } from './run';
-import { Movers, Scatter, type Spot } from './Scatter';
+import { Movers, Scatter, Stage, type Spot } from './Scatter';
 import { dice, smooth, type Track } from './track';
 import { Headlamps, Vehicle, type Axle } from './Vehicle';
 
@@ -251,7 +251,7 @@ export function Mars() {
         <Scatter build={buildBollardLight} spots={land.lights} ahead={260} behind={10} glow={3.4} shadow={false} />
         <Hazards />
         <Devils />
-        <Goal />
+        <Stage from={track.long - 420}><Goal /></Stage>
         <Rover />
         <mesh geometry={moon} position={[-420, 330, 900]} scale={9}><meshBasicMaterial color="#e0b698" fog={false} /></mesh>
         <Trail step={.7} sides={TYRES} size={TREADS} colour="#3d1c10" dense={.42} count={320} back={1.75} />
