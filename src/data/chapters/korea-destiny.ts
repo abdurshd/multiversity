@@ -41,7 +41,7 @@ const neutralKoreaTimeline: Timeline = {
     probability: 10,
     color: '#3B82F6',
     icon: '🛡️',
-    image: '/images/chapters/korea-destiny/timeline_1.png',
+    image: '/images/chapters/korea-destiny/timeline_1.webp',
     keyEvents: [
         {
             id: 'unified-election',
@@ -85,7 +85,7 @@ const redKoreaTimeline: Timeline = {
     probability: 20,
     color: '#DC2626',
     icon: '⭐',
-    image: '/images/chapters/korea-destiny/timeline_2.png',
+    image: '/images/chapters/korea-destiny/timeline_2.webp',
     keyEvents: [
         {
             id: 'fall-of-pusan',
@@ -129,7 +129,7 @@ const blueKoreaTimeline: Timeline = {
     probability: 15,
     color: '#2563EB',
     icon: '🏙️',
-    image: '/images/chapters/korea-destiny/timeline_3.png',
+    image: '/images/chapters/korea-destiny/timeline_3.webp',
     keyEvents: [
         {
             id: 'yalu-victory',
@@ -338,7 +338,7 @@ export const koreaDestinyChapter: Chapter = {
         blueKoreaTimeline,
     ],
     interactiveScenarios,
-    mainImage: '/images/chapters/korea-destiny/main.png',
+    mainImage: '/images/chapters/korea-destiny/main.webp',
     icon: '🇰🇷',
     backgroundColor: 'from-blue-900 to-red-900'
 };

@@ -102,6 +102,6 @@ export function Concorde1914() {
         <Crowd members={guards} metre={METRE} />
         <Flag position={[17, 0, 15]} kind="german-empire" height={15} size={1.5} />
         <Flag position={[-19, 0, -14]} kind="german-empire" height={15} size={1.5} />
-        <hemisphereLight args={['#d8dde2', '#8a7c66', .15]} />
+        <hemisphereLight args={['#d8dde2', '#8a7c66', .24]} />
     </group>;
 }

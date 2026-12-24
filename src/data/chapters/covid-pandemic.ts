@@ -36,7 +36,7 @@ const totalContainmentTimeline: Timeline = {
     probability: 5,
     color: '#10B981',
     icon: '🛡️',
-    image: '/images/chapters/covid-pandemic/timeline_1.png',
+    image: '/images/chapters/covid-pandemic/timeline_1.webp',
     keyEvents: [
         {
             id: 'virus-crushed',
@@ -80,7 +80,7 @@ const blackDeathVariantTimeline: Timeline = {
     probability: 10,
     color: '#18181B',
     icon: '☠️',
-    image: '/images/chapters/covid-pandemic/timeline_2.png',
+    image: '/images/chapters/covid-pandemic/timeline_2.webp',
     keyEvents: [
         {
             id: 'societal-breakdown',
@@ -124,7 +124,7 @@ const openSourceTimeline: Timeline = {
     probability: 20,
     color: '#3B82F6',
     icon: '💉',
-    image: '/images/chapters/covid-pandemic/timeline_3.png',
+    image: '/images/chapters/covid-pandemic/timeline_3.webp',
     keyEvents: [
         {
             id: 'global-immunity',
@@ -255,7 +255,7 @@ export const covidPandemicChapter: Chapter = {
         openSourceTimeline,
     ],
     interactiveScenarios,
-    mainImage: '/images/chapters/covid-pandemic/main.png',
+    mainImage: '/images/chapters/covid-pandemic/main.webp',
     icon: '🦠',
     backgroundColor: 'from-green-900 to-gray-900'
 };

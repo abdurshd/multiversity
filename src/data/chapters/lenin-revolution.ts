@@ -49,7 +49,7 @@ const menshevikVictoryTimeline: Timeline = {
   probability: 35,
   color: '#3B82F6',
   icon: '🗳️',
-  image: '/images/chapters/lenin-revolution/timeline_1.png',
+  image: '/images/chapters/lenin-revolution/timeline_1.webp',
   keyEvents: [
     {
       id: 'constituent-assembly',
@@ -103,7 +103,7 @@ const trotskyVictoryTimeline: Timeline = {
   probability: 30,
   color: '#DC2626',
   icon: '🌍',
-  image: '/images/chapters/lenin-revolution/timeline_3.png',
+  image: '/images/chapters/lenin-revolution/timeline_3.webp',
   keyEvents: [
     {
       id: 'red-army-march',
@@ -299,7 +299,7 @@ export const leninRevolutionChapter: Chapter = {
     trotskyVictoryTimeline,
   ],
   interactiveScenarios,
-  mainImage: '/images/chapters/lenin-revolution/main.png',
+  mainImage: '/images/chapters/lenin-revolution/main.webp',
   icon: '⭐',
   backgroundColor: 'from-red-600 to-yellow-600'
 };

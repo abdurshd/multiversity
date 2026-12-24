@@ -30,7 +30,7 @@ function GuidedStart({close}:{close:()=>void}){
     const primary="min-h-12 inline-flex items-center justify-center rounded-xl bg-amber-300 text-slate-950 font-bold px-5 py-2 text-center";
     return <SiteDialog title={t('guide.help')} onClose={close}>
         <div className="relative aspect-[2/1] overflow-hidden rounded-xl bg-cover bg-center" aria-hidden="true"
-            style={{backgroundImage:'url(/images/chapters/timur-legacy/main.png)'}}>
+            style={{backgroundImage:'url(/images/chapters/timur-legacy/main.webp)'}}>
             {webgl && <MiniatureBoundary><Suspense fallback={null}><TourModel step={step}/></Suspense></MiniatureBoundary>}
             <span className="absolute left-2 top-2 rounded-lg bg-slate-950/85 px-3 py-1 text-sm text-amber-200">{step+1} / 3</span>
         </div>

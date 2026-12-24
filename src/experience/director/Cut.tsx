@@ -101,7 +101,7 @@ export function CutDirector() {
                 state.dark = Math.min(1, state.dark + dt * 3.4);
                 dark.style.opacity = state.dark.toFixed(3);
             }
-            if (state.calm < 3 && state.age < PATIENCE) return;
+            if (!cut.warm || state.calm < 3 && state.age < PATIENCE) return;
             state.opening = true;
             cut.closed = false;
         }

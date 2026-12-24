@@ -50,7 +50,7 @@ const lincolnSurvivesTimeline: Timeline = {
   probability: 25,
   color: '#10B981',
   icon: '🎩',
-  image: '/images/chapters/lincoln-era/timeline_1.png',
+  image: '/images/chapters/lincoln-era/timeline_1.webp',
   keyEvents: [
     {
       id: 'gentle-reconstruction',
@@ -94,7 +94,7 @@ const peacefulAbolitionTimeline: Timeline = {
   probability: 10,
   color: '#3B82F6',
   icon: '🕊️',
-  image: '/images/chapters/lincoln-era/timeline_2.png',
+  image: '/images/chapters/lincoln-era/timeline_2.webp',
   keyEvents: [
     {
       id: 'buyout',
@@ -138,7 +138,7 @@ const confederacyWinsTimeline: Timeline = {
   probability: 20,
   color: '#6B7280',
   icon: '🏴',
-  image: '/images/chapters/lincoln-era/timeline_3.png',
+  image: '/images/chapters/lincoln-era/timeline_3.webp',
   keyEvents: [
     {
       id: 'gettysburg-win',
@@ -318,7 +318,7 @@ export const lincolnEraChapter: Chapter = {
     confederacyWinsTimeline,
   ],
   interactiveScenarios,
-  mainImage: '/images/chapters/lincoln-era/main.png',
+  mainImage: '/images/chapters/lincoln-era/main.webp',
   icon: '🎩',
   backgroundColor: 'from-blue-900 to-gray-700'
 };

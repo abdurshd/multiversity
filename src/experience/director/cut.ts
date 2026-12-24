@@ -15,6 +15,8 @@ export const cut = {
     closed: false,
     /** The scene is mounted; false while one of its parts is still being fetched. */
     shown: false,
+    /** The card knows every material of this scene: it can be shown without a halt. */
+    warm: true,
     /** Figures and textures on their way. */
     loading: 0,
     /** The camera goes to the next shot at once instead of gliding there. */

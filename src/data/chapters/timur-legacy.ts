@@ -39,7 +39,7 @@ const immortalEmirTimeline: Timeline = {
     probability: 20,
     color: '#DC2626',
     icon: '🐉',
-    image: '/images/chapters/timur-legacy/timeline_1.png',
+    image: '/images/chapters/timur-legacy/timeline_1.webp',
     keyEvents: [
         {
             id: 'survival-1405',
@@ -102,7 +102,7 @@ const unifiedSuccessionTimeline: Timeline = {
     probability: 30,
     color: '#2563EB',
     icon: '⚖️',
-    image: '/images/chapters/timur-legacy/timeline_2.png',
+    image: '/images/chapters/timur-legacy/timeline_2.webp',
     keyEvents: [
         {
             id: 'council-of-samarkand-1404',
@@ -155,7 +155,7 @@ const westernCampaignTimeline: Timeline = {
     probability: 15,
     color: '#7C3AED',
     icon: '🏰',
-    image: '/images/chapters/timur-legacy/timeline_3.png',
+    image: '/images/chapters/timur-legacy/timeline_3.webp',
     keyEvents: [
         {
             id: 'invasion-of-europe-1403',
@@ -437,7 +437,7 @@ export const timurLegacyChapter: Chapter = {
         unifiedSuccessionTimeline,
         westernCampaignTimeline
     ],
-    mainImage: '/images/chapters/timur-legacy/main.png',
+    mainImage: '/images/chapters/timur-legacy/main.webp',
     icon: '🗡️',
     backgroundColor: 'from-red-900 to-red-950',
     interactiveScenarios

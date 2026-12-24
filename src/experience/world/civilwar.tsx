@@ -407,7 +407,7 @@ export function Springfield() {
     const depotLabel = labels.find(hotspot => hotspot.id === 'train')?.label ?? 'Great Western Depot';
     return (
         <group>
-            <Mood top="#111b40" horizon="#6d6488" sun="#ffb98a" />
+            <Mood top="#14264a" horizon="#77788f" sun="#bccae4" />
             <GroundDetail width={20} length={160} position={[0, 0.04, -20]} tone="#8b7d6c" />
             <GroundDetail width={220} length={15} position={[0, 0.046, 18]} tone="#877866" />
             <ElectionNight />
@@ -604,7 +604,9 @@ export function CharlestonHarbor() {
     });
     return (
         <group>
-            <Mood top="#26365c" horizon="#d08a68" sun="#ffb07a" />
+            {evacuation ? <Mood top="#5a6f86" horizon="#c4bfb2" sun="#f2e6d0" cover={.62} clouds="bank" film="grey" />
+                : shelling ? <Mood top="#26365c" horizon="#d08a68" sun="#ffb07a" film="fire" />
+                    : <Mood top="#3f6390" horizon="#e6b793" sun="#ffd3a0" cover={.3} clouds="streaks" />}
             <Sea color="#37545f" y={0.17} z={0} size={900} calm />
             <Blocks pieces={foam} shadows={false} />
             <FortSumter evacuating={evacuation} shelling={shelling} />

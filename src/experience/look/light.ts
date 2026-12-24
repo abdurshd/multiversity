@@ -71,7 +71,7 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     'washington-1861': { top: '#4a86c0', horizon: '#dde2da', cover: .4, clouds: 'puffs', key: 1.1, air: .84, film: 'sepia' },
     'charleston-harbor': { cover: .3, high: .7, clouds: 'bank', haze: .0016, film: 'dusk' },
     antietam: { top: '#5c8cb4', horizon: '#e6d8ae', sun: '#ffdca0', at: [84, 34, -42], cover: .24, clouds: 'bank', haze: .002, film: 'sepia' },
-    gettysburg: { top: '#4a86bc', horizon: '#dfddc6', sun: '#fff0cc', cover: .46, clouds: 'towers', key: 1.16, haze: .0015, film: 'summer' },
+    gettysburg: { top: '#4a86bc', horizon: '#dfddc6', sun: '#fff0cc', cover: .36, clouds: 'towers', key: 1.16, haze: .0015, film: 'summer' },
     'fords-theatre': { film: 'candle' },
     // ── The Great War
     'sarajevo-1914': { top: '#2f75b8', horizon: '#dfe1cf', cover: .16, clouds: 'puffs', key: 1.16, air: .8, film: 'summer' },

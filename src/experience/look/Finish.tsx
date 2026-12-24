@@ -62,15 +62,17 @@ function Lens() {
 
 /** The film a place is seen on. */
 function useFilm(environment: EnvironmentId, fighting: boolean) {
+    // the taxis to the Marne drive by night through a country that is otherwise seen in the sun
+    const dark = useExperience(s => { const beat = s.script?.beats[s.beatId]; return beat?.kind === 'ride' && beat.course === 'marne'; });
     const mood = useSkyMood(s => s.mood);
     const open = useRef(1);
     const [expose, film] = useMemo(() => [new Expose(), new Film()] as const, []);
     useEffect(() => () => { expose.dispose(); film.dispose(); }, [expose, film]);
     useLayoutEffect(() => {
-        const grade = filmOf(mood?.film ?? (mood?.night ? 'night' : lightOf(environment).film ?? 'clear'));
+        const grade = filmOf(mood?.film ?? (mood?.night || dark ? 'night' : lightOf(environment).film ?? 'clear'));
         film.load(fighting ? { ...grade, contrast: (grade.contrast ?? .1) + .04 } : grade);
         open.current = grade.expose ?? 1;
-    }, [film, environment, mood, fighting]);
+    }, [film, environment, mood, fighting, dark]);
     useFrame((_, delta) => {
         flash.power *= Math.exp(-Math.min(delta, .1) * 1.7);
         (expose.uniforms.get('power') as Uniform<number>).value = open.current * (1 + flash.power);

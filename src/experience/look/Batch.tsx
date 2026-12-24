@@ -109,7 +109,7 @@ function join(parts: Part[], keep: boolean) {
 export function Batch() {
     const scene = useThree(s => s.scene);
     const home = useMemo(() => { const g = new Group(); g.matrixAutoUpdate = false; g.name = 'still'; return g; }, []);
-    const state = useMemo(() => ({ sheaves: [] as Sheaf[], seen: new WeakMap<Mesh, Matrix4>(), lively: new WeakMap<Mesh, number>(), wait: .15 }), []);
+    const state = useMemo(() => ({ sheaves: [] as Sheaf[], seen: new WeakMap<Mesh, Matrix4>(), lively: new WeakMap<Mesh, number>(), wait: .05 }), []);
 
     useEffect(() => { if (import.meta.env.DEV) Object.assign(window, { stage: { scene, state } }); }, [scene, state]);
     useEffect(() => () => {
@@ -148,7 +148,7 @@ export function Batch() {
 
         state.wait -= Math.min(delta, .1);
         if (state.wait > 0 || !cut.shown) return;
-        state.wait = cut.closed ? .12 : .7;
+        state.wait = cut.closed || !cut.warm ? .1 : .7;
         const heaps = new Map<string, Part[]>();
         scene.traverseVisible(o => {
             if (!plain(o) || (state.lively.get(o) ?? 0) > 2 || handled(o)) return;

@@ -23,4 +23,4 @@ export const MOMENTS: Moment[] = [
     { id: 'covid-pandemic', year: 2020 },
     { id: 'ai-revolution', year: 2032 },
     { id: 'future-earth', year: 2100 },
-].map(({ id, year }) => ({ id, year, translationKey: id.replace(/-/g, '_'), image: `/images/chapters/${id}/main.png` }));
+].map(({ id, year }) => ({ id, year, translationKey: id.replace(/-/g, '_'), image: `/images/chapters/${id}/main.webp` }));

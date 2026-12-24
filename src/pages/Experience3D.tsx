@@ -19,6 +19,7 @@ import { Arrived, CutDirector, CutSheet } from '../experience/director/Cut';
 import { cut } from '../experience/director/cut';
 import { ExperienceOverlay } from '../experience/ui/Overlay';
 import { Batch } from '../experience/look/Batch';
+import { Draw, Warm } from '../experience/look/Warm';
 import { Finish } from '../experience/look/Finish';
 import { pickTier, useTier, type Tier } from '../experience/look/tier';
 import { installSurfaces } from '../experience/look/surfaces';
@@ -64,9 +65,9 @@ function SceneHealth({ limit, onReady, onSlow }: {
         const current = limits.current;
         // the curtain rises when the first people have arrived, or after a few seconds without them
         if (current.calm < 3) {
-            current.calm = cut.loading ? 0 : current.calm + 1;
+            current.calm = cut.loading || !cut.warm ? 0 : current.calm + 1;
             current.waited += Math.min(delta, .5);
-            if (current.waited > 4) current.calm = 3;
+            if (current.waited > 4 && cut.warm) current.calm = 3;
             if (current.calm === 3) onReady();
         }
         current.frames++;
@@ -102,8 +103,9 @@ function SceneContent({ quality, ready }: { quality: Tier; ready: boolean }) {
             <CameraDirector ready={ready} />
             </>}
             <Batch />
+            <Warm composed={quality !== 'low'} />
             {/* Contact shadows, bloom only on fire and lights, filmic tone mapping, the film stock of the period, SMAA. */}
-            {quality !== 'low' && <Finish ultra={quality === 'ultra'} environment={environment} fighting={!!battle} edge={battle ? .3 : .38} />}
+            {quality === 'low' ? <Draw /> : <Finish ultra={quality === 'ultra'} environment={environment} fighting={!!battle} edge={battle ? .3 : .38} />}
         </>
     );
 }
@@ -264,7 +266,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
         <div data-phase={phase} lang={i18n.resolvedLanguage ?? i18n.language}
             className={`mv-experience fixed inset-0 z-[60] bg-slate-950 ${CUSTOM_UI_EPISODES.has(script.chapterId) ? '' : 'chronicle-experience'} ${script.chapterId === 'timur-legacy' ? 'timur-experience' : script.chapterId === 'russian-empire' ? 'russia-experience' : ''}`}>
             <div className="mv-cover" data-lifted={showCanvas && sceneReady} aria-hidden="true" style={{
-                backgroundImage: `linear-gradient(180deg, #111a2333, #111a23e6), url("/images/chapters/${script.chapterId}/main.png")`,
+                backgroundImage: `linear-gradient(180deg, #111a2333, #111a23e6), url("/images/chapters/${script.chapterId}/main.webp")`,
             }} />
             {world}
             <CutSheet />
@@ -320,7 +322,7 @@ export default function Experience3D() {
 
     if (wanted && (previewStage===1 || previewStage===2 || previewStage===3)) {
         return <div className="mv-experience fixed inset-0 z-[60] bg-slate-950">
-            <div className="mv-cover" style={{backgroundImage:'url(/images/chapters/'+wanted+'/main.png)'}}/>
+            <div className="mv-cover" style={{backgroundImage:'url(/images/chapters/'+wanted+'/main.webp)'}}/>
             <EpisodeLoading id={wanted} stage={previewStage===1?0:previewStage===2?1:2}/>
             <Link className="experience-exit absolute left-4 top-4 z-50 min-h-11 rounded-full bg-slate-950/90 p-3 text-white"
                 to={'/chapters/'+wanted}>{t('page.exit')}</Link>
@@ -339,7 +341,7 @@ export default function Experience3D() {
         return <div className="fixed inset-0 z-[60] bg-slate-950">
             <EpisodeLoading id={wanted} stage={1}/>
             <div className="mv-cover" style={{
-                backgroundImage: `linear-gradient(180deg, #111a2366, #111a23e6), url("/images/chapters/${wanted}/main.png")`,
+                backgroundImage: `linear-gradient(180deg, #111a2366, #111a23e6), url("/images/chapters/${wanted}/main.webp")`,
             }} />
         </div>;
     }

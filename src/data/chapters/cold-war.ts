@@ -50,7 +50,7 @@ const nuclearWarTimeline: Timeline = {
   probability: 15,
   color: '#FF0000',
   icon: '☢️',
-  image: '/images/chapters/cold-war/timeline_1.png',
+  image: '/images/chapters/cold-war/timeline_1.webp',
   keyEvents: [
     {
       id: 'the-exchange',
@@ -104,7 +104,7 @@ const sovietVictoryTimeline: Timeline = {
   probability: 20,
   color: '#DC2626',
   icon: '🚩',
-  image: '/images/chapters/cold-war/timeline_2.png',
+  image: '/images/chapters/cold-war/timeline_2.webp',
   keyEvents: [
     {
       id: 'red-mars',
@@ -158,7 +158,7 @@ const peacefulCoexistenceTimeline: Timeline = {
   probability: 30,
   color: '#10B981',
   icon: '🕊️',
-  image: '/images/chapters/cold-war/timeline_3.png',
+  image: '/images/chapters/cold-war/timeline_3.webp',
   keyEvents: [
     {
       id: 'joint-moon',
@@ -303,7 +303,7 @@ export const coldWarChapter: Chapter = {
     peacefulCoexistenceTimeline,
   ],
   interactiveScenarios,
-  mainImage: '/images/chapters/cold-war/main.png',
+  mainImage: '/images/chapters/cold-war/main.webp',
   icon: '❄️',
   backgroundColor: 'from-blue-900 to-red-800'
 };

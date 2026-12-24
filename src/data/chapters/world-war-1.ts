@@ -41,7 +41,7 @@ const longPeaceTimeline: Timeline = {
   probability: 10,
   color: '#10B981',
   icon: '🕊️',
-  image: '/images/chapters/world-war-1/timeline_1.png',
+  image: '/images/chapters/world-war-1/timeline_1.webp',
   keyEvents: [
     {
       id: 'federal-austria',
@@ -85,7 +85,7 @@ const germanVictoryTimeline: Timeline = {
   probability: 20,
   color: '#1F2937',
   icon: '🇩🇪',
-  image: '/images/chapters/world-war-1/timeline_2.png',
+  image: '/images/chapters/world-war-1/timeline_2.webp',
   keyEvents: [
     {
       id: 'fall-of-paris',
@@ -129,7 +129,7 @@ const negotiatedPeaceTimeline: Timeline = {
   probability: 30,
   color: '#6B7280',
   icon: '🏳️',
-  image: '/images/chapters/world-war-1/timeline_3.png',
+  image: '/images/chapters/world-war-1/timeline_3.webp',
   keyEvents: [
     {
       id: 'peace-treaty',
@@ -284,7 +284,7 @@ export const worldWarOneChapter: Chapter = {
     negotiatedPeaceTimeline,
   ],
   interactiveScenarios,
-  mainImage: '/images/chapters/world-war-1/main.png',
+  mainImage: '/images/chapters/world-war-1/main.webp',
   icon: '⚔️',
   backgroundColor: 'from-gray-700 to-red-900'
 };

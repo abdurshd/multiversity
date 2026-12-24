@@ -19,10 +19,10 @@ const CLOUDS = {
 export type Clouds = keyof typeof CLOUDS;
 
 /** 1 when the sun stands on the horizon, 0 once it is well up. */
-export const duskOf = (at: readonly [number, number, number]) => 1 - MathUtils.smoothstep(at[1] / Math.hypot(...at), .12, .56);
+const duskOf = (at: readonly [number, number, number]) => 1 - MathUtils.smoothstep(at[1] / Math.hypot(...at), .12, .56);
 /** The horizon on the side away from the sun: cooler, and at sunset the blue shadow of the earth. */
-export const counterHorizon = (horizon: string, top: string, dusk: number) => new Color(horizon).lerp(new Color(top), .22 + dusk * .3);
-export const counterShare = (dusk: number, night: boolean) => night ? .35 : .4 + dusk * .5;
+const counterHorizon = (horizon: string, top: string, dusk: number) => new Color(horizon).lerp(new Color(top), .22 + dusk * .3);
+const counterShare = (dusk: number, night: boolean) => night ? .35 : .4 + dusk * .5;
 
 export interface SkyLook {
     top: string;

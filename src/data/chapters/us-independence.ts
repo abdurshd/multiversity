@@ -50,7 +50,7 @@ const britishVictoryTimeline: Timeline = {
   probability: 25,
   color: '#DC2626',
   icon: '🇬🇧',
-  image: '/images/chapters/us-independence/timeline_1.png',
+  image: '/images/chapters/us-independence/timeline_1.webp',
   keyEvents: [
     {
       id: 'washington-captured-1778',
@@ -117,7 +117,7 @@ const frenchAmericaTimeline: Timeline = {
   probability: 15,
   color: '#2563EB',
   icon: '🇫🇷',
-  image: '/images/chapters/us-independence/timeline_2.png',
+  image: '/images/chapters/us-independence/timeline_2.webp',
   keyEvents: [
     {
       id: 'massive-french-intervention-1777',
@@ -173,7 +173,7 @@ const confederatedStatesTimeline: Timeline = {
   probability: 30,
   color: '#059669',
   icon: '🤝',
-  image: '/images/chapters/us-independence/timeline_3.png',
+  image: '/images/chapters/us-independence/timeline_3.webp',
   keyEvents: [
     {
       id: 'constitutional-convention-fails-1787',
@@ -438,7 +438,7 @@ export const usIndependenceChapter: Chapter = {
     confederatedStatesTimeline,
   ],
   interactiveScenarios,
-  mainImage: '/images/chapters/us-independence/main.png',
+  mainImage: '/images/chapters/us-independence/main.webp',
   icon: '🗽',
   backgroundColor: 'from-blue-600 to-blue-800'
 };
