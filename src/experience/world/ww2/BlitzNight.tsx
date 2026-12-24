@@ -6,6 +6,7 @@ import { Crowd, type Live, type Member } from '../../people/Crowd';
 import type { ClipName } from '../../people/clips';
 import type { Vec3 } from '../../types';
 import { Model } from '../Model';
+import { Inscription } from '../places/Street';
 import { groundNoise } from '../textures';
 import { Flames, Jets } from './Flames';
 import { buildAckAck, buildFireEngine, buildRubble, buildShelter } from './blitzKit';
@@ -17,7 +18,7 @@ function Searchlights() {
     const group = useRef<THREE.Group>(null);
     const { shape, light } = useMemo(() => {
         const shape = new THREE.CylinderGeometry(9, .8, 210, 24, 12, true).translate(0, 105, 0), p = shape.attributes.position, tint = new Float32Array(p.count * 3);
-        for (let i = 0; i < p.count; i++) { const k = .3 * Math.max(0, 1 - p.getY(i) / 205) ** 1.4; tint.set([k * .82, k * .92, k], i * 3); }
+        for (let i = 0; i < p.count; i++) { const k = .13 * Math.max(0, 1 - p.getY(i) / 205) ** 1.4; tint.set([k * .82, k * .92, k], i * 3); }
         shape.setAttribute('color', new THREE.BufferAttribute(tint, 3));
         return { shape, light: new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }) };
     }, []);
@@ -67,6 +68,7 @@ export function BlitzNight() {
             <meshStandardMaterial map={pavement} roughness={.34} metalness={.1} color="#6f666e" />
         </mesh>
         <Model build={buildShelter} position={[-12, .28, 18]} scale={2.35} roughness={.9} metalness={0} grain="none" />
+        <Inscription lines={['SHELTER']} size={[4.1, 1.2]} at={[-15.05, 4.4, 21.92]} paper="#141413" ink="#efe9d6" />
         <pointLight position={[-8.5, 4.4, 23.4]} color="#ffb268" intensity={46} distance={15} />
         <pointLight position={[-8.5, 2.6, 20.8]} color="#ff9b4d" intensity={26} distance={8} />
         <Model build={buildFireEngine} position={[4.6, .28, 8]} rotation={[0, 1.18, 0]} scale={2.35} roughness={.4} metalness={.2} />
