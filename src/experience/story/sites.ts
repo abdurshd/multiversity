@@ -21,7 +21,7 @@ export interface Site {
 export const sites: Record<string, Site> = {
     'us-independence': {world:'philadelphia',at:[0,.16,23],scale:1.24,arrival:[-6,.15,18],outfit:'statesman',trade:'press',cloth:'#234757',
         refuge:['united-states','confederated-states','republic-alone'],loss:['british-victory','british-victory-yorktown']},
-    'russian-empire': {world:'senate-1825',at:[8,.32,16],scale:.62,arrival:[4,.32,12],outfit:'frock-coat',trade:'clerk',cloth:'#406a5b',
+    'russian-empire': {world:'senate-1825',at:[9.2,.32,16.3],scale:.62,arrival:[4,.32,12],outfit:'frock-coat',trade:'clerk',cloth:'#406a5b',
         refuge:['charter'],loss:['suppression','swords','long-night']},
     'lenin-revolution': {world:'petrograd-1917',at:[0,.24,15.8],scale:.945,arrival:[-5.2,.24,12.2],outfit:'suit',trade:'rail',cloth:'#9b673b',
         refuge:['coalition','assembly'],loss:['brittle']},

@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { type Group, Object3D, type PointLight, type SpotLight, type Sprite } from 'three';
-import { Crowd, type Member } from '../../people/Crowd';
+import { Crowd, type Live, type Member } from '../../people/Crowd';
+import type { ClipName } from '../../people/clips';
 import { Notable } from '../../people/Figures';
 import type { Vec3 } from '../../types';
 import { useDone } from '../../walk/deeds';
@@ -145,7 +146,29 @@ const HELPERS: Member[] = [
     { kind: 'cap-worker', position: [-3.6, 0, -2.6], facing: 2.8, clip: 'crouch', phase: 1 }, { kind: 'coat-man', position: [2.9, 0, -2.2], facing: 3.4, clip: 'look', phase: 4, tint: '#5c5a55' }, { kind: 'cap-man', position: [4.1, 0, -2.8], facing: 3.8, clip: 'wait', phase: 2, tint: '#6b6457' }, { kind: 'coat-woman', position: [-6.2, 0, .2], facing: 2.5, clip: 'breathe', phase: 3, tint: '#8a8478' },
 ];
 
-function Hall({ hour, id, early }: { hour: Hour; id: string; early: boolean }) {
+/** After the blast nobody is on his feet at first; then men come running in from the street. */
+function Helpers({ late }: { late: boolean }) {
+    const born = useRef<number | null>(null);
+    const drive = (live: Live[], time: number) => {
+        const group = shown.current;
+        let seen = true;
+        for (let o: Object3D | null = group; o; o = o.parent) seen &&= o.visible;
+        if (!seen) { born.current = null; return; }
+        born.current ??= time;
+        live.forEach((l, i) => {
+            const m = HELPERS[i], [x, , z] = m.position, far = 11 + i % 3 * 2, t = (time - born.current! - 2.6 - i * .35) * 4.2, left = Math.max(0, far - t), side = x < 0 ? -.35 : .35;
+            l.hidden = t < 0;
+            l.x = x + left * side; l.z = z + left * .92;
+            const clip: ClipName = left > 0 ? 'run' : m.clip ?? 'idle';
+            if (l.clip !== clip) { l.clip = clip; l.since = time - i; }
+            l.facing = left > 0 ? Math.atan2(-side, -.92) : m.facing ?? 0;
+        });
+    };
+    const shown = useRef<Group>(null);
+    return <group ref={shown}><Crowd key={late ? 'late' : 'there'} members={HELPERS} clips={late ? ['run'] : undefined} drive={late ? drive : undefined} /></group>;
+}
+
+function Hall({ hour, id, early, late }: { hour: Hour; id: string; early: boolean; late?: boolean }) {
     const night = hour === 'night', ruin = hour === 'ruin', evening = hour === 'evening';
     const items = useMemo(() => shell(ruin), [ruin]), rubble = useMemo(wreck, []);
     const floor = useMemo(() => { const { map, bump, span } = planks('#6f4c30'), m = map.clone(), n = bump.clone(); for (const t of [m, n]) t.repeat.set(WIDE * 2 * M / span, 30 * M / span); return { m, n }; }, []);
@@ -168,7 +191,7 @@ function Hall({ hour, id, early }: { hour: Hour; id: string; early: boolean }) {
                 {!swept && <group position={[-.2, .012, -7.5]}>{[[0, 0, 1.5], [.5, .3, .8], [-.6, .1, .9]].map(([x, z, r], i) => <mesh key={i} rotation-x={-Math.PI / 2} position={[x, .002 * i, z]}><planeGeometry args={[r, r * .7]} /><meshBasicMaterial map={softSprite()} color="#c9a878" transparent opacity={.5} depthWrite={false} /></mesh>)}</group>}
                 {!walking && <Model build={buildCase} position={[-1.35, 0, -7.2]} rotation={[0, .5, 0]} roughness={.7} metalness={0} grain="none" />}
             </>}
-            {ruin && <><InstancedBoxes items={rubble} shadow clean /><Crowd key="h" members={HELPERS} /></>}
+            {ruin && <><InstancedBoxes items={rubble} shadow clean /><Helpers late={id !== 'ending' && !!late} /></>}
             {evening && <Crowd key="s" members={STAFF} />}
             <Dust thick={ruin} />
             {(walking || id === 'elser-round' || id === 'elser-seen') && <Watchman round={walking} />}
@@ -196,7 +219,7 @@ export function Keller() {
     // both halls stand ready from the evening on, and so do their lamps, so that nothing has to be built in the moment of the flash
     return <>
         {hour !== 'ruin' && <group visible={!over}><Hall hour={hour} id={id} early={early} /></group>}
-        {hour !== 'night' && <group visible={over}><Hall hour="ruin" id={id} early={early} /></group>}
+        {hour !== 'night' && <group visible={over}><Hall hour="ruin" id={id} early={early} late={due || hour === 'evening'} /></group>}
         {due && <Explosion at={PILLAR} low={LOW} high={TALL} metre={M} wait={QUIET} puffs={140} splinters={230} papers={26} wood={PLASTER} tone="#b9ab94" shade="#574c40" seed={39} />}
         {hour !== 'night' && <>
             {[[-6, 0], [6, 0], [0, 7.5]].map(([x, z]) => <pointLight key={x} position={[x * M, 5.6 * M, z * M]} color="#ffd59a" intensity={lit ? 620 : 0} distance={92} decay={1.45} />)}
