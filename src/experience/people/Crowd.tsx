@@ -259,7 +259,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
         // standing crowds only need sorting by distance now and then
         const home = squads[0]?.parts[0].mesh.parent;
         let stirred = false;
-        if (home && !frozen && (walker.active || ways.some(Boolean))) {
+        if (home && !frozen && walker.active) {
             player.copy(walker.position).applyMatrix4(world.copy(home.matrixWorld).invert());
             stirred = makeWay(state, ways, metre, Math.min(delta, .1));
         }

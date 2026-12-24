@@ -72,7 +72,7 @@ const flat = (vertexColors: boolean) => new ShaderMaterial({
         void main() {
             vSoil = vec3(1.);
             #ifdef USE_COLOR
-                vSoil = color;
+                vSoil = color.rgb;
             #endif
             #include <begin_vertex>
             #include <project_vertex>

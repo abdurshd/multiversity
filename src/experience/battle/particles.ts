@@ -85,8 +85,8 @@ const FRAGMENT = /* glsl */`
                 // billows: the edge is eaten away as the puff thins, and the top catches the light
                 vec2 q = at * 3.2 + seed * 50.;
                 float n = noise(q + young) * .6 + noise(q * 2.3) * .28 + noise(q * 5.1) * .12;
-                float body = smoothstep(.1 + young * .25, .75, soft * (.45 + n * 1.1));
-                gl_FragColor = vec4(tint.rgb * (.72 + n * .52), body * tint.a);
+                float body = smoothstep(.02 + young * .16, .95, soft * (.5 + n));
+                gl_FragColor = vec4(tint.rgb * (.7 + n * .42), body * tint.a);
             #endif
         #endif
         #include <colorspace_fragment>

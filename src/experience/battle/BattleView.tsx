@@ -53,7 +53,7 @@ const _dummy = new THREE.Object3D();
 const _dir = new THREE.Vector3();
 const UP = new THREE.Vector3(0, 1, 0);
 const SIM_STEP = 1 / 30;
-const MAX_ORDER_MARKS = 36;
+const MAX_ORDER_MARKS = 60;
 const CHARGE_CHEVRON = new THREE.Shape([
     new THREE.Vector2(0, -1), new THREE.Vector2(-0.62, 0.38), new THREE.Vector2(-0.38, 0.63),
     new THREE.Vector2(0, -0.28), new THREE.Vector2(0.38, 0.63), new THREE.Vector2(0.62, 0.38),
@@ -253,6 +253,14 @@ export function BattleView({ config, deployment, compact = false }: {
                 contact.setColorAt(contactCount++, player && picked.company >= 0 && u.company === picked.company ? CHOSEN : contactColors[u.side]);
             }
             if (dying || !player) continue;
+            if (rally && picked.company >= 0 && u.company === picked.company && rallyCount < MAX_ORDER_MARKS) {
+                // the men who will answer the pointer
+                _dummy.position.set(u.x, ground + .26, u.z);
+                _dummy.rotation.set(-Math.PI / 2, 0, 0, 'YXZ');
+                _dummy.scale.setScalar(horse || tank ? 2.3 : 1.7);
+                _dummy.updateMatrix();
+                rally.setMatrixAt(rallyCount++, _dummy.matrix);
+            }
             if (rally && rallying && i % 6 === 0 && rallyCount < MAX_ORDER_MARKS) {
                 const elapsed = ABILITIES.rally.duration - sim.abilities.rally.active;
                 const pulse = (elapsed * 0.75 + u.bobPhase * 0.08) % 1;
