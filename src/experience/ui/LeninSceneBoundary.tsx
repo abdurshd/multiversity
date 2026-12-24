@@ -59,7 +59,7 @@ function LeninRenderer() {
     return <>
         <div className="lenin-canvas" ref={canvasHost}>
             <Canvas shadows={software ? false : 'basic'} dpr={software ? .78 : [1, 1.25]}
-                camera={{ position: [7, 6, 24], fov: 46, near: .11, far: 260 }}
+                camera={{ position: [7, 6, 24], fov: 46, near: .11, far: 4200 }}
                 frameloop={animate && !software ? 'always' : 'demand'}
                 gl={{ antialias: !software, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.12 }}>
                 {software && animate && <SoftwareFrameClock />}

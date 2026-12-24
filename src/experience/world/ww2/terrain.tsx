@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
+import { Wood, type Planted } from '../../look/Wood';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mulberry32 } from '../parts';
 import { groundNoise } from '../textures';
@@ -100,38 +101,14 @@ export function ImpactScars({ coast = false, seed }: { coast?: boolean; seed: nu
 }
 
 export function Woodland({ spots, seed = 831 }: { spots: [number, number, number][]; seed?: number }) {
-    const geometry = useMemo(() => {
+    const trees = useMemo(() => {
         const random = mulberry32(seed);
-        const tree: THREE.BufferGeometry[] = [];
-        const add = (part: THREE.BufferGeometry, color: string, x: number, y: number, z: number, scale: Vec3, yaw: number) => {
-            const shape = part.index ? part.toNonIndexed() : part;
-            if (shape !== part) part.dispose();
-            shape.scale(...scale).rotateY(yaw).translate(x, y, z);
-            const count = shape.attributes.position.count;
-            const colors = new Float32Array(count * 3);
-            const tint = new THREE.Color(color);
-            for (let i = 0; i < count; i++) tint.toArray(colors, i * 3);
-            shape.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-            tree.push(shape);
-        };
-        for (const [x, y, z] of spots) {
-            const height = 4 + random() * 7;
-            const yaw = random() * Math.PI;
-            const pine = random() > .32;
-            const tint = pine ? '#354c3c' : random() < .55 ? '#667044' : '#7b6648';
-            add(new THREE.CylinderGeometry(.1, .23, 1, 5), '#544339', x, y + height * .32, z, [1, height * .64, 1], yaw);
-            for (let layer = 0; layer < 3; layer++) {
-                const width = height * (.29 - layer * .055);
-                const crown = pine ? new THREE.ConeGeometry(1, 1, 7) : new THREE.IcosahedronGeometry(1, 1);
-                add(crown, layer === 0 && pine ? '#293c31' : tint, x + layer * .19, y + height * (.54 + layer * .17), z, [width, height * (pine ? .56 : .25), width * .86], yaw + layer);
-            }
-        }
-        const merged = mergeGeometries(tree);
-        tree.forEach(part => part.dispose());
-        return merged;
+        return spots.map((at): Planted => {
+            const kind = random();
+            return { at, tall: 9 + random() * 11, species: kind < .55 ? 'spruce' : kind < .7 ? 'pine' : 'oak', leaf: kind > .86 ? '#94793f' : undefined };
+        });
     }, [spots, seed]);
-    useEffect(() => () => { geometry.dispose(); }, [geometry]);
-    return <mesh geometry={geometry} castShadow receiveShadow><meshStandardMaterial vertexColors flatShading roughness={1} /></mesh>;
+    return <Wood trees={trees} far={spots.length > 60} shadow />;
 }
 
 export function DesertGround({ night }: { night: boolean }) {

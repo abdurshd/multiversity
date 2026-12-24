@@ -1,10 +1,13 @@
 /* Reusable stylized-procedural building blocks for the 3D experience worlds. */
 /* eslint-disable react-refresh/only-export-components */
-import { useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { Wood, type Planted } from '../look/Wood';
+import { SNOWED } from '../look/foliage';
 import { bannerTexture, brickTexture, domeTexture, feltTexture, groundNoise, mosaicTexture, softSprite } from './textures';
-import { buildCitizenHead, buildCitizenRobe, buildColonistBody, buildColonistHead, figureMaterial } from './figures';
+import { resting, townsfolk } from '../people/casting';
+import { Crowd, type Live, type Member } from '../people/Crowd';
 
 // ─── Palette ───────────────────────────────────────────────────────────────
 export const PALETTE = {
@@ -708,103 +711,23 @@ export function Bazaar({ position = [0, 0, 0] as [number, number, number] }) {
 }
 
 // ─── Trees: deciduous canopies / snowy conifers ────────────────────────────
-export function Trees({
-    count = 40,
-    innerRadius = 30,
-    outerRadius = 85,
-    seed = 21,
-    snowy = false,
-}: {
-    count?: number;
-    innerRadius?: number;
-    outerRadius?: number;
-    seed?: number;
-    snowy?: boolean;
+export function Trees({ count = 40, innerRadius = 30, outerRadius = 85, seed = 21, snowy = false }: {
+    count?: number; innerRadius?: number; outerRadius?: number; seed?: number; snowy?: boolean;
 }) {
-    const stands = useMemo(() => {
+    const trees = useMemo(() => {
         const rand = mulberry32(seed);
-        const trunks: { matrix: THREE.Matrix4; color: THREE.Color }[] = [];
-        const crowns: typeof trunks = [];
-        const frost: typeof trunks = [];
-        const tree = new THREE.Object3D();
-        const part = new THREE.Object3D();
-        const place = (parts: typeof trunks, x: number, y: number, z: number,
-            width: number, height: number, depth: number, color: THREE.Color,
-        ) => {
-            part.position.set(x, y, z);
-            part.scale.set(width, height, depth);
-            part.updateMatrix();
-            parts.push({ matrix: new THREE.Matrix4().multiplyMatrices(tree.matrix, part.matrix), color });
-        };
-        for (let i = 0; i < count; i++) {
-            const angle = rand() * Math.PI * 2;
-            const radius = innerRadius + rand() * (outerRadius - innerRadius);
-            const height = 3.4 + rand() * 4.6;
-            const spread = 0.9 + rand() * 1.55;
-            const bark = new THREE.Color(snowy ? '#584838' : '#66503c').offsetHSL(0, 0, (rand() - 0.5) * 0.09);
-            const foliage = new THREE.Color().setHSL(
-                snowy ? 0.35 + rand() * 0.07 : 0.20 + rand() * 0.12,
-                0.28 + rand() * 0.25,
-                0.19 + rand() * 0.13,
-            );
-            tree.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
-            tree.rotation.set((rand() - 0.5) * 0.15, rand() * Math.PI, (rand() - 0.5) * 0.15);
-            tree.updateMatrix();
-
-            place(trunks, 0, height * 0.34, 0, spread * 0.13, height * 0.72, spread * 0.13, bark);
-            if (snowy) {
-                for (let tier = 0; tier < 4; tier++) {
-                    const width = spread * (1.15 - tier * 0.22);
-                    const center = height * (0.39 + tier * 0.153);
-                    const offset = (rand() - 0.5) * 0.28;
-                    place(crowns, offset, center, 0, width, height * 0.34, width, foliage);
-                    const cap = new THREE.Color('#e2e8ea').offsetHSL(0, 0, (rand() - 0.5) * 0.1);
-                    place(frost, offset, center + height * 0.064, 0.015, width * 0.65, height * 0.22, width * 0.69, cap);
-                }
-            } else {
-                const clusters = 4 + Math.floor(rand() * 3);
-                for (let j = 0; j < clusters; j++) {
-                    const tilt = (j / clusters) * Math.PI * 2;
-                    const reach = j === 0 ? 0 : spread * (0.5 + rand() * 0.4);
-                    const round = spread * (0.42 + rand() * 0.51);
-                    const color = foliage.clone().offsetHSL((rand() - 0.5) * 0.035, 0, (rand() - 0.5) * 0.095);
-                    place(crowns, Math.sin(tilt) * reach, height * (0.64 + rand() * 0.26),
-                        Math.cos(tilt) * reach, round * 1.25, round * (0.82 + rand() * 0.45), round, color);
-                }
-            }
-        }
-        return { trunks, crowns, frost };
-    }, [count, innerRadius, outerRadius, seed, snowy]);
-
-    const populate = (mesh: THREE.InstancedMesh | null, parts: typeof stands.trunks) => {
-        if (!mesh) return;
-        parts.forEach(({ matrix, color }, index) => {
-            mesh.setMatrixAt(index, matrix);
-            mesh.setColorAt(index, color);
+        return Array.from({ length: count }, (): Planted => {
+            const angle = rand() * Math.PI * 2, radius = innerRadius + rand() * (outerRadius - innerRadius);
+            const kind = rand();
+            return {
+                at: [Math.cos(angle) * radius, 0, Math.sin(angle) * radius],
+                tall: 9 + rand() * 9,
+                species: snowy ? (kind < .75 ? 'spruce' : 'bare') : kind < .55 ? 'oak' : kind < .85 ? 'linden' : 'poplar',
+                leaf: snowy ? SNOWED[Math.floor(rand() * 3)] : undefined,
+            };
         });
-        mesh.instanceMatrix.needsUpdate = true;
-        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-        mesh.computeBoundingSphere();
-    };
-
-    return (
-        <group>
-            <instancedMesh ref={(mesh) => populate(mesh, stands.trunks)} args={[undefined, undefined, count]} castShadow>
-                <cylinderGeometry args={[0.54, 1, 1, 7]} />
-                <meshStandardMaterial roughness={1} />
-            </instancedMesh>
-            <instancedMesh key={String(snowy)} ref={(mesh) => populate(mesh, stands.crowns)} args={[undefined, undefined, stands.crowns.length]} castShadow>
-                {snowy ? <coneGeometry args={[1, 1, 9]} /> : <icosahedronGeometry args={[1, 1]} />}
-                <meshStandardMaterial roughness={0.91} flatShading />
-            </instancedMesh>
-            {snowy && (
-                <instancedMesh ref={(mesh) => populate(mesh, stands.frost)} args={[undefined, undefined, stands.frost.length]}>
-                    <coneGeometry args={[1, 1, 9]} />
-                    <meshStandardMaterial roughness={0.86} flatShading />
-                </instancedMesh>
-            )}
-        </group>
-    );
+    }, [count, innerRadius, outerRadius, seed, snowy]);
+    return <Wood trees={trees} />;
 }
 
 // ─── Banner: pole + cloth waving in the wind ──────────────────────────────
@@ -895,68 +818,31 @@ export function Citizens({
     /** Clothing: turbaned Silk Road crowd or 18th-century colonists. */
     style?: 'silk-road' | 'colonial';
 }) {
-    const robeRef = useRef<THREE.InstancedMesh>(null!);
-    const headRef = useRef<THREE.InstancedMesh>(null!);
-    const dummy = useMemo(() => new THREE.Object3D(), []);
-    const robeGeom = useMemo(() => (style === 'colonial' ? buildColonistBody() : buildCitizenRobe()), [style]);
-    const headGeom = useMemo(() => (style === 'colonial' ? buildColonistHead() : buildCitizenHead()), [style]);
-    const mat = useMemo(() => figureMaterial(), []);
-    const headMat = useMemo(() => figureMaterial(), []);
-
-    const agents = useMemo(() => {
+    const { members, agents } = useMemo(() => {
         const rand = mulberry32(seed);
-        const robes = (style === 'colonial'
-            ? ['#5a4632', '#2f3f5c', '#6b2e2e', '#4f5b3a', '#8a7a5a', '#3a3a3a']
-            : ['#8c5a2b', '#4a6b8a', '#7d5ba6', '#a33b3b', '#5d7a4a', '#caa84e']
-        ).map((c) => new THREE.Color(c));
-        return Array.from({ length: count }, () => ({
-            angle: rand() * Math.PI * 2,
-            r: radius * (0.35 + rand() * 0.9),
-            speed: (rand() > 0.5 ? 1 : -1) * (0.035 + rand() * 0.056),
-            pause: rand() > 0.68,
-            bob: rand() * Math.PI * 2,
-            scale: 0.88 + rand() * 0.24,
-            color: robes[Math.floor(rand() * robes.length)],
+        const colonial = style === 'colonial';
+        const robes = colonial ? ['#7a6148', '#465c88', '#8b4040', '#6b7a50', '#a08e6a', '#56565a'] : ['#a56c36', '#5a80a4', '#8b68b4', '#b34545', '#6f9058', '#caa84e'];
+        const kinds = townsfolk[colonial ? 'victorian' : 'timurid'];
+        const agents = Array.from({ length: count }, () => ({
+            angle: rand() * Math.PI * 2, r: radius * (0.35 + rand() * 0.9), way: rand() > .5 ? 1 : -1, still: rand() > .6,
         }));
+        const members = agents.map((a, i): Member => ({
+            kind: kinds[Math.floor(rand() * kinds.length)], position: [Math.cos(a.angle) * a.r, 0, Math.sin(a.angle) * a.r], tint: robes[Math.floor(rand() * robes.length)],
+            facing: rand() * Math.PI * 2, size: .95 + rand() * .1, phase: rand() * 9, clip: a.still ? resting(i) : 'walk',
+        }));
+        return { members, agents };
     }, [count, radius, seed, style]);
-
-    useFrame(({ clock }) => {
-        const t = clock.elapsedTime;
+    const drive = useCallback((live: Live[], time: number) => {
         agents.forEach((a, i) => {
-            const movement = a.pause ? (t + Math.sin(t * 0.62 + a.bob) * 1.6) * 0.3 : t;
-            const ang = a.angle + movement * a.speed;
-            const x = Math.cos(ang) * a.r;
-            const z = Math.sin(ang) * a.r;
-            const bob = Math.abs(Math.sin(movement * 5 + a.bob)) * 0.05;
-            const sway = Math.sin(movement * 5 + a.bob) * 0.028;
-            dummy.position.set(x, bob, z);
-            dummy.rotation.set(0, -ang + (a.speed > 0 ? Math.PI : 0), sway);
-            dummy.scale.setScalar(a.scale);
-            dummy.updateMatrix();
-            robeRef.current.setMatrixAt(i, dummy.matrix);
-            dummy.position.y = bob + 1.42 * a.scale;
-            dummy.updateMatrix();
-            headRef.current.setMatrixAt(i, dummy.matrix);
+            if (a.still) return;
+            const at = a.angle + a.way * time * .95 / a.r;
+            live[i].x = Math.cos(at) * a.r;
+            live[i].z = Math.sin(at) * a.r;
+            live[i].facing = -at + (a.way > 0 ? 0 : Math.PI);
+            live[i].rate = .9;
         });
-        robeRef.current.instanceMatrix.needsUpdate = true;
-        headRef.current.instanceMatrix.needsUpdate = true;
-    });
-
-    return (
-        <group>
-            <instancedMesh
-                ref={(m) => {
-                    if (!m) return;
-                    robeRef.current = m;
-                    agents.forEach((a, i) => m.setColorAt(i, a.color));
-                    if (m.instanceColor) m.instanceColor.needsUpdate = true;
-                }}
-                args={[robeGeom, mat, count]}
-                castShadow
-            />
-            <instancedMesh ref={headRef} args={[headGeom, headMat, count]} />
-        </group>
-    );
+    }, [agents]);
+    return <Crowd members={members} metre={1.02} drive={drive} />;
 }
 
 // ─── Drifting dust / falling snow (soft round sprites) ─────────────────────

@@ -1,12 +1,14 @@
 /* Shared scenery helpers for the 20th-century and future worlds (Weimar, Cold War, Future Earth). */
 /* eslint-disable react-refresh/only-export-components */
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useExperience } from '../../store';
 import type { Vec3 } from '../../types';
 import type { Placement } from '../greatwar/scenery';
 import { mulberry32 } from '../parts';
+import { armed, gaitFor, resting, soldiery, townsfolk, usePeriod } from '../../people/casting';
+import { Crowd as People, type Live, type Member } from '../../people/Crowd';
 
 /** Shorthand for an instanced box placement. */
 export const b = (x: number, y: number, z: number, w: number, h: number, d: number, color: string, rotation?: Vec3): Placement =>
@@ -138,90 +140,61 @@ export function InstancedBoxes({ items, glow = 0, shadow = false, metal = 0 }: {
 
 export interface CrowdSpot { at: Vec3; count?: number; spread?: number; facing?: number }
 
-/** A single faceted instance batch per crowd, with articulated legs and coat sleeves. */
-export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll = 0, suited = false }: {
-    spots: CrowdSpot[]; palette: string[]; scale?: number; seed?: number;
+/** Townspeople or troops of the scene's own age. The palette colours their clothes. */
+export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll = 0, suited = false, troops = false, kinds }: {
+    spots: CrowdSpot[]; palette: string[];
+    /** Height of an adult in scene units. */
+    scale?: number;
+    seed?: number;
     /** Units per second the whole crowd walks along its facing; 0 = stand. */
     march?: number;
     /** Local back-and-forth path length, kept inside a pedestrian lane. */
     stroll?: number;
     suited?: boolean;
+    troops?: boolean;
+    /** Who they are, when it is not the usual people of the period. */
+    kinds?: string[];
 }) {
-    const mesh = useRef<THREE.InstancedMesh>(null);
-    const people = useMemo(() => {
+    const period = usePeriod();
+    const metre = scale / 1.78;
+    const crowd = useMemo(() => {
         const rand = mulberry32(seed);
-        return spots.flatMap(({ at, count = 12, spread = 8, facing = 0 }) => Array.from({ length: count }, () => ({
-            x: at[0] + (rand() - 0.5) * spread, y: at[1], z: at[2] + (rand() - 0.5) * spread * 0.6,
-            facing: facing + (rand() - 0.5) * 0.7, height: (0.88 + rand() * 0.22) * scale,
-            coat: palette[Math.floor(rand() * palette.length)], hat: rand() < 0.28, phase: rand() * 6.28,
-        })));
-    }, [spots, palette, scale, seed]);
-    const parts = 11;
-    const dummy = useMemo(() => new THREE.Object3D(), []);
-    const last = useRef(-1);
-    const still = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
-    useLayoutEffect(() => {
-        const m = mesh.current;
-        if (!m) return;
-        last.current = -1;
-        const tint = new THREE.Color();
-        people.forEach((p, i) => {
-            const skin = suited ? '#223c4c' : ['#d29a72','#bc8360','#e3b58a','#a46c49'][i%4];
-            const trim = suited ? '#c1d9e8' : ['#cdc0a0','#793c34','#2e4a58'][i%3];
-            const cap = suited ? '#d9dedd' : p.hat ? '#26282c' : '#433025';
-            [p.coat, skin, '#32323b', '#32323b', cap, cap, p.coat, p.coat, trim, '#342f2b', suited ? '#3d636e' : p.coat]
-                .forEach((c,j) => m.setColorAt(i * parts + j, tint.set(c)));
+        const cast = kinds ?? (suited ? ['suited'] : (troops ? soldiery : townsfolk)[period]);
+        const members: Member[] = [];
+        const paths: { x: number; z: number; facing: number; phase: number }[] = [];
+        for (const { at, count = 12, spread = 8, facing = 0 } of spots) for (let i = 0; i < count; i++) {
+            const n = members.length;
+            const kind = cast[Math.floor(rand() * cast.length)];
+            const x = at[0] + (rand() - 0.5) * spread, z = at[2] + (rand() - 0.5) * spread * 0.6;
+            const turn = facing + (rand() - 0.5) * (troops ? .25 : .7);
+            members.push({
+                kind, position: [x, at[1], z], facing: turn, size: .95 + rand() * .1, tint: palette[Math.floor(rand() * palette.length)],
+                phase: rand() * 9, clip: march ? gaitFor(march / metre, armed(kind)).clip : stroll ? 'walk' : resting(n + seed, armed(kind)),
+            });
+            paths.push({ x, z, facing: turn, phase: rand() });
+        }
+        return { members, paths };
+    }, [spots, palette, metre, seed, period, suited, troops, kinds, march, stroll]);
+    const drive = useCallback((live: Live[], time: number) => {
+        const pace = march || metre;
+        live.forEach((p, i) => {
+            const { x, z, facing, phase } = crowd.paths[i];
+            let along: number, turn = 0;
+            if (march) along = (time * march + phase * 40) % 40 - 20;
+            else {
+                // up and down the same stretch, turning on the spot at either end
+                const lap = 2 * stroll, d = (time * pace * .95 + phase * lap) % lap, corner = Math.min(stroll * .12, metre * .5);
+                along = (d < stroll ? d : lap - d) - stroll / 2;
+                const back = (at: number) => { const k = Math.min(Math.max((d - at) / corner + .5, 0), 1); return k * k * (3 - 2 * k); };
+                turn = Math.PI * (back(stroll) + (d > stroll ? back(lap) : back(0) - 1));
+            }
+            p.x = x + Math.sin(facing) * along;
+            p.z = z + Math.cos(facing) * along;
+            p.facing = facing + turn;
+            p.rate = march ? gaitFor(march / metre, p.clip === 'march').rate : .92;
         });
-        if (m.instanceColor) m.instanceColor.needsUpdate = true;
-    }, [people, suited, march, stroll]);
-    useFrame(({ clock }) => {
-        const m = mesh.current;
-        if (!m) return;
-        const t = still ? 0 : clock.elapsedTime;
-        if (last.current >= 0 && t - last.current < 1 / 30) return;
-        last.current = t;
-        // Dimensions and offsets are fractions of a person's height. A single
-        // transform is reused for every limb, including on the walking paths.
-        let x=0, y=0, z=0, h=1, sin=0, cos=0, yaw=0, index=0;
-        function part(dx:number, dy:number, dz:number, w:number, height:number, depth:number, pitch=0, turn=0) {
-            dummy.position.set(x+h*(dx*cos+dz*sin),y+h*dy,z+h*(dz*cos-dx*sin));
-            dummy.scale.set(h*w,h*height,h*depth);
-            dummy.rotation.set(pitch,yaw+turn,0,'YXZ');
-            dummy.updateMatrix();
-            m?.setMatrixAt(index++, dummy.matrix);
-        }
-        for (const p of people) {
-            const cycle = t * .48 + p.phase;
-            const walk = march ? ((t * march + p.phase * 3) % 40) - 20 : Math.sin(cycle)*stroll*.5;
-            const speed = march ? 1 : stroll ? Math.abs(Math.cos(cycle)) : 0;
-            const sway = Math.sin(t*5.6+p.phase)*speed;
-            const breath = Math.sin(t*1.6+p.phase)*.008;
-            yaw = p.facing + (stroll ? Math.PI/2 - Math.atan(12*Math.cos(cycle)) : 0);
-            sin=Math.sin(yaw);
-            cos=Math.cos(yaw);
-            h=p.height;
-            x=p.x+Math.sin(p.facing)*walk;
-            z=p.z+Math.cos(p.facing)*walk;
-            y=p.y;
-            part(0,.61+breath,0,.24,.42,.159);
-            part(0,.895+breath,.01,suited ? .21 : .128,.164,suited ? .22 : .14,0,.27*Math.sin(.82*t+p.phase));
-            for (const side of [-1,1]) part(side*.063,.213,side*sway*.078,.095,.426,.108,-side*sway*.39);
-            part(0,.974+breath,0,suited ? .225 : .152,p.hat ? .091 : .06,.166);
-            part(0,.948+breath,p.hat && !suited ? .065 : .014,.146,.021,p.hat ? .157 : .15);
-            for (const side of [-1,1]) part(side*.141,.641+breath,.034-side*sway*.048,.077,.332,.087,side*sway*.33-.19);
-            part(0,.807+breath,0,.188,.052,.167);
-            part(0,.506,0,.256,.039,.174);
-            if (suited) part(0,.62,-.116,.19,.305,.107);
-            else part(0,.427,0,.276,.15,.197);
-        }
-        m.instanceMatrix.needsUpdate = true;
-    });
-    return (
-        <instancedMesh ref={mesh} args={[undefined, undefined, people.length * parts]} frustumCulled={false} castShadow receiveShadow>
-            <cylinderGeometry args={[.46,.5,1,7]} />
-            <meshStandardMaterial roughness={.84} flatShading />
-        </instancedMesh>
-    );
+    }, [crowd, march, stroll, metre]);
+    return <People members={crowd.members} metre={metre} drive={march || stroll ? drive : undefined} />;
 }
 
 /** The scene id to stage: the current beat, or the beat before the ending screen. */

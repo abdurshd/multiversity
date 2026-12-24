@@ -148,8 +148,8 @@ export function Motorcar({ at, angle = 0, scale = 1, taxi = false, incident = fa
                         <meshStandardMaterial color="#352c25" roughness={0.7} />
                     </mesh>
                     <PeriodFigure at={[-0.35, 1.14, 0.11]} wardrobe="driver" coat="#434d4c" scale={0.83} />
-                    <PeriodFigure at={[-0.38, 1.13, -1.25]} wardrobe="archduke" pose={incident ? 'recoil' : 'lean'} gesture={incident ? -0.41 : 0.07} scale={0.96} />
-                    <PeriodFigure at={[0.43, 1.15, -1.26]} wardrobe="sophie" pose={incident ? 'recoil' : 'seated'} gesture={incident ? -0.33 : 0} scale={0.87} />
+                    <PeriodFigure at={[-0.38, 1.13, -1.25]} wardrobe="archduke" pose={incident ? 'recoil' : 'lean'} scale={0.96} />
+                    <PeriodFigure at={[0.43, 1.15, -1.26]} wardrobe="sophie" pose={incident ? 'recoil' : 'seated'} scale={0.87} />
                     <Flag position={[0.68, 1.18, 2.32]} kind="habsburg" height={0.78} size={0.25} />
                 </>
             )}

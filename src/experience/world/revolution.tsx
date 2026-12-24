@@ -1,7 +1,7 @@
 import { RoadWatch } from './places/RoadWatch';
-import { useLayoutEffect, useMemo, useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
-import { Fog, type Group } from 'three';
+import { useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { type Group } from 'three';
 import type { CastPlacement, CharacterDef, Vec3 } from '../types';
 import { useExperience } from '../store';
 import { HeroCharacter } from './HeroCharacter';
@@ -40,26 +40,12 @@ function Actor({ id, at, facing = 0, pose = 'idle', scale = 1.21, outfit }: {
     return def ? <HeroCharacter def={def} placement={{ id, position: at, facing, pose }} scale={scale} /> : null;
 }
 
-function Haze({ color, near, far }: { color: string; near: number; far: number }) {
-    const scene = useThree((state) => state.scene);
-    useLayoutEffect(() => {
-        const previous = scene.fog;
-        const fog = new Fog(color, near, far);
-        scene.fog = fog;
-        return () => {
-            if (scene.fog === fog) scene.fog = previous;
-        };
-    }, [scene, color, near, far]);
-    return null;
-}
-
 export function ParisBastille({visiting=false}:{visiting?:boolean}) {
     const scene = useFrenchScene();
     const fallen = useExperience(s=>s.flags.includes('bastille:won'));
     const beat = visiting ? fallen ? 'bastille-falls' : 'street' : scene.beat;
     return (
         <>
-            <Haze color={beat === 'bastille-massacre' ? '#b2a092' : '#c4bbaa'} near={beat === 'bastille-battle' ? 181 : 95} far={beat === 'bastille-battle' ? 375 : 310} />
             <BastilleDistrict beat={beat} />
             {(beat === 'bastille-choice' || beat === 'explore-paris') && (
                 <Actor id="danton" at={beat === 'bastille-choice' ? [-1.8, 0.08, -18.5] : [-3.2, 0.08, -8]} facing={0.32} pose="command" scale={1.36} />
@@ -74,7 +60,6 @@ function Concorde({ state }: { state: 'terror' | 'clemency' | 'exile' }) {
     const dismantled = state !== 'terror';
     return (
         <>
-            <Haze color="#a7a19e" near={48} far={188} />
             <ParisRoad />
             <Frontage plaza />
             <Roofscape radius={45} />
@@ -214,7 +199,6 @@ export function Varennes() {
     const { beat, index } = useFrenchScene();
     return (
         <>
-            <Haze color="#26283d" near={24} far={119} />
             <VillageRoad />
             <RoadWatch/>
             {((beat === 'varennes-intro' && index > 0) || beat === 'varennes-choice') && (
@@ -230,7 +214,6 @@ export function Varennes() {
 function Seine({ occupied = false, restoration = false }: { occupied?: boolean; restoration?: boolean }) {
     return (
         <>
-            <Haze color={occupied ? '#a9a8a2' : '#c4b7a2'} near={54} far={218} />
             <Surface at={[0, 0.045, -27]} size={[114, 35]} color="#749099" style="water" repeat={[9, 3]} wet />
             <Surface at={[0, 0.048, 2]} size={[101, 25]} color="#aa9c83" style="cobbles" repeat={[10, 2]} />
             <Wall at={[0, 0.44, -10]} size={[102, 0.88, 1.0]} color="#a69076" courses={[9, 1]} />
@@ -279,7 +262,6 @@ export function ValmyField() {
     if (beat === 'brunswick-paris') {
         return index > 0 ? <Seine occupied /> : (
             <>
-                <Haze color="#abb1ab" near={72} far={285} />
                 <ValmyLandscape beat={beat} />
                 <People people={[
                     ...crowd(-4.3, -1.1, 11, 58, 9, 8.6, 0.18, '#4c5776'),
@@ -290,7 +272,7 @@ export function ValmyField() {
             </>
         );
     }
-    return <><Haze color="#bbc0b2" near={180} far={482} /><ValmyLandscape beat={beat} /></>;
+    return <><ValmyLandscape beat={beat} /></>;
 }
 
 export function MarengoField() {
@@ -298,7 +280,6 @@ export function MarengoField() {
     if (beat === 'empire-cinematic') {
         return index === 0 ? (
             <>
-                <Haze color="#b5a690" near={62} far={312} />
                 <MarengoLandscape dispatch />
                 <Actor id="napoleon" at={[0, 0.06, 1.6]} facing={0.39} pose="command" />
                 <People people={crowd(4.9, -1.7, 6, 63, 3.3, 3, -0.5, '#394d70')} />
@@ -312,5 +293,5 @@ export function MarengoField() {
         );
     }
     if (beat === 'marengo-defeat' && index > 0) return <Seine restoration />;
-    return <><Haze color="#bdaf97" near={186} far={495} /><MarengoLandscape retreat={beat === 'marengo-defeat'} /></>;
+    return <><MarengoLandscape retreat={beat === 'marengo-defeat'} /></>;
 }

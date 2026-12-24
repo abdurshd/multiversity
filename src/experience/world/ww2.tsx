@@ -14,11 +14,14 @@ import { Trees, mulberry32 } from './parts';
 import { WindowGrid, gableGeometry } from './colonial';
 import { Flag, Washington1861 } from './civilwar';
 import { CityBlocks, Facade } from './greatwar';
-import { buildTank, buildTrenchSoldier, figureMaterial } from './figures';
+import { HELMETS, resting } from '../people/casting';
+import { Crowd } from '../people/Crowd';
+import { buildTank, figureMaterial } from './figures';
 import type { Helmet, Vec3 } from '../types';
 import { useExperience } from '../store';
 import { brickTexture, groundNoise } from './textures';
-import { Plume, Rain, Water, WeatherSky } from './ww2/atmosphere';
+import { Mood } from '../look/Mood';
+import { Plume, Rain, Water } from './ww2/atmosphere';
 import { CarrierDeck, CarrierIsland, Hull, PacificCarrier, ShipMotion, Wake } from './ww2/naval';
 import { DesertGround, DetailMesh, ImpactScars, OmahaTerrain, Woodland, type Detail } from './ww2/terrain';
 import { coastHeight } from './ww2/coast';
@@ -47,24 +50,8 @@ export function TankProp({ position, rotation = 0, helmet = 'm1', color = '#556b
 }
 
 /** A few soldiers standing about (same figure as the battle infantry). */
-function Soldiers({ spots, cloth, accent = '#8a2a2a', helmet = 'm1', scale = 2.2 }: { spots: Vec3[]; cloth: string; accent?: string; helmet?: Helmet; scale?: number }) {
-    const geom = useMemo(() => buildTrenchSoldier({ cloth, accent }, helmet), [cloth, accent, helmet]);
-    const mat = useMemo(() => figureMaterial(), []);
-    useEffect(() => () => { geom.dispose(); }, [geom]);
-    useEffect(() => () => { mat.dispose(); }, [mat]);
-    const fill = (mesh: THREE.InstancedMesh | null) => {
-        if (!mesh) return;
-        const d = new THREE.Object3D();
-        spots.forEach(([x, z, rot], i) => {
-            d.position.set(x, 0, z);
-            d.rotation.set(0, rot, 0);
-            d.scale.setScalar(scale);
-            d.updateMatrix();
-            mesh.setMatrixAt(i, d.matrix);
-        });
-        mesh.instanceMatrix.needsUpdate = true;
-    };
-    return <instancedMesh ref={fill} args={[geom, mat, spots.length]} castShadow />;
+function Soldiers({ spots, cloth, helmet = 'm1', scale = 2.2 }: { spots: Vec3[]; cloth: string; helmet?: Helmet; scale?: number }) {
+    return <Crowd metre={scale * .97} members={spots.map(([x, z, facing], i) => ({ kind: HELMETS[helmet], position: [x, 0, z], facing, tint: cloth, clip: resting(i, true), phase: i * 2.3 % 9 }))} />;
 }
 
 /** A barrage balloon tethered on its cable, bobbing gently. */
@@ -479,7 +466,7 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
     const cabinet = beat === 'cabinet-1940' || beat === 'halifax-peace';
     if (!visiting && beat === 'pearl-harbor') return (
         <group>
-            <WeatherSky top="#4d7186" haze="#a8b6b7" warm="#e4c59b" />
+            <Mood top="#4d7186" horizon="#a8b6b7" />
             <Washington1861 year={1917} />
             <Portrait officer="roosevelt" position={[0, .6, -41]} facing={.1} gesture="speech" />
             <Dispatch position={[0, .42, -38.8]} />
@@ -500,7 +487,7 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
         : [[-31, -6, .24], [-26, -9, -.9], [38, -8, .75], [22, 7, 2.61]];
     return (
         <group>
-            <WeatherSky top={night ? '#1b2640' : '#4f687e'} haze={night ? '#414253' : '#aeb2a9'} warm={night ? '#a96656' : '#ddbb89'} />
+            <Mood top={night ? '#1b2640' : '#4f687e'} horizon={night ? '#414253' : '#aeb2a9'} night={night} />
             <StreetDetail />
             <group position={[40,0,-28]}><StoneFrontage /></group>
             {night && <>
@@ -600,7 +587,7 @@ export function Sudeten1938() {
     }, []);
     return (
         <group>
-            <WeatherSky top="#4f6777" haze="#9eaa98" warm="#d8b28a" />
+            <Mood top="#4f6777" horizon="#9eaa98" />
             <mesh position={[0, .062, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
                 <planeGeometry args={[266, 250]} /><meshStandardMaterial map={terrain} roughness={.98} />
             </mesh>
@@ -716,7 +703,7 @@ export function Midway1942() {
     const withdraw = beat === 'midway-defeat';
     return (
         <group>
-            <WeatherSky top="#4b7289" haze="#9bb3b4" warm="#d7c59c" />
+            <Mood top="#4b7289" horizon="#9bb3b4" />
             <Water color="#295568" y={.78} z={0} size={2400} />
             {strike ? (
                 <>
@@ -791,7 +778,7 @@ export function ElAlamein() {
     }, [won]);
     return (
         <group>
-            <WeatherSky top={night ? '#1d263e' : '#5c788b'} haze={night ? '#534b58' : '#c3ac82'} warm={night ? '#956448' : '#e0b17d'} />
+            <Mood top={night ? '#1d263e' : '#5c788b'} horizon={night ? '#534b58' : '#c3ac82'} night={night} />
             <DesertGround night={night} />
             {!night && <Dunes count={36} inner={105} outer={275} />}
             <ImpactScars seed={211} />
@@ -976,7 +963,7 @@ export function Southwick1944() {
     );
     return (
         <group>
-            <WeatherSky top="#26384d" haze="#647783" warm="#8f8990" />
+            <Mood top="#26384d" horizon="#647783" />
             {!storm && <>
                 <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, .07, 0]} receiveShadow>
                     <planeGeometry args={[78, 52]} />
@@ -1073,7 +1060,7 @@ export function Normandy1944() {
         : [[-21, 104], [12, 123], [-51, 116], [44, 124], [76, 139], [-86, 144]];
     return (
         <group>
-            <WeatherSky top={loss || delayed ? '#303d53' : '#566e7f'} haze={loss || delayed ? '#81858a' : '#aeb2a6'} warm={won ? '#dca66f' : '#bd9b80'} />
+            <Mood top={loss || delayed ? '#303d53' : '#566e7f'} horizon={loss || delayed ? '#81858a' : '#aeb2a6'} />
             <OmahaTerrain />
             <Water z={642} y={.9} size={2500} depth={1180} color={delayed ? '#203e58' : '#156276'} shore rough={delayed} />
             {fighting && <>

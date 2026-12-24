@@ -38,3 +38,6 @@ docs/qa/**/*.png
 docs/qa/**/*.jpg
 docs/qa/**/*.jpeg
 docs/qa/**/*.webp
+
+# Python
+__pycache__/

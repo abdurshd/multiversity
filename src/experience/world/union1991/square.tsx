@@ -1,4 +1,5 @@
 import { PavementMarket } from '../StreetLife';
+import { Wood, type Planted } from '../../look/Wood';
 import { useVisit } from '../../story/visit';
 import { Trolleybus } from '../LivingSets';
 import { useMemo } from 'react';
@@ -97,24 +98,17 @@ function bench(b: Set, x: number, z: number) {
     }
 }
 
-function tree(b: Set, x: number, z: number, h: number, seed: number, late: boolean) {
-    metalLine(b, '#625744', [x, -.01, z], [x + .12, h * .81, z], h * .048);
-    for (let i = 0; i < 7; i++) {
-        const a = i * 2.343 + seed;
-        const radius = h * (.12 + i % 3 * .038);
-        const py = h * (.59 + i % 4 * .09);
-        const pos: [number, number, number] = [x + Math.cos(a) * radius, py, z + Math.sin(a) * radius];
-        metalLine(b, '#71614b', [x, py - h * .19, z], pos, h * .02);
-        if (late) {
-            metalLine(b, '#756652', pos, [pos[0] + Math.cos(a) * h * .12, py + h * .15, pos[2] + Math.sin(a) * h * .14], h * .009);
-            metalLine(b, '#726453', pos, [pos[0] + Math.sin(a) * h * .13, py + h * .12, pos[2] - Math.cos(a) * h * .11], h * .008);
-        } else {
-            piece(b, ['#6d7752', '#6b7f5d', '#879054', '#546d56'][(i + seed) % 4], pos,
-                [h * .35, h * .34, h * .35], 'round');
-            piece(b, ['#526852', '#687856', '#7e8250'][(i + seed) % 3], [pos[0] + Math.sin(a) * h * .11, py - h * .067, pos[2] + Math.cos(a) * h * .08],
-                [h * .25, h * .27, h * .21], 'round');
-        }
-    }
+function tree(x: number, z: number, h: number, late: boolean): Planted {
+    return { at: [x, 0, z], tall: h * 1.35, species: late ? 'bare' : 'linden' };
+}
+
+/** The lindens of the square and the park behind it. */
+function plant(late: boolean) {
+    return [
+        ...Array.from({ length: 12 }, (_, i) => tree((i - 5) * 8.1 + 1.9, 22 + i % 2 * 2.8, 3.5 + i % 4 * .57, late)),
+        ...[-14.6, 14.6].flatMap(x => [-8, 2, 10].map(z => tree(x, z - 2.13, 3.45 + Math.abs(z) * .08, late))),
+        ...Array.from({ length: 24 }, (_, i) => tree(i * 4.8 - 55, -33 - i % 3 * 3, 3.7 + i % 5 * .65, late)),
+    ];
 }
 
 function noticeboard(b: Set) {
@@ -246,20 +240,17 @@ function buildSquare(late: boolean, shortage: boolean) {
         for (let floor = 0; floor < Math.floor(h / 2.45); floor++) for (let bay = -1; bay <= 1; bay++) {
             box(set, pane[(i + floor + bay + 1) % pane.length], [x + bay * 1.82, 1.52 + floor * 2.33, z - 2.637], [1.02, 1.05, .09]);
         }
-        tree(set, x + 1.9, 22 + i % 2 * 2.8, 3.5 + i % 4 * .57, 8 + i, late);
     }
     for (const x of [-14.6, 14.6]) for (const z of [-8, 2, 10]) {
         lamp(set, x, z);
         if (z !== 10) bench(set, x * .86, z);
         box(set, '#aaa28c', [x, .26, z - 2.14], [1.88, .56, 1.91]);
         box(set, '#645a49', [x, .55, z - 2.14], [1.64, .064, 1.69]);
-        tree(set, x, z - 2.13, 3.45 + Math.abs(z) * .08, x > 0 ? 2 : 5, late);
         if (late) {
             box(set, '#c5c9bc', [x, .557, z - 1.3], [1.88, .029, .19]);
             box(set, '#b9c0b3', [x, .557, z - 3.01], [1.88, .025, .18]);
         }
     }
-    for (let i = 0; i < 24; i++) tree(set, i * 4.8 - 55, -33 - i % 3 * 3, 3.7 + i % 5 * .65, i, late);
     for (let i = -22; i < 22; i++) {
         const x = i * 2.38;
         box(set, '#a49d85', [x, .074, 9.1], [2.32, .147, .31]);
@@ -318,6 +309,7 @@ export function Square({ late, shortage }: { late: boolean; shortage: boolean })
     const visit=useVisit();
     const line = useMemo(() => shortage ? residents.concat(waiting) : residents, [shortage]);
     const set = useMemo(() => buildSquare(late, shortage), [late, shortage]);
+    const trees = useMemo(() => plant(late), [late]);
     return <>
         <mesh position={[0, .015, -3.7]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
             <planeGeometry args={[55, 33]} />
@@ -329,6 +321,7 @@ export function Square({ late, shortage }: { late: boolean; shortage: boolean })
         </mesh>
         <FloorContacts contacts={contacts} />
         <Batch set={set} />
+        <Wood trees={trees} />
         {!visit && <Trolleybus late={late}/>}
         <PavementMarket shortage={shortage} late={late}/>
         <Citizens key={line.length} people={line} />

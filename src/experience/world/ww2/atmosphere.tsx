@@ -59,54 +59,6 @@ export function Water({ color, y, z, size, shore = false, rough = false, depth =
     );
 }
 
-export function WeatherSky({ top, haze, warm }: { top: string; haze: string; warm: string }) {
-    const uniforms = useMemo(() => ({
-        top: { value: new THREE.Color(top) },
-        haze: { value: new THREE.Color(haze) },
-        warm: { value: new THREE.Color(warm) },
-        time: { value: 0 },
-    }), [top, haze, warm]);
-    useFrame(({ clock }) => { uniforms.time.value = clock.elapsedTime; });
-    return (
-        <mesh>
-            <sphereGeometry args={[1000, 32, 20]} />
-            <shaderMaterial side={THREE.BackSide} uniforms={uniforms} vertexShader={`
-                varying vec3 viewDirection;
-                void main() {
-                    viewDirection = position;
-                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
-                }
-            `} fragmentShader={`
-                varying vec3 viewDirection;
-                uniform vec3 top, haze, warm;
-                uniform float time;
-                float hash(vec2 a) { return fract(sin(dot(a,vec2(13.4,87.7)))*43758.6); }
-                float noise(vec2 a) {
-                    vec2 i=floor(a), f=fract(a);
-                    f=f*f*(3.-2.*f);
-                    return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);
-                }
-                void main() {
-                    vec3 ray=normalize(viewDirection);
-                    float elevation=max(0.,ray.y);
-                    vec2 p=ray.xz/(.24+elevation);
-                    p*=vec2(2.6,6.2);
-                    p.x+=time*.042;
-                    float cloud=noise(p)*.55+noise(p*2.13)*.29+noise(p*4.31)*.16;
-                    float light=pow(max(0.,dot(ray,normalize(vec3(-.48,.21,-.84)))),8.);
-                    vec3 sky=mix(haze,top,smoothstep(0.,.64,elevation));
-                    sky=mix(sky,warm,light*.62);
-                    sky=mix(sky,top*.62,smoothstep(.38,.68,cloud)*smoothstep(0.,.19,elevation)*.84);
-                    sky+=warm*light*.17*smoothstep(.39,.53,cloud);
-                    gl_FragColor=vec4(sky,1.);
-                    #include <tonemapping_fragment>
-                    #include <colorspace_fragment>
-                }
-            `} />
-        </mesh>
-    );
-}
-
 export function Plume({ position, height, color = '#413c3b', width = 1, delay = 0 }: {
     position: Vec3; height: number; color?: string; width?: number; delay?: number;
 }) {

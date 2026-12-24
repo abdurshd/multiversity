@@ -1,0 +1,108 @@
+import type { Beat, EnvironmentId, Helmet } from '../types';
+import type { ClipName } from './clips';
+import { useExperience } from '../store';
+
+/** Who walks the streets, and who carries a weapon, in each age of the story. */
+export type Period =
+    | 'timurid' | 'colonial' | 'revolution' | 'imperial' | 'victorian' | 'edwardian' | 'petrograd'
+    | 'interwar' | 'wartime' | 'korea' | 'postwar' | 'modern' | 'clinic' | 'future' | 'mars';
+
+export const townsfolk: Record<Period, string[]> = {
+    timurid: ['timurid-man', 'timurid-woman', 'timurid-elder', 'timurid-man'],
+    colonial: ['colonial-man', 'colonial-woman', 'colonial-worker', 'colonial-man'],
+    revolution: ['sansculotte', 'colonial-woman', 'colonial-worker', 'sansculotte'],
+    imperial: ['victorian-man', 'coat-man', 'victorian-woman', 'victorian-man'],
+    victorian: ['victorian-man', 'victorian-woman', 'worker', 'victorian-man'],
+    edwardian: ['coat-man', 'victorian-woman', 'worker', 'victorian-man'],
+    petrograd: ['worker', 'headscarf-woman', 'coat-man', 'worker'],
+    interwar: ['coat-man', 'coat-woman', 'worker', 'coat-man'],
+    wartime: ['coat-man', 'coat-woman', 'worker', 'coat-woman'],
+    korea: ['hanbok-woman', 'hanbok-man', 'coat-man', 'hanbok-woman'],
+    postwar: ['coat-man', 'coat-woman', 'modern-man-5', 'headscarf-woman'],
+    modern: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-2', 'modern-man-3', 'modern-woman-4', 'modern-man-4', 'modern-woman-3'],
+    clinic: ['nurse', 'doctor', 'medic', 'doctor-woman'],
+    future: ['future-man', 'future-woman', 'modern-man-3', 'future-woman', 'modern-woman-2'],
+    mars: ['suited'],
+};
+
+export const soldiery: Record<Period, string[]> = {
+    timurid: ['timurid-spear', 'timurid-archer'],
+    colonial: ['musketeer'],
+    revolution: ['musketeer', 'grenadier'],
+    imperial: ['guard-1825'],
+    victorian: ['civilwar'],
+    edwardian: ['soldier-1914'],
+    petrograd: ['greatcoat-1917'],
+    interwar: ['stahlhelm'],
+    wartime: ['brodie'],
+    korea: ['m1'],
+    postwar: ['m1'],
+    modern: ['police'],
+    clinic: ['medic'],
+    future: ['suited'],
+    mars: ['suited'],
+};
+
+export function periodOf(environment: EnvironmentId): Period {
+    switch (environment) {
+        case 'samarkand-day': case 'samarkand-dusk': case 'winter-march': case 'great-wall': case 'anatolia': return 'timurid';
+        case 'philadelphia': case 'philadelphia-winter': case 'valley-forge': case 'yorktown': case 'versailles': case 'london': return 'colonial';
+        case 'paris-1789': case 'paris-terror': case 'varennes': case 'valmy': case 'marengo': return 'revolution';
+        case 'senate-1825': case 'senate-1825-dusk': case 'assembly-1825': return 'imperial';
+        case 'springfield': case 'washington-1861': case 'charleston-harbor': case 'antietam': case 'gettysburg': case 'fords-theatre': return 'victorian';
+        case 'sarajevo-1914': case 'berlin-1914': case 'marne-1914': case 'western-front': case 'compiegne': case 'washington-1917': return 'edwardian';
+        case 'petrograd-1917': case 'smolny-1917': return 'petrograd';
+        case 'munich-1923': case 'munich-court-1924': case 'reich-office-1933': case 'berlin-1933': case 'berlin-fire-1933': case 'wolfsschanze-1944': case 'berlin-1944': return 'interwar';
+        case 'london-1940': case 'sudeten-1938': case 'midway-1942': case 'el-alamein': case 'southwick-1944': case 'normandy-1944': return 'wartime';
+        case 'seoul-1945': case 'busan-1950': case 'incheon-1950': case 'chosin-1950': case 'panmunjom-1953': return 'korea';
+        case 'mars-2150': return 'mars';
+        case 'earth-2100': case 'space-2200': case 'council-3000': return 'future';
+        case 'ai-campus': case 'ai-control': case 'ai-datacenter': case 'ai-city':
+        case 'covid-hospital': case 'covid-depot': case 'covid-city': return 'modern';
+        default: return 'postwar';
+    }
+}
+
+function placeOf(beat: Beat | undefined, beats: Record<string, Beat>): EnvironmentId | undefined {
+    if (beat && 'environment' in beat) return beat.environment;
+    // an ending has no place of its own: use the opening scene's
+    for (const other of Object.values(beats)) if ('environment' in other) return other.environment;
+    return undefined;
+}
+
+/** The age the player is standing in. */
+export function usePeriod(): Period {
+    return useExperience(state => {
+        const place = state.script && placeOf(state.script.beats[state.beatId], state.script.beats);
+        return place ? periodOf(place) : 'modern';
+    });
+}
+
+/** Which crowd soldier wears which helmet. */
+export const HELMETS: Record<Helmet, string> = { brodie: 'brodie', adrian: 'adrian', stahlhelm: 'stahlhelm', pickelhaube: 'pickelhaube', kepi: 'soldier-1914', m1: 'm1' };
+
+const RESTING: ClipName[] = ['idle', 'talk', 'wait', 'listen', 'look', 'talk2', 'idle', 'nod'];
+const GUARDING: ClipName[] = ['breathe', 'wait', 'breathe', 'look'];
+
+/** A quiet pose for bystander n, so that a group does not breathe in step. */
+export const resting = (n: number, guard = false): ClipName => {
+    const set = guard ? GUARDING : RESTING;
+    return set[((n * 5 + (n >> 3)) % set.length + set.length) % set.length];
+};
+
+export const armed = (kind: string) => Object.values(soldiery).some(kinds => kinds.includes(kind)) && kind !== 'suited' && kind !== 'police' && kind !== 'medic';
+
+/** Ground covered in a second by each gait, in metres, for a person of average height. */
+export const STEP = { stroll: .8, walk: 1.1, march: 1.05, run: 2.85, charge: 2.85 } as const;
+
+/** Metres covered in a second by a horse's walk and gallop. */
+export const HOOF = { walk: .96, run: 6 } as const;
+/** How far a rider is lifted off the ground, in metres. */
+export const SADDLE = { horse: .64, 'horse-light': .64, 'horse-dark': .64, 'horse-grey': .64, camel: .84, donkey: .3 } as const;
+
+/** Gait and playback rate for someone moving at a given pace. */
+export function gaitFor(pace: number, soldier = false): { clip: ClipName; rate: number } {
+    if (pace > 2.3) return { clip: soldier ? 'charge' : 'run', rate: Math.min(pace / STEP.run, 1.7) };
+    const clip = soldier ? 'march' : 'walk';
+    return { clip, rate: Math.min(Math.max(pace / STEP[clip], .55), 2) };
+}

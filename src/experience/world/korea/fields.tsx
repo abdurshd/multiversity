@@ -9,7 +9,7 @@ import { Flyover } from './aircraft';
 import { FieldCar, MapBoard } from './civic';
 import { PeriodFigure } from './figures';
 import { FleetShip, HarborFront, HarborWater, RampBoat } from './harbor';
-import { Batch, Block, DriftingSmoke, Grove, MountainChain, People, Ribbon, type Point } from './scenery';
+import { Batch, Block, DriftingSmoke, Grove, People, Ribbon, type Point } from './scenery';
 
 const river: Point[] = [[-225, 0.19, -6], [-110, 0.2, -15], [-42, 0.25, -10], [17, 0.21, -15], [61, 0.24, -12], [124, 0.22, -2], [236, 0.23, -9]];
 const coldRoad: Point[] = [[-14, 0.14, -126], [-1, 0.15, -64], [6.4, 0.15, -24], [-0.7, 0.14, 14], [6.5, 0.16, 62], [4, 0.17, 108], [24, 0.17, 173]];
@@ -132,7 +132,6 @@ export function DivisionCrossing() {
         <People at={[-7.5, 0.15, -5.4]} count={17} military seed={51} speed={0.65} spread={3.5} />
         <People at={[7.4, 0.15, -10.5]} count={14} military seed={23} speed={0.59} spread={3.4} />
         <DriftingSmoke at={[-16, 0.17, -17]} height={10} phase={0.2} color="#605c4d" />
-        <MountainChain centers={[[-83, -121, 88, 77, 43], [51, -138, 106, 93, 58], [141, -111, 104, 66, 39]]} />
         <Grove count={105} seed={55} strips={[[-31, -43, 39, 45], [44, -39, 48, 70], [-64, -19, 23, 44]]} />
     </>;
 }
@@ -141,7 +140,6 @@ export function Evacuation({ winter = false }: { winter?: boolean }) {
     return <>
         <HarborWater at={[0, 0.28, -41]} width={570} length={157} cold={winter} />
         <HarborFront at={[0, 0, 21]} cold={winter} />
-        <MountainChain centers={[[-110, -193, 110, 102, 70], [30, -190, 124, 104, 63], [162, -155, 113, 72, 32]]} snow={winter} />
         <FleetShip at={[-26, 0.3, -23]} turn={1.17} size={0.8} />
         <FleetShip at={[48, 0.25, -34]} turn={1.35} size={0.59} />
         <Block at={[0, 0.75, -25.4]} size={[11, 1.05, 52.6]} color="#736654" texture={groundNoise('#98866a', [2, 12])} />
@@ -174,7 +172,6 @@ export function RiverFront({ beat }: { beat: string }) {
         <Paddies />
         <Lines z={37} />
         <CraterField />
-        <MountainChain centers={[[-121, -108, 107, 63, 52], [88, -119, 106, 72, 55], [34, -184, 120, 70, 61], [-173, 59, 101, 102, 53], [173, 43, 93, 111, 45]]} />
         <Grove count={126} seed={11} strips={[[-91, -83, 43, 17], [88, -74, 69, 19], [-83, 65, 31, 85], [105, 52, 48, 67], [0, -101, 26, 19]]} />
         <Flag position={[-10, 0.2, 42]} kind="un" height={8.8} size={1.26} />
         <Flag position={[10, 0.2, 54]} kind="korea" height={8.3} size={1.08} />
@@ -233,7 +230,6 @@ export function Reservoir({ beat }: { beat: string }) {
         <Ribbon points={coldRoad} width={8.9} color="#92999a" />
         {[-1.54, 1.54].map(x => <Ribbon key={x} points={coldRoad.map(([px, y, z]) => [px + x, y + 0.024, z])} width={0.84} color="#777f81" />)}
         <Lines snow z={43} />
-        <MountainChain centers={[[-104, -109, 84, 88, 67], [-151, 18, 87, 112, 55], [128, -93, 89, 94, 61], [150, 20, 90, 107, 71], [-31, -191, 147, 88, 67], [101, -222, 131, 105, 83]]} snow />
         <Grove count={180} seed={37} snow strips={[[-62, -58, 72, 66], [68, -19, 74, 107], [-72, 24, 52, 99], [-42, -121, 30, 56], [93, -113, 35, 43]]} />
         <TankProp position={[-44, 0.13, 62]} rotation={Math.PI} helmet="m1" color="#5b746d" />
         <FieldCar at={[9.5, 0.18, 59]} turn={0.71} />

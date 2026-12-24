@@ -68,14 +68,6 @@ function makeDetails() {
         for (const z of [-17, -6, 13]) {
             box('stone', [3.6, 0.5, 3.6], [x, 0.25, z]);
             box('tile', [3.25, 0.14, 3.25], [x, 0.54, z]);
-            column('wood', 0.19, 2.1, [x, 1.3, z]);
-            for (let i = 0; i < 5; i++) {
-                const crown = new THREE.IcosahedronGeometry(1, 1).scale(1.31 - i * 0.18, 2.01 - i * 0.22, 1.14 - i * 0.14);
-                put('leaves', crown, [x + Math.sin(z + i) * 0.19, 2.85 + i * 1.08, z + Math.cos(i + x) * 0.25], [0.05, i, 0.12]);
-            }
-            for (const dx of [-1, 1]) {
-                put('leaves', new THREE.IcosahedronGeometry(0.6, 0), [x + dx, 0.9, z + 0.75]);
-            }
         }
     }
 

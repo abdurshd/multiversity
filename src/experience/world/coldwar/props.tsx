@@ -3,10 +3,10 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { Wood, type Planted } from '../../look/Wood';
 import type { Vec3 } from '../../types';
 import { mulberry32 } from '../parts';
 import { b, InstancedBoxes } from '../modern/kit';
-import type { Placement } from '../greatwar/scenery';
 
 const aluminium = '#b9bec2';
 
@@ -184,32 +184,11 @@ export function Submarine() {
 
 /** Coconut palm with drooping fronds. */
 export function Palms({ spots, seed = 5 }: { spots: Vec3[]; seed?: number }) {
-    const items = useMemo(() => {
+    const trees = useMemo(() => {
         const random = mulberry32(seed);
-        const trunk: Placement[] = [];
-        const fronds: Placement[] = [];
-        for (const [x, y, z] of spots) {
-            const h = 12 + random() * 8;
-            const lean = (random() - 0.5) * 0.3;
-            const yaw = random() * Math.PI * 2;
-            for (let i = 0; i < 6; i++) {
-                const k = i / 6;
-                trunk.push({ at: [x + Math.cos(yaw) * lean * h * k * k, y + h * (k + 1 / 12), z + Math.sin(yaw) * lean * h * k * k], size: [0.7 - k * 0.2, h / 6 + 0.2, 0.7 - k * 0.2], color: i % 2 ? '#8a7356' : '#7a644a' });
-            }
-            const top: Vec3 = [x + Math.cos(yaw) * lean * h, y + h, z + Math.sin(yaw) * lean * h];
-            for (let f = 0; f < 9; f++) {
-                const a = (f / 9) * Math.PI * 2 + random() * 0.3;
-                fronds.push({ at: [top[0] + Math.cos(a) * 3, top[1] - 0.8, top[2] + Math.sin(a) * 3], size: [6.4, 0.12, 1.3], color: f % 2 ? '#3f6a2e' : '#4d7a34', rotation: [0, -a, -0.45] });
-            }
-        }
-        return { trunk, fronds };
+        return spots.map((at): Planted => ({ at, tall: 13 + random() * 9, species: 'palm' }));
     }, [spots, seed]);
-    return (
-        <group>
-            <InstancedBoxes shadow items={items.trunk} />
-            <InstancedBoxes shadow items={items.fronds} />
-        </group>
-    );
+    return <Wood trees={trees} />;
 }
 
 /** R-12 medium-range missile on its trailer; `raised` stands it on the launch pad. */

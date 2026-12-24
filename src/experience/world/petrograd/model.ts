@@ -1,3 +1,4 @@
+import type { Member } from '../../people/Crowd';
 import type { Vec3 } from '../../types';
 
 export type Shape = 'box' | 'taper' | 'pole' | 'head' | 'rim' | 'light';
@@ -9,10 +10,10 @@ export interface Part {
     rotation: Vec3;
 }
 
-export type Model = Record<Shape, Part[]>;
+export type Model = Record<Shape, Part[]> & { people: Member[] };
 
 export function makeModel(): Model {
-    return { box: [], taper: [], pole: [], head: [], rim: [], light: [] };
+    return { box: [], taper: [], pole: [], head: [], rim: [], light: [], people: [] };
 }
 
 export function build(model: Model) {
@@ -25,6 +26,7 @@ export function build(model: Model) {
         head: (position: Vec3, size: Vec3, color: string, rotation?: Vec3) => add('head', position, size, color, rotation),
         rim: (position: Vec3, size: Vec3, color: string, rotation?: Vec3) => add('rim', position, size, color, rotation),
         light: (position: Vec3, size: Vec3, color: string) => add('light', position, size, color),
+        person: (member: Member) => { model.people.push(member); },
     };
 }
 

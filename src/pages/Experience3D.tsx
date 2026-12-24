@@ -20,6 +20,7 @@ import { UnionSceneBoundary } from '../experience/ui/UnionSceneBoundary';
 import { UnionCamera } from '../experience/director/UnionCamera';
 import { CameraDirector } from '../experience/director/CameraDirector';
 import { ExperienceOverlay } from '../experience/ui/Overlay';
+import { installSurfaces } from '../experience/look/surfaces';
 import '../experience/ui/timur.css';
 import { RussianSceneBoundary } from '../experience/russia/RussianSceneBoundary';
 import { LeninStory } from '../experience/ui/LeninCouncil';
@@ -35,6 +36,8 @@ import { hasExperience } from '../experience/available';
 
 /** Episodes that ship their own overlay layout instead of the shared chronicle HUD. */
 const CUSTOM_UI_EPISODES = new Set(['russian-empire', 'lenin-revolution', 'ussr-collapse']);
+
+installSurfaces();
 
 /** Coarse device tier: phones and low-core machines skip the costly passes. */
 function useQualityTier(): 'low' | 'high' {
@@ -85,7 +88,7 @@ function SceneContent({ quality, ready }: { quality: 'low' | 'high'; ready: bool
     return (
         <>
             {visit ? <WitnessStreet/> : <>
-            <WorldScene environment={environment} />
+            <WorldScene environment={environment} fine={quality === 'high'} />
             <ArrivalWitness/>
             {environment === 'samarkand-dusk' && (
                 <directionalLight position={[49, 26, 68]} color="#b9d8ff" intensity={0.72} />
@@ -101,7 +104,7 @@ function SceneContent({ quality, ready }: { quality: 'low' | 'high'; ready: bool
                 <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
                 <HueSaturation saturation={tint} />
                 <BrightnessContrast contrast={battle ? .115 : .05} brightness={-.018} />
-                <Vignette offset={0.24} darkness={beat?.kind === 'battle' ? .32 : .5} />
+                <Vignette offset={0.24} darkness={beat?.kind === 'battle' ? .3 : .38} />
                 <SMAA />
             </EffectComposer>}
         </>
@@ -227,7 +230,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
             fallback={CUSTOM_UI_EPISODES.has(script.chapterId) ? undefined : retry}
             shadows={quality === 'low' ? false : 'soft'}
             dpr={quality === 'low' ? 1 : [1, 1.5]}
-            camera={{ position: [170, 95, 170], fov: 50, near: 0.5, far: 1200 }}
+            camera={{ position: [170, 95, 170], fov: 50, near: 0.5, far: 4200 }}
             gl={{ antialias: quality === 'low', powerPreference: 'high-performance' }}
             onCreated={({ gl }) => {
                 const context = gl.getContext();

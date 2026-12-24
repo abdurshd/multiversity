@@ -1,6 +1,10 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef, useCallback } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { Wood, type Planted } from '../../look/Wood';
+import { SNOWED } from '../../look/foliage';
+import { gaitFor } from '../../people/casting';
+import { Crowd, type Live, type Member } from '../../people/Crowd';
 import { mulberry32 } from '../parts';
 import { groundNoise, softSprite } from '../textures';
 
@@ -91,33 +95,18 @@ export function MountainChain({ centers, snow = false, seed = 31 }: { centers: [
 }
 
 export function Grove({ strips, count, seed, snow = false }: { strips: [number, number, number, number][]; count: number; seed: number; snow?: boolean }) {
-    const { trunks, branches, caps } = useMemo(() => {
+    const trees = useMemo(() => {
         const rand = mulberry32(seed);
-        const trunks: Instance[] = [];
-        const branches: Instance[] = [];
-        const caps: Instance[] = [];
-        for (let i = 0; i < count; i++) {
+        return Array.from({ length: count }, (_, i): Planted => {
             const [x, z, w, d] = strips[i % strips.length];
-            const dx = x + (rand() - 0.5) * w;
-            const dz = z + (rand() - 0.5) * d;
-            const height = (snow ? 3.5 : 4.2) + rand() * 7;
-            const turn = rand() * 6.28;
-            trunks.push({ at: [dx, height * 0.35, dz], size: [height * 0.05, height * 0.7, height * 0.055], turn, color: '#504639' });
-            for (let level = 0; level < 3; level++) {
-                const radius = height * (0.4 - level * 0.077);
-                const y = height * (0.43 + level * 0.21);
-                const offset = (rand() - 0.5) * height * (snow ? 0.075 : 0.26);
-                branches.push({ at: [dx + offset, y, dz], size: [radius, height * 0.5, radius * (0.72 + rand() * 0.35)], turn, color: ['#3c544b', '#53694c', '#657656', '#394c40'][Math.floor(rand() * 4)] });
-                if (snow && rand() > 0.18) caps.push({ at: [dx + offset, y + height * 0.095, dz], size: [radius * 0.86, height * 0.37, radius * 0.79], turn, color: ['#bdcbd0', '#e5e8e4', '#9faeb6'][level] });
-            }
-        }
-        return { trunks, branches, caps };
+            return {
+                at: [x + (rand() - 0.5) * w, 0, z + (rand() - 0.5) * d], tall: 7 + rand() * 9,
+                species: snow ? (rand() < .8 ? 'spruce' : 'bare') : rand() < .65 ? 'pine' : 'oak',
+                leaf: snow ? SNOWED[i % 3] : undefined,
+            };
+        });
     }, [count, seed, snow, strips]);
-    return <>
-        <Batch items={trunks} />
-        <Batch items={branches} form={snow ? 'conifer' : 'leaf'} shadow />
-        {snow && <Batch items={caps} form="conifer" />}
-    </>;
+    return <Wood trees={trees} far={count > 60} shadow />;
 }
 
 export function Ribbon({ points, width, color, repeat = [3, 13], wet = false }: { points: Point[]; width: number; color: string; repeat?: [number, number]; wet?: boolean }) {
@@ -175,57 +164,18 @@ export function DriftingSmoke({ at, height = 28, color = '#41424a', phase = 0 }:
 }
 
 export function People({ at, count, seed, winter = false, military = false, heading = 0, speed = 0.75, spread = 7 }: { at: Point; count: number; seed: number; winter?: boolean; military?: boolean; heading?: number; speed?: number; spread?: number }) {
-    const body = useRef<THREE.InstancedMesh>(null);
-    const figures = useMemo(() => {
+    const members = useMemo<Member[]>(() => {
         const rand = mulberry32(seed);
+        const coats = winter ? ['#747e7b', '#a09b7a', '#59646a', '#77705c'] : military ? ['#7b8654', '#6c7753', '#827c57'] : ['#c0ad8c', '#7a6a7c', '#906a52', '#4b6070', '#d9cfb4'];
+        const kinds = military ? ['m1'] : winter ? ['coat-man', 'headscarf-woman', 'coat-woman'] : ['hanbok-woman', 'hanbok-man', 'coat-man', 'headscarf-woman'];
         return Array.from({ length: count }, (_, i) => ({
-            x: (rand() - 0.5) * spread, z: -i * 0.92, height: 1.55 + rand() * 0.55,
-            coat: (winter ? ['#747e7b', '#a09b7a', '#495250', '#77705c'] : military ? ['#626d43', '#555e42', '#827c57'] : ['#c0ad8c', '#5e5260', '#806352', '#394b55', '#a48962'])[i % (winter ? 4 : military ? 3 : 5)],
-            turn: (rand() - 0.5) * 0.5, bag: i % 3 === 1,
+            kind: kinds[Math.floor(rand() * kinds.length)], position: [(rand() - .5) * spread, 0, -i * .92] as const, size: .95 + rand() * .1,
+            facing: (rand() - .5) * .2, tint: coats[Math.floor(rand() * coats.length)], clip: gaitFor(speed * 1.2, military).clip, phase: rand() * 5,
         }));
-    }, [count, military, seed, spread, winter]);
-    const dummy = useMemo(() => new THREE.Object3D(), []);
-    useLayoutEffect(() => {
-        const mesh = body.current;
-        if (!mesh) return;
-        const tint = new THREE.Color();
-        figures.forEach((person, i) => {
-            const colors = [person.coat, '#58483c', '#343632', '#343632', person.bag ? '#a38456' : person.coat, person.coat];
-            colors.forEach((color, j) => mesh.setColorAt(i * 6 + j, tint.set(color)));
-        });
-        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-    }, [figures]);
-    useFrame(({ clock }) => {
-        const mesh = body.current;
-        if (!mesh) return;
-        figures.forEach((person, i) => {
-            const t = clock.elapsedTime;
-            const spacing = figures.length * 0.92;
-            const z = figures.length > 9 ? -((Math.abs(person.z) + spacing - (t * speed) % spacing) % spacing) : person.z + Math.sin(t * 0.26) * speed * 7;
-            const gait = Math.sin(t * 5.2 + i * 1.7) * speed;
-            const h = person.height;
-            const pieces: [Point, Point, number][] = [
-                [[person.x, h * 0.62, z], [0.48, h * 0.48, 0.29], 0],
-                [[person.x, h * 0.96, z + 0.04], [0.26, 0.31, 0.28], 0],
-                [[person.x - 0.13, h * 0.23, z + gait * 0.21], [0.17, h * 0.49, 0.17], gait * 0.45],
-                [[person.x + 0.13, h * 0.23, z - gait * 0.21], [0.17, h * 0.49, 0.17], -gait * 0.45],
-                [[person.x - 0.33, h * 0.64, z - 0.08], [0.19, h * 0.39, 0.26], -gait * 0.32],
-                [[person.x + 0.33, h * 0.65, z + 0.06], [0.19, h * 0.39, 0.22], gait * 0.32],
-            ];
-            pieces.forEach(([position, size, pitch], j) => {
-                dummy.position.set(...position);
-                dummy.scale.set(...size);
-                dummy.rotation.set(pitch, person.turn, 0);
-                dummy.updateMatrix();
-                mesh.setMatrixAt(i * 6 + j, dummy.matrix);
-            });
-        });
-        mesh.instanceMatrix.needsUpdate = true;
-    });
-    return <group position={at} rotation={[0, heading, 0]}>
-        <instancedMesh ref={body} args={[undefined, undefined, count * 6]} frustumCulled={false} castShadow>
-            <boxGeometry args={[1, 1, 1]} />
-            <meshStandardMaterial roughness={1} />
-        </instancedMesh>
-    </group>;
+    }, [count, military, seed, spread, winter, speed]);
+    const drive = useCallback((live: Live[], time: number) => {
+        const length = Math.max(members.length, 9) * .92;
+        live.forEach((p, i) => { p.z = -length + (time * speed + length - i * .92) % length; });
+    }, [members, speed]);
+    return <group position={at} rotation={[0, heading, 0]}><Crowd members={members} metre={1.08} drive={drive} /></group>;
 }

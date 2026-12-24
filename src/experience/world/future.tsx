@@ -5,6 +5,7 @@ import { Lagoon } from './places/Lagoon';
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { Wood, type Planted } from '../look/Wood';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
 import { Water } from './ww2/atmosphere';
@@ -183,18 +184,13 @@ function SeaWindow({ silent }: { silent: boolean }) {
 
 /** Raised beds with shade trees: the city grew green when it stopped burning fuel. */
 function Planters({ spots, dead }: { spots: [number, number][]; dead: boolean }) {
+    const trees = useMemo(() => spots.map(([x, z], i): Planted => ({ at: [x, 1.4, z], tall: 12 + i % 3 * 1.6, species: dead ? 'bare' : i % 4 === 0 ? 'palm' : 'oak' })), [spots, dead]);
     return (
         <group>
             <InstancedBoxes shadow items={spots.flatMap(([x, z]) => [
                 b(x, 0.7, z, 5, 1.4, 5, dead ? '#5c5852' : '#eef1f2'), b(x, 1.42, z, 4.4, 0.1, 4.4, dead ? '#3b3530' : '#3f6b3a'),
-                b(x, 3.6, z, 0.6, 4.6, 0.6, dead ? '#2b2622' : '#6a4a32'),
             ])} />
-            {!dead && spots.map(([x, z], i) => (
-                <group key={i} position={[x, 7.4, z]}>
-                    <mesh castShadow scale={[1, 0.8, 1]}><icosahedronGeometry args={[3.1, 1]} /><meshStandardMaterial color="#4f9a4a" roughness={0.9} flatShading /></mesh>
-                    <mesh castShadow position={[1.6, 1.3, 0.6]}><icosahedronGeometry args={[1.9, 1]} /><meshStandardMaterial color="#63ad52" roughness={0.9} flatShading /></mesh>
-                </group>
-            ))}
+            <Wood trees={trees} />
         </group>
     );
 }

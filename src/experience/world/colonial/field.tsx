@@ -1,6 +1,8 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { Wood, type Planted } from '../../look/Wood';
+import { SNOWED } from '../../look/foliage';
 import { simRef } from '../../battle/BattleView';
 import type { Vec3 } from '../../types';
 import { mulberry32 } from '../parts';
@@ -210,33 +212,15 @@ export function Grove({ at, count, span, snowy = false, seed = 7 }: {
     at: Vec3; count: number; span: [number, number]; snowy?: boolean; seed?: number;
 }) {
     const [width, depth] = span;
-    const model = useMemo(() => {
+    const trees = useMemo(() => {
         const rand = mulberry32(seed);
-        return Array.from({ length: count }, (_, i) => {
-            const size = 0.69 + rand() * 0.78;
-            const offset = (i % 3 - 1) * 0.52;
-            const foliage = snowy ? ['#3a5552', '#43615b', '#4f6860'] : ['#3b513b', '#4e6343', '#596e47'];
-            const trunk: Piece[] = [
-                beam([0, -0.5, 0], [offset, 5.8, 0.13], 0.61, '#5e4738'),
-                beam([0, 1.4, 0], [1.45, 4, 0.31], 0.26, '#654e3b'),
-            ];
-            for (let b = 0; b < 4; b++) {
-                const y = 3.3 + b * 1.17;
-                const x = Math.sin(i * 9 + b) * (1.24 - b * 0.19);
-                const w = 4.8 - 0.67 * b;
-                if (snowy) {
-                    trunk.push(
-                        piece('cone', [x, y, b % 2 ? -0.36 : 0.24], [w, 3.17, w * 0.88], foliage[b % 3], [0.09, i, -0.1 + b * 0.05]),
-                        piece('cone', [x - 0.35, y + 0.55, -0.13], [w * 0.77, 2.42, w * 0.75], '#d7e1e2', [0.07, i, 0.15]),
-                    );
-                } else {
-                    trunk.push(piece('stone', [x * 1.38, y, Math.sin(i + b * 2) * 1.32], [w, w * 0.81, w * 0.91], foliage[b % 3], [0, i, b]));
-                }
-            }
-            return place(trunk, [(rand() - 0.5) * width, 0, (rand() - 0.5) * depth], rand() * Math.PI, size);
-        }).flat();
+        return Array.from({ length: count }, (_, i): Planted => ({
+            at: [(rand() - 0.5) * width, 0, (rand() - 0.5) * depth], tall: 11 + rand() * 9,
+            species: snowy ? (rand() < .5 ? 'bare' : 'spruce') : rand() < .7 ? 'oak' : 'linden',
+            leaf: snowy ? SNOWED[i % 3] : undefined,
+        }));
     }, [count, depth, seed, snowy, width]);
-    return <group position={at}><Scenery pieces={model} shadow /></group>;
+    return <group position={at}><Wood trees={trees} far={count > 60} shadow /></group>;
 }
 
 /** A ribbon follows the near shoreline and rises gently into the distant terrain. */

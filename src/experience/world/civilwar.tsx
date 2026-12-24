@@ -16,7 +16,7 @@ import { useLincolnScene, whiteHouseScenes } from './civilwar/useLincolnScene';
 import { AntietamCreek, FieldSurface, Orchard } from './civilwar/fields';
 import { Farmland } from './civilwar/Farmland';
 import { cemeteryRidge } from './civilwar/ridge';
-import { CivilAtmosphere } from './civilwar/atmosphere';
+import { Mood } from '../look/Mood';
 import { ReliefVessel } from './civilwar/harbor';
 import { PeriodFigure } from './civilwar/figures';
 import { LincolnEndingCamera, MarchingRanks, TelegraphOffice, WashingtonAction } from './civilwar/staging';
@@ -634,7 +634,7 @@ export function Springfield() {
     const depotLabel = labels.find(hotspot => hotspot.id === 'train')?.label ?? 'Great Western Depot';
     return (
         <group>
-            <CivilAtmosphere place="town" />
+            <Mood top="#3a4268" horizon="#d98a62" sun="#ffb47c" />
             <GroundDetail width={20} length={160} position={[0, 0.04, -20]} tone="#a6967e" />
             <GroundDetail width={220} length={15} position={[0, 0.046, 18]} tone="#a08d76" />
             <Blocks shadows={false} pieces={[-1, 1].flatMap(side =>
@@ -825,7 +825,7 @@ export function Washington1861({ year = 1861 }: { year?: 1861 | 1917 }) {
                 <planeGeometry args={[24, 200]} />
                 <meshStandardMaterial color="#8a7a62" roughness={1} />
             </mesh> : <>
-                <CivilAtmosphere place="city" />
+                <Mood top="#5f88b0" horizon="#ddd0b8" />
                 <GroundDetail width={25} length={200} position={[0, 0.044, 20]} tone="#b3a58c" />
                 <WashingtonAction id={id} />
                 {id === 'war-begins' && <>
@@ -1008,7 +1008,7 @@ export function CharlestonHarbor() {
     useEffect(() => () => water.dispose(), [water]);
     return (
         <group>
-            <CivilAtmosphere place="harbor" />
+            <Mood top="#26365c" horizon="#d08a68" sun="#ffb07a" />
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.17, 0]} receiveShadow>
                 <planeGeometry args={[900, 900]} />
                 <meshStandardMaterial color="#37545f" roughness={0.82} metalness={0.04} bumpMap={water} bumpScale={0.21} envMapIntensity={0.31} />
@@ -1098,7 +1098,7 @@ export function AntietamField() {
     const roof = useMemo(() => gableGeometry(11, 3, 15), []);
     return (
         <group>
-            <CivilAtmosphere place="battle" />
+            <Mood top="#5a86b0" horizon="#dccfb0" />
             <FieldSurface antietam />
             {lost && <>
                 <PeriodFigure person="lee" position={[-28, 0, -8]} facing={0.58} />
@@ -1190,7 +1190,7 @@ export function GettysburgField() {
     const copse = useMemo<[number, number, number][]>(() => [[6, 0, 58], [12, 0, 63], [13, 0, 69], [2, 0, 66], [17, 0, 58]], []);
     return (
         <group>
-            <CivilAtmosphere place="battle" />
+            <Mood top="#5a86b0" horizon="#dccfb0" />
             {field ? <Farmland /> : <FieldSurface />}
             {briefing && <>
                 <MarchingRanks position={[-18, 0, 59]} columns={delayed ? 6 : 10} rows={3} />

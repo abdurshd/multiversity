@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { Crowd } from '../../people/Crowd';
 import type { Vec3 } from '../../types';
 
 import { seeded, type Model, type Part, type Shape } from './model';
@@ -38,7 +39,10 @@ function Batch({ items, shape }: { items: Part[]; shape: Shape }) {
 }
 
 export function Scenery({ model }: { model: Model }) {
-    return <>{shapes.map((shape) => model[shape].length > 0 && <Batch key={shape} items={model[shape]} shape={shape} />)}</>;
+    return <>
+        {shapes.map((shape) => model[shape].length > 0 && <Batch key={shape} items={model[shape]} shape={shape} />)}
+        {model.people.length > 0 && <Crowd members={model.people} metre={.97} />}
+    </>;
 }
 
 type Finish = 'cobble' | 'brick' | 'wood' | 'plaster';

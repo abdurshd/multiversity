@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { Wood, type Planted } from '../../look/Wood';
 import { mulberry32 } from '../parts';
 import type { Vec3 } from '../../types';
 
@@ -146,36 +147,13 @@ export function Grove({ positions, style = 'linden', seed = 13 }: {
     style?: 'linden' | 'poplar' | 'forest';
     seed?: number;
 }) {
-    const { trunks, crowns } = useMemo(() => {
+    const trees = useMemo(() => {
         const random = mulberry32(seed);
-        const trunks: Placement[] = [];
-        const crowns: Placement[] = [];
-        const colors = style === 'poplar' ? ['#67764c', '#7f8850', '#4c623d', '#9b995c'] : ['#4b6448', '#63794c', '#7e8653', '#405740'];
-        for (const [x, y, z] of positions) {
-            const s = 0.7 + random() * 0.65;
-            const narrow = style === 'poplar';
-            const tall = style === 'forest';
-            const stem = (narrow ? 5 : tall ? 11 : 6) * s;
-            trunks.push({ at: [x, y + stem / 2, z], size: [0.68 * s, stem, 0.68 * s], color: '#5b4939' });
-            for (let lobe = 0; lobe < 6; lobe++) {
-                const angle = random() * Math.PI * 2;
-                const offset = narrow ? random() * 0.9 : random() * 2.9;
-                const crownY = stem * 0.69 + lobe * (narrow ? 1.14 : 0.66) * s;
-                const radius = (narrow ? 1.34 : tall ? 2.7 : 2.55) * (0.64 + random() * 0.52) * s;
-                crowns.push({
-                    at: [x + Math.cos(angle) * offset * s, y + crownY, z + Math.sin(angle) * offset * s],
-                    size: [radius, radius * (narrow ? 1.9 : 1.12), radius * 0.9],
-                    color: colors[Math.floor(random() * colors.length)],
-                    rotation: [0.12, angle, -0.17],
-                });
-                if (lobe < 3 && !narrow) {
-                    trunks.push({ at: [x + offset * 0.25, y + stem * 0.76, z + offset * 0.18], size: [0.36 * s, 3.1 * s, 0.36 * s], rotation: [0.5, angle, -0.6], color: '#5b4939' });
-                }
-            }
-        }
-        return { trunks, crowns };
+        return positions.map((at): Planted => style === 'poplar' ? { at, tall: 15 + random() * 7, species: 'poplar' }
+            : style === 'forest' ? { at, tall: 15 + random() * 11, species: random() < .3 ? 'pine' : 'oak', leaf: random() < .3 ? '#8a7440' : undefined }
+            : { at, tall: 10 + random() * 6, species: 'linden' });
     }, [positions, seed, style]);
-    return <><Batch items={trunks} shape="trunk" shadow /><Batch items={crowns} shape="crown" shadow /></>;
+    return <Wood trees={trees} far={trees.length > 70} shadow />;
 }
 
 export function Box({ at, size, color, rotation, metalness = 0, shadow = false }: Placement & { metalness?: number; shadow?: boolean }) {

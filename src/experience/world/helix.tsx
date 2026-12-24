@@ -7,6 +7,7 @@ import { DataPortals } from './LivingSets';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { Wood, type Planted } from '../look/Wood';
 import type { Vec3 } from '../types';
 import { Fire, mulberry32 } from './parts';
 import { pavingTexture } from './textures';
@@ -127,18 +128,13 @@ export function JunoOrb({ at, size = 1, mood = 'calm' }: { at: Vec3; size?: numb
 
 /** Round-crowned trees in low planters. */
 export function CityTrees({ spots, night = false }: { spots: [number, number][]; night?: boolean }) {
+    const trees = useMemo(() => spots.map(([x, z], i): Planted => ({ at: [x, 1, z], tall: 11 + i % 3 * 1.5, species: i % 3 ? 'linden' : 'oak' })), [spots]);
     return (
         <group>
             <InstancedBoxes shadow items={spots.flatMap(([x, z]) => [
                 b(x, 0.5, z, 4.6, 1, 4.6, night ? '#3a4048' : '#cfd3cf'),
-                b(x, 3.4, z, 0.6, 5, 0.6, night ? '#2a231d' : '#6a4a32'),
             ])} />
-            {spots.map(([x, z], i) => (
-                <group key={i} position={[x, 7.6, z]}>
-                    <mesh castShadow scale={[1, 0.82, 1]}><icosahedronGeometry args={[3, 1]} /><meshStandardMaterial color={night ? '#1f3a2a' : '#4f9a4a'} roughness={0.9} flatShading /></mesh>
-                    <mesh castShadow position={[1.5, 1.2, 0.5]}><icosahedronGeometry args={[1.8, 1]} /><meshStandardMaterial color={night ? '#27452f' : '#63ad52'} roughness={0.9} flatShading /></mesh>
-                </group>
-            ))}
+            <Wood trees={trees} />
         </group>
     );
 }

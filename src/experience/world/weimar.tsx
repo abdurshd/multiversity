@@ -188,7 +188,7 @@ export function Munich1923() {
             {battle && <Crowd spots={[{ at: [-30, 0, 30], count: 14, spread: 6, facing: 1.2 }, { at: [32, 0, 20], count: 14, spread: 6, facing: -1.3 }]} palette={civilians} seed={29} />}
             {police && <PoliceCordon />}
             {police && <group>
-                <PeriodFigure at={[-3, 0, -36]} wardrobe="soldier" coat="#2f463b" facing={0} scale={2.5} gesture={0.1} />
+                <PeriodFigure at={[-3, 0, -36]} wardrobe="soldier" coat="#2f463b" facing={0} scale={2.5} />
                 <Motorcar at={[-26, 0, -30]} angle={0.4} scale={1.9} />
             </group>}
             {column && <Crowd spots={[

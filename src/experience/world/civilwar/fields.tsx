@@ -1,5 +1,6 @@
-import { useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import * as THREE from 'three';
+import { Wood, type Planted } from '../../look/Wood';
 import type { Vec3 } from '../../types';
 import { mulberry32 } from '../parts';
 import { groundNoise } from '../textures';
@@ -41,58 +42,11 @@ export function FieldSurface({ antietam = false }: { antietam?: boolean }) {
 }
 
 export function Orchard({ trees, seed = 38 }: { trees: Vec3[]; seed?: number }) {
-    const trunk = useRef<THREE.InstancedMesh>(null);
-    const crowns = useRef<THREE.InstancedMesh>(null);
-    const { trunks, leaves } = useMemo(() => {
+    const planted = useMemo(() => {
         const random = mulberry32(seed);
-        return {
-            trunks: trees.map(([x, y, z]) => {
-                const h = 3.8 + random() * 3.8;
-                return { x, y, z, h, tw: 0.23 + random() * 0.26, lean: (random() - 0.5) * 0.23 };
-            }),
-            leaves: Array.from({ length: trees.length * 5 }, () => [random(), random(), random(), random()]),
-        };
+        return trees.map((at): Planted => ({ at, tall: 7 + random() * 5, species: random() < .75 ? 'oak' : 'linden', girth: 1.1 }));
     }, [trees, seed]);
-    const fill = () => {
-        const d = new THREE.Object3D();
-        const colors = ['#566646', '#526845', '#657653', '#6e7858', '#485d42'].map(c => new THREE.Color(c));
-        trunks.forEach(({ x, y, z, h, tw, lean }, i) => {
-            d.position.set(x, y + h * 0.48, z);
-            d.scale.set(tw, h, tw);
-            d.rotation.set(0, 0, lean);
-            d.updateMatrix();
-            trunk.current?.setMatrixAt(i, d.matrix);
-            for (let n = 0; n < 5; n++) {
-                const index = i * 5 + n;
-                const [a, b, c, r] = leaves[index];
-                d.position.set(x + (a - 0.55) * h * 0.8, y + h * (0.78 + b * 0.42), z + (c - 0.5) * h * 0.78);
-                d.scale.set((0.22 + r * 0.21) * h, (0.20 + a * 0.30) * h, (0.28 + c * 0.15) * h);
-                d.rotation.set(a, r * Math.PI, b * 0.5);
-                d.updateMatrix();
-                crowns.current?.setMatrixAt(index, d.matrix);
-                crowns.current?.setColorAt(index, colors[(i + n) % colors.length]);
-            }
-        });
-        if (trunk.current) {
-            trunk.current.instanceMatrix.needsUpdate = true;
-            trunk.current.computeBoundingSphere();
-        }
-        if (crowns.current) {
-            crowns.current.instanceMatrix.needsUpdate = true;
-            if (crowns.current.instanceColor) crowns.current.instanceColor.needsUpdate = true;
-            crowns.current.computeBoundingSphere();
-        }
-    };
-    return <group>
-        <instancedMesh ref={m => { trunk.current = m; fill(); }} args={[undefined, undefined, trunks.length]} castShadow>
-            <cylinderGeometry args={[0.68, 1.18, 1, 6]} />
-            <meshStandardMaterial color="#635041" roughness={1} />
-        </instancedMesh>
-        <instancedMesh ref={m => { crowns.current = m; fill(); }} args={[undefined, undefined, leaves.length]} castShadow>
-            <icosahedronGeometry args={[1, 1]} />
-            <meshStandardMaterial flatShading roughness={1} />
-        </instancedMesh>
-    </group>;
+    return <Wood trees={planted} far={trees.length > 60} shadow />;
 }
 
 function creekX(z: number) {

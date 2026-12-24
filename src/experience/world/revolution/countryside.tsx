@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { Wood, type Planted } from '../../look/Wood';
 import type { Vec3 } from '../../types';
 import { mulberry32 } from '../parts';
 import { softSprite } from '../textures';
@@ -164,19 +165,9 @@ export function Air({ at, area, color, density = 10, opacity = 0.2, sparks = fal
 type GroveTree = { x: number; y?: number; z: number; h: number; poplar?: boolean };
 
 export function Groves({ trees }: { trees: GroveTree[] }) {
-    const groups = useMemo(() => {
-        const trunks = [];
-        const crowns = [];
-        for (const [i, { x, y = 0, z, h, poplar }] of trees.entries()) {
-            trunks.push(piece([x, y + h * 0.28, z], [h * 0.065, h * 0.58, h * 0.072], '#62513b', [0, 0, Math.sin(i) * 0.065]));
-            const color = ['#52643f', '#68764a', '#5b6e48', '#788052', '#485c41'][i % 5];
-            const w = h * (poplar ? 0.31 : 0.67);
-            crowns.push(piece([x - w * 0.08, y + h * 0.68, z], [w, h * 0.65, w * 0.85], color, [0, i, Math.sin(i) * 0.09]));
-            crowns.push(piece([x + w * 0.25, y + h * 0.63, z + w * 0.12], [w * 0.76, h * 0.48, w * 0.7], ['#617444', '#697e4a', '#75804c'][i % 3], [0, i * 2, 0.12]));
-        }
-        return { trunks, crowns };
-    }, [trees]);
-    return <><Batch shape="round" pieces={groups.trunks} /><Batch shape="oval" pieces={groups.crowns} shadows /></>;
+    const planted = useMemo(() => trees.map(({ x, y = 0, z, h, poplar }, i): Planted => (
+        { at: [x, y, z], tall: h * 1.25, species: poplar ? 'poplar' : i % 3 ? 'oak' : 'linden' })), [trees]);
+    return <Wood trees={planted} far={trees.length > 70} shadow />;
 }
 
 function Windmill({ at }: { at: Vec3 }) {

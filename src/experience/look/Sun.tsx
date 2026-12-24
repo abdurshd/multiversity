@@ -1,0 +1,48 @@
+import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { DirectionalLight, Matrix4, MathUtils, Object3D, Vector3 } from 'three';
+
+const forward = new Vector3(), focus = new Vector3(), side = new Vector3(), up = new Vector3(), turn = new Matrix4();
+const HIGH = new Vector3(0, 1, 0), NONE = new Vector3();
+
+/** Sunlight whose shadow map stays on what the camera is looking at, so that shadows are crisp up close. */
+export function Sun({ from, colour, intensity, shadow = true, size = 2048 }: {
+    from: readonly [number, number, number]; colour: string; intensity: number; shadow?: boolean; size?: number;
+}) {
+    const light = useRef<DirectionalLight>(null);
+    const target = useMemo(() => new Object3D(), []);
+    const direction = useMemo(() => new Vector3(...from).normalize(), [from]);
+    useLayoutEffect(() => { if (light.current) light.current.target = target; }, [target]);
+    useFrame(({ camera }) => {
+        const sun = light.current;
+        if (!sun) return;
+        camera.getWorldDirection(forward);
+        const high = Math.max(camera.position.y, 2);
+        // how far away the middle of the picture touches the ground
+        const reach = forward.y < -.03 ? Math.min(high / -forward.y, 170) : 90;
+        const half = 42 * 1.4 ** Math.ceil(Math.log(MathUtils.clamp(reach * .95 + high * .3, 42, 190) / 42) / Math.log(1.4));
+        focus.copy(camera.position).addScaledVector(forward, reach * .82);
+        focus.y = 0;
+        // move in whole texels, or the edges of shadows would crawl
+        turn.lookAt(direction, NONE, HIGH);
+        side.setFromMatrixColumn(turn, 0);
+        up.setFromMatrixColumn(turn, 1);
+        const texel = half * 2 / size;
+        const a = focus.dot(side), b = focus.dot(up);
+        focus.addScaledVector(side, Math.round(a / texel) * texel - a).addScaledVector(up, Math.round(b / texel) * texel - b);
+        target.position.copy(focus);
+        target.updateMatrixWorld();
+        sun.position.copy(focus).addScaledVector(direction, 320);
+        const lens = sun.shadow.camera;
+        if (lens.right !== half) {
+            lens.left = lens.bottom = -half;
+            lens.right = lens.top = half;
+            lens.updateProjectionMatrix();
+        }
+    }, -1);
+    return <>
+        <directionalLight ref={light} color={colour} intensity={intensity} castShadow={shadow} shadow-mapSize={[size, size]}
+            shadow-bias={-.0004} shadow-normalBias={.05} shadow-radius={2.5} shadow-camera-near={20} shadow-camera-far={700} />
+        <primitive object={target} />
+    </>;
+}
