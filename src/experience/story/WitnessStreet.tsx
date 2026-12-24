@@ -155,7 +155,8 @@ export function WitnessStreet(){
     const light=closed?'#94bcff':open?'#ffcd82':'#ffdba2';
     const world=site.trade==='scribe' && closed?'samarkand-dusk':site.world;
     return <>
-        <WorldScene environment={world} visiting/>
+        {/* a room on the home site's own ground is shown as the scene has it, without the street */}
+        <WorldScene environment={world} visiting={!away || site.world!==home.world}/>
         <group position={site.at} scale={site.scale} rotation-y={site.turn??0}>
             {site.trade!=='scribe' && !away && <Street height={4.36} floor={.02}
                 dress={site.world==='philadelphia'?'colonial':site.world==='paris-1789'?'worker':site.trade==='clinic'?'medic':site.trade==='water'?'future':site.world==='senate-1825'?'imperial':site.trade==='wire'?'victorian':site.world==='seoul-1945'?'hanbok':site.trade==='network'||site.world==='union-square-1991'?'modern':'coat'}

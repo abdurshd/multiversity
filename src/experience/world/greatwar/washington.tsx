@@ -19,7 +19,7 @@ const TOWNSFOLK = ['coat-man', 'victorian-woman', 'cap-man', 'victorian-man', 'v
 const COATS = ['#4c4640', '#5c5148', '#3f4650', '#6a5546', '#565a4c', '#4a3f3f'];
 const SPECTATORS: Member[] = Array.from({ length: 116 }, (_, i): Member => {
     const side = i % 2 ? 1 : -1, n = Math.floor(i / 2), row = n % 3;
-    return { kind: TOWNSFOLK[(i * 7 + n) % 12], position: [side * (12.6 + row * 1.7 + (i * .37) % .6), .05, 44 - n * 1.72 + (i * .53) % .8], facing: -side * Math.PI / 2 + ((i * 3) % 5 - 2) * .16 + (side > 0 ? -.25 : .25), clip: (['wait', 'cheer', 'look', 'clap', 'talk', 'wait'] as const)[(i * 5 + row) % 6], phase: i * .71, tint: i % 3 ? COATS[i % 6] : undefined };
+    return { kind: TOWNSFOLK[(i * 7 + n) % 12], position: [side * (12.6 + row * 1.7 + (i * .37) % .6), .05, 44 - n * 1.72 + (i * .53) % .8], facing: -side * Math.PI / 2 + ((i * 3) % 5 - 2) * .16 + (side > 0 ? -.25 : .25), clip: (['wait', 'cheer', 'look', 'clap', 'talk', 'wait'] as const)[(i * 5 + row) % 6], phase: i * .71, tint: i % 7 === 3 ? '#cdbfa8' : COATS[(i * 5 + row) % 6] };
 });
 /** Reporters with notebooks, senators and a guard at the foot of the steps. */
 const PRESS: Member[] = [
@@ -58,7 +58,7 @@ const CONGRESS: Member[] = SEATS.map(({ at, turn = 0 }, i) => ({ kind: ['suit-el
 const CLERKS: Member[] = [
     { kind: 'suit-elder', position: [-1.9, 3.1, -14.4], facing: .1, clip: 'sit', tint: '#35343a' }, { kind: 'victorian-gent', position: [1.9, 3.1, -14.4], facing: -.1, clip: 'sit', phase: 2, tint: '#3d3a3a' },
     { kind: 'suit-man', position: [-6.6, .2, -8.8], facing: .5, clip: 'wait', tint: '#46423f' }, { kind: 'suit-man', position: [6.6, .2, -8.8], facing: -.5, clip: 'wait', phase: 3, tint: '#3d4049' },
-    ...[-1, 1].flatMap(s => Array.from({ length: 11 }, (_, i): Member => ({ kind: ['victorian-woman', 'suit-man', 'victorian-gent', 'victorian-woman-2'][(i + (s > 0 ? 1 : 0)) % 4], position: [s * 17.8, 9.9, -13 + i * 2.1], facing: -s * Math.PI / 2 + s * .25, clip: i % 3 ? 'listen' : 'look', phase: i * 1.3 }))),
+    ...[-1, 1].flatMap(s => Array.from({ length: 11 }, (_, i): Member => ({ kind: ['victorian-woman', 'suit-man', 'victorian-gent', 'victorian-woman-2'][(i + (s > 0 ? 1 : 0)) % 4], position: [s * 17.8, 9.9, -13 + i * 2.1], facing: -s * Math.PI / 2 + s * .25, clip: i % 3 ? 'listen' : 'look', phase: i * 1.3, tint: ['#7d6a72', '#4a4642', '#3d4049', '#8c8474', '#5f6a60'][i % 5] }))),
 ];
 const CHAIR: Place[] = [{ at: [-1.9, 3.1, -14.4], turn: 0 }, { at: [1.9, 3.1, -14.4], turn: 0 }];
 

@@ -78,7 +78,7 @@ const AUDIENCE: Member[] = [
     { kind: 'staff-1914', position: [-1.6, .1, -59.4], facing: .5, clip: 'wait', phase: 2, tint: '#6c7262' }, { kind: 'officer-1914', position: [4.8, .1, -58], facing: -.9, clip: 'talk', phase: 1, tint: '#5f6c78' },
     { kind: 'officer-1914', position: [-9.4, .1, -51.6], facing: .9, clip: 'wait', phase: 3, tint: '#6c7262' }, { kind: 'coat-man', position: [-3.4, .1, -51.8], facing: -1.4, clip: 'wait', phase: 4, tint: '#4b4038' },
     ...[-13.5, -10.5, 10.5, 13.5].map((x, i): Member => ({ kind: 'pickelhaube', position: [x, .1, -66], facing: 0, clip: 'wait', phase: i, tint: '#5c6b7c' })),
-    ...[-6, -4.2, 6.4, 8.2, 9.8].map((x, i): Member => ({ kind: ['victorian-woman', 'victorian-gent', 'coat-man', 'victorian-woman-2', 'boy'][i], position: [x, .1, -40.5 + i % 2], facing: Math.PI + (x > 0 ? .3 : -.3), clip: i % 2 ? 'talk' : 'look', phase: i * 1.3 })),
+    ...[-6, -4.2, 6.4, 8.2, 9.8].map((x, i): Member => ({ kind: ['victorian-woman', 'victorian-gent', 'coat-man', 'victorian-woman-2', 'boy'][i], position: [x, .1, -40.5 + i % 2], facing: Math.PI + (x > 0 ? .3 : -.3), clip: i % 2 ? 'talk' : 'look', phase: i * 1.3, tint: ['#e2d3c0', '#4c4640', '#5a5148', '#a9b4c0', '#6b5a4a'][i] })),
 ];
 
 /** The forecourt on 5 July: the Kaiser hears Count Hoyos beside his car, with sentries at the gate. */
@@ -101,13 +101,13 @@ const TANKS: Placed[] = [{ at: [-4.6, .1, -40], turn: Math.PI - .12, size: 1.5 }
 const LORRIES: Placed[] = [{ at: [-6, .1, 14], turn: Math.PI, size: 1.5 }, { at: [6, .1, 24], turn: Math.PI, size: 1.5 }];
 const BAGS: Placed[] = [-1, 1].flatMap(side => Array.from({ length: 42 }, (_, i): Placed => {
     const row = i < 18 ? 0 : i < 32 ? 1 : 2, n = i - [0, 18, 32][row];
-    return { at: [side * (5.4 + row * .4 + n * .92), .28 + row * .42, -62 + Math.sin(n * .7) * .3], size: 1.05, turn: (n % 3 - 1) * .12, tint: ['#8d8064', '#7f7359', '#978a6e'][i % 3] };
+    return { at: [side * (5.4 + row * .4 + n * .92), .28 + row * .42, -62 + Math.sin(n * .7) * .3], size: 1.05, turn: (n % 3 - 1) * .12, tint: ['#ffffff', '#ece2cc', '#dcd2bc'][i % 3] };
 }));
 const GUNS: Placed[] = [{ at: [-10, .1, -57.5], turn: .5, size: 1.7 }, { at: [11, .1, -56], turn: -2.4, size: 1.7, lean: [.12, 0, .1] }];
 const RUINS: Placed[] = Array.from({ length: 34 }, (_, i): Placed => ({ at: [(i % 2 ? 1 : -1) * (13 + (i * 7.3) % 13), .1, -52 + (i * 11.7) % 84], size: .7 + (i * 3.1) % 1.1, turn: i * 1.9, tint: ['#a49a86', '#8f8473', '#b3a78f'][i % 3] }));
 const BERLINERS: Member[] = Array.from({ length: 64 }, (_, i): Member => {
     const side = i % 2 ? 1 : -1, n = Math.floor(i / 2);
-    return { kind: ['coat-man', 'coat-woman', 'cap-worker', 'headscarf-woman', 'elder-coat', 'victorian-woman-3', 'boy', 'cap-man'][(i * 5 + n) % 8], position: [side * (13.2 + (i * 1.7) % 3.4), .12, -49 + n * 1.9 + (i * .7) % 1], facing: -side * (Math.PI / 2 + .2 - (i % 5) * .08), clip: (['wait', 'look', 'think', 'listen', 'wait'] as const)[i % 5], phase: i * .83, size: .95 + (i % 4) * .03 };
+    return { kind: ['coat-man', 'coat-woman', 'cap-worker', 'headscarf-woman', 'elder-coat', 'victorian-woman-3', 'boy', 'cap-man'][(i * 5 + n) % 8], position: [side * (13.2 + (i * 1.7) % 3.4), .12, -49 + n * 1.9 + (i * .7) % 1], facing: -side * (Math.PI / 2 + .2 - (i % 5) * .08), clip: (['wait', 'look', 'think', 'listen', 'wait'] as const)[i % 5], phase: i * .83, tint: ['#5a5148', '#474c56', '#6b5a4a', '#54584c', '#6a4a44', '#7b715f', '#3f4048'][(i * 3 + n) % 7], size: .95 + (i % 4) * .03 };
 });
 const SURRENDER: Member[] = [
     { kind: 'staff-1914', position: [-1, .1, -57.4], facing: .1, clip: 'present', tint: '#6c7262' }, { kind: 'staff-1914', position: [-3, .1, -58.6], facing: .2, clip: 'wait', phase: 1, tint: '#656c60' }, { kind: 'staff-1914', position: [1.2, .1, -58.8], facing: -.1, clip: 'wait', phase: 2, tint: '#6c7262' },
