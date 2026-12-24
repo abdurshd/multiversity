@@ -216,8 +216,11 @@ function spawnArmy(
     const forwardZ = Math.cos(heading);
     const width = anchor?.width ?? 70;
     const start = units.filter((u) => u.side === side && u.type === type).length;
+    // where there is no room behind the front, in a court or a street, the waves close up
+    const deepest = modern ? Math.max(0, ...Array.from({ length: count }, (_, i) => place(start + i, type, width, modern, armour, musket).back)) : 0;
+    const pack = Math.min(1, (anchor?.depth ?? (width < 66 ? 46 : 74)) / (deepest || 1));
     for (let i = 0; i < count; i++) {
-        const { side: aside, back, wing, squad } = place(start + i, type, width, modern, armour, musket);
+        const { side: aside, back: behind, wing, squad } = place(start + i, type, width, modern, armour, musket), back = modern ? behind * pack : behind;
         const s = statsFor(type, musket, modern, armour);
         const mounted = type === 'cavalry' && !armour, loose = modern && type !== 'cavalry';
         const lateral = aside + (rnd() - .5) * (loose ? 2.2 : .22), depth = back;

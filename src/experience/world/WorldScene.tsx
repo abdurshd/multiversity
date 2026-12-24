@@ -338,7 +338,7 @@ const ENV: Record<EnvironmentId, EnvDef> = {
     },
     'el-alamein': {
         skyTop: '#4f88c6', skyHorizon: '#f0e2c2', fog: '#e6d6b2', sun: '#fff0cc',
-        sunPos: [70, 90, 50], ambient: 0.55, ground: '#e3c68b', groundVar: '#cfae74',
+        sunPos: [70, 90, 50], ambient: 0.55, ground: '#f8e4b6', groundVar: '#ecd09a',
         disc: { pos: [280, 320, 200], color: '#fff8e0', size: 28 }, clouds: false,
     },
     'southwick-1944': {

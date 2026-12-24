@@ -1,6 +1,6 @@
 /* Every plain-coloured wall, plank and stone gets grain, stains and a soft relief.
    The pattern sits in the object's own space, so it stays put on things that move. */
-import { MeshStandardMaterial, type WebGLProgramParametersWithUniforms } from 'three';
+import { MeshStandardMaterial, ShaderChunk, type WebGLProgramParametersWithUniforms } from 'three';
 import { detailTexture } from './relief';
 import { detailPhotos, LAYER } from './photo';
 
@@ -125,6 +125,10 @@ const NORMAL = /* glsl */ `
         normal = normalize(normal + normalMatrix * grainSlope * mix(GRAIN_RELIEF, .55, grainWood) * GRAIN_WEAR);
     #endif
 `;
+
+/** One pixel without a value would spread through the glow and blacken the whole picture. */
+const VALUED = 'if (!(dot(outgoingLight, outgoingLight) < 4e9)) outgoingLight = vec3(.05);\n';
+if (!ShaderChunk.opaque_fragment.startsWith(VALUED)) ShaderChunk.opaque_fragment = VALUED + ShaderChunk.opaque_fragment;
 
 /** Set `userData.grain` to 'none' to keep a material clean, or to 'ground' for open land. */
 type Grain = 'none' | 'plain' | 'mapped' | 'photo' | 'ground' | 'metal';

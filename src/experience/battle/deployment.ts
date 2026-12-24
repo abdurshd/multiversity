@@ -60,7 +60,7 @@ const presets: Record<string, BattleDeployment> = {
         'road', [0, -24], [[0, 62], [0, 20], [0, -36]]),
     'sa-battle': deployment({ ...line(0, -44, 56, true), cover: 1.3 }, march(line(0, 40, 62), [0, 0, 56], [0, -26, 52]),
         'wall', [0, -54], [[-48, -60], [-18, -58], [18, -58], [48, -60]]),
-    'bendler-battle': deployment(march(line(0, 46, 56), [0, 6, 52], [0, -22, 48]), line(0, -50, 52, true),
+    'bendler-battle': deployment(march(line(0, 46, 56), [0, 6, 52], [0, -22, 48]), { ...line(0, -49, 52, true), depth: 19 },
         'wall', [0, -60], [[-32, -30], [-32, -71], [32, -71], [32, -30]]),
     'convoy-battle': deployment(march(line(0, 50, 50), [0, 10, 48], [0, -30, 46]), { ...line(0, -48, 58, true), cover: 1.25 },
         'road', [0, -56], [[0, 90], [0, 20], [0, -60]]),

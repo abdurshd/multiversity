@@ -176,6 +176,8 @@ export interface FormationAnchor {
     route?: { at: FieldPoint; spread?: number }[];
     /** Keep the formation in place while the other line closes. */
     hold?: boolean;
+    /** Room behind the front, in scene units. */
+    depth?: number;
     /** Damage resistance against ranged attacks while holding cover. */
     cover?: number;
     width?: number;
