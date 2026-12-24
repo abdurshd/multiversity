@@ -5,6 +5,9 @@ import { detailTexture } from './relief';
 import { detailPhotos, LAYER } from './photo';
 
 const VERTEX_HEAD = /* glsl */ `
+    #ifdef GRAIN_JOINED
+        attribute vec3 grainAt, grainOut;
+    #endif
     varying vec3 vGrainAt;
     varying vec3 vGrainNormal;
     varying vec3 vGrainAlong;
@@ -25,8 +28,13 @@ const VERTEX_BODY = /* glsl */ `
             float longest = max(grainSize.x, max(grainSize.y, grainSize.z));
             vGrainAlong = grainSize.x == longest ? vec3(1., 0., 0.) : grainSize.y == longest ? vec3(0., 1., 0.) : vec3(0., 0., 1.);
         #endif
-        vGrainAt = position * grainSize + grainShift;
-        vGrainNormal = normal / max(grainSize, vec3(1e-4));
+        #ifdef GRAIN_JOINED
+            vGrainAt = grainAt;
+            vGrainNormal = grainOut;
+        #else
+            vGrainAt = position * grainSize + grainShift;
+            vGrainNormal = normal / max(grainSize, vec3(1e-4));
+        #endif
         vGrainHeight = (modelMatrix * grainWorld).y;
     }
 `;
@@ -155,7 +163,7 @@ function weather(this: MeshStandardMaterial, shader: WebGLProgramParametersWithU
     shader.uniforms.grainPhotos = detailPhotos;
     shader.uniforms.grainDepth = { value: Number(this.map?.userData.relief ?? 0) };
     shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', `#include <common>\n${VERTEX_HEAD}`)
+        .replace('#include <common>', `#include <common>\n${this.userData.joined ? '#define GRAIN_JOINED\n' : ''}${VERTEX_HEAD}`)
         .replace('#include <project_vertex>', `#include <project_vertex>\n${VERTEX_BODY}`);
     shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', `#include <common>\n${STRENGTH[grain]}\n${FRAGMENT_HEAD}`)
@@ -170,6 +178,6 @@ export function installSurfaces() {
     if (proto.onBeforeCompile === weather) return;
     proto.onBeforeCompile = weather;
     proto.customProgramCacheKey = function (this: MeshStandardMaterial) {
-        return this.onBeforeCompile === weather ? `grain-${grainOf(this)}` : this.onBeforeCompile.toString();
+        return this.onBeforeCompile === weather ? `grain-${grainOf(this)}${this.userData.joined ? '-joined' : ''}` : this.onBeforeCompile.toString();
     };
 }

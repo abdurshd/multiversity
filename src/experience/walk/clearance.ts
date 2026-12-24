@@ -14,7 +14,7 @@ export interface Clearance {
 
 function solid(node: Object3D): node is Mesh {
     const mesh = node as Mesh & { isInstancedMesh?: boolean; isSkinnedMesh?: boolean };
-    if (!mesh.isMesh || mesh.isInstancedMesh || mesh.isSkinnedMesh || !mesh.geometry.attributes.position) return false;
+    if (!mesh.isMesh || mesh.isInstancedMesh || mesh.isSkinnedMesh || mesh.userData.twin || !mesh.geometry.attributes.position) return false;
     const skins = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as Material[];
     return skins.every(m => m.visible && !m.transparent && m.depthWrite);
 }

@@ -18,6 +18,7 @@ import { CameraDirector } from '../experience/director/CameraDirector';
 import { Arrived, CutDirector, CutSheet } from '../experience/director/Cut';
 import { cut } from '../experience/director/cut';
 import { ExperienceOverlay } from '../experience/ui/Overlay';
+import { Batch } from '../experience/look/Batch';
 import { Finish } from '../experience/look/Finish';
 import { pickTier, useTier, type Tier } from '../experience/look/tier';
 import { installSurfaces } from '../experience/look/surfaces';
@@ -100,6 +101,7 @@ function SceneContent({ quality, ready }: { quality: Tier; ready: boolean }) {
             {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={forces?.config ?? beat.battle} deployment={battleDeployment(beat)} environment={environment} compact={quality === 'low'} />}
             <CameraDirector ready={ready} />
             </>}
+            <Batch />
             {/* Contact shadows, bloom only on fire and lights, filmic tone mapping, the film stock of the period, SMAA. */}
             {quality !== 'low' && <Finish ultra={quality === 'ultra'} environment={environment} fighting={!!battle} edge={battle ? .3 : .38} />}
         </>

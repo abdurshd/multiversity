@@ -75,7 +75,7 @@ const trailMaterial = () => new ShaderMaterial({
             float a = body * smoothstep(0., .12, vOld) * mix(.78, .42, vGround) * exp(-vOld * .05);
             if (a < .004) discard;
             // the fires below and the engines above light the smoke; what is left over is night
-            vec3 smoke = mix(vec3(.028, .026, .032), vec3(.62, .37, .24), smoothstep(.2, .85, n) * (.3 + .7 * exp(-vUp * .01)));
+            vec3 smoke = mix(vec3(.028, .026, .032), vec3(.44, .25, .16), smoothstep(.2, .85, n) * (.3 + .7 * exp(-vUp * .01)));
             smoke += vec3(4.2, 1.5, .42) * vHot * smoothstep(.3, .75, n + .2) * (vGround > .5 ? .55 : 1.);
             gl_FragColor = vec4(smoke * a, a);
             #include <tonemapping_fragment>
@@ -161,8 +161,8 @@ const WAY: Vec3 = [.0009, 0, -.0021];
 export function MissilesAway() {
     return <>
         <Mood top="#080a12" horizon="#3a2320" sun="#ff8a4a" sunAt={DUSK} glare="#ff9a5c" cover={.82} clouds="bank" high={0} night film="fire" power={.5} />
-        <Launch at={[-17, 0, -60]} heading={.22} ahead={1.3} lean={WAY} seed={5} />
-        <Launch at={[24, 0, -74]} heading={-.3} ahead={-2.1} lean={WAY} seed={9} />
+        <Launch at={[-17, 0, -60]} heading={.22} ahead={.3} lean={WAY} seed={5} />
+        <Launch at={[24, 0, -74]} heading={-.3} ahead={-4} lean={WAY} seed={9} />
         <Launch at={[-78, 0, -128]} heading={.4} ahead={4.6} lean={WAY} seed={14} />
         <Launch at={[96, 0, -150]} heading={-.2} ahead={3} lean={WAY} seed={21} />
         <FarLaunches />
