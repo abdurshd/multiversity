@@ -20,13 +20,17 @@ import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
 import { Fire } from './parts';
 import { Building } from './Building';
+import { Houses } from './Houses';
+import type { House } from './houseKit';
 import { buildLoggia, buildReichstag, buildResidenz, buildTheatiner, CUPOLA, CUPOLA_FOOT, REICHSTAG_METRE, SANDSTONE } from './europe/palaces';
 import { Facade } from './greatwar';
 import { Batch, Grove, Surface, type Placement } from './greatwar/scenery';
 import { DispatchTable, PeriodFigure } from './greatwar/people';
-import { Motorcar } from './greatwar/sarajevo';
+import { buildSaloon } from './coldwar/machines';
+import { Truck } from './coldwar/props';
+import { buildBendler } from './europe/bendler';
 import { groundNoise, pavingTexture } from './textures';
-import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
+import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage } from './modern/kit';
 
 const civilians = ['#3d3a36', '#58504a', '#6b5d4c', '#2f3338', '#7a6f5f', '#4a4e44'];
 const policeGreen = '#3f5b4d';
@@ -75,6 +79,11 @@ function PoliceCordon({ z = -32, width = 30, scale = 2.4 }: { z?: number; width?
     );
 }
 
+/** Both sides of the street the column comes down, north of the square. */
+const LUDWIGSTRASSE: House[] = [-1, 1].flatMap(side => [0, 1, 2, 3].map((i): House => ({
+    at: [side * 21.5, 0, 33 + i * 11.6], turn: -side * Math.PI / 2, wide: 11.5, deep: 9, floors: 2 + (i + (side > 0 ? 1 : 0)) % 2, wall: ['#d8c7a4', '#cbb48e', '#dfd2b6', '#c9bfa8'][(i + (side > 0 ? 2 : 0)) % 4], trim: '#ece3cf', roof: '#7d4b3c', pitched: true, seed: 40 + i * 3 + side,
+})));
+
 export function Munich1923() {
     const { id, ending } = useStage();
     const police = ['intro', 'explore-munich', 'putsch-approach', 'putsch-choice', 'early-arrest', 'putsch-fails'].includes(id);
@@ -98,6 +107,7 @@ export function Munich1923() {
             {[-6, 20].map((z, i) => (
                 <Facade key={z} position={[54, 0, z + 6]} rotation={-Math.PI / 2} width={24} height={20 + (i % 2) * 4} depth={14} color={['#d9c8a8', '#cdbb98', '#e0d2b4'][i]} roof="#8b5240" cols={6} tiled />
             ))}
+            <Houses list={LUDWIGSTRASSE} metre={2.1} />
             <Lamps points={lamps} height={8} />
             {!battle && !column && <Crowd spots={[{at:[-11,.1,12],count:4,spread:3,facing:0},{at:[14,.1,-6],count:3,spread:3,facing:0}]}
                 palette={civilians} seed={132} stroll={16} scale={4.5}/>}
@@ -112,7 +122,7 @@ export function Munich1923() {
             {police && <PoliceCordon />}
             {police && <group>
                 <PeriodFigure at={[-3, 0, -36]} wardrobe="soldier" coat="#2f463b" facing={0} scale={2.5} />
-                <Motorcar at={[-26, 0, -30]} angle={0.4} scale={1.9} />
+                <Model build={cityCar} position={[-26, .05, -29]} rotation={[0, .5, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
             </group>}
             {column && <Crowd spots={[
                 { at: [-5, 0, victory ? -20 : 36], count: 30, spread: 9, facing: Math.PI },
@@ -121,7 +131,7 @@ export function Munich1923() {
             ]} palette={['#5f5a47', '#6d6650', '#4f4c3f', '#3a3832']} seed={41} march={victory ? 2.2 : 0.9} />}
             {victory && <>
                 <Flag position={[-10, 0, -8]} kind="bavaria" height={9} size={1.3} />
-                <Motorcar at={[8, 0, -30]} angle={Math.PI} scale={1.9} />
+                <Model build={cityCar} position={[12, .05, -28]} rotation={[0, 2.7, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
             </>}
             <hemisphereLight args={['#dfe3e6', '#6a6258', 0.45]} />
         </group>
@@ -324,52 +334,12 @@ function wingRoof(x: number, z: number, wide: number, deep: number, base: number
     return shape;
 }
 
+const saloonCar = () => buildSaloon('#4a1f22'), staffCar = () => buildSaloon('#3c4038'), cityCar = () => buildSaloon('#2c3a34', true);
 const buildBendlerRoofs = () => mergeGeometries([
     wingRoof(0, -80, 100, 22, 27.8, 7.5), wingRoof(-40, -49, 20, 48, 27.8, 6.5), wingRoof(40, -49, 20, 48, 27.8, 6.5),
 ]);
 
 function Bendlerblock() {
-    const stone = '#aaa495', wing = '#a39d8e', trim = '#c2bbaa', glass = '#2f393d';
-    const body = useMemo(() => {
-        const row = { rows: 4, y0: 6.4, rowGap: 5.6, h: 3.4, glass, frame: trim };
-        const courses = [2.9, 9.6, 15.2, 20.8];
-        return [
-            b(0, 13, -80, 96, 26, 18, stone),
-            b(-40, 13, -50, 16, 26, 44, wing),
-            b(40, 13, -50, 16, 26, 44, wing),
-            // plinth, string courses and cornice run round the whole court
-            ...courses.flatMap((y, i) => {
-                const out = i ? 0.35 : 0.8, tall = i ? 0.42 : 0.7;
-                return [
-                    b(0, y, -71 + out / 2, 64, tall, out, trim),
-                    ...[-1, 1].flatMap((side) => [
-                        b(side * (32 - out / 2), y, -49.5, out, tall, 43, trim),
-                        b(side * 40, y, -28 + out / 2, 16 + out * 2, tall, out, trim),
-                    ]),
-                ];
-            }),
-            b(0, 26.9, -80, 99.6, 1.8, 21.6, trim), b(-40, 26.9, -49, 19.6, 1.8, 47.6, trim), b(40, 26.9, -49, 19.6, 1.8, 47.6, trim),
-            // corner stones, alternately long and short
-            ...[-48, -32, 32, 48].flatMap((x) => Array.from({ length: 18 }, (_, i) => b(x, 1.2 + i * 1.42, -28, i % 2 ? 1.5 : 2.3, 1.3, i % 2 ? 2.3 : 1.5, i % 3 ? '#b3ad9d' : '#a8a292'))),
-            ...windowGrid({ ...row, axis: 'z', plane: -71, facing: 1, from: -27, to: -9, cols: 4, w: 2.4 }),
-            ...windowGrid({ ...row, axis: 'z', plane: -71, facing: 1, from: 9, to: 27, cols: 4, w: 2.4 }),
-            ...windowGrid({ ...row, axis: 'z', plane: -71, facing: 1, from: -4.2, to: 4.2, cols: 3, rows: 2, y0: 17.6, w: 2.2 }),
-            ...windowGrid({ ...row, axis: 'x', plane: -32, facing: 1, from: -66, to: -32, cols: 7, w: 2.4 }),
-            ...windowGrid({ ...row, axis: 'x', plane: 32, facing: -1, from: -66, to: -32, cols: 7, w: 2.4 }),
-            ...[-40, 40].flatMap((x) => windowGrid({ ...row, axis: 'z' as const, plane: -28, facing: 1, from: x - 4.7, to: x + 4.7, cols: 3, w: 2.2 })),
-            // the portal: steps, pilasters, balcony and tall doors
-            b(0, 7.4, -70.4, 13, 14.8, 1.8, '#b5ae9d'), b(0, 6, -69.4, 6.2, 11.4, 0.5, '#241f1b'),
-            b(-1.5, 5.6, -69.1, 2.8, 10.4, 0.3, '#4a3a2b'), b(1.5, 5.6, -69.1, 2.8, 10.4, 0.3, '#4a3a2b'),
-            ...[-5.2, -3.9, 3.9, 5.2].map((x) => b(x, 6.6, -69.2, 0.9, 13.2, 0.9, trim)),
-            b(0, 14.1, -68.6, 14.4, 1.1, 4.2, trim), b(0, 15.9, -66.8, 14, 0.35, 0.4, trim),
-            ...Array.from({ length: 15 }, (_, i) => b(-6.65 + i * 0.95, 15.1, -66.8, 0.3, 1.5, 0.3, '#b0a998')),
-            ...Array.from({ length: 4 }, (_, i) => b(0, 0.25 + i * 0.32, -65.4 - i * 0.9, 13 - i * 0.8, 0.5 + i * 0.02, 5 - i * 0.6, '#9d978a')),
-            // dormers and chimneys
-            ...[-26, -13, 0, 13, 26].flatMap((x) => [b(x, 30, -72.6, 3, 3.2, 3.6, '#8f897c'), b(x, 30.1, -70.75, 1.8, 2, 0.12, glass), b(x, 31.8, -72.4, 3.6, 0.4, 4.4, '#4d4a4a')]),
-            ...[-34, -7, 7, 34].map((x) => b(x, 35, -81, 1.8, 5.5, 1.4, '#7c4f40')),
-            ...[-40, 40].map((x) => b(x, 34, -52, 1.6, 5, 1.4, '#7c4f40')),
-        ];
-    }, []);
     // bricks shaken loose by the bombing, swept into heaps against the walls
     const rubble = useMemo(() => [[-26, 24, 6], [31, 32, 7], [45, -22, 5], [-29, -30, 4]].flatMap(([x, z, wide], heap) => Array.from({ length: 70 }, (_, i) => {
         const roll = (n: number) => { const v = Math.sin(heap * 91.7 + i * 12.9 + n * 78.2) * 43758.5; return v - Math.floor(v); };
@@ -378,13 +348,15 @@ function Bendlerblock() {
     })), []);
     return (
         <group>
-            <Batch items={body} shadow />
+            <Building build={buildBendler} courses={SANDSTONE} lit={.12} />
             <Batch items={rubble} shadow />
             <Model build={buildBendlerRoofs} roughness={0.9} metalness={0} grain="none" both paint="#5a4f4c" />
             <Surface at={[0, 0.05, -45]} size={[64, 44]} kind="setts" tile={6} />
             <Grove positions={[[-19, 0, -56], [19, 0, -56], [-19, 0, -38], [19, 0, -38]]} seed={44} />
-            <Motorcar at={[-24, 0.1, -20]} angle={0.5} scale={1.5} />
-            <Motorcar at={[23, 0.1, -44]} angle={-1.6} scale={1.5} />
+            <Model build={staffCar} position={[-24, .05, -22]} rotation={[0, .5, 0]} scale={2.3} roughness={.35} metalness={.25} grain="none" />
+            <Model build={staffCar} position={[24, .05, -46]} rotation={[0, -1.5, 0]} scale={2.3} roughness={.35} metalness={.25} grain="none" />
+            <Truck at={[24, .05, -31]} heading={-.25} color="#5b5f52" canvas="#6d6c58" />
+            <Truck at={[-25, .05, -52]} heading={.1} color="#5b5f52" canvas="#6d6c58" />
             <SmokeColumn at={[-70, 0, -110]} height={60} color="#4b4746" spread={2.2} />
             <SmokeColumn at={[90, 0, -40]} height={50} color="#59534e" spread={2} />
         </group>
@@ -442,7 +414,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
                 <Bendlerblock />
                 <Lamps points={lamps} height={8} />
                 {id !== 'bendler-battle' && id !== 'war-years' && <Crowd spots={[{ at: [-12, 0, -40], count: 14, spread: 10, facing: 0 }, { at: [14, 0, -36], count: 14, spread: 10, facing: 0 }]}
-                    palette={victory ? ['#666b55', '#5d6150', '#707560'] : ['#34383b', '#2d3133', '#3f4346']} seed={63} />}
+                    palette={victory ? ['#666b55', '#5d6150', '#707560'] : ['#34383b', '#2d3133', '#3f4346']} seed={63} troops />}
                 {victory && <Flag position={[0, 26, -72]} kind="weimar" height={9} size={1.5} />}
                 <hemisphereLight args={['#d7dade', '#5a5650', 0.45]} />
             </group>
@@ -461,12 +433,12 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
             <Lamps points={lamps} height={8} lit={variant === 'fire'} />
             {burning && <>
                 <Crowd spots={[{ at: [-18, 0, -20], count: 26, spread: 14, facing: Math.PI }, { at: [20, 0, -16], count: 26, spread: 14, facing: Math.PI }]} palette={civilians} seed={77} />
-                <Motorcar at={[-8, 0, -40]} angle={0.2} scale={2} taxi />
-                <Motorcar at={[10, 0, -42]} angle={-0.3} scale={2} taxi />
+                <Model build={cityCar} position={[-9, .05, -40]} rotation={[0, .2, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
+                <Model build={saloonCar} position={[10, .05, -42]} rotation={[0, -.3, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
             </>}
             {peaceful && <>
                 <Crowd spots={[{ at: [-20, 0, -6], count: 16, spread: 14, facing: 0.4 }, { at: [18, 0, 4], count: 16, spread: 14, facing: -0.5 }, { at: [0, 0, 20], count: 10, spread: 10, facing: Math.PI }]} palette={civilians} seed={88} />
-                <Motorcar at={[-20, 0, -44]} angle={Math.PI / 2} scale={2} moving />
+                <Model build={saloonCar} position={[-22, .05, -44]} rotation={[0, Math.PI / 2, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
                 {id !== 'golden-years' && id !== 'quiet-years' && <Flag position={[0, 0.1, -30]} kind="weimar" height={14} size={1.8} />}
             </>}
             {troops && <Crowd spots={[{ at: [-10, 0, -34], count: 24, spread: 10, facing: 0 }, { at: [10, 0, -34], count: 24, spread: 10, facing: 0 }]} palette={['#5d6150', '#62664f']} seed={91} />}

@@ -329,7 +329,8 @@ export const coldWarScript: ExperienceScript = {
             environment: 'berlin-1948',
             next: 'cuba-intro',
             shots: [
-                { path: [[30, 18, 50], [14, 12, 20]], lookPath: [[0, 4, -40], [0, 4, -50]], duration: 12, fov: 50 },
+                { path: [[24, 7, 20], [19, 5.2, -6]], lookPath: [[8, 4, -40], [7, 5, -58]], duration: 12, fov: 52 },
+                { path: [[-9, 4.6, -92], [-3, 6.2, -84]], lookPath: [[9, 5, -50], [11, 4.4, -44]], duration: 11, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Soviet tanks pull back. Stalin is not ready to fight America, which still has the only atomic bomb. The trucks roll into West Berlin, and the blockade collapses.', hold: 4.4 },
@@ -477,7 +478,8 @@ export const coldWarScript: ExperienceScript = {
             next: 'ending',
             cast: [{ id: 'castro', position: [6, 0, -10], facing: -0.3, pose: 'command' }],
             shots: [
-                { path: [[20, 16, 30], [10, 10, 10]], lookPath: [[0, 8, -40], [4, 6, -14]], duration: 12, fov: 50 },
+                { path: [[17, 5.6, 9], [11, 4.6, 0]], lookPath: [[-2, 15, -56], [2, 10, -40]], duration: 12, fov: 50 },
+                { path: [[-27, 4.4, -28], [-24, 5, -38]], lookPath: [[-15, 15, -60], [-16, 23, -60]], duration: 11, fov: 54 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The missiles become operational at the end of October. Castro announces that Cuba is now protected by the nuclear umbrella of the Soviet Union.', hold: 4.4 },
@@ -491,8 +493,9 @@ export const coldWarScript: ExperienceScript = {
             environment: 'caribbean-1962',
             next: 'black-saturday',
             shots: [
-                { path: [[60, 30, 80], [30, 18, 40]], lookPath: [[0, 4, -40], [0, 4, -30]], duration: 10, fov: 52 },
-                { path: [[-20, 8, 20], [-14, 6, 8]], lookPath: [[10, 3, -20], [8, 2, -24]], duration: 9, fov: 48 },
+                { path: [[-64, 13, 14], [-54, 10, 6]], lookPath: [[2, 5, -110], [8, 4, -120]], duration: 10, fov: 50 },
+                { path: [[30, 5, 16], [24, 4, 6]], lookPath: [[6, 4, -40], [8, 4, -34]], duration: 9, fov: 50 },
+                { path: [[34, 6, -2], [28, 5, -8]], lookPath: [[8, 5, -26], [8, 5, -25]], duration: 9, fov: 42 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'On 24 October, Soviet freighters approach the quarantine line. American destroyers wait for them. In Washington, Secretary of State Dean Rusk whispers: "We\'re eyeball to eyeball, and I think the other fellow just blinked." The ships stop and turn back.', hold: 5 },
@@ -729,7 +732,8 @@ export const coldWarScript: ExperienceScript = {
                 { id: 'gorbachev', position: [4, 0, -12], facing: -0.4, pose: 'command' },
             ],
             shots: [
-                { path: [[16, 14, 40], [6, 10, 12]], lookPath: [[0, 8, -24], [0, 7, -12]], duration: 13, fov: 50 },
+                { path: [[12, 6.4, 13], [8.5, 5.4, 4]], lookPath: [[-7, 7, -24], [-6, 6.4, -20]], duration: 13, fov: 50 },
+                { path: [[-9, 5, 3], [-6.5, 4.7, -2]], lookPath: [[4, 6, -20], [2.4, 5.4, -14]], duration: 11, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The two leaders walk out of Höfði House together and announce that the nuclear age is ending. Their advisers are horrified. The rest of the world is stunned.', hold: 4.4 },
