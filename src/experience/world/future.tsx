@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { Wood, type Planted } from '../look/Wood';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
-import { Water } from './ww2/atmosphere';
+import { Sea } from '../look/Sea';
 import { groundNoise, softSprite } from './textures';
 import { mulberry32 } from './parts';
 import type { Placement } from './greatwar/scenery';
@@ -266,7 +266,7 @@ export function Earth2100() {
             ]} />
             <SeaWindow silent={silent} />
             {!silent && !battle && <Lagoon/>}
-            <Water color={silent ? '#3a4a4a' : '#2a6a8a'} y={18} z={-380} size={900} depth={620} rough={silent} />
+            <Sea color={silent ? '#3a4a4a' : '#2a6a8a'} y={18} z={-380} size={900} depth={620} rough={silent} />
             <Towers silent={silent} />
             {!silent && <Turbines />}
             {/* the silo field the general wants to use */}

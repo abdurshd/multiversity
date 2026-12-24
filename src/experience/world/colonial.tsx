@@ -491,39 +491,6 @@ export function ValleyForge() {
 }
 
 // ─── Yorktown, October 1781: redoubts, rail fences, the York River ─────────
-export function TallShip({ position, rotation = 0, flag }: { position: [number, number, number]; rotation?: number; flag: string }) {
-    return (
-        <group position={position} rotation={[0, rotation, 0]}>
-            <mesh position={[0, 1.2, 0]} castShadow>
-                <boxGeometry args={[5, 2.6, 18]} />
-                <meshStandardMaterial color="#3e2a1a" roughness={0.8} />
-            </mesh>
-            <mesh position={[0, 2.6, -7]}>
-                <boxGeometry args={[5.2, 1.4, 4]} />
-                <meshStandardMaterial color="#2c1e12" roughness={0.8} />
-            </mesh>
-            {[-5, 0, 5].map((z, i) => (
-                <group key={z} position={[0, 0, z]}>
-                    <mesh position={[0, 9, 0]}>
-                        <cylinderGeometry args={[0.18, 0.24, 15, 6]} />
-                        <meshStandardMaterial color="#4a3423" roughness={1} />
-                    </mesh>
-                    {[6, 10.5].map((y) => (
-                        <mesh key={y} position={[0, y, 0.1]}>
-                            <planeGeometry args={[i === 1 ? 7 : 5.6, 3.6]} />
-                            <meshStandardMaterial color="#efe6d2" roughness={1} side={THREE.DoubleSide} />
-                        </mesh>
-                    ))}
-                </group>
-            ))}
-            <mesh position={[0, 16.6, -5]}>
-                <planeGeometry args={[2, 1.2]} />
-                <meshStandardMaterial color={flag} side={THREE.DoubleSide} />
-            </mesh>
-        </group>
-    );
-}
-
 export function RailFence({ from, to, sturdy = false }: { from: [number, number]; to: [number, number]; sturdy?: boolean }) {
     // zigzag "worm" fence: alternating angled rails
     const rails = useMemo(() => {

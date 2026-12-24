@@ -7,7 +7,7 @@ import { Whitehall } from './places/Whitehall';
    before D-Day, and Omaha Beach. Same stylized-procedural approach as the
    other worlds. No Nazi flags or emblems anywhere: German forces are shown
    only by field grey and the plain cross on their vehicles. */
-import { useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Trees, mulberry32 } from './parts';
@@ -21,11 +21,14 @@ import type { Helmet, Vec3 } from '../types';
 import { useExperience } from '../store';
 import { brickTexture, groundNoise } from './textures';
 import { Mood } from '../look/Mood';
-import { Plume, Rain, Water } from './ww2/atmosphere';
+import { Plume, Rain } from './ww2/atmosphere';
+import { Sea } from '../look/Sea';
 import { CarrierDeck, CarrierIsland, Hull, PacificCarrier, ShipMotion, Wake } from './ww2/naval';
 import { DesertGround, DetailMesh, ImpactScars, OmahaTerrain, Woodland, type Detail } from './ww2/terrain';
 import { coastHeight } from './ww2/coast';
 import { buildDauntless } from './vehicles';
+import { buildDestroyer } from './ships';
+import { Model } from './Model';
 import { Dispatch, NightSquare, PlanningRoom, StoneFrontage, StreetDetail } from './ww2/sets';
 import { Portrait } from './ww2/portraits';
 
@@ -141,27 +144,10 @@ function Warship({ position, rotation = 0, length = 60, color = '#66757e', storm
     position: Vec3; rotation?: number; length?: number; color?: string; storm?: boolean;
 }) {
     const beam = length * .13;
-    const parts = useMemo<Detail[]>(() => {
-        const result: Detail[] = [
-            [[0, 5.1, -length * .11], [beam * .85, 2.6, length * .43], color],
-            [[0, 7.8, -length * .12], [beam * .66, 2.9, length * .15], '#687780'],
-            [[0, 9.5, -length * .12], [beam * .74, .44, length * .17], '#424e55'],
-            [[0, 8.1, length * .095], [beam * .33, 5.2, 3.8], '#48535b'],
-            [[0, 10.72, length * .095], [beam * .39, .51, 4.3], '#2c3338'],
-            [[0, 12, -length * .12], [.42, 9.3, .42], '#3a4347'],
-            [[0, 13.4, -length * .12], [beam * .9, .2, .22], '#3a4347'],
-        ];
-        for (let i = -2; i <= 2; i++) result.push([[i * beam * .11, 8.16, -length * .197], [beam * .08, .57, .12], '#253943']);
-        for (const z of [-length * .34, length * .34]) {
-            result.push([[0, 4.9, z], [beam * .52, 1.6, 4.6], color]);
-            for (const x of [-.72, .72]) result.push([[x, 5.17, z + Math.sign(z) * 3.1], [.21, .22, 4], '#39444a']);
-        }
-        return result;
-    }, [beam, color, length]);
+    const build = useCallback(() => buildDestroyer(color), [color]);
     return (
         <ShipMotion position={position} rotation={rotation} speed={storm ? -.8 : -2} storm={storm}>
-            <Hull length={length} width={beam} height={3.9} color={color} />
-            <DetailMesh parts={parts} shadows />
+            <Model build={build} position={[0, .9, 0]} rotation={[0, Math.PI, 0]} scale={length / 115} />
             <Wake length={length * 1.25} width={beam * 3.5} position={[0, storm ? 2.1 : 1.56, length * .44]} />
             {storm && <mesh position={[0, 8.6, -length * .21]}><sphereGeometry args={[.36, 8, 6]} /><meshBasicMaterial color="#e6af74" /></mesh>}
         </ShipMotion>
@@ -663,7 +649,7 @@ export function Midway1942() {
     return (
         <group>
             <Mood top="#4b7289" horizon="#9bb3b4" />
-            <Water color="#295568" y={.78} z={0} size={2400} />
+            <Sea color="#295568" y={.78} z={0} size={2400} />
             {strike ? (
                 <>
                     <PacificCarrier position={[0, 0, 155]} rotation={-.29} burning />
@@ -938,7 +924,7 @@ export function Southwick1944() {
                 <Rain center={[0, 0, -7]} />
                 <pointLight position={[-4, 4, -15]} color="#ffc288" intensity={24} distance={18} />
             </>}
-            <Water z={830} y={28} size={1850} depth={1310} color="#293c4a" rough />
+            <Sea z={830} y={28} size={1850} depth={1310} color="#293c4a" rough />
             {fleet.map(([x, z], i) => <Warship key={x} position={[x, 27.4, z]} rotation={Math.PI * .48 + i * .035} length={58 + i % 3 * 14} storm />)}
             {storm && <>
                 <Rain center={[0, 27, 223]} span={160} />
@@ -1019,7 +1005,7 @@ export function Normandy1944() {
         <group>
             <Mood top={loss || delayed ? '#303d53' : '#566e7f'} horizon={loss || delayed ? '#81858a' : '#aeb2a6'} />
             <OmahaTerrain />
-            <Water z={642} y={.9} size={2500} depth={1180} color={delayed ? '#203e58' : '#156276'} shore rough={delayed} />
+            <Sea z={642} y={.9} size={2500} depth={1180} color={delayed ? '#203e58' : '#156276'} shore rough={delayed} />
             {fighting && <>
                 {[-63,-32,-4,18,40,66].map((x,i) => <group key={x} position={[x,0,76 + 4*Math.sin(x*.035) + 2*Math.sin(x*.087)]} scale={1.6}>
                     <LandingCraft position={[0,0,1]} rotation={i % 2 ? .11 : -.16} beached crewed={i % 2 === 0}/>

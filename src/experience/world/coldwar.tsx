@@ -3,7 +3,7 @@ import { Apron } from './places/Apron';
 /* Cold War worlds: Berlin (Tempelhof airlift 1948, the autobahn checkpoint, the Wall in 1989),
    the Cabinet Room in October 1962 (and a Kremlin study for the détente), the quarantine line
    in the Caribbean, the Cuban missile coast, and Höfði House in Reykjavik (1986). */
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '../types';
@@ -11,11 +11,11 @@ import { Flag } from './civilwar';
 import { Grove, Surface } from './greatwar/scenery';
 import { PeriodFigure } from './greatwar/people';
 import { TankProp } from './ww2';
-import { Water } from './ww2/atmosphere';
+import { Sea } from '../look/Sea';
 import { ShipMotion, Wake } from './ww2/naval';
 import { FleetShip, RampBoat } from './korea/harbor';
 import { MountainChain } from './korea/scenery';
-import { groundNoise, pavingTexture } from './textures';
+import { groundNoise, pavingTexture, softSprite } from './textures';
 import { mulberry32 } from './parts';
 import { townsfolk } from '../people/casting';
 import { Painting } from './modern/Painting';
@@ -336,20 +336,28 @@ export function WhiteHouse1962() {
 
 // ─── The quarantine line ───────────────────────────────────────────────────
 
+/** Columns of white water where the depth charges go off, one after another. */
 function DepthCharges({ at }: { at: Vec3 }) {
     const group = useRef<THREE.Group>(null);
+    const drops = useMemo(() => {
+        const random = mulberry32(27);
+        return Array.from({ length: 66 }, (_, i) => ({
+            burst: i % 3, side: (random() - .5) * 2, deep: (random() - .5) * 2, tall: .35 + random() * .65, wide: 1.6 + random() * 2.6,
+            material: new THREE.SpriteMaterial({ map: softSprite(), color: '#eef5f6', transparent: true, depthWrite: false, opacity: 0, rotation: random() * 6 }),
+        }));
+    }, []);
+    useEffect(() => () => drops.forEach(({ material }) => material.dispose()), [drops]);
     useFrame(({ clock }) => {
-        group.current?.children.forEach((c, i) => {
-            const t = ((clock.elapsedTime * 0.3 + i * 0.33) % 1);
-            c.scale.set(2 + t * 3, Math.sin(t * Math.PI) * 9 + 0.01, 2 + t * 3);
-            c.position.set(at[0] + (i - 1) * 12, at[1], at[2] + (i % 2) * 8);
+        group.current?.children.forEach((sprite, i) => {
+            const { burst, side, deep, tall, wide, material } = drops[i];
+            const t = ((clock.elapsedTime * .22 + burst / 3) % 1) * 2.6, rise = Math.min(1, t);
+            const height = Math.max(0, 4 * t * (1.25 - t)) * 9 * tall;
+            sprite.position.set((burst - 1) * 14 + side * (1.2 + t * 3), height, (burst % 2) * 9 + deep * (1.2 + t * 3));
+            sprite.scale.setScalar(wide * (.7 + t * 1.5));
+            material.opacity = rise * Math.max(0, 1 - t / 1.5) * .85;
         });
     });
-    return (
-        <group ref={group}>
-            {[0, 1, 2].map((i) => <mesh key={i}><sphereGeometry args={[1, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#eef3f4" transparent opacity={0.85} /></mesh>)}
-        </group>
-    );
+    return <group ref={group} position={at}>{drops.map(({ material }) => <sprite key={material.uuid} material={material} />)}</group>;
 }
 
 export function Caribbean1962() {
@@ -357,7 +365,7 @@ export function Caribbean1962() {
     const showdown = id === 'quarantine';
     return (
         <group>
-            <Water color="#1f5a78" y={0.2} z={-200} size={1400} depth={900} />
+            <Sea color="#1f5a78" y={0.2} z={-200} size={1400} depth={900} />
             <ShipMotion position={[-34, 0, -24]} rotation={0.9}><FleetShip at={[0, 0, 0]} size={0.8} /></ShipMotion>
             <ShipMotion position={[44, 0, -64]} rotation={-0.6}><FleetShip at={[0, 0, 0]} size={0.8} /></ShipMotion>
             <ShipMotion position={[-90, 0, -110]} rotation={1.3}><FleetShip at={[0, 0, 0]} size={0.8} /></ShipMotion>
@@ -402,7 +410,7 @@ export function Cuba1962() {
                 <planeGeometry args={[320, 66]} />
                 <meshStandardMaterial color="#e2cf9c" roughness={1} />
             </mesh>
-            <Water color="#2a7a9a" y={0.15} z={240} size={900} depth={400} shore />
+            <Sea color="#2a7a9a" y={0.15} z={240} size={900} depth={400} shore />
             <MountainChain centers={[[-140, -200, 70, 40, 34], [-30, -230, 90, 50, 44], [110, -210, 80, 45, 38], [200, -170, 60, 40, 26]]} seed={67} />
             <Palms spots={palms} />
             {battle && <>
@@ -487,7 +495,7 @@ export function Reykjavik1986() {
             </mesh>
             <Surface at={[-4, 0.07, -6]} size={[10, 50]} kind="gravel" tile={6} />
             <InstancedBoxes shadow items={rocks} />
-            <Water color="#3a5566" y={0.1} z={-370} size={900} depth={620} />
+            <Sea color="#3a5566" y={0.1} z={-370} size={900} depth={620} />
             <MountainChain centers={[[-120, -420, 120, 40, 46], [40, -440, 140, 46, 56], [200, -410, 90, 36, 38]]} snow seed={89} />
             <Hofdi />
             {[{ x: 2, k: 'us-1960' as const }, { x: 8, k: 'iceland' as const }, { x: 14, k: 'ussr' as const }].map(({ x, k }) => (

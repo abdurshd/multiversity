@@ -6,12 +6,12 @@ import { Returns } from './places/Returns';
    Ford's Theatre. Same stylized-procedural approach as the other worlds:
    deterministic layouts, shared materials, instancing for repeats. */
 /* eslint-disable react-refresh/only-export-components */
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Citizens, Fire, Particles, Tents, Trees, mulberry32 } from './parts';
+import { brickTexture } from './textures';
 import { Blocks, GroundDetail, LandmarkSign, WindowBay, type Block } from './civilwar/details';
-import { civilTexture } from './civilwar/textures';
 import { useLincolnScene, whiteHouseScenes } from './civilwar/useLincolnScene';
 import { AntietamCreek, FieldSurface, Orchard } from './civilwar/fields';
 import { Farmland } from './civilwar/Farmland';
@@ -19,6 +19,7 @@ import { cemeteryRidge } from './civilwar/ridge';
 import { Mood } from '../look/Mood';
 import { ReliefVessel } from './civilwar/harbor';
 import { PeriodFigure } from './civilwar/figures';
+import { Sea } from '../look/Sea';
 import { LincolnEndingCamera, MarchingRanks, TelegraphOffice, WashingtonAction } from './civilwar/staging';
 import { PeriodTheatre } from './civilwar/theatre';
 import { useExperience } from '../store';
@@ -890,6 +891,7 @@ function casemates(length: number): Block[] {
 
 function FortSumter({ evacuating, shelling }: { evacuating: boolean; shelling: boolean }) {
     const m = colonialMats();
+    const wall = useMemo(() => brickTexture('#7d4636', '#8f7d6c', [17, 9], 1861), []);
     const R = 22;
     const sides = useMemo(() => Array.from({ length: 5 }, (_, i) => {
         const a0 = (i / 5) * Math.PI * 2 + Math.PI / 10;
@@ -915,7 +917,7 @@ function FortSumter({ evacuating, shelling }: { evacuating: boolean; shelling: b
                 <group key={i} position={[s.mid.x, 0, s.mid.y]} rotation={[0, s.rot, 0]}>
                     <mesh castShadow receiveShadow position={[0, 6, 0]}>
                         <boxGeometry args={[s.len + 1.5, 12, 3.2]} />
-                        <primitive object={m.brick} attach="material" />
+                        <meshStandardMaterial map={wall} roughness={0.94} />
                     </mesh>
                     <Blocks pieces={casemates(s.len)} />
 
@@ -986,7 +988,6 @@ export function CharlestonHarbor() {
     const evacuation = id === 'sumter-abandoned' || id === 'confederacy-peaceful';
     const shelling = id === 'sumter-choice' || id === 'sumter-intro' && line > 0;
     const departure = useRef<THREE.Group>(null);
-    const water = useMemo(() => civilTexture('water').clone(), []);
     const batteries = useMemo<[number, number, number][]>(() => [[-79, 0, -53], [-88, 0, -69], [91, 0, -82], [100, 0, -61]], []);
     const foam = useMemo<Block[]>(() => {
         const random = mulberry32(1861);
@@ -999,20 +1000,15 @@ export function CharlestonHarbor() {
     }, []);
     useFrame(({ clock }, delta) => {
         const t = clock.elapsedTime;
-        water.offset.set(t * 0.019, t * 0.034);
         if (!departure.current) return;
         departure.current.position.y = Math.sin(t * 1.35) * 0.16;
         departure.current.rotation.z = Math.sin(t * 0.82) * 0.018;
         departure.current.position.z = evacuation ? Math.min(94, departure.current.position.z + delta * 2.3) : 0;
     });
-    useEffect(() => () => water.dispose(), [water]);
     return (
         <group>
             <Mood top="#26365c" horizon="#d08a68" sun="#ffb07a" />
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.17, 0]} receiveShadow>
-                <planeGeometry args={[900, 900]} />
-                <meshStandardMaterial color="#37545f" roughness={0.82} metalness={0.04} bumpMap={water} bumpScale={0.21} envMapIntensity={0.31} />
-            </mesh>
+            <Sea color="#37545f" y={0.17} z={0} size={900} calm />
             <Blocks pieces={foam} shadows={false} />
             <FortSumter evacuating={evacuation} shelling={shelling} />
             <Relief departing={evacuation}/>
@@ -1037,7 +1033,8 @@ export function CharlestonHarbor() {
                 <ReliefVessel position={evacuation ? [20, 0.15, 25] : [5, 0.15, 52]} yaw={evacuation ? Math.PI + 0.72 : -0.79} flag={flagTexture('us')} />
             </group>
             {!evacuation && <ReliefVessel position={[31, 0.18, 60]} yaw={-0.68} flag={flagTexture('us')} />}
-            <group position={[0, 0, -250]}>
+            <Hill position={[0, -1.2, -262]} radius={150} height={3.2} color="#8a7c5c" />
+            <group position={[0, 1.5, -250]}>
                 <FrameHouses seed={91} count={40} inner={0} outer={120} />
             </group>
             <Particles count={42} area={100} height={13} color="#cab49e" size={0.32} speed={0.23} />

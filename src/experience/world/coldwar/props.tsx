@@ -7,6 +7,8 @@ import { Wood, type Planted } from '../../look/Wood';
 import type { Vec3 } from '../../types';
 import { mulberry32 } from '../parts';
 import { b, InstancedBoxes } from '../modern/kit';
+import { Model } from '../Model';
+import { buildFreighter, buildSubmarine } from '../ships';
 import { buildLimousine } from '../vehicles';
 
 const aluminium = '#b9bec2';
@@ -137,37 +139,13 @@ export function Sedan({ at, heading = 0, color = '#151719' }: { at: Vec3; headin
 }
 
 /** Soviet freighter with covered deck cargo, as photographed off Cuba. */
-export function Freighter({ crates = true }: { crates?: boolean }) {
-    return (
-        <group>
-            <InstancedBoxes shadow items={[
-                b(0, 1.6, 0, 11, 5.2, 70, '#262729'), b(0, -0.4, 0, 11.2, 1.2, 70.2, '#7a2a24'),
-                b(0, 4.3, 30, 10, 1, 10, '#262729'),
-                b(0, 6.4, -24, 10.4, 4.6, 12, '#e7e3d8'), b(0, 9.4, -24, 8, 1.6, 9, '#e7e3d8'),
-                b(0, 10.4, -21, 7.8, 0.8, 1, '#30373d'),
-                b(0, 12.4, -28, 2.6, 4, 2.6, '#7a2a24'), b(0, 14.5, -28, 2.7, 0.6, 2.7, '#1d1e20'),
-                ...(crates ? [-1, 1].flatMap((s) => [2, 16].map((z) => b(s * 2.6, 5.2, z, 4.4, 2.4, 11, '#5c6448'))) : []),
-                b(0, 10, 8, 0.4, 12, 0.4, '#5a5a56'), b(0, 13, 8, 7, 0.3, 0.3, '#5a5a56'),
-            ]} />
-        </group>
-    );
+export function Freighter() {
+    return <Model build={buildFreighter} scale={.5} />;
 }
 
 /** Foxtrot-class submarine B-59 breaking the surface. */
 export function Submarine() {
-    return (
-        <group>
-            <mesh castShadow rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 0.75]}>
-                <capsuleGeometry args={[2.4, 40, 6, 14]} />
-                <meshStandardMaterial color="#2a2c2e" roughness={0.6} metalness={0.3} />
-            </mesh>
-            <InstancedBoxes shadow items={[
-                b(0, 3.6, 4, 2.6, 4.2, 9, '#2c2e30'), b(0, 5.9, 4.4, 2.3, 0.4, 7, '#1d1e20'),
-                b(0, 7.2, 6, 0.3, 2.6, 0.3, '#3c3f42'), b(0, 7.6, 3.4, 0.4, 3.4, 0.4, '#3c3f42'),
-                b(0, 1.9, -6, 3.6, 0.4, 18, '#3a3b3c'),
-            ]} />
-        </group>
-    );
+    return <Model build={buildSubmarine} scale={.55} roughness={.45} />;
 }
 
 /** Coconut palm with drooping fronds. */

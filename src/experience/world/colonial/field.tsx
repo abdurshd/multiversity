@@ -2,9 +2,12 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Wood, type Planted } from '../../look/Wood';
+import { useWater } from '../../look/Sea';
 import { SNOWED } from '../../look/foliage';
 import { simRef } from '../../battle/BattleView';
 import type { Vec3 } from '../../types';
+import { Model } from '../Model';
+import { buildFrigate } from '../ships';
 import { mulberry32 } from '../parts';
 import { groundNoise, softSprite } from '../textures';
 import { beam, box, piece, place, Scenery, type Piece } from './geometry';
@@ -240,10 +243,7 @@ export function River({ at, width, depth }: { at: Vec3; width: number; depth: nu
         g.computeVertexNormals();
         return g;
     }, [at, depth, width]);
-    const water = useMemo(() => groundNoise('#668c91', [width / 33, depth / 3.2], 44), [depth, width]);
-    useFrame(({ clock }) => {
-        water.offset.set((clock.elapsedTime * 0.032) % 1, (clock.elapsedTime * 0.008) % 1);
-    });
+    const water = useWater({ color: '#476d6b', calm: true });
     const bank = useMemo(() => {
         const rand = mulberry32(770);
         return Array.from({ length: 94 }, (_, i) => {
@@ -259,56 +259,16 @@ export function River({ at, width, depth }: { at: Vec3; width: number; depth: nu
             <mesh geometry={geometry} position={[0, -0.04, 0]} scale={[1, 1, 1.09]}>
                 <meshStandardMaterial color="#a39978" roughness={1} />
             </mesh>
-            <mesh geometry={geometry}>
-                <meshStandardMaterial map={water} roughness={0.47} metalness={0.07} />
-            </mesh>
+            <mesh geometry={geometry} material={water} receiveShadow />
             <Scenery pieces={bank} />
         </group>
     );
 }
 
+const frigates = { french: () => buildFrigate('#56718c'), british: () => buildFrigate() };
+
 function Ship({ at, yaw, side, relief = false }: { at: Vec3; yaw: number; side: Colors; relief?: boolean }) {
     const ref = useRef<THREE.Group>(null);
-    const model = useMemo(() => {
-        const hull: Piece[] = [
-            piece('oval', [0, 1.25, 0], [5.43, 3.08, 19.2], '#4b3227'),
-            piece('oval', [0, 1.85, 0], [5.34, 1.05, 19.2], side === 'french' ? '#3d4d5f' : '#493631'),
-            piece('oval', [0, 2.15, 0], [5.2, 0.25, 18.5], '#b28448'),
-            box([0, 2.7, -4.87], [3.94, 1.31, 5.2], '#5b4030'),
-            beam([0, 2.1, 7], [0, 4.5, 13], 0.23, '#896445'),
-        ];
-        for (const x of [-2.42, 2.42]) {
-            for (let z = -5; z <= 5; z += 1.45) {
-                hull.push(box([x, 1.76, z], [0.18, 0.52, 0.54], '#2e2b2c'));
-            }
-        }
-        for (const [i, z] of [-5.1, 0.7, 5.35].entries()) {
-            const mast = i === 1 ? 16.8 : 13.3;
-            const wide = i === 1 ? 7.35 : 5.74;
-            hull.push(
-                beam([0, 1.96, z], [0, mast, z], 0.37, '#705135'),
-                beam([0, mast - 1.9, z], [2.52, 2.48, z - 2.15], 0.07, '#776955'),
-                beam([0, mast - 1.9, z], [-2.52, 2.48, z - 2.15], 0.07, '#776955'),
-                beam([0, mast - 0.8, z], [0, 2.22, z + 6.7], 0.065, '#746653'),
-            );
-            for (const y of [mast * 0.57, mast * 0.85]) {
-                hull.push(beam([-wide * 0.52, y + 1.75, z], [wide * 0.52, y + 1.75, z], 0.16, '#76583d'));
-            }
-        }
-        return hull;
-    }, [side]);
-    const sail = useMemo(() => {
-        const g = new THREE.PlaneGeometry(1, 1, 12, 8);
-        const p = g.attributes.position;
-        for (let i = 0; i < p.count; i++) {
-            const x = p.getX(i);
-            const y = p.getY(i);
-            const bow = Math.max(0, 1 - 4 * x * x);
-            p.setXYZ(i, x * (1 + 0.08 * (0.5 - y)), y + bow * (0.5 - y) * 0.1, 0.19 * bow * (0.55 - y));
-        }
-        g.computeVertexNormals();
-        return g;
-    }, []);
     useFrame(({ clock }, delta) => {
         const ship = ref.current;
         if (!ship) return;
@@ -321,20 +281,8 @@ function Ship({ at, yaw, side, relief = false }: { at: Vec3; yaw: number; side: 
     return (
         <group position={at} rotation={[0, yaw, 0]}>
             <group ref={ref} visible={!relief} position={[relief ? 52 : 0, 0, 0]}>
-                <Scenery pieces={model} />
-                {[-5.1, 0.7, 5.35].map((z, i) => {
-                    const mast = i === 1 ? 16.8 : 13.3;
-                    return [mast * 0.57, mast * 0.85].map((y, tier) => (
-                        <mesh key={`${z}-${y}`} position={[0, y - 0.15, z + 0.14]} geometry={sail}
-                            scale={[(i === 1 ? 6.8 : 5.4) * (tier ? 0.79 : 1), 3.55, 6.25]}>
-                            <meshStandardMaterial color={tier ? '#ecdfc4' : '#dacbae'} roughness={0.98} side={THREE.DoubleSide} />
-                        </mesh>
-                    ));
-                })}
-                <Flag side={side} at={[0, 16.6, 0.7]} width={3.3} height={1.86} />
-                <Scenery pieces={[-1, 1].flatMap(s => [0, 1, 2].map(i =>
-                    piece('oval', [s * (1.8 + i * 0.42), 0.1, -8.8 - i * 2.7], [0.59, 0.045, 3.6], '#a1b8af', [0, s * -0.16, 0])
-                ))} />
+                <Model build={frigates[side === 'french' ? 'french' : 'british']} scale={0.5} roughness={0.86} metalness={0} grain="none" both />
+                <Flag side={side} at={[0, 4.2, -11.2]} width={2.6} height={1.6} />
             </group>
         </group>
     );
