@@ -6,6 +6,7 @@ import { buildFieldGun, buildQuickBarrel } from '../../battle/machines';
 import { gaitFor } from '../../people/casting';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
 import type { Vec3 } from '../../types';
+import { Wood, type Planted } from '../../look/Wood';
 import { SmokeColumn } from '../modern/kit';
 import { mulberry32 } from '../parts';
 import { Many, type Placed } from '../ww2/Many';
@@ -22,6 +23,11 @@ const STOOKS: Placed[] = (() => {
 const RICKS: Placed[] = [{ at: [-55, .05, 43], size: M }, { at: [-48.6, .05, 45.6], size: M * .86, turn: 1.1 }, { at: [58, .05, 47], size: M, turn: 2 }];
 /** The lane runs from the village down to the headquarters, and the column marches in it. */
 const BANKS: Placed[] = [{ at: [29.6, .02, 14], size: M }, { at: [21.2, .02, 14], turn: Math.PI, size: M }];
+/** Hawthorn and bramble on the crest of both banks, with gaps where men have climbed through. */
+const HEDGE: Planted[] = (() => {
+    const random = mulberry32(141);
+    return [31.2, 19.6].flatMap((x, side) => Array.from({ length: 15 }, (_, i): Planted => ({ at: [x + random() * .9 - .45, 1.45, -11 + i * 3.5 + random() * 1.6 + side], tall: 1.3 + random() * 1.3, species: 'bush', leaf: ['#5f7237', '#6f7a3c', '#7f7440'][Math.floor(random() * 3)] })));
+})();
 const PITS: Placed[] = [{ at: [1.5, .04, 9], size: M, turn: .08 }, { at: [-14.6, .04, 12], size: M, turn: .2 }];
 const RIFLES: Member[] = PITS.flatMap(({ at: [x, , z], turn = 0 }, k) => Array.from({ length: 6 }, (_, i): Member => {
     const u = (i - 2.5) * 2.3 * M, v = (Math.abs(i - 2.5) * .32 + .55) * M;
@@ -65,7 +71,7 @@ const FAR: { at: Vec3; high: number; tone: string }[] = [{ at: [92, 4, -150], hi
 export function MarneFields() {
     return <>
         <Many build={buildStook} items={STOOKS} /><Many build={buildRick} items={RICKS} />
-        <Many build={bank} items={BANKS} /><Many build={buildPits} items={PITS} />
+        <Many build={bank} items={BANKS} /><Wood trees={HEDGE} shadow /><Many build={buildPits} items={PITS} />
         <Many build={gun} items={GUNS} roughness={.6} /><Many build={quick} items={BARRELS} roughness={.5} metalness={.2} /><Many build={buildLimber1914} items={LIMBERS} roughness={.7} /><Many build={buildShellBaskets} items={SHELLS} />
         <Many build={hay} items={CARTS} /><Many build={buildFieldTourer} items={CARS} roughness={.6} />
         <Crowd metre={M} members={RIFLES} /><Crowd metre={M} members={GUNNERS} /><Crowd metre={M} members={WOUNDED} /><Crowd metre={M} members={FARMERS} />

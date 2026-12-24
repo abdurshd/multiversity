@@ -420,7 +420,7 @@ export function Springfield() {
             <Building build={STORES_WEST} at={[-22, 0, -46]} turn={Math.PI / 2} lit={.75} />
             <Building build={STORES_EAST} at={[24, 0, -46]} turn={-Math.PI / 2} lit={.75} />
             <FrameHouses seed={60} count={46} inner={34} outer={130} clear={clear} />
-            <TelegraphLine from={[14, 40]} to={[14, -70]} poles={9} />
+            <TelegraphLine from={[9.3, 40]} to={[9.3, -70]} poles={9} />
             <Depot label={depotLabel} />
             <Flag position={[8, 0, 8]} kind="us" height={11} />
             <Fire position={[-6, 0, 30]} scale={1.1} />

@@ -1,5 +1,5 @@
 /* The fields above the Marne in the first days of September 1914: harvest half in, war half begun. In metres. */
-import { BoxGeometry, ConeGeometry, CylinderGeometry, SphereGeometry, TorusGeometry, type BufferGeometry } from 'three';
+import { BoxGeometry, Color, ConeGeometry, CylinderGeometry, PlaneGeometry, SphereGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { join, piece, pipe, slab, wheel, type Triple } from '../../battle/machines';
 
 const box = (w: number, h: number, d: number, colour: string, at: Triple, turn?: Triple) => piece(new BoxGeometry(w, h, d), colour, at, turn);
@@ -25,15 +25,27 @@ export function buildRick() {
     return join(out);
 }
 
-/** One side of a sunken lane, bank towards +x: raw earth, flints and roots below, turf and brambles above. */
+/** One side of a sunken lane, bank towards +x: raw earth and flints below, ragged turf and brambles above. */
 export function buildBankside(long: number) {
-    const out: BufferGeometry[] = [], n = Math.round(long / 1.1);
-    for (let i = 0; i < n; i++) {
-        const z = -long / 2 + (i + .5) * long / n, end = Math.min(1, Math.min(i + 1, n - i) / 4), h = (1.05 + Math.sin(i * 1.7) * .16 + Math.sin(i * .61) * .12) * end;
-        out.push(piece(new SphereGeometry(1, 9, 6), EARTH[i % 3], [.35, -.1, z], [0, i * .4, 0], [.95, h + .1, .85]), piece(new SphereGeometry(1, 9, 6), i % 2 ? '#7d8a4a' : '#6f7f42', [1.15, -.12, z + .2], [0, i, 0], [1.25, h + .2, .95]));
-        if (i % 2) out.push(piece(new SphereGeometry(.1, 6, 5), '#cfc5ae', [-.42, .25 + i * 3 % 4 * .11, z], [i, 0, i], [1, .7, 1.4]));
-        if (i % 3 === 1 && end === 1) for (let k = 0; k < 6; k++) out.push(piece(new SphereGeometry(.3, 7, 5), ['#4f6334', '#5d7139', '#445a30'][k % 3], [.75 + Math.sin(k * 2.2) * .4, h + .22 + k % 3 * .17, z + Math.cos(k * 2.2) * .45], [k, k, 0], [1, .8, 1]));
-        if (i % 7 === 3 && end === 1) out.push(piece(pipe(.05, 1.2, .045, 6), '#7a6549', [.55, h + .4, z], [0, 0, .06]));
+    const profile: [number, number][] = [[-.75, 0], [-.35, .1], [-.12, .5], [.02, .95], [.2, 1.24], [.6, 1.38], [1.15, 1.22], [1.9, .72], [2.7, .22], [3.4, -.04]];
+    const cols = profile.length - 1, rows = Math.round(long / .42), sheet = new PlaneGeometry(1, 1, cols, rows), at = sheet.attributes.position;
+    const rough = (a: number, b: number) => Math.sin(a * 3.7 + b * 1.9) * .5 + Math.sin(a * 1.3 - b * 5.1 + 2) * .3 + Math.sin(b * 9.3 + a) * .2;
+    for (let i = 0; i < at.count; i++) {
+        const c = i % (cols + 1), r = Math.floor(i / (cols + 1)), z = (r / rows - .5) * long, [x, y] = profile[c], end = Math.min(1, Math.min(r, rows - r) / 9), wander = Math.sin(z * .31) * .22;
+        at.setXYZ(i, x + wander + rough(z, c) * .1, y * end * (1 + Math.sin(z * .53) * .16) + (c > 0 && c < cols ? rough(z * 1.7, c) * .075 : 0), z);
+    }
+    sheet.computeVertexNormals();
+    const body = piece(sheet.toNonIndexed(), '#ffffff'), paint = body.attributes.color, where = body.attributes.position, tone = new Color();
+    for (let i = 0; i < paint.count; i++) {
+        const x = where.getX(i), y = where.getY(i), z = where.getZ(i), speck = rough(x * 6, z * 5) * .5 + .5;
+        tone.set(x < .18 + speck * .22 ? ['#8a6d49', '#755a3b', '#9a7c55'][Math.floor(speck * 2.99)] : ['#54652f', '#62713a', '#6f7540'][Math.floor(speck * 2.99)]);
+        paint.setXYZ(i, tone.r * (.84 + y * .1), tone.g * (.84 + y * .1), tone.b * (.84 + y * .1));
+    }
+    const out: BufferGeometry[] = [body];
+    for (let i = 0; i < long * 16; i++) {
+        const z = (Math.sin(i * 12.9) * 43758.5 % 1) * long * .47, u = Math.abs(Math.sin(i * 78.2) * 9631.7 % 1), x = .12 + u * 2.2 + Math.sin(z * .31) * .22, y = u < .5 ? 1.24 : 1.5 - u * .9;
+        if (i % 5) out.push(piece(new ConeGeometry(.016, .2 + (i * 7 % 11) * .022, 3), ['#6f8240', '#8a8c4b', '#a3965a', '#566b33'][i % 4], [x, y + .06, z], [Math.sin(i) * .35, i, Math.cos(i * 1.7) * .35]));
+        else if (i % 3 === 0) out.push(piece(new SphereGeometry(.05 + u * .07, 5, 4), '#cfc5ae', [-.18 + Math.sin(z * .31) * .22, .16 + u * .5, z], [i, i, 0], [1, .7, 1.4]));
     }
     return join(out);
 }
