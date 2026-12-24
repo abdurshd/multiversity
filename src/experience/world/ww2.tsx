@@ -38,6 +38,7 @@ import { Portrait } from './ww2/portraits';
 export { Sudeten1938 } from './ww2/Sudeten';
 import { Batteries, FirstWave, Obstacles } from './ww2/Beach';
 import { DeckLife } from './ww2/FlightDeck';
+import { Staff } from './ww2/Staff';
 import { MunichCrisis } from './ww2/Westminster1938';
 import { DesertByDay } from './ww2/Alamein';
 import { buildBurntTank, buildLorry } from './ww2/army';
@@ -301,7 +302,7 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
         <group>
             <PlanningRoom dark={beat === 'halifax-peace'} radar={beat === 'battle-of-britain'} />
             <Portrait officer="churchill" position={[-.9, 0, -3.8]} facing={.19} gesture={beat === 'halifax-peace' ? 'rest' : 'papers'} />
-            <Soldiers spots={[[-7.1, -6.3, .58], [7.7, -7.1, -.62]]} cloth="#54544a" helmet="brodie" />
+            <Staff room={beat === 'battle-of-britain' ? 'plotters' : 'cabinet'} />
         </group>
     );
     const soldiers: [number, number, number][] = night
@@ -488,7 +489,7 @@ export function Southwick1944() {
         <group>
             <PlanningRoom dark naval subdued={reduced} />
             <Portrait officer="eisenhower" position={[.9, 0, -3.75]} facing={.22} gesture="papers" />
-            <Soldiers spots={[[-7.2, -4.8, .69], [6.9, -7, -.61]]} cloth="#525647" helmet="m1" />
+            <Staff room="southwick" />
         </group>
     );
     return (
