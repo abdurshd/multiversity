@@ -4,7 +4,6 @@ import { useFrame } from '@react-three/fiber';
 import { DoubleSide, Vector3, type Group, type Object3D } from 'three';
 import { Crowd, type Member } from '../../people/Crowd';
 import { Notable } from '../../people/Figures';
-import { loadFigure } from '../../people/models';
 import { useExperience } from '../../store';
 import { Building } from '../Building';
 import { HeroCharacter } from '../HeroCharacter';
@@ -53,11 +52,6 @@ function Raised({ who }: { who: { current: Group | null } }) {
         own.position.set(a.x, a.y + .06 * M, a.z);
     });
     return <group ref={crown} scale={M * 1.25} visible={false}><Model build={buildCrown} roughness={.25} metalness={.85} grain="none" both /></group>;
-}
-
-/** Fetches the congregation while the scene before is still on. */
-export function awaitCoronation() {
-    for (const model of ['napoleon-crowned', 'pope', 'josephine', 'c-court-lady', 'c-courtier', 'c-colonial-gent', 'c-bishop', 'c-guard-1793']) void loadFigure(model).catch(() => undefined);
 }
 
 export function NotreDame() {

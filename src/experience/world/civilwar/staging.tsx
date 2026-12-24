@@ -17,7 +17,8 @@ import { mulberry32 } from '../parts';
 import { Blocks, LandmarkSign, WindowBay, type Block } from './details';
 import { civilTexture } from './textures';
 import { PeriodFigure } from './figures';
-import { momentOf, OfficeLife, type Moment } from './office';
+import { OfficeLife } from './office';
+import { momentOf, type Moment } from './officeMoments';
 import { whiteHouseScenes } from './useLincolnScene';
 
 export function TelegraphOffice({ label }: { label: string }) {
