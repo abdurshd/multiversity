@@ -16,7 +16,7 @@ import { Flag, Washington1861 } from './civilwar';
 import { CityBlocks, Facade } from './greatwar';
 import { HELMETS, resting } from '../people/casting';
 import { Crowd } from '../people/Crowd';
-import { buildTank, figureMaterial } from './figures';
+import { buildTank, paintedMetal } from '../battle/machines';
 import type { Helmet, Vec3 } from '../types';
 import { useExperience } from '../store';
 import { brickTexture, groundNoise } from './textures';
@@ -34,16 +34,16 @@ const SAND = '#d9c08a';
 
 /** A static tank prop built from the same merged geometry the battles use. */
 export function TankProp({ position, rotation = 0, helmet = 'm1', color = '#556b2f', wrecked = false }: { position: [number, number, number]; rotation?: number; helmet?: Helmet; color?: string; wrecked?: boolean }) {
-    const geom = useMemo(() => buildTank({ cloth: color, accent: color }, helmet), [helmet, color]);
+    const geom = useMemo(() => buildTank(color, helmet), [helmet, color]);
     const mat = useMemo(() => {
-        const m = figureMaterial();
+        const m = paintedMetal();
         if (wrecked) m.color = new THREE.Color('#5a5650');
         return m;
     }, [wrecked]);
     useEffect(() => () => { geom.dispose(); }, [geom]);
     useEffect(() => () => { mat.dispose(); }, [mat]);
     return (
-        <group position={position} rotation={[wrecked ? 0.06 : 0, rotation, wrecked ? -0.1 : 0]} scale={1.15}>
+        <group position={position} rotation={[wrecked ? 0.06 : 0, rotation, wrecked ? -0.1 : 0]} scale={1.05}>
             <mesh geometry={geom} material={mat} castShadow receiveShadow />
         </group>
     );

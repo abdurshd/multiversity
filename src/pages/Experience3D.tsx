@@ -83,7 +83,7 @@ function SceneContent({ quality, ready }: { quality: 'low' | 'high'; ready: bool
     const environment = lastEnvRef.current;
     const battle = beat?.kind === 'battle' ? beat.battle : null;
     const forces=useMuster(battle);
-    const tint = !battle ? .055 : battle.era === 'musket' ? .19 : battle.era === 'ww2' ? .08 : battle.era === 'modern' ? -.045 : .155;
+    const tint = battle?.era === 'modern' ? -.1 : -.03;
 
     return (
         <>
@@ -103,7 +103,7 @@ function SceneContent({ quality, ready }: { quality: 'low' | 'high'; ready: bool
                 <Bloom intensity={0.38} luminanceThreshold={1.04} luminanceSmoothing={0.2} mipmapBlur />
                 <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
                 <HueSaturation saturation={tint} />
-                <BrightnessContrast contrast={battle ? .115 : .05} brightness={-.018} />
+                <BrightnessContrast contrast={battle ? .07 : .05} brightness={-.018} />
                 <Vignette offset={0.24} darkness={beat?.kind === 'battle' ? .3 : .38} />
                 <SMAA />
             </EffectComposer>}

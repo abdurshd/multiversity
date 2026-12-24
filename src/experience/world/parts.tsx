@@ -792,7 +792,7 @@ export function Banner({
                 <mesh ref={clothRef} geometry={geom} position={[standard ? 3.35 : 1.66, 0, 0]}
                     scale={standard ? [2.55, 2.03, 1.7] : [1.25, 1.04, 1]} renderOrder={standard ? 3 : 0} castShadow>
                     {standard
-                        ? <meshBasicMaterial map={fabric} side={THREE.DoubleSide} toneMapped={false} fog={false} />
+                        ? <meshStandardMaterial map={fabric} emissiveMap={fabric} emissive="#ffffff" emissiveIntensity={.32} side={THREE.DoubleSide} roughness={.9} fog={false} />
                         : <meshStandardMaterial map={fabric} side={THREE.DoubleSide} roughness={0.86} />}
                 </mesh>
             </group>

@@ -56,12 +56,12 @@ function leafSheet(kind: Sheet) {
         }
     } else if (kind === 'needle') {
         c.lineCap = 'round';
-        for (let twig = 0; twig < 9; twig++) {
-            const y = 20 + twig * 27, side = twig % 2 ? 1 : -1;
+        for (let twig = 0; twig < 17; twig++) {
+            const y = 8 + twig * 14, side = twig % 2 ? 1 : -1;
             for (let i = 0; i < 74; i++) {
                 const t = i / 74, x = 128 + side * (t * 112), yy = y + t * 24 + Math.sin(t * 5 + twig) * 3;
                 c.strokeStyle = `hsl(${105 + rand() * 30} ${16 + rand() * 14}% ${46 + rand() * 34}%)`;
-                c.lineWidth = 2.6;
+                c.lineWidth = 3.6;
                 c.beginPath();
                 c.moveTo(x, yy);
                 c.lineTo(x + side * (5 + rand() * 9), yy + (i % 2 ? 1 : -1) * (7 + rand() * 9) * (1.15 - t * .7));
@@ -152,16 +152,16 @@ export function growTree(species: Species, variant: number, far: boolean): Tree 
     if (species === 'pine' || species === 'spruce') {
         const lean = (rand() - .5) * .04, bare = species === 'pine' ? .42 : .08, wide = species === 'pine' ? .2 : .23;
         wood.limb(v(0, 0, 0), v(lean, .97, 0), .021, .003, sides);
-        const tiers = far ? 6 : species === 'pine' ? 9 : 13, arms = far ? 4 : 6;
+        const tiers = far ? species === 'pine' ? 6 : 9 : species === 'pine' ? 11 : 21, arms = far ? 5 : 7;
         for (let t = 0; t < tiers; t++) {
             const k = t / (tiers - 1), y = bare + (1 - bare) * k * .97;
             const reach = wide * (species === 'pine' ? Math.sin((k * .82 + .18) * Math.PI) * .95 + .12 : (1 - k) * 1.02 + .05) * (.85 + rand() * .3);
             const start = spin();
             for (let i = 0; i < arms; i++) {
                 const a = start + i / arms * Math.PI * 2 + (rand() - .5) * .3, dx = Math.cos(a), dz = Math.sin(a);
-                const droop = species === 'spruce' ? -.32 : .16;
+                const droop = species === 'spruce' ? -.5 + k * .3 : .16;
                 const along = v(dx, droop, dz).normalize(), across = v(-dz, 0, dx);
-                leaves.card(v(dx * reach * .5, y + droop * reach * .5, dz * reach * .5), across.multiplyScalar(reach * (far ? 1.7 : 1.15)), along.multiplyScalar(-reach * 1.18), v(dx * .8, .62, dz * .8).normalize());
+                leaves.card(v(dx * reach * .5, y + droop * reach * .5, dz * reach * .5), across.multiplyScalar(reach * (far ? 1.75 : 1.4)), along.multiplyScalar(-reach * 1.18), v(dx * .8, .62, dz * .8).normalize());
             }
         }
         return keep({ wood: wood.finish(), leaves: leaves.finish(), sheet: 'needle' });

@@ -19,7 +19,7 @@ from clips import File, axis, inv, mul, pack, turn
 ANIMALS = {
     'c-horse': dict(file='Horse_Brown_Saddle_01', rig='horse'),
     'c-horse-light': dict(file='Horse_LightBrown_Saddle_01', rig='horse'),
-    'c-horse-dark': dict(file='Horse_Brown_Saddle_01', rig='horse', coat=(.42, .38, .36)),
+    'c-horse-dark': dict(file='Horse_Brown_Saddle_01', rig='horse', coat=(.62, .56, .52)),
     'c-horse-grey': dict(file='Horse_LightBrown_Saddle_01', rig='horse', coat=(1.0, .98, .94), pale=True),
     'c-draught': dict(file='Horse_Brown_01', rig='horse'),
     'c-camel': dict(file='Camel_TwoHump_01', rig='camel'),

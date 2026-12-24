@@ -110,12 +110,18 @@ function soilTexture() {
     return soil;
 }
 
+/** Painted ground colours are livelier than real soil and grass. */
+function earthy(colour: string) {
+    const c = new THREE.Color(colour), { h, s, l } = c.getHSL({ h: 0, s: 0, l: 0 });
+    return c.setHSL(h, s * .72, l);
+}
+
 function groundMesh(map: ReturnType<typeof survey>, base: string, variant: string, winter: boolean, tint: number, clear: number, known: boolean) {
     const rings = [0];
     for (let r = 14; r < 4200; r += r < clear + 60 ? 14 : Math.max(16, r * .042)) rings.push(r);
     const spokes = 144, count = rings.length * (spokes + 1);
     const at = new Float32Array(count * 3), uv = new Float32Array(count * 2), colour = new Float32Array(count * 3), index: number[] = [];
-    const a = new THREE.Color(base), b = new THREE.Color(variant), c = new THREE.Color(), seen = new THREE.Color(), white = new THREE.Color('#e9eff4');
+    const a = earthy(base), b = earthy(variant), c = new THREE.Color(), seen = new THREE.Color(), white = new THREE.Color('#e9eff4');
     const wave = (x: number, z: number) => Math.sin(x * .021) * Math.cos(z * .017) + Math.sin(x * .043 + 1.7) * Math.cos(z * .037 + .6) * .5;
     rings.forEach((r, i) => {
         for (let j = 0; j <= spokes; j++) {
