@@ -13,7 +13,6 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Trees, mulberry32 } from './parts';
-import { WindowGrid, gableGeometry } from './colonial';
 import { Building } from './Building';
 import { ANSTON, buildClockTower, buildParliament } from './europe/westminster';
 import { buildSouthwick } from './landmarks';
@@ -32,11 +31,16 @@ import { Sea } from '../look/Sea';
 import { CarrierDeck, CarrierIsland, PacificCarrier, ShipMotion, Wake } from './ww2/naval';
 import { DesertGround, DetailMesh, ImpactScars, OmahaTerrain, Woodland, type Detail } from './ww2/terrain';
 import { coastHeight } from './ww2/coast';
-import { buildDauntless, buildJeep } from './vehicles';
+import { buildJeep } from './vehicles';
 import { buildDestroyer, buildLandingCraft } from './ships';
 import { Model } from './Model';
 import { Dispatch, NightSquare, PlanningRoom, StoneFrontage, StreetDetail } from './ww2/sets';
 import { Portrait } from './ww2/portraits';
+export { Sudeten1938 } from './ww2/Sudeten';
+import { DeckLife } from './ww2/FlightDeck';
+import { MunichCrisis } from './ww2/Westminster1938';
+import { DesertByDay } from './ww2/Alamein';
+import { buildBurntTank } from './ww2/army';
 
 const SAND = '#d9c08a';
 
@@ -336,6 +340,8 @@ function DoubleDecker({ position, rotation = 0 }: { position: Vec3; rotation?: n
     );
 }
 
+const CRISIS = new Set(['intro', 'explore-london', 'munich-choice', 'peace-for-our-time']);
+
 export function London1940({visiting=false}:{visiting?:boolean}) {
     const turf = useMemo(() => groundNoise('#819659', [7, 3], 61), []);
     const gravel = useMemo(() => groundNoise('#b4a78b', [1, 5], 60), []);
@@ -375,7 +381,7 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
                 <Plume position={[39, 8, -29]} height={62} color="#3d3845" />
             </>}
             {!night && <Portrait officer="churchill" position={[4, 0, -4]} facing={.18} gesture={beat === 'the-few' ? 'speech' : beat === 'munich-choice' ? 'papers' : 'rest'} />}
-            {beat === 'peace-for-our-time' && <Dispatch position={[-14, 0, 17]} sealed />}
+            {(visiting || CRISIS.has(beat)) && !night && <MunichCrisis peace={beat === 'peace-for-our-time'} />}
             {/* the Thames behind the palace, Westminster Bridge at the north end */}
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.12, -80]} receiveShadow>
                 <planeGeometry args={[700, 70]} />
@@ -433,107 +439,7 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
     );
 }
 
-// ─── The Czechoslovak border forts, September 1938 ──────────────────────────
-export function Sudeten1938() {
-    const beat = useExperience(state => state.beatId);
-    const lost = beat === 'czech-falls';
-    const coup = beat === 'hitler-falls';
-    const terrain = useMemo(() => groundNoise('#838568', [46, 40], 239), []);
-    const forests = useMemo<Vec3[]>(() => {
-        const random = mulberry32(219);
-        return Array.from({ length: 130 }, (_, i) => {
-            const x = (i % 2 ? -1 : 1) * (71 + 65 * random());
-            const z = i % 3 ? -112 + random() * 74 : 45 + random() * 66;
-            return [x, Math.max(0, Math.hypot(x, z) - 144) * .066, z];
-        });
-    }, []);
-    const wire = useMemo<Detail[]>(() => {
-        const parts: Detail[] = [];
-        for (let i = -14; i < 14; i++) {
-            const x = i * 7.9 + Math.sin(i * 1.4) * 1.2;
-            if (Math.abs(x - 6) < 8) continue;
-            parts.push([[x, .78, 22.3 + Math.sin(i * .83)], [.095, 1.56, .12], '#514d3f', i * .35]);
-        }
-        for (const y of [.49, 1.02]) for (const side of [-1, 1]) {
-            parts.push([[side * 59, y, 22.36], [100, .072, .087], '#5c5649']);
-        }
-        return parts;
-    }, []);
-    const hogs = useMemo<[number, number][]>(() => {
-        const out: [number, number][] = [];
-        for (let x = -110; x <= 110; x += 7) if (Math.abs(x - 6) > 8) out.push([x, 28 + Math.sin(x) * 3], [x + 3.5, 34 + Math.cos(x * .18) * 2]);
-        return out;
-    }, []);
-    return (
-        <group>
-            <Mood top="#4f6777" horizon="#9eaa98" />
-            <mesh position={[0, .062, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-                <planeGeometry args={[266, 250]} /><meshStandardMaterial map={terrain} roughness={.98} />
-            </mesh>
-            <Woodland spots={forests} />
-            {coup && <group position={[-30, .1, -92]}><PlanningRoom dark region="bohemia" /><Dispatch position={[0, 0, 5.6]} cabinet sealed /></group>}
-            {lost && <>
-                <Plume position={[0, 2, 71]} height={34} />
-                <TankProp position={[9.5, 0, 64]} rotation={.9} helmet="adrian" color="#62704e" wrecked />
-                <Soldiers spots={[[10, 77, .5], [15, 79, .48], [19, 85, .6], [24, 89, .7]]} cloth="#74805c" helmet="adrian" />
-            </>}
-            {/* the Czechoslovak line (+z, where the player deploys): forts, wire and hedgehogs */}
-            {[-80, -40, 0, 40, 80].map((x, i) => (
-                <Bunker key={x} position={[x, 0, 70 + (i % 2) * 6]} rotation={Math.PI - Math.sin(i) * .27} size={i === 2 ? 1.82 : 1.4} damaged={lost && i > 0 && i < 4} />
-            ))}
-            <Hedgehogs spots={hogs} />
-            <DetailMesh parts={wire} />
-            <Sandbags from={[-28, 64]} to={[-9, 66]} rows={3} />
-            <Sandbags from={[9, 66]} to={[30, 62]} rows={3} />
-            <TankProp position={[-14, 0, 59]} rotation={Math.PI} helmet="adrian" color="#5d6440" />
-            <TankProp position={[55, 0, 92]} rotation={Math.PI + 0.2} helmet="adrian" color="#5d6440" />
-            <Flag position={[0, 0, 80]} kind="czechoslovakia" height={10} />
-            <Flag position={[-36, 0, 84]} kind="czechoslovakia" height={8} />
-            {/* the wooded border hills in autumn */}
-
-            {/* Gravel and low masonry tie the village buildings together. */}
-            <mesh position={[-42, .088, -113]} rotation={[-Math.PI / 2, 0, -.14]} receiveShadow>
-                <planeGeometry args={[8, 55]} /><meshStandardMaterial color="#a79874" />
-            </mesh>
-            <Sandbags from={[-61, -111]} to={[-47, -111]} rows={2} />
-            <Sandbags from={[-30, -108]} to={[-18, -109]} rows={2} />
-            {/* a Sudeten village in the valley, on the German side */}
-            <group position={[-40, 0, -120]}>
-                {[[0, 0], [16, 4], [-14, 8], [6, -14], [-18, -12]].map(([x, z], i) => (
-                    <group key={i} position={[x, 0, z]}>
-                        <mesh castShadow receiveShadow position={[0, 3, 0]}>
-                            <boxGeometry args={[7, 6, 9]} />
-                            <meshStandardMaterial color="#e6dcc4" roughness={0.9} />
-                        </mesh>
-                        <WindowGrid width={5.9} rows={2} cols={3} y0={2.1} rowGap={2.4} z={4.53} />
-                        <mesh castShadow position={[2.1, 8.25, -2.5]}><boxGeometry args={[.67, 2.28, .76]} /><meshStandardMaterial color="#857063" /></mesh>
-                        <mesh castShadow geometry={gableGeometry(8, 4, 10)} position={[0, 6, 0]}>
-                            <meshStandardMaterial color="#8c3a2a" roughness={0.9} />
-                        </mesh>
-                    </group>
-                ))}
-                <mesh castShadow position={[4, 10, 18]}>
-                    <boxGeometry args={[4, 20, 4]} />
-                    <meshStandardMaterial color="#e2d8c0" roughness={0.9} />
-                </mesh>
-                <mesh castShadow position={[4, 22, 18]}>
-                    <coneGeometry args={[2.7, 7.2, 4]} />
-                    <meshStandardMaterial color="#3d5a4a" roughness={0.6} />
-                </mesh>
-            </group>
-
-        </group>
-    );
-}
-
 // ─── Midway, 4 June 1942: the flight deck of a US carrier ───────────────────
-/** SBD Dauntless dive bombers parked on the deck. */
-function ParkedPlanes({ spots }: { spots: [number, number, number][] }) {
-    const plane = useMemo(() => ({ shape: buildDauntless(), paint: paintedMetal() }), []);
-    useEffect(() => () => { plane.shape.dispose(); plane.paint.dispose(); }, [plane]);
-    return <>{spots.map(([x, z, turn]) => <mesh key={z} geometry={plane.shape} material={plane.paint} castShadow receiveShadow position={[x, 8.48, z]} rotation={[0, turn, 0]} scale={1.3} />)}</>;
-}
-
 export function Midway1942() {
     const beat = useExperience(state => state.beatId);
     const strike = beat === 'midway-victory';
@@ -555,9 +461,9 @@ export function Midway1942() {
                 <>
                     <ShipMotion key={withdraw ? 'withdrawal' : 'deck'} position={[0, 0, 0]} rotation={withdraw ? -.42 : 0} speed={withdraw ? 3.9 : 0} travel={35} turn={withdraw ? -.57 : 0}>
                         <CarrierDeck />
-                        <CarrierIsland position={[12.5, 8.45, 6]} />
+                        <group position={[12.5, 8.45, 6]} rotation={[0, Math.PI, 0]}><CarrierIsland position={[0, 0, 0]} /></group>
                         <Flag position={[12.5, 24.7, 10]} kind="us-1917" height={4.8} size={1.12} />
-                        <ParkedPlanes spots={[[-6, -53, .1], [5, -42, -.1], [-6, -29, .17], [4, -18, 0], [-7, 26, -.31]]} />
+                        <DeckLife />
                         <Wake position={[0, 1.85, 92]} length={135} width={62} />
                     </ShipMotion>
                     <Warship position={[49, 0, -7]} rotation={Math.PI - .16} length={57} />
@@ -572,114 +478,56 @@ export function Midway1942() {
 }
 
 // ─── El Alamein, October 1942 ───────────────────────────────────────────────
-function Dunes({ count, inner, outer }: { count: number; inner: number; outer: number }) {
-    const dunes = useMemo(() => {
-        const rand = mulberry32(9);
-        return Array.from({ length: count }, () => {
-            const a = rand() * Math.PI * 2;
-            const r = inner + rand() * (outer - inner);
-            return { x: Math.cos(a) * r, z: Math.sin(a) * r, s: 6 + rand() * 14, h: 0.18 + rand() * 0.2, rot: rand() * 3 };
-        });
-    }, [count, inner, outer]);
-    return (
-        <group>
-            {dunes.map((d, i) => (
-                <mesh key={i} position={[d.x, 0, d.z]} rotation={[0, d.rot, 0]} scale={[d.s * 1.6, d.s * d.h, d.s]} receiveShadow castShadow>
-                    <sphereGeometry args={[1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                    <meshStandardMaterial color={i % 2 ? '#bfa77b' : '#c5a978'} roughness={1} />
-                </mesh>
-            ))}
-        </group>
-    );
-}
-
 export function ElAlamein() {
     const beat = useExperience(state => state.beatId);
     const night = beat === 'alamein-battle';
     const lost = beat === 'alamein-lost';
     const won = beat === 'alamein-won';
+    if (!night) return (
+        <group>
+            <Mood top="#4f7ea6" horizon="#dcc79c" />
+            <DesertByDay won={won} lost={lost} />
+            <Warplane radius={110} height={58} speed={.2} phase={1.4} color="#857b65" center={[8, -30]} />
+            <Warplane radius={122} height={62} speed={.2} phase={1.58} color="#a08d65" center={[8, -30]} />
+        </group>
+    );
+    return <DesertByNight />;
+}
+
+/** The night of the barrage. The battle lays its own hills over this ground, so it stays flat in the middle. */
+function DesertByNight() {
     const markers = useMemo<Detail[]>(() => {
         const parts: Detail[] = [];
-        for (let i = -12; i <= 12; i++) {
-            for (const lane of [-29, -42]) {
-                if (won && Math.abs(i) <= 1) continue;
-                const x = i * 8.8 + Math.sin(i * 4) * 2.2;
-                const z = lane + Math.sin(i * 2) * 2.3;
-                parts.push([[x, 1.06, z], [.12, 2.1, .14], '#635349', .14]);
-                parts.push([[x + .36, 1.73, z], [.8, .4, .1], i % 3 ? '#cc9460' : '#e4c28a', .14]);
-            }
+        for (let i = -12; i <= 12; i++) for (const lane of [-29, -42]) {
+            const x = i * 8.8 + Math.sin(i * 4) * 2.2, z = lane + Math.sin(i * 2) * 2.3;
+            parts.push([[x, 1.06, z], [.12, 2.1, .14], '#635349', .14], [[x + .36, 1.73, z], [.8, .4, .1], i % 3 ? '#cc9460' : '#e4c28a', .14]);
         }
         return parts;
-    }, [won]);
+    }, []);
     return (
         <group>
-            <Mood top={night ? '#1d263e' : '#5c788b'} horizon={night ? '#534b58' : '#c3ac82'} night={night} />
-            <DesertGround night={night} />
-            {!night && <Dunes count={36} inner={105} outer={275} />}
+            <Mood top="#1d263e" horizon="#534b58" night />
+            <DesertGround night />
             <ImpactScars seed={211} />
             <DetailMesh parts={markers} shadows />
-            {(beat === 'alamein-intro' || won) && <Portrait officer="montgomery" position={[0, 0, 73]} facing={.22} gesture={won ? 'rest' : 'papers'} />}
-            {(beat === 'alamein-intro' || lost) && <Portrait officer="rommel" position={[10, 0, -63]} facing={Math.PI - .22} gesture="papers" />}
-            {won && <Flag position={[7, 0, -41]} kind="uk" height={11} />}
-            {lost && <>
-                <TankProp position={[11, 0, -24]} rotation={.42} helmet="brodie" color="#ad945e" wrecked />
-                <TankProp position={[-6, 0, -23]} rotation={-.4} helmet="brodie" color="#ad945e" wrecked />
-            </>}
-            <Plume position={[-30, 2, -8]} height={night ? 19 : 29} color={night ? '#393338' : '#51433b'} />
+            <Plume position={[-30, 2, -8]} height={19} color="#393338" />
             <Plume position={[48, 1.4, 14]} height={16} color="#55443c" />
-            {night && <>
-                <pointLight position={[-30, 3, -8]} intensity={350} color="#ed914f" distance={35} />
-                <pointLight position={[48, 3, 14]} intensity={470} color="#e4874e" distance={38} />
-            </>}
-            {/* the British line (+z) with its Shermans and Grants, and the guns */}
+            <pointLight position={[-30, 3, -8]} intensity={350} color="#ed914f" distance={35} />
+            <pointLight position={[48, 3, 14]} intensity={470} color="#e4874e" distance={38} />
+            {/* the British line (+z) with its tanks */}
             <Sandbags from={[-50, 64]} to={[-20, 64]} />
             <Sandbags from={[20, 66]} to={[50, 66]} />
             <TankProp position={[-70, 0, 80]} rotation={Math.PI} helmet="brodie" color={SAND} />
             <TankProp position={[70, 0, 84]} rotation={Math.PI - 0.15} helmet="brodie" color={SAND} />
             <Flag position={[-10, 0, 74]} kind="uk" height={9} />
             {/* knocked-out vehicles from the summer fighting */}
-            <TankProp position={[-30, 0, -8]} rotation={0.8} helmet="stahlhelm" wrecked />
-            <TankProp position={[48, 0, 14]} rotation={-2.2} helmet="brodie" color={SAND} wrecked />
-            {/* the coast railway and its little halt, with the sea beyond */}
-            <group position={[0, .3, -138]}>
-                <mesh position={[0, 0.2, 0]}>
-                    <boxGeometry args={[600, 0.4, 3]} />
-                    <meshStandardMaterial color="#6a5a48" roughness={1} />
-                </mesh>
-                {[-0.7, 0.7].map((d) => (
-                    <mesh key={d} position={[0, 0.5, d]}>
-                        <boxGeometry args={[600, 0.15, 0.12]} />
-                        <meshStandardMaterial color="#6a6d70" metalness={0.7} roughness={0.4} />
-                    </mesh>
-                ))}
-                <mesh castShadow position={[30, 3, -8]}>
-                    <boxGeometry args={[14, 6, 7]} />
-                    <meshStandardMaterial color="#efe8d6" roughness={0.9} />
-                </mesh>
-                <mesh castShadow position={[30, 3.65, -3.3]}><boxGeometry args={[19, .31, 5.02]} /><meshStandardMaterial color="#7a6551" /></mesh>
-                <group position={[30, 0, 0]}><WindowGrid width={11} rows={1} cols={3} y0={3.3} rowGap={2} z={-4.45} /></group>
-                {[-8, -2, 4, 8].map(x => <mesh key={x} position={[30 + x, 1.8, -.98]}><boxGeometry args={[.2, 3.52, .23]} /><meshStandardMaterial color="#695749" /></mesh>)}
-                <mesh position={[30, 6.2, -8]}>
-                    <boxGeometry args={[15, 0.5, 8]} />
-                    <meshStandardMaterial color="#b9a888" roughness={0.9} />
-                </mesh>
-                {Array.from({ length: 14 }, (_, i) => (
-                    <mesh key={i} position={[-260 + i * 40, 4, 6]}>
-                        <cylinderGeometry args={[0.12, 0.15, 8, 5]} />
-                        <meshStandardMaterial color="#5a4a36" />
-                    </mesh>
-                ))}
-            </group>
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.5, -420]}>
-                <planeGeometry args={[1400, 300]} />
-                <meshStandardMaterial color="#3f7a8c" roughness={0.2} metalness={0.3} />
-            </mesh>
-            <Warplane radius={72} height={night ? 47 : 55} speed={.2} phase={1.4} color="#857b65" center={[8, -67]} />
-            {!night && <Warplane radius={92} height={58} speed={.2} phase={1.65} color="#a08d65" center={[8, -67]} />}
-
+            <Model build={burntPanzer} position={[-30, 0, -8]} rotation={[.06, .8, -.08]} scale={1.05} roughness={.95} />
+            <Model build={burntGrant} position={[48, 0, 14]} rotation={[-.05, -2.2, .06]} scale={1.05} roughness={.95} />
+            <Warplane radius={72} height={47} speed={.2} phase={1.4} color="#857b65" center={[8, -67]} />
         </group>
     );
 }
+const burntPanzer = () => buildBurntTank('stahlhelm'), burntGrant = () => buildBurntTank('brodie');
 
 // ─── Southwick House, 4–5 June 1944: Eisenhower's headquarters ──────────────
 /** A US jeep. */
