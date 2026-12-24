@@ -3,6 +3,8 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { DetailMesh, type Detail } from './terrain';
 import { Plume } from './atmosphere';
+import { Model } from '../Model';
+import { buildIsland } from '../ships';
 import { deckPlanks } from '../textures';
 import type { Vec3 } from '../../types';
 
@@ -76,29 +78,7 @@ export function Wake({ position, length, width, angle = 0 }: { position: Vec3; l
 }
 
 export function CarrierIsland({ position, low = false }: { position: Vec3; low?: boolean }) {
-    const parts = useMemo<Detail[]>(() => {
-        const result: Detail[] = [
-            [[0, 2.6, 0], [5, 5.2, 20], '#535e66'],
-            [[0, 5.7, 3], [5.6, 1.3, 12], '#76848b'],
-            [[0, 7.4, 3.6], [4.7, 2.8, 8.2], '#7d8a8c'],
-            [[0, 8.95, 3.8], [5.2, .42, 9.2], '#444e54'],
-            [[0, 7, -5.2], [4, 9, 6.2], '#687379'],
-            [[0, 11.7, -5.2], [4.4, .85, 6.6], '#303b41'],
-            [[0, 13.8, 4], [.44, 9.4, .44], '#38434a'],
-            [[0, 13, 4], [7.4, .22, .25], '#38434a'],
-            [[0, 17.6, 4], [5.8, .17, .2], '#525b55'],
-            [[0, 18.6, 4], [5.8, .17, .2], '#525b55'],
-        ];
-        for (let i = -4; i <= 4; i++) {
-            result.push([[i * .59, 18.1, 4], [.09, 1.2, .13], '#525b55']);
-        }
-        for (let i = 0; i < 7; i++) {
-            for (const side of [-1, 1]) result.push([[2.36 * side, 7.65, .5 + i], [.09, .68, .75], '#263c4a']);
-        }
-        for (let i = -2; i <= 2; i++) result.push([[i * .84, 7.65, 7.76], [.64, .69, .09], '#2c4857']);
-        return result;
-    }, []);
-    return <group position={position} scale={low ? .72 : 1}><DetailMesh parts={parts} shadows grain="metal" /></group>;
+    return <Model build={buildIsland} position={position} scale={low ? .62 : 1} />;
 }
 
 export function CarrierDeck({ length = 196, width = 30, height = 8, gray = false }: { length?: number; width?: number; height?: number; gray?: boolean }) {

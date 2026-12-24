@@ -23,11 +23,11 @@ import { brickTexture, groundNoise } from './textures';
 import { Mood } from '../look/Mood';
 import { Plume, Rain } from './ww2/atmosphere';
 import { Sea } from '../look/Sea';
-import { CarrierDeck, CarrierIsland, Hull, PacificCarrier, ShipMotion, Wake } from './ww2/naval';
+import { CarrierDeck, CarrierIsland, PacificCarrier, ShipMotion, Wake } from './ww2/naval';
 import { DesertGround, DetailMesh, ImpactScars, OmahaTerrain, Woodland, type Detail } from './ww2/terrain';
 import { coastHeight } from './ww2/coast';
 import { buildDauntless } from './vehicles';
-import { buildDestroyer } from './ships';
+import { buildDestroyer, buildLandingCraft } from './ships';
 import { Model } from './Model';
 import { Dispatch, NightSquare, PlanningRoom, StoneFrontage, StreetDetail } from './ww2/sets';
 import { Portrait } from './ww2/portraits';
@@ -937,25 +937,15 @@ export function Southwick1944() {
 }
 
 // ─── Omaha Beach, 6 June 1944 ───────────────────────────────────────────────
+const beachedCraft = () => buildLandingCraft(true);
+
 function LandingCraft({ position, retreat = false, rotation = 0, beached = false, crewed = false }: {
     position: Vec3; retreat?: boolean; rotation?: number; beached?: boolean; crewed?: boolean;
 }) {
-    const details = useMemo<Detail[]>(() => [
-        [[0, 1.01, 0], [3.2, .32, 9.65], '#374445'],
-        [[-1.59, 1.64, -.25], [.31, 1.28, 8.4], '#65736f'],
-        [[1.59, 1.64, -.25], [.31, 1.28, 8.4], '#586661'],
-        [[0, beached ? .67 : 1.62, beached ? -5.84 : -4.55], [3.21, .21, beached ? 3.74 : 2.4], '#737e77', 0, beached ? -.31 : 1.36],
-        [[0, 1.67, 4.06], [3.23, 1.18, 1.6], '#556560'],
-        [[1.04, 2.42, 3.47], [1.14, 1.21, 1.27], '#63716a'],
-        [[1.04, 2.7, 2.81], [.86, .41, .15], '#21363b'],
-        [[-1.59, 2.34, -.28], [.18, .11, 8.25], '#8b9387'],
-        [[1.59, 2.34, -.28], [.18, .11, 8.25], '#8b9387'],
-    ], [beached]);
     return (
         <ShipMotion position={position} rotation={rotation + (retreat ? Math.PI : 0)} speed={beached ? 0 : -3.65} travel={retreat ? 42 : 13}>
-            <Hull length={10.3} width={3.78} height={1.03} color="#4e625f" />
-            <DetailMesh parts={details} shadows />
-            {crewed && <group position={[0, 1.11, 0]}>
+            <Model build={beached ? beachedCraft : buildLandingCraft} position={[0, .55, 0]} rotation={[0, Math.PI, 0]} scale={1.08} roughness={.82} />
+            {crewed && <group position={[0, 1.36, 0]}>
                 <Soldiers spots={[[-.63, -2.2, 2.83], [.55, -1.6, 2.75], [-.55, -.69, 3.08], [.61, .43, -2.9], [-.52, 1.39, 2.95]]}
                     scale={.88} cloth="#657056" helmet="m1" />
             </group>}

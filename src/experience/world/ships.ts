@@ -259,3 +259,68 @@ export function buildFrigate(band = '#b98a42') {
     }
     return join(out);
 }
+
+/** The island of a wartime carrier: bridge, smokestack, tripod, radar and light guns. Forward is +z. */
+export function buildIsland() {
+    const out: BufferGeometry[] = [], grey = '#66747c', light = '#7f8d93', dark = '#39444a';
+    const deckhouse = (y: number, high: number, wide: number, far: number, near: number, tone: string) => {
+        out.push(piece(slab([[far, 0], [far, high], [near - .5, high], [near, high - .6], [near, 0]], wide, .16), tone, [0, y, 0]));
+        out.push(box(dark, [wide + 1.5, .16, near - far + 1.4], [0, y + high + .06, (near + far) / 2]));
+        for (const side of [-1, 1]) {
+            for (let z = far + .4; z < near + .5; z += 1.5) out.push(box(light, [.06, 1, .06], [side * (wide / 2 + .7), y + high + .6, z]));
+            for (const h of [.6, 1.1]) out.push(box(light, [.05, .05, near - far + 1.2], [side * (wide / 2 + .7), y + high + h, (near + far) / 2]));
+        }
+    };
+    deckhouse(0, 4.6, 4.6, -10, 10, grey); deckhouse(4.6, 2.7, 4.2, -9, 8.6, light); deckhouse(7.3, 2.6, 3.8, .4, 7.8, light); deckhouse(9.9, 2.2, 3.2, 1.4, 6.6, grey);
+    ports(out, 6, 3.6, 8.9, 7.84); ports(out, 5, 3, 11.2, 6.64, .6);
+    for (const side of [-1, 1]) {
+        for (let i = 0; i < 6; i++) out.push(box('#22333c', [.08, .66, .9], [side * 1.94, 8.9, 1.2 + i * 1.15]));
+        for (const [y, z] of [[1.4, -8], [1.4, -2.6], [1.4, 4.4], [5.4, -6.8], [5.4, 5]]) out.push(box(dark, [.14, 2, 1], [side * (y < 2 ? 2.32 : 2.12), y, z]), piece(new TorusGeometry(.2, .05, 6, 12), light, [side * (y < 2 ? 2.36 : 2.16), y + .4, z + 1.8], [0, Math.PI / 2, 0]));
+        for (const [y, z] of [[7.5, -7.4], [7.5, -10.2], [4.8, 10.4]]) {
+            out.push(piece(new CylinderGeometry(1.15, 1.05, 1, 16, 1, true), light, [side * 2.2, y + .5, z]), piece(new CylinderGeometry(1.1, 1.05, .14, 16), dark, [side * 2.2, y, z]));
+            for (const x of [-.16, .16]) out.push(piece(pipe(.05, 2.2, .08, 7), dark, [side * 2.2 + x + side * .5, y + 1.3, z], [0, 0, side * -.9]));
+        }
+        out.push(piece(new CapsuleGeometry(.42, 1.5, 4, 10), '#a59c80', [side * 2.55, 3.2, -5], AHEAD), piece(new CapsuleGeometry(.42, 1.5, 4, 10), '#a59c80', [side * 2.55, 3.2, 1], AHEAD));
+    }
+    funnel(out, [0, 7.3, -4.4], 7.4, 2.1, grey, '#23292c', -.1);
+    for (const z of [-2.2, -6.6]) out.push(piece(new TorusGeometry(1.5, .07, 6, 18), dark, [0, 14.8, z], AHEAD));
+    // tripod, fire-control tub, yards and the bedspring radar
+    out.push(piece(pipe(.18, 12, .34, 12), dark, [0, 17.8, 3.6]));
+    for (const side of [-1, 1]) out.push(piece(pipe(.1, 9.4, .16, 8), dark, [side * 1.15, 16, 2], [.28, 0, side * .22]));
+    out.push(piece(new CylinderGeometry(1.5, 1.2, 1.2, 18), light, [0, 17.4, 3.6]), piece(new CylinderGeometry(1.7, 1.7, .12, 18), dark, [0, 18.1, 3.6]));
+    for (const [y, w] of [[19.6, 8], [21.4, 5.6]]) out.push(piece(pipe(.06, w, .06, 7), dark, [0, y, 3.6], ACROSS));
+    for (let i = 0; i < 7; i++) out.push(box('#8e9a9c', [.07, 2.5, .07], [(i - 3) * .72, 24.2, 3.9]));
+    for (let i = 0; i < 5; i++) out.push(box('#8e9a9c', [4.5, .07, .07], [0, 23.1 + i * .55, 3.9]));
+    for (const side of [-1, 1]) for (let i = 0; i < 4; i++) out.push(box(['#c8402f', '#e6c14a', '#e9e4d2', '#33609a'][i], [.9, .62, .04], [side * (1.4 + i * .62), 19 - i * 1.5, 3.4]));
+    for (const side of [-1, 1]) out.push(piece(pipe(.05, 6, .08, 7), dark, [side * 1.7, 13.4, -9], [-.12, 0, side * .1]));
+    return join(out);
+}
+
+/** A Higgins boat, 11 metres of plywood behind a steel ramp. The deck inside is .75 above the water. */
+export function buildLandingCraft(open = false) {
+    const out: BufferGeometry[] = [], side = '#5d6a66', inner = '#4a5654', steel = '#6d7a78', high = 2.15;
+    for (const flank of [-1, 1]) {
+        // sides flare out and sweep up a little towards the ramp
+        const g = new BoxGeometry(.13, 2.9, 9.6, 1, 6, 16), p = g.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+            const s = p.getZ(i) / 9.6 + .5, up = p.getY(i) / 2.9 + .5;
+            p.setXYZ(i, p.getX(i) + flank * (1.28 + .34 * ease(up * 1.6) - ease((s - .82) / .3) * .12), (up * (2.9 + ease((s - .55) / .45) * .4) - .75) + (1 - up) * ease((s - .7) / .4) * 1.1, p.getZ(i));
+        }
+        g.computeVertexNormals();
+        out.push(piece(g, side), box(steel, [.26, .12, 9.6], [flank * 1.64, high + .02, 0], [-.028, 0, 0]), box('#3a4442', [.16, .14, 9.2], [flank * 1.7, 1.1, -.1]));
+        for (let i = 0; i < 7; i++) out.push(box(inner, [.1, 1.5, .1], [flank * 1.5, 1.35, -1.6 + i * .95]));
+        for (const y of [1.2, 1.75]) out.push(box(inner, [.07, .1, 6], [flank * 1.47, y, 1.4]));
+        out.push(piece(new CylinderGeometry(.62, .56, .5, 18, 1, true), steel, [flank * .82, high + .3, -4.1]), piece(pipe(.035, 1.5, .06, 7), '#23282a', [flank * .95, high + .85, -4.6], [-1.3, 0, flank * .2]));
+        out.push(piece(new TorusGeometry(.32, .09, 8, 16), '#c9b98d', [flank * 1.78, 1.55, -3.2], [0, Math.PI / 2, 0]));
+        for (let i = 0; i < 3; i++) out.push(box('#e7e4d4', [.03, .42, .24], [flank * 1.73, 1.62, 2.6 + i * .42], [0, 0, flank * -.12]));
+    }
+    out.push(box('#565046', [2.9, .1, 7.2], [0, .72, 1.1]), box(side, [3.16, 2.6, .13], [0, .7, -4.82]), box(inner, [2.9, 1.5, .12], [0, 1.4, -2.3]), box('#5a6663', [3.1, .12, 2.55], [0, high, -3.6]), box('#2b3231', [1, .1, 1], [0, high + .08, -3.4]));
+    for (let i = 0; i < 9; i++) out.push(box('#6a6254', [2.8, .04, .1], [0, .79, -2 + i * .78]));
+    // coxswain's stand, wheel and engine box
+    out.push(box(steel, [.95, 1.15, .1], [-.9, high + .55, -2.3]), piece(new TorusGeometry(.27, .035, 6, 16), '#23282a', [-.9, high + .75, -2.52], [.4, 0, 0]), piece(pipe(.03, 2.3, .04, 6), '#23282a', [1.1, high + 1.1, -4.6]));
+    const ramp: BufferGeometry[] = [box(steel, [2.9, 2.5, .12], [0, 1.25, 0])];
+    for (let i = 0; i < 6; i++) ramp.push(box('#55615f', [2.8, .09, .1], [0, .3 + i * .4, -.1]));
+    for (const x of [-1.36, 0, 1.36]) ramp.push(box('#55615f', [.12, 2.5, .1], [x, 1.25, .1]));
+    for (const part of ramp) out.push(part.rotateX(open ? 1.86 : -.12).translate(0, open ? .7 : .55, 4.86));
+    return join(out);
+}
