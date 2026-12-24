@@ -191,3 +191,43 @@ export function buildJeep(paint = '#4f5636') {
     out.push(piece(pipe(.01, 1.7, .005, 5), iron, [-.68, 1.8, -1.45], [-.05, 0, 0]));
     return join(out);
 }
+
+/** An American engine of the 1860s with its balloon stack, brass bands, wooden cab and a tender of cordwood. Runs towards +z. */
+export function buildLocomotive() {
+    const out: BufferGeometry[] = [], boiler = '#2a3a33', brass = '#c09a45', red = '#7e2a20', black = '#1d1e1f', wood = '#6d3a26', steel = '#a7aaa8';
+    const wheel = (x: number, y: number, z: number, r: number, spokes: number) => {
+        out.push(piece(new TorusGeometry(r * .93, r * .08, 8, 34), steel, [x, y, z], [0, Math.PI / 2, 0]), piece(new TorusGeometry(r * .83, r * .07, 7, 34), red, [x, y, z], [0, Math.PI / 2, 0]), piece(pipe(r * .17, .2, r * .17, 12), red, [x, y, z], ACROSS));
+        for (let i = 0; i < spokes; i++) { const a = i / spokes * Math.PI; out.push(piece(new BoxGeometry(.05, r * 1.64, r * .09), red, [x, y, z], [a, 0, 0])); }
+    };
+    // boiler, smokebox, bands
+    out.push(piece(pipe(.62, 4.5, .62, 28), boiler, [0, 1.95, .9], AHEAD), piece(pipe(.66, 1, .66, 28), black, [0, 1.95, 3.5], AHEAD), piece(pipe(.56, .08, .5, 24), black, [0, 1.95, 4.04], AHEAD), piece(pipe(.16, .1, .12, 16), brass, [0, 1.95, 4.1], AHEAD));
+    for (const z of [-1.1, -.1, .9, 1.9, 2.95]) out.push(piece(new TorusGeometry(.63, .028, 7, 32), brass, [0, 1.95, z]));
+    out.push(piece(slab([[-1.3, 1.1], [-1.3, 2.75], [-2.35, 2.75], [-2.35, 1.1]], 1.3, .1), boiler));
+    // stack with its spark-catching bonnet, lamp, bell, two domes, whistle
+    out.push(piece(new LatheGeometry([[.21, 0], [.2, .55], [.24, .8], [.62, 1.45], [.66, 1.6], [.6, 1.72], [.34, 1.84], [.3, 1.84], [.3, 1.7]].map(([r, h]) => new Vector2(r, h)), 26), black, [0, 2.5, 3.5]), piece(new TorusGeometry(.63, .035, 7, 30), brass, [0, 4.02, 3.5], AHEAD));
+    out.push(piece(new BoxGeometry(.5, .62, .46), red, [0, 2.95, 4.05]), piece(pipe(.23, .06, .25, 22), brass, [0, 2.95, 4.31], AHEAD), piece(pipe(.19, .03, .19, 20), '#f7e7b6', [0, 2.95, 4.35], AHEAD), piece(new BoxGeometry(.56, .06, .52), brass, [0, 3.29, 4.05]));
+    for (const z of [.4, 2]) out.push(piece(new LatheGeometry([[.36, 0], [.34, .08], [.28, .16], [.28, .56], [.3, .6], [.24, .8], [.1, .9], [0, .92]].map(([r, h]) => new Vector2(r, h)), 22), z > 1 ? boiler : brass, [0, 2.5, z]));
+    out.push(piece(new LatheGeometry([[.02, .3], [.09, .28], [.12, .14], [.2, 0]].map(([r, h]) => new Vector2(r, h)), 16), brass, [0, 2.86, 1.2]), piece(new BoxGeometry(.05, .5, .05), black, [-.26, 2.76, 1.2]), piece(new BoxGeometry(.05, .5, .05), black, [.26, 2.76, 1.2]), piece(new BoxGeometry(.57, .05, .05), black, [0, 3.18, 1.2]), piece(pipe(.035, .3, .05, 8), brass, [.18, 3, -1.6]));
+    // cab: arched windows, panelled sides, curved roof
+    out.push(piece(slab([[-1.9, 1.3], [-1.9, 2.05], [-3.45, 2.05], [-3.45, 1.3]], 2.4, .02), wood));
+    for (const s of [-1, 1]) {
+        for (const z of [-1.95, -2.68, -3.42]) out.push(piece(new BoxGeometry(.09, 1.2, .11), wood, [s * 1.15, 2.6, z]));
+        out.push(piece(new BoxGeometry(.1, .2, 1.6), wood, [s * 1.15, 3.15, -2.68]), piece(new BoxGeometry(.03, .5, 1.3), '#8c4a30', [s * 1.21, 1.68, -2.68]), piece(new BoxGeometry(.02, .04, 1.4), brass, [s * 1.225, 1.96, -2.68]));
+        // running board, handrail, frame
+        out.push(piece(new BoxGeometry(.42, .06, 4.9), red, [s * .86, 1.52, .75]), piece(new BoxGeometry(.03, .05, 4.9), brass, [s * 1.07, 1.53, .75]), piece(pipe(.022, 4.4, .022, 7), brass, [s * .72, 2.32, 1], AHEAD), piece(new BoxGeometry(.12, .24, 7.4), black, [s * .56, 1.02, .3]));
+        for (const z of [-.6, -2.3]) wheel(s * .78, .82, z, .82, 8);
+        for (const z of [2.6, 3.85]) wheel(s * .74, .42, z, .42, 5);
+        // cylinder, crosshead and rods
+        out.push(piece(pipe(.24, .85, .24, 20), black, [s * .98, .92, 3.2], AHEAD), piece(pipe(.27, .05, .27, 20), brass, [s * .98, .92, 3.65], AHEAD), piece(pipe(.27, .05, .27, 20), brass, [s * .98, .92, 2.75], AHEAD), piece(new BoxGeometry(.24, .26, .7), red, [s * .98, 1.24, 3.2]));
+        out.push(piece(pipe(.035, 1.2, .035, 8), steel, [s * 1, .92, 2.2], AHEAD), piece(new BoxGeometry(.1, .2, .3), steel, [s * 1, .92, 1.6]), piece(new BoxGeometry(.06, .11, 2.2), steel, [s * 1.02, .8, .5], [-.1, 0, 0]), piece(new BoxGeometry(.06, .1, 1.75), steel, [s * .98, .62, -1.45]));
+    }
+    out.push(piece(new BoxGeometry(2.3, .7, .08), wood, [0, 2.4, -1.92]), piece(slab(Array.from({ length: 21 }, (_, i): [number, number] => { const k = i < 11 ? i / 5 - 1 : 1 - (i - 11) / 4.5, up = i < 11 ? .1 : 0; return [k * 1.3, .28 * (1 - k * k) + up]; }), 1.9, .02).rotateY(Math.PI / 2), black, [0, 3.2, -2.66]));
+    // cowcatcher of sloping bars
+    out.push(piece(new BoxGeometry(2.1, .26, .22), red, [0, 1.02, 4.4]));
+    for (let i = -7; i <= 7; i++) { const x = i * .145, reach = 1.15 - Math.abs(i) * .085; out.push(piece(new BoxGeometry(.055, .06, Math.hypot(reach, .74)), red, [x, .57, 4.45 + reach / 2], [Math.atan2(.74, reach), 0, 0])); }
+    // tender
+    out.push(piece(slab([[-3.9, .95], [-3.9, 2], [-6.9, 2], [-6.9, .95]], 2.15, .05), boiler), piece(new BoxGeometry(2.25, .06, 3.1), brass, [0, 2.02, -5.4]), piece(new BoxGeometry(2, .2, 3.4), black, [0, .85, -5.4]));
+    for (const s of [-1, 1]) { for (const z of [-4.4, -5.1, -5.9, -6.6]) wheel(s * .74, .42, z, .42, 5); out.push(piece(new BoxGeometry(.02, .5, 2), red, [s * 1.09, 1.5, -5.4]), piece(new BoxGeometry(.025, .3, 1.7), boiler, [s * 1.095, 1.5, -5.4])); }
+    for (let r = 0; r < 4; r++) for (let i = 0; i < 9 - r; i++) for (const z of [-4.75, -5.95]) out.push(piece(pipe(.1, 1.1, .09, 7), i % 3 ? '#7d6040' : '#957650', [(i - (8 - r) / 2) * .215, 2.14 + r * .18, z + (i % 2) * .05], AHEAD));
+    return join(out);
+}

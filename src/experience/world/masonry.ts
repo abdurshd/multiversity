@@ -65,7 +65,7 @@ export function brickwork({ colour, mortar = '#b7a78f', course = .19, long = 3, 
                 diffuseColor.rgb *= .8 + stain * .36;
                 // rain and soil darken the foot of a wall
                 diffuseColor.rgb *= mix(.72, 1., smoothstep(0., tall * 9., at.y + wallNoise(vec2(at.x * .6 / tall * .3, 1.)) * tall * 3.));
-                float rise = smoothstep(.0, .16, edge);
+                float rise = smoothstep(0., wallGap * 1.7, edge) * min(1., wallGap * 9.);
                 wallSlope = vec2(dFdx(rise), dFdy(rise)) * wallNear;
             }`)
             .replace('#include <normal_fragment_maps>', /* glsl */ `#include <normal_fragment_maps>
