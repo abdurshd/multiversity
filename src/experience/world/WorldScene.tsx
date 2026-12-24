@@ -1,6 +1,6 @@
 import { SilkRoad } from './SilkRoad';
 /* World renderer: composes the stylized environments used by experience beats. */
-import { lazy, useCallback, useMemo, useRef } from 'react';
+import { lazy, useCallback, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Environment, Html, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
@@ -8,6 +8,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Beat, EnvironmentId, Hotspot, Vec3 } from '../types';
 import { StreetDetails } from './StreetDetails';
 import { SceneMeadow } from '../look/Meadow';
+import { wear } from '../look/surfaces';
 import { streets, useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
 import { battleDeployment, formationHeading } from '../battle/deployment';
@@ -470,6 +471,12 @@ const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'winte
 /** Rooms and halls, which bring their own lamps and need no country outside. */
 const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'smolny-1917', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'covid-hospital', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
 
+/** Places kept clean: laboratories, wards, offices and the cities of the coming centuries. */
+const CLEAN: Partial<Record<EnvironmentId, number>> = {
+    'covid-hospital': .16, 'covid-depot': .16, 'covid-city': .4, 'ai-control': .12, 'ai-datacenter': .12, 'ai-campus': .3, 'ai-city': .35, 'earth-2100': .3, 'mars-2150': .3, 'space-2200': .12,
+    'council-3000': .12, 'white-house-1962': .2, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'union-hall-1991': .25, 'smolny-1917': .4, 'reykjavik-1986': .5, 'fords-theatre': .35,
+};
+
 const NIGHT = new Set<EnvironmentId>(['varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre']);
 
 /** How closed the sky is where it is not simply clear or fair. */
@@ -504,6 +511,7 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
     const onFoot = useExperience(s => visiting || s.phase === 'explore');
     const env = ENV[environment];
     const sunAt = useMemo<[number, number, number]>(() => fighting ? [-116, 87, -75] : onFoot ? [env.sunPos[0]*1.3,env.sunPos[1],env.sunPos[2]*1.3] : env.sunPos, [fighting, onFoot, env]);
+    useLayoutEffect(() => { wear.value = CLEAN[environment] ?? .8; }, [environment]);
     if (isTimurEnvironment(environment)) return <TimurWorld environment={environment} visiting={visiting} fine={fine} />;
     const winter = WINTER.has(environment), indoors = INDOORS.has(environment), space = VOID.has(environment);
     return (

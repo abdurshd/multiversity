@@ -1,4 +1,5 @@
-import type { CharacterOutfit, EnvironmentId, Vec3 } from '../types';
+import type { Beat, CharacterOutfit, EnvironmentId, Vec3 } from '../types';
+import { streets } from '../walk/streets';
 import type { Decision } from '../store';
 
 export type Trade = 'scribe'|'radio'|'wire'|'bread'|'press'|'rail'|'clerk'|'clinic'|'network'|'water';
@@ -49,6 +50,28 @@ export const sites: Record<string, Site> = {
     'timur-legacy': {world:'samarkand-day', at:[0,.12,16], scale:.51, outfit:'scholar', trade:'scribe', cloth:'#b04439',
         arrival:[4,.15,9], refuge:['unified-succession'], loss:['historical-fragmentation']},
 };
+
+/** Spots chosen by hand where the choice's own camera would put the witness on top of something. */
+const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
+    'cuba-choice':{at:[1,.2,12.5],turn:0,scale:.72},'black-saturday':{at:[1,.2,12.5],turn:0,scale:.72},'luna-choice':{at:[1,.2,12.5],turn:0,scale:.72},
+    'kings-trial':{at:[4.4,.2,3.4],turn:.1,scale:.5},'terror-choice':{at:[-4.6,.2,3.2],turn:-.1,scale:.5},'brumaire-choice':{at:[4.4,.2,3],turn:.1,scale:.5},
+    'fords-choice':{at:[-1.6,.2,.6],turn:0,scale:.5},
+};
+
+/** Decisions taken at sea, where there is nowhere to stand. */
+const afloat=new Set(['incheon-choice','sumter-choice']);
+
+/** The witness comes to where the decision is made. Away from their own street, they stand where that scene's camera looks. */
+export function meeting(site:Site,beat:Beat|null|undefined):{ground:Site;away:boolean}{
+    if(beat?.kind!=='choice' || site.trade==='scribe' || beat.environment===site.world || afloat.has(beat.id))return {ground:site,away:false};
+    const by=spots[beat.id];
+    const {position:[x,,z],target:[u,,v]}=beat.camera;
+    const dx=u-x, dz=v-z, reach=Math.hypot(dx,dz);
+    const scale=by?.scale ?? Math.min(1.1,Math.max(.5,reach/15));
+    const floor=streets[beat.environment]?.zone.start[1] ?? .2;
+    const at:Vec3=by?.at ?? [x+dx/reach*15*scale, floor, z+dz/reach*15*scale];
+    return {away:true,ground:{...site,world:beat.environment,at,scale,turn:by?.turn ?? Math.atan2(-dx,-dz)}};
+}
 
 export const noteId=(beat:string,option:string)=>'source/'+beat+'/'+option;
 

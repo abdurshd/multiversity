@@ -139,7 +139,7 @@ export function Exhibit({ site, closed, open, route, result }: Display) {
         <group position={[-4.2, 0, 0.32]} rotation-y={0.29}>
             <SetMesh build={build} shadows />
             {title && <Inscription lines={[title]} size={[3, 0.54]} at={[0, 3.851, 0.152]} />}
-            {site.trade === 'radio' && <Inscription lines={['GAS MASKS']} size={[3.46, 0.78]} at={[0, 4.46, -0.74]} />}
+            {site.world === 'london-1940' && <Inscription lines={['GAS MASKS']} size={[3.46, 0.78]} at={[0, 4.46, -0.74]} />}
         </group>
     );
 }

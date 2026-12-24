@@ -16,7 +16,7 @@ import { softSprite } from '../world/textures';
 import { Neighborhood } from './Neighborhood';
 import { Homecoming } from './Homecoming';
 import { Registan } from './Registan';
-import { sites, streetState, type Site } from './sites';
+import { meeting, sites, streetState, type Site } from './sites';
 import { inspect, useVisit } from './visit';
 
 const stations=[-4.2,0,4.2];
@@ -24,7 +24,7 @@ const stations=[-4.2,0,4.2];
 const paper='#f1d49a', timber='#734225';
 
 const Witness=memo(function Witness({site,pose='idle'}:{site:Site;pose?:'idle'|'think'|'command'}) {
-    const def=useExperience(s=>s.script?.characters?.['local-'+site.world]);
+    const def=useExperience(s=>s.script?.characters?.['local-'+sites[s.script.chapterId].world]);
     if(site.trade==='scribe')return <TimurFigure outfit="scholar" position={[0,0,0]} facing={.1} scale={2.7}
         gesture={pose==='command'?'command':'read'}/>;
     return def?<group scale={[.82,1,.95]}><HeroCharacter def={def} placement={{id:def.id,position:[0,0,0],facing:pose==='command'?-.38:pose==='think'?.55:.1,pose}}
@@ -138,13 +138,14 @@ function StreetCamera({site}:{site:Site}){
 
 export function WitnessStreet(){
     const chapter=useExperience(s=>s.script!.chapterId);
-    const site=sites[chapter];
+    const home=sites[chapter];
     const flags=useExperience(s=>s.flags);
     const decisions=useExperience(s=>s.decisions);
     const ending=useExperience(s=>s.ending);
     const beat=useExperience(s=>s.script?.beats[s.beatId]);
     const focus=useExperience(s=>s.inspection);
     const visit=useVisit();
+    const {ground:site,away}=useMemo(()=>visit==='search'?meeting(home,beat):{ground:home,away:false},[visit,home,beat]);
     const still=useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
     const state=streetState(site,flags,decisions,ending?.id);
     const {closed,open}=state;
@@ -154,19 +155,19 @@ export function WitnessStreet(){
     return <>
         <WorldScene environment={world} visiting/>
         <group position={site.at} scale={site.scale} rotation-y={site.turn??0}>
-            {site.trade!=='scribe' && <Street height={4.36} floor={.02}
+            {site.trade!=='scribe' && !away && <Street height={4.36} floor={.02}
                 dress={site.world==='philadelphia'?'colonial':site.world==='paris-1789'?'worker':site.trade==='clinic'?'medic':site.trade==='water'?'future':site.world==='senate-1825'?'imperial':site.trade==='wire'?'victorian':site.world==='seoul-1945'?'hanbok':site.trade==='network'||site.world==='union-square-1991'?'modern':'coat'}
                 lanes={[[-7,-18,0,12,closed?1:open?6:4,still?0:1.79],[6,-6,Math.PI,12,closed?1:open?6:4,still?0:1.93]]}/>}
             {site.trade==='scribe' && <Registan {...state}/>}
-            <Homecoming site={site} flags={flags} ending={ending?.id} {...state}/>
+            {!away && <Homecoming site={site} flags={flags} ending={ending?.id} {...state}/>}
             {site.trade==='scribe'?<Desk site={site} closed={closed}/>:<Exhibit site={site} {...state} result={visit==='result'}/>}
             <Witness site={site} pose={closed?'think':open?'command':'idle'}/>
             {site.trade==='scribe' ? <Cargo closed={closed} open={open}/> :
-                <Neighborhood site={site} flags={flags} {...state}/>}
+                !away && <Neighborhood site={site} flags={flags} {...state}/>}
             <mesh rotation-x={-Math.PI/2} position={[0,.1,0]}>
                 <planeGeometry args={[5,3]}/><meshBasicMaterial transparent opacity={.75} depthWrite={false} color="#1f1312" map={softSprite()}/>
             </mesh>
-            {closed && !['clinic','network','water'].includes(site.trade) && <InstancedBoxes items={[-1,1].flatMap(s=>[b(0,1.84,-4+s*.16,15,.53,.27,timber,[0,0,s*.14]),b(s*5,1.92,-4,.56,3.9,.63,'#452e25')])} shadow/>}
+            {closed && !away && !['clinic','network','water'].includes(site.trade) && <InstancedBoxes items={[-1,1].flatMap(s=>[b(0,1.84,-4+s*.16,15,.53,.27,timber,[0,0,s*.14]),b(s*5,1.92,-4,.56,3.9,.63,'#452e25')])} shadow/>}
             <pointLight position={[3,6,5]} color={light} distance={site.scale*17} intensity={site.scale**2*(site.trade==='scribe'?66:24)}/>
             {focus===-1 && stations.slice(0,count).map((x,i)=><Html key={x} position={[x,i===1?6.6:3.85,0]} center zIndexRange={[21,0]}>
                 <button type="button" className="mv-source-mark" tabIndex={-1} aria-hidden="true" onClick={()=>inspect(i)}>{i+1}</button>

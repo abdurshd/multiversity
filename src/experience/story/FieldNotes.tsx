@@ -4,7 +4,7 @@ import { Check, BookOpen, MessageCircle, PackageOpen } from 'lucide-react';
 import { useExperience } from '../store';
 import { dispatches } from '../dispatches';
 import { useNarrate } from '../ui/useNarrate';
-import { noteId, sites, streetState } from './sites';
+import { meeting, noteId, sites, streetState } from './sites';
 import { inspect, useVisit } from './visit';
 import { SceneNotes } from '../ui/SceneNotes';
 import './visit.css';
@@ -42,6 +42,7 @@ export function FieldNotes(){
     const first=decision?.beatId===dispatches[chapter]?.beat;
     const state=streetState(site,s.flags,s.decisions,s.ending?.id);
     const prefix='experience-'+chapter+':street.';
+    const {away}=meeting(site,visit==='search'?choice:null);
     const name=t(prefix+'name');
     const fate=s.ending?.id==='western-campaign'?'west':s.ending?.id==='unified-succession-by-sword'?'revolt':state.fate;
     const scene=choice?.id==='dday-choice-b'?'dday-choice':choice?.id;
@@ -76,12 +77,12 @@ export function FieldNotes(){
     };
     return <section className="mv-investigate">
         <div className="mv-field-heading">
-            <small>{t(prefix+'place')}{visit==='search' && ' · '+t('street.look')}</small>
+            <small>{!away && t(prefix+'place')}{visit==='search' && (away?'':' · ')+t('street.look')}</small>
             <strong>{visit==='return'?s.ending?.title:visit==='result'?selected?.label:choice?.kind==='choice'?choice.title:''}</strong>
         </div>
         <div className="mv-field-notes">
             <div className="mv-statement" aria-live="polite">
-                <strong>{note?t('street.found'):(dispatch||headline)?t('dispatch.effect'):name+' · '+t('street.witness')}</strong>
+                <strong>{note?t('street.found'):(dispatch||headline)?t('dispatch.effect'):name}</strong>
                 <p>{body}</p>
                 {visit==='result' && chapter!=='timur-legacy' && selected &&
                     <SceneNotes result reading={reading} setReading={setReading}/>}

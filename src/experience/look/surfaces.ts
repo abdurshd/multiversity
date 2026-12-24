@@ -30,6 +30,7 @@ const FRAGMENT_HEAD = /* glsl */ `
     varying vec3 vGrainNormal;
     varying float vGrainHeight;
     uniform sampler2D grainMap;
+    uniform float grainWear;
     uniform mat3 normalMatrix;
     vec4 grainFine;
     vec4 grainBroad;
@@ -51,14 +52,14 @@ const FRAGMENT_HEAD = /* glsl */ `
 
 const COLOUR = /* glsl */ `
     readGrain();
-    diffuseColor.rgb *= 1. + (grainFine.b - .5) * GRAIN_TONE + (grainBroad.a - .5) * GRAIN_STAIN;
-    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.05, .99, .9), clamp((grainBroad.b - .45) * 1.6, 0., 1.) * GRAIN_STAIN);
+    diffuseColor.rgb *= 1. + ((grainFine.b - .5) * GRAIN_TONE + (grainBroad.a - .5) * GRAIN_STAIN) * GRAIN_WEAR;
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.05, .99, .9), clamp((grainBroad.b - .45) * 1.6, 0., 1.) * GRAIN_STAIN * GRAIN_WEAR);
     #ifdef GRAIN_GROUNDED
     {
         // dust and damp gather where a wall meets the ground
         float standing = 1. - abs(normalize(vGrainNormal).y);
         float low = 1. - smoothstep(-.1, 2.2 + grainBroad.a * 1.6, vGrainHeight);
-        diffuseColor.rgb *= 1. - standing * low * .3;
+        diffuseColor.rgb *= 1. - standing * low * .3 * GRAIN_WEAR;
     }
     #endif
 `;
@@ -70,7 +71,7 @@ const ROUGH = /* glsl */ `
 
 const NORMAL = /* glsl */ `
     #include <normal_fragment_maps>
-    normal = normalize(normal + normalMatrix * grainSlope * GRAIN_RELIEF);
+    normal = normalize(normal + normalMatrix * grainSlope * GRAIN_RELIEF * GRAIN_WEAR);
 `;
 
 /** Set `userData.grain` to 'none' to keep a material clean, or to 'ground' for open land. */
@@ -86,16 +87,20 @@ function grainOf(material: MeshStandardMaterial): Grain {
 }
 
 const STRENGTH: Record<Exclude<Grain, 'none'>, string> = {
-    plain: '#define GRAIN_SCALE .19\n#define GRAIN_TONE .34\n#define GRAIN_STAIN .3\n#define GRAIN_RELIEF 1.1\n#define GRAIN_GROUNDED',
-    mapped: '#define GRAIN_SCALE .19\n#define GRAIN_TONE .2\n#define GRAIN_STAIN .24\n#define GRAIN_RELIEF .8\n#define GRAIN_GROUNDED',
-    ground: '#define GRAIN_SCALE .115\n#define GRAIN_TONE .5\n#define GRAIN_STAIN .42\n#define GRAIN_RELIEF 1.5',
-    metal: '#define GRAIN_SCALE .12\n#define GRAIN_TONE .08\n#define GRAIN_STAIN .2\n#define GRAIN_RELIEF .12',
+    plain: '#define GRAIN_SCALE .19\n#define GRAIN_TONE .34\n#define GRAIN_STAIN .3\n#define GRAIN_RELIEF 1.1\n#define GRAIN_WEAR grainWear\n#define GRAIN_GROUNDED',
+    mapped: '#define GRAIN_SCALE .19\n#define GRAIN_TONE .2\n#define GRAIN_STAIN .24\n#define GRAIN_RELIEF .8\n#define GRAIN_WEAR grainWear\n#define GRAIN_GROUNDED',
+    ground: '#define GRAIN_SCALE .115\n#define GRAIN_TONE .5\n#define GRAIN_STAIN .42\n#define GRAIN_RELIEF 1.5\n#define GRAIN_WEAR 1.',
+    metal: '#define GRAIN_SCALE .12\n#define GRAIN_TONE .08\n#define GRAIN_STAIN .2\n#define GRAIN_RELIEF .12\n#define GRAIN_WEAR 1.',
 };
+
+/** How weathered everything built looks: 1 for old brick and timber, less for clean modern rooms. */
+export const wear = { value: 1 };
 
 function weather(this: MeshStandardMaterial, shader: WebGLProgramParametersWithUniforms) {
     const grain = grainOf(this);
     if (grain === 'none') return;
     shader.uniforms.grainMap = { value: detailTexture() };
+    shader.uniforms.grainWear = wear;
     shader.vertexShader = shader.vertexShader
         .replace('#include <common>', `#include <common>\n${VERTEX_HEAD}`)
         .replace('#include <project_vertex>', `#include <project_vertex>\n${VERTEX_BODY}`);
