@@ -31,6 +31,12 @@ function street(outfit: CharacterDef['outfit'], robe: string, accent: string,
 const SENATE: Block[] = [[-16, -8, 4.4], [-20.5, -8, 4.4], [-7.5, -8, 1], [6.7, -8, 1], [-7.5, 9, 1], [6.7, 9, 1], [1, 18, 1.7], [-19, 18.4, 5], [14.5, 12.4, 3],
     [-17.4, 4.6, 8.6], [-12, 10, 2.4], [-12, -.8, 2.4], ...[-14, -10, -6].flatMap((z): Block[] => [[15, z, 2.6], [20.6, z, 2.6]]), ...[9, 13, 17].map((z): Block => [21.6, z, 3.4])];
 
+/** The bulwark round the flag bridge: a square deck with a wing on each side, drawn as posts too close to pass between. */
+const BULWARK: Block[] = [-1, 1].flatMap((side): Block[] => [
+    ...Array.from({ length: 9 }, (_, i): Block => [-30 + side * 15.7, 251 + i * 1.6, 4]),
+    ...[13.4, 15.2, 17].map((x): Block => [-30 + side * x, 248.8, 1.7]), ...[13.4, 15.2, 17].map((x): Block => [-30 + side * x, 236.4, 2.1]), [-30 + side * 11.6, 235.2, 1.9],
+]);
+
 export const streets: Partial<Record<EnvironmentId, Street>> = {
     'samarkand-day': street('scholar', '#1d6974', '#e7ac4e', [9, 14], [-19, 19, -20, 41], {
         registan: [0, -17], mosque: [17, -16], mausoleum: [-11, 25], council: [0, 40],
@@ -100,7 +106,7 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
     // the flag bridge of the command ship, twenty metres long and wide, thirty units above the sea
     'incheon-1950': { ...street('fatigues', '#5c6248', '#c9b98f', [-30, 253.4], [-47, -13, 236, 262.4], {
         wolmido: [-46.3, 240.9], 'sea-wall': [-13.7, 240.9], tides: [-22.3, 238.9], fleet: [-19.4, 259.4], macarthur: [-34.5, 239.7],
-    }, [[-34.5, 239.7, 1.7], [-22.3, 238.9, 1.7], [-46.3, 240.9, .9], [-13.7, 240.9, .9]], 30.08, .957), model: 'witness-midway-1942' },
+    }, [[-34.5, 239.7, 1.7], [-22.3, 238.9, 1.7], [-46.3, 240.9, .9], [-13.7, 240.9, .9], ...BULWARK], 30.08, .957), model: 'witness-midway-1942' },
     gettysburg: street('civil-war-general', '#2c3d5c', '#d9b45a', [26, 72], [-64, 72, 54.5, 82], {
         'round-top': [68, 60], copse: [4, 58], seminary: [36, 53], usct: [-48, 66], london: [-48, 66], ridge: [-14, 54],
     }, [[12, 60, 7], [-23, 61.5, 4.4], [-15, 61.5, 4.4], [-62, 71, 7], [-60, 60, 2.6], [-40, 60, 2.6], [30, 60, 2.6], [50, 60, 2.6], [70, 60, 2.6]], 0.05, 1.1),
