@@ -130,7 +130,7 @@ export function Philadelphia({visiting=false}:{visiting?:boolean}) {
             <Rowhouses />
             <YardDetails />
             <PrintShop at={[-37, 0, 35]} />
-            <Grove at={[-26, 0, 5]} count={7} span={[12, 22]} seed={82} />
+            <Grove at={[-28, 0, -7]} count={7} span={[12, 18]} seed={82} />
             <Grove at={[31, 0, 19]} count={8} span={[12, 23]} seed={76} />
             <Grove at={[3, 0, -51]} count={24} span={[170, 12]} seed={71} />
             {!active && <PrintYard visiting={visiting}/>}
