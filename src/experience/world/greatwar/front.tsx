@@ -304,7 +304,8 @@ export function FrontSet() {
     const peace = peace1918 || beat === 'stalemate' || beat === 'ending' && ending === 'negotiated-peace';
     const attack = beat === 'hundred-days';
     const quiet = peace && (index > 0 || beat === 'ending');
-    const race = beat === 'race-to-the-sea';
+    // the third line of the race to the sea is about Verdun and the Somme: by then the woods are gone
+    const race = beat === 'race-to-the-sea' && index < 2;
     const holes = useMemo(() => shellHoles(race), [race]);
     return (
         <group>

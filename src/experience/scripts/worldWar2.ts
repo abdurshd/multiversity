@@ -484,9 +484,9 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'london-1940',
             next: 'explore-london',
             shots: [
-                { path: [[44, 13, 86], [42, 12, 72]], lookPath: [[49, 22.8, -26]], duration: 7, fov: 53 },
+                { path: [[6, 7.4, 47], [0, 6, 42.5]], lookPath: [[-13, 6.4, 24], [-12.5, 5.6, 26]], duration: 8, fov: 52 },
                 { path: [[8, 12, 99], [14, 10, 87]], lookPath: [[12, 12, -27]], duration: 6, fov: 43 },
-                { path: [[-12, 8, 19], [-5, 6, 15]], lookPath: [[-15, 2, 15], [-8, 3, 5]], duration: 6, fov: 49 },
+                { path: [[25, 5.6, 44], [28.6, 5, 41]], lookPath: [[34, 5.6, 24], [34, 5, 27]], duration: 8, fov: 48 },
                 { path: [[9, 4.8, 14], [8, 4.6, 10]], lookPath: [[4, 4.35, -4]], duration: 8, fov: 44 },
             ],
             narration: [
@@ -587,9 +587,9 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'sudeten-1938',
             next: 'sudeten-battle',
             shots: [
-                { path: [[5, 4, 53], [10, 5, 50]], lookPath: [[0, 2.8, 69]], duration: 7, fov: 54 },
-                { path: [[13, 5, 51], [20, 15, 30], [15, 26, 7]], lookPath: [[0, 3.1, 68], [0, 4, 63]], duration: 9, fov: 51 },
-                { path: [[-23, 12, 61], [-18, 7, 49]], lookPath: [[-11, 3.5, 66]], duration: 7, fov: 49 },
+                { path: [[-43, 5.4, 57], [-37, 5, 59.5]], lookPath: [[-10, 5, 73], [-6, 5.4, 74]], duration: 8, fov: 50 },
+                { path: [[17, 6, 50], [26, 13, 34], [30, 27, 8]], lookPath: [[0, 5, 78], [0, 4, 70]], duration: 9, fov: 52 },
+                { path: [[47, 11.5, 97], [42, 9.4, 90]], lookPath: [[10, 3, 30], [6, 3, 24]], duration: 8, fov: 52 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Chamberlain flies home with no agreement. Britain and France mobilise. On 1 October 1938, German troops cross the Czechoslovak border anyway.', hold: 4 },
@@ -604,7 +604,7 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'sudeten-1938',
             next: 'ending',
             shots: [
-                { path: [[16, 6, 47], [25, 12, 29]], lookPath: [[2, 3, 67], [0, 4, 68]], duration: 8, fov: 49 },
+                { path: [[-40, 5.4, 56], [-34, 7, 50]], lookPath: [[-14, 4.6, 70], [-8, 5, 74]], duration: 8, fov: 50 },
                 { path: [[-27, 4.5, -81], [-26, 4.0, -83.8]], lookPath: [[-30, 1.7, -86.8]], duration: 8, fov: 43 },
             ],
             narration: [
@@ -618,8 +618,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'sudeten-1938',
             next: 'cabinet-1940',
             shots: [
-                { path: [[12, 6, 51], [13, 7, 57]], lookPath: [[2, 2.9, 70]], duration: 8, fov: 54 },
-                { path: [[11, 5.2, 69], [18, 6.2, 70]], lookPath: [[19, 3, 83]], duration: 8, fov: 52 },
+                { path: [[-33, 6, 45], [-27, 7, 48]], lookPath: [[-8, 6, 76]], duration: 8, fov: 52 },
+                { path: [[34, 5.4, 49], [28, 6.6, 46]], lookPath: [[2, 3.6, 58], [-6, 4, 62]], duration: 8, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The forts are outflanked and Czechoslovakia falls by the end of the year. The French attack in the west stops at the first German fortifications. The generals\' plot never happens.', hold: 4 },
@@ -634,8 +634,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'london-1940',
             next: 'cabinet-1940',
             shots: [
-                { path: [[-9, 5.3, 23], [-11, 4.2, 21]], lookPath: [[-14, 1.9, 17]], duration: 8, fov: 43 },
-                { path: [[-17, 8, 24], [-9, 6.8, 21]], lookPath: [[-12, 5, -12]], duration: 8, fov: 49 },
+                { path: [[14, 9.4, 46], [9.6, 7.6, 38]], lookPath: [[2, 7.6, 16], [3.4, 6, 20]], duration: 9, fov: 47 },
+                { path: [[40, 5.6, 42], [37, 5, 39.6]], lookPath: [[31, 5.2, 27], [32, 4.6, 29]], duration: 8, fov: 48 },
                 { path: [[11, 5.8, 15], [8, 4.7, 11]], lookPath: [[4, 4.35, -4]], duration: 8, fov: 46 },
             ],
             narration: [
@@ -873,9 +873,9 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'el-alamein',
             next: 'alamein-battle',
             shots: [
-                { path: [[5, 11, -111], [14, 12, -105]], lookPath: [[30, 4.5, -140]], duration: 8, fov: 53 },
-                { path: [[12, 5.5, 90], [8, 5, 87]], lookPath: [[0, 4.2, 73]], duration: 8, fov: 47 },
-                { path: [[22, 9, -85], [18, 6.8, -80]], lookPath: [[10, 3.2, -59]], duration: 8, fov: 54 },
+                { path: [[-34, 7.5, -108], [-6, 9.5, -106]], lookPath: [[26, 6.4, -146], [34, 6, -150]], duration: 9, fov: 50 },
+                { path: [[11, 6.2, 88], [7, 5.4, 84.5]], lookPath: [[-3, 4.4, 66], [-2.4, 4.3, 68]], duration: 9, fov: 48 },
+                { path: [[21, 6.6, -45], [16.6, 5.4, -49.5]], lookPath: [[5, 4, -70], [7.4, 4.2, -67]], duration: 9, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Egypt, October 1942. Field Marshal Erwin Rommel, "the Desert Fox", has chased the British army back across North Africa to a railway halt called El Alamein. Beyond it lie Alexandria and the Suez Canal.', hold: 4.4 },
@@ -890,8 +890,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'el-alamein',
             next: 'southwick-intro',
             shots: [
-                { path: [[18, 10, 38], [14, 11, 17]], lookPath: [[4, 2.8, -38]], duration: 8, fov: 51 },
-                { path: [[9, 5.6, 89], [7, 5, 85]], lookPath: [[0, 4.15, 73]], duration: 8, fov: 48 },
+                { path: [[34, 9, 26], [22, 13, 20]], lookPath: [[4, 4, -20], [-8, 5, -30]], duration: 9, fov: 50 },
+                { path: [[8.6, 5.4, 85], [6.4, 5, 82]], lookPath: [[-1.6, 4.5, 70]], duration: 8, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'After twelve days, Rommel\'s line breaks. Days later, American and British troops land in Morocco and Algeria. By May 1943, the Axis armies in Africa have surrendered.', hold: 4 },
@@ -904,8 +904,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'el-alamein',
             next: 'southwick-intro-b',
             shots: [
-                { path: [[23, 7.5, 7], [18, 7.4, -4]], lookPath: [[4, 2.5, -28]], duration: 8, fov: 48 },
-                { path: [[19, 5.4, -82], [17, 5.1, -78]], lookPath: [[10, 4.2, -63]], duration: 8, fov: 46 },
+                { path: [[34, 8, -6], [26, 7.4, -10]], lookPath: [[8, 4.4, -34], [2, 4.4, -34]], duration: 8, fov: 50 },
+                { path: [[17.6, 5.6, -48], [15, 5.2, -51.4]], lookPath: [[8.6, 4.4, -65]], duration: 8, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'British tanks stall in the minefields. Rommel holds El Alamein, prolonging the fighting in North Africa well into 1943.', hold: 4 },
