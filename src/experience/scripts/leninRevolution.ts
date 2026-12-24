@@ -372,22 +372,22 @@ export const leninRevolutionScript: ExperienceScript = {
             "shots": [
                 {
                     "path": [
-                        [8.4, 8.2, -27],
-                        [6.2, 7.4, -31]
+                        [11.4, 5.9, -20.5],
+                        [6.6, 5.2, -25.2]
                     ],
                     "lookPath": [
-                        [1.14, 8.4, -60.9]
+                        [-1.6, 9.2, -62]
                     ],
                     "duration": 7,
-                    "fov": 42
+                    "fov": 50
                 },
                 {
                     "path": [
-                        [-7.17, 4.64, -46.02],
-                        [-6.04, 4.38, -47.95]
+                        [-2.6, 4.5, -36.4],
+                        [-0.6, 4.3, -41.2]
                     ],
                     "lookPath": [
-                        [0, 4.9, -62.48]
+                        [4.2, 5.1, -62.48]
                     ],
                     "duration": 7,
                     "fov": 45
@@ -495,8 +495,8 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "choice",
             "environment": "smolny-1917",
             "camera": {
-                "position": [11.03, 4.73, -3.5],
-                "target": [12.51, 3.32, -20.65]
+                "position": [10.6, 7.4, -5.2],
+                "target": [11.6, -1.6, -20.65]
             },
             "title": "Who can challenge the new government?",
             "prompt": "The elected Constituent Assembly claims the right to govern. What will you concede to it?",
@@ -662,7 +662,7 @@ export const leninRevolutionScript: ExperienceScript = {
         {
             "id": "consolidation",
             "environment": "petrograd-1917",
-            "camera": { "position": [-5.42, 5.18, -49.35], "target": [0.0, 5.77, -64.28], "fov": 42 },
+            "camera": { "position": [-1.6, 5.1, -34.5], "target": [1.4, 7.6, -64.28], "fov": 46 },
             "historical": true,
             "title": "Power without a rival mandate",
             "subtitle": "Historical direction · assembly dissolved",

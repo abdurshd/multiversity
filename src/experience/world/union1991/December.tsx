@@ -11,7 +11,7 @@ import { mulberry32 } from '../parts';
 import { groundNoise, softSprite } from '../textures';
 import { buildDrifts, buildKremlin, MAST, STARS, starShape } from './kremlin';
 
-export const WINTER = ['winter-man', 'winter-woman', 'winter-man-2', 'winter-woman', 'coat-man', 'winter-man', 'headscarf-woman'];
+const WINTER = ['winter-man', 'winter-woman', 'winter-man-2', 'winter-woman', 'coat-man', 'winter-man', 'headscarf-woman'];
 const COATS = ['#3d4654', '#5b4538', '#4a5548', '#6b5a48', '#3a3a40', '#6a3f3d', '#565b66'];
 const QUEUE = gather([
     ...Array.from({ length: 15 }, (_, i) => ({ at: [8.6 + i * .78, 6.5 + Math.sin(i * .8) * .4] as [number, number], count: 1, wide: .16, deep: .16, facing: -Math.PI / 2 })),
@@ -79,7 +79,7 @@ export function December({ falling }: { falling: boolean }) {
     const bulbs = useMemo(() => { const g = new BufferGeometry(), at = new Float32Array(lights.flatMap(l => l.at)), c = new Color(), paint = new Float32Array(lights.length * 3); lights.forEach((l, i) => c.set(l.colour).toArray(paint, i * 3)); return g.setAttribute('position', new BufferAttribute(at, 3)).setAttribute('color', new BufferAttribute(paint, 3)); }, [lights]);
     useEffect(() => () => bulbs.dispose(), [bulbs]);
     return <>
-        <Mood top="#22304a" horizon="#c98f78" sun="#ffb890" cover={.5} night />
+        <Mood top="#131d33" horizon="#7a5f70" sun="#b98a86" cover={.62} night />
         <hemisphereLight args={['#8fa3c4', '#6f6a72', .75]} />
         <mesh position={[0, .02, 14]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[190, 92]} /><meshStandardMaterial map={groundNoise('#cfd7e0', [22, 11], 23, 'snow')} roughness={.92} /></mesh>
         <mesh position={[0, .032, 12.2]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[190, 5.6]} /><meshStandardMaterial map={groundNoise('#6d7278', [34, 1], 23, 'asphalt')} roughness={.5} /></mesh>

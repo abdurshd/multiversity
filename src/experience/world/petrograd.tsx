@@ -9,6 +9,7 @@ import { NewsStand } from './LivingSets';
 import { BreadLine } from './StreetLife';
 import { SmolnyHall, SmolnyRoom } from './petrograd/hall';
 import { seeded } from './petrograd/model';
+import { October } from './petrograd/October';
 import { PetrogradStreet } from './petrograd/street';
 
 /** The set is measured in metres; the story's people and cameras stand in a scene this much larger. */
@@ -49,13 +50,15 @@ export function Petrograd1917({ interior, animate = true, visiting = false }: { 
         <group scale={METRE}><SmolnyHall beat={id} ending={ending} animate={animate} /></group>
     </>;
     const hungry = id === 'defer-result' || ending === 'brittle';
+    const uprising = id === 'party-bridge' || ending === 'consolidation';
     return <group scale={METRE}>
+        {uprising && <October settled={ending === 'consolidation'} />}
         {hungry && <Mood top="#2f3f4c" horizon="#7f908f" sun="#b8d4e1" cover={.95} />}
         <WetStreet animate={animate} />
-        <GrainYard empty={hungry} />
-        {!visiting && <NewsStand />}
-        <BreadLine animate={animate} empty={hungry} />
-        <PetrogradStreet beat={id} ending={ending} animate={animate} />
+        {!uprising && <GrainYard empty={hungry} />}
+        {!visiting && !uprising && <NewsStand />}
+        {!uprising && <BreadLine animate={animate} empty={hungry} />}
+        <PetrogradStreet beat={id} ending={ending} animate={animate} uprising={uprising} />
         {hungry && <Rain animate={animate} />}
     </group>;
 }
