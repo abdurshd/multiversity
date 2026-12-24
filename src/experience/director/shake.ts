@@ -3,10 +3,13 @@ import type { Camera } from 'three';
 /* Blows felt through the ground: whoever makes the noise adds to it, the camera shakes it off. */
 let strength = 0;
 let clock = 0;
+/** The last loud blow, for people who start at it. `at` counts in seconds of performance.now(). */
+export const blow = { at: -99, force: 0 };
 
 /** 1 is a shell bursting beside the viewer. */
 export function jolt(amount: number) {
     strength = Math.min(1, strength + amount);
+    if (amount > .22 && performance.now() / 1000 - blow.at > 1.6) { blow.at = performance.now() / 1000; blow.force = Math.min(1, amount * 1.3); }
 }
 
 /** Turn the settled camera a little; call after it has been aimed for this frame. */

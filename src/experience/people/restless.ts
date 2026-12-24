@@ -46,4 +46,26 @@ export const RESTLESS = /* glsl */`
         p.xz += vec2(p.z, -p.x) * yaw;
         return p;
     }
+    /** Ducks: knees forward, shoulders and hands up, chin down. */
+    vec3 crowdDuck(vec3 p) {
+        float k = crowdLook.z;
+        if (k <= 0.) return p;
+        float up = smoothstep(.95, 1.5, p.y), knee = exp(-pow((p.y - .48) / .2, 2.));
+        p.y -= k * (.17 * smoothstep(.12, .95, p.y) + .07 * up);
+        p.z += k * (.13 * knee + .17 * up - .05 * exp(-pow((p.y - .95) / .2, 2.)));
+        return p;
+    }
+    /** The head turns on its neck: where crowdLook says, and, for those who stand about, now and then to one side. */
+    mat3 crowdNod() {
+        float s = crowdTime.z * 31., yaw = crowdLook.x, pitch = crowdLook.y + crowdLook.z * .4;
+        if (crowdClip.w > 0.) {
+            float now = crowdClock * (.17 + .13 * fract(s * 5.3)) + s * 9.;
+            float aside = smoothstep(.35, .62, sin(now)) - smoothstep(.45, .7, sin(now * 1.37 + 2.));
+            yaw += aside * .5 * (1. - min(1., abs(crowdLook.x) * 2.5));
+            pitch += .1 * smoothstep(.6, .9, sin(now * .71 + 4.));
+        }
+        yaw *= visage.x; pitch *= visage.x;
+        float c = cos(yaw), n = sin(yaw), d = cos(pitch), t = sin(pitch);
+        return mat3(c, 0., -n, 0., 1., 0., n, 0., c) * mat3(1., 0., 0., 0., d, t, 0., -t, d);
+    }
 `;

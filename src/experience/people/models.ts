@@ -1,12 +1,14 @@
 import {
-    AnimationMixer, CanvasTexture, DataTexture, DoubleSide, FloatType, LinearFilter, LinearMipmapLinearFilter, LoopOnce, Matrix4, Mesh, MeshStandardMaterial,
-    Float32BufferAttribute, NearestFilter, NoColorSpace, RepeatWrapping, RGBAFormat, SkinnedMesh, SRGBColorSpace, Vector2, Vector3, type BufferGeometry, type Object3D, type Texture,
+    AnimationMixer, CanvasTexture, DataTexture, DoubleSide, FloatType, LinearMipmapLinearFilter, LoopOnce, Matrix4, Mesh, MeshStandardMaterial,
+    NearestFilter, RepeatWrapping, RGBAFormat, SkinnedMesh, SRGBColorSpace, Vector2, type Vector3, type BufferGeometry, type Object3D, type Texture,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { useEffect, useState } from 'react';
+import { useTier } from '../look/tier';
 import { crowdFace } from './face';
-import { boneName, loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
+import { bodyShine, cells, clothShine, growHair, hairShine, headShine, loneShine, markFace, relief, seeded } from './skin';
+import { loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
 
 /** Women's models move with the female clips. Everything else uses the male set, which also has the drill. */
 const WOMEN = new Set(['marie-antoinette', 'josephine', 'c-court-lady', 'linmei', 'chen', 'rossi', 'anna', 'anna-gown', 'whitman', 'maya', 'rosa', 'ada', 'steward', 'tanaka', 'aura', 'envoy', 'captain', 'isaac-family', 'local-covid-hospital', 'witness-london-1940', 'witness-southwick-1944', 'witness-reykjavik-1986',
@@ -28,45 +30,9 @@ export interface Figure {
     motions: Motions;
 }
 
-// ─── Cloth, fur and hair: one small tiling relief each ──────────────────────
-function relief(size: number, height: (x: number, y: number) => number, depth: number) {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = size;
-    const context = canvas.getContext('2d')!;
-    const image = context.createImageData(size, size);
-    const h = new Float32Array(size * size);
-    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) h[y * size + x] = height(x / size, y / size);
-    const at = (x: number, y: number) => h[((y + size) % size) * size + (x + size) % size];
-    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-        const nx = (at(x - 1, y) - at(x + 1, y)) * depth, ny = (at(x, y - 1) - at(x, y + 1)) * depth;
-        const k = 1 / Math.hypot(nx, ny, 1), i = (y * size + x) * 4;
-        image.data[i] = (nx * k * .5 + .5) * 255;
-        image.data[i + 1] = (ny * k * .5 + .5) * 255;
-        image.data[i + 2] = (k * .5 + .5) * 255;
-        image.data[i + 3] = 255;
-    }
-    context.putImageData(image, 0, 0);
-    const texture = new CanvasTexture(canvas);
-    texture.wrapS = texture.wrapT = RepeatWrapping;
-    texture.colorSpace = NoColorSpace;
-    texture.minFilter = LinearMipmapLinearFilter;
-    texture.magFilter = LinearFilter;
-    texture.anisotropy = 8;
-    return texture;
-}
-
+// ─── Fur and hair: one small tiling relief each ──────────────────────────────
 const TAU = Math.PI * 2;
-let weave: Texture | undefined;
 let strands: Texture | undefined;
-const seeded = (n: number) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
-
-function clothRelief() {
-    return weave ??= relief(256, (x, y) => {
-        const twill = Math.sin((x * 32 + y * 32) * TAU) * .5 + Math.sin(x * 64 * TAU) * .22 + Math.sin(y * 64 * TAU) * .22;
-        const folds = Math.sin(x * TAU * 3 + Math.sin(y * TAU) * 1.3) * 1.1 + Math.sin(x * TAU * 2 + y * TAU * 2 + 1) * .7;
-        return twill * .05 + folds * 2.4;
-    }, .75);
-}
 
 function hairRelief() {
     return strands ??= relief(256, (x, y) => {
@@ -80,15 +46,7 @@ let tufts: Texture | undefined;
 
 /** Fur, and tightly curled hair: small tufts that point every way. */
 function curlRelief() {
-    return tufts ??= relief(256, (x, y) => {
-        let near = 1;
-        const gx = Math.floor(x * 26), gy = Math.floor(y * 26);
-        for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
-            const cell = ((gx + i + 26) % 26) * 31 + (gy + j + 26) % 26;
-            near = Math.min(near, Math.hypot(x * 26 - gx - i - seeded(cell), y * 26 - gy - j - seeded(cell + 977)));
-        }
-        return (1 - near) * 2.2 + seeded(Math.floor(x * 256) * 3 + Math.floor(y * 256) * 7) * .5;
-    }, .9);
+    return tufts ??= relief(256, (x, y) => (1 - cells(x, y, 26)) * 2.2 + seeded(Math.floor(x * 256) * 3 + Math.floor(y * 256) * 7) * .5, .9);
 }
 
 let shades: Texture | undefined;
@@ -125,12 +83,11 @@ function finish(material: MeshStandardMaterial) {
         material.depthWrite = true;
         material.alphaTest = .42;
         material.side = DoubleSide;
-        if (name === 'opacity') material.roughness = .6;
+        if (name === 'opacity') hairShine(material, true);
     } else if (!material.map) {
         material.side = DoubleSide;
         if (CLOTH.has(name)) {
-            material.normalMap = clothRelief();
-            material.normalScale = new Vector2(.5, .5);
+            clothShine(material);
         } else if (name === 'curls' || name === 'fur') {
             material.normalMap = curlRelief();
             material.normalScale = new Vector2(1.1, 1.1);
@@ -140,40 +97,38 @@ function finish(material: MeshStandardMaterial) {
             if (name === 'hair' || name === 'beard') {
                 material.map = hairShades();
                 material.color.multiplyScalar(1.45);
-                material.roughness = .5;
+                hairShine(material);
             }
         }
     }
     if (material.map) material.map.anisotropy = 8;
 }
 
-// ─── Eyes and skin ──────────────────────────────────────────────────────────
-/** Wet eyes with a window's light in them, and skin that glows a little where light passes its edge. */
-function enliven(mesh: SkinnedMesh) {
-    const material = mesh.material as MeshStandardMaterial;
-    if (material.name.split('.')[0] !== 'head') return;
-    const { geometry } = mesh, { position, skinIndex, skinWeight } = geometry.attributes;
-    const eyes = new Set(mesh.skeleton.bones.flatMap((bone, i) => /[LR]Eye$/.test(bone.name) ? [i] : []));
-    const wet = new Float32Array(position.count);
-    if (eyes.size) for (let i = 0; i < position.count; i++) for (let k = 0; k < 4; k++)
-        if (eyes.has(skinIndex.getComponent(i, k)) && skinWeight.getComponent(i, k) > .9) wet[i] = 1;
-    geometry.setAttribute('wet', new Float32BufferAttribute(wet, 1));
-    material.onBeforeCompile = shader => {
-        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float wet; varying float vWet;')
-            .replace('#include <begin_vertex>', '#include <begin_vertex>\n vWet = wet;');
-        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vWet;')
-            .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, .14, vWet);')
-            .replace('#include <opaque_fragment>', `
-                {
-                    vec3 toEye = normalize(vViewPosition), lit = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
-                    float edge = pow(1. - clamp(dot(normal, toEye), 0., 1.), 3.);
-                    outgoingLight += lit * vec3(.5, .16, .08) * edge * (1. - vWet);
-                    float window = smoothstep(.955, .985, dot(reflect(-toEye, normal), normalize(vec3(-.32, .52, .79))));
-                    outgoingLight += vWet * window * (.12 + min(1.2, dot(lit, vec3(2.4))));
-                }
-                #include <opaque_fragment>`);
-    };
-    material.customProgramCacheKey = () => 'face';
+/** Skin, hair and hands, and for the short hair of named people an edge of its own. */
+function enliven(scene: Object3D, model: string) {
+    const meshes: SkinnedMesh[] = [];
+    scene.traverse(node => { if (node instanceof SkinnedMesh) meshes.push(node); });
+    const called = (mesh: SkinnedMesh) => (mesh.material as MeshStandardMaterial).name.split('.')[0];
+    for (const mesh of meshes) {
+        const name = called(mesh);
+        if (name === 'crowd') { markFace(mesh); if (!isBeast(model)) loneShine(mesh); }
+        if (name === 'body') bodyShine(mesh);
+        if (name !== 'head') continue;
+        markFace(mesh);
+        headShine(mesh);
+        // women's hair is combed back or falls loose: it has no short edge
+        if (model.startsWith('c-') || WOMEN.has(model) || useTier.getState().tier === 'low' || meshes.some(m => ['hair', 'curls'].includes(called(m)))) continue;
+        // under a hat only a little shows at the temples and the nape
+        const { eye, metre } = mesh.geometry.userData as { eye: Vector3; metre: number };
+        const covered = meshes.some(m => {
+            if (['head', 'opacity', 'body'].includes(called(m))) return false;
+            const { position } = m.geometry.attributes;
+            for (let i = 0; i < position.count; i++) if (position.getY(i) > eye.y + .085 * metre) return true;
+            return false;
+        });
+        const hair = growHair(mesh, covered ? .003 : .0085);
+        if (hair) mesh.parent?.add(hair);
+    }
 }
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -190,8 +145,8 @@ export function loadFigure(model: string) {
                 node.castShadow = node.receiveShadow = true;
                 node.frustumCulled = false;
                 for (const material of Array.isArray(node.material) ? node.material : [node.material]) finish(material as MeshStandardMaterial);
-                if (node instanceof SkinnedMesh) enliven(node);
             });
+            enliven(gltf.scene, model);
             const value = { model, scene: gltf.scene, motions };
             ready.set(model, value);
             return value;
@@ -245,25 +200,6 @@ export interface Bake {
 
 const bakes = new Map<string, Bake>();
 
-const HEAD_BONES = new Set(['Bip01 Head', 'Bip01 MJaw', 'Bip01 LEyeBlinkTop', 'Bip01 REyeBlinkTop'].map(boneName));
-
-/** Marks what belongs to the head (hair and hat too), so that a crowd's heads can differ in shape. */
-function markHead(mesh: SkinnedMesh) {
-    const { geometry } = mesh, { position, skinIndex, skinWeight } = geometry.attributes;
-    if (geometry.attributes.crowdHead) return;
-    const head = new Set(mesh.skeleton.bones.flatMap((bone, i) => HEAD_BONES.has(bone.name) ? [i] : []));
-    const share = new Float32Array(position.count), middle = new Vector3(), low = new Vector3(0, Infinity, 0);
-    let n = 0;
-    for (let i = 0; i < position.count; i++) {
-        for (let k = 0; k < 4; k++) if (head.has(skinIndex.getComponent(i, k))) share[i] += skinWeight.getComponent(i, k);
-        if (share[i] < .9) continue;
-        middle.x += position.getX(i); middle.z += position.getZ(i); n++;
-        low.y = Math.min(low.y, position.getY(i));
-    }
-    geometry.setAttribute('crowdHead', new Float32BufferAttribute(share, 1));
-    geometry.userData.neck = n ? new Vector3(middle.x / n, low.y, middle.z / n) : new Vector3();
-}
-
 export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
     const wanted = [...new Set<ClipName>(['idle', ...names])].filter(n => figure.motions[n]).sort();
     const key = `${figure.model}:${wanted.join()}`;
@@ -272,7 +208,7 @@ export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
 
     const levels: SkinnedMesh[] = [];
     figure.scene.traverse(node => { if (node instanceof SkinnedMesh) levels.push(node); });
-    levels.forEach(markHead);
+    levels.forEach(markFace);
     levels.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
     // animals carry two shapes, people three
     const near = levels[0], far = levels[levels.length - 1], middle = levels.length > 2 ? levels[1] : near;

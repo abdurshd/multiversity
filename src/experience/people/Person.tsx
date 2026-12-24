@@ -37,6 +37,8 @@ function dye(scene: Group, tint: string) {
         shape.setAttribute('color', new Float32BufferAttribute(tone, 3));
         shape.boundingSphere = mesh.geometry.boundingSphere; shape.boundingBox = mesh.geometry.boundingBox;
         cloth.vertexColors = true;
+        cloth.onBeforeCompile = mesh.material.onBeforeCompile;
+        cloth.customProgramCacheKey = mesh.material.customProgramCacheKey;
         mesh.geometry = shape; mesh.material = cloth;
         made.push(cloth);
     });

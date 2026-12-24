@@ -183,6 +183,34 @@ export interface CrowdSpot {
     facing?: number;
 }
 
+const SAYS: ClipName[] = ['talk', 'talk2', 'argue', 'talk'], HEARS: ClipName[] = ['listen', 'nod', 'listen', 'think', 'idle'];
+
+/** Draws neighbours of a standing crowd together into twos, threes and fours. In an open crowd they face one another; before a speaker they only turn their shoulders. */
+function gather(members: Member[], first: number, metre: number, open: boolean, seed: number) {
+    const left = new Set(members.slice(first).map((_, i) => first + i)), chance = mulberry32(seed + first * 7 + 3);
+    const spot = (i: number) => members[i].position, far = (a: number, b: number) => Math.hypot(spot(a)[0] - spot(b)[0], spot(a)[2] - spot(b)[2]);
+    while (left.size) {
+        const lead = left.values().next().value as number;
+        left.delete(lead);
+        const size = chance() < (open ? .16 : .34) ? 1 : open ? 2 + Math.floor(chance() ** 1.4 * 3) : 2;
+        const near = [...left].sort((a, b) => far(lead, a) - far(lead, b)).filter(i => far(lead, i) < metre * 5).slice(0, size - 1);
+        if (!near.length) continue;
+        const group = [lead, ...near], [x, y, z] = spot(lead), front = members[lead].facing ?? 0;
+        // the first keeps his place; the circle lies on the side where the others came from
+        const mx = near.reduce((s, i) => s + spot(i)[0], 0) / near.length - x, mz = near.reduce((s, i) => s + spot(i)[2], 0) / near.length - z;
+        const reach = metre * (group.length === 2 ? .46 : group.length === 3 ? .56 : .68), to = open ? Math.atan2(mx, mz) : front + Math.PI / 2 * (Math.sin(Math.atan2(mx, mz) - front) < 0 ? -1 : 1);
+        const cx = x + Math.sin(to) * reach, cz = z + Math.cos(to) * reach, speaker = Math.floor(chance() * group.length);
+        group.forEach((i, k) => {
+            const angle = to + Math.PI + k / group.length * Math.PI * 2 + (k ? (chance() - .5) * .3 : 0), px = cx + Math.sin(angle) * reach, pz = cz + Math.cos(angle) * reach;
+            const crowded = members.some((m, j) => !group.includes(j) && Math.hypot(m.position[0] - px, m.position[2] - pz) < metre * .55);
+            left.delete(i);
+            if (k && crowded) return;
+            const inward = Math.atan2(cx - px, cz - pz), swing = Math.atan2(Math.sin(inward - front), Math.cos(inward - front));
+            members[i] = { ...members[i], position: [px, y, pz], facing: open ? inward + (chance() - .5) * .5 : front + swing * .42, clip: k === speaker ? SAYS[Math.floor(chance() * SAYS.length)] : HEARS[Math.floor(chance() * HEARS.length)] };
+        });
+    }
+}
+
 const FESTIVE: ClipName[] = ['cheer', 'clap', 'talk', 'cheer', 'talk2', 'look', 'clap', 'argue'];
 
 /** Townspeople or troops of the scene's own age. The palette colours their clothes. */
@@ -208,35 +236,43 @@ export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll
         const rand = mulberry32(seed);
         const cast = kinds ?? (suited ? ['suited'] : (troops ? soldiery : townsfolk)[period]);
         const members: Member[] = [];
-        const paths: { x: number; z: number; facing: number; phase: number }[] = [];
-        for (const { at, count = 12, spread = 8, deep = .6, facing = 0 } of spots) for (let i = 0; i < count; i++) {
-            const n = members.length;
-            const kind = cast[Math.floor(rand() * cast.length)];
-            // of a few places keep the roomiest, so that nobody stands inside a neighbour
-            let x = 0, z = 0, room = -1;
-            for (let k = 0; k < 5 && room < metre * .8; k++) {
-                const px = at[0] + (rand() - 0.5) * spread, pz = at[2] + (rand() - 0.5) * spread * deep;
-                const free = paths.reduce((d, p) => Math.min(d, Math.hypot(p.x - px, p.z - pz)), 99);
-                if (free > room) { x = px; z = pz; room = free; }
+        const paths: { x: number; z: number; facing: number; phase: number; pace: number }[] = [];
+        // they stand about in twos and threes, unless they march, walk, cheer or are drawn up
+        const loose = !march && !stroll && !troops && !festive && !suited;
+        for (const { at, count = 12, spread = 8, deep = .6, facing: given } of spots) {
+            const facing = given ?? 0, first = members.length;
+            for (let i = 0; i < count; i++) {
+                const n = members.length;
+                let kind = cast[Math.floor(rand() * cast.length)];
+                // of a few places keep the roomiest, so that nobody stands inside a neighbour
+                let x = 0, z = 0, room = -1;
+                for (let k = 0; k < 5 && room < metre * .8; k++) {
+                    const px = at[0] + (rand() - 0.5) * spread, pz = at[2] + (rand() - 0.5) * spread * deep;
+                    const free = paths.reduce((d, p) => Math.min(d, Math.hypot(p.x - px, p.z - pz)), 99);
+                    if (free > room) { x = px; z = pz; room = free; }
+                }
+                // nobody looks like the people beside him, as far as there are others to choose from
+                const beside = paths.map((p, k) => [Math.hypot(p.x - x, p.z - z), members[k].kind] as const).filter(p => p[0] < metre * 3).sort((a, b) => a[0] - b[0]).slice(0, 3).map(p => p[1]);
+                for (let k = 0; k < cast.length && beside.includes(kind); k++) kind = cast[(cast.indexOf(kind) + 1) % cast.length];
+                const turn = facing + (rand() - 0.5) * (troops ? .25 : .7);
+                members.push({
+                    kind, position: [x, at[1], z], facing: turn, size: .95 + rand() * .1, tint: palette[Math.floor(rand() * palette.length)],
+                    phase: rand() * 9, clip: march ? gaitFor(march / metre, armed(kind)).clip : stroll ? 'walk' : festive ? FESTIVE[(n * 5 + (n >> 3)) % FESTIVE.length] : resting(n + seed, armed(kind)),
+                });
+                paths.push({ x, z, facing: turn, phase: rand(), pace: .82 + ((n * 7) % 11) * .034 });
             }
-            const turn = facing + (rand() - 0.5) * (troops ? .25 : .7);
-            members.push({
-                kind, position: [x, at[1], z], facing: turn, size: .95 + rand() * .1, tint: palette[Math.floor(rand() * palette.length)],
-                phase: rand() * 9, clip: march ? gaitFor(march / metre, armed(kind)).clip : stroll ? 'walk' : festive ? FESTIVE[(n * 5 + (n >> 3)) % FESTIVE.length] : resting(n + seed, armed(kind)),
-            });
-            paths.push({ x, z, facing: turn, phase: rand() });
+            if (loose && count > 1 && spread > metre) gather(members, first, metre, given === undefined, seed);
         }
         return { members, paths };
     }, [spots, palette, metre, seed, period, suited, troops, festive, kinds, march, stroll]);
     const drive = useCallback((live: Live[], time: number) => {
-        const pace = march || metre;
         live.forEach((p, i) => {
-            const { x, z, facing, phase } = crowd.paths[i];
+            const { x, z, facing, phase, pace: own } = crowd.paths[i], pace = march || metre * own;
             let along: number, turn = 0;
             if (march) along = (time * march + phase * 40) % 40 - 20;
             else {
                 // up and down the same stretch, turning on the spot at either end
-                const lap = 2 * stroll, d = (time * pace * .95 + phase * lap) % lap, corner = Math.min(stroll * .12, metre * .5);
+                const lap = 2 * stroll, d = (time * pace + phase * lap) % lap, corner = Math.min(stroll * .12, metre * .5);
                 along = (d < stroll ? d : lap - d) - stroll / 2;
                 const back = (at: number) => { const k = Math.min(Math.max((d - at) / corner + .5, 0), 1); return k * k * (3 - 2 * k); };
                 turn = Math.PI * (back(stroll) + (d > stroll ? back(lap) : back(0) - 1));
@@ -244,7 +280,7 @@ export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll
             p.x = x + Math.sin(facing) * along;
             p.z = z + Math.cos(facing) * along;
             p.facing = facing + turn;
-            p.rate = march ? gaitFor(march / metre, p.clip === 'march').rate : .92;
+            p.rate = gaitFor(pace / metre, p.clip === 'march').rate;
         });
     }, [crowd, march, stroll, metre]);
     return <People members={crowd.members} metre={metre} drive={march || stroll ? drive : undefined} />;

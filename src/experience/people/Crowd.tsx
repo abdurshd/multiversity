@@ -10,6 +10,9 @@ import type { ClipName } from './clips';
 import { walker } from '../walk/walkState';
 import { useTier, type Tier } from '../look/tier';
 import { packPose, RESTLESS, scatter, secondPose } from './restless';
+import { crowdShine } from './skin';
+import { STEP } from './casting';
+import { blow } from '../director/shake';
 
 export interface Member {
     /** Model name without the leading "c-". */
@@ -46,6 +49,10 @@ const HEAD = /* glsl */`
     attribute vec4 skinWeight;
     attribute vec4 crowdClip;
     attribute vec3 crowdTime;
+    /** Turn and nod of the head, and how far he ducks. */
+    attribute vec4 crowdLook;
+    attribute vec4 visage;
+    uniform vec3 crowdNeck;
     uniform highp sampler2D crowdBones;
     uniform float crowdClock;
     mat4 crowdBone(float index, float row) {
@@ -75,75 +82,43 @@ const HEAD = /* glsl */`
 
 /** Each member's own head and colouring, from one number: broad or long, fair or dark, brown or grey. Zero leaves the model as it is. */
 const KIN = /* glsl */`
-    attribute float crowdHead;
-    uniform vec3 crowdNeck;
-    varying vec4 vKin;
+    varying vec4 vKin, vVisage;
     vec3 crowdShape(vec3 p) {
         float s = crowdTime.z;
         vKin = vec4(step(.001, s), fract(s * 17.31), fract(s * 29.77), fract(s * 43.13));
         vec3 k = (fract(s * vec3(7.13, 11.71, 23.37)) - .5) * vec3(.15, .11, .12) * vKin.x;
-        return p + (p - crowdNeck) * k * crowdHead;
+        return p + (p - crowdNeck) * k * visage.x;
     }
 `;
 const KIN_COLOUR = /* glsl */`
     {
-        // the head has the upper right quarter of the picture, loose hair the lower left
-        float head = step(.5, vMapUv.x) * step(vMapUv.y, .5), locks = step(vMapUv.x, .5) * step(.5, vMapUv.y);
-        float light = dot(diffuseColor.rgb, vec3(.3, .55, .15));
-        float hair = max(locks, head * (1. - smoothstep(.05, .16, light))) * vKin.x;
-        float grey = smoothstep(.84, 1., vKin.w) * .8;
-        vec3 strand = diffuseColor.rgb * mix(vec3(.55), vec3(2.1, 1.65, 1.25), vKin.z * vKin.z);
-        diffuseColor.rgb = mix(diffuseColor.rgb, mix(strand, vec3(light * 1.5 + .1), grey), hair * .9);
-        diffuseColor.rgb *= mix(vec3(1.), mix(vec3(.84, .8, .77), vec3(1.08, 1.06, 1.05), vKin.y), head * (1. - hair) * vKin.x);
-    }
-`;
-
-/** Folds and a woollen grain for the sewn-on garments, which have no picture of their own. */
-const WEAVE = /* glsl */`
-    varying vec3 vCrowdTint;
-    varying vec4 vCloth;
-    float clothHash(vec3 p) { p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
-    float clothNoise(vec3 p) {
-        vec3 i = floor(p), f = fract(p);
-        f = f * f * (3. - 2. * f);
-        return mix(mix(mix(clothHash(i), clothHash(i + vec3(1, 0, 0)), f.x), mix(clothHash(i + vec3(0, 1, 0)), clothHash(i + vec3(1, 1, 0)), f.x), f.y),
-            mix(mix(clothHash(i + vec3(0, 0, 1)), clothHash(i + vec3(1, 0, 1)), f.x), mix(clothHash(i + vec3(0, 1, 1)), clothHash(i + vec3(1, 1, 1)), f.x), f.y), f.z) - .5;
-    }
-    float clothHeight(vec3 p) {
-        float folds = clothNoise(p * 9. + clothNoise(p * 5.) * 2.) * 1.2 + clothNoise(p * 21.) * .5;
-        return folds + clothNoise(p * 240.) * .5 * (1. - smoothstep(.0008, .003, length(fwidth(vCloth.xyz))));
-    }
-    vec3 clothNormal(vec3 n, float h) {
-        vec3 at = -vViewPosition, dx = dFdx(at), dy = dFdy(at);
-        vec3 r1 = cross(dy, n), r2 = cross(n, dx);
-        float det = dot(dx, r1);
-        // sampled one pixel along, because differences inside a block of four pixels would show as squares
-        vec2 slope = vec2(clothHeight(vCloth.xyz + dFdx(vCloth.xyz)) - h, clothHeight(vCloth.xyz + dFdy(vCloth.xyz)) - h) * .02;
-        vec3 grad = sign(det) * (slope.x * r1 + slope.y * r2);
-        // a sliver seen exactly edge-on has no slope at all; one undefined normal would spread through the glow and blacken the whole picture
-        vec3 bent = abs(det) * n - grad;
-        float size = dot(bent, bent);
-        return size > 1e-30 ? bent * inversesqrt(size) : n;
+        // animals have neither
+        fleshShare *= vKin.x; hairShare *= vKin.x;
+        float light = dot(diffuseColor.rgb, vec3(.3, .55, .15)), grey = smoothstep(.84, 1., vKin.w) * .8;
+        vec3 strandTone = diffuseColor.rgb * mix(vec3(.55), vec3(2.1, 1.65, 1.25), vKin.z * vKin.z);
+        diffuseColor.rgb = mix(diffuseColor.rgb, mix(strandTone, vec3(light * 1.5 + .1), grey), hairShare * .9 * vKin.x);
+        diffuseColor.rgb *= mix(vec3(1.), mix(vec3(.86, .81, .77), vec3(1.09, 1.06, 1.04), vKin.y), fleshShare * vKin.x);
+        diffuseColor.rgb *= vCrowdTint;
     }
 `;
 
 const clock = { value: 0 };
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boolean, neck?: Vector3) {
+function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boolean, { neck, cheek }: { neck?: Vector3; cheek?: Color }) {
     shader.uniforms.crowdBones = { value: bake.texture };
     shader.uniforms.crowdClock = clock;
-    let vertex = shader.vertexShader.replace('#include <common>', `#include <common>\n${HEAD}\n${lit ? 'attribute vec2 uv1; attribute vec3 crowdTint; varying vec3 vCrowdTint; varying vec4 vCloth;' : ''}`);
+    shader.uniforms.crowdNeck = { value: neck ?? new Vector3() };
+    let vertex = shader.vertexShader.replace('#include <common>', `#include <common>\n${HEAD}\n${lit ? `attribute vec2 uv1; attribute vec3 crowdTint; varying vec3 vCrowdTint; varying vec4 vCloth;\n${KIN}` : ''}`);
+    const turned = 'crowdNeck + crowdNod() * (';
     if (lit) {
-        shader.uniforms.crowdNeck = { value: neck };
-        vertex = vertex.replace('void main() {', `${KIN}\nvoid main() {`);
-        vertex = vertex.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat4 crowdM = crowdSkin(); objectNormal = mat3(crowdM) * objectNormal;')
-            .replace('#include <begin_vertex>', 'vec3 transformed = crowdSway((crowdM * vec4(crowdShape(position), 1.)).xyz); vCrowdTint = mix(vec3(1.), crowdTint, uv1.x); vCloth = vec4(position, step(.9, uv1.x));');
-        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vKin;\n${WEAVE}`)
-            .replace('#include <color_fragment>', '#include <color_fragment>\n' + KIN_COLOUR + ' diffuseColor.rgb *= vCrowdTint; float crowdFold = vCloth.w > .5 ? clothHeight(vCloth.xyz) : 0.; diffuseColor.rgb *= 1. + crowdFold * .13;')
-            .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n if (!(dot(normal, normal) > .5)) normal = normalize(vViewPosition); if (vCloth.w > .5) normal = clothNormal(normal, crowdFold);');
+        vertex = vertex.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat4 crowdM = crowdSkin(); objectNormal = mat3(crowdM) * (crowdNod() * objectNormal);')
+            .replace('#include <begin_vertex>', `vec3 transformed = crowdDuck(crowdSway((crowdM * vec4(${turned}crowdShape(position) - crowdNeck), 1.)).xyz)); vVisage = visage;
+                vCrowdTint = mix(vec3(1.), crowdTint, uv1.x); vCloth = vec4(position, step(.9, uv1.x) * length(modelMatrix[1].xyz) * length(instanceMatrix[1].xyz));`);
+        crowdShine(shader, cheek, KIN_COLOUR);
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vKin; varying vec3 vCrowdTint;');
     } else {
-        vertex = vertex.replace('#include <begin_vertex>', 'vec3 transformed = crowdSway((crowdSkin() * vec4(position, 1.)).xyz);');
+        vertex = vertex.replace('#include <begin_vertex>', `vec3 transformed = crowdDuck(crowdSway((crowdSkin() * vec4(${turned}position - crowdNeck), 1.)).xyz));`);
     }
     shader.vertexShader = vertex;
 }
@@ -153,22 +128,24 @@ function build(bake: Bake, geometry: BufferGeometry, count: number) {
     const clip = new InstancedBufferAttribute(new Float32Array(count * 4), 4).setUsage(DynamicDrawUsage);
     const time = new InstancedBufferAttribute(new Float32Array(count * 3), 3).setUsage(DynamicDrawUsage);
     const tint = new InstancedBufferAttribute(new Float32Array(count * 3).fill(1), 3).setUsage(DynamicDrawUsage);
+    const look = new InstancedBufferAttribute(new Float32Array(count * 4), 4).setUsage(DynamicDrawUsage);
     shape.setAttribute('crowdClip', clip);
     shape.setAttribute('crowdTime', time);
     shape.setAttribute('crowdTint', tint);
+    shape.setAttribute('crowdLook', look);
     const material = bake.material.clone();
-    material.onBeforeCompile = shader => inject(shader, bake, true, geometry.userData.neck as Vector3);
+    material.onBeforeCompile = shader => inject(shader, bake, true, geometry.userData);
     material.customProgramCacheKey = () => 'crowd';
     const mesh = new InstancedMesh(shape, material, count);
     mesh.instanceMatrix.setUsage(DynamicDrawUsage);
     const depth = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, map: bake.material.map, alphaTest: .42 });
-    depth.onBeforeCompile = shader => inject(shader, bake, false);
+    depth.onBeforeCompile = shader => inject(shader, bake, false, geometry.userData);
     depth.customProgramCacheKey = () => 'crowd-depth';
     mesh.customDepthMaterial = depth;
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.frustumCulled = false;
     mesh.count = 0;
-    return { mesh, clip, time, tint };
+    return { mesh, clip, time, tint, look };
 }
 
 /** Kinds that come with more than one face. Members take turns, so that neighbours differ. */
@@ -176,10 +153,26 @@ const TWINS: Record<string, readonly string[]> = Object.fromEntries([
     'brodie', 'adrian', 'stahlhelm', 'soldier-1914', 'm1', 'pva', 'civilwar', 'greatcoat-1917', 'musketeer', 'grenadier', 'timurid-man', 'timurid-spear', 'timurid-woman', 'hanbok-man', 'hanbok-woman', 'east-officer', 'east-general', 'guard-1825', 'officer-1825-bare', 'victorian-gent', 'victorian-free', 'general', 'suit-man',
 ].map(kind => [kind, [kind, `${kind}-b`]]));
 
+/** Members of one kind take turns with their faces, so that nobody stands next to his own double. */
+function castTwins(members: Member[]) {
+    const placed: { kind: string; face: number; x: number; z: number }[] = [];
+    return members.map(m => {
+        const faces = TWINS[m.kind], [x, , z] = m.position;
+        if (!faces) return m;
+        const near = placed.filter(p => p.kind === m.kind).map(p => [Math.hypot(p.x - x, p.z - z), p.face] as const).sort((a, b) => a[0] - b[0]);
+        // someone who stands alone gets a face by his place
+        const face = near.length ? (near[0][1] + 1) % faces.length : Math.floor(scatter(x * 1.3 + z * .7) * 9) % faces.length;
+        placed.push({ kind: m.kind, face, x, z });
+        return { ...m, kind: faces[face] };
+    });
+}
+
 interface Squad {
     bake: Bake;
     /** Animals keep the coat they were given. */
     beast: boolean;
+    /** How much faster than recorded each gait must be played so that the feet keep to the ground: women and men step differently. */
+    pace: Partial<Record<ClipName, number>>;
     ids: number[];
     /** Finest shape first, as in the bake. */
     parts: ReturnType<typeof build>[];
@@ -208,6 +201,37 @@ function lives(members: Member[]): Live[] {
 const FREE = new Set<ClipName>(['idle', 'breathe', 'look', 'wait', 'talk', 'talk2', 'listen', 'nod', 'think', 'walk', 'stroll', 'argue', 'cheer', 'clap']);
 const GOING = new Set<ClipName>(['walk', 'stroll']);
 const player = new Vector3(), lens = new Vector3();
+
+/** Heads turn before bodies do: to the player who comes near, or down when something bursts. Writes [turn, nod, duck] for each; false when all are back at rest. */
+function lookUp(state: Live[], ways: Float32Array, looks: Float32Array, kin: number[], metre: number, now: number, dt: number) {
+    const since = performance.now() / 1000 - blow.at, k = 1 - Math.exp(-dt * 4.2), quick = 1 - Math.exp(-dt * 14);
+    let stirred = false;
+    for (let i = 0; i < state.length; i++) {
+        const l = state[i], a = i * 3;
+        let turn = 0, nod = 0, duck = 0;
+        if (!l.hidden && FREE.has(l.clip)) {
+            // each has his own nerves, and straightens up again in his own time
+            const late = .06 + kin[i] * .3, held = .7 + kin[i] * 1.5;
+            if (since < 5 && since > late) duck = blow.force * (.55 + kin[i] * .45) * Math.min(1, Math.max(0, 1 - (since - late - held) / 1.1));
+            if (walker.active) {
+                const dx = player.x - l.x, dz = player.z - l.z, gap = Math.hypot(dx, dz) / metre;
+                // a passer-by gets a glance, not a stare
+                const minds = gap < 2.6 || scatter(Math.floor(now / 3.1 + kin[i] * 7) + i * 3.7) < .5;
+                if (gap < 6.5 && gap > .3 && minds && Math.abs(l.y - player.y) < metre * 2) {
+                    const off = Math.atan2(dx, dz) - l.facing - ways[a + 2], near = Math.atan2(Math.sin(off), Math.cos(off));
+                    if (Math.abs(near) < 1.9) { turn = Math.max(-1.05, Math.min(1.05, near)); nod = .03; }
+                }
+            }
+        }
+        if (!turn && !nod && !duck && !looks[a] && !looks[a + 1] && !looks[a + 2]) continue;
+        looks[a] += (turn - looks[a]) * k;
+        looks[a + 1] += (nod - looks[a + 1]) * k;
+        looks[a + 2] += (duck - looks[a + 2]) * (duck > looks[a + 2] ? quick : k);
+        if (!turn && !duck && Math.abs(looks[a]) + Math.abs(looks[a + 1]) + looks[a + 2] < .004) looks[a] = looks[a + 1] = looks[a + 2] = 0;
+        stirred = true;
+    }
+    return stirred;
+}
 
 /** People make way for the player and turn towards him as he comes near. Writes [aside x, aside z, turn] for each; false when nobody stirs. */
 function makeWay(state: Live[], ways: Float32Array, metre: number, dt: number) {
@@ -265,11 +289,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
 }) {
     // callers often write the list inline: compare what it says, not which array it is
     const text = JSON.stringify(given);
-    const members = useMemo(() => (JSON.parse(text) as Member[]).map((m, i) => {
-        const faces = TWINS[m.kind];
-        // someone who stands alone gets a face by his place
-        return faces ? { ...m, kind: faces[(i ? i + (i >> 1) + (i >> 3) : Math.floor(scatter(m.position[0] * 1.3 + m.position[2] * .7) * 9)) % faces.length] } : m;
-    }), [text]);
+    const members = useMemo(() => castTwins(JSON.parse(text) as Member[]), [text]);
     const kin = useMemo(() => members.map((m, i) => .02 + scatter(i * 1.7 + m.position[0] * .31 + m.position[2] * .17) * .97), [members]);
     const frozen = useMemo(still, []);
     const fine = FINE[useTier(s => s.tier)];
@@ -287,7 +307,8 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
             const ids = members.flatMap((m, i) => `c-${m.kind}` === kind ? [i] : []);
             const names = [...ids.flatMap(i => { const clip = members[i].clip ?? 'idle', other = isBeast(kind) ? undefined : secondPose(clip, i); return other ? [clip, other] : [clip]; }), ...(extra ? extra.split(',') as ClipName[] : [])];
             const bake = bakeFigure(figure, names);
-            return [{ bake, beast: isBeast(kind), ids, parts: bake.levels.map(shape => build(bake, shape, ids.length)) }];
+            const pace = isBeast(kind) ? {} : Object.fromEntries(Object.entries(STEP).flatMap(([clip, metres]) => { const speed = figure.motions[clip as ClipName]?.speed; return speed ? [[clip, metres / speed]] : []; }));
+            return [{ bake, beast: isBeast(kind), pace, ids, parts: bake.levels.map(shape => build(bake, shape, ids.length)) }];
         });
     }, [figures, kinds, members, extra]);
     useEffect(() => () => {
@@ -309,7 +330,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
     }, [members.length]);
     useEffect(() => () => { feet.geometry.dispose(); (feet.material as MeshBasicMaterial).dispose(); feet.dispose(); }, [feet]);
     const tick = useRef(0);
-    const ways = useMemo(() => new Float32Array(members.length * 3), [members.length]);
+    const ways = useMemo(() => new Float32Array(members.length * 3), [members.length]), looks = useMemo(() => new Float32Array(members.length * 3), [members.length]);
     useEffect(() => { tick.current = 0; }, [squads, shadow, detail, fine]);
 
     useFrame(({ camera, clock: c }, delta) => {
@@ -326,9 +347,10 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
             lens.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(world);
             stirred = makeWay(state, ways, metre, Math.min(delta, .1));
         }
+        if (home && !frozen && upright) stirred = lookUp(state, ways, looks, kin, metre, now, Math.min(delta, .1)) || stirred;
         if (!drive && !stirred && tick.current++ % 20) return;
         let steps = 0;
-        for (const { bake, beast, ids, parts } of squads) {
+        for (const { bake, beast, ids, parts, pace } of squads) {
             const parent = parts[0].mesh.parent;
             if (!parent) continue;
             const count = [0, 0, 0];
@@ -345,7 +367,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
                 const part = parts[level];
                 const slot = count[level]++;
                 turn.setFromEuler(angles.set(l.pitch, l.facing + ways[i * 3 + 2], 0));
-                const height = l.size * metre, girth = beast ? height : height * (.955 + kin[i] * .1);
+                const height = l.size * metre * (!beast && FREE.has(l.clip) ? .975 + scatter(kin[i] * 53) * .05 : 1), girth = beast ? height : height * (.955 + kin[i] * .1);
                 matrix.compose(at, turn, scale.set(girth, height, girth));
                 part.mesh.setMatrixAt(slot, matrix);
                 if (!l.pitch && upright) {
@@ -355,14 +377,15 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
                 const row = bake.clips[l.clip] ?? bake.clips.idle!;
                 const other = beast ? undefined : secondPose(l.clip, i);
                 part.clip.setXYZW(slot, row[0], row[1], row[2], other ? packPose(bake.clips[other]) : 0);
-                part.time.setXYZ(slot, l.since, l.rate, beast ? 0 : kin[i]);
+                part.time.setXYZ(slot, l.since, beast ? l.rate : l.rate * (pace[l.clip] ? pace[l.clip]! / l.size : FREE.has(l.clip) ? .87 + kin[i] * .26 : 1), beast ? 0 : kin[i]);
+                part.look.setXYZ(slot, beast ? 0 : looks[i * 3], beast ? 0 : looks[i * 3 + 1], beast ? 0 : looks[i * 3 + 2]);
                 part.tint.setXYZ(slot, l.tint.r, l.tint.g, l.tint.b);
             }
             for (const [level, part] of parts.entries()) {
                 part.mesh.count = count[level];
                 part.mesh.visible = count[level] > 0;
                 part.mesh.castShadow = shadow;
-                part.mesh.instanceMatrix.needsUpdate = part.clip.needsUpdate = part.time.needsUpdate = part.tint.needsUpdate = true;
+                part.mesh.instanceMatrix.needsUpdate = part.clip.needsUpdate = part.time.needsUpdate = part.tint.needsUpdate = part.look.needsUpdate = true;
             }
         }
         feet.count = steps;
