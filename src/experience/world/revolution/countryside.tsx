@@ -7,82 +7,26 @@ import type { Vec3 } from '../../types';
 import { Sea } from '../../look/Sea';
 import { mulberry32 } from '../parts';
 import { groundNoise, softSprite } from '../textures';
-import { Arch, Batch, Beam, Block, People, Standard, Surface, Torch, Wall } from './scenery';
-import { CannonProp, Cart, Frontage, Wheel } from './paris';
-import { bourbon, crowd, gold, iron, oak, piece, prussian, slate, stone, tricolor, trim } from './sceneData';
+import { Arch, Batch, People, Standard, Surface, Torch, Wall } from './scenery';
+import { Crowd, type Member } from '../../people/Crowd';
+import { Model } from '../Model';
+import { CannonProp, Cart, Frontage } from './paris';
+import { buildBerline } from './square';
+import { bourbon, crowd, oak, piece, prussian, slate, stone, tricolor, trim } from './sceneData';
 
-function Horse({ at, coat, seed }: { at: Vec3; coat: string; seed: number }) {
-    const head = useRef<THREE.Group>(null);
-    useFrame(({ clock }) => {
-        if (head.current) head.current.rotation.x = Math.sin(clock.elapsedTime * 1.23 + seed) * 0.095 - 0.08;
-    });
-    return (
-        <group position={at}>
-            <Batch shape="oval" pieces={[
-                piece([0, 1.62, 0], [0.83, 0.91, 2.05], coat),
-                piece([0, 1.62, -0.8], [0.78, 0.84, 0.93], coat),
-                piece([0, 1.69, 0.74], [0.82, 0.94, 0.93], coat),
-                piece([0.01, 1.2, -1.07], [0.18, 1.13, 0.24], '#332825', [-0.24, 0, 0]),
-            ]} shadows />
-            <Batch pieces={[-0.29, 0.29].flatMap((x) => [-0.73, 0.7].flatMap((z) => [
-                piece([x, 0.83, z], [0.19, 1.45, 0.24], coat, [z < 0 ? -0.16 : 0.07, 0, 0]),
-                piece([x, 0.13, z + 0.09], [0.23, 0.24, 0.29], iron),
-                piece([x * 1.45, 1.62, 0.43], [0.08, 0.71, 0.18], iron),
-            ]))} />
-            <group ref={head} position={[0, 1.78, 0.74]}>
-                <Batch shape="oval" pieces={[
-                    piece([0, 0.48, 0.23], [0.5, 1.29, 0.68], coat, [0.36, 0, 0]),
-                    piece([0, 0.94, 0.71], [0.43, 0.53, 0.84], coat, [0.56, 0, 0]),
-                    piece([0, 0.75, 1.01], [0.44, 0.33, 0.37], '#463a33'),
-                    ...[-0.13, 0.13].map((x) => piece([x, 1.24, 0.53], [0.13, 0.33, 0.15], coat, [-0.25, 0, x])),
-                    ...[-0.19, 0.19].map((x) => piece([x, 1.04, 0.77], [0.1, 0.084, 0.08], '#181819')),
-                    piece([0, 0.72, 0.03], [0.21, 0.86, 0.25], '#352a29', [0.36, 0, 0]),
-                ]} />
-                <Block at={[0, 0.82, 0.94]} size={[0.47, 0.069, 0.28]} color={iron} rotate={[0.38, 0, 0]} />
-            </group>
-        </group>
-    );
-}
+const buildCoach = () => buildBerline();
 
 export function Berline({ at, turn = 0 }: { at: Vec3; turn?: number }) {
-    const lacquer = '#304c3f';
     return (
         <group position={at} rotation={[0, turn, 0]}>
-            <Batch pieces={[
-                piece([0, 1.06, -0.25], [2.4, 0.3, 5.1], iron),
-                piece([0, 2.15, -0.45], [2.65, 1.45, 3.8], lacquer),
-                piece([0, 3.34, -0.55], [2.58, 1.05, 3.31], lacquer),
-                piece([0, 3.9, -0.55], [2.82, 0.26, 3.75], '#3b302b'),
-                piece([0, 4.075, -0.55], [2.62, 0.15, 3.45], '#5e4e3d'),
-                piece([0, 2.31, 1.96], [2.1, 0.23, 0.91], '#694337'),
-                piece([0, 2.65, 1.67], [2.05, 0.61, 0.2], lacquer),
-                ...[-1, 1].flatMap((s) => [
-                    piece([s * 1.36, 2.18, -0.53], [0.12, 1.31, 2.7], gold),
-                    piece([s * 1.43, 2.19, -0.53], [0.1, 1.17, 2.54], '#355244'),
-                    piece([s * 1.33, 3.23, -0.35], [0.16, 0.96, 2.7], gold),
-                    piece([s * 1.43, 3.22, -0.35], [0.08, 0.75, 2.47], '#a88250'),
-                    piece([s * 1.48, 3.23, -0.61], [0.07, 0.86, 0.11], '#4b3c33'),
-                    piece([s * 1.56, 1.29, -0.63], [0.47, 0.14, 1.29], iron),
-                    piece([s * 1.53, 3.12, 1.29], [0.33, 0.47, 0.34], gold),
-                ]),
-            ]} shadows />
-            <Batch shape="oval" pieces={[-1, 1].map((s) => piece([s * 1.48, 2.19, -0.55], [0.09, 0.52, 0.44], gold))} />
-            {[-1.51, 1.51].flatMap((x) => [-1.9, 1.53].map((z) => (
-                <group key={`${x}:${z}`} rotation={[0, Math.PI / 2, 0]}>
-                    <Wheel at={[-z, z < 0 ? 1.21 : 0.88, x]} radius={z < 0 ? 1.22 : 0.89} color="#a47d4c" />
-                </group>
-            )))}
-            {[-0.72, 0.72].map((x, i) => (
-                <group key={x}>
-                    <Horse at={[x, 0, 4.43 + i * 0.24]} coat={i ? '#755546' : '#53403b'} seed={i} />
-                    <Beam from={[x, 2.53, 1.67]} to={[x, 2.54, 6.15 + i * 0.24]} width={0.042} color="#392a25" />
-                </group>
-            ))}
-            <Beam from={[0, 1.08, 1.78]} to={[0, 1.18, 5.22]} width={0.14} color={oak} />
-            <pointLight position={[0, 3.7, 0.2]} color="#eab477" intensity={19} distance={8} />
+            <Model build={buildCoach} roughness={0.38} metalness={0.12} grain="none" />
+            <Crowd metre={1.6} members={TEAM} />
+            <pointLight position={[0, 3.1, 0]} color="#eab477" intensity={19} distance={8} />
         </group>
     );
 }
+/** Four horses in two pairs, blown after the long road. */
+const TEAM: Member[] = [[-0.72, 5, 'draught'], [0.76, 5.15, 'horse-dark'], [-0.76, 8.9, 'horse'], [0.72, 9.1, 'draught']].map(([x, z, kind], i) => ({ kind: kind as string, position: [x as number, 0, z as number], facing: i % 2 ? 0.05 : -0.04, clip: 'idle', phase: i * 1.9 }));
 
 function RoadGate() {
     return (

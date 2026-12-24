@@ -11,9 +11,12 @@ import { Convention, Orangery } from './revolution/Chambers';
 import { DirectorySalon, SALON_METRE } from './revolution/DirectorySalon';
 import { CHAMBER_METRE } from './revolution/hallKit';
 import { CoronationRegalia, Hall, Port, Scaffold, SquareArchitecture } from './revolution/interiors';
-import { BastilleDistrict, Frontage, ParisRoad, Roofscape } from './revolution/paris';
+import { BastilleDistrict, Cart, Frontage, ParisRoad, Roofscape } from './revolution/paris';
+import { Crowd, type Member } from '../people/Crowd';
+import { Model } from './Model';
+import { buildDrum } from './revolution/square';
 import { Arch, Batch, People, Standard, Surface, Wall } from './revolution/scenery';
-import { bourbon, crowd, piece, prussian, stone, tricolor, trim } from './revolution/sceneData';
+import { bourbon, crowd, piece, prussian, stone, tricolor, trim, type Person } from './revolution/sceneData';
 
 function useFrenchScene() {
     const beat = useExperience((s) => s.beatId);
@@ -63,6 +66,15 @@ export function ParisBastille({visiting=false}:{visiting?:boolean}) {
     );
 }
 
+/** The National Guard keeps the people back from the scaffold on three sides. */
+const CORDON: Person[] = [
+    ...[-4.9, -3.95, -3, -2.05, 2.05, 3, 3.95, 4.9].map((x): Person => ({ at: [x, 0.08, -3.1], angle: 0, coat: '#2f4274', gesture: 'guard' })),
+    ...[-1, 1].flatMap((s) => [-4.6, -6, -7.4, -8.8, -10.2, -11.6].map((z): Person => ({ at: [s * 5, 0.08, z], angle: s * 1.55, coat: '#2f4274', gesture: 'guard' }))),
+    { at: [-2.5, 1.62, -7.2], angle: 0.4, coat: '#3f3a38' }, { at: [2.5, 1.62, -9.8], angle: -0.5, coat: '#4a4038' },
+];
+const TUMBREL: Member[] = [{ kind: 'draught', position: [7.6, 0.05, -15.3], facing: 2.5, clip: 'idle', phase: 2 }];
+const drum = () => buildDrum();
+
 function Concorde({ state }: { state: 'terror' | 'clemency' | 'exile' }) {
     const dismantled = state !== 'terror';
     return (
@@ -74,13 +86,21 @@ function Concorde({ state }: { state: 'terror' | 'clemency' | 'exile' }) {
             <Scaffold dismantled={dismantled} />
             <Groves trees={Array.from({ length: 19 }, (_, i) => ({ x: 19.4 + (i % 2) * 5.4, z: 27 - i * 4.2, h: 5.1 + (i * 7 % 5) }))} />
             <People people={[
-                ...crowd(-6.3, -1.5, 17, 35, 6.8, 9.3, -2.46),
-                ...crowd(6.8, -2.2, 16, 46, 6.6, 8.1, 2.44),
+                ...crowd(-8.4, -2.4, 26, 35, 8, 11, 2.2),
+                ...crowd(8.9, -3, 26, 46, 8, 11, -2.2),
+                ...crowd(-13, -20, 20, 12, 12, 9, 0.8),
+                ...crowd(13, -21, 20, 13, 12, 9, -0.8),
                 ...(dismantled ? [
                     { at: [-2.65, 1.62, -8.7] as Vec3, angle: 1.62, coat: '#785b3e', gesture: 'point' as const },
-                    { at: [3.17, 0.05, -7.5] as Vec3, angle: -1.67, coat: '#6f6544', gesture: 'raise' as const },
-                ] : crowd(0, -11.6, 5, 8, 7, 1.8, 0.1, '#344355')),
+                    { at: [2.75, 1.62, -9.6] as Vec3, angle: -1.2, coat: '#6f6544', hat: 'cap' as const },
+                    { at: [4.4, 0.05, -6.4] as Vec3, angle: -2.2, coat: '#6f6544', hat: 'cap' as const },
+                ] : CORDON),
             ]} />
+            {!dismantled && <>
+                <Cart at={[5.6, 0.05, -12.6]} turn={2.5} />
+                <Crowd metre={1.6} members={TUMBREL} />
+                {[[-3.95, -3.1], [3.95, -3.1]].map(([x, z]) => <Model key={x} build={drum} position={[x, 1.42, z + 0.42]} rotation={[0.35, 0, 0]} roughness={0.6} metalness={0.05} grain="none" />)}
+            </>}
             <Standard at={[-6.3, 0, -10.4]} colors={tricolor} height={7} />
             <Air at={[0, 0.8, -20]} area={[22, 21]} color="#d9c4ab" density={10} opacity={0.13} />
         </>
