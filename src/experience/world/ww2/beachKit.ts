@@ -15,7 +15,7 @@ const concrete = (soot: boolean) => {
     return (x: number, y: number, z: number, out: Color, top: boolean) => {
         out.copy(bare).multiplyScalar(.92 + (Math.floor((y + 9) / .24) % 2 ? .07 : 0) + Math.sin(x * 6.1 + z * 4.7) * .03);
         if (top) { out.lerp(turf, .62 + Math.sin(x * 1.9 + z * 1.4) * .3); return; }
-        out.lerp(wet, Math.max(0, Math.sin(x * 2.7 + z * 3.3) - .35) * Math.max(0, y / 4) * .8).lerp(sand, Math.max(0, 1 - y / .9) * .75);
+        out.lerp(wet, Math.max(0, Math.sin(x * 2.7 + z * 3.3) - .35) * Math.min(1, Math.max(0, y / 4)) * .8).lerp(sand, Math.min(1, Math.max(0, 1 - y / .9)) * .6);
         if (soot && z > 1) out.lerp(black, Math.max(0, 1 - Math.hypot(x * .7, (y - 3) * .8) / 2.3) * .95);
     };
 };

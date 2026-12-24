@@ -6,7 +6,6 @@ import type { ClipName } from '../../people/clips';
 import { townsfolk } from '../../people/casting';
 import { Model } from '../Model';
 import { mulberry32 } from '../parts';
-import { buildLimousine } from '../vehicles';
 import { buildMaskPost, buildNewsreel, buildNewsStand, buildPlatform, buildUmbrella } from './crisisKit';
 
 /** Scene units in a metre: the size of the walkers on Whitehall. */
@@ -66,7 +65,6 @@ function PeaceCrowd() {
         <Model build={buildPlatform} position={[4, .05, 21.2]} scale={M} roughness={.85} metalness={0} grain="none" />
         <Model build={buildNewsreel} position={[10.6, .05, 28.6]} rotation={[0, -2.5, 0]} scale={M} roughness={.55} metalness={.2} grain="none" />
         <Model build={buildUmbrella} position={[-4, .05, 27.4]} rotation={[0, .5, 0]} scale={M} roughness={.7} metalness={0} grain="none" />
-        <Model build={buildLimousine} position={[-13, .05, 9]} rotation={[0, Math.PI / 2, 0]} scale={2.7} roughness={.3} metalness={.35} />
         <Crowd members={crowd} metre={M} />
         <Crowd members={speaker} metre={M} />
     </group>;

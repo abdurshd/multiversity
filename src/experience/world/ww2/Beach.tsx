@@ -53,7 +53,7 @@ export function Batteries({ taken, extra }: { taken: boolean; extra: number }) {
         if (extra > 1) sites.push([9, -84, .24, 1.3]);
         const low = (x: number, z: number, s: number) => Math.min(...[[-5, 3.6], [5, 3.6], [0, 4], [-5, 0], [5, 0]].map(([a, b]) => coastHeight(x + a * s, z + b * s)));
         const all = sites.map(([x, z, turn, size]): Placed => ({ at: [x, low(x, z, size) + .1, z], size, turn }));
-        const pits = [[-70, -58], [-20, -52], [22, -44], [66, -60], [-108, -60], [108, -58], [-58, -64], [36, -62]].map(([x, z]): Placed => ({ at: [x, coastHeight(x, z) + .35, z], size: M, turn: Math.sin(x) * .4 }));
+        const pits = [[-70, -58], [-20, -52], [22, -44], [66, -60], [-108, -60], [108, -58], [-58, -64], [36, -62]].map(([x, z]): Placed => ({ at: [x, coastHeight(x, z) - .1, z], size: M, turn: Math.sin(x) * .4 }));
         return { whole: taken ? all.slice(3) : all, broken: taken ? all.slice(0, 3) : [], pits };
     }, [taken, extra]);
     return <>
