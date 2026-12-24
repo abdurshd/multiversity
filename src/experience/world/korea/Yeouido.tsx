@@ -86,7 +86,7 @@ function people(stage: string): Member[] {
     out.push({ kind: 'seoul-man-2', position: [-1, .08, -22.3], facing: Math.PI + .25, clip: 'breathe', phase: 2, tint: '#b9c6c4' }, { kind: 'seoul-man', position: [-4.6, .08, -22.7], facing: Math.PI - .4, clip: 'breathe', phase: 4, tint: '#c9d3d8' });
     out.push({ kind: 'seoul-host', position: [-3.1, .56, -27.2], facing: .5, clip: 'talk', phase: 1 });
     if (stage === 'given') out.push({ kind: 'seoul-mother', position: [-2.1, .56, -27], facing: 0, clip: 'talk2', phase: 3, tint: '#f0ece0' });
-    if (stage === 'letter') out.push({ kind: 'seoul-woman-2', position: [-4.98, 0, 4.12], facing: -.25, clip: 'think', phase: 1, tint: '#dcd3c4' });
+    if (stage === 'letter') out.push({ kind: 'seoul-woman-2', position: [-4.72, 0, 3.5], facing: -.3, clip: 'listen', phase: 1, tint: '#dcd3c4' });
     out.push({ kind: 'seoul-woman', position: [3.6, 0, -16.7], facing: -.2, clip: 'talk', phase: 4, tint: '#5f7d8c' });
     return stage === 'given' || stage === 'unclaimed' ? out.filter(m => !(m.position[0] === 3.3 && m.position[2] === -13.4)) : out;
 }

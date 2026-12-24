@@ -840,7 +840,7 @@ export const koreanWarScript: ExperienceScript = {
             id: 'letter',
             environment: 'seoul-1983',
             next: 'ending',
-            cast: [{ id: 'minsu', position: [-25.6, 0, 16.4], facing: 1.05, pose: 'think' }],
+            cast: [{ id: 'minsu', position: [-24.7, 0, 19.1], facing: 1.55, pose: 'idle' }],
             shots: [
                 { path: [[-12, 9.4, 34], [-15.4, 8.4, 29]], lookPath: [[-23, 6.4, 17.6], [-23.2, 6.8, 17.6]], duration: 12, fov: 42 },
             ],

@@ -209,7 +209,9 @@ export const useExperience = create<ExperienceState>((set, get) => ({
             narrationIndex: 0,
             activeHotspotId: null,
             focusId: null,
-            dispatchPending: false, survey: true, inspection: -1, recordOpen: false,
+            dispatchPending: false, survey: true, inspection: -1,
+            // a player who was the witness has already seen what became of him
+            recordOpen: beat.kind === 'ending' && s.decisions.some(d => himself.has(d.beatId)),
             battleRunKey: beat.kind === 'battle' ? s.battleRunKey + 1 : s.battleRunKey,
         }));
         if (beat.kind === 'ending') get().resolveEnding();
