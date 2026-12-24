@@ -59,7 +59,7 @@ export interface Hotspot {
 // ─── Deeds (things done by hand while walking) ─────────────────────────────
 
 /** Objects that a player can carry; `walk/things.ts` models them. */
-export type ThingId = 'jar' | 'soup' | 'module';
+export type ThingId = 'jar' | 'soup' | 'module' | 'basket';
 
 /** Something the player does by hand in a walking scene. Never needed to go on with the story. */
 export interface Deed {
@@ -281,6 +281,8 @@ export interface CinematicBeat {
     /** Scene environment for this beat. */
     environment: EnvironmentId;
     next: string;
+    /** Roads that lead back to different scenes: the first flag that the run carries decides. */
+    byFlag?: [flag: string, next: string][];
 }
 
 export interface ExploreBeat {

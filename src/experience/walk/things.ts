@@ -46,6 +46,18 @@ export function buildModule() {
     return join(out);
 }
 
+/** A forager's basket for the officers' table: corn, a loaf, two bottles under a cloth. */
+export function buildBasket() {
+    const out: BufferGeometry[] = [
+        piece(turned([[0, 0], [.15, 0], [.2, .1], [.225, .2], [.215, .2], [.19, .1], [.14, .02], [0, .02]]), '#a37b46', [0, 0, 0], [0, 0, 0], [1.2, 1, .9]),
+        piece(new TorusGeometry(.222, .016, 8, 30), '#85602f', [0, .2, 0], [Math.PI / 2, 0, 0], [1.2, .9, 1]), piece(new TorusGeometry(.2, .013, 8, 24, Math.PI), '#85602f', [0, .2, 0], [0, Math.PI / 2, 0]),
+        piece(new SphereGeometry(.1, 14, 10), '#b47a3d', [.1, .2, .03], [0, .5, 0], [1.25, .7, .85]), piece(new BoxGeometry(.24, .012, .3), '#e7e0cf', [-.14, .215, 0], [0, .2, -.35]),
+    ];
+    for (const [x, z, t] of [[-.03, .1, .4], [-.07, .02, 1], [0, -.09, .2]]) out.push(piece(new SphereGeometry(.035, 10, 7), '#e3b844', [x, .22, z], [0, t, .2], [2.9, 1, 1]), piece(new SphereGeometry(.036, 8, 6), '#8ea24c', [x - .09 * Math.cos(t), .215, z + .09 * Math.sin(t)], [0, t, .2], [1.5, 1, 1.05]));
+    for (const [x, z] of [[.08, -.1], [.16, -.07]]) out.push(piece(new CylinderGeometry(.034, .034, .2, 12), '#2f4a35', [x, .2, z], [.12, 0, -.2]), piece(new CylinderGeometry(.013, .03, .09, 10), '#2f4a35', [x + .028, .34, z + .017], [.12, 0, -.2]));
+    return join(out);
+}
+
 interface ThingDef {
     build: () => BufferGeometry;
     /** Where the hands hold it: half the width between them, and the place before the chest, in metres. */
@@ -61,4 +73,5 @@ export const THINGS: Record<ThingId, ThingDef> = {
     jar: { build: buildJar, grip: { half: .17, up: -.24, ahead: .36 }, hands: .2, roughness: .42, metalness: 0 },
     soup: { build: buildSoup, grip: { half: .24, up: -.27, ahead: .4 }, hands: .22, roughness: .32, metalness: .55, steam: true },
     module: { build: buildModule, grip: { half: .26, up: -.2, ahead: .38 }, hands: .03, roughness: .4, metalness: .4 },
+    basket: { build: buildBasket, grip: { half: .22, up: -.26, ahead: .38 }, hands: .17, roughness: .8, metalness: 0 },
 };

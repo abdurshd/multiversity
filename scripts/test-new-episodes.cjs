@@ -1,4 +1,4 @@
-/* Regression checks for the Hitler, Cold War, Future Earth, AI, COVID, Lenin and USSR episodes:
+/* Regression checks for the US Independence, Hitler, Cold War, Future Earth, AI, COVID, Lenin and USSR episodes:
    node scripts/test-new-episodes.cjs
    - every beat link points at a real beat, and every beat is reachable from the start
    - every ending can be reached by some path (battles can be won or lost)
@@ -10,7 +10,7 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText, filename);
 
-const episodes = [['hitler-rise', 'hitlerRise'], ['cold-war', 'coldWar'], ['future-earth', 'futureEarth'], ['ai-revolution', 'aiRevolution'], ['covid-pandemic', 'covidPandemic'], ['lenin-revolution', 'leninRevolution'], ['ussr-collapse', 'ussrCollapse']];
+const episodes = [['us-independence', 'usIndependence'], ['hitler-rise', 'hitlerRise'], ['cold-war', 'coldWar'], ['future-earth', 'futureEarth'], ['ai-revolution', 'aiRevolution'], ['covid-pandemic', 'covidPandemic'], ['lenin-revolution', 'leninRevolution'], ['ussr-collapse', 'ussrCollapse']];
 let failures = 0;
 const fail = (message) => { failures += 1; console.error('  ✗', message); };
 
@@ -37,7 +37,7 @@ for (const [chapterId, file] of episodes) {
         if (seen.has(key)) return;
         seen.add(key);
         if (beat.kind === 'ending') { finals.push(flags); return; }
-        if (beat.kind === 'cinematic') return walk(beat.next, flags, depth + 1);
+        if (beat.kind === 'cinematic') return walk(beat.byFlag?.find(([flag]) => flags.has(flag))?.[1] ?? beat.next, flags, depth + 1);
         if (beat.kind === 'explore') {
             const exit = beat.hotspots.find((h) => h.advancesTo);
             if (!exit) return fail(`${id} has no exit hotspot`);

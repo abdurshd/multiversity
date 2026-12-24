@@ -64,6 +64,7 @@ const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
     'night-choice':{at:[4.2,.05,-9.4],turn:.1,scale:.72},'morning-choice':{at:[-6,.05,33],turn:0,scale:.8},
     'door-choice':{at:[1.7,.05,7.4],turn:0,scale:1.5},
     'fords-choice':{at:[-1.6,.2,.6],turn:0,scale:.5},
+    'declaration-choice':{at:[7.4,.1,3.6],turn:-.3,scale:.86},'convention-choice':{at:[7.4,.1,3.6],turn:-.3,scale:.86},'paris-choice':{at:[7.8,.1,2.4],turn:-.3,scale:.86},'london-talks':{at:[7.8,.1,2.4],turn:-.3,scale:.86},
     'note-choice':{at:[-4,.2,4.2],turn:.1,scale:.85},negotiation:{at:[-4,.2,4.2],turn:.1,scale:.85},'dusk-choice':{at:[-3.4,.23,12.6],turn:.1,scale:.62},
 };
 
@@ -73,8 +74,8 @@ spots['otrar-choice']={at:[6,.05,8],turn:.1,scale:.51};
 /** Decisions taken at sea, where there is nowhere to stand. */
 const afloat=new Set(['incheon-choice','sumter-choice']);
 
-/** Decisions the witness has no part in: before the Tsar, and in Siberia, where Pavel never went. */
-export const alone=new Set(['sheet-choice','letters-choice']);
+/** Decisions the witness has no part in: before the Tsar, in Siberia, where Pavel never went, and in Cornwallis's tent. */
+export const alone=new Set(['sheet-choice','letters-choice','james-choice']);
 
 /** The witness comes to where the decision is made. Away from their own street, they stand where that scene's camera looks. */
 export function meeting(site:Site,beat:Beat|null|undefined):{ground:Site;away:boolean}{

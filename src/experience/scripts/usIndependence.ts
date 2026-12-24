@@ -163,6 +163,10 @@ export const usIndependenceScript: ExperienceScript = {
     startBeat: 'intro',
     initialStats: { chaos: 30, freedom: 55, diplomacy: 40, strength: 35 },
     defaultEnding: 'united-states',
+    memories: [
+        { when: 'served-the-table', text: 'The officers who drank at that table in Yorktown remembered the wine for years. None of them could say who had poured it.' },
+        { when: 'counted-guns', text: 'Among the siege papers lay a small list of the guns on the York River. It did not say who had counted them.' },
+    ],
 
     characters: {
         washington: {
@@ -184,6 +188,18 @@ export const usIndependenceScript: ExperienceScript = {
             id: 'king-george', name: 'King George III', role: 'King of Great Britain',
             face: '/images/chapters/us-independence/faces/king-george-iii.webp',
             outfit: 'king', skin: '#ab6f4f', hair: '#ece7dc', robe: '#8c1023', accent: '#5a1d6e',
+        },
+        james: {
+            id: 'james', name: 'James', role: 'Servant and spy',
+            face: '', outfit: 'statesman', skin: '#6b4a37', hair: '#241d1a', robe: '#6b5a43', accent: '#d8ccb0', breeches: '#8a7a5c',
+        },
+        lafayette: {
+            id: 'lafayette', name: 'Marquis de Lafayette', role: 'General at twenty-three',
+            face: '', outfit: 'colonial-general', skin: '#d49a7c', hair: '#a8623d', robe: '#26386f', accent: '#e2cc95', breeches: '#efe6d2',
+        },
+        cornwallis: {
+            id: 'cornwallis', name: 'Lord Cornwallis', role: 'Commander of the British army in Virginia',
+            face: '', outfit: 'colonial-general', skin: '#cf8f74', hair: '#e6e1d6', robe: '#a3262e', accent: '#e2cc95', breeches: '#efe6d2',
         },
     },
 
@@ -529,7 +545,7 @@ export const usIndependenceScript: ExperienceScript = {
                         'Gain French recognition, troops and ships. Neither country can make a separate peace.',
                     effects: { diplomacy: 10, strength: 6 },
                     flags: ['alliance'],
-                    next: 'yorktown-allied',
+                    next: 'james-lafayette',
                 },
                 {
                     id: 'protectorate',
@@ -539,7 +555,7 @@ export const usIndependenceScript: ExperienceScript = {
                         'Gain more troops and the Atlantic fleet. Versailles controls American diplomacy and the western territories.',
                     effects: { strength: 14, freedom: -12 },
                     flags: ['protectorate'],
-                    next: 'yorktown-protectorate',
+                    next: 'james-lafayette',
                 },
                 {
                     id: 'go-alone',
@@ -549,8 +565,145 @@ export const usIndependenceScript: ExperienceScript = {
                         'Keep control of American policy. Fight with your own army and without a fleet to stop British relief.',
                     effects: { freedom: 10, strength: -6, chaos: 6 },
                     flags: ['alone'],
-                    next: 'yorktown-alone',
+                    next: 'james-lafayette',
                 },
+            ],
+        },
+
+        // ── James, 1781: the man in both camps ─────────────────────────────
+        'james-lafayette': {
+            kind: 'cinematic',
+            id: 'james-lafayette',
+            environment: 'yorktown',
+            place: { title: 'Lafayette’s camp', subtitle: 'Virginia · August 1781' },
+            next: 'james-camp',
+            shots: [
+                { path: [[19, 8.6, 13], [10.5, 5.6, 4]], lookPath: [[-1, 3, -13]], duration: 8.5, fov: 50 },
+                { path: [[3.6, 4.7, -3.2], [2.2, 4.5, -4.8]], lookPath: [[-1.2, 3.4, -12]], duration: 8, fov: 42 },
+                { path: [[-4.8, 4.5, -4.2], [-3.4, 4.3, -5]], lookPath: [[1.5, 3.5, -12.4]], duration: 8, fov: 40 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Virginia, the summer of 1781. A British army under Lord Cornwallis is burning its way across the state. The Marquis de Lafayette is twenty-three years old and has too few men to stop it.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'James is enslaved on the farm of William Armistead. With his owner’s leave he has come here as a volunteer. Nobody has promised him his freedom.', hold: 3.6 },
+                { speaker: 'Marquis de Lafayette', text: 'Their officers talk in front of a servant as if he were a chair. Go in with a basket on your arm, James, and tell me what the chair hears.', hold: 3.4 },
+            ],
+        },
+
+        'james-camp': {
+            kind: 'explore',
+            id: 'james-camp',
+            environment: 'yorktown',
+            place: { title: 'Cornwallis’s camp', subtitle: 'Yorktown · September 1781' },
+            prompt: 'You are James. Carry the basket to the officers’ tent, and keep your eyes open. Then answer Lord Cornwallis.',
+            camera: { position: [6, 16, 38], target: [0, 4, -14] },
+            walk: {
+                player: 'james', start: [-1, 0, 17], facing: Math.PI,
+                bounds: [-30, 29, -33, 24],
+                blocks: [[0, -17.6, 4.4], [1.9, -12.6, 1.1], [-3.4, -11.6, 1.1], [-12.8, 7.8, 3.3], [-22, 12.4, 4.2], [-22.8, 3.2, 3], [29, -12, 3.4], [16, -34, 2.4], [24.2, -34, 2.4], [32.4, -34, 2.4], [-10, -10.7, .9], [10.3, -10.7, .9]],
+            },
+            deeds: [
+                {
+                    id: 'basket', at: [-11.4, 2.2, 7.1], verb: 'Pick up',
+                    carry: { thing: 'basket', to: [-3.1, 0, -9.2], verb: 'Hand over' },
+                    flag: 'served-the-table', name: 'Officers’ steward',
+                    reply: 'Good corn. Stay by the table, James, and keep the glasses full. They will be over that map until midnight.',
+                },
+                {
+                    id: 'count', at: [19.4, 1.2, -30.4], verb: 'Count the guns', hold: 1.8,
+                    flag: 'counted-guns', name: 'Gunner',
+                    reply: 'Never seen a cannon before? Look all you like. Ten along this bank, and powder for half of them.',
+                },
+            ],
+            hotspots: [
+                {
+                    id: 'works', position: [27, 5.5, -12], label: 'The Earthworks', icon: '⛏️',
+                    title: 'A Promise of Freedom',
+                    description: 'Most of the people digging here ran away from farms like yours. The British promise freedom to anyone who leaves a rebel master. Smallpox is killing them in the woods behind the camp, and when the food runs short, Cornwallis will drive the sick ones out.',
+                },
+                {
+                    id: 'kettles', position: [-22.8, 4.6, 3.2], label: 'The Kettles', icon: '🍲',
+                    title: 'What Soldiers Say',
+                    description: 'Half of this company has the fever, and the rest have eaten salt pork and old biscuit for a week. They say all this in front of you. It never crosses their minds that a servant can remember.',
+                },
+                {
+                    id: 'river', position: [4, 7, -44], label: 'The York River', icon: '⛵',
+                    title: 'Deep Water',
+                    description: 'Warships can sail right up to the town, so Cornwallis has put his back to the river and waits for the Royal Navy. But whoever holds the bay behind him also holds his army.',
+                },
+                {
+                    id: 'cornwallis', position: [1.9, 6, -12.6], label: 'Lord Cornwallis', icon: '🎩', speaker: 'cornwallis', advancesTo: 'james-choice',
+                    title: 'Lord Cornwallis',
+                    description: 'There you are, James. You walk in and out of every camp, and nobody stops you. I dare say Lafayette’s officers talk in front of you as freely as mine do. I could use such a man, and I pay in gold.',
+                },
+            ],
+        },
+
+        'james-choice': {
+            kind: 'choice',
+            id: 'james-choice',
+            environment: 'yorktown',
+            title: 'Cornwallis’s Tent · September 1781',
+            prompt: 'Cornwallis offers you gold to spy on Lafayette. What do you answer?',
+            camera: { position: [-.6, 4.9, -2.2], target: [0, 3.2, -13] },
+            options: [
+                {
+                    id: 'play-both', historical: true,
+                    label: 'Say Yes, and Serve Lafayette',
+                    icon: '🎭',
+                    description:
+                        'Bring Cornwallis false news and take the true news back. If he finds out, you hang.',
+                    effects: { strength: 4, chaos: 2 },
+                    flags: ['james-double'],
+                    next: 'james-double',
+                },
+                {
+                    id: 'slip-away',
+                    label: 'Slip Away Tonight',
+                    icon: '🌘',
+                    description:
+                        'Take what you have seen to Lafayette now. You will be safe, but nobody will be left inside to listen.',
+                    effects: { freedom: 3 },
+                    flags: ['james-slipped'],
+                    next: 'james-slip',
+                },
+            ],
+        },
+
+        'james-double': {
+            kind: 'cinematic',
+            id: 'james-double',
+            environment: 'yorktown',
+            place: { title: 'Lafayette’s camp', subtitle: 'Outside Yorktown · September 1781' },
+            next: 'yorktown-allied',
+            byFlag: [['alone', 'yorktown-alone'], ['protectorate', 'yorktown-protectorate']],
+            shots: [
+                { path: [[-13, 6.4, 6], [-7, 5, -1.5]], lookPath: [[0, 3.2, -13]], duration: 8, fov: 47 },
+                { path: [[4, 4.6, -4.4], [2.8, 4.4, -5.4]], lookPath: [[-1.6, 3.5, -12]], duration: 7, fov: 38 },
+                { path: [[7, 5.2, -2], [15, 8.4, 9]], lookPath: [[0, 3.2, -13], [0, 4.4, -16]], duration: 8, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'James takes the gold and serves one side only. Cornwallis gets a crumpled order about regiments that do not exist. Lafayette gets the truth.', hold: 3.6 },
+                { speaker: 'James', text: 'Two small forts stand alone at the end of their line, sir, close to the river. The men in them are sick and tired.', hold: 3.2 },
+                { speaker: 'The Chronicle', text: 'He goes back in with his basket, again and again. When the siege begins, the gunners already know where to aim.', hold: 3.4 },
+            ],
+        },
+
+        'james-slip': {
+            kind: 'cinematic',
+            id: 'james-slip',
+            environment: 'yorktown',
+            place: { title: 'Lafayette’s camp', subtitle: 'Outside Yorktown · September 1781' },
+            next: 'yorktown-allied',
+            byFlag: [['alone', 'yorktown-alone'], ['protectorate', 'yorktown-protectorate']],
+            shots: [
+                { path: [[-13, 6.4, 6], [-7, 5, -1.5]], lookPath: [[0, 3.2, -13]], duration: 8, fov: 47 },
+                { path: [[4, 4.6, -4.4], [2.8, 4.4, -5.4]], lookPath: [[-1.6, 3.5, -12]], duration: 7, fov: 38 },
+                { path: [[7, 5.2, -2], [15, 8.4, 9]], lookPath: [[0, 3.2, -13], [0, 4.4, -16]], duration: 8, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'James leaves before the moon is up. By morning Lafayette’s officers have drawn the works of Yorktown from his memory.', hold: 3.6 },
+                { speaker: 'James', text: 'They will miss me at breakfast, sir. I cannot go back in.', hold: 3 },
+                { speaker: 'The Chronicle', text: 'It is a good report, and the last one. From tonight Cornwallis can change his plans, and nobody in his tent will tell.', hold: 3.4 },
             ],
         },
 
@@ -567,11 +720,13 @@ export const usIndependenceScript: ExperienceScript = {
             shots: [
                 { path: [[7.6, 7.8, 7], [3, 5.8, 1]], lookPath: [[0, 3.2, -15]], duration: 7.9, fov: 49 },
                 { path: [[2.7, 5.8, 1], [-2.2, 5.3, -1.5]], lookPath: [[0, 3.45, -14]], duration: 7.7, fov: 46 },
+                { path: [[4.4, 4.9, 3.4], [2.9, 4.6, 1.8]], lookPath: [[-.4, 3.1, -5.4]], duration: 8, fov: 41 },
                 { path: [[-2.2, 5.3, -1.5], [-7, 7.8, 5]], lookPath: [[0, 3.3, -17]], duration: 7.3, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'October 19, 1781. Eight thousand British soldiers march out between a line of Americans and a line of Frenchmen and lay down their muskets.', hold: 3.8 },
                 { speaker: 'The Chronicle', text: 'Legend says their band played "The World Turned Upside Down." In London, the Prime Minister hears the news and cries out: "Oh God, it is all over."', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'Cornwallis calls on Lafayette after the surrender, and finds James beside him. Cornwallis goes home on parole. James goes back to the farm, still another man’s property.', hold: 4 },
                 { speaker: 'The Chronicle', text: 'The war is won. Six years later the peace is falling apart, and the delegates come back to the same room in Philadelphia.', hold: 3.5 },
             ],
         },
@@ -583,10 +738,12 @@ export const usIndependenceScript: ExperienceScript = {
             next: 'convention-choice',
             shots: [
                 { path: [[5.1, 6.8, 4], [2.1, 5.4, -0.5]], lookPath: [[0, 3.3, -14]], duration: 8, fov: 48 },
+                { path: [[4.4, 4.9, 3.4], [2.9, 4.6, 1.8]], lookPath: [[-.4, 3.1, -5.4]], duration: 8, fov: 41 },
                 { path: [[2.1, 5.4, -0.5], [-3, 5.8, 0.5]], lookPath: [[0, 3.6, -15.5]], duration: 8, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Against every expectation, an American army with no foreign help forces a British army to surrender. Europe is stunned.', hold: 3.5 },
+                { speaker: 'The Chronicle', text: 'Cornwallis calls on Lafayette after the surrender, and finds James beside him. Cornwallis goes home on parole. James goes back to the farm, still another man’s property.', hold: 4 },
                 { speaker: 'The Chronicle', text: 'The new nation owes nothing to anyone, and it is broke, exhausted and proud. In 1787 its leaders meet again in Philadelphia to decide what it will become.', hold: 3.8 },
             ],
         },
@@ -668,6 +825,7 @@ export const usIndependenceScript: ExperienceScript = {
             epilogue: [
                 { text: 'The United States is born a French protectorate. French officers train its army, French bankers hold its debts, and French becomes the language of its courts and colleges.', hold: 3.8 },
                 { text: 'With America\'s wealth behind it, the French monarchy pays its bills and never calls the Estates-General. There is no French Revolution in 1789.', hold: 3.8 },
+                { text: 'James had to wait too. Virginia’s law of 1783 freed enslaved men who had served as soldiers, but not a spy. In 1787, with a letter from Lafayette, the assembly at last bought his freedom, and he took the name James Armistead Lafayette.', hold: 4.4 },
                 { text: 'Two centuries on, a Franco-American bloc dominates the Atlantic, and Louisiana is the heart of the continent rather than its edge.', hold: 3.5 },
             ],
         },
@@ -682,6 +840,7 @@ export const usIndependenceScript: ExperienceScript = {
             epilogue: [
                 { text: 'An America that won its freedom alone trusts no one. It stays out of every European war, trades with everyone, and allies with no one for a hundred and fifty years.', hold: 3.8 },
                 { text: 'France, never bankrupted by an American war, delays its own revolution by a generation.', hold: 3.2 },
+                { text: 'James had to wait too. Virginia’s law of 1783 freed enslaved men who had served as soldiers, but not a spy. In 1787, with a letter from Lafayette, the assembly at last bought his freedom, and he took the name James Armistead Lafayette.', hold: 4.4 },
                 { text: 'The Constitution of 1787 survives all the same: the one invention of this reality that turns out exactly as it did in ours.', hold: 3.5 },
             ],
         },
@@ -696,6 +855,7 @@ export const usIndependenceScript: ExperienceScript = {
             epilogue: [
                 { text: 'The Constitution is ratified in 1788, and George Washington becomes the first President, then does something kings never do: after two terms he goes home.', hold: 3.8 },
                 { text: 'The bill comes due elsewhere. France goes bankrupt paying for the war and has its own revolution in 1789. And the Constitution protects slavery, a compromise that leads to civil war seventy years later.', hold: 4 },
+                { text: 'James had to wait too. Virginia’s law of 1783 freed enslaved men who had served as soldiers, but not a spy. In 1787, with a letter from Lafayette, the assembly at last bought his freedom, and he took the name James Armistead Lafayette.', hold: 4.4 },
                 { text: 'This is the reality you are reading this in: an experiment that is still running.', hold: 3.2 },
             ],
         },
@@ -711,6 +871,7 @@ export const usIndependenceScript: ExperienceScript = {
             epilogue: [
                 { text: 'The Articles limp on. Each state prints its own money and taxes its neighbors\' goods. Spain closes the Mississippi, and Congress can do nothing about it.', hold: 3.8 },
                 { text: 'The West fills up with rival claims instead of new states. Industry comes decades late, and when the question of slavery finally splits the continent, there is no Union to fight for.', hold: 3.8 },
+                { text: 'James had to wait too. Virginia’s law of 1783 freed enslaved men who had served as soldiers, but not a spy. In 1787, with a letter from Lafayette, the assembly at last bought his freedom, and he took the name James Armistead Lafayette.', hold: 4.4 },
                 { text: 'North America becomes a continent of quarrelling republics, closer to Europe than to the United States you know.', hold: 3.5 },
             ],
         },
@@ -755,6 +916,7 @@ export const usIndependenceScript: ExperienceScript = {
             epilogue: [
                 { text: 'With the army scattered and Congress broke, the states make separate peaces with Britain. The revolution ends with a whimper.', hold: 3.5 },
                 { text: 'Washington retires to Mount Vernon under a royal pardon he never accepts. The colonies are ruled as conquered provinces for a generation.', hold: 3.5 },
+                { text: 'James goes back to the farm. No assembly is left to hear his petition, and the letter that could have freed him is never written.', hold: 4.4 },
                 { text: 'America eventually gets its independence in the 1850s, by negotiation. The world gets no example of a successful revolution for seventy years.', hold: 3.5 },
             ],
         },

@@ -15,7 +15,9 @@ import { Cathedral, FountainJets, Gate, PrintShop, YardDetails } from './colonia
 import { Aftermath, CampDetails, Capture, Fleet, GroundPatch, Grove, River, SiegeWorks, Snowfall, Standard } from './colonial/field';
 import { beam, box, piece, Scenery } from './colonial/geometry';
 import { Actor, Courier, Formation } from './colonial/people';
-import { Charter, EndingFrame, MeetingRoom } from './colonial/stages';
+import { Charter, EndingFrame } from './colonial/stages';
+import { JamesCamp } from './colonial/JamesCamp';
+import { MeetingRoom } from './colonial/StateRooms';
 import { WinterCamp } from './colonial/winter';
 import { pavingTexture } from './textures';
 import type { Vec3 } from '../types';
@@ -284,6 +286,7 @@ export function YorktownField() {
     const fighting = useExperience(s => s.phase === 'battle');
     const aftermath = beat === 'surrender' || beat === 'surrender-alone' || beat === 'french-victory'
         || beat === 'yorktown-defeat' || beat === 'ending';
+    if (beat.startsWith('james-')) return <JamesCamp beat={beat} />;
     return (
         <group>
             <GroundPatch at={[0, 0.032, -38]} size={[115, 72]} color="#8a8660" />

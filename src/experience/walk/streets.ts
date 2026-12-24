@@ -107,7 +107,7 @@ export const closeness = (place: EnvironmentId) => Math.min(1, (streets[place]?.
 
 /** Scale of the player's figure in a scene, and with it how long a metre is there. */
 export const figureScale = (id: string, place: EnvironmentId) => id === 'witness' && streets[place]?.scale
-    || (place === 'mars-2150' ? 1.46 : place === 'samarkand-day' ? .74 : place === 'earth-2100' ? 1.66 : id === 'witness' ? 1.55 : 2.49);
+    || (place === 'mars-2150' ? 1.46 : place === 'samarkand-day' ? .74 : place === 'earth-2100' ? 1.66 : id === 'james' ? 1.246 : id === 'witness' ? 1.55 : 2.49);
 export const metreOf = (id: string, place: EnvironmentId) => figureScale(id, place) * 1.83;
 
 export const useStreetView = create<{ overhead: boolean }>(() => ({ overhead: false }));

@@ -46,6 +46,13 @@ HEROES = {
                      dye={'torso': ('#8a7452', dict(contrast=0)), 'thigh': '#5b4330'}, hair=dict(length=.1), bald=True,
                      face=face('us-independence/benjamin-franklin', (.52, .406), (.729, .42), (.6, .674), (.651, .543), tone='#c69273', strength=.75),
                      materials=dict(cloth='#5b4330', trim='#6f543c', linen='#f1ece0', hair='#a9a196')),
+    # Virginia, 1781: no portraits of the time are used, only dress, age and build
+    'james': dict(avatar='Business_Male_05', garment='waistcoat', shell=True, vest=.08, cravat=True, stockings='#d9d2c0', dye={'torso+arm': ('#e2dccb', dict(contrast=0)), 'thigh': '#6b5a43'}, sleeves=False,
+                  materials=dict(cloth='#7a5a38', linen='#efe8da', gold='#3a2d22')),
+    'lafayette': dict(avatar='Male_Adult_03', garment='tailcoat', shell=True, vest=.07, cuffs=True, cravat=True, hair='wig', epaulettes=True, buttons=[-.085, .085], stockings='#efe9dc', boots='#1d1815', dye={'torso': '#efe9dc', 'thigh': '#efe9dc'},
+                      materials=dict(cloth='#24375c', trim='#d6c08a', linen='#f1ece0', hair='#a8754e', gold='#d8ab4c')),
+    'cornwallis': dict(avatar='Business_Male_07', garment='tailcoat', shell=True, vest=.08, cuffs=True, cravat=True, hair='wig', bald=True, epaulettes=True, buttons=[-.09, .09], stockings='#efe9dc', boots='#1d1815', dye={'torso': '#efe9dc', 'thigh': '#efe9dc'},
+                       materials=dict(cloth='#9c2028', trim='#24315c', linen='#f6f1e6', hair='#cfc8bb', gold='#d8ab4c')),
     'jefferson': dict(avatar='Business_Male_03', garment='tailcoat', shell=True, vest=.07, cuffs=True, cravat=True, stockings='#efe8d8', buttons=[-.085, .085],
                       dye={'torso': '#c9a96a', 'thigh': '#e6dcc4'}, hair=dict(wave=.0015),
                       face=face('us-independence/thomas-jefferson', (.32, .377), (.629, .38), (.5, .729), (.543, .571), tone='#c78a6c'),
@@ -300,6 +307,8 @@ WHOLE = ('torso', 'arm', 'thigh', 'calf')
 CROWD.update({
     'colonial-woman-2': dict(CROWD['colonial-woman'], avatar='Female_Adult_11', hat=None, flare=.2, apron=False, materials=dict(cloth='#e8e2d6', sash='#cbb994')),
     'colonial-woman-3': dict(CROWD['colonial-woman'], avatar='Female_Adult_01', hat='slouch', flare=.22, materials=dict(cloth='#e8e2d6', cloth2='#e6dfcf', sash='#e6dfcf', hat='#cbb27c', gold='#6b4a3a')),
+    'colonial-free': dict(CROWD['colonial-worker'], avatar='Business_Male_05', hat=None),
+    'colonial-free-woman': dict(CROWD['colonial-woman'], avatar='Business_Female_01', hat='bonnet', flare=.22, materials=dict(cloth='#e8e2d6', cloth2='#ded5c2', sash='#ded5c2', hat='#d6c7a4', hat2='#d6c7a4')),
     'colonial-man-2': dict(CROWD['colonial-worker'], avatar='Male_Adult_14', garment='tailcoat', sleeves=True, vest=.07, cuffs=True, hat='slouch', dye={'torso': '#bfae8c', 'thigh': '#5d5140'}, materials=dict(cloth='#e8e2d6', trim='#6a5a44', hat='#2e2723', gold='#1f1a17')),
     'sansculotte-2': dict(CROWD['sansculotte'], avatar='Male_Adult_02', garment='tunic', vest=.05, hat='slouch', dye={'torso+arm': ('#d8d0bf', dict(contrast=0)), 'thigh+calf': '#6b6050', 'foot': '#3a2a1e'}, materials=dict(cloth='#e8e2d6', hat='#4a3d30', gold='#b0302b')),
     'victorian-woman-2': dict(CROWD['victorian-woman'], avatar='Female_Adult_11', hat=None, flare=.3),
@@ -337,6 +346,7 @@ CROWD.update({
 CROWD.update({
     'victorian-elder': dict(CROWD['victorian-man'], avatar='Male_Adult_03', hat=None, beard=dict(color='#c9c4ba', style='whiskers')),
     'victorian-clerk': dict(CROWD['victorian-man'], avatar='Male_Adult_07', hat=None, garment='waistcoat', vest=.08, dye={'torso+arm': ('#e4dfd2', dict(contrast=0)), 'thigh+calf': '#45413c'}),
+    'wide-awake': dict(CROWD['victorian-man'], avatar='Male_Adult_07', hat='kepi', cravat='bow', garment='frock'),
     'victorian-free': dict(CROWD['victorian-man'], avatar='Business_Male_05', hat=None),
     'guard-1793': dict(CROWD['grenadier'], hat='bicorne'),
     'bishop': dict(avatar='Male_Adult_05', garment='open-robe', hat='mitre', materials=dict(cloth='#e8e2d6', cloth2='#f4efe2', trim='#c39a48', sash='#c39a48', hat='#f2ead6')),

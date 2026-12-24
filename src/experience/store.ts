@@ -6,6 +6,7 @@ import { create } from 'zustand';
 import type {
     Beat,
     BattleOutcome,
+    CinematicBeat,
     EndingDef,
     ExperiencePhase,
     ExperienceScript,
@@ -130,6 +131,9 @@ function phaseFor(beat: Beat): ExperiencePhase {
     }
 }
 
+/** Where a cinematic leads: its first matching road, or the usual one. */
+const following = (beat: CinematicBeat, flags: string[]) => beat.byFlag?.find(([flag]) => flags.includes(flag))?.[1] ?? beat.next;
+
 export const useExperience = create<ExperienceState>((set, get) => ({
     script: null,
     phase: 'loading',
@@ -218,14 +222,14 @@ export const useExperience = create<ExperienceState>((set, get) => ({
         if (narrationIndex + 1 < beat.narration.length) {
             set({ narrationIndex: narrationIndex + 1, dispatchPending:false });
         } else {
-            get().gotoBeat(beat.next);
+            get().gotoBeat(following(beat, get().flags));
         }
     },
 
     skipCinematic: () => {
         const { script, beatId } = get();
         const beat = script?.beats[beatId];
-        if (beat?.kind === 'cinematic') get().gotoBeat(beat.next);
+        if (beat?.kind === 'cinematic') get().gotoBeat(following(beat, get().flags));
     },
 
     openHotspot: (id) => {

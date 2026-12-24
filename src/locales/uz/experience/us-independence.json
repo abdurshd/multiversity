@@ -456,6 +456,10 @@
           "speaker": "Solnoma"
         },
         "2": {
+          "text": "Taslimdan keyin Kornuollis Lafayetning huzuriga kelib, uning yonida Jeymsni koʻradi. Kornuollis soʻz berib, vataniga qaytadi. Jeyms esa xoʻjalikka qaytadi: u hamon birovning mulki.",
+          "speaker": "Solnoma"
+        },
+        "3": {
           "text": "Urush yutildi. Olti yildan soʻng tinchlik parchalanmoqda va delegatlar Filadelfiyadagi oʻsha xonaga qaytib keladi.",
           "speaker": "Solnoma"
         }
@@ -468,6 +472,10 @@
           "speaker": "Solnoma"
         },
         "1": {
+          "text": "Taslimdan keyin Kornuollis Lafayetning huzuriga kelib, uning yonida Jeymsni koʻradi. Kornuollis soʻz berib, vataniga qaytadi. Jeyms esa xoʻjalikka qaytadi: u hamon birovning mulki.",
+          "speaker": "Solnoma"
+        },
+        "2": {
           "text": "Yangi davlat hech kimdan qarzdor emas: kambagʻal, charchagan va magʻrur. 1787-yilda uning yetakchilari kim boʻlishini hal qilish uchun yana Filadelfiyada yigʻiladi.",
           "speaker": "Solnoma"
         }
@@ -510,6 +518,122 @@
           "description": "Soliq yigʻish huquqi oʻn uch shtatda qolsin. Kongress mablagʻni hamon shtatlardan soʻrashga majbur boʻladi."
         }
       }
+    },
+    "james-lafayette": {
+      "place": {
+        "title": "Lafayet qarorgohi",
+        "subtitle": "Virjiniya · 1781-yil avgust"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "1781-yil yozi, Virjiniya. Lord Kornuollis boshchiligidagi ingliz qoʻshini shtatni yondirib kelmoqda. Uni toʻxtatishi kerak boʻlgan markiz de Lafayet endi yigirma uch yoshda, askari esa juda oz."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Jeyms Uilyam Armisted xoʻjaligida qul. Egasining ruxsati bilan u bu yerga koʻngilli boʻlib keldi. Hech kim unga ozodlik vaʼda qilgani yoʻq."
+        },
+        "2": {
+          "speaker": "Markiz de Lafayet",
+          "text": "Ularning zobitlari xizmatkorni stul oʻrnida koʻradi, uning oldida hamma gapni gapiraveradi. Savat koʻtarib kiring, Jeyms, keyin stul nimalarni eshitganini menga aytib bering."
+        }
+      }
+    },
+    "james-camp": {
+      "place": {
+        "title": "Kornuollis qarorgohi",
+        "subtitle": "Yorktaun · 1781-yil sentyabr"
+      },
+      "prompt": "Siz Jeymssiz. Savatni zobitlar chodiriga olib boring va atrofga sinchiklab qarang. Keyin lord Kornuollisga javob bering.",
+      "deeds": {
+        "basket": {
+          "verb": "Olish",
+          "give": "Berish",
+          "name": "Zobitlar xizmatchisi",
+          "reply": "Makkasi yaxshi ekan. Stol yonida turing, Jeyms, qadahlar boʻsh qolmasin. Ular yarim kechagacha oʻsha xarita ustida oʻtiradi."
+        },
+        "count": {
+          "verb": "Toʻplarni sanash",
+          "name": "Toʻpchi",
+          "reply": "Umringda toʻp koʻrmaganmisan? Qarayver. Shu qirgʻoqda oʻnta toʻp bor, porox esa yarmiga yetadi."
+        }
+      },
+      "hotspots": {
+        "works": {
+          "label": "Tuproq istehkomlar",
+          "title": "Ozodlik vaʼdasi",
+          "description": "Bu yerda yer qaziyotganlarning koʻpi siznikiga oʻxshash xoʻjaliklardan qochib kelgan. Inglizlar isyonchi xoʻjayinini tashlab kelgan har kimga ozodlik vaʼda qiladi. Qarorgoh ortidagi oʻrmonda ularni chechak qirmoqda. Oziq-ovqat kamayganda esa Kornuollis kasallarni haydab chiqaradi."
+        },
+        "kettles": {
+          "label": "Qozonlar boshida",
+          "title": "Askarlar gapi",
+          "description": "Bu rotaning yarmi bezgak bilan yotibdi, qolganlari bir haftadan beri tuzlangan goʻsht va qotgan non yeydi. Bularning hammasini sizning oldingizda aytishyapti. Xizmatkor eslab qolishi mumkinligi ularning xayoliga ham kelmaydi."
+        },
+        "river": {
+          "label": "York daryosi",
+          "title": "Chuqur suv",
+          "description": "Harbiy kemalar shaharning oʻziga yetib kela oladi. Shuning uchun Kornuollis daryoni orqasiga olib, Qirollik flotini kutmoqda. Ammo uning ortidagi koʻrfaz kimda boʻlsa, qoʻshini ham oʻshaning qoʻlida."
+        },
+        "cornwallis": {
+          "label": "Lord Kornuollis",
+          "title": "Lord Kornuollis",
+          "description": "Ha, shu yerdamisan, Jeyms. Har qanday qarorgohga kirib chiqasan, hech kim seni toʻxtatmaydi. Lafayetning zobitlari ham sening oldingda menikilar kabi bemalol gaplashsa kerak. Menga shunday odam kerak, haqini oltin bilan toʻlayman."
+        }
+      }
+    },
+    "james-choice": {
+      "title": "Kornuollis chodiri · 1781-yil sentyabr",
+      "prompt": "Kornuollis Lafayetni poylab berishingiz uchun oltin taklif qilyapti. Nima deysiz?",
+      "options": {
+        "play-both": {
+          "label": "Rozi boʻlib, Lafayetga ishlash",
+          "description": "Kornuollisga yolgʻon xabar keltirib, rostini Lafayetga yetkazasiz. Fosh boʻlsangiz, dorga osiladi."
+        },
+        "slip-away": {
+          "label": "Shu kechasi qochib ketish",
+          "description": "Koʻrganlaringizni hoziroq Lafayetga yetkazasiz. Omon qolasiz, lekin ichkarida quloq solib turadigan odam boʻlmaydi."
+        }
+      }
+    },
+    "james-double": {
+      "place": {
+        "title": "Lafayet qarorgohi",
+        "subtitle": "Yorktaun yaqinida · 1781-yil sentyabr"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Jeyms oltinni oladi, lekin faqat bir tomonga xizmat qiladi. Kornuollisga umuman yoʻq polklar haqidagi gʻijimlangan buyruq tegadi. Lafayetga esa haqiqat."
+        },
+        "1": {
+          "speaker": "Jeyms",
+          "text": "Istehkomlarining chetida, daryoga yaqin joyda ikkita kichik qalʼa yakka turibdi, janob. Ichidagi askarlar kasal va holdan toygan."
+        },
+        "2": {
+          "speaker": "Solnoma",
+          "text": "U savatini koʻtarib, qayta-qayta oʻsha yerga boradi. Qamal boshlanganda toʻpchilar qayerni nishonga olishni allaqachon biladi."
+        }
+      }
+    },
+    "james-slip": {
+      "place": {
+        "title": "Lafayet qarorgohi",
+        "subtitle": "Yorktaun yaqinida · 1781-yil sentyabr"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Jeyms oy chiqmasdan yoʻlga tushadi. Tongga borib Lafayetning zobitlari Yorktaun istehkomlarini uning xotirasidan qogʻozga chizib oladi."
+        },
+        "1": {
+          "speaker": "Jeyms",
+          "text": "Nonushtada yoʻqligimni bilib qolishadi, janob. Endi u yerga qaytolmayman."
+        },
+        "2": {
+          "speaker": "Solnoma",
+          "text": "Bu yaxshi maʼlumot, lekin oxirgisi. Bu kechadan boshlab Kornuollis rejasini oʻzgartirsa ham, chodiridan hech kim xabar bermaydi."
+        }
+      }
     }
   },
   "characters": {
@@ -528,6 +652,18 @@
     "king-george": {
       "name": "Qirol Georg III",
       "role": "Buyuk Britaniya qiroli"
+    },
+    "james": {
+      "name": "Jeyms",
+      "role": "Xizmatkor va josus"
+    },
+    "lafayette": {
+      "name": "Markiz de Lafayet",
+      "role": "Yigirma uch yoshli general"
+    },
+    "cornwallis": {
+      "name": "Lord Kornuollis",
+      "role": "Virjiniyadagi ingliz qoʻshini qoʻmondoni"
     }
   },
   "title": "Dunyo ostin-ustun boʻldi",
@@ -544,6 +680,9 @@
           "text": "Amerika boyligi ortidan fransuz monarxiyasi hisob-kitoblarini toʻlaydi va General shtatlarni hech qachon chaqirmaydi. 1789-yilda Fransuz inqilobi boʻlmaydi."
         },
         "2": {
+          "text": "Jeyms ham kutishga majbur boʻldi. Virjiniyaning 1783-yilgi qonuni askar boʻlib xizmat qilgan qullarni ozod qildi, josusni esa yoʻq. 1787-yilda Lafayetning maktubidan soʻng shtat majlisi nihoyat uning ozodligini sotib oldi va u oʻziga Jeyms Armisted Lafayet degan ismni oldi."
+        },
+        "3": {
           "text": "Ikki asr oʻtib, fransuz-amerika bloki Atlantikada hukmronlik qiladi, Luiziana esa qitʼaning chekkasi emas, yuragi."
         }
       }
@@ -559,6 +698,9 @@
           "text": "Amerika urushi tufayli bankrot boʻlmagan Fransiya oʻz inqilobini bir avlodga kechiktiradi."
         },
         "2": {
+          "text": "Jeyms ham kutishga majbur boʻldi. Virjiniyaning 1783-yilgi qonuni askar boʻlib xizmat qilgan qullarni ozod qildi, josusni esa yoʻq. 1787-yilda Lafayetning maktubidan soʻng shtat majlisi nihoyat uning ozodligini sotib oldi va u oʻziga Jeyms Armisted Lafayet degan ismni oldi."
+        },
+        "3": {
           "text": "1787-yilgi Konstitutsiya baribir saqlanib qoladi: bu reallikdagi bizdagi kabi aynan bir xil chiqqan yagona ixtiro."
         }
       }
@@ -574,6 +716,9 @@
           "text": "Hisob boshqa joyda keladi. Fransiya urush xarajatlari tufayli bankrot boʻlib, 1789-yilda oʻz inqilobini boshdan kechiradi. Konstitutsiya esa qullikni himoya qiladi: bu murosa yetmish yildan soʻng fuqarolar urushiga olib keladi."
         },
         "2": {
+          "text": "Jeyms ham kutishga majbur boʻldi. Virjiniyaning 1783-yilgi qonuni askar boʻlib xizmat qilgan qullarni ozod qildi, josusni esa yoʻq. 1787-yilda Lafayetning maktubidan soʻng shtat majlisi nihoyat uning ozodligini sotib oldi va u oʻziga Jeyms Armisted Lafayet degan ismni oldi."
+        },
+        "3": {
           "text": "Siz shu satrlarni oʻqiyotgan reallik aynan shu: hamon davom etayotgan tajriba."
         }
       }
@@ -589,6 +734,9 @@
           "text": "Gʻarb yangi shtatlar oʻrniga raqobatdosh daʼvolar bilan toʻladi. Sanoat oʻnlab yillar kechikadi va qullik masalasi nihoyat qitʼani boʻlganda, kurashish uchun Ittifoq yoʻq."
         },
         "2": {
+          "text": "Jeyms ham kutishga majbur boʻldi. Virjiniyaning 1783-yilgi qonuni askar boʻlib xizmat qilgan qullarni ozod qildi, josusni esa yoʻq. 1787-yilda Lafayetning maktubidan soʻng shtat majlisi nihoyat uning ozodligini sotib oldi va u oʻziga Jeyms Armisted Lafayet degan ismni oldi."
+        },
+        "3": {
           "text": "Shimoliy Amerika janjallashuvchi respublikalar qitʼasiga aylanadi: siz bilgan Qoʻshma Shtatlardan koʻra Yevropaga yaqinroq."
         }
       }
@@ -634,6 +782,9 @@
           "text": "Vashington hech qachon qabul qilmagan qirollik avfi ostida Maunt-Vernonga chekinadi. Mustamlakalar bir avlod davomida bosib olingan viloyatlar sifatida boshqariladi."
         },
         "2": {
+          "text": "Jeyms xoʻjalikka qaytadi. Uning arizasini eshitadigan majlis qolmagan, uni ozod qilishi mumkin boʻlgan maktub esa hech qachon yozilmaydi."
+        },
+        "3": {
           "text": "Amerika oxir-oqibat mustaqillikka 1850-yillarda muzokara yoʻli bilan erishadi. Dunyo yetmish yil davomida muvaffaqiyatli inqilob namunasini koʻrmaydi."
         }
       }
@@ -673,7 +824,9 @@
       "protectorate": "Elias · Ertangi sonni kim tasdiqlaydi?",
       "go-alone": "Boʻsh hamyon · Qoʻshin maoshini olmagan.",
       "constitution": "Hisob · Kongressga doimiy daromad kerak.",
-      "confederation": "Elias · Kichik shtatlar ovozi yetmay qolishidan qoʻrqadi."
+      "confederation": "Elias · Kichik shtatlar ovozi yetmay qolishidan qoʻrqadi.",
+      "play-both": "Jeyms · Xoʻjayin ikkita, rost gapni esa faqat bittasi eshitadi.",
+      "slip-away": "Jeyms · Ketib qolgan odamni osib boʻlmaydi."
     },
     "news": {
       "dominion": "Elias mahalliy qonunlar sarlavhasiga qirolning ismini terdi.",
@@ -684,7 +837,17 @@
       "protectorate": "Chet ellik amaldor sahifalarni bosishdan oldin koʻrsatishni talab qildi.",
       "go-alone": "Elias soʻnggi taxlam qogʻozni yordam soʻrab yoziladigan murojaatlar uchun asradi.",
       "constitution": "Yangi matnning barcha nusxalari sotildi. Elias ikkinchi adadni bosishga kirishdi.",
-      "confederation": "Har bir shtat boshqa matn yubordi. Bosmaxonada ish koʻpaydi."
+      "confederation": "Har bir shtat boshqa matn yubordi. Bosmaxonada ish koʻpaydi.",
+      "play-both": "Virjiniyadan bosmaxonaga maʼlumot keldi. Kimdan ekani yozilmagan edi, Elias ham yozmadi.",
+      "slip-away": "Virjiniyadan bitta maʼlumot keldi, keyin jimlik. Elias keyingisi uchun bir ustunni boʻsh qoldirdi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Yorktaundagi oʻsha dasturxonda oʻtirgan zobitlar vinoni yillar davomida eslab yurdi. Uni kim quyganini esa hech biri ayta olmadi."
+    },
+    "1": {
+      "text": "Qamal qogʻozlari orasida York daryosi boʻyidagi toʻplarning kichik roʻyxati qoldi. Ularni kim sanagani yozilmagan edi."
     }
   }
 }
