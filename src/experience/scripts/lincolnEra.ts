@@ -116,7 +116,7 @@ function gettysburg(stance: 'hold' | 'attack', freed: boolean): BattleConfig {
             ? { ...UNION, name: 'Army of the Potomac', infantry: 105 + extra, cavalry: 15, archers: 35, attack: 1.0, defense: 1.25 }
             : { ...UNION, name: 'Army of the Potomac', infantry: 125 + extra, cavalry: 25, archers: 25, attack: 1.0, defense: 1.0 },
         enemy: hold
-            ? { ...CONFEDERATE, name: 'Pickett, Pettigrew and Trimble', infantry: 135, cavalry: 15, archers: 30, attack: 1.15, defense: 1.0 }
+            ? { ...CONFEDERATE, name: 'Pickett, Pettigrew and Trimble', infantry: 135, cavalry: 15, archers: 30, attack: 1.24, defense: 1.0 }
             : { ...CONFEDERATE, name: 'Army of Northern Virginia', infantry: 115, cavalry: 20, archers: 35, attack: 1.05, defense: 1.45 },
         onVictory: 'fords-intro',
         onDefeat: 'gettysburg-lost',
@@ -653,8 +653,8 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'antietam',
             next: 'ending',
             shots: [
-                { path: [[-17, 8.7, 14], [-19, 7.3, 11]], lookPath: [[-26, 4, -9]], duration: 5, fov: 49 },
-                { path: [[-19, 7.3, 11], [-4, 14, 33]], lookPath: [[-20, 4.3, -14]], duration: 5, fov: 52 },
+                { path: [[-22.88, 5.52, 22.56], [-20.48, 4.32, 18.24]], lookPath: [[-20.48, 2.64, -3.84]], duration: 8, fov: 46 },
+                { path: [[-15.84, 4.56, 68.24], [-20.64, 4.08, 62.96]], lookPath: [[-24.48, 2.88, 48.56]], duration: 8, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Army of the Potomac falls back toward Washington. Lee winters in Maryland, and Baltimore cheers his soldiers in the streets.', hold: 3.6 },
@@ -744,8 +744,8 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'gettysburg',
             next: 'ending',
             shots: [
-                { path: [[-12, 8.1, 63], [-12.7, 7.1, 56]], lookPath: [[-20, 4.2, 39]], duration: 5, fov: 49 },
-                { path: [[-12.7, 7.1, 56], [-34, 15, 76]], lookPath: [[-22, 4, 48]], duration: 5, fov: 49 },
+                { path: [[-14.72, 5.76, 58.08], [-19.04, 4.32, 53.76]], lookPath: [[-20.96, 2.64, 32.16]], duration: 7, fov: 47 },
+                { path: [[-44.16, 5.04, 104.72], [-37.92, 4.08, 100.88]], lookPath: [[-34.32, 2.4, 84.08]], duration: 8, fov: 47 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Union line breaks at the copse of trees. Lee\'s army marches east, toward Baltimore and Washington.', hold: 3.4 },

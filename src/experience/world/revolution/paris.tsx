@@ -7,6 +7,7 @@ import { mulberry32 } from '../parts';
 import { useExperience } from '../../store';
 import { Building } from '../Building';
 import { Model } from '../Model';
+import { BastilleFight } from './BastilleFight';
 import { Demolition } from './Demolition';
 import { BASTILLE_STONE, buildBarricade, buildBastille, buildLanterns, buildStreetGoods, RAMPART } from './bastille';
 import { buildBlocks, PARIS_METRE, STREETS, type Block as Plot } from '../europe/houses';
@@ -235,6 +236,7 @@ export function BastilleDistrict({ beat }: { beat: string }) {
             <Roofscape radius={battle ? 103 : 40} />
             <Bastille beat={beat} />
             {!battle && <RueDuPain market={['intro','explore-paris'].includes(beat)}/>}
+            {battle && <BastilleFight />}
             {!battle && <Barricade scattered={defeat || surrender} />}
             {!battle && <Model build={buildStreetGoods} scale={PARIS_METRE} position={[0, 0.02, 0]} roughness={0.85} metalness={0} grain="none" />}
             {!battle && <Model build={surrender ? fewerLanterns : lanterns} roughness={0.6} metalness={0} grain="none" both />}

@@ -794,8 +794,8 @@ export const timurScript: ExperienceScript = {
             environment: 'anatolia',
             next: 'ending',
             shots: [
-                { path: [[6, 5.8, 28], [5.2, 4.2, 21]], lookPath: [[-13, 1.5, 8], [-14, 1.3, 0]], duration: 7, fov: 58 },
-                { path: [[3.7, 6.2, 21], [4.5, 10.7, 27]], lookPath: [[-15, 1.15, 10], [-19, 2, -16]], duration: 8, fov: 59 },
+                { path: [[30.24, 5.04, 45.84], [27.6, 4.32, 41.76]], lookPath: [[20.64, 2.88, 20.4]], duration: 7, fov: 50 },
+                { path: [[-23.36, 6, 58.56], [-19.04, 4.32, 54.24]], lookPath: [[-20.48, 2.4, 32.16]], duration: 8, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'On the worst day of his sixty-eight years, the Emir watches the Grand Army break against the coalition line.', hold: 3.2 },

@@ -22,8 +22,8 @@ function valmy(variant: 'republic' | 'monarchy' | 'abroad'): BattleConfig {
             ? { ...FRENCH, name: 'Armies of the North and Centre', infantry: 110, cavalry: 20, archers: 30, attack: 1.0, defense: 1.0 }
             : { ...FRENCH, name: 'Armies of the North and Centre', color: variant === 'monarchy' ? '#466b94' : '#31569f', infantry: 125, cavalry: 20, archers: 30, attack: 1.0, defense: 1.05 },
         enemy: abroad
-            ? { ...PRUSSIAN, name: 'Prussians and Émigrés', accentColor: '#ece2c5', infantry: 130, cavalry: 35, archers: 20, attack: 1.1, defense: 1.1 }
-            : { ...PRUSSIAN, name: 'Brunswick\'s Prussians', infantry: 120, cavalry: 30, archers: 20, attack: 1.1, defense: 1.05 },
+            ? { ...PRUSSIAN, name: 'Prussians and Émigrés', accentColor: '#ece2c5', infantry: 130, cavalry: 35, archers: 20, attack: 1.11, defense: 1.1 }
+            : { ...PRUSSIAN, name: 'Brunswick\'s Prussians', infantry: 120, cavalry: 30, archers: 20, attack: 1.17, defense: 1.05 },
         onVictory: variant === 'monarchy' ? 'constitution-cinematic' : abroad ? 'terror-intro' : 'kings-trial',
         onDefeat: 'brunswick-paris',
         events: [
@@ -640,7 +640,7 @@ export const frenchRevolutionScript: ExperienceScript = {
                 objective:
                     'June 1800. The First Consul has crossed the Alps with his army, but the Austrians strike first, and they outnumber him. Lose here and his regime falls within weeks. Win, and France is his.',
                 player: { ...FRENCH, name: 'Army of the Reserve', infantry: 105, cavalry: 30, archers: 25, attack: 1.05, defense: 1.0 },
-                enemy: { side: 'enemy', name: 'Austrian Army', color: '#e9e6dc', accentColor: '#c4232f', infantry: 135, cavalry: 30, archers: 25, attack: 1.0, defense: 1.05 },
+                enemy: { side: 'enemy', name: 'Austrian Army', color: '#e9e6dc', accentColor: '#c4232f', infantry: 135, cavalry: 30, archers: 25, attack: 1.2, defense: 1.25 },
                 onVictory: 'empire-cinematic',
                 onDefeat: 'marengo-defeat',
                 events: [

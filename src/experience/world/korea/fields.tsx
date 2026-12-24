@@ -161,7 +161,6 @@ export function Evacuation({ winter = false }: { winter?: boolean }) {
 }
 
 export function RiverFront({ beat }: { beat: string }) {
-    const hold = beat === 'pusan-holds';
     const arrival = beat === 'pusan-intro';
     const slow = beat === 'slow-march';
     return <>
@@ -187,17 +186,6 @@ export function RiverFront({ beat }: { beat: string }) {
         {arrival && <>
             <PeriodFigure id="rhee" at={[2.7, 0.16, 46.8]} facing={0.54} gesture="read" />
             <People at={[-3.4, 0.16, 25]} count={24} seed={71} spread={4.4} heading={3.1} speed={0.54} />
-        </>}
-        {hold && <>
-            <People at={[-4.5, 0.6, 9]} count={13} seed={33} spread={4.3} military speed={0.6} />
-            <MovingConvoy at={[-2.6, 0.18, 19]} heading={Math.PI} phase={0.2}><FieldCar at={[0, 0, 0]} truck /></MovingConvoy>
-            <Flag position={[1.08, 0.13, -23]} kind="un" height={7.7} />
-        </>}
-        {slow && <>
-            <Lines z={-39} />
-            <People at={[3, 0.1, -39]} count={24} military seed={24} spread={5} speed={0.61} />
-            <MovingConvoy at={[-5.7, 0.18, -58]} heading={Math.PI} phase={0.2}><FieldCar at={[0, 0, 0]} truck /></MovingConvoy>
-            <DriftingSmoke at={[43, 1, -88]} height={27} phase={0.22} />
         </>}
     </>;
 }

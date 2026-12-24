@@ -7,6 +7,8 @@ export type ClipName =
     | 'cheer' | 'clap' | 'crouch' | 'sit' | 'desk'
     | 'aim' | 'fire' | 'reload' | 'march' | 'charge' | 'thrust' | 'slash' | 'draw'
     | 'ride' | 'ride-charge' | 'fall' | 'fall2' | 'kneel'
+    /** On the battlefield and on the road after it: packed by scripts/people/field_clips.py. */
+    | 'prone' | 'prone-fire' | 'blast' | 'carry' | 'trudge' | 'captive' | 'rest' | 'lie'
     /** Horses only. */
     | 'trot' | 'rear' | 'tumble';
 
@@ -60,7 +62,8 @@ export type MotionSet = 'male' | 'female' | 'horse' | 'camel' | 'donkey' | 'shee
 export function loadMotions(set: MotionSet) {
     let motions = cache.get(set);
     if (!motions) {
-        motions = new FileLoader().setResponseType('arraybuffer').loadAsync(`/people/${set}.clips`).then(data => unpack(data as ArrayBuffer));
+        const read = (file: string) => new FileLoader().setResponseType('arraybuffer').loadAsync(`/people/${file}.clips`).then(data => unpack(data as ArrayBuffer));
+        motions = set === 'male' ? Promise.all([read('male'), read('field')]).then(([a, b]) => ({ ...a, ...b })) : read(set);
         cache.set(set, motions);
         motions.catch(() => cache.delete(set));
     }

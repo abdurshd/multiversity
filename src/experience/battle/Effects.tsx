@@ -1,5 +1,5 @@
 /* What the fight does to the air and the ground: muzzle flashes, hanging powder smoke, shell bursts, dust, sparks and burning wrecks. */
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { jolt } from '../director/shake';
@@ -17,6 +17,67 @@ const SAND = new Set(['alamein', 'cuba', 'gates-of-europe', 'omaha']);
 
 const gaze = new THREE.Vector3();
 
+// ─── Craters ───────────────────────────────────────────────────────────────
+const HOLES = 72;
+const hole = new THREE.Object3D(), tone = new THREE.Color(), slope = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+
+/** The hole a shell leaves: a lip of thrown-up earth round a dark bowl, one unit across. */
+function crater() {
+    const rings: [number, number, number][] = [[0, .012, .16], [.34, .02, .2], [.56, .075, .5], [.7, .17, 1.05], [.82, .13, .95], [1, .02, .85], [1.16, -.05, .8]];
+    const at: number[] = [], paint: number[] = [], index: number[] = [], around = 18;
+    rings.forEach(([r, y, k], ring) => {
+        for (let i = 0; i < around; i++) {
+            const a = i / around * Math.PI * 2, wobble = ring > 1 ? 1 + Math.sin(a * 3 + ring) * .07 + Math.sin(a * 7 + 2) * .05 : 1;
+            at.push(Math.sin(a) * r * wobble, y * (ring > 2 && ring < 5 ? .7 + .5 * Math.abs(Math.sin(a * 2.5 + 1)) : 1), Math.cos(a) * r * wobble);
+            paint.push(k, k, k);
+            if (ring) { const n = (ring - 1) * around, m = ring * around, j = (i + 1) % around; index.push(n + i, m + i, m + j, n + i, m + j, n + j); }
+        }
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(paint, 3));
+    g.setIndex(index);
+    g.computeVertexNormals();
+    return g;
+}
+
+/** Holes from the shelling before the attack, and a new one wherever a shell lands. */
+function Craters({ sim, elevation, earth, paved }: { sim: BattleState; elevation: (x: number, z: number) => number; earth: THREE.Color; paved: boolean }) {
+    const mesh = useRef<THREE.InstancedMesh>(null), next = useRef(0);
+    const shape = useMemo(crater, []);
+    useEffect(() => () => shape.dispose(), [shape]);
+    const dig = (x: number, z: number, size: number) => {
+        const m = mesh.current;
+        if (!m) return;
+        const y = elevation(x, z), step = 1.2;
+        slope.set(elevation(x - step, z) - elevation(x + step, z), step * 2, elevation(x, z - step) - elevation(x, z + step)).normalize();
+        hole.position.set(x, y + .015, z);
+        hole.quaternion.setFromUnitVectors(UP, slope);
+        hole.scale.set(size, size * (paved ? .5 : 1), size);
+        hole.updateMatrix();
+        const n = next.current++ % HOLES;
+        m.setMatrixAt(n, hole.matrix);
+        m.setColorAt(n, tone.copy(earth).multiplyScalar(.85 + (n * 7 % 5) * .06));
+        m.count = Math.min(HOLES, next.current);
+        m.instanceMatrix.needsUpdate = true;
+        if (m.instanceColor) m.instanceColor.needsUpdate = true;
+    };
+    useLayoutEffect(() => {
+        next.current = 0;
+        if (paved || !isModernEra(sim.config) || !sim.deployment) return;
+        const { player, enemy } = sim.deployment;
+        for (let i = 0; i < 30; i++) {
+            const f = .14 + .72 * ((i * .618) % 1), side = ((i * .7549 + .3) % 1 - .5) * 104;
+            dig(player.at[0] * f + enemy.at[0] * (1 - f) + side, player.at[1] * f + enemy.at[1] * (1 - f), 2 + (i * 5 % 7) * .32);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [sim]);
+    useFrame(() => { for (const im of sim.impacts) if (im.big && !im.dug) { im.dug = true; dig(im.x, im.z, 2.1 + ((im.x * 13.7 + im.z * 7.1) % 1 + 1) % 1 * 1.5); } });
+    return <instancedMesh ref={mesh} args={[shape, undefined, HOLES]} count={0} frustumCulled={false} receiveShadow>
+        <meshStandardMaterial vertexColors roughness={1} userData={{ grain: 'ground' }} />
+    </instancedMesh>;
+}
+
 /** Small repeatable scatter, so that no random numbers are drawn from the battle's own sequence. */
 let roll = 7;
 const r = () => { roll = (roll * 16807) % 2147483647; return roll / 2147483647; };
@@ -28,7 +89,7 @@ export function Effects({ sim, compact, reduced, elevation }: {
     const { config } = sim;
     const firearms = usesFirearms(config), modern = isModernEra(config), armour = config.era === 'ww2';
     const pools = useMemo(() => ({
-        smoke: new Pool(compact ? 260 : Math.min(1000, 420 + sim.units.length * 3), 'smoke'), glow: new Pool(compact ? 60 : 220, 'glow'), clods: new Pool(compact ? 60 : 320, 'clod'),
+        smoke: new Pool(compact ? 260 : Math.min(1400, 620 + sim.units.length * 3), 'smoke'), glow: new Pool(compact ? 60 : 220, 'glow'), clods: new Pool(compact ? 60 : 460, 'clod'),
     }), [compact, sim]);
     useEffect(() => () => { pools.smoke.dispose(); pools.glow.dispose(); pools.clods.dispose(); }, [pools]);
     const soil = useMemo(() => {
@@ -91,11 +152,11 @@ export function Effects({ sim, compact, reduced, elevation }: {
                 smoke.add({ x: im.x, y: y + .5, z: im.z, vx: Math.cos(a) * 9 * burst, vy: .8 + r(), vz: Math.sin(a) * 9 * burst, life: 2.4 + r() * 2, from: 1.6, to: 6 * burst, opacity: .5, color: soil.dust, drag: 2.2 });
             }
             if (firearms) for (let i = 0; i < 3; i++) smoke.add({
-                x: im.x + spread(2), y: y + 3 + i * 2, z: im.z + spread(2), vy: 1.6, life: 8 + r() * 6, from: 4, to: 12 + r() * 6, opacity: .42, color: powder.grey, drag: .5,
+                x: im.x + spread(2), y: y + 3 + i * 2, z: im.z + spread(2), vy: 1.6, life: 15 + r() * 9, from: 4, to: 15 + r() * 8, opacity: .4, color: i ? powder.grey : powder.black, drag: .5,
             }, .15);
-            for (let i = 0; i < 13; i++) clods.add({
+            for (let i = 0; i < 20; i++) clods.add({
                 x: im.x, y: y + .12, z: im.z, vx: spread(13) * burst, vy: (9 + r() * 15) * burst, vz: spread(13) * burst,
-                life: 9 + r() * 6, from: .35 + r() * .55, to: .35 + r() * .5, opacity: 1, color: soil.clod, drag: .28, fall: 23,
+                life: 14 + r() * 9, from: .28 + r() * .62, to: .28 + r() * .55, opacity: 1, color: soil.clod, drag: .28, fall: 23,
             });
         }
 
@@ -106,7 +167,7 @@ export function Effects({ sim, compact, reduced, elevation }: {
             if (!modern) continue;
             const y = elevation(sm.x, sm.z) + 1.35 * FIELD_METRE, x = sm.x + sm.dx * 1.6, z = sm.z + sm.dz * 1.6;
             smoke.add({ x, y, z, vx: sm.dx * 5, vy: .3, vz: sm.dz * 5, life: .9, from: .5, to: 1.6, opacity: .4, color: powder.grey, drag: 3.2 });
-            if (r() < .3) smoke.add({ x: x + sm.dx * 2.6, y: y + .3, z: z + sm.dz * 2.6, vx: sm.dx * 1.4 + spread(.5), vy: .35 + r() * .4, vz: sm.dz * 1.4 + spread(.5), life: 4, from: 1.6, to: 4.5, opacity: .16, color: powder.grey, drag: .7 }, .2);
+            if (r() < .3) smoke.add({ x: x + sm.dx * 2.6, y: y + .3, z: z + sm.dz * 2.6, vx: sm.dx * 1.4 + spread(.5), vy: .35 + r() * .4, vz: sm.dz * 1.4 + spread(.5), life: 8, from: 1.6, to: 7, opacity: .16, color: powder.grey, drag: .7 }, .2);
         }
 
         const step = now - before;
@@ -144,7 +205,7 @@ export function Effects({ sim, compact, reduced, elevation }: {
                     glow.add({ ...at, vx: sin * 7, vz: cos * 7, life: .13, from: 1.1, to: 3, opacity: 1, color: FLASH });
                     glow.add({ ...at, life: .07, from: .7, to: 1.5, opacity: 1, color: CORE });
                     smoke.add({ ...at, vx: sin * 13, vy: .2, vz: cos * 13, life: 1.5, from: .5, to: 3.8, opacity: .7, color: powder.white, drag: 3.4 });
-                    if (r() < .8) smoke.add({ x: at.x + sin * 4, y: up + .2, z: at.z + cos * 4, vx: sin * 1.2 + spread(.4), vy: .22 + r() * .3, vz: cos * 1.2 + spread(.4), life: 8 + r() * 7, from: 2.4, to: 9 + r() * 5, opacity: .3, color: powder.white, drag: .6 }, .15);
+                    if (r() < .8) smoke.add({ x: at.x + sin * 4, y: up + .2, z: at.z + cos * 4, vx: sin * 1.2 + spread(.4), vy: .22 + r() * .3, vz: cos * 1.2 + spread(.4), life: 13 + r() * 9, from: 2.4, to: 11 + r() * 6, opacity: .27, color: powder.white, drag: .6 }, .15);
                     ranks[pair]++;
                     volley++; vx += at.x; vz += at.z;
                     const away = Math.hypot(at.x - eye.x, at.y - eye.y, at.z - eye.z);
@@ -200,6 +261,7 @@ export function Effects({ sim, compact, reduced, elevation }: {
     });
 
     return <group>
+        {firearms && <Craters sim={sim} elevation={elevation} earth={soil.earth} paved={STREET.has(config.id)} />}
         <primitive object={pools.clods.mesh} dispose={null} />
         <primitive object={pools.smoke.mesh} dispose={null} />
         <primitive object={pools.glow.mesh} dispose={null} />

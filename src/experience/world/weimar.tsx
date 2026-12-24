@@ -31,6 +31,7 @@ import { DispatchTable, PeriodFigure } from './greatwar/people';
 import { buildSaloon } from './coldwar/machines';
 import { Truck } from './coldwar/props';
 import { buildBendler } from './europe/bendler';
+import { BendlerCourt } from './europe/BendlerCourt';
 import { groundNoise, pavingTexture } from './textures';
 import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage } from './modern/kit';
 
@@ -446,6 +447,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
                 <Surface at={[0, 0.05, 40]} size={[20, 48]} kind="setts" tile={6} />
                 <Bendlerblock />
                 <Lamps points={lamps} height={8} />
+                {id === 'bendler-battle' && <BendlerCourt />}
                 {id !== 'bendler-battle' && id !== 'war-years' && <Crowd spots={[{ at: [-12, 0, -40], count: 14, spread: 10, facing: 0 }, { at: [14, 0, -36], count: 14, spread: 10, facing: 0 }]}
                     palette={victory ? ['#666b55', '#5d6150', '#707560'] : ['#34383b', '#2d3133', '#3f4346']} seed={63} troops />}
                 {victory && <Flag position={[0, 26, -72]} kind="weimar" height={9} size={1.5} />}

@@ -36,6 +36,7 @@ import { townsfolk } from '../people/casting';
 import { Painting } from './modern/Painting';
 import { b, Column, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage } from './modern/kit';
 import { BriefingBoard, Freighter, MissileLauncher, Palms, Sedan, Skymaster, Submarine, Truck } from './coldwar/props';
+import { Aftermath } from './aftermath/Aftermath';
 
 const sovietGreen = '#56603e';
 
@@ -290,11 +291,12 @@ function WallNight() {
 export function Berlin1948() {
     const { id, ending } = useStage();
     if (id === 'wall-falls' || ending === 'wall-falls') return <WallNight />;
-    if (id === 'convoy-battle' || id === 'convoy-through') return <Autobahn through={id === 'convoy-through'} />;
+    if (id === 'convoy-battle' || id === 'convoy-through') return <><Autobahn through={id === 'convoy-through'} />{id === 'convoy-through' && <Aftermath />}</>;
     const soviet = id === 'berlin-lost' || (ending?.startsWith('soviet-victory') ?? false);
     return (
         <group>
             <Airfield soviet={soviet} busy={id === 'airlift' || id === 'intro'} />
+            {id === 'berlin-lost' && <Aftermath />}
             <hemisphereLight args={['#e2e6ea', '#5e5c52', 0.22]} />
         </group>
     );
@@ -487,6 +489,7 @@ export function Cuba1962() {
             {!battle && !exchange && <Crowd spots={[{ at: [-15, 0, -47], count: 7, spread: 9, facing: Math.PI }, { at: [23, 0, -61], count: 7, spread: 9, facing: Math.PI }, { at: [-38, 0, -34], count: 4, spread: 6, facing: 2 }]} palette={['#8c7a58', '#6f7a63', '#a08a6a', '#5f6745']} kinds={LAUNCH_CREW} seed={72} />}
             {!battle && <Flag position={[14, 0, -16]} kind="cuba" height={13} size={1.4} />}
             {!battle && !exchange && <Crowd spots={[{ at: [-6, 0, -30], count: 16, spread: 12, facing: 0 }]} palette={['#6c7148', '#5f6745', '#7a7a54']} seed={71} />}
+            {id === 'invasion-fails' && <Aftermath />}
             {beaten && <>
                 <TankProp position={[-18, 0, 44]} rotation={0.4} wrecked />
                 <TankProp position={[22, 0, 50]} rotation={-0.8} wrecked />

@@ -36,6 +36,12 @@ export interface Unit {
     /** Has followed the commander in person, and whether it was told to hold its ground before that. */
     led?: boolean;
     stands?: boolean;
+    /** The dozen men he rushes and takes cover with, from 1914 onward. */
+    squad?: number;
+    /** Flat on the ground between two rushes. */
+    down?: boolean;
+    /** Until when he stands behind men who are already firing, ready to step up. */
+    support?: number;
 }
 
 /** The commander himself, while the player leads from among his men. */
@@ -62,8 +68,9 @@ export interface Projectile {
 
 export interface Impact {
     x: number; z: number; t: number; big: boolean;
-    /** Already drawn. */
+    /** Already drawn, and its hole dug. */
     seen?: boolean;
+    dug?: boolean;
 }
 
 /** Left wing, centre, right wing, horse on the left (or the tanks), horse on the right. */
@@ -161,6 +168,42 @@ function rnd() {
     return seedCounter / 2147483647;
 }
 
+/** How a squad lies on the ground: a loose arrowhead, [to the side, behind]. */
+const WEDGE: [number, number][] = [[0, 0], [-4.4, 3.4], [4.6, 2.8], [-1.2, 7], [5.6, 7.8], [-6.6, 7.6]];
+/** Where a file stands in its army, [to the side, behind], and the wing it belongs to. */
+function place(n: number, type: UnitType, width: number, modern: boolean, armour: boolean, musket: boolean): { side: number; back: number; wing: number; squad?: number } {
+    const third = (x: number) => Math.abs(x) < width / 6 ? 0 : Math.sign(x);
+    if (modern && type === 'infantry') {
+        // nobody bunches after 1914: squads with air between them, one wave behind the other
+        const squad = Math.floor(n / WEDGE.length), abreast = Math.max(2, Math.round(width / 15.5)), wave = Math.floor(squad / abreast), col = squad % abreast;
+        const mid = (col % 2 ? -(col + 1) / 2 : col / 2) + (abreast % 2 ? 0 : .5), step = width / abreast, [x, z] = WEDGE[n % WEDGE.length];
+        const side = mid * step + (wave % 2 ? step * .32 : -step * .1) * (abreast > 2 ? 1 : .4) + x * Math.min(1, step / 15.5);
+        return { side, back: wave * 11.5 + (col % 2 ? 4.5 : 0) + z, wing: third(mid * step), squad };
+    }
+    if (modern && type === 'archer') {
+        // machine guns between the squads, some well forward
+        const abreast = Math.max(3, Math.round(width / 8)), col = n % abreast, mid = (col % 2 ? -(col + 1) / 2 : col / 2) + (abreast % 2 ? 0 : .5), row = Math.floor(n / abreast);
+        return { side: mid * width / abreast + 3.4, back: 6 + row * 11.5 + (col % 3) * 2.6, wing: 0 };
+    }
+    if (type === 'cavalry' && !armour) {
+        const abreast = Math.max(2, Math.floor(width / 3.9)), col = n % abreast, lane = col % 2 ? -(col + 1) / 2 : col / 2;
+        return { side: Math.sign(lane || 1) * (width / 2 + 5 + Math.abs(lane % 3) * 3.4), back: Math.floor(Math.abs(lane) / 3) * 5 + Math.floor(n / abreast) * 17, wing: lane < 0 ? -1 : 1 };
+    }
+    if (type === 'cavalry') {
+        const abreast = Math.max(2, Math.floor(width / 9)), col = n % abreast, mid = (col % 2 ? -(col + 1) / 2 : col / 2) + (abreast % 2 ? 0 : .5);
+        return { side: mid * width / abreast + 4, back: 9 + Math.floor(n / abreast) * 12 + (col % 2 ? 4 : 0), wing: 0 };
+    }
+    // battalions of a line army: files elbow to elbow, lanes between the companies for the guns and the colours
+    const files = musket ? 6 : 5, step = musket ? 3.1 : 2.9, lane = musket ? 5 : 6.5, block = files * step + lane;
+    const blocks = Math.max(2, Math.round(width / block)), abreast = blocks * files, col = n % abreast, row = Math.floor(n / abreast);
+    // the middle company fills first, so that a thin last rank still stands behind the centre
+    const which = Math.floor(col / files), turn = (which % 2 ? -(which + 1) / 2 : which / 2) + (blocks % 2 ? 0 : .5), side = turn * block + (col % files - (files - 1) / 2) * step;
+    const wing = third(turn * block);
+    if (type === 'archer') return { side, back: musket ? 26 + row * 3 : 21 + row * 3.4, wing };
+    // two ranks to a line, and a second line and a reserve well behind the first
+    return { side, back: musket ? Math.floor(row / 2) * 11 + (row % 2) * 3 : row * 3.1 + Math.floor(row / 3) * 5, wing };
+}
+
 function spawnArmy(
     units: Unit[], side: BattleSide, type: UnitType, count: number, attack: number, defense: number, musket = false, modern = false, armour = false,
     deployment?: BattleDeployment,
@@ -171,29 +214,16 @@ function spawnArmy(
     const heading = deployment ? formationHeading(deployment, side) : side === 'player' ? Math.PI : 0;
     const forwardX = Math.sin(heading);
     const forwardZ = Math.cos(heading);
-    const rowOffset = type === 'archer' ? 19 : type === 'cavalry' ? 6 : 0;
-    const specialist = type === 'cavalry' || (modern && type === 'archer');
-    const spacing = type === 'cavalry' && armour ? 5.2 : specialist ? 3.9 : 3.2;
-    const perRow = Math.max(2, Math.floor((anchor?.width ?? 70) / spacing));
+    const width = anchor?.width ?? 70;
     const start = units.filter((u) => u.side === side && u.type === type).length;
     for (let i = 0; i < count; i++) {
-        const n = start + i;
-        const row = Math.floor(n / perRow);
-        const col = n % perRow;
-        // Fill the center out so reinforcements can extend a partial rank.
-        const lane = col % 2 === 0 ? col / 2 : -(col + 1) / 2;
+        const { side: aside, back, wing, squad } = place(start + i, type, width, modern, armour, musket);
         const s = statsFor(type, musket, modern, armour);
-        // Separate companies and stagger their fronts. The central files
-        // keep their cadence through a wheel, with some drift on the wings.
-        const wing = Math.abs(lane) >= perRow / 6 ? Math.sign(lane) : 0;
-        const mounted = type === 'cavalry' && !armour;
-        const lateral = mounted ? Math.sign(lane || 1) * ((anchor?.width ?? 70) / 2 + 5 + Math.abs(lane % 3) * 3.4)
-            : lane * spacing + wing * (modern ? 6 : 4) + (rnd() - .5) * (modern ? .94 : .22);
-        const depth = mounted ? Math.floor(Math.abs(lane) / 3) * 5 + row * 17 :
-            rowOffset + row * (armour && type === 'cavalry' ? 9.4 : specialist ? spacing : 3) + Math.abs(wing) * (modern ? 6 : 3) + wing * lane * .22;
+        const mounted = type === 'cavalry' && !armour, loose = modern && type !== 'cavalry';
+        const lateral = aside + (rnd() - .5) * (loose ? 2.2 : .22), depth = back;
         const bluff = deployment?.objective.terrain === 'beach' && anchor?.hold && side === 'enemy';
         const x = baseX + (bluff ? wing * 14 : 0) + (anchor ? lateral * forwardZ - depth * forwardX : lateral);
-        const z = baseZ + (bluff ? 7 * Math.cos(x * .095) : 0) + (anchor ? -lateral * forwardX - depth * forwardZ : sign * depth) + (rnd() - 0.5) * (modern ? 1.2 : .25);
+        const z = baseZ + (bluff ? 7 * Math.cos(x * .095) : 0) + (anchor ? -lateral * forwardX - depth * forwardZ : sign * depth) + (rnd() - 0.5) * (loose ? 2.4 : .25);
         units.push({
             side,
             type,
@@ -203,10 +233,11 @@ function spawnArmy(
             maxHp: s.hp * defense,
             dmg: s.dmg * attack,
             range: s.range,
-            speed: s.speed * (specialist ? .92 + rnd() * .16 : .99 + rnd() * .02 + wing * .025),
+            speed: s.speed * (type === 'cavalry' || loose ? .94 + rnd() * .12 : .995 + rnd() * .01),
             state: anchor?.hold ? 'hold' : 'advance',
             heading,
-            lane: (lane + wing * .9) * 2 / perRow,
+            lane: aside * 2 / width,
+            squad,
             waypoint: anchor?.route?.length ? 0 : undefined,
             post: anchor?.hold ? { x, z } : undefined,
             stands: !!anchor?.hold,
@@ -216,7 +247,7 @@ function spawnArmy(
             deadT: 0,
             bobPhase: rnd() * Math.PI * 2,
             lastHit: -Infinity,
-            company: type === 'archer' ? -1 : mounted ? lane < 0 ? 3 : 4 : type === 'cavalry' ? 3 : wing + 1,
+            company: type === 'archer' ? -1 : mounted ? wing < 0 ? 3 : 4 : type === 'cavalry' ? 3 : wing + 1,
         });
     }
 }
@@ -285,7 +316,7 @@ export function commandCompany(state: BattleState, company: number, x: number, z
     if (!count) return false;
     const men = state.units.filter((u) => u.side === 'player' && u.company === company && u.state !== 'dead' && u.state !== 'rout');
     const reach = Math.max(...men.map((u) => Math.hypot(u.x - cx, u.z - cz)), 1);
-    const close = Math.min(1, (company === 3 && state.config.era === 'ww2' ? 13 : 10) / reach);
+    const close = Math.min(1, (isModernEra(state.config) ? 19 : 14) / reach);
     for (const u of men) {
         u.order = { x: x + (u.x - cx) * close, z: z + (u.z - cz) * close, hold: u.led ? !!u.stands : !!u.post || !!u.order?.hold };
         u.led = false;
@@ -348,7 +379,7 @@ function closeUp(state: BattleState, l: Leader) {
     if (!count) { l.follow = -1; return; }
     l.ledAt = { x: l.x, z: l.z };
     const men = state.units.filter(u => u.side === 'player' && u.company === l.follow && u.state !== 'dead' && u.state !== 'rout');
-    const reach = Math.max(...men.map(u => Math.hypot(u.x - cx, u.z - cz)), 1), close = Math.min(1, 9 / reach);
+    const reach = Math.max(...men.map(u => Math.hypot(u.x - cx, u.z - cz)), 1), close = Math.min(1, (isModernEra(state.config) ? 15 : 11) / reach);
     const back = l.mounted ? 9 : 7, x = l.x - Math.sin(l.heading) * back, z = l.z - Math.cos(l.heading) * back;
     for (const u of men) {
         u.order = { x: x + (u.x - cx) * close, z: z + (u.z - cz) * close, hold: true };
@@ -531,6 +562,48 @@ export function dueEvent(state: BattleState): TacticalEvent | null {
     return null;
 }
 
+/** Seconds of one rush and the rest after it, and how many of them are spent running. */
+const BOUND = 4.4, RUSH = 2.5;
+/** Room a file, a gun team, a horse or a tank wants around itself. */
+function roomFor(u: Unit, modern: boolean, armour: boolean) {
+    if (u.type === 'cavalry') return armour ? 9 : 3.6;
+    return modern ? 5 : 2.9;
+}
+
+/** Men of one side do not run into a heap: whoever comes too close gives way, and a second line keeps its distance. */
+function keepApart(state: BattleState, dt: number) {
+    const modern = isModernEra(state.config), armour = state.config.era === 'ww2', lines = usesFirearms(state.config) && !modern;
+    const cell = 10, grid = new Map<number, Unit[]>(), forms = state.deployment;
+    const gaps = { player: 99, enemy: 99 };
+    for (const u of state.units) {
+        if (u.state === 'dead' || u.state === 'rout') continue;
+        const key = Math.floor(u.x / cell) * 4096 + Math.floor(u.z / cell), list = grid.get(key);
+        if (list) list.push(u); else grid.set(key, [u]);
+    }
+    for (const u of state.units) {
+        if (u.state === 'dead' || u.state === 'rout') continue;
+        // a bridge or a breach squeezes them together
+        const spread = u.waypoint === undefined ? gaps[u.side] : forms?.[u.side].route?.[u.waypoint]?.spread ?? 99;
+        const room = Math.min(roomFor(u, modern, armour), Math.max(1.5, spread * .3));
+        const cx = Math.floor(u.x / cell), cz = Math.floor(u.z / cell), sin = Math.sin(u.heading), cos = Math.cos(u.heading);
+        const firm = u.state === 'hold' && u.post ? 0 : u.state === 'fight' ? .35 : 1;
+        let px = 0, pz = 0;
+        for (let gx = cx - 1; gx <= cx + 1; gx++) for (let gz = cz - 1; gz <= cz + 1; gz++) for (const v of grid.get(gx * 4096 + gz) ?? []) {
+            if (v === u || v.side !== u.side) continue;
+            const dx = u.x - v.x, dz = u.z - v.z, gap = Math.hypot(dx, dz);
+            if (gap < room && gap > .001) { const push = (room - gap) / gap; px += dx * push; pz += dz * push; }
+            if (lines && v.state === 'fight' && u.type === 'infantry' && v.type === 'infantry') {
+                const ahead = -(dx * sin + dz * cos), beside = Math.abs(dx * cos - dz * sin);
+                if (ahead > 2.6 && ahead < 8.5 && beside < 1.7) u.support = state.time + .5;
+            }
+        }
+        const far = Math.hypot(px, pz), most = u.speed * (firm < 1 ? .3 : .62) * dt;
+        if (!far || !firm) continue;
+        const k = Math.min(most, far * 1.6 * dt * firm) / far;
+        u.x += px * k; u.z += pz * k;
+    }
+}
+
 export function tick(state: BattleState, dt: number) {
     state.time += dt;
     const units = state.units;
@@ -560,6 +633,8 @@ export function tick(state: BattleState, dt: number) {
     if (near && !state.outcome) command(state, near, dt);
     const heartened = (u: Unit) => !!near && u.side === 'player' && (u.x - near.x) ** 2 + (u.z - near.z) ** 2 < PRESENCE ** 2;
 
+    keepApart(state, dt);
+
     // retarget at staggered intervals, fight, move
     for (let i = 0; i < units.length; i++) {
         const u = units[i];
@@ -573,6 +648,7 @@ export function tick(state: BattleState, dt: number) {
             continue;
         }
         u.cooldown -= dt;
+        u.down = false;
 
         // men on the march look again for the nearest enemy, not the one they left behind
         if (u.order && (state.time + u.bobPhase) % 0.5 < dt) u.target = -1;
@@ -672,7 +748,15 @@ export function tick(state: BattleState, dt: number) {
             moveToward(u, post.x, post.z, u.speed * dt, false);
         } else {
             u.state = 'advance';
-            const boost = surge ? (u.type === 'cavalry' ? 2 : 1.6) : 1;
+            let boost = surge ? (u.type === 'cavalry' ? 2 : 1.6) : 1;
+            if (!surge && u.squad !== undefined && !post && dist < 74 && (waypoint?.spread ?? 99) > 12) {
+                // one squad runs while the next lies down and covers it
+                const beat = (state.time + u.squad * 1.63 + (u.side === 'player' ? 0 : 1.1) + (u.bobPhase % 1) * .3) % BOUND;
+                if (beat > RUSH) { u.down = true; u.heading += Math.atan2(Math.sin(Math.atan2(dx, dz) - u.heading), Math.cos(Math.atan2(dx, dz) - u.heading)) * .1; continue; }
+                boost = BOUND / RUSH;
+            }
+            // the second line waits behind the men who fire
+            if (!surge && !u.order && (waypoint?.spread ?? 99) > 20 && (u.support ?? 0) > state.time) { u.state = 'hold'; continue; }
             const step = u.speed * boost * dt;
             if (!waypoint && !surge && !post && u.type === 'infantry' && forms && dist > range + 12) {
                 const advance = formationHeading(forms, u.side);
@@ -691,7 +775,10 @@ export function tick(state: BattleState, dt: number) {
                 const offset = Math.min(2.4, dist);
                 moveToward(u, post.x + dx / dist * offset, post.z + dz / dist * offset, step);
             } else {
-                moveToward(u, t.x, t.z, step);
+                // a line goes straight to its front, and only turns on an enemy at its side
+                const face = musket && !modern && u.type === 'infantry' && forms ? formationHeading(forms, u.side) : 0, ahead = face ? dx * Math.sin(face) + dz * Math.cos(face) : 0;
+                if (ahead > dist * .62) moveToward(u, u.x + Math.sin(face) * ahead, u.z + Math.cos(face) * ahead, step);
+                else moveToward(u, t.x, t.z, step);
             }
         }
     }

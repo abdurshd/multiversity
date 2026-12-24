@@ -519,8 +519,8 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'philadelphia-winter',
             next: 'ending',
             shots: [
-                { path: [[4.1, 6.9, -24], [2.2, 5.4, -30]], lookPath: [[0, 3.5, -46]], duration: 7.5, fov: 47 },
-                { path: [[2.2, 5.4, -30], [-7.7, 6.3, -27]], lookPath: [[-0.5, 3.5, -47]], duration: 7.7, fov: 46 },
+                { path: [[3.84, 4.8, -24.24], [0.96, 3.96, -29.52]], lookPath: [[0, 2.76, -44.88]], duration: 7.5, fov: 48 },
+                { path: [[3.36, 5.04, 16.24], [0.48, 4.2, 12.88]], lookPath: [[-0.24, 2.28, -6.8]], duration: 7.7, fov: 47 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The assault breaks in the snow. British dragoons ride down the retreat, and by nightfall George Washington is a prisoner of the Crown.', hold: 3.5 },
@@ -754,8 +754,8 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'yorktown',
             next: 'ending',
             shots: [
-                { path: [[2.5, 6.75, 6], [-1.2, 5.35, -1.25]], lookPath: [[0, 3.2, -14]], duration: 8, fov: 47 },
-                { path: [[-1.2, 5.35, -1.25], [-4.5, 7.7, 4.5]], lookPath: [[-0.5, 3.6, -15.5]], duration: 8, fov: 48 },
+                { path: [[3.36, 5.04, 3.28], [0.72, 3.96, -2.96]], lookPath: [[0, 2.76, -16.4]], duration: 8, fov: 46 },
+                { path: [[-3.76, 4.56, 44.76], [1.04, 3.84, 50.4]], lookPath: [[1.04, 2.4, 32.64]], duration: 8, fov: 47 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Cornwallis surrenders his sword to a French general. The white banners of the Bourbon kings fly over Yorktown, above the Stars and Stripes.', hold: 3.5 },
@@ -769,8 +769,8 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'yorktown',
             next: 'ending',
             shots: [
-                { path: [[6.9, 6.5, 9], [1.7, 5.45, 3]], lookPath: [[0, 3.4, -12]], duration: 8, fov: 46 },
-                { path: [[1.7, 5.45, 3], [-5, 8, 6]], lookPath: [[0, 3.4, -13]], duration: 8, fov: 48 },
+                { path: [[2.4, 5.76, 7.6], [-1.92, 4.32, 2.32]], lookPath: [[-2.4, 2.64, -18.8]], duration: 8, fov: 48 },
+                { path: [[8.72, 4.8, 53.76], [4.16, 4.08, 49.92]], lookPath: [[3.44, 2.4, 33.12]], duration: 8, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The redoubts hold. Cornwallis breaks out, the siege collapses, and the army that was supposed to end the war is scattered across Virginia.', hold: 3.5 },

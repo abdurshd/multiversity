@@ -32,6 +32,7 @@ import { ASHLAR, buildCapitol, buildHomesteads, buildLincolnHome, buildStatehous
 import { Model } from './Model';
 import { UnionLine } from './civilwar/UnionLine';
 import { buildBarrel, buildCarriage } from '../battle/machines';
+import { Aftermath } from './aftermath/Aftermath';
 
 const UNION_BLUE = '#2b3f73';
 const CSA_GREY = '#8c8f92';
@@ -690,13 +691,13 @@ function StoneBridge({ position, rotation = 0 }: { position: [number, number, nu
 
 export function AntietamField() {
     const id = useLincolnScene();
-    const lost = id === 'antietam-lost' || id === 'confederacy-antietam';
     const roof = useMemo(() => gableGeometry(11, 3, 15), []);
     return (
         <group>
             <Mood top="#5a86b0" horizon="#dccfb0" />
             <FieldSurface antietam />
-            {lost && <>
+            {id === 'antietam-lost' && <Aftermath />}
+            {id === 'confederacy-antietam' && <>
                 <PeriodFigure person="lee" position={[-28, 0, -8]} facing={0.58} />
                 <MarchingRanks position={[-16, 0, -24]} angle={0.75} retreat columns={8} rows={3} />
                 <MarchingRanks position={[-42, 0, -32]} angle={-0.71} retreat columns={6} rows={4} />
@@ -804,7 +805,7 @@ export function GettysburgField() {
                 </group>}
                 <MarchingRanks position={[0, 0, -78]} columns={12} rows={4} angle={Math.PI} confederate />
             </>}
-            {lost && <>
+            {id === 'gettysburg-lost' ? <Aftermath /> : lost && <>
                 <PeriodFigure person="lee" position={[-21, 0, 39]} facing={0.47} />
                 <MarchingRanks position={[-12, 0, 28]} columns={9} rows={4} angle={0.88} retreat />
                 <MarchingRanks position={[-36, 0, 24]} columns={6} rows={3} angle={-0.65} retreat />

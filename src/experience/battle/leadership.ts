@@ -15,15 +15,16 @@ interface Commander {
 /** Riders where generals rode. Where history has several names, an officer without one. */
 const COMMANDERS: Record<string, Commander> = {
     'china-campaign': { model: 'timur', horse: 'horse-dark' }, 'steppe-revolt': { model: 'timur', horse: 'horse-dark' }, 'gates-of-europe': { model: 'timur', horse: 'horse-dark' },
-    bastille: { model: 'c-guard-1793', tint: '#40568e' },
+    bastille: { model: 'c-officer-1825', tint: '#40568e' },
     valmy: { model: 'c-officer-1825', horse: 'horse-light', tint: '#3d5088' }, marengo: { model: 'napoleon', horse: 'horse-grey' },
     'philadelphia-raid': { model: 'washington', horse: 'horse-grey' }, yorktown: { model: 'washington', horse: 'horse-light' },
     antietam: { model: 'c-civilwar-rider', horse: 'horse-dark', tint: '#4a5a86' }, gettysburg: { model: 'c-civilwar-rider', horse: 'horse', tint: '#4a5a86' },
     marne: { model: 'c-officer-1914', horse: 'horse', tint: '#8b9282' }, kaiserschlacht: { model: 'c-officer-1914', tint: '#8b9282' },
-    sudeten: { model: 'c-officer', tint: '#8f8a62' }, alamein: { model: 'montgomery' },
-    omaha: { model: 'c-m1', tint: '#8a8c66' }, pusan: { model: 'c-m1', tint: '#8a8c66' }, chosin: { model: 'c-m1', tint: '#8a8c66' }, convoy: { model: 'c-m1', tint: '#8a8c66' }, cuba: { model: 'c-m1', tint: '#8a8c66' },
+    // a peaked cap and a lighter tunic among the helmets
+    sudeten: { model: 'c-officer', tint: '#b3a878' }, alamein: { model: 'montgomery' },
+    omaha: { model: 'c-officer', tint: '#c2b48a' }, pusan: { model: 'c-officer', tint: '#c2b48a' }, chosin: { model: 'c-officer', tint: '#c2b48a' }, convoy: { model: 'c-officer', tint: '#c2b48a' }, cuba: { model: 'c-officer', tint: '#c2b48a' },
     odeon: { model: 'godin' }, sa: { model: 'sergeant' }, bendler: { model: 'stauffenberg' },
-    coup: { model: 'c-spacesuit-armed', tint: '#7fa9dd' }, mars: { model: 'c-spacesuit-armed', tint: '#7fa9dd' },
+    coup: { model: 'c-officer', tint: '#b9d2ee' }, mars: { model: 'c-spacesuit-armed', tint: '#7fa9dd' },
 };
 export const commanderOf = (config: BattleConfig): Commander => COMMANDERS[config.id] ?? { model: 'c-officer' };
 
@@ -112,6 +113,22 @@ export function towardsFoe(sim: BattleState) {
     return x || z ? Math.atan2(x, z) : captain.heading;
 }
 
+/** To the men who are closest to the enemy: whoever goes down wants to be where it happens. */
+function toTheFront(sim: BattleState) {
+    let best = Infinity, x = captain.x, z = captain.z, face = captain.heading;
+    for (const u of sim.units) {
+        if (u.side !== 'player' || u.type === 'cavalry' && sim.config.era === 'ww2' || u.state === 'dead' || u.state === 'rout') continue;
+        for (const v of sim.units) {
+            if (v.side === 'player' || v.state === 'dead' || v.state === 'rout') continue;
+            const gap = Math.hypot(v.x - u.x, v.z - u.z) + Math.hypot(u.x - captain.x, u.z - captain.z) * .12;
+            if (gap < best) { best = gap; x = u.x; z = u.z; face = Math.atan2(v.x - u.x, v.z - u.z); }
+        }
+    }
+    const back = captain.mounted ? 10 : 6.5;
+    captain.x = x - Math.sin(face) * back;
+    captain.z = z - Math.cos(face) * back;
+}
+
 /** From the hill to his men, and back. */
 export function changeView() {
     const { sim } = captain, hud = useBattleHud.getState();
@@ -120,6 +137,7 @@ export function changeView() {
         leaveField(sim);
         useBattleHud.setState({ ground: false, manualView: false, follow: -1, hurt: 0 });
     } else {
+        toTheFront(sim);
         clearing(sim);
         captain.heading = towardsFoe(sim);
         captain.speed = 0;

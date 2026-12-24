@@ -245,6 +245,27 @@ export function buildMachineGun() {
     ]);
 }
 
+/** Side drum of a line regiment, hung at the hip of the boy who beats it; its middle is the origin. */
+export function buildDrum() {
+    return join([
+        piece(pipe(.2, .3, .2, 22), '#a8823f'), piece(pipe(.186, .02, .186, 22), '#e9dfc6', [0, .16, 0]),
+        ...[-.15, .15].map(y => piece(new TorusGeometry(.2, .018, 7, 24), '#8f2f2a', [0, y, 0], AHEAD)),
+        ...Array.from({ length: 10 }, (_, i) => piece(pipe(.006, .33, .006, 4), '#efe6cf', [Math.sin(i * .628) * .204, 0, Math.cos(i * .628) * .204], [0, i * .628, i % 2 ? .3 : -.3])),
+        ...[-1, 1].map(s => piece(pipe(.009, .36, .006, 6), '#6b4a30', [s * .09, .25, .1], [1.1, s * -.5, 0])),
+    ]);
+}
+
+/** Canvas on two poles; the handles reach .95 m from the middle, the canvas hangs at the origin. */
+export function buildStretcher(canvas = '#a59b7c') {
+    return join([
+        ...[-1, 1].map(s => piece(pipe(.022, 2.5, .022, 8), '#7a5a3a', [s * .29, .04, 0], AHEAD)),
+        piece(new BoxGeometry(.56, .025, 1.75), canvas, [0, 0, 0]),
+        ...[-1, 1].map(s => piece(new BoxGeometry(.1, .05, 1.75), canvas, [s * .27, .02, 0], [0, 0, s * .5])),
+        ...[-.7, .7].map(z => piece(pipe(.012, .58, .012, 6), '#4b4a46', [0, .04, z], ACROSS)),
+        piece(new CapsuleGeometry(.09, .34, 4, 8), '#8d8568', [0, .09, .74], ACROSS),
+    ]);
+}
+
 // ─── Siege engines and beasts ──────────────────────────────────────────────
 /** Counterweight-free stone thrower: frame, windlass and braces. */
 export function buildThrower() {

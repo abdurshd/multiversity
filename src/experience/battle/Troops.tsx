@@ -7,7 +7,8 @@ import { HELMETS, HOOF, SADDLE, STEP } from '../people/casting';
 import type { ClipName } from '../people/clips';
 import { Crowd, type Live, type Member } from '../people/Crowd';
 import { isModernEra, usesFirearms, type BattleState, type Unit } from './battleSim';
-import { buildMachineGun, buildRover, buildTank, paintedMetal } from './machines';
+import { buildDrum, buildMachineGun, buildRover, buildTank, paintedMetal } from './machines';
+import { Bearers } from './Bearers';
 import { sinceVolley } from './drill';
 import { captain, outside, shut } from './leadership';
 
@@ -19,11 +20,12 @@ export const MACHINE_METRE = 1.3;
 const AIRY = { airy: true };
 export const EXTRA = 80;
 
-interface Uniforms { foot: string[]; shooters: string[]; rider: string; horse: 'horse' | 'horse-dark' | 'horse-light' | 'horse-grey' }
+interface Uniforms { foot: string[]; shooters: string[]; officer?: string; drummer?: string; rider: string; horse: 'horse' | 'horse-dark' | 'horse-light' | 'horse-grey' }
 
 function dress(config: BattleConfig, side: BattleSide): Uniforms {
     const army: ArmyConfig = config[side];
     const horse = side === 'player' ? 'horse' : 'horse-dark';
+    if (config.id === 'coup') return side === 'player' ? { foot: ['m1'], shooters: ['m1'], rider: 'm1', horse } : { foot: ['police-armed', 'stahlhelm'], shooters: ['stahlhelm'], officer: 'officer', rider: 'stahlhelm', horse };
     if (config.orders === 'future') return { foot: ['spacesuit-armed'], shooters: ['spacesuit-armed'], rider: 'spacesuit-armed', horse };
     if (config.id === 'chosin' && side === 'enemy') return { foot: ['pva'], shooters: ['pva'], rider: 'pva', horse };
     if (config.id === 'sa' || config.id === 'odeon') {
@@ -32,16 +34,16 @@ function dress(config: BattleConfig, side: BattleSide): Uniforms {
         return { foot: config.id === 'sa' ? ['soldier-1914'] : ['stahlhelm', 'soldier-1914', 'stahlhelm'], shooters: ['soldier-1914'], rider: 'soldier-1914', horse };
     }
     if (config.id === 'bastille' && side === 'player') return { foot: ['sansculotte', 'sansculotte', 'musketeer', 'colonial-worker'], shooters: ['musketeer'], rider: 'hussar', horse };
-    if (config.id === 'antietam' || config.id === 'gettysburg') return { foot: ['civilwar'], shooters: ['civilwar'], rider: 'civilwar-rider', horse };
+    if (config.id === 'antietam' || config.id === 'gettysburg') return { foot: ['civilwar'], shooters: ['civilwar'], officer: 'civilwar-rider', drummer: 'civilwar', rider: 'civilwar-rider', horse };
     if (config.era === 'musket') {
         const napoleonic = config.id === 'marengo' || config.id === 'valmy';
-        return { foot: napoleonic ? ['musketeer', 'musketeer', 'musketeer', 'grenadier'] : ['musketeer'], shooters: ['musketeer'], rider: 'hussar', horse };
+        return { foot: napoleonic ? ['musketeer', 'musketeer', 'musketeer', 'grenadier'] : ['musketeer'], shooters: ['musketeer'], officer: 'officer-1825', drummer: 'musketeer', rider: 'hussar', horse };
     }
     if (isModernEra(config)) {
         const kind = HELMETS[army.helmet ?? (side === 'enemy' ? 'stahlhelm' : config.era === 'ww2' ? 'm1' : 'brodie')];
-        return { foot: [kind], shooters: [kind], rider: kind, horse };
+        return { foot: [kind], shooters: [kind], officer: kind === 'm1' ? undefined : kind === 'pickelhaube' || kind === 'adrian' || kind === 'soldier-1914' ? 'officer-1914' : 'officer', rider: kind, horse };
     }
-    return { foot: ['timurid-spear'], shooters: ['timurid-archer'], rider: 'timurid-rider', horse };
+    return { foot: ['timurid-spear'], shooters: ['timurid-archer'], officer: 'timurid-rider', rider: 'timurid-rider', horse };
 }
 
 /** What the army wore, where the map's marker colour is too far from it. */
@@ -49,7 +51,7 @@ const CLOTH: Partial<Record<string, Partial<Record<BattleSide, string>>>> = {
     chosin: { player: '#8d8f6c', enemy: '#b39f78' }, pusan: { player: '#94946e', enemy: '#a99a6c' }, marne: { player: '#8d968a' }, kaiserschlacht: { player: '#8d968a', enemy: '#ab9a6c' },
     convoy: { player: '#9b9a70', enemy: '#a8935c' }, cuba: { player: '#8f976c', enemy: '#9c9a62' }, omaha: { player: '#a39d74', enemy: '#87917f' }, alamein: { enemy: '#b3a477' },
     sudeten: { player: '#a09a68', enemy: '#87917f' }, sa: { player: '#628a72', enemy: '#a5814f' }, odeon: { player: '#628a72', enemy: '#8f8a6c' }, bendler: { player: '#949c8c', enemy: '#737d86' },
-    coup: { player: '#dfe6ec', enemy: '#5d646e' },
+    coup: { player: '#8fa9c9', enemy: '#565b63' },
 };
 const clothOf = (config: BattleConfig, side: BattleSide) => CLOTH[config.id]?.[side] ?? config[side].color;
 
@@ -60,14 +62,15 @@ const noise = (n: number) => {
 
 /** Where the others of a file stand: [to the side, behind], in scene units. */
 const FILE: [number, number][] = [[0, 0], [1.55, .1], [.2, 1.55], [1.75, 1.65]];
-const LOOSE: [number, number][] = [[0, 0], [1.7, 1.2], [-.4, 2.3], [2, 2.9]];
+/** From 1914 a file is two men who move from cover to cover together. */
+const LOOSE: [number, number][] = [[0, 0], [2.5, 1.5]];
 
-interface Post { side: BattleSide; type: 'infantry' | 'cavalry' | 'archer'; n: number; k: number; horse?: number }
+interface Post { side: BattleSide; type: 'infantry' | 'cavalry' | 'archer'; n: number; k: number; horse?: number; staff?: 'officer' | 'drummer' }
 
 function muster(config: BattleConfig, sim: BattleState, compact: boolean) {
     const men: Member[] = [], horses: Member[] = [], posts: Post[] = [];
     const armour = config.era === 'ww2', modern = isModernEra(config);
-    const deep = compact ? 2 : modern ? 3 : 4;
+    const deep = modern ? 1 : compact ? 2 : 4;
     const colour = new THREE.Color(), hsl = { h: 0, s: 0, l: 0 };
     for (const side of ['player', 'enemy'] as const) {
         const kit = dress(config, side);
@@ -77,10 +80,10 @@ function muster(config: BattleConfig, sim: BattleState, compact: boolean) {
             // the figures' cloth is already shaded, so dark dyes are lifted a little; period dyes were never neon
             return `#${colour.setHSL(hsl.h, hsl.s * .84, Math.min(1, hsl.l * ((hsl.s > .4 ? .62 : .98) + noise(i) * .2))).getHexString()}`;
         };
-        const add = (type: Post['type'], n: number, k: number, kind: string, horse?: string) => {
+        const add = (type: Post['type'], n: number, k: number, kind: string, horse?: string, staff?: Post['staff']) => {
             const i = men.length;
             const base = { position: [0, -50, 0] as const, size: .96 + noise(i + .3) * .09 };
-            posts.push({ side, type, n, k, horse: horse ? horses.length : undefined });
+            posts.push({ side, type, n, k, horse: horse ? horses.length : undefined, staff });
             men.push({ kind, tint: tint(i), ...base });
             if (horse) horses.push({ kind: horse, ...base });
         };
@@ -88,6 +91,9 @@ function muster(config: BattleConfig, sim: BattleState, compact: boolean) {
         for (let n = 0; n < base + EXTRA; n++) {
             for (let k = 0; k < (n < base ? deep : 1); k++) add('infantry', n, k, kit.foot[(n * 3 + k) % kit.foot.length]);
         }
+        // one leads each company from the front, and a boy beats the step behind it
+        if (kit.officer && !compact) for (let n = 0; n < base; n += modern ? 12 : 6) if (modern || n < base * .7) add('infantry', n, 0, kit.officer, undefined, 'officer');
+        if (kit.drummer && !compact) for (let n = 3; n < base * .6; n += 12) add('infantry', n, 0, kit.drummer, undefined, 'drummer');
         for (let n = 0; n < count('archer'); n++) for (let k = 0; k < (modern && !compact ? 2 : 1); k++) add('archer', n, k, kit.shooters[n % kit.shooters.length]);
         if (!armour) {
             const riders = count('cavalry');
@@ -97,7 +103,11 @@ function muster(config: BattleConfig, sim: BattleState, compact: boolean) {
     return { men, horses, posts };
 }
 
-const MOVES: ClipName[] = ['breathe', 'aim', 'fire', 'reload', 'march', 'charge', 'run', 'thrust', 'draw', 'crouch', 'kneel', 'fall', 'fall2', 'cheer', 'slash'];
+const MOVES: ClipName[] = ['breathe', 'aim', 'fire', 'reload', 'march', 'charge', 'run', 'thrust', 'draw', 'crouch', 'kneel', 'fall', 'fall2', 'blast', 'cheer', 'slash', 'clap', 'urge', 'prone', 'prone-fire'];
+/** Seconds a man takes to come to rest once he is hit, and how much room his body takes. */
+const SINK = .9, BODY = 2.6;
+/** Paved streets, where men kneel at corners rather than lie in the open. */
+const PAVED = new Set(['odeon', 'sa', 'bendler', 'convoy', 'coup']);
 const RIDES: ClipName[] = ['ride', 'ride-charge'];
 const GAITS: ClipName[] = ['walk', 'trot', 'run', 'rear', 'tumble', 'crouch'];
 /** Metres a second at which a soldier breaks into a jog. */
@@ -115,14 +125,20 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
     const herd = useRef<Live[] | null>(null);
     const guns = useRef<THREE.InstancedMesh>(null);
     const modern = isModernEra(config), firearms = usesFirearms(config);
-    const deep = compact ? 2 : modern ? 3 : 4;
+    const deep = modern ? 1 : compact ? 2 : 4;
     /** For each man: seconds into the current motion, his pace in metres a second, whether he is on the field yet, when he fell and which way. */
     const film = useMemo(() => ({
         phase: Float32Array.from(men, (_, i) => noise(i) * 9), pace: new Float32Array(men.length), placed: new Uint8Array(men.length),
         fell: new Float32Array(men.length).fill(-1), last: 0,
         // how far he has stepped aside for his neighbours
         ox: new Float32Array(men.length), oz: new Float32Array(men.length), afoot: new Uint8Array(men.length),
+        // how he falls, and where he comes to rest beside those who fell before him
+        way: new Uint8Array(men.length), rx: new Float32Array(men.length), rz: new Float32Array(men.length), graves: new Map<number, number[]>(),
     }), [men]);
+    const drums = useRef<THREE.InstancedMesh>(null);
+    const drummers = useMemo(() => posts.filter(p => p.staff === 'drummer').length, [posts]);
+    const drum = useMemo(() => drummers ? buildDrum() : null, [drummers]);
+    useEffect(() => () => { drum?.dispose(); }, [drum]);
     const crews = useMemo(() => modern ? sim.units.filter(u => u.type === 'archer').length : 0, [modern, sim]);
     const gun = useMemo(() => crews ? buildMachineGun() : null, [crews]);
     const metal = useMemo(paintedMetal, []);
@@ -146,7 +162,7 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
         if (captain.sim === sim) bulks.push({ x: captain.x, z: captain.z, sin: Math.sin(captain.heading), cos: Math.cos(captain.heading), long: captain.mounted ? 2.9 : 1.5, wide: captain.mounted ? 1.7 : 1.3 });
         const charging = sim.abilities.charge.active > 0, surgeSide = 'player';
         const down = sim.leader ? lens : null;
-        let tripods = 0, i = -1;
+        let tripods = 0, beating = 0, i = -1;
 
         for (const post of posts) {
             const l = live[++i], u = roll[post.side][post.type][post.n];
@@ -193,23 +209,32 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
             }
 
             // ── how many of the file still stand, and which place this man takes: those behind step up ──
-            const files = foot && post.n < roll[post.side].infantry.length ? deep : 1;
+            const files = foot && !post.staff && post.n < roll[post.side].infantry.length ? deep : 1;
             const left = u.state === 'dead' ? 0 : Math.max(1, Math.ceil(u.hp / u.maxHp * files - .001));
             const turnToFall = (k + post.n) % files;
             const falls = turnToFall >= left || u.state === 'dead' && u.deadT > k * .22 + luck * .25;
             if (falls && film.fell[i] < 0) {
                 film.fell[i] = t;
-                if (film.placed[i]) l.facing += (luck - .5) * 2.2;
+                if (film.placed[i]) {
+                    const shell = sim.impacts.find(im => im.big && im.t < .5 && (im.x - l.x) ** 2 + (im.z - l.z) ** 2 < 62);
+                    // a shell throws him away from where it struck; a man who runs falls forward; others sink where they stand
+                    film.way[i] = shell ? 4 : l.clip === 'prone' || l.clip === 'prone-fire' ? 3 : (luck * 7) % 1 < .3 ? 2 : (luck * 3) % 1 > .5 ? 1 : 0;
+                    if (shell) l.facing = Math.atan2(shell.x - l.x, shell.z - l.z) + (luck - .5) * .8;
+                    else if (film.way[i] !== 3) l.facing += (luck - .5) * (film.pace[i] > 1.5 ? 1 : 2.4);
+                    const on = film.pace[i] > 1.5 && !shell ? 1.6 : 0, at = lay(film.graves, l.x + Math.sin(l.facing) * on, l.z + Math.cos(l.facing) * on, luck);
+                    film.rx[i] = at[0]; film.rz[i] = at[1];
+                }
             } else if (!falls && film.fell[i] >= 0 && u.hp > u.maxHp * (turnToFall + .35) / files) film.fell[i] = -1;
             let slot = k;
             for (let j = 0; j < k; j++) if ((j + post.n) % files >= left) slot--;
 
             if (film.fell[i] >= 0) {
-                if (!film.placed[i]) { l.x = u.x; l.z = u.z; l.facing = u.heading; film.placed[i] = 1; }
+                if (!film.placed[i]) { l.x = film.rx[i] = u.x; l.z = film.rz[i] = u.z; l.facing = u.heading; film.placed[i] = 1; }
                 // some sink to their knees first
-                const since = (t - film.fell[i]) * (.8 + luck * .45), knees = (luck * 7) % 1 < .3 ? .75 : 0;
-                l.clip = since < knees ? 'crouch' : (luck * 3) % 1 > .5 ? 'fall' : 'fall2';
-                l.since = now - (since < knees ? since : since - knees);
+                const gone = t - film.fell[i], way = film.way[i], since = gone * (way === 4 ? .85 : .8 + luck * .45), knees = way === 2 ? .75 : 0;
+                l.clip = way === 4 ? 'blast' : way === 3 ? 'prone' : since < knees ? 'crouch' : way === 1 ? 'fall' : 'fall2';
+                l.since = way === 3 ? now : now - (since < knees ? since : since - knees);
+                if (gone < SINK + .1) { const k = Math.min(1, dt * 5); l.x += (film.rx[i] - l.x) * k; l.z += (film.rz[i] - l.z) * k; }
                 l.y = elevation(l.x, l.z);
                 l.rate = 1;
                 film.pace[i] = 0;
@@ -217,7 +242,7 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                 continue;
             }
 
-            const [aside, behind] = (modern ? LOOSE : FILE)[slot];
+            const [aside, behind] = post.staff === 'officer' ? modern ? [1.6, -3] : [.8, -2.5] : post.staff ? [0, firearms ? 5.6 : 6] : (modern ? LOOSE : FILE)[slot];
             let x = u.x + cos * aside - sin * behind + (luck - .5) * (modern ? 1.3 : .22), z = u.z - sin * aside - cos * behind + (noise(i + 5) - .5) * (modern ? 1.3 : .22);
             const foe = u.target >= 0 ? sim.units[u.target] : undefined;
             const apart = foe ? Math.hypot(foe.x - u.x, foe.z - u.z) : 99;
@@ -238,7 +263,7 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
             // ── his own legs carry him to his place; nobody glides ──
             const dx = x - l.x, dz = z - l.z, gap = Math.hypot(dx, dz);
             const moving = t > 0 && (u.state === 'advance' || u.state === 'rout');
-            const drill = u.speed * (u.state === 'rout' ? 1.4 : surge ? 1.6 : u.led ? 1.55 : u.order ? 1.2 : 1);
+            const drill = u.speed * (u.state === 'rout' ? 1.4 : surge ? 1.6 : u.led ? 1.55 : u.order ? 1.2 : u.squad !== undefined ? 1.5 : 1);
             const fast = Math.max(drill * 1.45, 4.6);
             let v = gap < (moving ? .05 : .3) ? 0 : Math.min(fast, gap * 3 + (moving ? 0 : .35));
             if (v * dt > gap) v = dt > 0 ? gap / dt : 0;
@@ -262,6 +287,16 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
             if (pace > .3 && dt > 0 || moving && dt === 0 && pace > .3) {
                 clip = u.state === 'rout' ? 'run' : pace > JOG ? firearms && !surge && !modern && apart > 26 ? 'march' : 'charge' : 'march';
                 rate = clip === 'march' ? Math.min(1.75, Math.max(.6, pace / STEP.march)) : Math.min(1.75, Math.max(.62, pace / STEP.run));
+            } else if (post.staff && u.state !== 'rout' && !sim.outcome) {
+                // the officer points the way with his sword, the drummer beats
+                clip = post.staff === 'drummer' ? 'clap' : modern ? (t * .13 + luck) % 1 < .45 ? 'urge' : 'crouch' : (t * .11 + luck) % 1 < .5 ? 'slash' : 'breathe';
+                rate = clip === 'slash' ? .45 : clip === 'clap' ? 1.5 : 1;
+            } else if (modern && post.type === 'infantry' && (u.down || u.state === 'fight' && !close || u.state === 'hold' && t > 0 && !sim.outcome)) {
+                // flat behind a fold of the ground, on one knee, or up for a quick shot
+                const low = PAVED.has(config.id) ? .22 : u.down ? .8 : .52, beat = (t * (.8 + luck * .3) + luck * 7 + k) % 2.8, shoots = beat < .75 && (u.state === 'fight' || u.down && luck > .5);
+                if (luck < low) { clip = shoots ? 'prone-fire' : 'prone'; if (shoots) exact = beat; }
+                else if (luck < low + .2 || u.down) clip = luck > .93 ? 'crouch' : 'kneel';
+                else if (shoots) { clip = 'fire'; exact = beat; } else clip = 'aim';
             } else if (u.state === 'fight') {
                 const since = t - u.lastAttack;
                 if (post.type === 'archer' && !firearms) clip = 'draw';
@@ -307,6 +342,13 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                 l.hidden = ex * ex + ez * ez < 15 || along > -1.5 && along < down.reach && Math.abs(ex * down.dz - ez * down.dx) < 1.15 && l.y + 1.9 * FIELD_METRE > down.y - along * down.drop - .7;
             }
 
+            if (post.staff === 'drummer' && drums.current && !l.hidden && beating < drummers) {
+                spot.position.set(l.x + Math.sin(l.facing) * .55, l.y + .88 * FIELD_METRE, l.z + Math.cos(l.facing) * .55);
+                spot.rotation.set(.22, l.facing, 0, 'YXZ');
+                spot.scale.setScalar(FIELD_METRE);
+                spot.updateMatrix();
+                drums.current.setMatrixAt(beating++, spot.matrix);
+            }
             if (guns.current && clip === 'crouch' && post.type === 'archer' && k === 0 && tripods < crews) {
                 const reach = .95 * FIELD_METRE;
                 spot.position.set(l.x + Math.sin(l.facing) * reach, elevation(l.x + Math.sin(l.facing) * reach, l.z + Math.cos(l.facing) * reach), l.z + Math.cos(l.facing) * reach);
@@ -318,7 +360,7 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
         }
         // nobody stands inside another: men who come too close give each other room, and drift back when there is some
         if (dt > 0) {
-            const room = modern ? 2 : 1.05, grid = new Map<number, number[]>(), calm = Math.exp(-dt * .35), give = Math.min(.5, dt * 5);
+            const room = modern ? 2.4 : 1.05, grid = new Map<number, number[]>(), calm = Math.exp(-dt * .35), give = Math.min(.5, dt * 5);
             for (let a = 0; a < posts.length; a++) {
                 if (!film.afoot[a] || live[a].hidden && !sim.leader) continue;
                 film.ox[a] *= calm; film.oz[a] *= calm;
@@ -334,8 +376,9 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
                 if (cell) cell.push(a); else grid.set(key, [a]);
             }
         }
+        if (drums.current) { drums.current.count = beating; drums.current.instanceMatrix.needsUpdate = true; }
         if (guns.current) { guns.current.count = tripods; guns.current.instanceMatrix.needsUpdate = true; }
-    }, [sim, posts, film, elevation, modern, firearms, crews, yard, deep, lens]);
+    }, [sim, config, posts, film, elevation, modern, firearms, crews, drummers, yard, deep, lens]);
 
     useFrame(({ camera }) => {
         if (!sim.leader) return;
@@ -347,8 +390,28 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
         <Crowd members={men} metre={FIELD_METRE} clips={horses.length ? [...MOVES, ...RIDES] : MOVES} drive={drive} detail={20} shadow={shadow} />
         {horses.length > 0 && <Crowd members={horses} metre={FIELD_METRE} clips={GAITS} live={herd} drive={led} detail={20} shadow={shadow} />}
         {gun && <instancedMesh ref={guns} args={[gun, metal, crews]} frustumCulled={false} castShadow />}
+        {drum && <instancedMesh ref={drums} args={[drum, metal, drummers]} frustumCulled={false} castShadow />}
+        <Bearers sim={sim} compact={compact} elevation={elevation} shadow={shadow} />
         {config.era === 'ww2' && <><Armour sim={sim} side="player" yard={yard} elevation={elevation} /><Armour sim={sim} side="enemy" yard={yard} elevation={elevation} /></>}
     </group>;
+}
+
+/** Finds a man who falls a place where nobody lies yet, close to where he was hit. */
+function lay(graves: Map<number, number[]>, x: number, z: number, luck: number): [number, number] {
+    const cell = 4, key = (u: number, v: number) => Math.floor(u / cell) * 4096 + Math.floor(v / cell);
+    let best: [number, number] = [x, z], most = -1;
+    for (let i = 0; i < 9 && most < BODY; i++) {
+        const far = i ? 1.2 + i * .42 : 0, a = luck * 6.28 + i * 2.4, u = x + Math.sin(a) * far, v = z + Math.cos(a) * far;
+        let near = BODY;
+        for (let gx = -1; gx <= 1; gx++) for (let gz = -1; gz <= 1; gz++) {
+            const list = graves.get(key(u + gx * cell, v + gz * cell)) ?? [];
+            for (let j = 0; j < list.length; j += 2) near = Math.min(near, Math.hypot(list[j] - u, list[j + 1] - v));
+        }
+        if (near > most) { most = near; best = [u, v]; }
+    }
+    const at = key(...best), list = graves.get(at);
+    if (list) list.push(...best); else graves.set(at, [...best]);
+    return best;
 }
 
 const spot = new THREE.Object3D();

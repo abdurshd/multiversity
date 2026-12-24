@@ -1,5 +1,6 @@
 import { Vector3 } from 'three';
 import type { BattleState } from '../battle/battleSim';
+import { captain } from '../battle/leadership';
 import type { BattleDeployment } from '../types';
 
 export const fieldFov = (aspect: number) => aspect < .85 ? 60 : 38;
@@ -45,6 +46,8 @@ export function fieldShot(field: BattleDeployment, aspect: number, decision: boo
         if (unit.state === 'dead' || unit.state === 'rout' || unit.type !== 'infantry') continue;
         include(unit.x, unit.z);
     }
+    // while an order is asked for, the commander stays in the free part of the picture
+    if (decision && count && captain.sim === sim) include(captain.x, captain.z);
     if (!count) {
         for (const [x, z] of [field.player.at, field.enemy.at]) {
             include(x - 34, z);

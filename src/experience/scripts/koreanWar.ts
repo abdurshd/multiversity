@@ -424,7 +424,8 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'busan-1950',
             next: 'ending',
             shots: [
-                { path: [[11, 10, 5], [8, 7, -4], [6.2, 6.7, -8]], lookPath: [[0, 3.7, -26], [-2, 3.9, -25], [-2.1, 3.5, -30.1]], duration: 11, fov: 52 },
+                { path: [[10.56, 9.21, 5.76], [6.24, 7.05, 1.44]], lookPath: [[-0.48, 3.45, -15.84]], duration: 8, fov: 50 },
+                { path: [[-38.8, 4.56, 75.76], [-33.04, 4.08, 71.44]], lookPath: [[-31.84, 2.64, 54.64]], duration: 8, fov: 47 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Naktong line breaks in September. American ships evacuate the last troops from Pusan harbour, along with Rhee and as many soldiers and civilians as they can carry.', hold: 4.2 },
@@ -438,7 +439,8 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'busan-1950',
             next: 'explore-incheon',
             shots: [
-                { path: [[13, 10, 25], [8, 7, 16], [5, 7, 11]], lookPath: [[-3.6, 2.3, -10], [-4.2, 2.6, -12]], duration: 11, fov: 50 },
+                { path: [[2.32, 6, 83.04], [-1.52, 4.32, 78.72]], lookPath: [[-4.4, 2.4, 55.2]], duration: 8, fov: 48 },
+                { path: [[34.56, 4.56, 104.96], [31.68, 3.96, 101.6]], lookPath: [[29.76, 2.88, 89.6]], duration: 7, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The perimeter holds. The North Korean army has bled itself white on the Naktong, and its supply lines now stretch back three hundred kilometres to the 38th parallel.', hold: 4 },
@@ -538,7 +540,8 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'busan-1950',
             next: 'armistice',
             shots: [
-                { path: [[10, 7, -8], [13, 10, -22], [13, 11, -29]], lookPath: [[1, 3, -46], [0, 3.2, -61]], duration: 12, fov: 52 },
+                { path: [[-9.32, 5.76, -24.96], [-4.52, 4.32, -29.28]], lookPath: [[-4.04, 2.4, -53.76]], duration: 8, fov: 48 },
+                { path: [[36.56, 6.48, 58.72], [31.76, 4.8, 54.4]], lookPath: [[25.04, 1.92, 35.2]], duration: 8, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The breakout from Pusan costs three months and tens of thousands of lives. The North Korean army falls back in good order, valley by valley, and reaches the 38th parallel intact.', hold: 4.2 },

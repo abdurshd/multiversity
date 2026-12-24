@@ -89,8 +89,11 @@ function clothFor(id: string, side: BattleSide, color: string) {
 
 const HIGH = 6.3, WIDE = 3.5, DEEP = 2.1;
 
-/** When the bearer falls the colours go down with him, lie a moment, and the next man takes them up. */
-export function Colours({ sim, side, color, lane }: { sim: BattleState; side: BattleSide; color: string; lane: number }) {
+/** Where a standard is that keeps beside someone. */
+export interface Stand { x: number; y: number; z: number; heading: number; lean: number; hidden: boolean }
+
+/** When the bearer falls the colours go down with him, lie a moment, and the next man takes them up. With `stand` they stay beside the commander instead. */
+export function Colours({ sim, side, color, lane, stand: post }: { sim: BattleState; side: BattleSide; color: string; lane: number; stand?: Stand }) {
     const stand = useRef<THREE.Group>(null), cloth = useRef<THREE.Mesh>(null);
     const carried = useRef({ bearer: null as Unit | null, fell: -Infinity, lie: 0, lean: 0, set: false });
     const map = useMemo(() => clothFor(sim.config.id, side, color), [sim, side, color]);
@@ -126,6 +129,14 @@ export function Colours({ sim, side, color, lane }: { sim: BattleState; side: Ba
             at.setXYZ(i, x * (1 - free * .06), y - free * free * .35 + Math.sin(t * 2.1 + x) * .06 * free, (Math.sin(x * 2.1 - t * 4.4) * .26 + Math.sin(y * 2 + t * 2.7) * .08) * free);
         }
         at.needsUpdate = true;
+        if (post) {
+            group.visible = !post.hidden;
+            group.position.set(post.x, post.y, post.z);
+            group.rotation.set(post.lean, post.heading, 0, 'YXZ');
+            group.scale.setScalar(1.14);
+            if (cloth.current) cloth.current.rotation.y = -post.heading + .5 + Math.sin(t * .6) * .16;
+            return;
+        }
         if (!c.bearer) c.bearer = bearers[0] ?? null;
         group.visible = !!c.bearer;
         if (!c.bearer) return;

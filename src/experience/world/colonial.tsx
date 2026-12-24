@@ -26,6 +26,7 @@ import { BELL_AT, buildChurch, buildStateHouse, buildTerraces, STATE_METRE, type
 import { buildBuckingham, palaceWing } from './landmarks';
 import { brickwork } from './masonry';
 import { mason } from './mason';
+import { Aftermath as FieldAfter } from './aftermath/Aftermath';
 
 /** Triangular prism for gable roofs and pediments: base on y=0, ridge along X. */
 export function gableGeometry(width: number, height: number, length: number) {
@@ -305,7 +306,8 @@ export function YorktownField() {
             <Grove at={[-69, 0, -52]} count={21} span={[28, 69]} seed={19} />
             <Grove at={[67, 0, -44]} count={24} span={[30, 80]} seed={41} />
             <Grove at={[0, 4.5, -158]} count={28} span={[205, 8]} seed={21} />
-            {aftermath && <Aftermath mode={mode} />}
+            {beat === 'french-victory' && <><Standard side="french" at={[-9, 0, -24]} height={10} /><Standard side="french" at={[7.5, 0, -27]} height={10} /><Standard side="continental" at={[-3, 0, -31]} height={7} /></>}
+            {beat === 'french-victory' || lost ? <FieldAfter /> : aftermath && <Aftermath mode={mode} />}
             {(beat === 'surrender' && line === 2 || beat === 'surrender-alone' && line === 1) && <TheCall />}
             {beat === 'ending' && <EndingFrame scene={mode === 'french' ? 'french' : 'siege-loss'} />}
         </group>
@@ -528,7 +530,7 @@ export function PhiladelphiaWinter() {
             <Grove at={[0, 0, -91]} count={27} span={[108, 19]} snowy seed={61} />
             <Grove at={[-69, 0, -21]} count={27} span={[24, 104]} snowy seed={11} />
             <Grove at={[69, 0, -25]} count={24} span={[26, 101]} snowy seed={53} />
-            {captured ? <Capture /> : !fighting && <Actor role="washington" at={[-23, 0, 24]} yaw={2.58} gesture="offer" />}
+            {beat === 'captured' ? <FieldAfter /> : captured ? <Capture /> : !fighting && <Actor role="washington" at={[-23, 0, 24]} yaw={2.58} gesture="offer" />}
             {beat === 'ending' && <EndingFrame scene="prisoner" />}
             <Snowfall center={-34} count={900} />
         </group>

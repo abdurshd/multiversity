@@ -35,6 +35,7 @@ import { PlayerWalker } from '../walk/PlayerWalker';
 import { useWalkHud, walker, walkTo } from '../walk/walkState';
 
 import { Petrograd1917 } from './petrograd';
+import { Aftermath } from './aftermath/Aftermath';
 
 // Only load the sets needed by the current episode. Shared props stay in
 // Vite's common chunks when two periods use the same architecture.
@@ -337,7 +338,7 @@ const ENV: Record<EnvironmentId, EnvDef> = {
     },
     'el-alamein': {
         skyTop: '#4f88c6', skyHorizon: '#f0e2c2', fog: '#e6d6b2', sun: '#fff0cc',
-        sunPos: [70, 90, 50], ambient: 0.55, ground: '#d6b97e', groundVar: '#c9a76c',
+        sunPos: [70, 90, 50], ambient: 0.55, ground: '#e3c68b', groundVar: '#cfae74',
         disc: { pos: [280, 320, 200], color: '#fff8e0', size: 28 }, clouds: false,
     },
     'southwick-1944': {
@@ -630,7 +631,7 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 open={!indoors && !space && !NIGHT.has(environment)}
                 shadow={fine}
                 intensity={key * (environment === 'barricade-1991' ? 1.1 : dark ? .55 : fighting ? (environment === 'el-alamein' ? 3.1 : 3.6) : onFoot ? (winter ? 2.9 : 3.6) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'berlin-fire-1933' ? 1.35 : environment === 'ai-campus' ? 1.5 : environment === 'western-front' ? 2.7 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 2.4 : 3.3)}
-                colour={fighting ? (environment === 'el-alamein' ? '#d9dcf0' : winter ? '#f3faff' : '#ffe2b2') : low ? glare ?? '#b9d2ff' : burning ?? lit.sun ?? env.sun}
+                colour={fighting ? (environment === 'el-alamein' ? '#ffe9c6' : winter ? '#f3faff' : '#ffe2b2') : low ? glare ?? '#b9d2ff' : burning ?? lit.sun ?? env.sun}
             />
             <hemisphereLight args={[indoors || space ? env.skyHorizon : lit.top ?? env.skyTop, indoors ? '#7d6a55' : env.ground, (indoors || space ? .54 : .3) * (lit.fill ?? 1)]} />
             {environment === 'springfield' && <pointLight position={[-10, 7, 9]} color="#ffbd6a" intensity={140} distance={24} />}
@@ -1277,7 +1278,7 @@ export function AnatoliaField({ id }: { id: string }) {
         {!steppe && <Strait ships={broken || id === 'gates-battle'} />}
         <Wood trees={steppeTrees} />
         {id === 'west-march' && <TimurColumn coastal />}
-        {id === 'west-defeat' && <><TimurColumn retreat coastal /><AbandonedRoad position={[-11, 0, 22]} /></>}
+        {id === 'west-defeat' && <><Aftermath /><AbandonedRoad position={[-46, 0, 22]} /></>}
         {broken && steppe && <><AbandonedRoad position={[0, 0, -26]} /><TimurColumn coastal /></>}
         {battle && <Tents position={[-65, 0, 54]} count={4} color="#b8a590" />}
         <Particles count={105} color="#dcc18d" size={0.18} />

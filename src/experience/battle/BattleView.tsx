@@ -11,6 +11,7 @@ import { calm, jolt } from '../director/shake';
 import { batteryPositions } from './deployment';
 import { Command, groundAt, picked } from './Command';
 import { Commander } from './Commander';
+import { captain } from './leadership';
 import { Colours } from './Colours';
 import { Effects } from './Effects';
 import { FieldDetails } from './FieldDetails';
@@ -117,6 +118,11 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
         }
         // the moment a line breaks is held for a breath
         c.behind += Math.min(delta, 0.5) * (sim.routTimer > 0 && sim.routTimer < 0.55 && !reduced ? 0.3 : 1);
+        // whoever goes down to his men does not wait for the lines to meet: the last stretch before contact passes quickly
+        if (sim.leader && captain.since < 7) {
+            const { x, z } = sim.leader;
+            if (!sim.units.some(u => u.state === 'fight' && (u.x - x) ** 2 + (u.z - z) ** 2 < 900)) c.behind += Math.min(delta, .1) * 1.9;
+        }
         while (c.behind >= SIM_STEP) {
             const event = dueEvent(sim);
             if (event) {
@@ -371,7 +377,7 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
             <FieldDetails compact={compact} sim={sim} reduced={reduced} />
             <AbilityEffects sim={sim} />
             <Command sim={sim} elevation={elevation} />
-            <Commander sim={sim} environment={environment} elevation={elevation} />
+            <Commander sim={sim} environment={environment} elevation={elevation} color={colors.player} />
             {config.era === 'ww2' && <StrikeFlyover sim={sim} />}
 
             {/* siege engines behind the player line */}

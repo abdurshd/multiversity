@@ -13,7 +13,8 @@ import { subjects } from '../look/subjects';
 import { lensRoom } from '../look/foliage';
 import { softSprite } from '../world/textures';
 import type { EnvironmentId } from '../types';
-import { companies, TENDED, useBattleHud, type BattleState } from './battleSim';
+import { companies, isModernEra, TENDED, useBattleHud, usesFirearms, type BattleState } from './battleSim';
+import { Colours, type Stand } from './Colours';
 import { captain, commanderOf, shut, towardsFoe } from './leadership';
 import { FIELD_METRE } from './Troops';
 
@@ -30,7 +31,59 @@ const angle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const ahead = new THREE.Vector3();
 const led = () => undefined;
 
-export function Commander({ sim, environment, elevation }: { sim: BattleState; environment: EnvironmentId; elevation: (x: number, z: number) => number }) {
+/** Who holds the colours beside him: on a horse when he rides, otherwise a man without a rifle. */
+function bearerOf(sim: BattleState, mounted: boolean): string {
+    const { id } = sim.config;
+    if (mounted) return isModernEra(sim.config) ? 'officer-1914' : !usesFirearms(sim.config) ? 'timurid-rider' : id === 'antietam' || id === 'gettysburg' ? 'civilwar-rider' : 'hussar';
+    return id === 'mars' ? 'spacesuit' : isModernEra(sim.config) ? 'general' : 'guard-1793';
+}
+
+/** The colours that ride with the commander, so that he is found at a glance. */
+function Standard({ sim, color, elevation }: { sim: BattleState; color: string; elevation: (x: number, z: number) => number }) {
+    const mounted = !!commanderOf(sim.config).horse;
+    const man = useRef<Live[] | null>(null), beast = useRef<Live[] | null>(null);
+    const stand = useMemo<Stand>(() => ({ x: 0, y: -60, z: 0, heading: 0, lean: 0, hidden: true }), []);
+    const own = useRef({ x: 0, z: 0, heading: 0, pace: 0, set: false });
+    const rider = useMemo<Member[]>(() => [{ kind: bearerOf(sim, mounted), position: [0, -60, 0], clip: mounted ? 'ride' : 'breathe', tint: sim.config.id === 'mars' ? undefined : sim.config.player.color }], [sim, mounted]);
+    const horse = useMemo<Member[]>(() => mounted ? [{ kind: 'horse', position: [0, -60, 0], clip: 'idle' }] : [], [mounted]);
+    useFrame(({ clock }, delta) => {
+        const him = man.current?.[0], s = own.current;
+        if (!him || captain.sim !== sim) return;
+        const dt = Math.min(delta, .1), sin = Math.sin(captain.heading), cos = Math.cos(captain.heading), beside = mounted ? 4.2 : 2.7, back = mounted ? 1.2 : .7;
+        // he keeps at the left hand of the commander, on open ground
+        let x = captain.x + cos * beside - sin * back, z = captain.z - sin * beside - cos * back;
+        if (shut(x, z)) { x = captain.x - cos * beside - sin * back; z = captain.z + sin * beside - cos * back; }
+        const dx = x - s.x, dz = z - s.z, gap = Math.hypot(dx, dz);
+        if (!s.set || gap > 24) { s.x = x; s.z = z; s.heading = captain.heading; s.pace = 0; s.set = true; }
+        else {
+            const v = gap < .4 ? 0 : Math.min(gap * 2.2, 22);
+            s.x += dx / (gap || 1) * v * dt; s.z += dz / (gap || 1) * v * dt;
+            s.pace += (v / FIELD_METRE - s.pace) * (1 - Math.exp(-dt * 6));
+            const turn = angle((s.pace > .8 ? Math.atan2(dx, dz) : captain.heading) - s.heading);
+            s.heading += turn * (1 - Math.exp(-dt * 5));
+        }
+        const now = clock.elapsedTime, y = elevation(s.x, s.z), mount = beast.current?.[0], fast = s.pace;
+        if (mount) {
+            const clip: ClipName = fast > 4 ? 'run' : fast > 1.7 ? 'trot' : fast > .3 ? 'walk' : 'idle';
+            if (mount.clip !== clip) mount.since = now;
+            Object.assign(mount, { x: s.x, y, z: s.z, facing: s.heading, clip, rate: 1 });
+        }
+        const clip: ClipName = mounted ? fast > 4 ? 'ride-charge' : 'ride' : fast > 2.2 ? 'run' : fast > .25 ? 'walk' : 'breathe';
+        if (him.clip !== clip) him.since = now;
+        Object.assign(him, { x: s.x, y: y + (mounted ? SADDLE.horse * FIELD_METRE : 0), z: s.z, facing: s.heading, clip, rate: 1 });
+        const hand = .36 * FIELD_METRE, fore = .24 * FIELD_METRE;
+        stand.x = s.x - Math.cos(s.heading) * hand + Math.sin(s.heading) * fore; stand.z = s.z + Math.sin(s.heading) * hand + Math.cos(s.heading) * fore;
+        stand.y = y + (mounted ? .85 * FIELD_METRE : 0);
+        stand.heading = s.heading; stand.lean = Math.min(.14, fast * .03); stand.hidden = false;
+    });
+    return <>
+        <Crowd members={rider} metre={FIELD_METRE} clips={MOUNTED_OR_FOOT} live={man} drive={led} />
+        {mounted && <Crowd members={horse} metre={FIELD_METRE} clips={PACES} live={beast} drive={led} />}
+        <Colours sim={sim} side="player" color={color} lane={0} stand={stand} />
+    </>;
+}
+
+export function Commander({ sim, environment, elevation, color }: { sim: BattleState; environment: EnvironmentId; elevation: (x: number, z: number) => number; color: string }) {
     const who = commanderOf(sim.config), { horse } = who;
     const crowd = who.model.startsWith('c-');
     const root = useRef<THREE.Group>(null), ring = useRef<THREE.Mesh>(null);
@@ -40,7 +93,7 @@ export function Commander({ sim, environment, elevation }: { sim: BattleState; e
     const ground = useBattleHud(s => s.ground);
     const held = useRef(new Set<string>()), sprint = useRef(false);
     const groups = useMemo<{ x: number; z: number; count: number }[]>(() => [], []);
-    const body = useRef({ stride: 0, tilt: 0, phase: 0, rear: 9, hurt: 0, whiz: 0, carried: -Infinity, seen: false, sent: 0, stuck: 0 });
+    const body = useRef({ stride: 0, tilt: 0, phase: 0, rear: 9, hurt: 0, whiz: 0, carried: -Infinity, seen: false, sent: 0, stuck: 0, search: .7 });
     const figure = useMemo<Member[]>(() => crowd ? [{ kind: who.model.slice(2), position: [0, -60, 0], tint: who.tint, clip: horse ? 'ride' : 'breathe' }] : [], [crowd, who, horse]);
     const steed = useMemo<Member[]>(() => horse ? [{ kind: horse, position: [0, -60, 0], clip: 'idle', size: 1.04 }] : [], [horse]);
 
@@ -165,6 +218,17 @@ export function Commander({ sim, environment, elevation }: { sim: BattleState; e
                 sim.impacts.push({ x: captain.x + Math.sin(a) * far, z: captain.z + Math.cos(a) * far, t: 0, big: false });
                 sound.whiz(sim.config.era, Math.random() * 2 - 1);
             }
+            // where the lines have not met yet the first shells and shafts already search the ground ahead
+            b.search -= dt;
+            if (b.search < 0) {
+                b.search = .9 + Math.random() * 1.1;
+                const a = captain.heading + (Math.random() - .5) * 1.7, far = 13 + Math.random() * 17, guns = usesFirearms(sim.config);
+                for (let i = 0; i < (guns ? 1 : 7); i++) {
+                    const x = captain.x + Math.sin(a) * far + (i ? (Math.random() - .5) * 9 : 0), z = captain.z + Math.cos(a) * far + (i ? (Math.random() - .5) * 9 : 0);
+                    sim.impacts.push({ x, z, t: 0, big: guns });
+                }
+                if (guns) sim.fx.booms++;
+            }
             if (me.hurt > b.hurt + .13) { jolt(.22 + me.hurt * .2); b.hurt = me.hurt; sound.thud(); if (horse && speed < 3 && b.rear > 6) b.rear = 0; }
             b.hurt = Math.min(b.hurt, me.hurt);
         } else b.hurt = 0;
@@ -205,6 +269,7 @@ export function Commander({ sim, environment, elevation }: { sim: BattleState; e
     });
 
     return <>
+        <Standard sim={sim} color={color} elevation={elevation} />
         <group ref={root}>
             {!crowd && <Person model={who.model} metre={FIELD_METRE * 1.04} clip={horse ? riding : 'breathe'} gait={horse ? undefined : gait} />}
             {!horse && <mesh rotation-x={-Math.PI / 2} position-y={.06} renderOrder={1}>

@@ -370,8 +370,8 @@ export const coldWarScript: ExperienceScript = {
             environment: 'berlin-1948',
             next: 'cuba-intro',
             shots: [
-                { path: [[27, 9, 22], [21, 6.4, -6]], lookPath: [[8, 4, -40], [7, 5, -58]], duration: 12, fov: 52 },
-                { path: [[-1, 3.8, -102], [1, 4.6, -92]], lookPath: [[11, 3.6, -66], [11, 4.2, -60]], duration: 11, fov: 48 },
+                { path: [[38.56, 5.52, -2.64], [33.76, 4.56, -5.52]], lookPath: [[20.8, 2.88, -24.24]], duration: 8, fov: 50 },
+                { path: [[-34.36, 5.52, 25.2], [-30.04, 4.2, 21.84]], lookPath: [[-31, 2.16, 1.2]], duration: 8, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Soviet tanks pull back. Stalin is not ready to fight America, which still has the only atomic bomb. The trucks roll into West Berlin, and the blockade collapses.', hold: 4.4 },
@@ -385,7 +385,8 @@ export const coldWarScript: ExperienceScript = {
             environment: 'berlin-1948',
             next: 'ending',
             shots: [
-                { path: [[-30, 20, 60], [-10, 14, 30]], lookPath: [[0, 6, -50], [0, 6, -56]], duration: 12, fov: 50 },
+                { path: [[2.16, 5.52, 39.68], [6.96, 4.32, 36.8]], lookPath: [[7.44, 2.64, 16.64]], duration: 8, fov: 47 },
+                { path: [[66.32, 5.04, 40.72], [62.96, 4.32, 36.88]], lookPath: [[62.24, 3.12, 20.08]], duration: 8, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Western garrisons leave Berlin. The whole city becomes the capital of a Soviet-run East Germany, and Stalin learns that pressure works.', hold: 4.4 },
@@ -866,9 +867,10 @@ export const coldWarScript: ExperienceScript = {
             id: 'invasion-fails',
             environment: 'cuba-1962',
             next: 'ending',
-            cast: [{ id: 'castro', position: [6, 0, -10], facing: -0.3, pose: 'command' }],
+            cast: [{ id: 'castro', position: [-16.2, 0, -35.4], facing: 0.5, pose: 'command' }],
             shots: [
-                { path: [[20, 16, 30], [10, 10, 10]], lookPath: [[0, 8, -40], [4, 6, -14]], duration: 12, fov: 50 },
+                { path: [[-3.28, 5.52, 41.68], [1.52, 4.32, 38.32]], lookPath: [[2.48, 2.64, 17.2]], duration: 8, fov: 48 },
+                { path: [[-10.68, 4.56, -18.16], [-13.08, 3.96, -21.52]], lookPath: [[-14.52, 4.08, -41.2]], duration: 8, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The beachhead is thrown back into the sea. For the second time in eighteen months, Castro has defeated an American invasion, and this time the whole world watched.', hold: 4.4 },

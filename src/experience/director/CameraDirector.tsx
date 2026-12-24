@@ -197,6 +197,16 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         else camera.clearViewOffset();
     }, [walking, briefing, camera, directedEnding, phase, portrait, size.height, size.width]);
 
+    /** Moves the picture up, as a share of its height, so that the panel with an order's choices does not lie over the commander. */
+    const lift = useRef(0);
+    const raise = (to: number, dt: number) => {
+        if (lift.current === to) return;
+        lift.current += (to - lift.current) * (reduced ? 1 : 1 - Math.exp(-dt * 6));
+        if (Math.abs(lift.current - to) < .002) lift.current = to;
+        if (lift.current) camera.setViewOffset(size.width, size.height, 0, lift.current * size.height, size.width, size.height);
+        else camera.clearViewOffset();
+    };
+
     // Reset clocks on beat change; aim orbit camera for interactive beats.
     useLayoutEffect(() => {
         clockRef.current = 0;
@@ -425,9 +435,11 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 camera.position.lerpVectors(controls.target, boom.current.full, boom.current.free);
                 camera.lookAt(controls.target);
             }
+            raise(useBattleHud.getState().event ? .2 : 0, dt);
             if (!reduced) shake(camera, dt);
             return;
         }
+        if (lift.current) raise(0, 9);
         if (descent.current.landed || descent.current.t) {
             // back up the hill
             descent.current.landed = false;

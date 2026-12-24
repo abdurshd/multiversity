@@ -63,7 +63,8 @@ function works(id: string, field: BattleDeployment) {
             rocks.push(b(x, y(x,z) + .09, z, size, size * .72, size, ['#525453','#747372','#a69679'][i % 3], [rand(),rand(),rand()]));
         }
         for (let x = -102; x < 103; x += 3) {
-            if (Math.abs(x - 9) < 7 || Math.abs(x + 76) < 5) continue;
+            // the engineers have blown lanes through the wire
+            if (Math.abs(x - 9) < 7 || Math.abs(x + 76) < 5 || Math.abs(x + 24) < 6 || Math.abs(x - 41) < 5 || Math.abs(x + 49) < 4) continue;
             const z = -7;
             pieces.push(b(x, 1, z, .21, 2.4, .21, shadow, [.22,0,0]));
             for (const h of [.65, 1.45]) pieces.push(b(x + 1.5, h, z, 3.2, .085, .1, '#2b2924'));

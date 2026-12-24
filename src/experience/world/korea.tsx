@@ -9,6 +9,7 @@ import { Truce } from './korea/Truce';
 import { KremlinStudy, Washington } from './korea/Rooms1950';
 import { Yeouido } from './korea/Yeouido';
 import type { Point } from './korea/scenery';
+import { Aftermath } from './aftermath/Aftermath';
 
 const finaleViews = {
     'neutral-korea': { at: [1, 6, 13], target: [0, 1.05, -13] },
@@ -75,6 +76,7 @@ export function Busan1950() {
     const beat = useStagingBeat();
     return <>
         {beat === 'pusan-falls' ? <Evacuation /> : <RiverFront beat={beat || 'pusan-battle'} />}
+        <Aftermath />
         <EndingView />
     </>;
 }
