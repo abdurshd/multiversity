@@ -1,8 +1,9 @@
-import { Mesh, Vector3, type Material, type Object3D } from 'three';
+import { InstancedMesh, Matrix4, Mesh, Vector3, type Material, type Object3D } from 'three';
 
 /* A coarse plan of everything solid around a street: for each square of ground, from what height to what height it is
    filled. Made once when the walk begins, so that keeping the camera out of the walls costs nothing while walking. */
 const CELL = 1.2;
+const place = new Matrix4();
 const a = new Vector3(), b = new Vector3(), c = new Vector3(), ab = new Vector3(), ac = new Vector3();
 
 export interface Clearance { left: number; top: number; wide: number; deep: number; low: Float32Array; high: Float32Array }
@@ -14,7 +15,8 @@ function solid(node: Object3D): node is Mesh {
     return skins.every(m => m.visible && !m.transparent && m.depthWrite);
 }
 
-export function surveyStreet(scene: Object3D, bounds: readonly [number, number, number, number], floor: number): Clearance {
+/** With trees the crowns count as well, for a lens that hangs high over a field instead of walking under them. */
+export function surveyStreet(scene: Object3D, bounds: readonly [number, number, number, number], floor: number, trees = false): Clearance {
     const margin = 42, left = bounds[0] - margin, top = bounds[2] - margin;
     const wide = Math.ceil((bounds[1] - bounds[0] + margin * 2) / CELL), deep = Math.ceil((bounds[3] - bounds[2] + margin * 2) / CELL);
     const low = new Float32Array(wide * deep).fill(Infinity), high = new Float32Array(wide * deep).fill(-Infinity);
@@ -46,6 +48,21 @@ export function surveyStreet(scene: Object3D, bounds: readonly [number, number, 
                     const k = z * wide + x;
                     if (min < low[k]) low[k] = min;
                     if (max > high[k]) high[k] = max;
+                }
+            }
+        }
+        if (trees && node.parent?.userData.wood && (node as InstancedMesh).isInstancedMesh) {
+            const stand = node as InstancedMesh;
+            for (let i = 0; i < stand.count; i++) {
+                stand.getMatrixAt(i, place);
+                place.premultiply(stand.matrixWorld);
+                a.setFromMatrixPosition(place);
+                const tall = b.setFromMatrixColumn(place, 1).length(), reach = tall * .32;
+                for (let x = Math.floor((a.x - reach - left) / CELL); x <= (a.x + reach - left) / CELL; x++) for (let z = Math.floor((a.z - reach - top) / CELL); z <= (a.z + reach - top) / CELL; z++) {
+                    if (x < 0 || z < 0 || x >= wide || z >= deep) continue;
+                    const k = z * wide + x;
+                    low[k] = Math.min(low[k], a.y + tall * .3);
+                    high[k] = Math.max(high[k], a.y + tall * .95);
                 }
             }
         }

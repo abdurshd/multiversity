@@ -16,7 +16,7 @@ export interface Planted {
 }
 
 /** Crowns are looked through when the ground is mapped from above. */
-const AIRY = { airy: true };
+const AIRY = { airy: true, wood: true };
 const LEAF: Record<Species, string> = {
     oak: '#66743f', linden: '#728046', poplar: '#6d7c42', cypress: '#3f5a38', pine: '#4d6640', spruce: '#3c5a44', palm: '#7d9446', bare: '#ffffff', bush: '#667a3c',
 };

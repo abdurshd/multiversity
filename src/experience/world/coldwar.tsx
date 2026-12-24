@@ -193,8 +193,10 @@ function Autobahn({ through }: { through: boolean }) {
     ]), []);
     const pines = useMemo<Vec3[]>(() => {
         const random = mulberry32(48);
-        return Array.from({ length: 70 }, () => [(random() > .5 ? 1 : -1) * (46 + random() ** 1.6 * 60), 0, -150 + random() * 270]);
-    }, []);
+        const trees = Array.from({ length: 70 }, (): Vec3 => [(random() > .5 ? 1 : -1) * (46 + random() ** 1.6 * 60), 0, -150 + random() * 270]);
+        // the fight is watched from beyond the right-hand verge
+        return through ? trees : trees.filter(([x, , z]) => x < 0 || z < -24);
+    }, [through]);
     return (
         <group>
             <mesh receiveShadow position={[0, .03, 0]} rotation={[-Math.PI / 2, 0, 0]}>

@@ -8,8 +8,9 @@ import { useExperience } from '../store';
 import type { CameraShot, CastPlacement, Vec3 } from '../types';
 import { useTimurNavigation } from '../ui/timurNavigation';
 import { simRef } from '../battle/BattleView';
-import { useBattleHud } from '../battle/battleSim';
-import { fieldFov, fieldShot } from './fieldShot';
+import { useBattleHud, type BattleState } from '../battle/battleSim';
+import { fieldFov, fieldShot, type Vantage } from './fieldShot';
+import { bestVantage } from './vantage';
 import { battleDeployment } from '../battle/deployment';
 import { walkShot } from './walkShot';
 import { shake } from './shake';
@@ -115,6 +116,8 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const reduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const shot = useRef<ReturnType<typeof fieldShot> | null>(null);
     const lastSample = useRef(-1);
+    /** Where the fight is watched from, on a plan of the buildings and trees around it. */
+    const watch = useRef<{ sim: BattleState; map: Clearance; at: number; surveys: number; from: Vantage } | null>(null);
     const wasChoosing = useRef(false);
     const aspect = size.width / Math.max(1, size.height);
     const portrait = size.width < 768 && size.width < size.height;
@@ -356,7 +359,17 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             if (!sim || sim.deployment !== field) return;
             const choosing = !!useBattleHud.getState().event;
             if (!shot.current || sim.time - lastSample.current > .15 || choosing !== wasChoosing.current) {
-                shot.current = fieldShot(field, aspect, choosing, sim);
+                let post = watch.current;
+                if (post?.sim !== sim || post.surveys < 2 && sim.time > 1) {
+                    // a second look once everything on the field has loaded
+                    const map = surveyStreet(scene, [-110, 110, -110, 110], 2, true);
+                    post = watch.current = { sim, map, at: -9, surveys: post?.sim === sim ? 2 : 1, from: post?.sim === sim ? post.from : { turn: 0, rise: 0 } };
+                }
+                if (Math.abs(sim.time - post.at) > 2.5) {
+                    post.at = sim.time;
+                    post.from = bestVantage(post.map, field, aspect, sim, post.from);
+                }
+                shot.current = fieldShot(field, aspect, choosing, sim, post.from);
                 lastSample.current = sim.time;
                 wasChoosing.current = choosing;
             }
