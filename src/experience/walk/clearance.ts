@@ -1,0 +1,70 @@
+import { Mesh, Vector3, type Material, type Object3D } from 'three';
+
+/* A coarse plan of everything solid around a street: for each square of ground, from what height to what height it is
+   filled. Made once when the walk begins, so that keeping the camera out of the walls costs nothing while walking. */
+const CELL = 1.2;
+const a = new Vector3(), b = new Vector3(), c = new Vector3(), ab = new Vector3(), ac = new Vector3();
+
+export interface Clearance { left: number; top: number; wide: number; deep: number; low: Float32Array; high: Float32Array }
+
+function solid(node: Object3D): node is Mesh {
+    const mesh = node as Mesh & { isInstancedMesh?: boolean; isSkinnedMesh?: boolean };
+    if (!mesh.isMesh || mesh.isInstancedMesh || mesh.isSkinnedMesh || !mesh.geometry.attributes.position) return false;
+    const skins = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as Material[];
+    return skins.every(m => m.visible && !m.transparent && m.depthWrite);
+}
+
+export function surveyStreet(scene: Object3D, bounds: readonly [number, number, number, number], floor: number): Clearance {
+    const margin = 42, left = bounds[0] - margin, top = bounds[2] - margin;
+    const wide = Math.ceil((bounds[1] - bounds[0] + margin * 2) / CELL), deep = Math.ceil((bounds[3] - bounds[2] + margin * 2) / CELL);
+    const low = new Float32Array(wide * deep).fill(Infinity), high = new Float32Array(wide * deep).fill(-Infinity);
+    const right = left + wide * CELL, bottom = top + deep * CELL;
+    let budget = 900000;
+    const visit = (node: Object3D) => {
+        if (!node.visible) return;
+        if (solid(node)) {
+            const { attributes: { position }, index } = node.geometry;
+            const count = (index ? index.count : position.count) / 3;
+            budget -= count;
+            for (let t = 0; budget > 0 && t < count; t++) {
+                const i = t * 3;
+                a.fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(node.matrixWorld);
+                b.fromBufferAttribute(position, index ? index.getX(i + 1) : i + 1).applyMatrix4(node.matrixWorld);
+                c.fromBufferAttribute(position, index ? index.getX(i + 2) : i + 2).applyMatrix4(node.matrixWorld);
+                const max = Math.max(a.y, b.y, c.y), min = Math.min(a.y, b.y, c.y);
+                if (max < floor + 1.4 || Math.max(a.x, b.x, c.x) < left || Math.min(a.x, b.x, c.x) > right || Math.max(a.z, b.z, c.z) < top || Math.min(a.z, b.z, c.z) > bottom) continue;
+                ab.subVectors(b, a); ac.subVectors(c, a);
+                const long = Math.max(ab.length(), ac.length(), b.distanceTo(c));
+                // posts, wires and trim do not stand in anyone's way
+                if (long < .3 || long > 160 || ab.cross(ac).length() / long < .4) continue;
+                ab.subVectors(b, a);
+                const n = Math.min(60, Math.ceil(long / CELL * 1.4));
+                for (let u = 0; u <= n; u++) for (let v = 0; v <= n - u; v++) {
+                    const s = u / n, r = v / n;
+                    const x = Math.floor((a.x + ab.x * s + ac.x * r - left) / CELL), z = Math.floor((a.z + ab.z * s + ac.z * r - top) / CELL);
+                    if (x < 0 || z < 0 || x >= wide || z >= deep) continue;
+                    const k = z * wide + x;
+                    if (min < low[k]) low[k] = min;
+                    if (max > high[k]) high[k] = max;
+                }
+            }
+        }
+        for (const child of node.children) visit(child);
+    };
+    visit(scene);
+    return { left, top, wide, deep, low, high };
+}
+
+/** How much of the way from the walker's head to the lens is free, from 0 to 1. */
+export function clearWay(plan: Clearance, from: Vector3, to: Vector3) {
+    const dx = to.x - from.x, dy = to.y - from.y, dz = to.z - from.z, length = Math.hypot(dx, dy, dz);
+    const steps = Math.ceil(length / (CELL * .5));
+    for (let i = 2; i <= steps; i++) {
+        const t = i / steps, y = from.y + dy * t;
+        const x = Math.floor((from.x + dx * t - plan.left) / CELL), z = Math.floor((from.z + dz * t - plan.top) / CELL);
+        if (x < 0 || z < 0 || x >= plan.wide || z >= plan.deep) return 1;
+        const k = z * plan.wide + x;
+        if (y > plan.low[k] && y < plan.high[k]) return Math.max(0, t - 1.6 / length);
+    }
+    return 1;
+}

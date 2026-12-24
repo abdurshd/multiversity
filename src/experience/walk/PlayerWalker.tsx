@@ -153,8 +153,17 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
             }
             stride = g.speed * dt;
         }
+        if (open && g.speed < 1) {
+            // face the person or the thing you stopped for
+            const spot = beat.hotspots.find(h => h.id === open);
+            if (spot) {
+                const off = Math.atan2(spot.position[0] - position.x, spot.position[2] - position.z) - heading.current;
+                heading.current += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt * 4));
+            }
+        }
         const moving = step.lengthSq() > 0 && stride > 0;
         if (moving) {
+            const fromX = position.x, fromZ = position.z;
             position.addScaledVector(step, stride);
             const [minX, maxX, minZ, maxZ] = zone.bounds;
             position.x = THREE.MathUtils.clamp(position.x, minX, maxX);
@@ -168,6 +177,9 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                     position.z = bz + (dz / gap) * radius;
                 }
             }
+            // nobody runs on the spot against a wall
+            const went = Math.hypot(position.x - fromX, position.z - fromZ);
+            if (went < stride * .5) g.speed = Math.max(went / Math.max(dt, .001), g.speed - brake * 2, 0);
             const aim = steering ? wanted.current : Math.atan2(step.x, step.z);
             let turn = aim - heading.current;
             turn = wish ? Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-dt * 9)) : 0;

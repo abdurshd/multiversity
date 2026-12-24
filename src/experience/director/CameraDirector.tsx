@@ -13,6 +13,7 @@ import { fieldFov, fieldShot } from './fieldShot';
 import { battleDeployment } from '../battle/deployment';
 import { walkShot } from './walkShot';
 import { shake } from './shake';
+import { clearWay, surveyStreet, type Clearance } from '../walk/clearance';
 import { walker } from '../walk/walkState';
 
 const UPWARD = new THREE.Vector3(0, 1, 0);
@@ -123,6 +124,9 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const arrivalTime = useRef(0);
     const focusId = useExperience((s) => s.focusId);
     const followTarget = useRef(new THREE.Vector3());
+    const scene = useThree((s) => s.scene);
+    const plan = useRef<{ beat: string; map: Clearance } | null>(null);
+    const boom = useRef({ free: 1, held: false, full: new THREE.Vector3() });
     const dragging = useRef(false);
     /** Seconds since the player last turned the view by hand. */
     const handsOff = useRef(9);
@@ -184,6 +188,8 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     // Reset clocks on beat change; aim orbit camera for interactive beats.
     useLayoutEffect(() => {
         clockRef.current = 0;
+        boom.current.held = false;
+        boom.current.free = 1;
         transition.current = null;
         choiceOrbit.current = false;
         returnBoom.current = null;
@@ -293,6 +299,13 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             transition.current = { position: controls.target.clone().add(offset), target: controls.target.clone() };
         }
     }, [revision, command, timur, beat, camera]);
+
+    // Before the orbit controls read the camera again, put it back at the distance the player chose.
+    useFrame(() => {
+        if (!boom.current.held) return;
+        boom.current.held = false;
+        camera.position.copy(boom.current.full);
+    }, -2);
 
     useFrame((_, delta) => {
         const dt = Number.isFinite(delta) ? THREE.MathUtils.clamp(delta, 0, 0.25) : 0;
@@ -429,6 +442,17 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             controls.target.add(step);
             camera.position.add(step);
             controls.update();
+            // stay on this side of the walls: the lens comes closer, and goes back out when the way is free
+            if (!interior) {
+                if (plan.current?.beat !== beat.id) plan.current = { beat: beat.id, map: surveyStreet(scene, beat.walk!.bounds, beat.walk!.start[1]) };
+                const free = Math.max(.32, clearWay(plan.current.map, controls.target, camera.position));
+                boom.current.free += (free - boom.current.free) * (1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
+                if (boom.current.free < .995) {
+                    boom.current.full.copy(camera.position);
+                    boom.current.held = true;
+                    camera.position.lerpVectors(controls.target, boom.current.full, boom.current.free);
+                }
+            }
             return;
         }
         const destination = transition.current;
