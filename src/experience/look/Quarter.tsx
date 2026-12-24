@@ -9,8 +9,10 @@ export interface Plot { x: number; z: number; wide: number; deep: number; high?:
 const flat = () => 0;
 
 /** Houses on the given plots. Sizes are in scene units. */
-export function Quarter({ plots, style, lamps = 0, height = flat, shadow = true }: {
-    plots: Plot[]; style: CityStyle; lamps?: number; height?: (x: number, z: number) => number; shadow?: boolean;
+export function Quarter({ plots, style, lamps = 0, soot = 0, height = flat, shadow = true }: {
+    plots: Plot[]; style: CityStyle; lamps?: number;
+    /** How far a fire has blackened the walls, from 0 to 1. */
+    soot?: number; height?: (x: number, z: number) => number; shadow?: boolean;
 }) {
     const mesh = useMemo(() => {
         const blocks = plots.map(({ x, z, wide, deep, high = 0, turn = 0 }): Block => {
@@ -25,8 +27,9 @@ export function Quarter({ plots, style, lamps = 0, height = flat, shadow = true 
         });
         const town = new THREE.Mesh(blockMesh(blocks, { height }, style, 0, 0, blocks.length), facade(style, lamps));
         town.receiveShadow = true;
+        town.material.color.setScalar(1 - soot * .82);
         return town;
-    }, [plots, style, lamps, height]);
+    }, [plots, style, lamps, soot, height]);
     useEffect(() => { mesh.castShadow = shadow; }, [mesh, shadow]);
     useEffect(() => () => { mesh.geometry.dispose(); mesh.material.dispose(); }, [mesh]);
     return <primitive object={mesh} />;

@@ -1,3 +1,8 @@
+import { Houses } from './Houses';
+import type { House } from './houseKit';
+import { Model } from './Model';
+import { buildAmbulance } from './vehicles';
+import { buildParasolTable, buildPlainTable, buildStackedChairs } from './cafe';
 import { FreightBays } from './places/FreightBays';
 import { Ward } from './places/Ward';
 import { useVisit } from '../story/visit';
@@ -196,6 +201,9 @@ export function WuhanHospital({visiting=false}:{visiting?:boolean}) {
 
 // ─── The street outside the hospital ───────────────────────────────────────
 
+/** Scene units in a metre on this square. */
+const METRE = 3.4;
+
 function Ambulance({ at, heading = 0 }: { at: Vec3; heading?: number }) {
     const lights = useRef<THREE.Group>(null);
     useFrame(({ clock }) => {
@@ -203,49 +211,55 @@ function Ambulance({ at, heading = 0 }: { at: Vec3; heading?: number }) {
         lights.current?.children.forEach((child, i) => { child.visible = i % 2 === 0 ? on : !on; });
     });
     return (
-        <group position={at} rotation={[0, heading, 0]}>
-            <InstancedBoxes shadow items={[
-                b(0, 3.3, -0.8, 5, 4.6, 8.4, '#f4f6f6'), b(0, 2.5, 4.6, 4.8, 3, 2.6, '#f4f6f6'), b(0, 3.6, 4.2, 4.5, 1.4, 1.8, '#2a3740'),
-                b(0, 2.6, -0.8, 5.06, 0.7, 8.44, '#c8382e'), b(0, 0.9, 0, 4.6, 0.5, 11, '#39434a'),
-                ...[[-2.3, 3.6], [2.3, 3.6], [-2.3, -3.2], [2.3, -3.2]].map(([x, z]) => b(x, 0.9, z, 0.7, 1.8, 1.8, '#1c2126')),
-                b(2.54, 3.9, -0.8, 0.04, 1.6, 0.5, '#c8382e'), b(2.54, 3.9, -0.8, 0.04, 0.5, 1.6, '#c8382e'),
-                b(-2.54, 3.9, -0.8, 0.04, 1.6, 0.5, '#c8382e'), b(-2.54, 3.9, -0.8, 0.04, 0.5, 1.6, '#c8382e'),
-            ]} />
+        <group position={at} rotation={[0, heading, 0]} scale={METRE * .92}>
+            <Model build={buildAmbulance} roughness={.34} metalness={.12} />
             <group ref={lights}>
-                <mesh position={[-1.4, 5.8, 2.6]}><boxGeometry args={[1.2, 0.5, 0.7]} /><meshBasicMaterial color="#3f8fff" toneMapped={false} /></mesh>
-                <mesh position={[1.4, 5.8, 2.6]}><boxGeometry args={[1.2, 0.5, 0.7]} /><meshBasicMaterial color="#3f8fff" toneMapped={false} /></mesh>
+                {[-.48, .48].map(x => <group key={x} position={[x, 2.97, .8]}>
+                    <mesh><boxGeometry args={[.46, .13, .26]} /><meshBasicMaterial color="#4f9bff" toneMapped={false} /></mesh>
+                    <pointLight color="#3f8fff" intensity={26} distance={22} decay={1.7} />
+                </group>)}
             </group>
         </group>
     );
 }
 
-/** A row of street buildings with shop fronts, seen from the square. */
-function StreetRow({ x, facing, tones, seed, lit }: { x: number; facing: 1 | -1; tones: string[]; seed: number; lit: boolean }) {
-    const { walls, panes } = useMemo(() => {
-        const random = mulberry32(seed);
-        const walls: Placement[] = [];
-        const panes: Placement[] = [];
-        let z = -34;
-        for (let i = 0; i < 5; i++) {
-            const depth = 15 + random() * 4;
-            const height = 20 + Math.floor(random() * 3) * 4;
-            const tone = tones[i % tones.length];
-            walls.push(b(x, height / 2, z + depth / 2, 18, height, depth - 0.4, tone), b(x, height + 0.5, z + depth / 2, 19, 1, depth, '#59504a'));
-            walls.push(b(x + facing * 9.2, 2.6, z + depth / 2, 0.4, 5.2, depth - 3, '#3a3f44'));
-            for (let floor = 0; floor < Math.floor((height - 8) / 4); floor++) for (let k = 0; k < 3; k++) {
-                const on = lit && random() > 0.45;
-                panes.push(b(x + facing * 9.06, 9 + floor * 4, z + 2.8 + k * ((depth - 5.6) / 2), 0.1, 2.4, 1.8, on ? '#ffd9a0' : '#2c3944'));
-            }
-            z += depth;
-        }
-        return { walls, panes };
-    }, [x, facing, tones, seed, lit]);
-    return (
-        <group>
-            <InstancedBoxes shadow items={walls} />
-            <GlowBoxes items={panes} boost={lit ? 1.1 : 0.9} />
-        </group>
-    );
+const AWNINGS = ['#a8342a', '#2f5d4a', undefined, '#8a6a2a'], WOODWORK = ['#2f4a44', '#6b2f2a', '#2c3a4e', '#4a3a2c'];
+
+/** One side of the square: tall old houses in Europe, plain concrete ones in Wuhan. */
+function StreetRow({ side, wuhan, lit }: { side: 1 | -1; wuhan: boolean; lit: boolean }) {
+    const list = useMemo(() => {
+        const random = mulberry32((wuhan ? 21 : 23) + side), tones = wuhan ? WUHAN_TONES : EUROPE_TONES, shutters = ['#5a6e5c', '#6a7a86', '#8a5a40'];
+        let z = -46;
+        return Array.from({ length: 4 }, (_, i): House => {
+            const wide = 8.4 + random() * 2.4, front = side * 48, deep = 9;
+            z += wide * METRE / 2;
+            const at: Vec3 = [front + side * deep * METRE / 2, 0, z];
+            z += wide * METRE / 2 + .1;
+            return {
+                at, turn: side > 0 ? -Math.PI / 2 : Math.PI / 2, wide, deep, floors: wuhan ? 4 + i % 3 : 3 + (i * 3 + (side > 0 ? 1 : 0)) % 2, seed: i + 7 + side,
+                wall: tones[(i + (side > 0 ? 2 : 0)) % tones.length], shutters: wuhan ? undefined : shutters[(i + side + 3) % 3], balconies: !wuhan && i % 2 === (side > 0 ? 0 : 1) || wuhan && i % 2 === 0,
+                shop: wuhan ? ['#7a2f28', '#3a4a52'][i % 2] : WOODWORK[(i + side + 4) % 4], awning: wuhan ? undefined : side > 0 && i === 1 ? '#a8342a' : AWNINGS[(i + side + 4) % 4], flat: wuhan,
+            };
+        });
+    }, [side, wuhan]);
+    return <Houses list={list} metre={METRE} lit={lit ? .62 : .14} />;
+}
+
+/** The city hospital fills the end of the square. */
+function Hospital({ wuhan, lit }: { wuhan: boolean; lit: boolean }) {
+    const list = useMemo((): House[] => [
+        { at: [0, 0, -61], wide: 21, deep: 11, floors: wuhan ? 6 : 4, wall: wuhan ? '#c4c9ca' : '#dcd2bd', trim: wuhan ? '#aeb6b8' : '#efe8d9', flat: wuhan, seed: 3 },
+        ...[-1, 1].map((s): House => ({ at: [s * 53, 0, -66], wide: 10, deep: 10, floors: wuhan ? 4 : 3, wall: wuhan ? '#b3babb' : '#cfc3aa', trim: wuhan ? '#a2aaac' : '#e6dfcf', flat: wuhan, seed: 5 + s })),
+    ], [wuhan]);
+    return <Houses list={list} metre={METRE} lit={lit ? .7 : .4} />;
+}
+
+const TABLES: [number, number][] = [[36, 4], [36, 12.5], [36, 21], [42.5, 8.5], [42.5, 17]];
+function Terrace({ closed }: { closed: boolean }) {
+    return <group>
+        {closed ? [[42, 2], [42, 22], [42, 12]].map(([x, z]) => <Model key={z} build={buildStackedChairs} position={[x, 0, z]} rotation={[0, -1.4, 0]} scale={METRE} roughness={.7} metalness={0} grain="none" />)
+            : TABLES.map(([x, z], i) => <Model key={z} build={i % 2 ? buildPlainTable : buildParasolTable} position={[x, 0, z]} rotation={[0, i * 1.3, 0]} scale={METRE} roughness={.7} metalness={0} grain="none" both />)}
+    </group>;
 }
 
 function CaseBoard() {
@@ -298,23 +312,18 @@ export function CovidCity() {
     const paving = useMemo(() => pavingTexture([12, 12]), []);
     const hospital = useMemo(() => {
         const items: Placement[] = [
-            b(0, 15, -54, 84, 30, 24, wuhan ? '#c9cfd0' : '#e2ddd2'), b(0, 30.6, -54, 86, 1.2, 25, '#7a8488'),
-            b(0, 7.2, -39, 26, 0.7, 8, '#7a8488'), b(-12, 3.6, -35.6, 0.8, 7.2, 0.8, '#9aa4a8'), b(12, 3.6, -35.6, 0.8, 7.2, 0.8, '#9aa4a8'),
+            // glazed entrance and its canopy
+            b(0, 9.8, -36.5, 30, .9, 12, '#7f8a8e'), b(0, 9.2, -36.5, 29, .3, 11.4, '#e9ecec'),
+            b(-13.4, 4.7, -31.8, .8, 9.4, .8, '#9aa4a8'), b(13.4, 4.7, -31.8, .8, 9.4, .8, '#9aa4a8'),
+            ...[-9.6, -4.8, 0, 4.8, 9.6].map(x => b(x, 4.4, -41.8, .4, 8.8, .5, '#5f6a70')), b(0, 8.8, -41.8, 19.6, .5, .5, '#5f6a70'),
             b(0, 0.14, 50, 220, 0.28, 16, '#3a3d42'),
-            // café terrace on the right
-            b(46.4, 6.4, 12, 2.6, 0.3, 16, wuhan ? '#59626a' : '#b5332a'), b(46.4, 6.1, 12, 2.7, 0.3, 16.2, '#f4efe2'),
-            ...[[38, 6], [38, 12], [38, 18], [42, 9], [42, 15]].flatMap(([x, z]) => [b(x, 1.5, z, 2.2, 0.2, 2.2, '#e9e2d2'), b(x, 0.75, z, 0.3, 1.5, 0.3, '#59504a')]),
+            ...Array.from({ length: 16 }, (_, i) => b(-104 + i * 14, .3, 50, 6, .03, .5, '#d8d6cc')),
         ];
-        for (let c = 0; c < 12; c++) for (let r = 0; r < 4; r++) {
-            const x = -38.5 + c * 7;
-            if (Math.abs(x) < 13 && r === 0) continue;
-            items.push(b(x, 6 + r * 6, -41.9, 4.4, 3.4, 0.2, '#3d4c57'));
-        }
         return items;
-    }, [wuhan]);
+    }, []);
     const glow = useMemo(() => [
-        b(0, 3.6, -41.8, 20, 7, 0.2, '#f6ecd6'),
-        b(0, 11.4, -41.6, 1.6, 5, 0.3, '#e03a2a'), b(0, 11.4, -41.6, 5, 1.6, 0.3, '#e03a2a'),
+        b(0, 4.4, -42.1, 19, 8.6, 0.2, '#e9dfc6'),
+        b(-10.6, 9.8, -30.3, .8, 2.6, 0.2, '#e03a2a'), b(-10.6, 9.8, -30.3, 2.6, .8, 0.2, '#e03a2a'),
     ], []);
     const tent = useMemo(() => [
         b(22, 3, -26, 12, 6, 9, '#f4f6f6'), b(22, 6.6, -26, 12.6, 1.4, 9.6, '#e3e9ea', [0, 0, 0]), b(22, 3, -21.4, 4, 4.6, 0.2, '#39434a'),
@@ -327,7 +336,6 @@ export function CovidCity() {
     const barriers = useMemo(() => [-30, -18, -6, 6, 18, 30].flatMap((x) => [
         b(x, 1.6, 40, 10, 0.5, 0.4, '#e8b923'), b(x, 0.9, 40, 10, 0.4, 0.4, '#2b3238'), b(x - 4.6, 1, 40, 0.4, 2, 1.4, '#2b3238'), b(x + 4.6, 1, 40, 0.4, 2, 1.4, '#2b3238'),
     ]), []);
-    const stackedChairs = useMemo(() => [[35, 4], [35, 20]].flatMap(([x, z]) => Array.from({ length: 5 }, (_, i) => b(x, 0.6 + i * 0.5, z, 1.6, 0.3, 1.6, '#7a6a55'))), []);
     return (
         <group>
             <mesh receiveShadow position={[0, 0.04, 0]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -336,9 +344,11 @@ export function CovidCity() {
             </mesh>
             <InstancedBoxes shadow items={hospital} />
             <GlowBoxes items={glow} boost={1.05} />
-            <Sign lit={false} text={wuhan ? '武汉市中心医院' : 'OSPEDALE · HOSPITAL'} at={[0, 22, -41.8]} width={34} height={3} color={wuhan ? '#a8342a' : '#3d4c57'} />
-            <StreetRow x={-58} facing={1} tones={wuhan ? WUHAN_TONES : EUROPE_TONES} seed={wuhan ? 21 : 23} lit={empty} />
-            <StreetRow x={58} facing={-1} tones={wuhan ? WUHAN_TONES : EUROPE_TONES} seed={wuhan ? 25 : 27} lit={empty} />
+            <Sign lit={false} text={wuhan ? '武汉市中心医院' : 'OSPEDALE · HOSPITAL'} at={[2.4, 11.9, -31.2]} width={21} height={2.6} color={wuhan ? '#a8342a' : '#25323b'} />
+            <Hospital wuhan={wuhan} lit={empty} />
+            <StreetRow side={-1} wuhan={wuhan} lit={empty} />
+            <StreetRow side={1} wuhan={wuhan} lit={empty} />
+            {!wuhan && <Terrace closed={!open && !tracing} />}
             <CityTrees spots={[[-40, 22], [-40, -18], [40, -28], [-26, 34], [26, 34]]} night={false} />
             <Lamps lit={empty} points={[[-12, 0, 30], [12, 0, 30], [-12, 0, 4], [12, 0, 4], [-34, 0, -2], [34, 0, 0]]} height={8} color="#3a4048" />
             {wuhan && <Lanterns />}
@@ -353,17 +363,15 @@ export function CovidCity() {
                 <Crowd spots={[...row([-24, -12, 12, 24], 37, 0), { at: [-6, 0, -26], count: 3, spread: 6, facing: Math.PI }]} palette={['#e9efee', '#3d5a80', '#e9efee']} seed={35} scale={6} />
             </>}
             {crisis && <>
-                {[-28, -15, -2, 11].map((z, i) => <Ambulance key={z} at={[-17 + (i % 2) * 0.6, 0, z]} heading={Math.PI} />)}
-                {open && [24, 37].map((z) => <Ambulance key={z} at={[-17, 0, z]} heading={Math.PI} />)}
+                {[-24, -1, 22].map((z, i) => <Ambulance key={z} at={[-20 + (i % 2) * 0.8, 0, z]} heading={Math.PI} />)}
+                {open && <Ambulance at={[-20, 0, 45]} heading={Math.PI} />}
                 <InstancedBoxes shadow items={tent} />
                 <CaseBoard />
                 <Crowd spots={[{ at: [20, 0, -18], count: 3, spread: 5, facing: 0.4 }, { at: [-8, 0, -30], count: 2, spread: 4, facing: 0.2 }]} palette={WARD_STAFF} seed={37} scale={6} />
-                {!open && <InstancedBoxes items={stackedChairs} />}
                 {open && <Crowd spots={[{ at: [40, 0, 12], count: 16, spread: 12, facing: -1.4 }, { at: [8, 0, 22], count: 14, spread: 20, facing: 2 }, { at: [-30, 0, 24], count: 10, spread: 12, facing: 1 }]} palette={TODAY_PEOPLE} seed={39} scale={6} />}
             </>}
             {empty && <>
                 <Ambulance at={[-17, 0, -28]} heading={Math.PI} />
-                <InstancedBoxes items={stackedChairs} />
                 <Crowd spots={[{ at: [6, 0, -30], count: 2, spread: 3, facing: 0.3 }]} palette={WARD_STAFF} seed={41} scale={6} />
             </>}
             {tracing && <>

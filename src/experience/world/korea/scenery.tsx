@@ -68,10 +68,12 @@ export function MountainChain({ centers, snow = false, seed = 31 }: { centers: [
         const grass = new THREE.Color(snow ? '#7d8a8c' : '#5c7043'), rock = new THREE.Color(snow ? '#5d666c' : '#7c7867'), cap = new THREE.Color(snow ? '#e8eef2' : '#8d9068'), tint = new THREE.Color();
         centers.forEach(([x, z, wide, long, peak], n) => {
             const first = position.length / 3, off = n * .37 + seed * .013;
+            // big mountains have big ridges
+            const broad = Math.max(150, peak * 2.6);
             const height = (px: number, pz: number) => {
                 const u = px / (wide * 1.2), v = pz / (long * 1.2), r = Math.min(1, Math.hypot(u, v) * (1 + (sample(u * .3 + off, v * .3) - .5) * .7));
                 const dome = (1 - r) ** 1.25 * (1 + .7 * r), edge = 1 - r ** 4;
-                return -2 + peak * (dome * (.72 + .42 * ridged(px / 150 + off, pz / 150 + off)) + (sample(px / 46 + off, pz / 46) - .5) * .16 * edge * (1 - dome * .4));
+                return -2 + peak * (dome * (.72 + .42 * ridged(px / broad + off, pz / broad + off)) + (sample(px / 46 + off, pz / 46) - .5) * .16 * edge * (1 - dome * .4));
             };
             for (let i = 0; i <= rings; i++) for (let k = 0; k <= steps; k++) {
                 const angle = k / steps * Math.PI * 2, r = (i / rings) ** .9 * 1.2;
@@ -80,7 +82,7 @@ export function MountainChain({ centers, snow = false, seed = 31 }: { centers: [
                 position.push(x + px, i === rings ? Math.min(y, -2) : y, z + pz);
                 uv.push(px / 21, pz / 21);
                 tint.copy(grass).lerp(cap, THREE.MathUtils.smoothstep(y / peak + (sample(px / 30, pz / 30) - .5) * .5, snow ? .12 : .55, snow ? .4 : 1))
-                    .lerp(rock, THREE.MathUtils.smoothstep(slope, .75, 1.5) * .85).multiplyScalar(.82 + sample(px / 24 + .3, pz / 24) * .36);
+                    .lerp(rock, THREE.MathUtils.smoothstep(slope, snow ? 1.5 : .75, snow ? 3 : 1.5) * .85).multiplyScalar(.82 + sample(px / 24 + .3, pz / 24) * .36);
                 tint.toArray(colour, colour.length);
                 if (i && k < steps) {
                     const p = first + i * (steps + 1) + k, q = p - steps - 1;

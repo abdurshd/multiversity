@@ -1,3 +1,4 @@
+import { Quarter, type Plot } from '../look/Quarter';
 import { Model } from './Model';
 import { buildSwitch, buildSwitchDown } from './modern/offSwitch';
 import { ServiceOrbits } from './places/ServiceOrbits';
@@ -166,27 +167,20 @@ function Placards({ spots, board, text, ink = '#1c1d20' }: { spots: [number, num
 
 /** Towers of a modern skyline, with lit or dead windows. */
 function Skyline({ spots, lit, tone, seed }: { spots: [number, number, number, number][]; lit: boolean; tone: string; seed: number }) {
-    const { blocks, windows } = useMemo(() => {
-        const random = mulberry32(seed);
-        const blocks: Placement[] = [];
-        const windows: Placement[] = [];
+    const { plots, roofs } = useMemo(() => {
+        const random = mulberry32(seed), plots: Plot[] = [], roofs: Placement[] = [];
         for (const [x, z, w, h] of spots) {
-            blocks.push(b(x, h / 2, z, w, h, w, tone), b(x, h + 1.4, z, w * 0.5, 2.8, w * 0.5, '#3b434c'));
-            for (let y = 5; y < h - 2; y += 4.4) {
-                const on = random() > (lit ? 0.25 : 0.86);
-                windows.push(b(x, y, z + w / 2 + 0.06, w * 0.86, 1.7, 0.1, on ? '#ffd9a0' : '#1f2933'));
-                windows.push(b(x - w / 2 - 0.06, y, z, 0.1, 1.7, w * 0.86, on ? '#ffd9a0' : '#1f2933'));
-                windows.push(b(x + w / 2 + 0.06, y, z, 0.1, 1.7, w * 0.86, random() > (lit ? 0.4 : 0.9) ? '#bfe6ff' : '#1f2933'));
-            }
+            const turn = (random() - .5) * .16, step = random() > .4;
+            plots.push({ x, z, wide: w, deep: w, high: step ? h * .72 : h, turn });
+            if (step) plots.push({ x: x + (random() - .5) * 2, z, wide: w * .72, deep: w * .72, high: h * 1.08, turn });
+            roofs.push(b(x, h * (step ? 1.08 : 1) + 1.4, z, w * .34, 2.8, w * .34, tone, [0, turn, 0]), b(x + w * .1, h * 1.08 + 5, z, .3, 8, .3, '#8f999f'));
         }
-        return { blocks, windows };
-    }, [spots, lit, tone, seed]);
-    return (
-        <group>
-            <InstancedBoxes shadow metal={0.3} items={blocks} />
-            <GlowBoxes items={windows} boost={lit ? 1.25 : 0.9} />
-        </group>
-    );
+        return { plots, roofs };
+    }, [spots, tone, seed]);
+    return <group>
+        <Quarter plots={plots} style="tower" lamps={lit ? .5 : .04} />
+        <InstancedBoxes shadow metal={.3} items={roofs} />
+    </group>;
 }
 
 /** Delivery drones crossing the sky on fixed loops. */

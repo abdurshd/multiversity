@@ -109,3 +109,27 @@ export function buildLimousine(paint = '#17191c') {
     out.push(piece(new BoxGeometry(.5, .13, .03), '#e8e6dc', [0, .62, -2.97]));
     return join(out);
 }
+
+/** A high-roofed city ambulance with its warning bar. */
+export function buildAmbulance(stripe = '#c8322a') {
+    const out: BufferGeometry[] = [], white = '#eef1f1', glass = '#26323a', dark = '#1b1f23';
+    out.push(piece(slab([[2.95, .42], [3.02, .78], [2.9, 1.14], [2.1, 1.42], [1.52, 2.12], [1.3, 2.62], [-2.86, 2.66], [-2.95, 2.5], [-2.95, .42]], 2.04, .07), white));
+    out.push(piece(slab([[1.2, 2.58], [.9, 2.8], [-2.6, 2.8], [-2.84, 2.6]], 1.86, .08), white));
+    out.push(piece(new BoxGeometry(1.72, .82, .03), glass, [0, 1.79, 1.86], [-.7, 0, 0]), piece(new BoxGeometry(1.5, .1, .03), dark, [0, .92, 3.03]), piece(new BoxGeometry(1.2, .18, .04), dark, [0, .72, 3.05]));
+    out.push(piece(new BoxGeometry(2.1, .26, .22), '#30363b', [0, .48, 2.98]), piece(new BoxGeometry(2.1, .24, .2), '#30363b', [0, .48, -2.98]), piece(new BoxGeometry(.52, .12, .03), '#e8e6dc', [0, .5, 3.1]));
+    for (const side of [-1, 1]) {
+        const x = side * 1.03;
+        out.push(piece(slab([[1.62, 1.42], [1.24, 2.06], [.62, 2.08], [.62, 1.42]], .02, 0), glass, [x, 0, 0]));
+        out.push(piece(new BoxGeometry(.02, .26, 5.5), stripe, [x, 1.16, -.08]), piece(new BoxGeometry(.02, .07, 5.5), '#e2b62e', [x, .97, -.08]), piece(new BoxGeometry(.02, .6, 1.3), glass, [x, 1.86, -.4]));
+        out.push(piece(new BoxGeometry(.025, .62, .2), stripe, [x, 1.92, -1.9]), piece(new BoxGeometry(.025, .2, .62), stripe, [x, 1.92, -1.9]));
+        for (const z of [.5, -1.18, 1.72]) out.push(piece(new BoxGeometry(.012, 1.72, .018), '#aab0b2', [x, 1.5, z]));
+        out.push(piece(new BoxGeometry(.03, .04, .18), dark, [x, 1.3, .7]), piece(new BoxGeometry(.03, .04, .18), dark, [x, 1.3, -1]));
+        out.push(piece(new BoxGeometry(.2, .34, .1), dark, [side * 1.2, 1.62, 1.5]), piece(new BoxGeometry(.34, .2, .06), '#f4efdc', [side * .72, .92, 2.99]), piece(new BoxGeometry(.14, .4, .04), '#a8221c', [side * .9, 1.1, -2.98]));
+        for (const z of [1.95, -1.9]) {
+            out.push(piece(pipe(.43, .08, .43, 26), dark, [side * .99, .45, z], ACROSS), piece(new TorusGeometry(.27, .1, 10, 26), '#141414', [side * .95, .37, z], [0, Math.PI / 2, 0]), piece(pipe(.2, .22, .17, 18), '#b4babc', [side * .94, .37, z], ACROSS));
+        }
+        out.push(piece(new BoxGeometry(.72, 1.86, .03), white, [side * .44, 1.5, -2.985]), piece(new BoxGeometry(.5, .5, .03), glass, [side * .44, 1.96, -3]));
+    }
+    out.push(piece(new BoxGeometry(1.5, .1, .34), dark, [0, 2.86, .8]));
+    return join(out);
+}

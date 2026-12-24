@@ -1,3 +1,4 @@
+import { Company } from './Company';
 import { Exhibit } from './Exhibit';
 import { TimurFigure } from '../world/TimurFigure';
 import { memo, useLayoutEffect, useMemo, useRef } from 'react';
@@ -160,6 +161,7 @@ export function WitnessStreet(){
                 dress={site.world==='philadelphia'?'colonial':site.world==='paris-1789'?'worker':site.trade==='clinic'?'medic':site.trade==='water'?'future':site.world==='senate-1825'?'imperial':site.trade==='wire'?'victorian':site.world==='seoul-1945'?'hanbok':site.trade==='network'||site.world==='union-square-1991'?'modern':'coat'}
                 lanes={[[-7,-18,0,12,closed?1:open?6:4,still?0:1.79],[6,-6,Math.PI,12,closed?1:open?6:4,still?0:1.93]]}/>}
             {site.trade==='scribe' && <Registan {...state}/>}
+            {away && <Company world={site.world}/>}
             {!away && <Homecoming site={site} flags={flags} ending={ending?.id} {...state}/>}
             {site.trade==='scribe'?<Desk site={site} closed={closed}/>:<Exhibit site={site} {...state} result={visit==='result'}/>}
             <Witness site={site} pose={closed?'think':open?'command':'idle'}/>

@@ -1,3 +1,5 @@
+import { Mood } from '../look/Mood';
+import { Quarter, type Plot } from '../look/Quarter';
 import { MushroomCloud } from './coldwar/Blast';
 import { IceDistrict } from './places/IceDistrict';
 import { Lagoon } from './places/Lagoon';
@@ -62,23 +64,38 @@ function AirTraffic({ count, height, span, seed }: { count: number; height: numb
 
 // ─── Lagos, 2100 ───────────────────────────────────────────────────────────
 
+const TOWERS: [number, number][] = [[-70, -30], [-92, 0], [-64, 30], [-110, -40], [-120, 20], [74, -34], [96, -4], [70, 34], [118, -30], [124, 16], [40, -110], [-40, -120], [0, -140]];
+
+/** Glass towers with hanging gardens, or what a fire has left of them. */
 function Towers({ silent }: { silent: boolean }) {
-    const items = useMemo(() => {
-        const random = mulberry32(101);
-        const out: Placement[] = [];
-        const spots: [number, number][] = [[-70, -30], [-92, 0], [-64, 30], [-110, -40], [-120, 20], [74, -34], [96, -4], [70, 34], [118, -30], [124, 16], [40, -110], [-40, -120], [0, -140]];
-        for (const [x, z] of spots) {
+    const { plots, trim } = useMemo(() => {
+        const random = mulberry32(101), plots: Plot[] = [], trim: Placement[] = [];
+        for (const [x, z] of TOWERS) {
             const h = 40 + random() * 60, w = 12 + random() * 8;
-            out.push(b(x, h / 2, z, w, h, w, silent ? '#4a4e52' : '#8fb4c6'));
-            for (let y = 6; y < h; y += 8) {
-                out.push(b(x, y, z, w + 0.6, 0.8, w + 0.6, silent ? '#3a3d40' : '#e8eef2'));
-                if (!silent && random() > 0.4) out.push(b(x + (random() - 0.5) * w * 0.6, y + 1.2, z + w / 2 + 0.6, w * 0.5, 1.6, 1.2, '#4f8a4a'));
+            if (silent) {
+                // each tower has broken into quarters of different heights, with bent steel above
+                for (const [a, c] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+                    const high = h * (.3 + random() * .62);
+                    plots.push({ x: x + a * w / 4, z: z + c * w / 4, wide: w / 2, deep: w / 2, high });
+                    for (let i = 0; i < 3; i++) trim.push(b(x + a * w / 4 + (random() - .5) * w * .4, high + 1.6, z + c * w / 4 + (random() - .5) * w * .4, .28, 5 + random() * 5, .28, '#2b2725', [(random() - .5) * .9, 0, (random() - .5) * .9]));
+                }
+                for (let i = 0; i < 9; i++) trim.push(b(x + (random() - .5) * w * 2, .6, z + (random() - .5) * w * 2, 1.5 + random() * 3, 1 + random() * 1.6, 1.5 + random() * 3, random() > .5 ? '#4a443f' : '#3a3634', [random(), random() * 3, random()]));
+                continue;
             }
-            out.push(b(x, h + 2, z, w * 0.5, 4, w * 0.5, silent ? '#3a3d40' : '#dfe8ec'));
+            plots.push({ x, z, wide: w, deep: w, high: h * .7 }, { x, z, wide: w * .74, deep: w * .74, high: h });
+            for (let y = 8; y < h * .7; y += 8) {
+                trim.push(b(x, y, z, w + 1.4, .5, w + 1.4, '#e8eef2'));
+                for (const side of [-1, 1]) if (random() > .35) trim.push(b(x + (random() - .5) * w * .5, y + .8, z + side * (w / 2 + .3), w * (.3 + random() * .3), 1.1, .9, random() > .5 ? '#4f8a4a' : '#3f7440'));
+            }
+            trim.push(b(x, h + 1.5, z, w * .4, 3, w * .4, '#dfe8ec'));
         }
-        return out;
+        return { plots, trim };
     }, [silent]);
-    return <InstancedBoxes shadow metal={silent ? 0 : 0.4} items={items} />;
+    return <>
+        <Quarter plots={plots} style="tower" soot={silent ? .8 : 0} />
+        <InstancedBoxes shadow items={trim} />
+        {silent && [[-92, 0], [74, -34], [-40, -120]].map(([x, z]) => <SmokeColumn key={x} at={[x, 30, z]} height={60} color="#2a2624" spread={2} />)}
+    </>;
 }
 
 function Turbines() {
@@ -301,6 +318,7 @@ export function Earth2100() {
                 <Crowd spots={[{ at: [-26, 0, -8], count: 30, spread: 6, facing: Math.PI }, { at: [26, 0, -8], count: 30, spread: 6, facing: Math.PI }]} palette={citizens} seed={117} march={1.6} />
             </>}
             {silent && <>
+                <Mood top="#3b2f36" horizon="#a8704e" sun="#ffae78" cover={.78} />
                 <MushroomCloud at={[-160, 0, -460]} size={1.3} />
                 <MushroomCloud at={[140, 0, -560]} size={1.1} delay={3} />
                 <SmokeColumn at={[-70, 60, -30]} height={50} color="#2e2a28" />

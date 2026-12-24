@@ -1,3 +1,4 @@
+import { MountainChain } from '../korea/scenery';
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -208,27 +209,24 @@ function Windmill({ at }: { at: Vec3 }) {
     );
 }
 
-function GroundMesh({ style }: { style: 'ridge' | 'alps' | 'farm' }) {
+/** The Alps north of the plain: green shoulders in front, snow behind. */
+const FOOTHILLS: [number, number, number, number, number][] = [[-330, -330, 170, 60, 52], [-120, -345, 190, 62, 60], [110, -335, 200, 60, 50], [330, -345, 180, 66, 64]];
+const SUMMITS: [number, number, number, number, number][] = [[-470, -520, 210, 120, 150], [-240, -540, 200, 130, 196], [-20, -560, 210, 130, 168], [210, -545, 220, 130, 212], [450, -530, 210, 120, 160]];
+
+function GroundMesh({ style }: { style: 'ridge' | 'farm' }) {
     const mesh = useMemo(() => {
-        const alps = style === 'alps';
         const ramp = style === 'ridge';
-        const geometry = new THREE.PlaneGeometry(alps ? 1050 : 275, alps ? 155 : 270, alps ? 83 : 52, alps ? 15 : 50);
+        const geometry = new THREE.PlaneGeometry(275, 270, 52, 50);
         geometry.rotateX(-Math.PI / 2);
         const position = geometry.attributes.position;
         const colors = new Float32Array(position.count * 3);
-        const peaks = [[-445, 75, 73], [-303, 127, 88], [-216, 97, 74], [-112, 162, 110], [-38, 107, 66], [50, 139, 86], [150, 103, 89], [242, 152, 105], [340, 114, 79], [446, 151, 98]];
         const color = new THREE.Color();
         for (let i = 0; i < position.count; i++) {
             const x = position.getX(i);
             const z = position.getZ(i);
             const variation = Math.sin(x * 0.14 + z * 0.13) * Math.cos(z * 0.21 - x * 0.04);
             let y = 0.016;
-            if (alps) {
-                const profile = peaks.reduce((p, [px, h, w]) => Math.max(p, h * Math.max(0, 1 - Math.abs(px - x) / w)), 15);
-                const depth = Math.max(0, 1 - Math.abs(z + 18 * Math.sin(x * 0.015)) / 76);
-                y = profile * depth + variation * 8 * depth + 13 * depth;
-                color.set(y > 111 + 9 * variation ? '#d8d9d2' : y > 73 ? '#8b9193' : '#757f86');
-            } else if (ramp) {
+            if (ramp) {
                 const distance = Math.hypot((x + 44) * 0.064, (z + 31 - Math.sin(x * 0.035) * 6) * 0.027);
                 const crest = Math.max(0, 1 - distance);
                 y += crest * crest * 5.6;
@@ -246,8 +244,8 @@ function GroundMesh({ style }: { style: 'ridge' | 'alps' | 'farm' }) {
     }, [style]);
     useEffect(() => () => mesh.dispose(), [mesh]);
     return (
-        <mesh geometry={mesh} position={[0, 0, style === 'alps' ? -345 : 0]} receiveShadow>
-            <meshStandardMaterial vertexColors flatShading={style === 'alps'} roughness={1} fog={style !== 'alps'} />
+        <mesh geometry={mesh} receiveShadow>
+            <meshStandardMaterial vertexColors roughness={1} />
         </mesh>
     );
 }
@@ -379,7 +377,8 @@ export function MarengoLandscape({ retreat = false, dispatch = false }: { retrea
     return (
         <>
             <GroundMesh style="farm" />
-            <GroundMesh style="alps" />
+            <MountainChain centers={FOOTHILLS} seed={17} />
+            <MountainChain centers={SUMMITS} snow seed={23} />
             <Crossing at={[0, 0, -74]} />
             {!dispatch && !retreat && <Standard at={[9.1, 0.34, -66]} height={6.9} colors={bourbon} turned={0.38} />}
             <Surface at={[0, 0.049, -18]} size={[9, 100]} color="#ada17e" style="dirt" repeat={[1, 12]} />
