@@ -1,0 +1,93 @@
+/* The air of a scene, shared by every material: haze that lies low, glows towards the sun and melts into the sky,
+   and sun shadows that are sharp where a thing stands and soften with the distance they fall. */
+import { Color, ShaderChunk, ShaderLib, UniformsLib, Vector3, type IUniform } from 'three';
+
+/** Plain arrays are handed to each material by reference, so one change here reaches all of them. */
+const sun = new Float32Array(4), glow = new Float32Array(3), away = new Float32Array(4);
+const shared: Record<string, IUniform> = { airSun: { value: sun }, airGlow: { value: glow }, airAway: { value: away } };
+
+const RAY = 'vAirRay = ( vec4( mvPosition.xyz, 0. ) * viewMatrix ).xyz;';
+
+const HAZE = /* glsl */ `
+#ifdef USE_FOG
+    #ifdef FOG_EXP2
+        float airFar = length( vAirRay );
+        vec3 airWay = vAirRay / max( airFar, 1e-4 );
+        float airDrop = vAirRay.y * .0115;
+        // how much of the way lies in the thick air near the ground
+        float airThick = clamp( exp( - max( cameraPosition.y, 0. ) * .0115 ) * ( abs( airDrop ) < .002 ? 1. : ( 1. - exp( - airDrop ) ) / airDrop ), 0., 1. );
+        float airReach = fogDensity * airFar * mix( .5, 1.16, mix( .8, airThick, airSun.w ) );
+        float fogFactor = 1. - exp( - airReach * airReach );
+        float airSide = dot( normalize( airWay.xz + 1e-5 ), normalize( airSun.xz + 1e-5 ) ) * .5 + .5;
+        float airFacing = max( dot( airWay, airSun.xyz ), 0. );
+        vec3 airTone = mix( fogColor, airAway.rgb, airAway.w * ( 1. - airSide ) );
+        // the near haze only scatters the blue of the sky, the far haze is the horizon itself
+        airTone *= mix( vec3( .8, .92, 1.06 ), vec3( 1. ), mix( 1., fogFactor, airSun.w ) );
+        airTone += airGlow * ( pow( airFacing, 6. ) * .16 + pow( airFacing, 42. ) * .3 );
+        gl_FragColor.rgb = mix( gl_FragColor.rgb, airTone, fogFactor );
+    #else
+        gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, smoothstep( fogNear, fogFar, vFogDepth ) );
+    #endif
+#endif
+`;
+
+/* A wide radius marks the sun of a strong machine: there the shadow opens with the distance between it and the thing that throws it. */
+const SOFT = /* glsl */ `
+#elif defined( SHADOWMAP_TYPE_PCF_SOFT )
+
+    if ( shadowRadius > 3.5 ) {
+        vec3 alongX = dFdx( shadowCoord.xyz ), alongY = dFdy( shadowCoord.xyz );
+        float area = alongX.x * alongY.y - alongX.y * alongY.x;
+        // the lit surface leans in the picture of the sun; without this it would shade itself
+        vec2 lean = abs( area ) < 1e-12 ? vec2( 0. ) : vec2( alongY.y * alongX.z - alongX.y * alongY.z, alongX.x * alongY.z - alongY.x * alongX.z ) / area;
+        lean = clamp( lean, vec2( - .5 ), vec2( .5 ) );
+        float open = shadowRadius * .01, turn = 6.2831853 * fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( .06711056, .00583715 ) ) ) );
+        float search = open * .03, found = 0., before = 0.;
+        for ( int i = 0; i < 9; i ++ ) {
+            float r = sqrt( ( float( i ) + .5 ) / 9. ), a = float( i ) * 2.3999632 + turn;
+            vec2 off = vec2( cos( a ), sin( a ) ) * r * search;
+            float depth = unpackRGBAToDepth( texture2D( shadowMap, shadowCoord.xy + off ) );
+            if ( depth < shadowCoord.z + min( dot( off, lean ), 0. ) - .00004 ) { before += depth; found += 1.; }
+        }
+        if ( found > 0. ) {
+            float wide = clamp( ( shadowCoord.z - before / found ) * open, 1.1 / shadowMapSize.x, search );
+            float sum = 0.;
+            for ( int i = 0; i < 18; i ++ ) {
+                float r = sqrt( ( float( i ) + .5 ) / 18. ), a = float( i ) * 2.3999632 + turn;
+                vec2 off = vec2( cos( a ), sin( a ) ) * r * wide;
+                sum += texture2DCompare( shadowMap, shadowCoord.xy + off, shadowCoord.z + min( dot( off, lean ), 0. ) );
+            }
+            shadow = sum / 18.;
+        }
+    } else {
+`;
+
+let installed = false;
+
+/** Must run before the first material is drawn. */
+export function installAir() {
+    if (installed) return;
+    installed = true;
+    ShaderChunk.fog_pars_vertex = ShaderChunk.fog_pars_vertex.replace('varying float vFogDepth;', 'varying float vFogDepth;\n\tvarying vec3 vAirRay;');
+    ShaderChunk.fog_vertex = ShaderChunk.fog_vertex.replace('vFogDepth = - mvPosition.z;', `vFogDepth = - mvPosition.z;\n\t${RAY}`);
+    ShaderChunk.fog_pars_fragment = ShaderChunk.fog_pars_fragment.replace('varying float vFogDepth;', 'varying float vFogDepth;\n\tvarying vec3 vAirRay;\n\tuniform vec4 airSun;\n\tuniform vec3 airGlow;\n\tuniform vec4 airAway;');
+    ShaderChunk.fog_fragment = HAZE;
+    const marker = '#elif defined( SHADOWMAP_TYPE_PCF_SOFT )', chunk = ShaderChunk.shadowmap_pars_fragment, at = chunk.indexOf(marker), end = chunk.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', at);
+    if (at > 0 && end > 0) ShaderChunk.shadowmap_pars_fragment = `${chunk.slice(0, at)}${SOFT}${chunk.slice(at + marker.length, end)}}\n\n\t\t${chunk.slice(end)}`;
+    Object.assign(UniformsLib.fog, shared);
+    for (const { uniforms } of Object.values(ShaderLib)) if (uniforms.fogColor) Object.assign(uniforms, shared);
+}
+
+const from = new Vector3(), tint = new Color();
+
+/** Tells the haze where the sun stands. `share` is the part of its glow that the clouds let through. */
+export function setAir(sunAt: readonly [number, number, number], colour: string, share: number, opposite: Color, dusk: number) {
+    from.set(...sunAt).normalize().toArray(sun);
+    sun[3] = 1;
+    tint.set(colour).multiplyScalar(share).toArray(glow);
+    opposite.toArray(away);
+    away[3] = dusk;
+}
+
+/** Penumbra of the sun for a shadow map that shows `width` units, `deep` units long. */
+export const sunRadius = (width: number, deep: number) => 100 * deep * .034 / width;

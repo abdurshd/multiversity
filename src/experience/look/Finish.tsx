@@ -1,11 +1,17 @@
 /* The last step of every picture: contact shadows, glow, light shafts, lens focus and film colour. */
-import { useEffect, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Bloom, BrightnessContrast, EffectComposer, HueSaturation, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
+import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { DepthOfFieldEffect, ToneMappingMode } from 'postprocessing';
-import { Vector3 } from 'three';
+import { Vector3, type Uniform } from 'three';
 import { useExperience } from '../store';
+import type { EnvironmentId } from '../types';
 import { SunBeams } from './beams';
+import { FaceLight } from './FaceLight';
+import { Expose, Film } from './grade';
+import { flash } from './flash';
+import { filmOf, lightOf } from './light';
+import { useSkyMood } from './skyMood';
 import { daylight, subjects } from './subjects';
 
 const spot = new Vector3(), aim = new Vector3();
@@ -18,10 +24,9 @@ function useLens() {
         const { phase } = useExperience.getState();
         let best = 1, distance = 0;
         if (phase === 'cinematic' || phase === 'choice') for (const person of subjects) {
-            person.getWorldPosition(spot);
+            person.localToWorld(spot.set(0, 3.2, 0));
             const away = spot.distanceTo(camera.position);
             if (away > 46) continue;
-            spot.y += 2.4;
             aim.copy(spot).project(camera);
             const off = Math.hypot(aim.x, aim.y * .6);
             if (aim.z < 1 && off < best) { best = off; distance = away; }
@@ -55,20 +60,40 @@ function Lens() {
     return <><primitive object={useBeams()} /><primitive object={useLens()} /></>;
 }
 
-export function Finish({ ultra, tint, contrast, edge }: { ultra: boolean; tint: number; contrast: number; edge: number }) {
+/** The film a place is seen on. */
+function useFilm(environment: EnvironmentId, fighting: boolean) {
+    const mood = useSkyMood(s => s.mood);
+    const open = useRef(1);
+    const [expose, film] = useMemo(() => [new Expose(), new Film()] as const, []);
+    useEffect(() => () => { expose.dispose(); film.dispose(); }, [expose, film]);
+    useLayoutEffect(() => {
+        const grade = filmOf(mood?.film ?? (mood?.night ? 'night' : lightOf(environment).film ?? 'clear'));
+        film.load(fighting ? { ...grade, contrast: (grade.contrast ?? .1) + .04 } : grade);
+        open.current = grade.expose ?? 1;
+    }, [film, environment, mood, fighting]);
+    useFrame((_, delta) => {
+        flash.power *= Math.exp(-Math.min(delta, .1) * 1.7);
+        (expose.uniforms.get('power') as Uniform<number>).value = open.current * (1 + flash.power);
+    });
+    return [expose, film] as const;
+}
+
+export function Finish({ ultra, environment, fighting, edge }: { ultra: boolean; environment: EnvironmentId; fighting: boolean; edge: number }) {
     // the composer switches the renderer's own clearing off; when a slow machine drops these effects it has to come back on
     const gl = useThree(s => s.gl);
     useEffect(() => () => { gl.autoClear = true; }, [gl]);
-    return (
+    const [expose, film] = useFilm(environment, fighting);
+    return <>
+        <FaceLight />
         <EffectComposer key={ultra ? 'ultra' : 'high'} multisampling={ultra ? 4 : 0} enableNormalPass={false}>
-            <N8AO halfRes={!ultra} aoRadius={2.8} distanceFalloff={1.1} intensity={1.35} quality={ultra ? 'high' : 'medium'} color="#252a31" />
+            <N8AO halfRes={!ultra} aoRadius={2.4} distanceFalloff={1} intensity={1.9} quality={ultra ? 'high' : 'medium'} color="#1c2129" />
             {ultra ? <Lens /> : <></>}
             <Bloom intensity={ultra ? .46 : .38} luminanceThreshold={1.04} luminanceSmoothing={.2} mipmapBlur />
+            <primitive object={expose} />
             <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-            <HueSaturation saturation={tint} />
-            <BrightnessContrast contrast={contrast} brightness={-.018} />
+            <primitive object={film} />
             <Vignette offset={.24} darkness={edge} />
             <SMAA />
         </EffectComposer>
-    );
+    </>;
 }

@@ -308,7 +308,7 @@ export function SarajevoStreet({visiting=false}:{visiting?:boolean}) {
             <Many build={standA} items={STANDS.slice(0, 1)} /><Many build={standB} items={STANDS.slice(1)} />
             <Grove positions={TREES} style="linden" seed={72} />
             <Tram still={beat !== 'intro'} />
-            <hemisphereLight args={['#e8ebda', '#8d7358', 0.5]} />
+            <hemisphereLight args={['#e8ebda', '#8d7358', 0.2]} />
             <Motorcar at={carLocation} scale={1.45} incident={incident} moving={escape} />
             <Townspeople quiet={visiting || incident || escape || beat === 'sarajevo-choice'} />
             {crowd.filter(p=>!visiting||Math.abs(p.at[0]+24)>5).map((person, index) => <StreetWitness key={index} person={person} index={index} incident={incident} escape={escape} />)}

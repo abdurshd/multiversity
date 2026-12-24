@@ -190,7 +190,7 @@ export function CovidCity() {
                 <Crowd spots={[{ at: [40, 0, 12], count: 6, spread: 10, facing: -1.4 }]} palette={TODAY_PEOPLE} seed={45} scale={6} />
                 <Ambulance at={[-30, 0, -26]} heading={Math.PI} />
             </>}
-            <hemisphereLight args={wuhan ? ['#cfd6dc', '#5a5f62', 0.5] : ['#eef2f4', '#77706a', 0.45]} />
+            <hemisphereLight args={wuhan ? ['#cfd6dc', '#5a5f62', 0.24] : ['#eef2f4', '#77706a', 0.2]} />
         </group>
     );
 }

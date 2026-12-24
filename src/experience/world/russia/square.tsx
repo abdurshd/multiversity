@@ -249,7 +249,7 @@ export function SquareSet({ dusk, deserted, broken = false }: { dusk: boolean; d
         <ContactPatches patches={squareContacts} strength={.35} />
         <FallingSnow dusk={dusk} />
         {dusk && <>
-            <hemisphereLight args={[deserted ? '#9fb7d8' : '#ced8ef', '#6b5b65', deserted ? .38 : .54]} />
+            <hemisphereLight args={[deserted ? '#9fb7d8' : '#ced8ef', '#6b5b65', deserted ? .34 : .3]} />
             <pointLight position={[-13,4.93,16]} color="#ffab57" intensity={39} distance={17} decay={2} />
             <pointLight position={[14.4,4.93,21]} color="#ffb26e" intensity={46} distance={21} decay={2} />
             <pointLight position={[-7,4.93,-20]} color="#ffae64" intensity={40} distance={16} decay={2} />

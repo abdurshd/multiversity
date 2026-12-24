@@ -338,7 +338,7 @@ export function FrontSet() {
                 </>
             )}
             {!quiet && !race && fires.map(f => <SmokeColumn key={f.at[0]} {...f} color="#57514a" />)}
-            <hemisphereLight args={[quiet ? '#e0d2b3' : '#d4d9d7', '#6b5145', quiet ? .88 : .58]} />
+            <hemisphereLight args={[quiet ? '#e0d2b3' : '#d4d9d7', '#6b5145', quiet ? .55 : .36]} />
         </group>
     );
 }

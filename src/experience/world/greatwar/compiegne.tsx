@@ -143,7 +143,7 @@ export function CompiegneSet() {
             <PeriodFigure at={[0.45, 0.1, 3.65]} wardrobe="diplomat" coat="#685241" facing={-1.37} scale={1.28} />
             <PeriodFigure at={[2.2, 0.1, 2.94]} wardrobe="diplomat" coat="#464b48" facing={-1.18} pose="lean" scale={1.32} />
             <PeriodFigure at={[-9.4, 0.1, 3.63]} wardrobe="soldier" coat="#657060" facing={0.77} scale={1.28} />
-            <hemisphereLight args={['#dad1bc', '#4a4d41', 0.52]} />
+            <hemisphereLight args={['#dad1bc', '#4a4d41', 0.32]} />
         </group>
     );
 }

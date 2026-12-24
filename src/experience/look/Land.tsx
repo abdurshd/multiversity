@@ -10,6 +10,7 @@ import { Wood, type Planted } from './Wood';
 import { RIME, type Species } from './foliage';
 import { groundPhoto } from './photo';
 import { soilTexture } from './relief';
+import { snowMaterial } from './snow';
 
 const CELLS = 161, SPAN = 16000;
 
@@ -150,6 +151,8 @@ export function Land({ environment, base, variant, winter = false, night = false
     const geometry = useMemo(() => groundMesh(map, base, variant, winter, lift ? tint : 0, clear, !!ground, sunk), [map, base, variant, winter, tint, clear, ground, lift, sunk]);
     useEffect(() => () => geometry.dispose(), [geometry]);
 
+    const snow = useMemo(() => winter ? snowMaterial() : undefined, [winter]);
+    useEffect(() => () => snow?.dispose(), [snow]);
     const burnt = useSkyMood(s => !!s.mood?.burnt);
     const outskirts = useMemo(() => {
         if (!blocks || !city || !ground) return null;
@@ -175,7 +178,7 @@ export function Land({ environment, base, variant, winter = false, night = false
             // the picture shows where woods stand: dark and green
             const leafy = hsl.h > .17 && hsl.h < .48 && hsl.l < .36 ? 1 : .22;
             if (rand() > leafy) continue;
-            const species: Species = winter ? (rand() < .55 ? 'spruce' : 'bare') : COLD.has(environment) ? (rand() < .7 ? 'spruce' : 'pine')
+            const species: Species = winter ? (environment !== 'winter-march' && rand() < .55 ? 'spruce' : 'bare') : COLD.has(environment) ? (rand() < .7 ? 'spruce' : 'pine')
                 : environment === 'cuba-1962' || environment === 'earth-2100' ? (rand() < .4 ? 'palm' : 'oak') : rand() < .7 ? 'oak' : 'linden';
             list.push({ at: [x, map.height(x, z) - .3, z], tall: 13 + rand() * 13, species, leaf: species === 'spruce' && RIMED.has(environment) ? RIME[i % 3] : undefined });
         }
@@ -183,10 +186,10 @@ export function Land({ environment, base, variant, winter = false, night = false
     }, [ground, woods, clear, map, fine, winter, environment]);
 
     return <>
-        <mesh geometry={geometry} receiveShadow>
-            <meshStandardMaterial vertexColors map={soilTexture(!winter && groundPhoto(base) === 'grass')} roughness={1} userData-grain="ground" />
-        </mesh>
+        {winter ? <mesh geometry={geometry} material={snow} receiveShadow /> : <mesh geometry={geometry} receiveShadow>
+            <meshStandardMaterial vertexColors map={soilTexture(groundPhoto(base) === 'grass')} roughness={1} userData-grain="ground" />
+        </mesh>}
         {outskirts && <primitive object={outskirts} />}
-        {trees.length > 0 && <Wood trees={trees} far />}
+        {trees.length > 0 && !burnt && <Wood trees={trees} far />}
     </>;
 }

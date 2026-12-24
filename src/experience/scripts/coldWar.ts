@@ -608,7 +608,8 @@ export const coldWarScript: ExperienceScript = {
             environment: 'cuba-1962',
             next: 'ending',
             shots: [
-                { path: [[0, 40, 90], [0, 60, 140]], lookPath: [[0, 20, -80], [0, 30, -120]], duration: 12, fov: 55 },
+                { path: [[1, 4.6, -6], [5, 7, 10]], lookPath: [[2, 30, -68], [0, 84, -120]], duration: 13, fov: 62 },
+                { path: [[4, 9, 16], [-1, 15, 40]], lookPath: [[-16, 96, -320], [-20, 118, -420]], duration: 13, fov: 60 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The American strike on Cuba is answered from the Soviet Union. Missiles cross the Arctic in both directions. Nobody remembers afterwards who ordered what.', hold: 4.4 },

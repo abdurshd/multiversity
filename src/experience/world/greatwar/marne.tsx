@@ -230,7 +230,7 @@ export function MarneSet() {
             {beat === 'explore-marne' && <Column kind="pickelhaube" from={[27, 56]} to={[24, -24]} ranks={16} metre={M} tint="#7d8170" />}
             <Flag position={[-11, 0.1, -56]} kind="france" height={6.4} size={0.62} />
             <Flag position={[31, 0.1, -43]} kind="uk" height={6} size={0.57} />
-            <hemisphereLight args={['#d5dece', '#857052', 0.37]} />
+            <hemisphereLight args={['#d5dece', '#857052', 0.16]} />
         </group>
     );
 }

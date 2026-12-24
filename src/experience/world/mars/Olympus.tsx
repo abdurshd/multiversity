@@ -241,7 +241,7 @@ export function Mars2150() {
         </>}
         <MassDriver {...(battle ? RAIL_FIELD : RAIL)} firing={firing || battle} />
         {blockade && <><Many build={buildCruiser} spots={FLEET} roughness={.45} metalness={.3} grain="none" shadow={false} /><Many build={buildCruiserFire} spots={FLEET} glow={2.4} shadow={false} /></>}
-        <hemisphereLight args={dusk ? ['#7c8fb8', '#5a3428', .5] : ['#f0c8a8', '#7a4a30', .5]} />
+        <hemisphereLight args={dusk ? ['#7c8fb8', '#5a3428', .5] : ['#f0c8a8', '#7a4a30', .3]} />
     </group>;
 }
 const ICE_CREW: { at: Vec3; count: number; spread: number; facing: number }[] = [{ at: [-122, .05, 34], count: 6, spread: 12, facing: .4 }, { at: [-136, .05, 48], count: 4, spread: 8, facing: 2 }];

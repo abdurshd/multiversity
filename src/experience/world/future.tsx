@@ -292,7 +292,7 @@ export function Earth2100() {
                 <SmokeColumn at={[-70, 60, -30]} height={50} color="#2e2a28" />
                 <SmokeColumn at={[96, 50, -4]} height={50} color="#2e2a28" />
             </>}
-            <hemisphereLight args={silent ? ['#b07a5a', '#2a201a', 0.35] : ['#eef4f6', '#6a7a6a', 0.45]} />
+            <hemisphereLight args={silent ? ['#b07a5a', '#2a201a', 0.35] : ['#eef4f6', '#6a7a6a', 0.2]} />
         </group>
     );
 }

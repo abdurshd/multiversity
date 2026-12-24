@@ -155,7 +155,7 @@ export function Munich1923() {
                 <Flag position={[-10, 0, -8]} kind="bavaria" height={9} size={1.3} />
                 <Model build={cityCar} position={[12, .05, -28]} rotation={[0, 2.7, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
             </>}
-            <hemisphereLight args={['#dfe3e6', '#6a6258', 0.45]} />
+            <hemisphereLight args={['#dfe3e6', '#6a6258', 0.24]} />
         </group>
     );
 }
@@ -449,7 +449,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
                 {id !== 'bendler-battle' && id !== 'war-years' && <Crowd spots={[{ at: [-12, 0, -40], count: 14, spread: 10, facing: 0 }, { at: [14, 0, -36], count: 14, spread: 10, facing: 0 }]}
                     palette={victory ? ['#666b55', '#5d6150', '#707560'] : ['#34383b', '#2d3133', '#3f4346']} seed={63} troops />}
                 {victory && <Flag position={[0, 26, -72]} kind="weimar" height={9} size={1.5} />}
-                <hemisphereLight args={['#d7dade', '#5a5650', 0.45]} />
+                <hemisphereLight args={['#d7dade', '#5a5650', 0.22]} />
             </group>
         );
     }
@@ -477,7 +477,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
             {troops && <Crowd spots={[{ at: [-10, 0, -34], count: 24, spread: 10, facing: 0 }, { at: [10, 0, -34], count: 24, spread: 10, facing: 0 }]} palette={['#5d6150', '#62664f']} seed={91} />}
             {marching && <Crowd spots={[{ at: [-6, 0, 10], count: 34, spread: 6, facing: Math.PI / 2 }, { at: [6, 0, 18], count: 34, spread: 6, facing: Math.PI / 2 }]} palette={brownShirts} seed={95} march={2.4} />}
             {torchlight && <Torches />}
-            <hemisphereLight args={variant === 'fire' ? ['#6f80ad', '#23222a', 0.42] : ['#e4e7e6', '#5b5a4c', 0.45]} />
+            <hemisphereLight args={variant === 'fire' ? ['#6f80ad', '#23222a', 0.42] : ['#e4e7e6', '#5b5a4c', 0.2]} />
         </group>
     );
 }

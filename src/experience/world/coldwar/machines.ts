@@ -107,9 +107,14 @@ function rocket(coat: string, nose: string) {
     return out;
 }
 
+/** The missile alone, in flight. */
+export const buildRocket = () => join(rocket('#cfd1c3', '#5b6152'));
+/** Its table and arm, once it has gone. */
+export const buildLaunchArm = () => buildLaunchPad(true);
+
 /** The launching table with the missile on it, and the raised arm that stood it up. */
-export function buildLaunchPad() {
-    const out = rocket('#cfd1c3', '#5b6152').map(g => g.translate(0, 1.7, 0)), olive = '#5a6140', deep = '#474d33';
+export function buildLaunchPad(empty = false) {
+    const out = empty ? [] : rocket('#cfd1c3', '#5b6152').map(g => g.translate(0, 1.7, 0)), olive = '#5a6140', deep = '#474d33';
     out.push(piece(new TorusGeometry(1.25, .16, 8, 28), olive, [0, 1.62, 0], AHEAD), piece(new ConeGeometry(1.1, 1.1, 20), '#6f716a', [0, .75, 0]), piece(pipe(3.4, .2, 3.4, 30), '#99968a', [0, .1, 0]));
     for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4, c = Math.cos(a), s = Math.sin(a); out.push(rod([c * 1.25, 1.6, s * 1.25], [c * 1.9, .2, s * 1.9], .11, olive, 8), piece(pipe(.34, .1, .34, 12), deep, [c * 1.9, .24, s * 1.9])); }
     // lattice arm behind it

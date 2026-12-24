@@ -1,4 +1,4 @@
-import { MushroomCloud } from './coldwar/Blast';
+import { BurningCity, MissilesAway } from './coldwar/Exchange';
 import { Chairs, Table, type Place } from './Furniture';
 import { Bookcase, Chandelier, Drapes, Room, Rug, Sash, type Opening, type RoomLook } from './Rooms';
 import { herringbone, rug, tarmac } from './floors';
@@ -259,7 +259,7 @@ function WallNight() {
     ]), []);
     return (
         <group>
-            <Mood top="#141c34" horizon="#4a4452" night />
+            <Mood top="#0d1a33" horizon="#4c4038" cover={.4} night />
             {/* floodlights on the gate, television lamps on the crowd at the gap */}
             {[-30, 0, 30].map((x) => <pointLight key={x} position={[x, 5, -64]} color="#ffe2b0" intensity={900} distance={70} />)}
             <pointLight position={[-16, 11, -30]} color="#eef2ff" intensity={420} distance={48} />
@@ -295,7 +295,7 @@ export function Berlin1948() {
     return (
         <group>
             <Airfield soviet={soviet} busy={id === 'airlift' || id === 'intro'} />
-            <hemisphereLight args={['#e2e6ea', '#5e5c52', 0.45]} />
+            <hemisphereLight args={['#e2e6ea', '#5e5c52', 0.22]} />
         </group>
     );
 }
@@ -427,7 +427,7 @@ export function Caribbean1962() {
                 <ShipMotion position={[8, -0.6, -24]} rotation={-0.4}><Submarine /></ShipMotion>
                 <DepthCharges at={[8, 0.3, -48]} />
             </>}
-            <hemisphereLight args={['#e6f0f6', '#1e4a60', 0.5]} />
+            <hemisphereLight args={['#e6f0f6', '#1e4a60', 0.2]} />
         </group>
     );
 }
@@ -439,7 +439,7 @@ const LAUNCH_CREW = ['cap-worker', 'worker', 'cap-man'];
 const CASES = [[-26, -44, .3], [-23.4, -45.6, .2], [-25, -44.8, .3], [14, -52, -.2], [16.6, -51, -.4], [47, -30, .5]].map(([x, z, turn], i) => b(x, i === 2 ? 2.7 : .95, z, 4.2, 1.7, 1.6, i % 2 ? '#626a45' : '#59603c', [0, turn, 0]));
 
 export function Cuba1962() {
-    const { id, ending } = useStage();
+    const { id, line, ending } = useStage();
     const exchange = id === 'exchange' || ending === 'nuclear-war';
     const battle = id === 'cuba-battle';
     const beaten = id === 'invasion-fails' || ending === 'soviet-victory-cuba';
@@ -450,6 +450,7 @@ export function Cuba1962() {
             ...Array.from({ length: 16 }, (): Vec3 => [(random() > 0.5 ? 1 : -1) * (50 + random() * 60), 0, -80 + random() * 90]),
         ];
     }, []);
+    if (exchange && (line > 0 || ending)) return <BurningCity />;
     return (
         <group>
             <mesh receiveShadow position={[0, 0.06, 58]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -469,8 +470,8 @@ export function Cuba1962() {
             {/* the missile site: scraped earth, two missiles up, two on the road, the long tents and the tankers */}
             <Surface at={[2, .075, -64]} size={[150, 74]} kind="mud" tile={11} softEdge />
             <Surface at={[2, .07, -18]} size={[13, 74]} kind="mud" tile={9} softEdge />
-            <MissileLauncher at={[-17, 0, -60]} heading={.22} raised />
-            <MissileLauncher at={[24, 0, -74]} heading={-.3} raised />
+            {!exchange && <MissileLauncher at={[-17, 0, -60]} heading={.22} raised />}
+            {!exchange && <MissileLauncher at={[24, 0, -74]} heading={-.3} raised />}
             <MissileLauncher at={[-48, 0, -40]} heading={.85} />
             <MissileLauncher at={[56, 0, -46]} heading={-.95} />
             <Model build={buildMissileTent} position={[-54, 0, -74]} rotation={[0, .5, 0]} scale={1.8} roughness={.95} metalness={0} grain="none" />
@@ -483,7 +484,7 @@ export function Cuba1962() {
             <Model build={buildSandbags} position={[-7, 0, -40]} scale={2.1} roughness={.95} metalness={0} grain="none" />
             <Model build={buildSandbags} position={[40, 0, -34]} rotation={[0, -.4, 0]} scale={2.1} roughness={.95} metalness={0} grain="none" />
             <InstancedBoxes shadow items={CASES} />
-            {!battle && <Crowd spots={[{ at: [-15, 0, -47], count: 7, spread: 9, facing: Math.PI }, { at: [23, 0, -61], count: 7, spread: 9, facing: Math.PI }, { at: [-38, 0, -34], count: 4, spread: 6, facing: 2 }]} palette={['#8c7a58', '#6f7a63', '#a08a6a', '#5f6745']} kinds={LAUNCH_CREW} seed={72} />}
+            {!battle && !exchange && <Crowd spots={[{ at: [-15, 0, -47], count: 7, spread: 9, facing: Math.PI }, { at: [23, 0, -61], count: 7, spread: 9, facing: Math.PI }, { at: [-38, 0, -34], count: 4, spread: 6, facing: 2 }]} palette={['#8c7a58', '#6f7a63', '#a08a6a', '#5f6745']} kinds={LAUNCH_CREW} seed={72} />}
             {!battle && <Flag position={[14, 0, -16]} kind="cuba" height={13} size={1.4} />}
             {!battle && !exchange && <Crowd spots={[{ at: [-6, 0, -30], count: 16, spread: 12, facing: 0 }]} palette={['#6c7148', '#5f6745', '#7a7a54']} seed={71} />}
             {beaten && <>
@@ -493,14 +494,8 @@ export function Cuba1962() {
                 <SmokeColumn at={[22, 0, 50]} height={26} />
                 <Flag position={[0, 0, 30]} kind="cuba" height={12} size={1.3} />
             </>}
-            {exchange && <>
-                <Mood top="#3a2f3c" horizon="#b8764c" sun="#ffb27a" cover={.62} />
-                <MushroomCloud at={[-120, 0, -520]} size={1.4} />
-                <MushroomCloud at={[160, 0, -620]} size={1.1} delay={3} />
-                <MushroomCloud at={[30, 0, -760]} size={1.6} delay={6} />
-                <MushroomCloud at={[-300, 0, -700]} size={1.2} delay={8} />
-            </>}
-            <hemisphereLight args={exchange ? ['#d9a07a', '#3a2a20', 0.45] : ['#eef4e6', '#5a6a3a', 0.45]} />
+            {exchange && <MissilesAway />}
+            <hemisphereLight args={exchange ? ['#3a3f55', '#3a2418', 0.3] : ['#eef4e6', '#5a6a3a', 0.18]} />
         </group>
     );
 }
@@ -546,7 +541,7 @@ export function Reykjavik1986() {
             <Crowd spots={[{ at: [-50, 0, 30], count: 10, spread: 10, facing: -2 }]} palette={['#5a5c60', '#4c4f55']} kinds={OFFICIALS} seed={93} />
             {triumph && <Crowd spots={[{ at: [0, 0, 22], count: 40, spread: 30, facing: Math.PI }]} palette={['#a34f42', '#46618a', '#d8c8a8', '#5f86aa', '#55805a']} kinds={townsfolk.eighties} seed={95} />}
             <Lamps points={[[-10, 0, -14], [6, 0, -14], [-10, 0, 10], [6, 0, 10]]} height={7} />
-            <hemisphereLight args={['#dfe6ec', '#4a5040', 0.5]} />
+            <hemisphereLight args={['#dfe6ec', '#4a5040', 0.26]} />
         </group>
     );
 }

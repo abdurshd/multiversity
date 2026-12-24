@@ -351,7 +351,7 @@ export function Capital() {
                 <pointLight position={[0, 6, 8]} intensity={420} distance={70} color="#ff8a3a" />
                 <Crowd spots={[{ at: [-16, 0, 14], count: 16, spread: 10, facing: 1.4 }, { at: [16, 0, 14], count: 16, spread: 10, facing: -1.4 }, { at: [0, 0, 26], count: 14, spread: 14, facing: Math.PI }]} palette={TODAY_PEOPLE} seed={101} scale={6} />
             </>}
-            <hemisphereLight args={['#eef2f4', '#77706a', 0.45]} />
+            <hemisphereLight args={['#eef2f4', '#77706a', 0.2]} />
         </group>
     );
 }

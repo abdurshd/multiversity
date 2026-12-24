@@ -140,8 +140,9 @@ export function Palms({ spots, seed = 5 }: { spots: Vec3[]; seed?: number }) {
 }
 
 /** R-12 medium-range missile: `raised` on its launching table, otherwise lying on the road trailer. */
+const standing = () => buildLaunchPad();
 export function MissileLauncher({ at, heading = 0, raised = false }: { at: Vec3; heading?: number; raised?: boolean }) {
-    return <Model build={raised ? buildLaunchPad : buildCarrier} position={at} rotation={[0, heading, 0]} scale={1.8} roughness={.6} metalness={.12} />;
+    return <Model build={raised ? standing : buildCarrier} position={at} rotation={[0, heading, 0]} scale={1.8} roughness={.6} metalness={.12} />;
 }
 
 /** Easel board with a canvas-drawn picture: U-2 reconnaissance photos or the missile-range map. */

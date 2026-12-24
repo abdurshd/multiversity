@@ -20,8 +20,8 @@ import {
 import { pavingTexture } from './textures';
 import { Sky, type SkyLook } from '../look/Sky';
 import { useSkyMood } from '../look/skyMood';
-import { RIME } from '../look/foliage';
 import { Sun } from '../look/Sun';
+import { lightOf } from '../look/light';
 import { Land } from '../look/Land';
 import { Breeze, Wood, type Planted } from '../look/Wood';
 import { Building } from './Building';
@@ -552,17 +552,19 @@ const HAZE: Partial<Record<EnvironmentId, number>> = {
 
 function Weather({ environment, env, sunAt, fighting, fine }: { environment: EnvironmentId; env: EnvDef; sunAt: [number, number, number]; fighting: boolean; fine: boolean }) {
     const winter = WINTER.has(environment);
-    const mood = useSkyMood(s => s.mood);
+    const mood = useSkyMood(s => s.mood), light = lightOf(environment);
     const night = mood?.night ?? NIGHT.has(environment);
     const look = useMemo<SkyLook>(() => ({
         top: env.skyTop, horizon: env.skyHorizon, ground: env.ground, sun: env.sun, sunAt, night,
-        cover: COVER[environment] ?? (winter ? .72 : env.clouds ? .42 : .12), disc: night ? 1.5 : 1.15,
+        cover: light.cover ?? COVER[environment] ?? (winter ? .72 : env.clouds ? .42 : .12), disc: night ? 1.5 : 1.15,
+        clouds: light.clouds, high: light.high,
+        ...(light.top && { top: light.top }), ...(light.horizon && { horizon: light.horizon }), ...(light.sun && { sun: light.sun }),
         ...mood,
-    }), [env, sunAt, night, winter, environment, mood]);
-    const haze = (HAZE[environment] ?? (winter ? .0018 : .00115)) * (fighting ? .75 : 1);
+    }), [env, sunAt, night, winter, environment, mood, light]);
+    const haze = (light.haze ?? HAZE[environment] ?? (winter ? .0018 : .00115)) * (fighting ? .75 : 1);
     return <>
-        <fogExp2 attach="fog" args={[mood?.horizon ?? env.fog, haze]} />
-        <Sky look={look} fine={fine} light={INDOORS.has(environment) ? .5 : night ? 1.1 : fighting ? .62 : .82} />
+        <fogExp2 attach="fog" args={[INDOORS.has(environment) ? env.fog : look.horizon, haze]} />
+        <Sky look={look} fine={fine} light={(INDOORS.has(environment) ? .5 : night ? 1.15 : fighting ? .56 : .72) * (light.air ?? 1)} />
     </>;
 }
 
@@ -570,8 +572,12 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
     const fighting = useExperience(s => !visiting && s.phase === 'battle');
     const onFoot = useExperience(s => visiting || s.phase === 'explore');
     const dark = useSkyMood(s => !!s.mood?.night) && (environment === 'petrograd-1917' || environment === 'union-square-1991' || environment === 'senate-1825-dusk');
-    const env = ENV[environment];
-    const sunAt = useMemo<[number, number, number]>(() => fighting ? [-116, 87, -75] : onFoot ? [env.sunPos[0]*1.3,env.sunPos[1],env.sunPos[2]*1.3] : env.sunPos, [fighting, onFoot, env]);
+    const env = ENV[environment], lit = lightOf(environment);
+    const sunAt = useMemo<[number, number, number]>(() => {
+        const [x, y, z] = lit.at ?? env.sunPos;
+        return fighting ? [-116, 87, -75] : onFoot ? [x * 1.3, y, z * 1.3] : [x, y, z];
+    }, [fighting, onFoot, env, lit]);
+    const key = useSkyMood(s => s.mood?.power) ?? lit.key ?? 1, burning = useSkyMood(s => s.mood?.sun), glare = useSkyMood(s => s.mood?.glare), burnt = useSkyMood(s => !!s.mood?.burnt);
     // a set may lower the sun for one moment of its story
     const low = useSkyMood(state => state.mood?.sunAt);
     useLayoutEffect(() => { wear.value = CLEAN[environment] ?? .8; }, [environment]);
@@ -594,19 +600,19 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 </Environment>
                 <Stars />
             </>}
-            <ambientLight intensity={env.ambient * (indoors || space ? .33 : .12)} />
+            <ambientLight intensity={env.ambient * (indoors || space ? .33 : .07) * (lit.fill ?? 1)} />
             <Sun
                 from={low ?? sunAt}
                 open={!indoors && !space && !NIGHT.has(environment)}
                 shadow={fine}
-                intensity={environment === 'barricade-1991' ? 1.1 : dark ? .55 : fighting ? (environment === 'el-alamein' ? 3.1 : 3.6) : onFoot ? (winter ? 2.6 : 3.2) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'berlin-fire-1933' ? 1.35 : environment === 'ai-campus' ? 1.5 : environment === 'western-front' ? 2.5 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.9 : 2.7}
-                colour={fighting ? (environment === 'el-alamein' ? '#d9dcf0' : winter ? '#f3faff' : '#ffe2b2') : low ? '#b9d2ff' : env.sun}
+                intensity={key * (environment === 'barricade-1991' ? 1.1 : dark ? .55 : fighting ? (environment === 'el-alamein' ? 3.1 : 3.6) : onFoot ? (winter ? 2.9 : 3.6) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'berlin-fire-1933' ? 1.35 : environment === 'ai-campus' ? 1.5 : environment === 'western-front' ? 2.7 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 2.4 : 3.3)}
+                colour={fighting ? (environment === 'el-alamein' ? '#d9dcf0' : winter ? '#f3faff' : '#ffe2b2') : low ? glare ?? '#b9d2ff' : burning ?? lit.sun ?? env.sun}
             />
-            <hemisphereLight args={[env.skyHorizon, indoors ? '#7d6a55' : env.ground, indoors || space ? .54 : .3]} />
+            <hemisphereLight args={[indoors || space ? env.skyHorizon : lit.top ?? env.skyTop, indoors ? '#7d6a55' : env.ground, (indoors || space ? .54 : .3) * (lit.fill ?? 1)]} />
             {environment === 'springfield' && <pointLight position={[-10, 7, 9]} color="#ffbd6a" intensity={140} distance={24} />}
-            <directionalLight position={[-env.sunPos[0], 38, -env.sunPos[2]]} color="#c0ddff" intensity={env.ambient * (indoors || space ? .54 : .3)} />
-            {!space && <Land environment={environment} base={env.ground} variant={env.groundVar} winter={winter} night={NIGHT.has(environment)} fine={fine} sunk={environment === 'western-front' && !fighting ? 6 : 0} />}
-            <Turf environment={environment} fine={fine} />
+            <directionalLight position={[-env.sunPos[0], 38, -env.sunPos[2]]} color="#c0ddff" intensity={env.ambient * (indoors || space ? .54 : .42) * (lit.fill ?? 1)} />
+            {!space && !(burnt && environment === 'cuba-1962') && <Land environment={environment} base={env.ground} variant={env.groundVar} winter={winter} night={NIGHT.has(environment)} fine={fine} sunk={environment === 'western-front' && !fighting ? 6 : 0} />}
+            {!burnt && <Turf environment={environment} fine={fine} />}
             {environment === 'senate-1825' || environment === 'senate-1825-dusk' ? (
                 <SenateSquare1825 dusk={environment === 'senate-1825-dusk'} visiting={visiting} />
             ) : environment === 'assembly-1825' ? (
@@ -949,7 +955,7 @@ function TimurWorld({ environment, visiting, fine }: { environment: TimurEnviron
     const stage = phase === 'ending' ? ending === 'immortal-emir' ? 'great-wall' :
         ending === 'western-campaign' || sword ? 'anatolia' : ending === 'unified-succession' ? 'samarkand-day' : 'winter-march'
         : frontierRetreat ? 'great-wall' : environment;
-    const env = ENV[stage];
+    const env = ENV[stage], lit = lightOf(stage);
     const dusk = stage === 'samarkand-dusk';
     // the scribe leaves the square only once, for the winter camp at Otrar
     const id = visiting ? environment === 'winter-march' ? 'otrar-choice' : 'street' : phase === 'ending' ? ending ?? 'historical-fragmentation' : beat?.id ?? 'intro';
@@ -959,16 +965,18 @@ function TimurWorld({ environment, visiting, fine }: { environment: TimurEnviron
     const meadow = stage === 'samarkand-day' && id.startsWith('khan-crisis');
     const look = useMemo<SkyLook>(() => ({
         top: bedside ? '#162434' : dusk ? '#33406a' : env.skyTop, horizon: bedside ? '#687c94' : dusk ? '#d08a5e' : env.skyHorizon,
-        ground: env.ground, sun: dusk ? '#ffb98a' : env.sun, sunAt: env.sunPos, cover: winter ? .7 : dusk ? .3 : .38, disc: dusk ? 1.7 : 1.2,
-    }), [bedside, dusk, env, winter]);
+        ground: env.ground, sun: dusk ? '#ffb98a' : lit.sun ?? env.sun, sunAt: env.sunPos, cover: bedside ? .7 : lit.cover ?? .38, disc: dusk ? 1.7 : 1.2,
+        clouds: lit.clouds, high: bedside ? 0 : lit.high,
+        ...(!bedside && lit.top && { top: lit.top }), ...(!bedside && lit.horizon && { horizon: lit.horizon }),
+    }), [bedside, dusk, env, lit]);
 
     if (phase === 'loading') return null;
     return <>
         <Breeze />
-        <fogExp2 attach="fog" args={[dusk ? '#b98a6c' : env.fog, winter ? .0021 : phase === 'battle' ? .0009 : .0011]} />
-        <Sky look={look} fine={fine} light={bedside ? .55 : dusk ? .95 : .82} />
-        <hemisphereLight args={[dusk ? '#c8d3ec' : '#dce9f1', meadow ? '#a9ab7c' : city ? '#d3a592' : env.ground, bedside ? 0.72 : dusk ? .5 : .42]} />
-        <Sun from={env.sunPos} intensity={bedside ? 0.7 : dusk ? 2.6 : 3.4} colour={dusk ? '#ffcb97' : env.sun} shadow={fine} open={!bedside} />
+        <fogExp2 attach="fog" args={[bedside ? env.fog : look.horizon, winter ? .0021 : phase === 'battle' ? .0009 : lit.haze ?? .0012]} />
+        <Sky look={look} fine={fine} light={(bedside ? .55 : dusk ? .95 : .72) * (bedside ? 1 : lit.air ?? 1)} />
+        <hemisphereLight args={[dusk ? '#c8d3ec' : '#dce9f1', meadow ? '#a9ab7c' : city ? '#d3a592' : env.ground, bedside ? 0.72 : dusk ? .4 : .24]} />
+        <Sun from={env.sunPos} intensity={bedside ? 0.7 : dusk ? 2.9 : 3.5 * (lit.key ?? 1)} colour={dusk ? '#ffcb97' : lit.sun ?? env.sun} shadow={fine} open={!bedside} />
         <Land environment={stage} base={meadow ? '#8d9a55' : env.ground} variant={meadow ? '#74843f' : env.groundVar} winter={winter} night={dusk} fine={fine} />
         <Turf environment={meadow ? 'marengo' : stage} fine={fine} />
         {meadow ? <Meadow /> : stage === 'samarkand-day' || stage === 'samarkand-dusk' ? <Samarkand dusk={dusk} id={id} />
@@ -1155,7 +1163,7 @@ const riverTrees = (() => {
     return Array.from({ length: 58 }, (_, i): Planted => {
         const z = (random() - 0.5) * 205;
         const x = (i % 3 === 0 ? riverCenter(z) + 18 + random() * 28 : -50 - random() * 53) + Math.sin(z * 0.09) * 8;
-        return { at: [x, 0, z], tall: 5 + random() * 11, species: i % 6 ? 'bare' : 'spruce', leaf: RIME[i % 3] };
+        return { at: [x, 0, z], tall: 5 + random() * 11, species: 'bare' };
     });
 })();
 

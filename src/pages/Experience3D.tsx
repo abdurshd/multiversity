@@ -21,6 +21,7 @@ import { ExperienceOverlay } from '../experience/ui/Overlay';
 import { Finish } from '../experience/look/Finish';
 import { pickTier, useTier, type Tier } from '../experience/look/tier';
 import { installSurfaces } from '../experience/look/surfaces';
+import { installAir } from '../experience/look/air';
 import { loadPhotos } from '../experience/look/photo';
 import '../experience/ui/timur.css';
 import { RussianSceneBoundary } from '../experience/russia/RussianSceneBoundary';
@@ -43,6 +44,7 @@ const RealPlace = lazy(() => import('../experience/earth/RealPlace'));
 const RideScene = lazy(() => import('../experience/ride/RideScene'));
 
 installSurfaces();
+installAir();
 
 class ChronicleSceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
     state = { failed: false };
@@ -86,7 +88,6 @@ function SceneContent({ quality, ready }: { quality: Tier; ready: boolean }) {
     const environment = ended ?? lastEnvRef.current;
     const battle = beat?.kind === 'battle' ? beat.battle : null;
     const forces=useMuster(battle);
-    const tint = battle?.era === 'modern' ? -.1 : -.03;
 
     return (
         <>
@@ -99,9 +100,8 @@ function SceneContent({ quality, ready }: { quality: Tier; ready: boolean }) {
             {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={forces?.config ?? beat.battle} deployment={battleDeployment(beat)} environment={environment} compact={quality === 'low'} />}
             <CameraDirector ready={ready} />
             </>}
-            {/* Game-style grade: contact shadows (AO), bloom only on fire and lights,
-                filmic tone mapping, light saturation lift, edge vignette, SMAA. */}
-            {quality !== 'low' && <Finish ultra={quality === 'ultra'} tint={tint} contrast={battle ? .07 : .05} edge={beat?.kind === 'battle' ? .3 : .38} />}
+            {/* Contact shadows, bloom only on fire and lights, filmic tone mapping, the film stock of the period, SMAA. */}
+            {quality !== 'low' && <Finish ultra={quality === 'ultra'} environment={environment} fighting={!!battle} edge={battle ? .3 : .38} />}
         </>
     );
 }
