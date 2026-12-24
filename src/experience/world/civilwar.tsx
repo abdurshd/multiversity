@@ -29,6 +29,8 @@ import { Building } from './Building';
 import { ASHLAR, buildCapitol, buildHomesteads, buildLincolnHome, buildStatehouse, buildStores, buildWhiteHouse, HOME_METRE, type Homestead } from './civilwar/buildings';
 import { Model } from './Model';
 import { buildLocomotive } from './vehicles';
+import { UnionLine } from './civilwar/UnionLine';
+import { buildBarrel, buildCarriage } from '../battle/machines';
 
 const UNION_BLUE = '#2b3f73';
 const CSA_GREY = '#8c8f92';
@@ -285,29 +287,8 @@ export function Flag({ position, kind, height = 10, size = 1, lower = false }: {
 export function FieldGun({ position, rotation = 0 }: { position: [number, number, number]; rotation?: number }) {
     return (
         <group position={position} rotation={[0, rotation, 0]}>
-            {[-0.7, 0.7].map((x) => (
-                <mesh key={x} castShadow position={[x, 0.75, 0]} rotation={[0, 0, Math.PI / 2]}>
-                    <torusGeometry args={[0.7, 0.07, 6, 16]} />
-                    <meshStandardMaterial color="#3a2c1e" roughness={0.9} />
-                </mesh>
-            ))}
-            <Blocks pieces={[-0.7, 0.7].flatMap(x => Array.from({ length: 8 }, (_, i): Block => {
-                const a = i * Math.PI / 4;
-                return { position: [x, 0.75 + Math.cos(a) * 0.32, Math.sin(a) * 0.32],
-                    size: [0.08, 0.66, 0.07], pitch: a, color: '#715942' };
-            }))} />
-            <mesh position={[0, 0.75, 0]} rotation={[0, 0, Math.PI / 2]}>
-                <cylinderGeometry args={[0.07, 0.07, 1.5, 6]} />
-                <meshStandardMaterial color="#3a2c1e" roughness={0.9} />
-            </mesh>
-            <mesh castShadow position={[0, 0.5, -1.3]} rotation={[0.3, 0, 0]}>
-                <boxGeometry args={[0.3, 0.2, 2.6]} />
-                <meshStandardMaterial color="#56663c" roughness={0.85} />
-            </mesh>
-            <mesh castShadow position={[0, 1.0, 0.5]} rotation={[Math.PI / 2 - 0.05, 0, 0]}>
-                <cylinderGeometry args={[0.16, 0.24, 2.0, 12]} />
-                <meshStandardMaterial color="#8a6a3a" metalness={0.75} roughness={0.35} />
-            </mesh>
+            <Model build={buildCarriage} scale={2} roughness={0.75} metalness={0.1} grain="none" />
+            <Model build={buildBarrel} paint="#a27c3c" position={[0, 2.04, 0.6]} rotation={[-0.06, 0, 0]} scale={2} roughness={0.34} metalness={0.7} />
         </group>
     );
 }
@@ -910,7 +891,10 @@ export function GettysburgField() {
             <Mood top="#5a86b0" horizon="#dccfb0" />
             {field ? <Farmland /> : <FieldSurface />}
             {briefing && <>
-                <MarchingRanks position={[-18, 0, 59]} columns={delayed ? 6 : 10} rows={3} />
+                <UnionLine />
+                <Flag position={[-8, 0, 60.4]} kind="us" height={8.4} size={1.25} />
+                {!delayed && <Flag position={[-55, 0, 66.5]} kind="us" height={8} size={1.15} />}
+                <MarchingRanks position={[-10, 0, 56]} columns={delayed ? 6 : 10} rows={2} />
                 {!delayed && <MarchingRanks position={[-62, 0, 69]} columns={8} rows={4} />}
                 {delayed && <group position={[-48, 0, 68]}>
                     <Blocks pieces={[

@@ -47,7 +47,7 @@ export function buildHouse(): Built {
             if (i % 2) { bar(.42, .04, .36, .07, '#d3c39c', long * .8); m.add(new TorusGeometry(.13, .025, 5, 16), GOLD, [p.x + Math.sin(p.turn) * .1, y + .36, p.z + Math.cos(p.turn) * .1], [0, p.turn, 0]); }
             else bar(.42, .05, .36, .07, GOLD, .06);
             if (i % 6 === 3) {
-                const c = rim((i + .5) / n, -.5), foot = k ? TIERS[0] : 0;
+                const c = rim((i + .5) / n, .34), foot = k ? TIERS[0] : 0;
                 m.add(pipe(.055, y - foot - .3, .05, 12), CREAM, [c.x, (y + foot) / 2 - .1, c.z]); m.add(lathe([[.05, 0], [.07, .04], [.16, .26], [.2, .3], [0, .3]], 12), GOLD, [c.x, y - .56, c.z]); m.add(lathe([[.13, 0], [.12, .1], [.06, .2]], 12), GOLD, [c.x, foot, c.z]);
                 // gas bracket
                 m.add(new TorusGeometry(.13, .014, 5, 12, Math.PI).rotateX(Math.PI), GOLD, [p.x + Math.sin(p.turn) * .2, y + .42, p.z + Math.cos(p.turn) * .2], [0, p.turn + Math.PI / 2, 0]);
@@ -102,14 +102,14 @@ export function buildScene() {
     const out: BufferGeometry[] = [], paper = '#6d8276', stripe = '#7d9285', wood = '#5b3a27', z = -5.2;
     const flat = (x: number, d: number, wide: number, turn: number) => {
         out.push(piece(new BoxGeometry(wide, 4.6, .06), paper, [x, 2.3, d], [0, turn, 0]));
-        for (let i = 0, n = Math.round(wide / .34); i < n; i++) { const u = (i + .5) / n * wide - wide / 2; out.push(piece(new BoxGeometry(.13, 4.5, .012), stripe, [x + Math.cos(turn) * u + Math.sin(turn) * .035, 2.3, d - Math.sin(turn) * u + Math.cos(turn) * .035], [0, turn, 0])); }
+        for (let i = 0, n = Math.round(wide / .34); i < n; i++) { const u = (i + .5) / n * wide - wide / 2; out.push(piece(new BoxGeometry(.13, 4.5, .004), stripe, [x + Math.cos(turn) * u + Math.sin(turn) * .0325, 2.3, d - Math.sin(turn) * u + Math.cos(turn) * .0325], [0, turn, 0])); }
         for (const [y, h, t] of [[.35, .7, '#e2d6b8'], [.72, .07, '#b89a62'], [4.5, .2, '#e2d6b8'], [4.36, .06, '#b89a62']] as const) out.push(piece(new BoxGeometry(wide, h, .05), t, [x + Math.sin(turn) * .05, y, d + Math.cos(turn) * .05], [0, turn, 0]));
     };
     flat(0, z, 8.4, 0); flat(-4.9, z + 1.5, 3.4, .95); flat(4.9, z + 1.5, 3.4, -.95);
     const put = (g: BufferGeometry, at: Triple, turn = 0, size = 1) => out.push(g.scale(size, size, size).rotateY(turn).translate(...at));
     put(buildDoors('#e8dec5'), [-2.7, 0, z + .06]); put(buildFireplace('#e0d8c8'), [1.1, 0, z + .16]);
     // pictures and a window with its curtain
-    for (const [x, y, w, h, tone] of [[1.1, 2.75, 1.1, 1.4, '#584a38'], [-.7, 2.5, .7, .9, '#4d5a4c'], [3, 2.4, .9, 1.1, '#5f4b3a']] as const) out.push(piece(new BoxGeometry(w + .18, h + .18, .06), '#b98f48', [x, y, z + .08]), piece(new BoxGeometry(w, h, .03), tone, [x, y, z + .12]), piece(new SphereGeometry(.14, 12, 9).scale(1, 1.25, .2), '#cfa988', [x, y + h * .12, z + .14]), piece(new SphereGeometry(.24, 12, 9).scale(1.1, 1, .15), '#2f2b2a', [x, y - h * .2, z + .13]));
+    for (const [x, y, w, h, tone] of [[1.1, 2.75, 1.1, 1.4, '#584a38'], [-.7, 2.5, .7, .9, '#4d5a4c'], [3, 2.4, .9, 1.1, '#5f4b3a']] as const) out.push(piece(new BoxGeometry(w + .18, h + .18, .06), '#b98f48', [x, y, z + .08]), piece(new BoxGeometry(w, h, .03), tone, [x, y, z + .12]), piece(new SphereGeometry(.15, 14, 10).scale(1.02, 1.3, .16), '#3a2a20', [x, y + h * .15, z + .132]), piece(new SphereGeometry(.12, 14, 10).scale(1, 1.3, .2), '#b98d6c', [x, y + h * .11, z + .143]), piece(new BoxGeometry(.14, .07, .02), '#d8cdb6', [x, y - h * .03, z + .158]), piece(new SphereGeometry(.24, 12, 9).scale(1.1, 1, .15), '#2f2b2a', [x, y - h * .2, z + .13]));
     const table = buildTable(1, .8, 'pedestal', '#6b4530', undefined, .74); put(table, [-.7, 0, -2.5]);
     out.push(piece(new CylinderGeometry(.62, .66, .02, 26), '#efe7d4', [-.7, .765, -2.5]), piece(lathe([[0, .24], [.03, .2], [.08, .15], [.09, .06], [.05, 0]]), '#dfe6e6', [-.62, .78, -2.5]));
     for (const a of [.4, 2.2, 4.1]) out.push(piece(lathe([[.05, .07], [.03, .015], [.07, 0]], 12), '#e7dcc6', [-.7 + Math.cos(a) * .36, .78, -2.5 + Math.sin(a) * .28]));
@@ -140,6 +140,8 @@ export function buildStateBox() {
     // parapet with turned balusters behind the flags, a velvet rest
     b(.12, .1, 4.2, GOLD, f, .06, 0); b(.22, .1, 4.24, '#8c3236', f, .8, 0); b(.1, .05, 4.2, GOLD, f, .72, 0);
     for (let i = 0; i < 23; i++) out.push(piece(lathe([[.035, 0], [.05, .12], [.025, .26], [.05, .44], [.03, .6]], 8), CREAM, [f, .1, -1.98 + i * .18]));
+    // moulded panels on the outside
+    for (const s of [-1, 1]) { for (const y of [.42, 2.5]) b(3.1, .06, .05, GOLD, 0, y, s * (d + .09)); for (const x of [-1.55, 0, 1.55]) b(.06, 2.1, .05, GOLD, x, 1.46, s * (d + .09)); b(3.6, .3, .08, '#5b2023', 0, .1, s * (d + .08)); }
     // three slim columns carrying two arches
     for (const z of [-2.02, 0, 2.02]) { out.push(piece(pipe(.06, high, .055, 14), CREAM, [f, high / 2, z]), piece(lathe([[.06, 0], [.08, .05], [.15, .2], [.16, .24], [0, .24]]), GOLD, [f, high - .75, z]), piece(lathe([[.11, 0], [.1, .08], [.065, .16]]), GOLD, [f, .85, z])); }
     for (const s of [-1, 1]) for (let i = 0; i < 18; i++) { const a = (i + .5) / 18 * Math.PI; b(.1, .09, .2, i % 3 === 1 ? GOLD : CREAM, f, high - .5 + Math.sin(a) * .42, s * 1.01 + Math.cos(a) * .98, [Math.atan2(Math.cos(a) * .42, Math.sin(a) * .98), 0, 0]); }
