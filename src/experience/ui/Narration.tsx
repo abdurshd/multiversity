@@ -9,7 +9,7 @@ import { Coach } from './Coach';
 import { useLesson } from '../tutorial';
 import { sound } from '../audio/sound';
 import { useWalkHud, walkTo } from '../walk/walkState';
-import { beginWork, stopWork, useDeeds, work, type Act } from '../walk/deeds';
+import { beginWork, stopWork, takeUp, useDeeds, work, type Act } from '../walk/deeds';
 
 /** "MUNICH · 9 NOVEMBER 1923": shown for a few seconds whenever the story moves somewhere new. */
 export function PlaceTitle() {
@@ -54,7 +54,7 @@ function ActButton({ act }: { act: Act }) {
         return () => cancelAnimationFrame(frame);
     }, []);
     return <button type="button" className="mv-interact mv-act"
-        onPointerDown={() => { sound.cue('tap'); beginWork(act, !act.hold); }}
+        onPointerDown={() => { sound.cue('tap'); takeUp(act); }}
         onPointerUp={() => stopWork()} onPointerLeave={() => stopWork()}
         onClick={event => { if (!event.detail) beginWork(act, true); }}>
         <kbd ref={cap} aria-hidden="true">E</kbd>
@@ -93,6 +93,7 @@ export function WalkExplore() {
     const choose = useExperience((s) => s.choose);
     const nearId = useWalkHud((s) => s.nearId);
     const act = useDeeds((s) => s.near);
+    const told = useDeeds((s) => s.answer !== null);
     const learningWalk = useLesson('walk');
     const moved = useWalkHud((s) => s.moved);
     const explore = beat?.kind === 'explore' && beat.walk ? beat : null;
@@ -120,7 +121,7 @@ export function WalkExplore() {
             if (deed) {
                 event.preventDefault();
                 sound.cue('tap');
-                beginWork(deed, !deed.hold);
+                takeUp(deed);
                 return;
             }
             const id = useWalkHud.getState().nearId;
@@ -152,8 +153,8 @@ export function WalkExplore() {
             </button>
             {!hotspot && <Answer raised={!!(act || near)} />}
             {!hotspot && act && <div className="mv-interact-dock"><ActButton key={act.verb} act={act} /></div>}
-            {!hotspot && !near && !act && <Coach topic="walk"/>}
-            {!hotspot && !near && !act && !learningWalk && !moved && <div className="mv-interact-dock"><Coach topic="talk"/></div>}
+            {!hotspot && !near && !act && !told && <Coach topic="walk"/>}
+            {!hotspot && !near && !act && !told && !learningWalk && !moved && <div className="mv-interact-dock"><Coach topic="talk"/></div>}
             {!hotspot && near && (
                 <div className="mv-interact-dock">
                     <Coach topic={learningWalk ? "walk" : "talk"}/>
@@ -172,7 +173,7 @@ export function WalkExplore() {
                     </button>
                 </div>
             )}
-            {!hotspot && !near && !act && goal && moved && (
+            {!hotspot && !near && !act && !told && goal && moved && (
                 <div className="mv-interact-dock">
                     <Coach topic="talk"/>
                     <button type="button" className="mv-goal-jump" onClick={() => walkTo(goal.position[0], goal.position[2], goal.id)}>

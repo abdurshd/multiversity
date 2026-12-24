@@ -74,9 +74,9 @@ export function Canteen() {
 
 /** The city is shut, and Marco's kitchen cooks for the hospital: only for players who brought the first pot. */
 export function KitchenAtTheDoor() {
-    const line = useMemo<Member[]>(() => [{ kind: 'nurse', position: [-.9, 0, 1.1], facing: 2.2, clip: 'listen', phase: 2, tint: '#8fc7c2' }, { kind: 'doctor', position: [-1.5, 0, 1.5], facing: 2, clip: 'wait', phase: 5 }], []);
+    const line = useMemo<Member[]>(() => [{ kind: 'nurse', position: [1.3, 0, .9], facing: -2.2, clip: 'listen', phase: 2, tint: '#8fc7c2' }, { kind: 'doctor', position: [2, 0, 1.3], facing: -2.1, clip: 'wait', phase: 5 }], []);
     if (!useDone('soup-shared')) return null;
-    return <group position={[13, 0, -27]} rotation-y={-.35} scale={M}>
+    return <group position={[8.8, 0, -32]} rotation-y={-.1} scale={M}>
         <Model build={buildCrates} roughness={.8} metalness={0} grain="none" /><Model build={buildCrates} position={[.78, 0, .05]} roughness={.8} metalness={0} grain="none" />
         <group position={[0, .76, 0]}><Thing id="soup" /></group><group position={[.76, .76, .04]} rotation-y={.8}><Thing id="soup" /></group>
         <Notable model="marco" at={[.4, 0, -.62]} facing={-.3} clip="present" watch={false} />

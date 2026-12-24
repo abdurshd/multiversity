@@ -32,7 +32,7 @@ import { BasinRim, OtrarShelter, SamarkandDetails, SetPieces, TimurCourt, TimurF
 import { BazaarCrowd, TimurColumn } from './TimurCrowds';
 import { Cast } from './HeroCharacter';
 import { PlayerWalker } from '../walk/PlayerWalker';
-import { useWalkHud, walkTo } from '../walk/walkState';
+import { useWalkHud, walker, walkTo } from '../walk/walkState';
 
 import { Petrograd1917 } from './petrograd';
 
@@ -837,11 +837,19 @@ function HotspotMarker({ hotspot, timur, walk = false }: { hotspot: Hotspot; tim
     const still = useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
     const gemRef = useRef<THREE.Mesh>(null!);
     const ringRef = useRef<THREE.Mesh>(null!);
-    useFrame(({ clock }) => {
+    useFrame(({ clock, camera }) => {
         if(still)return;
         const t = clock.elapsedTime;
         gemRef.current.position.y = hotspot.position[1] + (timur ? 1.6 : 4) + Math.sin(t * 2) * 0.35;
         gemRef.current.rotation.y = t * 1.2;
+        if (walk) {
+            // a marker between the lens and the player's figure clears the view
+            const { position: gem, material } = gemRef.current, skin = material as THREE.MeshStandardMaterial;
+            const ax = walker.position.x - camera.position.x, az = walker.position.z - camera.position.z, gx = hotspot.position[0] - camera.position.x, gz = hotspot.position[2] - camera.position.z;
+            const along = (ax * gx + az * gz) / Math.max(1, ax * ax + az * az), aside = Math.abs(ax * gz - az * gx) / Math.max(1, Math.hypot(ax, az));
+            const veiled = gem.y > 0 && aside < 2.6 && along > 0 && along < 1.12;
+            skin.opacity += ((veiled ? .1 : .92) - skin.opacity) * .12;
+        }
         const s = 1 + Math.sin(t * 2.4) * (timur ? 0.08 : 0.18);
         ringRef.current.scale.set(s, s, s);
     });

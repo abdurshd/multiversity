@@ -68,7 +68,7 @@ function Place({ deed, metre, floor }: { deed: Deed; metre: number; floor: numbe
     return <group onClick={event => { if (event.delta > 6) return; event.stopPropagation(); go(deed.at, 'start'); }}>
         <Beckon at={deed.at} wide={metre * .42} floor={floor} />
         {deed.carry && <group ref={body} position={deed.at} scale={metre}><Thing id={deed.carry.thing} /></group>}
-        <mesh position={[deed.at[0], deed.at[1] + metre * .4, deed.at[2]]} visible={false}><sphereGeometry args={[metre * .6, 8, 6]} /><meshBasicMaterial /></mesh>
+        <mesh position={[deed.at[0], deed.at[1] + metre * .4, deed.at[2]]} visible={false}><sphereGeometry args={[Math.max(1.3, metre * .6), 8, 6]} /><meshBasicMaterial /></mesh>
     </group>;
 }
 

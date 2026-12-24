@@ -445,7 +445,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             }
             if (!reduced) {
                 // a longer lens at rest, a wider one at a run
-                const lens = overview.fov + Math.max(0, walker.pace - 1) * 9;
+                const lens = overview.fov + Math.max(0, walker.pace - 1) * 9 + (1 - boom.current.free) * 14;
                 if (Math.abs(camera.fov - lens) > .05) {
                     camera.fov = THREE.MathUtils.lerp(camera.fov, lens, 1 - Math.exp(-dt * 3));
                     camera.updateProjectionMatrix();
@@ -458,13 +458,16 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             controls.update();
             // stay on this side of the walls: the lens comes closer, and goes back out when the way is free
             if (!interior) {
-                if (plan.current?.beat !== beat.id) plan.current = { beat: beat.id, map: surveyStreet(scene, beat.walk!.bounds, beat.walk!.start[1]) };
-                const free = Math.max(.32, clearWay(plan.current.map, controls.target, camera.position));
+                if (plan.current?.beat !== beat.id) plan.current = { beat: beat.id, map: surveyStreet(scene, beat.walk!.bounds, beat.walk!.start[1], true) };
+                const free = Math.max(.34, clearWay(plan.current.map, controls.target, camera.position));
                 boom.current.free += (free - boom.current.free) * (1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
                 if (boom.current.free < .995) {
                     boom.current.full.copy(camera.position);
                     boom.current.held = true;
                     camera.position.lerpVectors(controls.target, boom.current.full, boom.current.free);
+                    // so close, look lower: the figure stays whole and clear of the buttons
+                    shotPosition.current.copy(controls.target).y -= (1 - boom.current.free) * walker.metre * .62;
+                    camera.lookAt(shotPosition.current);
                 }
             }
             return;

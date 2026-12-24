@@ -107,7 +107,7 @@ export const timurScript: ExperienceScript = {
             prompt: 'Explore Samarkand — drag to look around, click the glowing markers. The war council awaits.',
             camera: { position: [13, 23, 43], target: [0, 4, -3] },
             deeds: [{
-                id: 'water', at: [3.7, 0, 3.7], verb: 'Draw water', hold: 1.2,
+                id: 'water', at: [-5, 0, 5.4], verb: 'Draw water', hold: 1.2,
                 carry: { thing: 'jar', to: [-8.2, 0, 27.8], verb: 'Hand over' },
                 flag: 'camels-watered', name: 'Yusuf\'s brother',
                 reply: 'Eight days on the road from Bukhara, and nobody thought of the camels. God reward you.',

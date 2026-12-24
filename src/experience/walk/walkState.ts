@@ -11,6 +11,8 @@ export const walker = {
     /** Deed to do on arrival, as `deed:step`. */
     goalAct: null as string | null,
     active: false,
+    /** Scene units in a metre for the player's figure. */
+    metre: 1,
     /** Where the figure faces, and how fast it goes: 1 walking, up to 1.75 running. */
     heading: 0,
     pace: 0,

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { useExperience } from '../store';
+import { walker, walkTo } from './walkState';
 import type { Deed, FieldPoint, Vec3 } from '../types';
 
 /* Deeds: carry something to somebody, or work on something with the key held down. Only the flag that a finished deed
@@ -62,6 +63,12 @@ export function beginWork(act: Act, alone = false) {
     work.on = actKey(act);
     work.alone = alone;
     work.done = 0;
+}
+
+/** One press is enough: from a few steps away the player first walks up to it, then sets to work. */
+export function takeUp(act: Act) {
+    if (Math.hypot(act.at[0] - walker.position.x, act.at[2] - walker.position.z) > walker.metre * 1.4) walkTo(act.at[0], act.at[2], undefined, false, actKey(act)!);
+    else beginWork(act, !act.hold);
 }
 
 export function stopWork(force = false) {

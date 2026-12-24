@@ -44,7 +44,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
     const route = useRef<FieldPoint[]>([]);
     const metre = figureScale(def.id, beat.environment) * 1.83;
     /** How near to a thing the player has to be to take hold of it. */
-    const arm = Math.max(3.2, metre * 2);
+    const arm = Math.max(4, metre * 2.1);
     const carrying = useDeeds(s => beat.deeds?.find(d => d.id === s.carrying)?.carry?.thing);
     const grip = useRef<Grip>({ weight: 0, half: .2, up: -.2, ahead: .4 });
     const scratch = useMemo(() => ({ matrix: new THREE.Matrix4(), forward: new THREE.Vector3(), step: new THREE.Vector3() }), []);
@@ -57,6 +57,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         walker.goalAct = null;
         emptyHands();
         walker.active = true;
+        walker.metre = metre;
         walker.heading = heading.current;
         walker.pace = 0;
         gait.current = { speed: 0, lean: 0, tilt: 0, stride: 0 };
@@ -88,7 +89,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
             window.removeEventListener('keyup', up);
             window.removeEventListener('blur', clear);
         };
-    }, [zone]);
+    }, [zone, metre]);
 
     useFrame(({ camera, clock }, delta) => {
         const dt = Math.min(delta, 0.1);
@@ -304,7 +305,11 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 onClick={(event) => {
                     if (event.delta > 6 || useExperience.getState().activeHotspotId) return;
                     event.stopPropagation();
-                    walkTo(event.point.x, event.point.z);
+                    // a click on the ground beside a thing means the thing
+                    const { carrying: full } = useDeeds.getState();
+                    const act = actNear(openActs(beat.deeds, useExperience.getState().flags, full), [event.point.x, event.point.z], Math.max(1.6, metre * .8));
+                    if (act) walkTo(act.at[0], act.at[2], undefined, false, actKey(act)!);
+                    else walkTo(event.point.x, event.point.z);
                 }}
                 onDoubleClick={(event) => {
                     if (useExperience.getState().activeHotspotId) return;
