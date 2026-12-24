@@ -26,6 +26,7 @@ export function HeroCharacter({
     motion,
     rootRef,
     nameplate = true,
+    clip: given,
 }: {
     def: CharacterDef;
     /** Which body to draw, when it is not the character's own. */
@@ -36,12 +37,14 @@ export function HeroCharacter({
     /** Lets a controller move the figure every frame without re-rendering it. */
     rootRef?: RefObject<Group | null>;
     nameplate?: boolean;
+    /** A motion of the scene's own choosing. */
+    clip?: ClipName;
 }) {
     const ownRoot = useRef<Group>(null);
     const focused = useExperience((state) => state.focusId === def.id);
     const seed = useMemo(() => [...def.id].reduce((sum, letter) => (sum * 7 + letter.charCodeAt(0)) % 997, 0), [def.id]);
     const speaking = focused || placement.pose === 'command';
-    const clip = speaking ? SPEECH[seed % SPEECH.length] : placement.pose === 'think' ? 'think' : QUIET[seed % QUIET.length];
+    const clip = given ? given : speaking ? SPEECH[seed % SPEECH.length] : placement.pose === 'think' ? 'think' : QUIET[seed % QUIET.length];
 
     const body = rootRef ?? ownRoot;
     useEffect(() => {

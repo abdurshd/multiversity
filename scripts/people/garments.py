@@ -237,6 +237,31 @@ def headwear(kind, body):
         def points(ang, x, y, z, rad, h):
             return x, y, z + (.022 * (np.cos(ang * 8) > .2) if h > .1 else 0)
         P.append(lathe(body, 'gold', [(1.07, .07), (1.1, .075), (1.1, .1), (1.13, .125), (1.1, .125), (1.06, .08)], seg=64, shape=points))
+    elif kind == 'laurel':
+        # two sprays of gilded leaves meeting over the brow
+        leaves = Piece('gold')
+        for side in (-1, 1):
+            for i in range(15):
+                a = side * (.1 + i * .165)
+                for lift in (-1, 1):
+                    r = np.array([body.skull[0] * 1.1, body.skull[1] * 1.1])
+                    c = np.array([math.sin(a) * r[0], -math.cos(a) * r[1] + body.skull_y, body.eye + .078 - .012 * math.cos(a) * -1])
+                    along = np.array([-side * math.cos(a), -side * math.sin(a), .55 * lift]); along /= np.linalg.norm(along)
+                    out = np.array([math.sin(a), -math.cos(a), 0])
+                    wide = np.cross(along, out)
+                    tip, mid = c + along * .034 + out * .008, c + along * .016 + out * .007
+                    leaves.add([c, mid + wide * .0085, tip, mid - wide * .0085], [(0, 1, 2, 3)], [[(0, 0), (1, 0), (1, 1), (0, 1)]], [{'Bip01 Head': 1.0}] * 4)
+        P.append(leaves)
+        P.append(lathe(body, 'gold', [(1.08, .072), (1.11, .076), (1.08, .081)]))
+    elif kind == 'mitre':
+        def peak(ang, x, y, z, rad, h):
+            t = np.clip((h - .06) / .24, 0, 1)
+            return x * (1 - t * .1), y * (1 - t * .75), z - t * .2 * np.abs(np.sin(ang)) ** 1.5
+        P.append(lathe(body, 'hat', [(1.07, .05), (1.1, .1), (1.16, .17), (1.12, .24), (.9, .3)], seg=48, shape=peak))
+        P.append(lathe(body, 'gold', [(1.08, .046), (1.12, .05), (1.13, .078), (1.09, .084)], seg=48))
+        band = Piece('gold')
+        rows = [np.array([[-w, -body.skull[1] * k + body.skull_y - .006, body.eye + h], [w, -body.skull[1] * k + body.skull_y - .006, body.eye + h]]) for w, k, h in ((.013, 1.1, .08), (.013, 1.02, .16), (.012, .78, .24), (.01, .45, .3))]
+        P.append(grid(band, rows, [{'Bip01 Head': 1.0}] * 8, closed=False))
     elif kind == 'tricorne':
         P.append(lathe(body, 'hat', [(1.08, .05), (1.08, .1), (.98, .14), (.6, .158), (.01, .163)]))
         def brim(ang, x, y, z, rad, h):

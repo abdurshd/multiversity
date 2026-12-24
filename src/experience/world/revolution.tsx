@@ -8,9 +8,10 @@ import { useExperience } from '../store';
 import { HeroCharacter } from './HeroCharacter';
 import { Air, Berline, Groves, MarengoLandscape, ValmyLandscape, VillageRoad } from './revolution/countryside';
 import { Convention, Orangery } from './revolution/Chambers';
+import { NotreDame } from './revolution/NotreDame';
 import { DirectorySalon, SALON_METRE } from './revolution/DirectorySalon';
 import { CHAMBER_METRE } from './revolution/hallKit';
-import { CoronationRegalia, Hall, Port, Scaffold, SquareArchitecture } from './revolution/interiors';
+import { Port, Scaffold, SquareArchitecture } from './revolution/interiors';
 import { BastilleDistrict, Cart, Frontage, ParisRoad, Roofscape } from './revolution/paris';
 import { Crowd, type Member } from '../people/Crowd';
 import { Model } from './Model';
@@ -293,13 +294,7 @@ export function MarengoField() {
                 <Actor id="napoleon" at={[0, 0.06, 1.6]} facing={0.39} pose="command" />
                 <People people={crowd(4.9, -1.7, 6, 63, 3.3, 3, -0.5, '#394d70')} />
             </>
-        ) : (
-            <>
-                <Hall style="cathedral" />
-                <CoronationRegalia />
-                <Actor id="napoleon" at={[0, 1.0, -14.5]} facing={0.07} pose="command" scale={1.1} />
-            </>
-        );
+        ) : <NotreDame />;
     }
     if (beat === 'marengo-defeat' && index > 0) return <Seine restoration />;
     return <><MarengoLandscape retreat={beat === 'marengo-defeat'} /></>;

@@ -748,7 +748,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             next: 'ending',
             shots: [
                 { path: [[4.6, 6.4, 13], [2, 3.7, 7.2]], lookPath: [[0, 3, 0.25], [0, 2.7, 0.8]], duration: 7, fov: 51 },
-                { path: [[2.6, 5.4, 8.4], [1.4, 4.6, -3.4], [0.9, 4.4, -6.4]], lookPath: [[0, 6.4, -16], [0, 4.6, -14]], duration: 8, fov: 52 },
+                { path: [[-2, 3.2, 11], [0.6, 4.6, 0], [1.2, 4.9, -9.5]], lookPath: [[0, 21, -30], [0, 9, -28], [0, 5.1, -22]], duration: 9, fov: 56 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Marengo is won at dusk. The bulletin sent to Paris never mentions that the battle was lost at three o\'clock.', hold: 3.5 },

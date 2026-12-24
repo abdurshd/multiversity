@@ -20,7 +20,7 @@ const wood = { roughness: .7, metalness: .06, grain: 'none' } as const, cotton =
 const BLUE = '#2b4584', WHITE = '#efe8d6', RED = '#a83833';
 
 /** Candle flames, unlit and a little unsteady. */
-function Flames({ at }: { at: Triple[] }) {
+export function Flames({ at }: { at: Triple[] }) {
     const mesh = useRef<Mesh>(null);
     const shape = useMemo(() => {
         const one = new LatheGeometry([[0, 0], [.014, .02], [.016, .05], [.008, .09], [0, .115]].map(([r, y]) => new Vector2(r, y)), 8);
@@ -35,7 +35,7 @@ function Flames({ at }: { at: Triple[] }) {
 const WARM = new MeshBasicMaterial({ color: '#ffb256' }).color;
 
 /** Daylight standing in the dusty air behind each window. `sun` is where the light comes from. */
-function Shafts({ x, holes, wide, low, high, sun, power, reach = 99 }: { x: number; holes: number[]; wide: number; low: number; high: number; sun: Triple; power: number; reach?: number }) {
+export function Shafts({ x, holes, wide, low, high, sun, power, reach = 99 }: { x: number; holes: number[]; wide: number; low: number; high: number; sun: Triple; power: number; reach?: number }) {
     const shape = useMemo(() => {
         const at: number[] = [], tone: number[] = [], [sx, sy, sz] = sun;
         for (const hole of holes) for (let k = 0; k < 9; k++) {
@@ -99,7 +99,7 @@ function Tapestry({ z, seed }: { z: number; seed: number }) {
     return <mesh position={[ORANGERY.half - .05, 3.1, z]} rotation-y={-Math.PI / 2} receiveShadow><boxGeometry args={[3, 3.8, .04]} /><meshStandardMaterial map={map} roughness={.95} userData-grain="none" /></mesh>;
 }
 
-function Floor({ half, back, front, tiles }: { half: number; back: number; front: number; tiles: 'stone' | 'boards' }) {
+export function Floor({ half, back, front, tiles }: { half: number; back: number; front: number; tiles: 'stone' | 'boards' }) {
     const laid = useMemo(() => tiles === 'stone' ? flagstones('#c6b79a', '#a5957b', 6) : planks('#7d6248', 9, 4), [tiles]);
     const shape = useMemo(() => {
         const g = new BufferGeometry(), at = [-half, 0, back, -half, 0, front, half, 0, back, half, 0, back, -half, 0, front, half, 0, front], uv: number[] = [];
@@ -117,7 +117,7 @@ const canopy = () => curtain(4.1, 4.9, [BLUE, BLUE, WHITE, WHITE, RED, RED]);
 const nationalColour = () => buildColour([BLUE, WHITE, RED]), austrian = () => buildColour(['#d9b34a', '#2b2723']), spanish = () => buildColour([WHITE, '#a8453a', WHITE]);
 const hoop = () => buildHoop(), hoopFlames = () => buildHoopFlames();
 
-function Lustre({ at }: { at: Triple }) {
+export function Lustre({ at }: { at: Triple }) {
     return <group position={at}>
         <Model build={hoop} roughness={.4} metalness={.6} grain="none" />
         <Model build={hoopFlames} roughness={1} metalness={0} grain="none" />
@@ -147,8 +147,8 @@ export function Orangery({ calm = false, children }: { calm?: boolean; children?
         // the president and his clerks on the platform
         out.push({ kind: 'colonial-man-2', position: [0, 1.07, -15.35], facing: 0, clip: 'urge', phase: 2, tint: '#a32f2b' }, { kind: 'colonial-man', position: [-2, 1.07, -14.4], facing: .5, clip: 'argue', phase: 4, tint: '#96302c' }, { kind: 'colonial-man', position: [2.1, 1.07, -14.5], facing: -.4, clip: 'talk', phase: 1, tint: '#4b4640' });
         // grenadiers come in by the inner door
-        for (let i = 0; i < 7; i++) out.push({ kind: 'grenadier', tint: GUARD, position: [5.6 - (i % 2) * .85 + Math.floor(i / 2) * (i < 4 ? .1 : .95), 0, DOOR_BAY - .4 + (i % 2) * .7 + (i < 4 ? (i - 1) * .85 : 0)], facing: -Math.PI / 2 - .2, clip: i % 3 ? 'wait' : 'look', phase: i * 1.3 });
-        out.push({ kind: 'grenadier', tint: GUARD, position: [5.3, 0, 1.7], facing: -1.9, clip: 'wait', phase: 3 }, { kind: 'grenadier', tint: GUARD, position: [5.35, 0, 3.1], facing: -1.9, clip: 'look', phase: 5 });
+        for (let i = 0; i < 7; i++) out.push({ kind: 'guard-1793', tint: GUARD, position: [5.6 - (i % 2) * .85 + Math.floor(i / 2) * (i < 4 ? .1 : .95), 0, DOOR_BAY - .4 + (i % 2) * .7 + (i < 4 ? (i - 1) * .85 : 0)], facing: -Math.PI / 2 - .2, clip: i % 3 ? 'wait' : 'look', phase: i * 1.3 });
+        out.push({ kind: 'guard-1793', tint: GUARD, position: [5.3, 0, 1.7], facing: -1.9, clip: 'wait', phase: 3 }, { kind: 'guard-1793', tint: GUARD, position: [5.35, 0, 3.1], facing: -1.9, clip: 'look', phase: 5 });
         // two deputies have already chosen the window
         out.push({ kind: 'colonial-man', position: [-5.75, 0, -4.1], facing: -Math.PI / 2 - .3, clip: 'look', phase: 1, tint: '#ad3a30' }, { kind: 'colonial-man-2', position: [-8.6, 0, -6.6], facing: -2.2, clip: 'run', phase: 3, tint: '#96302c' });
         return out;
@@ -194,12 +194,12 @@ export function Convention({ uproar = false, bar = false, children }: { uproar?:
         out.push({ kind: 'colonial-man-2', position: [0, 1.74, -13.5], facing: 0, clip: uproar ? 'urge' : 'listen', phase: 3, tint: '#4b4640' }, { kind: 'colonial-man', position: [-1.7, 1.74, -13.3], facing: .3, clip: 'think', phase: 1, tint: '#3f4650' }, { kind: 'colonial-man', position: [1.8, 1.74, -13.3], facing: -.3, clip: 'talk', phase: 5, tint: '#5a4a3c' });
         for (const [x, z, t] of [[-1, -8.3, 0], [1, -8.3, -.1], [-1, -6.45, Math.PI]] as const) out.push({ kind: man(x + 3), position: [x, 0, z], facing: t, clip: 'desk', phase: x + z + 12, tint: '#493a3a' });
         // guards at the bar and beside the tribune
-        for (const s of [-1, 1]) out.push({ kind: 'grenadier', tint: GUARD, position: [s * 2.75, 0, -9.9], facing: -s * .3, clip: 'wait', phase: 2 + s });
-        if (bar) for (const s of [-1, 1]) out.push({ kind: 'grenadier', tint: GUARD, position: [s * 1.62, 0, -.55], facing: -s * .25, clip: 'wait', phase: 4 + s });
+        for (const s of [-1, 1]) out.push({ kind: 'guard-1793', tint: GUARD, position: [s * 2.75, 0, -9.9], facing: -s * .3, clip: 'wait', phase: 2 + s });
+        if (bar) for (const s of [-1, 1]) out.push({ kind: 'guard-1793', tint: GUARD, position: [s * 1.62, 0, -.55], facing: -s * .25, clip: 'wait', phase: 4 + s });
         if (uproar) {
             const ring: [number, number, ClipName][] = [[-1.7, -3.9, 'cheer'], [1.8, -3.7, 'urge'], [-2.5, -2.5, 'argue'], [2.6, -2.3, 'cheer'], [-.7, -4.9, 'argue'], [.9, -5.1, 'cheer'], [2.9, -.9, 'urge'], [-2.9, -.8, 'cheer']];
             ring.forEach(([x, z, clip], i) => out.push({ kind: man(i), position: [x, 0, z], facing: Math.atan2(-x, -2 - z), clip, phase: i * 1.3, tint: SOBER[i % 6] }));
-            for (const s of [-1, 1]) out.push({ kind: 'grenadier', tint: GUARD, position: [s * 1.15, 0, -2.75], facing: -s * .8, clip: 'look', phase: 6 + s });
+            for (const s of [-1, 1]) out.push({ kind: 'guard-1793', tint: GUARD, position: [s * 1.15, 0, -2.75], facing: -s * .8, clip: 'look', phase: 6 + s });
         }
         return out;
     }, [uproar, bar]);
