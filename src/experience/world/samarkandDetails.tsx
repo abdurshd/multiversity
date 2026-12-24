@@ -118,7 +118,7 @@ function makeDetails() {
             put('terracotta', new THREE.TorusGeometry(0.23 + i * 0.02, 0.045, 5, 13), [px, 1.21, pz], [Math.PI / 2, 0, 0]);
         }
     }
-    return (Object.keys(parts) as Finish[]).map(finish => {
+    return (Object.keys(parts) as Finish[]).filter(finish => parts[finish].length).map(finish => {
         const geometry = mergeGeometries(parts[finish]);
         parts[finish].forEach(g => g.dispose());
         return { finish, geometry: geometry! };

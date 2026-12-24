@@ -195,7 +195,8 @@
     "unavailable_description": "The immersive 3D episode for this chapter isn't ready yet. Twelve other chapters already have one, starting with Timur's Legacy.",
     "play_timur": "⚔ Play Timur's Legacy",
     "all_chapters": "All Chapters",
-    "exit": "← Exit"
+    "exit": "← Exit",
+    "real_place": "Real place"
   },
   "game": {
     "sound_on": "Sound on",

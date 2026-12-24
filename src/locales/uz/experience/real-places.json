@@ -1,0 +1,224 @@
+{
+  "ui": {
+    "open": "Asl joyi",
+    "title": "Asl joyini koʻrish",
+    "back": "Hikoyaga qaytish",
+    "today": "Bu joy bugun",
+    "satellite": "Sunʼiy yoʻldosh",
+    "map": "Koʻcha xaritasi",
+    "layers": "Xarita koʻrinishi",
+    "loading": "Joy Yer sharidan qidirilmoqda…",
+    "failed": "Bu qurilmada globusni ochib boʻlmadi.",
+    "hint": "Atrofga qarash uchun suring. Yaqinlashtirish uchun gʻildirakni aylantiring yoki ikki barmoq bilan kering."
+  },
+  "places": {
+    "samarkand": {
+      "name": "Registon, Samarqand",
+      "today": "Bugungi uchta madrasa Temurdan keyin qurilgan. Uning maqbarasi shu yerdan piyoda bir necha daqiqalik yoʻl."
+    },
+    "otrar": {
+      "name": "Oʻtror, Qozogʻiston",
+      "today": "Temur 1405-yil fevralda shu yerda vafot etgan. Hozir bu yer dasht chetidagi qazib oʻrganilayotgan tepalik."
+    },
+    "jiayuguan": {
+      "name": "Szyayuyguan qalʼasi, Xitoy",
+      "today": "Min davridagi Buyuk devorning gʻarbiy chekkasi, qurilishi 1372-yilda boshlangan. Qalʼa hamon dovonda turibdi."
+    },
+    "ankara": {
+      "name": "Chubuk tekisligi, Turkiya",
+      "today": "Temur 1402-yil iyulda shu atrofda Sulton Boyazidni yenggan. Endi tekislikda dalalar va Anqara chekkasidagi mahallalar bor."
+    },
+    "philadelphia": {
+      "name": "Mustaqillik zali, Filadelfiya",
+      "today": "Mustaqillik deklaratsiyasi ham, Konstitutsiya ham shu binoda imzolangan."
+    },
+    "valley-forge": {
+      "name": "Velli-Forj, Pensilvaniya",
+      "today": "Vashington armiyasi 1777–78-yil qishini shu yerda oʻtkazgan. Hozir bu yer milliy bogʻ."
+    },
+    "yorktown": {
+      "name": "Yorktaun, Virjiniya",
+      "today": "Britaniya armiyasi 1781-yil oktabrda shu yerda taslim boʻlgan. Tuproq istehkomlarini hozir ham aylanib koʻrish mumkin."
+    },
+    "versailles": {
+      "name": "Versal saroyi, Fransiya",
+      "today": "1789-yil oktabrgacha fransuz saroy ahli shu yerda yashagan. Hozir saroy muzeyga aylangan."
+    },
+    "westminster": {
+      "name": "Vestminster, London",
+      "today": "Parlament oʻrta asrlardan beri shu yerda yigʻiladi. Hozirgi binoning koʻp qismi 1834-yilgi yongʻindan keyin qurilgan."
+    },
+    "bastille": {
+      "name": "Bastiliya maydoni, Parij",
+      "today": "Qamoqxona 1789-yil iyulidan koʻp oʻtmay buzib tashlangan. Maydondagi ustun keyingi, 1830-yilgi inqilob xotirasiga qoʻyilgan."
+    },
+    "varennes": {
+      "name": "Varenn-an-Argon, Fransiya",
+      "today": "Qirol oilasini 1791-yil 21-iyun kechasi shu kichik shaharchada tanib, toʻxtatishgan."
+    },
+    "valmy": {
+      "name": "Valmi, Fransiya",
+      "today": "Fransuz armiyasi 1792-yil 20-sentabrda shu tepalikni ushlab qolgan. Oʻrnida qayta tiklangan shamol tegirmoni turibdi."
+    },
+    "marengo": {
+      "name": "Marengo, Italiya",
+      "today": "Napoleon 1800-yil 14-iyunda shu dalalarda avstriyaliklarni yenggan. Qishloqda muzey bor."
+    },
+    "paris": {
+      "name": "Konkord maydoni, Parij",
+      "today": "Terror yillarida gilyotina shu yerda turgan. Hozir maydon oʻrtasida Misr obeliski bor."
+    },
+    "springfield": {
+      "name": "Springfild, Illinoys",
+      "today": "Linkoln 1861-yilda Vashingtonga ketgunicha shu yerda yashagan. Uning uyi va koʻchasi saqlab qolingan."
+    },
+    "washington": {
+      "name": "Kapitoliy, Vashington",
+      "today": "1861-yilda Linkoln lavozimga kirishganda gumbaz hali bitmagan edi. Qurilish urush paytida ham davom etgan."
+    },
+    "washington-1917": {
+      "name": "Kapitoliy, Vashington",
+      "today": "Prezident Vilson 1917-yil 2-aprelda shu yerda Kongressdan urush eʼlon qilishni soʻragan."
+    },
+    "fort-sumter": {
+      "name": "Samter qalʼasi, Charlston",
+      "today": "Fuqarolar urushining ilk oʻqlari 1861-yil 12-aprelda shu yerda otilgan. Qalʼaga kemada borish mumkin."
+    },
+    "antietam": {
+      "name": "Entitem, Merilend",
+      "today": "1862-yil 17-sentabr Amerika tarixidagi eng qonli kun boʻlib qolmoqda."
+    },
+    "gettysburg": {
+      "name": "Gettisberg, Pensilvaniya",
+      "today": "1863-yil iyulida uch kunlik jang shu tepalikda tugagan. Hozir bu yerda mingdan ortiq yodgorlik bor."
+    },
+    "fords-theatre": {
+      "name": "Ford teatri, Vashington",
+      "today": "Linkoln 1865-yil 14-aprelda shu yerda otilgan. Teatrda hamon spektakllar qoʻyiladi."
+    },
+    "sarajevo": {
+      "name": "Lotin koʻprigi, Sarayevo",
+      "today": "Frans Ferdinand 1914-yil 28-iyunda shu koʻprik yonida otilgan. Muyulishda kichik muzey bor."
+    },
+    "berlin-palace": {
+      "name": "Berlin saroyi, Germaniya",
+      "today": "Saroy 1950-yilda portlatib yuborilgan. Hozir uning devorlari nusxasi ichida Humboldt forumi muzeyi joylashgan."
+    },
+    "chancellery": {
+      "name": "Vilgelmshtrasse, Berlin",
+      "today": "Reyx kanslerligi shu koʻchada boʻlgan. Urushda vayron boʻlib, oʻrniga oddiy turar joylar qurilgan."
+    },
+    "marne": {
+      "name": "Marna boʻyidagi Mo shahri, Fransiya",
+      "today": "1914-yil sentabrda nemislarning Parijga yurishi shu atrofda toʻxtatilgan. Shaharda urush haqidagi katta muzey bor."
+    },
+    "st-quentin": {
+      "name": "Sen-Kanten, Fransiya",
+      "today": "Nemislarning bahorgi hujumi 1918-yil 21-martda shu front boʻylab boshlangan. Endi bu yerlarda yana dehqonchilik qilinadi."
+    },
+    "compiegne": {
+      "name": "Kompyen oʻrmoni, Fransiya",
+      "today": "Sulh 1918-yil 11-noyabrda shu oʻrmon ochiqligidagi temiryoʻl vagonida imzolangan."
+    },
+    "sudeten": {
+      "name": "Orlitse togʻlari, Chexiya",
+      "today": "Chexoslovakiya 1938-yilgacha shu chegara boʻylab qator istehkomlar qurgan. Bir nechtasi sayyohlar uchun ochiq."
+    },
+    "midway": {
+      "name": "Miduey atolli, Tinch okeani",
+      "today": "1942-yil iyunidagi jang shimoldagi dengizda boʻlgan. Hozir bu yerda millionlab dengiz qushlari uya quradi."
+    },
+    "el-alamein": {
+      "name": "Al-Alamayn, Misr",
+      "today": "Sakkizinchi armiya 1942-yil kuzida shu yerda frontni yorib oʻtgan. Sohil yoʻli yonida harbiy qabristonlar bor."
+    },
+    "southwick": {
+      "name": "Sautvik-Xaus, Angliya",
+      "today": "Eyzenxauer 1944-yil 5-iyunda desant buyrugʻini shu yerda bergan. Oʻsha devoriy xarita hamon uyda turibdi."
+    },
+    "omaha": {
+      "name": "Omaha sohili, Fransiya",
+      "today": "Amerika qoʻshinlari 1944-yil 6-iyunda shu yerga tushgan. Sohil tepasida 9000 dan ortiq qabr bor."
+    },
+    "seoul": {
+      "name": "Kvanxvamun, Seul",
+      "today": "Mustamlaka hukumatining qarorgohi shu yerda, eski saroy oldida turgan. U 1990-yillarda buzib tashlangan."
+    },
+    "naktong": {
+      "name": "Nakton daryosi, Janubiy Koreya",
+      "today": "Mudofaachilar 1950-yil avgust-sentabrda shu daryo boʻylab frontni ushlab turgan."
+    },
+    "incheon": {
+      "name": "Inchxon, Janubiy Koreya",
+      "today": "BMT qoʻshinlari 1950-yil 15-sentabrda shu yerga tushgan. Oʻshandan beri port dengiz tomon ancha kengaygan."
+    },
+    "chosin": {
+      "name": "Chanjin suv ombori, Shimoliy Koreya",
+      "today": "1950-yil oxirida Amerika va Xitoy qoʻshinlari shu yerda qahraton sovuqda jang qilgan."
+    },
+    "panmunjom": {
+      "name": "Phanmunjom, Koreya",
+      "today": "Sulh bitimi 1953-yil 27-iyulda shu yerda imzolangan. Ikki Koreya chegarasi hamon shu yerdan oʻtadi."
+    },
+    "senate-square": {
+      "name": "Senat maydoni, Sankt-Peterburg",
+      "today": "1825-yil dekabrda isyonchi polklar Pyotr I haykali atrofida saf tortgan. Haykal hamon oʻrnida."
+    },
+    "petrograd": {
+      "name": "Saroy maydoni, Sankt-Peterburg",
+      "today": "Qishki saroy hozir dunyodagi eng yirik muzeylardan biri, Ermitajning bir qismi."
+    },
+    "smolny": {
+      "name": "Smolniy instituti, Sankt-Peterburg",
+      "today": "Bolsheviklar Oktabr inqilobini shu sobiq maktabdan boshqargan. Hozir bu yerda shahar gubernatori ishlaydi."
+    },
+    "moscow": {
+      "name": "Qizil maydon, Moskva",
+      "today": "Kreml ustidagi sovet bayrogʻi 1991-yil 25-dekabrda tushirilgan."
+    },
+    "munich": {
+      "name": "Odeonsplats, Myunxen",
+      "today": "Politsiya 1923-yil 9-noyabrda isyonni shu yerda toʻxtatgan. Halok boʻlgan toʻrt politsiyachi xotirasiga lavha oʻrnatilgan."
+    },
+    "reichstag": {
+      "name": "Reyxstag, Berlin",
+      "today": "Bino 1933-yil 27-fevralda yongan. Germaniya parlamenti 1999-yildan beri yangi shisha gumbaz ostida ishlaydi."
+    },
+    "bendler": {
+      "name": "Bendlerblok, Berlin",
+      "today": "Shtauffenberg va yana uch fitnachi 1944-yil 20-iyul kechasi shu hovlida otilgan. Hozir bu yer yodgorlik."
+    },
+    "wolfsschanze": {
+      "name": "„Boʻri ini“, Polsha",
+      "today": "Shtauffenbergning bombasi 1944-yil 20-iyulda shu yerda portlagan. Portlatilgan bunkerlar hamon oʻrmonda yotibdi."
+    },
+    "tempelhof": {
+      "name": "Tempelxof, Berlin",
+      "today": "1948–1949-yillarda yuk samolyotlari kechayu kunduz shu yerga qoʻngan. Aerodrom 2008-yilda yopilib, bogʻga aylangan."
+    },
+    "white-house": {
+      "name": "Oq uy, Vashington",
+      "today": "Kennedi va maslahatchilari 1962-yil oktabrining oʻn uch kunini shu yerda oʻtkazgan."
+    },
+    "havana": {
+      "name": "Gavana, Kuba",
+      "today": "1962-yilda sovet yuk kemalari shu sohilga suzgan. Amerika kemalari esa ochiq dengizda kutgan."
+    },
+    "cuba": {
+      "name": "San-Kristobal, Kuba",
+      "today": "AQSH josus samolyoti 1962-yil oktabrda shu atrofdagi raketa maydonlarini suratga olgan."
+    },
+    "reykjavik": {
+      "name": "Xyovdi uyi, Reykyavik",
+      "today": "Reygan va Gorbachyov 1986-yil oktabrda shu uyda uchrashgan. Shahar mehmonlarini hamon shu yerda kutib oladi."
+    },
+    "wuhan": {
+      "name": "Uxan, Xitoy",
+      "today": "COVID-19 ning ilk maʼlum holatlari 2019-yil dekabrda shu shaharda aniqlangan."
+    },
+    "lagos": {
+      "name": "Lagos, Nigeriya",
+      "today": "Dunyodagi eng tez oʻsayotgan shaharlardan biri. Hikoya uning 2100-yildagi sohilini tasavvur qiladi."
+    }
+  }
+}

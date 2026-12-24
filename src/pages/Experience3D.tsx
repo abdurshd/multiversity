@@ -1,5 +1,5 @@
 /* Full-screen cinematic 3D experience: /experience/:chapterId */
-import { Component, Suspense, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, Suspense, lazy, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Canvas, useFrame } from '@react-three/fiber';
@@ -33,9 +33,13 @@ import { resumeRun, trackRun } from '../experience/saveGame';
 import { EpisodeLoading } from '../components/common/EpisodeStatus';
 import { canRenderUnion3D } from '../experience/ui/unionWebGL';
 import { hasExperience } from '../experience/available';
+import { placeOf } from '../experience/earth/places';
+import { Globe2 } from 'lucide-react';
 
 /** Episodes that ship their own overlay layout instead of the shared chronicle HUD. */
 const CUSTOM_UI_EPISODES = new Set(['russian-empire', 'lenin-revolution', 'ussr-collapse']);
+
+const RealPlace = lazy(() => import('../experience/earth/RealPlace'));
 
 installSurfaces();
 
@@ -143,6 +147,8 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
     const record=import.meta.env.DEV && searchParams.get('record')==='1';
     const fresh = searchParams.get('new') === '1';
     const visit = useVisit();
+    const beat = useCurrentBeat();
+    const [away, setAway] = useState(false);
     const auto = searchParams.get('play') === '1' || fresh;
     const entry = useRef<string | null>(null);
     const [supported,setSupported]=useState(()=>!script || (CUSTOM_UI_EPISODES.has(script.chapterId) && script.chapterId!=='lenin-revolution') || canRenderUnion3D());
@@ -216,6 +222,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
     }
 
     const loaded = activeScript === script.chapterId;
+    const place = beat && beat.kind !== 'ending' && !visit && phase !== 'loading' ? placeOf(beat.environment) : undefined;
     const lenin = script.chapterId === 'lenin-revolution';
     const showCanvas = loaded && (!lenin || !!visit) && phase !== 'loading';
     const retry = (
@@ -227,6 +234,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
     const scene = showCanvas && (!supported ? retry : (
         <Canvas
             key={sceneAttempt}
+            frameloop={away ? 'never' : 'always'}
             fallback={CUSTOM_UI_EPISODES.has(script.chapterId) ? undefined : retry}
             shadows={quality === 'low' ? false : 'soft'}
             dpr={quality === 'low' ? 1 : [1, 1.5]}
@@ -267,13 +275,16 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
             {lenin && visit && <LeninStory/>}
             {showCanvas && !sceneReady && supported && <EpisodeLoading id={script.chapterId} stage={2}/>}
             {loaded && <ExperienceOverlay ready={sceneReady || lenin} />}
-            {/* exit */}
-            <Link
-                replace to={`/chapters/${script.chapterId}`}
-                className="experience-exit absolute top-4 left-4 z-50 px-3 py-1.5 rounded-full bg-slate-950/70 backdrop-blur border border-slate-400/25 text-slate-300 text-sm hover:bg-slate-800/80"
-            >
-                {t('page.exit', { defaultValue: '← Exit' })}
-            </Link>
+            <div className="experience-corner">
+                <Link replace to={`/chapters/${script.chapterId}`}
+                    className="experience-exit px-3 py-1.5 rounded-full bg-slate-950/70 backdrop-blur border border-slate-400/25 text-slate-300 text-sm hover:bg-slate-800/80">
+                    {t('page.exit', { defaultValue: '← Exit' })}
+                </Link>
+                {place && <button type="button" className="experience-place" onClick={() => setAway(true)}>
+                    <Globe2 size={18} aria-hidden="true"/><span>{t('page.real_place')}</span>
+                </button>}
+            </div>
+            {away && place && <Suspense fallback={null}><RealPlace id={place} onClose={() => setAway(false)}/></Suspense>}
         </div>
     );
 }

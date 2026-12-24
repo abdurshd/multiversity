@@ -12,3 +12,10 @@ Needs `requests pyarrow shapely numpy pillow rasterio`.
 
 Credits that must stay visible in the app: OpenStreetMap contributors (ODbL) and Overture Maps for
 buildings, Copernicus Sentinel-2 for colours, Mapzen/AWS terrain tiles for heights.
+
+## The globe ("Real place")
+
+- `region.py` makes the 160 km picture around each place (`public/geo/wide/`), after `ground.py`.
+- `streets.py` collects streets, water, parks and trees; `paint.py` draws them over the satellite picture (`public/geo/near/`, `*.trees`).
+- `pack.py` also writes `landmarks.json`: the buildings at the very centre, which the story scenes replace with their own.
+- `public/geo/earth.webp` is NASA's Blue Marble (2002, public domain).

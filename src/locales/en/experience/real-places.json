@@ -1,0 +1,224 @@
+{
+  "ui": {
+    "open": "Real place",
+    "title": "See the real place",
+    "back": "Back to the story",
+    "today": "This place today",
+    "satellite": "Satellite",
+    "map": "Street map",
+    "layers": "Map style",
+    "loading": "Finding the place on Earth…",
+    "failed": "The globe could not be opened on this device.",
+    "hint": "Drag to look around. Scroll or pinch to zoom."
+  },
+  "places": {
+    "samarkand": {
+      "name": "Registan, Samarkand",
+      "today": "The three madrasas standing here today were built after Timur's time. His tomb is a short walk away."
+    },
+    "otrar": {
+      "name": "Otrar, Kazakhstan",
+      "today": "Timur died here in February 1405. Today it is an excavated mound on the edge of the steppe."
+    },
+    "jiayuguan": {
+      "name": "Jiayuguan Fortress, China",
+      "today": "The western end of the Ming Great Wall, begun in 1372. The fort still guards the pass."
+    },
+    "ankara": {
+      "name": "Çubuk plain, Türkiye",
+      "today": "Timur defeated Sultan Bayezid near here in July 1402. Farmland and suburbs of Ankara cover the plain now."
+    },
+    "philadelphia": {
+      "name": "Independence Hall, Philadelphia",
+      "today": "Both the Declaration of Independence and the Constitution were signed in this building."
+    },
+    "valley-forge": {
+      "name": "Valley Forge, Pennsylvania",
+      "today": "Washington's army camped here in the winter of 1777–78. Today it is a national park."
+    },
+    "yorktown": {
+      "name": "Yorktown, Virginia",
+      "today": "The British army surrendered here in October 1781. Its earthworks can still be walked."
+    },
+    "versailles": {
+      "name": "Palace of Versailles, France",
+      "today": "Home of the French court until October 1789. Today the palace is a museum."
+    },
+    "westminster": {
+      "name": "Westminster, London",
+      "today": "Parliament has met here since the Middle Ages. Most of today's building dates from after the fire of 1834."
+    },
+    "bastille": {
+      "name": "Place de la Bastille, Paris",
+      "today": "The prison was pulled down soon after July 1789. The column in the square honours a later revolution, in 1830."
+    },
+    "varennes": {
+      "name": "Varennes-en-Argonne, France",
+      "today": "The royal family was recognised and stopped in this small town on the night of 21 June 1791."
+    },
+    "valmy": {
+      "name": "Valmy, France",
+      "today": "The French army held this ridge on 20 September 1792. A rebuilt windmill marks the spot."
+    },
+    "marengo": {
+      "name": "Marengo, Italy",
+      "today": "Napoleon beat the Austrians on these fields on 14 June 1800. A museum stands in the village."
+    },
+    "paris": {
+      "name": "Place de la Concorde, Paris",
+      "today": "The guillotine stood here during the Terror. Today an Egyptian obelisk fills the middle."
+    },
+    "springfield": {
+      "name": "Springfield, Illinois",
+      "today": "Lincoln lived here until he left for Washington in 1861. His house and street are preserved."
+    },
+    "washington": {
+      "name": "The Capitol, Washington",
+      "today": "The dome was unfinished when Lincoln took office in 1861. Work on it went on through the war."
+    },
+    "washington-1917": {
+      "name": "The Capitol, Washington",
+      "today": "President Wilson asked Congress to declare war here on 2 April 1917."
+    },
+    "fort-sumter": {
+      "name": "Fort Sumter, Charleston",
+      "today": "The first shots of the Civil War were fired here on 12 April 1861. Boats take visitors to the fort."
+    },
+    "antietam": {
+      "name": "Antietam, Maryland",
+      "today": "17 September 1862 is still the bloodiest single day in American history."
+    },
+    "gettysburg": {
+      "name": "Gettysburg, Pennsylvania",
+      "today": "Three days of fighting in July 1863 ended on this ridge. More than a thousand monuments stand here now."
+    },
+    "fords-theatre": {
+      "name": "Ford's Theatre, Washington",
+      "today": "Lincoln was shot here on 14 April 1865. The theatre still stages plays."
+    },
+    "sarajevo": {
+      "name": "Latin Bridge, Sarajevo",
+      "today": "Franz Ferdinand was shot beside this bridge on 28 June 1914. A small museum stands on the corner."
+    },
+    "berlin-palace": {
+      "name": "Berlin Palace, Germany",
+      "today": "The palace was blown up in 1950. A copy of its walls now surrounds the Humboldt Forum museum."
+    },
+    "chancellery": {
+      "name": "Wilhelmstrasse, Berlin",
+      "today": "The Reich Chancellery stood on this street. The war destroyed it, and ordinary flats fill the site now."
+    },
+    "marne": {
+      "name": "Meaux, on the Marne, France",
+      "today": "The German advance on Paris was stopped around here in September 1914. The town has a large museum of the war."
+    },
+    "st-quentin": {
+      "name": "Saint-Quentin, France",
+      "today": "The German spring offensive began along this front on 21 March 1918. The land is farmed again."
+    },
+    "compiegne": {
+      "name": "Compiègne Forest, France",
+      "today": "The Armistice was signed in a railway carriage in this clearing on 11 November 1918."
+    },
+    "sudeten": {
+      "name": "Orlické Mountains, Czechia",
+      "today": "Czechoslovakia built a chain of forts along this border before 1938. Several are open to visitors."
+    },
+    "midway": {
+      "name": "Midway Atoll, Pacific Ocean",
+      "today": "The battle of June 1942 was fought at sea to the north. Millions of seabirds nest here now."
+    },
+    "el-alamein": {
+      "name": "El Alamein, Egypt",
+      "today": "The Eighth Army broke through here in autumn 1942. War cemeteries stand beside the coast road."
+    },
+    "southwick": {
+      "name": "Southwick House, England",
+      "today": "Eisenhower gave the order for D-Day here on 5 June 1944. The wall map of the landings is still in the house."
+    },
+    "omaha": {
+      "name": "Omaha Beach, France",
+      "today": "American troops landed here on 6 June 1944. A cemetery with over 9,000 graves looks over the beach."
+    },
+    "seoul": {
+      "name": "Gwanghwamun, Seoul",
+      "today": "The colonial government's headquarters stood here, in front of the old palace. It was taken down in the 1990s."
+    },
+    "naktong": {
+      "name": "Nakdong River, South Korea",
+      "today": "The defenders held the line along this river in August and September 1950."
+    },
+    "incheon": {
+      "name": "Incheon, South Korea",
+      "today": "UN troops landed here on 15 September 1950. The port has since grown far out into the sea."
+    },
+    "chosin": {
+      "name": "Jangjin Reservoir, North Korea",
+      "today": "American and Chinese troops fought here in bitter cold in late 1950."
+    },
+    "panmunjom": {
+      "name": "Panmunjom, Korea",
+      "today": "The armistice was signed here on 27 July 1953. The border between the two Koreas still runs through it."
+    },
+    "senate-square": {
+      "name": "Senate Square, St Petersburg",
+      "today": "Rebel regiments stood around the statue of Peter the Great in December 1825. The statue is still here."
+    },
+    "petrograd": {
+      "name": "Palace Square, St Petersburg",
+      "today": "The Winter Palace is now part of the Hermitage, one of the largest museums in the world."
+    },
+    "smolny": {
+      "name": "Smolny Institute, St Petersburg",
+      "today": "The Bolsheviks led the October Revolution from this former school. The city's governor works here today."
+    },
+    "moscow": {
+      "name": "Red Square, Moscow",
+      "today": "The Soviet flag came down over the Kremlin on 25 December 1991."
+    },
+    "munich": {
+      "name": "Odeonsplatz, Munich",
+      "today": "Police stopped the putsch here on 9 November 1923. A plaque remembers the four officers who died."
+    },
+    "reichstag": {
+      "name": "Reichstag, Berlin",
+      "today": "The building burned on 27 February 1933. Germany's parliament has met under a new glass dome since 1999."
+    },
+    "bendler": {
+      "name": "Bendlerblock, Berlin",
+      "today": "Stauffenberg and three other plotters were shot in this courtyard on the night of 20 July 1944. It is a memorial now."
+    },
+    "wolfsschanze": {
+      "name": "Wolf's Lair, Poland",
+      "today": "Stauffenberg's bomb went off here on 20 July 1944. The blown-up bunkers still lie in the forest."
+    },
+    "tempelhof": {
+      "name": "Tempelhof, Berlin",
+      "today": "Supply planes landed here day and night in 1948 and 1949. The airfield closed in 2008 and is a park now."
+    },
+    "white-house": {
+      "name": "The White House, Washington",
+      "today": "Kennedy and his advisers met here through thirteen days of October 1962."
+    },
+    "havana": {
+      "name": "Havana, Cuba",
+      "today": "Soviet freighters headed for this coast in 1962. The American ships waited far out at sea."
+    },
+    "cuba": {
+      "name": "San Cristóbal, Cuba",
+      "today": "A US spy plane photographed missile sites near here in October 1962."
+    },
+    "reykjavik": {
+      "name": "Höfði House, Reykjavik",
+      "today": "Reagan and Gorbachev met in this house in October 1986. The city still receives guests here."
+    },
+    "wuhan": {
+      "name": "Wuhan, China",
+      "today": "The first known cases of COVID-19 were found in this city in December 2019."
+    },
+    "lagos": {
+      "name": "Lagos, Nigeria",
+      "today": "One of the fastest-growing cities in the world. The story imagines its shore in the year 2100."
+    }
+  }
+}

@@ -195,7 +195,8 @@
     "unavailable_description": "Bu bob uchun 3D epizod hali tayyor emas. Boshqa oʻn ikki bobda epizod allaqachon bor, Temur merosidan boshlang.",
     "play_timur": "⚔ Temur merosini oʻynash",
     "all_chapters": "Barcha boblar",
-    "exit": "← Chiqish"
+    "exit": "← Chiqish",
+    "real_place": "Asl joyi"
   },
   "game": {
     "sound_on": "Ovoz yoqilgan",

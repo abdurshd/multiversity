@@ -179,6 +179,27 @@ body {
 }
 
 .mv-experience .experience-exit { left: max(12px, env(safe-area-inset-left)); }
+.mv-experience .experience-corner {
+  position: absolute;
+  top: var(--mv-top);
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 52;
+  display: flex;
+  gap: 8px;
+}
+.mv-experience .experience-corner .experience-exit { position: static; }
+.mv-experience .experience-place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+}
+@media (max-width: 640px) {
+  .mv-experience .experience-place { padding: 0; justify-content: center; }
+  .mv-experience .experience-place span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 .mv-experience .experience-sound { left: auto; right: max(12px, env(safe-area-inset-right)); width: 44px; }
 .mv-experience .experience-skip { right: max(64px, calc(env(safe-area-inset-right) + 52px)); }
 

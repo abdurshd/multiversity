@@ -232,12 +232,12 @@ button:enabled,summary {cursor:pointer}
 @media(max-width:800px){.table-layout{grid-template-columns:minmax(0,1fr)}}
 /* The stage stays transparent outside the controls so scene hit targets remain available. */
 .stage .mv-experience {--mv-gold:var(--foil);--mv-paper:#fff6e2;--mv-border:#e5c18152;--mv-muted:#ccdad5}
-.stage .mv-experience :is(.experience-exit,.experience-skip,.experience-sound) {
+.stage .mv-experience :is(.experience-exit,.experience-place,.experience-skip,.experience-sound) {
  color:var(--vellum);background:#091b20e8;border:1px solid #e8cd9673;border-radius:4px;
  box-shadow:0 3px 12px #07141b33;font-size:14px;font-weight:550;display:flex;align-items:center;justify-content:center;
 }
 .stage .mv-experience .experience-sound {color:var(--foil);border-radius:50%}
-.stage .mv-experience :is(.experience-exit,.experience-skip,.experience-sound):hover {background:#214044}
+.stage .mv-experience :is(.experience-exit,.experience-place,.experience-skip,.experience-sound):hover {background:#214044}
 .stage .mv-experience .mv-primary,.stage .mv-experience .mv-secondary {border-radius:4px}
 .stage .mv-experience .mv-secondary {background:#11272ced;border-color:#d6bb8780}
 .stage .mv-experience .mv-secondary:hover {background:#234247}

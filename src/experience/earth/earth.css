@@ -1,0 +1,63 @@
+.earth { position: absolute; inset: 0; z-index: 90; background: #04080f; color: #fff6e2; animation: earth-in .5s ease-out; }
+.earth-globe, .earth-globe .cesium-widget, .earth-globe canvas { width: 100%; height: 100%; }
+.earth-globe { position: absolute; inset: 0; touch-action: none; }
+.earth button { min-height: 44px; cursor: pointer; }
+.earth-back {
+  position: absolute;
+  top: var(--mv-top);
+  left: max(12px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px 0 14px;
+  border-radius: 4px;
+  background: var(--foil, #edc481);
+  color: #0b1c20;
+  font-size: 15px;
+  font-weight: 650;
+}
+.earth-back:hover { background: #ffdca2; }
+.earth-styles {
+  position: absolute;
+  top: var(--mv-top);
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  border: 1px solid #e8cd9673;
+  border-radius: 4px;
+  background: #091b20e8;
+  overflow: hidden;
+}
+.earth-styles button { padding: 0 14px; font-size: 14px; color: #f3efe3; }
+.earth-styles button[aria-pressed='true'] { background: #2b4d52; color: #ffe0a6; }
+.earth-styles button:focus-visible { outline-offset: -3px; }
+.earth-card {
+  position: absolute;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 30px);
+  max-width: min(480px, calc(100% - 40px));
+  text-shadow: 0 1px 3px #000c, 0 2px 18px #000a;
+  pointer-events: none;
+}
+.earth-card h2 { font: normal clamp(28px, 4.2vw, 46px)/1.1 var(--display, Georgia, serif); text-wrap: balance; }
+.earth-card p { margin-top: 10px; font-size: 17px; line-height: 1.5; animation: earth-in .8s ease-out; }
+.earth-card small { display: block; margin-top: 8px; font-size: 13px; color: #e6d6b2; font-variant-numeric: tabular-nums; }
+.earth-credits {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 5px max(20px, env(safe-area-inset-left));
+  background: linear-gradient(#0000, #000a);
+  font-size: 11px;
+  line-height: 1.4;
+  color: #ffffffd0;
+}
+.earth-credits a { text-decoration: underline; text-underline-offset: 2px; }
+@keyframes earth-in { from { opacity: 0; } }
+@media (max-width: 640px) {
+  .earth-back { padding-right: 12px; font-size: 14px; }
+  .earth-styles button { padding: 0 10px; font-size: 13px; }
+  .earth-card { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 58px); }
+  .earth-card p { font-size: 15.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .earth, .earth-card p { animation: none; } }
