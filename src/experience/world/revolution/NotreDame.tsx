@@ -4,6 +4,7 @@ import { useFrame } from '@react-three/fiber';
 import { DoubleSide, Vector3, type Group, type Object3D } from 'three';
 import { Crowd, type Member } from '../../people/Crowd';
 import { Notable } from '../../people/Figures';
+import { loadFigure } from '../../people/models';
 import { useExperience } from '../../store';
 import { Building } from '../Building';
 import { HeroCharacter } from '../HeroCharacter';
@@ -54,6 +55,11 @@ function Raised({ who }: { who: { current: Group | null } }) {
     return <group ref={crown} scale={M * 1.25} visible={false}><Model build={buildCrown} roughness={.25} metalness={.85} grain="none" both /></group>;
 }
 
+/** Fetches the congregation while the scene before is still on. */
+export function awaitCoronation() {
+    for (const model of ['napoleon-crowned', 'pope', 'josephine', 'c-court-lady', 'c-courtier', 'c-colonial-gent', 'c-bishop', 'c-guard-1793']) void loadFigure(model).catch(() => undefined);
+}
+
 export function NotreDame() {
     const def = useExperience(s => s.script?.characters?.napoleon), him = useRef<Group>(null);
     const [shape, glass, cloth, drapes, train, train2] = useMemo(() => [glassShape(), paintGlass(), velvet(), buildHangings(), herTrain(), hisTrain()] as const, []);
@@ -64,7 +70,7 @@ export function NotreDame() {
             <Floor half={NAVE.half + 5.4} back={NAVE.turn - 7} front={NAVE.front} tiles="stone" />
             <Model build={buildStands} {...gilt} />
             <Model build={buildSanctuary} {...gilt} />
-            <mesh geometry={shape}><meshStandardMaterial map={glass} emissiveMap={glass} emissive="#ffffff" emissiveIntensity={1.7} roughness={.4} side={DoubleSide} userData-grain="none" /></mesh>
+            <mesh geometry={shape}><meshStandardMaterial map={glass} emissiveMap={glass} emissive="#ffffff" emissiveIntensity={1.15} roughness={.4} side={DoubleSide} userData-grain="none" /></mesh>
             <mesh geometry={drapes} castShadow receiveShadow><meshStandardMaterial map={cloth} roughness={.86} side={DoubleSide} userData-grain="none" /></mesh>
             {/* the carpet, up the steps to the altar */}
             <mesh rotation-x={-Math.PI / 2} position={[0, .05, 1.4]} receiveShadow><planeGeometry args={[3.2, 21]} /><meshStandardMaterial map={cloth} color="#d9cfcf" roughness={.95} userData-grain="none" /></mesh>
@@ -80,7 +86,7 @@ export function NotreDame() {
             <Lustre at={[0, 13, -.5]} /><Lustre at={[0, 13, -8]} />
             {[-1, 1].flatMap(s => [2, -3, -8].map(z => <Lustre key={`${s}${z}`} at={[s * 4.3, 9.4, z]} />))}
             <Flames at={CANDLES} />
-            <Shafts x={NAVE.half - .1} holes={[4.5, -.5, -5.5, -10.5]} wide={2} low={16.7} high={19.6} sun={[.62, .72, .3]} power={.05} reach={21} />
+            <Shafts x={NAVE.half - .1} holes={[4.5, -.5, -5.5, -10.5]} wide={2} low={16.7} high={19.6} sun={[.62, .72, .3]} power={.02} reach={21} />
         </group>
         <Crowd members={PLACED} metre={M} detail={15} />
         <group ref={him}>{def && <HeroCharacter def={def} model="napoleon-crowned" placement={{ id: 'napoleon', position: [.55 * M, DAIS.y * M, -11.6 * M], facing: -.75, pose: 'idle' }} clip="cheer" scale={M / 1.83} />}</group>
@@ -89,11 +95,11 @@ export function NotreDame() {
         <Notable model="josephine" at={[-1.2 * M, (DAIS.y - .5) * M, -10.75 * M]} facing={1.05} metre={M * .96} clip="nod" watch={false} />
         <Notable model="pope" at={[3.1 * M, (DAIS.y + .24) * M, -14.3 * M]} facing={-.62} metre={M} clip="sit" watch={false} />
         <Particles count={90} area={24} height={26} color="#ffe6b8" size={.05} speed={.05} />
-        <pointLight position={[-1.5 * M, 5.4 * M, -8.4 * M]} color="#ffdba6" intensity={250} distance={34} decay={1.6} />
-        <pointLight position={[0, 5 * M, -16.4 * M]} color="#ffc67c" intensity={120} distance={26} decay={1.7} />
-        <pointLight position={[1 * M, 5 * M, 1 * M]} color="#ffd9a8" intensity={170} distance={34} decay={1.6} />
-        <pointLight position={[0, 17 * M, -8 * M]} color="#c9d6ff" intensity={420} distance={62} decay={1.5} />
-        {[-1, 1].map(s => <pointLight key={s} position={[s * (NAVE.half + 2.6) * M, 6 * M, -5 * M]} color="#ffb26a" intensity={80} distance={26} decay={1.6} />)}
+        <pointLight position={[-1.5 * M, 5.4 * M, -8.4 * M]} color="#ffdba6" intensity={120} distance={30} decay={1.6} />
+        <pointLight position={[0, 5 * M, -16.4 * M]} color="#ffc67c" intensity={75} distance={24} decay={1.7} />
+        <pointLight position={[1 * M, 5 * M, 1 * M]} color="#ffd9a8" intensity={60} distance={30} decay={1.6} />
+        <pointLight position={[0, 17 * M, -8 * M]} color="#c9d6ff" intensity={70} distance={50} decay={1.5} />
+        {[-1, 1].map(s => <pointLight key={s} position={[s * (NAVE.half + 2.6) * M, 6 * M, -5 * M]} color="#ffb26a" intensity={44} distance={24} decay={1.6} />)}
     </>;
 }
 const PLACED: Member[] = GUESTS.map(g => ({ ...g, position: [g.position[0] * M, g.position[1] * M, g.position[2] * M] }));

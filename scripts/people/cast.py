@@ -86,7 +86,7 @@ HEROES = {
                     face=face('lincoln-era/abraham-lincoln', (.449, .38), (.68, .366), (.586, .686), (.649, .529), tone='#b98667'),
                     materials=dict(cloth='#212327', hat='#17181b', hat2='#0c0c0e', linen='#15161a')),
     # his hat lies on the table
-    'lincoln-indoors': dict(avatar='Business_Male_01', garment='frock', cravat='bow', hair=dict(offset=.016, wave=.004), beard=dict(style='chin', length=.028, color='#2a201a'), **suit('#212327', '#26272a'),
+    'lincoln-indoors': dict(avatar='Business_Male_01', garment='frock', cravat='bow', hair=dict(offset=.008, wave=.002), beard=dict(style='chin', length=.028, color='#2a201a'), **suit('#212327', '#26272a'),
                             face=face('lincoln-era/abraham-lincoln', (.449, .38), (.68, .366), (.586, .686), (.649, .529), tone='#b98667'),
                             materials=dict(cloth='#212327', linen='#15161a', hair='#221a15')),
     'douglass': dict(avatar='Business_Male_05', garment='frock', cravat='bow', beard=dict(style='full', length=.03, color='#c9c5bd'), hair=dict(material='hair', offset=.028, wave=.004), **suit('#22252c'),
@@ -304,12 +304,15 @@ CROWD.update({
     'modern-man-7': dict(avatar='Male_Adult_06', tint=.7), 'modern-man-8': dict(avatar='Male_Adult_10', tint=.5), 'modern-woman-6': dict(avatar='Female_Adult_01', tint=.6), 'modern-woman-7': dict(avatar='Female_Adult_15', tint=.6),
 })
 
-# Paris in the 1790s and at the coronation
+# Lincoln's visitors, Paris in the 1790s and at the coronation
 CROWD.update({
+    'victorian-elder': dict(CROWD['victorian-man'], avatar='Male_Adult_03', hat=None, beard=dict(color='#c9c4ba', style='whiskers')),
+    'victorian-clerk': dict(CROWD['victorian-man'], avatar='Male_Adult_07', hat=None, garment='waistcoat', vest=.08, dye={'torso+arm': ('#e4dfd2', dict(contrast=0)), 'thigh+calf': '#45413c'}),
+    'victorian-free': dict(CROWD['victorian-man'], avatar='Business_Male_05', hat=None),
     'guard-1793': dict(CROWD['grenadier'], hat='bicorne'),
     'bishop': dict(avatar='Male_Adult_05', garment='open-robe', hat='mitre', materials=dict(cloth='#e8e2d6', cloth2='#f4efe2', trim='#c39a48', sash='#c39a48', hat='#f2ead6')),
     'courtier': dict(CROWD['grenadier'], avatar='Male_Adult_07', hat=None, straps=None, pack=False, held=[], sashover=True, boots='#efe8d8', stockings=None, materials=dict(cloth='#e8e2d6', trim='#c99a3e', gold='#d8ab4c', sash='#b3262f')),
-    'court-lady': dict(avatar='Female_Adult_09', garment='dress', flare=.16, folds=15, stand=True, hat='crown', materials=dict(cloth='#f1e9da', sash='#c99a3e', trim='#c99a3e', gold='#d8ab4c')),
+    'court-lady': dict(avatar='Female_Adult_09', garment='dress', flare=.16, folds=15, stand=True, hat=None, materials=dict(cloth='#f1e9da', sash='#c99a3e', trim='#c99a3e', gold='#d8ab4c')),
 })
 
 CAST = [dict(v, id=k) for k, v in HEROES.items()] + [dict(v, id='c-' + k, crowd=True) for k, v in CROWD.items()]

@@ -11,7 +11,6 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Camp } from './Camp';
 import { Citizens, Fire, Particles, Trees, mulberry32 } from './parts';
-import { brickTexture } from './textures';
 import { Blocks, GroundDetail, LandmarkSign, WindowBay, type Block } from './civilwar/details';
 import { useLincolnScene, whiteHouseScenes } from './civilwar/useLincolnScene';
 import { AntietamCreek, FieldSurface, Orchard } from './civilwar/fields';
@@ -19,6 +18,8 @@ import { Farmland } from './civilwar/Farmland';
 import { cemeteryRidge } from './civilwar/ridge';
 import { Mood } from '../look/Mood';
 import { ReliefVessel } from './civilwar/harbor';
+import { buildShoal, buildSumter, GARRISON } from './civilwar/sumter';
+import { Crowd } from '../people/Crowd';
 import { PeriodFigure } from './civilwar/figures';
 import { Sea } from '../look/Sea';
 import { LincolnEndingCamera, MarchingRanks, TelegraphOffice, WashingtonAction } from './civilwar/staging';
@@ -570,67 +571,17 @@ export function Washington1861({ year = 1861 }: { year?: 1861 | 1917 }) {
 }
 
 // ─── Charleston harbour, 12 April 1861, 4:30 in the morning ────────────────
-function casemates(length: number): Block[] {
-    const trim: Block[] = [
-        { position: [0, 11.84, 0], size: [length + 1.6, 0.47, 3.55], color: '#886758' },
-        { position: [0, 1.04, 0], size: [length + 1.6, 0.43, 3.38], color: '#6e6259' },
-    ];
-    for (const side of [-1, 1]) {
-        for (const y of [3.5, 7.5]) {
-            for (let i = 0; i < 6; i++) {
-                const x = -length / 2 + length / 6 * (i + 0.5);
-                trim.push(
-                    { position: [x, y, 1.631 * side], size: [1.3, 1.92, 0.12], color: '#77554b' },
-                    { position: [x, y - 0.08, 1.704 * side], size: [0.88, 1.34, 0.07], color: '#2b2728' },
-                    { position: [x, y - 0.78, 1.78 * side], size: [1.38, 0.14, 0.38], color: '#9a7d6a' },
-                );
-            }
-        }
-    }
-    return trim;
-}
+const SUMTER_BRICK = { mortar: '#9c8a74', course: .34, long: 2.6, vary: .5, joint: .1 };
 
 function FortSumter({ evacuating, shelling }: { evacuating: boolean; shelling: boolean }) {
-    const m = colonialMats();
-    const wall = useMemo(() => brickTexture('#7d4636', '#8f7d6c', [17, 9], 1861), []);
-    const R = 22;
-    const sides = useMemo(() => Array.from({ length: 5 }, (_, i) => {
-        const a0 = (i / 5) * Math.PI * 2 + Math.PI / 10;
-        const a1 = ((i + 1) / 5) * Math.PI * 2 + Math.PI / 10;
-        const p0 = new THREE.Vector2(Math.cos(a0) * R, Math.sin(a0) * R);
-        const p1 = new THREE.Vector2(Math.cos(a1) * R, Math.sin(a1) * R);
-        const mid = p0.clone().add(p1).multiplyScalar(0.5);
-        return { mid, len: p0.distanceTo(p1), rot: -Math.atan2(p1.y - p0.y, p1.x - p0.x) };
-    }), []);
+    const men = useMemo(() => evacuating ? GARRISON.filter((_, i) => i % 3 === 0) : GARRISON, [evacuating]);
     return (
         <group>
-            <mesh position={[0, 0.08, 0]} rotation={[0, Math.PI / 10, 0]} receiveShadow>
-                <cylinderGeometry args={[23.3, 26, 0.8, 5]} />
-                <meshStandardMaterial color="#807864" roughness={0.97} />
-            </mesh>
-            <Blocks shadows={false} pieces={sides.flatMap(({ mid, len, rot }, j) => Array.from({ length: 15 }, (_, i): Block => {
-                const offset = (-0.49 + i / 14) * len;
-                return { position: [mid.x + Math.cos(rot) * offset - Math.sin(rot) * 3.7, 0.34, mid.y - Math.sin(rot) * offset - Math.cos(rot) * 3.7],
-                    size: [1.1 + (i % 3) * 0.68, 0.69 + ((i + j) % 4) * 0.2, 1.62 + (i % 4) * 0.3],
-                    yaw: rot + i * 0.64, color: ['#666459', '#877f6d', '#746e62'][i % 3] };
-            }))} />
-            {sides.map((s, i) => (
-                <group key={i} position={[s.mid.x, 0, s.mid.y]} rotation={[0, s.rot, 0]}>
-                    <mesh castShadow receiveShadow position={[0, 6, 0]}>
-                        <boxGeometry args={[s.len + 1.5, 12, 3.2]} />
-                        <meshStandardMaterial map={wall} roughness={0.94} />
-                    </mesh>
-                    <Blocks pieces={casemates(s.len)} />
-
-                </group>
-            ))}
-            {/* barracks inside the parade ground */}
-            <mesh castShadow position={[0, 4, -6]}>
-                <boxGeometry args={[18, 8, 5]} />
-                <primitive object={m.brickDark} attach="material" />
-            </mesh>
-            <Flag position={[0, 8, 4]} kind="us" height={15} size={1.7} lower={evacuating} />
-            {shelling && <Fire position={[-8, 8, -6]} scale={0.75} />}
+            <Building build={buildSumter} courses={SUMTER_BRICK} />
+            <Model build={buildShoal} roughness={0.92} metalness={0} grain="none" />
+            <Crowd members={men} metre={1.9} />
+            <Flag position={[0, 8, 4]} kind="us" height={18} size={1.9} lower={evacuating} />
+            {shelling && <Fire position={[-8, 14, -6]} scale={0.75} />}
         </group>
     );
 }
@@ -913,10 +864,10 @@ export function GettysburgField() {
             </>}
             {id === 'confederacy-wins' && <LincolnEndingCamera position={[-4, 16, 85]} target={[-33, 3, 37]} />}
             {/* Cemetery Ridge, the Union line, and the Round Tops to the south */}
-            <Hill position={[0, 0, field ? 160 : 222]} radius={field ? 90 : 96} height={9} color="#6c8549" />
-            <Hill position={[120, 0, 50]} radius={30} height={22} color="#5f7a42" />
-            <Hill position={[160, 0, 70]} radius={40} height={34} color="#567038" />
-            <Hill position={[-130, 0, 70]} radius={36} height={14} color="#6c8549" />
+            <Hill position={[0, 0, field ? 262 : 222]} radius={96} height={9} color="#6c8549" />
+            <Hill position={field ? [238, -1, 66] : [120, 0, 50]} radius={field ? 74 : 30} height={field ? 15 : 22} color="#5f7a42" />
+            <Hill position={field ? [330, -1, 100] : [160, 0, 70]} radius={field ? 105 : 40} height={field ? 27 : 34} color="#567038" />
+            <Hill position={field ? [-196, -1, 74] : [-130, 0, 70]} radius={field ? 62 : 36} height={field ? 9 : 14} color="#6c8549" />
             {/* the stone wall and the Angle */}
             <group position-y={field ? 7.4 : 0}>
             <StoneWall from={[-70, angle + 8]} to={[-6, angle + 8]} />
@@ -972,7 +923,7 @@ export function GettysburgField() {
                 <FrameHouses seed={45} count={22} inner={0} outer={50} />
             </group>
             {/* the Evergreen Cemetery gatehouse on Cemetery Hill */}
-            <group position={[-130, 14, 70]}>
+            <group position={field ? [-196, 7.4, 74] : [-130, 14, 70]}>
                 {[-1, 1].map((s) => (
                     <mesh key={s} castShadow position={[s * 4, 3, 0]}>
                         <boxGeometry args={[3, 6, 3]} />

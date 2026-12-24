@@ -128,7 +128,7 @@ export function PeriodTheatre({ drape }: { drape: Texture }) {
             </group>
             <pointLight ref={light} position={[-1.6, 5, 0.8]} color="#ffca93" intensity={45} distance={11} decay={1.6} />
             {(booth || escort) && <>
-                <PeriodFigure person="lincoln" position={[-1.64, 0, 0.26]} scale={0.67} facing={-1.2} gesture={booth && narration > 0 ? 'rest' : 'listen'} />
+                <PeriodFigure person="lincoln-indoors" position={[-1.64, 0, 0.26]} scale={0.67} facing={-1.2} gesture={booth && narration > 0 ? 'rest' : 'listen'} />
                 {booth && (narration === 1 || ending) && <PeriodFigure person="visitor" position={[0.47, 0, -2.44]} scale={0.67} facing={-0.4} />}
             </>}
             {escort && <>
@@ -140,7 +140,7 @@ export function PeriodTheatre({ drape }: { drape: Texture }) {
             </>}
         </group>
         {meeting && <>
-            <PeriodFigure person="lincoln" position={[4.3, 0, -3.1]} facing={0.38} scale={0.7} />
+            <PeriodFigure person="lincoln-indoors" position={[4.3, 0, -3.1]} facing={0.38} scale={0.7} />
             <PeriodFigure person="grant" position={[6.6, 0, -3.6]} facing={-0.7} scale={0.68} gesture="speak" />
         </>}
         {/* the glow of the footlights on the players, the gasolier over the house, and the lamps of the galleries */}

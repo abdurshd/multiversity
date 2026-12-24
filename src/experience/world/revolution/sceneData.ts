@@ -10,6 +10,8 @@ export const gold = '#b8863f';
 
 export type Piece = { at: Vec3; size: Vec3; color: string; rotate?: Vec3 };
 export const tricolor = ['#233f7e', '#e9ddc5', '#a43735'];
+/** The colours of the city, worn on 14 July before the King's white was put between them. */
+export const cityColours = ['#233f7e', '#a43735'];
 export const bourbon = ['#eee3c8'];
 export const prussian = ['#222633', '#e5d9bd', '#222633'];
 

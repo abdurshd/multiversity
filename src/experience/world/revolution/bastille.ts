@@ -13,8 +13,12 @@ export const RAMPART = 28.6;
 const TOWERS = [-22, -8.3, 8.3, 22];
 const lathe = (points: [number, number][], sides = 40) => new LatheGeometry(points.map(([r, y]) => new Vector2(r, y)), sides);
 
-export function buildBastille(): Built {
-    const m = mason(1789), H = RAMPART, stone = ['#a89a83', '#a2937b', '#ab9d88', '#9d8f79'], pale = '#b9ab93', dark = '#7d7262', hole = '#1b1918';
+export const buildBastille = () => fortress(false), buildRuin = () => fortress(true);
+/** Tops of the towers while the workmen take them down: the back row, then the front. */
+export const BROKEN = [[24, 19.5, 17, 23], [21.5, 17, 13.4, 19.6]];
+
+function fortress(down: boolean): Built {
+    const m = mason(1789), H = RAMPART, rubble = mulberry32(1790), stone = ['#a89a83', '#a2937b', '#ab9d88', '#9d8f79'], pale = '#b9ab93', dark = '#7d7262', hole = '#1b1918';
     const slit = (x: number, y: number, z: number, turn: number, high = 1.9, wide = .34) => {
         const f = m.face([x, 0, z], turn);
         f.bar(wide, high, .1, 0, y, .02, hole);
@@ -23,6 +27,16 @@ export function buildBastille(): Built {
     };
     for (const [row, z] of [-9, 9].entries()) TOWERS.forEach((x, i) => {
         const r = 4.5, tone = stone[(i + row) % 4];
+        if (down) {
+            // the drum stands open at a ragged course
+            const top = BROKEN[row][i];
+            m.walls(lathe([[0, 0], [r + .95, 0], [r + .8, 1.4], [r + .34, 4], [r, 7.6], [r - .06, top], [r - 1.5, top], [r - 1.5, top - 1.6], [0, top - 1.6]], 44), tone, [x, 0, z]);
+            m.add(new TorusGeometry(r + .02, .13, 6, 44).rotateX(Math.PI / 2), pale, [x, 7.6, z]);
+            for (let k = 0; k < 40; k++) { const a = k / 40 * Math.PI * 2, high = Math.max(0, Math.sin(a * 2 + i * 2) + Math.sin(a * 5 + i) * .5) * 1.5 + rubble() * .5; if (high > .25) m.walls(new BoxGeometry(.74, high, 1.35), tone, [x + Math.sin(a) * (r - .74), top + high / 2, z + Math.cos(a) * (r - .74)], [0, a, 0]); }
+            for (let k = 0; k < 16; k++) { const a = rubble() * 6.3, q = rubble() * 2.6; m.box([.5 + rubble() * .5, .4 + rubble() * .3, .5 + rubble() * .3], [x + Math.sin(a) * q, top - 1.4 + rubble() * .3, z + Math.cos(a) * q], pale, [rubble(), a, rubble()]); }
+            for (const [y, a] of [[6, 0], [12.4, .34], [12.4, -.6]]) if (y < top - 2) { const turn = (z > 0 ? 0 : Math.PI) + a; slit(x + Math.sin(turn) * (r - .04), y, z + Math.cos(turn) * (r - .04), turn); }
+            return;
+        }
         // battered foot, drum, and a head pushed out on corbels
         m.walls(lathe([[0, 0], [r + .95, 0], [r + .8, 1.4], [r + .34, 4], [r, 7.6], [r - .08, H - 2.6], [r + .55, H - 1.5], [r + .55, H + .05], [0, H + .05]], 44), tone, [x, 0, z]);
         for (const [y, w] of [[7.6, .13], [17.2, .1]]) m.add(new TorusGeometry(r + .02, w, 6, 44).rotateX(Math.PI / 2), pale, [x, y, z]);
@@ -41,6 +55,7 @@ export function buildBastille(): Built {
     });
     // curtain walls, as high as the towers
     const crest = (from: [number, number], to: [number, number], tone: string) => {
+        if (down) return;
         const long = Math.hypot(to[0] - from[0], to[1] - from[1]), turn = -Math.atan2(to[1] - from[1], to[0] - from[0]), n = Math.round(long / 2.1);
         for (let k = 0; k < n; k++) {
             const t = (k + .5) / n, at: Triple = [from[0] + (to[0] - from[0]) * t, H + .1, from[1] + (to[1] - from[1]) * t];
@@ -48,11 +63,11 @@ export function buildBastille(): Built {
             m.box([.34, .8, .7], [at[0], H - 1.6, at[2]], pale, [0, turn, 0]);
         }
     };
-    const plain = (wide: number, deep: number, x: number, z: number, tone: string) => m.walls(new BoxGeometry(wide, H - .7, deep), tone, [x, (H - .7) / 2, z]);
+    const plain = (wide: number, deep: number, x: number, z: number, tone: string) => { const h = down ? 14 + Math.abs(x) * .22 : H - .7; m.walls(new BoxGeometry(wide, h, deep), tone, [x, h / 2, z]); };
     plain(44, 2.4, 0, -9, stone[3]); plain(2.4, 18, -22.4, 0, stone[1]); plain(2.4, 18, 22.4, 0, stone[1]);
     for (const s of [-1, 1]) { plain(14, 2.6, s * 15.2, 9, stone[1]); crest([s * 12.8, 10.2], [s * 17.6, 10.2], stone[0]); }
     // the gate wall, pierced
-    const gate = new Shape([new Vector2(-8.3, 0), new Vector2(8.3, 0), new Vector2(8.3, H - .7), new Vector2(-8.3, H - .7)]), arch = new Path();
+    const gate = new Shape([new Vector2(-8.3, 0), new Vector2(8.3, 0), ...(down ? [new Vector2(8.3, 16.8), new Vector2(5, 16.8), new Vector2(5, 17.6), new Vector2(1.8, 17.6), new Vector2(1.8, 16.9), new Vector2(-1.6, 16.9), new Vector2(-1.6, 18.2), new Vector2(-4.4, 18.2), new Vector2(-4.4, 19), new Vector2(-8.3, 19)] : [new Vector2(8.3, H - .7), new Vector2(-8.3, H - .7)])]), arch = new Path();
     arch.moveTo(-3.2, 0); arch.lineTo(-3.2, 4.65); arch.absarc(0, 4.65, 3.2, Math.PI, 0, true); arch.lineTo(3.2, 0); arch.lineTo(-3.2, 0);
     gate.holes.push(arch);
     m.walls(new ExtrudeGeometry(gate, { depth: 2.6, bevelEnabled: false, curveSegments: 18 }), stone[2], [0, 0, 7.7]);
@@ -70,11 +85,13 @@ export function buildBastille(): Built {
     front.put(new CylinderGeometry(1.1, .5, 2.4, 6).scale(1, 1, .22), pale, 0, 12.4, .16); front.put(new TorusGeometry(1.5, .16, 6, 24).scale(1, 1.1, 1), '#a3957d', 0, 12.5, .16);
     for (const [x, y] of [[-.3, 12.9], [.3, 12.9], [0, 12.2]]) front.put(new SphereGeometry(.16, 8, 6).scale(.7, 1.4, .6), '#8d7f66', x, y, .44);
     front.bar(1.5, .42, .4, 0, 14.4, .14, pale); for (const x of [-.6, 0, .6]) front.bar(.16, .5, .3, x, 14.8, .14, pale);
-    for (const [x, y] of [[-6.1, 7.4], [6.1, 7.4], [-6, 19.6], [0, 20.4], [6, 19.6]]) slit(x, y, 10.32, 0, 1.7, .5);
-    for (const s of [-1, 1]) for (const y of [7.2, 13.6, 20]) slit(s * 15.2, y, 10.32, 0, 1.8, .5);
+    for (const [x, y] of [[-6.1, 7.4], [6.1, 7.4], [-6, 19.6], [0, 20.4], [6, 19.6]]) if (!down || y < 15) slit(x, y, 10.32, 0, 1.7, .5);
+    for (const s of [-1, 1]) for (const y of [7.2, 13.6, 20]) if (!down || y < 15) slit(s * 15.2, y, 10.32, 0, 1.8, .5);
     // roofs of the buildings in the court
-    m.roof(20, 5, 2.4, [0, H - 1.4, -2], '#565b60', 2);
-    m.box([44, .4, 17], [0, H - 1.5, 0], dark);
+    if (!down) {
+        m.roof(20, 5, 2.4, [0, H - 1.4, -2], '#565b60', 2);
+        m.box([44, .4, 17], [0, H - 1.5, 0], dark);
+    } else m.box([42, .4, 17], [0, 10.6, 0], dark);
     // the ditch: a stone lip on both sides
     m.wall([62, .7, .8], [0, .35, 21.1], '#93866f'); m.box([62.4, .14, 1], [0, .74, 21.1], pale); m.wall([62, .5, .6], [0, .2, 8.9], dark);
     for (const s of [-1, 1]) m.wall([.8, .7, 12.4], [s * 31, .35, 15], '#93866f');

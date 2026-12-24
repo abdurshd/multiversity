@@ -1,5 +1,5 @@
 import { RoadWatch } from './places/RoadWatch';
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { type Group } from 'three';
 import { Sea } from '../look/Sea';
@@ -8,7 +8,7 @@ import { useExperience } from '../store';
 import { HeroCharacter } from './HeroCharacter';
 import { Air, Berline, Groves, MarengoLandscape, ValmyLandscape, VillageRoad } from './revolution/countryside';
 import { Convention, Orangery } from './revolution/Chambers';
-import { NotreDame } from './revolution/NotreDame';
+import { awaitCoronation, NotreDame } from './revolution/NotreDame';
 import { DirectorySalon, SALON_METRE } from './revolution/DirectorySalon';
 import { CHAMBER_METRE } from './revolution/hallKit';
 import { Port, Scaffold, SquareArchitecture } from './revolution/interiors';
@@ -287,6 +287,7 @@ export function ValmyField() {
 
 export function MarengoField() {
     const { beat, index } = useFrenchScene();
+    useEffect(() => { if (beat === 'empire-cinematic') awaitCoronation(); }, [beat]);
     if (beat === 'empire-cinematic') {
         return index === 0 ? (
             <>

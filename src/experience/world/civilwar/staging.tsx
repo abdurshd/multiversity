@@ -17,6 +17,7 @@ import { mulberry32 } from '../parts';
 import { Blocks, LandmarkSign, WindowBay, type Block } from './details';
 import { civilTexture } from './textures';
 import { PeriodFigure } from './figures';
+import { momentOf, OfficeLife, type Moment } from './office';
 import { whiteHouseScenes } from './useLincolnScene';
 
 export function TelegraphOffice({ label }: { label: string }) {
@@ -61,8 +62,8 @@ const hearth = () => buildFireplace('#dcd4c4');
 const LAFAYETTE = () => buildTerraces([{ at: [0, -3.4, -33], turn: 0, count: 13 }], 'philadelphia', 1.35);
 const CABINET: Place[] = [{ at: [-2.8, 0, -3.4] }, { at: [2.6, 0, -3.5] }, { at: [-6.6, 0, .4], turn: 1.4 }, { at: [6.7, 0, .2], turn: -1.7 }];
 
-export function CouncilTable({ document, interior = false }: {
-    document: 'contract' | 'dispatch' | 'draft' | 'signed' | 'closed' | 'breakfast'; interior?: boolean;
+export function CouncilTable({ document, interior = false, moment }: {
+    document: 'contract' | 'dispatch' | 'draft' | 'signed' | 'closed' | 'breakfast'; interior?: boolean; moment?: Moment;
 }) {
     const look = useMemo<RoomLook>(() => ({ wall: '#59705f', ceiling: '#e2dac6', trim: '#d6cbb0', floor: planks('#6e4a31', 9, 10), polish: .5, panels: 'low', dado: '#4b3426' }), []);
     const sun = useRef<THREE.SpotLight>(null);
@@ -114,28 +115,29 @@ export function CouncilTable({ document, interior = false }: {
             <MapSheet region="potomac" at={[15.8, 6.6, -2.6]} rotation={[Math.PI / 2, 0, Math.PI / 2]} size={[8.4, 4.8]} />
             <Chandelier at={[0, 12.6, .6]} scale={3} />
             </group>
-            <Building build={LAFAYETTE} />
-            <spotLight ref={sun} position={[-13, 24, -36]} angle={.5} penumbra={.25} decay={0} intensity={4.6} color="#ffe2b6" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-.0004} shadow-camera-near={10} shadow-camera-far={80} />
-            <pointLight position={[3, 6.0, 5]} color="#ffcd91" intensity={68} distance={23} />
+            {!moment?.night && <Building build={LAFAYETTE} />}
+            {moment && <OfficeLife moment={moment} windows={LINCOLN_WINDOWS} />}
+            <spotLight ref={sun} position={[-13, 24, -36]} angle={.5} penumbra={.25} decay={0} intensity={moment?.night ? 0 : 4.6} color="#ffe2b6" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-.0004} shadow-camera-near={10} shadow-camera-far={80} />
+            <pointLight position={[3, 6.0, 5]} color="#ffcd91" intensity={moment?.night ? 26 : 68} distance={23} />
         </>}
         <Table at={[0, 0, 0]} long={9.2} deep={3.75} high={2.73} scale={3.3} wood="#6b4530" inset={interior ? '#3e5246' : undefined} />
         {interior && <Chairs style="georgian" cloth="#5b3034" scale={3.2} places={CABINET} />}
         <Blocks pieces={top} />
-        <mesh position={[2.8, 2.95, -0.26]}>
+        {(!moment || document === 'breakfast') && <mesh position={[2.8, 2.95, -0.26]}>
             <cylinderGeometry args={[0.21, 0.24, 0.33, 10]} />
             <meshStandardMaterial color={document === 'breakfast' ? '#d3bd98' : '#293738'} roughness={0.39} />
-        </mesh>
+        </mesh>}
         {document === 'breakfast' && <>
-            <mesh position={[0, 2.8, -0.32]}>
+            <mesh position={[-2.6, 2.79, -1.05]} scale={[.62, .8, .62]}>
                 <cylinderGeometry args={[0.75, 0.54, 0.08, 24]} />
-                <meshStandardMaterial color="#d7d6bc" roughness={0.42} />
+                <meshStandardMaterial color="#8d8a80" roughness={0.85} userData-grain="none" />
             </mesh>
-            <mesh position={[0, 2.91, -0.32]} scale={[0.4, 0.12, 0.3]}>
+            <mesh position={[-2.6, 2.88, -1.05]} scale={[0.2, 0.13, 0.15]}>
                 <sphereGeometry args={[1, 16, 10]} />
-                <meshStandardMaterial color="#f2dca2" />
+                <meshStandardMaterial color="#c9a45c" roughness={.8} userData-grain="none" />
             </mesh>
         </>}
-        <group position={[-3.55, 2.79, -0.6]}>
+        {!moment && <group position={[-3.55, 2.79, -0.6]}>
             <mesh position={[0, 0.08, 0]}>
                 <cylinderGeometry args={[0.43, 0.51, 0.15, 12]} />
                 <meshStandardMaterial color="#73563a" metalness={0.55} roughness={0.51} />
@@ -148,7 +150,7 @@ export function CouncilTable({ document, interior = false }: {
                 <sphereGeometry args={[1, 12, 8]} />
                 <meshStandardMaterial color="#ffd7a1" emissive="#d47e32" emissiveIntensity={0.86} />
             </mesh>
-        </group>
+        </group>}
     </group>;
 }
 
@@ -171,13 +173,9 @@ const INAUGURATION: Member[] = (() => {
 export function WashingtonAction({ id }: { id: string }) {
     const line = useExperience(s => s.narrationIndex);
     if (id.startsWith('buyout') || id === 'peaceful-abolition') {
-        const refused = id === 'buyout-refused';
-        const accepted = id === 'buyout-success' || id === 'peaceful-abolition';
+        const refused = id === 'buyout-refused', accepted = id === 'buyout-success' || id === 'peaceful-abolition';
         return <group position={[0, 0, -49]}>
-            <CouncilTable interior document={refused ? 'dispatch' : accepted ? 'signed' : 'contract'} />
-            <PeriodFigure person="lincoln" position={[-2.8, 0, -1.68]} facing={0.45} gesture={refused ? 'sign' : 'listen'} />
-            {!refused && <PeriodFigure person="douglass" position={[2.56, 0, -1.72]} facing={-0.56}
-                gesture={accepted && line < 2 ? 'listen' : 'speak'} />}
+            <CouncilTable interior document={refused ? 'dispatch' : accepted ? 'signed' : 'contract'} moment={momentOf(id === 'peaceful-abolition' ? 'buyout-success' : id, id === 'peaceful-abolition' ? 2 : line)} />
         </group>;
     }
     if (id === 'inauguration') return <group position={[0, 0, -56]}>
@@ -194,15 +192,10 @@ export function WashingtonAction({ id }: { id: string }) {
         <PeriodFigure person="visitor" position={[2.7, 1.8, -1.28]} facing={-0.55} scale={0.87} />
     </group>;
     if (whiteHouseScenes.has(id)) {
-        const staying = id === 'stayed-home' || id === 'lincoln-survives';
-        const signing = id === 'proclamation';
-        const delay = id === 'delay-cinematic';
+        const staying = id === 'stayed-home' && line > 0 || id === 'lincoln-survives';
         return <group position={[-55, 0, 93]}>
-            <CouncilTable interior document={staying ? 'breakfast' : delay ? 'closed' : signing && line >= 1 ? 'signed' : 'draft'} />
-            <PeriodFigure person="lincoln" position={[signing ? -1.57 : -2.45, 0, -1.64]} facing={0.29}
-                gesture={staying ? 'rest' : signing && line === 0 ? 'sign' : 'listen'} />
-            {!staying && <PeriodFigure person="douglass" position={[2.39, 0, -1.75]} facing={-0.60}
-                gesture={delay || signing && line === 1 ? 'speak' : 'listen'} />}
+            <CouncilTable interior moment={momentOf(id, line)}
+                document={staying ? 'breakfast' : id === 'delay-cinematic' || id === 'stayed-home' ? 'closed' : id === 'proclamation' && line >= 1 ? 'signed' : 'draft'} />
         </group>;
     }
     return null;

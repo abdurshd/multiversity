@@ -7,10 +7,11 @@ import { mulberry32 } from '../parts';
 import { useExperience } from '../../store';
 import { Building } from '../Building';
 import { Model } from '../Model';
+import { Demolition } from './Demolition';
 import { BASTILLE_STONE, buildBarricade, buildBastille, buildLanterns, buildStreetGoods, RAMPART } from './bastille';
 import { buildBlocks, PARIS_METRE, STREETS, type Block as Plot } from '../europe/houses';
 import { Batch, Beam, People, Standard, Surface, Torch } from './scenery';
-import { bourbon, crowd, gold, iron, oak, piece, tricolor, type Person } from './sceneData';
+import { bourbon, cityColours, crowd, gold, iron, oak, piece, tricolor, type Person } from './sceneData';
 
 export function Frontage({ village = false, plaza = false, distant = false }: {
     village?: boolean; plaza?: boolean; distant?: boolean;
@@ -89,12 +90,13 @@ function Bridge({ state }: { state: 'closed' | 'open' | 'battle' }) {
 }
 
 function Bastille({ beat }: { beat: string }) {
+    const down = useExperience((s) => s.beatId === 'bastille-falls' && s.narrationIndex > 0);
     const surrendered = beat === 'bastille-falls';
     const defeat = beat === 'bastille-massacre';
     const battle = beat === 'bastille-battle';
     return (
         <group position={[0, 0, battle ? -98 : -57]}>
-            <Building build={buildBastille} courses={BASTILLE_STONE} />
+            {down ? <Demolition /> : <Building build={buildBastille} courses={BASTILLE_STONE} />}
             {!surrendered && <People people={GARRISON} />}
             <group position={[0, 0, 10.47]}>
                 <Bridge state={surrendered ? 'open' : battle ? 'battle' : 'closed'} />
@@ -105,7 +107,7 @@ function Bastille({ beat }: { beat: string }) {
                 <meshStandardMaterial color="#2c352b" roughness={0.5} metalness={0} envMapIntensity={0.3} userData-grain="none" />
             </mesh>
             {surrendered && <pointLight position={[0, 5, 2]} color="#ffcf90" intensity={60} distance={18} />}
-            <Standard at={[defeat ? -22 : -8.3, RAMPART, 8]} height={8} colors={surrendered ? ['#eee9d7'] : bourbon} royal={!surrendered} />
+            {!down && <Standard at={[defeat ? -22 : -8.3, RAMPART, 8]} height={8} colors={surrendered ? ['#eee9d7'] : bourbon} royal={!surrendered} />}
             {surrendered && (
                 <>
                     <People people={[-5, -3.2, 3.2, 5].map((x) => ({ at: [x, 0.1, 22.7], angle: x > 0 ? -0.4 : 0.4, coat: '#d7c9ad' }))} />
@@ -162,6 +164,8 @@ export function CannonProp({ at, turn = 0 }: { at: Vec3; turn?: number }) {
 const leftHeap = () => buildBarricade(-1), rightHeap = () => buildBarricade(1);
 
 function Barricade({ scattered = false }: { scattered?: boolean }) {
+    // the white of the King came between the city's colours only after that day
+    const july = useExperience((s) => /^(intro|explore-paris|bastille)/.test(s.beatId));
     return (
         <group position={[0, 0.06, -17]}>
             <Cart at={[-9.6, scattered ? 1.2 : 0, 0.4]} turn={1.4} tipped={scattered} />
@@ -169,7 +173,7 @@ function Barricade({ scattered = false }: { scattered?: boolean }) {
             <Model build={leftHeap} roughness={0.8} metalness={0} grain="none" />
             <Model build={rightHeap} roughness={0.8} metalness={0} grain="none" />
             <CannonProp at={[0, 0.02, 2.15]} turn={-0.09} />
-            <Standard at={[-5.2, 0.6, -0.4]} colors={tricolor} height={6.4} turned={0.25} />
+            <Standard key={String(july)} at={[-5.2, 0.6, -0.4]} colors={july ? cityColours : tricolor} height={6.4} turned={0.25} />
         </group>
     );
 }
@@ -198,9 +202,9 @@ function Market() {
                 <Batch pieces={[
                     piece([0, 0.83, 0], [3.4, 1.55, 1.5], oak),
                     piece([0, 1.64, 0], [3.55, 0.19, 1.7], '#a38363'),
-                    ...tricolor.map((color, i) => piece([-0.8 + i * 0.8, 1.75, 0.19], [0.68, 0.08, 1.2], color, [0, i * 0.13, 0])),
+                    ...cityColours.map((color, i) => piece([-0.5 + i * 0.9, 1.75, 0.19], [0.68, 0.08, 1.2], color, [0, i * 0.13, 0])),
                 ]} />
-                <Standard at={[1.5, 0, -0.6]} colors={tricolor} height={5.75} />
+                <Standard at={[1.5, 0, -0.6]} colors={cityColours} height={5.75} />
                 <People people={crowd(0, 2.7, 7, 4, 5.4, 2.6, Math.PI)} />
             </group>
         </>

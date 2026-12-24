@@ -514,8 +514,8 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'washington-1861',
             next: 'ending',
             shots: [
-                { path: [[7, 7.2, -29], [5.6, 6.6, -33]], lookPath: [[0, 4.1, -50]], duration: 5, fov: 49 },
-                { path: [[5.6, 6.6, -33], [3.4, 6, -35]], lookPath: [[0, 3.85, -50]], duration: 5, fov: 49 },
+                { path: [[8.6, 6.8, -37.6], [7, 6.1, -39.6]], lookPath: [[.6, 3.3, -51.6]], duration: 5, fov: 49 },
+                { path: [[7.5, 6.9, -36.5], [4.4, 6, -37.8]], lookPath: [[-7.6, 3.3, -45.6]], duration: 5, fov: 49 },
                 { path: [[3.4, 6, -35], [0.9, 5.15, -40.6]], lookPath: [[2.38, 4.6, -50.6]], duration: 5, fov: 43 },
             ],
             narration: [
@@ -531,7 +531,7 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'washington-1861',
             next: 'sumter-intro',
             shots: [
-                { path: [[5, 7.2, -39], [3.2, 6.15, -42]], lookPath: [[-1.1, 3.35, -49.7]], duration: 5, fov: 49 },
+                { path: [[7.4, 6.6, -38.6], [5.8, 5.9, -40.6]], lookPath: [[-.6, 3.2, -51.2]], duration: 5, fov: 49 },
                 { path: [[3.2, 6.15, -42], [1.6, 5.5, -40]], lookPath: [[-2.8, 4.43, -50.55]], duration: 5, fov: 49 },
             ],
             narration: [
@@ -698,10 +698,10 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'washington-1861',
             next: 'explore-gettysburg',
             shots: [
-                { path: [[-51.3, 7, 104.8], [-52, 6.5, 103.2]], lookPath: [[-55.5, 3.6, 92.2]], duration: 5, fov: 49 },
-                { path: [[-52, 6.5, 103.2], [-51, 5.8, 101.1]], lookPath: [[-52.5, 4.5, 91.3]], duration: 5, fov: 49 },
-                { path: [[-51, 5.8, 101.1], [-50, 7.6, 107.3]], lookPath: [[-55, 4.15, 91.6]], duration: 5, fov: 49 },
-                { path: [[-50, 7.6, 107.3], [-48, 9, 110.3]], lookPath: [[-55, 4.4, 91.4]], duration: 5, fov: 49 },
+                { path: [[-63.4, 6.1, 101.4], [-61.6, 5.4, 99]], lookPath: [[-56.6, 3.5, 90.2]], duration: 5, fov: 49 },
+                { path: [[-54.6, 5.8, 101.6], [-53.8, 5.3, 99.6]], lookPath: [[-52.9, 3.7, 90.6]], duration: 5, fov: 49 },
+                { path: [[-47.5, 6.9, 105.5], [-50.6, 6, 104.2]], lookPath: [[-62.6, 3.3, 96.4]], duration: 5, fov: 49 },
+                { path: [[-57.4, 6.6, 102.6], [-55.2, 6, 100.4]], lookPath: [[-43.9, 4.1, 90.2]], duration: 5, fov: 49 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: '1 January 1863. After hours of shaking hands, Lincoln steadies his wrist and signs the Emancipation Proclamation.', hold: 4 },
@@ -717,9 +717,9 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'washington-1861',
             next: 'explore-gettysburg-delayed',
             shots: [
-                { path: [[-51, 6.3, 104], [-51.3, 5.8, 101.5]], lookPath: [[-52.7, 4.4, 91.35]], duration: 5, fov: 49 },
-                { path: [[-51.3, 5.8, 101.5], [-48, 7.6, 105]], lookPath: [[-54.7, 3.9, 92.45]], duration: 5, fov: 49 },
-                { path: [[-48, 7.6, 105], [-48.5, 8.6, 108.4]], lookPath: [[-55, 4.2, 91.7]], duration: 5, fov: 49 },
+                { path: [[-60, 6, 102], [-58.6, 5.4, 100]], lookPath: [[-53.6, 3.5, 90.6]], duration: 5, fov: 49 },
+                { path: [[-46.4, 7, 105.4], [-47.6, 6.4, 103.6]], lookPath: [[-54.6, 3.2, 90.6]], duration: 5, fov: 49 },
+                { path: [[-57.4, 6.6, 102.6], [-55.2, 6, 100.4]], lookPath: [[-43.9, 4.1, 90.2]], duration: 5, fov: 49 },
             ],
             narration: [
                 { speaker: 'Frederick Douglass', text: 'You are fighting the rebellion with only one hand, Mr. President, when you might strike with two: a white hand and a black one.', hold: 3.8 },
@@ -849,8 +849,8 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'washington-1861',
             next: 'ending',
             shots: [
-                { path: [[-50, 8.5, 108.5], [-49.2, 7.4, 106.5]], lookPath: [[-56.8, 5.15, 89.9]], duration: 5, fov: 49 },
-                { path: [[-49.2, 7.4, 106.5], [-49.6, 6.5, 103]], lookPath: [[-56.8, 4, 91.3]], duration: 5, fov: 49 },
+                { path: [[-47.2, 6.6, 103.4], [-49, 5.9, 101.6]], lookPath: [[-55.8, 3.4, 90.2]], duration: 5, fov: 49 },
+                { path: [[-59.8, 6.6, 101.2], [-58.8, 5.6, 98.8]], lookPath: [[-57, 3.4, 90.4]], duration: 5, fov: 49 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Washington · That evening. The presidential carriage never comes to Ford’s Theatre. Booth is arrested two days later.', hold: 3.8 },

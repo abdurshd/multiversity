@@ -340,7 +340,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             next: 'varennes-intro',
             shots: [
                 { path: [[7, 7, -8], [3.4, 4.2, -17]], lookPath: [[0, 9, -46], [0, 6.4, -46]], duration: 7, fov: 60 },
-                { path: [[-6, 13, -12], [2, 9, -18], [7, 4.8, -24]], lookPath: [[0, 14, -46], [12, 2.6, -36]], duration: 7, fov: 58 },
+                { path: [[-7, 15, -4], [-1, 12, -13], [5, 8.4, -19]], lookPath: [[0, 14.5, -48], [2, 11, -46], [6, 6.4, -42]], duration: 8, fov: 58 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'At half past five the garrison surrenders. The crowd carries the governor\'s head through the streets on a pike. The King writes in his diary for the day: "Nothing."', hold: 3.8 },
@@ -748,7 +748,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             next: 'ending',
             shots: [
                 { path: [[4.6, 6.4, 13], [2, 3.7, 7.2]], lookPath: [[0, 3, 0.25], [0, 2.7, 0.8]], duration: 7, fov: 51 },
-                { path: [[-2, 3.2, 11], [0.6, 4.6, 0], [1.2, 4.9, -9.5]], lookPath: [[0, 21, -30], [0, 9, -28], [0, 5.1, -22]], duration: 9, fov: 56 },
+                { path: [[-1.6, 3.6, 8], [0.2, 4.7, -4], [0.5, 4.9, -11.6]], lookPath: [[0, 14, -32], [0, 5.4, -27], [0.2, 3, -21]], duration: 9, fov: 54 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Marengo is won at dusk. The bulletin sent to Paris never mentions that the battle was lost at three o\'clock.', hold: 3.5 },

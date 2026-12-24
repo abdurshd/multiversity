@@ -13,7 +13,7 @@ import { chairPieces } from './hallKit';
 /** Half the width of the nave to the face of the arcade, the foot of the vault, and where the apse turns. */
 export const NAVE = { half: 6.2, spring: 21, front: 12, turn: -18.5 };
 const BAY = 5, BAYS = [9.5, 4.5, -.5, -5.5, -10.5, -15.5], PIERS = [12, 7, 2, -3, -8, -13, -18];
-const STONE = '#b7ab94', PALE = '#cbbfa7', DARK = '#958a76', GILT = '#c99d48', CRIMSON = '#86182a';
+const STONE = '#8c8270', PALE = '#a0957f', DARK = '#6d6455', GILT = '#c99d48', CRIMSON = '#86182a';
 /** The platform before the altar. */
 export const DAIS = { y: .85, foot: -8.9, front: -9.9 };
 
@@ -60,7 +60,7 @@ export function buildNave(): Built {
             for (let i = 1; i < 6; i++) m.add(new CylinderGeometry(.706, .706, .025, 26), '#8c816d', [x, .6 + i * .92, z]);
             // the capital with its crockets
             m.add(new CylinderGeometry(1.02, .7, .72, 20), PALE, [x, 6.4, z]); m.box([1.95, .22, 1.95], [x, 6.86, z], PALE); m.add(new TorusGeometry(.72, .07, 6, 24).rotateX(Math.PI / 2), PALE, [x, 6.05, z]);
-            for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; m.add(new SphereGeometry(.13, 7, 6), '#d6caae', [x + Math.cos(a) * .95, 6.6, z + Math.sin(a) * .95], [0, 0, 0], [1, 1.3, 1]); m.add(new SphereGeometry(.09, 6, 5), '#d6caae', [x + Math.cos(a + .26) * .82, 6.32, z + Math.sin(a + .26) * .82], [0, 0, 0], [1, 1.5, 1]); }
+            for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; m.add(new SphereGeometry(.13, 7, 6), '#a89c84', [x + Math.cos(a) * .95, 6.6, z + Math.sin(a) * .95], [0, 0, 0], [1, 1.3, 1]); m.add(new SphereGeometry(.09, 6, 5), '#a89c84', [x + Math.cos(a + .26) * .82, 6.32, z + Math.sin(a + .26) * .82], [0, 0, 0], [1, 1.5, 1]); }
             // three slender shafts run up to the ribs
             for (const [dx, dz, r] of [[.1, 0, .16], [.02, -.27, .1], [.02, .27, .1]] as const) m.add(new CylinderGeometry(r, r, spring - 7, 10), PALE, [s * (half - dx), (spring + 7) / 2, z + dz]);
             for (const y of [11.15, 15.95]) m.box([.42, .22, .84], [s * (half - .12), y, z], PALE);
@@ -74,12 +74,13 @@ export function buildNave(): Built {
         for (const z of BAYS) m.add(band(1.15, .16, 7, .2, 3.6).rotateY(-s * Math.PI / 2), PALE, [s * (half + 5.35), 0, z]);
     }
     // the vault, its cross ribs, diagonals and ridge
-    m.add(new ExtrudeGeometry(new Shape([...pointed(half + .5, spring, 16), ...pointed(half, spring, 16).reverse()]), { depth: long, bevelEnabled: false }), '#c4b89f', [0, 0, turn]);
+    m.add(new ExtrudeGeometry(new Shape([...pointed(half + .5, spring, 16), ...pointed(half, spring, 16).reverse()]), { depth: long, bevelEnabled: false }), '#8f8571', [0, 0, turn]);
     for (const z of [12, 7, 2, -3, -8, -13, -18]) m.add(band(half - .26, .3, spring, .42), PALE, [0, 0, z - .21]);
     for (const z of BAYS) for (const s of [-1, 1]) m.add(rib(Array.from({ length: 13 }, (_, i): Triple => { const u = -1 + i / 6; return [u * (half - .12), over(u * half) - .12, z + s * u * BAY / 2]; })), PALE);
     m.box([.24, .3, long], [0, over(0) - .15, middle], PALE);
     for (const z of BAYS) m.add(new CylinderGeometry(.42, .3, .3, 14), GILT, [0, over(0) - .3, z]);
-    // the wall behind the visitor keeps the sun out
+    // the walls behind the visitor and beyond the choir keep the sun out
+    m.box([26, 16.4, .5], [0, 8.2, turn - 6.4], DARK);
     m.box([26, 34, .6], [0, 17, front + .4], DARK);
     // the apse: five faces, each with a tall light
     for (let i = 0; i < 5; i++) {
@@ -100,7 +101,7 @@ export function buildNave(): Built {
         m.add(rib(Array.from({ length: 9 }, (_, k): Triple => { const q = 1 - k / 8; return [x * q * r, over(q * half) - .1, turn + z * q * r]; }), .14), PALE);
     }
     const arc = pointed(half + .06, spring, 14).slice(0, 15).map(p => new Vector2(Math.max(.01, p.x), p.y)).reverse();
-    m.add(new LatheGeometry(arc, 20, Math.PI / 2, Math.PI), '#bfb39a', [0, 0, turn]);
+    m.add(new LatheGeometry(arc, 20, Math.PI / 2, Math.PI), '#8b816d', [0, 0, turn]);
     return m.done();
 }
 
