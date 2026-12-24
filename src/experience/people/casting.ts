@@ -17,7 +17,7 @@ export const townsfolk: Record<Period, string[]> = {
     petrograd: ['worker', 'headscarf-woman', 'coat-man', 'cap-worker', 'cap-man', 'cloche-woman'],
     interwar: ['coat-man', 'cloche-woman', 'cap-man', 'elder-coat', 'tailored-woman', 'suit-hat', 'coat-woman', 'cap-worker'],
     wartime: ['cap-man', 'tailored-woman', 'suit-hat', 'cloche-woman', 'cap-worker', 'coat-woman', 'coat-man', 'skirt-woman'],
-    korea: ['hanbok-woman', 'hanbok-man', 'korea-man', 'hanbok-woman'],
+    korea: ['hanbok-woman', 'hanbok-man', 'korea-woman', 'hanbok-elder', 'hanbok-woman', 'korea-man'],
     postwar: ['cap-man', 'coat-woman', 'suit-hat', 'tailored-woman', 'blouse-woman', 'coat-man', 'cloche-woman', 'cap-worker'],
     eighties: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-6', 'modern-man-6', 'modern-woman-2', 'modern-man-7', 'modern-woman-7', 'modern-man-8'],
     modern: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-2', 'modern-man-3', 'modern-woman-4', 'modern-man-4', 'modern-woman-3', 'modern-man-7', 'modern-woman-6', 'modern-man-8'],

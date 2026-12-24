@@ -563,13 +563,14 @@ class Person:
     def crossing(self, material, width=.034, z1=None, neck=.06, linen=None, offset=.018):
         """The crossed collar of a robe: it comes round the neck, and the wearer's left side runs over the right one."""
         n, z1 = self.joints['Bip01 Neck'][2], z1 or self.body.waist + .03
+        throat = lambda c: n + .012 - c[:, 2]  # not up along the neck, where its ends would stand out like wings
         line = lambda c, side, end: side * neck + (end - side * neck) * np.clip((n + .02 - c[:, 2]) / (n + .02 - z1), -.2, 1.2)
         lean = lambda side, end: math.cos(math.atan2(end - side * neck, n + .02 - z1))
         for side, end, lift in ((-1, .03, .003), (1, -.05, .006)):  # the wearer's left side is +x and lies on top
             off = lambda c: (c[:, 0] - line(c, side, end)) * lean(side, end) * side  # outwards from the middle of the band
             if linen:
-                self.shell(linen, WORN, offset + lift - .0015, [lambda c: np.where(self.front(c), off(c) + width / 2 + .011, -1), lambda c: width / 2 - .004 - off(c), lambda c: c[:, 2] - z1 + .01])
-            self.shell(material, WORN, offset + lift, [lambda c: np.where(self.front(c), off(c) + width / 2, -1), lambda c: width / 2 - off(c), lambda c: c[:, 2] - z1 + .01])
+                self.shell(linen, WORN, offset + lift - .0015, [lambda c: np.where(self.front(c), off(c) + width / 2 + .011, -1), lambda c: width / 2 - .004 - off(c), lambda c: c[:, 2] - z1 + .01, throat])
+            self.shell(material, WORN, offset + lift, [lambda c: np.where(self.front(c), off(c) + width / 2, -1), lambda c: width / 2 - off(c), lambda c: c[:, 2] - z1 + .01, throat])
         self.shell(material, WORN, offset + .004, [lambda c: width * .8 - self.round_neck(c)[0], lambda c: .45 - self.round_neck(c)[1], lambda c: n + .03 - c[:, 2]])
         self.collar(material, .02, .003, .8)
 
@@ -682,7 +683,9 @@ class Person:
         for t, extra in ((-.35, .012), (0, .006), (.4, .001), (.8, 0), (1, .001), (1.03, -thick * .6), (.7, -thick)):
             h = base + height * t + tilt * (.6 + .4 * t)
             cy, r = self.throat(float(base + height * min(max(t, .0), .9)), a)
-            k = r + clear + thick + extra + flare * max(t, 0)
+            # in front its lower edge goes under the coat; outside it would lie on the chest like a bib
+            front = np.clip(np.cos(a), 0, 1) ** 2
+            k = r + clear + thick + extra * (1 - front) + (-.012 if t < 0 else extra * .35) * front + flare * max(t, 0)
             rows.append(np.stack([np.sin(a) * k, cy - np.cos(a) * k, h], 1))
         w = []
         for i, (t, _) in enumerate(((-.35, 0), (0, 0), (.4, 0), (.8, 0), (1, 0), (1.03, 0), (.7, 0))):
@@ -898,7 +901,7 @@ class Person:
             'whiskers': np.maximum(jaw * S(half + .004, half + .016, x), tash), 'stubble': np.maximum(jaw, tash) * .45,
         }[style] * skin
         s = self.hairline()
-        a = np.clip(m * (1.2 + .4 * s) - .2, 0, .94) * density
+        a = np.clip(m * (1.24 + .3 * s) - .2, 0, .92) * density
         base = rgb(color)
         self.paint('head', a, base * np.clip(1 + .16 * s, .55, 1.5)[..., None])
         if style in ('walrus', 'handlebar'):
@@ -1043,6 +1046,29 @@ class Person:
             a = a * np.clip((tone.mean() - t.mean(2)) / 26, 0, 1)
             t = t * (1 - a[..., None]) + tone * a[..., None]
         self.tex['head', 'color'] = np.clip(t, 0, 255).astype(np.uint8)
+
+    def fit(self, hat, clear=.0035):
+        """Widens a hat wherever the brow or the hair would come through it."""
+        b, turns, tall = self.body, 40, .008
+        used = sorted({v for i, f in enumerate(self.faces) if not self.drop[i] and self.part(i) == 'head' for v in f})
+        c = self.co[used]
+        c = c[c[:, 2] > b.eye + .02]
+        spot = lambda q: (np.floor((np.arctan2(q[:, 0], b.skull_y - q[:, 1]) + math.pi) / (2 * math.pi) * turns).astype(int) % turns, np.clip(((q[:, 2] - b.eye - .02) / tall).astype(int), 0, 23))
+        far = lambda q: np.hypot(q[:, 0], q[:, 1] - b.skull_y)
+        reach = np.zeros((turns, 24))
+        np.maximum.at(reach, spot(c), far(c))
+        reach = np.maximum.reduce([np.roll(np.roll(np.pad(reach, ((0, 0), (1, 1))), i, 0), k, 1)[:, 1:-1] for i in (-1, 0, 1) for k in (-1, 0, 1)])
+        for piece in hat:
+            v = np.array(piece.v)
+            on = (v[:, 2] > b.eye + .024) & (v[:, 2] < b.eye + .115)
+            if not on.any():
+                continue
+            r, need = far(v), reach[spot(v)] + clear + (.0015 if piece.material != 'hat' else 0)
+            grow = on & (r > .045) & (r < need)
+            k = np.where(grow, need / np.maximum(r, 1e-6), 1)
+            v[:, 0] *= k
+            v[:, 1] = b.skull_y + (v[:, 1] - b.skull_y) * k
+            piece.v = [tuple(q) for q in v]
 
     def reshape(self, width=1.0, jaw=1.0, length=1.0):
         b = self.body
@@ -1324,6 +1350,16 @@ def dress(p):
                 brim = m[1] < b.skull_y and math.hypot(m[0] / b.skull[0], (m[1] - b.skull_y) / b.skull[1]) > 1.13 and m[2] > b.eye + .022
                 if c[:, 2].max() > b.eye + s['cap'] or out and m[2] > b.eye + .012 or brim:
                     p.drop[i] = True
+    if s.get('strip'):  # the avatar's own cap, scarf and collar: painted in the lower part of the head's picture, or part of the clothes
+        for i, f in enumerate(p.faces):
+            u, v = p.fuv[i].mean(0) % 1.0000001
+            c = p.co[list(f)].mean(0)
+            if p.part(i) == 'head' and v < .27 and u > .3 or p.part(i) == 'body' and c[2] > neck - .012 and (abs(c[0]) < .16 or c[2] > neck + .02):
+                p.drop[i] = True
+        # what the cap left on the hair beside it
+        t, at = p.tex['head', 'color'].astype(np.float32), p.maps['head'][0]
+        green = (t[..., 0] < t[..., 1] * 1.1 + 4) & (at[..., 2] > p.body.eye + .012)
+        p.paint('head', cv2.GaussianBlur(cv2.dilate(green.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1.5), rgb('#33271e') * np.clip(1 + .2 * p.hairline(4), .5, 1.5)[..., None])
     if s.get('bald'):
         for i in range(len(p.faces)):
             if p.part(i) == 'opacity':
@@ -1478,11 +1514,13 @@ def dress(p):
             open_ = bool(s.get('vest'))
             width = min(max(s.get('vest') or 0, .058), .074)
             if g == 'waistcoat':
-                p.shell('shirt', WORN, .003, up(cuff, .04), sleeve=.014, folds=.002)
+                p.shell('shirt', WORN, .003, up(cuff, .04) + ([lambda c: neck + .004 - c[:, 2]] if s.get('neckline') == 'band' else []), sleeve=.014, folds=.002)
                 half = vee(neck - .19, width * .85, -.012)
                 p.shell('cloth', WORN, .009, up(armholes(slit(lambda z: half(z) + .5 * np.clip(top - .03 - z, 0, 1))), full))
                 p.buttons('gold' if 'gold' in colour else 'dark', [0], 5, neck - .2, top + .02, r=.0065)
-                if s.get('cravat') not in (True, 'bow'):
+                if s.get('neckline') == 'band':  # a summer shirt without a collar, its band open at the throat
+                    p.collar('shirt', .022, .003, .3, thick=.002)
+                elif s.get('cravat') not in (True, 'bow'):
                     p.yoke('shirt', .014, .0, .011, lambda z: .004 + .8 * np.clip(neck + .012 - z, 0, 1), rise=.018, tips=.04)
                 p.cover(cuff)
             else:
@@ -1526,7 +1564,9 @@ def dress(p):
                     p.strip('cloth', [(-.004, .018, z, z) for z in np.linspace(neck + .004, top, 10)], .0025)
                     if s.get('pockets'):
                         p.pockets()
-                if not s.get('stand'):
+                if s.get('neckline') == 'plain':  # no turned-down collar: a narrow band behind the neck
+                    p.collar('cloth', .016 if open_ else .014, .004, .9 if open_ else .25, thick=.002)
+                elif not s.get('stand'):
                     cape = 'trim' if not open_ and 'trim' in colour or uniformed and 'trim' in colour else 'lapel' if 'lapel' in colour else 'cloth'
                     wide = .05 if g == 'greatcoat' else .038
                     p.yoke(cape, wide, .0 if open_ else .012, .022, (lambda z: half(z) - .003) if open_ else (lambda z: .002 + .75 * np.clip(neck - .008 - z, 0, 1)), rise=.02, tips=.0 if open_ else .012)
@@ -1592,7 +1632,10 @@ def dress(p):
     if s.get('beard'):
         p.beard(**s['beard'])
     if s.get('hat'):
-        p.pieces += G.headwear(s['hat'], p.body)
+        hat = G.headwear(s['hat'], p.body)
+        if s['hat'] not in ('bonnet', 'mobcap', 'headwrap', 'platok', 'shawl'):
+            p.fit(hat)
+        p.pieces += hat
     if s.get('glasses'):
         p.pieces.append(G.glasses(p.body, s['glasses'], 'rim' if 'rim' in colour else None))
     if s.get('eyepatch'):

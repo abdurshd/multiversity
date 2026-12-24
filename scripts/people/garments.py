@@ -217,7 +217,7 @@ def lathe(body, material, profile, seg=40, tilt=0.0, squash=1.0, shape=None, dz=
     return grid(Piece(material), rows, w, uvscale=(4, 1.6))
 
 
-def hood(body, material, rings, tilt=90.0, up=.0, arc=None, wave=0.0, seg=36, hold=None):
+def hood(body, material, rings, tilt=90.0, up=.0, arc=None, wave=0.0, seg=36, hold=None, gather=0.0):
     """Caps, bonnets and shawls: rings about an axis that leans back by tilt degrees.
     rings: (way along the axis, half width, reach towards the forehead or crown, reach towards the nape or chin)."""
     t = math.radians(tilt)
@@ -226,7 +226,7 @@ def hood(body, material, rings, tilt=90.0, up=.0, arc=None, wave=0.0, seg=36, ho
     a = np.linspace(-arc, math.pi + arc, seg) if arc is not None else np.linspace(0, 2 * math.pi, seg, endpoint=False)
     rows = []
     for k, (d, rx, top, low) in enumerate(rings):
-        ruffle = 1 + wave * np.cos(a * 17) * (k < 2)
+        ruffle = 1 + wave * np.cos(a * 17) * (k < 2) + gather * (np.cos(a * 21 + .6 * np.sin(a * 3)) + .5 * np.sin(a * 5 + k)) * (2 < k < len(rings) - 2)
         v = np.where(np.sin(a) > 0, top, low) * np.sin(a) * ruffle
         rows.append(c + axis * d + np.outer(np.cos(a) * rx * ruffle, (1, 0, 0)) + np.outer(v, side))
     return grid(Piece(material), rows, [hold or {'Bip01 Head': 1.0}] * (seg * len(rows)), closed=arc is None, uvscale=(3, 1.6))
@@ -430,8 +430,8 @@ def headwear(kind, body):
         P.append(strap(body, 'hat2', .011))
         P.append(knot(body, 'hat2', body.head[2] - .02, body.skull_y - .083, .017, .09))
     elif kind == 'mobcap':  # white linen gathered into a band, with a ruffle round the face
-        P.append(hood(body, 'hat', [(-.062, .099, .104, .13), (-.040, .088, .094, .126), (-.03, .087, .093, .125), (.005, .1, .108, .136), (.045, .103, .11, .132), (.08, .085, .09, .104), (.104, .05, .052, .06), (.112, .001, .001, .001)], 31, .045, wave=.045, seg=68))
-        P.append(hood(body, 'hat2', [(-.046, .0895, .0955, .127), (-.040, .0915, .0975, .129), (-.026, .0915, .0975, .129), (-.021, .0895, .0955, .127)], 31, .045))
+        P.append(hood(body, 'hat', [(-.062, .101, .109, .13), (-.040, .091, .099, .126), (-.03, .09, .098, .124), (-.012, .099, .105, .132), (.012, .104, .106, .14), (.036, .1, .097, .138), (.058, .084, .08, .118), (.075, .054, .052, .08), (.084, .02, .02, .03), (.086, .001, .001, .001)], 31, .045, wave=.05, seg=126, gather=.016))
+        P.append(hood(body, 'hat2', [(-.046, .0925, .1005, .127), (-.040, .0945, .1025, .129), (-.026, .0945, .1025, .129), (-.021, .0925, .1005, .127)], 31, .045))
     elif kind == 'headwrap':  # a bright cloth wound round the hair and knotted over the brow
         P.append(hood(body, 'hat', [(-.045, .086, .092, .128), (-.036, .092, .098, .134), (-.006, .101, .108, .14), (.03, .108, .114, .138), (.07, .1, .104, .118), (.1, .07, .07, .08), (.114, .001, .001, .001)], 31, .045, seg=48))
         P.append(hood(body, 'hat2', [(-.044, .088, .094, .13), (-.034, .097, .103, .138), (-.016, .1, .106, .14), (-.006, .097, .103, .137)], 26, .045))

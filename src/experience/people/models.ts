@@ -14,7 +14,7 @@ import { loadMotions, type ClipName, type Motions, type MotionSet } from './clip
 const WOMEN = new Set(['marie-antoinette', 'josephine', 'c-court-lady', 'linmei', 'chen', 'rossi', 'anna', 'anna-gown', 'whitman', 'maya', 'rosa', 'ada', 'steward', 'tanaka', 'aura', 'envoy', 'captain', 'isaac-family', 'local-covid-hospital', 'witness-london-1940', 'witness-southwick-1944', 'witness-reykjavik-1986',
     'c-timurid-woman', 'c-timurid-woman-b', 'c-hanbok-woman-b', 'c-colonial-woman', 'c-victorian-woman', 'c-coat-woman', 'c-headscarf-woman', 'c-hanbok-woman', 'c-suit-woman', 'c-nurse', 'c-doctor-woman', 'ngozi', 'c-wuhan-nurse', 'c-wuhan-doctor-woman', 'c-wuhan-woman', 'c-wuhan-woman-2', 'c-korea-woman', 'c-lagos-woman', 'c-lagos-woman-2', 'c-future-woman',
     'c-modern-woman-1', 'c-modern-woman-2', 'c-modern-woman-3', 'c-modern-woman-4', 'c-modern-woman-5', 'c-modern-woman-6', 'c-modern-woman-7', 'c-modern-girl', 'c-girl',
-    'c-colonial-woman-2', 'c-colonial-woman-3', 'c-colonial-free-woman', 'c-victorian-woman-2', 'c-victorian-woman-3', 'c-tailored-woman', 'c-skirt-woman', 'c-cloche-woman', 'c-blouse-woman', 'c-winter-woman', 'c-soviet-signals', 'c-seoul-woman', 'c-seoul-woman-2', 'c-seoul-mother']);
+    'c-colonial-woman-2', 'c-colonial-woman-3', 'c-colonial-free-woman', 'c-victorian-woman-2', 'c-victorian-woman-3', 'c-tailored-woman', 'c-skirt-woman', 'c-cloche-woman', 'c-blouse-woman', 'c-winter-woman', 'c-soviet-signals', 'c-seoul-woman', 'c-seoul-woman-2', 'c-seoul-mother', 'c-nurse-b', 'c-coat-woman-b']);
 
 const BEASTS: Record<string, MotionSet> = {
     'c-horse': 'horse', 'c-horse-light': 'horse', 'c-horse-dark': 'horse', 'c-horse-grey': 'horse', 'c-draught': 'horse',
