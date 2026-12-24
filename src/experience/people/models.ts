@@ -64,7 +64,7 @@ function clothRelief() {
     return weave ??= relief(256, (x, y) => {
         const twill = Math.sin((x * 32 + y * 32) * TAU) * .5 + Math.sin(x * 64 * TAU) * .22 + Math.sin(y * 64 * TAU) * .22;
         const folds = Math.sin(x * TAU * 3 + Math.sin(y * TAU) * 1.3) * 1.1 + Math.sin(x * TAU * 2 + y * TAU * 2 + 1) * .7;
-        return twill * .22 + folds * 2.4;
+        return twill * .05 + folds * 2.4;
     }, .75);
 }
 
@@ -74,6 +74,21 @@ function hairRelief() {
         const a = seeded(column), b = seeded(column + 71);
         return a * 1.3 + Math.sin(y * TAU * (1 + Math.floor(b * 3)) + a * TAU) * .5 + Math.sin(x * TAU * 18) * .5;
     }, 1.1);
+}
+
+let tufts: Texture | undefined;
+
+/** Fur, and tightly curled hair: small tufts that point every way. */
+function curlRelief() {
+    return tufts ??= relief(256, (x, y) => {
+        let near = 1;
+        const gx = Math.floor(x * 26), gy = Math.floor(y * 26);
+        for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+            const cell = ((gx + i + 26) % 26) * 31 + (gy + j + 26) % 26;
+            near = Math.min(near, Math.hypot(x * 26 - gx - i - seeded(cell), y * 26 - gy - j - seeded(cell + 977)));
+        }
+        return (1 - near) * 2.2 + seeded(Math.floor(x * 256) * 3 + Math.floor(y * 256) * 7) * .5;
+    }, .9);
 }
 
 let shades: Texture | undefined;
@@ -98,8 +113,8 @@ function hairShades() {
     return shades;
 }
 
-const CLOTH = new Set(['cloth', 'cloth2', 'trim', 'sash', 'hat', 'hat2', 'linen', 'tie', 'pack', 'pack2', 'strap']);
-const HAIR = new Set(['hair', 'beard', 'fur', 'plume']);
+const CLOTH = new Set(['cloth', 'cloth2', 'shirt', 'vest', 'lapel', 'trim', 'sash', 'hat', 'hat2', 'linen', 'tie', 'pack', 'pack2', 'strap']);
+const HAIR = new Set(['hair', 'beard', 'plume']);
 
 function finish(material: MeshStandardMaterial) {
     if (material.userData.finished) return;
@@ -116,9 +131,12 @@ function finish(material: MeshStandardMaterial) {
         if (CLOTH.has(name)) {
             material.normalMap = clothRelief();
             material.normalScale = new Vector2(.5, .5);
+        } else if (name === 'curls' || name === 'fur') {
+            material.normalMap = curlRelief();
+            material.normalScale = new Vector2(1.1, 1.1);
         } else if (HAIR.has(name)) {
             material.normalMap = hairRelief();
-            material.normalScale = new Vector2(1.3, 1.3);
+            material.normalScale = new Vector2(.8, .8);
             if (name === 'hair' || name === 'beard') {
                 material.map = hairShades();
                 material.color.multiplyScalar(1.45);
