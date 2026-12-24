@@ -497,7 +497,7 @@ export function Southwick1944() {
             </mesh>)}
             <Building build={buildSouthwick} at={[0, 0, -46]} lit={.42} clean />
             <pointLight position={[0, 5.6, -24]} color="#ffcf8e" intensity={150} distance={34} />
-            <WeatherPost reduced={reduced}/>
+            <WeatherPost />
                 <Jeep position={[-14, 0, -6]} rotation={.4} />
                 <Jeep position={[16, 0, -8]} rotation={-.6} />
                 <Yard />
