@@ -20,7 +20,7 @@ import {
 import { pavingTexture } from './textures';
 import { Sky, type SkyLook } from '../look/Sky';
 import { useSkyMood } from '../look/skyMood';
-import { SNOWED } from '../look/foliage';
+import { RIME } from '../look/foliage';
 import { Sun } from '../look/Sun';
 import { Land } from '../look/Land';
 import { Breeze, Wood, type Planted } from '../look/Wood';
@@ -1105,7 +1105,7 @@ const riverTrees = (() => {
     return Array.from({ length: 58 }, (_, i): Planted => {
         const z = (random() - 0.5) * 205;
         const x = (i % 3 === 0 ? riverCenter(z) + 18 + random() * 28 : -50 - random() * 53) + Math.sin(z * 0.09) * 8;
-        return { at: [x, 0, z], tall: 5 + random() * 11, species: i % 6 ? 'bare' : 'spruce', leaf: SNOWED[i % 3] };
+        return { at: [x, 0, z], tall: 5 + random() * 11, species: i % 6 ? 'bare' : 'spruce', leaf: RIME[i % 3] };
     });
 })();
 

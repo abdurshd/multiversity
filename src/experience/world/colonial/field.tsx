@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Wood, type Planted } from '../../look/Wood';
 import { useWater } from '../../look/Sea';
-import { SNOWED } from '../../look/foliage';
+import { RIME } from '../../look/foliage';
 import { simRef } from '../../battle/BattleView';
 import type { Vec3 } from '../../types';
 import { Model } from '../Model';
@@ -221,7 +221,7 @@ export function Grove({ at, count, span, snowy = false, seed = 7 }: {
         return Array.from({ length: count }, (_, i): Planted => ({
             at: [(rand() - 0.5) * width, 0, (rand() - 0.5) * depth], tall: 11 + rand() * 9,
             species: snowy ? (rand() < .5 ? 'bare' : 'spruce') : rand() < .7 ? 'oak' : 'linden',
-            leaf: snowy ? SNOWED[i % 3] : undefined,
+            leaf: snowy ? RIME[i % 3] : undefined,
         }));
     }, [count, depth, seed, snowy, width]);
     return <group position={at}><Wood trees={trees} far={count > 60} shadow /></group>;

@@ -8,6 +8,8 @@ export type Species = 'oak' | 'linden' | 'poplar' | 'cypress' | 'pine' | 'spruce
 
 /** Needles under snow. */
 export const SNOWED = ['#a9b9ba', '#c3cfd0', '#879c97'];
+/** Dark needles under rime: a violet tint takes the green out of the needle sheet. */
+export const RIME = ['#aa94c4', '#b8a4cf', '#9783b3'];
 
 function random(seed: number) {
     let a = seed >>> 0;
