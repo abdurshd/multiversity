@@ -212,7 +212,7 @@ function BritishCamp({ general, still }: { general: boolean; still: boolean }) {
     return <group>
         {general && <Portrait officer="montgomery" position={on(0, 73)} facing={.5} gesture={still ? 'rest' : 'papers'} />}
         <group position={on(-1.6, 67.4)} rotation={[0, .16, 0]}><Model build={buildMapTable} scale={M} roughness={.85} metalness={0} grain="none" /></group>
-        <group position={on(-1, 65)}><Model build={sandNet} scale={M} roughness={1} metalness={0} grain="none" both /></group>
+        <group position={on(3.4, 62.4)}><Model build={sandNet} scale={M} roughness={1} metalness={0} grain="none" both /></group>
         <Model build={canvasTent} position={on(24, 58)} rotation={[0, .5, 0]} scale={M} roughness={.95} metalness={0} grain="none" both />
         <Model build={greyTent} position={on(-32, 66)} rotation={[0, 1.1, 0]} scale={M} roughness={.95} metalness={0} grain="none" both />
         <Model build={canvasTent} position={on(44, 70)} rotation={[0, -.4, 0]} scale={M} roughness={.95} metalness={0} grain="none" both />
