@@ -1,6 +1,10 @@
 import { Chairs, Table, type Place } from './Furniture';
 import { Model } from './Model';
-import { buildBankerLamp } from './joinery';
+import { buildBankerLamp, buildDoors } from './joinery';
+import { Bookcase, Chandelier, Drapes, Room, Rug, Sash, type Opening, type RoomLook } from './Rooms';
+import { herringbone, planks, rug } from './floors';
+import { Painting } from './modern/Painting';
+import { Wood, type Planted } from '../look/Wood';
 import { Bench } from './places/Bench';
 import { Odeon } from './places/Odeon';
 import { NewsStand } from './LivingSets';
@@ -18,8 +22,8 @@ import { Facade } from './greatwar';
 import { Batch, Grove, Surface, type Placement } from './greatwar/scenery';
 import { DispatchTable, PeriodFigure } from './greatwar/people';
 import { Motorcar } from './greatwar/sarajevo';
-import { pavingTexture, groundNoise } from './textures';
-import { b, Column, Crowd, InstancedBoxes, Lamps, RoomShell, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
+import { groundNoise, pavingTexture } from './textures';
+import { b, Column, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
 
 const stone = '#d8cbb2';
 const stoneDark = '#b9ab92';
@@ -212,21 +216,33 @@ export function Munich1923() {
 
 // ─── Interiors: the courtroom, the President's study, the Wolf's Lair ─────
 
+const COURT_WINDOWS: Opening[] = [-16, -5.33, 5.33, 16].map(at => ({ at, y: 10.4, w: 4.75, h: 9.2 }));
+const courtLook = (): RoomLook => ({ wall: '#d3c8ae', ceiling: '#e4dcc8', trim: '#4a3224', floor: planks('#6b4c36', 8, 10), polish: .5, panels: 'low', dado: '#573a29' });
+const PARK: Planted[] = [[-30, -52, 20], [-12, -46, 24], [8, -58, 22], [24, -44, 21], [40, -60, 26], [-46, -66, 25], [1, -78, 27]].map(([x, z, tall], i) => ({ at: [x, 0, z], tall, species: i % 2 ? 'oak' : 'linden' }));
+
 function Courtroom() {
+    const look = useMemo(courtLook, []);
     const items = useMemo(() => [
         b(0, 2.2, -12.5, 30, 4.4, 5, '#4a3324'),
         b(0, 3.1, -10, 30, 6.2, 0.5, '#5a3e2b'),
         b(0, 6.3, -10, 30.6, 0.3, 1.2, '#6d4c34'),
         b(-15, 2, -1, 9, 4, 0.4, '#5a3e2b'),
         b(-19.4, 2, 1.5, 0.4, 4, 5, '#5a3e2b'),
-        ...[6, 10, 14].flatMap((z) => [b(-8, 1.6, z, 14, 0.4, 2, '#5c4330'), b(-8, 2.6, z + 1, 14, 2, 0.3, '#5c4330'), b(10, 1.6, z, 14, 0.4, 2, '#5c4330'), b(10, 2.6, z + 1, 14, 2, 0.3, '#5c4330')]),
-        ...windowGrid({ axis: 'z', plane: -16, facing: 1, from: -16, to: 16, cols: 4, rows: 1, y0: 15, rowGap: 0, w: 4.6, h: 9, glass: '#d6dfe2', frame: '#e8e0cf', sill: false }),
+        ...[6, 10, 14].flatMap((z) => [b(-8, 1.6, z, 14, 0.4, 2, '#5c4330'), b(10, 1.6, z, 14, 0.4, 2, '#5c4330'), ...[-8, 10].flatMap((x) => [
+            b(x, 2.5, z + 1, 14, 2, 0.2, '#543a29'), b(x, 3.62, z + 1, 14.4, 0.22, 0.5, '#7a5338'), b(x, 1.5, z + 1.06, 14, 0.24, 0.3, '#6a4731'),
+            ...[-7, -3.5, 0, 3.5, 7].map((d) => b(x + d, 2, z + 1.06, 0.3, 3.4, 0.32, '#6a4731')), b(x - 7.1, 1.9, z + 0.1, 0.3, 3.6, 2.4, '#6a4731'), b(x + 7.1, 1.9, z + 0.1, 0.3, 3.6, 2.4, '#6a4731'),
+        ])]),
     ], []);
     // the middle chair stays empty: the player is the presiding judge
     const judges: Vec3[] = [[-8, 4.4, -12.6], [-4, 4.4, -12.6], [4, 4.4, -12.6], [8, 4.4, -12.6]];
     return (
         <group>
-            <RoomShell width={50} depth={32} height={26} floor="#6d5a46" wall="#c9bea6" trim="#4a3324" floorMap={groundNoise('#8a735b', [8, 8])} />
+            <Room width={50} depth={32} height={26} look={look} back={COURT_WINDOWS} />
+            <Wood trees={PARK} shadow />
+            <Model build={oakDoors} position={[25, .2, 8]} rotation={[0, -Math.PI / 2, 0]} scale={4.2} roughness={.5} metalness={.05} grain="none" />
+            <Model build={oakDoors} position={[-25, .2, 10]} rotation={[0, Math.PI / 2, 0]} scale={4.2} roughness={.5} metalness={.05} grain="none" />
+            <Chandelier at={[-9, 26, 4]} scale={6} />
+            <Chandelier at={[9, 26, 4]} scale={6} />
             <Batch items={items} shadow />
             {judges.map((at, i) => <PeriodFigure key={i} at={at} coat="#1d1e22" pose="seated" facing={0} scale={3} />)}
             <Bench/>
@@ -255,57 +271,51 @@ function ElectionChart() {
     return <InstancedBoxes items={items} />;
 }
 
+const oakDoors = () => buildDoors('#5c3d2a');
+const STUDY_WINDOW: Opening = { at: 0, y: 4.9, w: 8.4, h: 14.4 };
+const studyLook = (): RoomLook => ({ wall: '#3e5b4b', ceiling: '#e2d8c2', trim: '#4e3527', floor: herringbone('#6f4a30'), polish: .32, panels: 'full', dado: '#4b3326' });
 const STUDY: Place[] = [{ at: [0, 0.2, -9.2] }, { at: [-13, 0.2, 3.5], turn: 1.9 }, { at: [13.5, 0.2, 2.5], turn: -1.7 }];
 
 function PresidentStudy() {
-    const shelves = useMemo(() => {
-        const items: Placement[] = [];
-        for (const side of [-1, 1]) {
-            items.push(b(side * 21, 7, -6, 3, 14, 14, '#4b3427'));
-            for (let r = 0; r < 5; r++) for (let i = 0; i < 12; i++) {
-                items.push(b(side * 19.6, 1.6 + r * 2.6, -12 + i * 1.05, 0.8, 1.6 + (i % 3) * 0.3, 0.9, ['#6b2d24', '#2f4a3a', '#7c6a45', '#3b3550'][(i + r) % 4]));
-            }
-        }
-        return items;
-    }, []);
+    const look = useMemo(studyLook, []);
     const desk = useMemo(() => [
         b(-2, 3.72, -3.4, 2.4, 0.08, 1.7, '#ece2cc', [0, 0.2, 0]),
         b(1.4, 3.72, -3, 2.1, 0.08, 1.5, '#e4d7b8', [0, -0.1, 0]),
         b(4.8, 3.95, -5.4, 0.4, 0.6, 0.4, '#2b2a28'),
-        b(0, 0.25, 2, 26, 0.1, 18, '#6e2f2b'),
-        b(0, 0.27, 2, 22, 0.1, 14, '#8a4335'),
     ], []);
     return (
         <group>
-            <RoomShell width={46} depth={30} height={24} floor="#5d4634" wall="#3f5a4c" trim="#4b3427" floorMap={groundNoise('#7a5f45', [6, 6])} />
-            <Batch items={shelves} shadow />
+            <Room width={46} depth={30} height={24} look={look} back={[STUDY_WINDOW]} />
+            <Wood trees={PARK} shadow />
+            <Sash at={[0, STUDY_WINDOW.y, -15]} w={STUDY_WINDOW.w} h={STUDY_WINDOW.h} cols={4} rows={6} frame="#e6dcc4" />
+            <Drapes at={[0, 3.4, -14.7]} w={STUDY_WINDOW.w} h={16.2} cloth="#74302a" />
+            <Bookcase at={[-21.9, .2, -5.6]} turn={Math.PI / 2} w={14} h={15.5} seed={2} />
+            <Bookcase at={[21.9, .2, -5.6]} turn={-Math.PI / 2} w={14} h={15.5} seed={3} />
+            <Rug at={[0, .18, 2]} w={27} d={18} pattern={rug('#7a2f28', '#26333a', '#d2b27c')} />
+            <Model build={oakDoors} position={[-23, .2, 9]} rotation={[0, Math.PI / 2, 0]} scale={4.6} roughness={.45} metalness={.05} grain="none" />
+            <Painting at={[-11.4, 13, -14.7]} size={[6, 6.6]} seed={6} />
+            <Painting at={[11.4, 13, -14.7]} size={[6, 6.6]} seed={11} />
             <Batch items={desk} shadow />
             <Table at={[0, 0.2, -4]} long={13} deep={6.2} high={3.48} legs="drawers" wood="#4f3424" inset="#33473a" scale={4.5} />
             <Chairs style="leather" cloth="#5a2a24" frame="#3a2418" scale={4.4} places={STUDY} />
             <Model build={buildBankerLamp} position={[4.6, 3.7, -4.6]} rotation={[0, Math.PI, 0]} scale={5} roughness={0.35} metalness={0.2} grain="none" />
-            <InstancedBoxes items={[b(0, 13, -14.9, 10, 14, 0.3, '#d8e1e6'), b(0, 13, -14.7, 0.3, 14, 0.2, '#e8dfc8'), b(0, 13, -14.7, 10, 0.3, 0.2, '#e8dfc8'),
-                b(-6.2, 12, -14.6, 2.4, 18, 0.6, '#6b2a26'), b(6.2, 12, -14.6, 2.4, 18, 0.6, '#6b2a26')]} glow={0.08} />
-            <InstancedBoxes items={[b(-11, 13, -14.6, 6, 7.6, 0.4, '#8a6d3b'), b(-11, 13, -14.4, 5, 6.6, 0.1, '#56513f')]} />
             <Flag position={[-15, 0.2, -11]} kind="weimar" height={15} size={1.7} />
             <ElectionChart />
             <directionalLight position={[0, 20, -18]} intensity={1.1} color="#fff0d6" />
             <pointLight position={[4.8, 7, -4]} intensity={18} distance={20} color="#ffd59a" />
-            <hemisphereLight args={['#f2e5cb', '#3a3027', 0.6]} />
+            <pointLight position={[-6, 15, 8]} intensity={150} distance={44} color="#ffe3b8" />
+            <hemisphereLight args={['#f6ead2', '#6a5442', 0.95]} />
         </group>
     );
 }
 
+const HUT_LEFT: Opening[] = [-10, -2, 6].map(at => ({ at, y: 4.6, w: 4.8, h: 6 }));
+const HUT_BACK: Opening[] = [-12, 12].map(at => ({ at, y: 4.6, w: 5.4, h: 6 }));
+const hutLook = (): RoomLook => ({ wall: '#f4ecdc', ceiling: '#c9bda4', trim: '#7b6146', floor: planks('#8a6d4e', 8, 9), polish: .62, boards: planks('#b9a486', 12, 9.6), cornice: false, beams: '#8d7253' });
+const hutChairs: Place[] = [{ at: [-17, .2, -13], turn: .2 }, { at: [17.4, .2, -12.4], turn: -.5 }, { at: [19.6, .2, 2], turn: -1.6 }, { at: [19.6, .2, 6], turn: -1.5 }];
+
 function BriefingHut({ blast }: { blast: 'none' | 'shielded' | 'full' }) {
-    const planks = useMemo(() => {
-        const items: Placement[] = [];
-        for (let y = 0; y < 13; y++) {
-            items.push(b(0, 0.9 + y * 1.6, -15.6, 44, 1.5, 0.5, y % 2 ? '#a68a65' : '#b0936c'));
-        }
-        // window frames on the left and back walls, open to the forest
-        for (const z of [-10, -2, 6]) items.push(b(-21.6, 9, z, 0.6, 7, 5.6, '#7a6248'), b(-21.6, 9, z, 0.8, 6, 4.6, '#cfe3d4'));
-        for (const x of [-12, 12]) items.push(b(x, 10, -15.2, 6, 7, 0.4, '#7a6248'), b(x, 10, -15.0, 5, 6, 0.2, '#cfe3d4'));
-        return items;
-    }, []);
+    const look = useMemo(hutLook, []);
     const table = useMemo(() => {
         const items: Placement[] = [
             b(-6.5, 1.75, -2, 0.7, 3.5, 5.6, '#5b3d25'),
@@ -321,8 +331,11 @@ function BriefingHut({ blast }: { blast: 'none' | 'shielded' | 'full' }) {
     const officers: [number, number, number][] = [[-9, -7, 0], [-4, -7, 0], [0, -7.2, 0], [4, -7, 0], [9, -7, 0], [-12, -2, 1.3], [12, -2, -1.3], [-7, 3, Math.PI], [-1, 3.4, Math.PI]];
     return (
         <group>
-            <RoomShell width={44} depth={32} height={21} floor="#8c7253" wall="#b0936c" ceiling="#9c8361" trim="#6c5539" floorMap={groundNoise('#a08463', [8, 6])} />
-            <Batch items={planks} />
+            <Room width={44} depth={32} height={15.4} look={look} back={HUT_BACK} left={HUT_LEFT} />
+            {HUT_BACK.map(({ at, y, w, h }) => <Sash key={at} at={[at, y, -16]} w={w} h={h} cols={2} rows={3} frame="#7a6248" open />)}
+            {HUT_LEFT.map(({ at, y, w, h }) => <Sash key={at} at={[-22, y, at]} turn={Math.PI / 2} w={w} h={h} cols={2} rows={3} frame="#7a6248" open />)}
+            <Chairs style="plain" cloth="#5b4a36" frame="#7a5a3c" scale={3.2} places={hutChairs} />
+            <Model build={hutDoors} position={[22, .2, 12]} rotation={[0, -Math.PI / 2, 0]} scale={3.3} roughness={.7} metalness={.03} grain="none" />
             <Batch items={table} shadow />
             <Table at={[0, 0, -2]} long={26} deep={7.4} high={3.96} wood="#6e4b2e" scale={4.6} />
             {officers.map(([x, z, f], i) => (
@@ -349,6 +362,8 @@ export function WeimarRoom({ room }: { room: 'court' | 'study' | 'hut' }) {
 }
 
 // ─── Berlin: the Reichstag (1933) and the Bendlerblock (1944) ─────────────
+
+const hutDoors = () => buildDoors('#8a6c4a', '#55524c');
 
 /** `imperial` flies the black-white-red flag the regime brought back in March 1933. */
 function Reichstag({ burning, imperial = false }: { burning: boolean; imperial?: boolean }) {

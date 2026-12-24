@@ -133,3 +133,50 @@ export function buildBankerLamp() {
         piece(pipe(.012, .2, .012, 8), '#ffe7b0', [0, .335, .05], [0, 0, Math.PI / 2]),
     ]);
 }
+
+/** A marble chimneypiece with a grate; faces +z. */
+export function buildFireplace(marble = '#e4dfd2') {
+    const out: BufferGeometry[] = [], vein = shade(marble, -.06), iron = '#24221f';
+    for (const x of [-1, 1]) {
+        out.push(box(marble, [.24, 1.12, .2], [x * .78, .56, .1]), box(vein, [.28, .16, .24], [x * .78, .08, .11]), box(marble, [.29, .1, .25], [x * .78, 1.1, .12]));
+        for (let i = 0; i < 4; i++) out.push(box(vein, [.02, .78, .012], [x * .78 - .06 + i * .04, .58, .205]));
+        out.push(box('#5a4c42', [.16, .82, .06], [x * .58, .41, .03]), piece(turned([[.05, 0], [.05, .03], [.02, .05], [.018, .3], [.045, .34], [.04, .4], [0, .44]], 14), '#b08a42', [x * .4, .06, .3]));
+    }
+    out.push(box(marble, [1.84, .24, .2], [0, 1.2, .1]), box(vein, [.5, .15, .03], [0, 1.2, .21]), box(marble, [2.02, .05, .32], [0, 1.35, .14]), box(marble, [1.94, .04, .27], [0, 1.31, .12]));
+    out.push(box('#171412', [1.02, .86, .03], [0, .43, -.16]), box('#4d4038', [1.04, .1, .22], [0, .86, -.02]), box('#6b6257', [1.9, .05, .56], [0, .025, .36]));
+    for (const x of [-1, 1]) out.push(box('#2a2420', [.03, .84, .34], [x * .5, .42, -.02]));
+    for (let i = 0; i < 9; i++) out.push(piece(pipe(.008, .3, .008, 6), iron, [-.28 + i * .07, .24, .1]));
+    for (const y of [.12, .37]) out.push(box(iron, [.64, .025, .03], [0, y, .1]));
+    for (let i = 0; i < 5; i++) out.push(piece(pipe(.045, .5, .04, 9), i % 2 ? '#4a3527' : '#3a2a20', [(i % 2 - .5) * .08, .16 + i * .05, -.02], [0, i * .5 - 1, Math.PI / 2]));
+    // a clock between two candlesticks
+    out.push(box('#3a2a22', [.3, .06, .13], [0, 1.4, .12]), box('#6a4630', [.22, .26, .1], [0, 1.55, .12]), piece(pipe(.085, .02, .085, 24), '#efe8d4', [0, 1.57, .175], FLAT), piece(new TorusGeometry(.088, .01, 8, 28), '#c9a04f', [0, 1.57, .18]), box('#222', [.006, .06, .004], [0, 1.595, .187]), box('#222', [.045, .006, .004], [.02, 1.57, .187]));
+    for (const x of [-1, 1]) out.push(piece(turned([[.055, 0], [.055, .015], [.02, .035], [.014, .06], [.022, .1], [.012, .14], [.012, .2], [.03, .22], [.012, .225], [.012, .36], [0, .36]], 14), '#c9a04f', [x * .7, 1.375, .13]), piece(pipe(.011, .15, .011, 8), '#f3ecd8', [x * .7, 1.8, .13]));
+    return join(out);
+}
+
+/** A tall panelled double door in its frame; faces +z. */
+export function buildDoors(paint: string, metal = '#c2a050') {
+    const out: BufferGeometry[] = [], deep = shade(paint, -.05);
+    for (const s of [-1, 1]) {
+        out.push(box(paint, [.12, 2.5, .1], [s * .8, 1.25, .05]), box(paint, [.74, 2.4, .05], [s * .372, 1.2, .02]));
+        for (const [y, tall] of [[.42, .56], [1.15, .62], [1.95, .7]]) out.push(box(deep, [.5, tall, .02], [s * .372, y, .046]), box(paint, [.42, tall - .08, .025], [s * .372, y, .052]));
+        out.push(piece(new SphereGeometry(.028, 12, 9), metal, [s * .06, 1.05, .09]), box(metal, [.045, .2, .012], [s * .06, 1.05, .05]));
+    }
+    out.push(box(paint, [1.84, .16, .13], [0, 2.52, .06]), box(paint, [1.98, .06, .2], [0, 2.63, .08]));
+    return join(out);
+}
+
+/** A brass chandelier hanging from y = 0, with six arms. */
+export function buildChandelier(metal = '#b9964c') {
+    const out: BufferGeometry[] = [piece(pipe(.012, .7, .012, 8), metal, [0, -.35, 0]), piece(turned([[0, -1.3], [.03, -1.28], [.05, -1.22], [.02, -1.16], [.09, -1.06], [.12, -.98], [.06, -.88], [.03, -.8], [.05, -.72], [0, -.68]], 20), metal), piece(turned([[0, 0], [.1, -.01], [.09, -.05], [0, -.08]], 18), metal)];
+    for (let i = 0; i < 6; i++) {
+        const a = i / 6 * Math.PI * 2, c = Math.cos(a), d = Math.sin(a), at = (r: number, y: number): Triple => [c * r, y, d * r];
+        out.push(piece(bent([at(.06, -1), at(.2, -1.12), at(.36, -1.08), at(.46, -.94)], .011, 14), metal), piece(turned([[0, 0], [.05, .01], [.055, .03], [.018, .035], [.016, .07]], 14), metal, at(.46, -.94)));
+    }
+    return join(out);
+}
+/** Its glass shades, lit from inside. */
+export const buildShades = () => join(Array.from({ length: 6 }, (_, i) => {
+    const a = i / 6 * Math.PI * 2;
+    return piece(turned([[.03, 0], [.07, .03], [.085, .09], [.07, .15], [.045, .18]], 16), '#fff3d6', [Math.cos(a) * .46, -.87, Math.sin(a) * .46]);
+}));

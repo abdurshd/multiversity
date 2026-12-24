@@ -133,3 +133,30 @@ export function buildAmbulance(stripe = '#c8322a') {
     out.push(piece(new BoxGeometry(1.5, .1, .34), dark, [0, 2.86, .8]));
     return join(out);
 }
+
+/** A fighter of 1917 with two wings, wires and a wooden propeller. */
+export function buildBiplane(cloth: string, badge: 'cross' | 'roundel') {
+    const out: BufferGeometry[] = [], pale = '#c9bd9c', wood = '#8a6a45', dark = '#2a2826';
+    const hull = new LatheGeometry([[0, -4.1], [.12, -4], [.24, -2.9], [.4, -1.2], [.48, .4], [.5, 1.5], [.46, 1.9], [.3, 2.08], [0, 2.12]].map(([r, z]) => new Vector2(r, z)), 14);
+    out.push(twoTone(piece(hull, cloth, [0, 0, 0], AHEAD, [.86, 1, 1.12]), cloth, pale), piece(pipe(.47, .5, .5, 20), '#6e6b62', [0, 0, 1.72], AHEAD, [.9, 1, 1.12]));
+    for (const side of [-1, 1]) {
+        out.push(twoTone(piece(wing([{ at: [0, 1.18, 1.35], chord: 1.55, thick: .1 }, { at: [side * 3.7, 1.24, 1.3], chord: 1.5, thick: .09 }, { at: [side * 4.25, 1.25, 1], chord: 1, thick: .05 }]), cloth), cloth, pale));
+        out.push(twoTone(piece(wing([{ at: [side * .3, -.36, .95], chord: 1.4, thick: .09 }, { at: [side * 3.5, -.24, .9], chord: 1.35, thick: .08 }, { at: [side * 4, -.22, .65], chord: .9, thick: .04 }]), cloth), cloth, pale));
+        out.push(twoTone(piece(wing([{ at: [0, .22, -3], chord: 1.05, thick: .05 }, { at: [side * 1.25, .22, -3.15], chord: .85, thick: .04 }, { at: [side * 1.5, .22, -3.4], chord: .4, thick: .02 }]), cloth), cloth, pale));
+        for (const z of [.95, .05]) {
+            out.push(piece(new BoxGeometry(.045, 1.5, .1), wood, [side * 2.7, .47, z], [0, 0, side * -.03]), piece(new BoxGeometry(.045, .85, .08), wood, [side * .42, .82, z], [0, 0, side * -.25]));
+            for (const s of [-1, 1]) out.push(piece(pipe(.009, 2.75, .009, 4), '#4a4742', [side * 1.55, .47, z], [0, 0, side * s * 1.0]));
+        }
+        out.push(piece(new BoxGeometry(.05, .85, .1), wood, [side * .55, -.72, .95], [.25, 0, side * .32]), piece(new TorusGeometry(.3, .07, 8, 20), '#1c1b1a', [side * .72, -1.1, 1], [0, Math.PI / 2, 0]), piece(pipe(.26, .06, .26, 16), pale, [side * .72, -1.1, 1], ACROSS));
+        for (const [x, y, z, turn] of [[side * 3.2, 1.315, .62, [-Math.PI / 2, 0, 0]], [side * 3, -.345, .3, [Math.PI / 2, 0, 0]], [side * .37, .05, -1.6, [0, side * (Math.PI / 2 + .08), 0]]] as [number, number, number, Triple][]) {
+            const size = Math.abs(x) > 1 ? .52 : .28;
+            if (badge === 'roundel') ['#28406f', '#e3dccb', '#9a3229'].forEach((c, i) => out.push(piece(new CircleGeometry(size * (1 - i * .33), 22), c, [x + (turn[1] ? side * .006 * i : 0), y + (turn[0] ? -Math.sign(turn[0]) * .006 * i : 0), z], turn)));
+            else out.push(piece(new BoxGeometry(size * 1.9, size * .5, .012), '#1b1a19', [x, y, z], turn), piece(new BoxGeometry(size * .5, size * 1.9, .012), '#1b1a19', [x, y, z], turn));
+        }
+        out.push(piece(pipe(.03, .7, .03, 8), dark, [side * .16, .62, 1], AHEAD));
+    }
+    out.push(piece(pipe(.03, 1.44, .03, 6), dark, [0, -1.1, 1], ACROSS), piece(new TorusGeometry(.27, .05, 6, 18), '#4b3524', [0, .5, -.35], [Math.PI / 2, 0, 0]));
+    out.push(piece(new SphereGeometry(.15, 12, 10), '#5a3f2a', [0, .74, -.42]), piece(new CapsuleGeometry(.2, .2, 4, 10), '#4a3a2c', [0, .46, -.42]));
+    out.push(twoTone(piece(wing([{ at: [0, .3, -3.05], chord: 1.1, thick: .05 }, { at: [0, 1, -3.35], chord: .9, thick: .04 }, { at: [0, 1.25, -3.65], chord: .45, thick: .02 }], true), cloth), cloth, cloth));
+    return join(out);
+}

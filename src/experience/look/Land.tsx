@@ -6,7 +6,7 @@ import { SITES } from './places';
 import { blockMesh, facade, SCALE, type Block } from './city';
 import { Wood, type Planted } from './Wood';
 import type { Species } from './foliage';
-import { fractal } from './relief';
+import { soilTexture } from './relief';
 
 const CELLS = 161, SPAN = 16000;
 
@@ -89,32 +89,13 @@ function survey(ground: Ground | null, lift: number, turn: number, clear: number
 }
 
 // ─── Ground ─────────────────────────────────────────────────────────────────
-let soil: THREE.DataTexture | undefined;
-function soilTexture() {
-    if (soil) return soil;
-    const size = 256, a = fractal(size, 6, 5, 23), b = fractal(size, 40, 2, 51), data = new Uint8Array(size * size * 4);
-    for (let i = 0; i < a.length; i++) {
-        const k = 235 * (.72 + a[i] * .34 + b[i] * .16);
-        data.set([Math.min(255, k * 1.02), Math.min(255, k), Math.min(255, k * .96), 255], i * 4);
-    }
-    soil = new THREE.DataTexture(data, size, size);
-    soil.wrapS = soil.wrapT = THREE.RepeatWrapping;
-    soil.colorSpace = THREE.SRGBColorSpace;
-    soil.magFilter = THREE.LinearFilter;
-    soil.minFilter = THREE.LinearMipmapLinearFilter;
-    soil.generateMipmaps = true;
-    soil.anisotropy = 8;
-    soil.needsUpdate = true;
-    return soil;
-}
-
 /** Painted ground colours are livelier than real soil and grass. */
 function earthy(colour: string) {
     const c = new THREE.Color(colour), { h, s, l } = c.getHSL({ h: 0, s: 0, l: 0 });
     return c.setHSL(h, s * .72, l);
 }
 
-function groundMesh(map: ReturnType<typeof survey>, base: string, variant: string, winter: boolean, tint: number, clear: number, known: boolean) {
+function groundMesh(map: ReturnType<typeof survey>, base: string, variant: string, winter: boolean, tint: number, clear: number, known: boolean, sunk: number) {
     const rings = [0];
     for (let r = 14; r < 4200; r += r < clear + 60 ? 14 : Math.max(16, r * .042)) rings.push(r);
     const spokes = 144, count = rings.length * (spokes + 1);
@@ -125,7 +106,7 @@ function groundMesh(map: ReturnType<typeof survey>, base: string, variant: strin
         for (let j = 0; j <= spokes; j++) {
             const n = i * (spokes + 1) + j, angle = j / spokes * Math.PI * 2, x = Math.cos(angle) * r, z = Math.sin(angle) * r;
             at[n * 3] = x;
-            at[n * 3 + 1] = map.height(x, z);
+            at[n * 3 + 1] = r < clear - 5 ? map.height(x, z) - sunk : map.height(x, z);
             at[n * 3 + 2] = z;
             uv[n * 2] = x / 21;
             uv[n * 2 + 1] = z / 21;
@@ -151,15 +132,17 @@ function groundMesh(map: ReturnType<typeof survey>, base: string, variant: strin
 // ─── Together ───────────────────────────────────────────────────────────────
 const COLD = new Set<EnvironmentId>(['chosin-1950', 'winter-march', 'sudeten-1938', 'wolfsschanze-1944']);
 
-export function Land({ environment, base, variant, winter = false, night = false, fine = true }: {
+export function Land({ environment, base, variant, winter = false, night = false, fine = true, sunk = 0 }: {
     environment: EnvironmentId; base: string; variant: string; winter?: boolean; night?: boolean; fine?: boolean;
+    /** Lowers the middle, for a scene that brings its own ground. */
+    sunk?: number;
 }) {
     const site = SITES[environment];
     const { lift = 0, turn = 0, clear = 150, tint = .8, woods = 0, city } = site ?? {};
     const ground = useGround(site?.place);
     const blocks = useBlocks(city ? site?.place : undefined);
     const map = useMemo(() => survey(ground, lift, turn, clear), [ground, lift, turn, clear]);
-    const geometry = useMemo(() => groundMesh(map, base, variant, winter, lift ? tint : 0, clear, !!ground), [map, base, variant, winter, tint, clear, ground, lift]);
+    const geometry = useMemo(() => groundMesh(map, base, variant, winter, lift ? tint : 0, clear, !!ground, sunk), [map, base, variant, winter, tint, clear, ground, lift, sunk]);
     useEffect(() => () => geometry.dispose(), [geometry]);
 
     const outskirts = useMemo(() => {

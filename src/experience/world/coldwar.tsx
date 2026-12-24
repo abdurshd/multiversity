@@ -1,5 +1,10 @@
 import { MushroomCloud } from './coldwar/Blast';
 import { Chairs, Table, type Place } from './Furniture';
+import { Bookcase, Chandelier, Drapes, Room, Rug, Sash, type Opening, type RoomLook } from './Rooms';
+import { herringbone, rug } from './floors';
+import { buildDoors, buildFireplace } from './joinery';
+import { Model } from './Model';
+import { Wood, type Planted } from '../look/Wood';
 import { BriefingFiles } from './places/BriefingFiles';
 import { Apron } from './places/Apron';
 /* Cold War worlds: Berlin (Tempelhof airlift 1948, the autobahn checkpoint, the Wall in 1989),
@@ -22,7 +27,7 @@ import { groundNoise, pavingTexture, softSprite } from './textures';
 import { mulberry32 } from './parts';
 import { townsfolk } from '../people/casting';
 import { Painting } from './modern/Painting';
-import { b, Crowd, InstancedBoxes, Lamps, RoomShell, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
+import { b, Column, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
 import { BriefingBoard, Freighter, MissileLauncher, Palms, Sedan, Skymaster, Submarine, Truck } from './coldwar/props';
 
 const civilians = ['#3d3a36', '#58504a', '#6b5d4c', '#2f3338', '#7a6f5f', '#4a4e44'];
@@ -294,41 +299,65 @@ function ConferenceTable({ cloth }: { cloth?: string }) {
     );
 }
 
+const CABINET_WINDOWS: Opening[] = [-14, 0, 14].map(at => ({ at, y: 2, w: 6, h: 11.4 }));
+const usCabinet = (): RoomLook => ({ wall: '#e8e0cb', ceiling: '#f1ecdf', trim: '#f5f1e6', floor: herringbone('#8a6240'), polish: .34, panels: 'full' });
+const kremlinStudy = (): RoomLook => ({ wall: '#dccf9f', ceiling: '#efe8d3', trim: '#f0e9d6', floor: herringbone('#74492c'), polish: .26, panels: 'full', dado: '#55704f' });
+const GARDEN: Planted[] = [[-34, -58, 17], [-17, -74, 21], [4, -66, 18], [19, -52, 14], [33, -70, 22], [-52, -80, 24], [52, -84, 24], [-3, -96, 25]].map(([x, z, tall], i) => ({ at: [x, 0, z], tall, species: i % 3 ? 'oak' : 'linden', leaf: i % 2 ? '#a8803a' : undefined }));
+
+/** What can be seen from the windows: the colonnade and Rose Garden, or the Kremlin's own wall. */
+function Outlook({ kremlin }: { kremlin: boolean }) {
+    const items = useMemo(() => kremlin ? [
+        b(0, 7, -96, 220, 14, 4, '#8a3f30'), b(0, 14.4, -95.6, 220, .8, 5, '#d9cbb0'),
+        ...Array.from({ length: 44 }, (_, i) => b(-107 + i * 5, 16.4, -96, 2.6, 4, 2.4, '#93463a')),
+    ] : [
+        b(0, .3, -23, 90, .5, 8, '#c9bfae'), b(0, 16.4, -26.4, 90, 2.2, 2, '#efece3'), b(0, 17.6, -23, 90, .6, 9, '#e5e0d4'),
+        ...[-40, -20, 0, 20, 40].flatMap(x => [b(x + x * .3, 1.2, -44, 17, 2.4, 2.2, '#3f5a34'), b(x, .8, -36, 14, 1.6, 1.2, '#4a663b')]),
+    ], [kremlin]);
+    return <>
+        <InstancedBoxes shadow items={items} />
+        {!kremlin && [-35, -21, -7, 7, 21, 35].map(x => <Column key={x} at={[x, .5, -26.4]} height={15} radius={.95} color="#f3f0e8" />)}
+        <Wood trees={GARDEN} shadow />
+    </>;
+}
+
 function CabinetRoom({ kremlin }: { kremlin: boolean }) {
-    const wall = kremlin ? '#d9d0ae' : '#e9e2cf';
-    const windows = useMemo(() => [-14, 0, 14].flatMap((x) => [
-        b(x, 8.6, -17.9, 6, 11, 0.1, kremlin ? '#7d8a98' : '#1d2a44'),
-        b(x, 8.6, -17.75, 6.6, 0.4, 0.3, '#f4f0e6'), b(x, 14.2, -17.75, 6.8, 0.5, 0.3, '#f4f0e6'), b(x, 3, -17.75, 6.8, 0.5, 0.3, '#f4f0e6'),
-        b(x - 3.2, 8.6, -17.75, 0.4, 11.6, 0.3, '#f4f0e6'), b(x + 3.2, 8.6, -17.75, 0.4, 11.6, 0.3, '#f4f0e6'), b(x, 8.6, -17.8, 0.25, 11, 0.2, '#f4f0e6'),
-        b(x - 4.4, 8.6, -17.6, 1.8, 13, 0.5, kremlin ? '#7a2a24' : '#5b6e46'), b(x + 4.4, 8.6, -17.6, 1.8, 13, 0.5, kremlin ? '#7a2a24' : '#5b6e46'),
-    ]), [kremlin]);
+    const look = useMemo(() => kremlin ? kremlinStudy() : usCabinet(), [kremlin]);
     return (
         <group>
-            <RoomShell width={48} depth={36} height={17} floor={kremlin ? '#6a4a32' : '#5d6b52'} wall={wall} ceiling="#efe9dc" trim={kremlin ? '#4e6a4e' : '#f4f0e6'} />
-            <InstancedBoxes clean items={[
-                ...windows,
-                                ...(kremlin ? [b(0, 1.8, -17.8, 48, 3.6, 0.3, '#4e6a4e')] : [b(-22, 4, 8, 3, 8, 6, '#efe9db'), b(-21.2, 2.6, 8, 1.6, 4, 3.6, '#2a211c')]),
-            ]} />
-            <Painting at={[-23.7, 8, 0]} size={[10, 5.6]} turn={Math.PI / 2} seed={3} />
-            <Painting at={[23.7, 8, -4]} size={[8, 5]} turn={-Math.PI / 2} seed={8} />
+            <Room width={48} depth={36} height={17} look={look} back={CABINET_WINDOWS} />
+            <Outlook kremlin={kremlin} />
+            {CABINET_WINDOWS.map(({ at, y, w, h }) => <group key={at}>
+                <Sash at={[at, y, -18]} w={w} h={h} cols={3} rows={kremlin ? 4 : 6} />
+                <Drapes at={[at, y - 1, -17.7]} w={w} h={h + 1} cloth={kremlin ? '#7d2822' : '#4c6b4b'} />
+            </group>)}
+            <Rug at={[0, .18, -1]} w={38} d={22} pattern={kremlin ? rug('#7a2a24', '#2f3b34', '#d6b878') : rug('#4b5f4c', '#c9b582', '#e0d3a8', true)} />
+            <Model build={buildFireplace} position={[-24, .2, 6]} rotation={[0, Math.PI / 2, 0]} scale={4.8} roughness={.4} metalness={.05} grain="none" />
+            <Model build={whiteDoors} position={[24, .2, 8]} rotation={[0, -Math.PI / 2, 0]} scale={4.6} roughness={.5} metalness={.05} grain="none" />
+            <Painting at={[-23.6, 11.6, 6]} size={[7.6, 4.8]} turn={Math.PI / 2} seed={3} />
+            {!kremlin && <Painting at={[23.6, 9.4, -5]} size={[8, 5]} turn={-Math.PI / 2} seed={8} />}
             <ConferenceTable cloth={kremlin ? '#3e6248' : undefined} />
             {kremlin
-                ? <Flag position={[-7, 0, -16.5]} kind="ussr" height={10} size={1.1} />
+                ? <>
+                    <Flag position={[-7, 0, -16]} kind="ussr" height={10} size={1.1} />
+                    <Chandelier at={[0, 17, -3]} scale={4.4} />
+                    <Bookcase at={[23, .2, -9]} turn={-Math.PI / 2} w={9} h={11.5} wood="#5b3a26" seed={5} />
+                </>
                 : <>
-                    <Flag position={[-7, 0, -16.5]} kind="us-1960" height={10} size={1.1} />
+                    <Flag position={[-7, 0, -16]} kind="us-1960" height={10} size={1.1} />
                     <BriefingBoard at={[-14, 0, -12]} heading={0.45} kind="photos" />
-            <BriefingFiles/>
+                    <BriefingFiles />
                     <BriefingBoard at={[14, 0, -12]} heading={-0.45} kind="range" />
                     <PeriodFigure at={[-8, 0, 3]} wardrobe="soldier" coat="#4a5a3a" facing={Math.PI} scale={4.5} pose="seated" />
                     <PeriodFigure at={[-12, 0, 3]} wardrobe="soldier" coat="#2c3a52" facing={Math.PI} scale={4.5} pose="seated" />
                     <PeriodFigure at={[6, 0, 3]} wardrobe="diplomat" coat="#2f3338" facing={Math.PI} scale={4.5} pose="seated" />
                     <PeriodFigure at={[10, 0, -5]} wardrobe="diplomat" coat="#3a3d42" facing={0} scale={4.5} pose="seated" />
                 </>}
-            <pointLight position={[0, 14, -2]} intensity={60} distance={40} color="#ffe2b4" />
-            <hemisphereLight args={['#fff4e2', '#4a3a2c', 0.55]} />
+            <pointLight position={[0, 13, 4]} intensity={90} distance={46} color="#ffe6c0" />
+            <hemisphereLight args={['#fff4e2', '#6a553f', 0.6]} />
         </group>
     );
 }
+const whiteDoors = () => buildDoors('#f1ece0');
 
 export function WhiteHouse1962() {
     const { id } = useStage();

@@ -360,12 +360,12 @@ const ENV: Record<EnvironmentId, EnvDef> = {
     },
     'munich-court-1924': {
         skyTop: '#7d8a96', skyHorizon: '#d4d5d0', fog: '#c2c5c2', sun: '#fff1d8',
-        sunPos: [20, 70, -40], ambient: 0.6, ground: '#6d5a46', groundVar: '#6d5a46',
+        sunPos: [34, 52, -60], ambient: 0.6, ground: '#6b7350', groundVar: '#5f6646',
         disc: { pos: [100, 260, -300], color: '#f2ecdc', size: 14 }, clouds: false,
     },
     'reich-office-1933': {
         skyTop: '#6f7f90', skyHorizon: '#cfd2cf', fog: '#a9aca8', sun: '#fff0d6',
-        sunPos: [10, 60, -50], ambient: 0.6, ground: '#5d4634', groundVar: '#5d4634',
+        sunPos: [-22, 44, -60], ambient: 0.6, ground: '#5f7048', groundVar: '#54633f',
         disc: { pos: [60, 240, -320], color: '#f0ecdf', size: 14 }, clouds: false,
     },
     'wolfsschanze-1944': {
@@ -394,9 +394,9 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         disc: { pos: [-240, 280, 240], color: '#fff6e0', size: 22 }, clouds: true,
     },
     'white-house-1962': {
-        skyTop: '#2a3448', skyHorizon: '#7c8898', fog: '#6a7280', sun: '#ffe6c2',
-        sunPos: [10, 60, -40], ambient: 0.6, ground: '#3a4a3c', groundVar: '#3a4a3c',
-        disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 14 }, clouds: false,
+        skyTop: '#5f8cc0', skyHorizon: '#dfe4e2', fog: '#c9d2d4', sun: '#ffe9c4',
+        sunPos: [-34, 42, -62], ambient: 0.6, ground: '#5d7246', groundVar: '#50643c',
+        disc: { pos: [-200, 260, -300], color: '#fff3d8', size: 14 }, clouds: false,
     },
     'caribbean-1962': {
         skyTop: '#3d7cc4', skyHorizon: '#dbe8ee', fog: '#c2d6e0', sun: '#fff4dc',
@@ -548,13 +548,13 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 from={sunAt}
                 open={!indoors && !space && !NIGHT.has(environment)}
                 shadow={fine}
-                intensity={fighting ? (environment === 'el-alamein' ? 1.65 : 3.6) : onFoot ? (winter ? 2.6 : 3.2) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 1.5 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.9 : 2.7}
+                intensity={fighting ? (environment === 'el-alamein' ? 1.65 : 3.6) : onFoot ? (winter ? 2.6 : 3.2) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 2.5 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.9 : 2.7}
                 colour={fighting ? (environment === 'el-alamein' ? '#a4b9ff' : winter ? '#f3faff' : '#ffe2b2') : env.sun}
             />
-            <hemisphereLight args={[env.skyHorizon, env.ground, indoors || space ? .54 : .3]} />
+            <hemisphereLight args={[env.skyHorizon, indoors ? '#7d6a55' : env.ground, indoors || space ? .54 : .3]} />
             {environment === 'springfield' && <pointLight position={[-10, 7, 9]} color="#ffbd6a" intensity={140} distance={24} />}
             <directionalLight position={[-env.sunPos[0], 38, -env.sunPos[2]]} color="#c0ddff" intensity={env.ambient * (indoors || space ? .54 : .3)} />
-            {!space && <Land environment={environment} base={env.ground} variant={env.groundVar} winter={winter} night={NIGHT.has(environment)} fine={fine} />}
+            {!space && <Land environment={environment} base={env.ground} variant={env.groundVar} winter={winter} night={NIGHT.has(environment)} fine={fine} sunk={environment === 'western-front' && !fighting ? 6 : 0} />}
             <SceneMeadow environment={environment} fine={fine} />
             {environment === 'senate-1825' || environment === 'senate-1825-dusk' ? (
                 <SenateSquare1825 dusk={environment === 'senate-1825-dusk'} />
