@@ -510,6 +510,7 @@ function WhiteHouse({ position, rotation = 0, flag = 'us' }: { position: [number
 export function Washington1861({ year = 1861 }: { year?: 1861 | 1917 }) {
     const id = useLincolnScene();
     const modern = year === 1917;
+    const indoors = useExperience(s => modern && s.beatId === 'america-enters' && s.narrationIndex === 1);
     const usFlag: FlagKind = modern ? 'us-1917' : 'us';
     if (!modern && whiteHouseScenes.has(id)) {
         return <group>
@@ -523,7 +524,7 @@ export function Washington1861({ year = 1861 }: { year?: 1861 | 1917 }) {
         {id === 'peaceful-abolition' && <LincolnEndingCamera position={[11, 7, -32]} target={[0, 4.6, -49]} />}
     </group>;
     return (
-        <group>
+        <group visible={!indoors}>
             {/* Pennsylvania Avenue, mud and cobbles */}
             {modern ? <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 20]} receiveShadow>
                 <planeGeometry args={[24, 200]} />
@@ -564,7 +565,7 @@ export function Washington1861({ year = 1861 }: { year?: 1861 | 1917 }) {
                 <Flag key={`${x}${z}`} position={[x, 0, z]} kind={usFlag} height={9} />
             ))}
             <FrameHouses seed={81} count={34} inner={110} outer={190} />
-            <Citizens count={60} radius={30} seed={82} style="colonial" />
+            {!modern && <Citizens count={60} radius={30} seed={82} style="colonial" />}
             <Trees count={60} innerRadius={70} outerRadius={180} seed={83} />
         </group>
     );

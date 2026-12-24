@@ -47,6 +47,7 @@ function compileShots(shots: CameraShot[], baseFov: number): CompiledShot[] {
 const interiorBeats = new Set([
     'council-choice', 'heir-choice', 'otrar-choice', 'declaration-choice', 'convention-choice', 'london-talks',
     'kings-trial', 'brumaire-choice', 'emancipation-choice', 'cabinet-1940', 'munich-choice', 'nuke-choice',
+    'crisis-choice', 'zimmermann-choice', 'armistice-choice', 'battle-of-britain',
 ]);
 const interiorEnvironments = new Set([
     'assembly-1825', 'smolny-1917', 'union-hall-1991', 'versailles', 'compiegne', 'southwick-1944', 'fords-theatre',

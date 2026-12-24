@@ -385,8 +385,8 @@ export const worldWar1Script: ExperienceScript = {
             next: 'explore-berlin',
             shots: [
                 { path: [[8, 14, 8], [7, 11, -14]], lookPath: [[0, 15, -69], [0, 14, -67]], fov: 53, duration: 7 },
-                { path: [[6.8, 5.2, -44], [5.2, 4.5, -47]], lookPath: [[0.9, 2.2, -57]], fov: 53, duration: 8 },
-                { path: [[4.4, 4.2, -49], [3.8, 4, -50]], lookPath: [[-0.1, 2.25, -57.65]], fov: 50, duration: 7 },
+                { path: [[11.6, 7.6, 14.4], [8.6, 6.8, 11.2]], lookPath: [[-1, 4.4, -6]], fov: 52, duration: 8 },
+                { path: [[2.6, 5.4, 5.6], [2, 5.3, 4.4]], lookPath: [[0, 4.6, -4.6]], fov: 44, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Berlin, 5 July 1914. An Austrian diplomat, Count Hoyos, has brought a letter from his emperor asking whether Germany will stand by Austria if it punishes Serbia.', hold: 4 },
@@ -448,7 +448,7 @@ export const worldWar1Script: ExperienceScript = {
                 {
                     id: 'decide',
                     position: [0.9, 7, -56],
-                    closeUp: focus([7, 6, -43], [0, 2.7, -57]),
+                    closeUp: focus([5.6, 4.6, -46], [-0.4, 2.6, -57]),
                     label: 'The Kaiser',
                     icon: '👑',
                     title: 'The Answer',
@@ -465,7 +465,7 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'berlin-1914',
             title: 'The July Crisis · 1914',
             prompt: 'Back Austria or press for talks? Serbia has accepted almost every demand in Austria’s ultimatum.',
-            camera: { position: [6.6, 5.2, -45.3], target: [0.55, 1.6, -57] },
+            camera: { position: [5, 7.4, 12.6], target: [0.4, 0.2, -4] },
             options: [
                 {
                     id: 'blank-cheque', historical: true,
@@ -494,9 +494,9 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'berlin-1914',
             next: 'ending',
             shots: [
-                { path: [[3.8, 3.95, -44], [3.2, 3.75, -46.1]], lookPath: [[0, 2.29, -55]], fov: 45, duration: 7 },
-                { path: [[3.2, 3.75, -46.1], [2.7, 3.65, -47.25]], lookPath: [[0, 2.1, -55]], fov: 45, duration: 7 },
-                { path: [[2.7, 3.65, -47.25], [1.35, 3.6, -47.95]], lookPath: [[-1.27, 2.1, -55.7]], fov: 46, duration: 7 },
+                { path: [[11.8, 8.6, 17.4], [8.2, 8, 15.4]], lookPath: [[0, 5.2, -4]], fov: 56, duration: 7 },
+                { path: [[-8.6, 5.8, 9.4], [-6.4, 5.4, 8.4]], lookPath: [[1.6, 3.6, -2.6]], fov: 50, duration: 7 },
+                { path: [[3.4, 5.6, 9.8], [2.4, 5.4, 8.4]], lookPath: [[0.2, 4.6, 1]], fov: 44, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Austrian troops cross the Danube and stop in Belgrade. The Tsar cancels Russia\'s mobilisation. In London, the Foreign Secretary calls a conference of the great powers.', hold: 4 },
@@ -512,8 +512,8 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'marne-1914',
             next: 'explore-marne',
             shots: [
-                { path: [[13, 8, 82], [9, 7, 76]], lookPath: [[0, 2.4, 61]], fov: 55, duration: 7 },
-                { path: [[17, 8, 47], [13, 8, 35]], lookPath: [[-1, 3.5, 22]], fov: 56, duration: 7 },
+                { path: [[8.6, 6.2, 75], [6, 5.2, 71]], lookPath: [[-1, 2, 58]], fov: 52, duration: 7 },
+                { path: [[16.5, 6.6, -9], [14.6, 6, -1]], lookPath: [[-1, 2.4, 16], [-1, 2.4, 22]], fov: 54, duration: 7 },
                 { path: [[16, 14, -63], [9, 14, -71]], lookPath: [[-26, 14, -150], [-35, 15, -155]], fov: 56, duration: 7 },
             ],
             narration: [
@@ -593,7 +593,7 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'marne-1914',
             title: 'The Marne · September 1914',
             prompt: 'Which way around Paris? Kluck wants to pursue the French east of the city. Schlieffen’s plan swings west.',
-            camera: { position: [6.7, 8.7, 77], target: [0, 0.8, 61] },
+            camera: { position: [6.7, 7.6, 75], target: [0, 1.2, 59.6] },
             options: [
                 {
                     id: 'wheel', historical: true,
@@ -722,7 +722,7 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'berlin-1914',
             title: 'Berlin · January 1917',
             prompt: 'Send the coded telegram? Zimmermann wants Mexico to attack the United States if it enters the war.',
-            camera: { position: [10.2, 5.8, -42.9], target: [4.2, 1.4, -53.8] },
+            camera: { position: [4, 7.4, 12.6], target: [1.8, 0.2, -4] },
             options: [
                 {
                     id: 'send', historical: true,
@@ -767,12 +767,11 @@ export const worldWar1Script: ExperienceScript = {
             id: 'america-enters',
             environment: 'washington-1917',
             next: 'kaiserschlacht-battle',
-            cast: [{ id: 'wilson', position: [0, 0, -44], facing: 0.17, pose: 'idle' }],
             shots: [
-                { path: [[8, 24, 50], [7, 20, 31]], lookPath: [[0, 25, -76]], fov: 58, duration: 7 },
-                { path: [[5, 10, -17], [3, 9, -21]], lookPath: [[0, 5.6, -44]], fov: 55, duration: 8 },
-                { path: [[8, 18, 15], [7, 15, 3]], lookPath: [[0, 14, -61], [0, 12, -56]], fov: 58, duration: 7 },
-                { path: [[7, 22, 35], [3, 22, 42]], lookPath: [[0, 20, -67]], fov: 56, duration: 7 },
+                { path: [[7, 11, 42], [5.4, 8.6, 25]], lookPath: [[0, 13, -70]], fov: 58, duration: 7 },
+                { path: [[8.4, 9.6, 14.5], [6.2, 8.6, 9]], lookPath: [[0, 6.4, -10]], fov: 50, duration: 8 },
+                { path: [[5, 5.2, -26], [3.4, 4.6, -30]], lookPath: [[0, 5.4, -44], [0, 4, -44]], fov: 52, duration: 7 },
+                { path: [[-7, 13, 4], [-5, 15, 20]], lookPath: [[0, 13, -67]], fov: 56, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'British codebreakers in Room 40 read the telegram and pass it to the Americans. It is printed in every newspaper on 1 March 1917. German submarines are already sinking American ships.', hold: 4 },
@@ -824,7 +823,7 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'berlin-1914',
             title: 'November 1918',
             prompt: 'Abdicate or fight on? Your generals say the army won’t obey. Marshal Foch is waiting with the Allied terms.',
-            camera: { position: [2.4, 5.7, -46], target: [-3, 1.6, -58.2] },
+            camera: { position: [-4, 7.4, 12.6], target: [0.4, 0.2, -4] },
             options: [
                 {
                     id: 'accept', historical: true,
@@ -870,8 +869,8 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'berlin-1914',
             next: 'ending',
             shots: [
-                { path: [[8, 14, -18], [7, 10, -32]], lookPath: [[0, 14, -65], [0, 11, -65]], fov: 56, duration: 8 },
-                { path: [[6, 8, -35], [4, 7, -40]], lookPath: [[0, 5, -55]], fov: 55, duration: 8 },
+                { path: [[.6, 9.6, 2], [1.4, 7.4, -14]], lookPath: [[-1, 7.4, -62], [-1, 7, -62]], fov: 56, duration: 8 },
+                { path: [[7.6, 4.4, -45], [5.4, 4, -46.4]], lookPath: [[-1, 2.6, -57.4]], fov: 50, duration: 8 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The war goes on into 1919. The Allies cross the Rhine with thousands of tanks and a million Americans, and German cities are bombed from the air for the first time on a large scale.', hold: 4 },

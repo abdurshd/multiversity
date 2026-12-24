@@ -61,6 +61,7 @@ const greatwar = () => import('./greatwar');
 const Berlin1914 = lazy(() => greatwar().then(m => ({ default: m.Berlin1914 })));
 const Compiegne = lazy(() => greatwar().then(m => ({ default: m.Compiegne })));
 const Marne1914 = lazy(() => greatwar().then(m => ({ default: m.Marne1914 })));
+const WashingtonGoesToWar = lazy(() => greatwar().then(m => ({ default: m.WashingtonGoesToWar })));
 const Sarajevo1914 = lazy(() => greatwar().then(m => ({ default: m.Sarajevo1914 })));
 const WesternFront = lazy(() => greatwar().then(m => ({ default: m.WesternFront })));
 
@@ -559,8 +560,8 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 from={sunAt}
                 open={!indoors && !space && !NIGHT.has(environment)}
                 shadow={fine}
-                intensity={fighting ? (environment === 'el-alamein' ? 1.65 : 3.6) : onFoot ? (winter ? 2.6 : 3.2) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 2.5 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.9 : 2.7}
-                colour={fighting ? (environment === 'el-alamein' ? '#a4b9ff' : winter ? '#f3faff' : '#ffe2b2') : env.sun}
+                intensity={fighting ? (environment === 'el-alamein' ? 3.1 : 3.6) : onFoot ? (winter ? 2.6 : 3.2) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 2.5 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.9 : 2.7}
+                colour={fighting ? (environment === 'el-alamein' ? '#d9dcf0' : winter ? '#f3faff' : '#ffe2b2') : env.sun}
             />
             <hemisphereLight args={[env.skyHorizon, indoors ? '#7d6a55' : env.ground, indoors || space ? .54 : .3]} />
             {environment === 'springfield' && <pointLight position={[-10, 7, 9]} color="#ffbd6a" intensity={140} distance={24} />}
@@ -622,7 +623,7 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
             ) : environment === 'compiegne' ? (
                 <Compiegne />
             ) : environment === 'washington-1917' ? (
-                <Washington1861 year={1917} />
+                <><Washington1861 year={1917} /><WashingtonGoesToWar /></>
             ) : environment === 'london-1940' ? (
                 <London1940 visiting={visiting} />
             ) : environment === 'sudeten-1938' ? (

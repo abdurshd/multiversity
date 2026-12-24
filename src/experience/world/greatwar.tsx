@@ -104,6 +104,7 @@ export { SarajevoStreet as Sarajevo1914 } from './greatwar/sarajevo';
 export { BerlinSet as Berlin1914 } from './greatwar/berlin';
 
 export { MarneSet as Marne1914 } from './greatwar/marne';
+export { WashingtonGoesToWar } from './greatwar/washington';
 
 export { FrontSet as WesternFront } from './greatwar/front';
 

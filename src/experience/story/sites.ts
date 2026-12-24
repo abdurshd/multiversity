@@ -58,6 +58,8 @@ const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
     'dday-choice':{at:[-2,.1,-4.6],turn:.15,scale:1},'dday-choice-b':{at:[-2,.1,-4.6],turn:.15,scale:1},
     mandate:{at:[-5.4,.2,-11.5],turn:0,scale:.8},'plural-rights':{at:[-5,.2,-1.6],turn:.22,scale:.8},'party-rights':{at:[7.4,.2,-14.5],turn:0,scale:.7},'election-rights':{at:[-5,.2,-1.6],turn:.22,scale:.8},
     logistics:{at:[-4,.05,4],turn:.2,scale:.8},distribution:{at:[-4,.05,4],turn:.2,scale:.8},settlement:{at:[4.6,.05,4],turn:-.2,scale:.8},safety:{at:[4.6,.05,4],turn:-.2,scale:.8},
+    'crisis-choice':{at:[8.6,.2,4.4],turn:.3,scale:.8},'zimmermann-choice':{at:[7.6,.2,4.6],turn:.2,scale:.8},'armistice-choice':{at:[7,.2,4.8],turn:.2,scale:.8},
+    'cabinet-1940':{at:[6.4,.2,7],turn:.2,scale:.8},'battle-of-britain':{at:[5.4,.2,7],turn:.2,scale:.8},
     'door-choice':{at:[1.7,.05,7.4],turn:0,scale:1.5},
     'fords-choice':{at:[-1.6,.2,.6],turn:0,scale:.5},
 };
@@ -67,7 +69,7 @@ const afloat=new Set(['incheon-choice','sumter-choice']);
 
 /** The witness comes to where the decision is made. Away from their own street, they stand where that scene's camera looks. */
 export function meeting(site:Site,beat:Beat|null|undefined):{ground:Site;away:boolean}{
-    if(beat?.kind!=='choice' || site.trade==='scribe' || beat.environment===site.world || afloat.has(beat.id))return {ground:site,away:false};
+    if(beat?.kind!=='choice' || site.trade==='scribe' || beat.environment===site.world && !spots[beat.id] || afloat.has(beat.id))return {ground:site,away:false};
     const by=spots[beat.id];
     const {position:[x,,z],target:[u,,v]}=beat.camera;
     const dx=u-x, dz=v-z, reach=Math.hypot(dx,dz);

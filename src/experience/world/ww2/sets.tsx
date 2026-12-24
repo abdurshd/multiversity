@@ -44,7 +44,7 @@ export function PlanningRoom({ dark = false, naval = false, radar = false, subdu
     dark?: boolean; naval?: boolean; radar?: boolean; subdued?: boolean; region?: 'channel' | 'bohemia';
 }) {
     const look = useMemo<RoomLook>(() => radar
-        ? { wall: '#5d6a62', ceiling: '#59605b', trim: '#46514b', floor: planks('#4d4438', 12, 10), polish: .7, panels: 'none', dado: '#3f4b45', cornice: false, beams: '#4d5450' }
+        ? { wall: '#84938a', ceiling: '#8b918b', trim: '#5d6a62', floor: planks('#4d4438', 12, 10), polish: .7, panels: 'none', dado: '#55635b', cornice: false, beams: '#6a726c' }
         : naval ? { wall: '#7d8a83', ceiling: '#d9d3c4', trim: '#d8d2c2', floor: planks('#6b4a33', 9, 11), polish: .45, panels: 'low', dado: '#67756f' }
             : { wall: '#7a6a52', ceiling: '#d2c8b2', trim: '#6b4d35', floor: planks('#5e4230', 9, 11), polish: .5, panels: 'low', dado: '#5a402d' }, [naval, radar]);
     const plot = useMemo<Detail[]>(() => {
@@ -81,8 +81,9 @@ export function PlanningRoom({ dark = false, naval = false, radar = false, subdu
             <Model build={tokens} position={[0, 2.82, 0]} roughness={.45} metalness={.35} grain="none" />
             <DeskLamp position={[-4.55, 2.68, -1.9]} />
             <DeskLamp position={[4.6, 2.68, -1.95]} />
-            <pointLight position={[0, 8.4, 2]} intensity={dark ? 95 : 150} color="#ffcf92" decay={2} distance={40} />
-            <pointLight position={[0, 9.6, -11.6]} intensity={dark ? 60 : 85} color="#ffe2b4" decay={2} distance={18} />
+            <pointLight position={[0, 8.4, 2]} intensity={dark ? 210 : 300} color="#ffcf92" decay={2} distance={40} />
+            <pointLight position={[0, 9.6, -11.6]} intensity={dark ? 130 : 170} color="#ffe2b4" decay={2} distance={22} />
+            <pointLight position={[-9, 9.4, 11]} intensity={dark ? 110 : 170} color="#ffdcae" decay={2} distance={32} />
         </group>
     );
 }

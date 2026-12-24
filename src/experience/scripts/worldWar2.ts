@@ -652,7 +652,7 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'london-1940',
             title: 'The War Cabinet · 28 May 1940',
             prompt: 'The Foreign Secretary, Lord Halifax, wants to ask Mussolini to find out what peace terms Hitler would offer. Most of the army is trapped on the beaches of Dunkirk. Churchill must answer him.',
-            camera: { position: [4, 5.6, 12], target: [0, 3.2, -4] },
+            camera: { position: [4, 7.4, 12.4], target: [0.4, 0.6, -4] },
             options: [
                 {
                     id: 'negotiate',
@@ -694,7 +694,7 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'london-1940',
             title: 'The Battle of Britain · August 1940',
             prompt: 'The Luftwaffe is bombing the RAF\'s airfields and radar stations every day to clear the sky for an invasion. Fighter Command is losing pilots faster than it can train them.',
-            camera: { position: [3, 5.2, 12.4], target: [0, 4.3, -8] },
+            camera: { position: [3, 7.8, 12.4], target: [0, 2.2, -8] },
             options: [
                 {
                     id: 'radar-defense',
