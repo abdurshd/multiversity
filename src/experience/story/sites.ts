@@ -64,7 +64,7 @@ const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
     'night-choice':{at:[4.2,.05,-9.4],turn:.1,scale:.72},'morning-choice':{at:[-6,.05,33],turn:0,scale:.8},
     'door-choice':{at:[1.7,.05,7.4],turn:0,scale:1.5},
     'fords-choice':{at:[-1.6,.2,.6],turn:0,scale:.5},
-    'note-choice':{at:[-4,.2,4.2],turn:.1,scale:.85},'dusk-choice':{at:[-3.4,.23,12.6],turn:.1,scale:.62},
+    'note-choice':{at:[-4,.2,4.2],turn:.1,scale:.85},negotiation:{at:[-4,.2,4.2],turn:.1,scale:.85},'dusk-choice':{at:[-3.4,.23,12.6],turn:.1,scale:.62},
 };
 
 /** Decisions taken at sea, where there is nowhere to stand, before the Tsar and in Siberia, where Pavel never went. */

@@ -100,8 +100,8 @@ function buildSledge() {
 /** A stack of split logs, a well with its beam, benches by the wall for the lesson. */
 function buildYard() {
     const out: Bits = [];
-    for (let row = 0; row < 5; row++) for (let i = 0; i < 13 - row; i++) out.push(piece(pipe(.13, .9, .13, 7), LOGS[(i + row) % 4], [-9.6 + (i + row / 2) * .27, .14 + row * .23, 4.4], [Math.PI / 2, 0, 0]), piece(pipe(.115, .02, .115, 7), '#c79f72', [-9.6 + (i + row / 2) * .27, .14 + row * .23, 4.86], [Math.PI / 2, 0, 0]));
-    out.push(piece(new BoxGeometry(3.1, .2, 1), SNOW, [-7.95, 1.36, 4.4]));
+    for (let row = 0; row < 5; row++) for (let i = 0; i < 13 - row; i++) out.push(piece(pipe(.13, .9, .13, 7), LOGS[(i + row) % 4], [-9.6 + (i + row / 2) * .27, .14 + row * .23, 1.2], [Math.PI / 2, 0, 0]), piece(pipe(.115, .02, .115, 7), '#c79f72', [-9.6 + (i + row / 2) * .27, .14 + row * .23, 1.66], [Math.PI / 2, 0, 0]));
+    out.push(piece(new BoxGeometry(3.1, .2, 1), SNOW, [-7.95, 1.36, 1.2]));
     for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { log(out, 1.4, .09, [-3.4, .1 + i * .17, 5.8 + s * .6], 'x', i); log(out, 1.4, .09, [-3.4 + s * .6, .18 + i * .17, 5.8], 'z', i + 1); }
     out.push(piece(pipe(.11, 3.2, .1, 8), LOGS[0], [-5, 1.6, 5.8]), piece(pipe(.07, 5.2, .05, 8), LOGS[1], [-4.2, 3.3, 5.8], [0, 0, -1.25]), piece(pipe(.012, 2.2, .012, 5), '#8d7a5c', [-1.8, 3, 5.8]), piece(pipe(.16, .3, .19, 12), '#6a4e38', [-1.8, 1.8, 5.8]));
     for (const z of [1.1, 2.3]) out.push(piece(new BoxGeometry(2.6, .08, .32), '#8a6746', [4, .46, z]), piece(new BoxGeometry(.1, .44, .28), LOGS[0], [3, .22, z]), piece(new BoxGeometry(.1, .44, .28), LOGS[0], [5, .22, z]));
