@@ -8,7 +8,7 @@ import { Many, type Spot } from '../helix/Many';
 import { GlowBoxes, Sign } from '../helix';
 import { Model } from '../Model';
 import { b, InstancedBoxes, RoomShell, useStage } from '../modern/kit';
-import { buildColdPallet, buildDock, buildFiller, buildForklift, buildFreezer, buildGantry, buildNeedles, buildReactor, buildVialCap, buildVialGlass } from './plant';
+import { buildColdPallet, buildDock, buildFiller, buildForklift, buildFreezer, buildGantry, buildNeedles, buildReactor, buildVialCap, buildVialGlass } from './fillingLine';
 
 /** Scene units in a metre: the size of the cast here. */
 const M = 4.56, u = (v: number) => v / M;

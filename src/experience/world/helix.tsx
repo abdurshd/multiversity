@@ -1,4 +1,8 @@
-import { Quarter, type Plot } from '../look/Quarter';
+import { Building } from './Building';
+import { buildBench, buildCampTent, buildClinic, buildParliament } from './helix/capital';
+import { Many, type Spot } from './helix/Many';
+import { Towers } from './helix/Towers';
+import { Model } from './Model';
 import { Lattice } from './places/Lattice';
 /* AI Revolution worlds: the Helix Labs campus before dawn, Juno's control room, the capital
    three years later and the Northgate data centre. Every place and person here is invented. */
@@ -11,7 +15,7 @@ import type { Vec3 } from '../types';
 import { Fire, mulberry32 } from './parts';
 import { pavingTexture } from './textures';
 import type { Placement } from './greatwar/scenery';
-import { b, Column, Crowd, InstancedBoxes, Lamps, SmokeColumn, useStage, type CrowdSpot } from './modern/kit';
+import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, useStage, type CrowdSpot } from './modern/kit';
 import { Sedan, Truck } from './coldwar/props';
 
 export const TODAY_PEOPLE = ['#3d5a80', '#8a4b3a', '#4f6d4a', '#c9a24a', '#5a5f6b', '#a3566b', '#d8d2c4', '#2f3b4a'];
@@ -151,32 +155,12 @@ export function CityTrees({ spots, night = false }: { spots: [number, number][];
     );
 }
 
-/** Protest signs held above a crowd. */
+/** Protest signs held above a crowd, each cut and tilted by hand. */
 function Placards({ spots, board, text, ink = '#1c1d20' }: { spots: [number, number][]; board: string; text: string; ink?: string }) {
-    return (
-        <group>
-            <InstancedBoxes items={spots.flatMap(([x, z]) => [b(x, 6.2, z, 0.16, 5.4, 0.16, '#8a7350'), b(x, 9.6, z - 0.06, 4.4, 2.3, 0.1, board)])} />
-            {spots.map(([x, z], i) => <Sign key={i} lit={false} text={text} at={[x, 9.6, z + 0.02]} width={4.2} height={1.5} color={ink} font={'bold 150px Arial, sans-serif'} />)}
-        </group>
-    );
-}
-
-/** Towers of a modern skyline, with lit or dead windows. */
-function Skyline({ spots, lit, tone, seed }: { spots: [number, number, number, number][]; lit: boolean; tone: string; seed: number }) {
-    const { plots, roofs } = useMemo(() => {
-        const random = mulberry32(seed), plots: Plot[] = [], roofs: Placement[] = [];
-        for (const [x, z, w, h] of spots) {
-            const turn = (random() - .5) * .16, step = random() > .4;
-            plots.push({ x, z, wide: w, deep: w, high: step ? h * .72 : h, turn });
-            if (step) plots.push({ x: x + (random() - .5) * 2, z, wide: w * .72, deep: w * .72, high: h * 1.08, turn });
-            roofs.push(b(x, h * (step ? 1.08 : 1) + 1.4, z, w * .34, 2.8, w * .34, tone, [0, turn, 0]), b(x + w * .1, h * 1.08 + 5, z, .3, 8, .3, '#8f999f'));
-        }
-        return { plots, roofs };
-    }, [spots, tone, seed]);
-    return <group>
-        <Quarter plots={plots} style="tower" lamps={lit ? .5 : .04} />
-        <InstancedBoxes shadow metal={.3} items={roofs} />
-    </group>;
+    return <group>{spots.map(([x, z], i) => <group key={i} position={[x, 4.2, z]} rotation={[.06 * (i % 2 ? 1 : -1), (i - 1) * .24, (i % 3 - 1) * .13]}>
+        <InstancedBoxes shadow clean items={i % 2 ? [b(0, 2, -.1, .15, 5.2, .15, '#a58a5e'), b(0, 5.2, 0, 4.5, 2.4, .07, board), b(0, 5.2, -.05, 4.7, 2.6, .04, '#8f7a58')] : [b(0, 2, -.1, .15, 5.2, .15, '#a58a5e'), b(0, 5.2, 0, 4.5, 2.1, .07, board), b(0, 4.04, 0, 4.5, .16, .08, ink), b(0, 6.36, 0, 4.5, .16, .08, ink)]} />
+        <Sign lit={false} text={text} at={[0, 5.2, .06]} width={4.2} height={1.5} color={ink} font={'bold 150px Arial, sans-serif'} />
+    </group>)}</group>;
 }
 
 /** Delivery drones crossing the sky on fixed loops. */
@@ -294,29 +278,9 @@ export function HelixCampus() {
 
 // ─── The capital, three years later ────────────────────────────────────────
 
-function Parliament() {
-    const stone = '#d9d3c4';
-    const items = useMemo(() => [
-        ...Array.from({ length: 7 }, (_, i) => b(0, 0.3 + i * 0.6, -38.6 - i * 1.5, 66 - i * 1.2, 0.6, 1.5, i % 2 ? '#cfc9ba' : stone)),
-        b(0, 2.1, -58, 74, 4.2, 20, stone),
-        b(0, 14, -64, 70, 20, 14, '#cfc8b8'),
-        b(0, 23.4, -53, 62, 2.2, 10, stone), b(0, 25.6, -53, 50, 2.2, 9, stone), b(0, 27.6, -53, 34, 1.8, 8, stone), b(0, 29.2, -53, 16, 1.4, 7, stone),
-        b(0, 8.6, -56.9, 8, 9, 0.4, '#3d2f25'),
-        b(-22, 12, -56.9, 6, 7, 0.3, '#56636e'), b(22, 12, -56.9, 6, 7, 0.3, '#56636e'),
-        b(-11, 12, -56.9, 5, 7, 0.3, '#56636e'), b(11, 12, -56.9, 5, 7, 0.3, '#56636e'),
-    ], []);
-    return (
-        <group>
-            <InstancedBoxes shadow items={items} />
-            {[-27, -19, -11, -4, 4, 11, 19, 27].map((x) => <Column key={x} at={[x, 4.2, -50.5]} height={18} radius={1.25} color="#e6e0d2" />)}
-            <mesh castShadow position={[0, 30, -64]}>
-                <sphereGeometry args={[11, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                <meshStandardMaterial color="#7fa596" roughness={0.6} metalness={0.25} />
-            </mesh>
-            <mesh position={[0, 42.6, -64]}><cylinderGeometry args={[0.25, 0.25, 4, 8]} /><meshStandardMaterial color="#c9b26a" metalness={0.6} roughness={0.4} /></mesh>
-        </group>
-    );
-}
+const LEASED: [number, number, number, number][] = [[56, -22, 20, 66]];
+const BENCHES: Spot[] = [[-10, 30, 0], [12, 30, 0], [-34, 12, Math.PI / 2], [34, 14, -Math.PI / 2]].map(([x, z, turn]) => ({ at: [x, 0, z], turn, size: 3.4 }));
+const CAMP: Spot[] = Array.from({ length: 15 }, (_, i) => ({ at: [18 + i % 5 * 5.8 + Math.sin(i * 7) * .8, 0, 16 + Math.floor(i / 5) * 6.6 + Math.cos(i * 5) * .7], turn: i * 1.7, size: 2.1 + i % 3 * .2, tint: ['#5f8fb4', '#c8703e', '#7f9a52', '#d8bc7a', '#a84a44'][i * 3 % 5] }));
 
 const CAPITAL_TOWERS: [number, number, number, number][] = [
     [-78, -30, 20, 64], [-104, 6, 22, 82], [-74, 40, 18, 48], [84, 26, 20, 58], [110, -18, 24, 90],
@@ -332,23 +296,14 @@ export function Capital() {
     const divided = !burning && !dividend && !charter;
     const paving = useMemo(() => pavingTexture([12, 12]), []);
     const square = useMemo(() => [
-        // the free clinic
-        b(-26, 3.6, -12, 9, 7.2, 6.4, '#f2f5f4'), b(-26, 7.5, -11, 10.4, 0.5, 8.6, '#3f9b78'), b(-26, 1.6, -8.4, 6.4, 0.3, 1.4, '#dfe5e3'),
-        // the empty tower's ground floor and its boarded door
-        b(55, 31, -22, 18, 62, 20, '#55606b'), b(45.9, 4, -22, 0.3, 8, 7, '#8a6f4c'), b(45.8, 4, -22, 0.2, 0.5, 7.6, '#5c4a33', [0.6, 0, 0]), b(45.8, 4, -22, 0.2, 0.5, 7.6, '#5c4a33', [-0.6, 0, 0]),
-        // benches and kerbs
-        ...[[-10, 30], [12, 30], [-34, 12], [34, 14]].map(([x, z]) => b(x, 0.8, z, 6, 0.4, 1.6, '#7a6a55')),
+        // the empty tower's boarded door
+        ...Array.from({ length: 7 }, (_, i) => b(43.6, 1.3 + i * 1.25, -22 + (i % 3 - 1) * .3, .3, 1.05, 8.2, i % 2 ? '#a5845a' : '#8f6f48', [(i * 7 % 5 - 2) * .025, 0, 0])), ...[-3, 3].map(z => b(43.8, 4.8, -22 + z, .3, 9.4, .5, '#6f5638')),
         b(0, 0.14, 64, 200, 0.28, 16, '#3a3d42'),
     ], []);
     const clinicGlow = useMemo(() => [
-        b(-26, 5.4, -8.74, 0.9, 2.6, 0.1, burning ? '#39424d' : '#59e0a0'), b(-26, 5.4, -8.73, 2.6, 0.9, 0.1, burning ? '#39424d' : '#59e0a0'),
-        b(-26, 2.9, -8.75, 5.4, 1.7, 0.08, burning ? '#1f262d' : '#bfe9ff'),
+        b(-22, 11.2, -7, .5, 1.7, .3, burning ? '#39424d' : '#59e0a0'), b(-22, 11.2, -7, 1.7, .5, .3, burning ? '#39424d' : '#59e0a0'),
+        b(-29.33, 4.81, -14.8, 2.1, 1.36, .04, burning ? '#1f262d' : '#8fe0ff'), b(-26, 9.1, -13, 8.6, .1, .3, burning ? '#1f262d' : '#fff3dc'), b(-26, 9.1, -10, 8.6, .1, .3, burning ? '#1f262d' : '#fff3dc'),
     ], [burning]);
-    const camp = useMemo(() => {
-        const out: Placement[] = [];
-        for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) out.push(b(18 + c * 5.6, 1.3, 16 + r * 6.4, 3.4, 3.4, 4.8, ['#5f7f9a', '#b06a48', '#7a8a5a', '#c7b38a'][(r * 2 + c) % 4], [0, 0, Math.PI / 4]));
-        return out;
-    }, []);
     const pyre = useMemo(() => {
         const random = mulberry32(83);
         return Array.from({ length: 26 }, (_, i) => b((random() - 0.5) * 9, 0.7 + (i % 4) * 1.1, 8 + (random() - 0.5) * 7, 2.2, 1.1, 3, random() > 0.5 ? '#20262d' : '#39424d', [0, random() * 3, (random() - 0.5) * 0.5]));
@@ -359,15 +314,18 @@ export function Capital() {
                 <planeGeometry args={[240, 220]} />
                 <meshStandardMaterial map={paving} color="#b9b4a8" roughness={0.92} />
             </mesh>
-            <Parliament />
+            <Building build={buildParliament} at={[0, 0, -58]} lit={.35} />
+            <Model build={buildClinic} position={[-26, 0, -12]} scale={3.7} roughness={.42} metalness={.08} grain="none" />
+            <Many build={buildBench} spots={BENCHES} roughness={.7} metalness={.05} grain="none" />
             <InstancedBoxes shadow items={square} />
             <GlowBoxes items={clinicGlow} boost={1.2} />
-            <Sign lit={false} text="FOR LEASE" at={[45.6, 10.4, -22]} rotation={[0, -Math.PI / 2, 0]} width={9} height={2} color="#f4efe2" background="#a8342a" />
-            <Skyline spots={CAPITAL_TOWERS} lit={false} tone={tents ? '#6f7f8f' : '#66727e'} seed={87} />
+            <Sign lit={false} text="FOR LEASE" at={[43.4, 11.6, -22]} rotation={[0, -Math.PI / 2, 0]} width={9} height={2} color="#f4efe2" background="#a8342a" />
+            <Towers spots={CAPITAL_TOWERS} lit={tents} seed={87} green={dividend || charter} />
+            <Towers spots={LEASED} seed={5} />
             <CityTrees spots={[[-40, 34], [40, 36], [-42, -26], [30, -30], [-18, -28], [18, -28]]} />
             <Lamps points={[[-12, 0, 44], [12, 0, 44], [-12, 0, 6], [12, 0, 6], [-36, 0, -2], [36, 0, -2]]} height={8} color="#3a4048" />
             {!burning && <Couriers count={7} seed={91} />}
-            {!burning && <JunoOrb at={[-26, 9.6, -11]} size={0.34} />}
+            {!burning && <JunoOrb at={[-26, 12, -11]} size={0.34} />}
             <Truck at={[-58, 0, 62]} heading={Math.PI / 2} color="#e6eaed" canvas="#cfd6dc" drive={{ speed: 9, span: 150 }} />
             <Truck at={[40, 0, 67]} heading={-Math.PI / 2} color="#e6eaed" canvas="#3f9b78" drive={{ speed: 7, span: 150 }} />
             {/* the queue at the clinic */}
@@ -377,7 +335,7 @@ export function Capital() {
                 <Placards spots={[[-28, 27], [-22, 23], [-19, 30]]} board="#e9f1f6" text="SHARE THE MACHINES" ink="#1f4f7a" />
                 <Placards spots={[[30, 29], [24, 25], [21, 32]]} board="#f6e7e2" text="SWITCH THEM OFF" ink="#8a2a20" />
             </>}
-            {tents && <InstancedBoxes shadow items={camp} />}
+            {tents && <Many build={buildCampTent} spots={CAMP} roughness={.85} metalness={0} grain="none" />}
             {dividend && <Crowd spots={[{ at: [0, 0, 4], count: 34, spread: 30, facing: Math.PI }]} palette={TODAY_PEOPLE} seed={97} scale={6} />}
             {charter && <>
                 <Crowd spots={[{ at: [0, 0, 0], count: 44, spread: 36, facing: Math.PI }]} palette={TODAY_PEOPLE} seed={99} scale={6} />
