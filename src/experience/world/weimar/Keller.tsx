@@ -97,6 +97,8 @@ function Torch({ walking }: { walking: boolean }) {
         lamp.current.position.set(x + dx * 2, 5.6, z + dz * 2);
         aim.position.x += (x + dx * 22 - aim.position.x) * k; aim.position.z += (z + dz * 22 - aim.position.z) * k; aim.position.y = 1.5;
         glow.current.position.set(x + dx * 3.4, 5, z + dz * 3.4);
+        // at work the torch leans beside the pillar: behind his back it burned a white spot into his coat
+        if (!(walking && walker.active)) { lamp.current.position.set(-6.4, 5.4, -33.8); glow.current.position.set(-2.6, 6.4, -31); }
     });
     const tone = covered ? '#86a8ff' : '#ffe6b8';
     return <><primitive object={aim} /><spotLight ref={lamp} target={aim} color={tone} intensity={covered ? 900 : 1500} distance={95} angle={.5} penumbra={.7} decay={1.35} /><pointLight ref={glow} color={tone} intensity={covered ? 70 : 96} distance={26} decay={1.5} /></>;

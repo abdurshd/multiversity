@@ -1081,7 +1081,7 @@ export const hitlerRiseScript: ExperienceScript = {
             cast: [{ id: 'elser', position: [-4.4, 0, -32.4], facing: 2.6, pose: 'idle' }],
             shots: [
                 { path: [[-20, 8, -20], [-17, 7.8, -22]], lookPath: [[-3.6, 5.8, -34], [-3.4, 5.8, -34]], duration: 9, fov: 40 },
-                { path: [[3.6, 8.2, -20], [2.4, 8, -22]], lookPath: [[-4.4, 7.4, -32.4], [-4.4, 7.5, -32.4]], duration: 8, fov: 36 },
+                { path: [[6.2, 8.2, -31.4], [5, 8, -31.6]], lookPath: [[-4.4, 6.9, -32.6], [-4.4, 7, -32.6]], duration: 8, fov: 38 },
             ],
             narration: [
                 say(C, 'The lantern goes past. The old man tries a door, coughs, and is gone. It takes a quarter of an hour before the carpenter dares to move his feet.'),
@@ -1097,7 +1097,7 @@ export const hitlerRiseScript: ExperienceScript = {
             cast: [{ id: 'elser', position: [13.6, 0, -4.4], facing: .9, pose: 'idle' }],
             shots: [
                 { path: [[8, 8.8, 15], [9.6, 8.6, 13]], lookPath: [[18, 7, 1], [18, 7, 1]], duration: 8, fov: 42 },
-                { path: [[30, 8.6, 1.6], [28, 8.4, 1]], lookPath: [[14, 7, -4], [14, 7, -4]], duration: 9, fov: 38 },
+                { path: [[18.6, 8.7, 6.4], [17.8, 8.3, 4.8]], lookPath: [[13.6, 5.9, -4.4], [13.6, 5.6, -4.4]], duration: 9, fov: 42 },
             ],
             narration: [
                 say('Watchman', 'Your cap? You are holding it, man. Go home. And next time, sleep in a bed.'),
