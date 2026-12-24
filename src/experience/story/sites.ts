@@ -59,6 +59,7 @@ const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
     mandate:{at:[-5.4,.2,-11.5],turn:0,scale:.8},'plural-rights':{at:[-5,.2,-1.6],turn:.22,scale:.8},'party-rights':{at:[7.4,.2,-14.5],turn:0,scale:.7},'election-rights':{at:[-5,.2,-1.6],turn:.22,scale:.8},
     logistics:{at:[-4,.05,4],turn:.2,scale:.8},distribution:{at:[-4,.05,4],turn:.2,scale:.8},settlement:{at:[4.6,.05,4],turn:-.2,scale:.8},safety:{at:[4.6,.05,4],turn:-.2,scale:.8},
     'crisis-choice':{at:[8.6,.2,4.4],turn:.3,scale:.8},'zimmermann-choice':{at:[7.6,.2,4.6],turn:.2,scale:.8},'armistice-choice':{at:[7,.2,4.8],turn:.2,scale:.8},
+    'schlieffen-choice':{at:[5,.1,66.4],turn:.25,scale:.52},
     'cabinet-1940':{at:[6.4,.2,7],turn:.2,scale:.8},'battle-of-britain':{at:[5.4,.2,7],turn:.2,scale:.8},
     'door-choice':{at:[1.7,.05,7.4],turn:0,scale:1.5},
     'fords-choice':{at:[-1.6,.2,.6],turn:0,scale:.5},

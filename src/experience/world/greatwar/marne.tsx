@@ -16,6 +16,7 @@ import { buildMarquee, buildNet } from '../ww2/army';
 import { Many, type Placed } from '../ww2/Many';
 import { buildHeadquartersTable } from './roomKit';
 import { Quarter, type Plot } from '../../look/Quarter';
+import { SADDLE } from '../../people/casting';
 import { Column } from '../../people/Column';
 import { Model } from '../Model';
 import { buildCart, buildFieldTourer, buildTaxi } from './motors';
@@ -174,6 +175,10 @@ const REFUGEES: Member[] = FLIGHT_X.flatMap((x, i): Member[] => {
     return [{ kind: 'draught', position: ahead(4.3, 0), facing: turn, clip: 'idle', phase: i },
         ...(['headscarf-woman', 'elder-coat', 'girl', 'coat-woman', 'boy', 'cap-man'] as const).map((kind, k): Member => ({ kind, position: ahead([2.6, 4.6, -.6, -3.4, -4.4, -4.9][k], [1.9, 1.5, 2, .5, 1.2, -.7][k]), facing: turn + (k % 3 - 1) * .2, clip: k % 2 ? 'look' : 'wait', phase: k + i * 1.7, tint: k === 0 ? '#8c5f52' : undefined }))];
 });
+/** A patrol of the right wing has come within sight of Paris. */
+const PATROL: [number, number, number][] = [[1.4, -96, .25], [-2.6, -99, .5], [-6.6, -95.4, .1], [5.2, -100.6, .4], [9, -97, -.1]];
+const PATROL_HORSES: Member[] = PATROL.map(([x, z, a], i) => ({ kind: i % 2 ? 'horse-dark' : 'horse', position: [x, .05, z], facing: Math.PI + a, clip: 'idle', phase: i * 1.3 }));
+const PATROL_RIDERS: Member[] = PATROL.map(([x, z, a], i) => ({ kind: i ? 'pickelhaube' : 'officer-1914', position: [x, .05 + SADDLE[i % 2 ? 'horse-dark' : 'horse'] * M, z], facing: Math.PI + a, clip: 'ride', phase: i * .8, tint: '#6f7565' }));
 const GUNS: Placed[] = [{ at: [-6.4, .05, 17], turn: Math.PI, size: M * 1.2 }, { at: [-6.6, .05, 2], turn: Math.PI, size: M * 1.2 }];
 
 function Traffic() {
@@ -193,6 +198,8 @@ function Advance() {
         <Column kind="pickelhaube" from={[8.6, 44]} to={[12, -30]} ranks={14} metre={M} tint="#767b6a" />
         <Column kind="officer-1914" mount="horse-dark" from={[-9.6, 46]} to={[-7, -30]} files={2} ranks={7} gap={3.1} abreast={1.6} metre={M} tint="#6f7565" />
         <Many build={gun} items={GUNS} roughness={.6} />
+        <Crowd metre={M} members={PATROL_HORSES} />
+        <Crowd metre={M} members={PATROL_RIDERS} />
     </>;
 }
 

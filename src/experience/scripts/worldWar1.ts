@@ -513,8 +513,8 @@ export const worldWar1Script: ExperienceScript = {
             next: 'explore-marne',
             shots: [
                 { path: [[8.6, 6.2, 75], [6, 5.2, 71]], lookPath: [[-1, 2, 58]], fov: 52, duration: 7 },
-                { path: [[16.5, 6.6, -9], [14.6, 6, -1]], lookPath: [[-1, 2.4, 16], [-1, 2.4, 22]], fov: 54, duration: 7 },
-                { path: [[16, 14, -63], [9, 14, -71]], lookPath: [[-26, 14, -150], [-35, 15, -155]], fov: 56, duration: 7 },
+                { path: [[21, 7, -13], [19, 6.2, -6]], lookPath: [[3, 2.2, 10], [3, 2.2, 14]], fov: 54, duration: 7 },
+                { path: [[8, 6.4, -80], [5.4, 5.6, -84.5]], lookPath: [[-16, 7.4, -150], [-18, 8, -150]], fov: 52, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The alliances fall like dominoes. Austria declares war on Serbia. Russia mobilises. Germany declares war on Russia on 1 August and on France two days later.', hold: 4 },
