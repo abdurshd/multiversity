@@ -1,14 +1,13 @@
 /* Omaha Beach's defences and the first wave on the sand. */
-import { useMemo, useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
-import * as THREE from 'three';
+import { useMemo } from 'react';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
+import type { Vec3 } from '../../types';
 import { Model } from '../Model';
 import { mulberry32 } from '../parts';
-import { softSprite } from '../textures';
 import { buildApron, buildBurntTank, buildHedgehog } from './army';
 import { buildCasemate, buildFlotsam, buildGate, buildGunPit, buildRamp, buildShingle, buildStake } from './beachKit';
 import { coastHeight } from './coast';
+import { Bursts } from './Flames';
 import { Many, type Placed } from './Many';
 
 const M = 2.13;
@@ -64,35 +63,7 @@ export function Batteries({ taken, extra }: { taken: boolean; extra: number }) {
     </>;
 }
 
-/** Shells falling on the sand: a jet of earth, then smoke that thins as it spreads. */
-export function ShellBursts({ spots }: { spots: [number, number][] }) {
-    const camera = useThree(s => s.camera), puffs = 13;
-    const mesh = useMemo(() => {
-        const out = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: softSprite(), transparent: true, opacity: .62, depthWrite: false }), spots.length * puffs), tint = new THREE.Color();
-        for (let i = 0; i < out.count; i++) out.setColorAt(i, tint.set(['#7a6b55', '#5e5447', '#8f8068', '#4b443c'][i % 4]));
-        out.frustumCulled = false;
-        return out;
-    }, [spots]);
-    const spot = useRef(new THREE.Object3D());
-    useFrame(({ clock }) => {
-        const d = spot.current;
-        spots.forEach(([x, z], s) => {
-            const t = (clock.elapsedTime * .8 + s * 2.37) % 6.5, ground = coastHeight(x, z);
-            for (let k = 0; k < puffs; k++) {
-                const a = k * 2.4 + s, high = k / puffs, rise = (1 - Math.exp(-t * 3.2)) * (2 + high * 12) - t * t * .34 * high, wide = .5 + t * (.55 + (k % 3) * .3);
-                d.position.set(x + Math.cos(a) * wide * (1 - high * .5) + t * .7, ground + .6 + Math.max(0, rise), z + Math.sin(a) * wide * .7);
-                d.scale.setScalar(t < .04 ? .001 : (1.6 + (1 - high) * 2 + t * .9) * Math.max(.001, 1 - (t / 6.5) ** 2));
-                d.quaternion.copy(camera.quaternion);
-                d.updateMatrix();
-                mesh.setMatrixAt(s * puffs + k, d.matrix);
-            }
-        });
-        mesh.instanceMatrix.needsUpdate = true;
-    });
-    return <primitive object={mesh} />;
-}
-
-const BURSTS: [number, number][] = [[-34, 33], [27, 45], [-12, 22], [46, 18], [-58, 52], [3, 8]];
+const BURSTS = ([[-34, 33], [27, 45], [-12, 22], [46, 18], [-58, 52], [3, 8]] as const).map(([x, z]): Vec3 => [x, coastHeight(x, z), z]);
 const TANKS: [number, number, number, boolean][] = [[-31, 46, 2.9, true], [31, 38, 3.4, true]];
 
 /** The first minutes: men running from the ramps, others pressed behind steel or against the stones, tanks alight. */
@@ -113,6 +84,6 @@ export function FirstWave() {
         <Crowd members={still} metre={M} />
         <Crowd members={running} metre={M} drive={drive} />
         {TANKS.map(([x, z, turn]) => <Model key={x} build={burnt} position={[x, coastHeight(x, z) - .2, z]} rotation={[0, turn, 0]} scale={1.05} roughness={.9} metalness={.1} />)}
-        <ShellBursts spots={BURSTS} />
+        <Bursts spots={BURSTS} />
     </>;
 }

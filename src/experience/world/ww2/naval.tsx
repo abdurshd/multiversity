@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { DetailMesh, type Detail } from './terrain';
-import { Plume } from './atmosphere';
+import { DeckAblaze } from './Ablaze';
 import { Model } from '../Model';
 import { buildIsland } from '../ships';
 import { deckPlanks } from '../textures';
@@ -147,17 +147,7 @@ export function PacificCarrier({ position, rotation, burning = false }: { positi
             <CarrierIsland position={[-13, 8.64, 17]} low />
             <DetailMesh parts={trim} grain="none" />
             <Wake position={[0, 1.8, 67]} length={125} width={63} />
-            {burning && <>
-                <Plume position={[1, 8.8, -13]} height={56} width={1.3} />
-                <Plume position={[-6, 8.8, -2]} height={30} color="#5a5047" delay={.3} />
-                <pointLight position={[0, 12, -12]} color="#ff6725" intensity={1650} distance={47} />
-                {[-5, 0, 4].map((x, i) => (
-                    <mesh key={x} position={[x, 9.3, -13]} scale={[1.4, 1.2 + i, 2.3]}>
-                        <icosahedronGeometry args={[1, 0]} />
-                        <meshBasicMaterial color={i % 2 ? '#ffb15a' : '#ed5026'} />
-                    </mesh>
-                ))}
-            </>}
+            {burning && <DeckAblaze />}
         </ShipMotion>
     );
 }
