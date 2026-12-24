@@ -147,3 +147,48 @@ export const rug = (ground: string, border: string, light: string, plain = false
         relief.fillStyle = dark ? 'rgba(30,30,30,.4)' : 'rgba(230,230,230,.4)'; relief.fillRect(x, y, 2.4, 2.4);
     }
 });
+
+/** Large concrete slabs with tarred joints, oil and tyre marks. */
+export const tarmac = (colour: string, span = 48) => lay(`tarmac-${colour}-${span}`, 1024, span, (paint, relief, size, random) => {
+    const n = 6, s = size / n, tone = new Color(colour);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        paint.fillStyle = shift(tone, (random() - .5) * .05);
+        paint.fillRect(i * s, j * s, s, s);
+        const h = 150 + random() * 20;
+        relief.fillStyle = `rgb(${h},${h},${h})`; relief.fillRect(i * s, j * s, s, s);
+    }
+    for (let i = 0; i < 26000; i++) {
+        paint.fillStyle = random() < .5 ? `rgba(255,250,238,${random() * .11})` : `rgba(20,20,20,${random() * .16})`;
+        paint.fillRect(random() * size, random() * size, 1 + random() * 1.6, 1 + random() * 1.6);
+    }
+    for (let i = 0; i < 26; i++) {
+        const x = random() * size, y = random() * size, r = 14 + random() * 70, stain = paint.createRadialGradient(x, y, 0, x, y, r), dark = random() < .7;
+        stain.addColorStop(0, dark ? `rgba(24,22,20,${.1 + random() * .2})` : 'rgba(255,250,235,.12)'); stain.addColorStop(1, 'rgba(0,0,0,0)');
+        for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) { paint.save(); paint.translate(dx, dy); paint.fillStyle = stain; paint.fillRect(x - r, y - r, r * 2, r * 2); paint.restore(); }
+    }
+    for (let i = 0; i <= n; i++) for (const c of [paint, relief]) {
+        c.fillStyle = c === paint ? 'rgba(48,46,42,.6)' : '#555';
+        c.fillRect(i * s - 1, 0, 2, size); c.fillRect(0, i * s - 1, size, 2);
+    }
+    paint.strokeStyle = 'rgba(40,38,34,.35)';
+    for (let i = 0; i < 9; i++) {
+        let x = random() * size, y = random() * size; paint.lineWidth = .8 + random();
+        paint.beginPath(); paint.moveTo(x, y);
+        for (let k = 0; k < 14; k++) { x += (random() - .5) * 46; y += (random() - .3) * 40; paint.lineTo(x, y); }
+        paint.stroke();
+    }
+});
+
+/** Raked gravel, for drives and yards. */
+export const gravel = (colour: string, span = 14) => lay(`gravel-${colour}-${span}`, 1024, span, (paint, relief, size, random) => {
+    const tone = new Color(colour);
+    paint.fillStyle = shift(tone, -.1); paint.fillRect(0, 0, size, size);
+    relief.fillStyle = '#4a4a4a'; relief.fillRect(0, 0, size, size);
+    for (let i = 0; i < 34000; i++) {
+        const x = random() * size, y = random() * size, r = 1.4 + random() * 3.2, a = random() * 3, up = Math.round(110 + random() * 140);
+        for (const c of [paint, relief]) {
+            c.fillStyle = c === paint ? shift(tone, (up / 255 - .72) * .34, (i % 7 - 3) * .004) : `rgb(${up},${up},${up})`;
+            c.beginPath(); c.ellipse(x, y, r, r * .72, a, 0, 7); c.fill();
+        }
+    }
+});

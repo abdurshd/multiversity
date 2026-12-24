@@ -1,9 +1,11 @@
 import { MushroomCloud } from './coldwar/Blast';
 import { Chairs, Table, type Place } from './Furniture';
 import { Bookcase, Chandelier, Drapes, Room, Rug, Sash, type Opening, type RoomLook } from './Rooms';
-import { herringbone, rug } from './floors';
+import { herringbone, rug, tarmac } from './floors';
 import { buildDoors, buildFireplace } from './joinery';
 import { Model } from './Model';
+import { Building } from './Building';
+import { buildTempelhof, LIMESTONE_SLABS } from './landmarks';
 import { Wood, type Planted } from '../look/Wood';
 import { BriefingFiles } from './places/BriefingFiles';
 import { Apron } from './places/Apron';
@@ -41,25 +43,9 @@ function SovietTank({ at, heading = 0 }: { at: Vec3; heading?: number }) {
 
 /** Tempelhof's curved terminal with its cantilevered hangar roof. */
 function Tempelhof({ soviet }: { soviet: boolean }) {
-    const items = useMemo(() => {
-        const out = [];
-        const cx = 0, cz = 70, r = 120;
-        for (let i = -6; i <= 6; i++) {
-            const a = i * 0.085;
-            const x = cx + Math.sin(a) * r, z = cz - Math.cos(a) * r;
-            out.push(b(x, 8, z, 10.4, 16, 14, '#cfc6b2', [0, -a, 0]));
-            out.push(b(x + Math.sin(a) * 9, 15.4, z + Math.cos(a) * 9, 10.6, 0.8, 8, '#9e9686', [0, -a, 0]));
-            out.push(b(x + Math.sin(a) * 7.1, 6.5, z + Math.cos(a) * 7.1, 9.6, 9, 0.2, '#3f4a50', [0, -a, 0]));
-            out.push(b(x + Math.sin(a) * 12.5 + Math.cos(a) * 5.2, 7.7, z + Math.cos(a) * 12.5 - Math.sin(a) * 5.2, 0.5, 15.4, 0.5, '#8c8576', [0, -a, 0]));
-            for (let row = 0; row < 3; row++) out.push(b(x + Math.sin(a) * 7.05, 11.2 + row * 1.4 - 4.2, z + Math.cos(a) * 7.05, 9.6, 0.3, 0.1, '#a8a191', [0, -a, 0]));
-        }
-        out.push(b(0, 12, -58, 34, 24, 18, '#d8cfba'), b(0, 24.6, -58, 35, 1.2, 19, '#a69e8c'));
-        return out;
-    }, []);
-    const facade = useMemo(() => windowGrid({ axis: 'z', plane: -48.9, facing: 1, from: -14, to: 14, cols: 7, rows: 3, y0: 12, rowGap: 4, w: 2.4, h: 2.6, glass: '#3c4850', frame: '#aea590' }), []);
     return (
         <group>
-            <InstancedBoxes shadow items={[...items, ...facade]} />
+            <Building build={buildTempelhof} at={[0, 0, -56]} lit={.12} courses={LIMESTONE_SLABS} clean />
             <TextPlate text="BERLIN-TEMPELHOF" at={[0, 22, -48.8]} width={26} height={2.2} color="#2b2a27" />
             {soviet
                 ? [-12, 0, 12].map((x) => <Flag key={x} position={[x, 25.2, -54]} kind="ussr" height={8} size={1.4} />)
@@ -113,6 +99,11 @@ function CandyDrop({ center }: { center: Vec3 }) {
 }
 
 function Airfield({ soviet, busy }: { soviet: boolean; busy: boolean }) {
+    const apron = useMemo(() => {
+        const { map, bump, span } = tarmac('#8f8d86'), sheets = { map: map.clone(), bump: bump.clone() };
+        for (const t of [sheets.map, sheets.bump]) t.repeat.set(240 / span, 150 / span);
+        return sheets;
+    }, []);
     const fence = useMemo(() => [
         ...Array.from({ length: 16 }, (_, i) => b(12 + i * 2.2, 1.6, 14, 0.15, 3.2, 0.15, '#5a5c58')),
         b(28.5, 3, 14, 33, 0.1, 0.1, '#6a6c68'), b(28.5, 1.6, 14, 33, 0.1, 0.1, '#6a6c68'),
@@ -123,7 +114,7 @@ function Airfield({ soviet, busy }: { soviet: boolean; busy: boolean }) {
         <group>
             <mesh receiveShadow position={[0, 0.05, -10]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[240, 150]} />
-                <meshStandardMaterial map={pavingTexture([20, 14])} color="#a29d90" roughness={0.95} />
+                <meshStandardMaterial map={apron.map} bumpMap={apron.bump} bumpScale={1.6} roughness={.86} userData-grain="none" />
             </mesh>
             <Surface at={[0, 0.08, 34]} size={[240, 18]} kind="gravel" tile={8} />
             <Tempelhof soviet={soviet} />

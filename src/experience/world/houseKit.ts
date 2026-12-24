@@ -28,7 +28,8 @@ export interface House {
 const GROUND = 4.1, STOREY = 3.35;
 const shade = (colour: string, by: number) => `#${new Color(colour).offsetHSL(0, 0, by).getHexString()}`;
 
-interface Pane { x: number; y: number; z: number; w: number; h: number; turn: number; shop?: boolean }
+/** One sheet of glass: its middle, size and the way it faces. */
+export interface Pane { x: number; y: number; z: number; w: number; h: number; turn: number; shop?: boolean }
 
 function pane({ x, y, z, w, h, turn, shop }: Pane, id: number) {
     const g = new BufferGeometry(), c = Math.cos(turn), s = Math.sin(turn);
@@ -162,6 +163,13 @@ function house(h: House, metre: number, id: number) {
     }
     const put = new Matrix4().compose(new Vector3(...h.at), new Quaternion().setFromEuler(new Euler(0, h.turn ?? 0, 0)), new Vector3(metre, metre, metre));
     return { stone: join(stone).applyMatrix4(put), glass: mergeGeometries(panes.map((p, i) => pane(p, id * 131 + i)))!.applyMatrix4(put) };
+}
+
+/** Glass for `windowGlass`, every pane with a room of its own. */
+export function glazing(panes: Pane[], from = 0) {
+    const sheets = panes.map((p, i) => pane(p, from + i + 1)), all = mergeGeometries(sheets)!;
+    sheets.forEach(g => g.dispose());
+    return all;
 }
 
 /** One wall mesh and one window mesh for a whole row of houses. */

@@ -218,7 +218,7 @@ export const usIndependenceScript: ExperienceScript = {
                 {
                     id: 'bell',
                     closeUp: { path: [[1, 25.8, -23]], lookPath: [[0, 25.63, -32]], duration: 1 },
-                    position: [0, 26, -32],
+                    position: [0, 28, -20],
                     label: 'The State House Bell',
                     icon: '🔔',
                     title: 'The Bell in the Steeple',

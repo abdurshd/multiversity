@@ -160,3 +160,34 @@ export function buildBiplane(cloth: string, badge: 'cross' | 'roundel') {
     out.push(twoTone(piece(wing([{ at: [0, .3, -3.05], chord: 1.1, thick: .05 }, { at: [0, 1, -3.35], chord: .9, thick: .04 }, { at: [0, 1.25, -3.65], chord: .45, thick: .02 }], true), cloth), cloth, cloth));
     return join(out);
 }
+
+/** The quarter-ton army car: flat wings, folded windscreen, canvas seats, a spare wheel and a can on the back. */
+export function buildJeep(paint = '#4f5636') {
+    const out: BufferGeometry[] = [], dark = '#3b4129', iron = '#2a2c27', canvas = '#7a7352', rubber = '#1b1b1a';
+    out.push(piece(slab([[1.42, .62], [1.44, 1.02], [.5, 1.08], [.42, 1.08], [.42, .62]], 1.08, .05), paint));
+    out.push(piece(new BoxGeometry(1.36, .1, 2.1), dark, [0, .58, -.55]), piece(new BoxGeometry(1.4, .5, .05), paint, [0, .82, -1.58]));
+    for (const s of [-1, 1]) {
+        // side of the tub with its cut-away door
+        out.push(piece(slab([[.5, .56], [.5, 1.06], [.32, 1.06], [.18, .72], [-.42, .72], [-.58, 1.02], [-1.6, 1.04], [-1.6, .56]], .05, .01), paint, [s * .7, 0, 0]));
+        out.push(piece(slab([[1.6, .84], [1.5, .98], [.46, .98], [.34, .62], [.4, .6], [.54, .9], [1.44, .9], [1.56, .8]], .3, .01), paint, [s * .7, 0, 0]));
+        out.push(piece(new BoxGeometry(.24, .05, 1.1), paint, [s * .78, .98, -1.1]));
+        for (const z of [1.02, -1.02]) {
+            out.push(piece(new TorusGeometry(.29, .095, 10, 26), rubber, [s * .66, .38, z], [0, Math.PI / 2, 0]));
+            for (let k = 0; k < 18; k++) { const a = k / 18 * Math.PI * 2; out.push(piece(new BoxGeometry(.17, .03, .05), '#121212', [s * .66, .38 + Math.sin(a) * .38, z + Math.cos(a) * .38], [-a + Math.PI / 2, 0, 0])); }
+            out.push(piece(pipe(.21, .1, .21, 18), paint, [s * .68, .38, z], [0, 0, Math.PI / 2]), piece(pipe(.07, .15, .06, 10), dark, [s * .7, .38, z], [0, 0, Math.PI / 2]));
+        }
+        out.push(piece(pipe(.095, .06, .095, 16), '#dfe2d4', [s * .37, .88, 1.47], [Math.PI / 2, 0, 0]), piece(new TorusGeometry(.1, .014, 6, 18), iron, [s * .37, .88, 1.49]));
+        out.push(piece(new BoxGeometry(.05, .66, .05), paint, [s * .62, 1.36, .4], [-.16, 0, 0]));
+        out.push(piece(new BoxGeometry(.44, .1, .42), canvas, [s * .33, .84, -.18]), piece(new BoxGeometry(.44, .46, .09), canvas, [s * .33, 1.08, -.42], [-.14, 0, 0]));
+        out.push(piece(pipe(.018, 1.4, .018, 6), iron, [s * .44, .52, -.3], [Math.PI / 2, 0, 0]));
+    }
+    for (let k = -4; k <= 4; k++) out.push(piece(new BoxGeometry(.03, .28, .02), '#1c1f17', [k * .062, .83, 1.475]));
+    out.push(piece(new BoxGeometry(1.5, .13, .07), dark, [0, .52, 1.66]), piece(new BoxGeometry(1.3, .05, .05), paint, [0, 1.68, .35], [-.16, 0, 0]), piece(new BoxGeometry(1.3, .05, .05), paint, [0, 1.06, .45]), piece(new BoxGeometry(.04, .6, .04), paint, [0, 1.36, .4], [-.16, 0, 0]));
+    out.push(piece(new TorusGeometry(.19, .016, 7, 24), iron, [-.33, 1.16, .2], [-.6, 0, 0]), piece(pipe(.018, .5, .018, 6), iron, [-.33, .98, .34], [-.95, 0, 0]));
+    out.push(piece(new BoxGeometry(1.06, .1, .36), canvas, [0, .86, -1.2]), piece(new BoxGeometry(1.06, .36, .08), canvas, [0, 1.06, -1.42]));
+    out.push(piece(new TorusGeometry(.27, .09, 10, 24), rubber, [.32, .98, -1.72]), piece(pipe(.2, .08, .2, 16), paint, [.32, .98, -1.7], [Math.PI / 2, 0, 0]));
+    out.push(piece(new BoxGeometry(.34, .46, .15), dark, [-.36, .92, -1.7]), piece(pipe(.03, .06, .03, 8), iron, [-.28, 1.17, -1.7]));
+    out.push(piece(star(.24), '#e4e3d8', [0, 1.075, .95], [-Math.PI / 2 + .06, 0, 0]));
+    out.push(piece(pipe(.01, 1.7, .005, 5), iron, [-.68, 1.8, -1.45], [-.05, 0, 0]));
+    return join(out);
+}

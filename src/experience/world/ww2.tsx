@@ -14,6 +14,9 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Trees, mulberry32 } from './parts';
 import { WindowGrid, gableGeometry } from './colonial';
+import { Building } from './Building';
+import { buildSouthwick } from './landmarks';
+import { gravel } from './floors';
 import { Flag, Washington1861 } from './civilwar';
 import { CityBlocks, Facade } from './greatwar';
 import { HELMETS, resting } from '../people/casting';
@@ -28,7 +31,7 @@ import { Sea } from '../look/Sea';
 import { CarrierDeck, CarrierIsland, PacificCarrier, ShipMotion, Wake } from './ww2/naval';
 import { DesertGround, DetailMesh, ImpactScars, OmahaTerrain, Woodland, type Detail } from './ww2/terrain';
 import { coastHeight } from './ww2/coast';
-import { buildDauntless } from './vehicles';
+import { buildDauntless, buildJeep } from './vehicles';
 import { buildDestroyer, buildLandingCraft } from './ships';
 import { Model } from './Model';
 import { Dispatch, NightSquare, PlanningRoom, StoneFrontage, StreetDetail } from './ww2/sets';
@@ -581,7 +584,7 @@ export function Sudeten1938() {
                 <planeGeometry args={[266, 250]} /><meshStandardMaterial map={terrain} roughness={.98} />
             </mesh>
             <Woodland spots={forests} />
-            {coup && <group position={[-30, .1, -92]}><PlanningRoom dark /><Dispatch position={[0, 0, 5.6]} cabinet sealed /></group>}
+            {coup && <group position={[-30, .1, -92]}><PlanningRoom dark region="bohemia" /><Dispatch position={[0, 0, 5.6]} cabinet sealed /></group>}
             {lost && <>
                 <Plume position={[0, 2, 71]} height={34} />
                 <TankProp position={[9.5, 0, 64]} rotation={.9} helmet="adrian" color="#62704e" wrecked />
@@ -792,109 +795,23 @@ export function ElAlamein() {
 }
 
 // ─── Southwick House, 4–5 June 1944: Eisenhower's headquarters ──────────────
-function SouthwickHouse({ position }: { position: [number, number, number] }) {
-    const roof = useMemo(() => gableGeometry(44, 4, 18), []);
-    const trim = useMemo<Detail[]>(() => {
-        const parts: Detail[] = [];
-        for (const y of [1.1, 6.75, 10.7, 13.95]) parts.push([[0, y, 8.13], [42.8, .34, .48], '#cec8b7']);
-        for (const x of [-18, -14, -10, 10, 14, 18]) {
-            for (const y of [3.55, 8.48, 11.8]) {
-                parts.push([[x, y, 8.19], [2.05, 2.73, .21], '#c9c3b3']);
-                parts.push([[x, y, 8.33], [1.66, 2.36, .19], y < 9 && Math.abs(x) !== 18 ? '#c7a16d' : '#3f5062']);
-                parts.push([[x, y, 8.45], [.115, 2.38, .14], '#bab2a2']);
-                parts.push([[x, y, 8.45], [1.72, .14, .14], '#bab2a2']);
-                parts.push([[x, y - 1.23, 8.47], [2.01, .18, .43], '#a29d90']);
-            }
-        }
-        parts.push([[0, .14, 17.05], [14.5, .29, 3.3], '#8a887e']);
-        parts.push([[0, .33, 16.69], [14, .34, 2.75], '#9a9788']);
-        parts.push([[0, .55, 16.27], [13.6, .37, 2.3], '#b1a999']);
-        parts.push([[0, 3.1, 15.11], [4.9, 5.7, .45], '#8b8170']);
-        parts.push([[0, 2.93, 15.41], [3.68, 5.25, .16], '#383833']);
-        parts.push([[0, 5.21, 15.54], [3.26, .67, .12], '#be9a68']);
-        parts.push([[0, 3.12, 15.54], [.13, 4.99, .12], '#82725a']);
-        return parts;
-    }, []);
-    return (
-        <group position={position}>
-            <mesh castShadow receiveShadow position={[0, 7, 0]}>
-                <boxGeometry args={[42, 14, 16]} />
-                <meshStandardMaterial color="#efece2" roughness={0.85} />
-            </mesh>
-            <mesh castShadow geometry={roof} position={[0, 14, 0]}>
-                <meshStandardMaterial color="#4f5459" roughness={0.8} />
-            </mesh>
-            {/* curved central bow with its colonnade */}
-            <mesh castShadow position={[0, 7, 8]}>
-                <cylinderGeometry args={[7, 7, 14, 24, 1, false, -Math.PI / 2, Math.PI]} />
-                <meshStandardMaterial color="#efece2" roughness={0.85} />
-            </mesh>
-            {Array.from({ length: 7 }, (_, i) => {
-                const a = -Math.PI / 2 + (i / 6) * Math.PI;
-                return (
-                    <mesh key={i} castShadow position={[Math.sin(a) * 9, 3.2, 8 + Math.cos(a) * 9]}>
-                        <cylinderGeometry args={[0.4, 0.45, 6.4, 10]} />
-                        <meshStandardMaterial color="#f6f3ea" roughness={0.7} />
-                    </mesh>
-                );
-            })}
-            <mesh castShadow position={[0, 6.6, 8]}>
-                <cylinderGeometry args={[9.6, 9.6, 0.6, 24, 1, false, -Math.PI / 2, Math.PI]} />
-                <meshStandardMaterial color="#e6e2d6" roughness={0.8} />
-            </mesh>
-            <DetailMesh parts={trim} shadows />
-            <pointLight position={[3, 4, 17]} color="#ffcf8e" intensity={23} distance={19} />
-        </group>
-    );
-}
-
-const JEEP_TRIM: Detail[] = [
-    [[0, 1.22, 1.97], [1.62, .56, .12], '#333b31'],
-    [[0, .86, 2.03], [1.88, .14, .2], '#3b4538'],
-    [[-.61, 1.34, 2.05], [.3, .28, .16], '#c7b998'],
-    [[.61, 1.34, 2.05], [.3, .28, .16], '#c7b998'],
-    [[0, 1.98, .71], [1.4, .08, .09], '#535a4d'],
-    [[-.71, 1.7, .71], [.083, .57, .11], '#535a4d'],
-    [[.71, 1.7, .71], [.083, .57, .11], '#535a4d'],
-    ...[-.38, -.25, -.12, 0, .12, .25, .38].map(x => [[x, 1.22, 2.057], [.057, .35, .08], '#777865'] satisfies Detail),
-];
-
 /** A US jeep. */
 export function Jeep({ position, rotation = 0 }: { position: [number, number, number]; rotation?: number }) {
-    return (
-        <group position={position} rotation={[0, rotation, 0]}>
-            <mesh castShadow position={[0, 1, 0]}>
-                <boxGeometry args={[1.6, 0.7, 3.4]} />
-                <meshStandardMaterial color="#4e5634" roughness={0.8} />
-            </mesh>
-            <mesh castShadow position={[0, 1.1, 1.4]}>
-                <boxGeometry args={[1.5, 0.5, 1]} />
-                <meshStandardMaterial color="#4e5634" roughness={0.8} />
-            </mesh>
-            <mesh position={[0, 1.7, 0.75]} rotation={[-0.2, 0, 0]}>
-                <boxGeometry args={[1.5, 0.6, 0.05]} />
-                <meshStandardMaterial color="#9fb6c4" transparent opacity={0.5} />
-            </mesh>
-            <mesh position={[0, 1.36, 1.15]} rotation={[-Math.PI / 2, 0, 0]}>
-                <circleGeometry args={[0.3, 5]} />
-                <meshStandardMaterial color="#e8e4d6" />
-            </mesh>
-            <DetailMesh parts={JEEP_TRIM} />
-            {[[-0.8, 1.1], [0.8, 1.1], [-0.8, -1.1], [0.8, -1.1]].map(([x, z]) => (
-                <mesh key={`${x}${z}`} position={[x, 0.42, z]} rotation={[0, 0, Math.PI / 2]}>
-                    <cylinderGeometry args={[0.42, 0.42, 0.3, 12]} />
-                    <meshStandardMaterial color="#151515" />
-                </mesh>
-            ))}
-        </group>
-    );
+    return <Model build={buildJeep} position={position} rotation={[0, rotation, 0]} scale={2.5} roughness={.68} metalness={.15} />;
 }
+
+/** Standing water on the drive: flat, dark and mirror-smooth. */
+const PUDDLES: [number, number, number, number][] = [[-7, 4, 5.2, 2.1], [8, 9, 6.4, 1.8], [3, -6, 3.6, 1.4], [-17, 12, 4.6, 2.4], [20, 1, 4.4, 2.2], [-2, 17, 7, 2.2], [13, -11, 3, 1.2], [-13, -9, 3.8, 1.5]];
 
 export function Southwick1944() {
     const beat = useExperience(state => state.beatId);
     const reduced = beat.endsWith('-b');
     const briefing = beat.startsWith('dday-choice');
-    const yard = useMemo(() => groundNoise('#5b5e56', [9, 7], 71), []);
+    const yard = useMemo(() => {
+        const { map, bump, span } = gravel('#8b8578'), sheets = { map: map.clone(), bump: bump.clone() };
+        for (const t of [sheets.map, sheets.bump]) t.repeat.set(88 / span, 62 / span);
+        return sheets;
+    }, []);
     if (briefing) return (
         <group>
             <PlanningRoom dark naval subdued={reduced} />
@@ -904,12 +821,17 @@ export function Southwick1944() {
     );
     return (
         <group>
-            <Mood top="#26384d" horizon="#647783" />
-                <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, .07, 0]} receiveShadow>
-                    <planeGeometry args={[78, 52]} />
-                    <meshStandardMaterial map={yard} color="#83909a" roughness={.52} />
-                </mesh>
-                <SouthwickHouse position={[0, 0, -34]} />
+            <Mood top="#3b4c5f" horizon="#8996a0" />
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, .07, -3]} receiveShadow>
+                <planeGeometry args={[88, 62]} />
+                <meshStandardMaterial map={yard.map} bumpMap={yard.bump} bumpScale={2.4} color="#dcdad2" roughness={.5} userData-grain="none" />
+            </mesh>
+            {PUDDLES.map(([x, z, rx, rz], i) => <mesh key={i} rotation={[-Math.PI / 2, 0, i * .4]} position={[x, .085, z]} scale={[rx, rz, 1]} receiveShadow>
+                <circleGeometry args={[.5, 26]} />
+                <meshStandardMaterial color="#2c343a" roughness={.03} transparent opacity={.72} userData-grain="none" />
+            </mesh>)}
+            <Building build={buildSouthwick} at={[0, 0, -46]} lit={.42} clean />
+            <pointLight position={[0, 5.6, -24]} color="#ffcf8e" intensity={150} distance={34} />
             <WeatherPost reduced={reduced}/>
                 <Jeep position={[-14, 0, -6]} rotation={.4} />
                 <Jeep position={[16, 0, -8]} rotation={-.6} />
@@ -917,7 +839,7 @@ export function Southwick1944() {
                 <Flag position={[-25, 0, -20]} kind="us-1917" height={12} size={1.1} />
                 <Flag position={[25, 0, -20]} kind="uk" height={12} size={1.1} />
                 <Portrait officer="eisenhower" position={[1, 0, -12]} facing={.34} gesture="papers" />
-                <Trees count={45} innerRadius={52} outerRadius={143} seed={71} />
+                <Trees count={45} innerRadius={64} outerRadius={143} seed={71} />
                 <Rain center={[0, 0, -7]} />
                 <pointLight position={[-4, 4, -15]} color="#ffc288" intensity={24} distance={18} />
         </group>

@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '../../types';
-import { brickTexture } from '../textures';
+import { brickwork } from '../masonry';
 import { beam, box, piece, place, Scenery } from './geometry';
 
 const trim = '#e7dfc8';
@@ -79,7 +79,7 @@ export function YardDetails() {
 }
 
 export function PrintShop({ at }: { at: Vec3 }) {
-    const masonry = useMemo(() => brickTexture('#84533e', '#b8a48a', [2, 2], 41), []);
+    const masonry = useMemo(() => brickwork({ colour: '#84493a' }), []);
     const model = useMemo(() => [
         piece('wedge', [0, 7.5, 0], [8.7, 3.0, 6.3], '#514640'),
         box([0, 6.77, 3.12], [8.9, 0.34, 0.36], '#ad8d68'),
@@ -104,9 +104,8 @@ export function PrintShop({ at }: { at: Vec3 }) {
     ], []);
     return (
         <group position={at}>
-            <mesh position={[0, 3.45, 0]} castShadow receiveShadow>
+            <mesh position={[0, 3.45, 0]} material={masonry} castShadow receiveShadow>
                 <boxGeometry args={[8.6, 6.9, 6.2]} />
-                <meshStandardMaterial map={masonry} roughness={1} />
             </mesh>
             <Scenery pieces={model} shadow />
         </group>

@@ -6,18 +6,24 @@ import { PrintYard } from './places/Philadelphia';
    Samarkand set: deterministic layouts, shared textured materials, and
    instancing wherever a shape repeats. */
 /* eslint-disable react-refresh/only-export-components */
-import { useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useTranslation } from 'react-i18next';
 import * as THREE from 'three';
 import { Fire, mulberry32 } from './parts';
 import { useExperience } from '../store';
-import { Arcade, Cathedral, ClockFace, FountainJets, Gate, LouverStage, PrintShop, YardDetails } from './colonial/architecture';
+import { Cathedral, FountainJets, Gate, PrintShop, YardDetails } from './colonial/architecture';
 import { Aftermath, CampDetails, Capture, Fleet, GroundPatch, Grove, River, SiegeWorks, Snowfall, Standard } from './colonial/field';
 import { beam, box, piece, place, Scenery } from './colonial/geometry';
 import { Actor } from './colonial/people';
 import { Charter, EndingFrame, MeetingRoom } from './colonial/stages';
-import { brickTexture, pavingTexture } from './textures';
+import { pavingTexture } from './textures';
+import type { Vec3 } from '../types';
+import { Building } from './Building';
+import { BELL_AT, buildChurch, buildStateHouse, buildTerraces, STATE_METRE, type Row } from './colonial/buildings';
+import { buildBuckingham, palaceWing } from './landmarks';
+import { brickwork } from './masonry';
+import { mason } from './mason';
 
 /** Triangular prism for gable roofs and pediments: base on y=0, ridge along X. */
 export function gableGeometry(width: number, height: number, length: number) {
@@ -30,260 +36,70 @@ export function gableGeometry(width: number, height: number, length: number) {
 }
 
 const COLONIAL = {
-    brick: '#9a4b33',
-    brickDark: '#7f3c29',
-    mortar: '#d8c8b2',
+    brick: '#8f4c38',
+    brickDark: '#7b4030',
+    mortar: '#b7a78f',
     trim: '#f3efe6',
     slate: '#3d3f45',
 };
 
-let _mats: { brick: THREE.MeshStandardMaterial; brickDark: THREE.MeshStandardMaterial; trim: THREE.MeshStandardMaterial; slate: THREE.MeshStandardMaterial; glass: THREE.MeshStandardMaterial } | null = null;
+let _mats: { brick: THREE.MeshStandardMaterial; brickDark: THREE.MeshStandardMaterial; trim: THREE.MeshStandardMaterial; slate: THREE.MeshStandardMaterial } | null = null;
 export function colonialMats() {
     if (_mats) return _mats;
     _mats = {
-        brick: new THREE.MeshStandardMaterial({ map: brickTexture(COLONIAL.brick, COLONIAL.mortar, [6, 3], 31), roughness: 0.9 }),
-        brickDark: new THREE.MeshStandardMaterial({ map: brickTexture(COLONIAL.brickDark, '#c9b79f', [3, 2], 17), roughness: 0.92 }),
+        brick: brickwork({ colour: COLONIAL.brick, mortar: COLONIAL.mortar }),
+        brickDark: brickwork({ colour: COLONIAL.brickDark, mortar: '#c9b79f' }),
         trim: new THREE.MeshStandardMaterial({ color: COLONIAL.trim, roughness: 0.6 }),
         slate: new THREE.MeshStandardMaterial({ color: COLONIAL.slate, roughness: 0.75 }),
-        glass: new THREE.MeshStandardMaterial({ color: '#1f2a36', roughness: 0.15, metalness: 0.5, emissive: '#0d1520', emissiveIntensity: 0.4 }),
     };
     return _mats;
 }
 
-/** A grid of white-framed sash windows on one facade (instanced). */
+/** Rows of sash windows on one facade, each with a room behind the glass. */
 export function WindowGrid({
     width, rows, cols, y0, rowGap, z, x0 = 0,
 }: { width: number; rows: number; cols: number; y0: number; rowGap: number; z: number; x0?: number }) {
-    const m = colonialMats();
-    const n = rows * cols;
-    const place = (mesh: THREE.InstancedMesh | null, depth: number, scale: [number, number, number]) => {
-        if (!mesh) return;
-        const d = new THREE.Object3D();
-        let i = 0;
-        for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-                const x = x0 - width / 2 + (width / cols) * (c + 0.5);
-                d.position.set(x, y0 + r * rowGap, z + depth);
-                d.scale.set(...scale);
-                d.updateMatrix();
-                mesh.setMatrixAt(i++, d.matrix);
-            }
+    const build = useCallback(() => {
+        const m = mason(Math.round(width * 7 + rows + cols * 3)), face = m.face([x0, 0, z]);
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+            face.sash(-width / 2 + width / cols * (c + .5), y0 + r * rowGap, 1.15, 1.95, { cols: 3, rows: 4, head: 'keystone' });
         }
-        mesh.instanceMatrix.needsUpdate = true;
-    };
-    return (
-        <group>
-            <instancedMesh ref={(mm) => place(mm, 0, [1, 1, 1])} args={[undefined, m.trim, n]}>
-                <boxGeometry args={[1.5, 2.3, 0.2]} />
-            </instancedMesh>
-            <instancedMesh ref={(mm) => place(mm, 0.06, [1, 1, 1])} args={[undefined, m.glass, n]}>
-                <boxGeometry args={[1.15, 1.95, 0.2]} />
-            </instancedMesh>
-        </group>
-    );
-}
-
-function SashDetails({ width, rows, cols, y0, rowGap, z }: { width: number; rows: number; cols: number; y0: number; rowGap: number; z: number }) {
-    const model = useMemo(() => Array.from({ length: cols * rows }, (_, i) => {
-        const x = -width / 2 + width / cols * (i % cols + 0.5);
-        const y = y0 + Math.floor(i / cols) * rowGap;
-        return [
-            box([x, y, z + 0.22], [0.075, 1.94, 0.13], '#bfc1af'),
-            box([x, y - 0.12, z + 0.22], [1.16, 0.085, 0.13], '#d1cbb4'),
-            box([x, y + 0.52, z + 0.22], [1.16, 0.07, 0.13], '#bfc1af'),
-            box([x, y - 1.18, z + 0.15], [1.61, 0.2, 0.48], '#cbbea1'),
-            box([x, y + 1.19, z + 0.1], [1.66, 0.18, 0.34], '#ac775d'),
-        ];
-    }).flat(), [cols, rowGap, rows, width, y0, z]);
-    return <Scenery pieces={model} />;
+        return m.done();
+    }, [width, rows, cols, y0, rowGap, z, x0]);
+    return <Building build={build} />;
 }
 
 // ─── Independence Hall (Pennsylvania State House) ──────────────────────────
 export function IndependenceHall({ position = [0, 0, 0] as [number, number, number] }) {
-    const m = colonialMats();
-    const roof = useMemo(() => gableGeometry(14.9, 4.1, 38.8), []);
+    const [x, y, z] = BELL_AT;
     return (
         <group position={position}>
-            {/* main block */}
-            <mesh position={[0, 6, 0]} material={m.brick} castShadow receiveShadow>
-                <boxGeometry args={[38, 12, 14]} />
-            </mesh>
-            {/* white cornice + belt course */}
-            <mesh position={[0, 12.2, 0]} material={m.trim}>
-                <boxGeometry args={[38.6, 0.6, 14.6]} />
-            </mesh>
-            <mesh position={[0, 6.2, 0]} material={m.trim}>
-                <boxGeometry args={[38.2, 0.35, 14.2]} />
-            </mesh>
-            <mesh position={[0, 12.46, 0]} geometry={roof} material={m.slate} castShadow />
-            <Scenery pieces={[
-                box([0, 16.55, 0], [38.7, 0.16, 0.19], '#695d53'),
-                ...[-1, 1].flatMap(side => [-15, -8.5, 8.5, 15].flatMap(x => [
-                    box([x, 13.93, side * 4.6], [1.9, 1.66, 1.29], '#c6bda4'),
-                    box([x, 14, side * 5.28], [0.98, 1.25, 0.09], '#35464a'),
-                    piece('wedge', [x, 15.09, side * 4.66], [2.13, 0.7, 1.59], '#4b4c4f'),
-                ])),
-            ]} />
-            {/* chimneys */}
-            {[-15, 15].map((x) => (
-                <group key={x}>
-                    <mesh position={[x, 16.1, 0]} material={m.brickDark} castShadow>
-                        <boxGeometry args={[1.68, 4.5, 2.67]} />
-                    </mesh>
-                    <Scenery pieces={[
-                        box([x, 18.31, 0], [1.98, 0.37, 2.98], '#a18067'),
-                        box([x, 18.55, 0], [1.85, 0.15, 2.86], '#6a5750'),
-                    ]} />
-                </group>
-            ))}
-            <WindowGrid width={34} rows={2} cols={9} y0={3.4} rowGap={5.6} z={7.05} />
-            <SashDetails width={34} rows={2} cols={9} y0={3.4} rowGap={5.6} z={7.05} />
-            {/* front door with fanlight */}
-            <mesh position={[0, 2, 7.1]} material={m.trim}>
-                <boxGeometry args={[3, 4.2, 0.3]} />
-            </mesh>
-            <mesh position={[0, 1.9, 7.25]}>
-                <boxGeometry args={[2.2, 3.6, 0.1]} />
-                <meshStandardMaterial color="#3a2618" roughness={0.6} />
-            </mesh>
-            <Scenery pieces={[
-                piece('arch', [0, 3.55, 7.43], [2.91, 2.48, 1], '#e1d8c0'),
-                box([0, 0.22, 7.93], [3.69, 0.43, 1.63], '#a79b83'),
-                box([0, 0.11, 8.7], [4.05, 0.2, 0.74], '#b2a38a'),
-            ]} />
-            {/* tower on the back, rising above the roof */}
-            <group position={[0, 0, -10]}>
-                <mesh position={[0, 11, 0]} material={m.brick} castShadow>
-                    <boxGeometry args={[8, 22, 8]} />
-                </mesh>
-                <mesh position={[0, 22.3, 0]} material={m.trim}>
-                    <boxGeometry args={[8.6, 0.6, 8.6]} />
-                </mesh>
-                <LibertyBell position={[0,22.6,0]} />
-                {[-1,1].flatMap(x=>[-1,1].map(z=><mesh key={x+','+z} material={m.trim} position={[x*2.83,25,z*2.83]}>
-                    <boxGeometry args={[.68,5.1,.68]}/>
-                </mesh>))}
-                <mesh material={m.trim} position={[0,27.28,0]}><boxGeometry args={[6.72,.47,6.72]}/></mesh>
-                {/* octagonal belfry, dome and spire */}
-                <mesh position={[0, 29.6, 0]} material={m.trim} castShadow>
-                    <cylinderGeometry args={[2.6, 2.9, 4.2, 8]} />
-                </mesh>
-                <LouverStage at={[0, 29.5, 0]} />
-                <mesh position={[0, 31.64, 0]} material={m.trim}>
-                    <cylinderGeometry args={[2.72, 2.93, 0.39, 8]} />
-                </mesh>
-                <mesh position={[0, 32.4, 0]}>
-                    <sphereGeometry args={[2.5, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                    <meshStandardMaterial color="#6f8a7a" roughness={0.5} metalness={0.4} />
-                </mesh>
-                <mesh position={[0, 36.4, 0]} material={m.trim}>
-                    <coneGeometry args={[0.7, 6, 8]} />
-                </mesh>
-                <mesh position={[0, 39.6, 0]}>
-                    <sphereGeometry args={[0.35, 10, 8]} />
-                    <meshStandardMaterial color="#d9a441" metalness={0.8} roughness={0.25} />
-                </mesh>
-            </group>
-            {/* wing buildings joined by arcades */}
-            {[-1, 1].map((side) => (
-                <group key={side} position={[side * 30, 0, 2]}>
-                    <mesh position={[0, 4.5, 0]} material={m.brick} castShadow>
-                        <boxGeometry args={[10, 9, 10]} />
-                    </mesh>
-                    <mesh position={[0, 10.2, 0]} rotation={[0, Math.PI / 4, 0]} scale={[1, 1, 1]} material={m.slate}>
-                        <coneGeometry args={[7.4, 2.8, 4]} />
-                    </mesh>
-                    <WindowGrid width={8} rows={2} cols={3} y0={2.8} rowGap={4} z={5.05} />
-                    <SashDetails width={8} rows={2} cols={3} y0={2.8} rowGap={4} z={5.05} />
-                    <Arcade at={[-side * 8.25, 0, 1.9]} />
-                </group>
-            ))}
+            <Building build={buildStateHouse} lit={.05} />
+            <group position={[x * STATE_METRE, y * STATE_METRE, z * STATE_METRE]} scale={1.15}><LibertyBell position={[0, 0, 0]} /></group>
         </group>
     );
 }
 
-// ─── Georgian rowhouses lining the streets (instanced bodies + roofs) ──────
+// ─── Georgian rowhouses lining the streets ──────
+const TERRACES: Record<'philadelphia' | 'london' | 'winter', { metre: number; rows: Row[] }> = {
+    philadelphia: { metre: 1.35, rows: [
+        { at: [-62, 0, 3], turn: 0, count: 6 }, { at: [58, 0, -3], turn: 0, count: 5 }, { at: [-47, 0, 27], turn: Math.PI / 2, count: 6 },
+        { at: [64, 0, 27], turn: -Math.PI / 2, count: 6 }, { at: [0, 0, -62], turn: 0, count: 15 },
+    ] },
+    london: { metre: 1.2, rows: [
+        { at: [-83, 0, -58], turn: 0, count: 12 }, { at: [67, 0, -52], turn: 0, count: 10 }, { at: [-97, 2.6, -138], turn: 0, count: 16 },
+        { at: [59, 2.6, -137], turn: 0, count: 18 }, { at: [50, 0, 7], turn: -Math.PI / 2, count: 11 },
+    ] },
+    winter: { metre: 1.25, rows: [{ at: [-45, 0, -87], turn: 0, count: 7 }, { at: [44, 0, -86], turn: 0, count: 7 }, { at: [0, 0, -109], turn: 0, count: 13 }] },
+};
+const terraces = Object.fromEntries((['philadelphia', 'london', 'winter'] as const).map(style => {
+    const { metre, rows } = TERRACES[style];
+    const scaled = rows.map(r => ({ ...r, at: r.at.map(v => v / metre) as Vec3 }));
+    return [style, () => buildTerraces(scaled, style, metre)];
+})) as Record<'philadelphia' | 'london' | 'winter', () => ReturnType<typeof buildTerraces>>;
+
 function Rowhouses({ district = 'philadelphia' }: { district?: 'philadelphia' | 'london' | 'winter' }) {
-    const model = useMemo(() => {
-        const london = district === 'london';
-        const winter = district === 'winter';
-        const rand = mulberry32(london ? 33 : winter ? 8 : 4);
-        const brick = london ? ['#7d6659', '#94806a', '#77594e', '#a9947d']
-            : ['#a0664f', '#965c46', '#ac7558', '#886350'];
-        const rows: [number, number, number, number][] = london
-            ? [[-83, -62, 0, 12], [67, -56, 0, 10], [-97, -142, 0, 16], [59, -141, 0, 18], [53, 7, -Math.PI / 2, 11]]
-            : winter ? [[-45, -91, 0, 7], [44, -90, 0, 7], [0, -113, 0, 13]]
-                : [[-58, -5, 0, 7], [53, -12, 0, 5], [-48, 30, Math.PI / 2, 7], [69, 31, -Math.PI / 2, 8], [0, -57, 0, 15]];
-        return rows.flatMap(([x, z, yaw, count], row) => Array.from({ length: count }, (_, i) => {
-            const width = london ? 5.2 : 5.9;
-            const y = (winter ? 5 : london ? 8.6 : 7) + rand() * 3.25;
-            const a = (i - (count - 1) / 2) * (width + (london ? 0.56 : 0.84));
-            const lotX = x + Math.cos(yaw) * a;
-            const lotZ = z - Math.sin(yaw) * a;
-            const depth = 6 + rand() * 1.9;
-            const roof = 1.4 + rand() * 1.28;
-            const base = london && row >= 2 && row <= 3 ? 2.6 : 0;
-            return place([
-                box([0, y / 2, 0], [width, y, depth], brick[(i + row) % brick.length]),
-                piece('wedge', [0, y + roof / 2, 0], [width + 0.22, roof, depth + 0.55], winter ? '#bec9c8' : i % 3 ? '#584f4c' : '#51413c'),
-                box([0, y - 0.15, depth / 2], [width + 0.3, 0.27, 0.29], '#bdab91'),
-                box([width * 0.26, y + roof * 0.7, -0.29], [0.75, roof * 1.4, 0.86], brick[i % brick.length]),
-                box([width * 0.26, y + roof * 1.4, -0.29], [0.98, 0.22, 1.01], '#998473'),
-                box([0, 1.04, depth / 2 + 0.11], [0.98, 2.16, 0.19], i % 3 ? '#423934' : '#40554d'),
-                ...[0, 1].flatMap(floor => [-1.43, 1.43].flatMap(n => {
-                    const wy = 2.41 + floor * (y - 3.28);
-                    const wx = n + (i % 2 ? 0.14 : -0.08);
-                    return [
-                        box([wx, wy, depth / 2 + 0.05], [0.98, 1.49, 0.16], '#c6ad8b'),
-                        box([wx, wy, depth / 2 + 0.15], [0.75, 1.22, 0.12], i % 5 === 1 && floor === 0 ? '#ae885c' : '#394549'),
-                        box([wx, wy, depth / 2 + 0.23], [0.71, 0.079, 0.13], '#a69984'),
-                        box([wx, wy - 0.77, depth / 2 + 0.13], [1.08, 0.13, 0.34], '#bba587'),
-                    ];
-                })),
-            ], [lotX, base, lotZ], yaw);
-        }).flat());
-    }, [district]);
-    return <Scenery pieces={model} shadow />;
-}
-
-function Steeple({ position }: { position: [number, number, number] }) {
-    const m = colonialMats();
-    const roof = useMemo(() => gableGeometry(12.6, 4.1, 22.7), []);
-    return (
-        <group position={position}>
-            <mesh position={[0, 5, 0]} material={m.brick} castShadow>
-                <boxGeometry args={[12, 10, 22]} />
-            </mesh>
-            <mesh position={[0, 10.12, 0]} rotation={[0, Math.PI / 2, 0]} geometry={roof} material={m.slate} />
-            <mesh position={[0, 9.15, 12.7]} material={m.brickDark} castShadow>
-                <boxGeometry args={[6, 18.3, 6]} />
-            </mesh>
-            <WindowGrid width={11} rows={2} cols={3} y0={3.2} rowGap={4.95} z={11.03} />
-            <SashDetails width={11} rows={2} cols={3} y0={3.2} rowGap={4.95} z={11.03} />
-            <Scenery pieces={[
-                box([0, 0.37, 15.5], [5.1, 0.74, 2], '#a4977f'),
-                box([0, 2.17, 15.83], [2.22, 3.89, 0.22], '#584334'),
-                piece('arch', [0, 3.45, 15.96], [2.78, 2.14, 1], '#ddc9a5'),
-                ...[7.5, 13.35, 18.21, 23.53, 27.15].map((y, i) =>
-                    box([0, y, 12.7], [6.28 - i * 0.49, 0.38, 6.38 - i * 0.49], '#e0d4b6')),
-            ]} />
-            <mesh position={[0, 20.99, 12.7]} material={m.trim}>
-                <cylinderGeometry args={[2.48, 2.75, 5.37, 8]} />
-            </mesh>
-            <LouverStage at={[0, 21.03, 12.7]} />
-            <mesh position={[0, 25.19, 12.7]} material={m.trim}>
-                <cylinderGeometry args={[1.38, 1.88, 3.3, 8]} />
-            </mesh>
-            <mesh position={[0, 32.03, 12.7]} material={m.slate} castShadow>
-                <coneGeometry args={[1.48, 10.7, 8]} />
-            </mesh>
-            <Scenery pieces={[
-                piece('oval', [0, 37.56, 12.7], [0.54, 0.59, 0.54], '#b38f50'),
-                box([0, 38.41, 12.7], [0.15, 1.59, 0.15], '#b38f50'),
-                box([0, 38.61, 12.7], [1.36, 0.15, 0.15], '#b38f50'),
-            ]} />
-        </group>
-    );
+    return <Building build={terraces[district]} lit={district === 'winter' ? .35 : .08} />;
 }
 
 export function Philadelphia({visiting=false}:{visiting?:boolean}) {
@@ -309,8 +125,8 @@ export function Philadelphia({visiting=false}:{visiting?:boolean}) {
                 <planeGeometry args={[200, 10]} />
                 <meshStandardMaterial map={paving} roughness={0.9} />
             </mesh>
-            <IndependenceHall position={[0, 0, -22]} />
-            <Steeple position={[56, 0, 44]} />
+            <IndependenceHall position={[0, 0, -36]} />
+            <Building build={buildChurch} at={[88, 0, -46]} />
             <Rowhouses />
             <YardDetails />
             <PrintShop at={[-37, 0, 35]} />
@@ -539,38 +355,7 @@ export function YorktownField() {
 }
 
 // ─── Versailles, 1778: the court where Franklin bargains for a navy ────────
-function PalaceBlock({ width, depth, height, position, rotation = 0 }: { width: number; depth: number; height: number; position: [number, number, number]; rotation?: number }) {
-    const m = colonialMats();
-    const cols = Math.max(3, Math.round(width / 4.2));
-    return (
-        <group position={position} rotation={[0, rotation, 0]}>
-            <mesh position={[0, height / 2, 0]} castShadow receiveShadow>
-                <boxGeometry args={[width, height, depth]} />
-                <meshStandardMaterial color="#e9dfc6" roughness={0.85} />
-            </mesh>
-            {/* rusticated ground floor */}
-            <mesh position={[0, 2.2, 0]}>
-                <boxGeometry args={[width + 0.3, 4.4, depth + 0.3]} />
-                <meshStandardMaterial color="#ddd0b1" roughness={0.9} />
-            </mesh>
-            {/* gilded cornice and slate mansard */}
-            <mesh position={[0, height + 0.25, 0]}>
-                <boxGeometry args={[width + 0.8, 0.5, depth + 0.8]} />
-                <meshStandardMaterial color="#d6c49a" roughness={0.6} />
-            </mesh>
-            <mesh position={[0, height + 2.1, 0]} material={m.slate} castShadow>
-                <boxGeometry args={[width - 1.6, 3.4, depth - 1.6]} />
-            </mesh>
-            <mesh position={[0, height + 3.9, 0]}>
-                <boxGeometry args={[width - 1.4, 0.25, depth - 1.4]} />
-                <meshStandardMaterial color="#d9a441" metalness={0.8} roughness={0.3} />
-            </mesh>
-            <WindowGrid width={width - 3} rows={3} cols={cols} y0={2.6} rowGap={4.6} z={depth / 2 + 0.05} />
-            <SashDetails width={width - 3} rows={3} cols={cols} y0={2.6} rowGap={4.6} z={depth / 2 + 0.05} />
-            <Scenery pieces={[4.7, 9.1].map(y => box([0, y, depth / 2 + 0.2], [width + 0.12, 0.2, 0.48], '#c0ad8b'))} />
-        </group>
-    );
-}
+const CORPS = palaceWing(17, 13, true, 21), WING_LEFT = palaceWing(8, 11, false, 22), WING_RIGHT = palaceWing(8, 11, false, 23);
 
 function VersaillesGardens() {
     const paving = useMemo(() => pavingTexture([12, 12]), []);
@@ -611,32 +396,9 @@ function VersaillesGardens() {
                 <meshStandardMaterial color="#e6dcc4" roughness={1} />
             </mesh>
             {/* the palace: corps de logis with two forward wings round the court */}
-            <PalaceBlock width={64} depth={14} height={14} position={[0, 0, -42]} />
-            <PalaceBlock width={30} depth={12} height={13} position={[-38, 0, -22]} rotation={Math.PI / 2} />
-            <PalaceBlock width={30} depth={12} height={13} position={[38, 0, -22]} rotation={-Math.PI / 2} />
-            {/* central pavilion with a gilded clock pediment */}
-            <group position={[0, 0, -34.6]}>
-                <mesh position={[0, 8.5, 0]} castShadow>
-                    <boxGeometry args={[14, 17, 1.6]} />
-                    <meshStandardMaterial color="#f1e8d2" roughness={0.8} />
-                </mesh>
-                {[-5, -1.7, 1.7, 5].map((x) => (
-                    <mesh key={x} position={[x, 8, 1]} castShadow>
-                        <cylinderGeometry args={[0.45, 0.5, 11, 12]} />
-                        <meshStandardMaterial color="#f6efdc" roughness={0.6} />
-                    </mesh>
-                ))}
-                <ClockFace at={[0, 15.22, 1.03]} ornate />
-                <Scenery pieces={[
-                    piece('arch', [0, 14.22, 1.16], [5.66, 4.39, 1.4], '#b99251'),
-                    ...[-1, 1].map(s => piece('oval', [s * 3.08, 14.76, 1.18], [2.1, 1.09, 0.33], '#c3a375', [0, 0, s * 0.35])),
-                ]} />
-                {/* balcony of the king's bedchamber */}
-                <mesh position={[0, 9.4, 1.6]}>
-                    <boxGeometry args={[9, 0.4, 2]} />
-                    <meshStandardMaterial color="#d9a441" metalness={0.8} roughness={0.3} />
-                </mesh>
-            </group>
+            <Building build={CORPS} at={[0, 0, -45]} clean />
+            <Building build={WING_LEFT} at={[-41, 0, -19]} turn={Math.PI / 2} clean />
+            <Building build={WING_RIGHT} at={[41, 0, -19]} turn={-Math.PI / 2} clean />
             <Gate at={[0, 0, -2]} />
             {/* boxwood parterre */}
             <instancedMesh
@@ -713,65 +475,6 @@ export function Versailles() {
 }
 
 // ─── London, 1776: the King's house at the end of the Mall ─────────────────
-/** Buckingham House as George III knew it: a red-brick Georgian mansion. */
-function BuckinghamHouse({ position }: { position: [number, number, number] }) {
-    const m = colonialMats();
-    const pediment = useMemo(() => gableGeometry(11.4, 2.6, 1.4), []);
-    return (
-        <group position={position}>
-            <mesh position={[0, 8, 0]} material={m.brick} castShadow receiveShadow>
-                <boxGeometry args={[40, 16, 14]} />
-            </mesh>
-            <mesh position={[0, 16.3, 0]} material={m.trim}>
-                <boxGeometry args={[40.8, 0.7, 14.8]} />
-            </mesh>
-            {/* balustrade + statues on the parapet */}
-            <mesh position={[0, 17.3, 6.6]} material={m.trim}>
-                <boxGeometry args={[40, 1.3, 0.5]} />
-            </mesh>
-            {[-14, -5, 5, 14].map((x) => (
-                <mesh key={x} position={[x, 18.8, 6.6]} material={m.trim} castShadow>
-                    <capsuleGeometry args={[0.4, 1.4, 4, 8]} />
-                </mesh>
-            ))}
-            <WindowGrid width={36} rows={3} cols={9} y0={3.2} rowGap={4.8} z={7.05} />
-            <SashDetails width={36} rows={3} cols={9} y0={3.2} rowGap={4.8} z={7.05} />
-            <Scenery pieces={[
-                ...[1.15, 5.5, 10.8, 15.7].map(y => box([0, y, 7.05], [40.5, 0.24, 0.31], '#bfb194')),
-                ...[-19.78, 19.78].flatMap(x => Array.from({ length: 17 }, (_, i) =>
-                    box([x, 0.48 + 0.94 * i, 7.17], [0.63 + (i % 2) * 0.21, 0.53, 0.36], '#c9bba4'))),
-            ]} />
-            {/* pedimented portico */}
-            <group position={[0, 0, 7.6]}>
-                {[-4.5, -1.5, 1.5, 4.5].map((x) => (
-                    <mesh key={x} position={[x, 5, 0]} material={m.trim} castShadow>
-                        <cylinderGeometry args={[0.5, 0.55, 10, 12]} />
-                    </mesh>
-                ))}
-                <mesh position={[0, 10.3, 0]} material={m.trim}>
-                    <boxGeometry args={[11.4, 0.7, 1.6]} />
-                </mesh>
-                <mesh position={[0, 10.65, 0]} rotation={[0, Math.PI / 2, 0]} geometry={pediment} material={m.trim} castShadow />
-            </group>
-            {/* service wings with quadrant colonnades */}
-            {[-1, 1].map((s) => (
-                <group key={s} position={[s * 30, 0, 10]}>
-                    <mesh position={[0, 5, 0]} material={m.brick} castShadow>
-                        <boxGeometry args={[10, 10, 18]} />
-                    </mesh>
-                    <mesh position={[0, 10.4, 0]} material={m.slate}>
-                        <boxGeometry args={[9.4, 1.2, 17.4]} />
-                    </mesh>
-                    <group rotation={[0, s * Math.PI / 2, 0]}>
-                        <WindowGrid width={14} rows={2} cols={4} y0={2.8} rowGap={4} z={5.05} />
-                        <SashDetails width={14} rows={2} cols={4} y0={2.8} rowGap={4} z={5.05} />
-                    </group>
-                </group>
-            ))}
-        </group>
-    );
-}
-
 export function London() {
     const beat = useExperience(s => s.beatId);
     const line = useExperience(s => s.narrationIndex);
@@ -796,7 +499,7 @@ export function London() {
             <GroundPatch at={[0, 0.04, 57]} size={[16, 77]} color="#9f9273" seed={47} />
             <GroundPatch at={[-14.5, 0.041, 56]} size={[3.6, 77]} color="#978972" seed={14} />
             <GroundPatch at={[14.5, 0.041, 56]} size={[3.6, 77]} color="#978972" seed={14} />
-            <BuckinghamHouse position={[0, 0, -31]} />
+            <Building build={buildBuckingham} at={[0, 0, -34]} />
             <Grove at={[-10.5, 0, 49]} count={15} span={[5, 79]} seed={11} />
             <Grove at={[10.5, 0, 49]} count={15} span={[5, 79]} seed={19} />
             <Cathedral at={[-62, 0.9, -124]} />
@@ -811,21 +514,19 @@ export function London() {
 // ─── Outside Philadelphia, winter 1777–78: a field battle in the snow ──────
 function StoneHouse({ position }: { position: [number, number, number] }) {
     const m = colonialMats();
-    const masonry = useMemo(() => brickTexture('#81796b', '#a99f89', [3, 3], 88), []);
+    const masonry = useMemo(() => brickwork({ colour: '#8d8474', mortar: '#a99f89', course: .42, long: 1.9, flemish: false, vary: 1.2 }), []);
     const roof = useMemo(() => gableGeometry(12.8, 3.9, 19.4), []);
     const snowRoof = useMemo(() => gableGeometry(12.55, 3.85, 18.86), []);
     return (
         <group position={position}>
-            <mesh position={[0, 5.3, 0]} castShadow receiveShadow>
+            <mesh position={[0, 5.3, 0]} material={masonry} castShadow receiveShadow>
                 <boxGeometry args={[18, 10.6, 12]} />
-                <meshStandardMaterial map={masonry} roughness={1} />
             </mesh>
             <mesh position={[0, 10.57, 0]} geometry={roof} material={m.slate} castShadow />
             <mesh position={[0.14, 10.82, 0.04]} geometry={snowRoof}>
                 <meshStandardMaterial color="#d5e0e3" roughness={1} />
             </mesh>
             <WindowGrid width={15} rows={2} cols={5} y0={2.55} rowGap={4.72} z={6.05} />
-            <SashDetails width={15} rows={2} cols={5} y0={2.55} rowGap={4.72} z={6.05} />
             {[-6.5, 6.5].map(x => (
                 <mesh key={x} position={[x, 13.2, 0]} material={m.brickDark}>
                     <boxGeometry args={[1.3, 4.5, 1.42]} />
