@@ -210,8 +210,8 @@ export const coldWarScript: ExperienceScript = {
         { when: 'b59-refused', text: 'Vasili Arkhipov hardly ever spoke about that afternoon in B-59, not even to his wife.' },
         { when: 'b59-waited', text: 'An hour is missing from the log of B-59. Nobody ever asked Vasili Arkhipov what he had been waiting for.' },
         { when: 'b59-stopped', text: 'Only a handful of men knew that Vasili Arkhipov had first said yes. They kept it to themselves.' },
-        { when: 'b59-water', text: 'The sailor with the headphones forgot the depth and the date. He never forgot the officer who carried a mug of water to him through the whole boat.' },
-        { when: 'b59-valve', text: 'One valve on B-59 stayed as it was until the boat was scrapped. An officer had shut it with his own hands, and nobody wanted to touch it.' },
+        { when: 'b59-water', unless: 'b59-launch', text: 'The sailor with the headphones forgot the depth and the date. He never forgot the officer who carried a mug of water to him through the whole boat.' },
+        { when: 'b59-valve', unless: 'b59-launch', text: 'One valve on B-59 stayed as it was until the boat was scrapped. An officer had shut it with his own hands, and nobody wanted to touch it.' },
     ],
 
     characters: {

@@ -506,7 +506,7 @@ export interface ExperienceScript {
     beats: Record<string, Beat>;
     endings: EndingDef[];
     /** Lines that join whichever ending is reached, before its last one, for players who carry their flag. */
-    memories?: (NarrationLine & { when: string })[];
+    memories?: (NarrationLine & { when: string; unless?: string })[];
     /** Historical figures who appear in the episode, by id. */
     characters?: Record<string, CharacterDef>;
     /** Fallback ending id if nothing matches. */

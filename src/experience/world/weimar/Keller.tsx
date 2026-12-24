@@ -23,7 +23,7 @@ const M = 4.5, WIDE = 12, HIGH = 7.6, BACK = -13, FRONT = 17, EDGE = -8.6, FLOOR
 type Hour = 'night' | 'evening' | 'ruin';
 function useHour(): { hour: Hour; id: string; line: number; early: boolean } {
     const { id, line, ending } = useStage(), early = id === 'elser-nine' || ending === 'carpenter';
-    const hour = ending || (id === 'elser-blast' || id === 'elser-nine') && line > 1 ? 'ruin' : id === 'elser-blast' || id === 'elser-nine' ? 'evening' : 'night';
+    const hour = ending || (id === 'elser-blast' || id === 'elser-nine') && line > 1 ? 'ruin' : id === 'elser-blast' || id === 'elser-nine' || id === 'elser-gone' ? 'evening' : 'night';
     return { hour, id, line, early };
 }
 
@@ -149,7 +149,7 @@ export function Keller() {
     const items = useMemo(() => shell(ruin), [ruin]), rubble = useMemo(wreck, []);
     const floor = useMemo(() => { const { map, bump, span } = planks('#6f4c30'), m = map.clone(), n = bump.clone(); for (const t of [m, n]) t.repeat.set(WIDE * 2 * M / span, 30 * M / span); return { m, n }; }, []);
     useEffect(() => () => { floor.m.dispose(); floor.n.dispose(); }, [floor]);
-    const working = night && id !== 'elser-gone' && id !== 'elser-empty', walking = id === 'explore-keller', swept = useDone('elser-dust');
+    const working = night && id !== 'elser-empty', walking = id === 'explore-keller', swept = useDone('elser-dust');
     return <group>
         <group scale={M}>
             <mesh rotation-x={-Math.PI / 2} position={[0, .004, 2]} receiveShadow><planeGeometry args={[WIDE * 2, 30]} /><meshStandardMaterial map={floor.m} bumpMap={floor.n} bumpScale={.5} roughness={.52} userData-grain="none" /></mesh>
@@ -175,7 +175,8 @@ export function Keller() {
         {night && <>
             {WINDOWS.slice(0, 4).map((z, i) => <Moon key={z} z={z} i={i} />)}
             {working && <Torch walking={walking} />}
-            <hemisphereLight args={['#7f97c4', '#2a2018', .34]} />
+            {id === 'elser-empty' && <><pointLight position={[-2.6 * M, 2.6 * M, -3.4 * M]} color="#ffcb8a" intensity={150} distance={60} decay={1.4} /><Moon z={-6} i={0} /></>}
+            <hemisphereLight args={['#8ba4d4', '#382a1e', working ? .5 : 1.15]} />
         </>}
         {evening && <>
             {[[-6, 0], [6, 0], [0, 7.5]].map(([x, z]) => <pointLight key={x} position={[x * M, 5.6 * M, z * M]} color="#ffd59a" intensity={620} distance={92} decay={1.45} />)}

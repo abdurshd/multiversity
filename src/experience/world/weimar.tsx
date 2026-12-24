@@ -371,6 +371,12 @@ const buildBendlerRoofs = () => mergeGeometries([
     wingRoof(0, -80, 100, 22, 27.8, 7.5), wingRoof(-40, -49, 20, 48, 27.8, 6.5), wingRoof(40, -49, 20, 48, 27.8, 6.5),
 ]);
 
+/** The rest of the street and the blocks behind it: tenements in grey and ochre, four and five storeys, with gaps where bombs fell. */
+const TIERGARTEN: House[] = [
+    ...[-1, 1].flatMap(side => [0, 1, 2, 4, 5, 6].map((i): House => ({ at: [side * (63 + i * 19.6), 0, -30 - (i % 3) * 1.4], wide: 14.2, deep: 11, floors: 3 + (i + (side > 0 ? 1 : 0)) % 2, wall: ['#a89c86', '#978f82', '#b3a48a', '#8f8a80'][(i + (side > 0 ? 2 : 0)) % 4], trim: '#c4baa4', roof: '#54504d', balconies: i % 2 === 0, seed: i * 3 + side }))),
+    ...[-4, -3, -2, -1, 0, 2, 3, 4].map((i): House => ({ at: [i * 26, 0, -128 - Math.abs(i % 3) * 5], wide: 18.6, deep: 12, floors: 4, wall: ['#9c9280', '#a69a86', '#8d877c'][Math.abs(i) % 3], trim: '#bdb39e', roof: '#4e4a48', seed: 40 + i })),
+];
+
 function Bendlerblock() {
     // bricks shaken loose by the bombing, swept into heaps against the walls
     const rubble = useMemo(() => [[-26, 24, 6], [31, 32, 7], [45, -22, 5], [-29, -30, 4]].flatMap(([x, z, wide], heap) => Array.from({ length: 70 }, (_, i) => {
@@ -389,8 +395,9 @@ function Bendlerblock() {
             <Model build={staffCar} position={[24, .05, -46]} rotation={[0, -1.5, 0]} scale={2.3} roughness={.35} metalness={.25} grain="none" />
             <Truck at={[24, .05, -31]} heading={-.25} color="#5b5f52" canvas="#6d6c58" />
             <Truck at={[-25, .05, -52]} heading={.1} color="#5b5f52" canvas="#6d6c58" />
-            <SmokeColumn at={[-70, 0, -110]} height={60} color="#4b4746" spread={2.2} />
-            <SmokeColumn at={[90, 0, -40]} height={50} color="#59534e" spread={2} />
+            <Houses list={TIERGARTEN} metre={1.35} lit={.05} day={1} />
+            <SmokeColumn at={[-70, 0, -160]} height={60} color="#4b4746" spread={2.2} />
+            <SmokeColumn at={[122, 0, -70]} height={50} color="#59534e" spread={2} />
         </group>
     );
 }

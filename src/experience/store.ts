@@ -366,7 +366,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
             .sort((a, b) => b.priority - a.priority);
         const chosen = matches[0] ?? script.endings.find((e) => e.id === script.defaultEnding);
         const told = chosen?.epilogue.filter(({ when }) => !when || flags.includes(when)) ?? [];
-        told.splice(Math.max(1, told.length - 1), 0, ...(script.memories ?? []).filter(({ when }) => flags.includes(when)));
+        told.splice(Math.max(1, told.length - 1), 0, ...(script.memories ?? []).filter(({ when, unless }) => flags.includes(when) && !(unless && flags.includes(unless))));
         const ending = chosen ? { ...chosen, epilogue: told } : null;
         const known = get().discovered;
         const newWorld = !!ending && !known.includes(ending.id);

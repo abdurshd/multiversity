@@ -254,7 +254,7 @@
     "resumeNote": "Your place is saved by scene. Battles resume at the briefing."
   },
   "guide": {
-    "fictional": "Pick an option, then confirm. This decision has no historical counterpart, so the gauge stays unchanged.",
+    "fictional": "Pick an option, then confirm.",
     "seals": "Spend seals on three articles. You can revise them before you send the agreement.",
     "help": "How to play",
     "skip": "Skip introduction",
