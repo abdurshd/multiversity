@@ -14,49 +14,12 @@ import { Model } from '../Model';
 import { Bookcase, Chandelier, Drapes, Room, Rug, Sash, type Opening, type RoomLook } from '../Rooms';
 import type { Vec3 } from '../../types';
 import { mulberry32 } from '../parts';
-import { Blocks, LandmarkSign, WindowBay, type Block } from './details';
+import { Blocks, type Block } from './details';
 import { civilTexture } from './textures';
 import { PeriodFigure } from './figures';
 import { OfficeLife } from './office';
 import { momentOf, type Moment } from './officeMoments';
 import { whiteHouseScenes } from './useLincolnScene';
-
-export function TelegraphOffice({ label }: { label: string }) {
-    const signal = useRef<THREE.MeshStandardMaterial>(null);
-    useFrame(({ clock }) => {
-        if (signal.current) {
-            const t = clock.elapsedTime;
-            signal.current.emissiveIntensity = 0.48 + Math.max(0, Math.sin(t * 4.2)) ** 8 * 0.7;
-        }
-    });
-    return <group position={[15, 0, -12]}>
-        <Blocks pieces={[
-            { position: [0, 4.22, -2.6], size: [12, 8.44, 0.45], color: '#937457' },
-            { position: [-6, 4.22, 0.7], size: [0.45, 8.44, 6.6], color: '#a18360' },
-            { position: [6, 4.22, 0.7], size: [0.45, 8.44, 6.6], color: '#947657' },
-            { position: [0, 8.62, 0.7], size: [13, 0.54, 8.6], color: '#4b3b37' },
-            { position: [0, 7.79, 4], size: [12, 1.18, 0.42], color: '#8e7058' },
-            { position: [0, 7.13, 4.2], size: [12.3, 0.23, 0.42], color: '#c49e6e' },
-            { position: [0, 0.19, 2.6], size: [12.5, 0.36, 6.6], color: '#543b2f' },
-            { position: [0, 2.55, 2.18], size: [8.6, 0.28, 1.86], color: '#6d4a34' },
-            { position: [0, 1.42, 2.07], size: [8.05, 2.1, 0.46], color: '#5c3f32' },
-            { position: [1.1, 2.78, 2.16], size: [1.25, 0.15, 0.64], color: '#2e2827' },
-            { position: [1.2, 3.05, 2.18], size: [0.11, 0.4, 0.12], color: '#af8959' },
-            { position: [1.17, 3.16, 2.22], size: [0.74, 0.13, 0.12], color: '#302b29' },
-            { position: [-1.05, 2.71, 2.35], size: [1.57, 0.04, 0.84], color: '#e3c794', yaw: 0.2 },
-            { position: [-1.28, 2.76, 2.15], size: [1.2, 0.045, 0.53], color: '#d6b383', yaw: -0.3 },
-            ...[-5.8, 5.8].map((x): Block => ({ position: [x, 3.54, 4.13], size: [0.38, 7.08, 0.43], color: '#c5a47c' })),
-        ]}/>
-        <LandmarkSign label={label} position={[0, 7.80, 4.231]} width={7.9} height={0.91} />
-        <group position={[-3.38, 3.9, -2.31]}><WindowBay glow /></group>
-        <group position={[3.38, 3.9, -2.31]}><WindowBay glow /></group>
-        <mesh position={[-2.48, 3.48, 2.0]}>
-            <cylinderGeometry args={[0.23, 0.33, 0.54, 12]} />
-            <meshStandardMaterial ref={signal} color="#ffc681" emissive="#f09a47" />
-        </mesh>
-        <pointLight position={[-2.2, 4.45, 3.75]} color="#ffb267" intensity={31} distance={18} />
-    </group>;
-}
 
 const LINCOLN_WINDOWS: Opening[] = [-10.4, -5.4, 5.4, 10.4].map(at => ({ at, y: 2.8, w: 2.7, h: 7 }));
 const hearth = () => buildFireplace('#dcd4c4');

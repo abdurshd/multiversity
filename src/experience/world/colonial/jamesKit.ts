@@ -7,13 +7,13 @@ const plank = (w: number, h: number, d: number, colour: string, at: Triple, turn
 /** Any pole between two points. */
 function pole(from: Triple, to: Triple, radius: number, colour: string) {
     const [x, y, z] = [to[0] - from[0], to[1] - from[1], to[2] - from[2]], long = Math.hypot(x, y, z);
-    return piece(pipe(radius, long, radius, 8), colour, [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2], [Math.acos(Math.min(1, Math.max(-1, y / long))), Math.atan2(x, z), 0]);
+    return piece(pipe(radius, long, radius, 8), colour, [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2], [Math.atan2(z, y), 0, -Math.asin(Math.min(1, Math.max(-1, x / long)))]);
 }
 
 /** An officers' marquee with its front rolled up: 7 by 4.4 metres, striped, with a scalloped edge. */
 export function buildMarquee(stripe: string) {
     const out: BufferGeometry[] = [], half = 3.5, deep = 2.2, eave = 2.35, ridge = 3.55, n = 20, w = half * 2 / n, slope = Math.atan((ridge - eave) / deep), run = Math.hypot(ridge - eave, deep);
-    const tongue = new Shape([]);
+    const tongue = new Shape();
     tongue.moveTo(-w / 2, 0); tongue.lineTo(-w / 2, -.14); tongue.quadraticCurveTo(0, -.36, w / 2, -.14); tongue.lineTo(w / 2, 0);
     for (let i = 0; i < n; i++) {
         const x = -half + (i + .5) * w, colour = i % 2 ? '#e8dfca' : stripe;

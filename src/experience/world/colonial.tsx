@@ -16,7 +16,7 @@ import { Aftermath, CampDetails, Capture, Fleet, GroundPatch, Grove, River, Sieg
 import { beam, box, piece, Scenery } from './colonial/geometry';
 import { Actor, Courier, Formation } from './colonial/people';
 import { Charter, EndingFrame } from './colonial/stages';
-import { JamesCamp } from './colonial/JamesCamp';
+import { JamesCamp, TheCall } from './colonial/JamesCamp';
 import { MeetingRoom } from './colonial/StateRooms';
 import { WinterCamp } from './colonial/winter';
 import { pavingTexture } from './textures';
@@ -277,6 +277,7 @@ export function RailFence({ from, to, sturdy = false }: { from: [number, number]
 
 export function YorktownField() {
     const beat = useExperience(s => s.beatId);
+    const line = useExperience(s => s.narrationIndex);
     const alone = beat === 'yorktown-alone' || beat === 'surrender-alone';
     const french = beat === 'yorktown-protectorate' || beat === 'french-victory';
     const lost = beat === 'yorktown-defeat';
@@ -305,6 +306,7 @@ export function YorktownField() {
             <Grove at={[67, 0, -44]} count={24} span={[30, 80]} seed={41} />
             <Grove at={[0, 4.5, -158]} count={28} span={[205, 8]} seed={21} />
             {aftermath && <Aftermath mode={mode} />}
+            {(beat === 'surrender' && line === 2 || beat === 'surrender-alone' && line === 1) && <TheCall />}
             {beat === 'ending' && <EndingFrame scene={mode === 'french' ? 'french' : 'siege-loss'} />}
         </group>
     );

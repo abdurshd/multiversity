@@ -21,6 +21,7 @@ import { Column } from '../../people/Column';
 import { Model } from '../Model';
 import { buildCart, buildFieldTourer, buildTaxi } from './motors';
 import { buildTower } from './tower';
+import { MarneFields } from './MarneFields';
 import { Batch, Grove, Surface, type Placement } from './scenery';
 
 import { marneRoad as roadZ } from '../../battle/landforms';
@@ -203,6 +204,8 @@ function Advance() {
     </>;
 }
 
+const STUBBLE: Vec3 = [-40, .06, 19], STUBBLE_SIZE: [number, number] = [56, 48];
+
 export function MarneSet() {
     const beat = useExperience((s) => s.beatId);
     const battle = beat === 'marne-wheel' || beat === 'marne-encircle';
@@ -217,7 +220,7 @@ export function MarneSet() {
             <Road offset={-1.7} width={0.37} height={0.095} color="#8d805f" />
             <Road offset={1.7} width={0.44} height={0.095} color="#968469" />
             <Grove positions={roadsideTrees} style="poplar" seed={45} />
-            <WheatField />
+            {beat === 'explore-marne' ? <><Surface at={STUBBLE} size={STUBBLE_SIZE} kind="stubble" tile={10} /><MarneFields /></> : <WheatField />}
             <Village />
             <Paris />
             {battle ? <Many build={buildTaxi} items={CABS} roughness={.5} metalness={.1} /> : <Traffic />}

@@ -81,7 +81,7 @@ function BritishCamp({ deciding }: { deciding: boolean }) {
         </>}
         <Fire position={[-22.8, 0, 3.2]} scale={.8} />
         <Standard side="british" at={[11, 0, -19.5]} height={11} />
-        <Camp at={[-31, 0, -22]} turn={.5} long={5} rows={2} scale={2.1} bells={false} /><Camp at={[30, 0, 14]} turn={-1.3} long={4} rows={2} scale={2.1} bells={false} seed={9} />
+        <Camp at={[-50, 0, -30]} turn={.6} long={5} rows={2} scale={2.1} bells={false} /><Camp at={[48, 0, 16]} turn={-1.5} long={4} rows={2} scale={2.1} bells={false} seed={9} />
         <Fleet mode="defeat" />
     </>;
 }
@@ -105,7 +105,7 @@ function LafayetteCamp({ line, reporting }: { line: number; reporting: boolean }
         </group>
         <Fire position={[-16.4, 0, -4.1]} scale={.8} />
         <Standard side="continental" at={[-10.4, 0, -20]} height={11} />
-        <Camp at={[-32, 0, -20]} turn={.5} long={5} rows={2} scale={2.1} bells={false} /><Camp at={[33, 0, -12]} turn={-.8} long={4} rows={2} scale={2.1} bells={false} seed={9} />
+        <Camp at={[-48, 0, -26]} turn={.5} long={4} rows={2} scale={2.1} bells={false} /><Camp at={[50, 0, -26]} turn={-.6} long={4} rows={2} scale={2.1} bells={false} seed={9} />
         <Grove at={[6, 0, -52]} count={22} span={[120, 18]} seed={64} />
     </>;
 }
@@ -121,4 +121,13 @@ export function JamesCamp({ beat }: { beat: string }) {
         <Grove at={[-74, 0, -40]} count={20} span={[28, 90]} seed={19} /><Grove at={[74, 0, -44]} count={22} span={[30, 90]} seed={41} /><Grove at={[0, 4.5, -158]} count={26} span={[205, 8]} seed={21} />
         {british ? <BritishCamp deciding={beat === 'james-choice'} /> : <LafayetteCamp line={line} reporting={beat !== 'james-lafayette'} />}
     </group>;
+}
+
+/** After the surrender Cornwallis pays a call, and finds out who used to stand behind his chair. */
+export function TheCall() {
+    return <>
+        <Notable model="lafayette" at={[1.3, 0, -5.6]} facing={-1.1} metre={M} clip="present" />
+        <Notable model="james" at={[-.3, 0, -6.4]} facing={-.75} metre={M} clip="breathe" />
+        <Notable model="cornwallis" at={[-2.7, 0, -4.7]} facing={1.85} metre={M} clip="listen" />
+    </>;
 }

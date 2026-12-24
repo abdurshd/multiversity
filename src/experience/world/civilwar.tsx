@@ -11,7 +11,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Camp } from './Camp';
 import { Citizens, Fire, Particles, Trees, mulberry32 } from './parts';
-import { Blocks, GroundDetail, LandmarkSign, WindowBay, type Block } from './civilwar/details';
+import { Blocks, GroundDetail, WindowBay, type Block } from './civilwar/details';
 import { useLincolnScene, whiteHouseScenes } from './civilwar/useLincolnScene';
 import { AntietamCreek, FieldSurface, Orchard } from './civilwar/fields';
 import { Farmland } from './civilwar/Farmland';
@@ -22,14 +22,14 @@ import { buildShoal, buildSumter, GARRISON } from './civilwar/sumter';
 import { Crowd } from '../people/Crowd';
 import { PeriodFigure } from './civilwar/figures';
 import { Sea } from '../look/Sea';
-import { LincolnEndingCamera, MarchingRanks, TelegraphOffice, WashingtonAction } from './civilwar/staging';
+import { Depot, ElectionNight, TelegraphOffice } from './civilwar/ElectionNight';
+import { LincolnEndingCamera, MarchingRanks, WashingtonAction } from './civilwar/staging';
 import { PeriodTheatre } from './civilwar/theatre';
 import { useExperience } from '../store';
 import { RailFence, WindowGrid, colonialMats, gableGeometry } from './colonial';
 import { Building } from './Building';
 import { ASHLAR, buildCapitol, buildHomesteads, buildLincolnHome, buildStatehouse, buildStores, buildWhiteHouse, HOME_METRE, type Homestead } from './civilwar/buildings';
 import { Model } from './Model';
-import { buildLocomotive } from './vehicles';
 import { UnionLine } from './civilwar/UnionLine';
 import { buildBarrel, buildCarriage } from '../battle/machines';
 
@@ -369,41 +369,6 @@ function TelegraphLine({ from, to, poles = 8 }: { from: [number, number]; to: [n
 }
 
 /** An American 4-4-0 with steam drifting from its balloon stack. */
-function Locomotive({ position, rotation = 0 }: { position: [number, number, number]; rotation?: number }) {
-    return (
-        <group position={position} rotation={[0, rotation, 0]}>
-            <Model build={buildLocomotive} rotation={[0, Math.PI / 2, 0]} scale={1.35} roughness={.42} metalness={.4} />
-            <group position={[4.8, 6, 0]}>
-                <Particles count={24} area={3.2} height={8} color="#b8a79d" size={0.48} speed={0.43} />
-            </group>
-        </group>
-    );
-}
-
-function Rails({ z, length = 360 }: { z: number; length?: number }) {
-    const sleepers = useMemo(() => Array.from({ length: Math.floor(length / 1.35) }, (_, i): Block => ({
-        position: [-length / 2 + i * 1.35, 0.16, 0],
-        size: [0.23, 0.22, 2.83 + i % 3 * 0.09],
-        color: ['#6e5541', '#745a45', '#5d4a3e'][i % 3],
-        yaw: Math.sin(i * 2.1) * 0.034,
-    })), [length]);
-    return (
-        <group position={[0, 0, z]}>
-            <Blocks pieces={sleepers} shadows={false} />
-            <mesh receiveShadow position={[0, 0.06, 0]}>
-                <boxGeometry args={[length, 0.12, 4]} />
-                <meshStandardMaterial color="#807160" roughness={1} />
-            </mesh>
-            {[-0.75, 0.75].map((dz) => (
-                <mesh key={dz} position={[0, 0.29, dz]}>
-                    <boxGeometry args={[length, 0.14, 0.12]} />
-                    <meshStandardMaterial color="#898a84" metalness={0.3} roughness={0.46} />
-                </mesh>
-            ))}
-        </group>
-    );
-}
-
 // ─── Springfield, Illinois: election night, 6 November 1860 ────────────────
 function LincolnHome({ position }: { position: [number, number, number] }) {
     return (
@@ -434,7 +399,7 @@ function OldStateCapitol({ position }: { position: [number, number, number] }) {
 const STORES_WEST = buildStores(6, 11), STORES_EAST = buildStores(5, 23);
 
 export function Springfield() {
-    const clear = useMemo(() => (x: number, z: number) => (Math.abs(x) < 36 && z > -86 && z < 58) || Math.abs(z - 62) < 12, []);
+    const clear = useMemo(() => (x: number, z: number) => (Math.abs(x) < 36 && z > -86 && z < 58) || Math.abs(z - 62) < 14 || (Math.abs(x - 30) < 30 && z > 58 && z < 100), []);
     const id = useLincolnScene();
     const springfield = useExperience(s => s.script?.beats['explore-springfield']);
     const labels = springfield?.kind === 'explore' ? springfield.hotspots : [];
@@ -442,45 +407,24 @@ export function Springfield() {
     const depotLabel = labels.find(hotspot => hotspot.id === 'train')?.label ?? 'Great Western Depot';
     return (
         <group>
-            <Mood top="#3a4268" horizon="#d98a62" sun="#ffb47c" />
-            <GroundDetail width={20} length={160} position={[0, 0.04, -20]} tone="#a6967e" />
-            <GroundDetail width={220} length={15} position={[0, 0.046, 18]} tone="#a08d76" />
-            <Blocks shadows={false} pieces={[-1, 1].flatMap(side =>
-                Array.from({ length: 210 }, (_, i): Block => ({
-                    position: [side * 11.5, 0.11, -94 + i * 0.71], size: [2.65, 0.17, 0.68], color: ['#8d6d51', '#937357', '#9b7959'][i % 3],
-                })))} />
+            <Mood top="#111b40" horizon="#6d6488" sun="#ffb98a" />
+            <GroundDetail width={20} length={160} position={[0, 0.04, -20]} tone="#8b7d6c" />
+            <GroundDetail width={220} length={15} position={[0, 0.046, 18]} tone="#877866" />
+            <ElectionNight />
             <TelegraphOffice label={telegraphLabel} />
             <Returns opening={id==="intro"}/>
             {(id === 'intro' || id === 'explore-springfield' || id === 'election-choice') &&
-                <PeriodFigure person="lincoln" position={id === 'intro' ? [14.2, 0.29, -11.2] : [13.6, 0, -5.5]} facing={0.52} />}
+                <PeriodFigure person="lincoln" position={id === 'intro' ? [14.2, 0.34, -11.2] : [13.6, 0, -5.5]} facing={0.52} />}
             <OldStateCapitol position={[0, 0, -78]} />
             <LincolnHome position={[-26, 0, -8]} />
-            <Building build={STORES_WEST} at={[-22, 0, -46]} turn={Math.PI / 2} lit={.5} />
-            <Building build={STORES_EAST} at={[24, 0, -46]} turn={-Math.PI / 2} lit={.5} />
+            <Building build={STORES_WEST} at={[-22, 0, -46]} turn={Math.PI / 2} lit={.75} />
+            <Building build={STORES_EAST} at={[24, 0, -46]} turn={-Math.PI / 2} lit={.75} />
             <FrameHouses seed={60} count={46} inner={34} outer={130} clear={clear} />
             <TelegraphLine from={[14, 40]} to={[14, -70]} poles={9} />
-            <Rails z={62} />
-            <Locomotive position={[30, 0.3, 62]} rotation={Math.PI} />
-            {/* the Great Western depot */}
-            <group position={[28, 0, 72]}>
-                <mesh castShadow receiveShadow position={[0, 2.9, 0]}>
-                    <boxGeometry args={[21, 5.8, 8]} />
-                    <primitive object={colonialMats().brick} attach="material" />
-                </mesh>
-                <Blocks pieces={[
-                    { position: [0, 6.0, -1.4], size: [23, 0.26, 11.4], color: '#504540', pitch: -0.11 },
-                    { position: [0, 4.55, -4.22], size: [13.7, 0.61, 0.16], color: '#bd9660' },
-                    { position: [0, 0.33, -7.25], size: [25.3, 0.62, 7.2], color: '#8a6b51' },
-                    ...[-10, -4, 4, 10].map((x): Block => ({ position: [x, 2.62, -6.55], size: [0.27, 4.87, 0.24], color: '#c1a477' })),
-                ]} />
-                <LandmarkSign label={depotLabel} position={[0, 4.55, -4.32]} width={9.1} height={0.75} reverse />
-                {[-7, -2, 3, 8].map(x => <group key={x} position={[x, 3, -4.1]} rotation={[0, Math.PI, 0]}><WindowBay glow /></group>)}
-            </group>
+            <Depot label={depotLabel} />
             <Flag position={[8, 0, 8]} kind="us" height={11} />
             <Fire position={[-6, 0, 30]} scale={1.1} />
-            <Fire position={[10, 0, -36]} scale={0.9} />
-            <pointLight position={[16, 7, -3]} color="#ffc49f" intensity={55} distance={30} decay={1.8} />
-            <Trees count={50} innerRadius={90} outerRadius={190} seed={62} />
+            <Trees count={50} innerRadius={100} outerRadius={190} seed={62} />
         </group>
     );
 }

@@ -6,6 +6,7 @@ import { Sea } from '../look/Sea';
 import type { CastPlacement, CharacterDef, Vec3 } from '../types';
 import { useExperience } from '../store';
 import { HeroCharacter } from './HeroCharacter';
+import { DuskAtMarengo, Routed } from './revolution/BattleEnds';
 import { Air, Berline, Groves, MarengoLandscape, ValmyLandscape, VillageRoad } from './revolution/countryside';
 import { Convention, Orangery } from './revolution/Chambers';
 import { awaitCoronation } from './revolution/congregation';
@@ -274,12 +275,7 @@ export function ValmyField() {
         return index > 0 ? <Seine occupied /> : (
             <>
                 <ValmyLandscape beat={beat} />
-                <People people={[
-                    ...crowd(-4.3, -1.1, 11, 58, 9, 8.6, 0.18, '#4c5776'),
-                    ...crowd(5.4, 5.8, 13, 74, 10, 8.5, 0.26, '#536581'),
-                    ...crowd(0, -17, 12, 47, 18, 3.8, 0.07, '#333b4f'),
-                ]} />
-                <Batch pieces={[-4.3, 0.7, 4.8].map((x, i) => piece([x, 0.1, -3 + i * 3], [0.13, 0.13, 2.15], '#5c4635', [0, i * 0.95, 0]))} />
+                <Routed />
             </>
         );
     }
@@ -294,7 +290,7 @@ export function MarengoField() {
             <>
                 <MarengoLandscape dispatch />
                 <Actor id="napoleon" at={[0, 0.06, 1.6]} facing={0.39} pose="command" />
-                <People people={crowd(4.9, -1.7, 6, 63, 3.3, 3, -0.5, '#394d70')} />
+                <DuskAtMarengo />
             </>
         ) : <NotreDame />;
     }

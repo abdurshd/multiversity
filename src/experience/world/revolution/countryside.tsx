@@ -13,6 +13,8 @@ import { Model } from '../Model';
 import { CannonProp, Cart, Frontage } from './paris';
 import { buildBerline } from './square';
 import { bourbon, crowd, oak, piece, prussian, slate, stone, tricolor, trim } from './sceneData';
+import { buildCascina } from './fieldKit';
+import { Building } from '../Building';
 
 const buildCoach = () => buildBerline();
 
@@ -280,24 +282,8 @@ function Crossing({ at }: { at: Vec3 }) {
 function Farmhouse({ at }: { at: Vec3 }) {
     return (
         <group position={at}>
-            <Wall at={[0, 3.19, 0]} size={[14.5, 6.4, 8.1]} color="#b7a084" />
-            <Batch shape="roof" pieces={[
-                piece([0, 7.23, 0], [15.5, 3.15, 9.3], '#8d5740'),
-                piece([8.7, 4.16, -1.6], [6.43, 2.4, 7.85], '#8c5840'),
-            ]} shadows />
-            <Batch pieces={[
-                piece([8.7, 1.88, -1.6], [6.13, 3.77, 7.25], '#9f8a70'),
-                piece([3.63, 7.8, -1.36], [1.03, 3, 1.13], '#826349'),
-                piece([0, 1.31, 4.14], [2.24, 2.62, 0.17], '#584839'),
-                ...[-5.15, -2.4, 2.55, 5.22].flatMap((x) => [
-                    piece([x, 4.17, 4.17], [1.3, 1.7, 0.24], trim),
-                    piece([x, 4.18, 4.36], [0.78, 1.25, 0.17], '#4b4a42'),
-                    piece([x, 3.49, 4.49], [1.47, 0.2, 0.33], '#927b61'),
-                ]),
-            ]} />
-            <Wall at={[-8.1, 0.79, 8]} size={[0.8, 1.63, 13.8]} color="#9c8b6c" />
-            <Wall at={[12, 0.82, 9]} size={[0.85, 1.68, 10.5]} color="#9c8b6c" />
-            <Cart at={[4.8, 0.08, 8.44]} turn={-0.35} />
+            <Building build={buildCascina} lit={.35} />
+            <Cart at={[4.8, 0.08, 9.4]} turn={-0.35} />
         </group>
     );
 }
@@ -333,7 +319,7 @@ export function MarengoLandscape({ retreat = false, dispatch = false }: { retrea
                 ...Array.from({ length: 16 }, (_, i) => ({ x: -13 - i * 7.1, z: -85 + Math.sin(i * 0.35) * 2, h: 7.4 + i % 4, poplar: true })),
                 ...Array.from({ length: 12 }, (_, i) => ({ x: -34 - i * 5.9, z: 26 + Math.sin(i * 0.7) * 6, h: 5.1 + i % 4 })),
             ]} />
-            <Farmhouse at={dispatch ? [-8, 0, -6] : [-55, 0, 24]} />
+            <Farmhouse at={dispatch ? [-9, 0, -15] : [-55, 0, 24]} />
             {!dispatch && <Camp at={[55, 0, 49]} french />}
             {dispatch && <CannonProp at={[5.8, 0, 0.3]} turn={-0.1} />}
             {retreat && (

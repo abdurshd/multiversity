@@ -247,9 +247,9 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         disc: { pos: [300, 340, 160], color: '#fff3d4', size: 28 }, clouds: true,
     },
     'springfield': {
-        skyTop: '#232c48', skyHorizon: '#a9745c', fog: '#4c4650', sun: '#ffd0a4',
-        sunPos: [-90, 26, 60], ambient: 0.79, ground: '#ae9565', groundVar: '#85744f',
-        disc: { pos: [-300, 70, 200], color: '#ffc488', size: 24 }, clouds: true,
+        skyTop: '#111a3c', skyHorizon: '#5f5a80', fog: '#2f3656', sun: '#93a8de',
+        sunPos: [-70, 62, 60], ambient: 0.62, ground: '#7c7355', groundVar: '#5f5a47',
+        disc: { pos: [-300, 170, 200], color: '#dfe6f7', size: 17 }, clouds: true,
     },
     'washington-1861': {
         skyTop: '#5e86b4', skyHorizon: '#e2ddd0', fog: '#d4d2c8', sun: '#fff1d6',
@@ -257,8 +257,8 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         disc: { pos: [260, 300, 200], color: '#fff6e0', size: 26 }, clouds: true,
     },
     'charleston-harbor': {
-        skyTop: '#1d2540', skyHorizon: '#d17a4a', fog: '#6a5560', sun: '#ffab6a',
-        sunPos: [40, 22, -110], ambient: 0.36, ground: '#3d5a6a', groundVar: '#365261',
+        skyTop: '#16203f', skyHorizon: '#b97f6d', fog: '#4c5470', sun: '#ffc79c',
+        sunPos: [40, 22, -110], ambient: 0.52, ground: '#3d5a6a', groundVar: '#365261',
         disc: { pos: [60, 100, -420], color: '#ffc27e', size: 16 }, clouds: true,
     },
     'antietam': {

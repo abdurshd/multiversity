@@ -85,8 +85,8 @@ export function NotreDame() {
         <Crowd members={PLACED} metre={M} detail={15} />
         <group ref={him}>{def && <HeroCharacter def={def} model="napoleon-crowned" placement={{ id: 'napoleon', position: [.55 * M, DAIS.y * M, -11.6 * M], facing: -.75, pose: 'idle' }} clip="cheer" scale={M / 1.83} />}</group>
         <Raised who={him} />
-        {/* kneeling: the steps and her gown hide the rest */}
-        <Notable model="josephine" at={[-1.2 * M, (DAIS.y - .5) * M, -10.75 * M]} facing={1.05} metre={M * .96} clip="nod" watch={false} />
+        {/* on her knees on a cushion, head bowed, the train spread behind her */}
+        <Notable model="josephine" at={[-1.2 * M, DAIS.y * M, -10.75 * M]} facing={1.05} metre={M * .96} clip="crouch" watch={false} />
         <Notable model="pope" at={[3.1 * M, (DAIS.y + .24) * M, -14.3 * M]} facing={-.62} metre={M} clip="sit" watch={false} />
         <Particles count={90} area={24} height={26} color="#ffe6b8" size={.05} speed={.05} />
         <pointLight position={[-1.5 * M, 5.4 * M, -8.4 * M]} color="#ffdba6" intensity={120} distance={30} decay={1.6} />

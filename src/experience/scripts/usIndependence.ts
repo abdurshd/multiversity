@@ -284,7 +284,7 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'philadelphia',
             title: 'The Pennsylvania State House · July 1776',
             prompt: 'Jefferson has read the draft. How will Congress vote?',
-            camera: { position: [0.85, 5.4, 14.9], target: [0, 3.2, -1.7] },
+            camera: { position: [0.85, 5.8, 13.9], target: [0, 1.1, -3.4] },
             options: [
                 {
                     id: 'declare', historical: true,
@@ -333,7 +333,7 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'london',
             title: 'Buckingham House · Autumn 1776',
             prompt: 'The colonies would get their own parliament. The Crown would keep control of taxes and the army.',
-            camera: { position: [0.5, 5.2, 14.2], target: [0, 3.3, -1.7] },
+            camera: { position: [0.5, 5.2, 14.2], target: [0, 1.5, -1.7] },
             options: [
                 {
                     id: 'dominion',
@@ -535,7 +535,7 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'versailles',
             title: 'Versailles · February 1778',
             prompt: 'Louis XVI is ready to help after Saratoga. What terms will Franklin accept?',
-            camera: { position: [-0.6, 5.35, 14.65], target: [0, 3.3, -1.6] },
+            camera: { position: [-0.6, 5.35, 14.65], target: [0, 1.5, -1.6] },
             options: [
                 {
                     id: 'equal-alliance', historical: true,
@@ -599,7 +599,7 @@ export const usIndependenceScript: ExperienceScript = {
             walk: {
                 player: 'james', start: [-1, 0, 17], facing: Math.PI,
                 bounds: [-30, 29, -33, 24],
-                blocks: [[0, -17.6, 4.4], [1.9, -12.6, 1.1], [-3.4, -11.6, 1.1], [-12.8, 7.8, 3.3], [-22, 12.4, 4.2], [-22.8, 3.2, 3], [29, -12, 3.4], [16, -34, 2.4], [24.2, -34, 2.4], [32.4, -34, 2.4], [-10, -10.7, .9], [10.3, -10.7, .9]],
+                blocks: [[-5.6, -15.6, 3.6], [0, -15.8, 3.8], [5.6, -15.6, 3.6], [-5, -21.5, 4], [0, -22, 4], [5, -21.5, 4], [1.9, -12.6, 1.1], [-3.4, -11.6, 1.1], [-12.8, 7.8, 3.3], [-22, 12.4, 4.2], [-22.8, 3.2, 3], [29, -12, 3.4], [16, -34, 2.4], [24.2, -34, 2.4], [32.4, -34, 2.4], [-10, -10.7, .9], [10.3, -10.7, .9]],
             },
             deeds: [
                 {
@@ -644,7 +644,7 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'yorktown',
             title: 'Cornwallis’s Tent · September 1781',
             prompt: 'Cornwallis offers you gold to spy on Lafayette. What do you answer?',
-            camera: { position: [-.6, 4.9, -2.2], target: [0, 3.2, -13] },
+            camera: { position: [-.6, 4.7, -2.6], target: [0, 1.7, -13] },
             options: [
                 {
                     id: 'play-both', historical: true,
@@ -784,7 +784,7 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'philadelphia',
             title: 'The Constitutional Convention · 1787',
             prompt: 'Congress cannot tax or pay its debts. Who should hold the power to tax?',
-            camera: { position: [-1.4, 5.1, 14.5], target: [0, 3.15, -1.7] },
+            camera: { position: [-1.4, 5.8, 13.9], target: [0, 1.1, -3.4] },
             options: [
                 {
                     id: 'constitution', historical: true,
