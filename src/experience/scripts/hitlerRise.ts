@@ -1106,7 +1106,8 @@ export const hitlerRiseScript: ExperienceScript = {
             environment: 'berlin-1944',
             next: 'ending',
             shots: [
-                { path: [[-16, 16, 46], [-6, 10, 20]], lookPath: [[0, 12, -40], [0, 10, -42]], duration: 12, fov: 50 },
+                { path: [[-15, 6, 6], [-9, 6.5, -8]], lookPath: [[4, 10, -62], [2, 11, -66]], duration: 12, fov: 54 },
+                { path: [[3, 5, -20], [1.4, 7, -30]], lookPath: [[0, 12, -70], [0, 18, -72]], duration: 11, fov: 52 },
             ],
             narration: [
                 say(C, 'By midnight the army holds the government quarter. Himmler is under arrest, and the radio announces that Germany will ask for an armistice.'),
@@ -1120,7 +1121,7 @@ export const hitlerRiseScript: ExperienceScript = {
             environment: 'berlin-1944',
             next: 'ending',
             shots: [
-                { path: [[16, 14, 40], [8, 9, 16]], lookPath: [[0, 10, -40], [0, 8, -42]], duration: 12, fov: 50 },
+                { path: [[17, 5.4, 2], [11, 5.8, -10]], lookPath: [[-4, 10, -60], [-2, 9, -66]], duration: 12, fov: 54 },
             ],
             narration: [
                 say(C, 'The SS holds Berlin. Heinrich Himmler names himself Hitler\'s successor and blames the army for the killing. Hundreds of officers are shot.'),

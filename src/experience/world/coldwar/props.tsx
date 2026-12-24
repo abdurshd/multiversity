@@ -10,6 +10,7 @@ import { b, InstancedBoxes } from '../modern/kit';
 import { Model } from '../Model';
 import { buildFreighter, buildSubmarine } from '../ships';
 import { buildLimousine } from '../vehicles';
+import { buildArmyTruck, buildCarrier, buildLaunchPad } from './machines';
 
 const aluminium = '#b9bec2';
 
@@ -99,35 +100,16 @@ export function Skymaster({ at, heading = 0, fly, scale = 1 }: {
 export function Truck({ at, heading = 0, color = '#4f5b3a', canvas = '#6b6d4f', drive }: {
     at: Vec3; heading?: number; color?: string; canvas?: string; drive?: { speed: number; span: number };
 }) {
-    const ref = useRef<THREE.Group>(null);
+    const ref = useRef<THREE.Mesh>(null);
+    const lorry = useMemo(() => ({ shape: buildArmyTruck(color, canvas), paint: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .78, metalness: .08 }) }), [color, canvas]);
+    useEffect(() => () => { lorry.shape.dispose(); lorry.paint.dispose(); }, [lorry]);
     useFrame(({ clock }) => {
         if (!drive || !ref.current) return;
         const d = (clock.elapsedTime * drive.speed) % drive.span;
         ref.current.position.set(at[0] + Math.sin(heading) * d, at[1], at[2] + Math.cos(heading) * d);
     });
     return (
-        <group ref={ref} position={at} rotation={[0, heading, 0]} scale={1.5}>
-            <InstancedBoxes shadow items={[
-                b(0, 1.25, 2.6, 2.4, 1.6, 2, color), b(0, 2.3, 2.3, 2.3, 0.9, 1.3, color),
-                b(0, 2.4, 2.95, 2, 0.6, 0.05, '#2a3238'),
-                b(0, 1, -1, 2.5, 0.3, 5, '#3c3f33'), b(0, 2.3, -1, 2.6, 2.4, 5, canvas),
-                b(0, 3.5, -1, 2.4, 0.2, 4.8, canvas),
-                ...[-1,1].flatMap(side=>[
-                    b(1.16*side,2.4,2.29,.061,.55,.99,'#263738'),
-                    b(side*.84,1.43,3.62,.39,.39,.13,'#f1deb2'),
-                    b(side*1.22,1.28,2.48,.29,.16,2.21,'#303729'),
-                    b(side*1.31,1.46,-1,.081,.56,4.92,color),
-                    ...[-3,-2,-1,0,1].map(z=>b(side*1.312,2.55,z,.082,1.98,.058,'#474a38')),
-                ]),
-                ...Array.from({length:7},(_,i)=>b(-.48+i*.16,1.36,3.63,.085,.97,.08,'#282e2d')),
-            ]} />
-            {[2.6, -0.4, -2.4].flatMap((z) => [-1, 1].map((s) => (
-                <mesh key={`${z}${s}`} castShadow position={[s * 1.15, 0.55, z]} rotation={[0, 0, Math.PI / 2]}>
-                    <cylinderGeometry args={[0.55, 0.55, 0.4, 12]} />
-                    <meshStandardMaterial color="#1f2021" roughness={0.9} />
-                </mesh>
-            )))}
-        </group>
+        <mesh ref={ref} geometry={lorry.shape} material={lorry.paint} castShadow receiveShadow position={at} rotation={[0, heading, 0]} scale={2} />
     );
 }
 
@@ -157,32 +139,9 @@ export function Palms({ spots, seed = 5 }: { spots: Vec3[]; seed?: number }) {
     return <Wood trees={trees} />;
 }
 
-/** R-12 medium-range missile on its trailer; `raised` stands it on the launch pad. */
+/** R-12 medium-range missile: `raised` on its launching table, otherwise lying on the road trailer. */
 export function MissileLauncher({ at, heading = 0, raised = false }: { at: Vec3; heading?: number; raised?: boolean }) {
-    return (
-        <group position={at} rotation={[0, heading, 0]}>
-            <InstancedBoxes shadow items={[
-                b(0, 0.9, 0, 4, 0.8, 26, '#59603f'), b(0, 0.4, 13, 3.6, 0.8, 3, '#4c5236'),
-                ...(raised ? [b(0, 0.6, -10, 7, 1.2, 7, '#8b8a7c'), b(-2.6, 11, -10, 0.6, 22, 0.6, '#59603f')] : []),
-            ]} />
-            <group position={raised ? [0, 13, -10] : [0, 2.6, -1]} rotation={raised ? [0, 0, 0] : [Math.PI / 2, 0, 0]}>
-                <mesh castShadow>
-                    <cylinderGeometry args={[0.9, 0.9, 20, 14]} />
-                    <meshStandardMaterial color="#d8d8cf" roughness={0.5} metalness={0.2} />
-                </mesh>
-                <mesh castShadow position={[0, 11.6, 0]}>
-                    <coneGeometry args={[0.9, 3.2, 14]} />
-                    <meshStandardMaterial color="#c9c7bb" roughness={0.5} />
-                </mesh>
-                {[0, 1, 2, 3].map((i) => (
-                    <mesh key={i} position={[Math.cos(i * Math.PI / 2) * 1.2, -9, Math.sin(i * Math.PI / 2) * 1.2]} rotation={[0, -i * Math.PI / 2, 0]}>
-                        <boxGeometry args={[1.4, 2.4, 0.12]} />
-                        <meshStandardMaterial color="#6f725f" />
-                    </mesh>
-                ))}
-            </group>
-        </group>
-    );
+    return <Model build={raised ? buildLaunchPad : buildCarrier} position={at} rotation={[0, heading, 0]} scale={1.8} roughness={.6} metalness={.12} />;
 }
 
 /** Easel board with a canvas-drawn picture: U-2 reconnaissance photos or the missile-range map. */
