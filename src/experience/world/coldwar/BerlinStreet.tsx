@@ -174,6 +174,9 @@ const LATE: Member[] = [
     { kind: 'modern-man-1', position: [-11.7, 0, -7], facing: 0, clip: 'talk', phase: 3 }, { kind: 'modern-woman-3', position: [-11.7, 0, -5.8], facing: Math.PI, clip: 'talk2', phase: 3 }, { kind: 'modern-man-3', position: [-5.4, 0, -26.8], facing: Math.PI, clip: 'look', phase: 2 },
 ];
 
+/** Where the sun stands on the evening after the flash; one list for all, because the sky compares it by identity. */
+const DUSK: [number, number, number] = [-70, 16, -60];
+
 /** Which day it is, by the decision that is being made; the endings lie after 1986 or, if it never came to that, in 1962. */
 function useDay(): Day {
     return useExperience(s => s.phase === 'ending' ? s.decisions.some(d => d.beatId === 'reykjavik-choice') ? 'late' : 'first' : DAYS[s.beatId ?? ''] ?? 'first');
@@ -186,7 +189,8 @@ export function BerlinStreet() {
     const people = useMemo(() => day === 'bomb' ? LEAVING : late && !open ? LATE : [...(day === 'saturday' ? [...LISTENERS.slice(4), ...QUEUE] : LISTENERS), ...(open ? THROUGH : PASSERS)], [open, day, late]);
     const road = useMemo(() => { const { map, bump, span } = tarmac('#6d6c69'), m = map.clone(), n = bump.clone(); for (const t of [m, n]) t.repeat.set(7.4 * M / span, 60 * M / span); return { m, n }; }, []);
     return <group>
-        {day === 'bomb' && <Mood top="#39415a" horizon="#b7785a" sun="#ffb07a" cover={.72} sunAt={[-70, 16, -60]} />}
+        {day === 'bomb' && <Mood top="#39415a" horizon="#b7785a" sun="#ffb07a" cover={.72} sunAt={DUSK} />}
+        {day === 'saturday' && <Mood top="#7f8b97" horizon="#b4b9ba" sun="#ccd3da" cover={.92} />}
         <Surface at={[-3 * M, .02, -14 * M]} size={[44 * M, 74 * M]} kind="limestone" tile={7} />
         <mesh rotation-x={-Math.PI / 2} position={[-7 * M, .08, (WALL + 25) * M]} receiveShadow><planeGeometry args={[7.2 * M, 50 * M]} /><meshStandardMaterial map={road.m} bumpMap={road.n} bumpScale={1.2} roughness={.82} userData-grain="none" /></mesh>
         <Houses list={RIGHT} metre={M} lit={.3} /><Houses list={LEFT} metre={M} lit={.16} /><Houses list={EAST} metre={M} lit={0} />

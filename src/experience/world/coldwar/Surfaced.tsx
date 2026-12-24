@@ -29,8 +29,8 @@ function Beam({ from, to, i }: { from: Vec3; to: Vec3; i: number }) {
     const [shape, paint, turn] = useMemo(() => {
         const a = new Vector3(...from), way = new Vector3(...to).sub(a), long = way.length() * 1.12;
         const material = new ShaderMaterial({
-            transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, uniforms: { long: { value: long } },
-            vertexShader: 'varying float along; varying vec3 vN, vP; uniform float long; void main() { along = position.y / long; vN = normalMatrix * normal; vec4 p = modelViewMatrix * vec4(position, 1.); vP = p.xyz; gl_Position = projectionMatrix * p; }',
+            transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, uniforms: { reach: { value: long } },
+            vertexShader: 'varying float along; varying vec3 vN, vP; uniform float reach; void main() { along = position.y / reach; vN = normalMatrix * normal; vec4 p = modelViewMatrix * vec4(position, 1.); vP = p.xyz; gl_Position = projectionMatrix * p; }',
             fragmentShader: 'varying float along; varying vec3 vN, vP; void main() { float face = abs(dot(normalize(vN), normalize(vP))); float f = pow(face, 2.6) * (pow(max(0., 1. - along), 1.6) * .3 + .02) * smoothstep(1.5, 24., length(vP)); gl_FragColor = vec4(vec3(.8, .89, 1.) * f, 1.); }',
         });
         return [new CylinderGeometry(long * .05, .42, long, 48, 1, true).translate(0, long / 2, 0), material, new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), way.normalize())] as const;

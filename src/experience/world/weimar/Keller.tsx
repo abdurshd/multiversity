@@ -99,7 +99,7 @@ function Torch({ walking }: { walking: boolean }) {
         glow.current.position.set(x + dx * 3.4, 5, z + dz * 3.4);
     });
     const tone = covered ? '#86a8ff' : '#ffe6b8';
-    return <><primitive object={aim} /><spotLight ref={lamp} target={aim} color={tone} intensity={covered ? 900 : 1500} distance={95} angle={.5} penumbra={.7} decay={1.35} /><pointLight ref={glow} color={tone} intensity={covered ? 34 : 48} distance={19} decay={1.5} /></>;
+    return <><primitive object={aim} /><spotLight ref={lamp} target={aim} color={tone} intensity={covered ? 900 : 1500} distance={95} angle={.5} penumbra={.7} decay={1.35} /><pointLight ref={glow} color={tone} intensity={covered ? 70 : 96} distance={26} decay={1.5} /></>;
 }
 
 /** The watchman on his round along the wall, with a lantern. In the choice he has come into the hall. */
@@ -133,14 +133,13 @@ function Dust({ thick }: { thick: boolean }) {
 // ─── People of the evening ─────────────────────────────────────────────────
 
 const STAFF: Member[] = [
-    { kind: 'skirt-woman', position: [-1.5, 0, -4.9], facing: 2.5, clip: 'desk', phase: 2, tint: '#d9d3c4' }, { kind: 'blouse-woman', position: [3.6, 0, -1.6], facing: -2, clip: 'nod', phase: 4 },
+    { kind: 'blouse-woman', position: [-1.5, 0, -4.9], facing: 2.5, clip: 'nod', phase: 2, tint: '#2a2724' }, { kind: 'blouse-woman', position: [3.6, 0, -1.6], facing: -2, clip: 'breathe', phase: 4, tint: '#3a322c' },
     { kind: 'suit-man', position: [7.6, 0, -6.6], facing: -1.7, clip: 'talk2', phase: 1, tint: '#6a665e' }, { kind: 'suit-man-b', position: [6.5, 0, -6.9], facing: 1.4, clip: 'listen', phase: 3, tint: '#57544e' },
     { kind: 'cap-man', position: [-6, 0, 1.3], facing: 2.4, clip: 'talk', phase: 5, tint: '#7b7365' }, { kind: 'coat-man', position: [-5, 0, 1.2], facing: -2.2, clip: 'nod', phase: 2, tint: '#5c5a55' },
     { kind: 'coat-man', position: [2.6, 0, 8.2], facing: .2, clip: 'walk', phase: 0, tint: '#4d4a45' }, { kind: 'cap-man', position: [1.5, 0, 10], facing: .1, clip: 'wait', phase: 6, tint: '#5e584d' },
 ];
-STAFF[0].clip = 'nod';
 const HELPERS: Member[] = [
-    { kind: 'cap-worker', position: [-3.6, 0, -2.6], facing: 2.8, clip: 'crouch', phase: 1 }, { kind: 'coat-man', position: [2.9, 0, -2.2], facing: 3.4, clip: 'look', phase: 4, tint: '#5c5a55' }, { kind: 'cap-man', position: [4.1, 0, -2.8], facing: 3.8, clip: 'wait', phase: 2, tint: '#6b6457' }, { kind: 'skirt-woman', position: [-6.2, 0, .2], facing: 2.5, clip: 'breathe', phase: 3, tint: '#8a8478' },
+    { kind: 'cap-worker', position: [-3.6, 0, -2.6], facing: 2.8, clip: 'crouch', phase: 1 }, { kind: 'coat-man', position: [2.9, 0, -2.2], facing: 3.4, clip: 'look', phase: 4, tint: '#5c5a55' }, { kind: 'cap-man', position: [4.1, 0, -2.8], facing: 3.8, clip: 'wait', phase: 2, tint: '#6b6457' }, { kind: 'coat-woman', position: [-6.2, 0, .2], facing: 2.5, clip: 'breathe', phase: 3, tint: '#8a8478' },
 ];
 
 export function Keller() {
