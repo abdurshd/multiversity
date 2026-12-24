@@ -9,7 +9,7 @@ const AHEAD: Triple = [Math.PI / 2, 0, 0];
 const box = (colour: string, size: Triple, at: Triple, turn?: Triple) => piece(new BoxGeometry(...size), colour, at, turn);
 
 /** A plan with its corners rounded, as points in even steps. */
-function plan(corners: [number, number][], radius: number, step = .42) {
+export function plan(corners: [number, number][], radius: number, step = .42) {
     const at: Vector2[] = [], n = corners.length;
     const arc: Vector2[] = [];
     corners.forEach(([x, z], i) => {
@@ -25,7 +25,7 @@ function plan(corners: [number, number][], radius: number, step = .42) {
 }
 
 /** Concrete raised over a plan. `rows` are [outwards, up]; the last row is closed with a lid. */
-function cast(points: Vector2[], rows: [number, number][], paint: (x: number, y: number, z: number, out: Color, top: boolean) => void) {
+export function cast(points: Vector2[], rows: [number, number][], paint: (x: number, y: number, z: number, out: Color, top: boolean) => void) {
     const n = points.length, out: number[] = [], tint: number[] = [], c = new Color();
     const away = points.map((_, i) => { const a = points[(i + n - 1) % n], b = points[(i + 1) % n], t = b.clone().sub(a).normalize(); return new Vector2(t.y, -t.x); });
     const area = points.reduce((s, p, i) => s + p.x * points[(i + 1) % n].y - points[(i + 1) % n].x * p.y, 0), flip = area > 0 ? 1 : -1;

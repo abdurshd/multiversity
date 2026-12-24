@@ -1,5 +1,4 @@
 import { Column } from '../people/Column';
-import { Truck } from './coldwar/props';
 import { WeatherPost } from './places/WeatherPost';
 import { Transit } from "./places/Street";
 import { Whitehall } from './places/Whitehall';
@@ -37,10 +36,11 @@ import { Model } from './Model';
 import { Dispatch, NightSquare, PlanningRoom, StoneFrontage, StreetDetail } from './ww2/sets';
 import { Portrait } from './ww2/portraits';
 export { Sudeten1938 } from './ww2/Sudeten';
+import { Batteries, FirstWave, Obstacles } from './ww2/Beach';
 import { DeckLife } from './ww2/FlightDeck';
 import { MunichCrisis } from './ww2/Westminster1938';
 import { DesertByDay } from './ww2/Alamein';
-import { buildBurntTank } from './ww2/army';
+import { buildBurntTank, buildLorry } from './ww2/army';
 
 const SAND = '#d9c08a';
 
@@ -161,69 +161,6 @@ function Warship({ position, rotation = 0, length = 60, color = '#66757e', storm
             <Wake length={length * 1.25} width={beam * 3.5} position={[0, storm ? 2.1 : 1.56, length * .44]} />
             {storm && <mesh position={[0, 8.6, -length * .21]}><sphereGeometry args={[.36, 8, 6]} /><meshBasicMaterial color="#e6af74" /></mesh>}
         </ShipMotion>
-    );
-}
-
-/** Casemate with a recessed embrasure, layered lintel and earth-packed flanks. */
-function Bunker({ position, rotation = 0, size = 1, damaged = false }: {
-    position: Vec3; rotation?: number; size?: number; damaged?: boolean;
-}) {
-    const concrete = useMemo(() => groundNoise('#c5c0ab', [3, 2], 36), []);
-    const grain = useMemo(() => groundNoise('#efebda', [2, 2], 36), []);
-    const parts = useMemo<Detail[]>(() => [
-        [[0, .8, 2.13], [6.4, 1.65, 1.42], '#908b7a'],
-        [[0, 2.24, 1.64], [5.1, 1.07, .16], '#222b29'],
-        [[-2.48, 2.17, 2.42], [1.45, 1.24, 1.1], '#aba28d', -.22],
-        [[2.48, 2.17, 2.42], [1.45, 1.24, 1.1], '#a39985', .22],
-        [[0, 2.84, 2.55], [6.18, .56, 1.46], '#b1aa98'],
-        [[0, 1.56, 2.7], [3.59, .2, .7], '#746f60'],
-        [[0, 3.15, 0], [damaged ? 4.3 : 6.8, .44, 5.9], '#827e6b', damaged ? .28 : .02, damaged ? -.19 : 0],
-        [[-3.14, .56, .59], [.64, .92, 4], '#726c59', .08],
-        [[3.11, .46, .38], [.7, .75, 4.6], '#79715e', -.13],
-        [[.14, 2.02, 2.36], [.23, .24, 1.52], '#41433a'],
-        ...(damaged ? [
-            [[3, .7, 2.92], [2.2, 1.39, 1.2], '#766e5d', .54, .59],
-            [[1.44, .35, 3.49], [1.1, .58, .78], '#948978', -.31, .31],
-        ] satisfies Detail[] : []),
-    ], [damaged]);
-    return (
-        <group position={position} rotation={[0, rotation, 0]} scale={size}>
-            <mesh castShadow receiveShadow position={[0, 1.39, -.54]}>
-                <boxGeometry args={[6.1, 2.79, 4.5]} />
-                <meshStandardMaterial map={concrete} roughness={.94} />
-            </mesh>
-            <DetailMesh parts={parts} map={grain} shadows />
-            <mesh position={[0, -.31, -2.45]} scale={[1.35, .56, 1.11]} receiveShadow>
-                <sphereGeometry args={[3.45, 12, 7, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                <meshStandardMaterial color="#66684e" map={concrete} roughness={1} />
-            </mesh>
-        </group>
-    );
-}
-
-/** Czech hedgehogs: three steel beams welded into an anti-tank obstacle (instanced). */
-function Hedgehogs({ spots }: { spots: [number, number][] }) {
-    const fill = (mesh: THREE.InstancedMesh | null, axis: number) => {
-        if (!mesh) return;
-        const d = new THREE.Object3D();
-        spots.forEach(([x, z], i) => {
-            d.position.set(x, 0.9 + Math.sin(i * 3) * .18, z);
-            d.scale.setScalar(.82 + (i % 5) * .075);
-            d.rotation.set(axis === 0 ? 0.62 : axis === 1 ? -0.62 : 0, (i * 0.7) % Math.PI + axis * 1.05, axis === 2 ? Math.PI / 2 - 0.3 : 0.62);
-            d.updateMatrix();
-            mesh.setMatrixAt(i, d.matrix);
-        });
-        mesh.instanceMatrix.needsUpdate = true;
-    };
-    return (
-        <group>
-            {[0, 1, 2].map((axis) => (
-                <instancedMesh key={axis} ref={(m) => fill(m, axis)} args={[undefined, undefined, spots.length]} castShadow>
-                    <boxGeometry args={[0.22, 2.6, 0.22]} />
-                    <meshStandardMaterial color="#4a3f36" roughness={0.7} metalness={0.4} />
-                </instancedMesh>
-            ))}
-        </group>
     );
 }
 
@@ -621,8 +558,7 @@ export function Channel1944() {
     );
 }
 
-/** Gun posts are cut into the slope: the floor sits at the lowest corner. */
-const dugIn = (x: number, z: number) => Math.min(...[[-6, 5], [6, 5], [0, 6], [-6, -3], [6, -3]].map(([a, b]) => coastHeight(x + a, z + b))) - .25;
+const armyLorry = () => buildLorry('#5d6843', '#76795a');
 
 /** The evening of the landing: columns climb the draw past the captured guns while the beach fills up. */
 function BeachHeld() {
@@ -631,7 +567,7 @@ function BeachHeld() {
         <Column kind="m1" from={[22, 62]} to={[8, -118]} files={2} ranks={26} gap={2.2} abreast={1.8} metre={2.13} pace={1.05} tint="#7c8560" height={climb} />
         <Column kind="m1" from={[-30, 66]} to={[-74, -96]} files={2} ranks={18} gap={2.4} abreast={1.8} metre={2.13} pace={.95} tint="#747c5a" height={climb} />
         {([[2, -14, 2.9], [-6, -26, 3.05], [31, 9, 2.7]] as const).map(([x, z, turn]) => <TankProp key={x} position={[x, coastHeight(x, z), z]} rotation={turn} color="#5d6b3c" />)}
-        {([[38, -8, 2.8], [45, 6, 3.1], [-22, 14, -2.8], [-15, 27, 3]] as const).map(([x, z, turn]) => <Truck key={x} at={[x, coastHeight(x, z), z]} heading={turn} color="#5d6843" canvas="#76795a" />)}
+        {([[38, -8, 2.8], [45, 6, 3.1], [-22, 14, -2.8], [-15, 27, 3]] as const).map(([x, z, turn]) => <Model key={x} build={armyLorry} position={[x, coastHeight(x, z), z]} rotation={[0, turn, 0]} scale={1.6} roughness={.85} />)}
         <BarrageBalloon position={[-62, 44, 62]} />
         <BarrageBalloon position={[34, 52, 84]} phase={2} />
         <BarrageBalloon position={[96, 47, 70]} phase={4} />
@@ -647,23 +583,6 @@ export function Normandy1944() {
     const delayed = beat.includes('delay');
     const defenses = Number(reduced) + Number(delayed);
     const reinforced = defenses > 0;
-    const obstacles = useMemo<[number, number][]>(() => {
-        const random = mulberry32(31);
-        const count = 55 + defenses * 22;
-        return Array.from({ length: count }, (_, i) => {
-            const x = (random() - .5) * 256;
-            const z = [13, 30, 48][i % (reinforced ? 3 : 2)] + (random() - .5) * 12 + Math.sin(x * .061) * 5;
-            return [x, z] satisfies [number, number];
-        }).filter(([x]) => Math.abs(x - 9) > 11 && Math.abs(x + 76) > 8);
-    }, [defenses, reinforced]);
-    const stakes = useMemo<Detail[]>(() => {
-        const random = mulberry32(32);
-        return Array.from({ length: 35 + defenses * 14 }, (_, i) => {
-            const x = (random() - .5) * 252;
-            const z = 49 + i % 3 * 7 + random() * 5;
-            return [[x, 1.45, z], [.2, 3.55, .24], i % 2 ? '#564b3f' : '#6d6051', random(), -.65] satisfies Detail;
-        }).filter(([[x]]) => Math.abs(x - 12) > 9);
-    }, [defenses]);
     const trees = useMemo<Vec3[]>(() => {
         const random = mulberry32(91);
         return Array.from({ length: 106 }, (_, i) => {
@@ -694,19 +613,13 @@ export function Normandy1944() {
             <Warship position={[-111, 0, 233]} rotation={Math.PI / 2 + .25} length={100} />
             <Warship position={[100, 0, 279]} rotation={Math.PI / 2 + .1} length={74} />
             {!reduced && <Warship position={[0, 0, 355]} rotation={Math.PI / 2} length={104} />}
-            <Hedgehogs spots={obstacles} />
-            <DetailMesh parts={stakes} shadows />
-            {[-94, -46, 4, 48, 92].map((x, i) => {
-                const z = i === 2 ? -48 : -73 - (i % 2) * 8;
-                return <Bunker key={x} position={[x, dugIn(x, z), z]} rotation={i % 2 ? -.2 : .16} size={i === 2 ? 1.5 : 1.9} damaged={won && i < 3} />;
-            })}
+            <Obstacles extra={defenses} />
+            <Batteries taken={won} extra={defenses} />
+            {beat.startsWith('omaha-landing') && <FirstWave />}
             {reinforced && <>
-                <Bunker position={[-28, dugIn(-28, -47), -47]} size={1.6} />
-                <Bunker position={[29, dugIn(29, -48), -48]} size={1.6} rotation={-.31} />
                 <Sandbags from={[-27, -40]} to={[-10, -34]} rows={3} />
                 <Sandbags from={[25, -38]} to={[44, -43]} rows={3} />
             </>}
-            {defenses === 2 && <Bunker position={[9, dugIn(9, -82), -82]} size={1.4} rotation={.24} />}
             {delayed && <>
                 <TankProp position={[24, coastHeight(24, -51), -51]} helmet="stahlhelm" color="#5f655c" />
                 <TankProp position={[-34, coastHeight(-34, -62), -62]} helmet="stahlhelm" color="#5f655c" />
