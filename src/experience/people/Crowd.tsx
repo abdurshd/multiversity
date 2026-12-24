@@ -319,7 +319,9 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
         // standing crowds only need sorting by distance now and then
         const home = squads[0]?.parts[0].mesh.parent;
         let stirred = false;
-        if (home && !frozen && walker.active) {
+        // someone lying on a bed stays there, and has no shadow under the feet
+        const e = home?.matrixWorld.elements, upright = !e || e[5] > .8 * Math.hypot(e[4], e[5], e[6]);
+        if (home && !frozen && walker.active && upright) {
             player.copy(walker.position).applyMatrix4(world.copy(home.matrixWorld).invert());
             lens.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(world);
             stirred = makeWay(state, ways, metre, Math.min(delta, .1));
@@ -346,7 +348,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
                 const height = l.size * metre, girth = beast ? height : height * (.955 + kin[i] * .1);
                 matrix.compose(at, turn, scale.set(girth, height, girth));
                 part.mesh.setMatrixAt(slot, matrix);
-                if (!l.pitch) {
+                if (!l.pitch && upright) {
                     matrix.elements[13] += .025 * metre;
                     feet.setMatrixAt(steps++, matrix);
                 }

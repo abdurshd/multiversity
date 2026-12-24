@@ -277,7 +277,7 @@ export const futureEarthScript: ExperienceScript = {
             cast: [{ id: 'okafor', position: [0, 0, -15], facing: 0, pose: 'idle' }],
             shots: [
                 { path: [[8, 20, 45], [4, 16, 30]], lookPath: [[0, 11, -42], [0, 10, -42]], duration: 9, fov: 52 },
-                { path: [[-30, 16, 20], [-6, 12, -22]], lookPath: [[0, 12, -64], [0, 13, -64]], duration: 9, fov: 50 },
+                { path: [[-3, 10, 22], [-4, 12, -21]], lookPath: [[0, 12, -64], [0, 13, -64]], duration: 9, fov: 50 },
                 { path: [[30, 20, 50], [10, 14, 30]], lookPath: [[0, 6, -10], [0, 6, -14]], duration: 8, fov: 50 },
                 { path: [[7, 6, 3], [3, 5, -4]], lookPath: [[0, 4.3, -15], [0, 4.3, -15]], duration: 8, fov: 44 },
             ],
@@ -347,15 +347,15 @@ export const futureEarthScript: ExperienceScript = {
             environment: 'earth-2100',
             next: 'filter-choice',
             cast: [
-                { id: 'okafor', position: [-7, 0, -27], facing: 0.35, pose: 'command' },
+                { id: 'okafor', position: [-4.4, 0, -28.6], facing: 0.35, pose: 'command' },
                 { id: 'tanaka', position: [0, 0, -33], facing: 0, pose: 'think' },
-                { id: 'raskin', position: [7, 0, -27], facing: -0.35, pose: 'idle' },
+                { id: 'raskin', position: [4.4, 0, -28.6], facing: -0.35, pose: 'idle' },
             ],
             shots: [
-                { path: [[-1, 9, -12], [-4, 8.5, -15]], lookPath: [[-7, 7, -27]], duration: 9, fov: 40 },
-                { path: [[1, 9, -12], [4, 8.5, -15]], lookPath: [[7, 7, -27]], duration: 9, fov: 40 },
-                { path: [[0, 9, -14], [0, 8.5, -18]], lookPath: [[0, 7, -33]], duration: 9, fov: 40 },
-                { path: [[0, 12, -6], [0, 11, -9]], lookPath: [[0, 6.5, -29]], duration: 8, fov: 50 },
+                { path: [[.4, 5.4, -14.6], [-1.6, 5, -18]], lookPath: [[-4, 3.3, -28.6]], duration: 9, fov: 40 },
+                { path: [[-.4, 5.4, -14.6], [1.6, 5, -18]], lookPath: [[4, 3.3, -28.6]], duration: 9, fov: 40 },
+                { path: [[-1.5, 5.6, -19], [-.6, 5, -22]], lookPath: [[.2, 3.3, -33]], duration: 9, fov: 40 },
+                { path: [[0, 9, -8], [0, 7.6, -11]], lookPath: [[0, 4, -29]], duration: 8, fov: 50 },
             ],
             narration: [
                 say(OKAFOR, 'My plan is simple and hard. Every nation hands its army and its water to one Federation. If nobody owns the water, nobody can fight for it.'),
@@ -419,7 +419,7 @@ export const futureEarthScript: ExperienceScript = {
             ],
             shots: [
                 { path: [[-10, 10, 10], [-6, 9, 2]], lookPath: [[-4, 7, -14]], duration: 8, fov: 46 },
-                { path: [[10, 9, -22], [14, 8, -28]], lookPath: [[22, 7, -44]], duration: 8, fov: 42 },
+                { path: [[18.6, 5.6, -32], [18, 4.9, -35]], lookPath: [[21.6, 3.3, -44]], duration: 8, fov: 42 },
                 { path: [[-30, 22, 20], [0, 26, 30]], lookPath: [[0, 2, -50], [10, 2, -50]], duration: 9, fov: 52 },
                 { path: [[-10, 10, 8], [-7, 9, 0]], lookPath: [[-4, 7, -14]], duration: 8, fov: 44 },
             ],
