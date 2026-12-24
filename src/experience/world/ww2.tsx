@@ -33,13 +33,15 @@ import { coastHeight } from './ww2/coast';
 import { buildJeep } from './vehicles';
 import { buildDestroyer, buildLandingCraft } from './ships';
 import { Model } from './Model';
-import { Dispatch, NightSquare, PlanningRoom, StoneFrontage, StreetDetail } from './ww2/sets';
+import { Dispatch, PlanningRoom, StoneFrontage, StreetDetail } from './ww2/sets';
 import { Portrait } from './ww2/portraits';
 export { Sudeten1938 } from './ww2/Sudeten';
 import { Batteries, FirstWave, Obstacles } from './ww2/Beach';
+import { buildAckAck } from './ww2/blitzKit';
 import { DeckLife } from './ww2/FlightDeck';
 import { Staff } from './ww2/Staff';
 import { Yard } from './ww2/Yard';
+import { BlitzNight } from './ww2/BlitzNight';
 import { MunichCrisis } from './ww2/Westminster1938';
 import { DesertByDay } from './ww2/Alamein';
 import { buildBurntTank, buildLorry } from './ww2/army';
@@ -306,16 +308,14 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
             <Staff room={beat === 'battle-of-britain' ? 'plotters' : 'cabinet'} />
         </group>
     );
-    const soldiers: [number, number, number][] = night
-        ? [[-15, 22, 2.2], [-11, 25, 3.2], [-8, 24, -2.5]]
-        : [[-31, -6, .24], [-26, -9, -.9], [38, -8, .75], [22, 7, 2.61]];
+    const soldiers: [number, number, number][] = [[-31, -6, .24], [-26, -9, -.9], [34, -7, .75], [22, 7, 2.61]];
     return (
         <group>
             <Mood top={night ? '#1b2640' : '#4f687e'} horizon={night ? '#414253' : '#aeb2a9'} night={night} />
             <StreetDetail />
             <group position={[40,0,-28]}><StoneFrontage night={night} /></group>
             {night && <>
-                <NightSquare />
+                <BlitzNight />
                 <Plume position={[-37, 2, -3]} height={49} color="#443940" />
                 <Plume position={[39, 8, -29]} height={62} color="#3d3845" />
             </>}
@@ -355,17 +355,8 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
             <Sandbags from={[-36, -14]} to={[-22, -14]} />
             <Sandbags from={[-36, -14]} to={[-36, -4]} />
             <Sandbags from={[30, -16]} to={[44, -16]} />
-            <group position={[37, 0, -11]} rotation={[0, 0.4, 0]}>
-                <mesh position={[0, 1, 0]}>
-                    <cylinderGeometry args={[1.2, 1.5, 2, 8]} />
-                    <meshStandardMaterial color="#4a5040" roughness={0.8} />
-                </mesh>
-                <mesh position={[0, 3, -1.4]} rotation={[0.9, 0, 0]}>
-                    <cylinderGeometry args={[0.16, 0.2, 5, 8]} />
-                    <meshStandardMaterial color="#3a3d36" />
-                </mesh>
-            </group>
-            <Soldiers spots={soldiers} cloth="#7a6a44" helmet="brodie" />
+            {!night && <Model build={buildAckAck} position={[37, .05, -10.4]} rotation={[0, -2.7, 0]} scale={1.9} roughness={.7} metalness={.15} />}
+            {!night && <Soldiers spots={soldiers} cloth="#7a6a44" helmet="brodie" />}
             <Flag position={[-8, 0, -18]} kind="uk" height={12} size={1.06} />
             <BarrageBalloon position={[-90, 70, -120]} />
             <BarrageBalloon position={[20, 82, -150]} phase={1.5} />
@@ -401,7 +392,7 @@ export function Midway1942() {
                     <ShipMotion key={withdraw ? 'withdrawal' : 'deck'} position={[0, 0, 0]} rotation={withdraw ? -.42 : 0} speed={withdraw ? 3.9 : 0} travel={35} turn={withdraw ? -.57 : 0}>
                         <CarrierDeck />
                         <group position={[12.5, 8.45, 6]} rotation={[0, Math.PI, 0]}><CarrierIsland position={[0, 0, 0]} /></group>
-                        <Flag position={[12.5, 24.7, 10]} kind="us-1917" height={4.8} size={1.12} />
+                        <Flag position={[12.5, 24.7, 2.4]} kind="us-1917" height={4.8} size={1.12} />
                         <DeckLife />
                         <Wake position={[0, 1.85, 92]} length={135} width={62} />
                     </ShipMotion>
