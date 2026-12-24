@@ -247,7 +247,7 @@ HEROES = {
 CROWD = {
     'timurid-man': dict(avatar='Male_Adult_15', garment='robe', hat='turban', materials=dict(cloth='#e8e2d6', trim='#b98d45', sash='#7a5a33', hat='#ece4d2', hat2='#7d2a2a')),
     'timurid-elder': dict(avatar='Male_Adult_05', tone='#a8734d', garment='open-robe', hat='skullcap', beard=dict(color='#9a9184', style='full', length=.05), materials=dict(cloth='#e8e2d6', cloth2='#cdbb93', trim='#b98d45', sash='#6d2a28', hat='#3a4a5c', hat2='#c9a14a')),
-    'timurid-woman': dict(avatar='Female_Adult_06', garment='dress', flare=.12, materials=dict(cloth='#e8e2d6', sash='#a9813f', trim='#b98d45')),
+    'timurid-woman': dict(avatar='Female_Adult_03', bald=True, garment='dress', hat='shawl', flare=.12, materials=dict(cloth='#e8e2d6', sash='#a9813f', trim='#b98d45', hat='#e6dcc6', linen='#efe6d2')),
     'timurid-spear': dict(avatar='Male_Adult_15', garment='robe', hem=.3, hat='timurid-helm', held=['spear'], boots='#33241a', materials=dict(cloth='#e8e2d6', trim='#6c7178', sash='#5a4430')),
     'timurid-archer': dict(avatar='Male_Adult_10', bald=True, garment='robe', hem=.3, hat='fur-crown', held=['bow'], beard=dict(color='#241b15', style='goatee', length=.012), boots='#33241a', materials=dict(cloth='#e8e2d6', trim='#8a6a3a', sash='#5a4430', hat='#7d2a2a', fur='#4a382a')),
     'timurid-rider': dict(avatar='Male_Adult_15', garment='robe', hem=.3, hat='timurid-helm', held=['saber'], boots='#33241a', materials=dict(cloth='#e8e2d6', trim='#6c7178', sash='#5a4430')),
@@ -372,7 +372,7 @@ CROWD.update({
     'seoul-man': dict(avatar='Male_Adult_10', dye={'torso+arm': ('#e6e2d6', dict(contrast=.25)), 'thigh+calf': '#5d5a52'}, tint=.75),
     'seoul-man-2': dict(avatar='Business_Male_02', garment='waistcoat', shell=True, vest=.09, dye={'torso+arm': '#ebe8de', 'thigh+calf': '#6c675b'}, materials=dict(cloth='#d8d2c6')),
     'seoul-elder': dict(avatar='Business_Male_02', grey='#bdb8ad', age=.8, glasses='square', dye={'torso+arm': ('#e3dfd2', dict(contrast=.2)), 'thigh+calf': '#7a7466'}, tint=.6),
-    'seoul-woman': dict(avatar='Business_Female_03', dye={'torso+arm': ('#ded8cc', dict(keep='skin', contrast=.35)), 'thigh+calf': '#4f5560'}, tint=.8, tinted=('torso', 'arm')),
+    'seoul-woman': dict(avatar='Business_Female_03', dye={'torso+arm+thigh+calf': ('#ded8cc', dict(keep='skin', contrast=.35))}, tint=.8, tinted=('torso', 'arm', 'thigh', 'calf')),
     'seoul-woman-2': dict(avatar='Female_Adult_03', garment='dress', flare=.13, hem=.36, folds=9, materials=dict(cloth='#d8d2c6', sash='#5a6472')),
     'seoul-mother': dict(avatar='Female_Adult_11', garment='hanbok', folds=17, grey='#b9b4aa', age=.95, materials=dict(cloth='#d8d2c6', cloth2='#eee8dc', sash='#7f93a2', linen='#faf7f0')),
     'seoul-host': dict(avatar='Business_Male_02', **suit('#2f3a52')),

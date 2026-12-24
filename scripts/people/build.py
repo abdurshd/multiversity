@@ -374,6 +374,21 @@ class Person:
                 if self.part(i) == 'body' or self.co[list(f)][:, 2].max() < self.joints['Bip01 Neck'][2] + .01:
                     self.drop[i] = True
 
+    def tuck(self, bottom):
+        """Hems and knots of the avatar's own clothes that stick out of the skirt of a coat are cut away."""
+        c = self.body.radius(self.body.waist)[3]
+        for i, f in enumerate(self.faces):
+            if self.drop[i] or self.part(i) == 'head' or self.region(i) == 'hand':
+                continue
+            for m in self.co[list(f)]:
+                if not bottom + .01 < m[2] < self.body.waist + .04 or abs(m[0]) > .26:
+                    continue
+                to = np.array([c[0] - m[0], c[1] - m[1]])
+                to /= np.linalg.norm(to) + 1e-9
+                if any(t.ray_cast(tuple(m), (to[0], to[1], 0), .05)[0] is not None for t in self.layers):
+                    self.drop[i] = True
+                    break
+
     def sew(self, material, co, nr, w, faces, offset, cut, relax, sleeve, folds, hem, soft):
         n = len(co)
         dom = [max(x, key=x.get) for x in w]
@@ -1421,6 +1436,7 @@ def dress(p):
             p.buttons('sash', [0], 6, top + .07, neck - .05, r=.0055)
         p.cover(cuff)
         p.hide(('torso', 'arm', 'thigh', 'calf') if s.get('hem', .02) < .14 else ('torso', 'arm', 'thigh',))
+        p.tuck(foot + s.get('hem', .02) + .1)
         if s.get('stand'):
             p.collar('trim' if colour.get('trim') else 'cloth', .03)
     elif g == 'hanbok':  # a short jacket, crossed and tied on the breast, over a skirt that hangs from under the arms
@@ -1486,7 +1502,7 @@ def dress(p):
                 elif g == 'tailcoat':
                     half = lambda z: .042 + (width - .042) * np.clip((z - top) / (neck - top), 0, 1.1)
                 else:
-                    half = vee({'greatcoat': neck - .2, 'labcoat': top + .05, 'frock': top + .07, 'tunic': neck - .16}[g], width, .012 if g == 'labcoat' else .005)
+                    half = vee({'greatcoat': neck - .2, 'labcoat': top + .05, 'frock': top + .07, 'tunic': neck - .16}[g], width, .012 if g == 'labcoat' else .0012)
                 if smooth_:
                     p.shell('cloth', WORN, .014, up(slit(away(half)) if open_ else cuff, full), sleeve=s.get('sleeve', .006), folds=.0016)
                 else:
@@ -1514,6 +1530,7 @@ def dress(p):
                 if under and s.get('cravat') not in (True, 'bow'):
                     p.yoke('shirt', .014, .0, .0085, lambda z: .004 + .8 * np.clip(neck + .012 - z, 0, 1), rise=.018, tips=.04)
                 p.cover(cuff if under or not open_ else least(slit(half)), low=(spec['bottom'] if sack else hip) + .03 if smooth_ else None)
+                p.tuck(spec['bottom'])
                 if s.get('cuffs'):
                     for side in 'LR':
                         a, b = j[f'Bip01 {side} Forearm'], j[f'Bip01 {side} Hand']
