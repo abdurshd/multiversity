@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Beat, EnvironmentId, Hotspot, Vec3 } from '../types';
 import { StreetDetails } from './StreetDetails';
+import { SceneMeadow } from '../look/Meadow';
 import { streets, useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
 import { battleDeployment, formationHeading } from '../battle/deployment';
@@ -533,6 +534,7 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
             {environment === 'springfield' && <pointLight position={[-10, 7, 9]} color="#ffbd6a" intensity={140} distance={24} />}
             <directionalLight position={[-env.sunPos[0], 38, -env.sunPos[2]]} color="#c0ddff" intensity={env.ambient * (indoors || space ? .54 : .3)} />
             {!space && <Land environment={environment} base={env.ground} variant={env.groundVar} winter={winter} night={NIGHT.has(environment)} fine={fine} />}
+            <SceneMeadow environment={environment} fine={fine} />
             {environment === 'senate-1825' || environment === 'senate-1825-dusk' ? (
                 <SenateSquare1825 dusk={environment === 'senate-1825-dusk'} />
             ) : environment === 'assembly-1825' ? (
@@ -766,7 +768,7 @@ function SceneCast() {
     }
     const player = beat.kind === 'explore' && beat.walk ? characters?.[beat.walk.player] ?? streets[beat.environment]?.guide : undefined;
     return <>
-        <Cast cast={beat.cast} characters={characters} scale={beat.environment === "mars-2150" ? 1.76 : beat.environment === "munich-1923" ? 1.96 : beat.environment === "earth-2100" ? 2 : beat.environment === "covid-hospital" ? 2.45 : 3} />
+        <Cast cast={beat.cast} characters={characters} scale={beat.environment === "mars-2150" ? 1.76 : beat.environment === "munich-1923" ? 1.96 : beat.environment === "reykjavik-1986" && player ? 1.72 : beat.environment === "earth-2100" ? 2 : beat.environment === "covid-hospital" ? 2.45 : 3} />
         {player && beat.kind === 'explore' && <PlayerWalker key={beat.id} beat={beat} def={player} />}
     </>;
 }

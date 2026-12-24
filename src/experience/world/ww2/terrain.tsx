@@ -10,7 +10,7 @@ import type { Vec3 } from '../../types';
 export type Detail = [position: Vec3, size: Vec3, color: string, yaw?: number, pitch?: number];
 
 /** Merge scenery trim and debris into a single vertex-colored draw. */
-export function DetailMesh({ parts, shadows = false, map }: { parts: Detail[]; shadows?: boolean; map?: THREE.Texture }) {
+export function DetailMesh({ parts, shadows = false, map, grain }: { parts: Detail[]; shadows?: boolean; map?: THREE.Texture; grain?: 'none' | 'metal' }) {
     const geometry = useMemo(() => {
         const chunks = parts.map(([position, size, color, yaw = 0, pitch = 0]) => {
             const geometry = new THREE.BoxGeometry(...size);
@@ -28,7 +28,7 @@ export function DetailMesh({ parts, shadows = false, map }: { parts: Detail[]; s
         return combined;
     }, [parts]);
     useEffect(() => () => { geometry.dispose(); }, [geometry]);
-    return <mesh geometry={geometry} castShadow={shadows} receiveShadow><meshStandardMaterial vertexColors map={map} roughness={.86} /></mesh>;
+    return <mesh geometry={geometry} castShadow={shadows} receiveShadow><meshStandardMaterial vertexColors map={map} roughness={.86} userData={{ grain }} /></mesh>;
 }
 
 export function OmahaTerrain() {

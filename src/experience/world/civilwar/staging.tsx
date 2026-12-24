@@ -1,6 +1,8 @@
 import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { resting } from '../../people/casting';
+import { Crowd, type Member } from '../../people/Crowd';
 import { useExperience } from '../../store';
 import type { Vec3 } from '../../types';
 import { mulberry32 } from '../parts';
@@ -192,34 +194,27 @@ export function MarchingRanks({ position, columns = 5, rows = 3, retreat = false
     position: Vec3; columns?: number; rows?: number; retreat?: boolean; angle?: number; confederate?: boolean;
 }) {
     const motion = useRef<THREE.Group>(null);
-    const pieces = useMemo(() => {
+    const members = useMemo(() => {
         const rand = mulberry32(71);
-        const unit: Block[] = [];
-        for (let i = 0; i < columns * rows; i++) {
-            const x = (i % columns - (columns - 1) / 2) * 1.6 + (rand() - 0.5) * (retreat ? 1.2 : 0.25);
-            const z = Math.floor(i / columns) * 2.05 + (rand() - 0.5) * (retreat ? 2.6 : 0.30);
-            const coat = confederate ? '#726960' : i % 3 ? '#344c61' : '#395366';
-            const cap = confederate ? '#81715b' : '#29394a';
-            unit.push(
-                { position: [x, 1.24, z], size: [0.61, 0.85, 0.40], color: coat },
-                { position: [x, 1.84, z], size: [0.37, 0.40, 0.30], color: i % 4 ? '#af8769' : '#704b38' },
-                { position: [x, 2.06, z], size: [0.41, 0.16, 0.42], color: cap },
-                { position: [x - 0.17, 0.50, z + 0.12], size: [0.23, 0.74, 0.26], color: '#504e49', pitch: 0.21 },
-                { position: [x + 0.17, 0.50, z - 0.12], size: [0.23, 0.74, 0.26], color: '#504e49', pitch: -0.21 },
-                { position: [x + 0.34, 1.50, z + 0.16], size: [0.11, 1.91, 0.11], color: '#68543c', pitch: 0.23 },
-                { position: [x, 1.37, z - 0.28], size: [0.47, 0.55, 0.23], color: '#776556' },
-            );
-        }
-        return unit;
+        const cloth = confederate ? ['#8d8878', '#9a917c', '#7f7a6c', '#a08c6c'] : ['#3d5373', '#445b7c', '#394d6b'];
+        return Array.from({ length: columns * rows }, (_, i): Member => ({
+            kind: 'civilwar',
+            position: [
+                (i % columns - (columns - 1) / 2) * 1.75 + (rand() - .5) * (retreat ? 1.2 : .25), 0,
+                Math.floor(i / columns) * 2.3 + (rand() - .5) * (retreat ? 2.6 : .3),
+            ],
+            facing: (retreat ? 0 : Math.PI) + (rand() - .5) * (retreat ? .7 : .16),
+            size: .95 + rand() * .1,
+            clip: retreat ? 'walk' : resting(i, true),
+            phase: rand() * 9,
+            tint: cloth[i % cloth.length],
+        }));
     }, [columns, rows, retreat, confederate]);
     useFrame(({ clock }) => {
-        if (!motion.current || !retreat) return;
-        const t = clock.elapsedTime;
-        motion.current.position.z = Math.min(16, t * 0.38);
-        motion.current.position.y = Math.sin(t * 5) * 0.06;
+        if (motion.current && retreat) motion.current.position.z = Math.min(26, clock.elapsedTime * .9);
     });
     return <group position={position} rotation={[0, angle, 0]}>
-        <group ref={motion}><Blocks pieces={pieces} /></group>
+        <group ref={motion}><Crowd members={members} metre={2} /></group>
     </group>;
 }
 

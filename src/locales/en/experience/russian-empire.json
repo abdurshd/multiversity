@@ -35,7 +35,7 @@
       ]
     },
     "square": {
-      "prompt": "Senate Square",
+      "prompt": "Walk between the two lines of troops, then enter the hut to open talks.",
       "hotspots": {
         "monument": {
           "label": "Bronze Horseman",

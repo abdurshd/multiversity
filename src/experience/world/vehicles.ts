@@ -1,0 +1,111 @@
+/* Aircraft and cars that stand in the story's scenes, modelled in metres and facing +z. */
+import { BoxGeometry, BufferAttribute, BufferGeometry, CapsuleGeometry, CircleGeometry, Color, LatheGeometry, Shape, ShapeGeometry, SphereGeometry, TorusGeometry, Vector2 } from 'three';
+import { join, piece, pipe, slab } from '../battle/machines';
+
+type Triple = [number, number, number];
+const ACROSS: Triple = [0, 0, Math.PI / 2], AHEAD: Triple = [Math.PI / 2, 0, 0];
+
+interface Rib { at: Triple; chord: number; thick: number }
+
+/** A wing drawn through a few ribs, from root to tip. `at` is the leading edge. */
+function wing(ribs: Rib[], upright = false) {
+    const outline = [[0, 0], [.04, .42], [.14, .8], [.32, 1], [.6, .74], [.84, .32], [1, .02], [.84, -.18], [.6, -.34], [.32, -.42], [.14, -.36], [.04, -.22]];
+    const n = outline.length, at: number[] = [], index: number[] = [];
+    for (const rib of ribs) for (const [back, up] of outline) {
+        const side = up * rib.thick;
+        at.push(rib.at[0] + (upright ? side : 0), rib.at[1] + (upright ? 0 : side), rib.at[2] - back * rib.chord);
+    }
+    for (let r = 0; r < ribs.length - 1; r++) for (let i = 0; i < n; i++) {
+        const a = r * n + i, b = r * n + (i + 1) % n;
+        index.push(a, b, a + n, b, b + n, a + n);
+    }
+    const last = (ribs.length - 1) * n;
+    for (let i = 1; i < n - 1; i++) index.push(last, last + i, last + i + 1);
+    const g = new BufferGeometry();
+    g.setAttribute('position', new BufferAttribute(new Float32Array(at), 3));
+    const run = (ribs[1].at[0] - ribs[0].at[0]) * (upright ? 1 : 1) + (upright ? ribs[1].at[1] - ribs[0].at[1] : 0);
+    if (run > 0 !== upright) for (let i = 0; i < index.length; i += 3) [index[i], index[i + 1]] = [index[i + 1], index[i]];
+    g.setIndex(index);
+    g.computeVertexNormals();
+    return g;
+}
+
+/** Dark above, pale below: how aircraft hide against the sea and the sky. */
+function twoTone(g: BufferGeometry, above: string, below: string) {
+    const top = new Color(above), low = new Color(below), mix = new Color(), normal = g.attributes.normal, paint = g.attributes.color;
+    for (let i = 0; i < paint.count; i++) {
+        mix.copy(low).lerp(top, Math.min(1, Math.max(0, normal.getY(i) * 2.2 + .9)));
+        paint.setXYZ(i, mix.r, mix.g, mix.b);
+    }
+    return g;
+}
+
+function star(radius: number) {
+    const shape = new Shape();
+    for (let i = 0; i < 10; i++) {
+        const r = i % 2 ? radius * .4 : radius, a = i / 10 * Math.PI * 2;
+        shape[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r, Math.cos(a) * r);
+    }
+    return new ShapeGeometry(shape);
+}
+
+/** The SBD Dauntless dive bomber, standing on its tail wheel. */
+export function buildDauntless() {
+    const sea = '#4d6579', pale = '#b3babb', out: BufferGeometry[] = [];
+    const hull = new LatheGeometry([[0, -5], [.12, -4.9], [.24, -4.1], [.42, -2.6], [.6, -.9], [.68, .5], [.68, 1.7], [.72, 1.75]].map(([r, z]) => new Vector2(r, z)), 26);
+    out.push(twoTone(piece(hull, sea, [0, 0, 0], AHEAD, [.92, 1, 1.12]), sea, pale));
+    const cowl = new LatheGeometry([[.72, 1.7], [.8, 1.86], [.82, 2.5], [.76, 2.86], [.6, 2.98], [.5, 2.9]].map(([r, z]) => new Vector2(r, z)), 26);
+    out.push(twoTone(piece(cowl, sea, [0, 0, 0], AHEAD), sea, pale), piece(pipe(.56, .1, .56, 24), '#20262b', [0, 0, 2.72], AHEAD));
+    for (let i = 0; i < 9; i++) {
+        const a = i / 9 * Math.PI * 2;
+        out.push(piece(pipe(.09, .34, .11, 8), '#5d6266', [Math.sin(a) * .36, Math.cos(a) * .36, 2.76], [0, 0, -a]));
+    }
+    out.push(piece(new SphereGeometry(.17, 14, 10), '#7d868b', [0, 0, 3.12], [0, 0, 0], [1, 1, 1.5]));
+    for (let i = 0; i < 3; i++) {
+        const a = i / 3 * Math.PI * 2 + .35;
+        out.push(piece(new BoxGeometry(.2, 1.42, .045), '#1f2326', [Math.sin(a) * -.8, Math.cos(a) * .8, 3.12], [0, .38, a]));
+        out.push(piece(new BoxGeometry(.2, .16, .05), '#c9a23c', [Math.sin(a) * -1.56, Math.cos(a) * 1.56, 3.12], [0, .38, a]));
+    }
+    for (const side of [-1, 1]) {
+        out.push(twoTone(piece(wing([
+            { at: [side * .3, -.34, 1.55], chord: 2.7, thick: .24 }, { at: [side * 1.7, -.3, 1.48], chord: 2.5, thick: .21 },
+            { at: [side * 5.2, .16, .85], chord: 1.5, thick: .1 }, { at: [side * 6.05, .27, .55], chord: .95, thick: .05 }, { at: [side * 6.3, .3, .2], chord: .3, thick: .02 },
+        ]), sea), sea, pale));
+        out.push(twoTone(piece(wing([{ at: [side * .1, .3, -3.65], chord: 1.35, thick: .09 }, { at: [side * 1.9, .34, -3.95], chord: .85, thick: .05 }, { at: [side * 2.25, .35, -4.2], chord: .35, thick: .02 }]), sea), sea, pale));
+        out.push(piece(new BoxGeometry(2.3, .03, .42), '#3b4f60', [side * 2.35, -.14, -.98], [-.1, 0, side * .1]));
+        // star in a blue disc, on the wing and on the body
+        out.push(piece(new CircleGeometry(.62, 24), '#1d2f55', [side * 4.15, .175, .18], [-Math.PI / 2 - .05, side * .13, 0]), piece(star(.6), '#e9ebe8', [side * 4.15, .19, .18], [-Math.PI / 2 - .05, side * .13, 0]));
+        out.push(piece(new CircleGeometry(.44, 24), '#1d2f55', [side * .47, .02, -2.1], [0, side * (Math.PI / 2 + .1), 0]), piece(star(.42), '#e9ebe8', [side * .485, .02, -2.1], [0, side * (Math.PI / 2 + .1), 0]));
+        out.push(piece(pipe(.07, 1.15, .09, 10), '#8d9698', [side * 1.55, -.88, 1.15], [.12, 0, side * -.05]), piece(new BoxGeometry(.05, .95, .5), pale, [side * 1.68, -.86, 1.1]));
+        out.push(piece(new TorusGeometry(.3, .12, 10, 22), '#1c1c1d', [side * 1.5, -1.42, 1.22], [0, Math.PI / 2, 0]), piece(pipe(.22, .16, .22, 14), '#9aa2a4', [side * 1.5, -1.42, 1.22], ACROSS));
+        out.push(piece(pipe(.035, .9, .035, 8), '#24282b', [side * .16, .66, 2.05], AHEAD));
+    }
+    out.push(twoTone(piece(wing([{ at: [0, .3, -3.45], chord: 1.75, thick: .09 }, { at: [0, 1.35, -4], chord: 1.05, thick: .06 }, { at: [0, 1.72, -4.3], chord: .45, thick: .03 }], true), sea), sea, sea));
+    // the long glazed cockpit, pilot in front and gunner behind
+    out.push(piece(new CapsuleGeometry(.4, 2.1, 6, 18), '#8fb1bf', [0, .62, .05], AHEAD, [.86, 1, .95]));
+    for (const z of [1.1, .62, .12, -.38, -.88]) out.push(piece(new TorusGeometry(.405, .026, 6, 22, Math.PI), '#3c5061', [0, .62, z], [0, 0, 0], [.86, .97, 1]));
+    out.push(piece(new BoxGeometry(.03, .03, 2.6), '#3c5061', [0, 1.01, .05]), piece(pipe(.03, .95, .03, 8), '#25292c', [0, .92, -1.45], [-1.1, 0, 0]));
+    out.push(piece(new CapsuleGeometry(.24, 1.1, 6, 14), '#5a6048', [0, -.86, .75], AHEAD), piece(pipe(.05, 1.1, .05, 8), '#3a3f42', [0, .95, -.6]));
+    out.push(piece(pipe(.03, 1.4, .05, 8), '#2a2e30', [0, -.32, -3.9], [1.9, 0, 0]), piece(new TorusGeometry(.12, .06, 8, 16), '#1c1c1d', [0, -.52, -4.45], [0, Math.PI / 2, 0]));
+    return join(out).rotateX(-.135).translate(0, 1.92, 0);
+}
+
+/** A long 1980s state limousine. */
+export function buildLimousine(paint = '#17191c') {
+    const out: BufferGeometry[] = [], glass = '#4b5c66', chrome = '#b9bec1';
+    out.push(piece(slab([[2.86, .38], [2.9, .72], [2.72, .92], [1.35, 1.02], [-1.75, 1.04], [-2.85, .98], [-2.92, .7], [-2.86, .38]], 1.86, .08), paint));
+    out.push(piece(slab([[1.28, 1], [.62, 1.42], [-1.35, 1.44], [-1.95, 1.02]], 1.56, .06), glass), piece(slab([[.7, 1.41], [.5, 1.48], [-1.25, 1.5], [-1.45, 1.42]], 1.5, .035), paint));
+    for (const side of [-1, 1]) {
+        for (const [z, lean] of [[.98, -.98], [.02, 0], [-.72, .02], [-1.62, .92]]) out.push(piece(new BoxGeometry(.03, .5, .07), paint, [side * .785, 1.22, z], [lean, 0, 0]));
+        out.push(piece(new BoxGeometry(.02, .035, 4.9), chrome, [side * .945, .68, 0]), piece(new BoxGeometry(.16, .1, .1), paint, [side * .98, 1.04, .85]));
+        for (const z of [.35, -.6]) out.push(piece(new BoxGeometry(.03, .03, .16), chrome, [side * .95, .9, z]));
+        for (const z of [1.86, -1.78]) {
+            out.push(piece(pipe(.37, .1, .37, 26), '#0c0d0e', [side * .9, .42, z], ACROSS));
+            out.push(piece(new TorusGeometry(.26, .09, 10, 26), '#161616', [side * .86, .35, z], [0, Math.PI / 2, 0]), piece(pipe(.2, .2, .18, 18), chrome, [side * .86, .35, z], ACROSS));
+        }
+        out.push(piece(new BoxGeometry(.4, .15, .05), '#efeadb', [side * .66, .74, 2.94]), piece(new BoxGeometry(.42, .14, .05), '#9c2622', [side * .64, .78, -2.95]));
+    }
+    out.push(piece(new BoxGeometry(.72, .24, .05), chrome, [0, .73, 2.94]), piece(new BoxGeometry(1.86, .13, .16), chrome, [0, .47, 2.93]), piece(new BoxGeometry(1.86, .13, .16), chrome, [0, .47, -2.95]));
+    out.push(piece(new BoxGeometry(.5, .13, .03), '#e8e6dc', [0, .62, -2.97]));
+    return join(out);
+}

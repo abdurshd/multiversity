@@ -7,6 +7,7 @@ import { Wood, type Planted } from '../../look/Wood';
 import type { Vec3 } from '../../types';
 import { mulberry32 } from '../parts';
 import { b, InstancedBoxes } from '../modern/kit';
+import { buildLimousine } from '../vehicles';
 
 const aluminium = '#b9bec2';
 
@@ -130,22 +131,9 @@ export function Truck({ at, heading = 0, color = '#4f5b3a', canvas = '#6b6d4f', 
 
 /** A 1960s black sedan (Reykjavik motorcade, Washington). */
 export function Sedan({ at, heading = 0, color = '#151719' }: { at: Vec3; heading?: number; color?: string }) {
-    return (
-        <group position={at} rotation={[0, heading, 0]} scale={1.6}>
-            <InstancedBoxes metal={0.5} shadow items={[
-                b(0, 0.85, 0, 2.2, 0.8, 5.4, color), b(0, 1.55, -0.3, 2, 0.7, 2.8, color),
-                b(0, 1.55, 1.12, 1.9, 0.55, 0.05, '#3c4d58'), b(0, 1.55, -1.72, 1.9, 0.55, 0.05, '#3c4d58'),
-                b(1.01, 1.55, -0.3, 0.05, 0.5, 2.5, '#3c4d58'), b(-1.01, 1.55, -0.3, 0.05, 0.5, 2.5, '#3c4d58'),
-                b(0, 0.7, 2.72, 2, 0.25, 0.08, '#c9ccce'),
-            ]} />
-            {[1.7, -1.7].flatMap((z) => [-1, 1].map((s) => (
-                <mesh key={`${z}${s}`} position={[s * 1.05, 0.42, z]} rotation={[0, 0, Math.PI / 2]}>
-                    <cylinderGeometry args={[0.42, 0.42, 0.3, 12]} />
-                    <meshStandardMaterial color="#1b1b1c" />
-                </mesh>
-            )))}
-        </group>
-    );
+    const car = useMemo(() => ({ shape: buildLimousine(color), paint: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .3, metalness: .35 }) }), [color]);
+    useEffect(() => () => { car.shape.dispose(); car.paint.dispose(); }, [car]);
+    return <mesh geometry={car.shape} material={car.paint} castShadow receiveShadow position={at} rotation={[0, heading, 0]} scale={2.2} />;
 }
 
 /** Soviet freighter with covered deck cargo, as photographed off Cuba. */

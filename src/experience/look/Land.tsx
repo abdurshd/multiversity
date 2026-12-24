@@ -256,54 +256,6 @@ function facade(style: CityStyle, lamps: number) {
     return material;
 }
 
-// ─── Grass ──────────────────────────────────────────────────────────────────
-function tuft() {
-    const at: number[] = [], normal: number[] = [], tone: number[] = [], index: number[] = [];
-    for (let i = 0; i < 9; i++) {
-        const a = i * 2.4, r = .1 + (i % 3) * .16, x = Math.cos(a) * r, z = Math.sin(a) * r, h = .55 + (i * 37 % 10) / 18, bend = .18 + (i % 4) * .07;
-        const dx = Math.cos(a + 1.2) * .045, dz = Math.sin(a + 1.2) * .045, b = at.length / 3;
-        at.push(x - dx, 0, z - dz, x + dx, 0, z + dz, x - dx * .6 + Math.cos(a) * bend * .4, h * .6, z - dz * .6 + Math.sin(a) * bend * .4,
-            x + dx * .6 + Math.cos(a) * bend * .4, h * .6, z + dz * .6 + Math.sin(a) * bend * .4, x + Math.cos(a) * bend, h, z + Math.sin(a) * bend);
-        for (let k = 0; k < 5; k++) normal.push(Math.cos(a) * .3, .95, Math.sin(a) * .3);
-        for (const k of [.45, .45, .85, .85, 1.25]) tone.push(k, k, k * .92);
-        index.push(b, b + 1, b + 2, b + 1, b + 3, b + 2, b + 2, b + 3, b + 4);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
-    g.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3));
-    g.setAttribute('color', new THREE.Float32BufferAttribute(tone, 3));
-    g.setIndex(index);
-    return g;
-}
-
-export function Grass({ count, inner, outer, colour, seed = 5, tall = 1.3, height }: {
-    count: number; inner: number; outer: number; colour: string; seed?: number; tall?: number; height?: (x: number, z: number) => number;
-}) {
-    const mesh = useMemo(() => {
-        const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, side: THREE.DoubleSide });
-        material.userData.grain = 'none';
-        const field = new THREE.InstancedMesh(tuft(), material, count);
-        const spot = new THREE.Object3D(), c = new THREE.Color();
-        let s = seed * 9973;
-        const rand = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
-        for (let i = 0; i < count; i++) {
-            const a = rand() * Math.PI * 2, r = Math.sqrt(inner * inner + rand() * (outer * outer - inner * inner)), x = Math.cos(a) * r, z = Math.sin(a) * r;
-            spot.position.set(x, height?.(x, z) ?? 0, z);
-            spot.rotation.set(0, rand() * 6.3, 0);
-            const k = tall * (.6 + rand() * .9);
-            spot.scale.set(k * 1.25, k, k * 1.25);
-            spot.updateMatrix();
-            field.setMatrixAt(i, spot.matrix);
-            field.setColorAt(i, c.set(colour).offsetHSL((rand() - .5) * .04, (rand() - .5) * .12, (rand() - .5) * .08));
-        }
-        field.receiveShadow = true;
-        field.computeBoundingSphere();
-        return field;
-    }, [count, inner, outer, colour, seed, tall, height]);
-    useEffect(() => () => { mesh.geometry.dispose(); (mesh.material as THREE.Material).dispose(); mesh.dispose(); }, [mesh]);
-    return <primitive object={mesh} />;
-}
-
 // ─── Together ───────────────────────────────────────────────────────────────
 const COLD = new Set<EnvironmentId>(['chosin-1950', 'winter-march', 'sudeten-1938', 'wolfsschanze-1944']);
 

@@ -744,7 +744,7 @@ export function ExperienceOverlay({ ready }: { ready: boolean }) {
             {!lenin && phase === 'loading' && <StartScreen />}
             {!lenin && phase === 'cinematic' && ready && <CinematicOverlay key={beatId} />}
             {phase === 'explore' && <Wayfinder key={beatId} />}
-            {phase === 'explore' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : timur && routed?.kind === 'explore' && !routed.walk ? <TimurExplore /> : <ExploreOverlay />)}
+            {phase === 'explore' && (russia && routed?.kind === 'explore' && !routed.walk ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : timur && routed?.kind === 'explore' && !routed.walk ? <TimurExplore /> : <ExploreOverlay />)}
             {phase === 'choice' && (russia ? <RussianEmpireOverlay key="russia" /> : lenin ? <LeninCouncil /> : <ChoiceOverlay />)}
             {phase === 'battle' && <BattleOverlay key={beatId + String(battleRunKey)} />}
             {!russia && !lenin && phase === 'ending' && <EndingOverlay key={beatId} />}

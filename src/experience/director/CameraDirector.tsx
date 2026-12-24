@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
-import { useStreetBeat } from '../walk/streets';
+import { closeness, useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
 import type { CameraShot, CastPlacement, Vec3 } from '../types';
 import { useTimurNavigation } from '../ui/timurNavigation';
@@ -445,7 +445,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             enablePan={phase === 'battle'}
             enableDamping
             dampingFactor={0.08}
-            minDistance={freeWalk ? (landmark ? 3 : timur ? 10 : 16) : orbitLimit?.minDistance ?? (phase === 'battle' ? 13 : 8)}
+            minDistance={freeWalk ? (landmark ? 3 : timur ? 10 : 16 * closeness(beat.environment)) : orbitLimit?.minDistance ?? (phase === 'battle' ? 13 : 8)}
             maxDistance={freeWalk ? 70 : orbitLimit?.maxDistance ?? (phase === 'battle' ? 420 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0))}
             minAzimuthAngle={freeWalk ? -Infinity : orbitLimit?.minAzimuth ?? -Infinity}
             maxAzimuthAngle={freeWalk ? Infinity : orbitLimit?.maxAzimuth ?? Infinity}

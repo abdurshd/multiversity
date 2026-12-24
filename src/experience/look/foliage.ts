@@ -256,7 +256,7 @@ const SWAY = /* glsl */ `
     #endif
 `;
 
-function sway(shader: WebGLProgramParametersWithUniforms, amount: string) {
+export function sway(shader: WebGLProgramParametersWithUniforms, amount: string) {
     shader.uniforms.wind = wind;
     shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\nuniform float wind;\n#define SWAYING ${amount}`)
         .replace('#include <begin_vertex>', SWAY);

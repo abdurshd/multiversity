@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { DetailMesh, type Detail } from './terrain';
 import { Plume } from './atmosphere';
-import { groundNoise } from '../textures';
+import { deckPlanks } from '../textures';
 import type { Vec3 } from '../../types';
 
 export function Hull({ length, width, height, color, deckColor = '#655c50', carrier = false }: {
@@ -33,14 +33,14 @@ export function Hull({ length, width, height, color, deckColor = '#655c50', carr
         return { body: extrude(contour, height), deck: extrude(carrier ? deck : contour, .48) };
     }, [length, width, height, carrier]);
     useEffect(() => () => { hull.body.dispose(); hull.deck.dispose(); }, [hull]);
-    const texture = useMemo(() => groundNoise('#d0cbc0', [5, 28], 767), []);
+    const texture = useMemo(deckPlanks, []);
     return (
         <group rotation={[0, Math.PI, 0]}>
             <mesh position={[0, height, 0]} geometry={hull.body} castShadow receiveShadow>
-                <meshStandardMaterial color={color} roughness={.73} metalness={.16} />
+                <meshStandardMaterial color={color} roughness={.73} metalness={.16} userData={{ grain: 'metal' }} />
             </mesh>
             <mesh position={[0, height + .45, 0]} geometry={hull.deck} receiveShadow>
-                <meshStandardMaterial color={deckColor} map={texture} roughness={.87} />
+                <meshStandardMaterial color={deckColor} map={texture} roughness={.87} userData={{ grain: 'metal' }} />
             </mesh>
         </group>
     );
@@ -98,7 +98,7 @@ export function CarrierIsland({ position, low = false }: { position: Vec3; low?:
         for (let i = -2; i <= 2; i++) result.push([[i * .84, 7.65, 7.76], [.64, .69, .09], '#2c4857']);
         return result;
     }, []);
-    return <group position={position} scale={low ? .72 : 1}><DetailMesh parts={parts} shadows /></group>;
+    return <group position={position} scale={low ? .72 : 1}><DetailMesh parts={parts} shadows grain="metal" /></group>;
 }
 
 export function CarrierDeck({ length = 196, width = 30, height = 8, gray = false }: { length?: number; width?: number; height?: number; gray?: boolean }) {
@@ -130,7 +130,7 @@ export function CarrierDeck({ length = 196, width = 30, height = 8, gray = false
     return (
         <>
             <Hull length={length - 8} width={width * .88} height={height} color={gray ? '#59615c' : '#5f6f7b'} deckColor={gray ? '#777367' : '#99866c'} carrier />
-            <DetailMesh parts={parts} />
+            <DetailMesh parts={parts} grain="none" />
         </>
     );
 }
@@ -165,7 +165,7 @@ export function PacificCarrier({ position, rotation, burning = false }: { positi
         <ShipMotion position={position} rotation={rotation} speed={burning ? 1.4 : 2.5}>
             <CarrierDeck width={32} length={155} height={8.2} gray />
             <CarrierIsland position={[-13, 8.64, 17]} low />
-            <DetailMesh parts={trim} />
+            <DetailMesh parts={trim} grain="none" />
             <Wake position={[0, 1.8, 67]} length={125} width={63} />
             {burning && <>
                 <Plume position={[1, 8.8, -13]} height={56} width={1.3} />

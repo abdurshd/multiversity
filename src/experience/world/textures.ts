@@ -3,7 +3,7 @@ import * as THREE from 'three';
 
 const cache = new Map<string, THREE.Texture>();
 
-function canvasTexture(
+export function canvasTexture(
     key: string,
     size: number,
     draw: (ctx: CanvasRenderingContext2D, size: number) => void,
@@ -209,6 +209,27 @@ export function groundNoise(tint: string, repeat: [number, number], seed = 23): 
         ctx.putImageData(pixels, 0, 0);
     }, { repeat });
 }
+
+/** Narrow stained boards laid across a flight deck. Repeats by the unit. */
+export const deckPlanks = () => canvasTexture('deck-planks', 512, (ctx, s) => {
+    const random = rng(767), rows = 32, tall = s / rows;
+    for (let r = 0; r < rows; r++) {
+        let x = -random() * s * .5;
+        while (x < s) {
+            const long = s * (.4 + random() * .4), tone = 186 + random() * 52;
+            ctx.fillStyle = `rgb(${tone},${tone - 5},${tone - 13})`; ctx.fillRect(x, r * tall, long, tall);
+            for (let i = 0; i < 9; i++) { ctx.fillStyle = `rgba(${random() < .5 ? '60,52,44' : '255,250,240'},.09)`; ctx.fillRect(x, r * tall + random() * tall, long, 1); }
+            ctx.fillStyle = 'rgba(44,40,38,.6)'; ctx.fillRect(x + long - 1, r * tall, 1.6, tall);
+            x += long;
+        }
+        ctx.fillStyle = 'rgba(44,40,38,.62)'; ctx.fillRect(0, r * tall, s, 1.5);
+    }
+    for (let i = 0; i < 26; i++) {
+        const x = random() * s, y = random() * s, r = 10 + random() * 46, blot = ctx.createRadialGradient(x, y, 0, x, y, r);
+        blot.addColorStop(0, 'rgba(40,36,34,.2)'); blot.addColorStop(1, 'rgba(40,36,34,0)');
+        ctx.fillStyle = blot; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    }
+}, { repeat: [.1, .1] });
 
 // ─── Felt / fabric for yurts ───────────────────────────────────────────────
 export function feltTexture(base: string, repeat: [number, number]): THREE.Texture {

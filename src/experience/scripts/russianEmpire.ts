@@ -16,10 +16,10 @@ export function makeRussianEmpireScript(t: RussiaText): ExperienceScript {
                 { path: [[4.7,8.4,25.7], [8.5,12,30.5]], lookPath: [[0,5.3,-4.2], [-1,4.8,-4]], duration: 7, fov: 51 },
             ], narration: [{ speaker: t.historyLabel, text: t.intro1 }, { text: t.intro2 }, { text: t.intro3 }] },
             square: { kind: 'explore', id: 'square', environment: 'senate-1825', prompt: t.explore, camera: { position: [2.9,16.7,44], target: [0,5.5,-5] }, hotspots: [
-                evidence({ id: 'monument', position: [-18,5,-8], label: t.square, title: t.square, description: t.squareText, icon: 'monument' }, [-24,8.55,7.8], [-17.2,4.45,-8.1]),
-                evidence({ id: 'regiments', position: [0,2,0], label: t.guards, title: t.guards, description: t.guardsText, icon: 'regiments' }, [0,7.3,23.6], [0,2.35,-.9]),
-                evidence({ id: 'documents', position: [1,2.8,18], label: t.papers, title: t.papers, description: t.papersText, icon: 'documents' }, [2.55,8.25,24.5], [1.05,2.38,18.8]),
-                evidence({ id: 'room', position: [-19,2.9,22], label: t.room, title: t.room, description: t.roomText, icon: 'room', advancesTo: 'negotiation' }, [-20.7,6.4,36.3], [-18.7,2.15,22.6]),
+                evidence({ id: 'monument', position: [-18,5,-8], label: t.square, title: t.square, description: t.squareText, icon: '🗿' }, [-24,8.55,7.8], [-17.2,4.45,-8.1]),
+                evidence({ id: 'regiments', position: [0,2,0], label: t.guards, title: t.guards, description: t.guardsText, icon: '⚔️' }, [0,7.3,23.6], [0,2.35,-.9]),
+                evidence({ id: 'documents', position: [1,2.8,18], label: t.papers, title: t.papers, description: t.papersText, icon: '📜' }, [2.55,8.25,24.5], [1.05,2.38,18.8]),
+                evidence({ id: 'room', position: [-19,2.9,22], label: t.room, title: t.room, description: t.roomText, icon: '🕯️', advancesTo: 'negotiation' }, [-20.7,6.4,36.3], [-18.7,2.15,22.6]),
             ] },
             negotiation: { kind: 'choice', id: 'negotiation', environment: 'assembly-1825', title: t.negotiationTitle, prompt: t.negotiationPrompt, camera: { position: [2,5.25,12.4], target: [0,2.15,2.4] }, options: [
                 { id: 'charter', label: t.charterTitle, description: t.charterSubtitle, flags: ['russia:charter'], effects: { freedom: 35, diplomacy: 25, chaos: -15 }, next: 'charter' },

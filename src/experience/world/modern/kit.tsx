@@ -1,12 +1,13 @@
 /* Shared scenery helpers for the 20th-century and future worlds (Weimar, Cold War, Future Earth). */
 /* eslint-disable react-refresh/only-export-components */
-import { useCallback, useLayoutEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useExperience } from '../../store';
 import type { Vec3 } from '../../types';
 import type { Placement } from '../greatwar/scenery';
 import { mulberry32 } from '../parts';
+import { join, piece, pipe } from '../../battle/machines';
 import { armed, gaitFor, resting, soldiery, townsfolk, usePeriod } from '../../people/casting';
 import { Crowd as People, type Live, type Member } from '../../people/Crowd';
 
@@ -94,24 +95,50 @@ export function Column({ at, height, radius, color }: { at: Vec3; height: number
     );
 }
 
-/** Cast-iron street lamps along a line. */
+/** Cast-iron street lamps with a glazed lantern. */
 export function Lamps({ points, height = 7, lit = false, color = '#2c2d2b' }: { points: Vec3[]; height?: number; lit?: boolean; color?: string }) {
-    const items = useMemo(() => points.flatMap(([x, y, z]) => [
-        b(x, y + height / 2, z, 0.28, height, 0.28, color),
-        b(x, y + 0.4, z, 0.7, 0.8, 0.7, color),
-        b(x, y + height + 0.1, z, 0.9, 0.2, 0.9, color),
-    ]), [points, height, color]);
-    const globes = useMemo(() => points.map(([x, y, z]) => b(x, y + height + 0.75, z, 0.8, 1.1, 0.8, lit ? '#ffe3a6' : '#e7e0cf')), [points, height, lit]);
+    const lamp = useMemo(() => {
+        const lantern = height + .2, corner = Math.PI / 4;
+        const post = new THREE.LatheGeometry([
+            [.34, 0], [.34, .18], [.25, .26], [.25, .8], [.17, .95], [.2, 1.02], [.13, 1.16], [.095, height * .62], [.15, height * .64], [.09, height * .67], [.075, height - .35], [.16, height - .22], [.2, height], [0, height],
+        ].map(([r, y]) => new THREE.Vector2(r, y)), 14);
+        return {
+            iron: join([
+                piece(post, color),
+                piece(pipe(.035, 1.3), color, [0, height - .75, 0], [0, 0, Math.PI / 2]),
+                piece(pipe(.24, .08, .26, 4), color, [0, lantern - .16, 0], [0, corner, 0]),
+                ...[0, 1, 2, 3].map(k => piece(new THREE.BoxGeometry(.035, .86, .035), color, [Math.cos(k * Math.PI / 2) * .32, lantern + .28, Math.sin(k * Math.PI / 2) * .32], [Math.sin(k * Math.PI / 2) * .16, 0, Math.cos(k * Math.PI / 2) * -.16])),
+                piece(pipe(.12, .34, .48, 4), color, [0, lantern + .87, 0], [0, 0, 0]), piece(new THREE.SphereGeometry(.09, 10, 8), color, [0, lantern + 1.1, 0]),
+            ]),
+            glass: new THREE.CylinderGeometry(.37, .24, .8, 4).translate(0, lantern + .28, 0),
+        };
+    }, [height, color]);
+    useEffect(() => () => { lamp.iron.dispose(); lamp.glass.dispose(); }, [lamp]);
+    const place = useCallback((mesh: THREE.InstancedMesh | null) => {
+        if (!mesh) return;
+        const at = new THREE.Matrix4();
+        points.forEach((p, i) => mesh.setMatrixAt(i, at.makeTranslation(...p)));
+        mesh.instanceMatrix.needsUpdate = true;
+        mesh.computeBoundingSphere();
+    }, [points]);
     return (
         <group>
-            <InstancedBoxes items={items} />
-            <InstancedBoxes items={globes} glow={lit ? 1.4 : 0.15} />
+            <instancedMesh key={`iron-${points.length}`} ref={place} args={[lamp.iron, undefined, points.length]} castShadow>
+                <meshStandardMaterial vertexColors roughness={.55} metalness={.5} />
+            </instancedMesh>
+            <instancedMesh key={`glass-${points.length}`} ref={place} args={[lamp.glass, undefined, points.length]}>
+                <meshStandardMaterial color={lit ? '#ffe3a6' : '#d9dcd2'} roughness={.25} emissive="#ffc979" emissiveIntensity={lit ? 1.6 : .1} userData={{ grain: 'none' }} />
+            </instancedMesh>
         </group>
     );
 }
 
 /** Instanced boxes with optional warm glow (lit windows, lamp globes). */
-export function InstancedBoxes({ items, glow = 0, shadow = false, metal = 0 }: { items: Placement[]; glow?: number; shadow?: boolean; metal?: number }) {
+export function InstancedBoxes({ items, glow = 0, shadow = false, metal = 0, clean = false }: {
+    items: Placement[]; glow?: number; shadow?: boolean; metal?: number;
+    /** Leaves out the weathering, for things kept indoors. */
+    clean?: boolean;
+}) {
     const ref = useRef<THREE.InstancedMesh>(null);
     useLayoutEffect(() => {
         const mesh = ref.current;
@@ -133,7 +160,7 @@ export function InstancedBoxes({ items, glow = 0, shadow = false, metal = 0 }: {
     return (
         <instancedMesh ref={ref} args={[undefined, undefined, items.length]} castShadow={shadow} receiveShadow>
             <boxGeometry />
-            <meshStandardMaterial roughness={metal ? 0.35 : 0.85} metalness={metal} emissive={glow ? '#ffc979' : '#000000'} emissiveIntensity={glow} />
+            <meshStandardMaterial roughness={metal ? 0.35 : 0.85} metalness={metal} emissive={glow ? '#ffc979' : '#000000'} emissiveIntensity={glow} userData={clean ? { grain: 'none' } : undefined} />
         </instancedMesh>
     );
 }
@@ -215,23 +242,23 @@ export function RoomShell({ width, depth, height, floor, wall, ceiling = '#d9d2c
         <group>
             <mesh receiveShadow position={[0, 0.1, 0]}>
                 <boxGeometry args={[width, 0.2, depth + 30]} />
-                <meshStandardMaterial color={floor} map={floorMap} roughness={0.8} />
+                <meshStandardMaterial color={floor} map={floorMap} roughness={0.8} userData={{ grain: 'mapped' }} />
             </mesh>
             <mesh receiveShadow position={[0, height / 2, back - 0.4]}>
                 <boxGeometry args={[width, height, 0.8]} />
-                <meshStandardMaterial color={wall} map={wallMap} roughness={0.9} />
+                <meshStandardMaterial color={wall} map={wallMap} roughness={0.9} userData={{ grain: 'none' }} />
             </mesh>
             {[-1, 1].map((side) => (
                 <mesh key={side} receiveShadow position={[side * (width / 2 + 0.4), height / 2, back + (depth + 30) / 2]}>
                     <boxGeometry args={[0.8, height, depth + 30]} />
-                    <meshStandardMaterial color={wall} map={wallMap} roughness={0.9} />
+                    <meshStandardMaterial color={wall} map={wallMap} roughness={0.9} userData={{ grain: 'none' }} />
                 </mesh>
             ))}
             <mesh position={[0, height + 0.4, back + (depth + 30) / 2]}>
                 <boxGeometry args={[width + 1.6, 0.8, depth + 30]} />
-                <meshStandardMaterial color={ceiling} roughness={0.9} />
+                <meshStandardMaterial color={ceiling} roughness={0.9} userData={{ grain: 'none' }} />
             </mesh>
-            <InstancedBoxes items={[
+            <InstancedBoxes clean items={[
                 b(0, 0.6, back + 0.1, width, 1.2, 0.3, trim),
                 b(-width / 2 + 0.1, 0.6, back + (depth + 30) / 2, 0.3, 1.2, depth + 30, trim),
                 b(width / 2 - 0.1, 0.6, back + (depth + 30) / 2, 0.3, 1.2, depth + 30, trim),

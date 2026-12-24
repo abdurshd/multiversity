@@ -25,6 +25,7 @@ import { Plume, Rain, Water } from './ww2/atmosphere';
 import { CarrierDeck, CarrierIsland, Hull, PacificCarrier, ShipMotion, Wake } from './ww2/naval';
 import { DesertGround, DetailMesh, ImpactScars, OmahaTerrain, Woodland, type Detail } from './ww2/terrain';
 import { coastHeight } from './ww2/coast';
+import { buildDauntless } from './vehicles';
 import { Dispatch, NightSquare, PlanningRoom, StoneFrontage, StreetDetail } from './ww2/sets';
 import { Portrait } from './ww2/portraits';
 
@@ -648,53 +649,11 @@ export function Sudeten1938() {
 }
 
 // ─── Midway, 4 June 1942: the flight deck of a US carrier ───────────────────
-/** SBD Dauntless dive bomber parked with wings out (static). */
-function ParkedPlane({ position, rotation = 0, color = '#5d6f7d' }: { position: [number, number, number]; rotation?: number; color?: string }) {
-    return (
-        <group position={position} rotation={[0, rotation, 0]}>
-            <mesh castShadow position={[0, 1.4, 0]} rotation={[Math.PI / 2 - 0.12, 0, 0]}>
-                <cylinderGeometry args={[0.55, 0.25, 7.5, 10]} />
-                <meshStandardMaterial color={color} roughness={0.55} />
-            </mesh>
-            <mesh castShadow position={[0, 1.1, 0.8]} scale={[1, 0.08, 0.3]}>
-                <sphereGeometry args={[6.2, 14, 6]} />
-                <meshStandardMaterial color={color} roughness={0.55} />
-            </mesh>
-            <mesh castShadow position={[0, 2.2, -3.2]}>
-                <boxGeometry args={[0.1, 1.3, 1]} />
-                <meshStandardMaterial color={color} roughness={0.55} />
-            </mesh>
-            <mesh position={[0, 1.7, -3.3]} scale={[1, 0.08, 0.3]}>
-                <sphereGeometry args={[1.8, 10, 5]} />
-                <meshStandardMaterial color={color} roughness={0.55} />
-            </mesh>
-            <mesh position={[0, 2.05, 0.4]} scale={[0.55, 0.45, 1.8]}>
-                <sphereGeometry args={[0.6, 10, 8]} />
-                <meshStandardMaterial color="#9fb6c4" roughness={0.1} metalness={0.4} />
-            </mesh>
-            <mesh position={[0, 1.54, 3.48]} rotation={[Math.PI / 2, 0, 0]}>
-                <cylinderGeometry args={[.62, .56, .48, 15]} /><meshStandardMaterial color="#35434a" roughness={.7} />
-            </mesh>
-            {[0, -.52, .5].map(z => <mesh key={z} position={[0, 2.13, z]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[.27, .029, 5, 14]} /><meshStandardMaterial color="#526670" /></mesh>)}
-            {/* Fleet markings on the wings. */}
-            {[-1, 1].map((s) => (
-                <mesh key={s} position={[s * 4, 1.48, 0.6]} rotation={[-Math.PI / 2, 0, 0]}>
-                    <circleGeometry args={[0.7, 14]} />
-                    <meshStandardMaterial color="#1f3264" />
-                </mesh>
-            ))}
-            {[-1, 1].map((s) => (
-                <mesh key={s} position={[s * 1.2, 0.45, 1.2]}>
-                    <cylinderGeometry args={[0.4, 0.4, 0.2, 10]} />
-                    <meshStandardMaterial color="#1a1a1a" />
-                </mesh>
-            ))}
-            <mesh position={[0, 1.6, 4]}>
-                <boxGeometry args={[3, 0.2, 0.06]} />
-                <meshStandardMaterial color="#1a1a1a" />
-            </mesh>
-        </group>
-    );
+/** SBD Dauntless dive bombers parked on the deck. */
+function ParkedPlanes({ spots }: { spots: [number, number, number][] }) {
+    const plane = useMemo(() => ({ shape: buildDauntless(), paint: paintedMetal() }), []);
+    useEffect(() => () => { plane.shape.dispose(); plane.paint.dispose(); }, [plane]);
+    return <>{spots.map(([x, z, turn]) => <mesh key={z} geometry={plane.shape} material={plane.paint} castShadow receiveShadow position={[x, 8.48, z]} rotation={[0, turn, 0]} scale={1.3} />)}</>;
 }
 
 export function Midway1942() {
@@ -720,9 +679,7 @@ export function Midway1942() {
                         <CarrierDeck />
                         <CarrierIsland position={[12.5, 8.45, 6]} />
                         <Flag position={[12.5, 24.7, 10]} kind="us-1917" height={4.8} size={1.12} />
-                        {[[-6, -53, .1], [5, -42, -.1], [-6, -29, .17], [4, -18, 0], [-7, 26, -.31]].map(([x, z, turn], i) => (
-                            <ParkedPlane key={i} position={[x, 8.48, z]} rotation={turn} />
-                        ))}
+                        <ParkedPlanes spots={[[-6, -53, .1], [5, -42, -.1], [-6, -29, .17], [4, -18, 0], [-7, 26, -.31]]} />
                         <Wake position={[0, 1.85, 92]} length={135} width={62} />
                     </ShipMotion>
                     <Warship position={[49, 0, -7]} rotation={Math.PI - .16} length={57} />

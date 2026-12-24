@@ -32,13 +32,13 @@ export function join(pieces: BufferGeometry[]) {
 }
 
 /** A side view given a width, with softened edges. Points are [forward, up]. */
-function slab(outline: [number, number][], width: number, bevel = .03) {
+export function slab(outline: [number, number][], width: number, bevel = .03) {
     const shape = new Shape(outline.map(([z, y]) => new Vector2(z, y)));
     return new ExtrudeGeometry(shape, { depth: width - bevel * 2, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 6 })
         .translate(0, 0, -(width - bevel * 2) / 2).rotateY(-Math.PI / 2);
 }
 
-const pipe = (radius: number, length: number, end = radius, sides = 14) => new CylinderGeometry(end, radius, length, sides);
+export const pipe = (radius: number, length: number, end = radius, sides = 14) => new CylinderGeometry(end, radius, length, sides);
 const AHEAD: Triple = [Math.PI / 2, 0, 0];
 const ACROSS: Triple = [0, 0, Math.PI / 2];
 
