@@ -383,7 +383,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             prompt: alameinWon
                 ? 'Rain is lashing the windows. Stagg says the break in the weather will come. The commanders are silent, waiting for Eisenhower.'
                 : 'The fleet is short of landing craft after the long war in Africa. Stagg expects a brief break in the storm. Can Eisenhower risk the crossing?',
-            camera: { position: [4, 5.8, 13], target: [0, 3.9, -5] },
+            camera: { position: [4, 7.4, 12.6], target: [0.4, 0.8, -4.5] },
             options: [
                 {
                     id: 'go', historical: true,

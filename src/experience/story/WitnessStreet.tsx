@@ -148,6 +148,9 @@ export function WitnessStreet(){
     const focus=useExperience(s=>s.inspection);
     const visit=useVisit();
     const {ground:site,away}=useMemo(()=>visit==='search'?meeting(home,beat):{ground:home,away:false},[visit,home,beat]);
+    // a room on the home site's own ground: the scene as it is, with a paper table in place of the street stall
+    const room=away && site.world===home.world;
+    const stall=useMemo<Site>(()=>room?{...site,world:'southwick-1944'}:site,[room,site]);
     const still=useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
     const state=streetState(site,flags,decisions,ending?.id);
     const {closed,open}=state;
@@ -155,8 +158,7 @@ export function WitnessStreet(){
     const light=closed?'#94bcff':open?'#ffcd82':'#ffdba2';
     const world=site.trade==='scribe' && closed?'samarkand-dusk':site.world;
     return <>
-        {/* a room on the home site's own ground is shown as the scene has it, without the street */}
-        <WorldScene environment={world} visiting={!away || site.world!==home.world}/>
+        <WorldScene environment={world} visiting={!room}/>
         <group position={site.at} scale={site.scale} rotation-y={site.turn??0}>
             {site.trade!=='scribe' && !away && <Street height={4.36} floor={.02}
                 dress={site.world==='philadelphia'?'colonial':site.world==='paris-1789'?'worker':site.trade==='clinic'?'medic':site.trade==='water'?'future':site.world==='senate-1825'?'imperial':site.trade==='wire'?'victorian':site.world==='seoul-1945'?'hanbok':site.trade==='network'||site.world==='union-square-1991'?'modern':'coat'}
@@ -164,7 +166,7 @@ export function WitnessStreet(){
             {site.trade==='scribe' && <Registan {...state}/>}
             {away && <Company world={site.world}/>}
             {!away && <Homecoming site={site} flags={flags} ending={ending?.id} {...state}/>}
-            {site.trade==='scribe'?<Desk site={site} closed={closed}/>:<Exhibit site={site} {...state} result={visit==='result'}/>}
+            {site.trade==='scribe'?<Desk site={site} closed={closed}/>:<Exhibit site={stall} {...state} result={visit==='result'}/>}
             <Witness site={site} pose={closed?'think':open?'command':'idle'}/>
             {site.trade==='scribe' ? <Cargo closed={closed} open={open}/> :
                 !away && <Neighborhood site={site} flags={flags} {...state}/>}
