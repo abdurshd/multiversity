@@ -1422,7 +1422,9 @@ export const hitlerRiseScript: ExperienceScript = {
             environment: 'wolfsschanze-1944',
             next: 'ending',
             shots: [
-                { path: [[12, 12, 26], [6, 9, 14]], lookPath: [[0, 4, -2], [0, 3, -4]], duration: 12, fov: 50 },
+                { path: [[1.6, 4.4, 13.4], [4.2, 4.2, 12.2]], lookPath: [[4.6, 2.2, 0], [7.8, 2.4, 0]], duration: 9, fov: 40 },
+                { path: [[-8, 8.8, 21], [-6.6, 8, 18.6]], lookPath: [[3.4, 4.4, -2], [4.6, 4, -2]], duration: 11, fov: 52 },
+                { path: [[-3, 5, 13], [-1, 4.4, 9.6]], lookPath: [[7.4, 2.4, -2], [8, 2.2, -3]], duration: 13, fov: 46 },
             ],
             narration: [
                 say(C, 'You set the briefcase under the table and leave to take a call. An officer finds it in his way and pushes it behind the oak support.'),
@@ -1437,7 +1439,8 @@ export const hitlerRiseScript: ExperienceScript = {
             environment: 'wolfsschanze-1944',
             next: 'bendler-battle',
             shots: [
-                { path: [[12, 12, 26], [6, 9, 14]], lookPath: [[0, 4, -2], [0, 3, -4]], duration: 11, fov: 50 },
+                { path: [[-11, 9, 21], [-9.4, 8.2, 18.4]], lookPath: [[1.6, 4.4, -2], [2, 4, -2]], duration: 11, fov: 52 },
+                { path: [[10.5, 5, 13], [8.4, 4.4, 9.4]], lookPath: [[0, 2.2, -3], [-.6, 2, -4]], duration: 12, fov: 46 },
             ],
             narration: [
                 say(C, 'At 12:42 two kilograms of explosive go off a few steps from Hitler, with nothing in between. Adolf Hitler is dead.'),

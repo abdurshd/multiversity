@@ -53,44 +53,42 @@ export const sites: Record<string, Site> = {
 
 /** Spots chosen by hand where the choice's own camera would put the witness on top of something. */
 const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
-    'kings-trial':{at:[4.4,.2,3.4],turn:.1,scale:.5},'terror-choice':{at:[-4.6,.2,3.2],turn:-.1,scale:.5},'brumaire-choice':{at:[4.4,.2,3],turn:.1,scale:.5},
-    'dday-choice':{at:[-2,.1,-4.6],turn:.15,scale:1},'dday-choice-b':{at:[-2,.1,-4.6],turn:.15,scale:1},
     mandate:{at:[-5.4,.2,-11.5],turn:0,scale:.8},'plural-rights':{at:[-5,.2,-1.6],turn:.22,scale:.8},'party-rights':{at:[7.4,.2,-14.5],turn:0,scale:.7},'election-rights':{at:[-5,.2,-1.6],turn:.22,scale:.8},
     logistics:{at:[-4,.05,4],turn:.2,scale:.8},distribution:{at:[-4,.05,4],turn:.2,scale:.8},settlement:{at:[4.6,.05,4],turn:-.2,scale:.8},safety:{at:[4.6,.05,4],turn:-.2,scale:.8},
-    'crisis-choice':{at:[8.6,.2,4.4],turn:.3,scale:.8},'zimmermann-choice':{at:[7.6,.2,4.6],turn:.2,scale:.8},'armistice-choice':{at:[7,.2,4.8],turn:.2,scale:.8},
-    'schlieffen-choice':{at:[5,.1,66.4],turn:.25,scale:.52},
-    'cabinet-1940':{at:[6.4,.2,7],turn:.2,scale:.8},'battle-of-britain':{at:[5.4,.2,7],turn:.2,scale:.8},
     'night-choice':{at:[4.2,.05,-9.4],turn:.1,scale:.72},'morning-choice':{at:[-6,.05,33],turn:0,scale:.8},
     'door-choice':{at:[1.7,.05,7.4],turn:0,scale:1.5},
-    'fords-choice':{at:[-1.6,.2,.6],turn:0,scale:.5},
-    'declaration-choice':{at:[7.4,.1,3.6],turn:-.3,scale:.86},'convention-choice':{at:[7.4,.1,3.6],turn:-.3,scale:.86},'paris-choice':{at:[7.8,.1,2.4],turn:-.3,scale:.86},'london-talks':{at:[7.8,.1,2.4],turn:-.3,scale:.86},
+    'declaration-choice':{at:[7.4,.1,3.6],turn:-.3,scale:.86},'convention-choice':{at:[7.4,.1,3.6],turn:-.3,scale:.86},
     'note-choice':{at:[-4,.2,4.2],turn:.1,scale:.85},negotiation:{at:[-4,.2,4.2],turn:.1,scale:.85},'dusk-choice':{at:[-3.4,.23,12.6],turn:.1,scale:.62},
 };
 
 for(const id of ['khan-crisis','khan-crisis-pir','khan-crisis-council'])spots[id]={at:[5,.1,51.5],turn:.2,scale:.51};
 spots['otrar-choice']={at:[6,.05,8],turn:.1,scale:.51};
 
-/** Decisions taken at sea, where there is nowhere to stand, or by a President who never asked a postman. */
-const afloat=new Set(['incheon-choice','sumter-choice','nuke-choice']);
-
-/** Decisions the witness has no part in: before the Tsar, in Siberia, where Pavel never went, in Cornwallis's tent, and in the bunker of 1983. */
-export const alone=new Set(['sheet-choice','letters-choice','james-choice','petrov-choice','last-call','reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border']);
+/** Decisions the witness has no part in: in studies, courts and tents where nobody would let them in, on the front, before the Tsar, in Siberia and in the bunker of 1983. */
+export const alone=new Set(['sheet-choice','letters-choice','james-choice','petrov-choice','last-call','reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border',
+    'london-talks','paris-choice','crisis-choice','zimmermann-choice','armistice-choice','trial','republic-test','decree-choice','valkyrie-choice','incheon-choice','nuke-choice',
+    'vaccine-choice','line-choice','mercury-choice']);
 /** Nobody at home hears of it: the player is the witness himself, or the decision stays secret in a submarine and in a dark hall. */
 export const himself=new Set(['reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border']);
 
 /** Karl never leaves Berlin: he hears of every later decision in front of his own shop, in the street that the Wall cut in two. */
 const BERLIN:Partial<Site>={world:'berlin-1962',at:[0,.1,0],scale:.9};
-const AT_HOME=new Set(['cuba-choice','black-saturday','luna-choice','reykjavik-choice']);
+const BERLIN_HEARS=new Set(['cuba-choice','black-saturday','luna-choice','reykjavik-choice']);
 /** The witness's own street by now. */
 export function homeOf(chapter:string,beat:string|null,decisions:Decision[]):Site{
     const site=sites[chapter], last=decisions[decisions.length-1]?.beatId;
-    const later=chapter==='cold-war' && (last!==undefined && last!=='berlin-choice' || AT_HOME.has(beat??''));
+    const later=chapter==='cold-war' && (last!==undefined && last!=='berlin-choice' || BERLIN_HEARS.has(beat??''));
     return later?{...site,...BERLIN}:site;
 }
 
+/** Decisions taken where the witness could never stand. The film cuts to their own street, where the news arrives. */
+const AT_HOME=new Set([...BERLIN_HEARS,'sumter-choice','buyout-choice','emancipation-choice','fords-choice','valley-forge-choice',
+    'varennes-choice','kings-trial','terror-choice','brumaire-choice','schlieffen-choice','hindenburg-choice','yalu-choice',
+    'cabinet-1940','battle-of-britain','midway-choice','dday-choice','dday-choice-b','lockdown-choice','wave-choice','jobs-choice']);
+
 /** The witness comes to where the decision is made. Away from their own street, they stand where that scene's camera looks. */
 export function meeting(site:Site,beat:Beat|null|undefined):{ground:Site;away:boolean}{
-    if(beat?.kind!=='choice' || site.trade==='scribe' && !spots[beat.id] || beat.environment===site.world && !spots[beat.id] || afloat.has(beat.id) || AT_HOME.has(beat.id))return {ground:site,away:false};
+    if(beat?.kind!=='choice' || site.trade==='scribe' && !spots[beat.id] || beat.environment===site.world && !spots[beat.id] || AT_HOME.has(beat.id))return {ground:site,away:false};
     const by=spots[beat.id];
     const {position:[x,,z],target:[u,,v]}=beat.camera;
     const dx=u-x, dz=v-z, reach=Math.hypot(dx,dz);

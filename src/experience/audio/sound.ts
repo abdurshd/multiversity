@@ -568,6 +568,19 @@ export class SoundEngine {
         this.burst(t, .07, .05 * force, 'lowpass', 900, .7);
     }
 
+    /** A charge going off in the same room: the blow, glass and laths coming down, and then only a ringing in the ears. */
+    blast() {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.sfxBus) return;
+        const t = ctx.currentTime;
+        this.boom(.62, 820);
+        this.tone(41, t + .03, 1.7, .4, 'sine', 24);
+        for (let i = 0; i < 16; i++) this.burst(t + .18 + Math.random() * 1.5, .03 + Math.random() * .06, .035, 'highpass', 4200 + Math.random() * 3600, 1);
+        for (let i = 0; i < 12; i++) this.burst(t + .5 + Math.random() * 2.4, .06 + Math.random() * .08, .05, 'bandpass', 320 + Math.random() * 700, 1.4);
+        this.tone(3180, t + .25, 6, .016, 'sine');
+        this.tone(4020, t + .25, 4.2, .008, 'sine');
+    }
+
     /** Far-off guns rumbling now and then over a battlefield. */
     private scheduleDistant() {
         const wait = 5000 + Math.random() * 9000;

@@ -33,6 +33,7 @@ import { Truck } from './coldwar/props';
 import { buildBendler } from './europe/bendler';
 import { BendlerCourt } from './europe/BendlerCourt';
 import { groundNoise, pavingTexture } from './textures';
+import { BriefingHut } from './weimar/BriefingHut';
 import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage } from './modern/kit';
 
 const civilians = ['#3d3a36', '#58504a', '#6b5d4c', '#2f3338', '#7a6f5f', '#4a4e44'];
@@ -251,61 +252,13 @@ function PresidentStudy() {
     );
 }
 
-const HUT_LEFT: Opening[] = [-10, -2, 6].map(at => ({ at, y: 4.6, w: 4.8, h: 6 }));
-const HUT_BACK: Opening[] = [-12, 12].map(at => ({ at, y: 4.6, w: 5.4, h: 6 }));
-const hutLook = (): RoomLook => ({ wall: '#f4ecdc', ceiling: '#c9bda4', trim: '#7b6146', floor: planks('#8a6d4e', 8, 9), polish: .62, boards: planks('#b9a486', 12, 9.6), cornice: false, beams: '#8d7253' });
-const hutChairs: Place[] = [{ at: [-17, .2, -13], turn: .2 }, { at: [17.4, .2, -12.4], turn: -.5 }, { at: [19.6, .2, 2], turn: -1.6 }, { at: [19.6, .2, 6], turn: -1.5 }];
-
-function BriefingHut({ blast }: { blast: 'none' | 'shielded' | 'full' }) {
-    const look = useMemo(hutLook, []);
-    const table = useMemo(() => {
-        const items: Placement[] = [
-            b(-6.5, 1.75, -2, 0.7, 3.5, 5.6, '#5b3d25'),
-            b(6.5, 1.75, -2, 0.7, 3.5, 5.6, '#5b3d25'),
-            b(-4, 4.04, -2.4, 9, 0.06, 5.6, '#cdbf8e', [0, 0.04, 0]),
-            b(5, 4.06, -1.8, 8, 0.06, 5, '#b8c298', [0, -0.06, 0]),
-            b(0, 4.1, -1, 1.2, 0.05, 0.8, '#ece2cc'),
-        ];
-        if (blast !== 'full') items.push(b(blast === 'shielded' ? 9.6 : 3.2, 0.95, blast === 'shielded' ? -1 : 1, 2.4, 1.6, 0.8, '#4a2f1f'));
-        if (blast !== 'none') items.push(b(2, 0.6, 4, 6, 0.4, 1.5, '#6e4b2e', [0.2, 0.6, 0.3]), b(-8, 0.4, 6, 4, 0.3, 1.2, '#6e4b2e', [0, -0.8, 0.2]));
-        return items;
-    }, [blast]);
-    const officers: [number, number, number][] = [[-9, -7, 0], [-4, -7, 0], [0, -7.2, 0], [4, -7, 0], [9, -7, 0], [-12, -2, 1.3], [12, -2, -1.3], [-7, 3, Math.PI], [-1, 3.4, Math.PI]];
-    return (
-        <group>
-            <Room width={44} depth={32} height={15.4} look={look} back={HUT_BACK} left={HUT_LEFT} />
-            {HUT_BACK.map(({ at, y, w, h }) => <Sash key={at} at={[at, y, -16]} w={w} h={h} cols={2} rows={3} frame="#7a6248" open />)}
-            {HUT_LEFT.map(({ at, y, w, h }) => <Sash key={at} at={[-22, y, at]} turn={Math.PI / 2} w={w} h={h} cols={2} rows={3} frame="#7a6248" open />)}
-            <Chairs style="plain" cloth="#5b4a36" frame="#7a5a3c" scale={3.2} places={hutChairs} />
-            <Model build={hutDoors} position={[22, .2, 12]} rotation={[0, -Math.PI / 2, 0]} scale={3.3} roughness={.7} metalness={.03} grain="none" />
-            <Batch items={table} shadow />
-            <Table at={[0, 0, -2]} long={26} deep={7.4} high={3.96} wood="#6e4b2e" scale={4.6} />
-            {officers.map(([x, z, f], i) => (
-                <PeriodFigure key={i} at={[x, 0.2, z]} wardrobe="soldier" coat={i === 2 ? '#56594b' : '#62664f'} facing={f} scale={3}
-                    pose={blast === 'none' ? (i === 2 ? 'lean' : 'stand') : i % 3 === 0 ? 'recoil' : 'stand'} />
-            ))}
-            <Grove positions={[[-34, 0, -14], [-40, 0, 0], [-36, 0, 14], [-12, 0, -34], [10, 0, -36], [26, 0, -32], [-28, 0, -30]]} style="forest" seed={17} />
-            {blast !== 'none' && <>
-                <SmokeColumn at={[1, 2, -2]} height={22} color="#5b5550" spread={1.6} />
-                <Fire position={[2, 0.4, 1]} scale={1.6} />
-            </>}
-            <directionalLight position={[-30, 26, 10]} intensity={1.3} color="#fff4d8" />
-            <hemisphereLight args={['#f2ecd6', '#4f4232', 0.6]} />
-        </group>
-    );
-}
-
 export function WeimarRoom({ room }: { room: 'court' | 'study' | 'hut' }) {
-    const { id, line } = useStage();
     if (room === 'court') return <Courtroom />;
     if (room === 'study') return <PresidentStudy />;
-    const blast = id === 'bomb-fails' ? (line > 0 ? 'shielded' : 'none') : id === 'bomb-kills' ? 'full' : 'none';
-    return <BriefingHut blast={blast} />;
+    return <BriefingHut />;
 }
 
 // ─── Berlin: the Reichstag (1933) and the Bendlerblock (1944) ─────────────
-
-const hutDoors = () => buildDoors('#8a6c4a', '#55524c');
 
 /** `imperial` flies the black-white-red flag the regime brought back in March 1933. */
 function Reichstag({ burning, imperial = false }: { burning: boolean; imperial?: boolean }) {
