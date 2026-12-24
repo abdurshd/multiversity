@@ -3,7 +3,7 @@ import type { House } from './houseKit';
 import { Model } from './Model';
 import { buildAmbulance } from './vehicles';
 import { buildParasolTable, buildPlainTable, buildStackedChairs } from './cafe';
-import { buildBoardFrame, buildTent, buildTriageDesk } from './pandemic/clinic';
+import { buildBoardFrame, buildChair, buildTent, buildTriageDesk } from './pandemic/clinic';
 import { buildBed } from './pandemic/ward';
 import { Extra } from '../people/Figures';
 /* The square outside the hospital: Wuhan in January 2020, then a European capital from March on. The wards and the vaccine plant are in ./pandemic/. */
@@ -107,13 +107,14 @@ function CaseBoard() {
     </group>;
 }
 
-const tent = () => buildTent(4.4, 3.4);
+const tent = () => buildTent(4.4, 3.4), chair = () => buildChair();
 /** The triage post beside the entrance: an open tent with a table, a lamp and people waiting to be seen. */
 function Triage() {
     return <group position={[22, 0, -25]} rotation-y={-.12} scale={4.3}>
         <Model build={tent} roughness={.86} metalness={0} grain="none" both />
         <Model build={buildTriageDesk} position={[0, 0, .3]} roughness={.5} grain="none" />
         <Model build={buildBed} position={[-1.4, 0, -.5]} roughness={.4} grain="none" />
+        <Model build={chair} position={[.1, 0, -.3]} roughness={.5} grain="none" />
         <Extra kind="suited" at={[.1, 0, -.35]} facing={0} clip="desk" />
         <Extra kind="nurse" at={[-.7, 0, 2.3]} facing={1.2} clip="listen" tint="#8fc7c2" />
         <Extra kind="modern-man-4" at={[.05, 0, 2.5]} facing={-1.5} clip="wait" tint="#4a5262" />

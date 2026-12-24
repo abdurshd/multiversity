@@ -53,7 +53,7 @@ function buildHall() {
     for (const [r, t, y] of [[36, 2.2, high + 98], [29, .8, high + 99]]) out.push(piece(new TorusGeometry(r, t, 10, 90), '#3a4068', [0, y, MIDDLE], [Math.PI / 2, 0, 0]));
     // the keel of the lit floor and three bridges to the seats
     out.push(piece(new LatheGeometry([[0, -34], [1.2, -30], [3, -20], [10, -11], [24, -4.6], [32.4, -2], [33, -.5], [32.4, -.12], [0, -.12]].map(([r, y]) => new Vector2(r, y)), 80), '#262c4c', [0, 0, MIDDLE]));
-    for (const a of [-1.25, 0, 1.25]) for (const s of [-1, 1]) out.push(piece(new BoxGeometry(.5, 1.5, 12), '#c9a24f', [Math.sin(a) * 37 + Math.cos(a) * s * 3, .4, MIDDLE - Math.cos(a) * 37 + Math.sin(a) * s * 3], [0, -a, 0]), piece(new BoxGeometry(6, .5, 12), '#2f3560', [Math.sin(a) * 37, -.5, MIDDLE - Math.cos(a) * 37], [0, -a, 0]));
+    for (const a of [-1.25, 0, 1.25]) for (const s of [-1, 1]) out.push(piece(new BoxGeometry(.28, .4, 9), '#c9a24f', [Math.sin(a) * 37 + Math.cos(a) * s * 2.8, -.1, MIDDLE - Math.cos(a) * 37 + Math.sin(a) * s * 2.8], [0, -a, 0]), piece(new BoxGeometry(6, .5, 12), '#2f3560', [Math.sin(a) * 37, -.5, MIDDLE - Math.cos(a) * 37], [0, -a, 0]));
     return join(out);
 }
 /** Lines of light under every tier, along the ribs' ring and round the floor. */
@@ -130,7 +130,7 @@ export function Council3000() {
         <Giant at={[-330, 210, -430]} size={92} tones={['#c98a5a', '#ecd2a4', '#8a4a52']} light={[1, .5, .7]} />
         <Giant at={[214, 176, -470]} size={17} tones={['#6f8fae', '#cfe0ea', '#3f5f8a']} light={[-.9, .5, .7]} rings={false} />
         <Model build={buildHall} roughness={.46} metalness={.55} grain="none" both />
-        <mesh rotation-x={-Math.PI / 2} position={[0, .02, MIDDLE]} receiveShadow><circleGeometry args={[32.4, 96]} /><meshStandardMaterial map={floor} roughness={.16} metalness={.55} userData-grain="none" /></mesh>
+        <mesh rotation-x={-Math.PI / 2} position={[0, .02, MIDDLE]} receiveShadow><circleGeometry args={[32.4, 96]} /><meshStandardMaterial map={floor} roughness={.36} metalness={.42} userData-grain="none" /></mesh>
         <Many key={`lines-${dim}`} build={buildLight} spots={HERE} glow={glow} shadow={false} />
         <Many build={buildBalcony} spots={SEATS} roughness={.42} metalness={.5} grain="none" shadow={false} both />
         <Many key={`lips-${dim}`} build={buildLip} spots={LIPS} glow={dim ? .1 : 1.15} shadow={false} />
@@ -147,7 +147,7 @@ export function Council3000() {
         {/* light falls through the ring onto the floor */}
         {!dim && WARDS.map(([x, z, r, h, o]) => <mesh key={r} position={[x, h, MIDDLE + z * .1]}><cylinderGeometry args={[r * .3, r * .52, h * 2, 48, 1, true]} /><meshBasicMaterial color="#b9a8ff" transparent opacity={o * .32} side={DoubleSide} depthWrite={false} blending={AdditiveBlending} /></mesh>)}
         {welcomed && <Flag position={[-8, 0, -22]} kind="earth" height={13} size={1.4} />}
-        <pointLight position={[0, 34, 0]} intensity={dim ? 90 : 900} distance={110} decay={1.5} color="#e8dcff" />
+        <pointLight position={[0, 40, 16]} intensity={dim ? 80 : 760} distance={110} decay={1.5} color="#e8dcff" />
         <pointLight position={[0, 26, -52]} intensity={dim ? 60 : 1500} distance={150} decay={1.4} color="#ffd3a0" />
         {[-1, 1].map(s => <pointLight key={s} position={[s * 58, 40, -26]} intensity={dim ? 40 : 1100} distance={130} decay={1.4} color={s < 0 ? '#9fb4ff' : '#d79aff'} />)}
         <hemisphereLight args={['#a79ae0', '#241c44', dim ? .25 : .8]} />

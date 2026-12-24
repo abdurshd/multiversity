@@ -159,7 +159,7 @@ export function CityTrees({ spots, night = false }: { spots: [number, number][];
 function Placards({ spots, board, text, ink = '#1c1d20' }: { spots: [number, number][]; board: string; text: string; ink?: string }) {
     return <group>{spots.map(([x, z], i) => <group key={i} position={[x, 4.2, z]} rotation={[.06 * (i % 2 ? 1 : -1), (i - 1) * .24, (i % 3 - 1) * .13]}>
         <InstancedBoxes shadow clean items={i % 2 ? [b(0, 2, -.1, .15, 5.2, .15, '#a58a5e'), b(0, 5.2, 0, 4.5, 2.4, .07, board), b(0, 5.2, -.05, 4.7, 2.6, .04, '#8f7a58')] : [b(0, 2, -.1, .15, 5.2, .15, '#a58a5e'), b(0, 5.2, 0, 4.5, 2.1, .07, board), b(0, 4.04, 0, 4.5, .16, .08, ink), b(0, 6.36, 0, 4.5, .16, .08, ink)]} />
-        <Sign lit={false} text={text} at={[0, 5.2, .06]} width={4.2} height={1.5} color={ink} font={'bold 150px Arial, sans-serif'} />
+        {text.split('|').map((words, k) => <Sign key={words} lit={false} text={words} at={[0, 5.62 - k * .86, .06]} width={4.2} height={.86} color={ink} font={'bold 150px Arial, sans-serif'} />)}
     </group>)}</group>;
 }
 
@@ -278,7 +278,7 @@ export function HelixCampus() {
 
 // ─── The capital, three years later ────────────────────────────────────────
 
-const LEASED: [number, number, number, number][] = [[56, -22, 20, 66]];
+const LEASED: [number, number, number, number][] = [[59, -22, 20, 66]];
 const BENCHES: Spot[] = [[-10, 30, 0], [12, 30, 0], [-34, 12, Math.PI / 2], [34, 14, -Math.PI / 2]].map(([x, z, turn]) => ({ at: [x, 0, z], turn, size: 3.4 }));
 const CAMP: Spot[] = Array.from({ length: 15 }, (_, i) => ({ at: [18 + i % 5 * 5.8 + Math.sin(i * 7) * .8, 0, 16 + Math.floor(i / 5) * 6.6 + Math.cos(i * 5) * .7], turn: i * 1.7, size: 2.1 + i % 3 * .2, tint: ['#5f8fb4', '#c8703e', '#7f9a52', '#d8bc7a', '#a84a44'][i * 3 % 5] }));
 
@@ -296,8 +296,8 @@ export function Capital() {
     const divided = !burning && !dividend && !charter;
     const paving = useMemo(() => pavingTexture([12, 12]), []);
     const square = useMemo(() => [
-        // the empty tower's boarded door
-        ...Array.from({ length: 7 }, (_, i) => b(43.6, 1.3 + i * 1.25, -22 + (i % 3 - 1) * .3, .3, 1.05, 8.2, i % 2 ? '#a5845a' : '#8f6f48', [(i * 7 % 5 - 2) * .025, 0, 0])), ...[-3, 3].map(z => b(43.8, 4.8, -22 + z, .3, 9.4, .5, '#6f5638')),
+        // the empty tower stands behind a hoarding
+        ...Array.from({ length: 7 }, (_, i) => b(45.3, 2.9, -34 + i * 4, .3, 5.4, 3.86, i % 3 ? '#5f7672' : '#6d8580')), b(45.2, .3, -22, .5, .6, 28, '#3d4a4c'), b(45.2, 5.7, -22, .5, .3, 28.4, '#3d4a4c'), ...[-32, -27, -17, -12].map(z => b(45.9, 5, z, .3, 10, .3, '#59646a')),
         b(0, 0.14, 64, 200, 0.28, 16, '#3a3d42'),
     ], []);
     const clinicGlow = useMemo(() => [
@@ -319,7 +319,7 @@ export function Capital() {
             <Many build={buildBench} spots={BENCHES} roughness={.7} metalness={.05} grain="none" />
             <InstancedBoxes shadow items={square} />
             <GlowBoxes items={clinicGlow} boost={1.2} />
-            <Sign lit={false} text="FOR LEASE" at={[43.4, 11.6, -22]} rotation={[0, -Math.PI / 2, 0]} width={9} height={2} color="#f4efe2" background="#a8342a" />
+            <Sign lit={false} text="FOR LEASE" at={[45.6, 8.4, -22]} rotation={[0, -Math.PI / 2, 0]} width={14} height={3.1} color="#f4efe2" background="#a8342a" />
             <Towers spots={CAPITAL_TOWERS} lit={tents} seed={87} green={dividend || charter} />
             <Towers spots={LEASED} seed={5} />
             <CityTrees spots={[[-40, 34], [40, 36], [-42, -26], [30, -30], [-18, -28], [18, -28]]} />
@@ -332,8 +332,8 @@ export function Capital() {
             {!burning && <Crowd spots={line([-21, -18.4, -15.8, -13.2, -10.6, -8], -5.4, -Math.PI / 2)} palette={TODAY_PEOPLE} seed={93} scale={6} />}
             {divided && <>
                 <Crowd spots={[{ at: [-24, 0, 26], count: 16, spread: 13, facing: 1.2 }, { at: [26, 0, 28], count: 16, spread: 13, facing: -1.2 }]} palette={TODAY_PEOPLE} seed={95} scale={6} />
-                <Placards spots={[[-28, 27], [-22, 23], [-19, 30]]} board="#e9f1f6" text="SHARE THE MACHINES" ink="#1f4f7a" />
-                <Placards spots={[[30, 29], [24, 25], [21, 32]]} board="#f6e7e2" text="SWITCH THEM OFF" ink="#8a2a20" />
+                <Placards spots={[[-28, 27], [-22, 23], [-19, 30]]} board="#e9f1f6" text="SHARE THE|MACHINES" ink="#1f4f7a" />
+                <Placards spots={[[30, 29], [24, 25], [21, 32]]} board="#f6e7e2" text="SWITCH|THEM OFF" ink="#8a2a20" />
             </>}
             {tents && <Many build={buildCampTent} spots={CAMP} roughness={.85} metalness={0} grain="none" />}
             {dividend && <Crowd spots={[{ at: [0, 0, 4], count: 34, spread: 30, facing: Math.PI }]} palette={TODAY_PEOPLE} seed={97} scale={6} />}

@@ -86,13 +86,13 @@ export function VaccinePlant() {
             <Model build={buildDock} position={[6.5, 0, 3.22]} rotation={[0, -Math.PI / 2, 0]} {...paint} />
             <Model build={low} position={[6.5, .2, 3.22]} rotation={[0, .04, 0]} {...paint} />
             {/* people at work */}
-            <Extra kind="suited" at={[-4.55, 0, .2]} facing={-Math.PI / 2} clip="desk" tint="#eef4f4" />
+            <Extra kind="suited" at={[-4.6, 0, .2]} facing={-Math.PI / 2} clip="listen" tint="#eef4f4" />
             <Extra kind="suited" at={[-4.5, 0, 2.6]} facing={-Math.PI / 2 - .2} clip="think" tint="#eef4f4" />
-            <Extra kind="doctor-woman" at={[-1.0, 1.15, -2.0]} facing={Math.PI} clip="desk" />
+            <Extra kind="doctor-woman" at={[-1.0, 1.15, -2.0]} facing={Math.PI} clip="look" />
             <Extra kind="doctor" at={[1.9, 1.15, -2.05]} facing={2.6} clip="think" />
             <Extra kind="doctor-woman" at={[5.2, 0, -.6]} facing={Math.PI / 2} clip="listen" />
             <Extra kind="modern-man-3" at={[4.9, 0, 3.75]} facing={2.4} clip="think" tint="#e2882a" />
-            <Extra kind="modern-man-6" at={[4.3, 0, 1.55]} facing={-.4} clip="desk" tint="#d8c23a" />
+            <Extra kind="modern-man-6" at={[4.3, 0, 1.55]} facing={-.4} clip="nod" tint="#d8c23a" />
         </group>
         <Sign lit={false} text="−70 °C" at={[27.9, 12.2, -4.6]} rotation={[0, -Math.PI / 2, 0]} width={8} height={1.6} color="#2f6f9c" />
         <Sign lit={false} text="A" at={[27.6, 16.4, 14.7]} rotation={[0, -Math.PI / 2, 0]} width={2.2} height={2.2} color="#ffffff" background="#2f6f9c" />

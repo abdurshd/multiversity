@@ -220,6 +220,24 @@ function Launch() {
 
 const LAGOS_PLANTERS: [number, number][] = [[-16, 30], [16, 30], [-18, 6], [18, -2], [-50, -34], [50, -30], [-34, -44], [52, 34], [-56, 38]];
 
+/** Paving of pale stone with bands of indigo and ochre, after the starch-dyed cloth of the Yoruba. */
+function adirePaving() {
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1024;
+    const c = canvas.getContext('2d')!, random = mulberry32(88), s = 128;
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+        c.fillStyle = `hsl(${38 + random() * 8} ${10 + random() * 6}% ${72 + random() * 7}%)`; c.fillRect(x * s, y * s, s, s); c.strokeStyle = 'rgba(90,88,80,.4)'; c.lineWidth = 2; c.strokeRect(x * s, y * s, s, s);
+        const band = x === 0 || y === 0; if (!band) continue;
+        c.fillStyle = '#48608a'; c.fillRect(x * s + 3, y * s + 3, s - 6, s - 6); c.save(); c.translate(x * s + 64, y * s + 64); c.strokeStyle = c.fillStyle = '#d6d2c2'; c.lineWidth = 5;
+        if ((x + y) % 3 === 0) { c.fillStyle = '#c98f45'; for (let i = 0; i < 4; i++) { c.rotate(Math.PI / 2); c.beginPath(); c.moveTo(0, 0); c.lineTo(18, 34); c.lineTo(0, 52); c.lineTo(-18, 34); c.fill(); } }
+        else if ((x + y) % 3 === 1) for (const r of [14, 30, 46]) { c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); }
+        else for (let i = -2; i <= 2; i++) { c.beginPath(); for (let k = 0; k <= 12; k++) c.lineTo(-52 + k * 8.7, i * 20 + (k % 2 ? 7 : -7)); c.stroke(); }
+        c.restore();
+    }
+    for (let i = 0; i < 9000; i++) { c.fillStyle = random() > .5 ? 'rgba(255,255,255,.1)' : 'rgba(60,56,48,.1)'; c.fillRect(random() * 1024, random() * 1024, 2.4, 2.4); }
+    const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(300 / 36, 120 / 36); map.anisotropy = 8;
+    return map;
+}
+
 const SHELTERS: Spot[] = Array.from({ length: 16 }, (_, i) => ({ at: [-53 + i % 4 * 6 + Math.sin(i * 5) * .6, 0, 6 + Math.floor(i / 4) * 6 + Math.cos(i * 3) * .5], turn: .6 + Math.sin(i * 9) * .5, size: 2.1, tint: i % 3 ? '#e6e2d6' : '#a9c4cf' }));
 
 export function Earth2100() {
@@ -244,19 +262,14 @@ export function Earth2100() {
         }
         return out;
     }, []);
-    const lines = useMemo(() => {
-        const out: Placement[] = [];
-        for (let x = -144; x <= 144; x += 12) out.push(b(x, 0.07, -10, 0.16, 0.02, 118, '#aeb3b1'));
-        for (let z = -64; z <= 44; z += 12) out.push(b(0, 0.07, z, 298, 0.02, 0.16, '#aeb3b1'));
-        return out;
-    }, []);
+    const paving = useMemo(adirePaving, []);
+    useEffect(() => () => paving.dispose(), [paving]);
     return (
         <group>
             <mesh receiveShadow position={[0, 0.05, -10]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[300, 120]} />
-                <meshStandardMaterial color={silent ? '#5f5b55' : '#d5d8d4'} roughness={0.82} />
+                <meshStandardMaterial map={paving} color={silent ? '#5f5b55' : '#c9c7be'} roughness={0.8} userData={{ grain: 'mapped' }} />
             </mesh>
-            <InstancedBoxes items={lines} />
             {!silent && <InstancedBoxes glow={1.5} items={[b(-3.2, 0.1, 9, 0.28, 0.04, 56, '#64c8ff'), b(3.2, 0.1, 9, 0.28, 0.04, 56, '#64c8ff')]} />}
             {/* the seawall, with the raised sea behind it */}
             {[-103, 103].map(x => <Model key={`${x}-${silent}`} build={SEAWALL[+silent]} position={[x, 0, -61]} roughness={.8} metalness={.04} />)}

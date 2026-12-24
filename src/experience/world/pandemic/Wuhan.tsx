@@ -22,6 +22,8 @@ const beds: Spot[] = BAYS.map(x => ({ at: [x, 0, HEAD] })), pillows: Spot[] = BA
 const rails: Spot[] = BAYS.slice(0, 5).map((x, i) => ({ at: [(x + BAYS[i + 1]) / 2 + .1, 0, HEAD - .2] }));
 const heads: Spot[] = [-20, -5.5, 4].map(x => ({ at: [x / M, 0, DEEP + .06] }));
 const pillow = () => buildPillow(), curtain = () => buildCurtain(1.7, 1.86, 1.1), drawn = () => buildCurtain(.9, 1.86, 2), seats = () => buildSeats(4), seat = () => buildChair();
+/** The blanket lies a little high, clear of sleeves and pockets. */
+const COVER: [number, number, number] = [1.05, 1.045, 1];
 const SEATS: [number, number, number][] = [[-6.9, 3.5, Math.PI / 2], [6.95, 3.9, -Math.PI / 2]];
 
 /** One film: ribs, spine, heart, and the white cloud that should not be there. */
@@ -78,20 +80,20 @@ function Patients() {
         <Many build={buildMask} spots={masks} {...smooth} />
         <Many build={curtain} spots={rails} {...cotton} both />
         <Many build={buildHeadwall} spots={heads} {...smooth} />
-        <group ref={all}>{BAYS.map(x => <group key={x} position={[x, 0, HEAD]}><Model build={buildBlanket} both {...cotton} /></group>)}</group>
-        {BAYS.map((x, i) => <group key={x} position={[x, .8, HEAD + .93]} rotation-x={-1.47}><Extra kind={SICK[i]} at={[0, 0, 0]} facing={0} clip="breathe" tint="#a9c9cf" /></group>)}
+        <group ref={all}>{BAYS.map(x => <group key={x} position={[x, 0, HEAD]}><Model build={buildBlanket} scale={COVER} both {...cotton} /></group>)}</group>
+        {BAYS.map((x, i) => <group key={x} position={[x, .73, HEAD + .9]} rotation-x={-1.47} scale={.95}><Extra kind={SICK[i]} at={[0, 0, 0]} facing={0} clip="breathe" tint="#a9c9cf" /></group>)}
         {BAYS.map(x => <Screen key={x} at={[x - .1, 2.05, DEEP + .2]} turn={[.12, 0, 0]} w={.62} h={.38} />)}
     </>;
 }
 
 /** The posts, panels and lights that make the glass wall. */
 function wall() {
-    const out: Placement[] = [], frame = '#7f9296', white = '#e6ecea', from = -26.6 / M, to = 11.6 / M, long = to - from, mid = (from + to) / 2;
+    const out: Placement[] = [], frame = '#7f9296', white = '#e6ecea', from = -26.6 / M, to = 2.6, long = to - from, mid = (from + to) / 2;
     out.push(b(mid, .36, GLASS, long, .72, .12, white), b(mid, .74, GLASS, long, .05, .2, '#4a8f8c'), b(mid, 3.62, GLASS, long, 1.5, .14, white), b(mid, 2.86, GLASS, long, .06, .18, '#4a8f8c'), b(mid, .06, GLASS + .07, long, .12, .02, '#59676b'));
     for (let i = 0; i <= 12; i++) out.push(b(from + i / 12 * long, 1.8, GLASS, .055, 2.14, .1, frame));
-    out.push(b(5.72, HIGH / 2, GLASS, 3.76, HIGH, .16, white), b(3.35, 3.55, GLASS, .5, 2.3, .16, white));
+    out.push(b(5.93, HIGH / 2, GLASS, 3.16, HIGH, .16, white), b(3.48, 3.58, GLASS, 1.76, 2.3, .16, white));
     // hand rail and bumper along the solid wall
-    out.push(b(5.72, .98, GLASS + .11, 3.6, .12, .04, OAK_RAIL), b(5.72, .3, GLASS + .095, 3.7, .2, .03, '#cbd6d4'));
+    out.push(b(5.95, .98, GLASS + .11, 3.0, .12, .04, OAK_RAIL), b(5.95, .3, GLASS + .095, 3.1, .2, .03, '#cbd6d4'));
     return out;
 }
 const OAK_RAIL = '#b9966a';
@@ -107,7 +109,7 @@ export function WuhanHospital({ visiting = false }: { visiting?: boolean }) {
     }, []);
     const lamps = useMemo(() => [
         ...[-5.8, -2.2, 1.4, 5].flatMap(x => [b(x, HIGH - .04, .8, 1.1, .03, 1.1, '#f6fbff'), b(x, HIGH - .04, 4.4, 1.1, .03, 1.1, '#f6fbff')]), ...[-5, -1.4, 2.2].map(x => b(x, HIGH - .04, -2.8, 1.1, .03, .5, '#eaf6ff')),
-        b(4.2, 2.62, GLASS + .13, .42, .16, .05, '#ff5a4a'),
+        b(3.48, 3.02, GLASS + .12, .5, .1, .06, '#ff5a4a'),
         // the light box behind the films
         b(5.35, 2.05, GLASS + .1, 1.9, 1.3, .03, '#e8f6ff'),
     ], []);
@@ -124,7 +126,7 @@ export function WuhanHospital({ visiting = false }: { visiting?: boolean }) {
             <InstancedBoxes items={ceiling} clean />
             <InstancedBoxes items={props} clean />
             <GlowBoxes items={lamps} boost={1.05} />
-            <mesh position={[-2.02, 1.8, GLASS]}><planeGeometry args={[10.2, 2.06]} /><meshStandardMaterial color="#d3ebf0" transparent opacity={.13} roughness={.04} metalness={.3} depthWrite={false} userData-grain="none" /></mesh>
+            <mesh position={[-2.27, 1.8, GLASS]}><planeGeometry args={[9.74, 2.06]} /><meshStandardMaterial color="#d3ebf0" transparent opacity={.13} roughness={.04} metalness={.3} depthWrite={false} userData-grain="none" /></mesh>
             <Patients />
             <Model build={buildWardDoors} position={[3.98 - .5, .01, GLASS + .02]} {...smooth} />
             {/* the nurses' station */}
@@ -142,8 +144,8 @@ export function WuhanHospital({ visiting = false }: { visiting?: boolean }) {
             <Print map={report} at={[6.72, 2.03, GLASS + .125]} size={[.5, .72]} glow={.92} />
             {/* the seventh patient lies in the corridor, for want of a bay */}
             {!visiting && <group position={[-1.7, 0, 2.2]} rotation-y={1.2}>
-                <Model build={buildBed} {...smooth} /><Model build={pillow} position={[0, .92, -.84]} {...cotton} /><Model build={buildBlanket} both {...cotton} /><Model build={buildMask} position={[0, 1.07, -.65]} {...smooth} />
-                <group position={[0, .8, .93]} rotation-x={-1.47}><Extra kind="modern-woman-5" at={[0, 0, 0]} facing={0} clip="breathe" tint="#c9b6a8" /></group>
+                <Model build={buildBed} {...smooth} /><Model build={pillow} position={[0, .92, -.84]} {...cotton} /><Model build={buildBlanket} scale={COVER} both {...cotton} /><Model build={buildMask} position={[0, 1.07, -.65]} {...smooth} />
+                <group position={[0, .73, .9]} rotation-x={-1.47} scale={.95}><Extra kind="modern-woman-5" at={[0, 0, 0]} facing={0} clip="breathe" tint="#c9b6a8" /></group>
                 <Model build={buildDrip} position={[-.7, 0, -.6]} {...smooth} />
             </group>}
             <Model build={buildOxygen} position={[-3.1, 0, .5]} rotation={[0, .5, 0]} {...smooth} />
@@ -167,7 +169,7 @@ export function WuhanHospital({ visiting = false }: { visiting?: boolean }) {
         </group>
         {BAYS.map((x, i) => <Sign key={x} lit={false} text={`A · 0${i + 1}`} at={[x * M, 2.86 * M + .2, (GLASS + .12) * M]} width={2.3} height={.62} color="#e4f6e8" background="#244c58" />)}
         <Sign lit={false} text="EMERGENCY · 急诊" at={[-7, 13.9, -4.62]} width={13} height={1.7} color="#b5332a" />
-        <Sign lit={false} text="ISOLATION" at={[13, 9.95, -4.5]} width={4.6} height={.86} color="#b5332a" />
+        <Sign lit={false} text="ISOLATION" at={[3.48 * M, 2.7 * M + .2, -4.52]} width={4.4} height={.86} color="#b5332a" />
         <pointLight position={[0, 15, 6]} intensity={48} distance={70} decay={1.4} color="#fff3e2" />
         <pointLight position={[-8, 12.6, -10.6]} intensity={74} distance={36} decay={1.4} color="#dff1ff" />
         <pointLight position={[21, 8, -1.6]} intensity={22} distance={14} decay={1.6} color="#dff1ff" />
