@@ -17,7 +17,7 @@ import { buildBed, buildBlanket, buildDrip, buildGownTrolley, buildHeadwall, bui
 const M = 3.72;
 const BAYS = [-23, -17, -11, -5, 1, 7].map(x => x / M), DEEP = -4.5, GLASS = -5 / M, HEAD = DEEP + 1.2, HIGH = 4.72;
 const cotton = { roughness: .92, metalness: 0, grain: 'none' } as const, smooth = { roughness: .4, metalness: .1, grain: 'none' } as const;
-const SICK = ['modern-man-2', 'modern-woman-3', 'modern-man-5', 'modern-woman-1', 'modern-man-7', 'modern-man-4'];
+const SICK = ['modern-man-8', 'modern-woman-4', 'modern-man-5', 'seoul-mother', 'seoul-elder', 'seoul-man'];
 /** The blanket lies a little high, clear of sleeves and pockets. */
 const COVER: [number, number, number] = [1.05, 1.045, 1];
 const beds: Spot[] = BAYS.map(x => ({ at: [x, 0, HEAD] })), pillows: Spot[] = BAYS.map(x => ({ at: [x, .92, HEAD - .84] })), drips: Spot[] = BAYS.map((x, i) => ({ at: [x + .68, 0, HEAD - .55], turn: i })), masks: Spot[] = BAYS.map(x => ({ at: [x, 1.07, HEAD - .74] }));
@@ -134,7 +134,7 @@ export function WuhanHospital({ visiting = false }: { visiting?: boolean }) {
             <Model build={buildStation} position={[-5.1, 0, 1.5]} {...smooth} />
             {[-.78, .12].map((x, i) => i ? <Screen key={x} at={[-5.1 + x, 1.05, 1.42]} turn={[-.08, 0, 0]} w={.5} h={.29} /> : <Print key={x} map={words} at={[-5.1 + x, 1.05, 1.42]} turn={[-.08, 0, 0]} size={[.5, .29]} />)}
             <Model build={seat} position={[-5.6, 0, .8]} rotation={[0, .3, 0]} {...smooth} />
-            <Extra kind="nurse" at={[-4.7, 0, .72]} facing={.3} clip="think" />
+            <Extra kind="wuhan-nurse" at={[-4.7, 0, .72]} facing={.3} clip="think" />
             {/* Dr Lin's desk */}
             <Model build={buildDoctorDesk} position={[5.8, 0, 1.35]} {...smooth} />
             <Screen at={[5.8 + .218, 1.05, 1.35 - .36]} turn={[0, -Math.PI / 2, 0]} w={.54} h={.31} />
@@ -146,7 +146,7 @@ export function WuhanHospital({ visiting = false }: { visiting?: boolean }) {
             {/* the seventh patient lies in the corridor, for want of a bay */}
             {!visiting && <group position={[-1.7, 0, 2.2]} rotation-y={1.2}>
                 <Model build={buildBed} {...smooth} /><Model build={pillow} position={[0, .92, -.84]} {...cotton} /><Model build={buildBlanket} scale={COVER} both {...cotton} /><Model build={buildMask} position={[0, 1.07, -.74]} {...smooth} />
-                <group position={[0, .73, .84]} rotation-x={-1.42}><Extra kind="modern-woman-5" at={[0, 0, 0]} facing={0} clip="breathe" tint="#c9b6a8" /></group>
+                <group position={[0, .73, .84]} rotation-x={-1.42}><Extra kind="seoul-woman" at={[0, 0, 0]} facing={0} clip="breathe" tint="#c9b6a8" /></group>
                 <Model build={buildDrip} position={[-.7, 0, -.6]} {...smooth} />
             </group>}
             <Model build={buildOxygen} position={[-3.1, 0, .5]} rotation={[0, .5, 0]} {...smooth} />
@@ -155,17 +155,17 @@ export function WuhanHospital({ visiting = false }: { visiting?: boolean }) {
             <Model build={drawn} position={[BAYS[5] + .95, 0, HEAD + .5]} both {...cotton} />
             {SEATS.map(([x, z, turn]) => <Model key={x} build={seats} position={[x, 0, z]} rotation={[0, turn, 0]} {...smooth} />)}
             {/* staff behind the glass and people waiting along the walls */}
-            <Extra kind="doctor" at={[BAYS[1] + .78, 0, HEAD + .55]} facing={-2.6} clip="listen" />
-            <Extra kind="nurse" at={[BAYS[3] + .8, 0, HEAD + .2]} facing={-1.9} clip="think" tint="#8fc7c2" />
-            <Extra kind="medic" at={[BAYS[4] + .85, 0, HEAD + 1.0]} facing={2.9} clip="idle" tint="#7fb0d0" />
+            <Extra kind="wuhan-doctor" at={[BAYS[1] + .78, 0, HEAD + .55]} facing={-2.6} clip="listen" />
+            <Extra kind="wuhan-nurse" at={[BAYS[3] + .8, 0, HEAD + .2]} facing={-1.9} clip="think" tint="#8fc7c2" />
+            <Extra kind="wuhan-doctor" at={[BAYS[4] + .85, 0, HEAD + 1.0]} facing={2.9} clip="idle" tint="#7fb0d0" />
             {!visiting && <>
-                <Extra kind="doctor-woman" at={[-.6, 0, 1.5]} facing={-1.5} clip="listen" />
-                <Extra kind="medic" at={[-2.9, 0, 3.1]} facing={1.5} clip="think" tint="#7fb0ad" />
-                <Extra kind="modern-man-1" at={[-6.86, 0, 2.66]} facing={Math.PI / 2} clip="sit" tint="#4a5262" />
-                <Extra kind="modern-woman-2" at={[-6.86, 0, 3.22]} facing={Math.PI / 2 - .3} clip="sit" tint="#7a4a44" />
-                <Extra kind="modern-man-6" at={[-6.86, 0, 4.34]} facing={Math.PI / 2} clip="sit" tint="#5a6a5a" />
-                <Extra kind="modern-woman-6" at={[6.9, 0, 3.62]} facing={-Math.PI / 2} clip="sit" tint="#6a5a7a" />
-                <Extra kind="modern-man-3" at={[6.9, 0, 4.74]} facing={-Math.PI / 2} clip="sit" tint="#4a5a5a" />
+                <Extra kind="wuhan-doctor-woman" at={[-.6, 0, 1.5]} facing={-1.5} clip="listen" />
+                <Extra kind="wuhan-doctor" at={[-2.9, 0, 3.1]} facing={1.5} clip="think" tint="#7fb0ad" />
+                <Extra kind="wuhan-man" at={[-6.86, 0, 2.66]} facing={Math.PI / 2} clip="sit" tint="#4a5262" />
+                <Extra kind="wuhan-woman" at={[-6.86, 0, 3.22]} facing={Math.PI / 2 - .3} clip="sit" tint="#7a4a44" />
+                <Extra kind="modern-man-5" at={[-6.86, 0, 4.34]} facing={Math.PI / 2} clip="sit" tint="#5a6a5a" />
+                <Extra kind="wuhan-woman-2" at={[6.9, 0, 3.62]} facing={-Math.PI / 2} clip="sit" tint="#6a5a7a" />
+                <Extra kind="modern-man-8" at={[6.9, 0, 4.74]} facing={-Math.PI / 2} clip="sit" tint="#4a5a5a" />
             </>}
         </group>
         {BAYS.map((x, i) => <Sign key={x} lit={false} text={`A · 0${i + 1}`} at={[x * M, 2.86 * M + .2, (GLASS + .12) * M]} width={2.3} height={.62} color="#e4f6e8" background="#244c58" />)}

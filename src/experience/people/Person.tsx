@@ -7,6 +7,7 @@ import type { ClipName } from './clips';
 import { armsOf, type Grip } from './arms';
 import { Face, type Mood } from './face';
 import { useExperience } from '../store';
+import { idling } from './restless';
 
 export interface Gait {
     /** Scene units a second. */
@@ -66,13 +67,13 @@ export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle',
         const dt = Math.min(delta, .1);
         const pace = gait?.current ? gait.current.speed / (metre * size) : 0;
         const full = (grip?.current?.weight ?? 0) > .5;
-        const wanted: ClipName = pace > .1 ? pace > 2.6 && !full ? 'run' : 'walk' : clip;
+        const wanted: ClipName = pace > .1 ? pace > 2.6 && !full ? 'run' : 'walk' : grip?.current ? clip : idling(clip, clock.elapsedTime, phase + model.length);
         const motion = figure.motions[wanted] ?? figure.motions.idle!;
         if (playing.current?.name !== wanted) {
             const next = body.mixer.clipAction(motion.clip);
             next.reset().setLoop(motion.loop ? LoopRepeat : LoopOnce, Infinity);
             next.clampWhenFinished = true;
-            if (playing.current) next.crossFadeFrom(playing.current.action, pace > .1 ? .18 : .4, false);
+            if (playing.current) next.crossFadeFrom(playing.current.action, pace > .1 ? .18 : clip === 'idle' && playing.current.name !== 'walk' ? 1.1 : .4, false);
             else next.time = phase % motion.clip.duration;
             next.play();
             playing.current = { name: wanted, action: next };

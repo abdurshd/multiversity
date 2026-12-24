@@ -69,6 +69,37 @@ def flood(free, seeds):
         out = grown
 
 
+def mend(v, faces, passes=3):
+    """Needles left by the simplification: the long side is turned, so that no triangle is flat or faces inwards."""
+    for _ in range(passes):
+        side = {}
+        for i, f in enumerate(faces):
+            for a, b in zip(f, f[1:] + f[:1]):
+                side[a, b] = i
+        done, out = set(), {}
+        for i, f in enumerate(faces):
+            if i in done or len(f) != 3:
+                continue
+            edges = [(np.linalg.norm(v[f[k]] - v[f[k - 1]]), k) for k in range(3)]
+            longest, k = max(edges)
+            area = np.linalg.norm(np.cross(v[f[1]] - v[f[0]], v[f[2]] - v[f[0]]))
+            if area > longest * longest * .06:
+                continue
+            a, b, tip = f[k - 1], f[k], f[k - 2]
+            other = side.get((b, a))
+            if other is None or other in done or other == i:
+                continue
+            far = [q for q in faces[other] if q not in (a, b)]
+            if len(far) != 1 or (tip, far[0]) in side or (far[0], tip) in side:
+                continue
+            done |= {i, other}
+            out[i], out[other] = (a, far[0], tip), (far[0], b, tip)
+        if not out:
+            break
+        faces = [out.get(i, f) for i, f in enumerate(faces)]
+    return faces
+
+
 def wrap(co, faces, low, high, offset=.004, gap=.032, h=.0135, smooth=6, count=3400):
     """The body as a tailor's dummy: returns vertices, triangles and normals between two heights."""
     tree = BVHTree.FromPolygons([tuple(p) for p in co], [tuple(int(i) for i in f) for f in faces])
@@ -111,10 +142,11 @@ def wrap(co, faces, low, high, offset=.004, gap=.032, h=.0135, smooth=6, count=3
     bpy.context.scene.collection.objects.link(obj)
     m = obj.modifiers.new('d', 'DECIMATE')
     m.ratio = min(1, count / (2 * len(q)))
+    m.use_collapse_triangulate = True
     g = bpy.context.evaluated_depsgraph_get()
     done = obj.evaluated_get(g).to_mesh()
     v = np.array([p.co for p in done.vertices])
-    t = [tuple(p.vertices) for p in done.polygons]
+    t = mend(v, [tuple(p.vertices) for p in done.polygons])
     nr = np.array([p.normal for p in done.vertices])
     bpy.data.objects.remove(obj)
     centre = v[:, :2].mean(0)

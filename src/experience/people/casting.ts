@@ -5,7 +5,7 @@ import { useExperience } from '../store';
 /** Who walks the streets, and who carries a weapon, in each age of the story. */
 export type Period =
     | 'timurid' | 'colonial' | 'revolution' | 'imperial' | 'victorian' | 'edwardian' | 'petrograd'
-    | 'interwar' | 'wartime' | 'korea' | 'postwar' | 'eighties' | 'modern' | 'clinic' | 'future' | 'mars';
+    | 'interwar' | 'wartime' | 'korea' | 'postwar' | 'eighties' | 'modern' | 'clinic' | 'future' | 'lagos' | 'mars';
 
 export const townsfolk: Record<Period, string[]> = {
     timurid: ['timurid-man', 'timurid-woman', 'timurid-elder', 'timurid-man'],
@@ -17,12 +17,13 @@ export const townsfolk: Record<Period, string[]> = {
     petrograd: ['worker', 'headscarf-woman', 'coat-man', 'cap-worker', 'cap-man', 'cloche-woman'],
     interwar: ['coat-man', 'cloche-woman', 'cap-man', 'elder-coat', 'tailored-woman', 'suit-hat', 'coat-woman', 'cap-worker'],
     wartime: ['cap-man', 'tailored-woman', 'suit-hat', 'cloche-woman', 'cap-worker', 'coat-woman', 'coat-man', 'skirt-woman'],
-    korea: ['hanbok-woman', 'hanbok-man', 'coat-man', 'hanbok-woman'],
+    korea: ['hanbok-woman', 'hanbok-man', 'korea-man', 'hanbok-woman'],
     postwar: ['cap-man', 'coat-woman', 'suit-hat', 'tailored-woman', 'blouse-woman', 'coat-man', 'cloche-woman', 'cap-worker'],
     eighties: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-6', 'modern-man-6', 'modern-woman-2', 'modern-man-7', 'modern-woman-7', 'modern-man-8'],
     modern: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-2', 'modern-man-3', 'modern-woman-4', 'modern-man-4', 'modern-woman-3', 'modern-man-7', 'modern-woman-6', 'modern-man-8'],
     clinic: ['nurse', 'doctor', 'medic', 'doctor-woman'],
     future: ['future-man', 'future-woman', 'modern-man-3', 'future-woman', 'modern-woman-2'],
+    lagos: ['lagos-woman', 'future-man', 'lagos-man', 'lagos-woman-2', 'modern-man-3'],
     mars: ['future-man', 'future-woman', 'modern-woman-2', 'modern-man-3'],
 };
 
@@ -50,6 +51,7 @@ export const soldiery: Record<Period, string[]> = {
     modern: ['police'],
     clinic: ['medic'],
     future: ['suited'],
+    lagos: ['suited'],
     mars: ['spacesuit-armed'],
 };
 
@@ -68,7 +70,8 @@ export function periodOf(environment: EnvironmentId): Period {
         case 'seoul-1945': case 'busan-1950': case 'incheon-1950': case 'chosin-1950': case 'panmunjom-1953': return 'korea';
         case 'reykjavik-1986': return 'eighties';
         case 'mars-2150': return 'mars';
-        case 'earth-2100': case 'space-2200': case 'council-3000': return 'future';
+        case 'earth-2100': return 'lagos';
+        case 'space-2200': case 'council-3000': return 'future';
         case 'ai-campus': case 'ai-control': case 'ai-datacenter': case 'ai-city':
         case 'covid-hospital': case 'covid-ward': case 'covid-depot': case 'covid-city': return 'modern';
         default: return 'postwar';

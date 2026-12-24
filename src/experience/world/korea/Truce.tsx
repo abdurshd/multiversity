@@ -29,8 +29,8 @@ const JEEPS: Spot[] = [{ at: [-27, .05, 8], turn: .5, size: M }, { at: [-35, .05
 /** Two files of guards with the path between them, each looking at the other side. */
 const GUARDS: Member[] = [
     ...Array.from({ length: 7 }, (_, i): Member => ({ kind: 'm1', position: [-5, .05, -10 + i * 3.6], facing: Math.PI / 2, tint: UN, clip: 'idle', phase: i * .37 })),
-    ...Array.from({ length: 7 }, (_, i): Member => ({ kind: 'officer', position: [5, .05, -10 + i * 3.6], facing: -Math.PI / 2, tint: NORTH, clip: 'idle', phase: i * .31 + 2 })),
-    ...HUTS.flatMap(([x, , z]): Member[] => [-1, 1].map(s => ({ kind: x < 0 ? 'm1' : 'officer', position: [x + s * 3.4, .05, z + 19.4], facing: 0, tint: x < 0 ? UN : NORTH, clip: 'idle', phase: x + s * 2 + 60 }))),
+    ...Array.from({ length: 7 }, (_, i): Member => ({ kind: 'east-officer', position: [5, .05, -10 + i * 3.6], facing: -Math.PI / 2, tint: NORTH, clip: 'idle', phase: i * .31 + 2 })),
+    ...HUTS.flatMap(([x, , z]): Member[] => [-1, 1].map(s => ({ kind: x < 0 ? 'm1' : 'east-officer', position: [x + s * 3.4, .05, z + 19.4], facing: 0, tint: x < 0 ? UN : NORTH, clip: 'idle', phase: x + s * 2 + 60 }))),
 ];
 const PRESS_KINDS = ['suit-hat', 'suit-man', 'coat-man', 'suit-broad', 'suit-hat', 'cap-man', 'suit-woman', 'officer'], SUITS = ['#8c8272', '#5c646c', '#b8ab90', '#6e6350', '#9aa0a0', '#c9bda2'];
 const PRESS: Member[] = Array.from({ length: 34 }, (_, i): Member => {
@@ -40,9 +40,9 @@ const PRESS: Member[] = Array.from({ length: 34 }, (_, i): Member => {
 /** Officers of the two delegations, talking in the porch and by the cars. */
 const STAFF: Member[] = [
     { kind: 'officer', position: [-3, .8, -12.4], facing: .9, tint: UN, clip: 'talk', phase: 1 }, { kind: 'officer', position: [-1.2, .8, -13], facing: -.9, tint: UN, clip: 'nod', phase: 4 },
-    { kind: 'officer', position: [3.2, .8, -12.6], facing: -.5, tint: NORTH, clip: 'listen', phase: 2 },
+    { kind: 'east-officer', position: [3.2, .8, -12.6], facing: -.5, tint: NORTH, clip: 'listen', phase: 2 },
     { kind: 'm1', position: [-23, .05, 12], facing: 1.9, tint: UN, clip: 'wait', phase: 3 }, { kind: 'officer', position: [-22, .05, 6], facing: 1.2, tint: UN, clip: 'talk2', phase: 5 }, { kind: 'officer', position: [-19.8, .05, 6.6], facing: -1.7, tint: '#6f7a86', clip: 'listen', phase: 7 },
-    { kind: 'officer', position: [24, .05, 8], facing: -1.2, tint: CHINA, clip: 'look', phase: 6 }, { kind: 'officer', position: [22, .05, 9.4], facing: 1.9, tint: CHINA, clip: 'talk', phase: 8 },
+    { kind: 'east-officer', position: [24, .05, 8], facing: -1.2, tint: CHINA, clip: 'look', phase: 6 }, { kind: 'east-officer', position: [22, .05, 9.4], facing: 1.9, tint: CHINA, clip: 'talk', phase: 8 },
 ];
 
 function Outside() {
@@ -71,13 +71,13 @@ const SEATS: Place[] = [
     ...[-1, 1].flatMap(s => [0, 1, 2].flatMap(r => [0, 1, 2, 3, 4].map((k): Place => ({ at: [s * (5.6 + k * 2.4), 0, -9.4 + r * 3.1], turn: Math.PI - s * .16 })))),
 ];
 const PLACED: Member[] = [
-    { kind: 'general', position: [-6.6, 0, AT - 2.1], facing: 0, tint: UN, clip: 'desk', phase: 1 }, { kind: 'general', position: [6.6, 0, AT - 2.1], facing: 0, tint: NORTH, clip: 'desk', phase: 4 },
+    { kind: 'general', position: [-6.6, 0, AT - 2.1], facing: 0, tint: UN, clip: 'desk', phase: 1 }, { kind: 'east-general', position: [6.6, 0, AT - 2.1], facing: 0, tint: NORTH, clip: 'desk', phase: 4 },
     // aides who carry the copies from one side to the other
     { kind: 'general', position: [-9.4, 0, AT - 1.2], facing: 1.2, tint: UN, clip: 'look', phase: 2 }, { kind: 'general', position: [-3.6, 0, AT - 2.6], facing: -.9, tint: '#6f7a86', clip: 'nod', phase: 3 },
-    { kind: 'general', position: [9.5, 0, AT - 1.2], facing: -1.2, tint: CHINA, clip: 'look', phase: 5 }, { kind: 'general', position: [3.7, 0, AT - 2.7], facing: .9, tint: NORTH, clip: 'listen', phase: 7 },
+    { kind: 'east-general', position: [9.5, 0, AT - 1.2], facing: -1.2, tint: CHINA, clip: 'look', phase: 5 }, { kind: 'east-general', position: [3.7, 0, AT - 2.7], facing: .9, tint: NORTH, clip: 'listen', phase: 7 },
     // photographers and interpreters along the walls
     ...[-1, 1].flatMap(s => [0, 1, 2, 3].map((i): Member => ({ kind: PRESS_KINDS[(i * 3 + (s > 0 ? 1 : 0)) % 7], position: [s * (17.2 + i % 2 * 1.5), 0, -19.6 + i * 2.9], facing: s * -1.2, tint: SUITS[(i + (s > 0 ? 3 : 0)) % 6], clip: i % 2 ? 'look' : 'wait', phase: i * 2 + s }))),
-    ...SEATS.slice(2).map(({ at, turn }, i): Member => ({ kind: i % 5 === 3 ? 'suit-man' : 'general', position: at, facing: turn, tint: at[0] < 0 ? [UN, '#6f7a86', '#87815f'][i % 3] : [NORTH, CHINA][i % 2], clip: 'sit', phase: i * 1.7 })),
+    ...SEATS.slice(2).map(({ at, turn }, i): Member => ({ kind: at[0] > 0 ? 'east-general' : i % 5 === 3 ? 'suit-man' : 'general', position: at, facing: turn, tint: at[0] < 0 ? [UN, '#6f7a86', '#87815f'][i % 3] : [NORTH, CHINA][i % 2], clip: 'sit', phase: i * 1.7 })),
 ];
 const SHEETS: Spot[] = SIGNERS.map(x => ({ at: [x, .772 * M, AT + .1], turn: Math.PI, size: M })), BUNDLES: Spot[] = [{ at: [-8.7, .772 * M, AT - .3], turn: .3, size: M }, { at: [8.8, .772 * M, AT - .2], turn: -.2, size: M }], WATER: Spot[] = [{ at: [-4.6, .772 * M, AT], size: M }, { at: [4.7, .772 * M, AT], size: M }];
 const RAISED = .9;

@@ -9,6 +9,7 @@ import { bakeFigure, isBeast, useFigures, type Bake, type Figure } from './model
 import type { ClipName } from './clips';
 import { walker } from '../walk/walkState';
 import { useTier, type Tier } from '../look/tier';
+import { packPose, RESTLESS, scatter, secondPose } from './restless';
 
 export interface Member {
     /** Model name without the leading "c-". */
@@ -56,12 +57,19 @@ const HEAD = /* glsl */`
         return crowdBone(skinIndex.x, row) * skinWeight.x + crowdBone(skinIndex.y, row) * skinWeight.y
             + crowdBone(skinIndex.z, row) * skinWeight.z + crowdBone(skinIndex.w, row) * skinWeight.w;
     }
-    mat4 crowdSkin() {
-        float fps = abs(crowdClip.z), last = crowdClip.y - 1.;
-        float f = max(crowdClock - crowdTime.x, 0.) * fps * crowdTime.y;
-        f = crowdClip.z < 0. ? min(f, last) : mod(f, last);
+    mat4 crowdMotion(float row, float last, float fps) {
+        float f = max(crowdClock - crowdTime.x, 0.) * abs(fps) * crowdTime.y;
+        f = fps < 0. ? min(f, last) : mod(f, last);
         float whole = floor(f);
-        return crowdPose(crowdClip.x + whole) * (1. - f + whole) + crowdPose(crowdClip.x + min(whole + 1., last)) * (f - whole);
+        return crowdPose(row + whole) * (1. - f + whole) + crowdPose(row + min(whole + 1., last)) * (f - whole);
+    }
+    ${RESTLESS}
+    mat4 crowdSkin() {
+        // someone who stands about changes his pose now and then; only while he changes are both read
+        float second = crowdClip.w > 0. ? crowdSecond() : 0.;
+        if (second <= 0.) return crowdMotion(crowdClip.x, crowdClip.y - 1., crowdClip.z);
+        mat4 other = crowdMotion(mod(crowdClip.w, 8192.), floor(crowdClip.w / 8192.) - 1., crowdClip.z);
+        return second >= 1. ? other : crowdMotion(crowdClip.x, crowdClip.y - 1., crowdClip.z) * (1. - second) + other * second;
     }
 `;
 
@@ -86,7 +94,7 @@ const KIN_COLOUR = /* glsl */`
         float grey = smoothstep(.84, 1., vKin.w) * .8;
         vec3 strand = diffuseColor.rgb * mix(vec3(.55), vec3(2.1, 1.65, 1.25), vKin.z * vKin.z);
         diffuseColor.rgb = mix(diffuseColor.rgb, mix(strand, vec3(light * 1.5 + .1), grey), hair * .9);
-        diffuseColor.rgb *= mix(vec3(1.), mix(vec3(.74, .69, .65), vec3(1.1, 1.07, 1.06), vKin.y), head * (1. - hair) * vKin.x);
+        diffuseColor.rgb *= mix(vec3(1.), mix(vec3(.84, .8, .77), vec3(1.08, 1.06, 1.05), vKin.y), head * (1. - hair) * vKin.x);
     }
 `;
 
@@ -130,12 +138,12 @@ function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boo
         shader.uniforms.crowdNeck = { value: neck };
         vertex = vertex.replace('void main() {', `${KIN}\nvoid main() {`);
         vertex = vertex.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat4 crowdM = crowdSkin(); objectNormal = mat3(crowdM) * objectNormal;')
-            .replace('#include <begin_vertex>', 'vec3 transformed = (crowdM * vec4(crowdShape(position), 1.)).xyz; vCrowdTint = mix(vec3(1.), crowdTint, uv1.x); vCloth = vec4(position, step(.9, uv1.x));');
+            .replace('#include <begin_vertex>', 'vec3 transformed = crowdSway((crowdM * vec4(crowdShape(position), 1.)).xyz); vCrowdTint = mix(vec3(1.), crowdTint, uv1.x); vCloth = vec4(position, step(.9, uv1.x));');
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vKin;\n${WEAVE}`)
             .replace('#include <color_fragment>', '#include <color_fragment>\n' + KIN_COLOUR + ' diffuseColor.rgb *= vCrowdTint; float crowdFold = vCloth.w > .5 ? clothHeight(vCloth.xyz) : 0.; diffuseColor.rgb *= 1. + crowdFold * .13;')
             .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n if (!(dot(normal, normal) > .5)) normal = normalize(vViewPosition); if (vCloth.w > .5) normal = clothNormal(normal, crowdFold);');
     } else {
-        vertex = vertex.replace('#include <begin_vertex>', 'vec3 transformed = (crowdSkin() * vec4(position, 1.)).xyz;');
+        vertex = vertex.replace('#include <begin_vertex>', 'vec3 transformed = crowdSway((crowdSkin() * vec4(position, 1.)).xyz);');
     }
     shader.vertexShader = vertex;
 }
@@ -165,10 +173,8 @@ function build(bake: Bake, geometry: BufferGeometry, count: number) {
 
 /** Kinds that come with more than one face. Members take turns, so that neighbours differ. */
 const TWINS: Record<string, readonly string[]> = Object.fromEntries([
-    'brodie', 'adrian', 'stahlhelm', 'soldier-1914', 'm1', 'pva', 'civilwar', 'greatcoat-1917', 'musketeer', 'grenadier', 'timurid-man', 'timurid-spear', 'timurid-woman', 'hanbok-man', 'hanbok-woman', 'guard-1825', 'officer-1825-bare', 'victorian-gent', 'victorian-free', 'general', 'suit-man',
+    'brodie', 'adrian', 'stahlhelm', 'soldier-1914', 'm1', 'pva', 'civilwar', 'greatcoat-1917', 'musketeer', 'grenadier', 'timurid-man', 'timurid-spear', 'timurid-woman', 'hanbok-man', 'hanbok-woman', 'east-officer', 'east-general', 'guard-1825', 'officer-1825-bare', 'victorian-gent', 'victorian-free', 'general', 'suit-man',
 ].map(kind => [kind, [kind, `${kind}-b`]]));
-/** Scatters small whole numbers over 0 to 1. */
-const scatter = (n: number) => { const s = Math.sin(n * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); };
 
 interface Squad {
     bake: Bake;
@@ -269,7 +275,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
             const figure = by.get(kind);
             if (!figure) return [];
             const ids = members.flatMap((m, i) => `c-${m.kind}` === kind ? [i] : []);
-            const names = [...ids.map(i => members[i].clip ?? 'idle'), ...(extra ? extra.split(',') as ClipName[] : [])];
+            const names = [...ids.flatMap(i => { const clip = members[i].clip ?? 'idle', other = isBeast(kind) ? undefined : secondPose(clip, i); return other ? [clip, other] : [clip]; }), ...(extra ? extra.split(',') as ClipName[] : [])];
             const bake = bakeFigure(figure, names);
             return [{ bake, beast: isBeast(kind), ids, parts: bake.levels.map(shape => build(bake, shape, ids.length)) }];
         });
@@ -332,7 +338,8 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
                     feet.setMatrixAt(steps++, matrix);
                 }
                 const row = bake.clips[l.clip] ?? bake.clips.idle!;
-                part.clip.setXYZW(slot, row[0], row[1], row[2], 0);
+                const other = beast ? undefined : secondPose(l.clip, i);
+                part.clip.setXYZW(slot, row[0], row[1], row[2], other ? packPose(bake.clips[other]) : 0);
                 part.time.setXYZ(slot, l.since, l.rate, beast ? 0 : kin[i]);
                 part.tint.setXYZ(slot, l.tint.r, l.tint.g, l.tint.b);
             }

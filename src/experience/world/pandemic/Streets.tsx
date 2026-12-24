@@ -92,8 +92,8 @@ const bus = () => buildCityBus(), taxi = () => buildCar('#d8a62c', true, '#2f7a5
 const SCOOTERS: Spot[] = [...Array.from({ length: 7 }, (_, i): Spot => ({ at: [43.4, .05, -8 + i * 2.5], turn: -Math.PI / 2 + Math.sin(i * 3) * .1, size: METRE * .95, tint: ['#ffffff', '#b8c4d8', '#e6b8a8'][i % 3] })), ...Array.from({ length: 6 }, (_, i): Spot => ({ at: [-43.4, .05, 12 + i * 2.6], turn: Math.PI / 2 + Math.sin(i * 5) * .1, size: METRE * .95, tint: ['#ffffff', '#cdd8c0', '#d8b8b8'][i % 3] }))];
 const BLOCKS = (() => { const random = mulberry32(27); return [[-96, -120], [-58, -150], [-18, -170], [24, -160], [64, -140], [104, -118], [-130, -70], [136, -66], [-150, 10], [150, 6]].map(([x, z]): [number, number, number, number] => [x, z, 13 + random() * 8, 70 + random() * 60]); })();
 const KEEN: Member[] = [
-    { kind: 'modern-woman-3', position: [-1.6, 0, -1.4], facing: 0, clip: 'desk', phase: 1, tint: '#e8e2d2' },
-    { kind: 'modern-man-7', position: [-.5, 0, 1.5], facing: Math.PI, clip: 'wait', phase: 4, tint: '#3a4252' }, { kind: 'modern-woman-6', position: [.5, 0, 1.9], facing: Math.PI + .3, clip: 'talk', phase: 2, tint: '#7a3a36' }, { kind: 'modern-boy', position: [1, 0, 1.5], facing: Math.PI - .5, clip: 'look', phase: 6 },
+    { kind: 'wuhan-woman-2', position: [-1.6, 0, -1.4], facing: 0, clip: 'desk', phase: 1, tint: '#e8e2d2' },
+    { kind: 'wuhan-man', position: [-.5, 0, 1.5], facing: Math.PI, clip: 'wait', phase: 4, tint: '#3a4252' }, { kind: 'wuhan-woman', position: [.5, 0, 1.9], facing: Math.PI + .3, clip: 'talk', phase: 2, tint: '#7a3a36' }, { kind: 'modern-boy', position: [1, 0, 1.5], facing: Math.PI - .5, clip: 'look', phase: 6 },
 ];
 
 /** `busy` is the holiday rush; otherwise the road is closed and the stall is gone. */
@@ -190,7 +190,7 @@ export function ItalianStreet({ closed, pharmacy }: { closed: boolean; pharmacy:
     </group>;
 }
 
-const HURRY = ['modern-man-1', 'modern-woman-1', 'modern-woman-4', 'modern-man-2', 'modern-man-8', 'modern-woman-6', 'modern-man-3', 'modern-woman-2', 'modern-man-7', 'modern-boy'];
+const HURRY = ['wuhan-man', 'wuhan-woman', 'modern-woman-4', 'modern-man-5', 'modern-man-8', 'wuhan-woman-2', 'wuhan-man', 'wuhan-woman'];
 const COATS = ['#2f3a4c', '#5a4a44', '#2f4a44', '#8a3a30', '#44485a', '#c9b89a', '#26303a', '#6a2f3a'];
 const LEAVING: { at: Vec3; count: number; spread: number; deep?: number; facing: number }[] = [{ at: [-30, 0, 38], count: 16, spread: 34, deep: .2, facing: Math.PI / 2 }, { at: [20, 0, 40], count: 14, spread: 34, deep: .18, facing: -Math.PI / 2 }];
 const WAITING: typeof LEAVING = [{ at: [-10, 0, -25], count: 15, spread: 15, facing: Math.PI }, { at: [12, 0, -6], count: 11, spread: 14, facing: 2.2 }, { at: [30, 0, 10], count: 9, spread: 12, facing: 1.4 }];

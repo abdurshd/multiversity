@@ -347,10 +347,10 @@ def headwear(kind, body):
             rise = lambda ang, x, y, z, rad, h: (x, y, z + (h > .1) * (rad > .9) * .017 * np.cos(ang))
             crown = [(1.08, .036), (1.09, .072), (1.2, .092), (1.4, .108), (1.42, .115), (1.34, .124), (1.0, .136), (.5, .143), (.01, .144)]
         elif kind == 'kepi':
-            rise = lambda ang, x, y, z, rad, h: (x, y - (h > .1) * .012, z - (h > .11) * .018 * np.cos(ang))
+            rise = lambda ang, x, y, z, rad, h: (x, y - (h > .1) * .012, z - (h > .11) * min(rad, 1) * .018 * np.cos(ang))
             crown = [(1.06, .05), (1.06, .09), (1.0, .14), (.93, .152), (.5, .154), (.01, .153)]
         else:
-            rise = lambda ang, x, y, z, rad, h: (x, y - (h > .1) * .04, z - (h > .11) * .035 * np.cos(ang))
+            rise = lambda ang, x, y, z, rad, h: (x, y - (h > .1) * .04, z - (h > .11) * min(rad, 1) * .035 * np.cos(ang))
             crown = [(1.06, .05), (1.05, .1), (1.0, .16), (.95, .172), (.5, .172), (.01, .17)]
         low = -.013 if kind in ('peaked-cap', 'crush-cap') else 0
         P.append(lathe(body, 'hat', crown, shape=rise))
@@ -374,7 +374,7 @@ def headwear(kind, body):
     elif kind == 'papakha':
         P.append(lathe(body, 'fur', [(1.08, .035), (1.2, .045), (1.24, .1), (1.2, .165), (1.05, .185), (.5, .178), (.01, .175)]))
     elif kind == 'flatcap':
-        fwd = lambda ang, x, y, z, rad, h: (x, y - (h > .08) * .02, z - (h > .08) * .02 * np.cos(ang))
+        fwd = lambda ang, x, y, z, rad, h: (x, y - (h > .08) * .02, z - (h > .08) * min(rad, 1) * .02 * np.cos(ang))
         P.append(lathe(body, 'hat', [(1.08, .036), (1.12, .058), (1.26, .082), (1.3, .1), (1.2, .122), (.9, .14), (.45, .149), (.01, .15)], shape=fwd))
         def bill(ang, x, y, z, rad, h):
             f = np.clip((np.cos(ang) - .2) / .8, 0, 1) ** .7

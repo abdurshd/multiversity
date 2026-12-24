@@ -19,12 +19,12 @@ const DRESS: Record<Dress, { kinds?: string[]; colors: string[] }> = {
     imperial: { kinds: ['victorian-man', 'victorian-man-2', 'coat-man'], colors: ['#33505f', '#4d6156', '#6a6158'] },
     victorian: { kinds: townsfolk.victorian, colors: WOOL },
     coat: { colors: WOOL },
-    hanbok: { kinds: ['hanbok-woman', 'coat-man', 'hanbok-man', 'hanbok-woman', 'coat-man', 'hanbok-man'], colors: ['#e3cfad', '#6b7a68', '#f3e5cd', '#c9808a', '#4c6176', '#d8cfb4'] },
+    hanbok: { kinds: ['hanbok-woman', 'korea-man', 'hanbok-man', 'hanbok-woman', 'hanbok-man', 'hanbok-man'], colors: ['#e3cfad', '#6b7a68', '#f3e5cd', '#c9808a', '#4c6176', '#d8cfb4'] },
     crew: { kinds: ['m1', 'sailor', 'm1', 'sailor', 'm1', 'm1'], colors: ['#68775f', '#6f7f7f', '#8a7a62', '#5b6a5d', '#64809b', '#6b706b'] },
-    medic: { kinds: ['doctor-woman', 'nurse', 'medic', 'doctor', 'nurse', 'doctor-woman'], colors: ['#ebefef', '#6eaca7', '#689fad'] },
+    medic: { kinds: ['wuhan-doctor-woman', 'wuhan-nurse', 'wuhan-doctor', 'wuhan-nurse'], colors: ['#ebefef', '#6eaca7', '#689fad'] },
     modern: { kinds: townsfolk.modern, colors: WOOL },
     winter: { kinds: ['winter-man', 'winter-woman', 'winter-man-2'], colors: WOOL },
-    future: { kinds: ['future-man', 'future-woman', 'modern-man-3', 'future-woman', 'future-man', 'modern-woman-2'], colors: ['#3a8f97', '#d99a62', '#3f6d8a'] },
+    future: { kinds: townsfolk.lagos, colors: ['#3a8f97', '#d99a62', '#3f6d8a'] },
 };
 type Lane = [x: number, z: number, yaw: number, length: number, count: number, speed?: number];
 // A lane is a procession or a row of bystanders. Height is in the host set's units.

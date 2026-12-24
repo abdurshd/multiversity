@@ -177,7 +177,7 @@ export function People({ at, count, seed, winter = false, military = false, head
     const members = useMemo<Member[]>(() => {
         const rand = mulberry32(seed);
         const coats = winter ? ['#747e7b', '#a09b7a', '#59646a', '#77705c'] : military ? ['#7b8654', '#6c7753', '#827c57'] : ['#c0ad8c', '#7a6a7c', '#906a52', '#4b6070', '#d9cfb4'];
-        const kinds = only ? [only] : military ? ['m1'] : winter ? ['coat-man', 'headscarf-woman', 'coat-woman'] : ['hanbok-woman', 'hanbok-man', 'coat-man', 'headscarf-woman'];
+        const kinds = only ? [only] : military ? ['m1'] : winter ? ['korea-man', 'korea-woman', 'korea-woman'] : ['hanbok-woman', 'hanbok-man', 'korea-man', 'hanbok-woman'];
         return Array.from({ length: count }, (_, i) => ({
             kind: kinds[Math.floor(rand() * kinds.length)], position: [(rand() - .5) * spread, 0, -i * .92] as const, size: .95 + rand() * .1,
             facing: (rand() - .5) * .2, tint: coats[Math.floor(rand() * coats.length)], clip: gaitFor(speed * 1.2, military).clip, phase: rand() * 5,
