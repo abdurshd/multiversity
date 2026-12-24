@@ -118,6 +118,31 @@ const BOARDS = canvasTexture('oko-duty', 512, (c, s) => {
     ['26.09.83   00:00–12:00', 'КОСМОС-1382  В РАБОТЕ', 'КОСМОС-1408  РЕЗЕРВ', 'КОСМОС-1317  В РАБОТЕ', 'СВЯЗЬ  ЦКП     НОРМА', 'СВЯЗЬ  ГШ      НОРМА', 'РЛС  ОЛЕНЕГОРСК НОРМА', 'РЛС  РИГА      НОРМА'].forEach((row, i) => { c.fillStyle = i ? '#a9c8b4' : '#e8c987'; c.fillText(row, 34, 116 + i * 48); });
 });
 
+/** The wall behind the commander as it looks from the hall: a gallery with a few lamps still on behind the glass. */
+const GALLERY = canvasTexture('oko-gallery', 1024, (c, s) => {
+    const box = (x: number, y: number, w: number, h: number, colour: string) => { c.fillStyle = colour; c.fillRect(x, y, w, h); }, high = s / HIGH, at = (metres: number) => s - metres * high;
+    box(0, 0, s, s, '#a9ada0');
+    for (let i = 0; i < 9; i++) box(i * s / 8 - 1.5, 0, 3, at(4.1), '#7d8278');
+    box(0, at(5.1), s, 5, '#8b9086');
+    // the rooms behind the glass
+    box(0, at(4), s, 2.9 * high, '#16211f');
+    [[.03, .26, '#4d5a43'], [.31, .2, '#20302d'], [.53, .22, '#5c5236'], [.77, .2, '#22312e']].forEach(([x, w, wall], i) => {
+        const l = Number(x) * s, wide = Number(w) * s, lit = i % 2 === 0;
+        box(l, at(4), wide, 2.9 * high, String(wall));
+        if (lit) { const g = c.createRadialGradient(l + wide * .6, at(2.35), 4, l + wide * .6, at(2.35), wide * .8); g.addColorStop(0, 'rgba(255,226,160,.75)'); g.addColorStop(1, 'rgba(255,214,140,0)'); c.fillStyle = g; c.fillRect(l, at(4), wide, 2.9 * high); }
+        // shelves of files, a desk and its lamp
+        for (let r = 0; r < 4; r++) { box(l + 6, at(1.7 + r * .5), wide * .34, 5, '#1b2422'); for (let k = 0; k < 9; k++) box(l + 8 + k * wide * .036, at(2.08 + r * .5) + k % 3 * 5, wide * .026, .36 * high - k % 3 * 5, ['#5a4632', '#3d4a45', '#6a5a3c'][(k + r + i) % 3]); }
+        box(l + wide * .45, at(1.72), wide * .5, 9, '#3a2a1e');
+        if (lit) { box(l + wide * .72, at(2.1), 5, .38 * high, '#6d5a34'); box(l + wide * .72 - 13, at(2.24), 31, 24, '#ffe9b4'); box(l + wide * .5, at(1.79), 34, 8, '#d9d2bd'); }
+    });
+    for (let i = 0; i < 6; i++) { c.fillStyle = 'rgba(190,220,206,.05)'; c.beginPath(); c.moveTo(i * 190 - 60, at(1.1)); c.lineTo(i * 190 + 50, at(4)); c.lineTo(i * 190 + 96, at(4)); c.lineTo(i * 190 - 10, at(1.1)); c.fill(); }
+    for (let i = 0; i <= 14; i++) box(i * s / 14 - 2.5, at(4.02), 5, 2.92 * high, '#333a3a');
+    box(0, at(4.08), s, 12, '#333a3a'); box(0, at(1.16), s, 12, '#333a3a');
+    box(0, at(1.1), s, 1.1 * high, '#5e6d66');
+    for (let i = 0; i < 15; i++) box(i * s / 14 - 1, at(1), 2, .9 * high, '#46544e');
+    box(0, at(.12), s, .12 * high, '#2b3231');
+});
+
 // ─── The red board and the clock ───────────────────────────────────────────
 
 function useCanvas(wide: number, high: number) {
@@ -245,7 +270,7 @@ export function Bunker() {
             <mesh rotation-x={-Math.PI / 2} position={[0, .004, 0]} receiveShadow><planeGeometry args={[WIDE * 2, 19]} /><meshStandardMaterial map={floor.m} color="#aebbb0" roughness={.34} metalness={.08} userData-grain="none" /></mesh>
             <InstancedBoxes items={items} shadow clean />
             {/* seen from inside only, so that the camera may stand behind it */}
-            <mesh position={[0, HIGH / 2, REAR + .3]} rotation-y={Math.PI}><planeGeometry args={[WIDE * 2, HIGH]} /><meshStandardMaterial color="#2c3836" roughness={.22} metalness={.2} userData-grain="none" /></mesh>
+            <mesh position={[0, HIGH / 2, REAR + .3]} rotation-y={Math.PI}><planeGeometry args={[WIDE * 2, HIGH]} /><meshStandardMaterial map={GALLERY} emissiveMap={GALLERY} emissive={count ? '#ffc2b0' : '#ffffff'} emissiveIntensity={count ? .26 : .34} roughness={.5} metalness={.05} userData-grain="none" /></mesh>
             {outside && <InstancedBoxes items={glass} shadow clean />}
             <WallMap at={[0, 3.18, BACK + .19]} wide={10.9} high={3.95} count={count} war={war} />
             <mesh position={[-7.9, 3, BACK + .2]}><planeGeometry args={[3.2, 3.2]} /><meshStandardMaterial map={BOARDS} emissiveMap={BOARDS} emissive="#ffffff" emissiveIntensity={.35} roughness={.8} userData-grain="none" /></mesh>
