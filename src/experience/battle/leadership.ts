@@ -37,6 +37,8 @@ export const captain = {
     mounted: false,
     /** Seconds since he went down to the field. */
     since: 0,
+    /** Where a finger has sent him; keys take precedence. */
+    goal: null as { x: number; z: number } | null,
     /** What stands on the field, once it has been measured. */
     plan: null as Clearance | null,
 };
@@ -121,6 +123,7 @@ export function changeView() {
         clearing(sim);
         captain.heading = towardsFoe(sim);
         captain.speed = 0;
+        captain.goal = null;
         if (!joinField(sim, captain.x, captain.z, captain.heading, captain.mounted)) return;
         captain.since = 0;
         useBattleHud.setState({ ground: true, manualView: false, hurt: 0 });

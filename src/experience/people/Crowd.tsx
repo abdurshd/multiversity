@@ -112,7 +112,10 @@ const WEAVE = /* glsl */`
         // sampled one pixel along, because differences inside a block of four pixels would show as squares
         vec2 slope = vec2(clothHeight(vCloth.xyz + dFdx(vCloth.xyz)) - h, clothHeight(vCloth.xyz + dFdy(vCloth.xyz)) - h) * .02;
         vec3 grad = sign(det) * (slope.x * r1 + slope.y * r2);
-        return normalize(abs(det) * n - grad);
+        // a sliver seen exactly edge-on has no slope at all; one undefined normal would spread through the glow and blacken the whole picture
+        vec3 bent = abs(det) * n - grad;
+        float size = dot(bent, bent);
+        return size > 1e-30 ? bent * inversesqrt(size) : n;
     }
 `;
 
@@ -130,7 +133,7 @@ function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boo
             .replace('#include <begin_vertex>', 'vec3 transformed = (crowdM * vec4(crowdShape(position), 1.)).xyz; vCrowdTint = mix(vec3(1.), crowdTint, uv1.x); vCloth = vec4(position, step(.9, uv1.x));');
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vKin;\n${WEAVE}`)
             .replace('#include <color_fragment>', '#include <color_fragment>\n' + KIN_COLOUR + ' diffuseColor.rgb *= vCrowdTint; float crowdFold = vCloth.w > .5 ? clothHeight(vCloth.xyz) : 0.; diffuseColor.rgb *= 1. + crowdFold * .13;')
-            .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n if (vCloth.w > .5) normal = clothNormal(normal, crowdFold);');
+            .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n if (!(dot(normal, normal) > .5)) normal = normalize(vViewPosition); if (vCloth.w > .5) normal = clothNormal(normal, crowdFold);');
     } else {
         vertex = vertex.replace('#include <begin_vertex>', 'vec3 transformed = (crowdSkin() * vec4(position, 1.)).xyz;');
     }

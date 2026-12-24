@@ -6,6 +6,6 @@ export function Coach({ topic, paths=false }: {topic:Exclude<Lesson,'intro'>;pat
     const {t}=useTranslation('components-experience');
     if(!show)return null;
     return <span role="status" className={'mv-coach mv-coach-'+topic}>
-        {t('guide.'+(paths ? 'paths' : topic==='walk' && window.matchMedia('(pointer: coarse)').matches ? 'walkTouch' : topic))}
+        {t('guide.'+(paths ? 'paths' : (topic==='walk' || topic==='field') && window.matchMedia('(pointer: coarse)').matches ? topic+'Touch' : topic))}
     </span>;
 }

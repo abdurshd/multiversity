@@ -267,6 +267,7 @@
     "map": "The star marks the battle. Follow the colored routes, then enter the field.",
     "orders": "Click the field to send the nearest men there. The orders below need time to recharge.",
     "field": "W A S D to move, Shift to run. Drag to look around. Click where your men should attack.",
+    "fieldTouch": "Tap the ground to move and drag to look around. Call your men with “Follow me”.",
     "ending": "Open your record to see the worlds you found. Rewind a decision to try another path.",
     "paths": "Check your decisions and revisit one to try a different path.",
     "coach": "In-game hints",

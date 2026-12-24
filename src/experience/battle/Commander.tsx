@@ -40,7 +40,7 @@ export function Commander({ sim, environment, elevation }: { sim: BattleState; e
     const ground = useBattleHud(s => s.ground);
     const held = useRef(new Set<string>()), sprint = useRef(false);
     const groups = useMemo<{ x: number; z: number; count: number }[]>(() => [], []);
-    const body = useRef({ stride: 0, tilt: 0, phase: 0, rear: 9, hurt: 0, whiz: 0, carried: -Infinity, seen: false, sent: 0 });
+    const body = useRef({ stride: 0, tilt: 0, phase: 0, rear: 9, hurt: 0, whiz: 0, carried: -Infinity, seen: false, sent: 0, stuck: 0 });
     const figure = useMemo<Member[]>(() => crowd ? [{ kind: who.model.slice(2), position: [0, -60, 0], tint: who.tint, clip: horse ? 'ride' : 'breathe' }] : [], [crowd, who, horse]);
     const steed = useMemo<Member[]>(() => horse ? [{ kind: horse, position: [0, -60, 0], clip: 'idle', size: 1.04 }] : [], [horse]);
 
@@ -105,6 +105,12 @@ export function Commander({ sim, environment, elevation }: { sim: BattleState; e
                 camera.getWorldDirection(ahead);
                 want = Math.atan2(ahead.x * kz - ahead.z * kx, ahead.z * kz + ahead.x * kx);
                 if (sprint.current) top = fast;
+                finishLesson('field');
+                captain.goal = null;
+            } else if (captain.goal) {
+                const dx = captain.goal.x - captain.x, dz = captain.goal.z - captain.z, gap = Math.hypot(dx, dz);
+                if (gap < (horse ? 3 : 1.4) || captain.since > 1 && b.stuck > 1.2) { captain.goal = null; b.stuck = 0; }
+                else { want = Math.atan2(dx, dz); top = Math.min(gap > 24 ? fast : easy, gap * 2.4 + 1); b.stuck = captain.speed < 1 ? b.stuck + dt : 0; }
                 finishLesson('field');
             }
         } else if (!still && !sim.outcome) {

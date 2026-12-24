@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { sound } from '../audio/sound';
+import { captain } from './leadership';
 import { commandCompany, companies, companyAtHand, useBattleHud, type BattleState } from './battleSim';
 
 /** The company the pointer speaks to, read by the renderer that lights up its men. */
@@ -76,6 +77,12 @@ export function Command({ sim, elevation }: { sim: BattleState; elevation: (x: n
             down = null;
             const at = dragged ? null : find(event);
             if (!at) return;
+            if (sim.leader && event.pointerType === 'touch') {
+                // without keys a tap leads the commander himself, and his men come when he calls
+                captain.goal = at;
+                sound.cue('tap');
+                return;
+            }
             const { best, gap } = nearest(at.x, at.z);
             if (gap < 5.5 && chosen.current !== best) {
                 chosen.current = picked.company = best;
