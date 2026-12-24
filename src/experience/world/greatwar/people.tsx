@@ -1,3 +1,4 @@
+import { Table } from '../Furniture';
 import { Batch, type Placement } from './scenery';
 import type { ClipName } from '../../people/clips';
 import { usePeriod } from '../../people/casting';
@@ -31,11 +32,6 @@ export function PeriodFigure({ at, wardrobe = 'civilian', coat = '#54504b', faci
 }
 
 export function DispatchTable({ at, papers = 5, width = 5, rotation = 0 }: { at: Vec3; papers?: number; width?: number; rotation?: number }) {
-    const furniture: Placement[] = [
-        { at: [0, 1.5, 0], size: [width, 0.18, 2.2], color: '#4d3429' },
-        { at: [0, 1.61, 0], size: [width - 0.2, 0.04, 1.94], color: '#4f6354' },
-    ];
-    for (const x of [-1, 1]) for (const z of [-1, 1]) furniture.push({ at: [x * (width / 2 - 0.33), 0.75, z * 0.88], size: [0.15, 1.5, 0.15], color: '#503a2c' });
     const documents: Placement[] = Array.from({ length: papers }, (_, i) => ({
         at: [Math.cos(i * 2.4) * (width * 0.33), 1.65 + i * 0.01, Math.sin(i * 2.4) * 0.55],
         size: [0.77, 0.035, 0.52], color: i % 3 ? '#e6d4aa' : '#c2a874', rotation: [0, i * 0.38, 0],
@@ -47,5 +43,5 @@ export function DispatchTable({ at, papers = 5, width = 5, rotation = 0 }: { at:
         { at: [0.83, 1.68, 0.36], size: [0.44, 0.035, 0.04], color: '#292b29', rotation: [0, 0.44, 0] },
         { at: [1.14, 1.71, 0.53], size: [0.15, 0.15, 0.15], color: '#343937' },
     );
-    return <group position={at} rotation={[0, rotation, 0]}><Batch items={furniture} shadow /><Batch items={documents} /></group>;
+    return <group position={at} rotation={[0, rotation, 0]}><Table at={[0, 0, 0]} long={width} deep={2.2} high={1.6} scale={1.95} wood="#5a3d2c" inset="#4f6354" /><Batch items={documents} /></group>;
 }

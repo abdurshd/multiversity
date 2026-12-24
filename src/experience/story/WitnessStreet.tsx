@@ -17,6 +17,7 @@ import { Neighborhood } from './Neighborhood';
 import { Homecoming } from './Homecoming';
 import { Registan } from './Registan';
 import { meeting, sites, streetState, type Site } from './sites';
+import { symbols } from './symbols';
 import { inspect, useVisit } from './visit';
 
 const stations=[-4.2,0,4.2];
@@ -169,9 +170,9 @@ export function WitnessStreet(){
             </mesh>
             {closed && !away && !['clinic','network','water'].includes(site.trade) && <InstancedBoxes items={[-1,1].flatMap(s=>[b(0,1.84,-4+s*.16,15,.53,.27,timber,[0,0,s*.14]),b(s*5,1.92,-4,.56,3.9,.63,'#452e25')])} shadow/>}
             <pointLight position={[3,6,5]} color={light} distance={site.scale*17} intensity={site.scale**2*(site.trade==='scribe'?66:24)}/>
-            {focus===-1 && stations.slice(0,count).map((x,i)=><Html key={x} position={[x,i===1?6.6:3.85,0]} center zIndexRange={[21,0]}>
-                <button type="button" className="mv-source-mark" tabIndex={-1} aria-hidden="true" onClick={()=>inspect(i)}>{i+1}</button>
-            </Html>)}
+            {focus===-1 && stations.slice(0,count).map((x,i)=>{const Icon=symbols[i]; return <Html key={x} position={[x,i===1?6.6:3.85,0]} center zIndexRange={[21,0]}>
+                <button type="button" className="mv-source-mark" tabIndex={-1} aria-hidden="true" onClick={()=>inspect(i)}><Icon size={19}/></button>
+            </Html>;})}
         </group>
         <StreetCamera site={site}/>
     </>;

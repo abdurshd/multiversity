@@ -1,3 +1,4 @@
+import { Chairs, Table, type Place } from '../Furniture';
 import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -48,19 +49,14 @@ export function TelegraphOffice({ label }: { label: string }) {
     </group>;
 }
 
+const CABINET: Place[] = [{ at: [-2.8, 0, -3.4] }, { at: [2.6, 0, -3.5] }, { at: [-6.6, 0, .4], turn: 1.4 }, { at: [6.7, 0, .2], turn: -1.7 }];
+
 export function CouncilTable({ document, interior = false }: {
     document: 'contract' | 'dispatch' | 'draft' | 'signed' | 'closed' | 'breakfast'; interior?: boolean;
 }) {
     const floor = civilTexture('timber');
     const paper = document !== 'closed' && document !== 'breakfast';
     const top = useMemo<Block[]>(() => [
-        { position: [0, 2.62, 0], size: [9.2, 0.3, 3.75], color: '#795138' },
-        { position: [0, 2.4, 0], size: [8.8, 0.19, 3.4], color: '#a37a4f' },
-        { position: [0, 2.17, 0], size: [8.5, 0.30, 3.1], color: '#654531' },
-        ...[-3.7, 3.7].flatMap(x => [-1.35, 1.35].flatMap(z => [
-            { position: [x, 1.10, z] as Vec3, size: [0.42, 2.2, 0.44] as Vec3, color: '#4b3128' },
-            { position: [x, 0.22, z] as Vec3, size: [0.56, 0.21, 0.58] as Vec3, color: '#7b563c' },
-        ])),
         ...(document === 'closed' ? [
             { position: [0.31, 2.85, 0.18] as Vec3, size: [2.2, 0.14, 1.5] as Vec3, yaw: -0.11, color: '#52615a' },
             { position: [0.27, 2.94, 0.18] as Vec3, size: [0.13, 0.04, 1.5] as Vec3, yaw: -0.11, color: '#b99c68' },
@@ -119,6 +115,8 @@ export function CouncilTable({ document, interior = false }: {
             {[-10, -5, 5, 10].map(x => <group key={x} position={[x, 6.4, -5.75]} scale={[1.6, 2.2, 1]}><WindowBay glow /></group>)}
             <pointLight position={[3, 6.0, 5]} color="#ffcd91" intensity={68} distance={23} />
         </>}
+        <Table at={[0, 0, 0]} long={9.2} deep={3.75} high={2.73} scale={3.3} wood="#6b4530" inset={interior ? '#3e5246' : undefined} />
+        {interior && <Chairs style="georgian" cloth="#5b3034" scale={3.2} places={CABINET} />}
         <Blocks pieces={top} />
         <mesh position={[2.8, 2.95, -0.26]}>
             <cylinderGeometry args={[0.21, 0.24, 0.33, 10]} />

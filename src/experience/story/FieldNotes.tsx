@@ -7,6 +7,7 @@ import { useNarrate } from '../ui/useNarrate';
 import { meeting, noteId, sites, streetState } from './sites';
 import { inspect, useVisit } from './visit';
 import { SceneNotes } from '../ui/SceneNotes';
+import { symbols } from './symbols';
 import './visit.css';
 
 export function Evidence({option}:{option:string}){
@@ -26,7 +27,6 @@ export function ReviewSources(){
     </button>;
 }
 
-const symbols=[BookOpen, MessageCircle, PackageOpen];
 export function FieldNotes(){
     const {t}=useTranslation('components-experience');
     const visit=useVisit();
@@ -91,7 +91,7 @@ export function FieldNotes(){
                 {visit==='search' ? options.map((o,i)=>{
                     const Icon=s.visitedHotspots.includes(noteId(choice.id,o.id))?Check:symbols[i]??BookOpen;
                     return <button key={o.id} type="button" aria-pressed={i===index} onClick={()=>inspect(i)}>
-                        <Icon size={16}/>{i+1} · {i===1?name:t(prefix+'notes.'+o.id).split(' · ')[0]}
+                        <Icon size={16}/>{i===1?name:t(prefix+'notes.'+o.id).split(' · ')[0]}
                     </button>;
                 }) : <>
                     {selected && <button type="button" aria-pressed={index===0} onClick={()=>inspect(0)}>

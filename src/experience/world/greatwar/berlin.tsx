@@ -1,3 +1,4 @@
+import { Chairs, type Place } from '../Furniture';
 import { useMemo } from 'react';
 import { useExperience } from '../../store';
 import type { Vec3 } from '../../types';
@@ -222,6 +223,8 @@ function TelegraphDesk() {
     );
 }
 
+const CHAIRS: Place[] = Array.from({ length: 8 }, (_, i) => ({ at: [[-2.35, -.9, .9, 2.45][i % 4], .2, i < 4 ? -53.1 : -56.95], turn: i < 4 ? Math.PI : 0 }));
+
 export function BerlinSet() {
     const beat = useExperience((s) => s.beatId);
     const ending = useExperience((s) => s.ending?.id);
@@ -230,10 +233,6 @@ export function BerlinSet() {
     const telegraph = beat === 'zimmermann-choice';
     const council = beat === 'july-crisis' || beat === 'crisis-choice' || beat === 'explore-berlin';
     const abdication = beat === 'armistice-choice';
-    const chairs: Placement[] = Array.from({ length: 8 }, (_, i) => ({
-        at: [(i % 4 - 1.5) * 1.18, 0.85, i < 4 ? -52.5 : -57.28],
-        size: [0.67, 1.7, 0.16], color: '#604636',
-    }));
     const roof = useMemo(() => gableGeometry(16, 4.2, 35), []);
     return (
         <group>
@@ -263,7 +262,7 @@ export function BerlinSet() {
                 <>
                     <CabinetRoom variant="conference" />
                     <DispatchTable at={[0, 0, -55]} papers={10} width={7.1} />
-                    <Batch items={chairs} />
+                    <Chairs style="gilt" cloth="#7a3a3c" scale={1.7} places={CHAIRS} />
                     <PeriodFigure at={[-2.35, 0.25, -56.82]} wardrobe="kaiser" coat="#596049" scale={1.54} pose="seated" />
                     <PeriodFigure at={[0, 0.25, -56.82]} wardrobe="diplomat" coat="#55545b" scale={1.55} pose="reach" facing={0.22} />
                     <PeriodFigure at={[2.45, 0.25, -56.82]} wardrobe="diplomat" coat="#7a5648" scale={1.5} pose="seated" facing={-0.26} />

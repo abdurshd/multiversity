@@ -1,3 +1,4 @@
+import { Chairs, type Place } from '../Furniture';
 import { useMemo } from 'react';
 import { softSprite } from '../textures';
 import { box, brass, cream, cup, desk, folder, ink, metalLine, oxblood, page, paper, piece, teal, wood, type Set } from './kit';
@@ -69,19 +70,6 @@ function room(b: Set) {
     for (const edge of [-7.45, 7.45]) box(b, '#9b7550', [edge, .038, -1.88], [.052, .007, 5.1]);
 }
 
-function chair(b: Set, x: number, z: number, side: number) {
-    const y = .5;
-    box(b, '#734f37', [x, y - .045, z], [.62, .09, .59]);
-    piece(b, '#734941', [x, y + .019, z], [.595, .10, .577], 'round');
-    piece(b, '#825248', [x, .914, z + side * .24], [.56, .465, .13], 'round');
-    box(b, '#4a382b', [x, 1.15, z + side * .26], [.569, .072, .075]);
-    for (const dx of [-.25, .25]) {
-        metalLine(b, '#5d4330', [x + dx, .04, z - side * .24], [x + dx, .53, z - side * .22], .064);
-        metalLine(b, '#593d2f', [x + dx, .045, z + side * .28], [x + dx, 1.19, z + side * .276], .065);
-        box(b, brass, [x + dx * .97, .73, z + side * .275], [.04, .03, .032]);
-    }
-}
-
 function microphone(b: Set, x: number, z: number, facing: number) {
     box(b, ink, [x, 1.082, z], [.23, .077, .16]);
     box(b, oxblood, [x + .073, 1.123, z + .031], [.025, .006, .022]);
@@ -97,8 +85,7 @@ function table(b: Set) {
         box(b, '#65513a', [x, .09, -1.9], [.83, .11, 1.96]);
     }
     for (let i = 0; i < 5; i++) for (const side of [-1, 1]) {
-        const x = (i - 2) * 2.59, z = -1.9 + side * 1.86;
-        chair(b, x, z, side);
+        const x = (i - 2) * 2.59;
         page(b, x - .21, 1.067, -1.9 + side * 1.02, .68, .52, (i % 3 - 1) * .13, i % 2 ? teal : oxblood);
         cup(b, x + .55, tableHeight, -1.9 + side * .83);
         if (i % 2) microphone(b, x - .63, -1.9 + side * .63, side);
@@ -205,6 +192,8 @@ const contacts: Parameters<typeof FloorContacts>[0]['contacts'] = [
     })),
 ];
 
+const SEATS: Place[] = Array.from({ length: 10 }, (_, i) => ({ at: [(i % 5 - 2) * 2.59, 0, i < 5 ? -3.76 : -.04], turn: i < 5 ? 0 : Math.PI }));
+
 export function Hall({ record }: { record: boolean }) {
     const set = useMemo(buildHall, []);
     const archive = useMemo(() => {
@@ -218,6 +207,7 @@ export function Hall({ record }: { record: boolean }) {
         <ParquetFloor />
         <FloorContacts contacts={contacts} opacity={.53} />
         <Batch set={set} />
+        <Chairs style="leather" cloth="#7a3f3a" frame="#4a3226" scale={.98} places={SEATS} />
         <Citizens people={delegates} />
         {record && <Batch set={archive} />}
         <mesh position={[.4, .017, -9.3]} rotation={[-Math.PI / 2, 0, 0]}>

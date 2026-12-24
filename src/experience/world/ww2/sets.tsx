@@ -1,8 +1,11 @@
+import { Chairs, Table, type Place } from '../Furniture';
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { DetailMesh, type Detail } from './terrain';
 import { brickTexture, groundNoise } from '../textures';
 import type { Vec3 } from '../../types';
+
+const PLANNERS: Place[] = [-3, 1.8].flatMap(z => [{ at: [-7.2, .2, z], turn: Math.PI / 2 }, { at: [7.2, .2, z], turn: -Math.PI / 2 }] as Place[]);
 
 export function PlanningRoom({ dark = false, naval = false, radar = false, subdued = false }: {
     dark?: boolean; naval?: boolean; radar?: boolean; subdued?: boolean;
@@ -14,11 +17,8 @@ export function PlanningRoom({ dark = false, naval = false, radar = false, subdu
             [[-20.8, 6, 0], [.8, 12, 34], '#413a34'],
             [[20.8, 6, 0], [.8, 12, 34], '#413a34'],
             [[0, 12, 0], [42, .5, 34], '#363131'],
-            [[0, 2.38, 0], [11, .42, 5.8], '#3d2e28'],
-            [[0, 2.63, 0], [10.4, .09, 5.3], '#736d52'],
             [[0, .08, 1], [21, .05, 15], naval ? '#4c5250' : '#534139'],
         ];
-        for (const x of [-4.8, 4.8]) for (const z of [-2.2, 2.2]) result.push([[x, 1.32, z], [.38, 2.47, .42], '#382c26']);
         for (const x of [-14, -7, 0, 7, 14]) {
             result.push([[x, 4.9, -15.45], [5.75, 8.1, .3], '#6a5746']);
             result.push([[x, 5.7, -15.24], [4.85, 5.7, .2], dark ? '#263944' : '#58727b']);
@@ -26,13 +26,6 @@ export function PlanningRoom({ dark = false, naval = false, radar = false, subdu
             result.push([[x, 5.7, -15.09], [4.9, .19, .2], '#342c27']);
             result.push([[x, 3, -15.02], [5.02, .29, .55], '#76634c']);
             result.push([[x, 1.11, -15.19], [4.8, 1.55, .22], '#3b3029']);
-        }
-        for (const x of [-7.4, 7.4]) for (const z of [-3, 1.8]) {
-            result.push([[x, 1.52, z], [1.44, .27, 1.8], '#47382c']);
-            result.push([[x + Math.sign(x) * .69, 2.5, z], [.25, 1.94, 1.8], '#594238']);
-            for (const side of [-1, 1]) {
-                result.push([[x, .79, z + .74 * side], [1.24, 1.44, .16], '#3a302a']);
-            }
         }
         if (radar) {
             result.push([[0, 5.36, -14.87], [17.7, 7.2, .36], '#25372c']);
@@ -55,6 +48,8 @@ export function PlanningRoom({ dark = false, naval = false, radar = false, subdu
     return (
         <group>
             <DetailMesh parts={parts} shadows />
+            <Table at={[0, .2, 0]} long={11} deep={5.8} high={2.46} scale={2.9} wood="#4e3527" inset="#5d5a43" />
+            <Chairs style="plain" cloth="#5b4a35" frame="#5a3d2b" scale={3} places={PLANNERS} />
             <Chart position={[0, 2.7, 0]} subdued={subdued} naval={naval} />
             <DeskLamp position={[-4.05, 2.68, -1.6]} />
             <DeskLamp position={[4.1, 2.68, -1.65]} />
@@ -101,19 +96,16 @@ function DeskLamp({ position }: { position: Vec3 }) {
 export function Dispatch({ position, cabinet = false, sealed = false }: { position: Vec3; cabinet?: boolean; sealed?: boolean }) {
     const parts = useMemo<Detail[]>(() => {
         const result: Detail[] = [
-            [[0, 1.5, 0], [7, .24, 4.7], '#4b3328'],
-            [[0, 1.64, 0], [5.8, .09, 3.7], '#67513b'],
             [[-.85, 1.72, .2], [2.55, .065, 3.03], '#d6c6a4', -.12],
             [[1.17, 1.72, -.27], [1.48, .048, 2.12], '#b19d78', .29],
             [[.5, 1.78, 1.25], [1.7, .09, .065], '#3f3d36', -.25],
         ];
         for (let i = 0; i < 7; i++) result.push([[-.93 + (i % 2) * .12, 1.77, -.67 + i * .218], [1.52 - (i % 3) * .19, .018, .045], '#887e65', -.12]);
-        for (const x of [-2.8, 2.8]) for (const z of [-1.8, 1.8]) result.push([[x, .78, z], [.3, 1.45, .25], '#40312b']);
         if (sealed) result.push([[1.6, 1.79, .2], [.35, .08, .33], '#793d30', .26]);
         if (cabinet) result.push([[-.79, 1.79, .85], [1.23, .02, .11], '#594c37', -.12]);
         return result;
     }, [cabinet, sealed]);
-    return <group position={position}><DetailMesh parts={parts} shadows /><DeskLamp position={[-2.75, 1.64, -1.7]} /></group>;
+    return <group position={position}><Table at={[0, 0, 0]} long={7} deep={4.7} high={1.67} scale={2.2} wood="#533829" inset="#5a4532" legs="drawers" /><DetailMesh parts={parts} shadows /><DeskLamp position={[-2.75, 1.64, -1.7]} /></group>;
 }
 
 export function StreetDetail() {

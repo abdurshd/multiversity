@@ -1,3 +1,4 @@
+import { Chairs, Table, type Place } from '../Furniture';
 import { Delegates } from '../places/Delegates';
 import { Suspense, useMemo } from 'react';
 import type { Vec3 } from '../../types';
@@ -111,17 +112,7 @@ function hallSet(beat: string, ending?: string) {
     }
 
     // Negotiating table, individual chairs and the objects each camera returns to.
-    b.box([0, .987, -4.48], [6.71, .14, 1.73], '#8d6749');
-    b.box([0, .872, -3.67], [6.7, .16, .099], '#74533a');
-    b.box([0, .506, -4.56], [6.21, .105, .17], '#674a36');
-    for (const x of [-2.98, 2.98]) for (const z of [-5.14, -3.84]) {
-        b.taper([x, .464, z], [.23, .89, .225], dark, [Math.PI, 0, 0]);
-        b.pole([x, .174, z], [.262, .13, .26], '#876447');
-    }
     for (const x of [-2.15, 0, 2.08]) {
-        b.box([x, .48, -5.91], [.75, .12, .69], teak);
-        b.box([x, 1.02, -6.22], [.73, .57, .115], '#795b41');
-        for (const dx of [-.27, .27]) for (const z of [-6.16, -5.66]) b.box([x + dx, .26, z], [.092, .50, .094], dark);
         if (busy && (!ballot || x !== 0)) figure(b, [x, .08, -5.68], (x === 0 ? -.18 : -x * .12), 'delegate', x < 0 ? 1 : x > 0 ? 4 : 3, true);
     }
     if (beat === 'plural-rights' || beat === 'plural-bridge' || ending === 'coalition') {
@@ -154,11 +145,15 @@ for (const x of [-5.58, 5.58]) for (const z of [.9, 3.14, 5.38]) {
     floorShadows.push({ position: [x, .018, z], size: [5.22, 1.64] });
 }
 
+const SEATS: Place[] = [-2.15, 0, 2.08].map(x => ({ at: [x, 0, -5.85] }));
+
 export function SmolnyHall({ beat, ending, animate }: { beat: string; ending?: string; animate: boolean }) {
     const model = useMemo(() => hallSet(beat, ending), [beat, ending]);
     const election = beat === 'election-bridge' || beat === 'election-rights' || ending === 'assembly';
     return <group>
         <Scenery model={model} />
+        <Table at={[0, 0, -4.48]} long={6.71} deep={1.73} high={1.057} scale={1.3} wood="#6f4d36" />
+        <Chairs style="plain" cloth="#6b4536" frame="#5b3e2b" scale={1.12} places={SEATS} />
         <ContactShadows areas={floorShadows} />
             {(beat==='plural-bridge'||beat==='plural-rights')&&<Delegates/>}
         <Surface finish="wood" size={[23.4, 27.2]} repeat={[4, 7]} position={[0, .006, -4.65]} rotation={flat} />

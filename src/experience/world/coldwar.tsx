@@ -1,3 +1,4 @@
+import { Chairs, Table, type Place } from './Furniture';
 import { BriefingFiles } from './places/BriefingFiles';
 import { Apron } from './places/Apron';
 /* Cold War worlds: Berlin (Tempelhof airlift 1948, the autobahn checkpoint, the Wall in 1989),
@@ -275,20 +276,18 @@ export function Berlin1948() {
 
 // ─── Washington: the Cabinet Room (and a Kremlin study) ───────────────────
 
-function ConferenceTable({ cloth }: { cloth: string }) {
-    const chairs = useMemo(() => [
-        ...[-10, -6, -2, 2, 6, 10].flatMap((x) => [-1, 1].map((s) => b(x, 2.4, -1 + s * 5, 2.2, 4.8, 0.5, '#4b3326'))),
-        ...[-10, -6, -2, 2, 6, 10].flatMap((x) => [-1, 1].map((s) => b(x, 1.5, -1 + s * 4.3, 2.2, 0.5, 2, '#5a3d2c'))),
-        ...[-10, -2, 6].map((x, i) => b(x + i, 3.32, -1 + (i % 2 ? 1.6 : -1.6), 1.6, 0.06, 2.2, '#efe9db')),
-        b(4, 3.32, -0.6, 2.2, 0.06, 1.4, '#d8c7a2'), b(-5, 3.33, 0.8, 1.2, 0.3, 0.9, '#3a4e6a'),
-    ], []);
+const PAPERS = [
+    ...[-10, -2, 6].map((x, i) => b(x + i, 3.36, -1 + (i % 2 ? 1.6 : -1.6), 1.6, 0.05, 2.2, '#efe9db')),
+    b(4, 3.36, -0.6, 2.2, 0.05, 1.4, '#d8c7a2'), b(-5, 3.42, 0.8, 1.2, 0.16, 0.9, '#3a4e6a'),
+];
+const COUNCIL: Place[] = [-12, -8, -4, 0, 6, 10].flatMap(x => [{ at: [x, 0, 3.5], turn: Math.PI }, { at: [x, 0, -5.5] }] as Place[]);
+
+function ConferenceTable({ cloth }: { cloth?: string }) {
     return (
         <group>
-            <mesh castShadow receiveShadow position={[0, 3.1, -1]} scale={[1, 1, 0.3]}>
-                <cylinderGeometry args={[14, 14, 0.4, 40]} />
-                <meshStandardMaterial color={cloth} roughness={0.5} />
-            </mesh>
-            <InstancedBoxes shadow items={[b(-8, 1.5, -1, 1.2, 3, 1.2, '#3b2a20'), b(8, 1.5, -1, 1.2, 3, 1.2, '#3b2a20'), ...chairs]} />
+            <Table at={[0, 0, -1]} long={28} deep={8.4} high={3.3} legs="pedestal" wood="#4e2f20" inset={cloth} scale={4.3} />
+            <Chairs style="leather" cloth="#3a2a22" frame="#2c1d15" scale={4} places={COUNCIL} />
+            <InstancedBoxes items={PAPERS} />
         </group>
     );
 }
@@ -310,7 +309,7 @@ function CabinetRoom({ kremlin }: { kremlin: boolean }) {
             ]} />
             <Painting at={[-23.7, 8, 0]} size={[10, 5.6]} turn={Math.PI / 2} seed={3} />
             <Painting at={[23.7, 8, -4]} size={[8, 5]} turn={-Math.PI / 2} seed={8} />
-            <ConferenceTable cloth={kremlin ? '#3e6248' : '#5a3b28'} />
+            <ConferenceTable cloth={kremlin ? '#3e6248' : undefined} />
             {kremlin
                 ? <Flag position={[-7, 0, -16.5]} kind="ussr" height={10} size={1.1} />
                 : <>

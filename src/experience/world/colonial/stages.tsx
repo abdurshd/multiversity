@@ -3,36 +3,23 @@ import { useFrame } from '@react-three/fiber';
 import { PerspectiveCamera, type Group } from 'three';
 import type { Vec3 } from '../../types';
 import { mulberry32 } from '../parts';
-import { beam, box, piece, place, Scenery, type Piece } from './geometry';
+import { beam, box, piece, Scenery, type Piece } from './geometry';
 import { Actor, Formation } from './people';
 import { Standard } from './field';
+import { Chairs, Table, type Place } from '../Furniture';
+import { Model } from '../Model';
+import { buildUrn } from '../joinery';
 
 type Chamber = 'assembly' | 'convention' | 'george' | 'talks' | 'dominion' | 'versailles';
 
 const ivory = '#e5d6b5';
 const walnut = '#503528';
 const gold = '#c9a064';
-const oak = '#87614a';
 const paper = '#e6d4a9';
 
-function desk(at: Vec3, w: number, d: number, cloth = '#40584c') {
-    return place([
-        box([0, 2.04, 0], [w, 0.23, d], walnut),
-        box([0, 2.18, 0], [w * 0.78, 0.07, d * 0.97], cloth),
-        box([0, 1.81, 0], [w * 0.94, 0.34, d * 0.87], oak),
-        ...[-1, 1].flatMap(x => [-1, 1].map(z => box([x * (w / 2 - 0.24), 0.94, z * (d / 2 - 0.24)], [0.24, 1.86, 0.24], walnut))),
-    ], at, 0);
-}
-
-function seat(at: Vec3, yaw = 0, color = '#49604d') {
-    return place([
-        box([0, 1.11, 0], [1.25, 0.24, 1.26], walnut),
-        box([0, 1.25, 0], [1.12, 0.17, 1.15], color),
-        box([0, 2.21, -0.59], [1.14, 1.35, 0.15], walnut),
-        box([0, 2.25, -0.49], [0.82, 0.93, 0.13], color),
-        ...[-0.5, 0.5].flatMap(x => [-0.49, 0.49].map(z => box([x, 0.57, z], [0.19, 1.15, 0.19], walnut))),
-    ], at, yaw);
-}
+const METRE = 2.84;
+/** The furniture of a room is collected next to its scenery. */
+interface Room { pieces: Piece[]; seats: Place[]; tables: { at: Vec3; long: number; deep: number }[] }
 
 function documents(x: number, z: number, y = 2.24) {
     return [
@@ -67,7 +54,10 @@ function Candles({ at }: { at: Vec3 }) {
     );
 }
 
-function chamberDecor(kind: Chamber) {
+function chamberDecor(kind: Chamber): Room {
+    const seats: Place[] = [], tables: Room['tables'] = [];
+    const desk = (at: Vec3, long: number, deep: number) => { tables.push({ at, long, deep }); };
+    const seat = (at: Vec3, turn = 0) => { seats.push({ at, turn }); };
     const civic = kind === 'assembly' || kind === 'convention';
     const french = kind === 'versailles';
     const wall = civic ? '#a7a68a' : french ? '#556c68' : '#744b46';
@@ -120,20 +110,16 @@ function chamberDecor(kind: Chamber) {
         pieces.push(
             box([0, 0.095, -0.5], [11, 0.07, 17], '#46574b'),
             box([0, 0.136, -0.5], [9.9, 0.018, 15.8], convention ? '#59695a' : '#6c6253'),
-            ...desk([0, 0.1, 0.85], convention ? 7.3 : 5.9, 2.62),
             ...documents(-0.5, 0.86, 2.34),
-            ...seat([0, 0.12, -3.78], 0, '#515d49'),
-            ...[-1, 1].flatMap(s => [
-                ...desk([s * 8.9, 0, -3.3], 5.3, 2.5),
-                ...desk([s * 8.9, 0, -7.25], 5.3, 2.2),
-                ...documents(s * 8.8, -3.3),
-                ...documents(s * 8.8, -7.25),
-                ...[-1.32, 1.32].flatMap(x => [
-                    ...seat([s * 8.9 + x, 0, -4.85]),
-                    ...seat([s * 8.9 + x, 0, -8.68]),
-                ]),
-            ]),
+            ...[-1, 1].flatMap(s => [...documents(s * 8.8, -3.3), ...documents(s * 8.8, -7.25)]),
         );
+        desk([0, 0.1, 0.85], convention ? 7.3 : 5.9, 2.62);
+        seat([0, 0.12, -3.78]);
+        for (const s of [-1, 1]) {
+            desk([s * 8.9, 0, -3.3], 5.3, 2.5);
+            desk([s * 8.9, 0, -7.25], 5.3, 2.2);
+            for (const x of [-1.32, 1.32]) { seat([s * 8.9 + x, 0, -4.85]); seat([s * 8.9 + x, 0, -8.68]); }
+        }
         if (convention) pieces.push(
             piece('oval', [0, 2.89, -4.36], [0.89, 0.7, 0.08], gold),
             ...Array.from({ length: 9 }, (_, i) => {
@@ -147,14 +133,9 @@ function chamberDecor(kind: Chamber) {
             box([0, 0.082, 0], [14.2, 0.07, 17], carpet),
             box([0, 0.126, 0], [13.5, 0.025, 16.36], '#ad8656'),
             box([0, 0.148, 0], [13.15, 0.022, 15.95], carpet),
-            ...desk([0, 0.1, 0.56], 5.15, 2.7, french ? '#37495a' : '#694043'),
             ...documents(kind === 'dominion' ? 1.58 : -0.25, 0.64, 2.34),
-            ...seat([-2.38, 0.11, -2.95], 0.4, carpet),
-            ...seat([2.38, 0.11, -2.68], -0.45, carpet),
             ...[-1, 1].flatMap(s => [
                 box([s * 10.55, 0.23, -5.6], [2.7, 0.46, 2.4], walnut),
-                piece('post', [s * 10.55, 1.47, -5.6], [1.16, 2.3, 1.1], trim),
-                piece('oval', [s * 10.55, 3.22, -5.6], [1.82, 1.78, 1.72], french ? '#73978b' : '#b08457'),
                 ...Array.from({ length: 6 }, (_, i) => box([s * (5.5 - i * 0.92), 0.17, 6.8], [0.48, 0.016, 0.48], gold, [0, Math.PI / 4, 0])),
             ]),
             piece('ring', [0, 8.6, -2], [3.38, 3.38, 1.34], gold, [Math.PI / 2, 0, 0]),
@@ -166,16 +147,27 @@ function chamberDecor(kind: Chamber) {
                 return piece('post', [x, 8.96, z], [0.13, 0.61, 0.13], ivory);
             }),
         );
+        desk([0, 0.1, 0.56], 5.15, 2.7);
+        seat([-2.38, 0.11, -2.95], 0.4);
+        seat([2.38, 0.11, -2.68], -0.45);
     }
-    return pieces;
+    return { pieces, seats, tables };
 }
 
+const urns = { versailles: () => buildUrn('#2f5f8a'), london: () => buildUrn('#8b3a34') };
+
 export function MeetingRoom({ kind }: { kind: Chamber }) {
-    const model = useMemo(() => chamberDecor(kind), [kind]);
+    const room = useMemo(() => chamberDecor(kind), [kind]);
     const civic = kind === 'assembly' || kind === 'convention';
     return (
         <group>
-            <Scenery pieces={model} shadow />
+            <Scenery pieces={room.pieces} shadow />
+            <Chairs style={civic ? 'georgian' : 'gilt'} cloth={civic ? '#49604d' : kind === 'versailles' ? '#33507a' : '#7a2f38'}
+                frame={civic ? walnut : gold} scale={METRE} places={room.seats} />
+            {room.tables.map(({ at, long, deep }) => <Table key={at.join()} at={at} long={long} deep={deep} high={2.12} scale={METRE}
+                wood={walnut} inset={civic ? '#40584c' : kind === 'versailles' ? '#37495a' : '#694043'} />)}
+            {!civic && [-1, 1].map(s => <Model key={s} build={urns[kind === 'versailles' ? 'versailles' : 'london']} position={[s * 10.55, 0.44, -5.6]} scale={METRE * .95}
+                roughness={.22} metalness={.05} grain="none" />)}
             <pointLight position={[0, 6.7, 4]} color={civic ? '#ffd6a0' : '#ffbf85'} intensity={38} distance={19} />
             <Candles at={[-2.15, 2.35, 0.76]} />
             <Candles at={[2, 2.35, 0.8]} />

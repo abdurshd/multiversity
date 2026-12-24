@@ -1,3 +1,6 @@
+import { Chairs, Table, type Place } from './Furniture';
+import { Model } from './Model';
+import { buildBankerLamp } from './joinery';
 import { Bench } from './places/Bench';
 import { Odeon } from './places/Odeon';
 import { NewsStand } from './LivingSets';
@@ -250,6 +253,8 @@ function ElectionChart() {
     return <InstancedBoxes items={items} />;
 }
 
+const STUDY: Place[] = [{ at: [0, 0.2, -9.2] }, { at: [-13, 0.2, 3.5], turn: 1.9 }, { at: [13.5, 0.2, 2.5], turn: -1.7 }];
+
 function PresidentStudy() {
     const shelves = useMemo(() => {
         const items: Placement[] = [];
@@ -262,15 +267,9 @@ function PresidentStudy() {
         return items;
     }, []);
     const desk = useMemo(() => [
-        b(0, 3.4, -4, 15, 0.5, 6.4, '#4f3424'),
-        b(-5.6, 1.6, -4, 3.4, 3.2, 5.8, '#55392a'),
-        b(5.6, 1.6, -4, 3.4, 3.2, 5.8, '#55392a'),
-        b(0, 1.8, -6.9, 8, 2.8, 0.3, '#55392a'),
         b(-2, 3.72, -3.4, 2.4, 0.08, 1.7, '#ece2cc', [0, 0.2, 0]),
         b(1.4, 3.72, -3, 2.1, 0.08, 1.5, '#e4d7b8', [0, -0.1, 0]),
         b(4.8, 3.95, -5.4, 0.4, 0.6, 0.4, '#2b2a28'),
-        b(4.8, 4.9, -5.2, 0.12, 1.6, 0.12, '#8a7346'),
-        b(4.8, 5.6, -4.8, 1.6, 0.6, 1.1, '#3f6b4c'),
         b(0, 0.25, 2, 26, 0.1, 18, '#6e2f2b'),
         b(0, 0.27, 2, 22, 0.1, 14, '#8a4335'),
     ], []);
@@ -279,6 +278,9 @@ function PresidentStudy() {
             <RoomShell width={46} depth={30} height={24} floor="#5d4634" wall="#3f5a4c" trim="#4b3427" floorMap={groundNoise('#7a5f45', [6, 6])} />
             <Batch items={shelves} shadow />
             <Batch items={desk} shadow />
+            <Table at={[0, 0.2, -4]} long={13} deep={6.2} high={3.48} legs="drawers" wood="#4f3424" inset="#33473a" scale={4.5} />
+            <Chairs style="leather" cloth="#5a2a24" frame="#3a2418" scale={4.4} places={STUDY} />
+            <Model build={buildBankerLamp} position={[4.6, 3.7, -4.6]} rotation={[0, Math.PI, 0]} scale={5} roughness={0.35} metalness={0.2} grain="none" />
             <InstancedBoxes items={[b(0, 13, -14.9, 10, 14, 0.3, '#d8e1e6'), b(0, 13, -14.7, 0.3, 14, 0.2, '#e8dfc8'), b(0, 13, -14.7, 10, 0.3, 0.2, '#e8dfc8'),
                 b(-6.2, 12, -14.6, 2.4, 18, 0.6, '#6b2a26'), b(6.2, 12, -14.6, 2.4, 18, 0.6, '#6b2a26')]} glow={0.08} />
             <InstancedBoxes items={[b(-11, 13, -14.6, 6, 7.6, 0.4, '#8a6d3b'), b(-11, 13, -14.4, 5, 6.6, 0.1, '#56513f')]} />
@@ -304,9 +306,8 @@ function BriefingHut({ blast }: { blast: 'none' | 'shielded' | 'full' }) {
     }, []);
     const table = useMemo(() => {
         const items: Placement[] = [
-            b(0, 3.7, -2, 26, 0.6, 7.4, '#6e4b2e'),
-            b(-6.5, 1.75, -2, 4.4, 3.5, 5.6, '#5b3d25'),
-            b(6.5, 1.75, -2, 4.4, 3.5, 5.6, '#5b3d25'),
+            b(-6.5, 1.75, -2, 0.7, 3.5, 5.6, '#5b3d25'),
+            b(6.5, 1.75, -2, 0.7, 3.5, 5.6, '#5b3d25'),
             b(-4, 4.04, -2.4, 9, 0.06, 5.6, '#cdbf8e', [0, 0.04, 0]),
             b(5, 4.06, -1.8, 8, 0.06, 5, '#b8c298', [0, -0.06, 0]),
             b(0, 4.1, -1, 1.2, 0.05, 0.8, '#ece2cc'),
@@ -321,6 +322,7 @@ function BriefingHut({ blast }: { blast: 'none' | 'shielded' | 'full' }) {
             <RoomShell width={44} depth={32} height={21} floor="#8c7253" wall="#b0936c" ceiling="#9c8361" trim="#6c5539" floorMap={groundNoise('#a08463', [8, 6])} />
             <Batch items={planks} />
             <Batch items={table} shadow />
+            <Table at={[0, 0, -2]} long={26} deep={7.4} high={3.96} wood="#6e4b2e" scale={4.6} />
             {officers.map(([x, z, f], i) => (
                 <PeriodFigure key={i} at={[x, 0.2, z]} wardrobe="soldier" coat={i === 2 ? '#56594b' : '#62664f'} facing={f} scale={3}
                     pose={blast === 'none' ? (i === 2 ? 'lean' : 'stand') : i % 3 === 0 ? 'recoil' : 'stand'} />
