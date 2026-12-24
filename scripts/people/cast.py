@@ -297,6 +297,11 @@ CROWD.update({
     'skirt-woman': dict(avatar='Female_Adult_15', tint=.7, tinted=('torso', 'arm')),
     'cloche-woman': dict(avatar='Female_Adult_11', garment='greatcoat', shell=True, vest=.05, belt=True, hat='bowler', materials=dict(cloth='#d8d2c6', hat='#6a4a44', hat2='#2e2723', leather='#4a3a30')),
     'blouse-woman': dict(avatar='Female_Adult_02', tint=.35, tinted=('thigh',)),
+    # Bosnia and the armies of 1914
+    'fez-man': dict(avatar='Male_Adult_06', garment='waistcoat', shell=True, vest=.1, hat='fez', beard=dict(color='#2b211b', style='moustache'), dye={'torso+arm': ('#ddd5c4', dict(contrast=0)), 'thigh+calf': '#4c4a52', 'foot': '#3a2a1e'}, materials=dict(cloth='#d8d2c6', hat='#8c2a26', hat2='#1b1717')),
+    'fez-elder': dict(avatar='Male_Adult_03', garment='greatcoat', shell=True, vest=.08, belt=False, hat='fez', beard=dict(style='full', color='#8d857a', length=.012), dye={'torso': '#cbbfa6', 'thigh+calf': '#3d3a3c'}, materials=dict(cloth='#d8d2c6', hat='#8c2a26', hat2='#1b1717')),
+    'officer-1914': dict(avatar='Male_Adult_02', garment='tunic', shell=True, stand=True, belt=True, hat='peaked-cap', boots='#161412', buttons=[-.045, .045], dyed=('cloth', 'hat'), dye={'thigh+calf': '#c9c4b8'}, tint=1, tinted=('thigh', 'calf'), beard=dict(color='#5a4632', style='moustache'), materials=dict(cloth='#d8d2c6', hat='#d8d2c6', hat2='#8a2f2a', trim='#8a2f2a')),
+    'staff-1914': dict(avatar='Male_Adult_12', garment='tunic', shell=True, stand=True, belt=True, boots='#161412', buttons=[-.045, .045], epaulettes=True, dyed=('cloth',), dye={'thigh+calf': '#c9c4b8'}, tint=1, tinted=('thigh', 'calf'), beard=dict(color='#6b5c4a', style='moustache'), materials=dict(cloth='#d8d2c6', trim='#8a2f2a', gold='#c9a04f')),
     # children
     'boy': dict(avatar='Male_Child_01', hat='flatcap', dye={'torso+arm': ('#b9b0a0', dict(contrast=0)), 'thigh+calf': '#5b5348', 'foot': '#33271e'}, tint=.8, materials=dict(hat='#6a6054')),
     'girl': dict(avatar='Female_Child_01', garment='dress', flare=.14, hem=.3, folds=13, dye={'thigh+calf': '#d8d0c0', 'foot': '#33271e'}, materials=dict(cloth='#e8e2d6', sash='#a9543f')),

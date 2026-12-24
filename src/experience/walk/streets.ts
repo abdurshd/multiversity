@@ -54,8 +54,8 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
     springfield: street('frock-coat', '#493e37', '#c1a577', [0, 18], [-16, 15, -54, 51], {
         home: [-16, -5], telegraph: [13, -9], capitol: [0, -54], train: [15, 51], decide: [8, 2],
     }),
-    'sarajevo-1914': street('homburg', '#544a3b', '#d2bc9e', [-14, -27], [-31, 5, -29, -2], {
-        bridge: [-14, -29], deli: [-29, -19], car: [-8, -16], flags: [4, -19], reformer: [-16, -18],
+    'sarajevo-1914': street('homburg', '#544a3b', '#d2bc9e', [-22.5, -24.4], [-31, 5, -29, -2], {
+        bridge: [-12.6, -28.4], deli: [-29, -19], car: [-8, -16], flags: [4, -19], reformer: [-16, -18],
     }, [[-10, -16, 3]]),
     'london-1940': street('homburg', '#364459', '#9c896a', [16, 22], [-20, 51, -14, 26], {
         commons: [-3, -14], 'big-ben': [49, -13], balloons: [32, -6], czechs: [-12, -8], churchill: [4, -4],

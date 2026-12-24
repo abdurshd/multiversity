@@ -237,10 +237,10 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'sarajevo-1914',
             next: 'explore-sarajevo',
             shots: [
-                { path: [[8, 11.6, -55], [5, 9.5, -46]], lookPath: [[-14, 4.32, -19]], fov: 54, duration: 8 },
-                { path: [[8, 11, -36], [1, 9, -32]], lookPath: [[-14, 3, -17]], fov: 52, duration: 8 },
-                { path: [[0, 8, -30], [-2, 7, -28]], lookPath: [[-14, 3, -16]], fov: 54, duration: 7 },
-                { path: [[-8, 7, -34], [-14, 6, -31]], lookPath: [[-23, 3.6, -15]], fov: 53, duration: 7 },
+                { path: [[16, 15, -62], [6, 10.5, -50]], lookPath: [[-15, 7.6, -14], [-15, 5.4, -14]], fov: 52, duration: 8 },
+                { path: [[-3.4, 5.6, -31], [-6.4, 5.2, -28.6]], lookPath: [[-14.6, 3.8, -14]], fov: 48, duration: 8 },
+                { path: [[-10.9, 6.4, 3], [-11.3, 5.2, -3]], lookPath: [[-14.4, 3, -18]], fov: 50, duration: 7 },
+                { path: [[-13.4, 4.6, -29.6], [-16.4, 4, -27.6]], lookPath: [[-23.4, 3.3, -15.4]], fov: 50, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Sarajevo, Sunday 28 June 1914. Archduke Franz Ferdinand, heir to the throne of Austria-Hungary, is visiting the capital of Bosnia with his wife Sophie.', hold: 4 },
@@ -349,9 +349,9 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'sarajevo-1914',
             next: 'ending',
             shots: [
-                { path: [[-0.5, 8.7, -27], [-1.5, 8.6, 13]], lookPath: [[-14, 3.2, -17], [-14, 3.3, 23]], fov: 55, duration: 8 },
-                { path: [[-3.5, 13, -17], [-7, 16, -27]], lookPath: [[-14, 4, -2], [-14, 5, -3]], fov: 56, duration: 7 },
-                { path: [[6, 22, -40], [10, 24, -45]], lookPath: [[-15, 6, -14]], fov: 55, duration: 7 },
+                { path: [[-11.4, 5.4, -32.5], [-11.6, 5, 7.5]], lookPath: [[-14, 3.4, -12], [-14.2, 3.9, 34]], fov: 52, duration: 8 },
+                { path: [[-10.4, 8.6, 46], [-11.4, 7.4, 41]], lookPath: [[-15, 3.4, 14], [-14.6, 3.2, 14]], fov: 50, duration: 7 },
+                { path: [[-11, 4.2, 27.4], [-11.6, 4, 26.4]], lookPath: [[-14.5, 2.9, 20.8]], fov: 42, duration: 7 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The engine roars and the car lurches forward up Franz Joseph Street. Princip draws his pistol, but the target is already twenty metres away and moving. He does not fire.', hold: 4 },

@@ -10,7 +10,7 @@ import { DispatchTable, PeriodFigure } from './people';
 import { Quarter, type Plot } from '../../look/Quarter';
 import { Column } from '../../people/Column';
 import { Model } from '../Model';
-import { Motorcar } from './sarajevo';
+import { buildTaxi } from './motors';
 import { buildTower } from './tower';
 import { Batch, Box, Grove, Surface, type Placement } from './scenery';
 
@@ -166,7 +166,7 @@ function Convoy() {
             <group ref={convoy}>
                 {[0, 1, 2].map((i) => (
                     <group key={i} position={[-20 - i * 7.4, 0.1, roadZ(-20 - i * 7.4)]}>
-                        <Motorcar at={[0, 0, 0]} taxi scale={i === 0 ? 1.17 : 1} />
+                        <Model build={buildTaxi} scale={1.6} />
                     </group>
                 ))}
             </group>

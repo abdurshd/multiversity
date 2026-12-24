@@ -24,6 +24,8 @@ export interface House {
     flat?: boolean;
     /** A plain tiled roof with its ridge along the street, in place of the broken slate one. */
     pitched?: boolean;
+    /** The base course, where it should not be a darker shade of the wall. */
+    plinth?: string;
     seed?: number;
 }
 
@@ -49,7 +51,7 @@ function house(h: House, metre: number, id: number) {
     const box = (size: Triple, at: Triple, colour: string, turn?: Triple) => stone.push(piece(new BoxGeometry(...size), colour, at, turn));
     const high = GROUND + floors * STOREY, front = deep / 2;
     box([wide, high, deep], [0, high / 2, 0], wall);
-    box([wide + .08, .7, deep + .1], [0, .35, 0], shade(wall, -.13));
+    box([wide + .08, .7, deep + .1], [0, .35, 0], h.plinth ?? shade(wall, -.13));
     box([wide + .3, .3, deep + .3], [0, GROUND - .1, 0], trim);
     // cornice in three steps with a row of blocks under it
     box([wide + .24, .22, deep + .24], [0, high - .42, 0], trim);
@@ -200,13 +202,13 @@ export function buildHouses(list: House[], metre: number) {
     return { stone: join(built.map(b => b.stone)), glass };
 }
 
-/** Glass with a furnished room drawn behind every pane, some with a lamp on. */
-export function windowGlass(lit: number) {
+/** Glass with a furnished room drawn behind every pane, some with a lamp on. `day` adds lace curtains and the bright sky mirrored in the panes. */
+export function windowGlass(lit: number, day = 0) {
     const material = new MeshStandardMaterial({ color: '#0b0f13', roughness: .06, metalness: 0, envMapIntensity: 1.25 });
     material.userData.grain = 'none';
-    const share = { value: lit };
+    const share = { value: lit }, sunny = { value: day };
     material.onBeforeCompile = shader => {
-        shader.uniforms.roomsLit = share;
+        shader.uniforms.roomsLit = share; shader.uniforms.roomsDay = sunny;
         shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 paneAt; varying vec4 vPane; varying vec3 vInto;')
             .replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
                 vPane = paneAt;
@@ -214,7 +216,7 @@ export function windowGlass(lit: number) {
                 vec3 paneRay = (modelMatrix * vec4(position, 1.)).xyz - cameraPosition;
                 vInto = vec3(dot(paneRay, paneT), paneRay.y, -dot(paneRay, paneN));`);
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', /* glsl */ `#include <common>
-            uniform float roomsLit;
+            uniform float roomsLit, roomsDay;
             varying vec4 vPane; varying vec3 vInto;
             float roomHash(float n) { return fract(sin(n * 91.345) * 47453.5453); }`)
             .replace('#include <emissivemap_fragment>', /* glsl */ `#include <emissivemap_fragment>
@@ -244,6 +246,11 @@ export function windowGlass(lit: number) {
                 float blind = step(vPane.y, 1.) * step(1. - fract(c * 7.) * .45, vPane.y) * step(.55, a);
                 vec3 cloth = mix(vec3(.75, .7, .6), vec3(.6, .32, .26), step(.7, b)) * (.72 + .28 * sin(vPane.x * 90.));
                 room = mix(room, cloth * (.09 + lamp * .5), max(drape, blind) * step(-.5, vPane.z));
+                if (roomsDay > 0. && vPane.z > -.5) {
+                    float lace = step(.25, fract(a * 5.3 + c)) * smoothstep(.98, .9, vPane.y) * (.62 + .38 * smoothstep(.1, .3, abs(vPane.x - .5)));
+                    room = mix(room * 1.6, vec3(.74, .72, .66) * (.26 + .07 * sin(vPane.x * 62.) + .05 * sin(vPane.x * 141.)), lace * roomsDay);
+                    room += vec3(.3, .4, .52) * roomsDay * (.1 + .26 * vPane.y * smoothstep(-.35, .5, vPane.x - .5 + (vPane.y - .5) * .6 + (b - .5) * .8));
+                }
                 totalEmissiveRadiance += room;
             }`);
     };

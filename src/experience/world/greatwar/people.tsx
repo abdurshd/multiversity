@@ -5,20 +5,22 @@ import { usePeriod } from '../../people/casting';
 import { Extra, Notable } from '../../people/Figures';
 import type { Vec3 } from '../../types';
 
-type Wardrobe = 'civilian' | 'driver' | 'archduke' | 'sophie' | 'kaiser' | 'diplomat' | 'soldier';
+type Wardrobe = 'civilian' | 'driver' | 'officer' | 'archduke' | 'sophie' | 'kaiser' | 'diplomat' | 'soldier';
 type Pose = 'stand' | 'seated' | 'reach' | 'recoil' | 'lean';
 
 const motions: Record<Pose, ClipName> = { stand: 'wait', seated: 'sit', reach: 'present', recoil: 'argue', lean: 'think' };
 const INDOORS: Partial<Record<Wardrobe, string[]>> = { civilian: ['suit-man', 'suit-elder', 'suit-broad'], diplomat: ['victorian-gent', 'suit-elder', 'suit-broad'], driver: ['worker', 'worker', 'worker'] };
-const kinds = { civilian: 'coat-man', driver: 'coat-man', sophie: 'victorian-woman', diplomat: 'victorian-man', soldier: 'soldier-1914' };
+const kinds = { civilian: 'coat-man', driver: 'coat-man', officer: 'officer-1914', sophie: 'victorian-woman', diplomat: 'victorian-man', soldier: 'soldier-1914' };
 
-export function PeriodFigure({ at, wardrobe = 'civilian', coat = '#54504b', facing = 0, scale = 1, pose = 'stand' }: {
+export function PeriodFigure({ at, wardrobe = 'civilian', coat = '#54504b', facing = 0, scale = 1, pose = 'stand', kind: chosen }: {
     at: Vec3;
     wardrobe?: Wardrobe;
     coat?: string;
     facing?: number;
     scale?: number;
     pose?: Pose;
+    /** A figure from the crowd wardrobe, in place of the one the wardrobe would pick. */
+    kind?: string;
 }) {
     const period = usePeriod();
     const metre = 1.07 * scale;
@@ -27,7 +29,7 @@ export function PeriodFigure({ at, wardrobe = 'civilian', coat = '#54504b', faci
     if (wardrobe === 'archduke' || wardrobe === 'kaiser') {
         return <Notable model={wardrobe === 'kaiser' ? 'kaiser' : 'franz-ferdinand'} at={at} facing={facing} metre={metre} clip={clip} talking={pose === 'reach'} />;
     }
-    const kind = wardrobe === 'soldier' && period === 'interwar' ? 'police' : seated && INDOORS[wardrobe]?.[Math.abs(Math.round(at[0] * 3 + at[2])) % 3] || kinds[wardrobe];
+    const kind = chosen ?? (wardrobe === 'soldier' && period === 'interwar' ? 'police' : seated && INDOORS[wardrobe]?.[Math.abs(Math.round(at[0] * 3 + at[2])) % 3] || kinds[wardrobe]);
     return <Extra kind={kind} at={at} facing={facing} metre={metre} clip={clip} tint={wardrobe === 'sophie' ? '#e3d2c0' : coat} />;
 }
 

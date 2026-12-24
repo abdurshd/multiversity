@@ -322,6 +322,11 @@ def headwear(kind, body):
         def badge(ang, x, y, z, rad, h):
             return x * .16, -np.abs(y) * 0 - body.skull[1] * 1.12 + np.cos(ang) * 0 + 0 * z - .004 * (rad < .5), z + np.cos(ang) * .013 * rad
         P.append(lathe(body, 'gold', [(1.0, .072), (.01, .072)], seg=14, shape=badge))
+    elif kind == 'fez':
+        P.append(lathe(body, 'hat', [(1.06, .056), (1.04, .1), (.93, .17), (.87, .184), (.5, .187), (.01, .187)]))
+        P.append(lathe(body, 'hat2', [(.09, .186), (.1, .194), (.01, .197)], seg=12))
+        hang = lambda ang, x, y, z, rad, h: (x * .1 + body.skull[0] * .93, y * .1 + body.skull[1] * .2, z)
+        P.append(lathe(body, 'hat2', [(.3, .19), (.42, .16), (.6, .1), (.5, .075), (.01, .074)], seg=10, shape=hang))
     elif kind == 'papakha':
         P.append(lathe(body, 'fur', [(1.08, .035), (1.2, .045), (1.24, .1), (1.2, .165), (1.05, .185), (.5, .178), (.01, .175)]))
     elif kind == 'flatcap':

@@ -8,7 +8,8 @@ import type { House } from '../houseKit';
 import { Houses } from '../Houses';
 import { Batch, Box, Grove, Surface, type Placement } from './scenery';
 import { DispatchTable, PeriodFigure } from './people';
-import { Motorcar } from './sarajevo';
+import { Model } from '../Model';
+import { buildBlackTourer } from './motors';
 
 
 /** Blocks of flats and ministries along the avenue. */
@@ -128,7 +129,7 @@ export function BerlinSet() {
             {council && (
                 <>
                     <DispatchTable at={[0.9, 0, -57]} papers={4} />
-                    <Motorcar at={[-7, 0.1, -42]} angle={0.12} scale={1.04} taxi />
+                    <Model build={buildBlackTourer} position={[-7, 0.1, -42]} rotation={[0, 0.12, 0]} scale={1.8} />
                     <PeriodFigure at={[-0.9, 0.1, -58.25]} wardrobe="kaiser" coat="#596049" scale={1.68} pose="reach" facing={0.24} />
                     <PeriodFigure at={[2.3, 0.1, -55.4]} wardrobe="diplomat" coat="#514841" scale={1.59} pose="lean" facing={-2.4} />
                     <PeriodFigure at={[-4.7, 0.1, -52.5]} coat="#795f4c" scale={1.25} facing={0.86} />
