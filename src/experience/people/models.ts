@@ -10,7 +10,8 @@ import { loadMotions, type ClipName, type Motions, type MotionSet } from './clip
 /** Women's models move with the female clips. Everything else uses the male set, which also has the drill. */
 const WOMEN = new Set(['marie-antoinette', 'linmei', 'chen', 'rossi', 'whitman', 'maya', 'rosa', 'ada', 'steward', 'tanaka', 'aura', 'envoy', 'captain', 'isaac-family', 'local-covid-hospital', 'witness-london-1940', 'witness-southwick-1944', 'witness-reykjavik-1986',
     'c-timurid-woman', 'c-colonial-woman', 'c-victorian-woman', 'c-coat-woman', 'c-headscarf-woman', 'c-hanbok-woman', 'c-suit-woman', 'c-nurse', 'c-doctor-woman', 'c-future-woman',
-    'c-modern-woman-1', 'c-modern-woman-2', 'c-modern-woman-3', 'c-modern-woman-4', 'c-modern-woman-5']);
+    'c-modern-woman-1', 'c-modern-woman-2', 'c-modern-woman-3', 'c-modern-woman-4', 'c-modern-woman-5', 'c-modern-woman-6', 'c-modern-woman-7', 'c-modern-girl', 'c-girl',
+    'c-colonial-woman-2', 'c-colonial-woman-3', 'c-victorian-woman-2', 'c-victorian-woman-3', 'c-tailored-woman', 'c-skirt-woman', 'c-cloche-woman', 'c-blouse-woman']);
 
 const BEASTS: Record<string, MotionSet> = {
     'c-horse': 'horse', 'c-horse-light': 'horse', 'c-horse-dark': 'horse', 'c-horse-grey': 'horse', 'c-draught': 'horse',
@@ -155,8 +156,8 @@ export interface Bake {
     texture: DataTexture;
     /** First row, frame count, frames per second (negative when it plays once). */
     clips: Partial<Record<ClipName, [number, number, number]>>;
-    near: BufferGeometry;
-    far: BufferGeometry;
+    /** From the finest shape to the simplest. */
+    levels: [fine: BufferGeometry, near: BufferGeometry, far: BufferGeometry];
     material: MeshStandardMaterial;
 }
 
@@ -171,7 +172,8 @@ export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
     const levels: SkinnedMesh[] = [];
     figure.scene.traverse(node => { if (node instanceof SkinnedMesh) levels.push(node); });
     levels.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
-    const near = levels[0], far = levels[1] ?? near;
+    // animals carry two shapes, people three
+    const near = levels[0], far = levels[levels.length - 1], middle = levels.length > 2 ? levels[1] : near;
     const bones = near.skeleton.bones, inverses = near.skeleton.boneInverses;
     const rest = bones.map(b => [b.position.clone(), b.quaternion.clone()] as const);
     const rows = wanted.reduce((n, name) => n + figure.motions[name]!.frames, 0);
@@ -206,7 +208,7 @@ export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
     const texture = new DataTexture(data, width, rows, RGBAFormat, FloatType);
     texture.minFilter = texture.magFilter = NearestFilter;
     texture.needsUpdate = true;
-    const bake = { texture, clips, near: near.geometry, far: far.geometry, material: near.material as MeshStandardMaterial };
+    const bake = { texture, clips, levels: [near.geometry, middle.geometry, far.geometry] as Bake['levels'], material: near.material as MeshStandardMaterial };
     bakes.set(key, bake);
     return bake;
 }

@@ -30,6 +30,7 @@ export function Quay({ quiet }: { quiet: boolean }) {
                     height={3.24}
                     floor={0.154}
                     dress="coat"
+                    calm
                     lanes={[
                         [6, -28, 1.57, 52, 16],
                         [-65, -28, 1.57, 38, 12],

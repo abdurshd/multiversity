@@ -7,6 +7,7 @@ import {
 import { softSprite } from '../world/textures';
 import { bakeFigure, useFigures, type Bake, type Figure } from './models';
 import type { ClipName } from './clips';
+import { useTier, type Tier } from '../look/tier';
 
 export interface Member {
     /** Model name without the leading "c-". */
@@ -63,18 +64,45 @@ const HEAD = /* glsl */`
     }
 `;
 
+/** Folds and a woollen grain for the sewn-on garments, which have no picture of their own. */
+const WEAVE = /* glsl */`
+    varying vec3 vCrowdTint;
+    varying vec4 vCloth;
+    float clothHash(vec3 p) { p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+    float clothNoise(vec3 p) {
+        vec3 i = floor(p), f = fract(p);
+        f = f * f * (3. - 2. * f);
+        return mix(mix(mix(clothHash(i), clothHash(i + vec3(1, 0, 0)), f.x), mix(clothHash(i + vec3(0, 1, 0)), clothHash(i + vec3(1, 1, 0)), f.x), f.y),
+            mix(mix(clothHash(i + vec3(0, 0, 1)), clothHash(i + vec3(1, 0, 1)), f.x), mix(clothHash(i + vec3(0, 1, 1)), clothHash(i + vec3(1, 1, 1)), f.x), f.y), f.z) - .5;
+    }
+    float clothHeight(vec3 p) {
+        float folds = clothNoise(p * 9. + clothNoise(p * 5.) * 2.) * 1.2 + clothNoise(p * 21.) * .5;
+        return folds + clothNoise(p * 240.) * .5 * (1. - smoothstep(.0008, .003, length(fwidth(vCloth.xyz))));
+    }
+    vec3 clothNormal(vec3 n, float h) {
+        vec3 at = -vViewPosition, dx = dFdx(at), dy = dFdy(at);
+        vec3 r1 = cross(dy, n), r2 = cross(n, dx);
+        float det = dot(dx, r1);
+        // sampled one pixel along, because differences inside a block of four pixels would show as squares
+        vec2 slope = vec2(clothHeight(vCloth.xyz + dFdx(vCloth.xyz)) - h, clothHeight(vCloth.xyz + dFdy(vCloth.xyz)) - h) * .02;
+        vec3 grad = sign(det) * (slope.x * r1 + slope.y * r2);
+        return normalize(abs(det) * n - grad);
+    }
+`;
+
 const clock = { value: 0 };
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boolean) {
     shader.uniforms.crowdBones = { value: bake.texture };
     shader.uniforms.crowdClock = clock;
-    let vertex = shader.vertexShader.replace('#include <common>', `#include <common>\n${HEAD}\n${lit ? 'attribute vec2 uv1; attribute vec3 crowdTint; varying vec3 vCrowdTint;' : ''}`);
+    let vertex = shader.vertexShader.replace('#include <common>', `#include <common>\n${HEAD}\n${lit ? 'attribute vec2 uv1; attribute vec3 crowdTint; varying vec3 vCrowdTint; varying vec4 vCloth;' : ''}`);
     if (lit) {
         vertex = vertex.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat4 crowdM = crowdSkin(); objectNormal = mat3(crowdM) * objectNormal;')
-            .replace('#include <begin_vertex>', 'vec3 transformed = (crowdM * vec4(position, 1.)).xyz; vCrowdTint = mix(vec3(1.), crowdTint, uv1.x);');
-        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCrowdTint;')
-            .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= vCrowdTint;');
+            .replace('#include <begin_vertex>', 'vec3 transformed = (crowdM * vec4(position, 1.)).xyz; vCrowdTint = mix(vec3(1.), crowdTint, uv1.x); vCloth = vec4(position, step(.9, uv1.x));');
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n${WEAVE}`)
+            .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= vCrowdTint; float crowdFold = vCloth.w > .5 ? clothHeight(vCloth.xyz) : 0.; diffuseColor.rgb *= 1. + crowdFold * .13;')
+            .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n if (vCloth.w > .5) normal = clothNormal(normal, crowdFold);');
     } else {
         vertex = vertex.replace('#include <begin_vertex>', 'vec3 transformed = (crowdSkin() * vec4(position, 1.)).xyz;');
     }
@@ -107,9 +135,12 @@ function build(bake: Bake, geometry: BufferGeometry, count: number) {
 interface Squad {
     bake: Bake;
     ids: number[];
-    near: ReturnType<typeof build>;
-    far: ReturnType<typeof build>;
+    /** Finest shape first, as in the bake. */
+    parts: ReturnType<typeof build>[];
 }
+
+/** Metres from the eye within which a person gets the finest shape. */
+const FINE: Record<Tier, number> = { low: 0, high: 7, ultra: 16 };
 
 const at = new Vector3();
 const eye = new Vector3();
@@ -126,7 +157,7 @@ function lives(members: Member[]): Live[] {
     }));
 }
 
-/** People drawn by the hundred: skinned on the graphics card, in one or two draw calls for each kind. */
+/** People drawn by the hundred: skinned on the graphics card, in at most three draw calls for each kind. */
 export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, shadow = true, live: shared }: {
     members: Member[];
     /** Scene units in one metre. */
@@ -143,6 +174,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
     const text = JSON.stringify(given);
     const members = useMemo(() => JSON.parse(text) as Member[], [text]);
     const frozen = useMemo(still, []);
+    const fine = FINE[useTier(s => s.tier)];
     const kinds = useMemo(() => [...new Set(members.map(m => `c-${m.kind}`))].sort(), [members]);
     const figures = useFigures(kinds);
     const state = useMemo(() => lives(members), [members]);
@@ -157,11 +189,11 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
             const ids = members.flatMap((m, i) => `c-${m.kind}` === kind ? [i] : []);
             const names = [...ids.map(i => members[i].clip ?? 'idle'), ...(extra ? extra.split(',') as ClipName[] : [])];
             const bake = bakeFigure(figure, names);
-            return [{ bake, ids, near: build(bake, bake.near, ids.length), far: build(bake, bake.far, ids.length) }];
+            return [{ bake, ids, parts: bake.levels.map(shape => build(bake, shape, ids.length)) }];
         });
     }, [figures, kinds, members, extra]);
     useEffect(() => () => {
-        for (const s of squads) for (const part of [s.near, s.far]) {
+        for (const s of squads) for (const part of s.parts) {
             part.mesh.geometry.dispose();
             (part.mesh.material as MeshStandardMaterial).dispose();
             part.mesh.customDepthMaterial?.dispose();
@@ -179,28 +211,29 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
     }, [members.length]);
     useEffect(() => () => { feet.geometry.dispose(); (feet.material as MeshBasicMaterial).dispose(); feet.dispose(); }, [feet]);
     const tick = useRef(0);
-    useEffect(() => { tick.current = 0; }, [squads, shadow, detail]);
+    useEffect(() => { tick.current = 0; }, [squads, shadow, detail, fine]);
 
     useFrame(({ camera, clock: c }, delta) => {
         const now = frozen ? 0 : c.elapsedTime;
         clock.value = now;
         drive?.(state, now, frozen ? 0 : delta);
-        // standing crowds only need sorting into near and far now and then
+        // standing crowds only need sorting by distance now and then
         if (!drive && tick.current++ % 20) return;
         let steps = 0;
-        for (const { bake, ids, near, far } of squads) {
-            const parent = near.mesh.parent;
+        for (const { bake, ids, parts } of squads) {
+            const parent = parts[0].mesh.parent;
             if (!parent) continue;
-            let n = 0, f = 0;
+            const count = [0, 0, 0];
             world.copy(parent.matrixWorld).invert();
             eye.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(world);
             for (const i of ids) {
                 const l = state[i];
                 if (l.hidden) continue;
                 at.set(l.x, l.y, l.z);
-                const close = at.distanceTo(eye) < detail * metre;
-                const part = close ? near : far;
-                const slot = close ? n++ : f++;
+                const away = at.distanceTo(eye) / metre;
+                const level = away < Math.min(fine, detail) ? 0 : away < detail ? 1 : 2;
+                const part = parts[level];
+                const slot = count[level]++;
                 turn.setFromEuler(angles.set(l.pitch, l.facing, 0));
                 matrix.compose(at, turn, scale.setScalar(l.size * metre));
                 part.mesh.setMatrixAt(slot, matrix);
@@ -213,9 +246,9 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
                 part.time.setXYZ(slot, l.since, l.rate, 0);
                 part.tint.setXYZ(slot, l.tint.r, l.tint.g, l.tint.b);
             }
-            for (const [part, count] of [[near, n], [far, f]] as const) {
-                part.mesh.count = count;
-                part.mesh.visible = count > 0;
+            for (const [level, part] of parts.entries()) {
+                part.mesh.count = count[level];
+                part.mesh.visible = count[level] > 0;
                 part.mesh.castShadow = shadow;
                 part.mesh.instanceMatrix.needsUpdate = part.clip.needsUpdate = part.time.needsUpdate = part.tint.needsUpdate = true;
             }
@@ -224,5 +257,5 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
         feet.instanceMatrix.needsUpdate = true;
     });
 
-    return <group><primitive object={feet} />{squads.map(s => <group key={s.near.mesh.uuid}><primitive object={s.near.mesh} /><primitive object={s.far.mesh} /></group>)}</group>;
+    return <group><primitive object={feet} />{squads.map(s => <group key={s.parts[0].mesh.uuid}>{s.parts.map(part => <primitive key={part.mesh.uuid} object={part.mesh} />)}</group>)}</group>;
 }

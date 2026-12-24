@@ -6,6 +6,7 @@ For every entry in cast.py it loads the rigged avatar, repaints and re-dresses i
 (garments.py), blends the chapter portrait onto the head where there is one, and writes a GLB.
 Needs: pip install bpy numpy pillow opencv-python-headless
 """
+import functools
 import json
 import math
 import os
@@ -93,6 +94,8 @@ class Person:
             if o.type == 'EMPTY':
                 bpy.data.objects.remove(o)
         self.arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
+        for b in self.arm.data.bones:  # the children's skeleton goes by another number
+            b.name = b.name.replace('Bip02', 'Bip01')
         meshes = sorted((o for o in bpy.data.objects if o.type == 'MESH'), key=lambda o: -len(o.data.polygons))
         self.obj = meshes[0]
         for o in meshes[1:]:
@@ -107,6 +110,8 @@ class Person:
         self.co = co @ self.mw[:3, :3].T + self.mw[:3, 3]
         nrm = np.array([v.normal for v in me.vertices]) @ self.mw[:3, :3].T
         self.nrm = nrm / np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
+        for g in self.obj.vertex_groups:
+            g.name = g.name.replace('Bip02', 'Bip01')
         names = {g.index: g.name for g in self.obj.vertex_groups}
         self.weights = [{names[g.group]: g.weight for g in v.groups if g.weight > .01} for v in me.vertices]
         self.dom = [max(w, key=w.get) if w else 'Bip01 Pelvis' for w in self.weights]
@@ -216,10 +221,47 @@ class Person:
             return 'torso'
         return 'head'
 
+    def texel(self, i):
+        u, v = self.fuv[i].mean(0) % 1.0000001
+        n = self.size - 1
+        return self.lab[int((1 - v) * n), int(u * n)]
+
+    @functools.cached_property
+    def dominant(self):
+        out = []
+        for f in self.faces:
+            d = [self.dom[v] for v in f]
+            out.append(max(set(d), key=d.count))
+        return out
+
+    def cloth(self, i, waist=False):
+        """The region a garment belongs to: a cuff hangs over the hand, a trouser leg over the shoe."""
+        r = self.region(i)
+        if r == 'foot' and self.co[list(self.faces[i])][:, 2].mean() > .085 * self.co[:, 2].max() / 1.8:
+            return 'calf'
+        if r == 'hand' and self.part(i) == 'body':
+            if not hasattr(self, 'palm'):  # what the fingers look like tells skin or glove from sleeve
+                self.lab = cv2.cvtColor(self.tex['body', 'color'], cv2.COLOR_RGB2LAB).astype(np.float32)
+                self.palm = np.median([self.texel(k) for k, d in enumerate(self.dominant) if 'Finger' in d and self.part(k) == 'body'], axis=0)
+            if np.abs(self.texel(i) - self.palm).max() > 34 and 'Finger' not in self.dominant[i]:
+                return 'arm'
+        if waist and r == 'thigh' and self.part(i) == 'body' and self.co[list(self.faces[i])][:, 2].mean() > self.joints['Bip01 Pelvis'][2] - .16:
+            # a shirt or jacket hangs below the waist: whichever cloth it looks like decides
+            if not hasattr(self, 'cloths'):
+                self.lab = cv2.cvtColor(self.tex['body', 'color'], cv2.COLOR_RGB2LAB).astype(np.float32)
+                low, high = self.joints['Bip01 Pelvis'][2], self.joints['Bip01 Spine2'][2]
+                inside = lambda k: self.part(k) == 'body' and low < self.co[self.faces[k][0]][2] < high
+                self.cloths = [np.median([self.texel(k) for k in range(len(self.faces)) if test(k)], axis=0) for test in (
+                    lambda k: self.region(k) == 'torso' and inside(k), lambda k: 'Thigh' in self.dominant[k] and self.part(k) == 'body' and self.co[self.faces[k][0]][2] < low - .2)]
+            top, legs = (np.abs(self.texel(i) - c).sum() for c in self.cloths)
+            if top < legs * .6:
+                return 'torso'
+        return r
+
     def mask(self, regions, part='body', test=None):
         m = np.zeros((self.size, self.size), np.uint8)
         for i, uv in enumerate(self.fuv):
-            if self.part(i) == part and self.region(i) in regions and (test is None or test(self.co[list(self.faces[i])].mean(0))):
+            if self.part(i) == part and self.cloth(i) in regions and (test is None or test(self.co[list(self.faces[i])].mean(0))):
                 p = np.round(np.stack([uv[:, 0] % 1.0000001, 1 - uv[:, 1] % 1.0000001], 1) * self.size * 8).astype(np.int32)
                 cv2.fillPoly(m, [p], 255, shift=3)
         return cv2.dilate(m, np.ones((5, 5), np.uint8)) > 0
@@ -651,18 +693,22 @@ class Person:
                    'wood': '#5a3a24', 'linen': '#ece5d6', 'strap': '#e6dfd0', 'pack': '#4a3b2c', 'pack2': '#6a6353', 'plume': '#e9e2d4'}
         return self.spec.get('materials', {}).get(name, default.get(name, '#8a8378'))
 
-    def crowd(self, path, levels=(3000, 950)):
-        """One mesh, one material, two levels of detail: for people drawn by the hundred.
+    def crowd(self, path, levels=(9000, 3000, 950)):
+        """One mesh, one material, three levels of detail: for people drawn by the hundred.
         Colours of the clothes sit in the vertices, and the second UV says how far a figure's own tint may recolour them."""
         s = self.spec
-        half = 512
+        half, fine = 768, 512
         atlas = np.full((half * 2, half * 2, 4), 255, np.uint8)
+        relief = np.full((fine * 2, fine * 2, 3), (128, 128, 255), np.uint8)
         place = {'body': (0, 0), 'head': (1, 0), 'opacity': (0, 1)}
         for part, (cx, cy) in place.items():
             if (part, 'color') in self.tex:
                 t = np.asarray(Image.fromarray(self.tex[part, 'color']).resize((half, half), Image.LANCZOS))
                 atlas[cy * half:(cy + 1) * half, cx * half:(cx + 1) * half, :t.shape[2]] = t
+            if part != 'opacity' and (part, 'normal') in self.tex:
+                relief[cy * fine:(cy + 1) * fine, cx * fine:(cx + 1) * fine] = np.asarray(Image.fromarray(self.tex[part, 'normal']).resize((fine, fine), Image.LANCZOS))
         Image.fromarray(atlas).save(os.path.join(TMP, 'crowd.png'))
+        Image.fromarray(relief).save(os.path.join(TMP, 'crowd_n.png'))
         verts, faces, uvs, tints, colors, weights, used = [], [], [], [], [], [], {}
         soft = float(s.get('tint', 0))
         for i, f in enumerate(self.faces):
@@ -681,7 +727,7 @@ class Person:
             uv = np.clip(self.fuv[i] % 1.0000001, .002, .998) * .5
             uvs.append(uv + np.array([cx * .5, .5 - cy * .5]))
             colors += [(1, 1, 1, 1)] * len(f)
-            tints += [soft if part == 'body' and self.region(i) in s.get('tinted', ('torso', 'arm')) else 0] * len(f)
+            tints += [soft if part == 'body' and self.cloth(i, True) in s.get('tinted', ('torso', 'arm')) else 0] * len(f)
         for p in self.pieces:
             o = len(verts)
             verts += p.v
@@ -702,6 +748,12 @@ class Person:
         bsdf = nt.nodes.get('Principled BSDF')
         nt.links.new(tx.outputs['Color'], bsdf.inputs['Base Color'])
         nt.links.new(tx.outputs['Alpha'], bsdf.inputs['Alpha'])
+        tn = nt.nodes.new('ShaderNodeTexImage')
+        tn.image = bpy.data.images.load(os.path.join(TMP, 'crowd_n.png'), check_existing=False)
+        tn.image.colorspace_settings.name = 'Non-Color'
+        bump = nt.nodes.new('ShaderNodeNormalMap')
+        nt.links.new(tn.outputs['Color'], bump.inputs['Color'])
+        nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
         bsdf.inputs['Roughness'].default_value = .82
         mat.use_backface_culling = False
         me.materials.append(mat)
@@ -730,6 +782,7 @@ class Person:
             bpy.ops.object.select_all(action='DESELECT')
             obj.select_set(True)
             bpy.ops.object.modifier_apply(modifier='Decimate')
+            obj.data.validate()
             m = obj.modifiers.new('Armature', 'ARMATURE')
             m.object = self.arm
         bpy.data.objects.remove(base)
@@ -946,7 +999,8 @@ def dress(p):
         if s.get('shell', True):
             p.shell('cloth', ('torso', 'arm', 'thigh'), .008, lambda c: np.minimum(cuff(c), c[:, 2] - top + .05), relax=5, sleeve=s.get('sleeve', .01), folds=.0015)
             p.hide(('torso', 'arm'))
-        p.pieces += G.skirt(p.body, 'cloth', top + .03, foot + s.get('hem', .02), s.get('flare', .16), .016, folds, .02, hem=(.04, 'trim') if colour.get('trim') else None)
+        gown = G.skirt(p.body, 'cloth', top + .03, foot + s.get('hem', .02), s.get('flare', .16), .016, folds, .02, hem=(.04, 'trim') if colour.get('trim') else None)
+        p.pieces += gown
         p.pieces.append(G.ring(p.body, 'sash', top + .015, .045, .02, bulge=.004))
         p.hide(('thigh', 'calf') if s.get('hem', .02) < .14 else ('thigh',))
         if s.get('stand'):
@@ -989,13 +1043,14 @@ def dress(p):
         if s.get('buttons'):
             p.buttons('gold', s['buttons'], s.get('rows', 5), offset=.018 if s.get('shell') else .006)
     if s.get('apron'):
-        wide = g == 'dress'
-        ap = G.skirt(p.body, 'cloth2', top + .02, knee - (.18 if wide else .02), s.get('flare', .16) * .72 if wide else .03, .026, folds, .012 if wide else .005, gap=2.05)
-        cy = p.body.radius(top)[3][1]
-        for q in ap:  # the open side of the skirt faces back
-            q.v = [(-x, 2 * cy - y, zz) for x, y, zz in q.v]
-        p.pieces += ap
-        if not wide:
+        if g == 'dress':
+            p.pieces.append(G.apron(gown[0], 'cloth2', p.body, knee - .18))
+        else:
+            ap = G.skirt(p.body, 'cloth2', top + .02, knee - .02, .03, .026, folds, .005, gap=2.05)
+            cy = p.body.radius(top)[3][1]
+            for q in ap:  # the open side of the skirt faces back
+                q.v = [(-x, 2 * cy - y, zz) for x, y, zz in q.v]
+            p.pieces += ap
             p.pieces.append(G.ring(p.body, 'cloth2', top + .02, .03, .03, bulge=.002))
     if g not in ('robe', 'open-robe', 'dress') and s.get('stand'):
         p.collar('trim' if colour.get('trim') else 'cloth', .04, .006)

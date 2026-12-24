@@ -1,3 +1,4 @@
+import { families, townsfolk, usePeriod } from '../../people/casting';
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as T from 'three';
@@ -9,17 +10,19 @@ export { SetPieces, TimurSet as SetMesh } from '../TimurSet';
 
 type Dress =
     'colonial' | 'worker' | 'imperial' | 'victorian' | 'coat' | 'hanbok' | 'crew' | 'medic' | 'modern' | 'future';
-const WOOL = ['#8e3f36', '#324857', '#73604d', '#2d5753', '#4a3940', '#a27c48'];
-const DRESS: Record<Dress, { kinds: string[]; colors: string[] }> = {
-    colonial: { kinds: ['colonial-man', 'colonial-woman', 'colonial-worker', 'colonial-woman', 'colonial-man', 'colonial-worker'], colors: WOOL },
-    worker: { kinds: ['worker', 'sansculotte', 'colonial-worker', 'colonial-woman', 'sansculotte', 'colonial-worker'], colors: WOOL },
-    imperial: { kinds: ['victorian-man', 'victorian-man', 'coat-man'], colors: ['#33505f', '#4d6156', '#6a6158'] },
-    victorian: { kinds: ['victorian-man', 'victorian-woman', 'worker', 'victorian-woman', 'victorian-man', 'coat-man'], colors: WOOL },
-    coat: { kinds: ['coat-man', 'coat-woman', 'worker', 'headscarf-woman', 'coat-man', 'coat-woman'], colors: WOOL },
+/** Dyes that wool and linen really took: greys, browns, and only now and then a colour. */
+const WOOL = ['#8a6257', '#56646f', '#8d7f6c', '#61746b', '#66595f', '#a58c60', '#777b7c', '#76634f', '#4d5c68'];
+/** No list of people means whoever walked the streets of that year. */
+const DRESS: Record<Dress, { kinds?: string[]; colors: string[] }> = {
+    colonial: { kinds: townsfolk.colonial, colors: WOOL },
+    worker: { kinds: townsfolk.revolution, colors: WOOL },
+    imperial: { kinds: ['victorian-man', 'victorian-man-2', 'coat-man'], colors: ['#33505f', '#4d6156', '#6a6158'] },
+    victorian: { kinds: townsfolk.victorian, colors: WOOL },
+    coat: { colors: WOOL },
     hanbok: { kinds: ['hanbok-woman', 'coat-man', 'hanbok-man', 'hanbok-woman', 'coat-man', 'hanbok-man'], colors: ['#e3cfad', '#6b7a68', '#f3e5cd', '#c9808a', '#4c6176', '#d8cfb4'] },
     crew: { kinds: ['m1', 'sailor', 'm1', 'sailor', 'm1', 'm1'], colors: ['#68775f', '#6f7f7f', '#8a7a62', '#5b6a5d', '#64809b', '#6b706b'] },
     medic: { kinds: ['doctor-woman', 'nurse', 'medic', 'doctor', 'nurse', 'doctor-woman'], colors: ['#ebefef', '#6eaca7', '#689fad'] },
-    modern: { kinds: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-2', 'modern-man-3', 'modern-woman-4'], colors: WOOL },
+    modern: { kinds: townsfolk.modern, colors: WOOL },
     future: { kinds: ['future-man', 'future-woman', 'modern-man-3', 'future-woman', 'future-man', 'modern-woman-2'], colors: ['#3a8f97', '#d99a62', '#3f6d8a'] },
 };
 type Lane = [x: number, z: number, yaw: number, length: number, count: number, speed?: number];
@@ -29,12 +32,17 @@ export function Street({
     height,
     floor,
     dress,
+    calm = false,
 }: {
     lanes: Lane[];
     height: number;
     floor: number;
     dress: Dress;
+    /** A peaceful day, with children out of doors. */
+    calm?: boolean;
 }) {
+    const period = usePeriod();
+    const kinds = useMemo(() => DRESS[dress].kinds ?? (calm ? families(period) : townsfolk[period]), [dress, calm, period]);
     const tracks = useMemo(() => {
         const rand = mulberry32(1809),
             rows: Track[] = [];
@@ -53,14 +61,14 @@ export function Street({
                     speed,
                     scale: height * (0.65 + 0.09 * rand()),
                     phase: rand() * 6.28,
-                    variant: Math.floor(rand() * 6),
+                    variant: Math.floor(rand() * 997),
                     mounted: false,
                     military: false,
                 });
             }
         return rows;
     }, [lanes, height, floor]);
-    return <People tracks={tracks} kinds={DRESS[dress].kinds} colors={DRESS[dress].colors} />;
+    return <People tracks={tracks} kinds={kinds} colors={DRESS[dress].colors} />;
 }
 
 export function Inscription({

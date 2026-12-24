@@ -95,6 +95,25 @@ def leg_weights(x, z, body, stiff=0.0):
     return w
 
 
+def apron(gown, material, body, bottom, half=1.0, lift=.012):
+    """A cloth laid over the front of a gown: it borrows the gown's own folds, so the two never cross."""
+    c = body.radius(body.waist)[3]
+    out, ids = Piece(material), {}
+    turn = lambda k: math.atan2(gown.v[k][0] - c[0], c[1] - gown.v[k][1])
+    for f, uv in zip(gown.f, gown.uv):
+        if all(abs(turn(k)) < half and gown.v[k][2] > bottom for k in f):
+            for k in f:
+                if k not in ids:
+                    ids[k] = len(out.v)
+                    x, y, z = gown.v[k]
+                    a = turn(k)
+                    out.v.append((x + math.sin(a) * lift, y - math.cos(a) * lift, z))
+                    out.w.append(gown.w[k])
+            out.f.append([ids[k] for k in f])
+            out.uv.append(uv)
+    return out
+
+
 def skirt(body, material, top, bottom, flare=0.05, clear=0.02, folds=9, depth=0.012, gap=0.0, seed=1, stiff=0.0, back=0.0, hem=None):
     """A hanging skirt, coat tail or robe. gap = half angle in radians left open at the front."""
     rng = np.random.default_rng(seed)
@@ -282,7 +301,7 @@ def headwear(kind, body):
         P.append(lathe(body, 'fur', [(1.08, .035), (1.2, .045), (1.24, .1), (1.2, .165), (1.05, .185), (.5, .178), (.01, .175)]))
     elif kind == 'flatcap':
         fwd = lambda ang, x, y, z, rad, h: (x, y - (h > .08) * .02, z - (h > .08) * .02 * np.cos(ang))
-        P.append(lathe(body, 'hat', [(1.06, .05), (1.1, .075), (1.3, .1), (1.28, .118), (.9, .134), (.01, .138)], shape=fwd))
+        P.append(lathe(body, 'hat', [(1.06, .05), (1.1, .075), (1.3, .1), (1.28, .122), (.95, .147), (.01, .154)], shape=fwd))
         def bill(ang, x, y, z, rad, h):
             f = np.clip((np.cos(ang) - .2) / .8, 0, 1) ** .7
             t = np.clip((rad - 1.05) / .4, 0, 1)

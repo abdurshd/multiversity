@@ -10,6 +10,7 @@ import { mulberry32 } from '../parts';
 import { join, piece, pipe } from '../../battle/machines';
 import { armed, gaitFor, resting, soldiery, townsfolk, usePeriod } from '../../people/casting';
 import { Crowd as People, type Live, type Member } from '../../people/Crowd';
+import type { ClipName } from '../../people/clips';
 
 /** Shorthand for an instanced box placement. */
 export const b = (x: number, y: number, z: number, w: number, h: number, d: number, color: string, rotation?: Vec3): Placement =>
@@ -165,10 +166,19 @@ export function InstancedBoxes({ items, glow = 0, shadow = false, metal = 0, cle
     );
 }
 
-export interface CrowdSpot { at: Vec3; count?: number; spread?: number; facing?: number }
+export interface CrowdSpot {
+    at: Vec3;
+    count?: number;
+    spread?: number;
+    /** Depth of the group as a share of its width. */
+    deep?: number;
+    facing?: number;
+}
+
+const FESTIVE: ClipName[] = ['cheer', 'clap', 'talk', 'cheer', 'talk2', 'look', 'clap', 'argue'];
 
 /** Townspeople or troops of the scene's own age. The palette colours their clothes. */
-export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll = 0, suited = false, troops = false, kinds }: {
+export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll = 0, suited = false, troops = false, festive = false, kinds }: {
     spots: CrowdSpot[]; palette: string[];
     /** Height of an adult in scene units. */
     scale?: number;
@@ -179,6 +189,8 @@ export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll
     stroll?: number;
     suited?: boolean;
     troops?: boolean;
+    /** They cheer and clap instead of standing quietly. */
+    festive?: boolean;
     /** Who they are, when it is not the usual people of the period. */
     kinds?: string[];
 }) {
@@ -189,19 +201,25 @@ export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll
         const cast = kinds ?? (suited ? ['suited'] : (troops ? soldiery : townsfolk)[period]);
         const members: Member[] = [];
         const paths: { x: number; z: number; facing: number; phase: number }[] = [];
-        for (const { at, count = 12, spread = 8, facing = 0 } of spots) for (let i = 0; i < count; i++) {
+        for (const { at, count = 12, spread = 8, deep = .6, facing = 0 } of spots) for (let i = 0; i < count; i++) {
             const n = members.length;
             const kind = cast[Math.floor(rand() * cast.length)];
-            const x = at[0] + (rand() - 0.5) * spread, z = at[2] + (rand() - 0.5) * spread * 0.6;
+            // of a few places keep the roomiest, so that nobody stands inside a neighbour
+            let x = 0, z = 0, room = -1;
+            for (let k = 0; k < 5 && room < metre * .8; k++) {
+                const px = at[0] + (rand() - 0.5) * spread, pz = at[2] + (rand() - 0.5) * spread * deep;
+                const free = paths.reduce((d, p) => Math.min(d, Math.hypot(p.x - px, p.z - pz)), 99);
+                if (free > room) { x = px; z = pz; room = free; }
+            }
             const turn = facing + (rand() - 0.5) * (troops ? .25 : .7);
             members.push({
                 kind, position: [x, at[1], z], facing: turn, size: .95 + rand() * .1, tint: palette[Math.floor(rand() * palette.length)],
-                phase: rand() * 9, clip: march ? gaitFor(march / metre, armed(kind)).clip : stroll ? 'walk' : resting(n + seed, armed(kind)),
+                phase: rand() * 9, clip: march ? gaitFor(march / metre, armed(kind)).clip : stroll ? 'walk' : festive ? FESTIVE[(n * 5 + (n >> 3)) % FESTIVE.length] : resting(n + seed, armed(kind)),
             });
             paths.push({ x, z, facing: turn, phase: rand() });
         }
         return { members, paths };
-    }, [spots, palette, metre, seed, period, suited, troops, kinds, march, stroll]);
+    }, [spots, palette, metre, seed, period, suited, troops, festive, kinds, march, stroll]);
     const drive = useCallback((live: Live[], time: number) => {
         const pace = march || metre;
         live.forEach((p, i) => {

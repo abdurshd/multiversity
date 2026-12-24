@@ -217,7 +217,7 @@ CROWD = {
     'musketeer': dict(avatar='Male_Adult_02', bald=True, garment='tailcoat', shell=True, vest=.065, cuffs=True, stand=True, hat='tricorne', straps='cross', pack=True, stockings='#26231f', dye={'torso': '#e6dfce', 'thigh': '#e6dfce'}, held=['musket'], materials=dict(cloth='#e8e2d6', trim='#e3dac4', hat='#1a1a1c')),
     'grenadier': dict(avatar='Business_Male_03', garment='tailcoat', shell=True, vest=.065, cuffs=True, stand=True, hat='shako', straps='cross', pack=True, epaulettes=True, stockings='#26231f', dye={'torso': '#efe9dc', 'thigh': '#efe9dc'}, held=['musket'], materials=dict(cloth='#e8e2d6', trim='#a8302f', hat='#1a1a1c', gold='#b03a35')),
     'hussar': dict(avatar='Business_Male_03', garment='tunic', shell=True, stand=True, hat='shako', straps='single', boots='#161412', dye={'thigh+calf': '#d8d0bd'}, held=['saber'], buttons=[-.05, 0, .05], materials=dict(cloth='#e8e2d6', trim='#c79a4a', hat='#1a1a1c')),
-    'sansculotte': dict(avatar='Male_Adult_13', garment='waistcoat', shell=True, vest=.08, hat='beret', dye={'torso+arm': ('#d8d0bf', dict(contrast=0)), 'thigh+calf': '#5c6a7c'}, materials=dict(cloth='#e8e2d6', hat='#b0302b', leather='#b0302b')),
+    'sansculotte': dict(avatar='Male_Adult_13', garment='waistcoat', shell=True, vest=.08, hat='beret', dye={'torso+arm': ('#d8d0bf', dict(contrast=0)), 'thigh+calf': ('#6d7076', dict(contrast=.35)), 'foot': '#33271e'}, materials=dict(cloth='#e8e2d6', hat='#b0302b', leather='#b0302b')),
     'victorian-man': dict(avatar='Business_Male_01', garment='frock', hat='tophat', cravat='bow', shell=True, vest=.07, dye={'torso': '#a89c86', 'thigh+calf': '#4b4a4c'}, materials=dict(cloth='#d8d2c6', hat='#1b1b1e', hat2='#0e0e10', linen='#2a2a30')),
     'victorian-woman': dict(avatar='Female_Adult_09', garment='dress', flare=.33, folds=17, hat='bonnet', materials=dict(cloth='#e8e2d6', sash='#3a3230', hat='#cdbf9f', hat2='#cdbf9f')),
     'worker': dict(avatar='Business_Male_04', hat='flatcap', dye={'torso+arm': ('#8c7f6c', {}), 'thigh+calf': '#4a443c'}, tint=.8, materials=dict(hat='#4e463c')),
@@ -225,7 +225,7 @@ CROWD = {
     'civilwar-rider': dict(avatar='Male_Adult_02', bald=True, garment='tunic', shell=True, stand=True, belt=True, hat='slouch', boots='#161412', held=['saber'], dyed=('cloth', 'hat'), dye={'thigh+calf': '#c9c4b8'}, tint=1, tinted=('thigh', 'calf'), beard=dict(color='#3d2b1f', style='moustache'), materials=dict(cloth='#d8d2c6', hat='#d8d2c6')),
     'guard-1825': dict(avatar='Business_Male_03', garment='tailcoat', shell=True, stand=True, cuffs=True, hat='shako', straps='cross', pack=True, epaulettes=True, dye={'thigh+calf': '#e6e0d2'}, held=['musket'], materials=dict(cloth='#d8d2c6', trim='#a8302f', hat='#17181a', gold='#b03a35')),
     'greatcoat-1917': dict(avatar='Male_Adult_02', bald=True, garment='greatcoat', shell=True, stand=True, hat='papakha', straps='single', boots='#1d1815', held=['rifle'], dye={'thigh+calf': '#5d5a48'}, materials=dict(cloth='#d8d2c6', fur='#4b433a', strap='#4a3826')),
-    'coat-man': dict(avatar='Male_Adult_07', garment='greatcoat', shell=True, vest=.05, belt=False, hat='fedora', dye={'thigh+calf': '#45413c'}, materials=dict(cloth='#d8d2c6', hat='#4a443c', hat2='#26231f')),
+    'coat-man': dict(avatar='Male_Adult_07', garment='greatcoat', shell=True, vest=.05, belt=False, hat='fedora', dye={'thigh+calf': '#45413c', 'foot': '#2a211b'}, materials=dict(cloth='#d8d2c6', hat='#4a443c', hat2='#26231f')),
     'coat-woman': dict(avatar='Female_Adult_09', garment='dress', flare=.1, hem=.24, hat='bowler', materials=dict(cloth='#d8d2c6', sash='#3a3230', hat='#7a6a58', hat2='#2e2723')),
     'headscarf-woman': dict(avatar='Female_Adult_06', garment='dress', flare=.12, hem=.1, materials=dict(cloth='#d8d2c6', sash='#4a4038')),
     'hanbok-woman': dict(avatar='Female_Adult_11', garment='dress', flare=.3, folds=17, materials=dict(cloth='#eee8dc', sash='#c0504a', trim='#eee8dc')),
@@ -250,10 +250,36 @@ CROWD.update({
     'modern-man-5': dict(avatar='Business_Male_02'), 'modern-man-6': dict(avatar='Male_Adult_14', tint=.6),
     'modern-woman-1': dict(avatar='Female_Adult_02', tint=.7), 'modern-woman-2': dict(avatar='Female_Adult_14', tint=.7), 'modern-woman-3': dict(avatar='Business_Female_01', tint=.4), 'modern-woman-4': dict(avatar='Female_Adult_11', tint=.5),
     'modern-woman-5': dict(avatar='Female_Adult_06', tint=.5),
-    'doctor': dict(avatar='Medical_Male_03'), 'nurse': dict(avatar='Medical_Female_01', tint=.8), 'medic': dict(avatar='Medical_Male_04'), 'doctor-woman': dict(avatar='Medical_Female_02'),
+    'doctor': dict(avatar='Medical_Male_03'), 'nurse': dict(avatar='Medical_Female_01'), 'medic': dict(avatar='Medical_Male_04'), 'doctor-woman': dict(avatar='Medical_Female_02'),
     'suited': dict(avatar='Construction_Male_06', cap=.05, hat='hardhood', **uniform('#e6eaee'), tint=.9, tinted=('torso', 'arm', 'thigh', 'calf'), dyed=(), materials=dict(hat='#e9eef2')),
     'future-man': dict(avatar='Business_Male_05', garment='tunic', shell=True, stand=True, belt=True, dye={'thigh+calf': '#c9d2da'}, materials=dict(cloth='#e6ebef', trim='#7fe0ff', leather='#3a4a5a')),
     'future-woman': dict(avatar='Female_Adult_14', garment='tunic', shell=True, stand=True, belt=True, dye={'thigh+calf': '#c9d2da'}, materials=dict(cloth='#e6ebef', trim='#7fe0ff', leather='#3a4a5a')),
+})
+
+# More faces and clothes for the busy streets
+WHOLE = ('torso', 'arm', 'thigh', 'calf')
+CROWD.update({
+    'colonial-woman-2': dict(CROWD['colonial-woman'], avatar='Female_Adult_11', hat=None, flare=.2, apron=False, materials=dict(cloth='#e8e2d6', sash='#cbb994')),
+    'colonial-woman-3': dict(CROWD['colonial-woman'], avatar='Female_Adult_01', hat='slouch', flare=.22, materials=dict(cloth='#e8e2d6', cloth2='#e6dfcf', sash='#e6dfcf', hat='#cbb27c', gold='#6b4a3a')),
+    'colonial-man-2': dict(CROWD['colonial-worker'], avatar='Male_Adult_14', garment='tailcoat', sleeves=True, vest=.07, cuffs=True, hat='slouch', dye={'torso': '#bfae8c', 'thigh': '#5d5140'}, materials=dict(cloth='#e8e2d6', trim='#6a5a44', hat='#2e2723', gold='#1f1a17')),
+    'sansculotte-2': dict(CROWD['sansculotte'], avatar='Male_Adult_02', garment='tunic', vest=.05, hat='slouch', dye={'torso+arm': ('#d8d0bf', dict(contrast=0)), 'thigh+calf': '#6b6050', 'foot': '#3a2a1e'}, materials=dict(cloth='#e8e2d6', hat='#4a3d30', gold='#b0302b')),
+    'victorian-woman-2': dict(CROWD['victorian-woman'], avatar='Female_Adult_11', hat=None, flare=.3),
+    'victorian-woman-3': dict(CROWD['victorian-woman'], avatar='Female_Adult_01', hat='slouch', flare=.28, materials=dict(cloth='#e8e2d6', sash='#4a3a34', hat='#d2bd8c', gold='#5a2f2c')),
+    'victorian-man-2': dict(CROWD['victorian-man'], avatar='Male_Adult_02', hat='bowler', beard=dict(color='#5a432e', style='moustache'), dye={'torso': '#8d8370', 'thigh+calf': '#5b554b', 'foot': '#2a211b'}, materials=dict(cloth='#d8d2c6', hat='#2b2622', hat2='#141210', linen='#5a2a2a')),
+    # 1910s to 1950s
+    'cap-man': dict(avatar='Male_Adult_14', garment='labcoat', shell=True, vest=.05, belt=False, hat='flatcap', dye={'torso': '#a3977f', 'thigh+calf': '#3f3b36', 'foot': '#2a211b'}, materials=dict(cloth='#d8d2c6', hat='#5a5044')),
+    'cap-worker': dict(avatar='Male_Adult_06', garment='waistcoat', shell=True, vest=.08, hat='flatcap', dye={'torso+arm': ('#d9d2c2', dict(contrast=0)), 'thigh+calf': '#4a463f', 'foot': '#2c231c'}, materials=dict(cloth='#d8d2c6', hat='#4e4a44')),
+    'elder-coat': dict(avatar='Male_Adult_03', garment='greatcoat', shell=True, vest=.05, belt=False, hat='homburg', beard=dict(style='moustache', color='#a39c90'), dye={'thigh+calf': '#3a3632'}, materials=dict(cloth='#d8d2c6', hat='#33302d', hat2='#1c1b1a')),
+    'suit-hat': dict(avatar='Business_Male_02', dye={'torso+arm+thigh+calf': '#d2cec6'}, hat='fedora', tint=.85, tinted=WHOLE, materials=dict(hat='#5d564c', hat2='#2b2723')),
+    'tailored-woman': dict(avatar='Business_Female_03', tint=.75, tinted=('torso', 'arm', 'thigh'), hat='beret', dyed=('hat',), materials=dict(hat='#d8d2c6', leather='#3a3230')),
+    'skirt-woman': dict(avatar='Female_Adult_15', tint=.7, tinted=('torso', 'arm')),
+    'cloche-woman': dict(avatar='Female_Adult_11', garment='greatcoat', shell=True, vest=.05, belt=True, hat='bowler', materials=dict(cloth='#d8d2c6', hat='#6a4a44', hat2='#2e2723', leather='#4a3a30')),
+    'blouse-woman': dict(avatar='Female_Adult_02', tint=.35, tinted=('thigh',)),
+    # children
+    'boy': dict(avatar='Male_Child_01', hat='flatcap', dye={'torso+arm': ('#b9b0a0', dict(contrast=0)), 'thigh+calf': '#5b5348', 'foot': '#33271e'}, tint=.8, materials=dict(hat='#6a6054')),
+    'girl': dict(avatar='Female_Child_01', garment='dress', flare=.14, hem=.3, folds=13, dye={'thigh+calf': '#d8d0c0', 'foot': '#33271e'}, materials=dict(cloth='#e8e2d6', sash='#a9543f')),
+    'modern-boy': dict(avatar='Male_Child_01', tint=.4), 'modern-girl': dict(avatar='Female_Child_01', tint=.4), 'modern-boy-2': dict(avatar='Male_Child_02', tint=.3),
+    'modern-man-7': dict(avatar='Male_Adult_06', tint=.7), 'modern-man-8': dict(avatar='Male_Adult_10', tint=.5), 'modern-woman-6': dict(avatar='Female_Adult_01', tint=.6), 'modern-woman-7': dict(avatar='Female_Adult_15', tint=.6),
 })
 
 CAST = [dict(v, id=k) for k, v in HEROES.items()] + [dict(v, id='c-' + k, crowd=True) for k, v in CROWD.items()]

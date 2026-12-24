@@ -6,7 +6,7 @@ type Pose = 'listen' | 'talk' | 'queue' | 'serve' | 'read' | 'write';
 export type Citizen = { position: Vec3; facing: number; variant: number; pose: Pose; seated?: boolean };
 
 const coats = ['#506a80', '#96604c', '#4a7768', '#94785a', '#5a5f78', '#7d6a64', '#94806f', '#5b7160'];
-const kinds = ['coat-man', 'headscarf-woman', 'modern-man-5', 'coat-woman', 'modern-man-6', 'coat-man', 'modern-woman-3', 'coat-woman'];
+const kinds = ['coat-man', 'headscarf-woman', 'modern-man-6', 'modern-woman-1', 'modern-man-1', 'cap-man', 'modern-woman-2', 'modern-man-7', 'cloche-woman', 'modern-man-8', 'skirt-woman'];
 const motions: Record<Pose, ClipName> = { listen: 'listen', talk: 'talk', queue: 'wait', serve: 'present', read: 'think', write: 'desk' };
 
 export function Citizens({ people }: { people: Citizen[] }) {

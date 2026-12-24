@@ -5,8 +5,8 @@ import type { Builder } from './model';
 export type Role = 'worker' | 'civilian' | 'guard' | 'delegate';
 const coats = ['#4d7280', '#86685a', '#8a7364', '#5f6666', '#868a6e', '#6d626a'];
 const kinds: Record<Role, string[]> = {
-    worker: ['worker', 'worker', 'headscarf-woman'],
-    civilian: ['headscarf-woman', 'coat-man', 'coat-woman', 'worker'],
+    worker: ['worker', 'cap-worker', 'headscarf-woman', 'cap-man'],
+    civilian: ['headscarf-woman', 'coat-man', 'cloche-woman', 'worker', 'elder-coat', 'cap-man'],
     guard: ['greatcoat-1917'],
     delegate: ['suit-elder', 'worker', 'suit-broad', 'coat-man'],
 };

@@ -37,7 +37,7 @@ export function Apron() {
             <Street
                 height={2.54}
                 floor={0.12}
-                dress="coat"
+                dress="coat" calm
                 lanes={[
                     [22, 17, 1.57, 13, 9],
                     [23, 20, 1.57, 12, 8],

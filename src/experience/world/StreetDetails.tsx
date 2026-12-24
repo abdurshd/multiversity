@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
 import type { EnvironmentId } from '../types';
-import { townsfolk } from '../people/casting';
+import { armed, families } from '../people/casting';
 import { b, InstancedBoxes, Crowd, type CrowdSpot } from './modern/kit';
 import { softSprite } from './textures';
 import { mulberry32 } from './parts';
@@ -115,7 +115,7 @@ const companies: Partial<Record<EnvironmentId, Company[]>> = {
         { spots: [at(0, .23, -21, 5, Math.PI / 2, 4)], tall: 3.05, palette: ['#6b5846', '#4b5868', '#74503f'], stroll: 26 },
     ],
     'berlin-1914': [
-        { spots: [at(-20, .3, -28, 6, 0, 4), at(20.4, .3, -12, 6, 0, 4), at(-20, .3, 26, 6, 0, 4), at(20.4, .3, 38, 6, 0, 4)], tall: 3.05, palette: dress, stroll: 13 },
+        { spots: [at(-20, .3, -28, 6, 0, 4), at(20.4, .3, -12, 6, 0, 4), at(-20, .3, 26, 6, 0, 4), at(20.4, .3, 38, 6, 0, 4)], tall: 3.05, palette: dress, stroll: 13, kinds: families('edwardian') },
         { spots: [at(-12, .2, -57, 11, Math.PI, 7), at(12, .2, -57, 11, Math.PI, 7), at(0, .2, -61, 8, Math.PI, 7)], tall: 3.05, palette: dress },
     ],
     'marne-1914': [
@@ -134,7 +134,7 @@ const companies: Partial<Record<EnvironmentId, Company[]>> = {
         { spots: [at(-44, 0, 73, 5, 1.6, 4), at(44, 0, 70, 5, -1.5, 4)], tall: 3.5, palette: ['#46597a', '#3d5071'], kinds: ['civilwar'] },
     ],
     'reykjavik-1986': [
-        { spots: [at(27, .1, 12, 9, Math.PI + .5, 7), at(16, .1, 15, 6, Math.PI + .2, 5)], tall: 4.1, palette: ['#6f7d8f', '#a5685a', '#5d6a78', '#b39c78', '#6d8069', '#c9c2ae'], kinds: townsfolk.modern },
+        { spots: [at(27, .1, 12, 9, Math.PI + .5, 7), at(16, .1, 15, 6, Math.PI + .2, 5)], tall: 4.1, palette: ['#6f7d8f', '#a5685a', '#5d6a78', '#b39c78', '#6d8069', '#c9c2ae'], kinds: families('eighties') },
         { spots: [at(-10, .1, -13, 2, .2, 3), at(9, .1, -13, 2, -.2, 3)], tall: 4.3, palette: ['#39424f'], kinds: ['police'] },
     ],
 };
@@ -149,7 +149,7 @@ export function StreetDetails({ place }: { place: EnvironmentId }) {
     });
     const present = companies[place];
     if (present) return <>{present.map(({ spots, tall, palette, kinds, stroll }, i) =>
-        <Crowd key={i} spots={spots} scale={tall} palette={palette} kinds={kinds} stroll={stroll} troops={!!kinds} seed={place.length * 7 + i} />)}</>;
+        <Crowd key={i} spots={spots} scale={tall} palette={palette} kinds={kinds} stroll={stroll} troops={!!kinds && kinds.some(armed)} seed={place.length * 7 + i} />)}</>;
     if (!props.length) return null;
     return <>
         <InstancedBoxes items={props} shadow />

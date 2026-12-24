@@ -205,6 +205,14 @@ const BrandenburgGate = () => <group position={[0, 0, -82]} scale={2.05}><Buildi
 
 const EIGHTIES = ['#4a6d94', '#8f3b3a', '#5b6b58', '#c9a14e', '#6d6f78', '#a8b0b6', '#7a4f6b'];
 
+// the top of the Wall is wide enough for two rows; the square below fills up towards the gap
+const ON_THE_WALL = [-62, -46, -30, 24, 40, 56].map((x) => ({ at: [x, 8.9, -46] as [number, number, number], count: 13, spread: 15, deep: .06, facing: 0 }));
+const BELOW_THE_WALL = [
+    ...[-78, -56, -36, 30, 50, 72].map((x, i) => ({ at: [x, 0, -32 + i % 2 * 3] as [number, number, number], count: 34, spread: 22, facing: Math.PI })),
+    { at: [-46, 0, -14] as [number, number, number], count: 16, spread: 34, facing: Math.PI }, { at: [48, 0, -12] as [number, number, number], count: 16, spread: 34, facing: Math.PI },
+];
+const THROUGH_THE_GAP = [{ at: [-4, 0, -40] as [number, number, number], count: 26, spread: 12, facing: 0 }, { at: [-2, 0, -20] as [number, number, number], count: 22, spread: 24, facing: 0 }];
+
 /** The Berlin Wall on 9 November 1989, with people climbing on it. */
 function WallNight() {
     // L-shaped concrete pieces side by side, two of them already lifted out
@@ -232,8 +240,9 @@ function WallNight() {
                 </mesh>
             ))}
             <BrandenburgGate />
-            <Crowd spots={[{ at: [-40, 8.9, -46], count: 22, spread: 26, facing: 0 }, { at: [40, 8.9, -46], count: 22, spread: 26, facing: 0 }]} palette={EIGHTIES} kinds={townsfolk.modern} scale={3.4} seed={41} />
-            <Crowd spots={[{ at: [-30, 0, -26], count: 40, spread: 26, facing: Math.PI }, { at: [30, 0, -24], count: 40, spread: 26, facing: Math.PI }, { at: [0, 0, -36], count: 24, spread: 10, facing: 0 }]} palette={EIGHTIES} kinds={townsfolk.modern} seed={43} />
+            <Crowd spots={ON_THE_WALL} palette={EIGHTIES} kinds={townsfolk.eighties} scale={3.4} seed={41} festive />
+            <Crowd spots={BELOW_THE_WALL} palette={EIGHTIES} kinds={townsfolk.eighties} seed={43} festive />
+            <Crowd spots={THROUGH_THE_GAP} palette={EIGHTIES} kinds={townsfolk.eighties} seed={47} stroll={16} />
             <Lamps points={[[-50, 0, -10], [50, 0, -10], [-20, 0, 10], [20, 0, 10]]} height={10} lit />
             <Flag position={[-14, 8.6, -46]} kind="weimar" height={6} size={1.1} />
         </group>
@@ -509,10 +518,10 @@ export function Reykjavik1986() {
                 ...[20, 25, 30].flatMap((x) => [b(x, 3.2, 4, 1.4, 1, 2, '#2a2b2c'), b(x, 1.5, 4, 0.2, 3, 0.2, '#3c3d3e')]),
                 b(40, 3, 14, 6, 6, 12, '#e8e6e0'), b(40, 7, 18, 0.3, 4, 0.3, '#9a9c9e'),
             ]} />
-            <Crowd spots={[{ at: [26, 0, 8], count: triumph ? 30 : 22, spread: 10, facing: -2.3 }]} palette={['#5a626c', '#767b82', '#9a8566', '#a34f42', '#46618a']} kinds={townsfolk.modern} seed={91} />
+            <Crowd spots={[{ at: [26, 0, 8], count: triumph ? 30 : 22, spread: 10, facing: -2.3 }]} palette={['#5a626c', '#767b82', '#9a8566', '#a34f42', '#46618a']} kinds={townsfolk.eighties} seed={91} />
             <BriefingBoard at={[-28, 0, 8]} heading={0.6} kind="sdi" />
             <Crowd spots={[{ at: [-50, 0, 30], count: 10, spread: 10, facing: -2 }]} palette={['#5a5c60', '#4c4f55']} kinds={OFFICIALS} seed={93} />
-            {triumph && <Crowd spots={[{ at: [0, 0, 22], count: 40, spread: 30, facing: Math.PI }]} palette={['#a34f42', '#46618a', '#d8c8a8', '#5f86aa', '#55805a']} kinds={townsfolk.modern} seed={95} />}
+            {triumph && <Crowd spots={[{ at: [0, 0, 22], count: 40, spread: 30, facing: Math.PI }]} palette={['#a34f42', '#46618a', '#d8c8a8', '#5f86aa', '#55805a']} kinds={townsfolk.eighties} seed={95} />}
             <Lamps points={[[-10, 0, -14], [6, 0, -14], [-10, 0, 10], [6, 0, 10]]} height={7} />
             <hemisphereLight args={['#dfe6ec', '#4a5040', 0.5]} />
         </group>

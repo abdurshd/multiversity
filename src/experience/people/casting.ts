@@ -5,25 +5,34 @@ import { useExperience } from '../store';
 /** Who walks the streets, and who carries a weapon, in each age of the story. */
 export type Period =
     | 'timurid' | 'colonial' | 'revolution' | 'imperial' | 'victorian' | 'edwardian' | 'petrograd'
-    | 'interwar' | 'wartime' | 'korea' | 'postwar' | 'modern' | 'clinic' | 'future' | 'mars';
+    | 'interwar' | 'wartime' | 'korea' | 'postwar' | 'eighties' | 'modern' | 'clinic' | 'future' | 'mars';
 
 export const townsfolk: Record<Period, string[]> = {
     timurid: ['timurid-man', 'timurid-woman', 'timurid-elder', 'timurid-man'],
-    colonial: ['colonial-man', 'colonial-woman', 'colonial-worker', 'colonial-man'],
-    revolution: ['sansculotte', 'colonial-woman', 'colonial-worker', 'sansculotte'],
-    imperial: ['victorian-man', 'coat-man', 'victorian-woman', 'victorian-man'],
-    victorian: ['victorian-man', 'victorian-woman', 'worker', 'victorian-man'],
-    edwardian: ['coat-man', 'victorian-woman', 'worker', 'victorian-man'],
-    petrograd: ['worker', 'headscarf-woman', 'coat-man', 'worker'],
-    interwar: ['coat-man', 'coat-woman', 'worker', 'coat-man'],
-    wartime: ['coat-man', 'coat-woman', 'worker', 'coat-woman'],
+    colonial: ['colonial-man', 'colonial-woman', 'colonial-worker', 'colonial-woman-3', 'colonial-man-2', 'colonial-woman-2'],
+    revolution: ['sansculotte', 'colonial-woman', 'colonial-worker', 'sansculotte-2', 'colonial-woman-3', 'colonial-man-2'],
+    imperial: ['victorian-man', 'coat-man', 'victorian-woman', 'victorian-man-2'],
+    victorian: ['victorian-man', 'victorian-woman', 'worker', 'victorian-woman-3', 'victorian-man-2', 'victorian-woman-2'],
+    edwardian: ['coat-man', 'victorian-woman-3', 'cap-worker', 'victorian-man-2', 'elder-coat', 'victorian-woman-2', 'cap-man'],
+    petrograd: ['worker', 'headscarf-woman', 'coat-man', 'cap-worker', 'cap-man', 'cloche-woman'],
+    interwar: ['coat-man', 'cloche-woman', 'cap-man', 'elder-coat', 'tailored-woman', 'suit-hat', 'coat-woman', 'cap-worker'],
+    wartime: ['cap-man', 'tailored-woman', 'suit-hat', 'cloche-woman', 'cap-worker', 'coat-woman', 'coat-man', 'skirt-woman'],
     korea: ['hanbok-woman', 'hanbok-man', 'coat-man', 'hanbok-woman'],
-    postwar: ['coat-man', 'coat-woman', 'modern-man-5', 'headscarf-woman'],
-    modern: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-2', 'modern-man-3', 'modern-woman-4', 'modern-man-4', 'modern-woman-3'],
+    postwar: ['cap-man', 'coat-woman', 'suit-hat', 'tailored-woman', 'blouse-woman', 'coat-man', 'cloche-woman', 'cap-worker'],
+    eighties: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-6', 'modern-man-6', 'modern-woman-2', 'modern-man-7', 'modern-woman-7', 'modern-man-8'],
+    modern: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-2', 'modern-man-3', 'modern-woman-4', 'modern-man-4', 'modern-woman-3', 'modern-man-7', 'modern-woman-6', 'modern-man-8'],
     clinic: ['nurse', 'doctor', 'medic', 'doctor-woman'],
     future: ['future-man', 'future-woman', 'modern-man-3', 'future-woman', 'modern-woman-2'],
     mars: ['suited'],
 };
+
+/** The people of a peaceful street, with a few children among them. */
+export function families(period: Period): string[] {
+    const adults = townsfolk[period];
+    const young = period === 'edwardian' || period === 'interwar' || period === 'postwar' ? ['boy', 'girl']
+        : period === 'eighties' || period === 'modern' ? ['modern-boy', 'modern-girl', 'modern-boy-2'] : [];
+    return [...adults, ...adults, ...young];
+}
 
 export const soldiery: Record<Period, string[]> = {
     timurid: ['timurid-spear', 'timurid-archer'],
@@ -37,6 +46,7 @@ export const soldiery: Record<Period, string[]> = {
     wartime: ['brodie'],
     korea: ['m1'],
     postwar: ['m1'],
+    eighties: ['police'],
     modern: ['police'],
     clinic: ['medic'],
     future: ['suited'],
@@ -55,6 +65,7 @@ export function periodOf(environment: EnvironmentId): Period {
         case 'munich-1923': case 'munich-court-1924': case 'reich-office-1933': case 'berlin-1933': case 'berlin-fire-1933': case 'wolfsschanze-1944': case 'berlin-1944': return 'interwar';
         case 'london-1940': case 'sudeten-1938': case 'midway-1942': case 'el-alamein': case 'southwick-1944': case 'channel-1944': case 'normandy-1944': return 'wartime';
         case 'seoul-1945': case 'busan-1950': case 'incheon-1950': case 'chosin-1950': case 'panmunjom-1953': return 'korea';
+        case 'reykjavik-1986': return 'eighties';
         case 'mars-2150': return 'mars';
         case 'earth-2100': case 'space-2200': case 'council-3000': return 'future';
         case 'ai-campus': case 'ai-control': case 'ai-datacenter': case 'ai-city':
