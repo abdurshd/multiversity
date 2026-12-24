@@ -14,7 +14,7 @@ type Mason = ReturnType<typeof mason>;
 type Spot = [number, number];
 
 /** An opening with a pointed head, `spring` up to where the arch begins. */
-function pointed(x: number, wide: number, spring: number, from = .01) {
+export function pointed(x: number, wide: number, spring: number, from = .01) {
     const w = wide / 2, top = spring + wide * .62, hole = new Path();
     hole.moveTo(x - w, from); hole.lineTo(x - w, spring);
     hole.bezierCurveTo(x - w, spring + w * .62, x - w * .5, top - w * .28, x, top);
@@ -23,14 +23,14 @@ function pointed(x: number, wide: number, spring: number, from = .01) {
     return hole;
 }
 
-function pierce(wide: number, high: number, deep: number, holes: Path[]) {
+export function pierce(wide: number, high: number, deep: number, holes: Path[]) {
     const wall = new Shape([[-wide / 2, 0], [wide / 2, 0], [wide / 2, high], [-wide / 2, high]].map(([x, y]) => new Vector2(x, y)));
     wall.holes.push(...holes);
     return new ExtrudeGeometry(wall, { depth: deep, bevelEnabled: false, curveSegments: 12 }).translate(0, 0, -deep / 2);
 }
 
 /** The moulded band that follows a pointed opening. */
-function hood(x: number, wide: number, spring: number, band: number, deep: number) {
+export function hood(x: number, wide: number, spring: number, band: number, deep: number) {
     const ring = pointed(x, wide + band * 2, spring, .02), shape = new Shape(ring.getPoints(12));
     shape.holes.push(pointed(x, wide, spring, .03));
     return new ExtrudeGeometry(shape, { depth: deep, bevelEnabled: false, curveSegments: 12 });

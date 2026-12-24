@@ -1,7 +1,9 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import type { Group } from 'three';
 import type { Vec3 } from '../../types';
 import type { ClipName } from '../../people/clips';
-import { gaitFor, resting } from '../../people/casting';
+import { gaitFor, resting, SADDLE } from '../../people/casting';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
 import { Extra, Notable } from '../../people/Figures';
 
@@ -40,4 +42,17 @@ export function Formation({ role, at, yaw = 0, march = false, count = 8, columns
         });
     }, [columns]);
     return <group position={at} rotation={[0, yaw, 0]}><Crowd members={members} metre={METRE} drive={march ? step : undefined} /></group>;
+}
+
+const MOUNT: Member[] = [{ kind: 'horse-dark', position: [0, 0, 0], clip: 'run' }];
+const MESSENGER: Member[] = [{ kind: 'colonial-man', position: [0, SADDLE['horse-dark'], 0], clip: 'ride', tint: '#3d4a63' }];
+
+/** A messenger who gallops along a road again and again. */
+export function Courier({ from, to, seconds }: { from: Vec3; to: Vec3; seconds: number }) {
+    const group = useRef<Group>(null);
+    useFrame(({ clock }) => {
+        const t = clock.elapsedTime % seconds / seconds;
+        group.current?.position.set(from[0] + (to[0] - from[0]) * t, from[1], from[2] + (to[2] - from[2]) * t);
+    });
+    return <group ref={group} rotation-y={Math.atan2(to[0] - from[0], to[2] - from[2])} scale={METRE}><Crowd members={MOUNT} metre={1} /><Crowd members={MESSENGER} metre={1} /></group>;
 }

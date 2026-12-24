@@ -1,4 +1,3 @@
-import { MessLine } from './places/MessLine';
 import { Camp } from './Camp';
 import { PrintYard } from './places/Philadelphia';
 /* 18th-century North America: Philadelphia 1776, Valley Forge winter camp,
@@ -10,13 +9,14 @@ import { useCallback, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useTranslation } from 'react-i18next';
 import * as THREE from 'three';
-import { Fire, mulberry32 } from './parts';
+import { Fire } from './parts';
 import { useExperience } from '../store';
 import { Cathedral, FountainJets, Gate, PrintShop, YardDetails } from './colonial/architecture';
 import { Aftermath, CampDetails, Capture, Fleet, GroundPatch, Grove, River, SiegeWorks, Snowfall, Standard } from './colonial/field';
-import { beam, box, piece, place, Scenery } from './colonial/geometry';
-import { Actor } from './colonial/people';
+import { beam, box, piece, Scenery } from './colonial/geometry';
+import { Actor, Courier, Formation } from './colonial/people';
 import { Charter, EndingFrame, MeetingRoom } from './colonial/stages';
+import { WinterCamp } from './colonial/winter';
 import { pavingTexture } from './textures';
 import type { Vec3 } from '../types';
 import { Building } from './Building';
@@ -212,69 +212,21 @@ function LibertyBell({ position }: { position: [number, number, number] }) {
 
 // ─── Valley Forge: log huts in the snow ────────────────────────────────────
 export function ValleyForge() {
-    const huts = useMemo(() => {
-        const rand = mulberry32(72);
-        return Array.from({ length: 29 }, (_, i) => {
-            const row = Math.floor(i / 8);
-            return {
-                x: (i % 8 - 3.5) * 9.1 + (row % 2) * 2.6 + rand() * 1.4,
-                z: 1.5 - row * 12.4 + rand() * 1.7, yaw: (rand() - 0.5) * 0.16,
-                style: i % 4,
-            };
-        }).filter(p => Math.abs(p.x) > 5.5 || p.z < -12);
-    }, []);
-    const walls = useMemo(() => huts.flatMap(({ x, z, yaw, style }) => place([
-        box([0, 1.42, 0], [6.18, 2.91, 4.7], '#614b3b'),
-        ...Array.from({ length: 8 }, (_, i) => {
-            const tint = ['#785c43', '#6d5340', '#8a6d52', '#735942'][(i + style) % 4];
-            const h = 0.25 + i * 0.36;
-            return [
-                ...[-1, 1].map(f => beam([-3.22, h, f * 2.27], [3.24, h, f * 2.27], 0.35, tint)),
-                ...[-1, 1].map(f => beam([f * 3.03, h, -2.51], [f * 3.03, h, 2.51], 0.33, tint)),
-            ];
-        }).flat(),
-        box([style % 2 ? 0.91 : -0.77, 1.05, 2.5], [1.21, 2.18, 0.21], '#413a34'),
-        box([style % 2 ? 0.91 : -0.77, 0.12, 2.74], [1.65, 0.24, 0.72], '#80786d'),
-        box([style % 2 ? -1.26 : 1.24, 1.72, 2.48], [1.14, 0.92, 0.25], '#a88b67'),
-        box([style % 2 ? -1.26 : 1.24, 1.72, 2.63], [0.86, 0.69, 0.13], style ? '#5d6260' : '#ad895c'),
-        box([2.12, 3.65, -1.06], [0.89, 2.8 + style * 0.11, 0.88], '#79736c'),
-        box([2.12, 5.02 + style * 0.055, -1.06], [1.08, 0.22, 1.04], '#9e9a8c'),
-    ], [x, 0, z], yaw)), [huts]);
-    const roof = useMemo(() => gableGeometry(5.4, 1.9, 6.75), []);
-    const snow = useMemo(() => gableGeometry(5.24, 1.84, 6.43), []);
-    const setRoofs = (mesh: THREE.InstancedMesh | null, y: number) => {
-        if (!mesh) return;
-        const shape = new THREE.Object3D();
-        huts.forEach(({ x, z, yaw, style }, i) => {
-            shape.position.set(x, y + style * 0.014, z);
-            shape.rotation.y = yaw;
-            shape.updateMatrix();
-            mesh.setMatrixAt(i, shape.matrix);
-        });
-        mesh.instanceMatrix.needsUpdate = true;
-    };
     return (
         <group>
-            <GroundPatch at={[0, 0.028, -3]} size={[8, 71]} color="#b7b9ae" seed={9} />
-            <GroundPatch at={[0, 0.019, 11]} size={[57, 5.6]} color="#c3c7bd" seed={73} />
-            <Scenery pieces={walls} shadow />
-            <instancedMesh ref={mesh => setRoofs(mesh, 2.86)} args={[roof, undefined, huts.length]} castShadow>
-                <meshStandardMaterial color="#665143" roughness={1} />
-            </instancedMesh>
-            <instancedMesh ref={mesh => setRoofs(mesh, 3.04)} args={[snow, undefined, huts.length]}>
-                <meshStandardMaterial color="#d9e2e4" roughness={1} />
-            </instancedMesh>
+            <GroundPatch at={[1.4, 0.028, -20]} size={[12, 96]} color="#b4b9b8" seed={9} />
+            <GroundPatch at={[0, 0.019, 17]} size={[84, 9]} color="#c0c6c6" seed={73} />
+            <WinterCamp />
             <Fire position={[-2.5, 0, 12]} scale={0.78} />
-            <Fire position={[-24, 0, 16]} scale={0.85} />
-            <Fire position={[22, 0, 14]} scale={0.77} />
-            <Standard side="continental" at={[6.9, 0.04, 7.6]} height={6.8} />
-            <Camp at={[-25, 0, 15]} long={3} rows={2} scale={1.75} bells={false} />
-            <Grove at={[0, 0, -54]} count={41} span={[171, 19]} snowy seed={8} />
-            <Grove at={[-55, 0, -12]} count={20} span={[17, 75]} snowy seed={41} />
-            <Grove at={[54, 0, -12]} count={20} span={[17, 75]} snowy seed={462} />
+            <Fire position={[-23, 0, 13]} scale={0.85} />
+            <Fire position={[21, 0, 15]} scale={0.8} />
+            <Standard side="continental" at={[8.6, 0.04, 9.4]} height={9.4} />
+            <Camp at={[-31, 0, 26]} long={3} rows={1} scale={2.28} bells={false} />
+            <Grove at={[0, 0, -86]} count={46} span={[190, 22]} snowy seed={8} />
+            <Grove at={[-76, 0, -20]} count={24} span={[17, 95]} snowy seed={41} />
+            <Grove at={[76, 0, -20]} count={24} span={[17, 95]} snowy seed={462} />
             <CampDetails />
-            <MessLine/>
-            <Snowfall center={-5} />
+            <Snowfall center={2} count={1100} />
         </group>
     );
 }
@@ -503,6 +455,9 @@ export function London() {
             <Grove at={[-10.5, 0, 49]} count={15} span={[5, 79]} seed={11} />
             <Grove at={[10.5, 0, 49]} count={15} span={[5, 79]} seed={19} />
             <Cathedral at={[-62, 0.9, -124]} />
+            <Formation role="british" at={[-6.6, 0.05, -6]} yaw={Math.PI / 2} count={8} columns={8} />
+            <Formation role="british" at={[6.6, 0.05, -6]} yaw={-Math.PI / 2} count={8} columns={8} />
+            <Courier from={[0.4, 0.05, 30]} to={[0.4, 0.05, -20]} seconds={5} />
             <River at={[0, 0.41, -90]} width={510} depth={29} />
             <Rowhouses district="london" />
             <Standard side="british" at={[-10, 0, -13]} height={8} />
@@ -568,7 +523,7 @@ export function PhiladelphiaWinter() {
             <Grove at={[69, 0, -25]} count={24} span={[26, 101]} snowy seed={53} />
             {captured ? <Capture /> : <Actor role="washington" at={[-23, 0, 24]} yaw={2.58} gesture="offer" />}
             {beat === 'ending' && <EndingFrame scene="prisoner" />}
-            <Snowfall center={-34} />
+            <Snowfall center={-34} count={900} />
         </group>
     );
 }

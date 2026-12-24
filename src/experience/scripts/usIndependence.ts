@@ -195,10 +195,10 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'philadelphia',
             next: 'explore-philadelphia',
             shots: [
-                { path: [[-14, 14, 58], [-9, 12, 49]], lookPath: [[0, 11, -12]], duration: 8, fov: 47 },
-                { path: [[-9, 12, 49], [-6, 10, 44]], lookPath: [[-4, 16, -15]], duration: 8, fov: 48 },
-                { path: [[-6, 10, 44], [-7, 12, 58]], lookPath: [[0, 18, -21]], duration: 7, fov: 48 },
-                { path: [[-7, 12, 58], [1, 9, 49]], lookPath: [[0, 16, -20]], duration: 8, fov: 47 },
+                { path: [[33, 4.2, 50], [21, 5.4, 47]], lookPath: [[4, 9.5, -20], [2, 12, -26]], duration: 8, fov: 50 },
+                { path: [[-3.8, 5, 17], [-5.6, 4.6, 14.6]], lookPath: [[-11.4, 3.5, 6.6]], duration: 8, fov: 44 },
+                { path: [[2.4, 3.6, 12], [.8, 4.2, 0]], lookPath: [[0, 9, -30], [0, 13, -36]], duration: 7, fov: 54 },
+                { path: [[-7, 17, 60], [1, 10, 49]], lookPath: [[0, 14, -20]], duration: 8, fov: 47 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Philadelphia, the summer of 1776. Thirteen British colonies have been at war with their own king for more than a year.', hold: 3.5 },
@@ -300,7 +300,7 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'london',
             next: 'valley-forge-intro',
             shots: [
-                { path: [[-95, 43, 5], [-74, 35, 2]], lookPath: [[-52, 13, -91]], duration: 7, fov: 47 },
+                { path: [[2.6, 3.4, 37], [-1.6, 4.4, 20]], lookPath: [[0, 7.4, -34], [0, 8.6, -34]], duration: 7, fov: 48 },
                 { path: [[2.6, 5.3, 14.5], [0.5, 4.7, 11.6]], lookPath: [[-0.7, 3.5, -1.2]], duration: 7, fov: 45 },
                 { path: [[-0.7, 4.7, 11.9], [-2.8, 5.2, 15.3]], lookPath: [[-0.42, 3.7, -1.2]], duration: 8, fov: 47 },
             ],
@@ -364,9 +364,9 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'valley-forge',
             next: 'valley-forge-choice',
             shots: [
-                { path: [[14, 8, 34], [9, 7, 29]], lookPath: [[0, 3.2, 8]], duration: 7, fov: 51 },
-                { path: [[18, 7.8, 33], [11.6, 6, 27]], lookPath: [[0, 3.1, 13]], duration: 8, fov: 47 },
-                { path: [[4.2, 6.7, 28], [1.7, 5.6, 25]], lookPath: [[0, 3.2, 11.5]], duration: 7.5, fov: 45 },
+                { path: [[-7.4, 11.5, 27], [-5, 8.4, 20]], lookPath: [[4, 4, -30], [3.4, 3.2, -22]], duration: 8, fov: 50 },
+                { path: [[7.6, 1.5, 13.4], [6.6, 1.7, 10.4]], lookPath: [[1.6, 1.5, -5], [1.6, 2.4, -5]], duration: 8, fov: 48 },
+                { path: [[5.4, 5.2, 21.5], [3, 4.6, 18.4]], lookPath: [[-0.6, 3, 10]], duration: 7.5, fov: 45 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Valley Forge, Pennsylvania. December 1777. Twelve thousand men march into winter camp eighteen miles from British-held Philadelphia.', hold: 3.5 },

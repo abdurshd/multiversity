@@ -10,12 +10,11 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Extra } from '../people/Figures';
 import { mosaicTexture, rosette } from './textures';
-import { mulberry32 } from './parts';
 
 const FINISHES = {
     stone: '#c5af87', ivory: '#eee0be', tile: '#257f86', wood: '#513b29',
     brass: '#ba904b', terracotta: '#a9623c', leaves: '#3f6250',
-    wine: '#903e44', linen: '#d2b480', glow: '#ffc578',
+    wine: '#903e44', soil: '#6d5136', linen: '#d2b480', glow: '#ffc578',
 };
 type Finish = keyof typeof FINISHES;
 type V3 = [number, number, number];
@@ -23,7 +22,7 @@ type V3 = [number, number, number];
 function makeDetails() {
     const parts: Record<Finish, THREE.BufferGeometry[]> = {
         stone: [], ivory: [], tile: [], wood: [], brass: [], terracotta: [],
-        leaves: [], wine: [], linen: [], glow: [],
+        leaves: [], soil: [], wine: [], linen: [], glow: [],
     };
     const put = (finish: Finish, geometry: THREE.BufferGeometry, position: V3, rotation: V3 = [0, 0, 0]) => {
         const matrix = new THREE.Matrix4().compose(new THREE.Vector3(...position), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rotation)), new THREE.Vector3(1, 1, 1));
@@ -56,20 +55,12 @@ function makeDetails() {
     }
     box('stone', [2.2, 0.22, 2], [0, 0.56, -10]);
 
-    // Eight-point mosaic medallions: two layered diamonds, not printed decals.
-    for (const [x, z] of [[-10, -10], [10, -10], [-10, 12], [10, 12]]) {
-        box('ivory', [4.4, 0.06, 4.4], [x, 0.09, z], [0, Math.PI / 4, 0]);
-        box('tile', [3.7, 0.06, 3.7], [x, 0.13, z]);
-        box('tile', [3.7, 0.06, 3.7], [x, 0.14, z], [0, Math.PI / 4, 0]);
-        box('ivory', [1.7, 0.06, 1.7], [x, 0.18, z], [0, Math.PI / 4, 0]);
-        box('brass', [0.7, 0.06, 0.7], [x, 0.22, z]);
-    }
-
-    // Clipped cypress gardens frame, rather than conceal, the three monuments.
+    // Raised beds for the shade trees.
     for (const x of [-22, 22]) {
-        for (const z of [-17, -6, 13]) {
-            box('stone', [3.6, 0.5, 3.6], [x, 0.25, z]);
-            box('tile', [3.25, 0.14, 3.25], [x, 0.54, z]);
+        for (const z of x < 0 ? [-15, -3] : [-10, 3]) {
+            const at = x < 0 ? x + 1 + (z + 15) / 24 : x - 1 - (z + 10) / 26;
+            box('stone', [3, 0.5, 3], [at, 0.25, z]);
+            box('soil', [2.6, 0.14, 2.6], [at, 0.46, z]);
         }
     }
 
@@ -77,12 +68,11 @@ function makeDetails() {
     for (const [x, z] of [[-7, -21], [7, -21], [-19, 18], [19, 18], [-5, 43], [23, 43], [-3, 56], [25, 56]]) {
         column('stone', 0.4, 0.5, [x, 0.25, z]);
         column('wood', 0.12, 3.2, [x, 1.8, z]);
-        column('brass', 0.35, 0.12, [x, 3.2, z]);
-        column('glow', 0.22, 0.65, [x, 3.55, z]);
-        put('brass', new THREE.ConeGeometry(0.42, 0.38, 6), [x, 4.05, z]);
-        for (let i = 0; i < 4; i++) {
-            const a = i * Math.PI / 2;
-            column('brass', 0.035, 0.8, [x + Math.cos(a) * 0.25, 3.6, z + Math.sin(a) * 0.25]);
+        put('brass', new THREE.CylinderGeometry(0.42, 0.16, 0.34, 10, 1, true), [x, 3.5, z]);
+        put('glow', new THREE.ConeGeometry(0.24, 0.62, 9), [x, 3.86, z]);
+        for (let i = 0; i < 6; i++) {
+            const a = i * Math.PI / 3;
+            box('brass', [0.05, 0.4, 0.05], [x + Math.cos(a) * 0.38, 3.66, z + Math.sin(a) * 0.38]);
         }
     }
 
@@ -166,111 +156,18 @@ export function SamarkandDetails({ dusk }: { dusk: boolean }) {
         {batches.map(({ finish, geometry }) => <mesh key={finish} geometry={geometry} castShadow receiveShadow>
             <meshStandardMaterial color={FINISHES[finish]} map={finish === 'tile' ? tile : null}
                 roughness={finish === 'brass' ? 0.4 : 0.87} metalness={finish === 'brass' ? 0.55 : 0}
-                side={finish === 'wine' || finish === 'linen' ? THREE.DoubleSide : THREE.FrontSide}
+                side={finish === 'wine' || finish === 'linen' || finish === 'brass' ? THREE.DoubleSide : THREE.FrontSide}
                 emissive={finish === 'glow' ? '#ffb354' : '#000000'} emissiveIntensity={finish === 'glow' ? (dusk ? 2 : 0.2) : 0} />
         </mesh>)}
         <RillWater dusk={dusk} />
     </group>;
 }
 
-const brick = '#a28261';
 const limestone = '#d2bb91';
 const lapis = '#224a71';
 const jade = '#2d807e';
 const gold = '#c68f4b';
 const walnut = '#50332a';
-
-function skylineDome(set: SetPieces, radius: number, origin: V3, tall: boolean, color: string) {
-    const [x, y, z] = origin;
-    const drum = radius * 0.66;
-    set.cylinder(limestone, radius * 0.91, radius * 0.96, drum, [x, y + drum / 2, z], 24);
-    for (let i = 0; i < 20; i++) {
-        const a = i * Math.PI / 10;
-        const p: V3 = [x + Math.sin(a) * radius * 0.95, y + drum / 2, z + Math.cos(a) * radius * 0.95];
-        set.box(lapis, [radius * 0.16, drum * 0.58, radius * 0.06], p, [0, a, 0]);
-        set.box(gold, [radius * 0.035, drum * 0.52, radius * 0.07], p, [0, a, 0]);
-    }
-    const profile = [[0.87, 0], [0.98, 0.16], [1, 0.36], [0.88, 0.62], [0.65, 0.82], [0.35, 0.99], [0.12, 1.17], [0, 1.34]];
-    const h = radius * (tall ? 1.36 : 0.86);
-    const surface = new THREE.LatheGeometry(profile.map(([r, v]) => new THREE.Vector2(r * radius, v * h)), 48);
-    const vertices = surface.attributes.position;
-    for (let i = 0; i < vertices.count; i++) {
-        const angle = Math.atan2(vertices.getX(i), vertices.getZ(i));
-        const rib = 1 + Math.cos(angle * 24) * (tall ? 0.033 : 0.014);
-        vertices.setX(i, vertices.getX(i) * rib);
-        vertices.setZ(i, vertices.getZ(i) * rib);
-    }
-    surface.computeVertexNormals();
-    set.add(color, surface, [x, y + drum, z]);
-    set.cylinder(gold, radius * 0.86, radius * 0.86, 0.15, [x, y + drum - 0.12, z], 32);
-    set.cylinder(gold, 0.045, 0.11, 0.92, [x, y + drum + h * 1.34 + 0.35, z], 8);
-    set.orb('#e1b86b', [0.18, 0.22, 0.18], [x, y + drum + h * 1.34 + 0.66, z]);
-}
-
-function makeNeighborhood() {
-    const set = new SetPieces();
-    const rand = mulberry32(1404);
-    for (const [cx, cz] of [[-58, -35], [-62, 6], [-29, -65], [8, -66], [68, -5], [64, 20], [43, 53], [-28, 63], [8, 72], [-70, 34]]) {
-        for (let i = 0; i < 9; i++) {
-            const x = cx + (i % 3 - 1) * 7.7 + (rand() - 0.5) * 1.4;
-            const z = cz + (Math.floor(i / 3) - 1) * 7.4;
-            const h = 2.5 + rand() * 3;
-            const color = ['#b78e64', '#cbad83', '#ae8264', '#c4a175'][i % 4];
-            set.box(color, [5.9, h, 5.2], [x, h * 0.5, z]);
-            set.box('#8e6a50', [6, 0.2, 5.3], [x, h + 0.1, z]);
-            set.box(color, [6.05, 0.52, 0.24], [x, h + 0.34, z + 2.54]);
-            set.box(walnut, [0.64, 1.15, 0.1], [x - 0.7, 0.59, z + 2.61]);
-            set.box('#614b3d', [1.2, 0.65, 0.13], [x + 1.2, h - 0.94, z + 2.62]);
-            set.box('#e0c39a', [1.4, 0.16, 0.32], [x + 1.2, h - 1.31, z + 2.73]);
-            if (i % 3 === 0) {
-                set.box('#ae896a', [0.23, 1.45, 7.0], [x + 3.2, 0.72, z + 1.9]);
-                set.cylinder(jade, 0.28, 0.48, 0.7, [x - 1.9, h + 0.48, z - 1.8], 8);
-            }
-        }
-    }
-    return set.finish();
-}
-
-function makeTombCladding() {
-    const set = new SetPieces();
-    for (let i = 0; i < 8; i++) {
-        const a = (i + 0.5) * Math.PI / 4;
-        const x = Math.sin(a) * 6.67;
-        const z = Math.cos(a) * 6.67;
-        set.box(lapis, [3.68, 4.42, 0.17], [x, 4.58, z], [0, a, 0]);
-        set.box(limestone, [3.4, 4.14, 0.19], [x, 4.58, z], [0, a, 0]);
-        set.box(jade, [2.75, 3.54, 0.24], [x, 4.58, z], [0, a, 0]);
-        set.box(gold, [1.45, 1.45, 0.29], [x, 4.56, z], [0, a, Math.PI / 4]);
-    }
-    skylineDome(set, 4.92, [0, 8.48, 0], true, '#327f93');
-    return set.finish();
-}
-
-function makeCityGate() {
-    const set = new SetPieces();
-    for (const x of [-5.8, 5.8]) {
-        set.cylinder(brick, 2.25, 3.07, 10.8, [x, 5.4, 0], 10);
-        set.cylinder(limestone, 2.62, 2.37, 0.75, [x, 10.6, 0], 10);
-        set.add(jade, new THREE.ConeGeometry(2.4, 2.9, 10), [x, 12.3, 0]);
-        set.box(lapis, [0.64, 2.3, 0.28], [x, 7.2, 2.5]);
-    }
-    for (const x of [-3.48, 3.48]) {
-        set.box(limestone, [1.2, 6.2, 8.6], [x, 3.12, -0.15]);
-        set.box(walnut, [0.4, 4.7, 4.6], [x * 0.85, 2.36, -2.02]);
-    }
-    set.box(brick, [8, 3.2, 8.65], [0, 7.3, -0.15]);
-    set.box(jade, [8.5, 0.48, 0.5], [0, 8.8, 4.24]);
-    set.box(gold, [1.5, 1.5, 0.4], [0, 7.42, 4.27], [0, 0, Math.PI / 4]);
-    return set.finish();
-}
-
-export function SamarkandLandmarks() {
-    return <>
-        <TimurSet build={makeNeighborhood} />
-        <group position={[-48, 0, 42]} rotation={[0, Math.PI / 5, 0]}><TimurSet build={makeTombCladding} /></group>
-        <group position={[0, 0, 95]}><TimurSet build={makeCityGate} /></group>
-    </>;
-}
 
 export function BasinRim() {
     const build = useCallback(() => {
