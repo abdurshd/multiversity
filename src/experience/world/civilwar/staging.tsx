@@ -152,6 +152,22 @@ export function CouncilTable({ document, interior = false }: {
     </group>;
 }
 
+/** Guests on the platform, a line of General Scott's soldiers and the crowd below, on 4 March 1861. */
+const INAUGURATION: Member[] = (() => {
+    const rand = mulberry32(1861), out: Member[] = [], men = ['victorian-gent', 'victorian-man', 'victorian-man-2'], women = ['victorian-woman', 'victorian-woman-2', 'victorian-woman-3'];
+    const coats = ['#33323a', '#4a3f38', '#3b4450', '#51463f', '#5a5148'], gowns = ['#6d4d5c', '#4f6a78', '#7a6a4a', '#5c6b56', '#8a5b4f'];
+    const stand = (x: number, y: number, z: number, facing: number) => {
+        const lady = rand() < .3, n = out.length;
+        out.push({ kind: (lady ? women : men)[n % 3], position: [x + (rand() - .5) * .7, y, z + (rand() - .5) * .7], facing: facing + (rand() - .5) * .3, clip: rand() < .12 ? 'clap' : resting(n), phase: rand() * 9, size: (lady ? .94 : 1) * (.96 + rand() * .08), tint: (lady ? gowns : coats)[n % 5] });
+    };
+    for (const z of [-4.4, -6.3]) for (let x = -13; x <= 13; x += 1.9) if (z < -5 || Math.abs(x) > 4.6) stand(x, 1.8, z, -x * .03);
+    for (let x = -15.6; x <= 15.7; x += 2.6) out.push({ kind: 'civilwar', position: [x, 0, 4.5], facing: 0, clip: 'breathe', phase: rand() * 9, tint: '#33456f' });
+    // where the camera passes over their heads
+    const lens = [[5.2, 19], [3.4, 16.5], [1.6, 14], [-.7, 12.5], [-3, 11], [-.2, 11], [2.6, 11]];
+    for (let row = 0; row < 9; row++) for (let x = -20 + row % 2; x <= 20; x += 2.1) { const z = 7 + row * 2.2; if (lens.every(([a, b]) => Math.hypot(x - a, z - b) > 2.3)) stand(x, 0, z, Math.PI + x * .025); }
+    return out;
+})();
+
 export function WashingtonAction({ id }: { id: string }) {
     const line = useExperience(s => s.narrationIndex);
     if (id.startsWith('buyout') || id === 'peaceful-abolition') {
@@ -165,9 +181,10 @@ export function WashingtonAction({ id }: { id: string }) {
         </group>;
     }
     if (id === 'inauguration') return <group position={[0, 0, -56]}>
-        <Blocks pieces={Array.from({ length: 8 }, (_, i): Block => ({
+        <Crowd members={INAUGURATION} metre={3.05} />
+        <group scale={[1, 0.548, 1]}><Blocks pieces={Array.from({ length: 8 }, (_, i): Block => ({
             position: [0, 0.17 + i * 0.21, -i * 0.52], size: [35 - i * 0.64, 0.35 + i * 0.42, 7.3], color: i % 2 ? '#aea595' : '#c4b59e',
-        }))} />
+        }))} /></group>
         <Blocks pieces={[
             { position: [0, 2.65, 0.4], size: [1.9, 2.0, 0.85], color: '#6b4c36' },
             { position: [0, 3.71, 0.4], size: [2.2, 0.18, 1.02], color: '#997147' },
