@@ -41,7 +41,7 @@ export function Cosmos({ tones, thick = 1, turn = 0, dim = 1 }: { tones: [string
                     for (int i = 0; i < 3; i++) {
                         float k = 90. + float(i) * 95.; vec3 g = d * k, cell = floor(g); float h = hash(cell + float(i) * 31.);
                         vec3 off = fract(g) - .5 - (vec3(hash(cell + 1.7), hash(cell + 3.1), hash(cell + 5.9)) - .5) * .5;
-                        float star = step(.976 - band * .02, h) * smoothstep(.26, .0, length(off));
+                        float star = step(.976 - band * .02, h) * (1. - smoothstep(.0, .26, length(off)));
                         c += mix(vec3(1., .82, .62), vec3(.72, .84, 1.), hash(cell + 8.)) * star * star * (2.6 - float(i) * .7);
                     }
                     gl_FragColor = vec4(c, 1.);
@@ -79,7 +79,7 @@ export function Giant({ at, size, tones, light, tilt = .42, rings = true }: { at
             fragmentShader: `${NOISE} uniform vec3 a, b, c; varying vec2 vR;
                 void main() {
                     float r = length(vR), n = noise(vec3(r * 34., 1., 1.)) * .6 + noise(vec3(r * 110., 4., 1.)) * .4;
-                    float gap = smoothstep(.0, .02, abs(r - 1.92)) * smoothstep(1.3, 1.42, r) * smoothstep(2.4, 2.25, r);
+                    float gap = smoothstep(.0, .02, abs(r - 1.92)) * smoothstep(1.3, 1.42, r) * (1. - smoothstep(2.25, 2.4, r));
                     gl_FragColor = vec4(mix(b, c, n) * (.5 + n), gap * (.18 + n * .75));
                     #include <colorspace_fragment>
                 }`,
@@ -113,6 +113,6 @@ export function NearSun({ at, size, power = 1 }: { at: Vec3; size: number; power
     useFrame(({ clock }) => { paint.uniforms.time.value = clock.elapsedTime; });
     return <group position={at}>
         <mesh material={paint} scale={size}><sphereGeometry args={[1, 72, 48]} /></mesh>
-        {([[3.4, '#ffb050', .75], [7, '#ff7a30', .32], [12, '#a8481c', .16]] as const).map(([k, tone, o]) => <sprite key={k} scale={size * k} renderOrder={-1}><spriteMaterial map={softSprite()} color={tone} opacity={o * power} transparent depthWrite={false} blending={AdditiveBlending} fog={false} /></sprite>)}
+        {([[3.2, '#ffb050', .7], [5.4, '#ff7a30', .24], [8.5, '#a8481c', .09]] as const).map(([k, tone, o]) => <sprite key={k} scale={size * k} renderOrder={-1}><spriteMaterial map={softSprite()} color={tone} opacity={o * power} transparent depthWrite={false} blending={AdditiveBlending} fog={false} /></sprite>)}
     </group>;
 }

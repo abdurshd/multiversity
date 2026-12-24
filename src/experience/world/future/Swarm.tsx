@@ -52,7 +52,7 @@ function Mercury({ healed }: { healed: boolean }) {
         side: DoubleSide, uniforms: { time: { value: 0 }, heat: { value: healed ? .12 : 1 } },
         vertexShader: 'varying vec3 vP, vN, vV; void main() { vP = position; vec4 w = modelMatrix * vec4(position, 1.); vN = normalize(mat3(modelMatrix) * normal); vV = cameraPosition - w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
         fragmentShader: `${NOISE} uniform float time, heat; varying vec3 vP, vN, vV;
-            float dish(vec3 p, float k) { vec3 g = p * k, i = floor(g); float best = 0.; for (int x = 0; x < 2; x++) for (int y = 0; y < 2; y++) for (int z = 0; z < 2; z++) { vec3 c = i + vec3(float(x), float(y), float(z)); vec3 at = c + (vec3(hash(c), hash(c + 3.), hash(c + 7.)) - .5) * .7; float r = .18 + .3 * hash(c + 11.), d = length(g - at) / r; best += smoothstep(1.25, 1., d) * smoothstep(.75, 1., d) * .8 - smoothstep(.95, .3, d) * .5; } return best; }
+            float dish(vec3 p, float k) { vec3 g = p * k, i = floor(g); float best = 0.; for (int x = 0; x < 2; x++) for (int y = 0; y < 2; y++) for (int z = 0; z < 2; z++) { vec3 c = i + vec3(float(x), float(y), float(z)); vec3 at = c + (vec3(hash(c), hash(c + 3.), hash(c + 7.)) - .5) * .7; float r = .18 + .3 * hash(c + 11.), d = length(g - at) / r; best += (1. - smoothstep(1., 1.25, d)) * smoothstep(.75, 1., d) * .8 - (1. - smoothstep(.3, .95, d)) * .5; } return best; }
             void main() {
                 vec3 p = normalize(vP);
                 float bite = dot(p, normalize(vec3(.62, .22, .75))) + (fbm(p * 4.) - .5) * .34, step_ = floor(bite * 22.) / 22.;
@@ -62,7 +62,7 @@ function Mercury({ healed }: { healed: boolean }) {
                 float day = max(0., dot(n, normalize(vec3(.75, .35, -.2))) * .9 + relief * .13);
                 vec3 rock = mix(vec3(.2, .175, .155), vec3(.5, .45, .4), fbm(p * 7.)) * (1. + relief * .28);
                 vec3 c = rock * (day * 1.7 + .13);
-                float cut = smoothstep(.34, .4, bite), lip = smoothstep(.03, .0, abs(fract(bite * 22.) - .5) - .42);
+                float cut = smoothstep(.34, .4, bite), lip = 1. - smoothstep(.0, .03, abs(fract(bite * 22.) - .5) - .42);
                 c = mix(c, vec3(.17, .11, .085) * (.6 + hash(vec3(step_)) * .8), cut);
                 float seam = smoothstep(.42, .72, bite) * pow(noise(p * 16. + time * .05), 1.6);
                 c += vec3(1.5, .5, .1) * heat * (seam * 1.3 + cut * lip * .45 * step(.4, noise(vec3(step_ * 90., p.x * 26., p.y * 26.))));
@@ -71,13 +71,22 @@ function Mercury({ healed }: { healed: boolean }) {
                 #include <colorspace_fragment>
             }`,
     }), [healed]);
-    useEffect(() => () => paint.dispose(), [paint]);
-    useFrame(({ clock }) => { paint.uniforms.time.value = clock.elapsedTime; if (spin.current) spin.current.rotation.y = clock.elapsedTime * .012; });
+    // the iron heart, cracked and glowing
+    const core = useMemo(() => new ShaderMaterial({
+        uniforms: { time: { value: 0 }, heat: { value: healed ? .25 : 1 } },
+        vertexShader: 'varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+        fragmentShader: `${NOISE} uniform float time, heat; varying vec3 vP;
+            void main() { vec3 p = normalize(vP); float a = fbm(p * 4. + time * .02), crack = 1. - smoothstep(.0, .09, abs(a - .5)); gl_FragColor = vec4(mix(vec3(.16, .05, .025), vec3(1.6, .62, .14), clamp(crack + smoothstep(.55, .75, a) * .5, 0., 1.)) * heat, 1.);
+                #include <colorspace_fragment>
+            }`,
+    }), [healed]);
+    useEffect(() => () => { paint.dispose(); core.dispose(); }, [paint, core]);
+    useFrame(({ clock }) => { paint.uniforms.time.value = core.uniforms.time.value = clock.elapsedTime; if (spin.current) spin.current.rotation.y = clock.elapsedTime * .012; });
     return <group position={[-90, 30, -190]}>
         <mesh material={paint} scale={40}><sphereGeometry args={[1, 96, 64]} /></mesh>
-        <mesh scale={healed ? 20 : 24}><icosahedronGeometry args={[1, 4]} /><meshBasicMaterial color={healed ? '#5a2a14' : '#ff8a30'} toneMapped={false} fog={false} /></mesh>
+        <mesh material={core} scale={15}><sphereGeometry args={[1, 48, 32]} /></mesh>
         <group ref={spin}><Model build={buildScaffold} roughness={.4} metalness={.6} grain="none" /></group>
-        {!healed && <sprite scale={92} position={[20, 8, 24]}><spriteMaterial map={softSprite()} color="#ff8a3a" opacity={.4} transparent depthWrite={false} blending={AdditiveBlending} fog={false} /></sprite>}
+        {!healed && <sprite scale={92} position={[20, 8, 24]}><spriteMaterial map={softSprite()} color="#ff8a3a" opacity={.24} transparent depthWrite={false} blending={AdditiveBlending} fog={false} /></sprite>}
     </group>;
 }
 /** Hoops and lifts that hold the open half together. */
@@ -182,7 +191,7 @@ export function Space2200() {
         {!garden && <Stream />}
         <Tugs />
         <Model build={buildDeck} roughness={.4} metalness={.55} grain="none" />
-        <mesh rotation-x={-Math.PI / 2} position={[0, 0, MIDDLE]} receiveShadow><circleGeometry args={[45.4, 96]} /><meshStandardMaterial map={floor} roughness={.42} metalness={.4} userData-grain="none" /></mesh>
+        <mesh rotation-x={-Math.PI / 2} position={[0, 0, MIDDLE]} receiveShadow><circleGeometry args={[45.4, 96]} /><meshStandardMaterial map={floor} roughness={.74} metalness={.12} userData-grain="none" /></mesh>
         <mesh position={[0, 1.9, MIDDLE]}><cylinderGeometry args={[46, 46, 3, 96, 1, true]} /><meshStandardMaterial color="#bfe0f2" transparent opacity={.1} roughness={.05} metalness={.4} side={DoubleSide} depthWrite={false} userData-grain="none" /></mesh>
         <mesh position={[0, .56, MIDDLE]} rotation-x={Math.PI / 2}><torusGeometry args={[45.4, .1, 6, 128]} /><meshBasicMaterial color="#6fd0ff" toneMapped={false} /></mesh>
         <Many build={buildMind} spots={MINDS} roughness={.3} metalness={.6} grain="none" />
