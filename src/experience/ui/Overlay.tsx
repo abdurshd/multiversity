@@ -399,8 +399,6 @@ function BattleOverlay() {
     const field = battleDeployment(beat);
     const { era, icons } = orderStyle(battle.era, battle.orders);
     const outcome = hud.outcome;
-    const units = chapter === 'timur-legacy' &&
-        <small className="timur-units">{t('experience-timur-legacy:fieldNotes.units')}</small>;
 
     const pickTactic = (opt: TacticalOption) => {
         const sim = simRef.state;
@@ -475,7 +473,6 @@ function BattleOverlay() {
                                 <div className="mv-brief-mission">
                                     <h3>{t('battle.objective_label')}</h3>
                                     <p className="mv-brief-objective">{battle.objective}</p>
-                                    {units}
                                     {!!forces?.delta && <strong>{t('street.reinforcements',{change:(forces.delta>0?'+':'')+forces.delta})}</strong>}
                                 </div>
                                 <DeploymentMap battle={battle} field={field} colors={colors} />
