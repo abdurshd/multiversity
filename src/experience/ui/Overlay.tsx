@@ -1,3 +1,5 @@
+import { OpeningTitle } from './Opening';
+import { useOpening } from './useOpening';
 import { SceneNotes } from './SceneNotes';
 import { TimurHistory } from './TimurHistory';
 import { Coach } from './Coach';
@@ -758,15 +760,18 @@ export function ExperienceOverlay({ ready }: { ready: boolean }) {
     const routed = useStreetBeat();
     const visit = useVisit();
     const record = useExperience(s=>s.recordOpen);
+    const opening = useOpening(ready);
+    const opened = useRef(false);
+    useEffect(() => { opened.current = opening; }, [opening]);
     if (visit && !record) return <><SoundDirector ready={ready}/><SoundToggle/><FieldNotes key={visit+beatId}/></>;
     return (
         <div className="absolute inset-0 pointer-events-none [&>*]:pointer-events-auto">
             <SoundDirector ready={ready} />
             <SoundToggle />
             <EndingVoice />
-            {ready && phase !== 'loading' && <PlaceTitle />}
+            {opening ? <OpeningTitle /> : ready && phase !== 'loading' && <PlaceTitle told={opened} />}
             {phase === 'loading' && <StartScreen />}
-            {phase === 'cinematic' && ready && <CinematicOverlay key={beatId} />}
+            {phase === 'cinematic' && ready && !opening && <CinematicOverlay key={beatId} />}
             {phase === 'explore' && <Wayfinder key={beatId} />}
             {phase === 'explore' && (accord && routed?.kind === 'explore' && !routed.walk ? <RussianEmpireOverlay key="russia" /> : timur && routed?.kind === 'explore' && !routed.walk ? <TimurExplore /> : <ExploreOverlay />)}
             {phase === 'choice' && (accord ? <RussianEmpireOverlay key="russia" /> : <ChoiceOverlay />)}

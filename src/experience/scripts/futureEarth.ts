@@ -435,7 +435,7 @@ export const futureEarthScript: ExperienceScript = {
             next: 'great-silence',
             cast: [{ id: 'raskin', position: [22, 0, -44], facing: -0.5, pose: 'command' }],
             shots: [
-                { path: [[12, 9, -24], [15, 8, -30]], lookPath: [[22, 7, -44]], duration: 6, fov: 40 },
+                { path: [[29, 7.4, -27], [27.4, 6.2, -31]], lookPath: [[18, 5.4, -48], [17, 8, -48]], duration: 6, fov: 54 },
                 { path: [[-46, 26, 12], [-38, 31, 20]], lookPath: [[0, 12, -50], [0, 34, -50]], duration: 9, fov: 54 },
                 { path: [[0, 30, 40], [0, 40, 70]], lookPath: [[0, 60, -120], [0, 90, -200]], duration: 9, fov: 56 },
             ],

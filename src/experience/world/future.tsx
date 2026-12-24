@@ -3,6 +3,8 @@ import { Many, type Spot } from './helix/Many';
 import { Towers } from './helix/Towers';
 import { buildCanopy, buildMast, buildPavilion, buildRotor, buildSeawall } from './future/lagos';
 import { buildRuins } from './future/ruin';
+import { buildMissile, buildShip } from './future/rockets';
+import { Rockets, type Flight } from './future/Exhaust';
 import { Model } from './Model';
 import { Mood } from '../look/Mood';
 import { MushroomCloud } from './coldwar/Blast';
@@ -181,28 +183,11 @@ function Planters({ spots, dead }: { spots: [number, number][]; dead: boolean })
     );
 }
 
-/** Four missiles climbing out of the silo field. */
-function Launch() {
-    const group = useRef<THREE.Group>(null);
-    useFrame(({ clock }) => {
-        group.current?.children.forEach((child, i) => {
-            const t = Math.max(0, clock.elapsedTime % 40 - 5 - i * 1.4);
-            child.position.y = 2 + t * t * 1.8;
-        });
-    });
-    return (
-        <group ref={group}>
-            {[-30, -10, 10, 30].map((x) => (
-                <group key={x} position={[x, 2, -50]}>
-                    <mesh castShadow><cylinderGeometry args={[1.3, 1.5, 12, 14]} /><meshStandardMaterial color="#d8dde2" metalness={0.5} roughness={0.35} /></mesh>
-                    <mesh position={[0, 7.6, 0]}><coneGeometry args={[1.3, 3.4, 14]} /><meshStandardMaterial color="#c8432a" /></mesh>
-                    <mesh position={[0, -8, 0]}><coneGeometry args={[1.6, 6, 12]} /><meshStandardMaterial color="#ffd27a" emissive="#ff8a2a" emissiveIntensity={3} transparent opacity={0.9} /></mesh>
-                    <pointLight position={[0, -8, 0]} color="#ff9a4a" intensity={220} distance={70} />
-                </group>
-            ))}
-        </group>
-    );
-}
+/** The missiles of the silo field leave one after another. */
+const SILO_FLIGHTS: Flight[] = [[-30, 2.6], [-10, .9], [10, 1.8], [30, 3.4]].map(([x, delay]) => ({ at: [x, .8, -50], delay, lean: [x * .0016, -.05] }));
+/** The answer of the other blocs, rising behind the city. */
+const FAR_FLIGHTS: Flight[] = [[-150, -300, 4.4], [-88, -340, 5.6], [-30, -390, 4.9], [46, -330, 6.2], [104, -370, 5.2], [170, -310, 6.8]].map(([x, z, delay]) => ({ at: [x, 20, z], delay, lean: [-x * .0012, .03] }));
+const SHIP_FLIGHT: Flight[] = [{ at: [92, 2, -150], delay: 1.4, lean: [-.05, 0] }];
 
 const LAGOS_PLANTERS: [number, number][] = [[-16, 30], [16, 30], [-18, 6], [18, -2], [-50, -34], [50, -30], [-34, -44], [52, 34], [-56, 38]];
 
@@ -270,7 +255,10 @@ export function Earth2100() {
             {!launching && [-30, -10, 10, 30].map((x) => (
                 <mesh key={x} position={[x, 0.7, -50]}><cylinderGeometry args={[3.2, 3.2, 0.4, 24]} /><meshStandardMaterial color="#52565a" metalness={0.6} roughness={0.4} /></mesh>
             ))}
-            {launching && <Launch />}
+            {launching && <>
+                <Rockets build={buildMissile} flights={SILO_FLIGHTS} metre={1.7} power={.62} spread={.4} ground={11} trail={40} />
+                <Rockets build={buildMissile} flights={FAR_FLIGHTS} metre={3} power={1.1} trail={34} ground={6} />
+            </>}
             <Pavilion dark={silent} />
             <Planters spots={LAGOS_PLANTERS} dead={silent} />
             {!battle && !silent && <>
@@ -286,7 +274,7 @@ export function Earth2100() {
             {federation && <>
                 {[-40, -28, 28, 40].map((x) => <Flag key={x} position={[x, 0, -18]} kind="earth" height={16} size={1.6} />)}
                 <Crowd spots={[{ at: [0, 0, 14], count: 50, spread: 26, facing: Math.PI }]} palette={citizens} seed={113} />
-                <Rocket at={[120, 0, -150]} />
+                <Rockets build={buildShip} flights={SHIP_FLIGHT} metre={1.7} power={.5} width={2.4} trail={60} ground={50} />
             </>}
             {upload && <>
                 {[-26, 26].map((x) => (
@@ -305,21 +293,6 @@ export function Earth2100() {
                 <SmokeColumn at={[96, 50, -4]} height={50} color="#2e2a28" />
             </>}
             <hemisphereLight args={silent ? ['#b07a5a', '#2a201a', 0.35] : ['#eef4f6', '#6a7a6a', 0.45]} />
-        </group>
-    );
-}
-
-function Rocket({ at }: { at: Vec3 }) {
-    const ref = useRef<THREE.Group>(null);
-    useFrame(({ clock }) => {
-        const t = clock.elapsedTime % 18;
-        if (ref.current) ref.current.position.set(at[0], at[1] + t * t * 1.4, at[2]);
-    });
-    return (
-        <group ref={ref} position={at}>
-            <mesh position={[0, 16, 0]}><cylinderGeometry args={[3, 3, 32, 16]} /><meshStandardMaterial color="#f2f4f6" metalness={0.3} roughness={0.4} /></mesh>
-            <mesh position={[0, 35, 0]}><coneGeometry args={[3, 7, 16]} /><meshStandardMaterial color="#2f5d8a" /></mesh>
-            <mesh position={[0, -6, 0]} scale={[1, 2.2, 1]}><coneGeometry args={[3.4, 10, 12]} /><meshStandardMaterial color="#ffb050" emissive="#ff8a2a" emissiveIntensity={3} transparent opacity={0.85} /></mesh>
         </group>
     );
 }

@@ -1,12 +1,12 @@
 /* Shared scenery helpers for the 20th-century and future worlds (Weimar, Cold War, Future Earth). */
 /* eslint-disable react-refresh/only-export-components */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useExperience } from '../../store';
 import type { Vec3 } from '../../types';
 import type { Placement } from '../greatwar/scenery';
 import { mulberry32 } from '../parts';
+import { softSprite } from '../textures';
 import { join, piece, pipe } from '../../battle/machines';
 import { armed, gaitFor, resting, soldiery, townsfolk, usePeriod } from '../../people/casting';
 import { Crowd as People, type Live, type Member } from '../../people/Crowd';
@@ -97,7 +97,11 @@ export function Column({ at, height, radius, color }: { at: Vec3; height: number
 }
 
 /** Cast-iron street lamps with a glazed lantern. */
-export function Lamps({ points, height = 7, lit = false, color = '#2c2d2b' }: { points: Vec3[]; height?: number; lit?: boolean; color?: string }) {
+export function Lamps({ points, height = 7, lit = false, color = '#2c2d2b', pools }: {
+    points: Vec3[]; height?: number; lit?: boolean; color?: string;
+    /** Height of the ground above each foot, where a warm pool of light falls at night. */
+    pools?: number;
+}) {
     const lamp = useMemo(() => {
         const lantern = height + .2, corner = Math.PI / 4;
         const post = new THREE.LatheGeometry([
@@ -112,9 +116,10 @@ export function Lamps({ points, height = 7, lit = false, color = '#2c2d2b' }: { 
                 piece(pipe(.12, .34, .48, 4), color, [0, lantern + .87, 0], [0, 0, 0]), piece(new THREE.SphereGeometry(.09, 10, 8), color, [0, lantern + 1.1, 0]),
             ]),
             glass: new THREE.CylinderGeometry(.37, .24, .8, 4).translate(0, lantern + .28, 0),
+            pool: new THREE.PlaneGeometry(height * 1.9, height * 1.9).rotateX(-Math.PI / 2).translate(0, pools ?? 0, 0),
         };
-    }, [height, color]);
-    useEffect(() => () => { lamp.iron.dispose(); lamp.glass.dispose(); }, [lamp]);
+    }, [height, color, pools]);
+    useEffect(() => () => { lamp.iron.dispose(); lamp.glass.dispose(); lamp.pool.dispose(); }, [lamp]);
     const place = useCallback((mesh: THREE.InstancedMesh | null) => {
         if (!mesh) return;
         const at = new THREE.Matrix4();
@@ -130,6 +135,9 @@ export function Lamps({ points, height = 7, lit = false, color = '#2c2d2b' }: { 
             <instancedMesh key={`glass-${points.length}`} ref={place} args={[lamp.glass, undefined, points.length]}>
                 <meshStandardMaterial color={lit ? '#ffe3a6' : '#d9dcd2'} roughness={.25} emissive="#ffc979" emissiveIntensity={lit ? 1.6 : .1} userData={{ grain: 'none' }} />
             </instancedMesh>
+            {pools !== undefined && <instancedMesh key={`pool-${points.length}`} ref={place} args={[lamp.pool, undefined, points.length]} renderOrder={2}>
+                <meshBasicMaterial map={softSprite()} color="#ff9f45" transparent opacity={.34} blending={THREE.AdditiveBlending} depthWrite={false} fog={false} />
+            </instancedMesh>}
         </group>
     );
 }
@@ -286,37 +294,5 @@ export function RoomShell({ width, depth, height, floor, wall, ceiling = '#d9d2c
     );
 }
 
-/** Rising smoke column built from soft sprites (fires, chimneys, launch sites). */
-export function SmokeColumn({ at, height = 30, color = '#4a4644', spread = 1, count = 14 }: { at: Vec3; height?: number; color?: string; spread?: number; count?: number }) {
-    const group = useRef<THREE.Group>(null);
-    const seeds = useMemo(() => {
-        const rand = mulberry32(Math.round(at[0] * 13 + at[2] * 7));
-        return Array.from({ length: count }, (_, i) => ({ phase: i / count, drift: rand() - 0.5, spin: rand() * 6 }));
-    }, [at, count]);
-    const material = useMemo(() => {
-        const canvas = document.createElement('canvas');
-        canvas.width = canvas.height = 64;
-        const ctx = canvas.getContext('2d')!;
-        const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-        g.addColorStop(0, 'rgba(255,255,255,0.9)');
-        g.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, 64, 64);
-        const map = new THREE.CanvasTexture(canvas);
-        return new THREE.SpriteMaterial({ map, color, transparent: true, depthWrite: false, opacity: 0.55 });
-    }, [color]);
-    useLayoutEffect(() => () => { material.map?.dispose(); material.dispose(); }, [material]);
-    useFrame(({ clock }) => {
-        const g = group.current;
-        if (!g) return;
-        const t = clock.elapsedTime * 0.12;
-        g.children.forEach((child, i) => {
-            const s = seeds[i];
-            const life = (s.phase + t) % 1;
-            const size = (3 + life * height * 0.45) * spread;
-            child.position.set(s.drift * life * height * 0.5 + life * life * height * 0.25, life * height, s.drift * 4);
-            child.scale.set(size, size, 1);
-        });
-    });
-    return <group ref={group} position={at}>{seeds.map((s) => <sprite key={s.phase} material={material} />)}</group>;
-}
+/** Rising smoke (fires, chimneys, launch sites). */
+export { SmokeColumn } from '../Flames';

@@ -18,6 +18,7 @@ import { clearWay, surveyStreet, type Clearance } from '../walk/clearance';
 import { walker } from '../walk/walkState';
 import { captain, layOut } from '../battle/leadership';
 import { FIELD_METRE } from '../battle/Troops';
+import { cut, shotOf } from './cut';
 
 const UPWARD = new THREE.Vector3(0, 1, 0);
 const v = (a: Vec3) => new THREE.Vector3(a[0], a[1], a[2]);
@@ -325,7 +326,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
 
         // behind the last page the picture stays alive: a slow drift towards what is left
         if (beat?.kind === 'ending' && !directedEnding && framed.current) {
-            if (!ready || reduced) return;
+            if (!ready || reduced || cut.closed) return;
             if (!clockRef.current) {
                 // some sets frame their own last picture
                 if (camera.position.distanceToSquared(farewell.current) > 1e-4) { framed.current = false; return; }
@@ -340,13 +341,11 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         }
 
         if (cinematic && compiled.length > 0) {
-            if (!ready) return;
+            if (!ready || cut.closed) return;
             const lineCount = Math.max(1, beat.narration.length);
             const shotCount = compiled.length;
             const moreShots = shotCount > lineCount;
-            const index = moreShots
-                ? Math.round(narrationIndex * (shotCount - 1) / Math.max(1, lineCount - 1))
-                : Math.floor(narrationIndex * shotCount / lineCount);
+            const index = shotOf(shotCount, lineCount, narrationIndex);
             const shot = compiled[index];
             const firstLine = moreShots ? narrationIndex : Math.ceil(index * lineCount / shotCount);
             const linesInShot = moreShots ? 1 : Math.ceil((index + 1) * lineCount / shotCount) - firstLine;
@@ -355,7 +354,8 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             const progress = ease((narrationIndex - firstLine + clockRef.current / duration) / linesInShot);
             shot.pos.getPoint(progress, shotPosition.current);
             shot.look.getPoint(progress, shotTarget.current);
-            const alpha = reduced ? 1 : 1 - Math.exp(-dt * 4);
+            const alpha = reduced || cut.snap ? 1 : 1 - Math.exp(-dt * 4);
+            cut.snap = false;
             camera.position.lerp(shotPosition.current, alpha);
             lookRef.current.lerp(shotTarget.current, alpha);
             if (camera.position.distanceToSquared(lookRef.current) > 0.001) camera.lookAt(lookRef.current);
@@ -523,7 +523,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             // Set the shot after OrbitControls updates. The establishing radius can
             // exceed the manual zoom limit, particularly at Westminster.
             if (arrivalTime.current < 4) {
-                if (ready) arrivalTime.current += dt * (walker.goal ? 3 : 1);
+                if (ready && !cut.closed) arrivalTime.current += dt * (walker.goal ? 3 : 1);
                 const t = ease(THREE.MathUtils.clamp((arrivalTime.current - 1.45) / 2.55, 0, 1));
                 controls.target.lerpVectors(overview.look, wanted, t);
                 camera.position.copy(wanted).add(overview.boom).lerp(overview.start, 1 - t);

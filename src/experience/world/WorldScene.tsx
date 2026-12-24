@@ -1,4 +1,5 @@
 import { Registan } from './samarkand/Registan';
+import { Meadow } from './timur/Meadow';
 import { Spindrift } from './colonial/winter';
 /* World renderer: composes the stylized environments used by experience beats. */
 import { lazy, useLayoutEffect, useMemo, useRef } from 'react';
@@ -391,8 +392,8 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         disc: { pos: [240, 260, 260], color: '#fbf2de', size: 22 }, clouds: true,
     },
     'berlin-fire-1933': {
-        skyTop: '#0b0e1a', skyHorizon: '#3e2a28', fog: '#2c201f', sun: '#ffb070',
-        sunPos: [10, 40, 70], ambient: 0.3, ground: '#3e4634', groundVar: '#353c2d',
+        skyTop: '#0c1428', skyHorizon: '#35405e', fog: '#262d42', sun: '#a9c0f2',
+        sunPos: [46, 58, 62], ambient: 0.3, ground: '#3e4634', groundVar: '#353c2d',
         disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 14 }, clouds: false,
     },
     'berlin-1944': {
@@ -446,7 +447,7 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         disc: { pos: [0, 400, -600], color: '#e4e8e6', size: 4 }, clouds: false,
     },
     'ai-campus': {
-        skyTop: "#132644", skyHorizon: "#5c4477", fog: "#332757", sun: '#7f93c4',
+        skyTop: '#10233f', skyHorizon: '#4d6488', fog: '#2b3c59', sun: '#a9c0ee',
         sunPos: [-50, 60, 50], ambient: 0.42, ground: '#2a3038', groundVar: '#242a32',
         disc: { pos: [-220, 240, -320], color: '#eef2ff', size: 13 }, clouds: false,
     },
@@ -568,7 +569,7 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 from={low ?? sunAt}
                 open={!indoors && !space && !NIGHT.has(environment)}
                 shadow={fine}
-                intensity={environment === 'barricade-1991' ? 1.1 : dark ? .55 : fighting ? (environment === 'el-alamein' ? 3.1 : 3.6) : onFoot ? (winter ? 2.6 : 3.2) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'western-front' ? 2.5 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.9 : 2.7}
+                intensity={environment === 'barricade-1991' ? 1.1 : dark ? .55 : fighting ? (environment === 'el-alamein' ? 3.1 : 3.6) : onFoot ? (winter ? 2.6 : 3.2) : environment === 'varennes' ? 0.8 : environment === 'fords-theatre' ? 0.25 : environment === 'berlin-fire-1933' ? 1.35 : environment === 'ai-campus' ? 1.5 : environment === 'western-front' ? 2.5 : environment === 'compiegne' ? 1.6 : environment === 'southwick-1944' ? 1.0 : environment === 'springfield' || environment === 'charleston-harbor' ? 1.9 : 2.7}
                 colour={fighting ? (environment === 'el-alamein' ? '#d9dcf0' : winter ? '#f3faff' : '#ffe2b2') : low ? '#b9d2ff' : env.sun}
             />
             <hemisphereLight args={[env.skyHorizon, indoors ? '#7d6a55' : env.ground, indoors || space ? .54 : .3]} />
@@ -910,9 +911,12 @@ function TimurWorld({ environment, visiting, fine }: { environment: TimurEnviron
         : frontierRetreat ? 'great-wall' : environment;
     const env = ENV[stage];
     const dusk = stage === 'samarkand-dusk';
-    const id = visiting ? 'street' : phase === 'ending' ? ending ?? 'historical-fragmentation' : beat?.id ?? 'intro';
+    // the scribe leaves the square only once, for the winter camp at Otrar
+    const id = visiting ? environment === 'winter-march' ? 'otrar-choice' : 'street' : phase === 'ending' ? ending ?? 'historical-fragmentation' : beat?.id ?? 'intro';
     const bedside = id === 'otrar-choice' || id === 'otrar-death';
     const winter = stage === 'winter-march';
+    // the answer to the khans is given in the tents outside the city
+    const meadow = stage === 'samarkand-day' && id.startsWith('khan-crisis');
     const look = useMemo<SkyLook>(() => ({
         top: bedside ? '#162434' : dusk ? '#33406a' : env.skyTop, horizon: bedside ? '#687c94' : dusk ? '#d08a5e' : env.skyHorizon,
         ground: env.ground, sun: dusk ? '#ffb98a' : env.sun, sunAt: env.sunPos, cover: winter ? .7 : dusk ? .3 : .38, disc: dusk ? 1.7 : 1.2,
@@ -923,11 +927,11 @@ function TimurWorld({ environment, visiting, fine }: { environment: TimurEnviron
         <Breeze />
         <fogExp2 attach="fog" args={[dusk ? '#b98a6c' : env.fog, winter ? .0021 : phase === 'battle' ? .0009 : .0011]} />
         <Sky look={look} fine={fine} light={bedside ? .55 : dusk ? .95 : .82} />
-        <hemisphereLight args={[dusk ? '#c8d3ec' : '#dce9f1', city ? '#d3a592' : env.ground, bedside ? 0.72 : dusk ? .5 : .42]} />
+        <hemisphereLight args={[dusk ? '#c8d3ec' : '#dce9f1', meadow ? '#a9ab7c' : city ? '#d3a592' : env.ground, bedside ? 0.72 : dusk ? .5 : .42]} />
         <Sun from={env.sunPos} intensity={bedside ? 0.7 : dusk ? 2.6 : 3.4} colour={dusk ? '#ffcb97' : env.sun} shadow={fine} open={!bedside} />
-        <Land environment={stage} base={env.ground} variant={env.groundVar} winter={winter} night={dusk} fine={fine} />
-        <Turf environment={stage} fine={fine} />
-        {stage === 'samarkand-day' || stage === 'samarkand-dusk' ? <Samarkand dusk={dusk} id={id} />
+        <Land environment={stage} base={meadow ? '#8d9a55' : env.ground} variant={meadow ? '#74843f' : env.groundVar} winter={winter} night={dusk} fine={fine} />
+        <Turf environment={meadow ? 'marengo' : stage} fine={fine} />
+        {meadow ? <Meadow /> : stage === 'samarkand-day' || stage === 'samarkand-dusk' ? <Samarkand dusk={dusk} id={id} />
             : stage === 'winter-march' ? <WinterMarch id={id} />
             : stage === 'great-wall' ? <GreatWallField victory={id === 'beijing-falls' || id === 'immortal-emir'} retreat={frontierRetreat} />
             : <AnatoliaField id={id} />}
@@ -946,7 +950,7 @@ const gardenTrees: Planted[] = [...[[-21, -15], [21, -10], [-20.5, -3], [20.5, 3
 
 function Samarkand({ dusk, id }: { dusk: boolean; id: string }) {
     const paving = useMemo(() => pavingTexture([24, 24]), []);
-    const court = ['explore-city', 'council-choice', 'consolidate-cinematic', 'heir-choice', 'khan-crisis', 'khan-crisis-pir', 'khan-crisis-council', 'succession-golden',
+    const court = ['explore-city', 'council-choice', 'consolidate-cinematic', 'heir-choice', 'succession-golden',
         'unified-succession'].includes(id);
     const aftermath = id === 'succession-collapse' || (id === 'street' && dusk);
     return <group>

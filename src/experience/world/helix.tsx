@@ -260,7 +260,7 @@ export function HelixCampus() {
             <pointLight position={[19, 7.6, 51]} intensity={60} distance={26} color="#ffdcae" />
             <GrowthBoard />
             <Lattice/>
-            <Lamps lit points={lamps} height={7.5} color="#39424d" />
+            <Lamps lit points={lamps} height={7.5} color="#39424d" pools={.1} />
             <CityTrees night spots={[[-34, -14], [40, 18], [-36, 22], [36, 36], [-30, -30], [28, -30], [-40, 2]]} />
             {/* the night picket by the gate */}
             <Crowd spots={[{ at: [-24, 0, 42], count: 9, spread: 11, facing: 1.3 }, { at: [-30, 0, 33], count: 4, spread: 5, facing: 1.5 }]} palette={TODAY_PEOPLE} seed={61} scale={6} />
@@ -268,10 +268,13 @@ export function HelixCampus() {
             <Sedan at={[30, 0, 46]} heading={Math.PI / 2} color="#2a313a" />
             <Sedan at={[38, 0, 40]} heading={Math.PI / 2} color="#4a3a36" />
             <SmokeColumn at={[-56, 14, -50]} height={26} color="#7b8794" spread={0.8} count={8} />
-            <pointLight position={[0, 7, -33]} intensity={160} distance={46} color="#ffdcae" />
+            <pointLight position={[0, 7, -31]} intensity={420} distance={58} color="#ffd29a" />
+            {/* the lamps along the path */}
+            <pointLight position={[0, 9, 38]} intensity={300} distance={40} color="#ffc98c" />
+            <pointLight position={[0, 9, 14]} intensity={260} distance={36} color="#ffc98c" />
             <pointLight position={[-20, 9, 9]} intensity={50} distance={22} color="#9fdcff" />
             <pointLight position={[20, 9, 9]} intensity={50} distance={22} color="#9fdcff" />
-            <hemisphereLight args={['#8fa2c8', '#1a1d24', 0.5]} />
+            <hemisphereLight args={['#93abd6', '#222833', 0.62]} />
         </group>
     );
 }

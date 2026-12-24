@@ -12,20 +12,18 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '../types';
-import { mulberry32 } from './parts';
 import { pavingTexture } from './textures';
 import type { Placement } from './greatwar/scenery';
 import { b, Crowd, InstancedBoxes, Lamps, useStage, type CrowdSpot } from './modern/kit';
-import { CityTrees, GlowBoxes, Sign, TODAY_PEOPLE } from './helix';
+import { GlowBoxes, Sign, TODAY_PEOPLE } from './helix';
+import { METRE, rowOf } from './pandemic/rows';
+import { HolidayRush, ItalianStreet, SquareTrees, WuhanStreet } from './pandemic/Streets';
 
 const WINTER_COATS = ['#3a4252', '#5a4a44', '#2f4a44', '#6a5a4a', '#44485a', '#7a3a36', '#c9c4b8', '#26303a'];
 const WARD_STAFF = ['#e9efee', '#8fc7c2', '#e9efee', '#7fb0d0'];
 const row = (xs: number[], z: number, facing: number): CrowdSpot[] => xs.map((x) => ({ at: [x, 0, z], count: 1, spread: 0.5, facing }));
 
 // ─── The street outside the hospital ───────────────────────────────────────
-
-/** Scene units in a metre on this square. */
-const METRE = 3.4;
 
 function Ambulance({ at, heading = 0 }: { at: Vec3; heading?: number }) {
     const lights = useRef<THREE.Group>(null);
@@ -46,26 +44,9 @@ function Ambulance({ at, heading = 0 }: { at: Vec3; heading?: number }) {
     );
 }
 
-const AWNINGS = ['#a8342a', '#2f5d4a', undefined, '#8a6a2a'], WOODWORK = ['#2f4a44', '#6b2f2a', '#2c3a4e', '#4a3a2c'];
-
-/** One side of the square: tall old houses in Europe, plain concrete ones in Wuhan. */
 function StreetRow({ side, wuhan, lit }: { side: 1 | -1; wuhan: boolean; lit: boolean }) {
-    const list = useMemo(() => {
-        const random = mulberry32((wuhan ? 21 : 23) + side), tones = wuhan ? WUHAN_TONES : EUROPE_TONES, shutters = ['#5a6e5c', '#6a7a86', '#8a5a40'];
-        let z = -46;
-        return Array.from({ length: 4 }, (_, i): House => {
-            const wide = 8.4 + random() * 2.4, front = side * 48, deep = 9;
-            z += wide * METRE / 2;
-            const at: Vec3 = [front + side * deep * METRE / 2, 0, z];
-            z += wide * METRE / 2 + .1;
-            return {
-                at, turn: side > 0 ? -Math.PI / 2 : Math.PI / 2, wide, deep, floors: wuhan ? 4 + i % 3 : 3 + (i * 3 + (side > 0 ? 1 : 0)) % 2, seed: i + 7 + side,
-                wall: tones[(i + (side > 0 ? 2 : 0)) % tones.length], shutters: wuhan ? undefined : shutters[(i + side + 3) % 3], balconies: !wuhan && i % 2 === (side > 0 ? 0 : 1) || wuhan && i % 2 === 0,
-                shop: wuhan ? ['#7a2f28', '#3a4a52'][i % 2] : WOODWORK[(i + side + 4) % 4], awning: wuhan ? undefined : side > 0 && i === 1 ? '#a8342a' : AWNINGS[(i + side + 4) % 4], flat: wuhan,
-            };
-        });
-    }, [side, wuhan]);
-    return <Houses list={list} metre={METRE} lit={lit ? .62 : .14} />;
+    const list = useMemo(() => rowOf(side, wuhan), [side, wuhan]);
+    return <Houses list={list} metre={METRE} lit={lit ? .62 : wuhan ? .3 : .14} day={lit ? 0 : .7} />;
 }
 
 /** The city hospital fills the end of the square. */
@@ -124,31 +105,7 @@ function Triage() {
     </group>;
 }
 
-function Lanterns() {
-    const { lamps, strings } = useMemo(() => {
-        const lamps: Placement[] = [];
-        const strings: Placement[] = [];
-        for (const z of [-20, 0, 20]) {
-            strings.push(b(0, 15, z, 98, 0.08, 0.08, '#3a2a26'));
-            for (let i = 0; i < 15; i++) {
-                const x = -42 + i * 6;
-                const drop = 0.6 + (i % 3) * 0.5;
-                strings.push(b(x, 15 - drop / 2, z, 0.05, drop, 0.05, '#3a2a26'));
-                lamps.push(b(x, 14.2 - drop, z, 1.1, 1.5, 1.1, '#d8301f'), b(x, 15 - drop, z, 0.7, 0.2, 0.7, '#e8b83a'), b(x, 13.2 - drop, z, 0.2, 0.7, 0.2, '#e8b83a'));
-            }
-        }
-        return { lamps, strings };
-    }, []);
-    return (
-        <group>
-            <InstancedBoxes items={strings} />
-            <GlowBoxes items={lamps} boost={1} />
-        </group>
-    );
-}
-
-const EUROPE_TONES = ['#d9c7a4', '#c9a98a', '#e3d6bd', '#b9a08a', '#d2b79a'];
-const WUHAN_TONES = ['#a9aeb0', '#c2c0b8', '#8f989c', '#b8b2a6', '#9fa6a4'];
+const WUHAN_TREES: [number, number][] = [[-40, 34], [-40, -20], [40, -26], [40, 32], [-40, 6]], TOWN_TREES: [number, number][] = [[-40, 20], [-40, -18], [40, -28], [-41, 40]];
 
 export function CovidCity() {
     const { id } = useStage();
@@ -196,13 +153,12 @@ export function CovidCity() {
             <StreetRow side={-1} wuhan={wuhan} lit={empty} />
             <StreetRow side={1} wuhan={wuhan} lit={empty} />
             {!wuhan && <Terrace closed={!open && !tracing && !autumn} />}
-            <CityTrees spots={[[-40, 22], [-40, -18], [40, -28], [-26, 34], [26, 34]]} night={false} />
+            <SquareTrees spots={wuhan ? WUHAN_TREES : TOWN_TREES} winter={wuhan} />
             <Lamps lit={empty} points={[[-12, 0, 30], [12, 0, 30], [-12, 0, 4], [12, 0, 4], [-34, 0, -2], [34, 0, 0]]} height={8} color="#3a4048" />
-            {wuhan && <Lanterns />}
+            {wuhan ? <WuhanStreet busy={!sealed} /> : <ItalianStreet closed={empty} pharmacy={id === 'lockdown-outcome'} />}
             {wuhan && !sealed && <>
                 {/* the holiday rush: families with luggage streaming to the stations */}
-                <Crowd spots={[{ at: [-30, 0, 44], count: 22, spread: 34, facing: Math.PI / 2 }, { at: [20, 0, 47], count: 22, spread: 34, facing: Math.PI / 2 }]} palette={WINTER_COATS} seed={31} scale={6} march={3.2} />
-                <Crowd spots={[{ at: [-8, 0, -24], count: 16, spread: 16, facing: Math.PI }, { at: [10, 0, -8], count: 10, spread: 12, facing: Math.PI }, { at: [-22, 0, 10], count: 10, spread: 12, facing: 1.2 }]} palette={WINTER_COATS} seed={33} scale={6} />
+                <HolidayRush />
                 <Ambulance at={[-22, 0, -24]} heading={Math.PI} />
             </>}
             {sealed && <>

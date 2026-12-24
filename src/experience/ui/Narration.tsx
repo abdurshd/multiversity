@@ -1,6 +1,6 @@
 /* Spoken lines, place cards and the walking HUD: the parts of the overlay that make a
    scene read like a game instead of a page of text. */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
@@ -12,7 +12,7 @@ import { useWalkHud, walkTo } from '../walk/walkState';
 import { beginWork, stopWork, takeUp, useDeeds, work, type Act } from '../walk/deeds';
 
 /** "MUNICH · 9 NOVEMBER 1923": shown for a few seconds whenever the story moves somewhere new. */
-export function PlaceTitle() {
+export function PlaceTitle({ told }: { /** The opening title has just named this place. */ told?: RefObject<boolean> }) {
     const beat = useStreetBeat();
     const place = beat && beat.kind !== 'ending' ? beat.place : undefined;
     const key = place ? `${place.title}|${place.subtitle ?? ''}` : '';
@@ -23,6 +23,7 @@ export function PlaceTitle() {
         if (!place) { setCard(null); return; }
         if (shown.current !== key) {
             shown.current = key;
+            if (told?.current) { told.current = false; return; }
             setCard({ key, ...place });
         }
         const timer = window.setTimeout(() => setCard((current) => (current?.key === key ? null : current)), 4200);

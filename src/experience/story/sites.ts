@@ -67,6 +67,9 @@ const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
     'note-choice':{at:[-4,.2,4.2],turn:.1,scale:.85},negotiation:{at:[-4,.2,4.2],turn:.1,scale:.85},'dusk-choice':{at:[-3.4,.23,12.6],turn:.1,scale:.62},
 };
 
+for(const id of ['khan-crisis','khan-crisis-pir','khan-crisis-council'])spots[id]={at:[5,.1,51.5],turn:.2,scale:.51};
+spots['otrar-choice']={at:[6,.05,8],turn:.1,scale:.51};
+
 /** Decisions taken at sea, where there is nowhere to stand. */
 const afloat=new Set(['incheon-choice','sumter-choice']);
 
@@ -75,7 +78,7 @@ export const alone=new Set(['sheet-choice','letters-choice']);
 
 /** The witness comes to where the decision is made. Away from their own street, they stand where that scene's camera looks. */
 export function meeting(site:Site,beat:Beat|null|undefined):{ground:Site;away:boolean}{
-    if(beat?.kind!=='choice' || site.trade==='scribe' || beat.environment===site.world && !spots[beat.id] || afloat.has(beat.id))return {ground:site,away:false};
+    if(beat?.kind!=='choice' || site.trade==='scribe' && !spots[beat.id] || beat.environment===site.world && !spots[beat.id] || afloat.has(beat.id))return {ground:site,away:false};
     const by=spots[beat.id];
     const {position:[x,,z],target:[u,,v]}=beat.camera;
     const dx=u-x, dz=v-z, reach=Math.hypot(dx,dz);

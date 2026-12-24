@@ -11,7 +11,7 @@ const khanCrisis: ChoiceBeat = {
     ],
     title: 'The Revolt of the Steppe Khans · 1406',
     prompt: 'The khans at Sygnak refuse to recognize Shah Rukh. How will the court answer?',
-    camera: { position: [1.85, 4.8, 57.9], target: [0.1, 1.37, 47] },
+    camera: { position: [1.7, 4.1, 58.4], target: [0.1, -0.5, 47] },
     options: [
         {
             id: 'negotiate',

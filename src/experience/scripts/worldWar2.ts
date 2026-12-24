@@ -305,7 +305,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             next: `explore-southwick${s}`,
             shots: [
                 { path: [[12, 9.2, 31], [5, 7.8, 24]], lookPath: [[0, 6.1, -18]], duration: 8, fov: 53 },
-                { path: [[43, 42, 196], [33, 42, 185]], lookPath: [[-15, 34, 234]], duration: 8, fov: 54 },
+                { path: [[-21, 5.4, 22], [-15, 5, 19]], lookPath: [[11, 3.4, -8]], duration: 8, fov: 50 },
                 { path: [[7.7, 5.3, 7], [6.9, 5.1, 4.8]], lookPath: [[1, 4.1, -12]], duration: 8, fov: 47 },
             ],
             narration: alameinWon
@@ -619,7 +619,7 @@ export const worldWar2Script: ExperienceScript = {
             next: 'cabinet-1940',
             shots: [
                 { path: [[-33, 6, 45], [-27, 7, 48]], lookPath: [[-8, 6, 76]], duration: 8, fov: 52 },
-                { path: [[34, 5.4, 49], [28, 6.6, 46]], lookPath: [[2, 3.6, 58], [-6, 4, 62]], duration: 8, fov: 50 },
+                { path: [[25, 9.5, 36], [17, 10.5, 34]], lookPath: [[0, 4.4, 62], [-6, 5, 66]], duration: 8, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The forts are outflanked and Czechoslovakia falls by the end of the year. The French attack in the west stops at the first German fortifications. The generals\' plot never happens.', hold: 4 },
@@ -924,7 +924,7 @@ export const worldWar2Script: ExperienceScript = {
             next: 'ending',
             shots: [
                 { path: [[27, 8, 24], [19, 12, 9]], lookPath: [[8, 5, -42]], duration: 8, fov: 54 },
-                { path: [[30, 27, -58], [37, 27, -72]], lookPath: [[9, 12, -81]], duration: 8, fov: 54 },
+                { path: [[37, 33, -88], [29, 35, -96]], lookPath: [[8, 7, 16], [4, 9, 44]], duration: 8, fov: 54 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'By nightfall, the Americans have climbed the bluffs and the five beaches are held. Paris is liberated in August. The Red Army, which has done most of the fighting, drives on Berlin from the east.', hold: 4.2 },

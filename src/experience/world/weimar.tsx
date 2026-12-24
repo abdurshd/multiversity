@@ -15,7 +15,7 @@ import { LooseNotes } from './Dispatches';
    Bendlerblock 1944). No Nazi symbols appear anywhere, by design. */
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, BufferAttribute, BufferGeometry, CapsuleGeometry, ConeGeometry, DoubleSide, LatheGeometry, Object3D, SphereGeometry, TorusGeometry, Vector2, type InstancedMesh } from 'three';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, CapsuleGeometry, ConeGeometry, DoubleSide, LatheGeometry, Object3D, SphereGeometry, TorusGeometry, Vector2, type InstancedMesh, type PointLight } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
@@ -333,10 +333,24 @@ function Reichstag({ burning, imperial = false }: { burning: boolean; imperial?:
                 <Fire position={[31.4, 13, -66]} scale={2.3} />
                 <Fire position={[-41, 13, -57.8]} scale={2.4} />
                 <SmokeColumn at={[0, 54, -90]} height={90} color="#2a2422" spread={3.4} count={20} />
-                <pointLight position={[0, 46, -82]} intensity={260} distance={110} color="#ff7a2a" />
+                {/* the fire lights its own smoke and facade, and throws a fading glow over the lawn */}
+                <Blaze />
             </>}
         </group>
     );
+}
+
+function Blaze() {
+    const near = useRef<PointLight>(null), far = useRef<PointLight>(null);
+    useFrame(({ clock }) => {
+        const t = clock.elapsedTime, flare = 1 + Math.sin(t * 7.3) * .07 + Math.sin(t * 11.9 + 1) * .06 + Math.sin(t * 2.1) * .08;
+        if (near.current) near.current.intensity = 1500 * flare;
+        if (far.current) far.current.intensity = 3900 * (2 - flare);
+    });
+    return <>
+        <pointLight ref={near} position={[0, 50, -74]} intensity={1500} distance={95} color="#ff7a2a" />
+        <pointLight ref={far} position={[4, 34, -34]} intensity={3900} distance={135} color="#ff8f45" />
+    </>;
 }
 
 /** Hipped roof over a wing, its ridge along the longer side. */
@@ -406,7 +420,7 @@ function Torches() {
             <InstancedBoxes items={poles} />
             <instancedMesh ref={flames} args={[tongue, undefined, spots.length]} frustumCulled={false}><meshBasicMaterial color={[3.2, 0.95, 0.16]} transparent opacity={0.62} depthWrite={false} blending={AdditiveBlending} /></instancedMesh>
             <instancedMesh ref={cores} args={[tongue, undefined, spots.length]} frustumCulled={false}><meshBasicMaterial color={[4, 2.5, 0.9]} transparent opacity={0.9} depthWrite={false} blending={AdditiveBlending} /></instancedMesh>
-            {[-22, 0, 22].map((x) => <pointLight key={x} position={[x, 9, 14]} intensity={90} distance={46} color="#ff9a3c" />)}
+            {[-22, 2, 26].map((x) => <pointLight key={x} position={[x, 10, 13]} intensity={620} distance={62} color="#ff9a44" />)}
         </group>
     );
 }
@@ -449,7 +463,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
             <Surface at={[0, 0.06, -46]} size={[110, 12]} kind="gravel" tile={6} />
             <Reichstag burning={burning} imperial={(marching && !torchlight) || troops} />
             <Grove positions={[[-58, 0, -40], [-62, 0, -18], [-58, 0, 6], [-62, 0, 30], [58, 0, -40], [62, 0, -18], [58, 0, 6], [62, 0, 30], [-74, 0, -70], [76, 0, -72]]} seed={31} />
-            <Lamps points={lamps} height={8} lit={variant === 'fire'} />
+            <Lamps points={lamps} height={8} lit={variant === 'fire'} pools={variant === 'fire' ? .11 : undefined} />
             {burning && <>
                 <Crowd spots={[{ at: [-18, 0, -20], count: 26, spread: 14, facing: Math.PI }, { at: [20, 0, -16], count: 26, spread: 14, facing: Math.PI }]} palette={civilians} seed={77} />
                 <Model build={cityCar} position={[-9, .05, -40]} rotation={[0, .2, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
@@ -463,7 +477,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
             {troops && <Crowd spots={[{ at: [-10, 0, -34], count: 24, spread: 10, facing: 0 }, { at: [10, 0, -34], count: 24, spread: 10, facing: 0 }]} palette={['#5d6150', '#62664f']} seed={91} />}
             {marching && <Crowd spots={[{ at: [-6, 0, 10], count: 34, spread: 6, facing: Math.PI / 2 }, { at: [6, 0, 18], count: 34, spread: 6, facing: Math.PI / 2 }]} palette={brownShirts} seed={95} march={2.4} />}
             {torchlight && <Torches />}
-            <hemisphereLight args={variant === 'fire' ? ['#6a5a6e', '#2a1d18', 0.35] : ['#e4e7e6', '#5b5a4c', 0.45]} />
+            <hemisphereLight args={variant === 'fire' ? ['#6f80ad', '#23222a', 0.42] : ['#e4e7e6', '#5b5a4c', 0.45]} />
         </group>
     );
 }

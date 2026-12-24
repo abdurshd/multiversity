@@ -20,10 +20,10 @@ function GasMasks() {
             { kind: 'tailored-woman', position: [-14.8, 0, 32.6], facing: 3.2, clip: 'listen', phase: 2 }, { kind: 'girl', position: [-12.9, 0, 33], facing: 2.9, clip: 'look', phase: 1 },
             { kind: 'coat-woman', position: [-8.6, 0, 32.4], facing: 3.5, clip: 'talk2', phase: 5 }, { kind: 'boy', position: [-10.4, 0, 33.1], facing: 3, clip: 'idle', phase: 6 },
         ];
-        // the queue bends back across the grass
+        // the queue bends away to the west and back to the pavement, clear of the lawn where the walk begins
         for (let i = 0; i < 13; i++) {
-            const t = i / 13, x = -5 + i * 2.05 + random() * .5, z = 33.5 + Math.sin(t * 3) * 3.4 + random() * .5, child = i % 4 === 2;
-            out.push({ kind: child ? i % 8 === 2 ? 'boy' : 'girl' : FOLK[(i * 5 + 1) % FOLK.length], position: [x, 0, z], facing: -1.5 + (random() - .5) * .7, clip: (['wait', 'talk', 'idle', 'listen', 'look'] as ClipName[])[i % 5], phase: random() * 9, tint: child ? undefined : COATS[i % 6], size: child ? 1 : .95 + random() * .08 });
+            const t = i / 13, x = -17.4 - Math.sin(t * 1.9) * 13 + random() * .5, z = 33.4 - t * t * 13 + random() * .5, child = i % 4 === 2;
+            out.push({ kind: child ? i % 8 === 2 ? 'boy' : 'girl' : FOLK[(i * 5 + 1) % FOLK.length], position: [x, 0, z], facing: 1.5 - t * 1.5 + (random() - .5) * .7, clip: (['wait', 'talk', 'idle', 'listen', 'look'] as ClipName[])[i % 5], phase: random() * 9, tint: child ? undefined : COATS[i % 6], size: child ? 1 : .95 + random() * .08 });
         }
         return out;
     }, []);

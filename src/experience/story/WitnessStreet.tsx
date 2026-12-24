@@ -162,14 +162,14 @@ export function WitnessStreet(){
     const count=visit==='search' && beat?.kind==='choice'?beat.options.length:0;
     const light=closed?'#94bcff':open?'#ffcd82':'#ffdba2';
     const snow=site.world==='union-square-1991' && (beat?.id==='departure' || beat?.id==='ending') && ending?.id!=='committee';
-    const world=site.trade==='scribe' && closed?'samarkand-dusk':site.world;
+    const world=site.trade==='scribe' && closed && !away?'samarkand-dusk':site.world;
     return <>
         <WorldScene environment={world} visiting={!room}/>
         <group position={site.at} scale={site.scale} rotation-y={site.turn??0}>
             {site.trade!=='scribe' && !away && <Street height={4.36} floor={.02}
                 dress={snow?'winter':site.world==='philadelphia'?'colonial':site.world==='paris-1789'?'worker':site.trade==='clinic'?'medic':site.trade==='water'?'future':site.world==='senate-1825'?'imperial':site.trade==='wire'?'victorian':site.world==='seoul-1945'?'hanbok':site.trade==='network'||site.world==='union-square-1991'?'modern':'coat'}
                 lanes={[[-7,-18,0,12,closed?1:open?6:4,still?0:1.79],[6,-6,Math.PI,12,closed?1:open?6:4,still?0:1.93]]}/>}
-            {site.trade==='scribe' && <Registan {...state}/>}
+            {site.trade==='scribe' && !away && <Registan {...state}/>}
             {away && <Company world={site.world}/>}
             {!away && <Homecoming site={site} flags={flags} ending={ending?.id} {...state}/>}
             {site.trade==='scribe'?<Desk site={site} closed={closed}/>:<Exhibit site={stall} {...state} result={visit==='result'}/>}

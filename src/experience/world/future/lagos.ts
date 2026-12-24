@@ -14,11 +14,11 @@ export const buildPavilion = (dark: boolean) => () => {
     // two families of ribs that cross each other, tied by rings
     for (let i = 0; i < 36; i++) for (const s of [-1, 1]) out.push(piece(tube(Array.from({ length: 13 }, (_, k) => { const t = k / 12; return at(2.6 + t * 14.8, i / 36 * Math.PI * 2 + s * t * .72); }), .115, 30, 5), wood));
     for (const r of [2.6, 6, 9.4, 12.8, 17.3]) out.push(piece(new TubeGeometry(new CatmullRomCurve3(Array.from({ length: 96 }, (_, k) => at(r, k / 96 * Math.PI * 2)), true), 192, r > 17 || r < 3 ? .26 : .1, 7, true), r > 17 || r < 3 ? gold : wood));
-    // columns that divide like trees; the two in front are left out
+    // columns that divide like trees; the front stays open, so that nothing stands before the speakers
     for (let i = 1; i < 10; i++) {
-        const a = Math.PI * 2 * i / 10, foot = new Vector3(Math.sin(a) * 11.6, .3, Math.cos(a) * 11.6), fork = foot.clone().setY(6.4);
+        const a = i === 1 ? .96 : i === 9 ? -.96 : Math.PI * 2 * i / 10, out0 = i === 1 || i === 9 ? 14 : 11.6, foot = new Vector3(Math.sin(a) * out0, .3, Math.cos(a) * out0), fork = foot.clone().setY(6.4);
         out.push(piece(tube([foot, foot.clone().setY(3.4), fork], .42, 10, 10), wood), piece(new CylinderGeometry(.62, .8, .5, 18), gold, [foot.x, .6, foot.z]));
-        for (const [dr, da] of [[-3.4, -.2], [-3.4, .2], [3.6, -.26], [3.6, .26]]) { const end = at(11.6 + dr, a + da, -.1); out.push(piece(tube([fork.clone().setY(5.6), fork.clone().lerp(end, .4).setY(9), end], .2, 12, 7), wood)); }
+        for (const [dr, da] of [[-3.4, -.2], [-3.4, .2], [3.6, -.26], [3.6, .26]]) { const end = at(Math.min(17, out0 + dr), a + da, -.1); out.push(piece(tube([fork.clone().setY(5.6), fork.clone().lerp(end, .4).setY(9), end], .2, 12, 7), wood)); }
     }
     // three curved benches for the delegations and the planet's stand
     for (const a of [-1.15, 0, 1.15]) for (const [r, y] of [[8.6, .95], [9.1, 1.6]]) out.push(piece(new TorusGeometry(r, y > 1 ? .16 : .3, 6, 24, .72), y > 1 ? gold : pale, [0, y, 0], [Math.PI / 2, 0, Math.PI * 1.5 + a - .36 + Math.PI], [1, 1, y > 1 ? 1 : 1.4]));

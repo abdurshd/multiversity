@@ -15,6 +15,8 @@ import { WorldScene } from '../experience/world/WorldScene';
 import { BattleView } from '../experience/battle/BattleView';
 import { battleDeployment } from '../experience/battle/deployment';
 import { CameraDirector } from '../experience/director/CameraDirector';
+import { Arrived, CutDirector, CutSheet } from '../experience/director/Cut';
+import { cut } from '../experience/director/cut';
 import { ExperienceOverlay } from '../experience/ui/Overlay';
 import { Finish } from '../experience/look/Finish';
 import { pickTier, useTier, type Tier } from '../experience/look/tier';
@@ -53,10 +55,16 @@ function SceneHealth({ limit, onReady, onSlow }: {
     onReady: () => void;
     onSlow: () => void;
 }) {
-    const limits = useRef({ frames: 0, slow: 0 });
+    const limits = useRef({ frames: 0, slow: 0, calm: 0, waited: 0 });
     useFrame((_, delta) => {
         const current = limits.current;
-        if (current.frames === 1) onReady();
+        // the curtain rises when the first people have arrived, or after a few seconds without them
+        if (current.calm < 3) {
+            current.calm = cut.loading ? 0 : current.calm + 1;
+            current.waited += Math.min(delta, .5);
+            if (current.waited > 4) current.calm = 3;
+            if (current.calm === 3) onReady();
+        }
         current.frames++;
         if (!limit || current.frames < 90 || document.hidden) return;
         current.slow = delta > limit ? current.slow + 1 : Math.max(0, current.slow - 2);
@@ -234,8 +242,10 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
                 if (/swiftshader|llvmpipe|software/i.test(renderer)) lowerQuality();
             }}
         >
+            <CutDirector />
             <Suspense fallback={null}>
                 <SceneContent quality={quality} ready={sceneReady} />
+                <Arrived />
                 <SceneHealth key={quality} limit={quality === 'ultra' ? .034 : quality === 'high' ? .065 : 0} onReady={markReady} onSlow={easeQuality} />
             </Suspense>
         </Canvas>
@@ -250,12 +260,11 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
     return (
         <div data-phase={phase} lang={i18n.resolvedLanguage ?? i18n.language}
             className={`mv-experience fixed inset-0 z-[60] bg-slate-950 ${CUSTOM_UI_EPISODES.has(script.chapterId) ? '' : 'chronicle-experience'} ${script.chapterId === 'timur-legacy' ? 'timur-experience' : script.chapterId === 'russian-empire' ? 'russia-experience' : ''}`}>
-            {(!showCanvas || !sceneReady) && (
-                <div className="mv-cover" aria-hidden="true" style={{
-                    backgroundImage: `linear-gradient(180deg, #111a2333, #111a23e6), url("/images/chapters/${script.chapterId}/main.png")`,
-                }} />
-            )}
+            <div className="mv-cover" data-lifted={showCanvas && sceneReady} aria-hidden="true" style={{
+                backgroundImage: `linear-gradient(180deg, #111a2333, #111a23e6), url("/images/chapters/${script.chapterId}/main.png")`,
+            }} />
             {world}
+            <CutSheet />
             {recovered && <p className="recovery" role="status">{t('common-nav:atlas.reset')}</p>}
             {showCanvas && !sceneReady && supported && <EpisodeLoading id={script.chapterId} stage={2}/>}
             {loaded && <ExperienceOverlay ready={sceneReady} />}
