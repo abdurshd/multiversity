@@ -913,7 +913,7 @@ export function GettysburgField() {
             </>}
             {id === 'confederacy-wins' && <LincolnEndingCamera position={[-4, 16, 85]} target={[-33, 3, 37]} />}
             {/* Cemetery Ridge, the Union line, and the Round Tops to the south */}
-            <Hill position={[0, 0, 160]} radius={90} height={9} color="#6c8549" />
+            <Hill position={[0, 0, field ? 160 : 222]} radius={field ? 90 : 96} height={9} color="#6c8549" />
             <Hill position={[120, 0, 50]} radius={30} height={22} color="#5f7a42" />
             <Hill position={[160, 0, 70]} radius={40} height={34} color="#567038" />
             <Hill position={[-130, 0, 70]} radius={36} height={14} color="#6c8549" />
