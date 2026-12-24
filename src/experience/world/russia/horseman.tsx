@@ -84,7 +84,7 @@ export function Horseman({ at, scale }: { at: [number, number, number]; scale: n
     }), [rider]);
     return <group position={at} scale={scale}>
         <Model build={buildRock} roughness={.86} metalness={0} grain="none" />
-        <group position={[1.15, 2.05, 0]} rotation-y={Math.PI / 2} scale={1.42}>
+        <group position={[1.75, 1.95, 0]} rotation-y={Math.PI / 2} scale={1.42}>
             <group position={[0, 0, -.62]} rotation-x={PITCH}><group position={[0, 0, .62]}>
                 {steed && <primitive object={steed} />}
                 <group position={[0, .64, 0]} rotation-x={-PITCH * .72}>

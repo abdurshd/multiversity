@@ -242,8 +242,8 @@ export function SquareSet({ dusk, deserted, broken = false }: { dusk: boolean; d
         <Scenery build={skyline} />
         <Scenery build={buildGround} />
         {(broken || deserted) && <Scenery build={buildBrokenIce} />}
-        <group position={[-57, .2, -21]} rotation-y={.42} scale={METRE}><Building build={buildSenate} lit={dusk ? .3 : .06} /></group>
-        <group position={[60, .2, -22]} rotation-y={-.34} scale={METRE}><Building build={buildAdmiralty} lit={dusk ? .3 : .06} /></group>
+        <group position={[-57, .2, -21]} rotation-y={.42} scale={METRE}><Building build={buildSenate} lit={dusk ? .3 : .06} clean /></group>
+        <group position={[60, .2, -22]} rotation-y={-.34} scale={METRE}><Building build={buildAdmiralty} lit={dusk ? .3 : .06} clean /></group>
         <group position={SITE.at} rotation-y={SITE.turn} scale={METRE}><Building build={buildSite} lit={0} /></group>
         <Horseman at={[-18, .2, -8]} scale={1.6} />
         <ContactPatches patches={squareContacts} strength={.35} />

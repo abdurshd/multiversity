@@ -51,14 +51,14 @@ function wing({ long, deep, high, wall, base, porch, seed }: Wing) {
 }
 
 /** The Senate: an older, plainer house than the one that stands there now. */
-export const buildSenate = (): Built => wing({ long: 34, deep: 12, high: 13.2, wall: '#c79a56', base: '#8d8a84', porch: 13, seed: 1825 }).done();
+export const buildSenate = (): Built => wing({ long: 34, deep: 12, high: 13.2, wall: '#c9ab78', base: '#8d8a84', porch: 13, seed: 1825 }).done();
 
 /** The river end of the Admiralty, and its gilded needle over the roofs. */
 export function buildAdmiralty(): Built {
-    const m = wing({ long: 34, deep: 13, high: 13.8, wall: '#d6ab58', base: '#a09a8d', porch: 15.6, seed: 1823 });
+    const m = wing({ long: 34, deep: 13, high: 13.8, wall: '#d8bb7c', base: '#a09a8d', porch: 15.6, seed: 1823 });
     const at = 41, z = -13;
-    m.box([17, 17, 15], [at, 8.5, z], '#d6ab58'); m.cornice(17, 15, 17.2, [at, z], WHITE);
-    m.box([11.6, 9, 11.6], [at, 21.4, z], '#d6ab58');
+    m.box([17, 17, 15], [at, 8.5, z], '#d8bb7c'); m.cornice(17, 15, 17.2, [at, z], WHITE);
+    m.box([11.6, 9, 11.6], [at, 21.4, z], '#d8bb7c');
     for (const s of [-1, 1]) for (let i = 0; i < 6; i++) {
         m.add(new CylinderGeometry(.42, .48, 8.2, 12), WHITE, [at + (i - 2.5) * 2.1, 21.3, z + s * 6.4]);
         m.add(new CylinderGeometry(.42, .48, 8.2, 12), WHITE, [at + s * 6.4, 21.3, z + (i - 2.5) * 2.1]);

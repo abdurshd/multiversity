@@ -147,9 +147,9 @@ function Volley() {
     });
     return <>
         <points geometry={smoke} frustumCulled={false}><shaderMaterial ref={flash} transparent depthWrite={false} uniforms={uniforms}
-            vertexShader={`attribute float seed; uniform float time; varying float a; void main() { vec3 p = position; p.x -= time * (.3 + seed * .3); p.y += time * .09 * seed; a = smoothstep(0., .4, time) * (.16 + seed * .2);
-                vec4 seen = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * seen; gl_PointSize = (190. + seed * 240. + time * 14.) * 9. / -seen.z; }`}
-            fragmentShader={`uniform sampler2D map; varying float a; void main() { gl_FragColor = vec4(.74, .74, .78, texture2D(map, gl_PointCoord).a * a); }`} /></points>
+            vertexShader={`attribute float seed; uniform float time; varying float a; void main() { vec3 p = position; p.x -= time * (.3 + seed * .3); p.y += time * .09 * seed; a = smoothstep(0., .4, time) * (.05 + seed * .09);
+                vec4 seen = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * seen; gl_PointSize = (130. + seed * 170. + time * 10.) * 9. / -seen.z; }`}
+            fragmentShader={`uniform sampler2D map; varying float a; void main() { gl_FragColor = vec4(.6, .6, .64, texture2D(map, gl_PointCoord).a * a); }`} /></points>
         {GUNS.map(([x, , z], i) => <Flash key={i} at={[x - 2.2, 2.05, z]} late={i * .12} />)}
         <pointLight ref={light} position={[GUNS[1][0] - 3, 2.6, GUNS[1][2]]} color="#ffb05a" intensity={0} distance={34} />
     </>;
@@ -195,16 +195,16 @@ export function SquareAction({ stage: id, dusk, deserted, leaving }: { stage: st
     const { line } = useStage();
     const mounted = id === 'general' || id === 'pistol-choice' || id === 'general-shot' || id === 'general-lives';
     const guns = dusk && !deserted && !leaving;
+    // one crowd for everybody who only watches, so that each kind of figure is drawn once
+    const officers = dusk || mounted, staff = guns || id === 'square';
+    const people = useMemo(() => [...TOWN, ...HORSE_GUARDS, ...(officers ? OFFICERS : []), ...(staff ? STAFF : [])], [officers, staff]);
     // Kakhovsky: a tall man in a long coat, at the corner of the regiment
     const kakhovsky = useMemo((): Member[] => [{ kind: 'coat-man', position: [-7.2, FLOOR, 8.2], facing: id === 'general-shot' ? 2.2 : 2.35, clip: id === 'general-shot' ? 'wait' : 'draw', tint: '#4a4038', phase: 1 }, { kind: 'victorian-man', position: [-8.7, FLOOR, 9.4], facing: 2.3, clip: 'listen', tint: '#3f4a55', phase: 3 }], [id]);
     const bishops = useMemo((): Member[] => [{ kind: 'timurid-elder', position: [-4.4, FLOOR, 3.4], facing: -1.4, clip: 'present', tint: '#c9a64c' }, { kind: 'timurid-elder', position: [-3.6, FLOOR, 5], facing: -1.5, clip: 'talk', tint: '#b58f3e', phase: 3 }], []);
     return <>
-        {!deserted && <Crowd metre={METRE} members={TOWN} shadow={false} />}
+        {!deserted && <Crowd metre={METRE} members={people} />}
         {deserted && <Model build={leftBehind} position={[0, FLOOR, 0]} scale={1} roughness={.85} metalness={.05} grain="none" />}
-        {!deserted && <Crowd metre={METRE} members={HORSE_GUARDS} />}
         {!deserted && <Drummer />}
-        {!deserted && (dusk || mounted) && <Crowd metre={METRE} members={OFFICERS} />}
-        {(guns || id === 'square') && <Crowd metre={METRE} members={STAFF} />}
         {mounted && <General beat={id} />}
         {mounted && <Crowd key={id} metre={METRE} members={kakhovsky} />}
         {id === 'general-shot' && line >= 2 && <Crowd metre={METRE} members={bishops} />}

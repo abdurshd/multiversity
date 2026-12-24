@@ -108,7 +108,7 @@ export function FortressCell() {
     const look = useMemo(STONE, []);
     return <>
         <Room width={13.8} depth={13.4} height={10.6} look={look} back={SLIT} />
-        <mesh position={[.9, 7.8, -7.4]}><planeGeometry args={[2.4, 2.6]} /><meshBasicMaterial color="#e9b98a" toneMapped={false} /></mesh>
+        <mesh position={[.9, 7.8, -7.4]}><planeGeometry args={[2.4, 2.6]} /><meshBasicMaterial color="#c4d8f2" toneMapped={false} /></mesh>
         <Model build={buildCell} position={[0, F, 0]} scale={M} roughness={.86} metalness={.04} grain="none" />
         <Model build={cellDoor} position={[6.1, F, 3.4]} rotation={[0, -1.05, 0]} scale={M} roughness={.8} metalness={.08} grain="none" />
         {/* the first light of a July morning, falling across the floor */}
