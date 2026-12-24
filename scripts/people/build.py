@@ -731,13 +731,16 @@ class Person:
         bare = cv2.GaussianBlur((self.skin(self.tex['body', 'color']) & self.mask(('hand', 'torso', 'arm'))).astype(np.float32), (0, 0), 2)[..., None]
         self.tex['body', 'color'] = np.clip(b * (1 + (gain - 1) * bare), 0, 255).astype(np.uint8)
 
-    def turn_hair(self, color, amount=1.0, brows=.4):
+    def turn_hair(self, color, amount=1.0, brows=.4, loose=False):
         """The hair the avatar already has, in another colour: grey with age, powdered, or hidden under a wig of that colour."""
         b, (pos, nor, hit) = self.body, self.maps['head']
         t = self.tex['head', 'color'].astype(np.float32)
         lum, x = t.mean(2), np.abs(pos[..., 0])
         dark = 1 - G.smooth(52, 100, cv2.GaussianBlur(lum, (0, 0), 1.2))
         hair = np.maximum.reduce([G.smooth(.030, .046, pos[..., 2] - b.eye), G.smooth(.054, .064, x) * (pos[..., 2] > b.eye - .05), G.smooth(b.skull_y, b.skull_y + .02, pos[..., 1])])
+        if loose:  # long hair that is painted on the temples, the cheeks and the neck as well
+            ex = abs(self.joints['Bip01 LEye'][0])
+            hair = np.maximum(hair, G.smooth(.032, .040, x) * (np.hypot(x - ex, (pos[..., 2] - b.eye) * 1.3) > .021))
         brow = brows * (np.abs(pos[..., 2] - b.eye - .02) < .014) * (x < .055) * (pos[..., 1] < b.skull_y - .04)
         a = cv2.GaussianBlur((np.maximum(hair, brow) * dark * hit).astype(np.float32), (0, 0), 1)
         s_ = self.hairline(9)
