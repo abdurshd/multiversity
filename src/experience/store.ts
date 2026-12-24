@@ -330,8 +330,8 @@ export const useExperience = create<ExperienceState>((set, get) => ({
                 return true;
             })
             .sort((a, b) => b.priority - a.priority);
-        const ending =
-            matches[0] ?? script.endings.find((e) => e.id === script.defaultEnding) ?? null;
+        const chosen = matches[0] ?? script.endings.find((e) => e.id === script.defaultEnding);
+        const ending = chosen ? { ...chosen, epilogue: chosen.epilogue.filter(({ when }) => !when || flags.includes(when)) } : null;
         const known = get().discovered;
         const newWorld = !!ending && !known.includes(ending.id);
         const discovered = ending && newWorld ? [...known, ending.id] : known;

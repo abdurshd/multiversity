@@ -17,29 +17,30 @@ export const ussrCollapseScript: ExperienceScript = {
       "kind": "cinematic",
       "id": "arrival",
       "environment": "union-square-1991",
+      "place": { "title": "Moscow", "subtitle": "August 1991" },
       "next": "square",
       "shots": [
         {
           "path": [
-            [.31, 2.2, 2.1],
-            [3.1, 2.7, 1.3],
-            [1.15, 2.36, -0.2]
+            [0.54, 3.85, 3.68],
+            [5.42, 4.73, 2.27],
+            [2.01, 4.13, -0.35]
           ],
           "lookPath": [
-            [-4.53, 1.94, -8.67],
-            [-2.55, 1.58, -6.55]
+            [-7.93, 3.4, -15.17],
+            [-4.46, 2.77, -11.46]
           ],
           "duration": 4.6,
           "fov": 45
         },
         {
           "path": [
-            [-4.6, 2.9, 0.7],
-            [-5.2, 2.6, -0.8],
-            [-5.35, 2.47, -1.95]
+            [-8.05, 5.08, 1.22],
+            [-9.1, 4.55, -1.4],
+            [-9.36, 4.32, -3.41]
           ],
           "lookPath": [
-            [-7.75, 2.03, -7.18]
+            [-13.56, 3.55, -12.56]
           ],
           "duration": 4.6,
           "fov": 45
@@ -61,24 +62,25 @@ export const ussrCollapseScript: ExperienceScript = {
       "id": "square",
       "environment": "union-square-1991",
       "camera": {
-        "position": [1.2, 12.4, 20.8],
-        "target": [0, 2.75, -4.55]
+        "position": [2.1, 21.7, 36.4],
+        "target": [0, 4.81, -7.96]
       },
       "prompt": "August dispatches",
       "hotspots": [
         {
           "id": "mandates",
-          "position": [-8.35, 1.9, -7.11],
+          "icon": "🤝",
+          "position": [-14.61, 3.32, -12.44],
           "label": "Republic delegations",
           "title": "No single mandate",
           "description": "Russia, Ukraine, Belarus and the Central Asian republics have distinct leaders and interests. The Baltic states seek restored independence. You cannot grant yourself the authority to speak for them.",
           "closeUp": {
             "path": [
-              [-5.53, 2.67, -2.35],
-              [-5.53, 2.67, -2.35]
+              [-9.68, 4.67, -4.11],
+              [-9.68, 4.67, -4.11]
             ],
             "lookPath": [
-              [-8.19, 2.04, -7.1]
+              [-14.33, 3.57, -12.42]
             ],
             "duration": 2,
             "fov": 44
@@ -86,17 +88,18 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "queues",
-          "position": [8.11, 1.22, 5.62],
+          "icon": "🥖",
+          "position": [14.19, 2.13, 9.84],
           "label": "Supply queue",
           "title": "The household ledger",
           "description": "Production and trade disruptions already strain daily life. A new border does not create spare railway wagons, food or wages. Treat distribution as a public responsibility, not a reward for political loyalty.",
           "closeUp": {
             "path": [
-              [10.83, 3.0, 10.31],
-              [10.83, 3.0, 10.31]
+              [18.95, 5.25, 18.04],
+              [18.95, 5.25, 18.04]
             ],
             "lookPath": [
-              [7.89, 1.47, 5.63]
+              [13.81, 2.57, 9.85]
             ],
             "duration": 2,
             "fov": 44
@@ -104,17 +107,18 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "radio",
-          "position": [4.66, 1.14, -8.15],
+          "icon": "📻",
+          "position": [8.16, 1.99, -14.26],
           "label": "Public radio",
           "title": "Orders have limits",
           "description": "The failed August coup exposed divisions inside state institutions. An order on paper is not consent in the street. Protect public assembly and civilian routes while rival authorities argue.",
           "closeUp": {
             "path": [
-              [6.61, 2.63, -4.56],
-              [6.61, 2.63, -4.56]
+              [11.57, 4.6, -7.98],
+              [11.57, 4.6, -7.98]
             ],
             "lookPath": [
-              [4.74, 1.46, -8.05]
+              [8.29, 2.55, -14.09]
             ],
             "duration": 2,
             "fov": 44
@@ -122,7 +126,8 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "square-continue",
-          "position": [0, 2, -14],
+          "icon": "🏛",
+          "position": [0, 3.5, -24.5],
           "label": "Enter the meeting",
           "title": "Briefing complete",
           "description": "The meeting is ready whenever you are.",
@@ -135,8 +140,8 @@ export const ussrCollapseScript: ExperienceScript = {
       "id": "mandate",
       "environment": "union-square-1991",
       "camera": {
-        "position": [1.6, 2.8, -0.31],
-        "target": [-2.6, 1.41, -6.66]
+        "position": [2.8, 4.9, -0.54],
+        "target": [-4.55, 2.47, -11.66]
       },
       "title": "Who can speak for the republics?",
       "prompt": "Choose whose approval your proposal will seek.",
@@ -175,17 +180,18 @@ export const ussrCollapseScript: ExperienceScript = {
       "kind": "cinematic",
       "id": "dialogue",
       "environment": "union-hall-1991",
+      "place": { "title": "Delegates’ hall", "subtitle": "After the coup" },
       "next": "winter",
       "shots": [
         {
           "path": [
-            [7.9, 2.76, 3.9],
-            [6.8, 2.65, 3.1],
-            [5.85, 2.38, 2.28]
+            [13.83, 4.83, 6.83],
+            [11.9, 4.64, 5.42],
+            [10.24, 4.17, 3.99]
           ],
           "lookPath": [
-            [1.55, 1.41, -2.86],
-            [1.7, 1.3, -2.62]
+            [2.71, 2.47, -5],
+            [2.98, 2.27, -4.58]
           ],
           "duration": 4.6,
           "fov": 49
@@ -202,16 +208,17 @@ export const ussrCollapseScript: ExperienceScript = {
       "kind": "cinematic",
       "id": "pressure",
       "environment": "union-square-1991",
+      "place": { "title": "Radio desk", "subtitle": "After the coup" },
       "next": "winter",
       "shots": [
         {
           "path": [
-            [7.7, 3.0, -1.5],
-            [6.4, 2.68, -2.85],
-            [5.8, 2.39, -4.55]
+            [13.47, 5.25, -2.62],
+            [11.2, 4.69, -4.99],
+            [10.15, 4.18, -7.96]
           ],
           "lookPath": [
-            [4.8, 1.46, -8.25]
+            [8.4, 2.55, -14.44]
           ],
           "duration": 4.6,
           "fov": 42
@@ -228,25 +235,27 @@ export const ussrCollapseScript: ExperienceScript = {
       "kind": "explore",
       "id": "winter",
       "environment": "union-hall-1991",
+      "place": { "title": "Working hall", "subtitle": "Autumn 1991" },
       "camera": {
-        "position": [0.2, 5.28, 9.52],
-        "target": [0.3, 2.7, -4]
+        "position": [0.35, 9.24, 16.66],
+        "target": [0.53, 4.73, -7]
       },
       "prompt": "Autumn dispatches",
       "hotspots": [
         {
           "id": "freight",
-          "position": [-4.35, 1.14, -1.86],
+          "icon": "🚂",
+          "position": [-7.61, 1.99, -3.26],
           "label": "Freight ledger",
           "title": "Interdependence",
           "description": "Factories depend on suppliers across republic boundaries. A temporary transport agreement can protect deliveries without deciding the constitutional future of every republic.",
           "closeUp": {
             "path": [
-              [-6.0, 2.33, 1.27],
-              [-6.0, 2.33, 1.27]
+              [-10.5, 4.08, 2.22],
+              [-10.5, 4.08, 2.22]
             ],
             "lookPath": [
-              [-4.38, 1.11, -2.09]
+              [-7.67, 1.94, -3.66]
             ],
             "duration": 2,
             "fov": 44
@@ -254,17 +263,18 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "households",
-          "position": [6.96, 1.09, -6.77],
+          "icon": "🏠",
+          "position": [12.18, 1.91, -11.85],
           "label": "Social guarantees",
           "title": "Promises need delivery",
           "description": "Pensions, wages, and heat depend on working institutions. Shared delivery schedules can keep fuel and essentials moving. Local reserves serve households nearby and risk leaving neighbours short.",
           "closeUp": {
             "path": [
-              [5.76, 2.75, -3.99],
-              [5.76, 2.75, -3.99]
+              [10.08, 4.81, -6.98],
+              [10.08, 4.81, -6.98]
             ],
             "lookPath": [
-              [8.0, 1.37, -7.5]
+              [14, 2.4, -13.12]
             ],
             "duration": 2,
             "fov": 44
@@ -272,17 +282,18 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "rights",
-          "position": [-0.23, 1.11, -1.85],
+          "icon": "📜",
+          "position": [-0.4, 1.94, -3.24],
           "label": "Rights memorandum",
           "title": "Citizens are not bargaining chips",
           "description": "People live across languages and administrative borders. Discuss residency, equal treatment and family contact. Independence and minority rights must be considered together, not traded against each other.",
           "closeUp": {
             "path": [
-              [1.34, 2.53, 1.55],
-              [1.34, 2.53, 1.55]
+              [2.35, 4.43, 2.71],
+              [2.35, 4.43, 2.71]
             ],
             "lookPath": [
-              [-0.24, 1.16, -2.01]
+              [-0.42, 2.03, -3.52]
             ],
             "duration": 2,
             "fov": 44
@@ -290,7 +301,8 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "winter-continue",
-          "position": [0, 2, -14],
+          "icon": "🏛",
+          "position": [0, 3.5, -24.5],
           "label": "Enter the meeting",
           "title": "Briefing complete",
           "description": "The meeting is ready whenever you are.",
@@ -303,8 +315,8 @@ export const ussrCollapseScript: ExperienceScript = {
       "id": "logistics",
       "environment": "union-hall-1991",
       "camera": {
-        "position": [-6.65, 2.96, 1.91],
-        "target": [-4.37, 1.05, -2.6]
+        "position": [-11.64, 5.18, 3.34],
+        "target": [-7.65, 1.84, -4.55]
       },
       "title": "Keep supplies moving",
       "prompt": "What happens to essential deliveries this winter?",
@@ -344,8 +356,8 @@ export const ussrCollapseScript: ExperienceScript = {
       "id": "distribution",
       "environment": "union-hall-1991",
       "camera": {
-        "position": [1.46, 2.84, 2.68],
-        "target": [-0.36, 1.19, -2.03]
+        "position": [2.55, 4.97, 4.69],
+        "target": [-0.63, 2.08, -3.55]
       },
       "title": "Protect people across borders",
       "prompt": "Which obligation belongs in every agreement?",
@@ -382,28 +394,29 @@ export const ussrCollapseScript: ExperienceScript = {
       "kind": "cinematic",
       "id": "december",
       "environment": "union-hall-1991",
+      "place": { "title": "Working hall", "subtitle": "December 1991" },
       "next": "settlement",
       "shots": [
         {
           "path": [
-            [4.78, 3.35, 1.21],
-            [3.86, 2.84, 0.53],
-            [3.25, 2.49, 0.15]
+            [8.37, 5.86, 2.12],
+            [6.75, 4.97, 0.93],
+            [5.69, 4.36, 0.26]
           ],
           "lookPath": [
-            [1.69, 1.14, -1.89]
+            [2.96, 1.99, -3.31]
           ],
           "duration": 4.6,
           "fov": 38
         },
         {
           "path": [
-            [8.37, 3.19, -1.75],
-            [7.92, 2.96, -1.97],
-            [7.43, 2.68, -1.98]
+            [14.65, 5.58, -3.06],
+            [13.86, 5.18, -3.45],
+            [13, 4.69, -3.46]
           ],
           "lookPath": [
-            [3.92, 1.27, -2.22]
+            [6.86, 2.22, -3.89]
           ],
           "duration": 4.6,
           "fov": 40
@@ -425,8 +438,8 @@ export const ussrCollapseScript: ExperienceScript = {
       "id": "settlement",
       "environment": "union-hall-1991",
       "camera": {
-        "position": [6.42, 3.02, 2.66],
-        "target": [2.96, 1.12, -2.08]
+        "position": [11.23, 5.29, 4.66],
+        "target": [5.18, 1.96, -3.64]
       },
       "title": "The December settlement",
       "prompt": "What future can you legitimately propose?",
@@ -472,9 +485,10 @@ export const ussrCollapseScript: ExperienceScript = {
       "kind": "choice",
       "id": "safety",
       "environment": "union-hall-1991",
+      "place": { "title": "Communications desk", "subtitle": "December 1991" },
       "camera": {
-        "position": [5.69, 2.73, -3.91],
-        "target": [7.96, 1.37, -7.59]
+        "position": [9.96, 4.78, -6.84],
+        "target": [13.93, 2.4, -13.28]
       },
       "title": "Keep civilian services in contact",
       "prompt": "When orders conflict, how will public agencies know whom to call?",
@@ -511,17 +525,18 @@ export const ussrCollapseScript: ExperienceScript = {
       "kind": "cinematic",
       "id": "departure",
       "environment": "union-square-1991",
+      "place": { "title": "Civic square", "subtitle": "December 1991" },
       "next": "ending",
       "shots": [
         {
           "path": [
-            [-12.4, 3.55, 6.55],
-            [-10.14, 2.87, 7.14],
-            [-8.88, 2.48, 7.76]
+            [-24.5, 5.4, 30.5],
+            [-20.5, 4.7, 28],
+            [-17.5, 4.3, 26.4]
           ],
           "lookPath": [
-            [-5.9, 1.65, 11.29],
-            [-6.47, 1.58, 10.8]
+            [-3, 4.6, 2],
+            [-2, 4.2, 6]
           ],
           "duration": 4.6,
           "fov": 49
@@ -542,6 +557,8 @@ export const ussrCollapseScript: ExperienceScript = {
   "endings": [
     {
       "id": "record",
+      "environment": "union-hall-1991",
+      "camera": { "position": [5.53, 5.04, 0.54], "target": [2.89, 1.99, -3.31], "fov": 39 },
       "historical": true,
       "title": "December, as documented",
       "subtitle": "21–25 December 1991",
@@ -563,6 +580,8 @@ export const ussrCollapseScript: ExperienceScript = {
     },
     {
       "id": "authority",
+      "environment": "union-square-1991",
+      "camera": { "position": [7.47, 4.5, -7.33], "target": [8.54, 2.48, -14.25], "fov": 45 },
       "title": "An order without a mandate",
       "subtitle": "Counterfactual · The limits of central authority",
       "icon": "◈",
@@ -580,6 +599,8 @@ export const ussrCollapseScript: ExperienceScript = {
     },
     {
       "id": "compact",
+      "environment": "union-square-1991",
+      "camera": { "position": [-14.05, 6.7, -2.92], "target": [-11.87, 3.52, -12.25], "fov": 47 },
       "title": "A voluntary partnership",
       "subtitle": "Counterfactual · Consent remains conditional",
       "icon": "◈",
@@ -601,6 +622,8 @@ export const ussrCollapseScript: ExperienceScript = {
     },
     {
       "id": "protected",
+      "environment": "union-square-1991",
+      "camera": { "position": [-19.5, 5.2, 29], "target": [-4, 3.6, 6], "fov": 47 },
       "title": "Separation with a civilian safety net",
       "subtitle": "Counterfactual · Cooperation without a central state",
       "icon": "◈",
@@ -622,6 +645,8 @@ export const ussrCollapseScript: ExperienceScript = {
     },
     {
       "id": "fragmented",
+      "environment": "union-square-1991",
+      "camera": { "position": [19.43, 4.64, 19.64], "target": [13.72, 2.64, 10.41], "fov": 48 },
       "title": "Unfinished obligations",
       "subtitle": "Counterfactual · Independence does not finish the work",
       "icon": "◈",
@@ -632,6 +657,18 @@ export const ussrCollapseScript: ExperienceScript = {
       "epilogue": [
         {
           "text": "The transition goes ahead. Here is what your package still leaves unresolved."
+        },
+        {
+          "text": "Local stockpiles leave cross-border deliveries exposed to shortages.",
+          "when": "local"
+        },
+        {
+          "text": "Families are left waiting for decisions on residency and passage.",
+          "when": "defer"
+        },
+        {
+          "text": "Competing commands leave civilian agencies unsure whose instructions to follow.",
+          "when": "rival"
         }
       ]
     }

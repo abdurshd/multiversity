@@ -182,7 +182,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
 
     return (
         <>
-            <HeroCharacter def={def} model={def.id === 'witness' && beat.environment !== 'samarkand-day' ? `witness-${beat.environment}` : def.id} placement={placement} scale={def.id === 'witness' && streets[beat.environment]?.scale || (beat.environment === 'mars-2150' ? 1.46 : beat.environment === 'samarkand-day' ? .74 : beat.environment === 'earth-2100' ? 1.66 : def.id === 'witness' ? 1.55 : 2.49)} motion={motion} rootRef={root} nameplate={false} />
+            <HeroCharacter def={def} model={def.id === 'witness' && beat.environment !== 'samarkand-day' ? streets[beat.environment]?.model ?? `witness-${beat.environment}` : def.id} placement={placement} scale={def.id === 'witness' && streets[beat.environment]?.scale || (beat.environment === 'mars-2150' ? 1.46 : beat.environment === 'samarkand-day' ? .74 : beat.environment === 'earth-2100' ? 1.66 : def.id === 'witness' ? 1.55 : 2.49)} motion={motion} rootRef={root} nameplate={false} />
             {/* invisible floor that takes clicks and taps: go there */}
             <mesh
                 rotation={[-Math.PI / 2, 0, 0]}

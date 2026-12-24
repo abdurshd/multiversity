@@ -69,24 +69,6 @@
         overflow: auto;
     }
 }
-.lenin-panel .scene-ribbon,
-.union-content .scene-ribbon {
-    color: #edd2a2;
-    font-size: 11px;
-    margin: 0 0 12px;
-}
-.lenin-panel .scene-ribbon span,
-.union-content .scene-ribbon span {
-    letter-spacing: 0;
-    padding: 4px 8px;
-    font-size: 11px;
-}
-.lenin-panel .scene-ribbon button,
-.union-content .scene-ribbon button {
-    white-space: nowrap;
-    font-size: 12px;
-    padding: 4px 9px;
-}
 .scene-study {
     color: #f4ead6;
 }

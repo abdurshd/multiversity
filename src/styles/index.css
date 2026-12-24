@@ -618,12 +618,6 @@ body {
   .mv-experience .experience-ending.mv-ending { justify-content: center; padding-inline: 10px; }
   .mv-ending-dock { max-height: 52dvh; padding: 12px; }
   .mv-epilogue { max-height: 15dvh; }
-  .mv-experience .lenin-outcome .lenin-panel { max-height: 53dvh; }
-  .mv-experience .lenin-outcome .lenin-panel > .lenin-primary {
-    position: sticky;
-    bottom: 0;
-    z-index: 1;
-  }
 }
 
 .mv-experience .mv-character-name {

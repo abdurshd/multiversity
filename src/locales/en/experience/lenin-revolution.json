@@ -19,6 +19,10 @@
   },
   "beats": {
     "arrival": {
+      "place": {
+        "title": "Petrograd",
+        "subtitle": "September 1917"
+      },
       "narration": {
         "0": {
           "text": "The monarchy has fallen. Bread is scarce, the war goes on, and the Provisional Government and elected soviets both claim the right to govern."
@@ -75,6 +79,10 @@
       }
     },
     "ledger-result": {
+      "place": {
+        "title": "Railway dispatch",
+        "subtitle": "Joint inspection"
+      },
       "narration": {
         "0": {
           "text": "The first wagon unloads under joint inspection. Your committee gives up some control, and railway delegates stay at the table."
@@ -82,6 +90,10 @@
       }
     },
     "guards-result": {
+      "place": {
+        "title": "Railway dispatch",
+        "subtitle": "Under guard"
+      },
       "narration": {
         "0": {
           "text": "Grain arrives under guard. Some railway delegates leave. You have the delivery and fewer people willing to stand with you."
@@ -89,6 +101,10 @@
       }
     },
     "defer-result": {
+      "place": {
+        "title": "Bakery",
+        "subtitle": "Still waiting"
+      },
       "narration": {
         "0": {
           "text": "The ministry promises action. The bread line grows, and you go to Smolny without a delivery agreement."
@@ -114,6 +130,10 @@
       }
     },
     "plural-bridge": {
+      "place": {
+        "title": "Smolny",
+        "subtitle": "The delegates stay"
+      },
       "narration": {
         "0": {
           "text": "The other socialist delegates stay. They want to know whether they will still have a voice when they criticize the government."
@@ -121,6 +141,10 @@
       }
     },
     "party-bridge": {
+      "place": {
+        "title": "Petrograd",
+        "subtitle": "6–7 November 1917"
+      },
       "narration": {
         "0": {
           "text": "On 6–7 November, Bolshevik-led forces took key sites across Petrograd."
@@ -131,11 +155,23 @@
       }
     },
     "election-bridge": {
+      "place": {
+        "title": "Smolny",
+        "subtitle": "The decision to wait"
+      },
       "narration": {
         "0": {
           "text": "Your committee will wait for a national vote. The ballot box settles who may govern once the votes are counted."
-        },
-        "1": {
+        }
+      }
+    },
+    "election-street": {
+      "place": {
+        "title": "Outside Smolny",
+        "subtitle": "War and land"
+      },
+      "narration": {
+        "0": {
           "text": "Outside, soldiers are leaving the front and disputes over land are spreading. Those problems will be waiting for whoever wins."
         }
       }
@@ -183,6 +219,10 @@
       }
     },
     "reflection": {
+      "place": {
+        "title": "Smolny",
+        "subtitle": "Decisions on record"
+      },
       "narration": {
         "0": {
           "text": "The council has heard your final decision. These are the commitments the other delegates will take away."
@@ -239,60 +279,6 @@
   },
   "title": "Petrograd: The Weight of a Promise",
   "era": "Petrograd · September 1917 – January 1918",
-  "ui": {
-    "enter": "Enter Petrograd",
-    "next": "Continue",
-    "seeEnding": "See the outcome",
-    "places": "Petrograd district",
-    "back": "Back to district",
-    "continue": "Begin negotiations",
-    "confirm": "Confirm decision",
-    "cancel": "Reconsider",
-    "commitments": "Your decisions",
-    "rewindTo": "Rewind · {{choice}}",
-    "restart": "Play again",
-    "outcomes": "Other outcomes and rewinds",
-    "historical": "Historical direction",
-    "visited": "Report read",
-    "start": "You are a Bolshevik district delegate. Hear what this city needs and decide what you are willing to share.",
-    "scenes": {
-      "arrival": [
-        "Petrograd · September 1917",
-        "The bread line",
-        "The case for compromise"
-      ],
-      "ledger-result": [
-        "Railway dispatch · Joint inspection"
-      ],
-      "guards-result": [
-        "Railway dispatch · Under guard"
-      ],
-      "defer-result": [
-        "Bakery · Still waiting"
-      ],
-      "plural-bridge": [
-        "Smolny · The delegates stay"
-      ],
-      "party-bridge": [
-        "Petrograd · 6–7 November 1917",
-        "Smolny · After the uprising"
-      ],
-      "election-bridge": [
-        "Smolny · The decision to wait",
-        "Outside Smolny · War and land"
-      ],
-      "reflection": [
-        "Smolny · Decisions on record"
-      ]
-    },
-    "marks": {
-      "coalition": "Opposition keeps its seats",
-      "assembly": "The committee faces the voters",
-      "limited": "The Assembly retains its authority",
-      "consolidation": "The Assembly is dispersed",
-      "brittle": "The agreement loses its supporters"
-    }
-  },
   "characters": {
     "lenin": {
       "name": "Vladimir Lenin",

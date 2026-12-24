@@ -7,6 +7,7 @@ const VERTEX_HEAD = /* glsl */ `
     varying vec3 vGrainAt;
     varying vec3 vGrainNormal;
     varying float vGrainHeight;
+    varying float vGrainFine;
 `;
 
 const VERTEX_BODY = /* glsl */ `
@@ -14,12 +15,21 @@ const VERTEX_BODY = /* glsl */ `
         vec3 grainSize = vec3(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz), length(modelMatrix[2].xyz));
         vec3 grainShift = vec3(0.);
         vec4 grainWorld = vec4(transformed, 1.);
+        vec3 grainStretch = vec3(1.);
+        vGrainFine = 0.;
         #ifdef USE_INSTANCING
             grainSize *= vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
             grainShift = instanceMatrix[3].xyz * .37;
             grainWorld = instanceMatrix * grainWorld;
+            // beams and planks: the grain runs along the wood, and small things are smoother than walls
+            float longest = max(grainSize.x, max(grainSize.y, grainSize.z));
+            float slim = grainSize.x + grainSize.y + grainSize.z - longest - min(grainSize.x, min(grainSize.y, grainSize.z));
+            vGrainFine = 1. - smoothstep(1.1, 2.6, slim);
+            vec3 along = vec3(equal(grainSize, vec3(longest)));
+            float beam = vGrainFine * smoothstep(1.4, 2.2, longest / max(slim, 1e-3));
+            grainStretch = mix(vec3(1.), mix(vec3(2.6), vec3(.16), along), beam);
         #endif
-        vGrainAt = position * grainSize + grainShift;
+        vGrainAt = position * grainSize * grainStretch + grainShift;
         vGrainNormal = normal / max(grainSize, vec3(1e-4));
         vGrainHeight = (modelMatrix * grainWorld).y;
     }
@@ -29,6 +39,7 @@ const FRAGMENT_HEAD = /* glsl */ `
     varying vec3 vGrainAt;
     varying vec3 vGrainNormal;
     varying float vGrainHeight;
+    varying float vGrainFine;
     uniform sampler2D grainMap;
     uniform float grainWear;
     uniform mat3 normalMatrix;
@@ -71,7 +82,7 @@ const ROUGH = /* glsl */ `
 
 const NORMAL = /* glsl */ `
     #include <normal_fragment_maps>
-    normal = normalize(normal + normalMatrix * grainSlope * GRAIN_RELIEF * GRAIN_WEAR);
+    normal = normalize(normal + normalMatrix * grainSlope * GRAIN_RELIEF * GRAIN_WEAR * (1. - vGrainFine * .72));
 `;
 
 /** Set `userData.grain` to 'none' to keep a material clean, or to 'ground' for open land. */

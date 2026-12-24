@@ -1,3 +1,5 @@
+import { Model } from './Model';
+import { buildTrolleybus } from './vehicles';
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
@@ -29,31 +31,23 @@ export function NewsStand({ munich = false }: { munich?: boolean }) {
         }
         return pieces;
     },[munich]);
-    return <group position={munich?[13,.1,-1]:[-6,.13,10]} rotation-y={munich?-.72:.48} scale={munich?2.45:1.28}>
+    return <group position={munich?[13,.1,-1]:[-6,.13,10]} rotation-y={munich?-.72:.48} scale={munich?2.45:1}>
         <InstancedBoxes items={boards} shadow/>
-        <Crowd spots={[{at:[-2.95,0,.8],count:1,facing:1.9,spread:.1},{at:[.6,0,2.25],count:3,spread:2.4,facing:Math.PI}]} palette={coats} scale={2.25}/>
-        <Crowd spots={[{at:[0,0,3.8],count:3,facing:1.57,spread:3}]} palette={coats} seed={18} scale={2.18} stroll={7}/>
-        <pointLight position={[0,2.64,.74]} intensity={munich?19:5} distance={munich?9:5} color="#ffbd72"/>
+        <Crowd spots={[{at:[-2.95,0,.8],count:1,facing:1.9,spread:.1},{at:[.6,0,2.25],count:3,spread:2.4,facing:Math.PI}]} palette={coats} scale={munich?2.25:1.74}/>
+        <Crowd spots={[{at:[0,0,3.8],count:3,facing:1.57,spread:3}]} palette={coats} seed={18} scale={munich?2.18:1.74} stroll={7}/>
+        <pointLight position={[0,2.64,.74]} intensity={munich?19:15} distance={munich?9:8.8} color="#ffbd72"/>
         <sprite position={[0,2.82,.94]} scale={[2.8,1.7,1]}>
             <spriteMaterial map={softSprite()} color="#ffbf5b" depthWrite={false} transparent opacity={.55}/>
         </sprite>
     </group>;
 }
 
-/** Boxy late-Soviet city bus crossing the foreground, clear of the square. */
+const trolleybus = () => buildTrolleybus();
+
+/** A late-Soviet trolleybus crossing the foreground, clear of the square. */
 export function Trolleybus({ late }: { late:boolean }) {
     const bus = useRef<Group>(null);
     const reduced = useMemo(still,[]);
-    const parts = useMemo(()=>[
-        b(0,1.51,0,10.6,2.45,2.4,'#eee0b7'), b(0,.84,0,10.68,.78,2.5,'#257277'),
-        b(0,2.93,0,10,.4,2.15,'#b3afa2'), b(-3.3,3.2,0,1.9,.2,1.65,'#645f56'),
-        ...[-1,1].flatMap(s=>[
-            b(5.31*s,1.91,0,.09,1.12,2.12,'#233c4b'),
-            b(5.37,.78,s*.87,.09,.26,.38,'#fff2c2'),
-            b(-1.86,4.23,s*.46,6.1,.07,.07,'#3b3d40',[0,0,-.4]),
-            ...Array.from({length:8},(_,i)=>b(-4.48+i*1.27,1.95,1.21*s,1.12,1,.08,i%3?'#344c51':'#7b908b')),
-        ])
-    ],[]);
     useFrame(({clock})=>{
         if(bus.current && !reduced) bus.current.position.x=((clock.elapsedTime*4.5+28)%82)-41;
     });
@@ -62,10 +56,7 @@ export function Trolleybus({ late }: { late:boolean }) {
             seed={52} scale={1.86} palette={coats} stroll={5}/>
         <InstancedBoxes items={[-1,1].map(s=>b(0,5.43,12.2+s*.46,122,.048,.048,'#33383b'))}/>
         <group ref={bus} position={[-13,0,12.2]}>
-            <InstancedBoxes items={parts} metal={.24}/>
-            {[-3.4,3.4].map(x=><mesh key={x} position={[x,.55,0]} rotation-x={1.57}>
-                <cylinderGeometry args={[.53,.53,2.58,12]}/><meshStandardMaterial color="#25252b"/>
-            </mesh>)}
+            <Model build={trolleybus} rotation={[0, Math.PI / 2, 0]} roughness={.42} grain="none"/>
             <mesh position={[0,.03,0]} rotation-x={-1.57}><planeGeometry args={[15,5]}/><meshBasicMaterial transparent map={softSprite()} color="#101820" opacity={.8} depthWrite={false}/></mesh>
             {late && <pointLight position={[6.3,1,0]} intensity={9} distance={6} color="#ffce76"/>}
         </group>

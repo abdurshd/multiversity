@@ -14,8 +14,6 @@ import { useVisit } from '../experience/story/visit';
 import { WorldScene } from '../experience/world/WorldScene';
 import { BattleView } from '../experience/battle/BattleView';
 import { battleDeployment } from '../experience/battle/deployment';
-import { UnionSceneBoundary } from '../experience/ui/UnionSceneBoundary';
-import { UnionCamera } from '../experience/director/UnionCamera';
 import { CameraDirector } from '../experience/director/CameraDirector';
 import { ExperienceOverlay } from '../experience/ui/Overlay';
 import { Finish } from '../experience/look/Finish';
@@ -23,8 +21,6 @@ import { pickTier, useTier, type Tier } from '../experience/look/tier';
 import { installSurfaces } from '../experience/look/surfaces';
 import '../experience/ui/timur.css';
 import { RussianSceneBoundary } from '../experience/russia/RussianSceneBoundary';
-import { LeninStory } from '../experience/ui/LeninCouncil';
-import { LeninSceneBoundary } from '../experience/ui/LeninSceneBoundary';
 import type { EnvironmentId, ExperienceScript } from '../experience/types';
 import { loadExperienceTranslations } from '../i18n';
 import { finishLesson } from '../experience/tutorial';
@@ -38,7 +34,7 @@ import { useClearLabels } from '../experience/ui/labels';
 import { Globe2 } from 'lucide-react';
 
 /** Episodes that ship their own overlay layout instead of the shared chronicle HUD. */
-const CUSTOM_UI_EPISODES = new Set(['russian-empire', 'lenin-revolution', 'ussr-collapse']);
+const CUSTOM_UI_EPISODES = new Set(['russian-empire']);
 
 const RealPlace = lazy(() => import('../experience/earth/RealPlace'));
 
@@ -71,12 +67,13 @@ function SceneHealth({ limit, onReady, onSlow }: {
 function SceneContent({ quality, ready }: { quality: Tier; ready: boolean }) {
     const beat = useCurrentBeat();
     const script = useExperience(s => s.script);
+    const ended = useExperience(s => s.phase === 'ending' ? s.ending?.environment : undefined);
     const opening = script?.beats[script.startBeat];
     const visit = useVisit();
     const battleRunKey = useExperience((s) => s.battleRunKey);
     const lastEnvRef = useRef<EnvironmentId>(opening && opening.kind !== 'ending' ? opening.environment : 'samarkand-day');
     if (beat && beat.kind !== 'ending') lastEnvRef.current = beat.environment;
-    const environment = lastEnvRef.current;
+    const environment = ended ?? lastEnvRef.current;
     const battle = beat?.kind === 'battle' ? beat.battle : null;
     const forces=useMuster(battle);
     const tint = battle?.era === 'modern' ? -.1 : -.03;
@@ -90,7 +87,7 @@ function SceneContent({ quality, ready }: { quality: Tier; ready: boolean }) {
                 <directionalLight position={[49, 26, 68]} color="#b9d8ff" intensity={0.72} />
             )}
             {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={forces?.config ?? beat.battle} deployment={battleDeployment(beat)} compact={quality === 'low'} />}
-            {script?.chapterId === 'ussr-collapse' ? <UnionCamera /> : <CameraDirector ready={ready} />}
+            <CameraDirector ready={ready} />
             </>}
             {/* Game-style grade: contact shadows (AO), bloom only on fire and lights,
                 filmic tone mapping, light saturation lift, edge vignette, SMAA. */}
@@ -141,7 +138,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
     const [away, setAway] = useState(false);
     const auto = searchParams.get('play') === '1' || fresh;
     const entry = useRef<string | null>(null);
-    const [supported,setSupported]=useState(()=>!script || (CUSTOM_UI_EPISODES.has(script.chapterId) && script.chapterId!=='lenin-revolution') || canRenderUnion3D());
+    const [supported,setSupported]=useState(()=>!script || CUSTOM_UI_EPISODES.has(script.chapterId) || canRenderUnion3D());
 
     useEffect(() => {
         if (phase === 'loading') setSceneReady(false);
@@ -213,8 +210,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
 
     const loaded = activeScript === script.chapterId;
     const place = beat && beat.kind !== 'ending' && !visit && phase !== 'loading' ? placeOf(beat.environment) : undefined;
-    const lenin = script.chapterId === 'lenin-revolution';
-    const showCanvas = loaded && (!lenin || !!visit) && phase !== 'loading';
+    const showCanvas = loaded && phase !== 'loading';
     const retry = (
         <div className="mv-render-fallback">
             <p role="alert">{t('journey.retry')}</p>
@@ -244,9 +240,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
         </Canvas>
     ));
 
-    const world = lenin && !visit ? <LeninSceneBoundary /> : !showCanvas ? null : script.chapterId === 'ussr-collapse' ? (
-        <UnionSceneBoundary enabled ready={markReady}>{scene}</UnionSceneBoundary>
-    ) : script.chapterId === 'russian-empire' ? (
+    const world = !showCanvas ? null : script.chapterId === 'russian-empire' ? (
         <RussianSceneBoundary ready={markReady}>{scene}</RussianSceneBoundary>
     ) : (
         <ChronicleSceneBoundary key={sceneAttempt} fallback={retry}>{scene}</ChronicleSceneBoundary>
@@ -262,9 +256,8 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
             )}
             {world}
             {recovered && <p className="recovery" role="status">{t('common-nav:atlas.reset')}</p>}
-            {lenin && visit && <LeninStory/>}
             {showCanvas && !sceneReady && supported && <EpisodeLoading id={script.chapterId} stage={2}/>}
-            {loaded && <ExperienceOverlay ready={sceneReady || lenin} />}
+            {loaded && <ExperienceOverlay ready={sceneReady} />}
             <div className="experience-corner">
                 <Link replace to={`/chapters/${script.chapterId}`}
                     className="experience-exit px-3 py-1.5 rounded-full bg-slate-950/70 backdrop-blur border border-slate-400/25 text-slate-300 text-sm hover:bg-slate-800/80">

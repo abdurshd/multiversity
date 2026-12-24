@@ -33,15 +33,6 @@ function square() {
         );
     }
     for (const x of [-10, -6.7]) s.box('#36544b', [0.125, 0.611, 0.15], [x, 3.211, -7.25]);
-    for (let i = 0; i < 4; i++) {
-        s.box('#897a68', [8, 16, 8], [-29, 8, i * 8 - 16]);
-        for (let j = 0; j < 20; j++)
-            s.box(
-                j % 3 ? '#3b4341' : '#c3ab84',
-                [0.22, 1.35, 1.25],
-                [-24.98, 2 + Math.floor(j / 4) * 2.83, i * 8 - 19 + (j % 4) * 2],
-            );
-    }
     return s.finish();
 }
 export function Barricades() {

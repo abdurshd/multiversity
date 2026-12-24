@@ -800,21 +800,20 @@ function SceneCast() {
 
 function HotspotMarkers() {
     const beat = useStreetBeat();
-    const union = useExperience(s => s.script?.chapterId === 'ussr-collapse');
     const timur = useExperience(s => s.script?.chapterId === 'timur-legacy');
     const active = useExperience(s => s.activeHotspotId);
     if (beat?.kind !== 'explore') return null;
     return (
         <group>
             {streets[beat.environment] && <StreetDetails place={beat.environment} />}
-            {!active && beat.hotspots.filter(h => !h.speaker?.startsWith('local-') && (!union || !h.advancesTo)).map((h) => (
-                <HotspotMarker key={h.id} hotspot={h} timur={timur} compact={union && beat.id === "winter"} walk={!!beat.walk} />
+            {!active && beat.hotspots.filter(h => !h.speaker?.startsWith('local-')).map((h) => (
+                <HotspotMarker key={h.id} hotspot={h} timur={timur} walk={!!beat.walk} />
             ))}
         </group>
     );
 }
 
-function HotspotMarker({ hotspot, timur, compact, walk = false }: { hotspot: Hotspot; timur: boolean; compact: boolean; walk?: boolean }) {
+function HotspotMarker({ hotspot, timur, walk = false }: { hotspot: Hotspot; timur: boolean; walk?: boolean }) {
     const near = useWalkHud((s) => walk && s.nearId === hotspot.id);
     const visited = useExperience((s) => s.visitedHotspots.includes(hotspot.id));
     const open = useExperience((s) => s.openHotspot);
@@ -832,7 +831,7 @@ function HotspotMarker({ hotspot, timur, compact, walk = false }: { hotspot: Hot
     });
     const color = hotspot.advancesTo ? '#ffb83d' : visited ? '#6dd5c8' : '#4cc3ff';
     return (
-        <group position={[hotspot.position[0], compact ? hotspot.position[1] * .76 : 0, hotspot.position[2]]} scale={compact ? .24 : 1}>
+        <group position={[hotspot.position[0], 0, hotspot.position[2]]}>
             <mesh
                 ref={gemRef}
                 position={[0, hotspot.position[1] + (timur ? 1.6 : 4), 0]}

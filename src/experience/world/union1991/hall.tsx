@@ -1,73 +1,32 @@
 import { Chairs, type Place } from '../Furniture';
 import { useMemo } from 'react';
-import { softSprite } from '../textures';
-import { box, brass, cream, cup, desk, folder, ink, metalLine, oxblood, page, paper, piece, teal, wood, type Set } from './kit';
+import { box, brass, cream, cup, desk, folder, ink, metalLine, oxblood, page, paper, piece, teal, wood, type Piece, type Set } from './kit';
 import { Batch } from './Batch';
 import { Citizens, type Citizen } from './people';
-import { FloorContacts, ParquetFloor } from './surfaces';
+import { FloorContacts } from './surfaces';
+import { herringbone, rug } from '../floors';
+import type { House } from '../houseKit';
+import { Houses } from '../Houses';
+import { buildDoors } from '../joinery';
+import { Model } from '../Model';
+import { Chandelier, Drapes, Room, Rug, Sash, type Opening, type RoomLook } from '../Rooms';
 
-const plaster = '#a9a991';
-const trim = '#76634c';
-const carpet = '#674942';
 const tableHeight = 1.04;
+/** Middles of the five windows. */
+const BAYS = [-2, -1, 0, 1, 2].map((i) => i * 4.69);
 
-function windowBay(b: Set, x: number, i: number) {
-    const z = -12.24;
-    box(b, '#414e4c', [x, 4.05, z - .08], [3.28, 3.15, .19]);
-    for (const col of [-1, 1]) for (let row = 0; row < 3; row++) {
-        const color = ['#9faea6', '#aab9b0', '#839a97', '#a0b0ac'][(row * 2 + i + col + 1) % 4];
-        box(b, color, [x + col * .755, 3.01 + row * 1.025, z + .025], [1.46, .962, .074]);
-    }
-    box(b, cream, [x, 4.06, z + .104], [.095, 3.11, .15]);
-    for (const y of [2.52, 3.52, 4.55, 5.59]) box(b, '#bfb19a', [x, y, z + .145], [3.3, .115, .24]);
-    for (const side of [-1, 1]) {
-        box(b, trim, [x + side * 1.586, 4.05, z + .12], [.15, 3.21, .28]);
-        box(b, '#9b8b6e', [x + side * 1.752, 4.09, z + .25], [.31, 3.34, .42]);
-    }
-    box(b, '#c5ba9b', [x, 2.37, z + .22], [3.72, .115, .61]);
-    box(b, '#797b68', [x, 1.28, z + .29], [2.61, 1.13, .29]);
-    for (let f = 0; f < 16; f++) {
-        piece(b, '#a2a28a', [x - 1.17 + f * .156, 1.28, z + .47], [.123, 1.07, .23], 'cylinder');
-    }
-    for (const y of [.78, 1.8]) metalLine(b, '#b2ab8d', [x - 1.36, y, z + .47], [x + 1.34, y, z + .47], .088);
-    metalLine(b, brass, [x + 1.31, 1.76, z + .47], [x + 1.52, 1.76, z + .47], .079);
-    metalLine(b, '#727969', [x + 1.52, .25, z + .47], [x + 1.52, 1.75, z + .47], .071);
+/** The table was laid out for people standing; this brings it down to those sitting at it. */
+function lowered(part: Piece): Piece {
+    const [x, y, z] = part.center, [w, h, d] = part.size;
+    return y > .85 ? { ...part, center: [x, y - .27, z] } : { ...part, center: [x, y * .72, z], size: [w, h * .72, d] };
 }
 
-function room(b: Set) {
-    box(b, plaster, [0, 3.2, -12.62], [24.7, 6.4, .57]);
-    box(b, '#b7ae8f', [0, 6.4, -.94], [25, .29, 23.65]);
-    for (const side of [-1, 1]) {
-        box(b, side < 0 ? '#afac90' : '#9a9f8a', [side * 12.12, 3.2, -.96], [.3, 6.4, 23.1]);
-        box(b, wood, [side * 11.92, .9, -.96], [.135, 1.8, 23.1]);
-        box(b, trim, [side * 11.8, 1.81, -.96], [.15, .09, 23.1]);
-        for (const z of [-10.5, -5.3, .83, 6.9]) {
-            box(b, '#908973', [side * 11.73, 4.04, z], [.56, 4.48, .42]);
-            box(b, '#a39a7a', [side * 11.43, 3.7, z + .98], [.09, 1.6, 1.21]);
-            box(b, '#4d6259', [side * 11.375, 3.7, z + .98], [.043, 1.35, 1.01]);
-        }
-        box(b, '#573e31', [side * 11.8, .105, -1], [.21, .19, 23]);
-    }
-    box(b, '#969784', [0, 3.2, 10.7], [24.3, 6.4, .25]);
-    box(b, wood, [0, .9, -12.27], [24.1, 1.8, .16]);
-    box(b, trim, [0, 1.84, -12.15], [24.08, .10, .16]);
-    box(b, '#5e4c3c', [0, .12, -12.13], [24.13, .20, .17]);
-    for (let i = 0; i < 5; i++) {
-        const x = (i - 2) * 4.69;
-        windowBay(b, x, i);
-        box(b, '#aaa189', [x + 2.29, 4.1, -12.08], [.40, 4.5, .61]);
-        box(b, trim, [x + 2.29, 1.15, -12.0], [.4, 2.33, .43]);
-    }
-    for (const z of [-8, -.6, 6.7]) {
-        box(b, '#99917a', [0, 6.06, z], [24, .34, .41]);
-        for (const x of [-5.8, 5.8]) {
-            box(b, '#645749', [x, 5.92, z], [3.1, .22, .46]);
-            box(b, '#e4d5a8', [x, 5.79, z], [2.96, .065, .34]);
-        }
-    }
-    box(b, carpet, [0, .024, -1.87], [15.1, .024, 5.35]);
-    for (const edge of [-4.42, .68]) box(b, '#9b7550', [0, .038, edge], [14.9, .007, .052]);
-    for (const edge of [-7.45, 7.45]) box(b, '#9b7550', [edge, .038, -1.88], [.052, .007, 5.1]);
+/** An iron radiator under a window. */
+function radiator(b: Set, x: number) {
+    const z = -12.06;
+    for (let f = 0; f < 16; f++) piece(b, '#c9c5b2', [x - 1.17 + f * .156, .72, z + .1], [.123, .92, .2], 'cylinder');
+    for (const y of [.32, 1.1]) metalLine(b, '#bdb8a2', [x - 1.36, y, z + .1], [x + 1.34, y, z + .1], .088);
+    metalLine(b, '#a9a591', [x + 1.45, .05, z + .1], [x + 1.45, 1.1, z + .1], .06);
 }
 
 function microphone(b: Set, x: number, z: number, facing: number) {
@@ -154,19 +113,20 @@ function cabinet(b: Set, x: number, z: number) {
 
 function buildHall() {
     const set: Set = [];
-    room(set);
-    table(set);
+    for (const x of BAYS) radiator(set, x);
+    const top: Set = [];
+    table(top);
+    for (const part of top) set.push(lowered(part));
     memoBoard(set);
     telex(set, -8.15, -7.55);
     telex(set, 8.15, -7.55);
     cabinet(set, -10.55, -8.65);
     cabinet(set, 10.7, -8.65);
-    for (let i = 0; i < 10; i++) {
-        const z = -10.55 + i * .81;
-        box(set, '#806047', [10.84, .03, z], [.104, .035, .74]);
-    }
     return set;
 }
+
+/** Observers and the press along both side walls. */
+const OBSERVERS: Place[] = [-1, 1].flatMap((s) => Array.from({ length: 7 }, (_, i): Place => ({ at: [s * 10.7, 0, -5.2 + i * 1.12], turn: -s * Math.PI / 2 })));
 
 const delegates: Citizen[] = [
     ...Array.from({ length: 5 }, (_, i): Citizen => ({
@@ -181,6 +141,9 @@ const delegates: Citizen[] = [
     { position: [-8.94, 0, -8.44], facing: .13, variant: 4, pose: 'write' },
     { position: [7.64, 0, -8.48], facing: -.16, variant: 15, pose: 'write' },
     { position: [8.82, 0, -6.31], facing: 2.6, variant: 6, pose: 'read' },
+    ...OBSERVERS.flatMap(({ at: [x, , z], turn = 0 }, i): Citizen[] => i % 4 === 2 ? [] : [{ position: [x, .02, z], facing: turn, variant: i * 3 + 1, pose: i % 3 === 0 ? 'write' : 'listen', seated: true }]),
+    { position: [-6.4, 0, 4.1], facing: 2.7, variant: 9, pose: 'talk' },
+    { position: [-5.4, 0, 3.3], facing: -.9, variant: 14, pose: 'listen' },
 ];
 
 const contacts: Parameters<typeof FloorContacts>[0]['contacts'] = [
@@ -201,18 +164,39 @@ export function Hall({ record }: { record: boolean }) {
         folder(detail, 1.7, 1.072, -1.88, 1.95, 1.6, .09, '#785045');
         page(detail, 1.68, 1.142, -1.891, 1.67, 1.4, -.08, oxblood, true);
         box(detail, '#ab7d44', [2.45, 1.163, -1.37], [.46, .027, .04], -.46);
-        return detail;
+        return detail.map(lowered);
     }, []);
     return <>
-        <ParquetFloor />
         <FloorContacts contacts={contacts} opacity={.53} />
         <Batch set={set} />
         <Chairs style="leather" cloth="#7a3f3a" frame="#4a3226" scale={.98} places={SEATS} />
+        <Chairs style="plain" cloth="#5b4636" frame="#5a3f2b" scale={1} places={OBSERVERS} />
         <Citizens people={delegates} />
         {record && <Batch set={archive} />}
-        <mesh position={[.4, .017, -9.3]} rotation={[-Math.PI / 2, 0, 0]}>
-            <planeGeometry args={[19, 11]} />
-            <meshBasicMaterial color="#eadaad" map={softSprite()} transparent opacity={.22} depthWrite={false} />
-        </mesh>
+    </>;
+}
+
+const METRE = 1.75;
+const doors = () => buildDoors('#6b4a31');
+const OUTSIDE: House[] = [-30, -10, 10, 30].map((x, i) => ({ at: [x, -5, -44], wide: 18, deep: 11, floors: 4 + i % 2, wall: ['#a5a294', '#b0a68f', '#9aa09b', '#aaa18a'][i], trim: '#c6c2b2', flat: true, seed: i + 7 }));
+const WINDOWS: Opening[] = BAYS.map((x) => ({ at: x * METRE, y: 3.3, w: 5.2, h: 8.2 }));
+
+/** The delegates' meeting hall, in scene units: oak below, plaster above, tall windows on the square. */
+export function HallRoom() {
+    const look = useMemo<RoomLook>(() => ({ wall: '#cdc6ae', ceiling: '#eeeadc', trim: '#7a5a3e', floor: herringbone('#8a6242', 8), polish: .34, panels: 'low', dado: '#664730' }), []);
+    return <>
+        <group position={[0, -.19, -2]}>
+            <Room width={42} depth={39} height={14} look={look} back={WINDOWS} />
+        </group>
+        {WINDOWS.map(({ at, y, w, h }) => <group key={at}>
+            <Sash at={[at, y - .2, -21.5]} w={w} h={h} cols={3} rows={4} frame="#d9d2bd" />
+            <Drapes at={[at, y - .9, -21.2]} w={w} h={h + .7} cloth="#b9a27a" />
+        </group>)}
+        <Rug at={[0, .02, -3.3]} w={28} d={10.4} pattern={rug('#6b2f2c', '#26373a', '#cdb078')} />
+        <Model build={doors} position={[21, 0, 8]} rotation={[0, -Math.PI / 2, 0]} scale={3.4} roughness={.45} metalness={.05} grain="none" />
+        <Model build={doors} position={[-21, 0, 8]} rotation={[0, Math.PI / 2, 0]} scale={3.4} roughness={.45} metalness={.05} grain="none" />
+        {[-10.5, 10.5].map((x) => <Chandelier key={x} at={[x, 13.7, -3.3]} scale={3.6} />)}
+        {[-10.5, 10.5].map((x) => <pointLight key={x} position={[x, 9.6, -2.4]} color="#ffe2b0" intensity={330} distance={38} decay={2} />)}
+        <Houses list={OUTSIDE} metre={METRE} lit={.3} />
     </>;
 }

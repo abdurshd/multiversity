@@ -23,9 +23,9 @@ export const sites: Record<string, Site> = {
         refuge:['united-states','confederated-states','republic-alone'],loss:['british-victory','british-victory-yorktown']},
     'russian-empire': {world:'senate-1825',at:[8,.32,16],scale:.62,arrival:[4,.32,12],outfit:'frock-coat',trade:'clerk',cloth:'#406a5b',
         refuge:['charter'],loss:['suppression']},
-    'lenin-revolution': {world:'petrograd-1917',at:[0,.14,9],scale:.54,arrival:[-3,.14,7],outfit:'suit',trade:'rail',cloth:'#9b673b',
+    'lenin-revolution': {world:'petrograd-1917',at:[0,.24,15.8],scale:.945,arrival:[-5.2,.24,12.2],outfit:'suit',trade:'rail',cloth:'#9b673b',
         refuge:['coalition','assembly'],loss:['brittle']},
-    'ussr-collapse': {world:'union-square-1991',at:[0,.08,2],scale:.44,arrival:[-3,.08,3],outfit:'suit',trade:'rail',cloth:'#5d7087',
+    'ussr-collapse': {world:'union-square-1991',at:[0,.14,3.5],scale:.77,arrival:[-5.2,.14,5.2],outfit:'suit',trade:'rail',cloth:'#5d7087',
         refuge:['compact','protected'],loss:['fragmented','authority']},
     'hitler-rise': {world:'munich-1923',at:[0,.16,8],scale:1.1,arrival:[-5,.16,0],outfit:'homburg',trade:'press',cloth:'#61625a',
         refuge:['republic-endures','republic-defended'],loss:['downfall','himmler-reich','beer-hall','beer-hall-open']},
@@ -56,6 +56,8 @@ const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
     'cuba-choice':{at:[1,.2,12.5],turn:0,scale:.72},'black-saturday':{at:[1,.2,12.5],turn:0,scale:.72},'luna-choice':{at:[1,.2,12.5],turn:0,scale:.72},
     'kings-trial':{at:[4.4,.2,3.4],turn:.1,scale:.5},'terror-choice':{at:[-4.6,.2,3.2],turn:-.1,scale:.5},'brumaire-choice':{at:[4.4,.2,3],turn:.1,scale:.5},
     'dday-choice':{at:[-2,.1,-4.6],turn:.15,scale:1},'dday-choice-b':{at:[-2,.1,-4.6],turn:.15,scale:1},
+    mandate:{at:[-5.4,.2,-11.5],turn:0,scale:.8},'plural-rights':{at:[-5,.2,-1.6],turn:.22,scale:.8},'party-rights':{at:[7.4,.2,-14.5],turn:0,scale:.7},'election-rights':{at:[-5,.2,-1.6],turn:.22,scale:.8},
+    logistics:{at:[-4,.05,4],turn:.2,scale:.8},distribution:{at:[-4,.05,4],turn:.2,scale:.8},settlement:{at:[4.6,.05,4],turn:-.2,scale:.8},safety:{at:[4.6,.05,4],turn:-.2,scale:.8},
     'fords-choice':{at:[-1.6,.2,.6],turn:0,scale:.5},
 };
 

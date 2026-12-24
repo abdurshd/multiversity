@@ -81,6 +81,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const timur = chapter === 'timur-legacy';
     const opening = useExperience((s) => s.script?.beats[s.script.startBeat]);
     const previous = useExperience((s) => s.script?.beats[s.previousBeatId]);
+    const endingShot = useExperience((s) => s.ending?.camera);
     const narrationIndex = useExperience((s) => s.narrationIndex);
     const battleRunKey = useExperience((s) => s.battleRunKey);
     const command = useTimurNavigation((s) => s.command);
@@ -124,7 +125,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const interior = beat && (beat.kind === 'explore' || beat.kind === 'choice')
         && (interiorEnvironments.has(beat.environment) || interiorBeats.has(beat.id));
     const siege = field?.objective.terrain === 'wall' || beat?.kind === 'battle' && beat.environment === 'yorktown';
-    const directedEnding = beat?.kind === 'ending' && !beat.camera && (timur || chapter === 'korea-destiny');
+    const directedEnding = beat?.kind === 'ending' && !beat.camera && !endingShot && (timur || chapter === 'korea-destiny');
 
     const compiled = useMemo<CompiledShot[]>(() => {
         if (beat?.kind === 'cinematic') return compileShots(beat.shots, 50);
@@ -189,7 +190,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             if (directedEnding) return;
             const shot = previous?.kind === 'cinematic' ? previous.shots[previous.shots.length - 1]
                 : !framed.current && opening?.kind === 'cinematic' ? opening.shots[0] : undefined;
-            const authored = beat.camera ?? (shot && {
+            const authored = beat.camera ?? endingShot ?? (shot && {
                 position: shot.path[shot.path.length - 1],
                 target: shot.lookPath[shot.lookPath.length - 1],
                 fov: shot.fov,
@@ -200,7 +201,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             }
             const fov = authored?.fov ?? 50;
             camera.fov = portrait ? Math.max(fov, 64) : fov;
-            if (portrait && !beat.camera && previous && 'cast' in previous && previous.cast?.length) {
+            if (portrait && !beat.camera && !endingShot && previous && 'cast' in previous && previous.cast?.length) {
                 fitCast(camera.position, lookRef.current, previous.cast, size.width / size.height, camera.fov);
             }
             controlsRef.current?.target.copy(lookRef.current);
@@ -226,7 +227,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         const baseFov = compiled[0]?.fov ?? 50;
         camera.fov = overview && 'start' in overview ? (reduced ? overview.fov : overview.lens) : field ? fieldFov(aspect) : portrait ? Math.max(baseFov, 63) : baseFov;
         camera.updateProjectionMatrix();
-    }, [reduced, aspect, field, battleRunKey, beat, camera, compiled, directedEnding, opening, overview, portrait, previous, size.width, size.height]);
+    }, [reduced, aspect, field, battleRunKey, beat, endingShot, camera, compiled, directedEnding, opening, overview, portrait, previous, size.width, size.height]);
 
     useLayoutEffect(() => {
         clockRef.current = 0;

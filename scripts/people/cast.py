@@ -200,6 +200,8 @@ HEROES = {
     'witness-southwick-1944': dict(avatar='Female_Adult_09', garment='greatcoat', shell=True, vest=.05, belt=True, hat='peaked-cap', cap=.05, dye={'thigh+calf': '#4c5a70'}, materials=dict(cloth='#4c5f7d', hat='#4c5f7d', hat2='#1c1f26')),
     'witness-white-house-1962': dict(avatar='Business_Male_05', glasses='square', held=['book'], dye={}),
     'witness-reykjavik-1986': dict(avatar='Business_Female_01', garment='greatcoat', shell=True, vest=.06, belt=True, held=['book'], materials=dict(cloth='#a5483a')),
+    'witness-petrograd-1917': dict(avatar='Male_Adult_13', garment='labcoat', shell=True, vest=.05, belt=True, hat='flatcap', boots='#1d1815', beard=dict(color='#3a2a1e', style='moustache'), dye={'torso': '#8a7a5e', 'thigh': '#3b3a36'}, held=['book'], materials=dict(cloth='#3f3229', hat='#4a4238', hat2='#1c1a18')),
+    'witness-union-square-1991': dict(avatar='Business_Male_02', garment='greatcoat', shell=True, vest=.07, belt=False, held=['book'], dye={'thigh+calf': '#3c4048'}, materials=dict(cloth='#9a8a6c')),
     'witness-gettysburg': dict(avatar='Male_Adult_02', garment='tunic', shell=True, belt=True, stand=True, hat='kepi', boots='#241c16', buttons=[0], dye={'thigh': '#7f9ab8', 'calf': '#7f9ab8'}, pack=True, materials=dict(cloth='#2c3d5c', trim='#d9b45a', hat='#2c3d5c', hat2='#1c1a18', pack='#5a4030', pack2='#2a1e16')),
 }
 

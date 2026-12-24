@@ -1,5 +1,5 @@
 /* Aircraft and cars that stand in the story's scenes, modelled in metres and facing +z. */
-import { BoxGeometry, BufferAttribute, BufferGeometry, CapsuleGeometry, CircleGeometry, Color, LatheGeometry, Shape, ShapeGeometry, SphereGeometry, TorusGeometry, Vector2 } from 'three';
+import { BoxGeometry, BufferAttribute, BufferGeometry, CapsuleGeometry, CircleGeometry, Color, CylinderGeometry, LatheGeometry, Shape, ShapeGeometry, SphereGeometry, TorusGeometry, Vector2 } from 'three';
 import { join, piece, pipe, slab } from '../battle/machines';
 
 type Triple = [number, number, number];
@@ -229,5 +229,189 @@ export function buildLocomotive() {
     out.push(piece(slab([[-3.9, .95], [-3.9, 2], [-6.9, 2], [-6.9, .95]], 2.15, .05), boiler), piece(new BoxGeometry(2.25, .06, 3.1), brass, [0, 2.02, -5.4]), piece(new BoxGeometry(2, .2, 3.4), black, [0, .85, -5.4]));
     for (const s of [-1, 1]) { for (const z of [-4.4, -5.1, -5.9, -6.6]) wheel(s * .74, .42, z, .42, 5); out.push(piece(new BoxGeometry(.02, .5, 2), red, [s * 1.09, 1.5, -5.4]), piece(new BoxGeometry(.025, .3, 1.7), boiler, [s * 1.095, 1.5, -5.4])); }
     for (let r = 0; r < 4; r++) for (let i = 0; i < 9 - r; i++) for (const z of [-4.75, -5.95]) out.push(piece(pipe(.1, 1.1, .09, 7), i % 3 ? '#7d6040' : '#957650', [(i - (8 - r) / 2) * .215, 2.14 + r * .18, z + (i % 2) * .05], AHEAD));
+    return join(out);
+}
+
+/** A wheel in its arch: tyre, steel rim and hub, on the side `side`. */
+function roadWheel(out: BufferGeometry[], side: number, x: number, z: number, radius: number, rim = '#a9afb0') {
+    out.push(piece(pipe(radius * 1.2, .09, radius * 1.2, 26), '#101213', [side * x, radius * 1.12, z], ACROSS));
+    out.push(piece(new TorusGeometry(radius * .74, radius * .27, 10, 28), '#171717', [side * (x - .03), radius, z], [0, Math.PI / 2, 0]));
+    out.push(piece(pipe(radius * .56, .2, radius * .5, 20), rim, [side * (x - .05), radius, z], ACROSS), piece(pipe(radius * .2, .26, radius * .16, 12), '#6f7577', [side * (x - .04), radius, z], ACROSS));
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; out.push(piece(new SphereGeometry(radius * .05, 6, 5), '#565b5d', [side * (x + .055), radius + Math.sin(a) * radius * .36, z + Math.cos(a) * radius * .36])); }
+}
+
+/** A Soviet city trolleybus of the 1970s and 80s, twelve metres long. */
+export function buildTrolleybus(upper = '#e9e2cc', lower = '#22696c') {
+    const out: BufferGeometry[] = [], glass = '#2b3a42', dark = '#1d2124', steel = '#aab0b0', half = 1.25;
+    out.push(piece(slab([[5.86, .42], [5.95, 1.1], [5.86, 1.42], [5.62, 2.74], [5.42, 2.98], [-5.6, 2.98], [-5.84, 2.74], [-5.94, 1.3], [-5.9, .42]], 2.5, .07), upper));
+    out.push(piece(slab([[5.99, .4], [6.02, 1.1], [5.95, 1.3], [-5.98, 1.3], [-5.98, .4]], 2.54, .05), lower));
+    out.push(piece(slab([[6.03, 1.3], [6.02, 1.38], [-6, 1.38], [-6, 1.3]], 2.56, .01), steel));
+    // windscreen in two sheets, the rear window, the destination box
+    for (const s of [-1, 1]) out.push(piece(new BoxGeometry(1.08, 1.06, .04), glass, [s * .57, 2.01, 5.79], [-.18, 0, 0]), piece(new BoxGeometry(.03, .72, .03), dark, [s * .5, 1.78, 5.87], [-.18, 0, s * .5]));
+    out.push(piece(new BoxGeometry(1.9, .32, .05), dark, [0, 2.76, 5.63], [-.3, 0, 0]), piece(new BoxGeometry(1.5, .2, .05), '#efe6c4', [0, 2.76, 5.66], [-.3, 0, 0]), piece(new BoxGeometry(2, .95, .04), glass, [0, 2, -5.92], [.05, 0, 0]));
+    for (const side of [-1, 1]) {
+        const x = side * (half + .02), doors = side > 0 ? [4.72, .1, -4.6] : [];
+        for (let i = 0; i < 8; i++) {
+            const z = 4.72 - i * 1.31;
+            if (doors.some(d => Math.abs(d - z) < .75)) continue;
+            out.push(piece(new BoxGeometry(.03, 1.02, 1.16), dark, [x, 2.02, z]), piece(new BoxGeometry(.03, .92, 1.06), i % 3 ? glass : '#3b4c54', [x + side * .012, 2.02, z]), piece(new BoxGeometry(.03, .03, 1.08), steel, [x + side * .025, 2.24, z]));
+        }
+        for (const z of doors) for (const k of [-1, 1]) {
+            out.push(piece(new BoxGeometry(.04, 2.24, .62), lower, [x + .02, 1.62, z + k * .33]), piece(new BoxGeometry(.04, .95, .46), glass, [x + .04, 2.1, z + k * .33]), piece(new BoxGeometry(.04, .62, .46), glass, [x + .04, 1.1, z + k * .33]), piece(new BoxGeometry(.05, 1.2, .03), steel, [x + .06, 1.5, z + k * .08]));
+        }
+        for (const z of [3.3, -2.35]) roadWheel(out, side, half + .03, z, .5);
+        for (const z of [2.2, .95, -1.1, -3.6, -4.8]) out.push(piece(new BoxGeometry(.02, .52, .9), '#1d5c5f', [side * (half + .045), .82, z]));
+        out.push(piece(pipe(.13, .06, .13, 18), '#f2ecd4', [side * .88, .86, 6.06], AHEAD), piece(new TorusGeometry(.145, .025, 6, 18), steel, [side * .88, .86, 6.08]), piece(pipe(.07, .06, .07, 12), '#d08a30', [side * 1.1, .88, 6.05], AHEAD));
+        out.push(piece(new BoxGeometry(.16, .34, .05), '#9c2622', [side * 1.05, .95, -6.02]), piece(new BoxGeometry(.16, .12, .05), '#d08a30', [side * 1.05, 1.18, -6.02]));
+        out.push(piece(new BoxGeometry(.06, .4, .24), dark, [side * 1.5, 1.95, 5.74]), piece(pipe(.018, .36, .018, 6), dark, [side * 1.38, 2.22, 5.68], [0, 0, side * .9]));
+        // current collectors leaning back to the wires
+        out.push(piece(pipe(.035, 6.1, .05, 8), '#33383a', [side * .3, 4.2, -3.6], [-1.22, 0, 0]), piece(new BoxGeometry(.09, .12, .3), '#8f6d3c', [side * .3, 5.24, -6.44]));
+        out.push(piece(pipe(.02, 2.2, .02, 6), steel, [side * .22 + .6, 2, -6.02]));
+        out.push(piece(new BoxGeometry(.1, .1, 9.6), '#cfc7b0', [side * 1.05, 3.03, -.2]));
+    }
+    for (let y = 1; y < 3; y += .34) out.push(piece(new BoxGeometry(.44, .025, .025), steel, [.6, y, -6.02]));
+    out.push(piece(new BoxGeometry(1.7, .24, 2.6), '#b9b3a0', [0, 3.13, 2.4]), piece(new BoxGeometry(1.5, .3, 1.5), '#8f8c80', [0, 3.16, -.7]), piece(new BoxGeometry(1.4, .22, 1), '#6d6b63', [0, 3.12, -2.6]));
+    for (let i = 0; i < 9; i++) out.push(piece(new BoxGeometry(1.74, .03, .05), '#8f8c80', [0, 3.26, 1.3 + i * .27]));
+    out.push(piece(new BoxGeometry(2.5, .2, .16), steel, [0, .46, 6.02]), piece(new BoxGeometry(2.5, .2, .16), steel, [0, .46, -6]), piece(new BoxGeometry(.6, .15, .03), '#ece8da', [0, .7, 6.08]), piece(new BoxGeometry(1, .24, .03), '#174f52', [0, 1.02, 6.06]));
+    return join(out);
+}
+
+/** A small high-roofed delivery van, as bakeries and dairies ran them. */
+export function buildDeliveryVan(upper = '#ddd6bf', lower = '#2f6b68') {
+    const out: BufferGeometry[] = [], glass = '#2c3a41', dark = '#1c2022', steel = '#aeb3b3';
+    out.push(piece(slab([[2.5, .4], [2.58, .74], [2.5, 1.12], [2.28, 1.24], [1.92, 1.98], [1.66, 2.3], [-2.2, 2.36], [-2.34, 2.2], [-2.38, .4]], 1.86, .08), upper));
+    out.push(piece(slab([[2.56, .38], [2.62, .74], [2.57, .98], [-2.42, .98], [-2.42, .38]], 1.9, .05), lower), piece(slab([[2.6, .98], [2.58, 1.04], [-2.43, 1.04], [-2.43, .98]], 1.92, .01), steel));
+    for (const s of [-1, 1]) out.push(piece(new BoxGeometry(.78, .78, .03), glass, [s * .41, 1.62, 2.13], [-.46, 0, 0]), piece(new BoxGeometry(.02, .5, .02), dark, [s * .3, 1.45, 2.24], [-.46, 0, s * .6]));
+    for (let i = 0; i < 7; i++) out.push(piece(new BoxGeometry(1, .025, .04), steel, [0, .66 + i * .055, 2.65]));
+    out.push(piece(new BoxGeometry(1.94, .15, .14), steel, [0, .44, 2.62]), piece(new BoxGeometry(1.94, .15, .14), steel, [0, .44, -2.46]), piece(new BoxGeometry(.5, .12, .03), '#ece8da', [0, .5, 2.7]), piece(new BoxGeometry(.5, .12, .03), '#ece8da', [0, .72, -2.46]));
+    for (const side of [-1, 1]) {
+        const x = side * .945;
+        out.push(piece(slab([[2.02, 1.3], [1.72, 1.92], [1.02, 1.94], [1.02, 1.3]], .02, 0), glass, [x, 0, 0]));
+        for (const z of [2.08, .98, -.5, -1.6]) out.push(piece(new BoxGeometry(.012, z > 1 ? .8 : 1.62, .018), '#9b957f', [x + side * .006, z > 1 ? .9 : 1.36, z]));
+        out.push(piece(new BoxGeometry(.03, .04, .17), steel, [side * .97, 1.2, 1.18]), piece(new BoxGeometry(.03, .04, .17), steel, [side * .97, 1.2, -.62]));
+        // an ear of wheat on the side of the box
+        for (let leaf = 0; leaf < 5; leaf++) for (const d of [-1, 1]) out.push(piece(new SphereGeometry(.05, 8, 6), '#c08a34', [x, 1.5 + leaf * .09, .28 + d * .05 - .15], [d * .5, 0, 0], [.2, 1.3, .6]));
+        out.push(piece(pipe(.012, .5, .012, 6), '#c08a34', [x, 1.35, .13]), piece(new TorusGeometry(.42, .022, 6, 30), lower, [x, 1.62, .13], [0, Math.PI / 2, 0]));
+        out.push(piece(pipe(.12, .05, .12, 18), '#f3edd6', [side * .7, .78, 2.63], AHEAD), piece(new TorusGeometry(.13, .02, 6, 18), steel, [side * .7, .78, 2.65]), piece(pipe(.05, .05, .05, 10), '#d08a30', [side * .7, .57, 2.64], AHEAD));
+        out.push(piece(new BoxGeometry(.13, .34, .04), '#9c2622', [side * .8, .9, -2.44]), piece(new BoxGeometry(.16, .24, .06), dark, [side * 1.1, 1.52, 1.86]), piece(pipe(.012, .22, .012, 6), dark, [side * 1.01, 1.42, 1.86], ACROSS));
+        out.push(piece(new BoxGeometry(.84, 1.7, .03), upper, [side * .43, 1.35, -2.4]), piece(new BoxGeometry(.5, .42, .03), glass, [side * .43, 1.88, -2.42]), piece(new BoxGeometry(.03, .22, .05), steel, [side * .08, 1.25, -2.43]));
+        for (const y of [.8, 1.9]) out.push(piece(new BoxGeometry(.1, .1, .05), steel, [side * .86, y, -2.42]));
+        for (const z of [1.5, -1.45]) roadWheel(out, side, .95, z, .36);
+    }
+    for (const x of [-.6, 0, .6]) out.push(piece(new BoxGeometry(.04, .05, 3.2), '#bfb8a0', [x, 2.38, -.5]));
+    return join(out);
+}
+
+const turned = (profile: [number, number][], sides = 26) => new LatheGeometry(profile.map(([r, h]) => new Vector2(r, h)), sides);
+/** A vaulted roof across the vehicle: `rise` high at the middle, running from `back` to `front`. */
+function vault(half: number, rise: number, back: number, front: number, thick = .07) {
+    const outline: [number, number][] = [];
+    for (let i = 0; i <= 12; i++) { const k = i / 6 - 1; outline.push([k * half, rise * (1 - k * k) + thick]); }
+    for (let i = 12; i >= 0; i--) { const k = i / 6 - 1; outline.push([k * half, rise * (1 - k * k)]); }
+    return slab(outline, front - back, .01).rotateY(Math.PI / 2).translate(0, 0, (front + back) / 2);
+}
+function buffers(out: BufferGeometry[], z: number, ahead: 1 | -1, beam: string) {
+    const steel = '#85898a', black = '#1c1d1e';
+    out.push(piece(new BoxGeometry(2.6, .36, .14), beam, [0, 1.05, z]), piece(new BoxGeometry(.16, .2, .2), black, [0, 1.02, z + ahead * .14]), piece(new TorusGeometry(.1, .028, 6, 14), steel, [0, .92, z + ahead * .24], [0, Math.PI / 2, 0]));
+    for (const s of [-1, 1]) out.push(piece(pipe(.13, .3, .1, 14), black, [s * .87, 1.05, z + ahead * .2], AHEAD), piece(pipe(.05, .22, .05, 10), steel, [s * .87, 1.05, z + ahead * .42], AHEAD), piece(pipe(.23, .05, .23, 20), steel, [s * .87, 1.05, z + ahead * .53], AHEAD));
+}
+function trackWheel(out: BufferGeometry[], x: number, z: number, r: number, spokes: number, paint: string, weight = false) {
+    const steel = '#9a9d9b', side = Math.sign(x);
+    out.push(piece(new TorusGeometry(r * .93, r * .08, 8, 34), steel, [x, r, z], [0, Math.PI / 2, 0]), piece(new TorusGeometry(r * .82, r * .06, 7, 32), paint, [x, r, z], [0, Math.PI / 2, 0]), piece(pipe(r * .2, .2, r * .16, 14), paint, [x, r, z], ACROSS));
+    for (let i = 0; i < spokes; i++) out.push(piece(new BoxGeometry(.05, r * 1.62, r * .085), paint, [x, r, z], [i / spokes * Math.PI, 0, 0]));
+    if (weight) out.push(piece(new CylinderGeometry(r * .78, r * .78, .07, 14, 1, false, -.6, 1.2), paint, [x + side * .02, r, z], [0, 0, Math.PI / 2]));
+}
+
+/** The Russian class O goods engine with its tender, front buffers at z = 0, seventeen metres long. */
+export function buildGoodsEngine() {
+    const out: BufferGeometry[] = [], black = '#202322', green = '#2d3d34', red = '#81291f', steel = '#a2a5a3', brass = '#b28e45', glass = '#38454a';
+    // smokebox with its round door, dished and hinged, then the lagged boiler and its bands
+    out.push(piece(pipe(.8, 1.15, .8, 34), black, [0, 2.3, -1.15], AHEAD), piece(new TorusGeometry(.77, .045, 8, 36), black, [0, 2.3, -.57]));
+    out.push(piece(turned([[.63, 0], [.6, .06], [.44, .13], [.2, .17], [0, .18]], 30), black, [0, 2.3, -.57], AHEAD), piece(new TorusGeometry(.63, .025, 6, 32), steel, [0, 2.3, -.55]), piece(pipe(.07, .1, .05, 12), steel, [0, 2.3, -.36], AHEAD));
+    for (const a of [.5, 2.1]) out.push(piece(pipe(.018, .36, .018, 7), steel, [Math.sin(a) * .15, 2.3 + Math.cos(a) * .15, -.33], [0, 0, -a]));
+    for (const y of [2.02, 2.58]) out.push(piece(new BoxGeometry(.62, .07, .04), black, [-.38, y, -.46]));
+    for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2; out.push(piece(new SphereGeometry(.022, 6, 5), black, [Math.sin(a) * .715, 2.3 + Math.cos(a) * .715, -.555])); }
+    out.push(piece(pipe(.75, 4.3, .75, 34), green, [0, 2.3, -3.85], AHEAD));
+    for (const z of [-1.76, -2.7, -3.65, -4.6, -5.5]) out.push(piece(new TorusGeometry(.757, .018, 6, 36), steel, [0, 2.3, z]));
+    out.push(piece(slab([[-5.6, 1.25], [-5.6, 2.98], [-7.1, 2.98], [-7.1, 1.25]], 1.52, .16), green), piece(new BoxGeometry(1.15, .9, 1.6), black, [0, 1.05, -6.3]));
+    // chimney, two domes joined by a steam pipe, sandbox, whistle, safety valves
+    out.push(piece(turned([[.34, 0], [.25, .1], [.2, .28], [.24, 1.02], [.29, 1.08], [.29, 1.16], [.22, 1.18], [.2, .9]]), black, [0, 3.02, -1.15]));
+    for (const z of [-2.55, -4.35]) out.push(piece(turned([[.44, -.04], [.36, .06], [.33, .16], [.33, .58], [.28, .74], [.16, .84], [0, .87]]), green, [0, 3, z]), piece(new TorusGeometry(.335, .02, 6, 28), brass, [0, 3.2, z], AHEAD));
+    out.push(piece(pipe(.1, 1.8, .1, 12), black, [0, 3.42, -3.45], AHEAD), piece(new BoxGeometry(.5, .3, .56), black, [0, 3.13, -3.45]));
+    for (const s of [-1, 1]) out.push(piece(pipe(.05, .42, .05, 10), brass, [s * .14, 3.25, -5.85]), piece(pipe(.075, .06, .075, 12), brass, [s * .14, 3.47, -5.85]));
+    out.push(piece(pipe(.03, .34, .045, 9), brass, [.42, 3.25, -6.6]));
+    // cab: sides cut away at the back, two windows, spectacles in the front, a vaulted roof
+    for (const s of [-1, 1]) {
+        out.push(piece(slab([[-6.62, 1.5], [-6.62, 3.55], [-8.62, 3.55], [-8.62, 3.36], [-8.1, 3.2], [-7.95, 2.55], [-8.3, 2.3], [-8.55, 2.2], [-8.55, 1.5]], .05, .008), green, [s * 1.32, 0, 0]));
+        out.push(piece(new BoxGeometry(.075, .72, .62), glass, [s * 1.33, 2.95, -7.05]), piece(new BoxGeometry(.085, .05, .7), red, [s * 1.33, 2.57, -7.05]), piece(new BoxGeometry(.085, .72, .035), red, [s * 1.335, 2.95, -7.05]));
+        for (const y of [2.6, 3.3]) out.push(piece(new BoxGeometry(.085, .04, .66), red, [s * 1.335, y, -7.05]));
+        out.push(piece(pipe(.02, 1.7, .02, 8), steel, [s * 1.4, 2.2, -8.55]), piece(new BoxGeometry(.03, .025, 1.7), red, [s * 1.355, 1.66, -7.6]), piece(new BoxGeometry(.03, .025, 1.7), red, [s * 1.355, 2.34, -7.52]));
+        out.push(piece(new BoxGeometry(.4, 1.95, .05), green, [s * 1.12, 2.6, -6.62]), piece(pipe(.18, .07, .18, 18), glass, [s * 1.06, 3.05, -6.61], AHEAD), piece(new TorusGeometry(.19, .02, 6, 20), brass, [s * 1.06, 3.05, -6.57]));
+        // running board and its red edge, handrail on posts, frames, steps
+        out.push(piece(new BoxGeometry(.62, .05, 6.4), black, [s * 1.06, 1.5, -3.4]), piece(new BoxGeometry(.04, .13, 6.4), red, [s * 1.37, 1.45, -3.4]), piece(pipe(.02, 4.6, .02, 7), steel, [s * .86, 2.55, -3.3], AHEAD), piece(new BoxGeometry(.1, .46, 8), red, [s * .56, .95, -4.1]));
+        for (const z of [-1.1, -2.2, -3.3, -4.4, -5.5]) out.push(piece(pipe(.018, .14, .018, 6), steel, [s * .81, 2.55, z], ACROSS));
+        for (const y of [.5, .9, 1.25]) out.push(piece(new BoxGeometry(.34, .035, .3), black, [s * 1.2, y, -8.2]));
+        for (const z of [-2.35, -3.62, -4.89, -6.16]) trackWheel(out, s * .78, z, .6, 6, red, true);
+        // cylinder, slide bars, crosshead, connecting and coupling rods with their pins
+        out.push(piece(pipe(.31, .92, .31, 24), black, [s * 1.12, .92, -.98], AHEAD), piece(new BoxGeometry(.42, .42, .8), black, [s * 1.1, 1.24, -.98]));
+        for (const z of [-.5, -1.46]) out.push(piece(pipe(.34, .05, .34, 24), steel, [s * 1.12, .92, z], AHEAD));
+        out.push(piece(pipe(.035, .9, .035, 9), steel, [s * 1.12, .9, -1.9], AHEAD), piece(new BoxGeometry(.09, .06, 1.1), steel, [s * 1.12, 1.07, -2]), piece(new BoxGeometry(.09, .06, 1.1), steel, [s * 1.12, .74, -2]), piece(new BoxGeometry(.13, .3, .28), steel, [s * 1.12, .9, -2.3]));
+        out.push(piece(new BoxGeometry(.05, .12, 2.62), steel, [s * 1.12, .74, -3.6], [-.12, 0, 0]), piece(new BoxGeometry(.045, .1, 3.9), steel, [s * 1.02, .58, -4.255]));
+        for (const z of [-2.35, -3.62, -4.89, -6.16]) out.push(piece(pipe(.09, .12, .09, 14), steel, [s * 1.03, .58, z], ACROSS));
+        out.push(piece(new BoxGeometry(.03, .5, .05), steel, [s * 1.2, 1.12, -3.35], [.3, 0, 0]), piece(new BoxGeometry(.035, .06, 1.2), steel, [s * 1.2, 1.32, -2.75], [.06, 0, 0]));
+        // lamps over the buffer beam
+        out.push(piece(new BoxGeometry(.24, .32, .24), black, [s * .87, 1.5, -.18]), piece(pipe(.1, .05, .115, 18), brass, [s * .87, 1.51, -.04], AHEAD), piece(pipe(.085, .02, .085, 16), '#f6e3ae', [s * .87, 1.51, -.012], AHEAD), piece(pipe(.05, .1, .08, 10), black, [s * .87, 1.71, -.18]));
+    }
+    out.push(piece(vault(1.52, .34, -8.9, -6.45), black, [0, 3.5, 0]), piece(new BoxGeometry(1.7, 2, .05), green, [0, 2.55, -6.64]), piece(new BoxGeometry(2.7, .06, 1), black, [0, 1.48, -.55]), piece(new BoxGeometry(2.7, .08, 2.1), black, [0, 1.46, -7.7]));
+    buffers(out, -.1, 1, red);
+    // brass plate on the smokebox side, headlamp above the door
+    out.push(piece(pipe(.17, .28, .17, 20), black, [0, 3.32, -.72], AHEAD), piece(pipe(.19, .03, .19, 20), brass, [0, 3.32, -.57], AHEAD), piece(pipe(.15, .03, .15, 20), '#f8e9bb', [0, 3.32, -.55], AHEAD));
+    // tender, heaped with coal
+    out.push(piece(slab([[-9.3, 1.4], [-9.3, 2.75], [-9.9, 3], [-15.3, 3], [-15.3, 1.4]], 2.7, .04), green), piece(new BoxGeometry(2.3, .3, 6.2), black, [0, 1.2, -12.3]));
+    for (const s of [-1, 1]) {
+        for (const y of [1.5, 2.86]) out.push(piece(new BoxGeometry(.02, .03, 5.6), red, [s * 1.36, y, -12.5]));
+        for (const z of [-9.75, -11.5, -13.3, -15.2]) out.push(piece(new BoxGeometry(.03, 1.35, .05), black, [s * 1.36, 2.18, z]));
+        for (const z of [-10.2, -12.3, -14.4]) {
+            trackWheel(out, s * .78, z, .5, 5, red);
+            out.push(piece(new BoxGeometry(.12, .26, .3), black, [s * 1.02, .55, z]), piece(new BoxGeometry(.07, .06, 1), black, [s * 1.04, .84, z]), piece(new BoxGeometry(.07, .06, .66), black, [s * 1.04, .77, z]));
+        }
+        out.push(piece(new BoxGeometry(.09, .3, 6), red, [s * 1.02, 1.08, -12.3]));
+    }
+    for (let i = 0; i < 130; i++) {
+        const a = Math.abs(Math.sin(i * 91.7) * 437.5) % 1, c = Math.abs(Math.sin(i * 47.3) * 811.1) % 1, r = .14 + .13 * a;
+        const x = (a - .5) * 2.1, z = -10.1 - c * 4.6;
+        out.push(piece(new SphereGeometry(r, 5, 4), i % 4 ? '#1b1c1e' : '#292b2e', [x, 3 + .42 * (1 - (x / 1.15) ** 2), z], [i, i * 2.1, i * .7], [1, .8, 1.1]));
+    }
+    buffers(out, -15.42, -1, red);
+    return join(out);
+}
+
+/** A two-axle Russian covered goods wagon, eight horses or forty men, centred on the origin. */
+export function buildGoodsWagon(paint = '#70382c') {
+    const out: BufferGeometry[] = [], black = '#232322', iron = '#3b3835', seam = new Color(paint).offsetHSL(0, 0, -.09).getStyle(), white = '#d8d0bb';
+    out.push(piece(new BoxGeometry(2.62, 2.3, 6.3), paint, [0, 2.42, 0]), piece(new BoxGeometry(2.5, .2, 6.5), black, [0, 1.18, 0]), piece(vault(1.5, .4, -3.34, 3.34), '#4a4b48', [0, 3.55, 0]));
+    for (const e of [-1, 1]) {
+        // boarded ends under the arched roof
+        for (let i = -3; i <= 3; i++) out.push(piece(new BoxGeometry(.36, 2.3 + .36 * (1 - (i / 3.7) ** 2), .03), paint, [i * .37, 2.42 + .18 * (1 - (i / 3.7) ** 2), e * 3.16]), piece(new BoxGeometry(.02, 2.3, .02), seam, [(i + .5) * .37 * (i < 3 ? 1 : 0), 2.42, e * 3.178]));
+        for (const x of [-.65, .65]) out.push(piece(new BoxGeometry(.1, 2.45, .08), iron, [x, 2.45, e * 3.2]));
+        buffers(out, e * 3.3, e as 1 | -1, iron);
+    }
+    for (const s of [-1, 1]) {
+        const x = s * 1.32;
+        for (let i = 0; i < 15; i++) out.push(piece(new BoxGeometry(.012, .016, 6.26), seam, [x, 1.4 + i * .152, 0]));
+        for (const z of [-3.1, -2.1, -1.05, 1.05, 2.1, 3.1]) out.push(piece(new BoxGeometry(.06, 2.3, .09), iron, [x, 2.42, z]));
+        for (const [a, z] of [[-1, -2.6], [1, 2.6]] as const) out.push(piece(new BoxGeometry(.04, 2.4, .07), iron, [x, 2.42, z], [a * .36, 0, 0]));
+        // sliding door on its rail, latch and the painted lading marks
+        out.push(piece(new BoxGeometry(.05, 2.1, 1.96), paint, [s * 1.37, 2.4, 0]), piece(new BoxGeometry(.05, .05, 4.1), iron, [s * 1.4, 3.49, .95]), piece(new BoxGeometry(.05, .05, 4.1), iron, [s * 1.4, 1.32, .95]));
+        for (const z of [-.95, 0, .95]) out.push(piece(new BoxGeometry(.03, 2.1, .07), iron, [s * 1.4, 2.4, z]));
+        out.push(piece(new BoxGeometry(.06, .06, .3), iron, [s * 1.42, 2.3, -.95]));
+        for (const [w, y, z] of [[.75, 2.95, 1.62], [.5, 2.78, 1.62], [.62, 2.61, 1.62], [.4, 1.75, -1.6], [.55, 1.6, -1.6]]) out.push(piece(new BoxGeometry(.006, .075, w), white, [s * 1.329, y, z]));
+        for (const z of [-2.45, 2.45]) out.push(piece(new BoxGeometry(.05, .46, .62), iron, [s * 1.335, 3.2, z]), piece(new BoxGeometry(.05, .36, .52), black, [s * 1.345, 3.2, z]));
+        for (const z of [-1.95, 1.95]) {
+            trackWheel(out, s * .78, z, .5, 5, iron);
+            out.push(piece(new BoxGeometry(.14, .24, .3), black, [s * 1.02, .52, z]));
+            for (let i = 0; i < 4; i++) out.push(piece(new BoxGeometry(.08, .03, 1.2 - i * .22), black, [s * 1.03, .86 - i * .034, z]));
+        }
+    }
     return join(out);
 }

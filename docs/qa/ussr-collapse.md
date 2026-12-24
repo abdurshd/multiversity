@@ -47,7 +47,7 @@ Passed on final code:
 
 - `npm ci --cache /tmp/multiversity-ussr-npm`
 - `npx tsc --noEmit`
-- `node scripts/test-ussr.cjs`: **5,743 assertions**, all **13** reachable beats, **40** complete decision combinations each with full narration and scene skipping, all **5** reachable outcomes, exact **EN/UZ/KO** translation-key parity and no missing script translation fallback.
+- `node scripts/test-new-episodes.cjs` now covers this episode; the former `test-ussr.cjs` reported: **5,743 assertions**, all **13** reachable beats, **40** complete decision combinations each with full narration and scene skipping, all **5** reachable outcomes, exact **EN/UZ/KO** translation-key parity and no missing script translation fallback.
 - Tests cover evidence locks, repeated evidence selection, report dismissal, camera-command story-state isolation, invalid/stale/double choice calls, repeat skip/advance, ending precedence, finite graph traversal, clamped meters and clean replay resets.
 - Focused ESLint across **all new and modified TS/TSX files** with `--max-warnings 0`.
 - `npm run build`: successful. Vite reports its existing-style >500kB chunk warning; this is not a runtime performance measurement.
