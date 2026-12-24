@@ -12,21 +12,22 @@ import { LooseNotes } from './Dispatches';
 /* Rise of Hitler worlds: Odeonsplatz in Munich (1923), three interiors (the 1924 courtroom,
    the Reich President's study, the Wolf's Lair briefing hut) and Berlin (Reichstag 1933,
    Bendlerblock 1944). No Nazi symbols appear anywhere, by design. */
-import { useMemo } from 'react';
-import { BufferAttribute, BufferGeometry } from 'three';
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, DoubleSide, LatheGeometry, Object3D, Vector2, type InstancedMesh } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
 import { Fire } from './parts';
+import { Building } from './Building';
+import { buildLoggia, buildReichstag, buildResidenz, buildTheatiner, CUPOLA, CUPOLA_FOOT, REICHSTAG_METRE, SANDSTONE } from './europe/palaces';
 import { Facade } from './greatwar';
 import { Batch, Grove, Surface, type Placement } from './greatwar/scenery';
 import { DispatchTable, PeriodFigure } from './greatwar/people';
 import { Motorcar } from './greatwar/sarajevo';
 import { groundNoise, pavingTexture } from './textures';
-import { b, Column, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
+import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
 
-const stone = '#d8cbb2';
-const stoneDark = '#b9ab92';
 const civilians = ['#3d3a36', '#58504a', '#6b5d4c', '#2f3338', '#7a6f5f', '#4a4e44'];
 const policeGreen = '#3f5b4d';
 const brownShirts = ['#7a5a36', '#6e5233', '#82603a'];
@@ -34,98 +35,11 @@ const brownShirts = ['#7a5a36', '#6e5233', '#82603a'];
 // ─── Munich, Odeonsplatz, November 1923 ────────────────────────────────────
 
 function Feldherrnhalle() {
-    const detail = useMemo(() => {
-        const items: Placement[] = [];
-        // three arches: piers between openings
-        for (const x of [-19, -6.6, 6.6, 19]) items.push(b(x, 11, -46, 3.4, 22, 4, stone));
-        // arch crowns
-        for (const x of [-12.8, 0, 12.8]) {
-            for (let i = 0; i < 9; i++) {
-                const a = (i / 8) * Math.PI;
-                items.push(b(x + Math.cos(a) * 4.6, 18 + Math.sin(a) * 4.2, -46, 1.4, 1.4, 4, stoneDark, [0, 0, a]));
-            }
-        }
-        items.push(b(0, 24, -46, 42, 4, 4.4, stone));
-        items.push(b(0, 26.4, -46, 43, 0.8, 5, stoneDark));
-        // balustrade on top
-        for (let x = -20; x <= 20; x += 1.6) items.push(b(x, 27.6, -45, 0.5, 1.6, 0.5, stone));
-        items.push(b(0, 28.6, -45, 42, 0.5, 1, stone));
-        // steps
-        for (let i = 0; i < 4; i++) items.push(b(0, 0.25 + i * 0.5, -40 - i * 1.3, 44 - i, 0.5, 1.4, i % 2 ? stoneDark : stone));
-        // back wall of the loggia
-        items.push(b(0, 12, -56, 40, 24, 1.5, '#9c9079'));
-        items.push(b(0, 2.2, -50, 40, 2.2, 10, '#c4b79d'));
-        // lion plinths
-        for (const x of [-15, 15]) items.push(b(x, 3.6, -41.5, 4, 2.4, 6, stoneDark));
-        return items;
-    }, []);
     return (
         <group>
-            <Batch items={detail} shadow />
-            {[-15, 15].map((x) => (
-                <group key={x} position={[x, 4.8, -41.5]} rotation={[0, 0, 0]}>
-                    <mesh castShadow position={[0, 1.4, -0.6]} scale={[1.2, 1.1, 2.4]}>
-                        <sphereGeometry args={[1, 12, 8]} />
-                        <meshStandardMaterial color="#8a8172" roughness={0.6} metalness={0.2} />
-                    </mesh>
-                    <mesh castShadow position={[0, 2.6, 1.4]} scale={[1.1, 1.2, 1.1]}>
-                        <sphereGeometry args={[1, 12, 8]} />
-                        <meshStandardMaterial color="#8a8172" roughness={0.6} metalness={0.2} />
-                    </mesh>
-                </group>
-            ))}
+            <Building build={buildLoggia} at={[0, 0, -46]} />
             <Flag position={[-12, 29, -46]} kind="bavaria" height={8} size={1.4} />
             <Flag position={[12, 29, -46]} kind="weimar" height={8} size={1.4} />
-        </group>
-    );
-}
-
-function Residenz() {
-    const items = useMemo(() => [
-        b(-48, 13, 10, 28, 26, 110, '#d9cdb5'),
-        b(-34, 26.5, 10, 1.2, 1, 110, stoneDark),
-        b(-34, 1.2, 10, 1.4, 2.4, 110, '#b3a68c'),
-        ...windowGrid({ axis: 'x', plane: -34, facing: 1, from: -40, to: 60, cols: 14, rows: 3, y0: 6, rowGap: 7, w: 2.6, h: 4.4, glass: '#5d6a6c', frame: '#ece2cb' }),
-    ], []);
-    return <Batch items={items} shadow />;
-}
-
-function Theatinerkirche() {
-    const ochre = '#d6a447';
-    const items = useMemo(() => [
-        b(52, 17, -40, 22, 34, 30, ochre),
-        b(40.6, 30, -40, 1.2, 2, 30, '#e7c37a'),
-        b(40.6, 16, -40, 1, 1.2, 30, '#e7c37a'),
-        ...[-58, -22].flatMap((z) => [
-            b(50, 25, z, 10, 50, 10, ochre),
-            b(50, 50.5, z, 11, 1.2, 11, '#e7c37a'),
-        ]),
-        ...windowGrid({ axis: 'x', plane: 41, facing: -1, from: -50, to: -30, cols: 3, rows: 2, y0: 9, rowGap: 12, w: 3, h: 6, glass: '#5b5148', frame: '#ecd29a' }),
-        b(40.8, 5, -40, 0.6, 9, 5, '#5a4232'),
-    ], []);
-    return (
-        <group>
-            <Batch items={items} shadow />
-            {[-58, -22].map((z) => (
-                <group key={z} position={[50, 47, z]}>
-                    <mesh castShadow position={[0, 4, 0]}>
-                        <sphereGeometry args={[5.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                        <meshStandardMaterial color="#5f7a69" roughness={0.6} metalness={0.25} />
-                    </mesh>
-                    <mesh castShadow position={[0, 10, 0]}>
-                        <coneGeometry args={[1.2, 5, 10]} />
-                        <meshStandardMaterial color="#5f7a69" roughness={0.6} metalness={0.25} />
-                    </mesh>
-                </group>
-            ))}
-            <mesh castShadow position={[64, 36, -40]}>
-                <cylinderGeometry args={[9, 9, 10, 20]} />
-                <meshStandardMaterial color={ochre} roughness={0.8} />
-            </mesh>
-            <mesh castShadow position={[64, 41, -40]}>
-                <sphereGeometry args={[9.4, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                <meshStandardMaterial color="#5f7a69" roughness={0.6} metalness={0.25} />
-            </mesh>
         </group>
     );
 }
@@ -179,10 +93,10 @@ export function Munich1923() {
             <Feldherrnhalle />
             {!battle&&<Odeon open={!column}/>}
             {!battle && !column && <NewsStand munich/>}
-            <Residenz />
-            <Theatinerkirche />
+            <Building build={buildResidenz} at={[-48, 0, 10]} turn={Math.PI / 2} lit={.06} />
+            <Building build={buildTheatiner} at={[52, 0, -40]} turn={-Math.PI / 2} />
             {[-6, 20].map((z, i) => (
-                <Facade key={z} position={[54, 0, z + 6]} rotation={-Math.PI / 2} width={24} height={20 + (i % 2) * 4} depth={14} color={['#d9c8a8', '#cdbb98', '#e0d2b4'][i]} roof="#7b4a37" rows={4} cols={6} />
+                <Facade key={z} position={[54, 0, z + 6]} rotation={-Math.PI / 2} width={24} height={20 + (i % 2) * 4} depth={14} color={['#d9c8a8', '#cdbb98', '#e0d2b4'][i]} roof="#8b5240" cols={6} tiled />
             ))}
             <Lamps points={lamps} height={8} />
             {!battle && !column && <Crowd spots={[{at:[-11,.1,12],count:4,spread:3,facing:0},{at:[14,.1,-6],count:3,spread:3,facing:0}]}
@@ -367,54 +281,31 @@ const hutDoors = () => buildDoors('#8a6c4a', '#55524c');
 
 /** `imperial` flies the black-white-red flag the regime brought back in March 1933. */
 function Reichstag({ burning, imperial = false }: { burning: boolean; imperial?: boolean }) {
-    const glass = burning ? '#ff9b3d' : '#5c6a70';
-    const body = useMemo(() => [
-        b(0, 14, -90, 96, 28, 46, '#bfb39b'),
-        ...[-41, 41].flatMap((x) => [-67, -113].flatMap((z) => [b(x, 19, z, 16, 38, 16, '#b3a78f'), b(x, 38.6, z, 17, 1.2, 17, '#9d927c')])),
-        b(0, 28.6, -90, 98, 1.2, 48, '#a99d86'),
-        b(0, 1.2, -66, 98, 2.4, 2, '#a99d86'),
-        // portico
-        b(0, 24.6, -61, 34, 3.2, 8, '#c7bba3'),
-        b(0, 1.2, -60, 36, 2.4, 10, '#b5a990'),
-        ...Array.from({ length: 6 }, (_, i) => b(0, 0.25 + i * 0.5, -53 + i * 1.1, 36 - i, 0.5, 1.2, i % 2 ? '#a99d86' : '#b8ac93')),
-    ], []);
-    const windows = useMemo(() => [
-        ...windowGrid({ axis: 'z', plane: -67, facing: 1, from: -30, to: -18, cols: 3, rows: 2, y0: 9, rowGap: 9, w: 3, h: 5.4, glass, frame: '#d8cdb4' }),
-        ...windowGrid({ axis: 'z', plane: -67, facing: 1, from: 18, to: 30, cols: 3, rows: 2, y0: 9, rowGap: 9, w: 3, h: 5.4, glass, frame: '#d8cdb4' }),
-        ...windowGrid({ axis: 'z', plane: -59, facing: 1, from: -41, to: -41, cols: 1, rows: 3, y0: 8, rowGap: 9, w: 3.4, h: 5, glass, frame: '#c8bca3' }),
-        ...windowGrid({ axis: 'z', plane: -59, facing: 1, from: 41, to: 41, cols: 1, rows: 3, y0: 8, rowGap: 9, w: 3.4, h: 5, glass, frame: '#c8bca3' }),
-    ], [glass]);
+    const dome = useMemo(() => {
+        const shell = new LatheGeometry(CUPOLA.map(([r, y]) => new Vector2(r * Math.SQRT2 * REICHSTAG_METRE, y * REICHSTAG_METRE)), 4).toNonIndexed();
+        shell.computeVertexNormals();
+        return shell;
+    }, []);
+    useEffect(() => () => dome.dispose(), [dome]);
     return (
         <group>
-            <Batch items={body} shadow />
-            <InstancedBoxes items={windows} glow={burning ? 0.9 : 0} />
-            {Array.from({ length: 6 }, (_, i) => <Column key={i} at={[-13 + i * 5.2, 2.4, -58]} height={20.6} radius={1.2} color="#cfc4ad" />)}
-            <mesh castShadow position={[0, 28.4, -58.6]} rotation={[0, 0, 0]} scale={[17, 5, 1]}>
-                <coneGeometry args={[1, 1, 3, 1]} />
-                <meshStandardMaterial color="#c7bba3" roughness={0.8} />
-            </mesh>
-            <TextPlate text="DEM DEUTSCHEN VOLKE" at={[0, 24.4, -56.9]} width={22} height={1.8} color="#4a4336" />
-            {/* the glass and iron dome over the plenary hall */}
-            <mesh castShadow position={[0, 33, -90]}>
-                <boxGeometry args={[26, 8, 26]} />
-                <meshStandardMaterial color="#b3a78f" roughness={0.8} />
-            </mesh>
-            <mesh position={[0, 37, -90]}>
-                <sphereGeometry args={[12.5, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                <meshStandardMaterial color={glass} emissive={burning ? '#ff6a1a' : '#000000'} emissiveIntensity={burning ? 1.4 : 0} roughness={0.25} metalness={0.4} transparent opacity={burning ? 0.92 : 0.82} />
-            </mesh>
-            <mesh position={[0, 37, -90]}>
-                <sphereGeometry args={[12.7, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                <meshStandardMaterial color="#2f3434" wireframe roughness={0.5} />
+            <Building key={burning ? 'fire' : 'day'} build={buildReichstag} at={[0, 0, -90]} courses={SANDSTONE} lit={burning ? 0.85 : 0.08} />
+            <TextPlate text="DEM DEUTSCHEN VOLKE" at={[0, 24.2, -56.95]} width={22} height={1.8} color="#4a4336" />
+            {/* the glass of the dome; its iron ribs belong to the building */}
+            <mesh geometry={dome} position={[0, CUPOLA_FOOT * REICHSTAG_METRE, -90]} rotation={[0, Math.PI / 4, 0]}>
+                <meshStandardMaterial color={burning ? '#ff9b3d' : '#7d9aa0'} emissive={burning ? '#ff6a1a' : '#000000'} emissiveIntensity={burning ? 1.4 : 0} roughness={0.12} metalness={0.35} transparent opacity={burning ? 0.92 : 0.62} side={DoubleSide} />
             </mesh>
             {[-41, 41].map((x) => <Flag key={x} position={[x, 39.2, -67]} kind={imperial ? 'german-empire' : 'weimar'} height={7} size={1.3} />)}
             {burning && <>
-                <Fire position={[0, 36, -90]} scale={9} />
-                <Fire position={[-8, 34, -84]} scale={5} />
-                <Fire position={[9, 34, -86]} scale={5.5} />
-                <Fire position={[-24, 19, -66.5]} scale={2.6} />
-                <Fire position={[24, 10, -66.5]} scale={2.2} />
-                <SmokeColumn at={[0, 46, -90]} height={90} color="#2a2422" spread={3.4} count={20} />
+                {/* through the crown of the dome, round its foot and out of the windows */}
+                <Fire position={[0, 49, -88]} scale={8} />
+                <Fire position={[-8, 40, -77.5]} scale={5} />
+                <Fire position={[7, 42, -78]} scale={5.5} />
+                <Fire position={[13, 38, -84]} scale={4} />
+                <Fire position={[-26.2, 13, -66]} scale={2.6} />
+                <Fire position={[31.4, 13, -66]} scale={2.3} />
+                <Fire position={[-41, 13, -57.8]} scale={2.4} />
+                <SmokeColumn at={[0, 54, -90]} height={90} color="#2a2422" spread={3.4} count={20} />
                 <pointLight position={[0, 46, -82]} intensity={260} distance={110} color="#ff7a2a" />
             </>}
         </group>
@@ -502,12 +393,30 @@ function Bendlerblock() {
 
 /** Torches carried above the marching column on the night of 30 January 1933. */
 function Torches() {
-    const flames = useMemo(() => Array.from({ length: 26 }, (_, i) => b(-30 + i * 2.6 + (i % 3) * 0.5, 7.4 + (i % 4) * 0.25, 8 + (i % 5) * 2.6, 0.45, 0.8, 0.45, i % 2 ? '#ffb347' : '#ff8a2a')), []);
-    const poles = useMemo(() => flames.map((flame) => b(flame.at[0], 5.6, flame.at[2], 0.14, 3, 0.14, '#3a2c20')), [flames]);
+    const spots = useMemo<Vec3[]>(() => Array.from({ length: 26 }, (_, i) => [-30 + i * 2.6 + (i % 3) * 0.5, 7.1 + (i % 4) * 0.25, 8 + (i % 5) * 2.6]), []);
+    const poles = useMemo(() => spots.flatMap(([x, y, z]) => [b(x, y - 1.7, z, 0.13, 3.4, 0.13, '#3a2c20'), b(x, y - 0.12, z, 0.3, 0.5, 0.3, '#231a14')]), [spots]);
+    const flames = useRef<InstancedMesh>(null), cores = useRef<InstancedMesh>(null);
+    const tongue = useMemo(() => new LatheGeometry([[0, 0], [0.2, 0.1], [0.27, 0.32], [0.22, 0.62], [0.12, 0.95], [0.04, 1.25], [0, 1.4]].map(([r, y]) => new Vector2(r, y)), 9), []);
+    useEffect(() => () => tongue.dispose(), [tongue]);
+    useFrame(({ clock }) => {
+        const t = clock.elapsedTime, o = new Object3D();
+        spots.forEach(([x, y, z], i) => {
+            const beat = Math.sin(t * 11 + i * 2.3) * 0.16 + Math.sin(t * 17.3 + i * 5.1) * 0.12;
+            for (const [mesh, size] of [[flames.current, 1], [cores.current, 0.56]] as const) {
+                o.position.set(x, y, z);
+                o.rotation.set(0.12 * Math.sin(t * 7 + i), i, 0.2 + 0.14 * Math.sin(t * 5.7 + i * 1.7));
+                o.scale.set(size * (1 - beat * 0.5), size * (1 + beat), size * (1 - beat * 0.5));
+                o.updateMatrix();
+                mesh?.setMatrixAt(i, o.matrix);
+            }
+        });
+        for (const mesh of [flames.current, cores.current]) if (mesh) mesh.instanceMatrix.needsUpdate = true;
+    });
     return (
         <group>
             <InstancedBoxes items={poles} />
-            <InstancedBoxes items={flames} glow={2.2} />
+            <instancedMesh ref={flames} args={[tongue, undefined, spots.length]} frustumCulled={false}><meshBasicMaterial color={[3.2, 0.95, 0.16]} transparent opacity={0.62} depthWrite={false} blending={AdditiveBlending} /></instancedMesh>
+            <instancedMesh ref={cores} args={[tongue, undefined, spots.length]} frustumCulled={false}><meshBasicMaterial color={[4, 2.5, 0.9]} transparent opacity={0.9} depthWrite={false} blending={AdditiveBlending} /></instancedMesh>
             {[-22, 0, 22].map((x) => <pointLight key={x} position={[x, 9, 14]} intensity={90} distance={46} color="#ff9a3c" />)}
         </group>
     );

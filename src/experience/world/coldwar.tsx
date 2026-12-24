@@ -5,9 +5,11 @@ import { herringbone, rug, tarmac } from './floors';
 import { buildDoors, buildFireplace } from './joinery';
 import { Model } from './Model';
 import { Building } from './Building';
+import { buildBrandenburg } from './europe/palaces';
 import { buildTempelhof, LIMESTONE_SLABS } from './landmarks';
 import { Wood, type Planted } from '../look/Wood';
 import { BriefingFiles } from './places/BriefingFiles';
+import { Graffiti } from './coldwar/Graffiti';
 import { Apron } from './places/Apron';
 /* Cold War worlds: Berlin (Tempelhof airlift 1948, the autobahn checkpoint, the Wall in 1989),
    the Cabinet Room in October 1962 (and a Kremlin study for the détente), the quarantine line
@@ -32,7 +34,6 @@ import { Painting } from './modern/Painting';
 import { b, Column, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
 import { BriefingBoard, Freighter, MissileLauncher, Palms, Sedan, Skymaster, Submarine, Truck } from './coldwar/props';
 
-const civilians = ['#3d3a36', '#58504a', '#6b5d4c', '#2f3338', '#7a6f5f', '#4a4e44'];
 const sovietGreen = '#56603e';
 
 function SovietTank({ at, heading = 0 }: { at: Vec3; heading?: number }) {
@@ -199,51 +200,31 @@ function Autobahn({ through }: { through: boolean }) {
     );
 }
 
-function BrandenburgGate() {
-    const parts = useMemo(() => {
-        const out = [b(0, 1, -82, 74, 2, 16, '#c9bc9c')];
-        out.push(b(0, 31, -82, 74, 6, 15, '#d6c9a8'), b(0, 34.6, -82, 76, 1.2, 16, '#c0b393'), b(0, 37.5, -82, 40, 5, 12, '#d6c9a8'));
-        out.push(b(0, 41.8, -82, 10, 3.6, 5, '#4e6e5a'));
-        for (const x of [-34, 34]) out.push(b(x, 14, -82, 10, 28, 18, '#cfc2a1'));
-        return out;
-    }, []);
-    return (
-        <group>
-            <InstancedBoxes shadow items={parts} />
-            {[-25, -15, -5, 5, 15, 25].flatMap((x) => [-86, -78].map((z) => (
-                <mesh key={`${x}${z}`} castShadow position={[x, 15, z]}>
-                    <cylinderGeometry args={[1.6, 1.8, 26, 14]} />
-                    <meshStandardMaterial color="#ddd1b2" roughness={0.8} />
-                </mesh>
-            )))}
-            {/* quadriga: four horses and the chariot, in weathered copper */}
-            <InstancedBoxes items={[-3.6, -1.2, 1.2, 3.6].flatMap((x) => [b(x, 45.2, -80, 1.2, 2.4, 4.4, '#4e6e5a'), b(x, 47, -78, 0.9, 2, 1, '#4e6e5a')])} />
-        </group>
-    );
-}
+const GATE = buildBrandenburg();
+const BrandenburgGate = () => <group position={[0, 0, -82]} scale={2.05}><Building build={GATE} /></group>;
+
+const EIGHTIES = ['#4a6d94', '#8f3b3a', '#5b6b58', '#c9a14e', '#6d6f78', '#a8b0b6', '#7a4f6b'];
 
 /** The Berlin Wall on 9 November 1989, with people climbing on it. */
 function WallNight() {
-    const wall = useMemo(() => {
-        const random = mulberry32(19);
-        const graffiti = ['#d9433a', '#3a7bd9', '#f2c84a', '#4ab06a', '#e07ad0', '#ffffff'];
-        const out = [];
-        for (let i = 0; i < 34; i++) {
-            const x = -132 + i * 8;
-            const broken = Math.abs(x + 4) < 9;
-            if (broken) continue;
-            out.push(b(x, 4, -46, 7.8, 8, 1.2, '#cfcbc0'));
-            for (let g = 0; g < 3; g++) out.push(b(x - 3 + random() * 6, 1.5 + random() * 5, -45.35, 1 + random() * 3, 0.6 + random() * 2, 0.06, graffiti[Math.floor(random() * graffiti.length)]));
-        }
-        return out;
-    }, []);
+    // L-shaped concrete pieces side by side, two of them already lifted out
+    const wall = useMemo(() => Array.from({ length: 34 }, (_, i) => -132 + i * 8).filter((x) => Math.abs(x + 4) >= 9).flatMap((x, i) => [
+        b(x, 4, -46, 7.94, 8, 1, ['#c9c6bb', '#d0ccc1', '#c3c0b5'][i % 3]), b(x, 0.35, -44.9, 7.94, 0.7, 1.6, '#b9b5a9'),
+    ]), []);
     return (
         <group>
+            <Mood top="#141c34" horizon="#4a4452" night />
+            {/* floodlights on the gate, television lamps on the crowd at the gap */}
+            {[-30, 0, 30].map((x) => <pointLight key={x} position={[x, 5, -64]} color="#ffe2b0" intensity={900} distance={70} />)}
+            <pointLight position={[-16, 11, -30]} color="#eef2ff" intensity={420} distance={48} />
+            <pointLight position={[18, 11, -28]} color="#fff0d8" intensity={420} distance={48} />
             <mesh receiveShadow position={[0, 0.05, -20]} rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[260, 180]} />
                 <meshStandardMaterial map={pavingTexture([22, 16])} color="#8f8a80" roughness={0.95} />
             </mesh>
             <InstancedBoxes shadow items={wall} />
+            <Graffiti at={[-75.5, 4.1, -45.47]} long={121} high={6.8} />
+            <Graffiti at={[71.5, 4.1, -45.47]} long={129} high={6.8} shift={0.37} />
             {Array.from({ length: 33 }, (_, i) => -132 + i * 8).filter((x) => Math.abs(x + 4) >= 9).map((x) => (
                 <mesh key={x} position={[x, 8.2, -46]} rotation={[0, 0, Math.PI / 2]}>
                     <cylinderGeometry args={[0.8, 0.8, 8, 10]} />
@@ -251,8 +232,8 @@ function WallNight() {
                 </mesh>
             ))}
             <BrandenburgGate />
-            <Crowd spots={[{ at: [-40, 8.9, -46], count: 22, spread: 26, facing: 0 }, { at: [40, 8.9, -46], count: 22, spread: 26, facing: 0 }]} palette={civilians} scale={3.4} seed={41} />
-            <Crowd spots={[{ at: [-30, 0, -26], count: 40, spread: 26, facing: Math.PI }, { at: [30, 0, -24], count: 40, spread: 26, facing: Math.PI }, { at: [0, 0, -36], count: 24, spread: 10, facing: 0 }]} palette={civilians} seed={43} />
+            <Crowd spots={[{ at: [-40, 8.9, -46], count: 22, spread: 26, facing: 0 }, { at: [40, 8.9, -46], count: 22, spread: 26, facing: 0 }]} palette={EIGHTIES} kinds={townsfolk.modern} scale={3.4} seed={41} />
+            <Crowd spots={[{ at: [-30, 0, -26], count: 40, spread: 26, facing: Math.PI }, { at: [30, 0, -24], count: 40, spread: 26, facing: Math.PI }, { at: [0, 0, -36], count: 24, spread: 10, facing: 0 }]} palette={EIGHTIES} kinds={townsfolk.modern} seed={43} />
             <Lamps points={[[-50, 0, -10], [50, 0, -10], [-20, 0, 10], [20, 0, 10]]} height={10} lit />
             <Flag position={[-14, 8.6, -46]} kind="weimar" height={6} size={1.1} />
         </group>

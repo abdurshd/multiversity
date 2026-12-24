@@ -15,6 +15,7 @@ import * as THREE from 'three';
 import { Trees, mulberry32 } from './parts';
 import { WindowGrid, gableGeometry } from './colonial';
 import { Building } from './Building';
+import { ANSTON, buildClockTower, buildParliament } from './europe/westminster';
 import { buildSouthwick } from './landmarks';
 import { gravel } from './floors';
 import { Flag, Washington1861 } from './civilwar';
@@ -24,7 +25,7 @@ import { Crowd } from '../people/Crowd';
 import { buildTank, paintedMetal } from '../battle/machines';
 import type { Helmet, Vec3 } from '../types';
 import { useExperience } from '../store';
-import { brickTexture, groundNoise } from './textures';
+import { groundNoise } from './textures';
 import { Mood } from '../look/Mood';
 import { Plume, Rain } from './ww2/atmosphere';
 import { Sea } from '../look/Sea';
@@ -261,47 +262,15 @@ export function Sandbags({ from, to, rows = 3 }: { from: [number, number]; to: [
 
 /** Elizabeth Tower ("Big Ben"): square shaft, clock stage with four faces, belfry and spire. */
 function ClockTower({ position, night = false }: { position: Vec3; night?: boolean }) {
-    const stone = useMemo(() => brickTexture(night ? '#786d76' : '#b4a78b', night ? '#665969' : '#9e9178', [4, 4], 187), [night]);
-    const moldings = useMemo<Detail[]>(() => {
-        const parts: Detail[] = [];
-        for (const y of [5, 16, 29, 41, 43.7, 53.9, 59.8, 61.4]) {
-            const width = y > 41 ? 9.8 : 8.42;
-            parts.push([[0, y, 0], [width, .32, width], '#aa9d7e']);
-        }
-        for (const side of [-1, 1]) {
-            for (const offset of [-2.56, -1, 1, 2.56]) {
-                for (const y of [31.5, 56.9]) {
-                    parts.push([[offset, y, side * (y > 50 ? 3.84 : 4.01)], [.56, y > 50 ? 2.58 : 9.2, .12], '#6d6757']);
-                    parts.push([[side * (y > 50 ? 3.84 : 4.01), y, offset], [.12, y > 50 ? 2.58 : 9.2, .56], '#6d6757']);
-                }
-            }
-        }
-        return parts;
-    }, []);
     return (
         <group position={position}>
-            <mesh castShadow position={[0, 22, 0]}>
-                <boxGeometry args={[8, 44, 8]} />
-                <meshStandardMaterial map={stone} roughness={0.85} />
-            </mesh>
-            <DetailMesh parts={moldings} shadows />
-            {/* vertical Gothic panelling */}
-            {[-1, 1].map((sx) => [-1, 1].map((sz) => (
-                <mesh key={`${sx}${sz}`} castShadow position={[sx * 3.9, 24, sz * 3.9]}>
-                    <boxGeometry args={[0.7, 48, 0.7]} />
-                    <meshStandardMaterial color="#bfb28e" roughness={0.85} />
-                </mesh>
-            )))}
-            <mesh castShadow position={[0, 49, 0]}>
-                <boxGeometry args={[9.4, 10, 9.4]} />
-                <meshStandardMaterial color="#c8bb94" roughness={0.8} />
-            </mesh>
+            <Building build={buildClockTower} courses={ANSTON} lit={night ? 0 : .04} />
             {/* four clock dials */}
             {[0, Math.PI / 2, Math.PI, -Math.PI / 2].map((a) => (
                 <group key={a} rotation={[0, a, 0]}>
                     <mesh position={[0, 49, 4.75]}>
                         <circleGeometry args={[3.4, 32]} />
-                        <meshStandardMaterial color="#f4ecd2" emissive="#f6e7b0" emissiveIntensity={0.25} roughness={0.4} />
+                        <meshStandardMaterial color="#f4ecd2" emissive="#f6e7b0" emissiveIntensity={night ? 0.04 : 0.2} roughness={0.4} />
                     </mesh>
                     <mesh position={[0, 49, 4.73]}>
                         <ringGeometry args={[3.4, 3.9, 32]} />
@@ -324,88 +293,6 @@ function ClockTower({ position, night = false }: { position: Vec3; night?: boole
                     </mesh>
                 </group>
             ))}
-            <mesh castShadow position={[0, 57, 0]}>
-                <boxGeometry args={[7.6, 6, 7.6]} />
-                <meshStandardMaterial color="#bdb08a" roughness={0.85} />
-            </mesh>
-            <mesh castShadow position={[0, 66, 0]} rotation={[0, Math.PI / 4, 0]}>
-                <coneGeometry args={[5.6, 12, 4]} />
-                <meshStandardMaterial color="#59625e" roughness={0.6} metalness={0.3} />
-            </mesh>
-            <mesh castShadow position={[0, 74, 0]}>
-                <coneGeometry args={[0.6, 5, 6]} />
-                <meshStandardMaterial color="#c9a24a" metalness={0.7} roughness={0.35} />
-            </mesh>
-        </group>
-    );
-}
-
-/** The Palace of Westminster: long Gothic river front with pinnacles and Victoria Tower. */
-function Parliament({ position, night = false }: { position: Vec3; night?: boolean }) {
-    const pinnacles = useMemo(() => Array.from({ length: 23 }, (_, i) => -66 + i * 6), []);
-    const stone = useMemo(() => brickTexture(night ? '#746874' : '#a99c81', night ? '#5b5563' : '#958b75', [12, 2], 925), [night]);
-    const trim = useMemo<Detail[]>(() => {
-        const parts: Detail[] = [];
-        for (let x = -65; x < 68; x += 3.25) {
-            const pier = Math.round(x / 3.25) % 2 === 0;
-            if (pier) parts.push([[x, 9.4, 11.3], [.49, 16.5, 1.02], '#aca288']);
-            for (const y of [3.17, 7.8, 12.4]) {
-                parts.push([[x, y, 11.47], [1.55, 2.9, .32], '#786d57']);
-                parts.push([[x, y, 11.66], [1.22, 2.32, .13], '#434a48']);
-                parts.push([[x, y + 1.27, 11.74], [1.09, .17, .17], '#b6a889']);
-                parts.push([[x, y, 11.75], [.11, 2.53, .2], '#a79b81']);
-                parts.push([[x, y - .29, 11.73], [1.46, .12, .17], '#a79b81']);
-            }
-        }
-        for (const y of [1.1, 5.4, 10.15, 15.05, 17.86]) parts.push([[0, y, 11.45], [139, .4, 1.23], '#a89c83']);
-        return parts;
-    }, []);
-    return (
-        <group position={position}>
-            <mesh castShadow receiveShadow position={[0, 9, 0]}>
-                <boxGeometry args={[140, 18, 22]} />
-                <meshStandardMaterial map={stone} roughness={0.85} />
-            </mesh>
-            <mesh castShadow position={[0, 19.5, 0]}>
-                <boxGeometry args={[136, 3, 18]} />
-                <meshStandardMaterial color="#5d6a66" roughness={0.6} metalness={0.2} />
-            </mesh>
-            {pinnacles.map((x) => (
-                <group key={x}>
-                    <mesh castShadow position={[x, 20, 11.2]}>
-                        <boxGeometry args={[0.9, 4, 0.9]} />
-                        <meshStandardMaterial color="#c2b58f" roughness={0.85} />
-                    </mesh>
-                    <mesh castShadow position={[x, 23, 11.2]}>
-                        <coneGeometry args={[0.6, 2.4, 4]} />
-                        <meshStandardMaterial color="#c2b58f" roughness={0.85} />
-                    </mesh>
-                </group>
-            ))}
-            <DetailMesh parts={trim} shadows />
-            {/* the central lantern over the Lobby */}
-            <mesh castShadow position={[0, 27, 0]}>
-                <cylinderGeometry args={[3.4, 3.8, 12, 8]} />
-                <meshStandardMaterial color="#c2b58f" roughness={0.85} />
-            </mesh>
-            <mesh castShadow position={[0, 37, 0]}>
-                <coneGeometry args={[3.6, 9, 8]} />
-                <meshStandardMaterial color="#59625e" roughness={0.6} />
-            </mesh>
-            {/* Victoria Tower at the south end */}
-            <group position={[-62, 0, -2]}>
-                <mesh castShadow position={[0, 30, 0]}>
-                    <boxGeometry args={[16, 60, 16]} />
-                    <meshStandardMaterial color="#c4b790" roughness={0.85} />
-                </mesh>
-                {[-1, 1].map((sx) => [-1, 1].map((sz) => (
-                    <mesh key={`${sx}${sz}`} castShadow position={[sx * 7.6, 64, sz * 7.6]}>
-                        <cylinderGeometry args={[0.9, 1.1, 8, 8]} />
-                        <meshStandardMaterial color="#c4b790" roughness={0.85} />
-                    </mesh>
-                )))}
-                <WindowGrid width={12} rows={6} cols={3} y0={14} rowGap={6.5} z={8.05} />
-            </group>
         </group>
     );
 }
@@ -481,7 +368,7 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
         <group>
             <Mood top={night ? '#1b2640' : '#4f687e'} horizon={night ? '#414253' : '#aeb2a9'} night={night} />
             <StreetDetail />
-            <group position={[40,0,-28]}><StoneFrontage /></group>
+            <group position={[40,0,-28]}><StoneFrontage night={night} /></group>
             {night && <>
                 <NightSquare />
                 <Plume position={[-37, 2, -3]} height={49} color="#443940" />
@@ -511,11 +398,11 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
                 <planeGeometry args={[7, 30]} />
                 <meshStandardMaterial map={gravel} />
             </mesh>
-            <Parliament position={[-8, 0, -36]} night={night} />
+            <Building build={buildParliament} at={[-8, 0, -36]} courses={ANSTON} lit={night ? 0 : .06} />
             <Whitehall day={!night}/>
             <ClockTower position={[66, 0, -32]} night={night} />
             {/* government offices along Whitehall and the square */}
-            <Facade position={[-70, 0, 34]} rotation={Math.PI} width={40} height={18} color="#d8d0bc" roof="#5d6a66" rows={4} cols={10} />
+            <Facade position={[-70, 0, 34]} rotation={Math.PI} width={40} height={18} color="#d8d0bc" roof="#565d63" cols={10} />
 
             <CityBlocks seed={41} count={60} inner={120} outer={240} palette={['#b9ad94', '#a89c84', '#c9bea6', '#8f857a']} clear={(_x, z) => z > -118 && z < 34} />
             {!night && <Transit from={[-128,0,2]} to={[132,0,2]} seconds={27}><group scale={1.87}><DoubleDecker position={[0,0,0]} rotation={Math.PI / 2} /></group></Transit>}

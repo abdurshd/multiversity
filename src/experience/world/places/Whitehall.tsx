@@ -1,24 +1,6 @@
 import { Street, SetMesh, SetPieces, Inscription } from './Street';
-function palace() {
+function pavement() {
     const s = new SetPieces();
-    for (let i = 0; i < 22; i++) {
-        const x = -71 + i * 6;
-        for (const dx of [-2.4, 2.4]) {
-            s.box('#c3ad84', [0.28, 19.5, 1.3], [x + dx, 9.76, -24]);
-            s.cylinder('#d5b986', 0, 0.46, 3.8, [x + dx, 20.56, -24], 5);
-        }
-        for (const y of [5.1, 10.03, 14.68, 17.41]) {
-            s.box('#ebd1a5', [6, 0.12, 0.87], [x, y, -23.67]);
-            for (let j = 0; j < 4; j++) s.box('#917449', [0.44, 0.37, 0.45], [x - 2.24 + j * 1.49, y - 0.23, -23.53]);
-        }
-        s.box('#564f47', [2.45, 1.68, 1.26], [x, 21, -27]);
-        s.box('#d0b38b', [2.88, 0.28, 1.64], [x, 21.94, -27]);
-    }
-    for (const x of [62, 70])
-        for (const z of [-28, -36]) {
-            s.box('#a08659', [0.76, 16, 0.76], [x, 53, z]);
-            s.cylinder('#b19356', 0.06, 0.836, 5, [x, 63, z]);
-        }
     for (let x = -53; x <= 84; x += 12) {
         s.cylinder('#232831', 0.127, 0.211, 7.8, [x, 3.93, -13]);
         s.cylinder('#363434', 0.308, 0.45, 1.48, [x, 0.79, -13]);
@@ -37,7 +19,7 @@ function palace() {
 export function Whitehall({ day }: { day: boolean }) {
     return (
         <>
-            <SetMesh build={palace} shadows />
+            <SetMesh build={pavement} shadows />
             {[-43, 32].map((x) => (
                 <Inscription key={x} lines={['TELEPHONE']} size={[2, 0.45]} at={[x, 4.76, 13.104]} />
             ))}

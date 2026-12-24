@@ -1,12 +1,14 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
+import { Building } from '../Building';
+import { buildColonnade } from '../europe/palaces';
 import type { Vec3 } from '../../types';
 import { Sea } from '../../look/Sea';
 import { Model } from '../Model';
 import { buildFrigate } from '../ships';
 import { Arch, Batch, Block, People, Standard, Surface, Wall } from './scenery';
-import { crowd, gold, oak, piece, slate, stone, tricolor, trim } from './sceneData';
+import { crowd, gold, oak, piece, stone, tricolor, trim } from './sceneData';
 
 type HallStyle = 'assembly' | 'orangery' | 'directory' | 'cathedral';
 
@@ -300,26 +302,7 @@ const ironClasp = '#3a3434';
 export function SquareArchitecture() {
     return (
         <>
-            {[-20, 20].map((x) => (
-                <group key={x} position={[x, 0, -30.5]}>
-                    <Wall at={[0, 6.9, -1.7]} size={[28, 13.8, 6.2]} color="#ad9d89" courses={[2, 1]} />
-                    <Batch shape="roof" pieces={[piece([0, 14.8, -1.6], [28.4, 3.8, 7.0], slate)]} shadows />
-                    <Batch pieces={[
-                        piece([0, 13.7, 1.84], [28.7, 0.6, 1.67], trim),
-                        piece([0, 6, 1.85], [28.3, 0.42, 1.27], trim),
-                        ...Array.from({ length: 8 }, (_, i) => piece([-11.9 + 3.4 * i, 9.5, 1.51], [1.24, 2.8, 0.21], '#594f49')),
-                    ]} />
-                    <Batch shape="round" pieces={Array.from({ length: 9 }, (_, i) =>
-                        piece([-13.6 + i * 3.4, 9.78, 2.05], [0.56, 6.95, 0.56], trim)
-                    )} />
-                    {Array.from({ length: 7 }, (_, i) => (
-                        <group key={i} position={[-10.2 + i * 3.4, 0, 1.64]}>
-                            <Block at={[0, 1.57, -0.09]} size={[1.81, 2.77, 0.17]} color="#635953" />
-                            <Arch radius={0.88} spring={2.76} width={0.23} depth={0.3} count={9} />
-                        </group>
-                    ))}
-                </group>
-            ))}
+            {[-21.5, 21.5].map((x) => <Building key={x} build={buildColonnade} at={[x, 0, -33]} />)}
             <group position={[-10.5, 0, -10]} rotation={[0, 0.22, 0]}>
                 <Batch pieces={[
                     piece([0, 0.17, 0], [3.7, 0.29, 3.7], '#898077'),

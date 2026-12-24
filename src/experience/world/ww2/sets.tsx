@@ -3,12 +3,14 @@ import { join, piece, slab, type Triple } from '../../battle/machines';
 import { Chairs, Table, type Place } from '../Furniture';
 import { planks, rug } from '../floors';
 import { MapSheet, type Drawing } from '../MapSheet';
+import type { House } from '../houseKit';
+import { Houses } from '../Houses';
 import { Model } from '../Model';
 import { Bookcase, Drapes, Room, Rug, Sash, type Opening, type RoomLook } from '../Rooms';
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { DetailMesh, type Detail } from './terrain';
-import { brickTexture, groundNoise } from '../textures';
+import { groundNoise } from '../textures';
 import type { Vec3 } from '../../types';
 
 const PLANNERS: Place[] = [-3, 1.8].flatMap(z => [{ at: [-7.2, .2, z], turn: Math.PI / 2 }, { at: [7.2, .2, z], turn: -Math.PI / 2 }] as Place[]);
@@ -132,27 +134,9 @@ export function StreetDetail() {
     return <DetailMesh parts={parts} shadows />;
 }
 
-export function StoneFrontage() {
-    const surface = useMemo(() => brickTexture('#817766', '#686052', [3, 2], 35), []);
-    const dress = useMemo<Detail[]>(() => {
-        const result: Detail[] = [];
-        for (const z of [-15, -7, 1, 9, 17]) {
-            for (const y of [4.3, 8.8, 13.25, 17.7]) {
-                result.push([[64.13, y, z], [.14, 2.85, 1.62], '#665f52']);
-                result.push([[63.99, y, z], [.17, 2.2, 1.23], '#263a3e']);
-                result.push([[63.86, y - 1.27, z], [.55, .18, 1.94], '#afa18a']);
-                result.push([[63.85, y, z], [.15, 2.22, .11], '#8e8676']);
-            }
-            result.push([[63.85, 10, z + 3.5], [.42, 20, .7], '#a99f87']);
-        }
-        for (const y of [1, 6.3, 11, 15.5, 20.1]) result.push([[63.75, y, 1], [.72, .32, 40], '#a09680']);
-        return result;
-    }, []);
-    return <>
-        <mesh position={[69.2, 10, 1]} castShadow receiveShadow><boxGeometry args={[10, 20, 40]} /><meshStandardMaterial map={surface} roughness={.87} /></mesh>
-        <DetailMesh parts={dress} shadows />
-    </>;
-}
+/** Portland stone offices closing the east side of the square. */
+const OFFICES: House[] = [-15.5, 1, 17.5].map((z, i) => ({ at: [69.2, 0, z], turn: -Math.PI / 2, wide: 12.2, deep: 7.6, floors: 3, wall: ['#b5ab96', '#a99f8b', '#bbb19b'][i], trim: '#cfc6b2', roof: '#4f565c', balconies: i === 1, seed: i + 30 }));
+export const StoneFrontage = ({ night = false }: { night?: boolean }) => <Houses list={OFFICES} metre={1.35} lit={night ? 0 : .12} />;
 
 export function NightSquare() {
     const pavement = useMemo(() => groundNoise('#322f32', [32, 22], 143), []);

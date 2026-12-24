@@ -6,101 +6,29 @@ import type { Vec3 } from '../../types';
 import { Sea } from '../../look/Sea';
 import { mulberry32 } from '../parts';
 import { useExperience } from '../../store';
+import { Building } from '../Building';
+import { buildBlocks, PARIS_METRE, STREETS, type Block as Plot } from '../europe/houses';
 import { Arch, Batch, Beam, Block, People, Standard, Surface, Torch, Wall } from './scenery';
-import { bourbon, crowd, gold, iron, oak, piece, slate, stone, tricolor, trim } from './sceneData';
+import { bourbon, crowd, gold, iron, oak, piece, stone, tricolor, trim } from './sceneData';
 
 export function Frontage({ village = false, plaza = false, distant = false }: {
     village?: boolean; plaza?: boolean; distant?: boolean;
 }) {
-    const buildings = useMemo(() => {
-        const walls: ReturnType<typeof piece>[] = [];
-        const roofs: typeof walls = [];
-        const gables: typeof walls = [];
-        const details: typeof walls = [];
-        const glass: typeof walls = [];
-        const rand = mulberry32(village ? 78 : 33);
-        const palette = village ? ['#89735d', '#9d7959', '#aa9275', '#776c62'] : ['#b9a589', '#a99483', '#baa98b', '#a68e76', '#c5aa87'];
-        const radius = village ? 11 : distant ? 88 : plaza ? 32 : 26;
-        for (const side of [-1, 1]) {
-            for (let i = 0; i < (village ? 9 : 16); i++) {
-                const x = side * (radius + rand() * 2);
-                const z = 48 - i * (village ? 10 : 11);
-                const w = (village ? 8 : 10.6) - rand();
-                const d = 7 + rand() * 3;
-                const h = (village ? 5.8 : 10) + rand() * (village ? 2.6 : 6.4);
-                const roof = village ? (i % 2 ? '#58434a' : '#694836') : (i % 3 ? slate : '#55534f');
-                const front = x - side * d / 2;
-                const turn = [0, -side * Math.PI / 2, 0] as Vec3;
-                const add = (parts: typeof walls, y: number, u: number, width: number, height: number, color: string, offset = 0.11) =>
-                    parts.push(piece([front - side * offset, y, z + u], [width, height, 0.2], color, turn));
-                walls.push(piece([x, h / 2, z], [d, h, w], palette[i % palette.length]));
-                const roofHeight = 2.6 + (i % 3) * 0.5;
-                const roofPool = village || i % 3 === 1 ? gables : roofs;
-                roofPool.push(piece([x, h + roofHeight / 2 - 0.02, z], [d * 1.1, roofHeight, w * 1.04], roof));
-                if (i % 2 === 0) {
-                    for (const u of [-w * 0.25, w * 0.25]) {
-                        details.push(piece([front + side * 0.65, h + 0.54, z + u], [1.65, 1.3, 1.36], '#93816e'));
-                        glass.push(piece([front - side * 0.11, h + 0.62, z + u], [0.12, 0.62, 0.66], '#42474c'));
-                        gables.push(piece([front + side * 0.65, h + 1.34, z + u], [1.55, 0.55, 1.83], roof, [0, Math.PI / 2, 0]));
-                    }
-                }
-                details.push(piece([x + side, h + 3.1, z - w * 0.27], [0.8, 3.2, 1.15], '#7c5745'));
-                details.push(piece([x, h - 0.05, z], [d * 1.05, 0.42, w * 1.04], trim));
-                add(details, 0.3, 0, w, 0.6, stone);
-                add(details, 1.58, 0.3, 1.75, 3.2, '#68584b');
-                add(glass, 1.45, 0.3, 1.19, 2.65, i % 2 ? '#443330' : '#334540', 0.27);
-                for (let y = 3.95; y < h - 0.85; y += 2.65) {
-                    for (const u of [-w * 0.31, 0, w * 0.31]) {
-                        add(details, y, u, 1.22, 1.64, trim);
-                        add(glass, y, u, 0.83, 1.22, village && i % 3 === 0 ? '#b37d44' : '#40474b', 0.24);
-                        add(details, y - 0.74, u, 1.46, 0.16, '#a59275', 0.29);
-                        if ((i + Math.round(u)) % 3 !== 1) {
-                            add(details, y, u - 0.65, 0.37, 1.31, i % 2 ? '#566055' : '#624940', 0.22);
-                            add(details, y, u + 0.65, 0.37, 1.31, i % 2 ? '#566055' : '#624940', 0.22);
-                        }
-                    }
-                }
-                if (i % 3 === 0) {
-                    add(details, 2.92, -2.4, 3.05, 0.28, oak);
-                    add(glass, 1.73, -2.5, 2.4, 1.62, '#383632');
-                }
-            }
-        }
-        return { walls, roofs, gables, details, glass };
-    }, [village, plaza, distant]);
-    return (
-        <>
-            <Batch pieces={buildings.walls} shadows />
-            <Batch pieces={buildings.roofs} shape="roof" shadows />
-            <Batch pieces={buildings.gables} shape="gable" shadows />
-            <Batch pieces={buildings.details} />
-            <Batch pieces={buildings.glass} />
-        </>
-    );
+    const style = village ? 'village' : distant ? 'distant' : plaza ? 'plaza' : 'street';
+    return <Building key={style} build={STREETS[style]} lit={village ? .2 : .1} />;
 }
 
+/** Rows of houses behind the street, seen as roofs over the first ones. */
 export function Roofscape({ radius = 43 }: { radius?: number }) {
-    const blocks = useMemo(() => {
-        const walls = [];
-        const roofs = [];
-        const rand = mulberry32(1167);
-        for (const side of [-1, 1]) {
-            for (let row = 0; row < 3; row++) {
-                for (let col = 0; col < 10; col++) {
-                    const x = side * (radius + row * 12.1 + rand() * 2.5);
-                    const z = 49 - col * 16.9 + rand() * 3.4;
-                    const h = 8.5 + rand() * 8.6;
-                    const w = 8.8 + rand() * 1.9;
-                    const d = 10 + rand() * 4.6;
-                    walls.push(piece([x, h / 2, z], [w, h, d], ['#9e8f7e', '#a99b83', '#a58e76', '#b0a08b'][col % 4]));
-                    walls.push(piece([x, h + 1.35, z - d * 0.27], [0.78, 3.56, 0.7], '#8d6954'));
-                    roofs.push(piece([x, h + 1.6, z], [w * 1.05, 3.2, d * 1.04], ['#57545b', '#565d64', '#686160', '#594e4c'][col % 4]));
-                }
-            }
-        }
-        return { walls, roofs };
+    const build = useMemo(() => {
+        const blocks: Plot[] = [], rand = mulberry32(1167);
+        for (const side of [-1, 1]) for (let row = 0; row < 3; row++) for (let col = 0; col < 10; col++) blocks.push({
+            x: side * (radius + row * 12.1 + rand() * 2.5), z: 49 - col * 16.9 + rand() * 3.4, h: 10.5 + rand() * 8.6, w: 9.8 + rand() * 1.9, d: 10 + rand() * 4.6,
+            turn: -side * Math.PI / 2, pitched: rand() > .5, wall: ['#a99b88', '#b3a58c', '#ae9b80', '#b9ab92'][col % 4], roof: ['#57545b', '#565d64', '#7b5040', '#594e4c'][(col + row) % 4],
+        });
+        return buildBlocks(blocks, PARIS_METRE, 21);
     }, [radius]);
-    return <><Batch pieces={blocks.walls} /><Batch pieces={blocks.roofs} shape="gable" /></>;
+    return <Building build={build} lit={.06} />;
 }
 
 export function ParisRoad({ wide = false }: { wide?: boolean }) {

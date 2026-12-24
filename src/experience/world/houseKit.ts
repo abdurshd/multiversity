@@ -22,6 +22,8 @@ export interface House {
     shop?: string;
     awning?: string;
     flat?: boolean;
+    /** A plain tiled roof with its ridge along the street, in place of the broken slate one. */
+    pitched?: boolean;
     seed?: number;
 }
 
@@ -42,7 +44,7 @@ function pane({ x, y, z, w, h, turn, shop }: Pane, id: number) {
 }
 
 function house(h: House, metre: number, id: number) {
-    const { wide, deep, floors, wall, trim = shade(wall, .1), roof = '#575b63', shutters, balconies = false, shop, awning, flat = false } = h;
+    const { wide, deep, floors, wall, trim = shade(wall, .1), roof = '#575b63', shutters, balconies = false, shop, awning, flat = false, pitched = false } = h;
     const random = mulberry32((h.seed ?? 1) * 97 + 13), stone: BufferGeometry[] = [], panes: Pane[] = [];
     const box = (size: Triple, at: Triple, colour: string, turn?: Triple) => stone.push(piece(new BoxGeometry(...size), colour, at, turn));
     const high = GROUND + floors * STOREY, front = deep / 2;
@@ -132,6 +134,24 @@ function house(h: House, metre: number, id: number) {
         box([wide, .9, .3], [0, high + .5, front - .1], wall);
         box([wide - 1, .2, deep - 1], [0, high + .14, 0], shade(roof, -.05));
         for (let i = 0; i < 3; i++) box([1.4 + random(), 1.1 + random() * .8, 1.3], [(random() - .5) * (wide - 3), high + .8, (random() - .5) * (deep - 3)], '#8b9092');
+    } else if (pitched) {
+        const up = deep * .36, run = deep / 2 + .5, lean = Math.atan2(up, run), long = Math.hypot(up, run), rows = Math.round(long / .3);
+        for (const s of [-1, 1]) {
+            box([wide + .5, .16, long], [0, high + up / 2 + .1, s * run / 2], roof, [s * lean, 0, 0]);
+            for (let i = 0; i < rows; i++) { const t = i / rows; box([wide + .5, .05, .07], [0, high + .19 + up * t, s * run * (1 - t)], shade(roof, i % 3 ? 0 : -.03), [s * lean, 0, 0]); }
+        }
+        box([wide + .54, .16, .3], [0, high + up + .2, 0], shade(roof, .05));
+        for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const t = (i + .5) / 9; box([.24, up / 9, deep * (1 - t)], [s * (wide / 2 - .12), high + up * t, 0], wall); }
+        for (let i = 0; i < bays; i += 2) {
+            const x = (i - (bays - 1) / 2) * step, z = front - .8, y = high + .95;
+            box([1.15, 1.2, 1.6], [x, y, z - .5], wall); panes.push({ x, y: y + .05, z: z + .312, w: .7, h: .8, turn: 0 }); box([.05, .8, .04], [x, y + .05, z + .33], '#ece7dc');
+            for (const s of [-1, 1]) box([.95, .09, 2.1], [x + s * .35, y + .82, z - .4], roof, [0, 0, -s * .62]);
+        }
+        for (const s of [-1, 1]) if (random() > .2) {
+            const x = s * wide * .3, z = (random() - .5) * 1.6;
+            box([.9, 2.1, .8], [x, high + up + .6, z], shade(wall, -.1)); box([1.08, .14, .98], [x, high + up + 1.68, z], trim);
+            for (const k of [-.22, .22]) stone.push(piece(new CylinderGeometry(.12, .15, .5, 8), '#a4583c', [x + k, high + up + 1.95, z]));
+        }
     } else {
         // steep slate below, a shallow cap above
         const up = 2.7, slope = Math.min(1.25, deep * .16);
