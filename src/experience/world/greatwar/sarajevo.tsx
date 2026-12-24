@@ -298,7 +298,7 @@ export function SarajevoStreet({visiting=false}:{visiting?:boolean}) {
             <Batch items={stonework} shadow />
             <LatinBridge />
             <Quay />
-            <Houses list={TOWN} metre={SARAJEVO_METRE} lit={.06} day={1} />
+            <Houses list={TOWN} metre={SARAJEVO_METRE} lit={.06} day={1} goods />
             <Building build={buildCorners} lit={.1} day={1} />
             <Model build={buildBunting} roughness={0.9} metalness={0} grain="none" both />
             <Building build={buildMosque} at={[-14, 0, 104]} turn={Math.PI} day={1} />

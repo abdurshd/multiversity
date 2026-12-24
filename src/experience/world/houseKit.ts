@@ -202,13 +202,14 @@ export function buildHouses(list: House[], metre: number) {
     return { stone: join(built.map(b => b.stone)), glass };
 }
 
-/** Glass with a furnished room drawn behind every pane, some with a lamp on. `day` adds lace curtains and the bright sky mirrored in the panes. */
-export function windowGlass(lit: number, day = 0) {
+/** Glass with a furnished room drawn behind every pane, some with a lamp on. `day` adds lace curtains and the bright sky mirrored in the panes;
+    `goods` fills the shop windows with shelves of bottles, jars and tins. */
+export function windowGlass(lit: number, day = 0, goods = false) {
     const material = new MeshStandardMaterial({ color: '#0b0f13', roughness: .06, metalness: 0, envMapIntensity: 1.25 });
     material.userData.grain = 'none';
-    const share = { value: lit }, sunny = { value: day };
+    const share = { value: lit }, sunny = { value: day }, stock = { value: goods ? 1 : 0 };
     material.onBeforeCompile = shader => {
-        shader.uniforms.roomsLit = share; shader.uniforms.roomsDay = sunny;
+        shader.uniforms.roomsLit = share; shader.uniforms.roomsDay = sunny; shader.uniforms.roomsGoods = stock;
         shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 paneAt; varying vec4 vPane; varying vec3 vInto;')
             .replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
                 vPane = paneAt;
@@ -216,9 +217,23 @@ export function windowGlass(lit: number, day = 0) {
                 vec3 paneRay = (modelMatrix * vec4(position, 1.)).xyz - cameraPosition;
                 vInto = vec3(dot(paneRay, paneT), paneRay.y, -dot(paneRay, paneN));`);
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', /* glsl */ `#include <common>
-            uniform float roomsLit, roomsDay;
+            uniform float roomsLit, roomsDay, roomsGoods;
             varying vec4 vPane; varying vec3 vInto;
-            float roomHash(float n) { return fract(sin(n * 91.345) * 47453.5453); }`)
+            float roomHash(float n) { return fract(sin(n * 91.345) * 47453.5453); }
+            // shelves of wares on one plane: colour, and how much of it is there
+            vec4 roomGoods(vec2 q, float seed) {
+                float row = floor((q.y + .5) / .24), h = fract((q.y + .5) / .24), cell = floor(q.x / .08), u = fract(q.x / .08) - .5;
+                if (h < .07) return vec4(.34, .21, .11, 1.);
+                float k = roomHash(cell + row * 17.3 + seed), tone = roomHash(cell * 3.1 + row + seed);
+                float up = (h - .07) / .93, wide = .4, top = .56;
+                vec3 ware = mix(vec3(.62, .2, .12), vec3(.75, .6, .3), tone);
+                if (k < .42) { wide = up < .5 ? .3 : mix(.3, .1, smoothstep(.5, .66, up)); top = .94; ware = mix(vec3(.08, .2, .1), vec3(.3, .13, .05), step(.6, tone)); }
+                else if (k < .68) { wide = up > .5 ? .27 : .37; top = .62; ware = mix(vec3(.7, .42, .14), vec3(.45, .1, .12), step(.55, tone)); }
+                else if (k > .93) return vec4(0.);
+                float here = step(abs(u), wide) * step(up, top);
+                if (up > .14 && up < .36 && k < .82) ware = vec3(.82, .76, .6);
+                return vec4(ware * (1.12 - 1.9 * u * u / (wide * wide) * .45), here);
+            }`)
             .replace('#include <emissivemap_fragment>', /* glsl */ `#include <emissivemap_fragment>
             {
                 // the room is a box behind the pane: find the wall this ray meets
@@ -237,10 +252,19 @@ export function windowGlass(lit: number, day = 0) {
                     seen = max(art.x, art.y) < 0. ? mix(vec3(.12, .1, .08), vec3(.5, .4, .25), roomHash(id + 21.)) : seen;
                     if (q.y < -.2 - c * .15 && abs(q.x - (a - .5) * .8) < .34) seen = vec3(.2, .12, .07);
                 }
+                float ware = 0.;
+                if (roomsGoods > .5 && vPane.z < -.5) {
+                    // the display close behind the glass hides the shelves on the back wall
+                    vec3 near = from + way * (.2 / way.z), far = from + way * (1.5 / way.z);
+                    vec4 back = step(.2, t * way.z) * step(far.y, .4) * step(abs(far.x), half3.x) * step(abs(far.y), .5) * roomGoods(far.xy, id);
+                    vec4 show = step(near.y, -.03) * step(-.5, near.y) * roomGoods(near.xy + vec2(.03, 0.), id + 40.);
+                    seen = mix(seen, back.rgb * .8, back.a);
+                    if (show.a > .5) { seen = show.rgb; p = near; ware = 1.; }
+                }
                 float shopLit = step(vPane.z, -.5) * step(.02, roomsLit) * .8;
                 float lamp = max(shopLit, step(1. - roomsLit, roomHash(id + 31.)));
                 float fall = 1.2 / (1. + dot(p - vec3(0., .5, .9), p - vec3(0., .5, .9)) * 2.2);
-                vec3 room = seen * (lamp * fall * vec3(1.9, 1.25, .62) + .055 / (1. + p.z * 1.6));
+                vec3 room = seen * (lamp * fall * vec3(1.9, 1.25, .62) + (.055 + ware * .3 * roomsDay) / (1. + p.z * 1.6));
                 // curtains drawn to the sides, a blind now and then
                 float edge = abs(vPane.x - .5) * 2., drape = step(1. - (.16 + b * .3), edge) * step(.3, c);
                 float blind = step(vPane.y, 1.) * step(1. - fract(c * 7.) * .45, vPane.y) * step(.55, a);

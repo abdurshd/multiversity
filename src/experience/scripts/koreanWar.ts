@@ -503,7 +503,7 @@ export const koreanWarScript: ExperienceScript = {
                     id: 'sea-wall',
                     position: [34, 5.7, -70],
                     glasses: true,
-                    closeUp: { path: [[-13.7, 32.8, 240.4]], lookPath: [[24, 6.4, -71]], duration: 1, fov: 10 },
+                    closeUp: { path: [[-12.6, 33.4, 235.4]], lookPath: [[24, 6.4, -71]], duration: 1, fov: 10 },
                     label: 'The Sea Wall',
                     icon: '🪜',
                     title: 'Ladders, Not Beaches',

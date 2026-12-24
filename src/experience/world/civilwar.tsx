@@ -411,7 +411,7 @@ export function Springfield() {
             <Mood top="#14264a" horizon="#77788f" sun="#bccae4" />
             <GroundDetail width={20} length={160} position={[0, 0.04, -20]} tone="#8b7d6c" />
             <GroundDetail width={220} length={15} position={[0, 0.046, 18]} tone="#877866" />
-            <ElectionNight />
+            <ElectionNight opening={id === 'intro'} />
             <TelegraphOffice label={telegraphLabel} />
             <Returns opening={id==="intro"}/>
             {(id === 'intro' || id === 'explore-springfield' || id === 'election-choice') &&

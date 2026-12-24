@@ -122,6 +122,8 @@ const CROWD: Member[] = [
     who('victorian-man', 10.6, -4.6, 2.6, 'look', '#3d4452'), who('victorian-woman-2', 12.4, -3.8, 2.9, 'talk', '#6a4a55'), who('victorian-gent', 18.4, -4.3, -2.6, 'listen', '#4b4035'), who('worker', 20.2, -3.2, -2.5, 'talk2', '#5d5b46'), who('victorian-free', 8.4, -.6, 2.4, 'wait', '#4b4438'),
     who('victorian-man-2', -11.4, 3.4, 1.4, 'cheer', '#39463f'), who('victorian-woman-3', -11.7, 6, 1.5, 'clap', '#5b4a66'), who('victorian-man', -11.2, -16.4, 1.6, 'cheer', '#4b4035'), who('victorian-woman', -11.8, -28, 1.5, 'clap', '#6b3b3a'), who('victorian-man', 11.4, -27, -1.6, 'cheer', '#3d4452'), who('worker', 11.6, -30, -1.5, 'cheer', '#5d5b46'), who('victorian-gent', 11.4, 12, -1.6, 'clap', '#3d4452'),
 ];
+/** Without those who would stand between the lens and the office door in the opening. */
+const ASIDE = CROWD.filter(({ position: [x, , z] }) => !(x > 9 && z > -6 && z < 14));
 const TEAM: Member[] = [{ kind: 'draught', position: [26.6, 0, 29.6], facing: Math.PI / 2, clip: 'idle' }, { kind: 'draught', position: [26.6, 0, 33.2], facing: Math.PI / 2, clip: 'idle', phase: 2.4 }];
 const PLATFORM: Member[] = [who('victorian-man', -2.6, 3.9, .4, 'look', '#3d4452', .47), who('victorian-woman', -1.8, 4.2, -.6, 'talk', '#6a4a55', .47), who('worker', 3.2, 4.3, .8, 'wait', '#5d5b46', .47), who('victorian-elder', -.9, 2.9, 0, 'sit', '#4b4035', .47), who('victorian-free', 4.9, 5, .1, 'look', '#4b4438', .47)];
 
@@ -157,13 +159,13 @@ const HEADLIGHT: Vec3[] = [[-10.4, 6.96, 0]];
 const PUDDLES = [[-3.4, 6, 3.4, 1.2], [4.6, -8, 2.6, 1], [-5.4, -14, 2.2, 1.5], [6.2, 11, 3.8, 1.1], [1.6, -30, 3, 1.3], [-6, 24, 4.2, 1.2], [9, 21, 3.2, .9]] as const;
 
 /** Everything that this one night adds to the town. */
-export function ElectionNight() {
+export function ElectionNight({ opening = false }: { opening?: boolean }) {
     return <group>
         {[-1, 1].map(s => <Model key={s} build={walk} position={[s * 11.9, 0, -20]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={M} roughness={.82} metalness={0} grain="none" />)}
         {PUDDLES.map(([x, z, w, d]) => <mesh key={x} position={[x, .075, z]} rotation-x={-Math.PI / 2} scale={[w, d, 1]}><circleGeometry args={[1, 26]} /><meshStandardMaterial color="#6b7899" roughness={.14} metalness={.85} /></mesh>)}
         <WideAwakes x={-1.4} from={44} />
         <BrassBand at={[-10.4, 0, -7]} />
-        <Crowd members={CROWD} metre={M} />
+        <Crowd members={opening ? ASIDE : CROWD} metre={M} />
         <group position={[-9, 0, -41]}><Model build={buildPyre} scale={[M, M * .72, M]} {...rough} /><Blaze /><pointLight position={[0, 7, 0]} color="#ff8f3c" intensity={210} distance={52} decay={1.6} /><Particles count={46} area={5} height={17} color="#ff9b45" size={.3} speed={1.5} /></group>
         <group position={[19.4, 0, 31.4]} rotation-y={Math.PI / 2} scale={M}><Model build={buildWagon} {...rough} both /></group>
         <Crowd members={TEAM} metre={M} />

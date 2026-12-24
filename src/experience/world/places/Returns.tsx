@@ -21,6 +21,10 @@ function block() {
     for (const z of [-8, -7.6]) s.box('#deae72', [12.94, 0.16, 0.28], [15, 8.86, z]);
     return s.finish();
 }
+type Lanes = Parameters<typeof Street>[0]['lanes'];
+const BUSY: Lanes = [[3, -5, 1.57, 8, 3], [21, -4, 1.57, 14, 5], [2, -1, 1.57, 15, 3, 2.42]];
+/** In the opening the lens comes down the pavement to the office door; nobody walks across it. */
+const CLEAR: Lanes = [[0, -5, 1.57, 5, 3]];
 const CORNER = buildStores(1, 5), PARADE = buildStores(4, 8);
 export function Returns({ opening }: { opening: boolean }) {
     return (
@@ -43,11 +47,7 @@ export function Returns({ opening }: { opening: boolean }) {
                 height={5.12}
                 floor={0.12}
                 dress="victorian"
-                lanes={[
-                    [3, -5, 1.57, 8, 3],
-                    [21, -4, 1.57, 14, 5],
-                    [2, -1, 1.57, 15, 3, 2.42],
-                ]}
+                lanes={opening ? CLEAR : BUSY}
             />
             {[9.4, 20.6].map((x) => (
                 <pointLight key={x} position={[x, 5.46, -5.7]} color="#ffab51" intensity={28} distance={10} />
