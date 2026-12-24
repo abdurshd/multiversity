@@ -25,7 +25,7 @@ export function hollowSquare(files: number): Post[] {
 export function battalions(files: number): Post[] {
     const out: Post[] = [], random = seeded(1404);
     for (const middle of [-9.6, 13.4]) for (let company = 0; company < 2; company++) for (let rank = 0; rank < 3; rank++) for (let file = 0; file < files; file++) out.push({
-        x: 13.6 + company * 6.4 + rank * 1.32 + (random() - .5) * .16, z: middle + (file - (files - 1) / 2) * 1.16 + (random() - .5) * .14, facing: -Math.PI / 2 + (random() - .5) * .14, rank, file,
+        x: (middle < 0 ? 13.6 : 19) + company * 5.6 + rank * 1.32 + (random() - .5) * .16, z: middle + (file - (files - 1) / 2) * 1.16 + (random() - .5) * .14, facing: -Math.PI / 2 + (random() - .5) * .14, rank, file,
     });
     return out;
 }

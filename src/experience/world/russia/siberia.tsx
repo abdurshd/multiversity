@@ -150,7 +150,7 @@ export function Siberia1828() {
         const random = seeded(1861);
         return Array.from({ length: 190 }, (_, i) => {
             const a = -Math.PI * (.02 + random() * .96), r = 42 + random() * 74, x = Math.cos(a) * r * 1.25, z = Math.sin(a) * r * .8 - 8;
-            return { species: i % 6 ? 'spruce' : 'pine', at: [x, .1, z], tall: 9 + random() * 11, leaf: ['#a9bcbd', '#7f968f', '#8fa5a2'][i % 3] };
+            return { species: i % 6 ? 'spruce' : 'pine', at: [x, .1, z], tall: 9 + random() * 11, leaf: ['#74857f', '#5b6f66', '#8c9a98'][i % 3] };
         });
     }, []);
     return <>

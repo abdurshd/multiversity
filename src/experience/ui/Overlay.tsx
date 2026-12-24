@@ -713,6 +713,8 @@ function EndingVoice() {
 // ─── Root overlay ──────────────────────────────────────────────────────────
 export function ExperienceOverlay({ ready }: { ready: boolean }) {
     const russia = useExperience((s) => s.script?.chapterId === 'russian-empire');
+    // the talks in the hut and the first look at the square have their own panels; the rest of the story uses the common ones
+    const accord = useExperience((s) => s.script?.chapterId === 'russian-empire' && (s.beatId === 'negotiation' || s.beatId === 'square'));
     const battleRunKey = useExperience(s => s.battleRunKey);
     const timur = useExperience((s) => s.script?.chapterId === 'timur-legacy');
     const phase = useExperience((s) => s.phase);
@@ -730,8 +732,8 @@ export function ExperienceOverlay({ ready }: { ready: boolean }) {
             {phase === 'loading' && <StartScreen />}
             {phase === 'cinematic' && ready && <CinematicOverlay key={beatId} />}
             {phase === 'explore' && <Wayfinder key={beatId} />}
-            {phase === 'explore' && (russia && routed?.kind === 'explore' && !routed.walk ? <RussianEmpireOverlay key="russia" /> : timur && routed?.kind === 'explore' && !routed.walk ? <TimurExplore /> : <ExploreOverlay />)}
-            {phase === 'choice' && (russia ? <RussianEmpireOverlay key="russia" /> : <ChoiceOverlay />)}
+            {phase === 'explore' && (accord && routed?.kind === 'explore' && !routed.walk ? <RussianEmpireOverlay key="russia" /> : timur && routed?.kind === 'explore' && !routed.walk ? <TimurExplore /> : <ExploreOverlay />)}
+            {phase === 'choice' && (accord ? <RussianEmpireOverlay key="russia" /> : <ChoiceOverlay />)}
             {phase === 'battle' && <BattleOverlay key={beatId + String(battleRunKey)} />}
             {!russia && phase === 'ending' && <EndingOverlay key={beatId} />}
         </div>

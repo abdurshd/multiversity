@@ -138,8 +138,8 @@ export function makeRussianEmpireScript(t: RussiaText): ExperienceScript {
             // ── Siberia ────────────────────────────────────────────────────
             road: { kind: 'cinematic', id: 'road', environment: 'siberia-1828', place: { title: t.roadPlace, subtitle: t.roadDate }, next: 'letters-choice', shots: [
                 shot([[-22, 11, 34], [-15, 9.4, 31]], [[4, 4, -12], [4, 4, -12]], 50),
-                shot([[-1.8, 4.6, 13.2], [-1.4, 4.6, 12.8]], [[2.9, 4, 7], [2.9, 4, 7]], 34),
-                shot([[13.4, 5.4, 9], [11.8, 5.2, 8]], [[1, 4.2, -9], [.4, 4.2, -9]], 44),
+                shot([[-.3, 3.3, 11.2], [0, 3.2, 10.8]], [[2.9, 2.3, 7], [2.9, 2.3, 7]], 36),
+                shot([[7.4, 4.8, 7.6], [6, 4.5, 6]], [[0, 2.9, -12], [-.4, 2.9, -12]], 46),
                 shot([[-13.6, 6, 18.4], [-11.4, 5.8, 17.8]], [[0, 3.6, 5.6], [.6, 3.6, 5.4]], 46),
             ], narration: [say(t.road1), say(t.road2, t.ekaterina), say(t.road3), say(t.road4)] },
             'letters-choice': { kind: 'choice', id: 'letters-choice', environment: 'siberia-1828', title: t.lettersTitle, prompt: t.lettersPrompt, camera: { position: [-6.6, 6.2, 18.6], target: [2.2, 3.8, 4.4] }, options: [

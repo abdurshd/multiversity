@@ -1,6 +1,6 @@
 /* The poet's flat on the Moika, on the night before and in the talks: a long table, candles, papers, tea, and the
    officers around it. Three scene units make a metre. */
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { BoxGeometry, CylinderGeometry, LatheGeometry, SphereGeometry, TorusGeometry, Vector2 } from 'three';
 import { useRussiaStaging } from '../../russia/staging';
@@ -81,6 +81,16 @@ function CharterPaper({ signing, ending }: { signing: boolean; ending: boolean }
 }
 
 const GREEN = '#2f4d3d', BLUE = '#31415c';
+/** The other bank of the Moika by night: dark fronts, snow on the roofs, a few lamps still burning. */
+const acrossTheCanal = () => {
+    const out = [piece(new BoxGeometry(70, 34, .2), '#0f1a2e', [0, 8, -20])];
+    for (let i = 0; i < 9; i++) {
+        const x = -26 + i * 6.5, h = 8 + (i * 5) % 4 * 1.2;
+        out.push(piece(new BoxGeometry(6.4, h, 1), ['#26303f', '#2c3444', '#222b3a'][i % 3], [x, h / 2 - 1, -18]), piece(new BoxGeometry(6.6, .5, 1.4), '#8fa3bd', [x, h - .8, -18]));
+        for (let k = 0; k < 8; k++) out.push(piece(new BoxGeometry(.8, 1.3, .1), (i * 3 + k * 5) % 7 < 2 ? '#ffbe6a' : '#17202e', [x - 2.2 + k % 4 * 1.45, 2.4 + Math.floor(k / 4) * 2.8, -17.4]));
+    }
+    return join(out);
+};
 /** Fire in the grate and its glow on the floor. */
 function Hearth() {
     return <group position={HEARTH} rotation-y={Math.PI / 2}>
@@ -92,6 +102,8 @@ function Hearth() {
 export function MediationRoom({ signing, ending, eve }: { signing: boolean; ending: boolean; eve: boolean }) {
     const round = useRussiaStaging(s => s.round), selection = useRussiaStaging(s => s.selection);
     const agree = signing || round > 2;
+    const night = useMemo(acrossTheCanal, []);
+    useEffect(() => () => night.dispose(), [night]);
     const look = useMemo(LOOK, []), carpet = useMemo(() => rug('#6e2f33', '#33272b', '#c49a62'), []);
     const people = useMemo((): Member[] => {
         const seat = .2 + .02;
@@ -132,6 +144,7 @@ export function MediationRoom({ signing, ending, eve }: { signing: boolean; endi
         <Model build={sticks} position={[0, TOP + .02, 0]} scale={M} roughness={.34} metalness={.6} grain="none" />
         <Candles at={TABLE_FLAMES} light={[0, TOP + 3.2, .6]} power={eve ? 92 : 84} reach={26} />
         <Hearth />
+        {eve && <mesh geometry={night}><meshBasicMaterial vertexColors toneMapped={false} fog={false} /></mesh>}
         <Candles at={SHELF_FLAMES} />
         <Bookcase at={[0, .2, -5.7]} w={5.4} h={8.2} seed={5} />
         <Model build={door} position={[12.9, .2, -.4]} rotation={[0, -Math.PI / 2, 0]} scale={M * .98} roughness={.6} metalness={0} grain="none" />

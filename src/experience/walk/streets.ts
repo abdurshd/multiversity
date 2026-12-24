@@ -27,14 +27,20 @@ function street(outfit: CharacterDef['outfit'], robe: string, accent: string,
     };
 }
 
+/** The statue, the fires, the hut and the coach on Senate Square, then the hollow square and the loyal battalions. */
+const SENATE: Block[] = [[-16, -8, 4.4], [-20.5, -8, 4.4], [-7.5, -8, 1], [6.7, -8, 1], [-7.5, 9, 1], [6.7, 9, 1], [1, 18, 1.7], [-19, 18.4, 5], [14.5, 12.4, 3],
+    [-17.4, 4.6, 8.6], [-12, 10, 2.4], [-12, -.8, 2.4], ...[-14, -10, -6].flatMap((z): Block[] => [[15, z, 2.6], [20.6, z, 2.6]]), ...[9, 13, 17].map((z): Block => [21.6, z, 3.4])];
+
 export const streets: Partial<Record<EnvironmentId, Street>> = {
     'samarkand-day': street('scholar', '#1d6974', '#e7ac4e', [9, 14], [-19, 19, -20, 41], {
         registan: [0, -17], mosque: [17, -16], mausoleum: [-11, 25], council: [0, 40],
     }, [[0, 2, 5], [-18.6, 16.4, 2.7], [18.4, 9.6, 2.7], [-20, 9, 3.4], [-17, 26, 3], [-11.4, 30.8, 2], [-11, 36, 3.4]]),
     'senate-1825': street('frock-coat', '#406a5b', '#c9a86a', [3, 25], [-24, 27, -20, 34], {
         monument: [-11.5, -13.5], regiments: [0, 1], documents: [1, 19], room: [-18.7, 20],
-    }, [[-16, -8, 4.4], [-20.5, -8, 4.4], [-7.5, -8, 1], [6.7, -8, 1], [-7.5, 9, 1], [6.7, 9, 1], [1, 18, 1.7], [-19, 14.4, 5], [16, 12.4, 3],
-        ...[-5, -1, 3, 6.5].flatMap((z): Block[] => [[-12.5, z, 3.4], [12.5, z, 3.4], [-18, z + 3, 4], [18, z + 1, 4], [23, z + 1, 4]])], .23, .95),
+    }, SENATE, .23, .95),
+    'senate-1825-dusk': { ...street('frock-coat', '#406a5b', '#c9a86a', [3, 25], [-24, 27, -20, 34], {
+        space: [-8.2, -5.4], roofs: [23, 22.5], guns: [6.6, -4.4], drummer: [-5.8, 12.4], officers: [-7, 16.4],
+    }, [...SENATE, [9.6, -2.6, 2], [9.4, 1.6, 2], [9.6, 5.8, 2], [-9.9, 15.4, 1.5], [14.6, 21.8, 2.6]], .23, .95), model: 'witness-senate-1825' },
     // the three below are laid out in metres and stand in a scene 1.75 times as large
     'petrograd-1917': street('suit', '#5f6b52', '#c9a86a', [1, 24], [-15.5, 28, -56, 28], {
         'lenin-bread': [-12, 9], 'lenin-rail': [20.5, -4], 'lenin-press': [-13, -23], 'lenin-council': [0, -55],

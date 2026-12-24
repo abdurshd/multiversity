@@ -56,6 +56,8 @@ for(const lang of ['en','uz','ko']) {
     for(const copy of Object.values(RUSSIA_TEXT[lang])) check(copy.trim().length>0,`${lang} UI nonempty`);
     for(const skip of [true,false]) for(const {path,outcome} of paths) {
         state().loadScript(localized);state().begin();cinematic(skip);
+        check(state().beatId==='note-choice'&&state().phase==='choice','The night before ends in the first choice');allBeats.add('note-choice');
+        const first=localized.beats['note-choice'].options[skip?0:1];state().choose(first.effects,first.flags,first.next,first.id);cinematic(skip);
         check(state().beatId==='square','Intro reaches square');allBeats.add('square');
         for(const h of localized.beats.square.hotspots) {
             state().visitHotspot(h.id);state().visitHotspot(h.id);state().openHotspot(h.id);
@@ -68,12 +70,58 @@ for(const lang of ['en','uz','ko']) {
         check(negotiationOutcome(deal)===outcome,'Replay package deterministic');
         const option=localized.beats.negotiation.options.find(o=>o.id===outcome);
         check(!!option,'Outcome has graph option');state().choose(option.effects,option.flags,option.next);cinematic(skip);
+        if(outcome==='suppression') {
+            check(state().beatId==='pistol-choice','Failed talks lead to the general');
+            state().reset();continue;
+        }
         check(state().phase==='ending'&&state().ending.id===outcome,'Expected ending resolved');allBeats.add('ending');
         check(state().flags.includes(`russia:${outcome}`),'Consequences recorded');
         state().reset();check(state().phase==='loading'&&state().flags.length===0&&state().visitedHotspots.length===0,'Replay reset clean');
     }
 }
-check(allBeats.size===Object.keys(script.beats).length,'All seven beats exercised in store');
+// every road through the day after the talks fail, walked in the real store
+const endingsMet=new Map();
+function walk(picks) {
+    state().loadScript(script);state().begin();
+    const used=[];
+    for(let step=0;step<60&&state().phase!=='ending';step++) {
+        const beat=script.beats[state().beatId];allBeats.add(beat.id);
+        if(beat.kind==='cinematic') { state().advanceNarration();continue; }
+        if(beat.kind==='explore') { const exit=beat.hotspots.find(h=>h.advancesTo);check(!!exit,`${beat.id} has a way on`);state().choose(undefined,undefined,exit.advancesTo);continue; }
+        const option=beat.options[picks[used.length]??0];used.push({beat,option});
+        if(!option) return null;
+        state().choose(option.effects,option.flags,option.next,option.id);
+    }
+    check(state().phase==='ending',`${picks} comes to an end`);allBeats.add('ending');
+    const met={id:state().ending.id,used,lines:state().ending.epilogue.map(l=>l.text)};
+    endingsMet.set(met.id,met);
+    return met;
+}
+const story=(note,talks,pistol,dusk,sheet,letters)=>walk([note,talks,pistol,dusk,sheet,letters]);
+for(const note of [0,1]) {
+    check(story(note,0).id==='charter','Charter still ends the talks');check(story(note,1).id==='truce','Truce still ends the talks');
+    for(const pistol of [0,1]) {
+        check(story(note,2,pistol,1).id===(note?'morning':'long-night'),'The crowd holds only if the men were told');
+        check(story(note,2,pistol,2).id===(pistol?'mercy':'swords'),'Marching back is forgiven only if the general lives');
+        for(const sheet of [0,1,2]) for(const [letters,end] of [[0,'letters'],[1,'school'],[2,'suppression']]) {
+            const met=story(note,2,pistol,0,sheet,letters);
+            check(met.id===end,`Siberia ends in ${end}`);
+            const told=[RUSSIA_TEXT.en.named,RUSSIA_TEXT.en.silent,RUSSIA_TEXT.en.spoke];
+            check(told.every((line,i)=>met.lines.includes(line)===(i===sheet)),'The epilogue remembers what was written on the sheet');
+        }
+    }
+}
+state().reset();
+check(endingsMet.size===script.endings.length&&script.endings.length===9,'All nine endings reached');
+const choices=Object.values(script.beats).filter(b=>b.kind==='choice');
+check(choices.length===6,'Six choices');
+for(const beat of choices) check(beat.options.filter(o=>o.historical).length===1,`${beat.id} marks what really happened once`);
+for(const lang of ['en','uz','ko']) {
+    const {notes,news}=JSON.parse(fs.readFileSync(`src/locales/${lang}/experience/russian-empire.json`,'utf8')).street;
+    for(const {options} of choices) for(const {id} of options) for(const [name,copy] of [['notes',notes],['news',news]]) check(typeof copy[id]==='string'&&copy[id].trim(),`${lang} street.${name}.${id}`);
+}
+check(!/\b(hang(ed|ing|man)?|gallows|noose)\b/i.test(Object.values(script.beats).flatMap(b=>b.narration??[]).map(l=>l.text).join(' ')),'The execution is not described');
+check(allBeats.size===Object.keys(script.beats).length,`All beats exercised in store: ${allBeats.size} of ${Object.keys(script.beats).length}`);
 check(!Object.values(script.beats).some(b=>b.kind==='battle'),'No battle reskin');
 check(script.endings.every(e=>!e.linkedTimelineId),'No link to legacy instant-democracy scenario');
-console.log(`PASS: ${assertions} CPU assertions; ${paths.length} affordable packages × 3 languages × full/skip narration; ${allBeats.size} beats; 3 endings. Browser, physical touch and 3D checks NOT included.`);
+console.log(`PASS: ${assertions} CPU assertions; ${paths.length} affordable packages × 3 languages × full/skip narration; ${allBeats.size} beats; ${endingsMet.size} endings. Browser, physical touch and 3D checks NOT included.`);
