@@ -1,6 +1,6 @@
 /* What stood in a Philadelphia street in 1776: a farmer's covered wagon, a gentleman's chaise, market tables under plain
    canvas and a printer's stand. In metres, facing +z. */
-import { BoxGeometry, ConeGeometry, CylinderGeometry, PlaneGeometry, SphereGeometry, TorusGeometry, type BufferGeometry } from 'three';
+import { BoxGeometry, ConeGeometry, CylinderGeometry, LatheGeometry, PlaneGeometry, SphereGeometry, TorusGeometry, Vector2, type BufferGeometry } from 'three';
 import { join, piece, slab, type Triple } from '../../battle/machines';
 import { mulberry32 } from '../parts';
 
@@ -25,9 +25,9 @@ export function buildWagon() {
     for (const z of [-1.15, 1.2]) out.push(piece(new CylinderGeometry(.05, .05, 1.6, 8), DARK, [0, z < 0 ? .73 : .58, z], [0, 0, Math.PI / 2]), piece(new BoxGeometry(.9, .16, .16), DARK, [0, .86, z]));
     out.push(piece(new CylinderGeometry(.04, .05, 3, 8), OAK, [0, .74, 3], [Math.PI / 2 - .04, 0, 0]), piece(new CylinderGeometry(.03, .03, 1.5, 7), OAK, [0, .84, 2.35], [0, 0, Math.PI / 2]));
     // the top, stretched over hoops and drawn in at both ends
-    const cover = new PlaneGeometry(1, 1, 26, 26), p = cover.attributes.position;
+    const cover = new PlaneGeometry(1, 1, 26, 60), p = cover.attributes.position;
     for (let i = 0; i < p.count; i++) {
-        const a = (p.getX(i) + .5) * Math.PI, v = p.getY(i) * 2, hoop = .97 + .03 * Math.abs(Math.cos(v * Math.PI * 2.5)), r = (.62 + .03 * v * v) * hoop;
+        const a = (p.getX(i) + .5) * Math.PI, v = p.getY(i) * 2, hoop = .925 + .075 * Math.abs(Math.cos(v * Math.PI * 2.5)) ** .5 + .006 * Math.sin(a * 9 + v * 21), r = (.62 + .03 * v * v) * hoop;
         p.setXYZ(i, Math.cos(a) * r, 1.5 + Math.sin(a) * (1.02 + v * v * .16) * hoop, v * 2.2 + Math.sign(v) * Math.max(0, Math.abs(v) - .7) * Math.sin(a) * .7);
     }
     cover.computeVertexNormals();
@@ -50,8 +50,11 @@ export function buildChaise() {
     return join(out);
 }
 
-const barrel = (at: Triple, k = 1): BufferGeometry[] => [piece(new CylinderGeometry(.24, .24, .44, 14), '#86633f', [at[0], at[1] + .22 * k, at[2]], undefined, [k, k, k]), piece(new SphereGeometry(.29, 14, 9), '#8f6c46', [at[0], at[1] + .22 * k + .1, at[2]], undefined, [k, 1.05 * k, k]),
-    ...[.06, .2, .38].map(y => piece(new CylinderGeometry(.285, .285, .03, 14), IRON, [at[0], at[1] + y * k + .06, at[2]], undefined, [k, k, k])), piece(new CylinderGeometry(.23, .23, .03, 14), '#a07e55', [at[0], at[1] + .42 * k, at[2]], undefined, [k, k, k])];
+const barrel = (at: Triple, k = 1): BufferGeometry[] => {
+    const size: Triple = [k, k, k], spot = (y: number): Triple => [at[0], at[1] + y * k, at[2]];
+    return [piece(new LatheGeometry([[.215, 0], [.26, .12], [.285, .3], [.26, .48], [.215, .6]].map(([r, h]) => new Vector2(r, h)), 18), '#86633f', at, undefined, size), piece(new CylinderGeometry(.21, .21, .02, 18), '#a07e55', spot(.58), undefined, size),
+        ...[[.04, .238], [.16, .272], [.44, .272], [.56, .238]].map(([y, r]) => piece(new CylinderGeometry(r, r, .035, 18, 1, true), IRON, spot(y), undefined, size))];
+};
 
 /** A market table under a canvas fly. `papers` makes it the printer's. */
 export function buildStall(papers: boolean, seed: number) {

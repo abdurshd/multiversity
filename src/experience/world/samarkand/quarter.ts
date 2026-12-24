@@ -1,9 +1,9 @@
 /* The great square of Samarkand in 1404: market halls round it, the Friday mosque still in scaffolding, the tomb of the
    emir's grandson, and the mud-brick town behind. */
-import { ConeGeometry, CylinderGeometry, ExtrudeGeometry, PlaneGeometry, Shape, Vector2 } from 'three';
+import { CylinderGeometry, ExtrudeGeometry, PlaneGeometry, Shape, Vector2 } from 'three';
 import { mulberry32 } from '../parts';
 import { BAYS, GATE, MOSQUE, TOMB } from './layout';
-import { awning, hungCarpet, pileOfCarpets, shop } from './shops';
+import { awning, basket, hungCarpet, JAR, pileOfCarpets, sack, shop, turned } from './shops';
 import { HUE, minaret, pishtaq, ribbedDome, site, type Front, type Site } from './site';
 
 const ALCOVE = { open: 4, spring: 5 };
@@ -34,9 +34,9 @@ function mosque(s: Site) {
         ribbedDome(up, [k * 21, 12.5, -24], 6, { ribs: 28 });
     }
     // prayer hall
-    up.box('brick', [27, 24, 24], [0, 12, -44], HUE.brick);
-    for (const k of [-1, 1]) for (let i = 0; i < 4; i++) up.box('band', [.12, 1.2, 24], [k * 13.55, 21.5, -44], '#ffffff', undefined, 2.4, 1.2);
-    ribbedDome(up, [0, 24, -44], 11.6, { drum: .72, ribs: 44, rise: 1.16 });
+    up.box('brick', [27, 28, 24], [0, 14, -40], HUE.brick);
+    for (const k of [-1, 1]) for (let i = 0; i < 4; i++) up.box('band', [.12, 1.2, 24], [k * 13.55, 25.5, -40], '#ffffff', undefined, 2.4, 1.2);
+    ribbedDome(up, [0, 28, -40], 11.6, { drum: .8, ribs: 44, rise: 1.16 });
     scaffold(up, 13.6, 1);
     // brick, lime and timber waiting for the masons
     const rand = mulberry32(95);
@@ -150,8 +150,15 @@ function square(s: Site) {
         for (const k of [-1, 1]) g.put('cloth', new CylinderGeometry(.2, .2, 1.8, 12), '#8f3a2c', [k * 1.4, .8, 0], [Math.PI / 2, 0, 0], undefined, .6);
         g.drum('plain', .5, .46, .06, [0, .7, 0], HUE.brass, 20); g.put('glaze', new CylinderGeometry(.09, .16, .3, 12), '#2c4f86', [.05, .87, 0]); for (let i = 0; i < 4; i++) g.drum('glaze', .05, .09, .07, [Math.cos(i * 1.6) * .33, .76, Math.sin(i * 1.6) * .33], '#e4dfcf', 10);
     }
-    // water jars round the basin
-    for (let i = 0; i < 7; i++) { const a = -1.1 + i * .37; f.put('plain', new CylinderGeometry(.16, .24, .6, 12), i % 2 ? HUE.clay : '#8f5335', [Math.sin(a) * 4.4, .3, 2 + Math.cos(a) * 4.4]); f.put('plain', new ConeGeometry(.24, .2, 12), i % 2 ? HUE.clay : '#8f5335', [Math.sin(a) * 4.4, .68, 2 + Math.cos(a) * 4.4]); }
+    // water jars left at the basin
+    for (const [x, z, k, lean] of [[-3.9, 4.6, 1.5, 0], [-4.7, 4.1, 1.25, 0], [-4.4, 5.2, 1.1, .12], [4.4, .1, 1.45, 0], [4.9, -.8, 1.2, 0], [3.2, 5.3, 1.35, 0]]) f.put('plain', turned(JAR, 20), k > 1.3 ? HUE.clay : '#8f5335', [x, .05, z], [lean, 0, lean], [k, k, k]);
+    // sellers who have only a cloth on the ground
+    for (const [x, z, turn, colour] of [[-9.6, 18.6, .5, '#6d3247'], [10.4, 20.6, -.5, '#37507a'], [-10.8, 23.4, .3, '#8f3a2c'], [10.6, -4.6, -.9, '#2d5a63']] as const) {
+        const g = s.front([x, .05, z], turn);
+        g.box('cloth', [3.1, .05, 2.1], [0, .04, 0], colour, undefined, .8);
+        for (let i = 0; i < 5; i++) { if (rand() > .45) sack(g, -1.15 + i * .56, .06, -.55, ['#b4471f', '#d29a28', '#ddc48c', '#5c3a24', '#c8742a'][i], rand); else basket(g, -1.15 + i * .56, .06, -.55, ['#a4302a', '#c9882f', '#9fa04a'][i % 3], rand, .1); }
+        for (let i = 0; i < 6; i++) g.put('glaze', turned([[0, 0], [.1, 0], [.12, .05], [.25, .15], [.32, .26], [.3, .26], [.2, .13], [0, .08]], 14), ['#2a8f98', '#e4dfcf', '#2c4f86'][i % 3], [-1.1 + i * .44, .07, .45 + (i % 2) * .3], undefined, [.6, .6, .6]);
+    }
 }
 
 export function buildQuarter() {

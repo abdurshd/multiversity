@@ -936,10 +936,10 @@ function TimurWorld({ environment, visiting, fine }: { environment: TimurEnviron
 
 /** Mulberry and plane trees shade the edge of the square; poplars stand behind the roofs. */
 const gardenTrees: Planted[] = [...[[-21, -15], [21, -10], [-20.5, -3], [20.5, 3]].map(([x, z], i): Planted => ({ at: [x, .4, z], tall: 8.5 + i % 2, species: i % 2 ? 'oak' : 'linden' })),
-    ...[[-41, -20], [-42, 10], [42, 14], [41, 27], [-20, -44], [6, -45], [-37, -40], [26, 62], [-27, 74], [27, 82], [-60, 14], [62, -6]].map(([x, z], i): Planted => ({ at: [x, 0, z], tall: 14 + i % 4 * 1.6, species: 'poplar' }))];
+    ...[[-41, -20], [-42, 10], [42, 14], [41, 27], [-20, -44], [6, -45], [-37, -40], [36, 60], [-18, 82], [27, 82], [-60, 14], [62, -6]].map(([x, z], i): Planted => ({ at: [x, 0, z], tall: 14 + i % 4 * 1.6, species: 'poplar' }))];
 
 function Samarkand({ dusk, id }: { dusk: boolean; id: string }) {
-    const paving = useMemo(() => pavingTexture([13, 13]), []);
+    const paving = useMemo(() => pavingTexture([24, 24]), []);
     const court = ['explore-city', 'council-choice', 'consolidate-cinematic', 'heir-choice', 'khan-crisis', 'khan-crisis-pir', 'khan-crisis-council', 'succession-golden',
         'unified-succession'].includes(id);
     const aftermath = id === 'succession-collapse' || (id === 'street' && dusk);
@@ -955,9 +955,9 @@ function Samarkand({ dusk, id }: { dusk: boolean; id: string }) {
         <Wood trees={gardenTrees} />
         <Trees count={40} innerRadius={91} outerRadius={95} />
         <CityWalls radius={117} />
-        <Banner position={[-14, 0, 12]} color="#8c344b" />
-        <Banner position={[14, 0, 12]} color="#b78851" />
-        <Tents position={[-18, 0, 57]} count={5} color="#ac9072" />
+        <Banner position={[-6.4, 0, -25.6]} color="#8c344b" height={8} />
+        <Banner position={[6.4, 0, -25.6]} color="#2f5f78" height={8} />
+        <Tents position={[26, 0, 62]} count={3} color="#ac9072" />
         {court && <TimurCourt position={[0, 0.07, 47]} />}
         {aftermath && <AbandonedRoad position={[1, 0, 15]} />}
         <Particles count={dusk ? 70 : 105} color={dusk ? '#e1cba4' : '#edcf94'} size={0.16} />

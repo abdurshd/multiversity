@@ -19,7 +19,7 @@ const HUTS = [() => buildHut(true, 11), () => buildHut(false, 24), () => buildHu
 function Huts() {
     const meshes = useMemo(() => {
         const paint = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 });
-        const fire = new THREE.MeshBasicMaterial({ color: '#ff9a45', side: THREE.DoubleSide });
+        const fire = new THREE.MeshBasicMaterial({ color: '#a8501a', side: THREE.DoubleSide });
         const spot = new THREE.Object3D();
         spot.scale.setScalar(METRE);
         return HUTS.flatMap((build, kind) => {
@@ -77,14 +77,14 @@ export function Breath({ from }: { from: { at: Vec3; facing: number }[] }) {
                 positions[n * 3] = at[0] + Math.sin(facing) * (.32 + out) + t * .5;
                 positions[n * 3 + 1] = at[1] + t * .55 - .05;
                 positions[n * 3 + 2] = at[2] + Math.cos(facing) * (.32 + out);
-                colours[n * 4 + 3] = t <= 0 || t > 1 ? 0 : Math.sin(Math.min(1, t * 3) * Math.PI / 2) * (1 - t) * .34;
+                colours[n * 4 + 3] = t <= 0 || t > 1 ? 0 : Math.sin(Math.min(1, t * 3) * Math.PI / 2) * (1 - t) * .15;
             }
         });
         mesh.geometry.attributes.position.needsUpdate = mesh.geometry.attributes.color.needsUpdate = true;
     });
     return <points ref={ref} frustumCulled={false}>
         <bufferGeometry><bufferAttribute attach="attributes-position" args={[positions, 3]} /><bufferAttribute attach="attributes-color" args={[colours, 4]} /></bufferGeometry>
-        <pointsMaterial map={softSprite()} color="#eef4f8" vertexColors transparent size={.95} depthWrite={false} />
+        <pointsMaterial map={softSprite()} color="#eef4f8" vertexColors transparent size={.8} depthWrite={false} />
     </points>;
 }
 
