@@ -26,9 +26,9 @@ const glow = () => join([-.7, .75].flatMap(x => [0, 1, 2].map(i => { const a = i
 export function DirectorySalon({ children }: { children?: ReactNode }) {
     const look = useMemo<RoomLook>(() => ({ wall: '#8fa39a', ceiling: '#efe8d8', trim: '#e9dfc6', floor: herringbone('#8a6242'), polish: .36, panels: 'full', dado: '#b9c2ae' }), []);
     const people = useMemo<Member[]>(() => [
-        ...SEATS.map(({ at, turn = 0 }, i): Member => ({ kind: i % 2 ? 'colonial-man' : 'colonial-man-2', position: [at[0], .2, at[2] + (i === 1 ? -1.6 : .15)], facing: turn, clip: (['sit', 'argue', 'sit', 'sit', 'sit'] as const)[i], phase: i * 1.9, tint: ['#a5302b', '#992e2a', '#b0382f', '#9d2f2b', '#a83730'][i] })),
+        ...SEATS.map(({ at, turn = 0 }, i): Member => ({ kind: 'colonial-man', position: [at[0], .2, at[2] + (i === 1 ? -1.6 : .15)], facing: turn, clip: (['sit', 'argue', 'sit', 'sit', 'sit'] as const)[i], phase: i * 1.9, tint: ['#a5302b', '#992e2a', '#b0382f', '#9d2f2b', '#a83730'][i] })),
         { kind: 'colonial-man', position: [-6.6, .2, .4], facing: 2.6, clip: 'present', phase: 2, tint: '#57504a' }, { kind: 'colonial-man-2', position: [-8.1, .2, 1.3], facing: 2.4, clip: 'listen', phase: 5, tint: '#3f4a5c' },
-        { kind: 'grenadier', position: [-3.6, .2, -10.6], facing: .1, clip: 'wait', phase: 1 }, { kind: 'grenadier', position: [8.9, .2, -10.4], facing: -.3, clip: 'look', phase: 4 },
+        { kind: 'grenadier', tint: '#2f4274', position: [-3.6, .2, -10.6], facing: .1, clip: 'wait', phase: 1 }, { kind: 'grenadier', tint: '#2f4274', position: [8.9, .2, -10.4], facing: -.3, clip: 'look', phase: 4 },
     ], []);
     return <>
         <Room width={24} depth={23} height={14.4} look={look} left={WINDOWS} />

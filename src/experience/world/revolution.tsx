@@ -39,7 +39,7 @@ function useFrenchScene() {
 /** A named figure in a hall is as tall as the people round it. */
 const INDOORS = CHAMBER_METRE / 1.83;
 
-function Actor({ id, at, facing = 0, pose = 'idle', scale = 1.21, outfit }: {
+function Actor({ id, at, facing = 0, pose = 'idle', scale = 1, outfit }: {
     id: string; at: Vec3; facing?: number; pose?: CastPlacement['pose']; scale?: number; outfit?: CharacterDef['outfit'];
 }) {
     const character = useExperience((s) => s.script?.characters?.[id]);
@@ -55,7 +55,7 @@ export function ParisBastille({visiting=false}:{visiting?:boolean}) {
         <>
             <BastilleDistrict beat={beat} />
             {(beat === 'bastille-choice' || beat === 'explore-paris') && (
-                <Actor id="danton" at={beat === 'bastille-choice' ? [-1.8, 0.08, -18.5] : [-3.2, 0.08, -8]} facing={0.32} pose="command" scale={1.36} />
+                <Actor id="danton" at={beat === 'bastille-choice' ? [-1.8, 0.08, -18.5] : [-3.2, 0.08, -8]} facing={0.32} pose="command" />
             )}
             {beat === 'intro' && <Air at={[-7, 1, -21]} area={[43, 19]} color="#d8c5a7" density={13} opacity={0.18} />}
             {beat === 'bastille-massacre' && <Air at={[1, 0.4, -22]} area={[35, 29]} color="#978675" density={20} opacity={0.26} />}
@@ -93,15 +93,15 @@ export function ParisTerror() {
         case 'kings-trial':
             return (
                 <Convention bar>
-                    <Actor id="louis" at={[0, 0.08, 0.1]} facing={-0.3} pose="think" outfit="statesman" scale={INDOORS} />
-                    <Actor id="robespierre" at={[-2.1, 0.08, -8.2]} facing={0.25} pose="command" scale={INDOORS} />
-                    <Actor id="danton" at={[4.7, 0.08, -4.6]} facing={-0.75} scale={INDOORS} />
+                    <Actor id="louis" at={[0.0, 0.07, 0.08]} facing={-0.3} pose="think" outfit="statesman" scale={INDOORS} />
+                    <Actor id="robespierre" at={[-1.72, 0.07, -6.71]} facing={0.25} pose="command" scale={INDOORS} />
+                    <Actor id="danton" at={[3.85, 0.07, -3.76]} facing={-0.75} scale={INDOORS} />
                 </Convention>
             );
         case 'thermidor-cinematic':
             return index === 0 ? (
                 <Convention uproar>
-                    <Actor id="robespierre" at={[0, 0.08, -4.5]} facing={0.3} pose="think" scale={INDOORS} />
+                    <Actor id="robespierre" at={[0.0, 0.07, -3.68]} facing={0.3} pose="think" scale={INDOORS} />
                 </Convention>
             ) : (
                 <DirectorySalon>
@@ -111,7 +111,7 @@ export function ParisTerror() {
         case 'brumaire-choice':
             return (
                 <Orangery>
-                    <Actor id="napoleon" at={[-0.3, 0.08, 0.2]} facing={0.3} pose="command" scale={INDOORS} />
+                    <Actor id="napoleon" at={[-0.25, 0.07, 0.16]} facing={0.3} pose="command" scale={INDOORS} />
                 </Orangery>
             );
         case 'directory-cinematic':
@@ -124,14 +124,14 @@ export function ParisTerror() {
             return (
                 <>
                     <Concorde state="clemency" />
-                    <Actor id="danton" at={[0.05, 0.07, -3.15]} facing={-0.12} pose="command" scale={1.39} />
+                    <Actor id="danton" at={[0.05, 0.07, -3.15]} facing={-0.12} pose="command" />
                 </>
             );
         case 'terror-intro':
             return (
                 <>
                     <Concorde state="terror" />
-                    <Actor id="robespierre" at={[-1.9, 0.08, -1.9]} facing={0.24} pose={index === 2 ? 'command' : 'idle'} scale={1.43} />
+                    <Actor id="robespierre" at={[-1.9, 0.08, -1.9]} facing={0.24} pose={index === 2 ? 'command' : 'idle'} />
                 </>
             );
         case 'terror-choice':
@@ -178,7 +178,7 @@ function FailedCoup({ departure }: { departure: boolean }) {
         <>
             <Orangery calm={departure} />
             <group ref={actor} key={String(departure)}>
-                <Actor id="napoleon" at={[0, 0.07, departure ? -1.1 : 0.5]} facing={departure ? Math.PI - 0.32 : 0.47} pose={departure ? 'idle' : 'think'} scale={INDOORS} />
+                <Actor id="napoleon" at={[0, 0.07, departure ? -1 : 0.4]} facing={departure ? Math.PI - 0.32 : 0.47} pose={departure ? 'idle' : 'think'} scale={INDOORS} />
             </group>
         </>
     );
@@ -232,10 +232,10 @@ function Seine({ occupied = false, restoration = false }: { occupied?: boolean; 
                 ...crowd(6, 0, 15, 84, 8, 7, -1.25),
                 ...crowd(-4.8, -4.2, 5, 40, 4.9, 1.7, 0.1, '#34465d'),
             ]} />
-            {!occupied && !restoration && <Actor id="louis" at={[0, 0.07, -1.1]} facing={0.09} pose="command" scale={1.52} />}
+            {!occupied && !restoration && <Actor id="louis" at={[0, 0.07, -1.1]} facing={0.09} pose="command" />}
             {restoration && (
                 <People people={[
-                    { at: [0, 0.07, -1.1], angle: 0.09, coat: '#506387', hat: 'bonnet', scale: 1.29 },
+                    { at: [0, 0.07, -1.1], angle: 0.09, coat: '#506387', hat: 'bicorne', scale: 1.08 },
                     { at: [-1.8, 0.08, -2.43], angle: 0.25, coat: '#9a824d', gesture: 'guard' },
                     { at: [1.8, 0.08, -2.44], angle: -0.18, coat: '#9a824d', gesture: 'guard' },
                 ]} />
@@ -277,7 +277,7 @@ export function MarengoField() {
             <>
                 <Hall style="cathedral" />
                 <CoronationRegalia />
-                <Actor id="napoleon" at={[0, 1.0, -14.5]} facing={0.07} pose="command" scale={1.55} />
+                <Actor id="napoleon" at={[0, 1.0, -14.5]} facing={0.07} pose="command" scale={1.1} />
             </>
         );
     }

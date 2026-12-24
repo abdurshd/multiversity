@@ -9,8 +9,8 @@ import { statue } from '../europe/ornament';
 import { mason, type Built } from '../mason';
 import { mulberry32 } from '../parts';
 
-/** Two units and a bit to the metre, so that everyone in a room is drawn to one scale. */
-export const CHAMBER_METRE = 2.2;
+/** Units to the metre in the halls: the size of the witness, so that everyone in a room is drawn to one scale. */
+export const CHAMBER_METRE = 1.8;
 
 const box = (w: number, h: number, d: number, colour: string, at: Triple, turn?: Triple) => piece(new BoxGeometry(w, h, d), colour, at, turn);
 const lathe = (points: [number, number][], sides = 14) => new LatheGeometry(points.map(([r, y]) => new Vector2(r, y)), sides);

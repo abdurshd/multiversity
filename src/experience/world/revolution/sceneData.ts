@@ -27,7 +27,7 @@ export function crowd(x: number, z: number, count: number, seed: number, width: 
     return Array.from({ length: count }, (_, i) => ({
         at: [x + (random() - 0.5) * width, 0.08, z + (random() - 0.5) * depth],
         angle: angle + (random() - 0.5) * 1.05,
-        scale: 0.91 + random() * 0.31,
+        scale: 0.94 + random() * 0.13,
         coat: uniform ?? ['#59453e', '#74664f', '#554e64', '#685640', '#55604a', '#843f35'][i % 6],
         hat: uniform ? 'bicorne' : i % 3 === 0 ? 'bonnet' : i % 3 === 1 ? 'cap' : 'bicorne',
         gesture: uniform ? 'guard' : i % 6 === 0 ? 'raise' : undefined,

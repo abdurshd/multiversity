@@ -216,9 +216,8 @@ export function Standard({ at, colors, height = 8, turned = 0, royal = false }: 
 }
 
 
-/** Units to the metre for everyone out of doors, and the matching size of a named figure. */
-export const TOWN_METRE = 1.55;
-export const TOWN_FIGURE = TOWN_METRE / 1.83;
+/** Units to the metre for everyone out of doors: close to the named figures, so that nobody is a giant. */
+const TOWN_METRE = 1.72;
 
 export function People({ people, walking = false }: { people: Person[]; walking?: boolean }) {
     const members = people.map(({ at, angle, coat, scale = 1, hat = 'bicorne', gesture }, i): Member => {
