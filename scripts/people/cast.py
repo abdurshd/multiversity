@@ -95,7 +95,7 @@ HEROES = {
                       materials=dict(cloth='#1f2026', hat='#151517', hat2='#26262b', linen='#1a1b20')),
     'roosevelt': dict(avatar='Male_Adult_03', glasses='pince-nez', cravat='bow', **suit('#2b3040'), materials=dict(linen='#23242a')),
     'eisenhower': dict(avatar='Pilot_Male_02', garment='tunic', cap=.055, hat='peaked-cap', **uniform('#5a5638', '#7a6e52'), materials=dict(cloth='#5a5638', hat='#6b6a48', hat2='#4d482f')),
-    'montgomery': dict(avatar='Police_Male_01', cap=.05, hat='beret', beard=dict(style='moustache', color='#7a6a54'), **uniform('#9c8a62', '#8e7c56'), materials=dict(hat='#17171a')),
+    'montgomery': dict(avatar='Pilot_Male_02', garment='tunic', belt=True, cap=.055, hat='beret', beard=dict(style='moustache', color='#8a7a64'), **uniform('#9c8a62', '#8e7c56'), materials=dict(cloth='#a18d63', hat='#17171a')),
     'rommel': dict(avatar='Pilot_Male_01', cap=.055, hat='peaked-cap', garment='tunic', stand=True, boots='#1b1815', **uniform('#8a7f5c', '#8a7e5a'), materials=dict(cloth='#8a7f5c', hat='#8a8466', hat2='#4a4636', trim='#4c5040')),
     # ── Korea ──
     'rhee': dict(avatar='Business_Male_02', hat='homburg', hair=dict(), **suit('#2a2c30'), materials=dict(hat='#2a2a2e', hat2='#1b1b1e', hair='#cfcac1')),

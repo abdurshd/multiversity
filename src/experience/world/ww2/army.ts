@@ -143,8 +143,8 @@ export function buildBurntTank(helmet: Helmet) {
     const v = new Vector3(), tint = new Color(), soot = new Color('#1c1815'), rust = new Color('#7b4a2c');
     for (let i = 0; i < p.count; i++) {
         v.fromBufferAttribute(p, i);
-        const burnt = .45 + .35 * Math.sin(v.x * 3.1 + v.z * 2.2) + (v.y > 1.2 ? .25 : 0);
-        tint.fromBufferAttribute(c, i).lerp(rust, .45).lerp(soot, Math.min(.92, Math.max(.12, burnt)));
+        const burnt = .42 + .34 * Math.sin(v.x * 3.1 + v.z * 2.2 + v.y * 2) + .16 * Math.sin(v.x * 9.7 - v.z * 7.3) + (v.y > 1.2 ? .22 : 0);
+        tint.fromBufferAttribute(c, i).lerp(rust, .22 + .2 * Math.sin(v.z * 5.1 + v.y * 6)).lerp(soot, Math.min(.92, Math.max(.12, burnt)));
         c.setXYZ(i, tint.r, tint.g, tint.b);
         if (v.y > base - .012 && !(v.z < -1.05 && v.y < 1.68)) {
             v.y -= base; v.applyAxisAngle(new Vector3(0, 1, 0), .7).applyAxisAngle(new Vector3(0, 0, 1), -.26).applyAxisAngle(new Vector3(1, 0, 0), .1);
@@ -217,10 +217,10 @@ export function buildNet(tones: [string, string, string]) {
     const at = (i: number, k: number): Triple => { const x = -wide + i * .5, z = -deep + k * .5; return [x, height(x, z), z]; };
     for (let i = 0; i <= 16; i++) for (let k = 0; k <= 12; k++) { if (i < 16) out.push(line(at(i, k), at(i + 1, k), .008, '#6f6549')); if (k < 12) out.push(line(at(i, k), at(i, k + 1), .008, '#6f6549')); }
     const spots: number[] = [], paint: number[] = [], tint = new Color();
-    for (let n = 0; n < 1500; n++) {
+    for (let n = 0; n < 3400; n++) {
         const x = (random() - .5) * wide * 2, z = (random() - .5) * deep * 2;
         if (random() < .28 + .3 * Math.sin(x * 1.7 + z * 2.2)) continue;
-        const y = height(x, z), a = random() * 6.3, l = .09 + random() * .13, w = .03 + random() * .05, c = Math.cos(a), s = Math.sin(a), up = (random() - .5) * .12;
+        const y = height(x, z), a = random() * 6.3, l = .045 + random() * .085, w = .014 + random() * .026, c = Math.cos(a), s = Math.sin(a), up = (random() - .5) * .12;
         const q: Triple[] = [[x - c * l - s * w, y - up, z - s * l + c * w], [x - c * l + s * w, y - up, z - s * l - c * w], [x + c * l + s * w, y + up - .04, z + s * l - c * w], [x + c * l - s * w, y + up - .04, z + s * l + c * w]];
         for (const v of [0, 1, 2, 0, 2, 3]) spots.push(...q[v]);
         tint.set(tones[Math.floor(random() * 3)]).multiplyScalar(.85 + random() * .3);

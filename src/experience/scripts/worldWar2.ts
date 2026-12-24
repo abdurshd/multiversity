@@ -890,7 +890,7 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'el-alamein',
             next: 'southwick-intro',
             shots: [
-                { path: [[34, 9, 26], [22, 13, 20]], lookPath: [[4, 4, -20], [-8, 5, -30]], duration: 9, fov: 50 },
+                { path: [[33, 13.5, 33], [20, 15.5, 27]], lookPath: [[2, 3, -16], [-9, 4, -26]], duration: 9, fov: 48 },
                 { path: [[8.6, 5.4, 85], [6.4, 5, 82]], lookPath: [[-1.6, 4.5, 70]], duration: 8, fov: 46 },
             ],
             narration: [
