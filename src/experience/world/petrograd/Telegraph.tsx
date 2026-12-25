@@ -80,11 +80,11 @@ function buildClock() {
 const receivers = ROWS.flatMap(z => PLACES.map(x => ({ at: [x, .785, z + .08] as Vec3, turn: 0 })));
 const SEATS: Place[] = ROWS.flatMap(z => PLACES.map((x): Place => ({ at: [x, 0, z + .82], turn: Math.PI })));
 const CLERKS: Member[] = ROWS.flatMap((z, r) => PLACES.map((x, i): Member | null => r === 0 && i === 1 || r === 1 && i === 2 ? null : ({
-    kind: ['blouse-woman', 'suit-man', 'cloche-woman', 'cap-man'][(i + r) % 4], position: [x, 0, z + .78], facing: Math.PI, clip: (['desk', 'sit', 'desk'] as const)[(i + r) % 3], phase: i * 1.7 + r, tint: ['#6d6a62', '#4d5560', '#7a6455', '#575049'][(i * 2 + r) % 4],
+    kind: ['blouse-woman', 'suit-man', 'victorian-woman-3', 'cap-man'][(i + r) % 4], position: [x, 0, z + .78], facing: Math.PI, clip: (['desk', 'sit', 'desk'] as const)[(i + r) % 3], phase: i * 1.7 + r, tint: ['#6d6a62', '#4d5560', '#7a6455', '#575049'][(i * 2 + r) % 4],
 }))).filter(m => m !== null);
 /** Men of the Keksholm regiment at the doors and the switchboard; the clerks who have stopped working stand together. */
 const GUARD: Member[] = [[-7.6, 1.6, 1.9, 'breathe'], [7.7, .2, -1.7, 'breathe'], [-3.4, -9.3, .5, 'look'], [3.5, -9.2, -.4, 'wait'], [-7.8, -6, 1.5, 'wait']].map(([x, z, facing, clip], i) => ({ kind: i === 3 ? 'sailor' : 'greatcoat-1917', position: [x as number, 0, z as number], facing: facing as number, clip: clip as Member['clip'], phase: i * 2.1, tint: '#6d6656' }));
-const STRIKE: Member[] = [[6.3, 2.3, -2.4, 'argue', 'suit-man'], [7.1, 2.9, -2.1, 'listen', 'blouse-woman'], [5.7, 3.2, -2.7, 'talk2', 'victorian-elder'], [6.6, 3.7, -2.5, 'wait', 'cloche-woman']].map(([x, z, facing, clip, kind], i) => ({ kind: kind as string, position: [x as number, 0, z as number], facing: facing as number, clip: clip as Member['clip'], phase: i * 1.3, tint: ['#4d5560', '#7a6455', '#575049', '#6d6a62'][i] }));
+const STRIKE: Member[] = [[6.3, 2.3, -2.4, 'argue', 'suit-man'], [7.1, 2.9, -2.1, 'listen', 'blouse-woman'], [5.7, 3.2, -2.7, 'talk2', 'victorian-elder'], [6.6, 3.7, -2.5, 'wait', 'victorian-woman-3']].map(([x, z, facing, clip, kind], i) => ({ kind: kind as string, position: [x as number, 0, z as number], facing: facing as number, clip: clip as Member['clip'], phase: i * 1.3, tint: ['#4d5560', '#7a6455', '#575049', '#6d6a62'][i] }));
 const RAIL: Member[] = [[1.3, .5, -2.5, 'argue', 'cap-worker'], [2.2, .1, -2.1, 'wait', 'worker'], [.3, .9, 1.9, 'listen', 'coat-man']].map(([x, z, facing, clip, kind], i) => ({ kind: kind as string, position: [x as number, 0, z as number], facing: facing as number, clip: clip as Member['clip'], phase: i * 1.6, tint: ['#4a4b4c', '#5a4a3c', '#57503f'][i] }));
 
 /** The man from the committee who has come with you. */

@@ -42,7 +42,7 @@ function PlaceSign({ spot, look, near, clue }: { spot: Hotspot; look: Look; near
     const { t } = useTranslation('components-experience');
     const visited = useExperience(s => s.visitedHotspots.includes(spot.id));
     const el = useSign(look);
-    const name = near && spot.speaker ? t('walk.talk_to', { name: nameOf(spot.label) }) : spot.label;
+    const name = near && spot.speaker && !spot.deed ? t('walk.talk_to', { name: nameOf(spot.label) }) : spot.label;
     return <button ref={el} type="button" className="mv-mark" data-kind={spot.advancesTo ? 'goal' : 'look'} data-near={near} data-visited={visited} data-clue={clue}
         aria-label={name} onClick={() => {
             if (!near) { walkTo(spot.position[0], spot.position[2], spot.id); return; }

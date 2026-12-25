@@ -67,8 +67,8 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -9dvh 0 -4dvh;
-  background: linear-gradient(transparent, #03090c85 55%, #03090cb8);
+  inset: -11dvh 0 -4dvh;
+  background: linear-gradient(transparent, #03090c9e 46%, #03090ccc);
   pointer-events: none;
 }
 .stage .mv-experience button.mv-subtitle {
@@ -86,7 +86,7 @@
 .stage .mv-experience button.mv-subtitle .mv-narration {
   font: normal clamp(17px, 1.5vw, 25px)/1.4 var(--display);
   color: #fff8e8;
-  text-shadow: 0 1px 2px #000d, 0 0 16px #000b;
+  text-shadow: 0 1px 2px #000e, 0 0 5px #0009, 0 0 18px #000c;
   text-wrap: balance;
 }
 .stage .mv-experience button.mv-subtitle .mv-kicker { text-shadow: 0 1px 3px #000d; }
@@ -485,7 +485,7 @@
 /* what people say in passing, over their heads */
 .stage .mv-experience .mv-murmur {
   max-width: 17rem;
-  translate: 0 calc(-50% - 20px);
+  translate: 0 calc(-50% - 20px - var(--lift, 0px));
   padding: 0;
   border-radius: 0;
   background: none;

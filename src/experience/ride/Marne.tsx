@@ -127,7 +127,7 @@ function Column() {
 // ─── Those on foot ─────────────────────────────────────────────────────────
 const RANKS = 9, BLUE = ['#5a6f98', '#53678e', '#62779f'];
 const FOOT: Member[] = MARCHERS.flatMap((_, g) => Array.from({ length: RANKS * 2 }, (_, i): Member => ({ kind: 'soldier-1914', position: [0, 0, 0], clip: 'march', phase: (i % 2) * .1 + g, tint: BLUE[(i * 7 + g) % 3] })));
-const FAMILY: Member[] = [{ kind: 'draught', position: [0, 0, 0], clip: 'walk', size: 1 }, { kind: 'elder-coat', position: [0, 0, 0], clip: 'walk', tint: '#4d4a45' }, { kind: 'coat-woman', position: [0, 0, 0], clip: 'walk', phase: .7, tint: '#5f4a4d' }, { kind: 'girl', position: [0, 0, 0], clip: 'walk', phase: .3, size: .72 }];
+const FAMILY: Member[] = [{ kind: 'draught', position: [0, 0, 0], clip: 'walk', size: 1 }, { kind: 'elder-coat', position: [0, 0, 0], clip: 'walk', tint: '#4d4a45' }, { kind: 'victorian-woman-2', position: [0, 0, 0], clip: 'walk', phase: .7, tint: '#5f4a4d' }, { kind: 'girl', position: [0, 0, 0], clip: 'walk', phase: .3, size: .72 }];
 /** Where each of them walks beside the cart: aside and ahead of its middle. */
 const PLACES = [[0, 3.1], [1.15, 2.2], [1.25, -1.2], [1.2, -2.3]];
 const WAGONS: Member[] = [...CARTS, null].flatMap((_, c) => FAMILY.map((m): Member => ({ ...m, phase: (m.phase ?? 0) + c * .4 })));

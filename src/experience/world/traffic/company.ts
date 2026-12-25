@@ -75,7 +75,7 @@ export const COMPANY: Partial<Record<EnvironmentId, Pastime[]>> = {
         { does: 'smoke', kind: 'winter-man-2', tint: '#3c4048', at: [4.6, -6.4], facing: -.5 },
         { does: 'couple', kinds: ['winter-woman', 'winter-man'], tints: ['#5d6a78', '#4b4238'], path: [[3, 3], [9, 8], [6, 16], [-2, 15], [-6, 8]] },
     ],
-    'barricade-1991': [{ does: 'embers', at: [-1.6, 3.4], kinds: ['cap-worker', 'coat-man', 'worker', 'coat-woman'], tints: ['#4b5058', '#4b4238', '#5a5a48', '#6a3b3a'] }, { does: 'smoke', kind: 'coat-man', tint: '#54504a', at: [5.6, 4], facing: -1.1 }],
+    'barricade-1991': [{ does: 'embers', at: [-1.6, 3.4], kinds: ['modern-man-9', 'modern-man-6', 'modern-man-2', 'modern-woman-6'], tints: ['#4b5058', '#6b5a48', '#5a5a48', '#7a4a48'] }, { does: 'smoke', kind: 'modern-man-7', tint: '#54504a', at: [5.6, 4], facing: -1.1 }],
     'southwick-1944': [{ does: 'smoke', kind: 'm1', tint: '#6f7054', at: [4.4, 14], facing: -.9 }],
     'covid-city': [{ does: 'phone', kind: 'modern-man-1', at: [7, 13], facing: -.6 }, { does: 'dog', path: [[-6, 14], [-10, 6, 4, 'sniff'], [-4, 1, 5, 'sniff'], [-1, 8, 3, 'sniff']], size: .76 }],
     'ai-city': [

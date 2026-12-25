@@ -152,7 +152,7 @@ function Watchers() {
         const random = dice(61), children: Member[] = [], balconies: Member[] = [], coats = ['#8a4a3e', '#4f6079', '#6d6a4a', '#7d5a68', '#9a8a62', '#4a5a4a'];
         for (let i = 0; i < 27; i++) {
             const a = i * 2.4, r = .6 + Math.sqrt(i) * 1.55, off = HILL.off - 3 + Math.cos(a) * r, z = HILL.z - 2 + Math.sin(a) * r * .82;
-            children.push({ kind: i % 9 === 7 ? 'coat-woman' : i % 2 ? 'boy' : 'girl', position: [mid + off, hill(off, z), z], facing: -2.25 + (random() - .5) * .9, clip: i % 5 === 4 ? 'look' : 'cheer', phase: random() * 5, size: i % 9 === 7 ? 1 : .68 + random() * .2, tint: coats[i % 6] });
+            children.push({ kind: i % 9 === 7 ? 'utility-woman' : i % 2 ? 'boy' : 'girl', position: [mid + off, hill(off, z), z], facing: -2.25 + (random() - .5) * .9, clip: i % 5 === 4 ? 'look' : 'cheer', phase: random() * 5, size: i % 9 === 7 ? 1 : .68 + random() * .2, tint: coats[i % 6] });
         }
         for (let i = 0; i < 22; i++) { const s = i % 2 ? 1 : -1, row = 1 + Math.floor(random() * 4), z = 2566 + Math.floor(random() * 6) * 57 + (Math.floor(random() * 3) - 1) * 18 + (random() < .5 ? -4.5 : 4.5); if (s > 0 && z > 2830) continue; balconies.push({ kind: ['coat-man', 'blouse-woman', 'cap-man', 'headscarf-woman', 'elder-coat'][i % 5], position: [mid + s * (53 - 7.2), row * 3.72 + .32, z], facing: -s * Math.PI / 2, clip: i % 3 ? 'look' : 'cheer', phase: random() * 6, tint: coats[(i + 2) % 6] }); }
         return { children, balconies };
@@ -171,7 +171,7 @@ function groundCrew(run: Run) {
     const put = (kind: string, off: number, ahead: number, facing: number, clip: Member['clip'], tint?: string) => out.push({ kind, position: [mid + off, 0, z + ahead], facing, clip, phase: out.length * 1.7, tint });
     put('officer', 5.4, 17, Math.PI + .2, 'urge', '#6a6d48'); put('coat-man', 8, 15.6, Math.PI + .5, 'cheer', '#5b5f66'); put('cap-worker', 9.4, 15, Math.PI + .8, 'clap', '#5c5548');
     put('cap-worker', 11, 4, -Math.PI / 2, 'wait', '#615a4a'); put('cap-man', 12.2, 2.6, -Math.PI / 2, 'look', '#4d5a63'); put('cap-worker', 11.6, 1, -1.9, 'talk', '#6d6552'); put('coat-man', 13, -.6, -1.4, 'listen', '#54504a'); put('cap-man', 12, -2.4, -1.5, 'wait', '#6a5f4d'); put('cap-worker', 13.6, -4, -1.7, 'idle', '#4f5a4a');
-    put('m1', 15, 6, -2.2, 'idle', '#767a58'); put('coat-woman', 10.4, 16.8, Math.PI + 1, 'cheer', '#7a5257');
+    put('m1', 15, 6, -2.2, 'idle', '#767a58'); put('utility-woman', 10.4, 16.8, Math.PI + 1, 'cheer', '#7a5257');
     return out;
 }
 

@@ -67,6 +67,7 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     'paris-terror': { top: '#57636f', horizon: '#b9b7ad', cover: .72, clouds: 'bank', haze: .0019, film: 'grey' },
     'coach-house-1791': { key: .5, air: .7, fill: .8, film: 'candle' },
     'sainte-menehould': { top: '#3a4a7c', horizon: '#e8ac86', cover: .42, clouds: 'puffs', key: .7, air: 1, fill: 1.2, film: 'dusk' },
+    'trenton-1776': { top: '#8f9aa6', horizon: '#c3c9cf', cover: 1, clouds: 'bank', haze: .0062, key: 1.1, air: 1.15, fill: 1.1, film: 'storm' },
     'delaware-1776': { top: '#18222f', horizon: '#46566a', cover: .9, clouds: 'bank', haze: .0042, key: .9, air: 1.35, fill: 1.4, film: 'night' },
     'night-train-1861': { key: .5, air: 1, fill: 1.1, film: 'night' }, 'sleeping-car-1861': { key: .3, air: .7, fill: .8, film: 'candle' },
     varennes: { top: '#101b38', horizon: '#33405e', sun: '#a9c0f0', key: 1.5, air: 1.15, fill: 1.5, film: 'night' },

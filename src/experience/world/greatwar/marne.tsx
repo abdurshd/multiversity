@@ -163,7 +163,7 @@ const HOUSEHOLDS = cartsOf(0), HARVEST = cartsOf(1);
 const REFUGEES: Member[] = FLIGHT_X.flatMap((x, i): Member[] => {
     const turn = along(x) + Math.PI, ahead = (d: number, side: number): [number, number, number] => [x + Math.sin(turn) * d + Math.cos(turn) * side, .1, roadZ(x) + 1.8 + Math.cos(turn) * d - Math.sin(turn) * side];
     return [{ kind: 'draught', position: ahead(4.3, 0), facing: turn, clip: 'idle', phase: i },
-        ...(['headscarf-woman', 'elder-coat', 'girl', 'coat-woman', 'boy', 'cap-man'] as const).map((kind, k): Member => ({ kind, position: ahead([2.6, 4.6, -.6, -3.4, -4.4, -4.9][k], [1.9, 1.5, 2, .5, 1.2, -.7][k]), facing: turn + (k % 3 - 1) * .2, clip: k % 2 ? 'look' : 'wait', phase: k + i * 1.7, tint: ['#8c5f52', '#575048', '#b7a48c', '#6d6458', '#7a6a55', '#4e4f55'][k] }))];
+        ...(['headscarf-woman', 'elder-coat', 'girl', 'victorian-woman-2', 'boy', 'cap-man'] as const).map((kind, k): Member => ({ kind, position: ahead([2.6, 4.6, -.6, -3.4, -4.4, -4.9][k], [1.9, 1.5, 2, .5, 1.2, -.7][k]), facing: turn + (k % 3 - 1) * .2, clip: k % 2 ? 'look' : 'wait', phase: k + i * 1.7, tint: ['#8c5f52', '#575048', '#b7a48c', '#6d6458', '#7a6a55', '#4e4f55'][k] }))];
 });
 /** A patrol of the right wing has come within sight of Paris. */
 const PATROL: [number, number, number][] = [[1.4, -96, .25], [-2.6, -99, .5], [-6.6, -95.4, .1], [5.2, -100.6, .4], [9, -97, -.1]];

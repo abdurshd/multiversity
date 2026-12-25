@@ -92,9 +92,9 @@ const bulb = () => piece(new SphereGeometry(.05, 14, 10), '#ffe2ad');
 const CORDS: Placement[] = LAMPS.map(([x, y, z]) => b(x, y + .3, z, .015, .55, .015, '#1f1f1f'));
 
 const say = (kind: string, x: number, z: number, facing: number, clip: ClipName, phase: number, tint: string): Member => ({ kind, position: [x, DOWN, z], facing, clip, phase, tint });
-const DIGGERS: Member[] = [say('cap-worker', -.62, -1.7, 1.9, 'urge', 1, '#6d6a5c'), say('suit-man-b', -4.1, 5, .2, 'talk', 3, '#5f6a70'), say('cap-worker', 2.1, 3.6, .9, 'look', 5, '#7a6c56'), say('coat-woman', -2.9, 4.9, -.5, 'listen', 2, '#7f8791'), say('cap-man', 1.9, 6, 2.8, 'rest', 4, '#665e50')];
+const DIGGERS: Member[] = [say('cap-worker', -.62, -1.7, 1.9, 'urge', 1, '#6d6a5c'), say('suit-man-b', -4.1, 5, .2, 'talk', 3, '#5f6a70'), say('cap-worker', 2.1, 3.6, .9, 'look', 5, '#7a6c56'), say('utility-woman', -2.9, 4.9, -.5, 'listen', 2, '#7f8791'), say('cap-man', 1.9, 6, 2.8, 'rest', 4, '#665e50')];
 /** The second night: they come up out of the ground one by one, in their good shoes. */
-const ARRIVED: Member[] = [say('cap-worker', -.62, -1.7, 1.9, 'urge', 1, '#6d6a5c'), say('coat-woman', .3, .3, .5, 'cheer', 2, '#8a5f55'), say('cap-man', 1, .5, -1.2, 'talk2', 4, '#5c6470'), say('winter-woman', -2, 1.6, 1.4, 'clap', 1, '#8f8570'), say('girl', -1.4, 1.9, 1.6, 'look', 3, '#a35a50'), say('elder-coat', 1.9, 2.2, -.8, 'think', 5, '#5b5850'), say('coat-woman', 2.6, 1.9, -1.1, 'nod', 6, '#6c7a86'), say('boy', .4, 2.6, .2, 'wait', 2, '#5f6f5a'), say('coat-man', -.4, 3.2, 1, 'breathe', 7, '#4f4b45'), say('cloche-woman', -3, 3, 1.2, 'talk', 3, '#7f6a55'), say('suit-man-b', -4.1, 5, .2, 'look', 3, '#5f6a70'), say('winter-man', 1.3, 4.4, -2.4, 'talk', 1, '#6a6458'), say('coat-woman', .3, 4.6, 2.6, 'listen', 8, '#7a5a66')].map(m => m.kind === 'girl' || m.kind === 'boy' ? { ...m, size: .76 } : m);
+const ARRIVED: Member[] = [say('cap-worker', -.62, -1.7, 1.9, 'urge', 1, '#6d6a5c'), say('dress-woman', .3, .3, .5, 'cheer', 2, '#8a5f55'), say('cap-man', 1, .5, -1.2, 'talk2', 4, '#5c6470'), say('scarf-woman', -2, 1.6, 1.4, 'clap', 1, '#8f8570'), say('girl', -1.4, 1.9, 1.6, 'look', 3, '#a35a50'), say('elder-coat', 1.9, 2.2, -.8, 'think', 5, '#5b5850'), say('utility-woman', 2.6, 1.9, -1.1, 'nod', 6, '#6c7a86'), say('boy', .4, 2.6, .2, 'wait', 2, '#5f6f5a'), say('coat-man', -.4, 3.2, 1, 'breathe', 7, '#4f4b45'), say('dress-woman', -3, 3, 1.2, 'talk', 3, '#7f6a55'), say('suit-man-b', -4.1, 5, .2, 'look', 3, '#5f6a70'), say('winter-man', 1.3, 4.4, -2.4, 'talk', 1, '#6a6458'), say('scarf-woman', .3, 4.6, 2.6, 'listen', 8, '#7a5a66')].map(m => m.kind === 'girl' || m.kind === 'boy' ? { ...m, size: .76 } : m);
 
 // ─── The yard at Strelitzer Strasse 55 ─────────────────────────────────────
 
@@ -138,7 +138,7 @@ function buildClutter() {
 }
 const out = (kind: string, x: number, z: number, facing: number, clip: ClipName, phase: number, tint: string, size = 1): Member => ({ kind, position: [x, 0, z], facing, clip, phase, tint, size });
 /** Those who are still on their way to the shed, and two who gave no password. */
-const YARD: Member[] = [out('coat-woman', -3.7, -3.8, -2.3, 'wait', 1, '#7f6a55'), out('boy', -3.1, -3.4, -2.2, 'look', 3, '#5f6a70', .76), out('elder-coat', -6.8, -2.2, 2.9, 'think', 2, '#5b5850'), out('cap-worker', -4.2, -5.4, .6, 'urge', 5, '#6d6a5c')];
+const YARD: Member[] = [out('utility-woman', -3.7, -3.8, -2.3, 'wait', 1, '#7f6a55'), out('boy', -3.1, -3.4, -2.2, 'look', 3, '#5f6a70', .76), out('elder-coat', -6.8, -2.2, 2.9, 'think', 2, '#5b5850'), out('cap-worker', -4.2, -5.4, .6, 'urge', 5, '#6d6a5c')];
 const STRANGERS: Member[] = [out('suit-hat', -.62, 5.5, Math.PI + .1, 'wait', 2, '#5a5750'), out('coat-man', .55, 5.8, Math.PI - .15, 'talk', 4, '#4c4f52')];
 
 export function Tunnel() {

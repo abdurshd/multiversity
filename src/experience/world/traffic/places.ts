@@ -188,12 +188,12 @@ export const PLACES: Partial<Record<EnvironmentId, Plan>> = {
         ],
         acts: [
             { act: 'sweep', kind: 'winter-woman', at: [-16, 1], facing: 1.2 },
-            { act: 'pair', kinds: ['cap-worker', 'coat-man'], load: 'chest', tint: '#4b4238', path: [[-22, 6], [-20, -5], [-10, -5.4], [-3, -4], [-2.6, -1.6], [-10, -2.4], [-18, 0], [-20, 6]] },
+            { act: 'pair', kinds: ['winter-man', 'modern-man-7'], load: 'chest', tint: '#4b4238', path: [[-22, 6], [-20, -5], [-10, -5.4], [-3, -4], [-2.6, -1.6], [-10, -2.4], [-18, 0], [-20, 6]] },
             { act: 'cat', at: [17.6, 17], to: [28, 22], coat: '#7a746a' },
             { act: 'drift', what: 'papers', wind: [1.4, .4], count: 12 },
         ],
     },
-    'barricade-1991': { acts: [{ act: 'pair', kinds: ['coat-man', 'cap-worker'], load: 'chest', path: [[-9, 34], [-14, 26], [-12, 9], [-4, -1], [1, -4], [2.4, -1], [-6, 3], [-15, 14], [-17, 27]] }, { act: 'bearer', kind: 'cap-worker', load: 'box', path: [[26, 30], [14, 27], [9, 6], [2, -6, 5], [10, 7], [16, 29]] }, { act: 'drift', what: 'papers', wind: [1.2, .7], count: 14 }] },
+    'barricade-1991': { acts: [{ act: 'pair', kinds: ['modern-man-8', 'modern-man-1'], load: 'chest', path: [[-9, 34], [-14, 26], [-12, 9], [-4, -1], [1, -4], [2.4, -1], [-6, 3], [-15, 14], [-17, 27]] }, { act: 'bearer', kind: 'modern-man-6', load: 'box', path: [[26, 30], [14, 27], [9, 6], [2, -6, 5], [10, 7], [16, 29]] }, { act: 'drift', what: 'papers', wind: [1.2, .7], count: 14 }] },
     'reykjavik-1986': {
         lanes: [{ path: [[-170, 40], [-60, 39], [0, 38], [60, 39], [170, 40]], craft: ['volga', 'van', 'lada-red'], from: .55, haste: .8 }],
         acts: [

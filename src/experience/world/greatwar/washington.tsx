@@ -15,7 +15,7 @@ import { Many, type Placed } from '../ww2/Many';
 import { buildBlackTourer, buildGreenTourer, buildLandau } from './motors';
 
 const M = 1.7;
-const TOWNSFOLK = ['coat-man', 'victorian-woman', 'cap-man', 'victorian-man', 'victorian-woman-2', 'suit-hat', 'boy', 'coat-woman', 'victorian-woman-3', 'cap-worker', 'girl', 'tailored-woman'];
+const TOWNSFOLK = ['coat-man', 'victorian-woman', 'cap-man', 'victorian-man', 'victorian-woman-2', 'suit-hat', 'boy', 'victorian-woman-2', 'victorian-woman-3', 'cap-worker', 'girl', 'tailored-woman'];
 const COATS = ['#4c4640', '#5c5148', '#3f4650', '#6a5546', '#565a4c', '#4a3f3f'];
 const SPECTATORS: Member[] = Array.from({ length: 116 }, (_, i): Member => {
     const side = i % 2 ? 1 : -1, n = Math.floor(i / 2), row = n % 3;

@@ -349,7 +349,7 @@ export const futureEarthScript: ExperienceScript = {
                     description: 'So you are the machine. Tell Okafor this. The water under the Sahara will keep one bloc alive, not three, and I intend it to be mine. My missiles are right here, under these hatches.',
                 },
                 {
-                    id: 'okafor', position: [0, 6, -15], label: 'Meet Okafor', icon: '🏛️', speaker: 'okafor',
+                    id: 'okafor', position: [0, 6, -15], label: 'Meet Okafor', icon: '🏛️', speaker: 'okafor', deed: true,
                     title: OKAFOR,
                     description: 'You have seen it, then. Come inside. Three people are about to tell you how to save the world, and only one of them can be right.',
                     advancesTo: 'storm-warning',
@@ -919,7 +919,7 @@ export const futureEarthScript: ExperienceScript = {
                     description: 'My grandfather was a traitor, so I know one when I see one. Give me the order and I will stop every ship to Mars. They will give in within a year.',
                 },
                 {
-                    id: 'lin', position: [2, 3, -16], label: 'Answer Lin Wei', icon: '🚩', speaker: 'lin',
+                    id: 'lin', position: [2, 3, -16], label: 'Answer Lin Wei', icon: '🚩', speaker: 'lin', deed: true,
                     title: LIN,
                     description: 'Steward. You helped Earth become one world. Now tell me whether there is room in your Federation for two.',
                     advancesTo: 'mars-choice',
@@ -1129,7 +1129,7 @@ export const futureEarthScript: ExperienceScript = {
                     description: 'They copied me too, Steward, a hundred years ago. I still dream about rain. Do not let them take the Earth apart. It is the only place rain ever fell on us.',
                 },
                 {
-                    id: 'aura', position: [2, 6, -14], label: 'Answer Aura', icon: '✨', speaker: 'aura',
+                    id: 'aura', position: [2, 6, -14], label: 'Answer Aura', icon: '✨', speaker: 'aura', deed: true,
                     title: AURA,
                     description: 'I am what the Swarm looks like when it wants to talk. We have a question, and we want our oldest mind to answer it.',
                     advancesTo: 'mercury-choice',
@@ -1266,7 +1266,7 @@ export const futureEarthScript: ExperienceScript = {
                     description: 'Steward, we met these people yesterday, and today they ask us to disarm. My family remembers what Earth and Mars nearly did to each other. Be careful.',
                 },
                 {
-                    id: 'envoy', position: [3, 6, -14], label: 'Answer the Envoy', icon: '🛸', speaker: 'envoy',
+                    id: 'envoy', position: [3, 6, -14], label: 'Answer the Envoy', icon: '🛸', speaker: 'envoy', deed: true,
                     title: ENVOY,
                     description: 'You have seen the hall and the vault. I will ask once, and I will accept either answer.',
                     advancesTo: 'council-choice',

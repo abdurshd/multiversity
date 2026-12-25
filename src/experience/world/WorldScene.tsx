@@ -53,6 +53,7 @@ const Varennes = lazy(() => revolution().then(m => ({ default: m.Varennes })));
 const Flight = () => import('./revolution/Flight');
 const CoachHouse = lazy(() => Flight().then(m => ({ default: m.CoachHouse })));
 const SainteMenehould = lazy(() => Flight().then(m => ({ default: m.SainteMenehould })));
+const Trenton = lazy(() => import('./colonial/Trenton').then(m => ({ default: m.Trenton })));
 const Ferry = lazy(() => import('./colonial/Ferry').then(m => ({ default: m.Ferry })));
 const NightTrain = lazy(() => import('./civilwar/NightTrain').then(m => ({ default: m.NightTrain })));
 const SleepingCar = lazy(() => import('./civilwar/NightTrain').then(m => ({ default: m.SleepingCar })));
@@ -286,6 +287,7 @@ const ENV: Record<EnvironmentId, EnvDef> = {
     },
     'coach-house-1791': { skyTop: '#0d1324', skyHorizon: '#2f3550', fog: '#1d1813', sun: '#9fb4e0', sunPos: [30, 50, 40], ambient: .3, ground: '#4a4034', groundVar: '#3f362c', disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 16 }, clouds: false },
     'sainte-menehould': { skyTop: '#33457a', skyHorizon: '#e0a184', fog: '#a78a86', sun: '#ffbb85', sunPos: [-70, 20, 34], ambient: .42, ground: '#7d745f', groundVar: '#6c6552', disc: { pos: [-300, 60, 120], color: '#ffd2a0', size: 24 }, clouds: true },
+    'trenton-1776': { skyTop: '#8f9aa6', skyHorizon: '#c3c9cf', fog: '#b6bec6', sun: '#e4e9f0', sunPos: [-40, 52, 34], ambient: .62, ground: '#dbe2e8', groundVar: '#c3ccd4', disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 1 }, clouds: true },
     'delaware-1776': { skyTop: '#18222f', skyHorizon: '#49586a', fog: '#3a4857', sun: '#b9c9e2', sunPos: [-46, 58, 30], ambient: .4, ground: '#cfdae4', groundVar: '#b3c1ce', disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 16 }, clouds: true },
     'night-train-1861': { skyTop: '#0e1626', skyHorizon: '#2e384c', fog: '#1f2430', sun: '#9fb4e0', sunPos: [40, 60, 40], ambient: .34, ground: '#5a544b', groundVar: '#4d483f', disc: { pos: [200, 260, -300], color: '#eef2ff', size: 16 }, clouds: true },
     'sleeping-car-1861': { skyTop: '#0e1626', skyHorizon: '#2e384c', fog: '#1a1512', sun: '#9fb4e0', sunPos: [40, 60, 40], ambient: .26, ground: '#3a332b', groundVar: '#332d26', disc: { pos: [200, 260, -300], color: '#eef2ff', size: 16 }, clouds: false },
@@ -679,7 +681,7 @@ const ENV: Record<EnvironmentId, EnvDef> = {
 /** Worlds floating in space: no ground at all. */
 const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000', 'lift-2111']);
 
-const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916', 'ai-border', 'hungnam-1950', 'delaware-1776']);
+const WINTER = new Set<EnvironmentId>(['trenton-1776', 'senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916', 'ai-border', 'hungnam-1950', 'delaware-1776']);
 
 /** Rooms and halls, which bring their own lamps and need no country outside. */
 const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'covid-flat', 'ai-control', 'ai-datacenter', 'ai-cellar', 'fords-theatre', 'tunnel-1964', 'post-1933', 'coach-house-1791', 'sleeping-car-1861']);
@@ -818,6 +820,8 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <SainteMenehould />
             ) : environment === 'delaware-1776' ? (
                 <Ferry />
+            ) : environment === 'trenton-1776' ? (
+                <Trenton />
             ) : environment === 'night-train-1861' ? (
                 <NightTrain />
             ) : environment === 'sleeping-car-1861' ? (
@@ -1053,6 +1057,11 @@ function Stars() {
 }
 
 // ─── Hotspot markers (explore beats) ───────────────────────────────────────
+/** Sets drawn to another measure than three units a figure: the people placed in them follow, or they would stand among the townsfolk as giants. */
+const CAST_SCALE: Partial<Record<EnvironmentId, number>> = {
+    'mars-2150': 1.76, 'harwich-1940': 1.87, 'konopiste-1914': 1.87, 'konopiste-1916': 1.87, 'munich-1923': 1.96, 'reykjavik-1986': 1.72, 'earth-2100': 2, 'covid-hospital': 2.45, 'covid-ward': 2.45,
+};
+
 /** Historical figures placed in the current beat. */
 function SceneCast() {
     const beat = useStreetBeat();
@@ -1060,13 +1069,13 @@ function SceneCast() {
     const characters = useExperience((s) => s.script?.characters);
     if (!beat || beat.kind === 'ride' || beat.kind === 'sneak') return null;
     if (beat.kind === 'ending') {
-        return previous && 'cast' in previous ? <Cast cast={previous.cast} characters={characters} scale={previous.environment === "mars-2150" ? 1.76 : 3} /> : null;
+        return previous && 'cast' in previous ? <Cast cast={previous.cast?.map(p => ({ ...p, ...p.then }))} characters={characters} scale={previous.environment === "mars-2150" ? 1.76 : 3} /> : null;
     }
     // on a battlefield he moves with his line, see battle/Commander.tsx
     if (beat.kind === 'battle') return null;
     const player = beat.kind === 'explore' && beat.walk ? characters?.[beat.walk.player] ?? streets[beat.environment]?.guide : undefined;
     return <>
-        <Cast cast={beat.cast} characters={characters} scale={beat.environment === "mars-2150" ? 1.76 : beat.environment === "munich-1923" ? 1.96 : beat.environment === "reykjavik-1986" && player ? 1.72 : beat.environment === "earth-2100" || SMALL.has(beat.environment) ? 2 : beat.environment === "covid-hospital" || beat.environment === "covid-ward" ? 2.45 : 3} />
+        <Cast cast={beat.cast} characters={characters} scale={beat.environment === "reykjavik-1986" && !player ? 3 : CAST_SCALE[beat.environment] ?? (SMALL.has(beat.environment) ? 2 : 3)} />
         {player && beat.kind === 'explore' && <PlayerWalker key={beat.id} beat={beat} def={player} />}
     </>;
 }
