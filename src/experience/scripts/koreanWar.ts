@@ -480,7 +480,7 @@ export const koreanWarScript: ExperienceScript = {
             cast: [{ id: 'minsu-young', position: [2.6, 0, 24], facing: 2.9415999999999998, pose: 'idle' }],
             shots: [
                 { path: [[-5, 9, 72], [-2, 8.6, 44]], lookPath: [[2, 8, -10], [2, 9, -20]], duration: 11, fov: 52 },
-                { path: [[-19, 9.6, 20], [-12, 9, 10]], lookPath: [[14, 7.5, -12], [19, 8, -14]], duration: 10, fov: 46 },
+                { path: [[-3, 8.6, 26], [-1.5, 8, 13]], lookPath: [[15, 7, -10], [17, 7.4, -14]], duration: 10, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'It is Sunday, 25 June 1950. At four in the morning it rains a little on the hills near Kaesong. Nothing else happens.', hold: 4.8 },

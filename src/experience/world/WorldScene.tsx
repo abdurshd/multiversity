@@ -1022,7 +1022,7 @@ function SkyDome({ top, horizon, disc, haze = false }: { top: string; horizon: s
         });
     }, [top, horizon, haze, disc]);
     return (
-        <mesh material={material}>
+        <mesh material={material} renderOrder={-3}>
             <sphereGeometry args={[760, 24, 16]} />
         </mesh>
     );

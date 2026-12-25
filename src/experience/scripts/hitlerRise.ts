@@ -735,7 +735,7 @@ export const hitlerRiseScript: ExperienceScript = {
         'strike-holds': {
             kind: 'cinematic',
             id: 'strike-holds',
-            environment: 'berlin-1933',
+            environment: 'berlin-fire-1933',
             place: { title: 'Berlin', subtitle: 'November 1923' },
             next: 'ending',
             cast: [{ id: 'stresemann', position: [-4, 0, -14], facing: 0.2, pose: 'idle' }],
@@ -1316,7 +1316,7 @@ export const hitlerRiseScript: ExperienceScript = {
             next: 'dictatorship',
             shots: [
                 { path: [[-12, 9, -11], [-7, 8.6, -6]], lookPath: [[14, 6, 22], [15, 6, 24]], duration: 11, fov: 48 },
-                { path: [[21, 12, -12], [15, 10, -4]], lookPath: [[-10, 5, 4], [-14, 5, 8]], duration: 10, fov: 52 },
+                { path: [[13, 12, -15], [8, 9.5, -9]], lookPath: [[-9, 3, 7], [-10, 3, 9]], duration: 10, fov: 52 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'They need four minutes for the door. In these four minutes three hundred more copies fly into the street, still wet.', hold: 5 },
@@ -1332,7 +1332,7 @@ export const hitlerRiseScript: ExperienceScript = {
             cast: [{ id: 'goldschagg', position: [-4, 0, 16], facing: 1.1, pose: 'idle' }],
             shots: [
                 { path: [[-12, 9, -11], [-7, 8.6, -6]], lookPath: [[14, 6, 22], [15, 6, 24]], duration: 11, fov: 48 },
-                { path: [[21, 12, -12], [15, 10, -4]], lookPath: [[-10, 5, 4], [-14, 5, 8]], duration: 10, fov: 52 },
+                { path: [[13, 12, -15], [8, 9.5, -9]], lookPath: [[-9, 3, 7], [-10, 3, 9]], duration: 10, fov: 52 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'They break everything that can be broken. Then they look for the files and find eleven rectangles in the dust.', hold: 5 },

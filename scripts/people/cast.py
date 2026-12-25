@@ -383,7 +383,7 @@ CROWD.update({
     # Moscow in December: heavy coats, fur hats, a woollen shawl
     'winter-man': dict(avatar='Male_Adult_14', garment='greatcoat', shell=True, vest=.06, belt=False, hat='papakha', boots='#1f1b18', dye={'torso': '#6d5a4e', 'thigh+calf': '#34363a'}, materials=dict(cloth='#d8d2c6', fur='#3b2f27')),
     'winter-man-2': dict(avatar='Male_Adult_06', garment='labcoat', shell=True, vest=.06, belt=True, hat='papakha', boots='#1f1b18', dye={'torso': '#7a6a5a', 'thigh+calf': '#3b4049'}, materials=dict(cloth='#d8d2c6', fur='#6d6a66')),
-    'winter-woman': dict(avatar='Female_Adult_02', garment='greatcoat', shell=True, belt=True, bald=True, buttons=[-.045, .045], rows=4, hat='shawl', age=.3, materials=dict(cloth='#d8d2c6', hat='#8a7460', leather='#3a2f2a', gold='#2f2823')),
+    'winter-woman': dict(avatar='Female_Adult_02', boots='#2a201a', garment='greatcoat', shell=True, belt=True, bald=True, buttons=[-.045, .045], rows=4, hat='shawl', age=.3, materials=dict(cloth='#d8d2c6', hat='#8a7460', leather='#3a2f2a', gold='#2f2823')),
     # undyed, so that the scene's colour is the one that shows
     'modern-man-7': dict(avatar='Male_Adult_06', dye={'torso+arm': ('#d2cdc4', dict(keep='skin', contrast=.6))}, tint=.8), 'modern-man-8': dict(avatar='Male_Adult_10', tone='#d8a274', dye={'torso+arm': ('#d2cec8', dict(contrast=.55))}, tint=.8),
     'modern-woman-6': dict(avatar='Female_Adult_01', dye={'torso+arm': ('#d6d1c8', dict(keep='skin', contrast=.7))}, tint=.8), 'modern-woman-7': dict(avatar='Female_Adult_15', dye={'torso+arm': ('#d2cec8', dict(keep='skin', contrast=.7))}, tint=.8),

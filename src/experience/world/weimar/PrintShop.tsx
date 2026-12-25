@@ -98,7 +98,7 @@ const AFTER: Member[] = [say('cap-worker', -4.6, 1.2, .9, 'crouch', 1, '#6a6f74'
 const RAIDERS: Member[] = [say('cap-worker', 3.1, 5.5, Math.PI + .1, 'urge', 1, '#6b5236'), say('cap-man', 4.2, 5.2, Math.PI - .4, 'argue', 3, '#705638'), say('cap-worker', 2.2, 4.8, Math.PI + .5, 'look', 6, '#644c33'), say('cap-man', 5.1, 4.6, -2, 'wait', 2, '#6b5236')];
 
 export function PrintShop() {
-    const { id } = useStage(), wrecked = /wreck|1923|after|answer/.test(id), raid = /raid/.test(id), printed = useDone('locked-the-last-page'), proofed = useDone('saved-a-page');
+    const { id, line } = useStage(), raid = /raid/.test(id), wrecked = /wreck|1923|after|answer/.test(id) || raid && line > 0, printed = useDone('locked-the-last-page'), proofed = useDone('saved-a-page');
     const items = useMemo(shell, []), floor = useMemo(() => { const { map, bump, span } = planks('#5d4a36'), m = map.clone(), n = bump.clone(); for (const t of [m, n]) t.repeat.set(W * 2 * M / span, D * 2 * M / span); return { m, n }; }, []);
     useEffect(() => () => { floor.m.dispose(); floor.n.dispose(); }, [floor]);
     return <group>
@@ -117,7 +117,7 @@ export function PrintShop() {
             <Table at={[-6, 0, -4.4]} long={1.9} deep={.95} high={.77} legs="turned" wood="#5a3f28" scale={1} turn={.08} /><Chairs style="plain" cloth="#4a3a2a" frame="#4b3022" scale={1} places={EDITOR} />
             <Model build={buildTypewriter} position={[-6.25, .78, -4.35]} rotation={[0, .15, 0]} roughness={.4} metalness={.3} grain="none" /><Model build={buildTelephone} position={[-5.35, .78, -4.6]} rotation={[0, -.4, 0]} roughness={.3} metalness={.1} grain="none" /><Model build={buildPapers} position={[-5.7, .78, -4.2]} rotation={[0, .3, 0]} roughness={.95} metalness={0} grain="none" /><Model build={shade} position={[-6.75, .78, -4.55]} roughness={.4} metalness={.2} grain="none" />
             <Many build={buildShade} spots={HUNG} roughness={.5} metalness={.1} grain="none" shadow={false} /><Many build={buildGlow} spots={HUNG} glow={wrecked ? .8 : 1.8} shadow={false} />{LAMPS.map(at => <sprite key={at.join()} position={at} scale={[1.2, 1, 1]}><spriteMaterial map={softSprite()} color="#ffd89a" transparent opacity={wrecked ? .22 : .42} depthWrite={false} /></sprite>)}
-            <Crowd key={wrecked ? 'after' : 'work'} members={wrecked ? AFTER : raid ? RAIDERS : AT_WORK} />
+            <Crowd key={raid ? 'raid' : wrecked ? 'after' : 'work'} members={raid ? RAIDERS : wrecked ? AFTER : AT_WORK} />
             <TextPlate text="Münchener Post" at={[-.6, 3.1, -D + .06]} width={5.4} height={.86} color="#2a2622" background="#d9d0b6" font="bold 84px 'UnifrakturCook', 'Old English Text MT', Georgia, serif" />
         </group>
         {LAMPS.map(([x, y, z], i) => <pointLight key={i} position={[x * M, (y - .3) * M, z * M]} color="#ffd29a" intensity={wrecked ? 118 : 135} distance={54} decay={1.4} />)}

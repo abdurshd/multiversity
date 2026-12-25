@@ -16,6 +16,7 @@ import { BAY, bayAt, BAYS, AISLE, buildCar, buildCarPanes, buildCeilingLamp, bui
 export const NIGHT_METRE = 1.75;
 const sleeper = buildCar(true), day = buildCar(false), drawn = buildCarPanes(true), awake = buildCarPanes(false), rails = () => buildTrack(110), shed = () => buildShed(64, 15.5);
 
+const BRICK = { course: .095, long: 2.7, flemish: false, joint: .11 };
 /** The brick front of the depot along the platform, with tall lit windows. */
 function depot() {
     const m = mason(1861), L = 58, H = 5.6, brick = '#7a4335', stone = '#a5937a';
@@ -57,7 +58,7 @@ export function NightTrain() {
         <mesh rotation-x={-Math.PI / 2} position={[2, .02, -22]} receiveShadow><planeGeometry args={[60, 90]} /><meshStandardMaterial map={GRAVEL()} color="#6b645a" roughness={.95} /></mesh>
         <mesh position={[-2.4, .15, -22]} receiveShadow><boxGeometry args={[8.3, .3, 64]} /><meshStandardMaterial color="#6f5f4c" map={BOARDS()} roughness={.85} /></mesh>
         <mesh position={[1.72, .3, -22]}><boxGeometry args={[.16, .1, 64]} /><meshStandardMaterial color="#8f8470" roughness={.8} /></mesh>
-        <Building build={depot} at={[-6.8, 0, -22]} lit={.8} />
+        <Building build={depot} at={[-6.8, 0, -22]} lit={.8} courses={BRICK} />
         <Model build={shed} roughness={.9} metalness={0} grain="none" />
         <group position={[3.8, 0, -30]}><Model build={rails} roughness={.8} metalness={.15} grain="none" /></group>
         <group position={[8.6, 0, -30]}><Model build={rails} roughness={.8} metalness={.15} grain="none" /></group>
