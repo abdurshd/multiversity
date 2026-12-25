@@ -8,21 +8,20 @@ import {
     ABILITIES, type BattleState, createBattle, dueEvent, isModernEra, morale, readLine, tick, useBattleHud, usesFirearms,
 } from './battleSim';
 import { calm, jolt } from '../director/shake';
-import { batteryPositions } from './deployment';
 import { Command, groundAt, picked } from './Command';
 import { Commander } from './Commander';
 import { captain } from './leadership';
 import { Colours } from './Colours';
 import { Effects } from './Effects';
 import { FieldDetails } from './FieldDetails';
-import { HELMETS } from '../people/casting';
-import { Crowd, type Member } from '../people/Crowd';
 import { softSprite } from '../world/textures';
 import { sound } from '../audio/sound';
 import { NightSky } from './NightSky';
-import { buildArrow, buildBall, buildBarrel, buildBullet, buildCarriage, buildFieldGun, buildQuickBarrel, buildThrower, buildThrowerArm, paintedMetal } from './machines';
-import { MACHINE_METRE, Troops } from './Troops';
-import { FIELD_METRE } from './scale';
+import { Battery } from './Battery';
+import { FieldWeather } from './FieldWeather';
+import { Gunner } from './Gunner';
+import { buildArrow, buildBall, buildBullet, paintedMetal } from './machines';
+import { Troops } from './Troops';
 
 /** Live sim handle so the DOM overlay can apply tactical modifiers. */
 export const simRef: { state: BattleState | null } = { state: null };
@@ -87,7 +86,7 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
             deploymentLines: { player: readLine(sim, 'player'), enemy: readLine(sim, 'enemy') },
             lines: null, paused: true, intro: true, manualView: false, descentAt: 0, ready: false, event: null, outcome: null, resolution: null,
             order: null, tactic: null, aim: null, targeting: null, playerMorale: 1, enemyMorale: 1,
-            ground: false, hurt: 0, follow: -1, tended: 0,
+            ground: false, hurt: 0, follow: -1, tended: 0, serving: false, piece: sim.guns[0]?.piece ?? null,
             abilityCooldowns: { rally: 0, strike: 0, charge: 0 },
             abilityActive: { rally: false, strike: false, charge: false },
         });
@@ -343,8 +342,6 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
 
     });
 
-    const { heading, positions } = useMemo(() => batteryPositions(deployment, firearms), [deployment, firearms]);
-
     return (
         <group>
             <Troops sim={sim} config={config} compact={compact} elevation={elevation} />
@@ -388,8 +385,9 @@ export function BattleView({ config, deployment, environment = 'yorktown', compa
             <Commander sim={sim} environment={environment} elevation={elevation} color={colors.player} />
             {config.era === 'ww2' && <StrikeFlyover sim={sim} />}
 
-            {/* siege engines behind the player line */}
-            {config.id !== 'omaha' && <Batteries sim={sim} positions={positions} heading={heading} />}
+            <Battery sim={sim} elevation={elevation} />
+            <Gunner sim={sim} elevation={elevation} />
+            <FieldWeather sim={sim} compact={compact} reduced={reduced} elevation={elevation} />
             <FieldObjective field={deployment} />
             {!compact && !modern && <>
                 <Colours sim={sim} side="player" color={colors.player} lane={0.62} />
@@ -548,67 +546,4 @@ function StrikeFlyover({ sim }: { sim: BattleState }) {
             </mesh>
         </group>
     );
-}
-
-const metal = paintedMetal();
-const bronze = new THREE.MeshStandardMaterial({ color: '#a67c3f', roughness: .32, metalness: .85 });
-const smoothbore = { carriage: buildCarriage(), barrel: buildBarrel() };
-const thrower = { frame: buildThrower(), arm: buildThrowerArm() };
-const quick = new Map<string, { carriage: THREE.BufferGeometry; barrel: THREE.BufferGeometry }>();
-function quickGun(paint: string) {
-    let gun = quick.get(paint);
-    if (!gun) quick.set(paint, gun = { carriage: buildFieldGun(paint), barrel: buildQuickBarrel(paint) });
-    return gun;
-}
-
-const GUN_CREW: [number, number, number][] = [[1.7, -.6, -1.4], [-1.8, 1.4, 2.2], [2.1, 3.2, 3]];
-const THROWER_CREW: [number, number, number][] = [[2.6, 2.4, -2.2], [-2.7, 1.6, 1.8], [2.8, -1.6, -1.2]];
-const seat = new THREE.Object3D(), pivot = new THREE.Object3D(), whole = new THREE.Matrix4();
-seat.rotation.order = 'YXZ';
-
-/** The guns or stone throwers behind the player's line, each served by three men: one draw call for the carriages, one for what recoils. */
-function Batteries({ sim, positions, heading }: { sim: BattleState; positions: [number, number, number][]; heading: number }) {
-    const { config } = sim, modern = isModernEra(config), firearms = usesFirearms(config);
-    const base = useRef<THREE.InstancedMesh>(null), moving = useRef<THREE.InstancedMesh>(null);
-    const [frame, part, skin] = modern ? [quickGun(config.player.color).carriage, quickGun(config.player.color).barrel, metal]
-        : firearms ? [smoothbore.carriage, smoothbore.barrel, bronze] : [thrower.frame, thrower.arm, metal];
-    const size = MACHINE_METRE * (firearms ? 1.15 : 1.35);
-    const crew = useMemo(() => {
-        const kind = !firearms ? 'timurid-man' : config.orders === 'future' ? 'spacesuit-armed' : modern ? HELMETS[config.player.helmet ?? 'm1']
-            : ['antietam', 'gettysburg'].includes(config.id) ? 'civilwar' : 'colonial-worker';
-        return positions.flatMap(([px, py, pz], n) => (firearms ? GUN_CREW : THROWER_CREW).map(([x, z, facing], i): Member => ({
-            kind, position: [px + Math.cos(heading) * x + Math.sin(heading) * z, py, pz - Math.sin(heading) * x + Math.cos(heading) * z], facing: facing + heading,
-            clip: (['look', 'crouch', 'wait'] as const)[(i + n) % 3], tint: config.player.color, phase: i * 1.7 + n * .9,
-        })));
-    }, [positions, heading, firearms, modern, config]);
-    useFrame(() => {
-        const under = base.current, over = moving.current;
-        if (!under || !over) return;
-        positions.forEach((position, i) => {
-            const t = config.era === 'ww2' ? -1 : (sim.strikeTarget?.t ?? -1) - i * .13;
-            seat.position.set(...position);
-            seat.rotation.set(0, heading, 0);
-            seat.scale.setScalar(size);
-            seat.updateMatrix();
-            under.setMatrixAt(i, seat.matrix);
-            if (firearms) {
-                // the barrel jumps back when it fires, and is run out again
-                const back = t < 0 ? 0 : modern ? t < .12 ? t * 5 : Math.max(0, .6 - (t - .12) * 1.2) : t < .14 ? t * 3 : Math.max(0, .42 - (t - .14) * .7);
-                pivot.position.set(0, 1.02, (modern ? .1 : .3) - back);
-                pivot.rotation.set(modern ? -.09 : -.06, 0, 0);
-            } else {
-                // cocked low at the back, thrown up against the crossbar, then wound down again
-                pivot.position.set(0, 1.72, .3);
-                pivot.rotation.set(t < 0 ? -.35 : t < .18 ? -.35 + t * 9.2 : Math.max(-.35, 1.3 - (t - .18) * .7), 0, 0);
-            }
-            pivot.updateMatrix();
-            over.setMatrixAt(i, whole.multiplyMatrices(seat.matrix, pivot.matrix));
-        });
-        under.instanceMatrix.needsUpdate = over.instanceMatrix.needsUpdate = true;
-    });
-    return <>
-        <instancedMesh ref={base} args={[frame, metal, positions.length]} dispose={null} frustumCulled={false} castShadow receiveShadow />
-        <instancedMesh ref={moving} args={[part, skin, positions.length]} dispose={null} frustumCulled={false} castShadow />
-        <Crowd members={crew} metre={FIELD_METRE} />
-    </>;
 }

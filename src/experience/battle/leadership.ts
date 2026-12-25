@@ -4,6 +4,7 @@ import type { BattleConfig } from '../types';
 import type { SADDLE } from '../people/casting';
 import { sound } from '../audio/sound';
 import { callCompany, companyAtHand, joinField, leaveField, useBattleHud, type BattleState } from './battleSim';
+import { leaveGun, serveGun, siteGuns } from './gunnery';
 
 interface Commander {
     /** A named figure, or a crowd figure when it begins with "c-". */
@@ -40,6 +41,8 @@ export const captain = {
     since: 0,
     /** Where a finger has sent him; keys take precedence. */
     goal: null as { x: number; z: number } | null,
+    /** The gun he is on his way to, or -1. */
+    bound: -1,
     /** What stands on the field, once it has been measured. */
     plan: null as Clearance | null,
 };
@@ -64,6 +67,11 @@ export function layOut(sim: BattleState, plan: Clearance) {
     }
     captain.plan = plan;
     open = next;
+    // the guns look for ground where nothing is built and nothing hides the enemy
+    if (sim.time === 0) {
+        const sited = siteGuns(sim.config, sim.deployment, (x, z) => { const k = square(plan, x, z); return k < 0 || next[k] === k; });
+        sim.guns.forEach((gun, i) => { if (sited[i]) { const { x, z, heading, lift, aim } = sited[i]; Object.assign(gun, { x, z, heading, lift, aim }); } });
+    }
 }
 
 const CELL = 1.2;
@@ -142,11 +150,33 @@ export function changeView() {
         captain.heading = towardsFoe(sim);
         captain.speed = 0;
         captain.goal = null;
+        captain.bound = -1;
         if (!joinField(sim, captain.x, captain.z, captain.heading, captain.mounted)) return;
         captain.since = 0;
         useBattleHud.setState({ ground: true, manualView: false, hurt: 0 });
     }
     sound.cue('choose');
+}
+
+/** To the nearest gun that is free, and behind its barrel once he is there; again, and he steps back from it. */
+export function toTheGun() {
+    const { sim } = captain;
+    if (!sim?.leader || !sim.guns.length || useBattleHud.getState().paused) return;
+    sound.cue('order');
+    if (sim.gunner >= 0) { leaveGun(sim); captain.goal = null; useBattleHud.setState({ serving: false }); return; }
+    // the guns on the flanks look past the own line
+    const near = sim.guns.slice(0, 2).map((gun, i) => [Math.hypot(gun.x - captain.x, gun.z - captain.z), i] as const).sort((a, b) => a[0] - b[0])[0];
+    captain.bound = near[1];
+    if (!standTo()) { const gun = sim.guns[near[1]]; captain.goal = { x: gun.x - Math.sin(gun.heading) * 7, z: gun.z - Math.cos(gun.heading) * 7 }; }
+}
+/** Takes over the gun he is bound for if he has come close enough. */
+export function standTo(always = false) {
+    const { sim, bound } = captain, gun = sim?.guns[bound];
+    if (!sim || !gun || !always && Math.hypot(gun.x - captain.x, gun.z - captain.z) > 13) return false;
+    captain.bound = -1;
+    captain.goal = null;
+    if (sim.leader && sim.leader.follow >= 0) callCompany(sim, -1);
+    return serveGun(sim, bound);
 }
 
 /** "Follow me": the nearest company closes up behind him; again, and it carries on alone. */
