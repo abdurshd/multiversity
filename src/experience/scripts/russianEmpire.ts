@@ -281,12 +281,12 @@ export function makeRussianEmpireScript(t: RussiaText): ExperienceScript {
                 { id: 'petition', icon: '✉️', label: t.petitionLabel, description: t.petitionText, flags: ['russia:petition'], effects: { diplomacy: 5 }, next: 'thaw' },
             ] },
             signs: { kind: 'cinematic', id: 'signs', environment: 'irkutsk-1827', next: 'road', shots: [
-                shot([[6.6, 5, .4], [6.2, 5, .2]], [[2.2, 4.2, -4.6], [2.2, 4.2, -4.6]], 38),
+                shot([[5.4, 4.9, -5], [5.1, 4.9, -4.6]], [[2.2, 4.4, -.2], [2.2, 4.4, -.2]], 38),
                 shot([[1.2, 5, 1.2], [1.8, 5, .8]], [[7.4, 5, -4], [7.4, 5, -4]], 34),
             ], narration: [say(t.road2, t.ekaterina), say(t.signs2)] },
             thaw: { kind: 'cinematic', id: 'thaw', environment: 'irkutsk-1827', next: 'road', shots: [
                 shot([[-4.4, 6, 13.4], [-3.6, 5.8, 12]], [[1.4, 3.9, -4], [1.6, 3.9, -4]], 50),
-                shot([[6.6, 5, .4], [6.2, 5, .2]], [[2.2, 4.2, -4.6], [2.2, 4.2, -4.6]], 38),
+                shot([[5.4, 4.9, -5], [5.1, 4.9, -4.6]], [[2.2, 4.4, -.2], [2.2, 4.4, -.2]], 38),
             ], narration: [say(t.thaw1), say(t.road2, t.ekaterina)] },
 
             // ── Siberia ────────────────────────────────────────────────────
