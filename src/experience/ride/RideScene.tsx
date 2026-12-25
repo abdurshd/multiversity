@@ -22,6 +22,7 @@ import { Mars } from './Mars';
 import { Lagos } from './Lagos';
 import { Omaha } from './Omaha';
 import { Steppe } from './Steppe';
+import { Troika } from './Troika';
 import { smooth } from './track';
 
 interface Light {
@@ -73,13 +74,18 @@ const LIGHTS: Record<RideId, Light> = {
         sky: { top: '#0f1a30', horizon: '#3c4d6a', ground: '#171e2a', sun: '#c9d8f2', sunAt: [-48, 46, -30], cover: .3, disc: 1.4, night: true },
         haze: '#28374f', thick: [.0032, .0026], sun: { colour: '#bccff2', power: 4 }, fill: { sky: '#7890bd', ground: '#43464a', power: 1.5 }, air: 1.6, wear: .8,
     },
+    // a clear night of hard frost, with the moon behind the left shoulder
+    troika: {
+        sky: { top: '#0d1a36', horizon: '#5a6f96', ground: '#6d7f9c', sun: '#dbe6fb', sunAt: [46, 40, -26], cover: .26, disc: 1.5, night: true },
+        haze: '#4a5e84', thick: [.0024, .0021], sun: { colour: '#c9d9f8', power: 3.5 }, fill: { sky: '#7d95c6', ground: '#6b7a96', power: 1.05 }, air: 1.25, wear: .7,
+    },
     delaware: {
         sky: { top: '#18222f', horizon: '#49586a', ground: '#1f2932', sun: '#c4d1e4', sunAt: [-40, 52, -34], cover: .88, disc: 1.2, night: true },
         haze: '#3a4857', thick: [.0052, .0046], sun: { colour: '#b9c9e2', power: 2.6 }, fill: { sky: '#8497b0', ground: '#59636c', power: 1.7 }, air: 1.7, wear: .8,
     },
 };
 
-const WORLDS: Record<RideId, ComponentType> = { steppe: Steppe, marne: Marne, mars: Mars, airlift: Airlift, omaha: Omaha, lagoon: Lagos, champagne: Champagne, argonne: Argonne, delaware: Delaware };
+const WORLDS: Record<RideId, ComponentType> = { steppe: Steppe, marne: Marne, mars: Mars, airlift: Airlift, omaha: Omaha, lagoon: Lagos, champagne: Champagne, argonne: Argonne, troika: Troika, delaware: Delaware };
 
 const STEP = 1 / 60, SHAKE: Record<Blow, number> = { cart: .6, stone: .6, ice: .5, reeds: .06, drift: .12, shy: .34, gust: .55, wave: .42, mine: 1, tyres: .5 };
 
@@ -93,6 +99,7 @@ const LENS: Record<RideId, { lean: number; tremble: number; end: [round: number,
     lagoon: { lean: .5, tremble: .06, end: [0, -.5, -.3, .5, .3] },
     champagne: { lean: .2, tremble: .1, end: [.7, .12, -.2, .2, .3] },
     argonne: { lean: .2, tremble: .1, end: [.34, .05, -.24, .6, .6] },
+    troika: { lean: .25, tremble: .09, end: [.62, .1, -.3, .3, .35] },
     delaware: { lean: .4, tremble: .04, end: [.5, .1, -.2, .2, .3] },
 };
 
@@ -136,7 +143,7 @@ function Ride({ run, ready }: { run: Run; ready: boolean }) {
             const beat = Math.floor(go.gone / (go.speed > 5 ? 1.05 : .62));
             if (beat !== l.hoof && go.speed > .5 && !go.air) { l.hoof = beat; if (beat % 4 !== 3 || go.speed < 5) sound.hoof(track.bed(go.x, go.z) > .5 ? 'ice' : 'snow', pace); }
         } else if (run.id === 'delaware') sound.wind(.5 + Math.sin(run.clock * .4) * .12);
-        else if (run.id === 'champagne' || run.id === 'argonne') sound.wind(.1 + pace * .22);
+        else if (run.id === 'champagne' || run.id === 'argonne' || run.id === 'troika') sound.wind(.1 + pace * .22);
         else if (mount.craft) {
             const flies = mount.craft === 'plane', revs = go.speed / mount.cruise;
             // engines are throttled back on the way down, opened wide to go round again, and cut at the stand

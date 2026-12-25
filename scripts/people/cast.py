@@ -176,6 +176,11 @@ HEROES = {
     # Georg Elser, carpenter, thirty-six years old in the autumn of 1939
     'elser': dict(avatar='Male_Adult_07', garment='labcoat', shell=True, vest=.055, belt=False, hair=dict(offset=.011, wave=.003), head=dict(width=.95, length=1.04), dye={'torso': ('#8c8573', dict(contrast=.3)), 'thigh+calf': '#3c3832', 'foot': '#2a211b'}, materials=dict(cloth='#4b4a42', hair='#2c211a')),
     # ── Russia ──
+    # The south and Siberia, 1826: no portraits are used, only dress, age and build
+    'muravyov': dict(avatar='Business_Male_01', garment='tailcoat', shell=True, stand=True, cuffs=True, epaulettes=True, buttons=[-.05, .05], boots='#141210', beard=dict(color='#2f231b', style='whiskers'), dye={'thigh+calf': '#5b5f58'}, materials=dict(cloth='#2c4a3c', trim='#a8302f', gold='#c79a4a')),
+    'priest-1825': dict(avatar='Male_Adult_02', garment='open-robe', hat='skullcap', beard=dict(color='#4a3426', style='full', length=.05), materials=dict(cloth='#26242c', cloth2='#312e38', trim='#c39a48', sash='#c39a48', hat='#2b2536', hat2='#2b2536')),
+    'trubetskaya': dict(avatar='Female_Adult_07', garment='greatcoat', shell=True, belt=True, vest=.05, fur=.05, skirt=.07, flare=.1, legs=True, stockings='#2c262d', shoes='#1f1a1c', dye={'torso': '#d9cfc0'}, materials=dict(cloth='#4b3540', fur='#4a372b', gold='#8a7a5a', leather='#33262c')),
+    'zeidler': dict(avatar='Business_Male_07', garment='tailcoat', shell=True, stand=True, cuffs=True, epaulettes=True, buttons=[-.05, .05], boots='#141210', grey='#b9b4a8', beard=dict(color='#b9b4a8', style='whiskers'), dye={'thigh+calf': '#e6e0d2'}, materials=dict(cloth='#2c4a3c', trim='#a8302f', gold='#c79a4a')),
     # Nicholas I in December 1825, aged twenty-nine: the dark green of the Guards, red facings, clean-shaven
     'nicholas': dict(avatar='Business_Male_03', garment='tailcoat', shell=True, stand=True, cuffs=True, epaulettes=True, buttons=[-.05, .05], boots='#141210', head=dict(width=.98, length=1.04),
                      dye={'thigh+calf': '#e6e0d2'}, materials=dict(cloth='#1f3a2c', trim='#a8302f', gold='#d0a650')),
@@ -389,6 +394,10 @@ CROWD.update({
     'soldat-1991': dict(avatar='Business_Male_06', garment='tunic', shell=True, belt=True, hat='forage', buttons=[0], rows=5, pockets=True, boots='#1b1815', dye={'thigh+calf': '#7a7450'}, materials=dict(cloth='#7f7953', hat='#746e4a', hat2='#746e4a')),
     'tanker-1991': dict(avatar='Male_Adult_06', garment='tunic', shell=True, stand=True, belt=True, hat='skullcap', boots='#171513', dye={'thigh+calf': '#2b2e30'}, materials=dict(cloth='#303436', trim='#25282a', sash='#25282a', hat='#1d1e20', hat2='#2e3033')),
     # Moscow in December: heavy coats, fur hats, a woollen shawl
+    # Peasants, carters and post drivers of the Empire: the armyak wrapped over and tied with a sash, a cap of sheepskin, felt boots
+    'muzhik': dict(avatar='Male_Adult_02', garment='robe', hem=.14, hat='papakha', boots='#8a8172', beard=dict(color='#4a3626', style='full', length=.05), dyed=('cloth',), materials=dict(cloth='#d8d2c6', trim='#6b5a48', sash='#8a3a30', hat='#4a3a2d', fur='#4a3a2d')),
+    'muzhik-2': dict(avatar='Male_Adult_05', garment='robe', hem=.2, hat='skullcap', boots='#7d7364', age=.55, beard=dict(color='#9a9184', style='full', length=.08), dyed=('cloth',), materials=dict(cloth='#d8d2c6', trim='#5b4c3e', sash='#4f6a72', hat='#5d4b3b', hat2='#4a3a2d')),
+    'yamshchik': dict(avatar='Male_Adult_06', garment='robe', hem=.1, hat='papakha', boots='#2a211b', beard=dict(color='#6d4a2c', style='full', length=.035), dyed=('cloth',), materials=dict(cloth='#d8d2c6', trim='#c79a4a', sash='#c0392b', hat='#2c2520', fur='#2c2520')),
     'winter-man': dict(avatar='Male_Adult_14', garment='greatcoat', shell=True, vest=.06, belt=False, hat='papakha', boots='#1f1b18', dye={'torso': '#6d5a4e', 'thigh+calf': '#34363a'}, materials=dict(cloth='#d8d2c6', fur='#3b2f27')),
     'winter-man-2': dict(avatar='Male_Adult_06', garment='labcoat', shell=True, vest=.06, belt=True, hat='papakha', boots='#1f1b18', dye={'torso': '#7a6a5a', 'thigh+calf': '#3b4049'}, materials=dict(cloth='#d8d2c6', fur='#6d6a66')),
     'winter-woman': dict(avatar='Female_Adult_02', boots='#2a201a', garment='greatcoat', shell=True, belt=True, bald=True, buttons=[-.045, .045], rows=4, hat='shawl', age=.3, materials=dict(cloth='#d8d2c6', hat='#8a7460', leather='#3a2f2a', gold='#2f2823')),

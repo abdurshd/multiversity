@@ -62,7 +62,7 @@ function Setts({ from, to, half }: { from: number; to: number; half: number }) {
 
 /** Trees in stretches that are only there while the coach is near. */
 const STRETCH = 110;
-function Trees({ list, shadow = false, ahead = 215 }: { list: Planted[]; shadow?: boolean; ahead?: number }) {
+export function Trees({ list, shadow = false, ahead = 215 }: { list: Planted[]; shadow?: boolean; ahead?: number }) {
     const { going } = useRun(), group = useRef<Group>(null);
     const stretches = useMemo(() => { const out: Planted[][] = []; for (const t of list) (out[Math.max(0, Math.floor((t.at[2] + 60) / STRETCH))] ??= []).push(t); return Array.from(out, t => t ?? []); }, [list]);
     useFrame(() => group.current?.children.forEach((child, n) => { const from = n * STRETCH - 60; child.visible = from + STRETCH > going.z - 26 && from < going.z + ahead; }));

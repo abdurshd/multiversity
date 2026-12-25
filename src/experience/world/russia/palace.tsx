@@ -36,23 +36,25 @@ const DESK_FLAMES = LAMPS.flatMap(at => flames(at, 3)).map(([x, y, z]): Vec3 => 
 const marble = () => buildFireplace('#e9e5da'), leaves = () => buildDoors('#e9e0c8', '#d0a648');
 const vase = () => join([piece(new BoxGeometry(.62, 1, .62), '#d8d2c4', [0, .5, 0]), piece(new BoxGeometry(.74, .08, .74), '#c9a65a', [0, 1.02, 0]), piece(lathe([[.1, 0], [.12, .04], [.05, .12], [.09, .2], [.24, .5], [.26, .72], [.15, .86], [.21, .98], [.17, .97], [0, .8]], 28), '#2f6b62', [0, 1.06, 0]), piece(lathe([[.245, .5], [.25, .5], [.27, .72], [.262, .72]], 28), '#c9a65a', [0, 1.06, 0])]);
 const seats: Place[] = [{ at: [3.4, F, -3.3], turn: -.1 }, { at: [-9.6, F, -4.2], turn: .7 }, { at: [10.2, F, 1.4], turn: -1.7 }];
-const GREEN = '#2b4a3a';
+const GREEN = '#2b4a3a', CHAIR: Place[] = [{ at: [-2.6, F, 2], turn: 2.4 }];
 
 export function WinterPalace() {
     const { id, line } = useStage();
-    const mine = id === 'sheet-choice' || line >= 3;
+    const mine = id === 'sheet-choice' || id === 'promise-choice' || id === 'drawer' || (id === 'january' && line >= 1) || (id === 'promise' && line >= 1);
+    // who stands or kneels before the desk: Trubetskoy on the first night, Muravyov-Apostol in January, nobody when there has been an agreement
+    const prince = id === 'prince', prisoner = id === 'january' && line === 0;
     const look = useMemo(HALL, []), carpet = useMemo(() => rug('#2f4a4c', '#3a2226', '#c9a65a'), []);
     const people = useMemo((): Member[] => [
         // a prince on his knees, then a clerk on his feet
-        ...(mine ? [{ kind: 'victorian-gent', position: [-1.5, F, 2.2], facing: 2.5, clip: 'wait', tint: '#406a5b', phase: 3 } as Member] : [{ kind: 'officer-1825-bare', position: [-2.4, F, 2.2], facing: 2.4, clip: line >= 2 ? 'kneel' : 'listen', tint: '#31415c', phase: line >= 2 ? 0 : 4 } as Member]),
+        ...(mine ? [{ kind: 'victorian-gent', position: [-1.5, F, 2.2], facing: 2.5, clip: 'wait', tint: '#406a5b', phase: 3 } as Member] : [{ kind: 'officer-1825-bare', position: [-2.4, F, 2.2], facing: 2.4, clip: prince && line >= 2 ? 'kneel' : 'listen', tint: id === 'promise' ? '#5a2f33' : '#31415c', phase: line >= 2 ? 0 : 4 } as Member].slice(prisoner ? 1 : 0)),
         { kind: 'guard-1825', position: [-4.8, F, 3.6], facing: 2.1, clip: 'breathe', tint: '#4a5f50', phase: 1 }, { kind: 'guard-1825', position: [.2, F, 4.6], facing: 2.8, clip: 'breathe', tint: '#4a5f50', phase: 3 },
         { kind: 'guard-1825', position: [-4.6, F, -5], facing: .3, clip: 'breathe', tint: '#4a5f50', phase: 5 }, { kind: 'guard-1825', position: [4.9, F, -5.3], facing: -.2, clip: 'breathe', tint: '#4a5f50', phase: 7 },
         { kind: 'officer-1825-bare', position: [6.9, F, -1.2], facing: -1.4, clip: 'desk', tint: '#31415c', phase: 2 }, { kind: 'officer-1825-bare', position: [8.8, F, -4.2], facing: -.9, clip: 'listen', tint: '#5a2f33', phase: 6 },
         ...(mine ? [{ kind: 'officer-1825-bare', position: [-8.8, F, -3.4], facing: .9, clip: 'think', tint: '#31415c', phase: 4 } as Member] : [{ kind: 'victorian-gent', position: [-8.4, F, 1.6], facing: 1.4, clip: 'wait', tint: '#406a5b', phase: 3 }, { kind: 'officer-1825-bare', position: [-9.8, F, -.4], facing: 1.1, clip: 'listen', tint: GREEN, phase: 8 }] as Member[]),
-    ], [mine, line]);
+    ], [mine, line, id, prince, prisoner]);
     return <>
         <Room width={30} depth={14} height={14.4} look={look} back={PANES} />
-        {PANES.map(({ at, y, w, h }) => <group key={at}><Sash at={[at, y, -7]} w={w} h={h} cols={3} rows={6} frame="#e9e0c8" /><Drapes at={[at, y + h + .5, -6.7]} w={w + 2.6} h={h + 1.5} cloth="#8a6a2c" /></group>)}
+        {PANES.map(({ at, y, w, h }) => <group key={at}><Sash at={[at, y, -7]} w={w} h={h} cols={3} rows={6} frame="#e9e0c8" /><Drapes at={[at, y - .6, -6.8]} w={w} h={h + .7} cloth="#8a6a2c" /></group>)}
         <Rug at={[0, F, 0]} w={19} d={10.4} pattern={carpet} />
         <group position={[0, F, -6.85]}><Model build={marble} scale={M * 1.12} roughness={.36} metalness={0} grain="none" /><Candles at={[[-.5, 1.1, -.1], [.05, 1.3, 0], [.5, 1, -.1]]} light={[0, 2, 2]} power={46} reach={16} size={2.8} /></group>
         <Painting at={[0, 9.7, -6.8]} size={[6.6, 5]} seed={3} />
@@ -69,7 +71,9 @@ export function WinterPalace() {
         <hemisphereLight args={['#c79a78', '#33221e', .24]} />
         {/* the Tsar, twenty-nine years old, behind his desk */}
         <Notable model="nicholas" at={[2.9, F, -2.75]} facing={-.42} metre={M * 1.07} clip={mine ? 'present' : 'talk'} />
-        <Crowd key={mine ? 'mine' : 'prince'} metre={M} members={people} />
+        {/* the man from Vasilkov, wounded, in chains, on the chair that they had to bring him */}
+        {prisoner && <><Notable model="muravyov" at={[-2.6, F, 2]} facing={2.4} metre={M} clip="sit" /><Chairs style="plain" cloth="#5a4030" frame="#4b2f1f" scale={M} places={CHAIR} /></>}
+        <Crowd key={mine ? 'mine' : id} metre={M} members={people} />
     </>;
 }
 
