@@ -293,54 +293,6 @@ export function buildThrowerArm() {
     ]);
 }
 
-/** War elephant under a quilted cloth and a carved castle. */
-export function buildElephant() {
-    const hide = '#77706a', fold = '#615b56', out: BufferGeometry[] = [];
-    const tube = (points: Triple[], radii: number[], colour = hide, sides = 14) => {
-        const curve = new CatmullRomCurve3(points.map(p => new Vector3(...p))), rings = 22;
-        const g = new TubeGeometry(curve, rings, 1, sides);
-        const at = g.attributes.position, centre = new Vector3(), v = new Vector3();
-        for (let i = 0; i <= rings; i++) {
-            curve.getPointAt(i / rings, centre);
-            const f = i / rings * (radii.length - 1), k = Math.min(Math.floor(f), radii.length - 2);
-            const r = radii[k] + (radii[k + 1] - radii[k]) * (f - k);
-            for (let j = 0; j <= sides; j++) {
-                const n = i * (sides + 1) + j;
-                v.fromBufferAttribute(at, n).sub(centre).multiplyScalar(r).add(centre);
-                at.setXYZ(n, v.x, v.y, v.z);
-            }
-        }
-        g.computeVertexNormals();
-        out.push(piece(g, colour));
-    };
-    tube([[0, 1.95, -1.75], [0, 2.1, -1.3], [0, 2.02, -.4], [0, 2.0, .5], [0, 2.15, 1.1], [0, 2.3, 1.45]], [.25, .82, .98, .98, .78, .5]);
-    out.push(piece(new SphereGeometry(.58, 20, 16), hide, [0, 2.5, 1.66], [.2, 0, 0], [.95, 1.12, .95]), piece(new SphereGeometry(.3, 14, 10), hide, [0, 2.86, 1.6], [0, 0, 0], [1.4, .8, 1]));
-    tube([[0, 2.35, 2.0], [0, 1.95, 2.32], [0, 1.35, 2.4], [0, .8, 2.36], [0, .45, 2.5], [0, .42, 2.72]], [.3, .24, .18, .14, .1, .07]);
-    tube([[0, 2.1, -1.95], [0, 1.6, -2.16], [0, 1.05, -2.12]], [.07, .045, .05], fold, 8);
-    for (const s of [-1, 1]) {
-        tube([[s * .55, 2, .85], [s * .55, 1.1, .92], [s * .55, .5, .84], [s * .55, 0, .88]], [.42, .27, .23, .29]);
-        tube([[s * .55, 2, -1.05], [s * .56, 1.15, -.95], [s * .55, .6, -1.2], [s * .55, 0, -1.12]], [.5, .3, .23, .29]);
-        out.push(piece(new SphereGeometry(.62, 16, 12), fold, [s * .78, 2.42, 1.35], [.1, s * -.75, s * .12], [.09, 1.02, .82]));
-        tube([[s * .27, 2.1, 1.98], [s * .33, 1.72, 2.4], [s * .3, 1.68, 2.85], [s * .24, 1.95, 3.2]], [.085, .075, .055, .012], '#efe6cf', 10);
-        out.push(piece(new SphereGeometry(.05, 8, 6), '#17120e', [s * .47, 2.55, 2.0]));
-        for (const z of [.9, -1.1]) for (let k = -1; k < 2; k++) out.push(piece(new SphereGeometry(.07, 6, 5), '#c7bda8', [s * .55 + k * .13, .06, z + .24]));
-        // cloth falls down each flank
-        out.push(piece(new BoxGeometry(.05, 1.25, 1.75), '#8c2a35', [s * .99, 1.95, -.25], [0, 0, s * .1]), piece(new BoxGeometry(.06, .12, 1.79), '#d9a94c', [s * 1.05, 1.36, -.25], [0, 0, s * .1]));
-        for (let i = 0; i < 8; i++) out.push(piece(new SphereGeometry(.05, 6, 5), '#e4bd62', [s * 1.07, 1.26, -1.05 + i * .23]));
-    }
-    out.push(piece(new BoxGeometry(1.75, .1, 1.75), '#8c2a35', [0, 2.96, -.25]), piece(new BoxGeometry(.7, .04, .6), '#8c2a35', [0, 3.12, 1.6], [.25, 0, 0]));
-    // the castle
-    const wood = '#8a5f35';
-    out.push(piece(new BoxGeometry(1.3, .08, 1.3), wood, [0, 3.06, -.25]));
-    for (const s of [-1, 1]) for (const [a, b] of [[s * .64, null], [null, s * .64]] as const) {
-        out.push(piece(new BoxGeometry(a === null ? 1.3 : .06, .55, a === null ? .06 : 1.3), wood, [a ?? 0, 3.36, (b ?? 0) - .25]));
-        out.push(piece(new BoxGeometry(a === null ? 1.36 : .08, .07, a === null ? .08 : 1.36), '#d9a94c', [a ?? 0, 3.64, (b ?? 0) - .25]));
-    }
-    for (const x of [-.6, .6]) for (const z of [-.85, .35]) out.push(piece(pipe(.035, 1.3, .03, 8), wood, [x, 4.1, z]));
-    out.push(piece(new CylinderGeometry(.05, 1.05, .5, 4, 1), '#8c2a35', [0, 5, -.25], [0, Math.PI / 4, 0]), piece(new SphereGeometry(.08, 10, 8), '#e4bd62', [0, 5.28, -.25]));
-    return join(out);
-}
-
 // ─── Missiles, pointing up ─────────────────────────────────────────────────
 export function buildArrow(feather: string) {
     return join([

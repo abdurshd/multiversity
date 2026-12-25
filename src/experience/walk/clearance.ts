@@ -22,9 +22,10 @@ function solid(node: Object3D): node is Mesh {
     return skins.every(m => m.visible && !m.transparent && m.depthWrite);
 }
 
-/** With trees the crowns count as well, for a lens that hangs high over a field instead of walking under them.
+/** With trees the crowns count as well, for a lens that hangs high over a field instead of walking under them;
+    a number says at what part of a tree's height its crown begins.
     With a metre the plan also says where a walker of that scale cannot pass. */
-export function surveyStreet(scene: Object3D, bounds: readonly [number, number, number, number], floor: number, trees = false, metre = 0): Clearance {
+export function surveyStreet(scene: Object3D, bounds: readonly [number, number, number, number], floor: number, trees: boolean | number = false, metre = 0): Clearance {
     const margin = 42, left = bounds[0] - margin, top = bounds[2] - margin;
     const wide = Math.ceil((bounds[1] - bounds[0] + margin * 2) / CELL), deep = Math.ceil((bounds[3] - bounds[2] + margin * 2) / CELL);
     const low = new Float32Array(wide * deep).fill(Infinity), high = new Float32Array(wide * deep).fill(-Infinity), wall = new Uint8Array(wide * deep);
@@ -75,7 +76,7 @@ export function surveyStreet(scene: Object3D, bounds: readonly [number, number, 
                 for (let x = Math.floor((a.x - reach - left) / CELL); x <= (a.x + reach - left) / CELL; x++) for (let z = Math.floor((a.z - reach - top) / CELL); z <= (a.z + reach - top) / CELL; z++) {
                     if (x < 0 || z < 0 || x >= wide || z >= deep) continue;
                     const k = z * wide + x;
-                    low[k] = Math.min(low[k], a.y + tall * .3);
+                    low[k] = Math.min(low[k], a.y + tall * (trees === true ? .3 : trees));
                     high[k] = Math.max(high[k], a.y + tall * .95);
                 }
             }
