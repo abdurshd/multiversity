@@ -51,6 +51,12 @@ const ParisTerror = lazy(() => revolution().then(m => ({ default: m.ParisTerror 
 const ValmyField = lazy(() => revolution().then(m => ({ default: m.ValmyField })));
 const Varennes = lazy(() => revolution().then(m => ({ default: m.Varennes })));
 
+const Flight = () => import('./revolution/Flight');
+const CoachHouse = lazy(() => Flight().then(m => ({ default: m.CoachHouse })));
+const SainteMenehould = lazy(() => Flight().then(m => ({ default: m.SainteMenehould })));
+const Ferry = lazy(() => import('./colonial/Ferry').then(m => ({ default: m.Ferry })));
+const NightTrain = lazy(() => import('./civilwar/NightTrain').then(m => ({ default: m.NightTrain })));
+const SleepingCar = lazy(() => import('./civilwar/NightTrain').then(m => ({ default: m.SleepingCar })));
 const civilwar = () => import('./civilwar');
 const AntietamField = lazy(() => civilwar().then(m => ({ default: m.AntietamField })));
 const CharlestonHarbor = lazy(() => civilwar().then(m => ({ default: m.CharlestonHarbor })));
@@ -267,6 +273,11 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [-50, 60, -40], ambient: 0.32, ground: '#4c5a3c', groundVar: '#3e4a31',
         disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 16 }, clouds: false,
     },
+    'coach-house-1791': { skyTop: '#0d1324', skyHorizon: '#2f3550', fog: '#1d1813', sun: '#9fb4e0', sunPos: [30, 50, 40], ambient: .3, ground: '#4a4034', groundVar: '#3f362c', disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 16 }, clouds: false },
+    'sainte-menehould': { skyTop: '#33457a', skyHorizon: '#e0a184', fog: '#a78a86', sun: '#ffbb85', sunPos: [-70, 20, 34], ambient: .42, ground: '#7d745f', groundVar: '#6c6552', disc: { pos: [-300, 60, 120], color: '#ffd2a0', size: 24 }, clouds: true },
+    'delaware-1776': { skyTop: '#18222f', skyHorizon: '#49586a', fog: '#3a4857', sun: '#b9c9e2', sunPos: [-46, 58, 30], ambient: .4, ground: '#cfdae4', groundVar: '#b3c1ce', disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 16 }, clouds: true },
+    'night-train-1861': { skyTop: '#0e1626', skyHorizon: '#2e384c', fog: '#1f2430', sun: '#9fb4e0', sunPos: [40, 60, 40], ambient: .34, ground: '#5a544b', groundVar: '#4d483f', disc: { pos: [200, 260, -300], color: '#eef2ff', size: 16 }, clouds: true },
+    'sleeping-car-1861': { skyTop: '#0e1626', skyHorizon: '#2e384c', fog: '#1a1512', sun: '#9fb4e0', sunPos: [40, 60, 40], ambient: .26, ground: '#3a332b', groundVar: '#332d26', disc: { pos: [200, 260, -300], color: '#eef2ff', size: 16 }, clouds: false },
     'valmy': {
         skyTop: '#7b93ad', skyHorizon: '#d9dcd6', fog: '#cfd3cf', sun: '#fbefd8',
         sunPos: [60, 60, 80], ambient: 0.5, ground: '#7f8a50', groundVar: '#6e7845',
@@ -592,10 +603,10 @@ const ENV: Record<EnvironmentId, EnvDef> = {
 /** Worlds floating in space: no ground at all. */
 const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000']);
 
-const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916']);
+const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916', 'delaware-1776']);
 
 /** Rooms and halls, which bring their own lamps and need no country outside. */
-const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
+const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre', 'coach-house-1791', 'sleeping-car-1861']);
 
 /** Places kept clean: laboratories, wards, offices and the cities of the coming centuries. */
 const CLEAN: Partial<Record<EnvironmentId, number>> = {
@@ -603,7 +614,7 @@ const CLEAN: Partial<Record<EnvironmentId, number>> = {
     'council-3000': .12, 'white-house-1962': .2, 'serpukhov-1983': .3, 'moscow-1950': .25, 'washington-1950': .2, 'seoul-1983': .45, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'union-hall-1991': .25, 'smolny-1917': .4, 'telegraph-1917': .35, 'tauride-1918': .3, 'reykjavik-1986': .5, 'fords-theatre': .35,
 };
 
-const NIGHT = new Set<EnvironmentId>(['samarkand-roof-1404', 'varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991', 'sargasso-1962', 'konstanz-1939']);
+const NIGHT = new Set<EnvironmentId>(['samarkand-roof-1404', 'varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991', 'sargasso-1962', 'konstanz-1939', 'delaware-1776', 'night-train-1861', 'coach-house-1791', 'sleeping-car-1861']);
 
 /** How closed the sky is where it is not simply clear or fair. */
 const COVER: Partial<Record<EnvironmentId, number>> = {
@@ -722,6 +733,16 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <ParisTerror />
             ) : environment === 'varennes' ? (
                 <Varennes />
+            ) : environment === 'coach-house-1791' ? (
+                <CoachHouse />
+            ) : environment === 'sainte-menehould' ? (
+                <SainteMenehould />
+            ) : environment === 'delaware-1776' ? (
+                <Ferry />
+            ) : environment === 'night-train-1861' ? (
+                <NightTrain />
+            ) : environment === 'sleeping-car-1861' ? (
+                <SleepingCar />
             ) : environment === 'valmy' ? (
                 <ValmyField />
             ) : environment === 'marengo' ? (

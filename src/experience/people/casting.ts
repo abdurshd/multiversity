@@ -58,10 +58,10 @@ export const soldiery: Record<Period, string[]> = {
 export function periodOf(environment: EnvironmentId): Period {
     switch (environment) {
         case 'samarkand-day': case 'samarkand-dusk': case 'winter-march': case 'bibi-khanym-1404': case 'samarkand-roof-1404': case 'great-wall': case 'anatolia': return 'timurid';
-        case 'philadelphia': case 'philadelphia-winter': case 'valley-forge': case 'yorktown': case 'versailles': case 'london': return 'colonial';
-        case 'paris-1789': case 'paris-terror': case 'varennes': case 'valmy': case 'marengo': return 'revolution';
+        case 'philadelphia': case 'philadelphia-winter': case 'valley-forge': case 'delaware-1776': case 'yorktown': case 'versailles': case 'london': return 'colonial';
+        case 'paris-1789': case 'paris-terror': case 'varennes': case 'coach-house-1791': case 'sainte-menehould': case 'valmy': case 'marengo': return 'revolution';
         case 'senate-1825': case 'senate-1825-dusk': case 'assembly-1825': case 'winter-palace-1825': case 'fortress-1826': case 'siberia-1828': return 'imperial';
-        case 'springfield': case 'washington-1861': case 'charleston-harbor': case 'antietam': case 'gettysburg': case 'fords-theatre': return 'victorian';
+        case 'springfield': case 'night-train-1861': case 'sleeping-car-1861': case 'washington-1861': case 'charleston-harbor': case 'antietam': case 'gettysburg': case 'fords-theatre': return 'victorian';
         case 'sarajevo-1914': case 'berlin-1914': case 'konopiste-1914': case 'konopiste-1916': case 'marne-1914': case 'paris-1914': case 'western-front': case 'compiegne': case 'washington-1917': return 'edwardian';
         case 'petrograd-1917': case 'smolny-1917': case 'telegraph-1917': case 'tauride-1918': return 'petrograd';
         case 'munich-1923': case 'munich-court-1924': case 'reich-office-1933': case 'berlin-1933': case 'berlin-fire-1933': case 'wolfsschanze-1944': case 'berlin-1944': case 'burgerbrau-1939': case 'konstanz-1939': return 'interwar';

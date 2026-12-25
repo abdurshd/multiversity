@@ -11,8 +11,10 @@ import { wear } from '../look/surfaces';
 import { useExperience } from '../store';
 import type { RideBeat, RideId } from '../types';
 import { Airlift } from './Airlift';
+import { Argonne, Champagne } from './Coach';
 import { takeReins } from './controls';
 import { arrivesWell } from './courses';
+import { Delaware } from './Delaware';
 import { drive, type Blow } from './drive';
 import { RunContext, startRun, useRideView, type Run } from './run';
 import { Marne } from './Marne';
@@ -56,9 +58,22 @@ const LIGHTS: Record<RideId, Light> = {
         sky: { top: '#6f7d88', horizon: '#bcc3c4', ground: '#59666a', sun: '#e9dcc4', sunAt: [64, 20, 30], cover: .97, disc: 1.2 },
         haze: '#a5afb1', thick: [.0017, .0013], sun: { colour: '#e8dfce', power: 1.5 }, fill: { sky: '#b9c6cc', ground: '#5d6a6c', power: .8 }, air: 1, wear: .85,
     },
+    // the last hour of the longest day, with the sun low on the left behind the coach
+    champagne: {
+        sky: { top: '#4a6192', horizon: '#eeb98e', ground: '#b89f78', sun: '#ffc382', sunAt: [82, 15, 26], cover: .4, disc: 1.5 },
+        haze: '#d9ad92', thick: [.0013, .0017], sun: { colour: '#ffbd7a', power: 3.9 }, fill: { sky: '#a7a6cf', ground: '#a08a64', power: .55 }, air: .74, wear: .6,
+    },
+    argonne: {
+        sky: { top: '#0f1a30', horizon: '#3c4d6a', ground: '#171e2a', sun: '#c9d8f2', sunAt: [-48, 46, -30], cover: .3, disc: 1.4, night: true },
+        haze: '#28374f', thick: [.0032, .0026], sun: { colour: '#bccff2', power: 4 }, fill: { sky: '#7890bd', ground: '#43464a', power: 1.5 }, air: 1.6, wear: .8,
+    },
+    delaware: {
+        sky: { top: '#18222f', horizon: '#49586a', ground: '#1f2932', sun: '#c4d1e4', sunAt: [-40, 52, -34], cover: .88, disc: 1.2, night: true },
+        haze: '#3a4857', thick: [.0052, .0046], sun: { colour: '#b9c9e2', power: 2.6 }, fill: { sky: '#8497b0', ground: '#59636c', power: 1.7 }, air: 1.7, wear: .8,
+    },
 };
 
-const WORLDS: Record<RideId, ComponentType> = { steppe: Steppe, marne: Marne, mars: Mars, airlift: Airlift, omaha: Omaha };
+const WORLDS: Record<RideId, ComponentType> = { steppe: Steppe, marne: Marne, mars: Mars, airlift: Airlift, omaha: Omaha, champagne: Champagne, argonne: Argonne, delaware: Delaware };
 
 const STEP = 1 / 60, SHAKE: Record<Blow, number> = { cart: .6, stone: .6, ice: .5, reeds: .06, drift: .12, shy: .34, gust: .55, wave: .42, mine: 1, tyres: .5 };
 
@@ -69,6 +84,9 @@ const LENS: Record<RideId, { lean: number; tremble: number; end: [round: number,
     mars: { lean: -.25, tremble: .12, end: [.82, .22, -.24, 0, .3] },
     airlift: { lean: .42, tremble: .05, end: [2.45, -.08, -.6, 3.4, .94] },
     omaha: { lean: .5, tremble: .05, end: [0, -.9, -.47, -.1, .3] },
+    champagne: { lean: .2, tremble: .1, end: [.7, .12, -.2, .2, .3] },
+    argonne: { lean: .2, tremble: .1, end: [.34, .05, -.24, .6, .6] },
+    delaware: { lean: .4, tremble: .04, end: [.5, .1, -.2, .2, .3] },
 };
 
 /** Moves the ride on and shows it: runs before everything that is drawn. */
@@ -110,7 +128,9 @@ function Ride({ run, ready }: { run: Run; ready: boolean }) {
             sound.wind(go.over ? .25 : .2 + pace * .5);
             const beat = Math.floor(go.gone / (go.speed > 5 ? 1.05 : .62));
             if (beat !== l.hoof && go.speed > .5 && !go.air) { l.hoof = beat; if (beat % 4 !== 3 || go.speed < 5) sound.hoof(track.bed(go.x, go.z) > .5 ? 'ice' : 'snow', pace); }
-        } else if (mount.craft) {
+        } else if (run.id === 'delaware') sound.wind(.5 + Math.sin(run.clock * .4) * .12);
+        else if (run.id === 'champagne' || run.id === 'argonne') sound.wind(.1 + pace * .22);
+        else if (mount.craft) {
             const flies = mount.craft === 'plane', revs = go.speed / mount.cruise;
             // engines are throttled back on the way down, opened wide to go round again, and cut at the stand
             if (flies) sound.motor(go.rest > 5 ? null : 'props', go.over ? .1 : go.air ? MathUtils.clamp(.45 + go.rise * .045 + (revs - 1) * 1.4, .14, 1) : .3);
@@ -129,7 +149,7 @@ function Ride({ run, ready }: { run: Run; ready: boolean }) {
         const opening = run.still || !ready || l.swing === 0 ? 0 : 1 - smooth(run.clock, .4, 3.4);
         if (ready && opening === 0) l.swing = 0;
         l.side += ((go.over ? smooth(go.rest, .3, 5) : 0) - l.side) * follow(1.6);
-        const angle = l.turn + Math.PI + opening * 2.2 + l.side * round, far = back * (1 - opening * .12 + l.side * away + (run.still ? 0 : pace * .1)), high = up * (1 - opening * .42 + l.side * lift);
+        const angle = l.turn + Math.PI + (course.aside ?? 0) * (1 - l.side) + opening * 2.2 + l.side * round, far = back * (1 - opening * .12 + l.side * away + (run.still ? 0 : pace * .1)), high = up * (1 - opening * .42 + l.side * lift);
         const z = go.z + Math.cos(angle) * far, room = course.room ?? Infinity, x = MathUtils.clamp(go.x + Math.sin(angle) * far, track.x(z) - room, track.x(z) + room);
         l.up += (go.y - l.up) * follow(go.air ? 3 : 7);
         eye.set(x, Math.max(l.up + high, track.ground(x, z) + .75), z);
@@ -160,7 +180,7 @@ function Ride({ run, ready }: { run: Run; ready: boolean }) {
 }
 
 export default function RideScene({ beat, ready, fine }: { beat: RideBeat; ready: boolean; fine: boolean }) {
-    const run = useMemo(() => startRun(beat.course), [beat.course]), light = LIGHTS[beat.course], World = WORLDS[beat.course];
+    const run = useMemo(() => startRun(beat.course, useExperience.getState().flags.includes('light-carriages')), [beat.course]), light = LIGHTS[beat.course], World = WORLDS[beat.course];
     useLayoutEffect(() => { wear.value = light.wear; useRideView.setState({ done: 0, steered: false }); }, [light, run]);
     return <RunContext.Provider value={run}>
         <Ride run={run} ready={ready} />

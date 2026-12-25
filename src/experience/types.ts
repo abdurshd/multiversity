@@ -347,7 +347,7 @@ export interface BattleBeat {
 }
 
 /** Which road is ridden; `ride/courses` lays it out. */
-export type RideId = 'steppe' | 'marne' | 'mars' | 'airlift' | 'omaha';
+export type RideId = 'steppe' | 'marne' | 'mars' | 'airlift' | 'omaha' | 'champagne' | 'argonne' | 'delaware';
 export type RideTime = 'early' | 'late';
 
 /** What waits at the end of a ride. The flag is remembered in later lines and never decides an ending. */
@@ -402,6 +402,7 @@ export type EnvironmentId =
     | 'anatolia'
     | 'philadelphia'
     | 'valley-forge'
+    | 'delaware-1776'
     | 'yorktown'
     | 'versailles'
     | 'london'
@@ -409,10 +410,14 @@ export type EnvironmentId =
     | 'paris-1789'
     | 'paris-terror'
     | 'varennes'
+    | 'coach-house-1791'
+    | 'sainte-menehould'
     | 'valmy'
     | 'marengo'
     | 'springfield'
     | 'washington-1861'
+    | 'night-train-1861'
+    | 'sleeping-car-1861'
     | 'charleston-harbor'
     | 'antietam'
     | 'gettysburg'
