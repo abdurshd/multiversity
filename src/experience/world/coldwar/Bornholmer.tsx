@@ -93,7 +93,7 @@ const HOUSES: House[] = [[-24, 24, HALF], [-24, 40, HALF], [-24, 56, HALF], [24,
 
 const COATS = ['#5f6f7a', '#7a6a58', '#8a5f55', '#4f5a4c', '#8f8570', '#6a5f78', '#a39a86', '#3f4a58'];
 const people = (kinds: string[], count: number, seed: number, area: (r: () => number) => [number, number], facing: number, clips: ClipName[], gap = .72): Member[] => { const r = mulberry32(seed), out: Member[] = []; for (let i = 0, tries = 0; i < count && tries < count * 14; tries++) { const [x, z] = area(r); if (out.some(m => Math.hypot(m.position[0] - x, m.position[2] - z) < gap) || [...BLUE, ...BEIGE, ...GREY].some(c => Math.abs(c.at[0] - x) < 1.2 && Math.abs(c.at[2] - z) < 2.3)) continue; const kind = kinds[Math.floor(r() * kinds.length)]; out.push({ kind, position: [x, 0, z], facing: facing + (r() - .5) * .8, clip: clips[Math.floor(r() * clips.length)], phase: r() * 9, tint: COATS[Math.floor(r() * 8)], size: kind === 'boy' || kind === 'girl' || kind === 'modern-boy' ? .76 : .95 + r() * .09 }); i++; } return out; };
-const NIGHT_KINDS = ['modern-man-1', 'modern-woman-1', 'coat-woman', 'modern-man-3', 'winter-man', 'modern-man-2', 'modern-woman-2', 'modern-woman-4', 'modern-man-5', 'coat-man'];
+const NIGHT_KINDS = ['modern-man-1', 'modern-woman-1', 'modern-woman-6', 'modern-man-3', 'winter-man', 'modern-man-2', 'modern-woman-2', 'modern-woman-4', 'modern-man-5', 'coat-man'];
 /** "Tor auf! Open the gate!" */
 const CROWD = people(NIGHT_KINDS, 170, 1989, r => [(r() * 2 - 1) * 9.2, 5.2 + r() ** 1.3 * 42], Math.PI, ['cheer', 'urge', 'look', 'clap', 'talk', 'argue', 'wait', 'listen']);
 const guard = (x: number, z: number, facing: number, clip: ClipName, phase: number): Member => ({ kind: 'police', position: [x, 0, z], facing, clip, phase, tint: '#77806c' });

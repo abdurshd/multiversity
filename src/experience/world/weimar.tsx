@@ -392,7 +392,9 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
     const lamps = useMemo<Vec3[]>(() => [[-30, 0, -36], [30, 0, -36], [-30, 0, -4], [30, 0, -4], [-30, 0, 28], [30, 0, 28]], []);
     const torchlight = id === 'torchlight';
     const marching = id === 'dictatorship' || torchlight;
-    const burning = variant === 'fire' && !torchlight;
+    // the general strike: no lamp from the Alps to the Baltic
+    const blackout = id === 'strike-holds';
+    const burning = variant === 'fire' && !torchlight && !blackout;
     const peaceful = ['golden-years', 'quiet-years', 'republic-holds', 'sa-crushed'].includes(id) || ending === 'republic-endures' || ending === 'republic-defended';
     const troops = id === 'army-rule' || ending === 'generals' || ending === 'generals-decree';
     if (variant === '1944') {
@@ -425,7 +427,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
             <Surface at={[0, 0.06, -46]} size={[110, 12]} kind="gravel" tile={6} />
             <Reichstag burning={burning} imperial={(marching && !torchlight) || troops} />
             <Grove positions={[[-58, 0, -40], [-62, 0, -18], [-58, 0, 6], [-62, 0, 30], [58, 0, -40], [62, 0, -18], [58, 0, 6], [62, 0, 30], [-74, 0, -70], [76, 0, -72]]} seed={31} />
-            <Lamps points={lamps} height={8} lit={variant === 'fire'} pools={variant === 'fire' ? .11 : undefined} />
+            <Lamps points={lamps} height={8} lit={variant === 'fire' && !blackout} pools={variant === 'fire' && !blackout ? .11 : undefined} />
             {burning && <>
                 <Crowd spots={[{ at: [-18, 0, -20], count: 26, spread: 14, facing: Math.PI }, { at: [20, 0, -16], count: 26, spread: 14, facing: Math.PI }]} palette={civilians} seed={77} />
                 <Model build={cityCar} position={[-9, .05, -40]} rotation={[0, .2, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />

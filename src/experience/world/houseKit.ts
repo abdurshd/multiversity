@@ -33,15 +33,16 @@ const GROUND = 4.1, STOREY = 3.35;
 const shade = (colour: string, by: number) => `#${new Color(colour).offsetHSL(0, 0, by).getHexString()}`;
 
 /** One sheet of glass: its middle, size and the way it faces. */
-export interface Pane { x: number; y: number; z: number; w: number; h: number; turn: number; shop?: boolean }
+export interface Pane { x: number; y: number; z: number; w: number; h: number; turn: number; shop?: boolean; /** Glazed on into the half circle above it. */ arched?: boolean }
 
-function pane({ x, y, z, w, h, turn, shop }: Pane, id: number) {
-    const g = new BufferGeometry(), c = Math.cos(turn), s = Math.sin(turn);
-    const corner = (u: number, v: number) => [x + c * (u - .5) * w, y + (v - .5) * h, z - s * (u - .5) * w];
-    const spots = [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]];
+function pane({ x, y, z, w, h, turn, shop, arched }: Pane, id: number) {
+    const g = new BufferGeometry(), c = Math.cos(turn), s = Math.sin(turn), all = arched ? h + w / 2 : h, top = h / all;
+    const corner = (u: number, v: number) => [x + c * (u - .5) * w, y - h / 2 + v * all, z - s * (u - .5) * w];
+    const spots = [[0, 0], [1, 0], [1, top], [0, 0], [1, top], [0, top]];
+    if (arched) for (let i = 0, n = 12; i < n; i++) spots.push([.5, top], ...[i, i + 1].map(k => [.5 + Math.cos(Math.PI * k / n) / 2, top + Math.sin(Math.PI * k / n) * w / 2 / all]));
     g.setAttribute('position', new BufferAttribute(new Float32Array(spots.flatMap(([u, v]) => corner(u, v))), 3));
     g.setAttribute('normal', new BufferAttribute(new Float32Array(spots.flatMap(() => [s, 0, c])), 3));
-    g.setAttribute('paneAt', new BufferAttribute(new Float32Array(spots.flatMap(([u, v]) => [u, v, shop ? -id : id, w / h])), 4));
+    g.setAttribute('paneAt', new BufferAttribute(new Float32Array(spots.flatMap(([u, v]) => [u, v, shop ? -id : id, w / all])), 4));
     return g;
 }
 

@@ -46,7 +46,7 @@ export function mason(seed = 0) {
         /** A sash window with its middle at x, y. */
         const sash = (x: number, y: number, w: number, h: number, { cols = 3, rows = 4, frame = '#efeadd', trim = '#e4dccb', head = 'flat', shutters, panelled = false }: SashStyle = {}) => {
             const [px, py, pz] = spot(x, y, .02);
-            panes.push({ x: px, y: py, z: pz, w, h, turn });
+            panes.push({ x: px, y: py, z: pz, w, h, turn, arched: head === 'arch' && trim !== 'none' });
             const t = .09;
             for (const k of [-1, 1]) bar(t, h + t, .1, x + k * (w / 2), y, .05, frame);
             bar(w + t, t, .1, x, y + h / 2, .05, frame);
@@ -59,8 +59,6 @@ export function mason(seed = 0) {
                 if (head === 'arch') {
                     const fan = new TorusGeometry(w / 2 + .1, .09, 5, 18, Math.PI);
                     put(fan, trim, x, y + h / 2, .08);
-                    const lunette = new CylinderGeometry(w / 2 + .04, w / 2 + .04, .04, 18, 1, false, -Math.PI / 2, Math.PI).rotateX(Math.PI / 2);
-                    put(lunette, '#26323a', x, y + h / 2, .01);
                     for (const a of [.5, 1.05, 1.57, 2.09, 2.64]) { const g = new BoxGeometry(w / 2, .03, .05).translate(w / 4, 0, 0).rotateZ(a); put(g, frame, x, y + h / 2, .05); }
                     bar(.2, .3, .2, x, y + h / 2 + w / 2 + .12, .1, trim);
                 } else if (head !== 'none') {
