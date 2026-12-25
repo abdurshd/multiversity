@@ -86,7 +86,7 @@ const DRUMMER = { x: -7.7, z: 11.6, facing: .75 };
 function Drummer() {
     const [x, z, f] = [DRUMMER.x, DRUMMER.z, DRUMMER.facing];
     return <>
-        <Crowd metre={METRE} members={[{ kind: 'boy', position: [x, FLOOR, z], facing: f, clip: 'wait', tint: '#3c5a49', size: 1.12 }]} />
+        <Crowd metre={METRE} members={[{ kind: 'muzhik-boy', position: [x, FLOOR, z], facing: f, clip: 'wait', tint: '#3c5a49', size: 1.12 }]} />
         <Model build={drum} position={[x + Math.sin(f) * .5, FLOOR + 1.28, z + Math.cos(f) * .5]} rotation={[.34, f, 0]} scale={METRE * .92} roughness={.5} metalness={.15} grain="none" />
     </>;
 }
@@ -171,18 +171,18 @@ const onSite = (x: number, y: number, z: number): [number, number, number] => {
 };
 const TOWN: Member[] = [
     ...Array.from({ length: 22 }, (_, i): Member => ({
-        kind: ['muzhik', 'boy', 'muzhik-2', 'headscarf-woman', 'yamshchik'][i % 5], position: onSite(-10.6 + (i * 4.7) % 21.4, DECKS[i % 3] + .04, -.9 - (i % 2) * .5), facing: SITE.turn + ((i * 7) % 5 - 2) * .14,
+        kind: ['muzhik', 'muzhik-boy', 'muzhik-2', 'headscarf-woman', 'yamshchik'][i % 5], position: onSite(-10.6 + (i * 4.7) % 21.4, DECKS[i % 3] + .04, -.9 - (i % 2) * .5), facing: SITE.turn + ((i * 7) % 5 - 2) * .14,
         clip: (['urge', 'look', 'sit', 'talk', 'cheer', 'wait'] as const)[i % 6 === 2 ? 1 : i % 6], phase: i * 1.3, tint: wool[i % 6],
     })),
     ...Array.from({ length: 16 }, (_, i): Member => ({ kind: ['muzhik', 'winter-woman', 'muzhik-2', 'headscarf-woman'][i % 4], position: onSite(-12 + i * 1.6, 0, 10 + (i % 3) * .9), facing: SITE.turn + (i % 3 - 1) * .3, clip: i % 4 ? 'look' : 'talk', phase: i * 2.1, tint: wool[(i * 5) % 6] })),
     // three boys on the ridge of the hut
-    ...[-1.1, .2, 1.3].map((d, i): Member => ({ kind: 'boy', position: [-19 + d * .1, 5.86, 19.2 + d * 1.5], facing: .7 + i * .2, clip: 'sit', phase: i * 3, tint: wool[i] })),
+    ...[-1.1, .2, 1.3].map((d, i): Member => ({ kind: 'muzhik-boy', position: [-19 + d * .1, 5.86, 19.2 + d * 1.5], facing: .7 + i * .2, clip: 'sit', phase: i * 3, tint: wool[i] })),
 ];
 
 /** The people from the scaffolds among the soldiers, when the line opens. */
 const CROWD: Member[] = Array.from({ length: 46 }, (_, i) => {
     const a = i * 2.399, r = 1.6 + Math.sqrt(i) * 1.26;
-    return { kind: ['muzhik', 'yamshchik', 'headscarf-woman', 'guard-1825', 'muzhik-2', 'winter-woman', 'boy'][i % 7], position: [-3.4 + Math.cos(a) * r * .8, FLOOR, 6.4 + Math.sin(a) * r], facing: Math.atan2(-Math.cos(a), -Math.sin(a)) + (i % 3 - 1) * .4,
+    return { kind: ['muzhik', 'yamshchik', 'headscarf-woman', 'guard-1825', 'muzhik-2', 'winter-woman', 'muzhik-boy'][i % 7], position: [-3.4 + Math.cos(a) * r * .8, FLOOR, 6.4 + Math.sin(a) * r], facing: Math.atan2(-Math.cos(a), -Math.sin(a)) + (i % 3 - 1) * .4,
         clip: (['talk', 'listen', 'wait', 'talk2', 'nod', 'urge'] as const)[i % 6], phase: i * 1.9, tint: i % 7 === 3 ? (i % 2 ? '#465a75' : '#4f7563') : wool[i % 6] };
 });
 

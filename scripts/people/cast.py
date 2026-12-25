@@ -530,6 +530,24 @@ CROWD.update({k: dict(CROWD[base], **more) for k, base, more in (
     ('modern-man-3-mask', 'modern-man-3', dict(mask='#a9cbe0')), ('modern-man-6-mask', 'modern-man-6', dict(mask='#2c3036')), ('modern-woman-2-mask', 'modern-woman-2', dict(mask='#eef0ee')), ('modern-woman-5-mask', 'modern-woman-5', dict(mask='#a9cbe0')),
 )})
 
+CROWD['ensign-1825'] = dict(CROWD['officer-1825-bare'], avatar='Male_Adult_11')  # nineteen years old
+# Children of every time and place, from the four bodies of children there are.
+_DARK = dict(eyes='#4a2c1b', grey=dict(color='#1f1814', brows=.9))
+CROWD.update({
+    'timurid-boy': dict(avatar='Male_Child_01', **_DARK, tone='#b98a62', bald=True, garment='robe', flare=.09, hem=.24, hat='skullcap', dye={'thigh+calf': '#d9ceb6', 'foot': '#5b3a26'}, materials=dict(cloth='#e8e2d6', trim='#8f3b32', sash='#7a5a33', hat='#27434a', hat2='#d9c08a')),
+    'timurid-boy-b': dict(avatar='Male_Child_01', **_DARK, tone='#c0926a', bald=True, garment='robe', flare=.09, hem=.16, hat='skullcap', dye={'thigh+calf': '#cdbf9f', 'foot': '#4a3322'}, materials=dict(cloth='#e8e2d6', trim='#27434a', sash='#8b3235', hat='#7d2a2a', hat2='#e0c48c')),
+    'timurid-girl': dict(avatar='Female_Child_02', **_DARK, garment='dress', neck='none', flare=.1, hem=.16, folds=11, stockings='#b8453f', shoes='#5b3a26', dye={'thigh+calf': '#b8453f'}, dyed=('cloth',), materials=dict(cloth='#e8e2d6', sash='#a9813f', hat='#8b3235', hat2='#e0c48c')),
+    'colonial-boy': dict(avatar='Male_Child_01', garment='waistcoat', shell=True, vest=.08, hat='slouch', stockings='#d9d2c0', dye={'torso+arm': ('#ddd6c6', dict(contrast=0)), 'thigh': '#6b5a43'}, dyed=('cloth',), materials=dict(cloth='#e8e2d6', hat='#4a3a2b', gold='#3a2d22')),
+    'free-boy': dict(avatar='Male_Child_02', garment='waistcoat', shell=True, vest=.07, hat='flatcap', stockings='#d9d2c0', dye={'torso+arm': ('#ddd6c6', dict(contrast=0)), 'thigh': '#5d5140', 'foot': '#33271e'}, dyed=('cloth',), materials=dict(cloth='#e8e2d6', hat='#54483a', gold='#3a2d22')),
+    'colonial-girl': dict(avatar='Female_Child_01', garment='dress', flare=.2, hem=.14, folds=13, apron=True, hat='mobcap', bald=True, stockings='#d9d2c0', shoes='#33271e', dye={'thigh+calf': '#d9d2c0'}, dyed=('cloth',), materials=dict(cloth='#e8e2d6', cloth2='#ede7da', sash='#ede7da', hat='#efe9dc', hat2='#c9b9a0')),
+    'paris-boy': dict(avatar='Male_Child_01', garment='waistcoat', shell=True, vest=.06, hat='beret', dye={'torso+arm': ('#d8d0bf', dict(contrast=0)), 'thigh+calf': ('#6d7076', dict(contrast=.35)), 'foot': '#33271e'}, dyed=('cloth',), materials=dict(cloth='#e8e2d6', hat='#b0302b')),
+    'muzhik-boy': dict(avatar='Male_Child_01', garment='robe', flare=.09, hem=.2, hat='papakha', boots='#8a8172', dyed=('cloth',), materials=dict(cloth='#d8d2c6', trim='#6b5a48', sash='#8a3a30', hat='#5a4838', fur='#5a4838')),
+    'muzhik-girl': dict(avatar='Female_Child_01', garment='dress', flare=.12, hem=.12, folds=11, neck='none', boots='#5b4c3e', bald=True, hat='platok', dyed=('cloth',), materials=dict(cloth='#d8d2c6', sash='#4a4038', hat='#a8453f', linen='#d9d2c2')),
+    'victorian-boy': dict(avatar='Male_Child_01', garment='tunic', shell=True, vest=.05, hat='flatcap', dye={'torso+arm': ('#d8d0bf', dict(contrast=0)), 'thigh+calf': '#5b5348', 'foot': '#33271e'}, dyed=('cloth',), materials=dict(cloth='#e8e2d6', hat='#4a4038', gold='#3a2d22')),
+    'victorian-girl': dict(avatar='Female_Child_01', garment='dress', flare=.2, hem=.26, folds=15, hat='bonnet', stockings='#e4ddce', shoes='#2a211b', dye={'thigh+calf': '#e4ddce'}, dyed=('cloth',), materials=dict(cloth='#e8e2d6', sash='#3a3230', hat='#cdbf9f', hat2='#8a3a3a')),
+    'hanbok-boy': dict(avatar='Male_Child_01', **_DARK, tone='#d8a274', garment='labcoat', shell=True, vest=.03, bottom=.06, dye={'torso+arm': ('#eee8dc', dict(contrast=.2)), 'thigh+calf': '#e4ddce', 'foot': '#2a2622'}, dyed=('cloth',), materials=dict(cloth='#eee8dc')),
+    'hanbok-girl': dict(avatar='Male_Child_01', **_DARK, tone='#dca87c', hair=dict(offset=.012, low=-.05), garment='hanbok', flare=.17, hem=.05, folds=13, dye={'foot': '#e6e0d2'}, dyed=('cloth',), materials=dict(cloth='#eee8dc', cloth2='#f1ece1', sash='#b8453f', linen='#faf7f0', hair='#1a1715')),
+})
 # Who serves a gun has laid down rifle, pack and belts. `blue` is the artillery of 1781 and 1792, `union` that of 1863 in its short red-braided jacket.
 _FREE = dict(held=[], pack=False, straps=None)
 CROWD.update({f'gunner-{k}{twin}': dict(CROWD[base + twin], **_FREE, **more) for twin in ('', '-b') for k, base, more in (

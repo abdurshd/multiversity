@@ -2,6 +2,7 @@
 import { useMemo } from 'react';
 import { MeshBasicMaterial } from 'three';
 import { join } from '../../battle/machines';
+import { SNOWED } from '../../look/foliage';
 import { Wood, type Planted } from '../../look/Wood';
 import { Crowd, type Member } from '../../people/Crowd';
 import { Notable } from '../../people/Figures';
@@ -48,20 +49,20 @@ export function Vasilkov() {
             at('guard-1825', 22.6, 14.2, -2.2, 'breathe', GREEN), at('guard-1825', 24.8, 16.8, -2, 'breathe', GREEN), at('horse', 3.7, 28.2, 0, 'idle'), at('horse-dark', 6, 28.6, 0, 'idle'), at('horse-grey', 8.3, 28.1, 0, 'idle'), at('yamshchik', 9, 24.2, -1.9, 'wait', '#6b3f30'),
         ];
         if (aloud) {
-            const random = seeded(77), kinds = ['headscarf-woman', 'muzhik', 'winter-woman', 'muzhik-2', 'muzhik', 'headscarf-woman', 'girl', 'boy', 'guard-1825'];
+            const random = seeded(77), kinds = ['headscarf-woman', 'muzhik', 'winter-woman', 'muzhik-2', 'muzhik', 'headscarf-woman', 'muzhik-girl', 'muzhik-boy', 'guard-1825'];
             for (let i = 0; i < 62; i++) { const a = -1.35 + random() * 2.7, r = 6.4 + Math.sqrt(random()) * 13, x = 1 + Math.sin(a) * r, z = -12.4 + Math.cos(a) * r, kind = kinds[i % kinds.length]; out.push(at(kind, x, z, Math.atan2(1 - x, -12.4 - z), (['listen', 'look', 'wait', 'nod', 'listen'] as const)[i % 5], kind === 'guard-1825' ? GREEN : WOOL[i % 6])); }
             return out;
         }
         // behind the ranks: women with yokes, old men, boys on the fence
-        for (const [kind, x, z, facing, clip, tint] of [['winter-woman', -24.6, -9, 1.5, 'look', 1], ['muzhik', -25, -6.6, 1.4, 'talk', 0], ['headscarf-woman', -24.4, -4.8, 1.8, 'listen', 5], ['boy', -23.6, -1.6, 1.5, 'look', 2], ['muzhik-2', -23.2, 5.6, 2, 'wait', 3], ['muzhik', 24.6, -8, -1.5, 'look', 4], ['headscarf-woman', 25.2, -5.6, -1.4, 'talk', 2], ['girl', 24.4, -3.4, -1.6, 'look', 5], ['muzhik', 24, 4.6, -2.3, 'listen', 3], ['muzhik-2', -8, 21, 2.8, 'talk', 0], ['muzhik', -9.8, 20, 2.4, 'listen', 1]] as const) out.push(at(kind, x, z, facing, clip, WOOL[tint]));
+        for (const [kind, x, z, facing, clip, tint] of [['winter-woman', -24.6, -9, 1.5, 'look', 1], ['muzhik', -25, -6.6, 1.4, 'talk', 0], ['headscarf-woman', -24.4, -4.8, 1.8, 'listen', 5], ['muzhik-boy', -23.6, -1.6, 1.5, 'look', 2], ['muzhik-2', -23.2, 5.6, 2, 'wait', 3], ['muzhik', 24.6, -8, -1.5, 'look', 4], ['headscarf-woman', 25.2, -5.6, -1.4, 'talk', 2], ['muzhik-girl', 24.4, -3.4, -1.6, 'look', 5], ['muzhik', 24, 4.6, -2.3, 'listen', 3], ['muzhik-2', -8, 21, 2.8, 'talk', 0], ['muzhik', -9.8, 20, 2.4, 'listen', 1]] as const) out.push(at(kind, x, z, facing, clip, WOOL[tint]));
         // the officers round Muravyov, and the soldiers who hold the cross-banners
-        if (square) out.push(at('officer-1825', 3.4, -9.4, 1.1, 'listen', GREEN), at('officer-1825-bare', 8, -9.8, -.9, 'talk', GREEN), at('officer-1825-bare', 11.9, 8.6, -.4, 'wait', '#31415c'), at('guard-1825', 14.3, -6.4, -1.5, 'wait', GREEN), at('guard-1825', -.8, -14.4, .2, 'breathe', GREEN), at('guard-1825', 2.8, -14.4, -.2, 'breathe', GREEN));
+        if (square) out.push(at('officer-1825', 3.4, -9.4, 1.1, 'listen', GREEN), at('officer-1825-bare', 8, -9.8, -.9, 'talk', GREEN), at('ensign-1825', 11.9, 8.6, -.4, 'wait', '#31415c'), at('guard-1825', 14.3, -6.4, -1.5, 'wait', GREEN), at('guard-1825', -.8, -14.4, .2, 'breathe', GREEN), at('guard-1825', 2.8, -14.4, -.2, 'breathe', GREEN));
         else out.push(at('guard-1825', 3.4, -9.6, .9, line >= 1 ? 'wait' : 'talk', GREEN), at('guard-1825', 7.8, -8.6, -1.1, 'listen', GREEN), ...(line >= 2 ? [at('hussar', 2, -3.4, 2.5, 'wait', '#4b6a80'), at('hussar', 8.4, -3, -2.6, 'wait', '#4b6a80'), at('hussar', 4.8, -1.6, 3, 'urge', '#4b6a80')] : []));
         return out;
     }, [square, aloud, line]);
     const trees = useMemo((): Planted[] => {
         const random = seeded(9), near: Planted[] = ([[-27, 19], [28, -14], [-30, -22], [35, 20], [15.6, -30], [-20, -34], [40, 2], [-42, 14], [12, 44], [-6, 46]] as const).map(([x, z], i) => ({ species: 'bare', at: [x, 0, z], tall: 9 + i % 4 * 2, girth: 1.1 }));
-        return [...near, ...Array.from({ length: 110 }, (_, i): Planted => { const a = random() * 6.28, r = 92 + random() * 90; return { species: i % 3 ? 'bare' : 'poplar', leaf: '#9a938a', at: [Math.cos(a) * r, 0, Math.sin(a) * r - 10], tall: 9 + random() * 9 }; })];
+        return [...near, ...Array.from({ length: 110 }, (_, i): Planted => { const a = random() * 6.28, r = 92 + random() * 90; return { species: i % 3 ? 'bare' : 'spruce', leaf: SNOWED[i % 3 + i % 2], at: [Math.cos(a) * r, 0, Math.sin(a) * r - 10], tall: 9 + random() * 9 }; })];
     }, []);
     const breath = useMemo(() => ranks.slice(0, 40).map(m => ({ x: m.position[0], z: m.position[2], facing: m.facing ?? 0, rank: 0, file: 0 })), [ranks]);
     const put = (x: number, z: number, y = 0): Vec3 => [x * M, F * .4 + y * M, z * M];
@@ -70,7 +71,7 @@ export function Vasilkov() {
         <Model build={buildBelfry} position={put(15.4, -20)} scale={M} roughness={.8} metalness={.04} grain="none" />
         <Model build={town} position={put(0, 0)} scale={M} roughness={.92} metalness={0} grain="none" />
         <mesh geometry={PANES} material={glowing} position={put(0, 0)} scale={M} />
-        {HOUSES.map((h, i) => h.smoke && <SmokeColumn key={i} at={put(h.at[0] + (h.small ? .8 : 1.3) * Math.cos(h.turn), h.at[1] - Math.sin(h.turn), 5.7)} height={13} color="#c3c9cf" spread={.36} count={8} />)}
+        {HOUSES.map((h, i) => h.smoke && <SmokeColumn key={i} at={put(h.at[0] + (h.small ? .8 : 1.3) * Math.cos(h.turn), h.at[1] - Math.sin(h.turn), 5.7)} height={13} color="#c3c9cf" spread={.62} count={22} strength={.34} />)}
         <Model build={trodden} position={[0, .07, 0]} scale={M} roughness={.96} metalness={0} grain="none" />
         <Model build={buildSweep} position={put(-9.4, 12.6)} rotation={[0, .5, 0]} scale={M} roughness={.95} metalness={0} grain="none" />
         <Model build={buildSentryBox} position={put(14.6, 9.2)} rotation={[0, -2.4, 0]} scale={M} roughness={.8} metalness={0} grain="none" />

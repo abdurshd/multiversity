@@ -15,6 +15,7 @@ export const PLACES: Partial<Record<EnvironmentId, Plan>> = {
             { path: [[-14, 13], [-5, 14], [5, 13], [12.4, 17], [12, 26], [5, 31], [-3, 27], [-9, 19.6]], loop: true, craft: ['donkey', 'barrow-timur'], haste: .85 },
         ],
         acts: [
+            { act: 'play', kinds: ['timurid-boy', 'timurid-girl', 'timurid-boy-b'], tints: ['#4f7f9c', '#c98a3f', '#8a5a86'], toy: 'ball', path: [[-12, 31], [-4, 34], [3, 30], [-3, 26], [-11, 27]] },
             { act: 'bearer', kind: 'timurid-man', tint: '#3c5a58', load: 'basket', path: [[-24, 20], [-6, 9.6], [8, 9.4, 3], [23, 13.4], [8, 9.8], [-6, 10.2, 2]] },
             { act: 'bearer', kind: 'timurid-man', tint: '#8a5a3c', load: 'sack', path: [[22, 21], [9, 20], [-10, 11, 3], [-23, 11], [-10, 12], [9, 21.4]] },
             { act: 'load', kinds: ['timurid-man', 'timurid-man'], tint: '#6b5846', load: 'sack', pile: [13.4, -13], cart: [18.6, -10] },
@@ -32,6 +33,7 @@ export const PLACES: Partial<Record<EnvironmentId, Plan>> = {
             { path: [[-52, 28.6], [-20, 27.2], [4, 28.4], [22, 27.6], [40, 27.8], [56, 28], [56, 37], [30, 41.4], [0, 38.6], [-26, 38.8], [-52, 40]], loop: true, craft: ['barrow-colony'] },
         ],
         acts: [
+            { act: 'play', kinds: ['colonial-boy', 'colonial-girl', 'free-boy'], tints: ['#5d6f8a', '#a8625a', '#7f7a4c'], toy: 'hoop', path: [[-21, 16.4], [-8, 16.4], [-5, 18.6], [-8, 20], [-21, 19.8], [-23, 18]] },
             { act: 'sweep', kind: 'colonial-worker', at: [-26, 28.4], facing: 2.6 },
             { act: 'bearer', kind: 'colonial-worker', tint: '#6b5846', load: 'sack', path: [[-52, 14], [-40, 20], [-22, 22, 2], [-3, 21], [6, 13, 3], [-3, 22.4], [-22, 23.6]] },
             { act: 'pair', kinds: ['colonial-man-2', 'colonial-worker'], load: 'ladder', path: [[-30, 5], [-14, 14.6], [2, 13], [4, 24], [-12, 26], [-30, 17]] },
@@ -43,6 +45,7 @@ export const PLACES: Partial<Record<EnvironmentId, Plan>> = {
     'paris-1789': {
         lanes: [{ path: [[7, 118], [6.8, 60], [6.6, 24], [5.4, 13], [.6, 7.6], [-3.8, 13.4], [-5, 24], [-5.6, 60], [-6, 118]], craft: ['wagon-paris', 'barrow-paris', 'coach-paris', 'barrow-paris'], from: .42 }],
         acts: [
+            { act: 'play', kinds: ['paris-boy', 'colonial-girl', 'paris-boy'], tints: ['#8a7a5c', '#5f7f9a', '#6d5f55'], toy: 'ball', path: [[-14, 29], [-9.4, 30], [-9, 37], [-13.6, 38]] },
             { act: 'sweep', kind: 'colonial-worker', at: [15.4, 19], facing: -1.2 },
             { act: 'pair', kinds: ['sansculotte', 'colonial-worker'], load: 'ladder', path: [[14.6, 34], [14.4, 4], [13, -8], [15, -9], [16.6, 4], [16.8, 34]] },
             { act: 'bearer', kind: 'sansculotte-2', load: 'basket', path: [[-15.6, 38], [-15, 22, 3], [-9, 17], [-2, 2, 2], [-9, 18.4], [-16.6, 23]] },
@@ -67,6 +70,7 @@ export const PLACES: Partial<Record<EnvironmentId, Plan>> = {
             { path: [[5.6, 32], [6, 14], [4.4, -22], [2, -40], [-3, -40], [-5.6, -22], [-5, 14], [-4, 32], [1, 35]], loop: true, craft: ['rider-west', 'barrow-colony'] },
         ],
         acts: [
+            { act: 'play', kinds: ['victorian-boy', 'victorian-girl'], tints: ['#6a5a4a', '#8a4f5f'], toy: 'hoop', path: [[-12.4, 22], [-12.4, 40], [-13.4, 41], [-14, 40], [-14, 22], [-13, 21]] },
             { act: 'load', kinds: ['worker', 'worker'], tint: '#5d4a3a', load: 'sack', pile: [8, 45], cart: [15, 40] },
             { act: 'cat', at: [-9.4, 12], to: [-22, 20], coat: '#5a5148' },
             { act: 'drift', what: 'papers', wind: [.8, 1.1], count: 7 },
@@ -161,6 +165,7 @@ export const PLACES: Partial<Record<EnvironmentId, Plan>> = {
             { path: [[-150, -53], [-60, -52], [-20, -49], [-7, -42], [-4.6, -26], [-4.4, 24], [-5.6, 60], [-6.4, 150]], craft: ['barrow-korea', 'truck', 'bicycle-post'], from: .55 },
         ],
         acts: [
+            { act: 'play', kinds: ['hanbok-boy', 'hanbok-girl', 'korea-boy'], tints: ['#e6dfce', '#d9798a', '#8d8471'], toy: 'ball', path: [[8.6, 6], [11, 6.4], [11, 16], [8.8, 16.4]] },
             { act: 'bearer', kind: 'hanbok-man', load: 'bundle', path: [[-10.6, 46], [-9.6, 28, 3], [-9.4, 18], [-9, -16], [-10, -30, 4], [-10, -16]] },
             { act: 'sweep', kind: 'korea-man', at: [9.6, 21], facing: -1.4 },
             { act: 'cat', at: [10.8, 27], to: [13.4, 41], coat: '#d2a066' },

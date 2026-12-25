@@ -96,7 +96,7 @@ const NIGHT_FOLK: Member[] = [
     { kind: 'victorian-woman', position: [-.86, 0, bayAt(3) + .1], facing: 1.45, clip: 'sit', tint: '#2f3440', phase: 2 },
 ];
 const DAY_FOLK: Member[] = [
-    ...[[0, 1, .52, Math.PI], [1, -1, -.5, 0], [2, 1, -.5, 0], [2, -1, .5, Math.PI], [3, 1, .5, Math.PI], [4, -1, -.5, 0]].map(([bay, s, dz, facing], i): Member => ({ kind: ['victorian-man', 'victorian-woman', 'victorian-gent', 'victorian-woman-2', 'victorian-elder', 'boy'][i], position: [s * .96, 0, bayAt(bay) + dz], facing, clip: 'sit', tint: ['#4a4640', '#4b3f58', '#3f4350', '#5f4a58', '#46423c', '#5b4d3c'][i], phase: i * 1.7 })),
+    ...[[0, 1, .52, Math.PI], [1, -1, -.5, 0], [2, 1, -.5, 0], [2, -1, .5, Math.PI], [3, 1, .5, Math.PI], [4, -1, -.5, 0]].map(([bay, s, dz, facing], i): Member => ({ kind: ['victorian-man', 'victorian-woman', 'victorian-gent', 'victorian-woman-2', 'victorian-elder', 'victorian-boy'][i], position: [s * .96, 0, bayAt(bay) + dz], facing, clip: 'sit', tint: ['#4a4640', '#4b3f58', '#3f4350', '#5f4a58', '#46423c', '#5b4d3c'][i], phase: i * 1.7 })),
     { kind: 'victorian-man-2', position: [.16, 0, -5.9], facing: .1, clip: 'look', tint: '#4a3a30', size: 1.06, phase: 2 }, { kind: 'civilwar', position: [-.1, 0, -7.2], facing: .1, clip: 'breathe', tint: '#3d5570', phase: 4 }, { kind: 'victorian-gent', position: [.2, 0, -4.95], facing: .3, clip: 'argue', tint: '#3d3a38', phase: 1 },
 ];
 /** Calvert Street, half past twelve: faces against the panes, and behind them hats as far as the walls of the station. */

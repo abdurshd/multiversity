@@ -2,6 +2,7 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { buildFieldGun, join } from '../../battle/machines';
+import { SNOWED } from '../../look/foliage';
 import { Wood, type Planted } from '../../look/Wood';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
 import { Notable } from '../../people/Figures';
@@ -48,11 +49,11 @@ export function Ustymivka() {
             if (beaten) for (const [x, z, f] of [[-6, -9.4, .6], [4.6, -11, -.4], [8.4, -3.8, -1.4]] as const) rider(x, z, f, out.length);
             if (beaten) out.push(at('officer-1825', 1, -4.8, -.7, 'present', SKY));
         }
-        if (!beaten) out.push(at('officer-1825-bare', -4.2, -2.2, 2.9, 'look', GREEN), at('officer-1825-bare', 1.6, -1.4, 3.2, 'wait', '#31415c'));
+        if (!beaten) out.push(at('officer-1825-bare', -4.2, -2.2, 2.9, 'look', GREEN), at('ensign-1825', 1.6, -1.4, 3.2, 'wait', '#31415c'));
         if (kept && !kiev) out.push(at('horse', -2.8, -23.4, Math.PI, 'idle'), at('horse-grey', -.6, -23.8, Math.PI, 'idle'), at('horse-dark', 1.6, -23.4, Math.PI, 'idle'), at('yamshchik', -.6, -20.2, Math.PI, 'sit', '#6b3f30', .54 * M));
         return out;
     }, [kiev, beaten, fire, kept, line]);
-    const trees = useMemo((): Planted[] => { const random = seeded(33); return [...([[-15, -14], [19, -21], [-19, 3], [23, 4], [15, 17], [-27, -30], [31, -34]] as const).map(([x, z], i): Planted => ({ species: 'bare', at: [x, 0, z], tall: 8 + i % 3 * 3 })), ...Array.from({ length: 150 }, (_, i): Planted => { const a = random() * 6.28, r = 95 + random() * 110; return { species: i % 4 ? 'bare' : 'poplar', leaf: '#8f8a84', at: [Math.cos(a) * r, -.4, Math.sin(a) * r - 20], tall: 8 + random() * 9, girth: 1.1 }; }).filter(t => !kiev || t.at[2] > -44)]; }, [kiev]);
+    const trees = useMemo((): Planted[] => { const random = seeded(33); return [...([[-15, -14], [19, -21], [-19, 3], [23, 4], [15, 17], [-27, -30], [31, -34]] as const).map(([x, z], i): Planted => ({ species: 'bare', at: [x, 0, z], tall: 8 + i % 3 * 3 })), ...Array.from({ length: 150 }, (_, i): Planted => { const a = random() * 6.28, r = 95 + random() * 110; return { species: i % 4 ? 'bare' : 'spruce', leaf: SNOWED[i % 3], at: [Math.cos(a) * r, -.4, Math.sin(a) * r - 20], tall: 8 + random() * 9, girth: 1.1 }; }).filter(t => !kiev || t.at[2] > -44)]; }, [kiev]);
     const paper: Vec3 = [2.4, F, -20.6];
     return <>
         <Model build={road} position={[0, .06, 0]} scale={M} roughness={.96} metalness={0} grain="none" />

@@ -29,12 +29,16 @@ export const townsfolk: Record<Period, string[]> = {
     mars: ['future-man', 'future-woman', 'modern-woman-2', 'modern-man-3'],
 };
 
+const CITY = ['modern-boy', 'modern-girl', 'modern-boy-2'];
+const young: Partial<Record<Period, string[]>> = {
+    timurid: ['timurid-boy', 'timurid-girl', 'timurid-boy-b'], colonial: ['colonial-boy', 'colonial-girl', 'free-boy'], revolution: ['paris-boy', 'colonial-girl'], imperial: ['muzhik-boy', 'muzhik-girl'], victorian: ['victorian-boy', 'victorian-girl', 'free-boy'],
+    petrograd: ['boy', 'muzhik-girl'], edwardian: ['boy', 'girl'], interwar: ['boy', 'girl'], postwar: ['boy', 'girl'], korea: ['hanbok-boy', 'hanbok-girl', 'korea-boy'], eighties: CITY, modern: CITY, careful: CITY, lagos: ['lagos-boy', 'lagos-girl'],
+};
+
 /** The people of a peaceful street, with a few children among them. */
 export function families(period: Period): string[] {
     const adults = townsfolk[period];
-    const young = period === 'edwardian' || period === 'interwar' || period === 'postwar' ? ['boy', 'girl']
-        : period === 'eighties' || period === 'modern' || period === 'careful' ? ['modern-boy', 'modern-girl', 'modern-boy-2'] : [];
-    return [...adults, ...adults, ...young];
+    return [...adults, ...adults, ...young[period] ?? []];
 }
 
 export const soldiery: Record<Period, string[]> = {

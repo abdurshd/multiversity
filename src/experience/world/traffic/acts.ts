@@ -25,7 +25,7 @@ export type Act =
     | { act: 'bearer'; path: Stop[]; load: 'basket' | 'sack' | 'bundle' | 'jar' | 'box' } & Who
     | { act: 'round'; path: Stop[]; pace?: number; phase?: number } & Who
     | { act: 'queue'; from: FieldPoint; to: FieldPoint; back: FieldPoint[]; kinds: readonly string[]; count: number; tints?: readonly string[] }
-    | { act: 'play'; path: FieldPoint[]; toy: 'hoop' | 'ball'; kinds: readonly string[] }
+    | { act: 'play'; path: FieldPoint[]; toy: 'hoop' | 'ball'; kinds: readonly string[]; tints?: readonly string[] }
     | { act: 'load'; pile: FieldPoint; cart: FieldPoint; kinds: readonly [string, string]; load: 'sack' | 'box'; tint?: string }
     | { act: 'stand'; at: FieldPoint; facing: number; goods: Parameters<typeof buildStand>[0]; stripe?: string; buyers: readonly string[]; street: readonly [FieldPoint, FieldPoint] } & Who
     | { act: 'post'; at: FieldPoint; facing: number; clips: readonly ClipName[]; every?: number } & Who
@@ -157,7 +157,7 @@ function play(act: Act, set: Setting): Troupe {
         case 'play': {
             const line = layWay({ path: act.path, loop: true, craft: [] }, metre), toy = stock.add(act.toy === 'hoop' ? buildHoop : buildBall), radius = act.toy === 'hoop' ? .43 : .13, start = seed(...act.path[0]) * line.long;
             return {
-                members: act.kinds.map((kind, i) => person({ kind }, act.path[i % act.path.length], 0, 'run')), clips: ['run', 'cheer', 'walk'],
+                members: act.kinds.map((kind, i) => person({ kind, tint: act.tints?.[i] }, act.path[i % act.path.length], 0, 'run')), clips: ['run', 'cheer', 'walk'],
                 run: (live, first, now, dt) => {
                     // a run of twenty seconds, then they stop, laugh and get their breath back
                     const t = (now + start) % 27, laps = Math.floor((now + start) / 27), ran = Math.min(t, 20), rest = t > 20, s = start + (laps * 20 + ran) * 2.35 * metre;

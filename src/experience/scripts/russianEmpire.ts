@@ -50,7 +50,7 @@ function south(t: RussiaText, news: News, say: (text: string, speaker?: string) 
         hotspots: [
             evidence({ id: 'priest', person: 'priest-1825', position: [-.6, 1, -9.2], label: t.priestLabel, title: t.priestTitle, description: t.priestText, icon: '✝️' }, [-3.8, 3.5, -3.4], [1, 2.8, -11.6]),
             evidence({ id: 'ranks', person: 'guard-1825', position: [-12.4, 1, -4.4], label: t.ranksLabel, title: t.ranksTitle, description: t.ranksText, icon: '🎖️' }, [-9, 3, -2], [-17, 2.7, -7]),
-            evidence({ id: 'ippolit', person: 'officer-1825-bare', position: [11.4, 1, 10.4], label: t.ippolitLabel, title: t.ippolitTitle, description: t.ippolitText, icon: '🗡️' }, [8, 3.2, 14], [12.6, 2.6, 9]),
+            evidence({ id: 'ippolit', person: 'ensign-1825', position: [11.4, 1, 10.4], label: t.ippolitLabel, title: t.ippolitTitle, description: t.ippolitText, icon: '🗡️' }, [8, 3.2, 14], [12.6, 2.6, 9]),
             evidence({ id: 'bread', person: 'headscarf-woman', position: [-13.2, 1, 12.6], label: t.breadLabel, title: t.breadTitle, description: t.breadText, icon: '🍞' }, [-10, 3.2, 16], [-14.6, 2.4, 11]),
             evidence({ id: 'sergei', person: 'muravyov', position: [6.6, 1, -5.6], label: t.sergeiLabel, title: t.sergeiTitle, description: t.sergeiText, icon: '🕯️', deed: true, advancesTo: id('south-choice') }, [9.6, 3.2, -1.6], [5.4, 2.7, -7.6]),
         ],

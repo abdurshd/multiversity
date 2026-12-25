@@ -43,15 +43,17 @@ export function WinterPalace() {
     const mine = id === 'sheet-choice' || id === 'promise-choice' || id === 'drawer' || (id === 'january' && line >= 1) || (id === 'promise' && line >= 1);
     // who stands or kneels before the desk: Trubetskoy on the first night, Muravyov-Apostol in January, nobody when there has been an agreement
     const prince = id === 'prince', prisoner = id === 'january' && line === 0;
+    // the guard on the right steps back when the lens looks past him into the Tsar's face
+    const aside = id === 'promise' && line === 1 || id === 'drawer' && line === 0;
     const look = useMemo(HALL, []), carpet = useMemo(() => rug('#2f4a4c', '#3a2226', '#c9a65a'), []);
     const people = useMemo((): Member[] => [
         // a prince on his knees, then a clerk on his feet
         ...(mine ? [{ kind: 'victorian-gent', position: [-1.5, F, 2.2], facing: 2.5, clip: 'wait', tint: '#406a5b', phase: 3 } as Member] : [{ kind: 'officer-1825-bare', position: [-2.4, F, 2.2], facing: 2.4, clip: prince && line >= 2 ? 'kneel' : 'listen', tint: id === 'promise' ? '#5a2f33' : '#31415c', phase: line >= 2 ? 0 : 4 } as Member].slice(prisoner ? 1 : 0)),
-        { kind: 'guard-1825', position: [-4.8, F, 3.6], facing: 2.1, clip: 'breathe', tint: '#4a5f50', phase: 1 }, { kind: 'guard-1825', position: [.2, F, 4.6], facing: 2.8, clip: 'breathe', tint: '#4a5f50', phase: 3 },
+        { kind: 'guard-1825', position: [-4.8, F, 3.6], facing: 2.1, clip: 'breathe', tint: '#4a5f50', phase: 1 }, { kind: 'guard-1825', position: aside ? [-6.4, F, 5.2] : [.2, F, 4.6], facing: aside ? 2.2 : 2.8, clip: 'breathe', tint: '#4a5f50', phase: 3 },
         { kind: 'guard-1825', position: [-4.6, F, -5], facing: .3, clip: 'breathe', tint: '#4a5f50', phase: 5 }, { kind: 'guard-1825', position: [4.9, F, -5.3], facing: -.2, clip: 'breathe', tint: '#4a5f50', phase: 7 },
         { kind: 'officer-1825-bare', position: [6.9, F, -1.2], facing: -1.4, clip: 'desk', tint: '#31415c', phase: 2 }, { kind: 'officer-1825-bare', position: [8.8, F, -4.2], facing: -.9, clip: 'listen', tint: '#5a2f33', phase: 6 },
         ...(mine ? [{ kind: 'officer-1825-bare', position: [-8.8, F, -3.4], facing: .9, clip: 'think', tint: '#31415c', phase: 4 } as Member] : [{ kind: 'victorian-gent', position: [-8.4, F, 1.6], facing: 1.4, clip: 'wait', tint: '#406a5b', phase: 3 }, { kind: 'officer-1825-bare', position: [-9.8, F, -.4], facing: 1.1, clip: 'listen', tint: GREEN, phase: 8 }] as Member[]),
-    ], [mine, line, id, prince, prisoner]);
+    ], [mine, line, id, prince, prisoner, aside]);
     return <>
         <Room width={30} depth={14} height={14.4} look={look} back={PANES} />
         {PANES.map(({ at, y, w, h }) => <group key={at}><Sash at={[at, y, -7]} w={w} h={h} cols={3} rows={6} frame="#e9e0c8" /><Drapes at={[at, y - .6, -6.8]} w={w} h={h + .7} cloth="#8a6a2c" /></group>)}

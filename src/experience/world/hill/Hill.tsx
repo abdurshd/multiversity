@@ -29,7 +29,7 @@ const COOKS: Member[] = [{ ...man(POT[0] + 1.35, POT[2] - .5, -1.3, 'present', 1
 const PORTERS: Member[] = Array.from({ length: 8 }, (_, i) => man(0, 0, 0, 'walk', i, i % 2 ? 'timurid-man' : 'timurid-man-b'));
 const carry = (live: Live[], now: number) => live.forEach((l, i) => { const u = (now * .03 + i / 8) % 1, back = u > .5, k = back ? 2 - u * 2 : u * 2; l.x = 3.4 + 22 * k; l.z = -11 - 7 * k + (back ? 1 : -1) * .8; l.facing = back ? -1.27 : 1.87; l.clip = back ? 'walk' : 'carry'; l.hidden = false; });
 /** Twenty pupils on carpets under an awning over the line, and one of them on his feet, who knows better. */
-const PUPILS: Member[] = Array.from({ length: 20 }, (_, i): Member => ({ ...man(-4 + (i % 5) * 1.7 + Math.floor(i / 5) % 2 * .4, 2 + Math.floor(i / 5) * 1.5, PI, i === 7 ? 'argue' : 'sit', i), size: .84 + i * 3 % 5 * .02 }));
+const PUPILS: Member[] = Array.from({ length: 20 }, (_, i): Member => ({ ...man(-4 + (i % 5) * 1.7 + Math.floor(i / 5) % 2 * .4, 2 + Math.floor(i / 5) * 1.5, PI, i === 7 ? 'argue' : 'sit', i, i % 3 ? 'timurid-boy' : 'timurid-boy-b'), size: .94 + i * 3 % 5 * .025 }));
 /** Camels with the marble on its way down to the city wall. */
 const CAMELS: Member[] = Array.from({ length: 7 }, (_, i): Member => ({ kind: 'camel', position: [0, 0, 0], clip: 'walk', phase: i * .6 }));
 const DRIVERS: Member[] = Array.from({ length: 3 }, (_, i) => man(0, 0, 0, 'walk', i));

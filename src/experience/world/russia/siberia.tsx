@@ -151,7 +151,7 @@ export function Siberia1828() {
         // the lesson: a teacher at the board and children on the benches
         ...(lesson || id === 'letters-choice' ? [
             { kind: 'winter-man', position: [5.5, .16, -.3], facing: .35, clip: lesson ? 'present' : 'wait', tint: '#4e5964', phase: 2 } as Member, { kind: 'winter-woman', position: [3.2, .16, 1.7], facing: 1.4, clip: 'nod', tint: '#5a3f56', phase: 6 } as Member,
-            ...Array.from({ length: 8 }, (_, i): Member => ({ kind: i % 2 ? 'girl' : 'boy', position: [5.6 + (i % 4) * 1.04, .16, (i > 3 ? 3.95 : 1.9)], facing: 3.2, clip: 'sit', phase: i * 1.3, tint: wool[i % 5], size: .96 + i % 3 * .05 })),
+            ...Array.from({ length: 8 }, (_, i): Member => ({ kind: i % 2 ? 'muzhik-girl' : 'muzhik-boy', position: [5.6 + (i % 4) * 1.04, .16, (i > 3 ? 3.95 : 1.9)], facing: 3.2, clip: 'sit', phase: i * 1.3, tint: wool[i % 5], size: .96 + i % 3 * .05 })),
         ] : []),
     ], [id, lesson, leaving]);
     const horses = useMemo((): Member[] => [0, 1].map((k): Member => ({ kind: k ? 'horse-dark' : 'horse', position: [leaving ? -18.8 : -13, .16, 7.05 + (k ? 1.15 : -.9)], facing: -Math.PI / 2, clip: leaving ? 'walk' : 'idle', phase: k * 2 })), [leaving]);
