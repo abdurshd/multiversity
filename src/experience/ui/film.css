@@ -310,28 +310,202 @@
   .stage .mv-experience .mv-option[data-picked]::before { transition: none; }
 }
 
-/* the errand's few words while walking */
-.mv-wayfinder .mv-lead { max-width: min(215px, 47vw); overflow-wrap: anywhere; color: #ffe19c; }
-
 /* ── Walking ────────────────────────────────────────────────────────────── */
-.stage .mv-experience button.mv-goal,
-.stage .mv-experience .mv-interact,
-.stage .mv-experience .mv-goal-jump,
-.stage .mv-experience .mv-wayfinder > :is(button, details > summary, summary),
-.stage .mv-experience .mv-wayfinder summary {
+/* Signs hang in the picture at the place they mean: MarkPilot.tsx moves them. No boxes, only a small sign and its word. */
+.mv-marks { position: absolute; inset: 0; z-index: 28; overflow: hidden; pointer-events: none !important; transition: opacity .35s ease; }
+.mv-marks[data-quiet="true"] { opacity: 0; }
+.mv-marks[data-quiet="true"] .mv-mark { pointer-events: none; }
+.stage .mv-experience .mv-mark {
+  --gold: #ffd592;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: 0;
+  height: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: #07131780;
-  box-shadow: none;
-  color: #f6f0e2;
-  text-shadow: 0 1px 3px #0009;
-  backdrop-filter: blur(7px);
+  background: none;
+  color: #fff8e8;
+  opacity: var(--seen, 0);
+  visibility: hidden;
+  cursor: pointer;
+  pointer-events: auto;
 }
-.stage .mv-experience button.mv-goal[aria-expanded="true"] { border-radius: 18px; }
-.stage .mv-experience .mv-interact { background: #071317b3; }
+/* a finger or a pointer finds more than the eye sees */
+.mv-mark::before { content: ''; position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; }
+.mv-mark i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #fff6e2e0; box-shadow: 0 0 0 1px #1b150c70, 0 0 7px #0008; transition: transform .2s ease; }
+.mv-mark[data-visited="true"] i { background: none; box-shadow: inset 0 0 0 1.5px #fff6e2a8, 0 0 0 1px #1b150c50; }
+.mv-mark[data-kind="rest"] i { left: -2.5px; top: -2.5px; width: 5px; height: 5px; opacity: .8; }
+.mv-mark[data-clue="true"] i { background: var(--gold); }
+.mv-mark:hover i { transform: scale(1.45); }
+.mv-mark[data-kind="goal"] i {
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 1px;
+  background: radial-gradient(circle, #fffaf0 22%, var(--gold) 26%, #ffd59200 60%);
+  box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 12px #ffb84d8c, 0 0 0 1px #2a1a0650;
+  transform: rotate(45deg);
+  animation: mv-beckon 3.2s ease-in-out infinite;
+}
+.mv-mark[data-kind="goal"]:hover i { transform: rotate(45deg) scale(1.2); }
+@keyframes mv-beckon { 0%, 100% { box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 8px #ffb84d66, 0 0 0 1px #2a1a0650; } 50% { box-shadow: inset 0 0 0 1.5px #ffe9c4, 0 0 18px #ffb84dc4, 0 0 0 1px #2a1a0650; } }
+/* its place is outside the picture: a small arrow at the edge */
+.mv-mark[data-edge="true"]::after { content: ''; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border: solid var(--gold); border-width: 2px 2px 0 0; transform: rotate(var(--turn, 0deg)) translateX(17px) rotate(45deg); filter: drop-shadow(0 1px 2px #000a); }
+.stage .mv-experience .mv-mark small { position: absolute; top: 13px; left: 0; transform: translateX(-50%); color: #ffe9c4; font: 600 12px/1 "Avenir Next", "Segoe UI", system-ui, sans-serif; letter-spacing: .02em; white-space: nowrap; text-shadow: 0 1px 2px #000e, 0 0 8px #000a; }
+.stage .mv-experience .mv-mark-name {
+  position: absolute;
+  display: none;
+  left: 15px;
+  top: 0;
+  width: max-content;
+  max-width: 19rem;
+  transform: translateY(-50%);
+  font: normal 16px/1.2 var(--display);
+  text-align: left;
+  text-shadow: 0 1px 2px #000e, 0 0 6px #000b, 0 0 18px #000a;
+}
+.mv-mark[data-left="true"] .mv-mark-name { left: auto; right: 15px; text-align: right; }
+.mv-mark:is(:hover, :focus-visible, [data-near="true"]) .mv-mark-name, .mv-marks[data-named="true"] .mv-mark:not([data-kind="rest"]) .mv-mark-name { display: block; animation: mv-reveal 220ms ease-out both; }
+.stage .mv-experience .mv-mark:focus-visible { outline: 0; }
+.mv-mark:focus-visible i { outline: 2px solid #fff; outline-offset: 4px; }
+/* the one thing that can be done now */
+.mv-mark kbd, .mv-leave kbd {
+  position: absolute;
+  display: none;
+  place-items: center;
+  left: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0a151899;
+  box-shadow: inset 0 0 0 1.5px #fff6e2d9, 0 2px 10px #0007;
+  color: #fff8e8;
+  font: 650 13.5px/1 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+.mv-mark[data-near="true"] { z-index: 2; }
+.mv-mark[data-near="true"] :is(i, small) { display: none; }
+.mv-mark[data-near="true"] kbd { display: grid; animation: mv-reveal 180ms ease-out both; }
+.mv-mark[data-near="true"]:hover kbd { background: #1d4148d9; }
+.mv-mark[data-near="true"][data-kind="goal"] kbd { box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 16px #ffb84d70; color: #ffe4b5; }
+.stage .mv-experience .mv-mark[data-near="true"] .mv-mark-name { left: 24px; font-size: clamp(18px, 1.55vw, 24px); }
+.stage .mv-experience .mv-mark[data-near="true"][data-left="true"] .mv-mark-name { left: auto; right: 24px; }
+/* work with the hands: the ring closes round the key */
+.mv-mark[data-kind="act"][data-near="true"] { touch-action: none; user-select: none; }
+.mv-mark kbd::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; background: conic-gradient(#ffcf7a var(--mv-work, 0deg), transparent 0); mask: radial-gradient(circle closest-side, transparent 84%, #000 87%); }
+@media (hover: none) { .mv-mark[data-near="true"] kbd { font-size: 0; } .mv-mark[data-near="true"] kbd::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #fff8e8; } }
+
+/* the goal: said once at the top of the picture, then gone until it is asked for */
+.stage .mv-experience button.mv-aim {
+  position: absolute;
+  z-index: 30;
+  top: calc(var(--mv-top) + 6px);
+  left: 50%;
+  width: max-content;
+  max-width: min(calc(100vw - 420px), 780px);
+  min-height: 0;
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: #fff8e8;
+  font: normal clamp(16px, 1.4vw, 22px)/1.32 var(--display);
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 1px 2px #000e, 0 0 8px #000b, 0 0 22px #000a;
+  transform: translateX(-50%);
+  animation: mv-aim 8s ease both;
+}
+.stage .mv-experience button.mv-aim:hover { color: #ffe4b5; }
+.stage .mv-experience:has(.mv-marks[data-named="true"]) button.mv-aim { animation: mv-reveal 300ms ease-out both; }
+@keyframes mv-aim { 0% { opacity: 0; } 9%, 86% { opacity: 1; } 100% { opacity: 0; } }
+.stage .mv-experience .mv-keys {
+  position: absolute;
+  z-index: 30;
+  bottom: calc(var(--mv-bottom) + 18px);
+  left: 50%;
+  width: max-content;
+  max-width: min(92vw, 720px);
+  margin: 0;
+  transform: translateX(-50%);
+  color: #f6f0e2;
+  font: 500 14.5px/1.4 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 1px 2px #000e, 0 0 10px #000c;
+  pointer-events: none;
+  animation: mv-reveal 600ms ease-out 1.2s both;
+}
+.stage .mv-experience .mv-leave {
+  position: absolute;
+  z-index: 31;
+  bottom: calc(var(--mv-bottom) + 22px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: #fff8e8;
+  font: normal 18px/1.2 var(--display);
+  text-shadow: 0 1px 2px #000e, 0 0 12px #000b;
+  transform: translateX(-50%);
+  animation: mv-tidings 5s ease 1s both;
+}
+.stage .mv-experience .mv-leave:is(:hover, :focus-visible) { animation: none; }
+.mv-leave kbd { position: relative; display: grid; left: 0; top: 0; }
+/* two small round buttons for whoever has only a mouse */
+.mv-walk-tools { position: absolute; z-index: 36; right: max(12px, env(safe-area-inset-right)); bottom: calc(var(--mv-bottom) + 14px); display: grid; gap: 8px; }
+.stage .mv-experience .mv-walk-tools button { display: grid; place-items: center; width: 40px; height: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 50%; background: #07131780; color: #f6f0e2; backdrop-filter: blur(7px); transition: background .16s ease; }
+.stage .mv-experience .mv-walk-tools button:hover { background: #16343bd9; }
+.stage .mv-experience .mv-walk-tools button[aria-pressed="true"] { color: #ffd592; }
+.mv-walk-tools svg { width: 19px; height: 19px; stroke-width: 1.7; }
+.stage .mv-experience:has(.mv-subtitle-lore) .mv-walk-tools { display: none; }
+/* hands off the mouse: only the street is left */
+.mv-walk-tools { transition: opacity .6s ease; }
+@media (hover: hover) {
+  .stage .mv-experience[data-handsoff][data-phase="explore"]:not(:has(.mv-subtitle-lore)) :is(.experience-corner, .experience-sound, .mv-walk-tools):not(:focus-within):not(:focus-visible) { opacity: 0; }
+}
+/* what people say in passing, over their heads */
+.stage .mv-experience .mv-murmur {
+  max-width: 17rem;
+  translate: 0 calc(-50% - 20px);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff8e8;
+  font: normal clamp(15px, 1.2vw, 19px)/1.3 var(--display);
+  text-wrap: balance;
+  text-shadow: 0 1px 2px #000e, 0 0 6px #000c, 0 0 18px #000a;
+}
+.mv-murmur::after { display: none; }
+@media (max-width: 760px) {
+  .stage .mv-experience button.mv-aim { top: calc(var(--mv-top) + 50px); max-width: 92vw; font-size: 15px; }
+  .stage .mv-experience .mv-mark-name { font-size: 14px; max-width: 12rem; }
+}
+/* H: nothing over the picture */
+.stage .mv-experience[data-bare] :is(.mv-marks, .mv-aim, .mv-keys, .mv-leave, .mv-walk-tools, .experience-corner, .experience-sound, .mv-tools, .mv-caption-dock, .mv-decision-dock, .mv-brief-dock, .mv-order-dock, .mv-battle-status, .mv-battle-mission,
+  .mv-place-card, .mv-place-label, .mv-local-name, .mv-character-name, .mv-murmur, .ride-call, .mv-ending, .mv-view-switch, .experience-prompt, .experience-explore-bar) { visibility: hidden !important; }
+.stage .mv-experience[data-bare] :is(.mv-marks, .mv-ending, .mv-caption-dock, .mv-decision-dock) * { visibility: hidden !important; }
+.stage .mv-experience[data-bare] { cursor: none; }
+@media (prefers-reduced-motion: reduce) {
+  .stage .mv-experience :is(.mv-mark i, .mv-mark-name, .mv-mark kbd, .mv-keys) { animation: none; }
+  .stage .mv-experience :is(button.mv-aim, .mv-leave) { animation-timing-function: step-end; }
+}
+
+/* the two buttons beside a battle's orders */
+.stage .mv-experience .mv-interact { border: 0; border-radius: 999px; background: #071317b3; box-shadow: none; color: #f6f0e2; text-shadow: 0 1px 3px #0009; backdrop-filter: blur(7px); }
 .stage .mv-experience .mv-interact[data-next="true"] { background: #071317c7; box-shadow: inset 0 0 0 1px #ffd28590; }
 .stage .mv-experience .mv-interact kbd { border: 0; border-radius: 999px; }
-.stage .mv-experience :is(button.mv-goal, .mv-interact, .mv-goal-jump, .mv-wayfinder summary):hover { background: #16343bd9; }
+.stage .mv-experience .mv-interact:hover { background: #16343bd9; }
 .stage .mv-experience .mv-coach { padding: 4px 10px; border: 0; background: none; color: #f6f0e2; text-shadow: 0 1px 2px #000d, 0 0 14px #000c; }
 
 /* ── A battle ───────────────────────────────────────────────────────────── */

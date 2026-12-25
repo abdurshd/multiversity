@@ -12,7 +12,7 @@ import './film.css';
 import { useMuster } from '../story/forces';
 import { useVisit } from '../story/visit';
 import { TheaterMap } from '../../components/theater/TheaterMap';
-import { Wayfinder } from './Wayfinder';
+import { WalkScreen, WalkTools } from './WalkScreen';
 import { useStreetBeat } from '../walk/streets';
 /* DOM overlay for the 3D experience: narration, choices, battle HUD, endings. */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
@@ -31,7 +31,7 @@ import { TimurExplore } from './TimurExplore';
 import { RideOverlay } from '../ride/RideOverlay';
 import { MultiversePanel, SoundDirector, SoundToggle, WorldsFoundLine } from './GameLayer';
 import { sound } from '../audio/sound';
-import { PlaceTitle, WalkExplore } from './Narration';
+import { PlaceTitle } from './Narration';
 import { useNarrate, useNarrateLines } from './useNarrate';
 
 // ─── Loading / title screen ───────────────────────────────────────────────
@@ -155,7 +155,7 @@ function ExploreOverlay() {
     const speakable = beat?.kind === 'explore' && !beat.walk ? beat.hotspots.find((h) => h.id === activeHotspotId) : undefined;
     useNarrate(speakable?.description, speakable?.speaker);
     if (beat?.kind !== 'explore') return null;
-    if (beat.walk) return <WalkExplore />;
+    if (beat.walk) return <WalkScreen />;
     const hotspot = beat.hotspots.find((h) => h.id === activeHotspotId);
     // the one place that moves the story becomes the main button; the rest are optional looks
     const next = beat.hotspots.find((h) => h.advancesTo);
@@ -186,8 +186,7 @@ function ExploreOverlay() {
                                             : 'border-amber-200/30 bg-slate-950/70 text-amber-50 hover:bg-slate-800/80'
                                     }`}
                                 >
-                                    {h.icon} {h.label}
-                                    {visited.includes(h.id) && ' ✓'}
+                                    {h.label}
                                 </button>
                             ))}
                         </div>
@@ -213,7 +212,7 @@ function ExploreOverlay() {
                     <div className="mv-panel mv-lore">
                         <div className="flex items-start justify-between gap-4">
                             <h3 className="text-amber-200 text-lg font-semibold" style={{ fontFamily: 'Georgia, serif' }}>
-                                {hotspot.icon} {hotspot.title}
+                                {hotspot.title}
                             </h3>
                             <button
                                 ref={closeButton}
@@ -644,7 +643,7 @@ export function ExperienceOverlay({ ready }: { ready: boolean }) {
             {phase === 'loading' && <StartScreen />}
             {phase === 'cinematic' && ready && !opening && <CinematicOverlay key={beatId} />}
             {phase === 'ride' && ready && <RideOverlay key={beatId} />}
-            {phase === 'explore' && <Wayfinder key={beatId} />}
+            {phase === 'explore' && <WalkTools key={beatId} />}
             {phase === 'explore' && (accord && routed?.kind === 'explore' && !routed.walk ? <RussianEmpireOverlay key="russia" /> : timur && routed?.kind === 'explore' && !routed.walk ? <TimurExplore /> : <ExploreOverlay />)}
             {phase === 'choice' && (accord ? <RussianEmpireOverlay key="russia" /> : <ChoiceOverlay />)}
             {phase === 'battle' && <BattleOverlay key={beatId + String(battleRunKey)} />}

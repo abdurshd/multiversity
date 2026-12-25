@@ -47,7 +47,7 @@ export function ArrivalWitness() {
     const size=site.trade!=='scribe' && streets[beat.environment] ? figureScale('witness',beat.environment)/FIGURE : site.scale;
     return <group position={site.arrival} rotation-y={site.turn??0} scale={size}>
         <Witness site={site}/>
-        {!active && <Html center position={[0,6.63,0]} zIndexRange={[16,0]}>
+        {!active && !beat.walk && <Html center position={[0,6.63,0]} zIndexRange={[16,0]}>
             <button type="button" className="mv-local-name" onClick={talk} aria-label={person.label}>
                 {visited.includes(person.id)?<Check size={17}/>:<MessageCircle size={17}/>}
                 <span>{person.label}</span>

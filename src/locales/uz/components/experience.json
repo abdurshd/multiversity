@@ -209,13 +209,26 @@
     "history_broken_sub": "Shu yerdan yangi vaqt chizigʻi boshlanadi."
   },
   "walk": {
-    "overview": "Umumiy koʻrinish",
-    "on_foot": "Piyoda yurish",
-    "places": "Joylar",
-    "hint": "Yurish uchun yerga bosing. W A S D tugmalari ham ishlaydi.",
-    "go_to": "Borish: {{place}}",
+    "overview": "Yuqoridan koʻrish",
+    "on_foot": "Koʻchaga qaytish",
+    "reveal": "Maqsad va joylarni koʻrsatish (Tab)",
+    "talk_to": "{{name}} bilan gaplashish",
     "stay": "Yana aylanib chiqish",
-    "back": "Davom etish"
+    "back": "Davom etish",
+    "rest": {
+      "bench": "Oʻtirish",
+      "fire": "Qoʻllarni isitish",
+      "door": "Qoʻngʻiroqni chalish",
+      "cart": "Aravani itarish",
+      "pump": "Suv tortish"
+    },
+    "leave": {
+      "bench": "Turish",
+      "fire": "Yurib ketish",
+      "door": "Yurib ketish",
+      "cart": "Qoʻyib yuborish",
+      "pump": "Yurib ketish"
+    }
   },
   "dispatch": {
     "history": "Tarixda shunday boʻlgan",
@@ -248,9 +261,9 @@
     "replay": "Oʻrganishni qayta boshlash",
     "reset": "Oʻyin davomida maslahatlar yana koʻrinadi.",
     "intro": "Koʻchalarni kezing, guvohlarni tinglang va keyin nima boʻlishini hal qiling. Urushda qoʻshinga boshchilik qiling. Yakunda oʻz dunyongizni haqiqiy tarix bilan solishtiring.",
-    "walk": "Yurish uchun yerni bosing yoki W A S D tugmalaridan foydalaning, yugurish uchun Shiftni bosib turing. Atrofga qarash uchun sichqonchani bosib suring.",
+    "walk": "Yurish uchun W A S D yoki yerga bosing, yugurish uchun Shift. Atrofga qarash uchun sichqonchani bosib suring.",
     "walkTouch": "Yurish uchun yerni bosing. Atrofni koʻrish uchun ekranda barmogʻingizni suring.",
-    "talk": "Belgiga yaqinlashing va suhbatlashish yoki joyni koʻzdan kechirish uchun nomini bosing. Tillarang belgi voqeani davom ettiradi.",
+    "talk": "Odam yoki narsaga yaqinlashib E tugmasini bosing yoki belgisini bosing. Tillarang belgi voqeani davom ettiradi, Tab uni yana koʻrsatadi. C bilan sekin yurasiz. H suratga olish uchun ekrandagi yozuvlarni yashiradi.",
     "choice": "Yoʻlni tanlash uchun ustiga bosing. ◆ tarixda tanlangan yoʻlni bildiradi.",
     "map": "Yulduzcha jang joyini bildiradi. Rangli yoʻllarni kuzatib, soʻng jang maydoniga oʻting.",
     "orders": "Maydonning istalgan joyini bosing: eng yaqin boʻlinma oʻsha yerga yuradi. Quyidagi buyruqlarni qayta berish uchun biroz kutish kerak.",

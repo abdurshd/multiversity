@@ -4,14 +4,14 @@ import { Spindrift } from './colonial/winter';
 /* World renderer: composes the stylized environments used by experience beats. */
 import { lazy, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Environment, Html, Lightformer } from '@react-three/drei';
+import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Beat, EnvironmentId, Hotspot, Vec3 } from '../types';
 import { StreetDetails } from './StreetDetails';
 import { Turf } from '../look/Turf';
 import { wear } from '../look/surfaces';
-import { metreOf, streets, useStreetBeat } from '../walk/streets';
+import { streets, useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
 import {
     Banner, CityWalls, Fire,
@@ -32,7 +32,6 @@ import { BasinRim, OtrarShelter, SamarkandDetails, SetPieces, TimurCourt, TimurF
 import { BazaarCrowd, TimurColumn } from './TimurCrowds';
 import { Cast } from './HeroCharacter';
 import { PlayerWalker } from '../walk/PlayerWalker';
-import { useWalkHud, walker, walkTo } from '../walk/walkState';
 
 import { Petrograd1917 } from './petrograd';
 import { Aftermath } from './aftermath/Aftermath';
@@ -955,79 +954,42 @@ function HotspotMarkers() {
     return (
         <group>
             {streets[beat.environment] && <StreetDetails place={beat.environment} />}
-            {!active && beat.hotspots.filter(h => !h.speaker?.startsWith('local-')).map((h) => (
-                <HotspotMarker key={h.id} hotspot={h} timur={timur} walk={!!beat.walk} wide={beat.walk && !timur ? Math.min(1, metreOf(beat.walk.player, beat.environment) / 3.4) : 1} />
-            ))}
+            {/* while walking, the signs of ui/WalkScreen.tsx show the way */}
+            {!active && !beat.walk && beat.hotspots.filter(h => !h.speaker?.startsWith('local-')).map(h => <HotspotMarker key={h.id} hotspot={h} timur={timur} />)}
         </group>
     );
 }
 
-function HotspotMarker({ hotspot, timur, walk = false, wide = 1 }: { hotspot: Hotspot; timur: boolean; walk?: boolean; /** Size of the marker beside people of this scene. */ wide?: number }) {
-    const near = useWalkHud((s) => walk && s.nearId === hotspot.id);
+/** Marks a place in the overview from above. */
+function HotspotMarker({ hotspot, timur }: { hotspot: Hotspot; timur: boolean }) {
     const visited = useExperience((s) => s.visitedHotspots.includes(hotspot.id));
     const open = useExperience((s) => s.openHotspot);
     const visit = useExperience((s) => s.visitHotspot);
     const still = useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
     const gemRef = useRef<THREE.Mesh>(null!);
-    const ringRef = useRef<THREE.Mesh>(null!);
-    useFrame(({ clock, camera }) => {
-        if(still)return;
+    const high = hotspot.position[1] + (timur ? 1.6 : 4);
+    useFrame(({ clock }) => {
+        if (still) return;
         const t = clock.elapsedTime;
-        gemRef.current.position.y = hotspot.position[1] + (timur ? 1.6 : 4 * (wide + 1) / 2) + Math.sin(t * 2) * 0.35 * wide;
-        gemRef.current.rotation.y = t * 1.2;
-        if (walk) {
-            // a marker between the lens and the player's figure clears the view
-            const { position: gem, material } = gemRef.current, skin = material as THREE.MeshStandardMaterial;
-            const ax = walker.position.x - camera.position.x, az = walker.position.z - camera.position.z, gx = hotspot.position[0] - camera.position.x, gz = hotspot.position[2] - camera.position.z;
-            const along = (ax * gx + az * gz) / Math.max(1, ax * ax + az * az), aside = Math.abs(ax * gz - az * gx) / Math.max(1, Math.hypot(ax, az));
-            const veiled = gem.y > 0 && aside < 2.6 && along > 0 && along < 1.12;
-            skin.opacity += ((veiled ? .1 : .92) - skin.opacity) * .12;
-        }
-        const s = 1 + Math.sin(t * 2.4) * (timur ? 0.08 : 0.18);
-        ringRef.current.scale.setScalar(s * wide);
+        gemRef.current.position.y = high + Math.sin(t * 1.6) * .22;
+        gemRef.current.rotation.y = t * .8;
     });
-    const color = hotspot.advancesTo ? '#ffb83d' : visited ? '#6dd5c8' : '#4cc3ff';
+    const color = hotspot.advancesTo ? '#ffd08a' : visited ? '#b9b3a4' : '#fff4dc';
     return (
         <group position={[hotspot.position[0], 0, hotspot.position[2]]}>
-            <mesh
-                ref={gemRef}
-                position={[0, hotspot.position[1] + (timur ? 1.6 : 4), 0]}
-                scale={wide}
-            >
-                <octahedronGeometry args={[timur ? 0.7 : 1.1, 0]} />
-                <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.9} transparent opacity={0.92} />
+            <mesh ref={gemRef} position={[0, high, 0]} scale={[.62, 1, .62]}>
+                <octahedronGeometry args={[timur ? .55 : hotspot.advancesTo ? .95 : .7, 0]} />
+                <meshStandardMaterial color={color} emissive={color} emissiveIntensity={.8} transparent opacity={.92} />
                 <mesh visible={false} onClick={(event) => {
                     if (event.delta > 6) return;
                     event.stopPropagation();
-                    if (walk) {
-                        walkTo(hotspot.position[0], hotspot.position[2], hotspot.id);
-                        return;
-                    }
                     visit(hotspot.id);
                     open(hotspot.id);
                 }}>
-                    <sphereGeometry args={[2.4, 8, 5]} />
+                    <sphereGeometry args={[2.8, 8, 5]} />
                     <meshBasicMaterial />
                 </mesh>
             </mesh>
-            <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, hotspot.position[1] + 0.2, 0]}>
-                <ringGeometry args={[1.6, 2.1, 32]} />
-                <meshBasicMaterial color={color} transparent opacity={timur ? 0.28 : 0.5} side={THREE.DoubleSide} />
-            </mesh>
-            {walk && (near || hotspot.advancesTo) && (
-                <Html position={[0, hotspot.position[1] + (wide < 1 ? 2.6 + 4.2 * wide : 7.2), 0]} center zIndexRange={[18, 0]}>
-                    <button
-                        type="button"
-                        className="mv-place-label"
-                        data-next={!!hotspot.advancesTo}
-                        data-near={near}
-                        data-visited={visited}
-                        onClick={() => walkTo(hotspot.position[0], hotspot.position[2], hotspot.id)}
-                    >
-                        <span aria-hidden="true">{hotspot.icon}</span> {hotspot.label}
-                    </button>
-                </Html>
-            )}
         </group>
     );
 }

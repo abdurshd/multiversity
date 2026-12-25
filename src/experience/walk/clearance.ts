@@ -13,7 +13,7 @@ export interface Clearance {
     wall: Uint8Array;
 }
 
-function solid(node: Object3D): node is Mesh {
+export function solid(node: Object3D): node is Mesh {
     const mesh = node as Mesh & { isInstancedMesh?: boolean; isSkinnedMesh?: boolean };
     if (!mesh.isMesh || mesh.isSkinnedMesh || mesh.userData.twin || (mesh as Mesh & { isBatchedMesh?: boolean }).isBatchedMesh || !mesh.geometry.attributes.position || mesh.geometry.attributes.skinIndex) return false;
     // stalls, awnings and wagons are often drawn as many copies of one box

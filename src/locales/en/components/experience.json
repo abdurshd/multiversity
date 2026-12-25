@@ -209,13 +209,26 @@
     "history_broken_sub": "A new timeline branches off here."
   },
   "walk": {
-    "overview": "Overview",
-    "on_foot": "Walk",
-    "places": "Places",
-    "hint": "Click or tap the ground to walk there. W A S D also works.",
-    "go_to": "Go to: {{place}}",
+    "overview": "View from above",
+    "on_foot": "Back to the street",
+    "reveal": "Show my goal and the places (Tab)",
+    "talk_to": "Talk to {{name}}",
     "stay": "Keep looking around",
-    "back": "Carry on"
+    "back": "Carry on",
+    "rest": {
+      "bench": "Sit down",
+      "fire": "Warm your hands",
+      "door": "Ring the bell",
+      "cart": "Push the cart",
+      "pump": "Work the pump"
+    },
+    "leave": {
+      "bench": "Get up",
+      "fire": "Move on",
+      "door": "Move on",
+      "cart": "Let go",
+      "pump": "Move on"
+    }
   },
   "dispatch": {
     "history": "Historical choice",
@@ -248,9 +261,9 @@
     "replay": "Replay tutorial",
     "reset": "Hints will appear again as you play.",
     "intro": "Walk the streets, hear witnesses and decide what happens next. In wartime, command the battle. At the end, compare your world with history.",
-    "walk": "Click the ground or use W A S D to walk, and hold Shift to run. Drag to look around.",
+    "walk": "W A S D or a click on the ground to walk, Shift to run. Drag to look around.",
     "walkTouch": "Tap the ground to walk. Drag to look around.",
-    "talk": "Approach a marker and tap its name to talk or inspect. Gold moves the story forward.",
+    "talk": "Go up to a person or a thing and press E, or click its sign. The golden sign leads the story on; Tab shows it again. C walks slowly. H clears the picture for a photograph.",
     "choice": "Click an option to choose it. ◆ marks the historical choice.",
     "map": "The star marks the battle. Follow the colored routes, then enter the field.",
     "orders": "Click the field to send the nearest men there. The orders below need time to recharge.",
