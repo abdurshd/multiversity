@@ -992,6 +992,91 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "elser-hide": {
+      "prompt": "Eshiklar qulflandi. Qorovul hali aylanib chiqadi: uning fonari yorugʻiga tushmang.",
+      "goals": {
+        "case": {
+          "label": "Asboblar jomadoni",
+          "verb": "Jomadonni olish",
+          "done": {
+            "0": {
+              "speaker": "Georg Elzer",
+              "text": "Parma, arra, iskana. Hech kim tegmabdi."
+            }
+          }
+        },
+        "bolt": {
+          "label": "Hovli eshigi",
+          "verb": "Zulfinni surish",
+          "done": {
+            "0": {
+              "speaker": "Georg Elzer",
+              "text": "Endi kerak boʻlsa, chiqadigan yoʻl bor."
+            }
+          }
+        },
+        "door": {
+          "label": "Ustun",
+          "verb": "Taxtani ochish",
+          "done": {
+            "0": {
+              "speaker": "Georg Elzer",
+              "text": "Oʻzim yasagan eshikcha. Kunduzi choki hech kimga koʻrinmaydi."
+            }
+          }
+        }
+      },
+      "stir": {
+        "0": {
+          "speaker": "Tungi qorovul",
+          "text": "Hm? Kim bor?"
+        }
+      },
+      "lost": {
+        "0": {
+          "speaker": "Tungi qorovul",
+          "text": "Yana sichqonlar. Nuqul sichqonlar."
+        }
+      },
+      "halt": {
+        "0": {
+          "speaker": "Tungi qorovul",
+          "text": "«Hoy, siz! Zal yopilgan.» Fonar uning qoʻlida sal titraydi. Bu paytda bu yerda nima qilyapsiz?"
+        }
+      },
+      "answers": {
+        "boil": {
+          "label": "Tizzangizni koʻrsatish",
+          "description": "Oyogʻingizga chipqon chiqqan, tepada biroz yotishingizga toʻgʻri keldi. Bogʻlam esa haqiqiy.",
+          "reply": {
+            "0": {
+              "speaker": "Tungi qorovul",
+              "text": "Chipqon? Bechora. Unda ochilguncha oyogʻingizni dam oldiring. Faqat stullarga tegmang."
+            }
+          }
+        },
+        "smoke": {
+          "label": "Tutun hidi keldi, deyish",
+          "description": "Kimdir tepada shamni oʻchirmay ketgan. U sizdan koʻra yongʻindan koʻproq qoʻrqadi.",
+          "reply": {
+            "0": {
+              "speaker": "Tungi qorovul",
+              "text": "Tutun? Yo Xudo. Siz shu yerda turing, oʻzim borib qarayman."
+            }
+          }
+        },
+        "run": {
+          "label": "Stollar orasiga sirgʻalib ketish",
+          "description": "U keksa, fonari ham titraydi. Qorongʻida bu zalni siz undan yaxshiroq bilasiz.",
+          "reply": {
+            "0": {
+              "speaker": "Solnoma",
+              "text": "U yigirmata stol ostiga fonar tutib chiqadi. Keyin bosh chayqaydi, siz esa boshqatdan boshlaysiz."
+            }
+          }
+        }
+      }
     }
   },
   "characters": {
@@ -1292,6 +1377,12 @@
     },
     "4": {
       "text": "Bürgerbräukeller 1979-yilda buzib tashlandi. Ustunlardan birida ishchilar ikkita soat topishdi. Ular nega u yerda ekanini hech kim tushuntirib berolmadi."
+    },
+    "5": {
+      "text": "Bürgerbräukellerning tungi qorovulini ikki kun soʻroq qilishdi. U sichqondan boshqa hech narsa koʻrmaganini aytdi."
+    },
+    "6": {
+      "text": "Kimdir tizzasi bogʻlangan bir kamgap duradgorni esladi. Ismini esa hech kim eslay olmadi."
     }
   }
 }

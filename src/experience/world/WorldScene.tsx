@@ -933,7 +933,7 @@ function SceneCast() {
     const beat = useStreetBeat();
     const previous = useExperience((s) => s.script?.beats[s.previousBeatId]);
     const characters = useExperience((s) => s.script?.characters);
-    if (!beat || beat.kind === 'ride') return null;
+    if (!beat || beat.kind === 'ride' || beat.kind === 'sneak') return null;
     if (beat.kind === 'ending') {
         return previous && 'cast' in previous ? <Cast cast={previous.cast} characters={characters} scale={previous.environment === "mars-2150" ? 1.76 : 3} /> : null;
     }
@@ -1079,7 +1079,7 @@ function Samarkand({ dusk, id }: { dusk: boolean; id: string }) {
 
 function TimurCast({ beat }: { beat: Beat | null | undefined }) {
     const council = useExperience(s => s.activeHotspotId === 'council');
-    if (!beat || beat.kind === 'ending' || beat.kind === 'battle' || beat.kind === 'ride') return null;
+    if (!beat || beat.kind === 'ending' || beat.kind === 'battle' || beat.kind === 'ride' || beat.kind === 'sneak') return null;
     return <group>{beat.cast?.map(character => {
         const outfit = character.id === 'timur' ? 'emir' : character.id === 'shahrukh' ? 'prince' : character.id === 'pir-muhammad' ? 'rider' : 'boy';
         const station: Vec3 = outfit==='emir' ? [0,.23,44.82] : [outfit==='boy'?2.86:-2.86,.23,46.13];

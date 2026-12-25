@@ -6,7 +6,7 @@ import { create } from 'zustand';
 import type {
     Beat,
     BattleOutcome,
-    CinematicBeat,
+    CinematicBeat, SneakBeat,
     EndingDef,
     ExperiencePhase,
     ExperienceScript,
@@ -105,6 +105,8 @@ interface ExperienceState {
     skipCinematic: () => void;
     arrive: (time: RideTime) => void;
     skipRide: () => void;
+    /** The far side of a crossing by night is reached, or gone round. */
+    slipAway: (flag?: string) => void;
     openHotspot: (id: string | null) => void;
     visitHotspot: (id: string) => void;
     choose: (effects: StatEffects | undefined, flags: string[] | undefined, next: string, optionId?: string) => void;
@@ -126,12 +128,13 @@ function phaseFor(beat: Beat): ExperiencePhase {
         case 'choice': return 'choice';
         case 'battle': return 'battle';
         case 'ride': return 'ride';
+        case 'sneak': return 'sneak';
         case 'ending': return 'ending';
     }
 }
 
-/** Where a cinematic leads: its first matching road, or the usual one. */
-const following = (beat: CinematicBeat, flags: string[]) => beat.byFlag?.find(([flag]) => flags.includes(flag))?.[1] ?? beat.next;
+/** Where a cinematic or a crossing by night leads: its first matching road, or the usual one. */
+const following = (beat: CinematicBeat | SneakBeat, flags: string[]) => beat.byFlag?.find(([flag]) => flags.includes(flag))?.[1] ?? beat.next;
 
 export const useExperience = create<ExperienceState>((set, get) => ({
     script: null,
@@ -253,6 +256,14 @@ export const useExperience = create<ExperienceState>((set, get) => ({
         const { script, beatId } = get();
         const beat = script?.beats[beatId];
         if (beat?.kind === 'ride') get().gotoBeat(beat.next);
+    },
+
+    slipAway: (flag) => {
+        const { script, beatId } = get();
+        const beat = script?.beats[beatId];
+        if (beat?.kind !== 'sneak') return;
+        if (flag) get().addFlags([flag]);
+        get().gotoBeat(following(beat, get().flags));
     },
 
     openHotspot: (id) => {

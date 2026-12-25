@@ -26,6 +26,12 @@
     "skip_ride": "Skip ride",
     "next": "Continue"
   },
+  "sneak": {
+    "around": "Take the long way round",
+    "walk": "Walk",
+    "hush": "Quietly",
+    "low": "Crouch"
+  },
   "explore": {
     "continue": "Continue ➤",
     "close": "Close"

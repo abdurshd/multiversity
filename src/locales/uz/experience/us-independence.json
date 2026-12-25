@@ -645,6 +645,104 @@
           "text": "Bu yaxshi maʼlumot, lekin oxirgisi. Bu kechadan boshlab Kornuollis rejasini oʻzgartirsa ham, chodiridan hech kim xabar bermaydi."
         }
       }
+    },
+    "james-letter": {
+      "place": {
+        "title": "Kornuollis qarorgohi",
+        "subtitle": "Yorktaun · Yarim tundan keyin"
+      },
+      "prompt": "Katta chodirda Kornuollis shu kecha yozgan xat yotibdi. Undan nusxa oling-u, soyga tushing, Jeyms. Yarim tundan keyin xizmatkorning bu yerda ishi yoʻq.",
+      "goals": {
+        "paper": {
+          "label": "Arava",
+          "verb": "Qogʻoz va qalam olish",
+          "done": {
+            "0": {
+              "speaker": "Jeyms",
+              "text": "Qogʻozni hech kim sanamaydi."
+            }
+          }
+        },
+        "canvas": {
+          "label": "Chodirning orqasi",
+          "verb": "Matoni koʻtarish",
+          "done": {
+            "0": {
+              "speaker": "Jeyms",
+              "text": "Shamni oʻchirmay ketishibdi."
+            }
+          }
+        },
+        "letter": {
+          "label": "Xat",
+          "verb": "Xatdan nusxa olish",
+          "done": {
+            "0": {
+              "speaker": "Jeyms",
+              "text": "«Tez orada yordam bermasangiz, eng yomon xabarga tayyor turing.» Ahvoli shunaqa ekan-da."
+            }
+          }
+        },
+        "creek": {
+          "label": "Soy",
+          "done": {
+            "0": {
+              "speaker": "Solnoma",
+              "text": "Suv sovuq, tovushi ham yoʻq. Orqangizda sham hali yonib turibdi."
+            }
+          }
+        }
+      },
+      "stir": {
+        "0": {
+          "speaker": "Soqchi",
+          "text": "Kim bor u yerda?"
+        }
+      },
+      "lost": {
+        "0": {
+          "speaker": "Soqchi",
+          "text": "Tulki shekilli. Goʻsht hidini olgan."
+        }
+      },
+      "halt": {
+        "0": {
+          "speaker": "Soqchi",
+          "text": "«Toʻxta! Sen generalning xizmatkorisan-ku.» Fonar yuzingizga koʻtariladi. Bu paytda bu yerda nima qilyapsiz?"
+        }
+      },
+      "answers": {
+        "wine": {
+          "label": "Generalga vino soʻrash",
+          "description": "Janobi oliylari uxlay olmayapti, Madeyra vinosini soʻrayapti. Boshingizni egib, beparvo gapirasiz.",
+          "reply": {
+            "0": {
+              "speaker": "Soqchi",
+              "text": "Chapdan uchinchi arava. Menga ham bir piyola olib kel."
+            }
+          }
+        },
+        "sheet": {
+          "label": "Qogʻozingizni berish",
+          "description": "Oʻz varagʻingizni uzatib, kir roʻyxati deysiz. U oʻqishni bilmaydi, lekin biladigan odamni topishi mumkin.",
+          "reply": {
+            "0": {
+              "speaker": "Soqchi",
+              "text": "Koʻylaklar, demak. Buni kirchi ayolga beraman. Bor, yoʻqol."
+            }
+          }
+        },
+        "run": {
+          "label": "Chodirlar orasiga qochish",
+          "description": "Bitta baqiriq butun qorovulni uygʻotadi. Lekin qorongʻida hamma bir xil koʻrinadi.",
+          "reply": {
+            "0": {
+              "speaker": "Solnoma",
+              "text": "Ular chorak soat butalarni titkilaydi. Siz arava ostida yotib, etiklarini sanaysiz."
+            }
+          }
+        }
+      }
     }
   },
   "characters": {
@@ -863,6 +961,12 @@
     },
     "2": {
       "text": "Shtat uyi eshik qorovuli oʻsha hafta arqonga oʻzidan boshqa hech kim tegmaganini umrining oxirigacha aytib yurdi."
+    },
+    "3": {
+      "text": "Markizning qogʻozlari orasida qalamda yozilgan bir varaq bor, buklamida maysa dogʻi qolgan. U chodirdan qanday chiqqanini hech kim aniqlay olmadi."
+    },
+    "4": {
+      "text": "Yorktaundagi bir kirchi ayol bir gal kir roʻyxatini oʻqib koʻrdi. Unda bitta ham koʻylak yoʻq edi. Hech kim soʻrab qolmasidan uni yoqib yubordi."
     }
   }
 }

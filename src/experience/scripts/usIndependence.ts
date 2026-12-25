@@ -167,6 +167,8 @@ export const usIndependenceScript: ExperienceScript = {
         { when: 'served-the-table', text: 'The officers who drank at that table in Yorktown remembered the wine for years. None of them could say who had poured it.' },
         { when: 'counted-guns', text: 'Among the siege papers lay a small list of the guns on the York River. It did not say who had counted them.' },
         { when: 'rang-the-bell', text: 'The doorkeeper of the State House swore to the end of his days that he alone had touched the rope that week.' },
+        { when: 'letter-copied', text: 'Among the Marquis’s papers there is a sheet written in pencil, with grass stains on the fold. Nobody ever found out how it left the tent.' },
+        { when: 'letter-lost', text: 'A laundress at Yorktown once tried to read a washing list. There was not one shirt on it, and she burned it before anybody could ask.' },
     ],
 
     characters: {
@@ -666,7 +668,7 @@ export const usIndependenceScript: ExperienceScript = {
                         'Bring Cornwallis false news and take the true news back. If he finds out, you hang.',
                     effects: { strength: 4, chaos: 2 },
                     flags: ['james-double'],
-                    next: 'james-double',
+                    next: 'james-letter',
                 },
                 {
                     id: 'slip-away',
@@ -676,9 +678,49 @@ export const usIndependenceScript: ExperienceScript = {
                         'Take what you have seen to Lafayette now. You will be safe, but nobody will be left inside to listen.',
                     effects: { freedom: 3 },
                     flags: ['james-slipped'],
-                    next: 'james-slip',
+                    next: 'james-letter',
                 },
             ],
+        },
+
+        // The letter in the marquee
+        'james-letter': {
+            kind: 'sneak',
+            id: 'james-letter',
+            environment: 'yorktown',
+            course: 'marquee',
+            place: { title: 'Cornwallis’s camp', subtitle: 'Yorktown · After midnight' },
+            prompt: 'In the marquee lies the letter Cornwallis wrote tonight. Copy it, James, and get down to the creek. No servant has any business here after midnight.',
+            goals: [
+                { id: 'paper', label: 'The waggon', verb: 'Take paper and a pencil', done: { speaker: 'James', text: 'Nobody ever counts the paper.' } },
+                { id: 'canvas', label: 'The back of the marquee', verb: 'Lift the canvas', done: { speaker: 'James', text: 'They left the candle burning.' } },
+                { id: 'letter', label: 'The letter', verb: 'Copy the letter', done: { speaker: 'James', text: '“If you cannot relieve me very soon, you must be prepared to hear the worst.” So that is how it stands with him.' } },
+                { id: 'creek', label: 'The creek', done: { speaker: 'The Chronicle', text: 'The water is cold and makes no sound. Behind you the candle is still burning.' } },
+            ],
+            stir: { speaker: 'Sentry', text: 'Who goes there?' },
+            lost: { speaker: 'Sentry', text: 'A fox, I suppose. They smell the beef.' },
+            halt: { speaker: 'Sentry', text: '“Stand! You are the General’s servant.” The lantern comes up to your face. What are you doing out here at this hour?' },
+            answers: [
+                {
+                    id: 'wine', to: 'on', flags: ['letter-wine'], label: 'Ask for the General’s wine',
+                    description: 'His Lordship cannot sleep and wants the Madeira. You keep your head low and your voice bored.',
+                    reply: { speaker: 'Sentry', text: 'Third waggon on the left. And bring a cup for me.' },
+                },
+                {
+                    id: 'sheet', to: 'on', flags: ['letter-lost'], label: 'Give up your paper',
+                    description: 'You hold out your own sheet and call it the washing list. He cannot read. He may know somebody who can.',
+                    reply: { speaker: 'Sentry', text: 'Shirts, is it? I will give it to the laundress. Off with you.' },
+                },
+                {
+                    id: 'run', to: 'back', flags: ['letter-ran'], label: 'Run between the tents',
+                    description: 'One shout will wake the whole guard. But in the dark every man looks like the next.',
+                    reply: { speaker: 'The Chronicle', text: 'They beat the bushes for a quarter of an hour. You lie under a waggon and count their boots.' },
+                },
+            ],
+            unseen: 'letter-copied',
+            around: 'letter-late',
+            next: 'james-double',
+            byFlag: [['james-slipped', 'james-slip']],
         },
 
         'james-double': {

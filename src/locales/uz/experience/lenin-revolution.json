@@ -442,6 +442,105 @@
           "text": "Kengash yakuniy qaroringizni eshitdi. Vakillar muzokaradan shu majburiyatlar bilan chiqadi."
         }
       }
+    },
+    "liteiny-walk": {
+      "place": {
+        "title": "Liteyniy koʻprigi",
+        "subtitle": "Petrograd · 1917-yil 6-noyabr kechasi"
+      },
+      "prompt": "Bu kecha siz Leninsiz: boshingizda parik va ishchi kepkasi, yuzingizda bogʻlam. Har bir patrulga sizni hibsga olish buyurilgan. Smolniy koʻprikning narigi tomonida.",
+      "goals": {
+        "bridge-end": {
+          "label": "Narigi qirgʻoq",
+          "done": {
+            "0": {
+              "speaker": "Eyno Rahya",
+              "text": "Daryodan oʻtdik. Endi Shpalernaya koʻchasi. Devorga yaqin yuring, Vladimir Ilich."
+            }
+          }
+        },
+        "yard": {
+          "label": "Qorongʻi hovli",
+          "done": {
+            "0": {
+              "speaker": "Eyno Rahya",
+              "text": "Otliqlar. Oʻtib ketsin."
+            }
+          }
+        },
+        "gate": {
+          "label": "Smolniy",
+          "done": {
+            "0": {
+              "text": "Hamma derazada chiroq. Darvozadagilardan hech kim yuzi bogʻlangan odamni tanimaydi."
+            }
+          }
+        }
+      },
+      "stir": {
+        "0": {
+          "speaker": "Yunker",
+          "text": "Toʻxta. Bu nima tovush?"
+        }
+      },
+      "lost": {
+        "0": {
+          "speaker": "Yunker",
+          "text": "Hech narsa. Daryodan esgan shamol."
+        }
+      },
+      "halt": {
+        "0": {
+          "speaker": "Yunker",
+          "text": "«Toʻxta! Hujjating.» Yunker fonarni yuzingizga tutadi. Kimsiz, bemahalda qayoqqa ketyapsiz?"
+        }
+      },
+      "answers": {
+        "drunk": {
+          "label": "Rahya oʻzini mastga solsin",
+          "description": "U gandiraklab yunkerlarga yaqinlashadi va janjal boshlaydi. Siz kepkani bostirib kiyib, yoʻlingizda davom etasiz.",
+          "reply": {
+            "0": {
+              "speaker": "Yunker",
+              "text": "Oshnangni uyiga olib bor, chol, daryoga qulab ketmasin."
+            }
+          }
+        },
+        "paper": {
+          "label": "Soxta hujjatni koʻrsatish",
+          "description": "Unda siz sestroretsklik ishchi Konstantin Ivanovsiz. Suratda ham boshingizda shu parik, yunkerning fonari esa yorugʻ.",
+          "reply": {
+            "0": {
+              "speaker": "Yunker",
+              "text": "Ivanov. Bu yuz bilan tish doktoriga borish kerak. Hujjat menda qoladi."
+            }
+          }
+        },
+        "run": {
+          "label": "Qorongʻiga qochish",
+          "description": "Uylar orasida birorta ham chiroq yoʻq. Ozgina vaqt yoʻqotasiz, nafasingiz ham tiqiladi.",
+          "reply": {
+            "0": {
+              "speaker": "Eyno Rahya",
+              "text": "Sal qoldi. Ular yana bir aylanib oʻtguncha shu yerda kuting."
+            }
+          }
+        }
+      }
+    },
+    "smolny-door": {
+      "place": {
+        "title": "Smolniy",
+        "subtitle": "Yarim tunga yaqin"
+      },
+      "narration": {
+        "0": {
+          "text": "Eshikda ruxsatnomalarning rangi ertalabdan beri oʻzgargan, sizniki esa oq. Soqchilar tortishadi, orqadan olomon itaradi, bir qarasangiz, ichkaridasiz."
+        },
+        "1": {
+          "text": "Oʻtirib, kepkani yechasiz, parik ham u bilan birga chiqadi. Yon stolda kimdir ovqatdan toʻxtaydi."
+        }
+      }
     }
   },
   "endings": {
@@ -586,6 +685,18 @@
     },
     "7": {
       "text": "Oʻsha kechaning bayonnomasida, oxirgi varaqda sham tomchisi bor. U siz olib kelgan qutidan."
+    },
+    "8": {
+      "text": "Qirq yildan keyin uch chol oʻsha kecha Liteyniy koʻprigida qorovullik qilganini, lekin hech kimni koʻrmaganini qasam ichib aytdi."
+    },
+    "9": {
+      "text": "Eyno Rahya ikki yunker voqeasini umrining oxirigacha aytib yurdi. Hikoyada u yildan yilga battarroq mast boʻlib borardi."
+    },
+    "10": {
+      "text": "Bir yunker Ivanov degan ishchining hujjatini haftalab shinelida olib yurdi. Undagi yuz kimniki ekanini u hech qachon bilmadi."
+    },
+    "11": {
+      "text": "Uzoq yoʻl bir soat vaqt oldi. Smolniydagilardan biri keyin yozishicha, oʻsha bir soatda butun bino bir kishini kutgan."
     }
   }
 }

@@ -45,6 +45,7 @@ for (const beat of Object.values(script.beats)) {
     for (const line of beat.narration ?? []) add(line.text, line.speaker);
     for (const hotspot of beat.hotspots ?? []) add(hotspot.description, hotspot.speaker ? script.characters?.[hotspot.speaker]?.name : undefined);
     if (beat.kind === 'ride') for (const line of [...beat.calls, ...beat.arrivals.early.narration, ...beat.arrivals.late.narration]) add(line.text, line.speaker);
+    if (beat.kind === 'sneak') for (const line of [{ text: beat.prompt }, ...beat.goals.flatMap((g) => g.done ?? []), beat.stir, beat.lost, beat.halt, ...beat.answers.map((a) => a.reply)]) add(line.text, line.speaker);
     if (beat.kind === 'choice') {
         add(beat.prompt);
         for (const option of beat.options ?? []) add(`${option.label}. ${option.description}`, option.speaker);
