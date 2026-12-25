@@ -16,7 +16,7 @@ import type { EnvironmentId } from '../types';
 import { companies, isModernEra, TENDED, useBattleHud, usesFirearms, type BattleState } from './battleSim';
 import { Colours, type Stand } from './Colours';
 import { captain, commanderOf, shut, towardsFoe } from './leadership';
-import { FIELD_METRE } from './Troops';
+import { FIELD_METRE } from './scale';
 
 const KEYS: Record<string, [number, number]> = {
     w: [0, 1], arrowup: [0, 1], s: [0, -1], arrowdown: [0, -1],

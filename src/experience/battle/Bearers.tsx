@@ -8,7 +8,7 @@ import { Crowd, type Live, type Member } from '../people/Crowd';
 import { formationHeading } from './deployment';
 import { isModernEra, usesFirearms, type BattleState, type Unit } from './battleSim';
 import { buildStretcher, paintedMetal } from './machines';
-import { FIELD_METRE } from './Troops';
+import { FIELD_METRE } from './scale';
 
 const CLIPS: ClipName[] = ['walk', 'run', 'carry', 'crouch', 'lie', 'breathe'];
 /** Men who carry no weapon, in the cloth of their time. */

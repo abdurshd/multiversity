@@ -21,7 +21,8 @@ import { softSprite } from '../world/textures';
 import { sound } from '../audio/sound';
 import { NightSky } from './NightSky';
 import { buildArrow, buildBall, buildBarrel, buildBullet, buildCarriage, buildFieldGun, buildQuickBarrel, buildThrower, buildThrowerArm, paintedMetal } from './machines';
-import { FIELD_METRE, MACHINE_METRE, Troops } from './Troops';
+import { MACHINE_METRE, Troops } from './Troops';
+import { FIELD_METRE } from './scale';
 
 /** Live sim handle so the DOM overlay can apply tactical modifiers. */
 export const simRef: { state: BattleState | null } = { state: null };

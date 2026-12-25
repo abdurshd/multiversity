@@ -81,11 +81,11 @@ export function Ground({ field, tone, kind, compact }: { field: BattleDeployment
             shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>${HEAD}`)
                 .replace('#include <color_fragment>', `#include <color_fragment>${PAINT}`)
                 .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .3, mudWet);')
-                .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>${RELIEF}`);
+                .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>${compact ? '' : RELIEF}`);
         };
-        m.customProgramCacheKey = () => 'battle-ground';
+        m.customProgramCacheKey = () => compact ? 'battle-ground-plain' : 'battle-ground';
         return m;
-    }, [field, tone, kind]);
+    }, [field, tone, kind, compact]);
     useEffect(() => () => shape.dispose(), [shape]);
     useEffect(() => () => material.dispose(), [material]);
     return <mesh geometry={shape} material={material} receiveShadow renderOrder={-1} userData={SKIP} dispose={null} />;

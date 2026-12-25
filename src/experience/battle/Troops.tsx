@@ -13,7 +13,6 @@ import { sinceVolley } from './drill';
 import { captain, outside, shut } from './leadership';
 import { FIELD_METRE } from './scale';
 
-export { FIELD_METRE };
 /** Tanks and guns are drawn a little smaller than life so that a battalion fits its frontage. */
 export const MACHINE_METRE = 1.3;
 /** Room for flanking cavalry and reinforcements. */

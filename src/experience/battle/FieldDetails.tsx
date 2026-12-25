@@ -277,7 +277,7 @@ const HEDGES: Record<string, [number, number, number, number, number][]> = {
     marne: [[62, 6, 66, 60, 6], [66, 60, 104, 66, 6], [-66, 48, -104, 40, 6]],
     convoy: [[44, -44, 47, 60, 5], [-46, -40, -48, 62, 6]],
 };
-function Hedges({ id, field }: { id: string; field: BattleDeployment }) {
+function Hedges({ id, field, compact }: { id: string; field: BattleDeployment; compact: boolean }) {
     const plants = useMemo(() => {
         const random = mulberry32(id.length * 31), out: Planted[] = [], warm = id === 'marengo';
         for (const [x, z, u, v, every] of HEDGES[id]) {
@@ -291,7 +291,7 @@ function Hedges({ id, field }: { id: string; field: BattleDeployment }) {
         }
         return out;
     }, [id, field]);
-    return <Wood trees={plants} shadow />;
+    return <Wood trees={plants} shadow={!compact} />;
 }
 
 export function FieldDetails({ sim, reduced, compact }: {sim: BattleState; reduced: boolean; compact: boolean}) {
@@ -299,7 +299,7 @@ export function FieldDetails({ sim, reduced, compact }: {sim: BattleState; reduc
     const { pieces, rocks, tufts } = useMemo(() => works(id,sim.deployment!), [id,sim]);
     return <>
         {landforms[id] && <Crests id={id} compact={compact} />}
-        {HEDGES[id] && <Hedges id={id} field={sim.deployment!} />}
+        {HEDGES[id] && <Hedges id={id} field={sim.deployment!} compact={compact} />}
         {rocks.length > 0 && <Scatter items={rocks} shape="boulder" />}
         {tufts.length > 0 && <Scatter items={tufts} shape="tuft" />}
         {pieces.length > 0 && <InstancedBoxes items={pieces} shadow />}

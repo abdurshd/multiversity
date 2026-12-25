@@ -133,18 +133,31 @@ function happening(sim: BattleState): [Moment, Unit, number] | null {
     return null;
 }
 
-/** A place low beside the men from which nothing stands in the way. */
+/** How many men stand in the lens's face on its way to the target. */
+function backs(sim: BattleState, x: number, z: number, u: number, v: number) {
+    const long = Math.hypot(u - x, v - z) || 1, dx = (u - x) / long, dz = (v - z) / long;
+    let n = 0;
+    for (const man of sim.units) {
+        if (man.state === 'dead') continue;
+        const ox = man.x - x, oz = man.z - z, along = ox * dx + oz * dz, across = Math.abs(ox * dz - oz * dx);
+        if (Math.hypot(ox, oz) < 2.6) n += 9;
+        else if (along > 0 && along < 7.5 && across < .8 + along * .45) n++;
+    }
+    return n;
+}
+
+/** A place low beside the men from which nothing stands in the way, or a little above their heads where the press is thick. */
 function find(sim: BattleState, field: BattleDeployment, map: Clearance, moment: Moment, at: Unit, heading: number) {
     const { frame, drift } = plan;
     const ways: [aside: number, ahead: number][] = moment === 'volley' ? [[9, 6.5], [-9, 6.5], [11, 3], [-11, 3]]
-        : moment === 'contact' ? [[12, 1.5], [-12, 1.5], [13, -4], [-13, -4]] : [[5, 15], [-5, 15], [10, 11], [-10, 11]];
-    for (const [aside, ahead] of ways) {
-        const sin = Math.sin(heading), cos = Math.cos(heading);
+        : moment === 'contact' ? [[12, 1.5], [-12, 1.5], [15, 1], [-15, 1], [13, -4], [-13, -4], [10, -9], [-10, -9]] : [[5, 15], [-5, 15], [10, 11], [-10, 11]];
+    const sin = Math.sin(heading), cos = Math.cos(heading);
+    for (const over of [1, 2.5]) for (const [aside, ahead] of ways) {
         const x = at.x + cos * aside + sin * ahead, z = at.z - sin * aside + cos * ahead;
-        frame.position.set(x, height(field, x, z) + head * (moment === 'breach' ? .8 : .98), z);
+        frame.position.set(x, height(field, x, z) + head * (moment === 'breach' ? .8 : .98) * over, z);
         frame.target.set(at.x + sin * .6, height(field, at.x, at.z) + head * .84, at.z + cos * .6);
         frame.fov = moment === 'breach' ? 40 : 38;
-        if (!open(map, frame) || sim.units.some(u => u.state !== 'dead' && Math.hypot(u.x - x, u.z - z) < 2.6)) continue;
+        if (!open(map, frame) || over === 1 && backs(sim, x, z, at.x, at.z) > 1) continue;
         // along the line, or before those who run
         drift.set(-cos * Math.sign(aside) * .9, .12, sin * Math.sign(aside) * .9);
         if (moment === 'breach') drift.set(sin * 5.4, .1, cos * 5.4);
@@ -192,10 +205,10 @@ export function triumph(sim: BattleState, field: BattleDeployment, map: Clearanc
         plan.x = u.x; plan.z = u.z; plan.heading = u.heading;
         plan.seen = -1;
     }
-    for (const base of [.5, -.5, 1.2, -1.2, 2.4]) {
-        const turn = plan.heading + base + since * .035, far = 16.5 - Math.min(3, since * .3);
+    for (const over of [1.5, 3]) for (const base of [.5, -.5, 1.2, -1.2, 2.4]) {
+        const turn = plan.heading + base + since * .035, far = 13 + over * 2.4 - Math.min(3, since * .3);
         frame.position.set(plan.x + Math.sin(turn) * far, 0, plan.z + Math.cos(turn) * far);
-        frame.position.y = height(field, frame.position.x, frame.position.z) + head * 1.5;
+        frame.position.y = height(field, frame.position.x, frame.position.z) + head * over;
         frame.target.set(plan.x, height(field, plan.x, plan.z) + head * 1.02, plan.z);
         frame.fov = 40;
         if (open(map, frame)) return frame;

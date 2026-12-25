@@ -18,7 +18,7 @@ import { shake } from './shake';
 import { clearLens, clearWay, surveyStreet, type Clearance } from '../walk/clearance';
 import { walker } from '../walk/walkState';
 import { captain, layOut } from '../battle/leadership';
-import { FIELD_METRE } from '../battle/Troops';
+import { FIELD_METRE } from '../battle/scale';
 import { cut, shotOf } from './cut';
 import { DecisionCamera } from './decision';
 import { useVerdict } from './verdict';
