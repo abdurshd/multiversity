@@ -1411,6 +1411,50 @@ class Person:
         return len(faces), len(verts)
 
 
+LEGS = {}
+
+
+def skirted(s):
+    """Women in a dress get stockings and court shoes: most of the avatars wear trousers, and those show at the hem."""
+    return s.get('legs', s.get('garment') == 'dress' and 'Female' in s['avatar'] and 'Child' not in s['avatar'] and not s.get('boots'))
+
+
+def lend(rb, avatar='Female_Adult_02'):
+    """Calves and court shoes of the one avatar that wears a skirt, for others who have trousers under theirs."""
+    if LEGS:
+        return
+    q = Person(rb, dict(id='legs', avatar=avatar), 256)
+    skin = q.tex['body', 'color'].astype(np.float32).mean(2)
+    for i, f in enumerate(q.faces):
+        if q.part(i) == 'body' and q.region(i) in ('calf', 'foot'):
+            u, v = (q.fuv[i].mean(0) % 1.0000001) * 255
+            LEGS.setdefault('faces', []).append(([tuple(q.co[k]) for k in f], [q.weights[k] for k in f], f, q.region(i) == 'foot' and skin[int(255 - v), int(u)] < 80))
+    LEGS['joints'] = q.joints
+
+
+def lent_legs(p, stockings, shoes):
+    knee, ankle = 'Bip01 {} Calf', 'Bip01 {} Foot'
+    p.hide(('thigh', 'calf', 'foot'))
+    p.made.update(stockings=stockings, shoes=shoes)
+    parts, seen = {name: G.Piece(name) for name in ('stockings', 'shoes')}, {}
+    for points, weights, ids, shoe in LEGS['faces']:
+        piece, corner = parts['shoes' if shoe else 'stockings'], []
+        for at, w, k in zip(points, weights, ids):
+            if (shoe, k) not in seen:
+                side = 'L' if at[0] > 0 else 'R'
+                a, b, c, d = (np.array(j[name.format(side)]) for j in (LEGS['joints'], p.joints) for name in (knee, ankle))
+                t = np.clip((a[2] - at[2]) / (a[2] - b[2]), -.6, 1.6)
+                to = np.array(at) + (c - a) * (1 - t) + (d - b) * t if t < 1 else np.array(at) + d - b
+                to[2] = max(to[2], .002)
+                seen[shoe, k] = len(piece.v)
+                piece.v.append(tuple(to))
+                piece.w.append(w)
+            corner.append(seen[shoe, k])
+        piece.f.append(tuple(corner))
+        piece.uv.append([(piece.v[k][0] * 6, piece.v[k][2] * 6) for k in corner])
+    p.pieces += parts.values()
+
+
 def dress(p):
     s = p.spec
     g = s.get('garment')
@@ -1468,7 +1512,7 @@ def dress(p):
     pos, nor, _ = p.maps['body']
     z = pos[..., 2]
     legs = p.mask(('calf', 'foot', 'thigh')).astype(np.float32)
-    if s.get('stockings'):
+    if s.get('stockings') and not skirted(s):
         p.paint('body', G.smooth(knee + .03, knee + .02, z) * legs, s['stockings'], .5)
         p.paint('body', G.smooth(foot + .02, foot + .01, z) * legs, s.get('shoes', '#221c18'), .7)
     if s.get('boots'):
@@ -1556,7 +1600,7 @@ def dress(p):
         p.cover(cuff)
         p.hide(('torso', 'arm', 'thigh', 'calf'))
     elif g == 'dress':
-        p.shell('cloth', WORN, .006, up(cuff), sleeve=s.get('sleeve', .01), folds=.0012)
+        p.shell('blouse' if 'blouse' in colour else 'cloth', WORN, .006, up(cuff), sleeve=s.get('sleeve', .01), folds=.0012)
         p.fall('cloth', foot + s.get('hem', .02), s.get('flare', .16), .016, folds, .014, hem=(.04, 'trim') if colour.get('trim') else None, offset=.006)
         gown = p.pieces[-2 if colour.get('trim') else -1]
         p.belt('sash', top + .015, .045, .006)
@@ -1567,7 +1611,7 @@ def dress(p):
             p.yoke('linen', .022, .0, .011, lambda z: .002 + .8 * np.clip(neck - .004 - z, 0, 1), rise=.018, tips=.012)
             p.buttons('sash', [0], 6, top + .07, neck - .05, r=.0055)
         p.cover(cuff)
-        p.hide(('torso', 'arm', 'thigh', 'calf') if s.get('hem', .02) < .14 else ('torso', 'arm', 'thigh',))
+        p.hide(('torso', 'arm', 'thigh', 'calf') if s.get('hem', .02) < .06 else ('torso', 'arm', 'thigh',))
         p.tuck(foot + s.get('hem', .02) + .1)
         if s.get('stand'):
             p.collar('trim' if colour.get('trim') else 'cloth', .03, stands=True)
@@ -1597,6 +1641,9 @@ def dress(p):
             spec['bottom'] = j['Bip01 L Thigh'][2] - s['bottom']
         sack = s.get('shell') and spec['bottom'] > j['Bip01 L Thigh'][2] - .17 and not s.get('belt', g in ('greatcoat', 'tunic'))
         hip = j['Bip01 L Thigh'][2] + (.015 if not sack else -.095 if s.get('vest') else -.075)
+        if s.get('skirt'):  # worn below a short jacket
+            p.fall('cloth', foot + s['skirt'], s.get('flare', .04), .008, 5, .005, offset=.003)
+            p.hide(('thigh',))
         smooth_ = s.get('shell') and not s.get('belt', g in ('greatcoat', 'tunic'))
         if smooth_:  # a coat without a belt is cut in one piece from the shoulders to the hips, without a seam at the waist
             if sack:
@@ -1669,7 +1716,7 @@ def dress(p):
                 if under and s.get('cravat') not in (True, 'bow') and not s.get('stand'):
                     p.yoke('shirt', .014, .0, .0085, lambda z: .004 + .8 * np.clip(neck + .012 - z, 0, 1), rise=.018, tips=.04)
                 p.cover(cuff if under or not open_ else least(slit(half)), low=(spec['bottom'] if sack else hip) + .03 if smooth_ else None)
-                p.tuck(spec['bottom'])
+                p.tuck(foot + s['skirt'] if s.get('skirt') else spec['bottom'])
                 if s.get('cuffs'):
                     for side in 'LR':
                         a, b = j[f'Bip01 {side} Forearm'], j[f'Bip01 {side} Hand']
@@ -1689,6 +1736,8 @@ def dress(p):
             p.buttons('gold', [0], 1, top + .015, top + .015, offset=.012 if s.get('shell') else .016, r=.018)
         if s.get('buttons'):
             p.buttons('gold', s['buttons'], s.get('rows', 5), offset=.0045)
+    if skirted(s):
+        lent_legs(p, s.get('stockings', '#d9d0c0'), s.get('shoes', '#2b221c'))
     if s.get('apron'):
         if g == 'dress':
             p.pieces.append(G.apron(gown, 'cloth2', p.body, knee - .18))
@@ -1769,6 +1818,8 @@ def main():
         if wanted and spec['id'] not in wanted:
             continue
         with tempfile.TemporaryDirectory() as TMP:
+            if skirted(spec):
+                lend(rb)
             p = Person(rb, spec, spec.get('size', 1024))
             if spec.get('face'):
                 p.likeness(os.path.join(ROOT, 'public/images/chapters', spec['face']['image']), spec['face']['marks'],

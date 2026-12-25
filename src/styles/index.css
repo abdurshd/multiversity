@@ -629,6 +629,7 @@ body {
   line-height: 1.2;
   text-align: center;
   user-select: none;
+  transition: opacity .35s;
 }
 
 .mv-experience[data-phase="explore"] .mv-character-name,

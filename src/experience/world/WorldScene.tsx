@@ -192,7 +192,7 @@ const ENV: Record<EnvironmentId, EnvDef> = {
     'petrograd-1917': { skyTop: '#263e51', skyHorizon: '#aab5b3', fog: '#82939a', sun: '#ffd3a0', sunPos: [-60, 35, 45], ambient: .55, ground: '#535b59', groundVar: '#646d69', disc: { pos: [-300, 170, 220], color: '#ffe1b3', size: 22 }, clouds: true },
     'telegraph-1917': { skyTop: '#1a2634', skyHorizon: '#6d7a80', fog: '#5b655f', sun: '#ffdcae', sunPos: [22, 60, 34], ambient: .6, ground: '#474b48', groundVar: '#535952', disc: { pos: [170, 300, 170], color: '#c4d8e1', size: 14 }, clouds: false },
     'tauride-1918': { skyTop: '#182436', skyHorizon: '#6f7f8a', fog: '#59646a', sun: '#ffe0b4', sunPos: [14, 60, 30], ambient: .5, ground: '#474b48', groundVar: '#535952', disc: { pos: [170, 300, 170], color: '#c4d8e1', size: 14 }, clouds: false },
-    'smolny-1917': { skyTop: '#1b2a3b', skyHorizon: '#72838b', fog: '#5f6c71', sun: '#f8d6a0', sunPos: [20, 60, 30], ambient: .65, ground: '#474b48', groundVar: '#535952', disc: { pos: [170, 300, 170], color: '#c4d8e1', size: 14 }, clouds: false },
+    'smolny-1917': { skyTop: '#070d1a', skyHorizon: '#23324a', fog: '#1b2738', sun: '#a9bfe4', sunPos: [20, 60, 30], ambient: .5, ground: '#474b48', groundVar: '#535952', disc: { pos: [170, 300, 170], color: '#c4d8e1', size: 14 }, clouds: false },
     'barricade-1991': { skyTop: '#121b2e', skyHorizon: '#3b4152', fog: '#2f3644', sun: '#a9bde0', sunPos: [-46, 52, -60], ambient: .5, ground: '#4a4d4c', groundVar: '#54564f', disc: { pos: [-220, 260, -260], color: '#c9d6ec', size: 14 }, clouds: true },
     'union-square-1991': {
         skyTop: '#344f69', skyHorizon: '#c8b99d', fog: '#9da9ac', sun: '#ffe4b4',
