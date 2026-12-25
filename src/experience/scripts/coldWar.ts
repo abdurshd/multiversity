@@ -212,9 +212,26 @@ export const coldWarScript: ExperienceScript = {
         { when: 'b59-stopped', text: 'Only a handful of men knew that Vasili Arkhipov had first said yes. They kept it to themselves.' },
         { when: 'b59-water', unless: 'b59-launch', text: 'The sailor with the headphones forgot the depth and the date. He never forgot the officer who carried a mug of water to him through the whole boat.' },
         { when: 'b59-valve', unless: 'b59-launch', text: 'One valve on B-59 stayed as it was until the boat was scrapped. An officer had shut it with his own hands, and nobody wanted to touch it.' },
+        { when: 'let-them-fetch', text: 'More than a hundred schools in the east were named after Egon Schultz. When the files were opened, his mother learned whose bullet it had been.' },
+        { when: 'closed-tunnel', text: 'A teacher named Egon Schultz retired in Rostock after forty years. He sometimes told his classes about a night when he had been sent to guard a lavatory.' },
+        { when: 'carried-clay', text: 'In a cellar in Bernauer Strasse the clay is still lying where the students emptied it. Somebody has pressed a shoe into it, a small one.' },
+        { when: 'held-out-the-phone', text: 'An operator at the ministry kept the line from Bornholmer Strasse open the whole night. He said later that it had sounded like the sea.' },
+        { when: 'raised-the-barrier', text: 'Harald Jäger was out of work a year later and sold newspapers from a kiosk. Some of those who bought one had walked past him that night.' },
+        { when: 'called-soldiers', text: 'One of the nineteen-year-olds kept the cartridges he was given that night. All thirty are still in the box.' },
+        { when: 'daughter-west', text: 'In a bakery in Hamburg a doll without a left arm sat on the shelf above the rolls. Nobody was allowed to dust it.' },
+        { when: 'daughter-east', text: 'Karl’s daughter became a teacher and never left Berlin. Every evening there were two plates on the kitchen table.' },
+        { when: 'carried-her-bundle', text: 'She ate the bread from her bundle on the second day. The cloth she kept for the rest of her life.' },
+        { when: 'elbe-lifted', text: 'The cap of a lieutenant hung on the barrier over the Elbe until the concrete came. A builder took it home.' },
+        { when: 'elbe-obeyed', text: 'Martin Kruse was promoted for the bridge. He asked to be posted somewhere without water.' },
+        { when: 'returned-bundle', text: 'In the bundle that a guard handed back on the Elbe there were a christening robe and a coffee mill. Both are still in use.' },
     ],
 
     characters: {
+        'karl-1962': { id: 'karl-1962', name: 'Karl', role: 'Baker from Berlin', face: '', outfit: 'suit', robe: '#5c6470', accent: '#8a8478' },
+        'local-berlin-1948': { id: 'local-berlin-1948', name: 'Karl', role: 'Baker in Berlin', face: '', outfit: 'suit', robe: '#5c6470', accent: '#8a8478' },
+        kruse: { id: 'kruse', name: 'Martin Kruse', role: 'Lieutenant of the border police on the Elbe', face: '', outfit: 'suit', robe: '#5c6470', accent: '#8a8478' },
+        jaeger: { id: 'jaeger', name: 'Harald Jäger', role: 'Lieutenant colonel at the Bornholmer Strasse crossing', face: '', outfit: 'suit', robe: '#5c6470', accent: '#8a8478' },
+        digger: { id: 'digger', name: 'Peter Lindner', role: 'Engineering student in West Berlin', face: '', outfit: 'suit', robe: '#5c6470', accent: '#8a8478' },
         truman: {
             id: 'truman', name: 'Harry S. Truman', role: '33rd President of the United States',
             face: '/images/chapters/cold-war/faces/harry-s-truman.webp',
@@ -379,11 +396,198 @@ export const coldWarScript: ExperienceScript = {
             ],
         },
 
+        'explore-last-planes': {
+            kind: 'explore',
+            id: 'explore-last-planes',
+            environment: 'berlin-1948',
+            place: { title: 'Tempelhof, Berlin', subtitle: 'The last evening' },
+            prompt: 'You are Karl, the baker. Bring your daughter’s bundle to the plane, then speak to the man with the list.',
+            camera: { position: [10, 30, 70], target: [0, 6, -30] },
+            walk: { player: 'local-berlin-1948', start: [4, 0.16, 17], facing: 3.1416, bounds: [-34, 30, -37, 22], blocks: [[-6, -10, 4], [-12, 6, 3], [-5, -2, 4]] },
+            deeds: [
+                {
+                    id: 'bundle-plane', at: [11, 0.16, 11], verb: 'Take her bundle',
+                    carry: { thing: 'bundle', to: [-11, 0.16, -19], verb: 'Put it by the plane' },
+                    flag: 'carried-her-bundle', name: 'Your daughter',
+                    reply: 'You put the bread on top, Papa. I can smell it.',
+                },
+            ],
+            murmurs: [
+                { id: 'daughter', kind: 'girl', at: [7, 0.16, 8], facing: 2.8, clip: 'look', tint: '#8a5f55', line: 'Forty-one. That was forty-one, Papa. None of them came back.' },
+            ],
+            hotspots: [
+                {
+                    id: 'plane-crew', position: [-17, 6, -20], label: 'The Pilot', icon: '✈️',
+                    title: 'Forty Seats',
+                    description: '"Forty on this one, forty on the next, and then the lights go out. I came here to fly flour, mister. Now I only fly away."',
+                },
+                {
+                    id: 'plane-ovens', position: [26, 6, 8], label: 'Your Neighbours', icon: '🍞',
+                    title: 'Bread for Tomorrow',
+                    description: '"Are you leaving, Karl? No? Good. Somebody has to bake. The Russians eat bread too."',
+                },
+                {
+                    id: 'plane-flag', position: [-33, 6, 15], label: 'The Fence', icon: '🚩',
+                    title: 'Two Million Stay',
+                    description: 'There are two thousand seats and two million people. Behind the fence nobody shouts. They count the planes, as they did in the war.',
+                },
+                {
+                    id: 'plane-list', position: [0, 6, -38], label: 'The Man with the List', icon: '📋',
+                    title: 'One Line Left',
+                    description: '"You baked for the garrison for three years, so you are on my list. But I have one line left, not two. Who is flying, you or the girl?"',
+                    advancesTo: 'seats-choice',
+                },
+            ],
+        },
+
+        'seats-choice': {
+            kind: 'choice',
+            id: 'seats-choice',
+            environment: 'berlin-1948',
+            title: 'One line left',
+            prompt: 'The engines are running. She is nine years old and has an aunt in Hamburg. What do you say to the man with the list?',
+            camera: { position: [-27, 7.4, -1], target: [-17, 4.4, -20] },
+            options: [
+                {
+                    id: 'daughter-flies',
+                    label: 'Write Her Name', icon: '✈️',
+                    description: 'She will be safe, and she will be angry with you. Lift her up the steps before you think about it again.',
+                    effects: { freedom: 4, chaos: 2 },
+                    flags: ['daughter-west'],
+                    next: 'explore-elbe',
+                },
+                {
+                    id: 'daughter-stays',
+                    label: 'Go Home Together', icon: '🏠',
+                    description: 'Give the line to somebody else. Whatever comes, there will be two of you at the kitchen table.',
+                    effects: { diplomacy: 2, freedom: -2 },
+                    flags: ['daughter-east'],
+                    next: 'explore-elbe',
+                },
+            ],
+        },
+
+        'explore-elbe': {
+            kind: 'explore',
+            id: 'explore-elbe',
+            environment: 'elbe-1961',
+            place: { title: 'The bridge over the Elbe', subtitle: 'August 1961' },
+            prompt: 'Thirteen years later. You are Lieutenant Kruse, and this is the last bridge to the west. See who is waiting, then answer the telephone.',
+            camera: { position: [4, 21.4, -33], target: [0, 13.4, 20] },
+            walk: { player: 'kruse', start: [1, 9.9, -15], facing: 0, bounds: [-34, 34, -31, 2.4], blocks: [[-24.3, 0.5, 2.2], [-9.9, -0.9, 2.2], [15.3, 0, 2.2], [26.6, 0.9, 2.2], [-27.5, -17.6, 2.2], [28.8, -19.8, 2.2], [-20.7, -16.2, 6], [20.7, -16.2, 6], [-9.9, -27.9, 1.6], [9.9, -27.9, 1.6], [-9.9, -4.5, 1.6], [9.9, -4.5, 1.6]] },
+            deeds: [
+                {
+                    id: 'bundle-back', at: [-14.5, 9.9, -5.5], verb: 'Pick up the bundle',
+                    carry: { thing: 'bundle', to: [3, 9.9, 1.8], verb: 'Give it back' },
+                    flag: 'returned-bundle', name: 'A mother',
+                    reply: 'Your man threw it over there. He said we would not need it. Thank you.',
+                },
+            ],
+            hotspots: [
+                {
+                    id: 'elbe-karl', position: [-4, 17, 16], label: 'A Baker from Berlin', icon: '🧳',
+                    title: 'Flour under His Nails',
+                    description: '"I have baked for everybody, Lieutenant. For Berlin in the bombing, for the Americans, for your officers. I am no danger to anyone. I would only like to see the other side once."',
+                },
+                {
+                    id: 'elbe-tower', position: [-33, 24, -3], label: 'The Watchtower', icon: '🔦',
+                    title: 'Too Many to Count',
+                    description: '"Three thousand since this morning, Comrade Lieutenant. They come by train, by bicycle and on foot. The factories in Berlin are standing still because nobody is left to run them."',
+                },
+                {
+                    id: 'elbe-west', position: [5, 16, -33], label: 'The Other End', icon: '🌉',
+                    title: 'Ninety Metres',
+                    description: 'Over there stands a van with coffee. Somebody waves a white cloth. It has been waving since yesterday.',
+                },
+                {
+                    id: 'elbe-phone', position: [-20.7, 17, -10], label: 'The Telephone', icon: '☎️',
+                    title: 'From Noon',
+                    description: '"From noon the bridge is closed, Kruse, for good. The concrete comes at six. Until then nobody crosses. If they push, you know what the rifles are for."',
+                    advancesTo: 'elbe-choice',
+                },
+            ],
+        },
+
+        'elbe-choice': {
+            kind: 'choice',
+            id: 'elbe-choice',
+            environment: 'elbe-1961',
+            title: 'Until noon',
+            prompt: 'It is ten minutes to twelve. There are four hundred people in front of the barrier and eight young men behind it. They are all looking at you.',
+            cast: [{ id: 'kruse', position: [2, 9.9, -5.6], facing: 0.1, pose: 'think' }],
+            camera: { position: [5, 20.4, -24], target: [-3, 14.4, 12] },
+            options: [
+                {
+                    id: 'elbe-lift',
+                    label: 'Lift the Barrier', icon: '🚧',
+                    description: 'Noon is in ten minutes. Until then the order says nothing at all. Ten minutes are enough for four hundred people who do not dawdle.',
+                    effects: { freedom: 12, chaos: 4 },
+                    flags: ['elbe-lifted'],
+                    next: 'elbe-open',
+                },
+                {
+                    id: 'elbe-obey',
+                    label: 'Obey', icon: '🧱',
+                    description: 'You did not write the order. Send them home before anybody gets hurt, and hope that somebody will understand it one day.',
+                    effects: { strength: 6, freedom: -10 },
+                    flags: ['elbe-obeyed'],
+                    next: 'elbe-shut',
+                },
+            ],
+        },
+
+        'elbe-open': {
+            kind: 'cinematic',
+            id: 'elbe-open',
+            environment: 'elbe-1961',
+            place: { title: 'The bridge over the Elbe', subtitle: 'Ten minutes to noon' },
+            next: 'ending',
+            byFlag: [['daughter-west', 'elbe-open-daughter']],
+            shots: [
+                { path: [[-22, 24, 34], [-14, 20, 26]], lookPath: [[2, 14, -8], [2, 13, -26]], duration: 10, fov: 50 },
+                { path: [[7, 16.6, -30], [6, 16.4, -52]], lookPath: [[0, 15, -120], [0, 15, -150]], duration: 11, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Nobody runs. They walk, as if running might wake somebody. A boy pulls a cart with a clock on it, and the clock says ten to twelve all the way.', hold: 5.4 },
+                { speaker: 'The Chronicle', text: 'At noon the bridge is empty. Eight guards look at their lieutenant, and he looks at the other bank. Then he puts his cap on the barrier and goes too.', hold: 5.4 },
+            ],
+        },
+
+        'elbe-open-daughter': {
+            kind: 'cinematic',
+            id: 'elbe-open-daughter',
+            environment: 'elbe-1961',
+            next: 'ending',
+            cast: [{ id: 'karl-1962', position: [1.2, 9.9, -258], facing: 2.8416, pose: 'idle' }],
+            shots: [
+                { path: [[-6, 17, -236], [-4.4, 16.7, -240]], lookPath: [[1.2, 15.4, -258], [1.4, 15.6, -262]], duration: 11, fov: 40 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'At the western end a young woman has been waving a white cloth since yesterday. It is an apron. She is twenty-two and has a bakery in Hamburg.', hold: 5 },
+                { speaker: 'The Chronicle', text: 'Karl holds out the doll that she gave him when she was nine. She says that he has grown thin, and that he is late.', hold: 4.8 },
+            ],
+        },
+
+        'elbe-shut': {
+            kind: 'cinematic',
+            id: 'elbe-shut',
+            environment: 'elbe-1961',
+            next: 'ending',
+            shots: [
+                { path: [[20, 18, -22], [14, 17.4, -14]], lookPath: [[-4, 15, 18], [-6, 15, 26]], duration: 10, fov: 48 },
+                { path: [[-4, 40, -60], [-4, 46, -80]], lookPath: [[0, 10, 20], [0, 10, 40]], duration: 11, fov: 52 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Slowly they pick up their suitcases. A baker in a white cap stays the longest. He looks at the other bank until it is too dark to see it.', hold: 5.2 },
+                { speaker: 'The Chronicle', text: 'At six comes the concrete. From now on the west is a bank of the river with lights on it.', hold: 4.4 },
+            ],
+        },
+
         'berlin-lost': {
             kind: 'cinematic',
             id: 'berlin-lost',
             environment: 'berlin-1948',
-            next: 'ending',
+            next: 'explore-last-planes',
             shots: [
                 { path: [[2.16, 5.52, 39.68], [6.96, 4.32, 36.8]], lookPath: [[7.44, 2.64, 16.64]], duration: 8, fov: 47 },
                 { path: [[66.32, 5.04, 40.72], [62.96, 4.32, 36.88]], lookPath: [[62.24, 3.12, 20.08]], duration: 8, fov: 46 },
@@ -545,7 +749,7 @@ export const coldWarScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'missiles-stay',
             environment: 'cuba-1962',
-            next: 'ending',
+            next: 'tunnel-intro',
             cast: [{ id: 'castro', position: [6, 0, -10], facing: -0.3, pose: 'command' }],
             shots: [
                 { path: [[21, 5.4, 18], [15, 4.4, 8]], lookPath: [[2, 9, -40], [3, 8, -36]], duration: 12, fov: 50 },
@@ -941,7 +1145,7 @@ export const coldWarScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'detente',
             environment: 'white-house-1962',
-            next: 'petrov-intro',
+            next: 'tunnel-intro',
             cast: [{ id: 'khrushchev', position: [0, 0, -9], facing: 0, pose: 'idle' }],
             shots: [
                 { path: [[10, 11, 20], [4, 9, 10]], lookPath: [[0, 7, -10], [0, 7, -9]], duration: 10, fov: 50 },
@@ -954,6 +1158,141 @@ export const coldWarScript: ExperienceScript = {
         },
 
         // ── ACT III: Serpukhov-15, the night of 26 September 1983 ──────────
+        'tunnel-intro': {
+            kind: 'cinematic',
+            id: 'tunnel-intro',
+            environment: 'tunnel-1964',
+            place: { title: 'Bernauer Strasse, West Berlin', subtitle: 'October 1964' },
+            next: 'explore-tunnel',
+            shots: [
+                { path: [[17, 23, 30], [11, 22, 21]], lookPath: [[0, 17.5, -6], [1, 17, -12]], duration: 11, fov: 54 },
+                { path: [[10, 20.6, 0.6], [8, 20.4, -2.4]], lookPath: [[2.4, 15.4, -11], [2.2, 16.4, -11]], duration: 10, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Berlin, October 1964. For three years a wall has run through the city, and in Bernauer Strasse it runs in front of people’s doors.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'In the cellar of an empty bakery students have been digging for half a year. Their tunnel is a hundred and forty-five metres long. It ends in the east, under a shed in a back yard.', hold: 5.2 },
+            ],
+        },
+
+        'explore-tunnel': {
+            kind: 'explore',
+            id: 'explore-tunnel',
+            environment: 'tunnel-1964',
+            prompt: 'You are Peter, one of the diggers. Clear away the clay, hear what Fuchs has to say, then climb down.',
+            camera: { position: [4, 23.5, 31], target: [-1, 17, -10] },
+            walk: { player: 'digger', start: [-3, 14.4, 11], facing: 3.1416, bounds: [-22, 22, -19, 33], blocks: [[2.7, -9.9, 5.4], [-10.8, -4.5, 2.3], [-10.8, 19.8, 2.3], [16.2, -4.5, 2.3], [16.2, 19.8, 2.3], [19.4, -14.4, 7.4], [20.7, 2.7, 6.6], [20.3, 13, 5.6], [-19.8, -19.4, 6.4], [-18.5, 22.5, 2], [9.5, 16.2, 2], [-13, 22, 2], [8.6, 27, 2], [-6, -14.4, 2.6], [-17.6, 26, 4.4], [12.6, 33.2, 3.2], [-3.6, 31.4, 4.6]] },
+            deeds: [
+                {
+                    id: 'clay-box', at: [-6, 14.4, -10.6], verb: 'Take the box of clay',
+                    carry: { thing: 'clay', to: [12.4, 14.4, 6.4], verb: 'Empty it' },
+                    flag: 'carried-clay', name: 'One of the diggers',
+                    reply: 'Good. Not one bucket may leave this house. A bakery that throws out earth is not a bakery.',
+                },
+            ],
+            hotspots: [
+                {
+                    id: 'tun-fuchs', position: [-18.5, 21.6, 22.5], label: 'Wolfgang Fuchs', icon: '🔑',
+                    title: 'One Word',
+                    description: '"Everybody over there has been told one word: Tokyo. Who says it, you take to the ladder. Who does not say it has got the wrong yard, and you know nothing about any ladder."',
+                },
+                {
+                    id: 'tun-list', position: [8.6, 20.5, 27], label: 'The List', icon: '📋',
+                    title: 'Somebody’s Mother',
+                    description: '"Number nine is my mother. She is sixty-eight and has told her neighbours that she is going to the opera. I told her to wear trousers. She said that one does not wear trousers to the opera."',
+                },
+                {
+                    id: 'tun-phone', position: [-15.4, 19.6, 28], label: 'The Telephone', icon: '☎️',
+                    title: 'The Man on the Roof',
+                    description: 'On a roof across the street somebody lies with binoculars and looks over the Wall. As long as the telephone is silent, the street over there is empty.',
+                },
+                {
+                    id: 'tun-down', position: [2.7, 19.6, -9.9], label: 'The Shaft', icon: '🪜',
+                    title: 'Climb Down',
+                    description: 'Twelve metres down, then a hundred and forty-five on your stomach, with one bulb every ten steps. At the other end you will stand in the yard and wait for the word.',
+                    advancesTo: 'tokio-yard',
+                },
+            ],
+        },
+
+        'tokio-yard': {
+            kind: 'cinematic',
+            id: 'tokio-yard',
+            environment: 'tunnel-1964',
+            place: { title: 'Strelitzer Strasse 55, East Berlin', subtitle: 'The night of 4 October 1964' },
+            next: 'tokio-choice',
+            cast: [{ id: 'digger', position: [-17, 0, -20], facing: 1.1, pose: 'idle' }],
+            shots: [
+                { path: [[34, 38, 30], [25, 27, 22]], lookPath: [[-16, 5, -16], [-20, 5, -20]], duration: 11, fov: 50 },
+                { path: [[-6, 8.6, -9], [-9, 8.2, -13]], lookPath: [[-27, 5.4, -27], [-28, 5, -28]], duration: 10, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Strelitzer Strasse 55, on the other side. The way out is an old lavatory in the corner of the yard. They come in twos and threes, in their Sunday shoes, and whisper the name of a city where none of them has ever been.', hold: 6 },
+                { speaker: 'The Chronicle', text: 'The first night goes well. In the second, shortly after midnight, a few are still on their way.', hold: 4.2 },
+            ],
+        },
+
+        'tokio-choice': {
+            kind: 'choice',
+            id: 'tokio-choice',
+            environment: 'tunnel-1964',
+            title: 'Two men without the word',
+            prompt: 'Two men in civilian clothes stand in the passage. They do not know the word. They would like to come too, they say, but first they must fetch a friend.',
+            cast: [{ id: 'digger', position: [-6.5, 0, 6], facing: 0.35, pose: 'think' }],
+            camera: { position: [-17, 11.6, -17], target: [1, 6, 24] },
+            options: [
+                {
+                    id: 'let-them-fetch', historical: true,
+                    label: 'Let Them Fetch Him', icon: '🤝',
+                    description: 'Everybody here has somebody he will not leave behind. That is what the tunnel is for. Give them ten minutes.',
+                    effects: { freedom: 8, chaos: 6 },
+                    flags: ['let-them-fetch'],
+                    next: 'tunnel-57',
+                },
+                {
+                    id: 'close-the-tunnel',
+                    label: 'Close the Tunnel at Once', icon: '🚪',
+                    description: 'Who does not know the word has been sent by nobody. Nod kindly, wait until they are round the corner, and pull the boards shut. Whoever is still on the way will come too late.',
+                    effects: { strength: 4, freedom: 2 },
+                    flags: ['closed-tunnel'],
+                    next: 'tunnel-51',
+                },
+            ],
+        },
+
+        'tunnel-57': {
+            kind: 'cinematic',
+            id: 'tunnel-57',
+            environment: 'tunnel-1964',
+            next: 'petrov-intro',
+            byFlag: [['accept', 'ending']],
+            cast: [{ id: 'digger', position: [-7, 14.4, -13.6], facing: 0.5, pose: 'idle' }],
+            shots: [
+                { path: [[17, 22, -15], [13.6, 21.4, -10]], lookPath: [[-1, 18.6, 8], [-3, 18.6, 14]], duration: 11, fov: 52 },
+                { path: [[-13, 21, 31], [-9, 20.8, 27]], lookPath: [[2, 18.6, 4], [3, 18.4, -6]], duration: 11, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'They come back with soldiers. In the dark yard shots are fired. The helpers get away through the tunnel, and in the bakery fifty-seven people stand under four bulbs and cannot believe it.', hold: 6 },
+                { speaker: 'The Chronicle', text: 'In the yard lies a young guard, Egon Schultz, twenty-one years old, a teacher from Rostock. The east says that the diggers murdered him. The bullet came from a comrade’s rifle. That is written down as well, and locked away.', hold: 6.8 },
+            ],
+        },
+
+        'tunnel-51': {
+            kind: 'cinematic',
+            id: 'tunnel-51',
+            environment: 'tunnel-1964',
+            next: 'petrov-intro',
+            byFlag: [['accept', 'ending']],
+            cast: [{ id: 'digger', position: [-7, 14.4, -13.6], facing: 0.5, pose: 'idle' }],
+            shots: [
+                { path: [[17, 22, -15], [13.6, 21.4, -10]], lookPath: [[-1, 18.6, 8], [-3, 18.6, 14]], duration: 11, fov: 52 },
+                { path: [[10, 20.6, 14], [8, 20.4, 8]], lookPath: [[2.6, 16.6, -10], [2.6, 16.2, -10]], duration: 11, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The boards close. Ten minutes later boots run through the yard and find a lavatory. No shot is fired. A young guard, a teacher from Rostock, writes in his report that somebody must have made a mistake.', hold: 6.2 },
+                { speaker: 'The Chronicle', text: 'In the bakery fifty-one people stand under four bulbs. Six are missing. They came round the corner in their good shoes, saw the soldiers, and walked on as if they lived there.', hold: 6 },
+            ],
+        },
+
         'petrov-intro': {
             kind: 'cinematic',
             id: 'petrov-intro',
@@ -1269,13 +1608,198 @@ export const coldWarScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'wall-falls',
             environment: 'berlin-1948',
-            next: 'ending',
+            next: 'bornholmer-intro',
             shots: [
                 { path: [[30, 18, 60], [10, 11, 24]], lookPath: [[0, 10, -50], [0, 8, -44]], duration: 13, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Reykjavik looks like a failure, but it is not. The trust built there leads a year later to the first treaty that destroys a whole class of nuclear missiles.', hold: 4.4 },
                 { speaker: 'The Chronicle', text: 'Gorbachev stops propping up the communist governments of Eastern Europe. On 9 November 1989, crowds in Berlin climb onto the Wall that has divided their city since 1961, and start to tear it down.', hold: 4.6 },
+            ],
+        },
+
+        'bornholmer-intro': {
+            kind: 'cinematic',
+            id: 'bornholmer-intro',
+            environment: 'bornholmer-1989',
+            place: { title: 'Bornholmer Strasse, East Berlin', subtitle: '9 November 1989' },
+            next: 'explore-bornholmer',
+            cast: [{ id: 'jaeger', position: [-3, 0, -5.4], facing: 0.2, pose: 'idle' }],
+            shots: [
+                { path: [[-13, 15.5, 74], [-7, 12.4, 50]], lookPath: [[0, 8, 4], [0, 8, -10]], duration: 11, fov: 52 },
+                { path: [[12, 9, -24], [8, 8.6, -17]], lookPath: [[-1, 7.4, 20], [-2, 7.4, 30]], duration: 11, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'It began a few hours earlier, with a slip of paper. At a press conference in East Berlin a tired man reads out that people may travel. From when? "As far as I know, at once."', hold: 6 },
+                { speaker: 'The Chronicle', text: 'At the bridge in Bornholmer Strasse, Lieutenant Colonel Harald Jäger hears it on television, over his supper. He has served here for twenty-five years. Nobody has told him anything.', hold: 5.8 },
+            ],
+        },
+
+        'explore-bornholmer': {
+            kind: 'explore',
+            id: 'explore-bornholmer',
+            environment: 'bornholmer-1989',
+            prompt: 'You are Harald Jäger. Speak to your men and to the people at the barrier. Then ring the ministry once more.',
+            camera: { position: [4, 11.6, -33], target: [0, 4, 20] },
+            walk: { player: 'jaeger', start: [1, 0, -15], facing: 0, bounds: [-34, 34, -31, 2.4], blocks: [[-24.3, 0.5, 2.2], [-9.9, -0.9, 2.2], [15.3, 0, 2.2], [26.6, 0.9, 2.2], [-27.5, -17.6, 2.2], [28.8, -19.8, 2.2], [-20.7, -16.2, 6], [20.7, -16.2, 6], [-9.9, -27.9, 1.6], [9.9, -27.9, 1.6], [-9.9, -4.5, 1.6], [9.9, -4.5, 1.6]] },
+            deeds: [
+                {
+                    id: 'hold-phone', at: [13.6, 0, -13.4], verb: 'Hold out the receiver', hold: 1.6,
+                    flag: 'held-out-the-phone', name: 'The ministry',
+                    reply: 'What is that noise, Jäger? Is that people? All of that?',
+                },
+            ],
+            hotspots: [
+                {
+                    id: 'born-crowd', position: [3, 8, 16], label: 'The People at the Barrier', icon: '📣',
+                    title: '"Open the Gate!"',
+                    description: '"He said it on television! At once, he said! We only want to look, we have to be at work at six!" An hour ago there were eighty of them. Now you cannot see the end.',
+                },
+                {
+                    id: 'born-guard', position: [15.3, 8, -1], label: 'A Young Guard', icon: '🪖',
+                    title: 'What if They Push?',
+                    description: '"What do we do if they push, Comrade Lieutenant Colonel? My brother is out there. I can see him. He has seen me too."',
+                },
+                {
+                    id: 'born-bridge', position: [-4, 8, -33], label: 'The Bridge', icon: '🌉',
+                    title: 'Nobody on It',
+                    description: 'Behind you lies the bridge, lit and empty, as on every night for twenty-eight years. At the other end somebody has set up a camera and is waiting too.',
+                },
+                {
+                    id: 'born-phone', position: [-20.7, 8, -10], label: 'The Telephone', icon: '☎️',
+                    title: '"Is He Afraid?"',
+                    description: 'There is no new order. Then you hear somebody at the ministry ask in the background whether this Jäger is able to judge the situation, or whether he is simply afraid.',
+                    advancesTo: 'bornholmer-choice',
+                },
+            ],
+        },
+
+        'bornholmer-choice': {
+            kind: 'choice',
+            id: 'bornholmer-choice',
+            environment: 'bornholmer-1989',
+            title: 'Half past ten',
+            prompt: 'Twenty thousand people, a few dozen guards, and no order. What do you do?',
+            cast: [{ id: 'jaeger', position: [2, 0, -6.6], facing: 0.1, pose: 'think' }],
+            camera: { position: [5, 10.6, -24], target: [-3, 5, 12] },
+            options: [
+                {
+                    id: 'loudest-first', historical: true,
+                    label: 'Let Out the Loudest', icon: '🛂',
+                    description: 'That is what the ministry advises: let the worst shouters go, and stamp across the photograph, so that they can never come back.',
+                    effects: { chaos: 4, freedom: 2 },
+                    flags: ['loudest-first'],
+                    next: 'bornholmer-valve',
+                },
+                {
+                    id: 'open-for-all',
+                    label: 'Open for Everybody', icon: '🚧',
+                    description: 'You have asked often enough. If nobody will decide, then somebody who sees their faces will.',
+                    effects: { freedom: 12, diplomacy: 4 },
+                    flags: ['opened-early'],
+                    next: 'explore-barrier',
+                },
+                {
+                    id: 'call-soldiers',
+                    label: 'Call for Soldiers', icon: '📞',
+                    description: 'You swore an oath, and the bridge is yours. Ask the barracks for a company and hold it until the morning, when somebody will have to decide.',
+                    effects: { strength: 6, chaos: 8, freedom: -4 },
+                    flags: ['called-soldiers'],
+                    next: 'bornholmer-late-open',
+                },
+            ],
+        },
+
+        'bornholmer-valve': {
+            kind: 'cinematic',
+            id: 'bornholmer-valve',
+            environment: 'bornholmer-1989',
+            next: 'explore-barrier',
+            cast: [{ id: 'jaeger', position: [3, 0, -4], facing: 0.1, pose: 'idle' }],
+            shots: [
+                { path: [[20, 13, -14], [15, 11, -8]], lookPath: [[0, 7, 10], [-3, 7, 18]], duration: 11, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'It works for twenty minutes. Then everybody has seen that the barrier can move, and the shouting is twice as loud.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'A young couple come back. They only went to look, their children are asleep at home. Their passports are stamped across the photograph. "But we live here", says the woman.', hold: 5.6 },
+            ],
+        },
+
+        'explore-barrier': {
+            kind: 'explore',
+            id: 'explore-barrier',
+            environment: 'bornholmer-1989',
+            prompt: 'Half past eleven. Go to the barrier.',
+            camera: { position: [4, 11.6, -33], target: [0, 4, 20] },
+            walk: { player: 'jaeger', start: [-1, 0, -19], facing: 0, bounds: [-34, 34, -31, 2.4], blocks: [[-24.3, 0.5, 2.2], [-9.9, -0.9, 2.2], [15.3, 0, 2.2], [26.6, 0.9, 2.2], [-27.5, -17.6, 2.2], [28.8, -19.8, 2.2], [-20.7, -16.2, 6], [20.7, -16.2, 6], [-9.9, -27.9, 1.6], [9.9, -27.9, 1.6], [-9.9, -4.5, 1.6], [9.9, -4.5, 1.6]] },
+            deeds: [
+                {
+                    id: 'raise', at: [-22, 0, -2.2], verb: 'Raise the barrier', hold: 2,
+                    flag: 'raised-the-barrier', name: 'A voice in the crowd',
+                    reply: 'He is opening it. He is really opening it!',
+                },
+            ],
+            hotspots: [
+                {
+                    id: 'barrier-men', position: [-9.9, 8, -1], label: 'Your Men', icon: '🪖',
+                    title: 'Nobody Says a Word',
+                    description: 'They have all taken their hands off their belts. One of them has opened the top button of his coat. It is the first time you have seen that in twenty-five years.',
+                },
+                {
+                    id: 'barrier-aside', position: [23, 8, -6], label: 'Step Aside', icon: '🚶',
+                    title: 'Twenty-Eight Years',
+                    description: 'There is nothing left for you to do here. You take one step to the side.',
+                    advancesTo: 'bornholmer-open',
+                },
+            ],
+        },
+
+        'bornholmer-open': {
+            kind: 'cinematic',
+            id: 'bornholmer-open',
+            environment: 'bornholmer-1989',
+            place: { title: 'On the bridge', subtitle: 'Shortly before midnight' },
+            next: 'ending',
+            byFlag: [['closed-tunnel', 'bornholmer-open-six']],
+            cast: [{ id: 'jaeger', position: [-31, 0, -12], facing: 1.6, pose: 'idle' }],
+            shots: [
+                { path: [[-30, 14, 14], [-24, 11.4, 0]], lookPath: [[2, 6, -34], [3, 7, -60]], duration: 10, fov: 52 },
+                { path: [[7, 8.6, -150], [8, 9.4, -172]], lookPath: [[-3, 7.6, -110], [-3, 7.6, -120]], duration: 12, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'They walk, then they run, then they walk again, because they want it to last. Strangers hold each other. Somebody kisses a guard on the cap.', hold: 5.4 },
+                { speaker: 'The Chronicle', text: 'Harald Jäger stands beside the road and does not know where to put his hands. Not one shot has been fired.', hold: 4.6 },
+            ],
+        },
+
+        'bornholmer-late-open': {
+            kind: 'cinematic',
+            id: 'bornholmer-late-open',
+            environment: 'bornholmer-1989',
+            next: 'ending',
+            byFlag: [['closed-tunnel', 'bornholmer-open-six']],
+            cast: [{ id: 'jaeger', position: [-31, 0, -12], facing: 1.6, pose: 'idle' }],
+            shots: [
+                { path: [[-30, 14, 14], [-24, 11.4, 0]], lookPath: [[2, 6, -34], [3, 7, -60]], duration: 10, fov: 52 },
+                { path: [[7, 8.6, -150], [8, 9.4, -172]], lookPath: [[-3, 7.6, -110], [-3, 7.6, -120]], duration: 12, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The lorries come at two in the morning. The soldiers are nineteen years old. They climb down, look for a long time at the people behind the barrier, and find two teachers and an uncle.', hold: 5.8 },
+                { speaker: 'The Chronicle', text: 'By then every other crossing in the city is open. At ten past two Harald Jäger lifts the last barrier in Berlin himself, and nobody has been hurt.', hold: 5.4 },
+            ],
+        },
+
+        'bornholmer-open-six': {
+            kind: 'cinematic',
+            id: 'bornholmer-open-six',
+            environment: 'bornholmer-1989',
+            next: 'ending',
+            shots: [
+                { path: [[9, 8.8, -196], [6, 8.4, -208]], lookPath: [[-2, 7.4, -170], [-2, 7.4, -180]], duration: 12, fov: 42 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'At the western end an old couple stop a taxi. They have an address on a slip of paper, folded very small: Bernauer Strasse 97, the bakery.', hold: 5.2 },
+                { speaker: 'The Chronicle', text: '"We were expected there", says the man, "in October 1964. We had the word, but we came six minutes late."', hold: 5 },
             ],
         },
 

@@ -880,6 +880,394 @@
         "title": "Sargasso Sea",
         "subtitle": "27 October 1962, night"
       }
+    },
+    "explore-last-planes": {
+      "place": {
+        "title": "Tempelhof, Berlin",
+        "subtitle": "The last evening"
+      },
+      "prompt": "You are Karl, the baker. Bring your daughter’s bundle to the plane, then speak to the man with the list.",
+      "deeds": {
+        "bundle-plane": {
+          "verb": "Take her bundle",
+          "give": "Put it by the plane",
+          "name": "Your daughter",
+          "reply": "You put the bread on top, Papa. I can smell it."
+        }
+      },
+      "murmurs": {
+        "daughter": "Forty-one. That was forty-one, Papa. None of them came back."
+      },
+      "hotspots": {
+        "plane-crew": {
+          "label": "The Pilot",
+          "title": "Forty Seats",
+          "description": "\"Forty on this one, forty on the next, and then the lights go out. I came here to fly flour, mister. Now I only fly away.\""
+        },
+        "plane-ovens": {
+          "label": "Your Neighbours",
+          "title": "Bread for Tomorrow",
+          "description": "\"Are you leaving, Karl? No? Good. Somebody has to bake. The Russians eat bread too.\""
+        },
+        "plane-flag": {
+          "label": "The Fence",
+          "title": "Two Million Stay",
+          "description": "There are two thousand seats and two million people. Behind the fence nobody shouts. They count the planes, as they did in the war."
+        },
+        "plane-list": {
+          "label": "The Man with the List",
+          "title": "One Line Left",
+          "description": "\"You baked for the garrison for three years, so you are on my list. But I have one line left, not two. Who is flying, you or the girl?\""
+        }
+      }
+    },
+    "seats-choice": {
+      "title": "One line left",
+      "prompt": "The engines are running. She is nine years old and has an aunt in Hamburg. What do you say to the man with the list?",
+      "options": {
+        "daughter-flies": {
+          "label": "Write Her Name",
+          "description": "She will be safe, and she will be angry with you. Lift her up the steps before you think about it again."
+        },
+        "daughter-stays": {
+          "label": "Go Home Together",
+          "description": "Give the line to somebody else. Whatever comes, there will be two of you at the kitchen table."
+        }
+      }
+    },
+    "explore-elbe": {
+      "place": {
+        "title": "The bridge over the Elbe",
+        "subtitle": "August 1961"
+      },
+      "prompt": "Thirteen years later. You are Lieutenant Kruse, and this is the last bridge to the west. See who is waiting, then answer the telephone.",
+      "deeds": {
+        "bundle-back": {
+          "verb": "Pick up the bundle",
+          "give": "Give it back",
+          "name": "A mother",
+          "reply": "Your man threw it over there. He said we would not need it. Thank you."
+        }
+      },
+      "hotspots": {
+        "elbe-karl": {
+          "label": "A Baker from Berlin",
+          "title": "Flour under His Nails",
+          "description": "\"I have baked for everybody, Lieutenant. For Berlin in the bombing, for the Americans, for your officers. I am no danger to anyone. I would only like to see the other side once.\""
+        },
+        "elbe-tower": {
+          "label": "The Watchtower",
+          "title": "Too Many to Count",
+          "description": "\"Three thousand since this morning, Comrade Lieutenant. They come by train, by bicycle and on foot. The factories in Berlin are standing still because nobody is left to run them.\""
+        },
+        "elbe-west": {
+          "label": "The Other End",
+          "title": "Ninety Metres",
+          "description": "Over there stands a van with coffee. Somebody waves a white cloth. It has been waving since yesterday."
+        },
+        "elbe-phone": {
+          "label": "The Telephone",
+          "title": "From Noon",
+          "description": "\"From noon the bridge is closed, Kruse, for good. The concrete comes at six. Until then nobody crosses. If they push, you know what the rifles are for.\""
+        }
+      }
+    },
+    "elbe-choice": {
+      "title": "Until noon",
+      "prompt": "It is ten minutes to twelve. There are four hundred people in front of the barrier and eight young men behind it. They are all looking at you.",
+      "options": {
+        "elbe-lift": {
+          "label": "Lift the Barrier",
+          "description": "Noon is in ten minutes. Until then the order says nothing at all. Ten minutes are enough for four hundred people who do not dawdle."
+        },
+        "elbe-obey": {
+          "label": "Obey",
+          "description": "You did not write the order. Send them home before anybody gets hurt, and hope that somebody will understand it one day."
+        }
+      }
+    },
+    "elbe-open": {
+      "place": {
+        "title": "The bridge over the Elbe",
+        "subtitle": "Ten minutes to noon"
+      },
+      "narration": {
+        "0": {
+          "text": "Nobody runs. They walk, as if running might wake somebody. A boy pulls a cart with a clock on it, and the clock says ten to twelve all the way.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "At noon the bridge is empty. Eight guards look at their lieutenant, and he looks at the other bank. Then he puts his cap on the barrier and goes too.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "elbe-open-daughter": {
+      "narration": {
+        "0": {
+          "text": "At the western end a young woman has been waving a white cloth since yesterday. It is an apron. She is twenty-two and has a bakery in Hamburg.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Karl holds out the doll that she gave him when she was nine. She says that he has grown thin, and that he is late.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "elbe-shut": {
+      "narration": {
+        "0": {
+          "text": "Slowly they pick up their suitcases. A baker in a white cap stays the longest. He looks at the other bank until it is too dark to see it.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "At six comes the concrete. From now on the west is a bank of the river with lights on it.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "tunnel-intro": {
+      "place": {
+        "title": "Bernauer Strasse, West Berlin",
+        "subtitle": "October 1964"
+      },
+      "narration": {
+        "0": {
+          "text": "Berlin, October 1964. For three years a wall has run through the city, and in Bernauer Strasse it runs in front of people’s doors.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "In the cellar of an empty bakery students have been digging for half a year. Their tunnel is a hundred and forty-five metres long. It ends in the east, under a shed in a back yard.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-tunnel": {
+      "prompt": "You are Peter, one of the diggers. Clear away the clay, hear what Fuchs has to say, then climb down.",
+      "deeds": {
+        "clay-box": {
+          "verb": "Take the box of clay",
+          "give": "Empty it",
+          "name": "One of the diggers",
+          "reply": "Good. Not one bucket may leave this house. A bakery that throws out earth is not a bakery."
+        }
+      },
+      "hotspots": {
+        "tun-fuchs": {
+          "label": "Wolfgang Fuchs",
+          "title": "One Word",
+          "description": "\"Everybody over there has been told one word: Tokyo. Who says it, you take to the ladder. Who does not say it has got the wrong yard, and you know nothing about any ladder.\""
+        },
+        "tun-list": {
+          "label": "The List",
+          "title": "Somebody’s Mother",
+          "description": "\"Number nine is my mother. She is sixty-eight and has told her neighbours that she is going to the opera. I told her to wear trousers. She said that one does not wear trousers to the opera.\""
+        },
+        "tun-phone": {
+          "label": "The Telephone",
+          "title": "The Man on the Roof",
+          "description": "On a roof across the street somebody lies with binoculars and looks over the Wall. As long as the telephone is silent, the street over there is empty."
+        },
+        "tun-down": {
+          "label": "The Shaft",
+          "title": "Climb Down",
+          "description": "Twelve metres down, then a hundred and forty-five on your stomach, with one bulb every ten steps. At the other end you will stand in the yard and wait for the word."
+        }
+      }
+    },
+    "tokio-yard": {
+      "place": {
+        "title": "Strelitzer Strasse 55, East Berlin",
+        "subtitle": "The night of 4 October 1964"
+      },
+      "narration": {
+        "0": {
+          "text": "Strelitzer Strasse 55, on the other side. The way out is an old lavatory in the corner of the yard. They come in twos and threes, in their Sunday shoes, and whisper the name of a city where none of them has ever been.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The first night goes well. In the second, shortly after midnight, a few are still on their way.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "tokio-choice": {
+      "title": "Two men without the word",
+      "prompt": "Two men in civilian clothes stand in the passage. They do not know the word. They would like to come too, they say, but first they must fetch a friend.",
+      "options": {
+        "let-them-fetch": {
+          "label": "Let Them Fetch Him",
+          "description": "Everybody here has somebody he will not leave behind. That is what the tunnel is for. Give them ten minutes."
+        },
+        "close-the-tunnel": {
+          "label": "Close the Tunnel at Once",
+          "description": "Who does not know the word has been sent by nobody. Nod kindly, wait until they are round the corner, and pull the boards shut. Whoever is still on the way will come too late."
+        }
+      }
+    },
+    "tunnel-57": {
+      "narration": {
+        "0": {
+          "text": "They come back with soldiers. In the dark yard shots are fired. The helpers get away through the tunnel, and in the bakery fifty-seven people stand under four bulbs and cannot believe it.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "In the yard lies a young guard, Egon Schultz, twenty-one years old, a teacher from Rostock. The east says that the diggers murdered him. The bullet came from a comrade’s rifle. That is written down as well, and locked away.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "tunnel-51": {
+      "narration": {
+        "0": {
+          "text": "The boards close. Ten minutes later boots run through the yard and find a lavatory. No shot is fired. A young guard, a teacher from Rostock, writes in his report that somebody must have made a mistake.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "In the bakery fifty-one people stand under four bulbs. Six are missing. They came round the corner in their good shoes, saw the soldiers, and walked on as if they lived there.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "bornholmer-intro": {
+      "place": {
+        "title": "Bornholmer Strasse, East Berlin",
+        "subtitle": "9 November 1989"
+      },
+      "narration": {
+        "0": {
+          "text": "It began a few hours earlier, with a slip of paper. At a press conference in East Berlin a tired man reads out that people may travel. From when? \"As far as I know, at once.\"",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "At the bridge in Bornholmer Strasse, Lieutenant Colonel Harald Jäger hears it on television, over his supper. He has served here for twenty-five years. Nobody has told him anything.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-bornholmer": {
+      "prompt": "You are Harald Jäger. Speak to your men and to the people at the barrier. Then ring the ministry once more.",
+      "deeds": {
+        "hold-phone": {
+          "verb": "Hold out the receiver",
+          "name": "The ministry",
+          "reply": "What is that noise, Jäger? Is that people? All of that?"
+        }
+      },
+      "hotspots": {
+        "born-crowd": {
+          "label": "The People at the Barrier",
+          "title": "\"Open the Gate!\"",
+          "description": "\"He said it on television! At once, he said! We only want to look, we have to be at work at six!\" An hour ago there were eighty of them. Now you cannot see the end."
+        },
+        "born-guard": {
+          "label": "A Young Guard",
+          "title": "What if They Push?",
+          "description": "\"What do we do if they push, Comrade Lieutenant Colonel? My brother is out there. I can see him. He has seen me too.\""
+        },
+        "born-bridge": {
+          "label": "The Bridge",
+          "title": "Nobody on It",
+          "description": "Behind you lies the bridge, lit and empty, as on every night for twenty-eight years. At the other end somebody has set up a camera and is waiting too."
+        },
+        "born-phone": {
+          "label": "The Telephone",
+          "title": "\"Is He Afraid?\"",
+          "description": "There is no new order. Then you hear somebody at the ministry ask in the background whether this Jäger is able to judge the situation, or whether he is simply afraid."
+        }
+      }
+    },
+    "bornholmer-choice": {
+      "title": "Half past ten",
+      "prompt": "Twenty thousand people, a few dozen guards, and no order. What do you do?",
+      "options": {
+        "loudest-first": {
+          "label": "Let Out the Loudest",
+          "description": "That is what the ministry advises: let the worst shouters go, and stamp across the photograph, so that they can never come back."
+        },
+        "open-for-all": {
+          "label": "Open for Everybody",
+          "description": "You have asked often enough. If nobody will decide, then somebody who sees their faces will."
+        },
+        "call-soldiers": {
+          "label": "Call for Soldiers",
+          "description": "You swore an oath, and the bridge is yours. Ask the barracks for a company and hold it until the morning, when somebody will have to decide."
+        }
+      }
+    },
+    "bornholmer-valve": {
+      "narration": {
+        "0": {
+          "text": "It works for twenty minutes. Then everybody has seen that the barrier can move, and the shouting is twice as loud.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "A young couple come back. They only went to look, their children are asleep at home. Their passports are stamped across the photograph. \"But we live here\", says the woman.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-barrier": {
+      "prompt": "Half past eleven. Go to the barrier.",
+      "deeds": {
+        "raise": {
+          "verb": "Raise the barrier",
+          "name": "A voice in the crowd",
+          "reply": "He is opening it. He is really opening it!"
+        }
+      },
+      "hotspots": {
+        "barrier-men": {
+          "label": "Your Men",
+          "title": "Nobody Says a Word",
+          "description": "They have all taken their hands off their belts. One of them has opened the top button of his coat. It is the first time you have seen that in twenty-five years."
+        },
+        "barrier-aside": {
+          "label": "Step Aside",
+          "title": "Twenty-Eight Years",
+          "description": "There is nothing left for you to do here. You take one step to the side."
+        }
+      }
+    },
+    "bornholmer-open": {
+      "place": {
+        "title": "On the bridge",
+        "subtitle": "Shortly before midnight"
+      },
+      "narration": {
+        "0": {
+          "text": "They walk, then they run, then they walk again, because they want it to last. Strangers hold each other. Somebody kisses a guard on the cap.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Harald Jäger stands beside the road and does not know where to put his hands. Not one shot has been fired.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "bornholmer-late-open": {
+      "narration": {
+        "0": {
+          "text": "The lorries come at two in the morning. The soldiers are nineteen years old. They climb down, look for a long time at the people behind the barrier, and find two teachers and an uncle.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "By then every other crossing in the city is open. At ten past two Harald Jäger lifts the last barrier in Berlin himself, and nobody has been hurt.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "bornholmer-open-six": {
+      "narration": {
+        "0": {
+          "text": "At the western end an old couple stop a taxi. They have an address on a slip of paper, folded very small: Bernauer Strasse 97, the bakery.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "\"We were expected there\", says the man, \"in October 1964. We had the word, but we came six minutes late.\"",
+          "speaker": "The Chronicle"
+        }
+      }
     }
   },
   "characters": {
@@ -942,6 +1330,26 @@
     "gorbachev": {
       "name": "Mikhail Gorbachev",
       "role": "General Secretary of the Soviet Communist Party"
+    },
+    "digger": {
+      "name": "Peter Lindner",
+      "role": "Engineering student in West Berlin"
+    },
+    "jaeger": {
+      "name": "Harald Jäger",
+      "role": "Lieutenant colonel at the Bornholmer Strasse crossing"
+    },
+    "kruse": {
+      "name": "Martin Kruse",
+      "role": "Lieutenant of the border police on the Elbe"
+    },
+    "local-berlin-1948": {
+      "name": "Karl",
+      "role": "Baker in Berlin"
+    },
+    "karl-1962": {
+      "name": "Karl",
+      "role": "Baker from Berlin"
     }
   },
   "title": "On the Brink",
@@ -1129,7 +1537,16 @@
       "b59-wait": "Thermometer · Forty-eight degrees, and still climbing.",
       "b59-agree": "Captain · Not a word from Moscow for days.",
       "b59-stop": "Torpedo officer · The key is still in my hand.",
-      "b59-fire": "Political officer · I will not stand in your way."
+      "b59-fire": "Political officer · I will not stand in your way.",
+      "daughter-flies": "Karl · She took the bread and gave me her doll.",
+      "daughter-stays": "List · Line forty: given to a woman with twins.",
+      "elbe-lift": "Lieutenant · My watch is ten minutes slow. It always was.",
+      "elbe-obey": "Report · Bridge closed on time. No incidents.",
+      "let-them-fetch": "Peter · I would have gone back for a friend too.",
+      "close-the-tunnel": "Peter · Six names on the list have no tick.",
+      "loudest-first": "Stamp · Across the photograph, not beside it.",
+      "open-for-all": "Harald Jäger · We are opening everything now.",
+      "call-soldiers": "Barracks · One company, on its way. Average age nineteen."
     },
     "news": {
       "quarantine": "The bakery stays open. Karl keeps a radio by the scales.",
@@ -1150,7 +1567,16 @@
       "b59-wait": "Karl cannot sleep. He goes downstairs and starts the dough an hour early.",
       "b59-agree": "Karl lets a whole tray of rolls burn. That has never happened to him before.",
       "b59-stop": "The radio is playing dance music. Karl leaves it on all night.",
-      "b59-fire": "The radio stops in the middle of a song."
+      "b59-fire": "The radio stops in the middle of a song.",
+      "daughter-flies": "In the bakery stands a doll beside the scales. Karl does not sell it.",
+      "daughter-stays": "Karl’s daughter counts something new now: the red flags on the way to school.",
+      "elbe-lift": "A lieutenant of the border police has gone over the Elbe with the last of them.",
+      "elbe-obey": "On the bridge over the Elbe the first slabs are set. They are still wet.",
+      "let-them-fetch": "In the night people heard shots behind the houses. In the morning the school has flags with black ribbons.",
+      "close-the-tunnel": "A lavatory in Strelitzer Strasse is guarded day and night. Nobody in the house may ask why.",
+      "loudest-first": "Karl hears at the baker’s table that they are letting people over at Bornholmer. He puts his coat on over his apron.",
+      "open-for-all": "The street in front of Karl’s shop is full of people in pyjamas and winter coats. They are all walking the same way.",
+      "call-soldiers": "Three lorries have driven past Karl’s shop, very slowly. The soldiers in them looked like schoolboys."
     }
   },
   "memories": {
@@ -1183,6 +1609,42 @@
     },
     "9": {
       "text": "One valve on B-59 stayed as it was until the boat was scrapped. An officer had shut it with his own hands, and nobody wanted to touch it."
+    },
+    "10": {
+      "text": "More than a hundred schools in the east were named after Egon Schultz. When the files were opened, his mother learned whose bullet it had been."
+    },
+    "11": {
+      "text": "A teacher named Egon Schultz retired in Rostock after forty years. He sometimes told his classes about a night when he had been sent to guard a lavatory."
+    },
+    "12": {
+      "text": "In a cellar in Bernauer Strasse the clay is still lying where the students emptied it. Somebody has pressed a shoe into it, a small one."
+    },
+    "13": {
+      "text": "An operator at the ministry kept the line from Bornholmer Strasse open the whole night. He said later that it had sounded like the sea."
+    },
+    "14": {
+      "text": "Harald Jäger was out of work a year later and sold newspapers from a kiosk. Some of those who bought one had walked past him that night."
+    },
+    "15": {
+      "text": "One of the nineteen-year-olds kept the cartridges he was given that night. All thirty are still in the box."
+    },
+    "16": {
+      "text": "In a bakery in Hamburg a doll without a left arm sat on the shelf above the rolls. Nobody was allowed to dust it."
+    },
+    "17": {
+      "text": "Karl’s daughter became a teacher and never left Berlin. Every evening there were two plates on the kitchen table."
+    },
+    "18": {
+      "text": "She ate the bread from her bundle on the second day. The cloth she kept for the rest of her life."
+    },
+    "19": {
+      "text": "The cap of a lieutenant hung on the barrier over the Elbe until the concrete came. A builder took it home."
+    },
+    "20": {
+      "text": "Martin Kruse was promoted for the bridge. He asked to be posted somewhere without water."
+    },
+    "21": {
+      "text": "In the bundle that a guard handed back on the Elbe there were a christening robe and a coffee mill. Both are still in use."
     }
   }
 }

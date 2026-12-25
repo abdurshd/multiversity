@@ -103,7 +103,7 @@ function CandyDrop({ center }: { center: Vec3 }) {
     );
 }
 
-function Airfield({ soviet, busy }: { soviet: boolean; busy: boolean }) {
+function Airfield({ soviet, busy, leaving }: { soviet: boolean; busy: boolean; leaving: boolean }) {
     const apron = useMemo(() => {
         const { map, bump, span } = tarmac('#8f8d86'), sheets = { map: map.clone(), bump: bump.clone() };
         for (const t of [sheets.map, sheets.bump]) t.repeat.set(240 / span, 150 / span);
@@ -133,7 +133,7 @@ function Airfield({ soviet, busy }: { soviet: boolean; busy: boolean }) {
                 <InstancedBoxes shadow items={sacks} />
                 <InstancedBoxes items={fence} />
 
-                <CandyDrop center={[26, 2, 10]} />
+                {!leaving && <CandyDrop center={[26, 2, 10]} />}
                 <Skymaster at={[0, 22, -18]} fly={{ period: 16, phase: 0, from: 240, to: -260, high: 46 }} />
                 {busy && <>
                     <Skymaster at={[0, 27, -34]} fly={{ period: 16, phase: 0.45, from: 240, to: -260, high: 46 }} />
@@ -295,7 +295,7 @@ export function Berlin1948() {
     const soviet = id === 'berlin-lost' || (ending?.startsWith('soviet-victory') ?? false);
     return (
         <group>
-            <Airfield soviet={soviet} busy={id === 'airlift' || id === 'intro'} />
+            <Airfield soviet={soviet} busy={id === 'airlift' || id === 'intro'} leaving={id === 'explore-last-planes' || id === 'seats-choice'} />
             {id === 'berlin-lost' && <Aftermath />}
             <hemisphereLight args={['#e2e6ea', '#5e5c52', 0.22]} />
         </group>
