@@ -61,11 +61,12 @@ export function SneakOverlay() {
     const { goal, beside, caught, times, low, hush, moved, crept, clock, line, dark, over } = useSneakView();
     const [read, setRead] = useState(false);
     useNarrate(beat?.kind === 'sneak' && !line && !caught && !read ? beat.prompt : null);
+    // the first line stays until he has set off, and does not come back
     useEffect(() => {
-        if (!moved) return;
-        const timer = window.setTimeout(() => setRead(true), 7000);
+        if (!moved && !times) return;
+        const timer = window.setTimeout(() => setRead(true), times ? 0 : 7000);
         return () => window.clearTimeout(timer);
-    }, [moved]);
+    }, [moved, times]);
     if (beat?.kind !== 'sneak') return null;
     const { verb, label } = beat.goals[goal] ?? {}, playing = !caught && !over && !dark;
     return <>

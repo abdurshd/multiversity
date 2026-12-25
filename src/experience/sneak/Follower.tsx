@@ -50,5 +50,5 @@ export function Bandage({ root }: { root: RefObject<Group | null> }) {
         head.current.getWorldQuaternion(turn);
         band.quaternion.copy(band.parent.getWorldQuaternion(above).invert().multiply(turn));
     });
-    return <group ref={cloth}><group><mesh castShadow><torusGeometry args={[.1, .022, 8, 40]} /><meshStandardMaterial color="#d9d3c4" roughness={.95} /></mesh></group></group>;
+    return <group ref={cloth}><group position={[.07, 0, 0]} rotation-x={Math.PI / 2} scale={[1.32, .9, 1.5]}><mesh castShadow><torusGeometry args={[.1, .016, 8, 40]} /><meshStandardMaterial color="#d9d3c4" roughness={.95} /></mesh></group></group>;
 }

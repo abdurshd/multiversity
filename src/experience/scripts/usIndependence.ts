@@ -683,7 +683,7 @@ export const usIndependenceScript: ExperienceScript = {
             ],
         },
 
-        // <sneak>
+        // The letter in the marquee
         'james-letter': {
             kind: 'sneak',
             id: 'james-letter',
@@ -722,7 +722,6 @@ export const usIndependenceScript: ExperienceScript = {
             next: 'james-double',
             byFlag: [['james-slipped', 'james-slip']],
         },
-        // </sneak>
 
         'james-double': {
             kind: 'cinematic',

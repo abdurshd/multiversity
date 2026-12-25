@@ -1,7 +1,7 @@
 /* Slipping past patrols: the player walks, creeps and hides, and the guards see by the light they carry. The rules are in `watch` and `night`; this file holds the keys, the lens, the figures and the sounds together. */
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, type ComponentType } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { MathUtils, Object3D, PerspectiveCamera, Vector3, type Group, type Mesh, type PointLight, type SpotLight } from 'three';
+import { AdditiveBlending, MathUtils, Object3D, PerspectiveCamera, Vector3, type Group, type Mesh, type PointLight, type SpotLight } from 'three';
 import { sound, type Ground as Underfoot } from '../audio/sound';
 import { calm, jolt, shake } from '../director/shake';
 import { Sky, type SkyLook } from '../look/Sky';
@@ -14,6 +14,7 @@ import type { ClipName } from '../people/clips';
 import { useExperience } from '../store';
 import type { SneakBeat, SneakId } from '../types';
 import { walkAround } from '../walk/route';
+import { softSprite } from '../world/textures';
 import { barred, fallBack, letGo, pass, type Night } from './night';
 import { FRESH, mark, press, show, StageContext, startStage, stoop, useSneakView, useStage, type Stage } from './stage';
 import { clear, SIGHT, solid, wrap, type Guard } from './watch';
@@ -32,7 +33,7 @@ interface Look {
     /** Where the lens may stand, in metres, and how far behind the walker. */
     room?: [number, number, number, number]; boom: [back: number, up: number];
     /** Places too narrow for a lens behind him: it stands still while he is there. */
-    nook?: { at: [x0: number, x1: number, z0: number, z1: number]; eye: [number, number, number]; aim: [number, number, number]; fov: number };
+    nook?: { at: [x0: number, x1: number, z0: number, z1: number]; eye: [number, number, number]; aim: [number, number, number]; fov: number; /** Where a guard steps in. */ guard: [number, number] };
     lamp: string;
 }
 
@@ -48,7 +49,7 @@ const LOOKS: Record<SneakId, Look> = {
         haze: '#1f2b40', thick: .0045, moon: { colour: '#a9c0ea', power: 1.35 }, fill: { sky: '#7388b2', ground: '#30362f', power: .8 }, air: .62, wear: .6,
         floor: 'grass', player: 'james', boom: [5.4, 3], lamp: '#ffc987',
         // over his shoulder, across the table and out into the camp
-        nook: { at: [-3.3, 3.3, -9.62, -5.4], eye: [1.5, 2, -9.4], aim: [-.75, 1.02, -5.6], fov: 62 },
+        nook: { at: [-3.3, 3.3, -9.62, -5.4], eye: [1.5, 2, -9.4], aim: [-.75, 1.02, -5.6], fov: 62, guard: [-.35, -6.35] },
         guards: { marquee: { model: 'c-musketeer', tint: '#a62a33' }, fire: { model: 'c-musketeer', tint: '#a62a33' }, waggons: { model: 'c-musketeer', tint: '#a62a33' }, pickets: { model: 'c-musketeer', tint: '#a62a33' } },
     },
     smolny: {
@@ -75,9 +76,10 @@ function roomBehind(night: Night, turn: number, back: number, up: number) {
 }
 
 /** A place for the guard to stand and stop him: in front of him, on free ground. */
-function confront(night: Night, guard: Guard, gap: number) {
+function confront(night: Night, guard: Guard, gap: number, step?: [number, number]) {
     const { me, course } = night, from = Math.atan2(guard.x - me.x, guard.z - me.z);
-    for (const off of [0, .4, -.4, .9, -.9, 1.5, -1.5, 2.2, -2.2, 3.1]) {
+    if (step) [guard.x, guard.z] = step;
+    else for (const off of [0, .4, -.4, .9, -.9, 1.5, -1.5, 2.2, -2.2, 3.1]) {
         const x = me.x + Math.sin(from + off) * gap, z = me.z + Math.cos(from + off) * gap;
         if (!solid(course.ground, x, z, .3) && clear(course.ground, me.x, me.z, x, z, 1.2)) { guard.x = x; guard.z = z; break; }
     }
@@ -156,7 +158,7 @@ function Going({ stage, look, ready }: { stage: Stage; look: Look; ready: boolea
             else if (event.what === 'lost') { sound.cue('lost'); if (b.told === 'stir') { b.told = 'lost'; show({ line: { ...scene.lost } }); } }
             else if (event.what === 'caught') {
                 sound.cue('caught'); jolt(stage.still ? 0 : .25);
-                confront(night, event.guard, event.guard.round.light === 'rider' ? 2.7 : 1.7);
+                confront(night, event.guard, event.guard.round.light === 'rider' ? 2.7 : 1.7, b.nook ? look.nook?.guard : undefined);
                 stage.held = 0; stage.path = []; keys.clear(); press.work = press.hush = false; stoop(false);
                 show({ caught: true, times: night.times, line: null });
             } else if (event.what === 'goal') {
@@ -260,14 +262,14 @@ function Player({ look }: { look: Look }) {
 function Watcher({ i, look, fine }: { i: number; look: Look; fine: boolean }) {
     const stage = useStage(), { round } = stage.night.guards[i], own = look.guards[round.id], m = stage.night.course.metre;
     const root = useRef<Group>(null), gait = useRef<Gait>({ speed: 0 }), aim = useMemo(() => new Object3D(), []), beam = useRef<SpotLight>(null), glow = useRef<PointLight>(null), flame = useRef<Group>(null);
-    const torch = round.light === 'torch', post = round.light === 'post', { long, half } = SIGHT[round.light], tall = round.light === 'rider' ? 1.7 : 1.02;
-    const grip = useRef<Grip>({ weight: post ? 0 : .92, half: .24, up: torch ? -.3 : -.46, ahead: .3, left: { x: 0, y: 0, z: 0, weight: 0 }, right: { x: 0, y: 0, z: 0, weight: 1 } });
+    const torch = round.light === 'torch', post = round.light === 'post', { long, half } = SIGHT[round.light], tall = round.light === 'rider' ? 1.62 : .98, wide = torch ? .24 : .4;
+    const grip = useRef<Grip>({ weight: post ? 0 : .92, half: torch ? .24 : .38, up: torch ? -.3 : -.36, ahead: .34, left: { x: 0, y: 0, z: 0, weight: 0 }, right: { x: 0, y: 0, z: 0, weight: 1 } });
     useFrame(({ clock }) => {
         const g = stage.night.guards[i], way = g.face + g.head, ease = 1 - stage.night.ease * .16, sin = Math.sin(way), cos = Math.cos(way);
         root.current?.position.set(g.x, 0, g.z);
         root.current?.rotation.set(0, g.face, 0);
         gait.current.speed = g.speed;
-        const px = g.x + Math.sin(g.face) * .42 - Math.cos(g.face) * .24, pz = g.z + Math.cos(g.face) * .42 + Math.sin(g.face) * .24, held = stage.night.caught === g;
+        const px = g.x + Math.sin(g.face) * .36 - Math.cos(g.face) * wide, pz = g.z + Math.cos(g.face) * .36 + Math.sin(g.face) * wide, held = stage.night.caught === g;
         const flicker = torch ? 1 : .94 + Math.sin(clock.elapsedTime * 9 + i * 2) * .04 + Math.sin(clock.elapsedTime * 23 + i) * .03;
         if (beam.current) {
             beam.current.position.set(px, held ? 1.2 : tall + .12, pz);
@@ -275,7 +277,7 @@ function Watcher({ i, look, fine }: { i: number; look: Look; fine: boolean }) {
             aim.position.set(g.x + sin * long * .62, held ? 1.25 : torch ? .35 : 0, g.z + cos * long * .62);
             beam.current.intensity = (torch ? held ? 11 : 150 : post ? 0 : held ? 3 : 44) * ease * flicker * m ** 1.4;
         }
-        if (glow.current) { glow.current.position.set(px + sin * (held ? .12 : .5), tall + (held ? .42 : -.1), pz + cos * (held ? .12 : .5)); glow.current.intensity = (torch ? held ? 3.4 : 2.4 : post ? .01 : held ? 4.2 : 6.5) * ease * flicker * m ** 1.45; }
+        if (glow.current) { glow.current.position.set(px + sin * (held ? .12 : .5), tall + (held ? .42 : -.1), pz + cos * (held ? .12 : .5)); glow.current.intensity = (torch ? held ? 3.4 : 2.4 : post ? .01 : held ? 3.4 : round.light === 'rider' ? 3 : 6) * ease * flicker * m ** 1.45; }
         if (flame.current) { flame.current.position.set(px, held ? 1.2 : tall, pz); flame.current.rotation.set(held ? -.05 : torch ? .1 : .16, way, 0, 'YXZ'); }
     }, -4);
     return <>
@@ -284,8 +286,9 @@ function Watcher({ i, look, fine }: { i: number; look: Look; fine: boolean }) {
         <primitive object={aim} />
         {!post && <spotLight ref={beam} target={aim} color={torch ? '#fff0cc' : look.lamp} distance={long * m * 1.5} angle={torch ? .34 : half + .08} penumbra={torch ? .55 : .8} decay={1.4} castShadow={fine && torch} shadow-mapSize={[1024, 1024]} shadow-bias={-.0012} shadow-camera-near={.4} />}
         {!post && <pointLight ref={glow} color={look.lamp} distance={(torch ? 4 : 5.4) * m} decay={1.45} />}
-        {!post && <group ref={flame}><mesh><sphereGeometry args={[torch ? .035 : .05, 12, 9]} /><meshBasicMaterial color={torch ? '#fff3d6' : '#ffd48a'} toneMapped={false} /></mesh>
-            {fine && <Shaft long={torch ? long * .8 : long * .55} half={torch ? .27 : half * .9} colour={torch ? '#fff0cc' : look.lamp} power={torch ? .2 : .1} />}
+        {!post && <group ref={flame} scale={torch ? 1 : 1.35}>
+            <sprite scale={torch ? .5 : 1.15}><spriteMaterial map={softSprite()} color={torch ? '#fff0cc' : look.lamp} transparent opacity={.6} blending={AdditiveBlending} depthWrite={false} toneMapped={false} /></sprite><mesh><sphereGeometry args={[torch ? .035 : .05, 12, 9]} /><meshBasicMaterial color={torch ? '#fff3d6' : '#ffd48a'} toneMapped={false} /></mesh>
+            {fine && <Shaft long={torch ? long * .8 : long * .55} half={torch ? .27 : half * .9} colour={torch ? '#fff0cc' : look.lamp} power={torch ? .2 : .17} />}
             <mesh position-y={-.01} rotation-x={torch ? Math.PI / 2 : 0}>{torch ? <cylinderGeometry args={[.026, .03, .2, 10]} /> : <cylinderGeometry args={[.085, .1, .22, 8, 1, true]} />}<meshStandardMaterial color="#2a2622" roughness={.5} metalness={.6} transparent={!torch} opacity={torch ? 1 : .55} /></mesh></group>}
     </>;
 }

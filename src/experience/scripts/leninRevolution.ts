@@ -672,7 +672,7 @@ export const leninRevolutionScript: ExperienceScript = {
                 },
             ],
         },
-        // <sneak>
+        // On foot to Smolny, past the cadets and the riders
         'liteiny-walk': {
             kind: 'sneak',
             id: 'liteiny-walk',
@@ -724,7 +724,6 @@ export const leninRevolutionScript: ExperienceScript = {
                 { text: 'You sit down and take off the cap, and the wig comes off with it. At the next table somebody stops eating.' },
             ],
         },
-        // </sneak>
         'vikzhel-wire': {
             id: 'vikzhel-wire',
             kind: 'cinematic',

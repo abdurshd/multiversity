@@ -988,7 +988,7 @@ export const hitlerRiseScript: ExperienceScript = {
             ],
         },
 
-        // <sneak>
+        // The first night, unseen in the hall
         'elser-hide': {
             kind: 'sneak',
             id: 'elser-hide',
@@ -1024,7 +1024,6 @@ export const hitlerRiseScript: ExperienceScript = {
             around: 'elser-waited',
             next: 'explore-keller',
         },
-        // </sneak>
         'explore-keller': {
             kind: 'explore',
             id: 'explore-keller',

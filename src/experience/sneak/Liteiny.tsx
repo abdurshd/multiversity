@@ -127,7 +127,7 @@ function Riders() {
     };
     return <>
         <Crowd members={[{ kind: 'horse-dark', position: [-.8, 0, -95] }, { kind: 'horse', position: [.8, 0, -95], phase: 2 }]} clips={['walk', 'idle']} drive={place(0, 'walk', 'idle')} />
-        <Crowd members={[{ kind: 'police-armed', position: [-.8, .64, -95], clip: 'ride' }, { kind: 'police-armed', position: [.8, .64, -95], clip: 'ride', phase: 1 }]} drive={place(SADDLE.horse, 'ride', 'ride')} />
+        <Crowd members={[{ kind: 'police-armed', position: [-.8, .64, -95], clip: 'ride', tint: '#77716a' }, { kind: 'police-armed', position: [.8, .64, -95], clip: 'ride', phase: 1, tint: '#77716a' }]} drive={place(SADDLE.horse, 'ride', 'ride')} />
     </>;
 }
 
@@ -157,9 +157,9 @@ export function Liteiny() {
             <pointLight position={[0, 6.5, -116]} color="#ffc98a" intensity={900} distance={76} decay={1.6} />
             {QUAY.map(([x, y, z]) => <group key={x} position={[x, 0, z]}>
                 <mesh position-y={y / 2}><cylinderGeometry args={[.05, .09, y, 8]} /><meshStandardMaterial color={IRON} roughness={.6} /></mesh><mesh position-y={y}><sphereGeometry args={[.17, 12, 9]} /><meshBasicMaterial color="#ffdf9e" toneMapped={false} /></mesh>
-                <sprite position={[0, y, .2]} scale={[2.6, 2.6, 1]}><spriteMaterial map={softSprite()} color="#ff9d45" transparent opacity={.3} blending={AdditiveBlending} depthWrite={false} /></sprite>
+                <sprite position={[0, y, .2]} scale={[1.8, 1.8, 1]}><spriteMaterial map={softSprite()} color="#ff9d45" transparent opacity={.16} blending={AdditiveBlending} depthWrite={false} /></sprite>
                 {/* the streak on the water runs towards whoever looks at it */}
-                <group position={[0, -6.4, 2]} rotation-y={Math.atan2(-x, 40)}><mesh position-z={11} rotation-x={-Math.PI / 2}><planeGeometry args={[2.6, 26]} /><meshBasicMaterial map={softSprite()} color="#ff9d45" transparent opacity={.4} blending={AdditiveBlending} depthWrite={false} /></mesh></group>
+                <group position={[0, -6.4, 2]} rotation-y={Math.atan2(-x, 40)}><mesh position-z={11} rotation-x={-Math.PI / 2}><planeGeometry args={[2.6, 26]} /><meshBasicMaterial map={softSprite()} color="#ff9d45" transparent opacity={.22} blending={AdditiveBlending} depthWrite={false} /></mesh></group>
             </group>)}
         </group>
     </>;

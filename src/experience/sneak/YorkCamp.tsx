@@ -62,7 +62,7 @@ function Opening() {
 
 const LAMPS: Lamp[] = [
     { at: [WATCHFIRE[0], 1.1, WATCHFIRE[1]], colour: '#ff9a48', power: 40, pool: 4.2, flicker: true }, { at: [PICKET[0], 1.1, PICKET[1]], colour: '#ff9a48', power: 30, pool: 3.3, flicker: true },
-    { at: [.35, 1.5, MARQUEE.z - .1], colour: '#ffbe72', power: 13 }, { at: [EMBERS[0], .4, EMBERS[1]], colour: '#ff7a3a', power: 5, flicker: true },
+    { at: [.35, 1.5, MARQUEE.z - .1], colour: '#ffbe72', power: 7.5 }, { at: [EMBERS[0], .4, EMBERS[1]], colour: '#ff7a3a', power: 5, flicker: true },
 ];
 
 export function YorkCamp({ fine }: { fine: boolean }) {
