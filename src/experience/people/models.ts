@@ -7,7 +7,8 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { useEffect, useState } from 'react';
 import { useTier } from '../look/tier';
 import { crowdFace } from './face';
-import { bodyShine, cells, clothShine, growHair, hairShine, headShine, loneShine, markFace, relief, seeded } from './skin';
+import { bodyShine, cells, clothShine, growHair, hairShine, headShine, layOn, loneShine, markFace, relief, seeded } from './skin';
+import { frizz, softEdge, whiskers } from './strands';
 import { loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
 
 /** Women's models move with the female clips. Everything else uses the male set, which also has the drill. */
@@ -15,6 +16,10 @@ const WOMEN = new Set(['marie-antoinette', 'josephine', 'c-court-lady', 'linmei'
     'c-timurid-woman', 'c-timurid-woman-b', 'c-hanbok-woman-b', 'c-colonial-woman', 'c-victorian-woman', 'c-coat-woman', 'c-headscarf-woman', 'c-hanbok-woman', 'c-suit-woman', 'c-nurse', 'c-doctor-woman', 'ngozi', 'c-wuhan-nurse', 'c-wuhan-doctor-woman', 'c-wuhan-woman', 'c-wuhan-woman-2', 'c-korea-woman', 'c-lagos-woman', 'c-lagos-woman-2', 'c-future-woman',
     'c-modern-woman-1', 'c-modern-woman-2', 'c-modern-woman-3', 'c-modern-woman-4', 'c-modern-woman-5', 'c-modern-woman-6', 'c-modern-woman-7', 'c-modern-girl', 'c-girl',
     'c-colonial-woman-2', 'c-colonial-woman-3', 'c-colonial-free-woman', 'c-victorian-woman-2', 'c-victorian-woman-3', 'c-tailored-woman', 'c-skirt-woman', 'c-cloche-woman', 'c-blouse-woman', 'c-winter-woman', 'c-soviet-signals', 'c-seoul-woman', 'c-seoul-woman-2', 'c-seoul-mother', 'c-nurse-b', 'c-coat-woman-b']);
+
+/** Men whose beard is only painted on the jaw. Whoever has one of its own shape is found by that. */
+const BEARDED = new Set(['pir-muhammad', 'james', 'pope', 'montgomery', 'savitsky', 'sergeant', 'pensioner', 'neithardt', 'papen', 'nkosi', 'okafor', 'admiral', 'echo', 'local-paris-1789', 'local-senate-1825', 'local-springfield', 'local-petrograd-1917',
+    'witness', 'witness-senate-1825', 'witness-marne-1914', 'witness-white-house-1962', 'witness-petrograd-1917', 'witness-sudeten-1938', 'witness-sarajevo-1914']);
 
 const BEASTS: Record<string, MotionSet> = {
     'c-horse': 'horse', 'c-horse-light': 'horse', 'c-horse-dark': 'horse', 'c-horse-grey': 'horse', 'c-draught': 'horse',
@@ -88,6 +93,8 @@ function finish(material: MeshStandardMaterial) {
         material.side = DoubleSide;
         if (CLOTH.has(name)) {
             clothShine(material);
+        } else if (name === 'gold' || name === 'leather' || name === 'dark') {
+            layOn(material);
         } else if (name === 'curls' || name === 'fur') {
             material.normalMap = curlRelief();
             material.normalScale = new Vector2(1.1, 1.1);
@@ -113,9 +120,19 @@ function enliven(scene: Object3D, model: string) {
         const name = called(mesh);
         if (name === 'crowd') { markFace(mesh); if (!isBeast(model)) loneShine(mesh); }
         if (name === 'body') bodyShine(mesh);
+        if (name === 'opacity') { const edge = softEdge(mesh); if (edge) mesh.parent?.add(edge); }
         if (name !== 'head') continue;
         markFace(mesh);
         headShine(mesh);
+        if (useTier.getState().tier !== 'low') for (const m of meshes) {
+            const part = called(m);
+            if (part !== 'beard' && part !== 'hair') continue;
+            const hair = frizz(m, mesh, part === 'hair' ? { tall: .0042, layers: 7, wig: true } : { tall: .0052, layers: 10 });
+            if (hair) { mesh.parent?.add(hair); m.visible = false; }
+        }
+        const beard = meshes.find(m => called(m) === 'beard');
+        const jaw = !beard && !BEARDED.has(model) || useTier.getState().tier === 'low' ? null : whiskers(mesh, beard && (beard.material as MeshStandardMaterial).color.clone().multiplyScalar(1 / 1.45));
+        if (jaw) mesh.parent?.add(jaw);
         // women's hair is combed back or falls loose: it has no short edge
         if (model.startsWith('c-') || WOMEN.has(model) || useTier.getState().tier === 'low' || meshes.some(m => ['hair', 'curls'].includes(called(m)))) continue;
         // under a hat only a little shows at the temples and the nape
