@@ -8,7 +8,7 @@ import type { Vec3 } from '../../types';
 import { Thing } from '../../walk/DeedScene';
 import { useDone, useSettled } from '../../walk/deeds';
 import { Model } from '../Model';
-import { Fire, mulberry32, Particles } from '../parts';
+import { Fire, mulberry32 } from '../parts';
 import { buildYurt } from './camp';
 import { Many } from '../helix/Many';
 
@@ -121,6 +121,5 @@ export function Crossing() {
             <Crowd members={LINE} metre={1} clips={['walk']} drive={pass} />
             <Fire position={[-5.6, .06, 10.9]} scale={.5} />
         </group>
-        <Particles count={420} snow color="#eef3fa" size={.2} speed={1.2} />
     </>;
 }

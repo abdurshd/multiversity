@@ -155,6 +155,7 @@ if (LIGHT === ShaderChunk.lights_physical_pars_fragment) console.warn('people: t
 
 /** Declarations for the fragment shader of anything that uses the light above. */
 const SHARES = /* glsl */`
+    #define OF_FLESH
     float fleshShare = 0., hairShare = 0., strandShift = 0., thinShare = 0.;
     vec3 strand = vec3( 0., 1., 0. );
     uniform vec3 cheek;

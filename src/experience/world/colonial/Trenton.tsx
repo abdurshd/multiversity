@@ -14,7 +14,7 @@ import { Model } from '../Model';
 import { mason } from '../mason';
 import { mulberry32 } from '../parts';
 import { softSprite } from '../textures';
-import { ChimneySmoke, GroundPatch, Snowfall } from './field';
+import { ChimneySmoke, GroundPatch } from './field';
 import { FERRY_METRE } from './Ferry';
 import { buildFence } from './market';
 import { Breath, Spindrift } from './winter';
@@ -167,7 +167,7 @@ export function Trenton() {
         {GUNS.map(g => <Gun key={g.beat} {...g} />)}
         <Crowd members={CREWS} /><Crowd members={CHARGE} drive={(live, time) => rush(live, time - (began.current ??= time))} /><Crowd members={GARRISON} /><Crowd members={RESERVE} />
         <group position={[RALL[0], 0, RALL[1]]} rotation-y={STREETS[0].turn + .25}><Crowd members={HORSE} /><Crowd members={COLONEL} /></group>
-        <group scale={1 / FERRY_METRE}><ChimneySmoke sources={SMOKE} /><Snowfall center={-30} count={2600} /><Spindrift count={90} centre={[0, 0, -30]} /></group>
+        <group scale={1 / FERRY_METRE}><ChimneySmoke sources={SMOKE} /><Spindrift count={90} centre={[0, 0, -30]} /></group>
         <Breath from={BREATHS} />
     </group>;
 }

@@ -8,6 +8,7 @@ import {
 } from 'three';
 import { join, piece } from '../battle/machines';
 import { PUFF, PUFF_AT, puffSheet, smokeLight } from '../look/puffs';
+import { breeze, GUST, wind } from '../look/gust';
 
 type Spot = [number, number, number];
 /** Seconds, shared by all flames. */
@@ -143,8 +144,8 @@ export function SmokeColumn({ at, height = 30, color = '#4a4644', spread = 1, co
         for (let i = 0; i < many; i++) puffs.push(0, i / many, chance(i + x * 13 + z * 7) - .5, chance(i * 3.7 + x));
         return [cloud(puffs, new Vector3(height * .35, height * .5, 0), height * 1.05 + 4 * spread), new ShaderMaterial({
             transparent: true, depthWrite: false, fog: true, premultipliedAlpha: true, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor,
-            uniforms: { ...UniformsUtils.clone(UniformsLib.fog), time: clock, puffs: { value: puffSheet() }, ...smokeLight, paint: { value: new Color(color) }, tall: { value: height }, spread: { value: spread }, strength: { value: strength } },
-            vertexShader: /* glsl */ `attribute vec4 puff; uniform float time, tall, spread; varying vec2 vUv, vTurn; varying float vLife, vSeed; varying vec3 vEye;
+            uniforms: { ...UniformsUtils.clone(UniformsLib.fog), wind, breeze, time: clock, puffs: { value: puffSheet() }, ...smokeLight, paint: { value: new Color(color) }, tall: { value: height }, spread: { value: spread }, strength: { value: strength } },
+            vertexShader: /* glsl */ `attribute vec4 puff; uniform float time, tall, spread; varying vec2 vUv, vTurn; varying float vLife, vSeed; varying vec3 vEye;\n${GUST}
                 #ifdef USE_FOG
                     varying float vFogDepth;
                 #endif
@@ -152,7 +153,8 @@ export function SmokeColumn({ at, height = 30, color = '#4a4644', spread = 1, co
                     float life = fract(puff.y + time * .075), big = length(modelMatrix[1].xyz), t = time * .35 + puff.w * 9.; vLife = life; vSeed = puff.w * 40.;
                     // it climbs fast and narrow, then bends over in the wind and spreads
                     float up = 1. - pow(1. - life, 1.7);
-                    vec4 eye = modelViewMatrix * vec4(puff.z * up * tall * .2 + life * life * tall * .62 + sin(t) * up * spread, up * tall, puff.z * 3. * up * spread + cos(t * .8) * up * spread + life * life * tall * .16, 1.);
+                    vec2 lee = normalize(vec2(dot(modelMatrix[0].xz, breeze.xy), dot(modelMatrix[2].xz, breeze.xy)) + 1e-5), over = lee * life * life * tall * (.16 + .62 * min(1.3, breeze.z));
+                    vec4 eye = modelViewMatrix * vec4(puff.z * up * tall * .2 + over.x + sin(t) * up * spread, up * tall * (1. - .22 * min(1.3, breeze.z)), puff.z * 3. * up * spread + cos(t * .8) * up * spread + over.y, 1.);
                     float a = puff.w * 6.28 + life * puff.z * 1.4, s = sin(a), c = cos(a);
                     vTurn = vec2(c, s); vUv = uv;
                     vec2 q = position.xy * (1.7 + pow(life, .8) * tall * .42) * spread * big;

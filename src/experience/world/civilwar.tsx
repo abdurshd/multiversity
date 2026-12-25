@@ -21,6 +21,7 @@ import { ReliefVessel } from './civilwar/harbor';
 import { buildShoal, buildSumter, GARRISON } from './civilwar/sumter';
 import { Crowd } from '../people/Crowd';
 import { PeriodFigure } from './civilwar/figures';
+import { Flying } from '../look/Flying';
 import { Sea } from '../look/Sea';
 import { Depot, ElectionNight, TelegraphOffice } from './civilwar/ElectionNight';
 import { LincolnEndingCamera, MarchingRanks, WashingtonAction } from './civilwar/staging';
@@ -243,30 +244,12 @@ export function flagTexture(kind: FlagKind) {
 }
 
 export function Flag({ position, kind, height = 10, size = 1, lower = false }: { position: [number, number, number]; kind: FlagKind; height?: number; size?: number; lower?: boolean }) {
-    const cloth = useRef<THREE.Mesh>(null);
+    const cloth = useRef<THREE.Group>(null);
     const civil = kind === 'us' || kind === 'csa-battle' || kind === 'csa-national';
-    const geom = useMemo(() => {
-        const g = new THREE.PlaneGeometry(3.8 * size, 2 * size, 16, 4);
-        g.translate(1.9 * size, 0, 0);
-        return g;
-    }, [size]);
-    const base = useMemo(() => Float32Array.from(geom.attributes.position.array as Float32Array), [geom]);
-    useFrame(({ clock }, delta) => {
+    useFrame((_, delta) => {
         if (!cloth.current) return;
         const y = lower ? 1.65 * size : height - 1.1 * size;
         cloth.current.position.y = THREE.MathUtils.lerp(cloth.current.position.y, y, 1 - Math.exp(-delta * 0.68));
-        const pos = geom.attributes.position as THREE.BufferAttribute;
-        const t = clock.elapsedTime;
-        for (let i = 0; i < pos.count; i++) {
-            const x = base[i * 3];
-            const edge = x / (3.8 * size);
-            const flutter = civil
-                ? (Math.sin(x * 1.4 - t * 3 + position[0]) * 0.26 + Math.sin(x * 3.3 - t * 5) * 0.1) * size
-                : Math.sin(x * 1.3 - t * 3 + position[0]) * 0.18;
-            pos.setZ(i, flutter * edge);
-        }
-        pos.needsUpdate = true;
-        geom.computeVertexNormals();
     });
     return (
         <group position={position}>
@@ -278,9 +261,7 @@ export function Flag({ position, kind, height = 10, size = 1, lower = false }: {
                 <sphereGeometry args={[0.15, 8, 6]} />
                 <meshStandardMaterial color="#ab8b5d" roughness={0.62} />
             </mesh>}
-            <mesh ref={cloth} geometry={geom} position={[0.06, height - 1.1 * size, 0]} castShadow>
-                <meshStandardMaterial map={flagTexture(kind)} roughness={0.85} side={THREE.DoubleSide} />
-            </mesh>
+            <group ref={cloth} position={[0.06, height - 1.1 * size, 0]}><Flying map={flagTexture(kind)} long={3.8 * size} tall={2 * size} seed={position[0] * .137 + position[2] * .071} /></group>
         </group>
     );
 }

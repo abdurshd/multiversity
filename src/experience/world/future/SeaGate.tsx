@@ -17,7 +17,7 @@ import { useStage } from '../modern/kit';
 import { mulberry32 } from '../parts';
 import { Puddles } from '../Puddles';
 import { canvasTexture, softSprite } from '../textures';
-import { Rain } from '../ww2/atmosphere';
+import { Told } from '../../look/Told';
 import { buildDrowned, buildDrownedLights, buildStilts, buildStiltsLight } from './drowned';
 import {
     buildCanoe, buildGateLeaf, buildLantern, buildLaunch, buildLaunchLamp, buildLeverDesk, buildMast, buildMastGlow, buildQuayGlow, buildQuayThings, buildRopes, buildSeaWall, buildShelter, buildShelterLamp, buildWallLights, buildWinch,
@@ -161,7 +161,7 @@ export function SeaGate2100() {
     return <group>
         {dawn && <Mood top="#6f8aa6" horizon="#e2b9a0" sun="#ffd0a4" night={false} cover={.55} sunAt={EARLY} clouds="mackerel" film="clear" power={1.5} />}
         <Sea y={water * M} z={-340} size={1500} depth={1100} color={dawn ? '#4a6a70' : '#24383e'} calm={dawn || held} rough={!dawn && !held} />
-        {!dawn && <Rain center={[0, -6, 0]} span={120} />}
+        {dawn && <Told wet={.9} pools={.4} way={10} wind={.5} />}
         <Lightning />
         <group scale={M}>
             <group position={[0, 0, GATE]}><SeaWall open={!shut} /></group>

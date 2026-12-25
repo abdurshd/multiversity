@@ -24,6 +24,7 @@ import { Sun } from '../look/Sun';
 import { lightOf } from '../look/light';
 import { Land } from '../look/Land';
 import { Breeze, Wood, type Planted } from '../look/Wood';
+import { Elements } from '../look/Elements';
 import { Building } from './Building';
 import { passName } from './textures';
 import { buildCastle, buildCrag, buildSteppeCitadel, buildWallPass, CASTLE_STONE, MUD_BRICK, WALL_BRICK } from './strongholds';
@@ -765,6 +766,7 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
     return (
         <>
             <Breeze />
+            <Elements place={environment} indoors={indoors || space} />
             {!space && <Weather environment={environment} env={env} sunAt={sunAt} fighting={fighting} fine={fine} />}
             {space && <>
                 <SkyDome top={env.skyTop} horizon={env.skyHorizon} disc={env.disc} />
@@ -1194,6 +1196,7 @@ function TimurWorld({ environment, visiting, fine }: { environment: TimurEnviron
     if (phase === 'loading') return null;
     return <>
         <Breeze />
+        <Elements place={stage} indoors={bedside} />
         <fogExp2 attach="fog" args={[bedside ? env.fog : look.horizon, winter ? .0021 : phase === 'battle' ? .0009 : lit.haze ?? .0012]} />
         <Sky look={look} fine={fine} light={(bedside ? .55 : dusk ? .95 : .72) * (bedside ? 1 : lit.air ?? 1)} />
         <hemisphereLight args={[dusk ? '#c8d3ec' : '#dce9f1', meadow ? '#a9ab7c' : city ? '#d3a592' : env.ground, bedside ? 0.72 : dusk ? .4 : .24]} />
@@ -1405,7 +1408,7 @@ function WinterMarch({ id }: { id: string }) {
             <group position={[-20, 0, -21]} rotation={[0, -0.23, 0]}><TimurSet build={makeWagon} /></group>
             {abandoned ? <AbandonedRoad position={[-25, 0, 0]} /> : <Banner position={[-21, 0, -10]} color="#8e4052" height={6} />}
         </>}
-        <Particles count={bedside ? 75 : 620} snow color="#eef3fa" size={0.23} speed={bedside ? .6 : 1.3} />
+        {bedside && <Particles count={75} snow color="#eef3fa" size={0.23} speed={.6} />}
         {!bedside && <Spindrift centre={[-22, 0, -12]} area={120} count={150} pace={10} />}
     </group>;
 }

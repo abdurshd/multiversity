@@ -1,4 +1,5 @@
 /* What people of a street are busy with: short rounds of ten to forty seconds, each with its own beginning. */
+import { gustAt, windWay } from '../../look/gust';
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three';
 import { sound } from '../../audio/sound';
 import type { ClipName } from '../../people/clips';
@@ -262,20 +263,20 @@ function play(act: Act, set: Setting): Troupe {
             const cloths = Array.from({ length: count }, (_, i) => stock.add(WASHING[(i * 5 + Math.floor(seed(x, z) * 6)) % WASHING.length]));
             return { members: [], run: (_, __, now) => {
                 stock.set(line, m.compose(at.set(x, y, z), turn.setFromEuler(euler.set(-Math.asin(dy / long), yaw, 0)), size.set(metre, metre, long)));
-                cloths.forEach((copy, i) => { const k = (i + .7) / (count + .4), sag = -Math.sin(k * Math.PI) * .22 * metre, gust = .16 + .2 * Math.sin(now * .37 + i * .2) + .1 * Math.sin(now * 2.3 + i * 1.3); stock.set(copy, pose(x + dx * k, y + dy * k + sag, z + dz * k, yaw + Math.PI / 2, metre, gust)); });
+                cloths.forEach((copy, i) => { const k = (i + .7) / (count + .4), sag = -Math.sin(k * Math.PI) * .22 * metre, blow = gustAt(x + dx * k, z + dz * k), gust = blow * (.5 + .16 * Math.sin(now * 2.6 + i * 1.3)) + .05 * Math.sin(now * 1.1 + i * 2.1); stock.set(copy, pose(x + dx * k, y + dy * k + sag, z + dz * k, yaw + Math.PI / 2, metre, gust)); });
             } };
         }
         case 'smoke':
-            return { members: [], run: (_, __, now, dt) => act.at.forEach(([x, y, z], i) => { if (Math.random() < dt * 1.5) puffs.puff(x, y, z, (.5 + Math.sin(now * .2 + i) * .3) * metre, 1.1 * metre, .2 * metre, .5 * metre, 2.6 * metre, 6.5, .3, act.colour ?? '#8f8a86', -.05 * metre); }) };
+            return { members: [], run: (_, __, now, dt) => act.at.forEach(([x, y, z], i) => { if (Math.random() < dt * 1.5) puffs.puff(x, y, z, windWay()[0] * gustAt(x, z) * 1.7 * metre, 1.1 * metre, (windWay()[1] * gustAt(x, z) * 1.7 + Math.sin(now * .2 + i) * .15) * metre, .5 * metre, 2.6 * metre, 6.5, .3, act.colour ?? '#8f8a86', -.05 * metre); }) };
         case 'drift': {
             const kinds = act.what === 'leaves' ? LEAVES : act.what === 'papers' ? PAPERS : PETALS, count = act.count ?? (act.what === 'papers' ? 9 : 22), range = 13 * metre;
             const bits = Array.from({ length: count }, (_, i) => ({ copy: stock.add(kinds[i % kinds.length]), x: seed(i, 1) * range * 2, z: seed(i, 2) * range * 2, f: seed(i, 3) * 6.3, s: .8 + seed(i, 4) * .5 }));
             return { members: [], run: (_, __, now, dt) => {
                 // the wind comes in gusts; whatever lies far behind comes round again in front
-                const gust = Math.max(0, Math.sin(now * .43) + .35 * Math.sin(now * 1.13)) ** 1.5;
+                const gust = Math.max(0, gustAt(walker.position.x, walker.position.z) * 2.2 - .5), force = Math.hypot(act.wind[0], act.wind[1]);
                 for (const b of bits) {
                     const push = Math.max(0, gust - .25 * Math.sin(b.f * 3)) * dt * metre;
-                    b.x += act.wind[0] * push; b.z += act.wind[1] * push;
+                    b.x += windWay()[0] * force * push; b.z += windWay()[1] * force * push;
                     const dx = ((b.x - walker.position.x) % (2 * range) + 3 * range) % (2 * range) - range, dz = ((b.z - walker.position.z) % (2 * range) + 3 * range) % (2 * range) - range;
                     const lift = Math.max(0, gust - .3) * Math.abs(Math.sin(now * 2.1 + b.f)) * (act.what === 'papers' ? .5 : .32), edge = Math.min(1, (range - Math.max(Math.abs(dx), Math.abs(dz))) / metre);
                     if (push > 0) b.f += push / metre * 1.4;

@@ -2,7 +2,7 @@ import { useMemo, useRef, type ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Flag } from '../civilwar';
-import { Particles, mulberry32 } from '../parts';
+import { mulberry32 } from '../parts';
 import { groundNoise } from '../textures';
 import { TankProp } from '../ww2';
 import { Flyover } from './aircraft';
@@ -156,7 +156,6 @@ export function Evacuation({ winter = false }: { winter?: boolean }) {
         {winter && <MovingConvoy at={[4.6, 1.29, -29]} phase={1.7}><FieldCar at={[0, 0, 0]} truck turn={Math.PI} /></MovingConvoy>}
         <DriftingSmoke at={[-42, 5, -65]} height={27} phase={0.16} color="#505756" />
         <DriftingSmoke at={[47, 5, -82]} height={18} phase={0.46} color="#555958" />
-        {winter && <Particles count={280} area={130} height={25} color="#e3e5df" size={0.31} speed={0.7} snow />}
     </>;
 }
 
@@ -224,7 +223,6 @@ export function Reservoir({ beat }: { beat: string }) {
         <Plateau road={coldRoad} column={!march} clear={beat === 'chosin-battle'} />
         <Flag position={[-9.8, 0.19, 47.6]} kind="un" height={7.35} size={1.15} />
         <Flag position={[15.4, 0.19, 48.6]} kind="us-1917" height={7.05} />
-        <Particles count={385} area={165} height={41} color="#e7ece8" size={0.32} speed={0.72} snow />
         {map && <>
             <PeriodFigure id="macarthur" at={[-3.25, 0.18, 25]} facing={0.4} gesture="read" />
             <group position={[2.75, 3.3, 24.2]} rotation={[0, 0.2, 0]}>

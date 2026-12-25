@@ -9,7 +9,7 @@ import {
 import { useExperience } from '../store';
 import type { EnvironmentId } from '../types';
 import { mulberry32 } from '../world/parts';
-import { wind } from './foliage';
+import { breeze, GUST, wind } from './gust';
 import { useTier } from './tier';
 import { TREAD, tread } from './tread';
 
@@ -179,7 +179,8 @@ const GROW_HEAD = /* glsl */ `#include <common>
     #ifdef PETALS
         attribute vec3 petal;
     #endif
-    uniform vec3 turfMid; uniform float turfWide; uniform vec4 turfArea; uniform sampler2D turfMap; uniform vec3 turfGrowth; uniform float wind;
+    uniform vec3 turfMid; uniform float turfWide; uniform vec4 turfArea; uniform sampler2D turfMap; uniform vec3 turfGrowth;
+    ${GUST}
     ${TREAD}
     vec2 turfTurn(vec2 p) { float a = seed.w * 6.283, c = cos(a), s = sin(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }`;
 
@@ -195,8 +196,10 @@ const GROW = /* glsl */ `
         if (seen.x < 0. || seen.y < 0. || seen.x > 1. || seen.y > 1.) grown = 0.;
         float size = turfGrowth.x * (.6 + fract(seed.z * 37.) * .7 + patchy * .22) * grown;
         vec2 round = turfTurn(position.xz) * 1.25 * size;
-        float up = position.y * size, gust = sin(wind * 1.1 + spot.x * .06 + spot.y * .04) * .6 + sin(wind * 2.7 + spot.x * .21 + position.y * 5.) * .25;
-        round += (vec2(.07, .045) * gust + sin(wind * 6. + position.x * 41. + spot.x) * .012) * position.y * position.y * size;
+        float up = position.y * size, gust = gustAt(spot), shiver = sin(wind * 3.3 + spot.x * .7 + spot.y * .5 + seed.x * 9.);
+        // each front bows the grass before it and lets it up again
+        round += (breeze.xy * gust * (.34 + shiver * .09) + sin(wind * 6. + position.x * 41. + spot.x) * (.006 + gust * .012)) * position.y * position.y * size;
+        up *= 1. - min(.34, gust * gust * .2) * position.y;
         // trodden blades lie flat, and a burst bows them outward
         float under = trodden(spot);
         vec3 blown = blast(spot);
@@ -224,7 +227,7 @@ function Grown({ growth }: { growth: Growth }) {
         const target = new WebGLRenderTarget(ultra ? 2048 : 1400, ultra ? 2048 : 1400, { type: HalfFloatType, minFilter: NearestFilter, magFilter: NearestFilter });
         const uniforms = {
             turfMid: { value: new Vector3() }, turfWide: { value: wide }, turfArea: { value: new Vector4(-REACH / 2, -REACH / 2, REACH, REACH) }, turfMap: { value: target.texture },
-            turfGrowth: { value: new Vector3(growth.tall, growth.thick, growth.dry ?? 0) }, wind, ...tread,
+            turfGrowth: { value: new Vector3(growth.tall, growth.thick, growth.dry ?? 0) }, wind, breeze, ...tread,
         };
         const material = (petals: boolean) => {
             const blades: MeshStandardMaterial & { defines?: Record<string, string> } = new MeshStandardMaterial({ vertexColors: true, roughness: petals ? .8 : .95, side: DoubleSide });
@@ -234,7 +237,7 @@ function Grown({ growth }: { growth: Growth }) {
                 shader.vertexShader = shader.vertexShader.replace('#include <common>', GROW_HEAD).replace('#include <begin_vertex>', GROW)
                     .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = normal; objectNormal.xz = turfTurn(objectNormal.xz);');
                 // a blade is lit like the ground it stands on, whichever side is seen
-                shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize(vNormal);');
+                shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\n#define SOAK_LEAF').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize(vNormal);');
             };
             blades.customProgramCacheKey = () => petals ? 'turf-petals' : 'turf';
             return blades;

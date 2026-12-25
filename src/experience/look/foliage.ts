@@ -3,6 +3,7 @@ import {
     BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DoubleSide, LinearMipmapLinearFilter, MeshDepthMaterial, MeshStandardMaterial, Quaternion,
     RGBADepthPacking, SRGBColorSpace, Vector3, type Texture, type WebGLProgramParametersWithUniforms,
 } from 'three';
+import { breeze, GUST, wind } from './gust';
 
 export type Species = 'oak' | 'linden' | 'poplar' | 'cypress' | 'pine' | 'spruce' | 'palm' | 'bare' | 'bush';
 
@@ -243,24 +244,25 @@ export function growTree(species: Species, variant: number, far: boolean): Tree 
 }
 
 // ─── Materials ──────────────────────────────────────────────────────────────
-export const wind = { value: 0 };
+export { wind };
 
 const SWAY = /* glsl */ `
     #include <begin_vertex>
     #ifdef USE_INSTANCING
     {
         vec3 rootAt = instanceMatrix[3].xyz;
-        float gust = sin(wind * 1.1 + rootAt.x * .06 + rootAt.z * .04) * .6 + sin(wind * 2.7 + rootAt.x * .21 + position.y * 5.) * .25;
-        float flutter = sin(wind * 6. + position.x * 41. + position.z * 37.) * .004;
-        transformed.x += (gust * .014 * position.y * position.y + flutter) * SWAYING;
-        transformed.z += (gust * .009 * position.y * position.y + flutter) * SWAYING;
+        float blow = gustAt(rootAt.xz), swing = sin(wind * 1.7 + rootAt.x * .31 + rootAt.z * .23) * .5 + sin(wind * 3.1 + rootAt.x * .21 + position.y * 5.) * .3;
+        float flutter = sin(wind * (4. + blow * 3.) + position.x * 41. + position.z * 37.) * (.002 + blow * .004);
+        // the tree itself is turned; the wind is not
+        vec2 lee = normalize(vec2(dot(instanceMatrix[0].xz, breeze.xy), dot(instanceMatrix[2].xz, breeze.xy)) + 1e-5);
+        transformed.xz += (lee * blow * (.026 + swing * .017) * position.y * position.y + flutter) * SWAYING;
     }
     #endif
 `;
 
 export function sway(shader: WebGLProgramParametersWithUniforms, amount: string) {
-    shader.uniforms.wind = wind;
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\nuniform float wind;\n#define SWAYING ${amount}`)
+    Object.assign(shader.uniforms, { wind, breeze });
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\n${GUST}\n#define SWAYING ${amount}`)
         .replace('#include <begin_vertex>', SWAY);
 }
 
@@ -288,7 +290,7 @@ export function leafMaterial(sheet: Sheet) {
         shader.uniforms.lensRoom = lensRoom;
         // both faces share the crown's shading, and leaves let some light through
         shader.fragmentShader = shader.fragmentShader
-            .replace('#include <common>', '#include <common>\n uniform float lensRoom;')
+            .replace('#include <common>', '#include <common>\n#define SOAK_LEAF\n uniform float lensRoom;')
             .replace('#include <alphatest_fragment>', `#include <alphatest_fragment>
                 if (lensRoom > 0. && fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453) >= smoothstep(.62, 1., length(vViewPosition) / lensRoom)) discard;`)
             .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize(vNormal);')

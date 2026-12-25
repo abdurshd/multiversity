@@ -9,6 +9,8 @@ import type { FieldPoint } from '../../types';
 import { walled } from '../../walk/clearance';
 import { walker } from '../../walk/walkState';
 import { apart, pose, round, seed, swing, type Stop, type Who } from './acts';
+import { gustAt } from '../../look/gust';
+import { wet } from '../../look/soak';
 import type { Hands } from './hands';
 import { along, layWay } from './lanes';
 import { gait } from './traffic';
@@ -19,6 +21,8 @@ export type Pastime =
     | { does: 'embers'; at: FieldPoint; kinds: readonly string[]; tints?: readonly string[] }
     | { does: 'couple'; path: FieldPoint[]; kinds: readonly [string, string]; tints?: readonly [string, string] }
     | { does: 'errand'; path: Stop[] } & Who
+    /** Hurries along under an umbrella, which is folded away on dry days. */
+    | { does: 'umbrella'; path: Stop[]; colour: string; pace?: number } & Who
     | { does: 'hens'; at: FieldPoint; count?: number }
     | { does: 'dog'; path: Stop[]; size?: number };
 
@@ -45,6 +49,20 @@ const buildArmBasket = () => join([
     piece(new TorusGeometry(.15, .009, 6, 20, Math.PI), '#8f6a3a', [0, -.175, 0], [0, 0, 0], [1.2, 1.12, 1]),
     ...[[-.07, '#c9564a'], [.03, '#d9a04a'], [.1, '#7f9a4e']].map(([x, c]) => piece(new SphereGeometry(.048, 10, 8), c as string, [x as number, -.165, .02 * (x as number > 0 ? 1 : -1)])),
 ]);
+/** Held at its crook: the hand is at 0, the shaft leans over the head. */
+const buildUmbrella = (colour: string) => () => {
+    const out: BufferGeometry[] = [], lean: [number, number, number] = [.13, 0, .16];
+    const dome = new LatheGeometry([[.002, .21], [.16, .195], [.33, .14], [.47, .06], [.55, -.02]].map(([r, y]) => new Vector2(r, y)), 8), at = dome.attributes.position;
+    // the cloth hangs in a little between the ribs
+    for (let i = 0; i < at.count; i++) { const x = at.getX(i), z = at.getZ(i); at.setY(i, at.getY(i) - (x * x + z * z) * .05 * (Math.round(Math.atan2(z, x) / Math.PI * 8) % 2)); }
+    const tilt = new Matrix4().makeRotationFromEuler(new Euler(...lean));
+    out.push(piece(dome, colour, [0, .88, 0]));
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; out.push(piece(pipe(.004, .54, .004, 4), '#c9ccca', [Math.sin(a) * .27, .945, Math.cos(a) * .27], [Math.cos(a) * 1.86, 0, -Math.sin(a) * 1.86])); }
+    out.push(piece(pipe(.008, 1.1, .008, 6), '#3a3c3e', [0, .55, 0]), piece(pipe(.006, .07, .003, 5), '#c9ccca', [0, 1.13, 0]), piece(new TorusGeometry(.035, .011, 6, 12, Math.PI), '#4a3524', [.035, -.02, 0], [Math.PI, 0, 0]));
+    return join(out).applyMatrix4(tilt);
+};
+const UMBRELLAS = new Map<string, () => BufferGeometry>();
+const umbrella = (colour: string) => { let build = UMBRELLAS.get(colour); if (!build) UMBRELLAS.set(colour, build = buildUmbrella(colour)); return build; };
 const buildBrazier = () => {
     const out: BufferGeometry[] = [piece(new CylinderGeometry(.27, .2, .03, 14), '#2b2725', [0, .36, 0])];
     for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; out.push(piece(pipe(.009, .42, .009, 5), '#37312d', [Math.sin(a) * .265, .55, Math.cos(a) * .265], [Math.cos(a) * .14, 0, -Math.sin(a) * .14])); }
@@ -194,6 +212,23 @@ function spend(way: Pastime, set: Setting): Troupe {
                     wrist(l, h, now, 0, left);
                     const c = Math.cos(l.facing), s = Math.sin(l.facing), big = metre * l.size, x = left.x + .075, z = left.z - .035;
                     stock.set(basket, m.compose(at.set(l.x + (c * x + s * z) * big, floor + left.y * big, l.z + (c * z - s * x) * big), turn.setFromEuler(euler.set(Math.sin(now * 4.7) * .05 * (stop < 0 ? 1 : 0), l.facing, 0)), size.setScalar(big)));
+                },
+            };
+        }
+        case 'umbrella': {
+            const roof = stock.add(umbrella(way.colour)), pace = way.pace ?? 1.45, go = round(way.path, pace, metre), phase = seed(way.path[0][0], way.path[0][1]) * 60;
+            return {
+                members: [person(way, [way.path[0][0], way.path[0][1]], 0, 'errand')], clips: ['errand', 'walk', 'idle'], holds: [[way.kind, 'errand']],
+                run: (live, i, now, dt) => {
+                    const l = live[i], h = hands(way.kind, 'errand'), wets = wet.rains;
+                    if (!l) return;
+                    const stop = go(l, now * (wets ? 1 : .72) + phase, dt);
+                    l.fixed = true;
+                    gait(l, wets ? 'errand' : stop < 0 ? 'walk' : 'idle', stop < 0 ? pace * (wets ? 1 : .72) / 1.05 : wets ? .03 : 1, now);
+                    if (!h || !wets) return stock.hide(roof);
+                    wrist(l, h, now, 0, left);
+                    const c = Math.cos(l.facing), s = Math.sin(l.facing), big = metre * l.size, x = left.x, z = left.z + .03, gust = gustAt(l.x, l.z);
+                    stock.set(roof, m.compose(at.set(l.x + (c * x + s * z) * big, floor + left.y * big, l.z + (c * z - s * x) * big), turn.setFromEuler(euler.set(.05 + Math.sin(now * 5.1 + phase) * .02 + gust * .03, l.facing, Math.sin(now * 2.3 + phase) * .02 * (1 + gust))), size.setScalar(big)));
                 },
             };
         }

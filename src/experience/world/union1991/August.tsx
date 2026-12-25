@@ -2,8 +2,9 @@
    night rain, and the morning after. The building stands to +z, the water and the armour to -z. */
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, CanvasTexture, CircleGeometry, DoubleSide, PlaneGeometry, SRGBColorSpace, type Group, type LineSegments, type Mesh } from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace, type Group } from 'three';
+import { Flying } from '../../look/Flying';
+import { Told } from '../../look/Told';
 import type { Vec3 } from '../../types';
 import { Mood } from '../../look/Mood';
 import { Sea } from '../../look/Sea';
@@ -15,7 +16,7 @@ import { Houses } from '../Houses';
 import { Model } from '../Model';
 import { useStage } from '../modern/kit';
 import { gather, type Knot } from '../gather';
-import { Fire, mulberry32 } from '../parts';
+import { Fire } from '../parts';
 import { canvasTexture, groundNoise, softSprite } from '../textures';
 import { buildTrolleybus } from '../vehicles';
 import { buildFightingVehicle, buildMainTank } from './armour';
@@ -82,8 +83,6 @@ const halo = () => canvasTexture('halo-1991', 128, (ctx, size) => {
 // ─── Small things ───────────────────────────────────────────────────────────
 /** White, blue and red on a pole, moving in the wind. */
 function Tricolour({ at, turn = 0, wide = 2.4, pole = 4.4, lean = 0 }: { at: Vec3; turn?: number; wide?: number; pole?: number; lean?: number }) {
-    const cloth = useRef<Mesh>(null), still = useMemo(calm, []);
-    const shape = useMemo(() => new PlaneGeometry(wide, wide * .62, 16, 6).translate(wide / 2, 0, 0), [wide]);
     const map = useMemo(() => {
         const c = document.createElement('canvas'); c.width = 96; c.height = 60;
         const g = c.getContext('2d')!;
@@ -91,16 +90,10 @@ function Tricolour({ at, turn = 0, wide = 2.4, pole = 4.4, lean = 0 }: { at: Vec
         for (let i = 0; i < 9; i++) { g.fillStyle = `rgba(20,24,34,${.05 + i % 3 * .03})`; g.fillRect(i * 11 + 3, 0, 4, 60); }
         const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t;
     }, []);
-    useEffect(() => () => { shape.dispose(); map.dispose(); }, [shape, map]);
-    useFrame(({ clock }) => {
-        const p = cloth.current?.geometry.attributes.position; if (!p) return;
-        const t = still ? 1 : clock.elapsedTime * 3.4 + at[0];
-        for (let i = 0; i < p.count; i++) { const x = p.getX(i), k = x / wide; p.setZ(i, Math.sin(x * 3.1 - t) * .16 * k * wide * .5 + Math.sin(p.getY(i) * 2 + t * .7) * .06 * k); }
-        p.needsUpdate = true; cloth.current?.geometry.computeVertexNormals();
-    });
+    useEffect(() => () => map.dispose(), [map]);
     return <group position={at} rotation={[lean, turn, 0]}>
         <mesh position-y={pole / 2} castShadow><cylinderGeometry args={[.025, .032, pole, 8]} /><meshStandardMaterial color="#7a5b3b" roughness={.7} /></mesh>
-        <mesh ref={cloth} geometry={shape} position={[.03, pole - wide * .33, 0]} castShadow><meshStandardMaterial map={map} side={DoubleSide} roughness={.85} /></mesh>
+        <group position={[.03, pole - wide * .33, 0]}><Flying map={map} long={wide} tall={wide * .62} seed={at[0] * .13} /></group>
     </group>;
 }
 
@@ -152,32 +145,6 @@ function Carrier({ lights = false }: { lights?: boolean }) {
     return <><Model build={buildFightingVehicle} roughness={.5} metalness={.16} />{lights && <Beams wide={.92} y={1.34} z={2.25} />}</>;
 }
 
-/** Rain that falls round the people, and the rings it leaves on the asphalt. */
-function Downpour() {
-    const still = useMemo(calm, []), lines = useRef<LineSegments>(null);
-    const drops = useMemo(() => { const rand = mulberry32(20); return Array.from({ length: 1500 }, () => [rand() * 62 - 31, rand() * 13, rand() * 62 - 26]); }, []);
-    const strip = useMemo(() => new Float32Array(drops.length * 6), [drops]);
-    useFrame(({ clock }) => {
-        const p = lines.current?.geometry.attributes.position; if (!p) return;
-        const t = still ? 3 : clock.elapsedTime * 11;
-        drops.forEach(([x, h, z], i) => { const y = 13 - (h + t) % 13; strip.set([x + y * .1, y, z, x + y * .1 + .045, y + .42, z], i * 6); });
-        p.needsUpdate = true;
-    });
-    return <lineSegments ref={lines} frustumCulled={false}>
-        <bufferGeometry><bufferAttribute attach="attributes-position" args={[strip, 3]} /></bufferGeometry>
-        <lineBasicMaterial color="#c4d2dc" transparent opacity={.24} depthWrite={false} />
-    </lineSegments>;
-}
-
-const POOLS = () => {
-    const rand = mulberry32(44);
-    return mergeGeometries(Array.from({ length: 34 }, () => {
-        const g = new CircleGeometry(.7 + rand() * 2.1, 26), p = g.attributes.position, k = rand() * 9;
-        for (let i = 1; i < p.count; i++) { const a = Math.atan2(p.getY(i), p.getX(i)), f = 1 + Math.sin(a * 2 + k) * .24 + Math.sin(a * 3 + k * 2) * .14; p.setXY(i, p.getX(i) * f * 1.5, p.getY(i) * f * .8); }
-        return g.rotateX(-Math.PI / 2).translate(rand() * 60 - 30, 0, rand() * 60 - 32);
-    }));
-};
-
 const FAR_TREES: Planted[] = Array.from({ length: 26 }, (_, i): Planted => ({ at: [(i % 2 ? 1 : -1) * (40 + i * 5 % 17), 0, -26 + i * 4.2], tall: 8 + i * 3 % 4, species: 'linden' }));
 
 /** Lamps on the masts: a warm head, a halo and a pool on the ground. */
@@ -204,10 +171,10 @@ function act(id: string, line: number, ending: string | null): Act {
 export function August1991() {
     const { id, line, ending } = useStage();
     const { hour, walled, armour, folk, rain } = act(id, line, ending);
-    const pools = useMemo(POOLS, []);
     const night = hour === 'night', chain = night && armour !== 'inside';
     const wet = rain || hour === 'dawn' || hour === 'grey';
     return <group scale={METRE}>
+        <Told fall={rain ? 'rain' : undefined} much={.8} wet={rain ? 1 : wet ? .85 : .1} pools={wet ? .5 : 0} way={18} wind={.55} />
         {hour === 'noon' && <Mood top="#5f7f9f" horizon="#c9cfd0" sun="#fff0d2" cover={.62} night={false} />}
         {hour === 'day' && <Mood top="#4f7fae" horizon="#d3d6d0" sun="#fff0d2" cover={.4} night={false} />}
         {hour === 'dawn' && <Mood top="#4c6485" horizon="#edbd92" sun="#ffc993" cover={.45} night={false} />}
@@ -217,7 +184,6 @@ export function August1991() {
         {night && <hemisphereLight args={['#5a6d92', '#352c27', .8]} />}
 
         <mesh position={[0, .012, 20]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[250, 122]} /><meshStandardMaterial map={groundNoise(wet ? '#50565a' : '#6e6e6a', [30, 15], 23, 'asphalt')} roughness={wet ? .4 : .88} /></mesh>
-        {wet && <mesh geometry={pools} position-y={.024} receiveShadow><meshStandardMaterial color="#1b242c" roughness={.04} transparent opacity={.74} depthWrite={false} userData-grain="none" /></mesh>}
         <Sea color={night ? '#141d28' : '#4d6470'} y={.06} x={0} z={-88} size={300} depth={92} calm />
 
         <Building build={buildForecourt} />
@@ -289,7 +255,7 @@ export function August1991() {
             <Sheet words="ЗАБАСТОВКА" at={[-1.5, 2.9, 3.4]} size={SHORT} turn={Math.PI + .06} poles /><Sheet words="СВОБОДА" at={[6.6, 3, 7]} size={SHORT} turn={Math.PI - .14} poles /><Sheet words="МОСКВА НЕ МОЛЧИТ" at={[-9, 3.1, 9]} size={LONG} turn={Math.PI + .2} poles />
             {[[3, 5], [-6, 6], [11, 11], [-14, 12]].map(([x, z], i) => <Tricolour key={x} at={[x, 0, z]} pole={4.6 + i % 2 * .6} wide={2.5} turn={i * .4 - .5} />)}
         </>}
-        {rain && <Downpour />}
+        
     </group>;
 }
 

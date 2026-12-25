@@ -20,10 +20,12 @@ import { traffic } from './traffic';
 import { standing } from './water';
 
 const RINGS = 7;
+/** For places where people are about but nothing drives. */
+const ALONE: Plan = {};
 const matrix = new Matrix4(), at = new Vector3(), flat = new Quaternion().setFromEuler(new Euler()), size = new Vector3();
 
 export function Street({ place, metre, floor }: { place: EnvironmentId; metre: number; floor: number }) {
-    const plan = PLACES[place];
+    const plan = PLACES[place] ?? (COMPANY[place] ? ALONE : null);
     return plan ? <Living plan={plan} place={place} metre={metre} floor={floor} /> : null;
 }
 
