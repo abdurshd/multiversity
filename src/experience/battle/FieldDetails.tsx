@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { b, InstancedBoxes } from '../world/modern/kit';
 import { mulberry32 } from '../world/parts';
+import { beastOf, hasElephants, mahouts } from './beasts';
 import { buildElephant } from './machines';
 import { landforms } from './landforms';
 import { groundPhoto } from '../look/photo';
@@ -189,14 +190,14 @@ function Elephants({ sim, side }: { sim: BattleState; side: BattleSide }) {
     const mesh = useRef<THREE.InstancedMesh>(null);
     const dummy = useMemo(() => new THREE.Object3D(), []);
     const shape = useMemo(buildElephant, []);
-    const company = useMemo(() => sim.units.filter(u => u.side === side && u.type === 'infantry').slice(0, 36).filter((_, i) => i % 13 === 0), [sim, side]);
+    const company = useMemo(() => mahouts(sim, side), [sim, side]);
     useEffect(() => () => shape.dispose(), [shape]);
     useFrame(() => {
         if (!mesh.current) return;
         let n = 0;
         for (const unit of company) {
             if (unit.state === 'dead') continue;
-            const x = unit.x + 7 * Math.sin(unit.heading), z = unit.z + 7 * Math.cos(unit.heading);
+            const [x, z] = beastOf(unit);
             dummy.position.set(x, (sim.deployment?.elevation?.(x, z) ?? 0) + .05 * Math.sin(sim.time * 4 + n), z);
             dummy.rotation.set(.02 * Math.sin(sim.time * 4 + n), unit.heading, .03 * Math.sin(sim.time * 2 + n));
             dummy.scale.setScalar(1.75);
@@ -303,7 +304,7 @@ export function FieldDetails({ sim, reduced, compact }: {sim: BattleState; reduc
         {rocks.length > 0 && <Scatter items={rocks} shape="boulder" />}
         {tufts.length > 0 && <Scatter items={tufts} shape="tuft" />}
         {pieces.length > 0 && <InstancedBoxes items={pieces} shadow />}
-        {id === 'gates-of-europe' && <Elephants sim={sim} side="player" />}
+        {hasElephants(sim) && <Elephants sim={sim} side="player" />}
         {!reduced && (era === 'musket' || era === 'modern' || era === 'ww2') && <Salvos sim={sim}/>}
     </>;
 }

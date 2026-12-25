@@ -1,3 +1,4 @@
+import { useExperience } from '../../store';
 import { SetMesh, SetPieces, Inscription } from './Street';
 function files() {
     const s = new SetPieces(),
@@ -41,12 +42,21 @@ function files() {
     }
     return s.finish();
 }
+/** The committee sat for thirteen days; the slip on the easel is changed every morning. */
+function today({ beatId, flags }: { beatId: string; flags: string[] }) {
+    if (beatId === 'black-saturday') return 27;
+    if (beatId === 'luna-choice') return flags.includes('strike') ? 30 : 24;
+    return 16;
+}
+
 export function BriefingFiles() {
+    const day = useExperience(today);
     return (
         <>
             <SetMesh build={files} shadows />
             <Inscription
-                lines={['16 OCT 1962']}
+                key={day}
+                lines={[`${day} OCT 1962`]}
                 size={[5.7, 0.98]}
                 paper="#2e373c"
                 ink="#eee8d2"

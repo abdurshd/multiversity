@@ -129,11 +129,11 @@
 .stage .mv-experience .mv-lead-in {
   max-width: 940px;
   margin-bottom: 5px;
-  font: normal clamp(14px, 1.12vw, 18px)/1.4 var(--display);
-  color: #e4ddcb;
+  font: normal clamp(15px, 1.2vw, 20px)/1.4 var(--display);
+  color: #f1ead8;
   text-align: center;
   text-wrap: balance;
-  text-shadow: 0 1px 3px #000d, 0 0 14px #000a;
+  text-shadow: 0 1px 2px #000, 0 0 6px #000c, 0 0 18px #000c;
 }
 .stage .mv-experience .mv-choice-options {
   display: grid;

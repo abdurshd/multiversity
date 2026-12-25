@@ -1,6 +1,7 @@
 /* What the lens does on a battlefield beside watching: a low flight past the own front rank as the battle opens, and short cuts into the
    thick of it when something great happens. Any touch of the mouse or a key ends them; they never start while the player is busy. */
 import { Vector3 } from 'three';
+import { beastOf, hasElephants, mahouts } from '../battle/beasts';
 import { isModernEra, type BattleState, type Unit } from '../battle/battleSim';
 import { FIELD_METRE } from '../battle/scale';
 import type { BattleDeployment } from '../types';
@@ -22,8 +23,8 @@ const a = new Vector3(), b = new Vector3();
 /** Read by the pointer: the first click during a cut only ends it. */
 export const inset = { on: false, skip: () => { inset.on = false; } };
 
-interface Plan { sim: BattleState | null; flight: number; heading: number; x: number; z: number; way: 1 | -1; closed: boolean; done: Set<Moment>; moment: Moment | null; age: number; quiet: number; rest: number; frame: Frame; drift: Vector3; seen: number; moved: number }
-const plan: Plan = { sim: null, flight: 0, heading: 0, x: 0, z: 0, way: 1, closed: false, done: new Set(), moment: null, age: 0, quiet: 9, rest: 0, frame: { position: new Vector3(), target: new Vector3(), fov: 40 }, drift: new Vector3(), seen: 0, moved: 0 };
+interface Plan { sim: BattleState | null; flight: number; heading: number; x: number; z: number; way: 1 | -1; off: number; closed: boolean; done: Set<Moment>; moment: Moment | null; age: number; quiet: number; rest: number; frame: Frame; drift: Vector3; seen: number; moved: number }
+const plan: Plan = { sim: null, flight: 0, heading: 0, x: 0, z: 0, way: 1, off: 0, closed: false, done: new Set(), moment: null, age: 0, quiet: 9, rest: 0, frame: { position: new Vector3(), target: new Vector3(), fov: 40 }, drift: new Vector3(), seen: 0, moved: 0 };
 
 /** The player has clicked, typed or turned the wheel, or moved the mouse by so many pixels: no cut for a while, and what runs is over.
     A small movement of the mouse does not end anything. */
@@ -51,7 +52,7 @@ function muster(sim: BattleState) {
 
 /** Low before the faces of the first rank, moving along it. `t` runs from 0 to 1. */
 function pass(sim: BattleState, field: BattleDeployment, t: number, out: Frame) {
-    const sin = Math.sin(plan.heading), cos = Math.cos(plan.heading), { way } = plan, near = isModernEra(sim.config) ? 6.5 : 6;
+    const sin = Math.sin(plan.heading), cos = Math.cos(plan.heading), { way } = plan, near = (isModernEra(sim.config) ? 6.5 : 6) + plan.off;
     const side = (-15 + t * 13) * way, fore = near + 1.5 - t * 1.6;
     out.position.set(plan.x + cos * side + sin * fore, 0, plan.z - sin * side + cos * fore);
     out.position.y = height(field, out.position.x, out.position.z) + head * (.86 + t * .34);
@@ -62,6 +63,17 @@ function pass(sim: BattleState, field: BattleDeployment, t: number, out: Frame) 
     return out;
 }
 
+/** How much farther out the flight may go to pass outside whatever walks before the ranks. */
+const OUTER = [0, 9, 15];
+
+/** An elephant fills the picture from close by, or hides the men behind it. */
+function beastly(sim: BattleState, { position, target }: Frame) {
+    return hasElephants(sim) && mahouts(sim, 'player').some(u => {
+        const [x, z] = beastOf(u), dx = target.x - position.x, dz = target.z - position.z, long = Math.hypot(dx, dz), ox = x - position.x, oz = z - position.z, along = (ox * dx + oz * dz) / long;
+        return Math.hypot(ox, oz) < 8 || along > 0 && along < 11 && Math.abs(ox * dz - oz * dx) / long < 4;
+    });
+}
+
 function open(map: Clearance, frame: Frame) {
     return clearWay(map, a.copy(frame.target), b.copy(frame.position)) === 1;
 }
@@ -69,7 +81,7 @@ function open(map: Clearance, frame: Frame) {
 /** Where the lens is while the order of battle is read and for the first seconds after it, or null once the usual view takes over. */
 export function overture(sim: BattleState, field: BattleDeployment, map: Clearance, usual: Frame, reading: boolean, dt: number): Frame | null {
     if (plan.sim !== sim) {
-        Object.assign(plan, { sim, flight: 0, way: 1, closed: false, moment: null, quiet: 9, rest: 0, seen: 0 });
+        Object.assign(plan, { sim, flight: 0, way: 1, off: 0, closed: false, moment: null, quiet: 9, rest: 0, seen: 0 });
         plan.done.clear();
         inset.on = false;
     }
@@ -80,8 +92,11 @@ export function overture(sim: BattleState, field: BattleDeployment, map: Clearan
     if (reading) {
         plan.seen += dt;
         // a wall or a wagon in the way: from the other end, or not at all
-        if (!open(map, pass(sim, field, 0, frame)) || !open(map, pass(sim, field, 1, frame))) {
+        const free = (t: number) => open(map, pass(sim, field, t, frame)) && !beastly(sim, frame);
+        if (!free(0) || !free(.5) || !free(1)) {
             if (plan.way === 1) { plan.way = -1; return overture(sim, field, map, usual, reading, 0); }
+            const next = OUTER[OUTER.indexOf(plan.off) + 1];
+            if (next) { Object.assign(plan, { way: 1, off: next }); return overture(sim, field, map, usual, reading, 0); }
             plan.closed = true;
             return null;
         }
