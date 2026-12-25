@@ -446,7 +446,7 @@ export const coldWarScript: ExperienceScript = {
             environment: 'berlin-1948',
             title: 'One line left',
             prompt: 'The engines are running. She is nine years old and has an aunt in Hamburg. What do you say to the man with the list?',
-            camera: { position: [-2, 6.4, 4], target: [-15, 4.4, -20] },
+            camera: { position: [-27, 7.4, -1], target: [-17, 4.4, -20] },
             options: [
                 {
                     id: 'daughter-flies',

@@ -668,6 +668,7 @@ export const hitlerRiseScript: ExperienceScript = {
             murmurs: [
                 { id: 'unionist', kind: 'cap-man', at: [-9, 0, 5], facing: 0.9, clip: 'wait', tint: '#5c6470', line: 'I have left two hundred thousand people standing at their machines, Herr Reichskanzler.' },
             ],
+            cast: [{ id: 'schleicher', position: [9, 0, 4], facing: -0.9, pose: 'idle' }],
             hotspots: [
                 {
                     id: 'chan-page', position: [-5, 5.2, -2.6], label: 'A Sheet of Paper', icon: '🗞️',
@@ -1284,8 +1285,8 @@ export const hitlerRiseScript: ExperienceScript = {
             environment: 'post-1933',
             title: 'Twenty minutes',
             prompt: 'The boy has bolted the street door. What do you save?',
-            cast: [{ id: 'goldschagg', position: [-22, 0, -12], facing: 0.9, pose: 'think' }, { id: 'toni', position: [-15.5, 0, -8.6], facing: -2.2, pose: 'idle' }],
-            camera: { position: [-5, 9.8, -9.4], target: [-21, 6.3, -13] },
+            cast: [{ id: 'goldschagg', position: [-14, 0, -13.6], facing: 1, pose: 'think' }, { id: 'toni', position: [-10.6, 0, -7.8], facing: -2.4, pose: 'idle' }],
+            camera: { position: [-4, 9.8, -9.4], target: [-19, 6, -13.2] },
             options: [
                 {
                     id: 'print-it',
