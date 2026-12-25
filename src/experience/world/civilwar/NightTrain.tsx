@@ -86,7 +86,7 @@ function Shine({ build, power = 1 }: { build: () => ReturnType<typeof buildEngin
 // ─── Inside ────────────────────────────────────────────────────────────────
 const inside = [buildInside(false), buildInside(true)], shut = () => buildCurtain(BAY - .14, 1.92, '#8a3a34', '#74302c'), half = () => buildCurtain(.62, 1.92, '#8a3a34', '#74302c'), striped = () => buildCurtain(BAY - .14, 1.92, '#4d5a44', '#41503c'), stripedHalf = () => buildCurtain(.62, 1.92, '#4d5a44', '#41503c');
 /** Which curtains stand open: the berth of the President-elect and the one across the aisle. */
-const OPEN = new Set(['1|1', '3|-1', '5|1']);
+const OPEN = new Set(['1|1', '2|-1', '3|-1', '5|1']);
 function Berths() {
     return <>{Array.from({ length: BAYS + 1 }, (_, i) => [-1, 1].map(s => { const open = OPEN.has(`${i}|${s}`), green = (i + (s > 0 ? 1 : 0)) % 2; return <group key={`${i}|${s}`} position={[s * (AISLE + .06), .05, bayAt(i) + (open ? BAY / 2 - .4 : 0)]}><Model build={open ? green ? stripedHalf : half : green ? striped : shut} roughness={.95} metalness={0} grain="none" /></group>; }))}</>;
 }
@@ -107,7 +107,7 @@ export function SleepingCar() {
     return <group scale={NIGHT_METRE}><group ref={sway}>
         <Model build={inside[night ? 1 : 0]} roughness={.55} metalness={.05} grain="none" />
         {night ? <Berths /> : null}
-        {[1.7, -2, -5.7].map((z, i) => <group key={z} position={[0, 2.86, z]}><Model build={buildCeilingLamp} roughness={.4} metalness={.5} grain="none" /><mesh position={[0, -.33, 0]}><sphereGeometry args={[.055, 10, 8]} /><meshBasicMaterial color="#ffd796" toneMapped={false} /></mesh><pointLight position={[0, -.5, 0]} color={night ? '#ffb463' : '#ffd9a8'} intensity={night ? i === 1 ? 7 : 12 : 6} distance={11} decay={1.6} castShadow={night && i === 0} shadow-mapSize={[512, 512]} shadow-bias={-.003} /></group>)}
+        {[1.7, -2, -5.7].map((z, i) => <group key={z} position={[0, 2.86, z]}><Model build={buildCeilingLamp} roughness={.4} metalness={.5} grain="none" /><mesh position={[0, -.33, 0]}><sphereGeometry args={[.055, 10, 8]} /><meshBasicMaterial color="#ffd796" toneMapped={false} /></mesh><pointLight position={[0, -.5, 0]} color={night ? '#ffb463' : '#ffd9a8'} intensity={night ? i === 1 ? 13 : 15 : 6} distance={11} decay={1.6} castShadow={night && i === 0} shadow-mapSize={[512, 512]} shadow-bias={-.003} /></group>)}
         <pointLight position={[.95, .7, -7.1]} color="#ff8a3c" intensity={5} distance={5} decay={1.6} />
         {/* what lies behind the panes */}
         {[-1, 1].map(s => <mesh key={s} position={[s * (CAR.wide / 2 + .03), 1.24, .15]} rotation-y={-s * Math.PI / 2}><planeGeometry args={[17.7, .9]} />{night ? <meshPhysicalMaterial color="#0d1420" roughness={.08} metalness={0} envMapIntensity={.5} /> : <meshPhysicalMaterial color="#dfe8ee" roughness={.05} transparent opacity={.16} />}</mesh>)}

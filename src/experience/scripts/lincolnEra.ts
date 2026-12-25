@@ -575,7 +575,7 @@ export const lincolnEraScript: ExperienceScript = {
                 },
             ],
             murmurs: [
-                { id: 'porter', kind: 'victorian-free', at: [-.1, 0, 5.3], facing: 3.1, clip: 'wait', tint: '#3a4152', line: 'That lady’s brother is mighty tall for a sick man. I did not see him, and I will go on not seeing him.' },
+                { id: 'porter', kind: 'victorian-free', at: [-1.62, 0, -1.9], facing: 1.4, clip: 'sit', tint: '#3a4152', line: 'That lady’s brother is mighty tall for a sick man. I did not see him, and I will go on not seeing him.' },
             ],
             hotspots: [
                 {
@@ -633,7 +633,7 @@ export const lincolnEraScript: ExperienceScript = {
                 },
             ],
             murmurs: [
-                { id: 'porter', kind: 'victorian-free', at: [-.1, 0, 5.3], facing: 3.1, clip: 'look', tint: '#3a4152', line: 'I have worked this line nine years, and I never saw them come to a train without baggage before.' },
+                { id: 'porter', kind: 'victorian-free', at: [-1.68, 0, -6.1], facing: 0, clip: 'sit', tint: '#3a4152', line: 'I have worked this line nine years, and I never saw them come to a train without baggage before.' },
             ],
             hotspots: [
                 {

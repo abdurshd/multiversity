@@ -258,7 +258,7 @@ export const FERRY = ([[48, -17, 3.7, 330], [86, 21, 3.5, 326], [140, -26, 3.6, 
 export const BANK = 308;
 
 const delaware: Course = {
-    metre: 1.5, par: 74, boom: [12.4, 5.6, 14], mount: DURHAM,
+    metre: 1.5, par: 66, boom: [12.4, 5.6, 14], mount: DURHAM,
     lay: {
         seed: 1225, long: 290, half: 12, verge: 40, bends: [[7, 60, .7]], waves: [],
         // the bed of the river, then a bank of frozen mud and the fields of New Jersey
