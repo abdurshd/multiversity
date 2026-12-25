@@ -65,13 +65,13 @@ export function Knoll({ position, radius, height, color = '#6f8a4c', rocks = 0, 
                 for (let i = 0; i < mesh.count; i++) {
                     let at = place();
                     for (let tries = 0; tries < 30 && (at.side < .05 || at.r < .12); tries++) at = place();
-                    const size = (.5 + random() ** 2 * 1.9) * metre;
-                    spot.position.set(at.x * radius, at.y - size * .12, at.z * radius);
+                    const size = (.32 + random() ** 2.4 * 1.5) * metre;
+                    spot.position.set(at.x * radius, at.y - size * .2, at.z * radius);
                     spot.rotation.set((random() - .5) * .5, random() * 6.28, (random() - .5) * .5);
                     spot.scale.set(size * (1 + random() * .5), size * (.7 + random() * .4), size);
                     spot.updateMatrix();
                     mesh.setMatrixAt(i, spot.matrix);
-                    mesh.setColorAt(i, tone.set(['#8fa9b0', '#a3b6b4', '#7f979c', '#9bb09f'][(i + k) % 4]));
+                    mesh.setColorAt(i, tone.set(['#86a7b4', '#a0bcc2', '#7893a0', '#98b4ac'][(i + k) % 4]));
                 }
                 mesh.castShadow = mesh.receiveShadow = true;
                 mesh.computeBoundingSphere();

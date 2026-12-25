@@ -30,6 +30,7 @@ import { RailFence, WindowGrid, colonialMats, gableGeometry } from './colonial';
 import { Building } from './Building';
 import { ASHLAR, buildCapitol, buildHomesteads, buildLincolnHome, buildStatehouse, buildStores, buildWhiteHouse, HOME_METRE, type Homestead } from './civilwar/buildings';
 import { Model } from './Model';
+import { FieldWall } from './civilwar/FieldWall';
 import { Knoll } from './civilwar/Knoll';
 import { UnionLine } from './civilwar/UnionLine';
 import { buildBarrel, buildCarriage } from '../battle/machines';
@@ -721,30 +722,6 @@ export function AntietamField() {
 }
 
 // ─── Gettysburg, 3 July 1863: Cemetery Ridge ───────────────────────────────
-function StoneWall({ from, to }: { from: [number, number]; to: [number, number] }) {
-    const len = Math.hypot(to[0] - from[0], to[1] - from[1]);
-    const rot = -Math.atan2(to[1] - from[1], to[0] - from[0]);
-    const pieces = useMemo(() => {
-        const rand = mulberry32(Math.round(len * 13));
-        const rocks: Block[] = [];
-        const colors = ['#9b9382', '#77776a', '#a7a08c', '#867d70'];
-        for (let row = 0; row < 3; row++) {
-            const start = -len / 2 + (row % 2) * 0.46;
-            for (let x = start; x < len / 2;) {
-                const width = Math.min(len / 2 - x, 0.55 + rand() * 1.03);
-                rocks.push({ position: [x + width * 0.5, 0.18 + row * 0.37, (rand() - 0.5) * 0.26],
-                    size: [width * 0.94, 0.34 + rand() * 0.09, 1.02 - row * 0.12 + rand() * 0.18],
-                    color: colors[Math.floor(rand() * colors.length)], yaw: (rand() - 0.5) * 0.19, pitch: (rand() - 0.5) * 0.14 });
-                x += width;
-            }
-        }
-        return rocks;
-    }, [len]);
-    return <group position={[(from[0] + to[0]) / 2, 0, (from[1] + to[1]) / 2]} rotation={[0, rot, 0]}>
-        <Blocks pieces={pieces} />
-    </group>;
-}
-
 export function GettysburgField() {
     const id = useLincolnScene();
     const m = colonialMats();
@@ -789,14 +766,14 @@ export function GettysburgField() {
             {id === 'confederacy-wins' && <LincolnEndingCamera position={[-4, 16, 85]} target={[-33, 3, 37]} />}
             {/* Cemetery Ridge, the Union line, and the Round Tops to the south */}
             <Knoll position={[0, 0, field ? 262 : 222]} radius={96} height={9} color="#6c8549" />
-            <Knoll position={field ? [238, -1, 66] : [120, 0, 50]} radius={field ? 74 : 30} height={field ? 15 : 22} color="#6f7f45" rocks={field ? 90 : 66} woods={field ? 40 : 14} open={-1.9} />
+            <Knoll position={field ? [238, -1, 66] : [120, 0, 50]} radius={field ? 74 : 30} height={field ? 15 : 22} color="#6f7f45" rocks={field ? 110 : 84} woods={field ? 40 : 14} open={-1.9} />
             <Knoll position={field ? [330, -1, 100] : [160, 0, 70]} radius={field ? 105 : 40} height={field ? 27 : 34} color="#5f7440" woods={field ? 120 : 46} />
             <Knoll position={field ? [-196, -1, 74] : [-130, 0, 70]} radius={field ? 62 : 36} height={field ? 9 : 14} color="#6c8549" woods={9} />
             {/* the stone wall and the Angle */}
             <group position-y={field ? 7.4 : 0}>
-            <StoneWall from={[-70, angle + 8]} to={[-6, angle + 8]} />
-            <StoneWall from={[-6, angle + 8]} to={[-6, angle]} />
-            <StoneWall from={[-6, angle]} to={[70, angle]} />
+            <FieldWall from={[-70, angle + 8]} to={[-6, angle + 8]} />
+            <FieldWall from={[-6, angle + 8]} to={[-6, angle]} />
+            <FieldWall from={[-6, angle]} to={[70, angle]} />
             </group>
             {defending && <>
                 <Flag position={[-7, height(-7, 46), 46]} kind="us" height={7.6} size={1.35} />

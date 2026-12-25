@@ -124,7 +124,7 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
         wolmido: [-46.3, 240.9], 'sea-wall': [-13.7, 240.9], tides: [-22.3, 238.9], fleet: [-19.4, 259.4], macarthur: [-34.5, 239.7],
     }, [[-34.5, 239.7, 1.7], [-22.3, 238.9, 1.7], [-46.3, 240.9, .9], [-13.7, 240.9, .9], ...BULWARK], 30.08, .957), model: 'witness-midway-1942' },
     gettysburg: street('civil-war-general', '#2c3d5c', '#d9b45a', [26, 72], [-64, 72, 54.5, 82], {
-        'round-top': [68, 60], copse: [4, 58], seminary: [36, 53], usct: [-48, 66], london: [-48, 66], ridge: [-14, 54],
+        'round-top': [68, 60], copse: [4, 58], seminary: [36, 53], usct: [-51, 67.5], london: [-48, 66], ridge: [-14, 54],
     }, [[12, 60, 7], [-23, 61.5, 4.4], [-15, 61.5, 4.4], [-62, 71, 7], [-60, 60, 2.6], [-40, 60, 2.6], [30, 60, 2.6], [50, 60, 2.6], [70, 60, 2.6]], 0.05, 1.1),
 };
 
