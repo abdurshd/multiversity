@@ -1,7 +1,7 @@
 /* What the lens does on a battlefield beside watching: a low flight past the own front rank as the battle opens, and short cuts into the
    thick of it when something great happens. Any touch of the mouse or a key ends them; they never start while the player is busy. */
 import { Vector3 } from 'three';
-import { beastOf, hasElephants, mahouts } from '../battle/beasts';
+import { beastOf, escorts, guideOf, hasElephants } from '../battle/beasts';
 import { isModernEra, type BattleState, type Unit } from '../battle/battleSim';
 import { FIELD_METRE } from '../battle/scale';
 import type { BattleDeployment } from '../types';
@@ -68,7 +68,8 @@ const OUTER = [0, 9, 15];
 
 /** An elephant fills the picture from close by, or hides the men behind it. */
 function beastly(sim: BattleState, { position, target }: Frame) {
-    return hasElephants(sim) && mahouts(sim, 'player').some(u => {
+    return hasElephants(sim) && escorts(sim, 'player').map(guideOf).some(u => {
+        if (!u) return false;
         const [x, z] = beastOf(u), dx = target.x - position.x, dz = target.z - position.z, long = Math.hypot(dx, dz), ox = x - position.x, oz = z - position.z, along = (ox * dx + oz * dz) / long;
         return Math.hypot(ox, oz) < 8 || along > 0 && along < 11 && Math.abs(ox * dz - oz * dx) / long < 4;
     });
@@ -98,7 +99,7 @@ export function overture(sim: BattleState, field: BattleDeployment, map: Clearan
         plan.seen += dt;
         // a wall or a wagon in the way: from the other end, or not at all
         const free = (t: number) => open(map, pass(sim, field, t, frame)) && !beastly(sim, frame);
-        if (!free(0) || !free(.5) || !free(1)) {
+        if (![0, .2, .4, .6, .8, 1].every(free)) {
             if (plan.way === 1) { plan.way = -1; return overture(sim, field, map, usual, reading, 0); }
             const next = OUTER[OUTER.indexOf(plan.off) + 1];
             if (next) { Object.assign(plan, { way: 1, off: next }); return overture(sim, field, map, usual, reading, 0); }

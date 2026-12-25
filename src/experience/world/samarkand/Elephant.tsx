@@ -4,9 +4,7 @@ import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
 import type { Vec3 } from '../../types';
 import { Model } from '../Model';
-import { buildElephant, buildLeg, buildSaddleCloth } from './beast';
-
-const LEGS: [number, number, number][] = [[-.4, .86, 0], [.4, .86, Math.PI], [-.42, -1.02, Math.PI * .5], [.42, -1.02, Math.PI * 1.5]];
+import { buildElephant, buildLeg, buildSaddleCloth, LEGS } from './beast';
 
 /** In metres. `pace` is its speed: a standing animal only shifts its weight. */
 export function Elephant({ at = [0, 0, 0], facing = 0, pace = 0, size = 1, cloth = '#8c2f2b', children }: { at?: Vec3; facing?: number; pace?: number; size?: number; cloth?: string; children?: ReactNode }) {
