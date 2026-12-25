@@ -228,7 +228,7 @@ export function Elements({ place, indoors = false }: { place: EnvironmentId; ind
             looks.current.shift();
             wait.current = 1;
             sorted.current = 0;
-            lookDown(gl, scene, Math.round(here.x), Math.round(here.z), metre, lamps.current);
+            lookDown(gl, scene, Math.round(here.x), Math.round(here.z), lens.position.y, metre, lamps.current);
             if (kit?.runs) { const g = kit.runs.geometry as InstancedBufferGeometry; g.instanceCount = eaves(here.x, here.z, metre, kit.edge); g.attributes.seed.needsUpdate = true; }
         }
         wet.bank[2] = floor;
@@ -236,17 +236,18 @@ export function Elements({ place, indoors = false }: { place: EnvironmentId; ind
         if (!still) { wet.bank[0] += breeze.value[0] * pace; wet.bank[1] += breeze.value[1] * pace; }
         sound.blow(gustAt(lens.position.x, lens.position.z), maps && scale > 0 && (roofOver(lens.position.x, lens.position.z) ?? NOWHERE) > lens.position.y + metre * .3);
         // the lamps nearest to the lens light up what falls past them, and stand in the wet ground
-        const { lampAt, lampTone } = wet, seen = lamps.current;
+        const { lampAt, lampTone } = wet, seen = lamps.current, sky = (scene.fog as FogExp2 | null)?.color, day = sky ? Math.min(1, Math.max(0, (sky.r * .2 + sky.g * .7 + sky.b * .1 - .06) / .3)) : 0;
         if (seen.length > LAMPS && (sorted.current -= dt) < 0) { sorted.current = .5; seen.sort((a, b) => a.at.distanceToSquared(here) - b.at.distanceToSquared(here)); }
         for (let i = 0; i < LAMPS; i++) {
             const lamp = seen[i];
             if (!lamp) { lampAt[i * 4 + 3] = 0; continue; }
             lamp.at.toArray(lampAt, i * 4);
-            lampAt[i * 4 + 3] = Math.min(1.5, lamp.power / (metre * metre * 6));
+            // by day a lamp hardly shows in the wet
+            lampAt[i * 4 + 3] = Math.min(1.5, lamp.power / (metre * metre * 6)) * (1 - day * .82);
             lamp.tone.toArray(lampTone, i * 3);
         }
         if (!kit || !fall) return;
-        const { shared, sky } = kit, u = (sky.material as ShaderMaterial).uniforms, blow = (breeze.value[2] ?? 0) * metre;
+        const { shared, sky: drops } = kit, u = (drops.material as ShaderMaterial).uniforms, blow = (breeze.value[2] ?? 0) * metre;
         // the wind carries what falls; a gust more so, but never by a jump
         const rush = { rain: 2.5, snow: 1.5, motes: .45, ash: .8 }[fall];
         drift.current.set(breeze.value[0] * blow * rush, -SINK[fall] * metre, breeze.value[1] * blow * rush);
