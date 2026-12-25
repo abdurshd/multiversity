@@ -112,7 +112,7 @@ export function frizz(mesh: SkinnedMesh, head: SkinnedMesh, { tall, layers, wig 
         lightPeople(shader, undefined);
         shader.uniforms.strands = { value: strandMap() };
         shader.uniforms.tall = { value: tall * metre };
-        if (!wig) liftCloth(shader, 5);
+        if (!wig) liftCloth(shader, 6, head.geometry.userData as { eye: Vector3; metre: number });
         shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 strand; uniform float tall; varying vec4 vStrand;')
             .replace('#include <begin_vertex>', `#include <begin_vertex>
                 vStrand = strand;

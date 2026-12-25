@@ -124,6 +124,8 @@ function enliven(scene: Object3D, model: string) {
         if (name !== 'head') continue;
         markFace(mesh);
         headShine(mesh);
+        const { eye: place, metre: scale } = mesh.geometry.userData as { eye: Vector3; metre: number };
+        for (const m of meshes) Object.assign((m.material as MeshStandardMaterial).userData, { eye: place, metre: scale });
         if (useTier.getState().tier !== 'low') for (const m of meshes) {
             const part = called(m);
             if (part !== 'beard' && part !== 'hair') continue;
