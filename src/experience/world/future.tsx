@@ -18,7 +18,7 @@ import { Wood, type Planted } from '../look/Wood';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
 import { Sea } from '../look/Sea';
-import { mulberry32 } from './parts';
+import { mulberry32, Particles } from './parts';
 import type { Placement } from './greatwar/scenery';
 import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, useStage } from './modern/kit';
 
@@ -211,9 +211,35 @@ function adirePaving() {
 
 const SHELTERS: Spot[] = Array.from({ length: 16 }, (_, i) => ({ at: [-53 + i % 4 * 6 + Math.sin(i * 5) * .6, 0, 6 + Math.floor(i / 4) * 6 + Math.cos(i * 3) * .5], turn: .6 + Math.sin(i * 9) * .5, size: 2.1, tint: i % 3 ? '#e6e2d6' : '#a9c4cf' }));
 
+/** Eleven years on and more: brown daylight, ash that falls like snow, and one lamp. The tide comes and goes in the square. */
+function Later({ id }: { id: string }) {
+    const tide = useRef<THREE.Group>(null), far = useRef<THREE.PointLight>(null);
+    useFrame(({ clock }) => {
+        const t = clock.elapsedTime;
+        if (tide.current) tide.current.position.y = (id === 'empty-shore' ? .5 : -.35) + Math.sin(t * .35) * .22;
+        if (far.current) far.current.intensity = id === 'the-lamp' ? 210 + Math.sin(t * 7.3) * 9 : 0;
+    });
+    return <>
+        <Mood top="#494a4e" horizon="#9c8d7e" sun="#e8cfae" cover={.94} clouds="bank" power={.6} />
+        <Particles count={520} area={90} height={34} color="#d6cfc4" size={.16} speed={.7} snow />
+        <group ref={tide}><Sea color="#3f4a48" y={0} z={-6} size={300} depth={112} calm /></group>
+        {id === 'eleven-years' && <Glow at={[3, 27.2, -66]} radius={1.1} color="#ffd9a0" intensity={3} />}
+        {id === 'the-lamp' && <group position={[2.6, 0, 3.4]}>
+            <mesh position-y={3.6} castShadow><cylinderGeometry args={[.12, .17, 7.2, 10]} /><meshStandardMaterial color="#5a4636" roughness={.9} /></mesh>
+            <mesh position={[-.75, 7, 0]}><boxGeometry args={[1.7, .14, .14]} /><meshStandardMaterial color="#5a4636" roughness={.9} /></mesh>
+            <mesh position={[-1.4, 6.05, 0]}><cylinderGeometry args={[.32, .4, .9, 14]} /><meshBasicMaterial color="#ffd08a" toneMapped={false} /></mesh>
+            {[5.55, 6.56].map(y => <mesh key={y} position={[-1.4, y, 0]}><cylinderGeometry args={[.42, .46, .14, 14]} /><meshStandardMaterial color="#7a5a34" metalness={.6} roughness={.4} /></mesh>)}
+        </group>}
+        <pointLight ref={far} position={[1.2, 5.6, 4.4]} color="#ffc27a" intensity={0} distance={46} decay={1.7} />
+    </>;
+}
+
+/** After the missiles, and in all the years behind them. */
+const SILENT = new Set(['great-silence', 'eleven-years', 'the-lamp', 'empty-shore']);
 export function Earth2100() {
     const { id, ending } = useStage();
-    const silent = id === 'great-silence' || (ending?.startsWith('silent-earth') ?? false);
+    const silent = SILENT.has(id) || (ending?.startsWith('silent-earth') ?? false);
+    const later = silent && id !== 'great-silence';
     const federation = id === 'federation-born';
     const upload = id === 'upload';
     const battle = id === 'coup-battle';
@@ -285,13 +311,14 @@ export function Earth2100() {
                 ))}
                 <Crowd spots={[{ at: [-26, 0, -8], count: 30, spread: 6, facing: Math.PI }, { at: [26, 0, -8], count: 30, spread: 6, facing: Math.PI }]} palette={citizens} seed={117} march={1.6} />
             </>}
-            {silent && <>
+            {silent && !later && <>
                 <Mood top="#3b2f36" horizon="#a8704e" sun="#ffae78" cover={.78} burnt />
                 <MushroomCloud at={[-160, 0, -460]} size={1.3} />
                 <MushroomCloud at={[140, 0, -560]} size={1.1} delay={3} />
                 <SmokeColumn at={[-70, 60, -30]} height={50} color="#2e2a28" />
                 <SmokeColumn at={[96, 50, -4]} height={50} color="#2e2a28" />
             </>}
+            {later && <Later id={id} />}
             <hemisphereLight args={silent ? ['#b07a5a', '#2a201a', 0.35] : ['#eef4f6', '#6a7a6a', 0.2]} />
         </group>
     );
