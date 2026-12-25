@@ -133,8 +133,10 @@ const FRAGMENT = /* glsl */`
                     if (body * tint.a < .004) discard;
                     vec3 tone = tint.rgb * puffLight(lump, vEye, vTurn, 1. - body);
                     if (hot > .02) {
-                        float fire = clamp(hot * (lump.b * 1.7 + .1), 0., 1.);
-                        tone = mix(tone, mix(vec3(1.1, .16, .02), vec3(3.4, 1.7, .5), smoothstep(.25, .85, fire)), smoothstep(.06, .5, fire));
+                        // it burns in the folds of the cloud, with soot round it
+                        float fire = clamp(hot * (lump.b * 2.3 - .42), 0., 1.);
+                        tone = mix(tone * (1. - .55 * min(1., hot)), mix(vec3(1.5, .36, .04), vec3(4.2, 2.5, .8), smoothstep(.3, .95, fire)), smoothstep(.1, .42, fire));
+                        body = mix(body, min(1., body * 1.7), fire);
                     }
                     gl_FragColor = vec4(mix(tone, haze.rgb, far), body * tint.a);
                 #endif

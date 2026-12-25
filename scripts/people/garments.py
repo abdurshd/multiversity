@@ -315,6 +315,10 @@ def headscarf(body, skin, face, hem=.066, gap=.006, seg=64, rings=20):
 def headwear(kind, body):
     H = body.crown - body.eye  # eye line to crown, about 0.13 m
     P = []
+
+    def shaggy(ang, x, y, z, rad, h):  # locks of fleece stand out unevenly
+        k = 1 + (.014 * np.sin(ang * 13 + z * 190) + .011 * np.sin(ang * 29 - z * 260 + 1.7) + .008 * np.sin(ang * 7 + z * 90)) * (rad > .5)
+        return x * k, y * k, z + .0022 * np.sin(ang * 17 + rad * 31)
     if kind == 'turban':
         # many turns of thin cloth, crossing over the brow, round a small cap
         h_ = np.array([.030, .040, .062, .09, .118, .14, .154, .160])
@@ -329,6 +333,10 @@ def headwear(kind, body):
     elif kind == 'skullcap':
         P.append(lathe(body, 'hat', [(1.07, .05), (1.08, .075), (1.05, .11), (.86, .142), (.5, .163), (.01, .172)]))
         P.append(lathe(body, 'hat2', [(1.085, .046), (1.1, .052), (1.1, .07), (1.085, .076)]))
+    elif kind == 'felt-cap':  # the tall soft cap of the Greeks and their neighbours, its brim turned up all round
+        nod = lambda ang, x, y, z, rad, h: (x, y + max(0, h - .12) * .22, z)
+        P.append(lathe(body, 'hat', [(1.06, .05), (1.06, .08), (1., .125), (.84, .166), (.5, .194), (.01, .203)], shape=nod))
+        P.append(lathe(body, 'hat2', [(1.075, .046), (1.13, .05), (1.18, .088), (1.14, .094), (1.09, .064)]))
     elif kind == 'timurid-helm':
         P.append(lathe(body, 'metal', [(1.17, .03), (1.18, .06), (1.15, .1), (.98, .15), (.66, .2), (.3, .25), (.1, .29), (.05, .33), (.01, .36)]))
         P.append(lathe(body, 'gold', [(1.19, .028), (1.23, .035), (1.23, .062), (1.19, .068)]))
@@ -479,7 +487,15 @@ def headwear(kind, body):
         hang = lambda ang, x, y, z, rad, h: (x * .1 + body.skull[0] * .93, y * .1 + body.skull[1] * .2, z)
         P.append(lathe(body, 'hat2', [(.3, .19), (.42, .16), (.6, .1), (.5, .075), (.01, .074)], seg=10, shape=hang))
     elif kind == 'papakha':
-        P.append(lathe(body, 'fur', [(1.08, .035), (1.2, .045), (1.24, .1), (1.2, .165), (1.05, .185), (.5, .178), (.01, .175)]))
+        P.append(lathe(body, 'fur', [(1.08, .034), (1.18, .038), (1.25, .058), (1.27, .09), (1.25, .12), (1.19, .146), (1.04, .165), (.74, .17), (.4, .164), (.01, .16)], seg=72, shape=shaggy))
+    elif kind == 'ushanka':  # a cloth crown, and fur turned up all round it: high before the brow, the ear flaps tied over the top
+        P.append(lathe(body, 'hat', [(1.08, .04), (1.13, .06), (1.17, .1), (1.13, .128), (.98, .145), (.7, .153), (.35, .156), (.01, .157)], seg=48))
+        def turned(ang, x, y, z, rad, h):
+            front, side = np.clip((np.cos(ang) - .45) / .3, 0, 1), np.clip((np.abs(np.sin(ang)) - .72) / .2, 0, 1)
+            x, y, z = shaggy(ang, x, y, z, rad, h)
+            return x, y, z + (h > .06) * (h - .06) * (.34 * front + .5 * side - .25)
+        P.append(lathe(body, 'fur', [(1.1, .036), (1.2, .03), (1.28, .042), (1.32, .066), (1.32, .09), (1.28, .108), (1.2, .116), (1.12, .108)], seg=72, shape=turned))
+        P.append(lathe(body, 'hat', [(.13, .154), (.16, .16), (.1, .167), (.01, .168)], seg=12))
     elif kind == 'flatcap':
         fwd = lambda ang, x, y, z, rad, h: (x, y - (h > .08) * .02, z - (h > .08) * min(rad, 1) * .02 * np.cos(ang))
         P.append(lathe(body, 'hat', [(1.08, .036), (1.12, .058), (1.26, .082), (1.3, .1), (1.2, .122), (.9, .14), (.45, .149), (.01, .15)], shape=fwd))

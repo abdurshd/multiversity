@@ -8,3 +8,9 @@ const CLOTH: Partial<Record<string, Partial<Record<BattleSide, string>>>> = {
     coup: { player: '#8fa9c9', enemy: '#565b63' },
 };
 export const clothOf = (config: BattleConfig, side: BattleSide) => CLOTH[config.id]?.[side] ?? config[side].color;
+
+/** A man of that army with his hands free: he serves a gun or carries the colours. */
+export function handOf({ player, era }: BattleConfig) {
+    const hat = player.helmet ?? (era === 'ww2' ? 'm1' : 'brodie');
+    return hat === 'kepi' ? 'police' : `gunner-${hat}`;
+}

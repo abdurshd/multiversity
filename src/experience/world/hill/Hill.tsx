@@ -29,7 +29,7 @@ const COOKS: Member[] = [{ ...man(POT[0] + 1.35, POT[2] - .5, -1.3, 'present', 1
 const PORTERS: Member[] = Array.from({ length: 8 }, (_, i) => man(0, 0, 0, 'walk', i, i % 2 ? 'timurid-man' : 'timurid-man-b'));
 const carry = (live: Live[], now: number) => live.forEach((l, i) => { const u = (now * .03 + i / 8) % 1, back = u > .5, k = back ? 2 - u * 2 : u * 2; l.x = 3.4 + 22 * k; l.z = -11 - 7 * k + (back ? 1 : -1) * .8; l.facing = back ? -1.27 : 1.87; l.clip = back ? 'walk' : 'carry'; l.hidden = false; });
 /** Twenty pupils on carpets under an awning over the line, and one of them on his feet, who knows better. */
-const PUPILS: Member[] = Array.from({ length: 20 }, (_, i): Member => ({ ...man(-4 + (i % 5) * 1.7 + Math.floor(i / 5) % 2 * .4, 2 + Math.floor(i / 5) * 1.5, PI, i === 7 ? 'argue' : 'sit', i, i % 3 ? 'timurid-boy' : 'timurid-boy-b'), size: .94 + i * 3 % 5 * .025 }));
+const PUPILS: Member[] = Array.from({ length: 20 }, (_, i): Member => ({ ...man(-4 + (i % 5) * 1.7 + Math.floor(i / 5) % 2 * .4, 2 + Math.floor(i / 5) * 1.5, PI, i === 7 ? 'argue' : 'heels', i, i % 3 ? 'timurid-boy' : 'timurid-boy-b'), size: .94 + i * 3 % 5 * .025 }));
 /** Camels with the marble on its way down to the city wall. */
 const CAMELS: Member[] = Array.from({ length: 7 }, (_, i): Member => ({ kind: 'camel', position: [0, 0, 0], clip: 'walk', phase: i * .6 }));
 const DRIVERS: Member[] = Array.from({ length: 3 }, (_, i) => man(0, 0, 0, 'walk', i));
@@ -37,7 +37,7 @@ const train = (live: Live[], now: number) => live.forEach((l, i) => { const z = 
 const lead = (live: Live[], now: number) => live.forEach((l, i) => { const z = 8 - ((now * .8 + i * 12.6 + 2.6) % 38); l.x = 4.7 + Math.sin(z / 8) * .8; l.z = z; l.facing = PI; l.hidden = false; });
 
 const TULIPS: Spot[] = (() => { const r = mulberry32(22), out: Spot[] = []; while (out.length < 330) { const a = r() * 6.28, d = 9 + r() * 25, x = Math.sin(a) * d, z = Math.cos(a) * d; if (Math.abs(x) < 2.4 || Math.abs(Math.hypot(x - RING.x, z - RING.z) - RING.r) < 1.4 || Math.hypot(x - POT[0], z - POT[2]) < 3 || Math.hypot(x - TENT[0], z - TENT[2]) < 5 || (x > 2 && x < 28 && z < -9 && z > -20)) continue; out.push({ at: [x, 0, z], turn: r() * 6, size: .8 + r() * .7 }); } return out; })();
-const TREES: Planted[] = [[-22, 14, 4.6], [-26, 5, 5.2], [24, 13, 4.8], [28, 2, 5], [-29, -14, 4.6], [21, 20, 5.4]].map(([x, z, tall], i) => ({ at: [x, -.05, z] as Vec3, tall, species: 'linden' as const, leaf: i % 2 ? '#f3d3d6' : '#f6e6e2', bark: '#5b4638' }));
+const TREES: Planted[] = [[-22, 14, 4.6], [-26, 5, 5.2], [24, 13, 4.8], [28, 2, 5], [-29, -14, 4.6], [21, 20, 5.4]].map(([x, z, tall], i) => ({ at: [x, -.05, z] as Vec3, tall, species: 'linden' as const, leaf: i % 2 ? '#ffb9d2' : '#ffe3ee', bark: '#5b4638' }));
 const GROVES: Planted[] = Array.from({ length: 90 }, (_, i) => { const a = 2.2 + i * .043, d = 96 + (i * 37 % 60); return { at: [Math.sin(a) * d, -17, Math.cos(a) * d] as Vec3, tall: 9 + i * 5 % 6, species: i % 3 ? 'poplar' as const : 'bush' as const, leaf: ['#8fa05a', '#a5b06a', '#7f9450'][i % 3] }; });
 const HEAPS: Spot[] = Array.from({ length: 9 }, (_, i) => ({ at: [24.6 + (i * 1.9) % 5, -.3, -20 + (i * 2.7) % 7], size: 1.3 + i % 3 * .5, turn: i }));
 const heap = () => piece(new SphereGeometry(1, 14, 8, 0, 6.283, 0, PI / 2), '#a88657', [0, 0, 0], [0, 0, 0], [1.5, .8, 1.2]).toNonIndexed();

@@ -11,7 +11,7 @@ import { TREBUCHET, buildCounterweight, buildLimber, buildMortarBase, buildMorta
 import { GUN_METRE, PIECES, SWING, type Gun, type Piece } from './gunnery';
 import { DRILL, atDrill, beam, rammer, recoil } from './gunCrew';
 import { FIELD_METRE } from './scale';
-import { clothOf } from './uniform';
+import { clothOf, handOf } from './uniform';
 
 const CLIPS: ClipName[] = ['breathe', 'look', 'crouch', 'thrust', 'run', 'walk', 'carry', 'present', 'urge', 'cheer', 'talk'];
 
@@ -23,7 +23,7 @@ function crewKind(config: BattleConfig, piece: Piece, i: number): { kind: string
         : config.id === 'bastille' ? { kind: i % 2 ? 'sansculotte-2' : 'colonial-worker', tint: i % 2 ? undefined : '#5b6d92' }
         // the odd man has thrown off his coat
         : i % 4 === 2 ? { kind: 'colonial-worker', tint: '#4b608c' } : { kind: 'gunner-blue', tint: ['#4b608c', '#44547c', '#52658f'][i % 3] };
-    return { kind: `gunner-${config.player.helmet ?? (config.era === 'ww2' ? 'm1' : 'brodie')}`, tint: clothOf(config, 'player') };
+    return { kind: handOf(config), tint: clothOf(config, 'player') };
 }
 
 interface Parts { still: THREE.BufferGeometry; moving: THREE.BufferGeometry; store?: THREE.BufferGeometry }

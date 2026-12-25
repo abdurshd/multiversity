@@ -1,5 +1,5 @@
 /* A hill below Kohak, outside Samarkand, spring 1405: here the eleven-year-old Ulugh Beg has a circle and a meridian laid out. In metres; the city lies to the south, at -z. */
-import { BoxGeometry, BufferAttribute, Color, CylinderGeometry, LatheGeometry, Path, Shape, ShapeGeometry, SphereGeometry, TorusGeometry, Vector2, type BufferGeometry } from 'three';
+import { BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, LatheGeometry, SphereGeometry, TorusGeometry, Vector2 } from 'three';
 import { join, piece, pipe, type Triple } from '../../battle/machines';
 import { mulberry32 } from '../parts';
 
@@ -11,18 +11,31 @@ export const RING = { x: 0, z: -7, r: 23 };
 export const depth = (z: number) => Math.max(0, Math.sqrt(Math.max(0, ARC.radius ** 2 - (z - ARC.south) ** 2)) - ARC.high);
 
 const paintAll = (g: BufferGeometry, fn: (x: number, y: number, z: number, c: Color) => void) => { const p = g.attributes.position, out = new Float32Array(p.count * 3), c = new Color(); for (let i = 0; i < p.count; i++) { fn(p.getX(i), p.getY(i), p.getZ(i), c); c.toArray(out, i * 3); } return g.setAttribute('color', new BufferAttribute(out, 3)); };
-const GRASS = new Color('#8f9a5a'), DRY = new Color('#b7a272'), EARTH = new Color('#a98a5e');
-/** The flat top, with a slot in it where the arc goes down. */
+const DRY = new Color('#b7a272'), EARTH = new Color('#a98a5e');
+/** Where feet, barrows and lime have worn the young grass off the top: along the cut, round the plumb line, the tent and the cauldron. 1 is bare earth. */
+const worn = (x: number, z: number) => {
+    const near = (cx: number, cz: number, r: number) => Math.max(0, 1 - Math.hypot(x - cx, z - cz) / r), side = Math.max(0, 1 - Math.max(0, Math.abs(x) - 1.3) / 3.4) * (z < 9 && z > -24 ? 1 : 0), track = Math.max(0, 1 - Math.abs(z + 11 + (x - 3) * .32) / 1.7) * (x > 0 ? 1 : 0), circle = Math.max(0, 1 - Math.abs(Math.hypot(x - RING.x, z - RING.z) - RING.r) / 1.5) * .7;
+    return Math.min(1, Math.max(side, near(0, 8.2, 5) * 1.6, near(11, 5, 6) * 1.5, near(-10.4, 5.2, 4.4) * 1.7, track, circle) * 1.35);
+};
+const LUSH = new Color('#6f8440'), FRESH = new Color('#8a9a4c');
+const ramble = (x: number, z: number) => .5 + .5 * Math.sin(x * .31 + Math.sin(z * .23) * 1.7) * Math.sin(z * .27 + Math.sin(x * .19) * 1.4);
+/** The flat top, with a slot in it where the arc goes down: spring grass, and earth where people work. */
 export function buildTop() {
-    const s = new Shape(); s.absarc(0, 0, 34, 0, Math.PI * 2, false); const w = ARC.wide / 2, hole = new Path([[-w, -ARC.north], [w, -ARC.north], [w, -ARC.south + 1.4], [-w, -ARC.south + 1.4]].map(([x, y]) => new Vector2(x, y))); s.holes.push(hole);
-    const g = new ShapeGeometry(s, 96).rotateX(-HALF), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 7, uv.getY(i) / 7);
-    return paintAll(g, (_x, _y, _z, c) => c.copy(EARTH).lerp(DRY, .55));
+    const w = ARC.wide / 2, south = ARC.south - 1.4, line = (stops: number[]) => { const out: number[] = []; for (let v = -34; v < 34.01; v += .85) out.push(v); return [...out, ...stops].sort((m, n) => m - n).filter((v, i, all) => !i || v - all[i - 1] > 1e-4); };
+    const xs = line([-w, w]), zs = line([south, ARC.north]), at: number[] = [], uv: number[] = [], index: number[] = [], wide = xs.length;
+    for (const z of zs) for (const x of xs) { const far = Math.hypot(x, z), k = far > 34 ? 34 / far : 1; at.push(x * k, 0, z * k); uv.push(x * k / 7, z * k / 7); }
+    for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < wide - 1; i++) {
+        const x = (xs[i] + xs[i + 1]) / 2, z = (zs[j] + zs[j + 1]) / 2; if (Math.abs(x) < w && z > south && z < ARC.north || Math.hypot(x, z) > 34.7) continue;
+        const a = j * wide + i, b = a + wide; index.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+    const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(at), 3)); g.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2)); g.setIndex(index); g.computeVertexNormals();
+    return paintAll(g, (x, _y, z, c) => c.copy(LUSH).lerp(FRESH, ramble(x, z)).lerp(EARTH, Math.min(1, Math.max(0, worn(x, z) * 1.25 - .12 - ramble(z, x) * .18))));
 }
 /** The slopes of the hill and the plain below it. */
 export function buildSlopes() {
     const g = new LatheGeometry([[34, 0], [38, -.5], [46, -2.6], [60, -7.4], [78, -12.6], [104, -16.2], [150, -17], [460, -17.4]].map(([r, y]) => new Vector2(r, y)), 84), uv = g.attributes.uv, p = g.attributes.position, r = mulberry32(3);
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), far = Math.hypot(x, z), a = Math.atan2(z, x); if (far > 40 && far < 140) p.setY(i, p.getY(i) + (Math.sin(a * 5) + Math.sin(a * 9 + 1)) * .7); uv.setXY(i, x / 7, z / 7); }
-    g.computeVertexNormals(); return paintAll(g, (_x, y, _z, c) => c.copy(DRY).lerp(GRASS, Math.min(1, .35 + r() * .3 + Math.max(0, -y) / 26)));
+    g.computeVertexNormals(); return paintAll(g, (_x, y, _z, c) => c.copy(FRESH).lerp(LUSH, Math.min(1, r() * .5 + Math.max(0, -y) / 30)).lerp(DRY, r() * .22));
 }
 /** The cut itself: walls of loess, steps beside the arc and, once finished, two bands of marble with a mark for every degree. `share` is how much of it has been dug. */
 export function buildCut(share: number, marble: boolean) {

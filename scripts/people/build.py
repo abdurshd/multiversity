@@ -1498,6 +1498,26 @@ class Person:
             t[rim] = t[y, x]
             self.tex[part, 'color'] = t
 
+    @staticmethod
+    def strands(paint, relief):
+        """Locks of hair, from top to bottom, for beards and fur: they darken the colour of the piece and give it a grain."""
+        rng = np.random.default_rng(11)
+        h, w = paint.shape[:2]
+        lines = sum(k * cv2.resize(rng.random((max(2, h // tall), max(2, w // wide)), np.float32), (w, h), interpolation=cv2.INTER_CUBIC) for k, wide, tall in ((.42, 5, 60), (.34, 11, 90), (.24, 24, 40)))
+        lines = (lines - lines.min()) / (lines.max() - lines.min())
+        paint[..., :3] = np.clip(255 * (.42 + .72 * lines[..., None]), 0, 255).astype(np.uint8)
+        low = cv2.resize(lines, relief.shape[1::-1], interpolation=cv2.INTER_AREA)
+        n = np.dstack([-np.gradient(low, axis=1) * 5, np.gradient(low, axis=0) * 5, np.ones_like(low)])
+        relief[:] = ((n / np.linalg.norm(n, axis=2, keepdims=True) * .5 + .5) * 255).astype(np.uint8)
+
+    def combed(self, p):
+        """Lays the locks round the head, folded back and forth inside their corner of the picture."""
+        v = np.array(p.v)
+        turn = np.arctan2(v[:, 0], self.body.skull_y - v[:, 1])
+        fold = lambda t: np.abs(np.mod(t, 2) - 1)
+        at = np.stack([.508 + .196 * fold(turn * 1.55 + .5), .012 + .47 * fold(v[:, 2] * 5.2 + .1 * np.sin(turn * 5))], 1)
+        return [at[list(f)] for f in p.f]
+
     def crowd(self, path, levels=(9000, 3000, 950)):
         """One mesh, one material, three levels of detail: for people drawn by the hundred.
         Colours of the clothes sit in the vertices, and the second UV says how far a figure's own tint may recolour them."""
@@ -1512,6 +1532,7 @@ class Person:
                 atlas[cy * half:(cy + 1) * half, cx * half:(cx + 1) * half, :t.shape[2]] = t
             if part != 'opacity' and (part, 'normal') in self.tex:
                 relief[cy * fine:(cy + 1) * fine, cx * fine:(cx + 1) * fine] = np.asarray(Image.fromarray(self.tex[part, 'normal']).resize((fine, fine), Image.LANCZOS))
+        self.strands(atlas[half:, half:half + 330], relief[fine:, fine:fine + 220])
         Image.fromarray(atlas).save(os.path.join(TMP, 'crowd.png'))
         Image.fromarray(relief).save(os.path.join(TMP, 'crowd_n.png'))
         verts, faces, uvs, tints, colors, weights, used = [], [], [], [], [], [], {}
@@ -1539,7 +1560,7 @@ class Person:
             weights += p.w
             faces += [[a + o for a in f] for f in p.f]
             n = sum(len(f) for f in p.f)
-            uvs += [np.full((len(f), 2), (.75, .25)) for f in p.f]
+            uvs += self.combed(p) if p.material in ('beard', 'fur', 'hair') else [np.full((len(f), 2), (.89, .25)) for f in p.f]
             colors += [(*lin(rgb(self.colour(p.material))), 1)] * n
             tints += [1.0 if p.material in s.get('dyed', ('cloth',)) else 0] * n
         local = np.array(verts) @ self.inv[:3, :3].T + self.inv[:3, 3]
@@ -2023,6 +2044,10 @@ def dress(p):
             p.yoke('linen', .022, .0, .011, lambda z: .002 + .8 * np.clip(neck - .004 - z, 0, 1), rise=.018, tips=.012)
             p.buttons('sash', [0], 6, top + .07, neck - .05, r=.0055)
         p.cover(cuff)
+        if s.get('tucked'):  # the ends and the fringe of the avatar's own scarf go under the dress
+            for i, f in enumerate(p.faces):
+                if p.part(i) != 'body' and p.co[list(f)][:, 2].mean() < neck - s['tucked']:
+                    p.drop[i] = True
         p.hide(('torso', 'arm', 'thigh', 'calf') if s.get('hem', .02) < .06 else ('torso', 'arm', 'thigh',))
         p.tuck(foot + s.get('hem', .02) + .1)
         if s.get('stand'):

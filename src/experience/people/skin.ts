@@ -366,7 +366,7 @@ export function crowdShine(shader: WebGLProgramParametersWithUniforms, cheek: Co
     lightPeople(shader, cheek);
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vVisage;\n#define CLOTH_DEPTH .021\n#define CLOTH_RIB .008\n${WEAVE}`)
         .replace('#include <color_fragment>', /* glsl */`#include <color_fragment>
-            float headPart = step( .5, vMapUv.x ) * step( vMapUv.y, .5 ), locks = step( vMapUv.x, .5 ) * step( .5, vMapUv.y );
+            float headPart = step( .5, vMapUv.x ) * step( vMapUv.y, .5 ), locks = step( vMapUv.x, .72 ) * step( .5, vMapUv.y );
             hairShare = max( locks, headPart * hairOf( diffuseColor.rgb, clamp( vVisage.y, 0., 1. ) * step( vVisage.w, .5 ) ) );
             fleshShare = headPart * ( 1. - hairShare );
             strandShift = clamp( dot( diffuseColor.rgb, vec3( 5. ) ) - .35, -.25, .25 ) * .5;

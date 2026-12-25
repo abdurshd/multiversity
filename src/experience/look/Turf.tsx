@@ -21,6 +21,8 @@ interface Growth {
     dry?: number;
     /** Flower heads, one in this many tufts. */
     flowers?: { one: number; colours: string[] };
+    /** Only where the soil itself is painted green, not on trodden earth. */
+    green?: boolean;
 }
 
 const POPPIES = ['#c43a2c', '#d1452f', '#4d68b8', '#efe9d6'], MEADOW = ['#efe9d6', '#e2c24a', '#c9b6d8'];
@@ -53,6 +55,7 @@ const GROWTH: Partial<Record<EnvironmentId, Growth>> = {
     'wolfsschanze-1944': { tall: .36, thick: .6, dry: .2 },
     anatolia: { tall: .46, thick: .42, dry: .9 },
     'great-wall': { tall: .4, thick: .3, dry: .95 },
+    'observatory-1405': { tall: .34, thick: .95, dry: .08, green: true, flowers: { one: 18, colours: ['#c43a2c', '#d1452f', '#e2c24a', '#efe9d6', '#d98a3a'] } },
 };
 
 // ─── The look from above ────────────────────────────────────────────────────
@@ -179,7 +182,7 @@ const GROW_HEAD = /* glsl */ `#include <common>
     #ifdef PETALS
         attribute vec3 petal;
     #endif
-    uniform vec3 turfMid; uniform float turfWide; uniform vec4 turfArea; uniform sampler2D turfMap; uniform vec3 turfGrowth;
+    uniform vec3 turfMid; uniform float turfWide; uniform vec4 turfArea; uniform sampler2D turfMap; uniform vec3 turfGrowth; uniform float turfGreen;
     ${GUST}
     ${TREAD}
     vec2 turfTurn(vec2 p) { float a = seed.w * 6.283, c = cos(a), s = sin(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }`;
@@ -192,7 +195,7 @@ const GROW = /* glsl */ `
         vec4 soil = textureLod(turfMap, vec2(seen.x, 1. - seen.y), 0.);
         float patchy = sin(spot.x * .21 + sin(spot.y * .13) * 2.) * sin(spot.y * .19 + sin(spot.x * .11) * 2.);
         float off = distance(spot, cameraPosition.xz) / (turfWide * .5);
-        float grown = step(.003, soil.r + soil.g + soil.b) * step(min(soil.r, soil.b), .45) * step(seed.z, turfGrowth.y * (.8 + patchy * .35)) * (1. - smoothstep(.75, 1.35, off));
+        float grown = step(.003, soil.r + soil.g + soil.b) * step(min(soil.r, soil.b), .45) * step(seed.z, turfGrowth.y * (.8 + patchy * .35) * mix(1., smoothstep(-.04, .03, soil.g - soil.r), turfGreen)) * (1. - smoothstep(.75, 1.35, off));
         if (seen.x < 0. || seen.y < 0. || seen.x > 1. || seen.y > 1.) grown = 0.;
         float size = turfGrowth.x * (.6 + fract(seed.z * 37.) * .7 + patchy * .22) * grown;
         vec2 round = turfTurn(position.xz) * 1.25 * size;
@@ -227,7 +230,7 @@ function Grown({ growth }: { growth: Growth }) {
         const target = new WebGLRenderTarget(ultra ? 2048 : 1400, ultra ? 2048 : 1400, { type: HalfFloatType, minFilter: NearestFilter, magFilter: NearestFilter });
         const uniforms = {
             turfMid: { value: new Vector3() }, turfWide: { value: wide }, turfArea: { value: new Vector4(-REACH / 2, -REACH / 2, REACH, REACH) }, turfMap: { value: target.texture },
-            turfGrowth: { value: new Vector3(growth.tall, growth.thick, growth.dry ?? 0) }, wind, breeze, ...tread,
+            turfGrowth: { value: new Vector3(growth.tall, growth.thick, growth.dry ?? 0) }, turfGreen: { value: growth.green ? 1 : 0 }, wind, breeze, ...tread,
         };
         const material = (petals: boolean) => {
             const blades: MeshStandardMaterial & { defines?: Record<string, string> } = new MeshStandardMaterial({ vertexColors: true, roughness: petals ? .8 : .95, side: DoubleSide });

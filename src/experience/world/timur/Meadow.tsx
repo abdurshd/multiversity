@@ -33,8 +33,8 @@ const poplars = (() => {
 function people(): Member[] {
     const out: Member[] = [], silk = ['#7c3a34', '#355a66', '#8d7446', '#46506e', '#5e4a60'];
     // emirs on the left, the envoys of the khans on the right, in the felt and fur of the steppe
-    [[-5.5, -1.7], [-5.9, -.4], [-5.6, 1], [-6.6, .3]].forEach(([x, z], i) => out.push({ kind: ['timurid-elder', 'timurid-man'][i % 2], position: [x, 0, z], facing: 1.4 - i * .1, clip: (['listen', 'nod', 'think', 'wait'] as const)[i], phase: i * 2.3, tint: silk[i] }));
-    [[5.5, -2], [5.9, -.8], [6.6, -1.6]].forEach(([x, z], i) => out.push({ kind: 'timurid-man', position: [x, 0, z], facing: -1.3 + i * .1, clip: (['argue', 'listen', 'wait'] as const)[i], phase: i * 1.9 + 1, tint: ['#6b5a44', '#8a6f4c', '#58503f'][i] }));
+    [[-5.5, -1.7], [-5.9, -.4], [-5.6, 1], [-6.6, .3]].forEach(([x, z], i) => out.push({ kind: ['timurid-elder', 'timurid-man'][i % 2], position: [x, 0, z], facing: 1.4 - i * .1, clip: (['heels', 'nod', 'heels', 'wait'] as const)[i], phase: i * 2.3, tint: silk[i] }));
+    [[5.5, -2], [5.9, -.8], [6.6, -1.6]].forEach(([x, z], i) => out.push({ kind: 'timurid-man', position: [x, 0, z], facing: -1.3 + i * .1, clip: (['heels', 'argue', 'listen'] as const)[i], phase: i * 1.9 + 1, tint: ['#6b5a44', '#8a6f4c', '#58503f'][i] }));
     for (const [x, z] of [[-5.9, -3.2], [5.9, -3.2], [-3.1, -8.4], [3.1, -8.4]]) out.push({ kind: 'timurid-spear', position: [x, 0, z], facing: x < 0 ? .25 : -.25, clip: 'wait', phase: x + z });
     // the camp goes on with its day
     [[9.6, -13, 2.6, 'talk'], [10.7, -13.5, -1.2, 'listen'], [-10.6, -15, .5, 'talk2'], [-9.4, -14.4, -2.2, 'nod'], [-15, -16, 1, 'crouch'], [17.6, -9.3, -2.6, 'wait'], [21, -15, .4, 'look'], [-20, -21, 2, 'talk'], [-19, -20, -1.4, 'listen'], [6.6, -19, .2, 'look'], [15, -22, -2, 'talk2'], [14, -22.7, .9, 'listen']]

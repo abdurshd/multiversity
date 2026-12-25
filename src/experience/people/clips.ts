@@ -8,7 +8,7 @@ export type ClipName =
     | 'aim' | 'fire' | 'reload' | 'march' | 'charge' | 'thrust' | 'slash' | 'draw'
     | 'ride' | 'ride-charge' | 'fall' | 'fall2' | 'kneel'
     /** On the battlefield and on the road after it: packed by scripts/people/field_clips.py. */
-    | 'prone' | 'prone-fire' | 'blast' | 'carry' | 'trudge' | 'captive' | 'rest' | 'lie'
+    | 'prone' | 'prone-fire' | 'blast' | 'carry' | 'trudge' | 'captive' | 'rest' | 'lie' | 'heels' | 'cross'
     /** Habits of people who stand about or walk along: see habits.ts. The last one is a dog's. */
     | 'warm' | 'smoke' | 'read' | 'folded' | 'nape' | 'phone' | 'errand' | 'chat' | 'sniff'
     /** Horses only. */
@@ -65,9 +65,27 @@ export function loadMotions(set: MotionSet) {
     let motions = cache.get(set);
     if (!motions) {
         const read = (file: string) => new FileLoader().setResponseType('arraybuffer').loadAsync(`/people/${file}.clips`).then(data => unpack(data as ArrayBuffer));
-        motions = set === 'male' ? Promise.all([read('male'), read('field')]).then(([a, b]) => ({ ...a, ...b })) : read(set);
+        motions = set === 'male' || set === 'female' ? Promise.all([read(set), read('field')]).then(([a, b]) => ({ ...b, ...a })) : read(set);
         cache.set(set, motions);
         motions.catch(() => cache.delete(set));
     }
     return motions;
+}
+
+const HIP = .895, small = new WeakMap<Motions, Map<number, Motions>>();
+
+/** The same motions for a child: the hips ride lower and the stride is shorter. `hip` is the height of the hips in metres. */
+export function fitMotions(motions: Motions, hip: number) {
+    const share = Math.round(hip / HIP * 50) / 50;
+    if (share > .94) return motions;
+    const sizes = small.get(motions) ?? small.set(motions, new Map()).get(motions)!, known = sizes.get(share);
+    if (known) return known;
+    const out: Motions = {};
+    for (const [name, motion] of Object.entries(motions) as [ClipName, Motion][]) {
+        const [root, ...limbs] = motion.clip.tracks, lower = root.clone();
+        for (let i = 0; i < lower.values.length; i++) lower.values[i] *= share;
+        out[name] = { ...motion, speed: motion.speed * share, clip: new AnimationClip(name, motion.clip.duration, [lower, ...limbs]) };
+    }
+    sizes.set(share, out);
+    return out;
 }

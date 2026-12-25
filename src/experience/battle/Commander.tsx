@@ -17,6 +17,7 @@ import { companies, isModernEra, TENDED, useBattleHud, usesFirearms, type Battle
 import { Colours, type Stand } from './Colours';
 import { captain, commanderOf, shut, standTo, towardsFoe } from './leadership';
 import { FIELD_METRE } from './scale';
+import { clothOf, handOf } from './uniform';
 
 const KEYS: Record<string, [number, number]> = {
     w: [0, 1], arrowup: [0, 1], s: [0, -1], arrowdown: [0, -1],
@@ -35,7 +36,7 @@ const led = () => undefined;
 function bearerOf(sim: BattleState, mounted: boolean): string {
     const { id } = sim.config;
     if (mounted) return isModernEra(sim.config) ? 'officer-1914' : !usesFirearms(sim.config) ? 'timurid-rider' : id === 'antietam' || id === 'gettysburg' ? 'civilwar-rider' : 'hussar';
-    return id === 'mars' ? 'spacesuit' : isModernEra(sim.config) ? 'general' : 'guard-1793';
+    return id === 'mars' ? 'spacesuit' : isModernEra(sim.config) ? handOf(sim.config) : 'guard-1793';
 }
 
 /** The colours that ride with the commander, so that he is found at a glance. */
@@ -44,7 +45,7 @@ function Standard({ sim, color, elevation }: { sim: BattleState; color: string; 
     const man = useRef<Live[] | null>(null), beast = useRef<Live[] | null>(null);
     const stand = useMemo<Stand>(() => ({ x: 0, y: -60, z: 0, heading: 0, lean: 0, hidden: true }), []);
     const own = useRef({ x: 0, z: 0, heading: 0, pace: 0, set: false });
-    const rider = useMemo<Member[]>(() => [{ kind: bearerOf(sim, mounted), position: [0, -60, 0], clip: mounted ? 'ride' : 'breathe', tint: sim.config.id === 'mars' ? undefined : sim.config.player.color }], [sim, mounted]);
+    const rider = useMemo<Member[]>(() => [{ kind: bearerOf(sim, mounted), position: [0, -60, 0], clip: mounted ? 'ride' : 'breathe', tint: sim.config.id === 'mars' ? undefined : !mounted && isModernEra(sim.config) ? clothOf(sim.config, 'player') : sim.config.player.color }], [sim, mounted]);
     const horse = useMemo<Member[]>(() => mounted ? [{ kind: 'horse', position: [0, -60, 0], clip: 'idle' }] : [], [mounted]);
     useFrame(({ clock }, delta) => {
         const him = man.current?.[0], s = own.current;

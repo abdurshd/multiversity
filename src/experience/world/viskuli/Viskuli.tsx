@@ -4,6 +4,7 @@ import { AdditiveBlending } from 'three';
 import { SNOWED } from '../../look/foliage';
 import { Mood } from '../../look/Mood';
 import { Wood, type Planted } from '../../look/Wood';
+import { Notable } from '../../people/Figures';
 import { Crowd, type Member } from '../../people/Crowd';
 import type { Vec3 } from '../../types';
 import { Building } from '../Building';
@@ -37,7 +38,6 @@ const DRIVERS = gather([{ at: [-8.4, 21.6], count: 4, wide: 2.6, deep: 2, facing
 /** Those who listen by the light of a car's lamp. */
 const READING: [number, number] = [0, 16.8];
 const LISTENERS = gather([{ at: [READING[0] - 3.3, READING[1] + 1.2], count: 9, wide: 3.4, deep: 5, facing: HALF, clip: 'listen' }, { at: [READING[0] + 3.4, READING[1] + 1.4], count: 9, wide: 3.4, deep: 5, facing: -HALF, clip: 'listen' }], 77, WINTER, COATS, [[READING[0], READING[1], 1.6]]);
-const READER: Member[] = [{ kind: 'modern-man-7', position: [READING[0], .02, READING[1] - 1.4], facing: 0, clip: 'read', tint: '#4f6b7c' }];
 /** The typist, who has been fetched from the village, on her way to the door. */
 const TYPIST: Member[] = [{ kind: 'winter-woman', position: [1.1, .02, 14.4], facing: Math.PI, clip: 'walk', tint: '#6a4450' }, { kind: 'winter-man', position: [2, .02, 15.2], facing: Math.PI, clip: 'walk', phase: .4, tint: '#3d4654' }];
 const SMOKES: Vec3[] = [[-6, 11.8, -1], [5, 11.6, -1.4]].map(([x, y, z]) => [x * M, y * M, z * M]);
@@ -62,7 +62,7 @@ export function Viskuli() {
             <Model build={courier} position={ARRIVING} rotation={[0, reading ? Math.PI + .1 : Math.PI - .35, 0]} roughness={.3} metalness={.3} />
             {reading && <pointLight position={[READING[0] + .8, 1.1, READING[1] + .6]} color="#ffe0a8" intensity={46} distance={16} decay={1.8} />}
             <Crowd metre={SIZE} members={GUARDS} />
-            {reading ? <><Crowd metre={SIZE} members={LISTENERS} /><Crowd metre={SIZE} members={READER} /></> : <><Crowd metre={SIZE} members={DRIVERS} /><Crowd metre={SIZE} members={TYPIST} /></>}
+            {reading ? <><Crowd metre={SIZE} members={LISTENERS} /><Notable model="witness-union-square-1991" at={[READING[0], .02, READING[1] - 1.4]} facing={0} metre={SIZE} clip="read" /></> : <><Crowd metre={SIZE} members={DRIVERS} /><Crowd metre={SIZE} members={TYPIST} /></>}
             <group scale={1 / M}><ChimneySmoke sources={SMOKES} /><Breath from={BREATHS} /></group>
         </group>
     </>;

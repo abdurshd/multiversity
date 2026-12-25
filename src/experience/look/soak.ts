@@ -135,6 +135,15 @@ const LAID = /* glsl */ `
             // little snow lies in drifts and blown patches, much of it everywhere
             float drifts = smoothstep( 0., .34, skyNoise( onGround * .31 ) * .6 + skyNoise( onGround * 1.1 + 4. ) * .4 - .72 + skySoak.y * 1.15 );
             float lies = smoothstep( .5, .82, soakUp.y + crumb * .5 + ( skySoak.y - .6 ) * .3 ) * open * min( 1., skySoak.y * 1.5 ) * bare * mix( .22, 1., drifts );
+            #ifdef CLOTH_DEPTH
+                // whoever walks shakes it off his belt and his skirts: it stays on hats and shoulders
+                lies *= smoothstep( 1.08, 1.2, vCloth.y );
+            #endif
+            #ifdef SOAK_LEAF
+                // on needles and leaves it lies in clumps, more of it on the crown than below
+                vec2 clump = vec2( onGround.x + onGround.y, soakAt.y / metre * 1.7 );
+                lies = smoothstep( .46, .7, soakUp.y * .34 + skyNoise( clump * 1.9 ) * .5 + skyNoise( clump * 5.7 + 2. ) * .3 ) * min( 1., skySoak.y * 1.5 ) * .8;
+            #endif
             diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .8, .85, .92 ), lies * .92 );
             roughnessFactor = mix( roughnessFactor, .88, lies );
             metalnessFactor *= 1. - lies;

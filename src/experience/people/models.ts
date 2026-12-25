@@ -10,11 +10,11 @@ import { crowdFace } from './face';
 import { bodyShine, cells, clothShine, growHair, hairShine, headShine, layOn, loneShine, markFace, relief, seeded } from './skin';
 import { frizz, softEdge, whiskers } from './strands';
 import { withHabits } from './habits';
-import { loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
+import { fitMotions, loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
 
 /** Women's models move with the female clips. Everything else uses the male set, which also has the drill. */
 const WOMEN = new Set(['suni', 'linmei-coat-mask', 'chen-mask', 'wu-mask', 'c-wuhan-woman-mask', 'c-wuhan-woman-2-mask', 'c-modern-woman-2-mask', 'c-modern-woman-5-mask', 'marie-antoinette', 'josephine', 'c-court-lady', 'linmei', 'chen', 'rossi', 'anna', 'anna-gown', 'whitman', 'maya', 'maya-coat', 'rosa', 'rosa-coat', 'ada', 'steward', 'tanaka', 'aura', 'envoy', 'captain', 'isaac-family', 'local-covid-hospital', 'witness-london-1940', 'witness-southwick-1944', 'witness-reykjavik-1986', 'sophie', 'sophie-winter', 'rathbone', 'trubetskaya',
-    'c-timurid-woman', 'c-timurid-woman-b', 'c-hanbok-woman-b', 'c-colonial-woman', 'c-victorian-woman', 'c-coat-woman', 'c-headscarf-woman', 'c-hanbok-woman', 'c-suit-woman', 'c-nurse', 'c-doctor-woman', 'ngozi', 'c-wuhan-nurse', 'c-wuhan-doctor-woman', 'c-wuhan-woman', 'c-wuhan-woman-2', 'c-korea-woman', 'c-lagos-woman', 'c-lagos-woman-2', 'c-future-woman', 'ife', 'ines', 'linmei-coat', 'wu', 'c-lagos-girl',
+    'c-timurid-woman', 'c-timurid-woman-b', 'c-pontic-woman', 'c-pontic-woman-b', 'c-hanbok-woman-b', 'c-colonial-woman', 'c-victorian-woman', 'c-coat-woman', 'c-headscarf-woman', 'c-hanbok-woman', 'c-suit-woman', 'c-nurse', 'c-doctor-woman', 'ngozi', 'c-wuhan-nurse', 'c-wuhan-doctor-woman', 'c-wuhan-woman', 'c-wuhan-woman-2', 'c-korea-woman', 'c-lagos-woman', 'c-lagos-woman-2', 'c-future-woman', 'ife', 'ines', 'linmei-coat', 'wu', 'c-lagos-girl',
     'c-modern-woman-1', 'c-modern-woman-2', 'c-modern-woman-3', 'c-modern-woman-4', 'c-modern-woman-5', 'c-modern-woman-6', 'c-modern-woman-7', 'c-modern-girl', 'c-girl',
     'c-colonial-woman-2', 'c-colonial-woman-3', 'c-colonial-free-woman', 'c-victorian-woman-2', 'c-victorian-woman-3', 'c-tailored-woman', 'c-skirt-woman', 'c-cloche-woman', 'c-blouse-woman', 'c-winter-woman', 'c-soviet-signals', 'c-seoul-woman', 'c-seoul-woman-2', 'c-seoul-mother', 'c-nurse-b', 'c-coat-woman-b', 'c-utility-woman', 'c-scarf-woman', 'c-dress-woman']);
 
@@ -178,8 +178,11 @@ export function loadFigure(model: string) {
                 node.frustumCulled = false;
                 for (const material of Array.isArray(node.material) ? node.material : [node.material]) finish(material as MeshStandardMaterial);
             });
+            // the children's skeletons are numbered on
+            const hips = gltf.scene.getObjectByName('Bip01') ?? gltf.scene.getObjectByName('Bip02'), beast = isBeast(model);
+            if (hips) hips.name = 'Bip01';
             enliven(gltf.scene, model);
-            const value = { model, scene: gltf.scene, motions: withHabits(motions, gltf.scene, isBeast(model)) };
+            const value = { model, scene: gltf.scene, motions: withHabits(hips && !beast ? fitMotions(motions, hips.position.y) : motions, gltf.scene, beast) };
             ready.set(model, value);
             return value;
         });

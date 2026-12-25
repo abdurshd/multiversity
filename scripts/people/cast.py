@@ -295,7 +295,7 @@ HEROES = {
 CROWD = {
     'timurid-man': dict(avatar='Male_Adult_15', garment='robe', hat='turban', materials=dict(cloth='#e8e2d6', trim='#b98d45', sash='#7a5a33', hat='#ece4d2', hat2='#7d2a2a')),
     'timurid-elder': dict(avatar='Male_Adult_05', tone='#a8734d', garment='open-robe', hat='skullcap', beard=dict(color='#9a9184', style='full', length=.05), materials=dict(cloth='#e8e2d6', cloth2='#cdbb93', trim='#b98d45', sash='#6d2a28', hat='#3a4a5c', hat2='#c9a14a')),
-    'timurid-woman': dict(avatar='Female_Adult_06', stockings='#4a3526', shoes='#6a4630', garment='dress', flare=.12, neck='none', materials=dict(cloth='#e8e2d6', sash='#a9813f', trim='#b98d45', hat='#e6dcc6', linen='#efe6d2')),
+    'timurid-woman': dict(avatar='Female_Adult_06', stockings='#4a3526', shoes='#6a4630', garment='dress', flare=.12, neck='none', tucked=.1, materials=dict(cloth='#e8e2d6', sash='#a9813f', trim='#b98d45', hat='#e6dcc6', linen='#efe6d2')),
     'timurid-spear': dict(avatar='Male_Adult_15', garment='robe', hem=.3, hat='timurid-helm', held=['spear'], boots='#33241a', materials=dict(cloth='#e8e2d6', trim='#6c7178', sash='#5a4430')),
     'timurid-archer': dict(avatar='Male_Adult_10', bald=True, garment='robe', hem=.3, hat='fur-crown', held=['bow'], beard=dict(color='#241b15', style='goatee', length=.012), boots='#33241a', materials=dict(cloth='#e8e2d6', trim='#8a6a3a', sash='#5a4430', hat='#7d2a2a', fur='#4a382a')),
     'timurid-rider': dict(avatar='Male_Adult_15', garment='robe', hem=.3, hat='timurid-helm', held=['saber'], boots='#33241a', materials=dict(cloth='#e8e2d6', trim='#6c7178', sash='#5a4430')),
@@ -398,8 +398,8 @@ CROWD.update({
     'muzhik': dict(avatar='Male_Adult_02', garment='robe', hem=.14, hat='papakha', boots='#8a8172', beard=dict(color='#4a3626', style='full', length=.05), dyed=('cloth',), materials=dict(cloth='#d8d2c6', trim='#6b5a48', sash='#8a3a30', hat='#4a3a2d', fur='#4a3a2d')),
     'muzhik-2': dict(avatar='Male_Adult_05', garment='robe', hem=.2, hat='skullcap', boots='#7d7364', age=.55, beard=dict(color='#9a9184', style='full', length=.08), dyed=('cloth',), materials=dict(cloth='#d8d2c6', trim='#5b4c3e', sash='#4f6a72', hat='#5d4b3b', hat2='#4a3a2d')),
     'yamshchik': dict(avatar='Male_Adult_06', garment='robe', hem=.1, hat='papakha', boots='#2a211b', beard=dict(color='#6d4a2c', style='full', length=.035), dyed=('cloth',), materials=dict(cloth='#d8d2c6', trim='#c79a4a', sash='#c0392b', hat='#2c2520', fur='#2c2520')),
-    'winter-man': dict(avatar='Male_Adult_14', garment='greatcoat', shell=True, vest=.06, belt=False, hat='papakha', boots='#1f1b18', dye={'torso': '#6d5a4e', 'thigh+calf': '#34363a'}, materials=dict(cloth='#d8d2c6', fur='#3b2f27')),
-    'winter-man-2': dict(avatar='Male_Adult_06', garment='labcoat', shell=True, vest=.06, belt=True, hat='papakha', boots='#1f1b18', dye={'torso': '#7a6a5a', 'thigh+calf': '#3b4049'}, materials=dict(cloth='#d8d2c6', fur='#6d6a66')),
+    'winter-man': dict(avatar='Male_Adult_14', garment='greatcoat', shell=True, vest=.06, belt=False, hat='ushanka', boots='#1f1b18', dye={'torso': '#6d5a4e', 'thigh+calf': '#34363a'}, materials=dict(cloth='#d8d2c6', fur='#3b2f27')),
+    'winter-man-2': dict(avatar='Male_Adult_06', garment='labcoat', shell=True, vest=.06, belt=True, hat='ushanka', boots='#1f1b18', dye={'torso': '#7a6a5a', 'thigh+calf': '#3b4049'}, materials=dict(cloth='#d8d2c6', fur='#6d6a66')),
     'winter-woman': dict(avatar='Female_Adult_02', boots='#2a201a', garment='greatcoat', shell=True, belt=True, bald=True, buttons=[-.045, .045], rows=4, hat='shawl', age=.3, materials=dict(cloth='#d8d2c6', hat='#8a7460', leather='#3a2f2a', gold='#2f2823')),
     # undyed, so that the scene's colour is the one that shows
     'modern-man-7': dict(avatar='Male_Adult_06', dye={'torso+arm': ('#d2cdc4', dict(contrast=.45))}, tint=.8), 'modern-man-8': dict(avatar='Male_Adult_10', tone='#d8a274', dye={'torso+arm': ('#d2cec8', dict(contrast=.55))}, tint=.8),
@@ -496,6 +496,15 @@ CROWD.update({
     'janissary': dict(avatar='Male_Adult_15', garment='robe', hem=.24, hat='bork', held=['spear'], beard=dict(color='#231b16', style='moustache'), boots='#8a2f26', materials=dict(cloth='#e8e2d6', trim='#c9a14a', sash='#a5302a', hat='#efe9dc')),
     'janissary-archer': dict(avatar='Male_Adult_07', bald=True, garment='robe', hem=.24, hat='bork', held=['bow'], beard=dict(color='#2a2019', style='moustache'), boots='#8a2f26', materials=dict(cloth='#e8e2d6', trim='#c9a14a', sash='#27434a', hat='#efe9dc')),
     'sipahi': dict(avatar='Male_Adult_15', garment='robe', hem=.3, hat='turban', held=['saber'], beard=dict(color='#231b16', style='full', length=.018), boots='#8a2f26', materials=dict(cloth='#e8e2d6', trim='#c9a14a', sash='#3f5a52', hat='#efe9dc', hat2='#a5302a')),
+})
+# The harbour of Trebizond in 1405: Greeks of the Pontic coast, and the Genoese who lend them ships.
+CROWD.update({
+    'pontic-man': dict(avatar='Male_Adult_07', bald=True, garment='robe', front='placket', stand=True, hem=.1, flare=.07, sleeve=.02, hat='felt-cap', boots='#3a271b', beard=dict(color='#2a1f18', style='full', length=.03), materials=dict(cloth='#e8e2d6', trim='#8a6a3c', sash='#5a2b26', hat='#4a3a2e', hat2='#a08a68')),
+    'pontic-man-b': dict(avatar='Male_Adult_05', garment='robe', front='placket', stand=True, hem=.1, flare=.07, sleeve=.02, hat='felt-cap', boots='#3a271b', beard=dict(color='#a39a8e', style='full', length=.045), materials=dict(cloth='#e8e2d6', trim='#a9813f', sash='#3f4f5a', hat='#7a2f2b', hat2='#d8c7a2')),
+    'pontic-woman': dict(avatar='Female_Adult_09', bald=True, garment='dress', apron=True, hat='shawl', flare=.13, shoes='#4a3021', stockings='#d9d2c2', materials=dict(cloth='#e8e2d6', cloth2='#efe9dc', sash='#a8453f', trim='#a8453f', hat='#efe9dc', linen='#f2ecdf')),
+    'pontic-woman-b': dict(avatar='Female_Adult_14', bald=True, garment='dress', apron=True, hat='shawl', flare=.13, shoes='#4a3021', stockings='#d9d2c2', materials=dict(cloth='#e8e2d6', cloth2='#e2d6bd', sash='#3f5f6a', trim='#3f5f6a', hat='#b9803f', linen='#f2ecdf')),
+    'genoese': dict(avatar='Male_Adult_13', garment='robe', front='placket', stand=True, hem=.4, flare=.045, folds=13, sleeve=.012, hat='felt-cap', stockings='#4a2b2e', shoes='#2b1d15', dye={'thigh': '#4a2b2e'}, beard=dict(color='#5a3c28', style='stubble'), materials=dict(cloth='#e8e2d6', trim='#d8c9a4', sash='#3a271b', hat='#9c2f2a', hat2='#8a2825')),
+    'genoese-b': dict(avatar='Male_Adult_14', garment='robe', front='placket', stand=True, hem=.16, flare=.09, sleeve=.05, hat='turban', stockings='#2f2a33', shoes='#2b1d15', dye={'thigh': '#2f2a33'}, beard=dict(color='#4a3424', style='goatee', length=.012), materials=dict(cloth='#e8e2d6', trim='#4a3626', sash='#2b1d15', hat='#8a2a2c', hat2='#a5423a')),
 })
 # A third and a second one more, from faces that nobody wore yet.
 OLD = lambda color='#c9c4ba', k=.8: dict(grey=color, age=k)
