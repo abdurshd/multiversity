@@ -382,6 +382,12 @@ export const lincolnEraScript: ExperienceScript = {
     memories: [
         { when: 'told-mary', text: 'Mary Lincoln kept the telegram from Pennsylvania in a drawer for the rest of her life. The lamp stayed behind in Springfield.' },
         { when: 'carried-the-wounded', text: 'A farmer in Maine named his second son after a stranger. All he knew of the man was that he had held one end of a stretcher at Gettysburg.' },
+        { when: 'drew-the-curtain', text: 'Kate Warne never told anyone who had been in berth number three. In her notes there is only one line about that night: "Somebody kind drew the curtain."' },
+        { when: 'seated-the-boy', text: 'The boy from the noon train was ninety-one when a reporter found him. He could still show how the President had winked.' },
+        { when: 'told-the-plot', text: 'The barber of Baltimore was never put on trial. He wrote an angry letter to the newspapers every February until he died.' },
+        { when: 'let-them-laugh', text: 'The Scottish cap that Lincoln never wore is still in every book of cartoons. The felt hat was lost.' },
+        { when: 'spoke-in-baltimore', text: 'Nobody in Baltimore could agree afterwards on what he had said from the train. Everybody remembered that he had taken off his hat.' },
+        { when: 'drove-through-baltimore', text: 'Mary Lincoln mended the torn sleeve herself. The coat is in a museum, and the thread does not match.' },
     ],
     beats: {
         // ── ACT I: Springfield, election night 1860 ───────────────────────
@@ -492,7 +498,7 @@ export const lincolnEraScript: ExperienceScript = {
                     description: '"Hold firm, as with a chain of steel." You will not break the promise you were elected on, whatever the South does.',
                     effects: { strength: 10, freedom: 6 },
                     flags: ['hold-firm'],
-                    next: 'inauguration',
+                    next: 'baltimore-intro',
                 },
                 {
                     id: 'buyout-plan',
@@ -501,8 +507,251 @@ export const lincolnEraScript: ExperienceScript = {
                     description: 'Propose that the federal government pay owners to free the enslaved, as Britain did in 1833. Expensive, but cheaper than a war.',
                     effects: { diplomacy: 12, chaos: -6 },
                     flags: ['buyout'],
-                    next: 'buyout-choice',
+                    next: 'baltimore-intro',
                 },
+            ],
+        },
+
+        // ── ACT I½: by night through Baltimore, February 1861 ───────────────
+        'baltimore-intro': {
+            kind: 'cinematic',
+            id: 'baltimore-intro',
+            place: { title: 'The Night Train', subtitle: 'Philadelphia · 22 February 1861' },
+            environment: 'night-train-1861',
+            next: 'baltimore-choice',
+            shots: [
+                { path: [[-7.4, 7.6, 15], [-3.4, 4.6, 11.4]], lookPath: [[3, 3, -14], [1, 2.6, -8]], duration: 8, fov: 52 },
+                { path: [[3.2, 2.9, 6.6], [2.5, 2.8, 5.6]], lookPath: [[-.4, 2.5, .6]], duration: 7, fov: 40 },
+                { path: [[-3.9, 2.8, 4.6], [-3.3, 2.8, 4]], lookPath: [[1.2, 2.5, .2]], duration: 6, fov: 38 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'For eleven days Lincoln travels to Washington by train, and a crowd waits in every town. One city on the way has not sent a greeting: Baltimore.', hold: 4 },
+                { speaker: 'Allan Pinkerton', text: 'You must change stations there, sir, a mile through the streets. My people have sat in the barbers’ shops and heard it planned: a fight to draw off the police, and then the knives.', hold: 4 },
+                { speaker: 'Kate Warne', text: 'I have taken the last berths in tonight’s sleeping car, for my brother, who is ill. You would have to be the brother.', hold: 3.4 },
+            ],
+        },
+
+        'baltimore-choice': {
+            kind: 'choice',
+            id: 'baltimore-choice',
+            environment: 'night-train-1861',
+            title: 'Philadelphia · Eleven at Night',
+            prompt: 'The night train leaves in a few minutes. Your family and the newspapers expect to pass through Baltimore with you tomorrow at noon. How will you travel?',
+            camera: { position: [2.9, 3.1, 7], target: [-.7, 2.5, .4] },
+            options: [
+                {
+                    id: 'night-train', historical: true,
+                    label: 'Take the Night Train in Secret',
+                    icon: '🌙',
+                    description: 'A soft felt hat, a shawl over the shoulders and another man’s ticket. Only five people know.',
+                    effects: { diplomacy: 4, chaos: -4 },
+                    flags: ['baltimore-secret'],
+                    next: 'night-car',
+                },
+                {
+                    id: 'noon-train',
+                    label: 'Go at Noon, as Announced',
+                    icon: '☀️',
+                    description: '"What would the nation think of its President stealing into the capital like a thief in the night?"',
+                    effects: { strength: 6, chaos: 6 },
+                    flags: ['baltimore-open'],
+                    next: 'day-car',
+                },
+            ],
+        },
+
+        'night-car': {
+            kind: 'explore',
+            id: 'night-car',
+            place: { title: 'The Sleeping Car', subtitle: 'Night of 22 February 1861' },
+            environment: 'sleeping-car-1861',
+            prompt: 'The car is full of sleepers, and none of them may learn who is on board. Walk quietly to the front.',
+            camera: { position: [0, 3.3, 5.4], target: [0, 1.9, -6] },
+            deeds: [
+                {
+                    id: 'curtain', at: [-.55, 0, -5], verb: 'Draw the curtain',
+                    flag: 'drew-the-curtain', name: 'Kate Warne',
+                    reply: 'Thank you. Somebody two berths down has stopped snoring, and I should like to know why.',
+                },
+            ],
+            murmurs: [
+                { id: 'porter', kind: 'victorian-free', at: [-.1, 0, 5.3], facing: 3.1, clip: 'wait', tint: '#3a4152', line: 'That lady’s brother is mighty tall for a sick man. I did not see him, and I will go on not seeing him.' },
+            ],
+            hotspots: [
+                {
+                    id: 'berth',
+                    position: [1.5, 2.8, 1.3],
+                    closeUp: { path: [[-.55, 2.4, 3.1]], lookPath: [[1.5, 1.5, 1.1]], duration: 2 },
+                    label: 'The Sick Brother',
+                    icon: '🎩',
+                    title: 'Too Long for the Bed',
+                    description: 'The berth is made for a man of ordinary size, and Lincoln has to fold his legs. He tells a joke in a low voice through the curtain. Tomorrow the newspapers will invent a Scottish cap and a long cloak for him. He is wearing a felt hat a friend gave him in New York.',
+                },
+                {
+                    id: 'widow',
+                    position: [-1.4, 2.8, -5.1],
+                    closeUp: { path: [[.5, 2.5, -3.1]], lookPath: [[-1.5, 1.6, -5.2]], duration: 2 },
+                    label: 'Kate Warne',
+                    icon: '🕯',
+                    title: 'The First Woman Detective',
+                    description: 'In 1856 she answered Pinkerton’s advertisement for detectives. He thought she wanted to be a secretary. In Baltimore she wore a black and white cockade, called herself a Southern lady and listened to the wives. She does not sleep tonight.',
+                },
+                {
+                    id: 'lamon',
+                    position: [0, 3.1, -11.2],
+                    closeUp: { path: [[.1, 2.8, -8.7]], lookPath: [[0, 2, -11.6]], duration: 2 },
+                    label: 'Ward Hill Lamon',
+                    icon: '🔫',
+                    title: 'A Friend with Everything in His Pockets',
+                    description: 'Lincoln’s old law partner is the only guard he would accept. Under the coat are two pistols, two smaller pistols and two large knives. He offered Lincoln a set as well. Lincoln refused. He did not want to arrive in Washington armed.',
+                },
+                {
+                    id: 'ahead',
+                    position: [.2, 3.6, -7.3],
+                    closeUp: { path: [[.2, 2.8, -4.9]], lookPath: [[.1, 2.3, -7.6]], duration: 2 },
+                    label: 'Allan Pinkerton',
+                    icon: '🚪',
+                    title: '"All’s Well"',
+                    description: 'Pinkerton has stood on the rear platform all night. At every bridge a man with a lantern signalled that the track was clear. Now the train slows down. It is half past three in the morning, and this is Baltimore.',
+                    advancesTo: 'night-choice',
+                },
+            ],
+        },
+
+        'day-car': {
+            kind: 'explore',
+            id: 'day-car',
+            place: { title: 'The Noon Train', subtitle: 'Baltimore · 23 February 1861' },
+            environment: 'sleeping-car-1861',
+            prompt: 'Calvert Street Station. The car has stopped, and thousands of people are pressing against it. Walk to the front, to Mr Lincoln.',
+            camera: { position: [0, 3.3, 5.4], target: [0, 2.1, -6] },
+            deeds: [
+                {
+                    id: 'curtain', at: [-.5, 0, -2.6], verb: 'Give the boy your place',
+                    flag: 'seated-the-boy', name: 'The Boy',
+                    reply: 'He winked at me! Mama, the man winked at me!',
+                },
+            ],
+            murmurs: [
+                { id: 'porter', kind: 'victorian-free', at: [-.1, 0, 5.3], facing: 3.1, clip: 'look', tint: '#3a4152', line: 'I have worked this line nine years, and I never saw them come to a train without baggage before.' },
+            ],
+            hotspots: [
+                {
+                    id: 'berth',
+                    position: [1.6, 3, 1.3],
+                    closeUp: { path: [[-.5, 2.8, 3]], lookPath: [[2.8, 2.3, .6]], duration: 2 },
+                    label: 'Faces at the Window',
+                    icon: '🪟',
+                    title: 'No Police on the Platform',
+                    description: 'Some cheer for the Union, some for Jefferson Davis, and many have only come to see how tall he is. The chief of police promised to keep the way clear. There is not one policeman to be seen.',
+                },
+                {
+                    id: 'widow',
+                    position: [-1.4, 3, -3.4],
+                    closeUp: { path: [[.4, 2.8, -1.4]], lookPath: [[-1.6, 2, -3.8]], duration: 2 },
+                    label: 'The Passengers',
+                    icon: '👦',
+                    title: 'Bought in Baltimore',
+                    description: 'Nobody here is reading his newspaper, though everybody holds one. A boy asks his mother if that is the man. She puts her hand over his mouth.',
+                },
+                {
+                    id: 'ahead',
+                    position: [0, 3.9, -6.9],
+                    closeUp: { path: [[.25, 2.9, -4]], lookPath: [[-.2, 2.6, -7]], duration: 2 },
+                    label: 'Mr Lincoln',
+                    icon: '🎩',
+                    title: 'Ten Blocks to the Other Station',
+                    description: 'Lamon has unbuttoned his coat. Pinkerton counts hats and gives up. The carriages wait behind the crowd, and there is only one way to them.',
+                    advancesTo: 'day-choice',
+                },
+            ],
+        },
+
+        'night-choice': {
+            kind: 'choice',
+            id: 'night-choice',
+            place: { title: 'The Sleeping Car', subtitle: 'Night of 22 February 1861' },
+            environment: 'sleeping-car-1861',
+            title: 'Baltimore · Half Past Three in the Morning',
+            prompt: 'Horses pull the sleeping car through the empty streets to the other station. Outside a drunk man sings "Dixie". By noon everybody will know how you came. What will you say about this night?',
+            camera: { position: [-.55, 2.7, 4.3], target: [1.35, 1.7, 1] },
+            options: [
+                {
+                    id: 'tell-why',
+                    label: 'Tell the Country about the Plot',
+                    icon: '📰',
+                    description: 'Name the barber and his friends. It will not be believed in Maryland, but it will be read.',
+                    effects: { chaos: 8, strength: 4 },
+                    flags: ['told-the-plot'],
+                    next: 'washington-arrival',
+                },
+                {
+                    id: 'let-them-laugh', historical: true,
+                    label: 'Say Nothing and Let Them Laugh',
+                    icon: '🤫',
+                    description: 'Maryland has not left the Union. An insult might be enough to push it out, and Washington lies behind it.',
+                    effects: { diplomacy: 8, strength: -4 },
+                    flags: ['let-them-laugh'],
+                    next: 'washington-arrival',
+                },
+            ],
+        },
+
+        'day-choice': {
+            kind: 'choice',
+            id: 'day-choice',
+            place: { title: 'The Noon Train', subtitle: 'Baltimore · 23 February 1861' },
+            environment: 'sleeping-car-1861',
+            title: 'Baltimore · Half Past Twelve',
+            prompt: 'A pane breaks at the back of the car. Pinkerton wants to run for the carriages. The noise outside is a word now, and the word is your name.',
+            camera: { position: [.62, 2.9, -3.1], target: [-.3, 2.5, -7] },
+            options: [
+                {
+                    id: 'speak-out',
+                    label: 'Step Out and Speak to Them',
+                    icon: '🗣',
+                    description: 'Stand on the platform of the car, a head taller than anybody else, and ask them to let a neighbour through.',
+                    effects: { diplomacy: 8, chaos: 4 },
+                    flags: ['spoke-in-baltimore'],
+                    next: 'washington-noon',
+                },
+                {
+                    id: 'drive-through',
+                    label: 'Straight to the Carriages',
+                    icon: '🐎',
+                    description: 'Lamon in front, Pinkerton behind, heads down and not a word until the other station.',
+                    effects: { strength: 6, chaos: 6 },
+                    flags: ['drove-through-baltimore'],
+                    next: 'washington-noon',
+                },
+            ],
+        },
+
+        'washington-arrival': {
+            kind: 'cinematic',
+            id: 'washington-arrival',
+            environment: 'washington-1861',
+            next: 'inauguration',
+            byFlag: [['buyout', 'buyout-choice']],
+            shots: [
+                { path: [[14, 7.4, -22], [8, 7, -31]], lookPath: [[0, 12, -70], [0, 8, -60]], duration: 8, fov: 50 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Washington · six in the morning, 23 February 1861. A tall man in a shawl steps off the train, and nobody turns round. In Baltimore the crowd is already gathering for the noon train.', hold: 4 },
+            ],
+        },
+
+        'washington-noon': {
+            kind: 'cinematic',
+            id: 'washington-noon',
+            environment: 'washington-1861',
+            next: 'inauguration',
+            byFlag: [['buyout', 'buyout-choice']],
+            shots: [
+                { path: [[14, 7.4, -22], [8, 7, -31]], lookPath: [[0, 12, -70], [0, 8, -60]], duration: 8, fov: 50 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Washington · the afternoon of 23 February 1861. The President-elect arrives four hours late, with a torn sleeve. Whether there was ever a plot in Baltimore, historians still cannot say.', hold: 4 },
             ],
         },
 
@@ -786,7 +1035,7 @@ export const lincolnEraScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'fords-intro',
             environment: 'fords-theatre',
-            next: 'fords-choice',
+            next: 'lamon-warning',
             shots: [
                 { path: [[-2.4, 9.4, 14.6], [-0.6, 8.2, 8.6]], lookPath: [[2.4, 6.6, -14]], duration: 7, fov: 60 },
                 { path: [[0, 7.9, 7], [2, 6.4, 6]], lookPath: [[11.5, 7.4, -8]], duration: 5, fov: 52 },
@@ -798,6 +1047,35 @@ export const lincolnEraScript: ExperienceScript = {
                 { speaker: 'The Chronicle', text: 'When Lee finally surrenders, Grant tells his men to keep quiet. “The rebels are our countrymen again.”', hold: 3.8 },
                 { speaker: 'The Chronicle', text: 'With the fighting over, Washington papers announce that Lincoln and Grant are expected at Ford’s Theatre tonight.', hold: 3.6 },
                 { speaker: 'The Chronicle', text: 'John Wilkes Booth reads the announcement. He knows the theatre and every line of the play.', hold: 3.4 },
+            ],
+        },
+
+        'lamon-warning': {
+            kind: 'cinematic',
+            id: 'lamon-warning',
+            environment: 'fords-theatre',
+            next: 'fords-choice',
+            byFlag: [['baltimore-open', 'lamon-warning-noon']],
+            shots: [
+                { path: [[4.4, 4.2, 4], [4, 4, 3.2]], lookPath: [[5.8, 3.3, -4.4]], duration: 8, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'Ward Hill Lamon', text: 'Promise me you will not go out at night while I am away, and least of all to the theatre. You let me hide you once, in Baltimore.', hold: 4 },
+                { speaker: 'Abraham Lincoln', text: 'And they laughed at me for four years. Go to Richmond, Hill. I will be here when you come back.', hold: 3.4 },
+            ],
+        },
+
+        'lamon-warning-noon': {
+            kind: 'cinematic',
+            id: 'lamon-warning-noon',
+            environment: 'fords-theatre',
+            next: 'fords-choice',
+            shots: [
+                { path: [[4.4, 4.2, 4], [4, 4, 3.2]], lookPath: [[5.8, 3.3, -4.4]], duration: 8, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'Ward Hill Lamon', text: 'Promise me you will not go out at night while I am away, and least of all to the theatre. In Baltimore I could at least see them coming.', hold: 4 },
+                { speaker: 'Abraham Lincoln', text: 'I walked through that crowd at noon, Hill, and all I lost was a sleeve. Go to Richmond. I will be here when you come back.', hold: 3.4 },
             ],
         },
 

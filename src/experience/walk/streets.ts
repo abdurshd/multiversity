@@ -70,7 +70,7 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
     'delaware-1776': { ...street('statesman', '#344f6d', '#dbb574', [1, 22], [-14, 14.6, -7.4, 27], {
         password: [1.6, .4], glover: [4.6, -3.2], guns: [9.6, 3.6], feet: [6.4, 17.6], boat: [2.4, -5.4],
     }, [[-13.3, 7.4, 2], [9.5, 15, 1.8], [-6, 1, 1.7], [-8.8, .4, 1.7], [7.6, 2.1, 1.7], [9.6, 2.4, 1.7], [12.1, 1, 2], [14, 16.4, 2], [-2.4, 13.6, 2], [-1.05, -2.8, 1.1], [-7.4, -6.9, 1.8]], .05, .95), model: 'witness-philadelphia' },
-    'sleeping-car-1861': { ...street('frock-coat', '#493e37', '#c1a577', [0, 4.6], [-.5, .5, -10.4, 5], { berth: [0, 1.6], agent: [0, -2.2], widow: [0, -3.8], lamon: [0, -9.4], ahead: [0, -10.2] }, [], .02, .95), model: 'witness-springfield' },
+    'sleeping-car-1861': { ...street('frock-coat', '#493e37', '#c1a577', [0, 3.4], [-.45, .45, -6.4, 3.9], { berth: [-.2, 2], widow: [.2, -4.4], lamon: [-.3, -6.3], ahead: [0, -5.6] }, [], .02, .95), model: 'witness-springfield' },
     'paris-1789': street('statesman', '#714033', '#c4ae80', [0, 17], [-11, 11, -32, 22], {
         bakery: [-10, 5], cockade: [10, 5], barricade: [0, -13], bastille: [4, -31],
     }, [[-3.2, -8, 1.2], [8.7 * 1.35, 9.4 * 1.35, 2.2], [-8.4, -17, 4.6], [8.4, -17, 4.6]], .16, .96),

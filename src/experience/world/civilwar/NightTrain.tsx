@@ -91,12 +91,12 @@ function Berths() {
     return <>{Array.from({ length: BAYS + 1 }, (_, i) => [-1, 1].map(s => { const open = OPEN.has(`${i}|${s}`), green = (i + (s > 0 ? 1 : 0)) % 2; return <group key={`${i}|${s}`} position={[s * (AISLE + .06), .05, bayAt(i) + (open ? BAY / 2 - .4 : 0)]}><Model build={open ? green ? stripedHalf : half : green ? striped : shut} roughness={.95} metalness={0} grain="none" /></group>; }))}</>;
 }
 const NIGHT_FOLK: Member[] = [
-    { kind: 'victorian-gent', position: [.08, 0, -2.4], facing: .15, clip: 'wait', tint: '#3d3a38', phase: 1 }, { kind: 'victorian-man-2', position: [.02, 0, -6.6], facing: .05, clip: 'breathe', tint: '#4a3a30', phase: 5, size: 1.06 }, { kind: 'victorian-clerk', position: [-.05, 0, -7.7], facing: .3, clip: 'think', tint: '#3a4152', phase: 3 },
+    { kind: 'victorian-gent', position: [.1, 0, -4.35], facing: .15, clip: 'wait', tint: '#3d3a38', phase: 1 }, { kind: 'victorian-man-2', position: [.02, 0, -6.6], facing: .05, clip: 'breathe', tint: '#4a3a30', phase: 5, size: 1.06 }, { kind: 'victorian-clerk', position: [-.05, 0, -7.7], facing: .3, clip: 'think', tint: '#3a4152', phase: 3 },
     { kind: 'victorian-woman', position: [-.86, 0, bayAt(3) + .1], facing: 1.45, clip: 'sit', tint: '#2f3440', phase: 2 },
 ];
 const DAY_FOLK: Member[] = [
     ...[[0, 1, .52, Math.PI], [1, -1, -.5, 0], [2, 1, -.5, 0], [2, -1, .5, Math.PI], [3, 1, .5, Math.PI], [4, -1, -.5, 0]].map(([bay, s, dz, facing], i): Member => ({ kind: ['victorian-man', 'victorian-woman', 'victorian-gent', 'victorian-woman-2', 'victorian-elder', 'boy'][i], position: [s * .96, 0, bayAt(bay) + dz], facing, clip: 'sit', tint: ['#4a4640', '#4b3f58', '#3f4350', '#5f4a58', '#46423c', '#5b4d3c'][i], phase: i * 1.7 })),
-    { kind: 'victorian-man-2', position: [.05, 0, -5.4], facing: .1, clip: 'look', tint: '#4a3a30', size: 1.06, phase: 2 }, { kind: 'civilwar', position: [-.1, 0, -7.2], facing: .1, clip: 'breathe', tint: '#3d5570', phase: 4 }, { kind: 'victorian-gent', position: [.12, 0, -1.6], facing: .1, clip: 'argue', tint: '#3d3a38', phase: 1 },
+    { kind: 'victorian-man-2', position: [.16, 0, -5.9], facing: .1, clip: 'look', tint: '#4a3a30', size: 1.06, phase: 2 }, { kind: 'civilwar', position: [-.1, 0, -7.2], facing: .1, clip: 'breathe', tint: '#3d5570', phase: 4 }, { kind: 'victorian-gent', position: [.2, 0, -4.95], facing: .3, clip: 'argue', tint: '#3d3a38', phase: 1 },
 ];
 /** Faces against the panes: Calvert Street, half past twelve. */
 const MOB: Member[] = Array.from({ length: 34 }, (_, i) => ({ kind: ['victorian-man', 'victorian-gent', 'worker', 'victorian-man-2', 'wide-awake', 'victorian-clerk'][(i * 5) % 6], position: [(i % 2 ? 1 : -1) * (2.3 + (i % 3) * .55 + (i * 7 % 5) * .1), .35, 3.8 - Math.floor(i / 2) * .74 + (i % 3) * .2], facing: (i % 2 ? -1 : 1) * Math.PI / 2 + ((i * 13) % 7 - 3) * .1, clip: (['argue', 'cheer', 'look', 'urge', 'cheer', 'look'] as const)[i % 6], tint: ['#4a4640', '#3f4350', '#4b4a44', '#51493f', '#3a3a3e', '#5b4d3c'][(i * 3) % 6], phase: i * .83 }));
@@ -112,7 +112,7 @@ export function SleepingCar() {
         {/* what lies behind the panes */}
         {[-1, 1].map(s => <mesh key={s} position={[s * (CAR.wide / 2 + .03), 1.24, .15]} rotation-y={-s * Math.PI / 2}><planeGeometry args={[17.7, .9]} />{night ? <meshPhysicalMaterial color="#0d1420" roughness={.08} metalness={0} envMapIntensity={.5} /> : <meshPhysicalMaterial color="#dfe8ee" roughness={.05} transparent opacity={.16} />}</mesh>)}
         <Crowd members={night ? NIGHT_FOLK : DAY_FOLK} />
-        {night ? <Notable model="lincoln-indoors" at={[.92, 0, bayAt(1) + .1]} facing={-1.35} clip="sit" /> : <Notable model="lincoln-indoors" at={[-.12, 0, -3.1]} facing={.1} clip={standing ? 'think' : 'listen'} />}
+        {night ? <Notable model="lincoln-indoors" at={[.92, 0, bayAt(1) + .1]} facing={-1.35} clip="sit" /> : <Notable model="lincoln-indoors" at={[-.1, 0, -4]} facing={.1} clip={standing ? 'think' : 'listen'} />}
         {!night && <><Crowd members={MOB} />{[-1, 1].map(s => <spotLight key={s} position={[s * 6, 5.4, -1.4]} color="#e6eefb" intensity={170} angle={1} penumbra={.9} distance={22} decay={1.4} />)}<mesh position={[0, 1.6, 0]}><boxGeometry args={[26, 12, 40]} /><meshBasicMaterial color="#b9c3cc" side={1} fog={false} /></mesh></>}
     </group></group>;
 }

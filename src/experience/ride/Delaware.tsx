@@ -67,9 +67,9 @@ function Boat() {
     </group>;
 }
 
-const SHAPES = [buildFloe(3), buildFloe(8), buildFloe(21)], BRASH = 300;
+const SHAPES = [buildFloe(3), buildFloe(8), buildFloe(21)], BRASH = 480;
 function Ice() {
-    const run = useRun(), { track } = run, small = useMemo(() => { const random = dice(77); return Array.from({ length: BRASH }, () => ({ z: -20 + random() * 340, off: (random() - .5) * 130, size: .22 + random() ** 2 * .75, pace: .7 + random() * .7, turn: random() * 6 })); }, []);
+    const run = useRun(), { track } = run, small = useMemo(() => { const random = dice(77); return Array.from({ length: BRASH }, () => ({ z: -20 + random() * 340, off: (random() - .5) * 130, size: .24 + random() ** 2.4 * 1.5, pace: .7 + random() * .7, turn: random() * 6 })); }, []);
     const big = (n: number) => (i: number, p: Pose) => {
         const f = FLOES[i * 3 + n];
         if (!f) return false;
@@ -79,9 +79,11 @@ function Ice() {
         return true;
     };
     const bits = (n: number) => (i: number, p: Pose) => {
-        const b = small[i * 3 + n], x = ((b.off + b.pace * run.clock + 65) % 130 + 130) % 130 - 65, near = Math.abs(b.z - run.going.z) < 8 && Math.abs(track.x(b.z) + x - run.going.x) < 1.7;
-        if (near || b.z < run.going.z - 40 || b.z > run.going.z + 150) return false;
-        p.x = track.x(b.z) + x; p.z = b.z; p.y = Math.sin(run.clock + i) * .02 - .05; p.turn = b.turn + run.clock * .06; p.size = b.size;
+        const b = small[i * 3 + n], off = ((b.off + b.pace * run.clock + 65) % 130 + 130) % 130 - 65, from = track.x(b.z) + off - run.going.x;
+        // thin ice gives way before the bow and slides along the side
+        const room = (1.5 + b.size * 1.1) * (1 - smooth(Math.abs(b.z - run.going.z), 7, 17)), x = Math.abs(from) < room ? run.going.x + (from < 0 ? -room : room) : run.going.x + from;
+        if (b.z < run.going.z - 40 || b.z > run.going.z + 150) return false;
+        p.x = x; p.z = b.z; p.y = Math.sin(run.clock + i) * .02 - .05; p.turn = b.turn + run.clock * .06; p.size = b.size;
         return true;
     };
     return <>{SHAPES.map((shape, n) => <group key={n}><Movers build={shape} count={Math.ceil(FLOES.length / 3)} pose={big(n)} roughness={.5} metalness={0} grain="none" /><Movers build={shape} count={BRASH / 3} pose={bits(n)} roughness={.5} metalness={0} grain="none" /></group>)}</>;

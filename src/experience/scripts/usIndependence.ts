@@ -401,7 +401,7 @@ export const usIndependenceScript: ExperienceScript = {
             next: 'ferry',
             shots: [
                 { path: [[-8.6, 6.6, 22], [-3, 4.4, 14]], lookPath: [[2, 2.4, -16], [1, 1.8, -8]], duration: 8, fov: 52 },
-                { path: [[9.6, 2.6, 4.6], [5.8, 2.5, 3.6]], lookPath: [[-1, 2.4, -3], [-1, 2.5, -2.8]], duration: 7, fov: 44 },
+                { path: [[3, 2.7, 3.6], [1.9, 2.6, 2.4]], lookPath: [[-1.2, 2.5, -3.4], [-1.1, 2.5, -3]], duration: 7, fov: 44 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'But first comes the winter of 1776. In five months the army has lost Long Island, New York and most of its men. What is left stands on the Pennsylvania bank of the Delaware, and a third of it is sick.', hold: 3.8 },
@@ -577,7 +577,7 @@ export const usIndependenceScript: ExperienceScript = {
             next: 'ferry-treaty',
             shots: [
                 { path: [[-8.6, 6.6, 22], [-3, 4.4, 14]], lookPath: [[2, 2.4, -16], [1, 1.8, -8]], duration: 8, fov: 52 },
-                { path: [[9.6, 2.6, 4.6], [5.8, 2.5, 3.6]], lookPath: [[-1, 2.4, -3], [-1, 2.5, -2.8]], duration: 7, fov: 44 },
+                { path: [[3, 2.7, 3.6], [1.9, 2.6, 2.4]], lookPath: [[-1.2, 2.5, -3.4], [-1.1, 2.5, -3]], duration: 7, fov: 44 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The treaty is on its way for ten weeks. Nobody has told the army. On Christmas night the courier finds it on the bank of the Delaware, loading its boats for an attack.', hold: 3.8 },

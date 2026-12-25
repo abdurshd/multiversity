@@ -1,7 +1,7 @@
 /* Two stretches of the King's flight, 21 June 1791: over the white downs of Champagne in the last sun, and through the forest of Argonne down to Varennes by night. */
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, Color, type Group } from 'three';
+import { AdditiveBlending, BufferGeometry, Color, Float32BufferAttribute, type Group } from 'three';
 import { sound } from '../audio/sound';
 import { photographed } from '../look/photo';
 import { Wood, type Planted } from '../look/Wood';
@@ -43,6 +43,22 @@ const street = (track: Track, from: number, count: number, step: number, back: n
     const s = i % 2 ? 1 : -1, z = from + Math.floor(i / 2) * step + (s > 0 ? step * .35 : 0), x = track.x(z) + s * back;
     return { at: [x, track.ground(x, z) - .1, z], turn: Math.atan(track.turn(z)) - s * Math.PI / 2, wide: step * (.72 + (i * 7 % 5) * .05), deep: 7, floors: floors(i), wall: WALLS[(i * 3) % 4], plinth: '#7d7260', trim: '#a69578', roof: ROOFS[(i * 5) % 4], shutters: SHUTTERS[i % 4], pitched: true, seed: i + from };
 });
+
+/** A paved street: setts from house to house, over the ground as it lies. */
+function Setts({ from, to, half }: { from: number; to: number; half: number }) {
+    const { track } = useRun(), map = useMemo(() => photographed('setts', '#8d877c', [1, 1]), []);
+    const shape = useMemo(() => {
+        const at: number[] = [], uv: number[] = [], index: number[] = [], across = 8, rows = Math.ceil((to - from) / 2.5);
+        for (let j = 0; j <= rows; j++) for (let i = 0; i <= across; i++) {
+            const z = from + (to - from) * j / rows, x = track.x(z) + (i / across * 2 - 1) * half, n = j * (across + 1) + i;
+            at.push(x, track.ground(x, z) + .05, z); uv.push(x / 3.4, z / 3.4);
+            if (i < across && j < rows) index.push(n, n + across + 1, n + 1, n + 1, n + across + 1, n + across + 2);
+        }
+        const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(at, 3)); g.setAttribute('uv', new Float32BufferAttribute(uv, 2)); g.setIndex(index); g.computeVertexNormals();
+        return g;
+    }, [track, from, to, half]);
+    return <mesh geometry={shape} receiveShadow><meshStandardMaterial map={map} color="#a09686" roughness={.82} /></mesh>;
+}
 
 /** Trees in stretches that are only there while the coach is near. */
 const STRETCH = 110;
@@ -126,7 +142,7 @@ function sowDowns(track: Track) {
     for (let i = 0; i < 240; i++) { const off = side() * (4.6 + random() ** 1.4 * 60), z = FORD + (off * .16) + side() * (6.4 + random() * 3), s = put(z, off); if (Math.abs(track.off(s.x, s.z)) > track.half + .8) out.reeds.push({ ...s, size: .55 + random() * .4, tint: random() < .5 ? '#a8b070' : '#c8c186' }); }
     // elms and poplars planted along the king's highway, with gaps where one has been felled
     for (let z = -60; z < track.long - 50; z += 10.5) for (const s of [-1, 1]) {
-        if (random() < .15 || Math.abs(z - FORD) < 16 || (s > 0 && z > 316 && z < 424)) continue;
+        if (random() < .15 || (z < -5 && z > -26) || Math.abs(z - FORD) < 16 || (s > 0 && z > 316 && z < 424)) continue;
         const { x, y } = beside(track, z, s * (7.6 + random() * .4));
         trees.push({ at: [x, y - .1, z], tall: 10.5 + random() * 4.5, species: random() < .78 ? 'poplar' : 'linden', girth: .9 + random() * .25 });
     }
@@ -187,6 +203,7 @@ function SainteMenehould() {
     const house = beside(track, L + 8, 12.6), church = beside(track, L + 74, -20);
     const lamps = useMemo(() => [beside(track, L + 2, 6.8), beside(track, L + 18, 6.8), beside(track, L - 20, -7)], [track, L]);
     return <>
+        <Setts from={L - 56} to={L + 46} half={9} />
         <Houses list={row} lit={.22} day={.25} />
         <group position={[house.x, house.y - .1, house.z]} rotation-y={(house.turn ?? 0) - Math.PI / 2}><Posthouse /></group>
         <Model build={buildChurch} position={[church.x, church.y, church.z]} rotation={[0, Math.PI + .5, 0]} roughness={.92} metalness={0} grain="none" />
@@ -328,6 +345,7 @@ function Clermont() {
     const people = useMemo(() => [standing(track, 289, -4.2, 'grenadier', Math.PI, 'urge', '#3b4c78'), standing(track, 291, -5, 'sansculotte', 2.8, 'look', '#6b5c48'), standing(track, 306, 4.3, 'grenadier', Math.PI, 'wait', '#3b4c78'), standing(track, 308, 5.2, 'colonial-woman', 3.4, 'look', '#8f8672'), standing(track, 299, -6.4, 'colonial-man-2', 1.6, 'argue', '#5d5140'), standing(track, 300.4, -5.6, 'sansculotte-2', -1.4, 'talk', '#54524a')], [track]);
     const lamps = useMemo(() => [beside(track, 287.6, -4.7), beside(track, 305, 4.8), beside(track, 297, -6.8)], [track]);
     return <>
+        <Setts from={264} to={328} half={7.4} />
         <Houses list={row} lit={.45} />
         <Crowd members={people} />
         <Scatter build={buildLantern} spots={lamps} />
@@ -340,7 +358,12 @@ function Clermont() {
 const DRAWN = 1 / 1.6;
 function Varennes() {
     const run = useRun(), { track, course } = run, L = track.long, gate = beside(track, L + 30, 0);
-    const row = useMemo(() => street(track, L - 62, 14, 11, 11.6, i => i % 3 === 0 ? 1 : 0), [track, L]);
+    const row = useMemo(() => {
+        const beyond = street(track, L + 43, 4, 11, 11), side = street(track, L - 62, 16, 11, 11.6, i => i % 3 === 0 ? 1 : 0);
+        // the arch goes through the houses, not through a field
+        const joined = [-1, 1].map((s, i): House => ({ ...side[i + 3], at: [gate.x + s * 9.1, gate.y - .1, L + 30.6], turn: Math.PI + (gate.turn ?? 0), wide: 8.8, floors: 1 }));
+        return [...side, ...joined, ...beyond];
+    }, [track, L, gate.x, gate.y, gate.turn]);
     const crowds = useMemo(() => {
         const at = (z: number, off: number, kind: string, facing: number, clip: Member['clip'], tint?: string) => standing(track, L + z, off, kind, facing, clip, tint), kinds = ['sansculotte', 'grenadier', 'colonial-woman', 'sansculotte-2', 'colonial-worker', 'grenadier', 'colonial-woman-3', 'colonial-man-2'], tints = ['#5f5a4c', '#3b4c78', '#8f8672', '#54524a', '#6b5c48', '#3b4c78', '#7d6a58', '#5d5140'];
         return {
@@ -355,6 +378,7 @@ function Varennes() {
     useFrame(() => { const late = run.going.time > course.par; if (cart.current) cart.current.position.set(late ? low.x : high.x, late ? low.y + .5 : high.y + .1, late ? low.z : high.z); });
     const torches = useMemo(() => [[22.6, 2.9], [23, -3.1], [-8, 6.1], [6, -6.2], [-34, -6], [14, 5.6]].map(([z, off]) => beside(track, L + z, off)), [track, L]);
     return <>
+        <Setts from={L - 68} to={L + 62} half={8.2} />
         <Houses list={row} lit={.6} />
         <group position={[gate.x, gate.y - .1, gate.z]} rotation-y={(gate.turn ?? 0) + Math.PI} scale={DRAWN}><group position={[0, 0, 16]}><RoadGate /></group></group>
         <group ref={cart} rotation-y={(gate.turn ?? 0) + 1.25} scale={DRAWN}><Cart at={[0, 0, 0]} tipped /></group>
