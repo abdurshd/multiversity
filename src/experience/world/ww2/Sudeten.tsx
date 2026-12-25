@@ -128,7 +128,16 @@ const TABLE: Member[] = [
     { kind: 'suit-elder', position: [-6.8, .2, .4], facing: 1.4, clip: 'listen', phase: 2, tint: '#44464c' }, { kind: 'suit-man', position: [-6.6, .2, 2.8], facing: 1.7, clip: 'talk', phase: 4, tint: '#4d4a46' }, { kind: 'officer', position: [6.8, .2, -.4], facing: -1.5, clip: 'look', phase: 1, tint: '#7c7350' }, { kind: 'suit-hat', position: [6.6, .2, 2.4], facing: -1.7, clip: 'think', phase: 6, tint: '#4a4f58' },
 ];
 /** Two metres of hazel stick with a barrack towel tied to it. */
-const towel = () => join([piece(new THREE.CylinderGeometry(.014, .02, 2, 7), '#6d5438', [0, 1, 0]), ...Array.from({ length: 7 }, (_, i) => piece(new THREE.BoxGeometry(.13, .56 - i * .02, .012), i % 2 ? '#f0ece0' : '#dedacb', [.07 + i * .115, 1.68 - i * .035, Math.sin(i * 1.3) * .045], [0, Math.cos(i * 1.3) * .4, 0]))]);
+const towel = () => {
+    const cloth = new THREE.PlaneGeometry(.86, .54, 22, 8), at = cloth.attributes.position;
+    for (let i = 0; i < at.count; i++) {
+        const u = at.getX(i) / .86 + .5, v = .5 - at.getY(i) / .54;
+        // knotted at two corners, it sags between them and folds towards the free end
+        at.setXYZ(i, u * .8 - v * u * .07, 1.94 - v * .52 - u * u * .16 - Math.sin(u * Math.PI) * .03, Math.sin(u * 11 + v * 1.4) * .038 * (.3 + u) + Math.sin(u * 4) * .05);
+    }
+    cloth.computeVertexNormals();
+    return join([piece(new THREE.CylinderGeometry(.014, .02, 2, 7), '#6d5438', [0, 1, 0]), piece(cloth, '#d9d4c4', [0, 0, 0]), ...[1.4, 1.93].map(y => piece(new THREE.SphereGeometry(.03, 8, 6), '#cfc9b8', [.01, y, 0])), piece(new THREE.BoxGeometry(.012, .5, .004), '#8a3a34', [.7, 1.56, .03], [0, 0, .06])]);
+};
 const phone = () => join([piece(new THREE.BoxGeometry(.7, .5, .5), '#6d6846', [0, .25, 0]), piece(new THREE.BoxGeometry(.26, .2, .18), '#4a3a26', [0, .6, 0]), piece(new THREE.CylinderGeometry(.016, .016, .2, 8), '#1b1c1b', [0, .74, .02], [0, 0, Math.PI / 2]), ...[-1, 1].map(s => piece(new THREE.CylinderGeometry(.035, .03, .04, 10), '#1b1c1b', [s * .1, .72, .02]))]);
 /** An army dixie over a small fire, with mess tins on a box. */
 const kitchen = () => join([piece(new THREE.CylinderGeometry(.24, .21, .36, 18), '#3d4238', [0, .52, 0]), piece(new THREE.CylinderGeometry(.22, .22, .02, 18), '#8a5a30', [0, .69, 0]), ...[0, 2.1, 4.2].map(a => piece(new THREE.CylinderGeometry(.015, .015, .36, 6), '#2b2a28', [Math.sin(a) * .2, .17, Math.cos(a) * .2])), ...[0, 1, 2, 3, 4].map(i => piece(new THREE.CylinderGeometry(.03, .035, .4, 7), '#4a3322', [Math.sin(i * 1.25) * .08, .06, Math.cos(i * 1.25) * .08], [1.4, i * 1.25, 0])), piece(new THREE.BoxGeometry(.8, .56, .42), '#6d6846', [-.8, .28, .1]), ...[0, 1, 2].map(i => piece(new THREE.CylinderGeometry(.07, .06, .1, 12), '#8d9288', [-1 + i * .18, .61, .1]))]);
@@ -174,9 +183,9 @@ export function Sudeten1938() {
         <Many build={buildHedgehog} items={hogs} grain="metal" roughness={.85} metalness={.15} />
         <Many build={buildApron} items={wire} shadow={false} roughness={.8} />
         {!fighting && <Garrison mood={lost ? 'beaten' : coup ? 'glad' : 'ready'} />}
-        {truce && <><Crowd members={TRUCE} metre={M} /><Model build={towel} position={at(1.5, 56)} rotation={[.05, .3, -.06]} scale={M} roughness={.9} metalness={0} grain="none" />
+        {truce && <><Crowd members={TRUCE} metre={M} /><Model build={towel} position={at(1.5, 56)} rotation={[.05, .3, -.06]} scale={M} roughness={.9} metalness={0} grain="none" both />
             <Model build={phone} position={at(16.4, 60.6)} rotation={[0, -2.2, 0]} scale={M} roughness={.7} metalness={0} grain="none" /><Model build={kitchen} position={at(-13, 60.6)} rotation={[0, .3, 0]} scale={M} roughness={.7} metalness={.1} grain="none" /></>}
-        {([[-13, 60.6, '#ff9a4e'], [7.4, 65.6, '#ffc27a'], [2.6, 58.4, '#ffd9a0'], [16, 62.6, '#ffc98a']] as const).map(([x, z, colour], i) => <pointLight key={x} position={[x, i ? 4.4 : 2.2, z]} color={colour} intensity={truce ? (i ? 190 : 90) : 0} distance={30} decay={1.6} />)}
+        {([[-13, 60.6, '#ff9a4e'], [7.4, 65.6, '#ffc27a'], [-3.8, 60.2, '#ffd9a0'], [16, 62.6, '#ffc98a']] as const).map(([x, z, colour], i) => <pointLight key={x} position={[x, i ? 4.4 : 2.2, z]} color={colour} intensity={truce ? (i ? 190 : 90) : 0} distance={30} decay={1.6} />)}
         {!lost && <Many build={paintGun} items={GUNS} grain="metal" roughness={.75} metalness={.1} />}
         <Model build={paintTank} position={[31, 0, 80]} rotation={[0, Math.PI + .25, 0]} scale={M} roughness={.78} metalness={.12} />
         <Model build={paintTank} position={[-31, 0, 82]} rotation={[0, Math.PI - .2, 0]} scale={M} roughness={.78} metalness={.12} />

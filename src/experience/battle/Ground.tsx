@@ -80,7 +80,7 @@ export function Ground({ field, tone, kind, compact }: { field: BattleDeployment
                 .replace('#include <begin_vertex>', '#include <begin_vertex>\nvField = position.xz; vEven = even; transformed.y += .07;');
             shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>${HEAD}`)
                 .replace('#include <color_fragment>', `#include <color_fragment>${PAINT}`)
-                .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .3, mudWet);')
+                .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .42, mudWet);')
                 .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>${compact ? '' : RELIEF}`);
         };
         m.customProgramCacheKey = () => compact ? 'battle-ground-plain' : 'battle-ground';

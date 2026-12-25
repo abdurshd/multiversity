@@ -253,11 +253,11 @@ button:enabled,summary {cursor:pointer}
 .stage .mv-investigate .mv-statement {background:#0b1c20f5;border-color:var(--foil);border-radius:3px;box-shadow:0 4px 18px #09161955}
 .stage .mv-investigate .mv-statement strong {font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--foil)}
 .stage .mv-investigate .mv-statement p {font:normal clamp(16px,1.35vw,20px)/1.4 var(--display);margin-top:4px}
-.stage .mv-experience :is(.mv-finds button:not(.mv-primary),.mv-revisit,.mv-orders button,.mv-interact,.mv-lead) {
+.stage .mv-experience :is(.mv-finds button:not(.mv-primary),.mv-revisit,.mv-lead) {
  background:#102a2ef7;border-radius:4px;border-color:#dac49770;color:#fdf2d9;
 }
-.stage .mv-experience :is(.mv-finds button:not(.mv-primary),.mv-revisit,.mv-orders button,.mv-interact,.mv-lead):hover {background:#214145;border-color:var(--foil)}
-.stage .mv-experience :is(.mv-finds button[aria-pressed=true],.mv-orders button[data-active=true]) {
+.stage .mv-experience :is(.mv-finds button:not(.mv-primary),.mv-revisit,.mv-lead):hover {background:#214145;border-color:var(--foil)}
+.stage .mv-experience .mv-finds button[aria-pressed=true] {
  background:#364038;border-color:var(--foil);box-shadow:inset 0 -2px var(--foil)
 }
 .stage .mv-experience .mv-coach {background:#19393c;color:#ceeee5;border:0;border-left:2px solid #a8e3d3;border-radius:2px}

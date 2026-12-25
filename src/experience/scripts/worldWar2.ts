@@ -739,7 +739,7 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'sudeten-1938',
             title: 'Armistice · Who Signs for Germany?',
             prompt: 'Hitler is in a cell. The generals want to keep two things: the army, and the government. The Czech delegate asks you, because you have looked these men in the eye.',
-            camera: { position: [-26.4, 4.6, -82.6], target: [-30.2, 1.6, -87.4] },
+            camera: { position: [-24.9, 5.5, -83], target: [-31.4, 2.3, -95] },
             options: [
                 {
                     id: 'free-vote', label: '"First, They Vote Again."', icon: '🗳️',

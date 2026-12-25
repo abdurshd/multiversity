@@ -180,7 +180,7 @@ export function Effects({ sim, compact, reduced, elevation }: {
             flatten(im.x, im.z, firearms ? 5.2 : 3.4, 1);
             if (firearms) char(im.x, im.z, 8.5, .95);
             shock(im.x, im.z, sim.time, firearms ? 1 : .6);
-            rings.add({ x: im.x, y: y + .35, z: im.z, life: firearms ? .62 : .5, from: 2, to: firearms ? 27 : 14, opacity: .55, color: soil.dust });
+            rings.add({ x: im.x, y: y + .35, z: im.z, life: firearms ? .62 : .5, from: 2, to: firearms ? 27 : 14, opacity: .4, color: soil.dust });
             if (firearms) {
                 glow.add({ x: im.x, y: y + 1.6, z: im.z, life: .2, from: 7, to: 19, opacity: 1, color: FLASH });
                 glow.add({ x: im.x, y: y + 1.2, z: im.z, life: .11, from: 4, to: 9, opacity: 1, color: CORE });
@@ -326,7 +326,7 @@ export function Effects({ sim, compact, reduced, elevation }: {
     });
 
     return <group>
-        <Ground field={sim.deployment!} tone={SNOW.has(config.id) ? soil.clod : soil.earth} kind={STREET.has(config.id) ? 'street' : SNOW.has(config.id) || SAND.has(config.id) || config.id === 'mars' ? 'loose' : 'soil'} compact={compact} />
+        <Ground field={sim.deployment!} tone={SNOW.has(config.id) ? soil.clod : soil.earth} kind={STREET.has(config.id) ? 'street' : SNOW.has(config.id) || SAND.has(config.id) || config.id === 'mars' || config.id === 'cuba' ? 'loose' : 'soil'} compact={compact} />
         {firearms && config.orders !== 'street' && <Craters sim={sim} elevation={elevation} earth={soil.earth} paved={STREET.has(config.id)} />}
         <primitive object={pools.rings.mesh} dispose={null} />
         <primitive object={pools.clods.mesh} dispose={null} />

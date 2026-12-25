@@ -3,12 +3,12 @@ import { SetPieces, TimurSet } from './TimurSet';
 export { SetPieces, TimurSet, TimurFigure };
 /** Hand-built, chapter-local set dressing. Static props are merged by finish so
  * hundreds of architectural details cost only a handful of draw calls. */
-import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useCallback, useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Extra } from '../people/Figures';
+import { useWater } from '../look/Sea';
 import { mosaicTexture, rosette } from './textures';
 
 const FINISHES = {
@@ -118,7 +118,7 @@ function makeDetails() {
 }
 
 function RillWater({ dusk }: { dusk: boolean }) {
-    const material = useRef<THREE.ShaderMaterial>(null);
+    const material = useWater({ color: dusk ? '#1c4552' : '#2b6f74', calm: true });
     const geometry = useMemo(() => {
         const pool = new THREE.CircleGeometry(3.08, 48).rotateX(-Math.PI / 2).translate(0, 0.445, 2);
         const shapes = [pool, new THREE.PlaneGeometry(1.4, 17).rotateX(-Math.PI / 2).translate(0, 0.32, -9), ...[-1, 1].map(side => new THREE.PlaneGeometry(15, 1.4).rotateX(-Math.PI / 2).translate(side * 11, 0.32, 2))];
@@ -126,30 +126,8 @@ function RillWater({ dusk }: { dusk: boolean }) {
         shapes.forEach(g => g.dispose());
         return merged!;
     }, []);
-    const uniforms = useMemo(() => ({ time: { value: 0 }, deep: { value: new THREE.Color(dusk ? '#193f51' : '#246a76') }, sky: { value: new THREE.Color(dusk ? '#ae886d' : '#b6dbcf') } }), [dusk]);
-    useFrame((_, dt) => { if (material.current) material.current.uniforms.time.value += Math.min(dt, 0.05); });
-    return <mesh geometry={geometry}>
-        <shaderMaterial ref={material} uniforms={uniforms} vertexShader={`
-            varying vec3 vPosition;
-            void main() { vPosition = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
-        `} fragmentShader={`
-            uniform float time;
-            uniform vec3 deep;
-            uniform vec3 sky;
-            varying vec3 vPosition;
-            void main() {
-                vec2 p = vPosition.xz;
-                float ring = length(p - vec2(0.0, 2.0));
-                float ripple = sin(ring * 9.0 - time * 2.2) * exp(-ring * 0.55);
-                float a = sin(p.x * 5.1 + p.y * 1.7 + time * 0.9 + sin(p.y * 2.3 - time * 0.4) * 1.7);
-                float b = sin(p.y * 6.3 - p.x * 2.9 - time * 0.7 + sin(p.x * 3.1 + time * 0.5) * 1.9);
-                float sheen = 0.09 * a * b + 0.16 * ripple + 0.22 * smoothstep(0.82, 1.0, a * b);
-                gl_FragColor = vec4(mix(deep, sky, 0.2 + sheen), 1.0);
-                #include <tonemapping_fragment>
-                #include <colorspace_fragment>
-            }
-        `} />
-    </mesh>;
+    useEffect(() => () => geometry.dispose(), [geometry]);
+    return <mesh geometry={geometry} material={material} receiveShadow />;
 }
 
 export function SamarkandDetails({ dusk }: { dusk: boolean }) {

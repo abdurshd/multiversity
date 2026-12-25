@@ -124,7 +124,7 @@ const FRAGMENT = /* glsl */`
                 #ifdef RING
                     vec2 d = at * 2. - 1.;
                     float r = length(d), grain = textureLod(puffs, puffAt(fract(d * 1.3 + seed), seed), 1.).b;
-                    float band = smoothstep(.5, .86, r + (grain - .5) * .22) * smoothstep(1., .9, r);
+                    float rough = r + (grain - .5) * .34, band = smoothstep(.4, .8, rough) * smoothstep(1., .74, rough) * smoothstep(1., .93, r) * (.45 + grain * .9);
                     gl_FragColor = vec4(tint.rgb * (sunTone * .75 + skyTone), band * tint.a);
                 #else
                     vec4 lump = texture2D(puffs, puffAt(at, seed));
