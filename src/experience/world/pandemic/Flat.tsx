@@ -120,6 +120,8 @@ export function QuarantineFlat() {
         </group>
         <Lamps points={LAMPS} height={6 * M} lit pools={.12} />
         <pointLight position={[0, 1.95 * M, -.4 * M]} color="#ffd8a6" intensity={120} distance={26} decay={1.7} />
+        {/* what the pale wall by the door gives back */}
+        <pointLight position={[.6 * M, 1.7 * M, 2.1 * M]} color="#ffe2c0" intensity={62} distance={20} decay={1.5} />
         <pointLight position={[2.4 * M, 1.4 * M, -2.4 * M]} color="#ffcf90" intensity={30} distance={11} decay={1.7} />
         <pointLight position={[-.5 * M, 1.8 * M, -5.6 * M]} color="#a9c0e6" intensity={26} distance={22} decay={1.6} />
     </group>;
