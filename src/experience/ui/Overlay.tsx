@@ -18,6 +18,7 @@ import { useStreetBeat } from '../walk/streets';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { Bomb, BriefcaseMedical, ChevronsUp, Crosshair, Drum, Flag, Flame, Megaphone, Plane, Satellite, Shield, ShieldPlus, Swords, type LucideIcon } from 'lucide-react';
 import { useCurrentBeat, useExperience } from '../store';
 import type { BattleEra, OrderSet, TacticalOption } from '../types';
 import { ABILITIES, type AbilityId, applyModifier, triggerAbility, useBattleHud } from '../battle/battleSim';
@@ -244,6 +245,7 @@ function ExploreOverlay() {
 }
 
 // ─── Battle HUD ────────────────────────────────────────────────────────────
+/** Who stands here when the battle begins, and later how a line is doing: said once, when it changes. */
 function LineStatus({ name, color, side, value }: {
     name: string;
     color: string;
@@ -253,15 +255,14 @@ function LineStatus({ name, color, side, value }: {
     const { t } = useTranslation('components-experience');
     const condition = value < (side === 'player' ? 0.18 : 0.22) ? 'routing'
         : value < 0.45 ? 'shaken' : value < 0.75 ? 'pressured' : 'steady';
+    const news = useRef(false);
+    useEffect(() => { news.current ||= condition !== 'steady'; }, [condition]);
     return (
-        <div className="mv-line" style={{ '--army-color': color } as CSSProperties}>
-            <span className="mv-line-color" aria-hidden="true" />
-            <div>
-                <strong>{name}</strong>
-                <span aria-hidden="true" className="mv-strength"><i style={{ width: `${100 * value}%` }} /></span>
-                <span>{t(`battle.side.${side}`)} · {t(`battle.condition.${condition}`)}</span>
-            </div>
-        </div>
+        <p key={condition} className="mv-line" data-condition={condition} role="status" style={{ '--army-color': color } as CSSProperties}>
+            <i aria-hidden="true" />
+            <strong>{name}</strong>
+            <span>{t(news.current || condition !== 'steady' ? `battle.condition.${condition}` : `battle.side.${side}`)}</span>
+        </p>
     );
 }
 
@@ -307,7 +308,7 @@ function BattleOverlay() {
     const colors = useMemo(() => battle && battleColors(battle), [battle]);
     if (!battle || !colors || beat?.kind !== 'battle') return null;
     const field = battleDeployment(beat);
-    const { era, icons } = orderStyle(battle.era, battle.orders);
+    const era = orderStyle(battle.era, battle.orders);
     const outcome = hud.outcome;
 
     const pickTactic = (opt: TacticalOption) => {
@@ -357,7 +358,7 @@ function BattleOverlay() {
             </details>}
 
             {hud.ground && <Peril hurt={hud.hurt} />}
-            {!hud.intro && !hud.event && !outcome && <AbilityBar era={era} icons={icons} />}
+            {!hud.intro && !hud.event && !outcome && <AbilityBar era={era} />}
 
             {hud.intro && stage !== 'brief' && chapter && (
                 <section className={'mv-map-intro' + (stage === 'flight' ? ' is-flying' : '')}
@@ -423,22 +424,18 @@ function BattleOverlay() {
 }
 
 // ─── Commander abilities ───────────────────────────────────────────────────
-const ABILITY_ICONS: Record<AbilityId, string> = { rally: '🚩', strike: '🎯', charge: '🐎' };
-const MUSKET_ICONS: Record<AbilityId, string> = { rally: '🥁', strike: '💥', charge: '🗡️' };
-const MODERN_ICONS: Record<AbilityId, string> = { rally: '📯', strike: '💥', charge: '🪖' };
-const WW2_ICONS: Record<AbilityId, string> = { rally: '⛑️', strike: '✈️', charge: '🛡️' };
-const STREET_ICONS: Record<AbilityId, string> = { rally: '🛡️', strike: '🎯', charge: '🚔' };
-const FUTURE_ICONS: Record<AbilityId, string> = { rally: '🔰', strike: '🛰️', charge: '🚀' };
+/** Drawn signs for the three orders, by era. */
+const ORDER_SIGNS: Record<string, Record<AbilityId, LucideIcon>> = {
+    '': { rally: Flag, strike: Flame, charge: Swords },
+    'musket.': { rally: Drum, strike: Bomb, charge: Swords },
+    'modern.': { rally: Megaphone, strike: Bomb, charge: ChevronsUp },
+    'ww2.': { rally: BriefcaseMedical, strike: Plane, charge: ChevronsUp },
+    'street.': { rally: Shield, strike: Crosshair, charge: ChevronsUp },
+    'future.': { rally: ShieldPlus, strike: Satellite, charge: ChevronsUp },
+};
 const ABILITY_ORDER: AbilityId[] = ['rally', 'strike', 'charge'];
 
-function orderStyle(era: BattleEra | undefined, orders?: OrderSet) {
-    if (orders === 'street') return { era: 'street.', icons: STREET_ICONS };
-    if (orders === 'future') return { era: 'future.', icons: FUTURE_ICONS };
-    if (era === 'ww2') return { era: 'ww2.', icons: WW2_ICONS };
-    if (era === 'modern') return { era: 'modern.', icons: MODERN_ICONS };
-    if (era === 'musket') return { era: 'musket.', icons: MUSKET_ICONS };
-    return { era: '', icons: ABILITY_ICONS };
-}
+const orderStyle = (era: BattleEra | undefined, orders?: OrderSet) => orders ? `${orders}.` : era && `${era}.` in ORDER_SIGNS ? `${era}.` : '';
 
 /** Dirt and dark at the edges of the picture, closing in as the danger does. */
 function Peril({ hurt }: { hurt: number }) {
@@ -473,7 +470,7 @@ function ViewSwitch() {
     </>;
 }
 
-function AbilityBar({ era, icons }: { era: string; icons: Record<AbilityId, string> }) {
+function AbilityBar({ era }: { era: string }) {
     const { t } = useTranslation('components-experience');
     const { abilityCooldowns, abilityActive, targeting, aim, order, tactic, ground } = useBattleHud();
 
@@ -540,13 +537,15 @@ function AbilityBar({ era, icons }: { era: string; icons: Record<AbilityId, stri
                         {ABILITY_ORDER.map((id) => {
                             const cd = abilityCooldowns[id];
                             const ready = cd <= 0;
-                            const label = t(`battle.abilities.${era}${id}.label`);
+                            const label = t(`battle.abilities.${era}${id}.label`), Sign = ORDER_SIGNS[era][id];
                             return (
                                 <button key={id} type="button" onClick={() => fire(id)} disabled={!ready}
                                     data-active={abilityActive[id]}
                                     aria-keyshortcuts={ABILITIES[id].hotkey}
                                     aria-describedby={`mv-order-${id}`}>
-                                    <span className="mv-order-icon" aria-hidden="true">{icons[id]}</span>
+                                    <span className="mv-order-sign" aria-hidden="true" style={{ '--wait': Math.max(0, cd) / ABILITIES[id].cooldown } as CSSProperties}>
+                                        <Sign /><kbd>{ABILITIES[id].hotkey}</kbd>
+                                    </span>
                                     <strong>{label}</strong>
                                     <span id={`mv-order-${id}`} className="mv-order-meta">
                                         {abilityActive[id] ? t('battle.active')

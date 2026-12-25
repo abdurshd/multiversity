@@ -58,7 +58,8 @@ export function prepareNext({ script, beatId }: ReturnType<typeof useExperience.
     const beat = script?.beats[beatId];
     if (!script || !beat) return;
     calmly(() => {
-        for (const id of waysOn(beat)) {
+        // a decision begins with a visit to its witness: its own place comes after that
+        for (const id of [...beat.kind === 'choice' ? [beatId] : [], ...waysOn(beat)]) {
             const next = script.beats[id];
             if (!next || next.kind === 'ending') continue;
             prepareSet(next.environment);

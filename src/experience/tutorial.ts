@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { readLocal, writeLocal } from './progress';
 
-export type Lesson = 'intro'|'walk'|'talk'|'choice'|'fictional'|'seals'|'map'|'orders'|'field'|'ending';
+export type Lesson = 'intro'|'walk'|'talk'|'choice'|'fictional'|'map'|'orders'|'field'|'ending';
 const storage='mv:guide:1';
 const initial=readLocal(storage);
 const completed=new Set<Lesson>(Array.isArray(initial)?initial:[]);

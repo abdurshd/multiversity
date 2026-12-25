@@ -441,16 +441,6 @@ body {
   font-size: 12px;
   line-height: 1.2;
 }
-.mv-line-color {
-  flex: 0 0 10px;
-  height: 10px;
-  margin-top: 3px;
-  border-radius: 3px;
-  background: var(--army-color);
-  outline: 1px solid #ffffff60;
-}
-.mv-line strong { display: block; }
-.mv-line div > span { display: block; margin-top: 3px; color: var(--mv-muted); font-size: 11px; }
 
 .mv-brief { display: grid; gap: 9px; width: min(100%, 500px); max-height: 62dvh; overflow-y: auto; padding: 16px; }
 .mv-brief p, .mv-target p { color: var(--mv-muted); font-size: 13px; line-height: 1.35; }
@@ -464,12 +454,8 @@ body {
 .mv-atlas { position: relative; overflow: hidden; background: #303f35; }
 .mv-atlas canvas, .mv-atlas svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mv-atlas canvas { filter: contrast(1.12); }
-.mv-line > div { flex: 1; }
-.mv-strength { height: 3px; background: #ffffff21; border-radius: 2px; overflow: hidden; }
-.mv-strength i { display: block; height: 100%; background: var(--army-color); }
 @media (prefers-reduced-motion: no-preference) {
   .mv-map-route { animation: mv-advance 1s linear infinite; }
-  .mv-strength i { transition: width .2s linear; }
 }
 @keyframes mv-advance { to { stroke-dashoffset: -15; } }
 .mv-map-landmark { fill: none; stroke: #dcc38d; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
@@ -539,7 +525,6 @@ body {
     linear-gradient(71deg, transparent 0 17%, #e8edf044 17.1% 17.2%, transparent 17.3%) 0 0 / 24% 60% no-repeat,
     linear-gradient(149deg, transparent 0 30%, #e8edf044 30.1% 30.2%, transparent 30.3%) 0 0 / 30% 38% no-repeat;
 }
-.mv-order-icon { display: block; font-size: 17px; line-height: 1; margin-bottom: 5px; }
 .mv-orders strong { display: block; font-size: 13px; line-height: 1.15; }
 .mv-order-meta { display: block; margin-top: 4px; color: var(--mv-muted); font-size: 11px; line-height: 1.28; }
 .mv-order-feedback { margin-bottom: 5px; padding: 4px 10px; background: #17222df5; border-radius: 8px; color: var(--mv-gold); font-size: 12px; }
@@ -1010,7 +995,7 @@ body {
 
 .mv-experience button.mv-goal {
   align-items:center; pointer-events:auto!important; text-align:left; cursor:pointer;
-  width:max-content; max-width:min(65vw,40rem); border-radius:14px;
+  width:max-content; max-width:min(65vw,54rem); border-radius:14px; text-wrap:balance;
 }
 .mv-goal .mv-objective { color:inherit; font-size:inherit; flex:1; min-width:0; overflow-wrap:anywhere; }
 .mv-goal[aria-expanded=false] .mv-objective {

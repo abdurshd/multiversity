@@ -1,5 +1,5 @@
 /* The moment of decision: one question and a few light options at the foot of the picture. A press fills an option and takes it. */
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCurrentBeat, useExperience } from '../store';
 import type { ExperienceChoice, TacticalOption } from '../types';
@@ -15,8 +15,15 @@ const PRESS = 720;
 /** An option looked at for so long is read aloud. */
 const DWELL = 480;
 
-export function DecisionPanel<T extends ExperienceChoice | TacticalOption>({ prompt, options, onPick, onWeigh }: {
+/** What an option may add to its label: a price, or the reason why it cannot be had now. */
+interface Terms { price?: ReactNode; refused?: string }
+
+export function DecisionPanel<T extends (ExperienceChoice | TacticalOption) & Terms>({ prompt, lead: before, say = prompt, options, onPick, onWeigh }: {
     prompt: string;
+    /** A line above the question; without it the prompt is split into the two. */
+    lead?: string;
+    /** Read aloud in place of the question; null keeps the voice silent. */
+    say?: string | null;
     options: T[];
     onPick: (option: T) => void;
     onWeigh?: (option: T | null, index: number) => void;
@@ -30,11 +37,11 @@ export function DecisionPanel<T extends ExperienceChoice | TacticalOption>({ pro
     const done = useRef(false);
     const setFocus = useExperience((s) => s.setFocus);
     const characters = useExperience((s) => s.script?.characters);
-    const { lead, question } = useMemo(() => asked(prompt), [prompt]);
+    const { lead, question } = useMemo(() => before ? { lead: before, question: prompt } : asked(prompt), [before, prompt]);
     const speakerOf = (option: T | undefined) => (option && 'speaker' in option ? option.speaker : undefined);
     const spoken = options.find((option) => option.id === told), shown = options.find((option) => option.id === (picked ?? weighed));
     // the question is read aloud first; an option that is looked at for a moment has its case read
-    useNarrate(spoken ? `${spoken.label}. ${spoken.description}` : prompt, speakerOf(spoken));
+    useNarrate(spoken ? `${spoken.label}. ${spoken.description}` : say, speakerOf(spoken));
 
     const latest = useRef({ onPick, onWeigh, options });
     latest.current = { onPick, onWeigh, options };
@@ -59,7 +66,7 @@ export function DecisionPanel<T extends ExperienceChoice | TacticalOption>({ pro
     }, [weighed, told, setFocus]);
 
     const pick = useCallback((id: string) => {
-        if (done.current) return;
+        if (done.current || latest.current.options.find((option) => option.id === id)?.refused) return;
         weigh(id);
         setPicked((now) => { if (now !== id) sound.cue('tap'); return id; });
     }, [weigh]);
@@ -110,10 +117,10 @@ export function DecisionPanel<T extends ExperienceChoice | TacticalOption>({ pro
                 onPointerEnter={() => window.clearTimeout(leaving.current)}
                 onPointerLeave={(event) => { if (event.pointerType === 'mouse') leaving.current = window.setTimeout(() => weigh(null), 700); }}>
                 {options.map((option, index) => {
-                    
                     const historical = 'historical' in option && option.historical;
                     return (
                         <button key={option.id} type="button" className="mv-option" data-weighed={(picked ?? weighed) === option.id} data-picked={picked === option.id || undefined}
+                            data-refused={!!option.refused || undefined} aria-disabled={!!option.refused || undefined}
                             data-passed={picked !== null && picked !== option.id || undefined}
                             aria-pressed={picked === option.id} aria-keyshortcuts={String(index + 1)} aria-describedby={`mv-case-${option.id}`}
                             style={{ '--press': `${PRESS}ms`, '--turn': index } as CSSProperties}
@@ -122,6 +129,7 @@ export function DecisionPanel<T extends ExperienceChoice | TacticalOption>({ pro
                             onFocus={() => weigh(option.id)}
                             onClick={() => { if (Date.now() - opened.current > 250) pick(option.id); }}>
                             <strong>{option.label}</strong>
+                            {option.refused ? <small>{option.refused}</small> : option.price}
                             {historical && <small className="mv-true">◆ {t('dispatch.history')}</small>}
                             <span className="mv-option-detail" id={`mv-case-${option.id}`}>
                                 {option.description}

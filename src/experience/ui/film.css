@@ -312,3 +312,140 @@
 
 /* the errand's few words while walking */
 .mv-wayfinder .mv-lead { max-width: min(215px, 47vw); overflow-wrap: anywhere; color: #ffe19c; }
+
+/* ── Walking ────────────────────────────────────────────────────────────── */
+.stage .mv-experience button.mv-goal,
+.stage .mv-experience .mv-interact,
+.stage .mv-experience .mv-goal-jump,
+.stage .mv-experience .mv-wayfinder > :is(button, details > summary, summary),
+.stage .mv-experience .mv-wayfinder summary {
+  border: 0;
+  border-radius: 999px;
+  background: #07131780;
+  box-shadow: none;
+  color: #f6f0e2;
+  text-shadow: 0 1px 3px #0009;
+  backdrop-filter: blur(7px);
+}
+.stage .mv-experience button.mv-goal[aria-expanded="true"] { border-radius: 18px; }
+.stage .mv-experience .mv-interact { background: #071317b3; }
+.stage .mv-experience .mv-interact[data-next="true"] { background: #071317c7; box-shadow: inset 0 0 0 1px #ffd28590; }
+.stage .mv-experience .mv-interact kbd { border: 0; border-radius: 999px; }
+.stage .mv-experience :is(button.mv-goal, .mv-interact, .mv-goal-jump, .mv-wayfinder summary):hover { background: #16343bd9; }
+.stage .mv-experience .mv-coach { padding: 4px 10px; border: 0; background: none; color: #f6f0e2; text-shadow: 0 1px 2px #000d, 0 0 14px #000c; }
+
+/* ── A battle ───────────────────────────────────────────────────────────── */
+.stage .mv-experience .mv-battle-mission { left: auto; right: calc(var(--mv-top) + 46px); width: min(calc(100% - 24px), 420px); transform: none; text-align: end; }
+.stage .mv-experience .mv-battle-mission summary { min-height: 36px; padding: 0 14px; border: 0; background: #07131780; color: #f6f0e2; font: 550 13px/1 "Avenir Next", "Segoe UI", system-ui, sans-serif; text-shadow: 0 1px 3px #0009; backdrop-filter: blur(7px); }
+.stage .mv-experience .mv-battle-mission summary:hover { background: #16343bd9; }
+.stage .mv-experience .mv-battle-mission summary::after { display: none; }
+/* how the two lines are doing, said when it changes and gone again */
+.stage .mv-experience .mv-battle-status { top: calc(var(--mv-top) + 4px); width: min(calc(100% - 380px), 760px); }
+.stage .mv-experience .mv-lines { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 3px; margin: 0; text-align: center; }
+.stage .mv-experience .mv-line {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff8e8;
+  font: normal clamp(16px, 1.5vw, 23px)/1.25 var(--display);
+  text-shadow: 0 1px 3px #000d, 0 0 16px #000b;
+  animation: mv-tidings 6.5s ease both;
+}
+.stage .mv-experience .mv-line i { flex: none; align-self: center; width: 9px; height: 9px; border-radius: 50%; background: var(--army-color); box-shadow: 0 0 0 1.5px #fff9; }
+.stage .mv-experience .mv-line strong { min-width: 0; font-weight: 400; }
+.stage .mv-experience .mv-line span { flex: none; color: var(--foil); font: 600 13px/1.2 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.stage .mv-experience .mv-line[data-condition="routing"] { animation: mv-rise .5s ease-out both; }
+.stage .mv-experience .mv-line[data-condition="routing"] span { color: #ffb08a; }
+@keyframes mv-tidings { 0% { opacity: 0; transform: translateY(-5px); } 9%, 84% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+/* three orders: a sign, its key and a ring that closes until it can be given again */
+.stage .mv-experience .mv-orders { display: flex; justify-content: center; gap: 10px 26px; width: auto; }
+.stage .mv-experience .mv-orders button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 92px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #fbf4e4;
+  text-align: center;
+}
+.stage .mv-experience .mv-orders button:hover { background: none; }
+.stage .mv-experience .mv-orders strong { max-width: 132px; font-size: 13px; font-weight: 600; text-shadow: 0 1px 2px #000e, 0 0 10px #000c; }
+.mv-order-sign {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #071317a6;
+  box-shadow: inset 0 0 0 1.5px #fff5dc66;
+  backdrop-filter: blur(7px);
+  transition: background .16s ease, transform .16s ease;
+}
+.mv-order-sign svg { width: 24px; height: 24px; stroke-width: 1.7; }
+.mv-order-sign::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#0000 calc(360deg - 360deg * var(--wait, 0)), #050d10c9 0);
+}
+.mv-order-sign kbd {
+  position: absolute;
+  z-index: 1;
+  right: -5px;
+  bottom: -3px;
+  min-width: 20px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: #f1cf8e;
+  color: #1c140a;
+  font: 700 11px/1.2 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  text-align: center;
+}
+.mv-orders button:hover:not(:disabled) .mv-order-sign, .mv-orders button:focus-visible .mv-order-sign { background: #1c4149e6; transform: scale(1.06); }
+.mv-orders button:active:not(:disabled) .mv-order-sign { transform: scale(.96); }
+.mv-orders button[data-active="true"] .mv-order-sign { box-shadow: inset 0 0 0 2.5px #ffd285, 0 0 18px #ffd28570; }
+.mv-orders button:disabled :is(svg, strong) { opacity: .62; }
+.mv-orders button:disabled kbd { visibility: hidden; }
+.stage .mv-experience .mv-orders .mv-order-meta {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  width: max-content;
+  max-width: 230px;
+  margin: 0;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: #071317d9;
+  color: #f6f0e2;
+  font-size: 13px;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity .16s ease, transform .16s ease;
+  pointer-events: none;
+}
+.stage .mv-experience .mv-orders button:is(:hover, :focus-visible) .mv-order-meta { opacity: 1; transform: translate(-50%, 0); }
+.stage .mv-experience .mv-order-feedback { padding: 0; border: 0; background: none; color: #ffe6b4; font: normal clamp(16px, 1.4vw, 21px)/1.3 var(--display); text-shadow: 0 1px 3px #000d, 0 0 14px #000b; }
+.stage .mv-experience .mv-target { justify-items: center; width: auto; max-width: 640px; padding: 0; border: 0; background: none; box-shadow: none; text-align: center; }
+.stage .mv-experience .mv-target p { color: #fff8e8; font: normal clamp(16px, 1.4vw, 21px)/1.35 var(--display); text-shadow: 0 1px 3px #000d, 0 0 14px #000b; }
+.stage .mv-experience .mv-target > div { justify-content: center; }
+.stage .mv-experience .mv-order-dock:not([data-ground="true"])::before { content: ''; position: absolute; z-index: -1; inset: -70px 0 calc(var(--mv-bottom) * -1); background: linear-gradient(transparent, #03090c96); pointer-events: none; }
+@media (max-width: 760px) {
+  .stage .mv-experience .mv-battle-status { top: calc(var(--mv-top) + 46px); width: calc(100% - 24px); }
+  .stage .mv-experience .mv-orders { gap: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .mv-experience .mv-line { animation: none; }
+  .mv-order-sign, .stage .mv-experience .mv-orders .mv-order-meta { transition: none; }
+}

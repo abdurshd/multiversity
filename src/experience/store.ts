@@ -285,7 +285,6 @@ export const useExperience = create<ExperienceState>((set, get) => ({
                 const known = beat.options.some((o) => o.historical);
                 if(!get().preview) {
                     finishLesson(known ? 'choice' : 'fictional');
-                    if (beat.id === 'negotiation') finishLesson('seals');
                 }
                 const historical = known ? option.historical === true : undefined;
                 set((s) => ({
