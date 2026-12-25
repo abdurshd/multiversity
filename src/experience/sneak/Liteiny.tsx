@@ -17,6 +17,7 @@ import { buildLorry, buildMaxim } from '../world/petrograd/octoberMachines';
 import { Surface } from '../world/petrograd/scenery';
 import { Puddles } from '../world/Puddles';
 import { softSprite } from '../world/textures';
+import { halo } from './halo';
 import { BALES, BRAZIER, BRIDGE_END, BURNING, KERB, LORRY, PILLAR, STACKS, STREET_END, TRAM, WAGON, YARDS } from './courses';
 import { LampLight, type Lamp } from './lights';
 import { useStage } from './stage';
@@ -157,7 +158,7 @@ export function Liteiny() {
             <pointLight position={[0, 6.5, -116]} color="#ffc98a" intensity={900} distance={76} decay={1.6} />
             {QUAY.map(([x, y, z]) => <group key={x} position={[x, 0, z]}>
                 <mesh position-y={y / 2}><cylinderGeometry args={[.05, .09, y, 8]} /><meshStandardMaterial color={IRON} roughness={.6} /></mesh><mesh position-y={y}><sphereGeometry args={[.17, 12, 9]} /><meshBasicMaterial color="#ffdf9e" toneMapped={false} /></mesh>
-                <sprite position={[0, y, .2]} scale={[1.8, 1.8, 1]}><spriteMaterial map={softSprite()} color="#ff9d45" transparent opacity={.16} blending={AdditiveBlending} depthWrite={false} /></sprite>
+                <sprite position={[0, y, .2]} scale={[2.6, 2.6, 1]}><spriteMaterial map={halo()} color="#ff9d45" transparent opacity={.4} blending={AdditiveBlending} depthWrite={false} /></sprite>
                 {/* the streak on the water runs towards whoever looks at it */}
                 <group position={[0, -6.4, 2]} rotation-y={Math.atan2(-x, 40)}><mesh position-z={11} rotation-x={-Math.PI / 2}><planeGeometry args={[2.6, 26]} /><meshBasicMaterial map={softSprite()} color="#ff9d45" transparent opacity={.22} blending={AdditiveBlending} depthWrite={false} /></mesh></group>
             </group>)}

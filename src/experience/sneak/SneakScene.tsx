@@ -14,7 +14,7 @@ import type { ClipName } from '../people/clips';
 import { useExperience } from '../store';
 import type { SneakBeat, SneakId } from '../types';
 import { walkAround } from '../walk/route';
-import { softSprite } from '../world/textures';
+import { halo } from './halo';
 import { barred, fallBack, letGo, pass, type Night } from './night';
 import { FRESH, mark, press, show, StageContext, startStage, stoop, useSneakView, useStage, type Stage } from './stage';
 import { clear, SIGHT, solid, wrap, type Guard } from './watch';
@@ -287,7 +287,7 @@ function Watcher({ i, look, fine }: { i: number; look: Look; fine: boolean }) {
         {!post && <spotLight ref={beam} target={aim} color={torch ? '#fff0cc' : look.lamp} distance={long * m * 1.5} angle={torch ? .34 : half + .08} penumbra={torch ? .55 : .8} decay={1.4} castShadow={fine && torch} shadow-mapSize={[1024, 1024]} shadow-bias={-.0012} shadow-camera-near={.4} />}
         {!post && <pointLight ref={glow} color={look.lamp} distance={(torch ? 4 : 5.4) * m} decay={1.45} />}
         {!post && <group ref={flame} scale={torch ? 1 : 1.35}>
-            <sprite scale={torch ? .5 : 1.15}><spriteMaterial map={softSprite()} color={torch ? '#fff0cc' : look.lamp} transparent opacity={.6} blending={AdditiveBlending} depthWrite={false} toneMapped={false} /></sprite><mesh><sphereGeometry args={[torch ? .035 : .05, 12, 9]} /><meshBasicMaterial color={torch ? '#fff3d6' : '#ffd48a'} toneMapped={false} /></mesh>
+            <sprite scale={torch ? .5 : 1.15}><spriteMaterial map={halo()} color={torch ? '#fff0cc' : look.lamp} transparent opacity={.45} blending={AdditiveBlending} depthWrite={false} toneMapped={false} /></sprite><mesh><sphereGeometry args={[torch ? .035 : .05, 12, 9]} /><meshBasicMaterial color={torch ? '#fff3d6' : '#ffd48a'} toneMapped={false} /></mesh>
             {fine && <Shaft long={torch ? long * .8 : long * .55} half={torch ? .27 : half * .9} colour={torch ? '#fff0cc' : look.lamp} power={torch ? .2 : .17} />}
             <mesh position-y={-.01} rotation-x={torch ? Math.PI / 2 : 0}>{torch ? <cylinderGeometry args={[.026, .03, .2, 10]} /> : <cylinderGeometry args={[.085, .1, .22, 8, 1, true]} />}<meshStandardMaterial color="#2a2622" roughness={.5} metalness={.6} transparent={!torch} opacity={torch ? 1 : .55} /></mesh></group>}
     </>;
