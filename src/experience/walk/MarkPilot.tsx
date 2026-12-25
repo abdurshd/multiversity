@@ -29,6 +29,9 @@ export function MarkPilot() {
             const edge = String(leads && !near && place.edge);
             if (el.dataset.edge !== edge) el.dataset.edge = edge;
             if (edge === 'true') el.style.setProperty('--turn', `${place.turn.toFixed(0)}deg`);
+            // the distance keeps clear of an arrow that points down
+            const low = String(edge === 'true' && place.turn > 30 && place.turn < 150);
+            if (el.dataset.low !== low) el.dataset.low = low;
             // a name that would run out of the picture stands on the other side
             const left = String(inside.x > size.width * .72);
             if (el.dataset.left !== left) el.dataset.left = left;
