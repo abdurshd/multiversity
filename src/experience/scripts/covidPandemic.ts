@@ -258,7 +258,7 @@ export const covidPandemicScript: ExperienceScript = {
                 { path: [m(-.6, 2.6, -7), m(-.3, 2.3, -10)], lookPath: [m(.2, 2.2, -22), m(.2, 2.2, -22)], duration: 9, fov: 50 },
             ],
             narration: [
-                say(C, 'A suspended doctor has no patients. So Lin Mei puts on a mask and joins the people who go from door to door with a list of names.'),
+                say(C, 'A suspended doctor has no patients. So Lin Mei takes off her white coat and joins the people who go from door to door with a list of names.'),
                 say(C, 'They are called contact tracers. They ask everyone who has fallen ill the same question: who did you eat with, talk to, laugh with? Then they go and knock on those doors too.'),
                 say(CHEN, 'Sixty-two doors in this lane, Dr Lin. The cook in the noodle shop carried soup to the market every morning. Last night he began to cough.'),
                 say(C, 'The last trains leave Wuhan tonight. From nine o\'clock nobody will be able to go in or out.'),
