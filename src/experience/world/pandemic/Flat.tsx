@@ -10,7 +10,7 @@ import { Model } from '../Model';
 import { Lamps, useStage } from '../modern/kit';
 import { mulberry32 } from '../parts';
 import { canvasTexture, softSprite } from '../textures';
-import { buildFacade, buildFacadeGlow, buildFlat, buildFlatGlow, buildShape, buildSlabBlock } from './laneKit';
+import { buildFacade, buildFacadeGlow, buildFlat, buildFlatGlow, buildSlabBlock } from './laneKit';
 import { buildCar } from './street';
 
 const M = 3.04, HERE: Spot[] = [{ at: [0, 0, 0] }], GROUND = -26;
@@ -25,16 +25,29 @@ const PANES: Pane[] = (() => {
     BLOCKS.forEach(({ at: [bx, by, bz], turn = 0 }, b) => { for (let f = 0; f < 28; f++) for (let i = 0; i < 8; i++) { if (random() > (b === 4 ? .5 : .74)) continue; const x = -10.5 + i * 3 + (random() - .5) * .3, c = Math.cos(turn), s = Math.sin(turn), z = 6.06; out.push({ at: [bx + x * c + z * s, by + f * 2.95 + 1.35, bz - x * s + z * c], turn, tone: tones[Math.floor(random() * 6)], soul: random() < .42 && b < 2, phase: random() * 9 }); } });
     return out;
 })();
-const SOULS: Spot[] = PANES.filter(p => p.soul).map(({ at: [x, y, z], turn }, i) => ({ at: [x + (i % 5 - 2) * .22, y - .95, z + .06], turn, size: 1.25 }));
 /** Torches and telephones that people hold up when the shouting begins. */
 const TORCHES = PANES.filter(p => p.soul).flatMap((p, i) => i % 2 ? [] : [{ at: [p.at[0] + .5, p.at[1] + .1, p.at[2] + .5] as Vec3, phase: p.phase }]);
 
-function Windows() {
+/** Four rooms as one sees them from across a court: curtains, a lamp, a cupboard, and in two of them somebody who is looking back. */
+const room = (kind: number) => canvasTexture(`court-room-${kind}`, 256, (ctx, s) => {
+    const g = ctx.createRadialGradient(s * (kind % 2 ? .36 : .62), s * .2, 6, s / 2, s * .4, s * .8); g.addColorStop(0, '#ffffff'); g.addColorStop(.35, '#d8d0c4'); g.addColorStop(1, '#6a625a'); ctx.fillStyle = g; ctx.fillRect(0, 0, s, s);
+    ctx.fillStyle = 'rgba(40,30,26,.55)'; if (kind === 0) { ctx.fillRect(s * .56, s * .5, s * .3, s * .5); ctx.fillRect(s * .16, s * .3, s * .16, s * .14); } else if (kind === 1) { ctx.fillRect(s * .1, s * .62, s * .5, s * .38); ctx.fillRect(s * .66, s * .28, s * .2, s * .2); }
+    if (kind > 1) {
+        const x = s * (kind === 2 ? .42 : .6); ctx.fillStyle = '#14131a'; ctx.beginPath(); ctx.arc(x, s * .46, s * .085, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x - s * .19, s); ctx.quadraticCurveTo(x - s * .2, s * .6, x - s * .05, s * .56); ctx.lineTo(x + s * .05, s * .56); ctx.quadraticCurveTo(x + s * .2, s * .6, x + s * .19, s); ctx.fill();
+        if (kind === 3) { ctx.strokeStyle = '#14131a'; ctx.lineWidth = s * .07; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x + s * .14, s * .64); ctx.lineTo(x + s * .24, s * .46); ctx.lineTo(x + s * .2, s * .26); ctx.stroke(); }
+        else { ctx.beginPath(); ctx.arc(x + s * .27, s * .66, s * .06, 0, 7); ctx.fill(); ctx.fillRect(x + s * .18, s * .73, s * .18, s * .3); }
+    }
+    for (const side of [0, 1]) for (let i = 0; i < 5; i++) { ctx.fillStyle = `rgba(${i % 2 ? '120,96,84' : '150,124,108'},.85)`; ctx.fillRect(side ? s - (i + 1) * s * .034 : i * s * .034, 0, s * .035, s); }
+    ctx.fillStyle = '#1c2028'; ctx.fillRect(s * .485, 0, s * .03, s); ctx.fillRect(0, s * .22, s, s * .022); for (const r of [[0, 0, s, s * .03], [0, s * .97, s, s * .03], [0, 0, s * .025, s], [s * .975, 0, s * .025, s]]) ctx.fillRect(r[0], r[1], r[2], r[3]);
+});
+const ROOMS = [0, 1, 2, 3].map(kind => PANES.filter((p, i) => (p.soul ? 2 : 0) + i % 2 === kind));
+function Rooms({ kind }: { kind: number }) {
     const mesh = useMemo(() => {
-        const m = new InstancedMesh(new PlaneGeometry(2, 1.72), new MeshBasicMaterial({ color: new Color().setScalar(1.15), toneMapped: false }), PANES.length), o = new Object3D(), c = new Color();
-        PANES.forEach((p, i) => { o.position.set(...p.at); o.rotation.set(0, p.turn, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.set(p.tone).multiplyScalar(p.soul ? 1 : .5 + (i % 4) * .14)); });
+        const list = ROOMS[kind], m = new InstancedMesh(new PlaneGeometry(1.95, 1.62), new MeshBasicMaterial({ map: room(kind), toneMapped: false }), list.length), o = new Object3D(), c = new Color();
+        list.forEach((p, i) => { o.position.set(...p.at); o.rotation.set(0, p.turn, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.set(p.tone).multiplyScalar(p.soul ? .95 : .3 + (i * 7 % 5) * .14)); });
         m.frustumCulled = false; return m;
-    }, []);
+    }, [kind]);
     useEffect(() => () => { mesh.geometry.dispose(); (mesh.material as MeshBasicMaterial).dispose(); mesh.dispose(); }, [mesh]);
     return <primitive object={mesh} />;
 }
@@ -50,12 +63,12 @@ function Torches({ on }: { on: boolean }) {
     return <primitive object={mesh} />;
 }
 /** The boy across the court: three flashes, a pause. Once he has been answered he waves the light about for joy. */
-const BOY: Vec3 = [-5.6, 5.2, -33.6];
+const BOY: Vec3 = PANES.reduce((best, p) => p.soul && Math.hypot(p.at[0] + 4, p.at[1] - 4) < Math.hypot(best.at[0] + 4, best.at[1] - 4) ? p : best).at.map((v, i) => v + [.3, -.1, .5][i]) as Vec3;
 function Boy({ answered }: { answered: boolean }) {
     const glow = useRef<SpriteMaterial>(null);
     useFrame(({ clock }) => { const t = clock.elapsedTime % 4.4, lit = answered ? .7 + .3 * Math.sin(clock.elapsedTime * 5) : [0, .7, 1.4].some(at => t > at && t < at + .34) ? 1 : .06; if (glow.current) glow.current.opacity = lit; });
     return <group position={BOY}>
-        <mesh position={[0, -.1, -.12]}><planeGeometry args={[2.1, 1.8]} /><meshBasicMaterial color="#ffd9a0" toneMapped={false} /></mesh>
+        
         <sprite scale={3.4}><spriteMaterial ref={glow} map={softSprite()} color="#f4faff" transparent depthWrite={false} fog={false} toneMapped={false} opacity={.06} /></sprite>
     </group>;
 }
@@ -95,8 +108,8 @@ export function QuarantineFlat() {
             <Model build={buildFlat} roughness={.8} metalness={0} grain="none" /><Many build={buildFlatGlow} spots={HERE} glow={1.6} shadow={false} />
             <mesh position={[0, 1.375, 2.66]} rotation-y={Math.PI} material={door} receiveShadow><planeGeometry args={[6, 2.75]} /></mesh>
             <Model build={buildFacade} roughness={.85} metalness={0} grain="none" /><Many build={buildFacadeGlow} spots={HERE} glow={.75} shadow={false} />
-            <Many build={buildSlabBlock} spots={BLOCKS} roughness={.9} metalness={0} grain="none" shadow={false} /><Windows />
-            <Many build={buildShape} spots={SOULS} roughness={1} metalness={0} grain="none" shadow={false} /><Torches on={shouting} /><Boy answered={answered} /><TrafficLight />
+            <Many build={buildSlabBlock} spots={BLOCKS} roughness={.9} metalness={0} grain="none" shadow={false} />{ROOMS.map((_, kind) => <Rooms key={kind} kind={kind} />)}
+            <Torches on={shouting} /><Boy answered={answered} /><TrafficLight />
             <mesh position={[0, GROUND - .02, -30]} rotation-x={-Math.PI / 2}><planeGeometry args={[180, 120]} /><meshStandardMaterial color="#3a3f46" roughness={.85} /></mesh>
             <mesh position={[0, GROUND + .01, -25.4]} rotation-x={-Math.PI / 2}><planeGeometry args={[180, 8]} /><meshStandardMaterial color="#2a2d33" roughness={.6} /></mesh>
             {ZEBRA.map(x => <mesh key={x} position={[x, GROUND + .03, -25.4]} rotation-x={-Math.PI / 2}><planeGeometry args={[.45, 3.4]} /><meshStandardMaterial color="#c9cdd2" roughness={.8} /></mesh>)}

@@ -401,7 +401,7 @@ export const covidPandemicScript: ExperienceScript = {
             cast: [{ id: 'linmei-coat', position: m(.2, 0, -2.3), facing: Math.PI, pose: 'think' }],
             shots: [
                 { path: [m(1.9, 1.9, 2), m(1.5, 1.8, 1.5)], lookPath: [m(-.5, 1.2, -3), m(-.3, 1.2, -3)], duration: 9, fov: 56 },
-                { path: [m(-.6, 1.8, -3.9), m(-.2, 2.2, -4.5)], lookPath: [m(-2, -7, -30), m(-3, -5, -40)], duration: 9, fov: 52 },
+                { path: [m(-.6, 1.8, -3.9), m(-.2, 2.2, -4.5)], lookPath: [m(-4.4, -23, -27), m(-5, -21, -29)], duration: 9, fov: 52 },
                 { path: [m(0, 1.8, -4.4), m(.6, 2.6, -5.4)], lookPath: [m(0, 2, -36), m(3, 5, -36)], duration: 10, fov: 50 },
                 { path: [m(1.8, 1.9, -8.6), m(1.3, 1.8, -7.6)], lookPath: [m(0, 1.3, -3), m(.1, 1.3, -2.6)], duration: 9, fov: 44 },
             ],

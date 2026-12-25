@@ -160,7 +160,7 @@ export function buildSlabBlock() {
     const out: BufferGeometry[] = [block(24, 84, 12, '#59606c', [0, 42, 0])];
     for (let f = 0; f < 28; f++) out.push(block(24.4, .22, 12.6, '#6b7280', [0, f * 2.95 + 2.6, 0])); for (let i = 0; i <= 8; i++) out.push(block(.4, 84, .7, '#6b7280', [-12 + i * 3, 42, 6.1]));
     out.push(block(8, 5, 8, '#59606c', [2, 86, 0]));
+    // the boxes that cool every room in July, washing frames, a pipe between each pair of flats
+    for (let f = 0; f < 28; f++) for (let i = 0; i < 8; i++) if ((f * 5 + i * 3) % 4 < 2) out.push(block(.8, .6, .4, '#8a909a', [-11.75 + i * 3, f * 2.95 + .75, 6.35])); else if ((f + i) % 3 === 0) out.push(block(1.9, .05, .7, '#7a818c', [-10.5 + i * 3, f * 2.95 + .42, 6.4]));
     return join(out);
 }
-/** A person at a window, a dark shape no taller than the sill allows. */
-export const buildShape = () => join([piece(new SphereGeometry(.13, 10, 8), '#10131a', [0, .82, 0]), piece(new SphereGeometry(.26, 10, 8), '#10131a', [0, .4, 0], [0, 0, 0], [1, 1.25, .6]), block(.09, .5, .09, '#10131a', [.26, .74, 0], [0, 0, -.5])]);

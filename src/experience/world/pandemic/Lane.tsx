@@ -20,7 +20,7 @@ import { canvasTexture } from '../textures';
 import { buildBay, buildFolded, buildLaneBarrier, buildLaneGate, buildLaneThings, buildList, buildNoodleShop, buildOverhead, buildShopGlow, buildTable, buildVegetableCart } from './laneKit';
 import { buildCar, buildLantern, buildScooter } from './street';
 
-const M = 3.04, HERE: Spot[] = [{ at: [0, 0, 0] }], MORNING: Vec3 = [-44, 78, 38], HAN = 'bold 150px "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif';
+const M = 3.04, HERE: Spot[] = [{ at: [0, 0, 0] }], MORNING: Vec3 = [9, 66, 62], HAN = 'bold 150px "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif';
 const BRICK = ['#8f7a6a', '#9a5f4c', '#a59a88', '#8a8f8c', '#a8745c', '#b0a48c'];
 /** Brick houses shoulder to shoulder; the gap on the left is the noodle shop. */
 const DOORS: House[] = ([[-1, 24.3, 6.2], [-1, 18, 6.2], [-1, 11.6, 6.4], [-1, 5.2, 6.2], [-1, .1, 3.9], [-1, -10.4, 5.8], [-1, -16.2, 5.6], [1, 24, 6], [1, 17.8, 6.2], [1, 11.4, 6.4], [1, 5, 6.2], [1, -1.2, 6], [1, -7.4, 6.2], [1, -13.4, 5.6], [1, -17.9, 3.2]] as const).map(([s, z, wide], i): House => ({
@@ -61,7 +61,7 @@ export function HankouLane() {
     const ground = useMemo(() => new MeshStandardMaterial({ map: paving(), roughness: .72 }), []);
     useEffect(() => () => ground.dispose(), [ground]);
     return <group>
-        {spring && <Mood top="#5f93cc" horizon="#e6ecec" sun="#fff0d2" cover={.24} sunAt={MORNING} film="clear" power={1.25} />}
+        {spring && <Mood top="#5f93cc" horizon="#e6ecec" sun="#fff0d2" cover={.24} sunAt={MORNING} film="clear" power={3} />}
         {feast && <Mood top="#141d33" horizon="#54404a" sun="#a9b8d8" night cover={.4} film="night" power={.3} />}
         <Houses list={DOORS} metre={M} lit={spring ? .08 : .62} day={spring ? 1 : .15} />
         <Houses list={SHOP_ABOVE} metre={M} lit={spring ? .1 : .8} day={spring ? 1 : .1} /><Houses list={ACROSS} metre={M} lit={spring ? .1 : .6} day={spring ? 1 : .1} goods />
