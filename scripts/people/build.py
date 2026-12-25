@@ -1823,7 +1823,8 @@ def dress(p):
     elif g == 'hanbok':  # a short jacket, crossed and tied on the breast, over a skirt that hangs from under the arms
         bust, lapel = j['Bip01 Spine2'][2] - .045, (.004, -.036)
         p.shell('cloth', WORN, .006, [*up(cuff), lambda c: bust + .05 - c[:, 2]])
-        p.shell('linen', WORN, .004, [cuff, lambda c: c[:, 2] - bust - .02, lambda c: .2 - np.abs(c[:, 0])])
+        p.made['shirt'] = colour.get('linen', '#ece6d8')
+        p.shell('shirt', WORN, .004, [cuff, lambda c: c[:, 2] - bust - .02, lambda c: .2 - np.abs(c[:, 0])])
         p.fall('cloth', foot + s.get('hem', .015), s.get('flare', .3), .02, folds, .02, offset=.006)
         joint, elbow = np.array(j['Bip01 L UpperArm']), np.array(j['Bip01 L Forearm'])
         inner = lambda z: joint[0] - .08 + (joint[2] - z) * (elbow[0] - joint[0]) / (joint[2] - elbow[2])  # where the arm begins, beside the body

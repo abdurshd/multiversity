@@ -399,7 +399,9 @@ export function hairShine(material: MeshStandardMaterial, cards = false) {
         shader.fragmentShader = shader.fragmentShader
             .replace('#include <color_fragment>', `#include <color_fragment>\n hairShare = 1.; strandShift = clamp( dot( diffuseColor.rgb, vec3( 5. ) ) - .35, -.25, .25 ) * .5;`)
             .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = .85;')
-            .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n comb( normal );');
+            .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n comb( normal );')
+            // the inner side of a lock lies in the shade of the others
+            .replace('#include <opaque_fragment>', 'if ( ! gl_FrontFacing ) outgoingLight *= .4;\n #include <opaque_fragment>');
     };
     material.customProgramCacheKey = () => 'hair';
 }
