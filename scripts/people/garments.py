@@ -217,6 +217,11 @@ def lathe(body, material, profile, seg=40, tilt=0.0, squash=1.0, shape=None, dz=
     return grid(Piece(material), rows, w, uvscale=(4, 1.6))
 
 
+# A headscarf from brow to nape: (way back, half width, reach up, reach down) about a point just under the eyes
+SCARF = [(-.074, .072, .080, .104), (-.080, .081, .090, .112), (-.055, .091, .112, .118), (-.015, .096, .148, .122), (.03, .096, .155, .128), (.068, .085, .134, .138), (.095, .063, .096, .148), (.109, .034, .05, .148), (.113, .001, .001, .06)]
+SCARF_UP = -.018
+
+
 def hood(body, material, rings, tilt=90.0, up=.0, arc=None, wave=0.0, seg=36, hold=None, gather=0.0):
     """Caps, bonnets and shawls: rings about an axis that leans back by tilt degrees.
     rings: (way along the axis, half width, reach towards the forehead or crown, reach towards the nape or chin)."""
@@ -318,6 +323,20 @@ def headwear(kind, body):
         band = Piece('gold')
         rows = [np.array([[-w, -body.skull[1] * k + body.skull_y - .006, body.eye + h], [w, -body.skull[1] * k + body.skull_y - .006, body.eye + h]]) for w, k, h in ((.013, 1.1, .08), (.013, 1.02, .16), (.012, .78, .24), (.01, .45, .3))]
         P.append(grid(band, rows, [{'Bip01 Head': 1.0}] * 8, closed=False))
+    elif kind == 'brass-cap':  # the grenadiers of Prussia and Hesse: a pointed brass plate before a cloth bag with a tuft on top
+        lean = lambda ang, x, y, z, rad, h: (x, y - body.skull[1] * .5 * np.clip((h - .08) / .25, 0, 1), z)
+        P.append(lathe(body, 'hat', [(1.06, .045), (1.05, .1), (.88, .18), (.52, .27), (.12, .322), (.01, .326)], shape=lean))
+        P.append(lathe(body, 'gold', [(1.08, .042), (1.105, .047), (1.105, .084), (1.07, .09)]))
+        P.append(lathe(body, 'plume', [(.01, .33), (.17, .338), (.22, .354), (.16, .374), (.01, .382)], seg=12, shape=lambda ang, x, y, z, rad, h: (x, y - body.skull[1] * .56, z)))
+        rows, seg = [], 17
+        for t in np.linspace(0, 1, 16):
+            half = math.radians(80 * (1 - t ** 2.3) + 2)
+            boss = .02 * math.exp(-((t - .42) / .16) ** 2)  # the arms beaten into the plate
+            for_side = lambda r, a: np.stack([np.sin(a) * body.skull[0] * r, -np.cos(a) * body.skull[1] * r + body.skull_y, np.full(seg, body.eye + .05 + .29 * t)], 1)
+            a = np.linspace(-half, half, seg)
+            r = 1.15 - .2 * t + boss * np.exp(-(a / .32) ** 2)
+            rows.append(np.r_[for_side(r, a), for_side(1.12 - .2 * t, a[::-1])])
+        P.append(grid(Piece('gold'), rows, [{'Bip01 Head': 1.0}] * (2 * seg * len(rows)), uvscale=(4, 1.6)))
     elif kind == 'tricorne':
         P.append(lathe(body, 'hat', [(1.08, .05), (1.08, .1), (.98, .14), (.6, .158), (.01, .163)]))
         def brim(ang, x, y, z, rad, h):
@@ -461,7 +480,11 @@ def headwear(kind, body):
         P.append(hood(body, 'hat2', [(-.044, .088, .094, .13), (-.034, .097, .103, .138), (-.016, .1, .106, .14), (-.006, .097, .103, .137)], 26, .045))
         P.append(box(Piece('hat2'), (0, body.skull_y - body.skull[1] - .012, body.eye + .083), (.026, .014, .015), {'Bip01 Head': 1.0}))
     elif kind in ('platok', 'shawl'):  # a square of wool folded over the head and tied under the chin
-        P.append(hood(body, 'hat', [(-.074, .072, .080, .104), (-.080, .081, .090, .112), (-.055, .092, .112, .118), (-.015, .098, .152, .124), (.03, .1, .164, .132), (.075, .092, .15, .145), (.108, .072, .115, .155), (.124, .04, .06, .15), (.128, .001, .001, .06)], 90, -.018, seg=44))
+        P.append(hood(body, 'hat', SCARF, 90, SCARF_UP, seg=44, gather=.011))
+        # the corner of the square hangs over the nape
+        t, u = np.linspace(0, 1, 9), np.linspace(-1, 1, 13)
+        tail = [np.column_stack([u * np.interp(q, (0, .3, .6, 1), (.03, .062, .05, .004)), body.skull_y + .1 + .03 * np.sin(q * 2.2) - .055 * (1 - q * .5) * u ** 2 + .004 * np.sin(u * 9) * q, body.eye + .035 - q * .25 + .012 * u ** 2 * (1 - q)]) for q in t]
+        P.append(grid(Piece('hat'), tail, [{'Bip01 Head': 1 - .75 * q, 'Bip01 Neck': .75 * q} for q in t for _ in u], closed=False, uvscale=(3, 1.6)))
         P.append(knot(body, 'hat', body.eye - .137, body.skull_y - .078, .019, .075))
     elif kind == 'veil':
         pass

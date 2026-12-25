@@ -14,15 +14,15 @@ export const townsfolk: Record<Period, string[]> = {
     imperial: ['victorian-man', 'coat-man', 'victorian-woman', 'victorian-man-2'],
     victorian: ['victorian-man', 'victorian-woman', 'worker', 'victorian-woman-3', 'victorian-man-2', 'victorian-woman-2'],
     edwardian: ['coat-man', 'victorian-woman-3', 'cap-worker', 'victorian-man-2', 'elder-coat', 'victorian-woman-2', 'cap-man'],
-    petrograd: ['worker', 'headscarf-woman', 'coat-man', 'cap-worker', 'cap-man', 'cloche-woman'],
+    petrograd: ['worker', 'headscarf-woman', 'coat-man', 'cap-worker', 'cap-man', 'victorian-woman-3'],
     interwar: ['coat-man', 'cloche-woman', 'cap-man', 'elder-coat', 'tailored-woman', 'suit-hat', 'coat-woman', 'cap-worker'],
-    wartime: ['cap-man', 'tailored-woman', 'suit-hat', 'cloche-woman', 'cap-worker', 'coat-woman', 'coat-man', 'skirt-woman'],
+    wartime: ['cap-man', 'tailored-woman', 'suit-hat', 'utility-woman', 'cap-worker', 'scarf-woman', 'coat-man', 'skirt-woman'],
     korea: ['hanbok-woman', 'hanbok-man', 'korea-woman', 'hanbok-elder', 'hanbok-woman', 'korea-man'],
-    postwar: ['cap-man', 'coat-woman', 'suit-hat', 'tailored-woman', 'blouse-woman', 'coat-man', 'cloche-woman', 'cap-worker'],
-    eighties: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-6', 'modern-man-6', 'modern-woman-2', 'modern-man-7', 'modern-woman-7', 'modern-man-8'],
-    modern: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-2', 'modern-man-3', 'modern-woman-4', 'modern-man-4', 'modern-woman-3', 'modern-man-7', 'modern-woman-6', 'modern-man-8'],
+    postwar: ['cap-man', 'utility-woman', 'suit-hat', 'dress-woman', 'scarf-woman', 'coat-man', 'tailored-woman', 'cap-worker'],
+    eighties: ['modern-man-1', 'modern-woman-1', 'modern-man-9', 'modern-man-2', 'modern-woman-6', 'modern-man-6', 'modern-woman-2', 'modern-man-7', 'modern-woman-7', 'modern-man-8'],
+    modern: ['modern-man-1', 'modern-woman-1', 'modern-man-9', 'modern-man-2', 'modern-woman-2', 'modern-man-10', 'modern-man-3', 'modern-woman-4', 'modern-man-4', 'modern-woman-3', 'modern-man-7', 'modern-woman-6', 'modern-man-8'],
     // the spring of 2020: some already cover their mouths, some do not
-    careful: ['modern-woman-2-mask', 'modern-man-1', 'modern-man-3-mask', 'modern-woman-1', 'modern-man-6-mask', 'modern-woman-5-mask', 'modern-man-2', 'modern-woman-2-mask', 'modern-man-7'],
+    careful: ['modern-woman-2-mask', 'modern-man-11', 'modern-man-3-mask', 'modern-woman-1', 'modern-man-6-mask', 'modern-woman-5-mask', 'modern-man-2', 'modern-woman-2-mask', 'modern-man-7'],
     clinic: ['nurse', 'doctor', 'medic', 'doctor-woman'],
     future: ['future-man', 'future-woman', 'modern-man-3', 'future-woman', 'modern-woman-2'],
     lagos: ['lagos-woman', 'future-man', 'lagos-man', 'lagos-woman-2', 'modern-man-3'],
@@ -61,7 +61,7 @@ export const soldiery: Record<Period, string[]> = {
 export function periodOf(environment: EnvironmentId): Period {
     switch (environment) {
         case 'samarkand-day': case 'samarkand-dusk': case 'winter-march': case 'bibi-khanym-1404': case 'samarkand-roof-1404': case 'great-wall': case 'anatolia': return 'timurid';
-        case 'philadelphia': case 'philadelphia-winter': case 'valley-forge': case 'delaware-1776': case 'yorktown': case 'versailles': case 'london': return 'colonial';
+        case 'philadelphia': case 'philadelphia-winter': case 'valley-forge': case 'delaware-1776': case 'trenton-1776': case 'yorktown': case 'versailles': case 'london': return 'colonial';
         case 'paris-1789': case 'paris-terror': case 'varennes': case 'coach-house-1791': case 'sainte-menehould': case 'valmy': case 'marengo': return 'revolution';
         case 'senate-1825': case 'senate-1825-dusk': case 'assembly-1825': case 'winter-palace-1825': case 'fortress-1826': case 'siberia-1828': return 'imperial';
         case 'springfield': case 'night-train-1861': case 'sleeping-car-1861': case 'washington-1861': case 'charleston-harbor': case 'antietam': case 'gettysburg': case 'fords-theatre': return 'victorian';
@@ -71,7 +71,7 @@ export function periodOf(environment: EnvironmentId): Period {
         case 'london-1940': case 'sudeten-1938': case 'harwich-1940': case 'scapa-1941': case 'midway-1942': case 'el-alamein': case 'southwick-1944': case 'channel-1944': case 'normandy-1944': return 'wartime';
         case 'seoul-1983': return 'eighties';
         case 'seoul-1945': case 'busan-1950': case 'incheon-1950': case 'chosin-1950': case 'panmunjom-1953': case 'kaesong-1950': case 'hungnam-1950': case 'yeongdo-1951': return 'korea';
-        case 'reykjavik-1986': case 'bornholmer-1989': return 'eighties';
+        case 'serpukhov-1983': case 'reykjavik-1986': case 'bornholmer-1989': case 'barricade-1991': case 'union-hall-1991': case 'union-square-1991': return 'eighties';
         case 'mars-2150': return 'mars';
         case 'earth-2100': case 'lagos-gate-2100': case 'lift-2111': return 'lagos';
         case 'space-2200': case 'council-3000': return 'future';
