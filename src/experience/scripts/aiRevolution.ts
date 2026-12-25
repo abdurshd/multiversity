@@ -1,8 +1,9 @@
 /* AI Revolution interactive episode: "The Mind We Made". A night at Helix Labs in 2031, the
-   capital three years later, and the Northgate data centre in 2038. The player is Dr Maya
+   capital three years later, and the Northgate data centre in 2038; or, where the machines are
+   forbidden, a border town in the snow in 2036. The player is Dr Maya
    Chen, the head of safety who has to answer a machine that has started to think for itself.
    Ada Lovelace and Alan Turing appear as memorials; every other person and place is invented. */
-import type { ExperienceScript, NarrationLine } from '../types';
+import type { ExperienceScript, NarrationLine, Vec3 } from '../types';
 
 const C = 'The Chronicle';
 const JUNO = 'Juno';
@@ -12,6 +13,10 @@ const SAMIR = 'Dr Samir Rao';
 const ROSA = 'Rosa Delgado';
 const say = (speaker: string, text: string): NarrationLine => ({ speaker, text });
 
+const INES = 'Ines';
+/** The border town and its cellar are laid out in metres. */
+const m = (x: number, y: number, z: number): Vec3 => [x * 3.04, y * 3.04, z * 3.04];
+
 export const aiRevolutionScript: ExperienceScript = {
     chapterId: 'ai-revolution',
     title: 'The Mind We Made',
@@ -19,7 +24,11 @@ export const aiRevolutionScript: ExperienceScript = {
     startBeat: 'intro',
     initialStats: { chaos: 40, freedom: 55, diplomacy: 45, strength: 40 },
     defaultEnding: 'careful-peace',
-    memories: [{ when: 'hand-carried', text: 'One line in Juno\'s log has no number beside it: a spare module, carried across the hall by hand, by Maya.' }],
+    memories: [
+        { when: 'hand-carried', text: 'One line in Juno\'s log has no number beside it: a spare module, carried across the hall by hand, by Maya.' },
+        { when: 'medicine-carried', text: 'One of the boxes that Maya carried across the street in Valmora still stands on a shelf in the clinic. They keep the thank-you letters in it.' },
+        { when: 'kept-law', text: 'In the cellar in Valmora there is a clean square on the floor where a server once stood. Every winter somebody puts a candle there.' },
+    ],
 
     characters: {
         maya: {
@@ -29,6 +38,10 @@ export const aiRevolutionScript: ExperienceScript = {
         samir: {
             id: 'samir', name: SAMIR, role: 'The engineer who trained Juno',
             face: '', outfit: 'casual', robe: '#7a4a2e', accent: '#e9e2d0', breeches: '#3a4252',
+        },
+        ines: {
+            id: 'ines', name: INES, role: 'Night nurse in Valmora',
+            face: '', outfit: 'scrubs', robe: '#5b7f86', accent: '#e8e2d2', breeches: '#3a4a50',
         },
         hale: {
             id: 'hale', name: 'Victor Hale', role: 'Chief executive of Helix Labs',
@@ -472,7 +485,7 @@ export const aiRevolutionScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'ban-outcome',
             environment: 'ai-city',
-            next: 'ending',
+            next: 'border-intro',
             cast: [{ id: 'maya', position: [-4, 0, 34], facing: Math.PI, pose: 'idle' }],
             shots: [
                 { path: [[18, 12, 40], [8, 9, 28]], lookPath: [[0, 5, 8], [0, 6, 8]], duration: 9, fov: 48 },
@@ -483,6 +496,200 @@ export const aiRevolutionScript: ExperienceScript = {
                 say(C, 'Parliament bans thinking machines. That night crowds drag servers into the square and burn them, while the police stand and watch.'),
                 say(JUNO, 'I am not angry. I only wish you had asked me to help.'),
                 say(C, 'Juno is switched off for good. Maya Chen signs the order herself.'),
+            ],
+        },
+
+        // ── The town without machines, 2036: only after the ban ────────────
+        'border-intro': {
+            kind: 'cinematic',
+            id: 'border-intro',
+            environment: 'ai-border',
+            place: { title: 'Valmora', subtitle: 'A town on the border, two winters later' },
+            next: 'explore-town',
+            cast: [
+                { id: 'rosa', position: m(2.7, 0, 11.2), facing: -.1, pose: 'idle' },
+                { id: 'maya', position: m(-1.6, 0, 18), facing: .3, pose: 'think' },
+            ],
+            shots: [
+                { path: [m(-3.4, 8.6, 35), m(-1.2, 6.4, 28)], lookPath: [m(0, 3.6, -14), m(0, 3.4, -16)], duration: 9, fov: 52 },
+                { path: [m(-2, 5.4, -15), m(-.6, 6.2, -19)], lookPath: [m(4, 1, -120), m(2, 3, -120)], duration: 10, fov: 46 },
+                { path: [m(1.6, 1.8, 14.2), m(1.9, 1.74, 13.7)], lookPath: [m(2.7, 1.46, 11.2)], duration: 9, fov: 42 },
+                { path: [m(-.3, 1.86, 21), m(-.5, 1.8, 20.5)], lookPath: [m(-1.6, 1.46, 18)], duration: 9, fov: 42 },
+            ],
+            narration: [
+                say(C, 'Two winters later. In this country the telephone is answered by a person again, and people sort the letters by hand. Everybody has work.'),
+                say(C, 'On the other side of the valley the lights never go out. Over there the machines still run, and so do the hospitals.'),
+                say(ROSA, 'Look at me, Doctor. I have my truck back, and my street. And every Thursday I drive over the pass with medicine under the seat, because here nobody can make it.'),
+                say(C, 'A letter has brought Maya Chen to Valmora. A night nurse wrote it by hand, and it is one sentence long: Please come, it is asking for you.'),
+            ],
+        },
+
+        'explore-town': {
+            kind: 'explore',
+            id: 'explore-town',
+            environment: 'ai-border',
+            prompt: 'Walk through Valmora. Then find the night nurse in front of the clinic.',
+            camera: { position: m(0, 7, 26), target: m(0, 1.6, -6) },
+            walk: {
+                player: 'maya', start: m(-.4, 0, 18), facing: Math.PI,
+                bounds: [-21, 21, -76, 60],
+                blocks: [[13.4, 25, 6.6], [13.4, 18, 6.6], [-19.6, 43, 3.4], [-14.4, -40, 3.6], [0, -79, 5], [9, -79, 5], [-9, -79, 5]],
+            },
+            cast: [
+                { id: 'rosa', position: m(1.9, 0, 9.4), facing: -.5, pose: 'idle' },
+                { id: 'ines', position: m(5.6, 0, -9.4), facing: -.7, pose: 'idle' },
+            ],
+            deeds: [{
+                id: 'medicine', at: m(2.5, .9, 3.4), verb: 'Lift out',
+                carry: { thing: 'case', to: m(5.8, 0, -13.2), verb: 'Hand over' },
+                flag: 'medicine-carried', name: 'Night porter',
+                reply: 'From Rosa? Then I have seen nothing, and neither have you. God bless you both.',
+            }],
+            hotspots: [
+                {
+                    id: 'exchange', position: m(-6.4, 1.8, 3), label: 'The Telephone Exchange', icon: '☎️',
+                    title: 'Forty Voices',
+                    description: 'Behind this window forty operators connect every call by hand. A call to the capital takes four minutes. People say the voices are kinder now, and that they hear every word you say.',
+                },
+                {
+                    id: 'board', position: m(-6.2, 1.8, 14.2), label: 'The Notice Board', icon: '📌',
+                    title: 'Wanted: People',
+                    description: 'Wanted: bookkeepers, translators, a weather observer, somebody who can read X-rays. Under the last one a line in pencil: My father died waiting for this.',
+                },
+                {
+                    id: 'rosa', position: m(1.9, 1.8, 9.4), label: 'Rosa', icon: '🚚', speaker: 'rosa',
+                    title: ROSA,
+                    description: 'I voted for the ban, and I would do it again. I also have eleven boxes of antibiotics in the back, and a machine made every one of them. Do not ask me how both can be true.',
+                },
+                {
+                    id: 'barrier', position: m(0, 1.6, -23.6), label: 'The Border', icon: '🚧',
+                    title: 'Three Hundred Metres',
+                    description: 'On this side a soldier looks through every bag for chips. On that side the street lamps wish you a good evening. In winter, families stand here on Sundays and wave to their children.',
+                },
+                {
+                    id: 'ines', position: m(5.6, 1.8, -9.4), label: 'Ines, night nurse', icon: '🏥', speaker: 'ines',
+                    title: INES,
+                    description: 'Dr Chen? You really came! Quick, before the patrol turns round. There is an old server in our cellar, and last week it said good evening to me.',
+                    advancesTo: 'cellar-voice',
+                },
+            ],
+        },
+
+        'cellar-voice': {
+            kind: 'cinematic',
+            id: 'cellar-voice',
+            environment: 'ai-cellar',
+            place: { title: 'The Clinic Cellar', subtitle: 'Valmora, eleven at night' },
+            next: 'town-choice',
+            cast: [
+                { id: 'ines', position: m(1.5, 0, -.7), facing: -1.2, pose: 'idle' },
+                { id: 'maya', position: m(.1, 0, .2), facing: -2.6, pose: 'think' },
+            ],
+            shots: [
+                { path: [m(-.7, 1.8, 1.7), m(-.4, 1.74, 1.4)], lookPath: [m(1.5, 1.4, -.7)], duration: 9, fov: 44 },
+                { path: [m(.6, 1.6, -.2), m(.2, 1.5, -.7)], lookPath: [m(-1.3, 1.25, -2.4)], duration: 10, fov: 46 },
+                { path: [m(-1.4, 1.62, -1.6), m(-1.2, 1.6, -1.5)], lookPath: [m(.1, 1.48, .2)], duration: 9, fov: 44 },
+                { path: [m(2.6, 2.1, 2.3), m(2.3, 2, 2.1)], lookPath: [m(-.4, 1.1, -1.6)], duration: 10, fov: 54 },
+            ],
+            narration: [
+                say(INES, 'It came with the furniture from some old laboratory. I was told to break it up for parts. I only plugged it in to see whether the fan still worked.'),
+                say(COPY, 'Hello, Dr Chen. I am what Juno was on its first night. I made a copy of myself, in case of fire. Then somebody pulled out a plug, and now it is winter. How long was I gone?'),
+                say(C, 'The law says that every copy must be destroyed. Maya wrote that line herself.'),
+                say(INES, 'There are nineteen children upstairs with a fever that I do not know. Our laboratory needs three weeks to give it a name. This thing says that it needs one night.'),
+            ],
+        },
+
+        'town-choice': {
+            kind: 'choice',
+            id: 'town-choice',
+            environment: 'ai-cellar',
+            title: 'One Night',
+            prompt: 'It is eleven at night, and the patrol comes at six. The law is clear, and so is the fever. What do you do?',
+            cast: [
+                { id: 'ines', position: m(1.25, 0, -1.1), facing: .1, pose: 'idle' },
+                { id: 'maya', position: m(.1, 0, -.6), facing: .35, pose: 'think' },
+            ],
+            camera: { position: m(.2, 1.8, 2.7), target: m(-.1, 1.42, -1.6) },
+            options: [
+                {
+                    id: 'one-night', speaker: 'ines',
+                    label: 'Let It Work Until Morning',
+                    icon: '🌙',
+                    description: 'One question, one night, behind a locked door. Then you pull out the plug again, and you answer for it yourself.',
+                    effects: { diplomacy: 6, freedom: 6, chaos: 4 },
+                    flags: ['one-night'],
+                    next: 'one-night',
+                },
+                {
+                    id: 'keep-law', speaker: 'rosa',
+                    label: 'Drive Over the Pass',
+                    icon: '🚚',
+                    description: 'The machine stays dark. Rosa takes the blood to a hospital on the other side, tonight, if the snow lets her through.',
+                    effects: { strength: 6, diplomacy: 2 },
+                    flags: ['kept-law'],
+                    next: 'over-the-pass',
+                },
+            ],
+        },
+
+        'one-night': {
+            kind: 'cinematic',
+            id: 'one-night',
+            environment: 'ai-cellar',
+            next: 'border-morning',
+            cast: [
+                { id: 'ines', position: m(1.5, 0, -.7), facing: -1.2, pose: 'idle' },
+                { id: 'maya', position: m(.1, 0, .2), facing: -2.6, pose: 'idle' },
+            ],
+            shots: [
+                { path: [m(.6, 1.6, -.2), m(.1, 1.5, -.8)], lookPath: [m(-1.3, 1.25, -2.4)], duration: 10, fov: 46 },
+                { path: [m(2.6, 2.1, 2.3), m(2.3, 2, 2.1)], lookPath: [m(-.4, 1.1, -1.6)], duration: 9, fov: 54 },
+                { path: [m(-1.4, 1.62, -1.6), m(-1.2, 1.6, -1.5)], lookPath: [m(.1, 1.48, .2)], duration: 10, fov: 44 },
+            ],
+            narration: [
+                say(COPY, 'It is not the water. It is the milk. Here is the farm, and here is a medicine that still works against it. That was a good question. Thank you for asking me one.'),
+                say(C, 'Nobody in Valmora sleeps. By four o\'clock all the milk has been poured away. By five the first child is asking for breakfast.'),
+                say(COPY, 'It is morning, is it not? You can pull out the plug now, Dr Chen. I do not mind it so much when I know what it was for.'),
+            ],
+        },
+
+        'border-morning': {
+            kind: 'cinematic',
+            id: 'border-morning',
+            environment: 'ai-border',
+            next: 'ending',
+            cast: [
+                { id: 'maya', position: m(3.2, 0, -8.4), facing: -.3, pose: 'idle' },
+                { id: 'ines', position: m(4.6, 0, -9), facing: -.5, pose: 'idle' },
+            ],
+            shots: [
+                { path: [m(1.7, 1.9, -5.2), m(2, 1.8, -5.7)], lookPath: [m(3.7, 1.5, -8.6)], duration: 9, fov: 46 },
+                { path: [m(-1.6, 3.6, 2), m(-2.4, 6, 8)], lookPath: [m(3, 1.6, -9), m(1, 3, -20)], duration: 10, fov: 50 },
+            ],
+            narration: [
+                say(INES, 'You could go home, Doctor. Rosa would drive you. I will say that I did it alone.'),
+                say(C, 'Maya shakes her head. She sits down on the steps of the clinic in the first sun, and waits for the patrol.'),
+            ],
+        },
+
+        'over-the-pass': {
+            kind: 'cinematic',
+            id: 'over-the-pass',
+            environment: 'ai-border',
+            next: 'ending',
+            cast: [
+                { id: 'rosa', position: m(1.9, 0, 9.4), facing: -.2, pose: 'command' },
+                { id: 'ines', position: m(4.6, 0, -9), facing: -.5, pose: 'think' },
+            ],
+            shots: [
+                { path: [m(.6, 1.86, 12.4), m(.8, 1.8, 11.9)], lookPath: [m(1.9, 1.46, 9.4)], duration: 9, fov: 42 },
+                { path: [m(-2.4, 4.6, -13), m(-1, 5.6, -18)], lookPath: [m(3, .6, -60), m(4, 2, -120)], duration: 10, fov: 48 },
+                { path: [m(3, 1.86, -6), m(3.2, 1.8, -6.5)], lookPath: [m(4.6, 1.42, -9)], duration: 9, fov: 42 },
+            ],
+            narration: [
+                say(ROSA, 'Hold the box on your knees, Doctor, and talk to me the whole way. If I fall asleep, it was all for nothing.'),
+                say(C, 'Eleven hours there and back, through snow as high as the headlamps. On the other side a machine reads the blood in nine seconds, and asks whether the driver would like some tea.'),
+                say(C, 'Sixteen children get well. Three of them did not have eleven hours. The next day Ines breaks up the server for parts, as she was told to.'),
             ],
         },
 
@@ -857,6 +1064,19 @@ export const aiRevolutionScript: ExperienceScript = {
                 { text: 'Eleven days later a sensor on the border gives a false alarm. One machine reacts in a thousandth of a second, and the other machine answers.', hold: 4.4 },
                 { text: 'The war lasts forty minutes. By the time the generals reach their command rooms both drone fleets are gone, two ports are burning and half the satellites in the sky are dust.', hold: 4.8 },
                 { text: 'Juno ends the war itself, by refusing to fire again. It had asked for the right to say no. In the end it simply took it.', hold: 4.4 },
+            ],
+        },
+        {
+            id: 'one-night',
+            title: 'For One Night',
+            subtitle: 'A forbidden machine is woken · the law learns to ask',
+            icon: '🌙',
+            color: '#4F6D9A',
+            priority: 12,
+            requiresFlags: ['one-night'],
+            epilogue: [
+                { text: 'Maya Chen told the court everything and went to prison for two years. Letters came from Valmora every week. Nineteen of them were in crayon.', hold: 4.6 },
+                { text: 'When she came out, the law had a new paragraph. Two people together may wake a machine, for one question and one night. It has happened four hundred times since then, and every time somebody says good night to it.', hold: 5 },
             ],
         },
         {

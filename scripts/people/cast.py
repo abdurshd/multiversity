@@ -193,6 +193,13 @@ HEROES = {
     'tanaka': dict(avatar='Female_Adult_03', garment='labcoat', shell=True, vest=.06, neckline='plain', dye={'torso': '#39424e', 'thigh+calf': '#2b3038'}, materials=dict(cloth='#e6ecf0', trim='#7fb8d8', dark='#9fb0ba')),
     'ngozi': dict(avatar='Business_Female_01', bald=True, garment='dress', flare=.14, folds=9, hem=.12, hat='headwrap', neck='none', materials=dict(cloth='#b4532f', sash='#e0a53a', hat='#d9892f', hat2='#7a2f3a')),
     'bayo': dict(avatar='Construction_Male_03', **uniform('#e0a53a')),
+    'ife': dict(avatar='Business_Female_01', garment='tunic', shell=True, stand=True, belt=True, dye={'thigh+calf': '#24435a'}, materials=dict(cloth='#2f6b86', trim='#e0a53a', leather='#7a2f3a')),
+    # ── The other side of the border, and a lane in Hankou ──
+    'ines': dict(avatar='Female_Adult_14', garment='labcoat', shell=True, vest=.062, bottom=.08, neckline='plain', buttons=[], dye={'torso': '#8fb3a8', 'thigh+calf': '#4a5a5c'}, age=.35, materials=dict(cloth='#7a4a3c', dark='#5f382d')),
+    'linmei-coat': dict(avatar='Medical_Female_01', garment='greatcoat', shell=True, belt=False, buttons=[.03], rows=4, sleeve=.012, dye={'thigh+calf': '#2b2f36'}, materials=dict(cloth='#2f5a63', gold='#1f2a2e')),
+    'wu': dict(avatar='Female_Adult_11', garment='greatcoat', shell=True, belt=False, buttons=[.02], rows=5, sleeve=.014, dye={'thigh+calf': '#2f3036'}, grey='#8f8a86', age=.9, materials=dict(cloth='#7a3a30', gold='#2b2320')),
+    'luo': dict(avatar='Male_Adult_10', tone='#cf9a6c', garment='labcoat', shell=True, vest=.05, bottom=.1, neckline='plain', buttons=[], dye={'torso': '#5a6a74', 'thigh+calf': '#33373d'}, grey='#6f6b68', age=.6, materials=dict(cloth='#e6e4dc', dark='#c9c6bc')),
+    'yong': dict(avatar='Business_Male_02', garment='greatcoat', shell=True, belt=False, bottom=.04, buttons=[.008], rows=5, sleeve=.014, dye={'thigh+calf': '#2c3440'}, materials=dict(cloth='#2f558a', gold='#c9ccd0')),
     'lin': dict(avatar='Business_Male_02', garment='tunic', shell=True, stand=True, belt=True, dye={'thigh+calf': '#5a3a2c'}, materials=dict(cloth='#a8563a', trim='#ffcf8a', leather='#3a2a22')),
     'tomas': dict(avatar='Construction_Male_06', cap=.05, hair=dict(), **uniform('#7d6a55'), materials=dict(hair='#4a3525')),
     'admiral': dict(avatar='Pilot_Male_02', garment='tunic', stand=True, epaulettes='flat', **uniform('#dfe6ec'), materials=dict(cloth='#dfe6ec', trim='#5ab0ff')),
@@ -403,6 +410,8 @@ CROWD.update({
     'lagos-man': dict(avatar='Male_Adult_12', garment='robe', front='placket', sash=False, hem=.36, flare=.05, sleeve=.03, folds=7, hat='skullcap', dye={'thigh+calf': '#d9d2c2', 'foot': '#4a3526'}, materials=dict(cloth='#e8e2d6', trim='#c9a14a', hat='#7a2f3a', hat2='#c9a14a')),
     'lagos-woman': dict(avatar='Business_Female_01', bald=True, garment='dress', flare=.12, folds=9, hem=.1, hat='headwrap', neck='none', dyed=('cloth', 'hat'), materials=dict(cloth='#e8e2d6', sash='#e0a53a', hat='#f0e4c4', hat2='#7a2f3a')),
     'lagos-woman-2': dict(avatar='Business_Female_01', garment='tunic', shell=True, stand=True, belt=True, dye={'thigh+calf': '#c9d2da'}, materials=dict(cloth='#e6ebef', trim='#ffc94a', leather='#3a4a5a')),
+    'lagos-girl': dict(avatar='Female_Child_01', tone='#5e3d2a', bald=True, garment='dress', flare=.14, hem=.3, folds=13, hat='headwrap', dyed=('cloth', 'hat'), dye={'thigh+calf': '#5e3d2a', 'foot': '#c9a14a'}, materials=dict(cloth='#e8d9a8', sash='#2f6b86', hat='#e8d9a8', hat2='#b4532f')),
+    'lagos-boy': dict(avatar='Male_Child_01', tone='#5a3a28', tint=.5, dye={'torso+arm': ('#d8cdb4', dict(contrast=.2)), 'thigh+calf': '#4a5a6c'}),
     # Korea in the winters of the war: padded coats, a cloth tied over the hair
     'korea-man': dict(avatar='Male_Adult_10', tone='#d09a6c', bald=True, garment='greatcoat', shell=True, belt=False, buttons=[.01], rows=5, sleeve=.012, hat='padded-cap', dye={'torso': '#d9d2c2', 'thigh+calf': '#5a564c', 'foot': '#2f2a26'}, materials=dict(cloth='#d8d2c6', hat='#5f5a4c', fur='#4f4438', gold='#3a332b')),
     'korea-woman': dict(avatar='Female_Adult_11', bald=True, garment='hanbok', hat='shawl', folds=15, materials=dict(cloth='#d8d2c6', cloth2='#cfc6b4', sash='#8a8172', linen='#f3eee2', hat='#b9ad98')),

@@ -124,12 +124,15 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
     }, [[12, 60, 7], [-23, 61.5, 4.4], [-15, 61.5, 4.4], [-62, 71, 7], [-60, 60, 2.6], [-40, 60, 2.6], [30, 60, 2.6], [50, 60, 2.6], [70, 60, 2.6]], 0.05, 1.1),
 };
 
+/** Sets laid out at three units to the metre. */
+export const SMALL = new Set<EnvironmentId>(['lagos-gate-2100', 'lift-2111', 'ai-border', 'ai-cellar', 'covid-lane', 'covid-flat']);
+
 /** How much smaller than usual the player's figure, and so the camera's distance, is in a scene. */
 export const closeness = (place: EnvironmentId) => Math.min(1, (streets[place]?.scale ?? 1.55) / 1.55) ** .8;
 
 /** Scale of the player's figure in a scene, and with it how long a metre is there. */
 export const figureScale = (id: string, place: EnvironmentId) => id === 'witness' && streets[place]?.scale
-    || (place === 'mars-2150' ? 1.46 : place === 'samarkand-day' ? .74 : place === 'earth-2100' ? 1.66 : id === 'james' ? 1.246 : id === 'witness' ? 1.55 : 2.49);
+    || (place === 'mars-2150' ? 1.46 : place === 'samarkand-day' ? .74 : place === 'earth-2100' || SMALL.has(place) ? 1.66 : id === 'james' ? 1.246 : id === 'witness' ? 1.55 : 2.49);
 export const metreOf = (id: string, place: EnvironmentId) => figureScale(id, place) * 1.83;
 
 export const useStreetView = create<{ overhead: boolean }>(() => ({ overhead: false }));

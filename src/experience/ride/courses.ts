@@ -1,4 +1,4 @@
-/* The five ways: how the land lies, what one rides, and what is in the way. In metres and seconds; + is the left-hand side. */
+/* The six ways: how the land lies, what one rides, and what is in the way. In metres and seconds; + is the left-hand side. */
 import type { RideId } from '../types';
 import { FIELD, SHORE, smoothly } from './craft';
 import type { Going, Mount, Thing } from './drive';
@@ -171,4 +171,26 @@ const omaha: Course = {
     things: [...WAVE, ...SHELLS, ...WRECKS, ...STEEL, ...STAKES, ...HOGS],
 };
 
-export const COURSES: Record<RideId, Course> = { steppe, marne, mars, airlift, omaha };
+// ─── The drowned city before the sea gate of Lagos, 2100 ───────────────────
+const LAUNCH: Mount = { top: 10.4, cruise: 7.4, slow: 4.8, gain: .5, brake: .6, turn: .62, grip: 1.3, half: 1.65, reach: 4.4, wild: .8, gravity: 9.8, lean: .05, craft: 'boat' };
+
+/** Houses that stand in the water along the old street: how far along, how far from the middle, which of the four kinds. */
+export const HOUSES = Array.from({ length: 50 }, (_, i) => ({ z: 6 + Math.floor(i / 2) * 26 + (i % 2) * 11, off: (i % 2 ? -1 : 1) * (25 + (i * 7 % 5)), kind: (i * 5 + Math.floor(i / 7)) % 4 })).filter(({ z }) => Math.abs(z - 380) > 20 && z < 660);
+export const POSTS = ([[52, 5.4], [104, -6.6], [152, 4.2], [452, 8.4], [574, -8]] as const).map(([z, off], i): Thing => ({ id: `post-${i}`, z, off, radius: .6, blow: 'stone', loss: .45 }));
+export const BUSES = ([[204, -5.6], [223, 6.4], [243, -1.2]] as const).map(([z, off], i): Thing => ({ id: `bus-${i}`, z, off, radius: 1.5, long: 4, blow: 'cart', loss: .5 }));
+/** Water hyacinth, thick enough to walk on for a bird. */
+export const MATS = ([[78, -4], [128, 6.5], [176, -1.5], [268, 5], [304, -6], [338, 2], [424, -5.4], [476, 5.6], [536, -1.6], [604, 6], [646, -6]] as const).map(([z, off], i): Thing => ({ id: `mat-${i}`, z, off, radius: 2.7, blow: 'reeds', loss: .3, soft: true }));
+/** The bridge has lost its middle; its piers still stand, and one piece of the road leans in the gap. */
+export const BRIDGE = { z: 380, gap: 13 };
+export const RUINS = ([[380, 14.6, 1.7], [380, -14.6, 1.7], [373, 8.6, 2.2], [294, 10.4, 2]] as const).map(([z, off, radius], i): Thing => ({ id: `ruin-${i}`, z, off, radius, blow: 'stone', loss: .55 }));
+export const CRATES = ([[402, 3.2], [506, 3.6], [560, 5], [622, .8]] as const).map(([z, off], i): Thing => ({ id: `crate-${i}`, z, off, radius: .8, blow: 'cart', loss: .35 }));
+/** Canoes that make for the gate as well, and are slower. */
+export const CANOES = ([[284, -7.4], [302, 6.8], [334, -4.4], [356, 8.2], [374, 2.6]] as const).map(([z, off], i): Thing => ({ id: `canoe-${i}`, z, off, radius: .8, long: 2.6, pace: 3 + i * .1, until: 676 + i * 3, blow: 'cart', loss: .4 }));
+
+const lagoon: Course = {
+    metre: 1.5, par: 84, boom: [8.8, 5.4, 13], mount: LAUNCH,
+    lay: { seed: 2100, long: 700, half: 11.5, verge: 60, bends: [[16, 110, .8], [7, 47, 2]], waves: [], fall: () => -7, relief: () => () => 0 },
+    things: [...HOUSES.map(({ z, off }, i): Thing => ({ id: `house-${i}`, z, off, radius: 7, long: 2, blow: 'stone', loss: .5 })), ...POSTS, ...BUSES, ...MATS, ...RUINS, ...CRATES, ...CANOES],
+};
+
+export const COURSES: Record<RideId, Course> = { steppe, marne, mars, airlift, omaha, lagoon };

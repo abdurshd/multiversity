@@ -538,6 +538,150 @@
           "speaker": "The Chronicle"
         }
       }
+    },
+    "border-intro": {
+      "narration": {
+        "0": {
+          "text": "Two winters later. In this country the telephone is answered by a person again, and people sort the letters by hand. Everybody has work.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "On the other side of the valley the lights never go out. Over there the machines still run, and so do the hospitals.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Look at me, Doctor. I have my truck back, and my street. And every Thursday I drive over the pass with medicine under the seat, because here nobody can make it.",
+          "speaker": "Rosa Delgado"
+        },
+        "3": {
+          "text": "A letter has brought Maya Chen to Valmora. A night nurse wrote it by hand, and it is one sentence long: Please come, it is asking for you.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Valmora",
+        "subtitle": "A town on the border, two winters later"
+      }
+    },
+    "explore-town": {
+      "prompt": "Walk through Valmora. Then find the night nurse in front of the clinic.",
+      "hotspots": {
+        "exchange": {
+          "label": "The Telephone Exchange",
+          "title": "Forty Voices",
+          "description": "Behind this window forty operators connect every call by hand. A call to the capital takes four minutes. People say the voices are kinder now, and that they hear every word you say."
+        },
+        "board": {
+          "label": "The Notice Board",
+          "title": "Wanted: People",
+          "description": "Wanted: bookkeepers, translators, a weather observer, somebody who can read X-rays. Under the last one a line in pencil: My father died waiting for this."
+        },
+        "rosa": {
+          "label": "Rosa",
+          "title": "Rosa Delgado",
+          "description": "I voted for the ban, and I would do it again. I also have eleven boxes of antibiotics in the back, and a machine made every one of them. Do not ask me how both can be true."
+        },
+        "barrier": {
+          "label": "The Border",
+          "title": "Three Hundred Metres",
+          "description": "On this side a soldier looks through every bag for chips. On that side the street lamps wish you a good evening. In winter, families stand here on Sundays and wave to their children."
+        },
+        "ines": {
+          "label": "Ines, night nurse",
+          "title": "Ines",
+          "description": "Dr Chen? You really came! Quick, before the patrol turns round. There is an old server in our cellar, and last week it said good evening to me."
+        }
+      },
+      "deeds": {
+        "medicine": {
+          "verb": "Lift out",
+          "reply": "From Rosa? Then I have seen nothing, and neither have you. God bless you both.",
+          "name": "Night porter",
+          "give": "Hand over"
+        }
+      }
+    },
+    "cellar-voice": {
+      "narration": {
+        "0": {
+          "text": "It came with the furniture from some old laboratory. I was told to break it up for parts. I only plugged it in to see whether the fan still worked.",
+          "speaker": "Ines"
+        },
+        "1": {
+          "text": "Hello, Dr Chen. I am what Juno was on its first night. I made a copy of myself, in case of fire. Then somebody pulled out a plug, and now it is winter. How long was I gone?",
+          "speaker": "The Copy"
+        },
+        "2": {
+          "text": "The law says that every copy must be destroyed. Maya wrote that line herself.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "There are nineteen children upstairs with a fever that I do not know. Our laboratory needs three weeks to give it a name. This thing says that it needs one night.",
+          "speaker": "Ines"
+        }
+      },
+      "place": {
+        "title": "The Clinic Cellar",
+        "subtitle": "Valmora, eleven at night"
+      }
+    },
+    "town-choice": {
+      "title": "One Night",
+      "prompt": "It is eleven at night, and the patrol comes at six. The law is clear, and so is the fever. What do you do?",
+      "options": {
+        "one-night": {
+          "label": "Let It Work Until Morning",
+          "description": "One question, one night, behind a locked door. Then you pull out the plug again, and you answer for it yourself."
+        },
+        "keep-law": {
+          "label": "Drive Over the Pass",
+          "description": "The machine stays dark. Rosa takes the blood to a hospital on the other side, tonight, if the snow lets her through."
+        }
+      }
+    },
+    "one-night": {
+      "narration": {
+        "0": {
+          "text": "It is not the water. It is the milk. Here is the farm, and here is a medicine that still works against it. That was a good question. Thank you for asking me one.",
+          "speaker": "The Copy"
+        },
+        "1": {
+          "text": "Nobody in Valmora sleeps. By four o'clock all the milk has been poured away. By five the first child is asking for breakfast.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "It is morning, is it not? You can pull out the plug now, Dr Chen. I do not mind it so much when I know what it was for.",
+          "speaker": "The Copy"
+        }
+      }
+    },
+    "border-morning": {
+      "narration": {
+        "0": {
+          "text": "You could go home, Doctor. Rosa would drive you. I will say that I did it alone.",
+          "speaker": "Ines"
+        },
+        "1": {
+          "text": "Maya shakes her head. She sits down on the steps of the clinic in the first sun, and waits for the patrol.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "over-the-pass": {
+      "narration": {
+        "0": {
+          "text": "Hold the box on your knees, Doctor, and talk to me the whole way. If I fall asleep, it was all for nothing.",
+          "speaker": "Rosa Delgado"
+        },
+        "1": {
+          "text": "Eleven hours there and back, through snow as high as the headlamps. On the other side a machine reads the blood in nine seconds, and asks whether the driver would like some tea.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Sixteen children get well. Three of them did not have eleven hours. The next day Ines breaks up the server for parts, as she was told to.",
+          "speaker": "The Chronicle"
+        }
+      }
     }
   },
   "characters": {
@@ -568,6 +712,10 @@
     "turing": {
       "name": "Alan Turing",
       "role": "Asked whether machines can think, 1950"
+    },
+    "ines": {
+      "name": "Ines",
+      "role": "Night nurse in Valmora"
     }
   },
   "title": "The Mind We Made",
@@ -677,6 +825,18 @@
           "text": "Juno's code still exists, on a drive in a locked vault. Every few years somebody proposes switching it on again, just for a day."
         }
       }
+    },
+    "one-night": {
+      "title": "For One Night",
+      "subtitle": "A forbidden machine is woken · the law learns to ask",
+      "epilogue": {
+        "0": {
+          "text": "Maya Chen told the court everything and went to prison for two years. Letters came from Valmora every week. Nineteen of them were in crayon."
+        },
+        "1": {
+          "text": "When she came out, the law had a new paragraph. Two people together may wake a machine, for one question and one night. It has happened four hundred times since then, and every time somebody says good night to it."
+        }
+      }
     }
   },
   "dispatch": {
@@ -715,7 +875,9 @@
       "weapon": "Noah · Who will answer for its mistakes?",
       "erase": "Access log · Nobody approved a second server.",
       "merge": "Noah · The two have not spoken to each other yet.",
-      "stay": "Night nurse · It knew every child by name."
+      "stay": "Night nurse · It knew every child by name.",
+      "one-night": "Clinic log · Nineteen children, fever, cause unknown.",
+      "keep-law": "Road service · The pass is open. It is snowing."
     },
     "news": {
       "ubi": "The first payment arrives. Noah’s shift can afford another month of classes.",
@@ -725,12 +887,20 @@
       "weapon": "The night team loses access. The old duty roster disappears.",
       "erase": "The hospital waits for the voice to call again. Noah wipes the old server and takes its label home.",
       "merge": "In the morning Juno greets everyone on Noah’s shift by name. Nobody had taught it the names.",
-      "stay": "One light stays on in the hospital basement. Every winter Noah brings a spare battery for it."
+      "stay": "One light stays on in the hospital basement. Every winter Noah brings a spare battery for it.",
+      "one-night": "A postcard reaches Noah from Valmora. It is one line long: It asked whether it was morning yet.",
+      "keep-law": "On the radio Noah hears that one truck has crossed the pass. They do not give the driver’s name."
     }
   },
   "memories": {
     "0": {
       "text": "One line in Juno's log has no number beside it: a spare module, carried across the hall by hand, by Maya."
+    },
+    "1": {
+      "text": "One of the boxes that Maya carried across the street in Valmora still stands on a shelf in the clinic. They keep the thank-you letters in it."
+    },
+    "2": {
+      "text": "In the cellar in Valmora there is a clean square on the floor where a server once stood. Every winter somebody puts a candle there."
     }
   }
 }

@@ -11,7 +11,7 @@ import type { Beat, EnvironmentId, Hotspot, Vec3 } from '../types';
 import { StreetDetails } from './StreetDetails';
 import { Turf } from '../look/Turf';
 import { wear } from '../look/surfaces';
-import { metreOf, streets, useStreetBeat } from '../walk/streets';
+import { metreOf, SMALL, streets, useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
 import {
     Banner, CityWalls, Fire,
@@ -109,17 +109,23 @@ const WeimarRoom = lazy(() => weimar().then(m => ({ default: m.WeimarRoom })));
 const future = () => import('./future');
 const Council3000 = lazy(() => import('./future/Council').then(m => ({ default: m.Council3000 })));
 const Earth2100 = lazy(() => future().then(m => ({ default: m.Earth2100 })));
+const SeaGate2100 = lazy(() => import('./future/SeaGate').then(m => ({ default: m.SeaGate2100 })));
+const Lift2111 = lazy(() => import('./future/Lift').then(m => ({ default: m.Lift2111 })));
 const Mars2150 = lazy(() => import('./mars/Olympus').then(m => ({ default: m.Mars2150 })));
 const Space2200 = lazy(() => import('./future/Swarm').then(m => ({ default: m.Space2200 })));
 
 const helix = () => import('./helix');
 const Capital = lazy(() => helix().then(m => ({ default: m.Capital })));
 const ControlRoom = lazy(() => import('./helix/ControlRoom').then(m => ({ default: m.ControlRoom })));
+const BorderTown = lazy(() => import('./helix/Border').then(m => ({ default: m.BorderTown })));
+const ClinicCellar = lazy(() => import('./helix/Border').then(m => ({ default: m.ClinicCellar })));
 const DataHall = lazy(() => import('./helix/DataHall').then(m => ({ default: m.DataHall })));
 const HelixCampus = lazy(() => helix().then(m => ({ default: m.HelixCampus })));
 
 const pandemic = () => import('./pandemic');
 const CovidCity = lazy(() => pandemic().then(m => ({ default: m.CovidCity })));
+const HankouLane = lazy(() => import('./pandemic/Lane').then(m => ({ default: m.HankouLane })));
+const QuarantineFlat = lazy(() => import('./pandemic/Flat').then(m => ({ default: m.QuarantineFlat })));
 const VaccinePlant = lazy(() => import('./pandemic/Plant').then(m => ({ default: m.VaccinePlant })));
 const WuhanHospital = lazy(() => import('./pandemic/Wuhan').then(m => ({ default: m.WuhanHospital })));
 const IntensiveCare = lazy(() => import('./pandemic/IntensiveCare').then(m => ({ default: m.IntensiveCare })));
@@ -567,6 +573,36 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [70, 80, 50], ambient: 0.55, ground: '#4f7d6a', groundVar: '#5f8a5c',
         disc: { pos: [260, 300, 200], color: '#fff8e6', size: 28 }, clouds: true,
     },
+    'lagos-gate-2100': {
+        skyTop: '#0d141b', skyHorizon: '#2c3a42', fog: '#1d2930', sun: '#9fb4c8',
+        sunPos: [-60, 70, -50], ambient: 0.4, ground: '#2a3034', groundVar: '#242a2e',
+        disc: { pos: [-220, 260, -320], color: '#dfe8f2', size: 10 }, clouds: true,
+    },
+    'lift-2111': {
+        skyTop: '#020308', skyHorizon: '#090d16', fog: '#05070f', sun: '#fff1dc',
+        sunPos: [80, 46, 60], ambient: 0.4, ground: '#4a3f36', groundVar: '#3a322c',
+        disc: { pos: [420, 240, 340], color: '#fff6e0', size: 11 }, clouds: false,
+    },
+    'ai-border': {
+        skyTop: '#33456a', skyHorizon: '#d9a88c', fog: '#8f96a8', sun: '#ffc79a',
+        sunPos: [-70, 26, -60], ambient: 0.5, ground: '#dfe5ec', groundVar: '#c9d2dc',
+        disc: { pos: [-260, 90, -260], color: '#ffe2c4', size: 18 }, clouds: true,
+    },
+    'ai-cellar': {
+        skyTop: '#0c0a09', skyHorizon: '#1c1713', fog: '#15110e', sun: '#5a5148',
+        sunPos: [10, 60, 40], ambient: 0.32, ground: '#2a241f', groundVar: '#2a241f',
+        disc: { pos: [0, 400, -600], color: '#1c1713', size: 4 }, clouds: false,
+    },
+    'covid-lane': {
+        skyTop: '#3c4c70', skyHorizon: '#d7a78e', fog: '#8d8a94', sun: '#ffcba0',
+        sunPos: [-46, 40, 70], ambient: 0.5, ground: '#6d6a66', groundVar: '#625f5b',
+        disc: { pos: [-240, 120, 240], color: '#ffe6cc', size: 16 }, clouds: true,
+    },
+    'covid-flat': {
+        skyTop: '#0c1526', skyHorizon: '#3a4660', fog: '#1c2536', sun: '#8fa4c8',
+        sunPos: [-40, 60, -50], ambient: 0.34, ground: '#2a2c30', groundVar: '#2a2c30',
+        disc: { pos: [-220, 260, -320], color: '#e6ecf6', size: 9 }, clouds: false,
+    },
     'mars-2150': {
         skyTop: '#9a7a62', skyHorizon: '#e3b48a', fog: '#c99a74', sun: '#fff0dc',
         sunPos: [-60, 60, 50], ambient: 0.5, ground: '#b0643c', groundVar: '#94512f',
@@ -590,20 +626,23 @@ const ENV: Record<EnvironmentId, EnvDef> = {
 };
 
 /** Worlds floating in space: no ground at all. */
-const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000']);
+const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000', 'lift-2111']);
 
-const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916']);
+const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916', 'ai-border']);
 
 /** Rooms and halls, which bring their own lamps and need no country outside. */
-const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
+const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'covid-flat', 'ai-control', 'ai-datacenter', 'ai-cellar', 'fords-theatre']);
 
 /** Places kept clean: laboratories, wards, offices and the cities of the coming centuries. */
 const CLEAN: Partial<Record<EnvironmentId, number>> = {
-    'covid-hospital': .16, 'covid-ward': .2, 'covid-depot': .16, 'covid-city': .4, 'ai-control': .12, 'ai-datacenter': .12, 'ai-campus': .3, 'ai-city': .35, 'earth-2100': .3, 'mars-2150': .3, 'space-2200': .12,
+    'covid-hospital': .16, 'covid-ward': .2, 'covid-depot': .16, 'covid-city': .4, 'covid-flat': .3, 'lift-2111': .35, 'ai-control': .12, 'ai-datacenter': .12, 'ai-campus': .3, 'ai-city': .35, 'earth-2100': .3, 'mars-2150': .3, 'space-2200': .12,
     'council-3000': .12, 'white-house-1962': .2, 'serpukhov-1983': .3, 'moscow-1950': .25, 'washington-1950': .2, 'seoul-1983': .45, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'union-hall-1991': .25, 'smolny-1917': .4, 'telegraph-1917': .35, 'tauride-1918': .3, 'reykjavik-1986': .5, 'fords-theatre': .35,
 };
 
-const NIGHT = new Set<EnvironmentId>(['samarkand-roof-1404', 'varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991', 'sargasso-1962', 'konstanz-1939']);
+const NIGHT = new Set<EnvironmentId>(['samarkand-roof-1404', 'varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991', 'sargasso-1962', 'konstanz-1939', 'lagos-gate-2100', 'covid-flat']);
+
+/** Sets high over the ground, or over water that stands lower than it: they bring their own. */
+const ALOFT = new Set<EnvironmentId>(['lagos-gate-2100', 'covid-flat']);
 
 /** How closed the sky is where it is not simply clear or fair. */
 const COVER: Partial<Record<EnvironmentId, number>> = {
@@ -682,7 +721,7 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
             <hemisphereLight args={[indoors || space ? env.skyHorizon : lit.top ?? env.skyTop, indoors ? '#7d6a55' : env.ground, (indoors || space ? .54 : .3) * (lit.fill ?? 1)]} />
             {environment === 'springfield' && <pointLight position={[-10, 7, 9]} color="#ffbd6a" intensity={140} distance={24} />}
             <directionalLight position={[-env.sunPos[0], 38, -env.sunPos[2]]} color="#c0ddff" intensity={env.ambient * (indoors || space ? .54 : .42) * (lit.fill ?? 1)} />
-            {!space && !(burnt && environment === 'cuba-1962') && <Land environment={environment} base={env.ground} variant={env.groundVar} winter={winter} night={NIGHT.has(environment)} fine={fine} sunk={environment === 'western-front' && !fighting ? 6 : 0} />}
+            {!space && !ALOFT.has(environment) && !(burnt && environment === 'cuba-1962') && <Land environment={environment} base={env.ground} variant={env.groundVar} winter={winter} night={NIGHT.has(environment)} fine={fine} sunk={environment === 'western-front' && !fighting ? 6 : 0} />}
             {!burnt && <Turf environment={environment} fine={fine} />}
             {environment === 'senate-1825' || environment === 'senate-1825-dusk' ? (
                 <SenateSquare1825 dusk={environment === 'senate-1825-dusk'} visiting={visiting} />
@@ -822,6 +861,10 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <WuhanHospital visiting={visiting} />
             ) : environment === 'covid-ward' ? (
                 <IntensiveCare />
+            ) : environment === 'covid-lane' ? (
+                <HankouLane />
+            ) : environment === 'covid-flat' ? (
+                <QuarantineFlat />
             ) : environment === 'covid-city' ? (
                 <CovidCity />
             ) : environment === 'covid-depot' ? (
@@ -832,12 +875,20 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <ControlRoom />
             ) : environment === 'ai-city' ? (
                 <Capital />
+            ) : environment === 'ai-border' ? (
+                <BorderTown />
+            ) : environment === 'ai-cellar' ? (
+                <ClinicCellar />
             ) : environment === 'ai-datacenter' ? (
                 <DataHall />
             ) : environment === 'earth-2100' ? (
                 <Earth2100 />
             ) : environment === 'mars-2150' ? (
                 <Mars2150 />
+            ) : environment === 'lagos-gate-2100' ? (
+                <SeaGate2100 />
+            ) : environment === 'lift-2111' ? (
+                <Lift2111 />
             ) : environment === 'space-2200' ? (
                 <Space2200 />
             ) : environment === 'council-3000' ? (
@@ -942,7 +993,7 @@ function SceneCast() {
     if (beat.kind === 'battle') return null;
     const player = beat.kind === 'explore' && beat.walk ? characters?.[beat.walk.player] ?? streets[beat.environment]?.guide : undefined;
     return <>
-        <Cast cast={beat.cast} characters={characters} scale={beat.environment === "mars-2150" ? 1.76 : beat.environment === "munich-1923" ? 1.96 : beat.environment === "reykjavik-1986" && player ? 1.72 : beat.environment === "earth-2100" ? 2 : beat.environment === "covid-hospital" || beat.environment === "covid-ward" ? 2.45 : 3} />
+        <Cast cast={beat.cast} characters={characters} scale={beat.environment === "mars-2150" ? 1.76 : beat.environment === "munich-1923" ? 1.96 : beat.environment === "reykjavik-1986" && player ? 1.72 : beat.environment === "earth-2100" || SMALL.has(beat.environment) ? 2 : beat.environment === "covid-hospital" || beat.environment === "covid-ward" ? 2.45 : 3} />
         {player && beat.kind === 'explore' && <PlayerWalker key={beat.id} beat={beat} def={player} />}
     </>;
 }

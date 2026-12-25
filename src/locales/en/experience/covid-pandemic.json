@@ -502,6 +502,224 @@
           "speaker": "The Chronicle"
         }
       }
+    },
+    "lane-intro": {
+      "narration": {
+        "0": {
+          "text": "A suspended doctor has no patients. So Lin Mei puts on a mask and joins the people who go from door to door with a list of names.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "They are called contact tracers. They ask everyone who has fallen ill the same question: who did you eat with, talk to, laugh with? Then they go and knock on those doors too.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Sixty-two doors in this lane, Dr Lin. The cook in the noodle shop carried soup to the market every morning. Last night he began to cough.",
+          "speaker": "Nurse Chen Jing"
+        },
+        "3": {
+          "text": "The last trains leave Wuhan tonight. From nine o'clock nobody will be able to go in or out.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "An Old Lane in Hankou",
+        "subtitle": "Wuhan, 3 January 2020"
+      }
+    },
+    "explore-lane": {
+      "prompt": "Follow the names on your list down the lane. Then speak to the cook's son at the gate.",
+      "hotspots": {
+        "list": {
+          "label": "The List",
+          "title": "Who Sat Next to Whom",
+          "description": "Names, arrows, telephone numbers. One man at the market had lunch with nine people. Those nine had dinner with sixty. On paper a virus looks like a family tree."
+        },
+        "wu": {
+          "label": "Auntie Wu",
+          "title": "Auntie Wu",
+          "description": "I know every door in this lane, and who owes money to whom. Whoever must stay in lets down a basket, and I fill it. Nobody goes hungry behind a closed door. Not in my lane!"
+        },
+        "tables": {
+          "label": "The Long Tables",
+          "title": "The New Year Dinner",
+          "description": "At New Year the whole lane eats here together, two hundred people, elbow to elbow. The lanterns are already up. The tables will stay folded against the wall."
+        },
+        "luo": {
+          "label": "Luo, the cook",
+          "title": "Luo Dayong",
+          "description": "It is only a cold! I have one every winter. Who helped me with the pots? My son, every morning this week. He is at the gate with his bag. His train goes at nine."
+        },
+        "yong": {
+          "label": "The cook's son",
+          "title": "Luo Yong",
+          "description": "Doctor, I feel fine, look at me. On Monday I start work in Shanghai. It took me two years to get that job. If I am not on this train, somebody else will have it."
+        }
+      },
+      "deeds": {
+        "basket": {
+          "verb": "Pick up",
+          "reply": "Two cabbages! Tell Wu that she is an angel, and that she forgot the ginger. And you, girl, put on a scarf.",
+          "name": "Grandmother Xu, at her window",
+          "give": "Tie to the rope"
+        }
+      }
+    },
+    "lane-choice": {
+      "title": "The Nine O'Clock Train",
+      "prompt": "Luo Yong has no fever and no cough. But all week he stood next to a man who has both. His train leaves in forty minutes.",
+      "options": {
+        "stop-train": {
+          "label": "Keep Him Here",
+          "description": "Fourteen days in his room, though he may be perfectly well. You write to his employer yourself, and the lane feeds him."
+        },
+        "let-go": {
+          "label": "Let Him Go",
+          "description": "He promises to wear a mask, to sit alone, and to ring you if he coughs. You cannot prove that he is ill."
+        }
+      }
+    },
+    "kept-here": {
+      "narration": {
+        "0": {
+          "text": "Fourteen days. My boss will think that I am lying.",
+          "speaker": "Luo Yong"
+        },
+        "1": {
+          "text": "He lies awake and hears the train leave without him. On the third night he begins to cough. By the fifth he cannot smell his father's soup.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "He had met nobody else, so the arrows on the list end at his door. All but one. For ten minutes a doctor had stood in front of him and argued.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "let-go": {
+      "narration": {
+        "0": {
+          "text": "Thank you, Doctor. I will ring you every evening.",
+          "speaker": "Luo Yong"
+        },
+        "1": {
+          "text": "He keeps his promise. On the third evening he rings from a city of twenty-four million people, and he can hardly speak for coughing.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Nine people sat near him on the train. Eight of them are found. And for ten minutes a doctor had stood in front of him and argued, so now her own name is on the list.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "flat-intro": {
+      "narration": {
+        "0": {
+          "text": "Fourteen days between four walls. Twice a day Lin Mei takes her temperature and writes it on the door. Somebody leaves rice outside, knocks, and is gone.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Eleven million people are indoors now. The loudest thing in the street is a traffic light.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Then, at eight in the evening, somebody opens a window and shouts into the dark: Wuhan, jiayou! Keep going, Wuhan! A minute later it is thousands.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "That really happened, in our own history too, on the night of 27 January 2020.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "A Flat on the Ninth Floor",
+        "subtitle": "Wuhan, two weeks later"
+      }
+    },
+    "explore-flat": {
+      "prompt": "Your last evening in quarantine. Go out on the balcony, look at your map, and answer the telephone.",
+      "hotspots": {
+        "balcony": {
+          "label": "The Balcony",
+          "title": "Ten Thousand Windows",
+          "description": "Somebody is practising the flute, badly. Two old men are playing chess from balcony to balcony. On the tenth floor opposite, a boy is flashing his torch: three short ones, then a pause. He has done it every evening since Monday."
+        },
+        "door": {
+          "label": "The Door",
+          "title": "Twenty-Seven Numbers",
+          "description": "36.5. 36.6. 36.4. Lin Mei has sent hundreds of people home with this order: two weeks, one room, a thermometer. She had not known how long a morning is."
+        },
+        "map": {
+          "label": "The Map",
+          "title": "Pins and Threads",
+          "description": "Every pin is somebody who fell ill, every thread a shared meal, a lift, a taxi. In the first week there were forty new pins a day. This week there have been three."
+        },
+        "phone": {
+          "label": "Answer the Telephone",
+          "title": "Director Zhao",
+          "description": "Dr Lin. You are no longer suspended. The mayor is sitting next to me. Three new cases in a week, and New Year is in four days. He wants to know whether he may open the city. He will do whatever you say."
+        }
+      },
+      "deeds": {
+        "lamp": {
+          "verb": "Flash back",
+          "reply": "You saw me! You saw me! Same time tomorrow, all right?",
+          "name": "The boy with the torch"
+        }
+      }
+    },
+    "window-choice": {
+      "title": "Three Cases",
+      "prompt": "Eleven million people have been shut in for three weeks. On your map there are three new pins. What do you tell the mayor?",
+      "options": {
+        "two-more": {
+          "label": "Two More Weeks",
+          "description": "No trains, no banquets, New Year behind the window. Three sparks can still light a fire."
+        },
+        "open-gates": {
+          "label": "Open for New Year",
+          "description": "Let people go home to their parents. They have given enough, and three cases can be traced."
+        }
+      }
+    },
+    "spring-lane": {
+      "narration": {
+        "0": {
+          "text": "They drink to the New Year behind sixty-two closed doors, and for a week nobody in the lane has a good word for their doctor. Then the last pin comes off the map.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Noodles! Hot noodles! The first bowl is for the doctor, and she pays like everybody else!",
+          "speaker": "Luo Dayong"
+        },
+        "2": {
+          "text": "The tables are carried out into the lane, three weeks late. Two hundred people sit down, elbow to elbow.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "The Lane in Hankou",
+        "subtitle": "The middle of February"
+      }
+    },
+    "new-year-lane": {
+      "narration": {
+        "0": {
+          "text": "The gates open, and for one night the lane is as loud as it has ever been.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Three cases were known. A fourth was not. He is nineteen, he feels perfectly well, and he has a ticket to Milan.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Then we find him, and everybody he has met. We know how it is done now. Give me the list, Dr Lin.",
+          "speaker": "Nurse Chen Jing"
+        }
+      },
+      "place": {
+        "title": "The Lane in Hankou",
+        "subtitle": "New Year's Eve, 24 January 2020"
+      }
     }
   },
   "characters": {
@@ -540,6 +758,22 @@
     "whitman": {
       "name": "Claire Whitman",
       "role": "Chief executive of the vaccine maker"
+    },
+    "linmei-coat": {
+      "name": "Dr Lin Mei",
+      "role": "Suspended doctor, contact tracer"
+    },
+    "wu": {
+      "name": "Auntie Wu",
+      "role": "Neighbourhood committee"
+    },
+    "luo": {
+      "name": "Luo Dayong",
+      "role": "Cook in the noodle shop"
+    },
+    "yong": {
+      "name": "Luo Yong",
+      "role": "The cook's son"
     }
   },
   "title": "The Warning",
@@ -649,6 +883,21 @@
           "text": "In 2020 the Chinese government officially cleared Li Wenliang's name. People still leave messages under his last post every day."
         }
       }
+    },
+    "the-fourth-case": {
+      "title": "The Fourth Case",
+      "subtitle": "The world is warned in time · the city opens a little too soon",
+      "epilogue": {
+        "0": {
+          "text": "The virus gets out, but not far. The whole world already knows its name and how to look for it. There are outbreaks in eleven countries, and each of them is found within days."
+        },
+        "1": {
+          "text": "About two hundred thousand people die before there is a vaccine. In our own history more than seven million deaths were counted, and the true number is certainly higher."
+        },
+        "2": {
+          "text": "Every year at New Year, Lin Mei asks herself whether two more weeks would have been enough. Nobody has ever asked her that aloud."
+        }
+      }
     }
   },
   "dispatch": {
@@ -684,7 +933,11 @@
       "phone": "Ward rules · No visitors, without exception.",
       "door": "Elena · There is one clean gown left.",
       "brake": "Case board · It looks exactly like the first week of March.",
-      "wait": "Café ledger · Three good months after four empty ones."
+      "wait": "Café ledger · Three good months after four empty ones.",
+      "stop-train": "The list · It can take two weeks before anything shows.",
+      "let-go": "Timetable · 21:00, Shanghai, sixteen carriages.",
+      "two-more": "The map · Three pins, and no thread between them.",
+      "open-gates": "The station · Three million tickets requested for New Year week."
     },
     "news": {
       "lockdown": "The last bus stops running. Mei sleeps in the staff room.",
@@ -695,12 +948,28 @@
       "phone": "Elena writes down the last thing Anna said. She keeps the page in her locker.",
       "door": "The gown goes into the red bin. Elena asks for twenty more and is given six.",
       "brake": "The ward has a quiet night. Nobody can remember the last one.",
-      "wait": "The first ambulance of the autumn arrives. By Friday there is a queue."
+      "wait": "The first ambulance of the autumn arrives. By Friday there is a queue.",
+      "stop-train": "Mei writes one more door on the list. This time it is a doctor’s.",
+      "let-go": "A call comes from another city. Mei writes down nine names and crosses out eight.",
+      "two-more": "Mei works on New Year’s night. By midnight nobody has been brought in.",
+      "open-gates": "The station is full. Mei and twelve others take temperatures all night."
     }
   },
   "memories": {
     "0": {
       "text": "Marco never asked for his soup pot back. It still stands in the kitchen of the night shift, and somebody still fills it."
+    },
+    "1": {
+      "text": "Grandmother Xu is ninety-four now. She still lets down her basket on its rope, though her door has been open for years."
+    },
+    "2": {
+      "text": "Luo Yong never went to Shanghai. He runs the noodle shop now, and over the till hangs a train ticket in a frame."
+    },
+    "3": {
+      "text": "The ninth passenger from that train was never found. Luo Yong still looks for her face in every crowd."
+    },
+    "4": {
+      "text": "Years later Lin Mei and the boy with the torch rode nine floors in the same lift. Neither of them knew."
     }
   }
 }
