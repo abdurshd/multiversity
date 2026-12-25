@@ -127,7 +127,7 @@ export function Bornholmer({ elbe }: { elbe: boolean }) {
             <group><InstancedBoxes items={items} shadow />{elbe && <InstancedBoxes items={BANKS} />}<InstancedBoxes items={LINES} /><Model build={buildArches} roughness={.55} metalness={.35} /></group>
             <Many build={buildMast} spots={LAMPPOSTS} roughness={.5} metalness={.3} grain="none" />
             {!elbe && <><GlowBoxes items={HEADS} boost={2.4} /><GlowBoxes items={PANES} boost={1.3} /></>}<GlowBoxes items={TUBES} boost={elbe ? 1 : 1.9} />
-            {!elbe && HEADS.map(({ at }) => <sprite key={at.join()} position={at} scale={[3.4, 3, 1]}><spriteMaterial map={softSprite()} color="#ffd89a" transparent opacity={.42} depthWrite={false} /></sprite>)}
+            {!elbe && HEADS.map(({ at }) => <sprite key={at.join()} position={at} scale={[2.1, 1.9, 1]}><spriteMaterial map={softSprite()} color="#ffd89a" transparent opacity={.34} depthWrite={false} /></sprite>)}
             <Barrier up={open} />
             <Crowd members={GUARDS} />
             {elbe ? <>{!/daughter/.test(id) && <Crowd members={FAMILIES} />}{moving && <Crowd key="across" members={ACROSS} drive={stream} />}<Many build={buildCase} spots={CASES} roughness={.7} metalness={0} grain="none" /><Model build={buildWatchtower} position={[-13, 0, 14]} roughness={.85} metalness={0} /><Model build={buildWatchtower} position={[13, 0, -104]} roughness={.85} metalness={0} /><Model build={saloon} position={[5.6, 0, -8]} rotation={[0, .3, 0]} roughness={.35} metalness={.3} grain="none" /></>
@@ -135,8 +135,8 @@ export function Bornholmer({ elbe }: { elbe: boolean }) {
         </group>
         <Sign text={elbe ? 'ELBE' : 'BORNHOLMER STRASSE'} at={[0, 5.3 * M, -.3 * M]} width={(elbe ? 3 : 8.6) * M} height={.72 * M} color="#e9e6da" background="#33423c" lit={false} />
         {!elbe && <>
-            {[[-6, 10], [6, 10], [-6, 28], [6, 28]].map(([x, z]) => <pointLight key={`${x}${z}`} position={[x * M, 7.6 * M, z * M]} color="#ffdca4" intensity={1500} distance={110} decay={1.4} />)}
-            <pointLight position={[0, 4 * M, -3.6 * M]} color="#eef6e6" intensity={900} distance={80} decay={1.4} /><pointLight position={[0, 7 * M, -34 * M]} color="#ffdca4" intensity={1500} distance={150} decay={1.4} />
+            {[[-6, 10], [6, 10], [-6, 28], [6, 28]].map(([x, z]) => <pointLight key={`${x}${z}`} position={[x * M, 7.6 * M, z * M]} color="#ffcf90" intensity={560} distance={110} decay={1.4} />)}
+            <pointLight position={[0, 4 * M, -3.6 * M]} color="#e2f0dc" intensity={210} distance={80} decay={1.4} /><pointLight position={[0, 7 * M, -34 * M]} color="#ffcf90" intensity={620} distance={150} decay={1.4} />
         </>}
     </group>;
 }

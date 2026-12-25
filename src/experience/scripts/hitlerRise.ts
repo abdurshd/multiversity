@@ -567,7 +567,7 @@ export const hitlerRiseScript: ExperienceScript = {
             environment: 'post-1933',
             prompt: 'One page has survived, locked in its frame. Carry it to the little proof press by the window.',
             camera: { position: [20, 15, 24], target: [-4, 3, -4] },
-            walk: { player: 'toni', start: [14.5, 0, 24], facing: 3.1416, bounds: [-33, 23, -16, 26.5], blocks: [[6.3, 5.4, 3.4], [11.7, 5.4, 3.4], [-13, 0.5, 3.8], [-4.7, 0.9, 4.2], [-14.4, 13.5, 4.2], [-3.6, 12.2, 3.8], [-10, -21, 5], [-2, -21, 5], [6, -21, 5], [-27, -19.8, 5], [17.5, 11.7, 1.8], [17.5, -11.7, 1.8], [-17.5, 11.7, 1.8], [-17.5, -11.7, 1.8], [-32, 6.7, 4], [-20.7, 5.4, 1.8], [17.5, 8.6, 1.8], [-8.5, 18, 1.8], [6.3, -10.8, 1.8], [20.7, -17.5, 5]] },
+            walk: { player: 'toni', start: [15, 0, 13.6], facing: 3.1416, bounds: [-33, 23, -16, 26.5], blocks: [[6.3, 5.4, 3.4], [11.7, 5.4, 3.4], [-13, 0.5, 3.8], [-4.7, 0.9, 4.2], [-14.4, 13.5, 4.2], [-3.6, 12.2, 3.8], [-10, -21, 5], [-2, -21, 5], [6, -21, 5], [-27, -19.8, 5], [17.5, 11.7, 1.8], [17.5, -11.7, 1.8], [-17.5, 11.7, 1.8], [-17.5, -11.7, 1.8], [-32, 6.7, 4], [-20.7, 5.4, 1.8], [17.5, 8.6, 1.8], [-8.5, 18, 1.8], [6.3, -10.8, 1.8], [20.7, -17.5, 5]] },
             deeds: [
                 {
                     id: 'forme-saved', at: [12.6, 0, -4], verb: 'Lift the page',
@@ -1243,7 +1243,7 @@ export const hitlerRiseScript: ExperienceScript = {
             environment: 'post-1933',
             prompt: 'Carry the last page from the stone to the press. Then speak to Goldschagg, the editor.',
             camera: { position: [20, 15, 24], target: [-4, 3, -4] },
-            walk: { player: 'toni', start: [14.5, 0, 24], facing: 3.1416, bounds: [-33, 23, -15.4, 26.5], blocks: [[6.3, 5.4, 3.4], [11.7, 5.4, 3.4], [-13, 0.5, 3.8], [-13, 11.7, 3.8], [-4, 0.5, 3.8], [-4, 11.7, 3.8], [-10, -21, 5], [-2, -21, 5], [6, -21, 5], [-27, -19.8, 5], [17.5, 11.7, 1.8], [17.5, -11.7, 1.8], [-17.5, 11.7, 1.8], [-17.5, -11.7, 1.8], [-32, 6.7, 4], [-13, -3.4, 1.6], [-3.6, 16.2, 1.6], [-27, 23.6, 5.4], [-22, -12, 1.8]] },
+            walk: { player: 'toni', start: [15, 0, 13.6], facing: 3.1416, bounds: [-33, 23, -15.4, 26.5], blocks: [[6.3, 5.4, 3.4], [11.7, 5.4, 3.4], [-13, 0.5, 3.8], [-13, 11.7, 3.8], [-4, 0.5, 3.8], [-4, 11.7, 3.8], [-10, -21, 5], [-2, -21, 5], [6, -21, 5], [-27, -19.8, 5], [17.5, 11.7, 1.8], [17.5, -11.7, 1.8], [-17.5, 11.7, 1.8], [-17.5, -11.7, 1.8], [-32, 6.7, 4], [-13, -3.4, 1.6], [-3.6, 16.2, 1.6], [-27, 23.6, 5.4], [-22, -12, 1.8]] },
             deeds: [
                 {
                     id: 'forme-press', at: [9, 0, 11], verb: 'Lift the page',
@@ -1285,7 +1285,7 @@ export const hitlerRiseScript: ExperienceScript = {
             title: 'Twenty minutes',
             prompt: 'The boy has bolted the street door. What do you save?',
             cast: [{ id: 'goldschagg', position: [-22, 0, -12], facing: 0.9, pose: 'think' }, { id: 'toni', position: [-15.5, 0, -8.6], facing: -2.2, pose: 'idle' }],
-            camera: { position: [2, 11, 12], target: [-20, 6, -13] },
+            camera: { position: [-5, 9.8, -9.4], target: [-21, 6.3, -13] },
             options: [
                 {
                     id: 'print-it',

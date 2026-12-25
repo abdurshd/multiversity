@@ -1626,7 +1626,7 @@ export const coldWarScript: ExperienceScript = {
             next: 'explore-bornholmer',
             cast: [{ id: 'jaeger', position: [-3, 0, -5.4], facing: 0.2, pose: 'idle' }],
             shots: [
-                { path: [[-24, 38, 96], [-15, 24, 66]], lookPath: [[0, 8, 4], [0, 8, -10]], duration: 11, fov: 50 },
+                { path: [[-13, 15.5, 74], [-7, 12.4, 50]], lookPath: [[0, 8, 4], [0, 8, -10]], duration: 11, fov: 52 },
                 { path: [[12, 9, -24], [8, 8.6, -17]], lookPath: [[-1, 7.4, 20], [-2, 7.4, 30]], duration: 11, fov: 46 },
             ],
             narration: [
@@ -1763,7 +1763,7 @@ export const coldWarScript: ExperienceScript = {
             byFlag: [['closed-tunnel', 'bornholmer-open-six']],
             cast: [{ id: 'jaeger', position: [-31, 0, -12], facing: 1.6, pose: 'idle' }],
             shots: [
-                { path: [[-20, 12, 10], [-13, 9.4, -4]], lookPath: [[4, 7, -30], [4, 8, -60]], duration: 10, fov: 52 },
+                { path: [[-30, 14, 14], [-24, 11.4, 0]], lookPath: [[2, 6, -34], [3, 7, -60]], duration: 10, fov: 52 },
                 { path: [[7, 8.6, -150], [8, 9.4, -172]], lookPath: [[-3, 7.6, -110], [-3, 7.6, -120]], duration: 12, fov: 46 },
             ],
             narration: [
@@ -1780,7 +1780,7 @@ export const coldWarScript: ExperienceScript = {
             byFlag: [['closed-tunnel', 'bornholmer-open-six']],
             cast: [{ id: 'jaeger', position: [-31, 0, -12], facing: 1.6, pose: 'idle' }],
             shots: [
-                { path: [[-20, 12, 10], [-13, 9.4, -4]], lookPath: [[4, 7, -30], [4, 8, -60]], duration: 10, fov: 52 },
+                { path: [[-30, 14, 14], [-24, 11.4, 0]], lookPath: [[2, 6, -34], [3, 7, -60]], duration: 10, fov: 52 },
                 { path: [[7, 8.6, -150], [8, 9.4, -172]], lookPath: [[-3, 7.6, -110], [-3, 7.6, -120]], duration: 12, fov: 46 },
             ],
             narration: [

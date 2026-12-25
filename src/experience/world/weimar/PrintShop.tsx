@@ -120,8 +120,8 @@ export function PrintShop() {
             <Crowd key={wrecked ? 'after' : 'work'} members={wrecked ? AFTER : raid ? RAIDERS : AT_WORK} />
             <TextPlate text="Münchener Post" at={[-.6, 3.1, -D + .06]} width={5.4} height={.86} color="#2a2622" background="#d9d0b6" font="bold 84px 'UnifrakturCook', 'Old English Text MT', Georgia, serif" />
         </group>
-        {LAMPS.map(([x, y, z], i) => <pointLight key={i} position={[x * M, (y - .3) * M, z * M]} color="#ffd29a" intensity={wrecked ? 190 : 330} distance={50} decay={1.5} />)}
-        {WINDOWS.map(z => <pointLight key={z} position={[(-W + .7) * M, 2.6 * M, z * M]} color="#b9cbdc" intensity={260} distance={52} decay={1.5} />)}
+        {LAMPS.map(([x, y, z], i) => <pointLight key={i} position={[x * M, (y - .3) * M, z * M]} color="#ffd29a" intensity={wrecked ? 95 : 135} distance={54} decay={1.4} />)}
+        {WINDOWS.map(z => <pointLight key={z} position={[(-W + .7) * M, 2.6 * M, z * M]} color="#b9cbdc" intensity={wrecked ? 150 : 105} distance={52} decay={1.4} />)}
     </group>;
 }
 const ON_PROOF: Spot[] = [{ at: [-7.1, .83, 1.7], turn: HALF, size: .9 }], ON_BED: Spot[] = [{ at: [1.35, .9, -4.7], turn: HALF }];
