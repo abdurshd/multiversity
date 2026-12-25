@@ -164,6 +164,8 @@ HEROES = {
     'nicholas': dict(avatar='Business_Male_03', garment='tailcoat', shell=True, stand=True, cuffs=True, epaulettes=True, buttons=[-.05, .05], boots='#141210', head=dict(width=.98, length=1.04),
                      dye={'thigh+calf': '#e6e0d2'}, materials=dict(cloth='#1f3a2c', trim='#a8302f', gold='#d0a650')),
     'lenin': dict(avatar='Male_Adult_14', garment='labcoat', shell=True, vest=.07, cravat='tie', beard=dict(style='goatee', length=.02, color='#6a3f26'), waist='#343a40', dye={'torso': '#e4dfd2', 'thigh+calf': '#30363a'}, materials=dict(cloth='#30353b', linen='#e4dfd2', tie='#33405c')),
+    # the night of 6 November 1917: shaved, under a wig and a worker's cap, in a coat that is not his. The bandage round the cheek is put on in the scene
+    'lenin-hidden': dict(avatar='Male_Adult_14', garment='labcoat', shell=True, vest=.06, belt=False, hat='flatcap', hair=dict(offset=.014, wave=.004), waist='#4a443c', boots='#1d1815', dye={'torso': '#7a705c', 'thigh+calf': '#3a3631'}, materials=dict(cloth='#4a4237', hat='#3b352e', hat2='#1c1a18', hair='#4a3a2a')),
     # ── Pandemic ──
     'linmei': dict(avatar='Medical_Female_01', garment='labcoat', shell=True, vest=.06, cravat=None, neckline='plain', buttons=[], dye={'torso': '#7fb0bd', 'thigh+calf': '#3c4654'}, materials=dict(cloth='#eceeec', gold='#dfe2e1', dark='#cfd3d2')),
     'chen': dict(avatar='Business_Female_03', garment='tunic', shell=True, belt=False, neckline='plain', bottom=.12, buttons=[-.04], rows=5, dye={'thigh+calf': '#dfe7ea'}, materials=dict(cloth='#b9d3dd', gold='#eef2f2', shirt='#b9d3dd')),

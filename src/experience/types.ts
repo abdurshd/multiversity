@@ -11,6 +11,7 @@ export type ExperiencePhase =
     | 'choice'
     | 'battle'
     | 'ride'
+    | 'sneak'
     | 'ending';
 
 export type StatKey = 'chaos' | 'freedom' | 'diplomacy' | 'strength';
@@ -371,13 +372,53 @@ export interface RideBeat {
     next: string;
 }
 
+/** Which night is crossed unseen; `sneak/courses` lays it out. */
+export type SneakId = 'smolny' | 'marquee' | 'keller';
+
+/** What can be done when a guard has you. */
+export interface SneakAnswer {
+    id: string;
+    label: string;
+    description: string;
+    icon?: string;
+    flags?: string[];
+    historical?: boolean;
+    /** The guard lets you go on, or you are back at the last safe corner. */
+    to: 'on' | 'back';
+    /** What comes of it, in one line. */
+    reply: NarrationLine;
+}
+
+/** The player crosses a place without being seen. Being caught asks a question, and never ends the story. */
+export interface SneakBeat {
+    kind: 'sneak';
+    id: string;
+    place?: PlaceCard;
+    environment: EnvironmentId;
+    course: SneakId;
+    /** One line that says who you are and where you have to go. */
+    prompt: string;
+    /** The errands on the way, by the ids of the course: the name over the place, the work done there, and what is said when it is done. */
+    goals: { id: string; label: string; verb?: string; done?: NarrationLine }[];
+    /** A guard has heard something, finds nothing, and catches somebody. */
+    stir: NarrationLine;
+    lost: NarrationLine;
+    halt: NarrationLine;
+    answers: SneakAnswer[];
+    /** Remembered when nobody was ever stopped, and when the player took the long way round. */
+    unseen: string;
+    around: string;
+    next: string;
+    byFlag?: [flag: string, next: string][];
+}
+
 export interface EndingBeat {
     kind: 'ending';
     id: string;
     camera?: { position: Vec3; target: Vec3; fov?: number };
 }
 
-export type Beat = CinematicBeat | ExploreBeat | ChoiceBeat | BattleBeat | RideBeat | EndingBeat;
+export type Beat = CinematicBeat | ExploreBeat | ChoiceBeat | BattleBeat | RideBeat | SneakBeat | EndingBeat;
 
 // ─── Environments ──────────────────────────────────────────────────────────
 

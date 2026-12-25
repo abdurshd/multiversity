@@ -27,7 +27,10 @@ export type Cue =
     | 'victory'
     | 'defeat'
     | 'stinger'
-    | 'rewind';
+    | 'rewind'
+    | 'stir'
+    | 'lost'
+    | 'caught';
 
 const MUTE_KEY = 'mv:muted';
 
@@ -818,6 +821,20 @@ export class SoundEngine {
             case 'stinger':
                 this.boom(0.25, 500);
                 [130.81, 196, 261.63, 392].forEach((f) => this.tone(f, t + 0.1, 3.2, 0.04, 'sine'));
+                break;
+            case 'stir':
+                // somebody has stopped and listens: a breath held on low strings
+                this.tone(155.56, t, 1.5, .07, 'triangle', 164.81);
+                this.tone(233.08, t + .05, 1.3, .045, 'sine', 246.94);
+                this.burst(t, .1, .05, 'bandpass', 1200, 2);
+                break;
+            case 'lost':
+                this.tone(146.83, t, 1.1, .045, 'triangle', 130.81);
+                this.tone(196, t + .22, 1.2, .035, 'sine');
+                break;
+            case 'caught':
+                this.boom(.3, 380);
+                [146.83, 155.56, 220].forEach(f => this.tone(f, t, 1.4, .06, 'triangle'));
                 break;
             case 'rewind':
                 this.tone(300, t, 0.6, 0.06, 'sine', 1200);

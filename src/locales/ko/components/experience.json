@@ -26,6 +26,12 @@
     "skip_ride": "이동 건너뛰기",
     "next": "계속"
   },
+  "sneak": {
+    "around": "먼 길로 돌아가기",
+    "walk": "걷기",
+    "hush": "조용히",
+    "low": "웅크리기"
+  },
   "explore": {
     "continue": "계속 ➤",
     "close": "닫기"

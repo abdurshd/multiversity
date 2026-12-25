@@ -992,6 +992,91 @@
           "speaker": "The Chronicle"
         }
       }
+    },
+    "elser-hide": {
+      "prompt": "The doors are locked. The watchman still has his round to make: keep out of the light of his torch.",
+      "goals": {
+        "case": {
+          "label": "Your tool case",
+          "verb": "Take the case",
+          "done": {
+            "0": {
+              "speaker": "Georg Elser",
+              "text": "A drill, a saw, a chisel. Nobody has touched it."
+            }
+          }
+        },
+        "bolt": {
+          "label": "The yard door",
+          "verb": "Draw the bolt",
+          "done": {
+            "0": {
+              "speaker": "Georg Elser",
+              "text": "Now there is a way out, if I need one."
+            }
+          }
+        },
+        "door": {
+          "label": "The pillar",
+          "verb": "Open the panel",
+          "done": {
+            "0": {
+              "speaker": "Georg Elser",
+              "text": "My own little door. By day nobody sees the joint."
+            }
+          }
+        }
+      },
+      "stir": {
+        "0": {
+          "speaker": "Night watchman",
+          "text": "Hm? Is somebody there?"
+        }
+      },
+      "lost": {
+        "0": {
+          "speaker": "Night watchman",
+          "text": "Mice again. Always the mice."
+        }
+      },
+      "halt": {
+        "0": {
+          "speaker": "Night watchman",
+          "text": "“You there! The hall is locked.” The torch shakes a little in his hand. What are you doing here at this hour?"
+        }
+      },
+      "answers": {
+        "boil": {
+          "label": "Show him your knee",
+          "description": "You have a boil on your leg and had to lie down upstairs. The bandage is real.",
+          "reply": {
+            "0": {
+              "speaker": "Night watchman",
+              "text": "A boil? Poor devil. Then rest your leg till they open. But keep off the chairs."
+            }
+          }
+        },
+        "smoke": {
+          "label": "Say that you smelled smoke",
+          "description": "Somebody has left a candle burning upstairs. He is more afraid of fire than of you.",
+          "reply": {
+            "0": {
+              "speaker": "Night watchman",
+              "text": "Smoke? Holy Mother. You stay here, I will go and look."
+            }
+          }
+        },
+        "run": {
+          "label": "Slip away between the tables",
+          "description": "He is old, and his torch shakes. In the dark you know this hall better than he does.",
+          "reply": {
+            "0": {
+              "speaker": "The Chronicle",
+              "text": "He shines his torch under twenty tables. Then he shakes his head, and you begin again."
+            }
+          }
+        }
+      }
     }
   },
   "characters": {
@@ -1292,6 +1377,12 @@
     },
     "4": {
       "text": "The Bürgerbräukeller was pulled down in 1979. In one of its pillars the workmen found two clocks. Nobody could explain them."
+    },
+    "5": {
+      "text": "A night watchman of the Bürgerbräukeller was questioned for two days. He had seen mice, he said, and nothing else."
+    },
+    "6": {
+      "text": "Somebody remembered a quiet carpenter with a bandaged knee. Nobody remembered his name."
     }
   }
 }
