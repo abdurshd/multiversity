@@ -100,6 +100,7 @@ const guard = (x: number, z: number, facing: number, clip: ClipName, phase: numb
 const GUARDS: Member[] = [guard(-5.4, .1, 0, 'look', 1), guard(-2.2, -.2, .2, 'wait', 4), guard(3.4, 0, -.1, 'look', 6), guard(5.9, .2, -.3, 'wait', 2), guard(-6.1, -3.9, 1, 'talk', 3), guard(6.4, -4.4, -1.2, 'think', 5), guard(-9.2, -4.5, 1.4, 'argue', 2)];
 /** They walk out over the bridge, and some of them turn round once. */
 const WALKERS = people(NIGHT_KINDS, 74, 928, r => [(r() * 2 - 1) * 6.4, 4 - r() * 88], Math.PI, ['stroll', 'walk', 'walk'], .9);
+const ACROSS = people(['coat-man', 'coat-woman', 'headscarf-woman', 'elder-coat', 'cap-man', 'winter-woman', 'winter-man', 'girl'], 58, 813, r => [(r() * 2 - 1) * 6, 4 - r() * 88], Math.PI, ['stroll', 'walk', 'walk'], .9);
 const stream = (live: Live[], _time: number, dt: number) => live.forEach((l, i) => { l.z -= Math.min(dt, .1) * (1.15 + i % 5 * .12); if (l.z < -92) l.z = 4 + i % 7; });
 const FAMILIES = people(['coat-man', 'coat-woman', 'headscarf-woman', 'elder-coat', 'boy', 'girl', 'cap-man', 'winter-woman'], 46, 1961, r => [(r() * 2 - 1) * 6.6, 5 + r() * 26], Math.PI, ['wait', 'look', 'breathe', 'talk', 'think', 'idle'], 1.1);
 function buildCase() { return join([piece(box(.62, .42, .2, .03), '#6b4a30', [0, .22, 0]), piece(box(.63, .03, .21), '#3c2819', [0, .32, 0]), piece(new TorusGeometry(.06, .012, 7, 16, Math.PI), '#3c2819', [0, .43, 0])]); }
@@ -117,7 +118,7 @@ function Flashes() {
 
 export function Bornholmer({ elbe }: { elbe: boolean }) {
     const { id, ending } = useStage(), raised = useDone('raised-the-barrier'), open = raised || /open|crossed/.test(id) || !!ending;
-    const items = useMemo(() => [...ROAD, ...post()], []), moving = open && !elbe && !/explore|choice/.test(id);
+    const items = useMemo(() => [...ROAD, ...post()], []), moving = open && !/explore|choice/.test(id);
     return <group position-y={elbe ? BANK * M : 0}>
         <Surface at={[0, .06, 26 * M]} size={[17 * M, 72 * M]} kind="setts" tile={9} /><Surface at={[0, .1, MID * M]} size={[15 * M, LONG * M]} kind="setts" tile={9} />
         {elbe && <><Sea y={.45 - BANK * M} z={MID * M} size={620 * M} depth={64 * M} color="#5a7078" calm /><Wood trees={TREES} far /></>}
@@ -129,7 +130,7 @@ export function Bornholmer({ elbe }: { elbe: boolean }) {
             {!elbe && HEADS.map(({ at }) => <sprite key={at.join()} position={at} scale={[3.4, 3, 1]}><spriteMaterial map={softSprite()} color="#ffd89a" transparent opacity={.42} depthWrite={false} /></sprite>)}
             <Barrier up={open} />
             <Crowd members={GUARDS} />
-            {elbe ? <><Crowd members={FAMILIES} /><Many build={buildCase} spots={CASES} roughness={.7} metalness={0} grain="none" /><Model build={buildWatchtower} position={[-13, 0, 14]} roughness={.85} metalness={0} /><Model build={buildWatchtower} position={[13, 0, -104]} roughness={.85} metalness={0} /><Model build={saloon} position={[5.6, 0, -8]} rotation={[0, .3, 0]} roughness={.35} metalness={.3} grain="none" /></>
+            {elbe ? <>{!/daughter/.test(id) && <Crowd members={FAMILIES} />}{moving && <Crowd key="across" members={ACROSS} drive={stream} />}<Many build={buildCase} spots={CASES} roughness={.7} metalness={0} grain="none" /><Model build={buildWatchtower} position={[-13, 0, 14]} roughness={.85} metalness={0} /><Model build={buildWatchtower} position={[13, 0, -104]} roughness={.85} metalness={0} /><Model build={saloon} position={[5.6, 0, -8]} rotation={[0, .3, 0]} roughness={.35} metalness={.3} grain="none" /></>
                 : <><Crowd members={CROWD} />{moving && <Crowd key="over" members={WALKERS} drive={stream} />}<Many build={blue} spots={BLUE} roughness={.35} metalness={.1} grain="none" /><Many build={beige} spots={BEIGE} roughness={.35} metalness={.1} grain="none" /><Many build={grey} spots={GREY} roughness={.35} metalness={.1} grain="none" /><InstancedBoxes items={LITTER} />{moving && <Flashes />}</>}
         </group>
         <Sign text={elbe ? 'ELBE' : 'BORNHOLMER STRASSE'} at={[0, 5.3 * M, -.3 * M]} width={(elbe ? 3 : 8.6) * M} height={.72 * M} color="#e9e6da" background="#33423c" lit={false} />

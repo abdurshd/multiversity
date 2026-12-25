@@ -2,7 +2,7 @@
    in the east where the tunnel came up inside a shed. In metres. The floor of the cellar lies DOWN above the bottom of the shaft. */
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { CylinderGeometry, type Group, SphereGeometry, TorusGeometry, type BufferGeometry } from 'three';
+import { CylinderGeometry, DodecahedronGeometry, type Group, SphereGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { join, piece, pipe } from '../../battle/machines';
 import { Crowd, type Member } from '../../people/Crowd';
 import type { ClipName } from '../../people/clips';
@@ -26,6 +26,13 @@ const M = 4.5, HALF = Math.PI / 2;
 const DOWN = 3.2, HIGH = 2.75, SHAFT = { x: .6, z: -2.2, half: .85 };
 const OLD_BRICK: Courses = { mortar: '#8f8576', course: .085, long: 2.9, flemish: false, vary: .55, joint: .013 };
 
+/** A shell that is looked at from inside: its faces and normals turned round. */
+function within(shell: BufferGeometry) {
+    const index = shell.index!, normal = shell.attributes.normal;
+    for (let i = 0; i < index.count; i += 3) { const a = index.getX(i); index.setX(i, index.getX(i + 1)); index.setX(i + 1, a); }
+    for (let i = 0; i < normal.count; i++) normal.setXYZ(i, -normal.getX(i), -normal.getY(i), -normal.getZ(i));
+    return shell;
+}
 function buildCellar() {
     const m = mason(1964), brick = '#8d5b47', y = DOWN + HIGH / 2;
     m.wall([11.4, HIGH, .4], [0, y, -5.2], brick); m.wall([11.4, HIGH, .4], [0, y, 8.2], brick); m.wall([.4, HIGH, 13.4], [5.7, y, 1.5], brick);
@@ -34,14 +41,15 @@ function buildCellar() {
     for (let i = 0; i < 8; i++) m.box([.62, .18 * (i + 1), 2.5], [-6.2 - i * .28, DOWN + .09 * (i + 1), 2.4], i % 2 ? '#8b8577' : '#7d786c');
     // iron beams with shallow brick vaults between them
     for (let i = 0; i < 9; i++) m.box([11.2, .22, .14], [0, DOWN + HIGH - .1, -4.9 + i * 1.6], '#4a3d35');
-    for (let i = 0; i < 8; i++) m.walls(new CylinderGeometry(1.1, 1.1, 11.2, 22, 1, true, -.82, 1.64), '#9a6a52', [0, DOWN + HIGH - .74, -4.1 + i * 1.6], [HALF, 0, HALF]);
+    for (let i = 0; i < 8; i++) m.walls(within(new CylinderGeometry(1.1, 1.1, 11.2, 22, 1, true, -.82, 1.64)), '#9a6a52', [0, DOWN + HIGH - .74, -4.1 + i * 1.6], [-HALF, 0, HALF]);
+    m.box([12.2, .2, 14.2], [0, DOWN + HIGH + .5, 1.5], '#3a302a');
     for (const z of [-1, 4.4]) { m.wall([.62, HIGH, .62], [-2.4, y, z], brick); m.wall([.62, HIGH, .62], [3.6, y, z], brick); }
     return m.done();
 }
 /** The stone floor with the hole in it, boards along the edge, and the shaft below. */
 const FLOOR: Placement[] = (() => {
     const { x, z, half } = SHAFT, d = .4, out: Placement[] = [];
-    for (const [x0, x1, z0, z1] of [[-5.6, x - half, -5.1, 8.1], [x + half, 5.6, -5.1, 8.1], [x - half, x + half, -5.1, z - half], [x - half, x + half, z + half, 8.1]]) { const nx = Math.ceil((x1 - x0) / 1.05), nz = Math.ceil((z1 - z0) / 1.05), w = (x1 - x0) / nx, l = (z1 - z0) / nz; for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) out.push(b(x0 + (i + .5) * w, DOWN - d / 2 + Math.sin(i * 5 + k * 3) * .008, z0 + (k + .5) * l, w - .02, d, l - .02, ['#6f675a', '#665e52', '#777062', '#6b6458'][(i * 3 + k * 5) % 4])); }
+    for (const [x0, x1, z0, z1] of [[-5.6, x - half, -5.1, 8.1], [x + half, 5.6, -5.1, 8.1], [x - half, x + half, -5.1, z - half], [x - half, x + half, z + half, 8.1]]) { const nx = Math.ceil((x1 - x0) / 1.05), nz = Math.ceil((z1 - z0) / 1.05), w = (x1 - x0) / nx, l = (z1 - z0) / nz; for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) out.push(b(x0 + (i + .5) * w, DOWN - d / 2 + Math.sin(i * 5 + k * 3) * .008, z0 + (k + .5) * l, w - .008, d, l - .008, ['#5d5a54', '#55524c', '#63605a', '#5a5751'][(i * 3 + k * 5) % 4])); }
     out.push(b(-7, DOWN - .2, 2.4, 2.6, .4, 3, '#6a6256'));
     for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { const y = .2 + i * .36; out.push(b(x + s * (half + .05), y, z, .1, .33, 1.8, i % 2 ? '#8a6d49' : '#775d3e'), b(x, y, z - half - .05, 1.8, .33, .1, i % 2 ? '#7f6443' : '#8f724d')); if (i > 3) out.push(b(x, y, z + half + .05, 1.8, .33, .1, '#7f6443')); }
     for (const [u, v, w, l] of [[0, half + .14, 2.1, .24], [0, -half - .14, 2.1, .24], [half + .14, 0, .24, 1.5], [-half - .14, 0, .24, 1.5]]) out.push(b(x + u, DOWN + .06, z + v, w, .14, l, '#9a7b50'));
@@ -61,8 +69,8 @@ function Winch() {
 }
 /** Two hundred tons of clay had to stay in the house, or the neighbours would have asked. */
 function buildHeap() {
-    const out: BufferGeometry[] = [piece(new SphereGeometry(1, 30, 16, 0, Math.PI * 2, 0, HALF), '#74583a', [0, 0, 0], [0, 0, 0], [1.05, 1, 1.05])], r = mulberry32(57);
-    for (let i = 0; i < 150; i++) { const a = r() * 6.28, u = r() * 1.35, s = .05 + r() * .1; out.push(piece(new SphereGeometry(s, 7, 5), ['#866742', '#7a5c3a', '#94744e', '#6a4f33'][i % 4], [Math.sin(a) * Math.sin(u) * 1.03, Math.cos(u) * 1.0, Math.cos(a) * Math.sin(u) * 1.03], [r() * 3, r() * 3, 0], [1.2, .8, 1])); }
+    const out: BufferGeometry[] = [piece(new SphereGeometry(1, 30, 16, 0, Math.PI * 2, 0, HALF), '#5f4b38', [0, 0, 0], [0, 0, 0], [1.05, .82, 1.05])], r = mulberry32(57);
+    for (let i = 0; i < 420; i++) { const a = r() * 6.28, u = r() * 1.35, s = .018 + r() ** 2.4 * .075; out.push(piece(new DodecahedronGeometry(s, 0), ['#6d5740', '#5d4a37', '#776049', '#544332'][i % 4], [Math.sin(a) * Math.sin(u) * 1.03, Math.cos(u) * 1.0, Math.cos(a) * Math.sin(u) * 1.03], [r() * 3, r() * 3, 0], [1.2, .8, 1])); }
     return join(out);
 }
 const HEAPS: Spot[] = [{ at: [4.3, DOWN - .1, -3.2], turn: 1, size: 1.75 }, { at: [4.6, DOWN - .1, .6], turn: 2, size: 1.6 }, { at: [4.5, DOWN - .1, 2.9], turn: .3, size: 1.35 }, { at: [-4.4, DOWN - .1, -4.3], turn: 2.6, size: 1.5 }, { at: [-2.4, DOWN - .1, -4.9], turn: 4, size: 1.2 }, { at: [4.7, DOWN - .1, 7.2], turn: 5, size: 1.5 }, { at: [2.9, DOWN - .1, -4.8], turn: 5, size: 1.4 }];
@@ -91,17 +99,25 @@ const ARRIVED: Member[] = [say('cap-worker', -.62, -1.7, 1.9, 'urge', 1, '#6d6a5
 // ─── The yard at Strelitzer Strasse 55 ─────────────────────────────────────
 
 const PLASTER: Courses = { mortar: '#7d766a', course: .085, long: 2.9, flemish: false, vary: .4, joint: .01 };
+/** Where the plaster has come off, course by course, the bricks show. */
+function bare(f: ReturnType<ReturnType<typeof mason>['face']>, x: number, y: number, seed: number) {
+    const r = mulberry32(seed + 7), rows = 9 + Math.floor(r() * 7);
+    for (let k = 0; k < rows; k++) {
+        const u = k / (rows - 1) * 2 - 1, half = (.36 + r() * .3) * Math.sqrt(Math.max(.12, 1 - u * u)) + .1, n = Math.max(1, Math.round(half * 2 / .24)), shift = k % 2 * .12 + (r() - .5) * .1;
+        for (let i = 0; i < n; i++) f.bar(.228, .068, .014, x + shift + (i - (n - 1) / 2) * .24, y + (k - rows / 2) * .08, .012, ['#6e4a3d', '#7a5344', '#634338', '#75594c'][Math.floor(r() * 4)]);
+    }
+}
 function buildYard() {
     const m = mason(55), grey = '#7f786b', tones = ['#8a8172', '#7b7467', '#857c6e'];
     const side = (origin: Vec3, turn: number, wide: number, tone: number) => {
         const f = m.face(origin, turn); f.bar(wide, 15.4, .5, 0, 7.7, -.26, tones[tone]); f.bar(wide, 1.1, .08, 0, .55, .02, '#5f594e'); f.bar(wide + .3, .3, .5, 0, 15.3, .1, '#6d675b');
-        const n = Math.floor(wide / 2.5); for (let k = 0; k < 4; k++) for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 2.5; if (k === 0 && tone === 0 && Math.abs(x) < 1.7) continue; f.sash(x, 2.5 + k * 3.5, 1.15, 1.75, { cols: 2, rows: 3, frame: '#b8b09e', trim: '#8d8576', head: 'none' }); if ((i * 7 + k * 5 + tone) % 6 === 0) f.bar(1.6, 1.1 + i % 2 * .6, .02, x + .5, 1.2 + k * 3.5, .03, '#8f5b47'); }
+        const n = Math.floor(wide / 2.5); for (let k = 0; k < 4; k++) for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 2.5; if (k === 0 && tone === 0 && Math.abs(x) < 1.7) continue; f.sash(x, 2.5 + k * 3.5, 1.15, 1.75, { cols: 2, rows: 3, frame: '#b8b09e', trim: '#8d8576', head: 'none' }); if ((i * 7 + k * 5 + tone) % 6 === 0) bare(f, x + .9, 1.5 + k * 3.5, i + k * 3); }
         f.bar(.12, 15, .12, wide / 2 - .4, 7.5, .1, '#4f554f');
     };
     side([0, 0, 9], Math.PI, 19, 0); side([-9.5, 0, 0], HALF, 18, 1); side([9.5, 0, 0], -HALF, 18, 2); side([0, 0, -9], 0, 19, 1);
     // the passage to the street
     const gate = m.face([0, 0, 8.98], Math.PI); gate.bar(3.1, 3.7, .1, 0, 1.85, .02, '#15130f'); for (const s of [-1, 1]) gate.bar(.26, 3.9, .3, s * 1.6, 1.9, .1, '#9a9282'); gate.bar(3.6, .34, .34, 0, 3.86, .1, '#9a9282'); gate.bar(1.42, 3.4, .08, 1.5, 1.72, .75, '#4b3b2b'); gate.bar(1.1, .9, .05, 1.5, 2.6, .8, '#3a2e22');
-    m.box([19, .02, 18], [0, .005, 0], grey); return m.done();
+    m.box([19, .02, 18], [0, -.03, 0], grey); return m.done();
 }
 /** The privy in the corner. For two nights its floor was a way out. */
 function buildShed() {
@@ -131,14 +147,14 @@ export function Tunnel() {
     if (yard) return <group>
         <Surface at={[0, .06, 0]} size={[19 * M, 18 * M]} kind="setts" tile={8} />
         <group scale={M}>
-            <Building build={buildYard} courses={PLASTER} lit={.07} />
+            <Building build={buildYard} courses={PLASTER} lit={.16} />
             <Model build={buildShed} position={[-6.4, 0, -6.2]} rotation={[0, .62, 0]} roughness={.9} metalness={0} grain="none" /><Model build={buildClutter} roughness={.7} metalness={.15} grain="none" />
             <Crowd members={id === 'tokio-yard' ? YARD : [...YARD, ...STRANGERS]} />
             <sprite position={[-6.2, .9, -6]} scale={[2.6, 2.4, 1]}><spriteMaterial map={softSprite()} color="#ffcf8a" transparent opacity={.28} depthWrite={false} /></sprite>
         </group>
         <pointLight position={[-6.3 * M, 1.5 * M, -6.1 * M]} color="#ffc27a" intensity={420} distance={60} decay={1.5} />
         <pointLight position={[0, 3.2 * M, 7.6 * M]} color="#e7d6a8" intensity={520} distance={70} decay={1.4} />
-        <pointLight position={[7 * M, 11 * M, -4 * M]} color="#8fa8d8" intensity={1500} distance={130} decay={1.3} /><pointLight position={[-7 * M, 12 * M, 5 * M]} color="#7f98cc" intensity={1100} distance={130} decay={1.3} />
+        <pointLight position={[7 * M, 11 * M, -4 * M]} color="#8fa8d8" intensity={620} distance={130} decay={1.3} /><pointLight position={[-7 * M, 12 * M, 5 * M]} color="#7f98cc" intensity={430} distance={130} decay={1.3} />
     </group>;
     return <group>
         <group scale={M}>
@@ -150,7 +166,7 @@ export function Tunnel() {
             <Crowd key={through ? 'through' : 'dig'} members={people} />
         </group>
         <group scale={M}><TextPlate text="Bäckerei" at={[5.46, DOWN + 1.9, 5.1]} width={2} height={.42} color="#6a5a3e" rotation={[0, -HALF, 0]} font="italic bold 76px Georgia, serif" /></group>
-        {LAMPS.map(([x, y, z], i) => <pointLight key={i} position={[x * M, (y - .25) * M, z * M]} color="#ffcb87" intensity={i === 0 ? 330 : 240} distance={44} decay={1.5} />)}
+        {LAMPS.map(([x, y, z], i) => <pointLight key={i} position={[x * M, (y - .25) * M, z * M]} color="#ffddb0" intensity={i === 0 ? 210 : 175} distance={48} decay={1.35} />)}
         <pointLight position={[SHAFT.x * M, 1.1 * M, SHAFT.z * M]} color="#ffb45e" intensity={190} distance={26} decay={1.5} />
     </group>;
 }
