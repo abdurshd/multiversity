@@ -59,6 +59,8 @@ export interface Hotspot {
     advancesTo?: string;
     /** Character id who says the description (talking to a person, not reading a sign). */
     speaker?: string;
+    /** The label already says what to do ("Answer the Envoy"), so it is not put behind "Talk to". */
+    deed?: boolean;
     effects?: StatEffects;
 }
 
@@ -238,7 +240,7 @@ export interface BattleConfig {
 /** Silhouette + headwear preset for a hero figure. */
 export type CharacterOutfit = 'emir' | 'prince' | 'scholar' | 'general' | 'colonial-general' | 'statesman' | 'king' | 'queen' | 'napoleonic' | 'stovepipe' | 'frock-coat' | 'civil-war-general' | 'pickelhaube' | 'plumed-helmet' | 'homburg' | 'peaked-cap' | 'beret'
     | 'suit' | 'labcoat' | 'scrubs' | 'jumpsuit' | 'casual' | 'fatigues';
-export type CharacterPose = 'idle' | 'command' | 'think';
+export type CharacterPose = 'idle' | 'command' | 'think' | 'sit';
 
 export interface CharacterDef {
     id: string;
@@ -268,6 +270,8 @@ export interface CastPlacement {
     /** Rotation around Y in radians (0 = facing +Z). */
     facing?: number;
     pose?: CharacterPose;
+    /** Where the character has gone to by a later line; the cut to that line hides the way there. */
+    then?: { line: number; position?: Vec3; facing?: number; pose?: CharacterPose };
 }
 
 // ─── Beats (story graph nodes) ─────────────────────────────────────────────
@@ -446,6 +450,7 @@ export type EnvironmentId =
     | 'philadelphia'
     | 'valley-forge'
     | 'delaware-1776'
+    | 'trenton-1776'
     | 'yorktown'
     | 'versailles'
     | 'london'

@@ -545,14 +545,29 @@ export const usIndependenceScript: ExperienceScript = {
         'trenton': {
             kind: 'cinematic',
             id: 'trenton',
-            environment: 'delaware-1776',
-            next: 'valley-forge-intro',
+            place: { title: 'Trenton', subtitle: '26 December 1776' },
+            environment: 'trenton-1776',
+            next: 'ferry-prisoners',
             shots: [
-                { path: [[12, 3.4, 12], [8, 3.2, 9]], lookPath: [[2, 2, -4], [0, 2, -4]], duration: 8, fov: 48 },
-                { path: [[-6, 5, 18], [-2, 6.4, 22]], lookPath: [[4, 2, -4], [3, 2, -8]], duration: 8, fov: 52 },
+                { path: [[-9.4, 4.1, 12.4], [-6.4, 3.3, 7]], lookPath: [[-13, 2.4, -60], [-14, 2, -70]], duration: 9, fov: 50 },
+                { path: [[-10.4, 2.9, -73], [-12.6, 3.3, -76]], lookPath: [[-16.4, 3.2, -85], [-16.6, 3.5, -85]], duration: 9, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'They come into Trenton at eight in the morning, out of the driving sleet, with Knox’s guns at the top of both streets. In less than two hours it is over.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'Colonel Rall, who commands the garrison, is shot from his horse. In his waistcoat they find a note that a farmer brought him the evening before. He had put it away without reading it.', hold: 4 },
+            ],
+        },
+
+        'ferry-prisoners': {
+            kind: 'cinematic',
+            id: 'ferry-prisoners',
+            place: { title: 'McConkey’s Ferry', subtitle: 'The same evening' },
+            environment: 'delaware-1776',
+            next: 'valley-forge-intro',
+            shots: [
+                { path: [[-6, 5, 18], [-2, 6.4, 22]], lookPath: [[4, 2, -4], [3, 2, -8]], duration: 9, fov: 52 },
+            ],
+            narration: [
                 { speaker: 'The Chronicle', text: 'By night the army is back at the ferry with some nine hundred prisoners. Men whose time is up in six days begin to ask what the pay would be if they stayed.', hold: 3.8 },
             ],
         },
