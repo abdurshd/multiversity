@@ -61,7 +61,7 @@ const minutes:Record<string,string> = {
     'timur-legacy':'12–20','russian-empire':'8–15','lenin-revolution':'8–14','ussr-collapse':'6–12',
     'us-independence':'8–16','french-revolution':'10–20','lincoln-era':'10–20','world-war-1':'12–22',
     'world-war-2':'15–25','cold-war':'10–18','korea-destiny':'10–18','hitler-rise':'12–22',
-    'ai-revolution':'10–18','future-earth':'12–22','covid-pandemic':'8–15',
+    'ai-revolution':'12–20','future-earth':'16–28','covid-pandemic':'12–18',
 };
 export function playInfo(id:string) {
     const run=readRun(id);

@@ -1,7 +1,7 @@
-/* Future Earth interactive episode: the Great Filter (2100) → Mars (2150) or the Swarm (2200)
-   → the Galactic Council (3000). The player is the Steward, the adviser who stays with
+/* Future Earth interactive episode: the storm at the sea gate and the Great Filter (2100) → Mars (2150) or the
+   Swarm (2200) → the Galactic Council (3000), or, after the missiles, the last car of the orbital lift (2111). The player is the Steward, the adviser who stays with
    humanity across nine centuries. Every character here is invented. */
-import type { BattleConfig, ExperienceScript, NarrationLine } from '../types';
+import type { BattleConfig, ExperienceScript, NarrationLine, Vec3 } from '../types';
 
 const PEACEKEEPERS = { side: 'player' as const, color: '#c9d2dc', accentColor: '#4aa3ff', helmet: 'm1' as const };
 const RASKIN = { side: 'enemy' as const, color: '#3a3f46', accentColor: '#ff6a3a', helmet: 'stahlhelm' as const };
@@ -193,6 +193,12 @@ const LIN = 'Governor Lin Wei';
 const ADMIRAL = 'Admiral Raskin';
 const AURA = 'Aura';
 const ENVOY = 'The Envoy';
+const BAYO = 'Bayo';
+const NGOZI = 'Ngozi';
+const IFE = 'Ife';
+
+/** The sea gate and the lift are laid out in metres. */
+const m = (x: number, y: number, z: number): Vec3 => [x * 3.04, y * 3.04, z * 3.04];
 
 export const futureEarthScript: ExperienceScript = {
     chapterId: 'future-earth',
@@ -205,6 +211,12 @@ export const futureEarthScript: ExperienceScript = {
     memories: [
         { when: 'answer-early', text: 'On Mars, children still climb on a boulder they call the Answer. It was meant for Earth once.' },
         { when: 'answer-late', text: 'The key of the old mass driver hangs in a museum on Mars. The label says that nobody ever turned it. It does not say how long somebody held it.' },
+        { when: 'gate-held', text: 'Bayo painted the count on the gatehouse wall in Lagos that night: forty-one boats, all in. Nobody ever painted over it.' },
+        { when: 'gate-shut', text: 'Nineteen names are scratched into the inside of the sea gate in Lagos. Nobody ever found out who did it. You never said.' },
+        { when: 'gate-early', text: 'Ife cut a piece from the rope of your boat. For the rest of her life she used it to tie up whatever she could not bear to lose.' },
+        { when: 'gate-late', text: 'Ife never learned to sleep through rain. She always got up and counted whoever was in the house.' },
+        { when: 'soup-carried', text: 'A boy called Tunde kept an empty bowl all his life. He said a machine had once brought it to him full, and had waited until he was finished.' },
+        { when: 'seeds-lost', text: 'The station above the clouds kept its lights on for thirty-one years. On the last page of its log somebody has drawn a stalk of millet.' },
     ],
 
     characters: {
@@ -231,6 +243,10 @@ export const futureEarthScript: ExperienceScript = {
         bayo: {
             id: 'bayo', name: 'Bayo', role: 'Solar engineer',
             face: '', outfit: 'jumpsuit', robe: '#e0a53a', accent: '#f4f4f1',
+        },
+        ife: {
+            id: 'ife', name: IFE, role: 'Captain of the last lift car',
+            face: '', outfit: 'jumpsuit', robe: '#3f6f8a', accent: '#f1c46a', breeches: '#2c3f4c',
         },
         lin: {
             id: 'lin', name: LIN, role: 'Governor of the Mars colony',
@@ -336,7 +352,7 @@ export const futureEarthScript: ExperienceScript = {
                     id: 'okafor', position: [0, 6, -15], label: 'Meet Okafor', icon: '🏛️', speaker: 'okafor',
                     title: OKAFOR,
                     description: 'You have seen it, then. Come inside. Three people are about to tell you how to save the world, and only one of them can be right.',
-                    advancesTo: 'council-debate',
+                    advancesTo: 'storm-warning',
                 },
             ],
         },
@@ -408,6 +424,146 @@ export const futureEarthScript: ExperienceScript = {
             ],
         },
 
+        // ── The night at the sea gate, before the vote ─────────────────────
+        'storm-warning': {
+            kind: 'cinematic',
+            id: 'storm-warning',
+            environment: 'lagos-gate-2100',
+            place: { title: 'The Sea Gate', subtitle: 'Lagos, that evening' },
+            next: 'ride-lagoon',
+            cast: [
+                { id: 'bayo', position: m(10.6, 0, -10.4), facing: -.45, pose: 'command' },
+                { id: 'ngozi', position: m(10, 0, -4.6), facing: -.5, pose: 'idle' },
+                { id: 'steward', position: m(12.6, 0, -7.2), facing: -1.9, pose: 'idle' },
+            ],
+            shots: [
+                { path: [m(-1, 7.4, 23), m(-.4, 5.6, 14)], lookPath: [m(0, 6.4, -22), m(0, 5.6, -22)], duration: 9, fov: 54 },
+                { path: [m(8.3, 1.9, -6.9), m(8.7, 1.8, -7.6)], lookPath: [m(10.6, 1.46, -10.4)], duration: 9, fov: 42 },
+                { path: [m(8, 1.8, -1.4), m(8.4, 1.72, -2)], lookPath: [m(10, 1.46, -4.6)], duration: 9, fov: 40 },
+                { path: [m(12.4, 4.2, 9), m(9.8, 3.1, 5.4)], lookPath: [m(4.6, .2, -3), m(4.4, .4, -6)], duration: 9, fov: 48 },
+            ],
+            narration: [
+                say(C, 'By evening the sky over the wall is black, and nobody has voted on anything. Then the sirens start. A storm surge is coming in from the Atlantic, six hours early.'),
+                say(BAYO, 'I have to shut this gate before the big wave. But there are people out there, Steward. Whole families live on the roofs of the old city, because nobody asks for rent out there.'),
+                say(NGOZI, 'My Ife is one of them. There is a school on a roof. She goes every day, because they give the children water.'),
+                say(C, 'The last launch has no pilot. You have never steered a boat. You have only read every book about it.'),
+            ],
+        },
+
+        'ride-lagoon': {
+            kind: 'ride',
+            id: 'ride-lagoon',
+            place: { title: 'The Drowned City', subtitle: 'Old Lagos, outside the wall' },
+            environment: 'lagos-gate-2100',
+            course: 'lagoon',
+            prompt: 'Eleven children are in your boat. Bring them to the gate before the wave. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.',
+            calls: [
+                { at: 0.08, speaker: IFE, text: 'Are you the new machine? They say you know everything. Do you know how deep it is here?' },
+                { at: 0.3, text: 'This was Broad Street. The buses are still down there.' },
+                { at: 0.52, speaker: IFE, text: 'Look behind us! They have seen our lamp. All the canoes are coming!' },
+                { at: 0.76, speaker: BAYO, text: 'I can see your light, Steward. The water is over the first mark. Do not stop for anything.' },
+                { at: 0.92, text: 'The gate. It is still open.' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'gate-early',
+                    narration: [
+                        { speaker: BAYO, text: 'You are ahead of the wave! Up the ladder with them, quick, quick!' },
+                        { speaker: C, text: 'Eleven children climb into the light. Behind them the old city is still full of lamps.' },
+                    ],
+                },
+                late: {
+                    flag: 'gate-late',
+                    narration: [
+                        { speaker: BAYO, text: 'One more minute and I would have had to drop it on top of you.' },
+                        { speaker: C, text: 'Eleven children climb out, wet to the neck. Ife is the last. She was counting the others.' },
+                    ],
+                },
+            },
+            next: 'gate-choice',
+        },
+
+        'gate-choice': {
+            kind: 'choice',
+            id: 'gate-choice',
+            environment: 'lagos-gate-2100',
+            title: 'The Sea Gate',
+            prompt: 'Forty-one canoes have followed your lamp, and they are only halfway here. The wave will reach the gate first. What do you tell Bayo?',
+            cast: [
+                { id: 'bayo', position: m(9.3, 0, -9.4), facing: -.5, pose: 'command' },
+                { id: 'ngozi', position: m(11.6, 0, -8.2), facing: -.6, pose: 'idle' },
+            ],
+            camera: { position: m(3.2, 2.7, -.6), target: m(7.4, 2.3, -14) },
+            options: [
+                {
+                    id: 'hold', speaker: 'ngozi',
+                    label: 'Hold It Open',
+                    icon: '🛶',
+                    description: 'Let the wave come in. It will take the lower camp, tents and all, but every canoe gets through.',
+                    effects: { freedom: 6, chaos: 6 },
+                    flags: ['gate-held'],
+                    next: 'gate-open-night',
+                },
+                {
+                    id: 'shut', speaker: 'bayo',
+                    label: 'Shut It Now',
+                    icon: '🚧',
+                    description: 'Millions of people sleep behind this wall. The canoes must turn round and tie up at the roofs.',
+                    effects: { strength: 6, freedom: -4 },
+                    flags: ['gate-shut'],
+                    next: 'gate-shut-night',
+                },
+            ],
+        },
+
+        'gate-open-night': {
+            kind: 'cinematic',
+            id: 'gate-open-night',
+            environment: 'lagos-gate-2100',
+            next: 'council-debate',
+            cast: [
+                { id: 'ngozi', position: m(10, 0, -4.6), facing: -.5, pose: 'idle' },
+                { id: 'okafor', position: m(13.4, 0, 2.4), facing: -.4, pose: 'idle' },
+                { id: 'bayo', position: m(10.6, 0, -10.4), facing: -.6, pose: 'command' },
+            ],
+            shots: [
+                { path: [m(-1.4, 8.4, 20), m(-1, 7, 15)], lookPath: [m(-1, 1.6, -18), m(-2, .8, -14)], duration: 9, fov: 54 },
+                { path: [m(6.4, 3.4, 5), m(5.6, 2.7, 2)], lookPath: [m(0, .6, -14), m(-.6, .4, -11)], duration: 9, fov: 48 },
+                { path: [m(8, 1.8, -1.4), m(8.4, 1.72, -2)], lookPath: [m(10.2, 1.36, -4.6)], duration: 9, fov: 42 },
+                { path: [m(11.6, 1.9, 5.7), m(11.9, 1.8, 5.1)], lookPath: [m(13.4, 1.48, 2.4)], duration: 9, fov: 42 },
+            ],
+            narration: [
+                say(C, 'The wave comes through the gate as high as a house. Six hundred tents float away down the lower streets.'),
+                say(C, 'And behind it, one lamp after another, come the canoes. Bayo counts them out loud. Forty-one.'),
+                say(NGOZI, 'I have lost my tent, my blankets and my cooking pot. I have my daughter. Do not let anybody tell you that you were wrong.'),
+                say(OKAFOR, 'So that is what you are like. I wanted to know, before I let you vote. The Council meets again at sunrise.'),
+            ],
+        },
+
+        'gate-shut-night': {
+            kind: 'cinematic',
+            id: 'gate-shut-night',
+            environment: 'lagos-gate-2100',
+            next: 'council-debate',
+            cast: [
+                { id: 'ngozi', position: m(10, 0, -4.6), facing: -.5, pose: 'idle' },
+                { id: 'okafor', position: m(13.4, 0, 2.4), facing: -.4, pose: 'idle' },
+                { id: 'bayo', position: m(10.6, 0, -10.4), facing: -.6, pose: 'think' },
+            ],
+            shots: [
+                { path: [m(-1, 5.4, 15), m(-.6, 4.4, 9)], lookPath: [m(0, 7, -22), m(0, 6, -22)], duration: 9, fov: 54 },
+                { path: [m(4, 12, -40), m(2, 8, -46)], lookPath: [m(-2, -1, -66), m(-2, -1, -66)], duration: 9, fov: 50 },
+                { path: [m(8.6, 1.5, -1.6), m(8.9, 1.42, -2.1)], lookPath: [m(10.5, 1.06, -4.5)], duration: 9, fov: 38 },
+                { path: [m(11.6, 1.9, 5.7), m(11.9, 1.8, 5.1)], lookPath: [m(13.4, 1.48, 2.4)], duration: 9, fov: 42 },
+            ],
+            narration: [
+                say(C, 'The gate comes down. The wave breaks on it like a train, and behind the wall not one street gets wet.'),
+                say(C, 'At first light Bayo rows out. Twenty-two canoes are tied up at the roofs. Nineteen are drifting, and there is nobody in them.'),
+                say(IFE, 'Mr Adeyemi gave me his place in your boat. He said there would be another one.'),
+                say(OKAFOR, 'You saved a city last night, and you know what it cost. Remember both. The Council is waiting.'),
+            ],
+        },
+
         'raskin-moves': {
             kind: 'cinematic',
             id: 'raskin-moves',
@@ -455,7 +611,7 @@ export const futureEarthScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'great-silence',
             environment: 'earth-2100',
-            next: 'ending',
+            next: 'eleven-years',
             shots: [
                 { path: [[30, 20, 60], [10, 30, 90]], lookPath: [[0, 20, -120], [0, 30, -200]], duration: 10, fov: 54 },
                 { path: [[-40, 12, 30], [-20, 10, 10]], lookPath: [[0, 12, -64]], duration: 10, fov: 50 },
@@ -465,6 +621,221 @@ export const futureEarthScript: ExperienceScript = {
                 say(C, 'Within a day, every great city on Earth is gone. The smoke hides the Sun for years.'),
                 say(C, 'Nobody is left to repair the seawall. One winter it cracks, and the ocean walks into Lagos.'),
                 say(C, 'You are still running, Steward, on a battery in the ruins. There is nobody left to advise.'),
+            ],
+        },
+
+        // ── The last car, 2111: only after the missiles ─────────────────────
+        'eleven-years': {
+            kind: 'cinematic',
+            id: 'eleven-years',
+            environment: 'earth-2100',
+            place: { title: 'Lagos', subtitle: 'Eleven years later' },
+            next: 'lift-intro',
+            byFlag: [['gate-shut', 'lift-intro-shut']],
+            cast: [{ id: 'steward', position: [0, 0, 6], facing: Math.PI, pose: 'idle' }],
+            shots: [
+                { path: [[7, 8, 24], [4, 6.4, 17]], lookPath: [[0, 6, 6], [0, 8, -20]], duration: 11, fov: 46 },
+            ],
+            narration: [
+                say(C, 'You count the days, because there is nothing else to do. After four thousand of them a lamp on the horizon answers yours. Somebody has come to fetch you.'),
+            ],
+        },
+
+        'lift-intro': {
+            kind: 'cinematic',
+            id: 'lift-intro',
+            environment: 'lift-2111',
+            place: { title: 'The Orbital Lift', subtitle: 'Nine hundred kilometres above the equator' },
+            next: 'explore-lift',
+            cast: [{ id: 'ife', position: m(1.9, 0, 4.4), facing: .2, pose: 'idle' }, { id: 'steward', position: m(-1.2, 0, 5), facing: 1.4, pose: 'idle' }],
+            shots: [
+                { path: [m(30, 9, 34), m(24, 5, 30)], lookPath: [m(0, 1, 0), m(0, 2, 0)], duration: 10, fov: 48 },
+                { path: [m(1.2, 1.85, 7.5), m(1.4, 1.78, 6.9)], lookPath: [m(1.9, 1.46, 4.4)], duration: 9, fov: 42 },
+                { path: [m(-6.2, 3.3, 5.4), m(-4.6, 2.8, 6)], lookPath: [m(3, 1.2, -3), m(3, 1.4, -2)], duration: 10, fov: 56 },
+                { path: [m(3, 1.8, 7.2), m(2.8, 1.74, 6.8)], lookPath: [m(1.9, 1.46, 4.4)], duration: 9, fov: 42 },
+            ],
+            narration: [
+                say(C, 'A cabin on a cable. It runs from an island on the equator to a station thirty-six thousand kilometres up, and it is the only road off the Earth that still works.'),
+                say(IFE, 'I told them you would still be here. I was in your boat, Steward. And then you held a gate open for forty-one others.'),
+                say(C, 'Ife is twenty now, and captain of the car. Around her sleep the last two hundred people she could find.'),
+                say(IFE, 'The air is clean on the station, and there are gardens under glass. This is the last car. We are not leaving without you.'),
+            ],
+        },
+
+        'lift-intro-shut': {
+            kind: 'cinematic',
+            id: 'lift-intro-shut',
+            environment: 'lift-2111',
+            place: { title: 'The Orbital Lift', subtitle: 'Nine hundred kilometres above the equator' },
+            next: 'explore-lift',
+            cast: [{ id: 'ife', position: m(1.9, 0, 4.4), facing: .2, pose: 'think' }, { id: 'steward', position: m(-1.2, 0, 5), facing: 1.4, pose: 'idle' }],
+            shots: [
+                { path: [m(30, 9, 34), m(24, 5, 30)], lookPath: [m(0, 1, 0), m(0, 2, 0)], duration: 10, fov: 48 },
+                { path: [m(1.2, 1.85, 7.5), m(1.4, 1.78, 6.9)], lookPath: [m(1.9, 1.46, 4.4)], duration: 9, fov: 42 },
+                { path: [m(-6.2, 3.3, 5.4), m(-4.6, 2.8, 6)], lookPath: [m(3, 1.2, -3), m(3, 1.4, -2)], duration: 10, fov: 56 },
+                { path: [m(3, 1.8, 7.2), m(2.8, 1.74, 6.8)], lookPath: [m(1.9, 1.46, 4.4)], duration: 9, fov: 42 },
+            ],
+            narration: [
+                say(C, 'A cabin on a cable. It runs from an island on the equator to a station thirty-six thousand kilometres up, and it is the only road off the Earth that still works.'),
+                say(IFE, 'You brought me in, Steward, and then you shut the gate behind me. I have been angry with you for eleven years.'),
+                say(C, 'Ife is twenty now, and captain of the car. Around her sleep the last two hundred people she could find.'),
+                say(IFE, 'Last week I had to close the doors of this car myself, with people still running. So now I know. Come with us.'),
+            ],
+        },
+
+        'explore-lift': {
+            kind: 'explore',
+            id: 'explore-lift',
+            environment: 'lift-2111',
+            prompt: 'The climb takes six days. Walk among the passengers. Then find Bayo at the motors.',
+            camera: { position: m(0, 4, 8.4), target: m(0, 1.2, -1) },
+            walk: {
+                player: 'steward', start: m(-.6, 0, 4.8), facing: Math.PI,
+                bounds: [-22, 22, -21, 21.5],
+                blocks: [[0, -1.2, 7.6], [20.5, 20.5, 10], [-20.5, 20.5, 10], [20.5, -20.5, 11.5], [-20.5, -20.5, 11.5], [18.6, 9.2, 4.4], [-17.6, -9.6, 3.4]],
+            },
+            cast: [
+                { id: 'bayo', position: m(2.5, 0, -4.3), facing: -.9, pose: 'think' },
+                { id: 'ngozi', position: m(-4.5, 0, -3.9), facing: .9, pose: 'idle' },
+                { id: 'ife', position: m(1.9, 0, 4.1), facing: .3, pose: 'idle' },
+            ],
+            deeds: [{
+                id: 'supper', at: m(4.7, .95, 2.5), verb: 'Pick up',
+                carry: { thing: 'soup', to: m(-6.3, 0, 1.8), verb: 'Hand over' },
+                flag: 'soup-carried', name: 'Tunde, eight years old',
+                reply: 'Is it hot? It is hot! Will you wait until I have finished? The bowl has to go back.',
+            }],
+            hotspots: [
+                {
+                    id: 'window', position: m(-7.2, 1.7, -.6), label: 'The Window', icon: '🌍',
+                    title: 'The Grey Ball',
+                    description: 'In the old photographs the Earth is blue and white. Now brown smoke covers it from pole to pole. With one finger, somebody has drawn a small sun on the glass.',
+                },
+                {
+                    id: 'seeds', position: m(4.9, 1.5, -5), label: 'The Seed Lockers', icon: '🌾',
+                    title: 'Four Tonnes of Seeds',
+                    description: 'Millet, rice, beans, okra, tomatoes, forty kinds of tree. They come from a vault in the mountains. People here have been hungry for eleven years, and nobody has opened a drawer.',
+                },
+                {
+                    id: 'ngozi', position: m(-4.5, 1.8, -3.9), label: 'Ngozi', icon: '🧕', speaker: 'ngozi',
+                    title: 'Ngozi',
+                    description: 'I was a farmer before I was a refugee, did you know? Give me one handful of earth up there, and I will show those engineers how a garden is made.',
+                },
+                {
+                    id: 'cable', position: m(0, 1.9, 1.5), label: 'The Cable', icon: '🧵',
+                    title: 'No Thicker than a Wrist',
+                    description: 'It hangs from the sky and not from the ground: the far end swings round with the Earth and pulls it tight. The engineers who made it are gone. Lay your hand on it and you can feel it hum.',
+                },
+                {
+                    id: 'bayo', position: m(2.5, 1.8, -4.3), label: 'Bayo, at the motors', icon: '🔧', speaker: 'bayo',
+                    title: 'Bayo',
+                    description: 'Come close, Steward, and keep smiling, the children are looking at us. Smell that? One of our two motors has just burnt out. And the other one cannot pull this weight.',
+                    advancesTo: 'lift-choice',
+                },
+            ],
+        },
+
+        'lift-choice': {
+            kind: 'choice',
+            id: 'lift-choice',
+            environment: 'lift-2111',
+            title: 'Four Tonnes',
+            prompt: 'The car is four tonnes too heavy. A small service car can take exactly that much back down, and it will never come up again. What goes down?',
+            cast: [
+                { id: 'ife', position: m(-1.5, 0, 3.6), facing: .25, pose: 'think' },
+                { id: 'bayo', position: m(1.7, 0, 3.4), facing: -.35, pose: 'idle' },
+            ],
+            camera: { position: m(0, 2.2, 7.9), target: m(0, 1.75, 1) },
+            options: [
+                {
+                    id: 'steward-down', speaker: 'bayo',
+                    label: 'You Go Down',
+                    icon: '🔦',
+                    description: 'Your body weighs nothing. The core that thinks for you, down in the hold, weighs four tonnes. The Earth keeps its Steward, and nobody else.',
+                    effects: { freedom: 8, diplomacy: 6 },
+                    flags: ['steward-down'],
+                    next: 'lift-farewell',
+                },
+                {
+                    id: 'seeds-down', speaker: 'ife',
+                    label: 'The Seeds Go Down',
+                    icon: '🌾',
+                    description: 'People first, and they will need you up there. The station has gardens already. Perhaps those will be enough.',
+                    effects: { strength: 4, chaos: 4 },
+                    flags: ['seeds-lost'],
+                    next: 'seeds-down',
+                },
+            ],
+        },
+
+        'lift-farewell': {
+            kind: 'cinematic',
+            id: 'lift-farewell',
+            environment: 'lift-2111',
+            next: 'the-lamp',
+            cast: [
+                { id: 'ife', position: m(1.9, 0, 4.4), facing: -.5, pose: 'idle' },
+                { id: 'steward', position: m(.5, 0, 5.4), facing: 2.2, pose: 'idle' },
+                { id: 'bayo', position: m(-3.4, 0, 4.6), facing: .5, pose: 'idle' },
+            ],
+            shots: [
+                { path: [m(-.2, 1.85, 7.2), m(0, 1.8, 6.8)], lookPath: [m(1.6, 1.46, 4.6)], duration: 9, fov: 42 },
+                { path: [m(-2.2, 1.85, 7.4), m(-2.3, 1.78, 6.9)], lookPath: [m(-3.4, 1.46, 4.6)], duration: 9, fov: 42 },
+                { path: [m(17, 2, 24), m(20, 0, 28)], lookPath: [m(0, -3, 0), m(0, -16, 0)], duration: 11, fov: 50 },
+            ],
+            narration: [
+                say(IFE, 'You promised to stay with us for as long as we last. I know. You are the only one of us who can do it from down there.'),
+                say(BAYO, 'I will leave the radio on. Every night at nine. Until there is nobody up here who wants to talk to you.'),
+                say(C, 'The service car drops away into the brown cloud. Ife stands at the window until its light is smaller than a grain of rice.'),
+            ],
+        },
+
+        'the-lamp': {
+            kind: 'cinematic',
+            id: 'the-lamp',
+            environment: 'earth-2100',
+            place: { title: 'Lagos', subtitle: 'The year 2112' },
+            next: 'ending',
+            cast: [{ id: 'steward', position: [0, 0, 6], facing: Math.PI, pose: 'idle' }],
+            shots: [
+                { path: [[-9, 9, 26], [-5, 6.6, 18]], lookPath: [[0, 5.4, 6], [0, 6, 2]], duration: 11, fov: 46 },
+            ],
+            narration: [
+                say(C, 'It takes you a year to walk home. You hang a lamp where the Council once sat, so that anyone who comes down can see where the city was.'),
+            ],
+        },
+
+        'seeds-down': {
+            kind: 'cinematic',
+            id: 'seeds-down',
+            environment: 'lift-2111',
+            next: 'empty-shore',
+            cast: [
+                { id: 'ngozi', position: m(-4.5, 0, -3.9), facing: .9, pose: 'idle' },
+                { id: 'ife', position: m(1.9, 0, 4.4), facing: .2, pose: 'think' },
+            ],
+            shots: [
+                { path: [m(-1, 3.1, 6.6), m(.4, 2.7, 6)], lookPath: [m(4.6, 1.1, -3.4), m(4.8, 1.1, -4)], duration: 9, fov: 50 },
+                { path: [m(-2.2, 1.8, -1.6), m(-2.5, 1.74, -2)], lookPath: [m(-4.5, 1.46, -3.9)], duration: 9, fov: 42 },
+                { path: [m(28, 4, 32), m(26, 8, 34)], lookPath: [m(0, 1, 0), m(0, 8, 0)], duration: 10, fov: 50 },
+            ],
+            narration: [
+                say(C, 'It takes them an hour to carry the drawers to the hatch. The children help. Nobody says a word.'),
+                say(NGOZI, 'I kept one handful of millet, here, in my sleeve. Do not tell Bayo.'),
+                say(C, 'The car climbs on, out of the shadow of the smoke. For the first time in eleven years everybody on board can feel the Sun.'),
+            ],
+        },
+
+        'empty-shore': {
+            kind: 'cinematic',
+            id: 'empty-shore',
+            environment: 'earth-2100',
+            next: 'ending',
+            shots: [
+                { path: [[-30, 14, 40], [-16, 11, 24]], lookPath: [[0, 8, -30], [0, 9, -50]], duration: 10, fov: 50 },
+            ],
+            narration: [
+                say(C, 'Below them nobody lights a lamp any more. The sea goes in and out of the square where the Council once sat.'),
             ],
         },
 
@@ -988,6 +1359,19 @@ export const futureEarthScript: ExperienceScript = {
             epilogue: [
                 { text: 'Humanity takes its seat on the Galactic Council. Human ships travel to worlds no telescope has ever seen, and other peoples come to see the planet whose species nearly did not make it.', hold: 4.6 },
                 { text: 'Children on a hundred worlds learn about the Great Filter of 2100, and about how close we came.', hold: 4 },
+            ],
+        },
+        {
+            id: 'the-long-watch',
+            title: 'The Long Watch',
+            subtitle: 'The world burned · one lamp stayed lit',
+            icon: '🔦',
+            color: '#B45309',
+            priority: 12,
+            requiresFlags: ['steward-down'],
+            epilogue: [
+                { text: 'Every night at nine a voice came down from the station, and you answered. At first it was Ife. Then it was her daughter, and after her came people whose names you had to ask.', hold: 4.8 },
+                { text: 'It took a hundred and fifty years until the rain was clean. Then the lift came down again. The doors opened, and a girl with a drawer of millet asked you where she should begin.', hold: 5 },
             ],
         },
         {

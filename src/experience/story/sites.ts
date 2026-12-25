@@ -36,11 +36,11 @@ export const sites: Record<string, Site> = {
     'cold-war': {world:'berlin-1948',at:[0,.2,16],scale:.59,arrival:[5,.2,11],outfit:'frock-coat',trade:'bread',cloth:'#88584a',
         refuge:['wall-falls'],loss:['nuclear-war','nuclear-war-1983','nuclear-war-b59','soviet-victory','soviet-victory-berlin','soviet-victory-cuba','soviet-victory-convoy']},
     'covid-pandemic': {world:'covid-hospital',at:[0,.24,7],scale:1.17,arrival:[-5,.24,4],outfit:'scrubs',trade:'clinic',cloth:'#347d85',
-        refuge:['contained','peoples-vaccine','careful-country','open-door'],loss:['long-plague']},
+        refuge:['contained','the-fourth-case','peoples-vaccine','careful-country','open-door'],loss:['long-plague']},
     'ai-revolution': {world:'ai-campus',at:[0,.24,35],scale:1.37,arrival:[6,.23,35],outfit:'casual',trade:'network',cloth:'#74477c',
-        refuge:['partnership','careful-peace','candle'],loss:['paperclip','flash-war','disconnect']},
+        refuge:['partnership','careful-peace','candle','one-night'],loss:['paperclip','flash-war','disconnect']},
     'future-earth': {world:'earth-2100',at:[0,.25,28],scale:1.18,arrival:[-6,.23,21],outfit:'jumpsuit',trade:'water',cloth:'#20828c',
-        refuge:['among-the-stars','garden-of-minds'],loss:['silent-earth','silent-earth-coup','silent-earth-mars']},
+        refuge:['among-the-stars','garden-of-minds','the-long-watch'],loss:['silent-earth','silent-earth-coup','silent-earth-mars']},
     'world-war-2': {world:'london-1940', at:[16,.14,20],scale:1.55,outfit:'suit',trade:'radio',cloth:'#486979',arrival:[10,.13,14],
         refuge:['no-appeasement','allied-victory','generals-peace'],loss:['nazi-europe','d-day-fails']},
     'lincoln-era': {world:'springfield', at:[0,.16,16],scale:1.34,outfit:'frock-coat',trade:'wire',cloth:'#475659',arrival:[-6,.15,9],
@@ -73,7 +73,8 @@ spots['otrar-choice']={at:[6,.05,8],turn:.1,scale:.51};
 /** Decisions the witness has no part in: in studies, courts and tents where nobody would let them in, on the front, before the Tsar, in Siberia and in the bunker of 1983. */
 export const alone=new Set(['sheet-choice','letters-choice','james-choice','petrov-choice','last-call','reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border',
     'london-talks','paris-choice','crisis-choice','zimmermann-choice','armistice-choice','trial','republic-test','decree-choice','valkyrie-choice','incheon-choice','nuke-choice',
-    'vaccine-choice','line-choice','mercury-choice','trains-choice','truce-choice','terms-choice']);
+    'vaccine-choice','line-choice','mercury-choice','trains-choice','truce-choice','terms-choice',
+    'gate-choice','lift-choice','town-choice','lane-choice','window-choice']);
 /** Nobody at home hears of it: the player is the witness himself, or the decision stays secret in a submarine and in a dark hall. */
 export const himself=new Set(['reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border']);
 

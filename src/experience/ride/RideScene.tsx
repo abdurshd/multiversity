@@ -17,6 +17,7 @@ import { drive, type Blow } from './drive';
 import { RunContext, startRun, useRideView, type Run } from './run';
 import { Marne } from './Marne';
 import { Mars } from './Mars';
+import { Lagos } from './Lagos';
 import { Omaha } from './Omaha';
 import { Steppe } from './Steppe';
 import { smooth } from './track';
@@ -56,9 +57,14 @@ const LIGHTS: Record<RideId, Light> = {
         sky: { top: '#6f7d88', horizon: '#bcc3c4', ground: '#59666a', sun: '#e9dcc4', sunAt: [64, 20, 30], cover: .97, disc: 1.2 },
         haze: '#a5afb1', thick: [.0017, .0013], sun: { colour: '#e8dfce', power: 1.5 }, fill: { sky: '#b9c6cc', ground: '#5d6a6c', power: .8 }, air: 1, wear: .85,
     },
+    // a storm at night, lit by the lamps of those who live there and by the wall
+    lagoon: {
+        sky: { top: '#101c26', horizon: '#3c505a', ground: '#1c272c', sun: '#c4d4e4', sunAt: [-52, 46, -30], cover: .93, disc: 1.1, night: true },
+        haze: '#2a3a42', thick: [.0044, .0026], sun: { colour: '#bccfe2', power: 3.2 }, fill: { sky: '#7f98ac', ground: '#3c4648', power: 1.5 }, air: 1.5, wear: .6,
+    },
 };
 
-const WORLDS: Record<RideId, ComponentType> = { steppe: Steppe, marne: Marne, mars: Mars, airlift: Airlift, omaha: Omaha };
+const WORLDS: Record<RideId, ComponentType> = { steppe: Steppe, marne: Marne, mars: Mars, airlift: Airlift, omaha: Omaha, lagoon: Lagos };
 
 const STEP = 1 / 60, SHAKE: Record<Blow, number> = { cart: .6, stone: .6, ice: .5, reeds: .06, drift: .12, shy: .34, gust: .55, wave: .42, mine: 1, tyres: .5 };
 
@@ -69,6 +75,7 @@ const LENS: Record<RideId, { lean: number; tremble: number; end: [round: number,
     mars: { lean: -.25, tremble: .12, end: [.82, .22, -.24, 0, .3] },
     airlift: { lean: .42, tremble: .05, end: [2.45, -.08, -.6, 3.4, .94] },
     omaha: { lean: .5, tremble: .05, end: [0, -.9, -.47, -.1, .3] },
+    lagoon: { lean: .5, tremble: .06, end: [0, -.5, -.3, .5, .3] },
 };
 
 /** Moves the ride on and shows it: runs before everything that is drawn. */
