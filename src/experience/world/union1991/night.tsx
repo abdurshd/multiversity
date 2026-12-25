@@ -22,6 +22,17 @@ export function SnowOutside({ z, wide = 34, high = 9, deep = 12, count = 620 }: 
     return <points ref={cloud} frustumCulled={false}><bufferGeometry><bufferAttribute attach="attributes-position" args={[at, 3]} /></bufferGeometry><pointsMaterial size={.085} map={softSprite()} color="#f1f5fa" transparent opacity={.9} depthWrite={false} /></points>;
 }
 
+/** The wall behind the camera, with a double door in it. Its back is not drawn, so the camera may stand outside and still look in. */
+export function FarWall({ z, width, height, wall, wood }: { z: number; width: number; height: number; wall: string; wood: string }) {
+    const leaves = [-1.55, 1.55];
+    return <group position={[0, 0, z]} rotation-y={PI}>
+        <mesh position={[0, height / 2, 0]} receiveShadow><planeGeometry args={[width, height]} /><meshStandardMaterial color={wall} roughness={.92} /></mesh>
+        <mesh position={[0, 2.2, .05]} receiveShadow><planeGeometry args={[width, 4.4]} /><meshStandardMaterial color={wood} roughness={.6} /></mesh>
+        <mesh position={[0, 3.9, .09]}><planeGeometry args={[7, 7.8]} /><meshStandardMaterial color="#efe6d2" roughness={.7} /></mesh>
+        {leaves.map(x => <group key={x} position={[x, 3.6, .12]}><mesh receiveShadow><planeGeometry args={[3, 7.2]} /><meshStandardMaterial color={wood} roughness={.5} /></mesh>{[-1.7, 1.6].map(y => <mesh key={y} position={[0, y, .03]}><planeGeometry args={[2.2, 2.7]} /><meshStandardMaterial color={wall} roughness={.6} /></mesh>)}</group>)}
+    </group>;
+}
+
 /** Two long tables with ten telephones, lists on a board and a samovar for the night shift. They stand along the front left of the hall. */
 const EXCHANGE: Triple = [-6.4, 0, 7.4];
 function buildTables() {

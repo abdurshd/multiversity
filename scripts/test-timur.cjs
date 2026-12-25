@@ -11,6 +11,7 @@ require.extensions['.ts'] = (module, filename) => {
 };
 const { timurScript: script } = require('../src/experience/scripts/timur.ts');
 const { useExperience } = require('../src/experience/store.ts');
+const { streets } = require('../src/experience/walk/streets.ts');
 const { useTimurNavigation } = require('../src/experience/ui/timurNavigation.ts');
 const state = () => useExperience.getState();
 let assertions = 0;
@@ -51,10 +52,10 @@ function leave(id) {
     check(exits.length === 1, `One way on from ${id}`);
     state().choose(undefined, undefined, exits[0].advancesTo);
 }
-/** The road east begins on the ice, the letter west in a camp above the straits, and the succession on a roof at night. */
+/** The road east begins on the ice, the letter west in a camp above the straits and goes on to the harbour, and the succession on a roof at night and the boy’s hill. */
 const east = () => { choice('east'); leave('ice-crossing'); state().skipCinematic(); };
-const west = (letter = 'ask-ships') => { choice('west'); state().skipCinematic(); check(state().beatId === 'straits-camp', 'The army comes to the straits'); state().skipCinematic(); choice(letter); };
-const home = (answer = 'measure') => { choice('consolidate'); state().skipCinematic(); leave('stars-night'); choice(answer); };
+const west = (letter = 'ask-ships', ships = 'hire') => { choice('west'); state().skipCinematic(); check(state().beatId === 'straits-camp', 'The army comes to the straits'); state().skipCinematic(); choice(letter); state().skipCinematic(); leave('harbour-walk'); choice(ships); state().skipCinematic(); };
+const home = (answer = 'measure', use = 'arc') => { choice('consolidate'); state().skipCinematic(); leave('stars-night'); choice(answer); state().skipCinematic(); leave('hill-walk'); choice(use); state().skipCinematic(); };
 start();
 check(state().phase === 'explore', 'Intro reaches exploration');
 state().visitHotspot('mosque'); state().openHotspot('mosque'); state().visitHotspot('mosque');
@@ -92,10 +93,13 @@ for (const craft of ['free-crafts', 'pay-crafts', 'keep-crafts']) for (const pag
     state().skipCinematic(); choice(page); leave('explore-city'); check(state().beatId === 'council-choice', 'The square leads to the council');
     west(); const fight = script.beats[state().beatId]; state().addFlags(['gates-of-europe:defeat']); state().finishBattle('defeat', fight.battle.onDefeat); state().skipCinematic();
     const told = state().ending.epilogue.map(line => line.text), kept = script.memories.filter(m => state().flags.includes(m.when));
-    check(kept.length === 3 && kept.every(m => told.includes(m.text)), `${craft} and ${page} are told in the epilogue`);
+    check(kept.length === 4 && kept.every(m => told.includes(m.text)), `${craft} and ${page} are told in the epilogue`);
 }
 for (const [letter, flag] of [['ask-ships', 'ships-asked'], ['demand-ships', 'ships-forced'], ['write-kings', 'kings-told']]) { start(); council(); west(letter); check(state().flags.includes(flag) && state().beatId === 'gates-battle', `${letter} leads to the gates`); }
 for (const [answer, flag] of [['flatter', 'boy-flattery'], ['measure', 'boy-measure'], ['ask-boy', 'boy-asked']]) { start(); council(); home(answer); check(state().flags.includes(flag) && state().beatId === 'heir-choice', `${answer} leads to the question of the heir`); }
+
+for (const [use, flag] of [['arc', 'hill-arc'], ['school', 'hill-school'], ['wall', 'hill-wall']]) { start(); council(); home('measure', use); check(state().flags.includes(flag) && state().beatId === 'heir-choice', `${use} on the hill leads to the succession`); }
+for (const [ships, flag] of [['hire', 'ships-hired'], ['build', 'ships-built'], ['bridge', 'ships-bridged']]) { start(); council(); west('ask-ships', ships); check(state().flags.includes(flag) && state().beatId === 'gates-battle', `${ships} in the harbour leads to the battle`); }
 
 // No road through the episode is shorter than seven played parts.
 let shortest = Infinity;
@@ -107,7 +111,7 @@ let shortest = Infinity;
 })(script.startBeat, 0);
 check(shortest >= 7, `Every road has at least seven played parts, the shortest has ${shortest}`);
 
-// Every walk frames its places, keeps them and its work inside the ground one may walk on, and says everything in three languages.
+// Every walk frames its places, by a shot of their own or by a stop from which one looks at them, keeps them and its work inside the ground one may walk on, and says everything in three languages.
 const remembered = new Set(script.memories.map(m => m.when)), texts = ['en', 'uz', 'ko'].map(lang => JSON.parse(fs.readFileSync(`${__dirname}/../src/locales/${lang}/experience/timur.json`, 'utf8')));
 const keysOf = (value, at = '') => typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => keysOf(v, `${at}.${k}`)) : [at];
 texts.slice(1).forEach((text, i) => check(keysOf(text).sort().join() === keysOf(texts[0]).sort().join(), `Key parity: ${['uz', 'ko'][i]}`));
@@ -117,7 +121,7 @@ for (const b of Object.values(script.beats)) {
         check(!!text.street.notes[o.id] && (b.id === 'council-choice' || !!text.street.news[o.id]), `Note and news: ${o.id} ${i}`);
     }));
     if (b.kind !== 'explore') continue;
-    b.hotspots.forEach(h => { check(!!h.closeUp?.path.length && !!h.closeUp?.lookPath.length, `Framed: ${h.id}`); texts.forEach(text => check(!!text.beats[b.id].hotspots[h.id]?.description, `Place told: ${h.id}`)); });
+    b.hotspots.forEach(h => { check(h.closeUp ? !!h.closeUp.path.length && !!h.closeUp.lookPath.length : !!streets[b.environment]?.stops[h.id], `Framed: ${h.id}`); texts.forEach(text => check(!!text.beats[b.id].hotspots[h.id]?.description, `Place told: ${h.id}`)); });
     (b.deeds ?? []).forEach(d => { check(remembered.has(d.flag), `Remembered: ${d.flag}`); texts.forEach(text => check(!!text.beats[b.id].deeds[d.id]?.reply, `Deed told: ${d.id}`)); });
     if (!b.walk) continue;
     const [x0, x1, z0, z1] = b.walk.bounds, free = ([x, , z], room = 0) => x >= x0 && x <= x1 && z >= z0 && z <= z1 && b.walk.blocks.every(([u, v, r]) => Math.hypot(x - u, z - v) >= r + room);

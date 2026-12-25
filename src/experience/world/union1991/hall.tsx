@@ -8,7 +8,7 @@ import { Batch } from './Batch';
 import { Citizens, type Citizen } from './people';
 import { FloorContacts } from './surfaces';
 import { herringbone, rug } from '../floors';
-import { SnowOutside } from './night';
+import { FarWall, SnowOutside } from './night';
 import type { House } from '../houseKit';
 import { Houses } from '../Houses';
 import { buildDoors } from '../joinery';
@@ -195,7 +195,7 @@ export function HallRoom({ late = false, snow = false }: { late?: boolean; snow?
     const look = useMemo<RoomLook>(() => ({ wall: '#cdc6ae', ceiling: '#eeeadc', trim: '#7a5a3e', floor: herringbone('#8a6242', 8), polish: .34, panels: 'low', dado: '#664730' }), []);
     return <>
         <group position={[0, -.19, -2]}>
-            <Room width={42} depth={39} height={14} look={look} back={WINDOWS} />
+            <Room width={42} depth={39} height={14} look={look} back={WINDOWS} /><FarWall z={26} width={42} height={14} wall="#cdc6ae" wood="#664730" />
         </group>
         {WINDOWS.map(({ at, y, w, h }) => <group key={at}>
             <Sash at={[at, y - .2, -21.5]} w={w} h={h} cols={3} rows={4} frame="#d9d2bd" />

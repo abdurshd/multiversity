@@ -16,7 +16,7 @@ import { Model } from '../Model';
 import { useStage } from '../modern/kit';
 import { Fire } from '../parts';
 import { Chandelier, Drapes, Room, Rug, Sash, type Opening, type RoomLook } from '../Rooms';
-import { SnowOutside } from '../union1991/night';
+import { FarWall, SnowOutside } from '../union1991/night';
 import { buildAntlers, buildDesk, buildFax, buildLogs, buildSigning, buildSmallTable } from './kit';
 
 const M = 1.75, SIZE = .97, HALF = Math.PI / 2, PI = Math.PI, W = 17, D = 12, H = 6;
@@ -47,7 +47,7 @@ export function Lodge() {
     const look = useMemo<RoomLook>(() => ({ wall: '#d8bb8c', ceiling: '#d7c3a0', trim: '#6a4429', floor: planks('#a88660', 8, 9), boards: planks('#dcc096', 9, 9), polish: .4, panels: 'none', beams: '#5f3d25' }), []);
     return <>
         <Mood top={evening ? '#1c2a42' : '#8c9cad'} horizon={evening ? '#46566e' : '#d8dcdf'} sun="#f1e6d2" cover={.85} night={evening} />
-        <Room width={W * M} depth={D * M} height={H * M} look={look} back={WINDOWS} />
+        <Room width={W * M} depth={D * M} height={H * M} look={look} back={WINDOWS} /><FarWall z={19} width={W * M} height={H * M} wall="#d0ad78" wood="#6a4429" />
         {WINDOWS.map(({ at, y, w, h }) => <group key={at}><Sash at={[at, y, -D / 2 * M - .1]} w={w} h={h} cols={2} rows={3} frame="#efe6d2" /><Drapes at={[at, y - .3, -D / 2 * M + .24]} w={w} h={h + .5} cloth="#7f3d31" /></group>)}
         <Rug at={[-1.2 * M, .02, -.3 * M]} w={7.4 * M} d={4.6 * M} pattern={rug('#5d2a26', '#24362f', '#cdb078')} />
         {[-3.6, 3.6].map(x => <Chandelier key={x} at={[x * M, H * M - .3, -.6 * M]} scale={2} />)}
