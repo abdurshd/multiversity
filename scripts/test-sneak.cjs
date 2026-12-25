@@ -58,6 +58,9 @@ for (const [id, course] of Object.entries(COURSES)) {
     check(!why && night.over, `can be crossed without a sound${why ? `: ${why}` : `, in ${Math.round(night.clock)} s by somebody who knows every round`}`);
     // straight at every goal, upright, in the middle of the way
     night = nightfall(course);
+    for (let t = 0; t < 180; t += .05) pass(night, { x: 0, z: 0, hush: false, low: false, work: false }, .05);
+    check(!night.times, 'whoever is still reading at the start is left alone');
+    night = nightfall(course);
     for (let t = 0; t < 240 && !night.over && !night.caught; t += DT) {
         const [x, z] = goals[night.goal].at, dx = x - night.me.x, dz = z - night.me.z, gap = Math.hypot(dx, dz);
         pass(night, { x: gap < .2 ? 0 : dx / gap, z: gap < .2 ? 0 : dz / gap, hush: false, low: false, work: gap < .6 }, DT);

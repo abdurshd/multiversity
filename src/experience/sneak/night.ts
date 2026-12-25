@@ -34,13 +34,13 @@ export interface Night {
     goal: number; /** Seconds of work done on it. */ done: number; working: boolean;
     corner: number; /** The guard who has him. */ caught: Guard | null; times: number; ease: number;
     /** Seconds in which nobody minds him. */
-    free: number; clock: number; over: boolean;
+    free: number; /** He has set off; until then he may stand and read. */ begun: boolean; clock: number; over: boolean;
 }
 export type Event = { what: Alarm; guard: Guard } | { what: 'goal'; id: string } | { what: 'over' };
 
 export function nightfall(course: Course): Night {
     const [x, z] = course.start;
-    return { course, guards: muster(course.rounds), me: { x, z, low: false, noise: 0, speed: 0, face: course.face }, goal: 0, done: 0, working: false, corner: 0, caught: null, times: 0, ease: 0, free: 2, clock: 0, over: false };
+    return { course, guards: muster(course.rounds), me: { x, z, low: false, noise: 0, speed: 0, face: course.face }, goal: 0, done: 0, working: false, corner: 0, caught: null, times: 0, ease: 0, free: 2, begun: false, clock: 0, over: false };
 }
 
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -64,6 +64,7 @@ export function pass(night: Night, hands: Hands, dt: number): Event[] {
         if (went < me.speed * .6) me.speed = Math.max(went, me.speed - 14 * dt);
     }
     me.noise = night.working ? goal!.noise ?? 0 : me.speed < .25 ? 0 : gait.noise * Math.min(1, me.speed / gait.pace);
+    if (!night.begun) { night.free = Math.max(night.free, 2); night.begun = me.speed > .5 || night.working; }
     me.free = night.free > 0;
     if (night.working) me.face += wrap(Math.atan2(goal!.at[0] - me.x, goal!.at[1] - me.z) - me.face) * (Math.hypot(goal!.at[0] - me.x, goal!.at[1] - me.z) > .35 ? 1 - Math.exp(-dt * 6) : 0);
     for (const guard of guards) {
