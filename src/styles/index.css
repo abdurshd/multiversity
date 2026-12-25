@@ -1046,6 +1046,8 @@ body {
 }
 .sneak-key[aria-pressed="true"] { background: #7a5a24cc; color: #ffe9bf; }
 .sneak-key[aria-pressed="true"] kbd { background: #ffcf7a; color: #1b1206; }
+/* the scene moves it: above the place to go to, or at the edge of the picture */
+.sneak-aim.sneak-aim { position: absolute; left: 0; top: 0; z-index: 20; min-height: 0; white-space: nowrap; transition: none; pointer-events: none !important; }
 .sneak-dark { position: absolute; inset: 0; z-index: 25; background: #05070b; opacity: 0; transition: opacity .5s; pointer-events: none !important; }
 .sneak-dark[data-on] { opacity: 1; }
 @media (hover: none) { .sneak-key { min-height: 44px; padding-left: 14px; } .sneak-key kbd { display: none; } span.sneak-key { display: none; } }

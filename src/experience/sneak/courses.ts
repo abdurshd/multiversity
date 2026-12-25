@@ -74,7 +74,7 @@ const yorktown: Course = {
         { id: 'waggons', light: 'lantern', pace: 1.15, back: true, stops: [{ at: [-10.8, 10.2], wait: 3, face: 2.6, sweep: .7 }, { at: [-10.9, 1.6] }, { at: [-6, .8], wait: 3.6, face: 1.9, sweep: .7 }] },
         { id: 'pickets', light: 'lantern', pace: 1.2, back: true, stops: [{ at: [4.8, -21.2], wait: 4, face: 1, sweep: .4 }, { at: [-11.6, -21.6], wait: 3, face: N, sweep: .8 }] },
     ],
-    goals: [{ id: 'paper', at: [-9.6, 5.2], work: 1.5, noise: .6, reach: 1.7 }, { id: 'canvas', at: [0, -10.5], work: 1.4, noise: .8, reach: 1.2 }, { id: 'letter', at: [0, -8.45], work: 7.5, reach: .95 }, { id: 'creek', at: [-5.4, -27.4], reach: 2.6 }],
+    goals: [{ id: 'paper', at: [-10.2, 5.6], work: 1.5, noise: .6, reach: 1.7 }, { id: 'canvas', at: [0, -10.5], work: 1.4, noise: .8, reach: 1.2 }, { id: 'letter', at: [0, -8.45], work: 7.5, reach: .95 }, { id: 'creek', at: [-5.4, -27.4], reach: 2.6 }],
     corners: [[-12.2, 14.6, 1], [-8.4, -11.2, 1.7], [0, -8.5, .9], [-6.4, -15.4, 1.6]],
 };
 

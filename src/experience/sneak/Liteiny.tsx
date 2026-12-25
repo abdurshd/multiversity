@@ -1,5 +1,5 @@
 /* Petrograd on the last night of the old government: the Liteiny bridge, the street along the river, and the lit windows of Smolny at the end of it. In metres. */
-import { BoxGeometry, CylinderGeometry, SphereGeometry, TorusGeometry, type BufferGeometry } from 'three';
+import { AdditiveBlending, BoxGeometry, CylinderGeometry, SphereGeometry, TorusGeometry, type BufferGeometry } from 'three';
 import { join, piece, pipe, type Triple } from '../battle/machines';
 import { Sea } from '../look/Sea';
 import { Crowd, type Live, type Member } from '../people/Crowd';
@@ -157,8 +157,9 @@ export function Liteiny() {
             <pointLight position={[0, 6.5, -116]} color="#ffc98a" intensity={900} distance={76} decay={1.6} />
             {QUAY.map(([x, y, z]) => <group key={x} position={[x, 0, z]}>
                 <mesh position-y={y / 2}><cylinderGeometry args={[.05, .09, y, 8]} /><meshStandardMaterial color={IRON} roughness={.6} /></mesh><mesh position-y={y}><sphereGeometry args={[.17, 12, 9]} /><meshBasicMaterial color="#ffdf9e" toneMapped={false} /></mesh>
-                <sprite position={[0, y, .2]} scale={[3.4, 3.4, 1]}><spriteMaterial map={softSprite()} color="#ffb765" transparent opacity={.34} depthWrite={false} /></sprite>
-                <mesh position={[0, -6.44, 9]} rotation-x={-Math.PI / 2}><planeGeometry args={[1.5, 17]} /><meshBasicMaterial map={softSprite()} color="#ffb765" transparent opacity={.42} depthWrite={false} fog={false} /></mesh>
+                <sprite position={[0, y, .2]} scale={[2.6, 2.6, 1]}><spriteMaterial map={softSprite()} color="#ff9d45" transparent opacity={.3} blending={AdditiveBlending} depthWrite={false} /></sprite>
+                {/* the streak on the water runs towards whoever looks at it */}
+                <group position={[0, -6.4, 2]} rotation-y={Math.atan2(-x, 40)}><mesh position-z={11} rotation-x={-Math.PI / 2}><planeGeometry args={[2.6, 26]} /><meshBasicMaterial map={softSprite()} color="#ff9d45" transparent opacity={.4} blending={AdditiveBlending} depthWrite={false} /></mesh></group>
             </group>)}
         </group>
     </>;

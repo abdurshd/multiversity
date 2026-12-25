@@ -5,7 +5,7 @@ import { useCurrentBeat, useExperience } from '../store';
 import type { SneakBeat } from '../types';
 import { DecisionPanel } from '../ui/Decision';
 import { useNarrate } from '../ui/useNarrate';
-import { press, show, stoop, useSneakView } from './stage';
+import { mark, press, show, stoop, useSneakView } from './stage';
 
 /** Seconds of play after which the long way round is offered. */
 const PATIENCE = 24;
@@ -67,10 +67,11 @@ export function SneakOverlay() {
         return () => window.clearTimeout(timer);
     }, [moved]);
     if (beat?.kind !== 'sneak') return null;
-    const verb = beat.goals[goal]?.verb, playing = !caught && !over && !dark;
+    const { verb, label } = beat.goals[goal] ?? {}, playing = !caught && !over && !dark;
     return <>
         {playing && (clock >= PATIENCE || times > 0) && <button type="button" onClick={() => slip(beat.around)} className="experience-skip mv-secondary">{t('sneak.around')}</button>}
         {caught ? <Stopped beat={beat} /> : line ? <Said /> : !read && !beside && <p className="ride-call">{beat.prompt}</p>}
+        {playing && !beside && label && <span className="mv-place-label sneak-aim" data-next="true" ref={el => { mark.el = el; }}>{label}</span>}
         {playing && beside && verb && <div className="mv-interact-dock"><WorkButton key={goal} verb={verb} /></div>}
         {playing && <div className="sneak-keys" data-learnt={moved && crept || undefined}>
             {!moved && <span className="sneak-key"><kbd>W A S D</kbd>{t('sneak.walk')}</span>}

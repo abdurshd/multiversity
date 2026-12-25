@@ -1,8 +1,7 @@
 /* Slipping past patrols: the player walks, creeps and hides, and the guards see by the light they carry. The rules are in `watch` and `night`; this file holds the keys, the lens, the figures and the sounds together. */
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, type ComponentType } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
-import { MathUtils, Object3D, type Camera, PerspectiveCamera, Vector3, type Group, type Mesh, type PointLight, type SpotLight } from 'three';
+import { MathUtils, Object3D, PerspectiveCamera, Vector3, type Group, type Mesh, type PointLight, type SpotLight } from 'three';
 import { sound, type Ground as Underfoot } from '../audio/sound';
 import { calm, jolt, shake } from '../director/shake';
 import { Sky, type SkyLook } from '../look/Sky';
@@ -16,7 +15,7 @@ import { useExperience } from '../store';
 import type { SneakBeat, SneakId } from '../types';
 import { walkAround } from '../walk/route';
 import { barred, fallBack, letGo, pass, type Night } from './night';
-import { FRESH, press, show, StageContext, startStage, stoop, useSneakView, useStage, type Stage } from './stage';
+import { FRESH, mark, press, show, StageContext, startStage, stoop, useSneakView, useStage, type Stage } from './stage';
 import { clear, SIGHT, solid, wrap, type Guard } from './watch';
 import { BeerHall } from './BeerHall';
 import { Bend } from './Bend';
@@ -291,24 +290,22 @@ function Watcher({ i, look, fine }: { i: number; look: Look; fine: boolean }) {
     </>;
 }
 
-/** The name of the place stays in the picture: at its edge when the place itself is beside or behind the lens. */
-function inView(el: Object3D, camera: Camera, size: { width: number; height: number }) {
-    A.setFromMatrixPosition(el.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
-    const behind = A.z > -.1;
-    V.copy(A).setZ(-Math.max(.1, Math.abs(A.z))).applyMatrix4(camera.projectionMatrix);
-    const wide = size.width / 2, high = size.height / 2, x = behind ? Math.sign(A.x || 1) * 2 : V.x;
-    return [MathUtils.clamp(wide + x * wide, 96, size.width - 96), MathUtils.clamp(high - (behind ? 0 : V.y) * high, 78, size.height * .7)];
-}
-
-/** One place to go to, always in sight: a small light over it, and its name. */
-function Aim({ beat }: { beat: SneakBeat }) {
-    const stage = useStage(), n = useSneakView(s => s.goal), beside = useSneakView(s => s.beside), hidden = useSneakView(s => s.caught || s.over || s.dark), gem = useRef<Mesh>(null);
-    const goal = stage.night.course.goals[n], label = beat.goals.find(g => g.id === goal?.id)?.label;
-    useFrame(({ clock }) => { if (gem.current) { gem.current.position.y = 2.15 + (stage.still ? 0 : Math.sin(clock.elapsedTime * 2.2) * .07); gem.current.rotation.y = clock.elapsedTime * 1.4; } });
+/** One place to go to, always in sight: a small light over it, and its name, which waits at the edge of the picture when the place is beside or behind the lens. */
+function Aim() {
+    const stage = useStage(), n = useSneakView(s => s.goal), hidden = useSneakView(s => s.caught || s.over || s.dark || s.beside), gem = useRef<Mesh>(null);
+    const goal = stage.night.course.goals[n], { metre } = stage.night.course;
+    useFrame(({ clock, camera, size }) => {
+        if (gem.current) { gem.current.position.y = 2.15 + (stage.still ? 0 : Math.sin(clock.elapsedTime * 2.2) * .07); gem.current.rotation.y = clock.elapsedTime * 1.4; }
+        if (!mark.el || !goal) return;
+        A.set(goal.at[0], 2.55, goal.at[1]).multiplyScalar(metre).applyMatrix4(camera.matrixWorldInverse);
+        const behind = A.z > -.1, side = Math.sign(A.x || 1);
+        V.copy(A).setZ(-Math.max(.1, Math.abs(A.z))).applyMatrix4(camera.projectionMatrix);
+        const x = MathUtils.clamp(size.width / 2 * (1 + (behind ? side * 2 : V.x)), 92, size.width - 92), y = MathUtils.clamp(size.height / 2 * (1 - (behind ? .1 : V.y)), 84, size.height * .66);
+        mark.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
+    });
     if (!goal) return null;
-    return <group position={[goal.at[0], 0, goal.at[1]]} visible={!hidden && !beside}>
+    return <group position={[goal.at[0], 0, goal.at[1]]} visible={!hidden}>
         <mesh ref={gem} position-y={2.15} renderOrder={5}><octahedronGeometry args={[.11, 0]} /><meshBasicMaterial color="#ffd98a" toneMapped={false} depthTest={false} transparent opacity={.95} fog={false} /></mesh>
-        {!hidden && !beside && label && <Html position={[0, 2.62, 0]} center zIndexRange={[20, 0]} calculatePosition={inView}><span className="mv-place-label" data-next="true" style={{ whiteSpace: 'nowrap' }}>{label}</span></Html>}
     </group>;
 }
 
@@ -340,7 +337,7 @@ export default function SneakScene({ beat, ready, fine }: { beat: SneakBeat; rea
             <group scale={metre}>
                 <Player look={look} />
                 {stage.night.guards.map((g, i) => <Watcher key={g.round.id} i={i} look={look} fine={fine} />)}
-                <Aim beat={beat} />
+                <Aim />
                 <Floor />
             </group>
         </Suspense>

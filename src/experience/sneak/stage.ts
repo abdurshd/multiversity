@@ -36,6 +36,9 @@ export function useStage() {
 /** What the player holds down, on the keys or on the page. */
 export const press = { work: false, hush: false, low: false, answer: null as SneakAnswer | null, /** Share of the work that is done. */ done: 0 };
 
+/** The name of the place he has to go to, moved by the scene. */
+export const mark = { el: null as HTMLElement | null };
+
 interface View {
     goal: number;
     /** Work for the hands is within reach. */
