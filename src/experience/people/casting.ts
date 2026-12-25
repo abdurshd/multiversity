@@ -5,7 +5,7 @@ import { useExperience } from '../store';
 /** Who walks the streets, and who carries a weapon, in each age of the story. */
 export type Period =
     | 'timurid' | 'colonial' | 'revolution' | 'imperial' | 'victorian' | 'edwardian' | 'petrograd'
-    | 'interwar' | 'wartime' | 'korea' | 'postwar' | 'eighties' | 'modern' | 'clinic' | 'future' | 'lagos' | 'mars';
+    | 'interwar' | 'wartime' | 'korea' | 'postwar' | 'eighties' | 'modern' | 'careful' | 'clinic' | 'future' | 'lagos' | 'mars';
 
 export const townsfolk: Record<Period, string[]> = {
     timurid: ['timurid-man', 'timurid-woman', 'timurid-elder', 'timurid-man'],
@@ -21,6 +21,8 @@ export const townsfolk: Record<Period, string[]> = {
     postwar: ['cap-man', 'coat-woman', 'suit-hat', 'tailored-woman', 'blouse-woman', 'coat-man', 'cloche-woman', 'cap-worker'],
     eighties: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-6', 'modern-man-6', 'modern-woman-2', 'modern-man-7', 'modern-woman-7', 'modern-man-8'],
     modern: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-2', 'modern-man-3', 'modern-woman-4', 'modern-man-4', 'modern-woman-3', 'modern-man-7', 'modern-woman-6', 'modern-man-8'],
+    // the spring of 2020: some already cover their mouths, some do not
+    careful: ['modern-woman-2-mask', 'modern-man-1', 'modern-man-3-mask', 'modern-woman-1', 'modern-man-6-mask', 'modern-woman-5-mask', 'modern-man-2', 'modern-woman-2-mask', 'modern-man-7'],
     clinic: ['nurse', 'doctor', 'medic', 'doctor-woman'],
     future: ['future-man', 'future-woman', 'modern-man-3', 'future-woman', 'modern-woman-2'],
     lagos: ['lagos-woman', 'future-man', 'lagos-man', 'lagos-woman-2', 'modern-man-3'],
@@ -31,7 +33,7 @@ export const townsfolk: Record<Period, string[]> = {
 export function families(period: Period): string[] {
     const adults = townsfolk[period];
     const young = period === 'edwardian' || period === 'interwar' || period === 'postwar' ? ['boy', 'girl']
-        : period === 'eighties' || period === 'modern' ? ['modern-boy', 'modern-girl', 'modern-boy-2'] : [];
+        : period === 'eighties' || period === 'modern' || period === 'careful' ? ['modern-boy', 'modern-girl', 'modern-boy-2'] : [];
     return [...adults, ...adults, ...young];
 }
 
@@ -49,6 +51,7 @@ export const soldiery: Record<Period, string[]> = {
     postwar: ['m1'],
     eighties: ['police'],
     modern: ['police'],
+    careful: ['police'],
     clinic: ['medic'],
     future: ['suited'],
     lagos: ['suited'],
@@ -73,7 +76,8 @@ export function periodOf(environment: EnvironmentId): Period {
         case 'earth-2100': case 'lagos-gate-2100': case 'lift-2111': return 'lagos';
         case 'space-2200': case 'council-3000': return 'future';
         case 'ai-campus': case 'ai-control': case 'ai-datacenter': case 'ai-city': case 'ai-border': case 'ai-cellar': case 'covid-lane': case 'covid-flat':
-        case 'covid-hospital': case 'covid-ward': case 'covid-depot': case 'covid-city': return 'modern';
+        case 'covid-hospital': case 'covid-ward': case 'covid-depot': return 'modern';
+        case 'covid-city': return 'careful';
         default: return 'postwar';
     }
 }

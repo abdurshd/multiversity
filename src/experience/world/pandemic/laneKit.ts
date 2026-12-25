@@ -128,7 +128,6 @@ export function buildFacadeGlow() {
 export function buildFlat() {
     const random = mulberry32(14), out: BufferGeometry[] = [], wall = '#d9d2c0', wood = '#8a6240';
     out.push(block(.12, 2.7, 6.1, wall, [-3.06, 1.35, -.25]), block(.12, 2.7, 6.1, wall, [3.06, 1.35, -.25]), block(6.2, .1, 5.9, '#ece7da', [0, 2.75, -.25]));
-    for (let i = 0; i < 20; i++) for (let k = 0; k < 4; k++) out.push(block(.29, .05, 1.42, ['#a87a50', '#9c7048', '#b08458'][(i * 2 + k) % 3], [-2.85 + i * .3, -.03, -2.4 + k * 1.44 + (i % 2) * .3]));
     // the frame of the balcony doors, pushed aside; the curtain; the rail and floor outside come with the front
     for (const x of [-2.3, 2.3]) out.push(block(.09, 2.35, .12, '#8f9698', [x, 1.17, -3.18])); out.push(block(4.7, .09, .14, '#8f9698', [0, 2.32, -3.18]), block(4.7, .04, .16, '#8f9698', [0, .01, -3.18]));
     for (const s of [-1, 1]) for (let i = 0; i < 8; i++) out.push(block(.09, 2.4, .1, i % 2 ? '#8fa3a8' : '#7f949a', [s * (2.86 - i * .07), 1.25, -2.98 + (i % 2) * .05]));

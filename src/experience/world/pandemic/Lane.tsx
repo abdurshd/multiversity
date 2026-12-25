@@ -38,10 +38,12 @@ const POOLS = [[.8, 9, 1.6, 2.4], [-1.2, 1.2, 1.3, 2.2], [.3, -8.4, 2, 1.6], [-.
 
 const KINDS = ['wuhan-man', 'wuhan-woman', 'wuhan-woman-2', 'modern-boy', 'wuhan-man', 'wuhan-woman', 'modern-girl'], COATS = ['#7a3a34', '#3f5f78', '#8a8f92', '#5a4a6a', '#a8743a', '#3f6a5a', '#c9b48a', '#2f3a4a'];
 const one = (i: number, x: number, z: number, facing: number, clip: Member['clip'], y = 0): Member => ({ kind: KINDS[i % 7], position: [x, y, z], facing, clip, phase: i * 1.31, tint: COATS[(i * 3) % 8] });
+/** Whoever is grown up wears a mask out of doors. */
+const covered = (people: Member[]) => people.map(m => m.kind.startsWith('wuhan') ? { ...m, kind: `${m.kind}-mask` } : m);
 /** The last evening: few people, and none of them close to another. */
-const EVENING: Member[] = [one(0, -2.1, -8.4, 1.4, 'wait'), one(1, 2.2, -.6, -1.7, 'look'), one(4, -.9, -12.2, 2.8, 'walk'), one(2, -2.2, 2.4, 1.6, 'listen'), one(5, 1.7, -23.4, 3, 'trudge'), one(1, -1.4, -24.8, 2.9, 'trudge'), one(4, 3.4, -26.6, 2.6, 'wait')];
+const EVENING: Member[] = covered([one(0, -2.1, -8.4, 1.4, 'wait'), one(1, 2.2, -.6, -1.7, 'look'), one(4, -.9, -12.2, 2.8, 'walk'), one(2, -2.2, 2.4, 1.6, 'listen'), one(5, 1.7, -23.4, 3, 'trudge'), one(1, -1.4, -24.8, 2.9, 'trudge'), one(4, 3.4, -26.6, 2.6, 'wait')]);
 const DINERS: Member[] = TABLES.flatMap(({ at: [x, , z], turn = 0 }, t) => Array.from({ length: 5 }, (_, i) => { const a = i / 5 * 6.283 + .3 + turn; return one(t * 5 + i, x + Math.sin(a) * .98, z + Math.cos(a) * .98, a + Math.PI, 'sit', .02); }).filter((_, i) => (t * 3 + i) % 7 !== 2));
-const SERVING: Member[] = [one(1, -.3, -6.6, 2.2, 'carry'), one(4, 2.2, -4.6, -1.6, 'cheer'), one(3, .1, 5.4, 2.4, 'run'), one(6, -.5, 6, 2.8, 'run'), one(5, -2.1, 3.9, 1.2, 'clap')];
+const SERVING: Member[] = [one(1, -.3, -6.6, 2.2, 'carry'), one(4, 2.2, -4.6, -1.6, 'cheer'), one(3, .1, 5.4, 2.4, 'run'), one(6, -.5, 6, 2.8, 'run'), one(5, -2.1, 3.9, 1.2, 'clap')].map((m, i) => i < 2 ? covered([m])[0] : m);
 const REVEL: Member[] = (() => {
     const random = mulberry32(2020), out: Member[] = [];
     for (let i = 0; i < 46; i++) { const row = Math.floor(i / 3), z = 6.4 - row * 1.72 + random() * .6, x = (i % 3 - 1) * 1.55 + (random() - .5) * .5; if (z < -7 && z > -14.4 && Math.abs(x) < 1) continue; out.push(one(i, x, z, i % 4 ? Math.PI + (random() - .5) * 1.2 : random() * 6, (['walk', 'cheer', 'talk', 'clap', 'talk2', 'look', 'stroll'] as const)[i % 7])); }

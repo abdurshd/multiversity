@@ -4,6 +4,7 @@ import { useFrame } from '@react-three/fiber';
 import { Color, DynamicDrawUsage, InstancedMesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, type Mesh, type SpriteMaterial } from 'three';
 import type { Vec3 } from '../../types';
 import { useDone } from '../../walk/deeds';
+import { planks } from '../floors';
 import { Many } from '../helix/Many';
 import type { Spot } from '../helix/poses';
 import { Model } from '../Model';
@@ -102,9 +103,11 @@ const doorWall = () => canvasTexture('flat-door', 2048, (ctx, s) => {
 export function QuarantineFlat() {
     const { id, line } = useStage(), answered = useDone('lamp-answered'), shouting = id !== 'flat-intro' || line >= 2;
     const door = useMemo(() => new MeshStandardMaterial({ map: doorWall(), roughness: .85 }), []);
-    useEffect(() => () => door.dispose(), [door]);
+    const boards = useMemo(() => { const { map, bump, span } = planks('#9a7048', 10), [m, n] = [map.clone(), bump.clone()]; for (const t of [m, n]) t.repeat.set(6.2 * M / span, FLOOR * M / span); return { m, n }; }, []);
+    useEffect(() => () => { door.dispose(); boards.m.dispose(); boards.n.dispose(); }, [door, boards]);
     return <group>
         <group scale={M}>
+            <mesh position={[0, .005, 2.75 - FLOOR / 2]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[6.2, FLOOR]} /><meshStandardMaterial map={boards.m} bumpMap={boards.n} bumpScale={.5} roughness={.55} userData-grain="none" /></mesh>
             <Model build={buildFlat} roughness={.8} metalness={0} grain="none" /><Many build={buildFlatGlow} spots={HERE} glow={1.6} shadow={false} />
             <mesh position={[0, 1.375, 2.66]} rotation-y={Math.PI} material={door} receiveShadow><planeGeometry args={[6, 2.75]} /></mesh>
             <Model build={buildFacade} roughness={.85} metalness={0} grain="none" /><Many build={buildFacadeGlow} spots={HERE} glow={.75} shadow={false} />
@@ -121,4 +124,6 @@ export function QuarantineFlat() {
         <pointLight position={[-.5 * M, 1.8 * M, -5.6 * M]} color="#a9c0e6" intensity={26} distance={22} decay={1.6} />
     </group>;
 }
+/** From the door to the sill of the balcony. */
+const FLOOR = 6.05;
 const ZEBRA = [-4.4, -3.5, -2.6, -1.7, -.8, .1];
