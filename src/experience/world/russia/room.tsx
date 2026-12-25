@@ -6,6 +6,7 @@ import { BoxGeometry, CylinderGeometry, LatheGeometry, SphereGeometry, TorusGeom
 import { useRussiaStaging } from '../../russia/staging';
 import { join, piece, pipe, type Triple } from '../../battle/machines';
 import { Crowd, type Member } from '../../people/Crowd';
+import { useExperience } from '../../store';
 import type { Vec3 } from '../../types';
 import { Chairs, Table, type Place } from '../Furniture';
 import { herringbone, rug } from '../floors';
@@ -101,7 +102,7 @@ function Hearth() {
 
 export function MediationRoom({ signing, ending, eve, late }: { signing: boolean; ending: boolean; eve: boolean; /** The night after the square: who is left in the flat, and in which mood. */ late?: 'lost' | 'kept' }) {
     const round = useRussiaStaging(s => s.round), selection = useRussiaStaging(s => s.selection);
-    const agree = signing || round > 2;
+    const agree = signing || round > 2, speaks = useExperience(s => s.beatId === 'last-evening' && s.narrationIndex === 1);
     const night = useMemo(acrossTheCanal, []);
     useEffect(() => () => night.dispose(), [night]);
     const look = useMemo(LOOK, []), carpet = useMemo(() => rug('#6e2f33', '#33272b', '#c49a62'), []);
@@ -131,7 +132,7 @@ export function MediationRoom({ signing, ending, eve, late }: { signing: boolean
         ];
         const lateCast: Member[] = [
             // Ryleyev at the fire with his letters, and those who have come back
-            { kind: 'victorian-gent', position: [-10.2, .2, -1.4], facing: late === 'kept' ? 1.1 : -1.5, clip: late === 'kept' ? 'present' : 'crouch', tint: '#4a3f3a' },
+            { kind: 'victorian-gent', position: [-10.2, .2, -1.4], facing: late === 'kept' || speaks ? 1.1 : -1.5, clip: late === 'kept' ? 'present' : speaks ? 'talk' : 'crouch', tint: '#4a3f3a' },
             { kind: 'officer-1825-bare', position: [3.6, seat, -3.0], facing: -.3, clip: late === 'kept' ? 'sit' : 'sit', tint: GREEN, phase: 2 },
             { kind: 'officer-1825-bare', position: [-6.7, seat, -.2], facing: late === 'kept' ? -Math.PI / 2 : Math.PI / 2, clip: 'sit', tint: BLUE, phase: 5 },
             { kind: 'victorian-gent', position: [9.8, .2, -4.4], facing: -.9, clip: late === 'kept' ? 'talk' : 'look', tint: '#54463c', phase: 1 },
@@ -141,7 +142,7 @@ export function MediationRoom({ signing, ending, eve, late }: { signing: boolean
             ] as Member[] : [{ kind: 'victorian-gent', position: [11.4, .2, -1.6], facing: -1.6, clip: 'wait', tint: '#3e4a55', phase: 4 } as Member]),
         ];
         return late ? lateCast : eve ? eveCast : talks;
-    }, [eve, late, agree, round, selection, signing]);
+    }, [eve, late, speaks, agree, round, selection, signing]);
     return <>
         <Room width={26} depth={13} height={11.4} look={look} back={WINDOWS} />
         {WINDOWS.map(({ at, y, w, h }) => <group key={at}>

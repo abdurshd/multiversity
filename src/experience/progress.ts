@@ -58,7 +58,7 @@ export function readRun(chapter:string):SavedRun|null {
 
 // One road through each episode, from the length of its lines, walks, rides and battles.
 const minutes:Record<string,string> = {
-    'timur-legacy':'14–20','russian-empire':'10–15','lenin-revolution':'8–14','ussr-collapse':'8–14',
+    'timur-legacy':'14–20','russian-empire':'20–30','lenin-revolution':'8–14','ussr-collapse':'8–14',
     'us-independence':'15–25','french-revolution':'12–22','lincoln-era':'14–24','world-war-1':'14–28',
     'world-war-2':'12–30','cold-war':'15–35','korea-destiny':'15–35','hitler-rise':'15–35',
     'ai-revolution':'15–22','future-earth':'13–22','covid-pandemic':'14–20',
