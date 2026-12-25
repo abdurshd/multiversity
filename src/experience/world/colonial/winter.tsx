@@ -65,7 +65,8 @@ function Cloaks({ spots }: { spots: { at: Vec3; facing: number; colour: string }
 
 /** Warm breath in the frost: short puffs in front of each face. */
 export function Breath({ from }: { from: { at: Vec3; facing: number }[] }) {
-    const ref = useRef<THREE.Points>(null), each = 5;
+    // in close ranks the puffs lie over one another, so each is fainter
+    const ref = useRef<THREE.Points>(null), each = 5, faint = .15 * Math.min(1, 26 / from.length) ** .7;
     const { positions, colours } = useMemo(() => ({ positions: new Float32Array(from.length * each * 3), colours: new Float32Array(from.length * each * 4).fill(1) }), [from.length]);
     useFrame(({ clock }) => {
         const mesh = ref.current;
@@ -77,14 +78,14 @@ export function Breath({ from }: { from: { at: Vec3; facing: number }[] }) {
                 positions[n * 3] = at[0] + Math.sin(facing) * (.32 + out) + t * .5;
                 positions[n * 3 + 1] = at[1] + t * .55 - .05;
                 positions[n * 3 + 2] = at[2] + Math.cos(facing) * (.32 + out);
-                colours[n * 4 + 3] = t <= 0 || t > 1 ? 0 : Math.sin(Math.min(1, t * 3) * Math.PI / 2) * (1 - t) * .15;
+                colours[n * 4 + 3] = t <= 0 || t > 1 ? 0 : Math.sin(Math.min(1, t * 3) * Math.PI / 2) * (1 - t) * faint;
             }
         });
         mesh.geometry.attributes.position.needsUpdate = mesh.geometry.attributes.color.needsUpdate = true;
     });
     return <points ref={ref} frustumCulled={false}>
         <bufferGeometry><bufferAttribute attach="attributes-position" args={[positions, 3]} /><bufferAttribute attach="attributes-color" args={[colours, 4]} /></bufferGeometry>
-        <pointsMaterial map={softSprite()} color="#eef4f8" vertexColors transparent size={.8} depthWrite={false} />
+        <pointsMaterial map={softSprite()} color="#eef4f8" vertexColors transparent size={.62} depthWrite={false} />
     </points>;
 }
 

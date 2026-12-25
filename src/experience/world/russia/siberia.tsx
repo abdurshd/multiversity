@@ -8,6 +8,7 @@ import { Crowd, type Member } from '../../people/Crowd';
 import { Notable } from '../../people/Figures';
 import type { Vec3 } from '../../types';
 import { Model } from '../Model';
+import { snowbank } from '../snow';
 import { SmokeColumn, useStage } from '../modern/kit';
 import { Fire } from '../parts';
 import { Candles } from './candles';
@@ -124,7 +125,7 @@ function buildPaths() {
     const out: Bits = [], random = seeded(77);
     for (const s of [-.46, .46]) for (let i = 0; i < 40; i++) out.push(piece(new BoxGeometry(1.1, .015, .1), '#b7c8d8', [-24 + i * 1.2, .035, 4.1 + s + Math.sin(i * .3) * .5], [0, -Math.cos(i * .3) * .13, 0]));
     for (let i = 0; i < 260; i++) { const t = random(), way = i % 2 ? [t * 1.6 + (random() - .5) * 1.4, 6 - t * 12] : [-7 + t * 14, 2.4 + (random() - .5) * 2.6]; out.push(piece(new SphereGeometry(.1, 6, 4), i % 3 ? '#b4c5d5' : '#c5d3df', [way[0], .03, way[1]], [0, random() * 3, 0], [.8, .18, 1.5])); }
-    for (let i = 0; i < 46; i++) { const s = random(); out.push(piece(new SphereGeometry(1, 12, 7), i % 3 ? SNOW : '#dbe6ef', [-26 + i * 1.18, -.12, (i % 2 ? 6.9 : 1.2) + (random() - .5) * 3 + (i % 2 ? 1 + s * 4 : 0) - (i % 2 ? 0 : 1.2)], [0, s * 3, 0], [1.1 + s, .24 + s * .22, .7 + s * .4])); }
+    for (const [x, z, long, wide, high, turn, seed] of [[-15, 8.6, 24, 3.6, .75, .05, 2], [12, 9.4, 30, 4.2, .8, -.06, 5], [-15.6, .4, 21, 2.2, .5, .03, 8], [9.5, -.9, 19, 2.4, .5, -.04, 12]]) out.push(piece(snowbank(long, wide, high, seed), SNOW, [x, .02, z], [0, turn, 0]));
     return join(out);
 }
 

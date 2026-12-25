@@ -72,7 +72,7 @@ export function SenateSquare1825({ dusk = false, visiting = false }: { dusk?: bo
     return <>
         {night && <Mood top="#0f1a30" horizon="#34405a" sun="#9fb4dc" cover={.4} night />}
         {!deserted && <CourierTrack />}
-        <SquareSet dusk={dusk || deserted || truce} deserted={deserted} broken={beatId === 'guns'} />
+        <SquareSet dusk={dusk || deserted || truce} deserted={deserted} broken={beatId === 'guns' || (deserted && beatId !== 'homeward')} />
         {!deserted && <WinterWatch/>}
         {!deserted && <Regiments action={truce ? 'truce' : 'gathered'} beatId={beatId} key={truce ? 'truce' : 'gathered'} />}
         {!deserted && !truce && <Breath from={ranks} />}

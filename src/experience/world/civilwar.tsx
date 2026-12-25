@@ -49,9 +49,11 @@ export function flagTexture(kind: FlagKind) {
     const cached = flagTextures[kind];
     if (cached) return cached;
     const c = document.createElement('canvas');
-    c.width = 380;
-    c.height = 200;
+    // drawn at 380 by 200 and kept twice as fine, for flags that fly right beside the player
+    c.width = 760;
+    c.height = 400;
     const g = c.getContext('2d')!;
+    g.scale(2, 2);
     const star = (x: number, y: number, r: number) => {
         g.beginPath();
         for (let i = 0; i < 10; i++) {

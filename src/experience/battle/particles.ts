@@ -109,6 +109,8 @@ const FRAGMENT = /* glsl */`
     varying vec2 vTurn;
     ${PUFF}
     ${PUFF_AT}
+    /** The thickness of a cloud read as noise: the sheet, folded back at its edges so that no seam shows. */
+    float tongue(vec2 p, float pick) { return textureLod(puffs, puffAt(abs(fract(p * .5) * 2. - 1.), pick), 1.).b; }
     void main() {
         float far = haze.a * length(vEye);
         far = 1. - exp(-far * far);
@@ -133,9 +135,14 @@ const FRAGMENT = /* glsl */`
                     if (body * tint.a < .004) discard;
                     vec3 tone = tint.rgb * puffLight(lump, vEye, vTurn, 1. - body);
                     if (hot > .02) {
-                        // it burns in the folds of the cloud, with soot round it
-                        float fire = clamp(hot * (lump.b * 2.3 - .42), 0., 1.);
-                        tone = mix(tone * (1. - .55 * min(1., hot)), mix(vec3(1.5, .36, .04), vec3(4.2, 2.5, .8), smoothstep(.3, .95, fire)), smoothstep(.1, .42, fire));
+                        // it burns in the folds of the cloud, with soot round it: tongues of two sizes that roll outward
+                        vec2 q = at - .5;
+                        float big = tongue(q * (1.7 - young * 1.2) + seed * 5., seed * 3.7), small = tongue(q * (4.4 - young * 3.) - seed * 9., seed * 5.3);
+                        float fire = clamp(hot * (lump.b * 1.25 + big * 1.35 + small * .8 - 1.32) + (hot - .8) * .3, 0., 1.);
+                        vec3 flame = mix(vec3(.3, .03, .006), vec3(1.75, .4, .045), smoothstep(.05, .34, fire));
+                        flame = mix(flame, vec3(3.3, 1.35, .24), smoothstep(.34, .68, fire));
+                        flame = mix(flame, vec3(4.6, 3.2, 1.5), smoothstep(.74, 1., fire));
+                        tone = mix(tone * (1. - .62 * min(1., hot * 1.4)), flame, smoothstep(.02, .24, fire));
                         body = mix(body, min(1., body * 1.7), fire);
                     }
                     gl_FragColor = vec4(mix(tone, haze.rgb, far), body * tint.a);

@@ -203,7 +203,8 @@ export function SquareAction({ stage: id, dusk, deserted, leaving }: { stage: st
     const bishops = useMemo((): Member[] => [{ kind: 'timurid-elder', position: [-4.4, FLOOR, 3.4], facing: -1.4, clip: 'present', tint: '#c9a64c' }, { kind: 'timurid-elder', position: [-3.6, FLOOR, 5], facing: -1.5, clip: 'talk', tint: '#b58f3e', phase: 3 }], []);
     return <>
         {!deserted && <Crowd metre={METRE} members={people} />}
-        {deserted && <Model build={leftBehind} position={[0, FLOOR, 0]} scale={1} roughness={.85} metalness={.05} grain="none" />}
+        {/* what the regiments dropped; swept away long before the walk home of `homeward` */}
+        {deserted && id !== 'homeward' && <Model build={leftBehind} position={[0, FLOOR, 0]} scale={1} roughness={.85} metalness={.05} grain="none" />}
         {!deserted && <Drummer />}
         {mounted && <General beat={id} />}
         {mounted && <Crowd key={id} metre={METRE} members={kakhovsky} />}

@@ -161,7 +161,7 @@ export function Land({ environment, base, variant, winter = false, night = false
         if (!blocks || !city || !ground) return null;
         // stumps of different heights are left of a burnt city
         const standing = burnt ? blocks.map((b, i) => ({ ...b, height: 5 + (i * 37 % 23) ** 1.35 * (i % 5 ? .4 : 1) })) : blocks;
-        const mesh = new THREE.Mesh(blockMesh(standing, map, city, turn, clear, fine ? 2600 : 900), facade(city, lights));
+        const mesh = new THREE.Mesh(blockMesh(standing, map, city, turn, clear, fine ? 2600 : 900, fine && !burnt ? 3400 : 0), facade(city, lights));
         if (burnt) mesh.material.color.set('#4d4038');
         mesh.castShadow = fine;
         mesh.receiveShadow = true;

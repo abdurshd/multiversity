@@ -76,12 +76,13 @@ function clothFor(id: string, side: BattleSide, color: string) {
     let map = cloths.get(key);
     if (!map) {
         const canvas = document.createElement('canvas');
-        canvas.width = 380; canvas.height = 200;
+        canvas.width = 760; canvas.height = 400;
         const g = canvas.getContext('2d')!;
+        g.scale(2, 2);
         (kind ? painted[kind] : edged(color, '#e8dcc0'))(g, 380, 200);
         map = new THREE.CanvasTexture(canvas);
         map.colorSpace = THREE.SRGBColorSpace;
-        map.anisotropy = 4;
+        map.anisotropy = 8;
         cloths.set(key, map);
     }
     return map;
@@ -89,15 +90,31 @@ function clothFor(id: string, side: BattleSide, color: string) {
 
 const HIGH = 6.3, WIDE = 3.5, DEEP = 2.1;
 
+/** Two tails of the cravat, tied under the point of the pole: strips of `CUTS` pieces, `x` across the strip and `y` down it. */
+const CUTS = 9, TAILS = [1.55, 1.2];
+function buildCravat() {
+    return mergeGeometries(TAILS.map(() => new THREE.PlaneGeometry(1, 1, 1, CUTS)))!;
+}
+/** Lets the cravat stream and droop at time `t`. */
+function stream(at: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, t: number) {
+    let i = 0;
+    TAILS.forEach((long, k) => {
+        for (let row = 0; row <= CUTS; row++) for (const edge of [-.5, .5]) {
+            const s = row / CUTS * long, sway = Math.sin(s * 3.4 - t * 5.2 + k * 2) * .13 * s, turn = Math.sin(s * 2.3 - t * 3.1 + k) * .7;
+            at.setXYZ(i++, .07 + s * (.5 + k * .16) + Math.sin(t * .8 + k) * .05 * s, HIGH - .16 - s * (.8 - k * .1) + edge * .17 * Math.cos(turn), sway + (k ? -.05 : .05) + edge * .17 * Math.sin(turn));
+        }
+    });
+}
+
 /** Where a standard is that keeps beside someone. */
 export interface Stand { x: number; y: number; z: number; heading: number; lean: number; hidden: boolean }
 
 /** When the bearer falls the colours go down with him, lie a moment, and the next man takes them up. With `stand` they stay beside the commander instead. */
 export function Colours({ sim, side, color, lane, stand: post }: { sim: BattleState; side: BattleSide; color: string; lane: number; stand?: Stand }) {
-    const stand = useRef<THREE.Group>(null), cloth = useRef<THREE.Mesh>(null);
+    const stand = useRef<THREE.Group>(null), cloth = useRef<THREE.Mesh>(null), tails = useRef<THREE.Mesh>(null);
     const carried = useRef({ bearer: null as Unit | null, fell: -Infinity, lie: 0, lean: 0, set: false });
     const map = useMemo(() => clothFor(sim.config.id, side, color), [sim, side, color]);
-    const sheet = useMemo(() => new THREE.PlaneGeometry(WIDE, DEEP, 10, 3).translate(WIDE / 2 + .06, 0, 0), []);
+    const sheet = useMemo(() => new THREE.PlaneGeometry(WIDE, DEEP, 22, 9).translate(WIDE / 2 + .06, 0, 0), []);
     const pole = useMemo(() => {
         const tint = (g: THREE.BufferGeometry, hex: string) => {
             const c = new THREE.Color(hex), n = g.attributes.position.count, a = new Float32Array(n * 3);
@@ -105,13 +122,17 @@ export function Colours({ sim, side, color, lane, stand: post }: { sim: BattleSt
             return g.setAttribute('color', new THREE.BufferAttribute(a, 3));
         };
         return mergeGeometries([
-            tint(new THREE.CylinderGeometry(.05, .065, HIGH, 7).translate(0, HIGH / 2, 0), '#5b4128'),
-            tint(new THREE.ConeGeometry(.12, .42, 7).translate(0, HIGH + .2, 0), '#d9b45c'),
-            tint(new THREE.BoxGeometry(.03, 1.5, .24).rotateZ(.1).translate(-.12, HIGH - .85, .05), color),
-            tint(new THREE.BoxGeometry(.03, 1.2, .24).rotateZ(-.16).translate(-.18, HIGH - .72, -.1), color),
-            tint(new THREE.SphereGeometry(.2, 8, 6).translate(0, HIGH - .06, 0), color),
+            tint(new THREE.CylinderGeometry(.045, .06, HIGH, 10).translate(0, HIGH / 2, 0), '#5b4128'),
+            // a socket of brass, a ring and the flat point above it
+            tint(new THREE.CylinderGeometry(.052, .06, .3, 10).translate(0, HIGH - .08, 0), '#c9a24d'),
+            tint(new THREE.TorusGeometry(.066, .024, 6, 12).rotateX(Math.PI / 2).translate(0, HIGH + .08, 0), '#d9b45c'),
+            tint(new THREE.CylinderGeometry(.012, .1, .3, 4).scale(1, 1, .34).translate(0, HIGH + .36, 0), '#e0bd6a'),
+            tint(new THREE.CylinderGeometry(.1, .03, .13, 4).scale(1, 1, .34).translate(0, HIGH + .145, 0), '#d9b45c'),
+            tint(new THREE.SphereGeometry(.075, 10, 7).scale(1, .8, 1).translate(0, HIGH - .16, 0), color),
         ])!;
     }, [color]);
+    const cravat = useMemo(buildCravat, []);
+    useEffect(() => () => { cravat.dispose(); }, [cravat]);
     useEffect(() => () => { sheet.dispose(); }, [sheet]);
     useEffect(() => () => { pole.dispose(); }, [pole]);
     const bearers = useMemo(() => sim.units.filter(unit => unit.side === side && unit.type === 'infantry')
@@ -126,11 +147,17 @@ export function Colours({ sim, side, color, lane, stand: post }: { sim: BattleSt
         const at = sheet.attributes.position;
         for (let i = 0; i < at.count; i++) {
             const x = flat[i * 3], y = flat[i * 3 + 1], free = x / WIDE;
-            at.setXYZ(i, x * (1 - free * .06), y - free * free * .35 + Math.sin(t * 2.1 + x) * .06 * free, (Math.sin(x * 2.1 - t * 4.4) * .26 + Math.sin(y * 2 + t * 2.7) * .08) * free);
+            // long folds run out from the pole, smaller ones cross them, and the lower corner lags behind
+            const run = x * 2.1 - t * 4.4 - y * .55, tug = Math.sqrt(free);
+            at.setXYZ(i, x * (1 - free * .07) + Math.sin(run) * .05 * free, y - free * free * .35 + Math.sin(t * 2.1 + x) * .06 * free, (Math.sin(run) * .25 + Math.sin(x * 5.3 - t * 7.1 + y * 1.7) * .055 + Math.sin(y * 2 + t * 2.7) * .08) * tug * (.45 + free * .55));
         }
         at.needsUpdate = true;
+        sheet.computeVertexNormals();
+        stream(cravat.attributes.position, t); cravat.attributes.position.needsUpdate = true; cravat.computeVertexNormals();
+        if (tails.current && cloth.current) { tails.current.rotation.y = cloth.current.rotation.y + .25; tails.current.visible = cloth.current.visible; }
         if (post) {
-            group.visible = !post.hidden;
+            // it would hang before the sights of a gun he serves
+            group.visible = !post.hidden && sim.gunner < 0;
             group.position.set(post.x, post.y, post.z);
             group.rotation.set(post.lean, post.heading, 0, 'YXZ');
             group.scale.setScalar(1.14);
@@ -155,8 +182,9 @@ export function Colours({ sim, side, color, lane, stand: post }: { sim: BattleSt
         if (cloth.current) cloth.current.rotation.y = -u.heading * (1 - c.lie) + .5 + Math.sin(t * .6) * .16;
         // on the ground neither cloth nor pole stands before the lens
         const near = sim.leader ? Math.hypot(camera.position.x - group.position.x, camera.position.z - group.position.z) : 99;
-        if (cloth.current) cloth.current.visible = near > 11;
-        group.visible = near > 7;
+        const clear = sim.gunner < 0 ? 0 : 9;
+        if (cloth.current) cloth.current.visible = near > 11 + clear;
+        group.visible = near > 7 + clear;
         if (down) return;
         const x = u.x - Math.sin(u.heading) * .5, z = u.z - Math.cos(u.heading) * .5, ease = c.set ? 1 - Math.exp(-dt * 6) : 1;
         c.set = true;
@@ -166,6 +194,7 @@ export function Colours({ sim, side, color, lane, stand: post }: { sim: BattleSt
     });
     return <group ref={stand} visible={false}>
         <mesh geometry={pole}><meshStandardMaterial vertexColors roughness={.7} /></mesh>
+        <mesh ref={tails} geometry={cravat} frustumCulled={false}><meshStandardMaterial color={color} roughness={.7} side={THREE.DoubleSide} /></mesh>
         <mesh ref={cloth} geometry={sheet} position-y={HIGH - DEEP / 2 - .2}>
             <meshStandardMaterial map={map} roughness={.85} side={THREE.DoubleSide} />
         </mesh>
