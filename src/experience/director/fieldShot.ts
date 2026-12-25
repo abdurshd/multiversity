@@ -8,7 +8,7 @@ export const fieldFov = (aspect: number) => aspect < .85 ? 60 : 40;
 /** Turned away from the usual side of the field, and raised above the usual height, in radians. */
 export interface Vantage { turn: number; rise: number }
 
-const STREETS = new Set(['bastille', 'odeon', 'sa', 'bendler', 'coup', 'convoy']);
+export const STREETS = new Set(['bastille', 'odeon', 'sa', 'bendler', 'coup', 'convoy']);
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const upright = (u: Unit) => u.state !== 'dead' && u.state !== 'rout';
 
@@ -74,6 +74,8 @@ export function fieldShot(field: BattleDeployment, aspect: number, decision: boo
     const near = narrow ? 200 : street ? 27 : 26 + apart * 17;
     if (sim && heart) for (const unit of sim.units) {
         if (!upright(unit) || unit.type !== 'infantry' || Math.hypot(unit.x - heart.x, unit.z - heart.z) > near) continue;
+        // the garrison up on the towers does not push the lens away from the gate
+        if ((field.elevation?.(unit.x, unit.z) ?? 0) > (field.elevation?.(heart.x, heart.z) ?? 0) + 12) continue;
         include(unit.x, unit.z);
     }
     if (sim && heart && count) {

@@ -133,6 +133,9 @@ function happening(sim: BattleState): [Moment, Unit, number] | null {
     return null;
 }
 
+/** A horse is long, and rears. */
+const room = (u: Unit) => u.type === 'cavalry' ? 6.5 : 3.2;
+
 /** How many men stand in the lens's face on its way to the target. */
 function backs(sim: BattleState, x: number, z: number, u: number, v: number) {
     const long = Math.hypot(u - x, v - z) || 1, dx = (u - x) / long, dz = (v - z) / long;
@@ -140,8 +143,8 @@ function backs(sim: BattleState, x: number, z: number, u: number, v: number) {
     for (const man of sim.units) {
         if (man.state === 'dead') continue;
         const ox = man.x - x, oz = man.z - z, along = ox * dx + oz * dz, across = Math.abs(ox * dz - oz * dx);
-        if (Math.hypot(ox, oz) < 2.6) n += 9;
-        else if (along > 0 && along < 7.5 && across < .8 + along * .45) n++;
+        if (Math.hypot(ox, oz) < room(man)) n += 9;
+        else if (along > 0 && along < 9 && across < .8 + along * .45) n += man.type === 'cavalry' ? 2 : 1;
     }
     return n;
 }
@@ -157,7 +160,8 @@ function find(sim: BattleState, field: BattleDeployment, map: Clearance, moment:
         frame.position.set(x, height(field, x, z) + head * (moment === 'breach' ? .8 : .98) * over, z);
         frame.target.set(at.x + sin * .6, height(field, at.x, at.z) + head * .84, at.z + cos * .6);
         frame.fov = moment === 'breach' ? 40 : 38;
-        if (!open(map, frame) || over === 1 && backs(sim, x, z, at.x, at.z) > 1) continue;
+        const crowd = backs(sim, x, z, at.x, at.z);
+        if (!open(map, frame) || over === 1 && crowd > 1 || crowd > 9) continue;
         // along the line, or before those who run
         drift.set(-cos * Math.sign(aside) * .9, .12, sin * Math.sign(aside) * .9);
         if (moment === 'breach') drift.set(sin * 5.4, .1, cos * 5.4);
@@ -172,7 +176,9 @@ export function cutIn(sim: BattleState, field: BattleDeployment, map: Clearance,
     plan.rest -= dt;
     if (inset.on && plan.moment) {
         plan.age += dt;
-        if (!free || plan.age > HOLD[plan.moment] || sim.outcome) inset.on = false;
+        const { x, z } = plan.frame.position;
+        // whoever runs into the lens ends the cut
+        if (!free || plan.age > HOLD[plan.moment] || sim.outcome || sim.units.some(u => u.state !== 'dead' && Math.hypot(u.x - x, u.z - z) < room(u) * .62)) inset.on = false;
         else {
             plan.frame.position.addScaledVector(plan.drift, dt);
             plan.frame.target.addScaledVector(plan.drift, dt * .8);

@@ -484,9 +484,10 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                     layOut(sim, surveyStreet(scene, [-110, 110, -110, 110], 0, false, FIELD_METRE));
                     post = watch.current = { sim, map, at: -9, surveys: post?.sim === sim ? 2 : 1, from: post?.sim === sim ? post.from : { turn: 0, rise: 0 } };
                 }
-                if (Math.abs(sim.time - post.at) > 2.5) {
+                // a decision steps back to show the field above the text, so its place is chosen anew
+                if (Math.abs(sim.time - post.at) > 2.5 || choosing !== wasChoosing.current) {
                     post.at = sim.time;
-                    post.from = bestVantage(post.map, field, aspect, sim, post.from);
+                    post.from = bestVantage(post.map, field, aspect, sim, post.from, choosing);
                 }
                 shot.current = fieldShot(field, aspect, choosing, sim, post.from);
                 lastSample.current = sim.time;
