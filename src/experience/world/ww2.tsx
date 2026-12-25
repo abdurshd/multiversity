@@ -358,7 +358,8 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
             <Facade position={[-70, 0, 34]} rotation={Math.PI} width={40} height={18} color="#d8d0bc" roof="#565d63" cols={10} />
 
             <CityBlocks seed={41} count={60} inner={120} outer={240} palette={['#b9ad94', '#a89c84', '#c9bea6', '#8f857a']} clear={(_x, z) => z > -118 && z < 34} />
-            {!night && <Transit from={[-128,0,2]} to={[132,0,2]} seconds={27}><group scale={1.87}><DoubleDecker position={[0,0,0]} rotation={Math.PI / 2} /></group></Transit>}
+            {/* in the walk the street has its own traffic */}
+            {!night && beat !== 'explore-london' && <Transit from={[-128,0,2]} to={[132,0,2]} seconds={27}><group scale={1.87}><DoubleDecker position={[0,0,0]} rotation={Math.PI / 2} /></group></Transit>}
             {/* sandbagged ARP post with its anti-aircraft gun */}
             <Sandbags from={[-36, -14]} to={[-22, -14]} />
             <Sandbags from={[-36, -14]} to={[-36, -4]} />
@@ -372,7 +373,7 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
             <BarrageBalloon position={[-140, 76, 40]} phase={4.2} />
             <Warplane radius={beat === 'the-few' ? 48 : 94} height={beat === 'the-few' ? 32 : 61} speed={.23} phase={.9} color="#62624d" center={[5, -62]} />
             <Warplane radius={59} height={38} speed={.23} phase={1.1} color="#596156" center={[5, -62]} />
-            <Woodland seed={44} spots={[[ -48, 0, 26], [-44, 0, 36], [-36, 0, 45], [-56, 0, 41], [47, 0, 39], [53, 0, 30], [56, 0, 47], [43, 0, 35]]} />
+            <Woodland seed={44} spots={[[ -48, 0, 26], [-44, 0, 36], [-36, 0, 37], [-57, 0, 36], [47, 0, 36.6], [53, 0, 30], [59, 0, 36], [43, 0, 33]]} />
         </group>
     );
 }

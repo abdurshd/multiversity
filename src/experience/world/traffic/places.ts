@@ -135,6 +135,7 @@ export const PLACES: Partial<Record<EnvironmentId, Plan>> = {
         lanes: [
             { path: [[-170, 44], [-70, 44], [0, 43], [70, 44], [170, 44]], craft: ['taxi', 'bus', 'bicycle', 'taxi'], from: .62 },
             { path: [[170, 52], [70, 52], [0, 51], [-70, 52], [-170, 52]], craft: ['bus', 'taxi', 'van'], from: .56 },
+            { path: [[-170, 2.4], [-70, 2.4], [0, 2], [70, 2.4], [170, 2.4]], craft: ['bus', 'taxi'], from: .3 },
         ],
         acts: [
             { act: 'sweep', kind: 'cap-worker', at: [-8, 20], facing: 2.6 },
