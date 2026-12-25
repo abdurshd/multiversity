@@ -73,9 +73,10 @@ spots['otrar-choice']={at:[6,.05,8],turn:.1,scale:.51};
 /** Decisions the witness has no part in: in studies, courts and tents where nobody would let them in, on the front, before the Tsar, in Siberia and in the bunker of 1983. */
 export const alone=new Set(['sheet-choice','letters-choice','james-choice','petrov-choice','last-call','reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border',
     'london-talks','paris-choice','crisis-choice','zimmermann-choice','armistice-choice','trial','republic-test','decree-choice','valkyrie-choice','incheon-choice','nuke-choice',
+    'ballot-choice','bloc-choice','warning-choice','last-boat-choice','larue-choice','boy-choice',
     'vaccine-choice','line-choice','mercury-choice','trains-choice','truce-choice','terms-choice']);
 /** Nobody at home hears of it: the player is the witness himself, or the decision stays secret in a submarine and in a dark hall. */
-export const himself=new Set(['reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border']);
+export const himself=new Set(['reunion-choice','ballot-choice','bloc-choice','warning-choice','last-boat-choice','boy-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border']);
 
 /** Karl never leaves Berlin: he hears of every later decision in front of his own shop, in the street that the Wall cut in two. */
 const BERLIN:Partial<Site>={world:'berlin-1962',at:[0,.1,0],scale:.9};
@@ -128,7 +129,7 @@ const workplaces:Partial<Record<EnvironmentId,Access>>={
     'union-square-1991':{open:['consent','joint','rights','sovereign','coordination','stand','crews','strike'],closed:['pressure','defer','record','rival','give-way','silence']},
     'munich-1923':{open:['arrest-leaders','full-term','public-works','refuse','two-charges'],closed:['let-pass','lenient','appoint','decree-rule','sign','one-charge']},
     'sarajevo-1914':{open:['speed-away','halt-in-belgrade','wheel','cancel','accept','quiet-word','votes-for-all','stop-trains','meet-regent'],closed:['reverse','blank-cheque','send','refuse','open-demand','let-them-roll','let-conrad-march']},
-    'seoul-1945':{open:['trusteeship','inchon','halt','fire-macarthur','on-air','give-place'],closed:['attack','nukes']},
+    'seoul-1945':{open:['trusteeship','inchon','halt','fire-macarthur','on-air','give-place','everyone-in','take-everybody'],closed:['attack','nukes','break-off','take-some']},
     'berlin-1948':berlin,'berlin-1962':berlin,
     'covid-hospital':{open:['warn','trace','waive','brake'],closed:['silence','open','wait']},
     'ai-campus':{open:['talk','ubi','rights'],closed:['shutdown','ban','weapon']},

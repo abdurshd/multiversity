@@ -598,6 +598,384 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "mail-line": {
+      "place": {
+        "title": "38-parallel, Kesong yaqini",
+        "subtitle": "1947-yil bahori"
+      },
+      "narration": {
+        "0": {
+          "text": "1947-yil bahori. Seuldagi Qoʻshma komissiya hali ham bahslashyapti, 38-parallel esa hamon Kesong yaqinidagi dalalar orasidan oʻtadi. Uy chiziqning bir tomonida, qudugʻi narigi tomonida qolgan joylar bor.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Odamlar uni kesib oʻtolmaydi, xatlar esa oʻtadi. Haftada bir marta janub va shimol pochtachilari chiziq ustidagi stol yonida uchrashib, qoplarini almashadi. Siz Minsusiz, yigirma ikki yoshdasiz va bugun birinchi marta keldingiz.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-mail": {
+      "prompt": "Qopni chiziq ustidagi stolga olib boring. Keyin shimollik pochtachi bilan gaplashing.",
+      "deeds": {
+        "mailbag": {
+          "verb": "Qopni olish",
+          "give": "Topshirish",
+          "name": "Shimollik pochtachi",
+          "reply": "Oʻtgan haftadagidan ogʻirroq. Bu yaxshi. Qoplar ogʻir ekan, demak, hech kim unutilmagan."
+        }
+      },
+      "murmurs": {
+        "boy": "Oʻtgan yozda koptogim oʻsha tomonga dumalab ketgandi. Askar qaytarib otib berdi."
+      },
+      "hotspots": {
+        "mail-sign": {
+          "label": "Yozuv",
+          "title": "Yarim soatda chizilgan chiziq",
+          "description": "38-parallelni 1945-yil avgustida ikki amerikalik ofitser devordagi xaritadan tanlagan. U yetmish beshta soy, oʻn ikkita daryo va uch yuzdan ortiq yoʻl hamda soʻqmoqni kesib oʻtadi. Bu oʻsha soʻqmoqlardan biri."
+        },
+        "mail-woman": {
+          "label": "Xat koʻtargan ayol",
+          "title": "Opa-singil",
+          "description": "“Singlim anavi tepaning orqasida yashaydi. Kechqurun oshxonasining tutuni koʻrinib turadi. Sogʻ-salomatman deb yozdim. Payshanbagacha yetib borarmikan?”"
+        },
+        "mail-post": {
+          "label": "Shimollik pochtachi",
+          "title": "Mana shu yerga qoʻl qoʻying",
+          "description": "“Mana shu yerga qoʻl qoʻying, oʻrtoq, sanab oling. Pxenyanda Seuldagi muzokaralar tugay deb qoldi, deyishyapti. Kattalar stolga kim oʻtirishini kelisha olmayapti. Biz ikkimizga mana shu stol yetib turibdi.”"
+        }
+      }
+    },
+    "ballot-choice": {
+      "title": "Stol atrofiga kim oʻtiradi?",
+      "prompt": "Qoʻshma komissiya tarqalib ketish arafasida. Bir tomon vasiylikka qarshi chiqqan har bir partiyani muzokaradan chetlatmoqchi. Bu esa mamlakatning yarmi degani.",
+      "options": {
+        "everyone-in": {
+          "label": "Hammani kiritish",
+          "description": "Hammasini oʻtqizing, sizga qarshi eng qattiq baqirganlarni ham. Yana bir yil ketadi, har kuni ertalab janjal boʻladi. Lekin oxirida butun mamlakat uchun bitta saylov qutisi turadi."
+        },
+        "break-off": {
+          "label": "Muzokarani toʻxtatish",
+          "description": "Oʻz odamlaringiz gapira olmaydigan stoldan koʻra stol boʻlmagani yaxshi. Chiqib keting va saylovni faqat janubda oʻtkazing."
+        }
+      }
+    },
+    "open-line": {
+      "place": {
+        "title": "Eski chiziq, Kesong yaqini",
+        "subtitle": "1950-yil 25-iyun"
+      },
+      "narration": {
+        "0": {
+          "text": "1950-yil 25-iyun, yakshanba. Tong soat toʻrtda Kesong yaqinidagi tepaliklarga ozgina yomgʻir yogʻadi. Boshqa hech narsa boʻlmaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Gʻov ikki yildan beri koʻtarilgan holda turibdi. Kimdir hazillashib unga birinchi fonarni osib qoʻygan edi. Endi bu yerda har yakshanba bozor boʻladi. Odamlar ikki tomondan keladi, chunki endi tomonlar yoʻq.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-open-line": {
+      "prompt": "Bugun dam olish kuningiz. Bozor oralab eski chiziqdan oʻting va gazeta oʻqiyotgan ayolning oldiga boring.",
+      "murmurs": {
+        "melon": "Qovun janubdan, kashtan shimoldan! Birga olsangiz arzonroq."
+      },
+      "hotspots": {
+        "open-pole": {
+          "label": "Gʻov",
+          "title": "Hech kim olib tashlamadi",
+          "description": "Bolalar unga tirmashadi. Shimollik keksa pochtachi oshiq-moshigʻini har bahor moylab turadi, toki hech kim zanglab qotib qolibdi demasin."
+        },
+        "open-stall": {
+          "label": "Otangizning doʻsti",
+          "title": "Oltmish kilometr",
+          "description": "“Sen oʻshaning oʻgʻli-ku! Bir soat oldin shu yerda edi, xurmo koʻchatidan keragidan ortiq sotib oldi. Oʻgʻlim kelsa, uyga olib ketsin, dedi. Atigi oltmish kilometr-da.”"
+        },
+        "open-paper": {
+          "label": "Gazeta oʻqiyotgan ayol",
+          "title": "Ikki saxiy doʻst",
+          "description": "“Moskva toʻgʻon, Vashington temiryoʻl qurib bermoqchi. Ikkalasi ham qarab turish uchun ozroq askar qoldirsak, deydi. Hukumat ertaga ovoz beradi. Seulda nima deyishyapti?”"
+        }
+      }
+    },
+    "bloc-choice": {
+      "title": "Ikki saxiy doʻst",
+      "prompt": "Koreya yagona, kambagʻal va uch buyuk davlat oʻrtasida turibdi. Hukumat Moskva va Vashingtonga nima deb javob beradi?",
+      "options": {
+        "no-bases": {
+          "label": "Bayrogʻi bor hech narsani olmaslik",
+          "description": "Toʻgʻon ham, temiryoʻl ham, askar ham kerak emas. Sekinroq qurasiz, lekin qurganingiz oʻzingizniki boʻladi."
+        },
+        "both-gifts": {
+          "label": "Ikkalasini olish, askarsiz",
+          "description": "Shimolda sovet toʻgʻoni, janubda amerika temiryoʻli, kechqurun esa uyiga ketadigan muhandislar. Har birining bu yerda yoʻqotadigan narsasi boʻlsa, ehtimol, hech biri buzib yubormas."
+        }
+      }
+    },
+    "last-mail": {
+      "place": {
+        "title": "38-parallel, Kesong yaqini",
+        "subtitle": "1950-yil 22-iyun"
+      },
+      "narration": {
+        "0": {
+          "text": "1950-yil 22-iyun, payshanba. Endi bu yoʻlda ikki hukumat, ikki bayroq, ikki armiya turibdi. Lekin stol hamon bitta va haftada bir marta uning atrofiga kelishadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Minsu uni darrov koʻradi. Narigi tomonda, gʻovdan qirq qadam narida oq kiyimli bir chol turibdi. Yaqinroq kelishiga ruxsat yoʻq. Bu uning otasi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-last-mail": {
+      "prompt": "Shu haftalik qopni stolga olib boring. Shimollik pochtachida sizga atalgan narsa bor.",
+      "deeds": {
+        "last-bag": {
+          "verb": "Qopni olish",
+          "give": "Topshirish",
+          "name": "Shimollik pochtachi",
+          "reply": "Demak, keyingi payshanbagacha. Oʻsha stol yonida."
+        }
+      },
+      "hotspots": {
+        "last-father": {
+          "label": "Otangiz",
+          "title": "Qirq qadam",
+          "description": "U bir qoʻlini koʻtaradi. Siz ham koʻtarasiz. Qulogʻini koʻrsatib boshini chayqaydi, eshitmayapti. Shunday qilib ikkingiz bir muddat turasiz, soqchilar kutib tursin."
+        },
+        "last-guard": {
+          "label": "Soqchi",
+          "title": "Dam olish kunlari",
+          "description": "“Jimjitlik, itlarni aytmasa. Shanba kuni rotamning yarmi hosilga yordam bergani uyiga ketadi. Ofitserlarga Seulda raqs kechasi bor. Siz ham dam oling, pochtachi.”"
+        },
+        "last-letter": {
+          "label": "Shimollik pochtachi",
+          "title": "Suratning yarmi",
+          "description": "U sekin sanaydi va roʻyxatingiz tagiga bir konvert surib qoʻyadi. Ichida otangizning xati va suratning yarmi bor, qolgan yarmi Sunida. Keyin labini qimirlatmay deydi: “Stansiyamizga yangi rels yotqizishdi. Kechasi. Kelayotgan poyezdlarda pochta yoʻq”."
+        }
+      }
+    },
+    "warning-choice": {
+      "title": "Tundagi relslar",
+      "prompt": "Bu ismini bilmaydigan odamingizdan eshitgan birgina gap. Kimgadir aytsangiz, kimdan eshitding, deb soʻrashadi.",
+      "options": {
+        "tell-the-army": {
+          "label": "Seulga xabar berish",
+          "description": "Toʻgʻri navbatchi ofitser oldiga boring, kimdan eshitganingizni aytmang. Balki hech gap yoʻqdir. Balki poyezdlarda pochta yoʻqligining sababi shudir."
+        },
+        "call-father-over": {
+          "label": "Otangizga yozish",
+          "description": "Roʻyxatning orqasiga shosha-pisha yozing: bugun kechasi ikkalangiz sholipoya orqali keling. Pochtachi uni qirq qadam olib boradi. Yetib borishiga ishonch bor yagona xat shu."
+        }
+      }
+    },
+    "explore-last-night": {
+      "place": {
+        "title": "Pusan, Yondo koʻprigi osti",
+        "subtitle": "Soʻnggi kecha"
+      },
+      "prompt": "Sohilda bir qop xat yotibdi, Susimaga esa bittagina baliqchi qayigʻi odam olyapti. Qayiqqa boring.",
+      "deeds": {
+        "letters": {
+          "verb": "Qopni koʻtarish",
+          "give": "Qayiqqa berish",
+          "name": "Baliqchi",
+          "reply": "Xatlarmi? Shunday kechada-ya? Mayli. Quruqroq joyga qoʻying."
+        }
+      },
+      "hotspots": {
+        "night-hill": {
+          "label": "Tepalik",
+          "title": "Hammaning soʻnggi manzili",
+          "description": "Koreyaning yarmi shu shaharga qochib kelgan. Ana shu yonbagʻirda Seul yashaydi, uning orqasida Tejon. Bugun kechasi olib ketolmaganini yoqishyapti."
+        },
+        "night-bridge": {
+          "label": "Koʻprik",
+          "title": "Agar adashib qolsak",
+          "description": "“Adashib qolsak, Pusandagi koʻprik yonida uchrashamiz”. Yoʻlga chiqishdan oldin har bir oila shunday degan. Ertadan boshlab u yerda kutib boʻlmaydi."
+        },
+        "night-boat": {
+          "label": "Baliqchi qayigʻi",
+          "title": "Yana bittasi",
+          "description": "“Yana bittasini olaman, — deydi baliqchi. — Bir odam yoki bir odamning vazni. Boʻgʻoz notinch, qayiqda bolalar bor. Tezroq boʻling”."
+        }
+      }
+    },
+    "last-boat-choice": {
+      "title": "Yana bittasi",
+      "prompt": "Bir odamga yoki xatlarga joy bor. Yoningizda olomon ichida oilasini yoʻqotgan maktab oʻquvchisi turibdi.",
+      "options": {
+        "send-the-letters": {
+          "label": "Xatlar ketadi",
+          "description": "Ularni toʻrt ming odam yozgan, endi hech kim qayta yozolmaydi. Siz boʻsh sumkangiz bilan sohilda qolasiz, qiz ham qoladi."
+        },
+        "send-the-girl": {
+          "label": "Qiz ketadi",
+          "description": "Uni bortdan oshirib qoʻying. Qoʻliga bitta xat bering, otangiznikini, hech boʻlmasa bittasi yetib borsin."
+        }
+      }
+    },
+    "hungnam-quay": {
+      "place": {
+        "title": "Xinnam porti",
+        "subtitle": "1950-yil 22-dekabr"
+      },
+      "narration": {
+        "0": {
+          "text": "Xinnam, 1950-yil 22-dekabr. Armiya olib ketolmaganini portlatib yubordi. Tepaliklardan va Xamxindan kelgan odamlar necha kundan beri sohilda, yigirma daraja sovuqda turibdi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Soʻnggi katta kema Nyu-Yorkdan kelgan “Meredit Viktori” yuk kemasi. Unda qirq yetti nafar ekipaj, oʻn ikki yoʻlovchiga kayuta va tryumida uch yuz tonna aviatsiya yoqilgʻisi bor.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Minsuning singlisi Suni oʻn yetti yoshda. Urush boshlanganda Xamxinda oʻqirdi. Paltosining astariga suratning yarmi tikib qoʻyilgan. Endi siz Sunisiz.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-hungnam": {
+      "prompt": "Kemaga chiqish yoʻlini toping. Gulxanlar yonida kimgadir yordamingiz kerak boʻlishi mumkin.",
+      "deeds": {
+        "bundle": {
+          "verb": "Tugunni koʻtarish",
+          "give": "Platformaga qoʻyish",
+          "name": "Xamxinlik kampir",
+          "reply": "Bor-yoʻgʻi guruch kosalari. Sakkizta. Tugayotganda adashibman, endi yetti kishimiz."
+        }
+      },
+      "murmurs": {
+        "sailor": "Biz qirq yetti kishimiz. Oʻzimizga ham suv yetmaydi-ku."
+      },
+      "hotspots": {
+        "quay-fire": {
+          "label": "Gulxan yonidagi oila",
+          "title": "Oʻn bir kun piyoda",
+          "description": "“Changjindan askarlar ortidan piyoda keldik. Biz toʻxtasak, ular ham toʻxtardi. Avval hoʻkizni, keyin koʻrpalarni, keyin katta qozonni tashladik. Buvim bolalarni bermayman, dedi. Mana, hammamiz shu yerdamiz.”"
+        },
+        "quay-doctor": {
+          "label": "Doktor Xyon",
+          "title": "“Ularni oʻldirishadi”",
+          "description": "Doktor Xyon Bonxak shu viloyatda tugʻilgan, amerikalik generalning tarjimoni. Bir haftadan beri har kuni bitta savolni beradi. Avval javob “yoʻq” edi. Keyin “bir necha ming” boʻldi. Bugun esa “kemalarga qancha sigʻsa”."
+        },
+        "quay-hoist": {
+          "label": "Yuk platformasi",
+          "title": "Oʻn olti kishidan",
+          "description": "Buncha odamga zina yetmaydi. Shuning uchun matroslar ularni yukdek, oʻn olti kishidan koʻtarib, bort ustidan oshirib, tryumga tushiradi. Hech kim baqirmaydi. Bir-birini ushlab, yuqoriga qarashadi."
+        },
+        "quay-gangway": {
+          "label": "Qora paltoli odam",
+          "title": "Kapitan sanayapti",
+          "description": "Trap etagida kapitan turibdi. Durbin bilan tushib, sohilning oxirigacha olomonni koʻrdi. Hozir bir polkovnik undan ingliz tilida, qancha, deb soʻrayapti. Bu soʻzni bilasiz. U hali javob bermadi."
+        }
+      }
+    },
+    "larue-choice": {
+      "title": "Qancha?",
+      "prompt": "Siz kapitan Leonard Laryusiz. Bortda shifokor yoʻq, tryumlar isitilmaydi, ovqat deyarli yoʻq. Port minalangan, yoqilgʻiga esa bitta uchqun yetadi.",
+      "options": {
+        "take-everybody": {
+          "label": "Tik turib sigʻgancha",
+          "description": "Beshala tryumni oching. Qurol va yashiklar sohilda qolsin. Pol koʻrinmay qolguncha odam oling, keyin palubaga ham."
+        },
+        "take-some": {
+          "label": "Ikki yuz kishi, palubaga",
+          "description": "Siz shu kema va qirq yetti odam uchun javob berasiz. Yosh bolali ayollarni oling, yoqilgʻini olovdan uzoq tuting va qorongʻi tushmay suzib keting."
+        }
+      }
+    },
+    "meredith": {
+      "narration": {
+        "0": {
+          "text": "Bu butun tun va ertalabgacha davom etadi. Lyuklar yopilganda, oʻn ikki yoʻlovchiga moʻljallangan kemada oʻn toʻrt ming odam bor. Ular besh qavat qorongʻilikda yelkama-yelka turibdi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ortlarida port portlab koʻkka uchadi. Uch kundan keyin kema Kojedo oroliga yetib keladi. Rojdestvo kuni. Bortda hech kim oʻlmagan, beshta bola tugʻilgan.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "left-on-quay": {
+      "narration": {
+        "0": {
+          "text": "Kema oqshomda palubasidagi ikki yuz toʻrt kishi bilan suzib ketadi. Qolganlar baqirmaydi. U kichkina chiroqqa aylanguncha qarab turishadi, keyin tepaliklarga qarashadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Suni soʻnggi desant kemasida, ikki matros oʻrtasida koʻmir uyumiga oʻtirib qochib qutuladi. Qolganlar haqida hech qachon gapirmaydi. 1983-yilda ham kechasi kema gudogi eshitilsa, uygʻonib ketadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "bridge-wall": {
+      "place": {
+        "title": "Pusan, Yondo koʻprigi osti",
+        "subtitle": "1951-yil yozi"
+      },
+      "narration": {
+        "0": {
+          "text": "Pusan, 1951-yil yozi. Shaharda uch yuz ming kishiga joy bor. Hozir bu yerda bir million odam yashaydi: yashik va yapaloqlangan tunukadan yasalgan kulbalar tepaliklargacha chiqib ketgan.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Qochgan har bir kishi bitta joyni kelishgan edi: adashib qolsak, koʻprik yonida uchrashamiz. Shunday qilib koʻprik ostidagi devor Koreyadagi eng uzun xatga aylandi. Minsu uni har kuni xat tarqatib yurib oʻqiydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-bridge": {
+      "prompt": "Suniga xat yozib, devorga qadang. Koʻprik yonida hech kim olib ketmagan bir bola turibdi.",
+      "deeds": {
+        "note": {
+          "verb": "Xat yozish",
+          "give": "Qadash",
+          "name": "Yoningizdagi ayol",
+          "reply": "Balandroqqa. Pastdagilarini bolalar rasm chizgani olib ketadi."
+        }
+      },
+      "murmurs": {
+        "fish": "Skumbriya! Bugun ertalab tutilgan! Bu yerda chandigʻi bor odamni koʻrmadingizmi?"
+      },
+      "hotspots": {
+        "bridge-teller": {
+          "label": "Folbin",
+          "title": "U tirik",
+          "description": "“Singlingizmi? Tugʻilgan yili bilan soatini ayting. U tirik, suv boʻyida”. U hammaga shunday deydi. Yarim yildan beri hech kim pulini qaytarib soʻramadi."
+        },
+        "bridge-lift": {
+          "label": "Koʻtarma koʻprik",
+          "title": "Kuniga ikki marta",
+          "description": "Kuniga ikki marta koʻprik kemalar uchun koʻtariladi, tramvaylar kutadi. Chorak soat hech kim hech qayerga ketolmaydi. Odamlarning yuziga qarash uchun eng qulay payt shu."
+        },
+        "bridge-market": {
+          "label": "Bozor",
+          "title": "Hamma narsa sotuvda",
+          "description": "Armiya shoʻrvasi, armiya koʻrpasi, poyabzalning bir poyi, nikoh uzugi, torsiz skripka. “Bu skripka Pxenyandan kelgan, — deydi ayol. — Orqamda. Oʻzim chalishni bilmayman”."
+        },
+        "bridge-boy": {
+          "label": "Ustun yonidagi bola",
+          "title": "U ikki narsani biladi",
+          "description": "U olti-yetti yoshlarda, yanvardan beri shu yerda. Onasi aytgani uchun koʻprikdan ketmaslik kerakligini biladi. Chap qoʻlini choynak kuydirganini ham biladi. Qishlogʻining nomini esa bilmaydi."
+        }
+      }
+    },
+    "boy-choice": {
+      "title": "Koʻprik yonidagi bola",
+      "prompt": "Teguda pechkasi va maktabi bor bolalar uyi bor, pochta mashinasi tushda joʻnaydi. Lekin onasi unga shu yerda kut, degan.",
+      "options": {
+        "boy-to-daegu": {
+          "label": "Teguga olib borish",
+          "description": "Suv boʻyida yana bir qish oʻtsa, uni izlashga hojat qolmaydi. Devorga ikkinchi xat qadang: qayerda ekani va chap qoʻliga nima boʻlgani."
+        },
+        "boy-at-wall": {
+          "label": "Kutaversin",
+          "description": "Onaning soʻzi manzil bilan barobar. Baliq sotuvchi ayolnikidan joy toping, boʻyniga yozuv osib qoʻying va har kuni xabar oling."
+        }
+      }
     }
   },
   "characters": {
@@ -632,6 +1010,18 @@
     "usher": {
       "name": "Studiya xodimi",
       "role": "KBS eshigida navbat raqamlarini chaqiradi"
+    },
+    "suni": {
+      "name": "Suni",
+      "role": "Minsuning singlisi, oʻn yetti yosh, Xamxinda oʻqiydi"
+    },
+    "larue": {
+      "name": "Kapitan Leonard Laryu",
+      "role": "“Meredit Viktori” yuk kemasi kapitani"
+    },
+    "minsu-young": {
+      "name": "Minsu",
+      "role": "Seulning Chongno mahallasi pochtachisi"
     }
   },
   "title": "38-parallel",
@@ -757,7 +1147,19 @@
       "nukes": "Aholi roʻyxati · Butun shaharlar xavf ostida.",
       "fire-macarthur": "Minsu · Yangi qoʻmondon muzokarani tiklashi mumkin.",
       "on-air": "Surat · Bir cheti yirtilgan.",
-      "give-place": "Roʻyxat · Uning raqami yozilganiga toʻrt kun boʻlgan."
+      "give-place": "Roʻyxat · Uning raqami yozilganiga toʻrt kun boʻlgan.",
+      "everyone-in": "Minsu · Bitta manzillar daftari yetadi.",
+      "break-off": "Bayonnoma · Keyingi yigʻilish sanasi belgilanmadi.",
+      "no-bases": "Minsu · Yana biroz piyoda yuramiz.",
+      "both-gifts": "Shartnoma · Ikki til, ikki muhr, garnizonsiz.",
+      "tell-the-army": "Navbatchilik daftari · Pochtachi poyezdlar haqida gapirdi. Qayd etildi.",
+      "call-father-over": "Minsu · Bosh irgʻadi. Keyin yoʻq degandek chayqadi.",
+      "send-the-letters": "Minsu · Kimdir oʻqiydi.",
+      "send-the-girl": "Baliqchi · Vazni yoʻqdek yengil ekan.",
+      "take-everybody": "Kema jurnali · Yoʻlovchilar chiqarilyapti. Soni nomaʼlum.",
+      "take-some": "Kema jurnali · Palubada 204 kishi. Havo yaxshi.",
+      "boy-to-daegu": "Yoʻl varaqasi · Bitta bola, manzilsiz, issiq saqlansin.",
+      "boy-at-wall": "Yozuv · Onam shimoldan keladi. Men shu yerdaman."
     },
     "news": {
       "inchon": "Qayiq Inchxonga birinchi pochta qopini qaytarib olib keldi.",
@@ -767,7 +1169,19 @@
       "nukes": "Xat tarqatish toʻxtadi. Minsu manzillar daftarini uyiga olib ketdi.",
       "fire-macarthur": "Pochta idorasi qarindoshlarini izlayotganlarni roʻyxatga olyapti.",
       "on-air": "Bugun Chongno pochtasida peshtaxtaga televizor qoʻyilgan. Marka olgani hech kim kelmayapti.",
-      "give-place": "Teguda avtobus eshigi ochiq holda bekatda turibdi. Haydovchi telefonga ketgan."
+      "give-place": "Teguda avtobus eshigi ochiq holda bekatda turibdi. Haydovchi telefonga ketgan.",
+      "everyone-in": "Kesong yaqinidagi stolda ikki pochtachi qoplarni birga sanayapti.",
+      "break-off": "Qoʻshma komissiya uy-uyiga tarqaldi. Pochta esa hamon haftada bir marta chiziqdan oʻtadi.",
+      "no-bases": "Chongnoda oʻquvchilar birinchi koreys relslari uchun temir-tersak yigʻyapti.",
+      "both-gifts": "Seulda bir rus bilan bir amerikalik bitta pochta idorasini izlab yuribdi.",
+      "tell-the-army": "Navbatchi ofitser Minsuga xushmuomalalik bilan rahmat aytib, soatiga qaradi. Dam olish kunlari yaqin edi.",
+      "call-father-over": "Minsu tong otguncha sholipoyada kutdi. Qurbaqalardan boshqa hech kim kelmadi.",
+      "send-the-letters": "Susimada bir baliqchi toʻrt ming xatni quritgani ilib qoʻygan.",
+      "send-the-girl": "Susimada pusanlik oʻquvchi qiz qoʻlida birovning xati bilan eshikma-eshik yuribdi.",
+      "take-everybody": "Minsu Seulda bir yuk kemasi butun boshli shaharni olib janubga kelayotganini oʻqiydi.",
+      "take-some": "Xinnamdan pochta toʻxtadi. Oxirgi qop roʻyxatsiz keldi.",
+      "boy-to-daegu": "Pochta mashinasi haydovchisi Tegu yoʻlida bolaga rulni ushlatib qoʻyadi.",
+      "boy-at-wall": "Koʻprik yonidagi bola har kuni tushda pochtachidan, menga xat yoʻqmi, deb soʻraydi."
     }
   },
   "memories": {
@@ -785,6 +1199,51 @@
     },
     "4": {
       "text": "Oʻsha sentyabr tongidagi signal jurnalida bitta xabar notanish dastxat bilan yozilgan. Unga hamma kema javob bergan edi."
+    },
+    "5": {
+      "text": "Tegudagi bolalar uyining daftarida 1951-yil yozidan bir qator bor: “Oʻgʻil bola, olti yoshlarda, chap qoʻlida kuygan joyi bor, pochta bilan keldi”. 1983-yilda bir avtobus haydovchisi uni koʻrsatishni soʻradi."
+    },
+    "6": {
+      "text": "Qoʻli kuygan bola koʻprik yonida uch qish kutdi. Keyin avtobusga oʻtirib Teguga ketdi, yoʻl unga yoqib qoldi va oʻzi ham avtobusda ishlab qoldi."
+    },
+    "7": {
+      "text": "Kapitan Laryu 1954-yilda dengizni tashlab, rohib boʻldi. U oʻsha safarni koʻp oʻylashini, shunday kichik kemaga shuncha odam qanday sigʻganini hali ham bilmasligini aytgan."
+    },
+    "8": {
+      "text": "Oradan yillar oʻtib bir muhandis shunday kemaga oʻn toʻrt ming odam sigʻishini hisoblab chiqdi. Kema jurnalining qaysi sahifasida bu yozilganini hech kim bilishni istamadi."
+    },
+    "9": {
+      "text": "Pusandagi bir oshxonada Xamxindan kelgan sakkizta guruch kosasi bor edi. Yettitasi ishlatilardi. Sakkizinchisini har kecha boshqalari bilan birga yuvib qoʻyishardi."
+    },
+    "10": {
+      "text": "1950-yil 22-iyundagi navbatchilik daftarida qalam bilan bir qator yozilgan: “Pochtachi pochtasiz poyezdlar haqida xabar berdi”. Uni iyulda oʻqishdi."
+    },
+    "11": {
+      "text": "Kesong yaqinidagi boʻsh uyda bir parcha qogʻoz yillar davomida tosh tagida yotdi. Unda “bugun kechasi keling” deyilgan edi. Orqasiga kimdir “xurmolar hali pishmagan” deb yozgan."
+    },
+    "12": {
+      "text": "Seuldagi pochta muzeyida 38-paralleldan qolgan pochta qopi osilgan. Uning yamoqlari ikki tomonning matosidan."
+    },
+    "13": {
+      "text": "38-paralleldan oʻtgan soʻnggi qop ochilmay qoldi. Xatlar saralanmasidan urush boshlandi."
+    },
+    "14": {
+      "text": "Suni koʻprik ostidagi devor yonidan yuz martalab oʻtgan ekan. U pastdagi xatlarni oʻqigan. Akasiniki esa eng tepada osilgan edi."
+    },
+    "15": {
+      "text": "Koreyslar yordamsiz qurgan birinchi poyezd Seulga ikki soat kechikib keldi. Baribir perrondagilar qarsak chaldi."
+    },
+    "16": {
+      "text": "Toʻgʻonni qurgan rus bilan temiryoʻlni qurgan amerikalik oʻttiz yil davomida Kesong pochtasi orqali shaxmat oʻynadi."
+    },
+    "17": {
+      "text": "Susimadagi ibodatxonada toʻrt ming koreys xati saqlanadi. Yilda bir marta kimdir kelib, bittasini sohilda Pusan tomonga qarab ovoz chiqarib oʻqiydi va joyiga qoʻyadi."
+    },
+    "18": {
+      "text": "Soʻnggi qayiqdagi qiz Osakada oʻqituvchi boʻldi. U oʻziga yozilmagan bir xatni saqlab, umr boʻyi egasini izladi."
+    },
+    "19": {
+      "text": "Baliqchi koreyscha oʻqishni bilmasdi. Shunday boʻlsa-da, xatlarni birma-bir quritdi. Qanchasi dengiz suvidan boshqa narsadan hoʻl boʻlganini hech kimga aytmadi."
     }
   }
 }

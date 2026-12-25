@@ -173,6 +173,39 @@ export function buildCandles() {
     return join(out);
 }
 
+/** A post bag of grey canvas, tied at the neck, with its paper label. */
+export function buildMailbag() {
+    return join([
+        piece(turned([[0, 0], [.14, .005], [.19, .06], [.2, .2], [.17, .34], [.09, .44], [.05, .48], [.085, .56], [.07, .565], [.03, .5], [0, .5]], 30), '#9c9680', [0, 0, 0], [0, 0, 0], [1.1, 1, .8]), piece(new TorusGeometry(.056, .012, 7, 20), '#6b4a2c', [0, .475, 0], [Math.PI / 2, 0, 0], [1.1, .85, 1]),
+        piece(new BoxGeometry(.13, .09, .006), '#e9e0c6', [.02, .27, .152], [-.12, 0, .06]), piece(new BoxGeometry(.09, .01, .004), '#7a2a22', [.02, .285, .157], [-.12, 0, .06]), piece(new BoxGeometry(.07, .008, .004), '#4a4436', [.02, .262, .158], [-.12, 0, .06]),
+    ]);
+}
+
+/** Everything a family could carry, knotted into one cloth. */
+export function buildBundle() {
+    const out: BufferGeometry[] = [piece(new SphereGeometry(.22, 24, 16), '#a8553f', [0, .17, 0], [0, .3, 0], [1.12, .78, .95])];
+    for (const [a, l] of [[.5, .1], [2.1, .12], [3.7, .1], [5.2, .12]]) out.push(piece(new SphereGeometry(.05, 10, 7), '#bd6a4e', [Math.sin(a) * l * .75, .36, Math.cos(a) * l * .75], [Math.cos(a) * .7, 0, -Math.sin(a) * .7], [.7, 1.5, .5]));
+    out.push(piece(new SphereGeometry(.05, 12, 9), '#8e4433', [0, .335, 0], [0, 0, 0], [1.2, .7, 1.2]), piece(new TorusGeometry(.2, .009, 6, 30), '#8e4433', [0, .18, 0], [.35, .2, 0], [1.1, .92, 1]));
+    return join(out);
+}
+
+/** A wooden box heaped with wet clay from under the street. */
+export function buildClay() {
+    const wood = '#9a7b50', out: BufferGeometry[] = [piece(new BoxGeometry(.46, .02, .32), wood, [0, .01, 0])];
+    for (const s of [-1, 1]) out.push(piece(new BoxGeometry(.46, .17, .018), wood, [0, .095, s * .15]), piece(new BoxGeometry(.018, .17, .32), '#86683f', [s * .221, .095, 0]), piece(new TorusGeometry(.045, .008, 6, 14, Math.PI), '#4a4038', [s * .235, .1, 0], [0, Math.PI / 2, 0]));
+    for (let i = 0; i < 13; i++) out.push(piece(new SphereGeometry(.07, 9, 7), ['#8a6a44', '#7a5c3a', '#94744e'][i % 3], [-.16 + i % 5 * .08, .165 + (i % 3) * .022, -.09 + Math.floor(i / 5) * .09], [i, i * .7, 0], [1.1, .75, .95]));
+    return join(out);
+}
+
+/** A page of set type, locked in its iron frame. */
+export function buildForme() {
+    const out: BufferGeometry[] = [piece(new BoxGeometry(.44, .022, .58), '#8d9094', [0, .012, 0])];
+    for (const s of [-1, 1]) out.push(piece(new BoxGeometry(.03, .035, .62), '#3c3f43', [s * .235, .018, 0]), piece(new BoxGeometry(.5, .035, .03), '#3c3f43', [0, .018, s * .305]));
+    for (let c = 0; c < 4; c++) for (let r = 0; r < 26; r++) out.push(piece(new BoxGeometry(.092, .006, .011), r % 9 === 4 ? '#5b5e62' : '#b4b8bc', [-.153 + c * .102, .026, -.17 + r * .0175]));
+    out.push(piece(new BoxGeometry(.38, .008, .05), '#c5c9cc', [0, .027, -.235]));
+    return join(out);
+}
+
 export const THINGS: Record<ThingId, ThingDef> = {
     jar: { build: buildJar, grip: { half: .17, up: -.24, ahead: .36 }, hands: .2, roughness: .42, metalness: 0 },
     soup: { build: buildSoup, grip: { half: .24, up: -.27, ahead: .4 }, hands: .22, roughness: .32, metalness: .55, steam: true },
@@ -190,5 +223,9 @@ export const THINGS: Record<ThingId, ThingDef> = {
     tiles: { build: buildTiles, grip: { half: .255, up: -.18, ahead: .38 }, hands: .02, roughness: .4, metalness: 0 },
     stone: { build: buildStone, grip: { half: .15, up: -.22, ahead: .32 }, hands: .08, roughness: .93, metalness: 0 },
     candles: { build: buildCandles, grip: { half: .22, up: -.24, ahead: .36 }, hands: .08, roughness: .85, metalness: 0 },
+    mailbag: { build: buildMailbag, grip: { half: .19, up: -.28, ahead: .36 }, hands: .16, roughness: .96, metalness: 0 },
+    bundle: { build: buildBundle, grip: { half: .22, up: -.24, ahead: .36 }, hands: .1, roughness: .92, metalness: 0 },
+    clay: { build: buildClay, grip: { half: .235, up: -.24, ahead: .38 }, hands: .1, roughness: .9, metalness: 0 },
+    forme: { build: buildForme, grip: { half: .24, up: -.2, ahead: .46 }, hands: .02, roughness: .4, metalness: .5 },
     basket: { build: buildBasket, grip: { half: .22, up: -.26, ahead: .38 }, hands: .17, roughness: .8, metalness: 0 },
 };

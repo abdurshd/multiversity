@@ -86,6 +86,9 @@ const Incheon1950 = lazy(() => korea().then(m => ({ default: m.Incheon1950 })));
 const Panmunjom1953 = lazy(() => korea().then(m => ({ default: m.Panmunjom1953 })));
 const Moscow1950 = lazy(() => korea().then(m => ({ default: m.Moscow1950 })));
 const Washington1950 = lazy(() => korea().then(m => ({ default: m.Washington1950 })));
+const Kaesong = lazy(() => import('./korea/Kaesong').then(m => ({ default: m.Kaesong })));
+const Hungnam = lazy(() => import('./korea/Hungnam').then(m => ({ default: m.Hungnam })));
+const Yeongdo = lazy(() => import('./korea/Yeongdo').then(m => ({ default: m.Yeongdo })));
 const Seoul1983 = lazy(() => korea().then(m => ({ default: m.Seoul1983 })));
 const Seoul1945 = lazy(() => korea().then(m => ({ default: m.Seoul1945 })));
 
@@ -142,6 +145,9 @@ const Tauride1918 = lazy(() => import('./petrograd/Tauride').then(m => ({ defaul
 const Keller = lazy(() => import('./weimar/Keller').then(m => ({ default: m.Keller })));
 const Border = lazy(() => import('./weimar/Border').then(m => ({ default: m.Border })));
 const BerlinStreet = lazy(() => import('./coldwar/BerlinStreet').then(m => ({ default: m.BerlinStreet })));
+const Tunnel = lazy(() => import('./coldwar/Tunnel').then(m => ({ default: m.Tunnel })));
+const Bornholmer = lazy(() => import('./coldwar/Bornholmer').then(m => ({ default: m.Bornholmer })));
+const PrintShop = lazy(() => import('./weimar/PrintShop').then(m => ({ default: m.PrintShop })));
 const WhiteHouse1962 = lazy(() => coldwar().then(m => ({ default: m.WhiteHouse1962 })));
 
 // ─── Environment settings ──────────────────────────────────────────────────
@@ -522,6 +528,41 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [-40, 30, 70], ambient: 0.55, ground: '#5d6650', groundVar: '#4f5844',
         disc: { pos: [-220, 110, 280], color: '#f2f4f6', size: 18 }, clouds: true,
     },
+    'kaesong-1950': {
+        skyTop: '#4a86c8', skyHorizon: '#e6e2c8', fog: '#d2d4bc', sun: '#fff0c8',
+        sunPos: [-58, 62, 54], ambient: 0.55, ground: '#6f8a48', groundVar: '#82964e',
+        disc: { pos: [-240, 260, 220], color: '#fffae2', size: 26 }, clouds: true,
+    },
+    'hungnam-1950': {
+        skyTop: '#59677a', skyHorizon: '#c6cad0', fog: '#b2b9c1', sun: '#e2e2e0',
+        sunPos: [-44, 40, 62], ambient: 0.5, ground: '#dfe4ea', groundVar: '#cdd4dc',
+        disc: { pos: [-200, 140, 260], color: '#eef0f4', size: 16 }, clouds: true,
+    },
+    'yeongdo-1951': {
+        skyTop: '#5f86b0', skyHorizon: '#e8cfa6', fog: '#cfc2a8', sun: '#ffd8a0',
+        sunPos: [-70, 34, 40], ambient: 0.5, ground: '#8a8068', groundVar: '#7c735d',
+        disc: { pos: [-280, 110, 160], color: '#ffe6bc', size: 24 }, clouds: true,
+    },
+    'tunnel-1964': {
+        skyTop: '#090c14', skyHorizon: '#1c2230', fog: '#15161a', sun: '#8fa4c8',
+        sunPos: [-46, 60, 24], ambient: 0.2, ground: '#4a4034', groundVar: '#40372c',
+        disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 1 }, clouds: false,
+    },
+    'bornholmer-1989': {
+        skyTop: '#0c1322', skyHorizon: '#3d4356', fog: '#2c3342', sun: '#a4b6d4',
+        sunPos: [-50, 60, 30], ambient: 0.4, ground: '#3f423e', groundVar: '#383b37',
+        disc: { pos: [-240, 210, -260], color: '#d8e0ee', size: 12 }, clouds: true,
+    },
+    'elbe-1961': {
+        skyTop: '#5f7086', skyHorizon: '#d8b896', fog: '#b0a698', sun: '#ffd0a0',
+        sunPos: [-66, 26, 40], ambient: 0.5, ground: '#66714a', groundVar: '#5a6442',
+        disc: { pos: [-280, 80, 160], color: '#ffdcb0', size: 20 }, clouds: true,
+    },
+    'post-1933': {
+        skyTop: '#4a5464', skyHorizon: '#a5a7a4', fog: '#2b2823', sun: '#dfe4ea',
+        sunPos: [-46, 50, 24], ambient: 0.3, ground: '#4a3a2c', groundVar: '#42342a',
+        disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 1 }, clouds: false,
+    },
     'covid-hospital': {
         skyTop: '#9aa9b8', skyHorizon: '#e4e8e6', fog: '#dfe5e4', sun: '#8f8c88',
         sunPos: [10, 70, 40], ambient: 0.42, ground: '#8ea3a5', groundVar: '#8ea3a5',
@@ -592,10 +633,10 @@ const ENV: Record<EnvironmentId, EnvDef> = {
 /** Worlds floating in space: no ground at all. */
 const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000']);
 
-const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916']);
+const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916', 'hungnam-1950']);
 
 /** Rooms and halls, which bring their own lamps and need no country outside. */
-const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
+const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'tunnel-1964', 'post-1933', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
 
 /** Places kept clean: laboratories, wards, offices and the cities of the coming centuries. */
 const CLEAN: Partial<Record<EnvironmentId, number>> = {
@@ -603,7 +644,7 @@ const CLEAN: Partial<Record<EnvironmentId, number>> = {
     'council-3000': .12, 'white-house-1962': .2, 'serpukhov-1983': .3, 'moscow-1950': .25, 'washington-1950': .2, 'seoul-1983': .45, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'union-hall-1991': .25, 'smolny-1917': .4, 'telegraph-1917': .35, 'tauride-1918': .3, 'reykjavik-1986': .5, 'fords-theatre': .35,
 };
 
-const NIGHT = new Set<EnvironmentId>(['samarkand-roof-1404', 'varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991', 'sargasso-1962', 'konstanz-1939']);
+const NIGHT = new Set<EnvironmentId>(['samarkand-roof-1404', 'varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991', 'sargasso-1962', 'konstanz-1939', 'bornholmer-1989']);
 
 /** How closed the sky is where it is not simply clear or fair. */
 const COVER: Partial<Record<EnvironmentId, number>> = {
@@ -784,6 +825,12 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <Moscow1950 />
             ) : environment === 'washington-1950' ? (
                 <Washington1950 />
+            ) : environment === 'kaesong-1950' ? (
+                <Kaesong />
+            ) : environment === 'hungnam-1950' ? (
+                <Hungnam />
+            ) : environment === 'yeongdo-1951' ? (
+                <Yeongdo />
             ) : environment === 'seoul-1983' ? (
                 <Seoul1983 />
             ) : environment === 'munich-1923' ? (
@@ -816,6 +863,12 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <Keller />
             ) : environment === 'konstanz-1939' ? (
                 <Border />
+            ) : environment === 'tunnel-1964' ? (
+                <Tunnel />
+            ) : environment === 'bornholmer-1989' || environment === 'elbe-1961' ? (
+                <Bornholmer elbe={environment === 'elbe-1961'} />
+            ) : environment === 'post-1933' ? (
+                <PrintShop />
             ) : environment === 'reykjavik-1986' ? (
                 <Reykjavik1986 />
             ) : environment === 'covid-hospital' ? (

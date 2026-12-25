@@ -18,6 +18,8 @@ const streets: Partial<Record<EnvironmentId, { from: [number, number]; up?: numb
     gettysburg: { from: [9, 22] },
     'b59-1962': { from: [0, 1], up: 1.36, back: 2.94, rise: .55, fov: 64 },
     'burgerbrau-1939': { from: [0, 1], up: 1.4, back: 4.6, rise: .8 },
+    'tunnel-1964': { from: [0, 1], up: 1.36, back: 3.6, rise: .7 },
+    'post-1933': { from: [0, 1], up: 1.4, back: 4.4, rise: .8 },
     'incheon-1950': { from: [2, 24], back: 5.4 },
     'barricade-1991': { from: [16, 14] },
     ...Object.fromEntries((['springfield', 'paris-1789', 'seoul-1945', 'senate-1825', 'senate-1825-dusk', 'philadelphia', 'berlin-1948', 'berlin-1914'] as const).map(place => [place, { from: [0, 1] }])),
