@@ -15,7 +15,7 @@ import { softSprite } from '../world/textures';
 import type { EnvironmentId } from '../types';
 import { companies, isModernEra, TENDED, useBattleHud, usesFirearms, type BattleState } from './battleSim';
 import { Colours, type Stand } from './Colours';
-import { captain, commanderOf, shut, towardsFoe } from './leadership';
+import { captain, commanderOf, shut, standTo, towardsFoe } from './leadership';
 import { FIELD_METRE } from './scale';
 
 const KEYS: Record<string, [number, number]> = {
@@ -153,16 +153,19 @@ export function Commander({ sim, environment, elevation, color }: { sim: BattleS
         let want: number | null = null, look: number | null = null, top: number = easy;
         if (!still && me) {
             let kx = 0, kz = 0;
-            for (const key of held.current) { kx += KEYS[key][0]; kz += KEYS[key][1]; }
-            if (kx || kz) {
+            if (sim.gunner < 0) for (const key of held.current) { kx += KEYS[key][0]; kz += KEYS[key][1]; }
+            if (sim.gunner >= 0) want = null;
+            else if (kx || kz) {
                 camera.getWorldDirection(ahead);
                 want = Math.atan2(ahead.x * kz - ahead.z * kx, ahead.z * kz + ahead.x * kx);
                 if (sprint.current) top = fast;
                 finishLesson('field');
                 captain.goal = null;
+                captain.bound = -1;
             } else if (captain.goal) {
                 const dx = captain.goal.x - captain.x, dz = captain.goal.z - captain.z, gap = Math.hypot(dx, dz);
-                if (gap < (horse ? 3 : 1.4) || captain.since > 1 && b.stuck > 1.2) { captain.goal = null; b.stuck = 0; }
+                if (gap < (horse ? 3 : 1.4) || captain.since > 1 && b.stuck > 1.2) { captain.goal = null; b.stuck = 0; standTo(true); }
+                else if (captain.bound >= 0 && standTo()) want = null;
                 else { want = Math.atan2(dx, dz); top = Math.min(gap > 24 ? fast : easy, gap * 2.4 + 1); b.stuck = captain.speed < 1 ? b.stuck + dt : 0; }
                 finishLesson('field');
             }

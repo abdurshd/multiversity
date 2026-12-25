@@ -20,6 +20,7 @@ import { walker } from '../walk/walkState';
 import { useSettled } from '../walk/leisure';
 import { useLeisure } from '../walk/pastimes';
 import { captain, layOut } from '../battle/leadership';
+import { overBarrel } from '../battle/Gunner';
 import { FIELD_METRE } from '../battle/scale';
 import { cut, shotOf } from './cut';
 import { TalkCamera, useTalk } from './talk';
@@ -406,6 +407,22 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             return;
         }
         if (controls && field && useBattleHud.getState().ground && simRef.state?.leader) {
+            const laid = overBarrel(simRef.state);
+            if (laid) {
+                // over the barrel of the gun he serves himself; when he steps back the lens returns to his shoulder from here
+                const k = reduced ? 1 : 1 - Math.exp(-dt * (camera.position.distanceTo(laid.position) > 2 ? 4.5 : 13));
+                camera.position.lerp(laid.position, k);
+                controls.target.lerp(laid.target, k);
+                camera.lookAt(controls.target);
+                if (Math.abs(camera.fov - laid.fov) > .05) { camera.fov = THREE.MathUtils.lerp(camera.fov, laid.fov, k); camera.updateProjectionMatrix(); }
+                descent.current.landed = false;
+                descent.current.t = 0;
+                boom.current.free = 1;
+                boom.current.held = false;
+                raise(useBattleHud.getState().event ? .2 : 0, dt);
+                if (!reduced) shake(camera, dt);
+                return;
+            }
             // behind the commander's shoulder, among his men
             const from = descent.current, height = field.elevation?.(captain.x, captain.z) ?? 0, metre = FIELD_METRE * (captain.mounted ? 1.5 : 1);
             const side = shotPosition.current.copy(camera.position).sub(controls.target).setY(0).normalize();
@@ -505,7 +522,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 if (post?.sim !== sim || post.surveys < 2 && sim.time > 1) {
                     // a second look once everything on the field has loaded
                     const map = surveyStreet(scene, [-110, 110, -110, 110], 2, .08);
-                    layOut(sim, surveyStreet(scene, [-110, 110, -110, 110], 0, false, FIELD_METRE));
+                    layOut(sim, surveyStreet(scene, [-110, 110, -110, 110], 0, false, FIELD_METRE), map);
                     post = watch.current = { sim, map, at: -9, surveys: post?.sim === sim ? 2 : 1, from: post?.sim === sim ? post.from : { turn: 0, rise: 0 } };
                 }
                 // a decision steps back to show the field above the text, so its place is chosen anew

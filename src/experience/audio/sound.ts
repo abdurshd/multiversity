@@ -661,6 +661,17 @@ export class SoundEngine {
         this.tone(4020, t + .25, 4.2, .008, 'sine');
     }
 
+    /** The gun he stands at himself goes off: the crack, the blow in the chest, and the echo that comes back from the hills. */
+    cannon(small = false) {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.sfxBus) return;
+        const t = ctx.currentTime, k = small ? .6 : 1;
+        this.burst(t, .05, .3 * k, 'bandpass', 1900, .7);
+        this.boom(.55 * k, small ? 900 : 640);
+        this.tone(46, t + .02, .9 * k, .34 * k, 'sine', 26);
+        for (const [late, level] of [[.55, .1], [1.05, .06], [1.7, .03]]) this.burst(t + late, .7, level * k, 'lowpass', 300, .6, undefined, true);
+    }
+
     /** Far-off guns rumbling now and then over a battlefield. */
     private scheduleDistant() {
         const wait = 5000 + Math.random() * 9000;

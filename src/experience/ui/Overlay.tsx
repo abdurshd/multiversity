@@ -23,7 +23,7 @@ import { useCurrentBeat, useExperience } from '../store';
 import type { BattleEra, OrderSet, TacticalOption } from '../types';
 import { ABILITIES, type AbilityId, applyModifier, triggerAbility, useBattleHud } from '../battle/battleSim';
 import { battleColors, simRef } from '../battle/BattleView';
-import { beckon, changeView } from '../battle/leadership';
+import { beckon, changeView, toTheGun } from '../battle/leadership';
 import { battleDeployment } from '../battle/deployment';
 import { DeploymentMap } from '../battle/DeploymentMap';
 import { RussianEmpireOverlay } from '../russia/RussianEmpireOverlay';
@@ -445,21 +445,25 @@ function Peril({ hurt }: { hurt: number }) {
 /** One button and the V key: down to the men, and back up the hill. */
 function ViewSwitch() {
     const { t } = useTranslation('components-experience');
-    const { ground, tended, follow } = useBattleHud();
+    const { ground, tended, follow, serving, piece } = useBattleHud();
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
             if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
             if (event.code === 'KeyV') changeView();
             if (event.code === 'KeyF') beckon();
+            if (event.code === 'KeyG') toTheGun();
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
     }, []);
     return <>
         {!ground && tended > 0 && <p className="mv-order-feedback" role="status">{t('battle.ground.carried')}</p>}
-        {ground && <Coach topic="field"/>}
+        {ground && <Coach topic={serving ? 'gun' : 'field'}/>}
         <div className="mv-view-switch">
-            {ground && <button type="button" className="mv-interact" aria-keyshortcuts="F" data-next={follow < 0} onClick={beckon}>
+            {ground && piece && <button type="button" className="mv-interact" aria-keyshortcuts="G" onClick={event => { event.currentTarget.blur(); toTheGun(); }}>
+                <kbd>G</kbd>{t(serving ? 'battle.ground.leave' : `battle.ground.${piece}`)}
+            </button>}
+            {ground && !serving && <button type="button" className="mv-interact" aria-keyshortcuts="F" data-next={follow < 0} onClick={beckon}>
                 <kbd>F</kbd>{t(follow < 0 ? 'battle.ground.follow' : 'battle.ground.stay')}
             </button>}
             <button type="button" className="mv-interact" aria-keyshortcuts="V" disabled={!ground && tended > 0} onClick={changeView}>
@@ -473,6 +477,7 @@ function ViewSwitch() {
 function AbilityBar({ era }: { era: string }) {
     const { t } = useTranslation('components-experience');
     const { abilityCooldowns, abilityActive, targeting, aim, order, tactic, ground } = useBattleHud();
+    const serving = useBattleHud(s => s.serving);
 
     const cancel = () => useBattleHud.setState({ targeting: null, aim: null });
     const fire = (id: AbilityId, target?: { x: number; z: number }) => {
@@ -533,7 +538,7 @@ function AbilityBar({ era }: { era: string }) {
                     </p>}
                     {!ground && <Coach topic="orders"/>}
                     <ViewSwitch />
-                    <div className="mv-orders">
+                    {!serving && <div className="mv-orders">
                         {ABILITY_ORDER.map((id) => {
                             const cd = abilityCooldowns[id];
                             const ready = cd <= 0;
@@ -555,7 +560,7 @@ function AbilityBar({ era }: { era: string }) {
                                 </button>
                             );
                         })}
-                    </div>
+                    </div>}
                 </>
             )}
         </div>
