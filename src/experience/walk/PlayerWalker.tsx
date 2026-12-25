@@ -2,24 +2,26 @@
    or steer with W A S D / arrow keys. Opens a hotspot on arrival. */
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
+import { useTranslation } from 'react-i18next';
 import * as THREE from 'three';
 import { useExperience } from '../store';
 import { sound } from '../audio/sound';
 import { groundUnder } from './ground';
 import { finishLesson } from '../tutorial';
 import { openUp, surveyStreet, walled } from './clearance';
-import { walkAround, walkRoute } from './route';
+import { roundCorner, walkAround, walkRoute } from './route';
 import { closeness, figureScale, streets } from './streets';
 import { actKey, actNear, beginWork, emptyHands, openActs, outcome, stopWork, useDeeds, work } from './deeds';
 import { DeedPlaces, Thing } from './DeedScene';
 import { Errands } from './Errands';
+import { greetersOf } from './greeters';
 import { Murmurs } from './Murmurs';
 import { StreetLife } from './StreetLife';
 import { groundAt, surveyGround, type Footing } from './footing';
 import { forgetAll, leave, pause, settle, stand, take, useSettled } from './leisure';
 import { MarkPilot } from './MarkPilot';
 import { cartAt, pastimeNear, struck, useLeisure } from './pastimes';
-import { Pastimes } from './Pastimes';
+import { Pastimes } from './PastimeScene';
 import { Traces, type Tread } from './Traces';
 import { THINGS } from './things';
 import type { Grip } from '../people/arms';
@@ -76,6 +78,8 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
     const seated = useSettled(s => s.down) && busyWith === 'bench';
     const grip = useRef<Grip>({ weight: 0, half: .2, up: -.2, ahead: .4 });
     const scratch = useMemo(() => ({ matrix: new THREE.Matrix4(), forward: new THREE.Vector3(), step: new THREE.Vector3() }), []);
+    const { t: words } = useTranslation('components-experience');
+    const murmurs = useMemo(() => beat.murmurs ?? greetersOf(beat.environment, zone.start[1], words), [beat.murmurs, beat.environment, zone, words]);
     const placement = useMemo(() => ({ id: def.id, position: zone.start, facing: zone.facing ?? 0 }), [def.id, zone]);
 
     useEffect(() => {
@@ -178,7 +182,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 if (planned.current !== goal) {
                     planned.current = goal;
                     const here: FieldPoint = [position.x, position.z], there: FieldPoint = [goal.x, goal.z];
-                    const reach = walker.goalHotspot ? (zone.reach ?? REACH - .4) : walker.goalAct ? Math.max(1.3, metre * .95) : .4;
+                    const reach = walker.goalHotspot ? (zone.reach ?? REACH - .4) : walker.goalAct ? Math.max(1.3, metre * .95) : walker.goalRest ? Math.max(1.2, metre * .9) : .4;
                     const around = plan && walkAround(zone, here, there, reach, (x, z) => walled(plan, x, z));
                     if (plan && !around && import.meta.env.DEV) console.warn('No free way in', beat.id, 'to', walker.goalHotspot ?? walker.goalAct ?? there);
                     route.current = around ?? walkRoute(zone, here, there, reach);
@@ -286,6 +290,11 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 if (!walled(plan, position.x, fromZ)) position.z = fromZ;
                 else if (!walled(plan, fromX, position.z)) position.x = fromX;
                 else position.set(fromX, position.y, fromZ);
+                // head-on against a table or a post: he steps round the nearer corner
+                if (Math.hypot(position.x - fromX, position.z - fromZ) < stride * .35) {
+                    const side = roundCorner((x, z) => walled(plan, x, z), fromX, fromZ, step.x, step.z, metre);
+                    if (side) position.set(fromX - step.z * side * stride * .8, position.y, fromZ + step.x * side * stride * .8);
+                }
             }
             // round carts and cars, always by the same side so that nobody gets caught between two wheels
             if (stuck.current < 1.6) for (const { x, z, r, cart } of walker.movers) {
@@ -426,7 +435,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
             <HeroCharacter def={def} model={def.id === 'witness' && beat.environment !== 'samarkand-day' ? streets[beat.environment]?.model ?? `witness-${beat.environment}` : def.id} placement={placement} scale={figureScale(def.id, beat.environment)} motion={motion} rootRef={root} nameplate={false} clip={seated ? 'sit' : undefined} grip={grip} load={carrying && <Thing id={carrying} held />} />
             {beat.deeds && <DeedPlaces deeds={beat.deeds} metre={metre} floor={zone.start[1]} />}
             {beat.deeds && <Errands deeds={beat.deeds} metre={metre} floor={zone.start[1]} />}
-            {beat.murmurs && <Murmurs murmurs={beat.murmurs} metre={metre} />}
+            {murmurs.length > 0 && <Murmurs murmurs={murmurs} metre={metre} />}
             <StreetLife place={beat.environment} metre={metre} floor={zone.start[1]} />
             <Pastimes place={beat.environment} metre={metre} floor={zone.start[1]} />
             <Traces place={beat.environment} metre={metre} tread={tread} />

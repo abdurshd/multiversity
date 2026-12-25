@@ -304,5 +304,84 @@
     "clinic": "Ward monitor",
     "network": "Console",
     "water": "Water records"
+  },
+  "words": {
+    "senate-1825": {
+      "onlooker": "They have stood there since morning, and nobody has given them an order yet.",
+      "mother": "My son is in the third rank. He went out without his gloves."
+    },
+    "senate-1825-dusk": {
+      "onlooker": "They have brought up cannon. Go home while there is still light.",
+      "mother": "I brought him bread. They will not let me through to the ranks."
+    },
+    "samarkand-day": {
+      "paper": "Samarkand paper, polished until the pen glides. Feel it, that costs nothing.",
+      "melons": "Autumn melons, kept hanging in the dark. They only grow sweeter."
+    },
+    "munich-1923": {
+      "wages": "I carried my wages home in a laundry basket. By evening they buy half as much.",
+      "shutters": "When they march, I put up the shutters. It is cheaper than new glass.",
+      "shop": "Closed! And yesterday's prices no longer count."
+    },
+    "berlin-1948": {
+      "counting": "One lands every few minutes, day and night. I only wake up when it goes quiet.",
+      "coal": "That one is carrying coal. You can tell by the faces of the men who unload it."
+    },
+    "reykjavik-1986": {
+      "photograph": "Two days in the rain for one photograph of a door.",
+      "ghost": "The house is haunted, they say. A British ambassador had it sold because of that."
+    },
+    "seoul-1983": {
+      "nights": "I have slept here for nine nights. Perhaps somebody will read my sheet today.",
+      "scar": "Do you know anyone called Park, from Hamhung? He would have a scar on his chin."
+    },
+    "covid-city": {
+      "neighbour": "My neighbour coughs all night. I knock on the wall, and he knocks back.",
+      "shopping": "One metre, please. I am shopping for my mother, she is eighty-one.",
+      "flat": "Leave it on the step, please. Thank you. Are you keeping well?"
+    },
+    "ai-campus": {
+      "cleaner": "I clean that building at night. The lights in it never go out.",
+      "father": "My daughter asks whether it dreams. I told her to ask it herself."
+    },
+    "ai-city": {
+      "bus": "My bus drives itself now. I still say good morning to it.",
+      "painter": "I painted shop signs for twenty years. Now I teach people to do it for pleasure."
+    },
+    "earth-2100": {
+      "street": "My grandmother's street is under that water. On Sundays we sail over it.",
+      "shade": "Take some shade while you can. It will be hotter by noon."
+    },
+    "mars-2150": {
+      "dust": "Forty days without a dust storm. Do not say it aloud.",
+      "born": "I was born here. Earth is the blue star my mother looks for."
+    },
+    "western-front": {
+      "larks": "When the guns stop, you can hear larks. That is the worst of it.",
+      "jam": "Turnip bread, turnip soup, turnip jam. I dream of a potato."
+    },
+    "southwick-1944": {
+      "wind": "They keep asking about the wind. Anyone with a hat could tell them.",
+      "letters": "No letters out for two weeks. My wife must think I have forgotten her."
+    },
+    "midway-1942": {
+      "count": "I count them when they go up. Then I count them when they come back.",
+      "propellers": "Mind the propellers. Once they turn, you cannot see them."
+    },
+    "philadelphia": {
+      "house": "Is there news from New York? They say the whole British fleet is there."
+    },
+    "paris-1789": {
+      "shop": "No bread left! Come back before sunrise, like everyone else."
+    },
+    "springfield": {
+      "office": "One moment! The wire has not stopped clicking since morning."
+    },
+    "petrograd-1917": {
+      "bakery": "There is no flour. Knock again tomorrow, before five."
+    },
+    "london-1940": {
+      "house": "Mind the blackout curtain, love. Not a chink of light, the warden says."
+    }
   }
 }

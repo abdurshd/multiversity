@@ -3,13 +3,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import { useTranslation } from 'react-i18next';
-import { BoxGeometry, SphereGeometry, TorusGeometry, type BufferGeometry, type Group, type Mesh } from 'three';
+import { BoxGeometry, Raycaster, SphereGeometry, TorusGeometry, Vector3, type BufferGeometry, type Group, type Mesh, type Object3D } from 'three';
 import { join, piece, pipe, type Triple } from '../battle/machines';
 import type { EnvironmentId } from '../types';
 import { Fire } from '../world/Flames';
 import { Model } from '../world/Model';
 import { useSettled } from './leisure';
-import { cartAt, pastimesOf, struck, useLeisure, type Pastime } from './pastimes';
+import { solid } from './clearance';
+import { cartAt, pastimesOf, struck, useLeisure, wallAt, type Pastime } from './pastimes';
 import { walker, type Mover } from './walkState';
 
 const box = (x: number, y: number, z: number) => new BoxGeometry(x, y, z);
@@ -140,18 +141,34 @@ function Pump({ pastime, metre, floor, old }: { pastime: Pastime; old: boolean }
     </group>;
 }
 
+/** The wall behind a bell, looked for from the street: how far out it stands is up to each house. */
+function wallBehind({ at, facing }: Pastime, scene: Object3D, metre: number, floor: number) {
+    const sx = Math.sin(facing), sz = Math.cos(facing), out = metre * 1.6, ray = new Raycaster(new Vector3(at[0] + sx * out, floor + metre * 2.1, at[1] + sz * out), new Vector3(-sx, 0, -sz), 0, metre * 4.2);
+    const walls: Object3D[] = [];
+    scene.traverseVisible(node => { if (solid(node)) walls.push(node); });
+    const hit = ray.intersectObjects(walls, false)[0];
+    return hit ? { x: hit.point.x, z: hit.point.z, facing, roll: 0 } : null;
+}
+
 /** Rung, and somebody inside answers through the door. */
 function Door({ pastime, place, metre, floor }: { pastime: Pastime; place: EnvironmentId } & Scene) {
     const { t } = useTranslation('components-experience');
-    const bell = useRef<Group>(null);
+    const root = useRef<Group>(null), bell = useRef<Group>(null), sought = useRef(false);
     const [heard, setHeard] = useState(false);
-    useFrame(({ clock }) => {
+    useEffect(() => () => void wallAt.delete(pastime.id), [pastime]);
+    useFrame(({ clock, scene }) => {
+        // once the street stands, which is when its plan has been drawn
+        if (!sought.current && walker.plan) {
+            sought.current = true;
+            const wall = wallBehind(pastime, scene, metre, floor);
+            if (wall) { wallAt.set(pastime.id, wall); root.current?.position.set(wall.x, floor, wall.z); }
+        }
         const since = clock.elapsedTime - (struck.get(pastime.id) ?? -99);
         if (bell.current) bell.current.rotation.x = since < 4 ? Math.sin(since * 13) * .62 * Math.exp(-since * 1.1) : 0;
         const now = since > 1.3 && since < 5.6;
         if (now !== heard) setHeard(now);
     });
-    return <group position={[pastime.at[0], floor, pastime.at[1]]} rotation-y={pastime.facing} scale={metre}>
+    return <group ref={root} position={[pastime.at[0], floor, pastime.at[1]]} rotation-y={pastime.facing} scale={metre}>
         <group position={[0, 2.2, 0]}>
             <Model build={buildArm} {...iron} />
             <group ref={bell} position={[0, .06, .34]}><Model build={buildBell} {...iron} /></group>

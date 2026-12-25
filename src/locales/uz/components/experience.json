@@ -304,5 +304,84 @@
     "clinic": "Palata monitori",
     "network": "Boshqaruv pulti",
     "water": "Suv hisobi"
+  },
+  "words": {
+    "senate-1825": {
+      "onlooker": "Ertalabdan beri turishibdi, hali hech kim buyruq bergani yoʻq.",
+      "mother": "Oʻgʻlim uchinchi qatorda. Qoʻlqopsiz chiqib ketgan."
+    },
+    "senate-1825-dusk": {
+      "onlooker": "Toʻp keltirishdi. Yorugʻ borida uyingizga qayting.",
+      "mother": "Unga non olib kelgandim. Qatorlarga yaqin yoʻlatishmayapti."
+    },
+    "samarkand-day": {
+      "paper": "Samarqand qogʻozi, qalam sirpanib yuradi. Ushlab koʻring, ushlagan bilan pul ketmaydi.",
+      "melons": "Kuzgi qovun, qorongʻida osib saqlangan. Turgan sari shirin boʻladi."
+    },
+    "munich-1923": {
+      "wages": "Maoshimni kir savatida koʻtarib keldim. Kechgacha qadri yarmiga tushadi.",
+      "shutters": "Ular yurish qilsa, darchalarni yopaman. Yangi oyna qoʻygandan arzon.",
+      "shop": "Yopiq! Kechagi narxlar ham endi oʻtmaydi."
+    },
+    "berlin-1948": {
+      "counting": "Kechayu kunduz har necha daqiqada bittasi qoʻnadi. Faqat jimlik choʻkkanda uygʻonib ketaman.",
+      "coal": "Manavisi koʻmir olib keldi. Yuk tushirayotganlarning yuzidan bilsa boʻladi."
+    },
+    "reykjavik-1986": {
+      "photograph": "Bitta eshik surati uchun ikki kundan beri yomgʻirda turibman.",
+      "ghost": "Bu uyda arvoh bor deyishadi. Angliya elchisi shuning uchun uyni sottirib yuborgan ekan."
+    },
+    "seoul-1983": {
+      "nights": "Toʻqqiz kechadan beri shu yerda tunayman. Balki bugun birov qogʻozimni oʻqir.",
+      "scar": "Hamxinlik Pak degan odamni tanimaysizmi? Iyagida chandigʻi boʻlishi kerak."
+    },
+    "covid-city": {
+      "neighbour": "Qoʻshnim tuni bilan yoʻtaladi. Devorni taqillatsam, u ham taqillatib javob beradi.",
+      "shopping": "Iltimos, bir metr uzoqroq turing. Onamga bozorlik qilyapman, u sakson bir yoshda.",
+      "flat": "Iltimos, ostonaga qoʻyib keting. Rahmat. Oʻzingiz yaxshimisiz?"
+    },
+    "ai-campus": {
+      "cleaner": "Kechalari oʻsha binoni tozalayman. Chiroqlari hech oʻchmaydi.",
+      "father": "Qizim, u tush koʻradimi, deb soʻraydi. Oʻzidan soʻra, dedim."
+    },
+    "ai-city": {
+      "bus": "Avtobusim endi oʻzi yuradi. Men esa hali ham unga salom beraman.",
+      "painter": "Yigirma yil doʻkonlarga peshlavha yozdim. Endi odamlarga koʻngil uchun chizishni oʻrgataman."
+    },
+    "earth-2100": {
+      "street": "Buvimning koʻchasi oʻsha suv ostida. Yakshanba kunlari ustidan qayiqda oʻtamiz.",
+      "shade": "Soyada biroz turib oling. Tushga borib yanada qiziydi."
+    },
+    "mars-2150": {
+      "dust": "Qirq kundan beri chang boʻroni yoʻq. Faqat ovoz chiqarib aytmang.",
+      "born": "Men shu yerda tugʻilganman. Yer — onam koʻzi bilan izlaydigan moviy yulduz."
+    },
+    "western-front": {
+      "larks": "Toʻplar tinsa, toʻrgʻaylar ovozi eshitiladi. Eng yomoni oʻsha.",
+      "jam": "Sholgʻom non, sholgʻom shoʻrva, sholgʻom murabbo. Tushimga kartoshka kiradi."
+    },
+    "southwick-1944": {
+      "wind": "Hadeb shamolni soʻrashadi. Boshida shlyapasi bor odam ham aytib beradi.",
+      "letters": "Ikki haftadan beri xat joʻnatishmaydi. Xotinim uni unutib qoʻydim deb oʻylayotgandir."
+    },
+    "midway-1942": {
+      "count": "Uchib ketganida sanayman. Qaytib kelganida yana sanayman.",
+      "propellers": "Parraklardan ehtiyot boʻling. Aylanganidan keyin koʻzga koʻrinmaydi."
+    },
+    "philadelphia": {
+      "house": "Nyu-Yorkdan xabar bormi? Butun ingliz floti oʻsha yerda emish."
+    },
+    "paris-1789": {
+      "shop": "Non qolmadi! Hamma qatori tong otmasdan keling."
+    },
+    "springfield": {
+      "office": "Bir daqiqa! Telegraf ertalabdan beri tinmay chiqillayapti."
+    },
+    "petrograd-1917": {
+      "bakery": "Un yoʻq. Ertaga soat beshgacha yana keling."
+    },
+    "london-1940": {
+      "house": "Qora pardani ehtiyot qiling, jonim. Bir tirqish ham yorugʻ chiqmasin, deyapti navbatchi."
+    }
   }
 }

@@ -39,7 +39,7 @@
       }
     },
     "explore-paris": {
-      "prompt": "Parijni kashf eting: atrofga qarash uchun suring va yonib turgan belgilarni bosing. Olomon Bastiliya oldida toʻplanmoqda.",
+      "prompt": "Parijning och-nahor koʻchalarini aylaning. Olomon Bastiliya oldida toʻplanmoqda.",
       "deeds": {
         "keg": {
           "verb": "Poroxni olish",

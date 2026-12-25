@@ -229,7 +229,7 @@ export const usIndependenceScript: ExperienceScript = {
             kind: 'explore',
             id: 'explore-philadelphia',
             environment: 'philadelphia',
-            prompt: 'Drag to look around. Choose a landmark to explore it, or enter the State House to join Congress.',
+            prompt: 'Hear what the town is saying, then enter the State House and join Congress.',
             camera: { position: [14, 24, 67], target: [0, 10, -15] },
             deeds: [
                 {

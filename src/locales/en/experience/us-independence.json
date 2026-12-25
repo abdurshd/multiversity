@@ -39,7 +39,7 @@
       }
     },
     "explore-philadelphia": {
-      "prompt": "Drag to look around. Choose a landmark to explore it, or enter the State House to join Congress.",
+      "prompt": "Hear what the town is saying, then enter the State House and join Congress.",
       "deeds": {
         "ring": {
           "verb": "Ring the bell",
