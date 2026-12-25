@@ -1,4 +1,5 @@
 import { InstancedMesh, Matrix4, Mesh, Vector3, type Material, type Object3D } from 'three';
+import type { Mover } from './walkState';
 
 /* A coarse plan of everything solid around a street: for each square of ground, from what height to what height it is
    filled. Made once when the walk begins, so that keeping the camera out of the walls costs nothing while walking. */
@@ -106,6 +107,22 @@ export function clearWay(plan: Clearance, from: Vector3, to: Vector3) {
         if (y > plan.low[k] && y < plan.high[k]) return Math.max(0, t - 1.6 / length);
     }
     return 1;
+}
+
+/** The same for carts and cars that come between: the lens goes to the near side of them. */
+export function clearTraffic(movers: readonly Mover[], from: Vector3, to: Vector3, wide: number) {
+    const dx = to.x - from.x, dz = to.z - from.z, flat = dx * dx + dz * dz;
+    let free = 1;
+    if (flat > 1e-6) for (const { x, z, r, top } of movers) {
+        if (top === undefined) continue;
+        const ox = from.x - x, oz = from.z - z, room = r + wide, inside = ox * ox + oz * oz - room * room;
+        const half = ox * dx + oz * dz, root = half * half - flat * inside;
+        // it starts inside, goes the other way or passes by
+        if (inside <= 0 || half >= 0 || root <= 0) continue;
+        const t = (-half - Math.sqrt(root)) / flat;
+        if (t < free && from.y + (to.y - from.y) * t < top) free = t;
+    }
+    return free;
 }
 
 export function walled(plan: Clearance, x: number, z: number) {

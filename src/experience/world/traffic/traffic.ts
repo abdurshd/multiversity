@@ -20,6 +20,8 @@ interface Rig {
     /** Sideways from the lane, in metres, and where it wants to be. */
     off: number; aim: number;
     waited: number; stuck: number; free: number; called: number; rest: number; rested: boolean;
+    /** How high it reaches in the scene. */
+    top: number;
     body: number; wheels: { copy: number; at: Vector3; radius: number; flat: boolean; spin: number }[];
     first: number; movers: Mover[];
     x: number; z: number; facing: number;
@@ -37,13 +39,14 @@ export function traffic(lanes: readonly Lane[], set: Setting): Troupe {
             const craft: Craft = FLEET[id], n = seen++, long = way.loop ? way.long : way.long + (craft.front + craft.back) * metre;
             const rig: Rig = {
                 craft, way, haste: (lane.haste ?? 1) * (.94 + (n * 7 % 5) * .03), halt: lane.halt, s: ((lane.from ?? .3) - i / lane.craft.length) * long, v: craft.pace, turned: n, dir: 1, shuttle: !!lane.shuttle, off: 0, aim: 0, waited: 0, stuck: 0, free: 0, called: -9, rest: 0, rested: false,
-                body: craft.body ? stock.add(craft.body) : -1, wheels: [], first: members.length, movers: [], x: 0, z: 0, facing: 0,
+                top: floor, body: craft.body ? stock.add(craft.body) : -1, wheels: [], first: members.length, movers: [], x: 0, z: 0, facing: 0,
             };
             if (rig.s < -craft.front * metre) rig.s += long;
+            if (rig.body >= 0) rig.top = floor + stock.top(rig.body) * metre;
             for (const w of craft.wheels ?? []) for (const at of w.at) rig.wheels.push({ copy: stock.add(w.build), at: new Vector3(...at), radius: w.radius, flat: !!w.flat, spin: n * 1.3 });
             for (const t of craft.team ?? []) members.push({ kind: t.kind, position: [0, floor, 0], clip: 'walk', size: t.size, phase: n * 1.7 + t.at[0] });
             for (const c of craft.crew ?? []) members.push({ kind: c.kinds[n % c.kinds.length], position: [0, floor, 0], clip: c.clip, phase: n * 2.3, tint: c.tint?.[n % c.tint.length] });
-            if (!craft.high) for (let k = 0; k < Math.max(1, Math.round((craft.front + craft.back) / (craft.half * 1.7))); k++) rig.movers.push({ x: 1e6, z: 1e6, r: (craft.half + .12) * metre });
+            if (!craft.high) for (let k = 0; k < Math.max(1, Math.round((craft.front + craft.back) / (craft.half * 1.7))); k++) rig.movers.push({ x: 1e6, z: 1e6, r: (craft.half + .12) * metre, top: rig.top });
             rigs.push(rig);
         });
     }
@@ -57,12 +60,13 @@ export function traffic(lanes: readonly Lane[], set: Setting): Troupe {
         if (r.off) { const c = Math.cos(r.facing), s = Math.sin(r.facing); out.x += c * r.off * metre; out.z -= s * r.off * metre; }
         return out;
     };
-    /** Metres of open road before the front, and whether it is the player who stands there. */
+    /** Metres of open road before the front, and whether it is the player who stands there. What is higher than the lens waits for the lens as well. */
     const look = (r: Rig, reach: number) => {
-        const wide = (r.craft.half + .5) * metre;
+        const wide = (r.craft.half + .5) * metre, { lens } = walker, over = walker.active && r.top > lens.y - metre * .3;
         for (let d = r.craft.front + .2; d < r.craft.front + reach; d += .7) {
             ahead(r, d * r.dir, q);
             if (walker.active && Math.hypot(walker.position.x - q.x, walker.position.z - q.z) < wide + metre * .15) return { room: d - r.craft.front, player: true };
+            if (over && Math.hypot(lens.x - q.x, lens.z - q.z) < wide + metre * .3) return { room: d - r.craft.front, player: false };
             if (r.free > 0) continue;
             for (const o of rigs) {
                 if (o === r || o.craft.high) continue;

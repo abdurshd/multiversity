@@ -56,6 +56,7 @@ function Living({ plan, place, metre, floor }: { plan: Plan; place: EnvironmentI
     const foot = useRef({ x: 0, z: 0 });
     useFrame(({ camera, size: view }, delta) => {
         const dt = Math.min(delta, .1), lens = camera as PerspectiveCamera;
+        walker.lens.copy(camera.position);
         stage.puffs.run(dt, view.height / (2 * Math.tan((lens.fov ?? 50) * Math.PI / 360)));
         // water that somebody steps into
         const { x, z } = walker.position;

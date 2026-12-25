@@ -108,7 +108,7 @@ export const PLACES: Partial<Record<EnvironmentId, Plan>> = {
     // ── 1917 ──
     'petrograd-1917': {
         lanes: [
-            { path: [[0, 140], [0, 60], [0, -33]], shuttle: true, craft: ['tram'], from: .72 },
+            { path: [[0, 140], [0, 60], [0, -33]], shuttle: true, craft: ['tram'], from: .88 },
             { path: [[-90, -54], [-34, -53.4], [-16, -49], [-7, -40], [-6.2, -20], [-6, 26], [-6.4, 60], [-7, 140]], craft: ['wagon-cap', 'barrow-cap', 'sledge'], from: .5 },
         ],
         acts: [

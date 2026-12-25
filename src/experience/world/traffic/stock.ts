@@ -20,6 +20,13 @@ export class Stock {
         return this.asked.push(shape) - 1;
     }
 
+    /** How high a copy reaches, in metres. Ask before `seal`. */
+    top(copy: number) {
+        const shape = this.shapes[this.asked[copy]];
+        shape.computeBoundingBox();
+        return shape.boundingBox?.max.y ?? 0;
+    }
+
     /** Call once, when everything has been asked for. */
     seal() {
         if (!this.asked.length) return null;

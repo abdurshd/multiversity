@@ -23,9 +23,12 @@ export const walker = {
     plan: null as Clearance | null,
     /** Carts, cars and animals on the move, as circles. Whoever drives them keeps these up to date. */
     movers: [] as Mover[],
+    /** Where the lens is. High vehicles keep clear of it as they do of the player. */
+    lens: new THREE.Vector3(),
 };
 
-export interface Mover { x: number; z: number; r: number }
+/** `top` is how high it reaches in the scene, for whatever can stand between the lens and the player. */
+export interface Mover { x: number; z: number; r: number; top?: number }
 
 interface WalkHud {
     /** Wayfinding commands need a mounted walker to receive the destination. */

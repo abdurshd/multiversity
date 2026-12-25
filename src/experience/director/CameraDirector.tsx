@@ -15,7 +15,7 @@ import { cutIn, overture, touched, triumph } from './fieldMoves';
 import { battleDeployment } from '../battle/deployment';
 import { walkShot } from './walkShot';
 import { shake } from './shake';
-import { clearLens, clearWay, surveyStreet, type Clearance } from '../walk/clearance';
+import { clearLens, clearTraffic, clearWay, surveyStreet, type Clearance } from '../walk/clearance';
 import { walker } from '../walk/walkState';
 import { captain, layOut } from '../battle/leadership';
 import { FIELD_METRE } from '../battle/scale';
@@ -654,7 +654,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             controls.update();
             // stay on this side of the walls: the lens comes closer, and goes back out when the way is free
             if (!interior) {
-                const free = walker.plan ? Math.max(.2, clearLens(walker.plan, controls.target, camera.position, walker.metre * .42)) : 1;
+                const free = Math.max(.2, Math.min(walker.plan ? clearLens(walker.plan, controls.target, camera.position, wide) : 1, clearTraffic(walker.movers, controls.target, camera.position, wide * .6)));
                 boom.current.free += (free - boom.current.free) * (1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
                 if (boom.current.free < .995) {
                     boom.current.full.copy(camera.position);
