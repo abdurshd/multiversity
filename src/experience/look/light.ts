@@ -117,7 +117,7 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     'seoul-1983': { top: '#4f8cc4', horizon: '#dcdccf', sun: '#fff0cf', at: [-62, 74, 44], cover: .36, clouds: 'mackerel', key: 1.08, film: 'eighties' },
     'kaesong-1950': { top: '#3a80c4', horizon: '#e2e2cc', cover: .34, clouds: 'towers', key: 1.12, air: .84, film: 'kodak' },
     'hungnam-1950': { cover: .84, clouds: 'bank', haze: .0024, film: 'frost' },
-    'yeongdo-1951': { cover: .36, clouds: 'mackerel', key: 1.05, haze: .0013, film: 'kodak' },
+    'yeongdo-1951': { cover: .36, clouds: 'mackerel', key: 1.05, haze: .0009, film: 'kodak' },
     'moscow-1950': { film: 'office' }, 'washington-1950': { film: 'office' },
     // ── The Cold War
     'berlin-1948': { top: '#66839c', horizon: '#c9cbc2', cover: .62, clouds: 'towers', key: 1.1, haze: .0015, film: 'grey' },

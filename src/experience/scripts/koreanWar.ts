@@ -1069,7 +1069,7 @@ export const koreanWarScript: ExperienceScript = {
             title: 'How many?',
             prompt: 'You are Captain Leonard LaRue. There is no doctor on board, no heating in the holds and hardly any food. The harbour is mined, and one spark is enough for the fuel.',
             cast: [{ id: 'larue', position: [35, 8.1, -12], facing: -0.7, pose: 'think' }],
-            camera: { position: [18, 17.6, 14], target: [38, 14.6, -22] },
+            camera: { position: [16, 16.6, 3], target: [38, 14.4, -24] },
             options: [
                 {
                     id: 'take-everybody', historical: true,
@@ -1096,8 +1096,8 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'hungnam-1950',
             next: 'nuke-choice',
             shots: [
-                { path: [[352, 60, 20], [366, 54, 4]], lookPath: [[388, 36, -60], [388, 36, -84]], duration: 11, fov: 50 },
-                { path: [[405, 46, 28], [398, 44, 40]], lookPath: [[250, 30, -30], [200, 30, -60]], duration: 11, fov: 48 },
+                { path: [[322, 74, 64], [312, 64, 44]], lookPath: [[256, 32, -50], [256, 32, -70]], duration: 11, fov: 50 },
+                { path: [[290, 46, 14], [282, 44, 2]], lookPath: [[120, 32, -50], [70, 32, -70]], duration: 11, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'It takes all night and half the morning. When the hatches close, there are fourteen thousand people on a ship built for twelve passengers. They stand shoulder to shoulder in the dark, on five decks.', hold: 4.8 },

@@ -98,7 +98,7 @@ const BANKS: Placement[] = FIELDS.flatMap(([x, z, w, d, y], i) => { const c = i 
 /** Low stone walls before the houses, the ditch stones, the wire that runs off along the line, and the planks over the ditch. */
 const YARD: Placement[] = (() => {
     const out: Placement[] = [];
-    for (const [x, z, long] of [[-8.6, 17, 10], [-8.7, 28.5, 7], [8.5, 24, 8], [8.7, -22, 9], [-8.4, -27, 11], [8.6, 11.4, 5]]) for (let i = 0; i < long * 2.2; i++) for (let r = 0; r < 3; r++) out.push(b(x + Math.sin(i * 5 + r) * .06, .16 + r * .26, z - long / 2 + i * .455 + r % 2 * .2, .5 - r * .05, .28, .44, ['#9a9280', '#8b8372', '#a89f8c', '#7f7869'][(i * 3 + r) % 4], [0, Math.sin(i * 7 + r) * .2, 0]));
+    for (const [x, z, long] of [[-8.6, 17, 10], [-8.7, 28.5, 7], [8.5, 24, 8], [8.7, -22, 9], [-8.4, -27, 11], [8.6, 11.4, 5]]) for (let i = 0; i < long * 3.6; i++) for (let r = 0; r < 4; r++) { const k = Math.sin(i * 12.9 + r * 7.7) * .5 + .5; out.push(b(x + Math.sin(i * 5 + r) * .07, .1 + r * .19 + k * .03, z - long / 2 + i * .278 + r % 2 * .13, .4 - r * .05 + k * .08, .17 + k * .07, .23 + k * .1, ['#9a9280', '#867e6d', '#a39a87', '#7a7364', '#8f8a7c'][(i * 3 + r * 2) % 5], [(k - .5) * .4, k * .9, (.5 - k) * .3])); }
     return out;
 })();
 const WIRE: Placement[] = Array.from({ length: 34 }, (_, i) => { const x = (i < 17 ? -4.8 - i * 2.6 : 5.2 + (i - 17) * 2.6); return [b(x, .62, 0, .1, 1.24, .1, '#5f4c38'), b(x + (i < 17 ? -1.3 : 1.3), 1.02, 0, 2.6, .018, .018, '#6a6d6c'), b(x + (i < 17 ? -1.3 : 1.3), .62, 0, 2.6, .018, .018, '#6a6d6c'), b(x + (i < 17 ? -1.3 : 1.3), .3, 0, 2.6, .018, .018, '#6a6d6c')]; }).flat();
@@ -177,9 +177,9 @@ export function Kaesong() {
                 <Model build={greenCart} position={[2.4, 0, -11]} rotation={[0, .3, 0]} roughness={.8} metalness={.05} grain="none" /></>}
             <Crowd key={open ? 'open' : last ? 'last' : 'first'} members={people} />
         </group>
-        <Sign text={open ? '개성 → 서울 60km' : '38선'} at={[4.55 * M, 2.25 * M, 1.3 * M]} width={(open ? 2.4 : 1.7) * M} height={.72 * M} color="#22262a" background="#ece5d2" lit={false} font={KOREAN} />
-        {!open && <Sign text="38TH PARALLEL" at={[4.55 * M, 1.66 * M, 1.3 * M]} width={1.7 * M} height={.3 * M} color="#22262a" background="#ece5d2" lit={false} />}
-        <group scale={M}><Model build={buildSignPost} position={[4.55, 0, 1.24]} roughness={.85} metalness={0} grain="none" /></group>
+        <Sign text={open ? '개성 → 서울 60km' : '38선'} at={[(open ? -5.7 : 5.5) * M, 2.25 * M, (open ? 11.06 : 5.36) * M]} width={(open ? 2.4 : 1.7) * M} height={.72 * M} color="#22262a" background="#ece5d2" lit={false} font={KOREAN} />
+        {!open && <Sign text="38TH PARALLEL" at={[5.5 * M, 1.66 * M, 5.36 * M]} width={1.7 * M} height={.3 * M} color="#22262a" background="#ece5d2" lit={false} />}
+        <group scale={M}><Model build={buildSignPost} position={[open ? -5.7 : 5.5, 0, open ? 11 : 5.3]} roughness={.85} metalness={0} grain="none" /></group>
     </group>;
 }
 const JARS: Spot[] = [{ at: [-9.6, 0, 11.8], turn: HALF }, { at: [10, 0, -12.4], turn: -HALF }];

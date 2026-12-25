@@ -31,6 +31,8 @@ import { MountainChain } from './scenery';
 const M = 4.5, HALF = Math.PI / 2, EDGE = 12;
 /** Height of the quay over the water, in metres. */
 export const QUAY = 1.8;
+/** Bundles of every colour, tinted one by one. */
+const plain = () => buildBundle('#efe9de', '#ffffff', '#c4bdb0'), red = () => buildBundle();
 const BRICK: Courses = { mortar: '#8b8478', course: .09, long: 3, flemish: false, vary: .5, joint: .012 };
 
 const freighter = () => buildFreighter(false);
@@ -120,10 +122,10 @@ const SOLDIERS: Member[] = [
 const climb = (live: Live[], time: number) => live.forEach((l, i) => { const k = ((time * .055 + i / 6) % 1) * 5.9; l.x = 10.75 + k * .62; l.y = QUAY + .12 + k * .74; l.z = -5 - k * 1.55; });
 
 const CLIMBERS: Member[] = Array.from({ length: 6 }, (_, i) => ({ kind: KINDS[(i * 3) % 8], position: [10.95 + i * .55, QUAY + .5 + i * .66, -5.8 - i * 1.34], facing: Math.PI - .38, clip: 'trudge', phase: i * .7, tint: COATS()[i % 6], size: KINDS[(i * 3) % 8] === 'korea-boy' ? .74 : 1 }));
-const LOADS: Spot[] = [...QUEUE.filter((_, i) => i % 4 === 0).map(({ position: [x, y, z] }, i) => ({ at: [x + .55, y, z + .3] as Vec3, turn: i, size: 1 + i % 3 * .3, tint: ['#ffffff', '#c9d6d0', '#e8d9a8', '#a9b5c6'][i % 4] })), ...SEATED.map(({ position: [x, y, z] }, i) => ({ at: [x - .6, y, z + .5] as Vec3, turn: i * 2, size: 1.3, tint: ['#e8d9a8', '#ffffff', '#a9b5c6'][i % 3] }))];
+const LOADS: Spot[] = [...QUEUE.filter((_, i) => i % 4 === 0).map(({ position: [x, y, z] }, i) => ({ at: [x + .55, y, z + .3] as Vec3, turn: i, size: 1 + i % 3 * .3, tint: ['#a8553f', '#8c9a94', '#c9b98a', '#6c7a92'][i % 4] })), ...SEATED.map(({ position: [x, y, z] }, i) => ({ at: [x - .6, y, z + .5] as Vec3, turn: i * 2, size: 1.3, tint: ['#c9b98a', '#7a5a6a', '#6c7a92'][i % 3] }))];
 
 /** On deck there is not room to sit down: only heads and shawls from the hatch to the bow. */
-const DECK: Member[] = (() => { const r = mulberry32(14000), out: Member[] = []; for (let i = 0; i < 230; i++) { const z = 8 + r() * 52, wide = 8.6 - Math.max(0, z - 44) * .16, x = (r() * 2 - 1) * wide, hatch = Math.abs(x) < 4.9 && (Math.abs(z - 25) < 6.6 || Math.abs(z - 50) < 6.6), kind = KINDS[Math.floor(r() * 8)]; if (Math.abs(z - 37.5) < 1.9 && Math.abs(x) < 5.2) continue; out.push({ kind, position: [x, hatch ? 8.36 : 6.56, z], facing: (r() - .5) * 5, clip: (hatch && i % 2 ? 'rest' : WAITING[i % 8]) as ClipName, phase: r() * 9, tint: COATS()[i % 6], size: kind === 'korea-boy' ? .72 : 1 }); } return out; })();
+const DECK: Member[] = (() => { const r = mulberry32(14000), out: Member[] = []; for (let i = 0; i < 300; i++) { const z = 7 + r() * 42, wide = 8.6 - Math.max(0, z - 44) * .16, x = (r() * 2 - 1) * wide, hatch = Math.abs(x) < 4.9 && (Math.abs(z - 25) < 6.6 || Math.abs(z - 50) < 6.6), kind = KINDS[Math.floor(r() * 8)]; if (Math.abs(z - 37.5) < 1.9 && Math.abs(x) < 5.2) continue; out.push({ kind, position: [x, hatch ? 8.36 : 6.56, z], facing: (r() - .5) * 5, clip: (hatch && i % 2 ? 'rest' : WAITING[i % 8]) as ClipName, phase: r() * 9, tint: COATS()[i % 6], size: kind === 'korea-boy' ? .72 : 1 }); } return out; })();
 
 /** The guns of the fleet: a light behind the haze, and a second later another. */
 function Broadside({ at, every, off }: { at: Vec3; every: number; off: number }) {
@@ -131,12 +133,19 @@ function Broadside({ at, every, off }: { at: Vec3; every: number; off: number })
     useFrame(({ clock }) => { const t = (clock.elapsedTime + off) % every; if (flash.current) flash.current.material.opacity = t < .5 ? (1 - t * 2) * .95 : 0; });
     return <sprite ref={flash} position={at} scale={[34, 20, 1]}><spriteMaterial map={softSprite()} color="#ffca7d" transparent opacity={0} depthWrite={false} fog={false} /></sprite>;
 }
+/** The harbour behind them, set on fire by those who leave it. */
+const BLAZE: Vec3[] = [[-150, 26, -150], [-190, 34, -40], [-120, 20, -290], [-170, 30, 90]];
+function Burning() {
+    const glow = useRef<Group>(null);
+    useFrame(({ clock }) => glow.current?.children.forEach((o, i) => { const t = clock.elapsedTime; (o as Sprite).material.opacity = .62 + .16 * Math.sin(t * 5.1 + i * 2) + .1 * Math.sin(t * 11.3 + i); }));
+    return <group ref={glow}>{BLAZE.map((at, i) => <sprite key={i} position={at} scale={[120 + i % 2 * 40, 74, 1]}><spriteMaterial map={softSprite()} color="#ff8a3c" transparent depthWrite={false} fog={false} /></sprite>)}</group>;
+}
 const destroyer: Vec3 = [330, .4, -120];
 const LAMPS: Vec3[] = [[-10.5, 26], [-10.5, 4], [-10.5, -18]].map(([x, z]) => [x * M, QUAY * M, z * M]);
 
 export function Hungnam() {
     const { id } = useStage();
-    const sailed = id === 'meredith' || id === 'left-on-quay', deck = id === 'meredith', full = sailed ? 74 : 0, put = useDone('carried-bundle');
+    const sailed = id === 'meredith' || id === 'left-on-quay', deck = id === 'meredith', full = sailed ? 34 : 0, put = useDone('carried-bundle');
     const snow = useMemo(() => groundNoise('#c3c9cf', [26, 44], 50), []);
     const crowd = useMemo(() => [...QUEUE, ...SEATED, ...SOLDIERS], []);
     return <group>
@@ -151,7 +160,7 @@ export function Hungnam() {
             <Many build={buildDrum} spots={DRUMS} roughness={.6} metalness={.3} grain="none" />
             <Many build={lorry} spots={LORRIES} roughness={.75} metalness={.1} grain="none" />
             <InstancedBoxes items={CRATES} shadow /><InstancedBoxes items={CRATESNOW} />
-            <Many build={buildBundle} spots={LOADS} roughness={.92} metalness={0} grain="none" />
+            <Many build={plain} spots={LOADS} roughness={.92} metalness={0} grain="none" />
             {!sailed && <InstancedBoxes items={HAWSERS} />}
             <group position={[EDGE + 11.4 + full, .1, -30]}>
                 <Model build={freighter} roughness={.7} metalness={.12} />
@@ -161,17 +170,18 @@ export function Hungnam() {
                 <group position={[12.6, QUAY + 2.35, -9.6]} rotation-y={Math.PI - .37}><Model build={buildGangway} rotation={[-.44, 0, 0]} roughness={.8} metalness={0} grain="none" /></group>
                 <Model build={buildBoom} position={[19.4, 7.6, 6.4]} rotation={[-.18, 0, .72]} roughness={.6} metalness={.1} grain="none" /><Model build={buildBoom} position={[26.4, 7.6, 6.4]} rotation={[-.14, 0, .32]} roughness={.6} metalness={.1} grain="none" />
                 <Hoist at={[7.4, 0, 5.4]} /><Crowd members={CLIMBERS} drive={climb} />
-                {put && <Many build={buildBundle} spots={ON_PALLET} roughness={.92} metalness={0} grain="none" />}
+                {put && <Many build={red} spots={ON_PALLET} roughness={.92} metalness={0} grain="none" />}
             </>}
             {!deck && <Crowd key={sailed ? 'left' : 'here'} members={crowd} />}
         </group>
         {FIRES.map(([x, y, z]) => <Fire key={x} position={[x * M, (y + .8) * M, z * M]} scale={2} />)}
         <Lamps points={LAMPS} height={24} lit color="#3c4044" />
         {[[-40, -60, 34], [-52, 40, 40], [-62, -20, 48], [-46, 120, 36]].map(([x, z, h], i) => <SmokeColumn key={i} at={[x * M, 2, z * M]} height={h * M * .7} spread={2.4} color={i % 2 ? '#3d3b3a' : '#55524f'} strength={.6} />)}
-        <Model build={buildDestroyer} position={destroyer} rotation={[0, .5, 0]} scale={3.4} /><Model build={buildDestroyer} position={[520, .4, 190]} rotation={[0, -.3, 0]} scale={3.4} /><Model build={buildDestroyer} position={[640, .4, -330]} rotation={[0, .2, 0]} scale={3.4} />
-        <Broadside at={[318, 26, -96]} every={7} off={0} /><Broadside at={[510, 26, 200]} every={9} off={4} /><Broadside at={[630, 26, -320]} every={8} off={2} />
+        <Model build={buildDestroyer} position={sailed ? [560, .4, -420] : destroyer} rotation={[0, .5, 0]} scale={3.4} /><Model build={buildDestroyer} position={[620, .4, 190]} rotation={[0, -.3, 0]} scale={3.4} /><Model build={buildDestroyer} position={[640, .4, -330]} rotation={[0, .2, 0]} scale={3.4} />
+        <Broadside at={sailed ? [548, 26, -396] : [318, 26, -96]} every={7} off={0} /><Broadside at={[610, 26, 200]} every={9} off={4} /><Broadside at={[630, 26, -320]} every={8} off={2} />
         <RampBoat at={[150, .4, 210]} turn={.6} run={16} /><Model build={buildLandingCraft} position={[210, .4, 300]} rotation={[0, 2.4, 0]} scale={4} />
-        {deck && <Explosion at={[-30 * M, 4, -40 * M]} low={[-60 * M, 2, -70 * M]} high={[0, 40 * M, 10 * M]} metre={M * 3} wait={3} papers={0} tone="#8d857a" shade="#3f3a35" />}
+        {sailed && deck && <Burning />}
+        {deck && <Explosion at={[-24 * M, 4, -26 * M]} low={[-60 * M, 2, -70 * M]} high={[6 * M, 50 * M, 30 * M]} metre={M * 4} wait={1.6} papers={0} tone="#8d857a" shade="#3f3a35" />}
         <Particles count={900} area={260} height={70} color="#f2f5f8" size={.5} speed={1.1} snow />
     </group>;
 }

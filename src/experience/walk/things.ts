@@ -182,10 +182,10 @@ export function buildMailbag() {
 }
 
 /** Everything a family could carry, knotted into one cloth. */
-export function buildBundle() {
-    const out: BufferGeometry[] = [piece(new SphereGeometry(.22, 24, 16), '#a8553f', [0, .17, 0], [0, .3, 0], [1.12, .78, .95])];
-    for (const [a, l] of [[.5, .1], [2.1, .12], [3.7, .1], [5.2, .12]]) out.push(piece(new SphereGeometry(.05, 10, 7), '#bd6a4e', [Math.sin(a) * l * .75, .36, Math.cos(a) * l * .75], [Math.cos(a) * .7, 0, -Math.sin(a) * .7], [.7, 1.5, .5]));
-    out.push(piece(new SphereGeometry(.05, 12, 9), '#8e4433', [0, .335, 0], [0, 0, 0], [1.2, .7, 1.2]), piece(new TorusGeometry(.2, .009, 6, 30), '#8e4433', [0, .18, 0], [.35, .2, 0], [1.1, .92, 1]));
+export function buildBundle(cloth = '#a8553f', knot = '#bd6a4e', fold = '#8e4433') {
+    const out: BufferGeometry[] = [piece(new SphereGeometry(.22, 24, 16), cloth, [0, .17, 0], [0, .3, 0], [1.12, .78, .95])];
+    for (const [a, l] of [[.5, .1], [2.1, .12], [3.7, .1], [5.2, .12]]) out.push(piece(new SphereGeometry(.05, 10, 7), knot, [Math.sin(a) * l * .75, .36, Math.cos(a) * l * .75], [Math.cos(a) * .7, 0, -Math.sin(a) * .7], [.7, 1.5, .5]));
+    out.push(piece(new SphereGeometry(.05, 12, 9), fold, [0, .335, 0], [0, 0, 0], [1.2, .7, 1.2]), piece(new TorusGeometry(.2, .009, 6, 30), fold, [0, .18, 0], [.35, .2, 0], [1.1, .92, 1]));
     return join(out);
 }
 
@@ -224,7 +224,7 @@ export const THINGS: Record<ThingId, ThingDef> = {
     stone: { build: buildStone, grip: { half: .15, up: -.22, ahead: .32 }, hands: .08, roughness: .93, metalness: 0 },
     candles: { build: buildCandles, grip: { half: .22, up: -.24, ahead: .36 }, hands: .08, roughness: .85, metalness: 0 },
     mailbag: { build: buildMailbag, grip: { half: .19, up: -.28, ahead: .36 }, hands: .16, roughness: .96, metalness: 0 },
-    bundle: { build: buildBundle, grip: { half: .22, up: -.24, ahead: .36 }, hands: .1, roughness: .92, metalness: 0 },
+    bundle: { build: () => buildBundle(), grip: { half: .22, up: -.24, ahead: .36 }, hands: .1, roughness: .92, metalness: 0 },
     clay: { build: buildClay, grip: { half: .235, up: -.24, ahead: .38 }, hands: .1, roughness: .9, metalness: 0 },
     forme: { build: buildForme, grip: { half: .24, up: -.2, ahead: .46 }, hands: .02, roughness: .4, metalness: .5 },
     basket: { build: buildBasket, grip: { half: .22, up: -.26, ahead: .38 }, hands: .17, roughness: .8, metalness: 0 },
