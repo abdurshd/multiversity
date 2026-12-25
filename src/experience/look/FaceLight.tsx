@@ -3,7 +3,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Color, Object3D, Vector3, type SpotLight } from 'three';
 import { useExperience } from '../store';
-import { daylight, refocus, subjects } from './subjects';
+import { daylight, portrait, refocus, subjects } from './subjects';
 import { useSkyMood } from './skyMood';
 
 const HEAD = 3.28, spot = new Vector3(), aim = new Vector3(), side = new Vector3(), to = new Vector3(), size = new Vector3(), WARM = new Color('#ffd9ae'), COOL = new Color('#dbe6ff'), DAY = new Color('#fff0dc');
@@ -17,7 +17,7 @@ export function FaceLight() {
         const lamp = key.current, edge = rim.current, now = state.current, { phase } = useExperience.getState();
         if (!lamp || !edge) return;
         let best = .62, found: Object3D | null = null, away = 0;
-        if (phase === 'cinematic' || phase === 'choice') for (const person of subjects) {
+        if (phase === 'cinematic' || phase === 'choice' || portrait.on) for (const person of subjects) {
             person.localToWorld(spot.set(0, HEAD, 0));
             const far = spot.distanceTo(camera.position) / Math.max(.3, person.getWorldScale(size).y);
             // only where a face fills some of the picture

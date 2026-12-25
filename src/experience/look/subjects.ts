@@ -7,3 +7,6 @@ export const refocus = { now: false, lamp: 1 };
 
 /** Where daylight comes from, for the shafts it throws past roofs and trees. */
 export const daylight = { from: new Vector3(0, 1, 0), colour: '#fff1d6', open: false };
+
+/** Somebody is spoken to face to face, whatever the story is doing meanwhile. */
+export const portrait = { on: false };

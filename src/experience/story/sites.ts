@@ -81,6 +81,12 @@ export function homeOf(chapter:string,beat:string|null,decisions:Decision[]):Sit
     return later?{...site,...BERLIN}:site;
 }
 
+const LATE=new Set(['petrov-choice','last-call','reykjavik-choice']);
+/** Karl is a young baker in 1948, fifty when the Wall stands, and an old man in the eighties. */
+export function witnessOf(chapter:string,site:Site,about:string):string{
+    return site.world==='berlin-1962' ? LATE.has(about)?'karl-1986':'karl-1962' : 'local-'+sites[chapter].world;
+}
+
 /** Decisions taken where the witness could never stand. The film cuts to their own street, where the news arrives. */
 const AT_HOME=new Set([...BERLIN_HEARS,'sumter-choice','buyout-choice','emancipation-choice','fords-choice','valley-forge-choice',
     'varennes-choice','kings-trial','terror-choice','brumaire-choice','schlieffen-choice','hindenburg-choice','yalu-choice',

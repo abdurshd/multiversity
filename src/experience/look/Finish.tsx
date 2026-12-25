@@ -12,7 +12,8 @@ import { Expose, Film } from './grade';
 import { flash } from './flash';
 import { filmOf, lightOf } from './light';
 import { useSkyMood } from './skyMood';
-import { daylight, refocus, subjects } from './subjects';
+import { daylight, portrait, refocus, subjects } from './subjects';
+import { useVisit } from '../story/visit';
 
 const spot = new Vector3(), aim = new Vector3();
 
@@ -23,7 +24,7 @@ function useLens() {
     useFrame(({ camera }, dt) => {
         const { phase } = useExperience.getState();
         let best = 1, distance = 0;
-        if (phase === 'cinematic' || phase === 'choice') for (const person of subjects) {
+        if (phase === 'cinematic' || phase === 'choice' || portrait.on) for (const person of subjects) {
             person.localToWorld(spot.set(0, 3.2, 0));
             const away = spot.distanceTo(camera.position);
             if (away > 46) continue;
@@ -57,8 +58,12 @@ function useBeams() {
     return beams;
 }
 
+function Beams() {
+    return <primitive object={useBeams()} />;
+}
+
 function Lens() {
-    return <><primitive object={useBeams()} /><primitive object={useLens()} /></>;
+    return <primitive object={useLens()} />;
 }
 
 /** The film a place is seen on. */
@@ -86,11 +91,15 @@ export function Finish({ ultra, environment, fighting, edge }: { ultra: boolean;
     const gl = useThree(s => s.gl);
     useEffect(() => () => { gl.autoClear = true; }, [gl]);
     const [expose, film] = useFilm(environment, fighting);
+    // a talk face to face has a soft background on every card that runs these effects
+    const near = !!useVisit();
     return <>
         <FaceLight />
-        <EffectComposer key={ultra ? 'ultra' : 'high'} multisampling={ultra ? 4 : 0} enableNormalPass={false}>
+        {/* effects that read the depth need the multisampled buffer: without it the depth is read while it is still being written to */}
+        <EffectComposer key={ultra ? 'ultra' : near ? 'near' : 'high'} multisampling={ultra ? 4 : near ? 2 : 0} enableNormalPass={false}>
             <N8AO halfRes={!ultra} aoRadius={2.4} distanceFalloff={1} intensity={1.9} quality={ultra ? 'high' : 'medium'} color="#1c2129" />
-            {ultra ? <Lens /> : <></>}
+            {ultra ? <Beams /> : <></>}
+            {ultra || near ? <Lens /> : <></>}
             <Bloom intensity={ultra ? .46 : .38} luminanceThreshold={1.04} luminanceSmoothing={.2} mipmapBlur />
             <primitive object={expose} />
             <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />

@@ -9,7 +9,11 @@ export interface Grip {
     half: number;
     up: number;
     ahead: number;
+    /** A hand with work of its own: how far it is from its place in the grip (towards the figure's left, up, ahead), and how firmly it is held there. */
+    left?: Reach;
+    right?: Reach;
 }
+export interface Reach { x: number; y: number; z: number; weight: number }
 
 const S = new Vector3(), E = new Vector3(), H = new Vector3(), T = new Vector3(), way = new Vector3(), bend = new Vector3(), elbow = new Vector3(), chest = new Vector3(), side = new Vector3();
 const swing = new Quaternion(), parent = new Quaternion(), own = new Quaternion();
@@ -42,8 +46,9 @@ export function armsOf(scene: Object3D, bones: Map<string, Bone>) {
                 if (!upper || !fore || !hand) continue;
                 S.setFromMatrixPosition(upper.matrixWorld); E.setFromMatrixPosition(fore.matrixWorld); H.setFromMatrixPosition(hand.matrixWorld);
                 const out = Math.sign(scene.worldToLocal(side.copy(S)).x) || 1;
-                T.set(middle.x + out * grip.half, middle.y, middle.z);
-                scene.localToWorld(T).lerp(H, 1 - grip.weight);
+                const own = out > 0 ? grip.left : grip.right;
+                T.set(middle.x + out * grip.half + (own?.x ?? 0), middle.y + (own?.y ?? 0), middle.z + (own?.z ?? 0));
+                scene.localToWorld(T).lerp(H, 1 - grip.weight * (own?.weight ?? 1));
                 const a = S.distanceTo(E), b = E.distanceTo(H);
                 way.subVectors(T, S);
                 const d = Math.min(way.length(), (a + b) * .985);
