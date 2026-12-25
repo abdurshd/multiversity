@@ -10,7 +10,7 @@ import type { ClipName } from './clips';
 import { walker } from '../walk/walkState';
 import { useTier, type Tier } from '../look/tier';
 import { packPose, RESTLESS, scatter, secondPose } from './restless';
-import { crowdShine } from './skin';
+import { CLOTH_PLACE, clothFrame, crowdShine } from './skin';
 import { STEP } from './casting';
 import { blow } from '../director/shake';
 
@@ -107,16 +107,17 @@ const KIN_COLOUR = /* glsl */`
 const clock = { value: 0 };
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boolean, { neck, cheek }: { neck?: Vector3; cheek?: Color }) {
+function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boolean, { neck, cheek, eye, metre }: { neck?: Vector3; cheek?: Color; eye?: Vector3; metre?: number }) {
     shader.uniforms.crowdBones = { value: bake.texture };
     shader.uniforms.crowdClock = clock;
     shader.uniforms.crowdNeck = { value: neck ?? new Vector3() };
-    let vertex = shader.vertexShader.replace('#include <common>', `#include <common>\n${HEAD}\n${lit ? `attribute vec2 uv1; attribute vec3 crowdTint; varying vec3 vCrowdTint; varying vec4 vCloth;\n${KIN}` : ''}`);
+    let vertex = shader.vertexShader.replace('#include <common>', `#include <common>\n${HEAD}\n${lit ? `attribute vec2 uv1; attribute vec3 crowdTint; varying vec3 vCrowdTint; varying vec4 vCloth; uniform vec4 clothEye;\n${KIN}` : ''}`);
     const turned = 'crowdNeck + crowdNod() * (';
     if (lit) {
         vertex = vertex.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat4 crowdM = crowdSkin(); objectNormal = mat3(crowdM) * (crowdNod() * objectNormal);')
             .replace('#include <begin_vertex>', `vec3 transformed = crowdDuck(crowdSway((crowdM * vec4(${turned}crowdShape(position) - crowdNeck), 1.)).xyz)); vVisage = visage;
-                vCrowdTint = mix(vec3(1.), crowdTint, uv1.x); vCloth = vec4(position, step(.9, uv1.x) * length(modelMatrix[1].xyz) * length(instanceMatrix[1].xyz));`);
+                vCrowdTint = mix(vec3(1.), crowdTint, uv1.x); vCloth = vec4(${CLOTH_PLACE}, step(.9, uv1.x));`);
+        clothFrame(shader, { eye, metre });
         crowdShine(shader, cheek, KIN_COLOUR);
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vKin; varying vec3 vCrowdTint;');
     } else {

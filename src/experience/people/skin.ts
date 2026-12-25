@@ -1,6 +1,6 @@
 /* How people take the light: skin that lets a little of it in, wet eyes, oily brows, a sheen that runs across the strands of hair, and folds in the cloth. */
 import {
-    BufferGeometry, CanvasTexture, Color, DoubleSide, Float32BufferAttribute, LinearMipmapLinearFilter, MathUtils, Matrix4, MeshStandardMaterial, NoColorSpace, RepeatWrapping, ShaderChunk, SkinnedMesh, Vector3,
+    BufferGeometry, CanvasTexture, Color, DoubleSide, Float32BufferAttribute, LinearMipmapLinearFilter, MathUtils, Matrix4, MeshStandardMaterial, NoColorSpace, RepeatWrapping, ShaderChunk, SkinnedMesh, Vector3, Vector4,
     type Texture, type WebGLProgramParametersWithUniforms,
 } from 'three';
 import { useTier } from '../look/tier';
@@ -247,7 +247,7 @@ export function bodyShine(mesh: SkinnedMesh) {
 }
 
 // ─── Cloth ──────────────────────────────────────────────────────────────────
-/** Folds that hang down, and a woollen grain, for sewn-on garments that have no picture of their own. Needs `vCloth`: the place on the figure at rest, and scene units in a metre. */
+/** Folds that hang down, and a woollen grain, for sewn-on garments that have no picture of their own. Needs `vCloth`: the place on the figure at rest in metres, and whether it is such cloth at all. */
 export const WEAVE = /* glsl */`
     varying vec4 vCloth;
     float clothHash(vec3 p) { p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
@@ -257,19 +257,36 @@ export const WEAVE = /* glsl */`
         return mix(mix(mix(clothHash(i), clothHash(i + vec3(1, 0, 0)), f.x), mix(clothHash(i + vec3(0, 1, 0)), clothHash(i + vec3(1, 1, 0)), f.x), f.y),
             mix(mix(clothHash(i + vec3(0, 0, 1)), clothHash(i + vec3(1, 0, 1)), f.x), mix(clothHash(i + vec3(0, 1, 1)), clothHash(i + vec3(1, 1, 1)), f.x), f.y), f.z) - .5;
     }
+    float clothRidge(float n) { float k = 1. - min(1., abs(n) * 3.2); return k * k * (3. - 2. * k); }
     float clothHeight(vec3 p) {
-        // long folds fall from the shoulders and the belt, short ones cross them where the cloth is caught
-        float bend = clothNoise(p * 4.) * 2.4;
-        float hang = clothNoise(vec3(p.x * 13. + bend, p.y * 2.6, p.z * 13. - bend)), caught = clothNoise(vec3(p.x * 9., p.y * 15. + bend * 2., p.z * 9.));
-        float folds = hang * 1.5 + (.5 - abs(caught)) * .5 + clothNoise(p * 24.) * .35;
-        return folds + clothNoise(p * 260.) * .45 * (1. - smoothstep(.0008, .003, length(fwidth(vCloth.xyz))));
+        float side = abs(p.x), sleeve = smoothstep(.16, .24, side) * smoothstep(.72, .86, p.y), bend = clothNoise(p * 4.) * 2.4, skirt = smoothstep(1.06, .9, p.y);
+        // how far down the arm, which hangs aslant in the resting figure
+        float along = (side - p.y) * .707;
+        // on the body long folds fall from the shoulders; on the sleeves short ones run round the arm, most where it bends
+        vec3 hang = vec3(p.x * 13. + bend * (1. - .72 * skirt), p.y * mix(2.2, .7, skirt) - side * 5. * (1. - skirt), p.z * 13. - bend * (1. - .72 * skirt)), round = vec3(along * 27. + p.z * 10. + bend * 1.6, p.z * 8., side * 3.);
+        float folds = sleeve < 1. ? clothRidge(clothNoise(hang)) * mix(.5, .8 * smoothstep(1.06, .6, p.y) + .2, skirt) * (1. - sleeve) : 0.;
+        if (sleeve > 0.) folds += clothRidge(clothNoise(round)) * (.3 + .5 * exp(-pow((along + .42) / .09, 2.))) * sleeve;
+        // where a belt or a button holds the cloth it is gathered crosswise
+        folds += clothRidge(clothNoise(vec3(p.x * 9. + bend, p.y * 17. + side * 9., p.z * 9.))) * (.05 + .3 * exp(-pow((p.y - 1.06) / .07, 2.))) * (1. - sleeve);
+        folds += clothNoise(p * 24.) * .16;
+        // the weave: ribs three millimetres apart, for as long as they are wider than a pixel or two
+        float rib = (p.x + p.z * .8 + p.y) * 340., wide = fwidth((vCloth.x + vCloth.z * .8 + vCloth.y) * 340.);
+        folds += CLOTH_RIB * sin(rib * 6.2832) * sin((p.x + p.z * .8 - p.y) * 340. * 3.1416) * (1. - smoothstep(.16, .42, wide));
+        return folds;
+    }
+    /** Wool is spun from light and dark hairs. */
+    float clothFleck() {
+        vec3 p = vCloth.xyz * 420.;
+        return (clothNoise(p) + clothNoise(p * vec3(.31, .9, .31)) * .8) * (1. - smoothstep(.5, 1.4, length(fwidth(p))));
     }
     vec3 clothNormal(vec3 n, float h) {
-        vec3 at = -vViewPosition, dx = dFdx(at), dy = dFdy(at);
+        vec3 at = -vViewPosition, dx = dFdx(at), dy = dFdy(at), px = dFdx(vCloth.xyz), py = dFdy(vCloth.xyz);
+        // scene units in a metre: what one pixel covers here, against what it covers on the figure at rest
+        float metre = sqrt((dot(dx, dx) + dot(dy, dy)) / max(dot(px, px) + dot(py, py), 1e-12));
         vec3 r1 = cross(dy, n), r2 = cross(n, dx);
         float det = dot(dx, r1);
         // sampled one pixel along, because differences inside a block of four pixels would show as squares
-        vec2 slope = vec2(clothHeight(vCloth.xyz + dFdx(vCloth.xyz)) - h, clothHeight(vCloth.xyz + dFdy(vCloth.xyz)) - h) * CLOTH_DEPTH * vCloth.w;
+        vec2 slope = vec2(clothHeight(vCloth.xyz + px) - h, clothHeight(vCloth.xyz + py) - h) * CLOTH_DEPTH * metre;
         vec3 grad = sign(det) * (slope.x * r1 + slope.y * r2);
         // a sliver seen exactly edge-on has no slope at all; one undefined normal would spread through the glow and blacken the whole picture
         vec3 bent = abs(det) * n - grad;
@@ -278,21 +295,33 @@ export const WEAVE = /* glsl */`
     }
 `;
 
+/** Models come packed into a box of their own; this brings a corner back to metres above the ground, measured from the eyes. */
+interface Frame { eye?: Vector3; metre?: number }
+export const CLOTH_PLACE = '( ( position - clothEye.xyz ) / clothEye.w + vec3( 0., 1.66, 0. ) )';
+export function clothFrame(shader: WebGLProgramParametersWithUniforms, { eye, metre }: Frame) {
+    shader.uniforms.clothEye = { value: eye && metre ? new Vector4(eye.x, eye.y, eye.z, metre) : new Vector4(0, 1.66, 0, 1) };
+}
+
 const SMOOTH = new Set(['tie', 'sash', 'linen', 'shirt']);
 
 /** Millimetres by which each garment is drawn nearer to the eye than it lies, so that what is worn on top also shows on top where two cloths meet. */
 const LAYER: Record<string, number> = { shirt: 0, vest: 5, cloth2: 3, sash: 15, linen: 13, tie: 15, cloth: 10, lapel: 12, trim: 9, leather: 16, gold: 18, dark: 15, strap: 16 };
-const LIFT = 'gl_Position = projectionMatrix * vec4( mvPosition.xyz * ( 1. - min( .3, clothLift * length( modelMatrix[1].xyz ) / max( .01, - mvPosition.z ) ) ), 1. );';
+const LIFT = /* glsl */`{
+    // the bones carry the size of the figure
+    float metre = length( ( modelMatrix * bindMatrixInverse * boneMatX * bindMatrix * vec4( 0., clothEye.w, 0., 0. ) ).xyz );
+    gl_Position = projectionMatrix * vec4( mvPosition.xyz * ( 1. - min( .3, clothLift * metre / max( .001, - mvPosition.z ) ) ), 1. );
+}`;
 /** Moves a cloth along the line of sight: its place in the picture stays the same, only what covers what changes. */
-export function liftCloth(shader: WebGLProgramParametersWithUniforms, millimetres: number) {
+export function liftCloth(shader: WebGLProgramParametersWithUniforms, millimetres: number, frame: Frame) {
+    clothFrame(shader, frame);
     shader.uniforms.clothLift = { value: millimetres * .001 };
-    shader.vertexShader = shader.vertexShader.replace('void main() {', 'uniform float clothLift;\nvoid main() {').replace('#include <project_vertex>', `#include <project_vertex>\n ${LIFT}`);
+    shader.vertexShader = shader.vertexShader.replace('void main() {', 'uniform float clothLift; uniform vec4 clothEye;\nvoid main() {').replace('#include <project_vertex>', `#include <project_vertex>\n ${LIFT}`);
 }
 /** Buttons, belts and buckles only need their place among the cloths. */
 export function layOn(material: MeshStandardMaterial) {
     const name = material.name.split('.')[0];
     if (!(name in LAYER)) return;
-    material.onBeforeCompile = shader => liftCloth(shader, LAYER[name]);
+    material.onBeforeCompile = shader => liftCloth(shader, LAYER[name], material.userData as Frame);
     material.customProgramCacheKey = () => 'lifted';
 }
 
@@ -300,10 +329,10 @@ export function layOn(material: MeshStandardMaterial) {
 export function clothShine(material: MeshStandardMaterial) {
     const name = material.name.split('.')[0], plain = SMOOTH.has(name);
     material.onBeforeCompile = shader => {
-        liftCloth(shader, LAYER[name] ?? 10);
-        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec4 vCloth;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vCloth = vec4( position, length( modelMatrix[1].xyz ) );');
-        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n#define CLOTH_DEPTH ${plain ? '.009' : '.022'}\n${WEAVE}`)
-            .replace('#include <color_fragment>', `#include <color_fragment>\n float clothFold = clothHeight( vCloth.xyz ); diffuseColor.rgb *= 1. + clothFold * ${plain ? '.08' : '.24'};`)
+        liftCloth(shader, LAYER[name] ?? 10, material.userData as Frame);
+        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec4 vCloth;').replace('#include <begin_vertex>', `#include <begin_vertex>\n vCloth = vec4( ${CLOTH_PLACE}, 1. );`);
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n#define CLOTH_DEPTH ${plain ? '.014' : '.021'}\n#define CLOTH_RIB ${plain ? '.003' : '.008'}\n${WEAVE}`)
+            .replace('#include <color_fragment>', `#include <color_fragment>\n float clothFold = clothHeight( vCloth.xyz ); diffuseColor.rgb *= ( ${plain ? '.92 + clothFold * .13' : '.8 + clothFold * .38'} ) * ( 1. + clothFleck() * ${plain ? '.05' : '.34'} );`)
             .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = clothNormal( normal, clothFold );')
             .replace('#include <opaque_fragment>', /* glsl */`{
                     float edge = 1. - clamp( dot( normal, normalize( vViewPosition ) ), 0., 1. );
@@ -319,7 +348,7 @@ export function clothShine(material: MeshStandardMaterial) {
 /** One picture holds a whole crowd figure: the head has its upper right quarter, loose hair the lower left. `people` goes between the colour of the picture and the shading. */
 export function crowdShine(shader: WebGLProgramParametersWithUniforms, cheek: Color | undefined, people = '') {
     lightPeople(shader, cheek);
-    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vVisage;\n#define CLOTH_DEPTH .022\n${WEAVE}`)
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vVisage;\n#define CLOTH_DEPTH .021\n#define CLOTH_RIB .008\n${WEAVE}`)
         .replace('#include <color_fragment>', /* glsl */`#include <color_fragment>
             float headPart = step( .5, vMapUv.x ) * step( vMapUv.y, .5 ), locks = step( vMapUv.x, .5 ) * step( .5, vMapUv.y );
             hairShare = max( locks, headPart * hairOf( diffuseColor.rgb, clamp( vVisage.y, 0., 1. ) * step( vVisage.w, .5 ) ) );
@@ -327,7 +356,7 @@ export function crowdShine(shader: WebGLProgramParametersWithUniforms, cheek: Co
             strandShift = clamp( dot( diffuseColor.rgb, vec3( 5. ) ) - .35, -.25, .25 ) * .5;
             float sewn = step( .05, vCloth.w ), clothFold = sewn > .5 ? clothHeight( vCloth.xyz ) : 0.;
             ${people}
-            diffuseColor.rgb *= 1. + clothFold * .24;`)
+            if ( sewn > .5 ) diffuseColor.rgb *= ( .8 + clothFold * .38 ) * ( 1. + clothFleck() * .34 );`)
         .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
             roughnessFactor = mix( mix( mix( roughnessFactor, .92, sewn ), mix( .58, .42, clamp( vVisage.z, 0., 1. ) ), fleshShare ), .85, hairShare );`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
@@ -344,8 +373,9 @@ export function crowdShine(shader: WebGLProgramParametersWithUniforms, cheek: Co
 export function loneShine(mesh: SkinnedMesh) {
     const material = mesh.material as MeshStandardMaterial, { cheek } = mesh.geometry.userData as { cheek?: Color };
     material.onBeforeCompile = shader => {
-        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 visage; attribute vec2 uv1; varying vec4 vVisage; varying vec4 vCloth;')
-            .replace('#include <begin_vertex>', '#include <begin_vertex>\n vVisage = visage; vCloth = vec4( position, step( .9, uv1.x ) * length( modelMatrix[1].xyz ) );');
+        shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 visage; attribute vec2 uv1; varying vec4 vVisage; varying vec4 vCloth; uniform vec4 clothEye;')
+            .replace('#include <begin_vertex>', `#include <begin_vertex>\n vVisage = visage; vCloth = vec4( ${CLOTH_PLACE}, step( .9, uv1.x ) );`);
+        clothFrame(shader, mesh.geometry.userData as Frame);
         crowdShine(shader, cheek);
     };
     material.customProgramCacheKey = () => 'lone';
