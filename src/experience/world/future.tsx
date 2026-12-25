@@ -220,7 +220,7 @@ function Later({ id }: { id: string }) {
         if (far.current) far.current.intensity = id === 'the-lamp' ? 210 + Math.sin(t * 7.3) * 9 : 0;
     });
     return <>
-        <Mood top="#494a4e" horizon="#9c8d7e" sun="#e8cfae" cover={.94} clouds="bank" power={.6} />
+        <Mood top="#494a4e" horizon="#9c8d7e" sun="#e8cfae" cover={.94} clouds="bank" power={1.7} />
         <Particles count={520} area={90} height={34} color="#d6cfc4" size={.16} speed={.7} snow />
         <group ref={tide}><Sea color="#3f4a48" y={0} z={-6} size={300} depth={112} calm /></group>
         {id === 'eleven-years' && <Glow at={[3, 27.2, -66]} radius={1.1} color="#ffd9a0" intensity={3} />}

@@ -11,7 +11,7 @@ import { useStage } from '../modern/kit';
 import { Cosmos, NOISE } from './Cosmos';
 import { buildBunk, buildCabin, buildCabinLamps, buildGalley, buildHull, buildHullLights, buildLockers, buildMotors, buildServiceCar, buildServiceLight, buildStrings } from './liftKit';
 
-const M = 3.04, HERE: Spot[] = [{ at: [0, 0, 0] }], RADIUS = 1500, still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M = 3.04, HERE: Spot[] = [{ at: [0, 0, 0] }], RADIUS = 2400, still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NIGHT: [string, string, string, string] = ['#04060c', '#0b1222', '#1a1a26', '#3a3a4a'];
 const full = () => buildLockers(false), emptied = () => buildLockers(true);
 
@@ -35,7 +35,7 @@ function GreyEarth() {
     })] as const, []);
     useEffect(() => () => { shape.dispose(); paint.dispose(); }, [shape, paint]);
     useFrame((_, dt) => { if (ball.current) ball.current.rotation.y += Math.min(dt, .1) * .0016; });
-    return <mesh ref={ball} geometry={shape} material={paint} position={[0, -RADIUS * 1.055, 0]} rotation={[.3, 0, .2]} />;
+    return <mesh ref={ball} geometry={shape} material={paint} position={[0, -RADIUS * 1.04, 0]} rotation={[.3, 0, .2]} />;
 }
 
 /** The cable, with the lamps on it running past as the car climbs. */

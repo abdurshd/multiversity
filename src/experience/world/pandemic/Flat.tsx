@@ -53,7 +53,7 @@ function Rooms({ kind }: { kind: number }) {
 }
 function Torches({ on }: { on: boolean }) {
     const spot = useMemo(() => new Object3D(), []), still = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
-    const mesh = useMemo(() => { const m = new InstancedMesh(new PlaneGeometry(1.1, 1.1), new MeshBasicMaterial({ map: softSprite(), color: new Color('#eaf4ff').multiplyScalar(1.8), transparent: true, depthWrite: false, toneMapped: false, fog: false }), TORCHES.length); m.instanceMatrix.setUsage(DynamicDrawUsage); m.frustumCulled = false; return m; }, []);
+    const mesh = useMemo(() => { const m = new InstancedMesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ map: softSprite(), color: new Color('#eaf4ff'), transparent: true, opacity: .75, depthWrite: false, toneMapped: false, fog: false }), TORCHES.length); m.instanceMatrix.setUsage(DynamicDrawUsage); m.frustumCulled = false; return m; }, []);
     useEffect(() => () => { mesh.geometry.dispose(); (mesh.material as MeshBasicMaterial).dispose(); mesh.dispose(); }, [mesh]);
     useFrame(({ clock }) => {
         const t = still ? 0 : clock.elapsedTime;
