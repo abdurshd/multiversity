@@ -11,6 +11,7 @@ import { TREBUCHET, buildCounterweight, buildLimber, buildMortarBase, buildMorta
 import { GUN_METRE, PIECES, SWING, type Gun, type Piece } from './gunnery';
 import { DRILL, atDrill, beam, rammer, recoil } from './gunCrew';
 import { FIELD_METRE } from './scale';
+import { clothOf } from './uniform';
 
 const CLIPS: ClipName[] = ['breathe', 'look', 'crouch', 'thrust', 'run', 'walk', 'carry', 'present', 'urge', 'cheer', 'talk'];
 
@@ -20,7 +21,7 @@ function crewKind(config: BattleConfig, piece: Piece, i: number): { kind: string
     if (config.orders === 'future' && config.id === 'mars') return { kind: 'spacesuit', tint: '#dfe7ee' };
     if (config.era === 'musket') return config.id === 'antietam' || config.id === 'gettysburg' ? { kind: 'general', tint: '#41527c' }
         : config.id === 'bastille' ? { kind: i % 2 ? 'sansculotte-2' : 'colonial-worker', tint: i % 2 ? undefined : '#5b6d92' } : { kind: i % 3 === 2 ? 'colonial-man-2' : 'colonial-worker', tint: ['#4b608c', '#5a6c93', '#44547c'][i % 3] };
-    return { kind: 'general', tint: config.player.color };
+    return { kind: 'general', tint: clothOf(config, 'player') };
 }
 
 interface Parts { still: THREE.BufferGeometry; moving: THREE.BufferGeometry; store?: THREE.BufferGeometry }
