@@ -65,7 +65,7 @@ export interface Hotspot {
 // ─── Deeds (things done by hand while walking) ─────────────────────────────
 
 /** Objects that a player can carry; `walk/things.ts` models them. */
-export type ThingId = 'jar' | 'soup' | 'module' | 'basket' | 'poster' | 'telegram' | 'keg' | 'route' | 'sandbag' | 'loaf' | 'flask' | 'stretcher' | 'mug' | 'case' | 'tiles' | 'stone' | 'candles';
+export type ThingId = 'jar' | 'soup' | 'module' | 'basket' | 'poster' | 'telegram' | 'keg' | 'route' | 'sandbag' | 'loaf' | 'flask' | 'stretcher' | 'mug' | 'case' | 'tiles' | 'stone' | 'candles' | 'mailbag' | 'bundle' | 'clay' | 'forme';
 
 /** Something the player does by hand in a walking scene. Never needed to go on with the story. */
 export interface Deed {
@@ -484,6 +484,9 @@ export type EnvironmentId =
     | 'chosin-1950'
     | 'panmunjom-1953'
     | 'seoul-1983'
+    | 'kaesong-1950'
+    | 'hungnam-1950'
+    | 'yeongdo-1951'
     | 'moscow-1950'
     | 'washington-1950'
     | 'petrograd-1917'
@@ -517,6 +520,11 @@ export type EnvironmentId =
     | 'burgerbrau-1939'
     | 'konstanz-1939'
     | 'reykjavik-1986'
+    | 'tunnel-1964'
+    | 'bornholmer-1989'
+    | 'elbe-1961'
+    | 'post-1933'
+   
     | 'earth-2100'
     | 'lagos-gate-2100'
     | 'lift-2111'

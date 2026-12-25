@@ -115,6 +115,9 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     'chosin-1950': { clouds: 'bank', haze: .0026, film: 'frost' },
     'panmunjom-1953': { top: '#3a80c4', horizon: '#dfe2ce', cover: .38, clouds: 'towers', key: 1.12, air: .84, film: 'kodak' },
     'seoul-1983': { top: '#4f8cc4', horizon: '#dcdccf', sun: '#fff0cf', at: [-62, 74, 44], cover: .36, clouds: 'mackerel', key: 1.08, film: 'eighties' },
+    'kaesong-1950': { top: '#3a80c4', horizon: '#e2e2cc', cover: .34, clouds: 'towers', key: 1.12, air: .84, film: 'kodak' },
+    'hungnam-1950': { cover: .84, clouds: 'bank', haze: .0024, film: 'frost' },
+    'yeongdo-1951': { cover: .36, clouds: 'mackerel', key: 1.05, haze: .0009, film: 'kodak' },
     'moscow-1950': { film: 'office' }, 'washington-1950': { film: 'office' },
     // ── The Cold War
     'berlin-1948': { top: '#66839c', horizon: '#c9cbc2', cover: .62, clouds: 'towers', key: 1.1, haze: .0015, film: 'grey' },
@@ -123,6 +126,8 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     'caribbean-1962': { top: '#1f66b4', horizon: '#cfe0e4', cover: .3, clouds: 'towers', key: 1.12, film: 'kodak' },
     'cuba-1962': { top: '#2c74b8', horizon: '#dfe4d2', cover: .4, clouds: 'towers', key: 1.14, haze: .0016, film: 'kodak' },
     'serpukhov-1983': { film: 'bunker' },
+    'tunnel-1964': { film: 'candle' }, 'bornholmer-1989': { cover: .62, clouds: 'bank', haze: .0019, fill: 1.35, film: 'night' }, 'elbe-1961': { cover: .5, clouds: 'streaks', haze: .0017, film: 'grey' },
+    'post-1933': { film: 'candle' },
     'reykjavik-1986': { clouds: 'bank', haze: .002, film: 'frost' },
     // ── The pandemic, the machines, the coming centuries
     'covid-hospital': { film: 'clinic' }, 'covid-ward': { film: 'clinic' }, 'covid-depot': { film: 'clinic' },
