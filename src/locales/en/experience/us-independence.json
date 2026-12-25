@@ -864,12 +864,28 @@
       }
     },
     "trenton": {
+      "place": {
+        "title": "Trenton",
+        "subtitle": "26 December 1776"
+      },
       "narration": {
         "0": {
           "speaker": "The Chronicle",
           "text": "They come into Trenton at eight in the morning, out of the driving sleet, with Knox’s guns at the top of both streets. In less than two hours it is over."
         },
         "1": {
+          "speaker": "The Chronicle",
+          "text": "Colonel Rall, who commands the garrison, is shot from his horse. In his waistcoat they find a note that a farmer brought him the evening before. He had put it away without reading it."
+        }
+      }
+    },
+    "ferry-prisoners": {
+      "place": {
+        "title": "McConkey’s Ferry",
+        "subtitle": "The same evening"
+      },
+      "narration": {
+        "0": {
           "speaker": "The Chronicle",
           "text": "By night the army is back at the ferry with some nine hundred prisoners. Men whose time is up in six days begin to ask what the pay would be if they stayed."
         }

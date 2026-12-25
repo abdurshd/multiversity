@@ -64,7 +64,16 @@ const HANDS: Member[] = [
 ];
 const CREW: Member[] = [[-3.8, -.6], [-1.4, .6], [2.4, -.66], [4.4, .5]].map(([z, x], i) => ({ kind: i % 2 ? 'colonial-man-2' : 'colonial-worker', position: [x, i % 2 ? BOAT.floor : .84, z], facing: x > 0 ? -1.2 : 1.2, clip: i % 2 ? 'wait' : 'look', tint: '#35506e', phase: i * 2 }));
 
+/** The garrison of Trenton on its way over, two by two between their guards. */
+const PRISONERS: Member[] = (() => {
+    const random = mulberry32(900), out: Member[] = [], coat = ['#2c3f66', '#26262b', '#2c3f66', '#7c2e2a'];
+    for (let i = 0; i < 26; i++) out.push({ kind: i % 7 === 3 ? 'colonial-man-2' : 'hessian', position: [-1.6 + (i % 2) * 1.15 + random() * .3 - Math.floor(i / 2) * .22, 0, 1.2 + Math.floor(i / 2) * 1.25 + random() * .3], facing: Math.PI - .16 + (random() - .5) * .3, clip: (['captive', 'wait', 'captive', 'look'] as const)[i % 4], tint: i % 7 === 3 ? '#b9b2a2' : coat[i % 4], phase: random() * 7 });
+    for (let i = 0; i < 5; i++) for (const s of [-1, 1]) out.push({ kind: 'musketeer', position: [-1.1 + s * 2 - i * .55, 0, 2.6 + i * 3.1], facing: s > 0 ? -1.5 : 1.5, clip: 'wait', tint: COATS[(i + (s > 0 ? 2 : 0)) % 5], phase: i * 1.9 + s });
+    return out;
+})();
+
 export function Ferry() {
+    const taken = useExperience(s => s.beatId === 'ferry-prisoners');
     const far = useExperience(s => s.beatId.startsWith('jersey')), river = useRef<Group>(null);
     const trees = useMemo((): Planted[] => {
         const random = mulberry32(44), out: Planted[] = [];
@@ -90,7 +99,7 @@ export function Ferry() {
         </group></group>
         {[[-19, -31, 2.7], [24, -46, 3.4]].map(([x, z, turn], i) => <group key={i} position={[x, 0, z]} rotation-y={turn}><Model build={buildDurham} roughness={.72} metalness={.04} grain="none" /><Crowd members={CREW} detail={30} /><Staff at={[-.5, .7, 6]} /></group>)}
         {[[6.9, .6, 2.6], [8, 9.4, 1.2], [-1.4, 7.8, 2.9]].map(([x, z, turn], i) => <group key={i} position={[x, 0, z]} rotation-y={turn}><Model build={buildSixPounder} roughness={.55} metalness={.2} grain="none" /></group>)}
-        <Crowd members={ARMY} /><Crowd members={HANDS} /><Crowd members={HORSES} />
+        <Crowd members={ARMY} />{taken ? <Crowd members={PRISONERS} /> : <Crowd members={HANDS} />}<Crowd members={HORSES} />
         <Notable model="washington" at={[-.6, 0, -1.6]} facing={.75} clip="look" />
         <Fire position={[-7.6, 0, 4.2]} scale={.62} /><Fire position={[5.4, 0, 8.6]} scale={.55} />
         <pointLight position={[-7.6, 1.8, 4.2]} color="#ff9b48" intensity={120} distance={40} decay={1.5} /><pointLight position={[5.4, 1.8, 8.6]} color="#ff9b48" intensity={95} distance={36} decay={1.5} />

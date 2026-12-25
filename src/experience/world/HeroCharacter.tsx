@@ -76,7 +76,7 @@ export function HeroCharacter({
     const focused = useExperience((state) => state.focusId === def.id);
     const seed = useMemo(() => [...def.id].reduce((sum, letter) => (sum * 7 + letter.charCodeAt(0)) % 997, 0), [def.id]);
     const speaking = focused || placement.pose === 'command';
-    const clip = given ? given : speaking ? SPEECH[seed % SPEECH.length] : placement.pose === 'think' ? 'think' : QUIET[seed % QUIET.length];
+    const clip = given ? given : placement.pose === 'sit' ? 'sit' : speaking ? SPEECH[seed % SPEECH.length] : placement.pose === 'think' ? 'think' : QUIET[seed % QUIET.length];
 
     const body = rootRef ?? ownRoot;
     useEffect(() => {
@@ -108,12 +108,13 @@ export function Cast({
     characters: Record<string, CharacterDef> | undefined;
     scale?: number;
 }) {
+    const line = useExperience((state) => state.narrationIndex);
     if (!cast?.length || !characters) return null;
     return (
         <group>
             {cast.map((p) => {
                 const def = characters[p.id];
-                return def ? <HeroCharacter key={p.id} def={def} placement={p} scale={scale !== undefined ? scale * 0.83 : undefined} /> : null;
+                return def ? <HeroCharacter key={p.id} def={def} placement={p.then && line >= p.then.line ? { ...p, ...p.then } : p} scale={scale !== undefined ? scale * 0.83 : undefined} /> : null;
             })}
         </group>
     );

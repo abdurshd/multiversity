@@ -864,12 +864,28 @@
       }
     },
     "trenton": {
+      "place": {
+        "title": "Trenton",
+        "subtitle": "1776-yil 26-dekabr"
+      },
       "narration": {
         "0": {
           "speaker": "Solnoma",
           "text": "Ular ertalab soat sakkizda, qiyalab yogʻayotgan qor-yomgʻir ichidan Trentonga kirib boradi. Noksning toʻplari ikkala koʻchaning boshida turibdi. Ikki soatga yetmay hammasi tugaydi."
         },
         "1": {
+          "speaker": "Solnoma",
+          "text": "Garnizon qoʻmondoni polkovnik Rallga oʻq tegadi va u otidan yiqiladi. Nimchasining choʻntagidan bir xat chiqadi: uni oldingi oqshom bir dehqon keltirgan ekan. Polkovnik uni oʻqimay choʻntagiga solib qoʻygan."
+        }
+      }
+    },
+    "ferry-prisoners": {
+      "place": {
+        "title": "Makkonki kechuvi",
+        "subtitle": "Oʻsha kuni kechqurun"
+      },
+      "narration": {
+        "0": {
           "speaker": "Solnoma",
           "text": "Kechga yaqin armiya toʻqqiz yuzga yaqin asir bilan kechuvga qaytadi. Muddati olti kundan keyin tugaydiganlar qolsa qancha haq berilishini soʻray boshlaydi."
         }
