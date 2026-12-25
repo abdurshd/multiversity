@@ -7,6 +7,7 @@ import { sound } from '../audio/sound';
 import { join, piece } from '../battle/machines';
 import { Crowd, type Live, type Member } from '../people/Crowd';
 import type { EnvironmentId, FieldPoint } from '../types';
+import { Street } from '../world/traffic/Street';
 import { walled } from './clearance';
 import { walker } from './walkState';
 
@@ -140,9 +141,9 @@ const DOG_CLIPS: NonNullable<Member['clip']>[] = ['idle', 'crouch', 'walk', 'run
 
 export function StreetLife({ place, metre, floor }: { place: EnvironmentId; metre: number; floor: number }) {
     const life = LIFE[place];
-    if (!life) return null;
     return <>
-        {life.pigeons && <Pigeons spots={life.pigeons} metre={metre} floor={floor} />}
-        {life.dog && <Dog {...life.dog} metre={metre} floor={floor} />}
+        <Street place={place} metre={metre} floor={floor} />
+        {life?.pigeons && <Pigeons spots={life.pigeons} metre={metre} floor={floor} />}
+        {life?.dog && <Dog {...life.dog} metre={metre} floor={floor} />}
     </>;
 }

@@ -8,7 +8,7 @@
     "url": "https://www.who.int/Emergencies/Disease-Outbreak-News/Item/2020-DON229",
     "scenes": {
       "vaccine-intro": {
-        "place": "Freight depot · 2020",
+        "place": "Vaccine plant · 2020",
         "context": "The first consignments are ready. The allocation hearing is fictional.",
         "question": "Why can equal orders still mean unequal access?",
         "answer": "A box on a pallet still needs transport. When flights disappear, a clinic far from the hub can wait longer even if it has an order.",

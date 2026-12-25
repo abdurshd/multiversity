@@ -21,7 +21,11 @@ export const walker = {
     hurry: false,
     /** What stands around the street, once the set is up. */
     plan: null as Clearance | null,
+    /** Carts, cars and animals on the move, as circles. Whoever drives them keeps these up to date. */
+    movers: [] as Mover[],
 };
+
+export interface Mover { x: number; z: number; r: number }
 
 interface WalkHud {
     /** Wayfinding commands need a mounted walker to receive the destination. */

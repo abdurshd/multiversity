@@ -2,9 +2,9 @@
 import { useEffect, useMemo } from 'react';
 import { InstancedMesh, MeshStandardMaterial, Object3D, PlaneGeometry } from 'three';
 import { canvasTexture } from './textures';
+import { standing } from './traffic/water';
 
 const TAU = Math.PI * 2;
-
 /** One pool with bays and spits, white where the water stands. */
 const shore = () => canvasTexture('puddle', 256, (c, s) => {
     const image = c.createImageData(s, s);
@@ -38,6 +38,7 @@ export function Puddles({ pools, height, color, opacity = .8, roughness = .04, m
         out.computeBoundingSphere();
         return out;
     }, [pools, height, color, opacity, roughness, metalness]);
+    useEffect(() => { const pool = { mesh, pools, height }; standing.add(pool); return () => { standing.delete(pool); }; }, [mesh, pools, height]);
     useEffect(() => () => { mesh.geometry.dispose(); (mesh.material as MeshStandardMaterial).dispose(); mesh.dispose(); }, [mesh]);
     return <primitive object={mesh} />;
 }

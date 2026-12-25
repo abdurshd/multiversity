@@ -48,6 +48,8 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
     const heading = useRef(zone.facing ?? 0);
     /** Frames until the set stands and can be measured. */
     const settling = useRef(0);
+    /** Seconds without getting on although he has somewhere to go. */
+    const stuck = useRef(0);
     const planned = useRef<THREE.Vector3 | null>(null);
     const route = useRef<FieldPoint[]>([]);
     const metre = figureScale(def.id, beat.environment) * 1.83;
@@ -227,6 +229,15 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 else if (!walled(plan, fromX, position.z)) position.x = fromX;
                 else position.set(fromX, position.y, fromZ);
             }
+            // round carts and cars, always by the same side so that nobody gets caught between two wheels
+            if (stuck.current < 1.6) for (const { x, z, r } of walker.movers) {
+                const dx = position.x - x, dz = position.z - z, gap = Math.hypot(dx, dz), room = r + walker.metre * .24;
+                if (gap >= room || gap < .001) continue;
+                const push = (room - gap) / gap;
+                position.x += dx * push + (steering ? 0 : dz * push * .5);
+                position.z += dz * push - (steering ? 0 : dx * push * .5);
+            }
+            stuck.current = !steering && Math.hypot(position.x - fromX, position.z - fromZ) < stride * .3 ? stuck.current + dt : Math.max(0, stuck.current - dt * .6);
             // nobody runs on the spot against a wall
             const went = Math.hypot(position.x - fromX, position.z - fromZ);
             if (went < stride * .5) g.speed = Math.max(went / Math.max(dt, .001), g.speed - brake * 2, 0);

@@ -141,10 +141,10 @@ export function buildTram() {
     return join(out);
 }
 
-/** A farm cart. `load` 0: household goods of people on the move, 1: sacks and hay, 2: a gun team's forage. */
-export function buildCart(load: 0 | 1 | 2) {
+/** A farm cart, `bare` of its wheels when they have to turn. `load` 0: household goods of people on the move, 1: sacks and hay, 2: a gun team's forage. */
+export function buildCart(load: 0 | 1 | 2, bare = false) {
     const random = mulberry32(300 + load), out: BufferGeometry[] = [], oak = '#77593a', dark = '#5c432c';
-    for (const s of [-1, 1]) out.push(...move(wheel(.6, 12, '#7b5a3c'), s * .82, .6, -1), ...move(wheel(.46, 10, '#7b5a3c'), s * .74, .46, 1.15), piece(slab([[1.8, .86], [1.8, 1.02], [1.2, 1.46], [-1.8, 1.56], [-1.8, .86]], .05, .01), oak, [s * .7, 0, 0]));
+    for (const s of [-1, 1]) out.push(...bare ? [] : [...move(wheel(.6, 12, '#7b5a3c'), s * .82, .6, -1), ...move(wheel(.46, 10, '#7b5a3c'), s * .74, .46, 1.15)], piece(slab([[1.8, .86], [1.8, 1.02], [1.2, 1.46], [-1.8, 1.56], [-1.8, .86]], .05, .01), oak, [s * .7, 0, 0]));
     for (let i = 0; i < 9; i++) out.push(box([1.4, .05, .38], [0, .84, -1.62 + i * .42], i % 2 ? oak : dark));
     for (const s of [-1, 1]) for (let i = 0; i < 6; i++) out.push(box([.09, .7, .06], [s * .74, 1.2, -1.6 + i * .6], dark));
     out.push(box([1.4, .6, .05], [0, 1.16, -1.8], oak), piece(pipe(.045, 3, .035, 8), oak, [0, .74, 2.9], AHEAD), piece(pipe(.03, 1.5, .03, 7), dark, [0, .74, 2.2], ACROSS));
@@ -160,10 +160,10 @@ export function buildCart(load: 0 | 1 | 2) {
 }
 
 /** A landau with its hood down: C-springs, lamps, two facing seats and a coachman's box. */
-export function buildLandau() {
+export function buildLandau(bare = false) {
     const out: BufferGeometry[] = [], paint = '#1f2733', line = '#a8432f';
     for (const s of [-1, 1]) {
-        out.push(...move(wheel(.62, 14, line), s * .78, .62, -1.05), ...move(wheel(.46, 12, line), s * .7, .46, 1.2));
+        if (!bare) out.push(...move(wheel(.62, 14, line), s * .78, .62, -1.05), ...move(wheel(.46, 12, line), s * .7, .46, 1.2));
         out.push(strip([[-.5, .72], [-.62, 1.02], ...arc(-1.05, .62, .74, .8, 2.7), [-1.72, .8]], .2, s * .78, paint), strip([[.72, .6], ...arc(1.2, .46, .56, 2.6, .5)], .18, s * .7, paint), piece(turned([[0, -.1], [.07, -.08], [.08, .1], [.03, .16], [0, .18]], 10), BRASS, [s * .62, 1.42, .95]));
     }
     out.push(piece(slab([[.78, 1.2], [.62, .74], [.3, .58], [-.5, .58], [-.86, .74], [-1.1, 1.24], [-1.02, 1.26], [-.72, .98], [-.1, .92], [.5, .98], [.7, 1.22]], 1.24, .05), paint), piece(slab([[.6, .8], [.3, .66], [-.5, .66], [-.8, .8]], 1.28, .02), line));

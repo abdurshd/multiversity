@@ -35,8 +35,8 @@ export function BreadLine({empty,animate}:{empty:boolean;animate:boolean}){
         return cart;
     },[empty]);
     const rails=useMemo(()=>[-1,1].flatMap(s=>[
-        b(1.8*s,.132,-5,.14,.025,67,'#7c8585'),b(1.8*s+.12,.133,-5,.08,.026,67,'#352f2d'),
-        ...Array.from({length:25},(_,i)=>b(1.85*s,.14,18-i*2.35,.24,.017,.24,iron))
+        b(1.22*s,.132,22,.12,.025,121,'#7c8585'),b(1.22*s+.11,.133,22,.07,.026,121,'#352f2d'),
+        ...Array.from({length:25},(_,i)=>b(1.27*s,.14,18-i*2.35,.24,.017,.24,iron))
     ]),[]);
     if(visiting)return null;
     return <>

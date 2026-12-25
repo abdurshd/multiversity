@@ -376,6 +376,53 @@ export class SoundEngine {
         for (let i = 0; i < 15; i++) this.burst(ctx.currentTime + i * .055 + Math.random() * .03, .05, .05 * (1 - i / 17), 'bandpass', 900 + Math.random() * 700, 1.2, this.stage[1 + i % 3] ?? this.sfxBus!);
     }
 
+    /** A driver wants the road free, in the manner of his time. */
+    makeWay(call: 'shout' | 'bell' | 'gong' | 'bulb' | 'horn' | 'chirp' | 'chime') {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('makeWay', 1.4)) return;
+        const t = ctx.currentTime;
+        switch (call) {
+            case 'shout':
+                // two open vowels, the second higher
+                for (const [at, from, to] of [[0, 210, 175], [.26, 275, 190]]) { this.tone(from, t + at, .2, .035, 'sawtooth', to); this.burst(t + at, .19, .05, 'bandpass', 760, 3); }
+                break;
+            case 'bell': for (let i = 0; i < 7; i++) this.tone(i % 2 ? 2350 : 2620, t + i * .055, .09, .02, 'triangle'); break;
+            case 'gong': for (const at of [0, .28, .46]) { this.tone(880, t + at, .5, .035, 'triangle'); this.tone(2210, t + at, .22, .012); } break;
+            case 'bulb': for (const at of [0, .3]) { this.tone(330, t + at, .2, .035, 'sawtooth', 236); this.burst(t + at, .16, .02, 'bandpass', 620, 4); } break;
+            case 'horn': for (const f of [392, 494]) { this.tone(f, t, .22, .028, 'square'); this.tone(f, t + .3, .34, .028, 'square'); } break;
+            case 'chirp': for (const at of [0, .11, .22]) this.tone(1500, t + at, .08, .025, 'sine', 2100); break;
+            default: for (const [at, f] of [[0, 784], [.16, 988], [.32, 1175]]) this.tone(f, t + at, .3, .025);
+        }
+    }
+
+    /** Wheels or hooves that go by close at hand; `near` runs from 0 to 1. */
+    passing(what: 'cart' | 'motor' | 'hum' | 'tram', near: number) {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || near <= 0 || !this.allow('passing', .3)) return;
+        const t = ctx.currentTime, vol = .035 * near, out = this.stage[2] ?? this.sfxBus!;
+        if (what === 'cart') { this.burst(t, .34, vol, 'lowpass', 520, .8, out); if (Math.random() < .3) this.tone(640 + Math.random() * 160, t, .16, vol * .25, 'triangle', 520, out); }
+        else if (what === 'motor') { this.tone(58 + Math.random() * 6, t, .36, vol * 1.1, 'sawtooth', undefined, out); this.burst(t, .34, vol * .5, 'lowpass', 340, .8, out); }
+        else if (what === 'tram') { this.burst(t, .36, vol * 1.3, 'lowpass', 300, .8, out); this.burst(t, .3, vol * .3, 'bandpass', 2400, 6, out); }
+        else this.tone(340, t, .36, vol * .3, 'sine', 352, out);
+    }
+
+    /** A foot in a puddle. */
+    splash() {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('splash', .16)) return;
+        const t = ctx.currentTime;
+        this.burst(t, .12, .07, 'bandpass', 900, .9);
+        for (let i = 0; i < 4; i++) this.burst(t + .05 + i * .035 + Math.random() * .02, .05, .035, 'highpass', 2400 + Math.random() * 1800, 1);
+    }
+
+    /** A cat that has been disturbed. */
+    mew() {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('mew', 4)) return;
+        this.tone(620, ctx.currentTime, .16, .022, 'triangle', 860);
+        this.tone(860, ctx.currentTime + .13, .3, .02, 'triangle', 480);
+    }
+
     /** A dog greets somebody. */
     bark() {
         const ctx = this.ctx;

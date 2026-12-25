@@ -42,6 +42,8 @@ export interface Live {
     rate: number;
     hidden: boolean;
     tint: Color;
+    /** Keeps his place whoever comes: in harness, on a box seat, holding a cart. */
+    fixed?: boolean;
 }
 
 const HEAD = /* glsl */`
@@ -202,7 +204,9 @@ function lives(members: Member[]): Live[] {
 /** Motions that leave a person free to step aside or to look round. */
 const FREE = new Set<ClipName>(['idle', 'breathe', 'look', 'wait', 'talk', 'talk2', 'listen', 'nod', 'think', 'walk', 'stroll', 'argue', 'cheer', 'clap']);
 const GOING = new Set<ClipName>(['walk', 'stroll']);
-const player = new Vector3(), lens = new Vector3();
+const player = new Vector3(), lens = new Vector3(), mover = new Vector3();
+/** What drives through the street, in the crowd's own space: x, z and reach of each. */
+const movers: number[] = [];
 
 /** Heads turn before bodies do: to the player who comes near, or down when something bursts. Writes [turn, nod, duck] for each; false when all are back at rest. */
 function lookUp(state: Live[], ways: Float32Array, looks: Float32Array, kin: number[], metre: number, now: number, dt: number) {
@@ -242,7 +246,7 @@ function makeWay(state: Live[], ways: Float32Array, metre: number, dt: number) {
     for (let i = 0; i < state.length; i++) {
         const l = state[i], a = i * 3;
         let x = 0, z = 0, turned = 0;
-        if (walker.active && !l.hidden && FREE.has(l.clip)) {
+        if (walker.active && !l.hidden && !l.fixed && FREE.has(l.clip)) {
             // nobody stands between the lens and the player
             const ex = player.x - lens.x, ez = player.z - lens.z, far = Math.hypot(ex, ez);
             const along = ((l.x - lens.x) * ex + (l.z - lens.z) * ez) / Math.max(.001, far * far);
@@ -265,6 +269,10 @@ function makeWay(state: Live[], ways: Float32Array, metre: number, dt: number) {
                     if (Math.abs(near) < 2.3) turned = Math.max(-1.1, Math.min(1.1, near)) * Math.min(1, (3.4 - gap) * .8);
                 }
             }
+        }
+        if (walker.active && !l.fixed && !l.hidden && FREE.has(l.clip)) for (let j = 0; j < movers.length; j += 3) {
+            const dx = l.x - movers[j], dz = l.z - movers[j + 1], room = movers[j + 2] + metre * .45, gap = Math.hypot(dx, dz);
+            if (gap < room) { const push = (room - gap) / Math.max(.05, gap); x += dx * push; z += dz * push; }
         }
         if (!x && !z && !turned && !ways[a] && !ways[a + 1] && !ways[a + 2]) continue;
         ways[a] += (x - ways[a]) * k;
@@ -347,6 +355,11 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
         if (home && !frozen && walker.active && upright) {
             player.copy(walker.position).applyMatrix4(world.copy(home.matrixWorld).invert());
             lens.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(world);
+            movers.length = 0;
+            for (const m of walker.movers) {
+                mover.set(m.x, walker.position.y, m.z).applyMatrix4(world);
+                movers.push(mover.x, mover.z, m.r / walker.metre * metre);
+            }
             stirred = makeWay(state, ways, metre, Math.min(delta, .1));
         }
         if (home && !frozen && upright) stirred = lookUp(state, ways, looks, kin, metre, now, Math.min(delta, .1)) || stirred;
