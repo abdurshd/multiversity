@@ -141,18 +141,18 @@ class Person:
                         im = Image.open(f'{folder}/Textures/{f}')
                         im = im.convert('RGBA' if part == 'opacity' and kind == 'color' else 'RGB')
                         self.tex[part, kind] = np.asarray(im.resize((size, size), Image.LANCZOS), np.uint8).copy()
-        self.drop = np.zeros(len(self.faces), bool)
+        self.drop = ['protect' in m.lower() for m in self.fmat]  # a surgeon's own cap and mask have a picture to themselves: ours are used
         self.pieces = []
         self.layers = []
         self.made = {}
         self.maps = {part: self.bake(part) for part in ('body', 'head')}
 
-    def bake(self, part):
+    def bake(self, part, only=None):
         """Rest position and normal of every texel, so paint can be placed by where it lands on the figure."""
         n = self.size
         pos, nor, hit = np.zeros((n, n, 3), np.float32), np.zeros((n, n, 3), np.float32), np.zeros((n, n), np.uint8)
         for i, f in enumerate(self.faces):
-            if self.part(i) != part:
+            if self.part(i) != part or only and not only(i):
                 continue
             uv = np.stack([self.fuv[i][:, 0] % 1.0000001, 1 - self.fuv[i][:, 1] % 1.0000001], 1) * n
             P, N = self.co[list(f)], self.nrm[list(f)]
@@ -245,11 +245,47 @@ class Person:
             out.append(max(set(d), key=d.count))
         return out
 
+    @functools.cached_property
+    def islands(self):
+        """Which piece of the avatar's picture a face lies on: a shoe, a trouser leg and a jacket are pieces of their own."""
+        key = {}
+        ids = [[key.setdefault((v, *np.round(uv, 4)), len(key)) for v, uv in zip(f, self.fuv[i])] for i, f in enumerate(self.faces)]
+        up = list(range(len(key)))
+
+        def root(x):
+            while up[x] != x:
+                up[x] = up[up[x]]
+                x = up[x]
+            return x
+        for q in ids:
+            for x in q[1:]:
+                up[root(x)] = root(q[0])
+        return [root(q[0]) for q in ids]
+
+    @functools.cached_property
+    def pieces_worn(self):
+        """The islands that reach the shin, and those that reach the chest without going down to the knee."""
+        shin, knee, chest = self.joints['Bip01 L Foot'][2] + .1, self.joints['Bip01 L Calf'][2], self.body.waist + .12
+        legs, tops, low = set(), set(), set()
+        for i, f in enumerate(self.faces):
+            z = self.co[list(f)][:, 2].mean()
+            if self.part(i) != 'body':
+                continue
+            if shin < z < knee:
+                legs.add(self.islands[i])
+            if z < knee + .06:
+                low.add(self.islands[i])
+            if z > chest and self.region(i) == 'torso':
+                tops.add(self.islands[i])
+        return legs, tops - low
+
     def cloth(self, i, waist=False):
         """The region a garment belongs to: a cuff hangs over the hand, a trouser leg over the shoe."""
         r = self.region(i)
-        if r == 'foot' and self.co[list(self.faces[i])][:, 2].mean() > .085 * self.co[:, 2].max() / 1.8:
-            return 'calf'
+        if r in ('foot', 'calf') and self.part(i) == 'body' and self.co[list(self.faces[i])][:, 2].max() < self.joints['Bip01 L Calf'][2]:
+            return 'calf' if self.islands[i] in self.pieces_worn[0] else 'foot'
+        if r == 'thigh' and self.part(i) == 'body' and self.islands[i] in self.pieces_worn[1]:
+            return 'torso'  # the hem of a jacket or shirt
         if r == 'hand' and self.part(i) == 'body':
             if not hasattr(self, 'palm'):  # what the fingers look like tells skin or glove from sleeve
                 self.lab = cv2.cvtColor(self.tex['body', 'color'], cv2.COLOR_RGB2LAB).astype(np.float32)
@@ -282,8 +318,10 @@ class Person:
         hsv = cv2.cvtColor(t, cv2.COLOR_RGB2HSV)
         return (hsv[..., 0] < 19) & (hsv[..., 1] > 45) & (hsv[..., 1] < 190) & (hsv[..., 2] > 70)
 
-    def dye(self, regions, color, keep=None, contrast=.75, soft=0, part='body', test=None):
+    def dye(self, regions, color, keep=None, contrast=None, soft=0, wool=0, part='body', test=None):
         """Give a region a new cloth colour. The folds and seams of the original stay."""
+        if contrast is None:  # one suit was photographed in glossy cloth: in full strength its shine reads as stains
+            contrast = .3 if self.spec['avatar'] == 'Business_Male_01' else .75
         t = self.tex[part, 'color']
         m = self.mask(regions, part, test)
         lum = t.astype(np.float32).mean(2) / 255
@@ -299,10 +337,16 @@ class Person:
         d = np.clip(1 + (d - 1) * contrast, .35, 1.7)[..., None]
         a = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.1)[..., None]
         self.tex[part, 'color'] = np.clip(t * (1 - a) + np.clip(rgb(color) * d, 0, 1) * 255 * a, 0, 255).astype(np.uint8)
+        if wool and (part, 'normal') in self.tex:  # folds stay, the rivets, pockets and grain of denim go
+            n = self.tex[part, 'normal'].astype(np.float32)
+            size = n.shape[1::-1]
+            b = cv2.resize(a, size, interpolation=cv2.INTER_LINEAR)[..., None]
+            flat = cv2.GaussianBlur(n, (0, 0), wool * n.shape[0] / t.shape[0])
+            self.tex[part, 'normal'] = np.clip(n * (1 - b) + flat * b, 0, 255).astype(np.uint8)
 
     def hide(self, regions, test=None):
         for i in range(len(self.faces)):
-            if self.part(i) == 'body' and self.region(i) in regions and (test is None or test(self.co[list(self.faces[i])].mean(0))):
+            if self.part(i) == 'body' and (self.region(i) in regions or self.cloth(i) in regions) and (test is None or test(self.co[list(self.faces[i])].mean(0))):
                 self.drop[i] = True
 
     # ── clothes grown from the body surface ──
@@ -373,6 +417,8 @@ class Person:
         at = cut(self.co)
         for i, f in enumerate(self.faces):
             if self.part(i) != 'opacity' and self.region(i) not in ('hand', 'foot') and self.co[list(f)][:, 2].min() > (low or self.body.waist - .02) and at[list(f)].min() > margin:
+                if low and self.islands[i] in self.pieces_worn[0]:
+                    continue  # trousers show below an open waistcoat
                 if self.part(i) == 'body' or self.co[list(f)][:, 2].max() < self.joints['Bip01 Neck'][2] + .01:
                     self.drop[i] = True
 
@@ -412,6 +458,8 @@ class Person:
                     nr = np.r_[nr, [nr[a] * (1 - t) + nr[b] * t for a, b, t in made]]
                     w += [mix(w[a], w[b], t) for a, b, t in made]
                     dom += [dom[a] for a, b, t in made]
+            if not faces:  # nothing of the body lies inside the cut
+                return
             live = sorted({v for f in faces for v in f})
             renum = {v: i for i, v in enumerate(live)}
             faces = [tuple(renum[v] for v in f) for f in faces]
@@ -606,7 +654,7 @@ class Person:
             if linen:
                 self.shell(linen, WORN, offset + lift - .0015, [lambda c: np.where(self.front(c), off(c) + width / 2 + .011, -1), lambda c: width / 2 - .004 - off(c), lambda c: c[:, 2] - z1 + .01, throat])
             self.shell(material, WORN, offset + lift, [lambda c: np.where(self.front(c), off(c) + width / 2, -1), lambda c: width / 2 - off(c), lambda c: c[:, 2] - z1 + .01, throat])
-        self.shell(material, WORN, offset + .004, [lambda c: width * .8 - self.round_neck(c)[0], lambda c: .45 - self.round_neck(c)[1], lambda c: n + .03 - c[:, 2], lambda c: c[:, 2] - n + width * 1.4])
+        self.shell(material, WORN, offset + .004, [lambda c: max(width * .8, .03) - self.round_neck(c)[0], lambda c: .45 - self.round_neck(c)[1], lambda c: n + .03 - c[:, 2], lambda c: c[:, 2] - n + width * 1.4])
         self.collar(material, .02, .003, .8)
 
     def yoke(self, material, reach, point, offset, open_=None, rise=.02, stand=True, tips=0.0, sides=None):
@@ -614,7 +662,7 @@ class Person:
         n = self.joints['Bip01 Neck'][2]
         far = lambda c: reach + point * np.clip(self.round_neck(c)[1], 0, 1) ** 4 + tips * self.front(c) * np.clip(1 - np.abs(np.abs(c[:, 0]) - .03) / .026, 0, 1)
         cuts = [lambda c: far(c) - self.round_neck(c)[0], lambda c: n + rise + .008 - .016 * self.round_neck(c)[1] - c[:, 2]]
-        cuts.append(lambda c: c[:, 2] - n + np.where(self.front(c), reach + .022 + point + tips if tips else 9.0, reach * 1.25 + .012))
+        cuts.append(lambda c: c[:, 2] - n + np.where(self.front(c), reach + .022 + point + tips if tips else .4, reach * 1.25 + .012))
         if open_ is not None:
             cuts.insert(0, lambda c: np.where(self.front(c), np.abs(c[:, 0]) - open_(c[:, 2]), 9.0))
         if sides:  # beside the throat it would come through the waistcoat
@@ -1155,6 +1203,48 @@ class Person:
             t = t * (1 - a[..., None]) + tone * a[..., None]
         self.tex['head', 'color'] = np.clip(t, 0, 255).astype(np.uint8)
 
+    def crown(self):
+        """The hair under a hat, where the avatar's own cap left the head open. It lies just inside the skull and shows only through the gap."""
+        b, turns = self.body, 40
+        used = sorted({v for i, f in enumerate(self.faces) if not self.drop[i] and self.part(i) == 'head' for v in f})
+        c = self.co[used]
+        c = c[(c[:, 2] > b.eye - .005) & (c[:, 2] < b.eye + .07)]
+        a = np.arange(turns) * 2 * math.pi / turns
+        ring = np.array([[math.sin(t) * b.skull[0], math.cos(t) * b.skull[1]] for t in a])
+        far = np.hypot(*ring.T)
+        if len(c):
+            spot = np.round(np.arctan2(c[:, 0], c[:, 1] - b.skull_y) / (2 * math.pi) * turns).astype(int) % turns
+            for k in range(turns):
+                near = np.hypot(c[spot == k, 0], c[spot == k, 1] - b.skull_y)
+                if len(near):
+                    far[k] = min(far[k] * 1.04, near.max())
+        ring *= (far / np.hypot(*ring.T))[:, None]
+        rows = [np.column_stack([ring[:, 0] * k, b.skull_y + ring[:, 1] * k, np.full(turns, b.eye + z)]) for z, k in ((-.004, .93), (.02, .975), (.045, .98), (.07, .96), (.095, .86), (.115, .66), (.128, .34), (.133, .02))]
+        pos, _, hit = self.maps['head']
+        beside = (pos[..., 1] > b.skull_y + .02) & (np.abs(pos[..., 2] - b.eye - .005) < .02) & (hit > .5)
+        t = self.tex['head', 'color'].astype(np.float32)
+        tone = np.median(t[beside], 0) if beside.any() else np.array([58, 42, 32])
+        if tone.mean() > 120:  # skin: a shaven neck says nothing about the hair
+            tone = np.array([58, 42, 32])
+        self.made['crown'] = '#%02x%02x%02x' % tuple(int(x) for x in tone)
+        self.pieces.append(G.grid(G.Piece('crown'), rows, [{'Bip01 Head': 1.0}] * (len(rows) * turns), uvscale=(6, 2)))
+
+    def under_scarf(self):
+        """Presses the hair flat, so that a headscarf lies over it."""
+        b, rings = self.body, np.array(sorted(G.SCARF[1:]))
+        used = sorted({v for i, f in enumerate(self.faces) if self.part(i) == 'head' for v in f})
+        c = self.co[used]
+        back, up = c[:, 1] - b.skull_y, c[:, 2] - b.eye - G.SCARF_UP
+        wide, top, low = (np.interp(np.minimum(back, .1), rings[:, 0], rings[:, k]) for k in (1, 2, 3))
+        out = np.hypot(c[:, 0] / wide, up / np.where(up > 0, top, low)) / .955
+        # the face stays as it is; only what is above the brow or beside the ears gives way
+        press = (out > 1) & (up > -.09) & ((back > -.05) | (up > .066))
+        c[press, 0] /= out[press]
+        c[press, 2] = b.eye + G.SCARF_UP + up[press] / out[press]
+        nape = (up <= -.09) & (back > .058)
+        c[nape, 1] = b.skull_y + .058
+        self.co[used] = c
+
     def fit(self, hat, clear=.0035):
         """Widens a hat wherever the brow or the hair would come through it."""
         b, turns, tall = self.body, 40, .008
@@ -1212,6 +1302,27 @@ class Person:
                     t = t.copy()
                     t[~keep] = np.median(t[keep], 0) if kind == 'color' else (128, 128, 255)
                     self.tex[part, kind] = t
+
+    def margins(self, reach=14):
+        """The colour at the edge of every patch runs on past it, so that no pale line shows where two patches meet."""
+        for part in ('body', 'head'):
+            if (part, 'color') not in self.tex:
+                continue
+            hit = np.zeros((self.size, self.size), np.uint8)
+            for i, uv in enumerate(self.fuv):
+                if self.part(i) == part and not self.drop[i]:
+                    cv2.fillPoly(hit, [np.round(np.stack([uv[:, 0] % 1.0000001, 1 - uv[:, 1] % 1.0000001], 1) * self.size * 8 - 4).astype(np.int32)], 255, shift=3)
+            if not hit.any():
+                continue
+            far, label = cv2.distanceTransformWithLabels(255 - hit, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+            y, x = np.nonzero(hit)
+            at = np.zeros((label.max() + 1, 2), int)
+            at[label[y, x]] = np.stack([y, x], 1)
+            rim = (hit == 0) & (far < reach)
+            y, x = at[label[rim]].T
+            t = self.tex[part, 'color']
+            t[rim] = t[y, x]
+            self.tex[part, 'color'] = t
 
     def crowd(self, path, levels=(9000, 3000, 950)):
         """One mesh, one material, three levels of detail: for people drawn by the hundred.
@@ -1460,6 +1571,49 @@ def lend(rb, avatar='Female_Adult_02'):
     LEGS['joints'] = q.joints
 
 
+def chignon(p):
+    """A pony-tail pinned up: whatever hangs from the back of the head is gathered into a knot."""
+    back = {}
+    for i, f in enumerate(p.faces):
+        if p.part(i) in ('head', 'opacity') and not p.drop[i]:
+            back.setdefault(p.islands[i], set()).update(f)
+    ids = np.array(sorted({v for q in back.values() if p.co[list(q)][:, 1].min() > p.body.skull_y + .035 for v in q}), int)
+    if not len(ids):
+        return
+    hair = set(ids.tolist())
+    c = p.co[ids]
+    # low at the back of the head, touching it
+    z = p.body.eye - .022
+    skull = np.array([q for i, f in enumerate(p.faces) if p.part(i) == 'head' for v in f if v not in hair for q in [p.co[v]] if abs(q[0]) < .035 and abs(q[2] - z) < .03])
+    knot = np.array([0, skull[:, 1].max() + .014, z])
+    size = np.array([.05, .031, .045])
+    d = (c - knot) / size
+    length = np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-6)
+    p.co[ids] = knot + d * np.tanh(length) / length * size
+
+
+def draw_in(p, top, thick):
+    """Stockings, gaiters and boots follow the leg: from `top` down the wide trousers are taken in to the calf."""
+    loose = {v for i, f in enumerate(p.faces) if p.part(i) == 'body' and p.cloth(i) in ('calf', 'thigh') for v in f if p.co[v][2] < top + .03}
+    if not loose:
+        return
+    ids = np.array(sorted(loose))
+    for side in 'LR':
+        a, b = np.array(p.joints[f'Bip01 {side} Calf']), np.array(p.joints[f'Bip01 {side} Foot'])
+        mine = ids[np.sign(p.co[ids][:, 0]) == np.sign(b[0])]
+        c = p.co[mine]
+        t = (a[2] - c[:, 2]) / (a[2] - b[2])
+        size = np.interp(t, [-.1, .1, .28, .5, .72, .9, 1.05, 1.3], [.066, .058, .060, .053, .042, .037, .040, .043]) * (a[2] - b[2]) / .4 + thick
+        axis = a + (b - a) * np.clip(t, -.1, 1.02)[:, None]
+        axis[:, 1] += np.interp(t, [0, .28, .7, 1], [.0, .012, .004, .0])  # the calf is behind the shin
+        off = c[:, :2] - axis[:, :2]
+        r = np.linalg.norm(off, axis=1)
+        near = G.smooth(top + .03, top - .005, c[:, 2])
+        c[:, :2] = axis[:, :2] + off * (1 + (np.minimum(1, size / np.maximum(r, 1e-6)) - 1) * near)[:, None]
+        c[:, 2] = np.where(t > 1, b[2] - (b[2] - c[:, 2]) * .35, c[:, 2])
+        p.co[mine] = c
+
+
 def lent_legs(p, stockings, shoes):
     knee, ankle = 'Bip01 {} Calf', 'Bip01 {} Foot'
     p.hide(('thigh', 'calf', 'foot'))
@@ -1511,7 +1665,7 @@ def dress(p):
         for i, f in enumerate(p.faces):
             u, v = p.fuv[i].mean(0) % 1.0000001
             c = p.co[list(f)].mean(0)
-            if p.part(i) == 'head' and v < .27 and u > .3 or p.part(i) == 'body' and c[2] > neck - .012 and (abs(c[0]) < .16 or c[2] > neck + .02):
+            if p.part(i) == 'head' and v < .27 and u > .3 or p.part(i) == 'body' and c[2] > p.body.eye - .03 or s['strip'] != 'cap' and p.part(i) == 'body' and c[2] > neck - .012 and (abs(c[0]) < .16 or c[2] > neck + .02):
                 p.drop[i] = True
         # what the cap left on the hair beside it
         t, at = p.tex['head', 'color'].astype(np.float32), p.maps['head'][0]
@@ -1521,11 +1675,14 @@ def dress(p):
         for i in range(len(p.faces)):
             if p.part(i) == 'opacity':
                 p.drop[i] = True
-    if s.get('hat') in ('shawl', 'platok'):  # a knot of hair would come through the cloth
+    if s.get('hat') in ('shawl', 'platok'):  # hair would come through the cloth
+        p.under_scarf()
         for i, f in enumerate(p.faces):
             at = p.co[list(f)].mean(0)
             if p.part(i) == 'head' and at[1] > p.body.skull_y + .02 and at[2] > p.body.eye - .1:
                 p.drop[i] = True
+    if s.get('pinned'):
+        chignon(p)
     shirt = None
     if s.get('shirt'):  # a coloured shirt shows in the opening of the jacket
         hsv = cv2.cvtColor(p.tex['body', 'color'], cv2.COLOR_RGB2HSV).astype(np.float32)
@@ -1535,27 +1692,41 @@ def dress(p):
         shirt = cv2.GaussianBlur(cv2.morphologyEx(red.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 1)
         light = p.tex['body', 'color'].astype(np.float32).mean(2)
         light = np.clip(1 + (light / max(float(np.median(light[red])) if red.any() else 1, 1) - 1) * .22, .72, 1.12)
+    cut_off = not skirted(s) and any(s.get(k) for k in ('stockings', 'boots', 'puttees'))
+    even = p.tex['body', 'color'].shape[0]
     for region, color in s.get('dye', {}).items():
         opts = {}
+        if cut_off and 'thigh' in region and not any('calf' in k for k in s['dye']):
+            region += '+calf'
         if isinstance(color, (list, tuple)):
             color, opts = color
+        elif s.get('shell') and ('thigh' in region or 'calf' in region):  # smooth cloth trousers in place of the avatar's jeans
+            opts = dict(soft=even / 170, contrast=.6, wool=even / 200)
         p.dye(region.split('+'), color, **opts)
     if shirt is not None:
         p.paint('body', shirt, rgb(s['shirt']) * light[..., None])
     pos, nor, _ = p.maps['body']
+    if cut_off:  # on some avatars the lining of a coat shares its place on the picture with the trousers
+        leg, _, on = p.bake('body', lambda i: p.cloth(i) in ('calf', 'foot', 'thigh'))
+        pos = np.where(on[..., None], leg, pos)
     z = pos[..., 2]
     legs = p.mask(('calf', 'foot', 'thigh')).astype(np.float32)
     if s.get('stockings') and not skirted(s):
-        p.paint('body', G.smooth(knee + .03, knee + .02, z) * legs, s['stockings'], .5)
-        p.paint('body', G.smooth(foot + .02, foot + .01, z) * legs, s.get('shoes', '#221c18'), .7)
+        p.dye(('calf',), s['stockings'], soft=even / 90, contrast=.3, wool=even / 90, test=lambda c: c[2] < knee - .03)
+        p.paint('body', G.smooth(knee + .03, knee + .02, z) * p.mask(('calf', 'thigh')), s['stockings'], .3)
+        p.dye(('foot',), s.get('shoes', '#221c18'), contrast=.6)
     if s.get('boots'):
         high = {'low': foot + .06, 'mid': knee - .15, 'high': knee - .03}[s.get('boot', 'high')]
-        p.paint('body', G.smooth(high + .004, high - .004, z) * legs, s['boots'], .8)
+        if s.get('boot') != 'low':
+            p.dye(('calf',), s['boots'], soft=even / 120, contrast=.45, wool=even / 120, test=lambda c: c[2] < high - .045)
+        p.paint('body', G.smooth(high + .004, high - .004, z) * legs, s['boots'], .8 if s.get('boot') == 'low' else .4)
     if s.get('puttees'):
         band = G.smooth(knee - .05, knee - .06, z) * G.smooth(foot + .05, foot + .06, z) * legs
         wrap = .86 + .14 * np.sin((z + pos[..., 0] * .35) * 2 * math.pi / .036)
         p.paint('body', band, rgb(s['puttees']) * wrap[..., None])
         p.paint('body', G.smooth(foot + .06, foot + .05, z) * legs, s.get('shoes', '#3a2a1e'), .7)
+    if cut_off and s.get('boot') != 'low':
+        draw_in(p, {'mid': knee - .15}.get(s.get('boot'), knee - .03) if s.get('boots') else knee - .05 if s.get('puttees') else knee + .02, .009 if s.get('boots') else .004)
 
     def cuff(c):  # stop the sleeve at the wrist
         out = np.full(len(c), 9.0)
@@ -1600,10 +1771,11 @@ def dress(p):
         p.dye(('arm',), '#e4decf', keep='skin', contrast=.3)  # what shows below the new sleeve is a shirt cuff
     if white:  # the colour the body's own clothes were dyed goes to the shirt or waistcoat sewn in their place
         p.made['shirt' if g in ('waistcoat', 'labcoat') or s.get('cravat') in ('tie', 'bowtie') else 'vest'] = white
+    legs_dye = None
     if white and g in ('frock', 'tailcoat', 'greatcoat', 'tunic', 'labcoat', 'waistcoat'):  # below the waist that body wears trousers, not a shirt
         legs_dye = next((c if isinstance(c, str) else c[0] for k, c in s.get('dye', {}).items() if 'thigh' in k), None)
         if legs_dye:
-            p.paint('body', G.smooth(top + .012, top + .002, z) * p.mask(('torso',)).astype(np.float32), legs_dye, .4)
+            p.paint('body', G.smooth(top + .012, top + .002, z) * (p.mask(('torso',)) & ~p.mask(('thigh', 'calf'))), legs_dye, .4)
     if s.get('shell') and g not in ('robe', 'open-robe') and not s.get('boots') and not s.get('stockings') and not any('foot' in k for k in s.get('dye', {})):
         p.dye(('foot',), s.get('shoes', '#2b221c'), contrast=.5)  # leather shoes instead of the avatar's trainers
     if g == 'robe':
@@ -1686,6 +1858,20 @@ def dress(p):
             full, away = top - (spec['bottom'] if sack else hip), lambda half: lambda z: half(z) + (.2 if sack else .05) * np.clip(top - .08 - z, 0, 1)
         if s.get('shell'):
             open_ = bool(s.get('vest'))
+            if g == 'tunic' and not open_:  # the avatar's own coat may be longer than the tunic: its hem would show below, where trousers belong
+                worn = [p.co[list(f)][:, 2].max() for i, f in enumerate(p.faces) if p.part(i) == 'body' and p.islands[i] in p.pieces_worn[0]]
+                if worn and max(worn) > spec['bottom'] + .07:
+                    for i, f in enumerate(p.faces):
+                        if p.part(i) == 'body' and p.region(i) in ('thigh', 'torso') and p.islands[i] not in p.pieces_worn[0] and p.co[list(f)][:, 2].mean() < spec['bottom'] + .055:
+                            p.drop[i] = True
+            if legs_dye and (open_ or g == 'waistcoat'):  # the top of the trousers, which the avatar's own jacket took the place of
+                p.made['trousers'] = legs_dye
+                worn = [p.co[v] for i, f in enumerate(p.faces) if p.part(i) == 'body' and p.islands[i] in p.pieces_worn[0] for v in f]
+                waistband = max([c[2] for c in worn if abs(c[0]) < .05 and c[1] < cy[1]], default=hip) - .015
+                p.shell('trousers', WORN, .0015, [lambda c: top + .012 - c[:, 2], lambda c: c[:, 2] - waistband, *([lambda c: .26 - np.abs(c[:, 0])] if g == 'waistcoat' else [lambda c: .1 - np.abs(c[:, 0]), lambda c: j['Bip01 Spine1'][1] - c[:, 1]])])
+                for i, f in enumerate(p.faces):  # and the hem and lining of that jacket
+                    if p.part(i) == 'body' and p.region(i) in ('thigh', 'torso') and p.islands[i] not in p.pieces_worn[0] and p.co[list(f)][:, 2].mean() < top:
+                        p.drop[i] = True
             width = min(max(s.get('vest') or 0, .058), .074)
             if g == 'waistcoat':
                 p.shell('shirt', WORN, .003, up(cuff, .04) + ([lambda c: neck + .004 - c[:, 2]] if s.get('neckline') == 'band' else []), sleeve=.014, folds=.002)
@@ -1813,6 +1999,8 @@ def dress(p):
     if s.get('mask'):
         p.made['mask'] = s['mask']
         p.cover_mouth(s['mask'])
+    if s.get('hat') and (s.get('cap') or s.get('strip')) and not s['avatar'].startswith('Pilot_'):
+        p.crown()
     if s.get('hat'):
         hat = G.headwear(s['hat'], p.body)
         if s['hat'] == 'plumed' and s['avatar'].startswith('Pilot_'):  # the forehead of these two ends lower than others
@@ -1871,6 +2059,7 @@ def main():
                 p.reshape(**spec['head'])
             dress(p)
             p.tidy()
+            p.margins()
             write = p.crowd if spec.get('crowd') else p.write
             print(spec['id'], *write(os.path.join(out, spec['id'] + '.glb')), flush=True)
 

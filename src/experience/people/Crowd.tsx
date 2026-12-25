@@ -12,6 +12,7 @@ import { useTier, type Tier } from '../look/tier';
 import { packPose, RESTLESS, scatter, secondPose } from './restless';
 import { CLOTH_PLACE, clothFrame, crowdShine } from './skin';
 import { STEP } from './casting';
+import { clothOf } from './cloth';
 import { blow } from '../director/shake';
 
 export interface Member {
@@ -164,7 +165,7 @@ function build(bake: Bake, geometry: BufferGeometry, count: number) {
 
 /** Kinds that come with more than one face. Members take turns, so that neighbours differ. */
 const TWINS: Record<string, readonly string[]> = Object.fromEntries(Object.entries({
-    '-b': ['adrian', 'musketeer', 'grenadier', 'timurid-woman', 'hanbok-man', 'hanbok-woman', 'east-officer', 'east-general', 'guard-1825', 'officer-1825-bare', 'victorian-gent', 'victorian-free', 'general', 'suit-man',
+    '-b': ['adrian', 'musketeer', 'grenadier', 'hessian', 'timurid-woman', 'hanbok-man', 'hanbok-woman', 'east-officer', 'east-general', 'guard-1825', 'officer-1825-bare', 'victorian-gent', 'victorian-free', 'general', 'suit-man',
         'timurid-elder', 'fez-man', 'korea-man', 'colonial-man', 'colonial-worker', 'sansculotte', 'victorian-man', 'worker', 'coat-man', 'cap-worker', 'suit-hat', 'nurse', 'coat-woman'],
     '-b -c': ['pva', 'civilwar', 'timurid-man', 'timurid-spear', 'brodie', 'm1', 'stahlhelm', 'soldier-1914', 'greatcoat-1917'],
 }).flatMap(([more, kinds]) => kinds.map(kind => [kind, [kind, ...more.split(' ').map(suffix => kind + suffix)]])));
@@ -209,7 +210,7 @@ const world = new Matrix4();
 function lives(members: Member[]): Live[] {
     return members.map((m, i) => ({
         x: m.position[0], y: m.position[1], z: m.position[2], facing: m.facing ?? 0, size: m.size ?? 1, pitch: 0, clip: m.clip ?? 'idle',
-        since: -(m.phase ?? (i * 7.31) % 9), rate: 1, hidden: false, tint: new Color(m.tint ?? '#ffffff'),
+        since: -(m.phase ?? (i * 7.31) % 9), rate: 1, hidden: false, tint: new Color(m.tint ?? clothOf(m.kind, i)),
     }));
 }
 
