@@ -22,7 +22,9 @@ export function asked(prompt: string, room = 92): { lead: string; question: stri
     // the question itself, wherever it stands; otherwise the last thing said
     const at = Math.max(...all.map((line, i) => /[?？]["”»’)]*$/.test(line) ? i : -1));
     const [question = prompt] = all.splice(at < 0 ? all.length - 1 : at, 1);
-    return { lead: all.join(' '), question };
+    const lead = all.join(' ');
+    // a word or two ("Dawn.") is no line of its own
+    return width(lead) < 24 ? { lead: '', question: prompt } : { lead, question };
 }
 
 /** Which sentence of a battle's briefing gives the order, where it is not the last one. */
