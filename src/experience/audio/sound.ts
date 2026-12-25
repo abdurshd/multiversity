@@ -55,7 +55,8 @@ export type Ground = 'stone' | 'snow' | 'wood' | 'metal' | 'earth' | 'grass' | '
 
 /** What the player walks on, for the sound of the steps. */
 export function groundOf(env: EnvironmentId): Ground {
-    if (/winter|chosin|senate|valley-forge|petrograd|union-square|reykjavik/.test(env)) return 'snow';
+    if (/winter|chosin|senate|valley-forge|siberia/.test(env)) return 'snow';
+    if (/reykjavik/.test(env)) return 'gravel';
     if (/midway|b59/.test(env)) return 'metal';
     if (/hall|southwick|white-house|serpukhov|burgerbrau|hospital|ward|office|court|control|depot/.test(env)) return 'wood';
     if (/gettysburg|marne|front|springfield|antietam|steppe|mars/.test(env)) return 'earth';
@@ -413,6 +414,32 @@ export class SoundEngine {
         const t = ctx.currentTime;
         this.burst(t, .12, .07, 'bandpass', 900, .9);
         for (let i = 0; i < 4; i++) this.burst(t + .05 + i * .035 + Math.random() * .02, .05, .035, 'highpass', 2400 + Math.random() * 1800, 1);
+    }
+
+    /** The bell on a shop door: struck twice, and it rings on. */
+    shopBell() {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('shopBell', .8)) return;
+        for (const [at, part] of [[.22, 1], [.42, .7], [.7, .5], [.98, .3]]) for (const [pitch, loud, long] of [[2140, .045, .9], [3420, .02, .5], [5130, .012, .25]]) this.tone(pitch, ctx.currentTime + at, long, loud * part, 'sine', pitch * .998);
+    }
+
+    /** Four strokes of a pump handle, and the water that comes with them. */
+    pump() {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('pump', 1.5)) return;
+        const t = ctx.currentTime + .25;
+        for (let i = 0; i < 3; i++) { this.tone(310 - i * 14, t + i * .9, .2, .02, 'sawtooth', 210); this.burst(t + .04 + i * .9, .12, .05, 'bandpass', 520, 3); }
+        for (let i = 0; i < 26; i++) this.burst(t + .5 + i * .1 + Math.random() * .03, .13, .028, 'bandpass', 1500 + Math.random() * 1700, 1.1);
+    }
+
+    /** Somebody sits down to listen: the street comes nearer, the music steps back. */
+    linger(on: boolean) {
+        const ctx = this.ctx;
+        if (!ctx) return;
+        const level: Record<Ambience, number> = { wind: .09, snow: .07, sea: .07, field: .08, interior: .035, city: .035 };
+        if (this.amb) this.amb.gain.gain.setTargetAtTime(level[this.amb.kind] * (on ? 2.1 : 1), ctx.currentTime, 1.4);
+        if (this.pad) this.pad.gain.gain.setTargetAtTime(on ? .011 : .03, ctx.currentTime, 1.6);
+        if (on && this.amb) for (const at of [.8, 3.1, 5.6]) this.life(this.amb.kind, ctx.currentTime + at);
     }
 
     /** A cat that has been disturbed. */

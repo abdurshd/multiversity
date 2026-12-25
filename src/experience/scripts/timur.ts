@@ -304,7 +304,7 @@ export const timurScript: ExperienceScript = {
                 { id: 'shahrukh', position: [-2, 0, 13], facing: 0.4, pose: 'idle' },
                 { id: 'ulugh-beg', position: [4, 0, 13], facing: -0.15, pose: 'think' },
             ],
-            prompt: 'Explore Samarkand — drag to look around, click the glowing markers. The war council awaits.',
+            prompt: 'Walk through Samarkand. The war council awaits.',
             camera: { position: [13, 23, 43], target: [0, 4, -3] },
             deeds: [{
                 id: 'water', at: [-5, 0, 5.4], verb: 'Draw water', hold: 1.2,

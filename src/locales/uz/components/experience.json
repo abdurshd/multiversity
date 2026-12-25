@@ -209,13 +209,26 @@
     "history_broken_sub": "Shu yerdan yangi vaqt chizigʻi boshlanadi."
   },
   "walk": {
-    "overview": "Umumiy koʻrinish",
-    "on_foot": "Piyoda yurish",
-    "places": "Joylar",
-    "hint": "Yurish uchun yerga bosing. W A S D tugmalari ham ishlaydi.",
-    "go_to": "Borish: {{place}}",
+    "overview": "Yuqoridan koʻrish",
+    "on_foot": "Koʻchaga qaytish",
+    "reveal": "Maqsad va joylarni koʻrsatish (Tab)",
+    "talk_to": "{{name}} bilan gaplashish",
     "stay": "Yana aylanib chiqish",
-    "back": "Davom etish"
+    "back": "Davom etish",
+    "rest": {
+      "bench": "Oʻtirish",
+      "fire": "Qoʻllarni isitish",
+      "door": "Qoʻngʻiroqni chalish",
+      "cart": "Aravani itarish",
+      "pump": "Suv tortish"
+    },
+    "leave": {
+      "bench": "Turish",
+      "fire": "Yurib ketish",
+      "door": "Yurib ketish",
+      "cart": "Qoʻyib yuborish",
+      "pump": "Yurib ketish"
+    }
   },
   "dispatch": {
     "history": "Tarixda shunday boʻlgan",
@@ -248,9 +261,9 @@
     "replay": "Oʻrganishni qayta boshlash",
     "reset": "Oʻyin davomida maslahatlar yana koʻrinadi.",
     "intro": "Koʻchalarni kezing, guvohlarni tinglang va keyin nima boʻlishini hal qiling. Urushda qoʻshinga boshchilik qiling. Yakunda oʻz dunyongizni haqiqiy tarix bilan solishtiring.",
-    "walk": "Yurish uchun yerni bosing yoki W A S D tugmalaridan foydalaning, yugurish uchun Shiftni bosib turing. Atrofga qarash uchun sichqonchani bosib suring.",
+    "walk": "Yurish uchun W A S D yoki yerga bosing, yugurish uchun Shift. Atrofga qarash uchun sichqonchani bosib suring.",
     "walkTouch": "Yurish uchun yerni bosing. Atrofni koʻrish uchun ekranda barmogʻingizni suring.",
-    "talk": "Belgiga yaqinlashing va suhbatlashish yoki joyni koʻzdan kechirish uchun nomini bosing. Tillarang belgi voqeani davom ettiradi.",
+    "talk": "Odam yoki narsaga yaqinlashib E tugmasini bosing yoki belgisini bosing. Tillarang belgi voqeani davom ettiradi, Tab uni yana koʻrsatadi. C bilan sekin yurasiz. H suratga olish uchun ekrandagi yozuvlarni yashiradi.",
     "choice": "Yoʻlni tanlash uchun ustiga bosing. ◆ tarixda tanlangan yoʻlni bildiradi.",
     "map": "Yulduzcha jang joyini bildiradi. Rangli yoʻllarni kuzatib, soʻng jang maydoniga oʻting.",
     "orders": "Maydonning istalgan joyini bosing: eng yaqin boʻlinma oʻsha yerga yuradi. Quyidagi buyruqlarni qayta berish uchun biroz kutish kerak.",
@@ -291,5 +304,84 @@
     "clinic": "Palata monitori",
     "network": "Boshqaruv pulti",
     "water": "Suv hisobi"
+  },
+  "words": {
+    "senate-1825": {
+      "onlooker": "Ertalabdan beri turishibdi, hali hech kim buyruq bergani yoʻq.",
+      "mother": "Oʻgʻlim uchinchi qatorda. Qoʻlqopsiz chiqib ketgan."
+    },
+    "senate-1825-dusk": {
+      "onlooker": "Toʻp keltirishdi. Yorugʻ borida uyingizga qayting.",
+      "mother": "Unga non olib kelgandim. Qatorlarga yaqin yoʻlatishmayapti."
+    },
+    "samarkand-day": {
+      "paper": "Samarqand qogʻozi, qalam sirpanib yuradi. Ushlab koʻring, ushlagan bilan pul ketmaydi.",
+      "melons": "Kuzgi qovun, qorongʻida osib saqlangan. Turgan sari shirin boʻladi."
+    },
+    "munich-1923": {
+      "wages": "Maoshimni kir savatida koʻtarib keldim. Kechgacha qadri yarmiga tushadi.",
+      "shutters": "Ular yurish qilsa, darchalarni yopaman. Yangi oyna qoʻygandan arzon.",
+      "shop": "Yopiq! Kechagi narxlar ham endi oʻtmaydi."
+    },
+    "berlin-1948": {
+      "counting": "Kechayu kunduz har necha daqiqada bittasi qoʻnadi. Faqat jimlik choʻkkanda uygʻonib ketaman.",
+      "coal": "Manavisi koʻmir olib keldi. Yuk tushirayotganlarning yuzidan bilsa boʻladi."
+    },
+    "reykjavik-1986": {
+      "photograph": "Bitta eshik surati uchun ikki kundan beri yomgʻirda turibman.",
+      "ghost": "Bu uyda arvoh bor deyishadi. Angliya elchisi shuning uchun uyni sottirib yuborgan ekan."
+    },
+    "seoul-1983": {
+      "nights": "Toʻqqiz kechadan beri shu yerda tunayman. Balki bugun birov qogʻozimni oʻqir.",
+      "scar": "Hamxinlik Pak degan odamni tanimaysizmi? Iyagida chandigʻi boʻlishi kerak."
+    },
+    "covid-city": {
+      "neighbour": "Qoʻshnim tuni bilan yoʻtaladi. Devorni taqillatsam, u ham taqillatib javob beradi.",
+      "shopping": "Iltimos, bir metr uzoqroq turing. Onamga bozorlik qilyapman, u sakson bir yoshda.",
+      "flat": "Iltimos, ostonaga qoʻyib keting. Rahmat. Oʻzingiz yaxshimisiz?"
+    },
+    "ai-campus": {
+      "cleaner": "Kechalari oʻsha binoni tozalayman. Chiroqlari hech oʻchmaydi.",
+      "father": "Qizim, u tush koʻradimi, deb soʻraydi. Oʻzidan soʻra, dedim."
+    },
+    "ai-city": {
+      "bus": "Avtobusim endi oʻzi yuradi. Men esa hali ham unga salom beraman.",
+      "painter": "Yigirma yil doʻkonlarga peshlavha yozdim. Endi odamlarga koʻngil uchun chizishni oʻrgataman."
+    },
+    "earth-2100": {
+      "street": "Buvimning koʻchasi oʻsha suv ostida. Yakshanba kunlari ustidan qayiqda oʻtamiz.",
+      "shade": "Soyada biroz turib oling. Tushga borib yanada qiziydi."
+    },
+    "mars-2150": {
+      "dust": "Qirq kundan beri chang boʻroni yoʻq. Faqat ovoz chiqarib aytmang.",
+      "born": "Men shu yerda tugʻilganman. Yer — onam koʻzi bilan izlaydigan moviy yulduz."
+    },
+    "western-front": {
+      "larks": "Toʻplar tinsa, toʻrgʻaylar ovozi eshitiladi. Eng yomoni oʻsha.",
+      "jam": "Sholgʻom non, sholgʻom shoʻrva, sholgʻom murabbo. Tushimga kartoshka kiradi."
+    },
+    "southwick-1944": {
+      "wind": "Hadeb shamolni soʻrashadi. Boshida shlyapasi bor odam ham aytib beradi.",
+      "letters": "Ikki haftadan beri xat joʻnatishmaydi. Xotinim uni unutib qoʻydim deb oʻylayotgandir."
+    },
+    "midway-1942": {
+      "count": "Uchib ketganida sanayman. Qaytib kelganida yana sanayman.",
+      "propellers": "Parraklardan ehtiyot boʻling. Aylanganidan keyin koʻzga koʻrinmaydi."
+    },
+    "philadelphia": {
+      "house": "Nyu-Yorkdan xabar bormi? Butun ingliz floti oʻsha yerda emish."
+    },
+    "paris-1789": {
+      "shop": "Non qolmadi! Hamma qatori tong otmasdan keling."
+    },
+    "springfield": {
+      "office": "Bir daqiqa! Telegraf ertalabdan beri tinmay chiqillayapti."
+    },
+    "petrograd-1917": {
+      "bakery": "Un yoʻq. Ertaga soat beshgacha yana keling."
+    },
+    "london-1940": {
+      "house": "Qora pardani ehtiyot qiling, jonim. Bir tirqish ham yorugʻ chiqmasin, deyapti navbatchi."
+    }
   }
 }

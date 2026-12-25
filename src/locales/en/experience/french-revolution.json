@@ -39,7 +39,7 @@
       }
     },
     "explore-paris": {
-      "prompt": "Explore Paris: drag to look around and click the glowing markers. The crowd is gathering at the Bastille.",
+      "prompt": "Walk through the hungry streets of Paris. The crowd is gathering at the Bastille.",
       "deeds": {
         "keg": {
           "verb": "Take the powder",

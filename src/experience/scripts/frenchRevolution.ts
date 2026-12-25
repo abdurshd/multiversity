@@ -165,7 +165,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             kind: 'explore',
             id: 'explore-paris',
             environment: 'paris-1789',
-            prompt: 'Explore Paris: drag to look around and click the glowing markers. The crowd is gathering at the Bastille.',
+            prompt: 'Walk through the hungry streets of Paris. The crowd is gathering at the Bastille.',
             camera: { position: [0, 28, 63], target: [0, 6, -11] },
             deeds: [
                 {
