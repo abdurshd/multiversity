@@ -145,7 +145,7 @@ const LAMPS: Vec3[] = [[-10.5, 26], [-10.5, 4], [-10.5, -18]].map(([x, z]) => [x
 
 export function Hungnam() {
     const { id } = useStage();
-    const sailed = id === 'meredith' || id === 'left-on-quay', deck = id === 'meredith', full = sailed ? 34 : 0, put = useDone('carried-bundle');
+    const sailed = id === 'meredith' || id === 'left-on-quay', deck = id === 'meredith', full = sailed ? id === 'left-on-quay' ? 104 : 34 : 0, put = useDone('carried-bundle');
     const snow = useMemo(() => groundNoise('#c3c9cf', [26, 44], 50), []);
     const crowd = useMemo(() => [...QUEUE, ...SEATED, ...SOLDIERS], []);
     return <group>

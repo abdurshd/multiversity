@@ -608,7 +608,7 @@ export const hitlerRiseScript: ExperienceScript = {
             title: 'Eighty sheets an hour',
             prompt: 'By daylight you can have two hundred sheets with the names on them. For whom do you print?',
             cast: [{ id: 'toni', position: [-24.6, 0, 9.4], facing: -1.7, pose: 'think' }],
-            camera: { position: [-10, 11.4, 20], target: [-27, 5, 2] },
+            camera: { position: [-16, 10.6, 20.5], target: [-26.6, 5.4, 4.4] },
             options: [
                 {
                     id: 'for-the-walls',

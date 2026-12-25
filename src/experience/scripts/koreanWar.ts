@@ -1244,8 +1244,8 @@ export const koreanWarScript: ExperienceScript = {
             environment: 'yeongdo-1951',
             title: 'The boy at the bridge',
             prompt: 'In Daegu there is a children’s home with a stove and a school, and a mail truck leaves at noon. But his mother told him to wait here.',
-            cast: [{ id: 'minsu-young', position: [25, 8.1, -13.4], facing: 2.3, pose: 'think' }],
-            camera: { position: [15, 16.4, -3], target: [33, 13.4, -24] },
+            cast: [{ id: 'minsu-young', position: [24, 8.1, -14.4], facing: 2.1, pose: 'think' }],
+            camera: { position: [22, 15, -1], target: [31.4, 12, -20] },
             options: [
                 {
                     id: 'boy-to-daegu',
