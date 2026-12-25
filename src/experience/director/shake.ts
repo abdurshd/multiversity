@@ -9,7 +9,7 @@ export const blow = { at: -99, force: 0 };
 /** 1 is a shell bursting beside the viewer. */
 export function jolt(amount: number) {
     strength = Math.min(1, strength + amount);
-    if (amount > .22 && performance.now() / 1000 - blow.at > 1.6) { blow.at = performance.now() / 1000; blow.force = Math.min(1, amount * 1.3); }
+    if (amount >= .28 && performance.now() / 1000 - blow.at > 1.6) { blow.at = performance.now() / 1000; blow.force = Math.min(1, amount * 1.3); }
 }
 
 /** Turn the settled camera a little; call after it has been aimed for this frame. */

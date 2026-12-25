@@ -130,7 +130,7 @@ const LIGHT = ShaderChunk.lights_physical_pars_fragment.replace(LAMBERT, /* glsl
         vec3 halfway = normalize( directLight.direction + geometryViewDir );
         float a = dot( normalize( strand + geometryNormal * ( strandShift - .06 ) ), halfway ), b = dot( normalize( strand + geometryNormal * ( strandShift + .22 ) ), halfway );
         float first = pow( max( 0., 1. - a * a ), 70. ), second = pow( max( 0., 1. - b * b ), 14. );
-        reflectedLight.directSpecular += directLight.color * clamp( slant * .75 + .25, 0., 1. ) * hairShare * ( first * ( vec3( .035 ) + material.diffuseColor * .35 ) + second * material.diffuseColor * .28 );
+        reflectedLight.directSpecular += directLight.color * clamp( slant * .75 + .25, 0., 1. ) * hairShare * ( first * ( vec3( .016 ) + material.diffuseColor * .4 ) + second * material.diffuseColor * .28 );
     }
 `);
 if (LIGHT === ShaderChunk.lights_physical_pars_fragment) console.warn('people: the light of this version of three is not the one expected');
@@ -265,8 +265,8 @@ export function clothShine(material: MeshStandardMaterial) {
     const name = material.name.split('.')[0], plain = SMOOTH.has(name);
     material.onBeforeCompile = shader => {
         shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec4 vCloth;').replace('#include <begin_vertex>', '#include <begin_vertex>\n vCloth = vec4( position, length( modelMatrix[1].xyz ) );');
-        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n#define CLOTH_DEPTH ${plain ? '.008' : '.014'}\n${WEAVE}`)
-            .replace('#include <color_fragment>', `#include <color_fragment>\n float clothFold = clothHeight( vCloth.xyz ); diffuseColor.rgb *= 1. + clothFold * ${plain ? '.07' : '.17'};`)
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n#define CLOTH_DEPTH ${plain ? '.009' : '.022'}\n${WEAVE}`)
+            .replace('#include <color_fragment>', `#include <color_fragment>\n float clothFold = clothHeight( vCloth.xyz ); diffuseColor.rgb *= 1. + clothFold * ${plain ? '.08' : '.24'};`)
             .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = clothNormal( normal, clothFold );')
             .replace('#include <opaque_fragment>', /* glsl */`{
                     float edge = 1. - clamp( dot( normal, normalize( vViewPosition ) ), 0., 1. );
@@ -282,7 +282,7 @@ export function clothShine(material: MeshStandardMaterial) {
 /** One picture holds a whole crowd figure: the head has its upper right quarter, loose hair the lower left. `people` goes between the colour of the picture and the shading. */
 export function crowdShine(shader: WebGLProgramParametersWithUniforms, cheek: Color | undefined, people = '') {
     lightPeople(shader, cheek);
-    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vVisage;\n#define CLOTH_DEPTH .014\n${WEAVE}`)
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vVisage;\n#define CLOTH_DEPTH .022\n${WEAVE}`)
         .replace('#include <color_fragment>', /* glsl */`#include <color_fragment>
             float headPart = step( .5, vMapUv.x ) * step( vMapUv.y, .5 ), locks = step( vMapUv.x, .5 ) * step( .5, vMapUv.y );
             hairShare = max( locks, headPart * hairOf( diffuseColor.rgb, vVisage.y ) );
@@ -290,7 +290,7 @@ export function crowdShine(shader: WebGLProgramParametersWithUniforms, cheek: Co
             strandShift = clamp( dot( diffuseColor.rgb, vec3( 5. ) ) - .35, -.25, .25 ) * .5;
             float sewn = step( .05, vCloth.w ), clothFold = sewn > .5 ? clothHeight( vCloth.xyz ) : 0.;
             ${people}
-            diffuseColor.rgb *= 1. + clothFold * .17;`)
+            diffuseColor.rgb *= 1. + clothFold * .24;`)
         .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
             roughnessFactor = mix( mix( mix( roughnessFactor, .92, sewn ), mix( .6, .42, vVisage.z ), fleshShare ), .85, hairShare );`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>

@@ -19,7 +19,7 @@ import type { Placement } from './greatwar/scenery';
 import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, useStage, type CrowdSpot } from './modern/kit';
 import { Sedan, Truck } from './coldwar/props';
 
-export const TODAY_PEOPLE = ['#3d5a80', '#8a4b3a', '#4f6d4a', '#c9a24a', '#5a5f6b', '#a3566b', '#d8d2c4', '#2f3b4a'];
+export const TODAY_PEOPLE = ['#3d5a80', '#8a4b3a', '#4f6d4a', '#c9a24a', '#5a5f6b', '#74505a', '#d8d2c4', '#2f3b4a'];
 
 /** Boxes that shine in their own colour (screens, LEDs, light strips). */
 export function GlowBoxes({ items, boost = 1.5 }: { items: Placement[]; boost?: number }) {

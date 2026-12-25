@@ -8,6 +8,7 @@ import { armsOf, type Grip } from './arms';
 import { Face, type Mood } from './face';
 import { useExperience } from '../store';
 import { idling } from './restless';
+import { blow } from '../director/shake';
 
 export interface Gait {
     /** Scene units a second. */
@@ -15,6 +16,8 @@ export interface Gait {
 }
 
 const middle = new Vector3();
+const AT_EASE = new Set<ClipName>(['idle', 'breathe', 'look', 'wait', 'talk', 'talk2', 'listen', 'nod', 'think', 'argue']);
+const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** In a film the camera is nobody. In a street or a room to look round in, it is the player. */
 const facingPlayer = () => {
@@ -93,13 +96,16 @@ export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle',
         const dt = Math.min(delta, .1);
         const pace = gait?.current ? gait.current.speed / (metre * size) : 0;
         const full = (grip?.current?.weight ?? 0) > .5;
-        const wanted: ClipName = pace > .1 ? pace > 2.6 && !full ? 'run' : 'walk' : grip?.current ? clip : idling(clip, clock.elapsedTime, phase + model.length);
+        const quiet = idling(clip, clock.elapsedTime, phase + model.length), since = performance.now() / 1000 - blow.at - phase * .02;
+        // something bursts nearby: down first, look later
+        const down = blow.force > .5 && since > .08 && since < 1.5 + phase * .12 && AT_EASE.has(quiet) && !still();
+        const wanted: ClipName = pace > .1 ? pace > 2.6 && !full ? 'run' : 'walk' : grip?.current ? clip : down ? 'crouch' : quiet;
         const motion = figure.motions[wanted] ?? figure.motions.idle!;
         if (playing.current?.name !== wanted) {
             const next = body.mixer.clipAction(motion.clip);
             next.reset().setLoop(motion.loop ? LoopRepeat : LoopOnce, Infinity);
             next.clampWhenFinished = true;
-            if (playing.current) next.crossFadeFrom(playing.current.action, pace > .1 ? .18 : clip === 'idle' && playing.current.name !== 'walk' ? 1.1 : .4, false);
+            if (playing.current) next.crossFadeFrom(playing.current.action, pace > .1 || down ? .18 : clip === 'idle' && playing.current.name !== 'walk' ? 1.1 : .4, false);
             else next.time = phase % motion.clip.duration;
             next.play();
             playing.current = { name: wanted, action: next };

@@ -1081,7 +1081,7 @@ class Person:
 
     # ── output ──
     def colour(self, name):
-        beard = self.spec.get('beard', {}).get('color', '#3a2a20')
+        beard = (self.spec.get('beard') or {}).get('color', '#3a2a20')
         default = {'metal': '#9aa0a6', 'gold': '#c79a4a', 'leather': '#2b211b', 'mail': '#6c7178', 'fur': '#4a382a', 'hair': '#3a2a20', 'curls': '#1d1a19', 'beard': beard,
                    'shirt': '#e9e3d6', 'vest': '#8b7f6a', 'dark': '#1d1b1a', 'wood': '#5a3a24', 'linen': '#ece5d6', 'strap': '#e6dfd0', 'pack': '#4a3b2c', 'pack2': '#6a6353', 'plume': '#e9e2d4', **self.made}
         return self.spec.get('materials', {}).get(name, default.get(name, '#8a8378'))

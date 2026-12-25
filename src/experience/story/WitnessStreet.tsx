@@ -27,12 +27,16 @@ const paper='#f1d49a', timber='#734225';
 
 /** The witness's size on the inspection stage, before the stage itself is scaled. */
 const FIGURE=1.52;
+const LATE=new Set(['petrov-choice','last-call','reykjavik-choice']);
 
 const Witness=memo(function Witness({site,pose='idle'}:{site:Site;pose?:'idle'|'think'|'command'}) {
     const def=useExperience(s=>s.script?.characters?.['local-'+sites[s.script.chapterId].world]);
+    // Karl is a young baker in 1948, fifty when the Wall stands, and an old man in the eighties
+    const late=useExperience(s=>[s.beatId,s.decisions[s.decisions.length-1]?.beatId].some(id=>LATE.has(id??'')));
+    const model=site.world==='berlin-1962' ? late?'karl-1986':'karl-1962' : undefined;
     if(site.trade==='scribe')return <TimurFigure outfit="scholar" position={[0,0,0]} facing={.1} scale={2.7}
         gesture={pose==='command'?'command':'read'}/>;
-    return def?<group scale={[.82,1,.95]}><HeroCharacter def={def} placement={{id:def.id,position:[0,0,0],facing:pose==='command'?-.38:pose==='think'?.55:.1,pose}}
+    return def?<group scale={[.82,1,.95]}><HeroCharacter def={def} model={model} placement={{id:def.id,position:[0,0,0],facing:pose==='command'?-.38:pose==='think'?.55:.1,pose}}
         scale={FIGURE} nameplate={false}/></group>:null;
 });
 
