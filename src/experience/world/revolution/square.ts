@@ -74,8 +74,8 @@ export function buildDrum(blue = '#2f4274') {
     return join(out);
 }
 
-/** The heavy travelling coach of June 1791: a bellied green body on tall springs, yellow wheels, trunks on the roof. Horses ahead at +z. */
-export function buildBerline() {
+/** The heavy travelling coach of June 1791: a bellied green body on tall springs, yellow wheels, trunks on the roof. Horses ahead at +z. `rolling`: without its wheels, which turn by themselves on a ride. */
+export function buildBerline(rolling = false) {
     const out: BufferGeometry[] = [], green = '#2c4a3b', deep = '#243d31', gilt = '#b48a43', yellow = '#c49a4a', iron = '#2b2826', leather = '#3a2a21';
     // the body: a side view given its width, with real window holes
     const side = new Shape();
@@ -98,7 +98,7 @@ export function buildBerline() {
         }
         // perch rails
         out.push(box(.16, .2, 5.4, yellow, [s * .55, .98, 0]), box(.17, .05, 5.4, iron, [s * .55, 1.1, 0]));
-        for (const [z, r] of [[-2.1, 1.18], [2.15, .82]]) {
+        for (const [z, r] of rolling ? [] : [[-2.1, 1.18], [2.15, .82]]) {
             const at: Triple = [s * 1.42, r, z];
             out.push(piece(new TorusGeometry(r - .06, .075, 8, 36).rotateY(Math.PI / 2), yellow, at), piece(new TorusGeometry(r + .01, .035, 6, 36).rotateY(Math.PI / 2), iron, at), piece(new CylinderGeometry(.15, .15, .36, 14).rotateZ(Math.PI / 2), yellow, at), piece(new CylinderGeometry(.09, .09, .42, 12).rotateZ(Math.PI / 2), iron, at));
             for (let i = 0; i < 12; i++) out.push(piece(pipe(.045, r - .1, .032, 7).translate(0, (r - .1) / 2, 0).rotateX(i / 12 * Math.PI * 2), i % 2 ? yellow : '#b78c3f', at));

@@ -172,16 +172,12 @@
     "varennes-intro": {
       "narration": {
         "0": {
-          "text": "Ikki yil oʻtadi. Assambleya feodal imtiyozlarni bekor qiladi va Inson huquqlarini eʼlon qiladi. Yetti ming ayol Versalga yurish qilib, qirollik oilasini Parijga olib keladi, u yerda ular amalda asir boʻlib yashaydi.",
-          "speaker": "Solnoma"
+          "speaker": "Solnoma",
+          "text": "Sent-Menuda pochta boshligʻi qirolning yuzini choʻntagidagi puldagi suratdan taniydi va oldinga ot choptiradi. Varennda shahar qoʻngʻiroqlari chalinadi. Panshaxa koʻtargan dehqonlar karetani oʻrab oladi."
         },
         "1": {
-          "text": "1791-yil 20-iyun kechasi qirol, qirolicha va bolalari niqoblanib Tyuilri saroyidan chiqib ketadi va ulkan yashil karetada chegaradagi armiya tomon yoʻl oladi.",
-          "speaker": "Solnoma"
-        },
-        "2": {
-          "text": "Sent-Menuda pochta boshligʻi qirolning yuzini choʻntagidagi puldagi suratdan taniydi va oldinga ot choptiradi. Varennda shahar qoʻngʻiroqlari chalinadi. Panshaxa koʻtargan dehqonlar karetani oʻrab oladi.",
-          "speaker": "Solnoma"
+          "speaker": "Solnoma",
+          "text": "Ham baqqol, ham sudya boʻlgan bir odam pasportlarga fonar tutadi. Hujjatlar joyida. U vaqt allamahal boʻlgani, yoʻl yomonligi va yoʻlovchilar ichkariga kirgani maʼqulligini aytadi."
         }
       }
     },
@@ -610,6 +606,271 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "fugitives-choice": {
+      "title": "Parijdagi karetaxona · 1789-yil iyul",
+      "prompt": "Shahar darvozalari yopilyapti, roʻyxatlar tuzilyapti. Sizda kareta, oltita ot, birovning pasporti va bitta boʻsh joy bor. Parijdan kimni olib chiqasiz?",
+      "options": {
+        "take-danton": {
+          "label": "Danton, u koʻchani toʻldira oladi",
+          "description": "Ovozi toʻpdek gumburlaydigan advokat. Politsiya uni taniydi, u esa umrida bir soat ham jim oʻtirmagan."
+        },
+        "take-robespierre": {
+          "label": "Robespyer, bayonnomalar uning qoʻlida",
+          "description": "Arrasdan kelgan bu kichik deputatni hali deyarli hech kim tanimaydi. Lekin majlisda aytilgan har bir soʻz unda chiroyli xat bilan yozilgan."
+        }
+      }
+    },
+    "ride-fugitives": {
+      "prompt": "Siz karetaning oldingi otidasiz, ichida esa qidiruvdagi odam bor. A va D bilan buriling, W tezlatadi, S sekinlatadi. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "text": "Yoʻlovchimiz har bir bekatda ikki hissa haq toʻlayapti. Bunday toʻlagan odam yo shoshyapti, yo boshi baloda.",
+          "speaker": "Forreytor"
+        },
+        "1": {
+          "text": "Qarshidan pichan ortgan aravalar kelyapti. Oʻngdan yuring."
+        },
+        "2": {
+          "text": "Oʻngda gusarlar! Yoʻq, ular yoʻldan uzoqlashyapti. Ular tomonga qaramang.",
+          "speaker": "Qoʻriqchi"
+        },
+        "3": {
+          "text": "Kechuv. Suv sayoz, lekin toshlari qimirlaydi."
+        },
+        "4": {
+          "text": "Daraxtlar ortida tomlar koʻrindi: Sent-Menu. Pochta bekatida dam olgan otlar bor."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Otboqar",
+          "text": "Yoʻl hozircha sizniki. Parijdan buyruq hali kelgani yoʻq."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Karetani hali biror chopar quvib oʻtgani yoʻq. Ichidagi odam yana bir soat oddiy yoʻlovchi."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Otboqar",
+          "text": "Bir soat oldin bu yerda chopar otini almashtirdi. Eshigimizga bir qogʻoz qoqib ketdi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Qogʻozdagi tasvir aniq. Bekat boshligʻi uni shoshmay oʻqiydi, kareta ichiga qaraydi va qogʻozni buklab qoʻyadi."
+        }
+      },
+      "place": {
+        "title": "Sharqqa eltuvchi yoʻl",
+        "subtitle": "Ikki kun oʻtib"
+      }
+    },
+    "post-friend-choice": {
+      "title": "Sent-Menudagi pochta bekati",
+      "prompt": "Bekat boshligʻi Drue bir paytlar qirolichaning dragunlaridan boʻlgan. «Ichkarida kim oʻtirganini bilaman, – deydi u, – lekin undan battarlariga ham ot almashtirib berganman». U ikki yoʻl taklif qiladi. Qaysi birini tanlaysiz?",
+      "options": {
+        "over-border": {
+          "label": "Shu kecha chegaradan oʻtish",
+          "description": "Dam olgan otlar bilan chegaragacha, u yogʻi Bryussel va Amsterdam. U yerda matbaachi savol bermaydi. Soʻzlar esa yurtga oʻzi qaytishi kerak boʻladi."
+        },
+        "post-riders": {
+          "label": "Pochta odamlari orasida yashirinish",
+          "description": "Bu yerdan Parijgacha har bir bekat boshligʻining pichanxonasi ham, alami ham bor. Xatlar egar tagida yuradi, haqini esa qirol toʻlaydi."
+        }
+      }
+    },
+    "flight-intro": {
+      "place": {
+        "title": "Parijdagi karetaxona",
+        "subtitle": "1791-yil iyun"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Ikki yil oʻtadi. Assambleya feodal imtiyozlarni bekor qiladi va Inson huquqlarini eʼlon qiladi. Yetti ming ayol Versalga yurish qilib, qirollik oilasini Parijga olib keladi, u yerda ular amalda asir boʻlib yashaydi."
+        },
+        "1": {
+          "speaker": "Karetasoz",
+          "text": "Ovqat javoni, oʻchoq, har devorida ikki shisha, oq baxmal yostiqlar. Buyurtma bergan xonim yoʻlda ham oʻzini uyidagidek his qilmoqchi. Lekin bu kareta bir uycha ogʻirlikda, oltita ot ham uni uchirib ketolmaydi."
+        }
+      }
+    },
+    "flight-choice": {
+      "title": "Parijdan chiqish yoʻli · 1791-yil iyun",
+      "prompt": "Qirol chegaradagi armiyaga qochmoqchi. Buni siz tashkil qilasiz. U yerdagi general ikkita yengil kareta yuborishni oʻtinib soʻrayapti. Qirolicha esa bolalaridan ajralishni istamaydi. Parijdan qaysi kareta chiqadi?",
+      "options": {
+        "berline": {
+          "label": "Hammaga bitta katta kareta",
+          "description": "Ota, ona, amma, murabbiya va ikki bola birga, rus baronessasi va uning xonadoni niqobida. Sekin, yashil va yaltiroq, ammo hech kim qolib ketmaydi."
+        },
+        "two-chaises": {
+          "label": "Ikkita yengil kareta",
+          "description": "Har biriga toʻrttadan ot, yuk yoʻq, yoʻllar har xil. Ular tez yuradi va hech kimning koʻziga tashlanmaydi. Ammo qirolicha qizi bilan shu yerda xayrlashishi kerak."
+        }
+      }
+    },
+    "flight-berline": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "1791-yil 20-iyun kechasi qirol, qirolicha va bolalari niqoblanib Tyuilri saroyidan chiqib ketadi va ulkan yashil karetada chegaradagi armiya tomon yoʻl oladi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Shentrida ot jabdugʻi uziladi. Qirol bir bekatda oyogʻining chigilini yozgani tushadi. Kechga yaqin ulkan kareta rejadan bir necha soat orqada qoladi."
+        }
+      }
+    },
+    "flight-chaises": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "1791-yil 20-iyun kechasi qirol oilasi Tyuilri saroyidan ikkita yengil karetada chiqib ketadi. Qirolning singlisi katta qizni shimoliy yoʻldan olib ketadi. Qirol bilan qirolicha esa oyoq ostida uxlab yotgan oʻgʻli bilan sharqqa yoʻl oladi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Changga botgan kichik karetaga hech kim qayrilib qaramaydi. Biroq dastlabki bekatlarda uni hech kim kutmagan ham, otlar tayyor boʻlmagan. Yutilgan soatlar tushdan keyin yana qoʻldan ketadi."
+        }
+      }
+    },
+    "ride-champagne": {
+      "prompt": "Siz qirol karetasining oldingi otidagi forreytorsiz. A va D bilan buriling, W tezlatadi, S sekinlatadi. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "text": "Anavi semiz janob har bir bekatda ikki hissa haq toʻlayapti. Bunday toʻlagan odam yo shoshyapti, yo boshi baloda.",
+          "speaker": "Forreytor"
+        },
+        "1": {
+          "text": "Qarshidan pichan ortgan aravalar kelyapti. Oʻngdan yuring."
+        },
+        "2": {
+          "text": "Oʻngdagilar bizning gusarlar-ku! Ular bizni bir soat oldin kutib olishi kerak edi. Uylariga qaytib ketishyapti.",
+          "speaker": "Qoʻriqchi"
+        },
+        "3": {
+          "text": "Chapdagi qirda Valmi degan qishloqning tegirmoni turibdi."
+        },
+        "4": {
+          "text": "Kechuv. Suv sayoz, lekin toshlari qimirlaydi."
+        },
+        "5": {
+          "text": "Daraxtlar ortida tomlar koʻrindi: Sent-Menu. Pochta bekatida dam olgan otlar bor."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Otboqar",
+          "text": "Shunchalik tezmi? Otlar hali suli yeb turibdi. Bir necha daqiqa, janob, iltimos, tushmay turing."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Kareta yoʻqotgan vaqtining bir qismini qaytarib oldi. Shaharning koʻp qismi kechki ovqatda, chiroqlarga bir necha kishigina qayrilib qaraydi."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Otboqar",
+          "text": "Kun boʻyi xazina kelarmish deb eshitdik. Mana, keldi, buning chehrasi ham bor ekan."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Kareta bir necha soat kechikdi. Uni kuzatib borishi kerak boʻlgan dragunlar tushdan beri shaharliklar bilan ichib oʻtiribdi, butun koʻcha eshigi oldiga chiqqan."
+        }
+      },
+      "place": {
+        "title": "Sent-Menuga boradigan yoʻl",
+        "subtitle": "1791-yil 21-iyun, kechqurun"
+      }
+    },
+    "post-choice": {
+      "title": "Sent-Menu · Kechki soat sakkiz",
+      "prompt": "Bekat boshligʻi Drue qoʻlidagi pulga, keyin karetadagi yuzga qaraydi. Ikkalasi bir xil. Dam olgan otlar deyarli qoʻshib boʻlindi. Nima qilasiz?",
+      "options": {
+        "drive-on": {
+          "label": "Indamay joʻnab ketish",
+          "description": "Janjal ham, izoh ham kerak emas. Baronessaning boshqaruvchisi burni haqida bekat boshligʻi bilan gaplashib oʻtirmaydi. Balki u ishonchi komil emasdir."
+        },
+        "hold-drouet": {
+          "label": "Dragunlarga uni ushlatish",
+          "description": "Ularning kapitani ishora kutyapti. U bekat boshligʻini otxonaga qamab qoʻyishi mumkin. Ammo shaharliklar qarab turibdi, uylarida esa miltiq bor."
+        }
+      }
+    },
+    "drouet-held": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Kapitan buyruq beradi, eshikka tamba tushadi. Shunda bong uriladi. Shaharliklar dragunlarning qilichini birma-bir, xuddi boladan oʻyinchoq olgandek, muloyimlik bilan yigʻib oladi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Bu Druening yarim soatini oladi. Soʻng u egarda, oʻrmondagi qisqa yoʻldan ketmoqda."
+        }
+      }
+    },
+    "ride-argonne": {
+      "prompt": "Qorongʻi tushdi, ortingizdan kimdir ot choptirib kelayotgan boʻlishi mumkin. A va D bilan buriling, W tezlatadi, S sekinlatadi. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "text": "Oʻtinchilar gʻoʻlalarni shu yerda yoʻl boʻyida qoldirib ketadi. Chiroq yorugʻi tugaydigan joyga qarab boring.",
+          "speaker": "Forreytor"
+        },
+        "1": {
+          "text": "Chapda, daraxtlar orasida tuyoq tovushi. Ikki chavandoz, ular qisqaroq yoʻlni biladi."
+        },
+        "2": {
+          "text": "Sekinroq! Birinchi toʻsin oʻngda, keyingisi chapda!",
+          "speaker": "Tungi qorovul"
+        },
+        "3": {
+          "text": "Qoʻngʻiroq. Keyin qoʻshni qishloqdan yana biri. Tepaliklardan chiroqlar tushib kelyapti."
+        },
+        "4": {
+          "text": "Qurollaning! Hamma karetani toʻxtating!",
+          "speaker": "Soqchi"
+        },
+        "5": {
+          "text": "Varenn koʻchasi. U pastga, bir ravoqqa tushadi, ravoq ortida esa koʻprik."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Drue",
+          "text": "Tez, aravani! Oʻtib ketmasidan yoʻlga toʻgʻri qilinglar!"
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Oldingi otlar mashʼaladan hurkadi, ularni tinchitguncha toʻrt nafas oʻtadi. Aravaga uch nafas kifoya. Ravoqni sakkiz kishi tutib turibdi, ikki miltiq oʻqlangan. Shuning oʻzi yetarli."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Drue",
+          "text": "Toʻxtang! Yana bir qadam bossangiz, karetaga oʻq uzamiz!"
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Ravoq ostida koʻndalang arava yotibdi. Ortida shaharning yarmi turibdi: mashʼala, ov miltigʻi, chalgʻi. Koʻprikning narigi tomonida esa qirolning gusarlari uxlab yotibdi."
+        }
+      },
+      "place": {
+        "title": "Argon oʻrmoni orqali",
+        "subtitle": "1791-yil 21-iyun kechasi"
+      }
+    },
+    "trial-morning": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Sent-Menuning bekat boshligʻi Drue Konventga saylangan. U yuzini puldan tanigan odamning sudyalari orasida oʻtiribdi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "«Sayrga chiqqan edim, degandi», – deydi galereyadan bir ovoz. Sobiq qirol shu paytgacha hamma savolga bir xil javob berdi: «Eslay olmayman»."
+        }
+      }
     }
   },
   "characters": {
@@ -736,6 +997,12 @@
         },
         "1": {
           "text": "Inson huquqlari deklaratsiyasi hech qachon yozilmaydi. Undagi gʻoyalar Amsterdamda bosilib, chegaradan yashirincha olib oʻtilgan kitoblarda yashab qoladi."
+        },
+        "2": {
+          "text": "Oʻsha kitoblardan biri oʻsha yozda Parijdan karetada chiqib ketgan odamniki. Politsiya topgan nusxasini sotib oladi, shu sababli kitob yana bosiladi."
+        },
+        "3": {
+          "text": "Ularni qirolning oʻz pochtasi tashiydi. Boʻron nihoyat koʻtarilganda, u shahardan shaharga dam olgan ot tezligida tarqaladi."
         }
       }
     },
@@ -799,7 +1066,15 @@
       "danton": "Lyuk · Afv shogirdimni qaytarishi mumkin. Balki ikkimiz ham keyingi roʻyxatga tusharmiz.",
       "thermidor": "Boʻsh qoplar · Kutib oʻtgan har haftada bir karvonni boy beramiz.",
       "coup": "Taʼminot daftari · Avval qoʻshinga berilsa, ular muntazam taʼminot vaʼda qilyapti.",
-      "refuse": "Lyuk · Keyingi saylovda deputatni almashtira olamiz. Generalni ham almashtira olamizmi?"
+      "refuse": "Lyuk · Keyingi saylovda deputatni almashtira olamiz. Generalni ham almashtira olamizmi?",
+      "take-danton": "Lyuk · Anavi barvasta odamga non berdim. U nonga ham nutq soʻzladi.",
+      "take-robespierre": "Bir bogʻ qogʻoz · May oyidan beri aytilgan nutqlar, novvoyning ipi bilan bogʻlangan.",
+      "over-border": "Lyuk · Amsterdamda odam xohlaganini bosib chiqararkan. U yerda non ham yopisharmikin?",
+      "post-riders": "Imzosiz xat · Un bilan birga keldi, ot taftidan hali iliq edi.",
+      "berline": "Hisob varagʻi · Bitta yoʻl karetasi, yashil-sariq, hamma jihozi bilan. Haqini hech kim koʻrmagan baronessa toʻlagan.",
+      "two-chaises": "Lyuk · Tong otmasdan ikkita kichik kareta oʻtdi. Toʻrtta otga pul toʻlab, bitta ham sandiq olmagan odam kim boʻldi ekan?",
+      "drive-on": "Qogʻoz pul · Ellik livr. Surati juda oʻxshagan.",
+      "hold-drouet": "Lyuk · Pulga qaragani uchun bir odamni qamashibdi. Men kun boʻyi pulga qarayman."
     },
     "news": {
       "arrest": "Qirol eʼloni oʻrniga ariza osildi. Olomon majlis tomon ketdi.",
@@ -811,12 +1086,47 @@
       "danton": "Shogird ikkinchi tandirni yoqishga qaytdi.",
       "thermidor": "Doʻkonlar sekin ochilmoqda. Odamlar navbatga turishdan avval roʻyxatni tekshiryapti.",
       "coup": "Keyingi yuk qoʻshinga ketadi. Qolgani novvoyga tegadi.",
-      "refuse": "Non tarqatishni mahalla kengashi oʻz zimmasiga oldi."
+      "refuse": "Non tarqatishni mahalla kengashi oʻz zimmasiga oldi.",
+      "take-danton": "Qidiruv eʼloni tagiga kimdir non rasmini chizib qoʻyibdi.",
+      "take-robespierre": "Nutqlarning nusxalari nonga oʻralib, qoʻldan qoʻlga oʻtyapti.",
+      "over-border": "Yupqa kitob seld bochkasida yetib keldi. Undan dengiz hidi keladi.",
+      "post-riders": "Pochta yana vaqtida kelyapti. Choparlar nega mamnun, hech kim soʻramaydi.",
+      "berline": "Oshpazning shogirdi ichida oshxonasi bor kareta haqida gapiryapti. Navbatdagilar kuladi.",
+      "two-chaises": "Ikki kareta izi ikki darvozadan chiqib ketgan. Soqchi birini ham sanamagan.",
+      "drive-on": "Navbatdagilar pulni yorugʻga tutib, burnini tekshiryapti.",
+      "hold-drouet": "Qilichsiz dragunlar yoʻl boʻylab uyiga qaytyapti. Hech kim ularni masxara qilmaydi."
     }
   },
   "memories": {
     "0": {
       "text": "Oʻn toʻrtinchi iyul qahramonlari roʻyxatida bitta joy boʻsh qoldi: porox koʻtarib kelgan odam ismini yozdirgani kelmadi."
+    },
+    "1": {
+      "text": "Karetani qorongʻi tushmasdan Sent-Menuga yetkazgan forreytordan hech kim ismini soʻramadi. Shalon bilan Verden oraligʻidagi har bir musofirxonada uni oʻzi aytib yurdi."
+    },
+    "2": {
+      "text": "Shampandagi oq yoʻlda yoʻqotilgan soatlarni tarixchilar hanuz sanaydi: uzilgan tasma, qoʻylar suruvi, juda sekin oʻtilgan kechuv."
+    },
+    "3": {
+      "text": "Koʻcha bong ovozidan odamga toʻlguncha Varenndagi ravoqni sakkiz kishi tutib turdi. Shahar sakkizovining ismini ham hozirgacha biladi."
+    },
+    "4": {
+      "text": "Kareta Varenndagi ravoqqa tushib kelganda butun shahar arava ortida turgan edi. Aravani ertasiga egasiga qaytarishdi. U esa uni kolleksiyachiga sotdi."
+    },
+    "5": {
+      "text": "Yashil kareta oxir-oqibat oddiy yoʻlovchi tashigan, deyishadi. Uning yostiqlarida bir paytlar kim uxlaganini yoʻlovchilar deyarli bilmagan."
+    },
+    "6": {
+      "text": "Ikkinchi yengil kareta shimoliy yoʻldan eson-omon oʻtib ketdi. Qirolning qizi uning aravakashi qamchisini umr boʻyi saqladi."
+    },
+    "7": {
+      "text": "Sent-Menudagi otxona tambasi Druening Parijdagi stoli tepasida osigʻliq turardi. Mehmonlarga uni ushlab koʻrishga ruxsat berilardi."
+    },
+    "8": {
+      "text": "Parijdan buyruq Sent-Menuga kareta ketganidan bir soat keyin yetib keldi. Choparga shoʻrva berishdi."
+    },
+    "9": {
+      "text": "Shampanlik bir bekat boshligʻi qidiruv eʼlonini duo kitobi orasida buklab saqladi. Uni hech kimga ovoz chiqarib oʻqib bermagan edi."
     }
   }
 }

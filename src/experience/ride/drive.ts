@@ -25,6 +25,8 @@ export interface Mount {
     lean: number;
     /** What it goes on when it has neither feet nor wheels on the road; see `craft`. */
     craft?: 'boat' | 'plane';
+    /** Share of the swell of the open sea that a boat meets; a river has little. */
+    calm?: number;
 }
 
 export type Blow = 'cart' | 'stone' | 'ice' | 'reeds' | 'drift' | 'shy' | 'gust' | 'wave' | 'mine' | 'tyres';
@@ -44,6 +46,8 @@ export interface Thing {
     until?: number;
     /** Swerves on the way: at this point of the road, by this much. */
     weave?: readonly (readonly [number, number])[];
+    /** Metres a second to the left with the current. What has gone by comes back on the right. */
+    drift?: number;
     blow: Blow;
     /** Share of the speed lost in the collision. */
     loss: number;
@@ -105,11 +109,13 @@ export function setOff(track: Track, mount: Mount, from = 0): Going {
 
 export const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
+const DRIFTS = 36;
 /** Where a thing is now. */
 export function place(thing: Thing, time: number, track: Track): [x: number, z: number] {
     let z = thing.z + (thing.pace ?? 0) * time, off = thing.off;
     if (thing.until !== undefined) z = Math.min(z, thing.until);
     for (const [at, by] of thing.weave ?? []) off += by * Math.max(0, 1 - ((z - at) / 26) ** 2);
+    if (thing.drift) off = ((off + thing.drift * time + DRIFTS) % (DRIFTS * 2) + DRIFTS * 2) % (DRIFTS * 2) - DRIFTS;
     const slope = track.turn(z), k = Math.sqrt(1 + slope * slope);
     return [track.x(z) + off / k, z - off * slope / k];
 }

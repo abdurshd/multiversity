@@ -35,6 +35,8 @@ const SITES: Partial<Record<EnvironmentId, Site>> = {
     london: { place: 'westminster', lift: 1.2, city: 'brick', clear: 170, woods: 18 },
     'paris-1789': { place: 'bastille', lift: 1.4, city: 'stone', clear: 140, woods: 6 },
     'paris-terror': { place: 'paris', lift: 1.4, city: 'stone', clear: 150, woods: 14 },
+    'sainte-menehould': { place: 'varennes', lift: 1.4, city: 'timber', clear: 130, woods: 30 },
+    'night-train-1861': { place: 'washington', lift: 1, city: 'brick', clear: 190, woods: 10 },
     varennes: { place: 'varennes', lift: 1.6, city: 'timber', clear: 120, woods: 45 },
     valmy: { place: 'valmy', lift: 1.8, woods: 16 },
     marengo: { place: 'marengo', lift: 1.7, city: 'timber', clear: 230, woods: 18 },

@@ -33,8 +33,9 @@ const PUFFS = 420;
 /** `?along=.6` starts further down the road while the game is being built. */
 const along = () => import.meta.env.DEV ? Math.min(.99, Math.max(0, Number(new URLSearchParams(window.location.search).get('along')) || 0)) : 0;
 
-export function startRun(id: RideId): Run {
-    const course = COURSES[id], track = layTrack(course.lay), from = along(), random = dice(course.lay.seed + 5);
+/** `light`: with the quicker mount, where a road has one. */
+export function startRun(id: RideId, light = false): Run {
+    const plain = COURSES[id], course = light && plain.lighter ? { ...plain, mount: plain.lighter } : plain, track = layTrack(course.lay), from = along(), random = dice(course.lay.seed + 5);
     const puffs: Puff[] = Array.from({ length: PUFFS }, () => ({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, size: 1, grow: 1, age: 9, life: 1, dense: 1, light: 1 }));
     let next = 0;
     const going = setOff(track, course.mount, from);

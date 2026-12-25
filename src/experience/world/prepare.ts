@@ -6,6 +6,9 @@ import type { Beat, EnvironmentId } from '../types';
 
 const SETS: [RegExp, () => Promise<unknown>][] = [
     [/^(senate|assembly|winter-palace|fortress|siberia)/, () => import('./russia')],
+    [/^(coach-house|sainte-menehould)/, () => import('./revolution/Flight')],
+    [/^delaware/, () => import('./colonial/Ferry')],
+    [/^(night-train|sleeping-car)/, () => import('./civilwar/NightTrain')],
     [/^(paris-1789|paris-terror|varennes|valmy|marengo)/, () => import('./revolution')],
     [/^(antietam|charleston|fords|gettysburg|springfield|washington)/, () => import('./civilwar')],
     [/^(berlin-1914|compiegne|marne|sarajevo|konopiste|western|washington-1917)/, () => import('./greatwar')],

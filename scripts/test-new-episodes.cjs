@@ -161,7 +161,7 @@ const pilot = (go, track) => {
     const turn = (Math.atan(track.turn(go.z + 40)) - go.head - go.off * .004) * 4, high = go.y + go.rise * 1.2 - track.y(go.z + 60);
     return { steer: Math.max(-1, Math.min(1, turn)), gas: go.z > 3015 ? (go.y < 9 ? -1 : 0) : Math.max(-1, Math.min(1, high * .12)) };
 };
-for (const file of ['timur', 'worldWar1', 'worldWar2', 'coldWar', 'futureEarth']) {
+for (const file of ['timur', 'worldWar1', 'worldWar2', 'coldWar', 'futureEarth', 'frenchRevolution', 'usIndependence']) {
     const script = Object.values(require(path.resolve(__dirname, `../src/experience/scripts/${file}.ts`))).find((value) => value && value.beats && value.endings);
     const gates = new Set(script.endings.flatMap((e) => [...(e.requiresFlags ?? []), ...(e.forbidsFlags ?? [])]));
     const recalled = new Set([...(script.memories ?? []), ...script.endings.flatMap((e) => e.epilogue)].map((line) => line.when).filter(Boolean));
