@@ -103,7 +103,7 @@ export function witnessOf(chapter:string,site:Site,about:string):string{
 const AT_HOME=new Set([...BERLIN_HEARS,'sumter-choice','buyout-choice','emancipation-choice','fords-choice','valley-forge-choice',
     'varennes-choice','kings-trial','terror-choice','brumaire-choice','schlieffen-choice','hindenburg-choice','yalu-choice',
     'cabinet-1940','battle-of-britain','midway-choice','dday-choice','dday-choice-b','lockdown-choice','wave-choice','jobs-choice',
-    'file-choice','oath-choice','list-choice','fleet-choice']);
+    'file-choice','oath-choice','list-choice','fleet-choice','copy-choice']);
 
 /** The witness comes to where the decision is made. Away from their own street, they stand where that scene's camera looks. */
 export function meeting(site:Site,beat:Beat|null|undefined):{ground:Site;away:boolean}{
@@ -124,14 +124,14 @@ export const noteId=(beat:string,option:string)=>'source/'+beat+'/'+option;
 type Access={open:string[];closed:string[]};
 const berlin:Access={open:['airlift','quarantine','secret-deal','hold-fire','false-alarm','take-back','grand-bargain','b59-refuse','b59-wait','b59-stop','elbe-lift','open-for-all','loudest-first'],closed:['elbe-obey','withdraw','airstrike','strike','retaliate','confirm-launch','b59-fire']};
 const workplaces:Partial<Record<EnvironmentId,Access>>={
-    'samarkand-day':{open:['consolidate','shahrukh','council-rule','negotiate'],closed:['crush','wait']},
+    'samarkand-day':{open:['consolidate','shahrukh','council-rule','negotiate','arc','school'],closed:['crush','wait']},
     'london-1940':{open:['resist','fight-on','radar-defense','ambush','go','lose-list','sail-west','hold-fire','free-vote'],closed:['negotiate','vengeance','caution','delay','hand-list','lie-at-anchor','strike-on','army-state']},
     springfield:{open:['buyout-plan','gradual','sign','hold-ridge','grant-escort'],closed:['immediate','let-go','delay','go']},
     'paris-1789':{open:['parley','restore','exile','danton','refuse'],closed:['let-pass','execute','purge']},
     philadelphia:{open:['declare','dominion','steuben','equal-alliance','constitution'],closed:['raid','protectorate']},
     'senate-1825':{open:['charter','strike','crowd','march'],closed:['suppression','wait']},
     'petrograd-1917':{open:['ledger','plural','protect'],closed:['defer','party','censor','dissolve','delay']},
-    'union-square-1991':{open:['consent','joint','rights','sovereign','coordination','stand','crews','strike'],closed:['pressure','defer','record','rival','give-way','silence']},
+    'union-square-1991':{open:['consent','joint','rights','sovereign','coordination','stand','crews','strike','by-hand','first-paper','copy-filed','copy-told'],closed:['pressure','defer','record','rival','give-way','silence','flour-stays','copy-burnt']},
     'munich-1923':{open:['arrest-leaders','full-term','public-works','refuse','two-charges'],closed:['let-pass','lenient','appoint','decree-rule','sign','one-charge']},
     'sarajevo-1914':{open:['speed-away','halt-in-belgrade','wheel','cancel','accept','quiet-word','votes-for-all','stop-trains','meet-regent'],closed:['reverse','blank-cheque','send','refuse','open-demand','let-them-roll','let-conrad-march']},
     'seoul-1945':{open:['trusteeship','inchon','halt','fire-macarthur','on-air','give-place','everyone-in','take-everybody'],closed:['attack','nukes','break-off','take-some']},

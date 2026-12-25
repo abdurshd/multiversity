@@ -1,4 +1,6 @@
 import type { ExperienceScript } from '../types';
+import { narva } from '../acts/narva';
+import { viskuli } from '../acts/viskuli';
 
 /** Fictional liaison simulation; factual checkpoints and counterfactual outcomes are explicit. */
 export const ussrCollapseScript: ExperienceScript = {
@@ -14,8 +16,18 @@ export const ussrCollapseScript: ExperienceScript = {
   },
   memories: [
     { when: 'tea-for-the-crew', text: 'The driver of the tank with the flag went home in September. In his bag he found an enamel mug that belonged to nobody in his crew.' },
+    { when: 'by-hand', text: 'In Narva they still talk about the morning when fifty people stood in a row across the bridge. By now at least two hundred of them say that they carried the first sack.' },
+    { when: 'first-paper', text: 'The page from the bridge was used until the spring. In the box for the country of origin, every copy says Kingisepp.' },
+    { when: 'flour-stays', text: 'Anton’s mother has kept the sledge. She does not speak about that December.' },
+    { when: 'first-sack', text: 'On the wall of a bakery in Narva hangs an empty flour sack. Under it somebody has written: this one came by sledge.' },
+    { when: 'copy-filed', text: 'The spare copy lies in a grey folder with a number on it. Three people have asked for it so far.' },
+    { when: 'copy-told', text: 'One of the drivers learned the page by heart that evening. He recites it to his grandchildren, and he always stops at the word “open”.' },
+    { when: 'copy-burnt', text: 'Ten years later a historian asked for the spare copy. She was given an empty folder that smelled of smoke.' },
+    { when: 'carried-typewriter', text: 'The typewriter went back to the office of the nature reserve. For years it was used for letters about hay for the bison, with one letter that sticks.' },
   ],
   "beats": {
+    ...narva,
+    ...viskuli,
     "coup": {
       "kind": "cinematic",
       "id": "coup",
@@ -881,7 +893,7 @@ export const ussrCollapseScript: ExperienceScript = {
           "flags": [
             "rights"
           ],
-          "next": "december"
+          "next": "flour-call"
         },
         {
           "id": "defer",
@@ -894,7 +906,7 @@ export const ussrCollapseScript: ExperienceScript = {
           "flags": [
             "defer"
           ],
-          "next": "december"
+          "next": "flour-call"
         }
       ]
     },

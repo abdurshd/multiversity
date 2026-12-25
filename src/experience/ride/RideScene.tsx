@@ -15,6 +15,7 @@ import { Argonne, Champagne } from './Coach';
 import { takeReins } from './controls';
 import { arrivesWell } from './courses';
 import { Delaware } from './Delaware';
+import { Flour } from './Flour';
 import { drive, type Blow } from './drive';
 import { RunContext, startRun, useRideView, type Run } from './run';
 import { Marne } from './Marne';
@@ -77,9 +78,14 @@ const LIGHTS: Record<RideId, Light> = {
         sky: { top: '#18222f', horizon: '#49586a', ground: '#1f2932', sun: '#c4d1e4', sunAt: [-40, 52, -34], cover: .88, disc: 1.2, night: true },
         haze: '#3a4857', thick: [.0052, .0046], sun: { colour: '#b9c9e2', power: 2.6 }, fill: { sky: '#8497b0', ground: '#59636c', power: 1.7 }, air: 1.7, wear: .8,
     },
+    // five in the morning, a moon behind thin cloud, the snow giving back what light there is
+    flour: {
+        sky: { top: '#0f1b31', horizon: '#40536f', ground: '#1f2b3c', sun: '#cfdcf4', sunAt: [-46, 48, -34], cover: .42, disc: 1.4, night: true },
+        haze: '#2f415c', thick: [.0036, .0032], sun: { colour: '#bdd0f2', power: 3.3 }, fill: { sky: '#7d95c2', ground: '#66758e', power: 1.25 }, air: 1.5, wear: .75,
+    },
 };
 
-const WORLDS: Record<RideId, ComponentType> = { steppe: Steppe, marne: Marne, mars: Mars, airlift: Airlift, omaha: Omaha, lagoon: Lagos, champagne: Champagne, argonne: Argonne, delaware: Delaware };
+const WORLDS: Record<RideId, ComponentType> = { steppe: Steppe, marne: Marne, mars: Mars, airlift: Airlift, omaha: Omaha, lagoon: Lagos, champagne: Champagne, argonne: Argonne, delaware: Delaware, flour: Flour };
 
 const STEP = 1 / 60, SHAKE: Record<Blow, number> = { cart: .6, stone: .6, ice: .5, reeds: .06, drift: .12, shy: .34, gust: .55, wave: .42, mine: 1, tyres: .5 };
 
@@ -94,6 +100,7 @@ const LENS: Record<RideId, { lean: number; tremble: number; end: [round: number,
     champagne: { lean: .2, tremble: .1, end: [.7, .12, -.2, .2, .3] },
     argonne: { lean: .2, tremble: .1, end: [.34, .05, -.24, .6, .6] },
     delaware: { lean: .4, tremble: .04, end: [.5, .1, -.2, .2, .3] },
+    flour: { lean: -.25, tremble: .12, end: [.62, .3, -.2, .4, .35] },
 };
 
 /** Moves the ride on and shows it: runs before everything that is drawn. */
@@ -144,7 +151,7 @@ function Ride({ run, ready }: { run: Run; ready: boolean }) {
             else sound.motor(go.rest > 6 ? null : 'diesel', go.over ? .12 : MathUtils.clamp(revs * .62 - go.pitch * .9 + Math.abs(go.steer) * .08, .1, 1));
             sound.wind(flies ? go.air ? .45 + pace * .3 : pace * .5 : .42 + Math.max(0, go.rise) * .22);
         } else {
-            sound.motor(run.id === 'marne' ? 'cab' : 'rover', go.over ? .06 : Math.min(1, pace * .9 + Math.abs(go.steer) * .06 + Math.max(-.12, Math.min(.2, go.pitch * 1.6))));
+            sound.motor(run.id === 'marne' || run.id === 'flour' ? 'cab' : 'rover', go.over ? .06 : Math.min(1, pace * .9 + Math.abs(go.steer) * .06 + Math.max(-.12, Math.min(.2, go.pitch * 1.6))));
             sound.wind(run.id === 'mars' ? .3 + go.done * .5 : pace * .25);
         }
         if (go.over && !l.told && go.rest > 1.5) { l.told = true; arrive(arrivesWell(course, go) ? 'early' : 'late'); }

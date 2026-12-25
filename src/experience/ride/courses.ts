@@ -1,4 +1,4 @@
-/* The nine ways: how the land lies, what one rides, and what is in the way. In metres and seconds; + is the left-hand side. */
+/* The ten ways: how the land lies, what one rides, and what is in the way. In metres and seconds; + is the left-hand side. */
 import type { RideId } from '../types';
 import { FIELD, SHORE, smoothly } from './craft';
 import type { Going, Mount, Thing } from './drive';
@@ -290,4 +290,30 @@ const delaware: Course = {
     things: [...FLOES, ...FERRY],
 };
 
-export const COURSES: Record<RideId, Course> = { steppe, marne, mars, airlift, omaha, lagoon, champagne, argonne, delaware };
+// ─── The winter road from Kingisepp to Narva, December 1991 ────────────────
+const ZIL: Mount = { top: 15, cruise: 10, slow: 4.2, gain: .4, brake: 1.25, turn: .92, grip: 2.7, half: 1.1, reach: 1.95, wild: .62, gravity: 9.8, lean: -.08 };
+
+/** Lorries on their way back into Russia, empty. */
+export const EMPTIES = [150, 330, 560, 820, 1130, 1390].map((z, i): Thing => ({ id: `empty-${i}`, z, off: 2.05, radius: 1.1, long: 2.6, pace: -8.4 - i % 2 * .8, blow: 'cart', loss: .62 }));
+/** Those who have waited at the border since Sunday, on the right-hand side. */
+export const WAITING = Array.from({ length: 15 }, (_, i): Thing => ({ id: `waits-${i}`, z: 692 + i * 9.4, off: -2.75 - (i % 3) * .12, radius: 1.05, long: 2.7, blow: 'cart', loss: .55 }));
+export const SLEDGE: Thing = { id: 'sledge', z: 236, off: -2.1, radius: .85, long: 2.4, pace: 1.7, blow: 'shy', loss: .5 };
+
+const flour: Course = {
+    metre: 1.5, par: 82, boom: [8.6, 4.3, 12.5], room: 7.4, mount: ZIL,
+    lay: {
+        seed: 1991, long: 850, half: 4, verge: 4.6,
+        bends: [[30, 84, .7], [13, 43, 1.4], [3, 21, .3]], waves: [[3.1, 88, 1.1], [.8, 33, .4]],
+        relief: rough => (x, z, off) => { const a = Math.abs(off); return .55 * smooth(a, 4.6, 5.6) * (1 - .6 * smooth(a, 6, 8)) + .25 * smooth(a, 8, 13) + rough(x / 60, z / 60, 3) * 2.6 * smooth(a, 12, 60) + rough(x / 8, z / 8, 2) * .16 * smooth(a, 6, 10) + (rough(x / 240, z / 240, 2) * 12 + 5) * smooth(a, 90, 400); },
+    },
+    things: [
+        ...EMPTIES, ...WAITING, SLEDGE,
+        // snow blown out of the clearings, and black ice where water has run over the road
+        ...[[92, -2.4], [186, 1.9], [292, -2.2], [398, 2.2], [452, -1.9], [598, 2.4], [664, -.3]].map(([z, off], i): Thing => ({ id: `drift-${i}`, z, off, radius: 1.9, blow: 'drift', loss: .32, soft: true })),
+        ...[[128, .4], [364, -1.6], [512, .8], [742, 1.8]].map(([z, off], i): Thing => ({ id: `ice-${i}`, z, off, radius: 1.8, blow: 'ice', loss: .4, soft: true })),
+        // a spruce broken by the snow, and a lorry that has slid into the ditch
+        { id: 'spruce', z: 426, off: -3.4, radius: 1.7, blow: 'stone', loss: .6 }, { id: 'ditched', z: 544, off: -4.7, radius: 1, long: 2, blow: 'cart', loss: .5 },
+    ],
+};
+
+export const COURSES: Record<RideId, Course> = { steppe, marne, mars, airlift, omaha, lagoon, champagne, argonne, delaware, flour };

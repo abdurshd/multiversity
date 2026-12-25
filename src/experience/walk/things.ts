@@ -1,6 +1,7 @@
 import { BoxGeometry, CylinderGeometry, LatheGeometry, SphereGeometry, TorusGeometry, Vector2, type BufferGeometry } from 'three';
 import { join, piece, pipe } from '../battle/machines';
 import type { ThingId } from '../types';
+import { buildSlab } from '../world/hill/kit';
 
 /* What the player can carry, in metres, standing on its own foot. */
 const turned = (points: [number, number][], sides = 28) => new LatheGeometry(points.map(([r, y]) => new Vector2(r, y)), sides);
@@ -206,6 +207,15 @@ export function buildForme() {
     return join(out);
 }
 
+/** A sack of flour, half as big as life so that one can see over it. */
+const buildFlour = () => join([piece(new SphereGeometry(.27, 22, 14), '#ddd4ba', [0, .13, 0], [0, 0, 0], [1.1, .46, .7]), piece(new BoxGeometry(.5, .012, .014), '#a99b78', [0, .253, .03]), piece(new SphereGeometry(.05, 10, 8), '#cabf9f', [.3, .13, 0], [0, 0, 0], [1.1, .8, 1.6]), piece(new BoxGeometry(.2, .006, .12), '#5a6f86', [-.03, .251, -.05])]);
+/** An electric typewriter in its grey case, with the paper still in it. */
+function buildCarriedTypewriter() {
+    const out = [piece(new BoxGeometry(.44, .08, .36), '#8d938e', [0, .04, 0]), piece(new BoxGeometry(.44, .09, .17), '#a2a8a2', [0, .12, -.09]), piece(new CylinderGeometry(.03, .03, .48, 14), '#26282a', [0, .18, -.1], [0, 0, Math.PI / 2]), piece(new BoxGeometry(.21, .2, .004), '#f2efe6', [0, .27, -.12], [-.22, 0, 0])];
+    for (let r = 0; r < 4; r++) for (let i = 0; i < 11; i++) out.push(piece(new BoxGeometry(.026, .014, .024), r === 0 ? '#3c4144' : '#e9e6da', [(i - 5) * .034 + r * .006, .087 + r * .006, .13 - r * .036]));
+    return join(out);
+}
+
 export const THINGS: Record<ThingId, ThingDef> = {
     jar: { build: buildJar, grip: { half: .17, up: -.24, ahead: .36 }, hands: .2, roughness: .42, metalness: 0 },
     soup: { build: buildSoup, grip: { half: .24, up: -.27, ahead: .4 }, hands: .22, roughness: .32, metalness: .55, steam: true },
@@ -227,5 +237,8 @@ export const THINGS: Record<ThingId, ThingDef> = {
     bundle: { build: () => buildBundle(), grip: { half: .22, up: -.24, ahead: .36 }, hands: .1, roughness: .92, metalness: 0 },
     clay: { build: buildClay, grip: { half: .235, up: -.24, ahead: .38 }, hands: .1, roughness: .9, metalness: 0 },
     forme: { build: buildForme, grip: { half: .24, up: -.2, ahead: .46 }, hands: .02, roughness: .4, metalness: .5 },
+    flour: { build: buildFlour, grip: { half: .25, up: -.24, ahead: .34 }, hands: .06, roughness: .96, metalness: 0 },
+    slab: { build: buildSlab, grip: { half: .26, up: -.24, ahead: .36 }, hands: .06, roughness: .45, metalness: 0 },
+    typewriter: { build: buildCarriedTypewriter, grip: { half: .2, up: -.24, ahead: .36 }, hands: .03, roughness: .5, metalness: .2 },
     basket: { build: buildBasket, grip: { half: .22, up: -.26, ahead: .38 }, hands: .17, roughness: .8, metalness: 0 },
 };

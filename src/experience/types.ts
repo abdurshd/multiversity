@@ -71,7 +71,7 @@ export interface Hotspot {
 // ─── Deeds (things done by hand while walking) ─────────────────────────────
 
 /** Objects that a player can carry; `walk/things.ts` models them. */
-export type ThingId = 'jar' | 'soup' | 'module' | 'basket' | 'poster' | 'telegram' | 'keg' | 'route' | 'sandbag' | 'loaf' | 'flask' | 'stretcher' | 'mug' | 'case' | 'tiles' | 'stone' | 'candles' | 'mailbag' | 'bundle' | 'clay' | 'forme';
+export type ThingId = 'jar' | 'soup' | 'module' | 'basket' | 'poster' | 'telegram' | 'keg' | 'route' | 'sandbag' | 'loaf' | 'flask' | 'stretcher' | 'mug' | 'case' | 'tiles' | 'stone' | 'candles' | 'mailbag' | 'bundle' | 'clay' | 'forme' | 'flour' | 'typewriter' | 'slab';
 
 /** Something the player does by hand in a walking scene. Never needed to go on with the story. */
 export interface Deed {
@@ -356,7 +356,7 @@ export interface BattleBeat {
 }
 
 /** Which road is ridden; `ride/courses` lays it out. */
-export type RideId = 'steppe' | 'marne' | 'mars' | 'airlift' | 'omaha' | 'lagoon' | 'champagne' | 'argonne' | 'delaware';
+export type RideId = 'steppe' | 'marne' | 'mars' | 'airlift' | 'omaha' | 'lagoon' | 'champagne' | 'argonne' | 'delaware' | 'flour';
 export type RideTime = 'early' | 'late';
 
 /** What waits at the end of a ride. The flag is remembered in later lines and never decides an ending. */
@@ -449,6 +449,8 @@ export type EnvironmentId =
     | 'winter-march'
     | 'bibi-khanym-1404'
     | 'samarkand-roof-1404'
+    | 'observatory-1405'
+    | 'trebizond-1405'
     | 'great-wall'
     | 'anatolia'
     | 'philadelphia'
@@ -508,6 +510,9 @@ export type EnvironmentId =
     | 'telegraph-1917'
     | 'tauride-1918'
     | 'union-square-1991'
+    | 'narva-1991'
+    | 'viskuli-1991'
+    | 'viskuli-hall-1991'
     | 'union-hall-1991'
     | 'barricade-1991'
     | 'covid-hospital'

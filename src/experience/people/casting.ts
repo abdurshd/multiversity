@@ -60,7 +60,7 @@ export const soldiery: Record<Period, string[]> = {
 
 export function periodOf(environment: EnvironmentId): Period {
     switch (environment) {
-        case 'samarkand-day': case 'samarkand-dusk': case 'winter-march': case 'bibi-khanym-1404': case 'samarkand-roof-1404': case 'great-wall': case 'anatolia': return 'timurid';
+        case 'samarkand-day': case 'samarkand-dusk': case 'winter-march': case 'bibi-khanym-1404': case 'samarkand-roof-1404': case 'observatory-1405': case 'trebizond-1405': case 'great-wall': case 'anatolia': return 'timurid';
         case 'philadelphia': case 'philadelphia-winter': case 'valley-forge': case 'delaware-1776': case 'trenton-1776': case 'yorktown': case 'versailles': case 'london': return 'colonial';
         case 'paris-1789': case 'paris-terror': case 'varennes': case 'coach-house-1791': case 'sainte-menehould': case 'valmy': case 'marengo': return 'revolution';
         case 'senate-1825': case 'senate-1825-dusk': case 'assembly-1825': case 'winter-palace-1825': case 'fortress-1826': case 'siberia-1828': return 'imperial';
@@ -71,7 +71,7 @@ export function periodOf(environment: EnvironmentId): Period {
         case 'london-1940': case 'sudeten-1938': case 'harwich-1940': case 'scapa-1941': case 'midway-1942': case 'el-alamein': case 'southwick-1944': case 'channel-1944': case 'normandy-1944': return 'wartime';
         case 'seoul-1983': return 'eighties';
         case 'seoul-1945': case 'busan-1950': case 'incheon-1950': case 'chosin-1950': case 'panmunjom-1953': case 'kaesong-1950': case 'hungnam-1950': case 'yeongdo-1951': return 'korea';
-        case 'serpukhov-1983': case 'reykjavik-1986': case 'bornholmer-1989': case 'barricade-1991': case 'union-hall-1991': case 'union-square-1991': return 'eighties';
+        case 'serpukhov-1983': case 'reykjavik-1986': case 'bornholmer-1989': case 'barricade-1991': case 'union-hall-1991': case 'union-square-1991': case 'narva-1991': case 'viskuli-1991': case 'viskuli-hall-1991': return 'eighties';
         case 'mars-2150': return 'mars';
         case 'earth-2100': case 'lagos-gate-2100': case 'lift-2111': return 'lagos';
         case 'space-2200': case 'council-3000': return 'future';

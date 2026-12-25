@@ -1,5 +1,7 @@
 /* The Timur's Legacy interactive episode: Samarkand 1404 → four realities. */
 import type { ChoiceBeat, ExperienceScript } from '../types';
+import { harbour } from '../acts/harbour';
+import { hill } from '../acts/hill';
 
 const khanCrisis: ChoiceBeat = {
     kind: 'choice',
@@ -78,6 +80,14 @@ export const timurScript: ExperienceScript = {
         { when: 'ships-asked', text: 'The Genoese kept the letter that promised open markets. A hundred years later their lawyers were still quoting it.' },
         { when: 'ships-forced', text: 'In Pera they remembered the letter longer than the war. Every family had packed a chest that night.' },
         { when: 'kings-told', text: 'In Paris a clerk laid the Emir\'s letter in a chest with the treaties. It is still there: a narrow strip of paper, in Persian, and very polite.' },
+        { when: 'hill-arc', text: 'The first slab of the arc is out by the width of a hair. Ulugh Beg found the mistake himself, and all his life he subtracted it from every star.' },
+        { when: 'hill-school', text: 'Qadi Zada came from Bursa and al-Kashi from Kashan. Al-Kashi wrote home to his father about a city whose ruler could be argued with, as long as one brought numbers.' },
+        { when: 'hill-wall', text: 'The tower at the east gate fell in a later siege. In the rubble lay marble with fine lines on it, and no mason could say what they were for.' },
+        { when: 'first-degree', text: 'On the hill below Kohak lies a slab with the print of a thumb in its mortar. Scribes have softer thumbs than masons.' },
+        { when: 'ships-hired', text: 'The Genoese captain kept two contracts in one chest. When people asked him which side he had sailed for, he said: the one that landed.' },
+        { when: 'ships-built', text: 'On the Black Sea they still built low boats with a door in the stern a hundred years later. The best ones had an eight-pointed star on the bow, and nobody knew why.' },
+        { when: 'ships-bridged', text: 'Since that spring no commander lets his men walk in step over a bridge. In Trebizond they say that the sea taught them that.' },
+        { when: 'horse-aboard', text: 'The first horse on the water was a grey one. In the army register it says that he followed the Emir. In the margin, in small letters, it says: oats.' },
     ],
 
     characters: {
@@ -765,20 +775,22 @@ export const timurScript: ExperienceScript = {
                 {
                     id: 'flatter', label: '“What he wants to read.”', icon: '📜',
                     description: 'That is how your trade works. Tonight the boy will learn more about courts than about stars.',
-                    effects: { strength: 4 }, flags: ['boy-flattery'], next: 'heir-choice',
+                    effects: { strength: 4 }, flags: ['boy-flattery'], next: 'hill-morning',
                 },
                 {
                     id: 'measure', label: '“What can be counted.”', icon: '📏',
                     description: 'How many rode out and how many came home. The boy likes numbers. His grandfather would not like these.',
-                    effects: { freedom: 8 }, flags: ['boy-measure'], next: 'heir-choice',
+                    effects: { freedom: 8 }, flags: ['boy-measure'], next: 'hill-morning',
                 },
                 {
                     id: 'ask-boy', label: '“What would you write?”', icon: '✍️',
                     description: 'Nobody has ever asked him that. He holds out his hand for the pen.',
-                    effects: { diplomacy: 6, freedom: 4 }, flags: ['boy-asked'], next: 'heir-choice',
+                    effects: { diplomacy: 6, freedom: 4 }, flags: ['boy-asked'], next: 'hill-morning',
                 },
             ],
         },
+
+        ...hill,
 
         'heir-choice': {
             kind: 'choice',
@@ -1015,20 +1027,22 @@ export const timurScript: ExperienceScript = {
                 {
                     id: 'ask-ships', label: 'Offer them open markets', icon: '⛵',
                     description: 'Their merchants may trade as far as Samarkand and pay no toll, if the galleys carry the army over.',
-                    effects: { diplomacy: 8 }, flags: ['ships-asked'], next: 'gates-battle',
+                    effects: { diplomacy: 8 }, flags: ['ships-asked'], next: 'harbour-arrival',
                 },
                 {
                     id: 'demand-ships', label: 'Remind them of Smyrna', icon: '🔥',
                     description: 'Write that the fortress of the knights fell in two weeks. They will understand that without an interpreter.',
-                    effects: { strength: 8, chaos: 6 }, flags: ['ships-forced'], next: 'gates-battle',
+                    effects: { strength: 8, chaos: 6 }, flags: ['ships-forced'], next: 'harbour-arrival',
                 },
                 {
                     id: 'write-kings', label: 'Write to the kings first', icon: '✉️',
                     description: 'Paris and Castile should hear it from you, not from those who flee. It costs weeks, and the enemy will use them.',
-                    effects: { diplomacy: 10, strength: -4 }, flags: ['kings-told'], next: 'gates-battle',
+                    effects: { diplomacy: 10, strength: -4 }, flags: ['kings-told'], next: 'harbour-arrival',
                 },
             ],
         },
+
+        ...harbour,
 
         'gates-battle': {
             kind: 'battle',

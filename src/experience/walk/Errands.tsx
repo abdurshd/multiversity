@@ -7,6 +7,7 @@ import { sound } from '../audio/sound';
 import { join, piece } from '../battle/machines';
 import type { ClipName } from '../people/clips';
 import { Crowd, type Member } from '../people/Crowd';
+import { buildSack } from '../world/narva/kit';
 import { Model } from '../world/Model';
 import { softSprite } from '../world/textures';
 import type { Deed, Vec3 } from '../types';
@@ -41,11 +42,12 @@ const bags = (courses: number, long: number, from = 0) => {
     return join(out);
 };
 const bagStart = () => bags(2, 3), wallLow = () => bags(4, 6), wallTop = () => bags(7, 6, 4);
-const stand = { crate: { build: buildCrate, high: .5 }, table: { build: buildTable, high: .81 }, bags: { build: bagStart, high: .37 }, ground: null };
+const sacks = () => join([[-.3, 0, 0], [.5, 0, .1], [.1, .3, .03]].map(([x, y, z], i) => buildSack().rotateY(i * .3 - .2).translate(x, y, z)));
+const stand = { crate: { build: buildCrate, high: .5 }, table: { build: buildTable, high: .81 }, bags: { build: bagStart, high: .37 }, sacks: { build: sacks, high: .64 }, ground: null };
 
 /** What a thing waits on, by deed. The deed's own height follows from it. */
 const FROM: Record<string, { on: keyof typeof stand; turn?: number }> = {
-    telegram: { on: 'table', turn: -.4 }, keg: { on: 'crate', turn: .3 }, route: { on: 'crate', turn: .2 }, sandbag: { on: 'bags', turn: .6 }, loaf: { on: 'table', turn: 1.2 }, flask: { on: 'table', turn: -.5 },
+    telegram: { on: 'table', turn: -.4 }, keg: { on: 'crate', turn: .3 }, route: { on: 'crate', turn: .2 }, sandbag: { on: 'bags', turn: .6 }, loaf: { on: 'table', turn: 1.2 }, flask: { on: 'table', turn: -.5 }, sack: { on: 'sacks', turn: .4 }, typewriter: { on: 'table', turn: .3 }, oats: { on: 'crate', turn: .2 },
 };
 
 interface Waiting { model: string; tint?: string; at: [number, number]; facing: number; before?: ClipName; thanks?: ClipName; after?: ClipName }

@@ -517,6 +517,139 @@
         }
       }
     },
+    "hill-morning": {
+      "place": {
+        "title": "Koʻhak etagidagi tepalik",
+        "subtitle": "Samarqand · 1405-yil 22-mart"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Bahorning birinchi kuni. Bugun Ulugʻbek oʻn birga toʻldi. Bobosi undan nima tilaysan, deb soʻradi. Bola ot ham, lochin ham soʻramadi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "U tepalik soʻradi. Mana endi tepaligi bor, qirqta mardikori, bitta munajjimi va bir qop ohagi ham."
+        }
+      }
+    },
+    "hill-walk": {
+      "place": {
+        "title": "Bolaning tepaligi",
+        "subtitle": "Samarqand · 1405-yil, Navroʻz"
+      },
+      "prompt": "Qirq metrli tugʻilgan kun sovgʻasi",
+      "deeds": {
+        "slab": {
+          "verb": "Belgi chizilgan marmarni olish",
+          "give": "Chiziq ustiga qoʻyish",
+          "name": "Ulugʻbek",
+          "reply": "Mana shu bir daraja. Yoniga oʻtiring! Quyosh yoningizdan oʻtib ketguncha ikki yarim kun ketadi."
+        }
+      },
+      "murmurs": {
+        "digger": "Quduq qazidim, goʻr qazidim, xandaq qazidim. Oftobga chuqur qazishim birinchi marta.",
+        "spoon": "Qozonni tashlab ketib boʻlmaydi. Kavlashni toʻxtatganning niyati qabul boʻlmaydi."
+      },
+      "hotspots": {
+        "hl-boy": {
+          "label": "Ulugʻbek",
+          "title": "Bir darajasi bir qoʻl",
+          "description": "Saroydagi usturlobda, deydi u, bir daraja tirnoqdek ingichka. Bu tepalikda esa qoʻlingizdek uzun boʻladi. Bu yerda sal xato qilib boʻlmaydi. Yo toʻgʻri, yo notoʻgʻri."
+        },
+        "hl-master": {
+          "label": "Munajjim",
+          "title": "Eng qisqa soya",
+          "description": "Tong otgandan beri shoqul ipining soyasini kuzatyapti. Soya eng qisqargan yer peshin, peshin esa janubni koʻrsatadi. Chiziq bir tukka qiyshaysa, deydi u, daftardagi har bir yulduz bir dala nariga ketadi."
+        },
+        "hl-cut": {
+          "label": "Xandaq",
+          "title": "Yarmi yer ostida",
+          "description": "Yoy radiusi qirq metrli doiraning bir boʻlagi. Uning yarmini tepalik ichiga tushirish kerak, boʻlmasa ustidagi bino shahardagi hamma minoradan baland chiqadi. Buni Amirga tushuntirishga esa hech kimning toqati yoʻq."
+        },
+        "hl-sumalak": {
+          "label": "Qozon boshidagi ayollar",
+          "title": "Sumalak",
+          "description": "Kechadan beri kavlanyapti: undirilgan bugʻdoy, un, yogʻ, shirin narsaning oʻzi yoʻq. Tongga borib baribir shirin boʻladi. Tagiga olmasin deb mayda tosh solishgan. Kimning kosasidan tosh chiqsa, niyat qiladi."
+        },
+        "hl-city": {
+          "label": "Samarqand",
+          "title": "Bosh barmoq ostida",
+          "description": "Bu yerdan qaraganda Amir qurdirgan hamma narsa bosh barmogʻingiz ostiga sigʻadi: ulkan masjid ham, darvozalar ham, bogʻlar ham. Bola ham shunday qilib koʻrdi. Keyin barmogʻini quyoshga tutdi."
+        },
+        "hl-treasurer": {
+          "label": "Xazinachi",
+          "title": "Nafasi tiqilib",
+          "description": "Daftarini qoʻltiqlab, tepalikka piyoda chiqib keldi. Shahar devorining sharq tomoniga burj kerak, unga ham tosh kerak. Xoʻsh, deydi u, bu tepalik uchun nima deb yozay?"
+        }
+      }
+    },
+    "hill-choice": {
+      "title": "Bolaning tepaligi · Navroʻz, 1405",
+      "prompt": "Amir xazinachiga kotibdan soʻra, degan ekan, nima esda qolishini kotiblar biladi-da. Tepalikda nima boʻlsin?",
+      "options": {
+        "arc": {
+          "label": "Yoyni toshga oʻydirish",
+          "description": "Qirq kishiga uch yillik ish, oxirida quyoshni oʻlchaydigan devor chiqadi. Uni yeb boʻlmaydi."
+        },
+        "school": {
+          "label": "Avval madrasa qurish",
+          "description": "Xandaq hisob bilmaydi. Avval biladiganlarni chaqiring, Bursadan, Koshondan, Hirotdan. Kelib shu yerda bahslashishsin."
+        },
+        "wall": {
+          "label": "Toshni devorga berish",
+          "description": "Shaharga burj kerak. Bolaga esa lochin olib berishadi."
+        }
+      }
+    },
+    "hill-arc": {
+      "place": {
+        "title": "Bolaning tepaligi",
+        "subtitle": "1405-yil kuzi"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Kuzga borib xandaqqa tushgan odam koʻrinmay ketadigan boʻldi. Tepalik ichiga ikki qator marmar tushib boradi, har bir darajaga jez chiziq qoqilgan."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Peshinda tosh ustiga tangadek oftob tushadi. Bola chetini belgilab, yoniga kunini yozib qoʻyadi. Amir qarab turibdi va bu safar hech narsa talab qilmayapti."
+        }
+      }
+    },
+    "hill-school": {
+      "place": {
+        "title": "Bolaning tepaligi",
+        "subtitle": "1405-yil kuzi"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Xandaq sayozligicha qoldi. Yonida gilam ustida yigirmata bola oʻtiribdi. Koshinpazning oʻgʻli ham bor, amirning oʻgʻli ham, hisobga kim usta boʻlsa, oʻsha oldinda."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Uchinchi haftada ulardan biri shahzodaga hisobingiz xato, dedi. Hammaning nafasi ichiga tushib ketdi. Ulugʻbek qayta sanab chiqdi-da, bir oʻrin pastga oʻtirdi."
+        }
+      }
+    },
+    "hill-wall": {
+      "place": {
+        "title": "Bolaning tepaligi",
+        "subtitle": "1405-yil aprel"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Tuyalar marmarni sharqiy darvozaga olib tushyapti, har yoniga bittadan. Ustasi chiziqli tomonini ichkariga qaratib teradi, nimaligini bilmaydi-da."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Ohak bilan chizilgan doira birinchi yomgʻirgacha turdi. Bola ipni oʻrab, oʻzida olib qoldi."
+        }
+      }
+    },
     "heir-choice": {
       "title": "Voris Masalasi · 1405-yil",
       "prompt": "Temurdan keyin kim boshqaradi?",
@@ -702,6 +835,139 @@
         "write-kings": {
           "label": "Avval qirollarga yozish",
           "description": "Parij va Kastiliya buni qochqinlardan emas, sizdan eshitsin. Bunga haftalar ketadi, dushman ham qarab turmaydi."
+        }
+      }
+    },
+    "harbour-arrival": {
+      "place": {
+        "title": "Trabzon",
+        "subtitle": "Qora dengiz · 1405-yil bahori"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Maktub ot koʻtarolmaydi. Javob kelguncha Amir kotibini togʻ oshirib Trabzonga joʻnatdi. Tabrizdan chiqqan yoʻl shu yerda tugaydi, kemalar ham shu yerda sotiladi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Bu yerning imperatori Samarqandga boj toʻlaydi. Anqara jangi boʻlgan yili Amir undan yigirmata kema soʻragan edi. Sizga oʻshalarni sanab kelishni buyurishdi."
+        }
+      }
+    },
+    "harbour-walk": {
+      "place": {
+        "title": "Kema bozori",
+        "subtitle": "Trabzon · 1405-yil bahori"
+      },
+      "prompt": "Umrida dengiz koʻrmagan qoʻshin",
+      "deeds": {
+        "oats": {
+          "verb": "Yemli savatni olish",
+          "give": "Taxta ustida otga tutish",
+          "name": "Sayis",
+          "reply": "Ana, oʻtdi! Jayhundan ham, Dajladan ham kechib oʻtgan jonivor shu qirgʻoqda umrbod turib qolmoqchi edi. Yemga ergashdi deb yozmang. Amirga ergashdi, deb yozing."
+        }
+      },
+      "murmurs": {
+        "sailor": "Dengizning narigi qirgʻogʻi bormi, deb soʻrashadi. Hammasi pul toʻlagan yoʻlovchi-ya.",
+        "archer": "Fil bilan olishganman. Bunga esa hech kim tegmasa ham qimirlaydi."
+      },
+      "hotspots": {
+        "hb-captain": {
+          "label": "Genuyalik kapitan",
+          "title": "Narxi oyogʻiga qarab",
+          "description": "U oyoq sanab narx qoʻyadi: odamga ikki, otga toʻrt. Filni esa avval bir koʻray-chi, deydi. Amirga xizmat qilaveradi. Sultonning oʻgʻillariga ham xizmat qilaverardi, deb odob bilan qoʻshib qoʻydi, ular allaqachon soʻrab koʻrishibdi."
+        },
+        "hb-wright": {
+          "label": "Kemasoz usta",
+          "title": "Orqasida eshigi bor",
+          "description": "Ot tashiydigan kema past va keng boʻladi, quyrugʻida eshigi bor. Otlar unga orqasi bilan kiradi, oldi bilan chiqadi, toʻgʻri jangga. Usta bittasini toʻqqiz kunda yasaydi. Emani esa ana u yonbagʻirda oʻsib yotibdi."
+        },
+        "hb-nuts": {
+          "label": "Findiq sotuvchi ayol",
+          "title": "Hammasi sotilgan",
+          "description": "Qirgʻoqdagi hamma qopni Amirning oshpazlari olib qoʻyibdi. Rostmi, deb soʻraydi u, Dehlini yoqqan qoʻshin suvdan qoʻrqarmish? Siz savolini ham, javobini ham yozmaysiz."
+        },
+        "hb-silk": {
+          "label": "Tabrizdan kelgan toylar",
+          "title": "Yoʻlning oxiri",
+          "description": "Yazd ipagi, Kalikut murchi, eng tagida esa Samarqandning bir toʻp koʻk matosi. Buni uch yuz tuya olib kelgan. Shu zinadan nariga oʻtsa, egasi boshqa: necha kunda yetadi, deb soʻrasangiz, “shamolga qarab”, deydiganlar."
+        },
+        "hb-walls": {
+          "label": "Tepadagi shahar",
+          "title": "Bitta sohildan iborat imperiya",
+          "description": "Tepada oʻtirgan odam oʻzini Sharq imperatori deydi. Mulkini otda olti kunda kesib oʻtasiz. Konstantinopolning eng ogʻir yuz yilidan ham omon chiqqan, chunki hammaga haqini vaqtida toʻlab turadi."
+        },
+        "hb-book": {
+          "label": "Port daftari",
+          "title": "Yigirmata kema",
+          "description": "Port kotibi daftarni siz tomonga burdi. Yigirmata kemaning oʻn bittasi baliqchi qayigʻi, ikkitasi choʻkib ketgan. Lekin kema sotib olsa boʻladi, deydi u va qalamni siyohga botirib uzatadi."
+        }
+      }
+    },
+    "ships-choice": {
+      "title": "Kema bozori · Trabzon",
+      "prompt": "Yozgacha qoʻshin suvning narigi tomonida boʻlishi kerak. Hamyon sizda. Nima olasiz?",
+      "options": {
+        "hire": {
+          "label": "Genuyaliklarni yollash",
+          "description": "Bu dengizda ulardan zoʻr dengizchi yoʻq, ertagayoq yoʻlga chiqishadi. Lekin kim oxirgi boʻlib toʻlasa, oʻshaniki."
+        },
+        "build": {
+          "label": "Ot tashiydigan kema yasatish",
+          "description": "Shu sohilning kemasozlari bilan umrida dengiz koʻrmagan Samarqand duradgorlari birga ishlaydi. Iyungacha choʻziladi, lekin kemalar oʻzingizniki."
+        },
+        "bridge": {
+          "label": "Kemalardan koʻprik yasash",
+          "description": "Kemalarni yonma-yon qoʻyib, ustiga taxta yotqizing, bir vaqtlar Eron shohi shunday qilgan. Koʻprikka dengizchi kerak emas. Bitta tinch kecha boʻlsa bas."
+        }
+      }
+    },
+    "harbour-hired": {
+      "place": {
+        "title": "Trabzon",
+        "subtitle": "1405-yil bahori"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Oʻttizta kema gʻarbga joʻnadi, tryumida Amirning kumushi. Kapitan ismini sizning ismingiz tagiga yozdi va siyohini puflab quritdi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Kechqurun uni yana oʻsha stol yonida koʻrdingiz. Bir odam bilan gaplashyapti, u esa orqasiga qaramaslikka harakat qiladi."
+        }
+      }
+    },
+    "harbour-built": {
+      "place": {
+        "title": "Trabzon",
+        "subtitle": "1405-yil iyun"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Iyunda suvda oltmishta kema turardi, har birining quyrugʻida eshigi bor. Birinchisiga samarqandlik duradgor sakkiz qirrali yulduz oʻyib qoʻydi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Kema qirgʻoqdan uzilmasidanoq uning koʻngli aynidi. Tushib qoling, deyishsa, koʻnmadi."
+        }
+      }
+    },
+    "harbour-bridge": {
+      "place": {
+        "title": "Trabzon",
+        "subtitle": "1405-yil may, tongdagi sinov"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Mashq uchun yettita kema va taxta yoʻlak. Birinchilari koʻzini yumib oʻtdi. Keyin kimdir ashula boshladi, hamma bir maromda qadam tashlay ketdi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Kemasoz qirgʻoq boʻylab chopib, bir maromda yurmanglar, deb baqiryapti. Koʻprik oʻyinga tusha boshladi."
         }
       }
     },
@@ -929,7 +1195,9 @@
       "crafts-choice": "Bir ustunga gʻisht yozilgan, yonidagisiga odam. Ikkalasini ham akam tashigan. Odamlar jimroq edi, deydi.",
       "prince-choice": "Uning ismini yozgan qalamingizni men yoʻnganman. Hozir nima desangiz ham, men hech narsa koʻrmadim.",
       "franks-letter": "Akam umrida dengiz koʻrmagan. Tuyani dengizga oʻrgatsa boʻladimi, deb soʻrayapti.",
-      "boy-question": "Ehtiyot boʻling. Bolalar aytganimizni unutadi, qanday aytganimizni esa eslab qoladi."
+      "boy-question": "Ehtiyot boʻling. Bolalar aytganimizni unutadi, qanday aytganimizni esa eslab qoladi.",
+      "hill-choice": "Akam bir darajaga nima olsa boʻladi, deb soʻrayapti. Yulduzlar orasidan joy, dedim, lekin bittalab.",
+      "ships-choice": "Akamning tuyalari dengizga yetibdi. Bir qarab, orqasiga burilib ketishdi, deb yozibdi."
     },
     "notes": {
       "east": "Qishki daftar · Oʻtrorgacha otlarga yem kerak. Suvoriylar uchun ortilgan har qop akamning karvonida joy oladi.",
@@ -953,7 +1221,13 @@
       "write-kings": "Choparlar roʻyxati · Parijga yuborilgan oxirgi maktub oʻn oy yoʻl bosgan.",
       "flatter": "Zafarnoma · Toʻrtinchi bob allaqachon ikki marta qayta yozilgan.",
       "measure": "Yusuf · Ikkala raqam ham menda bor. Ikkinchisi kutubxonada turmaydi.",
-      "ask-boy": "Mashq daftari · Ulugʻbekning xati toza, varaq chetini keng qoldiradi."
+      "ask-boy": "Mashq daftari · Ulugʻbekning xati toza, varaq chetini keng qoldiradi.",
+      "arc": "Qurilish daftari · Qirq kishi, uch yil, bitta yoy.",
+      "school": "Maktublar · Bursaga, Koshonga, Hirotga.",
+      "wall": "Shahar devori · Marmar, bir yuzi chiziqli.",
+      "hire": "Shartnoma · Ikki nusxa, uchinchisi haqida hech kim gapirmaydi.",
+      "build": "Yogʻoch roʻyxati · Eman, mum, mix, yem.",
+      "bridge": "Arqon roʻyxati · Yettita kema, bitta tinch kecha."
     },
     "place": "Samarqand",
     "news": {
@@ -975,7 +1249,13 @@
       "write-kings": "Bir xil maktub bilan ikki chopar ikki darvozadan chiqdi. Uni Yusuf ikki marta koʻchirgan.",
       "flatter": "Yusuf navbatdagi zafarnomaga chiziq tortyapti. Raqamlarga joy qoldirdi.",
       "measure": "Ikki soqchi bilan kelgan bola maydondagi tuyalarni sanayapti. Bittasi choʻksa, boshidan boshlaydi.",
-      "ask-boy": "Saroy qogʻozlari orasidan bolaning xati bilan yozilgan varaq chiqdi. Yusuf uni «Zafarlar»ga tikib qoʻydi."
+      "ask-boy": "Saroy qogʻozlari orasidan bolaning xati bilan yozilgan varaq chiqdi. Yusuf uni «Zafarlar»ga tikib qoʻydi.",
+      "arc": "Marmar tepalikka bittalab chiqyapti. Yusuf hoshiyaga darajalarni sanab yozadi.",
+      "school": "Maydondagi koshinpazning oʻgʻli endi tepalikda oʻqiydi. Otasi har bir xaridorga aytadi.",
+      "wall": "Sharqiy darvozada burj koʻtarilyapti. Tagida bir bola oʻz chiziqlarini qidirib turibdi.",
+      "hire": "Xazinadan kumush kichik xaltalarda chiqib ketyapti. Evaziga nima kelgani hali nomaʼlum.",
+      "build": "Maydon duradgorlari randasini yigʻishtirdi. Bittasi, dengiz koʻtariladi degani nima, deb soʻrayapti.",
+      "bridge": "Bozorda arqon qolmadi. Tuyakashlar yukini belbogʻ bilan bogʻlayapti."
     }
   },
   "memories": {
@@ -1029,6 +1309,30 @@
     },
     "16": {
       "text": "Parijda bir kotib Amirning maktubini shartnomalar sandigʻiga solib qoʻydi. U hali ham oʻsha yerda: ensiz bir parcha qogʻoz, forscha, juda ham muloyim."
+    },
+    "17": {
+      "text": "Yoyning birinchi marmari bir tukka xato qoʻyilgan edi. Ulugʻbek buni oʻzi topdi va umr boʻyi har bir yulduzdan oʻsha xatoni ayirib yurdi."
+    },
+    "18": {
+      "text": "Bursadan Qozizoda, Koshondan Gʻiyosiddin Koshiy keldi. Koshiy otasiga xat yozib, hokimi bilan bahslashsa boʻladigan shahar haqida aytib berdi, faqat raqam bilan kelish kerak, dedi."
+    },
+    "19": {
+      "text": "Sharqiy darvozadagi burj keyingi qamallardan birida quladi. Vayronasidan mayda chiziqli marmarlar chiqdi, nimaga kerakligini hech bir gʻisht teruvchi aytolmadi."
+    },
+    "20": {
+      "text": "Koʻhak etagidagi tepalikda, bir marmarning ganchida bosh barmoq izi qolgan. Kotibning barmogʻi ustanikidan yumshoq boʻladi."
+    },
+    "21": {
+      "text": "Genuyalik kapitanning sandigʻida ikkita shartnoma yotardi. Qaysi tomonga xizmat qilgansiz, deb soʻrashsa, qirgʻoqqa chiqqan tomonga, derdi."
+    },
+    "22": {
+      "text": "Yuz yildan keyin ham Qora dengizda quyrugʻida eshigi bor past kemalar yasalardi. Eng yaxshilarining tumshugʻida sakkiz qirrali yulduz boʻlardi, nega ekanini hech kim bilmasdi."
+    },
+    "23": {
+      "text": "Oʻsha bahordan beri birorta sarkarda askarini koʻprikdan bir maromda yurgizmaydi. Trabzonda buni ularga dengiz oʻrgatgan, deyishadi."
+    },
+    "24": {
+      "text": "Suvga birinchi tushgan ot boʻz ot edi. Qoʻshin daftarida Amirga ergashdi, deb yozilgan. Hoshiyasida esa mayda xat bilan: yemga."
     }
   }
 }

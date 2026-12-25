@@ -12,6 +12,8 @@ const streets: Partial<Record<EnvironmentId, { from: [number, number]; up?: numb
     'marne-1914': { from: [7, 24] },
     'bibi-khanym-1404': { from: [3, 22] },
     'samarkand-roof-1404': { from: [2, 14] },
+    'observatory-1405': { from: [4, 20] },
+    'trebizond-1405': { from: [3, 20] },
     'winter-march': { from: [-3, 22] },
     'western-front': { from: [-4, 24] },
     'midway-1942': { from: [-3, 24] },

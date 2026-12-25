@@ -108,6 +108,11 @@ const YorktownField = lazy(() => colonial().then(m => ({ default: m.YorktownFiel
 
 const union1991 = () => import('./union1991');
 const Union1991 = lazy(() => union1991().then(m => ({ default: m.Union1991 })));
+const Hill = lazy(() => import('./hill/Hill').then(m => ({ default: m.Hill })));
+const Harbour = lazy(() => import('./trebizond/Harbour').then(m => ({ default: m.Harbour })));
+const Narva = lazy(() => import('./narva/Narva').then(m => ({ default: m.Narva })));
+const Viskuli = lazy(() => import('./viskuli/Viskuli').then(m => ({ default: m.Viskuli })));
+const Lodge = lazy(() => import('./viskuli/Lodge').then(m => ({ default: m.Lodge })));
 const August1991 = lazy(() => import('./union1991/August').then(m => ({ default: m.August1991 })));
 
 const weimar = () => import('./weimar');
@@ -200,6 +205,9 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [-40, 45, 35], ambient: 0.65, ground: '#6e797b', groundVar: '#747e80',
         disc: { pos: [-260, 180, 210], color: '#ffe2ae', size: 16 }, clouds: true,
     },
+    'narva-1991': { skyTop: '#0f1a30', skyHorizon: '#3b4d69', fog: '#2c3b54', sun: '#b9ccf0', sunPos: [-52, 60, 40], ambient: .5, ground: '#cfd8e2', groundVar: '#bcc7d4', disc: { pos: [-220, 250, 170], color: '#c9d6ec', size: 14 }, clouds: true },
+    'viskuli-1991': { skyTop: '#7f93a8', skyHorizon: '#d3d6d6', fog: '#bcc5cb', sun: '#fff0d8', sunPos: [-50, 42, 46], ambient: .6, ground: '#dfe6ec', groundVar: '#ccd6df', disc: { pos: [-240, 190, 220], color: '#fff0d8', size: 16 }, clouds: true },
+    'viskuli-hall-1991': { skyTop: '#26364a', skyHorizon: '#6f8296', fog: '#4b5865', sun: '#f3dec0', sunPos: [10, 60, 15], ambient: .8, ground: '#555e65', groundVar: '#555e65', disc: { pos: [250, 230, 100], color: '#fff0d7', size: 15 }, clouds: false },
     'union-hall-1991': {
         skyTop: '#3b4d5b', skyHorizon: '#9baeb3', fog: '#849496', sun: '#f3dec0',
         sunPos: [10, 60, 15], ambient: 0.8, ground: '#555e65', groundVar: '#555e65',
@@ -220,6 +228,8 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [-70, 58, 62], ambient: 0.5, ground: '#c4a87e', groundVar: '#a98f66',
         disc: { pos: [-260, 240, 230], color: '#fff7e0', size: 26 }, clouds: true,
     },
+    'observatory-1405': { skyTop: '#3f7fbe', skyHorizon: '#f0dcb8', fog: '#e2d3b4', sun: '#ffe2ae', sunPos: [-46, 50, 40], ambient: .5, ground: '#a99a66', groundVar: '#8f9a5a', disc: { pos: [-220, 260, 180], color: '#fff3d6', size: 22 }, clouds: true },
+    'trebizond-1405': { skyTop: '#4a86b8', skyHorizon: '#dfe6e0', fog: '#cfdcd8', sun: '#fff0d2', sunPos: [44, 54, 42], ambient: .55, ground: '#8f8a7c', groundVar: '#7f7b6e', disc: { pos: [220, 260, 200], color: '#fff6e0', size: 20 }, clouds: true },
     'samarkand-roof-1404': {
         skyTop: '#060c1c', skyHorizon: '#1c2740', fog: '#141d30', sun: '#a9bfe8',
         sunPos: [58, 62, 48], ambient: 0.3, ground: '#4d4436', groundVar: '#40382d',
@@ -681,21 +691,21 @@ const ENV: Record<EnvironmentId, EnvDef> = {
 /** Worlds floating in space: no ground at all. */
 const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000', 'lift-2111']);
 
-const WINTER = new Set<EnvironmentId>(['trenton-1776', 'senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916', 'ai-border', 'hungnam-1950', 'delaware-1776']);
+const WINTER = new Set<EnvironmentId>(['trenton-1776', 'senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916', 'ai-border', 'hungnam-1950', 'delaware-1776', 'narva-1991', 'viskuli-1991']);
 
 /** Rooms and halls, which bring their own lamps and need no country outside. */
-const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'covid-flat', 'ai-control', 'ai-datacenter', 'ai-cellar', 'fords-theatre', 'tunnel-1964', 'post-1933', 'coach-house-1791', 'sleeping-car-1861']);
+const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'viskuli-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'covid-flat', 'ai-control', 'ai-datacenter', 'ai-cellar', 'fords-theatre', 'tunnel-1964', 'post-1933', 'coach-house-1791', 'sleeping-car-1861']);
 
 /** Places kept clean: laboratories, wards, offices and the cities of the coming centuries. */
 const CLEAN: Partial<Record<EnvironmentId, number>> = {
     'covid-hospital': .16, 'covid-ward': .2, 'covid-depot': .16, 'covid-city': .4, 'covid-flat': .3, 'lift-2111': .35, 'ai-control': .12, 'ai-datacenter': .12, 'ai-campus': .3, 'ai-city': .35, 'earth-2100': .3, 'mars-2150': .3, 'space-2200': .12,
-    'council-3000': .12, 'white-house-1962': .2, 'serpukhov-1983': .3, 'moscow-1950': .25, 'washington-1950': .2, 'seoul-1983': .45, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'union-hall-1991': .25, 'smolny-1917': .4, 'telegraph-1917': .35, 'tauride-1918': .3, 'reykjavik-1986': .5, 'fords-theatre': .35,
+    'council-3000': .12, 'white-house-1962': .2, 'serpukhov-1983': .3, 'moscow-1950': .25, 'washington-1950': .2, 'seoul-1983': .45, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'union-hall-1991': .25, 'viskuli-hall-1991': .4, 'smolny-1917': .4, 'telegraph-1917': .35, 'tauride-1918': .3, 'reykjavik-1986': .5, 'fords-theatre': .35,
 };
 
-const NIGHT = new Set<EnvironmentId>(['samarkand-roof-1404', 'varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991', 'sargasso-1962', 'konstanz-1939', 'lagos-gate-2100', 'covid-flat', 'bornholmer-1989', 'delaware-1776', 'night-train-1861', 'coach-house-1791', 'sleeping-car-1861']);
+const NIGHT = new Set<EnvironmentId>(['samarkand-roof-1404', 'varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991', 'sargasso-1962', 'konstanz-1939', 'lagos-gate-2100', 'covid-flat', 'bornholmer-1989', 'delaware-1776', 'narva-1991', 'night-train-1861', 'coach-house-1791', 'sleeping-car-1861']);
 
 /** Sets high over the ground, or over water that stands lower than it: they bring their own. */
-const ALOFT = new Set<EnvironmentId>(['lagos-gate-2100', 'covid-flat']);
+const ALOFT = new Set<EnvironmentId>(['lagos-gate-2100', 'covid-flat', 'narva-1991', 'observatory-1405', 'trebizond-1405']);
 
 /** How closed the sky is where it is not simply clear or fair. */
 const COVER: Partial<Record<EnvironmentId, number>> = {
@@ -794,6 +804,16 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <Petrograd1917 visiting={visiting} interior={environment === 'smolny-1917'} />
             ) : environment === 'union-square-1991' || environment === 'union-hall-1991' ? (
                 <Union1991 hall={environment === 'union-hall-1991'} />
+            ) : environment === 'observatory-1405' ? (
+                <Hill />
+            ) : environment === 'trebizond-1405' ? (
+                <Harbour />
+            ) : environment === 'narva-1991' ? (
+                <Narva />
+            ) : environment === 'viskuli-1991' ? (
+                <Viskuli />
+            ) : environment === 'viskuli-hall-1991' ? (
+                <Lodge />
             ) : environment === 'barricade-1991' ? (
                 <August1991 />
             ) : environment === 'philadelphia' ? (
