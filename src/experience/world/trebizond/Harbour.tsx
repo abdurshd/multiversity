@@ -27,7 +27,7 @@ const HORSE: Member[] = [{ kind: 'horse', position: [4.5, .09, .8], facing: PI, 
 const PEOPLE: Member[] = [
     { ...man(TABLE[0] - 1.6, TABLE[2] - .9, 1, 'talk', 1, 'timurid-man-b'), tint: '#7a2f35' }, { ...man(TABLE[0], TABLE[2] - .85, 0, 'read', 2, 'timurid-elder'), tint: '#3f4f63' },
     { ...man(NUTS[0] + .4, NUTS[2] - .4, .5, 'present', 3, 'timurid-woman'), tint: '#b5653a' }, man(3.4, .5, 1.2, 'urge', 4), man(12.8, 2.4, 1.1, 'crouch', 5), man(17.6, 6.2, -1.7, 'kneel', 6, 'timurid-man-b'), { ...man(12.6, 5.6, 1.3, 'think', 0, 'timurid-elder'), tint: '#93805c' },
-    man(-13.6, 3, 1.2, 'talk', 2, 'timurid-elder'), man(-12.4, 3.2, -1.4, 'listen', 5), man(-19, 1.4, .4, 'wait', 1), { ...man(-4.4, 7.4, -2.6, 'look', 3, 'boy'), size: .74 }, man(8.4, 7.4, .3, 'wait', 6, 'timurid-spear'), man(4.4, 11, 2.8, 'talk', 0, 'timurid-archer'),
+    man(-13.6, 3, 1.2, 'talk', 2, 'timurid-elder'), man(-12.4, 3.2, -1.4, 'listen', 5), man(-19, 1.4, .4, 'wait', 1), man(-4.4, 7.4, -2.6, 'look', 3, 'timurid-man-b'), man(8.4, 7.4, .3, 'wait', 6, 'timurid-spear'), man(4.4, 11, 2.8, 'talk', 0, 'timurid-archer'),
 ];
 const TOWN = gather([{ at: [-14, 9], count: 8, wide: 7, deep: 4, facing: .4 }, { at: [-24, 5], count: 6, wide: 6, deep: 5, facing: .8 }, { at: [21, 10], count: 6, wide: 6, deep: 4, facing: -.6 }], 40, ['timurid-man', 'timurid-woman', 'timurid-elder', 'timurid-man-b', 'timurid-woman-b'], CLOTH);
 const LOADERS: Member[] = Array.from({ length: 7 }, (_, i) => man(0, 0, 0, 'carry', i, i % 2 ? 'timurid-man' : 'timurid-man-b'));

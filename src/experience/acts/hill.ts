@@ -28,13 +28,13 @@ export const hill: Record<string, Beat> = {
         }],
         murmurs: [
             { id: 'digger', kind: 'timurid-man', at: [-6.2, .04, 1.6], facing: 1.9, clip: 'wait', tint: '#8d5a3c', line: 'I have dug wells, graves and moats. Never a hole for the sun.' },
-            { id: 'spoon', kind: 'girl', at: [-13.4, .04, 13.6], facing: -2.6, clip: 'wait', tint: '#8a3f5c', line: 'Nobody may leave the pot. Whoever stops stirring gets no wish.' },
+            { id: 'spoon', kind: 'timurid-woman', at: [-13.4, .04, 13.6], facing: -2.6, clip: 'wait', tint: '#8a3f5c', line: 'Nobody may leave the pot. Whoever stops stirring gets no wish.' },
         ],
         hotspots: [
             { id: 'hl-boy', person: true, icon: '👦', position: [2.7, 2.6, 11.9], label: 'Ulugh Beg', title: 'As long as an arm', description: 'On the astrolabe in the palace, he says, a degree is as thick as a fingernail. On this hill it will be as long as your arm. You cannot be a little wrong any more. You can only be right or wrong.' },
             { id: 'hl-master', person: true, icon: '📐', position: [-2.9, 3, 16.9], label: 'The astronomer', title: 'The shortest shadow', description: 'He has followed the shadow of the plumb line since dawn. Where it is shortest lies noon, and noon points south. If this line is out by a hair, he says, every star in the book will be out by a field.' },
             { id: 'hl-cut', icon: '⛏', position: [0, .4, 8], label: 'The cut', title: 'Half in the rock', description: 'The arc is part of a circle forty metres in radius. Half of it has to go down into the hill, or the house around it would stand higher than any minaret in the city. Nobody wants to explain that to the Emir.' },
-            { id: 'hl-sumalak', person: true, icon: '🥣', position: [-18.2, 2.2, 8.4], label: 'The women at the cauldron', title: 'Sumalak', description: 'It has been stirred since last night: sprouted wheat, flour, oil, and nothing sweet. By morning it is sweet all the same. On the bottom lie small stones, so that it does not burn. Whoever finds one in the bowl may make a wish.' },
+            { id: 'hl-sumalak', person: true, icon: '🥣', position: [-16.3, 2.7, 8.5], label: 'The women at the cauldron', title: 'Sumalak', description: 'It has been stirred since last night: sprouted wheat, flour, oil, and nothing sweet. By morning it is sweet all the same. On the bottom lie small stones, so that it does not burn. Whoever finds one in the bowl may make a wish.' },
             { id: 'hl-city', icon: '🕌', position: [-26, 6, -120], label: 'Samarkand', title: 'Under your thumb', description: 'From up here everything the Emir has built fits under your thumb: the great mosque, the gates, the gardens. The boy has tried it too. Then he held his thumb up to the sun.' },
             { id: 'hl-treasurer', person: true, icon: '🧾', position: [14.8, 3, 15.5], label: 'The treasurer', title: 'Out of breath', description: 'He has climbed the hill on foot with the book under his arm. The city wall needs a tower on the east side, and it needs stone as well. What, he asks, should he write down for this hill?', advancesTo: 'hill-choice' },
         ],
@@ -54,7 +54,7 @@ export const hill: Record<string, Beat> = {
         place: { title: 'The boy’s hill', subtitle: 'Autumn 1405' },
         shots: [
             { path: [[17, 14, 27], [11, 11, 22]], lookPath: [[0, -4, -12], [0, -7, -16]], duration: 8, fov: 50 },
-            { path: [[3.6, 3.4, 7.4], [2.8, 2.6, 5]], lookPath: [[0, -8, -12]], duration: 8, fov: 50 },
+            { path: [[1.2, 4.6, -25], [.6, 3.4, -21.5]], lookPath: [[.2, -5.4, -9]], duration: 8, fov: 52 },
         ],
         narration: [
             { speaker: 'The Chronicle', text: 'By autumn a man can disappear in the cut. Two bands of marble run down into the hill, with a line of brass for every degree.', hold: 3.4 },
