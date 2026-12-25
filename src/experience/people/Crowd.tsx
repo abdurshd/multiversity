@@ -171,7 +171,8 @@ function build(bake: Bake, geometry: BufferGeometry, count: number) {
 /** Kinds that come with more than one face. Members take turns, so that neighbours differ. */
 const TWINS: Record<string, readonly string[]> = Object.fromEntries(Object.entries({
     '-b': ['adrian', 'musketeer', 'grenadier', 'hessian', 'timurid-woman', 'hanbok-man', 'hanbok-woman', 'east-officer', 'east-general', 'guard-1825', 'officer-1825-bare', 'victorian-gent', 'victorian-free', 'general', 'suit-man',
-        'timurid-elder', 'fez-man', 'korea-man', 'colonial-man', 'colonial-worker', 'sansculotte', 'victorian-man', 'worker', 'coat-man', 'cap-worker', 'suit-hat', 'nurse', 'coat-woman', 'civilwar-freed'],
+        'timurid-elder', 'fez-man', 'korea-man', 'colonial-man', 'colonial-worker', 'sansculotte', 'victorian-man', 'worker', 'coat-man', 'cap-worker', 'suit-hat', 'nurse', 'coat-woman', 'civilwar-freed',
+        'gunner-m1', 'gunner-brodie', 'gunner-stahlhelm', 'gunner-adrian', 'gunner-blue', 'gunner-union'],
     '-b -c': ['pva', 'civilwar', 'timurid-man', 'timurid-spear', 'brodie', 'm1', 'stahlhelm', 'soldier-1914', 'greatcoat-1917'],
 }).flatMap(([more, kinds]) => kinds.map(kind => [kind, [kind, ...more.split(' ').map(suffix => kind + suffix)]])));
 

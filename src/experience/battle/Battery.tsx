@@ -19,9 +19,11 @@ const CLIPS: ClipName[] = ['breathe', 'look', 'crouch', 'thrust', 'run', 'walk',
 function crewKind(config: BattleConfig, piece: Piece, i: number): { kind: string; tint?: string } {
     if (piece === 'trebuchet') return { kind: 'timurid-man', tint: ['#a35a3c', '#7c6a4c', '#5d6f7d', '#a08a5c', '#8a3a32'][i % 5] };
     if (config.orders === 'future' && config.id === 'mars') return { kind: 'spacesuit', tint: '#dfe7ee' };
-    if (config.era === 'musket') return config.id === 'antietam' || config.id === 'gettysburg' ? { kind: 'general', tint: '#41527c' }
-        : config.id === 'bastille' ? { kind: i % 2 ? 'sansculotte-2' : 'colonial-worker', tint: i % 2 ? undefined : '#5b6d92' } : { kind: i % 3 === 2 ? 'colonial-man-2' : 'colonial-worker', tint: ['#4b608c', '#5a6c93', '#44547c'][i % 3] };
-    return { kind: 'general', tint: clothOf(config, 'player') };
+    if (config.era === 'musket') return config.id === 'antietam' || config.id === 'gettysburg' ? { kind: 'gunner-union', tint: ['#41527c', '#3b4b74', '#475a86'][i % 3] }
+        : config.id === 'bastille' ? { kind: i % 2 ? 'sansculotte-2' : 'colonial-worker', tint: i % 2 ? undefined : '#5b6d92' }
+        // the odd man has thrown off his coat
+        : i % 4 === 2 ? { kind: 'colonial-worker', tint: '#4b608c' } : { kind: 'gunner-blue', tint: ['#4b608c', '#44547c', '#52658f'][i % 3] };
+    return { kind: `gunner-${config.player.helmet ?? (config.era === 'ww2' ? 'm1' : 'brodie')}`, tint: clothOf(config, 'player') };
 }
 
 interface Parts { still: THREE.BufferGeometry; moving: THREE.BufferGeometry; store?: THREE.BufferGeometry }

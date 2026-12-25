@@ -530,6 +530,14 @@ CROWD.update({k: dict(CROWD[base], **more) for k, base, more in (
     ('modern-man-3-mask', 'modern-man-3', dict(mask='#a9cbe0')), ('modern-man-6-mask', 'modern-man-6', dict(mask='#2c3036')), ('modern-woman-2-mask', 'modern-woman-2', dict(mask='#eef0ee')), ('modern-woman-5-mask', 'modern-woman-5', dict(mask='#a9cbe0')),
 )})
 
+# Who serves a gun has laid down rifle, pack and belts. `blue` is the artillery of 1781 and 1792, `union` that of 1863 in its short red-braided jacket.
+_FREE = dict(held=[], pack=False, straps=None)
+CROWD.update({f'gunner-{k}{twin}': dict(CROWD[base + twin], **_FREE, **more) for twin in ('', '-b') for k, base, more in (
+    ('m1', 'm1', dict(dyed=('cloth', 'helmet'))), ('brodie', 'brodie', {}), ('stahlhelm', 'stahlhelm', {}), ('pickelhaube', 'pickelhaube', {}), ('adrian', 'adrian', {}),
+    ('blue', 'musketeer', dict(materials=dict(cloth='#e8e2d6', trim='#a83a30', hat='#1a1a1c'))),
+    ('union', 'civilwar', dict(garment='tunic', buttons=[0], rows=9, cuffs=True, materials=dict(cloth='#d8d2c6', hat='#d8d2c6', hat2='#26262b', strap='#26211d', trim='#a5342c'))),
+) if base + twin in CROWD})
+
 # In Peace Lane they cover their mouths: HeroCharacter puts these bodies on.
 for k, colour in {'linmei-coat': '#eef0ee', 'chen': '#a9cbe0', 'wu': '#a9cbe0', 'luo': '#eef0ee'}.items():
     HEROES[f'{k}-mask'] = dict(HEROES[k], mask=colour)
