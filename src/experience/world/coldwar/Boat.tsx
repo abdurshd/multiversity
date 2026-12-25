@@ -122,9 +122,9 @@ const WHITE: Spot[] = [-13.6, -10.6, -7.6, -4.3, 2.6, 6.6, 9.4, 12.2].map((z, i)
 const REDS: Spot[] = [[-1.5, 2.62, -2.7], [1.5, 2.62, -.9], [-1.5, 2.62, 3], [1.5, 2.62, 3.4], [0, 2.86, -14.7]].map(at => ({ at: at as Vec3 }));
 const LIGHTS: { at: Vec3; colour: string; power: number; far: number }[] = [
     { at: [-.3, 2.35, 9.3], colour: '#ffdca6', power: 225, far: 34 },
-    { at: [0, 2.3, 1.1], colour: '#ff4a2c', power: 250, far: 34 },
+    { at: [0, 2.3, 1.1], colour: '#ff6238', power: 150, far: 34 },
     { at: [.1, 2.35, -4], colour: '#ffe3b4', power: 120, far: 22 },
-    { at: [1.1, 2.2, .7], colour: '#ffe9c6', power: 46, far: 13 },
+    { at: [1.1, 2.2, .7], colour: '#ffe9c6', power: 84, far: 15 },
     { at: [-.1, 2.35, -10.4], colour: '#dfe9d2', power: 230, far: 36 },
 ];
 function Lamps({ alarm }: { alarm: boolean }) {

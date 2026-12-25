@@ -91,22 +91,22 @@ function Glass() {
 }
 
 /** The three children of the couple, the Duchess, and who speaks with whom. */
-function Company({ moment }: { moment: string }) {
-    const at = { metre: 1 } as const;
+function Company({ moment, winter }: { moment: string; winter: boolean }) {
+    const at = { metre: 1 } as const, sophie = winter ? 'sophie-winter' : 'sophie';
     return <>
         {moment === 'walk' && <Crowd key="girl" members={[p('girl', -12.2, 6.9, -1.4, 'look', '#efe6da', 2)]} />}
         {moment === 'letter' && <Notable model="franz-ferdinand" at={[2.9, 0, 4]} facing={.75} clip="present" {...at} />}
         {moment === 'leaving' && <Notable model="franz-ferdinand" at={[-1.8, 0, -8.4]} facing={.4} clip="wait" {...at} />}
-        {moment === 'august' && <><Notable model="franz-ferdinand" at={[-8.6, 0, 1.4]} facing={1.1} clip="look" {...at} /><Notable model="sophie" at={[-7.3, 0, .9]} facing={.8} clip="look" {...at} /></>}
+        {moment === 'august' && <><Notable model="franz-ferdinand" at={[-8.6, 0, 1.4]} facing={1.1} clip="look" {...at} /><Notable model={sophie} at={[-7.3, 0, .9]} facing={.8} clip="look" {...at} /></>}
         {moment === 'orders' && <Notable model="franz-ferdinand" at={[-.3, 0, -10.2]} facing={.3} clip="think" {...at} />}
-        {moment === 'home' && <Notable model="sophie" at={[8.8, 0, 6.8]} facing={2.3} clip="listen" {...at} />}
-        {moment === 'descent' && <><Notable model="franz-ferdinand" at={[-.6, 0, -10.6]} facing={.05} clip="walk" {...at} /><Notable model="sophie" at={[.5, 0, -10.9]} facing={-.05} clip="walk" {...at} /></>}
+        {moment === 'home' && <Notable model={sophie} at={[8.8, 0, 6.8]} facing={2.3} clip="listen" {...at} />}
+        {moment === 'descent' && <><Notable model="franz-ferdinand" at={[-.6, 0, -10.6]} facing={.05} clip="walk" {...at} /><Notable model={sophie} at={[.5, 0, -10.9]} facing={-.05} clip="walk" {...at} /></>}
         {moment === 'signing' && <><Notable model="tisza" at={[-.9, 0, -7]} facing={1.5} clip="listen" {...at} /><Notable model="franz-ferdinand" at={[.7, 0, -7.2]} facing={-1.5} clip="talk" talking {...at} /></>}
         {moment === 'parting' && <Notable model="franz-ferdinand" at={[-1.4, 0, -8.8]} facing={.1} clip="wait" {...at} />}
         {moment === 'thaw' && <Notable model="franz-ferdinand" at={[3, 0, 9.4]} facing={1.9} clip="look" {...at} />}
         {moment === 'refusal' && <><Notable model="tisza" at={[1.4, 0, 6.4]} facing={.25} clip="walk" {...at} /><Notable model="franz-ferdinand" at={[-1.2, 0, -7.6]} facing={.1} clip="wait" {...at} /></>}
         {moment === 'ballot' && <Notable model="franz-ferdinand" at={[.2, 0, -7.6]} facing={-.3} clip="think" {...at} />}
-        {moment === 'delegates' && <><Notable model="franz-ferdinand" at={[-.7, 0, 1.4]} facing={.1} clip="talk" talking {...at} /><Notable model="sophie" at={[1.1, 0, .9]} facing={0} clip="listen" {...at} /></>}
+        {moment === 'delegates' && <><Notable model="franz-ferdinand" at={[-.7, 0, 1.4]} facing={.1} clip="talk" talking {...at} /><Notable model={sophie} at={[1.1, 0, .9]} facing={0} clip="listen" {...at} /></>}
     </>;
 }
 
@@ -144,7 +144,7 @@ export function Konopiste({ winter = false, visiting = false }: { winter?: boole
             {snow && <Model build={buildBrazier} position={[-10.2, 0, -8.6]} roughness={.6} metalness={.1} grain="none" />}
             {LAMPS.map(([x, z]) => <group key={`${x}${z}`} position={[x, 0, z]}><mesh position-y={1.25} castShadow><cylinderGeometry args={[.03, .06, 2.5, 8]} /><meshStandardMaterial color="#24282a" roughness={.6} /></mesh><mesh position-y={2.66}><sphereGeometry args={[.15, 14, 10]} /><meshBasicMaterial color={night ? '#ffdf9c' : '#cfd3cc'} toneMapped={!night} /></mesh></group>)}
             {!visiting && <Crowd key={moment} members={people} />}
-            {!visiting && <Company moment={moment} />}
+            {!visiting && <Company moment={moment} winter={winter} />}
         </group>
         <pointLight position={[0, 3 * M, -9.4 * M]} color="#ffd08a" intensity={night ? 170 : 0} distance={52} decay={1.6} />
         <pointLight position={[2.6 * M, 2.8 * M, 5 * M]} color="#ffd08a" intensity={night ? 130 : 0} distance={46} decay={1.6} />

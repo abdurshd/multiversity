@@ -20,7 +20,8 @@ const pillar = (door: boolean) => () => {
         else {
             out.push(piece(new BoxGeometry(w - .06, high - 1.65, .02), DARK, side(0, 2.85, w / 2 - .06), turn));
             // the hollow behind the little door: broken brick, and nothing more to see
-            out.push(piece(new BoxGeometry(.74, .86, .03), '#120d0a', side(0, .92, w / 2 - .4), turn));
+            out.push(piece(new BoxGeometry(.8, .92, .03), '#0c0807', side(0, .92, w / 2 - .62), turn));
+            for (let i = 0; i < 44; i++) { const u = (i * .618) % 1 - .5, v = (i * .377) % 1 - .5; out.push(piece(new BoxGeometry(.17, .08 + i % 4 * .02, .12), ['#2e1a13', '#241d19', '#38221a'][i % 3], side(u * .72, .92 + v * .84, w / 2 - .5 + (u * u + v * v) * .4), [(i * 1.7) % 1 - .5, (i * 2.3) % 1 - .5, (i * 3.1) % 1.4 - .7])); }
             for (let i = 0; i < 26; i++) { const e = i / 26 * Math.PI * 2; out.push(piece(new BoxGeometry(.16 + i % 3 * .03, .09, .2), ['#7d4a38', '#8d8377', '#6b3f30'][i % 3], side(Math.cos(e) * .4, .92 + Math.sin(e) * .46, w / 2 - .17), [0, 0, e + i % 2 * .3])); }
             out.push(piece(box(w - .22, .88, .03), PALE, [-.46, .92, w / 2 + .33], [0, -1.18, 0]), piece(box(w - .42, .68, .036, .014), '#93663e', [-.455, .92, w / 2 + .335], [0, -1.18, 0]));
         }

@@ -109,6 +109,7 @@ HEROES = {
                    dye={'thigh+calf': '#2e2f33'}, boots='#121113', materials=dict(cloth='#5f6553', trim='#b03a35')),
     'wilson': dict(avatar='Male_Adult_03', garment='labcoat', shell=True, vest=.064, bottom=.1, waist='#24262b', cravat='tie', head=dict(width=.96, length=1.05), glasses='pince-nez', dye={'torso': '#ece9e1', 'thigh+calf': '#2c2d31'}, materials=dict(cloth='#1f2024', linen='#ece9e1', tie='#3a4256')),
     'sophie': dict(avatar='Female_Adult_08', garment='dress', flare=.26, folds=17, stand=True, hat='slouch', materials=dict(cloth='#efe7d8', sash='#b9a27c', hat='#eadfc8', gold='#7a4a56')),
+    'sophie-winter': dict(avatar='Female_Adult_08', garment='greatcoat', shell=True, belt=True, vest=.05, fur=.05, hat='slouch', dye={'torso': '#e9e2d4', 'thigh+calf': '#3d3440'}, materials=dict(cloth='#4a3a4c', fur='#2c2320', hat='#3a2d3b', gold='#8a7a5a', leather='#3a2d3b')),
     'tisza': dict(avatar='Male_Adult_13', garment='greatcoat', shell=True, vest=.06, belt=False, cravat='bow', glasses='round', head=dict(width=.94, length=1.05), beard=dict(style='full', color='#5d5349', length=.014), dye={'torso': '#d9d2c4', 'thigh+calf': '#232428', 'foot': '#141314'}, materials=dict(cloth='#23252b', linen='#1b1c20')),
     # ── Second World War ──
     'rathbone': dict(avatar='Female_Adult_02', garment='greatcoat', shell=True, belt=False, vest=.05, grey='#c9c4ba', age=.9, hat='slouch', dye={'torso': '#d9d4c8', 'thigh+calf': '#2a2a2e'}, materials=dict(cloth='#25262c', hat='#1e1f24', gold='#3a3a42')),
@@ -433,6 +434,17 @@ CROWD.update({f'{k}-b': dict(CROWD[k], **more) for k, more in {
     'hanbok-man': dict(avatar='Male_Adult_10', tone='#d8a274', bald=True, materials=dict(cloth='#eee8dc', trim='#f6f2e8', linen='#faf7f0', sash='#a9a08c', hat='#1a1a1c', hat2='#1a1a1c')),
     'hanbok-woman': dict(avatar='Business_Female_03', materials=dict(cloth='#eee8dc', cloth2='#ece4d2', sash='#3f5f8a', linen='#faf7f0', hair='#1a1715')),
 }.items()})
+# Timur's opponents: the Ming garrison of the Wall, the horsemen of the steppe khans, the Sultan's janissaries and riders.
+CROWD.update({
+    'ming-spear': dict(avatar='Business_Male_02', garment='robe', hem=.3, belt=True, hat='ming-helm', held=['spear'], boots='#1c1815', materials=dict(cloth='#e8e2d6', trim='#8a2a26', sash='#3a2a20', plume='#b3322a')),
+    'ming-archer': dict(avatar='Male_Adult_10', tone='#d8a274', bald=True, garment='robe', hem=.3, hat='ming-hat', held=['bow'], beard=dict(color='#1c1815', style='goatee', length=.012), boots='#1c1815', materials=dict(cloth='#e8e2d6', trim='#8a2a26', sash='#6d2a28', hat='#a5302a', hat2='#2a2320')),
+    'ming-rider': dict(avatar='Male_Adult_10', tone='#d8a274', bald=True, garment='robe', hem=.3, hat='ming-helm', held=['saber'], boots='#1c1815', materials=dict(cloth='#e8e2d6', trim='#c9a14a', sash='#6d2a28', plume='#b3322a')),
+    'horde-spear': dict(avatar='Male_Adult_10', bald=True, garment='robe', hem=.24, hat='fur-crown', held=['spear'], beard=dict(color='#201812', style='goatee', length=.014), boots='#2b2019', materials=dict(cloth='#e8e2d6', cloth2='#8d7a5a', trim='#6a4a30', sash='#4a3626', hat='#4a3a5a', fur='#3f2f22')),
+    'horde-rider': dict(avatar='Business_Male_02', garment='robe', hem=.24, hat='fur-crown', held=['saber'], beard=dict(color='#1c1612', style='goatee', length=.02), boots='#2b2019', materials=dict(cloth='#e8e2d6', cloth2='#7a5a3f', trim='#6a4a30', sash='#6d2a28', hat='#3a4a5c', fur='#4d3a2a')),
+    'janissary': dict(avatar='Male_Adult_15', garment='robe', hem=.24, hat='bork', held=['spear'], beard=dict(color='#231b16', style='moustache'), boots='#8a2f26', materials=dict(cloth='#e8e2d6', trim='#c9a14a', sash='#a5302a', hat='#efe9dc')),
+    'janissary-archer': dict(avatar='Police_Male_01', cap=.05, dye={'thigh+calf': '#39495c'}, garment='robe', hem=.24, hat='bork', held=['bow'], beard=dict(color='#2a2019', style='moustache'), boots='#8a2f26', materials=dict(cloth='#e8e2d6', trim='#c9a14a', sash='#27434a', hat='#efe9dc')),
+    'sipahi': dict(avatar='Male_Adult_15', garment='robe', hem=.3, hat='turban', held=['saber'], beard=dict(color='#231b16', style='full', length=.018), boots='#8a2f26', materials=dict(cloth='#e8e2d6', trim='#c9a14a', sash='#3f5a52', hat='#efe9dc', hat2='#a5302a')),
+})
 # A third and a second one more, from faces that nobody wore yet.
 OLD = lambda color='#c9c4ba', k=.8: dict(grey=color, age=k)
 CROWD.update({k: dict(CROWD[base], **more) for k, base, more in (

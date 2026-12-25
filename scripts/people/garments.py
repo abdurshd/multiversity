@@ -267,6 +267,24 @@ def headwear(kind, body):
             open_ = np.clip((np.cos(ang) - .25) / .75, 0, 1)
             return x, y + .0 * open_, z + open_ * (.03 - h) * (h < .03)
         P.append(lathe(body, 'mail', [(1.17, .035), (1.2, -.02), (1.27, -.08), (1.4, -.13)], shape=drape))
+    elif kind == 'ming-helm':  # an iron bowl with a broad turned-down rim, a spike and a red tassel
+        P.append(lathe(body, 'metal', [(1.16, .05), (1.15, .1), (1.02, .145), (.76, .185), (.4, .215), (.12, .235), (.06, .27), (.05, .3), (.01, .305)]))
+        P.append(lathe(body, 'metal', [(1.14, .058), (1.42, .04), (1.7, .018), (1.71, .024), (1.42, .049), (1.14, .068)]))
+        P.append(lathe(body, 'gold', [(1.165, .066), (1.19, .072), (1.18, .088), (1.155, .092)]))
+        fall = lambda ang, x, y, z, rad, h: (x * (1 + .2 * np.sin(ang * 9)), y * (1 + .2 * np.sin(ang * 9)), z)
+        P.append(lathe(body, 'plume', [(.07, .3), (.24, .292), (.36, .268), (.4, .238), (.3, .236), (.05, .24)], seg=28, shape=fall))
+    elif kind == 'ming-hat':  # red felt with a flat round rim
+        P.append(lathe(body, 'hat', [(1.07, .058), (1.05, .1), (.9, .15), (.62, .185), (.26, .205), (.01, .21)]))
+        P.append(lathe(body, 'hat', [(1.05, .062), (1.45, .05), (1.78, .036), (1.79, .043), (1.45, .059), (1.05, .072)]))
+        P.append(lathe(body, 'hat2', [(1.075, .066), (1.085, .074), (1.075, .092), (1.06, .095)]))
+        P.append(strap(body))
+    elif kind == 'bork':  # the janissary's tall white felt, folded over behind
+        back = lambda ang, x, y, z, rad, h: (x, y + np.clip(h - .17, 0, 1) * .55, z - np.clip(h - .24, 0, 1) * .5)
+        P.append(lathe(body, 'hat', [(1.08, .05), (1.07, .1), (1.03, .17), (1.0, .24), (.96, .3), (.86, .345), (.5, .37), (.01, .375)], shape=back))
+        flap = Piece('hat')
+        rows = [np.array([[x, body.skull_y + y, body.eye + z] for x in np.linspace(-w, w, 7)]) for w, y, z in ((.07, .1, .3), (.082, .155, .24), (.086, .168, .12), (.08, .165, 0), (.07, .16, -.1))]
+        P.append(grid(flap, rows, [{'Bip01 Head': 1.0}] * 35, closed=False))
+        P.append(lathe(body, 'gold', [(1.085, .05), (1.11, .056), (1.105, .082), (1.08, .088)]))
     elif kind == 'fur-crown':
         P.append(lathe(body, 'hat', [(1.06, .08), (1.05, .13), (.94, .19), (.62, .23), (.25, .245), (.01, .25)]))
         P.append(lathe(body, 'fur', [(1.06, .035), (1.22, .04), (1.28, .065), (1.24, .095), (1.06, .1)]))

@@ -314,7 +314,7 @@ export function SarajevoStreet({visiting=false}:{visiting?:boolean}) {
             <Grove positions={TREES} style="linden" seed={72} />
             <Tram still={beat !== 'intro'} />
             <hemisphereLight args={['#e8ebda', '#8d7358', 0.2]} />
-            <Motorcar at={carLocation} scale={1.45} incident={incident} moving={escape} />
+            {!leaving && <Motorcar at={carLocation} scale={1.45} incident={incident} moving={escape} />}
             <Townspeople quiet={visiting || incident || escape || beat === 'sarajevo-choice' || beat === 'drina-choice'} />
             {/* 1917: the reservists of the city march down to the station along the quay */}
             {leaving && <Column kind="soldier-1914" from={[34, -25.2]} to={[-46, -25.2]} files={2} ranks={40} gap={1.5} metre={SARAJEVO_METRE} pace={1.1} tint="#8d99a5" />}

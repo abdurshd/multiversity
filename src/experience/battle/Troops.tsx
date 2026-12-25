@@ -42,6 +42,9 @@ function dress(config: BattleConfig, side: BattleSide): Uniforms {
         const kind = HELMETS[army.helmet ?? (side === 'enemy' ? 'stahlhelm' : config.era === 'ww2' ? 'm1' : 'brodie')];
         return { foot: [kind], shooters: [kind], officer: kind === 'm1' ? undefined : kind === 'pickelhaube' || kind === 'adrian' || kind === 'soldier-1914' ? 'officer-1914' : 'officer', rider: kind, horse };
     }
+    if (side === 'enemy' && config.id === 'china-campaign') return { foot: ['ming-spear', 'ming-spear', 'ming-archer'], shooters: ['ming-archer'], officer: 'ming-rider', rider: 'ming-rider', horse };
+    if (side === 'enemy' && config.id === 'steppe-revolt') return { foot: ['horde-spear', 'timurid-spear', 'horde-spear'], shooters: ['timurid-archer'], officer: 'horde-rider', rider: 'horde-rider', horse };
+    if (side === 'enemy' && config.id === 'gates-of-europe') return { foot: ['janissary'], shooters: ['janissary-archer'], officer: 'sipahi', rider: 'sipahi', horse };
     return { foot: ['timurid-spear'], shooters: ['timurid-archer'], officer: 'timurid-rider', rider: 'timurid-rider', horse };
 }
 
