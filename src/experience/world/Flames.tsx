@@ -134,7 +134,7 @@ export function Fire({ position = [0, 0, 0], scale = 1 }: { position?: Spot; sca
 const AIRY = { airy: true };
 
 /** Smoke rising from something large and leaning with the wind. */
-export function SmokeColumn({ at, height = 30, color = '#4a4644', spread = 1, count = 14 }: { at: Spot; height?: number; color?: string; spread?: number; count?: number }) {
+export function SmokeColumn({ at, height = 30, color = '#4a4644', spread = 1, count = 14, strength = .62 }: { at: Spot; height?: number; color?: string; spread?: number; count?: number; strength?: number }) {
     const [x, , z] = at;
     const [shape, material] = useMemo(() => {
         const puffs: number[] = [];
@@ -143,7 +143,7 @@ export function SmokeColumn({ at, height = 30, color = '#4a4644', spread = 1, co
         for (let i = 0; i < many; i++) puffs.push(0, i / many, chance(i + x * 13 + z * 7) - .5, chance(i * 3.7 + x));
         return [cloud(puffs, new Vector3(height * .35, height * .5, 0), height * 1.05 + 4 * spread), new ShaderMaterial({
             transparent: true, depthWrite: false, fog: true, premultipliedAlpha: true, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor,
-            uniforms: { ...UniformsUtils.clone(UniformsLib.fog), time: clock, puffs: { value: puffSheet() }, ...smokeLight, paint: { value: new Color(color) }, tall: { value: height }, spread: { value: spread } },
+            uniforms: { ...UniformsUtils.clone(UniformsLib.fog), time: clock, puffs: { value: puffSheet() }, ...smokeLight, paint: { value: new Color(color) }, tall: { value: height }, spread: { value: spread }, strength: { value: strength } },
             vertexShader: /* glsl */ `attribute vec4 puff; uniform float time, tall, spread; varying vec2 vUv, vTurn; varying float vLife, vSeed; varying vec3 vEye;
                 #ifdef USE_FOG
                     varying float vFogDepth;
@@ -163,17 +163,17 @@ export function SmokeColumn({ at, height = 30, color = '#4a4644', spread = 1, co
                     #endif
                     gl_Position = projectionMatrix * eye;
                 }`,
-            fragmentShader: `uniform vec3 paint; uniform float time; varying vec2 vUv, vTurn; varying float vLife, vSeed; varying vec3 vEye;\n#include <fog_pars_fragment>\n${PUFF}\n${PUFF_AT}` + /* glsl */ `
+            fragmentShader: `uniform vec3 paint; uniform float time, strength; varying vec2 vUv, vTurn; varying float vLife, vSeed; varying vec3 vEye;\n#include <fog_pars_fragment>\n${PUFF}\n${PUFF_AT}` + /* glsl */ `
                 void main() {
                     vec4 lump = texture2D(puffs, puffAt(vUv, vSeed));
-                    float rub = vLife * .8 - .32, a = lump.a * smoothstep(rub, rub + .4, lump.b) * smoothstep(0., .05, vLife) * pow(1. - vLife, .9) * .82;
+                    float rub = vLife * .8 - .32, a = lump.a * smoothstep(rub, rub + .4, lump.b) * smoothstep(0., .05, vLife) * pow(1. - vLife, .9) * 1.32 * strength;
                     if (a < .004) discard;
                     vec3 tone = paint * (.8 + vLife * .5) * puffLight(lump, vEye, vTurn, 1. - a) + vec3(.9, .3, .06) * exp(-vLife * 26.) * lump.b;
                     gl_FragColor = vec4(tone * a, a);
                     ${VEIL}
                 }`,
         })] as const;
-    }, [x, z, height, color, spread, count]);
+    }, [x, z, height, color, spread, count, strength]);
     useEffect(() => () => { shape.dispose(); material.dispose(); }, [shape, material]);
     useFrame(state => { clock.value = state.clock.elapsedTime; });
     return <mesh position={at} geometry={shape} material={material} renderOrder={2} userData={AIRY} />;

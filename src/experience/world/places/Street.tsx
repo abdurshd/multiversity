@@ -4,7 +4,7 @@ import { useFrame } from '@react-three/fiber';
 import * as T from 'three';
 import { People, type Track } from '../TimurCrowds';
 import { mulberry32 } from '../parts';
-import { softSprite } from '../textures';
+import { SmokeColumn } from '../Flames';
 import type { Vec3 } from '../../types';
 export { SetPieces, TimurSet as SetMesh } from '../TimurSet';
 
@@ -123,36 +123,9 @@ export function Inscription({
     );
 }
 
-export function Drift({
-    at,
-    width,
-    color = '#e6d9c9',
-    strength = 0.23,
-}: {
-    at: Vec3;
-    width: number;
-    color?: string;
-    strength?: number;
-}) {
-    const g = useRef<T.Group>(null),
-        still = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches, []);
-    useFrame(({ clock }) =>
-        g.current?.children.forEach((s, i) => {
-            const t = ((still ? 0 : clock.elapsedTime * 0.098) + i / 11) % 1;
-            s.position.set(t * t * 2.7 + 0.17 * Math.sin(i * 2), 3.7 * t, 0);
-            s.scale.setScalar(0.52 + t * 2.35);
-            (s as T.Sprite).material.opacity = strength * (1 - t);
-        }),
-    );
-    return (
-        <group ref={g} position={at} scale={width}>
-            {Array.from({ length: 11 }, (_, i) => (
-                <sprite key={i}>
-                    <spriteMaterial map={softSprite()} color={color} transparent depthWrite={false} />
-                </sprite>
-            ))}
-        </group>
-    );
+/** Thin smoke that leans with the wind, drawn in one go. */
+export function Drift({ at, width, color = '#e6d9c9', strength = 0.23 }: { at: Vec3; width: number; color?: string; strength?: number }) {
+    return <SmokeColumn at={at} height={3.7 * width} spread={0.28 * width} count={11} color={color} strength={strength * 1.3} />;
 }
 
 export function Transit({

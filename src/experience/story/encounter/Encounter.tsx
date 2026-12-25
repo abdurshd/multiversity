@@ -145,8 +145,10 @@ function Projector() {
 
 const spin = new Quaternion(), above = new Quaternion(), across = new Vector3(), own = new Quaternion();
 
-export function Encounter({ model, meeting, at, turn, metre, options, talkative = true }: {
+export function Encounter({ model, who, meeting, at, turn, metre, options, talkative = true }: {
     model: string;
+    /** Id of the character in the script: lines spoken by it move the lips. */
+    who: string;
     meeting: Meeting;
     /** Where the witness stands, in the scene's own units. */
     at: Vec3;
@@ -238,7 +240,7 @@ export function Encounter({ model, meeting, at, turn, metre, options, talkative 
     return <>
         <group position={at} rotation-y={turn + (meeting.swing ?? 0)} scale={metre} ref={stage}>
             <group ref={root} name={model} rotation-order="YXZ" scale={1 / UNIT}>
-                <Person model={model} metre={UNIT} size={metre / UNIT} clip={clip} phase={2.4} watch={now !== 'work'} mood={now === 'work' ? undefined : meeting.mood} grip={grip}
+                <Person model={model} who={who} metre={UNIT} size={metre / UNIT} clip={clip} phase={2.4} watch={now !== 'work'} mood={now === 'work' ? undefined : meeting.mood} grip={grip}
                     load={<>
                         <group ref={held}><group position={load && hold === 'left' ? lift[load] : undefined}><group ref={shown}>{load && <Solid build={loads[load]} grain="none" />}</group></group></group>
                         <group ref={tooled}>{tool && <Solid build={loads[tool]} grain="none" metal={tool === 'pot' || tool === 'punch' ? .5 : 0} rough={tool === 'pot' ? .35 : .7} />}</group>

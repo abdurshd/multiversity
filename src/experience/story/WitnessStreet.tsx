@@ -92,7 +92,7 @@ export function WitnessStreet(){
         </group>}
         {scribe && !away && <group position={site.at} scale={.58} rotation-y={turn}><Registan {...state}/></group>}
         {away && <group position={site.at} scale={metre/2.9} rotation-y={turn}><Company world={site.world}/></group>}
-        <Encounter key={`${visit}/${about}`} model={witnessOf(chapter,home,about)} meeting={scene} at={site.at} turn={turn} metre={metre} options={options}
+        <Encounter key={`${visit}/${about}`} model={witnessOf(chapter,home,about)} who={'local-'+sites[chapter].world} meeting={scene} at={site.at} turn={turn} metre={metre} options={options}
             talkative={visit!=='result' || focus===1}/>
     </>;
 }
