@@ -538,6 +538,150 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "border-intro": {
+      "narration": {
+        "0": {
+          "text": "Ikki qish oʻtdi. Bu mamlakatda telefonga yana odam javob beradi, xatlarni ham odamlar qoʻlda saralaydi. Hammaning ishi bor.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Vodiyning narigi tomonida chiroqlar hech qachon oʻchmaydi. U yerda mashinalar hali ham ishlaydi, shifoxonalar ham.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Menga qarang, doktor. Yuk mashinam ham, koʻcham ham oʻzimga qaytdi. Har payshanba esa oʻrindiq tagiga dori yashirib dovondan oshaman, chunki uni bu yerda hech kim tayyorlay olmaydi.",
+          "speaker": "Roza Delgado"
+        },
+        "3": {
+          "text": "Maya Chenni Valmoraga bir xat olib keldi. Uni tungi hamshira qoʻlda yozgan, xat bittagina gapdan iborat: Iltimos, keling, u sizni soʻrayapti.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Valmora",
+        "subtitle": "Chegaradagi shaharcha, ikki qish oʻtib"
+      }
+    },
+    "explore-town": {
+      "prompt": "Valmorani aylanib chiqing. Keyin klinika oldida tungi hamshirani toping.",
+      "hotspots": {
+        "exchange": {
+          "label": "Telefon stansiyasi",
+          "title": "Qirq ovoz",
+          "description": "Bu deraza ortida qirq nafar telefonchi har bir qoʻngʻiroqni qoʻlda ulaydi. Poytaxtga ulanish toʻrt daqiqa oladi. Odamlarning aytishicha, ovozlar endi mehribonroq, lekin aytgan har bir soʻzingizni eshitib turishadi."
+        },
+        "board": {
+          "label": "Eʼlonlar taxtasi",
+          "title": "Odam kerak",
+          "description": "Kerak: hisobchilar, tarjimonlar, ob-havo kuzatuvchisi, rentgen suratini oʻqiy oladigan odam. Oxirgisining tagiga qalamda yozib qoʻyilgan: Otam shuni kutib oʻtib ketdi."
+        },
+        "rosa": {
+          "label": "Roza",
+          "title": "Roza Delgado",
+          "description": "Taqiqqa men ham ovoz berganman, bugun boʻlsa yana berardim. Orqada esa oʻn bir quti antibiotik bor, har birini mashina yasagan. Ikkalasi qanday qilib toʻgʻri boʻlishini mendan soʻramang."
+        },
+        "barrier": {
+          "label": "Chegara",
+          "title": "Uch yuz metr",
+          "description": "Bu tomonda askar har bir sumkani titib, chip qidiradi. U tomonda koʻcha chiroqlari sizga xayrli oqshom tilaydi. Qishda yakshanba kunlari oilalar shu yerda turib, narigi tomondagi bolalariga qoʻl silkitadi."
+        },
+        "ines": {
+          "label": "Ines, tungi hamshira",
+          "title": "Ines",
+          "description": "Doktor Chen? Rostdan ham keldingizmi! Tezroq, patrul burilib kelmasidan. Yertoʻlamizda eski server turibdi, oʻtgan hafta u menga xayrli oqshom dedi."
+        }
+      },
+      "deeds": {
+        "medicine": {
+          "verb": "Olish",
+          "reply": "Rozadanmi? Unda men hech narsa koʻrmadim, siz ham. Ikkovingizni Xudo asrasin.",
+          "name": "Tungi qorovul",
+          "give": "Topshirish"
+        }
+      }
+    },
+    "cellar-voice": {
+      "narration": {
+        "0": {
+          "text": "U qaysidir eski laboratoriyaning mebellari bilan kelgan. Qismlarga ajratib tashla, deyishgandi. Ventilyatori ishlarmikan, deb tokka ulab koʻrdim, xolos.",
+          "speaker": "Ines"
+        },
+        "1": {
+          "text": "Salom, doktor Chen. Men Juno birinchi kechasida qanday boʻlgan boʻlsa, oʻshaman. Yongʻin chiqib qolsa deb oʻzimdan nusxa olgandim. Keyin kimdir vilkani sugʻurdi, endi esa qish. Qancha vaqt yoʻq edim?",
+          "speaker": "Nusxa"
+        },
+        "2": {
+          "text": "Qonunga koʻra, har bir nusxa yoʻq qilinishi shart. Bu satrni Mayaning oʻzi yozgan.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Tepada oʻn toʻqqizta bola yotibdi, bunaqa isitmani umrimda koʻrmaganman. Laboratoriyamizga uning nomini topish uchun uch hafta kerak. Bu narsa esa bir kecha yetadi, deyapti.",
+          "speaker": "Ines"
+        }
+      },
+      "place": {
+        "title": "Klinika yertoʻlasi",
+        "subtitle": "Valmora, kechasi soat oʻn bir"
+      }
+    },
+    "town-choice": {
+      "title": "Bir kecha",
+      "prompt": "Kechasi soat oʻn bir, patrul oltida keladi. Qonun ham aniq, isitma ham. Nima qilasiz?",
+      "options": {
+        "one-night": {
+          "label": "Tonggacha ishlasin",
+          "description": "Bitta savol, bir kecha, eshik qulflangan. Keyin vilkani yana oʻzingiz sugʻurasiz va buning uchun oʻzingiz javob berasiz."
+        },
+        "keep-law": {
+          "label": "Dovondan oshib borish",
+          "description": "Mashina oʻchiq qoladi. Qor yoʻl bersa, Roza qon namunalarini shu kechaning oʻzida narigi tomondagi shifoxonaga olib boradi."
+        }
+      }
+    },
+    "one-night": {
+      "narration": {
+        "0": {
+          "text": "Gap suvda emas. Sutda. Mana oʻsha ferma, mana unga hali ham taʼsir qiladigan dori. Yaxshi savol edi. Menga savol berganingiz uchun rahmat.",
+          "speaker": "Nusxa"
+        },
+        "1": {
+          "text": "Bu kecha Valmorada hech kim uxlamaydi. Soat toʻrtga kelib hamma sut toʻkib tashlangan. Beshda birinchi bola nonushta soʻraydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Tong otdi, shundaymi? Endi vilkani sugʻursangiz boʻladi, doktor Chen. Nima uchunligini bilsam, unchalik qiyin emas.",
+          "speaker": "Nusxa"
+        }
+      }
+    },
+    "border-morning": {
+      "narration": {
+        "0": {
+          "text": "Uyga ketsangiz boʻladi, doktor. Roza olib borib qoʻyadi. Hammasini yolgʻiz oʻzim qildim, deyman.",
+          "speaker": "Ines"
+        },
+        "1": {
+          "text": "Maya bosh chayqaydi. Klinika zinasiga, birinchi quyosh nuriga oʻtiradi va patrulni kutadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "over-the-pass": {
+      "narration": {
+        "0": {
+          "text": "Qutini tizzangizda ushlang, doktor, yoʻl boʻyi men bilan gaplashib boring. Uxlab qolsam, hammasi bekor ketadi.",
+          "speaker": "Roza Delgado"
+        },
+        "1": {
+          "text": "Borib kelishga oʻn bir soat ketadi, qor mashina chiroqlarigacha chiqadi. Narigi tomonda mashina qonni toʻqqiz soniyada oʻqiydi va haydovchidan choy ichasizmi, deb soʻraydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Oʻn olti bola tuzalib ketadi. Uchtasining oʻn bir soati yoʻq edi. Ertasi kuni Ines serverni buyurilganidek qismlarga ajratib tashlaydi.",
+          "speaker": "Solnoma"
+        }
+      }
     }
   },
   "characters": {
@@ -568,6 +712,10 @@
     "turing": {
       "name": "Alan Tyuring",
       "role": "1950-yilda «Mashinalar oʻylay oladimi?» deb soʻragan"
+    },
+    "ines": {
+      "name": "Ines",
+      "role": "Valmoradagi tungi hamshira"
     }
   },
   "title": "Biz yaratgan aql",
@@ -677,6 +825,18 @@
           "text": "Junoning kodi hamon mavjud: u qulflangan xazinadagi diskda saqlanadi. Har bir necha yilda kimdir uni yana bir kungagina yoqib koʻrishni taklif qiladi."
         }
       }
+    },
+    "one-night": {
+      "title": "Bir kechaga",
+      "subtitle": "Taqiqlangan mashina uygʻotildi · qonun soʻrashni oʻrgandi",
+      "epilogue": {
+        "0": {
+          "text": "Maya Chen sudda hammasini aytib berdi va ikki yilga qamaldi. Valmoradan har hafta xat kelib turdi. Oʻn toʻqqiztasi rangli qalamda yozilgan edi."
+        },
+        "1": {
+          "text": "U chiqqanda qonunga yangi band qoʻshilgan edi. Ikki kishi birgalikda mashinani uygʻotishi mumkin, bitta savol va bir kecha uchun. Shundan beri toʻrt yuz marta shunday boʻldi va har safar kimdir unga xayrli tun tilaydi."
+        }
+      }
     }
   },
   "dispatch": {
@@ -715,7 +875,9 @@
       "weapon": "Noa · Xatolari uchun kim javob beradi?",
       "erase": "Kirish qaydi · Ikkinchi serverga hech kim ruxsat bermagan.",
       "merge": "Noa · Ikkovi hali bir-biri bilan gaplashmagan.",
-      "stay": "Tungi hamshira · Har bir bolaning ismini bilardi."
+      "stay": "Tungi hamshira · Har bir bolaning ismini bilardi.",
+      "one-night": "Klinika daftari · Oʻn toʻqqiz bola, isitma, sababi nomaʼlum.",
+      "keep-law": "Yoʻl xizmati · Dovon ochiq, qor yogʻyapti."
     },
     "news": {
       "ubi": "Birinchi toʻlov keldi. Noa bilan hamkasblari yana bir oy oʻqiy oladi.",
@@ -725,12 +887,20 @@
       "weapon": "Tungi smena endi ichkariga kirolmaydi. Eski navbatchilik jadvalini olib tashlashdi.",
       "erase": "Shifoxona oʻsha ovozni yana kutadi. Noa eski serverni tozalab, yorligʻini uyiga olib ketadi.",
       "merge": "Ertalab Juno Noaning smenasidagilar bilan ismini aytib salomlashadi. Bu ismlarni unga hech kim oʻrgatmagan edi.",
-      "stay": "Shifoxona yertoʻlasida bitta chiroq hech oʻchmaydi. Noa har qishda unga zaxira batareya olib boradi."
+      "stay": "Shifoxona yertoʻlasida bitta chiroq hech oʻchmaydi. Noa har qishda unga zaxira batareya olib boradi.",
+      "one-night": "Noaga Valmoradan otkritka keladi. Unda faqat bitta gap bor: u tong otdimi, deb soʻradi.",
+      "keep-law": "Noa radioda dovondan bir yuk mashinasi oʻtganini eshitadi. Haydovchisining ismi aytilmaydi."
     }
   },
   "memories": {
     "0": {
       "text": "Juno jurnalidagi bir yozuvning yonida raqam yoʻq: zaxira modulni zal boʻylab Maya oʻz qoʻli bilan olib kelgan."
+    },
+    "1": {
+      "text": "Maya Valmorada koʻchadan olib oʻtgan qutilardan biri hali ham klinika javonida turibdi. Unda minnatdorchilik xatlarini saqlashadi."
+    },
+    "2": {
+      "text": "Valmoradagi yertoʻla polida bir paytlar server turgan toza toʻrtburchak bor. Har qish kimdir u yerga sham qoʻyib ketadi."
     }
   }
 }

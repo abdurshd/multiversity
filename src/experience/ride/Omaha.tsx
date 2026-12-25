@@ -15,7 +15,7 @@ import { buildCasemate, buildGate, buildRamp, buildStake } from '../world/ww2/be
 import { Drift, Puffs, Smoke } from './Air';
 import { COURSES, HOGS, SHELLS, STAKES, STEEL, WAVE, WRECKS } from './courses';
 import { SHORE } from './craft';
-import { place } from './drive';
+import { place, type Thing } from './drive';
 import { Land, type Soil } from './Land';
 import { buildAboard, buildBattleship, buildRocket, buildTracer, foam } from './omahaKit';
 import { useRun, type Run } from './run';
@@ -37,11 +37,11 @@ function sheet() {
     return g;
 }
 
-function Swell() {
+export function Swell({ shore = WATER, colour = '#4d5c59' }: { shore?: number; colour?: string }) {
     const run = useRun(), mesh = useRef<Mesh>(null), shape = useMemo(sheet, []);
     const [paint, live] = useMemo(() => {
-        const live = { swellTime: { value: 0 }, swellShore: { value: WATER }, middle: { value: new Vector3() }, hull: { value: new Vector4() }, chop: { value: detailTexture() } };
-        const paint = new MeshStandardMaterial({ color: '#4d5c59', roughness: .16, metalness: 0, envMapIntensity: 1.05 });
+        const live = { swellTime: { value: 0 }, swellShore: { value: shore }, middle: { value: new Vector3() }, hull: { value: new Vector4() }, chop: { value: detailTexture() } };
+        const paint = new MeshStandardMaterial({ color: colour, roughness: .16, metalness: 0, envMapIntensity: 1.05 });
         paint.userData.grain = 'none';
         paint.onBeforeCompile = shader => {
             Object.assign(shader.uniforms, live);
@@ -80,7 +80,7 @@ function Swell() {
         };
         paint.customProgramCacheKey = () => 'ride-swell';
         return [paint, live] as const;
-    }, []);
+    }, [shore, colour]);
     useEffect(() => () => { shape.dispose(); paint.dispose(); }, [shape, paint]);
     useFrame(() => {
         const { going: go } = run;
@@ -93,13 +93,13 @@ function Swell() {
 
 /** The white road behind every boat. Ours is remembered, the others' can be worked out. */
 const MINE = 46, THEIRS = 16, ACROSS = 5;
-function Wakes() {
+export function Wakes({ shore = WATER, others = WAVE }: { shore?: number; others?: Thing[] }) {
     const run = useRun(), past = useRef<{ x: number; z: number; way: number; fast: number }[]>([]), since = useRef(0);
     const mesh = useMemo(() => {
-        const nodes = MINE + WAVE.length * THEIRS, g = new BufferGeometry(), index: number[] = [], uv = new Float32Array(nodes * ACROSS * 2);
+        const nodes = MINE + others.length * THEIRS, g = new BufferGeometry(), index: number[] = [], uv = new Float32Array(nodes * ACROSS * 2);
         g.setAttribute('position', new BufferAttribute(new Float32Array(nodes * ACROSS * 3), 3).setUsage(DynamicDrawUsage));
         g.setAttribute('color', new BufferAttribute(new Float32Array(nodes * ACROSS * 4).fill(1), 4).setUsage(DynamicDrawUsage));
-        for (const [first, count] of [[0, MINE], ...WAVE.map((_, i) => [MINE + i * THEIRS, THEIRS])]) for (let k = 0; k < count; k++) for (let i = 0; i < ACROSS; i++) {
+        for (const [first, count] of [[0, MINE], ...others.map((_, i) => [MINE + i * THEIRS, THEIRS])]) for (let k = 0; k < count; k++) for (let i = 0; i < ACROSS; i++) {
             const a = (first + k) * ACROSS + i;
             uv.set([i / (ACROSS - 1), k * .14], a * 2);
             if (k < count - 1 && i < ACROSS - 1) index.push(a, a + 1, a + ACROSS, a + 1, a + ACROSS + 1, a + ACROSS);
@@ -108,7 +108,7 @@ function Wakes() {
         const mesh = new Mesh(g, new MeshBasicMaterial({ map: foam(), color: '#c9d1d0', vertexColors: true, transparent: true, depthWrite: false, side: 2, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6 }));
         mesh.frustumCulled = false; mesh.renderOrder = 1;
         return mesh;
-    }, []);
+    }, [others]);
     useEffect(() => () => { mesh.geometry.dispose(); (mesh.material as MeshBasicMaterial).dispose(); }, [mesh]);
     useFrame((_, delta) => {
         const { going: go, track } = run, t = tideTime(run), at = mesh.geometry.attributes.position as BufferAttribute, tone = mesh.geometry.attributes.color as BufferAttribute, list = past.current;
@@ -118,10 +118,10 @@ function Wakes() {
         while (since.current > .25) { since.current -= .25; list.unshift(stern()); list.length = MINE; }
         Object.assign(list[0], stern());
         const node = (n: number, x: number, z: number, way: number, wide: number, dense: number) => {
-            for (let i = 0; i < ACROSS; i++) { const s = (i / (ACROSS - 1) * 2 - 1) * wide, px = x + Math.cos(way) * s, pz = z - Math.sin(way) * s; at.setXYZ(n * ACROSS + i, px, swell(px, pz, t, WATER) + .05, pz); tone.setW(n * ACROSS + i, dense); }
+            for (let i = 0; i < ACROSS; i++) { const s = (i / (ACROSS - 1) * 2 - 1) * wide, px = x + Math.cos(way) * s, pz = z - Math.sin(way) * s; at.setXYZ(n * ACROSS + i, px, swell(px, pz, t, shore) + .05, pz); tone.setW(n * ACROSS + i, dense); }
         };
         list.forEach((p, k) => node(k, p.x, p.z, p.way, 1.35 + k * .15, Math.min(1, p.fast / 5) * .95 * (1 - k / (MINE - 1)) ** 1.2));
-        WAVE.forEach((boat, b) => { for (let k = 0; k < THEIRS; k++) { const [x, z] = place(boat, go.time - k * .5, track), landed = boat.until && z >= boat.until; node(MINE + b * THEIRS + k, x, z - 4.4, Math.atan(track.turn(z)), 1.5 + k * .3, landed ? 0 : .8 * (1 - k / (THEIRS - 1))); } });
+        others.forEach((boat, b) => { for (let k = 0; k < THEIRS; k++) { const [x, z] = place(boat, go.time - k * .5, track), landed = boat.until && z >= boat.until; node(MINE + b * THEIRS + k, x, z - 4.4, Math.atan(track.turn(z)), 1.5 + k * .3, landed ? 0 : .8 * (1 - k / (THEIRS - 1))); } });
         at.needsUpdate = tone.needsUpdate = true;
     });
     return <primitive object={mesh} />;

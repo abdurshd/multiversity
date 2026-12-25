@@ -2,7 +2,7 @@
    European capital from March to October 2020 and a vaccine plant in December 2020. The player is Dr Lin
    Mei, an invented emergency doctor; the events around her are real. Li Wenliang appears
    only in the Chronicle's factual narration. */
-import type { ExperienceScript, NarrationLine } from '../types';
+import type { ExperienceScript, NarrationLine, Vec3 } from '../types';
 
 const C = 'The Chronicle';
 const CHEN = 'Nurse Chen Jing';
@@ -14,6 +14,12 @@ const ANNA = 'Anna';
 const PM = 'The Prime Minister';
 const say = (speaker: string, text: string): NarrationLine => ({ speaker, text });
 
+const WU = 'Auntie Wu';
+const LUO = 'Luo Dayong';
+const YONG = 'Luo Yong';
+/** The lane and the flat are laid out in metres. */
+const m = (x: number, y: number, z: number): Vec3 => [x * 3.04, y * 3.04, z * 3.04];
+
 export const covidPandemicScript: ExperienceScript = {
     chapterId: 'covid-pandemic',
     title: 'The Warning',
@@ -21,12 +27,34 @@ export const covidPandemicScript: ExperienceScript = {
     startBeat: 'intro',
     initialStats: { chaos: 45, freedom: 50, diplomacy: 45, strength: 40 },
     defaultEnding: 'our-history',
-    memories: [{ when: 'soup-shared', text: 'Marco never asked for his soup pot back. It still stands in the kitchen of the night shift, and somebody still fills it.' }],
+    memories: [
+        { when: 'soup-shared', text: 'Marco never asked for his soup pot back. It still stands in the kitchen of the night shift, and somebody still fills it.' },
+        { when: 'basket-sent', text: 'Grandmother Xu is ninety-four now. She still lets down her basket on its rope, though her door has been open for years.' },
+        { when: 'kept-here', text: 'Luo Yong never went to Shanghai. He runs the noodle shop now, and over the till hangs a train ticket in a frame.' },
+        { when: 'let-go', text: 'The ninth passenger from that train was never found. Luo Yong still looks for her face in every crowd.' },
+        { when: 'lamp-answered', text: 'Years later Lin Mei and the boy with the torch rode nine floors in the same lift. Neither of them knew.' },
+    ],
 
     characters: {
         linmei: {
             id: 'linmei', name: 'Dr Lin Mei', role: 'Emergency doctor at Wuhan Central Hospital',
             face: '', outfit: 'labcoat', robe: '#3f7f8f', accent: '#8fc7c2', breeches: '#2f3a44',
+        },
+        'linmei-coat': {
+            id: 'linmei-coat', name: 'Dr Lin Mei', role: 'Suspended doctor, contact tracer',
+            face: '', outfit: 'casual', robe: '#2f5f6a', accent: '#c8553d', breeches: '#2f3a44',
+        },
+        wu: {
+            id: 'wu', name: WU, role: 'Neighbourhood committee',
+            face: '', outfit: 'casual', robe: '#8a3f3a', accent: '#e0b04a', breeches: '#33363c',
+        },
+        luo: {
+            id: 'luo', name: LUO, role: 'Cook in the noodle shop',
+            face: '', outfit: 'casual', robe: '#e6e2d6', accent: '#8a3f3a', breeches: '#3a3f48',
+        },
+        yong: {
+            id: 'yong', name: YONG, role: 'The cook\'s son',
+            face: '', outfit: 'casual', robe: '#3f5f8a', accent: '#d9d2c4', breeches: '#2b2f36',
         },
         chen: {
             id: 'chen', name: CHEN, role: 'Head nurse of the emergency ward',
@@ -198,7 +226,7 @@ export const covidPandemicScript: ExperienceScript = {
             id: 'warn-outcome',
             environment: 'covid-city',
             place: { title: 'Wuhan', subtitle: 'January 2020' },
-            next: 'ending',
+            next: 'lane-intro',
             cast: [{ id: 'linmei', position: [4, 0, 24], facing: 0.2, pose: 'idle' }],
             shots: [
                 { path: [[9, 8, 38], [7, 7.4, 33]], lookPath: [[4, 6.6, 24], [4, 6.6, 24]], duration: 9, fov: 42 },
@@ -209,6 +237,294 @@ export const covidPandemicScript: ExperienceScript = {
                 say(C, 'By morning your message has reached every hospital in China, and by night the newspapers of the world. Director Zhao suspends you, but the warning cannot be taken back.'),
                 say(C, 'With the whole world watching, the city acts. The market is closed, the banquets are cancelled, and travel out of Wuhan stops three weeks sooner than it did in our history.'),
                 say(C, 'Researchers later worked out what those three weeks were worth. Acting that much sooner could have cut the early cases in China by ninety-five in every hundred.'),
+            ],
+        },
+
+        // ── The three weeks, January 2020: only after the warning ──────────
+        'lane-intro': {
+            kind: 'cinematic',
+            id: 'lane-intro',
+            environment: 'covid-lane',
+            place: { title: 'An Old Lane in Hankou', subtitle: 'Wuhan, 3 January 2020' },
+            next: 'explore-lane',
+            cast: [
+                { id: 'linmei-coat', position: m(-.5, 0, 13), facing: 2.7, pose: 'idle' },
+                { id: 'chen', position: m(.95, 0, 9.8), facing: -.15, pose: 'idle' },
+            ],
+            shots: [
+                { path: [m(-.4, 7.4, 21), m(0, 5.4, 16)], lookPath: [m(0, 2.6, -8), m(0, 2.4, -10)], duration: 9, fov: 54 },
+                { path: [m(1.2, 1.5, 7), m(.8, 1.7, 4)], lookPath: [m(-1.4, 1.6, -5), m(-1.8, 1.6, -5)], duration: 9, fov: 50 },
+                { path: [m(-.2, 1.84, 12.6), m(0, 1.78, 12.2)], lookPath: [m(.95, 1.46, 9.8)], duration: 9, fov: 42 },
+                { path: [m(-.6, 2.6, -7), m(-.3, 2.3, -10)], lookPath: [m(.2, 2.2, -22), m(.2, 2.2, -22)], duration: 9, fov: 50 },
+            ],
+            narration: [
+                say(C, 'A suspended doctor has no patients. So Lin Mei takes off her white coat and joins the people who go from door to door with a list of names.'),
+                say(C, 'They are called contact tracers. They ask everyone who has fallen ill the same question: who did you eat with, talk to, laugh with? Then they go and knock on those doors too.'),
+                say(CHEN, 'Sixty-two doors in this lane, Dr Lin. The cook in the noodle shop carried soup to the market every morning. Last night he began to cough.'),
+                say(C, 'The last trains leave Wuhan tonight. From nine o\'clock nobody will be able to go in or out.'),
+            ],
+        },
+
+        'explore-lane': {
+            kind: 'explore',
+            id: 'explore-lane',
+            environment: 'covid-lane',
+            prompt: 'Follow the names on your list down the lane. Then speak to the cook\'s son at the gate.',
+            camera: { position: m(0, 5, 20), target: m(0, 1.6, -4) },
+            walk: {
+                player: 'linmei-coat', start: m(0, 0, 14), facing: Math.PI,
+                bounds: [-6.6, 6.6, -54, 46],
+                blocks: [[6, 15.8, 4], [6.4, -25, 3.6], [6.4, -30, 3.6], [-7, -14, 4.4]],
+            },
+            cast: [
+                { id: 'wu', position: m(.9, 0, 6.6), facing: -.5, pose: 'idle' },
+                { id: 'luo', position: m(-1.5, 0, -6), facing: 1, pose: 'think' },
+                { id: 'yong', position: m(.7, 0, -15.4), facing: -.2, pose: 'idle' },
+            ],
+            deeds: [{
+                id: 'basket', at: m(1.5, .8, 4), verb: 'Pick up',
+                carry: { thing: 'basket', to: m(-1.9, 0, 9.4), verb: 'Tie to the rope' },
+                flag: 'basket-sent', name: 'Grandmother Xu, at her window',
+                reply: 'Two cabbages! Tell Wu that she is an angel, and that she forgot the ginger. And you, girl, put on a scarf.',
+            }],
+            hotspots: [
+                {
+                    id: 'list', position: m(2, 1.6, 11.4), label: 'The List', icon: '📋',
+                    title: 'Who Sat Next to Whom',
+                    description: 'Names, arrows, telephone numbers. One man at the market had lunch with nine people. Those nine had dinner with sixty. On paper a virus looks like a family tree.',
+                },
+                {
+                    id: 'wu', position: m(.9, 1.7, 6.6), label: WU, icon: '🧣', speaker: 'wu',
+                    title: WU,
+                    description: 'I know every door in this lane, and who owes money to whom. Whoever must stay in lets down a basket, and I fill it. Nobody goes hungry behind a closed door. Not in my lane!',
+                },
+                {
+                    id: 'tables', position: m(1.8, 1.4, -9), label: 'The Long Tables', icon: '🥢',
+                    title: 'The New Year Dinner',
+                    description: 'At New Year the whole lane eats here together, two hundred people, elbow to elbow. The lanterns are already up. The tables will stay folded against the wall.',
+                },
+                {
+                    id: 'luo', position: m(-1.5, 1.7, -6), label: 'Luo, the cook', icon: '🍜', speaker: 'luo',
+                    title: LUO,
+                    description: 'It is only a cold! I have one every winter. Who helped me with the pots? My son, every morning this week. He is at the gate with his bag. His train goes at nine.',
+                },
+                {
+                    id: 'yong', position: m(.7, 1.7, -15.4), label: 'The cook\'s son', icon: '🎒', speaker: 'yong',
+                    title: YONG,
+                    description: 'Doctor, I feel fine, look at me. On Monday I start work in Shanghai. It took me two years to get that job. If I am not on this train, somebody else will have it.',
+                    advancesTo: 'lane-choice',
+                },
+            ],
+        },
+
+        'lane-choice': {
+            kind: 'choice',
+            id: 'lane-choice',
+            environment: 'covid-lane',
+            title: 'The Nine O\'Clock Train',
+            prompt: 'Luo Yong has no fever and no cough. But all week he stood next to a man who has both. His train leaves in forty minutes.',
+            cast: [
+                { id: 'wu', position: m(-1.1, 0, -14.4), facing: .3, pose: 'idle' },
+                { id: 'yong', position: m(.8, 0, -14.8), facing: -.15, pose: 'think' },
+            ],
+            camera: { position: m(0, 1.95, -10), target: m(-.1, 1.6, -16) },
+            options: [
+                {
+                    id: 'stop-train', speaker: 'wu',
+                    label: 'Keep Him Here',
+                    icon: '🚪',
+                    description: 'Fourteen days in his room, though he may be perfectly well. You write to his employer yourself, and the lane feeds him.',
+                    effects: { strength: 6, freedom: -6 },
+                    flags: ['kept-here'],
+                    next: 'kept-here',
+                },
+                {
+                    id: 'let-go', speaker: 'yong',
+                    label: 'Let Him Go',
+                    icon: '🚆',
+                    description: 'He promises to wear a mask, to sit alone, and to ring you if he coughs. You cannot prove that he is ill.',
+                    effects: { freedom: 6, chaos: 6 },
+                    flags: ['let-go'],
+                    next: 'let-go',
+                },
+            ],
+        },
+
+        'kept-here': {
+            kind: 'cinematic',
+            id: 'kept-here',
+            environment: 'covid-lane',
+            next: 'flat-intro',
+            cast: [
+                { id: 'yong', position: m(.8, 0, -14.8), facing: -.15, pose: 'think' },
+                { id: 'linmei-coat', position: m(-.6, 0, -12.6), facing: 2.5, pose: 'idle' },
+            ],
+            shots: [
+                { path: [m(-.5, 1.84, -12.2), m(-.2, 1.78, -12.5)], lookPath: [m(.8, 1.46, -14.8)], duration: 9, fov: 42 },
+                { path: [m(.6, 2, -2), m(.4, 3.4, 1)], lookPath: [m(-2.6, 3.4, -9), m(-2.6, 4, -8)], duration: 9, fov: 48 },
+                { path: [m(1.2, 1.84, -15), m(1, 1.8, -14.8)], lookPath: [m(-.6, 1.46, -12.6)], duration: 9, fov: 42 },
+            ],
+            narration: [
+                say(YONG, 'Fourteen days. My boss will think that I am lying.'),
+                say(C, 'He lies awake and hears the train leave without him. On the third night he begins to cough. By the fifth he cannot smell his father\'s soup.'),
+                say(C, 'He had met nobody else, so the arrows on the list end at his door. All but one. For ten minutes a doctor had stood in front of him and argued.'),
+            ],
+        },
+
+        'let-go': {
+            kind: 'cinematic',
+            id: 'let-go',
+            environment: 'covid-lane',
+            next: 'flat-intro',
+            cast: [
+                { id: 'yong', position: m(.8, 0, -14.8), facing: -.15, pose: 'idle' },
+                { id: 'linmei-coat', position: m(-.6, 0, -12.6), facing: 2.5, pose: 'think' },
+            ],
+            shots: [
+                { path: [m(-.5, 1.84, -12.2), m(-.2, 1.78, -12.5)], lookPath: [m(.8, 1.46, -14.8)], duration: 9, fov: 42 },
+                { path: [m(0, 2.4, -13), m(0, 2.9, -16)], lookPath: [m(.2, 2.2, -26), m(.2, 3, -34)], duration: 9, fov: 50 },
+                { path: [m(1.2, 1.84, -15), m(1, 1.8, -14.8)], lookPath: [m(-.6, 1.46, -12.6)], duration: 9, fov: 42 },
+            ],
+            narration: [
+                say(YONG, 'Thank you, Doctor. I will ring you every evening.'),
+                say(C, 'He keeps his promise. On the third evening he rings from a city of twenty-four million people, and he can hardly speak for coughing.'),
+                say(C, 'Nine people sat near him on the train. Eight of them are found. And for ten minutes a doctor had stood in front of him and argued, so now her own name is on the list.'),
+            ],
+        },
+
+        'flat-intro': {
+            kind: 'cinematic',
+            id: 'flat-intro',
+            environment: 'covid-flat',
+            place: { title: 'A Flat on the Ninth Floor', subtitle: 'Wuhan, two weeks later' },
+            next: 'explore-flat',
+            cast: [{ id: 'linmei-coat', position: m(.2, 0, -2.3), facing: Math.PI, pose: 'think' }],
+            shots: [
+                { path: [m(1.9, 1.9, 2), m(1.5, 1.8, 1.5)], lookPath: [m(-.5, 1.2, -3), m(-.3, 1.2, -3)], duration: 9, fov: 56 },
+                { path: [m(-.6, 1.8, -3.9), m(-.2, 2.2, -4.5)], lookPath: [m(-4.4, -23, -27), m(-5, -21, -29)], duration: 9, fov: 52 },
+                { path: [m(0, 1.8, -4.4), m(.6, 2.6, -5.4)], lookPath: [m(0, 2, -36), m(3, 5, -36)], duration: 10, fov: 50 },
+                { path: [m(1.8, 1.9, -8.6), m(1.3, 1.8, -7.6)], lookPath: [m(0, 1.3, -3), m(.1, 1.3, -2.6)], duration: 9, fov: 44 },
+            ],
+            narration: [
+                say(C, 'Fourteen days between four walls. Twice a day Lin Mei takes her temperature and writes it on the door. Somebody leaves rice outside, knocks, and is gone.'),
+                say(C, 'Eleven million people are indoors now. The loudest thing in the street is a traffic light.'),
+                say(C, 'Then, at eight in the evening, somebody opens a window and shouts into the dark: Wuhan, jiayou! Keep going, Wuhan! A minute later it is thousands.'),
+                say(C, 'That really happened, in our own history too, on the night of 27 January 2020.'),
+            ],
+        },
+
+        'explore-flat': {
+            kind: 'explore',
+            id: 'explore-flat',
+            environment: 'covid-flat',
+            prompt: 'Your last evening in quarantine. Go out on the balcony, look at your map, and answer the telephone.',
+            camera: { position: m(1.6, 2.3, 2.2), target: m(-.2, 1, -2) },
+            walk: {
+                player: 'linmei-coat', start: m(.2, 0, .9), facing: Math.PI,
+                bounds: [-7.4, 7.6, -13.4, 6], reach: 2.6,
+                blocks: [[-6.6, -4.4, 3], [-6.6, -1, 3], [7, -5.4, 2.4], [7.2, 3.4, 2.6]],
+            },
+            deeds: [{
+                id: 'lamp', at: m(-1.5, 1.1, -4.15), verb: 'Flash back', hold: 1.4,
+                flag: 'lamp-answered', name: 'The boy with the torch',
+                reply: 'You saw me! You saw me! Same time tomorrow, all right?',
+            }],
+            hotspots: [
+                {
+                    id: 'balcony', position: m(1, 1.5, -4.4), label: 'The Balcony', icon: '🌃',
+                    title: 'Ten Thousand Windows',
+                    description: 'Somebody is practising the flute, badly. Two old men are playing chess from balcony to balcony. On the tenth floor opposite, a boy is flashing his torch: three short ones, then a pause. He has done it every evening since Monday.',
+                },
+                {
+                    id: 'door', position: m(-1, 1.6, 2.4), label: 'The Door', icon: '🌡️',
+                    title: 'Twenty-Seven Numbers',
+                    description: '36.5. 36.6. 36.4. Lin Mei has sent hundreds of people home with this order: two weeks, one room, a thermometer. She had not known how long a morning is.',
+                },
+                {
+                    id: 'map', position: m(2.2, 1.2, -1.8), label: 'The Map', icon: '🗺️',
+                    title: 'Pins and Threads',
+                    description: 'Every pin is somebody who fell ill, every thread a shared meal, a lift, a taxi. In the first week there were forty new pins a day. This week there have been three.',
+                },
+                {
+                    id: 'phone', position: m(2.3, 1.3, 1.1), label: 'Answer the Telephone', icon: '📞', speaker: 'zhao',
+                    title: ZHAO,
+                    description: 'Dr Lin. You are no longer suspended. The mayor is sitting next to me. Three new cases in a week, and New Year is in four days. He wants to know whether he may open the city. He will do whatever you say.',
+                    advancesTo: 'window-choice',
+                },
+            ],
+        },
+
+        'window-choice': {
+            kind: 'choice',
+            id: 'window-choice',
+            environment: 'covid-flat',
+            title: 'Three Cases',
+            prompt: 'Eleven million people have been shut in for three weeks. On your map there are three new pins. What do you tell the mayor?',
+            cast: [{ id: 'linmei-coat', position: m(.5, 0, -2.5), facing: .3, pose: 'think' }],
+            camera: { position: m(1.3, 1.85, 1.5), target: m(-.1, 1.45, -3.4) },
+            options: [
+                {
+                    id: 'two-more', speaker: 'chen',
+                    label: 'Two More Weeks',
+                    icon: '🕯️',
+                    description: 'No trains, no banquets, New Year behind the window. Three sparks can still light a fire.',
+                    effects: { strength: 8, freedom: -4 },
+                    flags: ['held-on'],
+                    next: 'spring-lane',
+                },
+                {
+                    id: 'open-gates', speaker: 'wu',
+                    label: 'Open for New Year',
+                    icon: '🧧',
+                    description: 'Let people go home to their parents. They have given enough, and three cases can be traced.',
+                    effects: { freedom: 8, chaos: 6 },
+                    flags: ['opened-early'],
+                    next: 'new-year-lane',
+                },
+            ],
+        },
+
+        'spring-lane': {
+            kind: 'cinematic',
+            id: 'spring-lane',
+            environment: 'covid-lane',
+            place: { title: 'The Lane in Hankou', subtitle: 'The middle of February' },
+            next: 'ending',
+            cast: [
+                { id: 'luo', position: m(-1.3, 0, -5.4), facing: .5, pose: 'command' },
+                { id: 'linmei-coat', position: m(.6, 0, 8.4), facing: 2.9, pose: 'idle' },
+            ],
+            shots: [
+                { path: [m(-.4, 5.4, 13), m(0, 4.6, 9)], lookPath: [m(0, 1.6, -6), m(0, 1.4, -6)], duration: 9, fov: 52 },
+                { path: [m(.4, 1.9, -2.6), m(.1, 1.84, -3)], lookPath: [m(-1.3, 1.46, -5.4)], duration: 9, fov: 44 },
+                { path: [m(-1.2, 2, 3), m(-.4, 3.4, 5)], lookPath: [m(.4, 1.2, -4), m(0, 2, -12)], duration: 9, fov: 52 },
+            ],
+            narration: [
+                say(C, 'They drink to the New Year behind sixty-two closed doors, and for a week nobody in the lane has a good word for their doctor. Then the last pin comes off the map.'),
+                say(LUO, 'Noodles! Hot noodles! The first bowl is for the doctor, and she pays like everybody else!'),
+                say(C, 'The tables are carried out into the lane, three weeks late. Two hundred people sit down, elbow to elbow.'),
+            ],
+        },
+
+        'new-year-lane': {
+            kind: 'cinematic',
+            id: 'new-year-lane',
+            environment: 'covid-lane',
+            place: { title: 'The Lane in Hankou', subtitle: 'New Year\'s Eve, 24 January 2020' },
+            next: 'ending',
+            cast: [
+                { id: 'chen', position: m(.95, 0, 9.8), facing: -.15, pose: 'idle' },
+                { id: 'linmei-coat', position: m(-.7, 0, 11.6), facing: 2.6, pose: 'think' },
+            ],
+            shots: [
+                { path: [m(-.4, 5.4, 13), m(0, 4.6, 9)], lookPath: [m(0, 1.8, -6), m(0, 1.6, -6)], duration: 9, fov: 52 },
+                { path: [m(-.4, 2.2, -9), m(0, 2.6, -13)], lookPath: [m(.2, 1.8, -20), m(.2, 3, -34)], duration: 10, fov: 48 },
+                { path: [m(-.2, 1.84, 12.6), m(0, 1.78, 12.2)], lookPath: [m(.95, 1.46, 9.8)], duration: 9, fov: 42 },
+            ],
+            narration: [
+                say(C, 'The gates open, and for one night the lane is as loud as it has ever been.'),
+                say(C, 'Three cases were known. A fourth was not. He is nineteen, he feels perfectly well, and he has a ticket to Milan.'),
+                say(CHEN, 'Then we find him, and everybody he has met. We know how it is done now. Give me the list, Dr Lin.'),
             ],
         },
 
@@ -749,6 +1065,20 @@ export const covidPandemicScript: ExperienceScript = {
     },
 
     endings: [
+        {
+            id: 'the-fourth-case',
+            title: 'The Fourth Case',
+            subtitle: 'The world is warned in time · the city opens a little too soon',
+            icon: '🧧',
+            color: '#C2410C',
+            priority: 12,
+            requiresFlags: ['opened-early'],
+            epilogue: [
+                { text: 'The virus gets out, but not far. The whole world already knows its name and how to look for it. There are outbreaks in eleven countries, and each of them is found within days.', hold: 4.8 },
+                { text: 'About two hundred thousand people die before there is a vaccine. In our own history more than seven million deaths were counted, and the true number is certainly higher.', hold: 4.8 },
+                { text: 'Every year at New Year, Lin Mei asks herself whether two more weeks would have been enough. Nobody has ever asked her that aloud.', hold: 4.4 },
+            ],
+        },
         {
             id: 'contained',
             title: 'The Outbreak That Wasn\'t',

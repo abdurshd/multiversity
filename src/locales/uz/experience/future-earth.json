@@ -671,6 +671,295 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "storm-warning": {
+      "narration": {
+        "0": {
+          "text": "Kechga borib devor uzra osmon qop-qorayadi, hali hech kim hech narsaga ovoz bergani yoʻq. Shu payt sirenalar uvlaydi. Atlantikadan boʻron toʻlqini kelyapti, kutilganidan olti soat oldin.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Katta toʻlqin yetib kelmasidan darvozani yopishim kerak. Lekin u yoqda odamlar bor, Vasiy. Eski shahar tomlarida butun boshli oilalar yashaydi, chunki u yerda hech kim ijara haqi soʻramaydi.",
+          "speaker": "Bayo"
+        },
+        "2": {
+          "text": "Mening Ifem ham oʻsha yerda. Tomlardan birida maktab bor. Har kuni boradi, chunki u yerda bolalarga suv berishadi.",
+          "speaker": "Ngozi"
+        },
+        "3": {
+          "text": "Oxirgi katerning haydovchisi yoʻq. Siz hech qachon qayiq boshqarmagansiz. Faqat bu haqdagi hamma kitobni oʻqib chiqqansiz.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Dengiz darvozasi",
+        "subtitle": "Lagos, oʻsha oqshom"
+      }
+    },
+    "ride-lagoon": {
+      "prompt": "Qayigʻingizda oʻn bitta bola bor. Ularni toʻlqindan oldin darvozaga yetkazing. A va D bilan buriling, W tezlatadi, S sekinlatadi. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "text": "Yangi mashina sizmisiz? Hamma narsani biladi deyishadi. Bu yer qancha chuqurligini bilasizmi?",
+          "speaker": "Ife"
+        },
+        "1": {
+          "text": "Bu yer Broud-strit edi. Avtobuslar hali ham pastda yotibdi."
+        },
+        "2": {
+          "text": "Orqaga qarang! Chirogʻimizni koʻrishibdi. Hamma qayiqlar kelyapti!",
+          "speaker": "Ife"
+        },
+        "3": {
+          "text": "Chirogʻingizni koʻryapman, Vasiy. Suv birinchi belgidan oshdi. Hech narsa uchun toʻxtamang.",
+          "speaker": "Bayo"
+        },
+        "4": {
+          "text": "Mana, darvoza. Hali ochiq."
+        }
+      },
+      "early": {
+        "0": {
+          "text": "Toʻlqindan oʻzib ketdingiz! Bolalarni narvonga, tez, tez!",
+          "speaker": "Bayo"
+        },
+        "1": {
+          "text": "Oʻn bitta bola yorugʻlikka chiqib boradi. Ularning ortida eski shahar hali ham chiroqlarga toʻla.",
+          "speaker": "Solnoma"
+        }
+      },
+      "late": {
+        "0": {
+          "text": "Yana bir daqiqa oʻtsa, darvozani ustingizga tushirishimga toʻgʻri kelardi.",
+          "speaker": "Bayo"
+        },
+        "1": {
+          "text": "Oʻn bitta bola boʻynigacha hoʻl boʻlib chiqib keladi. Ife eng oxirida. U boshqalarni sanayotgan edi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Choʻkkan shahar",
+        "subtitle": "Eski Lagos, devorning tashqarisi"
+      }
+    },
+    "gate-choice": {
+      "title": "Dengiz darvozasi",
+      "prompt": "Chirogʻingizning ortidan qirq bitta qayiq yoʻlga chiqqan, ular endi yarim yoʻlda. Toʻlqin darvozaga ulardan oldin yetadi. Bayoga nima deysiz?",
+      "options": {
+        "hold": {
+          "label": "Ochiq qolsin",
+          "description": "Toʻlqin kirsa kirsin. U pastki lagerni chodir-podiri bilan olib ketadi, lekin har bir qayiq oʻtib oladi."
+        },
+        "shut": {
+          "label": "Hoziroq yoping",
+          "description": "Bu devor ortida millionlab odam uxlab yotibdi. Qayiqlar orqaga qaytib, tomlarga bogʻlanishi kerak."
+        }
+      }
+    },
+    "gate-open-night": {
+      "narration": {
+        "0": {
+          "text": "Toʻlqin darvozadan uydek balandlikda kirib keladi. Olti yuz chodir pastki koʻchalar boʻylab oqib ketadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Uning ortidan esa chiroqlar birin-ketin suzib kiradi: qayiqlar. Bayo ularni ovoz chiqarib sanaydi. Qirq bitta.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Chodirim ketdi, koʻrpalarim, qozonim ketdi. Qizim esa yonimda. Kimdir sizga xato qildingiz desa, ishonmang.",
+          "speaker": "Ngozi"
+        },
+        "3": {
+          "text": "Demak, siz shunaqa ekansiz. Ovoz berishingizdan oldin shuni bilmoqchi edim. Kengash quyosh chiqqanda yana yigʻiladi.",
+          "speaker": "Amara Okafor"
+        }
+      }
+    },
+    "gate-shut-night": {
+      "narration": {
+        "0": {
+          "text": "Darvoza tushadi. Toʻlqin unga poyezddek kelib uriladi, devor ortida esa birorta koʻcha ham hoʻl boʻlmaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Tong yorishishi bilan Bayo qayiqda chiqadi. Yigirma ikkita qayiq tomlarga bogʻlab qoʻyilgan. Oʻn toʻqqiztasi suvda qalqib yuribdi, ichida hech kim yoʻq.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Janob Adeyemi qayigʻingizdagi joyini menga berdi. Yana bittasi keladi, dedi.",
+          "speaker": "Ife"
+        },
+        "3": {
+          "text": "Kecha bir shaharni saqlab qoldingiz va buning bahosini ham bilasiz. Ikkalasini ham unutmang. Kengash kutyapti.",
+          "speaker": "Amara Okafor"
+        }
+      }
+    },
+    "eleven-years": {
+      "narration": {
+        "0": {
+          "text": "Kunlarni sanaysiz, chunki boshqa qiladigan ish yoʻq. Toʻrt mingtasidan keyin ufqda bir chiroq chirogʻingizga javob beradi. Kimdir sizni olib ketgani kelibdi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Lagos",
+        "subtitle": "Oradan oʻn bir yil oʻtib"
+      }
+    },
+    "lift-intro": {
+      "narration": {
+        "0": {
+          "text": "Kabel ustidagi kabina. U ekvatordagi oroldan oʻttiz olti ming kilometr balanddagi stansiyagacha boradi va Yerdan olib chiqadigan, hali ishlab turgan yagona yoʻl shu.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Men ularga hali ham shu yerda boʻlasiz, degandim. Men sizning qayigʻingizda edim, Vasiy. Keyin siz yana qirq bittasi uchun darvozani ochiq tutib turdingiz.",
+          "speaker": "Ife"
+        },
+        "2": {
+          "text": "Ife hozir yigirma yoshda, kabina kapitani. Uning atrofida oʻzi topa olgan oxirgi ikki yuz odam uxlab yotibdi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Stansiyada havo toza, oyna ostida bogʻlar bor. Bu oxirgi kabina. Sizsiz ketmaymiz.",
+          "speaker": "Ife"
+        }
+      },
+      "place": {
+        "title": "Orbital lift",
+        "subtitle": "Ekvatordan toʻqqiz yuz kilometr balandda"
+      }
+    },
+    "lift-intro-shut": {
+      "narration": {
+        "0": {
+          "text": "Kabel ustidagi kabina. U ekvatordagi oroldan oʻttiz olti ming kilometr balanddagi stansiyagacha boradi va Yerdan olib chiqadigan, hali ishlab turgan yagona yoʻl shu.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Siz meni olib kirdingiz, Vasiy, keyin orqamdan darvozani yopdingiz. Oʻn bir yil sizdan xafa boʻlib yurdim.",
+          "speaker": "Ife"
+        },
+        "2": {
+          "text": "Ife hozir yigirma yoshda, kabina kapitani. Uning atrofida oʻzi topa olgan oxirgi ikki yuz odam uxlab yotibdi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Oʻtgan hafta bu kabinaning eshigini oʻzim yopishimga toʻgʻri keldi, odamlar hali yugurib kelayotgan edi. Endi tushunaman. Biz bilan yuring.",
+          "speaker": "Ife"
+        }
+      },
+      "place": {
+        "title": "Orbital lift",
+        "subtitle": "Ekvatordan toʻqqiz yuz kilometr balandda"
+      }
+    },
+    "explore-lift": {
+      "prompt": "Koʻtarilish olti kun davom etadi. Yoʻlovchilar orasida yuring. Keyin motorlar yonidan Bayoni toping.",
+      "hotspots": {
+        "window": {
+          "label": "Deraza",
+          "title": "Kulrang shar",
+          "description": "Eski suratlarda Yer koʻm-koʻk va oppoq. Hozir uni qutbdan qutbgacha qoʻngʻir tutun qoplagan. Kimdir oynaga barmogʻi bilan kichkina quyosh chizib qoʻyibdi."
+        },
+        "seeds": {
+          "label": "Urugʻ sandiqlari",
+          "title": "Toʻrt tonna urugʻ",
+          "description": "Tariq, guruch, loviya, bamiya, pomidor, qirq xil daraxt. Ular togʻdagi omborxonadan olib chiqilgan. Bu yerdagilar oʻn bir yildan beri och yuribdi, lekin hech kim biror tortmani ochmagan."
+        },
+        "ngozi": {
+          "label": "Ngozi",
+          "title": "Ngozi",
+          "description": "Men qochqin boʻlishimdan oldin dehqon edim, bilarmidingiz? Yuqorida menga bir hovuch tuproq bersangiz bas, muhandislarga bogʻ qanday qilinishini koʻrsatib qoʻyaman."
+        },
+        "cable": {
+          "label": "Kabel",
+          "title": "Bilakdek ingichka",
+          "description": "U yerga tayanmaydi, osmondan osilib turadi: narigi uchi Yer bilan birga aylanib, uni tarang tortadi. Uni yaratgan muhandislar endi yoʻq. Qoʻlingizni qoʻysangiz, gʻuvillashini sezasiz."
+        },
+        "bayo": {
+          "label": "Bayo, motorlar yonida",
+          "title": "Bayo",
+          "description": "Yaqinroq keling, Vasiy, jilmayib turavering, bolalar qarab turishibdi. Hidini sezyapsizmi? Ikkita motorimizdan biri hozirgina kuyib ketdi. Ikkinchisi esa bu yukni torta olmaydi."
+        }
+      },
+      "deeds": {
+        "supper": {
+          "verb": "Olish",
+          "reply": "Issiqmi? Issiq ekan! Yeb boʻlgunimcha kutib turasizmi? Kosani qaytarish kerak.",
+          "name": "Tunde, sakkiz yosh",
+          "give": "Berish"
+        }
+      }
+    },
+    "lift-choice": {
+      "title": "Toʻrt tonna",
+      "prompt": "Kabina toʻrt tonna ogʻirlik qilyapti. Kichik xizmat kabinasi xuddi shuncha yukni pastga olib tusha oladi, lekin qaytib chiqmaydi. Pastga nima tushadi?",
+      "options": {
+        "steward-down": {
+          "label": "Siz tushasiz",
+          "description": "Tanangizning ogʻirligi arzimas. Pastki boʻlmadagi, siz uchun oʻylaydigan oʻzak esa toʻrt tonna. Yerda Vasiysi qoladi, undan boshqa hech kim."
+        },
+        "seeds-down": {
+          "label": "Urugʻlar tushadi",
+          "description": "Avval odamlar, u yoqda ularga siz ham keraksiz. Stansiyada bogʻlar bor. Balki oʻshalar yetar."
+        }
+      }
+    },
+    "lift-farewell": {
+      "narration": {
+        "0": {
+          "text": "Bor ekanmiz, yonimizda qolishga vaʼda bergansiz. Bilaman. Buni pastdan turib qila oladigan yagona odamimiz sizsiz.",
+          "speaker": "Ife"
+        },
+        "1": {
+          "text": "Radioni oʻchirmayman. Har kecha soat toʻqqizda. Bu yerda siz bilan gaplashishni istaydigan odam qolmaguncha.",
+          "speaker": "Bayo"
+        },
+        "2": {
+          "text": "Xizmat kabinasi qoʻngʻir bulut ichiga shoʻngʻiydi. Uning chirogʻi guruch donidan ham kichrayguncha Ife deraza yonidan ketmaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "the-lamp": {
+      "narration": {
+        "0": {
+          "text": "Uyga piyoda qaytishingizga bir yil ketadi. Bir paytlar Kengash oʻtirgan joyga chiroq osib qoʻyasiz: pastga tushgan odam shahar qayerda boʻlganini koʻrsin.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Lagos",
+        "subtitle": "2112-yil"
+      }
+    },
+    "seeds-down": {
+      "narration": {
+        "0": {
+          "text": "Tortmalarni tuynukkacha tashib borishga bir soat ketadi. Bolalar yordamlashadi. Hech kim bir ogʻiz soʻz aytmaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bir hovuch tariqni olib qoldim, mana, yengimda. Bayoga aytmang.",
+          "speaker": "Ngozi"
+        },
+        "2": {
+          "text": "Kabina tutun soyasidan chiqib, yuqorilab boradi. Oʻn bir yil ichida birinchi marta hamma Quyosh taftini sezadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "empty-shore": {
+      "narration": {
+        "0": {
+          "text": "Pastda endi hech kim chiroq yoqmaydi. Bir paytlar Kengash oʻtirgan maydonga dengiz kirib-chiqib turadi.",
+          "speaker": "Solnoma"
+        }
+      }
     }
   },
   "characters": {
@@ -729,6 +1018,10 @@
     "captain": {
       "name": "Kapitan Lin-Okafor",
       "role": "Insoniyat delegatsiyasi rahbari"
+    },
+    "ife": {
+      "name": "Ife",
+      "role": "Oxirgi lift kabinasining kapitani"
     }
   },
   "title": "Vasiy",
@@ -829,6 +1122,18 @@
           "text": "Oradan koʻp asrlar oʻtib bir tarixchi shunday yozadi: biz Buyuk filtrdan Yerda oʻtdik, ammo yulduzlar orasida yiqildik, chunki oʻzimizdan boshqa hech kimga ishonishni oʻrganmadik."
         }
       }
+    },
+    "the-long-watch": {
+      "title": "Uzoq navbat",
+      "subtitle": "Dunyo yonib bitdi · bitta chiroq oʻchmadi",
+      "epilogue": {
+        "0": {
+          "text": "Har kecha soat toʻqqizda stansiyadan ovoz kelardi va siz javob berardingiz. Avval Ife edi. Keyin uning qizi, undan keyin ismini soʻrab bilishingizga toʻgʻri kelgan odamlar."
+        },
+        "1": {
+          "text": "Yomgʻir tozalanguncha bir yuz ellik yil oʻtdi. Keyin lift yana pastga tushdi. Eshiklar ochildi va qoʻlida bir tortma tariq tutgan qiz sizdan ishni qayerdan boshlashni soʻradi."
+        }
+      }
     }
   },
   "dispatch": {
@@ -865,7 +1170,11 @@
       "consume": "Tadqiqot · Sayyorani qayta yaratib boʻlmaydi.",
       "preserve": "Ayo · Kutsak, yana bir avlod oʻtadi.",
       "join": "Nizom · Aʼzolar umumiy qoidalarni qabul qiladi.",
-      "refuse": "Ayo · Mustaqillik yakkalanishga olib kelishi mumkin."
+      "refuse": "Ayo · Mustaqillik yakkalanishga olib kelishi mumkin.",
+      "hold": "Suv belgisi · Pastki lager devordan uch metr pastda.",
+      "shut": "Bayo · Darvoza tushsa, tashqaridan hech kim ocholmaydi.",
+      "steward-down": "Yuk varaqasi · Oʻzak, xizmat boʻlmasi: 4,1 t.",
+      "seeds-down": "Yuk varaqasi · Urugʻlar, qirq tortma: 4,0 t."
     },
     "news": {
       "recognize": "Ayo Mars qonunlariga muvofiq ikkinchi arxivni ochdi.",
@@ -873,7 +1182,11 @@
       "consume": "Ayo quduq yoʻqolganini qayd etdi. Koordinatalari saqlanib qoldi.",
       "preserve": "Bir guruh tadqiqotchi quduqni tekshirish uchun piyoda qaytdi.",
       "join": "Birinchi mehmon eski xaritaning nusxasini soʻradi.",
-      "refuse": "Arxiv faqat mahalliy aholi uchun ochiq. Ayo mehmonlar daftarini yopdi."
+      "refuse": "Arxiv faqat mahalliy aholi uchun ochiq. Ayo mehmonlar daftarini yopdi.",
+      "hold": "Pastki lager yangi joyga koʻchadi. Ayo bir kechada qirq bitta qayiqning nomini yozib oladi.",
+      "shut": "Shahar quruq qoldi. Ayo arxivga oʻn toʻqqizta ism qoʻshadi.",
+      "steward-down": "Har kecha soat toʻqqizda arxivda bitta radio yonadi.",
+      "seeds-down": "Arxivda qirqta boʻsh tortma qoladi. Har birida yorligʻi bor."
     }
   },
   "memories": {
@@ -882,6 +1195,24 @@
     },
     "1": {
       "text": "Eski massa otuvchisining kaliti Marsdagi muzeyda osigʻliq turibdi. Yozuvida uni hech kim buramagani aytilgan. Kimdir uni qancha ushlab turgani aytilmagan."
+    },
+    "2": {
+      "text": "Oʻsha kecha Bayo Lagos darvozaxonasining devoriga hisobni yozib qoʻydi: qirq bitta qayiq, hammasi ichkarida. Uni hech kim boʻyab tashlamadi."
+    },
+    "3": {
+      "text": "Lagosdagi dengiz darvozasining ich tomoniga oʻn toʻqqizta ism tirnab yozilgan. Kim yozganini hech kim bilmaydi. Siz ham aytmadingiz."
+    },
+    "4": {
+      "text": "Ife qayigʻingiz arqonidan bir boʻlak kesib oldi. Umr boʻyi yoʻqotgisi kelmagan narsasini oʻsha bilan bogʻlab yurdi."
+    },
+    "5": {
+      "text": "Ife yomgʻir yogʻsa uxlay olmaydigan boʻlib qoldi. Har safar turib, uydagilarni sanab chiqardi."
+    },
+    "6": {
+      "text": "Tunde degan bola boʻsh kosani umr boʻyi asrab yurdi. Uni bir mashina toʻla keltirib berganini va ichib boʻlguncha kutib turganini aytardi."
+    },
+    "7": {
+      "text": "Bulutlar ustidagi stansiyaning chiroqlari oʻttiz bir yil oʻchmadi. Kundaligining oxirgi sahifasiga kimdir tariq boshogʻini chizib qoʻygan."
     }
   }
 }

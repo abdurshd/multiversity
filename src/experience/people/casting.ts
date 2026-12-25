@@ -70,9 +70,9 @@ export function periodOf(environment: EnvironmentId): Period {
         case 'seoul-1945': case 'busan-1950': case 'incheon-1950': case 'chosin-1950': case 'panmunjom-1953': return 'korea';
         case 'reykjavik-1986': return 'eighties';
         case 'mars-2150': return 'mars';
-        case 'earth-2100': return 'lagos';
+        case 'earth-2100': case 'lagos-gate-2100': case 'lift-2111': return 'lagos';
         case 'space-2200': case 'council-3000': return 'future';
-        case 'ai-campus': case 'ai-control': case 'ai-datacenter': case 'ai-city':
+        case 'ai-campus': case 'ai-control': case 'ai-datacenter': case 'ai-city': case 'ai-border': case 'ai-cellar': case 'covid-lane': case 'covid-flat':
         case 'covid-hospital': case 'covid-ward': case 'covid-depot': case 'covid-city': return 'modern';
         default: return 'postwar';
     }

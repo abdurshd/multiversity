@@ -348,7 +348,7 @@ export interface BattleBeat {
 }
 
 /** Which road is ridden; `ride/courses` lays it out. */
-export type RideId = 'steppe' | 'marne' | 'mars' | 'airlift' | 'omaha';
+export type RideId = 'steppe' | 'marne' | 'mars' | 'airlift' | 'omaha' | 'lagoon';
 export type RideTime = 'early' | 'late';
 
 /** What waits at the end of a ride. The flag is remembered in later lines and never decides an ending. */
@@ -434,6 +434,8 @@ export type EnvironmentId =
     | 'ai-control'
     | 'ai-datacenter'
     | 'ai-city'
+    | 'ai-border'
+    | 'ai-cellar'
     | 'samarkand-day'
     | 'samarkand-dusk'
     | 'winter-march'
@@ -495,6 +497,8 @@ export type EnvironmentId =
     | 'covid-ward'
     | 'covid-depot'
     | 'covid-city'
+    | 'covid-lane'
+    | 'covid-flat'
     | 'munich-1923'
     | 'munich-court-1924'
     | 'reich-office-1933'
@@ -514,6 +518,8 @@ export type EnvironmentId =
     | 'konstanz-1939'
     | 'reykjavik-1986'
     | 'earth-2100'
+    | 'lagos-gate-2100'
+    | 'lift-2111'
     | 'mars-2150'
     | 'space-2200'
     | 'council-3000';

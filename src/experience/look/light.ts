@@ -126,9 +126,12 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     'reykjavik-1986': { clouds: 'bank', haze: .002, film: 'frost' },
     // ── The pandemic, the machines, the coming centuries
     'covid-hospital': { film: 'clinic' }, 'covid-ward': { film: 'clinic' }, 'covid-depot': { film: 'clinic' },
+    'covid-lane': { cover: .5, clouds: 'mackerel', key: .55, air: .8, film: 'dusk' }, 'covid-flat': { cover: .3, film: 'night' },
     'covid-city': { top: '#5a90c4', horizon: '#dbe0da', at: [-62, 38, 52], cover: .2, clouds: 'streaks', high: .6, film: 'clinic' },
     'ai-campus': { film: 'night' }, 'ai-control': { film: 'neon' }, 'ai-datacenter': { film: 'neon' },
     'ai-city': { cover: .3, clouds: 'mackerel', film: 'clear' },
+    'ai-border': { cover: .55, clouds: 'mackerel', key: .5, air: .95, haze: .0016, film: 'winter' }, 'ai-cellar': { film: 'candle' },
+    'lagos-gate-2100': { cover: .95, clouds: 'bank', key: .3, haze: .0019, film: 'night' }, 'lift-2111': { film: 'space' },
     'earth-2100': { cover: .34, clouds: 'towers', film: 'kodak' }, 'mars-2150': { film: 'mars' }, 'space-2200': { film: 'space' }, 'council-3000': { film: 'space' },
 };
 

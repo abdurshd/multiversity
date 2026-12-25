@@ -671,6 +671,295 @@
           "speaker": "The Chronicle"
         }
       }
+    },
+    "storm-warning": {
+      "narration": {
+        "0": {
+          "text": "By evening the sky over the wall is black, and nobody has voted on anything. Then the sirens start. A storm surge is coming in from the Atlantic, six hours early.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "I have to shut this gate before the big wave. But there are people out there, Steward. Whole families live on the roofs of the old city, because nobody asks for rent out there.",
+          "speaker": "Bayo"
+        },
+        "2": {
+          "text": "My Ife is one of them. There is a school on a roof. She goes every day, because they give the children water.",
+          "speaker": "Ngozi"
+        },
+        "3": {
+          "text": "The last launch has no pilot. You have never steered a boat. You have only read every book about it.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "The Sea Gate",
+        "subtitle": "Lagos, that evening"
+      }
+    },
+    "ride-lagoon": {
+      "prompt": "Eleven children are in your boat. Bring them to the gate before the wave. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "text": "Are you the new machine? They say you know everything. Do you know how deep it is here?",
+          "speaker": "Ife"
+        },
+        "1": {
+          "text": "This was Broad Street. The buses are still down there."
+        },
+        "2": {
+          "text": "Look behind us! They have seen our lamp. All the canoes are coming!",
+          "speaker": "Ife"
+        },
+        "3": {
+          "text": "I can see your light, Steward. The water is over the first mark. Do not stop for anything.",
+          "speaker": "Bayo"
+        },
+        "4": {
+          "text": "The gate. It is still open."
+        }
+      },
+      "early": {
+        "0": {
+          "text": "You are ahead of the wave! Up the ladder with them, quick, quick!",
+          "speaker": "Bayo"
+        },
+        "1": {
+          "text": "Eleven children climb into the light. Behind them the old city is still full of lamps.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "late": {
+        "0": {
+          "text": "One more minute and I would have had to drop it on top of you.",
+          "speaker": "Bayo"
+        },
+        "1": {
+          "text": "Eleven children climb out, wet to the neck. Ife is the last. She was counting the others.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "The Drowned City",
+        "subtitle": "Old Lagos, outside the wall"
+      }
+    },
+    "gate-choice": {
+      "title": "The Sea Gate",
+      "prompt": "Forty-one canoes have followed your lamp, and they are only halfway here. The wave will reach the gate first. What do you tell Bayo?",
+      "options": {
+        "hold": {
+          "label": "Hold It Open",
+          "description": "Let the wave come in. It will take the lower camp, tents and all, but every canoe gets through."
+        },
+        "shut": {
+          "label": "Shut It Now",
+          "description": "Millions of people sleep behind this wall. The canoes must turn round and tie up at the roofs."
+        }
+      }
+    },
+    "gate-open-night": {
+      "narration": {
+        "0": {
+          "text": "The wave comes through the gate as high as a house. Six hundred tents float away down the lower streets.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "And behind it, one lamp after another, come the canoes. Bayo counts them out loud. Forty-one.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "I have lost my tent, my blankets and my cooking pot. I have my daughter. Do not let anybody tell you that you were wrong.",
+          "speaker": "Ngozi"
+        },
+        "3": {
+          "text": "So that is what you are like. I wanted to know, before I let you vote. The Council meets again at sunrise.",
+          "speaker": "Amara Okafor"
+        }
+      }
+    },
+    "gate-shut-night": {
+      "narration": {
+        "0": {
+          "text": "The gate comes down. The wave breaks on it like a train, and behind the wall not one street gets wet.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "At first light Bayo rows out. Twenty-two canoes are tied up at the roofs. Nineteen are drifting, and there is nobody in them.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Mr Adeyemi gave me his place in your boat. He said there would be another one.",
+          "speaker": "Ife"
+        },
+        "3": {
+          "text": "You saved a city last night, and you know what it cost. Remember both. The Council is waiting.",
+          "speaker": "Amara Okafor"
+        }
+      }
+    },
+    "eleven-years": {
+      "narration": {
+        "0": {
+          "text": "You count the days, because there is nothing else to do. After four thousand of them a lamp on the horizon answers yours. Somebody has come to fetch you.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Lagos",
+        "subtitle": "Eleven years later"
+      }
+    },
+    "lift-intro": {
+      "narration": {
+        "0": {
+          "text": "A cabin on a cable. It runs from an island on the equator to a station thirty-six thousand kilometres up, and it is the only road off the Earth that still works.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "I told them you would still be here. I was in your boat, Steward. And then you held a gate open for forty-one others.",
+          "speaker": "Ife"
+        },
+        "2": {
+          "text": "Ife is twenty now, and captain of the car. Around her sleep the last two hundred people she could find.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "The air is clean on the station, and there are gardens under glass. This is the last car. We are not leaving without you.",
+          "speaker": "Ife"
+        }
+      },
+      "place": {
+        "title": "The Orbital Lift",
+        "subtitle": "Nine hundred kilometres above the equator"
+      }
+    },
+    "lift-intro-shut": {
+      "narration": {
+        "0": {
+          "text": "A cabin on a cable. It runs from an island on the equator to a station thirty-six thousand kilometres up, and it is the only road off the Earth that still works.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "You brought me in, Steward, and then you shut the gate behind me. I have been angry with you for eleven years.",
+          "speaker": "Ife"
+        },
+        "2": {
+          "text": "Ife is twenty now, and captain of the car. Around her sleep the last two hundred people she could find.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Last week I had to close the doors of this car myself, with people still running. So now I know. Come with us.",
+          "speaker": "Ife"
+        }
+      },
+      "place": {
+        "title": "The Orbital Lift",
+        "subtitle": "Nine hundred kilometres above the equator"
+      }
+    },
+    "explore-lift": {
+      "prompt": "The climb takes six days. Walk among the passengers. Then find Bayo at the motors.",
+      "hotspots": {
+        "window": {
+          "label": "The Window",
+          "title": "The Grey Ball",
+          "description": "In the old photographs the Earth is blue and white. Now brown smoke covers it from pole to pole. With one finger, somebody has drawn a small sun on the glass."
+        },
+        "seeds": {
+          "label": "The Seed Lockers",
+          "title": "Four Tonnes of Seeds",
+          "description": "Millet, rice, beans, okra, tomatoes, forty kinds of tree. They come from a vault in the mountains. People here have been hungry for eleven years, and nobody has opened a drawer."
+        },
+        "ngozi": {
+          "label": "Ngozi",
+          "title": "Ngozi",
+          "description": "I was a farmer before I was a refugee, did you know? Give me one handful of earth up there, and I will show those engineers how a garden is made."
+        },
+        "cable": {
+          "label": "The Cable",
+          "title": "No Thicker than a Wrist",
+          "description": "It hangs from the sky and not from the ground: the far end swings round with the Earth and pulls it tight. The engineers who made it are gone. Lay your hand on it and you can feel it hum."
+        },
+        "bayo": {
+          "label": "Bayo, at the motors",
+          "title": "Bayo",
+          "description": "Come close, Steward, and keep smiling, the children are looking at us. Smell that? One of our two motors has just burnt out. And the other one cannot pull this weight."
+        }
+      },
+      "deeds": {
+        "supper": {
+          "verb": "Pick up",
+          "reply": "Is it hot? It is hot! Will you wait until I have finished? The bowl has to go back.",
+          "name": "Tunde, eight years old",
+          "give": "Hand over"
+        }
+      }
+    },
+    "lift-choice": {
+      "title": "Four Tonnes",
+      "prompt": "The car is four tonnes too heavy. A small service car can take exactly that much back down, and it will never come up again. What goes down?",
+      "options": {
+        "steward-down": {
+          "label": "You Go Down",
+          "description": "Your body weighs nothing. The core that thinks for you, down in the hold, weighs four tonnes. The Earth keeps its Steward, and nobody else."
+        },
+        "seeds-down": {
+          "label": "The Seeds Go Down",
+          "description": "People first, and they will need you up there. The station has gardens already. Perhaps those will be enough."
+        }
+      }
+    },
+    "lift-farewell": {
+      "narration": {
+        "0": {
+          "text": "You promised to stay with us for as long as we last. I know. You are the only one of us who can do it from down there.",
+          "speaker": "Ife"
+        },
+        "1": {
+          "text": "I will leave the radio on. Every night at nine. Until there is nobody up here who wants to talk to you.",
+          "speaker": "Bayo"
+        },
+        "2": {
+          "text": "The service car drops away into the brown cloud. Ife stands at the window until its light is smaller than a grain of rice.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "the-lamp": {
+      "narration": {
+        "0": {
+          "text": "It takes you a year to walk home. You hang a lamp where the Council once sat, so that anyone who comes down can see where the city was.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Lagos",
+        "subtitle": "The year 2112"
+      }
+    },
+    "seeds-down": {
+      "narration": {
+        "0": {
+          "text": "It takes them an hour to carry the drawers to the hatch. The children help. Nobody says a word.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "I kept one handful of millet, here, in my sleeve. Do not tell Bayo.",
+          "speaker": "Ngozi"
+        },
+        "2": {
+          "text": "The car climbs on, out of the shadow of the smoke. For the first time in eleven years everybody on board can feel the Sun.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "empty-shore": {
+      "narration": {
+        "0": {
+          "text": "Below them nobody lights a lamp any more. The sea goes in and out of the square where the Council once sat.",
+          "speaker": "The Chronicle"
+        }
+      }
     }
   },
   "characters": {
@@ -729,6 +1018,10 @@
     "captain": {
       "name": "Captain Lin-Okafor",
       "role": "Leader of the human delegation"
+    },
+    "ife": {
+      "name": "Ife",
+      "role": "Captain of the last lift car"
     }
   },
   "title": "The Steward",
@@ -829,6 +1122,18 @@
           "text": "Many centuries later, a historian writes that we passed the Great Filter on Earth but failed it among the stars, because we never learned to trust anyone but ourselves."
         }
       }
+    },
+    "the-long-watch": {
+      "title": "The Long Watch",
+      "subtitle": "The world burned · one lamp stayed lit",
+      "epilogue": {
+        "0": {
+          "text": "Every night at nine a voice came down from the station, and you answered. At first it was Ife. Then it was her daughter, and after her came people whose names you had to ask."
+        },
+        "1": {
+          "text": "It took a hundred and fifty years until the rain was clean. Then the lift came down again. The doors opened, and a girl with a drawer of millet asked you where she should begin."
+        }
+      }
     }
   },
   "dispatch": {
@@ -865,7 +1170,11 @@
       "consume": "Survey · The planet cannot be rebuilt.",
       "preserve": "Ayo · Waiting costs another generation.",
       "join": "Charter · Members accept shared rules.",
-      "refuse": "Ayo · Independence can mean isolation."
+      "refuse": "Ayo · Independence can mean isolation.",
+      "hold": "Water mark · The lower camp lies three metres below the wall.",
+      "shut": "Bayo · Once it is down, nobody can open it from outside.",
+      "steward-down": "Cargo sheet · Core, service hold: 4.1 t.",
+      "seeds-down": "Cargo sheet · Seeds, forty drawers: 4.0 t."
     },
     "news": {
       "recognize": "Ayo opens a second archive under Martian law.",
@@ -873,7 +1182,11 @@
       "consume": "Ayo marks the well as lost. Its coordinates survive.",
       "preserve": "A team returns to survey the well on foot.",
       "join": "The first visitor asks for a copy of the old map.",
-      "refuse": "The archive stays local. Ayo closes the visitors’ book."
+      "refuse": "The archive stays local. Ayo closes the visitors’ book.",
+      "hold": "The lower camp moves to higher ground. In one night Ayo writes down the names of forty-one canoes.",
+      "shut": "The city stays dry. Ayo adds nineteen names to the archive.",
+      "steward-down": "Every night at nine a radio lights up in the archive.",
+      "seeds-down": "Forty empty drawers stay behind in the archive. Every one still has its label."
     }
   },
   "memories": {
@@ -882,6 +1195,24 @@
     },
     "1": {
       "text": "The key of the old mass driver hangs in a museum on Mars. The label says that nobody ever turned it. It does not say how long somebody held it."
+    },
+    "2": {
+      "text": "Bayo painted the count on the gatehouse wall in Lagos that night: forty-one boats, all in. Nobody ever painted over it."
+    },
+    "3": {
+      "text": "Nineteen names are scratched into the inside of the sea gate in Lagos. Nobody ever found out who did it. You never said."
+    },
+    "4": {
+      "text": "Ife cut a piece from the rope of your boat. For the rest of her life she used it to tie up whatever she could not bear to lose."
+    },
+    "5": {
+      "text": "Ife never learned to sleep through rain. She always got up and counted whoever was in the house."
+    },
+    "6": {
+      "text": "A boy called Tunde kept an empty bowl all his life. He said a machine had once brought it to him full, and had waited until he was finished."
+    },
+    "7": {
+      "text": "The station above the clouds kept its lights on for thirty-one years. On the last page of its log somebody has drawn a stalk of millet."
     }
   }
 }
