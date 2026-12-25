@@ -440,7 +440,20 @@ export function Caribbean1962() {
 const LAUNCH_CREW = ['cap-worker', 'worker', 'cap-man'];
 const CASES = [[-26, -44, .3], [-23.4, -45.6, .2], [-25, -44.8, .3], [14, -52, -.2], [16.6, -51, -.4], [47, -30, .5]].map(([x, z, turn], i) => b(x, i === 2 ? 2.7 : .95, z, 4.2, 1.7, 1.6, i % 2 ? '#626a45' : '#59603c', [0, turn, 0]));
 
+/** Sand that runs out into the grass in tongues, and darkens where the waves reach it. */
+function buildShore() {
+    const plane = new THREE.PlaneGeometry(360, 72, 180, 36).rotateX(-Math.PI / 2).translate(0, 0, 58), at = plane.attributes.position, paint = new Float32Array(at.count * 4);
+    for (let i = 0; i < at.count; i++) {
+        const x = at.getX(i), z = at.getZ(i), edge = 27 + 2.6 * Math.sin(x * .061) + 1.7 * Math.sin(x * .173 + 1) + 1.1 * Math.sin(x * .43 + 2), wet = THREE.MathUtils.smoothstep(z, 64, 80);
+        paint.set([1 - wet * .3, 1 - wet * .32, 1 - wet * .34, THREE.MathUtils.smoothstep(z, edge, edge + 9)], i * 4);
+    }
+    plane.setAttribute('color', new THREE.BufferAttribute(paint, 4));
+    return plane;
+}
+
 export function Cuba1962() {
+    const shore = useMemo(buildShore, []);
+    useEffect(() => () => shore.dispose(), [shore]);
     const { id, line, ending } = useStage();
     const exchange = id === 'exchange' || ending === 'nuclear-war' || ending === 'nuclear-war-b59';
     const battle = id === 'cuba-battle';
@@ -455,9 +468,8 @@ export function Cuba1962() {
     if (exchange && (line > 0 || ending)) return <BurningCity />;
     return (
         <group>
-            <mesh receiveShadow position={[0, 0.06, 58]} rotation={[-Math.PI / 2, 0, 0]}>
-                <planeGeometry args={[320, 66]} />
-                <meshStandardMaterial color="#e2cf9c" roughness={1} />
+            <mesh receiveShadow geometry={shore} position={[0, .06, 0]}>
+                <meshStandardMaterial color="#e2cf9c" roughness={1} vertexColors transparent depthWrite={false} />
             </mesh>
             <Sea color="#2a7a9a" y={0.15} z={240} size={900} depth={400} shore />
             <MountainChain centers={[[-140, -200, 70, 40, 34], [-30, -230, 90, 50, 44], [110, -210, 80, 45, 38], [200, -170, 60, 40, 26]]} seed={67} />

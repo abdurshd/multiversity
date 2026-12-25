@@ -78,6 +78,11 @@ function open(map: Clearance, frame: Frame) {
     return clearWay(map, a.copy(frame.target), b.copy(frame.position)) === 1;
 }
 
+/** A house close behind the men would be all there is to see. */
+function walled(map: Clearance, { position, target }: Frame) {
+    return clearWay(map, a.copy(target), b.copy(target).sub(position).setY(0).setLength(15).add(target)) < 1;
+}
+
 /** Where the lens is while the order of battle is read and for the first seconds after it, or null once the usual view takes over. */
 export function overture(sim: BattleState, field: BattleDeployment, map: Clearance, usual: Frame, reading: boolean, dt: number): Frame | null {
     if (plan.sim !== sim) {
@@ -169,14 +174,15 @@ function find(sim: BattleState, field: BattleDeployment, map: Clearance, moment:
     const { frame, drift } = plan;
     const ways: [aside: number, ahead: number][] = moment === 'volley' ? [[9, 6.5], [-9, 6.5], [11, 3], [-11, 3]]
         : moment === 'contact' ? [[12, 1.5], [-12, 1.5], [15, 1], [-15, 1], [13, -4], [-13, -4], [10, -9], [-10, -9]] : [[5, 15], [-5, 15], [10, 11], [-10, 11]];
-    const sin = Math.sin(heading), cos = Math.cos(heading);
-    for (const over of [1, 2.5]) for (const [aside, ahead] of ways) {
-        const x = at.x + cos * aside + sin * ahead, z = at.z - sin * aside + cos * ahead;
+    // riders need more room than men on foot, or their horses fill the picture
+    const sin = Math.sin(heading), cos = Math.cos(heading), away = at.type === 'cavalry' ? 1.55 : 1;
+    for (const over of [1, 2.5]) for (const [side, before] of ways) {
+        const aside = side * away, ahead = before * away, x = at.x + cos * aside + sin * ahead, z = at.z - sin * aside + cos * ahead;
         frame.position.set(x, height(field, x, z) + head * (moment === 'breach' ? .8 : .98) * over, z);
         frame.target.set(at.x + sin * .6, height(field, at.x, at.z) + head * .84, at.z + cos * .6);
         frame.fov = moment === 'breach' ? 40 : 38;
         const crowd = backs(sim, x, z, at.x, at.z);
-        if (!open(map, frame) || over === 1 && crowd > 1 || crowd > 9) continue;
+        if (!open(map, frame) || walled(map, frame) || over === 1 && crowd > 1 || crowd > 9) continue;
         // along the line, or before those who run
         drift.set(-cos * Math.sign(aside) * .9, .12, sin * Math.sign(aside) * .9);
         if (moment === 'breach') drift.set(sin * 5.4, .1, cos * 5.4);
