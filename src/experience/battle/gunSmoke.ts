@@ -25,17 +25,17 @@ export function gunSmoke(sim: BattleState, { smoke, glow, clods, rings }: Air, c
             const up = high ? 9 : 0, on = high ? .4 : 1;
             glow.add({ x: x + dx * on, y, z: z + dz * on, vx: dx * 26 * on, vy: up, vz: dz * 26 * on, life: .13, from: high ? .8 : 2.2, to: high ? 2.4 : 6.4, opacity: 1, color: c.flash, streak: 2.1 });
             glow.add({ x, y, z, life: .08, from: high ? 1 : 2.2, to: high ? 2.4 : 6, opacity: 1, color: c.core });
-            if (!high) flare(x + dx * 3, y + 1, z + dz * 3, own ? 800 : 480);
+            if (!high) flare(x + dx * 3, y + 1, z + dz * 3, own ? 260 : 420);
             // burning wads and powder grains
             for (let i = 0; i < (old ? 12 : 5); i++) glow.add({ x, y, z, vx: dx * (18 + r() * 26) + spread(6), vy: up + 1 + r() * 5, vz: dz * (18 + r() * 26) + spread(6), life: .3 + r() * .5, from: .16, to: .05, opacity: 1, color: c.ember, drag: 2, fall: 9, streak: 5 });
             // black powder makes a wall of white; later guns raise more dust than smoke
             const n = old ? 15 : high ? 4 : 7;
             for (let i = 0; i < n; i++) {
                 const fast = 6 + i / n * (old ? 34 : 26);
-                smoke.add({ x: x + dx * i * .22, y: y + spread(.2), z: z + dz * i * .22, vx: dx * fast * on + spread(2.6), vy: up * (.4 + r()) + r() * 1.3, vz: dz * fast * on + spread(2.6), life: old ? 3 + r() * 3.4 : 1.3 + r(), from: .7 + r() * .4, to: old ? 4.6 + r() * 3.4 : 2.6 + r() * 1.6, opacity: old ? .85 : .5, color: old ? c.white : c.grey, drag: 2.5, heat: i < n / 2 ? .8 : .25, floor });
+                smoke.add({ x: x + dx * i * .22, y: y + spread(.2), z: z + dz * i * .22, vx: dx * fast * on + spread(2.6), vy: up * (.4 + r()) + r() * 1.3, vz: dz * fast * on + spread(2.6), life: old ? 3 + r() * 3.4 : 1.3 + r(), from: .7 + r() * .4, to: old ? 4.6 + r() * 3.4 : 2.6 + r() * 1.6, opacity: old ? .85 : .5, color: old ? c.white : c.grey, drag: 2.5, heat: i < n / 3 ? .3 : .06, floor });
             }
             for (let i = 0; i < (old ? 5 : high ? 0 : 2); i++) smoke.add({ x: x + dx * (5 + i * 2.6), y: y + .8 + r(), z: z + dz * (5 + i * 2.6), vx: dx * 1.6 + spread(.6), vy: .35 + r() * .4, vz: dz * 1.6 + spread(.6), life: 13 + r() * 9, from: 3, to: 11 + r() * 6, opacity: old ? .4 : .16, color: old ? c.white : c.grey, drag: .55, floor }, .15);
-            if (old) smoke.add({ x: x - dx * 4, y: y + .5, z: z - dz * 4, vy: 5, life: .9, from: .2, to: 1.4, opacity: .8, color: c.white, drag: 3, heat: .8 });
+            if (old) smoke.add({ x: x - dx * 4, y: y + .5, z: z - dz * 4, vy: 5, life: .9, from: .2, to: 1.4, opacity: .8, color: c.white, drag: 3, heat: .3 });
             rings.add({ x: x + dx * 1.5, y: floor + .3, z: z + dz * 1.5, life: .6, from: 1.6, to: high ? 7 : 15, opacity: .42, color: c.dust });
             for (let i = 0; i < 7; i++) smoke.add({ x: x + dx * (1 + i) + spread(1.4), y: floor + .3, z: z + dz * (1 + i) + spread(1.4), vx: dx * 7 + spread(5), vy: .5 + r(), vz: dz * 7 + spread(5), life: 1.7 + r() * 1.4, from: .9, to: 4, opacity: .34, color: c.dust, drag: 2.4, floor });
             if (s.kind === 'canister') for (let i = 0; i < 46; i++) {

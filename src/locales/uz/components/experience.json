@@ -280,8 +280,8 @@
     "orders": "Maydonning istalgan joyini bosing: eng yaqin boʻlinma oʻsha yerga yuradi. Quyidagi buyruqlarni qayta berish uchun biroz kutish kerak.",
     "field": "Yurish uchun W A S D, yugurish uchun Shift. Atrofga qarash uchun sichqonchani bosib suring. Hujum joyini bosib koʻrsating.",
     "fieldTouch": "Yurish uchun yerni bosing, atrofni koʻrish uchun ekranda barmogʻingizni suring. Askarlarni “Ortimdan!” tugmasi bilan chaqiring.",
-    "gun": "Sichqoncha bilan nishonga oling, otish uchun bosing. Qurol oʻqlangach, belgi yorishadi.",
-    "gunTouch": "Nishonga olish uchun barmogʻingizni suring, otish uchun ekranga bosing. Qurol oʻqlangach, belgi yorishadi.",
+    "gun": "Sichqoncha bilan nishonga oling, belgi yorishgach bosib oting.",
+    "gunTouch": "Surib nishonga oling, belgi yorishgach bosib oting.",
     "ending": "Ochgan dunyolaringizni koʻrish uchun qaydlarni oching. Oldingi qarorga qaytib, boshqa yoʻlni sinang.",
     "coach": "Oʻyin maslahatlari",
     "sound": "Ovoz va hikoyani yoqish yoki oʻchirish uchun burchakdagi karnayni bosing."

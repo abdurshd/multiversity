@@ -49,11 +49,14 @@ export const captain = {
 
 /** For every square of the plan the nearest one where a man can stand under the open sky. */
 let open: Int32Array | null = null;
+/** Squares where branches hang so low that they would fill the picture. */
+let leaves: Uint8Array | null = null;
+const leafy = (x: number, z: number) => { const { plan } = captain, k = plan && leaves ? square(plan, x, z) : -1; return k >= 0 && leaves?.[k] === 1; };
 /** Where armies pass under an arch, a roof does not close the way. */
 const GATES = new Set(['china-campaign', 'bastille']);
 
 /** Measures what stands on the field, once the scene is there. */
-export function layOut(sim: BattleState, plan: Clearance) {
+export function layOut(sim: BattleState, plan: Clearance, trees?: Clearance) {
     const { wide, deep, wall, low, high, left, top } = plan, roofs = !GATES.has(sim.config.id);
     const height = sim.deployment?.elevation, next = new Int32Array(wide * deep).fill(-1), queue: number[] = [];
     for (let k = 0; k < next.length; k++) {
@@ -67,9 +70,15 @@ export function layOut(sim: BattleState, plan: Clearance) {
     }
     captain.plan = plan;
     open = next;
+    leaves = trees ? Uint8Array.from(next, (_, k) => {
+        const ground = height?.(left + (k % wide + .5) * CELL, top + (Math.floor(k / wide) + .5) * CELL) ?? 0;
+        return trees.low[k] - ground < 5 && trees.high[k] - ground > 2.4 ? 1 : 0;
+    }) : null;
+    const bare = (x: number, z: number) => { const k = square(plan, x, z), y = height?.(x, z) ?? 0; return k < 0 || next[k] === k && !leaves?.[k] && (high[k] - y < 1 || low[k] - y > 9); };
     // the guns look for ground where nothing is built and nothing hides the enemy
     if (sim.time === 0) {
-        const sited = siteGuns(sim.config, sim.deployment, (x, z) => { const k = square(plan, x, z); return k < 0 || next[k] === k; });
+        const sited = siteGuns(sim.config, sim.deployment, (x, z) => { const k = square(plan, x, z); return k < 0 || next[k] === k; },
+            bare);
         sim.guns.forEach((gun, i) => { if (sited[i]) { const { x, z, heading, lift, aim } = sited[i]; Object.assign(gun, { x, z, heading, lift, aim }); } });
     }
 }
@@ -100,12 +109,13 @@ export function outside(x: number, z: number) {
 /** A place near by with room around him and a free view from behind. */
 function clearing(sim: BattleState) {
     const from = { x: captain.x, z: captain.z }, face = towardsFoe(sim), back = captain.mounted ? 11 : 8;
-    for (let ring = 0; ring < 16; ring++) for (let i = 0; i < Math.max(1, ring * 5); i++) {
+    for (const strict of [true, false]) for (let ring = 0; ring < 16; ring++) for (let i = 0; i < Math.max(1, ring * 5); i++) {
         const a = face + Math.PI + (i % 2 ? 1 : -1) * Math.ceil(i / 2) / Math.max(1, ring * 5) * Math.PI * 2, x = from.x + Math.sin(a) * ring * 2.2, z = from.z + Math.cos(a) * ring * 2.2;
         let free = Math.abs(x) < 98 && Math.abs(z) < 98;
         for (let d = 0; free && d <= back; d += 1) free = !shut(x - Math.sin(face) * d, z - Math.cos(face) * d);
         for (let d = 2; free && d <= 14; d += 2) free = !shut(x + Math.sin(face) * d, z + Math.cos(face) * d);
         for (let k = 0; free && k < 6; k++) free = !shut(x + Math.sin(k) * 2.2, z + Math.cos(k) * 2.2);
+        for (let d = -back; free && strict && d <= 12; d += 1.2) free = !leafy(x + Math.sin(face) * d, z + Math.cos(face) * d);
         if (free) { captain.x = x; captain.z = z; return; }
     }
 }

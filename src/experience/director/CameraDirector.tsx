@@ -522,7 +522,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 if (post?.sim !== sim || post.surveys < 2 && sim.time > 1) {
                     // a second look once everything on the field has loaded
                     const map = surveyStreet(scene, [-110, 110, -110, 110], 2, .08);
-                    layOut(sim, surveyStreet(scene, [-110, 110, -110, 110], 0, false, FIELD_METRE));
+                    layOut(sim, surveyStreet(scene, [-110, 110, -110, 110], 0, false, FIELD_METRE), map);
                     post = watch.current = { sim, map, at: -9, surveys: post?.sim === sim ? 2 : 1, from: post?.sim === sim ? post.from : { turn: 0, rise: 0 } };
                 }
                 // a decision steps back to show the field above the text, so its place is chosen anew

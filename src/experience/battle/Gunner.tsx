@@ -14,9 +14,9 @@ import { FIELD_METRE } from './scale';
 
 /** Where the eye of whoever lays the gun is, in metres from its axle, and the angle of the lens. */
 const EYE: Record<Piece, { at: [number, number, number]; nod: number; fov: number }> = {
-    smoothbore: { at: [.06, 2.12, -3.15], nod: -.075, fov: 48 },
-    fieldgun: { at: [.3, 2.3, -3.6], nod: -.07, fov: 46 },
-    mortar: { at: [.5, 2.05, -3.4], nod: -.07, fov: 50 },
+    smoothbore: { at: [.06, 2.06, -3.5], nod: -.135, fov: 48 },
+    fieldgun: { at: [.42, 2.42, -4], nod: -.125, fov: 48 },
+    mortar: { at: [.5, 2.05, -3.6], nod: -.12, fov: 50 },
     trebuchet: { at: [3.6, 3.7, -9.2], nod: -.02, fov: 54 },
 };
 const seat = { position: new THREE.Vector3(), target: new THREE.Vector3(), fov: 48 };
@@ -31,7 +31,8 @@ export function overBarrel(sim: BattleState): typeof seat | null {
     const back = recoil(gun.piece, sim.time - gun.fired) * .3, px = gun.x + cos * x * size + sin * (z - back) * size, pz = gun.z - sin * x * size + cos * (z - back) * size;
     seat.position.set(px, Math.max(height(gun.x, gun.z), height(px, pz)) + y * size, pz);
     const { low, high } = PIECES[gun.piece], raised = gun.piece === 'mortar' || gun.piece === 'trebuchet' ? 0 : (gun.lift - (low + high) / 2) * .55, pitch = nod + raised;
-    seat.target.set(px + sin * 30, seat.position.y + Math.tan(pitch) * 30, pz + cos * 30);
+    // nearer than the controls' longest arm, which would else push the eye forward past the gun
+    seat.target.set(px + sin * 14, seat.position.y + Math.tan(pitch) * 14, pz + cos * 14);
     seat.fov = fov;
     return seat;
 }

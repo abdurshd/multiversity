@@ -14,7 +14,7 @@ type Falls = keyof typeof BOX;
 
 const VERTEX = /* glsl */ `
     attribute vec4 seat;
-    uniform float now; uniform vec3 way; uniform vec2 box; uniform float size, long;
+    uniform float now; uniform vec3 way; uniform vec2 box; uniform float size, tall;
     varying float vSeen; varying vec2 vAt;
     void main() {
         vec3 wide = vec3(box.x, box.y, box.x), own = way * (.82 + seat.w * .36);
@@ -32,7 +32,7 @@ const VERTEX = /* glsl */ `
         #else
             vec3 on = (viewMatrix * vec4(normalize(way), 0.)).xyz;
             vec2 flat2 = length(on.xy) > .001 ? normalize(on.xy) : vec2(0., 1.);
-            eye.xyz += on * position.y * long + vec3(vec2(flat2.y, -flat2.x) * position.x * size * (1. + far * .035), 0.);
+            eye.xyz += on * position.y * tall + vec3(vec2(flat2.y, -flat2.x) * position.x * size * (1. + far * .035), 0.);
         #endif
         vec2 rim = abs(p.xz - cameraPosition.xz) / (box.x * .5);
         vSeen = smoothstep(.6, 2.6, far) * (1. - smoothstep(.72, 1., max(rim.x, rim.y)));
@@ -69,7 +69,7 @@ function Falling({ sim, what, wind }: { sim: BattleState; what: Falls; wind: Wea
         const m = new THREE.Mesh(shape, new THREE.ShaderMaterial({
             uniforms: {
                 now: { value: 0 }, way: { value: new THREE.Vector3(wind[0] * speed, fall, wind[1] * speed) }, box: { value: new THREE.Vector2(...BOX[what]) },
-                size: { value: what === 'rain' ? .022 : what === 'snow' ? .15 : .06 }, long: { value: what === 'rain' ? 1.25 : .5 },
+                size: { value: what === 'rain' ? .022 : what === 'snow' ? .15 : .06 }, tall: { value: what === 'rain' ? 1.25 : .5 },
                 tone: { value: new THREE.Color(what === 'rain' ? '#c9d3db' : what === 'snow' ? '#ffffff' : '#e6cfa0') }, seen: { value: what === 'rain' ? .5 : what === 'snow' ? .92 : .55 },
             },
             defines: what === 'rain' ? {} : { FLAKE: 1 }, vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true, depthWrite: false, side: THREE.DoubleSide,

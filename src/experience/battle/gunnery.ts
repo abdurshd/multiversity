@@ -24,7 +24,7 @@ export const PIECES: Record<Piece, Make> = {
     smoothbore: { speed: 112, low: -.035, high: .115, arc: .62, heave: .42, raise: .13, load: 6.4, up: 1.05 * GUN_METRE, out: 1.3 * GUN_METRE },
     fieldgun: { speed: 150, low: -.045, high: .1, arc: .62, heave: .6, raise: .16, load: 4, up: 1.05 * GUN_METRE, out: 2.1 * GUN_METRE },
     // raised so high that it throws nearer, lowered and it throws farther
-    mortar: { speed: 47, low: .84, high: 1.4, arc: .8, heave: .9, raise: .6, load: 3.4, up: 1.1 * GUN_METRE, out: .5 * GUN_METRE },
+    mortar: { speed: 54, low: .8, high: 1.44, arc: .8, heave: .9, raise: .6, load: 3.4, up: 1.1 * GUN_METRE, out: .5 * GUN_METRE },
 };
 
 export interface Gun {
@@ -92,8 +92,20 @@ function outlook(field: BattleDeployment, x: number, z: number, open?: (x: numbe
     return seen / all;
 }
 
-/** Where the guns stand: one on either flank of the line, where nobody masks them, and two behind it. `open` tells whether something is built there. */
-export function siteGuns(config: BattleConfig, field: BattleDeployment | undefined, open?: (x: number, z: number) => boolean): Gun[] {
+/** How far a shot gets from here before it touches the ground. */
+function carry(field: BattleDeployment, piece: Piece, x: number, z: number, way: number, lift: number) {
+    const { speed, reach, up, out } = PIECES[piece], v = reach ? speed + (reach - speed) * lift : speed, raised = reach ? .82 : lift, flat = Math.cos(raised) * v, step = 1 / 30;
+    let y = ground(field, x, z) + up, vy = Math.sin(raised) * v, far = out;
+    for (let i = 0; i < 260 && far < 130; i++) {
+        vy -= GRAVITY * step; y += vy * step; far += flat * step;
+        if (y <= ground(field, x + Math.sin(way) * far, z + Math.cos(way) * far)) break;
+    }
+    return far;
+}
+
+/** Where the guns stand: one on either flank of the line, where nobody masks them, and two behind it. `open` tells whether something is built there,
+    `bare` whether the ground is free of anything a barrel could not look over. */
+export function siteGuns(config: BattleConfig, field: BattleDeployment | undefined, open?: (x: number, z: number) => boolean, bare?: (x: number, z: number) => boolean): Gun[] {
     const piece = pieceOf(config);
     if (!piece || !field) return [];
     const { at: [px, pz], width = 70 } = field.player, heading = formationHeading(field, 'player'), sin = Math.sin(heading), cos = Math.cos(heading);
@@ -106,7 +118,7 @@ export function siteGuns(config: BattleConfig, field: BattleDeployment | undefin
     const big = piece === 'trebuchet', out: Gun[] = [];
     for (const side of [1, -1]) {
         let best: [number, number] | null = null, most = -Infinity;
-        for (let off = width / 2 + (big ? 10 : 7); off < width / 2 + 34; off += 4.5) for (const rear of [-6, 0, 7, 15]) {
+        for (let off = width / 2 + (big ? 10 : 7); off < width / 2 + 34; off += 4.5) for (const rear of field.player.hold ? [-6, 0, 7, 15] : [-22, -14, -6, 0, 7, 15]) {
             const x = px + side * off * cos - rear * sin, z = pz - side * off * sin - rear * cos;
             if (Math.abs(x) > 90 || Math.abs(z) > 92) continue;
             // on level ground with room around it
@@ -115,7 +127,15 @@ export function siteGuns(config: BattleConfig, field: BattleDeployment | undefin
             for (let k = 0; k < 8; k++) level = Math.max(level, Math.abs(ground(field, x + Math.sin(k * .785) * room, z + Math.cos(k * .785) * room) - y));
             if (level > 1.3 || field.objective.terrain === 'beach' && config.id === 'omaha' && z > 60) continue;
             if (open && Array.from({ length: 13 }, (_, k) => k ? open(x + Math.sin(k * .52) * room, z + Math.cos(k * .52) * room) : open(x, z)).some(free => !free)) continue;
-            const worth = outlook(field, x, z, open) * 3 + Math.min(4, y) * .16 - (off - width / 2) * .022 - Math.abs(rear) * .02 - level * .2;
+            // nothing in the crew's way, nothing just before the muzzle, and no rise of the ground that swallows the shot
+            const way = Math.atan2(field.enemy.at[0] - x, field.enemy.at[1] - z), fx = Math.sin(way), fz = Math.cos(way), gap = Math.hypot(field.enemy.at[0] - x, field.enemy.at[1] - z);
+            let cramped = 0, buried = 0;
+            for (let along = -4; along < 20; along += 1.2) for (const across of [-.24, -.12, 0, .12, .24]) {
+                const wide = across * Math.max(10, along), u = x + fx * along + fz * wide, v = z + fz * along - fx * wide;
+                if (bare && !bare(u, v)) cramped++;
+            }
+            for (const turn of [-.2, 0, .2]) for (const f of [.45, .7, .95]) if (carry(field, piece, x, z, way + turn, PIECES[piece].low + (PIECES[piece].high - PIECES[piece].low) * (piece === 'mortar' ? 1 - f : f)) < gap - 16) buried++;
+            const worth = -Math.min(2.6, cramped * .22) - buried * .5 + outlook(field, x, z, open) * 3 + Math.min(4, y) * .16 - (off - width / 2) * .022 - Math.abs(rear) * (rear < 0 ? .035 : .02) - level * .2;
             if (worth > most) { most = worth; best = [x, z]; }
         }
         if (best) out.push(gun(best[0], best[1], side));
