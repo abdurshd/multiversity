@@ -20,29 +20,32 @@ const hot = (hex: string, k: number) => c(hex).multiplyScalar(k);
 const FLASH = hot('#ffb45c', 2.1), CORE = hot('#fff0cf', 2.8), EMBER = hot('#ff7a26', 2.4), SPARK = hot('#ffdf9a', 2);
 const SNOW = new Set(['chosin', 'philadelphia-raid']);
 const STREET = new Set(['odeon', 'sa', 'bendler', 'bastille', 'convoy', 'coup']);
-const SAND = new Set(['alamein', 'cuba', 'gates-of-europe', 'omaha']);
+const SAND = new Set(['alamein', 'gates-of-europe', 'omaha']);
 
 const gaze = new THREE.Vector3();
 
 // ─── Craters ───────────────────────────────────────────────────────────────
 const HOLES = 72;
-const hole = new THREE.Object3D(), tone = new THREE.Color(), slope = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+const hole = new THREE.Object3D(), tone = new THREE.Color(), slope = new THREE.Vector3(), twist = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0);
 
-/** The hole a shell leaves: a lip of thrown-up earth round a dark bowl, one unit across. */
+/** The hole a shell leaves, one unit across: a ragged lip of thrown-up earth round a dark bowl, and thrown earth that thins out into the grass. */
 function crater() {
-    const rings: [number, number, number][] = [[0, .012, .16], [.34, .02, .2], [.56, .075, .5], [.7, .17, 1.05], [.82, .13, .95], [1, .02, .85], [1.16, -.05, .8]];
-    const at: number[] = [], paint: number[] = [], index: number[] = [], around = 18;
-    rings.forEach(([r, y, k], ring) => {
+    // from the middle out: how far, how high, how light, how solid
+    const rings: [number, number, number, number][] = [[0, .012, .13, 1], [.24, .014, .14, 1], [.42, .028, .2, 1], [.55, .07, .34, 1], [.66, .13, .62, 1], [.76, .185, .98, 1], [.87, .15, 1.04, 1], [1, .085, .92, 1], [1.17, .045, .84, .92], [1.42, .022, .78, .5], [1.8, .008, .74, 0]];
+    const at: number[] = [], paint: number[] = [], index: number[] = [], around = 36;
+    rings.forEach(([r, y, k, solid], ring) => {
         for (let i = 0; i < around; i++) {
-            const a = i / around * Math.PI * 2, wobble = ring > 1 ? 1 + Math.sin(a * 3 + ring) * .07 + Math.sin(a * 7 + 2) * .05 : 1;
-            at.push(Math.sin(a) * r * wobble, y * (ring > 2 && ring < 5 ? .7 + .5 * Math.abs(Math.sin(a * 2.5 + 1)) : 1), Math.cos(a) * r * wobble);
-            paint.push(k, k, k);
+            const a = i / around * Math.PI * 2, ragged = Math.sin(a * 2 + .7) * .1 + Math.sin(a * 5 + 1.9) * .06 + Math.sin(a * 11 + ring) * .035;
+            const out = r * (1 + ragged * Math.min(1, r * 1.2)), lump = ring < 3 ? 1 : .62 + .4 * Math.abs(Math.sin(a * 1.5 + .6)) + .2 * Math.sin(a * 7 + ring * 1.7) + .16 * Math.sin(a * 13 + ring * 2.9);
+            const shade = k * (1 + .13 * Math.sin(a * 9 + ring * 2.3)), streak = solid === 1 || !solid ? solid : solid * (.62 + .38 * Math.sin(a * 7 + 1) * Math.sin(a * 13));
+            at.push(Math.sin(a) * out, y * lump, Math.cos(a) * out);
+            paint.push(shade, shade, shade, streak);
             if (ring) { const n = (ring - 1) * around, m = ring * around, j = (i + 1) % around; index.push(n + i, m + i, m + j, n + i, m + j, n + j); }
         }
     });
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
-    g.setAttribute('color', new THREE.Float32BufferAttribute(paint, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(paint, 4));
     g.setIndex(index);
     g.computeVertexNormals();
     return g;
@@ -60,10 +63,11 @@ function Craters({ sim, elevation, earth, paved }: { sim: BattleState; elevation
         const y = elevation(x, z), step = 1.2;
         slope.set(elevation(x - step, z) - elevation(x + step, z), step * 2, elevation(x, z - step) - elevation(x, z + step)).normalize();
         hole.position.set(x, y + .015, z);
-        hole.quaternion.setFromUnitVectors(UP, slope);
-        hole.scale.set(size, size * (paved ? .5 : 1), size);
+        const n = next.current++ % HOLES, long = .86 + (n * 5 % 7) * .05;
+        // no two lie the same way round
+        hole.quaternion.setFromUnitVectors(UP, slope).multiply(twist.setFromAxisAngle(UP, n * 2.4));
+        hole.scale.set(size * long, size * (paved ? .5 : .85 + (n * 3 % 4) * .12), size * (2 - long));
         hole.updateMatrix();
-        const n = next.current++ % HOLES;
         m.setMatrixAt(n, hole.matrix);
         m.setColorAt(n, tone.copy(earth).multiplyScalar(.85 + (n * 7 % 5) * .06));
         m.count = Math.min(HOLES, next.current);
@@ -82,7 +86,7 @@ function Craters({ sim, elevation, earth, paved }: { sim: BattleState; elevation
     }, [sim]);
     useFrame(() => { for (const im of sim.impacts) if (im.big && !im.dug) { im.dug = true; dig(im.x, im.z, 2.1 + ((im.x * 13.7 + im.z * 7.1) % 1 + 1) % 1 * 1.5); } });
     return <instancedMesh ref={mesh} args={[shape, undefined, HOLES]} count={0} frustumCulled={false} receiveShadow>
-        <meshStandardMaterial vertexColors roughness={1} userData={{ grain: 'ground' }} />
+        <meshStandardMaterial vertexColors transparent roughness={1} userData={{ grain: 'ground' }} />
     </instancedMesh>;
 }
 
@@ -106,6 +110,8 @@ export function Effects({ sim, compact, reduced, elevation }: {
         const id = config.id;
         return SNOW.has(id) ? { dust: c('#e8edf2'), earth: c('#b9bfc4'), clod: c('#8f8a84') }
             : id === 'mars' ? { dust: c('#c98a62'), earth: c('#8f5236'), clod: c('#6b3a26') }
+            // the red earth of the cane fields
+            : id === 'cuba' ? { dust: c('#cfa98a'), earth: c('#7d4b33'), clod: c('#5b3525') }
             : SAND.has(id) ? { dust: c('#dcc496'), earth: c('#a98a5e'), clod: c('#7d6442') }
             : STREET.has(id) ? { dust: c('#c4bcae'), earth: c('#5f574d'), clod: c('#574f46') }
             : { dust: c('#cdb891'), earth: c('#6f5a41'), clod: c('#43352a') };
