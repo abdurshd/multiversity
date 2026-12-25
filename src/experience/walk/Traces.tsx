@@ -13,7 +13,7 @@ const PRINTS = 70;
 const LAST = 75;
 /** Streets in frost, where every breath is seen. */
 const COLD = /senate|winter-march|petrograd|siberia|valley-forge|chosin|reykjavik|tauride/;
-export const isCold = (place: EnvironmentId) => COLD.test(place);
+const isCold = (place: EnvironmentId) => COLD.test(place);
 
 /** The hollow of one shoe: sole and heel, soft at the rim. */
 const sole = () => canvasTexture('footprint', 128, (c, s) => {

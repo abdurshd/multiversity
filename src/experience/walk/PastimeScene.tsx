@@ -173,7 +173,7 @@ function Door({ pastime, place, metre, floor }: { pastime: Pastime; place: Envir
             <Model build={buildArm} {...iron} />
             <group ref={bell} position={[0, .06, .34]}><Model build={buildBell} {...iron} /></group>
         </group>
-        {heard && <Html center position={[0, 1.95, .5]} zIndexRange={[17, 0]} style={{ pointerEvents: 'none' }}><p className="mv-murmur" role="status">{t(`words.${place}.${pastime.id}`)}</p></Html>}
+        {heard && <Html center position={[0, 2.35, .5]} zIndexRange={[17, 0]} style={{ pointerEvents: 'none' }}><p className="mv-murmur" role="status">{t(`words.${place}.${pastime.id}`)}</p></Html>}
     </group>;
 }
 

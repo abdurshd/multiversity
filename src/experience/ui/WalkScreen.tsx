@@ -191,7 +191,7 @@ export function WalkScreen() {
     }, [revealed]);
     useEffect(() => () => useReveal.setState({ shown: false }), []);
 
-    const use = useCallback(() => {
+    const act = useCallback(() => {
         const { near: deed } = useDeeds.getState(), { near, on: busy } = useLeisure.getState();
         if (busy) { leave(); return true; }
         if (deed) { sound.cue('tap'); takeUp(deed); return true; }
@@ -222,7 +222,7 @@ export function WalkScreen() {
             if (current) {
                 if (current.advancesTo) choose(current.effects, undefined, current.advancesTo);
                 else open(null);
-            } else if (use()) event.preventDefault();
+            } else if (act()) event.preventDefault();
         };
         const release = (event: KeyboardEvent) => { if (['e', 'E', 'Enter', ' '].includes(event.key)) stopWork(); };
         window.addEventListener('keydown', onKey);
@@ -231,7 +231,7 @@ export function WalkScreen() {
             window.removeEventListener('keydown', onKey);
             window.removeEventListener('keyup', release);
         };
-    }, [explore, open, use, choose]);
+    }, [explore, open, act, choose]);
 
     if (!explore) return null;
     const goal = explore.hotspots.find(item => item.advancesTo);
