@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Wood, type Planted } from '../../look/Wood';
 import { useWater } from '../../look/Sea';
+import { Flying } from '../../look/Flying';
 import { RIME } from '../../look/foliage';
 import { simRef } from '../../battle/BattleView';
 import type { Vec3 } from '../../types';
@@ -122,23 +123,7 @@ function flagMap(side: Colors) {
 }
 
 function Flag({ side, at, width, height }: { side: Colors; at: Vec3; width: number; height: number }) {
-    const ref = useRef<THREE.Mesh<THREE.PlaneGeometry>>(null);
-    useFrame(({ clock }) => {
-        if (!ref.current) return;
-        const position = ref.current.geometry.attributes.position;
-        for (let i = 0; i < position.count; i++) {
-            const x = position.getX(i);
-            const spread = x / width + 0.5;
-            position.setZ(i, Math.sin(clock.elapsedTime * 4 - spread * 7 + at[0]) * spread * width * 0.12);
-        }
-        position.needsUpdate = true;
-    });
-    return (
-        <mesh ref={ref} position={[at[0] + width * 0.5, at[1], at[2]]}>
-            <planeGeometry args={[width, height, 10, 2]} />
-            <meshStandardMaterial map={flagMap(side)} side={THREE.DoubleSide} roughness={0.91} />
-        </mesh>
-    );
+    return <group position={at}><Flying map={flagMap(side)} long={width} tall={height} seed={at[1] * .37 + width} /></group>;
 }
 
 export function Standard({ side, at, height = 7 }: { side: Colors; at: Vec3; height?: number }) {
@@ -150,40 +135,6 @@ export function Standard({ side, at, height = 7 }: { side: Colors; at: Vec3; hei
             ]} />
             <Flag side={side} at={[0.05, height * 0.83, 0]} width={height * 0.59} height={height * 0.34} />
         </group>
-    );
-}
-
-export function Snowfall({ center = 0, count = 280 }: { center?: number; count?: number }) {
-    const ref = useRef<THREE.Points>(null);
-    const { initial, positions } = useMemo(() => {
-        const rand = mulberry32(217);
-        const points = new Float32Array(count * 3);
-        for (let i = 0; i < points.length; i += 3) {
-            points[i] = rand() * 145;
-            points[i + 1] = rand() * 27;
-            points[i + 2] = rand() * 125;
-        }
-        return { initial: points, positions: new Float32Array(points) };
-    }, [count]);
-    useFrame(({ clock }) => {
-        const mesh = ref.current;
-        if (!mesh) return;
-        const time = clock.elapsedTime;
-        for (let i = 0; i < positions.length; i += 3) {
-            const speed = 1.5 + (i % 11) * 0.11;
-            positions[i] = (initial[i] + time * speed) % 145 - 72.5;
-            positions[i + 1] = ((initial[i + 1] - time * (0.8 + (i % 7) * 0.13)) % 27 + 27) % 27;
-            positions[i + 2] = center + initial[i + 2] - 62.5 + Math.sin(time * 0.9 + i) * 0.8;
-        }
-        mesh.geometry.attributes.position.needsUpdate = true;
-    });
-    return (
-        <points ref={ref} frustumCulled={false}>
-            <bufferGeometry>
-                <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-            </bufferGeometry>
-            <pointsMaterial map={softSprite()} color="#dce6eb" transparent opacity={0.72} size={0.21} depthWrite={false} />
-        </points>
     );
 }
 

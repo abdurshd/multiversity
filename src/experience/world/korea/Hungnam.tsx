@@ -21,7 +21,7 @@ import { mason } from '../mason';
 import type { Courses } from '../masonry';
 import { Model } from '../Model';
 import { b, InstancedBoxes, Lamps, useStage } from '../modern/kit';
-import { mulberry32, Particles } from '../parts';
+import { mulberry32 } from '../parts';
 import { buildDestroyer, buildFreighter, buildLandingCraft } from '../ships';
 import { groundNoise, softSprite } from '../textures';
 import { buildLorry } from '../ww2/army';
@@ -184,7 +184,6 @@ export function Hungnam() {
         <RampBoat at={[150, .4, 210]} turn={.6} run={16} /><Model build={buildLandingCraft} position={[210, .4, 300]} rotation={[0, 2.4, 0]} scale={4} />
         {sailed && deck && <Burning />}
         {deck && <Explosion at={[-24 * M, 4, -26 * M]} low={[-60 * M, 2, -70 * M]} high={[6 * M, 50 * M, 30 * M]} metre={M * 4} wait={1.6} papers={0} tone="#8d857a" shade="#3f3a35" />}
-        <Particles count={900} area={260} height={70} color="#f2f5f8" size={.5} speed={1.1} snow />
     </group>;
 }
 const ON_PALLET: Spot[] = [{ at: [5.9, QUAY, 3.2], turn: .7, size: 1 }];

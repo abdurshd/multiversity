@@ -13,7 +13,7 @@ import type { House } from '../houseKit';
 import { Houses } from '../Houses';
 import { Model } from '../Model';
 import { Lamps, useStage } from '../modern/kit';
-import { mulberry32, Particles } from '../parts';
+import { mulberry32 } from '../parts';
 import { canvasTexture } from '../textures';
 import {
     buildBarrier, buildBoard, buildCart, buildCellar, buildClinicGlow, buildExchange, buildExchangeGlow, buildFlame, buildHut, buildPole, buildSet, buildTownClinic, buildWires,
@@ -70,7 +70,6 @@ export function BorderTown() {
         <Wood trees={TREES} />
         <Towers spots={CITY} lit={!morning} seed={5} metre={1.6} />
         <Lamps points={STREETLAMPS} height={4.6 * M} lit={!morning} pools={.09} />
-        <Particles count={900} area={130} height={44} color="#f4f8ff" size={.2} speed={1.6} snow />
         <group scale={M}>
             <group position={[-7.5, 0, 3]} rotation-y={Math.PI / 2}>
                 <Model build={buildExchange} roughness={.85} metalness={0} grain="none" /><Many build={buildExchangeGlow} spots={HERE} glow={1.5} shadow={false} />

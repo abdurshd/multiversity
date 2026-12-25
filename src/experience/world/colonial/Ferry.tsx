@@ -14,7 +14,6 @@ import { Model } from '../Model';
 import { Fire, mulberry32 } from '../parts';
 import { softSprite } from '../textures';
 import { FerryHouse } from './FerryHouse';
-import { Snowfall } from './field';
 import { Breath, Spindrift } from './winter';
 
 export const FERRY_METRE = 1.75;
@@ -105,7 +104,7 @@ export function Ferry() {
         <pointLight position={[-7.6, 1.8, 4.2]} color="#ff9b48" intensity={120} distance={40} decay={1.5} /><pointLight position={[5.4, 1.8, 8.6]} color="#ff9b48" intensity={95} distance={36} decay={1.5} />
         <Staff at={[-.4, 0, -5]} power={70} /><Staff at={[3.4, 0, -6.4]} turn={2.6} /><Staff at={[-3, 0, 8.5]} turn={.6} />
         {[[-52, -101], [-30, -102], [-6, -100], [18, -102], [41, -101]].map(([x, z]) => <sprite key={x} position={[x, 1.6, z]} scale={4.6}><spriteMaterial map={softSprite()} color="#ff9d48" transparent opacity={.65} blending={AdditiveBlending} depthWrite={false} fog={false} /></sprite>)}
-        <group scale={1 / FERRY_METRE}><Snowfall center={-6} count={1500} /><Spindrift count={70} /></group>
+        <group scale={1 / FERRY_METRE}><Spindrift count={70} /></group>
         <Breath from={BREATHS} />
     </group>;
 }

@@ -12,7 +12,7 @@ const PRINTS = 70;
 /** Seconds after which a print has gone. */
 const LAST = 75;
 /** Streets in frost, where every breath is seen. */
-const COLD = /senate|winter-march|petrograd|siberia|valley-forge|chosin|reykjavik|tauride/;
+const COLD = /senate|winter-march|petrograd|siberia|valley-forge|chosin|reykjavik|tauride|philadelphia-winter|delaware|trenton|munich|konopiste-1916|konstanz|hungnam|covid-lane|ai-border|bornholmer/;
 const isCold = (place: EnvironmentId) => COLD.test(place);
 
 /** The hollow of one shoe: sole and heel, soft at the rim. */

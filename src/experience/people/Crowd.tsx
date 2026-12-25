@@ -8,6 +8,7 @@ import { softSprite } from '../world/textures';
 import { bakeFigure, isBeast, useFigures, type Bake, type Figure } from './models';
 import type { ClipName } from './clips';
 import { walker, type Mover } from '../walk/walkState';
+import { breeze, wind } from '../look/gust';
 import { useTier, type Tier } from '../look/tier';
 import { packPose, RESTLESS, scatter, secondPose } from './restless';
 import { CLOTH_PLACE, clothFrame, crowdShine } from './skin';
@@ -125,6 +126,7 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
 function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boolean, { neck, cheek, eye, metre }: { neck?: Vector3; cheek?: Color; eye?: Vector3; metre?: number }) {
     shader.uniforms.crowdBones = { value: bake.texture };
     shader.uniforms.crowdClock = clock;
+    Object.assign(shader.uniforms, { wind, breeze });
     shader.uniforms.crowdNeck = { value: neck ?? new Vector3() };
     clothFrame(shader, { eye, metre });
     let vertex = shader.vertexShader.replace('#include <common>', `#include <common>\n${HEAD}\n${lit ? `attribute vec3 crowdTint; varying vec3 vCrowdTint; varying vec4 vCloth;\n${KIN}` : ''}`);

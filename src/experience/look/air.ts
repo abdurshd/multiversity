@@ -1,6 +1,7 @@
 /* The air of a scene, shared by every material: haze that lies low, glows towards the sun and melts into the sky,
    and sun shadows that are sharp where a thing stands and soften with the distance they fall. */
 import { Color, ShaderChunk, ShaderLib, UniformsLib, Vector3, type IUniform } from 'three';
+import { installSoak } from './soak';
 
 /** Plain arrays are handed to each material by reference, so one change here reaches all of them. */
 const sun = new Float32Array(4), glow = new Float32Array(3), away = new Float32Array(4);
@@ -76,6 +77,7 @@ export function installAir() {
     if (at > 0 && end > 0) ShaderChunk.shadowmap_pars_fragment = `${chunk.slice(0, at)}${SOFT}${chunk.slice(at + marker.length, end)}}\n\n\t\t${chunk.slice(end)}`;
     Object.assign(UniformsLib.fog, shared);
     for (const { uniforms } of Object.values(ShaderLib)) if (uniforms.fogColor) Object.assign(uniforms, shared);
+    installSoak();
 }
 
 const from = new Vector3(), tint = new Color();

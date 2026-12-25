@@ -21,7 +21,7 @@ import { TextPlate, useStage } from '../modern/kit';
 import { Puddles } from '../Puddles';
 import { buildDestroyer, buildFreighter } from '../ships';
 import { buildLorry, buildStores } from './army';
-import { Rain } from './atmosphere';
+import { Told } from '../../look/Told';
 import { buildBattleship, buildBench, buildCrane, buildEdgeWall, buildFireDrum, buildGangway, buildHills, buildKitbag, buildListTable, buildShed, buildSmack, buildSuitcase, buildTeaStall, buildToy } from './harbourKit';
 import { Many, type Placed } from './Many';
 
@@ -104,7 +104,7 @@ export function Harbour1940({ north = false, visiting = false }: { north?: boole
         <group position={[0, QUAY, 0]}>
             <Surface at={[0, 0, 26 * M]} size={[160 * M, 64 * M]} kind={north ? 'gravel' : 'setts'} tile={9} />
             {!north && <Houses list={TOWN} metre={M} lit={dark ? .3 : .06} day={dark ? 0 : 1} />}
-            {!visiting && wet && !away && <Rain center={[0, -4, 10]} span={110} />}
+            {!visiting && wet && !away && <Told fall="rain" much={.75} wet={1} pools={.46} way={200} wind={1} />}
             <group scale={M}>
                 <mesh position={[0, -2.1, 26]}><boxGeometry args={[159.6, 4, 63.6]} /><meshStandardMaterial color="#5b5f5c" /></mesh>
                 <group position={[0, 0, EDGE + .9]}><Model build={buildEdgeWall} roughness={.8} metalness={0} grain="none" /></group>
