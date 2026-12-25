@@ -157,6 +157,9 @@ export function loadFigure(model: string) {
     return figure;
 }
 
+/** Fetches a crowd before it is on: a film whose people change with the line has them all from its first picture. */
+export const callAhead = (kinds: readonly string[]) => { for (const kind of new Set(kinds)) loadFigure(`c-${kind}`).catch(() => undefined); };
+
 /** Null until the model has arrived. The scene is drawn without waiting for it. */
 export function useFigure(model: string) {
     const [figure, setFigure] = useState<Figure | null>(() => ready.get(model) ?? null);

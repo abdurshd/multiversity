@@ -1,11 +1,12 @@
 /* Konopiště, Bohemia: the Archduke's rose garden in the July that stayed quiet, and the same garden under snow in December 1916.
    Laid out in metres; the terrace and the castle lie towards -z, the greenhouse to the east, the children's linden to the west. */
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { DoubleSide } from 'three';
 import { Mood } from '../../look/Mood';
 import { Wood, type Planted } from '../../look/Wood';
 import { Crowd, type Member } from '../../people/Crowd';
 import { Notable } from '../../people/Figures';
+import { callAhead } from '../../people/models';
 import type { ClipName } from '../../people/clips';
 import { Building } from '../Building';
 import { buildChair } from '../joinery';
@@ -54,7 +55,7 @@ const GARDENER = p('cap-worker', 11.2, 3.4, 1.2, 'wait', '#7f7a62', 2);
 const SCENES: Record<string, { hour: Hour; people: Member[] }> = {
     walk: { hour: 'day', people: [...CHILDREN, GARDENER, p('staff-1914', 5.2, -11, -1.2, 'think', '#8b98a6', 1), p('officer-1914', 6.4, -10.2, -1.7, 'wait', '#9aa6b2', 4), p('elder-coat', 13.4, -4.6, -1.5, 'sit', '#5b564c', 2), p('headscarf-woman', 9.3, 12.4, 2.4, 'crouch', '#b8a88c', 3)] },
     // the names go to Belgrade in one sealed letter
-    letter: { hour: 'night', people: [p('coat-man', 4.6, 5.4, -2.2, 'wait', '#4a4438', 1), p('officer-1914', -2.6, 6.6, 1.6, 'idle', '#8b98a6', 3)] },
+    letter: { hour: 'night', people: [p('coat-man', -1.1, 10.6, .1, 'wait', '#4a4438', 1), p('officer-1914', -1.7, 8.4, .5, 'idle', '#8b98a6', 3)] },
     leaving: { hour: 'day', people: [p('staff-1914', 1.6, 2.4, .1, 'stroll', '#8b98a6', 1), p('officer-1914', 2.9, 1.4, .1, 'stroll', '#9aa6b2', 2), GARDENER, p('headscarf-woman', -9.3, 12.4, 2.4, 'crouch', '#b8a88c', 3)] },
     august: { hour: 'dusk', people: [p('boy', -1.4, 6.4, 1.2, 'run', '#c9cfd6', 1), p('boy', 1.6, 8.4, -1.9, 'cheer', '#d8d2c2', 3), p('girl', 4.2, 6, -1.4, 'run', '#efe6da', 2), GARDENER, p('blouse-woman', -5.2, 3.2, 1.2, 'look', '#d8cfc0', 1)] },
     // the names go to the newspapers, with a date under them
@@ -113,6 +114,7 @@ const red = buildBush('#a3202c', '#7a121e', 11), pale = buildBush('#f1e6cf', '#e
 
 export function Konopiste({ winter = false, visiting = false }: { winter?: boolean; visiting?: boolean }) {
     const { id, line } = useStage(), moment = momentOf(id, line, winter), { hour, people } = SCENES[moment];
+    useEffect(() => callAhead((FILMS[id] ?? []).flatMap(m => SCENES[m].people.map(who => who.kind))), [id]);
     const night = hour === 'night' || hour === 'blue', snow = winter;
     const trees = useMemo(() => TREES(snow), [snow]);
     const lawn = useMemo(() => groundNoise(snow ? '#e4ebf2' : '#6f8748', [16, 16], 41, 'grass'), [snow]);
@@ -138,7 +140,7 @@ export function Konopiste({ winter = false, visiting = false }: { winter?: boole
             {!snow && <><Model build={buildTeaTable} position={[-14, 0, 6.6]} roughness={.6} metalness={0} grain="none" both /><Many build={chair} items={CHAIRS} /><Model build={buildBarrow} position={[13.3, 0, 5.2]} rotation={[0, 1.2, 0]} roughness={.8} metalness={0} grain="none" both /></>}
             {/* a slatted bench by the greenhouse, and the potting bench */}
             <InstancedBoxes items={BENCHES} shadow clean />
-            {car > 0 && <Model build={buildBlackTourer} position={car === 1 ? [4.9, 0, 7.6] : [14.2, 0, 11.4]} rotation={[0, car === 1 ? .5 : -2.6, 0]} roughness={.42} metalness={.2} />}
+            {car > 0 && <Model build={buildBlackTourer} position={car === 1 ? [.5, 0, 9.6] : [14.2, 0, 11.4]} rotation={[0, car === 1 ? .12 : -2.6, 0]} roughness={.42} metalness={.2} />}
             {snow && <Model build={buildBrazier} position={[-10.2, 0, -8.6]} roughness={.6} metalness={.1} grain="none" />}
             {LAMPS.map(([x, z]) => <group key={`${x}${z}`} position={[x, 0, z]}><mesh position-y={1.25} castShadow><cylinderGeometry args={[.03, .06, 2.5, 8]} /><meshStandardMaterial color="#24282a" roughness={.6} /></mesh><mesh position-y={2.66}><sphereGeometry args={[.15, 14, 10]} /><meshBasicMaterial color={night ? '#ffdf9c' : '#cfd3cc'} toneMapped={!night} /></mesh></group>)}
             {!visiting && <Crowd key={moment} members={people} />}

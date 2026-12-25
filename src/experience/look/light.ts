@@ -86,7 +86,7 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     // ── The Second World War
     'london-1940': { cover: .58, clouds: 'bank', haze: .002, film: 'grey' },
     'harwich-1940': { cover: .86, clouds: 'bank', haze: .0036, film: 'storm' },
-    'scapa-1941': { cover: .7, clouds: 'towers', haze: .0018, film: 'grey' },
+    'scapa-1941': { cover: .7, clouds: 'towers', haze: .0008, film: 'grey' },
     'sudeten-1938': { clouds: 'bank', haze: .002, film: 'grey' },
     'midway-1942': { top: '#2868b4', horizon: '#d8e4e6', cover: .34, clouds: 'towers', key: 1.12, film: 'kodak' },
     'el-alamein': { clouds: 'streaks', high: .3, key: 1.1, film: 'dust' },

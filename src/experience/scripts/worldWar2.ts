@@ -935,7 +935,7 @@ export const worldWar2Script: ExperienceScript = {
             shots: [
                 { path: [pier(-5.4, 2, 9.8), pier(-4.6, 1.9, 9.4)], lookPath: [pier(2.4, 1.2, 4.6)], fov: 46, duration: 8 },
                 { path: [pier(-6, 1.3, 8.4), pier(-6.6, 1.1, 7.8)], lookPath: [pier(-9.8, 0.5, 4.8)], fov: 42, duration: 8 },
-                { path: [pier(-5.6, 1.7, 9.2), pier(-6, 1.7, 8.8)], lookPath: [pier(-8.3, 1.4, 6.4)], fov: 36, duration: 8 },
+                { path: [pier(-9.7, 1.5, 3.3), pier(-9.5, 1.45, 3.6)], lookPath: [pier(-8.3, 1.05, 6.6)], fov: 46, duration: 8 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The names are read out beside a lorry. It takes fifty minutes. Some people answer in English, to show how well they have learned it.', hold: 3.6 },
@@ -949,9 +949,9 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'harwich-1940',
             next: 'fleet-choice',
             shots: [
-                { path: [pier(-4.6, 2, 3.2), pier(-4, 1.9, 2.4)], lookPath: [pier(1.6, 1.6, -5)], fov: 48, duration: 8 },
-                { path: [pier(-1.6, 1.9, 1), pier(-1.2, 1.8, 0.2)], lookPath: [pier(8, 1.6, -30)], fov: 40, duration: 8 },
-                { path: [pier(1.8, 1.6, 5), pier(1.4, 1.5, 4.6)], lookPath: [pier(-1.6, 1.1, 1.9)], fov: 42, duration: 8 },
+                { path: [pier(-2.6, 2, 3.6), pier(-2.2, 1.9, 2.7)], lookPath: [pier(1.4, 1.5, -4)], fov: 48, duration: 8 },
+                { path: [pier(-1.6, 1.9, 1), pier(-1.2, 1.8, 0.2)], lookPath: [pier(4.6, 1.6, -30)], fov: 40, duration: 8 },
+                { path: [pier(-3.7, 1.6, 1.4), pier(-3.4, 1.55, 1.5)], lookPath: [pier(-0.8, 1.2, 2.6)], fov: 42, duration: 8 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Nobody runs. The constable at the gangway studies the tide table. "Mind the step," he says, four hundred and twelve times.', hold: 3.8 },
@@ -988,7 +988,7 @@ export const worldWar2Script: ExperienceScript = {
             shots: [
                 { path: [pier(8.4, 3.2, 3.6), pier(7.2, 3, 2.6)], lookPath: [pier(-4, 2.4, -14)], fov: 46, duration: 8 },
                 { path: [pier(30, 9, -60), pier(24, 8, -74)], lookPath: [pier(-60, 8, -260)], fov: 44, duration: 9 },
-                { path: [pier(-9, 3.2, 7.6), pier(-7.6, 3, 7)], lookPath: [pier(3, 2, -7)], fov: 50, duration: 9 },
+                { path: [pier(-3.2, 3.2, 8.6), pier(-2.2, 3, 7.8)], lookPath: [pier(8, 0.5, -7)], fov: 50, duration: 9 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'At four in the morning one lamp blinks from the flagship: follow me. On the pier the men who stay behind take off their caps, and then somebody starts to cheer.', hold: 3.8 },
@@ -1003,7 +1003,7 @@ export const worldWar2Script: ExperienceScript = {
             next: 'ending',
             shots: [
                 { path: [pier(4.6, 1.9, 8.4), pier(4.2, 1.8, 9)], lookPath: [pier(-0.6, 1.2, 0)], fov: 44, duration: 8 },
-                { path: [pier(-1.6, 1.9, 2.6), pier(-1, 1.8, 2)], lookPath: [pier(1.6, 1.5, -5)], fov: 42, duration: 8 },
+                { path: [pier(4.4, 1.75, -5.7), pier(4, 1.7, -5.5)], lookPath: [pier(-0.6, 1.2, -1.6)], fov: 42, duration: 8 },
                 { path: [pier(7.6, 2.4, -1.6), pier(6.8, 2.2, -2)], lookPath: [pier(2.4, -0.8, -8.6)], fov: 46, duration: 9 },
             ],
             narration: [

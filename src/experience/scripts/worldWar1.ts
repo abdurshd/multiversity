@@ -476,8 +476,8 @@ export const worldWar1Script: ExperienceScript = {
             environment: 'konopiste-1914',
             next: 'old-emperor-dies',
             shots: [
-                { path: [rose(1.1, 1.8, 7.2), rose(1.3, 1.8, 6.4)], lookPath: [rose(3.9, 1.4, 4.4)], fov: 44, duration: 8 },
-                { path: [rose(3.8, 2.6, 7.2), rose(3.2, 2.3, 6.4)], lookPath: [rose(-0.2, 1.5, -4)], fov: 44, duration: 8 },
+                { path: [rose(-2, 1.7, 16.4), rose(-1.8, 1.65, 15.6)], lookPath: [rose(0.1, 1.3, 9.4)], fov: 44, duration: 8 },
+                { path: [rose(0.9, 2.1, 8.2), rose(0.7, 2, 7.4)], lookPath: [rose(0.9, 1.3, -4)], fov: 44, duration: 8 },
                 { path: [rose(-10.8, 2, 4.2), rose(-10, 1.9, 4.6)], lookPath: [rose(-1, 1.3, 4.6)], fov: 46, duration: 8 },
             ],
             narration: [
