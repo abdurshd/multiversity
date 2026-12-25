@@ -21,24 +21,24 @@
   "era": "St Petersburg · 26 December 1825 (14 December O.S.)",
   "beats": {
     "eve": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "It is the evening of 13 December by the old Russian calendar. In a poet’s flat on the Moika river, army officers are planning to stop a tsar.",
           "speaker": "The Chronicle"
         },
-        {
+        "1": {
           "text": "Tomorrow every regiment must swear loyalty to Nicholas. We will march ours to Senate Square, and they will not swear.",
           "speaker": "Kondraty Ryleyev"
         },
-        {
+        "2": {
           "text": "I will take command. But tell me honestly, gentlemen. How many soldiers will really come?",
           "speaker": "Prince Trubetskoy"
         },
-        {
+        "3": {
           "text": "You are a young clerk in this house, and you carry their letters. You are invented. The flat, the plan and the men around this table were real.",
           "speaker": "The Chronicle"
         }
-      ],
+      },
       "place": {
         "title": "A flat on the Moika, St Petersburg",
         "subtitle": "13 December 1825, evening"
@@ -59,50 +59,50 @@
       }
     },
     "oath-scene": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "We kissed the cross for Constantine. He is our tsar. So who is this Nicholas?",
           "speaker": "A sergeant"
         },
-        {
+        "1": {
           "text": "The Moscow Regiment pushes past its own generals and marches out with its flags. The men believe that they are saving their tsar. Nobody has told them about a constitution.",
           "speaker": "The Chronicle"
         }
-      ],
+      },
       "place": {
         "title": "Senate Square",
         "subtitle": "14 December 1825, eleven in the morning"
       }
     },
     "truth-scene": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "My mother belongs to a landowner near Tula. Is it true, what you read to us? She could be free?",
           "speaker": "A sergeant"
         },
-        {
+        "1": {
           "text": "You say that this is what the officers want. The sergeant tells the next man, and he tells the next. By eleven o’clock a whole regiment knows why it is standing in the snow.",
           "speaker": "The Chronicle"
         }
-      ],
+      },
       "place": {
         "title": "Senate Square",
         "subtitle": "14 December 1825, eleven in the morning"
       }
     },
     "intro": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "You carry messages between two lines of soldiers in Senate Square. Nicholas is demanding a new oath of loyalty. The officers facing his troops have brought their regiments here to resist it.",
           "speaker": "St Petersburg, 1825"
         },
-        {
+        "1": {
           "text": "Alexander I is dead. His brother Constantine gave up his claim in secret. By the time Nicholas claimed the throne, soldiers had already sworn loyalty to Constantine."
         },
-        {
+        "2": {
           "text": "The officers will hear one offer before the square erupts. Look around, then take five bargaining seals into the mediation room."
         }
-      ]
+      }
     },
     "square": {
       "prompt": "Walk between the two lines of troops, then enter the hut to open talks.",
@@ -148,40 +148,40 @@
       }
     },
     "charter": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "The courier watches the delegates put their names to the agreement. A guarded corridor stays open while the assembly begins work on the charter.",
           "speaker": "A charter begins"
         }
-      ]
+      }
     },
     "truce": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Orders pass down both lines. The formations turn away from each other and withdraw along the embankment.",
           "speaker": "A winter truce"
         }
-      ]
+      }
     },
     "general": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "The talks are over. The senators swore their oath at seven this morning and went home. Prince Trubetskoy, who was to command, has not come.",
           "speaker": "The Chronicle"
         },
-        {
+        "1": {
           "text": "Then a rider comes out alone between the lines. General Miloradovich has fought in fifty battles and was never wounded. The soldiers know him, and they stand straighter.",
           "speaker": "The Chronicle"
         },
-        {
+        "2": {
           "text": "Which of you was with me at Kulm, at Lützen, at Bautzen? Nobody? Thank God. Then there is not one Russian soldier here!",
           "speaker": "General Miloradovich"
         },
-        {
+        "3": {
           "text": "Some of the men look at the ground. Beside you a retired lieutenant, Pyotr Kakhovsky, reaches inside his coat.",
           "speaker": "The Chronicle"
         }
-      ],
+      },
       "place": {
         "title": "Senate Square",
         "subtitle": "14 December 1825, just after noon"
@@ -202,32 +202,32 @@
       }
     },
     "general-shot": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "One shot. The general’s horse runs back across the snow with an empty saddle.",
           "speaker": "The Chronicle"
         },
-        {
+        "1": {
           "text": "He dies in the night. His last wish is that the serfs on his own land should be set free, and the Tsar agrees to it.",
           "speaker": "The Chronicle"
         },
-        {
+        "2": {
           "text": "Two bishops come on foot with a cross to beg the soldiers to go home. The soldiers send them away.",
           "speaker": "The Chronicle"
         }
-      ]
+      }
     },
     "general-lives": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "The shot flies over the roofs. Pigeons rise from the Senate, and for a moment nobody in the square breathes.",
           "speaker": "The Chronicle"
         },
-        {
+        "1": {
           "text": "Put that away, young man. I am going back to the Tsar. I will tell him that these are soldiers and not bandits. Give me until dark.",
           "speaker": "General Miloradovich"
         }
-      ]
+      }
     },
     "waiting": {
       "prompt": "Three thousand men have stood in the frost for hours. Walk along the lines, then go to the officers.",
@@ -282,99 +282,637 @@
       }
     },
     "guns": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Nicholas gives the order to fire, and takes it back. He gives it again. The gunner does not move.",
           "speaker": "The Chronicle"
         },
-        {
+        "1": {
           "text": "They are our own people, your honour.",
           "speaker": "A gunner"
         },
-        {
+        "2": {
           "text": "An officer takes the burning match from his hand and fires the gun himself. The first shot goes high, into the wall of the Senate. The next ones do not.",
           "speaker": "The Chronicle"
         },
-        {
+        "3": {
           "text": "The men run for the river, and cannonballs break the ice under them. Many of the dead had only come to watch.",
           "speaker": "The Chronicle"
         }
-      ],
+      },
       "place": {
         "title": "Senate Square",
         "subtitle": "14 December 1825, after four o’clock"
       }
     },
     "dark": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "The line opens. Builders, clerks, coachmen and boys from the roofs walk in among the soldiers. Across the square a gunner looks for someone to aim at, and lowers his match.",
           "speaker": "The Chronicle"
         },
-        {
+        "1": {
           "text": "Then it is night. Men from the Tsar’s side cross over in twos and threes to warm their hands at your fires.",
           "speaker": "The Chronicle"
         },
-        {
+        "2": {
           "text": "One question goes round the square in the dark. What do we want in the morning?",
           "speaker": "The Chronicle"
         }
-      ],
+      },
       "place": {
         "title": "Senate Square",
         "subtitle": "14 December 1825, after four o’clock"
       }
     },
     "march-back": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "The drums beat, and the Moscow Regiment marches out of the square with its flags, past the guns that did not fire.",
           "speaker": "The Chronicle"
         },
-        {
+        "1": {
           "text": "So we are going home?",
           "speaker": "The drummer"
         },
-        {
+        "2": {
           "text": "Behind them a few officers stay beside the statue. They unbuckle their swords and wait to be arrested.",
           "speaker": "The Chronicle"
         }
-      ],
+      },
       "place": {
         "title": "Senate Square",
         "subtitle": "14 December 1825, after four o’clock"
       }
     },
     "suppression": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "By dusk the square is empty. The talks broke down before the delegates could secure a withdrawal or agree to a charter.",
           "speaker": "The second oath prevails"
         }
-      ]
+      }
     },
-    "palace": {
-      "narration": [
-        {
+    "dawn": {
+      "narration": {
+        "0": {
+          "text": "At dawn the fires are still burning, and half of the Guards stand round them. The Tsar has sent a messenger. For the first time he is asking, and not ordering.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "There are regiments in the south too. Somebody should tell them what we are standing here for.",
+          "speaker": "A sergeant"
+        }
+      },
+      "place": {
+        "title": "Senate Square",
+        "subtitle": "15 December 1825, at dawn"
+      }
+    },
+    "breaks": {
+      "narration": {
+        "0": {
+          "text": "Long after midnight the cavalry clears the square. Soldiers and builders had stood together for hours, and they had never agreed what to ask for.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "You get away over the ice of the river. One window on the Moika still has a light in it.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Senate Square",
+        "subtitle": "The night of 14 December 1825"
+      }
+    },
+    "kept-word": {
+      "narration": {
+        "0": {
+          "text": "Tonight nobody has won, and nobody has lost. That is good news, and outside the capital not one person knows it.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "In the south Muravyov-Apostol has a regiment. If he hears only rumours, he will start to fight. Ride to him. Tell him what we were promised here.",
+          "speaker": "Kondraty Ryleyev"
+        },
+        "2": {
+          "text": "You have a courier’s pass, and a troika is waiting in the yard. It is more than twelve hundred kilometres to Vasilkov.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "A flat on the Moika, St Petersburg",
+        "subtitle": "14 December 1825, night"
+      }
+    },
+    "last-evening": {
+      "narration": {
+        "0": {
+          "text": "In the night the last of the officers come back to the flat on the Moika. Ryleyev is feeding letters to the fire. He knows that the guards will come before morning.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "In the south Muravyov-Apostol has a regiment, and he knows nothing. Somebody must tell him that the square is lost.",
+          "speaker": "Kondraty Ryleyev"
+        },
+        "2": {
+          "text": "He looks at you. You have a courier’s pass and no famous name. Then he puts one more thing into your hands: a leather case full of papers.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "A flat on the Moika, St Petersburg",
+        "subtitle": "The night of 14 December 1825"
+      }
+    },
+    "papers-choice": {
+      "title": "The leather case",
+      "prompt": "In the case are the draft of a constitution, and poems that no censor has seen. If the guards find it, everybody named in it is lost.",
+      "options": {
+        "hide": {
+          "label": "Leave it with a friend",
+          "description": "A poet who lives nearby was never in the plot. He could hide the case for years."
+        },
+        "burn": {
+          "label": "Burn everything",
+          "description": "No paper, no proof. And nobody will ever read these pages."
+        }
+      }
+    },
+    "prince": {
+      "narration": {
+        "0": {
           "text": "All night, guards bring in prisoners with their hands tied. The Tsar questions many of them himself, by candlelight, under his grandmother’s paintings.",
           "speaker": "The Chronicle"
         },
-        {
+        "1": {
           "text": "Prince Trubetskoy. A colonel of the Guards, with a name like yours. What was in that head when you joined these people?",
           "speaker": "Nicholas I"
         },
-        {
-          "text": "Trubetskoy falls to his knees and asks for his life. He will keep it. Then a guard pushes you forward into the light.",
+        "2": {
+          "text": "Trubetskoy falls to his knees and asks for his life. He will keep it. By then you are already on the road to the south.",
           "speaker": "The Chronicle"
-        },
-        {
-          "text": "You carried their letters, so you know their names. Write them down, and you will sleep in your own bed tonight.",
-          "speaker": "Nicholas I"
         }
-      ],
+      },
       "place": {
         "title": "The Winter Palace",
         "subtitle": "14 December 1825, night"
+      }
+    },
+    "ride-south": {
+      "prompt": "You are the courier. Drive the troika to Vasilkov before the gendarmes get there.",
+      "calls": {
+        "0": {
+          "text": "Do you see that lantern ahead? Gendarmes, with a sealed order to arrest Muravyov-Apostol. We can pass them, sir, if you dare.",
+          "speaker": "The coachman"
+        },
+        "1": {
+          "text": "The river is frozen, but not everywhere. Keep to the fir branches that the ferrymen have put into the ice.",
+          "speaker": "The coachman"
+        },
+        "2": {
+          "text": "Wolves! Do not slow down now. They only take what stands still.",
+          "speaker": "The coachman"
+        },
+        "3": {
+          "text": "Lights! That is Vasilkov. And there are soldiers in the streets.",
+          "speaker": "The coachman"
+        }
+      },
+      "early": {
+        "0": {
+          "text": "You are the first, by one hour. Muravyov-Apostol has time to burn the letters of his friends.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "late": {
+        "0": {
+          "text": "The gendarmes are quicker. Their order has gone from house to house, and three of his friends have been arrested in their beds.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "The winter road to Vasilkov, Ukraine",
+        "subtitle": "December 1825, night"
+      }
+    },
+    "vasilkov": {
+      "narration": {
+        "0": {
+          "text": "On the last day of the year the Chernigov Regiment stands in the market square of Vasilkov. The colonel had arrested Sergei Muravyov-Apostol. His own officers and soldiers set him free.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "What does our holy law tell the Russian people to do? To repent of their long obedience, to rise against tyranny, and to have one king only, in heaven and on earth: Jesus Christ.",
+          "speaker": "Father Daniil"
+        },
+        "2": {
+          "text": "Muravyov-Apostol wrote this sermon himself, in questions and answers, so that a man who cannot read can remember it.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Then he sees you, white with snow. He knows the news before you open your mouth.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Vasilkov, near Kiev",
+        "subtitle": "31 December 1825, noon"
+      }
+    },
+    "vasilkov-square": {
+      "prompt": "Walk round the square. When you are ready, go to Muravyov-Apostol.",
+      "hotspots": {
+        "priest": {
+          "label": "The priest",
+          "title": "Father Daniil",
+          "description": "He is twenty-six, and the paper shakes in his hands. “My wife is standing over there,” he says. “She asked me not to do this. Then she asked me to read it loudly.”"
+        },
+        "ranks": {
+          "label": "An old soldier",
+          "title": "One question",
+          "description": "“It was read well,” the old soldier says. “But who is the tsar, then? There must be one.” Muravyov-Apostol has heard the question all day. In the end he tells the men that it is Constantine."
+        },
+        "ippolit": {
+          "label": "A very young officer",
+          "title": "Ippolit, nineteen years old",
+          "description": "He is Muravyov’s youngest brother. He was only passing through on the way to a new post, and now he will not drive on. “I have changed pistols with Kuzmin,” he tells you. “We win, or we do not come back.”"
+        },
+        "bread": {
+          "label": "The woman with the bread",
+          "title": "Bread from Motovilovka",
+          "description": "“They pay for what they take, I will say that for them,” says the woman. “But my son belongs to a landowner in Motovilovka. This freedom of yours, sir. Does it go as far as Motovilovka?”"
+        },
+        "sergei": {
+          "label": "Go to Muravyov-Apostol",
+          "title": "Sergei Muravyov-Apostol",
+          "description": "He listens to every word about the capital. “A thousand men are looking at me,” he says. “You have seen more than I have. Tell me honestly. What should I do with them?”"
+        }
+      },
+      "deeds": {
+        "sheets": {
+          "verb": "Take the sheets",
+          "reply": "Read it to us once more, sir. Slowly. We will learn it by heart on the road.",
+          "name": "A soldier",
+          "give": "Hand them out"
+        },
+        "loaves": {
+          "verb": "Take the bread",
+          "reply": "We have stood at this gate since four in the morning. God bless you.",
+          "name": "A sentry",
+          "give": "Give them the bread"
+        },
+        "horse": {
+          "verb": "Rub the horse down",
+          "reply": "He ran for you all night. Look, now he is leaning on you.",
+          "name": "The coachman"
+        }
+      },
+      "murmurs": {
+        "soldier": "Nineteen years I have served. Six more, and I could see my village again.",
+        "woman": "Close the shutters, Oksana, and do not stare at them.",
+        "elder": "They have opened the lock-up as well. A happy New Year to us all."
+      }
+    },
+    "south-choice": {
+      "title": "The road out of Vasilkov",
+      "prompt": "Muravyov-Apostol has almost a thousand men, no guns and no plan. Where should the regiment go?",
+      "options": {
+        "kiev": {
+          "label": "Straight to Kiev",
+          "description": "It is one night’s march away. He has friends in the garrison, and there are guns in the arsenal."
+        },
+        "villages": {
+          "label": "From village to village",
+          "description": "Look for the other regiments that swore to join him. Every day on the road is also a day for the Tsar’s generals."
+        },
+        "quarters": {
+          "label": "Back to their quarters",
+          "description": "Send the soldiers home while nobody has been shot. He alone will answer for it."
+        }
+      }
+    },
+    "field": {
+      "narration": {
+        "0": {
+          "text": "For three days the regiment marches through the snow, and nobody joins it. On 3 January two guns stand across the road, with hussars behind them.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Do not shoot, brothers. Those are our own people. Walk on.",
+          "speaker": "Sergei Muravyov-Apostol"
+        },
+        "2": {
+          "text": "They are not his people. The guns fire into the column, and Muravyov-Apostol falls with a wound in his head. His brother Ippolit does not live until evening.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "It is over in less than an hour. Almost nine hundred men are led away through the snow, and you are one of them.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Near Ustymivka, Ukraine",
+        "subtitle": "3 January 1826"
+      }
+    },
+    "kiev-road": {
+      "narration": {
+        "0": {
+          "text": "They march all night. At dawn they see the golden domes of Kiev over the snow, and the gate is shut.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "His friends in the garrison have been arrested, or they have thought better of it. A soldier calls down from the wall: go home, brothers, please go home.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Nobody wants to fire first. By noon there are hussars on the road behind. Muravyov-Apostol gives up his sword, and you are led away with him.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Before Kiev",
+        "subtitle": "1 January 1826, at dawn"
+      }
+    },
+    "quarters": {
+      "narration": {
+        "0": {
+          "text": "The drums beat, and this time they beat for going home. Some of the men kiss the priest’s cross. Some of them embrace Muravyov-Apostol.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "They followed my orders. Write that down first, before you write anything else.",
+          "speaker": "Sergei Muravyov-Apostol"
+        },
+        "2": {
+          "text": "By evening the gendarmes find him beside the last fire. They take the courier too.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "ride-south-kept": {
+      "prompt": "You are the courier. Drive the troika to Vasilkov before the gendarmes get there.",
+      "calls": {
+        "0": {
+          "text": "Do you see that lantern ahead? Gendarmes, with a sealed order to arrest Muravyov-Apostol. We can pass them, sir, if you dare.",
+          "speaker": "The coachman"
+        },
+        "1": {
+          "text": "The river is frozen, but not everywhere. Keep to the fir branches that the ferrymen have put into the ice.",
+          "speaker": "The coachman"
+        },
+        "2": {
+          "text": "Wolves! Do not slow down now. They only take what stands still.",
+          "speaker": "The coachman"
+        },
+        "3": {
+          "text": "Lights! That is Vasilkov. And there are soldiers in the streets.",
+          "speaker": "The coachman"
+        }
+      },
+      "early": {
+        "0": {
+          "text": "You are the first, by one hour. Muravyov-Apostol has time to burn the letters of his friends.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "late": {
+        "0": {
+          "text": "The gendarmes are quicker. Their order has gone from house to house, and three of his friends have been arrested in their beds.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "The winter road to Vasilkov, Ukraine",
+        "subtitle": "December 1825, night"
+      }
+    },
+    "vasilkov-kept": {
+      "narration": {
+        "0": {
+          "text": "On the last day of the year the Chernigov Regiment stands in the market square of Vasilkov. The colonel had arrested Sergei Muravyov-Apostol. His own officers and soldiers set him free.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "What does our holy law tell the Russian people to do? To repent of their long obedience, to rise against tyranny, and to have one king only, in heaven and on earth: Jesus Christ.",
+          "speaker": "Father Daniil"
+        },
+        "2": {
+          "text": "Muravyov-Apostol wrote this sermon himself, in questions and answers, so that a man who cannot read can remember it.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "Then he sees you, white with snow. You bring something that he did not expect. You bring a promise.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Vasilkov, near Kiev",
+        "subtitle": "31 December 1825, noon"
+      }
+    },
+    "vasilkov-square-kept": {
+      "prompt": "Walk round the square. When you are ready, go to Muravyov-Apostol.",
+      "hotspots": {
+        "priest": {
+          "label": "The priest",
+          "title": "Father Daniil",
+          "description": "He is twenty-six, and the paper shakes in his hands. “My wife is standing over there,” he says. “She asked me not to do this. Then she asked me to read it loudly.”"
+        },
+        "ranks": {
+          "label": "An old soldier",
+          "title": "One question",
+          "description": "“It was read well,” the old soldier says. “But who is the tsar, then? There must be one.” Muravyov-Apostol has heard the question all day. In the end he tells the men that it is Constantine."
+        },
+        "ippolit": {
+          "label": "A very young officer",
+          "title": "Ippolit, nineteen years old",
+          "description": "He is Muravyov’s youngest brother. He was only passing through on the way to a new post, and now he will not drive on. “I have changed pistols with Kuzmin,” he tells you. “We win, or we do not come back.”"
+        },
+        "bread": {
+          "label": "The woman with the bread",
+          "title": "Bread from Motovilovka",
+          "description": "“They pay for what they take, I will say that for them,” says the woman. “But my son belongs to a landowner in Motovilovka. This freedom of yours, sir. Does it go as far as Motovilovka?”"
+        },
+        "sergei": {
+          "label": "Go to Muravyov-Apostol",
+          "title": "Sergei Muravyov-Apostol",
+          "description": "He listens to every word about the capital. “A thousand men are looking at me,” he says. “You have seen more than I have. Tell me honestly. What should I do with them?”"
+        }
+      },
+      "deeds": {
+        "sheets": {
+          "verb": "Take the sheets",
+          "reply": "Read it to us once more, sir. Slowly. We will learn it by heart on the road.",
+          "name": "A soldier",
+          "give": "Hand them out"
+        },
+        "loaves": {
+          "verb": "Take the bread",
+          "reply": "We have stood at this gate since four in the morning. God bless you.",
+          "name": "A sentry",
+          "give": "Give them the bread"
+        },
+        "horse": {
+          "verb": "Rub the horse down",
+          "reply": "He ran for you all night. Look, now he is leaning on you.",
+          "name": "The coachman"
+        }
+      },
+      "murmurs": {
+        "soldier": "Nineteen years I have served. Six more, and I could see my village again.",
+        "woman": "Close the shutters, Oksana, and do not stare at them.",
+        "elder": "They have opened the lock-up as well. A happy New Year to us all."
+      }
+    },
+    "south-choice-kept": {
+      "title": "The road out of Vasilkov",
+      "prompt": "Muravyov-Apostol has almost a thousand men, no guns and no plan. Where should the regiment go?",
+      "options": {
+        "kiev": {
+          "label": "Straight to Kiev",
+          "description": "It is one night’s march away. He has friends in the garrison, and there are guns in the arsenal."
+        },
+        "villages": {
+          "label": "From village to village",
+          "description": "Look for the other regiments that swore to join him. Every day on the road is also a day for the Tsar’s generals."
+        },
+        "quarters": {
+          "label": "Back to their quarters",
+          "description": "Send the soldiers home while nobody has been shot. He alone will answer for it."
+        }
+      }
+    },
+    "field-kept": {
+      "narration": {
+        "0": {
+          "text": "For three days the regiment marches through the snow. On 3 January two guns stand across the road, with hussars behind them. Their general has an order from the capital, and it is three weeks old.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Do not shoot, brothers. Those are our own people. Walk on.",
+          "speaker": "Sergei Muravyov-Apostol"
+        },
+        "2": {
+          "text": "You drive the troika out between the lines and hold the paper from the capital over your head. A gunner reads the seal. Then he looks at the men behind you, and he puts out his match.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Near Ustymivka, Ukraine",
+        "subtitle": "3 January 1826"
+      }
+    },
+    "kiev-road-kept": {
+      "narration": {
+        "0": {
+          "text": "They march all night. At dawn they see the golden domes of Kiev over the snow. The men on the wall have heard about St Petersburg as well.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Nobody gives an order. Somebody inside simply lifts the bar of the gate. By noon two more regiments are warming their hands at the same fires.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Before Kiev",
+        "subtitle": "1 January 1826, at dawn"
+      }
+    },
+    "quarters-kept": {
+      "narration": {
+        "0": {
+          "text": "The drums beat, and this time they beat for going home. Some of the men kiss the priest’s cross. Some of them embrace Muravyov-Apostol.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "So we have a promise. That is more than my grandfather ever had from them. Let us see what it is worth.",
+          "speaker": "Sergei Muravyov-Apostol"
+        }
+      }
+    },
+    "promise": {
+      "narration": {
+        "0": {
+          "text": "When you are back in the capital, the Tsar sends for you. His generals stand round him, and they all say the same thing: a promise given under guns is no promise.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "I gave my word to save blood. Now tell me, courier. What did you see in the south?",
+          "speaker": "Nicholas I"
+        },
+        "2": {
+          "text": "You tell him about Vasilkov, the sermon and the woman with the bread. He listens to the end. Then he turns a sheet of paper towards you.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "The Winter Palace",
+        "subtitle": "January 1826, night"
+      }
+    },
+    "promise-choice": {
+      "title": "The Tsar’s word",
+      "prompt": "The promise is written on one sheet of paper, and only the men in this room have read it. What do you ask of him?",
+      "options": {
+        "aloud": {
+          "label": "Have it read in every church",
+          "description": "When the whole country has heard it, nobody can take it back."
+        },
+        "trust": {
+          "label": "Leave it in his hands",
+          "description": "Nobody is pointing a gun at him now. Perhaps a man keeps his word better when he is not forced."
+        }
+      }
+    },
+    "aloud": {
+      "narration": {
+        "0": {
+          "text": "On a Sunday in February the priests read the paper aloud, from the Baltic Sea to the Don. In Vasilkov it is read by Father Daniil.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The woman with the bread asks him to read it once more, and he does. Then she drives home to Motovilovka to tell her son.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Vasilkov, near Kiev",
+        "subtitle": "A Sunday in February 1826"
+      }
+    },
+    "drawer": {
+      "narration": {
+        "0": {
+          "text": "He folds the sheet, puts it into a drawer and turns the key himself.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Some nights he takes it out and reads it. His ministers advise him to burn it. He does not burn it, and he does not publish it.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "january": {
+      "narration": {
+        "0": {
+          "text": "Three weeks later you stand in the Winter Palace yourself. The man in chains beside the desk is Sergei Muravyov-Apostol, and he is so tired that they have to bring him a chair.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "He tells the Tsar to his face what is wrong with the country, and he asks for nothing. Then a guard pushes you forward into the light.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "You carried their letters, so you know their names. Write them down, and you will sleep in your own bed tonight.",
+          "speaker": "Nicholas I"
+        }
+      },
+      "place": {
+        "title": "The Winter Palace",
+        "subtitle": "January 1826, night"
       }
     },
     "sheet-choice": {
@@ -396,51 +934,161 @@
       }
     },
     "cell": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "The judges never saw most of the prisoners. The sentence was read to them when it was already decided. This morning five cells are empty.",
           "speaker": "The Chronicle"
         },
-        {
+        "1": {
           "text": "Kondraty Ryleyev. Pavel Pestel. Sergei Muravyov-Apostol. Mikhail Bestuzhev-Ryumin. Pyotr Kakhovsky.",
           "speaker": "The Chronicle"
         },
-        {
+        "2": {
           "text": "Ryleyev left a letter to his wife. He asks her not to be bitter, and to look after their little girl.",
           "speaker": "The Chronicle"
         },
-        {
+        "3": {
           "text": "About a hundred others are sent to Siberia. The road is some six thousand kilometres long.",
           "speaker": "The Chronicle"
         }
-      ],
+      },
       "place": {
         "title": "The Peter and Paul Fortress",
         "subtitle": "13 July 1826, before sunrise"
       }
     },
-    "road": {
-      "narration": [
-        {
+    "irkutsk": {
+      "narration": {
+        "0": {
           "text": "Ekaterina Trubetskaya left the day after her husband. In Irkutsk the governor held her up for months. Then he gave her a paper to sign: no title, no money, no way back.",
           "speaker": "The Chronicle"
         },
-        {
+        "1": {
+          "text": "You are free again, and you have come with her as her secretary. Every morning the two of you sit down in this waiting room, and every morning the governor is ill.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Beyond Lake Baikal you will only be a convict’s wife, Princess. Children who are born to you there will belong to the state, as serfs.",
+          "speaker": "Governor Zeidler"
+        }
+      },
+      "place": {
+        "title": "The governor’s house, Irkutsk",
+        "subtitle": "January 1827"
+      }
+    },
+    "irkutsk-room": {
+      "prompt": "Look round the governor’s house. Then go in with the princess.",
+      "hotspots": {
+        "map": {
+          "label": "The map",
+          "title": "The way to the mines",
+          "description": "It is six thousand kilometres from St Petersburg to Irkutsk. The mine where Prince Trubetskoy works in chains lies beyond the lake and the mountains, more than a thousand kilometres farther on."
+        },
+        "terms": {
+          "label": "The paper",
+          "title": "What she must sign",
+          "description": "It is lying ready on the table. She gives up her title, her income and the right to come home. Her money and her silver will be counted, and she may keep very little of it."
+        },
+        "driver": {
+          "label": "A sledge driver",
+          "title": "The road over the lake",
+          "description": "“I cross Baikal every winter,” the driver says. “The ice sings at night, and that frightens the horses more than the wolves do. But a lady can cross it, if she wants to. This one wants to.”"
+        },
+        "princess": {
+          "label": "Ekaterina Trubetskaya",
+          "title": "Ekaterina Trubetskaya",
+          "description": "“In my father’s house the stairs were made of marble,” she says. “All my life I went down them to places that other people had chosen. This is the first road that I have chosen myself.”"
+        },
+        "door": {
+          "label": "The governor’s door",
+          "title": "The door opens",
+          "description": "The governor is not ill at all. He looks like a man who has slept badly, and he does not ask her to sit down."
+        }
+      },
+      "deeds": {
+        "tea": {
+          "verb": "Take the tea",
+          "reply": "Thank you. My hands had forgotten what warm is.",
+          "name": "Ekaterina Trubetskaya",
+          "give": "Give it to her"
+        },
+        "logs": {
+          "verb": "Put wood in the stove",
+          "reply": "The governor counts the logs, you know. Put in another one.",
+          "name": "A clerk"
+        },
+        "purse": {
+          "verb": "Sew money into her coat",
+          "reply": "Small stitches, please. The customs men have sharp eyes.",
+          "name": "Ekaterina Trubetskaya"
+        }
+      }
+    },
+    "irkutsk-choice": {
+      "title": "The last threat",
+      "prompt": "The governor says that he can send her on in one way only: on foot, in a column of convicts, under guard. What do you advise her?",
+      "options": {
+        "on-foot": {
+          "label": "Say yes",
+          "description": "She will walk with the convicts. The governor has no answer ready for that."
+        },
+        "petition": {
+          "label": "Write to the capital",
+          "description": "Ask St Petersburg for a proper permit. A letter needs two months to get there, and the answer needs two months to come back."
+        }
+      }
+    },
+    "signs": {
+      "narration": {
+        "0": {
           "text": "Give me the paper. I will sign it. Only let me go to him.",
           "speaker": "Ekaterina Trubetskaya"
         },
-        {
-          "text": "Maria Volkonskaya had to leave her baby son behind. When she found her husband at the mines, she knelt and kissed his chains before she kissed him.",
-          "speaker": "The Chronicle"
-        },
-        {
-          "text": "You are free again now. You have driven here with a sledge full of books and warm clothes, and the wives come out to meet you.",
+        "1": {
+          "text": "The governor has tears in his eyes. He has done what he was ordered to do, he says, and he cannot do it any longer. The horses will be ready in three days.",
           "speaker": "The Chronicle"
         }
-      ],
+      }
+    },
+    "thaw": {
+      "narration": {
+        "0": {
+          "text": "The answer comes in May, and it is no. By then the ice on Baikal has melted, and a younger woman has overtaken her: Maria Volkonskaya, who signed the paper and did not wait.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Give me the paper. I will sign it. Only let me go to him.",
+          "speaker": "Ekaterina Trubetskaya"
+        }
+      }
+    },
+    "road": {
+      "narration": {
+        "0": {
+          "text": "A year later you come east again, with a sledge full of books and warm clothes. The wives live in log houses outside the prison fence, and they run out to meet you.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Ekaterina Trubetskaya is thinner now, and she laughs when she sees you. She has learned to bake bread, she says. Some of it can be eaten.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Maria Volkonskaya had to leave her baby son behind. When she found her husband at the mines, she knelt and kissed his chains before she kissed him.",
+          "speaker": "The Chronicle"
+        }
+      },
       "place": {
         "title": "Chita, eastern Siberia",
         "subtitle": "Winter, 1828"
+      }
+    },
+    "purse": {
+      "narration": {
+        "0": {
+          "text": "The money that you sewed into her coat has bought an axe, a stove and a cow. The prisoners own them together, and they call it their little republic.",
+          "speaker": "The Chronicle"
+        }
       }
     },
     "letters-choice": {
@@ -462,171 +1110,311 @@
       }
     },
     "post": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "The letters cross Russia under the straw of your sledge. In Moscow a mother reads hers standing in the doorway, with her coat still on.",
           "speaker": "The Chronicle"
         },
-        {
+        "1": {
           "text": "Another traveller goes the other way with a poem for the men in the mines. Pushkin has written it. Your sad work, he tells them, will not be lost.",
           "speaker": "The Chronicle"
         }
-      ]
+      }
     },
     "lesson": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Your first class has six pupils and one slate. By spring there are twenty, and some of them bring their fathers.",
           "speaker": "The Chronicle"
         },
-        {
+        "1": {
           "text": "The prisoners teach what they know. They mend clocks, plant gardens and draw maps of the rivers. The village stops calling them criminals.",
           "speaker": "The Chronicle"
         }
-      ]
+      }
+    },
+    "homeward": {
+      "narration": {
+        "0": {
+          "text": "In St Petersburg your way to work goes across Senate Square. The holes in the wall have been plastered over, and nobody looks at them.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Senate Square"
+      }
     }
   },
   "endings": {
     "charter": {
       "title": "A charter begins",
       "subtitle": "Civic delegates gain a seat and a mandate to act.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "The assembly can now draft a charter and a law ending serfdom. It still has to settle land rights and persuade the provinces to enforce the new laws."
+        },
+        "1": {
+          "text": "The paper had been read out in every church. When ministers tried to forget it, old women quoted it to them."
+        },
+        "2": {
+          "text": "The promise stayed in a drawer of the Winter Palace. The page about the serfs was found there many years later."
+        },
+        "3": {
+          "text": "Kiev had opened its gate to the regiment. After that nobody in the capital could decide things without the south."
+        },
+        "4": {
+          "text": "At Ustymivka two guns did not fire. People there still show visitors the place."
+        },
+        "5": {
+          "text": "In Vasilkov nobody was shot that winter. The sermon was copied by hand, and it travelled from village to village."
         }
-      ]
+      }
     },
     "truce": {
       "title": "A winter truce",
       "subtitle": "The regiments withdraw. Reform waits.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "The supervised withdrawal holds. The accord leaves the wider reform package unresolved, so the delegates will have to return to those questions later."
+        },
+        "1": {
+          "text": "The paper had been read out in every church. When ministers tried to forget it, old women quoted it to them."
+        },
+        "2": {
+          "text": "The promise stayed in a drawer of the Winter Palace. The page about the serfs was found there many years later."
+        },
+        "3": {
+          "text": "Kiev had opened its gate to the regiment. After that nobody in the capital could decide things without the south."
+        },
+        "4": {
+          "text": "At Ustymivka two guns did not fire. People there still show visitors the place."
+        },
+        "5": {
+          "text": "In Vasilkov nobody was shot that winter. The sermon was copied by hand, and it travelled from village to village."
         }
-      ]
+      }
     },
     "mercy": {
       "title": "The general’s word",
       "subtitle": "No gun is fired, and no soldier is punished.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "Miloradovich brings the Tsar’s promise back to the square, and this time it is kept. The soldiers go unpunished. Their officers are sent into exile, and nobody is hanged."
         },
-        {
+        "1": {
+          "text": "The paper had been read out in every church. When ministers tried to forget it, old women quoted it to them."
+        },
+        "2": {
+          "text": "The promise stayed in a drawer of the Winter Palace. The page about the serfs was found there many years later."
+        },
+        "3": {
+          "text": "Kiev had opened its gate to the regiment. After that nobody in the capital could decide things without the south."
+        },
+        "4": {
+          "text": "At Ustymivka two guns did not fire. People there still show visitors the place."
+        },
+        "5": {
+          "text": "In Vasilkov nobody was shot that winter. The sermon was copied by hand, and it travelled from village to village."
+        },
+        "6": {
           "text": "This did not happen. The general died that night, and serfdom had thirty-five more years to run. Here a living hero can ask the Tsar about it every morning."
         }
-      ]
+      }
     },
     "swords": {
       "title": "Swords in the snow",
       "subtitle": "No shot is fired. No promise is given.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "The regiment reaches its barracks alive. In the night the doors are locked, and in spring many of the men are sent to fight in the Caucasus."
         },
-        {
+        "1": {
           "text": "The officers answer for everything, and five of them are hanged in July, as in our history. But the people who came only to watch go home for supper."
         },
-        {
+        "2": {
+          "text": "Hundreds of soldiers of the Chernigov Regiment were sent to the war in the Caucasus. Few of them came back."
+        },
+        "3": {
+          "text": "Hundreds of soldiers of the Chernigov Regiment were sent to the war in the Caucasus. Few of them came back."
+        },
+        "4": {
+          "text": "The soldiers of Vasilkov slept in their own beds that winter. Muravyov-Apostol had said that the orders were his alone."
+        },
+        "5": {
+          "text": "A friend kept the leather case for thirty years. When the exiles came home, he gave it back."
+        },
+        "6": {
+          "text": "Nobody ever saw the pages that you burned. In prison their author wrote the constitution down again from memory."
+        },
+        "7": {
           "text": "Serfdom ended in 1861, thirty-five years after the men stood in the square."
         }
-      ]
+      }
     },
     "morning": {
       "title": "The morning after",
       "subtitle": "The square holds, and the soldiers know what they want.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "By morning half of the Guards are standing at the same fires. When the Tsar’s messenger asks what they want, a sergeant answers him: no more serfs, and fifteen years in the army in place of twenty-five."
         },
-        {
+        "1": {
+          "text": "The paper had been read out in every church. When ministers tried to forget it, old women quoted it to them."
+        },
+        "2": {
+          "text": "The promise stayed in a drawer of the Winter Palace. The page about the serfs was found there many years later."
+        },
+        "3": {
+          "text": "Kiev had opened its gate to the regiment. After that nobody in the capital could decide things without the south."
+        },
+        "4": {
+          "text": "At Ustymivka two guns did not fire. People there still show visitors the place."
+        },
+        "5": {
+          "text": "In Vasilkov nobody was shot that winter. The sermon was copied by hand, and it travelled from village to village."
+        },
+        "6": {
           "text": "Nicholas leaves the city to find an army that will fight. An assembly frees the serfs on paper in March. By summer the landowners have taken up arms, and the hard part begins."
         }
-      ]
+      }
     },
     "long-night": {
       "title": "A night without orders",
       "subtitle": "The people came. Nobody knew what to ask for.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "The soldiers were told that they stood here for Constantine. The builders came for bread and freedom. By midnight they are arguing, and by two o’clock the fires are burning low."
         },
-        {
+        "1": {
           "text": "Before dawn the cavalry clears the streets. The guns were never used, and people died all the same."
         },
-        {
+        "2": {
+          "text": "Hundreds of soldiers of the Chernigov Regiment were sent to the war in the Caucasus. Few of them came back."
+        },
+        "3": {
+          "text": "Hundreds of soldiers of the Chernigov Regiment were sent to the war in the Caucasus. Few of them came back."
+        },
+        "4": {
+          "text": "The soldiers of Vasilkov slept in their own beds that winter. Muravyov-Apostol had said that the orders were his alone."
+        },
+        "5": {
+          "text": "A friend kept the leather case for thirty years. When the exiles came home, he gave it back."
+        },
+        "6": {
+          "text": "Nobody ever saw the pages that you burned. In prison their author wrote the constitution down again from memory."
+        },
+        "7": {
           "text": "Serfdom ended in 1861, thirty-five years after the men stood in the square."
         }
-      ]
+      }
     },
     "letters": {
       "title": "The letters came through",
       "subtitle": "The exiles were sent away, but they were not forgotten.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "You wrote down eleven names for the Tsar. He knew ten of them already. You remember the eleventh."
         },
-        {
+        "1": {
           "text": "You gave the Tsar an empty page and spent the winter in a cell. Nobody was arrested because of you."
         },
-        {
+        "2": {
           "text": "You wrote down why they did it. The Tsar had many such answers copied into one book. He kept it to read, and he kept the serfs too."
         },
-        {
+        "3": {
           "text": "The wives wrote for almost thirty years. Maria Volkonskaya came home. Ekaterina Trubetskaya did not. She died in Irkutsk in 1854, two years before the pardon."
         },
-        {
+        "4": {
+          "text": "Hundreds of soldiers of the Chernigov Regiment were sent to the war in the Caucasus. Few of them came back."
+        },
+        "5": {
+          "text": "Hundreds of soldiers of the Chernigov Regiment were sent to the war in the Caucasus. Few of them came back."
+        },
+        "6": {
+          "text": "The soldiers of Vasilkov slept in their own beds that winter. Muravyov-Apostol had said that the orders were his alone."
+        },
+        "7": {
+          "text": "A friend kept the leather case for thirty years. When the exiles came home, he gave it back."
+        },
+        "8": {
+          "text": "Nobody ever saw the pages that you burned. In prison their author wrote the constitution down again from memory."
+        },
+        "9": {
           "text": "Serfdom ended in 1861, thirty-five years after the men stood in the square."
         }
-      ]
+      }
     },
     "school": {
       "title": "A school in Siberia",
       "subtitle": "The revolt failed. The lessons went on.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "You wrote down eleven names for the Tsar. He knew ten of them already. You remember the eleventh."
         },
-        {
+        "1": {
           "text": "You gave the Tsar an empty page and spent the winter in a cell. Nobody was arrested because of you."
         },
-        {
+        "2": {
           "text": "You wrote down why they did it. The Tsar had many such answers copied into one book. He kept it to read, and he kept the serfs too."
         },
-        {
+        "3": {
           "text": "You stay. One of your pupils grows up and writes a petition to the governor. He signs it with his own name, and that is new in this village."
         },
-        {
-          "text": "In 1856, after thirty years, a new tsar let the last of the exiles come home."
+        "4": {
+          "text": "Hundreds of soldiers of the Chernigov Regiment were sent to the war in the Caucasus. Few of them came back."
         },
-        {
+        "5": {
+          "text": "Hundreds of soldiers of the Chernigov Regiment were sent to the war in the Caucasus. Few of them came back."
+        },
+        "6": {
+          "text": "The soldiers of Vasilkov slept in their own beds that winter. Muravyov-Apostol had said that the orders were his alone."
+        },
+        "7": {
+          "text": "A friend kept the leather case for thirty years. When the exiles came home, he gave it back."
+        },
+        "8": {
+          "text": "Nobody ever saw the pages that you burned. In prison their author wrote the constitution down again from memory."
+        },
+        "9": {
           "text": "Serfdom ended in 1861, thirty-five years after the men stood in the square."
         }
-      ]
+      }
     },
     "suppression": {
       "title": "The second oath prevails",
       "subtitle": "Nicholas keeps the throne.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "Nicholas suppressed the uprising on 26 December 1825. Arrests, trials, executions and exile to Siberia followed."
         },
-        {
+        "1": {
           "text": "You wrote down eleven names for the Tsar. He knew ten of them already. You remember the eleventh."
         },
-        {
+        "2": {
           "text": "You gave the Tsar an empty page and spent the winter in a cell. Nobody was arrested because of you."
         },
-        {
+        "3": {
           "text": "You wrote down why they did it. The Tsar had many such answers copied into one book. He kept it to read, and he kept the serfs too."
         },
-        {
-          "text": "In 1856, after thirty years, a new tsar let the last of the exiles come home."
+        "4": {
+          "text": "Hundreds of soldiers of the Chernigov Regiment were sent to the war in the Caucasus. Few of them came back."
         },
-        {
+        "5": {
+          "text": "Hundreds of soldiers of the Chernigov Regiment were sent to the war in the Caucasus. Few of them came back."
+        },
+        "6": {
+          "text": "The soldiers of Vasilkov slept in their own beds that winter. Muravyov-Apostol had said that the orders were his alone."
+        },
+        "7": {
+          "text": "A friend kept the leather case for thirty years. When the exiles came home, he gave it back."
+        },
+        "8": {
+          "text": "Nobody ever saw the pages that you burned. In prison their author wrote the constitution down again from memory."
+        },
+        "9": {
           "text": "Serfdom ended in 1861, thirty-five years after the men stood in the square."
         }
-      ]
+      }
     }
   },
   "dispatch": {
@@ -654,7 +1442,12 @@
       "loss": "My petition is under the snow. I go home empty-handed.",
       "note-choice": "I copied this note four times tonight. It does not say one word about my village.",
       "pistol-choice": "The general talks to the men as if they were his sons. Some of them are crying.",
-      "dusk-choice": "My ink has frozen. The builders at the cathedral are throwing firewood at the Tsar’s horsemen."
+      "dusk-choice": "My ink has frozen. The builders at the cathedral are throwing firewood at the Tsar’s horsemen.",
+      "papers-choice": "My petition is in that case too, sir. It is the only copy that I still have.",
+      "south-choice": "If they come through a village, they should ask the people there. Nobody ever has.",
+      "south-choice-kept": "Tell them what the paper says, sir. Tell them slowly, and tell them twice.",
+      "promise-choice": "I can copy it by tomorrow evening. Give me thirty copies, and give me candles.",
+      "irkutsk-choice": "I would copy that paper wrongly on purpose, sir. But she wants it to be right."
     },
     "notes": {
       "charter": "Petition · The village needs a voice as well as a promise of freedom.",
@@ -672,7 +1465,16 @@
       "speak": "Pavel · Write about the pass my father needs.",
       "letters": "The bundle · Every envelope is in the same neat hand.",
       "teach": "Pavel · Somebody taught me to read once. It changed everything.",
-      "home": "The sledge · The horses are fed and ready to go west."
+      "home": "The sledge · The horses are fed and ready to go west.",
+      "hide": "The leather case · There are more than a hundred names in it.",
+      "burn": "The stove · Paper like this burns in a few minutes.",
+      "kiev": "The road north · It is one night’s march to Kiev, and the frost is hard.",
+      "villages": "The road west · The villages there belong to other people’s estates.",
+      "quarters": "The barracks · The soup is still warm.",
+      "aloud": "The priests · There are more of them in the Empire than there are officials.",
+      "trust": "The drawer · It has a good lock, and only one man has the key.",
+      "on-foot": "The paper · Convicts walk to Nerchinsk in about half a year.",
+      "petition": "The post · A letter to the capital takes six weeks, and the answer takes six more."
     },
     "news": {
       "oath": "The barracks are loud before dawn. Pavel hears one name shouted, and it is Constantine.",
@@ -690,7 +1492,16 @@
       "home": "Pavel asks what you saw in Siberia. You talk about the weather.",
       "charter": "The petition goes up beside the charter. Pavel reads both aloud to whoever stops.",
       "truce": "The soldiers go home for the night. Pavel keeps his petition for the morning.",
-      "suppression": "The door of the hut closes. Outside, the drums do not stop."
+      "suppression": "The door of the hut closes. Outside, the drums do not stop.",
+      "hide": "Pavel hears that a courier has gone south with a case under his coat.",
+      "burn": "The snow on the Moika is grey with ash in the morning. Pavel sweeps it up.",
+      "kiev": "In the copying office they whisper that a regiment stands before Kiev.",
+      "villages": "Pavel copies a report from the south. It says that a regiment is walking from village to village.",
+      "quarters": "Pavel copies a report from the south. A regiment has gone to bed, it says, and he smiles.",
+      "aloud": "Pavel’s father walks twelve versts to church to hear the paper with his own ears.",
+      "trust": "Pavel asks every week whether the paper has been printed. He is told to be patient.",
+      "on-foot": "Pavel copies the governor’s letter to the capital. His hand shakes at the word “on foot”.",
+      "petition": "Pavel sees the petition lie on a desk for eleven days before anybody opens it."
     }
   }
 }

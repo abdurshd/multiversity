@@ -6,6 +6,7 @@ import { BoxGeometry, CylinderGeometry, LatheGeometry, SphereGeometry, TorusGeom
 import { useRussiaStaging } from '../../russia/staging';
 import { join, piece, pipe, type Triple } from '../../battle/machines';
 import { Crowd, type Member } from '../../people/Crowd';
+import { useExperience } from '../../store';
 import type { Vec3 } from '../../types';
 import { Chairs, Table, type Place } from '../Furniture';
 import { herringbone, rug } from '../floors';
@@ -99,9 +100,9 @@ function Hearth() {
     </group>;
 }
 
-export function MediationRoom({ signing, ending, eve }: { signing: boolean; ending: boolean; eve: boolean }) {
+export function MediationRoom({ signing, ending, eve, late }: { signing: boolean; ending: boolean; eve: boolean; /** The night after the square: who is left in the flat, and in which mood. */ late?: 'lost' | 'kept' }) {
     const round = useRussiaStaging(s => s.round), selection = useRussiaStaging(s => s.selection);
-    const agree = signing || round > 2;
+    const agree = signing || round > 2, speaks = useExperience(s => s.beatId === 'last-evening' && s.narrationIndex === 1);
     const night = useMemo(acrossTheCanal, []);
     useEffect(() => () => night.dispose(), [night]);
     const look = useMemo(LOOK, []), carpet = useMemo(() => rug('#6e2f33', '#33272b', '#c49a62'), []);
@@ -116,26 +117,37 @@ export function MediationRoom({ signing, ending, eve }: { signing: boolean; endi
             { kind: 'victorian-gent', position: [-6.7, seat, -.2], facing: Math.PI / 2, clip: 'sit', tint: '#3e4a55', phase: 7 },
             { kind: 'officer-1825-bare', position: [9.4, .2, -4.6], facing: -.9, clip: 'talk2', tint: GREEN, phase: 1 },
             { kind: 'officer-1825-bare', position: [11.2, .2, -3.4], facing: -1.7, clip: 'listen', tint: '#5a2f33', phase: 6 },
-            { kind: 'coat-man', position: [-10.4, .2, -5.4], facing: .8, clip: 'think', tint: '#54463c', phase: 4 },
+            { kind: 'victorian-gent', position: [-10.4, .2, -5.4], facing: .8, clip: 'think', tint: '#54463c', phase: 4 },
             { kind: 'officer-1825-bare', position: [1.3, .2, -4.9], facing: 0, clip: 'wait', tint: GREEN, phase: 8 },
         ];
         const talks: Member[] = [
             { kind: 'officer-1825-bare', position: [-3.6, seat, -3.0], facing: .3, clip: agree ? 'nod' : round === 1 || selection === 1 ? 'talk' : 'sit', tint: GREEN, phase: 2 },
             { kind: 'victorian-gent', position: [.1, seat, -3.0], facing: 0, clip: signing ? 'desk' : round === 2 ? 'talk' : 'sit', tint: '#4a4a52', phase: 1 },
             { kind: 'officer-1825-bare', position: [3.6, seat, -3.0], facing: -.3, clip: agree ? 'nod' : round === 0 || selection === 0 ? 'talk2' : 'sit', tint: BLUE, phase: 4 },
-            { kind: 'worker', position: [-6.7, seat, -.2], facing: Math.PI / 2, clip: 'sit', tint: '#6b5846', phase: 7 },
+            { kind: 'muzhik', position: [-6.7, seat, -.2], facing: Math.PI / 2, clip: 'sit', tint: '#6b5846', phase: 7 },
             { kind: 'officer-1825-bare', position: [9.2, .2, -4.9], facing: -.8, clip: 'wait', tint: BLUE, phase: 3 },
             { kind: 'guard-1825', position: [11.4, .2, -5.4], facing: -.5, clip: 'breathe', tint: '#465a75', phase: 2 },
             { kind: 'guard-1825', position: [-10.6, .2, -5.4], facing: .5, clip: 'breathe', tint: '#4f7563', phase: 5 },
-            { kind: 'coat-man', position: [-8.6, .2, -5], facing: .6, clip: 'listen', tint: '#54463c', phase: 6 },
+            { kind: 'victorian-gent', position: [-8.6, .2, -5], facing: .6, clip: 'listen', tint: '#54463c', phase: 6 },
         ];
-        return eve ? eveCast : talks;
-    }, [eve, agree, round, selection, signing]);
+        const lateCast: Member[] = [
+            // Ryleyev at the fire with his letters, and those who have come back
+            { kind: 'victorian-gent', position: [-10.2, .2, -1.4], facing: late === 'kept' || speaks ? 1.1 : -1.5, clip: late === 'kept' ? 'present' : speaks ? 'talk' : 'crouch', tint: '#4a3f3a' },
+            { kind: 'officer-1825-bare', position: [3.6, seat, -3.0], facing: -.3, clip: late === 'kept' ? 'sit' : 'sit', tint: GREEN, phase: 2 },
+            { kind: 'officer-1825-bare', position: [-6.7, seat, -.2], facing: late === 'kept' ? -Math.PI / 2 : Math.PI / 2, clip: 'sit', tint: BLUE, phase: 5 },
+            { kind: 'victorian-gent', position: [9.8, .2, -4.4], facing: -.9, clip: late === 'kept' ? 'talk' : 'look', tint: '#54463c', phase: 1 },
+            ...(late === 'kept' ? [
+                { kind: 'officer-1825-bare', position: [-3.6, seat, -3.0], facing: .3, clip: 'talk2', tint: BLUE, phase: 7 }, { kind: 'officer-1825-bare', position: [6.7, seat, 0], facing: -Math.PI / 2, clip: 'sit', tint: '#5a2f33', phase: 3 },
+                { kind: 'officer-1825-bare', position: [-7.6, .2, -4.2], facing: -.8, clip: 'listen', tint: GREEN, phase: 6 }, { kind: 'guard-1825', position: [1.3, .2, -4.9], facing: 0, clip: 'nod', tint: '#4f7563', phase: 8 },
+            ] as Member[] : [{ kind: 'victorian-gent', position: [11.4, .2, -1.6], facing: -1.6, clip: 'wait', tint: '#3e4a55', phase: 4 } as Member]),
+        ];
+        return late ? lateCast : eve ? eveCast : talks;
+    }, [eve, late, speaks, agree, round, selection, signing]);
     return <>
         <Room width={26} depth={13} height={11.4} look={look} back={WINDOWS} />
         {WINDOWS.map(({ at, y, w, h }) => <group key={at}>
             <Sash at={[at, y, -6.5]} w={w} h={h} cols={2} rows={5} frame="#e6dec9" open={eve && at < 0} />
-            <Drapes at={[at, y + h + .5, -6.2]} w={w + 2.4} h={h + 2.8} cloth="#6d2f34" />
+            <Drapes at={[at, y - .9, -6.3]} w={w} h={h + .8} cloth="#6d2f34" />
         </group>)}
         <Rug at={[0, .2, 0]} w={17} d={9.6} pattern={carpet} />
         <Table at={[0, .22, 0]} long={11.4} deep={4.3} high={.78 * M} scale={M} wood="#5b3b28" />

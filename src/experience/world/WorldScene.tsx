@@ -42,6 +42,9 @@ const russia = () => import('./russia');
 const SenateSquare1825 = lazy(() => russia().then(m => ({ default: m.SenateSquare1825 })));
 const Assembly1825 = lazy(() => russia().then(m => ({ default: m.Assembly1825 })));
 const Exile1826 = lazy(() => russia().then(m => ({ default: m.Exile1826 })));
+const Vasilkov = lazy(() => import('./russia/vasilkov').then(m => ({ default: m.Vasilkov })));
+const Ustymivka = lazy(() => import('./russia/field').then(m => ({ default: m.Ustymivka })));
+const IrkutskRoom = lazy(() => import('./russia/irkutsk').then(m => ({ default: m.IrkutskRoom })));
 
 const revolution = () => import('./revolution');
 const MarengoField = lazy(() => revolution().then(m => ({ default: m.MarengoField })));
@@ -195,6 +198,9 @@ const ENV: Record<EnvironmentId, EnvDef> = {
     'winter-palace-1825': { skyTop: '#111a2a', skyHorizon: '#3b4a60', fog: '#5b4a44', sun: '#ffd6a0', sunPos: [10, 60, 40], ambient: .4, ground: '#3a2f2a', groundVar: '#2f2622', disc: { pos: [200, 260, -200], color: '#cfdcf0', size: 12 }, clouds: false },
     'fortress-1826': { skyTop: '#5a6b85', skyHorizon: '#e8b48c', fog: '#8a8278', sun: '#ffd0a0', sunPos: [10, 50, -60], ambient: .35, ground: '#4c463d', groundVar: '#403a33', disc: { pos: [100, 120, -300], color: '#ffe0b8', size: 18 }, clouds: false },
     'siberia-1828': { skyTop: '#4a6a94', skyHorizon: '#f0c9a4', fog: '#bccbdc', sun: '#ffd8ac', sunPos: [-62, 26, 40], ambient: .6, ground: '#dfe8f0', groundVar: '#cbd8e4', disc: { pos: [-260, 110, 160], color: '#fff0d6', size: 20 }, clouds: true },
+    'vasilkov-1825': { skyTop: '#5876a2', skyHorizon: '#f1cda8', fog: '#c6cfda', sun: '#ffd6a6', sunPos: [-54, 30, 34], ambient: .58, ground: '#dfe8f0', groundVar: '#cbd8e4', disc: { pos: [-250, 140, 170], color: '#fff0d6', size: 20 }, clouds: true },
+    'ustymivka-1826': { skyTop: '#5f7388', skyHorizon: '#e3cfba', fog: '#c9ced3', sun: '#ffe0bb', sunPos: [60, 26, 26], ambient: .6, ground: '#dde6ee', groundVar: '#c9d5e0', disc: { pos: [270, 120, 130], color: '#fff0d6', size: 20 }, clouds: true },
+    'irkutsk-1827': { skyTop: '#26394a', skyHorizon: '#9baebc', fog: '#8a8f8c', sun: '#e9eef6', sunPos: [0, 55, -70], ambient: .5, ground: '#4b4038', groundVar: '#3f362f', disc: { pos: [0, 250, -300], color: '#ffe3bb', size: 18 }, clouds: false },
     'petrograd-1917': { skyTop: '#263e51', skyHorizon: '#aab5b3', fog: '#82939a', sun: '#ffd3a0', sunPos: [-60, 35, 45], ambient: .55, ground: '#535b59', groundVar: '#646d69', disc: { pos: [-300, 170, 220], color: '#ffe1b3', size: 22 }, clouds: true },
     'telegraph-1917': { skyTop: '#1a2634', skyHorizon: '#6d7a80', fog: '#5b655f', sun: '#ffdcae', sunPos: [22, 60, 34], ambient: .6, ground: '#474b48', groundVar: '#535952', disc: { pos: [170, 300, 170], color: '#c4d8e1', size: 14 }, clouds: false },
     'tauride-1918': { skyTop: '#182436', skyHorizon: '#6f7f8a', fog: '#59646a', sun: '#ffe0b4', sunPos: [14, 60, 30], ambient: .5, ground: '#474b48', groundVar: '#535952', disc: { pos: [170, 300, 170], color: '#c4d8e1', size: 14 }, clouds: false },
@@ -691,15 +697,15 @@ const ENV: Record<EnvironmentId, EnvDef> = {
 /** Worlds floating in space: no ground at all. */
 const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000', 'lift-2111']);
 
-const WINTER = new Set<EnvironmentId>(['trenton-1776', 'senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916', 'ai-border', 'hungnam-1950', 'delaware-1776', 'narva-1991', 'viskuli-1991']);
+const WINTER = new Set<EnvironmentId>(['trenton-1776', 'senate-1825', 'senate-1825-dusk', 'siberia-1828', 'vasilkov-1825', 'ustymivka-1826', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916', 'ai-border', 'hungnam-1950', 'delaware-1776', 'narva-1991', 'viskuli-1991']);
 
 /** Rooms and halls, which bring their own lamps and need no country outside. */
-const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'viskuli-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'covid-flat', 'ai-control', 'ai-datacenter', 'ai-cellar', 'fords-theatre', 'tunnel-1964', 'post-1933', 'coach-house-1791', 'sleeping-car-1861']);
+const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'irkutsk-1827', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'viskuli-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'covid-flat', 'ai-control', 'ai-datacenter', 'ai-cellar', 'fords-theatre', 'tunnel-1964', 'post-1933', 'coach-house-1791', 'sleeping-car-1861']);
 
 /** Places kept clean: laboratories, wards, offices and the cities of the coming centuries. */
 const CLEAN: Partial<Record<EnvironmentId, number>> = {
     'covid-hospital': .16, 'covid-ward': .2, 'covid-depot': .16, 'covid-city': .4, 'covid-flat': .3, 'lift-2111': .35, 'ai-control': .12, 'ai-datacenter': .12, 'ai-campus': .3, 'ai-city': .35, 'earth-2100': .3, 'mars-2150': .3, 'space-2200': .12,
-    'council-3000': .12, 'white-house-1962': .2, 'serpukhov-1983': .3, 'moscow-1950': .25, 'washington-1950': .2, 'seoul-1983': .45, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'union-hall-1991': .25, 'viskuli-hall-1991': .4, 'smolny-1917': .4, 'telegraph-1917': .35, 'tauride-1918': .3, 'reykjavik-1986': .5, 'fords-theatre': .35,
+    'council-3000': .12, 'white-house-1962': .2, 'serpukhov-1983': .3, 'moscow-1950': .25, 'washington-1950': .2, 'seoul-1983': .45, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'irkutsk-1827': .4, 'union-hall-1991': .25, 'viskuli-hall-1991': .4, 'smolny-1917': .4, 'telegraph-1917': .35, 'tauride-1918': .3, 'reykjavik-1986': .5, 'fords-theatre': .35,
 };
 
 const NIGHT = new Set<EnvironmentId>(['samarkand-roof-1404', 'varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991', 'sargasso-1962', 'konstanz-1939', 'lagos-gate-2100', 'covid-flat', 'bornholmer-1989', 'delaware-1776', 'narva-1991', 'night-train-1861', 'coach-house-1791', 'sleeping-car-1861']);
@@ -710,7 +716,7 @@ const ALOFT = new Set<EnvironmentId>(['lagos-gate-2100', 'covid-flat', 'narva-19
 /** How closed the sky is where it is not simply clear or fair. */
 const COVER: Partial<Record<EnvironmentId, number>> = {
     'western-front': .86, 'southwick-1944': .92, 'channel-1944': .96, 'reykjavik-1986': .74, 'munich-1923': .68, 'berlin-1944': .55, 'berlin-1962': .6, 'london-1940': .5, london: .62, 'paris-terror': .62, 'chosin-1950': .8,
-    'normandy-1944': .74, 'paris-1914': .58, 'berlin-1914': .5, varennes: .34, 'petrograd-1917': .74, 'senate-1825': .5, 'senate-1825-dusk': .56, 'siberia-1828': .3, 'el-alamein': .08, 'mars-2150': 0, springfield: .36, 'charleston-harbor': .4, 'barricade-1991': .8, 'sargasso-1962': .5, 'konstanz-1939': .7,
+    'normandy-1944': .74, 'paris-1914': .58, 'berlin-1914': .5, varennes: .34, 'petrograd-1917': .74, 'senate-1825': .5, 'senate-1825-dusk': .56, 'siberia-1828': .3, 'vasilkov-1825': .4, 'ustymivka-1826': .62, 'el-alamein': .08, 'mars-2150': 0, springfield: .36, 'charleston-harbor': .4, 'barricade-1991': .8, 'sargasso-1962': .5, 'konstanz-1939': .7,
 };
 
 /** Where the full moon stands over a battle by night. */
@@ -790,6 +796,12 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <SenateSquare1825 dusk={environment === 'senate-1825-dusk'} visiting={visiting} />
             ) : environment === 'assembly-1825' ? (
                 <Assembly1825 />
+            ) : environment === 'vasilkov-1825' ? (
+                <Vasilkov />
+            ) : environment === 'ustymivka-1826' ? (
+                <Ustymivka />
+            ) : environment === 'irkutsk-1827' ? (
+                <IrkutskRoom />
             ) : environment === 'winter-palace-1825' || environment === 'fortress-1826' || environment === 'siberia-1828' ? (
                 <Exile1826 place={environment === 'siberia-1828' ? 'siberia' : environment === 'fortress-1826' ? 'cell' : 'palace'} />
             ) : environment === 'bibi-khanym-1404' ? (

@@ -316,4 +316,28 @@ const flour: Course = {
     ],
 };
 
-export const COURSES: Record<RideId, Course> = { steppe, marne, mars, airlift, omaha, lagoon, champagne, argonne, delaware, flour };
+// ─── From the capital to Vasilkov, December 1825 ───────────────────────────
+/** Three horses abreast and a sledge that has nothing to hold it in the bends. */
+const TROIKA: Mount = { top: 14.4, cruise: 10, slow: 4.2, gain: .55, brake: 1.2, turn: .98, grip: 2.9, half: 1.5, reach: 3.1, wild: .5, gravity: 9.8, lean: .05 };
+/** The middle of the frozen river. */
+export const ICEWAY = 408;
+export const GENDARMES: Thing = { id: 'gendarmes', z: 92, off: -1.9, radius: 1.15, long: 3.4, pace: 8.4, until: 652, blow: 'cart', loss: .5 };
+export const CARTERS = ([[262, 2.7], [276, 2.5], [560, 2.7], [760, 2.6], [773, 2.8]] as const).map(([z, off], i): Thing => ({ id: `carter-${i}`, z, off, radius: 1, long: 3, pace: -1.1, blow: 'cart', loss: .55 }));
+const troika: Course = {
+    metre: 1.5, par: 76, boom: [9.4, 4.3, 12], room: 8.4, mount: TROIKA,
+    lay: {
+        seed: 1825, long: 900, half: 4.6, verge: 6,
+        bends: [[34, 92, .8], [16, 45, 2.4], [5, 19, .3]], waves: [[4.2, 88, 1.4], [1, 29, .7]],
+        crossings: [{ z: ICEWAY, wide: 52, deep: 1.5, skew: .12 }],
+        relief: rough => (x, z, off) => { const a = Math.abs(off); return .3 * smooth(a, 5, 8) + Math.abs(rough(x / 24, z / 50, 2)) * 1.1 * smooth(a, 6, 24) + rough(x / 90, z / 90, 3) * 4 * smooth(a, 14, 80) + (rough(x / 230, z / 230, 2) * 17 + 9) * smooth(a, 80, 380); },
+    },
+    things: [
+        GENDARMES, ...CARTERS,
+        // the thin ice lies outside the two rows of branches; see `safe` in Troika.tsx
+        ...([[-21, 1], [-13, 1], [-6, 1], [1, -1], [8, -1], [16, -1], [22, -1], [-17, -1.7], [12, 1.7]] as const).map(([dz, s], i): Thing => ({ id: `ice-${i}`, z: ICEWAY + dz, off: Math.sin(dz / 13) * 2.1 + Math.sign(s) * (4.9 + Math.abs(s) * .5), radius: 1.9 + i % 3 * .2, blow: 'ice', loss: .5, soft: true })),
+        ...([[58, 2.4], [122, -3], [232, 3], [338, -2.6], [492, 2.8], [604, -2.9], [708, 2.6], [820, -2.8]] as const).map(([z, off], i): Thing => ({ id: `drift-${i}`, z, off, radius: 1.9, blow: 'drift', loss: .32, soft: true })),
+        ...([[528, -2.4], [672, 1.8]] as const).map(([z, off], i): Thing => ({ id: `stone-${i}`, z, off, radius: .7, blow: 'stone', loss: .55 })),
+    ],
+};
+
+export const COURSES: Record<RideId, Course> = { steppe, marne, mars, airlift, omaha, lagoon, champagne, argonne, delaware, troika, flour };

@@ -58,8 +58,8 @@ export const PLACES: Partial<Record<EnvironmentId, Plan>> = {
         ],
     },
     // ── 1825: sledges on the snow ──
-    'senate-1825': { lanes: [{ path: [[-140, 48], [-40, 43], [0, 40], [22, 55], [58, 112]], craft: ['sledge', 'sledge'], from: .5 }], acts: [{ act: 'sweep', kind: 'coat-man', tint: '#5d4a3a', at: [-3, 31], facing: 2.8 }, { act: 'post', kind: 'officer-1825', at: [11, 27], facing: -2.4, clips: ['look', 'breathe', 'urge'] }] },
-    'senate-1825-dusk': { lanes: [{ path: [[-140, 48], [-40, 43], [0, 40], [22, 55], [58, 112]], craft: ['sledge', 'sledge'], from: .5 }], acts: [{ act: 'sweep', kind: 'coat-man', tint: '#5d4a3a', at: [-3, 31], facing: 2.8 }] },
+    'senate-1825': { lanes: [{ path: [[-140, 48], [-40, 43], [0, 40], [22, 55], [58, 112]], craft: ['sledge', 'sledge'], from: .5 }], acts: [{ act: 'sweep', kind: 'muzhik', tint: '#5d4a3a', at: [-3, 31], facing: 2.8 }, { act: 'post', kind: 'officer-1825', at: [11, 27], facing: -2.4, clips: ['look', 'breathe', 'urge'] }] },
+    'senate-1825-dusk': { lanes: [{ path: [[-140, 48], [-40, 43], [0, 40], [22, 55], [58, 112]], craft: ['sledge', 'sledge'], from: .5 }], acts: [{ act: 'sweep', kind: 'muzhik', tint: '#5d4a3a', at: [-3, 31], facing: 2.8 }] },
     // ── 1860 ──
     springfield: {
         lanes: [

@@ -24,7 +24,7 @@ export const COMPANY: Partial<Record<EnvironmentId, Pastime[]>> = {
         { does: 'hens', at: [6.8, 4.6], count: 5 },
         { does: 'folded', kind: 'colonial-worker', at: [6.6, 9.8], facing: -1.5 },
     ],
-    'senate-1825': [{ does: 'embers', at: [-3.4, 18], kinds: ['coat-man', 'victorian-man', 'headscarf-woman'], tints: ['#5d4a3a', '#4b5868', '#74503f'] }, { does: 'couple', kinds: ['victorian-man', 'victorian-woman'], tints: ['#4b4238', '#5d3a34'], path: [[8, 27], [12, 14], [9, 6], [6, 14]] }],
+    'senate-1825': [{ does: 'embers', at: [-3.4, 18], kinds: ['muzhik', 'victorian-man', 'headscarf-woman'], tints: ['#5d4a3a', '#4b5868', '#74503f'] }, { does: 'couple', kinds: ['victorian-man', 'victorian-woman'], tints: ['#4b4238', '#5d3a34'], path: [[8, 27], [12, 14], [9, 6], [6, 14]] }],
     springfield: [
         { does: 'hens', at: [6.4, 12] }, { does: 'hens', at: [-7.6, -4], count: 5 },
         { does: 'couple', kinds: ['victorian-man', 'victorian-woman'], tints: ['#4a4a58', '#7a5a68'], path: [[2, 14], [2, -8], [1, -22], [-1.6, -22], [-1.8, -8], [-1.6, 14]] },

@@ -62,6 +62,7 @@ const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
 };
 
 for(const id of ['khan-crisis','khan-crisis-pir','khan-crisis-council'])spots[id]={at:[5,.1,51.5],turn:.2,scale:.51};
+spots['papers-choice']={at:[-3,.2,4.6],turn:.1,scale:.85};
 spots['crafts-choice']={at:[2.2,2.7,-5.4],turn:.5,scale:.69};
 spots['prince-choice']={at:[4.4,.1,50.6],turn:.3,scale:.51};
 spots['franks-letter']={at:[31.4,.06,18.6],turn:-.1,scale:.51};
@@ -71,7 +72,7 @@ spots['vikzhel-choice']={at:[4.6,.01,4.6],turn:-.2,scale:.8};
 spots['otrar-choice']={at:[6,.05,8],turn:.1,scale:.51};
 
 /** Decisions the witness has no part in: in studies, courts and tents where nobody would let them in, on the front, before the Tsar, in Siberia and in the bunker of 1983. */
-export const alone=new Set(['sheet-choice','letters-choice','james-choice','petrov-choice','last-call','reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border',
+export const alone=new Set(['sheet-choice','letters-choice','south-choice','south-choice-kept','irkutsk-choice','promise-choice','james-choice','petrov-choice','last-call','reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border',
     'london-talks','paris-choice','crisis-choice','zimmermann-choice','armistice-choice','trial','republic-test','decree-choice','valkyrie-choice','incheon-choice','nuke-choice',
     'fugitives-choice','post-friend-choice','flight-choice','post-choice','jersey-choice','jersey-treaty','baltimore-choice','night-choice','day-choice',
     'ballot-choice','bloc-choice','warning-choice','last-boat-choice','larue-choice','boy-choice',

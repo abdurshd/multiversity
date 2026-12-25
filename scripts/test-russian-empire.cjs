@@ -74,7 +74,7 @@ for(const lang of ['en','uz','ko']) {
             check(state().beatId==='pistol-choice','Failed talks lead to the general');
             state().reset();continue;
         }
-        check(state().phase==='ending'&&state().ending.id===outcome,'Expected ending resolved');allBeats.add('ending');
+        check(state().phase==='ride','An agreement in the capital still has to reach the south');
         check(state().flags.includes(`russia:${outcome}`),'Consequences recorded');
         state().reset();check(state().phase==='loading'&&state().flags.length===0&&state().visitedHotspots.length===0,'Replay reset clean');
     }
@@ -83,39 +83,54 @@ for(const lang of ['en','uz','ko']) {
 const endingsMet=new Map();
 function walk(picks) {
     state().loadScript(script);state().begin();
-    const used=[];
-    for(let step=0;step<60&&state().phase!=='ending';step++) {
+    const used=[];let steps=0;
+    for(let step=0;step<140&&state().phase!=='ending';step++) {
         const beat=script.beats[state().beatId];allBeats.add(beat.id);
         if(beat.kind==='cinematic') { state().advanceNarration();continue; }
-        if(beat.kind==='explore') { const exit=beat.hotspots.find(h=>h.advancesTo);check(!!exit,`${beat.id} has a way on`);state().choose(undefined,undefined,exit.advancesTo);continue; }
+        if(beat.kind!=='cinematic') steps++;
+        if(beat.kind==='ride') { state().arrive(used.length%2?'early':'late');state().advanceNarration();continue; }
+        if(beat.kind==='explore') { if(picks.at(-1)%2) state().addFlags((beat.deeds??[]).map(d=>d.flag).filter(Boolean)); const exit=beat.hotspots.find(h=>h.advancesTo);check(!!exit,`${beat.id} has a way on`);state().choose(undefined,undefined,exit.advancesTo);continue; }
         const option=beat.options[picks[used.length]??0];used.push({beat,option});
         if(!option) return null;
         state().choose(option.effects,option.flags,option.next,option.id);
     }
+    check(steps>=7,`${picks} asks the player for at least seven things`);
     check(state().phase==='ending',`${picks} comes to an end`);allBeats.add('ending');
     const met={id:state().ending.id,used,lines:state().ending.epilogue.map(l=>l.text)};
     endingsMet.set(met.id,met);
     return met;
 }
-const story=(note,talks,pistol,dusk,sheet,letters)=>walk([note,talks,pistol,dusk,sheet,letters]);
+/** What the two halves of the story ask: before the night of 14 December, and after it. */
+const lost=(first,{papers=0,south=1,sheet=0,irkutsk=0,letters=0}={})=>walk([...first,papers,south,sheet,irkutsk,letters]);
+const kept=(first,{south=1,promise=0}={})=>walk([...first,south,promise]);
+const T=RUSSIA_TEXT.en;
 for(const note of [0,1]) {
-    check(story(note,0).id==='charter','Charter still ends the talks');check(story(note,1).id==='truce','Truce still ends the talks');
+    for(const [talks,end] of [[0,'charter'],[1,'truce']]) for(const south of [0,1,2]) for(const promise of [0,1]) {
+        const met=kept([note,talks],{south,promise});
+        check(met.id===end,`${end} still decides the ending`);
+        check([T.memKiev,T.memGuns,T.memSermon].every((line,i)=>met.lines.includes(line)===(i===south)),'The epilogue remembers what the regiment did');
+        check([T.memAloud,T.memTrust].every((line,i)=>met.lines.includes(line)===(i===promise)),'The epilogue remembers who heard the promise');
+    }
     for(const pistol of [0,1]) {
-        check(story(note,2,pistol,1).id===(note?'morning':'long-night'),'The crowd holds only if the men were told');
-        check(story(note,2,pistol,2).id===(pistol?'mercy':'swords'),'Marching back is forgiven only if the general lives');
-        for(const sheet of [0,1,2]) for(const [letters,end] of [[0,'letters'],[1,'school'],[2,'suppression']]) {
-            const met=story(note,2,pistol,0,sheet,letters);
+        check((note?kept:lost)([note,2,pistol,1]).id===(note?'morning':'long-night')||!note,'The crowd holds only if the men were told');
+        check((pistol?kept:lost)([note,2,pistol,2]).id===(pistol?'mercy':'letters'),'Marching back is forgiven only if the general lives');
+        for(const papers of [0,1]) for(const south of [0,1,2]) for(const sheet of [0,1,2]) for(const irkutsk of [0,1]) for(const [letters,end] of [[0,'letters'],[1,'school'],[2,'suppression']]) {
+            const met=lost([note,2,pistol,0],{papers,south,sheet,irkutsk,letters});
             check(met.id===end,`Siberia ends in ${end}`);
-            const told=[RUSSIA_TEXT.en.named,RUSSIA_TEXT.en.silent,RUSSIA_TEXT.en.spoke];
-            check(told.every((line,i)=>met.lines.includes(line)===(i===sheet)),'The epilogue remembers what was written on the sheet');
+            check([T.named,T.silent,T.spoke].every((line,i)=>met.lines.includes(line)===(i===sheet)),'The epilogue remembers what was written on the sheet');
+            check(met.lines.includes(T.memHidden)===(papers===0)&&met.lines.includes(T.memBurned)===(papers===1),'The epilogue remembers the papers');
+            check(met.lines.includes(T.memQuarters)===(south===2),'The epilogue remembers the regiment');
         }
     }
 }
+check(lost([0,2,0,1],{letters:2}).id==='long-night','A crowd that was told nothing goes home');
+check(lost([0,2,0,2],{letters:2}).id==='swords','Two officers pay for a square that was left in good order');
 state().reset();
 check(endingsMet.size===script.endings.length&&script.endings.length===9,'All nine endings reached');
 const choices=Object.values(script.beats).filter(b=>b.kind==='choice');
-check(choices.length===6,'Six choices');
-for(const beat of choices) check(beat.options.filter(o=>o.historical).length===1,`${beat.id} marks what really happened once`);
+check(choices.length===11,'Eleven choices');
+// what became of a promise that was never given is nobody's history
+for(const beat of choices) check(beat.options.filter(o=>o.historical).length===(beat.id==='promise-choice'?0:1),`${beat.id} marks what really happened once`);
 for(const lang of ['en','uz','ko']) {
     const {notes,news}=JSON.parse(fs.readFileSync(`src/locales/${lang}/experience/russian-empire.json`,'utf8')).street;
     for(const {options} of choices) for(const {id} of options) for(const [name,copy] of [['notes',notes],['news',news]]) check(typeof copy[id]==='string'&&copy[id].trim(),`${lang} street.${name}.${id}`);

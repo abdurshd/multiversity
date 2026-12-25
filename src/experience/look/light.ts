@@ -112,7 +112,7 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     // ── Russia
     'senate-1825': { clouds: 'bank', film: 'winter' }, 'senate-1825-dusk': { clouds: 'bank', film: 'winter' },
     'assembly-1825': { film: 'candle' }, 'winter-palace-1825': { film: 'candle' }, 'fortress-1826': { film: 'candle' },
-    'siberia-1828': { clouds: 'streaks', high: .5, film: 'frost' },
+    'siberia-1828': { clouds: 'streaks', high: .5, film: 'frost' }, 'vasilkov-1825': { clouds: 'streaks', high: .4, film: 'frost' }, 'ustymivka-1826': { clouds: 'bank', film: 'winter' }, 'irkutsk-1827': { film: 'candle' },
     'petrograd-1917': { clouds: 'bank', film: 'grey' }, 'smolny-1917': { film: 'candle' }, 'telegraph-1917': { film: 'candle' }, 'tauride-1918': { film: 'candle' },
     'union-square-1991': { cover: .6, clouds: 'mackerel', film: 'eastern' }, 'union-hall-1991': { film: 'office' }, 'barricade-1991': { clouds: 'bank', fill: 1.3, film: 'night' }, 'narva-1991': { cover: .5, clouds: 'bank', haze: .0016, fill: 1.25, film: 'night' }, 'viskuli-1991': { cover: .82, clouds: 'bank', film: 'eastern' }, 'viskuli-hall-1991': { film: 'office' },
     // ── Korea
