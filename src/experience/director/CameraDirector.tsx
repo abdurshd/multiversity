@@ -165,8 +165,8 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const field = beat?.kind === 'battle' ? battleDeployment(beat) : null;
     const interior = beat && (beat.kind === 'explore' || beat.kind === 'choice')
         && (interiorEnvironments.has(beat.environment) || interiorBeats.has(beat.id))
-        // an aisle is walked with the lens at the shoulder: from further back it would stand on the roof
-        && !(beat.kind === 'explore' && beat.environment === 'sleeping-car-1861');
+        // an aisle or a small room is walked with the lens at the shoulder: from further back it would stand on the roof
+        && !(beat.kind === 'explore' && (beat.environment === 'sleeping-car-1861' || beat.environment === 'covid-flat'));
     const siege = field?.objective.terrain === 'wall' || beat?.kind === 'battle' && beat.environment === 'yorktown';
     const directedEnding = beat?.kind === 'ending' && !beat.camera && !endingShot && (timur || chapter === 'korea-destiny');
 
@@ -617,7 +617,14 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 if (ready && !cut.closed) arrivalTime.current += dt * (walker.goal ? 3 : 1);
                 const t = ease(THREE.MathUtils.clamp((arrivalTime.current - 1.45) / 2.55, 0, 1));
                 controls.target.lerpVectors(overview.look, wanted, t);
-                camera.position.copy(wanted).add(overview.boom).lerp(overview.start, 1 - t);
+                // it lands on this side of the wall behind the walker, not in it
+                const seat = shotPosition.current.copy(wanted).add(overview.boom), open = !interior && walker.plan ? Math.max(.16, clearLens(walker.plan, wanted, seat, walker.metre * .42)) : 1;
+                if (t === 1 && open < .995) {
+                    boom.current.free = open;
+                    boom.current.full.copy(seat);
+                    boom.current.held = true;
+                }
+                camera.position.copy(wanted).addScaledVector(overview.boom, open).lerp(overview.start, 1 - t);
                 camera.lookAt(controls.target);
                 camera.fov = THREE.MathUtils.lerp(overview.lens, overview.fov, t);
                 camera.updateProjectionMatrix();

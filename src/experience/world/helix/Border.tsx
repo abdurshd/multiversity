@@ -38,7 +38,7 @@ const TREES: Planted[] = (() => {
     return out;
 })();
 /** The city that kept its machines, across the valley. */
-const CITY: [number, number, number, number][] = Array.from({ length: 24 }, (_, i) => [-250 + i * 22 + (i * 13 % 9), -430 - (i * 47 % 120), 15 + (i * 7 % 4) * 3, 52 + (i * 31 % 74) + (Math.abs(i - 12) < 5 ? 46 : 0)]);
+const CITY: [number, number, number, number][] = Array.from({ length: 24 }, (_, i) => [-380 + i * 33 + (i * 13 % 9), -640 - (i * 47 % 160), 15 + (i * 7 % 4) * 3, 52 + (i * 31 % 74) + (Math.abs(i - 12) < 5 ? 46 : 0)]);
 
 const COATS = ['#5f6a78', '#7a4a3a', '#8a7a5a', '#4f5f52', '#6b4a5a', '#9a8a70'];
 const folk = (list: readonly (readonly [kind: string, x: number, z: number, facing: number, clip: NonNullable<Member['clip']>])[]): Member[] => list.map(([kind, x, z, facing, clip], i) => ({ kind, position: [x, 0, z], facing, clip, phase: i * 1.4, tint: COATS[i % 6] }));

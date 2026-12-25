@@ -14,8 +14,10 @@ import sys
 import tempfile
 
 import bpy
+import bmesh  # comes with bpy, so after it
 import cv2
 import numpy as np
+from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from PIL import Image
 
@@ -967,6 +969,53 @@ class Person:
                 p.v = [tuple(q) for q in v]
                 p.uv = [[(v[i][0] * 22, v[i][2] * 9) for i in f_] for f_ in p.f]
 
+    def cover_mouth(self, color):
+        """A surgical mask: three pleats from the bridge of the nose to under the chin, with loops round the ears."""
+        j, b = self.joints, self.body
+        mz, bridge = j['Bip01 LMouthCorner'][2], j['Bip01 MNose'][2] + .012
+        chin = mz - .046
+
+        def cut(c):
+            side = np.clip((np.abs(c[:, 0]) - .012) / .05, 0, 1)
+            return np.minimum.reduce([bridge - .02 * side ** .8 - c[:, 2], c[:, 2] - chin - .018 * side, b.skull_y - .018 - c[:, 1]])
+        self.shell('mask', ('head', 'torso'), .004, cut, relax=14, part='head')
+        p = self.pieces[-1]
+        v = np.array(p.v)
+        if len(v):
+            # stretched from nose to chin it does not follow the lips, and it does not move with the jaw
+            hull = bmesh.new()
+            for q in v:
+                hull.verts.new(q)
+            bmesh.ops.convex_hull(hull, input=hull.verts)
+            tree = BVHTree.FromBMesh(hull)
+            hull.free()
+            t = np.clip((v[:, 2] - chin) / (bridge - chin), 0, 1)
+            inner = np.clip(cut(v) / .012, 0, 1)
+            heart = np.array([0, v[:, 1].max() - .03, mz])
+            for i, q in enumerate(v):
+                out = Vector(q - heart).normalized()
+                hit = tree.ray_cast(Vector(q) - out * .002, out)[0]
+                if hit is not None:
+                    v[i] += (np.array(hit) - q) * (.3 + .7 * inner[i])
+            # the insides of the lips now lie on top of each other: away with them
+            def faces_out(f):
+                a, b_, c = v[list(f)[:3]]
+                n = np.cross(b_ - a, c - a)
+                size = np.linalg.norm(n)
+                return size > 1e-7 and n @ ((a + b_ + c) / 3 - heart) / size > .02
+            keep = [i for i, f in enumerate(p.f) if faces_out(f)]
+            p.f, p.uv = [p.f[i] for i in keep], [p.uv[i] for i in keep]
+            v[:, 1] -= .0011 * inner * np.sin(t * math.pi * 7)
+            p.v = [tuple(q) for q in v]
+        p.w = [{'Bip01 Head': 1.0}] * len(p.w)
+        pos, _, _ = self.maps['head']
+        x, y, z = np.abs(pos[..., 0]), pos[..., 1], pos[..., 2]
+        edge, ear = b.skull_y - .018, b.skull_y + .006
+        k = np.clip((y - edge) / (ear - edge), 0, 1)
+        for z0, z1 in ((bridge - .022, b.eye + .004), (chin + .02, b.eye - .05)):
+            line = np.exp(-((z - z0 - (z1 - z0) * k) / .0011) ** 2) * (y > edge - .004) * (y < ear + .004) * (x > .04)
+            self.paint('head', np.clip(line * 1.4, 0, 1), rgb('#eef0ee'))
+
     def taper(self, piece):
         """Sink the open rim of a grown layer into the skin so no edge shows."""
         edges = {}
@@ -1678,6 +1727,9 @@ def dress(p):
         p.scalp(s['hair'].get('material', 'hair'), **{**dict(offset=.007, low=-.03, face=.056), **{k: v for k, v in s['hair'].items() if k != 'material'}})
     if s.get('beard'):
         p.beard(**s['beard'])
+    if s.get('mask'):
+        p.made['mask'] = s['mask']
+        p.cover_mouth(s['mask'])
     if s.get('hat'):
         hat = G.headwear(s['hat'], p.body)
         if s['hat'] == 'plumed' and s['avatar'].startswith('Pilot_'):  # the forehead of these two ends lower than others

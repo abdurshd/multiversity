@@ -1285,7 +1285,7 @@ export const coldWarScript: ExperienceScript = {
             cast: [{ id: 'digger', position: [-7, 14.4, -13.6], facing: 0.5, pose: 'idle' }],
             shots: [
                 { path: [[17, 22, -15], [13.6, 21.4, -10]], lookPath: [[-1, 18.6, 8], [-3, 18.6, 14]], duration: 11, fov: 52 },
-                { path: [[10, 20.6, 14], [8, 20.4, 8]], lookPath: [[2.6, 16.6, -10], [2.6, 16.2, -10]], duration: 11, fov: 46 },
+                { path: [[-20, 21.2, 20], [-17, 20.8, 16]], lookPath: [[0, 18.4, 4], [2.6, 17.6, -4]], duration: 11, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The boards close. Ten minutes later boots run through the yard and find a lavatory. No shot is fired. A young guard, a teacher from Rostock, writes in his report that somebody must have made a mistake.', hold: 6.2 },

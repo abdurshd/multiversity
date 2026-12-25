@@ -352,6 +352,12 @@ def headwear(kind, body):
         droop = lambda ang, x, y, z, rad, h: (x, y, z + np.clip(rad - 1.1, 0, 1) * (.05 * np.sin(ang) ** 2 - .012))
         P.append(lathe(body, 'hat', [(1.05, .058), (1.3, .056), (1.6, .058), (1.62, .064), (1.3, .063), (1.05, .066)], shape=droop))
         P.append(lathe(body, 'hat2', [(1.066, .062), (1.075, .07), (1.062, .09), (1.05, .092)]))
+    elif kind == 'cloche':  # a woman's bell of soft felt, drawn down over the brow and lower still at the nape
+        nape = lambda ang, x, y, z, rad, h: (x, y, z - .016 * (1 - np.cos(ang)) * np.clip(1.4 - h / .1, 0, 1))
+        dent = lambda ang, x, y, z, rad, h: (x * (1 + .012 * np.sin(ang * 3 + h * 40)), y * (1 + .01 * np.cos(ang * 2)), nape(ang, x, y, z, rad, h)[2])
+        P.append(lathe(body, 'hat', [(1.15, .026), (1.14, .05), (1.13, .085), (1.07, .122), (.9, .152), (.6, .172), (.28, .18), (.01, .181)], seg=36, shape=dent))
+        P.append(lathe(body, 'hat', [(1.13, .034), (1.24, .024), (1.33, .012), (1.345, .015), (1.25, .031), (1.15, .043)], seg=36, shape=nape))
+        P.append(lathe(body, 'hat2', [(1.15, .041), (1.186, .046), (1.182, .069), (1.14, .074)], seg=36, shape=nape))
     elif kind == 'slouch':  # wide brimmed field hat
         P.append(lathe(body, 'hat', [(1.06, .055), (1.05, .1), (.98, .145), (.82, .165), (.4, .158), (.01, .155)]))
         wave = lambda ang, x, y, z, rad, h: (x, y, z + np.clip(rad - 1.1, 0, 1) * (.03 * np.sin(ang) ** 2 - .02 + .012 * np.sin(ang * 3)))

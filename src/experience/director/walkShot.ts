@@ -20,6 +20,7 @@ const streets: Partial<Record<EnvironmentId, { from: [number, number]; up?: numb
     'burgerbrau-1939': { from: [0, 1], up: 1.4, back: 4.6, rise: .8 },
     'tunnel-1964': { from: [0, 1], up: 1.36, back: 3.6, rise: .7 },
     'post-1933': { from: [0, 1], up: 1.4, back: 4.4, rise: .8 },
+    'covid-flat': { from: [.5, 1], up: 1.3, back: 2.5, rise: .62, fov: 66 },
     'sleeping-car-1861': { from: [0, 1], up: 1.5, back: 2.5, rise: .34, fov: 66 },
     'incheon-1950': { from: [2, 24], back: 5.4 },
     'barricade-1991': { from: [16, 14] },

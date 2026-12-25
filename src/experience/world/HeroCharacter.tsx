@@ -16,12 +16,15 @@ export interface FigureMotion {
 /** Scene units in one metre, for a character drawn at scale 1. */
 const METRE = 1.83;
 
+/** They go from door to door in a town with a new illness, and cover their mouths. By the spring they may smile again. */
+const CAREFUL = new Set(['linmei-coat', 'chen', 'wu', 'luo']);
+
 const QUIET: ClipName[] = ['idle', 'wait', 'look', 'breathe'];
 const SPEECH: ClipName[] = ['talk', 'talk2', 'present'];
 
 export function HeroCharacter({
     def,
-    model = def.id,
+    model: other,
     placement,
     scale = 1,
     motion,
@@ -47,6 +50,11 @@ export function HeroCharacter({
     load?: ReactNode;
 }) {
     const ownRoot = useRef<Group>(null);
+    const masked = useExperience(({ script, beatId }) => {
+        const beat = script?.beats[beatId];
+        return CAREFUL.has(def.id) && !!beat && beat.id !== 'spring-lane' && 'environment' in beat && beat.environment === 'covid-lane';
+    });
+    const model = other ?? (masked ? `${def.id}-mask` : def.id);
     const focused = useExperience((state) => state.focusId === def.id);
     const seed = useMemo(() => [...def.id].reduce((sum, letter) => (sum * 7 + letter.charCodeAt(0)) % 997, 0), [def.id]);
     const speaking = focused || placement.pose === 'command';
