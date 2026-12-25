@@ -4,6 +4,7 @@ import App from './App.tsx'
 import { ErrorBoundary } from './components/ErrorBoundary.tsx'
 import './styles/index.css'
 import './styles/atlas.css'
+import './styles/title.css'
 import './i18n';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
