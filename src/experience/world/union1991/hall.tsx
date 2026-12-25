@@ -162,7 +162,7 @@ const SEATS: Place[] = Array.from({ length: 10 }, (_, i) => ({ at: [(i % 5 - 2) 
 /** Aides, reporters and lawyers stand behind the delegates, waiting to be called. */
 const AIDES = gather([
     { at: [-5.6, -9.3], count: 13, wide: 7, deep: 2.6, facing: .3 }, { at: [2.6, -10.2], count: 6, wide: 5, deep: 1.4, facing: -.1 }, { at: [-1, 8.2], count: 10, wide: 13, deep: 1.4, facing: Math.PI }, { at: [-9.4, 5.6], count: 4, wide: 2, deep: 2, facing: 0, mood: 'round' },
-], 91, ['suit-man', 'suit-woman', 'suit-broad', 'modern-man-2', 'suit-man', 'modern-woman-1', 'modern-man-7', 'tailored-woman'], ['#3b414a', '#4a4540', '#2f3640', '#565049', '#3f3a3a'], [[-8.94, -8.44, 1.3]]);
+], 91, ['suit-man', 'suit-woman', 'suit-broad', 'modern-man-2', 'suit-man', 'modern-woman-1', 'modern-man-7', 'suit-woman'], ['#3b414a', '#4a4540', '#2f3640', '#565049', '#3f3a3a'], [[-8.94, -8.44, 1.3]]);
 
 export function Hall({ record }: { record: boolean }) {
     const set = useMemo(buildHall, []);

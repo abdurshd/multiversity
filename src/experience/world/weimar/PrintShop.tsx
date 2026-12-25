@@ -105,7 +105,7 @@ export function PrintShop() {
         <group scale={M}>
             <mesh rotation-x={-HALF} position={[0, .01, 0]} receiveShadow><planeGeometry args={[W * 2, D * 2]} /><meshStandardMaterial map={floor.m} bumpMap={floor.n} bumpScale={.5} roughness={.7} userData-grain="none" /></mesh>
             <InstancedBoxes items={items} shadow clean />
-            {WINDOWS.map((z, i) => <mesh key={z} position={[-W - .2, 2.45, z]} rotation-y={HALF}><planeGeometry args={[1.86, 2.7]} /><meshBasicMaterial color={wrecked && i === 1 ? '#c9d2da' : '#8fa0ae'} toneMapped={false} /></mesh>)}
+            {WINDOWS.map((z, i) => <mesh key={z} position={[-W - .2, 2.45, z]} rotation-y={HALF}><planeGeometry args={[1.86, 2.7]} /><meshBasicMaterial color={!wrecked ? '#8fa0ae' : i === 1 ? '#4c6484' : '#33465f'} toneMapped={false} /></mesh>)}
             <Press running={!wrecked && !raid} />
             <Many build={buildLinotype} spots={wrecked ? LINOS_LEFT : LINOS} roughness={.45} metalness={.35} grain="none" />{wrecked && <Many build={fallen} spots={LYING} roughness={.45} metalness={.35} grain="none" />}
             <Many build={buildCase} spots={wrecked ? CASES_LEFT : CASES} roughness={.6} metalness={.05} grain="none" />
@@ -120,8 +120,8 @@ export function PrintShop() {
             <Crowd key={wrecked ? 'after' : 'work'} members={wrecked ? AFTER : raid ? RAIDERS : AT_WORK} />
             <TextPlate text="Münchener Post" at={[-.6, 3.1, -D + .06]} width={5.4} height={.86} color="#2a2622" background="#d9d0b6" font="bold 84px 'UnifrakturCook', 'Old English Text MT', Georgia, serif" />
         </group>
-        {LAMPS.map(([x, y, z], i) => <pointLight key={i} position={[x * M, (y - .3) * M, z * M]} color="#ffd29a" intensity={wrecked ? 95 : 135} distance={54} decay={1.4} />)}
-        {WINDOWS.map(z => <pointLight key={z} position={[(-W + .7) * M, 2.6 * M, z * M]} color="#b9cbdc" intensity={wrecked ? 150 : 105} distance={52} decay={1.4} />)}
+        {LAMPS.map(([x, y, z], i) => <pointLight key={i} position={[x * M, (y - .3) * M, z * M]} color="#ffd29a" intensity={wrecked ? 118 : 135} distance={54} decay={1.4} />)}
+        {WINDOWS.map(z => <pointLight key={z} position={[(-W + .7) * M, 2.6 * M, z * M]} color={wrecked ? '#7d9cc8' : '#b9cbdc'} intensity={wrecked ? 48 : 105} distance={52} decay={1.4} />)}
     </group>;
 }
 const ON_PROOF: Spot[] = [{ at: [-7.1, .83, 1.7], turn: HALF, size: .9 }], ON_BED: Spot[] = [{ at: [1.35, .9, -4.7], turn: HALF }];

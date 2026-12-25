@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { Html } from '@react-three/drei';
-import type { Group } from 'three';
+import { useFrame } from '@react-three/fiber';
+import { PerspectiveCamera, Vector3, type Group } from 'three';
 import type { CastPlacement, CharacterDef } from '../types';
 import type { ClipName } from '../people/clips';
 import { Person } from '../people/Person';
@@ -21,6 +22,23 @@ const CAREFUL = new Set(['linmei-coat', 'chen', 'wu', 'luo']);
 
 const QUIET: ClipName[] = ['idle', 'wait', 'look', 'breathe'];
 const SPEECH: ClipName[] = ['talk', 'talk2', 'present'];
+
+const eye = new Vector3();
+
+/** The name over a figure. It goes when the figure is a small one in a wide picture. */
+function Nameplate({ name, accent }: { name: string; accent: string }) {
+    const plate = useRef<HTMLDivElement>(null), foot = useRef<Group>(null);
+    useFrame(({ camera }) => {
+        if (!plate.current || !foot.current || !(camera instanceof PerspectiveCamera)) return;
+        const tall = 3.3 / (2 * foot.current.getWorldPosition(eye).distanceTo(camera.position) * Math.tan(camera.fov * Math.PI / 360));
+        plate.current.style.opacity = tall > .15 ? '1' : '0';
+    });
+    return <group ref={foot} position={[0, 4.02, 0]}>
+        <Html center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
+            <div ref={plate} className="mv-character-name" style={{ '--mv-character-accent': accent } as CSSProperties}>{name}</div>
+        </Html>
+    </group>;
+}
 
 export function HeroCharacter({
     def,
@@ -75,11 +93,7 @@ export function HeroCharacter({
                 <meshBasicMaterial map={softSprite()} color="#161521" transparent opacity={0.55} depthWrite={false} />
             </mesh>
             <Person model={model} who={def.id} metre={METRE} clip={clip} phase={seed % 9} gait={motion} size={scale} talking={focused} watch={!motion} grip={grip} load={load} />
-            {nameplate && <Html position={[0, 4.02, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
-                <div className="mv-character-name" style={{ '--mv-character-accent': def.accent } as CSSProperties}>
-                    {def.name}
-                </div>
-            </Html>}
+            {nameplate && <Nameplate name={def.name} accent={def.accent} />}
         </group>
     );
 }

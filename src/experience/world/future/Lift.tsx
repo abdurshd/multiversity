@@ -12,7 +12,7 @@ import { Cosmos, NOISE } from './Cosmos';
 import { buildBunk, buildCabin, buildCabinLamps, buildGalley, buildHull, buildHullLights, buildLockers, buildMotors, buildServiceCar, buildServiceLight, buildStrings } from './liftKit';
 
 const M = 3.04, HERE: Spot[] = [{ at: [0, 0, 0] }], RADIUS = 2400, still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NIGHT: [string, string, string, string] = ['#04060c', '#0b1222', '#1a1a26', '#3a3a4a'];
+const NIGHT: [string, string, string, string] = ['#0b1226', '#3a5f9c', '#8a6a86', '#e8d2a8'];
 const full = () => buildLockers(false), emptied = () => buildLockers(true);
 
 /** The Earth after eleven years of smoke: brown cloud from pole to pole, a thin blue rim that is still there. */
@@ -78,7 +78,7 @@ const SLEEPERS: Member[] = BUNKS.flatMap(({ at: [x, , z], turn = 0 }, i) => i ==
 export function Lift2111() {
     const { id, line, ending } = useStage(), going = id === 'lift-farewell' && line >= 2, seeds = id === 'seeds-down';
     return <group>
-        <Cosmos tones={NIGHT} thick={.55} dim={.8} turn={1.2} />
+        <Cosmos tones={NIGHT} thick={1.5} dim={2.2} turn={1.2} />
         <GreyEarth />
         <group scale={M}>
             <Cable /><ServiceCar leaves={going} />
