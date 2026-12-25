@@ -51,8 +51,10 @@ const HEAD = /* glsl */`
     attribute vec4 skinWeight;
     attribute vec4 crowdClip;
     attribute vec3 crowdTime;
-    /** Turn and nod of the head, and how far he ducks. */
+    /** Turn and nod of the head, how far he ducks, and how much is left of the pose he comes from. */
     attribute vec4 crowdLook;
+    attribute vec2 uv1;
+    uniform vec4 clothEye;
     attribute vec4 visage;
     uniform vec3 crowdNeck;
     uniform highp sampler2D crowdBones;
@@ -66,14 +68,21 @@ const HEAD = /* glsl */`
         return crowdBone(skinIndex.x, row) * skinWeight.x + crowdBone(skinIndex.y, row) * skinWeight.y
             + crowdBone(skinIndex.z, row) * skinWeight.z + crowdBone(skinIndex.w, row) * skinWeight.w;
     }
+    /** How far below the hip a coat or skirt hangs here, 0 to 1. */
+    float crowdHem() { return step(.9, uv1.x) * step(.001, crowdTime.z) * smoothstep(1., .25, ${CLOTH_PLACE}.y); }
+    /** Seconds by which loose cloth is behind the legs that push it. */
+    float crowdLag;
     mat4 crowdMotion(float row, float last, float fps) {
-        float f = max(crowdClock - crowdTime.x, 0.) * abs(fps) * crowdTime.y;
+        float f = max(crowdClock - crowdTime.x - crowdLag, 0.) * abs(fps) * crowdTime.y;
         f = fps < 0. ? min(f, last) : mod(f, last);
         float whole = floor(f);
         return crowdPose(row + whole) * (1. - f + whole) + crowdPose(row + min(whole + 1., last)) * (f - whole);
     }
     ${RESTLESS}
     mat4 crowdSkin() {
+        crowdLag = crowdHem() * .085;
+        // on the way from one motion to the next
+        if (crowdClip.w < 0.) return crowdMotion(crowdClip.x, crowdClip.y - 1., crowdClip.z) * (1. - crowdLook.w) + crowdPose(-crowdClip.w - 1.) * crowdLook.w;
         // someone who stands about changes his pose now and then; only while he changes are both read
         float second = crowdClip.w > 0. ? crowdSecond() : 0.;
         if (second <= 0.) return crowdMotion(crowdClip.x, crowdClip.y - 1., crowdClip.z);
@@ -111,17 +120,17 @@ function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boo
     shader.uniforms.crowdBones = { value: bake.texture };
     shader.uniforms.crowdClock = clock;
     shader.uniforms.crowdNeck = { value: neck ?? new Vector3() };
-    let vertex = shader.vertexShader.replace('#include <common>', `#include <common>\n${HEAD}\n${lit ? `attribute vec2 uv1; attribute vec3 crowdTint; varying vec3 vCrowdTint; varying vec4 vCloth; uniform vec4 clothEye;\n${KIN}` : ''}`);
+    clothFrame(shader, { eye, metre });
+    let vertex = shader.vertexShader.replace('#include <common>', `#include <common>\n${HEAD}\n${lit ? `attribute vec3 crowdTint; varying vec3 vCrowdTint; varying vec4 vCloth;\n${KIN}` : ''}`);
     const turned = 'crowdNeck + crowdNod() * (';
     if (lit) {
         vertex = vertex.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat4 crowdM = crowdSkin(); objectNormal = mat3(crowdM) * (crowdNod() * objectNormal);')
-            .replace('#include <begin_vertex>', `vec3 transformed = crowdDuck(crowdSway((crowdM * vec4(${turned}crowdShape(position) - crowdNeck), 1.)).xyz)); vVisage = visage;
+            .replace('#include <begin_vertex>', `vec3 transformed = crowdDuck(crowdWave(crowdSway((crowdM * vec4(${turned}crowdShape(position) - crowdNeck), 1.)).xyz))); vVisage = visage;
                 vCrowdTint = mix(vec3(1.), crowdTint, uv1.x); vCloth = vec4(${CLOTH_PLACE}, step(.9, uv1.x));`);
-        clothFrame(shader, { eye, metre });
         crowdShine(shader, cheek, KIN_COLOUR);
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vKin; varying vec3 vCrowdTint;');
     } else {
-        vertex = vertex.replace('#include <begin_vertex>', `vec3 transformed = crowdDuck(crowdSway((crowdSkin() * vec4(${turned}position - crowdNeck), 1.)).xyz));`);
+        vertex = vertex.replace('#include <begin_vertex>', `vec3 transformed = crowdDuck(crowdWave(crowdSway((crowdSkin() * vec4(${turned}position - crowdNeck), 1.)).xyz)));`);
     }
     shader.vertexShader = vertex;
 }
@@ -200,6 +209,28 @@ function lives(members: Member[]): Live[] {
         x: m.position[0], y: m.position[1], z: m.position[2], facing: m.facing ?? 0, size: m.size ?? 1, pitch: 0, clip: m.clip ?? 'idle',
         since: -(m.phase ?? (i * 7.31) % 9), rate: 1, hidden: false, tint: new Color(m.tint ?? '#ffffff'),
     }));
+}
+
+type Row = readonly [number, number, number];
+/** What a member did last, so that he can come out of it. */
+interface Before { clip: ClipName | undefined; row: Row | undefined; second: Row | undefined; since: number; rate: number; /** Row he is leaving, and when he left it. */ from: number; at: number }
+const FADE = .32;
+
+/** Nobody jumps from one motion into the next: returns how much of the old pose is left, 1 to 0. */
+function leave(b: Before, clip: ClipName, row: Row, second: Row | undefined, since: number, rate: number, now: number, kin: number) {
+    if (b.clip !== clip) {
+        if (b.clip && b.row) {
+            const was = b.second && Math.sin(now * (.15 + .1 * (kin * 3.7 % 1)) + kin * 91) > .62 && now - b.since > 1.5 ? b.second : b.row;
+            const f = Math.max(0, now - b.since) * Math.abs(was[2]) * b.rate, last = was[1] - 1;
+            b.from = was[0] + Math.round(was[2] < 0 ? Math.min(f, last) : f % Math.max(1, last));
+            b.at = now;
+        }
+        b.clip = clip;
+    }
+    b.row = row; b.second = second; b.since = since; b.rate = rate;
+    // whoever is hit does not wait
+    const k = (now - b.at) / (clip === 'fall' || clip === 'fall2' || clip === 'blast' || clip === 'tumble' || clip === 'fire' ? .1 : FADE);
+    return k < 0 || k >= 1 ? 0 : 1 - k * k * (3 - 2 * k);
 }
 
 /** Motions that leave a person free to step aside or to look round. */
@@ -341,6 +372,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
     }, [members.length]);
     useEffect(() => () => { feet.geometry.dispose(); (feet.material as MeshBasicMaterial).dispose(); feet.dispose(); }, [feet]);
     const tick = useRef(0);
+    const before = useMemo(() => members.map((): Before => ({ row: undefined, since: 0, rate: 1, second: undefined, from: 0, at: -9, clip: undefined })), [members]);
     const ways = useMemo(() => new Float32Array(members.length * 3), [members.length]), looks = useMemo(() => new Float32Array(members.length * 3), [members.length]);
     useEffect(() => { tick.current = 0; }, [squads, shadow, detail, fine]);
 
@@ -374,7 +406,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
             eye.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(world);
             for (const i of ids) {
                 const l = state[i];
-                if (l.hidden) continue;
+                if (l.hidden) { before[i].clip = undefined; continue; }
                 at.set(l.x + ways[i * 3], l.y, l.z + ways[i * 3 + 1]);
                 const away = at.distanceTo(eye) / metre;
                 // a body right against the lens is only a dark shape across the picture
@@ -392,9 +424,11 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
                 }
                 const row = bake.clips[l.clip] ?? bake.clips.idle!;
                 const other = beast ? undefined : secondPose(l.clip, i);
-                part.clip.setXYZW(slot, row[0], row[1], row[2], other ? packPose(bake.clips[other]) : 0);
-                part.time.setXYZ(slot, l.since, beast ? l.rate : l.rate * (pace[l.clip] ? pace[l.clip]! / l.size : FREE.has(l.clip) ? .87 + kin[i] * .26 : 1), beast ? 0 : kin[i]);
-                part.look.setXYZ(slot, beast ? 0 : looks[i * 3], beast ? 0 : looks[i * 3 + 1], beast ? 0 : looks[i * 3 + 2]);
+                const rate = beast ? l.rate : l.rate * (pace[l.clip] ? pace[l.clip]! / l.size : FREE.has(l.clip) ? .87 + kin[i] * .26 : 1);
+                const left = leave(before[i], l.clip, row, other && bake.clips[other], l.since, rate, now, kin[i]);
+                part.clip.setXYZW(slot, row[0], row[1], row[2], left > 0 ? -before[i].from - 1 : other ? packPose(bake.clips[other]) : 0);
+                part.time.setXYZ(slot, l.since, rate, beast ? 0 : kin[i]);
+                part.look.setXYZW(slot, beast ? 0 : looks[i * 3], beast ? 0 : looks[i * 3 + 1], beast ? 0 : looks[i * 3 + 2], left);
                 part.tint.setXYZ(slot, l.tint.r, l.tint.g, l.tint.b);
             }
             for (const [level, part] of parts.entries()) {
