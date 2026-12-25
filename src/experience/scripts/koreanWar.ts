@@ -787,7 +787,7 @@ export const koreanWarScript: ExperienceScript = {
             id: 'explore-incheon',
             environment: 'incheon-1950',
             prompt: "Survey Incheon from the fleet, then speak with MacArthur.",
-            camera: { position: [-3, 44, 300], target: [-36, 27, 190] },
+            camera: { position: [0, 41, 262], target: [-44, 28, 204] },
             deeds: [
                 {
                     id: 'lamp', at: [-46.2, 31, 246.1], verb: 'Signal the ships', hold: 1.8,

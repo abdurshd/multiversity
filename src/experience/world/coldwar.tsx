@@ -23,6 +23,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
+import { HungFlag } from './HungFlag';
 import { Grove, Surface } from './greatwar/scenery';
 import { TankProp } from './ww2';
 import { Mood } from '../look/Mood';
@@ -359,12 +360,12 @@ function CabinetRoom({ kremlin }: { kremlin: boolean }) {
             <ConferenceTable cloth={kremlin ? '#3e6248' : undefined} />
             {kremlin
                 ? <>
-                    <Flag position={[-7, 0, -16]} kind="ussr" height={10} size={1.1} />
+                    <HungFlag at={[-7, .2, -16]} kind="ussr" height={10} />
                     <Chandelier at={[0, 17, -3]} scale={4.4} />
                     <Bookcase at={[23, .2, -9]} turn={-Math.PI / 2} w={9} h={11.5} wood="#5b3a26" seed={5} />
                 </>
                 : <>
-                    <Flag position={[-7, 0, -16]} kind="us-1960" height={10} size={1.1} />
+                    <HungFlag at={[-7, .2, -16]} kind="us-1960" height={10} />
                     <BriefingBoard at={[-14, 0, -12]} heading={0.45} kind="photos" />
                     <BriefingFiles />
                     <BriefingBoard at={[14, 0, -12]} heading={-0.45} kind="range" />

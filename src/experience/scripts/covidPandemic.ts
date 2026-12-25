@@ -356,7 +356,7 @@ export const covidPandemicScript: ExperienceScript = {
             environment: 'covid-lane',
             next: 'flat-intro',
             cast: [
-                { id: 'yong', position: m(.8, 0, -14.8), facing: -.15, pose: 'think' },
+                { id: 'yong', position: m(.8, 0, -14.8), facing: -.15, pose: 'idle' },
                 { id: 'linmei-coat', position: m(-.6, 0, -12.6), facing: 2.5, pose: 'idle' },
             ],
             shots: [

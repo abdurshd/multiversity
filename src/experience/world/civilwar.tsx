@@ -784,7 +784,7 @@ export function GettysburgField() {
         const random = mulberry32(34);
         return Array.from({ length: 34 }, (_, i) => [-137 + i * 7.9 + random() * 6, 0, -107 - random() * 29]);
     }, []);
-    const copse = useMemo<[number, number, number][]>(() => [[6, 0, 58], [12, 0, 63], [13, 0, 69], [2, 0, 66], [17, 0, 58]], []);
+    const copse = useMemo<[number, number, number][]>(() => [[6, 0, 58], [12, 0, 63], [7, 0, 70], [2, 0, 66], [17, 0, 58]], []);
     return (
         <group>
             <Mood top="#5a86b0" horizon="#dccfb0" />

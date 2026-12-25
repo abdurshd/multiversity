@@ -49,11 +49,11 @@ export function BlitzNight() {
     const crews = useMemo<Member[]>(() => ([
         [16.8, 4.4, 2.2, 'aim', 'brodie', '#2e3645'], [15.7, 5, 2.2, 'present', 'brodie', '#2e3645'], [23.9, 6.6, 2.4, 'aim', 'brodie', '#2e3645'], [22.8, 7.4, 2.4, 'present', 'brodie', '#2e3645'], [9.4, 12.2, 1.4, 'urge', 'brodie', '#2e3645'], [2.6, 11.4, .6, 'crouch', 'brodie', '#2e3645'],
         [-17, 24.6, .6, 'urge', 'police', '#2c3242'], [-6.6, 23.6, -.7, 'present', 'brodie', '#38425a'], [-27.4, -2.4, -.6, 'crouch', 'brodie', '#38425a'], [-30.6, -.6, -1.4, 'look', 'brodie', '#38425a'],
-        [-16.2, 28.6, -2.6, 'wait', 'coat-woman', '#6b5a52'], [-14.8, 29.6, -2.9, 'talk', 'cloche-woman', '#5b5566'], [-15.4, 28.3, 2.9, 'look', 'girl', '#8a5a4e'],
+        [-16.2, 28.6, -2.6, 'wait', 'skirt-woman', '#6b5a52'], [-14.8, 29.6, -2.9, 'talk', 'utility-woman', '#5b5566'], [-15.4, 28.3, 2.9, 'look', 'girl', '#8a5a4e'],
         [30, 13, -2.2, 'look', 'brodie', '#6b6748'], [33.6, 15.4, -2.6, 'aim', 'brodie', '#6b6748'], [36.4, 12.6, -1.8, 'present', 'brodie', '#6b6748'],
     ] as [number, number, number, ClipName, string, string][]).map(([x, z, facing, clip, kind, tint], i): Member => ({ kind, position: [x, .28, z], facing, clip, tint, phase: i * 1.7, size: kind === 'girl' ? .72 : .97 + i % 3 * .02 })), []);
     // families hurry across the square and down into the shelter
-    const going = useMemo<Member[]>(() => ['coat-man', 'coat-woman', 'skirt-woman', 'cap-man', 'tailored-woman', 'boy', 'cap-worker', 'cloche-woman'].map((kind, i): Member => ({ kind, position: [0, 0, 0], clip: 'walk', tint: ['#5f5a52', '#6b4f48', '#4d5668', '#6a6048'][i % 4], phase: i * .43, size: kind === 'boy' ? .74 : 1 })), []);
+    const going = useMemo<Member[]>(() => ['coat-man', 'skirt-woman', 'scarf-woman', 'cap-man', 'tailored-woman', 'boy', 'cap-worker', 'utility-woman'].map((kind, i): Member => ({ kind, position: [0, 0, 0], clip: 'walk', tint: ['#5f5a52', '#6b4f48', '#4d5668', '#6a6048'][i % 4], phase: i * .43, size: kind === 'boy' ? .74 : 1 })), []);
     const drive = useMemo(() => {
         const path = new THREE.CatmullRomCurve3([[17, 42], [8, 36], [-1, 31.5], [-6.4, 28], [-8.6, 24.8], [-8.7, 21.6]].map(([x, z]) => new THREE.Vector3(x, 0, z))), p = new THREE.Vector3(), t = new THREE.Vector3();
         return (live: Live[], time: number) => live.forEach((m, i) => {

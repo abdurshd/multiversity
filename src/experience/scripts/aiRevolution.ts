@@ -659,12 +659,12 @@ export const aiRevolutionScript: ExperienceScript = {
             environment: 'ai-border',
             next: 'ending',
             cast: [
-                { id: 'maya', position: m(3.2, 0, -8.4), facing: -.3, pose: 'idle' },
-                { id: 'ines', position: m(4.6, 0, -9), facing: -.5, pose: 'idle' },
+                { id: 'maya', position: m(3.2, 0, -8.4), facing: -.3, pose: 'idle', then: { line: 1, position: m(6.5, .04, -11.1), facing: -1.45, pose: 'sit' } },
+                { id: 'ines', position: m(4.6, 0, -9), facing: -.5, pose: 'idle', then: { line: 1, position: m(5.4, 0, -13.1), facing: -1.1 } },
             ],
             shots: [
                 { path: [m(1.7, 1.9, -5.2), m(2, 1.8, -5.7)], lookPath: [m(3.7, 1.5, -8.6)], duration: 9, fov: 46 },
-                { path: [m(-1.6, 3.6, 2), m(-2.4, 6, 8)], lookPath: [m(3, 1.6, -9), m(1, 3, -20)], duration: 10, fov: 50 },
+                { path: [m(2.4, 1.5, -9), m(-1.6, 4.4, 1)], lookPath: [m(6.4, .9, -11.2), m(5, 1.7, -12)], duration: 10, fov: 46 },
             ],
             narration: [
                 say(INES, 'You could go home, Doctor. Rosa would drive you. I will say that I did it alone.'),

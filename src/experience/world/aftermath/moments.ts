@@ -148,13 +148,13 @@ export const MOMENTS: Record<string, Moment[] | undefined> = {
     }],
     'berlin-lost': [{
         at: [6, 0, 20], walks: [{ kinds: ['m1'], from: [-12, 2.6], to: [5.4, -2.6], count: 18, files: 2, gap: 1.7, tints: GI_TINTS }],
-        people: [...all('coat-woman', undefined, [[-3.6, 3.4, 2.9, 'wait'], [2.4, 3, -2.8, 'look']]), ...all('coat-man', '#5d5248', [[-2.4, 3.7, 3, 'look'], [1.2, 3.6, -3, 'think'], [3.7, 3.7, -2.7, 'wait']]), ...all('headscarf-woman', undefined, [[-5, 3.7, 2.7, 'wait']]), ...all('boy', undefined, [[-1.5, 3, 3, 'cheer']]),
+        people: [...all('utility-woman', undefined, [[-3.6, 3.4, 2.9, 'wait'], [2.4, 3, -2.8, 'look']]), ...all('coat-man', '#5d5248', [[-2.4, 3.7, 3, 'look'], [1.2, 3.6, -3, 'think'], [3.7, 3.7, -2.7, 'wait']]), ...all('headscarf-woman', undefined, [[-5, 3.7, 2.7, 'wait']]), ...all('boy', undefined, [[-1.5, 3, 3, 'cheer']]),
             ...all('officer', '#9b916a', [[6.6, .4, -1.2, 'look']]), ...all('soviet-officer', undefined, [[-1.4, -5.6, .1, 'breathe'], [.4, -5.8, 0, 'talk']])],
         props: [['lorry', 7.4, -3.4, 1.9], ['lorry', 4.6, -9, 2.2], ['jeep', -7, -3.6, 1.1], ['stores', 3.6, .6, .5]],
     }, {
         // a meeting of strikers round a man on a crate
         at: [62, 0, 22], people: [...all('worker', undefined, [[0, -.6, .1, 'argue', .94]]), ...all('coat-man', '#5b5148', [[-1.6, 1.2, 2.6, 'listen'], [.3, 1.6, 3.1, 'clap'], [2, 1.1, -2.6, 'cheer'], [-3.1, 1.9, 2.4, 'cheer'], [3.5, 2, -2.4, 'listen'], [-4.4, .4, 1.8, 'clap'], [-2.6, 3.1, 2.7, 'listen'], [1.2, 3, -2.9, 'cheer']]),
-            ...all('cap-worker', undefined, [[-.8, 2.5, 2.9, 'cheer'], [2.9, .2, -2.1, 'clap'], [4.6, .8, -2, 'cheer'], [-2.6, .3, 2, 'listen'], [-3.8, 3.4, 2.6, 'clap'], [2.8, 3.4, -2.7, 'listen']]), ...all('coat-woman', undefined, [[-1.9, 2.2, 2.8, 'clap'], [4, 3.2, -2.5, 'listen']]), ...all('cap-man', undefined, [[-5.2, 1.8, 2.1, 'listen'], [5.6, 2.2, -2.1, 'clap'], [-1.8, -1.6, .4, 'breathe'], [1.8, -1.7, -.4, 'breathe']])],
+            ...all('cap-worker', undefined, [[-.8, 2.5, 2.9, 'cheer'], [2.9, .2, -2.1, 'clap'], [4.6, .8, -2, 'cheer'], [-2.6, .3, 2, 'listen'], [-3.8, 3.4, 2.6, 'clap'], [2.8, 3.4, -2.7, 'listen']]), ...all('utility-woman', undefined, [[-1.9, 2.2, 2.8, 'clap'], [4, 3.2, -2.5, 'listen']]), ...all('cap-man', undefined, [[-5.2, 1.8, 2.1, 'listen'], [5.6, 2.2, -2.1, 'clap'], [-1.8, -1.6, .4, 'breathe'], [1.8, -1.7, -.4, 'breathe']])],
         props: [['crate', 0, -.6, 0]],
     }],
     'invasion-fails': [{
@@ -169,7 +169,7 @@ export const MOMENTS: Record<string, Moment[] | undefined> = {
     }],
     'convoy-through': [{
         at: [28, 0, -18],
-        people: [...all('coat-woman', undefined, [[-1.8, .4, -1.9, 'cheer'], [1.4, 1.2, -2, 'cheer'], [3.6, -.4, -1.7, 'clap']]), ...all('coat-man', '#5d5248', [[-.6, -.6, -1.7, 'cheer'], [2.4, .2, -1.8, 'cheer'], [5, .8, -1.8, 'cheer'], [-3.4, 1.4, -2.1, 'cheer']]), ...all('headscarf-woman', undefined, [[.4, .8, -1.9, 'cheer'], [4.4, 2, -2, 'cheer']]), ...all('boy', undefined, [[-1.1, 1.3, -1.9, 'cheer'], [2.9, 1.4, -1.9, 'cheer']]), ...all('girl', undefined, [[-2.5, -.6, -1.7, 'cheer']])],
+        people: [...all('utility-woman', undefined, [[-1.8, .4, -1.9, 'cheer'], [1.4, 1.2, -2, 'cheer'], [3.6, -.4, -1.7, 'clap']]), ...all('coat-man', '#5d5248', [[-.6, -.6, -1.7, 'cheer'], [2.4, .2, -1.8, 'cheer'], [5, .8, -1.8, 'cheer'], [-3.4, 1.4, -2.1, 'cheer']]), ...all('headscarf-woman', undefined, [[.4, .8, -1.9, 'cheer'], [4.4, 2, -2, 'cheer']]), ...all('boy', undefined, [[-1.1, 1.3, -1.9, 'cheer'], [2.9, 1.4, -1.9, 'cheer']]), ...all('girl', undefined, [[-2.5, -.6, -1.7, 'cheer']])],
     }, {
         at: [-31, 0, 6], litters: [{ kinds: ['general', 'm1'], from: [-4, -8], to: [5.4, 3.4], phase: .1 }],
         people: [...all('m1', GI, [[-2.2, .8, 2.7, 'think'], [.4, 1.4, 3, 'look'], [4.6, -.6, -1, 'rest'], [5.4, .6, -1.3, 'rest']]), ...all('police-armed', '#7d7850', [[-1.8, -6.6, .1, 'breathe'], [.4, -7, 0, 'look'], [2.6, -6.6, -.2, 'breathe']]), ...all('soviet-officer', undefined, [[-.6, -5.8, .1, 'look']])],

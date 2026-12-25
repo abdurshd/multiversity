@@ -100,9 +100,9 @@ const guard = (x: number, z: number, facing: number, clip: ClipName, phase: numb
 const GUARDS: Member[] = [guard(-5.4, .1, 0, 'look', 1), guard(-2.2, -.2, .2, 'wait', 4), guard(3.4, 0, -.1, 'look', 6), guard(5.9, .2, -.3, 'wait', 2), guard(-6.1, -3.9, 1, 'talk', 3), guard(6.4, -4.4, -1.2, 'think', 5), guard(-9.2, -4.5, 1.4, 'argue', 2)];
 /** They walk out over the bridge, and some of them turn round once. */
 const WALKERS = people(NIGHT_KINDS, 74, 928, r => [(r() * 2 - 1) * 6.4, 4 - r() * 88], Math.PI, ['stroll', 'walk', 'walk'], .9);
-const ACROSS = people(['coat-man', 'coat-woman', 'headscarf-woman', 'elder-coat', 'cap-man', 'winter-woman', 'winter-man', 'girl'], 58, 813, r => [(r() * 2 - 1) * 6, 4 - r() * 88], Math.PI, ['stroll', 'walk', 'walk'], .9);
+const ACROSS = people(['coat-man', 'utility-woman', 'scarf-woman', 'elder-coat', 'cap-man', 'dress-woman', 'winter-woman', 'girl'], 58, 813, r => [(r() * 2 - 1) * 6, 4 - r() * 88], Math.PI, ['stroll', 'walk', 'walk'], .9);
 const stream = (live: Live[], _time: number, dt: number) => live.forEach((l, i) => { l.z -= Math.min(dt, .1) * (1.15 + i % 5 * .12); if (l.z < -92) l.z = 4 + i % 7; });
-const FAMILIES = people(['coat-man', 'coat-woman', 'headscarf-woman', 'elder-coat', 'boy', 'girl', 'cap-man', 'winter-woman'], 46, 1961, r => [(r() * 2 - 1) * 6.6, 5 + r() * 26], Math.PI, ['wait', 'look', 'breathe', 'talk', 'think', 'idle'], 1.1);
+const FAMILIES = people(['coat-man', 'utility-woman', 'scarf-woman', 'elder-coat', 'boy', 'girl', 'cap-man', 'dress-woman'], 46, 1961, r => [(r() * 2 - 1) * 6.6, 5 + r() * 26], Math.PI, ['wait', 'look', 'breathe', 'talk', 'think', 'idle'], 1.1);
 function buildCase() { return join([piece(box(.62, .42, .2, .03), '#6b4a30', [0, .22, 0]), piece(box(.63, .03, .21), '#3c2819', [0, .32, 0]), piece(new TorusGeometry(.06, .012, 7, 16, Math.PI), '#3c2819', [0, .43, 0])]); }
 const CASES: Spot[] = FAMILIES.filter((_, i) => i % 2 === 0).map(({ position: [x, , z] }, i) => ({ at: [x + .5, 0, z + .1], turn: i * 1.3, size: .8 + i % 3 * .16, tint: ['#ffffff', '#c9b9a0', '#8f98a0'][i % 3] }));
 const TREES = Array.from({ length: 22 }, (_, i) => ({ at: [(i % 2 ? 1 : -1) * (15 + i % 5 * 5) * M, 0, (18 + i * 3) * M] as Vec3, tall: (8 + i % 4) * M, species: i % 3 ? 'linden' as const : 'poplar' as const }));

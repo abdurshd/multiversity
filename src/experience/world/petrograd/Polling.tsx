@@ -27,7 +27,7 @@ function buildPolling() {
 }
 
 const CLOTH = ['#5a4a3c', '#6b5a48', '#4b4a48', '#6d5560', '#4f5a52', '#57503f'];
-const WAITING = ['headscarf-woman', 'worker', 'headscarf-woman', 'cap-worker', 'cloche-woman', 'headscarf-woman', 'greatcoat-1917', 'headscarf-woman', 'coat-man', 'headscarf-woman', 'cap-man'];
+const WAITING = ['headscarf-woman', 'worker', 'headscarf-woman', 'cap-worker', 'victorian-woman-3', 'headscarf-woman', 'greatcoat-1917', 'headscarf-woman', 'coat-man', 'headscarf-woman', 'cap-man'];
 const PEOPLE: Member[] = [
     { kind: 'suit-man', position: [.2, 0, -.95], facing: 0, clip: 'listen', tint: '#3f4650' }, { kind: 'victorian-elder', position: [1.1, 0, -.95], facing: -.2, clip: 'think', tint: '#4b4a48', phase: 2 }, { kind: 'worker', position: [-.9, 0, -1], facing: .2, clip: 'look', tint: '#5a4a3c', phase: 4 },
     { kind: 'greatcoat-1917', position: [-4.5, 0, 1.1], facing: 2.9, clip: 'think', tint: '#6d6656', phase: 1 },
