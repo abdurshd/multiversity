@@ -42,6 +42,9 @@ function Rain({ animate }: { animate: boolean }) {
     </lineSegments>;
 }
 
+/** On election day the sun stands over the street and not behind the houses. */
+const NOON: [number, number, number] = [-12, 34, 48];
+
 /** Petrograd in 1917: the bread street before Smolny, or the hall inside it. */
 export function Petrograd1917({ interior, animate = true, visiting = false }: { interior: boolean; animate?: boolean; visiting?: boolean }) {
     const beat = useCurrentBeat();
@@ -56,6 +59,7 @@ export function Petrograd1917({ interior, animate = true, visiting = false }: { 
     return <group scale={METRE}>
         {uprising && <October settled={ending === 'consolidation'} onFoot={id === 'october-court'} />}
         {hungry && <Mood top="#2f3f4c" horizon="#7f908f" sun="#b8d4e1" cover={.95} />}
+        {id === 'polling-day' && <Mood top="#5b7185" horizon="#c6cac4" sun="#f6e6cb" cover={.7} sunAt={NOON} glare="#ffe9cb" />}
         <WetStreet animate={animate} />
         {!uprising && <GrainYard empty={hungry} />}
         {!visiting && !uprising && <NewsStand />}

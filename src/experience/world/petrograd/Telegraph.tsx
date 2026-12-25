@@ -3,7 +3,6 @@ import { useMemo } from 'react';
 import { BoxGeometry, CanvasTexture, CylinderGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, type BufferGeometry } from 'three';
 import { join, piece } from '../../battle/machines';
 import { Crowd, type Member } from '../../people/Crowd';
-import { Notable } from '../../people/Figures';
 import { useCurrentBeat } from '../../store';
 import type { Vec3 } from '../../types';
 import { Chairs, type Place } from '../Furniture';
@@ -86,7 +85,11 @@ const CLERKS: Member[] = ROWS.flatMap((z, r) => PLACES.map((x, i): Member | null
 /** Men of the Keksholm regiment at the doors and the switchboard; the clerks who have stopped working stand together. */
 const GUARD: Member[] = [[-7.6, 1.6, 1.9, 'breathe'], [7.7, .2, -1.7, 'breathe'], [-3.4, -9.3, .5, 'look'], [3.5, -9.2, -.4, 'wait'], [-7.8, -6, 1.5, 'wait']].map(([x, z, facing, clip], i) => ({ kind: i === 3 ? 'sailor' : 'greatcoat-1917', position: [x as number, 0, z as number], facing: facing as number, clip: clip as Member['clip'], phase: i * 2.1, tint: '#6d6656' }));
 const STRIKE: Member[] = [[6.3, 2.3, -2.4, 'argue', 'suit-man'], [7.1, 2.9, -2.1, 'listen', 'blouse-woman'], [5.7, 3.2, -2.7, 'talk2', 'victorian-elder'], [6.6, 3.7, -2.5, 'wait', 'cloche-woman']].map(([x, z, facing, clip, kind], i) => ({ kind: kind as string, position: [x as number, 0, z as number], facing: facing as number, clip: clip as Member['clip'], phase: i * 1.3, tint: ['#4d5560', '#7a6455', '#575049', '#6d6a62'][i] }));
-const RAIL: Member[] = [[1.3, .5, -2.5, 'argue', 'cap-worker'], [2.2, .1, -2.1, 'wait', 'worker'], [-1.7, -.1, 1.7, 'listen', 'coat-man']].map(([x, z, facing, clip, kind], i) => ({ kind: kind as string, position: [x as number, 0, z as number], facing: facing as number, clip: clip as Member['clip'], phase: i * 1.6, tint: ['#4a4b4c', '#5a4a3c', '#57503f'][i] }));
+const RAIL: Member[] = [[1.3, .5, -2.5, 'argue', 'cap-worker'], [2.2, .1, -2.1, 'wait', 'worker'], [.3, .9, 1.9, 'listen', 'coat-man']].map(([x, z, facing, clip, kind], i) => ({ kind: kind as string, position: [x as number, 0, z as number], facing: facing as number, clip: clip as Member['clip'], phase: i * 1.6, tint: ['#4a4b4c', '#5a4a3c', '#57503f'][i] }));
+
+/** The man from the committee who has come with you. */
+const envoy = (facing: number, clip: Member['clip']): Member[] => [{ kind: 'suit-elder', position: [-1.5, 0, 1.15], facing, clip, phase: 2.2, tint: '#4a4742' }];
+const ENVOY = envoy(2.4, 'think'), ENVOY_TALKING = envoy(1.3, 'talk');
 
 const HIGH = 10.6, BACK: Opening[] = [], SIDE: Opening[] = [-6, 1.5].map(at => ({ at, y: 3.2, w: 3.5, h: 5.6 }));
 
@@ -110,9 +113,9 @@ export function Telegraph1917() {
             <Crowd members={CLERKS} metre={1} />
             <Crowd members={GUARD} metre={1} />
             <Crowd members={rail ? RAIL : STRIKE} metre={1} />
+            <Crowd members={rail ? ENVOY_TALKING : ENVOY} metre={1} />
             {ROWS.map((z, i) => <group key={z}>{[-3.8, 3.8].map(x => <pointLight key={x} position={[x, 1.75, z + .2]} color="#ffd38c" intensity={i ? 34 : 42} distance={13} decay={2} />)}</group>)}
             <pointLight position={[0, 4.4, 2.5]} color="#ffe0b0" intensity={46} distance={24} decay={2} />
         </group>
-        <Notable model="delegate" at={[-1.5 * M, .01, 1.15 * M]} facing={rail ? 1.3 : 2.4} metre={M} clip={rail ? 'talk' : 'think'} />
     </>;
 }

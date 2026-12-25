@@ -14,7 +14,7 @@ const HALL: [number, number, number][] = [
     ...[-1.6, -.2, 1.2, 2.6, 4, 5.4, 6.8, 8.2].flatMap((z): [number, number, number][] => [[-3.2, z, 1.35], [3.2, z, 1.35]]), ...[.62, .82, 1.02, 1.22, 1.42].flatMap((a): [number, number, number][] => [-1, 1].map((s): [number, number, number] => [s * Math.sin(a) * 7.7, -9 + Math.cos(a) * 7.7, 1.4])),
     [0, -10.3, 1.3], [-3, -8.7, 1.1], [3, -8.7, 1.1], [-3.6, -4.6, .5], [1.1, 2.5, .4], [3.8, -8.3, .4],
 ];
-const hall = (start: [number, number]) => ({ player: 'witness', start: [start[0], .1, start[1]] as [number, number, number], facing: Math.PI, bounds: [-12, 12, -15.6, 14] as [number, number, number, number], blocks: HALL.map(block) });
+const hall = (start: [number, number]) => ({ player: 'witness', start: [start[0], .1, start[1]] as [number, number, number], facing: Math.PI, bounds: [-12, 12, -15.6, 1.8] as [number, number, number, number], blocks: HALL.map(block) });
 
 export const leninRevolutionScript: ExperienceScript = {
     "chapterId": "lenin-revolution",
@@ -746,7 +746,7 @@ export const leninRevolutionScript: ExperienceScript = {
             place: { title: 'The Tauride Palace', subtitle: 'Night of 18–19 January 1918' },
             prompt: 'It is after four in the morning. Your party has left the hall. You have been sent back in to see how it ends.',
             camera: { position: [2, 7, 16], target: [0, 4, -20] },
-            walk: hall([.4, 9.6]),
+            walk: hall([.4, .8]),
             deeds: [{
                 id: 'candles', at: [9.4, .1, -11.4], verb: 'Lift the box',
                 carry: { thing: 'candles', to: [-6.3, .1, -8], verb: 'Hand it over' },
@@ -783,7 +783,7 @@ export const leninRevolutionScript: ExperienceScript = {
             place: { title: 'The Tauride Palace', subtitle: '18 January 1918' },
             prompt: 'The Assembly is sitting. From today your committee is one voice among many. Go in and find out what that sounds like.',
             camera: { position: [2, 7, 16], target: [0, 4, -20] },
-            walk: hall([.4, 9.6]),
+            walk: hall([.4, .8]),
             murmurs: [
                 { id: 'open-sentry', kind: 'sailor', at: [1.9, .1, 4.4], facing: -1.4, clip: 'wait', tint: '#33404e', line: 'We are here to guard them. I had to ask twice.' },
                 { id: 'open-clerk', kind: 'blouse-woman', at: [6.6, .1, -14.6], facing: -.6, clip: 'look', tint: '#6d6a62', line: 'Seven hundred names. I can already spell most of them.' },
@@ -814,7 +814,7 @@ export const leninRevolutionScript: ExperienceScript = {
             place: { title: 'The Tauride Palace', subtitle: 'January 1918 · No sitting today' },
             prompt: 'The Assembly will meet when order returns, your committee has decided. Until then somebody has to lock the hall. That is you.',
             camera: { position: [2, 7, 16], target: [0, 4, -20] },
-            walk: hall([.4, 9.6]),
+            walk: hall([.4, .8]),
             murmurs: [
                 { id: 'empty-lamp', kind: 'cap-worker', at: [1.9, .1, 4.4], facing: -1.4, clip: 'look', tint: '#4f4a42', line: 'One lamp is allowed. I change which one, so that none is offended.' },
             ],
