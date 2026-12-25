@@ -21,6 +21,10 @@ const COURT = night([
     { at: [0, -29.4], count: 13, wide: 5, deep: 4.6, facing: Math.PI, clip: 'walk' }, { at: [1, -24.6], count: 9, wide: 5, deep: 4, facing: Math.PI * .96 },
     { at: [8.6, -23.4], count: 6, wide: 2.6, deep: 3, facing: -1.9, kinds: TROOPS }, { at: [-9.6, -29.6], count: 6, wide: 2, deep: 3, facing: 1.2 }, { at: [1.6, -13.5], count: 9, wide: 9, deep: 3, facing: 2.9 }, { at: [8.6, -14.6], count: 6, wide: 3, deep: 4, facing: -2.3 },
 ], 17);
+/** For the walk through the court the way to the steps stays open. */
+const ON_FOOT = night([
+    ...FIRES.map((f, i) => ring(f, 9 - i)), { at: [8.8, -23.8], count: 6, wide: 1.8, deep: 3, facing: -1.9, kinds: TROOPS }, { at: [-9.4, -29.6], count: 6, wide: 1.8, deep: 3, facing: 1.2 }, { at: [8.4, -14.8], count: 7, wide: 2, deep: 4, facing: -2.3 }, { at: [-8.6, -11.4], count: 6, wide: 1.8, deep: 3, facing: 1.6 },
+], 29);
 /** In January there are fewer people and more guards. */
 const WINTER_GUARD = night([ring(FIRES[0], 6), ring(FIRES[1], 5), { at: [0, -31.9], count: 5, wide: 9, deep: .3, facing: 0, kinds: TROOPS, clip: 'breathe' }], 23);
 const STEPS: Member[] = [[-2.6, -34.9, 1.32, 0], [2.6, -34.9, 1.32, 0], [-5.2, -34.4, 1.15, .3], [5.1, -34.4, 1.15, -.3], [-.7, -33.9, .82, Math.PI], [.8, -34.5, 1.15, Math.PI], [1.7, -33.4, .5, Math.PI], [-1.6, -33.2, .5, 2.9]]
@@ -30,8 +34,8 @@ const RIDERS: Member[] = Array.from({ length: 9 }, (_, i) => ({ kind: ARMED[(i *
 const GUN = '#5a604b';
 const gun = () => join([buildFieldGun(GUN), buildQuickBarrel(GUN).rotateX(-.08).translate(0, 1.02, .1)]);
 
-export function October({ settled }: { settled: boolean }) {
-    const court = useMemo(() => settled ? WINTER_GUARD : COURT, [settled]);
+export function October({ settled, onFoot = false }: { settled: boolean; onFoot?: boolean }) {
+    const court = useMemo(() => settled ? WINTER_GUARD : onFoot ? ON_FOOT : COURT, [settled, onFoot]);
     return <>
         <Mood top="#0b121d" horizon="#39414d" sun="#8ea3c6" cover={.86} night />
         <hemisphereLight args={['#51648a', '#38302a', .85]} />
@@ -45,6 +49,6 @@ export function October({ settled }: { settled: boolean }) {
         <pointLight position={[0, 4.2, -34.2]} color="#ffd08a" intensity={190} distance={24} decay={2} />
         <pointLight position={[0, 9.4, -30]} color="#ffbe7a" intensity={260} distance={34} decay={2} />
         <Crowd metre={1} members={court} />
-        <Crowd metre={1} members={STEPS} />
+        <Crowd metre={1} members={onFoot ? STEPS.slice(0, 4) : STEPS} />
     </>;
 }

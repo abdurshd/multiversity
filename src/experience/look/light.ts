@@ -50,6 +50,8 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     // ── Timur: a high continental sky, dust and turquoise tiles
     'samarkand-day': { top: '#1f62a8', horizon: '#d9dcd2', sun: '#ffe6bd', cover: .12, high: .4, clouds: 'puffs', key: 1.16, air: .8, film: 'turquoise' },
     'samarkand-dusk': { cover: .16, high: .75, clouds: 'streaks', film: 'dusk' },
+    'bibi-khanym-1404': { top: '#1f62a8', horizon: '#d9dcd2', sun: '#ffe2b4', cover: .16, high: .4, clouds: 'puffs', key: 1.16, air: .8, film: 'turquoise' },
+    'samarkand-roof-1404': { cover: .04, high: 0, film: 'night' },
     'winter-march': { top: '#56718f', horizon: '#cfc9c8', sun: '#ffe0b8', cover: .5, high: .6, clouds: 'bank', key: 1.1, air: .78, haze: .0027, film: 'winter' },
     'great-wall': { top: '#47789f', horizon: '#e2cba0', cover: .1, high: .7, clouds: 'streaks', key: 1.12, haze: .0017, film: 'dust' },
     anatolia: { top: '#3673ab', horizon: '#e0d3b4', cover: .34, clouds: 'towers', key: 1.14, air: .82, film: 'dust' },
@@ -104,7 +106,7 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     'senate-1825': { clouds: 'bank', film: 'winter' }, 'senate-1825-dusk': { clouds: 'bank', film: 'winter' },
     'assembly-1825': { film: 'candle' }, 'winter-palace-1825': { film: 'candle' }, 'fortress-1826': { film: 'candle' },
     'siberia-1828': { clouds: 'streaks', high: .5, film: 'frost' },
-    'petrograd-1917': { clouds: 'bank', film: 'grey' }, 'smolny-1917': { film: 'candle' },
+    'petrograd-1917': { clouds: 'bank', film: 'grey' }, 'smolny-1917': { film: 'candle' }, 'telegraph-1917': { film: 'candle' }, 'tauride-1918': { film: 'candle' },
     'union-square-1991': { cover: .6, clouds: 'mackerel', film: 'eastern' }, 'union-hall-1991': { film: 'office' }, 'barricade-1991': { clouds: 'bank', fill: 1.3, film: 'night' },
     // ── Korea
     'seoul-1945': { top: '#3a7dbd', horizon: '#dfe0d2', cover: .32, clouds: 'towers', key: 1.12, air: .84, film: 'kodak' },

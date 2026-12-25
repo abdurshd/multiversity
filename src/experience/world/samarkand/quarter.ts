@@ -45,7 +45,7 @@ function mosque(s: Site) {
 }
 
 /** Poplar poles lashed together round the unfinished tower, with plank floors, ladders and a hoist. */
-function scaffold(f: Front, x: number, z: number) {
+export function scaffold(f: Front, x: number, z: number) {
     const r = 3.3, floors = 9, step = 3.3, rand = mulberry32(18);
     const post = (i: number, y: number): [number, number, number] => { const k = [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]][i % 8]; return [x + k[0] * r, y, z + k[1] * r]; };
     for (let i = 0; i < 8; i++) { const p = post(i, 0), top = floors * step + rand() * 2; f.rod(p, [p[0] + (rand() - .5) * .3, top, p[2]], .12, HUE.oak); }

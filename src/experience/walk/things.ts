@@ -150,6 +150,29 @@ interface ThingDef {
     steam?: boolean;
 }
 
+/** A plank with fired tiles from the kiln, turquoise and dark blue. */
+export function buildTiles() {
+    const wood = '#8a6440', out: BufferGeometry[] = [piece(new BoxGeometry(.5, .022, .32), wood, [0, .011, 0])];
+    for (const s of [-1, 1]) out.push(piece(new BoxGeometry(.018, .035, .32), '#6b4a2e', [s * .245, .03, 0]));
+    for (let i = 0; i < 12; i++) { const blue = i % 3 === 1; out.push(piece(new BoxGeometry(.095, .02, .085), '#c08a5c', [-.165 + (i % 4) * .11, .034, -.1 + Math.floor(i / 4) * .1], [0, (i % 5 - 2) * .04, 0]), piece(new BoxGeometry(.093, .006, .083), blue ? '#1d3f7c' : i % 5 ? '#1f97a3' : '#e8dfc8', [-.165 + (i % 4) * .11, .047, -.1 + Math.floor(i / 4) * .1], [0, (i % 5 - 2) * .04, 0])); }
+    for (const [x, z] of [[-.11, -.05], [.06, .04]]) out.push(piece(new CylinderGeometry(.05, .05, .018, 8), '#c08a5c', [x, .062, z]), piece(new CylinderGeometry(.049, .049, .006, 8), '#1f97a3', [x, .074, z]));
+    return join(out);
+}
+
+/** A river stone for the cairn. */
+export function buildStone() {
+    return join([piece(new SphereGeometry(.13, 16, 12), '#8d8982', [0, .09, 0], [.2, .4, .1], [1.25, .7, .95]), piece(new SphereGeometry(.05, 10, 8), '#a29b90', [.09, .14, .05], [0, 0, 0], [1.1, .6, 1])]);
+}
+
+/** A grocer's box with candles, and bread wrapped in newspaper. */
+export function buildCandles() {
+    const wood = '#9a774c', out: BufferGeometry[] = [piece(new BoxGeometry(.42, .018, .28), wood, [0, .009, 0])];
+    for (const s of [-1, 1]) out.push(piece(new BoxGeometry(.42, .14, .014), '#ab8656', [0, .08, s * .135]), piece(new BoxGeometry(.014, .14, .28), wood, [s * .205, .08, 0]));
+    for (let i = 0; i < 16; i++) out.push(piece(new CylinderGeometry(.012, .013, .21, 9), i % 4 ? '#f1ead6' : '#e4d8b8', [-.17 + (i % 8) * .026, .12 + Math.floor(i / 8) * .02, -.05 + Math.floor(i / 8) * .07], [.12, 0, (i % 3 - 1) * .05]), piece(new CylinderGeometry(.0015, .0015, .02, 4), '#3a332b', [-.17 + (i % 8) * .026, .234 + Math.floor(i / 8) * .02, -.04 + Math.floor(i / 8) * .07]));
+    for (const [z, t] of [[-.05, .2], [.06, -.15]]) out.push(piece(new BoxGeometry(.15, .08, .1), '#ddd6c2', [.11, .12, z], [0, t, .06]), piece(new BoxGeometry(.13, .002, .012), '#6d675c', [.11, .162, z], [0, t, .06]), piece(new BoxGeometry(.1, .002, .008), '#6d675c', [.11, .163, z + .025], [0, t, .06]));
+    return join(out);
+}
+
 export const THINGS: Record<ThingId, ThingDef> = {
     jar: { build: buildJar, grip: { half: .17, up: -.24, ahead: .36 }, hands: .2, roughness: .42, metalness: 0 },
     soup: { build: buildSoup, grip: { half: .24, up: -.27, ahead: .4 }, hands: .22, roughness: .32, metalness: .55, steam: true },
@@ -164,5 +187,8 @@ export const THINGS: Record<ThingId, ThingDef> = {
     loaf: { build: buildLoaf, grip: { half: .3, up: -.24, ahead: .36 }, hands: .02, roughness: .85, metalness: 0 },
     flask: { build: buildFlask, grip: { half: .235, up: -.22, ahead: .37 }, hands: .02, roughness: .4, metalness: .25, steam: true },
     stretcher: { build: buildStretcher, grip: { half: .28, up: -.52, ahead: .2 }, hands: .85, roughness: .9, metalness: 0 },
+    tiles: { build: buildTiles, grip: { half: .255, up: -.18, ahead: .38 }, hands: .02, roughness: .4, metalness: 0 },
+    stone: { build: buildStone, grip: { half: .15, up: -.22, ahead: .32 }, hands: .08, roughness: .93, metalness: 0 },
+    candles: { build: buildCandles, grip: { half: .22, up: -.24, ahead: .36 }, hands: .08, roughness: .85, metalness: 0 },
     basket: { build: buildBasket, grip: { half: .22, up: -.26, ahead: .38 }, hands: .17, roughness: .8, metalness: 0 },
 };

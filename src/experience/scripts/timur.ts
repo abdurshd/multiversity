@@ -36,6 +36,23 @@ const khanCrisis: ChoiceBeat = {
     ],
 };
 
+/** Places on the building site and on the ice are given in metres: [x, z, radius]. */
+const METRE = 1.8;
+const block = ([x, z, r]: [number, number, number]): [number, number, number] => [x * METRE, z * METRE, r * METRE];
+const SITE: [number, number, number][] = [
+    // the pit and the earth thrown out of it
+    [-12.7, -4.5, 2.1], [-10, -4.5, 2.1], [-7.3, -4.5, 2.1], [-12.7, -7.6, 2.1], [-10, -7.6, 2.1], [-7.3, -7.6, 2.1], [-16.8, -4, 2], [-17.4, -7.6, 2.2], [-12.4, -11.6, 2.2], [-8.6, -11.4, 1.7], [-16.2, -10.8, 2],
+    // the Emir's litter and his guards
+    [-2.9, -6, 1.9], [-4.6, -3.4, .6], [-4.2, -8.6, .6], [-1, -8.3, .5],
+    // tile cutters, kiln, elephant, the table with the plan, bricks and pillars
+    [9.4, 6, 1], [12, 6.5, 1], [10.3, 8.4, 1], [9.1, 5.1, .5], [13.1, 6.2, .5], [5.4, 7.2, .5], [14.4, -2.6, 2], [12, -3.6, 1], [14.8, -.4, .7], [8.6, -10.8, 2.5], [1.6, -13.4, 1.4], [-15.2, 5.6, 1.9], [17.2, -9, 2], [-2, -14.2, 1.7], [17.2, 7.6, 2.6], [15.3, 7.2, .5],
+];
+const ICE: [number, number, number][] = [
+    [-6.4, .4, 2.5], [7.2, -4.6, 2.8], [-7.4, -11, 3], [6.8, -15.4, 2.4], [-6, -20.6, 2], [-3.7, -14, 1.8], [-2.2, -7.4, .5],
+    [6.2, 11, 1.8], [-5.6, 10.9, .9], [-4.9, 9.6, .5], [-6.4, 10, .5], [-7.1, 11.2, .5], [8.3, 9.3, .5], [2.9, 12.3, .5],
+];
+const ROOF: [number, number, number][] = [[-5.6, 4.4, 2], [-3.4, 5.2, .5], [-5.8, -.6, 1.1], [-4.4, -.6, 1.1], [1.9, 1.1, .9], [-2.6, 1.2, .5], [.2, -4.1, .5], [1.35, -3.7, .45], [-.75, -3.5, .45], [-6.6, 1.1, .5]];
+
 export const timurScript: ExperienceScript = {
     chapterId: 'timur-legacy',
     title: "The Iron Emir's Last Campaign",
@@ -47,6 +64,20 @@ export const timurScript: ExperienceScript = {
         { when: 'camels-watered', text: 'The camel drivers of the square told it for years: on the day the council met, somebody from the court carried water to their animals.' },
         { when: 'letter-early', text: 'The courier of that winter lived to be old. He liked to tell how the Emir had broken the seal with his own thumb.' },
         { when: 'letter-late', text: 'The courier of that winter never forgave himself the hours he lost on the ice. By the time he came, others had to read the letter aloud.' },
+        { when: 'tiles-brought', text: 'High on the great mosque one blue star has your name scratched on its back. Nobody will ever see it. The tile cutters thought you should know.' },
+        { when: 'crafts-free', text: 'The great gate stayed unfinished for years. But in Shiraz and in Damascus there were houses with a blue star over the door, and people there knew where it came from.' },
+        { when: 'crafts-paid', text: 'Behind the great mosque grew a quarter where five languages were spoken in one street. The children spoke a sixth, made of all the others.' },
+        { when: 'crafts-kept', text: 'The great mosque had been built too fast. Within a few years bricks were falling on the people at prayer. The men who had laid them could have said why.' },
+        { when: 'page-read', text: 'Khalil Sultan forgave his grandfather. He never forgave the scribe who had read out the page.' },
+        { when: 'queen-spoke', text: 'There was no child. Saray Mulk Khanum had known that very well. But Shad Mulk lived, and Khalil loved her as long as he lived.' },
+        { when: 'page-torn', text: 'One page is missing from the marriage book of that year. You can still feel the edge where it was torn out.' },
+        { when: 'stone-laid', text: 'The heap of stones by the river is still there. Shepherds call it a grave, though nobody lies in it. One stone was taken away again. It was yours.' },
+        { when: 'boy-flattery', text: 'Ulugh Beg grew up to trust no chronicle. He preferred the sky, because nobody could give it orders.' },
+        { when: 'boy-measure', text: 'On a hill outside Samarkand, Ulugh Beg built an arc of stone forty metres in radius and measured the stars: one thousand and eighteen. When people asked him why, he said that somebody had once told him to write only what can be counted.' },
+        { when: 'boy-asked', text: 'Among Ulugh Beg\'s papers lay a child\'s page about his grandfather. It held one sentence, crossed out three times.' },
+        { when: 'ships-asked', text: 'The Genoese kept the letter that promised open markets. A hundred years later their lawyers were still quoting it.' },
+        { when: 'ships-forced', text: 'In Pera they remembered the letter longer than the war. Every family had packed a chest that night.' },
+        { when: 'kings-told', text: 'In Paris a clerk laid the Emir\'s letter in a chest with the treaties. It is still there: a narrow strip of paper, in Persian, and very polite.' },
     ],
 
     characters: {
@@ -77,7 +108,7 @@ export const timurScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'intro',
             environment: 'samarkand-day',
-            next: 'explore-city',
+            next: 'mosque-site',
             cast: [
                 { id: 'timur', position: [0, 0, 13], facing: 0.08, pose: 'command' },
                 { id: 'shahrukh', position: [-2.5, 0, 12], facing: 0.37, pose: 'idle' },
@@ -96,6 +127,171 @@ export const timurScript: ExperienceScript = {
                 { speaker: 'The Chronicle', text: 'Architects raise one last monument above the city as soldiers gather beyond the walls.', hold: 3.5 },
                 { speaker: 'The Chronicle', text: 'In 1405 Timur marched toward Ming China, fell ill at Otrar and died. His heirs fought over the empire he left behind.', hold: 3.5 },
                 { speaker: 'The Chronicle', text: 'Tonight the army still waits. Walk the city, then advise the Emir at his war council.', hold: 3 },
+            ],
+        },
+
+        'mosque-site': {
+            kind: 'explore',
+            id: 'mosque-site',
+            environment: 'bibi-khanym-1404',
+            place: { title: 'The Great Mosque', subtitle: 'Samarkand · Autumn 1404' },
+            prompt: 'You keep the Emir\'s register. By noon he wants two numbers: how many hands, and how many days until the gate stands.',
+            camera: { position: [4, 9, 32], target: [0, 6, -30] },
+            walk: { player: 'witness', start: [3.6, 2.7, 19.4], facing: Math.PI, bounds: [-31, 30.4, -24.6, 21.8], blocks: SITE.map(block) },
+            deeds: [{
+                id: 'tiles', at: [26.6, 3.9, -.3], verb: 'Take the tiles',
+                carry: { thing: 'tiles', to: [9.7, 2.7, 13], verb: 'Set them down' },
+                flag: 'tiles-brought', name: 'Tile cutter from Isfahan',
+                reply: 'Gently. This one is the eye of the star. If it breaks, the other eleven are wrong.',
+            }],
+            murmurs: [
+                { id: 'works-lime', kind: 'timurid-man', at: [-5.4, 2.7, 15.6], facing: .6, clip: 'wait', tint: '#8d5a3c', line: 'Night shift again. My wife says I married the wall.' },
+                { id: 'works-pillar', kind: 'timurid-elder', at: [22.4, 2.7, 4.4], facing: -1.4, clip: 'look', tint: '#b7a27a', line: 'Four hundred and eighty pillars. I have dreamed of every one.' },
+                { id: 'works-boy', kind: 'boy', at: [-14, 2.7, 6], facing: 2.8, clip: 'look', tint: '#a98a5c', line: 'Yesterday he threw them a whole roast sheep. I got a rib.' },
+            ],
+            hotspots: [
+                {
+                    id: 'works-pit', icon: '⛏', position: [-13.6, 3.1, -1.4], label: 'The pit',
+                    closeUp: { path: [[-5.4, 7.6, 3.4]], lookPath: [[-17.4, 1.6, -12]], duration: 1 },
+                    title: 'A gate torn down',
+                    description: 'The first gate stood here. The Emir came home from the war, looked up and called it low. The men who had built it paid with their lives. Now his litter stands at the edge from early morning. When the digging goes well, he has meat and coins thrown down to them.',
+                },
+                {
+                    id: 'works-elephants', icon: '🐘', position: [9.6, 3.1, -14.6], label: 'The elephants',
+                    closeUp: { path: [[5.6, 6.4, -10.4]], lookPath: [[15.6, 5.6, -20]], duration: 1 },
+                    title: 'Stone that walks',
+                    description: 'Ninety-five elephants pull marble from the quarries. They came from Delhi with the army, and so did their driver. He says they cannot sleep in the cold. Nobody has told him when he may go home, and he has stopped asking.',
+                },
+                {
+                    id: 'works-tiles', icon: '🔷', position: [14.8, 3.1, 7.4], label: 'The tile cutters',
+                    closeUp: { path: [[11.4, 6.6, 5]], lookPath: [[18.4, 3, 12.4]], duration: 1 },
+                    title: 'One star, five cities',
+                    description: 'Masters from Shiraz, Isfahan, Tabriz, Aleppo and Damascus cut one star between them. They share a drawing and hardly a word. None of them was asked whether he wanted to come. On the back of a tile, where nobody will look, one of them scratches the name of his street.',
+                },
+                {
+                    id: 'works-master', icon: '📐', position: [3.2, 3.1, -21], label: 'The master builder',
+                    closeUp: { path: [[8.6, 6.8, -16.8]], lookPath: [[1.8, 4.6, -26]], duration: 1 },
+                    title: 'The count',
+                    description: 'Five hundred men in the quarries, two hundred stone cutters here in the court. The master runs his thumb down your list. The gate can stand by spring, he says, if nobody leaves. And if you asked them, most of them would.',
+                    advancesTo: 'crafts-choice',
+                },
+            ],
+        },
+
+        'crafts-choice': {
+            kind: 'choice',
+            id: 'crafts-choice',
+            environment: 'bibi-khanym-1404',
+            title: 'The Register · The Great Mosque',
+            prompt: 'The Emir holds out his hand for your list. What does it say about the craftsmen?',
+            camera: { position: [6.4, 7.2, 4], target: [-4.6, 4.6, -11.4] },
+            options: [
+                {
+                    id: 'free-crafts', label: 'Let them go who want to', icon: '🚪',
+                    description: 'Write that free men can finish the work. Many will leave before winter, and the gate will be late.',
+                    effects: { freedom: 10, strength: -3 }, flags: ['crafts-free'], next: 'crafts-free',
+                },
+                {
+                    id: 'pay-crafts', label: 'Pay them as masters', icon: '🪙',
+                    description: 'Wages from the war chest, and their families sent for. The treasurer will not forgive you.',
+                    effects: { diplomacy: 8, strength: -4 }, flags: ['crafts-paid'], next: 'crafts-wages',
+                },
+                {
+                    id: 'keep-crafts', historical: true, label: 'Keep them all, day and night', icon: '🔥',
+                    description: 'Torches, double shifts, and nobody leaves before the gate stands. The Emir wants to see it with his own eyes.',
+                    effects: { strength: 8, chaos: 5 }, flags: ['crafts-kept'], next: 'crafts-kept',
+                },
+            ],
+        },
+
+        'crafts-free': {
+            kind: 'cinematic',
+            id: 'crafts-free',
+            environment: 'bibi-khanym-1404',
+            next: 'feast',
+            shots: [
+                { path: [[8.6, 6.2, 19], [7.4, 6, 15]], lookPath: [[-1, 5.4, -4]], duration: 7, fov: 48 },
+                { path: [[-17, 13, 34], [-12, 16, 40]], lookPath: [[2, 14, -52]], duration: 8, fov: 52 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'By evening they are walking out through the gap in the wall. They take what they can carry: a hammer, a blanket, a child asleep on a shoulder.', hold: 3 },
+                { speaker: 'The Chronicle', text: 'A third of them stay. A master from Shiraz says he wants to see his dome closed first. The Emir looks at the empty scaffold and does not speak to you for a week.', hold: 3.2 },
+            ],
+        },
+
+        'crafts-wages': {
+            kind: 'cinematic',
+            id: 'crafts-wages',
+            environment: 'bibi-khanym-1404',
+            next: 'feast',
+            shots: [
+                { path: [[7.4, 6.6, -8.2], [5.6, 6.1, -9.4]], lookPath: [[1.6, 4.4, -16]], duration: 7, fov: 46 },
+                { path: [[27, 7, -7.4], [21.6, 6.2, -9.6]], lookPath: [[5, 4.4, -16.6]], duration: 8, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The queue reaches back to the pillars. For the first time their names stand next to a sum of silver and not next to a number of bricks.', hold: 3 },
+                { speaker: 'The Chronicle', text: 'Some send the money home. Some send for their wives. An old stone cutter from Delhi bites the coin, laughs and goes back to work.', hold: 3 },
+            ],
+        },
+
+        'crafts-kept': {
+            kind: 'cinematic',
+            id: 'crafts-kept',
+            environment: 'bibi-khanym-1404',
+            next: 'feast',
+            shots: [
+                { path: [[24, 22, 36], [17, 18, 27]], lookPath: [[2, 22, -66]], duration: 8, fov: 52 },
+                { path: [[-3.4, 7.6, 3.2], [-6.4, 7, 1.4]], lookPath: [[-18, 1.6, -11]], duration: 7, fov: 50 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The torches burn until morning. From the city it looks as if the mosque were on fire.', hold: 3 },
+                { speaker: 'The Chronicle', text: 'The walls rise faster than the mortar can dry. An old mason lays his ear against the brick and shakes his head. They tell him to climb down.', hold: 3 },
+            ],
+        },
+
+        feast: {
+            kind: 'cinematic',
+            id: 'feast',
+            environment: 'samarkand-day',
+            place: { title: 'Kan-i Gil', subtitle: 'The meadow outside Samarkand · Autumn 1404' },
+            next: 'prince-choice',
+            shots: [
+                { path: [[15, 8.4, 66], [9.4, 6.2, 61]], lookPath: [[-1, 3.4, 30]], duration: 8, fov: 52 },
+                { path: [[1.7, 2.9, 48.3], [1.1, 2.5, 48]], lookPath: [[-.1, 1.36, 46.9]], duration: 7, fov: 42 },
+                { path: [[1, 2.6, 50.2], [1.7, 2.5, 49.2]], lookPath: [[2.8, 1.9, 46]], duration: 7, fov: 42 },
+                { path: [[2, 2.5, 48.3], [1.6, 2.4, 47.8]], lookPath: [[0, 1.95, 45.3]], duration: 6, fov: 42 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The whole court has moved into tents outside the walls. An envoy from Castile tries to count them. He writes down a number, crosses it out and writes a larger one.', hold: 3 },
+                { speaker: 'The Chronicle', text: 'The Emir plays the great chess, eleven squares by ten, with camels, giraffes and siege engines. They say he named his son Shah Rukh after a move.', hold: 3 },
+                { speaker: 'The Chronicle', text: 'The young man beside him is his grandson, Khalil Sultan. At Delhi, still a boy, he captured an elephant. This autumn he has done something braver. He has married without asking.', hold: 3.2 },
+                { speaker: 'Emir Timur', text: 'Scribe. You keep the marriage book. Is her name in it?', hold: 3 },
+            ],
+        },
+
+        'prince-choice': {
+            kind: 'choice',
+            id: 'prince-choice',
+            environment: 'samarkand-day',
+            title: 'The Marriage Book · Kan-i Gil',
+            prompt: 'Her name is Shad Mulk, and she is nobody\'s daughter. The Emir\'s hand lies flat on the board. Everybody looks at you.',
+            camera: { position: [2.4, 3.5, 54.4], target: [0, .8, 46.4] },
+            options: [
+                {
+                    id: 'read-page', label: 'Read out the page', icon: '📖',
+                    description: 'The name is there, and the writing is yours. Khalil will be punished, and she with him.',
+                    effects: { strength: 5, chaos: 4 }, flags: ['page-read'], next: 'explore-city',
+                },
+                {
+                    id: 'queen-speaks', historical: true, label: 'Look to Saray Mulk Khanum', icon: '👑',
+                    description: 'The first lady of the court seldom asks for anything. If she says the girl is with child, even the Emir will wait.',
+                    effects: { diplomacy: 8, freedom: 3 }, flags: ['queen-spoke'], next: 'explore-city',
+                },
+                {
+                    id: 'tear-page', label: 'Say the book is empty', icon: '✂️',
+                    description: 'You will have to tear out the page before evening. Then Khalil owes you her life, and you owe him your silence.',
+                    effects: { freedom: 6, chaos: 6 }, flags: ['page-torn'], next: 'explore-city',
+                },
             ],
         },
 
@@ -184,7 +380,7 @@ export const timurScript: ExperienceScript = {
                         'Challenge Ming China before the passes thaw. The army must cross the winter steppe.',
                     effects: { strength: 10, chaos: 8 },
                     flags: ['path-east'],
-                    next: 'east-march',
+                    next: 'ice-crossing',
                 },
                 {
                     id: 'consolidate',
@@ -210,6 +406,53 @@ export const timurScript: ExperienceScript = {
         },
 
         // ── ACT II — EAST: the China campaign ─────────────────────────────
+        'ice-crossing': {
+            kind: 'explore',
+            id: 'ice-crossing',
+            environment: 'winter-march',
+            place: { title: 'The Syr Darya', subtitle: 'January 1405' },
+            prompt: 'The chronicle rides in your saddlebag, but the ice is crossed on foot. Stay between the poles and off the dark places.',
+            camera: { position: [-4, 8, 38], target: [0, 1, -20] },
+            walk: { player: 'witness', start: [-1.8, .09, 25.6], facing: Math.PI, bounds: [-16.6, 16.6, -45.4, 27], blocks: ICE.map(block) },
+            deeds: [{
+                id: 'stone', at: [15, .1, 24], verb: 'Pick up a stone',
+                carry: { thing: 'stone', to: [8, .1, 17.4], verb: 'Lay it down' },
+                flag: 'stone-laid', name: 'Old soldier',
+                reply: 'One stone for every man who goes over. Whoever comes back takes his away again. I have seen how many stay lying.',
+            }],
+            murmurs: [
+                { id: 'ice-quiet', kind: 'timurid-archer', at: [-4.6, .09, 4.6], facing: .5, clip: 'wait', tint: '#4b4f56', line: 'Don\'t stamp. The river is asleep.' },
+                { id: 'ice-count', kind: 'timurid-man', at: [-6, .09, 20.6], facing: 1.2, clip: 'look', tint: '#6e5a3e', line: 'Two hundred thousand, says the chronicle? Ask the cooks.' },
+            ],
+            hotspots: [
+                {
+                    id: 'ice-fire', icon: '🔥', position: [-7.6, .4, 21.8], label: 'Men at the fire',
+                    closeUp: { path: [[-3.6, 3.8, 23.4]], lookPath: [[-10.8, 1.6, 18.4]], duration: 1 },
+                    title: 'What the frost takes',
+                    description: 'One of them lost two fingers on the way here. He holds up the others and counts what they can still do: hold a rein, hold a cup. Not draw a bow. He asks you not to write that down.',
+                },
+                {
+                    id: 'ice-guide', icon: '❄', position: [-2.4, .4, -10.6], label: 'The guide',
+                    closeUp: { path: [[1.4, 3.4, -8]], lookPath: [[-4.6, 1.6, -14]], duration: 1 },
+                    title: 'Three ells deep',
+                    description: 'He has cut a hole and measures the ice with his spear. Three ells, he says. It was never so thick in his father\'s time. He does not say whether that is good news.',
+                },
+                {
+                    id: 'ice-cart', icon: '🌾', position: [-2.6, .4, -21.6], label: 'The seed cart',
+                    closeUp: { path: [[1.6, 4, -19.4]], lookPath: [[-7, 2, -25.6]], duration: 1 },
+                    title: 'Wheat for the way back',
+                    description: 'Under the felt lies seed corn, not flour. The Emir means to sow along the road to China and to reap on the way home. Whoever packed this cart believed there would be a way home.',
+                },
+                {
+                    id: 'ice-far', icon: '⛺', position: [-1, .4, -43.6], label: 'The far bank',
+                    closeUp: { path: [[-3, 6.4, -48]], lookPath: [[3, 1, -10]], duration: 1 },
+                    title: 'Over',
+                    description: 'Behind you they are still coming down to the river, row after row, until the snow closes over them. The Emir has ridden ahead to Otrar. They say he cannot get warm.',
+                    advancesTo: 'east-march',
+                },
+            ],
+        },
+
         'east-march': {
             kind: 'cinematic',
             id: 'east-march',
@@ -450,7 +693,7 @@ export const timurScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'consolidate-cinematic',
             environment: 'samarkand-dusk',
-            next: 'heir-choice',
+            next: 'stars-night',
             cast: [
                 { id: 'timur', position: [0, 0.14, 44.8], facing: 0, pose: 'command' },
                 { id: 'shahrukh', position: [-2.75, 0.12, 45.88], facing: 0.77, pose: 'idle' },
@@ -465,6 +708,75 @@ export const timurScript: ExperienceScript = {
                 { speaker: 'The Chronicle', text: 'The order stuns the council: the Grand Army will not march. For the first time in forty years, the Emir chooses parchment over the sword.', hold: 3.2 },
                 { speaker: 'The Chronicle', text: 'Through the winter he dictates: a code of succession, governorships balanced against each other, marriages binding every amir to the house of Timur.', hold: 3.5 },
                 { speaker: 'The Chronicle', text: 'One question remains — the only one that ever mattered in a steppe empire. Who inherits?', hold: 3 },
+            ],
+        },
+
+        'stars-night': {
+            kind: 'explore',
+            id: 'stars-night',
+            environment: 'samarkand-roof-1404',
+            place: { title: 'The palace roof', subtitle: 'Samarkand · Winter 1404' },
+            prompt: 'You bring up the book for the morning. The boy Ulugh Beg is ten and should be asleep. The court astronomer is showing him the sky.',
+            camera: { position: [4, 16, 18], target: [0, 13, -10] },
+            walk: { player: 'witness', start: [3.4, 10, 6.2], facing: Math.PI, bounds: [-12.2, 12.2, -9.6, 9.4], blocks: ROOF.map(block) },
+            hotspots: [
+                {
+                    id: 'great-lady', icon: '👑', position: [-7, 10.4, 2], label: 'Saray Mulk Khanum',
+                    closeUp: { path: [[-4.4, 12.9, 3.6]], lookPath: [[-8.8, 11.9, -1]], duration: 1 },
+                    title: 'The great lady',
+                    description: 'She has brought up half the princes of this house, and this boy too. She has not come for the stars. His mother is in Herat, she says, and somebody must see that he keeps his fur on.',
+                },
+                {
+                    id: 'astrolabe', icon: '🧭', position: [2.4, 10.4, -4.4], label: 'The astrolabe',
+                    closeUp: { path: [[1.4, 12.6, -5]], lookPath: [[.36, 12.3, -7.4]], duration: 1 },
+                    title: 'The sky on a plate',
+                    description: 'A brass net of stars turns over a brass plate. The astronomer moves it once, and evening becomes morning. On the rim the maker cut his name, the year, and the town he was taken from.',
+                },
+                {
+                    id: 'iron-stake', icon: '⭐', position: [-6.6, 10.4, -8.6], label: 'The Iron Stake',
+                    closeUp: { path: [[-6, 13, -4]], lookPath: [[-6, 40, -42]], duration: 1 },
+                    title: 'The star that stays',
+                    description: 'The riders of the steppe call it Temir Qoziq, the Iron Stake. The others are horses tied to it, and they walk round it until morning. The boy measures with his fist: four fists above the roof. In Herat, he says, it stood lower.',
+                },
+                {
+                    id: 'seven-stars', icon: '✨', position: [7.2, 10.4, -8.6], label: 'The Seven Robbers',
+                    closeUp: { path: [[5, 13, -3]], lookPath: [[30, 42, -32]], duration: 1 },
+                    title: 'The Seven Robbers',
+                    description: 'Yetti Qaroqchi. Every night they chase two white horses round the stake, and they have never caught them. Will they, asks the boy, if one waits long enough? The astronomer says that this can be calculated.',
+                },
+                {
+                    id: 'roof-boy', icon: '👦', position: [-1.8, 10.4, -4], label: 'Ulugh Beg',
+                    closeUp: { path: [[.4, 12.4, -2.4]], lookPath: [[-1.4, 11.9, -6.4]], duration: 1 },
+                    title: 'A question',
+                    description: 'The boy closes the book. He is not looking at the sky now. He is looking at you. You write down what happens, he says. What will you write about my grandfather?',
+                    advancesTo: 'boy-question',
+                },
+            ],
+        },
+
+        'boy-question': {
+            kind: 'choice',
+            id: 'boy-question',
+            environment: 'samarkand-roof-1404',
+            title: 'The Boy\'s Question · The Palace Roof',
+            prompt: 'Ulugh Beg is waiting. Nobody else is listening, and he will remember the answer.',
+            camera: { position: [2.8, 13.6, 1], target: [-.6, 11.6, -7] },
+            options: [
+                {
+                    id: 'flatter', label: '“What he wants to read.”', icon: '📜',
+                    description: 'That is how your trade works. Tonight the boy will learn more about courts than about stars.',
+                    effects: { strength: 4 }, flags: ['boy-flattery'], next: 'heir-choice',
+                },
+                {
+                    id: 'measure', label: '“What can be counted.”', icon: '📏',
+                    description: 'How many rode out and how many came home. The boy likes numbers. His grandfather would not like these.',
+                    effects: { freedom: 8 }, flags: ['boy-measure'], next: 'heir-choice',
+                },
+                {
+                    id: 'ask-boy', label: '“What would you write?”', icon: '✍️',
+                    description: 'Nobody has ever asked him that. He holds out his hand for the pen.',
+                    effects: { diplomacy: 6, freedom: 4 }, flags: ['boy-asked'], next: 'heir-choice',
+                },
             ],
         },
 
@@ -664,7 +976,7 @@ export const timurScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'west-march',
             environment: 'anatolia',
-            next: 'gates-battle',
+            next: 'straits-camp',
             shots: [
                 { path: [[-6, 6.8, 25], [-8.5, 5.2, 14]], lookPath: [[-17, 2.35, 2], [-17, 1.4, -31]], duration: 8, fov: 52 },
                 { path: [[26, 26, 15], [38, 31, -13]], lookPath: [[45, 11, -51], [67, 9, -62]], duration: 8, fov: 61 },
@@ -672,6 +984,49 @@ export const timurScript: ExperienceScript = {
             narration: [
                 { speaker: 'The Chronicle', text: 'Spring 1405. The Grand Army pours west along the roads it broke in 1402, when Timur smashed Sultan Bayezid at Ankara and carried him off in a litter.', hold: 3.5 },
                 { speaker: 'The Chronicle', text: 'This time there will be no withdrawal. Ahead, the patched-together Ottoman host and a hastily-sworn crusader coalition bar the road to the straits — and to Europe behind them.', hold: 3.8 },
+            ],
+        },
+
+        'straits-camp': {
+            kind: 'cinematic',
+            id: 'straits-camp',
+            environment: 'anatolia',
+            next: 'franks-letter',
+            shots: [
+                { path: [[12, 10, 34], [17, 7.6, 29]], lookPath: [[66, 1, -2]], duration: 8, fov: 52 },
+                { path: [[31.4, 2.7, 17.6], [30.5, 2.5, 16.6]], lookPath: [[27.2, 1.9, 13.7]], duration: 7, fov: 42 },
+                { path: [[34, 8, 26], [40, 6.4, 21]], lookPath: [[86, 1, -14]], duration: 7, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Between the army and Europe there is only water. A rider could cross it in the time it takes to cook rice. The Emir rules from Delhi to Damascus, and he does not own a single ship.', hold: 3 },
+                { speaker: 'Archbishop John', text: 'I took your letter to Paris, lord. King Charles had it read to him twice. Then he asked me how tall a man must be to defeat Bayezid.', hold: 3 },
+                { speaker: 'The Chronicle', text: 'The galleys down there belong to the Genoese of Pera. After the battle of Ankara they took money from both sides and ferried the defeated across.', hold: 3 },
+            ],
+        },
+
+        'franks-letter': {
+            kind: 'choice',
+            id: 'franks-letter',
+            environment: 'anatolia',
+            title: 'A Letter to the Franks · The Straits',
+            prompt: 'You hold the pen. Whoever lends the Emir ships opens the road to Constantinople. What do you write?',
+            camera: { position: [24.6, 3.7, 25], target: [30.4, 1.5, 12.6] },
+            options: [
+                {
+                    id: 'ask-ships', label: 'Offer them open markets', icon: '⛵',
+                    description: 'Their merchants may trade as far as Samarkand and pay no toll, if the galleys carry the army over.',
+                    effects: { diplomacy: 8 }, flags: ['ships-asked'], next: 'gates-battle',
+                },
+                {
+                    id: 'demand-ships', label: 'Remind them of Smyrna', icon: '🔥',
+                    description: 'Write that the fortress of the knights fell in two weeks. They will understand that without an interpreter.',
+                    effects: { strength: 8, chaos: 6 }, flags: ['ships-forced'], next: 'gates-battle',
+                },
+                {
+                    id: 'write-kings', label: 'Write to the kings first', icon: '✉️',
+                    description: 'Paris and Castile should hear it from you, not from those who flee. It costs weeks, and the enemy will use them.',
+                    effects: { diplomacy: 10, strength: -4 }, flags: ['kings-told'], next: 'gates-battle',
+                },
             ],
         },
 

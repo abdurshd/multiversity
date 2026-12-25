@@ -22,6 +22,8 @@ interface Site {
 const SITES: Partial<Record<EnvironmentId, Site>> = {
     'samarkand-day': { place: 'samarkand', lift: 2.2, city: 'mud', clear: 150, woods: 12 },
     'samarkand-dusk': { place: 'samarkand', lift: 2.2, city: 'mud', clear: 150, woods: 12 },
+    'bibi-khanym-1404': { place: 'samarkand', lift: 2.2, city: 'mud', clear: 170, woods: 12 },
+    'samarkand-roof-1404': { place: 'samarkand', lift: 2.2, city: 'mud', clear: 170, woods: 12 },
     'winter-march': { place: 'otrar', lift: 2.5, woods: 4 },
     'great-wall': { place: 'jiayuguan', lift: 1.7, woods: 3 },
     anatolia: { place: 'ankara', lift: 1.5, woods: 8 },

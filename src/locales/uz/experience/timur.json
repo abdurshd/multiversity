@@ -10,7 +10,11 @@
     "cityText": "Elchi Klavixo bozorda ipak sotilayotganini va jome masjidi peshtoqi qayta qurilayotganini koʻrgan. Bozor Registondan Bibixonim masjidigacha choʻzilgan. Bugungi uch madrasa keyinroq qurilgan. Ulugʻbek oʻn yoshda edi. Kengash va suhbatlar badiiy toʻqima.",
     "roadText": "Bu ulkan yurishdagi birgina saf. Manbalarda butun qoʻshin uchun 200 000 jangchi tilga olinadi, ammo tarixchilar bunday raqamlar oshirib koʻrsatilganini taʼkidlaydi. Qoʻshin bilan savdogarlar, oilalar va yuk karvonlari ham yoʻlga chiqqan. Yoʻlning bu qismida qancha odam boʻlgani nomaʼlum.",
     "fictionText": "Bu yoʻl tarixda yuz bermagan. Qarorlar, uchrashuvlar va natijalar badiiy toʻqima. Aslida qoʻshin sharqqa yoʻl olgan va vorislik masalasi Temur vafotidan keyin ham ochiq qolgan.",
-    "date": "Temur 1404-yil oxirida Min Xitoyiga qarshi yurish uchun Samarqanddan chiqdi. U 1405-yil fevralida Oʻtrorda vafot etdi."
+    "date": "Temur 1404-yil oxirida Min Xitoyiga qarshi yurish uchun Samarqanddan chiqdi. U 1405-yil fevralida Oʻtrorda vafot etdi.",
+    "site": "Jome masjidi · 1404",
+    "siteText": "Klavixo Temurni bu yerga taxtiravonda olib kelishganini, xandaqdagilarga goʻsht va tanga tashlatganini koʻrgan. Peshtoq past boʻlgani uchun buzdirilgan, ishboshilari qatl etilgan. Ustalar zabt etilgan shaharlardan keltirilgan. Kotibning ular haqida yozgani badiiy toʻqima.",
+    "feast": "Konigil · 1404",
+    "feastText": "1404-yil kuzida saroy shahar tashqarisidagi oʻtloqda haftalab bazm qurgan. Temurning katta shatranji, Xalil Sultonning Shodmulkka uylangani va Saroymulkxonim uning jonini soʻrab olgani oʻsha davr manbalarida yozilgan. Kotib va uning daftari badiiy toʻqima."
   },
   "title": "Temir Amirning Soʻnggi Yurishi",
   "era": "Samarqand · milodiy 1404-yil",
@@ -36,6 +40,144 @@
         "4": {
           "speaker": "Solnoma",
           "text": "Bu oqshomda esa qoʻshin hali yoʻlga chiqmagan. Shaharni aylanib, harbiy kengashda amirga maslahat bering."
+        }
+      }
+    },
+    "mosque-site": {
+      "place": {
+        "title": "Jome masjidi",
+        "subtitle": "Samarqand · 1404-yil kuzi"
+      },
+      "prompt": "Amirning daftari sizda. Tushgacha undan ikkita raqam kutishyapti: ishda necha kishi bor va peshtoq necha kunda bitadi.",
+      "deeds": {
+        "tiles": {
+          "verb": "Koshinlarni oling",
+          "give": "Qoʻyib bering",
+          "name": "Isfahonlik koshinpaz",
+          "reply": "Sekin. Bu yulduzning koʻzi. Shu sinsa, qolgan oʻn bittasi ham oʻrniga tushmaydi."
+        }
+      },
+      "murmurs": {
+        "works-lime": "Bugun ham tungi smena. Xotinim meni devorga uylangan deydi.",
+        "works-pillar": "Toʻrt yuz sakson ustun. Har biri tushimga kirgan.",
+        "works-boy": "Kecha ularga butun boshli qovurilgan qoʻy tashladi. Bitta qovurgʻasi menga tegdi."
+      },
+      "hotspots": {
+        "works-pit": {
+          "label": "Xandaq",
+          "title": "Buzilgan peshtoq",
+          "description": "Birinchi peshtoq shu yerda edi. Amir yurishdan qaytib, unga qaradi va past dedi. Qurdirganlar jonidan ayrildi. Endi uning taxtiravoni tong saharda xandaq labiga kelib toʻxtaydi. Ish yaxshi ketsa, pastdagilarga goʻsht va tanga tashlatadi."
+        },
+        "works-elephants": {
+          "label": "Fillar",
+          "title": "Yurib kelgan tosh",
+          "description": "Toʻqson beshta fil tosh konidan marmar tashiydi. Ular Dehlidan qoʻshin bilan kelgan, filbon ham. Sovuqda uxlay olmaydi, deydi u fillari haqida. Uyga qachon qaytishini unga hech kim aytmagan, oʻzi ham soʻramay qoʻygan."
+        },
+        "works-tiles": {
+          "label": "Koshinpazlar",
+          "title": "Bitta yulduz, beshta shahar",
+          "description": "Sheroz, Isfahon, Tabriz, Halab va Damashq ustalari bitta yulduzni birga yoʻnyapti. Chizma umumiy, til esa boshqa-boshqa. Kelasanmi, deb hech biridan soʻralmagan. Ulardan biri koshinning hech kim koʻrmaydigan orqa tomoniga oʻz koʻchasining nomini tirnab yozyapti."
+        },
+        "works-master": {
+          "label": "Bosh meʼmor",
+          "title": "Hisob",
+          "description": "Tosh konida besh yuz kishi, bu yerda, hovlida ikki yuz sangtarosh. Meʼmor roʻyxatingizga bosh barmogʻini yurgizib chiqadi. Hech kim ketmasa, peshtoq bahorgacha bitadi, deydi u. Oʻzlaridan soʻrasangiz, koʻpi ketadi."
+        }
+      }
+    },
+    "crafts-choice": {
+      "title": "Roʻyxat · Jome masjidi",
+      "prompt": "Amir roʻyxatni olish uchun qoʻl uzatdi. Unda ustalar haqida nima yozilgan?",
+      "options": {
+        "free-crafts": {
+          "label": "Ketaman deganga ruxsat",
+          "description": "Ishni erkin odamlar ham bitiradi, deb yozing. Koʻpchilik qishgacha ketadi, peshtoq kechikadi."
+        },
+        "pay-crafts": {
+          "label": "Ustaga yarasha haq toʻlash",
+          "description": "Haqi yurish xazinasidan, oilasi ham olib kelinadi. Xazinachi buni sizga kechirmaydi."
+        },
+        "keep-crafts": {
+          "label": "Hammasi qolsin, kechayu kunduz",
+          "description": "Mashʼala, ikki smena, peshtoq bitmaguncha hech kim ketmaydi. Amir uni oʻz koʻzi bilan koʻrmoqchi."
+        }
+      }
+    },
+    "crafts-free": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Kechga yaqin ular devordagi boʻshliqdan chiqib keta boshladi. Koʻtara olganini olishgan: bolgʻa, koʻrpa, yelkada uxlab qolgan bola."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Uchdan biri qoldi. Sherozlik bir usta avval gumbazim yopilganini koʻray, dedi. Amir boʻshab qolgan havozaga qaradi va siz bilan bir hafta gaplashmadi."
+        }
+      }
+    },
+    "crafts-wages": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Navbat ustunlargacha choʻzildi. Ularning ismi yonida birinchi marta gʻisht soni emas, kumush miqdori turibdi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Kimdir pulini uyiga joʻnatdi, kimdir xotinini chaqirtirdi. Dehlilik keksa sangtarosh tangani tishlab koʻrdi, kuldi va ishiga qaytdi."
+        }
+      }
+    },
+    "crafts-kept": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Mashʼalalar tong otguncha yondi. Shahardan qaraganda masjid yonayotganga oʻxshaydi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Devor ganch qurishidan tezroq koʻtarilyapti. Keksa gʻisht teruvchi qulogʻini devorga qoʻyib tingladi-da, bosh chayqadi. Unga pastga tush, deyishdi."
+        }
+      }
+    },
+    "feast": {
+      "place": {
+        "title": "Konigil",
+        "subtitle": "Samarqand tashqarisidagi oʻtloq · 1404-yil kuzi"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Butun saroy shahar tashqarisidagi chodirlarga koʻchdi. Kastiliyalik elchi ularni sanamoqchi boʻldi. Bir raqam yozdi, oʻchirdi, kattarogʻini yozdi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Amir katta shatranj oʻynayapti. Taxtasi oʻn birga oʻn xona, donalari orasida tuya, jirafa va manjaniq bor. Oʻgʻliga Shohrux degan ismni ham bir yurishdan olgan, deyishadi."
+        },
+        "2": {
+          "speaker": "Solnoma",
+          "text": "Yonidagi yigit nabirasi Xalil Sulton. Dehlida hali bola edi, fil asir olgan. Bu kuz undan ham dadilroq ish qildi: hech kimdan soʻramay uylandi."
+        },
+        "3": {
+          "speaker": "Amir Temur",
+          "text": "Kotib. Nikoh daftari senda. Unda oʻsha qizning ismi bormi?"
+        }
+      }
+    },
+    "prince-choice": {
+      "title": "Nikoh daftari · Konigil",
+      "prompt": "Qizning ismi Shodmulk, oddiy odamning farzandi. Amirning kafti taxta ustida qimirlamay turibdi. Hamma sizga qarayapti.",
+      "options": {
+        "read-page": {
+          "label": "Sahifani oʻqib berish",
+          "description": "Ism daftarda bor, xat ham sizniki. Xalil jazo oladi, qiz ham."
+        },
+        "queen-speaks": {
+          "label": "Saroymulkxonimga qarash",
+          "description": "Saroyning katta xonimi kamdan-kam narsa soʻraydi. Qiz homilador desa, Amir ham kutadi."
+        },
+        "tear-page": {
+          "label": "Daftarda yoʻq, deyish",
+          "description": "Kechgacha oʻsha sahifani yirtib tashlashingiz kerak. Xalil qizning joni uchun sizdan qarzdor boʻladi, siz esa bir umr jim yurasiz."
         }
       }
     },
@@ -87,6 +229,47 @@
         "west": {
           "label": "Gʻarbga yurish",
           "description": "Usmonlilarga qarshi yurishni davom ettirib, ittifoqchilar kuch toʻplamasidan boʻgʻozga yetib boring."
+        }
+      }
+    },
+    "ice-crossing": {
+      "place": {
+        "title": "Sirdaryo",
+        "subtitle": "1405-yil yanvari"
+      },
+      "prompt": "Solnoma xurjunda, muzdan esa piyoda oʻtiladi. Xodalar orasidan yuring, qoraygan joyga bosmang.",
+      "deeds": {
+        "stone": {
+          "verb": "Tosh oling",
+          "give": "Qoʻying",
+          "name": "Keksa sipohi",
+          "reply": "Oʻtgan har odam bittadan tosh qoʻyadi. Qaytgan oʻzinikini olib ketadi. Qanchasi qolib ketganini men koʻrganman."
+        }
+      },
+      "murmurs": {
+        "ice-quiet": "Dupurlama. Daryo uxlab yotibdi.",
+        "ice-count": "Solnomada ikki yuz ming deyilganmi? Oshpazlardan soʻra."
+      },
+      "hotspots": {
+        "ice-fire": {
+          "label": "Gulxan boshidagilar",
+          "title": "Ayoz olgan narsa",
+          "description": "Bittasi yoʻlda ikki barmogʻidan ayrilgan. Qolganini koʻrsatib, nimaga yarashini sanaydi: jilov tutadi, piyola ushlaydi. Kamon torta olmaydi. Buni yozmang, deb iltimos qiladi."
+        },
+        "ice-guide": {
+          "label": "Yoʻlboshchi",
+          "title": "Uch gaz qalinlikda",
+          "description": "U muzni teshib, nayzasi bilan oʻlchayapti. Uch gaz, deydi. Otasining davrida ham bunchalik qalin boʻlmagan. Yaxshimi, yomonmi, buni aytmaydi."
+        },
+        "ice-cart": {
+          "label": "Urugʻlik aravasi",
+          "title": "Qaytish yoʻliga bugʻdoy",
+          "description": "Kigiz tagida un emas, urugʻlik bor. Amir Xitoy yoʻli boʻylab ekdirib, qaytishda oʻrdirib olmoqchi. Bu aravani yuklagan odam qaytish boʻlishiga ishongan."
+        },
+        "ice-far": {
+          "label": "Narigi qirgʻoq",
+          "title": "Oʻtdik",
+          "description": "Orqada saf-saf odam hamon daryoga tushib kelyapti, keyin ularni qor yutib yuboradi. Amir oldinroq Oʻtrorga ketgan. Isinolmayapti, deyishadi."
         }
       }
     },
@@ -282,6 +465,58 @@
         }
       }
     },
+    "stars-night": {
+      "place": {
+        "title": "Saroy tomi",
+        "subtitle": "Samarqand · 1404-yil qishi"
+      },
+      "prompt": "Ertalabki daftarni tomga olib chiqdingiz. Ulugʻbek oʻn yoshda, allaqachon uxlashi kerak edi. Saroy munajjimi unga osmonni koʻrsatyapti.",
+      "hotspots": {
+        "great-lady": {
+          "label": "Saroymulkxonim",
+          "title": "Katta xonim",
+          "description": "Bu xonadon shahzodalarining yarmini u katta qilgan, bu bolani ham. Yulduz koʻrgani chiqmagan. Onasi Hirotda, deydi, poʻstini yelkasidan tushmasin, kimdir qarab turishi kerak-ku."
+        },
+        "astrolabe": {
+          "label": "Usturlob",
+          "title": "Laganga sigʻgan osmon",
+          "description": "Jez lagan ustida jez yulduzlar toʻri aylanadi. Munajjim uni bir buradi, oqshom tongga aylanadi. Usta gardishiga ismini, yilni va oʻzi olib ketilgan shaharni oʻyib yozgan."
+        },
+        "iron-stake": {
+          "label": "Temir qoziq",
+          "title": "Joyidan jilmaydigan yulduz",
+          "description": "Dasht odamlari uni Temir qoziq deydi. Qolganlari unga bogʻlangan otlar, tong otguncha atrofida aylanadi. Bola mushti bilan oʻlchab koʻrdi: tomdan toʻrt musht baland. Hirotda pastroq edi, deydi u."
+        },
+        "seven-stars": {
+          "label": "Yetti qaroqchi",
+          "title": "Yetti qaroqchi",
+          "description": "Yetti qaroqchi har kecha qoziq atrofida ikkita oq otni quvadi va hech yetolmaydi. Uzoq kutsak, yetadimi, deb soʻraydi bola. Munajjim buni hisoblab chiqsa boʻladi, deydi."
+        },
+        "roof-boy": {
+          "label": "Ulugʻbek",
+          "title": "Savol",
+          "description": "Bola kitobni yopdi. Endi osmonga emas, sizga qarayapti. Siz boʻlgan ishlarni yozasiz, deydi u. Bobom haqida nima yozasiz?"
+        }
+      }
+    },
+    "boy-question": {
+      "title": "Bolaning savoli · Saroy tomi",
+      "prompt": "Ulugʻbek kutyapti. Boshqa hech kim eshitmaydi, lekin u javobingizni unutmaydi.",
+      "options": {
+        "flatter": {
+          "label": "«Oʻzi oʻqishni istagan gapni.»",
+          "description": "Kasbingiz shunaqa. Bola bu kecha yulduzdan koʻra saroy haqida koʻproq narsa bilib oladi."
+        },
+        "measure": {
+          "label": "«Sanasa boʻladigan narsani.»",
+          "description": "Nechta odam ketdi, nechtasi uyiga qaytdi. Bola raqamni yaxshi koʻradi. Bobosiga bu raqamlar yoqmasdi."
+        },
+        "ask-boy": {
+          "label": "«Oʻzingiz nima deb yozardingiz?»",
+          "description": "Undan buni hech kim soʻramagan. Qalamga qoʻl uzatdi."
+        }
+      }
+    },
     "heir-choice": {
       "title": "Voris Masalasi · 1405-yil",
       "prompt": "Temurdan keyin kim boshqaradi?",
@@ -303,6 +538,34 @@
     "khan-crisis": {
       "title": "Dasht Xonlarining Isyoni · 1406-yil",
       "prompt": "Sigʻnoqdagi xonlar Shohruxni tan olmayapti. Saroy qanday javob beradi?",
+      "options": {
+        "negotiate": {
+          "label": "Xonlar bilan muzokara",
+          "description": "Xonlarga sadoqat evaziga unvon va yangi tuzumdan oʻrin taklif qiling."
+        },
+        "crush": {
+          "label": "Sigʻnoqqa yurish",
+          "description": "Qonunning tishi borligi ham koʻrinib turishi shart. Otlaning va isyon tumanlarga yoyilmasdan oldin uni sindiring."
+        }
+      }
+    },
+    "khan-crisis-pir": {
+      "title": "Dasht Xonlarining Isyoni · 1406-yil",
+      "prompt": "Xonlar Pir Muhammadni voris sifatida tan olmayapti. Saroy qanday javob beradi?",
+      "options": {
+        "negotiate": {
+          "label": "Xonlar bilan muzokara",
+          "description": "Xonlarga sadoqat evaziga unvon va yangi tuzumdan oʻrin taklif qiling."
+        },
+        "crush": {
+          "label": "Sigʻnoqqa yurish",
+          "description": "Qonunning tishi borligi ham koʻrinib turishi shart. Otlaning va isyon tumanlarga yoyilmasdan oldin uni sindiring."
+        }
+      }
+    },
+    "khan-crisis-council": {
+      "title": "Dasht Xonlarining Isyoni · 1406-yil",
+      "prompt": "Xonlar yangi kengashga boʻysunmayapti. Kengash bunga qanday javob beradi?",
       "options": {
         "negotiate": {
           "label": "Xonlar bilan muzokara",
@@ -372,6 +635,18 @@
         }
       }
     },
+    "succession-golden-by-sword": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Sigʻnoq quladi. Omon qolgan xonlar bayroqlarini topshirib, vorislik tartibiga rioya etishga qasam ichadi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Temur merosxoʻrlariga boshqaruv tizimi ishlaydigan davlatni qoldirdi. Bu davlatning ilk qonuni esa Sigʻnoq darvozasi bilan birga yodda qoladi."
+        }
+      }
+    },
     "succession-collapse": {
       "narration": {
         "0": {
@@ -393,6 +668,40 @@
         "1": {
           "speaker": "Solnoma",
           "text": "Bu safar chekinish boʻlmaydi. Oldinda yamoq Usmonli lashkari va shoshilinch qasamyod qilgan salibchilar ittifoqi boʻgʻozlarga — va ular ortidagi Yevropaga — yoʻlni toʻsib turibdi."
+        }
+      }
+    },
+    "straits-camp": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Qoʻshin bilan Yevropa orasida faqat suv bor. Otliq buni osh damlaguncha bosib oʻtardi. Amir Dehlidan Damashqqacha hukm yuritadi, lekin bitta ham kemasi yoʻq."
+        },
+        "1": {
+          "speaker": "Arxiyepiskop Ioann",
+          "text": "Maktubingizni Parijga yetkazdim, hazratim. Qirol Karl uni ikki marta oʻqitdi. Keyin Boyazidni yenggan odamning boʻyi qancha, deb soʻradi."
+        },
+        "2": {
+          "speaker": "Solnoma",
+          "text": "Pastdagi kemalar Peradagi genuyaliklarniki. Anqara jangidan keyin ular ikkala tomondan pul olib, yengilganlarni narigi qirgʻoqqa oʻtkazgan."
+        }
+      }
+    },
+    "franks-letter": {
+      "title": "Farangga maktub · Boʻgʻoz",
+      "prompt": "Qalam sizda. Amirga kim kema bersa, Konstantinopolga yoʻlni oʻsha ochadi. Nima deb yozasiz?",
+      "options": {
+        "ask-ships": {
+          "label": "Bozorlarni ochib berish",
+          "description": "Kemalar qoʻshinni oʻtkazib qoʻysa, savdogarlari Samarqandgacha boj toʻlamay savdo qiladi."
+        },
+        "demand-ships": {
+          "label": "Izmirni eslatish",
+          "description": "Ritsarlar qalʼasi ikki haftada qulaganini yozing. Buni tarjimonsiz ham tushunishadi."
+        },
+        "write-kings": {
+          "label": "Avval qirollarga yozish",
+          "description": "Parij va Kastiliya buni qochqinlardan emas, sizdan eshitsin. Bunga haftalar ketadi, dushman ham qarab turmaydi."
         }
       }
     },
@@ -477,46 +786,6 @@
         "1": {
           "speaker": "Solnoma",
           "text": "Sharqqa chekinish hech qachon toʻliq tugamaydi. U bir umr tikib chiqqan saltanat oʻn yil ichida chok-chokidan soʻkiladi."
-        }
-      }
-    },
-    "succession-golden-by-sword": {
-      "narration": {
-        "0": {
-          "speaker": "Solnoma",
-          "text": "Sigʻnoq quladi. Omon qolgan xonlar bayroqlarini topshirib, vorislik tartibiga rioya etishga qasam ichadi."
-        },
-        "1": {
-          "speaker": "Solnoma",
-          "text": "Temur merosxoʻrlariga boshqaruv tizimi ishlaydigan davlatni qoldirdi. Bu davlatning ilk qonuni esa Sigʻnoq darvozasi bilan birga yodda qoladi."
-        }
-      }
-    },
-    "khan-crisis-pir": {
-      "title": "Dasht Xonlarining Isyoni · 1406-yil",
-      "prompt": "Xonlar Pir Muhammadni voris sifatida tan olmayapti. Saroy qanday javob beradi?",
-      "options": {
-        "negotiate": {
-          "label": "Xonlar bilan muzokara",
-          "description": "Xonlarga sadoqat evaziga unvon va yangi tuzumdan oʻrin taklif qiling."
-        },
-        "crush": {
-          "label": "Sigʻnoqqa yurish",
-          "description": "Qonunning tishi borligi ham koʻrinib turishi shart. Otlaning va isyon tumanlarga yoyilmasdan oldin uni sindiring."
-        }
-      }
-    },
-    "khan-crisis-council": {
-      "title": "Dasht Xonlarining Isyoni · 1406-yil",
-      "prompt": "Xonlar yangi kengashga boʻysunmayapti. Kengash bunga qanday javob beradi?",
-      "options": {
-        "negotiate": {
-          "label": "Xonlar bilan muzokara",
-          "description": "Xonlarga sadoqat evaziga unvon va yangi tuzumdan oʻrin taklif qiling."
-        },
-        "crush": {
-          "label": "Sigʻnoqqa yurish",
-          "description": "Qonunning tishi borligi ham koʻrinib turishi shart. Otlaning va isyon tumanlarga yoyilmasdan oldin uni sindiring."
         }
       }
     }
@@ -656,7 +925,11 @@
       "revolt": "Xonlar imzo chekdi. Akam endi yoʻlni qoʻriqlaydi. Qizi otasini suratdan taniydi.",
       "khan-crisis": "Hirotdan kelganlar bitimning ikki nusxasini keltirdi. Karvonchilar haqi faqat bittasida yozilgan.",
       "khan-crisis-pir": "Kecha kechasi Pirmuhammadning odamlari muhrlarni olib ketdi. Akam ularga sezdirmay xatni yetkaza oladi. Lekin yolgʻiz borishiga toʻgʻri keladi.",
-      "khan-crisis-council": "Uch shahzoda ham imzo chekdi. Akam hali darvoza oldida kutyapti. Otlarning haqini toʻlashni har biri boshqasiga yuklayapti."
+      "khan-crisis-council": "Uch shahzoda ham imzo chekdi. Akam hali darvoza oldida kutyapti. Otlarning haqini toʻlashni har biri boshqasiga yuklayapti.",
+      "crafts-choice": "Bir ustunga gʻisht yozilgan, yonidagisiga odam. Ikkalasini ham akam tashigan. Odamlar jimroq edi, deydi.",
+      "prince-choice": "Uning ismini yozgan qalamingizni men yoʻnganman. Hozir nima desangiz ham, men hech narsa koʻrmadim.",
+      "franks-letter": "Akam umrida dengiz koʻrmagan. Tuyani dengizga oʻrgatsa boʻladimi, deb soʻrayapti.",
+      "boy-question": "Ehtiyot boʻling. Bolalar aytganimizni unutadi, qanday aytganimizni esa eslab qoladi."
     },
     "notes": {
       "east": "Qishki daftar · Oʻtrorgacha otlarga yem kerak. Suvoriylar uchun ortilgan har qop akamning karvonida joy oladi.",
@@ -668,7 +941,19 @@
       "pir-muhammad": "Yusuf · Lashkarboshilar Pirmuhammadni yaxshi biladi. Soliqchilar esa ulardan choʻchiydi.",
       "council-rule": "Uch muhr · Hamjihatlik shart boʻlsa, bitta shahzoda kelmay qolsa ham qaror kechikadi.",
       "negotiate": "Bitim loyihasi · Unvon berish yurishdan arzon. Lekin xonlar bundan buyon har bir qarorga aralashadi.",
-      "crush": "Yusuf · Akam qoʻshinga yoʻl koʻrsata oladi. Uyga eltadigan togʻ yoʻlini undan boshqa hech kim bilmaydi."
+      "crush": "Yusuf · Akam qoʻshinga yoʻl koʻrsata oladi. Uyga eltadigan togʻ yoʻlini undan boshqa hech kim bilmaydi.",
+      "free-crafts": "Ish daftari · Sherozlik sirkorlar ketsa, bu yerda toʻq koʻkni qoradigan odam qolmaydi.",
+      "pay-crafts": "Yusuf · Qishki yem puli bilan ish haqi puli bitta sandiqda yotibdi.",
+      "keep-crafts": "Gʻisht teruvchi hisobi · Ganch yigirma kunda quriydi. Roʻyxatda olti kun berilgan.",
+      "read-page": "Nikoh daftari · Sanasi ham bor. Xalil buni yarim tunda yozdirgan.",
+      "queen-speaks": "Yusuf · U Amirga odamlar oldida hech qachon yolgʻon gapirmagan. Shuning uchun ham ishonadi.",
+      "tear-page": "Yusuf · Sahifalar raqamlangan. Raqamlagan men.",
+      "ask-ships": "Bojxona daftari · Ipakdan boj olinmasa, Tabriz oʻz qoʻriqchilariga haq toʻlay olmaydi.",
+      "demand-ships": "Yusuf · Qoʻrqqan kema yaqinlashmaydi, qochadi.",
+      "write-kings": "Choparlar roʻyxati · Parijga yuborilgan oxirgi maktub oʻn oy yoʻl bosgan.",
+      "flatter": "Zafarnoma · Toʻrtinchi bob allaqachon ikki marta qayta yozilgan.",
+      "measure": "Yusuf · Ikkala raqam ham menda bor. Ikkinchisi kutubxonada turmaydi.",
+      "ask-boy": "Mashq daftari · Ulugʻbekning xati toza, varaq chetini keng qoldiradi."
     },
     "place": "Samarqand",
     "news": {
@@ -678,7 +963,19 @@
       "pir-muhammad": "Suvoriylar maydonni egalladi. Xatlarni joʻnatish uchun Yusuf ularning boshligʻidan ruxsat soʻrashi kerak.",
       "council-rule": "Daftar atrofida uch vakil toʻplandi. Endi bitta muhr bilan xat ketmaydi.",
       "negotiate": "Yoʻl ochildi. Xonlar imzo chekilishiga guvoh boʻlish uchun oʻz odamlarini yubordi.",
-      "crush": "Maydon huvillab qoldi. Yusuf akasini ham safarbarlik roʻyxatiga yozishga majbur."
+      "crush": "Maydon huvillab qoldi. Yusuf akasini ham safarbarlik roʻyxatiga yozishga majbur.",
+      "free-crafts": "Maydonda bolgʻalar arzonga ketyapti. Yusuf akasiga bittasini sotib oldi.",
+      "pay-crafts": "Maoshni birinchi boʻlib novvoylar sezdi. Non narxi oʻsha-oʻsha, faqat zuvalasi kattalashdi.",
+      "keep-crafts": "Kechasi maydon shomdagidek yorugʻ. Yusuf roʻyxatlarini chiroqsiz oʻqiyapti.",
+      "read-page": "Xalilning otlarini maydondan egasiz yetaklab oʻtishdi. Egasi qayerdaligini hech kim soʻramadi.",
+      "queen-speaks": "Quduq boshidagi ayollar saroyga beshik buyurilganini aytishyapti. Oʻzlari kulib aytishyapti.",
+      "tear-page": "Kimdir Yusufga yangi nikoh daftari uchun pul berdi. Eskisi hoʻl boʻlib qoldi, deydi u.",
+      "ask-ships": "Peralik savdogar maydonda doʻkon narxini surishtiryapti. Birdaniga oʻntasini soʻradi.",
+      "demand-ships": "Doʻkonlardan Venetsiya shishasi yoʻqoldi. Hozircha uyda tursin, deyishyapti sotuvchilar.",
+      "write-kings": "Bir xil maktub bilan ikki chopar ikki darvozadan chiqdi. Uni Yusuf ikki marta koʻchirgan.",
+      "flatter": "Yusuf navbatdagi zafarnomaga chiziq tortyapti. Raqamlarga joy qoldirdi.",
+      "measure": "Ikki soqchi bilan kelgan bola maydondagi tuyalarni sanayapti. Bittasi choʻksa, boshidan boshlaydi.",
+      "ask-boy": "Saroy qogʻozlari orasidan bolaning xati bilan yozilgan varaq chiqdi. Yusuf uni «Zafarlar»ga tikib qoʻydi."
     }
   },
   "memories": {
@@ -690,6 +987,48 @@
     },
     "2": {
       "text": "Oʻsha qishdagi chopar muz ustida yoʻqotgan soatlari uchun oʻzini hech kechirmadi. U yetib kelganda maktubni boshqalar ovoz chiqarib oʻqishga majbur boʻldi."
+    },
+    "3": {
+      "text": "Jome masjidining baland joyida bitta koʻk yulduz bor, orqasiga ismingiz tirnab yozilgan. Uni hech kim koʻrmaydi. Koshinpazlar sizga aytib qoʻyishni lozim topdi."
+    },
+    "4": {
+      "text": "Katta peshtoq yillab bitmay qoldi. Sheroz va Damashqda esa eshigi tepasida koʻk yulduzi bor uylar paydo boʻldi. U qayerdan kelganini mahalla bilardi."
+    },
+    "5": {
+      "text": "Jome masjidi ortida yangi mahalla paydo boʻldi. Bitta koʻchada besh tilda gaplashishardi. Bolalar esa hammasidan yasalgan oltinchi tilda."
+    },
+    "6": {
+      "text": "Jome masjidi juda shoshib qurilgan edi. Bir necha yilda namozxonlar ustiga gʻisht tusha boshladi. Sababini terganlar aytib bera olardi."
+    },
+    "7": {
+      "text": "Xalil Sulton bobosini kechirdi. Sahifani oʻqib bergan kotibni esa hech qachon kechirmadi."
+    },
+    "8": {
+      "text": "Homila yoʻq edi. Saroymulkxonim buni juda yaxshi bilardi. Lekin Shodmulk tirik qoldi va Xalil uni umrining oxirigacha sevdi."
+    },
+    "9": {
+      "text": "Oʻsha yilgi nikoh daftarida bitta sahifa yoʻq. Yirtilgan joyi hozir ham qoʻlga seziladi."
+    },
+    "10": {
+      "text": "Daryo boʻyidagi tosh uyumi hali ham turibdi. Choʻponlar uni qabr deydi, holbuki tagida hech kim yotmaydi. Bitta tosh qaytarib olingan. U sizniki edi."
+    },
+    "11": {
+      "text": "Ulugʻbek ulgʻayib, hech bir solnomaga ishonmaydigan boʻldi. Unga osmon yaqinroq edi: osmonga hech kim buyruq berolmaydi."
+    },
+    "12": {
+      "text": "Ulugʻbek Samarqand yaqinidagi tepalikda radiusi qirq metrli tosh yoy qurdirib, yulduzlarni oʻlchadi: bir ming oʻn sakkizta. Nega, deb soʻraganlarga bir paytlar birov menga faqat sanasa boʻladigan narsani yoz, degan edi, derdi."
+    },
+    "13": {
+      "text": "Ulugʻbekning qogʻozlari orasida bolalikda bobosi haqida yozgan bir varaq bor edi. Unda uch marta oʻchirilgan bitta gap turardi."
+    },
+    "14": {
+      "text": "Bozorlar ochiladi, deb yozilgan maktubni genuyaliklar saqlab qoldi. Yuz yil oʻtib ham huquqshunoslari undan iqtibos keltirardi."
+    },
+    "15": {
+      "text": "Perada maktubni urushdan ham uzoqroq eslab yurishdi. Oʻsha kecha har bir oila bittadan sandiq yigʻib qoʻygan edi."
+    },
+    "16": {
+      "text": "Parijda bir kotib Amirning maktubini shartnomalar sandigʻiga solib qoʻydi. U hali ham oʻsha yerda: ensiz bir parcha qogʻoz, forscha, juda ham muloyim."
     }
   }
 }

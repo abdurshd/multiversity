@@ -41,6 +41,10 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
     'samarkand-day': street('scholar', '#1d6974', '#e7ac4e', [9, 14], [-19, 19, -20, 41], {
         registan: [0, -17], mosque: [17, -16], mausoleum: [-11, 25], council: [0, 40],
     }, [[0, 2, 5], [-18.6, 16.4, 2.7], [18.4, 9.6, 2.7], [-20, 9, 3.4], [-17, 26, 3], [-11.4, 30.8, 2], [-11, 36, 3.4]]),
+    'bibi-khanym-1404': { ...street('scholar', '#1d6974', '#e7ac4e', [2, 21], [-30, 30, -24, 22], {}, [], 2.7, .984), model: 'witness' },
+    'samarkand-roof-1404': { ...street('scholar', '#1d6974', '#e7ac4e', [4, 5], [-12, 12, -9.6, 9.6], {}, [], 10, .984), model: 'witness' },
+    'winter-march': { ...street('scholar', '#1d6974', '#e7ac4e', [-2, 26], [-16, 16, -46, 28], {}, [], .09, .984), model: 'witness' },
+    'tauride-1918': { ...street('suit', '#5f6b52', '#c9a86a', [0, 24], [-20, 20, -14, 26], {}, [], .1, .95), model: 'witness-petrograd-1917' },
     'senate-1825': { ...street('frock-coat', '#406a5b', '#c9a86a', [3, 25], [-24, 27, -20, 34], {
         monument: [-11.5, -13.5], regiments: [0, 1], documents: [1, 19], room: [-18.7, 20],
     }, SENATE, .23, .95), model: 'courier-1825' },

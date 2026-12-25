@@ -33,7 +33,7 @@ export function TimurHistory({
     setReading: (open: boolean) => void;
 }) {
     const { t } = useTranslation('experience-timur-legacy', { keyPrefix: 'fieldNotes' });
-    const scene = beat === 'intro' ? 'city' : beat === 'east-march' || beat === 'otrar-death' ? 'road' : 'fiction';
+    const scene = beat.startsWith('crafts-') ? 'site' : beat === 'feast' ? 'feast' : beat === 'intro' ? 'city' : beat === 'east-march' || beat === 'otrar-death' ? 'road' : 'fiction';
     return (
         <>
             <button type="button" className="experience-notes" onClick={() => setReading(true)} aria-haspopup="dialog">
@@ -47,7 +47,7 @@ export function TimurHistory({
                         <p>{t(scene + 'Text')}</p>
                         <p>{t('date')}</p>
                         {beat === 'otrar-death' && <p>{t('legacy')}</p>}
-                        {(scene === 'city' ? city : road).map(([label, href]) => (
+                        {(scene === 'fiction' || scene === 'road' ? road : city).map(([label, href]) => (
                             <a href={href} target="_blank" rel="noreferrer" key={href}>
                                 {label}
                                 <ExternalLink size={14} aria-hidden />

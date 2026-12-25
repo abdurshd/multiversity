@@ -1,6 +1,21 @@
 // A fictional district delegate explores the real political dilemmas of 1917.
 import type { ExperienceScript } from '../types';
 
+/** Solid things given in metres: [x, z, radius]. */
+const METRE = 1.75;
+const block = ([x, z, r]: [number, number, number]): [number, number, number] => [x * METRE, z * METRE, r * METRE];
+const COURT: [number, number, number][] = [
+    [-4.4, -26.6, 2.5], [5.2, -21.2, 2.5], [-6.6, -16.4, 2.5], [.4, -17.5, 1], [7.1, -28, 2.6], [8.2, -29.4, 2.2], [-8.2, -22.2, 2.4], [-8.2, -20, 2], [-5.6, -31.4, 1.6], [5.6, -31.4, 1.6],
+    [8.8, -23.8, 1.8], [-9.4, -29.6, 1.8], [8.4, -13.8, 1.7], [8.4, -16, 1.7], [-8.6, -11.4, 1.8],
+];
+const POLL: [number, number, number][] = [[-1.6, -21.6, 1], [-2.6, -21.6, 1], [-.6, -21.6, 1], [-4.6, -21.8, .8], [-5.7, -21.8, .9], [-6.8, -21.8, .8], [-6.1, -20.3, .5], [1.3, -20.2, .6], ...Array.from({ length: 6 }, (_, i): [number, number, number] => [.9 + i * 1.4, -18.6 + i * .2, .8])];
+/** The benches on both sides of the way in, and the tribune. */
+const HALL: [number, number, number][] = [
+    ...[-1.6, -.2, 1.2, 2.6, 4, 5.4, 6.8, 8.2].flatMap((z): [number, number, number][] => [[-3.2, z, 1.35], [3.2, z, 1.35]]), ...[.62, .82, 1.02, 1.22, 1.42].flatMap((a): [number, number, number][] => [-1, 1].map((s): [number, number, number] => [s * Math.sin(a) * 7.7, -9 + Math.cos(a) * 7.7, 1.4])),
+    [0, -10.3, 1.3], [-3, -8.7, 1.1], [3, -8.7, 1.1], [-3.6, -4.6, .5], [1.1, 2.5, .4], [3.8, -8.3, .4],
+];
+const hall = (start: [number, number]) => ({ player: 'witness', start: [start[0], .1, start[1]] as [number, number, number], facing: Math.PI, bounds: [-12, 12, -15.6, 14] as [number, number, number, number], blocks: HALL.map(block) });
+
 export const leninRevolutionScript: ExperienceScript = {
     "chapterId": "lenin-revolution",
     "title": "Petrograd: The Weight of a Promise",
@@ -15,6 +30,13 @@ export const leninRevolutionScript: ExperienceScript = {
     "defaultEnding": "brittle",
     memories: [
         { when: 'shared-bread', text: 'Two children from the bread queue were old people when somebody asked them about that autumn. They did not remember the speeches. They remembered the bread.' },
+        { when: 'wires-open', text: 'The clerks of the telegraph never forgave the rising. But they told their children about one night on which somebody had asked them first.' },
+        { when: 'wires-held', text: 'For years afterwards people in Petrograd worded their telegrams so that a third person could read them too.' },
+        { when: 'wires-cut', text: 'In the Winter Palace they shook the telephone for an hour. Then somebody fetched a candle and wrote a letter.' },
+        { when: 'rail-seated', text: 'The railwaymen kept the strip of tape with your answer. It hung in a station canteen until the paper turned brown.' },
+        { when: 'rail-grain', text: 'The bread trains ran all winter. The timetable had only one line, and the whole city knew it by heart.' },
+        { when: 'rail-defied', text: 'A stoker of twenty drove the first train that night. He got as far as Tver, and he was prouder of it than of anything he did later.' },
+        { when: 'candles-lit', text: 'The minutes of that night have a spot of wax on the last page. It came from your box.' },
     ],
     "beats": {
         "arrival": {
@@ -322,7 +344,7 @@ export const leninRevolutionScript: ExperienceScript = {
                     "flags": [
                         "plural"
                     ],
-                    "next": "plural-bridge"
+                    "next": "vikzhel-wire"
                 },
                 {
                     "id": "party",
@@ -336,7 +358,7 @@ export const leninRevolutionScript: ExperienceScript = {
                     "flags": [
                         "party"
                     ],
-                    "next": "party-bridge"
+                    "next": "october-court"
                 },
                 {
                     "id": "election",
@@ -447,7 +469,7 @@ export const leninRevolutionScript: ExperienceScript = {
             "kind": "cinematic",
             "environment": "petrograd-1917",
             "place": { "title": "Outside Smolny", "subtitle": "War and land" },
-            "next": "election-rights",
+            "next": "polling-day",
             "shots": [
                 {
                     "path": [
@@ -489,7 +511,7 @@ export const leninRevolutionScript: ExperienceScript = {
                     "flags": [
                         "protect"
                     ],
-                    "next": "reflection"
+                    "next": "tauride-open"
                 },
                 {
                     "id": "censor",
@@ -502,7 +524,7 @@ export const leninRevolutionScript: ExperienceScript = {
                     "flags": [
                         "censor"
                     ],
-                    "next": "reflection"
+                    "next": "tauride-open"
                 }
             ]
         },
@@ -528,7 +550,7 @@ export const leninRevolutionScript: ExperienceScript = {
                     "flags": [
                         "protect"
                     ],
-                    "next": "reflection"
+                    "next": "tauride-open"
                 },
                 {
                     "id": "dissolve",
@@ -542,7 +564,7 @@ export const leninRevolutionScript: ExperienceScript = {
                     "flags": [
                         "dissolve"
                     ],
-                    "next": "reflection"
+                    "next": "tauride-closing"
                 }
             ]
         },
@@ -568,7 +590,7 @@ export const leninRevolutionScript: ExperienceScript = {
                     "flags": [
                         "protect"
                     ],
-                    "next": "reflection"
+                    "next": "tauride-open"
                 },
                 {
                     "id": "delay",
@@ -581,9 +603,239 @@ export const leninRevolutionScript: ExperienceScript = {
                     "flags": [
                         "delay"
                     ],
-                    "next": "reflection"
+                    "next": "tauride-empty"
                 }
             ]
+        },
+        'october-court': {
+            id: 'october-court',
+            kind: 'explore',
+            environment: 'petrograd-1917',
+            place: { title: 'The court of Smolny', subtitle: 'Evening of 6 November 1917' },
+            prompt: 'Your name is on a paper that is waiting at the top of the steps. Cross the court and fetch it.',
+            camera: { position: [4, 9, 4], target: [0, 5, -50] },
+            walk: { player: 'witness', start: [1.4, .24, -13], facing: Math.PI, bounds: [-15.4, 15.8, -55.2, -9], blocks: COURT.map(block) },
+            murmurs: [
+                { id: 'court-boy', kind: 'cap-worker', at: [-2.9, .24, -20], facing: 1.2, clip: 'wait', tint: '#5a4a3c', line: 'My mother thinks I am at evening school.' },
+                { id: 'court-guard', kind: 'greatcoat-1917', at: [4.6, .24, -46.4], facing: -1.4, clip: 'breathe', tint: '#6d6656', line: 'They told us to guard Smolny. They did not say from whom.' },
+            ],
+            hotspots: [
+                {
+                    id: 'court-fire', icon: '🔥', position: [-3.4, .6, -33.4], label: 'The fire',
+                    title: 'Who is here',
+                    description: 'A sailor from Kronstadt, a weaver, a soldier who has never seen the front. They are burning the firewood of a school for the daughters of the nobility. The soldier asks what happens tomorrow. Tomorrow, says the weaver, the bread still has to be baked.',
+                },
+                {
+                    id: 'court-gun', icon: '⚙', position: [3.4, .6, -28.6], label: 'The machine gun',
+                    title: 'From the road nobody can tell',
+                    description: 'They pushed it out of the cellar an hour ago, and nobody can find a belt that fits. The gunner has sat down behind it all the same. From the road, he says, nobody can tell.',
+                },
+                {
+                    id: 'court-pass', icon: '🎫', position: [4.4, .6, -51.4], label: 'The sentry',
+                    title: 'A pass of the wrong colour',
+                    description: 'The passes have been changed since noon. The sentry holds back a man who swears that he sits on the committee upstairs. They all say that tonight, says the sentry. Then somebody pushes from behind, and everyone is inside.',
+                },
+                {
+                    id: 'court-steps', icon: '📄', position: [0, .6, -54.6], label: 'Take the paper',
+                    title: 'Commissar of the telegraph',
+                    description: 'The ink is still wet. The paper gives you the central telegraph office. It does not give you any men. Ask the soldiers of the Keksholm regiment at the door, says the secretary. They might listen to you.',
+                    advancesTo: 'telegraph-choice',
+                },
+            ],
+        },
+        'telegraph-choice': {
+            id: 'telegraph-choice',
+            kind: 'choice',
+            environment: 'telegraph-1917',
+            camera: { position: [4.4, 4.7, 11], target: [-.6, 2.3, -7] },
+            title: 'The wires',
+            prompt: 'The soldiers have let you in. The clerks have taken their hands off the keys. Every line out of the city runs through this room.',
+            options: [
+                {
+                    id: 'ask-clerks', label: 'Ask the clerks to go on working',
+                    description: 'Nothing is read, nothing is held back. You cannot run this room without them, and they know it.',
+                    effects: { diplomacy: 8, strength: -3 }, flags: ['wires-open'], next: 'party-bridge',
+                },
+                {
+                    id: 'hold-wires', historical: true, label: 'Put a guard behind every key',
+                    description: 'Only what your committee has signed goes out. The telegrams of the government stay in the tray.',
+                    effects: { strength: 10, freedom: -8 }, flags: ['wires-held'], next: 'party-bridge',
+                },
+                {
+                    id: 'cut-palace', label: 'Cut only the Winter Palace',
+                    description: 'The ministers lose their line. Everybody else may go on telegraphing, about you as well.',
+                    effects: { strength: 4, chaos: 4 }, flags: ['wires-cut'], next: 'party-bridge',
+                },
+            ],
+        },
+        'vikzhel-wire': {
+            id: 'vikzhel-wire',
+            kind: 'cinematic',
+            environment: 'telegraph-1917',
+            place: { title: 'Central telegraph office', subtitle: 'Petrograd · November 1917' },
+            next: 'vikzhel-choice',
+            shots: [
+                { path: [[11.4, 6.4, 8.6], [8, 5.2, 5.6]], lookPath: [[-3, 1.8, -9]], duration: 8, fov: 50 },
+                { path: [[-3, 2.6, .6], [-3.5, 2.4, .1]], lookPath: [[-4.6, 1.5, -2.2]], duration: 7, fov: 40 },
+            ],
+            narration: [
+                { text: 'The railway union has sent one sentence to every station between Petrograd and Vladivostok. A government of all the socialist parties, or at midnight the trains stop.' },
+                { text: 'The tape runs through your fingers. At the other end a man is waiting for your answer. His hand is the one that stops the trains.' },
+            ],
+        },
+        'vikzhel-choice': {
+            id: 'vikzhel-choice',
+            kind: 'choice',
+            environment: 'telegraph-1917',
+            camera: { position: [4.4, 4.7, 11], target: [-.6, 2.3, -7] },
+            title: 'The railwaymen are waiting',
+            prompt: 'The operator has laid his finger on the key. What does your committee answer?',
+            options: [
+                {
+                    id: 'seat-rail', label: '“Come and sit down with us.”',
+                    description: 'The railwaymen get seats and a vote. Your own people will call it weakness.',
+                    effects: { diplomacy: 10, strength: -5 }, flags: ['rail-seated'], next: 'plural-bridge',
+                },
+                {
+                    id: 'grain-first', label: '“Let the bread through first.”',
+                    description: 'Grain trains run, everything else may stand still. It is a small agreement, but you can keep it.',
+                    effects: { diplomacy: 5, chaos: -4 }, flags: ['rail-grain'], next: 'plural-bridge',
+                },
+                {
+                    id: 'drive-trains', label: '“Then we will drive them ourselves.”',
+                    description: 'There are stokers who would dare. There are not many of them, and the line is long.',
+                    effects: { strength: 8, chaos: 8 }, flags: ['rail-defied'], next: 'plural-bridge',
+                },
+            ],
+        },
+        'polling-day': {
+            id: 'polling-day',
+            kind: 'explore',
+            environment: 'petrograd-1917',
+            place: { title: 'Election day', subtitle: 'Petrograd · 25 November 1917' },
+            prompt: 'Your committee has sent you to watch the vote in the district. Watch it, and keep your hands in your pockets.',
+            camera: { position: [4, 9, 6], target: [-2, 4, -38] },
+            walk: { player: 'witness', start: [3.4, .24, -17], facing: Math.PI, bounds: [-13.6, 15.4, -48, -9], blocks: POLL.map(block) },
+            murmurs: [
+                { id: 'poll-secret', kind: 'headscarf-woman', at: [8.4, .24, -26.4], facing: -1, clip: 'wait', tint: '#6d5560', line: 'And nobody may look? Not even my husband?' },
+                { id: 'poll-front', kind: 'greatcoat-1917', at: [-6.6, .24, -22], facing: .8, clip: 'look', tint: '#6b6a5c', line: 'At the front we voted in a shell hole. I held the lamp.' },
+            ],
+            hotspots: [
+                {
+                    id: 'poll-lists', icon: '📋', position: [-8.6, .6, -34.4], label: 'The lists',
+                    title: 'Nineteen lists',
+                    description: 'Nineteen lists hang on the board, each with a number. A soldier asks which one is for peace. Several, says the clerk. And which one for peace and land? Not so many. The soldier stays there for a long time.',
+                },
+                {
+                    id: 'poll-women', icon: '🗳', position: [3.6, .6, -29.4], label: 'The queue',
+                    title: 'For the first time',
+                    description: 'More than half of those waiting are women. In London and Washington they still may not vote for a parliament. A laundress has scrubbed her hands twice this morning so that they leave no mark on the paper.',
+                },
+                {
+                    id: 'poll-box', icon: '✉', position: [-2.6, .6, -33.6], label: 'The ballot box',
+                    title: 'Three people who do not trust each other',
+                    description: 'Three members from three parties guard the box and do not let each other out of their sight. That is how it should be, says the chairman. You will have to report on the count. You know already that the villages will not vote the way you do.',
+                    advancesTo: 'election-rights',
+                },
+            ],
+        },
+        'tauride-closing': {
+            id: 'tauride-closing',
+            kind: 'explore',
+            environment: 'tauride-1918',
+            place: { title: 'The Tauride Palace', subtitle: 'Night of 18–19 January 1918' },
+            prompt: 'It is after four in the morning. Your party has left the hall. You have been sent back in to see how it ends.',
+            camera: { position: [2, 7, 16], target: [0, 4, -20] },
+            walk: hall([.4, 9.6]),
+            deeds: [{
+                id: 'candles', at: [9.4, .1, -11.4], verb: 'Lift the box',
+                carry: { thing: 'candles', to: [-6.3, .1, -8], verb: 'Hand it over' },
+                flag: 'candles-lit', name: 'Deputy from Tambov',
+                reply: 'Candles! Then they may switch off whatever they like. Pass them along, one for every second row.',
+            }],
+            murmurs: [
+                { id: 'night-sentry', kind: 'sailor', at: [1.9, .1, 4.4], facing: -1.4, clip: 'wait', tint: '#33404e', line: 'Twelve hours of speeches. My feet know them all.' },
+                { id: 'night-clerk', kind: 'blouse-woman', at: [6.6, .1, -14.6], facing: -.6, clip: 'look', tint: '#6d6a62', line: 'I take down every word. Somebody will want to know.' },
+            ],
+            hotspots: [
+                {
+                    id: 'night-bread', icon: '🕯', position: [4.8, .5, -9.6], label: 'Half a sandwich',
+                    title: 'Bread and candles',
+                    description: 'The deputies brought candles, in case the light was cut off, and bread, in case the kitchen was closed. An old man breaks his sandwich in two and holds out half. He knows very well which party you belong to.',
+                },
+                {
+                    id: 'night-empty', icon: '🧤', position: [-7.4, .5, -10.8], label: 'The empty benches',
+                    title: 'Your side of the hall',
+                    description: 'Your people walked out after midnight. A glove is still lying on one of the seats. In the afternoon soldiers fired on a march for this Assembly. There were workers from the Obukhov factory among the dead.',
+                },
+                {
+                    id: 'night-sailor', icon: '⚓', position: [1.6, .5, -14.4], label: 'The sailor',
+                    title: '“The guard is tired”',
+                    description: 'The sailor Zheleznyakov climbs up to the chair and lays a hand on the chairman\'s shoulder. The guard is tired, he says. Please leave the hall. Chernov reads out the land law, faster and faster. Somewhere behind him the first lamps go out.',
+                    advancesTo: 'reflection',
+                },
+            ],
+        },
+        'tauride-open': {
+            id: 'tauride-open',
+            kind: 'explore',
+            environment: 'tauride-1918',
+            place: { title: 'The Tauride Palace', subtitle: '18 January 1918' },
+            prompt: 'The Assembly is sitting. From today your committee is one voice among many. Go in and find out what that sounds like.',
+            camera: { position: [2, 7, 16], target: [0, 4, -20] },
+            walk: hall([.4, 9.6]),
+            murmurs: [
+                { id: 'open-sentry', kind: 'sailor', at: [1.9, .1, 4.4], facing: -1.4, clip: 'wait', tint: '#33404e', line: 'We are here to guard them. I had to ask twice.' },
+                { id: 'open-clerk', kind: 'blouse-woman', at: [6.6, .1, -14.6], facing: -.6, clip: 'look', tint: '#6d6a62', line: 'Seven hundred names. I can already spell most of them.' },
+            ],
+            hotspots: [
+                {
+                    id: 'open-peasant', icon: '🌾', position: [6.6, .5, -10.4], label: 'A deputy from the villages',
+                    title: 'Sewn into the lining',
+                    description: 'He has been on the road for eleven days, by sledge and by train. His mandate is sewn into the lining of his coat. It says: land, and no more soldiers. He wants to know where he has to hand it in.',
+                },
+                {
+                    id: 'open-press', icon: '📰', position: [-5.2, .5, -12.4], label: 'The press table',
+                    title: 'Count the empty chairs',
+                    description: 'There is room for eleven newspapers at this table. Count the empty chairs, says a reporter, and you know what kind of government you are.',
+                },
+                {
+                    id: 'open-bell', icon: '🔔', position: [1.6, .5, -14.4], label: 'Ask for the floor',
+                    title: 'Three minutes',
+                    description: 'The chairman rings his bell. The first motion is the land law, the second is yours, the third is directed against you. The deputy has three minutes, he says. Nobody has ever given your party a time limit before.',
+                    advancesTo: 'reflection',
+                },
+            ],
+        },
+        'tauride-empty': {
+            id: 'tauride-empty',
+            kind: 'explore',
+            environment: 'tauride-1918',
+            place: { title: 'The Tauride Palace', subtitle: 'January 1918 · No sitting today' },
+            prompt: 'The Assembly will meet when order returns, your committee has decided. Until then somebody has to lock the hall. That is you.',
+            camera: { position: [2, 7, 16], target: [0, 4, -20] },
+            walk: hall([.4, 9.6]),
+            murmurs: [
+                { id: 'empty-lamp', kind: 'cap-worker', at: [1.9, .1, 4.4], facing: -1.4, clip: 'look', tint: '#4f4a42', line: 'One lamp is allowed. I change which one, so that none is offended.' },
+            ],
+            hotspots: [
+                {
+                    id: 'empty-cards', icon: '🪑', position: [-6.6, .5, -8.4], label: 'The name cards',
+                    title: 'Is it today?',
+                    description: 'A card with a name lies on every seat. Some of these men are in the city already. They sleep three to a room and come to the gate every morning to ask whether it is today.',
+                },
+                {
+                    id: 'empty-stove', icon: '🔥', position: [7, .5, -10.2], label: 'The stove keeper',
+                    title: 'How will we know?',
+                    description: 'She heats the hall every other day so that the pipes do not burst. Nobody pays her for it. How will we know, she asks, that order has returned? Does somebody write to us?',
+                },
+                {
+                    id: 'empty-key', icon: '🗝', position: [1.6, .5, -14.4], label: 'The key',
+                    title: 'The last column',
+                    description: 'The porter gives you the key and a book to sign. He has kept it since the first Duma. Name, date, time. The last column is headed: Returned.',
+                    advancesTo: 'reflection',
+                },
+            ],
         },
         "reflection": {
             "id": "reflection",

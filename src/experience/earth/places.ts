@@ -74,6 +74,8 @@ export type PlaceId = keyof typeof PLACES;
 const SCENES: Partial<Record<EnvironmentId, PlaceId>> = {
     'samarkand-day': 'samarkand',
     'samarkand-dusk': 'samarkand',
+    'bibi-khanym-1404': 'samarkand',
+    'samarkand-roof-1404': 'samarkand',
     'winter-march': 'otrar',
     'great-wall': 'jiayuguan',
     anatolia: 'ankara',
@@ -108,6 +110,8 @@ const SCENES: Partial<Record<EnvironmentId, PlaceId>> = {
     compiegne: 'compiegne',
     'petrograd-1917': 'petrograd',
     'smolny-1917': 'smolny',
+    'telegraph-1917': 'petrograd',
+    'tauride-1918': 'smolny',
     'munich-1923': 'munich',
     'munich-court-1924': 'munich',
     'reich-office-1933': 'chancellery',

@@ -15,10 +15,10 @@ export function Extra({ kind, at, facing = 0, metre = 1, clip = 'idle', tint, si
 }
 
 /** A named figure standing in a set, outside the script's cast. */
-export function Notable({ model, at, facing = 0, metre = 1, clip = 'idle', talking = false, watch = true, mood, children }: {
-    model: string; at: Spot; facing?: number; metre?: number; clip?: ClipName; talking?: boolean; watch?: boolean; mood?: Mood; children?: ReactNode;
+export function Notable({ model, at, facing = 0, metre = 1, clip = 'idle', talking = false, watch = true, mood, tint, children }: {
+    model: string; at: Spot; facing?: number; metre?: number; clip?: ClipName; talking?: boolean; watch?: boolean; mood?: Mood; tint?: string; children?: ReactNode;
 }) {
-    return <Person model={model} position={at} rotation={facing} metre={metre} clip={clip} phase={Math.abs(at[0] * 3.1 + at[2] * 1.7) % 9} talking={talking} watch={watch} mood={mood}>
+    return <Person model={model} position={at} rotation={facing} metre={metre} clip={clip} phase={Math.abs(at[0] * 3.1 + at[2] * 1.7) % 9} talking={talking} watch={watch} mood={mood} tint={tint}>
         <mesh rotation-x={-Math.PI / 2} position-y={.025 * metre} renderOrder={1}>
             <planeGeometry args={[1.3 * metre, 1.1 * metre]} />
             <meshBasicMaterial map={softSprite()} color="#15131a" transparent opacity={.5} depthWrite={false} />

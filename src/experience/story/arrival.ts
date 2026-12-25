@@ -8,7 +8,8 @@ import { noteId, sites } from './sites';
 // to them at the investigation. Keep the story exit last.
 export function withWitness(script:ExperienceScript,t:TFunction):ExperienceScript {
     const site=sites[script.chapterId];
-    const scene=Object.values(script.beats).find(b=>b.kind==='explore');
+    // the court scribe waits on his own square, which is not the first place of his episode
+    const scene=Object.values(script.beats).filter(b=>b.kind==='explore').find(b=>site?.trade!=='scribe' || b.environment===site.world);
     const decision=script.beats[dispatches[script.chapterId]?.beat];
     if(!site?.arrival || !scene || decision?.kind!=='choice' || !decision.options[1])return script;
     const [x,y,z]=site.arrival;

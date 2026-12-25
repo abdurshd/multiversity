@@ -64,7 +64,7 @@ export interface Hotspot {
 // ─── Deeds (things done by hand while walking) ─────────────────────────────
 
 /** Objects that a player can carry; `walk/things.ts` models them. */
-export type ThingId = 'jar' | 'soup' | 'module' | 'basket' | 'poster' | 'telegram' | 'keg' | 'route' | 'sandbag' | 'loaf' | 'flask' | 'stretcher' | 'mug' | 'case';
+export type ThingId = 'jar' | 'soup' | 'module' | 'basket' | 'poster' | 'telegram' | 'keg' | 'route' | 'sandbag' | 'loaf' | 'flask' | 'stretcher' | 'mug' | 'case' | 'tiles' | 'stone' | 'candles';
 
 /** Something the player does by hand in a walking scene. Never needed to go on with the story. */
 export interface Deed {
@@ -396,6 +396,8 @@ export type EnvironmentId =
     | 'samarkand-day'
     | 'samarkand-dusk'
     | 'winter-march'
+    | 'bibi-khanym-1404'
+    | 'samarkand-roof-1404'
     | 'great-wall'
     | 'anatolia'
     | 'philadelphia'
@@ -443,6 +445,8 @@ export type EnvironmentId =
     | 'washington-1950'
     | 'petrograd-1917'
     | 'smolny-1917'
+    | 'telegraph-1917'
+    | 'tauride-1918'
     | 'union-square-1991'
     | 'union-hall-1991'
     | 'barricade-1991'

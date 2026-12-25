@@ -230,6 +230,208 @@
         }
       }
     },
+    "october-court": {
+      "place": {
+        "title": "Smolniy hovlisi",
+        "subtitle": "1917-yil 6-noyabr, oqshom"
+      },
+      "prompt": "Ismingiz yozilgan qogʻoz zinaning tepasida kutib turibdi. Hovlidan oʻtib, uni oling.",
+      "murmurs": {
+        "court-boy": "Onam meni kechki maktabda deb oʻylaydi.",
+        "court-guard": "Smolniyni qoʻriqlanglar, deyishdi. Kimdan, buni aytishmadi."
+      },
+      "hotspots": {
+        "court-fire": {
+          "label": "Gulxan",
+          "title": "Bu yerda kimlar bor",
+          "description": "Kronshtadtlik matros, toʻquvchi ayol, frontni hech koʻrmagan askar. Yoqayotganlari zodagon qizlar maktabining oʻtini. Ertaga nima boʻladi, deb soʻraydi askar. Ertaga ham non yopish kerak, deydi toʻquvchi."
+        },
+        "court-gun": {
+          "label": "Pulemyot",
+          "title": "Yoʻldan bilinmaydi",
+          "description": "Uni bir soat oldin yertoʻladan chiqarishdi, lekin mos oʻq tasmasi topilmayapti. Pulemyotchi baribir orqasiga oʻtirib oldi. Yoʻldan bilinmaydi, deydi u."
+        },
+        "court-pass": {
+          "label": "Soqchi",
+          "title": "Rangi boshqa ruxsatnoma",
+          "description": "Ruxsatnomalar tushdan beri almashgan. Soqchi yuqoridagi qoʻmita aʼzosiman deb ont ichayotgan odamni toʻxtatdi. Bu kecha hamma shunday deyapti, deydi soqchi. Keyin orqadan kimdir itaradi-yu, hamma ichkariga kirib ketadi."
+        },
+        "court-steps": {
+          "label": "Qogʻozni olish",
+          "title": "Telegraf komissari",
+          "description": "Siyohi hali qurimagan. Qogʻozda markaziy telegraf sizga topshirilgan. Odam esa berilmagan. Eshikdagi Keksgolm polki askarlaridan soʻrang, deydi kotiba. Balki sizga quloq solishar."
+        }
+      }
+    },
+    "telegraph-choice": {
+      "title": "Simlar",
+      "prompt": "Askarlar sizni ichkariga qoʻydi. Xizmatchilar qoʻlini kalitlardan oldi. Shahardan chiqadigan har bir sim shu xonadan oʻtadi.",
+      "options": {
+        "ask-clerks": {
+          "label": "Ishlashda davom etishni soʻrash",
+          "description": "Hech narsa oʻqilmaydi, hech narsa ushlab qolinmaydi. Bu xonani ularsiz yurgiza olmaysiz, buni oʻzlari ham biladi."
+        },
+        "hold-wires": {
+          "label": "Har bir kalitga soqchi qoʻyish",
+          "description": "Faqat qoʻmitangiz imzolagan xabar ketadi. Hukumat telegrammalari qutida qoladi."
+        },
+        "cut-palace": {
+          "label": "Faqat Qishki saroyni uzish",
+          "description": "Vazirlar aloqasiz qoladi. Boshqalar istaganini yozaveradi, siz haqingizda ham."
+        }
+      }
+    },
+    "vikzhel-wire": {
+      "place": {
+        "title": "Markaziy telegraf",
+        "subtitle": "Petrograd · 1917-yil noyabri"
+      },
+      "narration": {
+        "0": {
+          "text": "Temiryoʻlchilar uyushmasi Petrograddan Vladivostokkacha hamma bekatga bitta gap yubordi. Yo barcha sotsialistik partiyalar hukumati tuziladi, yo yarim tunda poyezdlar toʻxtaydi."
+        },
+        "1": {
+          "text": "Tasma barmoqlaringiz orasidan oʻtyapti. Simning narigi uchida bir odam javobingizni kutyapti. Poyezdlarni oʻsha odamning qoʻli toʻxtatadi."
+        }
+      }
+    },
+    "vikzhel-choice": {
+      "title": "Temiryoʻlchilar kutyapti",
+      "prompt": "Telegrafchi barmogʻini kalitga qoʻydi. Qoʻmitangiz nima deb javob beradi?",
+      "options": {
+        "seat-rail": {
+          "label": "«Keling, birga oʻtiramiz.»",
+          "description": "Temiryoʻlchilar oʻrin va ovoz oladi. Oʻz odamlaringiz buni ojizlik deydi."
+        },
+        "grain-first": {
+          "label": "«Avval donni oʻtkazing.»",
+          "description": "Don poyezdlari yuradi, qolgani toʻxtab tursa ham mayli. Kelishuv kichik, lekin uni bajara olasiz."
+        },
+        "drive-trains": {
+          "label": "«Unda oʻzimiz haydaymiz.»",
+          "description": "Bunga jurʼat qiladigan oʻt yoquvchilar bor. Ular koʻp emas, yoʻl esa uzun."
+        }
+      }
+    },
+    "polling-day": {
+      "place": {
+        "title": "Saylov kuni",
+        "subtitle": "Petrograd · 1917-yil 25-noyabr"
+      },
+      "prompt": "Qoʻmita sizni mahalladagi saylovni kuzatishga yubordi. Kuzating, faqat qoʻlingiz choʻntakda tursin.",
+      "murmurs": {
+        "poll-secret": "Hech kim qaramaydimi? Erim hammi?",
+        "poll-front": "Frontda snaryad oʻyigʻida ovoz berganmiz. Chiroqni men ushlab turganman."
+      },
+      "hotspots": {
+        "poll-lists": {
+          "label": "Roʻyxatlar",
+          "title": "Oʻn toʻqqizta roʻyxat",
+          "description": "Taxtada oʻn toʻqqizta raqamli roʻyxat osilgan. Askar qaysi biri tinchlik tarafdori, deb soʻraydi. Bir nechtasi, deydi xizmatchi. Tinchlik ham, yer ham beradigani-chi? Unisi kamroq. Askar taxta oldida uzoq turib qoladi."
+        },
+        "poll-women": {
+          "label": "Navbat",
+          "title": "Birinchi marta",
+          "description": "Navbatdagilarning yarmidan koʻpi ayollar. London va Vashingtonda ular hali parlament saylovida ovoz bera olmaydi. Bir kirchi ayol qogʻozga dogʻ tushmasin deb bugun ertalab qoʻlini ikki marta yuvgan."
+        },
+        "poll-box": {
+          "label": "Saylov qutisi",
+          "title": "Bir-biriga ishonmaydigan uch kishi",
+          "description": "Qutini uch partiyadan uch kishi qoʻriqlayapti va bir-biridan koʻz uzmaydi. Shunday boʻlishi ham kerak, deydi rais. Sanoq haqida hisobot berishingiz lozim. Qishloqlar sizdek ovoz bermasligini hozirdanoq bilasiz."
+        }
+      }
+    },
+    "tauride-closing": {
+      "place": {
+        "title": "Tavrida saroyi",
+        "subtitle": "1918-yil 18-yanvardan 19-yanvarga oʻtar kechasi"
+      },
+      "prompt": "Soat toʻrtdan oshdi. Partiyangiz zaldan chiqib ketgan. Sizni nima bilan tugashini koʻrib kelishga qaytarib yuborishdi.",
+      "deeds": {
+        "candles": {
+          "verb": "Qutini koʻtaring",
+          "give": "Topshiring",
+          "name": "Tambovlik deputat",
+          "reply": "Sham-ku! Endi nimani oʻchirishsa oʻchiraverishsin. Uzatib yuboring, har ikki qatorga bittadan."
+        }
+      },
+      "murmurs": {
+        "night-sentry": "Oʻn ikki soat nutq. Hammasini oyogʻim yodlab oldi.",
+        "night-clerk": "Har bir soʻzni yozyapman. Bir kun kelib kimdir soʻraydi."
+      },
+      "hotspots": {
+        "night-bread": {
+          "label": "Yarimta buterbrod",
+          "title": "Non va sham",
+          "description": "Deputatlar chiroq oʻchirilsa deb sham, oshxona yopilsa deb non olib kelishgan. Bir qariya buterbrodini ikkiga boʻlib, yarmini uzatdi. Qaysi partiyadan ekaningizni juda yaxshi biladi."
+        },
+        "night-empty": {
+          "label": "Boʻsh qatorlar",
+          "title": "Zalning siz tomoningiz",
+          "description": "Odamlaringiz yarim tundan keyin chiqib ketgan. Bir oʻrindiqda qoʻlqop qolibdi. Kunduzi shu majlisni yoqlab chiqqan namoyishga askarlar oʻq uzdi. Oʻlganlar orasida Obuxov zavodi ishchilari ham bor edi."
+        },
+        "night-sailor": {
+          "label": "Matros",
+          "title": "«Qorovul charchadi»",
+          "description": "Matros Jeleznyakov minbarga chiqib, raisning yelkasiga qoʻl qoʻydi. Qorovul charchadi, dedi u. Zalni boʻshating. Chernov yer qonunini oʻqiyapti, tobora tezroq. Orqasida birinchi chiroqlar oʻcha boshladi."
+        }
+      }
+    },
+    "tauride-open": {
+      "place": {
+        "title": "Tavrida saroyi",
+        "subtitle": "1918-yil 18-yanvar"
+      },
+      "prompt": "Majlis ish boshladi. Bugundan qoʻmitangiz koʻp ovozdan bittasi, xolos. Kiring, bu qanday eshitilishini bilib oling.",
+      "murmurs": {
+        "open-sentry": "Ularni qoʻriqlash uchun turibmiz. Buni ikki marta qayta soʻradim.",
+        "open-clerk": "Yetti yuzta ism. Koʻpini xatosiz yozadigan boʻldim."
+      },
+      "hotspots": {
+        "open-peasant": {
+          "label": "Qishloqdan kelgan deputat",
+          "title": "Astarga tikilgan qogʻoz",
+          "description": "U oʻn bir kun chana va poyezdda yoʻl yurgan. Elning topshirigʻi paltosining astariga tikilgan. Unda yer berilsin, askar olinmasin, deyilgan. Buni qayerga topshirish kerak, deb soʻrayapti."
+        },
+        "open-press": {
+          "label": "Matbuot stoli",
+          "title": "Boʻsh stullarni sanang",
+          "description": "Bu stolda oʻn bitta gazetaga joy bor. Boʻsh stullarni sanang, deydi bir muxbir, qanday hukumat ekaningizni bilib olasiz."
+        },
+        "open-bell": {
+          "label": "Soʻz soʻrash",
+          "title": "Uch daqiqa",
+          "description": "Rais qoʻngʻiroqni chaldi. Birinchi taklif yer qonuni, ikkinchisi sizniki, uchinchisi sizga qarshi. Deputatga uch daqiqa, dedi u. Partiyangizga shu paytgacha hech kim vaqt belgilamagan edi."
+        }
+      }
+    },
+    "tauride-empty": {
+      "place": {
+        "title": "Tavrida saroyi",
+        "subtitle": "1918-yil yanvari · Bugun majlis yoʻq"
+      },
+      "prompt": "Tartib tiklansa, majlis yigʻiladi, deb qaror qildi qoʻmitangiz. Ungacha zalni kimdir qulflab qoʻyishi kerak. Oʻsha odam siz.",
+      "murmurs": {
+        "empty-lamp": "Bitta chiroqqa ruxsat bor. Boshqalari xafa boʻlmasin deb, navbat bilan yoqaman."
+      },
+      "hotspots": {
+        "empty-cards": {
+          "label": "Ism yozilgan kartochkalar",
+          "title": "Bugunmi?",
+          "description": "Har bir oʻrindiqda ism yozilgan kartochka turibdi. Ulardan baʼzilari allaqachon shaharda. Bir xonada uch kishi yotadi va har kuni ertalab darvozaga kelib, bugunmi, deb soʻraydi."
+        },
+        "empty-stove": {
+          "label": "Pechkachi ayol",
+          "title": "Qayerdan bilamiz?",
+          "description": "Quvurlar yorilib ketmasin deb, u zalni kunora isitadi. Buning uchun hech kim haq toʻlamaydi. Tartib tiklanganini qayerdan bilamiz, deb soʻraydi u. Bizga birov xat yozadimi?"
+        },
+        "empty-key": {
+          "label": "Kalit",
+          "title": "Oxirgi ustun",
+          "description": "Darvozabon kalitni berib, daftarga imzo chektirdi. Bu daftarni birinchi Dumadan beri yuritadi. Ism, sana, soat. Oxirgi ustunga «Qaytarildi» deb yozilgan."
+        }
+      }
+    },
     "reflection": {
       "place": {
         "title": "Smolniy",
@@ -322,7 +524,9 @@
       "loss": "Daftarni olib ketishdi. Singlim qishloqqa qaytib ketdi.",
       "party-rights": "Onam shu majlisga ovoz berish uchun ikki soat piyoda yurdi. Oʻqishni bilmaydi, qaysi roʻyxat kimniki ekanini men aytib berdim.",
       "election-rights": "Bekatda garov oʻynashyapti: avval non keladimi yoki saylovmi? Men ikkalasini ham xohlayman.",
-      "mandate": "Har bir notiq mening nomimdan gapiryapti. Hali hech biri mendan soʻragani yoʻq."
+      "mandate": "Har bir notiq mening nomimdan gapiryapti. Hali hech biri mendan soʻragani yoʻq.",
+      "telegraph-choice": "Pochta qoplarini olib keldim. Uchinchi stoldagi qiz bizning koʻchadan. Sizdan qoʻrqyapti.",
+      "vikzhel-choice": "Men ham uyushmadaman. Gʻildirak toʻxtasa, singlimning noni ham toʻxtaydi."
     },
     "notes": {
       "ledger": "Yuk xati · Ikki vagonning tilxati yoʻq.",
@@ -334,7 +538,13 @@
       "protect": "Bayonnoma · Ochiq ovoz bilan qoʻmita qarori bekor boʻlishi mumkin.",
       "censor": "Misha · Tilxatlarim bosmaxonada.",
       "dissolve": "Misha · Singlim majlisga ovoz berdi.",
-      "delay": "Misha · Yangi sanani kim belgilaydi?"
+      "delay": "Misha · Yangi sanani kim belgilaydi?",
+      "ask-clerks": "Navbatchilik roʻyxati · Tungi smenada qirq kishi. Kelganiga oʻn bittasi imzo qoʻygan.",
+      "hold-wires": "Misha · Kalit yonidagi askar Morze alifbosini bilmaydi. Qiz buni biladi.",
+      "cut-palace": "Simlar chizmasi · Saroyga ikkita kabel boradi. Chizmada bittasi bor.",
+      "seat-rail": "Uyushma telegrammasi · Uch kishini yuboryapmiz. Bittasi umrida hech narsaga rozi boʻlmagan.",
+      "grain-first": "Misha · Qanaqa don ekanini ayting. Oʻtgan safar aroqni ham don deyishgan.",
+      "drive-trains": "Depo · Toʻqqizta parovozdan ikkitasi yura oladi. Bittasining chirogʻi yoʻq."
     },
     "news": {
       "plural": "Temiryoʻlchilar vakillari muzokaraga qoʻshildi. Misha ikkala tilxatni olib keldi.",
@@ -343,12 +553,39 @@
       "protect": "Vokzalda bayonnoma osib qoʻyildi. Mishaning singlisi uni ovoz chiqarib oʻqiyapti.",
       "censor": "Gazetada tilxatlar bosilishi kerak boʻlgan ustun boʻsh qoldi.",
       "dissolve": "Delegatlar uyga qaytish uchun chipta navbatida. Misha hujjatlarini joylayapti.",
-      "delay": "Eʼlon taxtasidan sana oʻchirildi. Muhrlangan qoplar omborda qoldi."
+      "delay": "Eʼlon taxtasidan sana oʻchirildi. Muhrlangan qoplar omborda qoldi.",
+      "ask-clerks": "Mishaning onasiga telegramma keldi. Ikki kun kechikkan, lekin uni hech kim ochmagan.",
+      "hold-wires": "Endi oddiy tabrik yuborish uchun ham hujjat soʻrashyapti.",
+      "cut-palace": "Saroy choparining oʻzi yugurib oʻtdi. Misha uning yugurganini hech koʻrmagan edi.",
+      "seat-rail": "Uch temiryoʻlchi bekatda shapkasini qoqib, tramvayda Smolniyga joʻnadi.",
+      "grain-first": "Kechasi bitta svetofor yashil yonyapti. Qaysi poyezd ekanini Misha biladi.",
+      "drive-trains": "Bir poyezd bekat yonida uch soat turib qoldi. Keyin toʻxtamay hushtak chalib, juda sekin oʻtib ketdi."
     }
   },
   "memories": {
     "0": {
       "text": "Non navbatida turgan ikki bola keksayganda, ulardan oʻsha kuz haqida soʻrashdi. Nutqlar esida qolmagan ekan. Non esida qolibdi."
+    },
+    "1": {
+      "text": "Telegrafchilar qoʻzgʻolonni hech qachon kechirmadi. Lekin bir kecha kimdir avval ulardan soʻraganini bolalariga aytib berishdi."
+    },
+    "2": {
+      "text": "Yillar oʻtib ham petrogradliklar telegrammani uchinchi odam ham oʻqiydigandek qilib yozadigan boʻldi."
+    },
+    "3": {
+      "text": "Qishki saroyda bir soat telefonni silkitishdi. Keyin kimdir sham olib kelib, xat yozdi."
+    },
+    "4": {
+      "text": "Temiryoʻlchilar javobingiz yozilgan tasmani saqlab qoʻydi. Qogʻozi sargʻayguncha bekat oshxonasida osigʻliq turdi."
+    },
+    "5": {
+      "text": "Don poyezdlari qish boʻyi yurdi. Jadvalda bitta qator bor edi, uni butun shahar yod bilardi."
+    },
+    "6": {
+      "text": "Oʻsha kecha birinchi poyezdni yigirma yoshli oʻt yoquvchi haydadi. Tvergacha yetib bordi va umri davomida eng koʻp shu ishi bilan faxrlandi."
+    },
+    "7": {
+      "text": "Oʻsha kechaning bayonnomasida, oxirgi varaqda sham tomchisi bor. U siz olib kelgan qutidan."
     }
   }
 }

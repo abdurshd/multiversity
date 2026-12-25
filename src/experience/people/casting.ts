@@ -57,13 +57,13 @@ export const soldiery: Record<Period, string[]> = {
 
 export function periodOf(environment: EnvironmentId): Period {
     switch (environment) {
-        case 'samarkand-day': case 'samarkand-dusk': case 'winter-march': case 'great-wall': case 'anatolia': return 'timurid';
+        case 'samarkand-day': case 'samarkand-dusk': case 'winter-march': case 'bibi-khanym-1404': case 'samarkand-roof-1404': case 'great-wall': case 'anatolia': return 'timurid';
         case 'philadelphia': case 'philadelphia-winter': case 'valley-forge': case 'yorktown': case 'versailles': case 'london': return 'colonial';
         case 'paris-1789': case 'paris-terror': case 'varennes': case 'valmy': case 'marengo': return 'revolution';
         case 'senate-1825': case 'senate-1825-dusk': case 'assembly-1825': case 'winter-palace-1825': case 'fortress-1826': case 'siberia-1828': return 'imperial';
         case 'springfield': case 'washington-1861': case 'charleston-harbor': case 'antietam': case 'gettysburg': case 'fords-theatre': return 'victorian';
         case 'sarajevo-1914': case 'berlin-1914': case 'konopiste-1914': case 'konopiste-1916': case 'marne-1914': case 'paris-1914': case 'western-front': case 'compiegne': case 'washington-1917': return 'edwardian';
-        case 'petrograd-1917': case 'smolny-1917': return 'petrograd';
+        case 'petrograd-1917': case 'smolny-1917': case 'telegraph-1917': case 'tauride-1918': return 'petrograd';
         case 'munich-1923': case 'munich-court-1924': case 'reich-office-1933': case 'berlin-1933': case 'berlin-fire-1933': case 'wolfsschanze-1944': case 'berlin-1944': case 'burgerbrau-1939': case 'konstanz-1939': return 'interwar';
         case 'london-1940': case 'sudeten-1938': case 'harwich-1940': case 'scapa-1941': case 'midway-1942': case 'el-alamein': case 'southwick-1944': case 'channel-1944': case 'normandy-1944': return 'wartime';
         case 'seoul-1983': return 'eighties';

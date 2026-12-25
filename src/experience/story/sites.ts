@@ -62,6 +62,12 @@ const spots:Partial<Record<string,{at:Vec3;turn:number;scale:number}>>={
 };
 
 for(const id of ['khan-crisis','khan-crisis-pir','khan-crisis-council'])spots[id]={at:[5,.1,51.5],turn:.2,scale:.51};
+spots['crafts-choice']={at:[2.2,2.7,-5.4],turn:.5,scale:.69};
+spots['prince-choice']={at:[4.4,.1,50.6],turn:.3,scale:.51};
+spots['franks-letter']={at:[31.4,.06,18.6],turn:-.1,scale:.51};
+spots['boy-question']={at:[3.6,10,-1.4],turn:.5,scale:.69};
+spots['telegraph-choice']={at:[4.6,.01,4.6],turn:-.2,scale:.8};
+spots['vikzhel-choice']={at:[4.6,.01,4.6],turn:-.2,scale:.8};
 spots['otrar-choice']={at:[6,.05,8],turn:.1,scale:.51};
 
 /** Decisions the witness has no part in: in studies, courts and tents where nobody would let them in, on the front, before the Tsar, in Siberia and in the bunker of 1983. */
