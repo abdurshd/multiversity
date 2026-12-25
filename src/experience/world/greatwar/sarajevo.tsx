@@ -17,6 +17,7 @@ import { Model } from '../Model';
 import { Many, type Placed } from '../ww2/Many';
 import { AXLES, buildCarWheel, buildPhaeton, buildStall, buildTram, TREAD } from './motors';
 import { buildBunting, buildCorners, buildMosque, SARAJEVO_METRE, TOWN } from './sarajevoKit';
+import { Sea } from '../../look/Sea';
 import { Batch, Grove, Surface, type Placement } from './scenery';
 import { PeriodFigure } from './people';
 
@@ -134,35 +135,6 @@ function LatinBridge() {
             <mesh geometry={arches} castShadow receiveShadow><meshStandardMaterial color="#a19279" roughness={1} /></mesh>
             <Batch items={details} shadow />
         </group>
-    );
-}
-
-function Miljacka() {
-    const water = useRef<THREE.ShaderMaterial>(null);
-    useFrame(({ clock }) => { if (water.current) water.current.uniforms.time.value = clock.elapsedTime; });
-    return (
-        <mesh position={[0, 0.045, -42]} rotation={[-Math.PI / 2, 0, 0]}>
-            <planeGeometry args={[360, 21]} />
-            <shaderMaterial ref={water} uniforms={{ time: { value: 0 } }}
-                vertexShader={`
-varying vec2 vUv;
-void main() {
-    vUv = uv;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-}`}
-                fragmentShader={`
-uniform float time;
-varying vec2 vUv;
-void main() {
-    float current = sin(vUv.x * 870.0 + sin(vUv.y * 40.0 - time * 0.8) * 3.0 - time * 1.1);
-    float ripple = pow(max(0.0, sin(vUv.y * 155.0 + current * 0.45 - time * 0.55)), 10.0);
-    float depth = smoothstep(0.02, 0.22, min(vUv.y, 1.0 - vUv.y));
-    vec3 shallow = vec3(0.24, 0.33, 0.27);
-    vec3 deep = vec3(0.17, 0.33, 0.36);
-    gl_FragColor = vec4(mix(shallow, deep, depth) + ripple * (0.022 + 0.045 * depth), 1.0);
-    #include <colorspace_fragment>
-}`} />
-        </mesh>
     );
 }
 
@@ -299,7 +271,8 @@ export function SarajevoStreet({visiting=false}:{visiting?:boolean}) {
             <Surface at={[-14, 0.1, 82]} size={[52, 20]} kind="limestone" />
             <Surface at={[0, 0.13, -16.6]} size={[230, 4.8]} kind="limestone" />
             <Surface at={[0, 0.09, -29]} size={[230, 5.2]} kind="limestone" />
-            <Miljacka />
+            {/* the Miljacka is shallow and brown, whatever the sky does */}
+            <Sea y={.045} z={-42} size={360} depth={21} color="#4d5745" calm />
             <Batch items={stonework} shadow />
             <LatinBridge />
             <Quay />
