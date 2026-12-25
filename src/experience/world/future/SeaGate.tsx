@@ -97,7 +97,7 @@ function Spray({ count, jet, size = 1.1, dense = .5 }: { count: number; jet: Jet
 const leaking: Jet = (i, r) => i % 3 ? [(i % 2 ? -1 : 1) * 7.4, r() * 11 - 1, GATE + .8, (i % 2 ? 1 : -1) * r() * 3, 1 + r() * 3, 4 + r() * 8, .6 + r() * .9] : [(r() - .5) * 15, -1, GATE + 1, (r() - .5) * 2, 3 + r() * 4, 2 + r() * 4, .5 + r() * .6];
 const crest: Jet = (_, r) => [(r() - .5) * 15, 1.6 + r() * .8, -.4 + r() * 1.6, (r() - .5) * 2, 1.6 + r() * 3.6, 1.4 + r() * 3, .4 + r() * .8];
 
-/** The surge itself: it comes in through the gate and runs away down the basin. */
+/** The surge itself: it comes in through the gate and runs away down the basin, and there is another behind it. */
 function Wave() {
     const g = useRef<Group>(null), from = useRef(-1);
     const [shape, water, white] = useMemo(() => {
@@ -107,7 +107,7 @@ function Wave() {
         return [s, new MeshStandardMaterial({ color: '#3a555a', roughness: .16, side: DoubleSide }), new MeshStandardMaterial({ map: foam(), color: '#dfe8ea', transparent: true, depthWrite: false, roughness: .9 })] as const;
     }, []);
     useEffect(() => () => { shape.dispose(); water.dispose(); white.dispose(); }, [shape, water, white]);
-    useFrame(({ clock }) => { if (from.current < 0) from.current = clock.elapsedTime; const t = clock.elapsedTime - from.current; if (g.current) { g.current.position.z = -38 + Math.min(t, 14) * 4.4; g.current.position.y = -.5 - Math.max(0, t - 9) * .6; g.current.visible = t < 14; } });
+    useFrame(({ clock }) => { if (from.current < 0) from.current = clock.elapsedTime; const t = (clock.elapsedTime - from.current) % 13; if (g.current) { g.current.position.z = -38 + t * 4.4; g.current.position.y = -.5 - Math.max(0, t - 9) * .6; g.current.visible = t < 12.4; } });
     return <group ref={g} position={[0, -.5, -34]}><mesh geometry={shape} material={water} /><mesh geometry={shape} material={white} position={[0, .06, .05]} /><Spray count={150} jet={crest} size={2.6} dense={.24} /></group>;
 }
 
@@ -178,7 +178,7 @@ export function SeaGate2100() {
             <group position={[5.5, water + .42, -3]} rotation={[0, Math.PI, 0]}><Model build={buildLaunch} roughness={.6} metalness={.05} grain="none" /><Many build={buildLaunchLamp} spots={HERE} glow={2.2} shadow={false} /></group>
             <OldCity dawn={dawn} />
             {id === 'gate-choice' && <Canoes key="waiting" count={41} where={waiting} level={water} crew={5} />}
-            {held && <Canoes key="coming" count={41} where={coming} level={water} crew={20} />}
+            {held && line > 0 && <Canoes key="coming" count={41} where={coming} level={water} crew={20} />}
             {shut && <><Canoes key="tied" count={22} where={tied} level={water} lamps={!dawn} /><Canoes key="empty" count={19} where={empty} level={water} lamps={false} /></>}
             {held && line === 0 && <Wave />}
             {shut && line !== 1 && <Spray count={520} jet={leaking} size={2.1} dense={.17} />}
