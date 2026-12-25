@@ -140,7 +140,6 @@
         }
       }
     },
-    "objective_label": "Maqsad",
     "goal": "Raqib safini yorib oʻting. Yoʻqotishlar va yaradorlar har ikki qoʻshinning ruhini tushiradi.",
     "preparing": "Jang maydoni tayyorlanmoqda…",
     "issue_order": "Buyruq berish",
@@ -171,7 +170,6 @@
       "playerRout": "Qoʻshiningiz safi bosimga dosh bera olmadi.",
       "timeLimit": "Vaqt tugadi. Safini yaxshiroq saqlagan tomon maydonni egalladi."
     },
-    "last_tactic": "Soʻnggi taktik qaror · {{tactic}}",
     "ground": {
       "join": "Askarlar orasiga tushish",
       "hill": "Tepalikka qaytish",
@@ -182,13 +180,9 @@
   },
   "ending": {
     "record_title": "Kashf etilgan olamlar",
-    "reality_takes_shape": "Haqiqat shakllanmoqda",
     "explore_reality": "🌍 Ushbu haqiqatni oʻrganing",
     "rewrite": "↺ Tarixni qaytadan yozish",
     "back_to_chapter": "Bobga qaytish",
-    "divergence": "Haqiqiy tarixdan ogʻish",
-    "real_world": "Bu olam haqiqatda boʻlgan voqealarga juda yaqin.",
-    "new_world": "Bunday olam hech qachon boʻlmagan. Shu paytgacha.",
     "worlds_found": "{{total}} ta olamdan {{found}} tasi topildi",
     "new_world_badge": "Yangi olam topildi",
     "undiscovered": "Hali topilmagan",
@@ -214,9 +208,6 @@
     "history_broken": "Siz tarixdan ajraldingiz",
     "history_broken_sub": "Shu yerdan yangi vaqt chizigʻi boshlanadi."
   },
-  "decision": {
-    "confirm": "Tanlovni tasdiqlash"
-  },
   "walk": {
     "overview": "Umumiy koʻrinish",
     "on_foot": "Piyoda yurish",
@@ -231,7 +222,6 @@
     "send": "Muhrni «{{place}}» tomon suring yoki manzilni bosing.",
     "inspect": "Koʻzdan kechirish",
     "open": "Xabarni ochish",
-    "scored": "Tarixdagi {{total}} ta qarordan {{different}} tasi oʻzgardi",
     "effect": "Qaror oqibati"
   },
   "journey": {
@@ -253,7 +243,6 @@
     "resumeNote": "Oʻyin har bir sahnada saqlanadi. Janglar tayyorgarlik bosqichidan davom etadi."
   },
   "guide": {
-    "fictional": "Yoʻlni tanlab, tasdiqlang.",
     "seals": "Uchta band uchun muhrlarni taqsimlang. Bitimni joʻnatishdan oldin bandlarni oʻzgartirishingiz mumkin.",
     "help": "Qanday oʻynaladi?",
     "skip": "Kirishni oʻtkazib yuborish",
@@ -263,13 +252,12 @@
     "walk": "Yurish uchun yerni bosing yoki W A S D tugmalaridan foydalaning, yugurish uchun Shiftni bosib turing. Atrofga qarash uchun sichqonchani bosib suring.",
     "walkTouch": "Yurish uchun yerni bosing. Atrofni koʻrish uchun ekranda barmogʻingizni suring.",
     "talk": "Belgiga yaqinlashing va suhbatlashish yoki joyni koʻzdan kechirish uchun nomini bosing. Tillarang belgi voqeani davom ettiradi.",
-    "choice": "Bir yoʻlni tanlab, tasdiqlang. ◆ tarixda tanlangan yoʻlni bildiradi. Koʻrsatkich qarorlaringiz tarixdan qanchalik farq qilishini koʻrsatadi.",
+    "choice": "Yoʻlni tanlash uchun ustiga bosing. ◆ tarixda tanlangan yoʻlni bildiradi.",
     "map": "Yulduzcha jang joyini bildiradi. Rangli yoʻllarni kuzatib, soʻng jang maydoniga oʻting.",
     "orders": "Maydonning istalgan joyini bosing: eng yaqin boʻlinma oʻsha yerga yuradi. Quyidagi buyruqlarni qayta berish uchun biroz kutish kerak.",
     "field": "Yurish uchun W A S D, yugurish uchun Shift. Atrofga qarash uchun sichqonchani bosib suring. Hujum joyini bosib koʻrsating.",
     "fieldTouch": "Yurish uchun yerni bosing, atrofni koʻrish uchun ekranda barmogʻingizni suring. Askarlarni “Ortimdan!” tugmasi bilan chaqiring.",
     "ending": "Ochgan dunyolaringizni koʻrish uchun qaydlarni oching. Oldingi qarorga qaytib, boshqa yoʻlni sinang.",
-    "paths": "Qarorlaringizni koʻrib chiqing. Boshqa yoʻlni sinash uchun avvalgi qarorga qayting.",
     "coach": "Oʻyin maslahatlari",
     "sound": "Ovoz va hikoyani yoqish yoki oʻchirish uchun burchakdagi karnayni bosing."
   },

@@ -36,13 +36,10 @@ export function TimurHistory({
     const scene = beat === 'intro' ? 'city' : beat === 'east-march' || beat === 'otrar-death' ? 'road' : 'fiction';
     return (
         <>
-            <div className="chronicle-ribbon">
-                {scene !== 'fiction' && <span>{t(scene)}</span>}
-                <button type="button" onClick={() => setReading(true)} aria-haspopup="dialog">
-                    <BookOpen size={16} aria-hidden />
-                    {t('notes')}
-                </button>
-            </div>
+            <button type="button" className="experience-notes" onClick={() => setReading(true)} aria-haspopup="dialog">
+                <BookOpen size={16} aria-hidden />
+                <span>{t('notes')}</span>
+            </button>
             {reading && (
                 <SiteDialog title={t('notes')} onClose={() => setReading(false)}>
                     <section className="chronicle-study">

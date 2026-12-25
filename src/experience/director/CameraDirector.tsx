@@ -19,6 +19,8 @@ import { walker } from '../walk/walkState';
 import { captain, layOut } from '../battle/leadership';
 import { FIELD_METRE } from '../battle/Troops';
 import { cut, shotOf } from './cut';
+import { DecisionCamera } from './decision';
+import { useVerdict } from './verdict';
 
 const UPWARD = new THREE.Vector3(0, 1, 0);
 const v = (a: Vec3) => new THREE.Vector3(a[0], a[1], a[2]);
@@ -116,7 +118,6 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const shotTarget = useRef(new THREE.Vector3());
     const lookRef = useRef(new THREE.Vector3());
     const framed = useRef(false);
-    const choiceOrbit = useRef(false);
 
     const reduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const shot = useRef<ReturnType<typeof fieldShot> | null>(null);
@@ -132,7 +133,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const arrivalTime = useRef(0);
     /** Where the lens stands as the last picture opens, seen from what it looks at once it drifts. */
     const farewell = useRef(new THREE.Vector3());
-    const focusId = useExperience((s) => s.focusId);
+    const decided = useVerdict((s) => !!s.taken);
     const followTarget = useRef(new THREE.Vector3());
     const scene = useThree((s) => s.scene);
     const boom = useRef({ free: 1, held: false, full: new THREE.Vector3() });
@@ -216,7 +217,6 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         boom.current.held = false;
         boom.current.free = 1;
         transition.current = null;
-        choiceOrbit.current = false;
         returnBoom.current = null;
         if (field) useBattleHud.setState({ manualView: false });
         lastSample.current = -1;
@@ -295,20 +295,13 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         }
     }, [activeHotspotId, beat, overview]);
 
-    // A selected option turns the camera part way to the adviser who argues for it.
+    // while a decision is weighed and taken, the camera answers to it
+    const decision = useRef<DecisionCamera | null>(null);
     useEffect(() => {
         if (beat?.kind !== 'choice' || !overview) return;
-        const actor = focusId ? beat.cast?.find((member) => member.id === focusId) : undefined;
-        if (!actor) {
-            if (choiceOrbit.current) return;
-            transition.current = overview;
-            return;
-        }
-        const face = v(actor.position).add(new THREE.Vector3(0, beat.environment === 'mars-2150' ? 3.9 : 6.2, 0));
-        const target = overview.target.clone().lerp(face, 0.34);
-        const offset = overview.position.clone().sub(overview.target).multiplyScalar(0.92);
-        transition.current = { position: target.clone().add(offset), target };
-    }, [beat, focusId, overview]);
+        const mine = decision.current = new DecisionCamera(beat, overview, portrait, reduced, scene);
+        return () => { mine.leave(); decision.current = null; };
+    }, [beat, overview, portrait, reduced, scene]);
 
     // Opt-in touch controls for the Timur slice. Requests move the camera only,
     // preserving visited landmarks, effects, and narrative progress.
@@ -381,6 +374,10 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         }
 
         const controls = controlsRef.current;
+        if (decision.current) {
+            if (controls && ready && !cut.closed) decision.current.update(dt, camera, controls.target);
+            return;
+        }
         if (controls && field && useBattleHud.getState().ground && simRef.state?.leader) {
             // behind the commander's shoulder, among his men
             const from = descent.current, height = field.elevation?.(captain.x, captain.z) ?? 0, metre = FIELD_METRE * (captain.mounted ? 1.5 : 1);
@@ -676,9 +673,10 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     return (
         <OrbitControls
             ref={controlsRef}
-            enabled={interactive && !landmark && !aiming && !(field && briefing)}
+            enabled={interactive && !landmark && !aiming && !decided && !(field && briefing)}
             onStart={() => {
                 transition.current = null;
+                decision.current?.grab();
                 if (overview && 'start' in overview && arrivalTime.current < 4) {
                     arrivalTime.current = 4;
                     controlsRef.current?.target.copy(walker.position).add(overview.aim);
@@ -687,7 +685,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                     camera.updateProjectionMatrix();
                 }
                 if (field) pressed.current = true;
-                else choiceOrbit.current = dragging.current = true;
+                else dragging.current = true;
             }}
             onEnd={() => { pressed.current = dragging.current = false; }}
             touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN }}

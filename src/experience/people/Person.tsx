@@ -6,6 +6,7 @@ import { useFigure } from './models';
 import type { ClipName } from './clips';
 import { armsOf, type Grip } from './arms';
 import { Face, type Mood } from './face';
+import { acting, AT_EASE } from './acting';
 import { useExperience } from '../store';
 import { idling } from './restless';
 import { blow } from '../director/shake';
@@ -16,7 +17,6 @@ export interface Gait {
 }
 
 const middle = new Vector3();
-const AT_EASE = new Set<ClipName>(['idle', 'breathe', 'look', 'wait', 'talk', 'talk2', 'listen', 'nod', 'think', 'argue']);
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** In a film the camera is nobody. In a street or a room to look round in, it is the player. */
@@ -99,7 +99,8 @@ export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle',
         const quiet = idling(clip, clock.elapsedTime, phase + model.length), since = performance.now() / 1000 - blow.at - phase * .02;
         // something bursts nearby: down first, look later
         const down = blow.force > .5 && since > .08 && since < 1.5 + phase * .12 && AT_EASE.has(quiet) && !still();
-        const wanted: ClipName = pace > .1 ? pace > 2.6 && !full ? 'run' : 'walk' : grip?.current ? clip : down ? 'crouch' : quiet;
+        const part = acting.face === body.face ? acting : null;
+        const wanted: ClipName = pace > .1 ? pace > 2.6 && !full ? 'run' : 'walk' : grip?.current ? clip : down ? 'crouch' : part?.clip && AT_EASE.has(clip) ? part.clip : quiet;
         const motion = figure.motions[wanted] ?? figure.motions.idle!;
         if (playing.current?.name !== wanted) {
             const next = body.mixer.clipAction(motion.clip);
@@ -119,7 +120,7 @@ export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle',
             body.arms.reach(grip.current, middle);
             held.current?.position.copy(middle).multiplyScalar(metre);
         }
-        body.face.update({ dt, time: clock.elapsedTime, clip: wanted, talking, watch, mood, camera, metre: metre * size, eyes: facingPlayer() });
+        body.face.update({ dt, time: clock.elapsedTime, clip: wanted, talking, watch, mood: part?.mood ?? mood, camera, metre: metre * size, eyes: !part && facingPlayer() });
     });
 
     return <group ref={rootRef} position={position as [number, number, number] | undefined} rotation-y={rotation}>

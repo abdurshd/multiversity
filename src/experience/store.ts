@@ -38,13 +38,6 @@ export interface HistoryEcho {
     at: number;
 }
 
-/** Share of decisions with a real counterpart that broke from history, 0-100. */
-export function divergence(decisions: Decision[]): number {
-    const known = decisions.filter((d) => d.historical !== undefined);
-    if (!known.length) return 0;
-    return Math.round((known.filter((d) => d.historical === false).length / known.length) * 100);
-}
-
 export interface World {
     title: string;
     icon: string;

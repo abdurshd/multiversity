@@ -34,7 +34,6 @@ export const en = {
     remaining: '{count} seals left', oneRemaining: '1 seal left', insufficient: 'Needs two seals', next: 'Continue', review: 'Review your accord',
     submit: 'Send the accord', reset: 'Start these talks again', close: 'Close', edit: 'Revise',
     revise: 'Revise article', reviseNotice: 'With the new terms, this clause needs a fresh choice.',
-    accordRecord: 'Terms you sent', worlds: 'Worlds and rewind', replay: 'Play again',
     ...storyEn,
 };
 
@@ -73,7 +72,6 @@ export const uz: RussiaText = {
     remaining: '{count} ta muhr qoldi', oneRemaining: 'Bitta muhr qoldi', insufficient: 'Ikki muhr kerak', next: 'Davom etish', review: 'Bitimni koʻrib chiqish',
     submit: 'Bitimni joʻnatish', reset: 'Muzokarani qayta boshlash', close: 'Yopish', edit: 'Oʻzgartirish',
     revise: 'Bandni oʻzgartirish', reviseNotice: 'Yangi shartlarga mos taklifni qaytadan tanlang.',
-    accordRecord: 'Siz yuborgan shartlar', worlds: 'Yakunlar va ortga qaytish', replay: 'Qayta oʻynash',
     ...storyUz,
 };
 
@@ -110,7 +108,6 @@ export const ko: RussiaText = {
     remaining: '남은 인장 {count}개', oneRemaining: '남은 인장 1개', insufficient: '인장 두 개 필요', next: '계속', review: '협약 검토',
     submit: '협약 전달', reset: '협상 다시 시작', close: '닫기', edit: '수정',
     revise: '조항 수정', reviseNotice: '조건이 바뀌었습니다. 이 조항을 다시 선택하세요.',
-    accordRecord: '전달한 협약 조항', worlds: '결말 목록 및 되감기', replay: '다시 플레이',
     ...storyKo,
 };
 

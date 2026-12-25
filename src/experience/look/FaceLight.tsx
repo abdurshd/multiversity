@@ -3,7 +3,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Color, Object3D, Vector3, type SpotLight } from 'three';
 import { useExperience } from '../store';
-import { daylight, subjects } from './subjects';
+import { daylight, refocus, subjects } from './subjects';
 import { useSkyMood } from './skyMood';
 
 const HEAD = 3.28, spot = new Vector3(), aim = new Vector3(), side = new Vector3(), to = new Vector3(), size = new Vector3(), WARM = new Color('#ffd9ae'), COOL = new Color('#dbe6ff'), DAY = new Color('#fff0dc');
@@ -45,8 +45,8 @@ export function FaceLight() {
         lamp.position.copy(spot).addScaledVector(to, reach * .74).addScaledVector(side, reach * .62 * now.left).setY(spot.y + reach * .36);
         edge.position.copy(spot).addScaledVector(to, -reach * .8).addScaledVector(side, -reach * .5 * now.left).setY(spot.y + reach * .5);
         lamp.distance = edge.distance = reach * 1.5;
-        lamp.intensity = now.power * (daylight.open ? 1.15 : night ? 1.7 : 1.5);
-        edge.intensity = now.power * (daylight.open ? .7 : 1.5);
+        lamp.intensity = now.power * refocus.lamp * (daylight.open ? 1.15 : night ? 1.7 : 1.5);
+        edge.intensity = now.power * refocus.lamp * (daylight.open ? .7 : 1.5);
         lamp.color.copy(daylight.open ? DAY : WARM);
         edge.color.copy(COOL);
     });

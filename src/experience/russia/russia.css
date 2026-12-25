@@ -13,7 +13,6 @@
 
 .russia-experience .experience-stats { display: none; }
 .russia-experience .experience-exit { min-height: 44px; display: flex; align-items: center; }
-.russia-experience .experience-skip { display: none; }
 .russia-experience .mv-caption {
     background: linear-gradient(130deg, #142331f5, #1d2e3cf2);
     border-radius: 7px;
@@ -97,8 +96,7 @@
 .russia-lore p { color: var(--russia-quiet); margin: 8px 0 14px; font-size: 14px; line-height: 1.55; }
 .russia-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 
-.russia-negotiation,
-.russia-ending {
+.russia-negotiation {
     position: absolute;
     inset: 62px 0 0;
     z-index: 36;
@@ -108,13 +106,8 @@
     padding: 12px 26px max(22px, env(safe-area-inset-bottom));
     pointer-events: none !important;
 }
-.russia-ending { z-index: 42; }
-.russia-experience:has(.russia-ending) .experience-ending { display: none; }
-.russia-ending[data-outcome="charter"] .russia-sheet { border-top-color: #8ac5ad; }
-.russia-ending[data-outcome="suppression"] .russia-sheet { border-top-color: #a8bfd6; }
 
-.russia-panel,
-.russia-ending-sheet {
+.russia-panel {
     display: flex;
     flex-direction: column;
     pointer-events: auto;
@@ -123,8 +116,7 @@
     min-height: 0;
 }
 
-.russia-panel-body,
-.russia-ending-copy {
+.russia-panel-body {
     padding: 17px 18px 14px;
     min-height: 0;
     overflow: auto;
@@ -161,13 +153,6 @@
 .russia-review li { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #8eacbc36; font-size: .83rem; line-height: 1.38; }
 .russia-review button { border: 0; background: transparent; padding-inline: 8px; text-decoration: underline; text-underline-offset: .2em; }
 
-.russia-ending h1 { font: 500 clamp(25px, 3.4vw, 41px)/1.1 Georgia, serif; text-wrap: balance; word-break: keep-all; }
-.russia-ending-copy > p { margin-top: 8px; color: var(--russia-quiet); font-size: .88rem; line-height: 1.55; }
-.russia-ending-copy .russia-ending-subtitle { color: var(--russia-gold); font-size: .92rem; }
-.russia-terms { margin-top: 13px; padding-top: 11px; border-top: 1px solid #a2b4c047; }
-.russia-terms h2 { font: 600 .74rem/1.4 system-ui,sans-serif; color: var(--russia-gold); }
-.russia-terms ul { display: grid; gap: 3px; margin-top: 5px; color: var(--russia-quiet); padding-inline-start: 17px; list-style: disc; font-size: .79rem; }
-
 .russia-render-fallback { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 20%, #456071, #172d3c 60%, #0d1a25); }
 .russia-render-fallback p { position: absolute; top: 70px; right: 20px; max-width: min(520px,65vw); font-size: 13px; color: #e1e7eb; text-align: right; }
 
@@ -176,12 +161,9 @@
     .russia-stations { grid-template-columns: 1fr 1fr; gap: 6px; }
     .russia-stations :is(.russia-station,.russia-primary) { justify-content: flex-start; font-size: .79rem; padding-inline: 9px; }
     .russia-lore { padding: 15px; }
-    .russia-negotiation,
-    .russia-ending { justify-content: center; padding: 8px 10px max(10px, env(safe-area-inset-bottom)); }
-    .russia-panel,
-    .russia-ending-sheet { max-height: min(61dvh, 100%); }
-    .russia-panel-body,
-    .russia-ending-copy { padding: 13px 12px 11px; }
+    .russia-negotiation { justify-content: center; padding: 8px 10px max(10px, env(safe-area-inset-bottom)); }
+    .russia-panel { max-height: min(61dvh, 100%); }
+    .russia-panel-body { padding: 13px 12px 11px; }
     .russia-panel-actions { padding: 0 12px 10px; }
     .russia-heading-line h2 { word-break: keep-all; }
     .russia-experience .mv-caption-dock { bottom: max(10px, env(safe-area-inset-bottom)); }
@@ -189,5 +171,5 @@
 
 @media (max-height: 500px) and (orientation: landscape) {
     .russia-stations { grid-template-columns: repeat(3,minmax(0,1fr)) minmax(0,1.25fr); }
-    .russia-panel, .russia-ending-sheet { max-height: 100%; }
+    .russia-panel { max-height: 100%; }
 }

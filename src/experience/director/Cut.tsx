@@ -60,6 +60,7 @@ export function CutDirector() {
             }
             Object.assign(state, { on: true, age: 0, calm: 0, fade: 0, span, opening: false });
             cut.closed = wait;
+            if (wait && sheet.parentElement) sheet.parentElement.dataset.cutting = 'true';
             sheet.style.opacity = '1';
             sheet.style.visibility = 'visible';
             dark.style.opacity = String(state.dark);
@@ -104,6 +105,7 @@ export function CutDirector() {
             if (!cut.warm || state.calm < 3 && state.age < PATIENCE) return;
             state.opening = true;
             cut.closed = false;
+            delete sheet.parentElement?.dataset.cutting;
         }
         state.fade += dt / state.span;
         if (state.fade >= 1 || reduced) {

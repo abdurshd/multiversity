@@ -12,7 +12,7 @@ import { Expose, Film } from './grade';
 import { flash } from './flash';
 import { filmOf, lightOf } from './light';
 import { useSkyMood } from './skyMood';
-import { daylight, subjects } from './subjects';
+import { daylight, refocus, subjects } from './subjects';
 
 const spot = new Vector3(), aim = new Vector3();
 
@@ -31,7 +31,8 @@ function useLens() {
             const off = Math.hypot(aim.x, aim.y * .6);
             if (aim.z < 1 && off < best) { best = off; distance = away; }
         }
-        const ease = 1 - Math.exp(-Math.min(dt, .1) * 3.2), coc = lens.cocMaterial;
+        const ease = refocus.now ? 1 : 1 - Math.exp(-Math.min(dt, .1) * 3.2), coc = lens.cocMaterial;
+        refocus.now = false;
         // the closer the face, the softer everything behind it
         lens.bokehScale += ((distance ? Math.min(2.6, 34 / distance) : 0) - lens.bokehScale) * ease;
         if (distance) {

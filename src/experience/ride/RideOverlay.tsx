@@ -27,7 +27,6 @@ function Arrival({ beat }: { beat: RideBeat }) {
     if (!line) return null;
     return <div className="mv-caption-dock">
         <button type="button" className="mv-subtitle" key={index} onClick={() => advance()} aria-label={t('cinematic.next')} aria-describedby="mv-current-line">
-            <span aria-hidden="true" className="line-meter" style={{ width: (index + 1) / lines.length * 100 + '%' }} />
             <span className="mv-subtitle-copy" id="mv-current-line" aria-live="polite">
                 {line.speaker && <span className="mv-kicker">{line.speaker}</span>}
                 <span className="mv-narration">{line.text}</span>

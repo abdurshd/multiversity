@@ -232,16 +232,10 @@ button:enabled,summary {cursor:pointer}
 @media(max-width:800px){.table-layout{grid-template-columns:minmax(0,1fr)}}
 /* The stage stays transparent outside the controls so scene hit targets remain available. */
 .stage .mv-experience {--mv-gold:var(--foil);--mv-paper:#fff6e2;--mv-border:#e5c18152;--mv-muted:#ccdad5}
-.stage .mv-experience :is(.experience-exit,.experience-place,.experience-skip,.experience-sound) {
- color:var(--vellum);background:#091b20e8;border:1px solid #e8cd9673;border-radius:4px;
- box-shadow:0 3px 12px #07141b33;font-size:14px;font-weight:550;display:flex;align-items:center;justify-content:center;
-}
-.stage .mv-experience .experience-sound {color:var(--foil);border-radius:50%}
-.stage .mv-experience :is(.experience-exit,.experience-place,.experience-skip,.experience-sound):hover {background:#214044}
 .stage .mv-experience .mv-primary,.stage .mv-experience .mv-secondary {border-radius:4px}
 .stage .mv-experience .mv-secondary {background:#11272ced;border-color:#d6bb8780}
 .stage .mv-experience .mv-secondary:hover {background:#234247}
-.stage .mv-experience .mv-panel,.stage .mv-ending-dock,.stage .mv-ending-dialog,.stage .mv-preparing {
+.stage .mv-experience .mv-panel,.stage .mv-ending-dialog,.stage .mv-preparing {
  background:linear-gradient(115deg,#183236fa,#08191dfa 70%);border:1px solid #ebcd9066;border-radius:7px;
  box-shadow:inset 0 2px var(--foil),0 12px 40px #05131a6b;
 }
@@ -251,7 +245,6 @@ button:enabled,summary {cursor:pointer}
  padding:17px 22px 19px;background:linear-gradient(115deg,#0d252bf7,#081517ec);
  box-shadow:0 8px 26px #03141947;align-items:center;
 }
-.line-meter {position:absolute;height:2px;bottom:0;left:0;background:var(--foil)}
 .stage .mv-subtitle-copy {text-align:left;justify-items:start;gap:7px}
 .stage .mv-subtitle .mv-narration {font:normal clamp(17px,1.55vw,23px)/1.4 var(--display);text-shadow:none;text-wrap:pretty}
 .stage .mv-subtitle-next {width:36px;height:36px}
@@ -260,59 +253,26 @@ button:enabled,summary {cursor:pointer}
 .stage .mv-investigate .mv-statement {background:#0b1c20f5;border-color:var(--foil);border-radius:3px;box-shadow:0 4px 18px #09161955}
 .stage .mv-investigate .mv-statement strong {font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--foil)}
 .stage .mv-investigate .mv-statement p {font:normal clamp(16px,1.35vw,20px)/1.4 var(--display);margin-top:4px}
-.stage .mv-experience :is(.mv-finds button:not(.mv-primary),.mv-revisit,.mv-orders button,.mv-option,.mv-interact,.mv-lead) {
+.stage .mv-experience :is(.mv-finds button:not(.mv-primary),.mv-revisit,.mv-orders button,.mv-interact,.mv-lead) {
  background:#102a2ef7;border-radius:4px;border-color:#dac49770;color:#fdf2d9;
 }
-.stage .mv-experience :is(.mv-finds button:not(.mv-primary),.mv-revisit,.mv-orders button,.mv-option,.mv-interact,.mv-lead):hover {background:#214145;border-color:var(--foil)}
-.stage .mv-experience :is(.mv-finds button[aria-pressed=true],.mv-option[aria-pressed=true],.mv-orders button[data-active=true]) {
+.stage .mv-experience :is(.mv-finds button:not(.mv-primary),.mv-revisit,.mv-orders button,.mv-interact,.mv-lead):hover {background:#214145;border-color:var(--foil)}
+.stage .mv-experience :is(.mv-finds button[aria-pressed=true],.mv-orders button[data-active=true]) {
  background:#364038;border-color:var(--foil);box-shadow:inset 0 -2px var(--foil)
 }
 .stage .mv-experience .mv-coach {background:#19393c;color:#ceeee5;border:0;border-left:2px solid #a8e3d3;border-radius:2px}
-.stage .mv-experience .mv-decision h2 {font:normal clamp(19px,2.1vw,28px)/1.2 var(--display);margin-top:7px}
-.stage .mv-option-head {align-items:center}
-.option-mark {color:var(--foil);font:italic 17px var(--display);padding-right:3px}
-.stage .mv-confirm {width:100%;margin:0;position:sticky;bottom:0;z-index:2;box-shadow:0 6px 0 #0b1c20}
-.stage .mv-confirm:disabled {background:#32494a;color:#c5d0c8}
-.stage .mv-experience .mv-ending {align-items:center;justify-content:flex-end;background:linear-gradient(90deg,transparent 28%,#0513167d 85%);padding-inline:5%}
-.stage .mv-experience .mv-ending-dock {width:min(100%,520px);overflow-y:auto;max-height:100%;padding:clamp(16px,2.5vw,36px);display:block}
-.stage .mv-ending-title .engraving {margin-bottom:12px}
-.stage .mv-ending-title h1 {font:normal clamp(32px,3.8vw,52px)/1.03 var(--display);letter-spacing:-.03em;color:#ffe9bf}
-.stage .mv-ending-title p {font-size:16px}
-.stage .mv-ending-last-choice {margin-top:16px;padding:12px 0;font-size:15px}
-.stage .mv-ending-last-choice span {color:var(--foil);text-transform:uppercase;letter-spacing:.1em}
-.stage .mv-epilogue {font:normal 18px/1.48 var(--display);max-height:none;overflow:visible}
-.stage .ending-library {display:flex;justify-content:center;align-items:center;min-height:44px;color:#b3ded5;font-size:14px;margin-top:8px}
-.stage .ending-library:hover {text-decoration:underline}
 .stage .mv-experience .russia-sheet {border-top:3px solid #cfa565;border-radius:5px;box-shadow:0 16px 38px #09171955}
 .stage .mv-experience .russia-sheet :is(h1,h2) {font-family:var(--display);letter-spacing:-.02em}
 .recovery {position:absolute;z-index:55;top:70px;left:50%;transform:translateX(-50%);padding:10px 15px;border:1px solid var(--foil);background:var(--ink);font-size:14px;width:max-content;max-width:90%;pointer-events:none}
-@media(min-width:850px) and (min-height:650px){
- .stage .mv-experience .mv-decision {padding:22px;gap:14px;max-height:68dvh}
- .stage .mv-option {padding:14px;gap:7px}
- .stage .mv-option-detail {font-size:14px}
- .stage .mv-choice-options {gap:12px}
- .stage .mv-caption-dock {bottom:4dvh}
-}
 @media(max-width:760px){
  .stage .mv-experience .mv-subtitle {padding:13px 15px 16px}
- .stage .mv-experience .mv-ending {align-items:end;padding-inline:12px}
- .stage .mv-experience .mv-ending-dock {max-height:70dvh}
- .stage .mv-epilogue {font-size:16px}
- .stage .mv-ending-title .engraving {justify-content:start}
- .stage .mv-ending-title .engraving:after {display:none}
- .stage .mv-experience .mv-decision {max-height:min(74dvh,calc(100dvh - 90px))}
- .stage .mv-experience .mv-option {padding:10px}
- .stage .mv-option-detail {font-size:13px}
- .stage .mv-experience .experience-skip {max-width:calc(100% - 165px);font-size:13px;padding:6px 9px}
  .aperture {margin-bottom:10px}
  .dial {mask-image:none}
 }
 @media(max-height:500px){
- .stage .mv-experience .mv-ending-dock {max-height:100%}
- .stage .mv-experience .mv-decision {max-height:calc(100dvh - 82px)}
  .stage .mv-experience .mv-subtitle {padding:9px 13px}
 }
 @media(prefers-reduced-motion:reduce){
- .atlas *,.stage :is(.mv-panel,.mv-option,.mv-subtitle,.mv-subtitle-next i) {animation:none!important;transition:none!important}
+ .atlas *,.stage :is(.mv-panel,.mv-subtitle,.mv-subtitle-next i) {animation:none!important;transition:none!important}
  .print:hover img,.launch:hover {transform:none}
 }

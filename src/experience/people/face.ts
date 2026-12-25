@@ -68,6 +68,13 @@ interface Gaze { target: Vector3; seen: boolean }
 /** Everyone whose face is alive now, so that people can find each other's eyes. */
 const present = new Set<Face>();
 
+/** The people on the stage whose faces were alive a moment ago. */
+export function faces(): Face[] {
+    let now = 0;
+    for (const face of present) now = Math.max(now, face.seen);
+    return [...present].filter(face => face.head && now - face.seen < .5);
+}
+
 /** Eyelids on a schedule of their own: how far shut, 0 to 1. */
 class Blink {
     private next: number;
@@ -121,6 +128,9 @@ export class Face {
     private readonly blink: Blink;
     /** Where the eyes are, in the scene. */
     readonly place = new Vector3();
+    /** Which way the body is turned, in the scene. */
+    readonly ahead = new Vector3(0, 0, 1);
+    metre = 1;
     seen = 0;
     private yaw = 0;
     private pitch = 0;
@@ -169,6 +179,12 @@ export class Face {
     /** The mixer leaves a bone alone while its track stands still, so the turn added last frame has to come off first. */
     relax() { if (this.posed && this.head) { this.head.quaternion.copy(this.posed); this.posed = null; } }
 
+    /** Looks away from everybody for a while, as people do who have just made up their minds. */
+    glance(yaw: number, pitch: number, seconds: number) {
+        Object.assign(this.plan, { whom: null, viewer: false, yaw, pitch, until: this.seen + seconds });
+        this.gaze.seen = false;
+    }
+
     private speaks() { return speech.isBy(this.who); }
 
     private feels(clip: ClipName, mood?: Mood): Mood { return mood ?? MOODS[clip] ?? NATURE[this.who] ?? 'calm'; }
@@ -181,6 +197,8 @@ export class Face {
         head.updateWorldMatrix(true, false);
         head.matrixWorld.decompose(this.place, r, scale);
         this.scene.getWorldQuaternion(figure);
+        this.ahead.set(0, 0, 1).applyQuaternion(figure).setY(0).normalize();
+        this.metre = metre;
         // the eyes sit a little above and before the root of the head
         front.set(0, .1, .1).multiplyScalar(metre).applyQuaternion(q.copy(r).multiply(this.rest));
         this.place.add(front);
