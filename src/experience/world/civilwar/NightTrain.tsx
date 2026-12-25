@@ -109,6 +109,7 @@ export function SleepingCar() {
         {night ? <Berths /> : null}
         {[1.7, -2, -5.7].map((z, i) => <group key={z} position={[0, 2.86, z]}><Model build={buildCeilingLamp} roughness={.4} metalness={.5} grain="none" /><mesh position={[0, -.33, 0]}><sphereGeometry args={[.055, 10, 8]} /><meshBasicMaterial color="#ffd796" toneMapped={false} /></mesh><pointLight position={[0, -.5, 0]} color={night ? '#ffb463' : '#ffd9a8'} intensity={night ? i === 1 ? 13 : 15 : 6} distance={11} decay={1.6} castShadow={night && i === 0} shadow-mapSize={[512, 512]} shadow-bias={-.003} /></group>)}
         <pointLight position={[.95, .7, -7.1]} color="#ff8a3c" intensity={5} distance={5} decay={1.6} />
+        {night && <pointLight position={[.2, 1.6, 0]} color="#ffbe74" intensity={9} distance={4.4} decay={1.5} />}
         {/* what lies behind the panes */}
         {[-1, 1].map(s => <mesh key={s} position={[s * (CAR.wide / 2 + .03), 1.24, .15]} rotation-y={-s * Math.PI / 2}><planeGeometry args={[17.7, .9]} />{night ? <meshPhysicalMaterial color="#0d1420" roughness={.08} metalness={0} envMapIntensity={.5} /> : <meshPhysicalMaterial color="#dfe8ee" roughness={.05} transparent opacity={.16} />}</mesh>)}
         <Crowd members={night ? NIGHT_FOLK : DAY_FOLK} />

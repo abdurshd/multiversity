@@ -581,7 +581,7 @@ export const lincolnEraScript: ExperienceScript = {
                 {
                     id: 'berth',
                     position: [1.5, 2.8, 1.3],
-                    closeUp: { path: [[-.55, 2.4, 3.1]], lookPath: [[1.5, 1.5, 1.1]], duration: 2 },
+                    closeUp: { path: [[-.7, 2.5, -.7]], lookPath: [[1.45, 1.9, 1.3]], duration: 2 },
                     label: 'The Sick Brother',
                     icon: '🎩',
                     title: 'Too Long for the Bed',
@@ -590,7 +590,7 @@ export const lincolnEraScript: ExperienceScript = {
                 {
                     id: 'widow',
                     position: [-1.4, 2.8, -5.1],
-                    closeUp: { path: [[.5, 2.5, -3.1]], lookPath: [[-1.5, 1.6, -5.2]], duration: 2 },
+                    closeUp: { path: [[.7, 2.5, -6.6]], lookPath: [[-1.5, 1.9, -5]], duration: 2 },
                     label: 'Kate Warne',
                     icon: '🕯',
                     title: 'The First Woman Detective',
@@ -674,7 +674,7 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'sleeping-car-1861',
             title: 'Baltimore · Half Past Three in the Morning',
             prompt: 'Horses pull the sleeping car through the empty streets to the other station. Outside a drunk man sings "Dixie". By noon everybody will know how you came. What will you say about this night?',
-            camera: { position: [-.55, 2.7, 4.3], target: [1.35, 1.7, 1] },
+            camera: { position: [-.7, 2.6, -.9], target: [1.4, 1.9, 1.3] },
             options: [
                 {
                     id: 'tell-why',

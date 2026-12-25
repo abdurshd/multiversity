@@ -85,6 +85,8 @@ export function buildLuggage() {
 
 // ─── Inside the sleeping car ───────────────────────────────────────────────
 export const BAY = 1.86, BAYS = 6, AISLE = .46;
+/** Bays in which somebody is up: bay and side. */
+const AWAKE = new Set(['1|1', '2|-1', '3|-1']);
 export const bayAt = (i: number) => 2.6 - i * BAY;
 /** Panelling, partitions, floor and the curved ceiling with its raised middle. `night`: the berths are made up. */
 export const buildInside = (night: boolean) => () => {
@@ -102,10 +104,12 @@ export const buildInside = (night: boolean) => () => {
     for (let i = 0; i < BAYS + 1; i++) for (const s of [-1, 1]) {
         const z = bayAt(i), x = s * (W + AISLE) / 2, w = W - AISLE - .06;
         if (night) {
-            // berths in three tiers: mattress, blanket, bolster
-            for (const [k, y] of [[0, .34], [1, .98], [2, 1.6]]) out.push(box([w, .05, BAY - .08], [x, y - .07, z], dark), box([w - .03, .1, BAY - .14], [x, y, z], '#cfc5ae'), piece(slab([[-.62, 0], [.7, 0], [.7, .09], [.2, .13], [-.3, .1], [-.62, .11]], w - .04, .03), ['#6d2f2c', '#3f4b5c', '#6d5a3a'][(i + k) % 3], [x, y + .04, z - .1]), piece(new SphereGeometry(.2, 12, 8), '#e4dcc8', [x, y + .11, z + .68], [0, 0, 0], [1.5, .5, .75]));
+            // berths in three tiers: mattress, blanket, bolster. Where somebody sits up, the middle one is folded away
+            for (const [k, y] of [[0, .34], [1, .98], [2, 1.6]]) if (k !== 1 || !AWAKE.has(`${i}|${s}`)) out.push(box([w, .05, BAY - .08], [x, y - .07, z], dark), box([w - .03, .1, BAY - .14], [x, y, z], '#cfc5ae'), piece(slab([[-.62, 0], [.7, 0], [.7, .09], [.2, .13], [-.3, .1], [-.62, .11]], w - .04, .03), ['#6d2f2c', '#3f4b5c', '#6d5a3a'][(i + k) % 3], [x, y + .04, z - .1]), piece(new SphereGeometry(.2, 12, 8), '#e4dcc8', [x, y + .11, z + .68], [0, 0, 0], [1.5, .5, .75]));
         } else for (const e of [-1, 1]) out.push(box([w, .14, .52], [x, .44, z + e * .5], '#7c2f33'), piece(slab([[-.05, .44], [.06, 1.14], [-.02, 1.16], [-.12, .44]], w, .03), '#7c2f33', [x, 0, z + e * .74], [0, e > 0 ? 0 : Math.PI, 0]), box([w, .36, .06], [x, .2, z + e * .3], dark));
     }
+    // the wall behind the last bay, with a closed door
+    const end = bayAt(0) + BAY / 2 + .16; out.push(box([W * 2, 2.9, .08], [0, 1.45, end], wood), box([.8, 1.95, .06], [0, .98, end - .06], dark), box([.98, .1, .12], [0, 2.05, end - .08], trim));
     // the end wall with its door, a stove in a tin corner, a water jar
     out.push(box([W * 2, 2.9, .08], [0, 1.45, from + .1], wood), box([.8, 1.95, .06], [0, .98, from + .16], dark), box([.5, .62, .05], [0, 1.45, from + .2], '#26303c'), piece(new SphereGeometry(.035, 9, 7), GOLD, [.3, .98, from + .22]));
     for (const s of [-1, 1]) out.push(box([.07, 2.02, .1], [s * .44, 1.01, from + .18], trim)); out.push(box([.98, .1, .12], [0, 2.05, from + .18], trim));

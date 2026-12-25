@@ -517,7 +517,7 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'delaware-1776',
             title: 'The New Jersey Bank · Four in the Morning',
             prompt: 'Trenton is nine miles away, and it will be daylight before you reach it. General Sullivan sends word that the storm has soaked the muskets. What are the orders?',
-            camera: { position: [8.6, 4.3, 9.4], target: [-.6, 2.5, -2.6] },
+            camera: { position: [5.6, 4.2, 8.4], target: [-.4, 2.4, -2.6] },
             options: [
                 {
                     id: 'bayonet', historical: true,
@@ -690,7 +690,7 @@ export const usIndependenceScript: ExperienceScript = {
             environment: 'delaware-1776',
             title: 'The New Jersey Bank · Before Daylight',
             prompt: 'The army has the only advantage it will ever have, and you have brought it peace. Washington folds the treaty. "Does anybody else know that you have found me?" What do you answer?',
-            camera: { position: [8.6, 4.3, 9.4], target: [-.6, 2.5, -2.6] },
+            camera: { position: [5.6, 4.2, 8.4], target: [-.4, 2.4, -2.6] },
             options: [
                 {
                     id: 'keep-treaty',
