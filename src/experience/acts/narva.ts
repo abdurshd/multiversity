@@ -27,7 +27,7 @@ export const narva: Record<string, Beat> = {
         place: { title: 'The road to Narva', subtitle: '5 December 1991, before dawn' },
         prompt: 'You drive sixty sacks of flour to the border. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.',
         calls: [
-            { at: .05, speaker: 'Anton', text: 'She lights the ovens at six. With flour or without.' },
+            { at: .07, speaker: 'Anton', text: 'She lights the ovens at six. With flour or without.' },
             { at: .28, speaker: 'Farmer', text: 'Mind the mare! She was going to market before there was a border.' },
             { at: .56, text: 'A lorry has slid into the ditch. The driver waves you on, a tractor is coming.' },
             { at: .8, speaker: 'Lorry driver', text: 'We have stood here since Sunday! My oranges are freezing!' },

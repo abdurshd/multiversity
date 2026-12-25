@@ -20,14 +20,14 @@ export const ussrCollapseScript: ExperienceScript = {
     { when: 'first-paper', text: 'The page from the bridge was used until the spring. In the box for the country of origin, every copy says Kingisepp.' },
     { when: 'flour-stays', text: 'Anton’s mother has kept the sledge. She does not speak about that December.' },
     { when: 'first-sack', text: 'On the wall of a bakery in Narva hangs an empty flour sack. Under it somebody has written: this one came by sledge.' },
+    { when: 'flour-early', text: 'The lorry from Kingisepp came before six. The baker of Narva has set her clock ten minutes fast ever since, in case it happens again.' },
+    { when: 'flour-late', text: 'That morning the bread in Narva came out of the oven at nine. People ate it hot, in the street, and nobody complained.' },
     { when: 'copy-filed', text: 'The spare copy lies in a grey folder with a number on it. Three people have asked for it so far.' },
     { when: 'copy-told', text: 'One of the drivers learned the page by heart that evening. He recites it to his grandchildren, and he always stops at the word “open”.' },
     { when: 'copy-burnt', text: 'Ten years later a historian asked for the spare copy. She was given an empty folder that smelled of smoke.' },
     { when: 'carried-typewriter', text: 'The typewriter went back to the office of the nature reserve. For years it was used for letters about hay for the bison, with one letter that sticks.' },
   ],
   "beats": {
-    ...narva,
-    ...viskuli,
     "coup": {
       "kind": "cinematic",
       "id": "coup",
@@ -1071,7 +1071,9 @@ export const ussrCollapseScript: ExperienceScript = {
     "ending": {
       "kind": "ending",
       "id": "ending"
-    }
+    },
+    ...narva,
+    ...viskuli
   },
   "endings": [
     {
