@@ -9,11 +9,11 @@ interface Greeter { id: string; kind: string; at: FieldPoint; facing: number; cl
 
 const greeters: Partial<Record<EnvironmentId, readonly Greeter[]>> = {
     'senate-1825': [
-        { id: 'onlooker', kind: 'coat-man', at: [5.6, 14], facing: -.7, clip: 'look', tint: '#5b4a3a' },
+        { id: 'onlooker', kind: 'muzhik', at: [5.6, 14], facing: -.7, clip: 'look', tint: '#5b4a3a' },
         { id: 'mother', kind: 'headscarf-woman', at: [-3.6, 20.4], facing: 1.1, clip: 'wait', tint: '#6a4d48' },
     ],
     'senate-1825-dusk': [
-        { id: 'onlooker', kind: 'coat-man', at: [5.6, 14], facing: -.7, clip: 'look', tint: '#5b4a3a' },
+        { id: 'onlooker', kind: 'muzhik', at: [5.6, 14], facing: -.7, clip: 'look', tint: '#5b4a3a' },
         { id: 'mother', kind: 'headscarf-woman', at: [-3.6, 20.4], facing: 1.1, clip: 'wait', tint: '#6a4d48' },
     ],
     'samarkand-day': [

@@ -116,25 +116,25 @@ export function MediationRoom({ signing, ending, eve, late }: { signing: boolean
             { kind: 'victorian-gent', position: [-6.7, seat, -.2], facing: Math.PI / 2, clip: 'sit', tint: '#3e4a55', phase: 7 },
             { kind: 'officer-1825-bare', position: [9.4, .2, -4.6], facing: -.9, clip: 'talk2', tint: GREEN, phase: 1 },
             { kind: 'officer-1825-bare', position: [11.2, .2, -3.4], facing: -1.7, clip: 'listen', tint: '#5a2f33', phase: 6 },
-            { kind: 'coat-man', position: [-10.4, .2, -5.4], facing: .8, clip: 'think', tint: '#54463c', phase: 4 },
+            { kind: 'victorian-gent', position: [-10.4, .2, -5.4], facing: .8, clip: 'think', tint: '#54463c', phase: 4 },
             { kind: 'officer-1825-bare', position: [1.3, .2, -4.9], facing: 0, clip: 'wait', tint: GREEN, phase: 8 },
         ];
         const talks: Member[] = [
             { kind: 'officer-1825-bare', position: [-3.6, seat, -3.0], facing: .3, clip: agree ? 'nod' : round === 1 || selection === 1 ? 'talk' : 'sit', tint: GREEN, phase: 2 },
             { kind: 'victorian-gent', position: [.1, seat, -3.0], facing: 0, clip: signing ? 'desk' : round === 2 ? 'talk' : 'sit', tint: '#4a4a52', phase: 1 },
             { kind: 'officer-1825-bare', position: [3.6, seat, -3.0], facing: -.3, clip: agree ? 'nod' : round === 0 || selection === 0 ? 'talk2' : 'sit', tint: BLUE, phase: 4 },
-            { kind: 'worker', position: [-6.7, seat, -.2], facing: Math.PI / 2, clip: 'sit', tint: '#6b5846', phase: 7 },
+            { kind: 'muzhik', position: [-6.7, seat, -.2], facing: Math.PI / 2, clip: 'sit', tint: '#6b5846', phase: 7 },
             { kind: 'officer-1825-bare', position: [9.2, .2, -4.9], facing: -.8, clip: 'wait', tint: BLUE, phase: 3 },
             { kind: 'guard-1825', position: [11.4, .2, -5.4], facing: -.5, clip: 'breathe', tint: '#465a75', phase: 2 },
             { kind: 'guard-1825', position: [-10.6, .2, -5.4], facing: .5, clip: 'breathe', tint: '#4f7563', phase: 5 },
-            { kind: 'coat-man', position: [-8.6, .2, -5], facing: .6, clip: 'listen', tint: '#54463c', phase: 6 },
+            { kind: 'victorian-gent', position: [-8.6, .2, -5], facing: .6, clip: 'listen', tint: '#54463c', phase: 6 },
         ];
         const lateCast: Member[] = [
             // Ryleyev at the fire with his letters, and those who have come back
             { kind: 'victorian-gent', position: [-10.2, .2, -1.4], facing: late === 'kept' ? 1.1 : -1.5, clip: late === 'kept' ? 'present' : 'crouch', tint: '#4a3f3a' },
             { kind: 'officer-1825-bare', position: [3.6, seat, -3.0], facing: -.3, clip: late === 'kept' ? 'sit' : 'sit', tint: GREEN, phase: 2 },
             { kind: 'officer-1825-bare', position: [-6.7, seat, -.2], facing: late === 'kept' ? -Math.PI / 2 : Math.PI / 2, clip: 'sit', tint: BLUE, phase: 5 },
-            { kind: 'coat-man', position: [9.8, .2, -4.4], facing: -.9, clip: late === 'kept' ? 'talk' : 'look', tint: '#54463c', phase: 1 },
+            { kind: 'victorian-gent', position: [9.8, .2, -4.4], facing: -.9, clip: late === 'kept' ? 'talk' : 'look', tint: '#54463c', phase: 1 },
             ...(late === 'kept' ? [
                 { kind: 'officer-1825-bare', position: [-3.6, seat, -3.0], facing: .3, clip: 'talk2', tint: BLUE, phase: 7 }, { kind: 'officer-1825-bare', position: [6.7, seat, 0], facing: -Math.PI / 2, clip: 'sit', tint: '#5a2f33', phase: 3 },
                 { kind: 'officer-1825-bare', position: [-7.6, .2, -4.2], facing: -.8, clip: 'listen', tint: GREEN, phase: 6 }, { kind: 'guard-1825', position: [1.3, .2, -4.9], facing: 0, clip: 'nod', tint: '#4f7563', phase: 8 },

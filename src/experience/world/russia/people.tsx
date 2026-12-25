@@ -11,7 +11,7 @@ type Costume = 'rebel' | 'loyal' | 'courier' | 'delegate';
 const costumes: Record<Costume, { kind: string; tint: string }> = {
     rebel: { kind: 'guard-1825', tint: '#4f7563' },
     loyal: { kind: 'guard-1825', tint: '#465a75' },
-    courier: { kind: 'coat-man', tint: '#83594e' },
+    courier: { kind: 'victorian-gent', tint: '#83594e' },
     delegate: { kind: 'victorian-man', tint: '#54707f' },
 };
 
