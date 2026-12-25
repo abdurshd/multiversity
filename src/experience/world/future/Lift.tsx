@@ -35,7 +35,7 @@ function GreyEarth() {
     })] as const, []);
     useEffect(() => () => { shape.dispose(); paint.dispose(); }, [shape, paint]);
     useFrame((_, dt) => { if (ball.current) ball.current.rotation.y += Math.min(dt, .1) * .0016; });
-    return <mesh ref={ball} geometry={shape} material={paint} position={[0, -RADIUS * 1.115, 0]} rotation={[.3, 0, .2]} />;
+    return <mesh ref={ball} geometry={shape} material={paint} position={[0, -RADIUS * 1.055, 0]} rotation={[.3, 0, .2]} />;
 }
 
 /** The cable, with the lamps on it running past as the car climbs. */
@@ -61,7 +61,7 @@ function ServiceCar({ leaves }: { leaves: boolean }) {
 }
 
 const on = (deg: number, out: number, y = 0): Vec3 => [Math.sin(deg * Math.PI / 180) * out, y, Math.cos(deg * Math.PI / 180) * out];
-const BUNKS: Spot[] = [150, 176, 202, 296, 322, 346, 84].map(deg => ({ at: on(deg, 7.85), turn: deg * Math.PI / 180 + Math.PI }));
+const BUNKS: Spot[] = [158, 186, 214, 296, 88].map(deg => ({ at: on(deg, 7.85), turn: deg * Math.PI / 180 + Math.PI }));
 const TINTS = ['#b4532f', '#e0a53a', '#2f6b86', '#d8cdb4', '#7a2f3a', '#5f7a4a'], KINDS = ['lagos-woman', 'modern-man-4', 'lagos-girl', 'winter-woman', 'lagos-man', 'modern-woman-5', 'modern-boy', 'seoul-woman', 'modern-man-7', 'lagos-boy', 'future-woman', 'modern-girl'];
 const someone = (i: number, at: Vec3, facing: number, clip: Member['clip'], kind = KINDS[i % KINDS.length]): Member => ({ kind, position: at, facing, clip, phase: i * 1.37, tint: TINTS[i % 6] });
 /** The passengers: on the beds, on the rugs, at the windows. */
@@ -73,7 +73,7 @@ const PEOPLE: Member[] = [
 ];
 /** Everybody carries drawers to the hatch. */
 const CARRIERS: Member[] = [[3.4, -3.3, -2.2], [2.4, -1.9, -2.6], [4.3, -2.6, 2.6], [1.8, .4, -2.4], [6.2, -3.6, 2.9]].map(([x, z, facing], i) => someone(i * 2 + 1, [x, 0, z], facing, i === 2 || i === 4 ? 'wait' : 'carry', ['modern-man-4', 'lagos-boy', 'modern-woman-5', 'lagos-girl', 'winter-woman'][i]));
-const SLEEPERS: Member[] = BUNKS.slice(0, 6).flatMap(({ at: [x, , z], turn = 0 }, i) => i % 3 === 2 ? [] : [{ kind: KINDS[(i * 5 + 3) % 12], position: [x, i % 2 ? .56 : 1.8, z] as Vec3, facing: turn + Math.PI / 2, clip: 'lie' as const, phase: i, tint: TINTS[i % 6] }]);
+const SLEEPERS: Member[] = BUNKS.flatMap(({ at: [x, , z], turn = 0 }, i) => i === 2 ? [] : [{ kind: ['modern-man-4', 'lagos-man', 'modern-man-7'][i % 3], position: [x, i % 2 ? .56 : 1.8, z] as Vec3, facing: turn + Math.PI / 2, clip: 'lie' as const, phase: i, tint: TINTS[i % 6] }]);
 
 export function Lift2111() {
     const { id, line, ending } = useStage(), going = id === 'lift-farewell' && line >= 2, seeds = id === 'seeds-down';

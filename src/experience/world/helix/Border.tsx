@@ -24,7 +24,7 @@ import { Many } from './Many';
 import type { Spot } from './poses';
 import { Towers } from './Towers';
 
-const M = 3.04, HERE: Spot[] = [{ at: [0, 0, 0] }];
+const M = 3.04, EARLY: Vec3 = [-70, 34, -60], HERE: Spot[] = [{ at: [0, 0, 0] }];
 const TONES = ['#c9a27a', '#b98a72', '#a9b0a0', '#d6c8a6', '#9fa8b0', '#c4937f'];
 /** Old town houses under snow, on both sides of the street; the gaps are for the exchange and the clinic. */
 const TOWN: House[] = ([[-1, 26.5, 9], [-1, 15.4, 9.6], [-1, -9.4, 9.4], [-1, -19.2, 9], [1, 27, 9.4], [1, 17.2, 9.6], [1, 7.4, 9.6], [1, -2, 8.6], [1, -21, 8], [-1, 36.5, 9.6], [1, 37, 9.6]] as const).map(([s, z, wide], i): House => ({
@@ -64,7 +64,7 @@ export function BorderTown() {
     const driven = useRef(0);
     useFrame((_, dt) => { driven.current = away ? driven.current + Math.min(dt, .1) : 0; if (truck.current) { truck.current.position.set(away ? 1.4 : 4.4, 0, away ? -34 - driven.current * 4 : 7); truck.current.rotation.y = away ? Math.PI : 0; } });
     return <group>
-        {morning && <Mood top="#7fa3cc" horizon="#f3d3b4" sun="#ffd9ae" night={false} cover={.3} sunAt={[-70, 34, -60]} clouds="mackerel" film="winter" power={1.15} />}
+        {morning && <Mood top="#7fa3cc" horizon="#f3d3b4" sun="#ffd9ae" night={false} cover={.3} sunAt={EARLY} clouds="mackerel" film="winter" power={1.15} />}
         <Houses list={TOWN} metre={M} lit={morning ? .12 : .55} day={morning ? 1 : .2} goods />
         <mesh rotation-x={-Math.PI / 2} position={[0, .05, -20]} receiveShadow material={street}><planeGeometry args={[15 * M, 110 * M]} /></mesh>
         <Wood trees={TREES} />

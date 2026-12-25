@@ -96,7 +96,7 @@ export function buildCellar() {
     const wall = (at: (along: number, y: number) => Triple, turn: number, long: number, gap?: [number, number]) => {
         for (let r = 0; r < 7; r++) for (let x = -long / 2 - (r % 2) * .2; x < long / 2;) { const w = .38 + random() * .36, mid = x + w / 2; if (!(gap && mid > gap[0] && mid < gap[1] && r < 6)) out.push(block(w - .025, .245, .24 + random() * .07, tones[Math.floor(random() * 5)], at(mid, .13 + r * .27), [0, turn, 0])); x += w; }
     };
-    out.push(block(7.6, 2, .1, '#3a342e', [0, 1, -3.24]), block(.1, 2, 6.8, '#3a342e', [-3.6, 1, 0]), block(.1, 2, 6.8, '#3a342e', [3.6, 1, 0]));
+    out.push(block(7.6, 3.3, .1, '#4f483f', [0, 1.65, -3.24]), block(.1, 2, 6.8, '#3a342e', [-3.6, 1, 0]), block(.1, 2, 6.8, '#3a342e', [3.6, 1, 0]));
     wall((a, y) => [a, y, -3.1], 0, 7); wall((a, y) => [-3.45, y, a], Math.PI / 2, 6.6); wall((a, y) => [3.45, y, a], Math.PI / 2, 6.6);
     // the vault: rings of stones from wall to wall
     for (let z = -3; z < 3.6; z += .46) for (let i = 0; i < 15; i++) { const a = (i + .5) / 15 * Math.PI, x = -Math.cos(a) * 3.5, y = 1.86 + Math.sin(a) * .98; out.push(block(.77, .22, .435, tones[Math.floor(random() * 5)], [x, y, z], [0, 0, Math.atan2(Math.cos(a) * .98, Math.sin(a) * 3.5)])); }

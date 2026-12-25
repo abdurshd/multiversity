@@ -584,7 +584,7 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         disc: { pos: [420, 240, 340], color: '#fff6e0', size: 11 }, clouds: false,
     },
     'ai-border': {
-        skyTop: '#33456a', skyHorizon: '#d9a88c', fog: '#8f96a8', sun: '#ffc79a',
+        skyTop: '#22325a', skyHorizon: '#a98088', fog: '#6f7690', sun: '#ffbf94',
         sunPos: [-70, 26, -60], ambient: 0.5, ground: '#dfe5ec', groundVar: '#c9d2dc',
         disc: { pos: [-260, 90, -260], color: '#ffe2c4', size: 18 }, clouds: true,
     },

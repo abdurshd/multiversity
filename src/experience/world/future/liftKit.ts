@@ -15,9 +15,9 @@ export function buildCabin() {
     for (let i = 0; i < SIDES; i++) {
         const a = i / SIDES * Math.PI * 2;
         if (isWindow(i)) {
-            out.push(ring(a, R, 0, .5, WIDE, 1, .22, '#c9ccc6'), ring(a, R - .16, 0, 1.04, WIDE, .1, .5, '#8d8576'), ring(a, R, 0, 4.4, WIDE, 1.7, .22, '#c9ccc6'));
-            for (const s of [-1, 1]) out.push(ring(a, R - .02, s * (WIDE / 2 - .12), 2.3, .24, 2.6, .34, '#a9aea8'));
-            out.push(ring(a, R - .02, 0, 3.5, WIDE, .14, .34, '#a9aea8'), ring(a, R + .02, 0, 2.28, .07, 2.4, .1, '#8d948f'));
+            out.push(ring(a, R, 0, .2, WIDE, .4, .22, '#c9ccc6'), ring(a, R - .16, 0, .44, WIDE, .1, .5, '#8d8576'), ring(a, R, 0, 4.4, WIDE, 1.7, .22, '#c9ccc6'));
+            for (const s of [-1, 1]) out.push(ring(a, R - .02, s * (WIDE / 2 - .12), 2, .24, 3.2, .34, '#a9aea8'));
+            out.push(ring(a, R - .02, 0, 3.5, WIDE, .14, .34, '#a9aea8'), ring(a, R + .02, 0, 1.6, WIDE, .07, .1, '#8d948f'));
         } else {
             out.push(ring(a, R, 0, 2.6, WIDE, 5.3, .22, '#d3d5ce'), ring(a, R - .16, 0, .35, WIDE - .3, .5, .12, '#9aa09a'));
             for (const y of [1.2, 3.6]) out.push(ring(a, R - .13, 0, y, WIDE - .1, .05, .06, '#8d948f'));
@@ -133,7 +133,7 @@ export function buildMotors() {
 /** Washing, blankets and little lamps on strings from rib to rib. */
 export function buildStrings() {
     const out: BufferGeometry[] = [], random = mulberry32(8);
-    for (const [ax, az, bx, bz] of [[-7.6, 4, -2, 8], [7.8, -1.2, 4.6, 6.4], [-8, -2.6, -3.4, -7.4]]) {
+    for (const [ax, az, bx, bz] of [[7.8, -1.2, 4.6, 6.4], [-8, -2.6, -3.4, -7.4]]) {
         const long = Math.hypot(bx - ax, bz - az), turn = Math.atan2(ax - bx, az - bz) + Math.PI / 2;
         out.push(block(long, .015, .015, '#d8cdb4', [(ax + bx) / 2, 3.7, (az + bz) / 2], [0, turn, 0]));
         for (let i = 1; i < 8; i++) { const t = i / 8, tall = .4 + random() * .5; if (random() < .85) out.push(block(.34 + random() * .3, tall, .02, CLOTH[Math.floor(random() * 8)], [ax + (bx - ax) * t, 3.7 - tall / 2, az + (bz - az) * t], [0, turn, 0])); }

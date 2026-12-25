@@ -22,7 +22,7 @@ import {
     buildCanoe, buildGateLeaf, buildLantern, buildLaunch, buildLaunchLamp, buildLeverDesk, buildMast, buildMastGlow, buildQuayGlow, buildQuayThings, buildRopes, buildSeaWall, buildShelter, buildShelterLamp, buildWallLights, buildWinch,
 } from './seaGate';
 
-const M = 3.04, GATE = -22, WATER = -1.2, still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M = 3.04, EARLY: Vec3 = [-60, 26, -90], GATE = -22, WATER = -1.2, still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const drowned = [0, 1, 2, 3].map(kind => () => buildDrowned(kind)), lights = [0, 1, 2, 3].map(kind => () => buildDrownedLights(kind));
 
 /** The wall with its gate; the opening is the origin. Also stands at the end of the ride. */
@@ -146,7 +146,7 @@ export function SeaGate2100() {
     const { id, line } = useStage(), shut = id === 'gate-shut-night', held = id === 'gate-open-night', dawn = shut && line === 1, before = id === 'storm-warning' || id === 'ride-lagoon';
     const water = held ? -.42 : WATER;
     return <group>
-        {dawn && <Mood top="#6f8aa6" horizon="#e2b9a0" sun="#ffd0a4" night={false} cover={.55} sunAt={[-60, 26, -90]} clouds="mackerel" film="clear" power={1.5} />}
+        {dawn && <Mood top="#6f8aa6" horizon="#e2b9a0" sun="#ffd0a4" night={false} cover={.55} sunAt={EARLY} clouds="mackerel" film="clear" power={1.5} />}
         <Sea y={water * M} z={-340} size={1500} depth={1100} color={dawn ? '#4a6a70' : '#24383e'} calm={dawn || held} rough={!dawn && !held} />
         {!dawn && <Rain center={[0, -6, 0]} span={120} />}
         <Lightning />

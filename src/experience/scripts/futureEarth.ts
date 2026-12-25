@@ -690,7 +690,7 @@ export const futureEarthScript: ExperienceScript = {
             prompt: 'The climb takes six days. Walk among the passengers. Then find Bayo at the motors.',
             camera: { position: m(0, 4, 8.4), target: m(0, 1.2, -1) },
             walk: {
-                player: 'steward', start: m(0, 0, 6.2), facing: Math.PI,
+                player: 'steward', start: m(-.6, 0, 4.8), facing: Math.PI,
                 bounds: [-22, 22, -21, 21.5],
                 blocks: [[0, -1.2, 7.6], [20.5, 20.5, 10], [-20.5, 20.5, 10], [20.5, -20.5, 11.5], [-20.5, -20.5, 11.5], [18.6, 9.2, 4.4], [-17.6, -9.6, 3.4]],
             },
