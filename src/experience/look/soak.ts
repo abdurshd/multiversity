@@ -107,7 +107,7 @@ const LAID = /* glsl */ `
             roughnessFactor = mix( roughnessFactor, min( roughnessFactor, mix( .56, SOAK_SHEEN + ragged * .16, flatly * holds ) ), damp * mix( 1., open, flatly ) );
             diffuseColor.rgb *= 1. - pool * .5;
             roughnessFactor = mix( roughnessFactor, .1, pool );
-            skyDull = 1. - max( pool * .92, damp * holds * .45 );
+            skyDull = 1. - max( pool, damp * holds * .45 );
             if ( pool > .01 ) {
                 vec2 ring = skySoak.w > .01 && soakFar < 26. * metre ? skyRings( onGround ) * ( 1. - soakFar / ( 26. * metre ) ) : vec2( 0. );
                 vec3 still = normalize( vec3( ring.x * .34, 1., ring.y * .34 ) + vec3( ragged * .012, 0., ragged * .01 ) );
@@ -161,7 +161,7 @@ export function installSoak() {
     ShaderChunk.fog_pars_fragment = ShaderChunk.fog_pars_fragment.replace('varying vec3 vAirRay;', `varying vec3 vAirRay;\n${HEAD}`);
     ShaderChunk.fog_fragment = ShaderChunk.fog_fragment.replace('float fogFactor = 1. - exp(', `${BANKS}\n        float fogFactor = 1. - exp(`);
     ShaderChunk.lights_physical_fragment = LAID + ShaderChunk.lights_physical_fragment;
-    ShaderChunk.lights_fragment_end += '\n#if defined( USE_FOG ) && defined( FOG_EXP2 )\n reflectedLight.directSpecular *= skyDull;\n#endif\n';
+    ShaderChunk.lights_fragment_end += '\n#if defined( USE_FOG ) && defined( FOG_EXP2 )\n reflectedLight.directSpecular *= skyDull;\n reflectedLight.indirectSpecular = mix( min( reflectedLight.indirectSpecular, fogColor * 1.15 ), reflectedLight.indirectSpecular, skyDull );\n#endif\n';
     Object.assign(UniformsLib.fog, skyUniforms);
     for (const { uniforms } of Object.values(ShaderLib)) if (uniforms.fogColor) Object.assign(uniforms, skyUniforms);
 }
