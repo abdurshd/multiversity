@@ -46,13 +46,13 @@ export function markFace(mesh: SkinnedMesh) {
         const x = Math.abs(point.x - eye.x) / metre, y = (point.y - eye.y) / metre, z = (point.z - eye.z) / metre;
         // from the brow up, behind the temples, and the nape
         const above = smooth(.034, .058, y), side = smooth(.05, .062, x) * smooth(-.03, .0, y) * smooth(-.005, -.03, z), back = smooth(-.07, -.095, z) * smooth(-.085, -.05, y);
-        const ear = smooth(.050, .056, x) * smooth(-.065, -.05, y) * smooth(.036, .028, y) * smooth(-.066, -.056, z);
+        const ear = smooth(.050, .056, x) * smooth(-.065, -.05, y) * smooth(.036, .028, y) * smooth(-.066, -.056, z) * smooth(-.016, -.026, z);
         face[i * 4 + 1] = Math.max(above, side, back) * (1 - ear);
         const bridge = Math.exp(-((x / .014) ** 2)) * smooth(-.062, -.04, y) * smooth(.06, .03, y) * smooth(.0, .02, z);
         const brow = Math.exp(-((x / .036) ** 2)) * smooth(.014, .03, y) * smooth(.075, .05, y), bone = Math.exp(-(((x - .041) / .014) ** 2) - ((y + .024) / .012) ** 2);
         face[i * 4 + 2] = Math.min(1, Math.max(bridge, brow * .75, bone * .7)) * smooth(-.05, -.02, z);
         // blood shows through an ear with the light behind it
-        const thin = ear * smooth(.056, .062, x) * smooth(-.012, -.022, z);
+        const thin = ear * smooth(.056, .062, x) * smooth(-.028, -.037, z) * smooth(.026, .016, y);
         if (thin > .1) face[i * 4 + 2] = -thin;
         face[i * 4 + 3] = ball > .9 ? 1 : -smooth(.45, .85, lip) * smooth(.034, .026, x);
         // on the eyeball the two middle numbers say how far from its middle a place lies, sideways and upwards
@@ -337,7 +337,7 @@ export function layOn(material: MeshStandardMaterial) {
 export function clothShine(material: MeshStandardMaterial) {
     const name = material.name.split('.')[0], plain = SMOOTH.has(name);
     material.onBeforeCompile = shader => {
-        liftCloth(shader, LAYER[name] ?? 10, material.userData as Frame);
+        liftCloth(shader, (material.userData.over as number | undefined) ?? LAYER[name] ?? 10, material.userData as Frame);
         shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec4 vCloth;').replace('#include <begin_vertex>', `#include <begin_vertex>\n vCloth = vec4( ${CLOTH_PLACE}, 1. );`);
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n#define CLOTH_DEPTH ${plain ? '.014' : '.021'}\n#define CLOTH_RIB ${plain ? '.003' : '.008'}\n${WEAVE}`)
             .replace('#include <color_fragment>', `#include <color_fragment>\n float clothFold = clothHeight( vCloth.xyz ); diffuseColor.rgb *= ( ${plain ? '.92 + clothFold * .13' : '.8 + clothFold * .38'} ) * ( 1. + clothFleck() * ${plain ? '.05' : '.34'} );`)
