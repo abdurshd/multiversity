@@ -273,8 +273,9 @@ export function barkMaterial() {
     return bark;
 }
 
-/** Leaves nearer to the lens than this dissolve. Only the walking camera asks for it. */
-export const lensRoom = { value: 0 };
+/** Leaves nearer to the lens than this dissolve: a little in every shot, more round the walking camera. */
+export const LENS_ROOM = 5;
+export const lensRoom = { value: LENS_ROOM };
 
 const leafy = new Map<Sheet, { leaf: MeshStandardMaterial; depth: MeshDepthMaterial }>();
 export function leafMaterial(sheet: Sheet) {

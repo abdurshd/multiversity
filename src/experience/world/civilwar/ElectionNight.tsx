@@ -1,11 +1,12 @@
 /* 6 November 1860. Springfield waits for the wire: torches, a band, a bonfire, and two clerks who will know first. */
 import { useCallback, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, Color, InstancedMesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, SphereGeometry, type PointLight, type Points, type Sprite } from 'three';
+import { AdditiveBlending, Color, InstancedMesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, SphereGeometry, type PointLight, type Points } from 'three';
 import type { Vec3 } from '../../types';
 import { gaitFor } from '../../people/casting';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
 import { Building } from '../Building';
+import { Fire, SmokeColumn } from '../Flames';
 import { Model } from '../Model';
 import { Puddles } from '../Puddles';
 import { Particles } from '../parts';
@@ -98,23 +99,10 @@ const PLAYERS: [number, number, number][] = [[0, 0, 1.4], [.1, .95, 1.5], [.05, 
 const BAND: Member[] = PLAYERS.map(([x, z, facing], i): Member => ({ kind: 'wide-awake', position: [x, 0, z], facing, tint: COAT, clip: i === 5 ? 'talk2' : 'breathe', phase: i * 1.3 }));
 function BrassBand({ at }: { at: Vec3 }) {
     return <group position={at} scale={M}>
-        <Crowd members={BAND} />
         {PLAYERS.map(([x, z, f], i) => <group key={i} position={[x, 0, z]} rotation-y={f}>{i === 5
             ? <Model build={buildBassDrum} position={[0, 1.02, .34]} {...rough} />
             : <Model build={buildHorn} position={[.06, 1.42, .24]} rotation={[.35, 0, 0]} scale={i > 2 ? 1.25 : .95} roughness={.25} metalness={.8} grain="none" />}</group>)}
     </group>;
-}
-
-/** A tall fire: tongues that rise, lean and die, from yellow to red. */
-function Blaze() {
-    const tongues = useRef<(Sprite | null)[]>([]);
-    useFrame(({ clock }) => tongues.current.forEach((s, i) => {
-        if (!s) return;
-        const t = (clock.elapsedTime * (.75 + i % 4 * .09) + i / 14) % 1, a = i * 2.4;
-        s.position.set(Math.sin(a) * 1.7 * (1 - t * .8) + Math.sin(clock.elapsedTime * 3 + i) * .25 * t, .9 + t * 8.4, Math.cos(a) * 1.7 * (1 - t * .8));
-        s.scale.set(3.3 * (1 - t * .72), 5 * (1 - t * .5), 1); s.material.opacity = Math.min(1, t * 6) * (1 - t) * .95;
-    }));
-    return <>{Array.from({ length: 14 }, (_, i) => <sprite key={i} ref={s => { tongues.current[i] = s; }}><spriteMaterial map={softSprite()} color={['#ffd27a', '#ffa43c', '#ff6d24'][i % 3]} transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false} opacity={0} /></sprite>)}</>;
 }
 
 /** People drawn to the fire and to the office door, in units on the street. */
@@ -128,34 +116,32 @@ const ASIDE = CROWD.filter(({ position: [x, , z] }) => !(x > 9 && z > -6 && z < 
 const TEAM: Member[] = [{ kind: 'draught', position: [26.6, 0, 29.6], facing: Math.PI / 2, clip: 'idle' }, { kind: 'draught', position: [26.6, 0, 33.2], facing: Math.PI / 2, clip: 'idle', phase: 2.4 }];
 const PLATFORM: Member[] = [who('victorian-man', -2.6, 3.9, .4, 'look', '#3d4452', .47), who('victorian-woman', -1.8, 4.2, -.6, 'talk', '#6a4a55', .47), who('worker', 3.2, 4.3, .8, 'wait', '#5d5b46', .47), who('victorian-elder', -.9, 2.9, 0, 'sit', '#4b4035', .47), who('victorian-free', 4.9, 5, .1, 'look', '#4b4438', .47)];
 
-function Steam({ at }: { at: Vec3 }) {
-    const puffs = useRef<(Sprite | null)[]>([]);
-    useFrame(({ clock }) => puffs.current.forEach((s, i) => {
-        if (!s) return;
-        const t = (clock.elapsedTime * .16 + i / 9) % 1;
-        s.position.set(at[0] + t * 7 + Math.sin(i * 2.6) * t * 1.6, at[1] + t * 13, at[2] + Math.cos(i * 1.9) * t * 2); s.scale.setScalar(2 + t * 11); s.material.opacity = Math.sin(Math.min(1, t * 1.15) * Math.PI) * .34;
-    }));
-    return <>{Array.from({ length: 9 }, (_, i) => <sprite key={i} ref={s => { puffs.current[i] = s; }}><spriteMaterial map={softSprite()} color="#aeb4c6" transparent opacity={0} depthWrite={false} /></sprite>)}</>;
-}
-
 export function Depot({ label }: { label: string }) {
     return <group>
         <Model build={buildTrack} position={[0, 0, 62]} scale={M} roughness={.8} metalness={.15} grain="none" />
         <group position={[24, .5, 62]}>
             <Model build={buildLocomotive} rotation={[0, -Math.PI / 2, 0]} scale={2.36} roughness={.42} metalness={.4} />
-            <Steam at={[-8.2, 10.4, 0]} /><Lamps at={HEADLIGHT} size={.5} />
+            <SmokeColumn at={[-8.2, 10.4, 0]} height={17} spread={.7} count={9} color="#aeb4c6" /><Lamps at={HEADLIGHT} size={.5} />
             <pointLight position={[-14, 6.8, 0]} color="#ffdca0" intensity={90} distance={36} decay={1.6} />
             {[34.6, 69].map(x => <Model key={x} build={buildCoach} position={[x, 0, 0]} rotation={[0, Math.PI / 2, 0]} scale={2.36} roughness={.6} metalness={.05} grain="none" />)}
         </group>
         <group position={[30, 0, 84]} rotation-y={Math.PI}>
             <Building build={buildDepot} lit={.95} />
-            <group scale={M}><Crowd members={PLATFORM} /></group>
             <LandmarkSign label={label} position={[0, 12.1, 13.2]} width={13} height={1.3} />
             {[-11, 9].map(x => <pointLight key={x} position={[x, 7.2, 12]} color="#ffb768" intensity={60} distance={24} decay={1.7} />)}
         </group>
     </group>;
 }
 const HEADLIGHT: Vec3[] = [[-10.4, 6.96, 0]];
+
+/** Everybody who stands about, wherever they stand, in one crowd: every crowd more is drawn for itself. */
+const BANDSTAND: Vec3 = [-10.4, 0, -7];
+const STANDING: Member[] = [
+    ...BAND.map((m): Member => ({ ...m, position: [BANDSTAND[0] + m.position[0] * M, 0, BANDSTAND[2] + m.position[2] * M] })),
+    ...PLATFORM.map((m): Member => ({ ...m, position: [30 - m.position[0] * M, m.position[1] * M, 84 - m.position[2] * M], facing: (m.facing ?? 0) + Math.PI })),
+    ...TEAM,
+];
+const TOWNSFOLK = { all: [...CROWD, ...STANDING], aside: [...ASIDE, ...STANDING] };
 
 const PUDDLES = [[-3.4, 6, 6.8, 2.4], [4.6, -8, 5.2, 2], [-5.4, -14, 4.4, 3], [6.2, 11, 7.6, 2.2], [1.6, -30, 6, 2.6], [-6, 24, 8.4, 2.4], [9, 21, 6.4, 1.8]] as const;
 
@@ -165,11 +151,10 @@ export function ElectionNight({ opening = false }: { opening?: boolean }) {
         {[-1, 1].map(s => <Model key={s} build={walk} position={[s * 11.9, 0, -20]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={M} roughness={.82} metalness={0} grain="none" />)}
         <Puddles pools={PUDDLES} height={.075} color="#6b7899" opacity={.9} roughness={.14} metalness={.85} />
         <WideAwakes x={-1.4} from={44} />
-        <BrassBand at={[-10.4, 0, -7]} />
-        <Crowd members={opening ? ASIDE : CROWD} metre={M} />
-        <group position={[-9, 0, -41]}><Model build={buildPyre} scale={[M, M * .72, M]} {...rough} /><Blaze /><pointLight position={[0, 7, 0]} color="#ff8f3c" intensity={210} distance={52} decay={1.6} /><Particles count={46} area={5} height={17} color="#ff9b45" size={.3} speed={1.5} /></group>
+        <BrassBand at={BANDSTAND} />
+        <Crowd members={opening ? TOWNSFOLK.aside : TOWNSFOLK.all} metre={M} />
+        <group position={[-9, 0, -41]}><Model build={buildPyre} scale={[M, M * .72, M]} {...rough} /><Fire scale={3.2} /><pointLight position={[0, 7, 0]} color="#ff8f3c" intensity={210} distance={52} decay={1.6} /><Particles count={46} area={5} height={17} color="#ff9b45" size={.3} speed={1.5} /></group>
         <group position={[19.4, 0, 31.4]} rotation-y={Math.PI / 2} scale={M}><Model build={buildWagon} {...rough} both /></group>
-        <Crowd members={TEAM} metre={M} />
         <group scale={M}><Model build={buildLanternRopes} {...rough} /><Lanterns /></group>
         <Inscription lines={['LINCOLN  &  HAMLIN']} at={[0, 15.6, -26]} size={[19, 3]} paper="#e9dfc6" ink="#7d2a26" />
         <pointLight position={[0, 11, -9]} color="#ffa65a" intensity={70} distance={34} decay={1.7} />

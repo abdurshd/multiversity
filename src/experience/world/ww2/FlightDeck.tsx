@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { paintedMetal } from '../../battle/machines';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
 import type { ClipName } from '../../people/clips';
+import { walker } from '../../walk/walkState';
 import { Model } from '../Model';
 import { buildDauntless } from '../vehicles';
 import { buildBombCart, buildDeckClutter, buildGunTub, buildPlatformAft, buildTug, buildWire } from './deckKit';
@@ -32,10 +33,15 @@ function Aircraft() {
     const plane = useMemo(() => ({ shape: buildDauntless(), paint: paintedMetal() }), []);
     useEffect(() => () => { plane.shape.dispose(); plane.paint.dispose(); }, [plane]);
     const runner = useRef<THREE.Group>(null);
-    useFrame(({ clock }) => {
+    const clock = useRef(6);
+    useFrame((_, delta) => {
         if (!runner.current) return;
+        // nobody is waved off while the visitor stands on the planks ahead
+        const { x, z } = walker.position, fouled = walker.active && Math.abs(x) < 11 && z < 24 && z > -96;
+        if (!fouled || clock.current > 1.2) clock.current = (clock.current + Math.min(delta, .1) * .92) % 15;
+        else clock.current = 0;
         // twelve seconds from the start of the run to a speck ahead of the ship
-        const t = (clock.elapsedTime * .92 + 6) % 15, run = Math.min(t, 5), along = 14 - 4.4 * run * run * .5 * 1.55 - Math.max(0, t - 5) * 34, up = Math.max(0, t - 4.6);
+        const t = clock.current, run = Math.min(t, 5), along = 14 - 4.4 * run * run * .5 * 1.55 - Math.max(0, t - 5) * 34, up = Math.max(0, t - 4.6);
         runner.current.position.set(Math.sin(t * .4) * .25, Y + (up < .5 ? 0 : -.6 * Math.sin(Math.min(1, (up - .5) / 1.6) * Math.PI)) + Math.max(0, up - 1.2) ** 1.5 * 2.1, along);
         runner.current.rotation.set(t > 1.8 ? .135 + Math.min(.1, up * .04) : t / 1.8 * .135, Math.PI, up > 2.4 ? Math.min(.35, (up - 2.4) * .12) : 0, 'YXZ');
     });

@@ -18,7 +18,7 @@ import { StreetLife } from './StreetLife';
 import { THINGS } from './things';
 import type { Grip } from '../people/arms';
 import type { CharacterDef, ExploreBeat, FieldPoint } from '../types';
-import { lensRoom } from '../look/foliage';
+import { LENS_ROOM, lensRoom } from '../look/foliage';
 import { HeroCharacter, type FigureMotion } from '../world/HeroCharacter';
 import { useWalkHud, walker, walkTo } from './walkState';
 
@@ -96,7 +96,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
         return () => {
             useWalkHud.setState({ ready: false, nearId: null });
             walker.active = false;
-            lensRoom.value = 0;
+            lensRoom.value = LENS_ROOM;
             walker.goal = null;
             emptyHands();
             window.removeEventListener('keydown', down);

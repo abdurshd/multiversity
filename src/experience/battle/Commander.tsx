@@ -10,7 +10,7 @@ import { groundOf, sound } from '../audio/sound';
 import { finishLesson } from '../tutorial';
 import { jolt } from '../director/shake';
 import { subjects } from '../look/subjects';
-import { lensRoom } from '../look/foliage';
+import { LENS_ROOM, lensRoom } from '../look/foliage';
 import { softSprite } from '../world/textures';
 import type { EnvironmentId } from '../types';
 import { companies, isModernEra, TENDED, useBattleHud, usesFirearms, type BattleState } from './battleSim';
@@ -131,7 +131,7 @@ export function Commander({ sim, environment, elevation, color }: { sim: BattleS
             window.removeEventListener('keyup', up);
             window.removeEventListener('blur', clear);
             if (group) subjects.delete(group);
-            lensRoom.value = 0;
+            lensRoom.value = LENS_ROOM;
         };
     }, [ground]);
 

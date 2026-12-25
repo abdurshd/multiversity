@@ -337,6 +337,12 @@ export function London1940({visiting=false}:{visiting?:boolean}) {
                 <planeGeometry args={[260, 20]} />
                 <meshStandardMaterial color="#5c5a56" roughness={0.95} />
             </mesh>
+            {/* the south side of the square, where the traffic goes round */}
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.06, 47.6]} receiveShadow>
+                <planeGeometry args={[360, 14]} />
+                <meshStandardMaterial color="#5c5a56" roughness={0.95} />
+            </mesh>
+            {[40.2, 55].map(z => <mesh key={z} position={[0, .1, z]} receiveShadow><boxGeometry args={[360, .22, .9]} /><meshStandardMaterial color="#8d8a82" roughness={0.95} /></mesh>)}
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[10, 0.05, 26]} receiveShadow>
                 <planeGeometry args={[70, 30]} />
                 <meshStandardMaterial map={turf} roughness={1} />
