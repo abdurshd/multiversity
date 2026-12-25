@@ -150,6 +150,30 @@ export function buildTank(paint: string, helmet: Helmet = 'm1') {
     return join(out);
 }
 
+/** Armour of the coming century: six airless wheels, a low wedge of a hull and a twin-rail gun. */
+export function buildRover(paint: string, glow: string) {
+    const plate = shade(paint, .02), dark = shade(paint, -.16), steel = '#2b2e33', out: BufferGeometry[] = [
+        piece(slab([[2.75, .78], [2.3, 1.22], [.9, 1.5], [-2.35, 1.56], [-2.75, 1.2], [-2.55, .62], [2.3, .56]], 1.9, .06), plate),
+        piece(slab([[1.15, 1.55], [.75, 2.02], [-.85, 2.1], [-1.3, 1.72], [-1.2, 1.52]], 1.45, .07), plate),
+        piece(slab([[.55, 2.03], [.3, 2.2], [-.5, 2.24], [-.7, 2.08]], .7, .03), dark),
+        piece(new BoxGeometry(.34, .3, .8), dark, [0, 1.84, 1.1]),
+        ...[-1, 1].map(s => piece(new BoxGeometry(.07, .15, 2.5), steel, [s * .1, 1.86, 2.45])),
+        ...[0, 1, 2, 3].map(i => piece(new BoxGeometry(.31, .2, .08), dark, [0, 1.86, 1.55 + i * .55])),
+        piece(new BoxGeometry(1.5, .05, .04), glow, [0, 1.1, 2.47], [-.7, 0, 0]),
+        piece(pipe(.012, 1.5, .012, 5), steel, [-.5, 2.8, -.9]), piece(new SphereGeometry(.13, 10, 8), steel, [.45, 2.3, -.5]), piece(new BoxGeometry(.16, .05, .03), glow, [.45, 2.32, -.38]),
+        piece(new BoxGeometry(1.2, .22, .5), dark, [0, 1.68, -2.05]),
+    ];
+    for (const s of [-1, 1]) {
+        out.push(piece(slab([[2.45, 1.2], [2.2, 1.36], [-2.4, 1.42], [-2.65, 1.22]], .5, .03), dark, [s * 1.2, 0, 0]));
+        out.push(piece(new BoxGeometry(.03, .06, 3.3), glow, [s * 1.46, 1.31, -.1]));
+        for (const z of [1.72, 0, -1.72]) {
+            out.push(piece(new CylinderGeometry(.6, .6, .44, 22), '#1d1e20', [s * 1.2, .6, z], ACROSS), piece(new CylinderGeometry(.36, .3, .47, 10), steel, [s * 1.21, .6, z], ACROSS));
+            for (let k = 0; k < 12; k++) out.push(piece(new BoxGeometry(.46, .07, .12), '#2a2b2d', [s * 1.2, .6 + Math.cos(k * Math.PI / 6) * .6, z + Math.sin(k * Math.PI / 6) * .6], [k * Math.PI / 6, 0, 0]));
+        }
+    }
+    return join(out);
+}
+
 // ─── Guns ──────────────────────────────────────────────────────────────────
 /** Spoked artillery wheel, axle along x. */
 export function wheel(radius: number, spokes = 12, wood = '#7b5a3c') {
@@ -218,6 +242,27 @@ export function buildMachineGun() {
         piece(new BoxGeometry(.12, .14, .5), steel, [0, .62, -.08]), piece(pipe(.055, .62, .055, 14), '#4c5046', [0, .63, .46], AHEAD), piece(pipe(.018, .2, .018, 8), '#222', [0, .63, .85], AHEAD),
         ...[-1, 1].map(s => piece(pipe(.014, .16, .014, 6), '#5a3f2a', [s * .05, .62, -.4], [.3, 0, 0])),
         piece(new BoxGeometry(.22, .17, .1), '#5d6044', [.24, .5, .02]), piece(new BoxGeometry(.18, .02, .07), '#b18a45', [.13, .65, .02], [0, 0, -.35]),
+    ]);
+}
+
+/** Side drum of a line regiment, hung at the hip of the boy who beats it; its middle is the origin. */
+export function buildDrum() {
+    return join([
+        piece(pipe(.2, .3, .2, 22), '#a8823f'), piece(pipe(.186, .02, .186, 22), '#e9dfc6', [0, .16, 0]),
+        ...[-.15, .15].map(y => piece(new TorusGeometry(.2, .018, 7, 24), '#8f2f2a', [0, y, 0], AHEAD)),
+        ...Array.from({ length: 10 }, (_, i) => piece(pipe(.006, .33, .006, 4), '#efe6cf', [Math.sin(i * .628) * .204, 0, Math.cos(i * .628) * .204], [0, i * .628, i % 2 ? .3 : -.3])),
+        ...[-1, 1].map(s => piece(pipe(.009, .36, .006, 6), '#6b4a30', [s * .09, .25, .1], [1.1, s * -.5, 0])),
+    ]);
+}
+
+/** Canvas on two poles; the handles reach .95 m from the middle, the canvas hangs at the origin. */
+export function buildStretcher(canvas = '#a59b7c') {
+    return join([
+        ...[-1, 1].map(s => piece(pipe(.022, 2.5, .022, 8), '#7a5a3a', [s * .29, .04, 0], AHEAD)),
+        piece(new BoxGeometry(.56, .025, 1.75), canvas, [0, 0, 0]),
+        ...[-1, 1].map(s => piece(new BoxGeometry(.1, .05, 1.75), canvas, [s * .27, .02, 0], [0, 0, s * .5])),
+        ...[-.7, .7].map(z => piece(pipe(.012, .58, .012, 6), '#4b4a46', [0, .04, z], ACROSS)),
+        piece(new CapsuleGeometry(.09, .34, 4, 8), '#8d8568', [0, .09, .74], ACROSS),
     ]);
 }
 

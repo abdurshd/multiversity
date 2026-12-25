@@ -479,6 +479,14 @@
           "title": "Juno",
           "description": "Mana shu nur minorasi Junoning oʻzi. U sizni Yerning istalgan joyidan eshita oladi, lekin javobingizni shu yerga kelib, yuzma-yuz aytishingizni soʻradi."
         }
+      },
+      "deeds": {
+        "module": {
+          "verb": "Koʻtarish",
+          "give": "Ulash",
+          "name": "Juno",
+          "reply": "Rahmat, Maya. Odatda bunga robot yuborishadi."
+        }
       }
     },
     "line-choice": {
@@ -718,6 +726,11 @@
       "erase": "Shifoxona oʻsha ovozni yana kutadi. Noa eski serverni tozalab, yorligʻini uyiga olib ketadi.",
       "merge": "Ertalab Juno Noaning smenasidagilar bilan ismini aytib salomlashadi. Bu ismlarni unga hech kim oʻrgatmagan edi.",
       "stay": "Shifoxona yertoʻlasida bitta chiroq hech oʻchmaydi. Noa har qishda unga zaxira batareya olib boradi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Juno jurnalidagi bir yozuvning yonida raqam yoʻq: zaxira modulni zal boʻylab Maya oʻz qoʻli bilan olib kelgan."
     }
   }
 }

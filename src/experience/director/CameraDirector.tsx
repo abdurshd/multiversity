@@ -3,17 +3,27 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
-import { closeness, useStreetBeat } from '../walk/streets';
+import { useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
 import type { CameraShot, CastPlacement, Vec3 } from '../types';
 import { useTimurNavigation } from '../ui/timurNavigation';
 import { simRef } from '../battle/BattleView';
-import { useBattleHud } from '../battle/battleSim';
-import { fieldFov, fieldShot } from './fieldShot';
+import { useBattleHud, type BattleState } from '../battle/battleSim';
+import { fieldFov, fieldShot, type Vantage } from './fieldShot';
+import { bestVantage } from './vantage';
+import { cutIn, overture, touched, triumph } from './fieldMoves';
 import { battleDeployment } from '../battle/deployment';
 import { walkShot } from './walkShot';
+import { shake } from './shake';
+import { clearLens, clearTraffic, clearWay, surveyStreet, type Clearance } from '../walk/clearance';
 import { walker } from '../walk/walkState';
+import { captain, layOut } from '../battle/leadership';
+import { FIELD_METRE } from '../battle/scale';
+import { cut, shotOf } from './cut';
+import { DecisionCamera } from './decision';
+import { useVerdict } from './verdict';
 
+const UPWARD = new THREE.Vector3(0, 1, 0);
 const v = (a: Vec3) => new THREE.Vector3(a[0], a[1], a[2]);
 
 
@@ -43,10 +53,11 @@ function compileShots(shots: CameraShot[], baseFov: number): CompiledShot[] {
 const interiorBeats = new Set([
     'council-choice', 'heir-choice', 'otrar-choice', 'declaration-choice', 'convention-choice', 'london-talks',
     'kings-trial', 'brumaire-choice', 'emancipation-choice', 'cabinet-1940', 'munich-choice', 'nuke-choice',
+    'crisis-choice', 'trains-choice', 'terms-choice', 'zimmermann-choice', 'armistice-choice', 'battle-of-britain',
 ]);
 const interiorEnvironments = new Set([
-    'assembly-1825', 'smolny-1917', 'union-hall-1991', 'versailles', 'compiegne', 'southwick-1944', 'fords-theatre',
-    'munich-court-1924', 'reich-office-1933', 'wolfsschanze-1944', 'white-house-1962',
+    'assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'versailles', 'compiegne', 'southwick-1944', 'fords-theatre',
+    'munich-court-1924', 'reich-office-1933', 'wolfsschanze-1944', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950',
     'ai-control', 'ai-datacenter', 'covid-hospital', 'covid-ward', 'covid-depot',
 ]);
 
@@ -77,6 +88,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const phase = useExperience((s) => s.phase);
     const aiming = useBattleHud((s) => s.targeting === 'strike');
     const briefing = useBattleHud((s) => s.intro);
+    const afoot = useBattleHud((s) => s.ground);
     const chapter = useExperience((s) => s.script?.chapterId);
     const timur = chapter === 'timur-legacy';
     const opening = useExperience((s) => s.script?.beats[s.script.startBeat]);
@@ -95,10 +107,10 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         if (beat?.kind !== 'explore' || !beat.walk || !activeHotspotId) return null;
         const steeple = beat.environment === 'philadelphia' && activeHotspotId === 'bell';
         const palace = beat.environment === 'seoul-1945' && activeHotspotId === 'gate';
-        if (!timur && !steeple && !palace) return null;
-        const shot = beat.hotspots.find(item => item.id === activeHotspotId)?.closeUp;
+        const spot = beat.hotspots.find(item => item.id === activeHotspotId), shot = spot?.closeUp;
+        if (!timur && !steeple && !palace && !spot?.glasses) return null;
         if (!shot?.path.length || !shot.lookPath.length) return null;
-        return { position: v(shot.path[0]), target: v(shot.lookPath[0]) };
+        return { position: v(shot.path[0]), target: v(shot.lookPath[0]), glasses: spot?.glasses ? shot.fov ?? 14 : 0 };
     }, [activeHotspotId, beat, timur]);
     const returnBoom = useRef<THREE.Vector3 | null>(null);
     const controlsRef = useRef<OrbitControlsImpl | null>(null);
@@ -107,20 +119,36 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const shotTarget = useRef(new THREE.Vector3());
     const lookRef = useRef(new THREE.Vector3());
     const framed = useRef(false);
-    const choiceOrbit = useRef(false);
 
     const reduced = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
     const shot = useRef<ReturnType<typeof fieldShot> | null>(null);
     const lastSample = useRef(-1);
+    /** Where the fight is watched from, on a plan of the buildings and trees around it. */
+    const watch = useRef<{ sim: BattleState; map: Clearance; at: number; surveys: number; from: Vantage } | null>(null);
     const wasChoosing = useRef(false);
+    /** When the day was decided, and whether a cut has just ended. */
+    const outcomeAt = useRef(0), cutOver = useRef(false);
     const aspect = size.width / Math.max(1, size.height);
     const portrait = size.width < 768 && size.width < size.height;
 
     const cinematic = phase === 'cinematic' && beat?.kind === 'cinematic';
     const walking = beat?.kind === 'explore' && !!beat.walk;
     const arrivalTime = useRef(0);
-    const focusId = useExperience((s) => s.focusId);
+    /** Where the lens stands as the last picture opens, seen from what it looks at once it drifts. */
+    const farewell = useRef(new THREE.Vector3());
+    const decided = useVerdict((s) => !!s.taken);
     const followTarget = useRef(new THREE.Vector3());
+    const scene = useThree((s) => s.scene);
+    const boom = useRef({ free: 1, held: false, full: new THREE.Vector3() });
+    const dragging = useRef(false);
+    /** The step down from the hill to the commander: where the lens came from, and how far it has got. */
+    const descent = useRef({ t: 0, landed: false, fov: 38, eye: new THREE.Vector3(), aim: new THREE.Vector3() });
+    const pressed = useRef(false);
+    /** How far the lens looks ahead of the walker, and the turn that takes it out from behind a wall. */
+    const lead = useRef(new THREE.Vector3());
+    const dodge = useRef({ turn: 0, wait: 0 });
+    /** Seconds since the player last turned the view by hand. */
+    const handsOff = useRef(9);
     const field = beat?.kind === 'battle' ? battleDeployment(beat) : null;
     const interior = beat && (beat.kind === 'explore' || beat.kind === 'choice')
         && (interiorEnvironments.has(beat.environment) || interiorBeats.has(beat.id));
@@ -176,11 +204,22 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         else camera.clearViewOffset();
     }, [walking, briefing, camera, directedEnding, phase, portrait, size.height, size.width]);
 
+    /** Moves the picture up, as a share of its height, so that the panel with an order's choices does not lie over the commander. */
+    const lift = useRef(0);
+    const raise = (to: number, dt: number) => {
+        if (lift.current === to) return;
+        lift.current += (to - lift.current) * (reduced ? 1 : 1 - Math.exp(-dt * 6));
+        if (Math.abs(lift.current - to) < .002) lift.current = to;
+        if (lift.current) camera.setViewOffset(size.width, size.height, 0, lift.current * size.height, size.width, size.height);
+        else camera.clearViewOffset();
+    };
+
     // Reset clocks on beat change; aim orbit camera for interactive beats.
     useLayoutEffect(() => {
         clockRef.current = 0;
+        boom.current.held = false;
+        boom.current.free = 1;
         transition.current = null;
-        choiceOrbit.current = false;
         returnBoom.current = null;
         if (field) useBattleHud.setState({ manualView: false });
         lastSample.current = -1;
@@ -207,6 +246,8 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             controlsRef.current?.target.copy(lookRef.current);
             camera.lookAt(lookRef.current);
             camera.updateProjectionMatrix();
+            framed.current = !!authored;
+            farewell.current.copy(camera.position);
             return;
         }
         framed.current = true;
@@ -257,20 +298,13 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         }
     }, [activeHotspotId, beat, overview]);
 
-    // A selected option turns the camera part way to the adviser who argues for it.
+    // while a decision is weighed and taken, the camera answers to it
+    const decision = useRef<DecisionCamera | null>(null);
     useEffect(() => {
         if (beat?.kind !== 'choice' || !overview) return;
-        const actor = focusId ? beat.cast?.find((member) => member.id === focusId) : undefined;
-        if (!actor) {
-            if (choiceOrbit.current) return;
-            transition.current = overview;
-            return;
-        }
-        const face = v(actor.position).add(new THREE.Vector3(0, beat.environment === 'mars-2150' ? 3.9 : 6.2, 0));
-        const target = overview.target.clone().lerp(face, 0.34);
-        const offset = overview.position.clone().sub(overview.target).multiplyScalar(0.92);
-        transition.current = { position: target.clone().add(offset), target };
-    }, [beat, focusId, overview]);
+        const mine = decision.current = new DecisionCamera(beat, overview, portrait, reduced, scene);
+        return () => { mine.leave(); decision.current = null; };
+    }, [beat, overview, portrait, reduced, scene]);
 
     // Opt-in touch controls for the Timur slice. Requests move the camera only,
     // preserving visited landmarks, effects, and narrative progress.
@@ -289,17 +323,38 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         }
     }, [revision, command, timur, beat, camera]);
 
+    // Before the orbit controls read the camera again, put it back at the distance the player chose.
+    useFrame(() => {
+        if (!boom.current.held) return;
+        boom.current.held = false;
+        camera.position.copy(boom.current.full);
+    }, -2);
+
     useFrame((_, delta) => {
         const dt = Number.isFinite(delta) ? THREE.MathUtils.clamp(delta, 0, 0.25) : 0;
 
+        // behind the last page the picture stays alive: a slow drift towards what is left
+        if (beat?.kind === 'ending' && !directedEnding && framed.current) {
+            if (!ready || reduced || cut.closed) return;
+            if (!clockRef.current) {
+                // some sets frame their own last picture
+                if (camera.position.distanceToSquared(farewell.current) > 1e-4) { framed.current = false; return; }
+                farewell.current.sub(lookRef.current);
+            }
+            clockRef.current += dt;
+            const near = 1 - .09 * (1 - Math.exp(-clockRef.current / 22));
+            shotPosition.current.copy(farewell.current).multiplyScalar(near).applyAxisAngle(UPWARD, .075 * Math.sin(clockRef.current * .055));
+            camera.position.copy(lookRef.current).add(shotPosition.current);
+            camera.lookAt(lookRef.current);
+            return;
+        }
+
         if (cinematic && compiled.length > 0) {
-            if (!ready) return;
+            if (!ready || cut.closed) return;
             const lineCount = Math.max(1, beat.narration.length);
             const shotCount = compiled.length;
             const moreShots = shotCount > lineCount;
-            const index = moreShots
-                ? Math.round(narrationIndex * (shotCount - 1) / Math.max(1, lineCount - 1))
-                : Math.floor(narrationIndex * shotCount / lineCount);
+            const index = shotOf(shotCount, lineCount, narrationIndex);
             const shot = compiled[index];
             const firstLine = moreShots ? narrationIndex : Math.ceil(index * lineCount / shotCount);
             const linesInShot = moreShots ? 1 : Math.ceil((index + 1) * lineCount / shotCount) - firstLine;
@@ -308,7 +363,8 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             const progress = ease((narrationIndex - firstLine + clockRef.current / duration) / linesInShot);
             shot.pos.getPoint(progress, shotPosition.current);
             shot.look.getPoint(progress, shotTarget.current);
-            const alpha = reduced ? 1 : 1 - Math.exp(-dt * 4);
+            const alpha = reduced || cut.snap ? 1 : 1 - Math.exp(-dt * 4);
+            cut.snap = false;
             camera.position.lerp(shotPosition.current, alpha);
             lookRef.current.lerp(shotTarget.current, alpha);
             if (camera.position.distanceToSquared(lookRef.current) > 0.001) camera.lookAt(lookRef.current);
@@ -321,6 +377,86 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         }
 
         const controls = controlsRef.current;
+        if (decision.current) {
+            if (controls && ready && !cut.closed) decision.current.update(dt, camera, controls.target);
+            return;
+        }
+        if (controls && field && useBattleHud.getState().ground && simRef.state?.leader) {
+            // behind the commander's shoulder, among his men
+            const from = descent.current, height = field.elevation?.(captain.x, captain.z) ?? 0, metre = FIELD_METRE * (captain.mounted ? 1.5 : 1);
+            const side = shotPosition.current.copy(camera.position).sub(controls.target).setY(0).normalize();
+            const wanted = followTarget.current.set(captain.x + side.z * .5 * metre, height + (captain.mounted ? 2.35 : 1.62) * FIELD_METRE, captain.z - side.x * .5 * metre);
+            if (captain.since < .05 || !from.landed && from.t === 0) {
+                from.t = 0;
+                from.eye.copy(camera.position);
+                from.aim.copy(controls.target);
+                from.fov = camera.fov;
+                from.landed = false;
+                handsOff.current = 9;
+            }
+            if (!from.landed) {
+                from.t = Math.min(1, from.t + (reduced ? 1 : dt / 1.05));
+                const t = ease(from.t), back = 4.7 * metre;
+                shotPosition.current.set(captain.x - Math.sin(captain.heading) * back, height + 1.62 * FIELD_METRE + 1.15 * metre, captain.z - Math.cos(captain.heading) * back);
+                controls.target.lerpVectors(from.aim, wanted, t);
+                camera.position.lerpVectors(from.eye, shotPosition.current, t);
+                camera.position.y = Math.max(camera.position.y, (field.elevation?.(camera.position.x, camera.position.z) ?? 0) + 1.6);
+                camera.fov = THREE.MathUtils.lerp(from.fov, portrait ? 66 : 52, t);
+                camera.updateProjectionMatrix();
+                camera.lookAt(controls.target);
+                if (from.t < 1) return;
+                from.landed = true;
+                boom.current.free = 1;
+            }
+            const pace = captain.speed / FIELD_METRE;
+            handsOff.current = pressed.current ? 0 : handsOff.current + dt;
+            if (!reduced && pace > .4 && handsOff.current > 1.1) {
+                const back = shotPosition.current.copy(camera.position).sub(controls.target);
+                let off = captain.heading + Math.PI - Math.atan2(back.x, back.z);
+                off = Math.atan2(Math.sin(off), Math.cos(off));
+                if (Math.abs(off) < 2.5) {
+                    back.applyAxisAngle(UPWARD, off * (1 - Math.exp(-dt * Math.min(1.5, .35 + pace * .2))));
+                    camera.position.copy(controls.target).add(back);
+                }
+            }
+            const lens = (portrait ? 66 : 52) + (reduced ? 0 : Math.min(1, pace / 10) * 11 + (1 - boom.current.free) * 12);
+            if (Math.abs(camera.fov - lens) > .05) {
+                camera.fov = THREE.MathUtils.lerp(camera.fov, lens, 1 - Math.exp(-dt * 3));
+                camera.updateProjectionMatrix();
+            }
+            const step = wanted.sub(controls.target).multiplyScalar(1 - Math.exp(-dt * 11));
+            controls.target.add(step);
+            camera.position.add(step);
+            controls.update();
+            const ground = (field.elevation?.(camera.position.x, camera.position.z) ?? 0) + 1.1;
+            if (camera.position.y < ground) { camera.position.y = ground; camera.lookAt(controls.target); }
+            const free = captain.plan ? Math.max(.3, clearWay(captain.plan, controls.target, camera.position)) : 1;
+            boom.current.free += (free - boom.current.free) * (1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
+            if (boom.current.free < .995) {
+                boom.current.full.copy(camera.position);
+                boom.current.held = true;
+                camera.position.lerpVectors(controls.target, boom.current.full, boom.current.free);
+                camera.lookAt(controls.target);
+            }
+            raise(useBattleHud.getState().event ? .2 : 0, dt);
+            if (!reduced) shake(camera, dt);
+            return;
+        }
+        if (lift.current) raise(0, 9);
+        if (descent.current.landed || descent.current.t) {
+            // back up the hill
+            descent.current.landed = false;
+            descent.current.t = 0;
+            boom.current.held = false;
+            boom.current.free = 1;
+            shot.current = null;
+        }
+        /** The lens of the field, unless a cut has its own. */
+        const lensTo = (fov: number, at: number) => {
+            if (Math.abs(camera.fov - fov) < .05) return;
+            camera.fov = THREE.MathUtils.lerp(camera.fov, fov, at);
+            camera.updateProjectionMatrix();
+        };
         if (controls && field && useBattleHud.getState().manualView) {
             // Lens framing can aim below the ground. Keep manual zoom above
             // the surface even after panning from the road onto a ridge.
@@ -330,46 +466,102 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 p.y = floor;
                 controls.update();
             }
+            lensTo(fieldFov(aspect), reduced ? 1 : 1 - Math.exp(-dt * 3));
+            if (!reduced) shake(camera, dt);
             return;
         }
-        if (controls && field && !useBattleHud.getState().manualView && !aiming) {
+        // while the player aims the picture stands still, once it has come back from a cut or a flight
+        const away = !!shot.current && (cutOver.current || camera.position.distanceTo(shot.current.position) > 14);
+        if (controls && field && !useBattleHud.getState().manualView && (!aiming || away)) {
             const sim = simRef.state;
             if (!sim || sim.deployment !== field) return;
             const choosing = !!useBattleHud.getState().event;
             if (!shot.current || sim.time - lastSample.current > .15 || choosing !== wasChoosing.current) {
-                shot.current = fieldShot(field, aspect, choosing, sim);
+                let post = watch.current;
+                if (post?.sim !== sim || post.surveys < 2 && sim.time > 1) {
+                    // a second look once everything on the field has loaded
+                    const map = surveyStreet(scene, [-110, 110, -110, 110], 2, true);
+                    layOut(sim, surveyStreet(scene, [-110, 110, -110, 110], 0, false, FIELD_METRE));
+                    post = watch.current = { sim, map, at: -9, surveys: post?.sim === sim ? 2 : 1, from: post?.sim === sim ? post.from : { turn: 0, rise: 0 } };
+                }
+                // a decision steps back to show the field above the text, so its place is chosen anew
+                if (Math.abs(sim.time - post.at) > 2.5 || choosing !== wasChoosing.current) {
+                    post.at = sim.time;
+                    post.from = bestVantage(post.map, field, aspect, sim, post.from, choosing);
+                }
+                shot.current = fieldShot(field, aspect, choosing, sim, post.from);
                 lastSample.current = sim.time;
                 wasChoosing.current = choosing;
             }
-            const frame = shot.current;
-            const alpha = reduced || briefing ? 1 : 1 - Math.exp(-dt * (choosing ? 7 : 2.65));
+            const frame = shot.current, map = watch.current!.map, wide = fieldFov(aspect);
+            // the opening flight, a cut into the thick of it, or the cheering men at the end
+            if (!reduced && !portrait) {
+                const now = performance.now();
+                if (sim.outcome && !outcomeAt.current) outcomeAt.current = now;
+                if (!sim.outcome) outcomeAt.current = 0;
+                const flight = overture(sim, field, map, { ...frame, fov: wide }, briefing, dt);
+                const cutting = flight ? null : cutIn(sim, field, map, !briefing && !choosing && !aiming, dt);
+                const end = sim.outcome ? triumph(sim, field, map, (now - outcomeAt.current) / 1000) : null;
+                const special = flight ?? cutting?.frame ?? end;
+                if (special) {
+                    // cuts are hard, the flight has its own ease, and the last picture is a slow way down
+                    const at = flight || cutting ? 1 : 1 - Math.exp(-dt * 1.5);
+                    camera.position.lerp(special.position, at);
+                    controls.target.lerp(special.target, at);
+                    if (briefing) {
+                        const { descentAt } = useBattleHud.getState();
+                        if (descentAt) camera.position.y += (1 - ease(THREE.MathUtils.clamp((performance.now() - descentAt - 540) / 1400, 0, 1))) * 190;
+                    }
+                    lensTo(special.fov, at);
+                    camera.lookAt(controls.target);
+                    if (cutting) cutOver.current = true;
+                    shake(camera, dt);
+                    return;
+                }
+                if (cutOver.current) {
+                    // back to the hill with one more cut, not a flight through the ranks
+                    cutOver.current = false;
+                    camera.position.copy(frame.position);
+                    controls.target.copy(frame.target);
+                    lensTo(wide, 1);
+                }
+            }
+            const alpha = reduced || briefing ? 1 : 1 - Math.exp(-dt * (choosing ? 7 : sim.time < 12 ? 2.2 : 1.25));
+            lensTo(wide, reduced || briefing ? 1 : 1 - Math.exp(-dt * 3));
             controls.target.lerp(frame.target, alpha);
             const surge = sim.abilities.charge.active > 0;
             const volley = sim.units.some(u => sim.time - u.lastAttack < .2);
-            const push = reduced || choosing ? 0 : surge ? .17 : volley ? .1 : 0;
+            // the lens closes in while a line gives way, and leans towards a company on the march
+            const breaking = sim.routTimer > 0 && !sim.outcome;
+            const push = reduced || choosing ? 0 : breaking ? .2 : sim.outcome ? .12 : surge ? .12 : volley ? .05 : 0;
             shotPosition.current.copy(frame.position).lerp(frame.target, push);
+            const march = reduced || choosing ? undefined : sim.marches.find(m => m && m.t < 3.2);
+            if (march) {
+                const lean = Math.sin(march.t / 3.2 * Math.PI) * .3;
+                followTarget.current.set(march.x, field.elevation?.(march.x, march.z) ?? 0, march.z).sub(frame.target).multiplyScalar(lean);
+                shotPosition.current.add(followTarget.current);
+                controls.target.addScaledVector(followTarget.current, alpha);
+            }
             const descentAt = useBattleHud.getState().descentAt;
             if (briefing && descentAt && !reduced) {
                 const remaining = 1 - ease(THREE.MathUtils.clamp((performance.now() - descentAt - 540) / 1400, 0, 1));
                 shotPosition.current.lerp(frame.target, remaining * .72);
                 shotPosition.current.y += remaining * 226;
             }
-            if (!reduced && !choosing) {
-                const burst = sim.impacts.find(i => i.big && i.t < .36);
-                if (burst) {
-                    const kick = (1 - burst.t / .36) * 1.25;
-                    shotPosition.current.y += Math.sin(burst.t * 53) * kick;
-                    shotPosition.current.x += Math.cos(burst.t * 61) * kick;
-                }
-            }
             camera.position.lerp(shotPosition.current, alpha);
             controls.update();
+            if (!reduced) shake(camera, dt);
             return;
         }
         if (controls && walker.active && beat?.kind === 'explore' && overview && 'start' in overview) {
             // follow the player: move camera and orbit centre by the same step, so a manual orbit is kept
             const wanted = followTarget.current.copy(walker.position);
             wanted.add(overview.aim);
+            if (!interior && !reduced) {
+                const ahead = Math.min(1.3, walker.pace) * walker.metre * .85;
+                shotPosition.current.set(Math.sin(walker.heading) * ahead, 0, Math.cos(walker.heading) * ahead);
+                wanted.add(lead.current.lerp(shotPosition.current, 1 - Math.exp(-dt * 1.7)));
+            }
             // Show the actual building when a stop is only a vantage point.
             // Retain the player's chosen orbit for the walk back.
             if (landmark || returnBoom.current) {
@@ -378,6 +570,23 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 const eye = landmark?.position ?? shotPosition.current.copy(wanted).add(returnBoom.current);
                 const aim = landmark?.target ?? wanted;
                 const blend = reduced ? 1 : 1 - Math.exp(-dt * 7);
+                if (landmark?.glasses) {
+                    // the eye goes to the glass at once, and the hand is never quite still
+                    clockRef.current += dt;
+                    controls.target.copy(aim);
+                    if (!reduced) controls.target.add(shotTarget.current.set(Math.sin(clockRef.current * .7) * 1.6, Math.sin(clockRef.current * 1.1) * .5, 0));
+                    camera.position.copy(eye);
+                    camera.fov = landmark.glasses;
+                    camera.lookAt(controls.target);
+                    camera.updateProjectionMatrix();
+                    return;
+                }
+                if (camera.fov < 30) {
+                    camera.position.copy(eye);
+                    controls.target.copy(aim);
+                    camera.fov = overview.fov;
+                    camera.updateProjectionMatrix();
+                }
                 controls.target.lerp(aim, blend);
                 camera.position.lerp(eye, blend);
                 controls.update();
@@ -387,7 +596,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             // Set the shot after OrbitControls updates. The establishing radius can
             // exceed the manual zoom limit, particularly at Westminster.
             if (arrivalTime.current < 4) {
-                if (ready) arrivalTime.current += dt * (walker.goal ? 3 : 1);
+                if (ready && !cut.closed) arrivalTime.current += dt * (walker.goal ? 3 : 1);
                 const t = ease(THREE.MathUtils.clamp((arrivalTime.current - 1.45) / 2.55, 0, 1));
                 controls.target.lerpVectors(overview.look, wanted, t);
                 camera.position.copy(wanted).add(overview.boom).lerp(overview.start, 1 - t);
@@ -397,11 +606,65 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 return;
             }
             const open = activeHotspotId && beat.hotspots.find((item) => item.id === activeHotspotId);
+            // It swings round behind the walker's shoulder, unless the player holds the view or walks towards the lens.
+            handsOff.current = dragging.current ? 0 : handsOff.current + dt;
+            const plan = interior ? null : walker.plan, wide = walker.metre * .42;
+            const back = shotPosition.current.copy(camera.position).sub(controls.target);
+            // out from behind a wall: the lens goes round to the nearest side with a view
+            const out = dodge.current;
+            if (plan && !open && !reduced && handsOff.current > .9) {
+                out.wait -= dt;
+                if (out.wait < 0) {
+                    out.wait = .3;
+                    out.turn = 0;
+                    let best = clearLens(plan, controls.target, camera.position, wide);
+                    if (best < .72) for (const turn of [.35, -.35, .7, -.7, 1.1, -1.1, 1.5, -1.5]) {
+                        const free = clearLens(plan, controls.target, lookRef.current.copy(back).applyAxisAngle(UPWARD, turn).add(controls.target), wide) - Math.abs(turn) * .16;
+                        if (free > best + .1) { best = free; out.turn = turn; }
+                    }
+                }
+                if (out.turn) {
+                    const turn = out.turn * (1 - Math.exp(-dt * 1.8));
+                    out.turn -= turn;
+                    camera.position.copy(controls.target).add(back.applyAxisAngle(UPWARD, turn));
+                }
+            } else out.turn = 0;
+            if (!open && !interior && !reduced && !out.turn && walker.pace > .35 && handsOff.current > 1.3) {
+                let off = walker.heading + Math.PI - Math.atan2(back.x, back.z);
+                off = Math.atan2(Math.sin(off), Math.cos(off));
+                if (Math.abs(off) < 2.4) {
+                    back.applyAxisAngle(UPWARD, off * (1 - Math.exp(-dt * .75 * walker.pace)));
+                    lookRef.current.copy(controls.target).add(back);
+                    // not into a wall that it has just come round
+                    if (!plan || clearLens(plan, controls.target, lookRef.current, wide) > .7 || boom.current.free < .7) camera.position.copy(lookRef.current);
+                }
+            }
+            if (!reduced) {
+                // a longer lens at rest, a wider one at a run
+                const lens = overview.fov + Math.max(0, walker.pace - 1) * 9 + (1 - boom.current.free) * 14;
+                if (Math.abs(camera.fov - lens) > .05) {
+                    camera.fov = THREE.MathUtils.lerp(camera.fov, lens, 1 - Math.exp(-dt * 3));
+                    camera.updateProjectionMatrix();
+                }
+            }
             if (open) wanted.lerp(v(open.position).setY(open.position[1] + 4), 0.5);
             const step = wanted.sub(controls.target).multiplyScalar(1 - Math.exp(-dt * 6));
             controls.target.add(step);
             camera.position.add(step);
             controls.update();
+            // stay on this side of the walls: the lens comes closer, and goes back out when the way is free
+            if (!interior) {
+                const free = Math.max(.2, Math.min(walker.plan ? clearLens(walker.plan, controls.target, camera.position, wide) : 1, clearTraffic(walker.movers, controls.target, camera.position, wide * .6)));
+                boom.current.free += (free - boom.current.free) * (1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
+                if (boom.current.free < .995) {
+                    boom.current.full.copy(camera.position);
+                    boom.current.held = true;
+                    camera.position.lerpVectors(controls.target, boom.current.full, boom.current.free);
+                    // so close, look lower: the figure stays whole and clear of the buttons
+                    shotPosition.current.copy(controls.target).y -= (1 - boom.current.free) * walker.metre * .62;
+                    camera.lookAt(shotPosition.current);
+                }
+            }
             return;
         }
         const destination = transition.current;
@@ -414,6 +677,41 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         controls.update();
     });
 
+    // On a battlefield a click gives an order. Only a drag or the wheel takes the camera out of the director's hands.
+    const canvas = useThree((s) => s.gl.domElement);
+    useEffect(() => {
+        if (!field) return;
+        let travel = 0;
+        const take = () => {
+            const hud = useBattleHud.getState(), target = controlsRef.current?.target;
+            if (hud.manualView || hud.intro || hud.ground || !target) return;
+            const y = (field.elevation?.(target.x, target.z) ?? 0) + 2;
+            if (target.y < y && camera.position.y > y) target.lerp(camera.position, (y - target.y) / (camera.position.y - target.y));
+            useBattleHud.setState({ manualView: true });
+        };
+        const down = () => { travel = 0; };
+        const move = (event: PointerEvent) => {
+            const way = Math.hypot(event.movementX, event.movementY);
+            if (way) touched(way);
+            if (!pressed.current) return;
+            travel += way;
+            if (travel > 7) take();
+        };
+        const key = () => { if (!useBattleHud.getState().intro) touched(); };
+        canvas.addEventListener('pointerdown', down);
+        window.addEventListener('pointermove', move);
+        window.addEventListener('keydown', key);
+        canvas.addEventListener('wheel', take, { passive: true });
+        canvas.addEventListener('wheel', key, { passive: true });
+        return () => {
+            window.removeEventListener('keydown', key);
+            canvas.removeEventListener('wheel', key);
+            canvas.removeEventListener('pointerdown', down);
+            window.removeEventListener('pointermove', move);
+            canvas.removeEventListener('wheel', take);
+        };
+    }, [camera, canvas, field]);
+
     const interactive = !cinematic && phase !== 'loading' && phase !== 'ending';
     /** Outdoors the player may orbit all the way round; indoors the room's limits apply. */
     const freeWalk = walking && !interior;
@@ -421,9 +719,10 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     return (
         <OrbitControls
             ref={controlsRef}
-            enabled={interactive && !landmark && !aiming && !(field && briefing)}
+            enabled={interactive && !landmark && !aiming && !decided && !(field && briefing)}
             onStart={() => {
                 transition.current = null;
+                decision.current?.grab();
                 if (overview && 'start' in overview && arrivalTime.current < 4) {
                     arrivalTime.current = 4;
                     controlsRef.current?.target.copy(walker.position).add(overview.aim);
@@ -431,27 +730,21 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                     camera.fov = overview.fov;
                     camera.updateProjectionMatrix();
                 }
-                const target = controlsRef.current?.target;
-                if (field && target && !useBattleHud.getState().manualView) {
-                    const y = (field.elevation?.(target.x,target.z) ?? 0) + 2;
-                    if (target.y < y && camera.position.y > y) {
-                        target.lerp(camera.position,(y-target.y)/(camera.position.y-target.y));
-                    }
-                }
-                if (field) useBattleHud.setState({ manualView: true });
-                else choiceOrbit.current = true;
+                if (field) pressed.current = true;
+                else dragging.current = true;
             }}
+            onEnd={() => { pressed.current = dragging.current = false; }}
             touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN }}
             rotateSpeed={portrait ? 0.65 : 1}
-            enablePan={phase === 'battle'}
+            enablePan={phase === 'battle' && !afoot}
             enableDamping
             dampingFactor={0.08}
-            minDistance={freeWalk ? (landmark ? 3 : timur ? 10 : 16 * closeness(beat.environment)) : orbitLimit?.minDistance ?? (phase === 'battle' ? 13 : 8)}
-            maxDistance={freeWalk ? 70 : orbitLimit?.maxDistance ?? (phase === 'battle' ? 420 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0))}
+            minDistance={field && afoot ? 6 : freeWalk ? (landmark ? 3 : overview && 'metre' in overview ? overview.metre * 2.8 : 10) : orbitLimit?.minDistance ?? (phase === 'battle' ? 13 : 8)}
+            maxDistance={field && afoot ? 24 : freeWalk ? 70 : orbitLimit?.maxDistance ?? (phase === 'battle' ? 420 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0))}
             minAzimuthAngle={freeWalk ? -Infinity : orbitLimit?.minAzimuth ?? -Infinity}
             maxAzimuthAngle={freeWalk ? Infinity : orbitLimit?.maxAzimuth ?? Infinity}
-            maxPolarAngle={orbitLimit?.maxPolar ?? Math.PI * (phase === 'battle' ? 0.47 : walking && beat.environment === 'london-1940' ? .56 : 0.48)}
-            minPolarAngle={orbitLimit?.minPolar ?? 0.15}
+            maxPolarAngle={field && afoot ? 1.62 : orbitLimit?.maxPolar ?? Math.PI * (phase === 'battle' ? 0.47 : walking && beat.environment === 'london-1940' ? .56 : 0.48)}
+            minPolarAngle={field && afoot ? .7 : orbitLimit?.minPolar ?? 0.15}
         />
     );
 }

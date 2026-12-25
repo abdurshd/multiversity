@@ -1,3 +1,4 @@
+import { StudyDay } from './europe/StudyDay';
 import { Chairs, Table, type Place } from './Furniture';
 import { Model } from './Model';
 import { buildBankerLamp, buildDoors } from './joinery';
@@ -14,19 +15,26 @@ import { LooseNotes } from './Dispatches';
    Bendlerblock 1944). No Nazi symbols appear anywhere, by design. */
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, BufferAttribute, BufferGeometry, DoubleSide, LatheGeometry, Object3D, Vector2, type InstancedMesh } from 'three';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, CapsuleGeometry, ConeGeometry, DoubleSide, LatheGeometry, Object3D, SphereGeometry, TorusGeometry, Vector2, type InstancedMesh, type PointLight } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
 import { Fire } from './parts';
 import { Building } from './Building';
+import { Houses } from './Houses';
+import { mason } from './mason';
+import type { House } from './houseKit';
 import { buildLoggia, buildReichstag, buildResidenz, buildTheatiner, CUPOLA, CUPOLA_FOOT, REICHSTAG_METRE, SANDSTONE } from './europe/palaces';
 import { Facade } from './greatwar';
 import { Batch, Grove, Surface, type Placement } from './greatwar/scenery';
 import { DispatchTable, PeriodFigure } from './greatwar/people';
-import { Motorcar } from './greatwar/sarajevo';
+import { buildSaloon } from './coldwar/machines';
+import { Truck } from './coldwar/props';
+import { buildBendler } from './europe/bendler';
+import { BendlerCourt } from './europe/BendlerCourt';
 import { groundNoise, pavingTexture } from './textures';
-import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage, windowGrid } from './modern/kit';
+import { BriefingHut } from './weimar/BriefingHut';
+import { b, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage } from './modern/kit';
 
 const civilians = ['#3d3a36', '#58504a', '#6b5d4c', '#2f3338', '#7a6f5f', '#4a4e44'];
 const policeGreen = '#3f5b4d';
@@ -75,6 +83,30 @@ function PoliceCordon({ z = -32, width = 30, scale = 2.4 }: { z?: number; width?
     );
 }
 
+/** Hitler's followers came in coats, caps and old steel helmets. */
+const MARCHERS = ['cap-man', 'coat-man', 'stahlhelm', 'cap-worker', 'coat-man'];
+
+/** The three-arched Siegestor that closes Ludwigstrasse in the north. */
+const buildSiegestor = () => {
+    const m = mason(23), wall = '#d5c9ae', trim = '#e6dcc6', W = 24, D = 8, f = D / 2;
+    for (const x of [-10.4, -4.6, 4.6, 10.4]) m.wall([x * x > 50 ? 3.2 : 2.6, 11, D], [x, 5.5, 0], wall);
+    m.wall([W, 2.6, D], [0, 12, 0], wall); m.wall([W - 1, 3.6, D - .8], [0, 15.2, 0], wall);
+    m.cornice(W, D, 13.6, [0, 0], trim); m.cornice(W - 1, D - .8, 17.3, [0, 0], trim);
+    for (const [x, r] of [[0, 3.3], [-7.4, 1.6], [7.4, 1.6]]) for (const z of [f, -f]) m.add(new TorusGeometry(r, .3, 6, 24, Math.PI), trim, [x, r > 3 ? 7.4 : 6, z]);
+    for (const x of [-7.4, 7.4]) m.wall([3.2, 3.3, D - .2], [x, 9.4, 0], wall);
+    for (const x of [-11.2, -5.2, 5.2, 11.2]) for (const z of [f + .7, -f - .7]) { m.column([x, .9, z], 11, .5, trim, 'ionic'); m.box([1.5, .9, 1.5], [x, .45, z], trim); m.box([.7, 2.4, .6], [x, 14.8, z * .94], '#cfc3a8'); }
+    // Bavaria in her chariot drawn by four lions
+    m.box([5.4, .8, 4.4], [0, 17.7, 0], trim);
+    for (const x of [-2, -.7, .7, 2]) { m.add(new CapsuleGeometry(.4, 1.4, 5, 12), '#3f5148', [x, 19, f - 2.2], [Math.PI / 2, 0, 0]); m.add(new SphereGeometry(.5, 12, 9), '#3f5148', [x, 19.6, f - 1]); for (const z of [-2.9, -1.6]) m.box([.2, 1, .2], [x, 18.4, f + z], '#3f5148'); }
+    m.add(new ConeGeometry(.9, 2.6, 12), '#3f5148', [0, 19.4, -.8]); m.add(new SphereGeometry(.42, 12, 9), '#3f5148', [0, 21, -.8]); m.box([.09, 3.6, .09], [.9, 20, -.6], '#3f5148');
+    return m.done(2.1);
+};
+
+/** Both sides of the street the column comes down, north of the square. */
+const LUDWIGSTRASSE: House[] = [-1, 1].flatMap(side => [0, 1, 2, 3].map((i): House => ({
+    at: [side * 41, 0, 63 + i * 24.2], turn: -side * Math.PI / 2, wide: 11.5, deep: 9, floors: 2 + (i + (side > 0 ? 1 : 0)) % 2, wall: ['#d8c7a4', '#cbb48e', '#dfd2b6', '#c9bfa8'][(i + (side > 0 ? 2 : 0)) % 4], trim: '#ece3cf', roof: '#7d4b3c', pitched: true, seed: 40 + i * 3 + side,
+})));
+
 export function Munich1923() {
     const { id, ending } = useStage();
     const police = ['intro', 'explore-munich', 'putsch-approach', 'putsch-choice', 'early-arrest', 'putsch-fails'].includes(id);
@@ -98,6 +130,8 @@ export function Munich1923() {
             {[-6, 20].map((z, i) => (
                 <Facade key={z} position={[54, 0, z + 6]} rotation={-Math.PI / 2} width={24} height={20 + (i % 2) * 4} depth={14} color={['#d9c8a8', '#cdbb98', '#e0d2b4'][i]} roof="#8b5240" cols={6} tiled />
             ))}
+            <Houses list={LUDWIGSTRASSE} metre={2.1} />
+            <Building build={buildSiegestor} at={[0, 0, 178]} turn={Math.PI} courses={SANDSTONE} />
             <Lamps points={lamps} height={8} />
             {!battle && !column && <Crowd spots={[{at:[-11,.1,12],count:4,spread:3,facing:0},{at:[14,.1,-6],count:3,spread:3,facing:0}]}
                 palette={civilians} seed={132} stroll={16} scale={4.5}/>}
@@ -112,18 +146,18 @@ export function Munich1923() {
             {police && <PoliceCordon />}
             {police && <group>
                 <PeriodFigure at={[-3, 0, -36]} wardrobe="soldier" coat="#2f463b" facing={0} scale={2.5} />
-                <Motorcar at={[-26, 0, -30]} angle={0.4} scale={1.9} />
+                <Model build={cityCar} position={[-26, .05, -29]} rotation={[0, .5, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
             </group>}
             {column && <Crowd spots={[
                 { at: [-5, 0, victory ? -20 : 36], count: 30, spread: 9, facing: Math.PI },
                 { at: [5, 0, victory ? -10 : 46], count: 30, spread: 9, facing: Math.PI },
                 { at: [0, 0, victory ? 4 : 58], count: 30, spread: 12, facing: Math.PI },
-            ]} palette={['#5f5a47', '#6d6650', '#4f4c3f', '#3a3832']} seed={41} march={victory ? 2.2 : 0.9} />}
+            ]} palette={['#5f5a47', '#6d6650', '#4f4c3f', '#3a3832']} kinds={MARCHERS} seed={41} march={victory ? 2.2 : 0.9} />}
             {victory && <>
                 <Flag position={[-10, 0, -8]} kind="bavaria" height={9} size={1.3} />
-                <Motorcar at={[8, 0, -30]} angle={Math.PI} scale={1.9} />
+                <Model build={cityCar} position={[12, .05, -28]} rotation={[0, 2.7, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
             </>}
-            <hemisphereLight args={['#dfe3e6', '#6a6258', 0.45]} />
+            <hemisphereLight args={['#dfe3e6', '#6a6258', 0.24]} />
         </group>
     );
 }
@@ -165,7 +199,7 @@ function Courtroom() {
                 <PeriodFigure key={i} at={[x, 0.2, z]} coat={civilians[i % civilians.length]} pose="seated" facing={Math.PI} scale={3} />
             ))}
             <DispatchTable at={[8, 0.2, -3]} width={8} papers={6} />
-            <TextPlate text="VOLKSGERICHT MÜNCHEN I" at={[0, 13, -14.9]} width={7.4} height={1.4} color="#e9dcc0" />
+            <TextPlate text="VOLKSGERICHT MÜNCHEN I" at={[0, 22.4, -15.6]} width={15} height={1.8} color="#4a3224" />
             <directionalLight position={[0, 24, -10]} intensity={0.9} color="#fff3dc" />
             <hemisphereLight args={['#f4e7cf', '#4b3a2c', 0.65]} />
         </group>
@@ -192,15 +226,11 @@ const STUDY: Place[] = [{ at: [0, 0.2, -9.2] }, { at: [-13, 0.2, 3.5], turn: 1.9
 
 function PresidentStudy() {
     const look = useMemo(studyLook, []);
-    const desk = useMemo(() => [
-        b(-2, 3.72, -3.4, 2.4, 0.08, 1.7, '#ece2cc', [0, 0.2, 0]),
-        b(1.4, 3.72, -3, 2.1, 0.08, 1.5, '#e4d7b8', [0, -0.1, 0]),
-        b(4.8, 3.95, -5.4, 0.4, 0.6, 0.4, '#2b2a28'),
-    ], []);
     return (
         <group>
             <Room width={46} depth={30} height={24} look={look} back={[STUDY_WINDOW]} />
-            <Wood trees={PARK} shadow />
+            <StudyDay />
+            <Chandelier at={[0, 24, 3]} scale={5} />
             <Sash at={[0, STUDY_WINDOW.y, -15]} w={STUDY_WINDOW.w} h={STUDY_WINDOW.h} cols={4} rows={6} frame="#e6dcc4" />
             <Drapes at={[0, 3.4, -14.7]} w={STUDY_WINDOW.w} h={16.2} cloth="#74302a" />
             <Bookcase at={[-21.9, .2, -5.6]} turn={Math.PI / 2} w={14} h={15.5} seed={2} />
@@ -209,7 +239,6 @@ function PresidentStudy() {
             <Model build={oakDoors} position={[-23, .2, 9]} rotation={[0, Math.PI / 2, 0]} scale={4.6} roughness={.45} metalness={.05} grain="none" />
             <Painting at={[-11.4, 13, -14.7]} size={[6, 6.6]} seed={6} />
             <Painting at={[11.4, 13, -14.7]} size={[6, 6.6]} seed={11} />
-            <Batch items={desk} shadow />
             <Table at={[0, 0.2, -4]} long={13} deep={6.2} high={3.48} legs="drawers" wood="#4f3424" inset="#33473a" scale={4.5} />
             <Chairs style="leather" cloth="#5a2a24" frame="#3a2418" scale={4.4} places={STUDY} />
             <Model build={buildBankerLamp} position={[4.6, 3.7, -4.6]} rotation={[0, Math.PI, 0]} scale={5} roughness={0.35} metalness={0.2} grain="none" />
@@ -223,61 +252,13 @@ function PresidentStudy() {
     );
 }
 
-const HUT_LEFT: Opening[] = [-10, -2, 6].map(at => ({ at, y: 4.6, w: 4.8, h: 6 }));
-const HUT_BACK: Opening[] = [-12, 12].map(at => ({ at, y: 4.6, w: 5.4, h: 6 }));
-const hutLook = (): RoomLook => ({ wall: '#f4ecdc', ceiling: '#c9bda4', trim: '#7b6146', floor: planks('#8a6d4e', 8, 9), polish: .62, boards: planks('#b9a486', 12, 9.6), cornice: false, beams: '#8d7253' });
-const hutChairs: Place[] = [{ at: [-17, .2, -13], turn: .2 }, { at: [17.4, .2, -12.4], turn: -.5 }, { at: [19.6, .2, 2], turn: -1.6 }, { at: [19.6, .2, 6], turn: -1.5 }];
-
-function BriefingHut({ blast }: { blast: 'none' | 'shielded' | 'full' }) {
-    const look = useMemo(hutLook, []);
-    const table = useMemo(() => {
-        const items: Placement[] = [
-            b(-6.5, 1.75, -2, 0.7, 3.5, 5.6, '#5b3d25'),
-            b(6.5, 1.75, -2, 0.7, 3.5, 5.6, '#5b3d25'),
-            b(-4, 4.04, -2.4, 9, 0.06, 5.6, '#cdbf8e', [0, 0.04, 0]),
-            b(5, 4.06, -1.8, 8, 0.06, 5, '#b8c298', [0, -0.06, 0]),
-            b(0, 4.1, -1, 1.2, 0.05, 0.8, '#ece2cc'),
-        ];
-        if (blast !== 'full') items.push(b(blast === 'shielded' ? 9.6 : 3.2, 0.95, blast === 'shielded' ? -1 : 1, 2.4, 1.6, 0.8, '#4a2f1f'));
-        if (blast !== 'none') items.push(b(2, 0.6, 4, 6, 0.4, 1.5, '#6e4b2e', [0.2, 0.6, 0.3]), b(-8, 0.4, 6, 4, 0.3, 1.2, '#6e4b2e', [0, -0.8, 0.2]));
-        return items;
-    }, [blast]);
-    const officers: [number, number, number][] = [[-9, -7, 0], [-4, -7, 0], [0, -7.2, 0], [4, -7, 0], [9, -7, 0], [-12, -2, 1.3], [12, -2, -1.3], [-7, 3, Math.PI], [-1, 3.4, Math.PI]];
-    return (
-        <group>
-            <Room width={44} depth={32} height={15.4} look={look} back={HUT_BACK} left={HUT_LEFT} />
-            {HUT_BACK.map(({ at, y, w, h }) => <Sash key={at} at={[at, y, -16]} w={w} h={h} cols={2} rows={3} frame="#7a6248" open />)}
-            {HUT_LEFT.map(({ at, y, w, h }) => <Sash key={at} at={[-22, y, at]} turn={Math.PI / 2} w={w} h={h} cols={2} rows={3} frame="#7a6248" open />)}
-            <Chairs style="plain" cloth="#5b4a36" frame="#7a5a3c" scale={3.2} places={hutChairs} />
-            <Model build={hutDoors} position={[22, .2, 12]} rotation={[0, -Math.PI / 2, 0]} scale={3.3} roughness={.7} metalness={.03} grain="none" />
-            <Batch items={table} shadow />
-            <Table at={[0, 0, -2]} long={26} deep={7.4} high={3.96} wood="#6e4b2e" scale={4.6} />
-            {officers.map(([x, z, f], i) => (
-                <PeriodFigure key={i} at={[x, 0.2, z]} wardrobe="soldier" coat={i === 2 ? '#56594b' : '#62664f'} facing={f} scale={3}
-                    pose={blast === 'none' ? (i === 2 ? 'lean' : 'stand') : i % 3 === 0 ? 'recoil' : 'stand'} />
-            ))}
-            <Grove positions={[[-34, 0, -14], [-40, 0, 0], [-36, 0, 14], [-12, 0, -34], [10, 0, -36], [26, 0, -32], [-28, 0, -30]]} style="forest" seed={17} />
-            {blast !== 'none' && <>
-                <SmokeColumn at={[1, 2, -2]} height={22} color="#5b5550" spread={1.6} />
-                <Fire position={[2, 0.4, 1]} scale={1.6} />
-            </>}
-            <directionalLight position={[-30, 26, 10]} intensity={1.3} color="#fff4d8" />
-            <hemisphereLight args={['#f2ecd6', '#4f4232', 0.6]} />
-        </group>
-    );
-}
-
 export function WeimarRoom({ room }: { room: 'court' | 'study' | 'hut' }) {
-    const { id, line } = useStage();
     if (room === 'court') return <Courtroom />;
     if (room === 'study') return <PresidentStudy />;
-    const blast = id === 'bomb-fails' ? (line > 0 ? 'shielded' : 'none') : id === 'bomb-kills' ? 'full' : 'none';
-    return <BriefingHut blast={blast} />;
+    return <BriefingHut />;
 }
 
 // ─── Berlin: the Reichstag (1933) and the Bendlerblock (1944) ─────────────
-
-const hutDoors = () => buildDoors('#8a6c4a', '#55524c');
 
 /** `imperial` flies the black-white-red flag the regime brought back in March 1933. */
 function Reichstag({ burning, imperial = false }: { burning: boolean; imperial?: boolean }) {
@@ -306,10 +287,24 @@ function Reichstag({ burning, imperial = false }: { burning: boolean; imperial?:
                 <Fire position={[31.4, 13, -66]} scale={2.3} />
                 <Fire position={[-41, 13, -57.8]} scale={2.4} />
                 <SmokeColumn at={[0, 54, -90]} height={90} color="#2a2422" spread={3.4} count={20} />
-                <pointLight position={[0, 46, -82]} intensity={260} distance={110} color="#ff7a2a" />
+                {/* the fire lights its own smoke and facade, and throws a fading glow over the lawn */}
+                <Blaze />
             </>}
         </group>
     );
+}
+
+function Blaze() {
+    const near = useRef<PointLight>(null), far = useRef<PointLight>(null);
+    useFrame(({ clock }) => {
+        const t = clock.elapsedTime, flare = 1 + Math.sin(t * 7.3) * .07 + Math.sin(t * 11.9 + 1) * .06 + Math.sin(t * 2.1) * .08;
+        if (near.current) near.current.intensity = 1500 * flare;
+        if (far.current) far.current.intensity = 3900 * (2 - flare);
+    });
+    return <>
+        <pointLight ref={near} position={[0, 50, -74]} intensity={1500} distance={95} color="#ff7a2a" />
+        <pointLight ref={far} position={[4, 34, -34]} intensity={3900} distance={135} color="#ff8f45" />
+    </>;
 }
 
 /** Hipped roof over a wing, its ridge along the longer side. */
@@ -324,52 +319,18 @@ function wingRoof(x: number, z: number, wide: number, deep: number, base: number
     return shape;
 }
 
+const saloonCar = () => buildSaloon('#4a1f22'), staffCar = () => buildSaloon('#3c4038'), cityCar = () => buildSaloon('#2c3a34', true);
 const buildBendlerRoofs = () => mergeGeometries([
     wingRoof(0, -80, 100, 22, 27.8, 7.5), wingRoof(-40, -49, 20, 48, 27.8, 6.5), wingRoof(40, -49, 20, 48, 27.8, 6.5),
 ]);
 
+/** The rest of the street and the blocks behind it: tenements in grey and ochre, four and five storeys, with gaps where bombs fell. */
+const TIERGARTEN: House[] = [
+    ...[-1, 1].flatMap(side => [0, 1, 2, 4, 5, 6].map((i): House => ({ at: [side * (63 + i * 19.6), 0, -30 - (i % 3) * 1.4], wide: 14.2, deep: 11, floors: 3 + (i + (side > 0 ? 1 : 0)) % 2, wall: ['#a89c86', '#978f82', '#b3a48a', '#8f8a80'][(i + (side > 0 ? 2 : 0)) % 4], trim: '#c4baa4', roof: '#54504d', balconies: i % 2 === 0, seed: i * 3 + side }))),
+    ...[-4, -3, -2, -1, 0, 2, 3, 4].map((i): House => ({ at: [i * 26, 0, -128 - Math.abs(i % 3) * 5], wide: 18.6, deep: 12, floors: 4, wall: ['#9c9280', '#a69a86', '#8d877c'][Math.abs(i) % 3], trim: '#bdb39e', roof: '#4e4a48', seed: 40 + i })),
+];
+
 function Bendlerblock() {
-    const stone = '#aaa495', wing = '#a39d8e', trim = '#c2bbaa', glass = '#2f393d';
-    const body = useMemo(() => {
-        const row = { rows: 4, y0: 6.4, rowGap: 5.6, h: 3.4, glass, frame: trim };
-        const courses = [2.9, 9.6, 15.2, 20.8];
-        return [
-            b(0, 13, -80, 96, 26, 18, stone),
-            b(-40, 13, -50, 16, 26, 44, wing),
-            b(40, 13, -50, 16, 26, 44, wing),
-            // plinth, string courses and cornice run round the whole court
-            ...courses.flatMap((y, i) => {
-                const out = i ? 0.35 : 0.8, tall = i ? 0.42 : 0.7;
-                return [
-                    b(0, y, -71 + out / 2, 64, tall, out, trim),
-                    ...[-1, 1].flatMap((side) => [
-                        b(side * (32 - out / 2), y, -49.5, out, tall, 43, trim),
-                        b(side * 40, y, -28 + out / 2, 16 + out * 2, tall, out, trim),
-                    ]),
-                ];
-            }),
-            b(0, 26.9, -80, 99.6, 1.8, 21.6, trim), b(-40, 26.9, -49, 19.6, 1.8, 47.6, trim), b(40, 26.9, -49, 19.6, 1.8, 47.6, trim),
-            // corner stones, alternately long and short
-            ...[-48, -32, 32, 48].flatMap((x) => Array.from({ length: 18 }, (_, i) => b(x, 1.2 + i * 1.42, -28, i % 2 ? 1.5 : 2.3, 1.3, i % 2 ? 2.3 : 1.5, i % 3 ? '#b3ad9d' : '#a8a292'))),
-            ...windowGrid({ ...row, axis: 'z', plane: -71, facing: 1, from: -27, to: -9, cols: 4, w: 2.4 }),
-            ...windowGrid({ ...row, axis: 'z', plane: -71, facing: 1, from: 9, to: 27, cols: 4, w: 2.4 }),
-            ...windowGrid({ ...row, axis: 'z', plane: -71, facing: 1, from: -4.2, to: 4.2, cols: 3, rows: 2, y0: 17.6, w: 2.2 }),
-            ...windowGrid({ ...row, axis: 'x', plane: -32, facing: 1, from: -66, to: -32, cols: 7, w: 2.4 }),
-            ...windowGrid({ ...row, axis: 'x', plane: 32, facing: -1, from: -66, to: -32, cols: 7, w: 2.4 }),
-            ...[-40, 40].flatMap((x) => windowGrid({ ...row, axis: 'z' as const, plane: -28, facing: 1, from: x - 4.7, to: x + 4.7, cols: 3, w: 2.2 })),
-            // the portal: steps, pilasters, balcony and tall doors
-            b(0, 7.4, -70.4, 13, 14.8, 1.8, '#b5ae9d'), b(0, 6, -69.4, 6.2, 11.4, 0.5, '#241f1b'),
-            b(-1.5, 5.6, -69.1, 2.8, 10.4, 0.3, '#4a3a2b'), b(1.5, 5.6, -69.1, 2.8, 10.4, 0.3, '#4a3a2b'),
-            ...[-5.2, -3.9, 3.9, 5.2].map((x) => b(x, 6.6, -69.2, 0.9, 13.2, 0.9, trim)),
-            b(0, 14.1, -68.6, 14.4, 1.1, 4.2, trim), b(0, 15.9, -66.8, 14, 0.35, 0.4, trim),
-            ...Array.from({ length: 15 }, (_, i) => b(-6.65 + i * 0.95, 15.1, -66.8, 0.3, 1.5, 0.3, '#b0a998')),
-            ...Array.from({ length: 4 }, (_, i) => b(0, 0.25 + i * 0.32, -65.4 - i * 0.9, 13 - i * 0.8, 0.5 + i * 0.02, 5 - i * 0.6, '#9d978a')),
-            // dormers and chimneys
-            ...[-26, -13, 0, 13, 26].flatMap((x) => [b(x, 30, -72.6, 3, 3.2, 3.6, '#8f897c'), b(x, 30.1, -70.75, 1.8, 2, 0.12, glass), b(x, 31.8, -72.4, 3.6, 0.4, 4.4, '#4d4a4a')]),
-            ...[-34, -7, 7, 34].map((x) => b(x, 35, -81, 1.8, 5.5, 1.4, '#7c4f40')),
-            ...[-40, 40].map((x) => b(x, 34, -52, 1.6, 5, 1.4, '#7c4f40')),
-        ];
-    }, []);
     // bricks shaken loose by the bombing, swept into heaps against the walls
     const rubble = useMemo(() => [[-26, 24, 6], [31, 32, 7], [45, -22, 5], [-29, -30, 4]].flatMap(([x, z, wide], heap) => Array.from({ length: 70 }, (_, i) => {
         const roll = (n: number) => { const v = Math.sin(heap * 91.7 + i * 12.9 + n * 78.2) * 43758.5; return v - Math.floor(v); };
@@ -378,15 +339,18 @@ function Bendlerblock() {
     })), []);
     return (
         <group>
-            <Batch items={body} shadow />
+            <Building build={buildBendler} courses={SANDSTONE} lit={.12} />
             <Batch items={rubble} shadow />
             <Model build={buildBendlerRoofs} roughness={0.9} metalness={0} grain="none" both paint="#5a4f4c" />
             <Surface at={[0, 0.05, -45]} size={[64, 44]} kind="setts" tile={6} />
             <Grove positions={[[-19, 0, -56], [19, 0, -56], [-19, 0, -38], [19, 0, -38]]} seed={44} />
-            <Motorcar at={[-24, 0.1, -20]} angle={0.5} scale={1.5} />
-            <Motorcar at={[23, 0.1, -44]} angle={-1.6} scale={1.5} />
-            <SmokeColumn at={[-70, 0, -110]} height={60} color="#4b4746" spread={2.2} />
-            <SmokeColumn at={[90, 0, -40]} height={50} color="#59534e" spread={2} />
+            <Model build={staffCar} position={[-24, .05, -22]} rotation={[0, .5, 0]} scale={2.3} roughness={.35} metalness={.25} grain="none" />
+            <Model build={staffCar} position={[24, .05, -46]} rotation={[0, -1.5, 0]} scale={2.3} roughness={.35} metalness={.25} grain="none" />
+            <Truck at={[24, .05, -31]} heading={-.25} color="#5b5f52" canvas="#6d6c58" />
+            <Truck at={[-25, .05, -52]} heading={.1} color="#5b5f52" canvas="#6d6c58" />
+            <Houses list={TIERGARTEN} metre={1.35} lit={.05} day={1} />
+            <SmokeColumn at={[-70, 0, -160]} height={60} color="#4b4746" spread={2.2} />
+            <SmokeColumn at={[122, 0, -70]} height={50} color="#59534e" spread={2} />
         </group>
     );
 }
@@ -417,7 +381,7 @@ function Torches() {
             <InstancedBoxes items={poles} />
             <instancedMesh ref={flames} args={[tongue, undefined, spots.length]} frustumCulled={false}><meshBasicMaterial color={[3.2, 0.95, 0.16]} transparent opacity={0.62} depthWrite={false} blending={AdditiveBlending} /></instancedMesh>
             <instancedMesh ref={cores} args={[tongue, undefined, spots.length]} frustumCulled={false}><meshBasicMaterial color={[4, 2.5, 0.9]} transparent opacity={0.9} depthWrite={false} blending={AdditiveBlending} /></instancedMesh>
-            {[-22, 0, 22].map((x) => <pointLight key={x} position={[x, 9, 14]} intensity={90} distance={46} color="#ff9a3c" />)}
+            {[-22, 2, 26].map((x) => <pointLight key={x} position={[x, 10, 13]} intensity={620} distance={62} color="#ff9a44" />)}
         </group>
     );
 }
@@ -437,14 +401,17 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
             <group>
                 <mesh receiveShadow position={[0, 0.03, -10]} rotation={[-Math.PI / 2, 0, 0]}>
                     <planeGeometry args={[150, 150]} />
-                    <meshStandardMaterial map={pavingTexture([12, 12])} color="#8d867a" roughness={0.95} />
+                    <meshStandardMaterial map={pavingTexture([30, 30])} color="#b3b1a8" roughness={0.95} />
                 </mesh>
+                <Surface at={[0, 0.045, 6]} size={[150, 22]} kind="setts" tile={6} />
+                <Surface at={[0, 0.05, 40]} size={[20, 48]} kind="setts" tile={6} />
                 <Bendlerblock />
                 <Lamps points={lamps} height={8} />
+                {id === 'bendler-battle' && <BendlerCourt />}
                 {id !== 'bendler-battle' && id !== 'war-years' && <Crowd spots={[{ at: [-12, 0, -40], count: 14, spread: 10, facing: 0 }, { at: [14, 0, -36], count: 14, spread: 10, facing: 0 }]}
-                    palette={victory ? ['#666b55', '#5d6150', '#707560'] : ['#34383b', '#2d3133', '#3f4346']} seed={63} />}
+                    palette={victory ? ['#666b55', '#5d6150', '#707560'] : ['#34383b', '#2d3133', '#3f4346']} seed={63} troops />}
                 {victory && <Flag position={[0, 26, -72]} kind="weimar" height={9} size={1.5} />}
-                <hemisphereLight args={['#d7dade', '#5a5650', 0.45]} />
+                <hemisphereLight args={['#d7dade', '#5a5650', 0.22]} />
             </group>
         );
     }
@@ -458,21 +425,21 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
             <Surface at={[0, 0.06, -46]} size={[110, 12]} kind="gravel" tile={6} />
             <Reichstag burning={burning} imperial={(marching && !torchlight) || troops} />
             <Grove positions={[[-58, 0, -40], [-62, 0, -18], [-58, 0, 6], [-62, 0, 30], [58, 0, -40], [62, 0, -18], [58, 0, 6], [62, 0, 30], [-74, 0, -70], [76, 0, -72]]} seed={31} />
-            <Lamps points={lamps} height={8} lit={variant === 'fire'} />
+            <Lamps points={lamps} height={8} lit={variant === 'fire'} pools={variant === 'fire' ? .11 : undefined} />
             {burning && <>
                 <Crowd spots={[{ at: [-18, 0, -20], count: 26, spread: 14, facing: Math.PI }, { at: [20, 0, -16], count: 26, spread: 14, facing: Math.PI }]} palette={civilians} seed={77} />
-                <Motorcar at={[-8, 0, -40]} angle={0.2} scale={2} taxi />
-                <Motorcar at={[10, 0, -42]} angle={-0.3} scale={2} taxi />
+                <Model build={cityCar} position={[-9, .05, -40]} rotation={[0, .2, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
+                <Model build={saloonCar} position={[10, .05, -42]} rotation={[0, -.3, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
             </>}
             {peaceful && <>
                 <Crowd spots={[{ at: [-20, 0, -6], count: 16, spread: 14, facing: 0.4 }, { at: [18, 0, 4], count: 16, spread: 14, facing: -0.5 }, { at: [0, 0, 20], count: 10, spread: 10, facing: Math.PI }]} palette={civilians} seed={88} />
-                <Motorcar at={[-20, 0, -44]} angle={Math.PI / 2} scale={2} moving />
+                <Model build={saloonCar} position={[-22, .05, -44]} rotation={[0, Math.PI / 2, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />
                 {id !== 'golden-years' && id !== 'quiet-years' && <Flag position={[0, 0.1, -30]} kind="weimar" height={14} size={1.8} />}
             </>}
             {troops && <Crowd spots={[{ at: [-10, 0, -34], count: 24, spread: 10, facing: 0 }, { at: [10, 0, -34], count: 24, spread: 10, facing: 0 }]} palette={['#5d6150', '#62664f']} seed={91} />}
             {marching && <Crowd spots={[{ at: [-6, 0, 10], count: 34, spread: 6, facing: Math.PI / 2 }, { at: [6, 0, 18], count: 34, spread: 6, facing: Math.PI / 2 }]} palette={brownShirts} seed={95} march={2.4} />}
             {torchlight && <Torches />}
-            <hemisphereLight args={variant === 'fire' ? ['#6a5a6e', '#2a1d18', 0.35] : ['#e4e7e6', '#5b5a4c', 0.45]} />
+            <hemisphereLight args={variant === 'fire' ? ['#6f80ad', '#23222a', 0.42] : ['#e4e7e6', '#5b5a4c', 0.2]} />
         </group>
     );
 }

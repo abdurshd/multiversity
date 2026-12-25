@@ -4,12 +4,12 @@ import { useFrame } from '@react-three/fiber';
 import * as T from 'three';
 import { People, type Track } from '../TimurCrowds';
 import { mulberry32 } from '../parts';
-import { softSprite } from '../textures';
+import { SmokeColumn } from '../Flames';
 import type { Vec3 } from '../../types';
 export { SetPieces, TimurSet as SetMesh } from '../TimurSet';
 
 type Dress =
-    'colonial' | 'worker' | 'imperial' | 'victorian' | 'coat' | 'hanbok' | 'crew' | 'medic' | 'modern' | 'future';
+    'colonial' | 'worker' | 'imperial' | 'victorian' | 'coat' | 'hanbok' | 'crew' | 'medic' | 'modern' | 'winter' | 'future';
 /** Dyes that wool and linen really took: greys, browns, and only now and then a colour. */
 const WOOL = ['#8a6257', '#56646f', '#8d7f6c', '#61746b', '#66595f', '#a58c60', '#777b7c', '#76634f', '#4d5c68'];
 /** No list of people means whoever walked the streets of that year. */
@@ -19,11 +19,12 @@ const DRESS: Record<Dress, { kinds?: string[]; colors: string[] }> = {
     imperial: { kinds: ['victorian-man', 'victorian-man-2', 'coat-man'], colors: ['#33505f', '#4d6156', '#6a6158'] },
     victorian: { kinds: townsfolk.victorian, colors: WOOL },
     coat: { colors: WOOL },
-    hanbok: { kinds: ['hanbok-woman', 'coat-man', 'hanbok-man', 'hanbok-woman', 'coat-man', 'hanbok-man'], colors: ['#e3cfad', '#6b7a68', '#f3e5cd', '#c9808a', '#4c6176', '#d8cfb4'] },
+    hanbok: { kinds: ['hanbok-woman', 'korea-man', 'hanbok-man', 'hanbok-woman', 'hanbok-man', 'hanbok-man'], colors: ['#e3cfad', '#6b7a68', '#f3e5cd', '#c9808a', '#4c6176', '#d8cfb4'] },
     crew: { kinds: ['m1', 'sailor', 'm1', 'sailor', 'm1', 'm1'], colors: ['#68775f', '#6f7f7f', '#8a7a62', '#5b6a5d', '#64809b', '#6b706b'] },
-    medic: { kinds: ['doctor-woman', 'nurse', 'medic', 'doctor', 'nurse', 'doctor-woman'], colors: ['#ebefef', '#6eaca7', '#689fad'] },
+    medic: { kinds: ['wuhan-doctor-woman', 'wuhan-nurse', 'wuhan-doctor', 'wuhan-nurse'], colors: ['#ebefef', '#6eaca7', '#689fad'] },
     modern: { kinds: townsfolk.modern, colors: WOOL },
-    future: { kinds: ['future-man', 'future-woman', 'modern-man-3', 'future-woman', 'future-man', 'modern-woman-2'], colors: ['#3a8f97', '#d99a62', '#3f6d8a'] },
+    winter: { kinds: ['winter-man', 'winter-woman', 'winter-man-2'], colors: WOOL },
+    future: { kinds: townsfolk.lagos, colors: ['#3a8f97', '#d99a62', '#3f6d8a'] },
 };
 type Lane = [x: number, z: number, yaw: number, length: number, count: number, speed?: number];
 // A lane is a procession or a row of bystanders. Height is in the host set's units.
@@ -122,36 +123,9 @@ export function Inscription({
     );
 }
 
-export function Drift({
-    at,
-    width,
-    color = '#e6d9c9',
-    strength = 0.23,
-}: {
-    at: Vec3;
-    width: number;
-    color?: string;
-    strength?: number;
-}) {
-    const g = useRef<T.Group>(null),
-        still = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches, []);
-    useFrame(({ clock }) =>
-        g.current?.children.forEach((s, i) => {
-            const t = ((still ? 0 : clock.elapsedTime * 0.098) + i / 11) % 1;
-            s.position.set(t * t * 2.7 + 0.17 * Math.sin(i * 2), 3.7 * t, 0);
-            s.scale.setScalar(0.52 + t * 2.35);
-            (s as T.Sprite).material.opacity = strength * (1 - t);
-        }),
-    );
-    return (
-        <group ref={g} position={at} scale={width}>
-            {Array.from({ length: 11 }, (_, i) => (
-                <sprite key={i}>
-                    <spriteMaterial map={softSprite()} color={color} transparent depthWrite={false} />
-                </sprite>
-            ))}
-        </group>
-    );
+/** Thin smoke that leans with the wind, drawn in one go. */
+export function Drift({ at, width, color = '#e6d9c9', strength = 0.23 }: { at: Vec3; width: number; color?: string; strength?: number }) {
+    return <SmokeColumn at={at} height={3.7 * width} spread={0.28 * width} count={11} color={color} strength={strength * 1.3} />;
 }
 
 export function Transit({

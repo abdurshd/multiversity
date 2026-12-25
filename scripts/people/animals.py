@@ -181,7 +181,7 @@ def leg(names, side, u, reach, duty, fold):
     return {top: a * .85 - bend * fold * .55, mid: bend * fold * .75, low: a * .15 - bend * fold * .35, foot: bend * fold * .75 + max(0, a) * .35}
 
 
-def motion(sk, seconds, frames, footfall, reach, duty, fold, rock=0.0, bob=0.0, neck=0.0, tail=0.0, hang=0.0):
+def motion(sk, seconds, frames, footfall, reach, duty, fold, rock=0.0, bob=0.0, neck=0.0, tail=0.0, hang=0.0, spring=0.0):
     rots, roots = [], []
     for i in range(frames):
         u = i / (frames - 1)
@@ -199,7 +199,9 @@ def motion(sk, seconds, frames, footfall, reach, duty, fold, rock=0.0, bob=0.0, 
         for side in 'LR':  # legs hang from the body, not from its rocking
             for names in (FORE, HIND):
                 swing[f'{side} {names[0]}'] -= pitch * .8
-        r, t = sk.pose(swing, pitch, bob * max(0, math.sin(w + 2.2)) if rock else 0)
+        # a trot springs from one diagonal pair of legs to the other, clear of the ground in between
+        float_ = spring * max(0, math.cos(2 * w - 4 * math.pi * (duty + .5) / 2)) ** 3
+        r, t = sk.pose(swing, pitch, bob * max(0, math.sin(w + 2.2)) if rock else float_)
         rots.append(r)
         roots.append(t)
     rot = {b: np.array([r[b] for r in rots]) for b in sk.bones}
@@ -225,6 +227,53 @@ def standing(sk, graze=False, droop=.95):
     return dict(fps=10, root=np.array(roots), rot={b: np.array([r[b] for r in rots]) for b in sk.bones}, speed=0)
 
 
+def once(sk, seconds, frames, fn):
+    """A motion that plays through one time. fn(k) gives the bends, the pitch and the roll of the body."""
+    rots, roots = [], []
+    for i in range(frames):
+        swing, pitch, roll, sink = fn(i / (frames - 1))
+        r, t = sk.pose({k: v for k, v in swing.items() if k in sk.rest}, pitch, 0, roll == 0)
+        if roll:
+            up = sk.parent['Bip01']
+            above = sk.rest[up][1]
+            r['Bip01'] = mul(inv(above), mul(axis([0, 0, 1], roll), mul(above, r['Bip01'])))
+            p, q, s = sk.world(up)
+            t = t + turn(inv(q), np.array([roll * .35, -sink, 0])) / s
+        rots.append(r)
+        roots.append(t)
+    return dict(fps=(frames - 1) / seconds, root=np.array(roots), rot={b: np.array([r[b] for r in rots]) for b in sk.bones}, speed=0, loop=False)
+
+
+def rearing(k):
+    """Up on the hind legs with the forelegs pawing, and down again."""
+    up = math.sin(math.pi * k) ** .8 if 0 < k < 1 else 0.0
+    pitch = -.72 * up
+    paw = .35 * math.sin(k * 26) * up
+    swing = {'Neck1': .42 * up, 'Head': .3 * up, 'Tail': -.3 - .5 * up}
+    for side, s in (('L', 1), ('R', -1)):
+        swing[f'{side} Thigh'] = -pitch * .72
+        swing[f'{side} Calf'] = -.18 * up
+        swing[f'{side} Foot'] = pitch * -.42
+        swing[f'{side} UpperArm'] = -(.35 + s * paw) * up
+        swing[f'{side} Forearm'] = -.55 * up
+        swing[f'{side} Hand'] = (1.25 + s * paw) * up
+        swing[f'{side} Finger0'] = .7 * up
+    return swing, pitch, 0, 0
+
+
+def tumbling(k):
+    """The forelegs give way, then the horse rolls onto its side and stays there."""
+    kneel = min(1, k / .4)
+    roll = max(0, min(1, (k - .3) / .6))
+    roll = roll * roll * (3 - 2 * roll)
+    swing = {'Neck1': .25 * kneel + .25 * roll, 'Head': -.2 * roll, 'Tail': -.4}
+    for side in 'LR':
+        near = 1 if side == 'L' else .7
+        swing.update({f'{side} UpperArm': -.5 * kneel * near, f'{side} Forearm': -.4 * kneel, f'{side} Hand': 1.3 * kneel * (1 - .45 * roll), f'{side} Finger0': .6 * kneel,
+                      f'{side} Thigh': -.35 * roll * near, f'{side} Calf': .5 * roll, f'{side} Foot': -.2 * roll})
+    return swing, .28 * math.sin(math.pi * min(1, k * 1.2)), 1.45 * roll + (1e-6 if k > .3 else 0), .98 * roll
+
+
 def gaits(path, rig):
     sk = Skeleton(path)
     small = rig in ('sheep', 'dog')
@@ -236,6 +285,10 @@ def gaits(path, rig):
     if rig != 'sheep':
         out['run'] = motion(sk, .45 if small else .62, 19, (0, .5, .14, .64), .62, .3, 1.25, rock=.1, bob=.12, neck=.1, tail=.35)
         out['charge'] = out['run']
+    if rig == 'horse':
+        out['trot'] = motion(sk, .72, 23, (0, .5, .5, 0), .46, .42, 1.0, neck=.03, tail=.6, spring=.07)
+        out['rear'] = once(sk, 1.7, 29, rearing)
+        out['tumble'] = once(sk, 1.1, 21, tumbling)
     return out
 
 

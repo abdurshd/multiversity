@@ -144,10 +144,10 @@ export function DesertGround({ night }: { night: boolean }) {
         return plane;
     }, []);
     useEffect(() => () => { geometry.dispose(); }, [geometry]);
-    const ripple = useMemo(() => groundNoise(night ? '#a08b70' : '#b49a6f', [58, 58], 163), [night]);
+    const ripple = useMemo(() => groundNoise(night ? '#c4ad86' : '#b49a6f', [58, 58], 163), [night]);
     return (
         <mesh geometry={geometry} receiveShadow>
-            <meshStandardMaterial map={ripple} color={night ? "#cfc4b4" : "#e0cfab"} roughness={.97} />
+            <meshStandardMaterial map={ripple} color={night ? "#e2d6c0" : "#e0cfab"} roughness={.97} />
         </mesh>
     );
 }

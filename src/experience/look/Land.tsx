@@ -2,12 +2,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import type { EnvironmentId } from '../types';
-import { SITES } from './places';
+import { siteOf } from './places';
+import { useStreetBeat } from '../walk/streets';
+import { useSkyMood } from './skyMood';
 import { blockMesh, facade, SCALE, type Block } from './city';
 import { Wood, type Planted } from './Wood';
-import type { Species } from './foliage';
+import { RIME, type Species } from './foliage';
 import { groundPhoto } from './photo';
 import { soilTexture } from './relief';
+import { snowMaterial } from './snow';
 
 const CELLS = 161, SPAN = 16000;
 
@@ -131,6 +134,8 @@ function groundMesh(map: ReturnType<typeof survey>, base: string, variant: strin
 }
 
 // ─── Together ───────────────────────────────────────────────────────────────
+/** Winters whose far woods carry snow. */
+const RIMED = new Set<EnvironmentId>(['valley-forge', 'philadelphia-winter', 'winter-march']);
 const COLD = new Set<EnvironmentId>(['chosin-1950', 'winter-march', 'sudeten-1938', 'wolfsschanze-1944']);
 
 export function Land({ environment, base, variant, winter = false, night = false, fine = true, sunk = 0 }: {
@@ -138,7 +143,7 @@ export function Land({ environment, base, variant, winter = false, night = false
     /** Lowers the middle, for a scene that brings its own ground. */
     sunk?: number;
 }) {
-    const site = SITES[environment];
+    const site = siteOf(environment, useStreetBeat()?.id);
     const { lift = 0, turn = 0, clear = 150, tint = .8, woods = 0, city } = site ?? {};
     const ground = useGround(site?.place);
     const blocks = useBlocks(city ? site?.place : undefined);
@@ -146,13 +151,19 @@ export function Land({ environment, base, variant, winter = false, night = false
     const geometry = useMemo(() => groundMesh(map, base, variant, winter, lift ? tint : 0, clear, !!ground, sunk), [map, base, variant, winter, tint, clear, ground, lift, sunk]);
     useEffect(() => () => geometry.dispose(), [geometry]);
 
+    const snow = useMemo(() => winter ? snowMaterial() : undefined, [winter]);
+    useEffect(() => () => snow?.dispose(), [snow]);
+    const burnt = useSkyMood(s => !!s.mood?.burnt);
     const outskirts = useMemo(() => {
         if (!blocks || !city || !ground) return null;
-        const mesh = new THREE.Mesh(blockMesh(blocks, map, city, turn, clear, fine ? 2600 : 900), facade(city, night ? .42 : 0));
+        // stumps of different heights are left of a burnt city
+        const standing = burnt ? blocks.map((b, i) => ({ ...b, height: 5 + (i * 37 % 23) ** 1.35 * (i % 5 ? .4 : 1) })) : blocks;
+        const mesh = new THREE.Mesh(blockMesh(standing, map, city, turn, clear, fine ? 2600 : 900), facade(city, night ? .42 : 0));
+        if (burnt) mesh.material.color.set('#4d4038');
         mesh.castShadow = fine;
         mesh.receiveShadow = true;
         return mesh;
-    }, [blocks, city, map, ground, turn, clear, night, fine]);
+    }, [blocks, city, map, ground, turn, clear, night, fine, burnt]);
     useEffect(() => () => { outskirts?.geometry.dispose(); (outskirts?.material as THREE.Material | undefined)?.dispose(); }, [outskirts]);
 
     const trees = useMemo<Planted[]>(() => {
@@ -167,18 +178,18 @@ export function Land({ environment, base, variant, winter = false, night = false
             // the picture shows where woods stand: dark and green
             const leafy = hsl.h > .17 && hsl.h < .48 && hsl.l < .36 ? 1 : .22;
             if (rand() > leafy) continue;
-            const species: Species = winter ? (rand() < .55 ? 'spruce' : 'bare') : COLD.has(environment) ? (rand() < .7 ? 'spruce' : 'pine')
+            const species: Species = winter ? (environment !== 'winter-march' && rand() < .55 ? 'spruce' : 'bare') : COLD.has(environment) ? (rand() < .7 ? 'spruce' : 'pine')
                 : environment === 'cuba-1962' || environment === 'earth-2100' ? (rand() < .4 ? 'palm' : 'oak') : rand() < .7 ? 'oak' : 'linden';
-            list.push({ at: [x, map.height(x, z) - .3, z], tall: 13 + rand() * 13, species });
+            list.push({ at: [x, map.height(x, z) - .3, z], tall: 13 + rand() * 13, species, leaf: species === 'spruce' && RIMED.has(environment) ? RIME[i % 3] : undefined });
         }
         return list;
     }, [ground, woods, clear, map, fine, winter, environment]);
 
     return <>
-        <mesh geometry={geometry} receiveShadow>
-            <meshStandardMaterial vertexColors map={soilTexture(!winter && groundPhoto(base) === 'grass')} roughness={1} userData-grain="ground" />
-        </mesh>
+        {winter ? <mesh geometry={geometry} material={snow} receiveShadow /> : <mesh geometry={geometry} receiveShadow>
+            <meshStandardMaterial vertexColors map={soilTexture(groundPhoto(base) === 'grass')} roughness={1} userData-grain="ground" />
+        </mesh>}
         {outskirts && <primitive object={outskirts} />}
-        {trees.length > 0 && <Wood trees={trees} far />}
+        {trees.length > 0 && !burnt && <Wood trees={trees} far />}
     </>;
 }

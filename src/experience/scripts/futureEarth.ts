@@ -202,6 +202,11 @@ export const futureEarthScript: ExperienceScript = {
     initialStats: { chaos: 55, freedom: 50, diplomacy: 45, strength: 45 },
     defaultEnding: 'among-the-stars',
 
+    memories: [
+        { when: 'answer-early', text: 'On Mars, children still climb on a boulder they call the Answer. It was meant for Earth once.' },
+        { when: 'answer-late', text: 'The key of the old mass driver hangs in a museum on Mars. The label says that nobody ever turned it. It does not say how long somebody held it.' },
+    ],
+
     characters: {
         steward: {
             id: 'steward', name: 'The Steward', role: 'A thinking machine built to advise humanity',
@@ -272,7 +277,7 @@ export const futureEarthScript: ExperienceScript = {
             cast: [{ id: 'okafor', position: [0, 0, -15], facing: 0, pose: 'idle' }],
             shots: [
                 { path: [[8, 20, 45], [4, 16, 30]], lookPath: [[0, 11, -42], [0, 10, -42]], duration: 9, fov: 52 },
-                { path: [[-30, 16, 20], [-6, 12, -22]], lookPath: [[0, 12, -64], [0, 13, -64]], duration: 9, fov: 50 },
+                { path: [[-3, 10, 22], [-4, 12, -21]], lookPath: [[0, 12, -64], [0, 13, -64]], duration: 9, fov: 50 },
                 { path: [[30, 20, 50], [10, 14, 30]], lookPath: [[0, 6, -10], [0, 6, -14]], duration: 8, fov: 50 },
                 { path: [[7, 6, 3], [3, 5, -4]], lookPath: [[0, 4.3, -15], [0, 4.3, -15]], duration: 8, fov: 44 },
             ],
@@ -342,15 +347,15 @@ export const futureEarthScript: ExperienceScript = {
             environment: 'earth-2100',
             next: 'filter-choice',
             cast: [
-                { id: 'okafor', position: [-7, 0, -27], facing: 0.35, pose: 'command' },
+                { id: 'okafor', position: [-4.4, 0, -28.6], facing: 0.35, pose: 'command' },
                 { id: 'tanaka', position: [0, 0, -33], facing: 0, pose: 'think' },
-                { id: 'raskin', position: [7, 0, -27], facing: -0.35, pose: 'idle' },
+                { id: 'raskin', position: [4.4, 0, -28.6], facing: -0.35, pose: 'idle' },
             ],
             shots: [
-                { path: [[-1, 9, -12], [-4, 8.5, -15]], lookPath: [[-7, 7, -27]], duration: 9, fov: 40 },
-                { path: [[1, 9, -12], [4, 8.5, -15]], lookPath: [[7, 7, -27]], duration: 9, fov: 40 },
-                { path: [[0, 9, -14], [0, 8.5, -18]], lookPath: [[0, 7, -33]], duration: 9, fov: 40 },
-                { path: [[0, 12, -6], [0, 11, -9]], lookPath: [[0, 6.5, -29]], duration: 8, fov: 50 },
+                { path: [[.4, 5.4, -14.6], [-1.6, 5, -18]], lookPath: [[-4, 3.3, -28.6]], duration: 9, fov: 40 },
+                { path: [[-.4, 5.4, -14.6], [1.6, 5, -18]], lookPath: [[4, 3.3, -28.6]], duration: 9, fov: 40 },
+                { path: [[-1.5, 5.6, -19], [-.6, 5, -22]], lookPath: [[.2, 3.3, -33]], duration: 9, fov: 40 },
+                { path: [[0, 9, -8], [0, 7.6, -11]], lookPath: [[0, 4, -29]], duration: 8, fov: 50 },
             ],
             narration: [
                 say(OKAFOR, 'My plan is simple and hard. Every nation hands its army and its water to one Federation. If nobody owns the water, nobody can fight for it.'),
@@ -414,7 +419,7 @@ export const futureEarthScript: ExperienceScript = {
             ],
             shots: [
                 { path: [[-10, 10, 10], [-6, 9, 2]], lookPath: [[-4, 7, -14]], duration: 8, fov: 46 },
-                { path: [[10, 9, -22], [14, 8, -28]], lookPath: [[22, 7, -44]], duration: 8, fov: 42 },
+                { path: [[18.6, 5.6, -32], [18, 4.9, -35]], lookPath: [[21.6, 3.3, -44]], duration: 8, fov: 42 },
                 { path: [[-30, 22, 20], [0, 26, 30]], lookPath: [[0, 2, -50], [10, 2, -50]], duration: 9, fov: 52 },
                 { path: [[-10, 10, 8], [-7, 9, 0]], lookPath: [[-4, 7, -14]], duration: 8, fov: 44 },
             ],
@@ -435,8 +440,8 @@ export const futureEarthScript: ExperienceScript = {
             next: 'great-silence',
             cast: [{ id: 'raskin', position: [22, 0, -44], facing: -0.5, pose: 'command' }],
             shots: [
-                { path: [[12, 9, -24], [15, 8, -30]], lookPath: [[22, 7, -44]], duration: 6, fov: 40 },
-                { path: [[-34, 14, -20], [-20, 22, -10]], lookPath: [[0, 6, -50], [0, 30, -50]], duration: 9, fov: 54 },
+                { path: [[29, 7.4, -27], [27.4, 6.2, -31]], lookPath: [[18, 5.4, -48], [17, 8, -48]], duration: 6, fov: 54 },
+                { path: [[-46, 26, 12], [-38, 31, 20]], lookPath: [[0, 12, -50], [0, 34, -50]], duration: 9, fov: 54 },
                 { path: [[0, 30, 40], [0, 40, 70]], lookPath: [[0, 60, -120], [0, 90, -200]], duration: 9, fov: 56 },
             ],
             narration: [
@@ -492,8 +497,8 @@ export const futureEarthScript: ExperienceScript = {
             next: 'explore-olympus',
             cast: [{ id: 'lin', position: [2, .05, -16], facing: 0, pose: 'command' }],
             shots: [
-                { path: [[-60, 33, 72], [-46, 22, 55]], lookPath: [[-24, 8, -24]], duration: 9, fov: 52 },
-                { path: [[40, 16, 30], [30, 12, 10]], lookPath: [[-30, 8, -40], [-36, 6, 10]], duration: 9, fov: 50 },
+                { path: [[-176, 74, 196], [-128, 50, 168]], lookPath: [[-8, 6, 10]], duration: 9, fov: 50 },
+                { path: [[-80, 12, 112], [-88, 9, 96]], lookPath: [[-126, 11, 30]], duration: 9, fov: 50 },
                 { path: [[5.6, 5.3, -6], [3.8, 4.93, -9.4]], lookPath: [[2, 4, -16]], duration: 9, fov: 42 },
                 { path: [[0, 14, 30], [4, 10, 12]], lookPath: [[2, 4, -16]], duration: 8, fov: 50 },
             ],
@@ -510,11 +515,11 @@ export const futureEarthScript: ExperienceScript = {
             id: 'explore-olympus',
             environment: 'mars-2150',
             prompt: 'Walk through Olympus Station and hear both sides. Then give Governor Lin Wei the Federation\'s answer.',
-            camera: { position: [6, 26, 66], target: [0, 6, -24] },
+            camera: { position: [6, 22, 58], target: [0, 6, -24] },
             walk: {
                 player: 'steward', start: [6, .05, 34], facing: Math.PI,
                 bounds: [-50, 46, -30, 42],
-                blocks: [[-30, -40, 19], [-38, 10, 5], [-42, 18, 6], [16, 8, 5], [-14, 22, 5]],
+                blocks: [[-15, -47, 8], [34, -36, 13], [-42, 8, 4], [-44, 16, 4], [-36, 19, 5], [42, 14, 4], [36, 27, 6], [11, -21, 1.5]],
             },
             cast: [
                 { id: 'lin', position: [2, .05, -16], facing: 0, pose: 'idle' },
@@ -533,7 +538,7 @@ export const futureEarthScript: ExperienceScript = {
                     description: 'Every cup of water on this planet, somebody like me dug out of frozen ground. Earth takes a third of it in tax and calls us ungrateful. Would you stay loyal?',
                 },
                 {
-                    id: 'driver', position: [30, 3, -14], label: 'The Mass Driver', icon: '🛤️',
+                    id: 'driver', position: [44, 3, -2], label: 'The Mass Driver', icon: '🛤️',
                     title: 'A Rail to the Sky',
                     description: 'This magnetic rail throws cargo into orbit without rockets. It was built to send metal to Earth. Aimed a little differently, a rock from it would hit Earth like a nuclear bomb.',
                 },
@@ -570,7 +575,7 @@ export const futureEarthScript: ExperienceScript = {
                     description: 'Recognise Mars as a free world and offer it a treaty between equals.',
                     effects: { diplomacy: 10, freedom: 10 },
                     flags: ['recognize'],
-                    next: 'twin-worlds',
+                    next: 'ride-mars',
                 },
                 {
                     id: 'blockade', speaker: 'admiral',
@@ -591,9 +596,9 @@ export const futureEarthScript: ExperienceScript = {
             next: 'mars-battle',
             cast: [{ id: 'lin', position: [2, .05, -16], facing: 0, pose: 'command' }],
             shots: [
-                { path: [[0, 20, 60], [0, 30, 80]], lookPath: [[0, 90, -140]], duration: 9, fov: 54 },
+                { path: [[6, 7, 44], [2, 10, 52]], lookPath: [[4, 46, -60]], duration: 9, fov: 56 },
                 { path: [[5.6, 5.3, -6], [3.8, 4.93, -9.4]], lookPath: [[2, 4, -16]], duration: 8, fov: 42 },
-                { path: [[10, 10, 10], [20, 12, 0]], lookPath: [[34, 10, -22]], duration: 9, fov: 50 },
+                { path: [[104, 9, 62], [109, 7, 52]], lookPath: [[128, 13, 4], [134, 22, -20]], duration: 9, fov: 52 },
             ],
             narration: [
                 say(C, 'The fleet takes up its position. No ship reaches Mars for two hundred days. The domes begin to run out of filters and medicine.'),
@@ -629,10 +634,10 @@ export const futureEarthScript: ExperienceScript = {
             next: 'ending',
             cast: [{ id: 'lin', position: [2, .05, -16], facing: 0, pose: 'think' }],
             shots: [
-                { path: [[20, 10, 30], [40, 30, 70]], lookPath: [[30, 30, -40], [20, 80, -120]], duration: 9, fov: 54 },
-                { path: [[30, 30, 60], [20, 40, 90]], lookPath: [[20, 90, -140]], duration: 8, fov: 56 },
+                { path: [[100, 10, 84], [106, 18, 104]], lookPath: [[130, 16, 0], [146, 50, -80]], duration: 9, fov: 54 },
+                { path: [[60, 24, 150], [40, 34, 176]], lookPath: [[96, 44, -60], [110, 66, -120]], duration: 8, fov: 54 },
                 { path: [[5.6, 5.3, -6], [3.8, 4.93, -9.4]], lookPath: [[2, 4, -16]], duration: 8, fov: 42 },
-                { path: [[-20, 14, 30], [-50, 30, 70]], lookPath: [[-30, 8, -40]], duration: 9, fov: 52 },
+                { path: [[-96, 26, 142], [-140, 46, 176]], lookPath: [[0, 14, -10]], duration: 9, fov: 52 },
             ],
             narration: [
                 say(C, 'The mass driver fires. Then again, and again. Each rock falls on Earth with the force of a nuclear bomb.'),
@@ -640,6 +645,38 @@ export const futureEarthScript: ExperienceScript = {
                 say(LIN, 'We only wanted to be left alone.'),
                 say(C, 'Mars is free. The world its people came from is a ruin, and they will have to live with what they did.'),
             ],
+        },
+
+        'ride-mars': {
+            kind: 'ride',
+            id: 'ride-mars',
+            place: { title: 'The road to the mass driver', subtitle: 'Mars, 2150' },
+            environment: 'mars-2150',
+            course: 'mars',
+            prompt: 'You carry Earth’s answer to the crew of the mass driver. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.',
+            calls: [
+                { at: 0.12, speaker: 'Governor Lin Wei', text: 'The storm is taking the radio. They have a rock on the rail, Steward, in case Earth says no.' },
+                { at: 0.4, text: 'The dust has reached the plain. Follow the lights.' },
+                { at: 0.63, text: 'Crates on the road. A hauler lost them when the wind rose.' },
+                { at: 0.87, text: 'The rail. Its coils have begun to glow.' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'answer-early',
+                    narration: [
+                        { speaker: 'Crew chief', text: 'Free? Say that again. Then get this rock off the rail!' },
+                        { speaker: 'The Chronicle', text: 'The coils go dark. The rock never flies. The first children born on a free Mars will climb on it.' },
+                    ],
+                },
+                late: {
+                    flag: 'answer-late',
+                    narration: [
+                        { speaker: 'Crew chief', text: 'The deadline passed nine minutes ago. My hand was on the key. I could not turn it.' },
+                        { speaker: 'The Chronicle', text: 'The coils go dark. Nobody on Earth will ever hear how close it was.' },
+                    ],
+                },
+            },
+            next: 'twin-worlds',
         },
 
         'twin-worlds': {
@@ -651,8 +688,8 @@ export const futureEarthScript: ExperienceScript = {
             shots: [
                 { path: [[24, 14, 34], [10, 11, 10]], lookPath: [[0, 10, -40], [2, 4, -16]], duration: 9, fov: 50 },
                 { path: [[5.6, 5.3, -6], [3.8, 4.93, -9.4]], lookPath: [[2, 4, -16]], duration: 8, fov: 42 },
-                { path: [[-30, 16, 30], [-10, 20, 50]], lookPath: [[20, 14, -56], [20, 40, -56]], duration: 9, fov: 52 },
-                { path: [[0, 30, 60], [0, 60, 90]], lookPath: [[0, 60, -100], [0, 140, -200]], duration: 9, fov: 54 },
+                { path: [[56, 12, 196], [48, 16, 206]], lookPath: [[118, 26, 128], [112, 70, 110]], duration: 9, fov: 54 },
+                { path: [[60, 44, 190], [90, 90, 250]], lookPath: [[-10, 16, -20], [-60, 120, -260]], duration: 9, fov: 54 },
             ],
             narration: [
                 say(C, 'Earth and Mars sign a treaty as equals. On Mars they dance in the airlocks.'),

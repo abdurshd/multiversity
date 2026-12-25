@@ -1,16 +1,25 @@
 import { RoadWatch } from './places/RoadWatch';
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { type Group } from 'three';
 import { Sea } from '../look/Sea';
 import type { CastPlacement, CharacterDef, Vec3 } from '../types';
 import { useExperience } from '../store';
 import { HeroCharacter } from './HeroCharacter';
+import { DuskAtMarengo, Routed } from './revolution/BattleEnds';
 import { Air, Berline, Groves, MarengoLandscape, ValmyLandscape, VillageRoad } from './revolution/countryside';
-import { CoronationRegalia, Hall, Port, Scaffold, SquareArchitecture } from './revolution/interiors';
-import { BastilleDistrict, Frontage, ParisRoad, Roofscape } from './revolution/paris';
+import { Convention, Orangery } from './revolution/Chambers';
+import { awaitCoronation } from './revolution/congregation';
+import { NotreDame } from './revolution/NotreDame';
+import { DirectorySalon, SALON_METRE } from './revolution/DirectorySalon';
+import { CHAMBER_METRE } from './revolution/hallKit';
+import { Port, Scaffold, SquareArchitecture } from './revolution/interiors';
+import { BastilleDistrict, Cart, Frontage, ParisRoad, Roofscape } from './revolution/paris';
+import { Crowd, type Member } from '../people/Crowd';
+import { Model } from './Model';
+import { buildDrum } from './revolution/square';
 import { Arch, Batch, People, Standard, Surface, Wall } from './revolution/scenery';
-import { bourbon, crowd, piece, prussian, stone, tricolor, trim } from './revolution/sceneData';
+import { bourbon, crowd, piece, prussian, stone, tricolor, trim, type Person } from './revolution/sceneData';
 
 function useFrenchScene() {
     const beat = useExperience((s) => s.beatId);
@@ -33,7 +42,10 @@ function useFrenchScene() {
     return { beat: finalBeats[ending] ?? ending, index: 1 };
 }
 
-function Actor({ id, at, facing = 0, pose = 'idle', scale = 1.21, outfit }: {
+/** A named figure in a hall is as tall as the people round it. */
+const INDOORS = CHAMBER_METRE / 1.83;
+
+function Actor({ id, at, facing = 0, pose = 'idle', scale = 1, outfit }: {
     id: string; at: Vec3; facing?: number; pose?: CastPlacement['pose']; scale?: number; outfit?: CharacterDef['outfit'];
 }) {
     const character = useExperience((s) => s.script?.characters?.[id]);
@@ -49,13 +61,22 @@ export function ParisBastille({visiting=false}:{visiting?:boolean}) {
         <>
             <BastilleDistrict beat={beat} />
             {(beat === 'bastille-choice' || beat === 'explore-paris') && (
-                <Actor id="danton" at={beat === 'bastille-choice' ? [-1.8, 0.08, -18.5] : [-3.2, 0.08, -8]} facing={0.32} pose="command" scale={1.36} />
+                <Actor id="danton" at={beat === 'bastille-choice' ? [-1.8, 0.08, -18.5] : [-3.2, 0.08, -8]} facing={0.32} pose="command" />
             )}
             {beat === 'intro' && <Air at={[-7, 1, -21]} area={[43, 19]} color="#d8c5a7" density={13} opacity={0.18} />}
             {beat === 'bastille-massacre' && <Air at={[1, 0.4, -22]} area={[35, 29]} color="#978675" density={20} opacity={0.26} />}
         </>
     );
 }
+
+/** The National Guard keeps the people back from the scaffold on three sides. */
+const CORDON: Person[] = [
+    ...[-4.9, -3.95, -3, -2.05, 2.05, 3, 3.95, 4.9].map((x): Person => ({ at: [x, 0.08, -3.1], angle: 0, coat: '#2f4274', gesture: 'guard' })),
+    ...[-1, 1].flatMap((s) => [-4.6, -6, -7.4, -8.8, -10.2, -11.6].map((z): Person => ({ at: [s * 5, 0.08, z], angle: s * 1.55, coat: '#2f4274', gesture: 'guard' }))),
+    { at: [-2.5, 1.62, -7.2], angle: 0.4, coat: '#3f3a38' }, { at: [2.5, 1.62, -9.8], angle: -0.5, coat: '#4a4038' },
+];
+const TUMBREL: Member[] = [{ kind: 'draught', position: [7.6, 0.05, -15.3], facing: 2.5, clip: 'idle', phase: 2 }];
+const drum = () => buildDrum();
 
 function Concorde({ state }: { state: 'terror' | 'clemency' | 'exile' }) {
     const dismantled = state !== 'terror';
@@ -68,13 +89,21 @@ function Concorde({ state }: { state: 'terror' | 'clemency' | 'exile' }) {
             <Scaffold dismantled={dismantled} />
             <Groves trees={Array.from({ length: 19 }, (_, i) => ({ x: 19.4 + (i % 2) * 5.4, z: 27 - i * 4.2, h: 5.1 + (i * 7 % 5) }))} />
             <People people={[
-                ...crowd(-6.3, -1.5, 17, 35, 6.8, 9.3, -2.46),
-                ...crowd(6.8, -2.2, 16, 46, 6.6, 8.1, 2.44),
+                ...crowd(-8.4, -2.4, 26, 35, 8, 11, 2.2),
+                ...crowd(8.9, -3, 26, 46, 8, 11, -2.2),
+                ...crowd(-13, -20, 20, 12, 12, 9, 0.8),
+                ...crowd(13, -21, 20, 13, 12, 9, -0.8),
                 ...(dismantled ? [
                     { at: [-2.65, 1.62, -8.7] as Vec3, angle: 1.62, coat: '#785b3e', gesture: 'point' as const },
-                    { at: [3.17, 0.05, -7.5] as Vec3, angle: -1.67, coat: '#6f6544', gesture: 'raise' as const },
-                ] : crowd(0, -11.6, 5, 8, 7, 1.8, 0.1, '#344355')),
+                    { at: [2.75, 1.62, -9.6] as Vec3, angle: -1.2, coat: '#6f6544', hat: 'cap' as const },
+                    { at: [4.4, 0.05, -6.4] as Vec3, angle: -2.2, coat: '#6f6544', hat: 'cap' as const },
+                ] : CORDON),
             ]} />
+            {!dismantled && <>
+                <Cart at={[5.6, 0.05, -12.6]} turn={2.5} />
+                <Crowd metre={1.6} members={TUMBREL} />
+                {[[-3.95, -3.1], [3.95, -3.1]].map(([x, z]) => <Model key={x} build={drum} position={[x, 1.42, z + 0.42]} rotation={[0.35, 0, 0]} roughness={0.6} metalness={0.05} grain="none" />)}
+            </>}
             <Standard at={[-6.3, 0, -10.4]} colors={tricolor} height={7} />
             <Air at={[0, 0.8, -20]} area={[22, 21]} color="#d9c4ab" density={10} opacity={0.13} />
         </>
@@ -86,41 +115,27 @@ export function ParisTerror() {
     switch (beat) {
         case 'kings-trial':
             return (
-                <>
-                    <Hall style="assembly" />
-                    <Actor id="louis" at={[0, 0.08, -1.3]} facing={0.08} pose="think" outfit="statesman" />
-                    <Actor id="robespierre" at={[-3.2, 0.08, -3.55]} facing={0.66} pose="command" />
-                    <Actor id="danton" at={[3.2, 0.08, -3.55]} facing={-0.55} />
-                </>
+                <Convention bar>
+                    <Actor id="louis" at={[0.0, 0.07, 0.08]} facing={-0.3} pose="think" outfit="statesman" scale={INDOORS} />
+                    <Actor id="robespierre" at={[-1.72, 0.07, -6.71]} facing={0.25} pose="command" scale={INDOORS} />
+                    <Actor id="danton" at={[3.85, 0.07, -3.76]} facing={-0.75} scale={INDOORS} />
+                </Convention>
             );
         case 'thermidor-cinematic':
             return index === 0 ? (
-                <>
-                    <Hall style="assembly" arrest />
-                    <Actor id="robespierre" at={[0, 0.62, -4.22]} facing={0.34} pose="think" />
-                    <People people={[
-                        { at: [-1.85, 0.07, -3.25], angle: 0.72, coat: '#364763', gesture: 'guard' },
-                        { at: [1.89, 0.07, -3.15], angle: -0.72, coat: '#364763', gesture: 'guard' },
-                    ]} />
-                </>
+                <Convention uproar>
+                    <Actor id="robespierre" at={[0.0, 0.07, -3.68]} facing={0.3} pose="think" scale={INDOORS} />
+                </Convention>
             ) : (
-                <>
-                    <Hall style="directory" />
-                    <People people={Array.from({ length: 5 }, (_, i) =>
-                        ({ at: [-2.4 + i * 1.2, 0.07, -4.8] as Vec3, angle: 0.05, coat: '#644c4c', hat: 'bicorne' as const })
-                    )} />
-                </>
+                <DirectorySalon>
+                    <Actor id="napoleon" at={[4.6, 0.2, 0.6]} facing={-0.7} pose="think" scale={SALON_METRE / 1.83} />
+                </DirectorySalon>
             );
         case 'brumaire-choice':
             return (
-                <>
-                    <Hall style="orangery" />
-                    <Actor id="napoleon" at={[-0.5, 0.08, 0]} facing={0.37} pose="command" scale={1.37} />
-                    <People people={[
-                        { at: [-3.5, 0.08, -2.2], angle: 1.02, coat: '#76463d', gesture: 'point' },
-                        { at: [3.05, 0.08, -2.3], angle: -1.12, coat: '#655044', gesture: 'raise' },
-                    ]} />
-                </>
+                <Orangery>
+                    <Actor id="napoleon" at={[-0.25, 0.07, 0.16]} facing={0.3} pose="command" scale={INDOORS} />
+                </Orangery>
             );
         case 'directory-cinematic':
             return <FailedCoup departure={index > 0} />;
@@ -132,14 +147,14 @@ export function ParisTerror() {
             return (
                 <>
                     <Concorde state="clemency" />
-                    <Actor id="danton" at={[0.05, 0.07, -3.15]} facing={-0.12} pose="command" scale={1.39} />
+                    <Actor id="danton" at={[0.05, 0.07, -3.15]} facing={-0.12} pose="command" />
                 </>
             );
         case 'terror-intro':
             return (
                 <>
                     <Concorde state="terror" />
-                    <Actor id="robespierre" at={[-1.9, 0.08, -1.9]} facing={0.24} pose={index === 2 ? 'command' : 'idle'} scale={1.43} />
+                    <Actor id="robespierre" at={[-1.9, 0.08, -1.9]} facing={0.24} pose={index === 2 ? 'command' : 'idle'} />
                 </>
             );
         case 'terror-choice':
@@ -184,14 +199,10 @@ function FailedCoup({ departure }: { departure: boolean }) {
     });
     return (
         <>
-            <Hall style="orangery" refusal />
+            <Orangery calm={departure} />
             <group ref={actor} key={String(departure)}>
-                <Actor id="napoleon" at={[0, 0.07, departure ? -1.1 : 1.1]} facing={departure ? Math.PI - 0.32 : 0.47} pose={departure ? 'idle' : 'think'} />
+                <Actor id="napoleon" at={[0, 0.07, departure ? -1 : 0.4]} facing={departure ? Math.PI - 0.32 : 0.47} pose={departure ? 'idle' : 'think'} scale={INDOORS} />
             </group>
-            <People people={[
-                { at: [-2.35, 0.07, -1.05], angle: 1.2, coat: '#76463d', gesture: 'point' },
-                { at: [2.75, 0.07, -0.8], angle: -1.2, coat: '#655044', gesture: 'raise' },
-            ]} />
         </>
     );
 }
@@ -244,10 +255,10 @@ function Seine({ occupied = false, restoration = false }: { occupied?: boolean; 
                 ...crowd(6, 0, 15, 84, 8, 7, -1.25),
                 ...crowd(-4.8, -4.2, 5, 40, 4.9, 1.7, 0.1, '#34465d'),
             ]} />
-            {!occupied && !restoration && <Actor id="louis" at={[0, 0.07, -1.1]} facing={0.09} pose="command" scale={1.52} />}
+            {!occupied && !restoration && <Actor id="louis" at={[0, 0.07, -1.1]} facing={0.09} pose="command" />}
             {restoration && (
                 <People people={[
-                    { at: [0, 0.07, -1.1], angle: 0.09, coat: '#506387', hat: 'bonnet', scale: 1.29 },
+                    { at: [0, 0.07, -1.1], angle: 0.09, coat: '#506387', hat: 'bicorne', scale: 1.08 },
                     { at: [-1.8, 0.08, -2.43], angle: 0.25, coat: '#9a824d', gesture: 'guard' },
                     { at: [1.8, 0.08, -2.44], angle: -0.18, coat: '#9a824d', gesture: 'guard' },
                 ]} />
@@ -264,12 +275,7 @@ export function ValmyField() {
         return index > 0 ? <Seine occupied /> : (
             <>
                 <ValmyLandscape beat={beat} />
-                <People people={[
-                    ...crowd(-4.3, -1.1, 11, 58, 9, 8.6, 0.18, '#4c5776'),
-                    ...crowd(5.4, 5.8, 13, 74, 10, 8.5, 0.26, '#536581'),
-                    ...crowd(0, -17, 12, 47, 18, 3.8, 0.07, '#333b4f'),
-                ]} />
-                <Batch pieces={[-4.3, 0.7, 4.8].map((x, i) => piece([x, 0.1, -3 + i * 3], [0.13, 0.13, 2.15], '#5c4635', [0, i * 0.95, 0]))} />
+                <Routed />
             </>
         );
     }
@@ -278,20 +284,15 @@ export function ValmyField() {
 
 export function MarengoField() {
     const { beat, index } = useFrenchScene();
+    useEffect(() => { if (beat === 'empire-cinematic') awaitCoronation(); }, [beat]);
     if (beat === 'empire-cinematic') {
         return index === 0 ? (
             <>
                 <MarengoLandscape dispatch />
                 <Actor id="napoleon" at={[0, 0.06, 1.6]} facing={0.39} pose="command" />
-                <People people={crowd(4.9, -1.7, 6, 63, 3.3, 3, -0.5, '#394d70')} />
+                <DuskAtMarengo />
             </>
-        ) : (
-            <>
-                <Hall style="cathedral" />
-                <CoronationRegalia />
-                <Actor id="napoleon" at={[0, 1.0, -14.5]} facing={0.07} pose="command" scale={1.55} />
-            </>
-        );
+        ) : <NotreDame />;
     }
     if (beat === 'marengo-defeat' && index > 0) return <Seine restoration />;
     return <><MarengoLandscape retreat={beat === 'marengo-defeat'} /></>;

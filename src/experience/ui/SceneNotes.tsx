@@ -45,19 +45,10 @@ export function SceneNotes({
                     {t('journal.choices')}
                 </button>
             ) : (
-                <div className="chronicle-ribbon scene-ribbon">
-                    <span>
-                        {onLocation || beatId === script.startBeat
-                            ? t(prefix + 'place')
-                            : decisions.length
-                              ? t('journal.choices') + ' · ' + decisions.length
-                              : t('journal.notes')}
-                    </span>
-                    <button type="button" onClick={() => setReading(true)} aria-haspopup="dialog">
-                        <BookOpen size={16} aria-hidden />
-                        {t('journal.notes')}
-                    </button>
-                </div>
+                <button type="button" className="experience-notes" onClick={() => setReading(true)} aria-haspopup="dialog">
+                    <BookOpen size={16} aria-hidden />
+                    <span>{t('journal.notes')}</span>
+                </button>
             )}
             {reading && (
                 <SiteDialog title={t(prefix + 'place')} onClose={() => setReading(false)}>

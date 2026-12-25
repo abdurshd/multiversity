@@ -1,6 +1,5 @@
 {
   "fieldNotes": {
-    "units": "Counts show simulation units. Historical army totals are uncertain.",
     "legacy": "Pir Muhammad’s claim was contested. Powerful amirs gave Samarkand to Khalil Sultan. Timurid rule continued under Shah Rukh.",
     "council": "This council is imagined. Timur’s expedition left for Ming China in late 1404.",
     "mosque": "Clavijo witnessed work on the portal. The exact figures and repeated demolitions belong to the story.",
@@ -8,11 +7,14 @@
     "notes": "Historical notes",
     "city": "Samarkand · 1404",
     "road": "Road to Otrar · 1404–05",
-    "fiction": "Alternate history",
     "cityText": "The envoy Clavijo saw silks for sale and the great mosque’s portal being rebuilt. Follow the stalls from the Registan toward Bibi Khanum. The three schools familiar today came later. Ulugh Beg was ten. The council and its dialogue are imagined.",
     "roadText": "You see one column of a much larger expedition. A figure of 200,000 fighters is reported for the whole force, but historians warn that such totals were inflated. Traders, families and baggage travelled with the army. No reliable headcount survives for this stretch of road.",
     "fictionText": "This path departs from the record. The decisions, encounters and outcomes here are imagined. The historical expedition went east, and the question of succession outlived Timur.",
-    "date": "Timur left Samarkand in late 1404 for a campaign against Ming China. He died at Otrar in February 1405."
+    "date": "Timur left Samarkand in late 1404 for a campaign against Ming China. He died at Otrar in February 1405.",
+    "site": "The Great Mosque · 1404",
+    "siteText": "Clavijo saw Timur carried to this site in a litter and watched him have meat and coins thrown to the men in the pit. The gate had been pulled down because it was too low, and the men in charge were executed. Craftsmen had been brought from conquered cities. What the scribe writes about them is imagined.",
+    "feast": "Kan-i Gil · 1404",
+    "feastText": "In the autumn of 1404 the court feasted for weeks in the meadows outside the city. Timur’s large chess, the marriage of Khalil Sultan to Shad Mulk and Saray Mulk Khanum’s plea for her life are all reported by writers of the period. The scribe and his book are imagined."
   },
   "title": "The Iron Emir's Last Campaign",
   "era": "Samarkand · 1404 AD",
@@ -41,6 +43,144 @@
         }
       }
     },
+    "mosque-site": {
+      "place": {
+        "title": "The Great Mosque",
+        "subtitle": "Samarkand · Autumn 1404"
+      },
+      "prompt": "You keep the Emir's register. By noon he wants two numbers: how many hands, and how many days until the gate stands.",
+      "deeds": {
+        "tiles": {
+          "verb": "Take the tiles",
+          "give": "Set them down",
+          "name": "Tile cutter from Isfahan",
+          "reply": "Gently. This one is the eye of the star. If it breaks, the other eleven are wrong."
+        }
+      },
+      "murmurs": {
+        "works-lime": "Night shift again. My wife says I married the wall.",
+        "works-pillar": "Four hundred and eighty pillars. I have dreamed of every one.",
+        "works-boy": "Yesterday he threw them a whole roast sheep. I got a rib."
+      },
+      "hotspots": {
+        "works-pit": {
+          "label": "The pit",
+          "title": "A gate torn down",
+          "description": "The first gate stood here. The Emir came home from the war, looked up and called it low. The men who had built it paid with their lives. Now his litter stands at the edge from early morning. When the digging goes well, he has meat and coins thrown down to them."
+        },
+        "works-elephants": {
+          "label": "The elephants",
+          "title": "Stone that walks",
+          "description": "Ninety-five elephants pull marble from the quarries. They came from Delhi with the army, and so did their driver. He says they cannot sleep in the cold. Nobody has told him when he may go home, and he has stopped asking."
+        },
+        "works-tiles": {
+          "label": "The tile cutters",
+          "title": "One star, five cities",
+          "description": "Masters from Shiraz, Isfahan, Tabriz, Aleppo and Damascus cut one star between them. They share a drawing and hardly a word. None of them was asked whether he wanted to come. On the back of a tile, where nobody will look, one of them scratches the name of his street."
+        },
+        "works-master": {
+          "label": "The master builder",
+          "title": "The count",
+          "description": "Five hundred men in the quarries, two hundred stone cutters here in the court. The master runs his thumb down your list. The gate can stand by spring, he says, if nobody leaves. And if you asked them, most of them would."
+        }
+      }
+    },
+    "crafts-choice": {
+      "title": "The Register · The Great Mosque",
+      "prompt": "The Emir holds out his hand for your list. What does it say about the craftsmen?",
+      "options": {
+        "free-crafts": {
+          "label": "Let them go who want to",
+          "description": "Write that free men can finish the work. Many will leave before winter, and the gate will be late."
+        },
+        "pay-crafts": {
+          "label": "Pay them as masters",
+          "description": "Wages from the war chest, and their families sent for. The treasurer will not forgive you."
+        },
+        "keep-crafts": {
+          "label": "Keep them all, day and night",
+          "description": "Torches, double shifts, and nobody leaves before the gate stands. The Emir wants to see it with his own eyes."
+        }
+      }
+    },
+    "crafts-free": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "By evening they are walking out through the gap in the wall. They take what they can carry: a hammer, a blanket, a child asleep on a shoulder."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "A third of them stay. A master from Shiraz says he wants to see his dome closed first. The Emir looks at the empty scaffold and does not speak to you for a week."
+        }
+      }
+    },
+    "crafts-wages": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "The queue reaches back to the pillars. For the first time their names stand next to a sum of silver and not next to a number of bricks."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "Some send the money home. Some send for their wives. An old stone cutter from Delhi bites the coin, laughs and goes back to work."
+        }
+      }
+    },
+    "crafts-kept": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "The torches burn until morning. From the city it looks as if the mosque were on fire."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The walls rise faster than the mortar can dry. An old mason lays his ear against the brick and shakes his head. They tell him to climb down."
+        }
+      }
+    },
+    "feast": {
+      "place": {
+        "title": "Kan-i Gil",
+        "subtitle": "The meadow outside Samarkand · Autumn 1404"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "The whole court has moved into tents outside the walls. An envoy from Castile tries to count them. He writes down a number, crosses it out and writes a larger one."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The Emir plays the great chess, eleven squares by ten, with camels, giraffes and siege engines. They say he named his son Shah Rukh after a move."
+        },
+        "2": {
+          "speaker": "The Chronicle",
+          "text": "The young man beside him is his grandson, Khalil Sultan. At Delhi, still a boy, he captured an elephant. This autumn he has done something braver. He has married without asking."
+        },
+        "3": {
+          "speaker": "Emir Timur",
+          "text": "Scribe. You keep the marriage book. Is her name in it?"
+        }
+      }
+    },
+    "prince-choice": {
+      "title": "The Marriage Book · Kan-i Gil",
+      "prompt": "Her name is Shad Mulk, and she is nobody's daughter. The Emir's hand lies flat on the board. Everybody looks at you.",
+      "options": {
+        "read-page": {
+          "label": "Read out the page",
+          "description": "The name is there, and the writing is yours. Khalil will be punished, and she with him."
+        },
+        "queen-speaks": {
+          "label": "Look to Saray Mulk Khanum",
+          "description": "The first lady of the court seldom asks for anything. If she says the girl is with child, even the Emir will wait."
+        },
+        "tear-page": {
+          "label": "Say the book is empty",
+          "description": "You will have to tear out the page before evening. Then Khalil owes you her life, and you owe him your silence."
+        }
+      }
+    },
     "explore-city": {
       "prompt": "Explore Samarkand — drag to look around, click the glowing markers. The war council awaits.",
       "hotspots": {
@@ -64,6 +204,14 @@
           "title": "The Council of Samarkand",
           "description": "Around the fire sit the amirs of the tumens, the princes of the blood, the spymasters of three continents. Maps of China, of Anatolia, of the empire itself lie unrolled. The Emir raises his hand for silence. The moment of divergence has come."
         }
+      },
+      "deeds": {
+        "water": {
+          "verb": "Draw water",
+          "give": "Hand over",
+          "name": "Yusuf's brother",
+          "reply": "Eight days on the road from Bukhara, and nobody thought of the camels. God reward you."
+        }
       }
     },
     "council-choice": {
@@ -84,6 +232,47 @@
         }
       }
     },
+    "ice-crossing": {
+      "place": {
+        "title": "The Syr Darya",
+        "subtitle": "January 1405"
+      },
+      "prompt": "The chronicle rides in your saddlebag, but the ice is crossed on foot. Stay between the poles and off the dark places.",
+      "deeds": {
+        "stone": {
+          "verb": "Pick up a stone",
+          "give": "Lay it down",
+          "name": "Old soldier",
+          "reply": "One stone for every man who goes over. Whoever comes back takes his away again. I have seen how many stay lying."
+        }
+      },
+      "murmurs": {
+        "ice-quiet": "Don't stamp. The river is asleep.",
+        "ice-count": "Two hundred thousand, says the chronicle? Ask the cooks."
+      },
+      "hotspots": {
+        "ice-fire": {
+          "label": "Men at the fire",
+          "title": "What the frost takes",
+          "description": "One of them lost two fingers on the way here. He holds up the others and counts what they can still do: hold a rein, hold a cup. Not draw a bow. He asks you not to write that down."
+        },
+        "ice-guide": {
+          "label": "The guide",
+          "title": "Three ells deep",
+          "description": "He has cut a hole and measures the ice with his spear. Three ells, he says. It was never so thick in his father's time. He does not say whether that is good news."
+        },
+        "ice-cart": {
+          "label": "The seed cart",
+          "title": "Wheat for the way back",
+          "description": "Under the felt lies seed corn, not flour. The Emir means to sow along the road to China and to reap on the way home. Whoever packed this cart believed there would be a way home."
+        },
+        "ice-far": {
+          "label": "The far bank",
+          "title": "Over",
+          "description": "Behind you they are still coming down to the river, row after row, until the snow closes over them. The Emir has ridden ahead to Otrar. They say he cannot get warm."
+        }
+      }
+    },
     "east-march": {
       "narration": {
         "0": {
@@ -97,6 +286,48 @@
         "2": {
           "speaker": "Amir Shah Malik",
           "text": "My lord, we can winter here. Or we can cross while the river still holds our weight."
+        }
+      }
+    },
+    "ride-otrar": {
+      "place": {
+        "title": "The road to Otrar",
+        "subtitle": "Winter of 1404–1405"
+      },
+      "prompt": "You carry a sealed letter to the Emir. Steer with A and D, W to gallop, S to rein in. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "text": "Poles mark the safe ice. Where it is dark, it will not carry a horse."
+        },
+        "1": {
+          "speaker": "Camel driver",
+          "text": "Pass on the right, courier! The second river is worse than the first."
+        },
+        "2": {
+          "text": "Wolves on the high ground. They are waiting for a horse that falls."
+        },
+        "3": {
+          "text": "Smoke over the tents of Otrar. The guards have seen you."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Amir Shah Malik",
+          "text": "You made good time. He is awake. Put it in his hand yourself."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The Emir breaks the seal and reads. Samarkand has counted the grain: enough to winter here, or enough to march to the wall. Not enough for both."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Amir Shah Malik",
+          "text": "We looked for you all day. The fever is back, and he cannot hold a letter now."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "They bring a lamp and read it to him. Samarkand has counted the grain: enough to winter here, or enough to march to the wall. Not enough for both. Nobody can tell how much he heard."
         }
       }
     },
@@ -234,6 +465,58 @@
         }
       }
     },
+    "stars-night": {
+      "place": {
+        "title": "The palace roof",
+        "subtitle": "Samarkand · Winter 1404"
+      },
+      "prompt": "You bring up the book for the morning. The boy Ulugh Beg is ten and should be asleep. The court astronomer is showing him the sky.",
+      "hotspots": {
+        "great-lady": {
+          "label": "Saray Mulk Khanum",
+          "title": "The great lady",
+          "description": "She has brought up half the princes of this house, and this boy too. She has not come for the stars. His mother is in Herat, she says, and somebody must see that he keeps his fur on."
+        },
+        "astrolabe": {
+          "label": "The astrolabe",
+          "title": "The sky on a plate",
+          "description": "A brass net of stars turns over a brass plate. The astronomer moves it once, and evening becomes morning. On the rim the maker cut his name, the year, and the town he was taken from."
+        },
+        "iron-stake": {
+          "label": "The Iron Stake",
+          "title": "The star that stays",
+          "description": "The riders of the steppe call it Temir Qoziq, the Iron Stake. The others are horses tied to it, and they walk round it until morning. The boy measures with his fist: four fists above the roof. In Herat, he says, it stood lower."
+        },
+        "seven-stars": {
+          "label": "The Seven Robbers",
+          "title": "The Seven Robbers",
+          "description": "Yetti Qaroqchi. Every night they chase two white horses round the stake, and they have never caught them. Will they, asks the boy, if one waits long enough? The astronomer says that this can be calculated."
+        },
+        "roof-boy": {
+          "label": "Ulugh Beg",
+          "title": "A question",
+          "description": "The boy closes the book. He is not looking at the sky now. He is looking at you. You write down what happens, he says. What will you write about my grandfather?"
+        }
+      }
+    },
+    "boy-question": {
+      "title": "The Boy's Question · The Palace Roof",
+      "prompt": "Ulugh Beg is waiting. Nobody else is listening, and he will remember the answer.",
+      "options": {
+        "flatter": {
+          "label": "“What he wants to read.”",
+          "description": "That is how your trade works. Tonight the boy will learn more about courts than about stars."
+        },
+        "measure": {
+          "label": "“What can be counted.”",
+          "description": "How many rode out and how many came home. The boy likes numbers. His grandfather would not like these."
+        },
+        "ask-boy": {
+          "label": "“What would you write?”",
+          "description": "Nobody has ever asked him that. He holds out his hand for the pen."
+        }
+      }
+    },
     "heir-choice": {
       "title": "The Question of the Heir · 1405",
       "prompt": "Who will govern after Timur?",
@@ -255,6 +538,34 @@
     "khan-crisis": {
       "title": "The Revolt of the Steppe Khans · 1406",
       "prompt": "The khans at Sygnak refuse to recognize Shah Rukh. How will the court answer?",
+      "options": {
+        "negotiate": {
+          "label": "Negotiate with the khans",
+          "description": "Offer the khans titles and a place in the new order in exchange for their allegiance."
+        },
+        "crush": {
+          "label": "March on Sygnak",
+          "description": "The law must also be seen to have teeth. Ride out and break the revolt before it spreads through the tumens."
+        }
+      }
+    },
+    "khan-crisis-pir": {
+      "title": "The Revolt of the Steppe Khans · 1406",
+      "prompt": "The khans reject Pir Muhammad as heir. How will the court answer?",
+      "options": {
+        "negotiate": {
+          "label": "Negotiate with the khans",
+          "description": "Offer the khans titles and a place in the new order in exchange for their allegiance."
+        },
+        "crush": {
+          "label": "March on Sygnak",
+          "description": "The law must also be seen to have teeth. Ride out and break the revolt before it spreads through the tumens."
+        }
+      }
+    },
+    "khan-crisis-council": {
+      "title": "The Revolt of the Steppe Khans · 1406",
+      "prompt": "The khans refuse to answer to the new council. How will it respond?",
       "options": {
         "negotiate": {
           "label": "Negotiate with the khans",
@@ -324,6 +635,18 @@
         }
       }
     },
+    "succession-golden-by-sword": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "Sygnak falls. The surviving khans surrender their standards and swear to honor the succession."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "Timur leaves his heirs a functioning state, but its first law will always bear the memory of a broken gate."
+        }
+      }
+    },
     "succession-collapse": {
       "narration": {
         "0": {
@@ -345,6 +668,40 @@
         "1": {
           "speaker": "The Chronicle",
           "text": "This time there will be no withdrawal. Ahead, the patched-together Ottoman host and a hastily-sworn crusader coalition bar the road to the straits — and to Europe behind them."
+        }
+      }
+    },
+    "straits-camp": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "Between the army and Europe there is only water. A rider could cross it in the time it takes to cook rice. The Emir rules from Delhi to Damascus, and he does not own a single ship."
+        },
+        "1": {
+          "speaker": "Archbishop John",
+          "text": "I took your letter to Paris, lord. King Charles had it read to him twice. Then he asked me how tall a man must be to defeat Bayezid."
+        },
+        "2": {
+          "speaker": "The Chronicle",
+          "text": "The galleys down there belong to the Genoese of Pera. After the battle of Ankara they took money from both sides and ferried the defeated across."
+        }
+      }
+    },
+    "franks-letter": {
+      "title": "A Letter to the Franks · The Straits",
+      "prompt": "You hold the pen. Whoever lends the Emir ships opens the road to Constantinople. What do you write?",
+      "options": {
+        "ask-ships": {
+          "label": "Offer them open markets",
+          "description": "Their merchants may trade as far as Samarkand and pay no toll, if the galleys carry the army over."
+        },
+        "demand-ships": {
+          "label": "Remind them of Smyrna",
+          "description": "Write that the fortress of the knights fell in two weeks. They will understand that without an interpreter."
+        },
+        "write-kings": {
+          "label": "Write to the kings first",
+          "description": "Paris and Castile should hear it from you, not from those who flee. It costs weeks, and the enemy will use them."
         }
       }
     },
@@ -429,46 +786,6 @@
         "1": {
           "speaker": "The Chronicle",
           "text": "The retreat east never quite ends. The empire he spent a lifetime stitching together comes apart at the seams within a decade."
-        }
-      }
-    },
-    "succession-golden-by-sword": {
-      "narration": {
-        "0": {
-          "speaker": "The Chronicle",
-          "text": "Sygnak falls. The surviving khans surrender their standards and swear to honor the succession."
-        },
-        "1": {
-          "speaker": "The Chronicle",
-          "text": "Timur leaves his heirs a functioning state, but its first law will always bear the memory of a broken gate."
-        }
-      }
-    },
-    "khan-crisis-pir": {
-      "title": "The Revolt of the Steppe Khans · 1406",
-      "prompt": "The khans reject Pir Muhammad as heir. How will the court answer?",
-      "options": {
-        "negotiate": {
-          "label": "Negotiate with the khans",
-          "description": "Offer the khans titles and a place in the new order in exchange for their allegiance."
-        },
-        "crush": {
-          "label": "March on Sygnak",
-          "description": "The law must also be seen to have teeth. Ride out and break the revolt before it spreads through the tumens."
-        }
-      }
-    },
-    "khan-crisis-council": {
-      "title": "The Revolt of the Steppe Khans · 1406",
-      "prompt": "The khans refuse to answer to the new council. How will it respond?",
-      "options": {
-        "negotiate": {
-          "label": "Negotiate with the khans",
-          "description": "Offer the khans titles and a place in the new order in exchange for their allegiance."
-        },
-        "crush": {
-          "label": "March on Sygnak",
-          "description": "The law must also be seen to have teeth. Ride out and break the revolt before it spreads through the tumens."
         }
       }
     }
@@ -608,7 +925,11 @@
       "revolt": "The khans have signed. My brother guards the road now. His daughter learns his face from a drawing.",
       "khan-crisis": "The men from Herat brought two copies of the treaty. Only one mentions the wages of the caravan drivers.",
       "khan-crisis-pir": "Pir Muhammad’s men took the seals last night. My brother can get a letter past them. He would have to go alone.",
-      "khan-crisis-council": "Three princes have signed. My brother is still waiting at the gate. Each prince says another must pay for his horses."
+      "khan-crisis-council": "Three princes have signed. My brother is still waiting at the gate. Each prince says another must pay for his horses.",
+      "crafts-choice": "They count bricks in one column and men in the next. My brother carted both. He says the men were quieter.",
+      "prince-choice": "I sharpened the pen you wrote her name with. Whatever you say now, I did not see it.",
+      "franks-letter": "My brother has never seen the sea. He asks whether camels can be taught to like it.",
+      "boy-question": "Be careful. Children forget what we tell them and remember how we said it."
     },
     "notes": {
       "east": "Winter ledger · The horses need fodder all the way to Otrar. Every sack for the cavalry takes space on my brother’s pack train.",
@@ -620,7 +941,19 @@
       "pir-muhammad": "Yusuf · The commanders know Pir Muhammad. The men who collect the taxes fear those commanders.",
       "council-rule": "Three seals · Sharing power gives every absent prince a way to delay the vote.",
       "negotiate": "Draft treaty · Titles cost less than a campaign. They also give the khans a permanent voice.",
-      "crush": "Yusuf · My brother can guide the column. No one else knows the mountain road home."
+      "crush": "Yusuf · My brother can guide the column. No one else knows the mountain road home.",
+      "free-crafts": "Work register · Without the glaziers from Shiraz nobody here can mix the dark blue.",
+      "pay-crafts": "Yusuf · The silver for the winter fodder and the silver for the wages lie in the same chest.",
+      "keep-crafts": "Mason’s tally · Lime needs twenty days to dry. The list gives it six.",
+      "read-page": "Marriage book · The date is there too. Khalil asked for it in the middle of the night.",
+      "queen-speaks": "Yusuf · She has never lied to him in front of people. That is why he would believe her.",
+      "tear-page": "Yusuf · The pages are numbered. I numbered them.",
+      "ask-ships": "Customs roll · Without the toll on silk Tabriz cannot pay its garrison.",
+      "demand-ships": "Yusuf · A galley that is afraid sails away. It does not come closer.",
+      "write-kings": "Courier list · The last letter to Paris was ten months on the road.",
+      "flatter": "Book of Victories · Chapter four has already been rewritten twice.",
+      "measure": "Yusuf · I keep both numbers. The second one is not in the library.",
+      "ask-boy": "Exercise book · Ulugh Beg writes a clean hand and leaves wide margins."
     },
     "place": "Samarkand",
     "news": {
@@ -630,7 +963,72 @@
       "pir-muhammad": "The riders take the square. Yusuf has to ask their captain to release the mail.",
       "council-rule": "Three delegates crowd around the register. No letter goes out with only one seal.",
       "negotiate": "The road opens. The khans send their own men to witness the signing.",
-      "crush": "The square empties. Yusuf has to add his brother’s name to the levy."
+      "crush": "The square empties. Yusuf has to add his brother’s name to the levy.",
+      "free-crafts": "On the square they are selling hammers cheaply. Yusuf buys one for his brother.",
+      "pay-crafts": "The bakers have noticed the wages first. Bread costs the same, but the loaves are getting bigger.",
+      "keep-crafts": "At night the square is as bright as at dusk. Yusuf reads his lists without a lamp.",
+      "read-page": "Khalil’s horses are led across the square without their rider. Nobody asks where he is.",
+      "queen-speaks": "The women at the well say that a cradle has been ordered at court. They are laughing as they say it.",
+      "tear-page": "Somebody has paid Yusuf for a new marriage book. The old one, he says, got wet.",
+      "ask-ships": "A trader from Pera is asking on the square what a stall costs. He asks for the price of ten.",
+      "demand-ships": "Venetian glass has disappeared from the stalls. The dealers say it is being kept at home for now.",
+      "write-kings": "Two couriers leave by different gates with the same letter. Yusuf has written it out twice.",
+      "flatter": "Yusuf is ruling lines for the next book of victories. He leaves room for the numbers.",
+      "measure": "A boy with two guards is counting the camels on the square. He starts again when one lies down.",
+      "ask-boy": "A page in a child’s hand lies among the court papers. Yusuf has filed it under Victories."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "The camel drivers of the square told it for years: on the day the council met, somebody from the court carried water to their animals."
+    },
+    "1": {
+      "text": "The courier of that winter lived to be old. He liked to tell how the Emir had broken the seal with his own thumb."
+    },
+    "2": {
+      "text": "The courier of that winter never forgave himself the hours he lost on the ice. By the time he came, others had to read the letter aloud."
+    },
+    "3": {
+      "text": "High on the great mosque one blue star has your name scratched on its back. Nobody will ever see it. The tile cutters thought you should know."
+    },
+    "4": {
+      "text": "The great gate stayed unfinished for years. But in Shiraz and in Damascus there were houses with a blue star over the door, and people there knew where it came from."
+    },
+    "5": {
+      "text": "Behind the great mosque grew a quarter where five languages were spoken in one street. The children spoke a sixth, made of all the others."
+    },
+    "6": {
+      "text": "The great mosque had been built too fast. Within a few years bricks were falling on the people at prayer. The men who had laid them could have said why."
+    },
+    "7": {
+      "text": "Khalil Sultan forgave his grandfather. He never forgave the scribe who had read out the page."
+    },
+    "8": {
+      "text": "There was no child. Saray Mulk Khanum had known that very well. But Shad Mulk lived, and Khalil loved her as long as he lived."
+    },
+    "9": {
+      "text": "One page is missing from the marriage book of that year. You can still feel the edge where it was torn out."
+    },
+    "10": {
+      "text": "The heap of stones by the river is still there. Shepherds call it a grave, though nobody lies in it. One stone was taken away again. It was yours."
+    },
+    "11": {
+      "text": "Ulugh Beg grew up to trust no chronicle. He preferred the sky, because nobody could give it orders."
+    },
+    "12": {
+      "text": "On a hill outside Samarkand, Ulugh Beg built an arc of stone forty metres in radius and measured the stars: one thousand and eighteen. When people asked him why, he said that somebody had once told him to write only what can be counted."
+    },
+    "13": {
+      "text": "Among Ulugh Beg's papers lay a child's page about his grandfather. It held one sentence, crossed out three times."
+    },
+    "14": {
+      "text": "The Genoese kept the letter that promised open markets. A hundred years later their lawyers were still quoting it."
+    },
+    "15": {
+      "text": "In Pera they remembered the letter longer than the war. Every family had packed a chest that night."
+    },
+    "16": {
+      "text": "In Paris a clerk laid the Emir's letter in a chest with the treaties. It is still there: a narrow strip of paper, in Persian, and very polite."
     }
   }
 }

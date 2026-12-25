@@ -1,20 +1,23 @@
-import { PressLine } from './places/PressLine';
 import { useLayoutEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import type { PerspectiveCamera } from 'three';
 import { useExperience } from '../store';
-import { Briefing, LiberationStreet, SigningGround } from './korea/civic';
+import { LiberationStreet } from './korea/civic';
 import { DivisionCrossing, Evacuation, Reservoir, RiverFront } from './korea/fields';
 import { IncheonPort } from './korea/harbor';
+import { Truce } from './korea/Truce';
+import { KremlinStudy, Washington } from './korea/Rooms1950';
+import { Yeouido } from './korea/Yeouido';
 import type { Point } from './korea/scenery';
+import { Aftermath } from './aftermath/Aftermath';
 
 const finaleViews = {
     'neutral-korea': { at: [1, 6, 13], target: [0, 1.05, -13] },
     'red-korea': { at: [9, 10.2, 1], target: [-0.85, 0.1, -31] },
     'narrow-neck': { at: [0.6, 6.4, 41], target: [0.2, 0.4, 24.2] },
     'blue-korea': { at: [7, 10, -58], target: [0, 2, -81] },
-    'atomic-war': { at: [0.5, 7.25, 17.5], target: [0, 2, -7.06] },
-    armistice: { at: [1.6, 10.7, 22], target: [0, 1, -20] },
+    'atomic-war': { at: [2.4, 11.6, 21], target: [0, 6, -12] },
+    armistice: { at: [-6, 9.4, -30], target: [-40, 6.4, -84] },
 } satisfies Record<string, { at: Point; target: Point }>;
 
 function EndingView() {
@@ -51,20 +54,29 @@ function useStagingBeat() {
 
 export function Seoul1945({visiting=false}:{visiting?:boolean}) {
     const beat = useStagingBeat();
-    const briefing = ['division', 'truman', 'nuke-choice', 'atomic', 'macarthur-fired'].includes(beat);
-    const crossing = useExperience(s => s.beatId === 'division' && s.narrationIndex === 2);
     if(visiting)return <LiberationStreet beat="explore-seoul"/>;
-    if (crossing) return <DivisionCrossing />;
+    if (beat === 'crossing') return <DivisionCrossing />;
     return <>
-        {briefing ? <Briefing beat={beat} /> : <LiberationStreet beat={beat || 'intro'} />}
+        <LiberationStreet beat={beat || 'intro'} />
         <EndingView />
     </>;
+}
+
+export { KremlinStudy as Moscow1950 };
+
+export function Washington1950() {
+    return <><Washington /><EndingView /></>;
+}
+
+export function Seoul1983() {
+    return <><Yeouido /><EndingView /></>;
 }
 
 export function Busan1950() {
     const beat = useStagingBeat();
     return <>
         {beat === 'pusan-falls' ? <Evacuation /> : <RiverFront beat={beat || 'pusan-battle'} />}
+        <Aftermath />
         <EndingView />
     </>;
 }
@@ -83,10 +95,9 @@ export function Chosin1950() {
 }
 
 export function Panmunjom1953() {
-    const interior = useExperience(s => s.beatId === 'armistice' && s.narrationIndex > 0);
+    const signing = useExperience(s => s.beatId === 'armistice'), interior = useExperience(s => s.beatId === 'armistice' && s.narrationIndex > 0);
     return <>
-        <SigningGround interior={interior} />
-            {!interior && <PressLine/>}
+        <Truce interior={interior} signing={signing} />
         <EndingView />
     </>;
 }

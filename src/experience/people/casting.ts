@@ -5,7 +5,7 @@ import { useExperience } from '../store';
 /** Who walks the streets, and who carries a weapon, in each age of the story. */
 export type Period =
     | 'timurid' | 'colonial' | 'revolution' | 'imperial' | 'victorian' | 'edwardian' | 'petrograd'
-    | 'interwar' | 'wartime' | 'korea' | 'postwar' | 'eighties' | 'modern' | 'clinic' | 'future' | 'mars';
+    | 'interwar' | 'wartime' | 'korea' | 'postwar' | 'eighties' | 'modern' | 'clinic' | 'future' | 'lagos' | 'mars';
 
 export const townsfolk: Record<Period, string[]> = {
     timurid: ['timurid-man', 'timurid-woman', 'timurid-elder', 'timurid-man'],
@@ -17,13 +17,14 @@ export const townsfolk: Record<Period, string[]> = {
     petrograd: ['worker', 'headscarf-woman', 'coat-man', 'cap-worker', 'cap-man', 'cloche-woman'],
     interwar: ['coat-man', 'cloche-woman', 'cap-man', 'elder-coat', 'tailored-woman', 'suit-hat', 'coat-woman', 'cap-worker'],
     wartime: ['cap-man', 'tailored-woman', 'suit-hat', 'cloche-woman', 'cap-worker', 'coat-woman', 'coat-man', 'skirt-woman'],
-    korea: ['hanbok-woman', 'hanbok-man', 'coat-man', 'hanbok-woman'],
+    korea: ['hanbok-woman', 'hanbok-man', 'korea-woman', 'hanbok-elder', 'hanbok-woman', 'korea-man'],
     postwar: ['cap-man', 'coat-woman', 'suit-hat', 'tailored-woman', 'blouse-woman', 'coat-man', 'cloche-woman', 'cap-worker'],
     eighties: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-6', 'modern-man-6', 'modern-woman-2', 'modern-man-7', 'modern-woman-7', 'modern-man-8'],
     modern: ['modern-man-1', 'modern-woman-1', 'modern-man-2', 'modern-woman-2', 'modern-man-3', 'modern-woman-4', 'modern-man-4', 'modern-woman-3', 'modern-man-7', 'modern-woman-6', 'modern-man-8'],
     clinic: ['nurse', 'doctor', 'medic', 'doctor-woman'],
     future: ['future-man', 'future-woman', 'modern-man-3', 'future-woman', 'modern-woman-2'],
-    mars: ['suited'],
+    lagos: ['lagos-woman', 'future-man', 'lagos-man', 'lagos-woman-2', 'modern-man-3'],
+    mars: ['future-man', 'future-woman', 'modern-woman-2', 'modern-man-3'],
 };
 
 /** The people of a peaceful street, with a few children among them. */
@@ -50,24 +51,27 @@ export const soldiery: Record<Period, string[]> = {
     modern: ['police'],
     clinic: ['medic'],
     future: ['suited'],
-    mars: ['suited'],
+    lagos: ['suited'],
+    mars: ['spacesuit-armed'],
 };
 
 export function periodOf(environment: EnvironmentId): Period {
     switch (environment) {
-        case 'samarkand-day': case 'samarkand-dusk': case 'winter-march': case 'great-wall': case 'anatolia': return 'timurid';
+        case 'samarkand-day': case 'samarkand-dusk': case 'winter-march': case 'bibi-khanym-1404': case 'samarkand-roof-1404': case 'great-wall': case 'anatolia': return 'timurid';
         case 'philadelphia': case 'philadelphia-winter': case 'valley-forge': case 'yorktown': case 'versailles': case 'london': return 'colonial';
         case 'paris-1789': case 'paris-terror': case 'varennes': case 'valmy': case 'marengo': return 'revolution';
-        case 'senate-1825': case 'senate-1825-dusk': case 'assembly-1825': return 'imperial';
+        case 'senate-1825': case 'senate-1825-dusk': case 'assembly-1825': case 'winter-palace-1825': case 'fortress-1826': case 'siberia-1828': return 'imperial';
         case 'springfield': case 'washington-1861': case 'charleston-harbor': case 'antietam': case 'gettysburg': case 'fords-theatre': return 'victorian';
-        case 'sarajevo-1914': case 'berlin-1914': case 'marne-1914': case 'paris-1914': case 'western-front': case 'compiegne': case 'washington-1917': return 'edwardian';
-        case 'petrograd-1917': case 'smolny-1917': return 'petrograd';
-        case 'munich-1923': case 'munich-court-1924': case 'reich-office-1933': case 'berlin-1933': case 'berlin-fire-1933': case 'wolfsschanze-1944': case 'berlin-1944': return 'interwar';
-        case 'london-1940': case 'sudeten-1938': case 'midway-1942': case 'el-alamein': case 'southwick-1944': case 'channel-1944': case 'normandy-1944': return 'wartime';
+        case 'sarajevo-1914': case 'berlin-1914': case 'konopiste-1914': case 'konopiste-1916': case 'marne-1914': case 'paris-1914': case 'western-front': case 'compiegne': case 'washington-1917': return 'edwardian';
+        case 'petrograd-1917': case 'smolny-1917': case 'telegraph-1917': case 'tauride-1918': return 'petrograd';
+        case 'munich-1923': case 'munich-court-1924': case 'reich-office-1933': case 'berlin-1933': case 'berlin-fire-1933': case 'wolfsschanze-1944': case 'berlin-1944': case 'burgerbrau-1939': case 'konstanz-1939': return 'interwar';
+        case 'london-1940': case 'sudeten-1938': case 'harwich-1940': case 'scapa-1941': case 'midway-1942': case 'el-alamein': case 'southwick-1944': case 'channel-1944': case 'normandy-1944': return 'wartime';
+        case 'seoul-1983': return 'eighties';
         case 'seoul-1945': case 'busan-1950': case 'incheon-1950': case 'chosin-1950': case 'panmunjom-1953': return 'korea';
         case 'reykjavik-1986': return 'eighties';
         case 'mars-2150': return 'mars';
-        case 'earth-2100': case 'space-2200': case 'council-3000': return 'future';
+        case 'earth-2100': return 'lagos';
+        case 'space-2200': case 'council-3000': return 'future';
         case 'ai-campus': case 'ai-control': case 'ai-datacenter': case 'ai-city':
         case 'covid-hospital': case 'covid-ward': case 'covid-depot': case 'covid-city': return 'modern';
         default: return 'postwar';
@@ -106,8 +110,8 @@ export const armed = (kind: string) => Object.values(soldiery).some(kinds => kin
 /** Ground covered in a second by each gait, in metres, for a person of average height. */
 export const STEP = { stroll: .8, walk: 1.1, march: 1.05, run: 2.85, charge: 2.85 } as const;
 
-/** Metres covered in a second by a horse's walk and gallop. */
-export const HOOF = { walk: .96, run: 6 } as const;
+/** Metres covered in a second by a horse's walk, trot and gallop. */
+export const HOOF = { walk: .96, trot: 2.74, run: 6 } as const;
 /** How far a rider is lifted off the ground, in metres. */
 export const SADDLE = { horse: .64, 'horse-light': .64, 'horse-dark': .64, 'horse-grey': .64, camel: .84, donkey: .3 } as const;
 

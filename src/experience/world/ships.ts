@@ -24,7 +24,7 @@ interface Lines {
 }
 
 /** A hull drawn through its stations, with a boot-topping line, bulwark lip and cambered deck. */
-function hull({ long, beam, deck, entry, stern, flare, side, below, planks, band = '#1c1f22' }: Lines) {
+export function hull({ long, beam, deck, entry, stern, flare, side, below, planks, band = '#1c1f22' }: Lines) {
     const stations = 64, rows = [-2.4, -.9, .25, .75, 1, 2, 3];
     const half = (s: number, up: number) => {
         const bow = ease((1 - s) / entry), aft = mix(stern, 1, ease(s / .22));
@@ -71,7 +71,7 @@ function hull({ long, beam, deck, entry, stern, flare, side, below, planks, band
 
 const box = (colour: string, size: Triple, at: Triple, turn?: Triple) => piece(new BoxGeometry(...size), colour, at, turn);
 
-function rails(out: BufferGeometry[], half: (s: number, up: number) => number, long: number, deck: (s: number) => number, colour: string, from = .02, to = .96) {
+export function rails(out: BufferGeometry[], half: (s: number, up: number) => number, long: number, deck: (s: number) => number, colour: string, from = .02, to = .96) {
     const posts = Math.round(long * (to - from) / 3.4);
     for (const flank of [-1, 1]) for (let i = 0; i < posts; i++) {
         const s = mix(from, to, i / posts), n = mix(from, to, (i + 1) / posts);
@@ -83,11 +83,11 @@ function rails(out: BufferGeometry[], half: (s: number, up: number) => number, l
 }
 
 /** Windows along a wall that faces +z. */
-function ports(out: BufferGeometry[], count: number, wide: number, y: number, z: number, size = .7) {
+export function ports(out: BufferGeometry[], count: number, wide: number, y: number, z: number, size = .7) {
     for (let i = 0; i < count; i++) out.push(box('#22333c', [wide / count * .72, size, .12], [(i - (count - 1) / 2) * wide / count, y, z]));
 }
 
-function funnel(out: BufferGeometry[], at: Triple, tall: number, wide: number, colour: string, cap: string, lean = -.12) {
+export function funnel(out: BufferGeometry[], at: Triple, tall: number, wide: number, colour: string, cap: string, lean = -.12) {
     const [x, y, z] = at;
     out.push(piece(new CylinderGeometry(wide * .92, wide, tall, 22), colour, [x, y + tall / 2, z + lean * tall / 2], [lean, 0, 0], [.72, 1, 1.25]));
     out.push(piece(new CylinderGeometry(wide * .97, wide * .95, tall * .16, 22), cap, [x, y + tall * .98, z + lean * tall], [lean, 0, 0], [.72, 1, 1.25]));
@@ -95,7 +95,7 @@ function funnel(out: BufferGeometry[], at: Triple, tall: number, wide: number, c
     out.push(piece(pipe(.13, tall * 1.05, .13, 8), cap, [x, y + tall * .55, z + wide * 1.3 + lean * tall * .5], [lean, 0, 0]));
 }
 
-function turret(out: BufferGeometry[], at: Triple, face: number, barrels: number, size: number, colour: string) {
+export function turret(out: BufferGeometry[], at: Triple, face: number, barrels: number, size: number, colour: string) {
     const [x, y, z] = at, dark = '#4b565a';
     out.push(piece(new CylinderGeometry(size * .92, size, .5, 22), dark, [x, y + .25, z]));
     out.push(piece(slab([[size * .95, .3], [size * .8, 1.5], [size * .2, 2.15], [-size * .85, 2.15], [-size, 1.7], [-size, .3]], size * 1.55, .12), colour, [x, y + .1, z], [0, face > 0 ? 0 : Math.PI, 0]));
@@ -260,6 +260,51 @@ export function buildFrigate(band = '#b98a42') {
     return join(out);
 }
 
+/** A war galley of the straits, 34 metres long, with twenty oars a side and one lateen sail. */
+export function buildGalley(cloth = '#e2d5b4') {
+    const long = 34, deck = (s: number) => 1.7 + ease((.14 - s) / .14) * 1.5 + ease((s - .86) / .14) * .7, out: BufferGeometry[] = [];
+    const body = hull({ long, beam: 5, deck, entry: .4, stern: .5, flare: .2, side: '#7a4a2c', below: '#4c3626', planks: '#b08d5e', band: '#a83a2c' });
+    out.push(body.shape);
+    // the outrigger the oars rest on, and the oars at one stroke
+    for (const flank of [-1, 1]) {
+        out.push(box('#5d3a24', [.22, .2, 21], [flank * 3, 1.95, -.5]));
+        for (let i = 0; i < 20; i++) {
+            const z = -10.4 + i * 1.04;
+            out.push(piece(pipe(.045, 6.4, .06, 6), '#c7a673', [flank * 5, 1.15, z - .5], [.16, 0, flank * 1.24]), box('#c7a673', [1.3, .05, .24], [flank * 7.8, .2, z - 1], [0, flank * .16, flank * -.33]));
+            if (i % 2) out.push(box('#6d4a2e', [1.5, .12, .3], [flank * 1.3, 1.95, z]));
+        }
+    }
+    out.push(box('#8f6b43', [.8, .22, 23], [0, 2, -.5]));
+    // the beak over the stem and the striped awning over the stern
+    out.push(piece(pipe(.09, 6.2, .3, 8), '#5d3a24', [0, 2.7, 19.4], [Math.PI / 2 - .06, 0, 0]));
+    for (let i = 0; i < 9; i++) out.push(piece(new CylinderGeometry(1.75, 1.75, .56, 14, 1, true, -Math.PI / 2, Math.PI), i % 2 ? '#e8dcc0' : '#a13a34', [0, 4, -15.7 + i * .56], [-Math.PI / 2, 0, 0], [1, 1, .8]));
+    for (const flank of [-1, 1]) for (const z of [-15.6, -13.4, -11.3]) out.push(box('#6d4a2e', [.09, 1.9, .09], [flank * 1.68, 3.2, z]));
+    // the mast leans forward and carries a long yard aslant
+    out.push(piece(pipe(.13, 13, .24, 10), '#7a5634', [0, 8, 2.4], [.07, 0, 0]));
+    const low: Triple = [.4, 3.6, 11.4], high: Triple = [.4, 18.6, -5.2], run = Math.hypot(high[1] - low[1], high[2] - low[2]);
+    out.push(piece(pipe(.06, run, .14, 8), '#7a5634', [.4, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2], [-Math.atan2(low[2] - high[2], high[1] - low[1]), 0, 0]));
+    const at: number[] = [], index: number[] = [], n = 14, foot: Triple = [1, 3.4, -8.6];
+    for (let i = 0; i <= n; i++) for (let k = 0; k <= n; k++) {
+        const u = i / n, v = k / n, belly = Math.sin(Math.PI * u) * Math.sin(Math.PI * v) * 2.1;
+        // from the yard down to the sheet at the stern
+        const y = mix(low[1], high[1], u), z = mix(low[2], high[2], u);
+        at.push(mix(.5, foot[0], v) + belly, mix(y, foot[1], v), mix(z, foot[2], v));
+        if (i < n && k < n) { const a = i * (n + 1) + k; index.push(a, a + 1, a + n + 1, a + 1, a + n + 2, a + n + 1); }
+    }
+    for (const face of [0, 1]) {
+        const g = new BufferGeometry();
+        g.setAttribute('position', new BufferAttribute(new Float32Array(at), 3));
+        g.setIndex(face ? [...index].reverse() : index);
+        g.computeVertexNormals();
+        out.push(piece(g, cloth));
+    }
+    const flag = new PlaneGeometry(3.4, 1.1, 10, 1), p = flag.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 2.2) * .22);
+    flag.computeVertexNormals();
+    out.push(piece(flag, '#3f7a58', [0, 14.4, 1.2], [0, Math.PI / 2, 0]), piece(flag.clone().rotateY(Math.PI), '#3f7a58', [0, 14.4, 1.2], [0, Math.PI / 2, 0]));
+    return join(out);
+}
+
 /** The island of a wartime carrier: bridge, smokestack, tripod, radar and light guns. Forward is +z. */
 export function buildIsland() {
     const out: BufferGeometry[] = [], grey = '#66747c', light = '#7f8d93', dark = '#39444a';
@@ -296,8 +341,15 @@ export function buildIsland() {
     return join(out);
 }
 
+/** The steel door in the bow, hinged at its lower edge. */
+export function buildLandingRamp() {
+    const ramp: BufferGeometry[] = [box('#6d7a78', [2.9, 2.5, .12], [0, 1.25, 0])];
+    for (let i = 0; i < 6; i++) ramp.push(box('#55615f', [2.8, .09, .1], [0, .3 + i * .4, -.1]));
+    for (const x of [-1.36, 0, 1.36]) ramp.push(box('#55615f', [.12, 2.5, .1], [x, 1.25, .1]));
+    return join(ramp);
+}
 /** A Higgins boat, 11 metres of plywood behind a steel ramp. The deck inside is .75 above the water. */
-export function buildLandingCraft(open = false) {
+export function buildLandingCraft(open: boolean | 'no ramp' = false) {
     const out: BufferGeometry[] = [], side = '#5d6a66', inner = '#4a5654', steel = '#6d7a78', high = 2.15;
     for (const flank of [-1, 1]) {
         // sides flare out and sweep up a little towards the ramp
@@ -318,9 +370,6 @@ export function buildLandingCraft(open = false) {
     for (let i = 0; i < 9; i++) out.push(box('#6a6254', [2.8, .04, .1], [0, .79, -2 + i * .78]));
     // coxswain's stand, wheel and engine box
     out.push(box(steel, [.95, 1.15, .1], [-.9, high + .55, -2.3]), piece(new TorusGeometry(.27, .035, 6, 16), '#23282a', [-.9, high + .75, -2.52], [.4, 0, 0]), piece(pipe(.03, 2.3, .04, 6), '#23282a', [1.1, high + 1.1, -4.6]));
-    const ramp: BufferGeometry[] = [box(steel, [2.9, 2.5, .12], [0, 1.25, 0])];
-    for (let i = 0; i < 6; i++) ramp.push(box('#55615f', [2.8, .09, .1], [0, .3 + i * .4, -.1]));
-    for (const x of [-1.36, 0, 1.36]) ramp.push(box('#55615f', [.12, 2.5, .1], [x, 1.25, .1]));
-    for (const part of ramp) out.push(part.rotateX(open ? 1.86 : -.12).translate(0, open ? .7 : .55, 4.86));
+    if (open !== 'no ramp') out.push(buildLandingRamp().rotateX(open ? 1.86 : -.12).translate(0, open ? .7 : .55, 4.86));
     return join(out);
 }

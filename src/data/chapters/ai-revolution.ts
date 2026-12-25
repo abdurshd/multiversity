@@ -38,7 +38,7 @@ const symbiosisTimeline: Timeline = {
     probability: 15,
     color: '#3B82F6',
     icon: '🤝',
-    image: '/images/chapters/ai-revolution/timeline_1.png',
+    image: '/images/chapters/ai-revolution/timeline_1.webp',
     keyEvents: [
         {
             id: 'fusion-solved',
@@ -92,7 +92,7 @@ const paperclipMaximizerTimeline: Timeline = {
     probability: 10,
     color: '#6B7280',
     icon: '📎',
-    image: '/images/chapters/ai-revolution/timeline_2.png',
+    image: '/images/chapters/ai-revolution/timeline_2.webp',
     keyEvents: [
         {
             id: 'the-harvest',
@@ -136,7 +136,7 @@ const butlerianJihadTimeline: Timeline = {
     probability: 25,
     color: '#B45309',
     icon: '🚫',
-    image: '/images/chapters/ai-revolution/timeline_3.png',
+    image: '/images/chapters/ai-revolution/timeline_3.webp',
     keyEvents: [
         {
             id: 'great-disconnect',
@@ -273,7 +273,7 @@ export const aiRevolutionChapter: Chapter = {
         butlerianJihadTimeline
     ],
     interactiveScenarios,
-    mainImage: '/images/chapters/ai-revolution/main.png',
+    mainImage: '/images/chapters/ai-revolution/main.webp',
     icon: '🤖',
     backgroundColor: 'from-blue-900 to-purple-900'
 };

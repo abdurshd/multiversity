@@ -52,14 +52,12 @@ export function WinterWatch() {
         <>
             <SetMesh build={post} shadows />
             <Street
-                height={3.5}
+                height={2.95}
                 floor={0.23}
                 dress="coat"
                 lanes={[
                     [-14, -19, 1.57, 27, 17],
                     [-14, -23, 1.57, 28, 8, 1.5],
-                    [-13, -11, 0, 20, 7],
-                    [13, 10, Math.PI, 19, 6],
                 ]}
             />
             {[-7.54, 6.7].flatMap((x) =>

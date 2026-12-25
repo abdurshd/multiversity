@@ -1,12 +1,19 @@
 /* The last step of every picture: contact shadows, glow, light shafts, lens focus and film colour. */
-import { useEffect, useMemo } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Bloom, BrightnessContrast, EffectComposer, HueSaturation, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
+import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { DepthOfFieldEffect, ToneMappingMode } from 'postprocessing';
-import { Vector3 } from 'three';
+import { Vector3, type Uniform } from 'three';
 import { useExperience } from '../store';
+import type { EnvironmentId } from '../types';
 import { SunBeams } from './beams';
-import { daylight, subjects } from './subjects';
+import { FaceLight } from './FaceLight';
+import { Expose, Film } from './grade';
+import { flash } from './flash';
+import { filmOf, lightOf } from './light';
+import { useSkyMood } from './skyMood';
+import { daylight, portrait, refocus, subjects } from './subjects';
+import { useVisit } from '../story/visit';
 
 const spot = new Vector3(), aim = new Vector3();
 
@@ -17,16 +24,16 @@ function useLens() {
     useFrame(({ camera }, dt) => {
         const { phase } = useExperience.getState();
         let best = 1, distance = 0;
-        if (phase === 'cinematic' || phase === 'choice') for (const person of subjects) {
-            person.getWorldPosition(spot);
+        if (phase === 'cinematic' || phase === 'choice' || portrait.on) for (const person of subjects) {
+            person.localToWorld(spot.set(0, 3.2, 0));
             const away = spot.distanceTo(camera.position);
             if (away > 46) continue;
-            spot.y += 2.4;
             aim.copy(spot).project(camera);
             const off = Math.hypot(aim.x, aim.y * .6);
             if (aim.z < 1 && off < best) { best = off; distance = away; }
         }
-        const ease = 1 - Math.exp(-Math.min(dt, .1) * 3.2), coc = lens.cocMaterial;
+        const ease = refocus.now ? 1 : 1 - Math.exp(-Math.min(dt, .1) * 3.2), coc = lens.cocMaterial;
+        refocus.now = false;
         // the closer the face, the softer everything behind it
         lens.bokehScale += ((distance ? Math.min(2.6, 34 / distance) : 0) - lens.bokehScale) * ease;
         if (distance) {
@@ -51,21 +58,54 @@ function useBeams() {
     return beams;
 }
 
-function Lens() {
-    return <><primitive object={useBeams()} /><primitive object={useLens()} /></>;
+function Beams() {
+    return <primitive object={useBeams()} />;
 }
 
-export function Finish({ ultra, tint, contrast, edge }: { ultra: boolean; tint: number; contrast: number; edge: number }) {
-    return (
-        <EffectComposer key={ultra ? 'ultra' : 'high'} multisampling={ultra ? 4 : 0} enableNormalPass={false}>
-            <N8AO halfRes={!ultra} aoRadius={2.8} distanceFalloff={1.1} intensity={1.35} quality={ultra ? 'high' : 'medium'} color="#252a31" />
-            {ultra ? <Lens /> : <></>}
+function Lens() {
+    return <primitive object={useLens()} />;
+}
+
+/** The film a place is seen on. */
+function useFilm(environment: EnvironmentId, fighting: boolean) {
+    // the taxis to the Marne drive by night through a country that is otherwise seen in the sun
+    const dark = useExperience(s => { const beat = s.script?.beats[s.beatId]; return beat?.kind === 'ride' && beat.course === 'marne'; });
+    const mood = useSkyMood(s => s.mood);
+    const open = useRef(1);
+    const [expose, film] = useMemo(() => [new Expose(), new Film()] as const, []);
+    useEffect(() => () => { expose.dispose(); film.dispose(); }, [expose, film]);
+    useLayoutEffect(() => {
+        const grade = filmOf(mood?.film ?? (mood?.night || dark ? 'night' : lightOf(environment).film ?? 'clear'));
+        film.load(fighting ? { ...grade, contrast: (grade.contrast ?? .1) + .04 } : grade);
+        open.current = grade.expose ?? 1;
+    }, [film, environment, mood, fighting, dark]);
+    useFrame((_, delta) => {
+        flash.power *= Math.exp(-Math.min(delta, .1) * 1.7);
+        (expose.uniforms.get('power') as Uniform<number>).value = open.current * (1 + flash.power);
+    });
+    return [expose, film] as const;
+}
+
+export function Finish({ ultra, environment, fighting, edge }: { ultra: boolean; environment: EnvironmentId; fighting: boolean; edge: number }) {
+    // the composer switches the renderer's own clearing off; when a slow machine drops these effects it has to come back on
+    const gl = useThree(s => s.gl);
+    useEffect(() => () => { gl.autoClear = true; }, [gl]);
+    const [expose, film] = useFilm(environment, fighting);
+    // a talk face to face has a soft background on every card that runs these effects
+    const near = !!useVisit();
+    return <>
+        <FaceLight />
+        {/* effects that read the depth need the multisampled buffer: without it the depth is read while it is still being written to */}
+        <EffectComposer key={ultra ? 'ultra' : near ? 'near' : 'high'} multisampling={ultra ? 4 : near ? 2 : 0} enableNormalPass={false}>
+            <N8AO halfRes={!ultra} aoRadius={2.4} distanceFalloff={1} intensity={1.9} quality={ultra ? 'high' : 'medium'} color="#1c2129" />
+            {ultra ? <Beams /> : <></>}
+            {ultra || near ? <Lens /> : <></>}
             <Bloom intensity={ultra ? .46 : .38} luminanceThreshold={1.04} luminanceSmoothing={.2} mipmapBlur />
+            <primitive object={expose} />
             <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-            <HueSaturation saturation={tint} />
-            <BrightnessContrast contrast={contrast} brightness={-.018} />
+            <primitive object={film} />
             <Vignette offset={.24} darkness={edge} />
             <SMAA />
         </EffectComposer>
-    );
+    </>;
 }

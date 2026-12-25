@@ -1,14 +1,16 @@
 import { readDiscovered, writeLocal } from './progress';
 export { readDiscovered } from './progress';
 import { finishLesson } from './tutorial';
-import { sites } from './story/sites';
+import { himself, sites } from './story/sites';
 import { create } from 'zustand';
 import type {
     Beat,
     BattleOutcome,
+    CinematicBeat,
     EndingDef,
     ExperiencePhase,
     ExperienceScript,
+    RideTime,
     StatEffects,
     StatKey,
 } from './types';
@@ -34,13 +36,6 @@ export interface Checkpoint {
 export interface HistoryEcho {
     historical: boolean;
     at: number;
-}
-
-/** Share of decisions with a real counterpart that broke from history, 0-100. */
-export function divergence(decisions: Decision[]): number {
-    const known = decisions.filter((d) => d.historical !== undefined);
-    if (!known.length) return 0;
-    return Math.round((known.filter((d) => d.historical === false).length / known.length) * 100);
 }
 
 export interface World {
@@ -89,6 +84,8 @@ interface ExperienceState {
     /** Resolved ending (ending phase). */
     ending: EndingDef | null;
     battleOutcome: BattleOutcome | null;
+    /** How a ride ended, once the goal is reached; its last lines are being told. */
+    rideTime: RideTime | null;
     /** Bumped to force-remount the battle view per battle beat. */
     battleRunKey: number;
     decisions: Decision[];
@@ -106,6 +103,8 @@ interface ExperienceState {
     gotoBeat: (beatId: string) => void;
     advanceNarration: () => void;
     skipCinematic: () => void;
+    arrive: (time: RideTime) => void;
+    skipRide: () => void;
     openHotspot: (id: string | null) => void;
     visitHotspot: (id: string) => void;
     choose: (effects: StatEffects | undefined, flags: string[] | undefined, next: string, optionId?: string) => void;
@@ -126,9 +125,13 @@ function phaseFor(beat: Beat): ExperiencePhase {
         case 'explore': return 'explore';
         case 'choice': return 'choice';
         case 'battle': return 'battle';
+        case 'ride': return 'ride';
         case 'ending': return 'ending';
     }
 }
+
+/** Where a cinematic leads: its first matching road, or the usual one. */
+const following = (beat: CinematicBeat, flags: string[]) => beat.byFlag?.find(([flag]) => flags.includes(flag))?.[1] ?? beat.next;
 
 export const useExperience = create<ExperienceState>((set, get) => ({
     script: null,
@@ -144,6 +147,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     visitedHotspots: [],
     ending: null,
     battleOutcome: null,
+    rideTime: null,
     battleRunKey: 0,
     decisions: [],
     checkpoints: [],
@@ -155,6 +159,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
     loadScript: (script) =>
         set({
             script,
+            rideTime: null,
             phase: 'loading',
             beatId: script.startBeat,
             previousBeatId: '',
@@ -203,29 +208,51 @@ export const useExperience = create<ExperienceState>((set, get) => ({
             previousBeatId: s.beatId === beatId ? s.previousBeatId : s.beatId,
             phase,
             narrationIndex: 0,
+            rideTime: null,
             activeHotspotId: null,
             focusId: null,
-            dispatchPending: false, survey: true, inspection: -1, recordOpen: false,
+            dispatchPending: false, survey: true, inspection: -1,
+            // a player who was the witness has already seen what became of him
+            recordOpen: beat.kind === 'ending' && s.decisions.some(d => himself.has(d.beatId)),
             battleRunKey: beat.kind === 'battle' ? s.battleRunKey + 1 : s.battleRunKey,
         }));
         if (beat.kind === 'ending') get().resolveEnding();
     },
 
     advanceNarration: () => {
-        const { script, beatId, narrationIndex } = get();
+        const { script, beatId, narrationIndex, rideTime } = get();
         const beat = script?.beats[beatId];
+        if (beat?.kind === 'ride' && rideTime) {
+            if (narrationIndex + 1 < beat.arrivals[rideTime].narration.length) set({ narrationIndex: narrationIndex + 1 });
+            else get().gotoBeat(beat.next);
+            return;
+        }
         if (!beat || beat.kind !== 'cinematic') return;
         if (narrationIndex + 1 < beat.narration.length) {
             set({ narrationIndex: narrationIndex + 1, dispatchPending:false });
         } else {
-            get().gotoBeat(beat.next);
+            get().gotoBeat(following(beat, get().flags));
         }
     },
 
     skipCinematic: () => {
         const { script, beatId } = get();
         const beat = script?.beats[beatId];
-        if (beat?.kind === 'cinematic') get().gotoBeat(beat.next);
+        if (beat?.kind === 'cinematic') get().gotoBeat(following(beat, get().flags));
+    },
+
+    arrive: (time) => {
+        const { script, beatId, rideTime } = get();
+        const beat = script?.beats[beatId];
+        if (beat?.kind !== 'ride' || rideTime) return;
+        get().addFlags([beat.arrivals[time].flag]);
+        set({ rideTime: time, narrationIndex: 0 });
+    },
+
+    skipRide: () => {
+        const { script, beatId } = get();
+        const beat = script?.beats[beatId];
+        if (beat?.kind === 'ride') get().gotoBeat(beat.next);
     },
 
     openHotspot: (id) => {
@@ -258,7 +285,6 @@ export const useExperience = create<ExperienceState>((set, get) => ({
                 const known = beat.options.some((o) => o.historical);
                 if(!get().preview) {
                     finishLesson(known ? 'choice' : 'fictional');
-                    if (beat.id === 'negotiation') finishLesson('seals');
                 }
                 const historical = known ? option.historical === true : undefined;
                 set((s) => ({
@@ -274,7 +300,7 @@ export const useExperience = create<ExperienceState>((set, get) => ({
         get().gotoBeat(next);
         // Commit the choice atomically. Show its effect on the home street
         // before starting the destination scene or its battle clock.
-        if (site && beat?.kind === 'choice' && decision?.beatId === beatId) {
+        if (site && beat?.kind === 'choice' && decision?.beatId === beatId && !himself.has(beatId)) {
             set({ dispatchPending: true });
         }
     },
@@ -331,7 +357,9 @@ export const useExperience = create<ExperienceState>((set, get) => ({
             })
             .sort((a, b) => b.priority - a.priority);
         const chosen = matches[0] ?? script.endings.find((e) => e.id === script.defaultEnding);
-        const ending = chosen ? { ...chosen, epilogue: chosen.epilogue.filter(({ when }) => !when || flags.includes(when)) } : null;
+        const told = chosen?.epilogue.filter(({ when }) => !when || flags.includes(when)) ?? [];
+        told.splice(Math.max(1, told.length - 1), 0, ...(script.memories ?? []).filter(({ when, unless }) => flags.includes(when) && !(unless && flags.includes(unless))));
+        const ending = chosen ? { ...chosen, epilogue: told } : null;
         const known = get().discovered;
         const newWorld = !!ending && !known.includes(ending.id);
         const discovered = ending && newWorld ? [...known, ending.id] : known;

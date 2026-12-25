@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import * as THREE from 'three';
+import type { Clearance } from './clearance';
 
 /** Per-frame walking state, read by the camera and written by the player figure. Not React state. */
 export const walker = {
@@ -8,8 +9,26 @@ export const walker = {
     goal: null as THREE.Vector3 | null,
     /** Hotspot to open on arrival at the goal. */
     goalHotspot: null as string | null,
+    /** Deed to do on arrival, as `deed:step`. */
+    goalAct: null as string | null,
     active: false,
+    /** Scene units in a metre for the player's figure. */
+    metre: 1,
+    /** Where the figure faces, and how fast it goes: 1 walking, up to 1.75 running. */
+    heading: 0,
+    pace: 0,
+    /** Run to the clicked place. */
+    hurry: false,
+    /** What stands around the street, once the set is up. */
+    plan: null as Clearance | null,
+    /** Carts, cars and animals on the move, as circles. Whoever drives them keeps these up to date. */
+    movers: [] as Mover[],
+    /** Where the lens is. High vehicles keep clear of it as they do of the player. */
+    lens: new THREE.Vector3(),
 };
+
+/** `top` is how high it reaches in the scene, for whatever can stand between the lens and the player. */
+export interface Mover { x: number; z: number; r: number; top?: number }
 
 interface WalkHud {
     /** Wayfinding commands need a mounted walker to receive the destination. */
@@ -31,7 +50,9 @@ export const useWalkHud = create<WalkHud>((set) => ({
 }));
 
 /** Send the player to a hotspot; it opens when they arrive. */
-export function walkTo(x: number, z: number, hotspotId?: string) {
+export function walkTo(x: number, z: number, hotspotId?: string, hurry = false, act?: string) {
+    walker.hurry = hurry;
     walker.goal = new THREE.Vector3(x, 0, z);
     walker.goalHotspot = hotspotId ?? null;
+    walker.goalAct = act ?? null;
 }

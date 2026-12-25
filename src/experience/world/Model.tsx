@@ -4,7 +4,7 @@ import type { Vec3 } from '../types';
 
 /** A finished model, painted by its own vertices. */
 export function Model({ build, position, rotation, scale = 1, roughness = .62, metalness = .22, grain = 'metal', both = false, paint: coat }: {
-    build: () => BufferGeometry; position?: Vec3; rotation?: Vec3; scale?: number; roughness?: number; metalness?: number; grain?: 'metal' | 'none';
+    build: () => BufferGeometry; position?: Vec3; rotation?: Vec3; scale?: number | Vec3; roughness?: number; metalness?: number; grain?: 'metal' | 'none';
     /** Draws the back of thin cloth too. */
     both?: boolean;
     /** One colour for a model that carries none of its own. */

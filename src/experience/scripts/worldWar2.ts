@@ -1,7 +1,11 @@
 /* World War II interactive episode: Munich 1938 → six realities. The player
    leads the Allies. No Nazi symbols are shown; German forces appear only in
    field grey with the plain cross on their vehicles. */
-import type { BattleConfig, Beat, ExperienceScript } from '../types';
+import type { BattleConfig, Beat, CameraShot, ExperienceScript, Vec3 } from '../types';
+
+/** Metres on the quays of Harwich and Scapa Flow, which stand above the water. */
+const pier = (x: number, y: number, z: number): Vec3 => [x * 2.84, 8.5 + y * 2.84, z * 2.84];
+const focus = (position: Vec3, target: Vec3): CameraShot => ({ path: [position, position], lookPath: [target], duration: 1 });
 
 const CZECH_1938 = { side: 'player' as const, color: '#71835d', accentColor: '#bf543c', helmet: 'adrian' as const };
 const BRITISH_DESERT = { side: 'player' as const, color: '#baa46f', accentColor: '#aa593d', helmet: 'brodie' as const };
@@ -22,7 +26,7 @@ const sudeten: BattleConfig = {
         "1 October 1938. There was no deal at Munich, and the German army has crossed the border. Czechoslovakia has 1.25 million men under arms and a chain of new concrete forts in the mountains. Hold the line until France and Britain can strike from the west.",
     player: { ...CZECH_1938, name: 'Czechoslovak Army', infantry: 120, cavalry: 10, archers: 36, attack: 1.0, defense: 1.25 },
     enemy: { ...GERMAN_GREY, name: 'German Second and Tenth Armies', infantry: 150, cavalry: 16, archers: 30, attack: 1.15, defense: 1.0 },
-    onVictory: 'hitler-falls',
+    onVictory: 'explore-truce',
     onDefeat: 'czech-falls',
     events: [
         {
@@ -305,7 +309,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             next: `explore-southwick${s}`,
             shots: [
                 { path: [[12, 9.2, 31], [5, 7.8, 24]], lookPath: [[0, 6.1, -18]], duration: 8, fov: 53 },
-                { path: [[43, 42, 196], [33, 42, 185]], lookPath: [[-15, 34, 234]], duration: 8, fov: 54 },
+                { path: [[-21, 5.4, 22], [-15, 5, 19]], lookPath: [[11, 3.4, -8]], duration: 8, fov: 50 },
                 { path: [[7.7, 5.3, 7], [6.9, 5.1, 4.8]], lookPath: [[1, 4.1, -12]], duration: 8, fov: 47 },
             ],
             narration: alameinWon
@@ -383,7 +387,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             prompt: alameinWon
                 ? 'Rain is lashing the windows. Stagg says the break in the weather will come. The commanders are silent, waiting for Eisenhower.'
                 : 'The fleet is short of landing craft after the long war in Africa. Stagg expects a brief break in the storm. Can Eisenhower risk the crossing?',
-            camera: { position: [4, 5.8, 13], target: [0, 3.9, -5] },
+            camera: { position: [4, 7.4, 12.6], target: [0.4, 0.8, -4.5] },
             options: [
                 {
                     id: 'go', historical: true,
@@ -423,7 +427,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             kind: 'cinematic',
             id: `omaha-landing${s}`,
             environment: 'normandy-1944',
-            next: `omaha-go${s}`,
+            next: `ride-omaha${s}`,
             shots: [
                 { path: [[-14, 4.2, 127], [-14, 5.6, 116]], lookPath: [[-23, 2.3, 101], [-22, 3, 94]], duration: 8, fov: 52 },
                 { path: [[-8, 9, 72], [-8, 17, 57]], lookPath: [[2, 12, -54]], duration: 8, fov: 54 },
@@ -434,6 +438,34 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
                     : 'Normandy, dawn on 6 June 1944. Some landing craft are still in the Mediterranean after the long war in Africa. A smaller first wave heads for Omaha.', hold: 4 },
                 { speaker: 'The Chronicle', text: 'At Omaha, the bombers have dropped their loads too far inland in the cloud. The bunkers on the bluffs are untouched, and German machine gunners are waiting.', hold: 4 },
             ],
+        },
+        [`ride-omaha${s}`]: {
+            kind: 'ride', id: `ride-omaha${s}`, environment: 'normandy-1944', course: 'omaha', next: `omaha-go${s}`,
+            place: { title: 'Off Omaha Beach', subtitle: '6 June 1944, before half past six' },
+            prompt: 'You steer a landing craft with thirty men aboard. A and D turn the wheel, W faster, S slower. Or hold the mouse to the left or right.',
+            calls: [
+                { at: 0.17, speaker: 'Young soldier', text: 'Is it far? I only want to stand on something that keeps still.' },
+                { at: 0.36, speaker: 'Sergeant', text: 'Those are our battleships. Heads down, boys, and keep your rifles dry.' },
+                { at: 0.53, speaker: 'Sergeant', text: 'The tide is carrying us east. Steer against it, coxswain.' },
+                { at: 0.75, text: 'Steel and timber, half under water. Mines are tied to the posts.' },
+                { at: 0.94, speaker: 'Sergeant', text: 'Sand! Stand by the ramp!' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'omaha-boat-early',
+                    narration: [
+                        { speaker: 'Sergeant', text: 'Ramp down! Go, and keep apart!' },
+                        { speaker: 'The Chronicle', text: 'Thirty men wade towards the sand. You have to turn back at once, because the next thirty are already waiting at the ship.' },
+                    ],
+                },
+                late: {
+                    flag: 'omaha-boat-late',
+                    narration: [
+                        { speaker: 'Sergeant', text: 'This is not our stretch of beach. Never mind. Ramp down!' },
+                        { speaker: 'The Chronicle', text: 'The tide has carried most of the boats too far east this morning. Hardly anyone on the sand stands where the plan had put him.' },
+                    ],
+                },
+            },
         },
         [`omaha-go${s}`]: { kind: 'battle', id: `omaha-go${s}`, environment: 'normandy-1944', battle: omaha('go', alameinWon) },
         [`omaha-delay${s}`]: { kind: 'battle', id: `omaha-delay${s}`, environment: 'normandy-1944', battle: omaha('delay', alameinWon) },
@@ -448,11 +480,23 @@ export const worldWar2Script: ExperienceScript = {
     initialStats: { chaos: 50, freedom: 40, diplomacy: 45, strength: 35 },
     defaultEnding: 'allied-victory',
 
+    memories: [
+        { when: 'omaha-boat-early', text: 'The coxswain made nine trips that day. He never found out how many of the first thirty came home.' },
+        { when: 'omaha-boat-late', text: 'Years later, two men from the same landing craft met by chance at a railway station. What both of them remembered was how young the boy at the wheel had been.' },
+        { when: 'raised-sandbags', text: 'The sandbags before Parliament rotted in their first winter and were filled again. One warden always claimed that the lowest row had been laid by a passer-by.' },
+        { when: 'tea-for-number-88', text: 'The mug from Harwich turned up again, with a chipped rim. On the bottom somebody had scratched a number: 88.' },
+        { when: 'soup-for-the-prisoner', text: 'A baker in Zwickau put caraway in his potato soup. When people asked him where he had learned that, he said: from an officer.' },
+    ],
+
     characters: {
         churchill: {
             id: 'churchill', name: 'Winston Churchill', role: 'Member of Parliament, Prime Minister from May 1940',
             face: '/images/chapters/world-war-2/faces/winston-churchill.webp',
             outfit: 'homburg', skin: '#efc3a6', hair: '#c9b8a0', robe: '#1f2026', accent: '#2a3a6a', breeches: '#2a2a30',
+        },
+        rathbone: {
+            id: 'rathbone', name: 'Eleanor Rathbone', role: 'Independent Member of Parliament', face: '',
+            outfit: 'frock-coat', skin: '#e6c2aa', hair: '#c9c4ba', robe: '#25262c', accent: '#d9d4c8', breeches: '#25262c',
         },
         roosevelt: {
             id: 'roosevelt', name: 'Franklin D. Roosevelt', role: '32nd President of the United States',
@@ -484,9 +528,9 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'london-1940',
             next: 'explore-london',
             shots: [
-                { path: [[44, 13, 86], [42, 12, 72]], lookPath: [[49, 22.8, -26]], duration: 7, fov: 53 },
+                { path: [[6, 7.4, 47], [0, 6, 42.5]], lookPath: [[-13, 6.4, 24], [-12.5, 5.6, 26]], duration: 8, fov: 52 },
                 { path: [[8, 12, 99], [14, 10, 87]], lookPath: [[12, 12, -27]], duration: 6, fov: 43 },
-                { path: [[-12, 8, 19], [-5, 6, 15]], lookPath: [[-15, 2, 15], [-8, 3, 5]], duration: 6, fov: 49 },
+                { path: [[25, 5.6, 44], [28.6, 5, 41]], lookPath: [[34, 5.6, 24], [34, 5, 27]], duration: 8, fov: 48 },
                 { path: [[9, 4.8, 14], [8, 4.6, 10]], lookPath: [[4, 4.35, -4]], duration: 8, fov: 44 },
             ],
             narration: [
@@ -503,6 +547,18 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'london-1940',
             prompt: 'Look around Westminster. Speak to Churchill when you’re ready for Munich.',
             camera: { position: [36, 26, 115], target: [22, 19, -23] },
+            deeds: [
+                {
+                    id: 'sandbag', at: [11.4, 1.21, 12], verb: 'Pick up a sandbag',
+                    carry: { thing: 'sandbag', to: [9, 0.16, -8.6], verb: 'Add it to the wall' },
+                    flag: 'raised-sandbags', name: 'Air-raid warden',
+                    reply: 'Filled in Hyde Park this morning, where they are digging the trenches. If the bombers come, this door will hold a little longer than the rest.',
+                },
+            ],
+            murmurs: [
+                { id: 'somme', kind: 'suit-hat', at: [21.4, 0.16, 14.6], facing: -0.8, clip: 'wait', tint: '#4a4d55', line: 'I still have my helmet from the Somme. I hoped my boy would never ask for it.' },
+                { id: 'masks', kind: 'coat-woman', at: [1.6, 0.16, 9], facing: 0.7, clip: 'wait', tint: '#6a4f58', line: 'We tried on our gas masks last night. They had none small enough for the baby.' },
+            ],
             hotspots: [
                 {
                     id: 'commons',
@@ -587,9 +643,9 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'sudeten-1938',
             next: 'sudeten-battle',
             shots: [
-                { path: [[5, 4, 53], [10, 5, 50]], lookPath: [[0, 2.8, 69]], duration: 7, fov: 54 },
-                { path: [[13, 5, 51], [20, 15, 30], [15, 26, 7]], lookPath: [[0, 3.1, 68], [0, 4, 63]], duration: 9, fov: 51 },
-                { path: [[-23, 12, 61], [-18, 7, 49]], lookPath: [[-11, 3.5, 66]], duration: 7, fov: 49 },
+                { path: [[-43, 5.4, 57], [-37, 5, 59.5]], lookPath: [[-10, 5, 73], [-6, 5.4, 74]], duration: 8, fov: 50 },
+                { path: [[17, 6, 50], [26, 13, 34], [30, 27, 8]], lookPath: [[0, 5, 78], [0, 4, 70]], duration: 9, fov: 52 },
+                { path: [[47, 11.5, 97], [42, 9.4, 90]], lookPath: [[10, 3, 30], [6, 3, 24]], duration: 8, fov: 52 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Chamberlain flies home with no agreement. Britain and France mobilise. On 1 October 1938, German troops cross the Czechoslovak border anyway.', hold: 4 },
@@ -598,18 +654,131 @@ export const worldWar2Script: ExperienceScript = {
             ],
         },
         'sudeten-battle': { kind: 'battle', id: 'sudeten-battle', environment: 'sudeten-1938', battle: sudeten },
+        // ── Three weeks in the forts: two quiet nights ───────────────────
+        'explore-truce': {
+            kind: 'explore',
+            id: 'explore-truce',
+            environment: 'sudeten-1938',
+            place: { title: 'The Border Forts, Bohemia', subtitle: '23 October 1938, before dawn' },
+            prompt: 'You are a Czech lieutenant, and you speak German. After three weeks of fighting a major has come through the wire with a white towel. Look around, then hear him.',
+            camera: { position: [26, 11, 44], target: [2, 3, 74] },
+            deeds: [
+                {
+                    id: 'soup', at: [-14.2, 1.5, 61], verb: 'Take the soup',
+                    carry: { thing: 'flask', to: [8, 0.1, 62.4], verb: 'Give it to the prisoner' },
+                    flag: 'soup-for-the-prisoner', name: 'The prisoner',
+                    reply: 'Soup, with meat in it! We have had none since Dresden. You know, you are the first Czech I have ever talked to. I had expected something else.',
+                },
+            ],
+            murmurs: [
+                { id: 'corporal', kind: 'adrian', at: [-1.4, 0.1, 66.4], facing: 0.4, clip: 'wait', tint: '#6f7b52', line: 'Three weeks, Lieutenant. In the newspapers they gave us three days.' },
+                { id: 'gunner', kind: 'adrian', at: [20.4, 0.1, 61.6], facing: 2.6, clip: 'look', tint: '#67734c', line: 'It is so quiet that I can hear the brook. I had forgotten that there was a brook.' },
+            ],
+            hotspots: [
+                {
+                    id: 'prisoner', position: [9.4, 3.2, 64], closeUp: focus([4.6, 4, 58], [9.4, 1.6, 64]),
+                    label: 'The Prisoner', icon: '🧣', title: 'Nineteen, from Zwickau',
+                    description: '"They told us you would throw flowers," he says. He has a hole in his boot and a letter that he wants posted. He asks if you will shoot him now or in the morning.',
+                },
+                {
+                    id: 'fort', position: [-3, 4.4, 70], closeUp: focus([-7, 4, 66], [0, 4, 80]),
+                    label: 'The Blockhouse', icon: '🧱', title: 'Marks in Chalk',
+                    description: 'Outside, the concrete is pitted by three weeks of shells. Inside there are marks in chalk by the door: one for each day, and next to them, smaller, one for each man.',
+                    effects: { strength: 2 },
+                },
+                {
+                    id: 'telephone', position: [15.6, 2.6, 60.4], closeUp: focus([10, 4, 55], [15.6, 1.4, 60.4]),
+                    label: 'The Field Telephone', icon: '☎️', title: 'Prague on the Line',
+                    description: 'Headquarters has set the counter-attack for six. The French are in the Saarland. For the first time the men over there are short of everything: petrol, shells, sleep.',
+                },
+                {
+                    id: 'major', position: [0.4, 3.6, 56.4], closeUp: focus([5.4, 4, 62], [0.4, 2, 56]),
+                    label: 'The Major with the Towel', icon: '🏳️', title: 'Forty-Eight Hours',
+                    description: '"There are officers in Berlin who will arrest him," he says. "General Halder has the order in his desk. But if you attack at six, every regiment they need will be on its way here. Give us two quiet nights."',
+                    advancesTo: 'truce-choice',
+                },
+            ],
+        },
+        'truce-choice': {
+            kind: 'choice',
+            id: 'truce-choice',
+            environment: 'sudeten-1938',
+            title: 'The Forts · Two Quiet Nights',
+            prompt: 'It could be the end of Hitler. It could be a trick to bring up guns. The attack is set for six o\'clock.',
+            camera: { position: [7.4, 4.6, 65.4], target: [0.2, 2.4, 55.6] },
+            options: [
+                {
+                    id: 'hold-fire', label: '"Nobody Fires Until Tuesday."', icon: '🤫',
+                    description: 'Tell Prague what you have heard, put your name under it and keep the guns quiet for two nights. If he is lying, the forts will pay for it.',
+                    effects: { diplomacy: 8, chaos: -6 }, flags: ['held-fire'], next: 'hitler-falls',
+                },
+                {
+                    id: 'strike-on', label: '"We Attack at Six."', icon: '⚔️',
+                    description: 'Use the one good hour that this war has given you. The major goes down to the cellar with the other prisoners.',
+                    effects: { strength: 6, chaos: 8 }, flags: ['struck-on'], next: 'czech-falls',
+                },
+            ],
+        },
         'hitler-falls': {
             kind: 'cinematic',
             id: 'hitler-falls',
             environment: 'sudeten-1938',
-            next: 'ending',
+            next: 'terms-choice',
             shots: [
-                { path: [[16, 6, 47], [25, 12, 29]], lookPath: [[2, 3, 67], [0, 4, 68]], duration: 8, fov: 49 },
+                { path: [[-40, 5.4, 56], [-34, 7, 50]], lookPath: [[-14, 4.6, 70], [-8, 5, 74]], duration: 8, fov: 50 },
                 { path: [[-27, 4.5, -81], [-26, 4.0, -83.8]], lookPath: [[-30, 1.7, -86.8]], duration: 8, fov: 43 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The border forts hold for three weeks. French divisions push into the Saarland, and the Royal Navy blockades Germany\'s ports. The war Hitler promised would be short is going badly.', hold: 4 },
                 { speaker: 'The Chronicle', text: 'In November, General Halder and his fellow officers act. Hitler is arrested in the Reich Chancellery, and the new military government asks for an armistice.', hold: 4 },
+            ],
+        },
+        'terms-choice': {
+            kind: 'choice',
+            id: 'terms-choice',
+            environment: 'sudeten-1938',
+            title: 'Armistice · Who Signs for Germany?',
+            prompt: 'Hitler is in a cell. The generals want to keep two things: the army, and the government. The Czech delegate asks you, because you have looked these men in the eye.',
+            camera: { position: [-24.9, 5.5, -83], target: [-31.4, 2.3, -95] },
+            options: [
+                {
+                    id: 'free-vote', label: '"First, They Vote Again."', icon: '🗳️',
+                    description: 'No peace until the prisons are open and every banned party is back on the ballot paper. The generals may get up from the table, and then the war goes on.',
+                    effects: { freedom: 12, chaos: 4 }, flags: ['free-vote'], next: 'first-ballot',
+                },
+                {
+                    id: 'army-state', label: '"Let the Generals Govern."', icon: '🎖',
+                    description: 'Sign tonight, and nobody dies tomorrow. The officers who built Hitler\'s army keep it, and promise to behave.',
+                    effects: { strength: 6, freedom: -8, chaos: -4 }, flags: ['army-state'], next: 'generals-sign',
+                },
+            ],
+        },
+        'first-ballot': {
+            kind: 'cinematic',
+            id: 'first-ballot',
+            environment: 'sudeten-1938',
+            next: 'ending',
+            shots: [
+                { path: [[-30.2, 4.9, -84.4], [-31, 4.7, -85.2]], lookPath: [[-35.6, 3.1, -92.4]], fov: 44, duration: 8 },
+                { path: [[-34, 5, 58], [-29, 5.4, 55]], lookPath: [[-14, 3.6, 68], [-10, 4, 72]], fov: 48, duration: 8 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The generals get up from the table twice. The third time they stay seated. An old Social Democrat is brought from a camp to read the paper, and he reads every line.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'In the forts the men hear it on the field telephone. The boy from Zwickau asks what one does with a ballot paper. He has never held one.', hold: 3.8 },
+            ],
+        },
+        'generals-sign': {
+            kind: 'cinematic',
+            id: 'generals-sign',
+            environment: 'sudeten-1938',
+            next: 'ending',
+            shots: [
+                { path: [[-27, 5, -84.2], [-27.8, 4.8, -85]], lookPath: [[-30.6, 3, -97]], fov: 40, duration: 8 },
+                { path: [[22, 5, 58], [18, 5.4, 55]], lookPath: [[8, 3.4, 70]], fov: 48, duration: 8 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'It takes eleven minutes. They use their own pens. One of them asks whether the army may keep its new tanks, and somebody says: we shall see.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'The guns are silent before supper. On the other side of the wire men are singing too. It could be the same song.', hold: 3.6 },
             ],
         },
         'czech-falls': {
@@ -618,8 +787,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'sudeten-1938',
             next: 'cabinet-1940',
             shots: [
-                { path: [[12, 6, 51], [13, 7, 57]], lookPath: [[2, 2.9, 70]], duration: 8, fov: 54 },
-                { path: [[11, 5.2, 69], [18, 6.2, 70]], lookPath: [[19, 3, 83]], duration: 8, fov: 52 },
+                { path: [[-33, 6, 45], [-27, 7, 48]], lookPath: [[-8, 6, 76]], duration: 8, fov: 52 },
+                { path: [[25, 9.5, 36], [17, 10.5, 34]], lookPath: [[0, 4.4, 62], [-6, 5, 66]], duration: 8, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The forts are outflanked and Czechoslovakia falls by the end of the year. The French attack in the west stops at the first German fortifications. The generals\' plot never happens.', hold: 4 },
@@ -634,8 +803,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'london-1940',
             next: 'cabinet-1940',
             shots: [
-                { path: [[-9, 5.3, 23], [-11, 4.2, 21]], lookPath: [[-14, 1.9, 17]], duration: 8, fov: 43 },
-                { path: [[-17, 8, 24], [-9, 6.8, 21]], lookPath: [[-12, 5, -12]], duration: 8, fov: 49 },
+                { path: [[14, 9.4, 46], [9.6, 7.6, 38]], lookPath: [[2, 7.6, 16], [3.4, 6, 20]], duration: 9, fov: 47 },
+                { path: [[40, 5.6, 42], [37, 5, 39.6]], lookPath: [[31, 5.2, 27], [32, 4.6, 29]], duration: 8, fov: 48 },
                 { path: [[11, 5.8, 15], [8, 4.7, 11]], lookPath: [[4, 4.35, -4]], duration: 8, fov: 46 },
             ],
             narration: [
@@ -652,7 +821,7 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'london-1940',
             title: 'The War Cabinet · 28 May 1940',
             prompt: 'The Foreign Secretary, Lord Halifax, wants to ask Mussolini to find out what peace terms Hitler would offer. Most of the army is trapped on the beaches of Dunkirk. Churchill must answer him.',
-            camera: { position: [4, 5.6, 12], target: [0, 3.2, -4] },
+            camera: { position: [4, 7.4, 12.4], target: [0.4, 0.6, -4] },
             options: [
                 {
                     id: 'negotiate',
@@ -678,7 +847,7 @@ export const worldWar2Script: ExperienceScript = {
             kind: 'cinematic',
             id: 'halifax-peace',
             environment: 'london-1940',
-            next: 'ending',
+            next: 'explore-harwich',
             shots: [
                 { path: [[5, 5, 11], [4.2, 4.4, 9]], lookPath: [[-0.9, 3.7, -3.5]], duration: 8, fov: 46 },
                 { path: [[4.9, 7.7, 7.8], [3.6, 6.5, 6.4]], lookPath: [[0, 2.7, 0]], duration: 8, fov: 43 },
@@ -688,13 +857,169 @@ export const worldWar2Script: ExperienceScript = {
                 { speaker: 'The Chronicle', text: 'The United States, with no ally left in Europe, stays out of the war in the west. Germany turns all its strength east, against the Soviet Union.', hold: 4 },
             ],
         },
+        // ── The peace of 1940: the list, then the fleet ──────────────────
+        'explore-harwich': {
+            kind: 'explore',
+            id: 'explore-harwich',
+            environment: 'harwich-1940',
+            place: { title: 'Harwich, Parkeston Quay', subtitle: '21 July 1940' },
+            prompt: 'You are a clerk of the Aliens Department. The peace with Germany has a clause about "named persons", and the names are on your table. Look around the quay first.',
+            camera: { position: pier(10, 7, 23), target: pier(0, 1, -4) },
+            walk: { player: 'witness', start: pier(0, 0.02, 17.4), facing: Math.PI, bounds: [-35, 53, -13.6, 57], blocks: [
+                [15.4, 4, 3.4], [25, 26.1, 3.6], [2.8, -12.8, 2.6], [48.4, 46.6, 9.6], [49.4, -3, 5.6], [-11.4, 6.8, 0.9], [17, 19.3, 0.9], [56.8, 11.4, 0.9],
+                ...[-1.9, 4.1, 10.1, 16.1, 22.1, 28.1].map((z): [number, number, number] => [-31, z * 2.84, 0.8]),
+            ] },
+            cast: [{ id: 'rathbone', position: pier(-1.2, 0, 4.6), facing: 0.3, pose: 'idle' }],
+            deeds: [
+                {
+                    id: 'tea', at: pier(8.6, 0.95, 9.4), verb: 'Take a mug of tea',
+                    carry: { thing: 'mug', to: pier(-8.8, 0, 4.6), verb: 'Give it to the boy' },
+                    flag: 'tea-for-number-88', name: 'The boy with number 88',
+                    reply: 'Thank you, miss. Is it true that we go home now? My mother does not write any more. I would like better to stay here.',
+                },
+            ],
+            murmurs: [
+                { id: 'constable', kind: 'police', at: pier(5.4, 0, 11.6), facing: -0.4, clip: 'wait', tint: '#3c4452', line: 'I stood at this gate when they came, in thirty-eight. I carried some of them. Nobody told me I would be standing here again.' },
+                { id: 'professor', kind: 'suit-elder', at: pier(-5.8, 0, 7.4), facing: 0.9, clip: 'look', tint: '#4d4a46', line: 'I taught chemistry in Leipzig for thirty years. Now I am a clause.' },
+            ],
+            hotspots: [
+                {
+                    id: 'children', position: pier(-10.2, 1.2, 6), closeUp: focus(pier(-6.4, 1.8, 8.6), pier(-10.6, 0.7, 5.4)),
+                    label: 'The Bench by the Shed', icon: '🧳', title: 'Numbers on a String',
+                    description: 'Ten thousand children came to Britain in nine months, most of them over this quay, each with one case and a number on a string. This week some foster parents had a letter from London, and have brought them back.',
+                    effects: { freedom: -2 },
+                },
+                {
+                    id: 'rathbone', position: pier(-1.2, 1.6, 4.6), closeUp: focus(pier(0.6, 1.7, 7.2), pier(-1.2, 1.4, 4.6)),
+                    label: 'Eleanor Rathbone, MP', icon: '👒', title: 'The Member for the Refugees', speaker: 'rathbone',
+                    description: 'Do not say "procedure" to me, young woman. I asked in the House what happens to a child on that list, and the Minister looked at his papers. He knows. So do you, or you would have slept last night.',
+                },
+                {
+                    id: 'captain', position: pier(6.9, 1.7, -3.6), closeUp: focus(pier(3.6, 1.8, -0.6), pier(7.4, 1.3, -3.8)),
+                    label: 'The Dutch Mate', icon: '⚓', title: 'Steam by Evening',
+                    description: 'The freighter has no home port since May. She has coal for Canada, an empty hold and no papers for passengers. "The captain counts crates," says the mate. "He does not count heads. We sail with the tide, at nine."',
+                },
+                {
+                    id: 'list', position: pier(5.4, 1.2, 1.4), closeUp: focus(pier(3.4, 1.9, 4.2), pier(5.4, 0.8, 1.4)),
+                    label: 'Your Table', icon: '📄', title: 'Four Hundred and Twelve Names',
+                    description: 'Typed in triplicate. Professors, trade union men, two rabbis, a cabaret singer. Number 88 is nine years old. France had to sign the same clause in June. The German commission\'s car is due at six.',
+                    advancesTo: 'list-choice',
+                },
+            ],
+        },
+        'list-choice': {
+            kind: 'choice',
+            id: 'list-choice',
+            environment: 'harwich-1940',
+            title: 'Harwich · The Clause About Named Persons',
+            prompt: 'The commission\'s car is at the dock gate. What happens to the list?',
+            camera: { position: pier(8.8, 2.4, 6.4), target: pier(1.6, 1, -2.4) },
+            options: [
+                {
+                    id: 'hand-list', label: '"It Is the Law Now."', icon: '📋',
+                    description: 'Give the commission its copy. If Britain breaks the peace in the first month, the bombers are an hour away.',
+                    effects: { freedom: -14, diplomacy: 3 }, flags: ['handed-list'], next: 'list-handed-over',
+                },
+                {
+                    id: 'lose-list', label: '"What List?"', icon: '🔥',
+                    description: 'Put the names in the fire and the people in the hold. It will cost you your post, and perhaps your freedom.',
+                    effects: { freedom: 10, chaos: 6, diplomacy: -5 }, flags: ['lost-list'], next: 'list-lost',
+                },
+            ],
+        },
+        'list-handed-over': {
+            kind: 'cinematic',
+            id: 'list-handed-over',
+            environment: 'harwich-1940',
+            next: 'fleet-choice',
+            shots: [
+                { path: [pier(-5.4, 2, 9.8), pier(-4.6, 1.9, 9.4)], lookPath: [pier(2.4, 1.2, 4.6)], fov: 46, duration: 8 },
+                { path: [pier(-6, 1.3, 8.4), pier(-6.6, 1.1, 7.8)], lookPath: [pier(-9.8, 0.5, 4.8)], fov: 42, duration: 8 },
+                { path: [pier(-9.7, 1.5, 3.3), pier(-9.5, 1.45, 3.6)], lookPath: [pier(-8.3, 1.05, 6.6)], fov: 46, duration: 8 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The names are read out beside a lorry. It takes fifty minutes. Some people answer in English, to show how well they have learned it.', hold: 3.6 },
+                { speaker: 'The Chronicle', text: 'By ten the quay is empty. Whatever was too heavy to carry has stayed on the stones.', hold: 3.6 },
+                { speaker: 'Eleanor Rathbone', text: 'Four hundred and twelve, Mr Speaker. I ask the House to write that number down. One day somebody will ask us what we knew.', hold: 3.8 },
+            ],
+        },
+        'list-lost': {
+            kind: 'cinematic',
+            id: 'list-lost',
+            environment: 'harwich-1940',
+            next: 'fleet-choice',
+            shots: [
+                { path: [pier(-2.6, 2, 3.6), pier(-2.2, 1.9, 2.7)], lookPath: [pier(1.4, 1.5, -4)], fov: 48, duration: 8 },
+                { path: [pier(-1.6, 1.9, 1), pier(-1.2, 1.8, 0.2)], lookPath: [pier(4.6, 1.6, -30)], fov: 40, duration: 8 },
+                { path: [pier(-3.7, 1.6, 1.4), pier(-3.4, 1.55, 1.5)], lookPath: [pier(-0.8, 1.2, 2.6)], fov: 42, duration: 8 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Nobody runs. The constable at the gangway studies the tide table. "Mind the step," he says, four hundred and twelve times.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'The freighter goes out without lights. Eleanor Rathbone stays on the edge of the quay until there is nothing left to see.', hold: 3.6 },
+                { speaker: 'The Chronicle', text: 'A clerk, a fire, and a constable who prefers to look at the cranes. In the report it says: list spoiled by rain.', hold: 3.8 },
+            ],
+        },
+        'fleet-choice': {
+            kind: 'choice',
+            id: 'fleet-choice',
+            environment: 'scapa-1941',
+            place: { title: 'Scapa Flow, Orkney', subtitle: '24 May 1941' },
+            title: 'Scapa Flow · The Last Fleet',
+            prompt: 'After a year of peace, Berlin wants the Home Fleet disarmed under German inspectors within ten days. The government in London says yes. Admiral Tovey has asked his captains to the pier.',
+            camera: { position: pier(4.6, 2.6, 3.6), target: pier(-2.4, 1.6, -4.6) },
+            options: [
+                {
+                    id: 'sail-west', label: '"Signal: Follow Me."', icon: '⚓',
+                    description: 'Take the fleet to Canada without orders. It is mutiny, and the families ashore will pay for it. But Hitler will never have these ships.',
+                    effects: { strength: 10, freedom: 8, chaos: 8 }, flags: ['fleet-sailed'], next: 'fleet-sails',
+                },
+                {
+                    id: 'lie-at-anchor', label: '"We Obey Parliament."', icon: '📜',
+                    description: 'Stay at the buoys and let the inspectors aboard. In this same bay the German fleet sank itself in 1919 rather than be handed over.',
+                    effects: { diplomacy: 4, strength: -12, freedom: -6 }, flags: ['fleet-stayed'], next: 'fleet-stays',
+                },
+            ],
+        },
+        'fleet-sails': {
+            kind: 'cinematic',
+            id: 'fleet-sails',
+            environment: 'scapa-1941',
+            next: 'ending',
+            shots: [
+                { path: [pier(8.4, 3.2, 3.6), pier(7.2, 3, 2.6)], lookPath: [pier(-4, 2.4, -14)], fov: 46, duration: 8 },
+                { path: [pier(30, 9, -60), pier(24, 8, -74)], lookPath: [pier(-60, 8, -260)], fov: 44, duration: 9 },
+                { path: [pier(-3.2, 3.2, 8.6), pier(-2.2, 3, 7.8)], lookPath: [pier(8, 0.5, -7)], fov: 50, duration: 9 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'At four in the morning one lamp blinks from the flagship: follow me. On the pier the men who stay behind take off their caps, and then somebody starts to cheer.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'For six days nobody ashore knows where the Home Fleet is. Berlin threatens, London begs. The wireless rooms hear all of it and answer nothing.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'Halifax, Nova Scotia. The whole town is on the quay. In Washington, Roosevelt reads the signal twice, and asks which dockyards on the east coast have room.', hold: 4 },
+            ],
+        },
+        'fleet-stays': {
+            kind: 'cinematic',
+            id: 'fleet-stays',
+            environment: 'scapa-1941',
+            next: 'ending',
+            shots: [
+                { path: [pier(4.6, 1.9, 8.4), pier(4.2, 1.8, 9)], lookPath: [pier(-0.6, 1.2, 0)], fov: 44, duration: 8 },
+                { path: [pier(4.4, 1.75, -5.7), pier(4, 1.7, -5.5)], lookPath: [pier(-0.6, 1.2, -1.6)], fov: 42, duration: 8 },
+                { path: [pier(7.6, 2.4, -1.6), pier(6.8, 2.2, -2)], lookPath: [pier(2.4, -0.8, -8.6)], fov: 46, duration: 9 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'They pay the crews off on a Tuesday. The men come down the pier with their kitbags, and no band plays.', hold: 3.4 },
+                { speaker: 'The Chronicle', text: 'The inspectors are polite men in raincoats. They count shells. They open every drawer in the code room, and find that somebody has swept it very clean.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'That night a herring boat goes out without nets: nineteen men, one sextant and a crate of signal books. They steer north-west by the stars.', hold: 3.8 },
+            ],
+        },
+
         'battle-of-britain': {
             kind: 'choice',
             id: 'battle-of-britain',
             environment: 'london-1940',
             title: 'The Battle of Britain · August 1940',
             prompt: 'The Luftwaffe is bombing the RAF\'s airfields and radar stations every day to clear the sky for an invasion. Fighter Command is losing pilots faster than it can train them.',
-            camera: { position: [3, 5.2, 12.4], target: [0, 4.3, -8] },
+            camera: { position: [3, 7.8, 12.4], target: [0, 2.2, -8] },
             options: [
                 {
                     id: 'radar-defense',
@@ -873,9 +1198,9 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'el-alamein',
             next: 'alamein-battle',
             shots: [
-                { path: [[5, 11, -111], [14, 12, -105]], lookPath: [[30, 4.5, -140]], duration: 8, fov: 53 },
-                { path: [[12, 5.5, 90], [8, 5, 87]], lookPath: [[0, 4.2, 73]], duration: 8, fov: 47 },
-                { path: [[22, 9, -85], [18, 6.8, -80]], lookPath: [[10, 3.2, -59]], duration: 8, fov: 54 },
+                { path: [[-34, 7.5, -108], [-6, 9.5, -106]], lookPath: [[26, 6.4, -146], [34, 6, -150]], duration: 9, fov: 50 },
+                { path: [[11, 6.2, 88], [7, 5.4, 84.5]], lookPath: [[-3, 4.4, 66], [-2.4, 4.3, 68]], duration: 9, fov: 48 },
+                { path: [[21, 6.6, -45], [16.6, 5.4, -49.5]], lookPath: [[5, 4, -70], [7.4, 4.2, -67]], duration: 9, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Egypt, October 1942. Field Marshal Erwin Rommel, "the Desert Fox", has chased the British army back across North Africa to a railway halt called El Alamein. Beyond it lie Alexandria and the Suez Canal.', hold: 4.4 },
@@ -890,8 +1215,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'el-alamein',
             next: 'southwick-intro',
             shots: [
-                { path: [[18, 10, 38], [14, 11, 17]], lookPath: [[4, 2.8, -38]], duration: 8, fov: 51 },
-                { path: [[9, 5.6, 89], [7, 5, 85]], lookPath: [[0, 4.15, 73]], duration: 8, fov: 48 },
+                { path: [[33, 13.5, 33], [20, 15.5, 27]], lookPath: [[2, 3, -16], [-9, 4, -26]], duration: 9, fov: 48 },
+                { path: [[8.6, 5.4, 85], [6.4, 5, 82]], lookPath: [[-1.6, 4.5, 70]], duration: 8, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'After twelve days, Rommel\'s line breaks. Days later, American and British troops land in Morocco and Algeria. By May 1943, the Axis armies in Africa have surrendered.', hold: 4 },
@@ -904,8 +1229,8 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'el-alamein',
             next: 'southwick-intro-b',
             shots: [
-                { path: [[23, 7.5, 7], [18, 7.4, -4]], lookPath: [[4, 2.5, -28]], duration: 8, fov: 48 },
-                { path: [[19, 5.4, -82], [17, 5.1, -78]], lookPath: [[10, 4.2, -63]], duration: 8, fov: 46 },
+                { path: [[34, 8, -6], [26, 7.4, -10]], lookPath: [[8, 4.4, -34], [2, 4.4, -34]], duration: 8, fov: 50 },
+                { path: [[17.6, 5.6, -48], [15, 5.2, -51.4]], lookPath: [[8.6, 4.4, -65]], duration: 8, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'British tanks stall in the minefields. Rommel holds El Alamein, prolonging the fighting in North Africa well into 1943.', hold: 4 },
@@ -924,7 +1249,7 @@ export const worldWar2Script: ExperienceScript = {
             next: 'ending',
             shots: [
                 { path: [[27, 8, 24], [19, 12, 9]], lookPath: [[8, 5, -42]], duration: 8, fov: 54 },
-                { path: [[30, 27, -58], [37, 27, -72]], lookPath: [[9, 12, -81]], duration: 8, fov: 54 },
+                { path: [[37, 33, -88], [29, 35, -96]], lookPath: [[8, 7, 16], [4, 9, 44]], duration: 8, fov: 54 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'By nightfall, the Americans have climbed the bluffs and the five beaches are held. Paris is liberated in August. The Red Army, which has done most of the fighting, drives on Berlin from the east.', hold: 4.2 },
@@ -958,11 +1283,12 @@ export const worldWar2Script: ExperienceScript = {
             color: '#759CE7',
             linkedTimelineId: 'no-appeasement',
             priority: 10,
-            requiresFlags: ['sudeten:won'],
+            requiresFlags: ['sudeten:won', 'held-fire'],
             epilogue: [
                 { text: 'The "short war" of 1938 lasts only a few months. Germany\'s new military rulers give back the Sudetenland and Austria, and the Nazi party is banned.', hold: 3.8 },
                 { text: 'There is no Holocaust. Six million Jews, and millions of others, live out their lives. There is no Blitz, no Pearl Harbor and no atomic bomb dropped on a city.', hold: 4 },
                 { text: 'Churchill becomes the man who was right, and 30 September is remembered in Prague as the day democracies found their nerve.', hold: 3.6 },
+                { when: 'free-vote', text: 'In March 1939 Germans stand in line to vote. The gates of Dachau are opened in front of the newsreel cameras, and the first man out asks what day it is.' },
             ],
         },
         {
@@ -977,6 +1303,38 @@ export const worldWar2Script: ExperienceScript = {
                 { text: 'With Britain out of the war, Germany throws everything at the Soviet Union in 1941. The fighting in the east is even more terrible, and the Holocaust goes on unseen behind a sealed continent.', hold: 4.2 },
                 { text: 'Britain keeps its fleet but lives on Hitler\'s terms, its newspapers careful and its refugees sent home. America arms itself and waits.', hold: 3.8 },
                 { text: 'Churchill was right in May 1940: a peace with Hitler was only a slower defeat.', hold: 3.2 },
+                { when: 'lost-list', text: 'Four hundred and twelve people grow old in Canada. Every July a postcard comes to Harwich, for a clerk who was dismissed for carelessness.' },
+                { when: 'handed-list', text: 'A carbon copy of the list turns up in 1970 in a cellar of the Home Office. Somebody had put a pencil cross against number 88, and then rubbed it out.' },
+            ],
+        },
+        {
+            id: 'fleet-overseas',
+            title: 'The Fleet in Exile',
+            subtitle: 'Britain signs · the Royal Navy sails to Canada',
+            icon: '⚓',
+            color: '#7FA3B8',
+            priority: 11,
+            requiresFlags: ['negotiated-1940', 'fleet-sailed'],
+            epilogue: [
+                { text: 'The government in London calls them mutineers and stops their pay. In Canada they find coal, welders and forty thousand volunteers.', hold: 3.6 },
+                { text: 'Behind the German front in the east the murder of the Jews goes on, village by village and camp by camp. No ship can reach them. That is part of the price of this peace.', hold: 4.2 },
+                { text: 'America joins the war in 1943, because there is still a fleet to join. When the landing boats go in at last, the oldest sailors know the coast. It is their own.', hold: 4 },
+                { when: 'lost-list', text: 'The interpreter on the flagship is thirteen by then, and calls himself Harry. In his pocket he keeps a string with the number 88.' },
+                { when: 'handed-list', text: 'A carbon copy of the list turns up in 1970 in a cellar of the Home Office. Somebody had put a pencil cross against number 88, and then rubbed it out.' },
+            ],
+        },
+        {
+            id: 'generals-peace',
+            title: 'The Generals\' Peace',
+            subtitle: 'Hitler falls in 1938 · his army stays',
+            icon: '🎖',
+            color: '#9A9A6E',
+            priority: 11,
+            requiresFlags: ['sudeten:won', 'held-fire', 'army-state'],
+            epilogue: [
+                { text: 'The Nazi party is banned, and the laws against the Jews are "under review". They stay under review for six years. Every third Jewish family leaves, but in daylight, and with its furniture.', hold: 4.2 },
+                { text: 'In 1944 the generals want Danzig back, and they get a war for it: five months, four hundred thousand dead. People call it terrible. Nobody in that world knows the other one.', hold: 4.2 },
+                { text: 'The Czech forts never fire again. School classes count the chalk marks by the door.', hold: 3.2 },
             ],
         },
         {

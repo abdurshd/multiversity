@@ -2,7 +2,7 @@ import type { Vec3 } from '../../types';
 import type { ClipName } from '../../people/clips';
 import { Extra, Notable } from '../../people/Figures';
 
-type Person = 'lincoln' | 'douglass' | 'lee' | 'grant' | 'escort' | 'visitor';
+type Person = 'lincoln' | 'lincoln-indoors' | 'douglass' | 'lee' | 'grant' | 'escort' | 'visitor';
 type Gesture = 'listen' | 'speak' | 'sign' | 'oath' | 'walk' | 'rest';
 
 const motions: Record<Gesture, ClipName> = { listen: 'listen', speak: 'talk', sign: 'think', oath: 'present', walk: 'stroll', rest: 'breathe' };

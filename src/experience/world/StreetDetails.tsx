@@ -24,22 +24,7 @@ function crate(x: number, y: number, z: number, paint = oak): Piece[] {
 function fittings(place: EnvironmentId): Piece[] {
     const pieces: Piece[] = [];
     const random = mulberry32(1914);
-    if (place === 'samarkand-day') {
-        // Raised carpet stalls, alternating silk stripes and brass-edged hems.
-        for (let j = 0; j < 3; j++) {
-            const z = 13 + j * 7;
-            pieces.push(b(21, .94, z, 3.8, .24, 6, oak));
-            for (const x of [19.3, 22.7]) for (const dz of [-2.8, 2.8])
-                pieces.push(b(x, 2.7, z + dz, .17, 5.4, .17, oak));
-            for (let i = 0; i < 10; i++) {
-                const dye = i % 2 ? ['#a73b37', '#207071', '#384e85'][j] : cream;
-                pieces.push(b(21, 5.4, z - 2.7 + i * .6, 5.6, .13, .61, dye, [0, 0, .17]),
-                    b(18.25, 4.65, z - 2.7 + i * .6, .1, .6, .61, dye));
-            }
-            for (let i = 0; i < 12; i++) pieces.push(b(20.3, 1.18 + .23 * (i % 4), z - 1.8 + Math.floor(i / 4) * 1.8,
-                2.4, .22, 1.46, ['#ab4940', '#e6b851', '#238184', '#674561'][i % 4]));
-        }
-    } else if (place === 'philadelphia' || place === 'paris-1789') {
+    if (place === 'philadelphia' || place === 'paris-1789') {
         const press = place === 'philadelphia';
         const x = press ? -29 : -12, z = press ? 24 : 9;
         pieces.push(...crate(x, 0, z - 3), ...crate(x - 2, 0, z - 5), b(x, 2, z, 4.9, .22, 2.8, oak));
@@ -139,6 +124,9 @@ const companies: Partial<Record<EnvironmentId, Company[]>> = {
     ],
 };
 
+/** Height of the passers-by where the streets are built smaller than usual. */
+const WALKERS: Partial<Record<EnvironmentId, number>> = { 'paris-1789': 3.05, 'sarajevo-1914': 2.4, 'berlin-1948': 3.08 };
+
 export function StreetDetails({ place }: { place: EnvironmentId }) {
     const lanes = useMemo(() => pedestrians(place), [place]);
     const props = useMemo(() => fittings(place), [place]);
@@ -153,7 +141,7 @@ export function StreetDetails({ place }: { place: EnvironmentId }) {
     if (!props.length) return null;
     return <>
         <InstancedBoxes items={props} shadow />
-        {!!lanes.length && <Crowd spots={lanes} scale={4.55} stroll={10} seed={place.length * 7}
+        {!!lanes.length && <Crowd spots={lanes} scale={WALKERS[place] ?? 4.55} stroll={10} seed={place.length * 7}
             palette={place==='berlin-1948' ? ['#555e45','#6f7054','#7d8058'] :
                 ['#784133','#344e60','#957055','#304340','#595057','#b99a66']} />}
         <group ref={cloud}>

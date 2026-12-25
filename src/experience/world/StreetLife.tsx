@@ -7,6 +7,8 @@ import { useVisit } from '../story/visit';
 
 const coats=['#343743','#7d4938','#445747','#412c24','#304856','#826550'];
 const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Winter clothes in Moscow. */
+const wrapped=['winter-man','winter-woman','winter-man-2','winter-woman','coat-man'];
 const iron='#283442',wood='#754426',pine='#b58857',cream='#ffebb9';
 
 function LampPool({color,width}:{color:string;width:number}){
@@ -33,8 +35,8 @@ export function BreadLine({empty,animate}:{empty:boolean;animate:boolean}){
         return cart;
     },[empty]);
     const rails=useMemo(()=>[-1,1].flatMap(s=>[
-        b(1.8*s,.132,-5,.14,.025,67,'#7c8585'),b(1.8*s+.12,.133,-5,.08,.026,67,'#352f2d'),
-        ...Array.from({length:25},(_,i)=>b(1.85*s,.14,18-i*2.35,.24,.017,.24,iron))
+        b(1.22*s,.132,22,.12,.025,121,'#7c8585'),b(1.22*s+.11,.133,22,.07,.026,121,'#352f2d'),
+        ...Array.from({length:25},(_,i)=>b(1.27*s,.14,18-i*2.35,.24,.017,.24,iron))
     ]),[]);
     if(visiting)return null;
     return <>
@@ -104,9 +106,9 @@ export function PavementMarket({shortage,late}:{shortage:boolean;late:boolean}){
             <LampPool width={6} color={late?'#ffa149':'#ffce87'}/>
             <pointLight position={[0,2.13,.1]} intensity={late?18.4:9.2} distance={8.8} color="#ffcd84"/>
         </group>)}
-        <Crowd spots={[-1,1].map(s=>({at:[s*4.8,0,-1.34],count:2,spread:1.8,facing:0}))} scale={1.95} palette={coats}/>
+        <Crowd spots={[-1,1].map(s=>({at:[s*4.8,0,-1.34],count:2,spread:1.8,facing:0}))} scale={1.95} palette={coats} kinds={late?wrapped:undefined}/>
         <Crowd spots={Array.from({length:shortage?13:7},(_,i)=>({at:[2.3-.45*Math.sin(i),0,1.22-i*1.1],count:1,spread:.44,facing:1.65}))}
-            seed={32} scale={1.86} palette={coats} stroll={.43}/>
-        <Crowd spots={[{at:[-2,0,-1],facing:Math.PI,count:5,spread:3}]} seed={93} scale={1.91} palette={coats} stroll={9}/>
+            seed={32} scale={1.86} palette={coats} kinds={late?wrapped:undefined} stroll={.43}/>
+        <Crowd spots={[{at:[-2,0,-1],facing:Math.PI,count:5,spread:3}]} seed={93} scale={1.91} palette={coats} kinds={late?wrapped:undefined} stroll={9}/>
     </group>;
 }

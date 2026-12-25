@@ -40,6 +40,18 @@
     },
     "explore-paris": {
       "prompt": "Explore Paris: drag to look around and click the glowing markers. The crowd is gathering at the Bastille.",
+      "deeds": {
+        "keg": {
+          "verb": "Take the powder",
+          "give": "Give it to the gunner",
+          "name": "Gunner of the French Guards",
+          "reply": "Powder, at last! The Invalides gave us thirty thousand muskets and hardly a charge to put in them. The rest is behind those walls. Cover your ears!"
+        }
+      },
+      "murmurs": {
+        "roof": "My brother is up there on the roof with an axe. Do not tell our mother.",
+        "loaf": "Fourteen and a half sous for a loaf! My husband earns twenty in a whole day."
+      },
       "hotspots": {
         "bakery": {
           "label": "A Bread Queue",
@@ -800,6 +812,11 @@
       "thermidor": "The shutters rise slowly. People check the list before joining the queue.",
       "coup": "The next delivery goes to the army. The bakery gets what remains.",
       "refuse": "The neighborhood council takes charge of distribution."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Among the men and women honoured for the fourteenth of July, one place was left empty: whoever had carried the powder never came to be counted."
     }
   }
 }

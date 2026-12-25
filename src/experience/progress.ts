@@ -58,7 +58,7 @@ export function readRun(chapter:string):SavedRun|null {
 
 // Estimates for a single route, including exploration and a short battle.
 const minutes:Record<string,string> = {
-    'timur-legacy':'8–15','russian-empire':'5–10','lenin-revolution':'5–10','ussr-collapse':'6–12',
+    'timur-legacy':'12–20','russian-empire':'8–15','lenin-revolution':'8–14','ussr-collapse':'6–12',
     'us-independence':'8–16','french-revolution':'10–20','lincoln-era':'10–20','world-war-1':'12–22',
     'world-war-2':'15–25','cold-war':'10–18','korea-destiny':'10–18','hitler-rise':'12–22',
     'ai-revolution':'10–18','future-earth':'12–22','covid-pandemic':'8–15',

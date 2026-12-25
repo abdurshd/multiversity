@@ -1,6 +1,6 @@
 /* Spoken lines, place cards and the walking HUD: the parts of the overlay that make a
    scene read like a game instead of a page of text. */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
@@ -9,9 +9,11 @@ import { Coach } from './Coach';
 import { useLesson } from '../tutorial';
 import { sound } from '../audio/sound';
 import { useWalkHud, walkTo } from '../walk/walkState';
+import { Glasses } from '../walk/Glasses';
+import { beginWork, stopWork, takeUp, useDeeds, work, type Act } from '../walk/deeds';
 
 /** "MUNICH · 9 NOVEMBER 1923": shown for a few seconds whenever the story moves somewhere new. */
-export function PlaceTitle() {
+export function PlaceTitle({ told }: { /** The opening title has just named this place. */ told?: RefObject<boolean> }) {
     const beat = useStreetBeat();
     const place = beat && beat.kind !== 'ending' ? beat.place : undefined;
     const key = place ? `${place.title}|${place.subtitle ?? ''}` : '';
@@ -22,6 +24,7 @@ export function PlaceTitle() {
         if (!place) { setCard(null); return; }
         if (shown.current !== key) {
             shown.current = key;
+            if (told?.current) { told.current = false; return; }
             setCard({ key, ...place });
         }
         const timer = window.setTimeout(() => setCard((current) => (current?.key === key ? null : current)), 4200);
@@ -40,6 +43,41 @@ export function PlaceTitle() {
     );
 }
 
+/** Tap for a quick deed, hold for one that takes a moment: the key cap fills while the hands are busy. */
+function ActButton({ act }: { act: Act }) {
+    const cap = useRef<HTMLElement>(null);
+    useEffect(() => {
+        let frame = 0;
+        const draw = () => {
+            cap.current?.style.setProperty('--mv-work', `${Math.round(work.done * 100)}%`);
+            frame = requestAnimationFrame(draw);
+        };
+        draw();
+        return () => cancelAnimationFrame(frame);
+    }, []);
+    return <button type="button" className="mv-interact mv-act"
+        onPointerDown={() => { sound.cue('tap'); takeUp(act); }}
+        onPointerUp={() => stopWork()} onPointerLeave={() => stopWork()}
+        onClick={event => { if (!event.detail) beginWork(act, true); }}>
+        <kbd ref={cap} aria-hidden="true">E</kbd>
+        <span>{act.verb}</span>
+    </button>;
+}
+
+/** What somebody says when the thing is in their hands. It never stops the player. */
+function Answer({ raised }: { raised: boolean }) {
+    const answer = useDeeds(s => s.answer);
+    const character = useExperience(s => answer?.speaker ? s.script?.characters?.[answer.speaker] : undefined);
+    useNarrate(answer?.reply, answer?.speaker);
+    if (!answer) return null;
+    return <div className="mv-caption-dock" style={raised ? { marginBottom: 74 } : undefined}>
+        <div className="mv-subtitle mv-subtitle-lore" role="status">
+            <p className="mv-kicker">{character?.name ?? answer.name}</p>
+            <p className="mv-narration">{answer.reply}</p>
+        </div>
+    </div>;
+}
+
 /** Explore HUD for scenes the player walks through. */
 export function WalkExplore() {
     const [expanded,setExpanded]=useState(false);
@@ -51,6 +89,8 @@ export function WalkExplore() {
     const visit = useExperience((s) => s.visitHotspot);
     const choose = useExperience((s) => s.choose);
     const nearId = useWalkHud((s) => s.nearId);
+    const act = useDeeds((s) => s.near);
+    const told = useDeeds((s) => s.answer !== null);
     const learningWalk = useLesson('walk');
     const moved = useWalkHud((s) => s.moved);
     const explore = beat?.kind === 'explore' && beat.walk ? beat : null;
@@ -74,6 +114,13 @@ export function WalkExplore() {
                 else open(null);
                 return;
             }
+            const { near: deed } = useDeeds.getState();
+            if (deed) {
+                event.preventDefault();
+                sound.cue('tap');
+                takeUp(deed);
+                return;
+            }
             const id = useWalkHud.getState().nearId;
             if (id) {
                 event.preventDefault();
@@ -82,8 +129,13 @@ export function WalkExplore() {
                 open(id);
             }
         };
+        const release = (event: KeyboardEvent) => { if (['e', 'E', 'Enter', ' '].includes(event.key)) stopWork(); };
         window.addEventListener('keydown', onKey);
-        return () => window.removeEventListener('keydown', onKey);
+        window.addEventListener('keyup', release);
+        return () => {
+            window.removeEventListener('keydown', onKey);
+            window.removeEventListener('keyup', release);
+        };
     }, [explore, open, visit, choose]);
 
     if (!explore) return null;
@@ -96,11 +148,14 @@ export function WalkExplore() {
                 <span className="mv-objective">{explore.prompt}</span>
                 <span aria-hidden="true">{expanded?'▲':'▼'}</span>
             </button>
-            {!hotspot && !near && <Coach topic="walk"/>}
-            {!hotspot && !near && !learningWalk && !moved && <div className="mv-interact-dock"><Coach topic="talk"/></div>}
+            {hotspot?.glasses && <Glasses />}
+            {!hotspot && <Answer raised={!!(act || near)} />}
+            {!hotspot && act && <div className="mv-interact-dock"><ActButton key={act.verb} act={act} /></div>}
+            {!hotspot && !near && !act && !told && <Coach topic="walk"/>}
+            {!hotspot && !near && !act && !told && !learningWalk && !moved && <div className="mv-interact-dock"><Coach topic="talk"/></div>}
             {!hotspot && near && (
                 <div className="mv-interact-dock">
-                    <Coach topic={learningWalk ? "walk" : "talk"}/>
+                    {!told && <Coach topic={learningWalk ? "walk" : "talk"}/>}
                     <button
                         type="button"
                         className="mv-interact"
@@ -116,7 +171,7 @@ export function WalkExplore() {
                     </button>
                 </div>
             )}
-            {!hotspot && !near && goal && moved && (
+            {!hotspot && !near && !act && !told && goal && moved && (
                 <div className="mv-interact-dock">
                     <Coach topic="talk"/>
                     <button type="button" className="mv-goal-jump" onClick={() => walkTo(goal.position[0], goal.position[2], goal.id)}>

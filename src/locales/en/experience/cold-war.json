@@ -249,10 +249,6 @@
         "1": {
           "text": "But under the sea, things go wrong. American destroyers drop practice depth charges to force a Soviet submarine, B-59, to surface. Its crew cannot reach Moscow, and the captain believes the war has started.",
           "speaker": "The Chronicle"
-        },
-        "2": {
-          "text": "He orders the submarine's nuclear torpedo to be prepared. Launching it needs the agreement of three officers. One of them, Vasili Arkhipov, says no.",
-          "speaker": "The Chronicle"
         }
       }
     },
@@ -385,10 +381,6 @@
         "1": {
           "text": "They install a hotline between Washington and Moscow and ban nuclear tests in the atmosphere. But the arms race goes on. By the 1980s, the two sides have more than sixty thousand nuclear warheads.",
           "speaker": "The Chronicle"
-        },
-        "2": {
-          "text": "In 1983, a Soviet officer named Stanislav Petrov sees his screens report five American missiles on their way. He decides it is a false alarm, and he is right. In 1985, a new Soviet leader, Mikhail Gorbachev, says the madness has to stop.",
-          "speaker": "The Chronicle"
         }
       }
     },
@@ -454,6 +446,440 @@
           "speaker": "The Chronicle"
         }
       }
+    },
+    "petrov-intro": {
+      "narration": {
+        "0": {
+          "text": "A hundred kilometres south of Moscow, a bunker listens to the sky. New satellites called Oko, the Eye, watch the American missile fields day and night.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "It is a nervous month. Three weeks ago a Soviet fighter shot down a Korean airliner, flight 007, with 269 people on board. Each side now expects the worst of the other.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "You are Lieutenant Colonel Stanislav Petrov, an engineer. You were not even meant to be on duty tonight.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "At a quarter past midnight the sirens go off. The red board says: launch. One American missile is on its way, and Moscow must hear from you within minutes.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Serpukhov-15",
+        "subtitle": "26 September 1983, midnight"
+      }
+    },
+    "explore-serpukhov": {
+      "prompt": "Is it true? Ask the people who can tell you, then go back to your desk and decide.",
+      "hotspots": {
+        "oko-machine": {
+          "label": "The Satellite Operator",
+          "title": "Reliability: Highest",
+          "description": "The satellite sees the flame of a rocket engine over Montana, Comrade Lieutenant Colonel. I have run the check twice. The computer gives this launch its highest mark for reliability."
+        },
+        "oko-eyes": {
+          "label": "The Visual Check",
+          "title": "No Bright Point",
+          "description": "We watch the edge of the Earth with our own eyes. A rocket should be a bright point above it, and we see no point. But the line between day and night runs just there. I cannot swear to it."
+        },
+        "oko-radar": {
+          "label": "The Radar Officer",
+          "title": "An Empty Sky",
+          "description": "Our radars on the ground see nothing. But they cannot look over the horizon. If the missiles are real, we will see them in a quarter of an hour, and then it is too late to answer."
+        },
+        "oko-line": {
+          "label": "The Line to Moscow",
+          "title": "Yes or No",
+          "description": "The General Staff is on the line. They want a yes or a no. What you say goes to the Minister of Defence, and then to Comrade Andropov. Nobody up there will have time to check it."
+        },
+        "chief": {
+          "label": "The Commander's Desk",
+          "title": "The Instruction",
+          "description": "Your commander is at home, asleep. On his desk lies the instruction for a night like this: report every launch at once. You know it by heart. You helped to write it."
+        },
+        "command-post": {
+          "label": "Your Desk",
+          "title": "Five Missiles",
+          "description": "The board now counts five. If America wanted to start a war, would it send five missiles, and not a thousand? The telephone is in your hand, and the whole hall is looking at you."
+        }
+      },
+      "deeds": {
+        "log": {
+          "verb": "Write",
+          "reply": "Quarter past midnight, launch. The telephone in one hand, the intercom in the other. Where is my third hand?"
+        }
+      }
+    },
+    "petrov-choice": {
+      "title": "Petrov's decision",
+      "prompt": "Five American missiles, say the satellites. No radar can see them. Moscow wants an answer now.",
+      "options": {
+        "false-alarm": {
+          "label": "Report a False Alarm",
+          "description": "Nobody starts a war with five missiles, and you do not trust this new system. If you are wrong, the first bomb falls in twenty minutes."
+        },
+        "wait-radar": {
+          "label": "Wait for the Radars",
+          "description": "Tell Moscow that you cannot confirm it yet. In a quarter of an hour the radars will know. If the missiles are real, there will be no time left to answer them."
+        },
+        "report-attack": {
+          "label": "Report an Attack",
+          "description": "Follow the instruction. The computer is certain, and it is not your job to doubt it. Let the men above you decide."
+        }
+      }
+    },
+    "petrov-quiet": {
+      "narration": {
+        "0": {
+          "text": "\"It is a false alarm,\" Petrov tells the General Staff. He is not certain. Later he will say that he thought the chances were fifty-fifty.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Now there is nothing to do but wait. The minutes pass. The radars stay empty, and no bomb falls.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Months later the engineers find the reason: sunlight on high clouds had looked to the satellites like the flames of five rockets. Petrov is neither rewarded nor really punished. He is told off for the gaps in his log book.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "In 1985 the Soviet Union gets a new leader. Mikhail Gorbachev says that this madness has to stop, and a year later he flies to Reykjavik to meet President Reagan.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "petrov-wait": {
+      "narration": {
+        "0": {
+          "text": "Petrov asks for time. Moscow does not like the answer. All over the country, missile crews are woken and sent to their posts.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The longest quarter of an hour of his life goes by. Nobody in the hall speaks. Everyone watches the radar.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "It stays empty. The five missiles were sunlight on high clouds. Petrov was right to wait, but he held up a report to the General Staff, and soon he is moved to a quieter post.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "In 1985 the Soviet Union gets a new leader. Mikhail Gorbachev says that this madness has to stop, and a year later he flies to Reykjavik to meet President Reagan.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "petrov-alarm": {
+      "narration": {
+        "0": {
+          "text": "Petrov does what the instruction says. In less than three minutes his report climbs from the bunker to the General Staff, and from there to the marshals.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Crews put their keys into the locks. Submarines are called on the radio. Then an officer in Moscow comes back on the line with one last question.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "last-call": {
+      "title": "One last question",
+      "prompt": "\"Comrade Lieutenant Colonel, do you confirm the attack?\" If you say yes, nobody will ask again.",
+      "options": {
+        "take-back": {
+          "label": "Take It Back",
+          "description": "Say that no radar sees them and that you were too quick. It may cost you your rank. It may already be too late."
+        },
+        "confirm-launch": {
+          "label": "Confirm the Attack",
+          "description": "The computer has not changed its mind. If you doubt it now and the missiles are real, your country dies without an answer."
+        }
+      }
+    },
+    "petrov-near-miss": {
+      "narration": {
+        "0": {
+          "text": "The correction goes back up the line. But the alarm had a head start. Some crews hear the second message, and some do not.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "In one command post a major has the order to launch in front of him, and decides to look at the radar once more. Nobody told him to. That is all that saves the world tonight. It is luck.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "The five missiles were sunlight on high clouds. Petrov is arrested in the morning and set free in the spring. The newspapers never print a word about it.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "In 1985 the Soviet Union gets a new leader. Mikhail Gorbachev says that this madness has to stop, and a year later he flies to Reykjavik to meet President Reagan.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "answer-1983": {
+      "narration": {
+        "0": {
+          "text": "Moscow does not wait for the radars. Hundreds of missiles leave their silos, from the forests west of Moscow to the Pacific coast.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The Americans see them rise, and these are real. Within minutes the answer is on its way. On the map the lines cross over the North Pole.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Then the hall falls silent. The first five missiles should have landed long ago. The radars still cannot find them.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "ride-tempelhof": {
+      "place": {
+        "title": "The air corridor to Berlin",
+        "subtitle": "October 1948"
+      },
+      "prompt": "You fly ten tonnes of coal into Berlin. Follow the plane ahead: A and D bank, W goes down, S climbs. Or hold the mouse where you want to fly.",
+      "calls": {
+        "0": {
+          "speaker": "Co-pilot",
+          "text": "Soviet Yaks. They only want to see if we blink. Hold your course."
+        },
+        "1": {
+          "speaker": "Berlin radar",
+          "text": "Big Easy two-four, you are right in the corridor. Come down through the cloud."
+        },
+        "2": {
+          "text": "Berlin. Whole streets without roofs, and two million people waiting for coal."
+        },
+        "3": {
+          "speaker": "Flight engineer",
+          "text": "The children are on the rubble again. Press Space and I let the handkerchiefs go."
+        },
+        "4": {
+          "speaker": "Co-pilot",
+          "text": "Over the fence. Now S, nose up, gently!"
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Foreman",
+          "text": "Coal! Get the doors open. In ten minutes she is empty and on her way back."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The next plane is already over the rooftops. The children of Tempelhof call them raisin bombers."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Foreman",
+          "text": "That was a hard one. The tyre is finished, but the coal does not mind."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "Not every flight ends this well. About a hundred people lose their lives in accidents during the airlift. The planes keep coming."
+        }
+      }
+    },
+    "b59-intro": {
+      "narration": {
+        "0": {
+          "text": "You are Vasili Arkhipov, chief of staff of the submarine flotilla, on board B-59. For days there has been no word from Moscow.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The batteries are almost empty, and the fans are off. It is forty-eight degrees in here. Each man gets one glass of water a day.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Like sitting in an iron barrel, and somebody outside has a hammer!",
+          "speaker": "Valentin Savitsky"
+        },
+        "3": {
+          "text": "In the bow lies a torpedo with a purple nose. The Americans above have no idea that it is there.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Submarine B-59",
+        "subtitle": "Sargasso Sea, 27 October 1962"
+      }
+    },
+    "explore-b59": {
+      "prompt": "Walk through the boat. Then give the captain your answer.",
+      "hotspots": {
+        "b59-heat": {
+          "label": "The Thermometer",
+          "title": "Forty-Eight Degrees",
+          "description": "By the motors it is over sixty. Men stand watch there for half an hour, and then the next one is carried out. Nobody talks. Talking uses up the air."
+        },
+        "b59-ears": {
+          "label": "The Hydrophone",
+          "title": "Five Bangs",
+          "description": "Destroyers, Comrade Captain, all round us. The bangs come in fives. Then a pause, then five again. If they want to hit us, why do they count?"
+        },
+        "b59-political": {
+          "label": "The Political Officer",
+          "title": "Two Voices",
+          "description": "I am with the captain. On any other boat that would be enough. But you are on this one, Vasili Alexandrovich, so it takes three of us."
+        },
+        "b59-special": {
+          "label": "The Special Torpedo",
+          "title": "The Purple Nose",
+          "description": "Its warhead is almost as strong as the bomb that fell on Hiroshima. One officer looks after it. He has slept beside it since they left the Arctic, with a pistol on his belt."
+        },
+        "b59-captain": {
+          "label": "The Captain",
+          "title": "Perhaps It Has Started",
+          "description": "No orders, no radio, and they are beating on my boat. Maybe the war has already begun up there, while we turn somersaults down here! I want that torpedo ready. Maslennikov says yes. And you?"
+        }
+      },
+      "deeds": {
+        "water": {
+          "verb": "Take a mug of water",
+          "reply": "For me? But that is your glass for today, Comrade Captain.",
+          "give": "Give him the water"
+        },
+        "valve": {
+          "verb": "Shut the valve",
+          "reply": "There. One thing on this boat that does what it is told."
+        }
+      }
+    },
+    "b59-choice": {
+      "title": "The Third Voice",
+      "prompt": "The captain wants the special torpedo made ready. The political officer agrees. Without your word, nothing happens.",
+      "options": {
+        "b59-refuse": {
+          "label": "Say No",
+          "description": "Go up instead, into the middle of their guns, and find out whether there is a war at all."
+        },
+        "b59-wait": {
+          "label": "Ask for One More Hour",
+          "description": "Say neither yes nor no, and let tempers cool. But the air is bad, and men are fainting."
+        },
+        "b59-agree": {
+          "label": "Say Yes",
+          "description": "If the war has begun, you may be the last who can still answer. He is the captain, and he is no fool."
+        }
+      }
+    },
+    "b59-no": {
+      "narration": {
+        "0": {
+          "text": "He orders the submarine's nuclear torpedo to be prepared. Launching it needs the agreement of three officers. One of them, Vasili Arkhipov, says no.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "They count, Valentin. Five, and a pause. A man who wants to kill you does not knock first. We go up.",
+          "speaker": "Vasili Arkhipov"
+        },
+        "2": {
+          "text": "And if you are wrong, I will never be able to tell you so. All right. Blow the tanks!",
+          "speaker": "Valentin Savitsky"
+        }
+      }
+    },
+    "b59-deep": {
+      "narration": {
+        "0": {
+          "text": "Another hour in the dark. Two men faint at the motors. Outside it goes on: five bangs, a pause, five bangs.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Comrade Captain, it is a signal. I think they are knocking.",
+          "speaker": "Hydrophone operator"
+        },
+        "2": {
+          "text": "Knocking! Then somebody had better open the door. Blow the tanks!",
+          "speaker": "Valentin Savitsky"
+        }
+      }
+    },
+    "b59-ready": {
+      "narration": {
+        "0": {
+          "text": "Tube one! We may die, but we will not disgrace our fleet!",
+          "speaker": "Valentin Savitsky"
+        },
+        "1": {
+          "text": "The torpedo slides into its tube. The officer who sleeps beside it turns his key. Now everybody is looking at the captain, and the captain is looking at you.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "b59-last": {
+      "title": "Tube One",
+      "prompt": "One order is still missing. You gave your word a minute ago. You can take it back.",
+      "options": {
+        "b59-stop": {
+          "label": "Take It Back",
+          "description": "Say in front of the whole crew that you were wrong. He may not listen any more."
+        },
+        "b59-fire": {
+          "label": "Let Him Give the Order",
+          "description": "Four destroyers and an aircraft carrier are above you. It will be over in a few minutes, for them and for you."
+        }
+      }
+    },
+    "b59-stopped": {
+      "narration": {
+        "0": {
+          "text": "Stop. I said yes, and now I say no. If this is a war, Valentin, it can wait ten minutes for us.",
+          "speaker": "Vasili Arkhipov"
+        },
+        "1": {
+          "text": "For a while only the dripping of the pipes can be heard. Then the captain lowers his hand. \"Pull it out of the tube,\" he says. \"And blow the tanks.\"",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "b59-fired": {
+      "narration": {
+        "0": {
+          "text": "The boat gives a jump as the torpedo leaves.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The sailor at the hydrophone follows it with his ears. He counts the seconds aloud. Then he tears the headphones off his head.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "b59-flash": {
+      "narration": {
+        "0": {
+          "text": "Where the American ships were, the sea stands up. In Washington nobody asks which captain it was, or how long he had been without orders. Before evening the bombers are on their way to Cuba.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "b59-night": {
+      "narration": {
+        "0": {
+          "text": "B-59 comes up into the night, in the middle of the American ships. The hatch opens, and the men breathe.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Searchlights, aircraft, guns. No war. And over the water comes music.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "On the deck of a destroyer a jazz band is playing. The sailors of B-59 talked about it for the rest of their lives.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
+          "text": "They are asking whether we need help. Tell them: no. We are only getting some air.",
+          "speaker": "Valentin Savitsky"
+        },
+        "4": {
+          "text": "What lies in the bow of the boat, America will learn forty years later. Tonight, in the White House, nobody knows how close it was.",
+          "speaker": "The Chronicle"
+        }
+      },
+      "place": {
+        "title": "Sargasso Sea",
+        "subtitle": "27 October 1962, night"
+      }
     }
   },
   "characters": {
@@ -472,6 +898,42 @@
     "castro": {
       "name": "Fidel Castro",
       "role": "Leader of revolutionary Cuba"
+    },
+    "arkhipov": {
+      "name": "Vasili Arkhipov",
+      "role": "Chief of staff of the submarine flotilla"
+    },
+    "savitsky": {
+      "name": "Valentin Savitsky",
+      "role": "Captain of the submarine B-59"
+    },
+    "maslennikov": {
+      "name": "Ivan Maslennikov",
+      "role": "Political officer of B-59"
+    },
+    "listener": {
+      "name": "Hydrophone operator",
+      "role": "Listens to the sea for B-59"
+    },
+    "petrov": {
+      "name": "Stanislav Petrov",
+      "role": "Lieutenant colonel, Soviet missile warning service"
+    },
+    "operator": {
+      "name": "Satellite operator",
+      "role": "Senior lieutenant at Serpukhov-15"
+    },
+    "observer": {
+      "name": "Observer",
+      "role": "Watches the picture from the satellite"
+    },
+    "radar-officer": {
+      "name": "Radar officer",
+      "role": "Speaks for the stations on the ground"
+    },
+    "line-officer": {
+      "name": "Telephone officer",
+      "role": "Keeps the line to Moscow open"
     },
     "reagan": {
       "name": "Ronald Reagan",
@@ -494,6 +956,36 @@
         },
         "1": {
           "text": "Civilisation survives in the southern hemisphere, in places like Australia, Argentina and southern Africa. The Cold War is over, because there is nothing left to fight over."
+        }
+      }
+    },
+    "nuclear-war-b59": {
+      "title": "Nuclear Apocalypse",
+      "subtitle": "It began with one torpedo from a boat without orders",
+      "epilogue": {
+        "0": {
+          "text": "The three officers in the control room were sure that the war had already begun. It began with them."
+        },
+        "1": {
+          "text": "The Americans had told Moscow what five small bangs meant: come up, we will not shoot. Nobody had passed it on to the boats."
+        },
+        "2": {
+          "text": "Hundreds of millions die in the first day. The smoke of the burning cities hides the sun, and for years the harvests fail."
+        }
+      }
+    },
+    "nuclear-war-1983": {
+      "title": "Nuclear Apocalypse",
+      "subtitle": "A false alarm is answered with real missiles",
+      "epilogue": {
+        "0": {
+          "text": "The missiles that the satellites saw were sunlight on clouds. The ones that answered them were real."
+        },
+        "1": {
+          "text": "The two sides have more than fifty thousand warheads. Smoke from the burning cities hides the sun, and in the north nothing ripens for years."
+        },
+        "2": {
+          "text": "The records of that night burn with everything else. Nobody who survives ever learns how it began."
         }
       }
     },
@@ -565,6 +1057,9 @@
           "text": "By 1996 the last strategic warhead has been dismantled. The Soviet Union still changes, slowly and painfully, but without the fear that once hung over every crisis."
         },
         "1": {
+          "text": "In this story the log book of 26 September 1983 is complete. The commission found nothing to blame Petrov for, and nothing to thank him for either."
+        },
+        "2": {
           "text": "In 2001 an American and a Soviet cosmonaut step onto Mars together. Children born that year have never heard an air-raid siren."
         }
       }
@@ -577,6 +1072,9 @@
           "text": "Germany is reunited in 1990. A year later, the Soviet Union itself breaks up into fifteen countries. The Cold War ends with hardly a shot fired between the superpowers."
         },
         "1": {
+          "text": "In this story the log book of 26 September 1983 is complete. The commission found nothing to blame Petrov for, and nothing to thank him for either."
+        },
+        "2": {
           "text": "But it was not bloodless. Tens of millions died in wars fought by others in Korea, Vietnam, Afghanistan, Angola and elsewhere. And about twelve thousand nuclear warheads still exist today."
         }
       }
@@ -604,7 +1102,10 @@
       "middle": "My daughter teaches now. Her pupils ask where to go if the sirens sound.",
       "safe": "We carried bread across the street where the wall once stood.",
       "cost": "My daughter still keeps a bag packed under her desk.",
-      "loss": "The ovens went cold. I lost touch with my daughter’s school."
+      "loss": "The ovens went cold. I lost touch with my daughter’s school.",
+      "black-saturday": "They took everything before eight. Flour, candles, salt. Nobody said what for.",
+      "luna-choice": "My daughter is here with her suitcase. If it comes, she says, then all of us in one kitchen.",
+      "reykjavik-choice": "My granddaughter paints flowers on the Wall. I still get up at three, and nobody has to queue any more."
     },
     "notes": {
       "airlift": "Manifest · Coal competes with flour for space.",
@@ -618,7 +1119,17 @@
       "retaliate": "Record · The orders are contested.",
       "hold-fire": "Karl · A call might save a city.",
       "hold-sdi": "Budget · Research costs keep rising.",
-      "grand-bargain": "Karl · What future are we buying for our children?"
+      "grand-bargain": "Karl · What future are we buying for our children?",
+      "false-alarm": "Log book · Five is too few.",
+      "wait-radar": "Radar · Nothing yet. Fifteen minutes.",
+      "report-attack": "Instruction · Every launch is reported at once.",
+      "take-back": "Telephone · The line to Moscow is still open.",
+      "confirm-launch": "Computer · Reliability: highest.",
+      "b59-refuse": "Hydrophone · Five bangs, a pause, five bangs.",
+      "b59-wait": "Thermometer · Forty-eight degrees, and still climbing.",
+      "b59-agree": "Captain · Not a word from Moscow for days.",
+      "b59-stop": "Torpedo officer · The key is still in my hand.",
+      "b59-fire": "Political officer · I will not stand in your way."
     },
     "news": {
       "quarantine": "The bakery stays open. Karl keeps a radio by the scales.",
@@ -629,7 +1140,49 @@
       "retaliate": "The line breaks up. Nobody comes back for the loaves.",
       "hold-fire": "Karl hears his daughter on the phone again.",
       "hold-sdi": "The talks end. Karl pins another emergency notice to the door.",
-      "grand-bargain": "Teachers take down the emergency notices. A new term begins."
+      "grand-bargain": "Teachers take down the emergency notices. A new term begins.",
+      "false-alarm": "The morning rolls sell out by eight. Nobody in the queue knows what almost happened in the night.",
+      "wait-radar": "Karl lights the oven at four, as always. The radio plays dance music.",
+      "report-attack": "A siren starts in the east of the city and stops again. Karl stands at the window with flour on his hands.",
+      "take-back": "Karl opens the shop on time. There is nothing in the newspaper.",
+      "confirm-launch": "Every siren in Berlin starts at once. Karl rings his daughter. The line is dead.",
+      "b59-refuse": "Berlin never hears of it. Karl pushes the last tray into the oven.",
+      "b59-wait": "Karl cannot sleep. He goes downstairs and starts the dough an hour early.",
+      "b59-agree": "Karl lets a whole tray of rolls burn. That has never happened to him before.",
+      "b59-stop": "The radio is playing dance music. Karl leaves it on all night.",
+      "b59-fire": "The radio stops in the middle of a song."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Stanislav Petrov lived in a small flat near Moscow until 2017. When people called him a hero, he answered that he had only been the right man in the right place."
+    },
+    "1": {
+      "text": "Nobody ever thanked Stanislav Petrov for the quarter of an hour in which he said neither yes nor no."
+    },
+    "2": {
+      "text": "The major who looked at the radar once more never spoke about it. His name is in no book."
+    },
+    "3": {
+      "text": "Gail Halvorsen, the first pilot to drop sweets on handkerchiefs, kept coming back to Berlin until he was very old. Grandparents who had once stood on the rubble queued to shake his hand."
+    },
+    "4": {
+      "text": "A foreman at Tempelhof cut two pairs of shoe soles from a burst aircraft tyre. His daughters wore them until the blockade was over."
+    },
+    "5": {
+      "text": "Vasili Arkhipov hardly ever spoke about that afternoon in B-59, not even to his wife."
+    },
+    "6": {
+      "text": "An hour is missing from the log of B-59. Nobody ever asked Vasili Arkhipov what he had been waiting for."
+    },
+    "7": {
+      "text": "Only a handful of men knew that Vasili Arkhipov had first said yes. They kept it to themselves."
+    },
+    "8": {
+      "text": "The sailor with the headphones forgot the depth and the date. He never forgot the officer who carried a mug of water to him through the whole boat."
+    },
+    "9": {
+      "text": "One valve on B-59 stayed as it was until the boat was scrapped. An officer had shut it with his own hands, and nobody wanted to touch it."
     }
   }
 }

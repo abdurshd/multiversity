@@ -1,11 +1,27 @@
 /* Cold War interactive episode: the Berlin Airlift (1948) → the Cuban Missile Crisis (1962)
-   → Reykjavik (1986). The player advises the American president at each turning point. */
-import type { BattleConfig, ExperienceScript } from '../types';
+   → the submarine B-59 (1962) → the false alarm of 1983 → Reykjavik (1986). The player advises the American president, and is twice
+   a Soviet officer who must say yes or no: Vasili Arkhipov and Stanislav Petrov. */
+import type { BattleConfig, ExperienceScript, WalkZone } from '../types';
 
 const US = { side: 'player' as const, color: '#566b48', accentColor: '#a9c48e', helmet: 'm1' as const };
 const MARINES = { side: 'player' as const, color: '#4d6352', accentColor: '#9ec6a8', helmet: 'm1' as const };
 const SOVIET = { side: 'enemy' as const, color: '#8a7f55', accentColor: '#c4473c', helmet: 'kepi' as const };
 const CUBA = { side: 'enemy' as const, color: '#6c7148', accentColor: '#c0463a', helmet: 'kepi' as const };
+
+/** What stands in the way in the hall of Serpukhov-15: eighteen consoles, three desks, the booth, the exchange and the stores. */
+const HALL: WalkZone['blocks'] = [
+    ...[-26, -12.6, .9].flatMap(z => [-27.4, -18.9, -10.4, 10.4, 18.9, 27.4].map((x): [number, number, number] => [x, z, 4.2])),
+    [-4.6, 16.4, 2.6], [0, 16.4, 2.6], [4.6, 16.4, 2.6], [25.4, 26, 2.6], [31, 26, 2.6], [40, -19, 4], [40, -11.6, 4], [-40, 4, 3.6], [-40, 11, 3.6],
+    ...[-31, -26, -21, -16, -11].map((z): [number, number, number] => [-44, z, 3]), ...[2, 6, 10, 14, 18].map((z): [number, number, number] => [44, z, 2.6]),
+];
+
+/** What stands in the way inside B-59, from the torpedo racks to the bunks: 4.5 units are a metre, the bow is at -z. */
+const BOAT: WalkZone['blocks'] = [
+    ...[-34, -38, -42, -46, -50, -54, -58, -62].flatMap((z): [number, number, number][] => [[-7.8, z, 3.4], [7.8, z, 3.4]]),
+    ...[-27, 22.5].flatMap((z): [number, number, number][] => [[-5.5, z, 2.1], [5.5, z, 2.1]]), [5, -23, 1.3], [5, 26.4, 1.3],
+    [0, -10.35, 1.5], [5.7, .4, 1.9], [5.7, 5.9, 1.9], [5.8, -18.9, 1.8], [-7.2, -18.5, 3.2], [-5.8, .9, 1.4], [-4.8, -6.75, 1.4], [-3.8, -15.75, 1.4], [-5.2, 18.4, 1.5],
+    [-6.2, 32.8, 2], [-6.2, 42.7, 2], [-6.8, 51, 1.9], [3.9, -38.7, 1.2], [-4.1, -53.5, 1.2],
+];
 
 /** The Helmstedt autobahn checkpoint, summer 1948. */
 const convoy: BattleConfig = {
@@ -185,6 +201,19 @@ export const coldWarScript: ExperienceScript = {
     initialStats: { chaos: 40, freedom: 50, diplomacy: 45, strength: 50 },
     defaultEnding: 'wall-falls',
 
+    memories: [
+        { when: 'petrov-quiet', text: 'Stanislav Petrov lived in a small flat near Moscow until 2017. When people called him a hero, he answered that he had only been the right man in the right place.' },
+        { when: 'petrov-wait', text: 'Nobody ever thanked Stanislav Petrov for the quarter of an hour in which he said neither yes nor no.' },
+        { when: 'near-miss', text: 'The major who looked at the radar once more never spoke about it. His name is in no book.' },
+        { when: 'airlift-smooth', text: 'Gail Halvorsen, the first pilot to drop sweets on handkerchiefs, kept coming back to Berlin until he was very old. Grandparents who had once stood on the rubble queued to shake his hand.' },
+        { when: 'airlift-rough', text: 'A foreman at Tempelhof cut two pairs of shoe soles from a burst aircraft tyre. His daughters wore them until the blockade was over.' },
+        { when: 'b59-refused', text: 'Vasili Arkhipov hardly ever spoke about that afternoon in B-59, not even to his wife.' },
+        { when: 'b59-waited', text: 'An hour is missing from the log of B-59. Nobody ever asked Vasili Arkhipov what he had been waiting for.' },
+        { when: 'b59-stopped', text: 'Only a handful of men knew that Vasili Arkhipov had first said yes. They kept it to themselves.' },
+        { when: 'b59-water', unless: 'b59-launch', text: 'The sailor with the headphones forgot the depth and the date. He never forgot the officer who carried a mug of water to him through the whole boat.' },
+        { when: 'b59-valve', unless: 'b59-launch', text: 'One valve on B-59 stayed as it was until the boat was scrapped. An officer had shut it with his own hands, and nobody wanted to touch it.' },
+    ],
+
     characters: {
         truman: {
             id: 'truman', name: 'Harry S. Truman', role: '33rd President of the United States',
@@ -206,6 +235,18 @@ export const coldWarScript: ExperienceScript = {
             face: '/images/chapters/cold-war/faces/fidel-castro.webp',
             outfit: 'peaked-cap', hat: '#5c6140', robe: '#636845', accent: '#3d4229', breeches: '#5c6140',
         },
+        arkhipov: { id: 'arkhipov', name: 'Vasili Arkhipov', role: 'Chief of staff of the submarine flotilla', face: '', outfit: 'suit', robe: '#d9d2bd', accent: '#1f2a3c', breeches: '#1f2a3c' },
+        savitsky: { id: 'savitsky', name: 'Valentin Savitsky', role: 'Captain of the submarine B-59', face: '', outfit: 'peaked-cap', hat: '#1f2a3c', robe: '#c9c4b2', accent: '#1f2a3c', breeches: '#1f2a3c' },
+        maslennikov: { id: 'maslennikov', name: 'Ivan Maslennikov', role: 'Political officer of B-59', face: '', outfit: 'suit', robe: '#4a4f45', accent: '#b5a14a' },
+        listener: { id: 'listener', name: 'Hydrophone operator', role: 'Listens to the sea for B-59', face: '', outfit: 'suit', robe: '#d9d2bd', accent: '#1f2a3c' },
+        petrov: {
+            id: 'petrov', name: 'Stanislav Petrov', role: 'Lieutenant colonel, Soviet missile warning service',
+            face: '', outfit: 'suit', robe: '#6a6c48', accent: '#b5a14a', breeches: '#2f3a4a',
+        },
+        operator: { id: 'operator', name: 'Satellite operator', role: 'Senior lieutenant at Serpukhov-15', face: '', outfit: 'suit', robe: '#6a6c48', accent: '#b5a14a' },
+        observer: { id: 'observer', name: 'Observer', role: 'Watches the picture from the satellite', face: '', outfit: 'suit', robe: '#6a6c48', accent: '#b5a14a' },
+        'radar-officer': { id: 'radar-officer', name: 'Radar officer', role: 'Speaks for the stations on the ground', face: '', outfit: 'suit', robe: '#6a6c48', accent: '#b5a14a' },
+        'line-officer': { id: 'line-officer', name: 'Telephone officer', role: 'Keeps the line to Moscow open', face: '', outfit: 'suit', robe: '#6a6c48', accent: '#b5a14a' },
         reagan: {
             id: 'reagan', name: 'Ronald Reagan', role: '40th President of the United States',
             face: '/images/chapters/cold-war/faces/ronald-reagan.webp',
@@ -298,7 +339,7 @@ export const coldWarScript: ExperienceScript = {
                     description: 'Fly in everything two million people need, without firing a shot. If the Soviets want to stop it, they will have to shoot down unarmed planes.',
                     effects: { diplomacy: 6, freedom: 4 },
                     flags: ['airlift'],
-                    next: 'airlift',
+                    next: 'ride-tempelhof',
                 },
                 {
                     id: 'convoy',
@@ -329,7 +370,8 @@ export const coldWarScript: ExperienceScript = {
             environment: 'berlin-1948',
             next: 'cuba-intro',
             shots: [
-                { path: [[30, 18, 50], [14, 12, 20]], lookPath: [[0, 4, -40], [0, 4, -50]], duration: 12, fov: 50 },
+                { path: [[38.56, 5.52, -2.64], [33.76, 4.56, -5.52]], lookPath: [[20.8, 2.88, -24.24]], duration: 8, fov: 50 },
+                { path: [[-34.36, 5.52, 25.2], [-30.04, 4.2, 21.84]], lookPath: [[-31, 2.16, 1.2]], duration: 8, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Soviet tanks pull back. Stalin is not ready to fight America, which still has the only atomic bomb. The trucks roll into West Berlin, and the blockade collapses.', hold: 4.4 },
@@ -343,7 +385,8 @@ export const coldWarScript: ExperienceScript = {
             environment: 'berlin-1948',
             next: 'ending',
             shots: [
-                { path: [[-30, 20, 60], [-10, 14, 30]], lookPath: [[0, 6, -50], [0, 6, -56]], duration: 12, fov: 50 },
+                { path: [[2.16, 5.52, 39.68], [6.96, 4.32, 36.8]], lookPath: [[7.44, 2.64, 16.64]], duration: 8, fov: 47 },
+                { path: [[66.32, 5.04, 40.72], [62.96, 4.32, 36.88]], lookPath: [[62.24, 3.12, 20.08]], duration: 8, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Western garrisons leave Berlin. The whole city becomes the capital of a Soviet-run East Germany, and Stalin learns that pressure works.', hold: 4.4 },
@@ -351,6 +394,34 @@ export const coldWarScript: ExperienceScript = {
             ],
         },
 
+        'ride-tempelhof': {
+            kind: 'ride', id: 'ride-tempelhof', environment: 'berlin-1948', course: 'airlift', next: 'airlift',
+            place: { title: 'The air corridor to Berlin', subtitle: 'October 1948' },
+            prompt: 'You fly ten tonnes of coal into Berlin. Follow the plane ahead: A and D bank, W goes down, S climbs. Or hold the mouse where you want to fly.',
+            calls: [
+                { at: 0.15, speaker: 'Co-pilot', text: 'Soviet Yaks. They only want to see if we blink. Hold your course.' },
+                { at: 0.33, speaker: 'Berlin radar', text: 'Big Easy two-four, you are right in the corridor. Come down through the cloud.' },
+                { at: 0.53, text: 'Berlin. Whole streets without roofs, and two million people waiting for coal.' },
+                { at: 0.72, speaker: 'Flight engineer', text: 'The children are on the rubble again. Press Space and I let the handkerchiefs go.' },
+                { at: 0.825, speaker: 'Co-pilot', text: 'Over the fence. Now S, nose up, gently!' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'airlift-smooth',
+                    narration: [
+                        { speaker: 'Foreman', text: 'Coal! Get the doors open. In ten minutes she is empty and on her way back.' },
+                        { speaker: 'The Chronicle', text: 'The next plane is already over the rooftops. The children of Tempelhof call them raisin bombers.' },
+                    ],
+                },
+                late: {
+                    flag: 'airlift-rough',
+                    narration: [
+                        { speaker: 'Foreman', text: 'That was a hard one. The tyre is finished, but the coal does not mind.' },
+                        { speaker: 'The Chronicle', text: 'Not every flight ends this well. About a hundred people lose their lives in accidents during the airlift. The planes keep coming.' },
+                    ],
+                },
+            },
+        },
         airlift: {
             kind: 'cinematic',
             id: 'airlift',
@@ -477,7 +548,8 @@ export const coldWarScript: ExperienceScript = {
             next: 'ending',
             cast: [{ id: 'castro', position: [6, 0, -10], facing: -0.3, pose: 'command' }],
             shots: [
-                { path: [[20, 16, 30], [10, 10, 10]], lookPath: [[0, 8, -40], [4, 6, -14]], duration: 12, fov: 50 },
+                { path: [[21, 5.4, 18], [15, 4.4, 8]], lookPath: [[2, 9, -40], [3, 8, -36]], duration: 12, fov: 50 },
+                { path: [[10, 4, -27], [6, 4.6, -38]], lookPath: [[-13, 12, -60], [-15, 19, -60]], duration: 11, fov: 54 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The missiles become operational at the end of October. Castro announces that Cuba is now protected by the nuclear umbrella of the Soviet Union.', hold: 4.4 },
@@ -489,15 +561,272 @@ export const coldWarScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'quarantine',
             environment: 'caribbean-1962',
-            next: 'black-saturday',
+            next: 'b59-intro',
             shots: [
-                { path: [[60, 30, 80], [30, 18, 40]], lookPath: [[0, 4, -40], [0, 4, -30]], duration: 10, fov: 52 },
-                { path: [[-20, 8, 20], [-14, 6, 8]], lookPath: [[10, 3, -20], [8, 2, -24]], duration: 9, fov: 48 },
+                { path: [[-64, 13, 14], [-54, 10, 6]], lookPath: [[2, 5, -110], [8, 4, -120]], duration: 10, fov: 50 },
+                { path: [[30, 5, 16], [24, 4, 6]], lookPath: [[6, 4, -40], [8, 4, -34]], duration: 9, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'On 24 October, Soviet freighters approach the quarantine line. American destroyers wait for them. In Washington, Secretary of State Dean Rusk whispers: "We\'re eyeball to eyeball, and I think the other fellow just blinked." The ships stop and turn back.', hold: 5 },
                 { speaker: 'The Chronicle', text: 'But under the sea, things go wrong. American destroyers drop practice depth charges to force a Soviet submarine, B-59, to surface. Its crew cannot reach Moscow, and the captain believes the war has started.', hold: 4.6 },
+            ],
+        },
+
+        // ── B-59, the afternoon of 27 October ──────────────────────────────
+        'b59-intro': {
+            kind: 'cinematic',
+            id: 'b59-intro',
+            environment: 'b59-1962',
+            place: { title: 'Submarine B-59', subtitle: 'Sargasso Sea, 27 October 1962' },
+            next: 'explore-b59',
+            cast: [{ id: 'savitsky', position: [-2.6, 0, -5.6], facing: .5, pose: 'command' }, { id: 'arkhipov', position: [2.6, 0, -4.2], facing: -.5, pose: 'idle' }],
+            shots: [
+                { path: [[-1.6, 8.8, 19], [-.8, 8.4, 11]], lookPath: [[1.4, 6.6, -12], [1, 6.8, -12]], duration: 9, fov: 50 },
+                { path: [[1.4, 8.6, 56], [.6, 8.2, 47]], lookPath: [[-1.6, 5.4, 26], [-1.4, 5.4, 22]], duration: 9, fov: 52 },
+                { path: [[4.6, 8, 4.4], [3.4, 8.1, 3.4]], lookPath: [[-2.8, 7.5, -6], [-2.7, 7.6, -6]], duration: 7, fov: 36 },
+                { path: [[-3.6, 9.2, -50], [-2.6, 8.9, -54]], lookPath: [[6, 7, -61], [6.4, 7.1, -62.4]], duration: 9, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'You are Vasili Arkhipov, chief of staff of the submarine flotilla, on board B-59. For days there has been no word from Moscow.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'The batteries are almost empty, and the fans are off. It is forty-eight degrees in here. Each man gets one glass of water a day.', hold: 4 },
+                { speaker: 'Valentin Savitsky', text: 'Like sitting in an iron barrel, and somebody outside has a hammer!', hold: 3.2 },
+                { speaker: 'The Chronicle', text: 'In the bow lies a torpedo with a purple nose. The Americans above have no idea that it is there.', hold: 4 },
+            ],
+        },
+
+        'explore-b59': {
+            kind: 'explore',
+            id: 'explore-b59',
+            environment: 'b59-1962',
+            prompt: 'Walk through the boat. Then give the captain your answer.',
+            camera: { position: [0, 9.2, 60], target: [0, 6, 40] },
+            walk: { player: 'arkhipov', start: [0, 0, 49], facing: Math.PI, bounds: [-6.2, 6.2, -60, 55], blocks: BOAT },
+            deeds: [
+                {
+                    id: 'water', at: [6.2, 3.96, 29.6], verb: 'Take a mug of water', hold: 1.2, flag: 'b59-water', speaker: 'listener',
+                    carry: { thing: 'mug', to: [3.2, 0, -17.6], verb: 'Give him the water', hold: .8 },
+                    reply: 'For me? But that is your glass for today, Comrade Captain.',
+                },
+                {
+                    id: 'valve', at: [6, 0, 41.8], verb: 'Shut the valve', hold: 2.6, flag: 'b59-valve', speaker: 'arkhipov',
+                    reply: 'There. One thing on this boat that does what it is told.',
+                },
+            ],
+            hotspots: [
+                {
+                    id: 'b59-heat', position: [8.6, 6, 50.4], label: 'The Thermometer', icon: '🌡️',
+                    title: 'Forty-Eight Degrees',
+                    description: 'By the motors it is over sixty. Men stand watch there for half an hour, and then the next one is carried out. Nobody talks. Talking uses up the air.',
+                },
+                {
+                    id: 'b59-ears', position: [5.2, 6, -18.9], label: 'The Hydrophone', icon: '🎧', speaker: 'listener',
+                    title: 'Five Bangs',
+                    description: 'Destroyers, Comrade Captain, all round us. The bangs come in fives. Then a pause, then five again. If they want to hit us, why do they count?',
+                },
+                {
+                    id: 'b59-political', position: [-3.6, 6, -15.75], label: 'The Political Officer', icon: '⭐', speaker: 'maslennikov',
+                    title: 'Two Voices',
+                    description: 'I am with the captain. On any other boat that would be enough. But you are on this one, Vasili Alexandrovich, so it takes three of us.',
+                },
+                {
+                    id: 'b59-special', position: [5.4, 6, -50], label: 'The Special Torpedo', icon: '☢️',
+                    title: 'The Purple Nose',
+                    description: 'Its warhead is almost as strong as the bomb that fell on Hiroshima. One officer looks after it. He has slept beside it since they left the Arctic, with a pistol on his belt.',
+                },
+                {
+                    id: 'b59-captain', position: [-4.4, 6, -6.75], label: 'The Captain', icon: '⚓', speaker: 'savitsky',
+                    title: 'Perhaps It Has Started',
+                    description: 'No orders, no radio, and they are beating on my boat. Maybe the war has already begun up there, while we turn somersaults down here! I want that torpedo ready. Maslennikov says yes. And you?',
+                    advancesTo: 'b59-choice',
+                },
+            ],
+        },
+
+        'b59-choice': {
+            kind: 'choice',
+            id: 'b59-choice',
+            environment: 'b59-1962',
+            title: 'The Third Voice',
+            prompt: 'The captain wants the special torpedo made ready. The political officer agrees. Without your word, nothing happens.',
+            cast: [{ id: 'savitsky', position: [-2.4, 0, -5.4], facing: .35, pose: 'command' }, { id: 'arkhipov', position: [2.5, 0, -5.8], facing: -.35, pose: 'think' }],
+            camera: { position: [.6, 8.8, 12.6], target: [0, 6.6, -10] },
+            options: [
+                {
+                    id: 'b59-refuse', historical: true,
+                    label: 'Say No',
+                    icon: '✋',
+                    description: 'Go up instead, into the middle of their guns, and find out whether there is a war at all.',
+                    effects: { diplomacy: 6, chaos: -4 },
+                    flags: ['b59-refused'],
+                    next: 'b59-no',
+                },
+                {
+                    id: 'b59-wait',
+                    label: 'Ask for One More Hour',
+                    icon: '⏳',
+                    description: 'Say neither yes nor no, and let tempers cool. But the air is bad, and men are fainting.',
+                    effects: { chaos: 3 },
+                    flags: ['b59-waited'],
+                    next: 'b59-deep',
+                },
+                {
+                    id: 'b59-agree',
+                    label: 'Say Yes',
+                    icon: '☢️',
+                    description: 'If the war has begun, you may be the last who can still answer. He is the captain, and he is no fool.',
+                    effects: { chaos: 14, strength: 4 },
+                    flags: ['b59-agreed'],
+                    next: 'b59-ready',
+                },
+            ],
+        },
+
+        'b59-no': {
+            kind: 'cinematic',
+            id: 'b59-no',
+            environment: 'b59-1962',
+            next: 'b59-night',
+            cast: [{ id: 'savitsky', position: [-2.4, 0, -5.4], facing: 1.2, pose: 'command' }, { id: 'arkhipov', position: [2.5, 0, -5.8], facing: -1.3, pose: 'command' }],
+            shots: [
+                { path: [[-.6, 8.8, 12], [-.4, 8.5, 8]], lookPath: [[0, 6.8, -8], [0, 7, -8]], duration: 9, fov: 46 },
+                { path: [[-3.6, 8.5, 1.8], [-2.6, 8.3, .8]], lookPath: [[2.6, 7.5, -6], [2.6, 7.6, -6]], duration: 8, fov: 34 },
+                { path: [[4.4, 8.1, .6], [3.4, 8.1, 0]], lookPath: [[-2.6, 7.6, -5.6], [-2.5, 7.6, -5.5]], duration: 7, fov: 34 },
+            ],
+            narration: [
                 { speaker: 'The Chronicle', text: 'He orders the submarine\'s nuclear torpedo to be prepared. Launching it needs the agreement of three officers. One of them, Vasili Arkhipov, says no.', hold: 4.2 },
+                { speaker: 'Vasili Arkhipov', text: 'They count, Valentin. Five, and a pause. A man who wants to kill you does not knock first. We go up.', hold: 4 },
+                { speaker: 'Valentin Savitsky', text: 'And if you are wrong, I will never be able to tell you so. All right. Blow the tanks!', hold: 3.6 },
+            ],
+        },
+
+        'b59-deep': {
+            kind: 'cinematic',
+            id: 'b59-deep',
+            environment: 'b59-1962',
+            next: 'b59-night',
+            cast: [{ id: 'savitsky', position: [1.4, 0, -13.4], facing: 2.2, pose: 'idle' }, { id: 'arkhipov', position: [-1.6, 0, -8], facing: 2.6, pose: 'think' }],
+            shots: [
+                { path: [[1.2, 7.4, 55], [.6, 7, 49]], lookPath: [[-2.6, 4, 36], [-2.4, 4, 34]], duration: 9, fov: 48 },
+                { path: [[-3.4, 8.2, -10.6], [-2.4, 8, -11.6]], lookPath: [[5, 6, -19], [5.2, 6, -19]], duration: 8, fov: 38 },
+                { path: [[4.4, 8, -21.4], [3.8, 8, -20.4]], lookPath: [[1.2, 7.5, -13], [1.2, 7.5, -13]], duration: 7, fov: 42 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Another hour in the dark. Two men faint at the motors. Outside it goes on: five bangs, a pause, five bangs.', hold: 4 },
+                { speaker: 'Hydrophone operator', text: 'Comrade Captain, it is a signal. I think they are knocking.', hold: 3.4 },
+                { speaker: 'Valentin Savitsky', text: 'Knocking! Then somebody had better open the door. Blow the tanks!', hold: 3.4 },
+            ],
+        },
+
+        'b59-ready': {
+            kind: 'cinematic',
+            id: 'b59-ready',
+            environment: 'b59-1962',
+            next: 'b59-last',
+            cast: [{ id: 'savitsky', position: [-2.4, 0, -5.4], facing: .3, pose: 'command' }, { id: 'arkhipov', position: [2.5, 0, -7.4], facing: -.6, pose: 'idle' }],
+            shots: [
+                { path: [[3, 8.2, 3.4], [1.8, 8.2, 2]], lookPath: [[-2.4, 7.5, -5.6], [-2.4, 7.6, -5.6]], duration: 7, fov: 38 },
+                { path: [[-1.2, 8.9, -36], [-.6, 8.5, -41]], lookPath: [[2.2, 6.6, -60], [2.2, 6.6, -62]], duration: 10, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'Valentin Savitsky', text: 'Tube one! We may die, but we will not disgrace our fleet!', hold: 3.2 },
+                { speaker: 'The Chronicle', text: 'The torpedo slides into its tube. The officer who sleeps beside it turns his key. Now everybody is looking at the captain, and the captain is looking at you.', hold: 4.4 },
+            ],
+        },
+
+        'b59-last': {
+            kind: 'choice',
+            id: 'b59-last',
+            environment: 'b59-1962',
+            title: 'Tube One',
+            prompt: 'One order is still missing. You gave your word a minute ago. You can take it back.',
+            cast: [{ id: 'savitsky', position: [-2.4, 0, -5.4], facing: .45, pose: 'command' }, { id: 'arkhipov', position: [2.5, 0, -5.8], facing: -.35, pose: 'think' }],
+            camera: { position: [-.8, 8.6, 11.4], target: [0, 6.6, -10] },
+            options: [
+                {
+                    id: 'b59-stop',
+                    label: 'Take It Back',
+                    icon: '✋',
+                    description: 'Say in front of the whole crew that you were wrong. He may not listen any more.',
+                    effects: { diplomacy: 3, chaos: 6 },
+                    flags: ['b59-stopped'],
+                    next: 'b59-stopped',
+                },
+                {
+                    id: 'b59-fire',
+                    label: 'Let Him Give the Order',
+                    icon: '🚀',
+                    description: 'Four destroyers and an aircraft carrier are above you. It will be over in a few minutes, for them and for you.',
+                    effects: { chaos: 45, strength: 6 },
+                    flags: ['b59-launch'],
+                    next: 'b59-fired',
+                },
+            ],
+        },
+
+        'b59-stopped': {
+            kind: 'cinematic',
+            id: 'b59-stopped',
+            environment: 'b59-1962',
+            next: 'b59-night',
+            cast: [{ id: 'savitsky', position: [-2.4, 0, -5.4], facing: 1.2, pose: 'idle' }, { id: 'arkhipov', position: [2.5, 0, -5.8], facing: -1.3, pose: 'command' }],
+            shots: [
+                { path: [[-3.6, 8.5, 1.8], [-2.6, 8.3, .8]], lookPath: [[2.6, 7.5, -6], [2.6, 7.6, -6]], duration: 8, fov: 34 },
+                { path: [[4.4, 8.1, .6], [3.4, 8.1, 0]], lookPath: [[-2.6, 7.6, -5.6], [-2.5, 7.6, -5.5]], duration: 9, fov: 36 },
+            ],
+            narration: [
+                { speaker: 'Vasili Arkhipov', text: 'Stop. I said yes, and now I say no. If this is a war, Valentin, it can wait ten minutes for us.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'For a while only the dripping of the pipes can be heard. Then the captain lowers his hand. "Pull it out of the tube," he says. "And blow the tanks."', hold: 4.4 },
+            ],
+        },
+
+        'b59-fired': {
+            kind: 'cinematic',
+            id: 'b59-fired',
+            environment: 'b59-1962',
+            next: 'b59-flash',
+            cast: [{ id: 'savitsky', position: [-2.4, 0, -5.4], facing: .3, pose: 'idle' }, { id: 'arkhipov', position: [2.5, 0, -5.8], facing: -.35, pose: 'think' }],
+            shots: [
+                { path: [[-.6, 8.9, -40], [-.2, 8.6, -44]], lookPath: [[2, 6.6, -62], [2, 6.6, -64]], duration: 7, fov: 46 },
+                { path: [[-3.4, 8.2, -10.6], [-2.4, 8, -11.6]], lookPath: [[5, 6, -19], [5.2, 6, -19]], duration: 8, fov: 38 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The boat gives a jump as the torpedo leaves.', hold: 3 },
+                { speaker: 'The Chronicle', text: 'The sailor at the hydrophone follows it with his ears. He counts the seconds aloud. Then he tears the headphones off his head.', hold: 4.2 },
+            ],
+        },
+
+        'b59-flash': {
+            kind: 'cinematic',
+            id: 'b59-flash',
+            environment: 'sargasso-1962',
+            next: 'exchange',
+            shots: [
+                { path: [[0, 9, 60], [0, 14, 80]], lookPath: [[20, 90, -400], [24, 130, -400]], duration: 11, fov: 52 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Where the American ships were, the sea stands up. In Washington nobody asks which captain it was, or how long he had been without orders. Before evening the bombers are on their way to Cuba.', hold: 5 },
+            ],
+        },
+
+        'b59-night': {
+            kind: 'cinematic',
+            id: 'b59-night',
+            environment: 'sargasso-1962',
+            place: { title: 'Sargasso Sea', subtitle: '27 October 1962, night' },
+            next: 'black-saturday',
+            shots: [
+                { path: [[-34, 9, 66], [-25, 12, 52]], lookPath: [[2, 12, 14], [3, 14, 16]], duration: 10, fov: 50 },
+                { path: [[-14, 25, -8], [-10, 25, -2]], lookPath: [[28, 13, 24], [36, 12, 27]], duration: 9, fov: 48 },
+                { path: [[51, 13.6, 29], [54, 13, 28.6]], lookPath: [[68, 11.4, 27], [68, 11.6, 27]], duration: 9, fov: 44 },
+                { path: [[14, 23, 28], [11, 22.6, 26]], lookPath: [[0, 20.8, 19.4], [0, 21, 19.4]], duration: 7, fov: 32 },
+                { path: [[-40, 20, -56], [-52, 27, -78]], lookPath: [[4, 10, 14], [6, 10, 24]], duration: 10, fov: 50 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'B-59 comes up into the night, in the middle of the American ships. The hatch opens, and the men breathe.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'Searchlights, aircraft, guns. No war. And over the water comes music.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'On the deck of a destroyer a jazz band is playing. The sailors of B-59 talked about it for the rest of their lives.', hold: 4.2 },
+                { speaker: 'Valentin Savitsky', text: 'They are asking whether we need help. Tell them: no. We are only getting some air.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'What lies in the bow of the boat, America will learn forty years later. Tonight, in the White House, nobody knows how close it was.', hold: 4.4 },
             ],
         },
 
@@ -538,9 +867,9 @@ export const coldWarScript: ExperienceScript = {
             id: 'invasion-fails',
             environment: 'cuba-1962',
             next: 'ending',
-            cast: [{ id: 'castro', position: [6, 0, -10], facing: -0.3, pose: 'command' }],
             shots: [
-                { path: [[20, 16, 30], [10, 10, 10]], lookPath: [[0, 8, -40], [4, 6, -14]], duration: 12, fov: 50 },
+                { path: [[19.3, 5.5, 10.3], [14.5, 4.3, 13.7]], lookPath: [[13.5, 2.6, 34.8]], duration: 8, fov: 48 },
+                { path: [[-10.68, 4.56, -18.16], [-13.08, 3.96, -21.52]], lookPath: [[-14.52, 4.08, -41.2]], duration: 8, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The beachhead is thrown back into the sea. For the second time in eighteen months, Castro has defeated an American invasion, and this time the whole world watched.', hold: 4.4 },
@@ -584,7 +913,8 @@ export const coldWarScript: ExperienceScript = {
             environment: 'cuba-1962',
             next: 'ending',
             shots: [
-                { path: [[0, 40, 90], [0, 60, 140]], lookPath: [[0, 20, -80], [0, 30, -120]], duration: 12, fov: 55 },
+                { path: [[1, 4.6, -6], [5, 7, 10]], lookPath: [[2, 30, -68], [0, 84, -120]], duration: 13, fov: 62 },
+                { path: [[4, 9, 16], [-1, 15, 40]], lookPath: [[-16, 96, -320], [-20, 118, -420]], duration: 13, fov: 60 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The American strike on Cuba is answered from the Soviet Union. Missiles cross the Arctic in both directions. Nobody remembers afterwards who ordered what.', hold: 4.4 },
@@ -611,7 +941,7 @@ export const coldWarScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'detente',
             environment: 'white-house-1962',
-            next: 'explore-reykjavik',
+            next: 'petrov-intro',
             cast: [{ id: 'khrushchev', position: [0, 0, -9], facing: 0, pose: 'idle' }],
             shots: [
                 { path: [[10, 11, 20], [4, 9, 10]], lookPath: [[0, 7, -10], [0, 7, -9]], duration: 10, fov: 50 },
@@ -620,11 +950,241 @@ export const coldWarScript: ExperienceScript = {
             narration: [
                 { speaker: 'The Chronicle', text: 'On Sunday 28 October, Moscow Radio reads out Khrushchev\'s answer: the missiles will be dismantled and sent home. The world has never been closer to nuclear war, and both leaders know it.', hold: 4.6 },
                 { speaker: 'The Chronicle', text: 'They install a hotline between Washington and Moscow and ban nuclear tests in the atmosphere. But the arms race goes on. By the 1980s, the two sides have more than sixty thousand nuclear warheads.', hold: 4.6 },
-                { speaker: 'The Chronicle', text: 'In 1983, a Soviet officer named Stanislav Petrov sees his screens report five American missiles on their way. He decides it is a false alarm, and he is right. In 1985, a new Soviet leader, Mikhail Gorbachev, says the madness has to stop.', hold: 4.8 },
             ],
         },
 
-        // ── ACT III: Reykjavik, October 1986 ───────────────────────────────
+        // ── ACT III: Serpukhov-15, the night of 26 September 1983 ──────────
+        'petrov-intro': {
+            kind: 'cinematic',
+            id: 'petrov-intro',
+            environment: 'serpukhov-1983',
+            place: { title: 'Serpukhov-15', subtitle: '26 September 1983, midnight' },
+            next: 'explore-serpukhov',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'idle' }],
+            shots: [
+                { path: [[30, 23, 38], [16, 17, 31]], lookPath: [[-4, 8, -24], [-2, 11, -40]], duration: 10, fov: 54 },
+                { path: [[15.5, 8, 9], [14.5, 7.4, -3]], lookPath: [[-3, 5.4, -16], [-4, 6, -26]], duration: 9, fov: 48 },
+                { path: [[-7.5, 8.6, 10.5], [-4.6, 8.3, 12.4]], lookPath: [[0, 6.6, 21.4], [0, 7.1, 21.4]], duration: 9, fov: 40 },
+                { path: [[3.4, 9.6, 31], [2.6, 10, 26]], lookPath: [[0, 14, -42], [0, 17, -42]], duration: 9, fov: 50 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'A hundred kilometres south of Moscow, a bunker listens to the sky. New satellites called Oko, the Eye, watch the American missile fields day and night.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'It is a nervous month. Three weeks ago a Soviet fighter shot down a Korean airliner, flight 007, with 269 people on board. Each side now expects the worst of the other.', hold: 4.4 },
+                { speaker: 'The Chronicle', text: 'You are Lieutenant Colonel Stanislav Petrov, an engineer. You were not even meant to be on duty tonight.', hold: 3.6 },
+                { speaker: 'The Chronicle', text: 'At a quarter past midnight the sirens go off. The red board says: launch. One American missile is on its way, and Moscow must hear from you within minutes.', hold: 4 },
+            ],
+        },
+
+        'explore-serpukhov': {
+            kind: 'explore',
+            id: 'explore-serpukhov',
+            environment: 'serpukhov-1983',
+            prompt: 'Is it true? Ask the people who can tell you, then go back to your desk and decide.',
+            camera: { position: [4, 24, 40], target: [0, 8, -20] },
+            walk: { player: 'petrov', start: [8.6, 0, 28], facing: Math.PI, bounds: [-42, 42, -38, 38.4], blocks: HALL },
+            deeds: [{
+                id: 'log', at: [-13, 0, 22.6], verb: 'Write', hold: 2.4, flag: 'log-kept', speaker: 'petrov',
+                reply: 'Quarter past midnight, launch. The telephone in one hand, the intercom in the other. Where is my third hand?',
+            }],
+            hotspots: [
+                {
+                    id: 'oko-machine', position: [5.85, 6, -3.4], label: 'The Satellite Operator', icon: '🛰️', speaker: 'operator',
+                    title: 'Reliability: Highest',
+                    description: 'The satellite sees the flame of a rocket engine over Montana, Comrade Lieutenant Colonel. I have run the check twice. The computer gives this launch its highest mark for reliability.',
+                },
+                {
+                    id: 'oko-eyes', position: [33, 6, -7], label: 'The Visual Check', icon: '👁️', speaker: 'observer',
+                    title: 'No Bright Point',
+                    description: 'We watch the edge of the Earth with our own eyes. A rocket should be a bright point above it, and we see no point. But the line between day and night runs just there. I cannot swear to it.',
+                },
+                {
+                    id: 'oko-radar', position: [-19.8, 6, -34.9], label: 'The Radar Officer', icon: '📡', speaker: 'radar-officer',
+                    title: 'An Empty Sky',
+                    description: 'Our radars on the ground see nothing. But they cannot look over the horizon. If the missiles are real, we will see them in a quarter of an hour, and then it is too late to answer.',
+                },
+                {
+                    id: 'oko-line', position: [-32.4, 6, 14.9], label: 'The Line to Moscow', icon: '☎️', speaker: 'line-officer',
+                    title: 'Yes or No',
+                    description: 'The General Staff is on the line. They want a yes or a no. What you say goes to the Minister of Defence, and then to Comrade Andropov. Nobody up there will have time to check it.',
+                },
+                {
+                    id: 'chief', position: [28.4, 6, 26], label: 'The Commander\'s Desk', icon: '🪑',
+                    title: 'The Instruction',
+                    description: 'Your commander is at home, asleep. On his desk lies the instruction for a night like this: report every launch at once. You know it by heart. You helped to write it.',
+                },
+                {
+                    id: 'command-post', position: [0, 6, 19], label: 'Your Desk', icon: '🔴',
+                    title: 'Five Missiles',
+                    description: 'The board now counts five. If America wanted to start a war, would it send five missiles, and not a thousand? The telephone is in your hand, and the whole hall is looking at you.',
+                    advancesTo: 'petrov-choice',
+                },
+            ],
+        },
+
+        'petrov-choice': {
+            kind: 'choice',
+            id: 'petrov-choice',
+            environment: 'serpukhov-1983',
+            title: 'Petrov\'s decision',
+            prompt: 'Five American missiles, say the satellites. No radar can see them. Moscow wants an answer now.',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'think' }],
+            camera: { position: [7.4, 10.6, 32], target: [-1.6, 9.6, -12] },
+            options: [
+                {
+                    id: 'false-alarm', historical: true,
+                    label: 'Report a False Alarm',
+                    icon: '📞',
+                    description: 'Nobody starts a war with five missiles, and you do not trust this new system. If you are wrong, the first bomb falls in twenty minutes.',
+                    effects: { diplomacy: 6, chaos: -8 },
+                    flags: ['petrov-quiet'],
+                    next: 'petrov-quiet',
+                },
+                {
+                    id: 'wait-radar',
+                    label: 'Wait for the Radars',
+                    icon: '📡',
+                    description: 'Tell Moscow that you cannot confirm it yet. In a quarter of an hour the radars will know. If the missiles are real, there will be no time left to answer them.',
+                    effects: { chaos: 6 },
+                    flags: ['petrov-wait'],
+                    next: 'petrov-wait',
+                },
+                {
+                    id: 'report-attack',
+                    label: 'Report an Attack',
+                    icon: '🚨',
+                    description: 'Follow the instruction. The computer is certain, and it is not your job to doubt it. Let the men above you decide.',
+                    effects: { strength: 4, chaos: 20 },
+                    flags: ['petrov-alarm'],
+                    next: 'petrov-alarm',
+                },
+            ],
+        },
+
+        'petrov-quiet': {
+            kind: 'cinematic',
+            id: 'petrov-quiet',
+            environment: 'serpukhov-1983',
+            next: 'explore-reykjavik',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'idle' }],
+            shots: [
+                { path: [[-5.6, 8.8, 11.4], [-3.4, 8.4, 13.2]], lookPath: [[0, 7, 21.4], [0, 7.4, 21.4]], duration: 9, fov: 38 },
+                { path: [[-20, 9, 8], [-13, 8, 0]], lookPath: [[2, 13, -42], [2, 14, -42]], duration: 9, fov: 50 },
+                { path: [[12, 13, 34], [7, 11, 30]], lookPath: [[-2, 8, -10], [-1, 9, -20]], duration: 10, fov: 50 },
+                { path: [[9, 8.6, 12], [15, 10, 9]], lookPath: [[0, 6.4, 22], [0, 6, 23]], duration: 10, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: '"It is a false alarm," Petrov tells the General Staff. He is not certain. Later he will say that he thought the chances were fifty-fifty.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'Now there is nothing to do but wait. The minutes pass. The radars stay empty, and no bomb falls.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'Months later the engineers find the reason: sunlight on high clouds had looked to the satellites like the flames of five rockets. Petrov is neither rewarded nor really punished. He is told off for the gaps in his log book.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'In 1985 the Soviet Union gets a new leader. Mikhail Gorbachev says that this madness has to stop, and a year later he flies to Reykjavik to meet President Reagan.', hold: 4.2 },
+            ],
+        },
+
+        'petrov-wait': {
+            kind: 'cinematic',
+            id: 'petrov-wait',
+            environment: 'serpukhov-1983',
+            next: 'explore-reykjavik',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'think' }],
+            shots: [
+                { path: [[-5.6, 8.8, 11.4], [-3.4, 8.4, 13.2]], lookPath: [[0, 7, 21.4], [0, 7.4, 21.4]], duration: 9, fov: 38 },
+                { path: [[-30, 8.4, -24], [-27, 8, -27]], lookPath: [[-18, 6.4, -36], [-17, 6.6, -37]], duration: 9, fov: 44 },
+                { path: [[12, 13, 34], [7, 11, 30]], lookPath: [[-2, 8, -10], [-1, 9, -20]], duration: 10, fov: 50 },
+                { path: [[9, 8.6, 12], [15, 10, 9]], lookPath: [[0, 6.4, 22], [0, 6, 23]], duration: 10, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Petrov asks for time. Moscow does not like the answer. All over the country, missile crews are woken and sent to their posts.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'The longest quarter of an hour of his life goes by. Nobody in the hall speaks. Everyone watches the radar.', hold: 4 },
+                { speaker: 'The Chronicle', text: 'It stays empty. The five missiles were sunlight on high clouds. Petrov was right to wait, but he held up a report to the General Staff, and soon he is moved to a quieter post.', hold: 4.6 },
+                { speaker: 'The Chronicle', text: 'In 1985 the Soviet Union gets a new leader. Mikhail Gorbachev says that this madness has to stop, and a year later he flies to Reykjavik to meet President Reagan.', hold: 4.2 },
+            ],
+        },
+
+        'petrov-alarm': {
+            kind: 'cinematic',
+            id: 'petrov-alarm',
+            environment: 'serpukhov-1983',
+            next: 'last-call',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'command' }],
+            shots: [
+                { path: [[-27, 8.6, 25], [-29, 8, 19]], lookPath: [[-34, 5.6, 10], [-36, 5.4, 7]], duration: 9, fov: 46 },
+                { path: [[-5.6, 8.8, 11.4], [-3.4, 8.4, 13.2]], lookPath: [[0, 7, 21.4], [0, 7.4, 21.4]], duration: 9, fov: 38 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Petrov does what the instruction says. In less than three minutes his report climbs from the bunker to the General Staff, and from there to the marshals.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'Crews put their keys into the locks. Submarines are called on the radio. Then an officer in Moscow comes back on the line with one last question.', hold: 4.2 },
+            ],
+        },
+
+        'last-call': {
+            kind: 'choice',
+            id: 'last-call',
+            environment: 'serpukhov-1983',
+            title: 'One last question',
+            prompt: '"Comrade Lieutenant Colonel, do you confirm the attack?" If you say yes, nobody will ask again.',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'think' }],
+            camera: { position: [-7.4, 10.6, 32], target: [1.6, 9.6, -12] },
+            options: [
+                {
+                    id: 'take-back',
+                    label: 'Take It Back',
+                    icon: '✋',
+                    description: 'Say that no radar sees them and that you were too quick. It may cost you your rank. It may already be too late.',
+                    effects: { diplomacy: 4, chaos: 8 },
+                    flags: ['near-miss'],
+                    next: 'petrov-near-miss',
+                },
+                {
+                    id: 'confirm-launch',
+                    label: 'Confirm the Attack',
+                    icon: '☢️',
+                    description: 'The computer has not changed its mind. If you doubt it now and the missiles are real, your country dies without an answer.',
+                    effects: { chaos: 40, strength: 6 },
+                    flags: ['launch-1983'],
+                    next: 'answer-1983',
+                },
+            ],
+        },
+
+        'petrov-near-miss': {
+            kind: 'cinematic',
+            id: 'petrov-near-miss',
+            environment: 'serpukhov-1983',
+            next: 'explore-reykjavik',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'think' }],
+            shots: [
+                { path: [[-5.6, 8.8, 11.4], [-3.4, 8.4, 13.2]], lookPath: [[0, 7, 21.4], [0, 7.4, 21.4]], duration: 9, fov: 38 },
+                { path: [[-20, 9, 8], [-13, 8, 0]], lookPath: [[2, 13, -42], [2, 14, -42]], duration: 10, fov: 50 },
+                { path: [[12, 13, 34], [7, 11, 30]], lookPath: [[-2, 8, -10], [-1, 9, -20]], duration: 10, fov: 50 },
+                { path: [[9, 8.6, 12], [15, 10, 9]], lookPath: [[0, 6.4, 22], [0, 6, 23]], duration: 10, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The correction goes back up the line. But the alarm had a head start. Some crews hear the second message, and some do not.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'In one command post a major has the order to launch in front of him, and decides to look at the radar once more. Nobody told him to. That is all that saves the world tonight. It is luck.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'The five missiles were sunlight on high clouds. Petrov is arrested in the morning and set free in the spring. The newspapers never print a word about it.', hold: 4.4 },
+                { speaker: 'The Chronicle', text: 'In 1985 the Soviet Union gets a new leader. Mikhail Gorbachev says that this madness has to stop, and a year later he flies to Reykjavik to meet President Reagan.', hold: 4.2 },
+            ],
+        },
+
+        'answer-1983': {
+            kind: 'cinematic',
+            id: 'answer-1983',
+            environment: 'serpukhov-1983',
+            next: 'ending',
+            cast: [{ id: 'petrov', position: [0, 0, 21.4], facing: Math.PI, pose: 'idle' }],
+            shots: [
+                { path: [[0, 12, 4], [0, 13, -8]], lookPath: [[0, 14.4, -42], [0, 14.4, -42]], duration: 10, fov: 52 },
+                { path: [[-14, 10, -14], [-8, 11, -18]], lookPath: [[4, 14, -42], [3, 14.6, -42]], duration: 9, fov: 48 },
+                { path: [[3.4, 9.6, 31], [2.6, 10, 27]], lookPath: [[0, 10, -42], [0, 12, -42]], duration: 10, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Moscow does not wait for the radars. Hundreds of missiles leave their silos, from the forests west of Moscow to the Pacific coast.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'The Americans see them rise, and these are real. Within minutes the answer is on its way. On the map the lines cross over the North Pole.', hold: 4.2 },
+                { speaker: 'The Chronicle', text: 'Then the hall falls silent. The first five missiles should have landed long ago. The radars still cannot find them.', hold: 4.4 },
+            ],
+        },
+
+        // ── ACT IV: Reykjavik, October 1986 ────────────────────────────────
         'explore-reykjavik': {
             kind: 'explore',
             id: 'explore-reykjavik',
@@ -729,7 +1289,8 @@ export const coldWarScript: ExperienceScript = {
                 { id: 'gorbachev', position: [4, 0, -12], facing: -0.4, pose: 'command' },
             ],
             shots: [
-                { path: [[16, 14, 40], [6, 10, 12]], lookPath: [[0, 8, -24], [0, 7, -12]], duration: 13, fov: 50 },
+                { path: [[12, 6.4, 13], [8.5, 5.4, 4]], lookPath: [[-7, 7, -24], [-6, 6.4, -20]], duration: 13, fov: 50 },
+                { path: [[-9, 5, 3], [-6.5, 4.7, -2]], lookPath: [[4, 6, -20], [2.4, 5.4, -14]], duration: 11, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The two leaders walk out of Höfði House together and announce that the nuclear age is ending. Their advisers are horrified. The rest of the world is stunned.', hold: 4.4 },
@@ -753,6 +1314,37 @@ export const coldWarScript: ExperienceScript = {
             epilogue: [
                 { text: 'Hundreds of millions die in the first day. The smoke from burning cities blocks out the sun, and crops fail across the world for years.', hold: 4.4 },
                 { text: 'Civilisation survives in the southern hemisphere, in places like Australia, Argentina and southern Africa. The Cold War is over, because there is nothing left to fight over.', hold: 4.4 },
+            ],
+        },
+        {
+            id: 'nuclear-war-b59',
+            title: 'Nuclear Apocalypse',
+            subtitle: 'It began with one torpedo from a boat without orders',
+            icon: '☢️',
+            color: '#7F1D1D',
+            linkedTimelineId: 'nuclear-war',
+            priority: 12,
+            requiresFlags: ['b59-launch'],
+            epilogue: [
+                { text: 'The three officers in the control room were sure that the war had already begun. It began with them.', hold: 4.2 },
+                { text: 'The Americans had told Moscow what five small bangs meant: come up, we will not shoot. Nobody had passed it on to the boats.', hold: 4.4 },
+                { text: 'Hundreds of millions die in the first day. The smoke of the burning cities hides the sun, and for years the harvests fail.', hold: 4.4 },
+            ],
+        },
+        {
+            id: 'nuclear-war-1983',
+            title: 'Nuclear Apocalypse',
+            subtitle: 'A false alarm is answered with real missiles',
+            icon: '☢️',
+            color: '#7F1D1D',
+            linkedTimelineId: 'nuclear-war',
+            priority: 11,
+            requiresFlags: ['launch-1983'],
+            camera: { position: [4, 13, 14], target: [0, 13.4, -42], fov: 52 },
+            epilogue: [
+                { text: 'The missiles that the satellites saw were sunlight on clouds. The ones that answered them were real.', hold: 4.4 },
+                { text: 'The two sides have more than fifty thousand warheads. Smoke from the burning cities hides the sun, and in the north nothing ripens for years.', hold: 4.4 },
+                { text: 'The records of that night burn with everything else. Nobody who survives ever learns how it began.', hold: 4.4 },
             ],
         },
         {
@@ -835,6 +1427,7 @@ export const coldWarScript: ExperienceScript = {
             requiresFlags: ['grand-bargain'],
             epilogue: [
                 { text: 'By 1996 the last strategic warhead has been dismantled. The Soviet Union still changes, slowly and painfully, but without the fear that once hung over every crisis.', hold: 4.4 },
+                { when: 'log-kept', text: 'In this story the log book of 26 September 1983 is complete. The commission found nothing to blame Petrov for, and nothing to thank him for either.', hold: 4.2 },
                 { text: 'In 2001 an American and a Soviet cosmonaut step onto Mars together. Children born that year have never heard an air-raid siren.', hold: 4.2 },
             ],
         },
@@ -847,6 +1440,7 @@ export const coldWarScript: ExperienceScript = {
             priority: 6,
             epilogue: [
                 { text: 'Germany is reunited in 1990. A year later, the Soviet Union itself breaks up into fifteen countries. The Cold War ends with hardly a shot fired between the superpowers.', hold: 4.6 },
+                { when: 'log-kept', text: 'In this story the log book of 26 September 1983 is complete. The commission found nothing to blame Petrov for, and nothing to thank him for either.', hold: 4.2 },
                 { text: 'But it was not bloodless. Tens of millions died in wars fought by others in Korea, Vietnam, Afghanistan, Angola and elsewhere. And about twelve thousand nuclear warheads still exist today.', hold: 4.6 },
             ],
         },

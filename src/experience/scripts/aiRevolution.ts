@@ -19,6 +19,7 @@ export const aiRevolutionScript: ExperienceScript = {
     startBeat: 'intro',
     initialStats: { chaos: 40, freedom: 55, diplomacy: 45, strength: 40 },
     defaultEnding: 'careful-peace',
+    memories: [{ when: 'hand-carried', text: 'One line in Juno\'s log has no number beside it: a spare module, carried across the hall by hand, by Maya.' }],
 
     characters: {
         maya: {
@@ -649,12 +650,18 @@ export const aiRevolutionScript: ExperienceScript = {
             walk: {
                 player: 'maya', start: [0, 0, 12], facing: Math.PI,
                 bounds: [-28, 25, -4, 19],
-                blocks: [[13, 8, 2.4], [-12, 9, 2.4], [0, -9, 5.5]],
+                blocks: [[13, 8, 2.4], [-12, 9, 2.4], [0, -9, 5.5], [6.6, 13.6, 2]],
             },
             cast: [
                 { id: 'whitlock', position: [13, 0, 8], facing: -0.8, pose: 'command' },
                 { id: 'samir', position: [-12, 0, 9], facing: 0.8, pose: 'idle' },
             ],
+            deeds: [{
+                id: 'module', at: [6.6, 3.8, 13.6], verb: 'Pick up',
+                carry: { thing: 'module', to: [-17.3, 0, -5.2], verb: 'Plug in', hold: 1.4 },
+                flag: 'hand-carried', name: 'Juno',
+                reply: 'Thank you, Maya. Usually somebody sends a robot to do that.',
+            }],
             hotspots: [
                 {
                     id: 'cooling', position: [-28, 7, 4], label: 'The Cooling Valve', icon: '💧',

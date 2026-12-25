@@ -570,6 +570,237 @@
         }
       }
     },
+    "elser-intro": {
+      "place": {
+        "title": "Bürgerbräukeller pivoxonasi, Myunxen",
+        "subtitle": "1939-yil kuzi, yarim tundan keyin"
+      },
+      "narration": {
+        "0": {
+          "text": "1939-yil kuzi. Polsha besh haftada tor-mor qilindi, katta urush esa endi boshlanyapti. Myunxendagi bir pivoxonada yarim tundan keyin chiroq yonadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Siz kyonigsbronnlik duradgor Georg Elzersiz. Sizni hech kim yubormagan, hech kim bilmaydi ham. Har oqshom shu yerda ovqatlanib, tepada yashirinasiz va eshiklar qulflanishini kutasiz.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Sakkizinchi noyabrda u shu yerda, mana shu ustun oldida turadi. Uni hech kim toʻxtatmasa, oʻzi toʻxtamaydi.",
+          "speaker": "Georg Elzer"
+        }
+      }
+    },
+    "explore-keller": {
+      "prompt": "Zalni aylanib chiqing va hech qanday iz qoldirmang. Keyin ustun oldiga qayting.",
+      "deeds": {
+        "torch": {
+          "verb": "Fonarga koʻk roʻmol yoping",
+          "reply": "Koʻk. Hovlidan qaragan odam oy nuri deb oʻylaydi."
+        },
+        "dust": {
+          "verb": "Qipiqni supurib oling",
+          "give": "Chamadonchani orqa eshik yoniga qoʻying",
+          "reply": "Har tong shu ustunning bir boʻlagini Myunxen koʻchalaridan olib oʻtaman. Chamadonda nima borligini hech kim soʻramaydi."
+        }
+      },
+      "hotspots": {
+        "keller-tables": {
+          "label": "Uzun stollar",
+          "title": "Bu yerda kimlar oʻtiradi",
+          "description": "Oʻsha oqshom uch ming kishi keladi. Koʻpchiligi bu kiyimni foyda keltirmaydigan paytdayoq kiygan. Lekin kimdir musiqa chalishi, kimdir pivo tashishi ham kerak."
+        },
+        "keller-store": {
+          "label": "Galereya",
+          "title": "Yashirin joy",
+          "description": "Tepada qutilar toʻla omborxona bor. Oxirgi mijoz ketguncha oʻshalarning orqasida choʻkkalab oʻtirasiz. Hovlidagi it sizni taniydi. Kechki ovqatingizni u bilan baham koʻrasiz."
+        },
+        "keller-stand": {
+          "label": "Minbar",
+          "title": "Har yili oʻsha oqshom",
+          "description": "Har yili sakkizinchi noyabrda u shu yerda 1923-yilgi isyon haqida gapiradi. Sakkiz yarimda boshlab, oʻnda tugatadi. Hali biror marta qoldirmagan."
+        },
+        "keller-clocks": {
+          "label": "Ikki soat",
+          "title": "Bittasi toʻxtab qolsa",
+          "description": "Bir paytlar soat zavodida ishlaganman. Ikkitasini qoʻydim, bittasi toʻxtab qolishi mumkin. Ular nima desang, shuni qiladi. Keyin esa ularga boshqa gap uqtirib boʻlmaydi."
+        },
+        "keller-pillar": {
+          "label": "Ustun",
+          "title": "Koʻrinmas eshik",
+          "description": "Eman qoplamaga kichkina eshik yasagansiz. Yopib qoʻyilsa, Bavariyaning eng usta duradgori ham sezmay oʻtib ketadi. Hozir u lang ochiq. Yon eshikda esa kimdir kalit burayapti."
+        }
+      }
+    },
+    "elser-round": {
+      "title": "Tungi qorovul",
+      "prompt": "Zalga fonar kirib keladi. Ustundagi eshikcha ochiq, tizzalaringiz chang-toʻzondan oppoq.",
+      "options": {
+        "elser-still": {
+          "label": "Fonarni oʻchirish",
+          "description": "Eshikchani tortib yoping va nafasingizni ichingizga yuting. U oʻttiz kecha yoningizdan oʻtib ketgan. Bugun odatdagidan sekinroq yuryapti."
+        },
+        "elser-talk": {
+          "label": "Oldiga chiqib gapirish",
+          "description": "Pivo ustida uxlab qolibsiz, endi kepkangizni topolmayapsiz. U qoʻllaringizga qaraydi. Balki tizzalaringizga ham qarar."
+        },
+        "elser-leave": {
+          "label": "Asboblarni yigʻib ketish",
+          "description": "Oshxona orqali chiqib keting va qaytib kelmang. Buni boshqa birov qilar. Germaniyada sakson million odam bor."
+        }
+      }
+    },
+    "elser-morning": {
+      "narration": {
+        "0": {
+          "text": "Fonar oʻtib ketadi. Chol bir eshikni tortib koʻradi, yoʻtaladi va gʻoyib boʻladi. Duradgor oyogʻini qimirlatishga chorak soatdan keyingina botinadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Oʻttiz besh kecha. Endi tizzalab ham oʻtirolmayman. Faqat soat masalasi qoldi.",
+          "speaker": "Georg Elzer"
+        }
+      }
+    },
+    "elser-seen": {
+      "narration": {
+        "0": {
+          "text": "Kepkangmi? Qoʻlingda-ku, birodar. Uyingga bor. Keyingi safar karavotda uxla.",
+          "speaker": "Qorovul"
+        },
+        "1": {
+          "text": "U fonarni yana bir bor koʻtarib, oppoq tizzalarga tutadi. Oʻzi ham ishchi boʻlgan. Oʻsha kecha ham, ertasi kuni ham hech narsa demaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "elser-gone": {
+      "narration": {
+        "0": {
+          "text": "Ertalab Kyonigsbronn poyezdida tizzasida ogʻir chamadoncha bilan bir odam ketyapti. Sakkizinchi noyabrda notiq oddiy eman ustun oldida turadi. Boshqa hech kim kelmagan.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "elser-clock": {
+      "title": "Soat nechaga?",
+      "prompt": "Oxirgi kecha. Soatlar yurib, eshikcha yopilgach, buni hech kim ortga qaytara olmaydi, hatto siz ham.",
+      "options": {
+        "elser-late": {
+          "label": "Toʻqqizu yigirma",
+          "description": "Nutqning ayni oʻrtasi. Har yili shunday boʻlgan, u esa odatini buzmaydigan odam."
+        },
+        "elser-early": {
+          "label": "Soat toʻqqiz",
+          "description": "Bu yil urush ketyapti. Balki u shoshilar. Lekin toʻqqizgacha ofitsiant ayollar hali stollar orasida yuradi."
+        },
+        "elser-stop": {
+          "label": "Soatlar yurmasin",
+          "description": "Bu yerda bir qiz sizga doim ikkinchi kartoshkani ham solib beradi va hisobga yozmaydi. Oʻsha oqshom u ishda boʻladi."
+        }
+      }
+    },
+    "elser-empty": {
+      "narration": {
+        "0": {
+          "text": "Har kecha hisoblab chiqdim. Narigi tomonda doim bir necha odam ortib qolyapti.",
+          "speaker": "Georg Elzer"
+        },
+        "1": {
+          "text": "U eshikchani tashqaridan yopadi. Sakkizinchi noyabrda zal toʻla, nutq qisqa, ustun ichida esa ikki soat jim turibdi. Urush davom etadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "elser-border": {
+      "title": "Oʻttiz metr",
+      "prompt": "Konstans, 8-noyabr, toʻqqizga chorak kam. Panjara ortida Shveytsariya. Ochiq deraza yonida bojxonachilar radio eshityapti. Bu — uning ovozi.",
+      "options": {
+        "elser-go": {
+          "label": "Hozir oʻtish",
+          "description": "Ular sizni emas, uni tinglashyapti. Bir daqiqadan keyin boshqa mamlakatda boʻlasiz."
+        },
+        "elser-wait": {
+          "label": "Barglar orasiga yotish",
+          "description": "Nutq tugab, deraza yopilguncha kuting. Sovuq, har chorak soatda panjara boʻylab kimdir oʻtadi."
+        }
+      }
+    },
+    "elser-caught": {
+      "narration": {
+        "0": {
+          "text": "Simtoʻrga yetay deganda orqasidan kimdir chaqirib qoladi. Stol ustiga choʻntaklarini toʻkishadi: ombir, bir nechta vint va Myunxendagi bir pivoxona surati tushirilgan otkritka.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bir tanishimni qidirib yuruvdim, xolos.",
+          "speaker": "Georg Elzer"
+        }
+      }
+    },
+    "elser-over": {
+      "narration": {
+        "0": {
+          "text": "Deraza yopiladi, chiroq oʻchadi. Bir odam panjaradan oshib oʻtadi, shimi yirtiladi. Narigi tomonda u necha haftadan beri birinchi marta qaddini rostlab yuradi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "elser-blast": {
+      "place": {
+        "title": "Bürgerbräukeller pivoxonasi, Myunxen",
+        "subtitle": "1939-yil 8-noyabr"
+      },
+      "narration": {
+        "0": {
+          "text": "Myunxenni tuman bosgan. Bu kecha samolyot uchmaydi, demak, u poyezdga ulgurishi kerak. Nutqni erta boshlaydi, qisqa gapiradi va toʻqqizdan yetti daqiqa oʻtganda zaldan chiqib ketadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Musiqachilar qoladi. Ofitsiant ayollar ham. Ulardan biri, Mariya Henle, minbar oldidagi boʻsh krujkalarni yigʻishtiryapti.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Oradan oʻn uch daqiqa oʻtib ustun portlaydi, shift qulab tushadi. Mariya Henle va yana yetti kishi halok boʻladi. Moʻljaldagi odam esa poyezdda ketyapti.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "elser-cell": {
+      "narration": {
+        "0": {
+          "text": "Politsiya buni bitta duradgor qilganiga ishonishni istamaydi. U har bir birikma, har bir oshiq-moshiqni chizib beradi, axir ishonishga majbur boʻlishadi. Keyin uni sudsiz, ism-sharifsiz qamab qoʻyishadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "elser-newspaper": {
+      "narration": {
+        "0": {
+          "text": "Shveytsariyadagi bir qishloqda duradgor gazetani tik turgancha oʻqiydi. Sakkiz kishi oʻlgan. Ismlarni ikki marta oʻqib chiqadi. U qidirgan ism orasida yoʻq.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "elser-nine": {
+      "place": {
+        "title": "Bürgerbräukeller pivoxonasi, Myunxen",
+        "subtitle": "1939-yil 8-noyabr"
+      },
+      "narration": {
+        "0": {
+          "text": "Myunxenni tuman bosgan. Bu kecha samolyot uchmaydi, demak, u poyezdga ulgurishi kerak, shuning uchun boshqa yillardagidan tezroq gapiryapti.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bir necha daqiqadan keyin tugatmoqchi. Shu payt soat toʻqqiz boʻladi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Chang bosilguncha bir soat oʻtadi. U oʻlgan. Musiqa chalgani, pivo tashigani kelganlar ham oʻlgan. Koʻchada hech kim quvonmayapti. Hamma nima deb oʻylash kerakligini aytishlarini kutyapti.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
     "war-years": {
       "narration": {
         "0": {
@@ -819,6 +1050,10 @@
     "fellgiebel": {
       "name": "Erix Fellgibel",
       "role": "General, armiya aloqa xizmati boshligʻi"
+    },
+    "elser": {
+      "name": "Georg Elzer",
+      "role": "Kyonigsbronnlik duradgor"
     }
   },
   "title": "Respublikaning soʻnggi chizigʻi",
@@ -907,6 +1142,9 @@
           "text": "Yevropadagi urush taxminan sakkiz oy oldin tugaydi. Bizning tariximizda oʻsha soʻnggi oʻn oyda urushning oldingi barcha yillaridagidan koʻproq nemis askari halok boʻlgan, lagerlarda esa yuz minglab mahbuslar nobud boʻlgan."
         },
         "1": {
+          "text": "Daxauda bir eshik ochiladi, duradgorga uyingga ketaver, deyishadi. U bugun qaysi kun ekanini soʻraydi."
+        },
+        "2": {
           "text": "Shtaufenberg va uning safdoshlari Germaniyada urushni tugatishga uringan insonlar sifatida hurmat qilinadi, xuddi bizning tariximizdagidek, ammo bu yerda ular muvaffaqiyatga erishgan."
         }
       }
@@ -919,6 +1157,9 @@
           "text": "Gimmler rejimi 1945-yil bahorigacha jang qiladi, keyin esa Germaniya xuddi bizning tariximizdagidek sharqdan va gʻarbdan bosib olinadi."
         },
         "1": {
+          "text": "Georg Elzer 1945-yil 9-aprelda, amerikaliklar kelishiga yigirma kun qolganda, Daxau lagerida otib oʻldiriladi. Germaniyada uzoq yillar uning nomini deyarli hech kim eshitishni istamaydi."
+        },
+        "2": {
           "text": "Bomba buyruq beruvchini oʻzgartirdi, ammo urush oxirini emas. Rejim bitta odamdan iborat emas."
         }
       }
@@ -934,7 +1175,34 @@
           "text": "Yevropadagi urush qirq million kishidan ortiq odamning umriga zomin boʻldi. Xolokostda olti million yahudiy oʻldirildi. Germaniya qirq besh yil boʻlinib qoldi."
         },
         "2": {
+          "text": "Georg Elzer 1945-yil 9-aprelda, amerikaliklar kelishiga yigirma kun qolganda, Daxau lagerida otib oʻldiriladi. Germaniyada uzoq yillar uning nomini deyarli hech kim eshitishni istamaydi."
+        },
+        "3": {
+          "text": "Shveytsariyadagi bir qishloqda duradgor radiodan hammasi tugaganini eshitadi. Uni oʻchirib, eshigini randalashda davom etadi."
+        },
+        "4": {
           "text": "Veymar Respublikasini bitta odam vayron qilmadi. U har bir burilish nuqtasida Gitlerni toʻxtata oladiganlar buni qilmaslikni tanlagani uchun quladi."
+        }
+      }
+    },
+    "carpenter": {
+      "title": "Duradgor",
+      "subtitle": "Gitler 1939-yil 8-noyabrda Myunxenda halok boʻladi",
+      "epilogue": {
+        "0": {
+          "text": "Uning oʻrnini Hermann Gyoring egallaydi. Askarlar yangi qasamyod qiladi, gazetalar esa buni inglizlar qilgan, deb yozadi."
+        },
+        "1": {
+          "text": "Generallar oʻsha qish Fransiyaga yurish qilishni sira istamagan edi. Endi kutishga bahona bor. Shvetsiya orqali Londonga birinchi ehtiyotkor savol yoʻl oladi."
+        },
+        "2": {
+          "text": "Georg Elzer Rojdestvodan oldin otib oʻldiriladi. Vaqtni toʻgʻri topganini unga hech kim aytmaydi."
+        },
+        "3": {
+          "text": "Shveytsariyadagi bir qishloqda shvabcha talaffuzli odam eshik yasaydi. Uning eshiklari hammanikidan yaxshi yopiladi, deyishadi."
+        },
+        "4": {
+          "text": "Polshada otuvlar davom etadi, chunki gap hech qachon faqat bitta odamda boʻlmagan. Aslida oʻlib ketishi kerak boʻlgan qancha odam bugun kechasi tirik ekanini bu dunyoda hech kim bilmaydi."
         }
       }
     }
@@ -977,7 +1245,15 @@
       "sign": "Loyiha · Fuqarolik erkinliklari cheklanadi.",
       "refuse": "Otto · Qoʻshnimga hali ham himoya kerak.",
       "one-charge": "Maktub · Oilalar oʻch olishlaridan qoʻrqyapti.",
-      "two-charges": "Otto · Hukumat almashsa ham halok boʻlganlar qaytmaydi."
+      "two-charges": "Otto · Hukumat almashsa ham halok boʻlganlar qaytmaydi.",
+      "elser-still": "Duradgor · U hech qachon ustun orqasiga qaramagan.",
+      "elser-talk": "Qorovul · Bu yerda qolib ketgan har bir kepkani bilaman.",
+      "elser-leave": "Poyezdlar jadvali · Olti yarim, Kyonigsbronnga.",
+      "elser-late": "Gazeta · U har yilgidek soat oʻngacha gapiradi.",
+      "elser-early": "Gazeta · Bu yil oqshom qisqa boʻladi.",
+      "elser-stop": "Ofitsiant qiz · Yana bitta kartoshka solaymi?",
+      "elser-go": "Bojxona · Radio baland qoʻyilgan.",
+      "elser-wait": "Bogʻ · Hoʻl barglar, narigi tomonda esa it."
     },
     "news": {
       "lenient": "Nutqlar yana tarqalmoqda. Otto xaridorlar daftarini uyiga olib ketdi.",
@@ -990,7 +1266,32 @@
       "sign": "Politsiya mijozlar roʻyxatini talab qildi. Otto doʻkonni erta yopdi.",
       "refuse": "Advokat qoʻshnilarning koʻrsatmalarini yozib olgani keldi.",
       "one-charge": "Hibsga olishlar boshlandi. Otto yashaydigan koʻchada yana bir oila gʻoyib boʻldi.",
-      "two-charges": "Otto yoʻqolganlar roʻyxatini tuza boshladi. Tushgacha bir sahifa toʻldi."
+      "two-charges": "Otto yoʻqolganlar roʻyxatini tuza boshladi. Tushgacha bir sahifa toʻldi.",
+      "elser-still": "Tongi beshda Otto koʻchasida mashina toʻxtaydi. Keyin yurib ketadi.",
+      "elser-talk": "Qorovul Ottodan detektiv roman sotib oladi. Kamgap qahramonlarni yoqtirarkan.",
+      "elser-leave": "Otto gazetani vitrinaga qoʻyadi. Unda kechagi gaplar yozilgan.",
+      "elser-late": "Otto eshik ustidagi soatni burab, yotgani ketadi.",
+      "elser-early": "Otto eshigi ustidagi soat bir necha daqiqa oldinda. U toʻgʻrilab oʻtirmaydi.",
+      "elser-stop": "Ottoning soati toʻxtab qolibdi. Buni faqat kechqurun payqaydi.",
+      "elser-go": "Vokzalda politsiya har kimning qoʻliga qarab turibdi.",
+      "elser-wait": "Kimdir Otto eshigi ostidan Shveytsariya otkritkasini tashlab ketibdi. Unda hech narsa yozilmagan."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "1939-yil kuzida Bürgerbräukeller zalini supurgan ayollar polda hech narsa payqamagan. Buni keyinroq, soʻroq qilishganda eslashdi."
+    },
+    "1": {
+      "text": "Rozenhaymer koʻchasidagi bir qoʻshni ayol tunda zalda koʻk nur koʻrgan. Uni oy deb oʻylagan."
+    },
+    "2": {
+      "text": "Myunxenlik bir tungi qorovul bir kuni begona odamni uyiga, uxlashga joʻnatgan edi. Oradan koʻp yil oʻtib buni xotiniga aytib berdi, boshqa hech kimga aytmadi."
+    },
+    "3": {
+      "text": "Bürgerbräukeller 1979-yilda buzib tashlandi. Ustunlardan birida ishchilar kichkina eshik, uning ortida esa kovak topishdi."
+    },
+    "4": {
+      "text": "Bürgerbräukeller 1979-yilda buzib tashlandi. Ustunlardan birida ishchilar ikkita soat topishdi. Ular nega u yerda ekanini hech kim tushuntirib berolmadi."
     }
   }
 }

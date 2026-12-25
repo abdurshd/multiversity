@@ -1,5 +1,7 @@
 import { Chairs, Table, type Place } from '../Furniture';
 import { Delegates } from '../places/Delegates';
+import { Crowd } from '../../people/Crowd';
+import { gather } from '../gather';
 import { Suspense, useMemo } from 'react';
 import { Building } from '../Building';
 import { herringbone } from '../floors';
@@ -117,6 +119,12 @@ for (const x of [-5.58, 5.58]) for (const z of [.9, 3.14, 5.38]) {
 
 const SEATS: Place[] = [-2.15, 0, 2.08].map(x => ({ at: [x, 0, -5.85] }));
 
+/** Soldiers, sailors and workers crowd the back and the sides of the hall, as they did in those weeks. */
+const LISTENERS = gather([
+    { at: [-7.4, -12.6], count: 24, wide: 5, deep: 6.4, facing: .75 }, { at: [10.1, -9.4], count: 9, wide: 1.4, deep: 8, facing: -1.35 }, { at: [7.2, -16], count: 9, wide: 6, deep: .9, facing: 0 },
+    { at: [-9.9, 1], count: 8, wide: 1.6, deep: 8, facing: 1.5 }, { at: [0, 7.6], count: 11, wide: 15, deep: 1.2, facing: Math.PI },
+], 71, ['greatcoat-1917', 'sailor', 'cap-worker', 'worker', 'greatcoat-1917', 'coat-man', 'headscarf-woman', 'cap-man'], ['#6d6656', '#4b4a48', '#5a4a3c', '#6b5a48', '#3f4650'], [[-10.2, -8.9, 1], [10.2, -8.9, 1], [-10.2, -3.7, 1], [10.2, -3.7, 1], [-10.2, 1.4, 1], [-10.2, 6.6, 1], [-5.1, -15.4, 1], [-10.2, -15.4, 1], [5.1, -15.4, 1], [10.2, -15.4, 1]]);
+
 export function SmolnyHall({ beat, ending, animate }: { beat: string; ending?: string; animate: boolean }) {
     const model = useMemo(() => hallSet(beat, ending), [beat, ending]);
     const election = beat === 'election-bridge' || beat === 'election-rights' || ending === 'assembly';
@@ -125,6 +133,7 @@ export function SmolnyHall({ beat, ending, animate }: { beat: string; ending?: s
         <Table at={[0, 0, -4.48]} long={6.71} deep={1.73} high={1.057 - LOWER} scale={1.3} wood="#6f4d36" />
         <Chairs style="plain" cloth="#6b4536" frame="#5b3e2b" scale={1.12} places={SEATS} />
         <ContactShadows areas={floorShadows} />
+        {beat !== 'reflection' && <Crowd members={LISTENERS} />}
             {(beat==='plural-bridge'||beat==='plural-rights')&&<Delegates/>}
         <Surface finish="wood" size={[6.67, 1.69]} repeat={[1.5, .5]} position={[0, 1.058 - LOWER, -4.48]} rotation={flat} tint="#ddba99" />
         <Banner position={[0, 7.45, -16.5]} width={1.73} length={3.16} animate={false} />

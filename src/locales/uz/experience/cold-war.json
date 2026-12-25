@@ -249,10 +249,6 @@
         "1": {
           "text": "Ammo dengiz ostida ishlar chappasiga ketadi. Amerika esminetslari sovet suv osti kemasi B-59ni suv yuziga chiqishga majburlash uchun mashgʻulot chuqurlik bombalarini tashlaydi. Ekipaj Moskva bilan bogʻlana olmaydi, kapitan esa urush boshlandi, deb oʻylaydi.",
           "speaker": "Solnoma"
-        },
-        "2": {
-          "text": "U suv osti kemasining yadroviy torpedasini tayyorlashni buyuradi. Uni uchirish uchun uch ofitserning roziligi kerak. Ulardan biri, Vasiliy Arxipov, yoʻq deydi.",
-          "speaker": "Solnoma"
         }
       }
     },
@@ -385,10 +381,6 @@
         "1": {
           "text": "Ular Vashington bilan Moskva oʻrtasida “qaynoq liniya” oʻrnatib, atmosferada yadroviy sinovlarni taqiqlaydi. Ammo qurollanish poygasi davom etadi. 1980-yillarga kelib ikki tomonda oltmish mingdan ortiq yadroviy kallak bor.",
           "speaker": "Solnoma"
-        },
-        "2": {
-          "text": "1983-yilda sovet ofitseri Stanislav Petrov ekranlarida beshta Amerika raketasi uchib kelayotganini koʻradi. U buni yolgʻon signal deb hal qiladi va haq boʻlib chiqadi. 1985-yilda yangi sovet rahbari Mixail Gorbachyov bu telbalikka chek qoʻyish kerak, deydi.",
-          "speaker": "Solnoma"
         }
       }
     },
@@ -454,6 +446,440 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "petrov-intro": {
+      "narration": {
+        "0": {
+          "text": "Moskvadan yuz kilometr janubda bir bunker osmonga quloq solib turadi. “Oko”, yaʼni “Koʻz” deb atalgan yangi sunʼiy yoʻldoshlar Amerika raketa maydonlarini kechayu kunduz kuzatadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Notinch oy. Uch hafta oldin sovet qiruvchisi Koreyaning 007-reysli yoʻlovchi samolyotini urib tushirdi, bortida 269 kishi bor edi. Endi har ikki tomon bir-biridan eng yomonini kutadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Siz podpolkovnik Stanislav Petrovsiz, kasbingiz muhandis. Aslida bugun kechasi navbatchilik sizniki emas edi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Yarim tundan chorak soat oʻtganda sirenalar chinqiradi. Qizil taxtada “Uchirildi” degan yozuv yonadi. Bitta Amerika raketasi yoʻlda, Moskva esa bir necha daqiqa ichida sizdan javob kutadi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Serpuxov-15",
+        "subtitle": "1983-yil 26-sentabr, yarim tun"
+      }
+    },
+    "explore-serpukhov": {
+      "prompt": "Bu rostmi? Bilishi mumkin boʻlganlardan soʻrang, keyin stolingizga qaytib qaror qiling.",
+      "hotspots": {
+        "oko-machine": {
+          "label": "Sunʼiy yoʻldosh operatori",
+          "title": "Ishonchlilik: eng yuqori",
+          "description": "Oʻrtoq podpolkovnik, sunʼiy yoʻldosh Montana ustida raketa dvigatelining alangasini koʻryapti. Ikki marta tekshirdim. Kompyuter bu signalga eng yuqori ishonchlilik darajasini beryapti."
+        },
+        "oko-eyes": {
+          "label": "Koʻz bilan kuzatuv",
+          "title": "Yorugʻ nuqta yoʻq",
+          "description": "Biz Yerning chetini oʻz koʻzimiz bilan kuzatyapmiz. Raketa uning ustida yorugʻ nuqta boʻlib koʻrinishi kerak, nuqta esa yoʻq. Ammo kun bilan tun chegarasi xuddi oʻsha yerdan oʻtyapti. Qasam ichib ayta olmayman."
+        },
+        "oko-radar": {
+          "label": "Radar ofitseri",
+          "title": "Boʻm-boʻsh osmon",
+          "description": "Yerdagi radarlarimiz hech narsani koʻrmayapti. Lekin ular ufq ortini koʻra olmaydi. Raketalar haqiqiy boʻlsa, chorak soatdan keyin koʻrinadi, unda esa javob berishga kech boʻladi."
+        },
+        "oko-line": {
+          "label": "Moskva bilan aloqa",
+          "title": "Ha yoki yoʻq",
+          "description": "Bosh shtab aloqada. Ularga “ha” yoki “yoʻq” degan javob kerak. Siz aytgan gap mudofaa vaziriga, undan keyin oʻrtoq Andropovga yetadi. Yuqorida uni tekshirib oʻtirishga hech kimning vaqti boʻlmaydi."
+        },
+        "chief": {
+          "label": "Qoʻmondonning stoli",
+          "title": "Yoʻriqnoma",
+          "description": "Qoʻmondoningiz uyida uxlab yotibdi. Stolida aynan shunday kecha uchun yozilgan yoʻriqnoma turibdi: har bir uchirilgan raketa haqida darhol xabar berilsin. Uni yoddan bilasiz. Oʻzingiz ham yozishgansiz."
+        },
+        "command-post": {
+          "label": "Sizning stolingiz",
+          "title": "Beshta raketa",
+          "description": "Taxta endi beshtani koʻrsatyapti. Amerika urush boshlamoqchi boʻlsa, mingta emas, beshta raketa uchirarmidi? Telefon qoʻlingizda, butun zal sizga qarab turibdi."
+        }
+      },
+      "deeds": {
+        "log": {
+          "verb": "Yozish",
+          "reply": "Noldan oʻn besh daqiqa oʻtdi, raketa uchirildi. Bir qoʻlimda telefon, bir qoʻlimda selektor. Uchinchi qoʻlni qayerdan olay?"
+        }
+      }
+    },
+    "petrov-choice": {
+      "title": "Petrovning qarori",
+      "prompt": "Sunʼiy yoʻldoshlar beshta Amerika raketasi haqida xabar beryapti. Birorta radar ularni koʻrmayapti. Moskva hoziroq javob kutmoqda.",
+      "options": {
+        "false-alarm": {
+          "label": "Yolgʻon signal deb xabar berish",
+          "description": "Hech kim urushni beshta raketa bilan boshlamaydi, bu yangi tizimga esa ishonmaysiz. Yanglishsangiz, birinchi bomba yigirma daqiqadan keyin tushadi."
+        },
+        "wait-radar": {
+          "label": "Radarlarni kutish",
+          "description": "Moskvaga hozircha tasdiqlay olmasligingizni ayting. Chorak soatdan keyin radarlar biladi. Raketalar haqiqiy boʻlsa, javob berishga vaqt qolmaydi."
+        },
+        "report-attack": {
+          "label": "Hujum haqida xabar berish",
+          "description": "Yoʻriqnomaga amal qiling. Kompyuter ishonchi komil, shubhalanish esa sizning ishingiz emas. Qarorni yuqoridagilar qabul qilsin."
+        }
+      }
+    },
+    "petrov-quiet": {
+      "narration": {
+        "0": {
+          "text": "“Bu yolgʻon signal”, deydi Petrov Bosh shtabga. Oʻzi ham aniq bilmaydi. Keyinroq u ehtimolni ellikka ellik deb oʻylaganini aytadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Endi kutishdan boshqa iloj yoʻq. Daqiqalar oʻtadi. Radarlar boʻm-boʻsh, birorta bomba ham tushmaydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Oradan oylar oʻtib, muhandislar sababini topadi: baland bulutlardan qaytgan quyosh nuri sunʼiy yoʻldoshlarga beshta raketa alangasi boʻlib koʻringan ekan. Petrovni na mukofotlashadi, na jiddiy jazolashadi. Faqat daftarini toʻliq yuritmagani uchun tanbeh berishadi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "1985-yilda Sovet Ittifoqiga yangi rahbar keladi. Mixail Gorbachyov bu telbalikka chek qoʻyish kerak, deydi va bir yildan soʻng prezident Reygan bilan uchrashish uchun Reykyavikka uchadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "petrov-wait": {
+      "narration": {
+        "0": {
+          "text": "Petrov vaqt soʻraydi. Bu javob Moskvaga yoqmaydi. Butun mamlakatda raketa hisob-kitoblari uygʻotilib, joylariga yuboriladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Umridagi eng uzun chorak soat oʻtadi. Zalda hech kim gapirmaydi. Hamma radarga tikilgan.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Radar boʻsh qoladi. Beshta raketa aslida baland bulutlardagi quyosh nuri edi. Petrov kutib toʻgʻri qilgan, ammo Bosh shtabga berilishi kerak boʻlgan xabarni ushlab turdi. Tez orada uni tinchroq joyga oʻtkazishadi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "1985-yilda Sovet Ittifoqiga yangi rahbar keladi. Mixail Gorbachyov bu telbalikka chek qoʻyish kerak, deydi va bir yildan soʻng prezident Reygan bilan uchrashish uchun Reykyavikka uchadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "petrov-alarm": {
+      "narration": {
+        "0": {
+          "text": "Petrov yoʻriqnomada yozilganini qiladi. Uch daqiqaga ham bormay xabar bunkerdan Bosh shtabga, u yerdan marshallarga yetadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Hisob-kitoblar kalitlarni qulfga soladi. Suvosti kemalariga radio orqali xabar beriladi. Shunda Moskvadagi bir ofitser yana aloqaga chiqib, soʻnggi savolni beradi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "last-call": {
+      "title": "Soʻnggi savol",
+      "prompt": "“Oʻrtoq podpolkovnik, hujumni tasdiqlaysizmi?” Agar “ha” desangiz, boshqa hech kim soʻramaydi.",
+      "options": {
+        "take-back": {
+          "label": "Gapni qaytarib olish",
+          "description": "Birorta radar koʻrmayotganini, shoshilib yuborganingizni ayting. Buning uchun unvoningizdan ayrilishingiz mumkin. Balki allaqachon kech boʻlgandir."
+        },
+        "confirm-launch": {
+          "label": "Hujumni tasdiqlash",
+          "description": "Kompyuter fikridan qaytgani yoʻq. Hozir ikkilansangiz-u, raketalar haqiqiy boʻlsa, mamlakatingiz javob qaytarolmay halok boʻladi."
+        }
+      }
+    },
+    "petrov-near-miss": {
+      "narration": {
+        "0": {
+          "text": "Tuzatish ham oʻsha yoʻldan yuqoriga ketadi. Ammo trevoga ancha oldin chiqqan. Hisob-kitoblarning biri ikkinchi xabarni eshitadi, biri yoʻq.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Qoʻmondonlik punktlarining birida raketalarni uchirish haqidagi buyruqni olgan mayor radarga yana bir bor qarashga qaror qiladi. Buni unga hech kim buyurmagan. Bu kecha dunyoni saqlab qolgan narsa shu, xolos. Bu omad.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Beshta raketa baland bulutlardagi quyosh nuri ekan. Petrovni ertalab hibsga olib, bahorda ozod qilishadi. Gazetalar bu haqda bir ogʻiz ham yozmaydi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "1985-yilda Sovet Ittifoqiga yangi rahbar keladi. Mixail Gorbachyov bu telbalikka chek qoʻyish kerak, deydi va bir yildan soʻng prezident Reygan bilan uchrashish uchun Reykyavikka uchadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "answer-1983": {
+      "narration": {
+        "0": {
+          "text": "Moskva radarlarni kutmaydi. Moskva gʻarbidagi oʻrmonlardan Tinch okeani sohillarigacha yuzlab raketa shaxtalaridan koʻtariladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Amerikaliklar ularni koʻradi, bu safar raketalar haqiqiy. Bir necha daqiqada javob ham yoʻlga chiqadi. Xaritada chiziqlar Shimoliy qutb ustida kesishadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Keyin zal jim qoladi. Birinchi beshta raketa allaqachon tushishi kerak edi. Radarlar esa ularni hanuz topa olmayapti.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "ride-tempelhof": {
+      "place": {
+        "title": "Berlinga havo yoʻlagi",
+        "subtitle": "1948-yil, oktabr"
+      },
+      "prompt": "Siz Berlinga oʻn tonna koʻmir olib uchyapsiz. Oldingi samolyot ortidan boring: A va D bilan buriling, W pastlatadi, S koʻtaradi. Yoki sichqonchani uchmoqchi boʻlgan tomoningizda bosib turing.",
+      "calls": {
+        "0": {
+          "speaker": "Ikkinchi uchuvchi",
+          "text": "Sovet «Yak»lari. Qoʻrqarmikan deb koʻrishyapti, xolos. Yoʻldan burilma."
+        },
+        "1": {
+          "speaker": "Berlin radari",
+          "text": "«Big Izi» yigirma toʻrt, yoʻlak oʻrtasidasiz. Bulut orqali pastlayvering."
+        },
+        "2": {
+          "text": "Berlin. Butun-butun koʻchalarda tom yoʻq, ikki million odam koʻmir kutyapti."
+        },
+        "3": {
+          "speaker": "Bort muhandisi",
+          "text": "Bolalar yana vayrona tepaga chiqib olishibdi. Probelni bossangiz, dastroʻmolchalarni tashlayman."
+        },
+        "4": {
+          "speaker": "Ikkinchi uchuvchi",
+          "text": "Devordan oʻtdik. Endi S, tumshugʻini koʻtar, ohista!"
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Brigadir",
+          "text": "Koʻmir! Eshiklarni oching. Oʻn daqiqada boʻshatib, orqaga joʻnatamiz."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Keyingi samolyot allaqachon tomlar ustida. Tempelxof bolalari ularni «mayiz bombardimonchilari» deb atashadi."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Brigadir",
+          "text": "Qattiq qoʻndingiz-da. Gʻildirak tamom boʻpti, koʻmirga esa baribir."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Hamma parvoz ham bunchalik eson-omon tugamaydi. Havo koʻprigi davrida halokatlarda yuzga yaqin odam halok boʻladi. Samolyotlar esa kelaveradi."
+        }
+      }
+    },
+    "b59-intro": {
+      "place": {
+        "title": "B-59 suv osti kemasi",
+        "subtitle": "Sargasso dengizi, 1962-yil 27-oktabr"
+      },
+      "narration": {
+        "0": {
+          "text": "Siz suv osti flotiliyasi shtabining boshligʻi Vasiliy Arxipovsiz. Hozir B-59 bortidasiz. Necha kundirki Moskvadan xabar yoʻq.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Akkumulyatorlar tugab boryapti, ventilyatorlar oʻchirilgan. Ichkarida qirq sakkiz daraja. Har kishiga kuniga bir stakan suv tegadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Temir bochka ichida oʻtiribmiz-u, tashqarida kimdir bolgʻa bilan urayotgandek!",
+          "speaker": "Valentin Savitskiy"
+        },
+        "3": {
+          "text": "Kemaning old boʻlmasida uchi binafsharang torpeda yotibdi. Tepadagi amerikaliklar buni xayoliga ham keltirmaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-b59": {
+      "prompt": "Kemani aylanib chiqing. Keyin kapitanga javobingizni ayting.",
+      "deeds": {
+        "water": {
+          "verb": "Bir krujka suv oling",
+          "give": "Suvni unga bering",
+          "reply": "Menga? Axir bu sizning bugungi suvingiz-ku, oʻrtoq kapitan."
+        },
+        "valve": {
+          "verb": "Ventilni burab yoping",
+          "reply": "Mana. Bu kemada aytganini qiladigan bitta narsa bor ekan."
+        }
+      },
+      "hotspots": {
+        "b59-heat": {
+          "label": "Termometr",
+          "title": "Qirq sakkiz daraja",
+          "description": "Motorlar yonida oltmishdan oshgan. U yerda yarim soat turishadi, keyin navbatdagisini koʻtarib olib chiqishadi. Hech kim gapirmaydi. Gapirsa, havo tugaydi."
+        },
+        "b59-ears": {
+          "label": "Gidrofon",
+          "title": "Besh zarba",
+          "description": "Atrofimizda esminetslar, oʻrtoq kapitan. Portlashlar beshtadan kelyapti. Keyin jimlik, keyin yana beshta. Bizni urmoqchi boʻlishsa, nega sanashyapti?"
+        },
+        "b59-political": {
+          "label": "Siyosiy zobit",
+          "title": "Ikki ovoz",
+          "description": "Men kapitan tarafdoriman. Boshqa kemada shuning oʻzi yetardi. Lekin bu kemada siz borsiz, Vasiliy Aleksandrovich, demak, uchalamizning roziligimiz kerak."
+        },
+        "b59-special": {
+          "label": "Maxsus torpeda",
+          "title": "Binafsharang uch",
+          "description": "Uning kuchi Xirosimaga tashlangan bombanikidan qolishmaydi. Unga bitta zobit qaraydi. Arktikadan chiqqanlaridan beri u torpeda yonida uxlaydi, belida toʻpponchasi bilan."
+        },
+        "b59-captain": {
+          "label": "Kapitan",
+          "title": "Balki boshlangandir",
+          "description": "Buyruq yoʻq, aloqa yoʻq, ular esa kemamni doʻpposlayapti. Balki tepada allaqachon urush boshlangandir, biz esa bu yerda umbaloq oshib yuribmiz! Torpeda tayyor boʻlsin. Maslennikov rozi. Siz-chi?"
+        }
+      }
+    },
+    "b59-choice": {
+      "title": "Uchinchi ovoz",
+      "prompt": "Kapitan maxsus torpedani tayyorlatmoqchi. Siyosiy zobit rozi. Sizning soʻzingizsiz hech narsa boʻlmaydi.",
+      "options": {
+        "b59-refuse": {
+          "label": "Yoʻq deyish",
+          "description": "Buning oʻrniga yuqoriga, ularning toʻplari oʻrtasiga koʻtarilish va urush bormi-yoʻqmi, oʻz koʻzingiz bilan koʻrish."
+        },
+        "b59-wait": {
+          "label": "Yana bir soat soʻrash",
+          "description": "Ha ham, yoʻq ham demay, jahl bosilishini kutish. Lekin havo ogʻir, odamlar hushidan ketyapti."
+        },
+        "b59-agree": {
+          "label": "Rozi boʻlish",
+          "description": "Agar urush boshlangan boʻlsa, javob bera oladigan soʻnggi odam siz boʻlishingiz mumkin. Kapitan u, ahmoq ham emas."
+        }
+      }
+    },
+    "b59-no": {
+      "narration": {
+        "0": {
+          "text": "U suv osti kemasining yadroviy torpedasini tayyorlashni buyuradi. Uni uchirish uchun uch ofitserning roziligi kerak. Ulardan biri, Vasiliy Arxipov, yoʻq deydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ular sanashyapti, Valentin. Beshta, keyin jimlik. Seni oʻldirmoqchi boʻlgan odam avval eshik qoqmaydi. Yuqoriga chiqamiz.",
+          "speaker": "Vasiliy Arxipov"
+        },
+        "2": {
+          "text": "Agar yanglishsangiz, buni yuzingizga ayta olmay qolaman. Mayli. Sisternalarni haydang!",
+          "speaker": "Valentin Savitskiy"
+        }
+      }
+    },
+    "b59-deep": {
+      "narration": {
+        "0": {
+          "text": "Qorongʻida yana bir soat oʻtadi. Motorlar yonida ikki kishi hushidan ketadi. Tashqarida esa oʻsha gap: besh zarba, jimlik, besh zarba.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Oʻrtoq kapitan, bu ishora. Menimcha, ular eshik qoqishyapti.",
+          "speaker": "Gidroakustik"
+        },
+        "2": {
+          "text": "Eshik qoqishyapti! Unda kimdir ochishi kerak-ku. Sisternalarni haydang!",
+          "speaker": "Valentin Savitskiy"
+        }
+      }
+    },
+    "b59-ready": {
+      "narration": {
+        "0": {
+          "text": "Birinchi apparat! Oʻlsak oʻlamiz, lekin flotimizni sharmanda qilmaymiz!",
+          "speaker": "Valentin Savitskiy"
+        },
+        "1": {
+          "text": "Torpeda apparatga sirgʻalib kiradi. Uning yonida uxlaydigan zobit kalitini buraydi. Endi hamma kapitanga qarab turibdi, kapitan esa sizga.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "b59-last": {
+      "title": "Birinchi apparat",
+      "prompt": "Yana bitta buyruq qoldi. Siz bir daqiqa oldin soʻz berdingiz. Uni qaytarib olishingiz mumkin.",
+      "options": {
+        "b59-stop": {
+          "label": "Soʻzdan qaytish",
+          "description": "Butun ekipaj oldida yanglishganingizni ayting. Endi u quloq solmasligi ham mumkin."
+        },
+        "b59-fire": {
+          "label": "Buyruq bersin",
+          "description": "Tepangizda esminetslar va aviatashuvchi kema bor. Bir necha daqiqada hammasi tugaydi, ular uchun ham, siz uchun ham."
+        }
+      }
+    },
+    "b59-stopped": {
+      "narration": {
+        "0": {
+          "text": "Toʻxtang. Men ha degan edim, endi yoʻq deyman. Bu urush boʻlsa, Valentin, bizni oʻn daqiqa kutib turar.",
+          "speaker": "Vasiliy Arxipov"
+        },
+        "1": {
+          "text": "Bir muddat faqat quvurlardan tomchilayotgan suv eshitiladi. Keyin kapitan qoʻlini tushiradi. “Apparatdan chiqaring, — deydi u. — Sisternalarni ham haydang.”",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "b59-fired": {
+      "narration": {
+        "0": {
+          "text": "Torpeda chiqib ketganda kema bir silkinadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Gidrofon yonidagi matros uni qulogʻi bilan kuzatib boradi. Soniyalarni ovoz chiqarib sanaydi. Keyin quloqchinni boshidan yulib tashlaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "b59-flash": {
+      "narration": {
+        "0": {
+          "text": "Amerika kemalari turgan joyda dengiz tik turib qoladi. Vashingtonda hech kim bu qaysi kapitan ekanini, u qancha vaqt buyruqsiz qolganini soʻramaydi. Kech tushmay bombardimonchilar Kubaga yoʻl oladi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "b59-night": {
+      "place": {
+        "title": "Sargasso dengizi",
+        "subtitle": "1962-yil 27-oktabr, tun"
+      },
+      "narration": {
+        "0": {
+          "text": "B-59 tun qoʻynida, Amerika kemalarining qoq oʻrtasida suv yuziga chiqadi. Lyuk ochiladi, odamlar toʻyib nafas oladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Projektorlar, samolyotlar, toʻplar. Urush esa yoʻq. Suv ustidan musiqa eshitiladi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Esminets palubasida jaz orkestri chalyapti. B-59 matroslari buni umr boʻyi gapirib yurishgan.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Yordam kerakmi, deb soʻrashyapti. Ayting: yoʻq. Shunchaki havo olgani chiqdik.",
+          "speaker": "Valentin Savitskiy"
+        },
+        "4": {
+          "text": "Kema tumshugʻida nima yotganini Amerika qirq yildan keyin biladi. Bugun kechasi Oq uyda falokat qanchalik yaqin kelganidan hech kim xabardor emas.",
+          "speaker": "Solnoma"
+        }
+      }
     }
   },
   "characters": {
@@ -480,6 +906,42 @@
     "gorbachev": {
       "name": "Mixail Gorbachyov",
       "role": "Sovet Ittifoqi Kommunistik partiyasining bosh kotibi"
+    },
+    "petrov": {
+      "name": "Stanislav Petrov",
+      "role": "Podpolkovnik, Sovet raketa hujumidan ogohlantirish xizmati"
+    },
+    "operator": {
+      "name": "Sunʼiy yoʻldosh operatori",
+      "role": "Serpuxov-15 katta leytenanti"
+    },
+    "observer": {
+      "name": "Kuzatuvchi",
+      "role": "Sunʼiy yoʻldosh tasvirini kuzatadi"
+    },
+    "radar-officer": {
+      "name": "Radar ofitseri",
+      "role": "Yerdagi stansiyalar bilan aloqa qiladi"
+    },
+    "line-officer": {
+      "name": "Aloqa ofitseri",
+      "role": "Moskva bilan aloqani ushlab turadi"
+    },
+    "arkhipov": {
+      "name": "Vasiliy Arxipov",
+      "role": "Suv osti flotiliyasi shtabi boshligʻi"
+    },
+    "savitsky": {
+      "name": "Valentin Savitskiy",
+      "role": "B-59 suv osti kemasi kapitani"
+    },
+    "maslennikov": {
+      "name": "Ivan Maslennikov",
+      "role": "B-59 kemasining siyosiy zobiti"
+    },
+    "listener": {
+      "name": "Gidroakustik",
+      "role": "B-59da dengizga quloq tutadi"
     }
   },
   "title": "Jar yoqasida",
@@ -565,6 +1027,9 @@
           "text": "1996-yilga kelib soʻnggi strategik yadroviy kallak demontaj qilinadi. Sovet Ittifoqi baribir oʻzgaradi, sekin va ogʻriqli, ammo bir paytlar har bir inqiroz ustida osilib turgan qoʻrquvsiz."
         },
         "1": {
+          "text": "Bu hikoyada 1983-yil 26-sentabr daftari toʻliq yuritilgan. Komissiya Petrovni ayblashga ham, unga rahmat aytishga ham sabab topmadi."
+        },
+        "2": {
           "text": "2001-yilda amerikalik astronavt va sovet kosmonavti Marsga birga qadam qoʻyadi. Oʻsha yili tugʻilgan bolalar havo hujumi sirenasini hech qachon eshitmagan."
         }
       }
@@ -577,7 +1042,40 @@
           "text": "1990-yilda Germaniya qayta birlashadi. Bir yildan keyin Sovet Ittifoqining oʻzi oʻn besh davlatga boʻlinib ketadi. “Sovuq urush” super davlatlar oʻrtasida deyarli birorta oʻq uzilmasdan tugaydi."
         },
         "1": {
+          "text": "Bu hikoyada 1983-yil 26-sentabr daftari toʻliq yuritilgan. Komissiya Petrovni ayblashga ham, unga rahmat aytishga ham sabab topmadi."
+        },
+        "2": {
           "text": "Ammo u qonsiz boʻlmadi. Koreya, Vyetnam, Afgʻoniston, Angola va boshqa joylarda boshqalar olib borgan urushlarda oʻn millionlab odamlar halok boʻldi. Bugun ham dunyoda oʻn ikki mingga yaqin yadroviy kallak bor."
+        }
+      }
+    },
+    "nuclear-war-1983": {
+      "title": "Yadroviy qiyomat",
+      "subtitle": "Yolgʻon signalga haqiqiy raketalar bilan javob berildi",
+      "epilogue": {
+        "0": {
+          "text": "Sunʼiy yoʻldoshlar koʻrgan raketalar bulutlardagi quyosh nuri edi. Ularga javoban uchganlari esa haqiqiy edi."
+        },
+        "1": {
+          "text": "Ikki tomonda ellik mingdan ortiq yadroviy kallak bor. Yonayotgan shaharlar tutuni quyoshni toʻsadi, shimolda yillar davomida hech narsa pishmaydi."
+        },
+        "2": {
+          "text": "Oʻsha kechaning hujjatlari ham hamma narsa bilan birga yonib ketadi. Omon qolganlar bu nimadan boshlanganini hech qachon bilmaydi."
+        }
+      }
+    },
+    "nuclear-war-b59": {
+      "title": "Yadroviy qiyomat",
+      "subtitle": "Hammasi buyruqsiz qolgan kemadan otilgan bitta torpedadan boshlandi",
+      "epilogue": {
+        "0": {
+          "text": "Markaziy postdagi uch zobit urush allaqachon boshlangan deb ishongan edi. U aynan ulardan boshlandi."
+        },
+        "1": {
+          "text": "Beshta kichik portlash nimani anglatishini amerikaliklar Moskvaga aytib qoʻyishgan edi: chiqing, otmaymiz. Buni kemalarga hech kim yetkazmagan."
+        },
+        "2": {
+          "text": "Birinchi kuniyoq yuzlab million odam halok boʻladi. Yonayotgan shaharlar tutuni quyoshni toʻsadi, yillar davomida hosil bitmaydi."
         }
       }
     }
@@ -604,7 +1102,10 @@
       "middle": "Qizim endi oʻqituvchi. Bolalar undan sirena chalsa qayerga borishni soʻrashadi.",
       "safe": "Bir paytlar devor turgan joydan non olib oʻtdik.",
       "cost": "Qizim hali ham stoli tagida tayyor sumka saqlaydi.",
-      "loss": "Tandirlar sovidi. Qizimning maktabidan xabar yoʻq."
+      "loss": "Tandirlar sovidi. Qizimning maktabidan xabar yoʻq.",
+      "black-saturday": "Soat sakkizgacha hammasini olib ketishdi: un, sham, tuz. Nimaga kerakligini hech kim aytmadi.",
+      "luna-choice": "Qizim chamadonini koʻtarib keldi. Boʻladigan ish boʻlsa, hammamiz bitta oshxonada boʻlaylik, deydi.",
+      "reykjavik-choice": "Nevaram Devorga gul rasmini chizadi. Men hali ham tungi uchda turaman, lekin endi hech kim navbatda turmaydi."
     },
     "notes": {
       "airlift": "Yuk xati · Koʻmir ham, un ham joy talab qiladi.",
@@ -618,7 +1119,17 @@
       "retaliate": "Bayonnoma · Buyruqlar yuzasidan bahs bor.",
       "hold-fire": "Karl · Bir qoʻngʻiroq shaharni saqlab qolishi mumkin.",
       "hold-sdi": "Budjet · Tadqiqot xarajati oshyapti.",
-      "grand-bargain": "Karl · Bolalarimizga qanday kelajak qoldiryapmiz?"
+      "grand-bargain": "Karl · Bolalarimizga qanday kelajak qoldiryapmiz?",
+      "false-alarm": "Navbatchilik daftari · Beshta juda oz.",
+      "wait-radar": "Radar · Hozircha hech narsa yoʻq. Oʻn besh daqiqa.",
+      "report-attack": "Yoʻriqnoma · Har bir uchirish darhol xabar qilinsin.",
+      "take-back": "Telefon · Moskva bilan aloqa hali uzilmagan.",
+      "confirm-launch": "Kompyuter · Ishonchlilik: eng yuqori.",
+      "b59-refuse": "Gidrofon · Besh zarba, jimlik, besh zarba.",
+      "b59-wait": "Termometr · Qirq sakkiz daraja, yana koʻtarilyapti.",
+      "b59-agree": "Kapitan · Necha kundirki Moskvadan bir ogʻiz soʻz yoʻq.",
+      "b59-stop": "Torpeda zobiti · Kalit hali qoʻlimda.",
+      "b59-fire": "Siyosiy zobit · Men yoʻlingizni toʻsmayman."
     },
     "news": {
       "quarantine": "Novvoyxona ochiq. Karl tarozi yoniga radio qoʻydi.",
@@ -629,7 +1140,49 @@
       "retaliate": "Navbat tarqaldi. Nonini olgani hech kim qaytmadi.",
       "hold-fire": "Karl telefonda yana qizining ovozini eshitdi.",
       "hold-sdi": "Muzokara tugadi. Karl eshikka yana bir ogohlantirish ilib qoʻydi.",
-      "grand-bargain": "Oʻqituvchilar ogohlantirishlarni olib tashladi. Yangi chorak boshlandi."
+      "grand-bargain": "Oʻqituvchilar ogohlantirishlarni olib tashladi. Yangi chorak boshlandi.",
+      "false-alarm": "Ertalabki bulochkalar soat sakkizgacha tugaydi. Kechasi nima boʻlishiga bir bahya qolganini navbatdagilar bilmaydi.",
+      "wait-radar": "Karl odatdagidek toʻrtda tandirni yoqadi. Radioda raqs musiqasi yangraydi.",
+      "report-attack": "Shahar sharqida sirena chalinib, yana jim boʻladi. Karl qoʻli un holicha deraza yonida turibdi.",
+      "take-back": "Karl doʻkonni oʻz vaqtida ochadi. Gazetada hech narsa yoʻq.",
+      "confirm-launch": "Berlindagi barcha sirenalar birdan chinqiradi. Karl qiziga qoʻngʻiroq qiladi. Telefon jim.",
+      "b59-refuse": "Berlin bundan bexabar. Karl oxirgi patnisni tandirga suradi.",
+      "b59-wait": "Karlning uyqusi kelmaydi. Pastga tushib, xamirni bir soat erta qoradi.",
+      "b59-agree": "Karl bir patnis bulochkani kuydirib qoʻyadi. Ilgari hech bunday boʻlmagan.",
+      "b59-stop": "Radioda raqs musiqasi. Karl uni tun boʻyi oʻchirmaydi.",
+      "b59-fire": "Radio qoʻshiqning yarmida jim boʻlib qoladi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Stanislav Petrov 2017-yilgacha Moskva yaqinidagi kichkina kvartirada yashadi. Odamlar uni qahramon deyishsa, u oʻsha kecha shunchaki kerakli joyda kerakli odam boʻlganini aytardi."
+    },
+    "1": {
+      "text": "Stanislav Petrovga oʻsha chorak soat uchun, na “ha”, na “yoʻq” degani uchun hech kim rahmat aytmadi."
+    },
+    "2": {
+      "text": "Radarga yana bir bor qaragan mayor bu haqda hech kimga ogʻiz ochmadi. Uning ismi birorta kitobda yoʻq."
+    },
+    "3": {
+      "text": "Dastroʻmolchaga shirinlik bogʻlab birinchi boʻlib tashlagan uchuvchi Geyl Halvorsen keksayib qolganida ham Berlinga kelib turardi. Bir paytlar vayrona tepada turgan bobo-buvilar uning qoʻlini qisish uchun navbat kutishardi."
+    },
+    "4": {
+      "text": "Tempelxofdagi brigadir samolyotning yorilgan gʻildiragidan ikki juft tagcharm qirqib oldi. Qizlari blokada tugaguncha oʻsha poyabzalda yurishdi."
+    },
+    "5": {
+      "text": "Vasiliy Arxipov B-59dagi oʻsha kun haqida deyarli gapirmagan, hatto xotiniga ham."
+    },
+    "6": {
+      "text": "B-59 jurnalida bir soat yetishmaydi. Vasiliy Arxipovdan oʻshanda nimani kutganini hech kim soʻramagan."
+    },
+    "7": {
+      "text": "Vasiliy Arxipov avvaliga ha deganini sanoqli odam bilgan. Ular buni ichida saqlagan."
+    },
+    "8": {
+      "text": "Quloqchin taqqan matros chuqurlikni ham, sanani ham unutib yubordi. Butun kemadan oʻtib unga bir krujka suv olib kelgan zobitni esa hech qachon unutmadi."
+    },
+    "9": {
+      "text": "B-59dagi bitta ventil kema hurdaga topshirilguncha oʻsha holicha qoldi. Uni bir zobit oʻz qoʻli bilan yopgan, hech kim tegishni istamagan edi."
     }
   }
 }

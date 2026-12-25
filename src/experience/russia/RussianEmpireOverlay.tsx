@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { Coach } from '../ui/Coach';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, FileText, Flag, Landmark, LampDesk } from 'lucide-react';
 import { useCurrentBeat, useExperience } from '../store';
@@ -7,6 +6,9 @@ import { Evidence, ReviewSources } from '../story/FieldNotes';
 import { articleFlag, articleRounds, newNegotiation, negotiationOutcome, propose, PROPOSALS, reviseProposal, sealsBefore } from './negotiation';
 import { useRussiaStaging } from './staging';
 import { useRussiaText } from './text';
+import { DecisionPanel } from '../ui/Decision';
+import { forget, take, useVerdict } from '../director/verdict';
+import { sound } from '../audio/sound';
 import { useNarrate } from '../ui/useNarrate';
 import './russia.css';
 
@@ -75,20 +77,14 @@ function Negotiation() {
     const [draft, setDraft] = useState<{ deal: ReturnType<typeof newNegotiation>; carried: readonly (string | undefined)[] }>({ deal: newNegotiation(), carried: [] });
     const [editing, setEditing] = useState<number | null>(null);
     const [selection, setSelection] = useState<number | null>(null);
-    const heading = useRef<HTMLHeadingElement>(null);
-    const body = useRef<HTMLDivElement>(null);
-    const submitted = useRef(false);
+    const taken = useVerdict(s => s.taken !== null);
     const { deal, carried } = draft;
     const { t: translate } = useTranslation('components-experience');
     const outcome = negotiationOutcome(deal);
     const round = editing ?? deal.round;
     const reviewing = editing === null && outcome !== null;
 
-    useEffect(() => {
-        body.current?.scrollTo({ top: 0 });
-        heading.current?.focus({ preventScroll: true });
-    }, [round, reviewing]);
-
+    useEffect(() => forget, []);
     useEffect(() => {
         useRussiaStaging.setState({ round, selection });
         return () => useRussiaStaging.setState({ round: 0, selection: null });
@@ -97,72 +93,63 @@ function Negotiation() {
     const labels = [[t.standDown, t.guarded], [t.civic, t.officers], [t.abolition, t.defer]];
     const descriptions = [[t.standDownText, t.guardedText], [t.civicText, t.officersText], [t.abolitionText, t.deferText]];
     const result = beat?.kind === 'choice' ? beat.options.find(option => option.id === outcome) : undefined;
-    // the voice reads the accord's result, the proposal being weighed, or the task before the first pick
-    useNarrate(reviewing ? result && `${result.label}. ${result.description}`
-        : selection !== null && labels[round]?.[selection] ? `${labels[round][selection]}. ${descriptions[round][selection]}`
-            : beat?.kind === 'choice' && deal.round === 0 && editing === null ? beat.prompt : undefined);
+    useNarrate(reviewing && result ? `${result.label}. ${result.description}` : undefined);
 
     if (beat?.kind !== 'choice') return null;
     const articles = [t.round1, t.round2, t.round3];
     const budget = sealsBefore(deal, round);
     const replacing = editing === null && carried.length > round && deal.round < PROPOSALS.length;
-
-    const revise = (index: number) => {
-        setEditing(index);
-        setSelection(PROPOSALS[index].findIndex(proposal => proposal.id === deal.choices[index]));
-    };
-    const advance = () => {
-        if (selection === null || (PROPOSALS[round]?.[selection]?.cost ?? Infinity) > budget) return;
+    const sign = (index: number) => {
+        sound.cue('choose');
         setDraft(editing === null && !carried.length
-            ? { deal: propose(deal, round, selection), carried: [] }
-            : reviseProposal(deal, carried, round, selection));
+            ? { deal: propose(deal, round, index), carried: [] }
+            : reviseProposal(deal, carried, round, index));
         setEditing(null);
         setSelection(null);
     };
     const send = () => {
-        if (!result || submitted.current) return;
-        submitted.current = true;
-        choose(result.effects, [...(result.flags ?? []), ...deal.choices.map(articleFlag)], result.next, result.id);
+        if (!result || taken) return;
+        sound.cue('choose');
+        take({ id: result.id, effects: result.effects }, () => choose(result.effects, [...(result.flags ?? []), ...deal.choices.map(articleFlag)], result.next, result.id));
     };
 
-    return <section className="russia-negotiation" aria-label={t.negotiationTitle}>
-        <div className="russia-sheet russia-panel">
-            <div className="russia-panel-body" ref={body}>
-                <Coach topic="seals"/>{round===0 && !replacing && <ReviewSources/>}
-                <div className="russia-heading-line">
-                    <h2 tabIndex={-1} ref={heading}>{reviewing ? t.review : articles[round]}</h2>
-                    {!reviewing && <span className="russia-budget">{budget === 1 ? t.oneRemaining : t.remaining.replace('{count}', String(budget))}</span>}
-                </div>
-                {reviewing ? <>
-                    <p className="russia-result"><strong>{result?.label}</strong> {result?.historical && <small>◆ {translate('dispatch.history')}</small>} {result?.description}{result && <Evidence option={result.id}/>}</p>
-                    <ul className="russia-review">{articleRounds.map(index => {
-                        const picked = PROPOSALS[index].findIndex(proposal => proposal.id === deal.choices[index]);
-                        return <li key={index}><span>{labels[index][picked]}</span>
-                            <button className="russia-quiet" aria-label={`${t.revise} · ${articles[index]}`} onClick={() => revise(index)}>{t.edit}</button>
-                        </li>;
-                    })}</ul>
-                </> : <>
-                    {replacing && <p className="russia-notice" role="status">{t.reviseNotice}</p>}
-                    <fieldset className="russia-proposals">
-                        <legend className="sr-only">{articles[round]}</legend>
-                        {PROPOSALS[round]?.map((proposal, index) => {
-                            const unavailable = proposal.cost > budget;
-                            return <label key={proposal.id} className="russia-option" data-selected={selection === index} data-unavailable={unavailable}>
-                                <input type="radio" name="russia-article" checked={selection === index} disabled={unavailable} onChange={() => setSelection(index)} />
-                                <span><strong>{labels[round][index]}</strong><span>{descriptions[round][index]}</span>
-                                    {unavailable && <small>{t.insufficient}</small>}
-                                </span>
-                            </label>;
-                        })}
-                    </fieldset>
-                </>}
-            </div>
-            <div className="russia-actions russia-panel-actions">
-                {editing !== null ? <button className="russia-quiet" onClick={() => { setEditing(null); setSelection(null); }}>{t.review}</button>
-                    : deal.round > 0 && <button className="russia-quiet" onClick={() => { setDraft({ deal: newNegotiation(), carried: [] }); setSelection(null); }}>{t.reset}</button>}
-                {reviewing ? <button className="russia-primary" onClick={send}>{t.submit} <ArrowRight /></button>
-                    : <button className="russia-primary" disabled={selection === null} onClick={advance}>{t.next} <ArrowRight /></button>}
-            </div>
+    return <>
+        {round === 0 && !replacing && <div className="mv-tools"><ReviewSources /></div>}
+        <div className="mv-decision-dock" data-taken={taken || undefined} inert={taken}>
+            {reviewing ? <section className="mv-decision" aria-labelledby="russia-accord">
+                <p className="mv-lead-in">{t.review}</p>
+                <h2 id="russia-accord">{result?.label}</h2>
+                {result && <div className="mv-weighed russia-accord"><p>
+                    {result.historical && <small className="mv-true">◆ {translate('dispatch.history')}</small>} {result.description}
+                    <Evidence option={result.id} />
+                </p></div>}
+                <ul className="russia-signed">{articleRounds.map(index => {
+                    const picked = PROPOSALS[index].findIndex(proposal => proposal.id === deal.choices[index]);
+                    return <li key={index}><button type="button" className="mv-quiet" title={t.edit} aria-label={`${labels[index][picked]} · ${t.revise}`} onClick={() => setEditing(index)}>
+                        <Seals of={PROPOSALS[index][picked]?.cost ?? 0} /> {labels[index][picked]}
+                    </button></li>;
+                })}</ul>
+                <button type="button" className="mv-primary" autoFocus onClick={send}>{t.submit} <ArrowRight /></button>
+            </section> : <>
+                <Seals of={newNegotiation().seals} left={budget} asked={selection === null ? 0 : PROPOSALS[round][selection].cost} label={budget === 1 ? t.oneRemaining : t.remaining.replace('{count}', String(budget))} />
+                <DecisionPanel key={`${round}:${editing}`} prompt={articles[round]} say={round === 0 && !replacing && editing === null ? beat.prompt : null}
+                    lead={replacing ? t.reviseNotice : round === 0 && editing === null ? beat.prompt : undefined}
+                    options={PROPOSALS[round].map((proposal, index) => ({
+                        id: proposal.id, label: labels[round][index], description: descriptions[round][index], mod: {},
+                        price: <Seals of={proposal.cost} />, refused: proposal.cost > budget ? t.insufficient : undefined,
+                    }))}
+                    onWeigh={(_, index) => setSelection(index < 0 ? null : index)}
+                    onPick={option => sign(PROPOSALS[round].findIndex(proposal => proposal.id === option.id))} />
+            </>}
         </div>
-    </section>;
+        {taken && <div className="mv-bars" aria-hidden="true" />}
+    </>;
+}
+
+/** Wax seals lying in a row: used ones have left their mark, those an article asks for glow. */
+function Seals({ of, left = of, asked = 0, label }: { of: number; left?: number; asked?: number; label?: string }) {
+    if (!of) return null;
+    return <span className={label ? 'russia-seals is-purse' : 'russia-seals'} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+        {Array.from({ length: of }, (_, i) => <i key={i} data-used={i >= left || undefined} data-asked={(i < left && i >= left - asked) || undefined} />)}
+    </span>;
 }

@@ -1,5 +1,4 @@
 import { useLayoutEffect, useMemo, useRef, useCallback } from 'react';
-import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Wood, type Planted } from '../../look/Wood';
 import { SNOWED } from '../../look/foliage';
@@ -7,7 +6,8 @@ import { fractal } from '../../look/relief';
 import { gaitFor } from '../../people/casting';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
 import { mulberry32 } from '../parts';
-import { groundNoise, softSprite } from '../textures';
+import { SmokeColumn } from '../Flames';
+import { groundNoise } from '../textures';
 
 export type Point = [number, number, number];
 export type Instance = { at: Point; size: Point; color: string; turn?: number; tilt?: number };
@@ -153,39 +153,26 @@ export function Ribbon({ points, width, color, repeat, wet = false }: { points: 
     </mesh>;
 }
 
+/** A smoke column of the war years, one draw however tall. */
 export function DriftingSmoke({ at, height = 28, color = '#41424a', phase = 0 }: { at: Point; height?: number; color?: string; phase?: number }) {
-    const group = useRef<THREE.Group>(null);
-    useFrame(({ clock }) => {
-        if (!group.current) return;
-        group.current.children.forEach((child, index) => {
-            if (!(child instanceof THREE.Sprite)) return;
-            const age = (index / 11 + clock.elapsedTime * 0.12 + phase) % 1;
-            child.position.set(height * (age ** 1.65 * 0.42 + Math.sin(age * 9 + index) * 0.025), height * age, age * 7);
-            const scale = height * (0.17 + age * 0.55);
-            child.scale.set(scale, scale * 0.77, 1);
-            child.material.opacity = Math.sin(Math.PI * age) * 0.3;
-        });
-    });
-    return <group position={at} ref={group}>
-        {Array.from({ length: 11 }, (_, i) => <sprite key={i}>
-            <spriteMaterial map={softSprite()} color={color} transparent opacity={0} depthWrite={false} />
-        </sprite>)}
-    </group>;
+    const [x, y, z] = at;
+    // the seed of a column is its place: the phase shifts it by a hair
+    return <SmokeColumn at={[x + phase * .01, y, z]} height={height} spread={.5 * height / (3.4 + .48 * height)} count={11} color={color} strength={.42} />;
 }
 
-export function People({ at, count, seed, winter = false, military = false, heading = 0, speed = 0.75, spread = 7 }: { at: Point; count: number; seed: number; winter?: boolean; military?: boolean; heading?: number; speed?: number; spread?: number }) {
+export function People({ at, count, seed, winter = false, military = false, heading = 0, speed = 0.75, spread = 7, only, metre = 1.08 }: { at: Point; count: number; seed: number; winter?: boolean; military?: boolean; heading?: number; speed?: number; spread?: number; /** Who they are, when it is not the usual people. */ only?: string; metre?: number }) {
     const members = useMemo<Member[]>(() => {
         const rand = mulberry32(seed);
         const coats = winter ? ['#747e7b', '#a09b7a', '#59646a', '#77705c'] : military ? ['#7b8654', '#6c7753', '#827c57'] : ['#c0ad8c', '#7a6a7c', '#906a52', '#4b6070', '#d9cfb4'];
-        const kinds = military ? ['m1'] : winter ? ['coat-man', 'headscarf-woman', 'coat-woman'] : ['hanbok-woman', 'hanbok-man', 'coat-man', 'headscarf-woman'];
+        const kinds = only ? [only] : military ? ['m1'] : winter ? ['korea-man', 'korea-woman', 'korea-woman'] : ['hanbok-woman', 'hanbok-man', 'korea-man', 'hanbok-woman'];
         return Array.from({ length: count }, (_, i) => ({
             kind: kinds[Math.floor(rand() * kinds.length)], position: [(rand() - .5) * spread, 0, -i * .92] as const, size: .95 + rand() * .1,
             facing: (rand() - .5) * .2, tint: coats[Math.floor(rand() * coats.length)], clip: gaitFor(speed * 1.2, military).clip, phase: rand() * 5,
         }));
-    }, [count, military, seed, spread, winter, speed]);
+    }, [count, military, seed, spread, winter, speed, only]);
     const drive = useCallback((live: Live[], time: number) => {
         const length = Math.max(members.length, 9) * .92;
         live.forEach((p, i) => { p.z = -length + (time * speed + length - i * .92) % length; });
     }, [members, speed]);
-    return <group position={at} rotation={[0, heading, 0]}><Crowd members={members} metre={1.08} drive={drive} /></group>;
+    return <group position={at} rotation={[0, heading, 0]}><Crowd members={members} metre={metre} drive={drive} /></group>;
 }

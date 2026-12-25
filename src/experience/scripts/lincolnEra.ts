@@ -116,7 +116,7 @@ function gettysburg(stance: 'hold' | 'attack', freed: boolean): BattleConfig {
             ? { ...UNION, name: 'Army of the Potomac', infantry: 105 + extra, cavalry: 15, archers: 35, attack: 1.0, defense: 1.25 }
             : { ...UNION, name: 'Army of the Potomac', infantry: 125 + extra, cavalry: 25, archers: 25, attack: 1.0, defense: 1.0 },
         enemy: hold
-            ? { ...CONFEDERATE, name: 'Pickett, Pettigrew and Trimble', infantry: 135, cavalry: 15, archers: 30, attack: 1.15, defense: 1.0 }
+            ? { ...CONFEDERATE, name: 'Pickett, Pettigrew and Trimble', infantry: 135, cavalry: 15, archers: 30, attack: 1.24, defense: 1.0 }
             : { ...CONFEDERATE, name: 'Army of Northern Virginia', infantry: 115, cavalry: 20, archers: 35, attack: 1.05, defense: 1.45 },
         onVictory: 'fords-intro',
         onDefeat: 'gettysburg-lost',
@@ -231,6 +231,18 @@ function gettysburgExplore(freed: boolean): ExploreBeat {
             ? 'Read the ground. The stone wall anchors the Union line, and the road crosses open fields toward Lee’s ridge.'
             : 'Emancipation is still on hold. The Union has fewer troops, and London is considering intervening.',
         camera: { position: [61, 63, 115], target: [8, 3, 11] },
+        deeds: [
+            {
+                id: 'stretcher', at: [14.4, 0.05, 73], verb: 'Lift the stretcher',
+                carry: { thing: 'stretcher', to: [38.8, 0.05, 68.4], verb: 'Set him down' },
+                flag: 'carried-the-wounded', name: 'Regimental surgeon',
+                reply: 'Set him down here, gently. He has been lying out there since yesterday evening. One more hour in this sun and you would have carried him for nothing.',
+            },
+        ],
+        murmurs: [
+            { id: 'water', kind: 'civilwar', at: [19.4, 0.05, 67.4], facing: 0.8, clip: 'sit', tint: '#3f4f74', line: 'Save your water. Yesterday we had none left by noon.' },
+            { id: 'quiet', kind: 'civilwar-b', at: [45.6, 0.05, 60.4], facing: 2.8, clip: 'look', tint: '#46557a', line: 'Hear that? Nothing. I do not like it when they are quiet.' },
+        ],
         hotspots: [
             {
                 id: 'round-top',
@@ -367,6 +379,10 @@ export const lincolnEraScript: ExperienceScript = {
         },
     },
 
+    memories: [
+        { when: 'told-mary', text: 'Mary Lincoln kept the telegram from Pennsylvania in a drawer for the rest of her life. The lamp stayed behind in Springfield.' },
+        { when: 'carried-the-wounded', text: 'A farmer in Maine named his second son after a stranger. All he knew of the man was that he had held one end of a stretcher at Gettysburg.' },
+    ],
     beats: {
         // ── ACT I: Springfield, election night 1860 ───────────────────────
         intro: {
@@ -394,6 +410,18 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'springfield',
             prompt: 'Lincoln has won the election. Look around Springfield, then decide how to answer secession.',
             camera: { position: [75, 44, 93], target: [2, 4, 13] },
+            deeds: [
+                {
+                    id: 'telegram', at: [8.2, 2.46, -11], verb: 'Take the telegram',
+                    carry: { thing: 'telegram', to: [-14.9, 0.16, -3.2], verb: 'Give it to Mary' },
+                    flag: 'told-mary', name: 'Mary Lincoln',
+                    reply: 'Pennsylvania is ours! Then it only needs New York. Tell Mr. Lincoln I will keep a lamp burning, however late it gets.',
+                },
+            ],
+            murmurs: [
+                { id: 'ballots', kind: 'victorian-gent', at: [5.6, 0.05, -19], facing: 0.3, clip: 'look', tint: '#3f4350', line: 'In ten Southern states they did not even print a ballot with his name on it.' },
+                { id: 'cousins', kind: 'victorian-free', at: [-7.4, 0.05, 10.6], facing: 0.9, clip: 'wait', tint: '#5b4d3c', line: 'I have a sister in Kentucky. She is not free to hear this news. I will tell her one day.' },
+            ],
             hotspots: [
                 {
                     id: 'home',
@@ -514,8 +542,8 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'washington-1861',
             next: 'ending',
             shots: [
-                { path: [[7, 7.2, -29], [5.6, 6.6, -33]], lookPath: [[0, 4.1, -50]], duration: 5, fov: 49 },
-                { path: [[5.6, 6.6, -33], [3.4, 6, -35]], lookPath: [[0, 3.85, -50]], duration: 5, fov: 49 },
+                { path: [[8.6, 6.8, -37.6], [7, 6.1, -39.6]], lookPath: [[.6, 3.3, -51.6]], duration: 5, fov: 49 },
+                { path: [[7.5, 6.9, -36.5], [4.4, 6, -37.8]], lookPath: [[-7.6, 3.3, -45.6]], duration: 5, fov: 49 },
                 { path: [[3.4, 6, -35], [0.9, 5.15, -40.6]], lookPath: [[2.38, 4.6, -50.6]], duration: 5, fov: 43 },
             ],
             narration: [
@@ -531,7 +559,7 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'washington-1861',
             next: 'sumter-intro',
             shots: [
-                { path: [[5, 7.2, -39], [3.2, 6.15, -42]], lookPath: [[-1.1, 3.35, -49.7]], duration: 5, fov: 49 },
+                { path: [[7.4, 6.6, -38.6], [5.8, 5.9, -40.6]], lookPath: [[-.6, 3.2, -51.2]], duration: 5, fov: 49 },
                 { path: [[3.2, 6.15, -42], [1.6, 5.5, -40]], lookPath: [[-2.8, 4.43, -50.55]], duration: 5, fov: 49 },
             ],
             narration: [
@@ -653,8 +681,8 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'antietam',
             next: 'ending',
             shots: [
-                { path: [[-17, 8.7, 14], [-19, 7.3, 11]], lookPath: [[-26, 4, -9]], duration: 5, fov: 49 },
-                { path: [[-19, 7.3, 11], [-4, 14, 33]], lookPath: [[-20, 4.3, -14]], duration: 5, fov: 52 },
+                { path: [[-22.88, 5.52, 22.56], [-20.48, 4.32, 18.24]], lookPath: [[-20.48, 2.64, -3.84]], duration: 8, fov: 46 },
+                { path: [[-15.84, 4.56, 68.24], [-20.64, 4.08, 62.96]], lookPath: [[-24.48, 2.88, 48.56]], duration: 8, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Army of the Potomac falls back toward Washington. Lee winters in Maryland, and Baltimore cheers his soldiers in the streets.', hold: 3.6 },
@@ -698,10 +726,10 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'washington-1861',
             next: 'explore-gettysburg',
             shots: [
-                { path: [[-51.3, 7, 104.8], [-52, 6.5, 103.2]], lookPath: [[-55.5, 3.6, 92.2]], duration: 5, fov: 49 },
-                { path: [[-52, 6.5, 103.2], [-51, 5.8, 101.1]], lookPath: [[-52.5, 4.5, 91.3]], duration: 5, fov: 49 },
-                { path: [[-51, 5.8, 101.1], [-50, 7.6, 107.3]], lookPath: [[-55, 4.15, 91.6]], duration: 5, fov: 49 },
-                { path: [[-50, 7.6, 107.3], [-48, 9, 110.3]], lookPath: [[-55, 4.4, 91.4]], duration: 5, fov: 49 },
+                { path: [[-63.4, 6.1, 101.4], [-61.6, 5.4, 99]], lookPath: [[-56.6, 3.5, 90.2]], duration: 5, fov: 49 },
+                { path: [[-54.6, 5.8, 101.6], [-53.8, 5.3, 99.6]], lookPath: [[-52.9, 3.7, 90.6]], duration: 5, fov: 49 },
+                { path: [[-47.5, 6.9, 105.5], [-50.6, 6, 104.2]], lookPath: [[-62.6, 3.3, 96.4]], duration: 5, fov: 49 },
+                { path: [[-57.4, 6.6, 102.6], [-55.2, 6, 100.4]], lookPath: [[-43.9, 4.1, 90.2]], duration: 5, fov: 49 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: '1 January 1863. After hours of shaking hands, Lincoln steadies his wrist and signs the Emancipation Proclamation.', hold: 4 },
@@ -717,9 +745,9 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'washington-1861',
             next: 'explore-gettysburg-delayed',
             shots: [
-                { path: [[-51, 6.3, 104], [-51.3, 5.8, 101.5]], lookPath: [[-52.7, 4.4, 91.35]], duration: 5, fov: 49 },
-                { path: [[-51.3, 5.8, 101.5], [-48, 7.6, 105]], lookPath: [[-54.7, 3.9, 92.45]], duration: 5, fov: 49 },
-                { path: [[-48, 7.6, 105], [-48.5, 8.6, 108.4]], lookPath: [[-55, 4.2, 91.7]], duration: 5, fov: 49 },
+                { path: [[-60, 6, 102], [-58.6, 5.4, 100]], lookPath: [[-53.6, 3.5, 90.6]], duration: 5, fov: 49 },
+                { path: [[-46.4, 7, 105.4], [-47.6, 6.4, 103.6]], lookPath: [[-54.6, 3.2, 90.6]], duration: 5, fov: 49 },
+                { path: [[-57.4, 6.6, 102.6], [-55.2, 6, 100.4]], lookPath: [[-43.9, 4.1, 90.2]], duration: 5, fov: 49 },
             ],
             narration: [
                 { speaker: 'Frederick Douglass', text: 'You are fighting the rebellion with only one hand, Mr. President, when you might strike with two: a white hand and a black one.', hold: 3.8 },
@@ -744,8 +772,8 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'gettysburg',
             next: 'ending',
             shots: [
-                { path: [[-12, 8.1, 63], [-12.7, 7.1, 56]], lookPath: [[-20, 4.2, 39]], duration: 5, fov: 49 },
-                { path: [[-12.7, 7.1, 56], [-34, 15, 76]], lookPath: [[-22, 4, 48]], duration: 5, fov: 49 },
+                { path: [[-14.72, 5.76, 58.08], [-19.04, 4.32, 53.76]], lookPath: [[-20.96, 2.64, 32.16]], duration: 7, fov: 47 },
+                { path: [[-44.16, 5.04, 104.72], [-37.92, 4.08, 100.88]], lookPath: [[-34.32, 2.4, 84.08]], duration: 8, fov: 47 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Union line breaks at the copse of trees. Lee\'s army marches east, toward Baltimore and Washington.', hold: 3.4 },
@@ -760,10 +788,10 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'fords-theatre',
             next: 'fords-choice',
             shots: [
-                { path: [[-1, 8.7, 12], [0, 7.9, 7]], lookPath: [[3.5, 6.1, -16]], duration: 5, fov: 52 },
+                { path: [[-2.4, 9.4, 14.6], [-0.6, 8.2, 8.6]], lookPath: [[2.4, 6.6, -14]], duration: 7, fov: 60 },
                 { path: [[0, 7.9, 7], [2, 6.4, 6]], lookPath: [[11.5, 7.4, -8]], duration: 5, fov: 52 },
-                { path: [[2, 6.4, 6], [3.1, 6.4, 6.7]], lookPath: [[6, 4.7, -7.4]], duration: 5, fov: 49 },
-                { path: [[3.1, 6.4, 6.7], [4.3, 5.9, 6.1]], lookPath: [[6, 4.05, -6]], duration: 5, fov: 49 },
+                { path: [[2, 6.4, 6], [3.2, 4.6, 3.4]], lookPath: [[7, 5, -7.4], [5.6, 3.2, -4.4]], duration: 6, fov: 49 },
+                { path: [[3.2, 4.6, 3.4], [4.6, 3.9, 2.6]], lookPath: [[5.6, 3.2, -4.4]], duration: 6, fov: 46 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Union wins at Gettysburg. Vicksburg falls to Ulysses S. Grant the next day, and Lincoln puts Grant in charge of all Union armies.', hold: 4 },
@@ -779,7 +807,7 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'fords-theatre',
             title: 'Ford’s Theatre · Washington',
             prompt: 'Mary wants to see the play. Grant may leave town, and your guard often leaves his post.',
-            camera: { position: [3.9, 5.5, 8.6], target: [6.05, 2.28, -6.8] },
+            camera: { position: [3.4, 4.3, 3.8], target: [6.2, 3.6, -6.8] },
             options: [
                 {
                     id: 'go', historical: true,
@@ -849,8 +877,8 @@ export const lincolnEraScript: ExperienceScript = {
             environment: 'washington-1861',
             next: 'ending',
             shots: [
-                { path: [[-50, 8.5, 108.5], [-49.2, 7.4, 106.5]], lookPath: [[-56.8, 5.15, 89.9]], duration: 5, fov: 49 },
-                { path: [[-49.2, 7.4, 106.5], [-49.6, 6.5, 103]], lookPath: [[-56.8, 4, 91.3]], duration: 5, fov: 49 },
+                { path: [[-47.2, 6.6, 103.4], [-49, 5.9, 101.6]], lookPath: [[-55.8, 3.4, 90.2]], duration: 5, fov: 49 },
+                { path: [[-59.8, 6.6, 101.2], [-58.8, 5.6, 98.8]], lookPath: [[-57, 3.4, 90.4]], duration: 5, fov: 49 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Washington · That evening. The presidential carriage never comes to Ford’s Theatre. Booth is arrested two days later.', hold: 3.8 },

@@ -1,20 +1,3 @@
-.scene-ribbon {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: min(100%, 860px);
-    margin-bottom: 6px;
-    color: #ffe5ac;
-    font-size: 12px;
-}
-.scene-ribbon span {
-    background: linear-gradient(115deg, #182829, #112025f5);
-    text-wrap: balance;
-}
-.scene-ribbon span::before {
-    background: var(--scene-accent, #efb567);
-}
 .mv-experience dialog:has(.scene-study) {
     background: linear-gradient(155deg, #15333b, #091d24);
     border: 1px solid #c29456;
@@ -62,12 +45,6 @@
     color: #ebc57f;
     font-weight: 600;
     font-size: 12px;
-}
-@media (max-height: 500px) {
-    .mv-caption-dock:has(.scene-ribbon) {
-        max-height: calc(100dvh - 65px);
-        overflow: auto;
-    }
 }
 .scene-study {
     color: #f4ead6;

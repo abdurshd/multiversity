@@ -1,23 +1,27 @@
 import {
-    AnimationMixer, CanvasTexture, DataTexture, DoubleSide, FloatType, LinearFilter, LinearMipmapLinearFilter, LoopOnce, Matrix4, Mesh, MeshStandardMaterial,
-    NearestFilter, NoColorSpace, RepeatWrapping, RGBAFormat, SkinnedMesh, Vector2, type BufferGeometry, type Object3D, type Texture,
+    AnimationMixer, CanvasTexture, DataTexture, DoubleSide, FloatType, LinearMipmapLinearFilter, LoopOnce, Matrix4, Mesh, MeshStandardMaterial,
+    NearestFilter, RepeatWrapping, RGBAFormat, SkinnedMesh, SRGBColorSpace, Vector2, type Vector3, type BufferGeometry, type Object3D, type Texture,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { useEffect, useState } from 'react';
+import { useTier } from '../look/tier';
+import { crowdFace } from './face';
+import { bodyShine, cells, clothShine, growHair, hairShine, headShine, loneShine, markFace, relief, seeded } from './skin';
 import { loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
 
 /** Women's models move with the female clips. Everything else uses the male set, which also has the drill. */
-const WOMEN = new Set(['marie-antoinette', 'linmei', 'chen', 'rossi', 'anna', 'anna-gown', 'whitman', 'maya', 'rosa', 'ada', 'steward', 'tanaka', 'aura', 'envoy', 'captain', 'isaac-family', 'local-covid-hospital', 'witness-london-1940', 'witness-southwick-1944', 'witness-reykjavik-1986',
-    'c-timurid-woman', 'c-colonial-woman', 'c-victorian-woman', 'c-coat-woman', 'c-headscarf-woman', 'c-hanbok-woman', 'c-suit-woman', 'c-nurse', 'c-doctor-woman', 'c-future-woman',
+const WOMEN = new Set(['marie-antoinette', 'josephine', 'c-court-lady', 'linmei', 'chen', 'rossi', 'anna', 'anna-gown', 'whitman', 'maya', 'rosa', 'ada', 'steward', 'tanaka', 'aura', 'envoy', 'captain', 'isaac-family', 'local-covid-hospital', 'witness-london-1940', 'witness-southwick-1944', 'witness-reykjavik-1986', 'sophie', 'sophie-winter', 'rathbone',
+    'c-timurid-woman', 'c-timurid-woman-b', 'c-hanbok-woman-b', 'c-colonial-woman', 'c-victorian-woman', 'c-coat-woman', 'c-headscarf-woman', 'c-hanbok-woman', 'c-suit-woman', 'c-nurse', 'c-doctor-woman', 'ngozi', 'c-wuhan-nurse', 'c-wuhan-doctor-woman', 'c-wuhan-woman', 'c-wuhan-woman-2', 'c-korea-woman', 'c-lagos-woman', 'c-lagos-woman-2', 'c-future-woman',
     'c-modern-woman-1', 'c-modern-woman-2', 'c-modern-woman-3', 'c-modern-woman-4', 'c-modern-woman-5', 'c-modern-woman-6', 'c-modern-woman-7', 'c-modern-girl', 'c-girl',
-    'c-colonial-woman-2', 'c-colonial-woman-3', 'c-victorian-woman-2', 'c-victorian-woman-3', 'c-tailored-woman', 'c-skirt-woman', 'c-cloche-woman', 'c-blouse-woman']);
+    'c-colonial-woman-2', 'c-colonial-woman-3', 'c-colonial-free-woman', 'c-victorian-woman-2', 'c-victorian-woman-3', 'c-tailored-woman', 'c-skirt-woman', 'c-cloche-woman', 'c-blouse-woman', 'c-winter-woman', 'c-soviet-signals', 'c-seoul-woman', 'c-seoul-woman-2', 'c-seoul-mother', 'c-nurse-b', 'c-coat-woman-b']);
 
 const BEASTS: Record<string, MotionSet> = {
     'c-horse': 'horse', 'c-horse-light': 'horse', 'c-horse-dark': 'horse', 'c-horse-grey': 'horse', 'c-draught': 'horse',
     'c-camel': 'camel', 'c-donkey': 'donkey', 'c-sheep': 'sheep', 'c-dog': 'dog',
 };
 
+export const isBeast = (model: string) => model in BEASTS;
 export const motionsOf = (model: string): MotionSet => BEASTS[model] ?? (WOMEN.has(model) ? 'female' : 'male');
 
 export interface Figure {
@@ -26,45 +30,9 @@ export interface Figure {
     motions: Motions;
 }
 
-// ─── Cloth, fur and hair: one small tiling relief each ──────────────────────
-function relief(size: number, height: (x: number, y: number) => number, depth: number) {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = size;
-    const context = canvas.getContext('2d')!;
-    const image = context.createImageData(size, size);
-    const h = new Float32Array(size * size);
-    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) h[y * size + x] = height(x / size, y / size);
-    const at = (x: number, y: number) => h[((y + size) % size) * size + (x + size) % size];
-    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-        const nx = (at(x - 1, y) - at(x + 1, y)) * depth, ny = (at(x, y - 1) - at(x, y + 1)) * depth;
-        const k = 1 / Math.hypot(nx, ny, 1), i = (y * size + x) * 4;
-        image.data[i] = (nx * k * .5 + .5) * 255;
-        image.data[i + 1] = (ny * k * .5 + .5) * 255;
-        image.data[i + 2] = (k * .5 + .5) * 255;
-        image.data[i + 3] = 255;
-    }
-    context.putImageData(image, 0, 0);
-    const texture = new CanvasTexture(canvas);
-    texture.wrapS = texture.wrapT = RepeatWrapping;
-    texture.colorSpace = NoColorSpace;
-    texture.minFilter = LinearMipmapLinearFilter;
-    texture.magFilter = LinearFilter;
-    texture.anisotropy = 8;
-    return texture;
-}
-
+// ─── Fur and hair: one small tiling relief each ──────────────────────────────
 const TAU = Math.PI * 2;
-let weave: Texture | undefined;
 let strands: Texture | undefined;
-const seeded = (n: number) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
-
-function clothRelief() {
-    return weave ??= relief(256, (x, y) => {
-        const twill = Math.sin((x * 32 + y * 32) * TAU) * .5 + Math.sin(x * 64 * TAU) * .22 + Math.sin(y * 64 * TAU) * .22;
-        const folds = Math.sin(x * TAU * 3 + Math.sin(y * TAU) * 1.3) * 1.1 + Math.sin(x * TAU * 2 + y * TAU * 2 + 1) * .7;
-        return twill * .22 + folds * 2.4;
-    }, .75);
-}
 
 function hairRelief() {
     return strands ??= relief(256, (x, y) => {
@@ -74,8 +42,37 @@ function hairRelief() {
     }, 1.1);
 }
 
-const CLOTH = new Set(['cloth', 'cloth2', 'trim', 'sash', 'hat', 'hat2', 'linen', 'pack', 'pack2', 'strap']);
-const HAIR = new Set(['hair', 'beard', 'fur', 'plume']);
+let tufts: Texture | undefined;
+
+/** Fur, and tightly curled hair: small tufts that point every way. */
+function curlRelief() {
+    return tufts ??= relief(256, (x, y) => (1 - cells(x, y, 26)) * 2.2 + seeded(Math.floor(x * 256) * 3 + Math.floor(y * 256) * 7) * .5, .9);
+}
+
+let shades: Texture | undefined;
+
+/** Light and dark strands, multiplied with the hair's own colour. */
+function hairShades() {
+    if (shades) return shades;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 256;
+    const context = canvas.getContext('2d')!;
+    for (let x = 0; x < 256; x++) {
+        const lock = .5 + .5 * Math.sin(x * TAU / 256 * 9 + Math.sin(x * TAU / 256 * 4) * 2);
+        const v = Math.round(255 * Math.min(1, .6 + seeded(x + 9) * .3 + lock * .1)), shine = context.createLinearGradient(0, 0, 0, 256);
+        for (const [at, k] of [[0, .82], [.3 + seeded(x) * .1, 1], [.55, .8], [1, .82]]) shine.addColorStop(at, `rgb(${v * k},${v * k},${v * k})`);
+        context.fillStyle = shine;
+        context.fillRect(x, 0, 1, 256);
+    }
+    shades = new CanvasTexture(canvas);
+    shades.wrapS = shades.wrapT = RepeatWrapping;
+    shades.colorSpace = SRGBColorSpace;
+    shades.minFilter = LinearMipmapLinearFilter;
+    return shades;
+}
+
+const CLOTH = new Set(['cloth', 'cloth2', 'shirt', 'vest', 'lapel', 'trim', 'sash', 'hat', 'hat2', 'linen', 'tie', 'pack', 'pack2', 'strap']);
+const HAIR = new Set(['hair', 'beard', 'plume']);
 
 function finish(material: MeshStandardMaterial) {
     if (material.userData.finished) return;
@@ -86,18 +83,52 @@ function finish(material: MeshStandardMaterial) {
         material.depthWrite = true;
         material.alphaTest = .42;
         material.side = DoubleSide;
-        if (name === 'opacity') material.roughness = .6;
+        if (name === 'opacity') hairShine(material, true);
     } else if (!material.map) {
         material.side = DoubleSide;
         if (CLOTH.has(name)) {
-            material.normalMap = clothRelief();
-            material.normalScale = new Vector2(.5, .5);
+            clothShine(material);
+        } else if (name === 'curls' || name === 'fur') {
+            material.normalMap = curlRelief();
+            material.normalScale = new Vector2(1.1, 1.1);
         } else if (HAIR.has(name)) {
             material.normalMap = hairRelief();
-            material.normalScale = new Vector2(1.3, 1.3);
+            material.normalScale = new Vector2(.8, .8);
+            if (name === 'hair' || name === 'beard') {
+                material.map = hairShades();
+                material.color.multiplyScalar(1.45);
+                hairShine(material);
+            }
         }
     }
     if (material.map) material.map.anisotropy = 8;
+}
+
+/** Skin, hair and hands, and for the short hair of named people an edge of its own. */
+function enliven(scene: Object3D, model: string) {
+    const meshes: SkinnedMesh[] = [];
+    scene.traverse(node => { if (node instanceof SkinnedMesh) meshes.push(node); });
+    const called = (mesh: SkinnedMesh) => (mesh.material as MeshStandardMaterial).name.split('.')[0];
+    for (const mesh of meshes) {
+        const name = called(mesh);
+        if (name === 'crowd') { markFace(mesh); if (!isBeast(model)) loneShine(mesh); }
+        if (name === 'body') bodyShine(mesh);
+        if (name !== 'head') continue;
+        markFace(mesh);
+        headShine(mesh);
+        // women's hair is combed back or falls loose: it has no short edge
+        if (model.startsWith('c-') || WOMEN.has(model) || useTier.getState().tier === 'low' || meshes.some(m => ['hair', 'curls'].includes(called(m)))) continue;
+        // under a hat only a little shows at the temples and the nape
+        const { eye, metre } = mesh.geometry.userData as { eye: Vector3; metre: number };
+        const covered = meshes.some(m => {
+            if (['head', 'opacity', 'body'].includes(called(m))) return false;
+            const { position } = m.geometry.attributes;
+            for (let i = 0; i < position.count; i++) if (position.getY(i) > eye.y + .085 * metre) return true;
+            return false;
+        });
+        const hair = growHair(mesh, covered ? .003 : .0085);
+        if (hair) mesh.parent?.add(hair);
+    }
 }
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -115,6 +146,7 @@ export function loadFigure(model: string) {
                 node.frustumCulled = false;
                 for (const material of Array.isArray(node.material) ? node.material : [node.material]) finish(material as MeshStandardMaterial);
             });
+            enliven(gltf.scene, model);
             const value = { model, scene: gltf.scene, motions };
             ready.set(model, value);
             return value;
@@ -124,6 +156,9 @@ export function loadFigure(model: string) {
     }
     return figure;
 }
+
+/** Fetches a crowd before it is on: a film whose people change with the line has them all from its first picture. */
+export const callAhead = (kinds: readonly string[]) => { for (const kind of new Set(kinds)) loadFigure(`c-${kind}`).catch(() => undefined); };
 
 /** Null until the model has arrived. The scene is drawn without waiting for it. */
 export function useFigure(model: string) {
@@ -138,15 +173,20 @@ export function useFigure(model: string) {
 
 export function useFigures(models: string[]) {
     const key = models.join('|');
-    const [loaded, setLoaded] = useState<{ key: string; list: Figure[] } | null>(null);
+    // those who have been on screen before are there from the first frame
+    const [loaded, setLoaded] = useState<{ key: string; list: Figure[] } | null>(() => {
+        const list = models.flatMap(m => ready.get(m) ?? []);
+        return list.length === models.length ? { key, list } : null;
+    });
     useEffect(() => {
+        if (loaded?.key === key) return;
         let live = true;
         const names = key ? key.split('|') : [];
         void Promise.allSettled(names.map(loadFigure)).then(all => {
             if (live) setLoaded({ key, list: all.flatMap(r => r.status === 'fulfilled' ? [r.value] : []) });
         });
         return () => { live = false; };
-    }, [key]);
+    }, [key, loaded]);
     // the last set stays on screen while a new one loads
     return loaded?.list ?? null;
 }
@@ -171,6 +211,7 @@ export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
 
     const levels: SkinnedMesh[] = [];
     figure.scene.traverse(node => { if (node instanceof SkinnedMesh) levels.push(node); });
+    levels.forEach(markFace);
     levels.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
     // animals carry two shapes, people three
     const near = levels[0], far = levels[levels.length - 1], middle = levels.length > 2 ? levels[1] : near;
@@ -181,7 +222,7 @@ export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
     const data = new Float32Array(width * rows * 4);
     const clips: Bake['clips'] = {};
     const matrix = new Matrix4();
-    const mixer = new AnimationMixer(figure.scene);
+    const mixer = new AnimationMixer(figure.scene), face = crowdFace(figure.scene, bones);
     let row = 0;
     for (const name of wanted) {
         const motion = figure.motions[name]!;
@@ -192,6 +233,7 @@ export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
         clips[name] = [row, motion.frames, motion.loop ? motion.fps : -motion.fps];
         for (let f = 0; f < motion.frames; f++) {
             mixer.setTime(Math.min(f / motion.fps, motion.clip.duration - 1e-4));
+            face.pose(name, f / motion.fps, motion.clip.duration);
             figure.scene.updateMatrixWorld(true);
             for (let b = 0; b < bones.length; b++) {
                 const e = matrix.multiplyMatrices(bones[b].matrixWorld, inverses[b]).multiply(near.bindMatrix).elements;

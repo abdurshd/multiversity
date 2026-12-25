@@ -33,24 +33,21 @@ export function TimurHistory({
     setReading: (open: boolean) => void;
 }) {
     const { t } = useTranslation('experience-timur-legacy', { keyPrefix: 'fieldNotes' });
-    const scene = beat === 'intro' ? 'city' : beat === 'east-march' || beat === 'otrar-death' ? 'road' : 'fiction';
+    const scene = beat.startsWith('crafts-') ? 'site' : beat === 'feast' ? 'feast' : beat === 'intro' ? 'city' : beat === 'east-march' || beat === 'otrar-death' ? 'road' : 'fiction';
     return (
         <>
-            <div className="chronicle-ribbon">
-                <span>{t(scene)}</span>
-                <button type="button" onClick={() => setReading(true)} aria-haspopup="dialog">
-                    <BookOpen size={16} aria-hidden />
-                    {t('notes')}
-                </button>
-            </div>
+            <button type="button" className="experience-notes" onClick={() => setReading(true)} aria-haspopup="dialog">
+                <BookOpen size={16} aria-hidden />
+                <span>{t('notes')}</span>
+            </button>
             {reading && (
                 <SiteDialog title={t('notes')} onClose={() => setReading(false)}>
                     <section className="chronicle-study">
-                        <h3>{t(scene)}</h3>
+                        {scene !== 'fiction' && <h3>{t(scene)}</h3>}
                         <p>{t(scene + 'Text')}</p>
                         <p>{t('date')}</p>
                         {beat === 'otrar-death' && <p>{t('legacy')}</p>}
-                        {(scene === 'city' ? city : road).map(([label, href]) => (
+                        {(scene === 'fiction' || scene === 'road' ? road : city).map(([label, href]) => (
                             <a href={href} target="_blank" rel="noreferrer" key={href}>
                                 {label}
                                 <ExternalLink size={14} aria-hidden />

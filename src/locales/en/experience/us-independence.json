@@ -40,6 +40,17 @@
     },
     "explore-philadelphia": {
       "prompt": "Drag to look around. Choose a landmark to explore it, or enter the State House to join Congress.",
+      "deeds": {
+        "ring": {
+          "verb": "Ring the bell",
+          "name": "Andrew McNair, doorkeeper",
+          "reply": "You pull like a sailor! That calls the delegates back to their seats, and half of Philadelphia with them. If anyone asks, it was me."
+        }
+      },
+      "murmurs": {
+        "windows": "They have kept every window shut since morning. In this heat!",
+        "aloud": "They say one of them has written it all down. I want to hear it read out loud."
+      },
       "hotspots": {
         "bell": {
           "label": "The State House Bell",
@@ -456,6 +467,10 @@
           "speaker": "The Chronicle"
         },
         "2": {
+          "text": "Cornwallis calls on Lafayette after the surrender, and finds James beside him. Cornwallis goes home on parole. James goes back to the farm, still another man’s property.",
+          "speaker": "The Chronicle"
+        },
+        "3": {
           "text": "The war is won. Six years later the peace is falling apart, and the delegates come back to the same room in Philadelphia.",
           "speaker": "The Chronicle"
         }
@@ -468,6 +483,10 @@
           "speaker": "The Chronicle"
         },
         "1": {
+          "text": "Cornwallis calls on Lafayette after the surrender, and finds James beside him. Cornwallis goes home on parole. James goes back to the farm, still another man’s property.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
           "text": "The new nation owes nothing to anyone, and it is broke, exhausted and proud. In 1787 its leaders meet again in Philadelphia to decide what it will become.",
           "speaker": "The Chronicle"
         }
@@ -510,6 +529,122 @@
           "description": "Keep tax collection in the thirteen states. Congress must still ask them for money."
         }
       }
+    },
+    "james-lafayette": {
+      "place": {
+        "title": "Lafayette’s camp",
+        "subtitle": "Virginia · August 1781"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "Virginia, the summer of 1781. A British army under Lord Cornwallis is burning its way across the state. The Marquis de Lafayette is twenty-three years old and has too few men to stop it."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "James is enslaved on the farm of William Armistead. With his owner’s leave he has come here as a volunteer. Nobody has promised him his freedom."
+        },
+        "2": {
+          "speaker": "Marquis de Lafayette",
+          "text": "Their officers talk in front of a servant as if he were a chair. Go in with a basket on your arm, James, and tell me what the chair hears."
+        }
+      }
+    },
+    "james-camp": {
+      "place": {
+        "title": "Cornwallis’s camp",
+        "subtitle": "Yorktown · September 1781"
+      },
+      "prompt": "You are James. Carry the basket to the officers’ tent, and keep your eyes open. Then answer Lord Cornwallis.",
+      "deeds": {
+        "basket": {
+          "verb": "Pick up",
+          "give": "Hand over",
+          "name": "Officers’ steward",
+          "reply": "Good corn. Stay by the table, James, and keep the glasses full. They will be over that map until midnight."
+        },
+        "count": {
+          "verb": "Count the guns",
+          "name": "Gunner",
+          "reply": "Never seen a cannon before? Look all you like. Ten along this bank, and powder for half of them."
+        }
+      },
+      "hotspots": {
+        "works": {
+          "label": "The Earthworks",
+          "title": "A Promise of Freedom",
+          "description": "Most of the people digging here ran away from farms like yours. The British promise freedom to anyone who leaves a rebel master. Smallpox is killing them in the woods behind the camp, and when the food runs short, Cornwallis will drive the sick ones out."
+        },
+        "kettles": {
+          "label": "The Kettles",
+          "title": "What Soldiers Say",
+          "description": "Half of this company has the fever, and the rest have eaten salt pork and old biscuit for a week. They say all this in front of you. It never crosses their minds that a servant can remember."
+        },
+        "river": {
+          "label": "The York River",
+          "title": "Deep Water",
+          "description": "Warships can sail right up to the town, so Cornwallis has put his back to the river and waits for the Royal Navy. But whoever holds the bay behind him also holds his army."
+        },
+        "cornwallis": {
+          "label": "Lord Cornwallis",
+          "title": "Lord Cornwallis",
+          "description": "There you are, James. You walk in and out of every camp, and nobody stops you. I dare say Lafayette’s officers talk in front of you as freely as mine do. I could use such a man, and I pay in gold."
+        }
+      }
+    },
+    "james-choice": {
+      "title": "Cornwallis’s Tent · September 1781",
+      "prompt": "Cornwallis offers you gold to spy on Lafayette. What do you answer?",
+      "options": {
+        "play-both": {
+          "label": "Say Yes, and Serve Lafayette",
+          "description": "Bring Cornwallis false news and take the true news back. If he finds out, you hang."
+        },
+        "slip-away": {
+          "label": "Slip Away Tonight",
+          "description": "Take what you have seen to Lafayette now. You will be safe, but nobody will be left inside to listen."
+        }
+      }
+    },
+    "james-double": {
+      "place": {
+        "title": "Lafayette’s camp",
+        "subtitle": "Outside Yorktown · September 1781"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "James takes the gold and serves one side only. Cornwallis gets a crumpled order about regiments that do not exist. Lafayette gets the truth."
+        },
+        "1": {
+          "speaker": "James",
+          "text": "Two small forts stand alone at the end of their line, sir, close to the river. The men in them are sick and tired."
+        },
+        "2": {
+          "speaker": "The Chronicle",
+          "text": "He goes back in with his basket, again and again. When the siege begins, the gunners already know where to aim."
+        }
+      }
+    },
+    "james-slip": {
+      "place": {
+        "title": "Lafayette’s camp",
+        "subtitle": "Outside Yorktown · September 1781"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "James leaves before the moon is up. By morning Lafayette’s officers have drawn the works of Yorktown from his memory."
+        },
+        "1": {
+          "speaker": "James",
+          "text": "They will miss me at breakfast, sir. I cannot go back in."
+        },
+        "2": {
+          "speaker": "The Chronicle",
+          "text": "It is a good report, and the last one. From tonight Cornwallis can change his plans, and nobody in his tent will tell."
+        }
+      }
     }
   },
   "characters": {
@@ -528,6 +663,18 @@
     "king-george": {
       "name": "King George III",
       "role": "King of Great Britain"
+    },
+    "james": {
+      "name": "James",
+      "role": "Servant and spy"
+    },
+    "lafayette": {
+      "name": "Marquis de Lafayette",
+      "role": "General at twenty-three"
+    },
+    "cornwallis": {
+      "name": "Lord Cornwallis",
+      "role": "Commander of the British army in Virginia"
     }
   },
   "title": "The World Turned Upside Down",
@@ -544,6 +691,9 @@
           "text": "With America's wealth behind it, the French monarchy pays its bills and never calls the Estates-General. There is no French Revolution in 1789."
         },
         "2": {
+          "text": "James had to wait too. Virginia’s law of 1783 freed enslaved men who had served as soldiers, but not a spy. In 1787, with a letter from Lafayette, the assembly at last bought his freedom, and he took the name James Armistead Lafayette."
+        },
+        "3": {
           "text": "Two centuries on, a Franco-American bloc dominates the Atlantic, and Louisiana is the heart of the continent rather than its edge."
         }
       }
@@ -559,6 +709,9 @@
           "text": "France, never bankrupted by an American war, delays its own revolution by a generation."
         },
         "2": {
+          "text": "James had to wait too. Virginia’s law of 1783 freed enslaved men who had served as soldiers, but not a spy. In 1787, with a letter from Lafayette, the assembly at last bought his freedom, and he took the name James Armistead Lafayette."
+        },
+        "3": {
           "text": "The Constitution of 1787 survives all the same: the one invention of this reality that turns out exactly as it did in ours."
         }
       }
@@ -574,6 +727,9 @@
           "text": "The bill comes due elsewhere. France goes bankrupt paying for the war and has its own revolution in 1789. And the Constitution protects slavery, a compromise that leads to civil war seventy years later."
         },
         "2": {
+          "text": "James had to wait too. Virginia’s law of 1783 freed enslaved men who had served as soldiers, but not a spy. In 1787, with a letter from Lafayette, the assembly at last bought his freedom, and he took the name James Armistead Lafayette."
+        },
+        "3": {
           "text": "This is the reality you are reading this in: an experiment that is still running."
         }
       }
@@ -589,6 +745,9 @@
           "text": "The West fills up with rival claims instead of new states. Industry comes decades late, and when the question of slavery finally splits the continent, there is no Union to fight for."
         },
         "2": {
+          "text": "James had to wait too. Virginia’s law of 1783 freed enslaved men who had served as soldiers, but not a spy. In 1787, with a letter from Lafayette, the assembly at last bought his freedom, and he took the name James Armistead Lafayette."
+        },
+        "3": {
           "text": "North America becomes a continent of quarrelling republics, closer to Europe than to the United States you know."
         }
       }
@@ -634,6 +793,9 @@
           "text": "Washington retires to Mount Vernon under a royal pardon he never accepts. The colonies are ruled as conquered provinces for a generation."
         },
         "2": {
+          "text": "James goes back to the farm. No assembly is left to hear his petition, and the letter that could have freed him is never written."
+        },
+        "3": {
           "text": "America eventually gets its independence in the 1850s, by negotiation. The world gets no example of a successful revolution for seventy years."
         }
       }
@@ -660,7 +822,8 @@
       "middle": "Paper costs twice as much. I print the missing men’s names in the margins.",
       "safe": "My son runs the press now. My father still writes letters disagreeing with us. We print them.",
       "cost": "I can print again, but the new rules cost me my second press.",
-      "loss": "They took my type. Father saved a single page in his coat."
+      "loss": "They took my type. Father saved a single page in his coat.",
+      "convention-choice": "Our paper money is worth less than the paper I print it on. Every state wants its own."
     },
     "notes": {
       "declare": "Petition · A separate country could sign treaties.",
@@ -673,7 +836,9 @@
       "protectorate": "Elias · Who will approve tomorrow’s paper?",
       "go-alone": "Empty purse · The army is owed back pay.",
       "constitution": "Accounts · Congress needs reliable revenue.",
-      "confederation": "Elias · Small states fear being outvoted."
+      "confederation": "Elias · Small states fear being outvoted.",
+      "play-both": "James · Two masters, and only one of them hears the truth.",
+      "slip-away": "James · A man who is gone cannot be hanged."
     },
     "news": {
       "dominion": "Elias sets the king’s name above the local laws.",
@@ -684,7 +849,20 @@
       "protectorate": "A foreign official asks to see proofs before printing.",
       "go-alone": "Elias saves the last ream for appeals for funds.",
       "constitution": "The new text sells out. Elias starts a second printing.",
-      "confederation": "Each state sends a different version. The print queue grows."
+      "confederation": "Each state sends a different version. The print queue grows.",
+      "play-both": "A report from Virginia reached the print shop. It named no source, and Elias printed none.",
+      "slip-away": "One report came from Virginia, and then nothing. Elias kept a column empty for the next."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "The officers who drank at that table in Yorktown remembered the wine for years. None of them could say who had poured it."
+    },
+    "1": {
+      "text": "Among the siege papers lay a small list of the guns on the York River. It did not say who had counted them."
+    },
+    "2": {
+      "text": "The doorkeeper of the State House swore to the end of his days that he alone had touched the rope that week."
     }
   }
 }

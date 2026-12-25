@@ -84,7 +84,7 @@ const noAppeasementTimeline: Timeline = {
   probability: 45,
   color: '#1E40AF',
   icon: '🦁',
-  image: '/images/chapters/world-war-2/timeline_1.png',
+  image: '/images/chapters/world-war-2/timeline_1.webp',
   keyEvents: [
     {
       id: 'munich-crisis-war-1938',
@@ -138,7 +138,7 @@ const dDayFailsTimeline: Timeline = {
   probability: 25,
   color: '#DC2626',
   icon: '💀',
-  image: '/images/chapters/world-war-2/timeline_2.png',
+  image: '/images/chapters/world-war-2/timeline_2.webp',
   keyEvents: [
     {
       id: 'd-day-disaster-1944',
@@ -192,7 +192,7 @@ const japanWinsPacificTimeline: Timeline = {
   probability: 20,
   color: '#EF4444',
   icon: '🌅',
-  image: '/images/chapters/world-war-2/timeline_3.png',
+  image: '/images/chapters/world-war-2/timeline_3.webp',
   keyEvents: [
     {
       id: 'midway-victory',
@@ -455,7 +455,7 @@ export const worldWarTwoChapter: Chapter = {
     dDayFailsTimeline,
     japanWinsPacificTimeline,
   ],
-  mainImage: '/images/chapters/world-war-2/main.png',
+  mainImage: '/images/chapters/world-war-2/main.webp',
   icon: '🌍',
   backgroundColor: 'from-blue-800 to-red-900',
   interactiveScenarios

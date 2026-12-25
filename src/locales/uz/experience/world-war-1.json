@@ -40,6 +40,18 @@
     },
     "explore-sarajevo": {
       "prompt": "Mashinalar notoʻgʻri koʻchaga burilib, toʻxtab qoldi. Daryo boʻyini koʻzdan kechiring yoki archgersog bilan gaplashing.",
+      "deeds": {
+        "route": {
+          "verb": "Yoʻnalish varagʻini olish",
+          "give": "Zobitga koʻrsatish",
+          "name": "Kuzatuv zobiti",
+          "reply": "Sohil boʻylab toʻgʻri yurish kerak ekanmi? Demak, general yoʻnalishni oʻzgartirgan. Haydovchilarga esa hech kim aytmagan. Hech kim!"
+        }
+      },
+      "murmurs": {
+        "bomb": "Ertalab bomba otishdi, u esa yana shu yoʻldan qaytyapti. Bu yerda kim xoʻjayin oʻzi?",
+        "waved": "Qizchamga qoʻl siltadi! Gersoginyaning oʻzi-ya!"
+      },
       "hotspots": {
         "bridge": {
           "label": "Lotin koʻprigi",
@@ -132,6 +144,10 @@
     },
     "explore-berlin": {
       "prompt": "Berlinni koʻzdan kechiring, soʻng kayzerning Avstriyaga javobini eshiting.",
+      "murmurs": {
+        "leaves": "Barglar toʻkilguncha uyda boʻlamiz. Hamma shunday deyapti.",
+        "karl": "Karlim yozilgani ketdi. Oʻn yettida, ularga yigirmadaman debdi."
+      },
       "hotspots": {
         "palace": {
           "label": "Shahar saroyi",
@@ -208,6 +224,10 @@
     },
     "explore-marne": {
       "prompt": "Marna vodiysini koʻzdan kechiring, keyin Parijni qaysi tomondan aylanib oʻtishni qoʻmondonlik bilan hal qiling.",
+      "murmurs": {
+        "opera": "Yigirma yildan beri odamlarni operaga tashiyman. Bugun kechasi esa piyoda askarlarni.",
+        "five": "Bir taksiga besh kishimiz, hisoblagich esa ishlab turibdi!"
+      },
       "hotspots": {
         "eiffel": {
           "label": "Parij",
@@ -250,10 +270,57 @@
         }
       }
     },
+    "ride-marne": {
+      "place": {
+        "title": "Nantoy yoʻlida",
+        "subtitle": "1914-yil 6-sentabr, tun"
+      },
+      "prompt": "Siz Parij taksisini haydayapsiz, ichida frontga ketayotgan besh askar bor. A va D bilan buriling, W tezlatadi, S sekinlatadi. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "speaker": "Askar",
+          "text": "Umrimda birinchi marta taksiga tushdim, puli armiyadan."
+        },
+        "1": {
+          "text": "Qarshidan aravalar kelyapti. Oʻngdan yuring, chiroqlarni koʻtarmang."
+        },
+        "2": {
+          "speaker": "Askar",
+          "text": "Eshityapsizmi? Bu momaqaldiroq emas."
+        },
+        "3": {
+          "speaker": "Soqchi",
+          "text": "Toʻsiqdan sekin oʻting! Avval chapga, keyin oʻngga!"
+        },
+        "4": {
+          "text": "Cherkov yonida fonarlar. Askarlar shu yerda tushadi."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Kapitan",
+          "text": "Yetib keldingizmi? Yaxshi. Cherkov orqasida saf torting, shovqin qilmang."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Olti yuzga yaqin taksi ikki kechada bu yoʻldan bir necha ming askarni olib oʻtadi, hisoblagichlari esa ishlab turadi. Bu Parij armiyasining kichik bir qismi. Sizning besh askaringiz quyosh chiqmasdan safga turadi."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Kapitan",
+          "text": "Qayerda qolib ketdingiz? Batalyon bir soat oldin yoʻlga chiqdi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Olti yuzga yaqin taksi ikki kechada bu yoʻldan bir necha ming askarni olib oʻtadi, hisoblagichlari esa ishlab turadi. Bu Parij armiyasining kichik bir qismi. Sizning besh askaringiz batalyoni ortidan yuguradi, osmon esa allaqachon yorishgan."
+        }
+      }
+    },
     "marne-wheel": {
       "battle": {
         "name": "Marnadagi birinchi jang",
-        "objective": "1914-yil 6-sentabr · Parij sharqi. Fransiyaning Oltinchi armiyasi Urk daryosi boʻyida ochiq qanotingizga hujum qildi. Fransuzlar siljiyotgan paytda Birinchi armiyani bir safda saqlang.",
+        "objective": "1914-yil 7-sentabr · Parij sharqi. Fransiyaning Oltinchi armiyasi Urk daryosi boʻyida ochiq qanotingizga hujum qildi. Fransuzlar siljiyotgan paytda Birinchi armiyani bir safda saqlang.",
         "player": {
           "name": "Nemis Birinchi armiyasi"
         },
@@ -603,6 +670,296 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "explore-accession": {
+      "prompt": "Yangi imperator sizni yana chaqirtirdi. Uning oldiga borishdan avval bogʻning ikkala tomonini ham tinglang.",
+      "hotspots": {
+        "delegates": {
+          "label": "Favvora yonidagilar",
+          "title": "Xoja va Vayda",
+          "description": "Milan Xoja slovak, Aleksandru Vayda-Voyevod transilvaniyalik rumin. Oʻn yildan beri archgersogga yozma takliflar yuborib keladi. «Vengriyada yuz kishidan oltitasi ovoz bera oladi, — deydi Xoja. — Endi oʻsha oltitaning nechtasi bizniki ekanini sanang»."
+        },
+        "tisza": {
+          "label": "Graf Tisa",
+          "title": "Vengriya qonuni",
+          "description": "Vengriya qiroliga olti oy ichida toj kiydirilishi shart, undan avval u qonunlarimiz va chegaralarimizga qasam ichadi. Men iltifot soʻrayotganim yoʻq. Agar u buni kechiktirsa, tungi poyezdda uyga ketaman va Budapesht uchun javob bermayman."
+        },
+        "straw": {
+          "label": "Somondagi atirgullar",
+          "title": "Bogʻbon bilgan narsa",
+          "description": "«Erta oʻrasang, chiriydi, — deydi bogʻbon. — Kech qolsang, muzlaydi. Aʼlo hazratlari bugun mendan uch marta soʻradi: vaqtini qanday bilasan, deb»."
+        },
+        "emperor": {
+          "label": "Imperator",
+          "title": "Ikki tortma",
+          "description": "Chap tortmamda oʻn yillik reja bor: hammaga ovoz va barcha xalqlar bir tom ostida. Oʻng tortmamda esa qasamyod matni. Ikkalasiga ham imzo chekolmayman. Siz boʻlsangiz, qaysi birini koʻtarib kelardingiz?"
+        }
+      },
+      "deeds": {
+        "tea": {
+          "verb": "Bir krujka choy oling",
+          "reply": "Mengami? Olti soatdan beri shu yerda turibman, soʻragan birinchi odam sizsiz. Graf ham hali tuz totmadi. Nuqul koʻzoynagini artadi.",
+          "give": "Haydovchiga bering",
+          "name": "Grafning haydovchisi"
+        }
+      },
+      "murmurs": {
+        "guard": "Vengerlar bosh darvozadan kirdi, qolganlar xoʻjalik hovlisidan. Ularga hech kim shunday qiling, demagan edi.",
+        "maid": "Akam Venada ovoz beradi. Amakivachcham Pressburgda bera olmaydi. Oila ham bitta, tramvay yoʻli ham bitta."
+      }
+    },
+    "file-choice": {
+      "title": "Konopishte · Sarayevodan kelgan hujjatlar",
+      "prompt": "Izlar serb armiyasiga borib taqaladi, lekin hukumatiga emas. Archgersog uchta ismni nima qilsin?",
+      "options": {
+        "quiet-word": {
+          "label": "«Ismlarni Pashichga yuboring. Boshqa hech kimga»",
+          "description": "Serbiya bosh vaziri ham bu zobitlardan qoʻrqadi. Dalillarni unga yashirincha bering, «Qora qoʻl»ni oʻzi yanchsin. Vena buni zaiflik deydi."
+        },
+        "open-demand": {
+          "label": "«Bosib chiqaring va Belgradga muddat bering»",
+          "description": "Hujjatlarni eʼlon qiling, uch kishini bir oy ichida topshirishni talab qiling va Konradga ikki korpusni safarbar etishga ruxsat bering. Kim aybdorligini ham, kim qurol ushlab turganini ham hamma koʻradi."
+        }
+      }
+    },
+    "boat-on-the-drina": {
+      "narration": {
+        "0": {
+          "text": "Oʻtgan safar kimdir orqaga yur, deb baqirgan edi. Toʻgʻriga hayda, Loyka. Daryoga.",
+          "speaker": "Archgersog Frans Ferdinand"
+        },
+        "1": {
+          "text": "Bu qirq daqiqa davom etadi. Drinaning oʻrtasida, yassi solda ikki kishi. Har qirgʻoqda uch yuztadan miltiq, lekin oʻqlashga hech kimga ruxsat yoʻq. Sarayevo sohilida xaloyiq telegraf xabarini kutadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Soat oltida avval katolik soborining, soʻng pravoslav cherkovining qoʻngʻiroqlari chalinadi, keyin Imperator masjididan azon yangraydi. Buni hech kim buyurmagan.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "drina-choice": {
+      "title": "Frans Iosif koʻchasi · 1917-yil 28-iyun",
+      "prompt": "Oradan roppa-rosa uch yil oʻtdi. Imperator mashinani oʻsha burchakda toʻxtattirdi. Konrad Drina boʻyida «manyovr uchun» uchta korpus turgʻazgan. Serbiya regenti Aleksandr daryo oʻrtasida uchrashishni taklif qilyapti.",
+      "options": {
+        "meet-regent": {
+          "label": "«Menga qayiq toping»",
+          "description": "Uch korpusni uyiga qaytaring va Aleksandr bilan Drinada soqchisiz uchrashing. Qaysidir qirgʻoqdan bitta oʻq uzilsa, hammasi bekor ketadi."
+        },
+        "let-conrad-march": {
+          "label": "«Konrad manyovrini oʻtkazaversin»",
+          "description": "Imperiya qoʻrqmasligini Serbiyaga koʻrsating. Lekin Rossiyaning yangi armiyasi bu yil tayyor, oʻtgan safargi yon berishni esa u yerda hech kim unutmagan."
+        }
+      }
+    },
+    "oath-sworn": {
+      "narration": {
+        "0": {
+          "text": "Vengriya soʻzida turganlarga bergan soʻzining ustidan chiqadi. Siriya gullari toʻkilmasidan Aʼlo hazratlariga toj kiydiriladi.",
+          "speaker": "Graf Ishtvan Tisa"
+        },
+        "1": {
+          "text": "Xoja qoʻlyozmasini eski buklangan joyidan yana buklaydi. «Biz qaytib kelamiz», deydi u. Uch kishi darvozaga piyoda ketadi, ularga hech kim mashina taklif qilmaydi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Martda somon yechib olinadi. Butalarning yarmi ildizigacha qorayib ketgan. Imperator Budapeshtda toj kiydi, reja esa hali ham chap tortmada yotibdi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "oath-choice": {
+      "title": "Konopishte · Avliyo Ishtvan toji",
+      "prompt": "Tisa qasam istaydi. Xoja ovoz huquqini istaydi. Bu qishda imperator faqat bittasini bera oladi.",
+      "options": {
+        "swear-oath": {
+          "label": "«Qasam ichaman»",
+          "description": "Budapeshtda toj kiyib, Tisa bilan murosani saqlang. Slovaklar, ruminlar va janubiy slavyanlar yana kutadi."
+        },
+        "votes-for-all": {
+          "label": "«Avval hamma ovoz beradi»",
+          "description": "Toj kiyish marosimini kechiktiring va Vengriyadagi har bir voyaga yetgan erkakka ovoz huquqini bering. Budapeshtning yarmi olqishlaydi. Ikkinchi yarmining armiyasi bor."
+        }
+      }
+    },
+    "manoeuvres": {
+      "narration": {
+        "0": {
+          "text": "1917-yil 3-iyulda Drina boʻyidagi tumanda bir qorovul toʻdasi yoʻldan adashadi. Birinchi boʻlib kim oʻq uzganini hech kim bilolmaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bu safar Rossiya armiyasini bir necha kunda oyoqqa turgʻazadi. Germaniya poyezdlari shu oqshomning oʻzidayoq yoʻlga chiqadi. Sarayevoda tramvay chiptachilari teshgichini topshirib, miltiq oladi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Doʻkon yonidagi burchakda bir ona oʻgʻliga tugun koʻtarib turibdi. U oʻgʻlini hammaning yuzi bir xil koʻrinadigan safdan qidiradi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "old-emperor-dies": {
+      "place": {
+        "title": "Konopishte qasri",
+        "subtitle": "1916-yil dekabr"
+      },
+      "narration": {
+        "0": {
+          "text": "1916-yil 21-noyabrda Shyonbrunn saroyida Frans Iosif vafot etadi. U deyarli oltmish sakkiz yil hukmronlik qildi. Taxt vorisi Venada emas. U shu yerda, somonga oʻralgan atirgullari orasida.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ilgari Sofiyaga qayrilib ham qaramagan zobitlar endi unga taʼzim qiladi. Qonun boʻyicha u baribir imperatritsa emas. Eri hammaning koʻz oʻngida unga qoʻlini tutadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "U hozircha Venada saroy yigʻini oʻtkazmoqchi emas. Bahslashayotganlarni oʻz oldiga chaqiradi: bogʻning bir tomonida Budapesht, narigi tomonida qolgan hamma.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "names-in-a-letter": {
+      "narration": {
+        "0": {
+          "text": "Xat tunda, toj tamgʻasi yoʻq konvertda joʻnatiladi. Belgradda Nikola Pashich uchta ismni oʻqiydi, konvertni yoqib yuboradi va toʻqqiz kun lom-mim demaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Keyin ishga kirishadi. Polkovnik Apis oʻz ish stoli yonida qoʻlga olinadi, zobitlarning yarmiga esa koʻz yumishi uchun pul toʻlashga toʻgʻri keladi. Konrad yana bir marta urush soʻraydi va taʼtilga chiqarib yuboriladi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "1914-yil 1-avgustda hech nima boʻlmaydi. Hosil yigʻib olinadi. Oilalar dengizdan oftobda qoraygan bolalari bilan qaytadi va bu sanani hech kim yozib qoʻymaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-konopiste": {
+      "place": {
+        "title": "Konopishte qasri, Bohemiya",
+        "subtitle": "1914-yil 19-iyul, yakshanba"
+      },
+      "prompt": "Tergovchining Sarayevodan yuborgan hujjatlarini ikki kun koʻtarib keldingiz. Bogʻni aylanib chiqing, soʻng ularni archgersogga topshiring.",
+      "hotspots": {
+        "children": {
+          "label": "Bolalar dasturxoni",
+          "title": "Gogenberg gersoginyasi",
+          "description": "Saroyda men barcha archgersoginyalardan keyin kiraman, bu uchalasi esa taxtga hech qachon voris boʻlolmaydi. Bu yerda hech kim hech kimning orqasida yurmaydi. Sarayevoda yoqamdan bomba parchasini terib oldim. Oʻtinaman, erimga urush olib kelmang."
+        },
+        "papers": {
+          "label": "Yakshanba gazetalari",
+          "title": "Birovlarning tashvishi",
+          "description": "Birinchi sahifada Serbiya haqida lom-mim yoʻq. Irlandiyada oʻzini oʻzi boshqarish masalasida ikkita xususiy qoʻshin mashq qilyapti. Parijda ertaga sobiq bosh vazirning xotini muharrirni otgani uchun sudlanadi. Sankt-Peterburgda ish tashlaganlar tramvaylarni agʻdaryapti."
+        },
+        "conrad": {
+          "label": "General Konrad",
+          "title": "Yigirma besh marta",
+          "description": "Bosh shtab boshligʻi Frans Konrad fon Xyotsendorf oʻtgan yilning oʻzida Serbiyaga qarshi urush ochishni yigirma besh martacha soʻragan. U portfelingizga qaraydi. «Ismlar shu yerdami? Unda menga buyruq bersin, tamom»."
+        },
+        "archduke": {
+          "label": "Archgersog",
+          "title": "Hujjatlar",
+          "description": "Sudya Pfefferning xati chiroyli. Toʻpponchalar Belgiyadan, bombalar serb armiyasi omboridan va uchta ism: Siganovich, mayor Tankosich va Apis laqabli polkovnik. Demak, gap bir necha maktab bolasida emas ekan. Yuring, birga aylanamiz."
+        }
+      },
+      "deeds": {
+        "roses": {
+          "verb": "Savatni oling",
+          "reply": "Ernstning yoniga qoʻying, iltimos. Bosniyadan qaytganimizdan beri xonama-xona otasining ortidan yuradi, sababini esa aytmaydi.",
+          "give": "Dasturxonga qoʻying"
+        }
+      },
+      "murmurs": {
+        "gardener": "U bu yerdagi har bir atirgulning nomini biladi. Mening ismimni esa bilmaydi. Toʻqqiz yildan beri shu yerdaman.",
+        "aide": "Shu portfelni tizzangizga qoʻyib, ikki kun poyezdda keldingizmi? Unda vazirlardan koʻproq narsani bilasiz."
+      }
+    },
+    "names-in-the-papers": {
+      "narration": {
+        "0": {
+          "text": "Drinaga ikki korpus, general. Lekin daryodan bir qadam ham oʻtilmasin. Menga ularning oʻligi emas, qoʻrqqani kerak.",
+          "speaker": "Archgersog Frans Ferdinand"
+        },
+        "1": {
+          "text": "Rossiya toʻrt okrugda safarbarlik eʼlon qiladi, oʻn bir kecha telegraf simlari tinmaydi. Soʻng ser Eduard Grey oʻtgan yilgidek elchilarni Londonda bitta stol atrofiga yigʻadi. Belgrad uch kishidan ikkitasini topshiradi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Askarlar oktabrda uyiga qaytadi. Bogʻbonning katta oʻgʻli ular orasida yoʻq: uni kechuv yonida asabiylashgan soqchi otib qoʻygan. Peterburgda esa generallar oxirgi marta yon berdik, deb qasam ichadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "votes-decreed": {
+      "narration": {
+        "0": {
+          "text": "Tisa qoʻlqopini kiyadi, qonun talab qilganidan bir qarich ham past egilmay taʼzim qiladi va tungi poyezdga joʻnaydi. Ertalabga borib Vengriya hukumatsiz qoladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Toʻqqiz kun davomida Budapeshtdan kelgan telegrammalarda ikki gap takrorlanadi: yuz ming ishchi koʻchada, koʻprikdagi askarlarga esa ikki xil buyruq berilgan.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Hech kim birinchi boʻlib oʻq uzmaydi. Fevralda viloyatlar oʻz vakillarini yuboradi: slovak muallim, rumin ruhoniysi, serb tegirmonchi, budapeshtlik tramvay haydovchisi. Ular oʻrab qoʻyilgan atirgullar orasida turib, besh tilda bahslashadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "trains-choice": {
+      "title": "Shahar saroyi · 1914-yil 1-avgust, soat 19:00",
+      "prompt": "Soat yettida birinchi poyezdlar Lyuksemburg chegarasidan oʻtishi kerak. Moltke rejani endi toʻxtatib boʻlmaydi, deydi. Kayzerning qoʻlida qalam.",
+      "options": {
+        "stop-trains": {
+          "label": "«Unda jadvalni toʻxtating»",
+          "description": "Moltkega har bir poyezdni turgan joyida ushlab turishni buyuring. U iloji yoʻq, deydi. Hech kim undan urinib koʻrishni talab qilmagan."
+        },
+        "let-them-roll": {
+          "label": "«Unda rejangiz boʻyicha qiling»",
+          "description": "Ishni harbiylarga qoldiring. Belgradda toʻxtash yaxshi fikr, lekin rejada bunga sahifa ajratilmagan."
+        }
+      }
+    },
+    "explore-night-wires": {
+      "place": {
+        "title": "Berlin, Unter-den-Linden",
+        "subtitle": "1914-yil 1-avgust, oqshom"
+      },
+      "prompt": "Avstriya armiyasi Dunay boʻyida, Rossiya askar yigʻyapti. Kayzer Belgradda toʻxtamoqchi. Bugun kechasi u bilan generallari oʻrtasida telegrammalarni siz tashiysiz.",
+      "hotspots": {
+        "reservists": {
+          "label": "Karton quti koʻtarganlar",
+          "title": "Yechib qoʻyilgan kiyimlar uchun",
+          "description": "Har bir rezervchi boʻsh quti bilan keladi. Armiya unga kiyim beradi, u esa oʻz kostyumini shu qutida uyiga joʻnatadi. Pochtadagi qizning kanopi tugab qoldi."
+        },
+        "timetable": {
+          "label": "Temir yoʻl boʻlimi",
+          "title": "Oʻn bir ming poyezd",
+          "description": "Yaqin ikki haftada yuradigan barcha nemis poyezdlari bitta varaqda: kechayu kunduz, har oʻn daqiqada bittadan, uchdan ikki qismi gʻarbga. «Bir yillik mehnat, — deydi mayor. — Bittasini sursangiz, hammasi agʻdariladi»."
+        },
+        "moltke": {
+          "label": "General fon Moltke",
+          "title": "Koʻzi yoshlangan odam",
+          "description": "Bosh shtab boshligʻi havo olgani chiqibdi. «Aʼlo hazratlari toʻxta, deyapti, — deydi u hech kimga qaramay. — Million odamning harakatini yoʻl-yoʻlakay oʻzgartirib boʻlmaydi». Keyin sizni koʻrib, qaddini rostlaydi."
+        },
+        "kaiser-night": {
+          "label": "Saroy eshigi",
+          "title": "Kiring, unda",
+          "description": "Adyutant eshikni ochib turibdi. «Xonada bitta boʻlsa ham general boʻlmagan odam boʻlsin, deyapti, — deydi u. — Siz boʻlaverasiz»."
+        }
+      },
+      "deeds": {
+        "nicky": {
+          "verb": "Telegrammani oling",
+          "reply": "Podshodan, yana inglizcha. «Uzoq yillik sinalgan doʻstligimiz, Xudo xohlasa, qon toʻkilishining oldini oladi». Imzo: «Nikki». Qani, tezroq. Yoʻq, toʻxtang. Oʻzim olib kiraman.",
+          "give": "Adyutantga bering",
+          "name": "Kayzerning adyutanti"
+        }
+      },
+      "murmurs": {
+        "lamp": "Har kecha toʻrt yuzta fonar yoqaman. Bugun vokzal yonidagilarini yoqma, deyishdi.",
+        "student": "Tushdan keyin hamma qoʻshiq aytayotgan edi. Sezdingizmi? Hozir hech kim kuylamayapti."
+      }
     }
   },
   "characters": {
@@ -617,6 +974,14 @@
     "wilson": {
       "name": "Vudro Vilson",
       "role": "AQShning 28-prezidenti"
+    },
+    "sophie": {
+      "name": "Sofiya, Gogenberg gersoginyasi",
+      "role": "Frans Ferdinandning rafiqasi"
+    },
+    "tisza": {
+      "name": "Graf Ishtvan Tisa",
+      "role": "Vengriya bosh vaziri"
     }
   },
   "title": "Avgust toʻplari",
@@ -634,6 +999,12 @@
         },
         "2": {
           "text": "Yevropa imperiyalari bizning tarixdagidan ancha uzoq yashaydi va asr davomida mustamlakalaridan asta-sekin voz kechishga majbur boʻladi."
+        },
+        "3": {
+          "text": "Hech kim 1914-yil yozi falokatga qanchalik yaqin kelganini bilmay qoladi. Pashichga yozilgan xat Belgrad arxivida, «shaxsiy» deb yozilgan jildda yotibdi."
+        },
+        "4": {
+          "text": "Konopishte bogʻida bitta ism yozilgan tosh bor: 1914-yili kechuvda otib qoʻyilgan bogʻbonning oʻgʻli. Halok boʻlganlar roʻyxatida undan boshqa hech kim yoʻq."
         }
       }
     },
@@ -720,6 +1091,51 @@
           "text": "Fransuz marshali Ferdinand Fosh shartnomani oʻqib aytadi: «Bu tinchlik emas. Bu yigirma yillik sulh.» U atigi oltmish besh kunga adashgan."
         }
       }
+    },
+    "locked-rooms": {
+      "title": "Xonalari qulflangan uy",
+      "subtitle": "Qasam ichildi · islohotsiz tinchlik",
+      "epilogue": {
+        "0": {
+          "text": "Imperator qasamini tutadi, qasam esa uni tutib turadi. 1927-yilda Vengriya bilan bitimni yangilash vaqti kelganda slovaklar, ruminlar, xorvatlar va chexlar oʻz kalitini olib keladi."
+        },
+        "1": {
+          "text": "Katta urush boʻlmaydi. Imperiya xonama-xona boʻlinib ketadi: ish tashlashlar, sud ishlari, har shaharda bir nechtadan oʻlgan odam. Bu yigirma yil davom etadi."
+        },
+        "2": {
+          "text": "Milan Xoja oʻzi tugʻilganda hech bir xaritada boʻlmagan Slovakiyaning bosh vaziri boʻladi. Eski qoʻlyozmasini buklangan izlari bilan dahlizga osib qoʻyadi."
+        },
+        "3": {
+          "text": "Hech kim 1914-yil yozi falokatga qanchalik yaqin kelganini bilmay qoladi. Pashichga yozilgan xat Belgrad arxivida, «shaxsiy» deb yozilgan jildda yotibdi."
+        },
+        "4": {
+          "text": "Konopishte bogʻida bitta ism yozilgan tosh bor: 1914-yili kechuvda otib qoʻyilgan bogʻbonning oʻgʻli. Halok boʻlganlar roʻyxatida undan boshqa hech kim yoʻq."
+        }
+      }
+    },
+    "war-of-1917": {
+      "title": "Kechikkan urush",
+      "subtitle": "Archgersog tirik · qoʻshinlar 1917-yilda yoʻlga chiqdi",
+      "epilogue": {
+        "0": {
+          "text": "1914-yilda boshlanmagan urush 1917-yilda, yana uch yil yigʻilgan qurol bilan keladi. Rossiyaning yangi artilleriyasi tayyor, Germaniya esa ortiq kutishga jurʼat etmaydi."
+        },
+        "1": {
+          "text": "U biz bilgan urushdek uzoq davom etadi. Faqat toshlardagi ismlar boshqa: 1914-yil yozida hali maktabda oʻqiyotgan bolalar."
+        },
+        "2": {
+          "text": "Frans Ferdinand koʻcha burchagida omon qolib, daryo boʻyida hammasini boy bergan odam sifatida esga olinadi."
+        },
+        "3": {
+          "text": "Bogʻda bahslashgan vakillar urush uchun pul ajratishga qarshi besh tilda ovoz beradi. Ularni uyiga joʻnatishadi va endigina qoʻlga kiritilgan parlament qulflab qoʻyiladi."
+        },
+        "4": {
+          "text": "1914-yilda bitta xat kifoya qilgan edi. U Belgrad arxivida, «shaxsiy» deb yozilgan jildda yotibdi."
+        },
+        "5": {
+          "text": "Konopishte bogʻida bitta ism yozilgan tosh bor: 1914-yili kechuvda otib qoʻyilgan bogʻbonning oʻgʻli. Uch yil davomida halok boʻlganlar roʻyxatida undan boshqa hech kim yoʻq edi."
+        }
+      }
     }
   },
   "dispatch": {
@@ -740,7 +1156,11 @@
       "middle": "Yigitlar tramvayga harbiy kiyimda chiqadi. Faqat borishga chipta olishadi.",
       "safe": "Yoʻnalishimda endi oʻgʻlim ishlaydi. Men bepul yuraman.",
       "cost": "Oʻgʻlim oqsoqlanib qaytdi. Ertalabki smenada birga ishlaymiz.",
-      "loss": "Oʻgʻlimning chiptasi hamon choʻntagimda. U qaytmadi."
+      "loss": "Oʻgʻlimning chiptasi hamon choʻntagimda. U qaytmadi.",
+      "file-choice": "Archgersogning haydovchisi menga butun bir krona choychaqa berdi. Oddiy dushanba kuni ishda boʻlganing uchun, dedi.",
+      "oath-choice": "Tangalarda yangi yuz paydo boʻldi. Yoʻlovchilar uni yorugʻga tutib qarashadi, goʻyo bir gap aytadigandek.",
+      "drina-choice": "Oʻsha burchak, oʻsha mashina. Tramvayni toʻxtatdim. Bu safar unga emas, olomonga qarab turibman.",
+      "trains-choice": "Berlinda oʻn bir ming poyezd bor ekan. Sarayevoda oltita tramvay, istalganini bir qoʻllab toʻxtataman."
     },
     "notes": {
       "speed-away": "Yoʻl varaqasi · Yangi yoʻl sohil boʻylab ketadi.",
@@ -752,7 +1172,15 @@
       "send": "Telegramma · Meksikadan tavakkal qilishni soʻrashyapti.",
       "cancel": "Amir · Xatlarimizni allaqachon oʻqishyapti.",
       "accept": "Ariza · Oilalar poyezdlar qaytishini kutyapti.",
-      "refuse": "Amir · Qishga koʻmir yoʻq."
+      "refuse": "Amir · Qishga koʻmir yoʻq.",
+      "quiet-word": "Xat · Bosh vazirning shaxsan oʻzi ochsin. Nusxasi yoʻq.",
+      "open-demand": "Bosma nusxa · Uchta ism yirik harfda. Sana uchun joy ochiq.",
+      "swear-oath": "Tartib · Qirol tepalikka otda chiqib, qilichini toʻrt tomonga yoʻnaltiradi.",
+      "votes-for-all": "Xoja · Yuz kishidan oltitasi ovoz beradi. Raqamni tekshiring, hech kim ishonmayapti.",
+      "meet-regent": "Solchi · Qayiqqa ikki kishi sigʻadi, bittasi eshkak eshadi.",
+      "let-conrad-march": "Kun buyrugʻi · Jangovar oʻqlar «ehtiyot uchun» tarqatiladi.",
+      "stop-trains": "Temir yoʻl boʻlimi · Toʻxtatish: … sahifaga qarang. Bunday sahifa yoʻq.",
+      "let-them-roll": "Jadval · 19:00, birinchi poyezd. Qaytish ustuni yoʻq."
     },
     "news": {
       "blank-cheque": "Taʼtillar bekor qilindi. Amir oxirgi chiptalarni zaxiradagi askarlarga sotdi.",
@@ -762,7 +1190,35 @@
       "send": "Telegramma gazetada chiqdi. Yoʻlovchilar uni indamay oʻqidi.",
       "cancel": "Amir kechki poyezdda joʻnatish uchun yoʻlovchilardan xat yigʻdi.",
       "accept": "Qaytgan ilk askarlar tramvay zinapoyasiga sigʻmayapti.",
-      "refuse": "Koʻmir tugadi. Amir pochta qopini olib, yoʻnalish boʻylab piyoda ketdi."
+      "refuse": "Koʻmir tugadi. Amir pochta qopini olib, yoʻnalish boʻylab piyoda ketdi.",
+      "quiet-word": "Gazetalarda hech narsa yoʻq. Amirning oʻgʻli yakshanbaga dam soʻradi: choʻmilgani bormoqchi.",
+      "open-demand": "Har bir kioskda uchta ism. Askarlar Amirning tramvayida vokzalga chiptasiz ketyapti.",
+      "swear-oath": "Toj kiyish sharafiga bayroqlar osildi. Oxirgi vagonda kimdir taqiqlangan qoʻshiqni hushtakda chalyapti.",
+      "votes-for-all": "Amirning yoʻlovchilari nomzodlar haqida bahslashyapti. Birinchi marta hech kim ovozini pasaytirmayapti.",
+      "meet-regent": "Qoʻngʻiroqlar oqshom boʻyi jarangladi. Amir odamlarni uyiga chiptasiz olib ketdi.",
+      "let-conrad-march": "Amirning oʻgʻliga raqam va miltiq berildi. Raqamni eslab qolish osonroq ekan.",
+      "stop-trains": "Bir kecha Germaniyadagi barcha poyezdlar toʻxtab turdi. Kimdir derazani ochib, chigirtka ovozini eshitdi.",
+      "let-them-roll": "Amir buni temiryoʻlchidan eshitdi: gʻarbdan vagonlar boʻsh holda qaytyapti."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Xazina Marna taksilarining haqini hisoblagich boʻyicha toʻladi: jami yetmish ming frankka yaqin. Haydovchilardan biri tilxatini ramkaga solib, devorga osib qoʻydi."
+    },
+    "1": {
+      "text": "Xazina Marna taksilarining haqini hisoblagich boʻyicha toʻladi: jami yetmish ming frankka yaqin. Haydovchilardan biri pul soʻrab bormadi. Kech qolgandim, dedi."
+    },
+    "2": {
+      "text": "Toʻgʻri yoʻnalish yozilgan varaq Sarayevo politsiyasi hujjatlari orasida yotardi. Ustiga kimdir yozib qoʻygan: sohildan topildi, kech."
+    },
+    "3": {
+      "text": "Ernstning maktab atlasi sahifalari orasida Konopishtedan olingan quritilgan atirgul yotardi. Uni kim keltirganini oʻzi ham eslolmasdi."
+    },
+    "4": {
+      "text": "Graf Tisaning haydovchisi buni umrining oxirigacha hikoya qilib yurdi: imperiyaning ikki yarmi bogʻda janjallashayotganda kimdir unga choy olib kelgan."
+    },
+    "5": {
+      "text": "«Nikki» imzosi qoʻyilgan varaqa saroydan kofe dogʻi bilan qaytdi. Konvertni tungi xabarchiga qoldirishdi."
     }
   }
 }

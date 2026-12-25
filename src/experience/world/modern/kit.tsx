@@ -1,12 +1,12 @@
 /* Shared scenery helpers for the 20th-century and future worlds (Weimar, Cold War, Future Earth). */
 /* eslint-disable react-refresh/only-export-components */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useExperience } from '../../store';
 import type { Vec3 } from '../../types';
 import type { Placement } from '../greatwar/scenery';
 import { mulberry32 } from '../parts';
+import { softSprite } from '../textures';
 import { join, piece, pipe } from '../../battle/machines';
 import { armed, gaitFor, resting, soldiery, townsfolk, usePeriod } from '../../people/casting';
 import { Crowd as People, type Live, type Member } from '../../people/Crowd';
@@ -97,7 +97,11 @@ export function Column({ at, height, radius, color }: { at: Vec3; height: number
 }
 
 /** Cast-iron street lamps with a glazed lantern. */
-export function Lamps({ points, height = 7, lit = false, color = '#2c2d2b' }: { points: Vec3[]; height?: number; lit?: boolean; color?: string }) {
+export function Lamps({ points, height = 7, lit = false, color = '#2c2d2b', pools }: {
+    points: Vec3[]; height?: number; lit?: boolean; color?: string;
+    /** Height of the ground above each foot, where a warm pool of light falls at night. */
+    pools?: number;
+}) {
     const lamp = useMemo(() => {
         const lantern = height + .2, corner = Math.PI / 4;
         const post = new THREE.LatheGeometry([
@@ -112,9 +116,10 @@ export function Lamps({ points, height = 7, lit = false, color = '#2c2d2b' }: { 
                 piece(pipe(.12, .34, .48, 4), color, [0, lantern + .87, 0], [0, 0, 0]), piece(new THREE.SphereGeometry(.09, 10, 8), color, [0, lantern + 1.1, 0]),
             ]),
             glass: new THREE.CylinderGeometry(.37, .24, .8, 4).translate(0, lantern + .28, 0),
+            pool: new THREE.PlaneGeometry(height * 1.9, height * 1.9).rotateX(-Math.PI / 2).translate(0, pools ?? 0, 0),
         };
-    }, [height, color]);
-    useEffect(() => () => { lamp.iron.dispose(); lamp.glass.dispose(); }, [lamp]);
+    }, [height, color, pools]);
+    useEffect(() => () => { lamp.iron.dispose(); lamp.glass.dispose(); lamp.pool.dispose(); }, [lamp]);
     const place = useCallback((mesh: THREE.InstancedMesh | null) => {
         if (!mesh) return;
         const at = new THREE.Matrix4();
@@ -130,6 +135,9 @@ export function Lamps({ points, height = 7, lit = false, color = '#2c2d2b' }: { 
             <instancedMesh key={`glass-${points.length}`} ref={place} args={[lamp.glass, undefined, points.length]}>
                 <meshStandardMaterial color={lit ? '#ffe3a6' : '#d9dcd2'} roughness={.25} emissive="#ffc979" emissiveIntensity={lit ? 1.6 : .1} userData={{ grain: 'none' }} />
             </instancedMesh>
+            {pools !== undefined && <instancedMesh key={`pool-${points.length}`} ref={place} args={[lamp.pool, undefined, points.length]} renderOrder={2}>
+                <meshBasicMaterial map={softSprite()} color="#ff9f45" transparent opacity={.34} blending={THREE.AdditiveBlending} depthWrite={false} fog={false} />
+            </instancedMesh>}
         </group>
     );
 }
@@ -175,6 +183,34 @@ export interface CrowdSpot {
     facing?: number;
 }
 
+const SAYS: ClipName[] = ['talk', 'talk2', 'argue', 'talk'], HEARS: ClipName[] = ['listen', 'nod', 'listen', 'think', 'idle'];
+
+/** Draws neighbours of a standing crowd together into twos, threes and fours. In an open crowd they face one another; before a speaker they only turn their shoulders. */
+function gather(members: Member[], first: number, metre: number, open: boolean, seed: number) {
+    const left = new Set(members.slice(first).map((_, i) => first + i)), chance = mulberry32(seed + first * 7 + 3);
+    const spot = (i: number) => members[i].position, far = (a: number, b: number) => Math.hypot(spot(a)[0] - spot(b)[0], spot(a)[2] - spot(b)[2]);
+    while (left.size) {
+        const lead = left.values().next().value as number;
+        left.delete(lead);
+        const size = chance() < (open ? .16 : .34) ? 1 : open ? 2 + Math.floor(chance() ** 1.4 * 3) : 2;
+        const near = [...left].sort((a, b) => far(lead, a) - far(lead, b)).filter(i => far(lead, i) < metre * 5).slice(0, size - 1);
+        if (!near.length) continue;
+        const group = [lead, ...near], [x, y, z] = spot(lead), front = members[lead].facing ?? 0;
+        // the first keeps his place; the circle lies on the side where the others came from
+        const mx = near.reduce((s, i) => s + spot(i)[0], 0) / near.length - x, mz = near.reduce((s, i) => s + spot(i)[2], 0) / near.length - z;
+        const reach = metre * (group.length === 2 ? .46 : group.length === 3 ? .56 : .68), to = open ? Math.atan2(mx, mz) : front + Math.PI / 2 * (Math.sin(Math.atan2(mx, mz) - front) < 0 ? -1 : 1);
+        const cx = x + Math.sin(to) * reach, cz = z + Math.cos(to) * reach, speaker = Math.floor(chance() * group.length);
+        group.forEach((i, k) => {
+            const angle = to + Math.PI + k / group.length * Math.PI * 2 + (k ? (chance() - .5) * .3 : 0), px = cx + Math.sin(angle) * reach, pz = cz + Math.cos(angle) * reach;
+            const crowded = members.some((m, j) => !group.includes(j) && Math.hypot(m.position[0] - px, m.position[2] - pz) < metre * .55);
+            left.delete(i);
+            if (k && crowded) return;
+            const inward = Math.atan2(cx - px, cz - pz), swing = Math.atan2(Math.sin(inward - front), Math.cos(inward - front));
+            members[i] = { ...members[i], position: [px, y, pz], facing: open ? inward + (chance() - .5) * .5 : front + swing * .42, clip: k === speaker ? SAYS[Math.floor(chance() * SAYS.length)] : HEARS[Math.floor(chance() * HEARS.length)] };
+        });
+    }
+}
+
 const FESTIVE: ClipName[] = ['cheer', 'clap', 'talk', 'cheer', 'talk2', 'look', 'clap', 'argue'];
 
 /** Townspeople or troops of the scene's own age. The palette colours their clothes. */
@@ -200,35 +236,43 @@ export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll
         const rand = mulberry32(seed);
         const cast = kinds ?? (suited ? ['suited'] : (troops ? soldiery : townsfolk)[period]);
         const members: Member[] = [];
-        const paths: { x: number; z: number; facing: number; phase: number }[] = [];
-        for (const { at, count = 12, spread = 8, deep = .6, facing = 0 } of spots) for (let i = 0; i < count; i++) {
-            const n = members.length;
-            const kind = cast[Math.floor(rand() * cast.length)];
-            // of a few places keep the roomiest, so that nobody stands inside a neighbour
-            let x = 0, z = 0, room = -1;
-            for (let k = 0; k < 5 && room < metre * .8; k++) {
-                const px = at[0] + (rand() - 0.5) * spread, pz = at[2] + (rand() - 0.5) * spread * deep;
-                const free = paths.reduce((d, p) => Math.min(d, Math.hypot(p.x - px, p.z - pz)), 99);
-                if (free > room) { x = px; z = pz; room = free; }
+        const paths: { x: number; z: number; facing: number; phase: number; pace: number }[] = [];
+        // they stand about in twos and threes, unless they march, walk, cheer or are drawn up
+        const loose = !march && !stroll && !troops && !festive && !suited;
+        for (const { at, count = 12, spread = 8, deep = .6, facing: given } of spots) {
+            const facing = given ?? 0, first = members.length;
+            for (let i = 0; i < count; i++) {
+                const n = members.length;
+                let kind = cast[Math.floor(rand() * cast.length)];
+                // of a few places keep the roomiest, so that nobody stands inside a neighbour
+                let x = 0, z = 0, room = -1;
+                for (let k = 0; k < 5 && room < metre * .8; k++) {
+                    const px = at[0] + (rand() - 0.5) * spread, pz = at[2] + (rand() - 0.5) * spread * deep;
+                    const free = paths.reduce((d, p) => Math.min(d, Math.hypot(p.x - px, p.z - pz)), 99);
+                    if (free > room) { x = px; z = pz; room = free; }
+                }
+                // nobody looks like the people beside him, as far as there are others to choose from
+                const beside = paths.map((p, k) => [Math.hypot(p.x - x, p.z - z), members[k].kind] as const).filter(p => p[0] < metre * 3).sort((a, b) => a[0] - b[0]).slice(0, 3).map(p => p[1]);
+                for (let k = 0; k < cast.length && beside.includes(kind); k++) kind = cast[(cast.indexOf(kind) + 1) % cast.length];
+                const turn = facing + (rand() - 0.5) * (troops ? .25 : .7);
+                members.push({
+                    kind, position: [x, at[1], z], facing: turn, size: .95 + rand() * .1, tint: palette[Math.floor(rand() * palette.length)],
+                    phase: rand() * 9, clip: march ? gaitFor(march / metre, armed(kind)).clip : stroll ? 'walk' : festive ? FESTIVE[(n * 5 + (n >> 3)) % FESTIVE.length] : resting(n + seed, armed(kind)),
+                });
+                paths.push({ x, z, facing: turn, phase: rand(), pace: .82 + ((n * 7) % 11) * .034 });
             }
-            const turn = facing + (rand() - 0.5) * (troops ? .25 : .7);
-            members.push({
-                kind, position: [x, at[1], z], facing: turn, size: .95 + rand() * .1, tint: palette[Math.floor(rand() * palette.length)],
-                phase: rand() * 9, clip: march ? gaitFor(march / metre, armed(kind)).clip : stroll ? 'walk' : festive ? FESTIVE[(n * 5 + (n >> 3)) % FESTIVE.length] : resting(n + seed, armed(kind)),
-            });
-            paths.push({ x, z, facing: turn, phase: rand() });
+            if (loose && count > 1 && spread > metre) gather(members, first, metre, given === undefined, seed);
         }
         return { members, paths };
     }, [spots, palette, metre, seed, period, suited, troops, festive, kinds, march, stroll]);
     const drive = useCallback((live: Live[], time: number) => {
-        const pace = march || metre;
         live.forEach((p, i) => {
-            const { x, z, facing, phase } = crowd.paths[i];
+            const { x, z, facing, phase, pace: own } = crowd.paths[i], pace = march || metre * own;
             let along: number, turn = 0;
             if (march) along = (time * march + phase * 40) % 40 - 20;
             else {
                 // up and down the same stretch, turning on the spot at either end
-                const lap = 2 * stroll, d = (time * pace * .95 + phase * lap) % lap, corner = Math.min(stroll * .12, metre * .5);
+                const lap = 2 * stroll, d = (time * pace + phase * lap) % lap, corner = Math.min(stroll * .12, metre * .5);
                 along = (d < stroll ? d : lap - d) - stroll / 2;
                 const back = (at: number) => { const k = Math.min(Math.max((d - at) / corner + .5, 0), 1); return k * k * (3 - 2 * k); };
                 turn = Math.PI * (back(stroll) + (d > stroll ? back(lap) : back(0) - 1));
@@ -236,7 +280,7 @@ export function Crowd({ spots, palette, scale = 4.2, seed = 9, march = 0, stroll
             p.x = x + Math.sin(facing) * along;
             p.z = z + Math.cos(facing) * along;
             p.facing = facing + turn;
-            p.rate = march ? gaitFor(march / metre, p.clip === 'march').rate : .92;
+            p.rate = gaitFor(pace / metre, p.clip === 'march').rate;
         });
     }, [crowd, march, stroll, metre]);
     return <People members={crowd.members} metre={metre} drive={march || stroll ? drive : undefined} />;
@@ -286,37 +330,5 @@ export function RoomShell({ width, depth, height, floor, wall, ceiling = '#d9d2c
     );
 }
 
-/** Rising smoke column built from soft sprites (fires, chimneys, launch sites). */
-export function SmokeColumn({ at, height = 30, color = '#4a4644', spread = 1, count = 14 }: { at: Vec3; height?: number; color?: string; spread?: number; count?: number }) {
-    const group = useRef<THREE.Group>(null);
-    const seeds = useMemo(() => {
-        const rand = mulberry32(Math.round(at[0] * 13 + at[2] * 7));
-        return Array.from({ length: count }, (_, i) => ({ phase: i / count, drift: rand() - 0.5, spin: rand() * 6 }));
-    }, [at, count]);
-    const material = useMemo(() => {
-        const canvas = document.createElement('canvas');
-        canvas.width = canvas.height = 64;
-        const ctx = canvas.getContext('2d')!;
-        const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-        g.addColorStop(0, 'rgba(255,255,255,0.9)');
-        g.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, 64, 64);
-        const map = new THREE.CanvasTexture(canvas);
-        return new THREE.SpriteMaterial({ map, color, transparent: true, depthWrite: false, opacity: 0.55 });
-    }, [color]);
-    useLayoutEffect(() => () => { material.map?.dispose(); material.dispose(); }, [material]);
-    useFrame(({ clock }) => {
-        const g = group.current;
-        if (!g) return;
-        const t = clock.elapsedTime * 0.12;
-        g.children.forEach((child, i) => {
-            const s = seeds[i];
-            const life = (s.phase + t) % 1;
-            const size = (3 + life * height * 0.45) * spread;
-            child.position.set(s.drift * life * height * 0.5 + life * life * height * 0.25, life * height, s.drift * 4);
-            child.scale.set(size, size, 1);
-        });
-    });
-    return <group ref={group} position={at}>{seeds.map((s) => <sprite key={s.phase} material={material} />)}</group>;
-}
+/** Rising smoke (fires, chimneys, launch sites). */
+export { SmokeColumn } from '../Flames';

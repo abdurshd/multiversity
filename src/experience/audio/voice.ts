@@ -1,5 +1,6 @@
 /* Only play matching recordings. Unrecorded lines remain subtitled. */
 import { sound } from './sound';
+import { speech } from './speech';
 
 /** 32-bit FNV-1a of the trimmed line: the clip file name. Mirrored in scripts/voice-lines.cjs. */
 export function lineHash(text: string): string {
@@ -67,7 +68,7 @@ class VoiceEngine {
     async speak(text: string, options: SpeakOptions): Promise<Spoken> {
         this.stop();
         const line = text.trim();
-        if (!line || sound.muted || typeof window === 'undefined') return 'silent';
+        if (!line || sound.muted || typeof window === 'undefined') { speech.unvoiced(line); return 'silent'; }
         const token = ++this.token;
         const lang = options.lang.slice(0, 2);
         const clips = await this.manifest(options.chapterId, lang);
@@ -76,9 +77,11 @@ class VoiceEngine {
         const hash = lineHash(line);
         if (clips.has(hash)) {
             return new Promise<Spoken>((resolve) => {
-                const audio = new Audio(`/voice/${options.chapterId}/${lang}/${hash}.mp3`);
+                const url = `/voice/${options.chapterId}/${lang}/${hash}.mp3`;
+                const audio = new Audio(url);
                 const done = (result: Spoken) => {
                     if (this.finish !== done) return;
+                    if (result === 'silent') speech.unvoiced(line);
                     this.finish = null;
                     sound.duck(false);
                     resolve(result);
@@ -88,10 +91,12 @@ class VoiceEngine {
                 audio.onended = () => done('spoken');
                 audio.onerror = () => done('silent');
                 sound.duck(true);
+                speech.voiced(line, audio, url);
                 if (!this.held) audio.play().catch(() => done('silent'));
             });
         }
 
+        speech.unvoiced(line);
         return 'silent';
     }
 }

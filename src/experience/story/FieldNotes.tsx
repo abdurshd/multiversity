@@ -1,13 +1,14 @@
 import { useTranslation } from 'react-i18next';
 import { useEffect, useRef, useState } from 'react';
-import { Check, BookOpen, MessageCircle, PackageOpen } from 'lucide-react';
+import { Check, BookOpen } from 'lucide-react';
 import { useExperience } from '../store';
 import { dispatches } from '../dispatches';
 import { useNarrate } from '../ui/useNarrate';
-import { meeting, noteId, sites, streetState } from './sites';
+import { alone, meeting, noteId, sites, streetState } from './sites';
 import { inspect, useVisit } from './visit';
 import { SceneNotes } from '../ui/SceneNotes';
 import { symbols } from './symbols';
+import { meetingKey, useNotice } from './encounter/notice';
 import './visit.css';
 
 export function Evidence({option}:{option:string}){
@@ -21,7 +22,8 @@ export function Evidence({option}:{option:string}){
 export function ReviewSources(){
     const chapter=useExperience(s=>s.script?.chapterId);
     const {t}=useTranslation('components-experience');
-    if(!chapter || !sites[chapter])return null;
+    const own=useExperience(s=>alone.has(s.beatId??''));
+    if(!chapter || !sites[chapter] || own)return null;
     return <button type="button" className="mv-revisit" onClick={()=>useExperience.setState({survey:true,inspection:-1})}>
         <BookOpen size={16}/> {t('street.look')}
     </button>;
@@ -61,7 +63,10 @@ export function FieldNotes(){
     const body=note || dispatch || headline || voice;
     const action=useRef<HTMLButtonElement>(null);
     const [reading, setReading] = useState(false);
-    useNarrate(reading || note || headline ? null : body,dispatch?undefined:'local-'+site.world);
+    // nobody speaks before looking up from the work
+    const noticed=useNotice(n=>n.met===meetingKey(visit,s.beatId));
+    useNarrate(reading || note || headline || !noticed ? null : body,dispatch?undefined:'local-'+site.world);
+    useEffect(()=>{ useNotice.setState({length:voice.length}); },[voice]);
     useEffect(()=>{
         action.current?.focus({preventScroll:true});
         const dismiss=(e:KeyboardEvent)=>{
@@ -75,34 +80,33 @@ export function FieldNotes(){
         if(visit==='result')useExperience.setState({dispatchPending:false,inspection:-1});
         if(visit==='return')useExperience.setState({recordOpen:true,inspection:-1});
     };
-    return <section className="mv-investigate">
+    const short=name.split(' · ')[0];
+    // a thing the witness only talks about goes by what it is, not by the name of the witness again
+    const thing=(i:number)=>{
+        const label=t(prefix+'notes.'+options[i].id).split(' · ')[0];
+        return label!==short ? label : i ? t('workplace.'+site.trade) : t('street.item0');
+    };
+    const look=(i:number,label:string,known:boolean)=>{
+        const Icon=known?Check:symbols[i]??BookOpen;
+        return <button key={i} type="button" aria-pressed={i===index} onClick={()=>inspect(i)}><Icon size={14}/>{label}</button>;
+    };
+    return <section className="mv-investigate" data-met={noticed}>
         <div className="mv-field-heading">
-            <small>{!away && t(prefix+'place')}{visit==='search' && (away?'':' · ')+t('street.look')}</small>
             <strong>{visit==='return'?s.ending?.title:visit==='result'?selected?.label:choice?.kind==='choice'?choice.title:''}</strong>
+            {!away && <small>{t(prefix+'place')}</small>}
         </div>
         <div className="mv-field-notes">
-            <div className="mv-statement" aria-live="polite">
+            {(noticed || index>=0) && <div className="mv-statement" key={body} aria-live="polite">
                 <strong>{note?t('street.found'):(dispatch||headline)?t('dispatch.effect'):name}</strong>
                 <p>{body}</p>
                 {visit==='result' && chapter!=='timur-legacy' && selected &&
                     <SceneNotes result reading={reading} setReading={setReading}/>}
-            </div>
+            </div>}
             <div className="mv-finds">
-                {visit==='search' ? options.map((o,i)=>{
-                    const Icon=s.visitedHotspots.includes(noteId(choice.id,o.id))?Check:symbols[i]??BookOpen;
-                    return <button key={o.id} type="button" aria-pressed={i===index} onClick={()=>inspect(i)}>
-                        <Icon size={16}/>{i===1?name:t(prefix+'notes.'+o.id).split(' · ')[0]}
-                    </button>;
-                }) : <>
-                    {selected && <button type="button" aria-pressed={index===0} onClick={()=>inspect(0)}>
-                        <BookOpen size={16}/>{t('street.item0')}
-                    </button>}
-                    <button type="button" aria-pressed={index===1} onClick={()=>inspect(1)}>
-                        <MessageCircle size={16}/>{name}
-                    </button>
-                    {selected && <button type="button" aria-pressed={index===2} onClick={()=>inspect(2)}>
-                        <PackageOpen size={16}/>{t('workplace.'+site.trade)}
-                    </button>}
+                {visit==='search' ? options.map((o,i)=>look(i,i===1?short:thing(i),s.visitedHotspots.includes(noteId(choice.id,o.id)))) : <>
+                    {selected && look(0,t('street.item0'),false)}
+                    {look(1,short,false)}
+                    {selected && look(2,t('workplace.'+site.trade),false)}
                 </>}
                 <button ref={action} type="button" className="mv-primary" onClick={next}>
                     {t(visit==='search'?'street.decide':visit==='return'?'street.record':'cinematic.next')} →

@@ -8,7 +8,7 @@
     "url": "https://www.who.int/Emergencies/Disease-Outbreak-News/Item/2020-DON229",
     "scenes": {
       "vaccine-intro": {
-        "place": "Yuk ombori · 2020",
+        "place": "Vaksina zavodi · 2020",
         "context": "Dastlabki yuklar tayyor. Taqsimotga oid bu yigʻilish toʻqima.",
         "question": "Nega teng buyurtma teng imkoniyat bermaydi?",
         "answer": "Ombordagi qutini hali yetkazish kerak. Reyslar bekor qilinsa, markazdan uzoq klinika buyurtma bergan boʻlsa ham koʻproq kutishi mumkin.",
@@ -182,6 +182,14 @@
           "label": "Bosh vazirga maslahat berish",
           "title": "Bosh vazir",
           "description": "Doktor, mutaxassislarim bir-biriga zid gap aytyapti, men esa bir soatdan keyin xalqqa murojaat qilishim kerak. Siz bu kasallikni oʻz koʻzingiz bilan koʻrgansiz. Mening oʻrnimda nima qilgan boʻlardingiz?"
+        }
+      },
+      "deeds": {
+        "soup": {
+          "verb": "Koʻtarish",
+          "give": "Topshirish",
+          "name": "Boʻlim hamshirasi",
+          "reply": "Issiq shoʻrvami? Markodanmi? Seshanbadan beri oʻtirib ovqatlanganim yoʻq."
         }
       }
     },
@@ -688,6 +696,11 @@
       "door": "Xalat chiqindiga ketadi. Elena yana yigirmata soʻraydi, oltita berishadi.",
       "brake": "Boʻlimda tinch tun. Oxirgi marta qachon shunday boʻlganini hech kim eslolmaydi.",
       "wait": "Kuzning birinchi tez yordam mashinasi keldi. Jumagacha ular navbatga turadi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Marko shoʻrva qozonini qaytarib soʻramadi. Qozon hamon tungi navbatchilar oshxonasida turibdi, uni hamon kimdir toʻldirib qoʻyadi."
     }
   }
 }

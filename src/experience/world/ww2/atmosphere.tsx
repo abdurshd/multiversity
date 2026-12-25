@@ -1,39 +1,19 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { SmokeColumn } from '../Flames';
 import { mulberry32 } from '../parts';
-import { softSprite } from '../textures';
 import type { Vec3 } from '../../types';
 
 export function Plume({ position, height, color = '#413c3b', width = 1, delay = 0 }: {
     position: Vec3; height: number; color?: string; width?: number; delay?: number;
 }) {
-    const ref = useRef<THREE.Group>(null);
-    const puffs = useMemo(() => {
-        const rand = mulberry32(38);
-        return Array.from({ length: 12 }, (_, index) => ({
-            material: new THREE.SpriteMaterial({
-                color, map: softSprite(), transparent: true, depthWrite: false, opacity: 0,
-                rotation: rand() * Math.PI,
-            }),
-            spread: rand() - .5, phase: index / 12,
-        }));
-    }, [color]);
-    useEffect(() => () => { puffs.forEach(({ material }) => material.dispose()); }, [puffs]);
-    const age = useRef(0);
+    const ref = useRef<THREE.Group>(null), age = useRef(0);
     useFrame((_, delta) => {
-        age.current += Math.min(delta, 0.1);
-        if (!ref.current) return;
-        for (const [index, sprite] of ref.current.children.entries()) {
-            const { material, spread, phase } = puffs[index];
-            const life = (phase + age.current * .16) % 1;
-            const scale = height * (.11 + life * .42) * width;
-            sprite.position.set(height * (life * life * .7 + spread * life * .27), life * height, spread * life * height * .46);
-            sprite.scale.set(scale, scale * .85, 1);
-            material.opacity = age.current < delay ? 0 : Math.min(1, life * 9) * Math.pow(1 - life, .8) * .66;
-        }
+        age.current += Math.min(delta, .1);
+        if (ref.current) ref.current.visible = age.current >= delay;
     });
-    return <group ref={ref} position={position}>{puffs.map(({ material, phase }) => <sprite key={phase} material={material} />)}</group>;
+    return <group ref={ref}><SmokeColumn at={position} height={height} color={color} spread={width * 1.05} count={12} /></group>;
 }
 
 export function Rain({ center, span = 95 }: { center: Vec3; span?: number }) {

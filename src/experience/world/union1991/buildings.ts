@@ -69,5 +69,5 @@ const panel = (x: number, z: number, wide: number, floors: number, i: number, tu
 export const BLOCKS: House[] = [
     panel(-35, -7, 24, 4, 3, Math.PI / 2), panel(36, -7, 24, 5, 6, -Math.PI / 2),
     ...Array.from({ length: 8 }, (_, i) => panel(-84 + i * 24, -52 - i % 2 * 9, 21, 4 + i * 5 % 4, i)),
-    ...Array.from({ length: 7 }, (_, i) => panel(-72 + i * 24, 34 + i % 3 * 3, 21, 3 + i * 3 % 4, i + 9, Math.PI)),
+    ...[-98, -74, 74, 98].map((x, i) => panel(x, 34 + i % 3 * 3, 21, 3 + i * 3 % 4, i + 9, Math.PI)),
 ];

@@ -304,7 +304,8 @@ export function FrontSet() {
     const peace = peace1918 || beat === 'stalemate' || beat === 'ending' && ending === 'negotiated-peace';
     const attack = beat === 'hundred-days';
     const quiet = peace && (index > 0 || beat === 'ending');
-    const race = beat === 'race-to-the-sea';
+    // the third line of the race to the sea is about Verdun and the Somme: by then the woods are gone
+    const race = beat === 'race-to-the-sea' && index < 2;
     const holes = useMemo(() => shellHoles(race), [race]);
     return (
         <group>
@@ -337,7 +338,7 @@ export function FrontSet() {
                 </>
             )}
             {!quiet && !race && fires.map(f => <SmokeColumn key={f.at[0]} {...f} color="#57514a" />)}
-            <hemisphereLight args={[quiet ? '#e0d2b3' : '#d4d9d7', '#6b5145', quiet ? .88 : .58]} />
+            <hemisphereLight args={[quiet ? '#e0d2b3' : '#d4d9d7', '#6b5145', quiet ? .55 : .36]} />
         </group>
     );
 }

@@ -38,12 +38,6 @@ function windowFrame(b: Builder, x: number, y: number, z: number, side: boolean,
     b.box(place(0, height / 2 + .12, .16), sized(width + .24, .17, .24), mortar);
 }
 
-function guardedSteps(b: Builder) {
-    for (const x of [-2.2, 2.2]) figure(b, [x, 1.47, -35.72], .05 * x, 'guard', 2);
-    for (const x of [-1.2, 0, 1.2]) b.box([x, 1.85, -35.62], [.12, .78, .14], '#76523d');
-    b.box([0, 2.17, -35.62], [3.1, .19, .14], '#815540');
-}
-
 function shopfronts(b: Builder) {
     // Bakery frontage, shallow mullioned display, wall-mounted loaf and fabric awning.
     b.box([-10.02, 1.62, 3.35], [.35, 3.08, 5.68], '#394740');
@@ -127,7 +121,6 @@ function cityModel(beat: string, ending?: string) {
     const b = build(model);
     const late = beat === 'defer-result' || ending === 'brittle';
     const guarded = beat === 'guards-result';
-    const occupied = beat === 'party-bridge' || ending === 'consolidation';
     const pressure = beat === 'election-pressure';
     b.box([41, -.42, -16], [123, .64, 135], '#565d5a');
     b.box([-58, -.42, -16], [44, .64, 135], '#58605b');
@@ -144,7 +137,6 @@ function cityModel(beat: string, ending?: string) {
             b.box([x, .185, -.55], [.074, .036, 79.5], '#a4a6a0');
         }
     }
-    if (occupied) guardedSteps(b);
     shopfronts(b);
     canal(b);
     dispatchedSacks(b, guarded || beat === 'ledger-result');
@@ -153,12 +145,6 @@ function cityModel(beat: string, ending?: string) {
         b.box([24.65, .47, z], [1.46, .89, 1.09], '#765445');
         for (const dz of [-.46, .46]) b.box([24.65, .48, z + dz], [1.51, .94, .084], '#936e50');
         b.box([24.65, .92, z], [1.45, .07, 1.1], '#8c654a');
-    }
-    if (occupied) {
-        figure(b, [11.78, .12, -12.14], -.36, 'guard', 1);
-        figure(b, [9.09, .12, -12.79], .27, 'guard', 3);
-        b.box([9.9, .64, -13.14], [3.0, .19, .32], '#8a5d42');
-        for (const dx of [-1.16, 1.16]) b.box([9.9 + dx, .32, -13.14], [.153, .65, .21], '#6a4c3a');
     }
     if (pressure) {
         for (const z of [-18.8, -20.05, -21.3]) {
@@ -226,15 +212,15 @@ const streetShadows: { position: Vec3; size: [number, number] }[] = [
     { position: [18.43, .065, -20], size: [4.35, 31] },
 ];
 
-export function PetrogradStreet({ beat, ending, animate }: { beat: string; ending?: string; animate: boolean }) {
+export function PetrogradStreet({ beat, ending, animate, uprising = false }: { beat: string; ending?: string; animate: boolean; uprising?: boolean }) {
     const setBeat = ['ledger-result', 'guards-result', 'defer-result', 'party-bridge', 'election-pressure'].includes(beat) ? beat : '';
     const model = useMemo(() => cityModel(setBeat, ending), [setBeat, ending]);
     const late = setBeat === 'defer-result' || ending === 'brittle';
     return <group>
         <Scenery model={model} />
-        <Building build={buildSmolny} at={[0, 0, -39.2]} lit={.35} />
-        <Houses list={TERRACE} lit={.3} />
-        <Houses list={DISTRICT} lit={.14} />
+        <Building build={buildSmolny} at={[0, 0, -39.2]} lit={uprising ? .92 : .35} />
+        <Houses list={TERRACE} lit={uprising ? .5 : .3} />
+        <Houses list={DISTRICT} lit={uprising ? .3 : .14} />
         {MILLS.map((at) => <Building key={at[2]} build={buildMill} at={at} turn={-Math.PI / 2} courses={RED_BRICK} lit={.55} />)}
         {STACKS.map(({ at, build: stack }) => <Building key={at[2]} build={stack} at={at} courses={RED_BRICK} />)}
         <Model build={buildGoodsEngine} position={[18.4, .19, -5.4]} roughness={.5} metalness={.3} />

@@ -23,7 +23,7 @@ export function Apron() {
         <>
             <SetMesh build={depot} shadows />
             <Street
-                height={2.48}
+                height={3.02}
                 floor={0.12}
                 dress="crew"
                 lanes={[
@@ -35,7 +35,7 @@ export function Apron() {
                 ]}
             />
             <Street
-                height={2.54}
+                height={3.08}
                 floor={0.12}
                 dress="coat" calm
                 lanes={[

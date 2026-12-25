@@ -3,61 +3,12 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '../../types';
 import { brickwork } from '../masonry';
-import { beam, box, piece, place, Scenery } from './geometry';
+import { beam, box, piece, Scenery } from './geometry';
 
 const trim = '#e7dfc8';
 const shade = '#a39e8b';
 const iron = '#343940';
 const brass = '#b48a4e';
-const brick = '#985742';
-
-export function ClockFace({ at = [0, 0, 0], yaw = 0, scale = 1, ornate = false }: {
-    at?: Vec3; yaw?: number; scale?: number; ornate?: boolean;
-}) {
-    const model = useMemo(() => [
-        piece('post', [0, 0, 0], [3.47, 0.17, 3.47], ornate ? brass : '#7f775f', [Math.PI / 2, 0, 0]),
-        piece('post', [0, 0, 0.1], [3.18, 0.12, 3.18], '#eee3c1', [Math.PI / 2, 0, 0]),
-        piece('ring', [0, 0, 0.21], [2.96, 2.96, 0.83], ornate ? brass : '#6e6d62'),
-        ...Array.from({ length: 12 }, (_, i) => {
-            const a = i * Math.PI / 6;
-            return box([Math.sin(a) * 1.17, Math.cos(a) * 1.17, 0.23],
-                [i % 3 ? 0.079 : 0.13, i % 3 ? 0.19 : 0.31, 0.04], iron, [0, 0, -a]);
-        }),
-        beam([0, 0, 0.25], [-0.54, 0.55, 0.25], 0.12, iron, 'box'),
-        beam([0, 0, 0.27], [0.85, 0.39, 0.27], 0.077, iron, 'box'),
-        piece('oval', [0, 0, 0.31], [0.22, 0.22, 0.12], brass),
-    ], [ornate]);
-    return <group position={at} rotation={[0, yaw, 0]} scale={scale}><Scenery pieces={model} /></group>;
-}
-
-/** Open arcades, as seen through the State House wings from the yard. */
-export function Arcade({ at, width = 7.1 }: { at: Vec3; width?: number }) {
-    const model = useMemo(() => [
-        box([0, 4.91, 0], [width + 0.45, 0.72, 3.38], brick),
-        box([0, 5.34, 0], [width + 0.61, 0.24, 3.7], trim),
-        box([0, 5.53, 0], [width + 0.28, 0.17, 3.3], '#4e5352'),
-        ...[-1, 1].flatMap(s => [-0.31, 0.31].flatMap(c => [
-            box([width * c, 1.14, s * 1.26], [0.72, 2.29, 0.67], brick),
-            box([width * c, 0.24, s * 1.26], [0.91, 0.43, 0.88], shade),
-            box([width * c, 2.33, s * 1.26], [0.78, 0.24, 0.85], trim),
-        ])),
-        ...[-1, 1].map(s => piece('arch', [0, 2.34, s * 1.3], [width * 0.81, 4.7, 2.1], trim, [0, s < 0 ? Math.PI : 0, 0])),
-        ...[-1, 1].map(s => box([0, 4.53, s * 1.47], [0.43, 0.52, 0.35], '#d5c8a8')),
-    ], [width]);
-    return <group position={at}><Scenery pieces={model} shadow /></group>;
-}
-
-export function LouverStage({ at }: { at: Vec3 }) {
-    const model = useMemo(() => [
-        ...[0, Math.PI / 2, Math.PI, -Math.PI / 2].flatMap(a => place([
-            box([0, 0, 2.8], [2.72, 3.45, 0.21], '#4c5753'),
-            piece('arch', [0, 1.54, 2.84], [3.25, 1.72, 0.74], trim),
-            ...Array.from({ length: 8 }, (_, i) => box([0, -1.30 + i * 0.36, 2.94], [2.44, 0.17, 0.34], '#85887b', [0.32, 0, 0])),
-            ...[-1.48, 1.48].map(x => box([x, 0, 2.83], [0.25, 3.65, 0.31], trim)),
-        ], [0, 0, 0], a)),
-    ], []);
-    return <group position={at}><Scenery pieces={model} /></group>;
-}
 
 export function YardDetails() {
     const model = useMemo(() => [

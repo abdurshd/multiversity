@@ -3,6 +3,7 @@ import type {
     ArmyConfig,
     Beat,
     BattleConfig,
+    Deed,
     EndingDef,
     ExperienceChoice,
     ExperienceScript,
@@ -50,6 +51,17 @@ export function localizeScript(script: ExperienceScript, t: TFunction): Experien
             label: tr(`${base}.label`, hotspot.label),
             title: tr(`${base}.title`, hotspot.title),
             description: tr(`${base}.description`, hotspot.description),
+        };
+    };
+
+    const localizeDeed = (deed: Deed, beatId: string): Deed => {
+        const base = `beats.${beatId}.deeds.${deed.id}`;
+        return {
+            ...deed,
+            verb: tr(`${base}.verb`, deed.verb),
+            reply: tr(`${base}.reply`, deed.reply),
+            ...(deed.name && { name: tr(`${base}.name`, deed.name) }),
+            ...(deed.carry && { carry: { ...deed.carry, verb: tr(`${base}.give`, deed.carry.verb) } }),
         };
     };
 
@@ -124,6 +136,8 @@ export function localizeScript(script: ExperienceScript, t: TFunction): Experien
                     ...beat,
                     prompt: tr(`${base}.prompt`, beat.prompt),
                     hotspots: beat.hotspots.map((h) => localizeHotspot(h, beat.id)),
+                    ...(beat.deeds && { deeds: beat.deeds.map((d) => localizeDeed(d, beat.id)) }),
+                    ...(beat.murmurs && { murmurs: beat.murmurs.map((m) => ({ ...m, line: tr(`${base}.murmurs.${m.id}`, m.line) })) }),
                 };
             case 'choice':
                 return {
@@ -136,6 +150,16 @@ export function localizeScript(script: ExperienceScript, t: TFunction): Experien
                 return {
                     ...beat,
                     battle: localizeBattle(beat.battle, beat.id),
+                };
+            case 'ride':
+                return {
+                    ...beat,
+                    prompt: tr(`${base}.prompt`, beat.prompt),
+                    calls: localizeNarration(beat.calls, `${base}.calls`).map((line, i) => ({ ...line, at: beat.calls[i].at })),
+                    arrivals: {
+                        early: { ...beat.arrivals.early, narration: localizeNarration(beat.arrivals.early.narration, `${base}.early`) },
+                        late: { ...beat.arrivals.late, narration: localizeNarration(beat.arrivals.late.narration, `${base}.late`) },
+                    },
                 };
             case 'ending':
                 return { ...beat };
@@ -176,6 +200,7 @@ export function localizeScript(script: ExperienceScript, t: TFunction): Experien
         era: tr('era', script.era),
         beats,
         endings: script.endings.map(localizeEnding),
+        ...(script.memories && { memories: script.memories.map((line, i) => ({ ...line, text: tr(`memories.${i}.text`, line.text) })) }),
         characters,
     };
 }

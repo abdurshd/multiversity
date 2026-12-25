@@ -1,3 +1,5 @@
+import { Crowd } from '../../people/Crowd';
+import { gather } from '../gather';
 import { Chairs, type Place } from '../Furniture';
 import { useMemo } from 'react';
 import { box, brass, cream, cup, desk, folder, ink, metalLine, oxblood, page, paper, piece, teal, wood, type Piece, type Set } from './kit';
@@ -157,6 +159,11 @@ const contacts: Parameters<typeof FloorContacts>[0]['contacts'] = [
 
 const SEATS: Place[] = Array.from({ length: 10 }, (_, i) => ({ at: [(i % 5 - 2) * 2.59, 0, i < 5 ? -3.76 : -.04], turn: i < 5 ? 0 : Math.PI }));
 
+/** Aides, reporters and lawyers stand behind the delegates, waiting to be called. */
+const AIDES = gather([
+    { at: [-5.6, -9.3], count: 13, wide: 7, deep: 2.6, facing: .3 }, { at: [2.6, -10.2], count: 6, wide: 5, deep: 1.4, facing: -.1 }, { at: [-1, 8.2], count: 10, wide: 13, deep: 1.4, facing: Math.PI }, { at: [-9.4, 5.6], count: 4, wide: 2, deep: 2, facing: 0, mood: 'round' },
+], 91, ['suit-man', 'suit-woman', 'suit-broad', 'modern-man-2', 'suit-man', 'modern-woman-1', 'modern-man-7', 'tailored-woman'], ['#3b414a', '#4a4540', '#2f3640', '#565049', '#3f3a3a'], [[-8.94, -8.44, 1.3]]);
+
 export function Hall({ record }: { record: boolean }) {
     const set = useMemo(buildHall, []);
     const archive = useMemo(() => {
@@ -172,6 +179,7 @@ export function Hall({ record }: { record: boolean }) {
         <Chairs style="leather" cloth="#7a3f3a" frame="#4a3226" scale={.98} places={SEATS} />
         <Chairs style="plain" cloth="#5b4636" frame="#5a3f2b" scale={1} places={OBSERVERS} />
         <Citizens people={delegates} />
+        <Crowd members={AIDES} />
         {record && <Batch set={archive} />}
     </>;
 }

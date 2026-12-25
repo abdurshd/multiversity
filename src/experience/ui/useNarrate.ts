@@ -3,8 +3,22 @@ import { useTranslation } from 'react-i18next';
 import { useExperience } from '../store';
 import { sound } from '../audio/sound';
 import { voice, type Spoken } from '../audio/voice';
+import { speech } from '../audio/speech';
 
 const subscribeMuted = (notify:()=>void) => sound.subscribe(notify);
+
+const slug = (name: string) => name.toLowerCase().normalize('NFKD').replace(/[̀-ͯʻʼ'.]/g, '').normalize('NFC').trim().replace(/\s+/g, '-');
+/** Speakers who have no entry among an episode's characters, by the name on screen. */
+const KNOWN: Record<string, string> = { 'nikolay-i': 'nicholas', '니콜라이-1세': 'nicholas' };
+
+/** A line names its speaker by id or by the name shown on screen. Returns every name a figure on the stage may go by. */
+function characterOf(speaker: string | undefined): string | null {
+    if (!speaker || speaker === 'The Chronicle') return null;
+    const characters = useExperience.getState().script?.characters ?? {};
+    const known = characters[speaker] ?? Object.values(characters).find(c => c.name === speaker);
+    const name = slug(speaker);
+    return [...new Set([known?.id, known && slug(known.name), name, KNOWN[name]])].filter(Boolean).join(' ');
+}
 
 /**
  * Speaks `text` whenever it changes and stops when the caller unmounts.
@@ -18,6 +32,9 @@ export function useNarrate(text: string | null | undefined, speaker?: string, on
     const callback = useRef(onSpoken);
     callback.current = onSpoken;
     const [state, setState] = useState<Spoken | 'speaking'>('silent');
+
+    // the figure who says this line moves its lips, with or without sound; the narrator is nobody on the stage
+    useEffect(() => text ? speech.say(characterOf(speaker), text, !muted) : undefined, [text, speaker, muted]);
 
     useEffect(() => {
         if (!text || !chapterId || muted) return;

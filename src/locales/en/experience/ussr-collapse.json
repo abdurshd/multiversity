@@ -7,6 +7,14 @@
     "source": "Office of the Historian · Soviet Union",
     "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
     "scenes": {
+      "barricade": {
+        "place": "Moscow · August 1991",
+        "context": "On 19 August a committee of eight men said that it had taken power. Tanks came into Moscow, and people built barricades around the White House, the seat of the Russian government.",
+        "question": "How do people without weapons stop a tank?",
+        "answer": "They do not stop the machine. But every order needs someone to carry it out. That night many officers and soldiers did not want to move against the crowd.",
+        "source": "Office of the Historian · Soviet Union",
+        "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      },
       "winter": {
         "place": "Autumn · 1991",
         "context": "The map sketches dependencies in this negotiation. Each line stands for a possible delivery across a border.",
@@ -20,6 +28,175 @@
   "title": "The Last Union",
   "era": "1991 · Authority, consent, survival",
   "beats": {
+    "coup": {
+      "place": {
+        "title": "The White House, Moscow",
+        "subtitle": "19–20 August 1991"
+      },
+      "narration": {
+        "0": {
+          "text": "Monday, 19 August 1991. Tanks drive into Moscow. An emergency committee announces that President Gorbachev is ill and that it now rules the country."
+        },
+        "1": {
+          "text": "At midday Boris Yeltsin, the president of Russia, climbs onto a tank outside his government’s building. He calls the takeover illegal and asks the country to strike."
+        },
+        "2": {
+          "text": "By Tuesday night thousands of people stand around the building. It is raining. A curfew begins at eleven, and nobody goes home."
+        }
+      }
+    },
+    "barricade": {
+      "place": {
+        "title": "The barricades",
+        "subtitle": "Night of 20–21 August 1991"
+      },
+      "prompt": "Before midnight",
+      "deeds": {
+        "flask": {
+          "verb": "Take the hot tea",
+          "give": "Give it to the crew",
+          "name": "Tank driver",
+          "reply": "Hot tea! You are the ninth tonight, and I love you all. Stand by the engine, it is still warm. If they come, we will hear them first."
+        }
+      },
+      "murmurs": {
+        "library": "My mother thinks I am at the library.",
+        "arms": "When you see headlights, link arms and do not run."
+      },
+      "hotspots": {
+        "aug-bus": {
+          "label": "Trolleybuses",
+          "title": "A wall of buses",
+          "description": "Trolleybuses stand across the road. People add benches, pipes and paving stones. It would not stop a tank for long. It only tells the crew that someone is standing behind it."
+        },
+        "aug-leaflets": {
+          "label": "Leaflets",
+          "title": "The news by hand",
+          "description": "The committee has closed most of the newspapers. So people copy Yeltsin’s decree and pass it on: the committee has no legal power, do not obey it. The sheets are on lamp posts, buses and tanks."
+        },
+        "aug-crew": {
+          "label": "The crew that turned",
+          "title": "A tank on this side",
+          "description": "On Monday evening a few tank crews came over to guard the building. Someone tied a flag to this one. The driver has slept two hours since Sunday, and people keep bringing him soup."
+        },
+        "aug-radio": {
+          "label": "A small radio",
+          "title": "Swan Lake",
+          "description": "On Monday state television showed ballet and read out the committee’s orders. The news comes from this radio on a crate. When the station is cut off, someone finds another one."
+        },
+        "aug-line": {
+          "label": "The gap in the barricade",
+          "title": "Engines",
+          "description": "There is one gap left, and people are filling it with themselves. Beyond them, headlights. Take your place in the line."
+        }
+      }
+    },
+    "night-choice": {
+      "title": "The engines start",
+      "prompt": "It is past midnight. Armoured vehicles are moving in the dark. What do you do?",
+      "options": {
+        "stand": {
+          "label": "Link arms and stay",
+          "description": "Stand in the gap with the others. No stones, no shouting. Let the soldiers see who they would have to drive over."
+        },
+        "crews": {
+          "label": "Walk out to the soldiers",
+          "description": "Take tea and a leaflet to the first tank. One frightened man with a gun could change everything."
+        },
+        "give-way": {
+          "label": "Open the barricade",
+          "description": "Send people home before anyone is killed. The building will be left with almost no one to guard it."
+        }
+      }
+    },
+    "night-stand": {
+      "place": {
+        "title": "The gap",
+        "subtitle": "21 August 1991, after midnight"
+      },
+      "narration": {
+        "0": {
+          "text": "You take the arm of a student on your left and a tram driver on your right. The headlights come on. Nobody moves."
+        },
+        "1": {
+          "text": "An hour passes, then another. The engines run, but the vehicles stay where they are. The order to storm the building is not carried out."
+        }
+      }
+    },
+    "night-crews": {
+      "place": {
+        "title": "The first tank",
+        "subtitle": "21 August 1991, after midnight"
+      },
+      "narration": {
+        "0": {
+          "text": "A sergeant looks down from the hatch. He is nineteen. He was told that there were extremists here. He sees his mother’s age, his sister’s age, and a pot of tea."
+        },
+        "1": {
+          "text": "He reads the leaflet twice and speaks into his radio. Then he switches off the engine. Behind him, another one stops."
+        }
+      }
+    },
+    "dawn": {
+      "place": {
+        "title": "The White House, Moscow",
+        "subtitle": "21 August 1991"
+      },
+      "narration": {
+        "0": {
+          "text": "Three men were killed that night, a few streets from here: Dmitry Komar, Vladimir Usov and Ilya Krichevsky. In the morning people lay flowers."
+        },
+        "1": {
+          "text": "The army is ordered out of Moscow. The tanks turn round, and people walk beside them. The takeover has lasted three days."
+        }
+      }
+    },
+    "night-opened": {
+      "place": {
+        "title": "The open road",
+        "subtitle": "21 August 1991 · What if"
+      },
+      "narration": {
+        "0": {
+          "text": "People pick up their bags and leave in silence. The first vehicle rolls through the gap, over the leaflets."
+        },
+        "1": {
+          "text": "By two o’clock there are soldiers on the steps. No one is hurt here tonight. Inside, the lights go out floor by floor."
+        }
+      }
+    },
+    "morning-choice": {
+      "place": {
+        "title": "The morning after",
+        "subtitle": "21 August 1991 · What if"
+      },
+      "title": "The building has fallen",
+      "prompt": "The committee holds the White House. Moscow is quiet, and people are waiting to see who speaks first.",
+      "options": {
+        "strike": {
+          "label": "Call the city out on strike",
+          "description": "Go to the depots and the factories. If the trains and the lines stop, an order is only paper."
+        },
+        "silence": {
+          "label": "Go home and wait",
+          "description": "Keep your family out of it. The committee will take the silence for consent."
+        }
+      }
+    },
+    "strike-bridge": {
+      "place": {
+        "title": "The city stops",
+        "subtitle": "August 1991 · What if"
+      },
+      "narration": {
+        "0": {
+          "text": "The metro stops first. By noon the factories are empty and the square is full again, ten times fuller than before."
+        },
+        "1": {
+          "text": "The generals argue about whose order it was. After six days the soldiers go back to barracks, and the committee is gone."
+        }
+      }
+    },
     "arrival": {
       "place": {
         "title": "Moscow",
@@ -215,6 +392,18 @@
     }
   },
   "endings": {
+    "committee": {
+      "title": "A quiet city",
+      "subtitle": "Counterfactual · The committee stays",
+      "epilogue": {
+        "0": {
+          "text": "The newspapers print one text. Gorbachev is still under guard in Crimea, and his illness is announced again every week."
+        },
+        "1": {
+          "text": "But the republics do not obey. Estonia and Latvia have already declared full independence. The Union falls apart anyway, later and with more fear."
+        }
+      }
+    },
     "record": {
       "title": "December, as documented",
       "subtitle": "21–25 December 1991",
@@ -242,6 +431,15 @@
       "epilogue": {
         "0": {
           "text": "The republics keep a limited association under discussion. New votes and enforceable agreements are the next steps."
+        },
+        "1": {
+          "text": "People who linked arms that night in August still greet each other in the street."
+        },
+        "2": {
+          "text": "The sergeant from the first tank comes home in winter. He sends you a card: he never fired a shot."
+        },
+        "3": {
+          "text": "Nobody forgets how much it cost to win back what was given away in one night."
         }
       }
     },
@@ -251,6 +449,15 @@
       "epilogue": {
         "0": {
           "text": "The republics separate with agreements in place to protect deliveries, uphold civilian rights, and keep agencies in contact."
+        },
+        "1": {
+          "text": "People who linked arms that night in August still greet each other in the street."
+        },
+        "2": {
+          "text": "The sergeant from the first tank comes home in winter. He sends you a card: he never fired a shot."
+        },
+        "3": {
+          "text": "Nobody forgets how much it cost to win back what was given away in one night."
         }
       }
     },
@@ -269,6 +476,15 @@
         },
         "3": {
           "text": "Competing commands leave civilian agencies unsure whose instructions to follow."
+        },
+        "4": {
+          "text": "People who linked arms that night in August still greet each other in the street."
+        },
+        "5": {
+          "text": "The sergeant from the first tank comes home in winter. He sends you a card: he never fired a shot."
+        },
+        "6": {
+          "text": "Nobody forgets how much it cost to win back what was given away in one night."
         }
       }
     }
@@ -291,9 +507,19 @@
       "middle": "The wagon has two bills and no driver.",
       "safe": "Mother called. The doors are open and her shelves are full again.",
       "cost": "I spend my wages on permits to visit her.",
-      "loss": "The last delivery never crossed. Mother closed the shop."
+      "loss": "The last delivery never crossed. Mother closed the shop.",
+      "night-choice": "I came to look, and then someone handed me a brick. My hands are cold, but I am staying.",
+      "morning-choice": "They let us walk home. Nobody on the trolleybus said a word.",
+      "distribution": "Flour in Moscow, coal in Donetsk. On paper both have already been delivered.",
+      "settlement": "The stamps show three countries now. My wagon still runs on one railway.",
+      "safety": "They sent me home early tonight. Nobody will say what the next train is carrying."
     },
     "notes": {
+      "stand": "Umbrella · There is room for two more under it.",
+      "crews": "Tea · The flask is still hot.",
+      "give-way": "Leaflets · They are all over the road.",
+      "strike": "Timetable · No trains leave the depot today.",
+      "silence": "Newspaper · Every paper prints the same page.",
       "consent": "Signatures · Each republic must reply.",
       "pressure": "Anton · Whose stamp should the driver accept?",
       "joint": "Manifest · The tracks cross three borders.",
@@ -307,6 +533,10 @@
       "rival": "Anton · Both offices say they are in charge."
     },
     "news": {
+      "consent": "The replies come one republic at a time. Anton gives each one its own folder.",
+      "pressure": "The order arrives, and two offices stamp it differently. The wagon stays where it is.",
+      "strike": "The freight yard is silent. The drivers have put their keys on the table.",
+      "silence": "A new notice at the yard: no questions. Anton reads it twice.",
       "joint": "A shared manifest arrives. The driver accepts it.",
       "local": "The nearest shop gets its flour. The next station calls again.",
       "rights": "The refused ration card is stamped. The resident rejoins the queue.",
@@ -316,6 +546,11 @@
       "record": "The files go to the archive. Drivers wait for new instructions.",
       "coordination": "One office answers. Anton releases the waiting load.",
       "rival": "Two offices cancel each other’s permits. The platform empties."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "The driver of the tank with the flag went home in September. In his bag he found an enamel mug that belonged to nobody in his crew."
     }
   }
 }

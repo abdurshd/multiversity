@@ -18,7 +18,7 @@ const PARTIES: Partial<Record<EnvironmentId, Party>> = {
     'busan-1950': { kinds: ['m1', 'hanbok-man'], tints: ['#6b6f4e', '#d8d2c2', '#747657'], camp: 'crates' },
     'western-front': { kinds: ['brodie', 'adrian'], tints: ['#77704f', '#6d7d8a', '#6f6a4c'], camp: 'crates' },
     'marne-1914': { kinds: ['pickelhaube'], tints: ['#7d8170', '#757968'], camp: 'crates' },
-    'mars-2150': { kinds: ['suited', 'future-man', 'future-woman'], tints: ['#d9d3c8', '#b86a48', '#6f8894'] },
+    'mars-2150': { kinds: ['future-woman', 'future-man', 'modern-woman-2'], tints: ['#d9d3c8', '#b86a48', '#6f8894'] },
     'el-alamein': { kinds: ['brodie'], tints: ['#b3a078', '#a8966e'], camp: 'crates' },
     valmy: { kinds: ['musketeer', 'grenadier'], tints: ['#39466b', '#e2ddd0'], camp: 'fire' },
     yorktown: { kinds: ['musketeer'], tints: ['#35466a', '#6a5238'], camp: 'fire' },

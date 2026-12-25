@@ -39,7 +39,7 @@ const artSchoolTimelineAccepted: Timeline = {
   probability: 15,
   color: '#8B5CF6',
   icon: '🎨',
-  image: '/images/chapters/hitler-rise/timeline_1.png',
+  image: '/images/chapters/hitler-rise/timeline_1.webp',
   keyEvents: [
     {
       id: 'gallery-opening',
@@ -83,7 +83,7 @@ const earlyVictoryTimeline: Timeline = {
   probability: 10,
   color: '#DC2626',
   icon: '🍺',
-  image: '/images/chapters/hitler-rise/timeline_2.png',
+  image: '/images/chapters/hitler-rise/timeline_2.webp',
   keyEvents: [
     {
       id: 'march-on-berlin',
@@ -127,7 +127,7 @@ const assassinationSuccessTimeline: Timeline = {
   probability: 30,
   color: '#059669',
   icon: '🎯',
-  image: '/images/chapters/hitler-rise/timeline_3.png',
+  image: '/images/chapters/hitler-rise/timeline_3.webp',
   keyEvents: [
     {
       id: 'operation-valkyrie',
@@ -348,7 +348,7 @@ export const hitlerRiseChapter: Chapter = {
     assassinationSuccessTimeline,
   ],
   interactiveScenarios,
-  mainImage: '/images/chapters/hitler-rise/main.png',
+  mainImage: '/images/chapters/hitler-rise/main.webp',
   icon: '⚠️',
   backgroundColor: 'from-gray-900 to-red-900'
 };

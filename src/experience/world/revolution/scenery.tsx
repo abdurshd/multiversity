@@ -216,15 +216,18 @@ export function Standard({ at, colors, height = 8, turned = 0, royal = false }: 
 }
 
 
+/** Units to the metre for everyone out of doors: close to the named figures, so that nobody is a giant. */
+const TOWN_METRE = 1.72;
+
 export function People({ people, walking = false }: { people: Person[]; walking?: boolean }) {
     const members = people.map(({ at, angle, coat, scale = 1, hat = 'bicorne', gesture }, i): Member => {
-        const kind = gesture === 'guard' ? 'grenadier' : hat === 'bonnet' ? 'colonial-woman' : hat === 'cap' ? (i % 2 ? 'sansculotte' : 'colonial-worker') : 'colonial-man';
+        const kind = gesture === 'guard' ? 'guard-1793' : hat === 'bonnet' ? 'colonial-woman' : hat === 'cap' ? (i % 2 ? 'sansculotte' : 'colonial-worker') : 'colonial-man';
         return {
             kind, position: at, facing: angle, size: scale, tint: coat, phase: (i * 2.7) % 9,
             clip: walking ? 'walk' : gesture === 'raise' && kind !== 'colonial-woman' ? 'cheer' : gesture === 'point' ? 'present' : resting(i + people.length, gesture === 'guard'),
         };
     });
-    return <Crowd members={members} metre={1.36} />;
+    return <Crowd members={members} metre={TOWN_METRE} />;
 }
 
 export function Torch({ at, height = 3, power = 0 }: { at: Vec3; height?: number; power?: number }) {

@@ -41,7 +41,7 @@ const constitutionalRussiaTimeline: Timeline = {
   probability: 20,
   color: '#10B981',
   icon: '📜',
-  image: '/images/chapters/russian-empire/timeline_1.png',
+  image: '/images/chapters/russian-empire/timeline_1.webp',
   keyEvents: [
     {
       id: 'constitution-1825',
@@ -85,7 +85,7 @@ const traditionalistRussiaTimeline: Timeline = {
   probability: 15,
   color: '#B45309',
   icon: '⛪',
-  image: '/images/chapters/russian-empire/timeline_2.png',
+  image: '/images/chapters/russian-empire/timeline_2.webp',
   keyEvents: [
     {
       id: 'isolation',
@@ -129,7 +129,7 @@ const sinoRussianTimeline: Timeline = {
   probability: 10,
   color: '#F59E0B',
   icon: '🐉',
-  image: '/images/chapters/russian-empire/timeline_3.png',
+  image: '/images/chapters/russian-empire/timeline_3.webp',
   keyEvents: [
     {
       id: 'eurasian-pact',
@@ -284,7 +284,7 @@ export const russianEmpireChapter: Chapter = {
     sinoRussianTimeline,
   ],
   interactiveScenarios,
-  mainImage: '/images/chapters/russian-empire/main.png',
+  mainImage: '/images/chapters/russian-empire/main.webp',
   icon: '🐻',
   backgroundColor: 'from-red-700 to-blue-900'
 };

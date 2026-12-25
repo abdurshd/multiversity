@@ -306,6 +306,48 @@
         }
       }
     },
+    "ride-mars": {
+      "place": {
+        "title": "The road to the mass driver",
+        "subtitle": "Mars, 2150"
+      },
+      "prompt": "You carry Earth’s answer to the crew of the mass driver. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "speaker": "Governor Lin Wei",
+          "text": "The storm is taking the radio. They have a rock on the rail, Steward, in case Earth says no."
+        },
+        "1": {
+          "text": "The dust has reached the plain. Follow the lights."
+        },
+        "2": {
+          "text": "Crates on the road. A hauler lost them when the wind rose."
+        },
+        "3": {
+          "text": "The rail. Its coils have begun to glow."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Crew chief",
+          "text": "Free? Say that again. Then get this rock off the rail!"
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The coils go dark. The rock never flies. The first children born on a free Mars will climb on it."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Crew chief",
+          "text": "The deadline passed nine minutes ago. My hand was on the key. I could not turn it."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The coils go dark. Nobody on Earth will ever hear how close it was."
+        }
+      }
+    },
     "blockade": {
       "narration": {
         "0": {
@@ -811,7 +853,8 @@
       "middle": "You are hearing a copy of me. Is the well on our old map still there?",
       "safe": "Someone added my granddaughter’s map. The well is a garden now.",
       "cost": "The map survives. To hear my family’s voices you need permission.",
-      "loss": "This is the last recording. There is nobody left to answer."
+      "loss": "This is the last recording. There is nobody left to answer.",
+      "council-choice": "My voice has travelled longer than any of us lived. It still asks about the well."
     },
     "notes": {
       "unify": "Register · Camps have no seats yet.",
@@ -831,6 +874,14 @@
       "preserve": "A team returns to survey the well on foot.",
       "join": "The first visitor asks for a copy of the old map.",
       "refuse": "The archive stays local. Ayo closes the visitors’ book."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "On Mars, children still climb on a boulder they call the Answer. It was meant for Earth once."
+    },
+    "1": {
+      "text": "The key of the old mass driver hangs in a museum on Mars. The label says that nobody ever turned it. It does not say how long somebody held it."
     }
   }
 }

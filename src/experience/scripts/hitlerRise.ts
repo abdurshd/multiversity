@@ -1,14 +1,20 @@
-/* Rise of Hitler interactive episode: Munich 1923 → the 1924 trial → Berlin 1933 → the Wolf's Lair 1944.
-   The player steps into the shoes of four people who each had a real chance to stop the Nazi
-   movement: a police lieutenant, a judge, the President and Colonel von Stauffenberg.
+/* Rise of Hitler interactive episode: Munich 1923 → the 1924 trial → Berlin 1933 → the Bürgerbräukeller 1939 → the Wolf's Lair 1944.
+   The player steps into the shoes of five people who each had a real chance to stop the Nazi
+   movement: a police lieutenant, a judge, the President, the carpenter Georg Elser and Colonel von Stauffenberg.
    Hitler himself is never shown, and neither are Nazi symbols, by design. */
-import type { BattleConfig, ExperienceScript, NarrationLine } from '../types';
+import type { BattleConfig, ExperienceScript, NarrationLine, WalkZone } from '../types';
 
 const POLICE = { side: 'player' as const, color: '#3f5b4d', accentColor: '#9fc3a8', helmet: 'kepi' as const };
 const PUTSCH = { side: 'enemy' as const, color: '#6d6650', accentColor: '#a39a74', helmet: 'stahlhelm' as const };
 const SA = { side: 'enemy' as const, color: '#7a5a36', accentColor: '#b48a52', helmet: 'kepi' as const };
 const RESERVE = { side: 'player' as const, color: '#666b55', accentColor: '#b8c09a', helmet: 'stahlhelm' as const };
 const SS = { side: 'enemy' as const, color: '#34383b', accentColor: '#7c8488', helmet: 'stahlhelm' as const };
+
+/** What stands in the way in the Bürgerbräukeller: the long tables, the stand and the pillars. 4.5 units are a metre. */
+const KELLER: WalkZone['blocks'] = [
+    ...[-16.2, -1.8, 12.6, 27, 41.4, 55.8].flatMap(z => [-43, -37.6, -32.2, -26.8, -21.4, -16.4, 16.4, 21.4, 26.8, 32.2, 37.6, 43].map((x): [number, number, number] => [x, z, 3])),
+    [-5, -27.6, 3.4], [0, -27.6, 4.4], [5, -27.6, 3.4], [0, -38.7, 3], [-20.2, -38.7, 3], [20.2, -38.7, 3], [40.5, -38.7, 3], [-40.5, -38.7, 3], [5.2, -33.4, 1.4],
+];
 
 /** Odeonsplatz, Munich, 9 November 1923. */
 const odeon: BattleConfig = {
@@ -330,6 +336,7 @@ export const hitlerRiseScript: ExperienceScript = {
             face: '/images/chapters/hitler-rise/faces/joseph-goebbels.webp',
             outfit: 'frock-coat', robe: '#3b3732', accent: '#5a4b3d', breeches: '#2e2b28',
         },
+        elser: { id: 'elser', name: 'Georg Elser', role: 'Carpenter from Königsbronn', face: '', outfit: 'suit', robe: '#4b4a42', accent: '#8c8573', breeches: '#3c3832' },
         stauffenberg: {
             id: 'stauffenberg', name: 'Claus von Stauffenberg', role: 'Colonel, chief of staff of the Replacement Army',
             face: '',
@@ -344,6 +351,14 @@ export const hitlerRiseScript: ExperienceScript = {
             face: '', outfit: 'peaked-cap', hat: '#5d6150', robe: '#5c604b', accent: '#c9b26a', breeches: '#55594a',
         },
     },
+
+    memories: [
+        { when: 'elser-dust', text: 'The women who swept the Bürgerbräukeller in the autumn of 1939 never noticed anything on the floor. They remembered that, later, when they were asked.' },
+        { when: 'elser-torch', text: 'A neighbour in the Rosenheimer Straße had seen a blue light in the hall at night. She took it for the moon.' },
+        { when: 'elser-talked', text: 'A night watchman in Munich once sent a man home to bed. He told his wife about it many years later, and nobody else.' },
+        { when: 'elser-left', text: 'The Bürgerbräukeller was pulled down in 1979. In one of its pillars the workmen found a small door, and behind it a hole.' },
+        { when: 'elser-stopped', text: 'The Bürgerbräukeller was pulled down in 1979. In one of its pillars the workmen found two clocks. Nobody could explain them.' },
+    ],
 
     beats: {
         // ── ACT I: Munich, 9 November 1923. You are Lieutenant von Godin ───
@@ -425,7 +440,7 @@ export const hitlerRiseScript: ExperienceScript = {
                 { id: 'sergeant', position: [6, 0, -26], facing: 0, pose: 'idle' },
             ],
             shots: [
-                { path: [[-10, 12, 8], [-6, 9, 18]], lookPath: [[0, 5, 44], [0, 5, 40]], duration: 9, fov: 48 },
+                { path: [[-10, 8, 0], [-7, 6.8, 7]], lookPath: [[0, 6, 50], [0, 5.4, 46]], duration: 9, fov: 48 },
                 { path: [[8, 7, -10], [5, 6.5, -16]], lookPath: [[1, 6, -26], [1, 6, -26]], duration: 8, fov: 42 },
             ],
             narration: [
@@ -937,7 +952,7 @@ export const hitlerRiseScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'dictatorship',
             environment: 'berlin-1933',
-            next: 'war-years',
+            next: 'elser-intro',
             cast: [{ id: 'goebbels', position: [8, 0, -10], facing: -0.4, pose: 'command' }],
             shots: [
                 { path: [[26, 20, 48], [14, 14, 20]], lookPath: [[0, 18, -58], [0, 14, -56]], duration: 10, fov: 52 },
@@ -948,6 +963,338 @@ export const hitlerRiseScript: ExperienceScript = {
                 say(C, 'The decree becomes law. Within days thousands of communists and social democrats are in prison, and the rights it suspends are never given back.'),
                 say(C, 'On 23 March the Reichstag votes to let Hitler make laws without it. Only the Social Democrats vote no. Their leader, Otto Wels, says: you can take our freedom and our lives, but not our honour.'),
                 say(C, 'Every other party is banned. Jewish Germans are driven out of their jobs and schools. When President Hindenburg dies in 1934, the army swears its oath to Hitler in person.'),
+            ],
+        },
+
+        // ── The Bürgerbräukeller, autumn 1939. You are Georg Elser, a carpenter ─
+        'elser-intro': {
+            kind: 'cinematic',
+            id: 'elser-intro',
+            environment: 'burgerbrau-1939',
+            place: { title: 'Bürgerbräukeller, Munich', subtitle: 'Autumn 1939, after midnight' },
+            next: 'explore-keller',
+            cast: [{ id: 'elser', position: [-5.6, 0, -31], facing: 2.7, pose: 'think' }],
+            shots: [
+                { path: [[6, 21, 52], [2, 17, 34]], lookPath: [[-2, 8, -30], [0, 8, -36]], duration: 10, fov: 52 },
+                { path: [[-22, 9, -6], [-16, 8.6, -12]], lookPath: [[-3, 6.4, -34], [-2, 6.4, -36]], duration: 9, fov: 44 },
+                { path: [[4.6, 8.6, -14], [3.4, 8.4, -17]], lookPath: [[-4, 6.6, -34], [-3.6, 6.8, -34]], duration: 9, fov: 40 },
+            ],
+            narration: [
+                say(C, 'Autumn 1939. Poland has fallen in five weeks, and the great war is only beginning. In a beer hall in Munich, a light goes on after midnight.'),
+                say(C, 'You are Georg Elser, a carpenter from Königsbronn. Nobody sent you, and nobody knows. Every evening you eat your supper here, hide upstairs, and wait until the doors are locked.'),
+                say('Georg Elser', 'On the eighth of November he will stand there, in front of this pillar. If nobody stops him, he will never stop.'),
+            ],
+        },
+
+        'explore-keller': {
+            kind: 'explore',
+            id: 'explore-keller',
+            environment: 'burgerbrau-1939',
+            prompt: 'Look round the hall, and leave nothing behind. Then go back to the pillar.',
+            camera: { position: [0, 16, 52], target: [0, 7, -30] },
+            walk: { player: 'elser', start: [0, 0, 24], facing: Math.PI, bounds: [-46, 40, -36.6, 60], blocks: KELLER },
+            deeds: [
+                {
+                    id: 'torch', at: [6.2, 0, -30.4], verb: 'Hang a blue cloth over the torch', hold: 1.6, flag: 'elser-torch', speaker: 'elser',
+                    reply: 'Blue. From the yard it looks like moonlight.',
+                },
+                {
+                    id: 'dust', at: [-6, 0, -31.4], verb: 'Sweep up the sawdust', hold: 2.4, flag: 'elser-dust', speaker: 'elser',
+                    carry: { thing: 'case', to: [-31, 0, -34.6], verb: 'Put the case by the back door', hold: 1 },
+                    reply: 'Every morning I carry a piece of this pillar through Munich, and nobody asks what is in the case.',
+                },
+            ],
+            hotspots: [
+                {
+                    id: 'keller-tables', position: [27, 6, 13], label: 'The Long Tables', icon: '🪑',
+                    title: 'Who Sits Here',
+                    description: 'Three thousand people come on that evening. Most of them wore the uniform long before it paid. But somebody also has to play the music, and somebody has to carry the beer.',
+                },
+                {
+                    id: 'keller-store', position: [-43, 7, -24], label: 'The Gallery', icon: '📦',
+                    title: 'The Hiding Place',
+                    description: 'Up there is a storeroom full of boxes. You crouch behind them until the last guest has gone. The dog in the yard knows you. You share your supper with him.',
+                },
+                {
+                    id: 'keller-stand', position: [0, 6, -25], label: 'The Speaker\'s Stand', icon: '🎙️',
+                    title: 'Always the Same Evening',
+                    description: 'Every year, on the eighth of November, he talks here about the putsch of 1923. He begins at half past eight and stops at ten. He has never missed it.',
+                },
+                {
+                    id: 'keller-clocks', position: [5, 5, -33], label: 'The Two Clocks', icon: '🕰️', speaker: 'elser',
+                    title: 'In Case One Stops',
+                    description: 'I used to work in a clock factory. There are two of them, in case one stops. They do what you tell them, and then you cannot tell them anything else.',
+                },
+                {
+                    id: 'keller-pillar', position: [0, 6, -36], label: 'The Pillar', icon: '🚪',
+                    title: 'A Door That Is Not There',
+                    description: 'You have built a small door into the oak. When it is shut, the best carpenter in Bavaria would walk past it. Now it stands wide open. And somebody is turning a key in the side door.',
+                    advancesTo: 'elser-round',
+                },
+            ],
+        },
+
+        'elser-round': {
+            kind: 'choice',
+            id: 'elser-round',
+            environment: 'burgerbrau-1939',
+            title: 'The Watchman',
+            prompt: 'A lantern comes into the hall. The little door in the pillar is open, and your knees are white with dust.',
+            cast: [{ id: 'elser', position: [-4.4, 0, -32.4], facing: .9, pose: 'think' }],
+            camera: { position: [-15, 9.4, -9], target: [3, 6.4, -27] },
+            options: [
+                {
+                    id: 'elser-still', historical: true,
+                    label: 'Put Out the Torch',
+                    icon: '🔦',
+                    description: 'Pull the door shut and do not breathe. He has walked past you on thirty nights. Tonight he is slower than usual.',
+                    effects: { chaos: 2 },
+                    flags: ['elser-still'],
+                    next: 'elser-morning',
+                },
+                {
+                    id: 'elser-talk',
+                    label: 'Step Out and Say Something',
+                    icon: '💬',
+                    description: 'You fell asleep over your beer, and now you cannot find your cap. He will look at your hands. Perhaps he will look at your knees.',
+                    effects: { chaos: 4 },
+                    flags: ['elser-talked'],
+                    next: 'elser-seen',
+                },
+                {
+                    id: 'elser-leave',
+                    label: 'Take Your Tools and Go',
+                    icon: '🧰',
+                    description: 'Out through the kitchen, and never come back. Somebody else will do it. There are eighty million Germans.',
+                    effects: { chaos: 3 },
+                    flags: ['elser-left'],
+                    next: 'elser-gone',
+                },
+            ],
+        },
+
+        'elser-morning': {
+            kind: 'cinematic',
+            id: 'elser-morning',
+            environment: 'burgerbrau-1939',
+            next: 'elser-clock',
+            cast: [{ id: 'elser', position: [-4.4, 0, -32.4], facing: 2.6, pose: 'idle' }],
+            shots: [
+                { path: [[-20, 8, -20], [-17, 7.8, -22]], lookPath: [[-3.6, 5.8, -34], [-3.4, 5.8, -34]], duration: 9, fov: 40 },
+                { path: [[6.2, 8.2, -31.4], [5, 8, -31.6]], lookPath: [[-4.4, 6.9, -32.6], [-4.4, 7, -32.6]], duration: 8, fov: 38 },
+            ],
+            narration: [
+                say(C, 'The lantern goes past. The old man tries a door, coughs, and is gone. It takes a quarter of an hour before the carpenter dares to move his feet.'),
+                say('Georg Elser', 'Thirty-five nights. I can hardly kneel any more. Now it is only a question of the clock.'),
+            ],
+        },
+
+        'elser-seen': {
+            kind: 'cinematic',
+            id: 'elser-seen',
+            environment: 'burgerbrau-1939',
+            next: 'elser-clock',
+            cast: [{ id: 'elser', position: [13.6, 0, -4.4], facing: .9, pose: 'idle' }],
+            shots: [
+                { path: [[8, 8.8, 15], [9.6, 8.6, 13]], lookPath: [[18, 7, 1], [18, 7, 1]], duration: 8, fov: 42 },
+                { path: [[18.6, 8.7, 6.4], [17.8, 8.3, 4.8]], lookPath: [[13.6, 5.9, -4.4], [13.6, 5.6, -4.4]], duration: 9, fov: 42 },
+            ],
+            narration: [
+                say('Watchman', 'Your cap? You are holding it, man. Go home. And next time, sleep in a bed.'),
+                say(C, 'He lifts the lantern once more, to the white knees. He has been a workman himself. He says nothing, not that night and not the next morning.'),
+            ],
+        },
+
+        'elser-gone': {
+            kind: 'cinematic',
+            id: 'elser-gone',
+            environment: 'burgerbrau-1939',
+            next: 'war-years',
+            shots: [
+                { path: [[8, 10, 6], [4, 9, -4]], lookPath: [[0, 7, -36], [0, 7, -38]], duration: 11, fov: 46 },
+            ],
+            narration: [
+                say(C, 'In the morning there is a man on the train to Königsbronn, with a heavy case on his knees. On the eighth of November the speaker stands in front of an oak pillar like any other. Nobody else has come.'),
+            ],
+        },
+
+        'elser-clock': {
+            kind: 'choice',
+            id: 'elser-clock',
+            environment: 'burgerbrau-1939',
+            title: 'What Time?',
+            prompt: 'The last night. When the clocks run and the door is shut, nobody can take it back, not even you.',
+            cast: [{ id: 'elser', position: [-1.8, 0, -31.6], facing: .5, pose: 'think' }],
+            camera: { position: [9.6, 9.2, -15.4], target: [-1.6, 6, -33] },
+            options: [
+                {
+                    id: 'elser-late', historical: true,
+                    label: 'Twenty Past Nine',
+                    icon: '🕘',
+                    description: 'In the middle of the speech. That is how it has been every year, and he is a man of habits.',
+                    effects: { chaos: 6 },
+                    flags: ['elser-late'],
+                    next: 'elser-border',
+                },
+                {
+                    id: 'elser-early',
+                    label: 'Nine O\'Clock',
+                    icon: '🕘',
+                    description: 'This year there is a war. Perhaps he will be in a hurry. But before nine the waitresses are still among the tables.',
+                    effects: { chaos: 10 },
+                    flags: ['elser-early'],
+                    next: 'elser-border',
+                },
+                {
+                    id: 'elser-stop',
+                    label: 'Let Them Stand Still',
+                    icon: '✋',
+                    description: 'A girl here always gives you a second potato and does not write it down. On that evening she will be working.',
+                    effects: { freedom: -2 },
+                    flags: ['elser-stopped'],
+                    next: 'elser-empty',
+                },
+            ],
+        },
+
+        'elser-empty': {
+            kind: 'cinematic',
+            id: 'elser-empty',
+            environment: 'burgerbrau-1939',
+            next: 'war-years',
+            cast: [{ id: 'elser', position: [-4.4, 0, -28.4], facing: .2, pose: 'idle' }],
+            shots: [
+                { path: [[3.4, 8.6, -14], [2, 8.4, -16]], lookPath: [[-4.4, 7.2, -28.4], [-4.4, 7.4, -28.4]], duration: 8, fov: 36 },
+                { path: [[2, 9, -10], [0, 8.6, -18]], lookPath: [[0, 7, -36], [0, 7, -38]], duration: 10, fov: 46 },
+            ],
+            narration: [
+                say('Georg Elser', 'I have done the sum every night. There are always people left over on the other side.'),
+                say(C, 'He shuts the little door from outside. On the eighth of November the hall is full, the speech is short, and in the pillar two clocks stand still. The war goes on.'),
+            ],
+        },
+
+        'elser-border': {
+            kind: 'choice',
+            id: 'elser-border',
+            environment: 'konstanz-1939',
+            title: 'Thirty Metres',
+            prompt: 'Konstanz, 8 November, a quarter to nine. Behind the fence is Switzerland. At the open window the customs men are listening to the wireless. It is his voice.',
+            cast: [{ id: 'elser', position: [-4, 0, -11], facing: 2.6, pose: 'think' }],
+            camera: { position: [-14.5, 9, 10.5], target: [7, 6.6, -17] },
+            options: [
+                {
+                    id: 'elser-go', historical: true,
+                    label: 'Go Now',
+                    icon: '🏃',
+                    description: 'They are listening to him, not to you. In one minute you will be in another country.',
+                    effects: { chaos: 2 },
+                    flags: ['elser-caught'],
+                    next: 'elser-caught',
+                },
+                {
+                    id: 'elser-wait',
+                    label: 'Lie Down in the Leaves',
+                    icon: '🍂',
+                    description: 'Wait until the speech is over and they shut the window. It is cold, and every quarter of an hour somebody walks along the fence.',
+                    effects: { chaos: 2 },
+                    flags: ['elser-escaped'],
+                    next: 'elser-over',
+                },
+            ],
+        },
+
+        'elser-caught': {
+            kind: 'cinematic',
+            id: 'elser-caught',
+            environment: 'konstanz-1939',
+            next: 'elser-blast',
+            byFlag: [['elser-early', 'elser-nine']],
+            cast: [{ id: 'elser', position: [0, 0, -15.8], facing: .1, pose: 'idle' }],
+            shots: [
+                { path: [[-10, 8.6, 4], [-7, 8.2, 0]], lookPath: [[0, 6.4, -16], [0, 6.6, -16]], duration: 9, fov: 44 },
+                { path: [[4, 8.2, -3], [3, 8.1, -4.6]], lookPath: [[0, 7.3, -15.8], [0, 7.4, -15.8]], duration: 7, fov: 34 },
+            ],
+            narration: [
+                say(C, 'He has almost reached the wire when somebody calls out. They empty his pockets on a table: a pair of pliers, a few screws, and a picture postcard of a beer hall in Munich.'),
+                say('Georg Elser', 'I was only looking for somebody I know.'),
+            ],
+        },
+
+        'elser-over': {
+            kind: 'cinematic',
+            id: 'elser-over',
+            environment: 'konstanz-1939',
+            next: 'elser-blast',
+            byFlag: [['elser-early', 'elser-nine']],
+            cast: [{ id: 'elser', position: [-7, 0, -36], facing: Math.PI, pose: 'idle' }],
+            shots: [
+                { path: [[-3, 7.4, -8], [-4, 7.8, -13]], lookPath: [[-7, 6, -36], [-7, 6.2, -40]], duration: 10, fov: 44 },
+            ],
+            narration: [
+                say(C, 'The window is shut, and the light goes out. A man climbs over a fence and tears his trousers. On the other side, for the first time in weeks, he walks upright.'),
+            ],
+        },
+
+        'elser-blast': {
+            kind: 'cinematic',
+            id: 'elser-blast',
+            environment: 'burgerbrau-1939',
+            place: { title: 'Bürgerbräukeller, Munich', subtitle: '8 November 1939' },
+            next: 'war-years',
+            byFlag: [['elser-caught', 'elser-cell'], ['elser-escaped', 'elser-newspaper']],
+            shots: [
+                { path: [[20, 19, 38], [14, 16, 26]], lookPath: [[0, 7, -28], [0, 7, -30]], duration: 9, fov: 50 },
+                { path: [[5, 8.8, -8], [2.6, 8.6, -10]], lookPath: [[-6, 6.4, -23], [-6, 6.6, -23]], duration: 9, fov: 38 },
+                { path: [[8, 13, 20], [5, 11, 13]], lookPath: [[0, 7, -34], [0, 7, -34]], duration: 12, fov: 50 },
+            ],
+            narration: [
+                say(C, 'In Munich there is fog. No aeroplane will fly tonight, so he has to take the train. He begins early, he is brief, and at seven minutes past nine he leaves the hall.'),
+                say(C, 'The musicians stay. So do the waitresses. One of them, Maria Henle, is collecting the empty glasses in front of the stand.'),
+                say(C, 'Thirteen minutes later the pillar bursts, and the ceiling comes down. Maria Henle dies, and seven others with her. The man it was meant for is sitting in his train.'),
+            ],
+        },
+
+        'elser-cell': {
+            kind: 'cinematic',
+            id: 'elser-cell',
+            environment: 'konstanz-1939',
+            next: 'war-years',
+            shots: [
+                { path: [[-16, 9, 6], [-20, 10, 9]], lookPath: [[0, 5, -20], [2, 5, -22]], duration: 11, fov: 46 },
+            ],
+            narration: [
+                say(C, 'The police will not believe that one carpenter did this alone. He draws every joint and every hinge for them, until they have to. Then they lock him up, without a trial and without a name.'),
+            ],
+        },
+
+        'elser-newspaper': {
+            kind: 'cinematic',
+            id: 'elser-newspaper',
+            environment: 'konstanz-1939',
+            next: 'war-years',
+            shots: [
+                { path: [[-20, 8, -62], [-14, 9, -56]], lookPath: [[4, 6, -24], [6, 6, -20]], duration: 11, fov: 46 },
+            ],
+            narration: [
+                say(C, 'In a Swiss village a carpenter reads the newspaper standing up. Eight dead. He reads their names twice. The one he is looking for is not among them.'),
+            ],
+        },
+
+        'elser-nine': {
+            kind: 'cinematic',
+            id: 'elser-nine',
+            environment: 'burgerbrau-1939',
+            place: { title: 'Bürgerbräukeller, Munich', subtitle: '8 November 1939' },
+            next: 'ending',
+            shots: [
+                { path: [[20, 19, 38], [14, 16, 26]], lookPath: [[0, 7, -28], [0, 7, -30]], duration: 9, fov: 50 },
+                { path: [[34, 17, -2], [38, 18.6, -8]], lookPath: [[54, 20.6, -13.5], [54, 20.6, -13.5]], duration: 8, fov: 38 },
+                { path: [[8, 13, 20], [5, 11, 13]], lookPath: [[0, 7, -34], [0, 7, -34]], duration: 12, fov: 50 },
+            ],
+            narration: [
+                say(C, 'In Munich there is fog. No aeroplane will fly tonight, so he has to take the train, and he talks faster than in other years.'),
+                say(C, 'He means to stop in a few minutes. Then it is nine o\'clock.'),
+                say(C, 'It takes an hour until the dust has settled. He is dead. So are people who came to play music, and to carry beer. In the street nobody cheers. Everybody is waiting to be told what to think.'),
             ],
         },
 
@@ -1075,7 +1422,9 @@ export const hitlerRiseScript: ExperienceScript = {
             environment: 'wolfsschanze-1944',
             next: 'ending',
             shots: [
-                { path: [[12, 12, 26], [6, 9, 14]], lookPath: [[0, 4, -2], [0, 3, -4]], duration: 12, fov: 50 },
+                { path: [[1.6, 4.4, 13.4], [4.2, 4.2, 12.2]], lookPath: [[4.6, 2.2, 0], [7.8, 2.4, 0]], duration: 9, fov: 40 },
+                { path: [[-8, 8.8, 21], [-6.6, 8, 18.6]], lookPath: [[3.4, 4.4, -2], [4.6, 4, -2]], duration: 11, fov: 52 },
+                { path: [[-3, 5, 13], [-1, 4.4, 9.6]], lookPath: [[7.4, 2.4, -2], [8, 2.2, -3]], duration: 13, fov: 46 },
             ],
             narration: [
                 say(C, 'You set the briefcase under the table and leave to take a call. An officer finds it in his way and pushes it behind the oak support.'),
@@ -1090,7 +1439,8 @@ export const hitlerRiseScript: ExperienceScript = {
             environment: 'wolfsschanze-1944',
             next: 'bendler-battle',
             shots: [
-                { path: [[12, 12, 26], [6, 9, 14]], lookPath: [[0, 4, -2], [0, 3, -4]], duration: 11, fov: 50 },
+                { path: [[-11, 9, 21], [-9.4, 8.2, 18.4]], lookPath: [[1.6, 4.4, -2], [2, 4, -2]], duration: 11, fov: 52 },
+                { path: [[10.5, 5, 13], [8.4, 4.4, 9.4]], lookPath: [[0, 2.2, -3], [-.6, 2, -4]], duration: 12, fov: 46 },
             ],
             narration: [
                 say(C, 'At 12:42 two kilograms of explosive go off a few steps from Hitler, with nothing in between. Adolf Hitler is dead.'),
@@ -1106,7 +1456,8 @@ export const hitlerRiseScript: ExperienceScript = {
             environment: 'berlin-1944',
             next: 'ending',
             shots: [
-                { path: [[-16, 16, 46], [-6, 10, 20]], lookPath: [[0, 12, -40], [0, 10, -42]], duration: 12, fov: 50 },
+                { path: [[-15, 6, 6], [-9, 6.5, -8]], lookPath: [[4, 10, -62], [2, 11, -66]], duration: 12, fov: 54 },
+                { path: [[3, 5, -20], [1.4, 7, -30]], lookPath: [[0, 12, -70], [0, 18, -72]], duration: 11, fov: 52 },
             ],
             narration: [
                 say(C, 'By midnight the army holds the government quarter. Himmler is under arrest, and the radio announces that Germany will ask for an armistice.'),
@@ -1120,7 +1471,7 @@ export const hitlerRiseScript: ExperienceScript = {
             environment: 'berlin-1944',
             next: 'ending',
             shots: [
-                { path: [[16, 14, 40], [8, 9, 16]], lookPath: [[0, 10, -40], [0, 8, -42]], duration: 12, fov: 50 },
+                { path: [[17, 5.4, 2], [11, 5.8, -10]], lookPath: [[-4, 10, -60], [-2, 9, -66]], duration: 12, fov: 54 },
             ],
             narration: [
                 say(C, 'The SS holds Berlin. Heinrich Himmler names himself Hitler\'s successor and blames the army for the killing. Hundreds of officers are shot.'),
@@ -1132,6 +1483,23 @@ export const hitlerRiseScript: ExperienceScript = {
     },
 
     endings: [
+        {
+            id: 'carpenter',
+            title: 'The Carpenter',
+            subtitle: 'Hitler dies in Munich on 8 November 1939',
+            icon: '🕘',
+            color: '#57534E',
+            priority: 12,
+            requiresFlags: ['elser-early'],
+            camera: { position: [8, 13, 20], target: [0, 7, -34], fov: 50 },
+            epilogue: [
+                { text: 'Hermann Göring takes his place. The soldiers swear a new oath, and the newspapers write that it was the British.', hold: 4.2 },
+                { text: 'His generals never wanted to march into France that winter. Now they have a reason to wait. Through Sweden, a first careful question goes to London.', hold: 4.4 },
+                { when: 'elser-caught', text: 'Georg Elser is shot before Christmas. Nobody tells him that he was right about the time.', hold: 4 },
+                { when: 'elser-escaped', text: 'In a Swiss village a man with a Swabian accent builds doors. People say they shut better than any others.', hold: 4 },
+                { text: 'In Poland the shootings go on, because one man was never the whole of it. Nobody in this world will ever know how many people are alive tonight who should have been dead.', hold: 4.8 },
+            ],
+        },
         {
             id: 'republic-endures',
             title: 'The Republic Endures',
@@ -1226,6 +1594,7 @@ export const hitlerRiseScript: ExperienceScript = {
             requiresFlags: ['bendler:won'],
             epilogue: [
                 { text: 'The war in Europe ends about eight months early. In our history, more German soldiers died in those last ten months than in all the years of the war before, and hundreds of thousands of prisoners died in the camps.', hold: 5 },
+                { when: 'elser-caught', text: 'In Dachau a door is unlocked, and a carpenter is told that he can go home. He asks what day it is.', hold: 4 },
                 { text: 'Stauffenberg and his fellow conspirators are honoured in Germany as the men who tried to end the war, as they are in our history, but here they succeeded.', hold: 4.4 },
             ],
         },
@@ -1239,6 +1608,7 @@ export const hitlerRiseScript: ExperienceScript = {
             requiresFlags: ['bendler:defeat'],
             epilogue: [
                 { text: 'Himmler\'s regime fights on until the spring of 1945, when Germany is overrun from east and west, much as it was in our history.', hold: 4.4 },
+                { when: 'elser-caught', text: 'Georg Elser is shot in the camp at Dachau on 9 April 1945, twenty days before the Americans come. For many years hardly anybody in Germany wants to hear his name.', hold: 4.6 },
                 { text: 'The bomb changed who gave the orders, but not the end of the war. A regime is more than one man.', hold: 4 },
             ],
         },
@@ -1252,6 +1622,8 @@ export const hitlerRiseScript: ExperienceScript = {
             epilogue: [
                 { text: 'The war goes on for ten more months. Hitler kills himself in his Berlin bunker on 30 April 1945, and Germany surrenders a week later.', hold: 4.4 },
                 { text: 'The war in Europe has killed more than forty million people. Six million Jews were murdered in the Holocaust. Germany is divided for forty-five years.', hold: 4.6 },
+                { when: 'elser-caught', text: 'Georg Elser is shot in the camp at Dachau on 9 April 1945, twenty days before the Americans come. For many years hardly anybody in Germany wants to hear his name.', hold: 4.6 },
+                { when: 'elser-escaped', text: 'In a Swiss village a carpenter hears on the wireless that it is over. He switches it off and goes on planing his door.', hold: 4 },
                 { text: 'The Weimar Republic was not destroyed by one man. It fell because, at each turning point, the people who could have stopped him chose not to.', hold: 4.4 },
             ],
         },

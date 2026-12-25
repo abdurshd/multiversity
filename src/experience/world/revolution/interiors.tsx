@@ -8,6 +8,7 @@ import { Sea } from '../../look/Sea';
 import { Model } from '../Model';
 import { buildFrigate } from '../ships';
 import { Arch, Batch, Block, People, Standard, Surface, Wall } from './scenery';
+import { buildLiberty, buildLibertyPole, buildScaffold } from './square';
 import { crowd, gold, oak, piece, stone, tricolor, trim } from './sceneData';
 
 type HallStyle = 'assembly' | 'orangery' | 'directory' | 'cathedral';
@@ -266,58 +267,18 @@ export function Port() {
     );
 }
 
-export function Scaffold({ dismantled = false }: { dismantled?: boolean }) {
-    return (
-        <group position={[0, 0, -8.5]}>
-            <Batch pieces={[
-                piece([0, 0.79, 0], [6.8, 1.5, 5.8], '#644537'),
-                ...Array.from({ length: 11 }, (_, i) => piece([-3.15 + i * 0.63, 1.55, 0], [0.61, 0.09, 5.87], i % 2 ? '#9a7150' : '#876248')),
-                ...Array.from({ length: 5 }, (_, i) => piece([0, 0.12 + i * 0.14, 4.45 - i * 0.4], [2.7, 0.24 + i * 0.28, 0.42], '#76543f')),
-                ...[-1, 1].flatMap((s) => [
-                    piece([s * 3.13, 1.67, -2.24], [0.25, 0.38, 0.24], oak),
-                    piece([s * 3.13, 1.67, 2.24], [0.25, 0.38, 0.24], oak),
-                    piece([s * 3.17, 1.87, 0], [0.14, 0.15, 4.8], '#563830'),
-                ]),
-            ]} shadows />
-            <Batch pieces={dismantled ? [
-                ...[-1, 0, 1].map((x) => piece([x * 0.48 + 1.3, 1.76, 0], [0.25, 0.26, 5.1], '#713b32', [0, -0.16, 0])),
-                piece([1.3, 1.97, 0.6], [2.22, 0.22, 0.57], '#836650'),
-            ] : [
-                ...[-0.88, 0.88].flatMap((x) => [
-                    piece([x, 4.43, -0.21], [0.25, 5.72, 0.31], '#653028'),
-                    piece([x * 0.86, 4.5, -0.04], [0.08, 5.85, 0.09], ironClasp),
-                ]),
-                piece([0, 7.35, -0.21], [2.23, 0.48, 0.4], '#6b3b32'),
-                piece([0, 5.8, -0.16], [1.5, 0.73, 0.11], '#a5a4a1', [0, 0, 0.26]),
-                piece([0, 6.76, -0.16], [0.05, 1.03, 0.055], '#a18460'),
-                piece([0, 2.18, -0.21], [1.58, 0.54, 0.35], '#67362b'),
-                piece([0, 1.88, -1.66], [0.8, 0.47, 2.8], '#71523d'),
-            ]} shadows />
-        </group>
-    );
-}
+const standing = () => buildScaffold(false), takenDown = () => buildScaffold(true), pole = () => buildLibertyPole();
 
-const ironClasp = '#3a3434';
+export function Scaffold({ dismantled = false }: { dismantled?: boolean }) {
+    return <Model build={dismantled ? takenDown : standing} position={[0, 0.05, -8.5]} roughness={0.78} metalness={0.04} grain="none" />;
+}
 
 export function SquareArchitecture() {
     return (
         <>
+            <Building build={buildLiberty} at={[-12.4, 0, -13]} turn={0.35} />
+            <Model build={pole} position={[8.6, 0, -13.4]} roughness={0.8} metalness={0} grain="none" />
             {[-21.5, 21.5].map((x) => <Building key={x} build={buildColonnade} at={[x, 0, -33]} />)}
-            <group position={[-10.5, 0, -10]} rotation={[0, 0.22, 0]}>
-                <Batch pieces={[
-                    piece([0, 0.17, 0], [3.7, 0.29, 3.7], '#898077'),
-                    piece([0, 1.06, 0], [2.55, 1.65, 2.48], '#bcae99'),
-                    piece([0, 1.96, 0], [3.02, 0.27, 2.88], '#aa9b85'),
-                    piece([0.73, 3.85, 0.2], [0.08, 3.29, 0.1], '#c2af96', [0, 0, -0.15]),
-                ]} shadows />
-                <Batch shape="oval" pieces={[
-                    piece([0, 3, 0], [1.12, 1.98, 0.86], '#cdbda6', [0, 0, -0.07]),
-                    piece([-0.13, 4.1, 0.04], [0.48, 0.58, 0.48], '#d2c5af'),
-                    piece([-0.11, 4.43, 0.07], [0.52, 0.31, 0.46], '#a25340', [0, 0, -0.18]),
-                    piece([0.37, 3.92, 0.105], [0.23, 1.0, 0.24], '#c9b8a1', [0, 0, -0.9]),
-                    piece([-0.4, 3.44, 0.11], [0.22, 0.91, 0.24], '#c9b8a1', [0, 0, 0.4]),
-                ]} shadows />
-            </group>
         </>
     );
 }

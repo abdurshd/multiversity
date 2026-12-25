@@ -306,6 +306,48 @@
         }
       }
     },
+    "ride-mars": {
+      "place": {
+        "title": "Massa otuvchisiga yoʻl",
+        "subtitle": "Mars, 2150-yil"
+      },
+      "prompt": "Siz Yerning javobini massa otuvchisi jamoasiga olib ketyapsiz. A va D bilan buriling, W tezlatadi, S sekinlatadi. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "speaker": "Gubernator Lin Vey",
+          "text": "Boʻron aloqani uzyapti. Yer yoʻq desa deb, ular relsga tosh qoʻyib oʻtirishibdi, Vasiy."
+        },
+        "1": {
+          "text": "Chang tekislikka yetib keldi. Chiroqlardan adashmang."
+        },
+        "2": {
+          "text": "Yoʻlda yashiklar yotibdi. Shamol kuchayganda yuk mashinasidan tushib qolgan."
+        },
+        "3": {
+          "text": "Mana, rels. Gʻaltaklari qizara boshlabdi."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Jamoa boshligʻi",
+          "text": "Ozodmizmi? Yana bir ayting. Boʻlmasa bu toshni relsdan oling!"
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Gʻaltaklar soʻnadi. Tosh hech qachon uchmaydi. Ozod Marsda tugʻilgan ilk bolalar uning ustiga chiqib oʻynaydi."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Jamoa boshligʻi",
+          "text": "Muhlat toʻqqiz daqiqa oldin tugagan. Qoʻlim kalitda edi. Buray olmadim."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Gʻaltaklar soʻnadi. Fojiaga qanchalik oz qolganini Yerda hech kim bilmay qoladi."
+        }
+      }
+    },
     "blockade": {
       "narration": {
         "0": {
@@ -811,7 +853,8 @@
       "middle": "Siz ovozimning nusxasini eshityapsiz. Eski xaritamizdagi quduq hali bormi?",
       "safe": "Kimdir nevaramning xaritasini qoʻshibdi. Quduq oʻrnida endi bogʻ bor.",
       "cost": "Xarita saqlandi. Oilamning ovozini eshitishga ruxsat kerak.",
-      "loss": "Bu oxirgi yozuv. Javob beradigan odam qolmadi."
+      "loss": "Bu oxirgi yozuv. Javob beradigan odam qolmadi.",
+      "council-choice": "Ovozim har birimizning umrimizdan uzoqroq yoʻl bosdi. U hali ham oʻsha quduqni soʻraydi."
     },
     "notes": {
       "unify": "Roʻyxat · Lagerlarga hali oʻrin berilmadi.",
@@ -831,6 +874,14 @@
       "preserve": "Bir guruh tadqiqotchi quduqni tekshirish uchun piyoda qaytdi.",
       "join": "Birinchi mehmon eski xaritaning nusxasini soʻradi.",
       "refuse": "Arxiv faqat mahalliy aholi uchun ochiq. Ayo mehmonlar daftarini yopdi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Marsda bolalar hali ham “Javob” deb ataladigan xarsang ustiga chiqib oʻynaydi. Bir paytlar u Yerga atalgan edi."
+    },
+    "1": {
+      "text": "Eski massa otuvchisining kaliti Marsdagi muzeyda osigʻliq turibdi. Yozuvida uni hech kim buramagani aytilgan. Kimdir uni qancha ushlab turgani aytilmagan."
     }
   }
 }

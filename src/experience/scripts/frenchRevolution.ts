@@ -22,8 +22,8 @@ function valmy(variant: 'republic' | 'monarchy' | 'abroad'): BattleConfig {
             ? { ...FRENCH, name: 'Armies of the North and Centre', infantry: 110, cavalry: 20, archers: 30, attack: 1.0, defense: 1.0 }
             : { ...FRENCH, name: 'Armies of the North and Centre', color: variant === 'monarchy' ? '#466b94' : '#31569f', infantry: 125, cavalry: 20, archers: 30, attack: 1.0, defense: 1.05 },
         enemy: abroad
-            ? { ...PRUSSIAN, name: 'Prussians and Émigrés', accentColor: '#ece2c5', infantry: 130, cavalry: 35, archers: 20, attack: 1.1, defense: 1.1 }
-            : { ...PRUSSIAN, name: 'Brunswick\'s Prussians', infantry: 120, cavalry: 30, archers: 20, attack: 1.1, defense: 1.05 },
+            ? { ...PRUSSIAN, name: 'Prussians and Émigrés', accentColor: '#ece2c5', infantry: 130, cavalry: 35, archers: 20, attack: 1.11, defense: 1.1 }
+            : { ...PRUSSIAN, name: 'Brunswick\'s Prussians', infantry: 120, cavalry: 30, archers: 20, attack: 1.17, defense: 1.05 },
         onVictory: variant === 'monarchy' ? 'constitution-cinematic' : abroad ? 'terror-intro' : 'kings-trial',
         onDefeat: 'brunswick-paris',
         events: [
@@ -137,6 +137,9 @@ export const frenchRevolutionScript: ExperienceScript = {
         },
     },
 
+    memories: [
+        { when: 'brought-powder', text: 'Among the men and women honoured for the fourteenth of July, one place was left empty: whoever had carried the powder never came to be counted.' },
+    ],
     beats: {
         // ── ACT I: Paris, July 1789 ───────────────────────────────────────
         intro: {
@@ -164,6 +167,18 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-1789',
             prompt: 'Explore Paris: drag to look around and click the glowing markers. The crowd is gathering at the Bastille.',
             camera: { position: [0, 28, 63], target: [0, 6, -11] },
+            deeds: [
+                {
+                    id: 'keg', at: [6.4, 1.04, -3], verb: 'Take the powder',
+                    carry: { thing: 'keg', to: [2, 0.16, -12.7], verb: 'Give it to the gunner' },
+                    flag: 'brought-powder', name: 'Gunner of the French Guards',
+                    reply: 'Powder, at last! The Invalides gave us thirty thousand muskets and hardly a charge to put in them. The rest is behind those walls. Cover your ears!',
+                },
+            ],
+            murmurs: [
+                { id: 'roof', kind: 'sansculotte', at: [-3.4, 0.16, 12.4], facing: 0.4, clip: 'look', tint: '#6b5540', line: 'My brother is up there on the roof with an axe. Do not tell our mother.' },
+                { id: 'loaf', kind: 'colonial-woman-3', at: [5.4, 0.16, 8.6], facing: -1.9, clip: 'wait', tint: '#8a6f6a', line: 'Fourteen and a half sous for a loaf! My husband earns twenty in a whole day.' },
+            ],
             hotspots: [
                 {
                     id: 'bakery',
@@ -218,7 +233,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-1789',
             title: 'Before the Bastille · 14 July 1789',
             prompt: 'The crowd turns to you. What now?',
-            camera: { position: [1.7, 5.5, -4.7], target: [-1.0, 3.25, -20.2] },
+            camera: { position: [1.5, 4.4, -9.4], target: [-0.7, 4.3, -24] },
             options: [
                 {
                     id: 'storm', historical: true,
@@ -339,8 +354,8 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-1789',
             next: 'varennes-intro',
             shots: [
-                { path: [[6, 8, -13], [4, 6, -20]], lookPath: [[0, 5.5, -43]], duration: 6, fov: 54 },
-                { path: [[4, 6, -20], [6, 5.3, -24], [9, 4.8, -26]], lookPath: [[0, 5.5, -43], [11, 3.2, -38]], duration: 6, fov: 50 },
+                { path: [[7, 7, -8], [3.4, 4.2, -17]], lookPath: [[0, 9, -46], [0, 6.4, -46]], duration: 7, fov: 60 },
+                { path: [[-7, 15, -4], [-1, 12, -13], [5, 8.4, -19]], lookPath: [[0, 14.5, -48], [2, 11, -46], [6, 6.4, -42]], duration: 8, fov: 58 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'At half past five the garrison surrenders. The crowd carries the governor\'s head through the streets on a pike. The King writes in his diary for the day: "Nothing."', hold: 3.8 },
@@ -387,7 +402,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'varennes',
             title: 'Varennes · Night of 21 June 1791',
             prompt: 'The carriage is blocked at Varennes. The townspeople have recognised the King. What do you do with him?',
-            camera: { position: [0.4, 4.3, 15.4], target: [0.15, 2.65, 1.5] },
+            camera: { position: [0.4, 3.7, 12.8], target: [0.1, 2.5, 1.5] },
             options: [
                 {
                     id: 'arrest',
@@ -444,8 +459,8 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'valmy',
             next: 'ending',
             shots: [
-                { path: [[7, 7, 17], [4.7, 5.7, 11]], lookPath: [[0, 3.14, -2], [0, 3.21, -1]], duration: 6, fov: 51 },
-                { path: [[4.7, 5.7, 11], [1.7, 4.6, 9]], lookPath: [[0, 3.21, -1]], duration: 6, fov: 49 },
+                { path: [[7, 7, 17], [4.2, 4.4, 8]], lookPath: [[0, 3.4, -4], [0, 2.8, -1.4]], duration: 7, fov: 51 },
+                { path: [[4.2, 4.4, 8], [1.6, 3.4, 5]], lookPath: [[0, 2.8, -1.4], [0, 2.6, -1.4]], duration: 7, fov: 49 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Prussians fall back. In Paris the crowds cheer "Vive le Roi!" for the first time in years, because this King stood with the Constitution against the foreign kings.', hold: 3.8 },
@@ -459,7 +474,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             title: 'The Trial of Citizen Capet · January 1793',
             prompt: 'The Republic has put its former king on trial for treason. The deputies give their verdicts aloud. What will you vote for?',
-            camera: { position: [0, 5.05, 12.3], target: [0, 2.77, -3.1] },
+            camera: { position: [0.7, 3.9, 8.2], target: [0.1, 3.1, -7] },
             options: [
                 {
                     id: 'execute', historical: true,
@@ -488,7 +503,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             next: 'ending',
             shots: [
-                { path: [[6.5, 6.4, 14], [3.5, 5.2, 12]], lookPath: [[0, 4.4, -5], [0, 3.65, -3]], duration: 6, fov: 56 },
+                { path: [[7, 6.2, 14.5], [3.6, 3.9, 9]], lookPath: [[0, 4.6, -6], [-0.6, 3.6, -3]], duration: 7, fov: 56 },
                 { path: [[3.5, 5.2, 12], [2, 6.2, 12.7]], lookPath: [[0, 3.65, -3], [0, 2.8, -8.2]], duration: 6, fov: 49 },
             ],
             narration: [
@@ -504,9 +519,9 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             next: 'terror-choice',
             shots: [
-                { path: [[-2.1, 5.8, 10], [-3.5, 5.5, 9.6]], lookPath: [[-1.9, 3.2, -1.9]], duration: 5, fov: 52 },
-                { path: [[-3.5, 5.5, 9.6], [1, 7, 13.4]], lookPath: [[-1.9, 3.2, -1.9], [0, 4.0, -7.4]], duration: 6, fov: 53 },
-                { path: [[1, 7, 13.4], [-1.4, 5.5, 9]], lookPath: [[0, 4.0, -7.4], [-1.9, 3.3, -1.9]], duration: 6, fov: 50 },
+                { path: [[-4.4, 3.9, 6.4], [-3.7, 3.4, 3.6]], lookPath: [[-0.9, 3.3, -5], [-1.2, 3, -4]], duration: 7, fov: 52 },
+                { path: [[-3.7, 3.4, 3.6], [1.6, 6.6, 12.4]], lookPath: [[-1.2, 3, -4], [0, 3.8, -8]], duration: 7, fov: 54 },
+                { path: [[0.4, 4.4, 6.4], [-2.7, 3.1, 2.7]], lookPath: [[-1.2, 3.2, -5], [-1.8, 2.8, -2.4]], duration: 6, fov: 48 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'France is at war with Austria, Prussia, Britain, Spain and the Netherlands, and with rebels in its own west. The Committee of Public Safety rules by emergency decree.', hold: 3.8 },
@@ -521,7 +536,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             title: 'Place de la Révolution · Spring 1794',
             prompt: 'Danton wants the executions to end. Robespierre calls that betrayal. Whose side do you take?',
-            camera: { position: [0.4, 5.35, 11], target: [0, 3.33, -4.35] },
+            camera: { position: [0.4, 3.9, 7.4], target: [0, 3.4, -5.5] },
             options: [
                 {
                     id: 'purge',
@@ -559,8 +574,8 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             next: 'ending',
             shots: [
-                { path: [[2.4, 5.8, 9.9], [1.9, 5.2, 5.9]], lookPath: [[0, 4.4, -6.8]], duration: 6, fov: 50 },
-                { path: [[1.9, 5.2, 5.9], [3.5, 5.9, 9.2]], lookPath: [[0, 4.4, -6.8], [-0.76, 3.3, -4.8]], duration: 6, fov: 50 },
+                { path: [[3, 4.6, 6.2], [2.2, 4.3, 1.9]], lookPath: [[0, 4.2, -7.4], [0, 4, -7]], duration: 7, fov: 52 },
+                { path: [[2.6, 5.6, 8.6], [0.9, 3.3, 2.4]], lookPath: [[0, 4, -6.8], [-0.7, 2.8, -3.6]], duration: 7, fov: 50 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Danton goes to the scaffold on 5 April 1794. "Show my head to the people," he tells the executioner. "It is worth seeing."', hold: 3.5 },
@@ -574,8 +589,8 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             next: 'ending',
             shots: [
-                { path: [[1.1, 5.3, 9.8], [0, 4.9, 7.25]], lookPath: [[0, 3.5, -4.55]], duration: 6, fov: 53 },
-                { path: [[0, 4.9, 7.25], [4, 6.6, 12]], lookPath: [[0, 3.5, -4.55], [0, 3.0, -7.4]], duration: 6, fov: 50 },
+                { path: [[2, 4.4, 7.4], [0.6, 3.4, 3.2]], lookPath: [[0, 3.1, -4.55], [0, 2.8, -4]], duration: 7, fov: 53 },
+                { path: [[0.6, 3.4, 3.2], [4.4, 6.4, 11.4]], lookPath: [[0, 2.8, -4], [0, 2.9, -7.4]], duration: 7, fov: 52 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Convention, terrified of the Committee, finally finds its courage in Danton\'s booming voice. The Law of Suspects is repealed. The prisons empty.', hold: 3.5 },
@@ -589,8 +604,8 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             next: 'brumaire-choice',
             shots: [
-                { path: [[2.7, 6.4, 13], [2, 5.5, 8]], lookPath: [[0, 3.75, -4.8]], duration: 6, fov: 52 },
-                { path: [[2, 5.5, 8], [0.2, 5.4, 9.4]], lookPath: [[0, 3.75, -4.8], [0, 3.25, -4.8]], duration: 6, fov: 50 },
+                { path: [[3.4, 5.6, 7.6], [1.9, 3.4, 1.9]], lookPath: [[0, 3.6, -7.4], [0, 2.9, -5.8]], duration: 7, fov: 56 },
+                { path: [[-3.4, 6.4, 10.5], [-1.2, 5.6, 8.4]], lookPath: [[1.2, 4.2, -5.4], [2, 4.3, -5]], duration: 7, fov: 54 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Danton dies in April. In July, the deputies who fear they are next shout Robespierre down in the Convention. He is guillotined the following evening, on the same square.', hold: 3.8 },
@@ -605,7 +620,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             title: 'Château de Saint-Cloud · 18 Brumaire, November 1799',
             prompt: 'Bonaparte wants to replace the Directory and make himself First Consul. The deputies resist. His grenadiers are at the doors. Do you back him?',
-            camera: { position: [0.5, 5.0, 11.8], target: [0.12, 2.83, -2.1] },
+            camera: { position: [1.7, 3.5, 7.4], target: [-0.6, 3, -7] },
             options: [
                 {
                     id: 'coup', historical: true,
@@ -640,7 +655,7 @@ export const frenchRevolutionScript: ExperienceScript = {
                 objective:
                     'June 1800. The First Consul has crossed the Alps with his army, but the Austrians strike first, and they outnumber him. Lose here and his regime falls within weeks. Win, and France is his.',
                 player: { ...FRENCH, name: 'Army of the Reserve', infantry: 105, cavalry: 30, archers: 25, attack: 1.05, defense: 1.0 },
-                enemy: { side: 'enemy', name: 'Austrian Army', color: '#e9e6dc', accentColor: '#c4232f', infantry: 135, cavalry: 30, archers: 25, attack: 1.0, defense: 1.05 },
+                enemy: { side: 'enemy', name: 'Austrian Army', color: '#e9e6dc', accentColor: '#c4232f', infantry: 135, cavalry: 30, archers: 25, attack: 1.2, defense: 1.25 },
                 onVictory: 'empire-cinematic',
                 onDefeat: 'marengo-defeat',
                 events: [
@@ -747,8 +762,8 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'marengo',
             next: 'ending',
             shots: [
-                { path: [[4.1, 7.5, 14], [2.5, 5.6, 10.2]], lookPath: [[0, 3, 0.25]], duration: 6, fov: 51 },
-                { path: [[2.5, 5.6, 10.2], [1.0, 5.1, 0.55], [0.7, 5.9, -2.3]], lookPath: [[0, 5.7, -14]], duration: 7, fov: 49 },
+                { path: [[4.6, 6.4, 13], [2, 3.7, 7.2]], lookPath: [[0, 3, 0.25], [0, 2.7, 0.8]], duration: 7, fov: 51 },
+                { path: [[-1.6, 3.6, 8], [0.2, 4.7, -4], [0.5, 4.9, -11.6]], lookPath: [[0, 14, -32], [0, 5.4, -27], [0.2, 3, -21]], duration: 9, fov: 54 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'Marengo is won at dusk. The bulletin sent to Paris never mentions that the battle was lost at three o\'clock.', hold: 3.5 },
@@ -777,8 +792,8 @@ export const frenchRevolutionScript: ExperienceScript = {
             environment: 'paris-terror',
             next: 'ending',
             shots: [
-                { path: [[0.5, 5.5, 11.5], [1.65, 4.0, 9.8]], lookPath: [[0, 3.55, -0.75]], duration: 6, fov: 50 },
-                { path: [[1.65, 4.0, 9.8], [-1.35, 6.0, 10.6]], lookPath: [[0, 3.55, -0.75], [-2, 3.5, -8.2]], duration: 6, fov: 52 },
+                { path: [[3, 4.2, 8], [1.7, 3, 5.4]], lookPath: [[0, 2.8, -2.4], [0, 2.2, -0.4]], duration: 6, fov: 54 },
+                { path: [[-1.3, 3.7, 7], [-0.3, 6, 11]], lookPath: [[0, 2.6, -5], [-0.8, 3.2, -13]], duration: 7, fov: 56 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The coup collapses in the orangery of Saint-Cloud. Bonaparte faints when the deputies jostle him, and his brother cannot persuade the grenadiers to march.', hold: 3.8 },

@@ -41,7 +41,7 @@ const unionPreservedTimeline: Timeline = {
   probability: 20,
   color: '#DC2626',
   icon: '🔨',
-  image: '/images/chapters/ussr-collapse/timeline_1.png',
+  image: '/images/chapters/ussr-collapse/timeline_1.webp',
   keyEvents: [
     {
       id: 'tiananmen-moscow',
@@ -85,7 +85,7 @@ const violentCollapseTimeline: Timeline = {
   probability: 15,
   color: '#B91C1C',
   icon: '🔥',
-  image: '/images/chapters/ussr-collapse/timeline_2.png',
+  image: '/images/chapters/ussr-collapse/timeline_2.webp',
   keyEvents: [
     {
       id: 'civil-war-1991',
@@ -129,7 +129,7 @@ const trueDemocracyTimeline: Timeline = {
   probability: 10,
   color: '#10B981',
   icon: '🗳️',
-  image: '/images/chapters/ussr-collapse/timeline_3.png',
+  image: '/images/chapters/ussr-collapse/timeline_3.webp',
   keyEvents: [
     {
       id: 'grand-bargain',
@@ -266,7 +266,7 @@ export const ussrCollapseChapter: Chapter = {
     trueDemocracyTimeline,
   ],
   interactiveScenarios,
-  mainImage: '/images/chapters/ussr-collapse/main.png',
+  mainImage: '/images/chapters/ussr-collapse/main.webp',
   icon: '🔨',
   backgroundColor: 'from-red-900 to-gray-800'
 };

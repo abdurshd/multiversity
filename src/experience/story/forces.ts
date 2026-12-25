@@ -12,7 +12,7 @@ export function muster(battle:BattleConfig, flags:string[], prepared:boolean) {
         case 'pusan': change=has('separate-gov')?4:0;break;
         case 'chosin': change=has('inchon')?5:has('breakout')?-4:0;break;
         case 'philadelphia-raid': change=has('raided')?-4:0;break;
-        case 'yorktown': change=(has('drilled')?7:0)+(has('alliance')?5:has('alone')?-5:0);break;
+        case 'yorktown': change=(has('drilled')?7:0)+(has('alliance')?5:has('alone')?-5:0)+(has('james-double')?3:0);break;
         case 'marne': change=has('encircled')?-4:has('wheeled')?5:0;break;
         case 'kaiserschlacht': change=has('sent-telegram')?-6:has('no-telegram')?3:0;break;
         case 'mars': change=has('upload')?4:0;break;

@@ -15,10 +15,15 @@ import { WorldScene } from '../experience/world/WorldScene';
 import { BattleView } from '../experience/battle/BattleView';
 import { battleDeployment } from '../experience/battle/deployment';
 import { CameraDirector } from '../experience/director/CameraDirector';
+import { Arrived, CutDirector, CutSheet } from '../experience/director/Cut';
+import { cut } from '../experience/director/cut';
 import { ExperienceOverlay } from '../experience/ui/Overlay';
+import { Batch } from '../experience/look/Batch';
+import { Draw, Warm } from '../experience/look/Warm';
 import { Finish } from '../experience/look/Finish';
 import { pickTier, useTier, type Tier } from '../experience/look/tier';
 import { installSurfaces } from '../experience/look/surfaces';
+import { installAir } from '../experience/look/air';
 import { loadPhotos } from '../experience/look/photo';
 import '../experience/ui/timur.css';
 import { RussianSceneBoundary } from '../experience/russia/RussianSceneBoundary';
@@ -38,8 +43,10 @@ import { Globe2 } from 'lucide-react';
 const CUSTOM_UI_EPISODES = new Set(['russian-empire']);
 
 const RealPlace = lazy(() => import('../experience/earth/RealPlace'));
+const RideScene = lazy(() => import('../experience/ride/RideScene'));
 
 installSurfaces();
+installAir();
 
 class ChronicleSceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
     state = { failed: false };
@@ -53,10 +60,16 @@ function SceneHealth({ limit, onReady, onSlow }: {
     onReady: () => void;
     onSlow: () => void;
 }) {
-    const limits = useRef({ frames: 0, slow: 0 });
+    const limits = useRef({ frames: 0, slow: 0, calm: 0, waited: 0 });
     useFrame((_, delta) => {
         const current = limits.current;
-        if (current.frames === 1) onReady();
+        // the curtain rises when the first people have arrived, or after a few seconds without them
+        if (current.calm < 3) {
+            current.calm = cut.loading || !cut.warm ? 0 : current.calm + 1;
+            current.waited += Math.min(delta, .5);
+            if (current.waited > 4 && cut.warm) current.calm = 3;
+            if (current.calm === 3) onReady();
+        }
         current.frames++;
         if (!limit || current.frames < 90 || document.hidden) return;
         current.slow = delta > limit ? current.slow + 1 : Math.max(0, current.slow - 2);
@@ -77,22 +90,22 @@ function SceneContent({ quality, ready }: { quality: Tier; ready: boolean }) {
     const environment = ended ?? lastEnvRef.current;
     const battle = beat?.kind === 'battle' ? beat.battle : null;
     const forces=useMuster(battle);
-    const tint = battle?.era === 'modern' ? -.1 : -.03;
 
     return (
         <>
-            {visit ? <WitnessStreet/> : <>
+            {visit ? <WitnessStreet/> : beat?.kind === 'ride' ? <RideScene key={beat.id} beat={beat} ready={ready} fine={quality !== 'low'} /> : <>
             <WorldScene environment={environment} fine={quality !== 'low'} />
             <ArrivalWitness/>
             {environment === 'samarkand-dusk' && (
                 <directionalLight position={[49, 26, 68]} color="#b9d8ff" intensity={0.72} />
             )}
-            {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={forces?.config ?? beat.battle} deployment={battleDeployment(beat)} compact={quality === 'low'} />}
+            {beat?.kind === 'battle' && <BattleView key={battleRunKey} config={forces?.config ?? beat.battle} deployment={battleDeployment(beat)} environment={environment} compact={quality === 'low'} />}
             <CameraDirector ready={ready} />
             </>}
-            {/* Game-style grade: contact shadows (AO), bloom only on fire and lights,
-                filmic tone mapping, light saturation lift, edge vignette, SMAA. */}
-            {quality !== 'low' && <Finish ultra={quality === 'ultra'} tint={tint} contrast={battle ? .07 : .05} edge={beat?.kind === 'battle' ? .3 : .38} />}
+            <Batch />
+            <Warm composed={quality !== 'low'} />
+            {/* Contact shadows, bloom only on fire and lights, filmic tone mapping, the film stock of the period, SMAA. */}
+            {quality === 'low' ? <Draw /> : <Finish ultra={quality === 'ultra'} environment={environment} fighting={!!battle} edge={battle ? .3 : .38} />}
         </>
     );
 }
@@ -234,8 +247,10 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
                 if (/swiftshader|llvmpipe|software/i.test(renderer)) lowerQuality();
             }}
         >
+            <CutDirector />
             <Suspense fallback={null}>
                 <SceneContent quality={quality} ready={sceneReady} />
+                <Arrived />
                 <SceneHealth key={quality} limit={quality === 'ultra' ? .034 : quality === 'high' ? .065 : 0} onReady={markReady} onSlow={easeQuality} />
             </Suspense>
         </Canvas>
@@ -250,12 +265,11 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
     return (
         <div data-phase={phase} lang={i18n.resolvedLanguage ?? i18n.language}
             className={`mv-experience fixed inset-0 z-[60] bg-slate-950 ${CUSTOM_UI_EPISODES.has(script.chapterId) ? '' : 'chronicle-experience'} ${script.chapterId === 'timur-legacy' ? 'timur-experience' : script.chapterId === 'russian-empire' ? 'russia-experience' : ''}`}>
-            {(!showCanvas || !sceneReady) && (
-                <div className="mv-cover" aria-hidden="true" style={{
-                    backgroundImage: `linear-gradient(180deg, #111a2333, #111a23e6), url("/images/chapters/${script.chapterId}/main.png")`,
-                }} />
-            )}
+            <div className="mv-cover" data-lifted={showCanvas && sceneReady} aria-hidden="true" style={{
+                backgroundImage: `linear-gradient(180deg, #111a2333, #111a23e6), url("/images/chapters/${script.chapterId}/main.webp")`,
+            }} />
             {world}
+            <CutSheet />
             {recovered && <p className="recovery" role="status">{t('common-nav:atlas.reset')}</p>}
             {showCanvas && !sceneReady && supported && <EpisodeLoading id={script.chapterId} stage={2}/>}
             {loaded && <ExperienceOverlay ready={sceneReady} />}
@@ -308,7 +322,7 @@ export default function Experience3D() {
 
     if (wanted && (previewStage===1 || previewStage===2 || previewStage===3)) {
         return <div className="mv-experience fixed inset-0 z-[60] bg-slate-950">
-            <div className="mv-cover" style={{backgroundImage:'url(/images/chapters/'+wanted+'/main.png)'}}/>
+            <div className="mv-cover" style={{backgroundImage:'url(/images/chapters/'+wanted+'/main.webp)'}}/>
             <EpisodeLoading id={wanted} stage={previewStage===1?0:previewStage===2?1:2}/>
             <Link className="experience-exit absolute left-4 top-4 z-50 min-h-11 rounded-full bg-slate-950/90 p-3 text-white"
                 to={'/chapters/'+wanted}>{t('page.exit')}</Link>
@@ -327,7 +341,7 @@ export default function Experience3D() {
         return <div className="fixed inset-0 z-[60] bg-slate-950">
             <EpisodeLoading id={wanted} stage={1}/>
             <div className="mv-cover" style={{
-                backgroundImage: `linear-gradient(180deg, #111a2366, #111a23e6), url("/images/chapters/${wanted}/main.png")`,
+                backgroundImage: `linear-gradient(180deg, #111a2366, #111a23e6), url("/images/chapters/${wanted}/main.webp")`,
             }} />
         </div>;
     }

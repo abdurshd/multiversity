@@ -1,189 +1,154 @@
-import { useMemo, useRef } from 'react';
+/* Ford's Theatre on the evening of 14 April 1865, with the house full. */
+import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
+import { BufferGeometry, DoubleSide, MathUtils, MeshBasicMaterial, type PointLight, type Texture } from 'three';
+import type { ClipName } from '../../people/clips';
+import { Crowd, type Member } from '../../people/Crowd';
 import { useExperience } from '../../store';
+import { Building } from '../Building';
+import { Chairs, type Place } from '../Furniture';
+import { Model } from '../Model';
 import { mulberry32 } from '../parts';
-import { Blocks, type Block } from './details';
+import { PeriodFigure } from './figures';
+import { buildBoxCurtain, buildFootflames, buildGasolier, buildGlobes, buildHouse, buildScene, buildShades, buildStateBox, flagSwag, HOUSE, HOUSE_METRE, rim, TIERS } from './playhouse';
+import { LincolnEndingCamera } from './staging';
 import { civilTexture } from './textures';
 import { useLincolnScene } from './useLincolnScene';
-import { PeriodFigure } from './figures';
-import { LincolnEndingCamera } from './staging';
 
-const GOLD = '#af8956';
-const WOOD = '#553729';
-const RED = '#6d2b37';
+const M = HOUSE_METRE;
+const wood = { roughness: .55, metalness: .1, grain: 'none' } as const, cotton = { roughness: .9, metalness: 0, grain: 'none', both: true } as const;
 
-function Curtain({ width, height, position, gathered = false }: {
-    width: number; height: number; position: [number, number, number]; gathered?: boolean;
-}) {
-    const geometry = useMemo(() => {
-        const geo = new THREE.PlaneGeometry(width, height, Math.ceil(width * 6), 12);
-        const vertices = geo.attributes.position;
-        for (let i = 0; i < vertices.count; i++) {
-            const x = vertices.getX(i);
-            const y = vertices.getY(i);
-            const ratio = (y / height + 0.5);
-            const wave = Math.cos((x / width + 0.5) * Math.PI * 14);
-            vertices.setXYZ(i, x * (gathered ? 0.66 + (ratio - 0.3) ** 2 * 0.7 : 1), y, wave * (0.12 + ratio * 0.16));
-        }
-        geo.computeVertexNormals();
-        return geo;
-    }, [width, height, gathered]);
-    return <mesh geometry={geometry} position={position} castShadow>
-        <meshStandardMaterial color={RED} roughness={1} side={THREE.DoubleSide} />
-    </mesh>;
+/** A heavy curtain with gathers, hung on the stage opening. */
+function curtain(wide: number, high: number, narrow: number, tone: string) {
+    return () => {
+        const g = buildBoxCurtain(1, wide, high, tone).rotateY(Math.PI / 2), p = g.attributes.position;
+        for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * narrow);
+        g.computeVertexNormals();
+        return g;
+    };
+}
+const leftDrape = curtain(1.9, 6.6, 1, '#7c2329'), rightDrape = curtain(1.9, 6.6, -1, '#7c2329');
+const satin = '#d0a23e', lace = '#efe7d6';
+const satinA = () => buildBoxCurtain(1, .78, 2.5, satin), satinB = () => buildBoxCurtain(-1, .78, 2.5, satin);
+const laceA = () => buildBoxCurtain(1, .5, 2.5, lace), laceB = () => buildBoxCurtain(-1, .5, 2.5, lace);
+
+/** Something that shines by itself and flickers a little, as gas does. */
+function Gaslight({ build, power = 1.5 }: { build: () => BufferGeometry; power?: number }) {
+    const paint = useRef<MeshBasicMaterial>(null), shape = useMemo(build, [build]);
+    useEffect(() => () => shape.dispose(), [shape]);
+    useFrame(({ clock }) => { paint.current?.color.setScalar(power * (1 + Math.sin(clock.elapsedTime * 9) * .05 + Math.sin(clock.elapsedTime * 5.3) * .04)); });
+    return <mesh geometry={shape}><meshBasicMaterial ref={paint} vertexColors toneMapped={false} /></mesh>;
 }
 
-export function PeriodTheatre({ drape }: { drape: THREE.Texture }) {
+/** The colours looped along the front of the box. */
+function Flagging({ map, z, wide }: { map: Texture; z: number; wide: number }) {
+    const shape = useMemo(() => flagSwag(wide, .78, .26), [wide]);
+    useEffect(() => () => shape.dispose(), [shape]);
+    return <mesh geometry={shape} position={[-1.85, .86, z]} castShadow><meshStandardMaterial map={map} side={DoubleSide} roughness={.9} userData-grain="none" /></mesh>;
+}
+
+const ROWS = 9;
+/** Curved rows of cane chairs in the stalls with an aisle between them. */
+const STALLS: Place[] = Array.from({ length: ROWS }, (_, r) => Array.from({ length: 20 }, (_, i) => {
+    const a = (i - 9.5) * .074 + Math.sign(i - 9.5) * .055, reach = 8.4 + r * .98;
+    return { at: [Math.sin(a) * reach, 0, -10.2 + Math.cos(a) * reach] as [number, number, number], turn: a + Math.PI };
+})).flat().filter(({ at }) => Math.abs(at[0]) < 8.3 && !(at[2] < .2 && at[0] > 4.2));
+
+const LADIES = ['victorian-woman-2', 'victorian-woman', 'victorian-woman-3'], DRESS = ['#6d4d5c', '#4f6a78', '#7a6a4a', '#8a5b4f', '#5c6b56', '#a58c74', '#4c4a68'], COATS = ['#33323a', '#4a3f38', '#3b4450', '#51463f'];
+
+function audience(laughing: boolean, seed: number): Member[] {
+    const random = mulberry32(seed), out: Member[] = [];
+    const sit = (at: [number, number, number], facing: number) => {
+        const lady = random() < .42, soldier = !lady && random() < .14;
+        const clip: ClipName = laughing && random() < .3 ? 'clap' : 'sit';
+        out.push({
+            kind: lady ? LADIES[Math.floor(random() * 3)] : soldier ? 'civilwar' : random() < .75 ? 'victorian-gent' : 'victorian-man-2',
+            position: at, facing: facing + (random() - .5) * .3, clip: soldier ? 'sit' : clip, phase: random() * 9, size: lady ? .94 : 1,
+            tint: lady ? DRESS[Math.floor(random() * 7)] : soldier ? '#3d5070' : COATS[Math.floor(random() * 4)],
+        });
+    };
+    for (const { at, turn = 0 } of STALLS) if (random() < .74) sit(at, turn);
+    for (const y of TIERS) for (let i = 0; i < 26; i++) if (random() < .85) { const p = rim(.03 + i / 25 * .94, .72); sit([p.x, y, p.z], Math.atan2(-p.x * .7, -9 - p.z)); }
+    return out;
+}
+
+export function PeriodTheatre({ drape }: { drape: Texture }) {
     const id = useLincolnScene();
     const narration = useExperience(s => s.narrationIndex);
-    const light = useRef<THREE.PointLight>(null);
+    const light = useRef<PointLight>(null);
     const booth = id === 'booth' || id === 'union-restored' || id === 'union-delayed';
     const escort = id === 'grant-comes' || id === 'lincoln-survives-grant';
     const ending = id === 'union-restored' || id === 'union-delayed' || id === 'lincoln-survives-grant';
+    const meeting = id === 'fords-intro' || id === 'fords-choice';
     useFrame(({ clock }, delta) => {
         if (light.current) {
-            const base = booth && (narration > 0 || ending) ? 6 : 35;
-            light.current.intensity = THREE.MathUtils.lerp(light.current.intensity, base + Math.sin(clock.elapsedTime * 5) * 1.65, 1 - Math.exp(-delta * 3.5));
+            const base = booth && (narration > 0 || ending) ? 9 : 40;
+            light.current.intensity = MathUtils.lerp(light.current.intensity, base + Math.sin(clock.elapsedTime * 5) * 1.65, 1 - Math.exp(-delta * 3.5));
         }
     });
-    const seats = useMemo(() => {
-        const rand = mulberry32(1865);
-        const blocks: Block[] = [];
-        for (let row = 0; row < 7; row++) {
-            for (let column = -7; column <= 7; column++) {
-                if (!column) continue;
-                const x = column * 1.55;
-                const z = 6 + row * 2.0;
-                blocks.push(
-                    { position: [x, 0.53, z], size: [1.21, 0.26, 1.06], color: '#783944' },
-                    { position: [x, 1.04, z + 0.57], size: [1.2, 1.07, 0.19], color: row % 2 ? '#6f343d' : '#62333e', pitch: 0.13 },
-                    { position: [x - 0.55, 0.4, z], size: [0.11, 0.77, 1.03], color: WOOD },
-                );
-                if (rand() < 0.62) blocks.push(
-                    { position: [x, 1.2, z - 0.05], size: [0.73, 1, 0.47], color: ['#393b46', '#695652', '#384341'][Math.floor(rand() * 3)] },
-                    { position: [x, 1.89, z - 0.11], size: [0.42, 0.57, 0.38], color: rand() < 0.5 ? '#a37d63' : '#b59378' },
-                    { position: [x, 2.17, z - 0.11], size: [0.48, 0.21, 0.41], color: '#3e3334' },
-                );
-            }
-        }
-        return blocks;
-    }, []);
-    const trim = useMemo<Block[]>(() => [
-        {position: [0, 0.98, -21], size: [26, 1.9, 14], color: WOOD},
-        {position: [0, 1.95, -21], size: [26, 0.20, 14], color: '#866043'},
-        {position: [0, 1.68, -13.98], size: [26, 0.24, 0.28], color: GOLD},
-        {position: [0, 13, -14.02], size: [25, 0.42, 0.70], color: GOLD},
-        {position: [0, 13.51, -14.02], size: [25, 0.26, 0.83], color: '#d7ad70'},
-        {position: [0, 7, 19.2], size: [35.8, 0.42, 7.1], color: WOOD},
-        {position: [0, 7.19, 15.72], size: [35.8, 0.28, 0.44], color: GOLD},
-        {position: [0, 8.35, 15.72], size: [35.8, 0.20, 0.30], color: GOLD},
-        ...Array.from({ length: 31 }, (_, i): Block => ({
-            position: [-17 + i * 1.13, 7.78, 15.72], size: [0.18, 0.99, 0.18], color: i % 2 ? GOLD : '#8c6448',
-        })),
-        ...[-1, 1].flatMap((side): Block[] => [
-            {position: [side * 18, 7.3, -2], size: [0.41, 14.6, 60], color: '#642f39'},
-            {position: [side * 17.74, 2, -2], size: [0.27, 3.98, 60], color: '#4e3432'},
-            {position: [side * 17.59, 4.11, -2], size: [0.26, 0.20, 60], color: GOLD},
-            {position: [side * 17.59, 12.9, -2], size: [0.26, 0.27, 60], color: GOLD},
-            {position: [side * 12.2, 7.5, -14.2], size: [1.25, 11, 0.9], color: '#ba9461'},
-            ...Array.from({ length: 8 }, (_, i): Block => ({
-                position: [side * 17.4, 6.62, -24 + i * 6.5], size: [0.36, 12.03, 0.31], color: '#997347',
-            })),
-        ]),
+    const house = useMemo(() => audience(id === 'booth' && narration === 0, 1865), [id, narration]);
+    const cast = useMemo<Member[]>(() => [
+        // the play: a laugh is coming
+        { kind: 'victorian-gent', position: [-1.9, .99, -9.2], facing: .7, clip: 'present', phase: 1, tint: '#7a6142' },
+        { kind: 'victorian-woman-2', position: [.5, .99, -9.6], facing: -.5, clip: 'argue', phase: 3, tint: '#8a4f62' },
+        { kind: 'victorian-woman', position: [2.4, .99, -9], facing: -.9, clip: 'talk', phase: 5, tint: '#5d7488' },
+        // the band below the stage
+        ...[-3, -2, -1, 0, 1, 2, 3].map((x, i): Member => ({ kind: 'victorian-gent', position: [x, 0, -4 + (i % 2) * .4], facing: Math.PI, clip: 'sit', phase: i * 1.4, tint: '#26262c' })),
     ], []);
     return <group>
-        <mesh position={[0, 0.078, -3]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-            <planeGeometry args={[36, 66]} />
-            <meshStandardMaterial color="#685143" map={civilTexture('timber')} roughness={0.93} />
-        </mesh>
-        <Blocks pieces={[
-            {position: [0, 7.3, -30.45], size: [36, 14.6, 0.35], color: '#362932'},
-            {position: [0, 7.3, 27], size: [36, 14.6, 0.35], color: '#3e2930'},
-            {position: [0, 14.75, -2], size: [36, 0.23, 60], color: '#49313b'},
-            {position: [0, 0.093, 6.6], size: [2.7, 0.03, 38], color: '#773344'},
-        ]}/>
-        <Blocks pieces={trim} />
-        <Blocks pieces={seats} shadows={false} />
-        <mesh position={[0, 7.3, -29.1]}>
-            <planeGeometry args={[24, 11.4]} />
-            <meshStandardMaterial map={civilTexture('scenery')} roughness={1} />
-        </mesh>
-        <Curtain width={23} height={1.8} position={[0, 12.01, -13.8]} />
-        {[-1, 1].map(side => <Curtain key={side} width={5.9} height={10.8} gathered position={[side * 10.8, 7.3, -13.68]} />)}
-        <Blocks pieces={Array.from({ length: 17 }, (_, i): Block => ({
-            position: [-11.2 + i * 1.4, 2.19, -13.66], size: [0.55, 0.29, 0.43], color: '#44302a',
-        }))}/>
-        {Array.from({ length: 17 }, (_, i) => <mesh key={i} position={[-11.2 + i * 1.4, 2.39, -13.70]}>
-            <sphereGeometry args={[0.11 + i % 3 * 0.018, 8, 6]} />
-            <meshStandardMaterial color="#f5ce91" emissive="#ec9c46" emissiveIntensity={0.9 + i % 4 * 0.14} />
-        </mesh>)}
-        <group position={[13.6, 4.55, -7.65]}>
-            <Blocks pieces={[
-                {position: [0, -0.21, 0], size: [7.3, 0.48, 8.4], color: WOOD},
-                {position: [0, 0.05, 0], size: [7.1, 0.12, 8.1], color: RED},
-                {position: [0, 5.95, 0], size: [7.8, 0.37, 8.55], color: '#49323a'},
-                {position: [-3.75, 6.03, 0], size: [0.22, 0.32, 8.55], color: GOLD},
-                {position: [-3.61, 0.24, 0], size: [0.23, 0.5, 8.4], color: '#946747'},
-                {position: [-3.62, 1.18, 0], size: [0.28, 0.17, 8.46], color: GOLD},
-                {position: [-3.65, 0.53, 3.96], size: [0.27, 1.3, 0.29], color: '#bd945e'},
-                {position: [-3.65, 3.06, -4.06], size: [0.33, 6.1, 0.33], color: '#bd945e'},
-                {position: [-3.75, -0.84, 0], size: [0.19, 1.43, 1.44], color: '#a57a49'},
-                {position: [0.12, 0.82, -0.35], size: [1.48, 0.33, 1.20], color: RED},
-                {position: [0.55, 1.83, -0.35], size: [0.36, 2.08, 1.27], color: '#75414a'},
-                ...Array.from({ length: 11 }, (_, i): Block => ({
-                    position: [-3.61, 0.71, -3.72 + i * 0.744], size: [0.16, 0.8, 0.14], color: GOLD,
-                })),
-            ]}/>
-            {[-2.12, 2.0].map(z => <mesh key={z} position={[-3.80, 0.57, z]} rotation={[0, -Math.PI / 2, 0]}>
-                <planeGeometry args={[3.62, 1.35, 18, 8]} />
-                <meshStandardMaterial color="#ccb09d" map={drape} bumpMap={civilTexture('water')} bumpScale={0.075} roughness={0.96} side={THREE.DoubleSide} />
-            </mesh>)}
-            <mesh position={[-3.86, -0.84, 0]} rotation={[0, -Math.PI / 2, 0]}>
-                <planeGeometry args={[1.16, 1.18]} />
-                <meshStandardMaterial map={civilTexture('portrait')} roughness={0.91} />
+        <group scale={M}>
+            <mesh rotation-x={-Math.PI / 2} position={[0, .012, (HOUSE.front + HOUSE.back) / 2]} receiveShadow>
+                <planeGeometry args={[18, HOUSE.back - HOUSE.front]} /><meshStandardMaterial color="#6b4c38" roughness={.6} />
             </mesh>
-            <group position={[-2.1, 0, -3.96]} rotation={[0, -0.4, 0]}>
-                <Curtain position={[0, 3.45, 0]} width={2.3} height={5.02} gathered />
+            <mesh rotation-x={-Math.PI / 2} position={[0, .03, 4.2]} receiveShadow><planeGeometry args={[1.05, 18]} /><meshStandardMaterial color="#7a2c31" roughness={.98} userData-grain="none" /></mesh>
+            <Building build={buildHouse} clean />
+            <Model build={buildGasolier} roughness={.35} metalness={.65} grain="none" />
+            <Gaslight build={buildGlobes} power={1.35} />
+            <Model build={buildShades} roughness={.4} metalness={.6} both grain="none" />
+            <Gaslight build={buildFootflames} power={2} />
+            <Model build={buildScene} position={[0, 1, HOUSE.front - 1]} {...wood} both />
+            {/* the wings, and darkness above the scene */}
+            <mesh position={[0, 4.6, HOUSE.front - 8.4]}><planeGeometry args={[18, 9.4]} /><meshStandardMaterial color="#1d181b" roughness={1} /></mesh>
+            <mesh position={[0, 6.6, HOUSE.front - 4.6]} rotation-x={Math.PI / 2}><planeGeometry args={[18, 8.2]} /><meshStandardMaterial color="#1d181b" roughness={1} side={DoubleSide} /></mesh>
+            <Model build={leftDrape} position={[-3.76, .95, HOUSE.front - .16]} {...cotton} />
+            <Model build={rightDrape} position={[3.76, .95, HOUSE.front - .16]} {...cotton} />
+            <Chairs style="georgian" cloth="#8c3a38" frame="#54331f" scale={1} places={STALLS} />
+            <Crowd members={house} detail={14} />
+            <Crowd members={cast} />
+        </group>
+        <group position={[13.6, 4.55, -7.65]}>
+            <group scale={M}>
+                <Model build={buildStateBox} {...wood} both />
+                {[-1, 1].map(s => <group key={s}>
+                    <Model build={satinA} position={[-1.68, .12, s * 1.01 + .98]} {...cotton} /><Model build={satinB} position={[-1.68, .12, s * 1.01 - .98]} {...cotton} />
+                    <Model build={laceA} position={[-1.6, .12, s * 1.01 + .98]} {...cotton} /><Model build={laceB} position={[-1.6, .12, s * 1.01 - .98]} {...cotton} />
+                    <Flagging map={drape} z={s * 1.04} wide={2} />
+                </group>)}
+                <mesh position={[-1.95, .3, 0]} rotation-y={-Math.PI / 2} scale={[.82, 1.04, 1]}><circleGeometry args={[.31, 32]} /><meshStandardMaterial map={civilTexture('portrait')} roughness={.8} userData-grain="none" /></mesh>
             </group>
-            <pointLight ref={light} position={[-2.4, 4.4, 0.8]} color="#ffca93" intensity={45} distance={11} decay={1.6} />
+            <pointLight ref={light} position={[-1.6, 5, 0.8]} color="#ffca93" intensity={45} distance={11} decay={1.6} />
             {(booth || escort) && <>
-                <PeriodFigure person="lincoln" position={[-1.64, 0, 0.26]} scale={0.67}
-                    facing={-1.2} gesture={booth && narration > 0 ? 'rest' : 'listen'} />
-                {booth && (narration === 1 || ending) && <PeriodFigure person="visitor" position={[0.47, 0, -2.44]} scale={0.63} facing={-0.4} />}
+                <PeriodFigure person="lincoln-indoors" position={[-1.64, 0, 0.26]} scale={0.67} facing={-1.2} gesture={booth && narration > 0 ? 'rest' : 'listen'} />
+                {booth && (narration === 1 || ending) && <PeriodFigure person="visitor" position={[0.47, 0, -2.44]} scale={0.67} facing={-0.4} />}
             </>}
             {escort && <>
-                <PeriodFigure person="escort" position={[-1.8, 0, 3.22]} scale={0.65} facing={-0.66} />
-                <PeriodFigure person="escort" position={[0.35, 0, 3.29]} scale={0.64} facing={-0.79} />
-                <PeriodFigure person="escort" position={[1.85, 0, 2.92]} scale={0.64} facing={-0.91} />
-                <PeriodFigure person="escort" position={[2.75, 0, 1.4]} scale={0.63} facing={-0.7} />
-                <PeriodFigure person="grant" position={[0.35, 0, -1.2]} scale={0.68} facing={-0.38} gesture={narration > 0 ? 'speak' : 'listen'} />
+                <PeriodFigure person="escort" position={[-1.8, 0, 3.22]} scale={0.66} facing={-0.66} />
+                <PeriodFigure person="escort" position={[0.35, 0, 3.29]} scale={0.66} facing={-0.79} />
+                <PeriodFigure person="escort" position={[1.85, 0, 2.92]} scale={0.66} facing={-0.91} />
+                <PeriodFigure person="escort" position={[2.75, 0, 1.4]} scale={0.66} facing={-0.7} />
+                <PeriodFigure person="grant" position={[0.35, 0, -1.2]} scale={0.67} facing={-0.38} gesture={narration > 0 ? 'speak' : 'listen'} />
             </>}
         </group>
-        <group position={[0, 12.4, -0.6]}>
-            <mesh position={[0, 0.85, 0]}>
-                <cylinderGeometry args={[0.06, 0.06, 2.3, 8]} />
-                <meshStandardMaterial color={GOLD} metalness={0.45} roughness={0.67} />
-            </mesh>
-            <mesh rotation={[Math.PI / 2, 0, 0]}>
-                <torusGeometry args={[2.05, 0.087, 7, 32]} />
-                <meshStandardMaterial color={GOLD} metalness={0.45} roughness={0.55} />
-            </mesh>
-            {Array.from({ length: 9 }, (_, i) => {
-                const theta = (i / 9) * Math.PI * 2;
-                return <mesh key={i} position={[2.05 * Math.sin(theta), 0.16, 2.05 * Math.cos(theta)]} scale={[1, 1.52, 1]}>
-                    <sphereGeometry args={[0.13, 8, 6]} />
-                    <meshStandardMaterial color="#ffd599" emissive="#d38944" emissiveIntensity={1.2} />
-                </mesh>;
-            })}
-        </group>
-        {(id === 'fords-intro' || id === 'fords-choice') && <>
-            <PeriodFigure person="lincoln" position={[4.15, 0, -5.3]} facing={0.38} scale={0.82} />
-            <PeriodFigure person="grant" position={[7.11, 0, -6.28]} facing={-0.7} scale={0.80} gesture="speak" />
+        {meeting && <>
+            <PeriodFigure person="lincoln-indoors" position={[4.3, 0, -3.1]} facing={0.38} scale={0.7} />
+            <PeriodFigure person="grant" position={[6.6, 0, -3.6]} facing={-0.7} scale={0.68} gesture="speak" />
         </>}
-        <pointLight position={[0, 6, -18]} color="#ffd5a5" intensity={103} distance={38} decay={1.65} />
-        <pointLight position={[1, 8.8, 0.1]} color="#ffbc80" intensity={62} distance={27} decay={1.65} />
-        <pointLight position={[-8, 4.3, 9]} color="#9fa6c4" intensity={26} distance={28} decay={1.45} />
+        {/* the glow of the footlights on the players, the gasolier over the house, and the lamps of the galleries */}
+        <pointLight position={[0, 1.6 * M, -7.2 * M]} color="#ffc884" intensity={95} distance={26} decay={1.6} />
+        <pointLight position={[0, 5.4 * M, -9.4 * M]} color="#ffdcae" intensity={85} distance={24} decay={1.6} />
+        <pointLight position={[0, 7.6 * M, 1.6 * M]} color="#ffcf92" intensity={230} distance={44} decay={1.55} />
+        <pointLight position={[2.2 * M, 2.9 * M, 1.4 * M]} color="#ffd9ac" intensity={36} distance={16} decay={1.7} />
+        <pointLight position={[-4.4 * M, 3.8 * M, 4 * M]} color="#ffb97a" intensity={44} distance={24} decay={1.6} />
         {ending && <LincolnEndingCamera
             position={escort ? [2, 7.1, 4.9] : [0, 6.7, 9.4]}
             target={escort ? [12.1, 6.95, -5.75] : [10.4, 6.7, -8.3]} />}

@@ -4,69 +4,13 @@ import * as THREE from 'three';
 import { geometryBuilder, palette as p, seeded, type Builder } from './geometry';
 import { ContactPatches } from './grounding';
 import { Scenery } from './materials';
-import { monument, streetProps } from './props';
+import { Building } from '../Building';
+import { canvasTexture } from '../textures';
+import { buildAdmiralty, buildSenate, buildSite } from './civic';
+import { battalions, GENERAL, HOLLOW, hollowSquare, METRE, SITE } from './drill';
+import { Horseman } from './horseman';
+import { streetProps } from './props';
 import { Surface } from './surfaces';
-
-function cityWindow(b: Builder, x: number, y: number, z: number, height: number, lit: boolean, ornate: boolean) {
-    const { box, profile } = b;
-    box(p.shadow, [1.45,height,.12], [x,y,z]);
-    box(lit ? '#bb8758' : p.glass, [1.13,height - .29,.09], [x,y,z + .07], undefined, lit ? 'lit' : 'polished');
-    for (const side of [-1,1]) box(p.trim, [.13,height,.19], [x + side * .7,y,z + .065]);
-    for (const row of [-.47,0,.46]) box(p.trim, [1.31,.095,.15], [x,y + height * row,z + .14]);
-    box(p.trim, [.071,height * .87,.085], [x,y,z + .13]);
-    box(p.granite, [1.59,.13,.35], [x,y - height / 2,z + .17]);
-    box('#b6a68a', [1.58,.13,.27], [x,y + height / 2,z + .15]);
-    if (ornate) profile(p.trim, [[-.88,0],[0,.39],[.88,0]], .13, [x,y + height / 2 + .055,z + .1]);
-}
-
-function civicWing(b: Builder, center: number, width: number, depth: number, height: number, swatch: string, dusk: boolean) {
-    const { box, column, profile } = b;
-    const back = -32, front = back + depth / 2;
-    box(swatch, [width,height,depth], [center,height / 2,back]);
-    for (const [y, trimHeight, lip, color] of [[.45,.9,.56,p.granite],[2.9,.12,.11,p.shadow],[4.95,.33,.25,p.trim],[9.05,.23,.24,p.trim],[height - .81,.27,.48,p.trim],[height - .36,.4,.71,p.trim]] as const) {
-        box(color, [width + lip,trimHeight,depth + lip], [center,y,back]);
-    }
-    for (let course = 0; course < 8; course++) {
-        box('#8f775d', [width,.032,.03], [center,.97 + course * .46,front + .018]);
-    }
-    profile(p.slate, [[-width / 2 - .47,0],[-width * .46,1.72],[width * .46,1.72],[width / 2 + .47,0]], depth + .86,
-        [center,height,back - depth / 2 - .43]);
-    box(p.snow, [width * .92,.093,depth * .87], [center,height + 1.76,back - .34]);
-    for (let k = 0; k < 6; k++) {
-        const x = center + width * (.15 * k - .38);
-        box(k % 2 ? '#c8d4de' : p.powder, [width * .12,.1,.42 + k % 3 * .23], [x,height + .165,front + .25]);
-    }
-    for (let bay = 0; bay < 11; bay++) {
-        const x = center + (bay - 5) * width / 12;
-        if (Math.abs(bay - 5) <= 1) continue;
-        cityWindow(b,x,2.8,front+.068,1.85,dusk && bay % 3 === 0,false);
-        cityWindow(b,x,6.94,front+.068,2.8,dusk && bay % 4 === 1,true);
-        cityWindow(b,x,height - 2.25,front+.068,1.94,dusk && bay % 4 === 2,false);
-        if (bay % 2 === 1) box('#a18b70', [.23,height - 5.26,.23], [x + width / 24,(height + 4.4) / 2,front + .03]);
-    }
-    const portico = width * .27;
-    box('#7c6e5f',[portico,8.85,.56],[center,4.68,front+.22]);
-    box('#2f3538',[2.08,3.62,.57],[center,2.51,front+.55]);
-    box('#57483d',[1.81,3.35,.61],[center,2.48,front+.62]);
-    box(dusk ? '#ce9257' : '#69838d',[1.46,.57,.64],[center,3.55,front+.69],undefined,dusk ? 'lit' : 'polished');
-    for (const side of [-1,1]) cityWindow(b,center+side*2.75,6.3,front+.66,2.51,dusk,true);
-    cityWindow(b,center,6.3,front+.66,2.87,dusk,true);
-    for (const i of [-1.5,-.5,.5,1.5]) {
-        const x = center + i * (portico / 3.25), z = front + 1.45;
-        box(p.trim,[.84,.25,.84],[x,.81,z]);
-        column('#c3b393',.27,.32,7.38,[x,4.61,z],14);
-        for (const y of [1.08,8.33]) column(p.trim,.37,.38,.18,[x,y,z],14);
-        box(p.trim,[.76,.2,.69],[x,8.49,z]);
-    }
-    box(p.trim,[portico + .63,.59,2.1],[center,8.89,front + .85]);
-    profile(p.trim,[[-portico*.55,0],[0,2.03],[portico*.55,0]],.48,[center,9.12,front+1.46]);
-    profile('#827662',[[-portico*.44,.18],[0,1.64],[portico*.44,.18]],.075,[center,9.12,front+1.95]);
-    for (let step = 0; step < 3; step++) box(p.granite,[portico + .9,.18,1.7],[center,.23 + step*.16,front + 2.06 - step*.28]);
-    for(const dx of [-width*.29,width*.31]) {
-        box(p.red,[.94,2,1.15],[center+dx,height+1.75,back-1]);
-        box(p.snow,[1.16,.16,1.32],[center+dx,height+2.83,back-1]);
-    }
-}
 
 function riverCity(b: Builder, dusk: boolean) {
     const { box, profile, column, oval } = b;
@@ -143,7 +87,7 @@ function embankment(b: Builder) {
 }
 
 function winterGround(b: Builder) {
-    const { box, oval, beam } = b;
+    const { oval, beam } = b;
     const random = seeded(1825);
     // Rounded bands break up the straight quay and lead the eye across the ice.
     for (let i=0;i<80;i++){
@@ -159,17 +103,10 @@ function winterGround(b: Builder) {
             x=nx;z=nz;
         }
     }
-    for (let i=0;i<390;i++){
-        const z=-30+Math.floor(i/9)*1.34;
-        const x=(i%9-4)*.78 + Math.sin(z*.12)*1.52 + (Math.floor(i/9)%2)*.31;
-        if (random() < .19 + Math.abs(i%9-4)*.145) continue;
-        box(['#a1a9ac','#b9c2c4','#89959c','#b0b9be'][i%4],[.67+random()*.05,.043,1.12],[x,.243,z],[0,random()*.18,0]);
-    }
-    for (let i=0;i<320;i++) {
-        const x=(random()-.5)*109, z=(random()-.51)*80;
-        const hue = i % 5 === 0 ? '#b9c8d4' : i % 3 === 0 ? '#dce7ee' : '#d4e0e8';
-        const drift = new THREE.CircleGeometry(1, 7).scale(.28 + random() * 2, .11 + random() * .81, 1);
-        b.add(drift,hue,[x,.229,z],[-Math.PI / 2,0,(random()-.5)*.8]);
+    // banks of swept snow along the quay, the walls and the edges of the square
+    for (let i=0;i<120;i++) {
+        const quay = i % 2 === 0, x = quay ? (i-60)*1.9 : (i % 4 === 1 ? -31 : 31) + (random()-.5)*6, z = quay ? -37.4 + random()*1.6 : -18 + random()*56;
+        b.add(new THREE.SphereGeometry(1, 12, 6).scale(1.5+random()*1.9, .34+random()*.52, .9+random()*1.1), i % 3 ? '#e6eef5' : '#d9e4ed', [x,.1,z], [0,random()*3,0]);
     }
     for (const [sx,sz,stepX,stepZ,total] of [[-18,23,.51,-.51,30],[1,20,-.23,-.73,32],[-8,5,-.73,-.24,22],[8,5,.69,-.32,24],[14.5,12.8,-.63,-.31,15]]) {
         for(let i=0;i<total;i++){
@@ -182,10 +119,7 @@ function winterGround(b: Builder) {
 
 function buildArchitecture(dusk: boolean) {
     const b = geometryBuilder();
-    civicWing(b,-44,35,16,13.6,'#b89973',dusk);
-    civicWing(b,47,42,17.5,15.3,'#a38562',dusk);
     embankment(b);
-    monument(b);
     streetProps(b,dusk);
     return b.build();
 }
@@ -249,26 +183,75 @@ function FallingSnow({ dusk }: { dusk: boolean }) {
 
 const squareContacts: [number,number,number,number,number][] = [
     [-18,.273,-8,7.5,5.6], [-19,.266,19,5.8,5.1], [14.5,.262,12.2,4.6,2.4], [1,.268,18,2.9,1.95],
-    [-44,.271,-23,19,3.1], [47,.271,-22.5,21,3.3],
-    ...[[-28,-16],[-7,-20],[15,-20],[31,-12],[-13,16],[7,20],[25,13]]
+        ...[[-28,-16],[-7,-20],[15,-20],[31,-12],[-13,16],[14.4,21],[25,13]]
         .map(([x,z]): [number,number,number,number,number] => [x,.255,z,1.15,.85]),
 ];
 
-export function SquareSet({ dusk, deserted }: { dusk: boolean; deserted: boolean }) {
+/** Snow that six thousand boots, horses, sledges and gun wheels have been over since the morning. */
+const TROD = { w: 84, d: 66, x: 0, z: 4 };
+function trodden() {
+    return canvasTexture('senate-trodden', 2048, (ctx, size) => {
+        const random = seeded(14), kx = size / TROD.w, kz = size / TROD.d;
+        const put = (x: number, z: number) => [(x - TROD.x + TROD.w / 2) * kx, (z - TROD.z + TROD.d / 2) * kz] as const;
+        const stain = (x: number, z: number, r: number, tone: string) => {
+            const [u, v] = put(x, z), g = ctx.createRadialGradient(u, v, 0, u, v, r * kx);
+            g.addColorStop(0, tone); g.addColorStop(1, 'rgba(120,135,155,0)'); ctx.fillStyle = g; ctx.fillRect(u - r * kx, v - r * kx, r * 2 * kx, r * 2 * kx);
+        };
+        const print = (x: number, z: number, turn: number, long: number) => {
+            const [u, v] = put(x, z);
+            ctx.save(); ctx.translate(u, v); ctx.rotate(turn); ctx.fillStyle = `rgba(${96 + random() * 40 | 0},${112 + random() * 36 | 0},${136 + random() * 34 | 0},${.22 + random() * .26})`;
+            ctx.beginPath(); ctx.ellipse(0, 0, kx * .1, kz * long * .5, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(250,253,255,.35)'; ctx.beginPath(); ctx.ellipse(kx * .1, 0, kx * .035, kz * long * .5, 0, 0, 7); ctx.fill(); ctx.restore();
+        };
+        // dirty, packed snow where the regiments stand and between them
+        for (const post of [...hollowSquare(11), ...battalions(12)]) { if (random() > .4) stain(post.x, post.z, 1.5 + random() * 1.6, 'rgba(112,118,128,.2)'); for (let i = 0; i < 9; i++) print(post.x + (random() - .5) * 2, post.z + (random() - .5) * 2, random() * 6, .4); }
+        for (let i = 0; i < 90; i++) stain((random() - .5) * 62, -14 + random() * 44, 2 + random() * 5, `rgba(${120 + random() * 24 | 0},${126 + random() * 20 | 0},${136 + random() * 20 | 0},.13)`);
+        for (let i = 0; i < 9000; i++) { const x = (random() + random() + random() - 1.5) * 50, z = 5 + (random() + random() - 1) * 30; print(x, z, random() * 6, .34 + random() * .12); }
+        // ruts of sledges and of the guns
+        ctx.lineCap = 'round';
+        for (const [x0, z0, x1, z1, bend] of [[40, -14, 10, 0, 4], [40, -6, 10, 3, 3], [40, 2, 11, 6, 2], [-40, 30, 40, 27, 5], [-40, -16, 40, -19, -3], [14, 13, -30, 33, 4], [20, 34, -6, -30, 3]]) for (const side of [-.75, .75]) {
+            const [u0, v0] = put(x0, z0 + side), [u1, v1] = put(x1, z1 + side), [um, vm] = put((x0 + x1) / 2 + side, (z0 + z1) / 2 + bend + side);
+            ctx.strokeStyle = 'rgba(98,112,134,.36)'; ctx.lineWidth = kx * .2; ctx.beginPath(); ctx.moveTo(u0, v0); ctx.quadraticCurveTo(um, vm, u1, v1); ctx.stroke();
+            ctx.strokeStyle = 'rgba(248,252,255,.4)'; ctx.lineWidth = kx * .07; ctx.beginPath(); ctx.moveTo(u0, v0 + kz * .16); ctx.quadraticCurveTo(um, vm + kz * .16, u1, v1 + kz * .16); ctx.stroke();
+        }
+        stain(HOLLOW.x, HOLLOW.z, 6, 'rgba(120,124,132,.25)'); stain(GENERAL[0], GENERAL[2], 4, 'rgba(120,128,138,.2)');
+        // let the edge fade out
+        ctx.globalCompositeOperation = 'destination-in';
+        for (const [x0, y0, x1, y1] of [[0, 0, size, 0], [0, 0, 0, size]]) { const g = ctx.createLinearGradient(x0, y0, x1, y1); for (const [k, a] of [[0, 0], [.12, 1], [.88, 1], [1, 0]]) g.addColorStop(k, `rgba(0,0,0,${a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, size, size); }
+    });
+}
+
+/** Holes in the river ice, black water with broken slabs at the edge. */
+function buildBrokenIce() {
+    const b = geometryBuilder(), random = seeded(26);
+    for (const [x, z, r] of [[1, -50, 3], [7, -53, 2.2], [-5, -48, 1.8]]) {
+        b.add(new THREE.CircleGeometry(r, 13).scale(1.3, .8, 1), '#16242f', [x, .215, z], [-Math.PI / 2, 0, r], 'polished');
+        for (let i = 0; i < 15; i++) { const a = i * .42, d = r * (.92 + random() * .4); b.box(i % 3 ? '#b9d0dd' : '#dfebf2', [.7 + random() * .9, .16, .5 + random() * .6], [x + Math.cos(a) * d * 1.3, .28, z + Math.sin(a) * d * .8], [random() * .4 - .2, random() * 3, random() * .4 - .2]); }
+    }
+    return b.build();
+}
+
+export function SquareSet({ dusk, deserted, broken = false }: { dusk: boolean; deserted: boolean; broken?: boolean }) {
     const architecture = useMemo(() => () => buildArchitecture(dusk), [dusk]);
     const skyline = useMemo(() => () => buildRiverCity(dusk), [dusk]);
+    const tracks = useMemo(trodden, []);
     return <>
         <Surface kind="snow" width={170} depth={113} position={[0,.205,16]} repeat={[12,12]} />
+        <mesh rotation-x={-Math.PI / 2} position={[TROD.x, .222, TROD.z]} receiveShadow><planeGeometry args={[TROD.w, TROD.d]} /><meshStandardMaterial map={tracks} transparent roughness={.95} depthWrite={false} polygonOffset polygonOffsetFactor={-1} /></mesh>
         <Surface kind="ice" width={320} depth={35} position={[0,.197,-59]} repeat={[22,4]} />
         <Scenery build={architecture} castShadow />
         <Scenery build={skyline} />
         <Scenery build={buildGround} />
+        {(broken || deserted) && <Scenery build={buildBrokenIce} />}
+        <group position={[-57, .2, -21]} rotation-y={.42} scale={METRE}><Building build={buildSenate} lit={dusk ? .3 : .06} clean /></group>
+        <group position={[60, .2, -22]} rotation-y={-.34} scale={METRE}><Building build={buildAdmiralty} lit={dusk ? .3 : .06} clean /></group>
+        <group position={SITE.at} rotation-y={SITE.turn} scale={METRE}><Building build={buildSite} lit={0} /></group>
+        <Horseman at={[-18, .2, -8]} scale={1.6} />
         <ContactPatches patches={squareContacts} strength={.35} />
         <FallingSnow dusk={dusk} />
         {dusk && <>
-            <hemisphereLight args={[deserted ? '#9fb7d8' : '#ced8ef', '#6b5b65', deserted ? .38 : .54]} />
+            <hemisphereLight args={[deserted ? '#9fb7d8' : '#ced8ef', '#6b5b65', deserted ? .34 : .3]} />
             <pointLight position={[-13,4.93,16]} color="#ffab57" intensity={39} distance={17} decay={2} />
-            <pointLight position={[7,4.93,20]} color="#ffb26e" intensity={46} distance={21} decay={2} />
+            <pointLight position={[14.4,4.93,21]} color="#ffb26e" intensity={46} distance={21} decay={2} />
             <pointLight position={[-7,4.93,-20]} color="#ffae64" intensity={40} distance={16} decay={2} />
         </>}
         <pointLight position={[-19,2.9,22.5]} color="#ffd2a3" intensity={dusk ? 31 : 16} distance={13} decay={2} />

@@ -40,6 +40,18 @@
     },
     "explore-springfield": {
       "prompt": "Lincoln has won the election. Look around Springfield, then decide how to answer secession.",
+      "deeds": {
+        "telegram": {
+          "verb": "Take the telegram",
+          "give": "Give it to Mary",
+          "name": "Mary Lincoln",
+          "reply": "Pennsylvania is ours! Then it only needs New York. Tell Mr. Lincoln I will keep a lamp burning, however late it gets."
+        }
+      },
+      "murmurs": {
+        "ballots": "In ten Southern states they did not even print a ballot with his name on it.",
+        "cousins": "I have a sister in Kentucky. She is not free to hear this news. I will tell her one day."
+      },
       "hotspots": {
         "home": {
           "label": "The Lincoln Home",
@@ -326,6 +338,18 @@
     },
     "explore-gettysburg": {
       "prompt": "Read the ground. The stone wall anchors the Union line, and the road crosses open fields toward Lee’s ridge.",
+      "deeds": {
+        "stretcher": {
+          "verb": "Lift the stretcher",
+          "give": "Set him down",
+          "name": "Regimental surgeon",
+          "reply": "Set him down here, gently. He has been lying out there since yesterday evening. One more hour in this sun and you would have carried him for nothing."
+        }
+      },
+      "murmurs": {
+        "water": "Save your water. Yesterday we had none left by noon.",
+        "quiet": "Hear that? Nothing. I do not like it when they are quiet."
+      },
       "hotspots": {
         "round-top": {
           "label": "Little Round Top",
@@ -356,6 +380,18 @@
     },
     "explore-gettysburg-delayed": {
       "prompt": "Emancipation is still on hold. The Union has fewer troops, and London is considering intervening.",
+      "deeds": {
+        "stretcher": {
+          "verb": "Lift the stretcher",
+          "give": "Set him down",
+          "name": "Regimental surgeon",
+          "reply": "Set him down here, gently. He has been lying out there since yesterday evening. One more hour in this sun and you would have carried him for nothing."
+        }
+      },
+      "murmurs": {
+        "water": "Save your water. Yesterday we had none left by noon.",
+        "quiet": "Hear that? Nothing. I do not like it when they are quiet."
+      },
       "hotspots": {
         "round-top": {
           "label": "Little Round Top",
@@ -910,6 +946,14 @@
       "go": "The theater notice goes in the window. A late message will replace it.",
       "grant-escort": "Grant changes his plans. Isaac erases one name from the passenger list.",
       "stay": "A box of petitions reaches Washington. The theater seats stay empty."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Mary Lincoln kept the telegram from Pennsylvania in a drawer for the rest of her life. The lamp stayed behind in Springfield."
+    },
+    "1": {
+      "text": "A farmer in Maine named his second son after a stranger. All he knew of the man was that he had held one end of a stretcher at Gettysburg."
     }
   }
 }

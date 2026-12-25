@@ -1,5 +1,7 @@
 // ─── Multiversity 3D Experience: core types ────────────────────────────────
 
+import type { ClipName } from './people/clips';
+
 export type Vec3 = [number, number, number];
 
 export type ExperiencePhase =
@@ -8,6 +10,7 @@ export type ExperiencePhase =
     | 'explore'
     | 'choice'
     | 'battle'
+    | 'ride'
     | 'ending';
 
 export type StatKey = 'chaos' | 'freedom' | 'diplomacy' | 'strength';
@@ -40,6 +43,8 @@ export interface NarrationLine {
 // ─── Hotspots (free exploration) ───────────────────────────────────────────
 
 export interface Hotspot {
+    /** The close-up is seen through a pair of big binoculars. */
+    glasses?: boolean;
     id: string;
     position: Vec3;
     label: string;
@@ -54,6 +59,43 @@ export interface Hotspot {
     /** Character id who says the description (talking to a person, not reading a sign). */
     speaker?: string;
     effects?: StatEffects;
+}
+
+// ─── Deeds (things done by hand while walking) ─────────────────────────────
+
+/** Objects that a player can carry; `walk/things.ts` models them. */
+export type ThingId = 'jar' | 'soup' | 'module' | 'basket' | 'poster' | 'telegram' | 'keg' | 'route' | 'sandbag' | 'loaf' | 'flask' | 'stretcher' | 'mug' | 'case' | 'tiles' | 'stone' | 'candles';
+
+/** Something the player does by hand in a walking scene. Never needed to go on with the story. */
+export interface Deed {
+    id: string;
+    /** Where the work is done, or where the thing waits to be picked up. */
+    at: Vec3;
+    /** One short verb for the key button. */
+    verb: string;
+    /** Seconds the key is held; absent or 0 means a tap. */
+    hold?: number;
+    /** What is picked up here, and where it is wanted. */
+    carry?: { thing: ThingId; to: Vec3; verb: string; hold?: number };
+    /** Added to the run when the deed is done. Later scenes and endings can ask for it. */
+    flag: string;
+    /** One line in answer, by a character of the episode or by somebody named here. */
+    reply: string;
+    speaker?: string;
+    name?: string;
+}
+
+/** Somebody in the street with one line to say. */
+export interface Murmur {
+    id: string;
+    /** Crowd figure who says it. */
+    kind: string;
+    at: Vec3;
+    facing?: number;
+    /** What he or she does before the player comes. */
+    clip?: ClipName;
+    tint?: string;
+    line: string;
 }
 
 // ─── Choices ───────────────────────────────────────────────────────────────
@@ -151,6 +193,8 @@ export interface FormationAnchor {
     route?: { at: FieldPoint; spread?: number }[];
     /** Keep the formation in place while the other line closes. */
     hold?: boolean;
+    /** Room behind the front, in scene units. */
+    depth?: number;
     /** Damage resistance against ranged attacks while holding cover. */
     cover?: number;
     width?: number;
@@ -244,6 +288,8 @@ export interface WalkZone {
     bounds: [number, number, number, number];
     /** Solid circles to walk around: [x, z, radius]. */
     blocks?: [number, number, number][];
+    /** Where the player stops short of a place, in scene units, if it is not the usual distance. */
+    reach?: number;
 }
 
 export interface CinematicBeat {
@@ -257,6 +303,8 @@ export interface CinematicBeat {
     /** Scene environment for this beat. */
     environment: EnvironmentId;
     next: string;
+    /** Roads that lead back to different scenes: the first flag that the run carries decides. */
+    byFlag?: [flag: string, next: string][];
 }
 
 export interface ExploreBeat {
@@ -270,6 +318,9 @@ export interface ExploreBeat {
     environment: EnvironmentId;
     prompt: string;
     hotspots: Hotspot[];
+    deeds?: Deed[];
+    /** People who say one line as the player comes close. */
+    murmurs?: Murmur[];
     /** Initial camera for the orbit controls. */
     camera: { position: Vec3; target: Vec3 };
 }
@@ -295,13 +346,38 @@ export interface BattleBeat {
     battle: BattleConfig;
 }
 
+/** Which road is ridden; `ride/courses` lays it out. */
+export type RideId = 'steppe' | 'marne' | 'mars' | 'airlift' | 'omaha';
+export type RideTime = 'early' | 'late';
+
+/** What waits at the end of a ride. The flag is remembered in later lines and never decides an ending. */
+export interface RideArrival {
+    flag: string;
+    narration: NarrationLine[];
+}
+
+/** The player steers a horse, a car, a rover, a boat or an aircraft from behind. Nobody can fail it. */
+export interface RideBeat {
+    kind: 'ride';
+    id: string;
+    place?: PlaceCard;
+    environment: EnvironmentId;
+    course: RideId;
+    /** One line that says who you are and how to steer. */
+    prompt: string;
+    /** Said along the way; `at` is the share of the road behind the rider. */
+    calls: (NarrationLine & { at: number })[];
+    arrivals: Record<RideTime, RideArrival>;
+    next: string;
+}
+
 export interface EndingBeat {
     kind: 'ending';
     id: string;
     camera?: { position: Vec3; target: Vec3; fov?: number };
 }
 
-export type Beat = CinematicBeat | ExploreBeat | ChoiceBeat | BattleBeat | EndingBeat;
+export type Beat = CinematicBeat | ExploreBeat | ChoiceBeat | BattleBeat | RideBeat | EndingBeat;
 
 // ─── Environments ──────────────────────────────────────────────────────────
 
@@ -310,6 +386,9 @@ export type EnvironmentId =
     | 'senate-1825'
     | 'senate-1825-dusk'
     | 'assembly-1825'
+    | 'winter-palace-1825'
+    | 'fortress-1826'
+    | 'siberia-1828'
     | 'ai-campus'
     | 'ai-control'
     | 'ai-datacenter'
@@ -317,6 +396,8 @@ export type EnvironmentId =
     | 'samarkand-day'
     | 'samarkand-dusk'
     | 'winter-march'
+    | 'bibi-khanym-1404'
+    | 'samarkand-roof-1404'
     | 'great-wall'
     | 'anatolia'
     | 'philadelphia'
@@ -338,6 +419,8 @@ export type EnvironmentId =
     | 'fords-theatre'
     | 'sarajevo-1914'
     | 'berlin-1914'
+    | 'konopiste-1914'
+    | 'konopiste-1916'
     | 'marne-1914'
     | 'paris-1914'
     | 'western-front'
@@ -345,6 +428,8 @@ export type EnvironmentId =
     | 'washington-1917'
     | 'london-1940'
     | 'sudeten-1938'
+    | 'harwich-1940'
+    | 'scapa-1941'
     | 'midway-1942'
     | 'el-alamein'
     | 'southwick-1944'
@@ -355,10 +440,16 @@ export type EnvironmentId =
     | 'incheon-1950'
     | 'chosin-1950'
     | 'panmunjom-1953'
+    | 'seoul-1983'
+    | 'moscow-1950'
+    | 'washington-1950'
     | 'petrograd-1917'
     | 'smolny-1917'
+    | 'telegraph-1917'
+    | 'tauride-1918'
     | 'union-square-1991'
     | 'union-hall-1991'
+    | 'barricade-1991'
     | 'covid-hospital'
     | 'covid-ward'
     | 'covid-depot'
@@ -371,9 +462,15 @@ export type EnvironmentId =
     | 'wolfsschanze-1944'
     | 'berlin-1944'
     | 'berlin-1948'
+    | 'berlin-1962'
     | 'white-house-1962'
     | 'caribbean-1962'
     | 'cuba-1962'
+    | 'serpukhov-1983'
+    | 'b59-1962'
+    | 'sargasso-1962'
+    | 'burgerbrau-1939'
+    | 'konstanz-1939'
     | 'reykjavik-1986'
     | 'earth-2100'
     | 'mars-2150'
@@ -416,6 +513,8 @@ export interface ExperienceScript {
     initialStats: Record<StatKey, number>;
     beats: Record<string, Beat>;
     endings: EndingDef[];
+    /** Lines that join whichever ending is reached, before its last one, for players who carry their flag. */
+    memories?: (NarrationLine & { when: string; unless?: string })[];
     /** Historical figures who appear in the episode, by id. */
     characters?: Record<string, CharacterDef>;
     /** Fallback ending id if nothing matches. */

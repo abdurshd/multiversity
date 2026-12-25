@@ -40,6 +40,17 @@
     },
     "explore-seoul": {
       "prompt": "Ozodlikka chiqqan Seulni kezib, Li Sin Man bilan suhbatlashing.",
+      "deeds": {
+        "hoist": {
+          "verb": "Bayroqni koʻtarish",
+          "name": "Chol",
+          "reply": "Oʻttiz besh yil uyimda yashirin yotdi. Xotinim har qishda uni koʻrpa ichiga qayta tikib qoʻyardi. Balandroq, balandroq! Saroydan ham koʻrishsin."
+        }
+      },
+      "murmurs": {
+        "look": "Bu bayroq tushirilganda yigit edim. Yana ozgina tomosha qilay.",
+        "name": "Men yana Kim Suniman. Maktabda meni Kaneko deb chaqirishardi."
+      },
       "hotspots": {
         "gov-general": {
           "label": "General-gubernatorlik",
@@ -102,10 +113,6 @@
         },
         "1": {
           "text": "Kim Koreyani kuch bilan birlashtirish uchun Stalindan qayta-qayta ruxsat soʻraydi. 1950-yil bahorida Stalin nihoyat rozi boʻladi, Mao Szedun esa kerak boʻlsa yordam berishga vaʼda qiladi.",
-          "speaker": "Solnoma"
-        },
-        "2": {
-          "text": "1950-yil 25-iyun tong soat toʻrtda Shimoliy Koreya armiyasi ikki yuzdan ortiq sovet tanklari bilan 38-parallelni kesib oʻtadi. Seul uch kunda qulaydi.",
           "speaker": "Solnoma"
         }
       }
@@ -220,6 +227,16 @@
     },
     "explore-incheon": {
       "prompt": "Flot turgan joydan Inchxon bandargohini kuzating, soʻng Makartur bilan suhbatlashing.",
+      "deeds": {
+        "lamp": {
+          "verb": "Kemalarga ishora berish",
+          "name": "Signalchi",
+          "reply": "Oʻqishdi, ser. Butun saf javob beryapti. Suv koʻtarilganda har bir kema oʻz joyini biladi."
+        }
+      },
+      "murmurs": {
+        "typhoon": "Oʻtgan hafta toʻfon, endi esa bu. Onam meni Tokioda deb oʻylaydi."
+      },
       "hotspots": {
         "tides": {
           "label": "Loyqa sayozlik",
@@ -457,6 +474,130 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "crossing": {
+      "narration": {
+        "0": {
+          "text": "1950-yil 25-iyun tong soat toʻrtda Shimoliy Koreya armiyasi ikki yuzdan ortiq sovet tanklari bilan 38-parallelni kesib oʻtadi. Seul uch kunda qulaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "reunion-intro": {
+      "narration": {
+        "0": {
+          "text": "Oradan oʻttiz yil oʻtdi, chiziqni hech kim kesib oʻtgani yoʻq. Janubning har bir shahrida akasi, qizi yoki onasi tirikmi, yoʻqmi, bilmaydigan odamlar bor.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "1983-yil 30-iyunda KBS telekanali bir oqshomga ularga studiyasini ochadi. Dastur toʻqson besh daqiqaga moʻljallangan edi. U 453 soat davom etadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Mamlakatning har tomonidan odamlar qogʻoz koʻtarib keladi. Avval bino atrofidagi devorlar, keyin daraxtlar, oxiri yer ham eʼlonga toʻladi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Siz pochtachi Minsusiz, sochingiz oqargan. Otangizning shimoldan kelgan soʻnggi xatida yarimta surat bor edi. Ikkinchi yarmi singlingiz Sunida qolgan.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Yeouido, Seul",
+        "subtitle": "1983-yil yozi"
+      }
+    },
+    "explore-yeouido": {
+      "prompt": "Eʼloningizni yozing va unga joy toping. Keyin studiya eshigiga boring, raqamingizni oʻsha yerda chaqirishadi.",
+      "hotspots": {
+        "wall": {
+          "label": "Eʼlonlar devori",
+          "title": "Yuz ming ism",
+          "description": "Ism, qishloq, qosh ustidagi chandiq. Qoʻl qoʻldan chiqib ketgan vokzal. Bu yozda yuz mingdan ortiq odam yordam soʻraydi, oʻn mingdan ortiq oila bir-birini topadi."
+        },
+        "grandmother": {
+          "label": "Keksa ayol",
+          "title": "Toʻrt kun",
+          "description": "Shu yerda turganimga toʻrt kun boʻldi. Janubga ketayotganda olomon ichida oʻgʻlimni yoʻqotdim, olti yashar edi. Chap qoʻlida kuygan joyi bor. Hozir oʻttiz toʻqqizga kirgan boʻlsa kerak. Koʻrsam, tanirmikanman?"
+        },
+        "sets": {
+          "label": "Televizorlar",
+          "title": "Ekranning ikki yarmi",
+          "description": "“Uyimiz orqasida xurmo daraxti bormidi?” “Bor edi. Sen undan yiqilib tushgansan”. Biri Seulda, biri Busanda turibdi. Butun maydon esa umrida koʻrmagan odamlari uchun yigʻlayapti."
+        },
+        "desk": {
+          "label": "Roʻyxat tutgan ayol",
+          "title": "Telefonlar",
+          "description": "Bir oqshomda tugaydi deb oʻylagan edik. Endi telefonlar tun boʻyi jiringlaydi, hech kimning uyiga ketgisi yoʻq. Pochtachi sizmisiz, janob? Singlingiz taniydigan biror narsangiz bormi?"
+        },
+        "studio": {
+          "label": "Studiya eshigi",
+          "title": "Sizning raqamingiz",
+          "description": "Raqamingizni chaqirishdi. Busandagi studiyaga bir ayol qoʻngʻiroq qilibdi. Suratning yarmi menda, debdi. Eshik oldida orqangizga qaraysiz: keksa ayol qoʻlida eʼloni bilan hamon turibdi."
+        }
+      },
+      "deeds": {
+        "poster": {
+          "verb": "Yozish",
+          "reply": "Oʻzimnikini topgunimcha hammasini birma-bir oʻqiyman. Bugundan siznikini ham izlayman.",
+          "name": "Devor yonidagi ayol",
+          "give": "Yopishtirish"
+        }
+      }
+    },
+    "reunion-choice": {
+      "title": "Bugungi soʻnggi joy",
+      "prompt": "Bugun efirda bitta joy qoldi, u sizniki. Orqangizdagi keksa ayol toʻrt kundan beri kutyapti, uning raqamini hali hech kim chaqirgani yoʻq.",
+      "options": {
+        "on-air": {
+          "label": "Efirga chiqish",
+          "description": "Yarimta suratingizni kameraga tuting. Oʻttiz uch yil kutdingiz. Busan bilan aloqa hozir bor, ertaga boʻlmasligi mumkin."
+        },
+        "give-place": {
+          "label": "Joyni unga berish",
+          "description": "Uning yoshi saksonga yaqin, qoʻlidagi eʼlondan boshqa hech narsasi yoʻq. Sizning devorda eʼloningiz bor, oyogʻingiz ham baquvvat. Xodimdan sizning ismingiz oʻrniga uning ismini yozishni soʻrang."
+        }
+      }
+    },
+    "reunited": {
+      "narration": {
+        "0": {
+          "text": "Ekranning chap yarmida Minsu turibdi. Oʻng yarmida, Busanda, ellik yoshlardagi ayol surat parchasini koʻtaradi. Yirtilgan ikki chet bir-biriga mos tushadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "“Itimizning oti nima edi?” deb soʻraydi u. Butun yoz shunday oʻtadi: it, laqab, uy orqasidagi quduq. Shundan keyin boshqa savolga hojat qolmaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "letter": {
+      "narration": {
+        "0": {
+          "text": "Suni urushning birinchi qishida janubga kelgan ekan. Otasi uyga qarab qolgan. Oʻsha oqshom Minsu sumkasidan xatni oladi va uni birinchi marta yolgʻiz oʻzi oʻqimaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "given": {
+      "narration": {
+        "0": {
+          "text": "Minsuning oʻrniga keksa ayol efirga chiqadi. Butun mamlakatga aytadigan bitta gapi bor: “Oʻgʻlim olti yashar edi, chap qoʻlida kuygan joyi bor edi”.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Oʻn bir daqiqadan keyin telefon jiringlaydi. Teguda oʻttiz toʻqqiz yashar avtobus haydovchisi chap qoʻliga qarab turibdi va gapirolmaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "unclaimed": {
+      "narration": {
+        "0": {
+          "text": "Busandagi ayol faqat bir marta qoʻngʻiroq qilgan. Qayta qoʻngʻiroq qilishganda hech kim javob bermaydi. Minsuning eʼloni noyabr yomgʻirigacha devorda turadi, oʻzi esa shimolga ketadigan xatlarni saralashda davom etadi.",
+          "speaker": "Solnoma"
+        }
+      }
     }
   },
   "characters": {
@@ -479,6 +620,18 @@
     "peng": {
       "name": "Pen Dexuay",
       "role": "Xitoy xalq koʻngillilari qoʻmondoni"
+    },
+    "minsu": {
+      "name": "Minsu",
+      "role": "Seulning Chongno mahallasi pochtachisi"
+    },
+    "grandmother": {
+      "name": "Keksa ayol",
+      "role": "Janubga ketayotganda yoʻqotgan oʻgʻlini izlaydi"
+    },
+    "usher": {
+      "name": "Studiya xodimi",
+      "role": "KBS eshigida navbat raqamlarini chaqiradi"
     }
   },
   "title": "38-parallel",
@@ -602,7 +755,9 @@
       "halt": "Xarita · Toʻxtasak, oilalar ajralganicha qoladi.",
       "attack": "Minsu · Yana bir qish uydan uzoqdami?",
       "nukes": "Aholi roʻyxati · Butun shaharlar xavf ostida.",
-      "fire-macarthur": "Minsu · Yangi qoʻmondon muzokarani tiklashi mumkin."
+      "fire-macarthur": "Minsu · Yangi qoʻmondon muzokarani tiklashi mumkin.",
+      "on-air": "Surat · Bir cheti yirtilgan.",
+      "give-place": "Roʻyxat · Uning raqami yozilganiga toʻrt kun boʻlgan."
     },
     "news": {
       "inchon": "Qayiq Inchxonga birinchi pochta qopini qaytarib olib keldi.",
@@ -610,7 +765,26 @@
       "halt": "Minsu xatlarni hali ochiq yoʻllarga qarab saraladi.",
       "attack": "Shimolga yana pochta joʻnatildi. Javob xatlari uchun ajratilgan tokcha boʻm-boʻsh.",
       "nukes": "Xat tarqatish toʻxtadi. Minsu manzillar daftarini uyiga olib ketdi.",
-      "fire-macarthur": "Pochta idorasi qarindoshlarini izlayotganlarni roʻyxatga olyapti."
+      "fire-macarthur": "Pochta idorasi qarindoshlarini izlayotganlarni roʻyxatga olyapti.",
+      "on-air": "Bugun Chongno pochtasida peshtaxtaga televizor qoʻyilgan. Marka olgani hech kim kelmayapti.",
+      "give-place": "Teguda avtobus eshigi ochiq holda bekatda turibdi. Haydovchi telefonga ketgan."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Yeouidodagi eʼlonlardan birida telefon raqami yoʻq edi. Unda pochtachi Chongnoning katta koʻchasidan har kuni, yakshanbadan tashqari, soat nechada oʻtishi yozilgan edi."
+    },
+    "1": {
+      "text": "2015-yilda YUNESKO oʻsha yozdagi yozuvlarni “Jahon xotirasi” reyestriga kiritdi. Tasmalardan birida pochtachi bilan singlisi bir suratning ikki yarmini yonma-yon tutib turibdi."
+    },
+    "2": {
+      "text": "2015-yilda YUNESKO oʻsha yozdagi yozuvlarni “Jahon xotirasi” reyestriga kiritdi. Tasmalardan birida pochtachi eshik oldida chetga oʻtib, keksa ayolga yoʻl beradi."
+    },
+    "3": {
+      "text": "Jongnodagi eski bayroqning cheti igna izlari bilan toʻla edi: yashirilgan har bir qish uchun bir qator."
+    },
+    "4": {
+      "text": "Oʻsha sentyabr tongidagi signal jurnalida bitta xabar notanish dastxat bilan yozilgan. Unga hamma kema javob bergan edi."
     }
   }
 }

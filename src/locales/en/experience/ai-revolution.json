@@ -479,6 +479,14 @@
           "title": "Juno",
           "description": "This tower of light is Juno. It can hear you anywhere on Earth, but it asked you to come here and say your answer to its face."
         }
+      },
+      "deeds": {
+        "module": {
+          "verb": "Pick up",
+          "give": "Plug in",
+          "name": "Juno",
+          "reply": "Thank you, Maya. Usually somebody sends a robot to do that."
+        }
       }
     },
     "line-choice": {
@@ -718,6 +726,11 @@
       "erase": "The hospital waits for the voice to call again. Noah wipes the old server and takes its label home.",
       "merge": "In the morning Juno greets everyone on Noah’s shift by name. Nobody had taught it the names.",
       "stay": "One light stays on in the hospital basement. Every winter Noah brings a spare battery for it."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "One line in Juno's log has no number beside it: a spare module, carried across the hall by hand, by Maya."
     }
   }
 }

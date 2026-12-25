@@ -23,6 +23,7 @@
   },
   "cinematic": {
     "skip": "Skip cinematic",
+    "skip_ride": "Skip ride",
     "next": "Continue"
   },
   "explore": {
@@ -139,7 +140,6 @@
         }
       }
     },
-    "objective_label": "Objective",
     "goal": "Break the opposing line. Losses and wounded troops weaken morale on both sides.",
     "preparing": "Preparing the field…",
     "issue_order": "Give order",
@@ -170,17 +170,19 @@
       "playerRout": "Your line broke under pressure.",
       "timeLimit": "The battle ended when time ran out. The stronger line held the field."
     },
-    "last_tactic": "Last tactical decision · {{tactic}}"
+    "ground": {
+      "join": "Join your men",
+      "hill": "Back to the hill",
+      "follow": "Follow me",
+      "stay": "Stay here",
+      "carried": "You are hit. Your men carry you back."
+    }
   },
   "ending": {
     "record_title": "Discovered worlds",
-    "reality_takes_shape": "A reality takes shape",
     "explore_reality": "🌍 Explore this Reality",
     "rewrite": "↺ Rewrite History",
     "back_to_chapter": "Back to Chapter",
-    "divergence": "Divergence from real history",
-    "real_world": "This is close to the world that really happened.",
-    "new_world": "This world never existed. Until now.",
     "worlds_found": "{{found}} of {{total}} worlds discovered",
     "new_world_badge": "New world discovered",
     "undiscovered": "Undiscovered",
@@ -206,9 +208,6 @@
     "history_broken": "You broke from history",
     "history_broken_sub": "A new timeline branches off here."
   },
-  "decision": {
-    "confirm": "Confirm choice"
-  },
   "walk": {
     "overview": "Overview",
     "on_foot": "Walk",
@@ -223,8 +222,6 @@
     "send": "Drag the seal to {{place}} or tap the destination.",
     "inspect": "Inspect",
     "open": "Open the dispatch",
-    "fiction": "Speculative route · No historical choice to score",
-    "scored": "{{different}} of {{total}} historical decisions changed",
     "effect": "What followed"
   },
   "journey": {
@@ -246,21 +243,20 @@
     "resumeNote": "Your place is saved by scene. Battles resume at the briefing."
   },
   "guide": {
-    "fictional": "Pick an option, then confirm. This decision has no historical counterpart, so the gauge stays unchanged.",
-    "seals": "Spend seals on three articles. You can revise them before you send the agreement.",
     "help": "How to play",
     "skip": "Skip introduction",
     "replay": "Replay tutorial",
     "reset": "Hints will appear again as you play.",
     "intro": "Walk the streets, hear witnesses and decide what happens next. In wartime, command the battle. At the end, compare your world with history.",
-    "walk": "Tap the ground to walk, or use W A S D. Drag to look around.",
+    "walk": "Click the ground or use W A S D to walk, and hold Shift to run. Drag to look around.",
     "walkTouch": "Tap the ground to walk. Drag to look around.",
     "talk": "Approach a marker and tap its name to talk or inspect. Gold moves the story forward.",
-    "choice": "Pick an option, then confirm. ◆ marks the historical choice. The gauge counts how often you depart from history.",
+    "choice": "Click an option to choose it. ◆ marks the historical choice.",
     "map": "The star marks the battle. Follow the colored routes, then enter the field.",
-    "orders": "Choose an order below. When it counts down, wait for it to recharge.",
+    "orders": "Click the field to send the nearest men there. The orders below need time to recharge.",
+    "field": "W A S D to move, Shift to run. Drag to look around. Click where your men should attack.",
+    "fieldTouch": "Tap the ground to move and drag to look around. Call your men with “Follow me”.",
     "ending": "Open your record to see the worlds you found. Rewind a decision to try another path.",
-    "paths": "Check your decisions and revisit one to try a different path.",
     "coach": "In-game hints",
     "sound": "Use the speaker in the corner to turn voice and sound on or off."
   },

@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { gaitFor, resting, SADDLE } from '../people/casting';
 import { Crowd, type Live, type Member } from '../people/Crowd';
 import { mulberry32 } from './parts';
+import { BAYS } from './samarkand/layout';
 
 export type Track = {
     floor?: number;
@@ -41,26 +42,9 @@ function marketTracks() {
             });
     }
     // A vendor remains inside each awning. The opposite row faces the counter.
-    for (const [x, z, a, count] of [
-        [0, -31, 0, 7],
-        [-31, -2, PI / 2, 8],
-        [31, 6, -PI / 2, 6],
-    ]) {
-        for (let i = 0; i < count; i++) {
-            if (z === -31 && i === 3) continue;
-            const dx = (i - (count - 1) * 0.5) * 6.52;
-            for (const d of [3.18, 6.32, 7.63]) {
-                const u = dx + (rand() - 0.5) * 3.81;
-                row(
-                    x + cos(a) * u + sin(a) * d,
-                    z - sin(a) * u + cos(a) * d,
-                    a + (d > 4 ? PI : 0) + (rand() - 0.5) * 0.84,
-                    0,
-                    1,
-                    0,
-                );
-            }
-        }
+    for (const { x, z, turn } of BAYS) for (const d of [3, 6.9, 7.9]) {
+        const u = (rand() - 0.5) * 3.4;
+        row(x + cos(turn) * u + sin(turn) * d, z - sin(turn) * u + cos(turn) * d, turn + (d > 4 ? PI : 0) + (rand() - 0.5) * 0.84, 0, 1, 0);
     }
     // Counter-flow along the bazaar axis, leaving the rills and council clear.
     for (let i = 0; i < 6; i++) {
@@ -110,7 +94,8 @@ function expedition(retreat: boolean, coastal: boolean) {
 // silhouette carries the column into the distance without drawing facial detail.
 const TOWN = ['timurid-man', 'timurid-woman', 'timurid-elder', 'timurid-man', 'timurid-woman', 'timurid-elder'];
 const ARMY = ['timurid-spear', 'timurid-archer', 'timurid-spear', 'timurid-spear', 'timurid-archer', 'timurid-spear'];
-const SILK = ['#a2394b', '#3c8a90', '#c97a3c', '#4a68a0', '#7d5a84', '#a98352'];
+/** Madder, walnut, indigo, undyed wool: the dyes of the market, with a few bright silks among them. */
+const SILK = ['#8e4038', '#3f6d74', '#a88455', '#3d5276', '#cbb894', '#6b4b3a', '#7b7a52', '#b06b3c', '#8a7a68', '#6a4258', '#d6cab0', '#54684f', '#94342f'];
 
 /** People walking their lanes, on foot or in the saddle, and bystanders along the way. */
 export function People({ tracks, kinds = TOWN, colors = SILK }: { tracks: Track[]; kinds?: string[]; colors?: string[] }) {
@@ -126,7 +111,7 @@ export function People({ tracks, kinds = TOWN, colors = SILK }: { tracks: Track[
             if (mounted) mounts.push({ kind: variant % 3 === 2 && !military ? 'camel' : variant % 2 ? 'horse-light' : 'horse', clip: speed ? 'walk' : 'idle', ...place });
             walkers.push({
                 kind: mounted ? 'timurid-rider' : military ? ARMY[variant % 6] : kinds[variant % kinds.length], ...place,
-                clip: mounted ? 'ride' : speed ? gaitFor(pace, military).clip : resting(i, military), tint: colors[variant % colors.length],
+                clip: mounted ? 'ride' : speed ? gaitFor(pace, military).clip : resting(i, military), tint: colors[(i * 7 + variant + Math.floor(phase * 5)) % colors.length],
             });
             ids.push({ track, mount: mounted ? mounts.length - 1 : undefined });
         });

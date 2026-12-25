@@ -8,6 +8,8 @@ export type Species = 'oak' | 'linden' | 'poplar' | 'cypress' | 'pine' | 'spruce
 
 /** Needles under snow. */
 export const SNOWED = ['#a9b9ba', '#c3cfd0', '#879c97'];
+/** Dark needles under rime: a violet tint takes the green out of the needle sheet. */
+export const RIME = ['#aa94c4', '#b8a4cf', '#9783b3'];
 
 function random(seed: number) {
     let a = seed >>> 0;
@@ -271,6 +273,10 @@ export function barkMaterial() {
     return bark;
 }
 
+/** Leaves nearer to the lens than this dissolve: a little in every shot, more round the walking camera. */
+export const LENS_ROOM = 5;
+export const lensRoom = { value: LENS_ROOM };
+
 const leafy = new Map<Sheet, { leaf: MeshStandardMaterial; depth: MeshDepthMaterial }>();
 export function leafMaterial(sheet: Sheet) {
     let pair = leafy.get(sheet);
@@ -279,8 +285,12 @@ export function leafMaterial(sheet: Sheet) {
     const leaf = new MeshStandardMaterial({ map, alphaTest: .38, side: DoubleSide, roughness: .82, color: new Color('#ffffff') });
     leaf.onBeforeCompile = shader => {
         sway(shader, '1.');
+        shader.uniforms.lensRoom = lensRoom;
         // both faces share the crown's shading, and leaves let some light through
         shader.fragmentShader = shader.fragmentShader
+            .replace('#include <common>', '#include <common>\n uniform float lensRoom;')
+            .replace('#include <alphatest_fragment>', `#include <alphatest_fragment>
+                if (lensRoom > 0. && fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453) >= smoothstep(.62, 1., length(vViewPosition) / lensRoom)) discard;`)
             .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize(vNormal);')
             .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
                 #if NUM_DIR_LIGHTS > 0

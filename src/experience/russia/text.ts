@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { storyEn, storyKo, storyUz } from './story';
 
 export const en = {
     fallback: 'The 3D scene is unavailable. You can continue below.',
@@ -30,10 +31,10 @@ export const en = {
     suppressionText: 'By dusk the square is empty. The talks broke down before the delegates could secure a withdrawal or agree to a charter.',
     suppressionAfter: 'Nicholas suppressed the uprising on 26 December 1825. Arrests, trials, executions and exile to Siberia followed.',
     historyLabel: 'St Petersburg, 1825', evidence: 'Evidence stations', back: 'Back to the square', start: 'Begin negotiations',
-    remaining: '{count} seals left', oneRemaining: '1 seal left', insufficient: 'Needs two seals', next: 'Continue', review: 'Review your accord',
-    submit: 'Send the accord', reset: 'Start these talks again', close: 'Close', edit: 'Revise',
+    remaining: '{count} seals left', oneRemaining: '1 seal left', insufficient: 'Needs two seals', review: 'Review your accord',
+    submit: 'Send the accord', close: 'Close', edit: 'Revise',
     revise: 'Revise article', reviseNotice: 'With the new terms, this clause needs a fresh choice.',
-    accordRecord: 'Terms you sent', worlds: 'Worlds and rewind', replay: 'Play again',
+    ...storyEn,
 };
 
 export type RussiaText = { [K in keyof typeof en]: string };
@@ -68,10 +69,10 @@ export const uz: RussiaText = {
     suppressionText: 'Qorongʻi tushganda maydon boʻshab qoldi. Vakillar qoʻshinlarni chekinishga koʻndirmay va xartiya boʻyicha kelishmay turib muzokara uzildi.',
     suppressionAfter: '1825-yil 26-dekabrda Nikolay qoʻzgʻolonni bostirdi. Hibslar, sudlar, qatllar va Sibirga surgun boshlandi.',
     historyLabel: 'Sankt-Peterburg, 1825-yil', evidence: 'Maydondagi dalillar', back: 'Maydonga qaytish', start: 'Muzokarani boshlash',
-    remaining: '{count} ta muhr qoldi', oneRemaining: 'Bitta muhr qoldi', insufficient: 'Ikki muhr kerak', next: 'Davom etish', review: 'Bitimni koʻrib chiqish',
-    submit: 'Bitimni joʻnatish', reset: 'Muzokarani qayta boshlash', close: 'Yopish', edit: 'Oʻzgartirish',
+    remaining: '{count} ta muhr qoldi', oneRemaining: 'Bitta muhr qoldi', insufficient: 'Ikki muhr kerak', review: 'Bitimni koʻrib chiqish',
+    submit: 'Bitimni joʻnatish', close: 'Yopish', edit: 'Oʻzgartirish',
     revise: 'Bandni oʻzgartirish', reviseNotice: 'Yangi shartlarga mos taklifni qaytadan tanlang.',
-    accordRecord: 'Siz yuborgan shartlar', worlds: 'Yakunlar va ortga qaytish', replay: 'Qayta oʻynash',
+    ...storyUz,
 };
 
 export const ko: RussiaText = {
@@ -104,10 +105,10 @@ export const ko: RussiaText = {
     suppressionText: '해 질 무렵 광장은 텅 비었다. 대표들은 철수나 헌장에 합의하기도 전에 협상을 끝냈다.',
     suppressionAfter: '1825년 12월 26일 니콜라이는 봉기를 진압했다. 체포와 재판, 처형, 시베리아 유형이 뒤따랐다.',
     historyLabel: '상트페테르부르크, 1825년', evidence: '광장의 단서', back: '광장으로 돌아가기', start: '협상 시작',
-    remaining: '남은 인장 {count}개', oneRemaining: '남은 인장 1개', insufficient: '인장 두 개 필요', next: '계속', review: '협약 검토',
-    submit: '협약 전달', reset: '협상 다시 시작', close: '닫기', edit: '수정',
+    remaining: '남은 인장 {count}개', oneRemaining: '남은 인장 1개', insufficient: '인장 두 개 필요', review: '협약 검토',
+    submit: '협약 전달', close: '닫기', edit: '수정',
     revise: '조항 수정', reviseNotice: '조건이 바뀌었습니다. 이 조항을 다시 선택하세요.',
-    accordRecord: '전달한 협약 조항', worlds: '결말 목록 및 되감기', replay: '다시 플레이',
+    ...storyKo,
 };
 
 export const RUSSIA_TEXT = { en, uz, ko };

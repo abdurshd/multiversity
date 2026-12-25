@@ -7,6 +7,14 @@
     "source": "Office of the Historian · Soviet Union",
     "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
     "scenes": {
+      "barricade": {
+        "place": "Moskva · 1991-yil avgusti",
+        "context": "19-avgustda sakkiz kishilik qoʻmita hokimiyatni oʻz qoʻliga olganini aytdi. Moskvaga tanklar kiritildi. Oq uy atrofida odamlar barrikada qurdi.",
+        "question": "Qurolsiz odamlar tankni qanday toʻxtatadi?",
+        "answer": "Tankni oʻzini toʻxtatmaydi. Lekin har bir buyruqni kimdir bajarishi kerak. Oʻsha kecha koʻp zobit va askar odamlar ustiga yurishni istamadi.",
+        "source": "Office of the Historian · Soviet Union",
+        "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      },
       "winter": {
         "place": "Kuz · 1991",
         "context": "Xaritada ushbu muzokaradagi oʻzaro bogʻliqlik tasvirlangan. Har bir chiziq chegara osha yuk yetkazish imkonini bildiradi.",
@@ -20,6 +28,175 @@
   "title": "Soʻnggi Ittifoq",
   "era": "1991 · Hokimiyat, rozilik, omon qolish",
   "beats": {
+    "coup": {
+      "place": {
+        "title": "Moskvadagi Oq uy",
+        "subtitle": "1991-yil 19–20-avgust"
+      },
+      "narration": {
+        "0": {
+          "text": "1991-yil 19-avgust, dushanba. Moskvaga tanklar kirib keldi. Favqulodda holat qoʻmitasi prezident Gorbachyov kasal, endi mamlakatni oʻzimiz boshqaramiz, deb eʼlon qildi."
+        },
+        "1": {
+          "text": "Tushga yaqin Rossiya prezidenti Boris Yelsin oʻz hukumati binosi oldida tank ustiga chiqdi. U hokimiyatni bunday egallash qonunga zid, dedi va xalqni ish tashlashga chaqirdi."
+        },
+        "2": {
+          "text": "Seshanba kechasi bino atrofida minglab odam turibdi. Yomgʻir yogʻyapti. Soat oʻn birdan komendantlik soati boshlanadi, lekin hech kim uyiga ketmayapti."
+        }
+      }
+    },
+    "barricade": {
+      "place": {
+        "title": "Barrikadalar",
+        "subtitle": "1991-yil 20-avgustdan 21-avgustga oʻtar kechasi"
+      },
+      "prompt": "Yarim tungacha",
+      "deeds": {
+        "flask": {
+          "verb": "Issiq choyni olish",
+          "give": "Ekipajga berish",
+          "name": "Tank haydovchisi",
+          "reply": "Issiq choy! Bu kecha toʻqqizinchisiz, hammangizga rahmat. Dvigatel yoniga keling, hali issiq. Kelishsa, birinchi biz eshitamiz."
+        }
+      },
+      "murmurs": {
+        "library": "Onam meni kutubxonada deb oʻylayapti.",
+        "arms": "Chiroqlarni koʻrsangiz, qoʻl ushlashing, faqat qochmang."
+      },
+      "hotspots": {
+        "aug-bus": {
+          "label": "Trolleybuslar",
+          "title": "Trolleybusdan devor",
+          "description": "Trolleybuslar yoʻlni toʻsib turibdi. Odamlar skameyka, quvur, tosh olib kelib uyyapti. Tankni bu uzoq ushlab turolmaydi. Lekin ekipaj ortda odamlar borligini koʻradi."
+        },
+        "aug-leaflets": {
+          "label": "Varaqalar",
+          "title": "Xabar qoʻldan qoʻlga",
+          "description": "Qoʻmita gazetalarning koʻpini yopib qoʻydi. Shuning uchun odamlar Yelsin farmonini koʻchirib tarqatyapti: qoʻmitaning qonuniy kuchi yoʻq, unga boʻysunmang. Varaqalar simyogʻochlarda, avtobuslarda, tanklarda."
+        },
+        "aug-crew": {
+          "label": "Biz tomonga oʻtgan ekipaj",
+          "title": "Bu tomondagi tank",
+          "description": "Dushanba oqshomida bir nechta tank ekipaji binoni qoʻriqlash uchun shu tomonga oʻtdi. Buning ustiga kimdir bayroq bogʻlab qoʻygan. Haydovchi yakshanbadan beri ikki soat uxlagan, odamlar unga tinmay shoʻrva tashiyapti."
+        },
+        "aug-radio": {
+          "label": "Kichkina radio",
+          "title": "«Oqqush koʻli»",
+          "description": "Dushanba kuni davlat televideniyesi balet koʻrsatib, qoʻmita buyruqlarini oʻqib turdi. Rost xabar esa yashik ustidagi shu radiodan keladi. Stansiya oʻchib qolsa, kimdir boshqasini topadi."
+        },
+        "aug-line": {
+          "label": "Barrikadadagi ochiq joy",
+          "title": "Motor ovozi",
+          "description": "Bitta ochiq joy qolgan, uni odamlar oʻzlari bilan toʻsyapti. Narida faralar koʻrinadi. Siz ham safga turing."
+        }
+      }
+    },
+    "night-choice": {
+      "title": "Motorlar yondi",
+      "prompt": "Yarim tundan oʻtdi. Qorongʻida zirhli mashinalar qimirlayapti. Nima qilasiz?",
+      "options": {
+        "stand": {
+          "label": "Qoʻl ushlashib, joyda qolish",
+          "description": "Ochiq joyda boshqalar bilan turasiz. Tosh ham, baqiriq ham yoʻq. Askarlar kimni bosib oʻtishi kerakligini koʻrsin."
+        },
+        "crews": {
+          "label": "Askarlar oldiga borish",
+          "description": "Birinchi tankka choy bilan varaqa olib borasiz. Qoʻrqib turgan bitta qurolli odam hammasini buzib yuborishi mumkin."
+        },
+        "give-way": {
+          "label": "Barrikadani ochish",
+          "description": "Birov oʻlmasidan odamlarni uyiga joʻnatasiz. Binoni qoʻriqlaydigan odam deyarli qolmaydi."
+        }
+      }
+    },
+    "night-stand": {
+      "place": {
+        "title": "Ochiq joy",
+        "subtitle": "1991-yil 21-avgust, yarim tundan keyin"
+      },
+      "narration": {
+        "0": {
+          "text": "Chap yoningizda talaba, oʻng yoningizda tramvay haydovchisi. Ularning qoʻlidan ushlaysiz. Faralar yonadi. Hech kim qimirlamaydi."
+        },
+        "1": {
+          "text": "Bir soat oʻtadi, yana bir soat. Motorlar ishlab turibdi, lekin mashinalar joyidan jilmaydi. Binoni olish haqidagi buyruq bajarilmay qoladi."
+        }
+      }
+    },
+    "night-crews": {
+      "place": {
+        "title": "Birinchi tank",
+        "subtitle": "1991-yil 21-avgust, yarim tundan keyin"
+      },
+      "narration": {
+        "0": {
+          "text": "Lyukdan serjant qaraydi. U oʻn toʻqqiz yoshda. Unga bu yerda ekstremistlar bor, deyishgan. Koʻrgani esa onasi tengi ayol, singlisi tengi qiz va bir choynak choy."
+        },
+        "1": {
+          "text": "U varaqani ikki marta oʻqiydi, ratsiyaga bir narsa deydi. Keyin motorni oʻchiradi. Orqada yana bittasi oʻchadi."
+        }
+      }
+    },
+    "dawn": {
+      "place": {
+        "title": "Moskvadagi Oq uy",
+        "subtitle": "1991-yil 21-avgust"
+      },
+      "narration": {
+        "0": {
+          "text": "Oʻsha kecha shu yerdan bir necha koʻcha narida uch kishi halok boʻldi: Dmitriy Komar, Vladimir Usov va Ilya Krichevskiy. Ertalab odamlar gul qoʻyishyapti."
+        },
+        "1": {
+          "text": "Armiyaga Moskvadan chiqish buyurildi. Tanklar orqaga burildi, odamlar ularning yonida yurib boryapti. Hokimiyatni egallab olganlar uch kun turdi."
+        }
+      }
+    },
+    "night-opened": {
+      "place": {
+        "title": "Ochiq yoʻl",
+        "subtitle": "1991-yil 21-avgust · Agar shunday boʻlganida"
+      },
+      "narration": {
+        "0": {
+          "text": "Odamlar sumkalarini olib, indamay ketishyapti. Birinchi mashina varaqalarni bosib, ochiq joydan oʻtadi."
+        },
+        "1": {
+          "text": "Soat ikkilarda zinada askarlar turibdi. Bu kecha bu yerda hech kimga ozor yetmadi. Ichkarida chiroqlar qavatma-qavat oʻchyapti."
+        }
+      }
+    },
+    "morning-choice": {
+      "place": {
+        "title": "Ertasi kuni ertalab",
+        "subtitle": "1991-yil 21-avgust · Agar shunday boʻlganida"
+      },
+      "title": "Bino qoʻldan ketdi",
+      "prompt": "Oq uy qoʻmita qoʻlida. Moskva jim. Odamlar kim birinchi gapirishini kutyapti.",
+      "options": {
+        "strike": {
+          "label": "Shaharni ish tashlashga chaqirish",
+          "description": "Depolarga, zavodlarga borasiz. Poyezdlar va stanoklar toʻxtasa, buyruq oddiy qogʻoz boʻlib qoladi."
+        },
+        "silence": {
+          "label": "Uyga borib kutish",
+          "description": "Oilangizni bu ishdan chetda saqlaysiz. Qoʻmita bu jimlikni rozilik deb tushunadi."
+        }
+      }
+    },
+    "strike-bridge": {
+      "place": {
+        "title": "Shahar toʻxtadi",
+        "subtitle": "1991-yil avgusti · Agar shunday boʻlganida"
+      },
+      "narration": {
+        "0": {
+          "text": "Avval metro toʻxtadi. Tushga borib zavodlar boʻshab qoldi, maydon esa yana odamga toʻldi, oldingidan oʻn barobar koʻp."
+        },
+        "1": {
+          "text": "Generallar buyruqni kim bergani haqida tortishyapti. Olti kundan keyin askarlar kazarmaga qaytdi, qoʻmita ham yoʻq boʻldi."
+        }
+      }
+    },
     "arrival": {
       "place": {
         "title": "Moskva",
@@ -215,6 +392,18 @@
     }
   },
   "endings": {
+    "committee": {
+      "title": "Jimjit shahar",
+      "subtitle": "Faraziy tarix · Qoʻmita qoldi",
+      "epilogue": {
+        "0": {
+          "text": "Hamma gazeta bir xil matn bosadi. Gorbachyov hamon Qrimda qoʻriqlov ostida, uning kasalligi har hafta yangidan eʼlon qilinadi."
+        },
+        "1": {
+          "text": "Lekin respublikalar boʻysunmaydi. Estoniya bilan Latviya toʻliq mustaqillikni allaqachon eʼlon qilgan. Ittifoq baribir parchalanadi, faqat kechroq va koʻproq qoʻrquv bilan."
+        }
+      }
+    },
     "record": {
       "title": "Hujjatlardagi dekabr",
       "subtitle": "1991-yil 21–25-dekabr",
@@ -242,6 +431,15 @@
       "epilogue": {
         "0": {
           "text": "Respublikalar vakolati cheklangan uyushmani muhokama qilishda davom etmoqda. Navbatdagi qadam yangi ovoz berish va ijro etiladigan bitimlarni tuzishdir."
+        },
+        "1": {
+          "text": "Avgustning oʻsha kechasi qoʻl ushlashib turgan odamlar haligacha koʻchada bir-biri bilan salomlashadi."
+        },
+        "2": {
+          "text": "Birinchi tankdagi serjant qishda uyiga qaytdi. U sizga xat yozdi: biror marta ham oʻq uzmabdi."
+        },
+        "3": {
+          "text": "Bir kechada berib qoʻyilgan narsani qaytarib olish qanchaga tushganini hech kim unutmaydi."
         }
       }
     },
@@ -251,6 +449,15 @@
       "epilogue": {
         "0": {
           "text": "Respublikalar ajralmoqda. Kelishuvlar taʼminotni davom ettirish, aholi huquqlarini himoya qilish va idoralar aloqasini saqlashga xizmat qiladi."
+        },
+        "1": {
+          "text": "Avgustning oʻsha kechasi qoʻl ushlashib turgan odamlar haligacha koʻchada bir-biri bilan salomlashadi."
+        },
+        "2": {
+          "text": "Birinchi tankdagi serjant qishda uyiga qaytdi. U sizga xat yozdi: biror marta ham oʻq uzmabdi."
+        },
+        "3": {
+          "text": "Bir kechada berib qoʻyilgan narsani qaytarib olish qanchaga tushganini hech kim unutmaydi."
         }
       }
     },
@@ -269,6 +476,15 @@
         },
         "3": {
           "text": "Qarama-qarshi buyruqlar sabab fuqarolik idoralari kimning koʻrsatmasiga amal qilishni bilmay qoladi."
+        },
+        "4": {
+          "text": "Avgustning oʻsha kechasi qoʻl ushlashib turgan odamlar haligacha koʻchada bir-biri bilan salomlashadi."
+        },
+        "5": {
+          "text": "Birinchi tankdagi serjant qishda uyiga qaytdi. U sizga xat yozdi: biror marta ham oʻq uzmabdi."
+        },
+        "6": {
+          "text": "Bir kechada berib qoʻyilgan narsani qaytarib olish qanchaga tushganini hech kim unutmaydi."
         }
       }
     }
@@ -291,9 +507,19 @@
       "middle": "Vagonga ikkita hisob yozildi, haydovchi esa yoʻq.",
       "safe": "Onam qoʻngʻiroq qildi. Doʻkon ochiq, javonlari yana toʻla.",
       "cost": "Onamni koʻrish uchun maoshim ruxsatnomalarga ketadi.",
-      "loss": "Oxirgi yuk chegaradan oʻtmadi. Onam doʻkonni yopdi."
+      "loss": "Oxirgi yuk chegaradan oʻtmadi. Onam doʻkonni yopdi.",
+      "night-choice": "Bir qarab ketaman deb kelgandim, kimdir qoʻlimga gʻisht tutqazdi. Qoʻllarim muzlab ketdi, lekin ketmayman.",
+      "morning-choice": "Bizni uyga qoʻyib yuborishdi. Trolleybusda hech kim churq etmadi.",
+      "distribution": "Un Moskvada, koʻmir Donetskda. Qogʻozda ikkalasi ham allaqachon yetkazilgan.",
+      "settlement": "Muhrlarda endi uch davlat bor. Vagonim esa hamon bitta temiryoʻlda yuradi.",
+      "safety": "Bugun meni uyga erta joʻnatishdi. Keyingi poyezdda nima borligini hech kim aytmayapti."
     },
     "notes": {
+      "stand": "Soyabon · Tagida yana ikki kishiga joy bor.",
+      "crews": "Choy · Termosdagi choy hali issiq.",
+      "give-way": "Varaqalar · Butun yoʻlga sochilib yotibdi.",
+      "strike": "Jadval · Bugun depodan birorta poyezd chiqmaydi.",
+      "silence": "Gazeta · Hamma gazetada bir xil matn.",
       "consent": "Imzolar · Har bir respublika javob berishi kerak.",
       "pressure": "Anton · Haydovchi kimning muhrini qabul qiladi?",
       "joint": "Yuk xati · Temiryoʻl uch chegaradan oʻtadi.",
@@ -307,6 +533,10 @@
       "rival": "Anton · Ikkala idora ham boshliq biz deydi."
     },
     "news": {
+      "consent": "Respublikalardan javoblar alohida-alohida keldi. Anton har birini oʻz papkasiga soldi.",
+      "pressure": "Buyruq keldi, lekin ikki idora ikki xil muhr bosdi. Vagon turib qoldi.",
+      "strike": "Yuk stansiyasida jimlik. Haydovchilar kalitlarni stolga qoʻydi.",
+      "silence": "Stansiyada yangi eʼlon: savol bermang. Anton uni ikki marta oʻqidi.",
       "joint": "Umumiy yuk xati keldi. Haydovchi uni qabul qildi.",
       "local": "Eng yaqin doʻkonga un yetdi. Keyingi bekatdan yana qoʻngʻiroq qilishdi.",
       "rights": "Avval rad etilgan talonga muhr bosildi. Fuqaro navbatga qaytdi.",
@@ -316,6 +546,11 @@
       "record": "Hujjatlar arxivga oʻtdi. Haydovchilar yangi koʻrsatma kutmoqda.",
       "coordination": "Bir idoradan javob keldi. Anton kutib turgan yukni joʻnatdi.",
       "rival": "Ikki idora bir-birining ruxsatnomasini bekor qildi. Perron boʻshab qoldi."
+    }
+  },
+  "memories": {
+    "0": {
+      "text": "Bayroq bogʻlangan tank haydovchisi sentyabrda uyiga qaytdi. Xaltasidan sirlangan krujka chiqdi, u ekipajdagilarning hech birinikiga oʻxshamasdi."
     }
   }
 }
