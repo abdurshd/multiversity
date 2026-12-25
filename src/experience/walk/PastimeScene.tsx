@@ -96,6 +96,8 @@ const LOAD: Partial<Record<EnvironmentId, keyof typeof LOADS>> = { 'senate-1825'
 
 interface Scene { metre: number; floor: number }
 
+/** It is somewhere else tomorrow: no wall in the plan of the street, but on the list of what moves. */
+const HERE_TODAY = { passable: true };
 function Cart({ pastime, metre, floor, load }: { pastime: Pastime; load: keyof typeof LOADS } & Scene) {
     const root = useRef<Group>(null), wheels = useRef<Group>(null), body = useRef<Group>(null);
     // people make way for it, and nobody walks through it
@@ -116,7 +118,7 @@ function Cart({ pastime, metre, floor, load }: { pastime: Pastime; load: keyof t
         // lifted off its props while it is pushed
         body.current.rotation.x += ((pushed ? .07 + Math.sin(at.roll * 5) * .004 : 0) - body.current.rotation.x) * (1 - Math.exp(-Math.min(delta, .1) * 8));
     });
-    return <group ref={root} scale={metre}>
+    return <group ref={root} scale={metre} userData={HERE_TODAY}>
         <group position={[0, .468, .18]}><group ref={body}><Model build={LOADS[load]} position={[0, -.468, -.18]} {...plain} /></group></group>
         <group ref={wheels} position={[0, .468, .18]}><Model build={buildWheels} {...plain} /></group>
     </group>;

@@ -120,6 +120,7 @@ export const leninRevolutionScript: ExperienceScript = {
             "hotspots": [
                 {
                     "id": "lenin-bread",
+                    "person": true,
                     "icon": "🍞",
                     "position": [-18.38, 0.32, 10.5],
                     "label": "Bread queue",
@@ -158,6 +159,7 @@ export const leninRevolutionScript: ExperienceScript = {
                 },
                 {
                     "id": "lenin-press",
+                    "person": true,
                     "icon": "📰",
                     "position": [-16.28, 0.32, -22.75],
                     "label": "Printing room",
@@ -625,17 +627,17 @@ export const leninRevolutionScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'court-fire', icon: '🔥', position: [-3.4, .6, -33.4], label: 'The fire',
+                    id: 'court-fire', person: true, icon: '🔥', position: [-3.4, .6, -33.4], label: 'The fire',
                     title: 'Who is here',
                     description: 'A sailor from Kronstadt, a weaver, a soldier who has never seen the front. They are burning the firewood of a school for the daughters of the nobility. The soldier asks what happens tomorrow. Tomorrow, says the weaver, the bread still has to be baked.',
                 },
                 {
-                    id: 'court-gun', icon: '⚙', position: [3.4, .6, -28.6], label: 'The machine gun',
+                    id: 'court-gun', person: true, icon: '⚙', position: [3.4, .6, -28.6], label: 'The machine gun',
                     title: 'From the road nobody can tell',
                     description: 'They pushed it out of the cellar an hour ago, and nobody can find a belt that fits. The gunner has sat down behind it all the same. From the road, he says, nobody can tell.',
                 },
                 {
-                    id: 'court-pass', icon: '🎫', position: [4.4, .6, -51.4], label: 'The sentry',
+                    id: 'court-pass', person: true, icon: '🎫', position: [4.4, .6, -51.4], label: 'The sentry',
                     title: 'A pass of the wrong colour',
                     description: 'The passes have been changed since noon. The sentry holds back a man who swears that he sits on the committee upstairs. They all say that tonight, says the sentry. Then somebody pushes from behind, and everyone is inside.',
                 },
@@ -778,17 +780,17 @@ export const leninRevolutionScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'poll-lists', icon: '📋', position: [-8.6, .6, -34.4], label: 'The lists',
+                    id: 'poll-lists', person: true, icon: '📋', position: [-8.6, .6, -34.4], label: 'The lists',
                     title: 'Nineteen lists',
                     description: 'Nineteen lists hang on the board, each with a number. A soldier asks which one is for peace. Several, says the clerk. And which one for peace and land? Not so many. The soldier stays there for a long time.',
                 },
                 {
-                    id: 'poll-women', icon: '🗳', position: [3.6, .6, -29.4], label: 'The queue',
+                    id: 'poll-women', person: true, icon: '🗳', position: [3.6, .6, -29.4], label: 'The queue',
                     title: 'For the first time',
                     description: 'More than half of those waiting are women. In London and Washington they still may not vote for a parliament. A laundress has scrubbed her hands twice this morning so that they leave no mark on the paper.',
                 },
                 {
-                    id: 'poll-box', icon: '✉', position: [-2.6, .6, -33.6], label: 'The ballot box',
+                    id: 'poll-box', person: true, icon: '✉', position: [-2.6, .6, -33.6], label: 'The ballot box',
                     title: 'Three people who do not trust each other',
                     description: 'Three members from three parties guard the box and do not let each other out of their sight. That is how it should be, says the chairman. You will have to report on the count. You know already that the villages will not vote the way you do.',
                     advancesTo: 'election-rights',
@@ -815,7 +817,7 @@ export const leninRevolutionScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'night-bread', icon: '🕯', position: [4.8, .5, -9.6], label: 'Half a sandwich',
+                    id: 'night-bread', person: true, icon: '🕯', position: [4.8, .5, -9.6], label: 'Half a sandwich',
                     title: 'Bread and candles',
                     description: 'The deputies brought candles, in case the light was cut off, and bread, in case the kitchen was closed. An old man breaks his sandwich in two and holds out half. He knows very well which party you belong to.',
                 },
@@ -825,7 +827,7 @@ export const leninRevolutionScript: ExperienceScript = {
                     description: 'Your people walked out after midnight. A glove is still lying on one of the seats. In the afternoon soldiers fired on a march for this Assembly. There were workers from the Obukhov factory among the dead.',
                 },
                 {
-                    id: 'night-sailor', icon: '⚓', position: [1.6, .5, -14.4], label: 'The sailor',
+                    id: 'night-sailor', person: true, icon: '⚓', position: [1.6, .5, -14.4], label: 'The sailor',
                     title: '“The guard is tired”',
                     description: 'The sailor Zheleznyakov climbs up to the chair and lays a hand on the chairman\'s shoulder. The guard is tired, he says. Please leave the hall. Chernov reads out the land law, faster and faster. Somewhere behind him the first lamps go out.',
                     advancesTo: 'reflection',
@@ -846,12 +848,12 @@ export const leninRevolutionScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'open-peasant', icon: '🌾', position: [6.6, .5, -10.4], label: 'A deputy from the villages',
+                    id: 'open-peasant', person: true, icon: '🌾', position: [6.6, .5, -10.4], label: 'A deputy from the villages',
                     title: 'Sewn into the lining',
                     description: 'He has been on the road for eleven days, by sledge and by train. His mandate is sewn into the lining of his coat. It says: land, and no more soldiers. He wants to know where he has to hand it in.',
                 },
                 {
-                    id: 'open-press', icon: '📰', position: [-5.2, .5, -12.4], label: 'The press table',
+                    id: 'open-press', person: true, icon: '📰', position: [-5.2, .5, -12.4], label: 'The press table',
                     title: 'Count the empty chairs',
                     description: 'There is room for eleven newspapers at this table. Count the empty chairs, says a reporter, and you know what kind of government you are.',
                 },
@@ -881,12 +883,12 @@ export const leninRevolutionScript: ExperienceScript = {
                     description: 'A card with a name lies on every seat. Some of these men are in the city already. They sleep three to a room and come to the gate every morning to ask whether it is today.',
                 },
                 {
-                    id: 'empty-stove', icon: '🔥', position: [7, .5, -10.2], label: 'The stove keeper',
+                    id: 'empty-stove', person: true, icon: '🔥', position: [7, .5, -10.2], label: 'The stove keeper',
                     title: 'How will we know?',
                     description: 'She heats the hall every other day so that the pipes do not burst. Nobody pays her for it. How will we know, she asks, that order has returned? Does somebody write to us?',
                 },
                 {
-                    id: 'empty-key', icon: '🗝', position: [1.6, .5, -14.4], label: 'The key',
+                    id: 'empty-key', person: true, icon: '🗝', position: [1.6, .5, -14.4], label: 'The key',
                     title: 'The last column',
                     description: 'The porter gives you the key and a book to sign. He has kept it since the first Duma. Name, date, time. The last column is headed: Returned.',
                     advancesTo: 'reflection',

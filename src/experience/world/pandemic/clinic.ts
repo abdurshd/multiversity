@@ -81,6 +81,37 @@ export function buildWardDoors() {
     return join(out);
 }
 
+/** Middles of the windows in the wall towards the street. */
+const PANES = [-5.75, -2.75, 3.75, 6.35] as const;
+/** How wide, how high and how far up each is. */
+export const PANE = [2.3, 1.55, 1.02] as const;
+/** The wall towards the street, seen from the ward: aluminium windows with blinds, radiators under them, and room for a pair of doors at x = .55. */
+export function buildStreetWall(wide: number, high: number) {
+    const out: BufferGeometry[] = [], [w, h, up] = PANE, white = '#eef1ef', wall = '#c3d0ce', top = up + h;
+    const slab = (x0: number, x1: number, y0: number, y1: number, tone = wall, deep = .16, z = .08) => out.push(piece(new BoxGeometry(x1 - x0, y1 - y0, deep), tone, [(x0 + x1) / 2, (y0 + y1) / 2, z]));
+    const left = .55 - .92, right = .55 + .92;
+    slab(-wide / 2, left, 0, up); slab(right, wide / 2, 0, up); slab(-wide / 2, wide / 2, top, high); slab(left, right, 2.42, top);
+    slab(-wide / 2, left, .0, .32, '#5f8f8c', .04, -.02); slab(right, wide / 2, 0, .32, '#5f8f8c', .04, -.02);
+    const edges = [-wide / 2, ...PANES.flatMap(x => [x - w / 2, x + w / 2]), wide / 2];
+    for (let i = 0; i < edges.length; i += 2) {
+        const [from, to] = [edges[i], edges[i + 1]];
+        if (from < .55 && to > .55) { slab(from, left, up, top); slab(right, to, up, top); } else if (to > from) slab(from, to, up, top);
+    }
+    PANES.forEach((x, i) => {
+        for (const s of [-1, 1]) out.push(piece(box(.06, h, .1), white, [x + s * (w / 2 - .03), up + h / 2, .03]));
+        out.push(piece(box(w, .06, .1), white, [x, top - .03, .03]), piece(box(w, .06, .1), white, [x, up + .03, .03]), piece(box(.05, h, .08), white, [x + (i % 2 ? .28 : -.28), up + h / 2, .03]), piece(box(w + .16, .04, .26), '#dfe5e3', [x, up - .01, -.05]));
+        // a blind let down a different way at each window
+        const drop = [.5, .24, .74, .34][i];
+        out.push(piece(pipe(.035, w - .08, .035, 14), '#cfd6d4', [x, top - .06, -.06], [0, 0, Math.PI / 2]), piece(new BoxGeometry(w - .14, drop, .008), '#dcdcd0', [x, top - .06 - drop / 2, -.06]), piece(box(w - .12, .025, .025), '#b9c1bf', [x, top - .06 - drop, -.06]));
+        // the radiator
+        for (let k = 0; k < 15; k++) out.push(piece(box(.085, .52, .1, .03), white, [x - .74 + k * .106, .56, -.09]));
+        out.push(piece(pipe(.018, .46, .018, 10), '#d8dedc', [x + .84, .23, -.09]));
+    });
+    // hand rail and bumper, as along the ward
+    for (const [from, to] of [[-wide / 2, left - .1], [right + .1, wide / 2]]) out.push(piece(box(to - from, .02, .03), '#4a8f8c', [(from + to) / 2, up - .06, -.015]));
+    return join(out);
+}
+
 /** A tent for triage: a frame of pipes, a white roof with a sag in it, rolled-up sides and clear windows. */
 export function buildTent(wide = 5, long = 4.2) {
     const out: BufferGeometry[] = [], h = 2.25, top = 3.25, w = wide / 2, l = long / 2, cloth = '#eef1ef';

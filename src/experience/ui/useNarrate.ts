@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { useExperience } from '../store';
 import { sound } from '../audio/sound';
 import { voice, type Spoken } from '../audio/voice';
-import { speech } from '../audio/speech';
+import { hasQuotes, speech } from '../audio/speech';
+import { COMPANY } from '../people/company';
 
 const subscribeMuted = (notify:()=>void) => sound.subscribe(notify);
 
@@ -23,8 +24,9 @@ function characterOf(speaker: string | undefined): string | null {
 /**
  * Speaks `text` whenever it changes and stops when the caller unmounts.
  * `onSpoken` fires only when a voice actually read the whole line.
+ * `atStop`: the line belongs to a stop on a walk. What stands between quotation marks is said by whoever stands there.
  */
-export function useNarrate(text: string | null | undefined, speaker?: string, onSpoken?: () => void) {
+export function useNarrate(text: string | null | undefined, speaker?: string, onSpoken?: () => void, atStop = false) {
     const { i18n } = useTranslation();
     const chapterId = useExperience((s) => s.script?.chapterId);
     const muted = useSyncExternalStore(subscribeMuted, () => sound.muted, () => false);
@@ -34,7 +36,7 @@ export function useNarrate(text: string | null | undefined, speaker?: string, on
     const [state, setState] = useState<Spoken | 'speaking'>('silent');
 
     // the figure who says this line moves its lips, with or without sound; the narrator is nobody on the stage
-    useEffect(() => text ? speech.say(characterOf(speaker), text, !muted) : undefined, [text, speaker, muted]);
+    useEffect(() => text ? speech.say(characterOf(speaker) ?? (atStop && hasQuotes(text) ? COMPANY : null), text, !muted, atStop) : undefined, [text, speaker, muted, atStop]);
 
     useEffect(() => {
         if (!text || !chapterId || muted) return;

@@ -9,7 +9,7 @@ const DYES: [kinds: string, colours: string[]][] = [
     ['officer general', ['#77714f', '#6c6849']],
     ['east-officer east-general', ['#7a7650', '#6d6a4a']],
     ['sailor police police-armed', ['#2f3c52', '#2b3546']],
-    ['civilwar civilwar-rider', ['#2f3f63', '#34456b']],
+    ['civilwar civilwar-rider civilwar-freed', ['#2f3f63', '#34456b']],
     ['guard-1825 officer-1825 officer-1825-bare', ['#2c4a3c', '#29443a']],
     ['musketeer grenadier guard-1793 hussar hessian', ['#2b3f72', '#32477a']],
     ['colonial-man colonial-man-2 colonial-gent colonial-worker colonial-free sansculotte sansculotte-2', ['#5c4a38', '#46628a', '#4e5a4a', '#7a5a44', '#54596a']],

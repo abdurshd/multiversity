@@ -278,7 +278,7 @@ function gettysburgExplore(freed: boolean): ExploreBeat {
             },
             freed
                 ? {
-                      id: 'usct',
+                      id: 'usct', person: 'civilwar-freed',
                       position: [-60, 6, 70],
                       closeUp: { path: [[-41, 11, 82]], lookPath: [[-53, 2.5, 70]], duration: 2 },
                       label: 'New Regiments',
@@ -442,6 +442,7 @@ export const lincolnEraScript: ExperienceScript = {
                 {
                     id: 'telegraph',
                     position: [15, 8.3, -12],
+                    look: [15.4, 3.6, -13.4],
                     closeUp: { path: [[24, 8, 10]], lookPath: [[15, 4.35, -11]], duration: 2 },
                     label: 'Telegraph Office',
                     icon: '⚡',
@@ -579,7 +580,7 @@ export const lincolnEraScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'berth',
+                    id: 'berth', person: 'lincoln',
                     position: [1.5, 2.8, 1.3],
                     closeUp: { path: [[-.7, 2.5, -.7]], lookPath: [[1.45, 1.9, 1.3]], duration: 2 },
                     label: 'The Sick Brother',
@@ -588,7 +589,7 @@ export const lincolnEraScript: ExperienceScript = {
                     description: 'The berth is made for a man of ordinary size, and Lincoln has to fold his legs. He tells a joke in a low voice through the curtain. Tomorrow the newspapers will invent a Scottish cap and a long cloak for him. He is wearing a felt hat a friend gave him in New York.',
                 },
                 {
-                    id: 'widow',
+                    id: 'widow', person: 'victorian-woman',
                     position: [-1.4, 2.8, -5.1],
                     closeUp: { path: [[.7, 2.5, -6.6]], lookPath: [[-1.5, 1.9, -5]], duration: 2 },
                     label: 'Kate Warne',
@@ -597,7 +598,7 @@ export const lincolnEraScript: ExperienceScript = {
                     description: 'In 1856 she answered Pinkerton’s advertisement for detectives. He thought she wanted to be a secretary. In Baltimore she wore a black and white cockade, called herself a Southern lady and listened to the wives. She does not sleep tonight.',
                 },
                 {
-                    id: 'lamon',
+                    id: 'lamon', person: 'victorian-man-2',
                     position: [0, 3.1, -11.2],
                     closeUp: { path: [[.1, 2.8, -8.7]], lookPath: [[0, 2, -11.6]], duration: 2 },
                     label: 'Ward Hill Lamon',
@@ -606,7 +607,7 @@ export const lincolnEraScript: ExperienceScript = {
                     description: 'Lincoln’s old law partner is the only guard he would accept. Under the coat are two pistols, two smaller pistols and two large knives. He offered Lincoln a set as well. Lincoln refused. He did not want to arrive in Washington armed.',
                 },
                 {
-                    id: 'ahead',
+                    id: 'ahead', person: 'victorian-gent',
                     position: [.2, 3.6, -7.3],
                     closeUp: { path: [[.2, 2.8, -4.9]], lookPath: [[.1, 2.3, -7.6]], duration: 2 },
                     label: 'Allan Pinkerton',
@@ -646,7 +647,7 @@ export const lincolnEraScript: ExperienceScript = {
                     description: 'Some cheer for the Union, some for Jefferson Davis, and many have only come to see how tall he is. The chief of police promised to keep the way clear. There is not one policeman to be seen.',
                 },
                 {
-                    id: 'widow',
+                    id: 'widow', person: 'boy',
                     position: [-1.4, 3, -3.4],
                     closeUp: { path: [[.4, 2.8, -1.4]], lookPath: [[-1.6, 2, -3.8]], duration: 2 },
                     label: 'The Passengers',
@@ -655,7 +656,7 @@ export const lincolnEraScript: ExperienceScript = {
                     description: 'Nobody here is reading his newspaper, though everybody holds one. A boy asks his mother if that is the man. She puts her hand over his mouth.',
                 },
                 {
-                    id: 'ahead',
+                    id: 'ahead', person: 'lincoln',
                     position: [0, 3.9, -6.9],
                     closeUp: { path: [[.25, 2.9, -4]], lookPath: [[-.2, 2.6, -7]], duration: 2 },
                     label: 'Mr Lincoln',

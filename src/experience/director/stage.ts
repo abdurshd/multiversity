@@ -6,6 +6,10 @@ import { faces, type Face } from '../people/face';
 /** Most squares a plan may hold. */
 const ROOM = 2.4e6;
 const a = new Vector3(), b = new Vector3(), c = new Vector3(), n = new Vector3(), p = new Vector3(), q = new Vector3();
+const at = new Vector3();
+/** Head and shoulders as points in the picture plane, in metres from the eyes. */
+const HEAD = [[0, 0], [.2, 0], [-.2, 0], [0, .17], [0, -.3], [.3, -.2], [-.3, -.2]] as const;
+const BROW = [[0, 0], [.09, .02], [-.09, .02], [0, -.1]] as const;
 const place = new Matrix4(), ball = new Sphere(), size = new Vector3();
 
 interface Body { x: number; z: number; low: number; high: number; round: number; face?: Face }
@@ -29,6 +33,10 @@ export class Stage {
     private readonly full: Uint8Array;
     private bodies: Body[] = [];
     private readonly work: Generator<void, void>;
+    /** Somebody who may stand in the way: the one over whose shoulder the lens looks. */
+    aside: Face | null = null;
+    /** In a tight place nobody out of a crowd counts as standing in the way: they leave the picture. */
+    through = false;
     ready = false;
 
     constructor(private readonly scene: Object3D, low: Vector3, high: Vector3, readonly metre: number) {
@@ -146,7 +154,7 @@ export class Stage {
 
     private inside(x: number, y: number, z: number, room: number, but?: Face) {
         for (const body of this.bodies) {
-            if (body.face && body.face === but) continue;
+            if (body.face ? body.face === but || body.face === this.aside : this.through) continue;
             const reach = body.round + room;
             if (y > body.low - room && y < body.high + room && (body.x - x) ** 2 + (body.z - z) ** 2 < reach * reach) return true;
         }
@@ -164,33 +172,48 @@ export class Stage {
         return 1;
     }
 
-    private taken(x: number, y: number, z: number, r: number, but?: Face) {
+    /** Whether something stands at this place, within `r` scene units. */
+    taken(x: number, y: number, z: number, r: number, but?: Face) {
         if (this.filled(x, y, z) || this.inside(x, y, z, r, but)) return true;
         return r > 0 && (this.filled(x + r, y, z) || this.filled(x - r, y, z) || this.filled(x, y, z + r) || this.filled(x, y, z - r) || this.filled(x, y + r, z) || this.filled(x, y - r, z));
     }
 
+    /** Whether head and shoulders are seen from there; `eyes`: the eyes and brow will do. */
+    sees(face: Face, from: Vector3, beside: Vector3, m = face.metre, skip = .08, eyes = false) {
+        return (eyes ? BROW : HEAD).every(([x, y]) => this.way(at.copy(face.place).addScaledVector(beside, x * m).setY(face.place.y + y * m), from, 0, skip, face) >= 1);
+    }
+
     /** A place for the lens from which this face fills the picture and nothing stands in between. */
-    closeUp(face: Face, lens: Vector3, tight: boolean): CloseUp | null {
+    closeUp(face: Face, lens: Vector3, tight: boolean): CloseUp | null { return this.frame(face, lens, tight, .08) ?? this.frame(face, lens, tight, .34); }
+
+    /** The same between curtains and seats: wherever the lens just fits and the eyes are seen. */
+    squeezeIn(face: Face, lens: Vector3): CloseUp | null {
+        this.through = true;
+        const shot = this.frame(face, lens, true, .34, true);
+        this.through = false;
+        return shot;
+    }
+
+    /** `skip`: what stands nearer to the head than this, in metres, may cut into the picture. */
+    private frame(face: Face, lens: Vector3, tight: boolean, skip: number, squeezed = false): CloseUp | null {
         const m = face.metre, eyes = face.place.clone(), front = Math.atan2(face.ahead.x, face.ahead.z);
         const turn = Math.atan2(lens.x - eyes.x, lens.z - eyes.z) - front;
         // rather from the side the player has been looking from
         const side = Math.sin(turn) < 0 ? -1 : 1;
         let best: CloseUp | null = null, least = Infinity;
-        const fov = tight ? 37 : 29, spot = new Vector3(), beside = new Vector3(), point = new Vector3();
-        for (const away of [1.8, 2.3, 1.45]) for (const off of [.42, .2, .66, .9, 1.15, -.2, -.42, -.66, -.9]) for (const up of [.02, .16, -.1]) {
+        const fov = tight ? 37 : 29, spot = new Vector3(), beside = new Vector3();
+        for (const away of squeezed ? [1.45, 1.2, 1] : [1.8, 2.3, 1.45]) for (const off of [.42, .2, .66, .9, 1.15, -.2, -.42, -.66, -.9]) for (const up of [.02, .16, -.1]) {
             const cost = Math.abs(off - .42) * (off < 0 ? 1.5 : 1) + Math.abs(away - 1.8) * .7 + Math.abs(up) * 1.6;
             if (cost >= least) continue;
             const yaw = front + off * side;
             spot.set(eyes.x + Math.sin(yaw) * away * m, eyes.y + up * m, eyes.z + Math.cos(yaw) * away * m);
-            if (this.taken(spot.x, spot.y, spot.z, .24 * m, face)) continue;
+            if (this.taken(spot.x, spot.y, spot.z, (squeezed ? .1 : .24) * m, face)) continue;
             beside.set(Math.cos(yaw), 0, -Math.sin(yaw));
-            const open = [[0, 0], [.2, 0], [-.2, 0], [0, .17], [0, -.3], [.3, -.2], [-.3, -.2]].every(([x, y]) =>
-                this.way(point.copy(eyes).addScaledVector(beside, x * m).setY(eyes.y + y * m), spot, 0, .34, face) >= 1);
-            if (!open) continue;
+            if (!this.sees(face, spot, beside, m, skip, squeezed)) continue;
             least = cost;
             // the eyes on the upper third, with room on the side they look to
             const target = eyes.clone().addScaledVector(face.ahead, .16 * m).setY(eyes.y - .11 * m);
-            best = { position: spot.clone(), target, fov };
+            best = { position: spot.clone(), target, fov: squeezed ? 46 : fov };
         }
         return best;
     }

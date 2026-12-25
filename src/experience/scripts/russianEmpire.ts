@@ -88,8 +88,8 @@ export function makeRussianEmpireScript(t: RussiaText): ExperienceScript {
                 evidence({ id: 'space', position: [-8, 3, -4], label: t.spaceLabel, title: t.spaceTitle, description: t.spaceText, icon: '🪑' }, [-1, 5.6, 8], [-9.4, 2.6, -2]),
                 evidence({ id: 'roofs', position: [33, 9, 14], label: t.roofsLabel, title: t.roofsTitle, description: t.roofsText, icon: '🏗️' }, [16, 7, 27], [34, 7, 12]),
                 evidence({ id: 'guns', position: [8, 3, -2], label: t.gunsLabel, title: t.gunsTitle, description: t.gunsText, icon: '💣' }, [1.6, 5, 7.6], [8.6, 2, .4]),
-                evidence({ id: 'drummer', position: [-7.4, 2.6, 12], label: t.boyLabel, title: t.boyTitle, description: t.boyText, icon: '🥁' }, [-3.4, 4.2, 17.6], [-8, 2.2, 11.6]),
-                evidence({ id: 'officers', position: [-10, 3, 14], label: t.officersLabel, title: t.officersTitle, description: t.officersText2, icon: '🕓', advancesTo: 'dusk-choice' }, [-6, 5, 21], [-12, 2.4, 13]),
+                evidence({ id: 'drummer', person: true, position: [-7.4, 2.6, 12], label: t.boyLabel, title: t.boyTitle, description: t.boyText, icon: '🥁' }, [-3.4, 4.2, 17.6], [-8, 2.2, 11.6]),
+                evidence({ id: 'officers', person: true, position: [-10, 3, 14], label: t.officersLabel, title: t.officersTitle, description: t.officersText2, icon: '🕓', advancesTo: 'dusk-choice' }, [-6, 5, 21], [-12, 2.4, 13]),
             ] },
             'dusk-choice': { kind: 'choice', id: 'dusk-choice', environment: 'senate-1825-dusk', title: t.duskTitle, prompt: t.duskPrompt, camera: { position: [-1.2, 5.2, 21.4], target: [-7.4, 3.4, 5] }, options: [
                 { id: 'wait', historical: true, icon: '🕯️', label: t.waitLabel, description: t.waitText, flags: ['russia:waited'], effects: { chaos: 10 }, next: 'guns' },

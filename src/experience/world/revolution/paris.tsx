@@ -171,9 +171,10 @@ function Barricade({ scattered = false }: { scattered?: boolean }) {
         <group position={[0, 0.06, -17]}>
             <Cart at={[-9.6, scattered ? 1.2 : 0, 0.4]} turn={1.4} tipped={scattered} />
             <Cart at={[10.4, 0, -0.2]} turn={-1.2} />
-            <Model build={leftHeap} roughness={0.8} metalness={0} grain="none" />
-            <Model build={rightHeap} roughness={0.8} metalness={0} grain="none" />
-            <CannonProp at={[0, 0.02, 2.15]} turn={-0.09} />
+            {/* people slip through beside the gun */}
+            <Model build={leftHeap} position={[-1.3, 0, 0]} roughness={0.8} metalness={0} grain="none" />
+            <Model build={rightHeap} position={[2.9, 0, 0]} roughness={0.8} metalness={0} grain="none" />
+            <CannonProp at={[-1.7, 0.02, 2.15]} turn={-0.09} />
             <Standard key={String(july)} at={[-5.2, 0.6, -0.4]} colors={july ? cityColours : tricolor} height={6.4} turned={0.25} />
         </group>
     );

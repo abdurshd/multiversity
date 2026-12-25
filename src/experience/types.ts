@@ -59,6 +59,10 @@ export interface Hotspot {
     advancesTo?: string;
     /** Character id who says the description (talking to a person, not reading a sign). */
     speaker?: string;
+    /** The stop is about somebody who stands near it: the figure of this name or kind, or the nearest one. */
+    person?: boolean | string;
+    /** What the eye goes to, when that lies farther off than the stop. */
+    look?: Vec3;
     /** The label already says what to do ("Answer the Envoy"), so it is not put behind "Talk to". */
     deed?: boolean;
     effects?: StatEffects;

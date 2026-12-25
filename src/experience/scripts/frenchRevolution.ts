@@ -190,7 +190,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'bakery',
+                    id: 'bakery', person: true,
                     position: [-12, 4.1, 6],
                     closeUp: { path: [[-5, 5.2, 17]], lookPath: [[-11, 2.05, 7]], duration: 1 },
                     label: 'A Bread Queue',
@@ -201,7 +201,7 @@ export const frenchRevolutionScript: ExperienceScript = {
                     effects: { chaos: 3 },
                 },
                 {
-                    id: 'cockade',
+                    id: 'cockade', person: true,
                     position: [12.4, 4.3, 5],
                     closeUp: { path: [[5.2, 5.1, 19]], lookPath: [[12.5, 2.2, 5]], duration: 1 },
                     label: 'The New Colours',

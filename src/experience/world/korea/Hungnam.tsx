@@ -7,6 +7,7 @@ import { join, piece, pipe } from '../../battle/machines';
 import { Sea } from '../../look/Sea';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
 import type { ClipName } from '../../people/clips';
+import { Notable } from '../../people/Figures';
 import type { Vec3 } from '../../types';
 import { useDone } from '../../walk/deeds';
 import { buildBundle } from '../../walk/things';
@@ -115,7 +116,7 @@ const QUEUE: Member[] = (() => {
 })();
 const SEATED: Member[] = [[-9.2, 21.6, 1.9], [-8.6, 22.4, 2.2], [-9.6, 23.1, 1.6], [7.8, 18.6, -1.4], [8.3, 19.5, -1.8], [-9.8, 6.8, 1.4], [-9.4, 5.7, 1.2]].map(([x, z, facing], i) => ({ kind: ['korea-woman', 'hanbok-woman', 'korea-boy'][i % 3], position: [x, QUAY, z], facing, clip: 'rest', phase: i, tint: COATS()[(i * 2) % 6], size: i % 3 === 2 ? .72 : 1 }));
 const SOLDIERS: Member[] = [
-    { kind: 'm1', position: [4.6, QUAY, 1.9], facing: -1.9, clip: 'urge', phase: 1, tint: '#7b8654' }, { kind: 'm1-c', position: [9.4, QUAY, 1.6], facing: -1.2, clip: 'look', phase: 3, tint: '#6c7753' }, { kind: 'm1', position: [-9.6, QUAY, -8.6], facing: 2.4, clip: 'argue', phase: 5, tint: '#827c57' },
+    { kind: 'm1-c', position: [9.4, QUAY, 1.6], facing: -1.2, clip: 'look', phase: 3, tint: '#6c7753' }, { kind: 'm1', position: [-9.6, QUAY, -8.6], facing: 2.4, clip: 'argue', phase: 5, tint: '#827c57' },
     { kind: 'sailor', position: [9.8, QUAY, -4.9], facing: -1.4, clip: 'urge', phase: 2, tint: '#46536a' }, { kind: 'm1-c', position: [-12.4, QUAY, 12.2], facing: 1.1, clip: 'talk', phase: 4, tint: '#7b8654' },
 ];
 /** They climb the gangway one after another, and at the top they are gone. */
@@ -173,6 +174,7 @@ export function Hungnam() {
                 {put && <Many build={red} spots={ON_PALLET} roughness={.92} metalness={0} grain="none" />}
             </>}
             {!deck && <Crowd key={sailed ? 'left' : 'here'} members={crowd} />}
+            {!deck && !sailed && <Notable model="hyun" at={[4.6, QUAY, 1.9]} facing={-1.9} clip="wait" />}
         </group>
         {FIRES.map(([x, y, z]) => <Fire key={x} position={[x * M, (y + .8) * M, z * M]} scale={2} />)}
         <Lamps points={LAMPS} height={24} lit color="#3c4044" />

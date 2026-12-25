@@ -65,12 +65,12 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
         freight: [-10, 2.6], households: [11.5, -10.5], rights: [0, 2.4], 'winter-continue': [3, -11],
     }, [-10, -6, -2, 2, 6, 10].map((x): Block => [x, -3.3, 3.2]), .05, .95), model: 'witness-union-square-1991' },
     philadelphia: street('statesman', '#344f6d', '#dbb574', [0, 25], [-38, 48, -9, 33], {
-        bell: [-3, 5], 'print-shop': [-35, 30], steeple: [46, 30], hall: [0, -9],
+        bell: [5, 21], 'print-shop': [-35, 30], steeple: [46, 30], hall: [0, -9],
     }, [[-11, 7, 4], [11.4, 8.5, 4], [13, 18.4, 4]]),
     'delaware-1776': { ...street('statesman', '#344f6d', '#dbb574', [1, 22], [-14, 14.6, -7.4, 27], {
         password: [1.6, .4], glover: [4.6, -3.2], guns: [9.6, 3.6], feet: [6.4, 17.6], boat: [2.4, -5.4],
     }, [[-13.3, 7.4, 2], [9.5, 15, 1.8], [-6, 1, 1.7], [-8.8, .4, 1.7], [7.6, 2.1, 1.7], [9.6, 2.4, 1.7], [12.1, 1, 2], [14, 16.4, 2], [-2.4, 13.6, 2], [-1.05, -2.8, 1.1], [-7.4, -6.9, 1.8]], .05, .95), model: 'witness-philadelphia' },
-    'sleeping-car-1861': { ...street('frock-coat', '#493e37', '#c1a577', [0, 1.4], [-.45, .45, -6.4, 1.5], { berth: [-.2, 1.3], widow: [.2, -4.4], lamon: [-.3, -6.3], ahead: [0, -5.6] }, [], .02, .95), model: 'witness-springfield' },
+    'sleeping-car-1861': { ...street('frock-coat', '#493e37', '#c1a577', [0, 1.4], [-.45, .45, -6.4, 1.5], { berth: [-.2, 1.3], widow: [.2, -4.9], lamon: [-.2, -6.3], ahead: [0, -5.6] }, [], .02, .95), model: 'witness-springfield' },
     'paris-1789': street('statesman', '#714033', '#c4ae80', [0, 17], [-11, 11, -32, 22], {
         bakery: [-10, 5], cockade: [10, 5], barricade: [0, -13], bastille: [4, -31],
     }, [[-3.2, -8, 1.2], [8.7 * 1.35, 9.4 * 1.35, 2.2], [-8.4, -17, 4.6], [8.4, -17, 4.6]], .16, .96),
@@ -78,10 +78,10 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
         home: [-16, -5], telegraph: [13, -9], capitol: [0, -54], train: [15, 51], decide: [8, 2],
     }),
     'sarajevo-1914': street('homburg', '#544a3b', '#d2bc9e', [-22.5, -24.4], [-31, 5, -29, -2], {
-        bridge: [-12.6, -28.4], deli: [-29, -19], car: [-8, -16], flags: [4, -19], reformer: [-16, -18],
-    }, [[-10, -16, 3], ...[-34, -26.6, -1.6, 6].map((x): Block => [x, -3.4, 6.9]), [-21.8, -6.8, 2.5], [-6.2, -6.8, 2.5]], .16, .753),
+        bridge: [-24.6, -28.2], deli: [-22.3, -18.4], car: [-11.4, -16.4], flags: [4, -19], reformer: [-16, -18],
+    }, [[-14, -17, 2], ...[-34, -26.6, -1.6, 6].map((x): Block => [x, -3.4, 6.9]), [-21.8, -6.8, 2.5], [-6.2, -6.8, 2.5]], .16, .753),
     'london-1940': street('homburg', '#364459', '#9c896a', [16, 22], [-20, 51, -14, 26], {
-        commons: [-3, -14], 'big-ben': [49, -13], balloons: [32, -6], czechs: [-12, -8], churchill: [4, -4],
+        commons: [-3, -14], 'big-ben': [40, 8], balloons: [32, -6], czechs: [-12, -8], churchill: [4, -4],
     }),
     'seoul-1945': street('suit', '#57534b', '#d7c391', [3, 26], [-12, 12, -48, 34], {
         'gov-general': [0, -48], gate: [11, -20], parallel: [-11, 14], taegukgi: [11, 4], rhee: [0, -6],
@@ -108,7 +108,7 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
         trench: [-12, 56], wire: [16, 56], tank: [-32, 56], sky: [34, 62], decide: [0, 60],
     }, [[0, 60, 2.6], [-7, 62.5, 3], [17, 69.5, 3.4]], 0.12, 0.92),
     'midway-1942': street('fatigues', '#7a5236', '#c9b98f', [3, 41], [-14, 14, -62, 58], {
-        codebreakers: [12.5, 6], dauntless: [-6, -53], yorktown: [-11, 13], 'kido-butai': [13, 22],
+        codebreakers: [9, 17], dauntless: [-6, -53], yorktown: [-11, 13], 'kido-butai': [13, 22],
     }, [[-6, -53, 5], [5, -42, 5], [-6, -29, 5], [4, -18, 5], [-7.4, 24, 5], [12.5, 0, 3.6], [12.5, 5, 3.6], [12.5, 10, 3.6], [12.5, 15, 3.6]], 8.68, 0.82),
     'southwick-1944': street('fatigues', '#4c5f7d', '#c8a24a', [0, 21], [-20, 20, -17, 25], {
         'map-room': [-15, -17], fleet: [7, -14], tides: [15, -17], note: [-10, -11], ike: [1, -12],
@@ -117,7 +117,7 @@ export const streets: Partial<Record<EnvironmentId, Street>> = {
         photos: [-15, -12], 'range-map': [15, -12], chiefs: [-9, 7], president: [0, -9],
     }, [[-9.5, 0, 8], [-3.2, 0, 8], [3.2, 0, 8], [9.5, 0, 8], [0, -9, 2]], 0.2, 2.49),
     'reykjavik-1986': street('suit', '#a5483a', '#d9cfbf', [-4, 22], [-31, 34, -20, 28], {
-        house: [-14, -21], press: [25, 9], sdi: [-27, 12], leaders: [.5, -11],
+        house: [-9, -10], press: [25, 9], sdi: [-27, 12], leaders: [.5, -11],
     }, [[-24, 22, 4.6], [-29, 7, 3.6], [21, 4, 4.4], [27, 4, 4.4], [33, 4, 4.4], [-3, -12, 1.8], [4, -12, 1.8]], 0.1, 1.4),
     // the flag bridge of the command ship, twenty metres long and wide, thirty units above the sea
     'incheon-1950': { ...street('fatigues', '#5c6248', '#c9b98f', [-30, 253.4], [-47, -13, 236, 262.4], {
@@ -141,6 +141,9 @@ export const metreOf = (id: string, place: EnvironmentId) => figureScale(id, pla
 
 export const useStreetView = create<{ overhead: boolean }>(() => ({ overhead: false }));
 
+/** Narrow places: how near to a stop the player comes before it opens. */
+const REACH: Partial<Record<EnvironmentId, number>> = { 'incheon-1950': 1.9, 'sleeping-car-1861': 1 };
+
 /** The original authored orbit and close-ups are always a toggle away. */
 export function useStreetBeat(): Beat | null {
     const beat = useCurrentBeat();
@@ -151,10 +154,10 @@ export function useStreetBeat(): Beat | null {
         if (!route) return beat;
         return {
             ...beat,
-            walk: beat.environment === 'sarajevo-1914' ? { ...route.zone, facing: 0 } : beat.environment === 'incheon-1950' ? { ...route.zone, reach: 1.9 } : route.zone,
+            walk: beat.environment === 'sarajevo-1914' ? { ...route.zone, facing: 0 } : REACH[beat.environment] ? { ...route.zone, reach: REACH[beat.environment] } : route.zone,
             hotspots: beat.hotspots.map(spot => {
                 const stop = route.stops[spot.id];
-                return stop ? { ...spot, position: [stop[0], route.zone.start[1] > 2 ? route.zone.start[1] + .4 : 1, stop[1]] } : spot;
+                return stop ? { ...spot, look: spot.look ?? spot.position, person: spot.person ?? false, position: [stop[0], route.zone.start[1] > 2 ? route.zone.start[1] + .4 : 1, stop[1]] } : spot;
             }),
         };
     }, [beat, overhead]);

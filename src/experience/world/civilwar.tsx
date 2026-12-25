@@ -30,6 +30,7 @@ import { RailFence, WindowGrid, colonialMats, gableGeometry } from './colonial';
 import { Building } from './Building';
 import { ASHLAR, buildCapitol, buildHomesteads, buildLincolnHome, buildStatehouse, buildStores, buildWhiteHouse, HOME_METRE, type Homestead } from './civilwar/buildings';
 import { Model } from './Model';
+import { Knoll } from './civilwar/Knoll';
 import { UnionLine } from './civilwar/UnionLine';
 import { buildBarrel, buildCarriage } from '../battle/machines';
 import { Aftermath } from './aftermath/Aftermath';
@@ -293,31 +294,6 @@ export function FieldGun({ position, rotation = 0 }: { position: [number, number
             <Model build={buildBarrel} paint="#a27c3c" position={[0, 2.04, 0.6]} rotation={[-0.06, 0, 0]} scale={2} roughness={0.34} metalness={0.7} />
         </group>
     );
-}
-
-/** Low rounded hill. */
-function Hill({ position, radius, height, color = '#6f8a4c' }: { position: [number, number, number]; radius: number; height: number; color?: string }) {
-    const geometry = useMemo(() => {
-        const g = new THREE.PlaneGeometry(2, 2, 27, 27).rotateX(-Math.PI / 2);
-        const p = g.attributes.position;
-        const colors = new Float32Array(p.count * 3);
-        const base = new THREE.Color(color);
-        const tint = new THREE.Color();
-        for (let i = 0; i < p.count; i++) {
-            const x = p.getX(i), z = p.getZ(i);
-            const r = Math.hypot(x, z);
-            const shape = Math.max(0, 1 - r * r);
-            const detail = Math.sin(x * 13 + z * 2) * Math.sin(z * 10) * 0.085;
-            p.setY(i, shape * shape * (1 + detail) - 0.018);
-            tint.copy(base).multiplyScalar(0.88 + (1 + Math.sin(x * 11 + z * 9)) * 0.083).toArray(colors, i * 3);
-        }
-        g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-        g.computeVertexNormals();
-        return g;
-    }, [color]);
-    return <mesh position={position} scale={[radius, height, radius]} geometry={geometry} receiveShadow>
-        <meshStandardMaterial vertexColors roughness={1} />
-    </mesh>;
 }
 
 /** Instanced clapboard frame houses with gable roofs. */
@@ -613,8 +589,8 @@ export function CharlestonHarbor() {
             <FortSumter evacuating={evacuation} shelling={shelling} />
             <Relief departing={evacuation}/>
             {[[-91, -60, 46], [103, -70, 49]].map(([x, z, width]) => <group key={x}>
-                <Hill position={[x, 0.12, z]} radius={width} height={3.6} color="#a28b69" />
-                <Hill position={[x + (x < 0 ? -19 : 19), 0.12, z - 25]} radius={width * 1.22} height={5.3} color="#756b50" />
+                <Knoll position={[x, 0.12, z]} radius={width} height={3.6} color="#a28b69" />
+                <Knoll position={[x + (x < 0 ? -19 : 19), 0.12, z - 25]} radius={width * 1.22} height={5.3} color="#756b50" />
             </group>)}
             {batteries.map((b, i) => (
                 <group key={i}>
@@ -633,7 +609,7 @@ export function CharlestonHarbor() {
                 <ReliefVessel position={evacuation ? [20, 0.15, 25] : [5, 0.15, 52]} yaw={evacuation ? Math.PI + 0.72 : -0.79} flag={flagTexture('us')} />
             </group>
             {!evacuation && <ReliefVessel position={[31, 0.18, 60]} yaw={-0.68} flag={flagTexture('us')} />}
-            <Hill position={[0, -1.2, -262]} radius={150} height={3.2} color="#8a7c5c" />
+            <Knoll position={[0, -1.2, -262]} radius={150} height={3.2} color="#8a7c5c" />
             <group position={[0, 1.5, -250]}>
                 <FrameHouses seed={91} count={40} inner={0} outer={120} />
             </group>
@@ -703,8 +679,8 @@ export function AntietamField() {
                 <MarchingRanks position={[-42, 0, -32]} angle={-0.71} retreat columns={6} rows={4} />
             </>}
             {id === 'confederacy-antietam' && <LincolnEndingCamera position={[-2, 10, 28]} target={[-26, 4, -26]} />}
-            <Hill position={[-40, 0, -240]} radius={90} height={14} color="#6f8a4c" />
-            <Hill position={[110, 0, 120]} radius={70} height={10} color="#6f8a4c" />
+            <Knoll position={[-40, 0, -240]} radius={90} height={14} color="#6f8a4c" />
+            <Knoll position={[110, 0, 120]} radius={70} height={10} color="#6f8a4c" />
             <Cornfield x0={-99} x1={-42} z0={-68} z1={5} />
             {/* the Dunker Church, whitewashed brick */}
             <group position={[-49, 0, -77]}>
@@ -794,7 +770,7 @@ export function GettysburgField() {
                 <Flag position={[-8, 0, 60.4]} kind="us" height={8.4} size={1.25} />
                 {!delayed && <Flag position={[-55, 0, 66.5]} kind="us" height={8} size={1.15} />}
                 <MarchingRanks position={[-10, 0, 56]} columns={delayed ? 6 : 10} rows={2} />
-                {!delayed && <MarchingRanks position={[-62, 0, 69]} columns={8} rows={4} />}
+                {!delayed && <MarchingRanks position={[-62, 0, 69]} columns={8} rows={4} freed />}
                 {delayed && <group position={[-48, 0, 68]}>
                     <Blocks pieces={[
                         { position: [0, 1.71, 0], size: [2.7, 0.18, 1.7], color: '#82573c' },
@@ -812,10 +788,10 @@ export function GettysburgField() {
             </>}
             {id === 'confederacy-wins' && <LincolnEndingCamera position={[-4, 16, 85]} target={[-33, 3, 37]} />}
             {/* Cemetery Ridge, the Union line, and the Round Tops to the south */}
-            <Hill position={[0, 0, field ? 262 : 222]} radius={96} height={9} color="#6c8549" />
-            <Hill position={field ? [238, -1, 66] : [120, 0, 50]} radius={field ? 74 : 30} height={field ? 15 : 22} color="#5f7a42" />
-            <Hill position={field ? [330, -1, 100] : [160, 0, 70]} radius={field ? 105 : 40} height={field ? 27 : 34} color="#567038" />
-            <Hill position={field ? [-196, -1, 74] : [-130, 0, 70]} radius={field ? 62 : 36} height={field ? 9 : 14} color="#6c8549" />
+            <Knoll position={[0, 0, field ? 262 : 222]} radius={96} height={9} color="#6c8549" />
+            <Knoll position={field ? [238, -1, 66] : [120, 0, 50]} radius={field ? 74 : 30} height={field ? 15 : 22} color="#6f7f45" rocks={field ? 90 : 66} woods={field ? 40 : 14} open={-1.9} />
+            <Knoll position={field ? [330, -1, 100] : [160, 0, 70]} radius={field ? 105 : 40} height={field ? 27 : 34} color="#5f7440" woods={field ? 120 : 46} />
+            <Knoll position={field ? [-196, -1, 74] : [-130, 0, 70]} radius={field ? 62 : 36} height={field ? 9 : 14} color="#6c8549" woods={9} />
             {/* the stone wall and the Angle */}
             <group position-y={field ? 7.4 : 0}>
             <StoneWall from={[-70, angle + 8]} to={[-6, angle + 8]} />

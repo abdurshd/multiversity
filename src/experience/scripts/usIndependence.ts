@@ -255,7 +255,6 @@ export const usIndependenceScript: ExperienceScript = {
             hotspots: [
                 {
                     id: 'bell',
-                    closeUp: { path: [[1, 25.8, -23]], lookPath: [[0, 25.63, -32]], duration: 1 },
                     position: [0, 28, -20],
                     label: 'The State House Bell',
                     icon: '🔔',
@@ -279,6 +278,7 @@ export const usIndependenceScript: ExperienceScript = {
                     id: 'steeple',
                     closeUp: { path: [[74, 24, 120]], lookPath: [[55.5, 18.5, 54]], duration: 1 },
                     position: [52, 15, 49],
+                    look: [88, 34, -28],
                     label: 'Christ Church',
                     icon: '⛪',
                     title: 'The Tallest Building in America',
@@ -431,7 +431,7 @@ export const usIndependenceScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'password',
+                    id: 'password', person: true,
                     position: [-1.05, 3.9, -2.8],
                     closeUp: { path: [[1.9, 3.1, 1.6]], lookPath: [[-1, 2.7, -2.8]], duration: 2 },
                     label: 'General Washington',
@@ -440,7 +440,7 @@ export const usIndependenceScript: ExperienceScript = {
                     description: 'A doctor who called on him two days ago saw him writing the same few words on small scraps of paper. One fell to the floor. It was the password for tonight: "Victory or Death."',
                 },
                 {
-                    id: 'glover',
+                    id: 'glover', person: true,
                     position: [6.3, 3.6, -7],
                     closeUp: { path: [[2.6, 3, -1.8]], lookPath: [[6.4, 1.9, -7.4]], duration: 2 },
                     label: 'The Marblehead Men',
@@ -449,7 +449,7 @@ export const usIndependenceScript: ExperienceScript = {
                     description: 'Colonel Glover’s regiment comes from the fishing town of Marblehead. Black and white sailors pull at the same oars. Tonight they are to bring 2,400 men, their horses and eighteen guns through the ice, and not one of them may drown.',
                 },
                 {
-                    id: 'guns',
+                    id: 'guns', person: true,
                     position: [12.1, 3, 1],
                     closeUp: { path: [[8.4, 2.6, 5.6]], lookPath: [[12.2, 1.4, 1]], duration: 2 },
                     label: 'Knox’s Guns',
@@ -459,7 +459,7 @@ export const usIndependenceScript: ExperienceScript = {
                     effects: { strength: 3 },
                 },
                 {
-                    id: 'feet',
+                    id: 'feet', person: true,
                     position: [9.5, 3, 15],
                     closeUp: { path: [[5.6, 2.8, 19.6]], lookPath: [[9.5, 1.4, 15]], duration: 2 },
                     label: 'The Fire',
@@ -468,7 +468,7 @@ export const usIndependenceScript: ExperienceScript = {
                     description: 'Some of the men have wrapped their feet in sacking. An officer who came after them could follow the regiment by the spots of blood in the snow. In six days most of them are free to go home.',
                 },
                 {
-                    id: 'boat',
+                    id: 'boat', person: true,
                     position: [2.4, 3.4, -11],
                     closeUp: { path: [[3.6, 3.6, -4]], lookPath: [[2.4, 1, -22]], duration: 2 },
                     label: 'Into the Boat',
@@ -622,7 +622,7 @@ export const usIndependenceScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'password',
+                    id: 'password', person: true,
                     position: [-1.05, 3.9, -2.8],
                     closeUp: { path: [[1.9, 3.1, 1.6]], lookPath: [[-1, 2.7, -2.8]], duration: 2 },
                     label: 'The Officers',
@@ -631,7 +631,7 @@ export const usIndependenceScript: ExperienceScript = {
                     description: 'The password for tonight is "Victory or Death." Nobody here has thought of a third possibility, and it is in your pocket.',
                 },
                 {
-                    id: 'glover',
+                    id: 'glover', person: true,
                     position: [6.3, 3.6, -7],
                     closeUp: { path: [[2.6, 3, -1.8]], lookPath: [[6.4, 1.9, -7.4]], duration: 2 },
                     label: 'The Marblehead Men',
@@ -640,7 +640,7 @@ export const usIndependenceScript: ExperienceScript = {
                     description: 'Colonel Glover’s regiment comes from the fishing town of Marblehead. Black and white sailors pull at the same oars. Tonight they are to bring 2,400 men, their horses and eighteen guns through the ice, and not one of them may drown.',
                 },
                 {
-                    id: 'guns',
+                    id: 'guns', person: true,
                     position: [12.1, 3, 1],
                     closeUp: { path: [[8.4, 2.6, 5.6]], lookPath: [[12.2, 1.4, 1]], duration: 2 },
                     label: 'Knox’s Guns',
@@ -650,7 +650,7 @@ export const usIndependenceScript: ExperienceScript = {
                     effects: { strength: 3 },
                 },
                 {
-                    id: 'feet',
+                    id: 'feet', person: true,
                     position: [9.5, 3, 15],
                     closeUp: { path: [[5.6, 2.8, 19.6]], lookPath: [[9.5, 1.4, 15]], duration: 2 },
                     label: 'The Fire',
@@ -659,7 +659,7 @@ export const usIndependenceScript: ExperienceScript = {
                     description: 'Some of the men have wrapped their feet in sacking. An officer who came after them could follow the regiment by the spots of blood in the snow. In six days most of them are free to go home.',
                 },
                 {
-                    id: 'boat',
+                    id: 'boat', person: true,
                     position: [2.4, 3.4, -11],
                     closeUp: { path: [[3.6, 3.6, -4]], lookPath: [[2.4, 1, -22]], duration: 2 },
                     label: 'Into the Boat',
@@ -1018,12 +1018,12 @@ export const usIndependenceScript: ExperienceScript = {
                     description: 'Most of the people digging here ran away from farms like yours. The British promise freedom to anyone who leaves a rebel master. Smallpox is killing them in the woods behind the camp, and when the food runs short, Cornwallis will drive the sick ones out.',
                 },
                 {
-                    id: 'kettles', position: [-22.8, 4.6, 3.2], label: 'The Kettles', icon: '🍲',
+                    id: 'kettles', person: true, position: [-22.8, 4.6, 3.2], label: 'The Kettles', icon: '🍲',
                     title: 'What Soldiers Say',
                     description: 'Half of this company has the fever, and the rest have eaten salt pork and old biscuit for a week. They say all this in front of you. It never crosses their minds that a servant can remember.',
                 },
                 {
-                    id: 'river', position: [4, 7, -44], label: 'The York River', icon: '⛵',
+                    id: 'river', position: [4, 7, -34], look: [4, 5, -150], label: 'The York River', icon: '⛵',
                     title: 'Deep Water',
                     description: 'Warships can sail right up to the town, so Cornwallis has put his back to the river and waits for the Royal Navy. But whoever holds the bay behind him also holds his army.',
                 },

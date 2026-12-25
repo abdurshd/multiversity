@@ -165,15 +165,15 @@ export function WashingtonAction({ id }: { id: string }) {
     return null;
 }
 
-export function MarchingRanks({ position, columns = 5, rows = 3, retreat = false, angle = 0, confederate = false }: {
-    position: Vec3; columns?: number; rows?: number; retreat?: boolean; angle?: number; confederate?: boolean;
+export function MarchingRanks({ position, columns = 5, rows = 3, retreat = false, angle = 0, confederate = false, freed = false }: {
+    position: Vec3; columns?: number; rows?: number; retreat?: boolean; angle?: number; confederate?: boolean; /** One of the new regiments of Black soldiers. */ freed?: boolean;
 }) {
     const motion = useRef<THREE.Group>(null);
     const members = useMemo(() => {
         const rand = mulberry32(71);
         const cloth = confederate ? ['#8d8878', '#9a917c', '#7f7a6c', '#a08c6c'] : ['#3d5373', '#445b7c', '#394d6b'];
         return Array.from({ length: columns * rows }, (_, i): Member => ({
-            kind: 'civilwar',
+            kind: freed ? 'civilwar-freed' : 'civilwar',
             position: [
                 (i % columns - (columns - 1) / 2) * 1.75 + (rand() - .5) * (retreat ? 1.2 : .25), 0,
                 Math.floor(i / columns) * 2.3 + (rand() - .5) * (retreat ? 2.6 : .3),
@@ -184,7 +184,7 @@ export function MarchingRanks({ position, columns = 5, rows = 3, retreat = false
             phase: rand() * 9,
             tint: cloth[i % cloth.length],
         }));
-    }, [columns, rows, retreat, confederate]);
+    }, [columns, rows, retreat, confederate, freed]);
     useFrame(({ clock }) => {
         if (motion.current && retreat) motion.current.position.z = Math.min(26, clock.elapsedTime * .9);
     });

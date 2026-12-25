@@ -333,7 +333,7 @@ export const koreanWarScript: ExperienceScript = {
                     effects: { freedom: 2 },
                 },
                 {
-                    id: 'rhee',
+                    id: 'rhee', person: 'rhee',
                     position: [0, 2.2, -6],
                     closeUp: { path: [[2.1, 5.5, 11.6]], lookPath: [[0, 4.27, -6]], duration: 1 },
                     label: 'Syngman Rhee',
@@ -421,7 +421,7 @@ export const koreanWarScript: ExperienceScript = {
                     description: '"My sister lives behind that hill. In the evening I can see the smoke from her kitchen. I have written to her that I am well. Will it be there by Thursday?"',
                 },
                 {
-                    id: 'mail-post', position: [11, 6, 3], label: 'The Postman from the North', icon: '📮',
+                    id: 'mail-post', person: true, position: [11, 6, 3], label: 'The Postman from the North', icon: '📮',
                     title: 'Sign Here',
                     description: '"Sign here, comrade, and count them. They say in Pyongyang that the talks in Seoul are nearly over. The big men cannot agree who may sit at the table. We two have managed with this one."',
                     advancesTo: 'ballot-choice',
@@ -510,7 +510,7 @@ export const koreanWarScript: ExperienceScript = {
                     description: '"You are his son! He was here an hour ago and bought far too many persimmon seedlings. He said that if you come by, you should carry them home. It is only sixty kilometres."',
                 },
                 {
-                    id: 'open-paper', position: [4, 6.5, -58], label: 'The Woman with the Newspaper', icon: '📰',
+                    id: 'open-paper', person: true, position: [4, 6.5, -58], label: 'The Woman with the Newspaper', icon: '📰',
                     title: 'Two Generous Friends',
                     description: '"Moscow offers us a dam and Washington offers us a railway. Both would also like to leave a few soldiers here to look after them. The cabinet votes tomorrow. What do they say in Seoul?"',
                     advancesTo: 'bloc-choice',
@@ -595,7 +595,7 @@ export const koreanWarScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'last-father', position: [4, 9, 4.8], label: 'Your Father', icon: '👋',
+                    id: 'last-father', position: [4, 9, 4.8], look: [4, 8, -61], label: 'Your Father', icon: '👋',
                     title: 'Forty Steps',
                     description: 'He lifts one arm. You lift yours. He points to his ear and shakes his head: he cannot hear you. So you both stand there for a while and let the guards wait.',
                 },
@@ -605,7 +605,7 @@ export const koreanWarScript: ExperienceScript = {
                     description: '"Quiet, except for the dogs. Half my company goes home on leave on Saturday, for the harvest. The officers have a dance in Seoul. You should get some sleep too, postman."',
                 },
                 {
-                    id: 'last-letter', position: [11, 6, 3], label: 'The Postman from the North', icon: '📷',
+                    id: 'last-letter', person: true, position: [11, 6, 3], label: 'The Postman from the North', icon: '📷',
                     title: 'Half a Photograph',
                     description: 'He counts slowly and pushes an envelope under your list. In it lies your father’s letter, with half of a photograph; Sun-i has the other half. Then he says, without moving his lips: "They have laid new rails at our station. At night. The trains that come in do not bring post."',
                     advancesTo: 'warning-choice',
@@ -720,7 +720,7 @@ export const koreanWarScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'night-hill', position: [-50, 18, 6], label: 'The Hillside', icon: '🔥',
+                    id: 'night-hill', position: [-50, 18, 6], look: [-110, 30, 10], label: 'The Hillside', icon: '🔥',
                     title: 'Everybody’s Last Address',
                     description: 'Half of Korea has fled to this town. Seoul lives on that slope, and Daejeon behind it. Tonight they burn what they cannot carry.',
                 },
@@ -730,7 +730,7 @@ export const koreanWarScript: ExperienceScript = {
                     description: '"If we lose each other, we meet at the bridge in Pusan." Every family said it before they left. From tomorrow on it is not a place where one can wait.',
                 },
                 {
-                    id: 'night-boat', position: [-6, 12, -46], label: 'The Fishing Boat', icon: '⛵',
+                    id: 'night-boat', person: true, position: [-6, 12, -46], label: 'The Fishing Boat', icon: '⛵',
                     title: 'One More',
                     description: '"I can take one more," says the fisherman. "One man, or the weight of one man. The strait is rough and I have children on board. Quickly."',
                     advancesTo: 'last-boat-choice',
@@ -840,7 +840,7 @@ export const koreanWarScript: ExperienceScript = {
                     description: 'More than two hundred ships and seventy thousand men, including Korean Marines. One navy planner said: "We drew up a list of every natural and geographic handicap, and Inchon had \'em all."',
                 },
                 {
-                    id: 'macarthur',
+                    id: 'macarthur', person: 'macarthur',
                     position: [-82.1, 6.1, 167.6],
                     closeUp: { path: [[-31, 34.6, 233]], lookPath: [[-34.5, 32.5, 240]], duration: 1 },
                     label: 'MacArthur',
@@ -1225,7 +1225,7 @@ export const koreanWarScript: ExperienceScript = {
                     description: 'Twice a day the bridge rises for the ships, and the trams wait. For a quarter of an hour nobody can go anywhere. It is the best time to look into faces.',
                 },
                 {
-                    id: 'bridge-market', position: [-62, 14, 6], label: 'The Market', icon: '🥫',
+                    id: 'bridge-market', person: true, position: [-62, 14, 6], label: 'The Market', icon: '🥫',
                     title: 'Everything Is for Sale',
                     description: 'Army soup, army blankets, one shoe, a wedding ring, a violin without strings. "That violin came all the way from Pyongyang," says the woman. "On my back. I cannot play it."',
                 },

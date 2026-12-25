@@ -19,6 +19,7 @@ import { Murmurs } from './Murmurs';
 import { StreetLife } from './StreetLife';
 import { groundAt, surveyGround, type Footing } from './footing';
 import { forgetAll, leave, pause, settle, stand, take, useSettled } from './leisure';
+import { Company } from './Company';
 import { MarkPilot } from './MarkPilot';
 import { cartAt, pastimeNear, struck, useLeisure } from './pastimes';
 import { Pastimes } from './PastimeScene';
@@ -40,6 +41,8 @@ const WARM = .55;
 /** Stop this far from a hotspot instead of standing on top of it. */
 const REACH = 6.5;
 const NEAR = 10;
+/** Metres between two who talk, at most. */
+const TALK = 1.9;
 /** The other hand hangs as it was. */
 const LOOSE = { x: 0, y: 0, z: 0, weight: 0 };
 const KEYS: Record<string, [number, number]> = {
@@ -136,7 +139,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
     useFrame(({ camera, clock, scene }, delta) => {
         const dt = Math.min(delta, 0.1);
         if (!walker.plan && ++settling.current > 3) {
-            const plan = surveyStreet(scene, zone.bounds, zone.start[1], true, metre);
+            const plan = surveyStreet(scene, zone.bounds, zone.start[1], true, metre, true);
             for (const { at, carry } of beat.deeds ?? []) for (const [x, , z] of carry ? [at, carry.to] : [at]) openUp(plan, x, z, metre * 1.7);
             walker.plan = plan;
             footing.current = surveyGround(scene, zone.bounds, zone.start[1], metre);
@@ -182,8 +185,12 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                 if (planned.current !== goal) {
                     planned.current = goal;
                     const here: FieldPoint = [position.x, position.z], there: FieldPoint = [goal.x, goal.z];
-                    const reach = walker.goalHotspot ? (zone.reach ?? REACH - .4) : walker.goalAct ? Math.max(1.3, metre * .95) : walker.goalRest ? Math.max(1.2, metre * .9) : .4;
-                    const around = plan && walkAround(zone, here, there, reach, (x, z) => walled(plan, x, z));
+                    const reach = walker.goalHotspot ? (zone.reach ?? Math.min(REACH - .4, metre * TALK)) : walker.goalAct ? Math.max(1.3, metre * .95) : walker.goalRest ? Math.max(1.2, metre * .9) : .4;
+                    // a handcart left in the way is walked round as well
+                    const carts = walker.movers.filter(m => m.cart && m.cart !== walker.goalRest?.id);
+                    const shut = (x: number, z: number) => !!plan && walled(plan, x, z) || carts.some(m => Math.hypot(m.x - x, m.z - z) < m.r + metre * .3);
+                    const free = (far: number) => plan && walkAround(zone, here, there, far, shut);
+                    const around = free(reach) || (walker.goalHotspot && !zone.reach ? free(REACH - .4) : null);
                     if (plan && !around && import.meta.env.DEV) console.warn('No free way in', beat.id, 'to', walker.goalHotspot ?? walker.goalAct ?? there);
                     route.current = around ?? walkRoute(zone, here, there, reach);
                 }
@@ -205,7 +212,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
                     walker.goalAct = null;
                     walker.goal = null;
                     walker.goalHotspot = null;
-                    if (id && Math.hypot(position.x - goal.x, position.z - goal.z) <= REACH) {
+                    if (id && Math.hypot(position.x - goal.x, position.z - goal.z) <= NEAR) {
                         state.visitHotspot(id);
                         state.openHotspot(id);
                     }
@@ -234,7 +241,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
             // face the person or the thing you stopped for
             const spot = beat.hotspots.find(h => h.id === open);
             if (spot) {
-                const off = Math.atan2(spot.position[0] - position.x, spot.position[2] - position.z) - heading.current;
+                const [x, , z] = spot.look ?? spot.position, off = Math.atan2(x - position.x, z - position.z) - heading.current;
                 heading.current += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt * 4));
             }
         }
@@ -439,6 +446,7 @@ export function PlayerWalker({ beat, def }: { beat: ExploreBeat; def: CharacterD
             <StreetLife place={beat.environment} metre={metre} floor={zone.start[1]} />
             <Pastimes place={beat.environment} metre={metre} floor={zone.start[1]} />
             <Traces place={beat.environment} metre={metre} tread={tread} />
+            <Company beat={beat} floor={zone.start[1]} metre={metre} />
             <MarkPilot />
             {/* invisible floor that takes clicks and taps: go there */}
             <mesh

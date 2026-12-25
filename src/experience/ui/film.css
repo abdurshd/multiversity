@@ -484,14 +484,15 @@
 .stage .mv-experience .mv-subtitle-lore .mv-primary:focus-visible { outline: 2px solid #fff8e8b0; outline-offset: 3px; box-shadow: none; }
 /* what people say in passing, over their heads */
 .stage .mv-experience .mv-murmur {
-  max-width: 17rem;
+  max-width: 21rem;
   translate: 0 calc(-50% - 20px - var(--lift, 0px));
-  padding: 0;
+  padding: 14px 34px;
   border-radius: 0;
-  background: none;
+  /* a breath of shade instead of a box, for snow and noon skies */
+  background: radial-gradient(closest-side, #04080ba8, #04080b70 55%, transparent);
   box-shadow: none;
-  color: #fff8e8;
-  font: normal clamp(15px, 1.2vw, 19px)/1.3 var(--display);
+  color: #fffaf0;
+  font: normal clamp(16px, 1.3vw, 21px)/1.3 var(--display);
   text-wrap: balance;
   text-shadow: 0 1px 2px #000, 0 0 5px #000c, 0 0 14px #000a;
 }

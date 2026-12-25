@@ -124,6 +124,7 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "aug-leaflets",
+          "person": true,
           "icon": "📄",
           "position": [23.45, 3.32, 11.2],
           "label": "Leaflets",
@@ -143,6 +144,7 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "aug-crew",
+          "person": true,
           "icon": "🌼",
           "position": [-5.95, 5.42, 19.95],
           "label": "The crew that turned",
@@ -181,6 +183,7 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "aug-line",
+          "person": true,
           "icon": "🤝",
           "position": [10.85, 4.55, -16.45],
           "label": "The gap in the barricade",
@@ -570,6 +573,7 @@ export const ussrCollapseScript: ExperienceScript = {
       "hotspots": [
         {
           "id": "mandates",
+          "person": true,
           "icon": "🤝",
           "position": [-14.61, 3.32, -12.44],
           "label": "Republic delegations",
@@ -745,6 +749,7 @@ export const ussrCollapseScript: ExperienceScript = {
       "hotspots": [
         {
           "id": "freight",
+          "person": true,
           "icon": "🚂",
           "position": [-7.61, 1.99, -3.26],
           "label": "Freight ledger",
@@ -764,6 +769,7 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "households",
+          "person": true,
           "icon": "🏠",
           "position": [12.18, 1.91, -11.85],
           "label": "Social guarantees",
@@ -783,6 +789,7 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "rights",
+          "person": true,
           "icon": "📜",
           "position": [-0.4, 1.94, -3.24],
           "label": "Rights memorandum",

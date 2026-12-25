@@ -3,6 +3,7 @@
 import { MathUtils, Matrix4, Quaternion, Vector3, type Bone, type Object3D } from 'three';
 import { boneName, type ClipName } from './clips';
 import { speech } from '../audio/speech';
+import { COMPANY, company } from './company';
 import { walker } from '../walk/walkState';
 
 export type Mood = 'calm' | 'stern' | 'worried' | 'glad' | 'grieving';
@@ -107,8 +108,6 @@ export interface Moment {
     watch: boolean;
     mood?: Mood;
     camera: Object3D;
-    /** Scene units in a metre for this figure. */
-    metre: number;
     /** The camera stands for the player's own eyes, rather than for a film. */
     eyes: boolean;
 }
@@ -130,6 +129,7 @@ export class Face {
     readonly place = new Vector3();
     /** Which way the body is turned, in the scene. */
     readonly ahead = new Vector3(0, 0, 1);
+    /** Scene units in a metre for this figure, with the scale of the set he stands in. */
     metre = 1;
     seen = 0;
     private yaw = 0;
@@ -185,7 +185,8 @@ export class Face {
         this.gaze.seen = false;
     }
 
-    private speaks() { return speech.isBy(this.who); }
+    /** Whether the line on screen is his. */
+    speaks() { return speech.isBy(this.who) || speech.by === COMPANY && company.face === this; }
 
     private feels(clip: ClipName, mood?: Mood): Mood { return mood ?? MOODS[clip] ?? NATURE[this.who] ?? 'calm'; }
 
@@ -193,12 +194,12 @@ export class Face {
     update(now: Moment) {
         const { head } = this;
         if (!head) return;
-        const { time, metre } = now;
+        const { time } = now;
         head.updateWorldMatrix(true, false);
         head.matrixWorld.decompose(this.place, r, scale);
         this.scene.getWorldQuaternion(figure);
         this.ahead.set(0, 0, 1).applyQuaternion(figure).setY(0).normalize();
-        this.metre = metre;
+        const metre = this.metre = this.scene.getWorldScale(scale).y;
         // the eyes sit a little above and before the root of the head
         front.set(0, .1, .1).multiplyScalar(metre).applyQuaternion(q.copy(r).multiply(this.rest));
         this.place.add(front);
@@ -246,7 +247,7 @@ export class Face {
 
     /** Whom to look at for the next few seconds. */
     private choose(now: Moment, speaking: boolean) {
-        const { time, metre } = now, plan = this.plan, gaze = this.gaze;
+        const { time } = now, { metre } = this, plan = this.plan, gaze = this.gaze;
         const player = walker.active && Math.hypot(walker.position.x - this.place.x, walker.position.z - this.place.z) < 9 * metre;
         const speaker = !speaking && speech.by ? this.neighbour(metre * 1.6, time, face => face.speaks()) : null;
         if (time > plan.until || speaker && plan.whom !== speaker && this.random() < now.dt * 3) {

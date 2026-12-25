@@ -22,6 +22,7 @@ import { useLeisure } from '../walk/pastimes';
 import { captain, layOut } from '../battle/leadership';
 import { FIELD_METRE } from '../battle/scale';
 import { cut, shotOf } from './cut';
+import { TalkCamera, useTalk } from './talk';
 import { DecisionCamera } from './decision';
 import { useVerdict } from './verdict';
 
@@ -118,10 +119,9 @@ export function CameraDirector({ ready }: { ready: boolean }) {
 
     const landmark = useMemo(() => {
         if (beat?.kind !== 'explore' || !beat.walk || !activeHotspotId) return null;
-        const steeple = beat.environment === 'philadelphia' && activeHotspotId === 'bell';
         const palace = beat.environment === 'seoul-1945' && activeHotspotId === 'gate';
         const spot = beat.hotspots.find(item => item.id === activeHotspotId), shot = spot?.closeUp;
-        if (!timur && !steeple && !palace && !spot?.glasses) return null;
+        if (!timur && !palace && !spot?.glasses) return null;
         if (!shot?.path.length || !shot.lookPath.length) return null;
         return { position: v(shot.path[0]), target: v(shot.lookPath[0]), glasses: spot?.glasses ? shot.fov ?? 14 : 0 };
     }, [activeHotspotId, beat, timur]);
@@ -320,6 +320,15 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         const mine = decision.current = new DecisionCamera(beat, overview, portrait, reduced, scene);
         return () => { mine.leave(); decision.current = null; };
     }, [beat, overview, portrait, reduced, scene]);
+
+    // whoever is spoken to on a walk is looked at over the player's shoulder
+    const talk = useRef<TalkCamera | null>(null);
+    const talking = useTalk(s => s.on);
+    useEffect(() => {
+        if (!walking) return;
+        const mine = talk.current = new TalkCamera(scene, reduced, portrait);
+        return () => { mine.leave(); talk.current = null; };
+    }, [walking, beat, portrait, reduced, scene]);
 
     // Opt-in touch controls for the Timur slice. Requests move the camera only,
     // preserving visited landmarks, effects, and narrative progress.
@@ -580,6 +589,11 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 shotPosition.current.set(Math.sin(walker.heading) * ahead, 0, Math.cos(walker.heading) * ahead);
                 wanted.add(lead.current.lerp(shotPosition.current, 1 - Math.exp(-dt * 1.7)));
             }
+            if (!landmark && !returnBoom.current && talk.current?.update(dt, camera, controls.target, { home: wanted, lens: overview.fov, free: boom.current.free, things: !timur })) {
+                arrivalTime.current = 4;
+                handsOff.current = 9;
+                return;
+            }
             // Show the actual building when a stop is only a vantage point.
             // Retain the player's chosen orbit for the walk back.
             if (landmark || returnBoom.current) {
@@ -757,7 +771,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     return (
         <OrbitControls
             ref={controlsRef}
-            enabled={interactive && !landmark && !aiming && !decided && !(field && briefing)}
+            enabled={interactive && !landmark && !talking && !aiming && !decided && !(field && briefing)}
             onStart={() => {
                 transition.current = null;
                 decision.current?.grab();

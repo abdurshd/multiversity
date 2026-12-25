@@ -1218,7 +1218,7 @@ function TimurCast({ beat }: { beat: Beat | null | undefined }) {
         const outfit = character.id === 'timur' ? 'emir' : character.id === 'shahrukh' ? 'prince' : character.id === 'pir-muhammad' ? 'rider' : 'boy';
         const station: Vec3 = outfit==='emir' ? [0,.23,44.82] : [outfit==='boy'?2.86:-2.86,.23,46.13];
         return <TimurFigure key={character.id} position={council ? station : character.position} facing={character.facing}
-            outfit={outfit} scale={outfit === 'boy' ? 1.05 : 1.35}
+            outfit={outfit} scale={1.35}
             gesture={outfit === 'boy' ? 'read' : character.pose === 'command' ? 'command' : 'listen'} />;
     })}</group>;
 }

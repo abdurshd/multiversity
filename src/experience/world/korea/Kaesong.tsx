@@ -142,6 +142,7 @@ const MARKET: Member[] = (() => {
     const kinds = ['hanbok-woman', 'hanbok-man', 'korea-man', 'hanbok-woman-b', 'hanbok-elder', 'korea-woman', 'hanbok-man-b', 'korea-man-b'], clips: ClipName[] = ['talk', 'nod', 'look', 'listen', 'talk2', 'think'];
     const out: Member[] = STALLS.flatMap(([, [x, , z]], i) => { const s = Math.sign(x); return [{ kind: kinds[(i * 3 + 1) % 8], position: [x + s * .95, 0, z] as [number, number, number], facing: -s * HALF, clip: clips[i % 6], phase: i, tint: COATS[i % 5] }, { kind: kinds[(i * 5) % 8], position: [x - s * 1.25, 0, z + .35] as [number, number, number], facing: s * HALF + .2, clip: clips[(i + 2) % 6], phase: i * 2, tint: COATS[(i + 2) % 5] }, ...i % 2 ? [{ kind: kinds[(i * 5 + 2) % 8], position: [x - s * 1.35, 0, z - .5] as [number, number, number], facing: s * HALF - .3, clip: clips[(i + 4) % 6], phase: i * 3, tint: COATS[(i + 1) % 5] }] : []]; });
     for (let i = 0; i < 9; i++) out.push({ kind: kinds[(i * 3) % 8], position: [(i % 2 ? 1 : -1) * (.9 + i % 3 * .7), 0, -14 - i * 3.6], facing: i % 2 ? 0 : Math.PI, clip: 'stroll', phase: i * .8, tint: COATS[i % 5] });
+    out.push({ kind: 'seoul-woman', position: [.9, 0, -12.9], facing: 0, clip: 'read', phase: 2, tint: '#7d8a92' });
     out.push({ kind: 'korea-boy', position: [-1.5, 0, -3.2], facing: .7, clip: 'cheer', phase: 1, tint: '#a08a60', size: .74 }, { kind: 'korea-boy', position: [-.8, 0, -2.6], facing: -2.2, clip: 'clap', phase: 3, tint: '#7d8a92', size: .7 });
     return out;
 })();

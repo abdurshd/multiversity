@@ -157,19 +157,19 @@ export const timurScript: ExperienceScript = {
                     description: 'The first gate stood here. The Emir came home from the war, looked up and called it low. The men who had built it paid with their lives. Now his litter stands at the edge from early morning. When the digging goes well, he has meat and coins thrown down to them.',
                 },
                 {
-                    id: 'works-elephants', icon: '🐘', position: [9.6, 3.1, -14.6], label: 'The elephants',
+                    id: 'works-elephants', person: true, icon: '🐘', position: [9.6, 3.1, -14.6], label: 'The elephants',
                     closeUp: { path: [[5.6, 6.4, -10.4]], lookPath: [[15.6, 5.6, -20]], duration: 1 },
                     title: 'Stone that walks',
                     description: 'Ninety-five elephants pull marble from the quarries. They came from Delhi with the army, and so did their driver. He says they cannot sleep in the cold. Nobody has told him when he may go home, and he has stopped asking.',
                 },
                 {
-                    id: 'works-tiles', icon: '🔷', position: [14.8, 3.1, 7.4], label: 'The tile cutters',
+                    id: 'works-tiles', person: true, icon: '🔷', position: [14.8, 3.1, 7.4], label: 'The tile cutters',
                     closeUp: { path: [[11.4, 6.6, 5]], lookPath: [[18.4, 3, 12.4]], duration: 1 },
                     title: 'One star, five cities',
                     description: 'Masters from Shiraz, Isfahan, Tabriz, Aleppo and Damascus cut one star between them. They share a drawing and hardly a word. None of them was asked whether he wanted to come. On the back of a tile, where nobody will look, one of them scratches the name of his street.',
                 },
                 {
-                    id: 'works-master', icon: '📐', position: [3.2, 3.1, -21], label: 'The master builder',
+                    id: 'works-master', person: true, icon: '📐', position: [3.2, 3.1, -21], label: 'The master builder',
                     closeUp: { path: [[8.6, 6.8, -16.8]], lookPath: [[1.8, 4.6, -26]], duration: 1 },
                     title: 'The count',
                     description: 'Five hundred men in the quarries, two hundred stone cutters here in the court. The master runs his thumb down your list. The gate can stand by spring, he says, if nobody leaves. And if you asked them, most of them would.',
@@ -346,7 +346,7 @@ export const timurScript: ExperienceScript = {
                     effects: { chaos: 2 },
                 },
                 {
-                    id: 'council',
+                    id: 'council', person: 'timur',
                     position: [0, 2, 47],
                     label: 'The War Council',
                     closeUp: { path: [[2.7, 3.9, 54]], lookPath: [[0, .85, 47]], duration: 1 },
@@ -426,13 +426,13 @@ export const timurScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'ice-fire', icon: '🔥', position: [-7.6, .4, 21.8], label: 'Men at the fire',
+                    id: 'ice-fire', person: true, icon: '🔥', position: [-7.6, .4, 21.8], label: 'Men at the fire',
                     closeUp: { path: [[-3.6, 3.8, 23.4]], lookPath: [[-10.8, 1.6, 18.4]], duration: 1 },
                     title: 'What the frost takes',
                     description: 'One of them lost two fingers on the way here. He holds up the others and counts what they can still do: hold a rein, hold a cup. Not draw a bow. He asks you not to write that down.',
                 },
                 {
-                    id: 'ice-guide', icon: '❄', position: [-2.4, .4, -10.6], label: 'The guide',
+                    id: 'ice-guide', person: true, icon: '❄', position: [-2.4, .4, -10.6], label: 'The guide',
                     closeUp: { path: [[1.4, 3.4, -8]], lookPath: [[-4.6, 1.6, -14]], duration: 1 },
                     title: 'Three ells deep',
                     description: 'He has cut a hole and measures the ice with his spear. Three ells, he says. It was never so thick in his father\'s time. He does not say whether that is good news.',
@@ -721,7 +721,7 @@ export const timurScript: ExperienceScript = {
             walk: { player: 'witness', start: [3.4, 10, 6.2], facing: Math.PI, bounds: [-12.2, 12.2, -9.6, 9.4], blocks: ROOF.map(block) },
             hotspots: [
                 {
-                    id: 'great-lady', icon: '👑', position: [-7, 10.4, 2], label: 'Saray Mulk Khanum',
+                    id: 'great-lady', person: true, icon: '👑', position: [-7, 10.4, 2], label: 'Saray Mulk Khanum',
                     closeUp: { path: [[-4.4, 12.9, 3.6]], lookPath: [[-8.8, 11.9, -1]], duration: 1 },
                     title: 'The great lady',
                     description: 'She has brought up half the princes of this house, and this boy too. She has not come for the stars. His mother is in Herat, she says, and somebody must see that he keeps his fur on.',
@@ -745,7 +745,7 @@ export const timurScript: ExperienceScript = {
                     description: 'Yetti Qaroqchi. Every night they chase two white horses round the stake, and they have never caught them. Will they, asks the boy, if one waits long enough? The astronomer says that this can be calculated.',
                 },
                 {
-                    id: 'roof-boy', icon: '👦', position: [-1.8, 10.4, -4], label: 'Ulugh Beg',
+                    id: 'roof-boy', person: true, icon: '👦', position: [-1.8, 10.4, -4], label: 'Ulugh Beg',
                     closeUp: { path: [[.4, 12.4, -2.4]], lookPath: [[-1.4, 11.9, -6.4]], duration: 1 },
                     title: 'A question',
                     description: 'The boy closes the book. He is not looking at the sky now. He is looking at you. You write down what happens, he says. What will you write about my grandfather?',

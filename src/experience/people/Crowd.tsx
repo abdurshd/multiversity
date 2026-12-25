@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type RefObject } from 'react';
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
 import {
     Color, DynamicDrawUsage, Euler, InstancedBufferAttribute, InstancedMesh, Matrix4, MeshDepthMaterial, MeshStandardMaterial, Quaternion, RGBADepthPacking, Vector3,
@@ -12,6 +12,9 @@ import { useTier, type Tier } from '../look/tier';
 import { packPose, RESTLESS, scatter, secondPose } from './restless';
 import { CLOTH_PLACE, clothFrame, crowdShine } from './skin';
 import { STEP } from './casting';
+import { company, guestOf, offer } from './company';
+import { faces } from './face';
+import { Person } from './Person';
 import { clothOf } from './cloth';
 import { blow } from '../director/shake';
 
@@ -166,7 +169,7 @@ function build(bake: Bake, geometry: BufferGeometry, count: number) {
 /** Kinds that come with more than one face. Members take turns, so that neighbours differ. */
 const TWINS: Record<string, readonly string[]> = Object.fromEntries(Object.entries({
     '-b': ['adrian', 'musketeer', 'grenadier', 'hessian', 'timurid-woman', 'hanbok-man', 'hanbok-woman', 'east-officer', 'east-general', 'guard-1825', 'officer-1825-bare', 'victorian-gent', 'victorian-free', 'general', 'suit-man',
-        'timurid-elder', 'fez-man', 'korea-man', 'colonial-man', 'colonial-worker', 'sansculotte', 'victorian-man', 'worker', 'coat-man', 'cap-worker', 'suit-hat', 'nurse', 'coat-woman'],
+        'timurid-elder', 'fez-man', 'korea-man', 'colonial-man', 'colonial-worker', 'sansculotte', 'victorian-man', 'worker', 'coat-man', 'cap-worker', 'suit-hat', 'nurse', 'coat-woman', 'civilwar-freed'],
     '-b -c': ['pva', 'civilwar', 'timurid-man', 'timurid-spear', 'brodie', 'm1', 'stahlhelm', 'soldier-1914', 'greatcoat-1917'],
 }).flatMap(([more, kinds]) => kinds.map(kind => [kind, [kind, ...more.split(' ').map(suffix => kind + suffix)]])));
 
@@ -248,6 +251,10 @@ const player = new Vector3(), lens = new Vector3(), mover = new Vector3();
 const movers: number[] = [];
 /** Those of them that come along at some speed: x and z of each. */
 const rushing: number[] = [];
+/** People with a place of their own near the player: x and z of each. */
+const posts: number[] = [];
+/** The lens of a conversation and the face it looks at. */
+const vantage = new Vector3(), gaze = new Vector3();
 const drives = new WeakMap<Mover, { x: number; z: number; at: number; fast: boolean }>();
 /** A cart that stands still is no news. */
 function drivesPast(m: Mover, now: number) {
@@ -296,6 +303,13 @@ function lookUp(state: Live[], ways: Float32Array, looks: Float32Array, kin: num
     return stirred;
 }
 
+/** Whether somebody at x, z would come between the lens and the face it looks at. */
+function inPicture(x: number, z: number, metre: number, wide: number) {
+    const dx = gaze.x - vantage.x, dz = gaze.z - vantage.z, far = Math.hypot(dx, dz) || 1;
+    const along = ((x - vantage.x) * dx + (z - vantage.z) * dz) / far;
+    return along > -.15 * metre && along < far - .3 * metre && Math.abs((x - vantage.x) * dz - (z - vantage.z) * dx) / far < Math.max(0, along) * wide + .42 * metre;
+}
+
 /** People make way for the player and turn towards him as he comes near. Writes [aside x, aside z, turn] for each; false when nobody stirs. */
 function makeWay(state: Live[], ways: Float32Array, metre: number, dt: number) {
     let stirred = false;
@@ -331,6 +345,11 @@ function makeWay(state: Live[], ways: Float32Array, metre: number, dt: number) {
             const dx = l.x - movers[j], dz = l.z - movers[j + 1], room = movers[j + 2] + metre * .45, gap = Math.hypot(dx, dz);
             if (gap < room) { const push = (room - gap) / Math.max(.05, gap); x += dx * push; z += dz * push; }
         }
+        // and whoever is going somewhere walks round people who stand
+        if (walker.active && !l.fixed && !l.hidden && GOING.has(l.clip)) for (let j = 0; j < posts.length; j += 2) {
+            const dx = l.x - posts[j], dz = l.z - posts[j + 1], room = metre * .85, gap = Math.hypot(dx, dz);
+            if (gap < room) { const push = (room - gap) / Math.max(.05, gap); x += dx * push; z += dz * push; }
+        }
         if (!x && !z && !turned && !ways[a] && !ways[a + 1] && !ways[a + 2]) continue;
         ways[a] += (x - ways[a]) * k;
         ways[a + 1] += (z - ways[a + 1]) * k;
@@ -340,6 +359,15 @@ function makeWay(state: Live[], ways: Float32Array, metre: number, dt: number) {
     }
     return stirred;
 }
+
+/** Nobody is exactly as tall as his neighbour. */
+const stature = (l: Live, kin: number, beast: boolean) => !beast && FREE.has(l.clip) ? .975 + scatter(kin * 53) * .05 : 1;
+
+/** One of the crowd who speaks to the player. */
+interface Guest { i: number; who: string; kind: string; at: [number, number, number]; facing: number; metre: number; clip: ClipName; tint: string }
+/** Nobody can be spoken to in the middle of these. */
+const AWAY = new Set<ClipName>(['walk', 'stroll', 'run', 'chat', 'errand', 'march', 'charge', 'fall', 'fall2', 'ride', 'ride-charge', 'lie', 'prone', 'prone-fire', 'blast', 'tumble', 'trudge', 'captive']);
+const wanted = new Vector3();
 
 /** People drawn by the hundred: skinned on the graphics card, in at most three draw calls for each kind. */
 export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, shadow = true, live: shared }: {
@@ -357,6 +385,8 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
     // callers often write the list inline: compare what it says, not which array it is
     const text = JSON.stringify(given);
     const members = useMemo(() => castTwins(JSON.parse(text) as Member[]), [text]);
+    /** What the scene asked for, before faces that came twice were changed. */
+    const asked = useMemo(() => (JSON.parse(text) as Member[]).map(m => m.kind), [text]);
     const kin = useMemo(() => members.map((m, i) => .02 + scatter(i * 1.7 + m.position[0] * .31 + m.position[2] * .17) * .97), [members]);
     const frozen = useMemo(still, []);
     const fine = FINE[useTier(s => s.tier)];
@@ -396,8 +426,11 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
         return mesh;
     }, [members.length]);
     useEffect(() => () => { feet.geometry.dispose(); (feet.material as MeshBasicMaterial).dispose(); feet.dispose(); }, [feet]);
-    const tick = useRef(0);
+    const tick = useRef(0), seen = useRef(company.view);
     const before = useMemo(() => members.map((): Before => ({ row: undefined, since: 0, rate: 1, second: undefined, from: 0, at: -9, clip: undefined })), [members]);
+    // whoever the player speaks to steps out of the crowd: from then on he is a person of his own, with a face that speaks
+    const [guests, setGuests] = useState<Guest[]>([]);
+    useEffect(() => setGuests(old => old.length ? [] : old), [members]);
     const ways = useMemo(() => new Float32Array(members.length * 3), [members.length]), looks = useMemo(() => new Float32Array(members.length * 3), [members.length]);
     useEffect(() => { tick.current = 0; }, [squads, shadow, detail, fine]);
 
@@ -419,8 +452,33 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
                 movers.push(mover.x, mover.z, m.r / walker.metre * metre);
                 if (drivesPast(m, now)) rushing.push(mover.x, mover.z);
             }
+            posts.length = 0;
+            for (const { place } of faces()) {
+                const gap = Math.hypot(place.x - walker.position.x, place.z - walker.position.z) / walker.metre;
+                if (gap < .32 || gap > 9) continue;
+                mover.copy(place).applyMatrix4(world);
+                posts.push(mover.x, mover.z);
+            }
             stirred = makeWay(state, ways, metre, Math.min(delta, .1));
         }
+        const { view } = company;
+        // as the lens comes near, whoever stands right before it steps out of the picture
+        if (view !== seen.current || view && tick.current % 5 === 0) { seen.current = view; stirred = true; }
+        if (view) tick.current += 1;
+        if (company.asking && company.stop && home && upright) {
+            const { stop } = company;
+            wanted.copy(stop.at).setY(stop.floor).applyMatrix4(world.copy(home.matrixWorld).invert());
+            state.forEach((l, i) => {
+                const kind = members[i].kind;
+                if (l.hidden || isBeast(`c-${kind}`) || guests.some(g => g.i === i) || AWAY.has(l.clip) || l.pitch || Math.abs(l.y - wanted.y) > metre * 1.4) return;
+                const x = l.x + ways[i * 3], z = l.z + ways[i * 3 + 1];
+                offer(Math.hypot(x - wanted.x, z - wanted.z) / metre, asked[i], () => setGuests(old => [...old, {
+                    i, who: guestOf(stop.id), kind, at: [x, l.y, z], facing: l.facing + ways[i * 3 + 2], metre: l.size * metre * stature(l, kin[i], false), clip: l.clip, tint: `#${l.tint.getHexString()}`,
+                }]));
+            });
+        }
+        const out = guests.length ? new Set(guests.filter(g => faces().some(f => f.who === g.who)).map(g => g.i)) : null;
+        if (out?.size) stirred = true;
         if (home && !frozen && upright) stirred = lookUp(state, ways, looks, kin, metre, now, Math.min(delta, .1)) || stirred;
         if (!drive && !stirred && tick.current++ % 20) return;
         let steps = 0;
@@ -429,19 +487,21 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
             if (!parent) continue;
             const count = [0, 0, 0];
             world.copy(parent.matrixWorld).invert();
+            if (view) { vantage.copy(view.eye).applyMatrix4(world); gaze.copy(view.at).applyMatrix4(world); }
             eye.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(world);
             for (const i of ids) {
                 const l = state[i];
-                if (l.hidden) { before[i].clip = undefined; continue; }
+                if (l.hidden || out?.has(i)) { before[i].clip = undefined; continue; }
                 at.set(l.x + ways[i * 3], l.y, l.z + ways[i * 3 + 1]);
                 const away = at.distanceTo(eye) / metre;
                 // a body right against the lens is only a dark shape across the picture
-                if (walker.active && Math.hypot(at.x - eye.x, at.z - eye.z) < metre * .8) continue;
+                if (walker.active && Math.hypot(at.x - eye.x, at.z - eye.z) < metre * (view ? 1.35 : .8)) continue;
+                if (view && upright && inPicture(at.x, at.z, metre, view.wide)) continue;
                 const level = away < Math.min(fine, detail) ? 0 : away < detail ? 1 : 2;
                 const part = parts[level];
                 const slot = count[level]++;
                 turn.setFromEuler(angles.set(l.pitch, l.facing + ways[i * 3 + 2], 0));
-                const height = l.size * metre * (!beast && FREE.has(l.clip) ? .975 + scatter(kin[i] * 53) * .05 : 1), girth = beast ? height : height * (.955 + kin[i] * .1);
+                const height = l.size * metre * stature(l, kin[i], beast), girth = beast ? height : height * (.955 + kin[i] * .1);
                 matrix.compose(at, turn, scale.set(girth, height, girth));
                 part.mesh.setMatrixAt(slot, matrix);
                 if (!l.pitch && upright) {
@@ -468,5 +528,8 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
         feet.instanceMatrix.needsUpdate = true;
     });
 
-    return <group userData={AIRY}><primitive object={feet} />{squads.map(s => <group key={s.parts[0].mesh.uuid}>{s.parts.map(part => <primitive key={part.mesh.uuid} object={part.mesh} />)}</group>)}</group>;
+    return <group userData={AIRY}><primitive object={feet} />{squads.map(s => <group key={s.parts[0].mesh.uuid}>{s.parts.map(part => <primitive key={part.mesh.uuid} object={part.mesh} />)}</group>)}
+        {guests.map(g => <Person key={g.who} model={`c-${g.kind}`} who={g.who} position={g.at} rotation={g.facing} metre={g.metre} clip={g.clip} phase={kin[g.i] * 9} tint={g.tint} watch>
+            <mesh rotation-x={-Math.PI / 2} position-y={.025 * metre} renderOrder={1}><planeGeometry args={[1.15 * metre, .95 * metre]} /><meshBasicMaterial map={softSprite()} color="#15131a" transparent opacity={.5} depthWrite={false} /></mesh>
+        </Person>)}</group>;
 }

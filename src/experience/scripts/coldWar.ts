@@ -310,7 +310,7 @@ export const coldWarScript: ExperienceScript = {
                     description: 'A C-54 Skymaster can carry about ten tonnes of flour, coal or medicine. Feeding West Berlin takes at least four thousand tonnes a day. Could the city really be supplied from the air, for a whole winter?',
                 },
                 {
-                    id: 'candy',
+                    id: 'candy', person: true,
                     position: [26, 6, 8],
                     closeUp: { path: [[16, 9, 26]], lookPath: [[28, 6, 4]], duration: 1 },
                     label: 'Children on the Rubble',
@@ -417,22 +417,22 @@ export const coldWarScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'plane-crew', position: [-17, 6, -20], label: 'The Pilot', icon: '✈️',
+                    id: 'plane-crew', person: true, position: [-13.5, 6, -15.5], label: 'The Pilot', icon: '✈️',
                     title: 'Forty Seats',
                     description: '"Forty on this one, forty on the next, and then the lights go out. I came here to fly flour, mister. Now I only fly away."',
                 },
                 {
-                    id: 'plane-ovens', position: [26, 6, 8], label: 'Your Neighbours', icon: '🍞',
+                    id: 'plane-ovens', person: true, position: [25, 6, 7], label: 'Your Neighbours', icon: '🍞',
                     title: 'Bread for Tomorrow',
                     description: '"Are you leaving, Karl? No? Good. Somebody has to bake. The Russians eat bread too."',
                 },
                 {
-                    id: 'plane-flag', position: [-33, 6, 15], label: 'The Fence', icon: '🚩',
+                    id: 'plane-flag', position: [-33, 6, 15], look: [-56, 4, 40], label: 'The Fence', icon: '🚩',
                     title: 'Two Million Stay',
                     description: 'There are two thousand seats and two million people. Behind the fence nobody shouts. They count the planes, as they did in the war.',
                 },
                 {
-                    id: 'plane-list', position: [0, 6, -38], label: 'The Man with the List', icon: '📋',
+                    id: 'plane-list', person: true, position: [-1.5, 6, -35.6], label: 'The Man with the List', icon: '📋',
                     title: 'One Line Left',
                     description: '"You baked for the garrison for three years, so you are on my list. But I have one line left, not two. Who is flying, you or the girl?"',
                     advancesTo: 'seats-choice',
@@ -485,17 +485,17 @@ export const coldWarScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'elbe-karl', position: [-4, 17, 16], label: 'A Baker from Berlin', icon: '🧳',
+                    id: 'elbe-karl', person: true, position: [-4, 17, 6], label: 'A Baker from Berlin', icon: '🧳',
                     title: 'Flour under His Nails',
                     description: '"I have baked for everybody, Lieutenant. For Berlin in the bombing, for the Americans, for your officers. I am no danger to anyone. I would only like to see the other side once."',
                 },
                 {
-                    id: 'elbe-tower', position: [-33, 24, -3], label: 'The Watchtower', icon: '🔦',
+                    id: 'elbe-tower', person: true, position: [-24.3, 17, .4], label: 'The Guard from the Tower', icon: '🔦',
                     title: 'Too Many to Count',
                     description: '"Three thousand since this morning, Comrade Lieutenant. They come by train, by bicycle and on foot. The factories in Berlin are standing still because nobody is left to run them."',
                 },
                 {
-                    id: 'elbe-west', position: [5, 16, -33], label: 'The Other End', icon: '🌉',
+                    id: 'elbe-west', position: [5, 16, -33], look: [2, 14, -400], label: 'The Other End', icon: '🌉',
                     title: 'Ninety Metres',
                     description: 'Over there stands a van with coffee. Somebody waves a white cloth. It has been waving since yesterday.',
                 },
@@ -685,7 +685,7 @@ export const coldWarScript: ExperienceScript = {
                     description: 'The smaller ring shows the missiles already in Cuba: they can reach Washington, Dallas and Atlanta. The larger ring shows longer-range missiles on their way. Those could reach almost every city in the United States.',
                 },
                 {
-                    id: 'chiefs',
+                    id: 'chiefs', person: true,
                     position: [-8, 6, 2],
                     closeUp: { path: [[0, 9, 14]], lookPath: [[-8, 6, 0]], duration: 1 },
                     label: 'The Joint Chiefs',
@@ -694,7 +694,7 @@ export const coldWarScript: ExperienceScript = {
                     description: 'General Curtis LeMay, head of the Air Force, wants to bomb the sites and invade. He tells Kennedy that a blockade would be "almost as bad as the appeasement at Munich".',
                 },
                 {
-                    id: 'president',
+                    id: 'president', person: 'kennedy',
                     position: [0, 6, -6],
                     closeUp: { path: [[3, 9, 6]], lookPath: [[0, 7, -9]], duration: 1 },
                     label: 'The President',
@@ -823,12 +823,12 @@ export const coldWarScript: ExperienceScript = {
                     description: 'By the motors it is over sixty. Men stand watch there for half an hour, and then the next one is carried out. Nobody talks. Talking uses up the air.',
                 },
                 {
-                    id: 'b59-ears', position: [5.2, 6, -18.9], label: 'The Hydrophone', icon: '🎧', speaker: 'listener',
+                    id: 'b59-ears', person: true, position: [5.2, 6, -18.9], label: 'The Hydrophone', icon: '🎧', speaker: 'listener',
                     title: 'Five Bangs',
                     description: 'Destroyers, Comrade Captain, all round us. The bangs come in fives. Then a pause, then five again. If they want to hit us, why do they count?',
                 },
                 {
-                    id: 'b59-political', position: [-3.6, 6, -15.75], label: 'The Political Officer', icon: '⭐', speaker: 'maslennikov',
+                    id: 'b59-political', person: true, position: [-3.6, 6, -15.75], label: 'The Political Officer', icon: '⭐', speaker: 'maslennikov',
                     title: 'Two Voices',
                     description: 'I am with the captain. On any other boat that would be enough. But you are on this one, Vasili Alexandrovich, so it takes three of us.',
                 },
@@ -1541,7 +1541,7 @@ export const coldWarScript: ExperienceScript = {
                     description: 'The Icelandic government chose a white wooden house on the shore for the summit. Locals say it is haunted, and for two days the most powerful men on Earth sit at a small table in its front room.',
                 },
                 {
-                    id: 'press',
+                    id: 'press', person: true,
                     position: [26, 5, 6],
                     closeUp: { path: [[14, 9, 24]], lookPath: [[28, 5, 2]], duration: 1 },
                     label: 'The Press',
@@ -1559,7 +1559,7 @@ export const coldWarScript: ExperienceScript = {
                     description: 'Reagan dreams of a shield in space that would shoot down missiles before they land. Gorbachev fears it would let America strike first without fear of revenge. Everything at Reykjavik depends on this one programme.',
                 },
                 {
-                    id: 'leaders',
+                    id: 'leaders', person: true,
                     position: [2, 6, -10],
                     closeUp: { path: [[6, 10, 8]], lookPath: [[2, 7, -12]], duration: 1 },
                     label: 'The Two Leaders',
@@ -1651,7 +1651,7 @@ export const coldWarScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'born-crowd', position: [3, 8, 16], label: 'The People at the Barrier', icon: '📣',
+                    id: 'born-crowd', person: true, position: [3, 8, 6], label: 'The People at the Barrier', icon: '📣',
                     title: '"Open the Gate!"',
                     description: '"He said it on television! At once, he said! We only want to look, we have to be at work at six!" An hour ago there were eighty of them. Now you cannot see the end.',
                 },
@@ -1661,7 +1661,7 @@ export const coldWarScript: ExperienceScript = {
                     description: '"What do we do if they push, Comrade Lieutenant Colonel? My brother is out there. I can see him. He has seen me too."',
                 },
                 {
-                    id: 'born-bridge', position: [-4, 8, -33], label: 'The Bridge', icon: '🌉',
+                    id: 'born-bridge', position: [-4, 8, -33], look: [0, 5, -340], label: 'The Bridge', icon: '🌉',
                     title: 'Nobody on It',
                     description: 'Behind you lies the bridge, lit and empty, as on every night for twenty-eight years. At the other end somebody has set up a camera and is waiting too.',
                 },

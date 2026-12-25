@@ -131,7 +131,7 @@ const LIGHTS: Partial<Record<EnvironmentId, Light>> = {
     'caribbean-1962': { top: '#1f66b4', horizon: '#cfe0e4', cover: .3, clouds: 'towers', key: 1.12, film: 'kodak' },
     'cuba-1962': { top: '#2c74b8', horizon: '#dfe4d2', cover: .4, clouds: 'towers', key: 1.14, haze: .0016, film: 'kodak' },
     'serpukhov-1983': { film: 'bunker' },
-    'tunnel-1964': { film: 'candle' }, 'bornholmer-1989': { cover: .62, clouds: 'bank', haze: .0019, fill: 1.35, film: 'night' }, 'elbe-1961': { cover: .5, clouds: 'streaks', haze: .0017, film: 'grey' },
+    'tunnel-1964': { film: 'candle' }, 'bornholmer-1989': { cover: .62, clouds: 'bank', haze: .0019, fill: 1.35, film: 'night' }, 'elbe-1961': { cover: .5, clouds: 'streaks', haze: .0017, fill: 1.5, film: 'grey' },
     'post-1933': { film: 'candle' },
     'reykjavik-1986': { clouds: 'bank', haze: .002, film: 'frost' },
     // ── The pandemic, the machines, the coming centuries

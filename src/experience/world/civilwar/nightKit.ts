@@ -1,5 +1,5 @@
 /* The night of 22 February 1861: a depot of the Philadelphia, Wilmington & Baltimore line, its sleeping car, and the rows of berths inside. In metres; the train stands along z. */
-import { BoxGeometry, BufferGeometry, ConeGeometry, CylinderGeometry, Float32BufferAttribute, PlaneGeometry, SphereGeometry, TorusGeometry } from 'three';
+import { BoxGeometry, BufferGeometry, CircleGeometry, ConeGeometry, CylinderGeometry, Float32BufferAttribute, PlaneGeometry, SphereGeometry, TorusGeometry } from 'three';
 import { join, piece, pipe, slab, type Triple } from '../../battle/machines';
 
 const box = (size: Triple, at: Triple, colour: string, turn?: Triple) => piece(new BoxGeometry(...size), colour, at, turn);
@@ -72,6 +72,11 @@ export function buildShed(long: number, wide: number) {
     }
     for (const s of [-1, 1]) out.push(box([wide / 2 + .9, .08, long + 8], [s * (wide / 4 + .1), H + 1.42, -long / 2 + 5], '#3a332d', [0, 0, -s * Math.atan2(2.5, wide / 2)]));
     return join(out);
+}
+/** Fans of bunting in the colours of the Union, `n` of them along z, `step` apart, seen from +x. */
+export function buildBunting(n: number, step: number) {
+    const fan = (r: number, colour: string, z: number, i: number) => piece(new CircleGeometry(r, 18, Math.PI, Math.PI), colour, [i * .012, 0, z], [0, Math.PI / 2, 0]);
+    return join(Array.from({ length: n }, (_, k) => (k - (n - 1) / 2) * step).flatMap(z => [fan(.95, '#8c2f2c', z, 0), fan(.7, '#dcd6c8', z, 1), fan(.44, '#2c3f63', z, 2)]));
 }
 /** Trunks, mail sacks, a barrow and a bench on the platform. */
 export function buildLuggage() {

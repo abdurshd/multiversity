@@ -9,8 +9,10 @@ import { Sea } from '../../look/Sea';
 import { Wood } from '../../look/Wood';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
 import type { ClipName } from '../../people/clips';
+import { Notable } from '../../people/Figures';
 import type { Vec3 } from '../../types';
 import { useDone } from '../../walk/deeds';
+import { buildTelephone } from '../deskware';
 import { Surface, type Placement } from '../greatwar/scenery';
 import { GlowBoxes, Sign } from '../helix';
 import { box } from '../helix/fit';
@@ -55,7 +57,13 @@ function post(): Placement[] {
         const s = Math.sign(x); out.push(b(x, 1.5, z, w, 3, l, wall), b(x, 3.1, z, w + .7, .26, l + .7, '#5a5c58'), b(x, .16, z, w + .08, .32, l + .08, trim));
         for (let i = 0; i < Math.floor(l / 2.4); i++) { const u = z - l / 2 + 1.5 + i * 2.4; out.push(b(x - s * (w / 2 + .03), 1.85, u, .05, 1.1, 1.5, glass), b(x - s * (w / 2 + .06), 1.24, u, .16, .08, 1.7, '#dedaca'), b(x - s * (w / 2 + .05), 1.85, u, .06, 1.1, .06, '#dedaca')); }
     }
-    for (const x of [-4.6, 4.6]) { out.push(b(x, 1.15, -3.6, 1.7, 2.3, 2.6, '#a8ab9a'), b(x, 1.72, -3.6, 1.76, .9, 2.2, glass), b(x, 2.4, -3.6, 2.1, .14, 3, '#5a5c58')); }
+    // the booths have windows all round: panel to the elbow, frames, a desk and a stool inside
+    for (const x of [-4.6, 4.6]) {
+        out.push(b(x, .54, -3.6, 1.7, 1.08, 2.6, '#a8ab9a'), b(x, 1.1, -3.6, 1.8, .06, 2.7, '#dedaca'), b(x, .09, -3.6, 1.76, .18, 2.66, trim), b(x, 2.2, -3.6, 1.72, .3, 2.62, '#a8ab9a'), b(x, 2.42, -3.6, 2.1, .14, 3, '#5a5c58'));
+        for (const u of [-.81, .81]) for (const w of [-1.26, -.42, .42, 1.26]) out.push(b(x + u, 1.6, -3.6 + w, .08, .98, .08, '#dedaca'));
+        for (const w of [-1.26, 1.26]) out.push(b(x, 1.6, -3.6 + w, .06, .98, .06, '#dedaca'));
+        out.push(b(x - .3, 1.17, -3.5, .3, .08, .42, '#c9b48a'), b(x + .35, 1.15, -4.1, .5, .03, .36, '#e6e2d4'));
+    }
     out.push(b(0, 4.7, -3.6, 18.4, .3, 6.4, '#63655f'), b(0, 4.46, -3.6, 18.2, .1, 6.2, '#cfcbb8')); for (const x of [-8.8, -2.2, 2.2, 8.8]) for (const z of [-6.2, -1]) out.push(b(x, 2.3, z, .2, 4.6, .2, '#7f827a'));
     // slabs of the wall on both sides, down to the railway
     for (let i = 0; i < 26; i++) for (const s of [-1, 1]) out.push(b(s * (18.4 + i * 1.22), 1.8, -8.6, 1.2, 3.6, .2, i % 3 ? '#b9b7ac' : '#aeaca1'));
@@ -98,6 +106,11 @@ const NIGHT_KINDS = ['modern-man-1', 'modern-woman-1', 'modern-woman-6', 'modern
 const CROWD = people(NIGHT_KINDS, 170, 1989, r => [(r() * 2 - 1) * 9.2, 5.2 + r() ** 1.3 * 42], Math.PI, ['cheer', 'urge', 'look', 'clap', 'talk', 'argue', 'wait', 'listen']);
 const guard = (x: number, z: number, facing: number, clip: ClipName, phase: number): Member => ({ kind: 'police', position: [x, 0, z], facing, clip, phase, tint: '#77806c' });
 const GUARDS: Member[] = [guard(-5.4, .1, 0, 'look', 1), guard(-2.2, -.2, .2, 'wait', 4), guard(3.4, 0, -.1, 'look', 6), guard(5.9, .2, -.3, 'wait', 2), guard(-6.1, -3.9, 1, 'talk', 3), guard(6.4, -4.4, -1.2, 'think', 5), guard(-9.2, -4.5, 1.4, 'argue', 2)];
+/** Those who stand right at the arm of the barrier, for whoever comes up to talk to them. */
+const FRONT: Member[] = [
+    { kind: 'modern-man-5', position: [.66, 0, 1.95], facing: Math.PI, clip: 'argue', phase: 1, tint: '#5f6f7a' }, { kind: 'modern-woman-4', position: [1.5, 0, 2.2], facing: Math.PI + .3, clip: 'look', phase: 3, tint: '#8a5f55' },
+    { kind: 'winter-man', position: [-.25, 0, 2.3], facing: Math.PI - .25, clip: 'nod', phase: 5, tint: '#4f5a4c' }, { kind: 'modern-woman-1', position: [-1.2, 0, 2.05], facing: Math.PI - .4, clip: 'wait', phase: 6, tint: '#a39a86' },
+];
 /** They walk out over the bridge, and some of them turn round once. */
 const WALKERS = people(NIGHT_KINDS, 74, 928, r => [(r() * 2 - 1) * 6.4, 4 - r() * 88], Math.PI, ['stroll', 'walk', 'walk'], .9);
 const ACROSS = people(['coat-man', 'utility-woman', 'scarf-woman', 'elder-coat', 'cap-man', 'dress-woman', 'winter-woman', 'girl'], 58, 813, r => [(r() * 2 - 1) * 6, 4 - r() * 88], Math.PI, ['stroll', 'walk', 'walk'], .9);
@@ -129,9 +142,10 @@ export function Bornholmer({ elbe }: { elbe: boolean }) {
             {!elbe && <><GlowBoxes items={HEADS} boost={2.4} /><GlowBoxes items={PANES} boost={1.3} /></>}<GlowBoxes items={TUBES} boost={elbe ? 1 : 1.9} />
             {!elbe && HEADS.map(({ at }) => <sprite key={at.join()} position={at} scale={[2.1, 1.9, 1]}><spriteMaterial map={softSprite()} color="#ffd89a" transparent opacity={.34} depthWrite={false} /></sprite>)}
             <Barrier up={open} />
+            <Many build={buildTelephone} spots={PHONES} roughness={.35} metalness={.1} grain="none" />
             <Crowd members={GUARDS} />
-            {elbe ? <>{!/daughter/.test(id) && <Crowd members={FAMILIES} />}{moving && <Crowd key="across" members={ACROSS} drive={stream} />}<Many build={buildCase} spots={CASES} roughness={.7} metalness={0} grain="none" /><Model build={buildWatchtower} position={[-13, 0, 14]} roughness={.85} metalness={0} /><Model build={buildWatchtower} position={[13, 0, -104]} roughness={.85} metalness={0} /><Model build={saloon} position={[5.6, 0, -8]} rotation={[0, .3, 0]} roughness={.35} metalness={.3} grain="none" /></>
-                : <><Crowd members={CROWD} />{moving && <Crowd key="over" members={WALKERS} drive={stream} />}<Many build={blue} spots={BLUE} roughness={.35} metalness={.1} grain="none" /><Many build={beige} spots={BEIGE} roughness={.35} metalness={.1} grain="none" /><Many build={grey} spots={GREY} roughness={.35} metalness={.1} grain="none" /><InstancedBoxes items={LITTER} />{moving && <Flashes />}</>}
+            {elbe ? <>{!/daughter/.test(id) && <Crowd members={FAMILIES} />}{id === 'explore-elbe' && <Notable model="karl-1962" at={[-.88, 0, 2]} facing={Math.PI} clip="wait" />}{moving && <Crowd key="across" members={ACROSS} drive={stream} />}<Many build={buildCase} spots={CASES} roughness={.7} metalness={0} grain="none" /><Model build={buildWatchtower} position={[-13, 0, 14]} roughness={.85} metalness={0} /><Model build={buildWatchtower} position={[13, 0, -104]} roughness={.85} metalness={0} /><Model build={saloon} position={[5.6, 0, -8]} rotation={[0, .3, 0]} roughness={.35} metalness={.3} grain="none" /></>
+                : <><Crowd members={CROWD} />{id === 'explore-bornholmer' && <Crowd members={FRONT} />}{moving && <Crowd key="over" members={WALKERS} drive={stream} />}<Many build={blue} spots={BLUE} roughness={.35} metalness={.1} grain="none" /><Many build={beige} spots={BEIGE} roughness={.35} metalness={.1} grain="none" /><Many build={grey} spots={GREY} roughness={.35} metalness={.1} grain="none" /><InstancedBoxes items={LITTER} />{moving && <Flashes />}</>}
         </group>
         <Sign text={elbe ? 'ELBE' : 'BORNHOLMER STRASSE'} at={[0, 5.3 * M, -.3 * M]} width={(elbe ? 3 : 8.6) * M} height={.72 * M} color="#e9e6da" background="#33423c" lit={false} />
         {!elbe && <>
@@ -140,5 +154,7 @@ export function Bornholmer({ elbe }: { elbe: boolean }) {
         </>}
     </group>;
 }
+/** On the sill of each booth. */
+const PHONES: Spot[] = [-4.6, 4.6].map(x => ({ at: [x, 1.13, -2.62], turn: 0 }));
 const LAMPPOSTS: Spot[] = MASTS.map(([x, z]) => ({ at: [x, 0, z], turn: x > 0 ? Math.PI : 0 }));
 const saloon = () => buildSaloon('#2a3038');

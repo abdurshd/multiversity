@@ -166,7 +166,7 @@ export function Tunnel() {
             <Crowd key={through ? 'through' : 'dig'} members={people} />
         </group>
         <group scale={M}><TextPlate text="Bäckerei" at={[5.46, DOWN + 1.9, 5.1]} width={2} height={.42} color="#6a5a3e" rotation={[0, -HALF, 0]} font="italic bold 76px Georgia, serif" /></group>
-        {LAMPS.map(([x, y, z], i) => <pointLight key={i} position={[x * M, (y - .25) * M, z * M]} color="#ffddb0" intensity={i === 0 ? 210 : 175} distance={48} decay={1.35} />)}
-        <pointLight position={[SHAFT.x * M, 1.1 * M, SHAFT.z * M]} color="#ffb45e" intensity={190} distance={26} decay={1.5} />
+        {LAMPS.map(([x, y, z], i) => <pointLight key={i} position={[x * M, (y - .25) * M, z * M]} color="#ffe3c2" intensity={i === 0 ? 92 : 74} distance={48} decay={1.35} />)}
+        <pointLight position={[SHAFT.x * M, 1.1 * M, SHAFT.z * M]} color="#ffb45e" intensity={95} distance={26} decay={1.5} />
     </group>;
 }

@@ -13,14 +13,17 @@ import { withHabits } from './habits';
 import { loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
 
 /** Women's models move with the female clips. Everything else uses the male set, which also has the drill. */
-const WOMEN = new Set(['suni', 'linmei-coat-mask', 'chen-mask', 'wu-mask', 'c-wuhan-woman-mask', 'c-wuhan-woman-2-mask', 'c-modern-woman-2-mask', 'c-modern-woman-5-mask', 'marie-antoinette', 'josephine', 'c-court-lady', 'linmei', 'chen', 'rossi', 'anna', 'anna-gown', 'whitman', 'maya', 'rosa', 'ada', 'steward', 'tanaka', 'aura', 'envoy', 'captain', 'isaac-family', 'local-covid-hospital', 'witness-london-1940', 'witness-southwick-1944', 'witness-reykjavik-1986', 'sophie', 'sophie-winter', 'rathbone',
+const WOMEN = new Set(['suni', 'linmei-coat-mask', 'chen-mask', 'wu-mask', 'c-wuhan-woman-mask', 'c-wuhan-woman-2-mask', 'c-modern-woman-2-mask', 'c-modern-woman-5-mask', 'marie-antoinette', 'josephine', 'c-court-lady', 'linmei', 'chen', 'rossi', 'anna', 'anna-gown', 'whitman', 'maya', 'maya-coat', 'rosa', 'rosa-coat', 'ada', 'steward', 'tanaka', 'aura', 'envoy', 'captain', 'isaac-family', 'local-covid-hospital', 'witness-london-1940', 'witness-southwick-1944', 'witness-reykjavik-1986', 'sophie', 'sophie-winter', 'rathbone',
     'c-timurid-woman', 'c-timurid-woman-b', 'c-hanbok-woman-b', 'c-colonial-woman', 'c-victorian-woman', 'c-coat-woman', 'c-headscarf-woman', 'c-hanbok-woman', 'c-suit-woman', 'c-nurse', 'c-doctor-woman', 'ngozi', 'c-wuhan-nurse', 'c-wuhan-doctor-woman', 'c-wuhan-woman', 'c-wuhan-woman-2', 'c-korea-woman', 'c-lagos-woman', 'c-lagos-woman-2', 'c-future-woman', 'ife', 'ines', 'linmei-coat', 'wu', 'c-lagos-girl',
     'c-modern-woman-1', 'c-modern-woman-2', 'c-modern-woman-3', 'c-modern-woman-4', 'c-modern-woman-5', 'c-modern-woman-6', 'c-modern-woman-7', 'c-modern-girl', 'c-girl',
     'c-colonial-woman-2', 'c-colonial-woman-3', 'c-colonial-free-woman', 'c-victorian-woman-2', 'c-victorian-woman-3', 'c-tailored-woman', 'c-skirt-woman', 'c-cloche-woman', 'c-blouse-woman', 'c-winter-woman', 'c-soviet-signals', 'c-seoul-woman', 'c-seoul-woman-2', 'c-seoul-mother', 'c-nurse-b', 'c-coat-woman-b', 'c-utility-woman', 'c-scarf-woman', 'c-dress-woman']);
 
 /** Men whose beard is only painted on the jaw. Whoever has one of its own shape is found by that. */
-const BEARDED = new Set(['pir-muhammad', 'james', 'pope', 'montgomery', 'savitsky', 'sergeant', 'pensioner', 'neithardt', 'papen', 'nkosi', 'okafor', 'admiral', 'echo', 'local-paris-1789', 'local-senate-1825', 'local-springfield', 'local-petrograd-1917',
+const BEARDED = new Set(['pir-muhammad', 'james', 'pope', 'montgomery', 'savitsky', 'sergeant', 'pensioner', 'papen', 'nkosi', 'okafor', 'admiral', 'echo', 'local-paris-1789', 'local-senate-1825', 'local-springfield', 'local-petrograd-1917',
     'witness', 'witness-senate-1825', 'witness-marne-1914', 'witness-white-house-1962', 'witness-petrograd-1917', 'witness-sudeten-1938', 'witness-sarajevo-1914']);
+
+/** The painted moustache is too narrow for hair of its own: only the middle of it would grow. */
+const PAINTED = new Set(['lenin']);
 
 /** Their second cloth is an apron, tied over everything else. */
 const APRONED = new Set(['local-philadelphia', 'local-paris-1789', 'local-munich-1923', 'local-berlin-1948', 'karl-1962', 'karl-1986', 'isaac-family']);
@@ -30,6 +33,9 @@ const BEASTS: Record<string, MotionSet> = {
     'c-camel': 'camel', 'c-donkey': 'donkey', 'c-sheep': 'sheep', 'c-dog': 'dog',
 };
 
+/** Who carries a pack on the back: the lens stands beside such a shoulder, not behind it. */
+const PACKED = new Set(['minsu', 'minsu-young', 'witness', 'courier-1825', 'witness-philadelphia', 'witness-paris-1789', 'witness-springfield', 'witness-marne-1914', 'witness-western-front', 'witness-sudeten-1938', 'witness-gettysburg', 'spacesuit']);
+export const hasPack = (model: string) => PACKED.has(model);
 export const isBeast = (model: string) => model in BEASTS;
 export const motionsOf = (model: string): MotionSet => BEASTS[model] ?? (WOMEN.has(model) ? 'female' : 'male');
 
@@ -81,7 +87,7 @@ function hairShades() {
 }
 
 const CLOTH = new Set(['cloth', 'cloth2', 'shirt', 'vest', 'lapel', 'trim', 'sash', 'hat', 'hat2', 'linen', 'tie', 'pack', 'pack2', 'strap']);
-const HAIR = new Set(['hair', 'beard', 'plume']);
+const HAIR = new Set(['hair', 'beard', 'plume', 'crown']);
 
 function finish(material: MeshStandardMaterial) {
     if (material.userData.finished) return;
@@ -102,10 +108,11 @@ function finish(material: MeshStandardMaterial) {
         } else if (name === 'curls' || name === 'fur') {
             material.normalMap = curlRelief();
             material.normalScale = new Vector2(1.1, 1.1);
+            layOn(material);
         } else if (HAIR.has(name)) {
             material.normalMap = hairRelief();
             material.normalScale = new Vector2(.8, .8);
-            if (name === 'hair' || name === 'beard') {
+            if (name !== 'plume') {
                 material.map = hairShades();
                 material.color.multiplyScalar(1.45);
                 hairShine(material);
@@ -139,7 +146,7 @@ function enliven(scene: Object3D, model: string) {
             if (hair) { mesh.parent?.add(hair); m.visible = false; }
         }
         const beard = meshes.find(m => called(m) === 'beard');
-        const jaw = !beard && !BEARDED.has(model) || useTier.getState().tier === 'low' ? null : whiskers(mesh, beard && (beard.material as MeshStandardMaterial).color.clone().multiplyScalar(1 / 1.45));
+        const jaw = !beard && !BEARDED.has(model) || PAINTED.has(model) || useTier.getState().tier === 'low' ? null : whiskers(mesh, beard && (beard.material as MeshStandardMaterial).color.clone().multiplyScalar(1 / 1.45));
         if (jaw) mesh.parent?.add(jaw);
         // women's hair is combed back or falls loose: it has no short edge
         if (model.startsWith('c-') || WOMEN.has(model) || useTier.getState().tier === 'low' || meshes.some(m => ['hair', 'curls'].includes(called(m)))) continue;

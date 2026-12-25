@@ -34,6 +34,7 @@ import { MountainChain } from './korea/scenery';
 import { groundNoise, pavingTexture, softSprite } from './textures';
 import { mulberry32 } from './parts';
 import { townsfolk } from '../people/casting';
+import { Notable } from '../people/Figures';
 import { Painting } from './modern/Painting';
 import { b, Column, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage } from './modern/kit';
 import { BriefingBoard, Freighter, MissileLauncher, Palms, Sedan, Skymaster, Submarine, Truck } from './coldwar/props';
@@ -135,6 +136,11 @@ function Airfield({ soviet, busy, leaving }: { soviet: boolean; busy: boolean; l
                 <InstancedBoxes items={fence} />
 
                 {!leaving && <CandyDrop center={[26, 2, 10]} />}
+                {leaving && <>
+                    <Notable model="c-officer" tint="#6d5a40" at={[-13.5, .1, -15.5]} facing={.5} metre={1.76} clip="wait" />
+                    <Notable model="c-scarf-woman" tint="#7a6a58" at={[25, .1, 7]} facing={-1.1} metre={1.76} clip="listen" /><Notable model="c-elder-coat" tint="#5d5248" at={[26.6, .1, 8.6]} facing={-1.4} metre={1.76} clip="look" />
+                    <Notable model="c-suit-hat" tint="#6b6255" at={[-1.5, .1, -35.6]} facing={.1} metre={1.76} clip="read" />
+                </>}
                 <Skymaster at={[0, 22, -18]} fly={{ period: 16, phase: 0, from: 240, to: -260, high: 46 }} />
                 {busy && <>
                     <Skymaster at={[0, 27, -34]} fly={{ period: 16, phase: 0.45, from: 240, to: -260, high: 46 }} />

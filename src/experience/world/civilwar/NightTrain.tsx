@@ -1,7 +1,7 @@
 /* How the President-elect came through Baltimore: the depot in West Philadelphia at eleven at night, and the inside of the last sleeping car, by night with its curtains drawn or by day in a crowd. In metres, inside a scene 1.75 times as large. */
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, type Group } from 'three';
+import { AdditiveBlending, BackSide, type Group } from 'three';
 import { photographed } from '../../look/photo';
 import { Notable } from '../../people/Figures';
 import { Crowd, type Member } from '../../people/Crowd';
@@ -11,7 +11,7 @@ import { Building } from '../Building';
 import { mason } from '../mason';
 import { Model } from '../Model';
 import { softSprite } from '../textures';
-import { BAY, bayAt, BAYS, AISLE, buildCar, buildCarPanes, buildCeilingLamp, buildCurtain, buildEngine, buildInside, buildLuggage, buildShed, buildTrack, CAR } from './nightKit';
+import { BAY, bayAt, BAYS, AISLE, buildBunting, buildCar, buildCarPanes, buildCeilingLamp, buildCurtain, buildEngine, buildInside, buildLuggage, buildShed, buildTrack, CAR } from './nightKit';
 
 export const NIGHT_METRE = 1.75;
 const sleeper = buildCar(true), day = buildCar(false), drawn = buildCarPanes(true), awake = buildCarPanes(false), rails = () => buildTrack(110), shed = () => buildShed(64, 15.5);
@@ -99,8 +99,29 @@ const DAY_FOLK: Member[] = [
     ...[[0, 1, .52, Math.PI], [1, -1, -.5, 0], [2, 1, -.5, 0], [2, -1, .5, Math.PI], [3, 1, .5, Math.PI], [4, -1, -.5, 0]].map(([bay, s, dz, facing], i): Member => ({ kind: ['victorian-man', 'victorian-woman', 'victorian-gent', 'victorian-woman-2', 'victorian-elder', 'boy'][i], position: [s * .96, 0, bayAt(bay) + dz], facing, clip: 'sit', tint: ['#4a4640', '#4b3f58', '#3f4350', '#5f4a58', '#46423c', '#5b4d3c'][i], phase: i * 1.7 })),
     { kind: 'victorian-man-2', position: [.16, 0, -5.9], facing: .1, clip: 'look', tint: '#4a3a30', size: 1.06, phase: 2 }, { kind: 'civilwar', position: [-.1, 0, -7.2], facing: .1, clip: 'breathe', tint: '#3d5570', phase: 4 }, { kind: 'victorian-gent', position: [.2, 0, -4.95], facing: .3, clip: 'argue', tint: '#3d3a38', phase: 1 },
 ];
-/** Faces against the panes: Calvert Street, half past twelve. */
-const MOB: Member[] = Array.from({ length: 34 }, (_, i) => ({ kind: ['victorian-man', 'victorian-gent', 'worker', 'victorian-man-2', 'wide-awake', 'victorian-clerk'][(i * 5) % 6], position: [(i % 2 ? 1 : -1) * (2.3 + (i % 3) * .55 + (i * 7 % 5) * .1), -.24, 3.8 - Math.floor(i / 2) * .74 + (i % 3) * .2], facing: (i % 2 ? -1 : 1) * Math.PI / 2 + ((i * 13) % 7 - 3) * .1, clip: (['argue', 'cheer', 'look', 'urge', 'cheer', 'look'] as const)[i % 6], tint: ['#4a4640', '#3f4350', '#4b4a44', '#51493f', '#3a3a3e', '#5b4d3c'][(i * 3) % 6], phase: i * .83 }));
+/** Calvert Street, half past twelve: faces against the panes, and behind them hats as far as the walls of the station. */
+const MOB: Member[] = [2.3, 3.5, 4.7, 5.9].flatMap((far, ring) => Array.from({ length: [34, 26, 22, 18][ring] }, (_, i): Member => {
+    const s = i % 2 ? 1 : -1, n = i + ring * 11, step = [.74, .98, 1.16, 1.42][ring];
+    return {
+        kind: ['victorian-man', 'victorian-gent', 'worker', 'victorian-man-2', 'wide-awake', 'victorian-clerk'][(n * 5) % 6], tint: ['#4a4640', '#3f4350', '#4b4a44', '#51493f', '#3a3a3e', '#5b4d3c'][(n * 3) % 6], phase: n * .83,
+        position: [s * (far + (n % 3) * (ring ? .3 : .55) + (n * 7 % 5) * .1), -.24, 3.8 + ring * .5 - Math.floor(i / 2) * step + (n % 3) * .2], facing: -s * Math.PI / 2 + ((n * 13) % 7 - 3) * .1, clip: (['argue', 'cheer', 'look', 'urge', 'cheer', 'look'] as const)[n % 6],
+    };
+}));
+const roof = () => buildShed(24, 17), bunting = () => buildBunting(9, 5.2);
+/** The station round the car: brick walls with tall windows, a timber roof, and bunting that was hung up for the day. */
+function CalvertStreet() {
+    return <group position={[0, -.26, 0]}>
+        {[-1, 1].map(s => <group key={s}>
+            <Building build={depot} at={[s * 9.4, 0, -2]} turn={s > 0 ? Math.PI : 0} day={.75} lit={.3} courses={BRICK} />
+            <group position={[s * 9, 4.35, -2 + s * .4]} rotation-y={s > 0 ? Math.PI : 0}><Model build={bunting} roughness={.95} metalness={0} grain="none" /></group>
+            <mesh position={[s * 5.6, -.02, -2]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[7.6, 44]} /><meshStandardMaterial color="#77664f" map={BOARDS()} roughness={.88} /></mesh>
+            <spotLight position={[s * 6, 6.6, -1.4]} color="#e6eefb" intensity={230} angle={1.15} penumbra={.9} distance={26} decay={1.4} />
+        </group>)}
+        <group position={[0, 0, 8]}><Model build={roof} roughness={.9} metalness={0} grain="none" /></group>
+        {/* daylight at both ends of the shed */}
+        <mesh position={[0, 4, -2]}><boxGeometry args={[34, 16, 52]} /><meshBasicMaterial color="#c3ccd4" side={BackSide} fog={false} /></mesh>
+    </group>;
+}
 
 export function SleepingCar() {
     const night = useExperience(s => !s.flags.includes('baltimore-open')), sway = useRef<Group>(null), standing = useExperience(s => s.beatId.endsWith('-choice'));
@@ -115,6 +136,6 @@ export function SleepingCar() {
         {[-1, 1].map(s => <mesh key={s} position={[s * (CAR.wide / 2 + .03), 1.24, .15]} rotation-y={-s * Math.PI / 2}><planeGeometry args={[17.7, .9]} />{night ? <meshPhysicalMaterial color="#0d1420" roughness={.08} metalness={0} envMapIntensity={.5} /> : <meshPhysicalMaterial color="#dfe8ee" roughness={.05} transparent opacity={.07} />}</mesh>)}
         <Crowd members={night ? NIGHT_FOLK : DAY_FOLK} />
         {night ? <Notable model="lincoln-indoors" at={[.92, 0, bayAt(1) + .1]} facing={-1.35} clip="sit" /> : <Notable model="lincoln-indoors" at={[-.1, 0, -4]} facing={.1} clip={standing ? 'think' : 'listen'} />}
-        {!night && <><Crowd members={MOB} />{[-1, 1].map(s => <spotLight key={s} position={[s * 6, 5.4, -1.4]} color="#e6eefb" intensity={170} angle={1} penumbra={.9} distance={22} decay={1.4} />)}<mesh position={[0, 1.6, 0]}><boxGeometry args={[26, 12, 40]} /><meshBasicMaterial color="#b9c3cc" side={1} fog={false} /></mesh></>}
+        {!night && <><Crowd members={MOB} /><CalvertStreet /></>}
     </group></group>;
 }

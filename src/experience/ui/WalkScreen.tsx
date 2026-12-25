@@ -43,7 +43,7 @@ function PlaceSign({ spot, look, near, clue }: { spot: Hotspot; look: Look; near
     const visited = useExperience(s => s.visitedHotspots.includes(spot.id));
     const el = useSign(look);
     const name = near && spot.speaker && !spot.deed ? t('walk.talk_to', { name: nameOf(spot.label) }) : spot.label;
-    return <button ref={el} type="button" className="mv-mark" data-kind={spot.advancesTo ? 'goal' : 'look'} data-near={near} data-visited={visited} data-clue={clue}
+    return <button ref={el} type="button" className="mv-mark" data-stop={spot.id} data-kind={spot.advancesTo ? 'goal' : 'look'} data-near={near} data-visited={visited} data-clue={clue}
         aria-label={name} onClick={() => {
             if (!near) { walkTo(spot.position[0], spot.position[2], spot.id); return; }
             sound.cue(spot.advancesTo ? 'choose' : 'tap');
@@ -181,7 +181,7 @@ export function WalkScreen() {
     const explore = beat?.kind === 'explore' && beat.walk ? beat : null;
     const hotspot = explore?.hotspots.find(item => item.id === activeId);
     const speaker = hotspot?.speaker ? script?.characters?.[hotspot.speaker] : undefined;
-    useNarrate(hotspot?.description, speaker?.id);
+    useNarrate(hotspot?.description, speaker?.id, undefined, true);
 
     const revealed = useReveal(s => s.shown);
     useEffect(() => {

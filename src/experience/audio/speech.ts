@@ -1,11 +1,15 @@
 /* Who says the line on screen, and how the mouth moves while it is said. Read every frame by people/face.ts. */
 
+import { COMPANY, goesBy } from '../people/company';
+
 /** Mouth shapes over time: how far the jaw drops, and how wide (above zero) or round (below) the lips are. */
 interface Lips {
     /** Samples a second. */
     rate: number;
     open: Float32Array;
     wide: Float32Array;
+    /** Where the words stand between quotation marks, as shares of the whole line. */
+    said?: [number, number][];
 }
 
 const RATE = 50;
@@ -70,6 +74,9 @@ const VOWELS: Record<string, [open: number, wide: number]> = {
 /** The 21 Korean vowels, in the order in which Unicode builds its syllables. */
 const HANGUL = 'aeaeoeoeoaaeouoeeuiui';
 
+/** Opening and closing marks of spoken words; the straight one is both. */
+const OPENS = '“«„"', CLOSES = '”»"';
+
 /** Reads a line at the pace of speech: a beat for each syllable, a rest at each comma and full stop. */
 export function rhythm(text: string): Lips {
     const beats: [at: number, long: number, open: number, wide: number][] = [];
@@ -81,8 +88,11 @@ export function rhythm(text: string): Lips {
         t += long;
     };
     const line = text.toLowerCase().normalize('NFC');
+    const said: [number, number][] = [];
+    let from = -1;
     for (let i = 0; i < line.length; i++) {
         const c = line[i], code = line.charCodeAt(i) - 0xac00;
+        if (from >= 0 && CLOSES.includes(c)) { said.push([from, t]); from = -1; } else if (from < 0 && OPENS.includes(c)) from = t;
         if (code >= 0 && code < 11172) say(HANGUL[Math.floor((code % 588) / 28)] ?? 'a', .15);
         else if (VOWELS[c]) { if (!VOWELS[line[i - 1]]) say(c, .14 + (/[lrmn]/.test(line[i + 1] ?? '') ? .03 : 0)); }
         else if (/[.!?…]/.test(c)) t += .42;
@@ -97,7 +107,7 @@ export function rhythm(text: string): Lips {
             if (o * k > open[i]) { open[i] = o * k; wide[i] = w; }
         }
     }
-    return { rate: RATE, open, wide };
+    return { rate: RATE, open, wide, said: said.map(([a, b]) => [a / t, b / t]) };
 }
 
 const lips = { open: 0, wide: 0 };
@@ -113,15 +123,19 @@ function sample(track: Lips, time: number, round = false) {
 }
 
 // ─── The line on screen ─────────────────────────────────────────────────────
-interface Line { by: string | null; text: string; words: Lips | null; recorded: Lips | null; audio: HTMLAudioElement | null; state: 'waiting' | 'voice' | 'words'; since: number }
+export const hasQuotes = (text: string) => /[“«„"]/.test(text);
+/** How much of a line stands between quotation marks, 0 to 1. A word that somebody only cites does not make the rest a narrator's. */
+const saidOf = (text: string) => (text.match(/[“«„"][^”»"]*[”»"]/g) ?? []).join('').length / Math.max(1, text.length);
+
+interface Line { by: string | null; text: string; words: Lips | null; recorded: Lips | null; audio: HTMLAudioElement | null; state: 'waiting' | 'voice' | 'words'; since: number; /** Only the words between quotation marks are his; a narrator reads the rest. */ quoted: boolean }
 
 let line: Line | null = null;
 let murmur: Lips | null = null;
 
 export const speech = {
     /** A line appears on screen. `by` holds the names of the character who says it, parted by spaces, and is null for the narrator. Returns the way to end it. */
-    say(by: string | null, text: string, aloud: boolean): () => void {
-        const mine: Line = { by, text, words: null, recorded: null, audio: null, state: aloud ? 'waiting' : 'words', since: performance.now() };
+    say(by: string | null, text: string, aloud: boolean, told = false): () => void {
+        const mine: Line = { by, text, words: null, recorded: null, audio: null, state: aloud ? 'waiting' : 'words', since: performance.now(), quoted: told && (by === COMPANY || saidOf(text) > .4) };
         line = mine;
         return () => { if (line === mine) line = null; };
     },
@@ -143,16 +157,20 @@ export const speech = {
     /** Names of the character who is speaking, null for the narrator or silence. */
     get by() { return line?.by ?? null; },
     /** Whether the line belongs to a figure: `lincoln` and `lincoln-indoors` both say what Abraham Lincoln says. */
-    isBy(who: string) {
-        return !!line?.by && line.by.split(' ').some(name => name === who || who.startsWith(`${name}-`) || `-${name}-`.includes(`-${who}-`));
-    },
+    isBy(who: string) { return !!line?.by && goesBy(line.by, who); },
     /** True while any line is on screen, also the narrator's. */
     get busy() { return !!line; },
+    /** True while the speaker's own words are being said: not before, not after, and not while a narrator tells what he does. */
+    get aloud() {
+        if (!line || line.state === 'waiting' || line.audio && (line.audio.paused || line.audio.ended)) return false;
+        const words = line.words ??= rhythm(line.text), long = words.open.length / words.rate;
+        const at = line.audio ? line.audio.currentTime / (line.audio.duration || long) : (performance.now() - line.since) / 1000 / long;
+        return at < 1 && (!line.quoted || !!words.said?.some(([from, to]) => at >= from && at <= to));
+    },
     /** The speaker's mouth now. The object is reused by the next call. */
     lips() {
-        if (!line || line.state === 'waiting') { lips.open = lips.wide = 0; return lips; }
+        if (!line || line.state === 'waiting' || !this.aloud) { lips.open = lips.wide = 0; return lips; }
         if (line.audio) {
-            if (line.audio.paused || line.audio.ended) { lips.open = lips.wide = 0; return lips; }
             return sample(line.recorded ?? (line.words ??= rhythm(line.text)), line.audio.currentTime + LEAD);
         }
         return sample(line.words ??= rhythm(line.text), (performance.now() - line.since) / 1000);

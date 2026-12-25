@@ -92,7 +92,7 @@ export function HankouLane() {
             {spring && <Crowd members={SERVING} detail={22} />}
         </group>
         <hemisphereLight args={['#dfeaf6', '#a89a86', 1]} intensity={spring ? .95 : 0} />
-        <pointLight position={[-2.1 * M, 2.5 * M, -4.9 * M]} color="#ffc98a" intensity={spring ? 40 : 300} distance={36} decay={1.8} />
+        <pointLight position={[-3.1 * M, 2.5 * M, -4.6 * M]} color="#ffc98a" intensity={spring ? 40 : 210} distance={36} decay={1.8} />
         <pointLight position={[0, 4.4 * M, 9.6 * M]} color="#ff9a6a" intensity={spring ? 0 : feast ? 340 : 190} distance={40} decay={1.75} />
         <pointLight position={[0, 4.2 * M, -15 * M]} color="#ffb07c" intensity={spring ? 0 : feast ? 360 : 230} distance={40} decay={1.75} />
         <pointLight position={[.4 * M, 4.4 * M, 2.4 * M]} color="#ffa878" intensity={spring ? 0 : feast ? 300 : 130} distance={36} decay={1.8} />

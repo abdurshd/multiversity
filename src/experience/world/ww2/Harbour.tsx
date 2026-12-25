@@ -127,7 +127,7 @@ export function Harbour1940({ north = false, visiting = false }: { north?: boole
                     {(moment === 'boat' || moment === 'anchorage') && <Afloat at={[3.4, WATER, EDGE - 2.8]} turn={Math.PI / 2}><Model build={buildSmack} roughness={.7} metalness={0} grain="none" /></Afloat>}
                     {moment === 'ashore' && <Many build={buildKitbag} items={BAGS} />}</>}
                 {!visiting && people.length > 0 && <Crowd key={`people-${moment}`} members={people} />}
-                {!visiting && (moment === 'quay' || moment === 'names') && <Notable model="rathbone" at={moment === 'quay' ? [-1.2, 0, 4.6] : [-4.8, 0, 3.2]} facing={moment === 'quay' ? .3 : .9} clip={moment === 'quay' ? 'wait' : 'look'} />}
+                {!visiting && id !== 'explore-harwich' && (moment === 'quay' || moment === 'names') && <Notable model="rathbone" at={moment === 'quay' ? [-1.2, 0, 4.6] : [-4.8, 0, 3.2]} facing={moment === 'quay' ? .3 : .9} clip={moment === 'quay' ? 'wait' : 'look'} />}
                 {!visiting && moment === 'question' && <Notable model="rathbone" at={[-8.2, 0, 6.6]} facing={-2.4} clip="think" />}
                 {!visiting && moment === 'names' && <Notable model="witness-london-1940" at={[5.1, 0, .5]} facing={-.3} clip="look" />}
                 {!visiting && moment === 'boarding' && <Notable model="witness-london-1940" at={[-1, 0, 1.4]} facing={2.2} clip="look" />}

@@ -119,7 +119,9 @@ export function Tauride1918() {
             {people.length > 0 && <Crowd key={id} members={people} metre={1} />}
             <Crowd members={empty ? FEW : POSTS} metre={1} />
             {!empty && <Crowd members={GALLERY} metre={1} />}
-            {HOOPS.map(at => <pointLight key={at[0]} position={[at[0], at[1] - 1, at[2]]} color="#ffdca4" intensity={190 * light} distance={30} decay={2} />)}
+            {/* no sitting, no electric light: what reaches the empty hall is a winter morning through the glass of the roof */}
+            {HOOPS.map(at => <pointLight key={at[0]} position={[at[0], at[1] - 1, at[2]]} color={empty ? '#cfdeee' : '#ffdca4'} intensity={empty ? 120 : 190 * light} distance={30} decay={2} />)}
+            {empty && <hemisphereLight args={['#c9d7e6', '#6b5744', .9]} />}
             <pointLight position={[0, 3.4, -10]} color="#ffc37e" intensity={empty ? 24 : 62} distance={16} decay={2} />
             {([[-7, 2.4, -1], [7, 2.4, -1], [0, 2.2, -5.4]] as Vec3[]).map(at => <pointLight key={at[0]} position={at} color="#ffa85a" intensity={closing || lit ? 26 : empty ? 10 : 8} distance={13} decay={2} />)}
         </group>

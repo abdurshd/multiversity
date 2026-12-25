@@ -90,6 +90,9 @@ function buildChurch() {
     return join(out);
 }
 
+/** A German company that has marched forty kilometres since dawn, and got no farther than the first wall. */
+const SPENT: Member[] = [[29.2, -36.4, .3], [31.6, -36.9, -.2], [33.9, -36.2, -.5], [27, -37.6, .6], [36.4, -37.4, -.7]].map(([x, z, facing], i): Member => ({ kind: 'pickelhaube', position: [x, .1, z], facing, clip: i === 2 ? 'breathe' : 'rest', phase: i * 1.9, tint: '#7d8170' }));
+
 function Village() {
     return <>
         <Surface at={[47, 0.04, -56]} size={[52, 36]} kind="gravel" tile={12} softEdge />
@@ -216,6 +219,7 @@ export function MarneSet() {
             {council && <Headquarters />}
             {battle && <Flag position={[-29, 0.1, 49]} kind="german-empire" height={6.7} size={0.63} />}
             {beat === 'guns-of-august' && <Advance />}
+            {beat === 'explore-marne' && <Crowd metre={M * 1.06} members={SPENT} />}
             {beat === 'explore-marne' && <Column kind="pickelhaube" from={[27, 56]} to={[24, -24]} ranks={16} metre={M} tint="#7d8170" />}
             <Flag position={[-11, 0.1, -56]} kind="france" height={6.4} size={0.62} />
             <Flag position={[31, 0.1, -43]} kind="uk" height={6} size={0.57} />
