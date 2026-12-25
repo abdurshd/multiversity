@@ -39,7 +39,7 @@
       }
     },
     "explore-philadelphia": {
-      "prompt": "Atrofga qarash uchun ekranni suring. Biror yodgorlikni tanlang yoki Kongressga qoʻshilish uchun Shtat uyiga kiring.",
+      "prompt": "Shahar ahli nima deyayotganini eshiting, soʻng Shtat uyiga kirib, Kongressga qoʻshiling.",
       "deeds": {
         "ring": {
           "verb": "Qoʻngʻiroqni chalish",

@@ -182,7 +182,7 @@
       }
     },
     "explore-city": {
-      "prompt": "Explore Samarkand — drag to look around, click the glowing markers. The war council awaits.",
+      "prompt": "Walk through Samarkand. The war council awaits.",
       "hotspots": {
         "registan": {
           "label": "Registan Square",

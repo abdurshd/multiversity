@@ -17,6 +17,8 @@ import { walkShot } from './walkShot';
 import { shake } from './shake';
 import { clearLens, clearTraffic, clearWay, surveyStreet, type Clearance } from '../walk/clearance';
 import { walker } from '../walk/walkState';
+import { useSettled } from '../walk/leisure';
+import { useLeisure } from '../walk/pastimes';
 import { captain, layOut } from '../battle/leadership';
 import { FIELD_METRE } from '../battle/scale';
 import { cut, shotOf } from './cut';
@@ -26,6 +28,17 @@ import { useVerdict } from './verdict';
 const UPWARD = new THREE.Vector3(0, 1, 0);
 const v = (a: Vec3) => new THREE.Vector3(a[0], a[1], a[2]);
 
+
+/** The hand that holds the lens: it breathes at rest and takes up the beat of the steps at a run. */
+const sway = { beat: 0, run: 0 };
+function breathe(camera: THREE.PerspectiveCamera, now: number, pace: number, dt: number) {
+    sway.run += (Math.min(1.6, pace) - sway.run) * (1 - Math.exp(-dt * 3));
+    sway.beat += dt * (6 + sway.run * 4.2);
+    const run = Math.max(0, sway.run - .25), rest = 1 - Math.min(1, sway.run);
+    camera.rotateX(Math.sin(now * .62) * .0021 * rest + Math.sin(sway.beat * 2) * .0013 * run);
+    camera.rotateY(Math.sin(now * .43 + 1) * .0026 * rest + Math.sin(sway.beat) * .0011 * run);
+    camera.rotateZ(Math.sin(sway.beat) * .0014 * run);
+}
 
 /** Smooth ease-in-out for cinematic glides. */
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -330,7 +343,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         camera.position.copy(boom.current.full);
     }, -2);
 
-    useFrame((_, delta) => {
+    useFrame(({ clock }, delta) => {
         const dt = Number.isFinite(delta) ? THREE.MathUtils.clamp(delta, 0, 0.25) : 0;
 
         // behind the last page the picture stays alive: a slow drift towards what is left
@@ -557,6 +570,9 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             // follow the player: move camera and orbit centre by the same step, so a manual orbit is kept
             const wanted = followTarget.current.copy(walker.position);
             wanted.add(overview.aim);
+            // whoever has sat down is watched for a while from farther off, by a lens that drifts
+            const rest = useSettled.getState().down ? useLeisure.getState().on?.kind : undefined, still = rest === 'bench' || rest === 'fire';
+            if (still) wanted.y -= walker.metre * (rest === 'bench' ? .55 : .1);
             if (!interior && !reduced) {
                 const ahead = Math.min(1.3, walker.pace) * walker.metre * .85;
                 shotPosition.current.set(Math.sin(walker.heading) * ahead, 0, Math.cos(walker.heading) * ahead);
@@ -629,42 +645,55 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                     camera.position.copy(controls.target).add(back.applyAxisAngle(UPWARD, turn));
                 }
             } else out.turn = 0;
-            if (!open && !interior && !reduced && !out.turn && walker.pace > .35 && handsOff.current > 1.3) {
+            if (!open && !interior && !reduced && !out.turn && walker.pace > .28 && handsOff.current > 1.3) {
                 let off = walker.heading + Math.PI - Math.atan2(back.x, back.z);
                 off = Math.atan2(Math.sin(off), Math.cos(off));
                 if (Math.abs(off) < 2.4) {
-                    back.applyAxisAngle(UPWARD, off * (1 - Math.exp(-dt * .75 * walker.pace)));
+                    back.applyAxisAngle(UPWARD, off * (1 - Math.exp(-dt * (rest === 'cart' ? 2.6 : .85) * walker.pace)));
                     lookRef.current.copy(controls.target).add(back);
                     // not into a wall that it has just come round
                     if (!plan || clearLens(plan, controls.target, lookRef.current, wide) > .7 || boom.current.free < .7) camera.position.copy(lookRef.current);
                 }
             }
+            if (still && !open && !reduced && handsOff.current > 1.6) {
+                // round to where the face is seen against the street, then on, very slowly
+                let off = walker.heading + .75 - Math.atan2(back.x, back.z);
+                off = Math.atan2(Math.sin(off), Math.cos(off));
+                const turn = Math.abs(off) > .5 ? Math.sign(off) * Math.min(.34, Math.abs(off) * .5) * dt : Math.sin(clock.elapsedTime * .11) * .03 * dt;
+                camera.position.copy(controls.target).add(back.applyAxisAngle(UPWARD, turn));
+            }
             if (!reduced) {
                 // a longer lens at rest, a wider one at a run
-                const lens = overview.fov + Math.max(0, walker.pace - 1) * 9 + (1 - boom.current.free) * 14;
+                const lens = overview.fov - (still ? 9 : 0) + Math.max(0, walker.pace - .55) * 9.5 + (1 - boom.current.free) * 14;
                 if (Math.abs(camera.fov - lens) > .05) {
                     camera.fov = THREE.MathUtils.lerp(camera.fov, lens, 1 - Math.exp(-dt * 3));
                     camera.updateProjectionMatrix();
                 }
             }
             if (open) wanted.lerp(v(open.position).setY(open.position[1] + 4), 0.5);
-            const step = wanted.sub(controls.target).multiplyScalar(1 - Math.exp(-dt * 6));
+            // it trails a little behind quick steps, and less up and down than along
+            const step = wanted.sub(controls.target).multiplyScalar(1 - Math.exp(-dt * (reduced ? 9 : 5.2)));
             controls.target.add(step);
             camera.position.add(step);
             controls.update();
+            // pulled down to look up at a tower, the lens stays above the ground and comes closer instead
+            const ground = walker.position.y + walker.metre * .34, under = camera.position.y < ground ? Math.max(.16, (controls.target.y - ground) / Math.max(.01, controls.target.y - camera.position.y)) : 1;
             // stay on this side of the walls: the lens comes closer, and goes back out when the way is free
             if (!interior) {
-                const free = Math.max(.2, Math.min(walker.plan ? clearLens(walker.plan, controls.target, camera.position, wide) : 1, clearTraffic(walker.movers, controls.target, camera.position, wide * .6)));
-                boom.current.free += (free - boom.current.free) * (1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
+                const free = Math.max(.16, Math.min(under, walker.plan ? clearLens(walker.plan, controls.target, camera.position, wide) : 1, clearTraffic(walker.movers, controls.target, camera.position, wide * .6)));
+                boom.current.free += (free - boom.current.free) * (under < 1 && free === under ? 1 : 1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
                 if (boom.current.free < .995) {
                     boom.current.full.copy(camera.position);
                     boom.current.held = true;
                     camera.position.lerpVectors(controls.target, boom.current.full, boom.current.free);
                     // so close, look lower: the figure stays whole and clear of the buttons
-                    shotPosition.current.copy(controls.target).y -= (1 - boom.current.free) * walker.metre * .62;
-                    camera.lookAt(shotPosition.current);
+                    if (under === 1) {
+                        shotPosition.current.copy(controls.target).y -= (1 - boom.current.free) * walker.metre * .62;
+                        camera.lookAt(shotPosition.current);
+                    }
                 }
             }
+            if (!reduced && !open) breathe(camera, clock.elapsedTime, walker.pace, dt);
             return;
         }
         const destination = transition.current;
@@ -743,7 +772,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             maxDistance={field && afoot ? 24 : freeWalk ? 70 : orbitLimit?.maxDistance ?? (phase === 'battle' ? 420 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0))}
             minAzimuthAngle={freeWalk ? -Infinity : orbitLimit?.minAzimuth ?? -Infinity}
             maxAzimuthAngle={freeWalk ? Infinity : orbitLimit?.maxAzimuth ?? Infinity}
-            maxPolarAngle={field && afoot ? 1.62 : orbitLimit?.maxPolar ?? Math.PI * (phase === 'battle' ? 0.47 : walking && beat.environment === 'london-1940' ? .56 : 0.48)}
+            maxPolarAngle={field && afoot ? 1.62 : orbitLimit?.maxPolar ?? Math.PI * (phase === 'battle' ? 0.47 : freeWalk ? .66 : 0.48)}
             minPolarAngle={field && afoot ? .7 : orbitLimit?.minPolar ?? 0.15}
         />
     );

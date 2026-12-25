@@ -182,7 +182,7 @@
       }
     },
     "explore-city": {
-      "prompt": "Samarqandni kezib chiqing — atrofga qarash uchun sichqonchani torting, yarqirayotgan belgilarni bosing. Harbiy kengash sizni kutmoqda.",
+      "prompt": "Samarqandni aylaning. Harbiy kengash sizni kutmoqda.",
       "hotspots": {
         "registan": {
           "label": "Registon maydoni",

@@ -54,11 +54,11 @@ function Beckon({ at, wide, floor }: { at: Vec3; wide: number; floor: number }) 
     useFrame(({ clock }) => {
         const beat = still ? .5 : .5 + Math.sin(clock.elapsedTime * 2.2) * .5;
         ring.current?.scale.setScalar(wide * (.92 + beat * .12));
-        if (ring.current) (ring.current.material as MeshBasicMaterial).opacity = .35 + beat * .4;
-        if (pool.current) (pool.current.material as MeshBasicMaterial).opacity = .3 + beat * .3;
+        if (ring.current) (ring.current.material as MeshBasicMaterial).opacity = .14 + beat * .16;
+        if (pool.current) (pool.current.material as MeshBasicMaterial).opacity = .2 + beat * .16;
     });
     return <group position={[at[0], floor + .1, at[2]]}>
-        <mesh ref={ring} rotation-x={-Math.PI / 2} position-y={.03}><ringGeometry args={[.88, 1, 40]} /><meshBasicMaterial color="#ffe2a3" transparent depthWrite={false} toneMapped={false} /></mesh>
+        <mesh ref={ring} rotation-x={-Math.PI / 2} position-y={.03}><ringGeometry args={[.95, 1, 48]} /><meshBasicMaterial color="#ffe2a3" transparent depthWrite={false} toneMapped={false} /></mesh>
         <mesh ref={pool} rotation-x={-Math.PI / 2}><planeGeometry args={[wide * 3.4, wide * 3.4]} /><meshBasicMaterial map={softSprite()} color="#ffcf7a" transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false} /></mesh>
     </group>;
 }
