@@ -43,6 +43,14 @@ for (const [chapterId, file] of episodes) {
             for (const { flag } of [{}, beat.arrivals.early, beat.arrivals.late]) walk(beat.next, new Set(flag ? [...flags, flag] : flags), depth + 1);
             return;
         }
+        if (beat.kind === 'sneak') {
+            // unseen, stopped with any of the answers, or the long way round: the story goes on from all of them
+            for (const extra of [[beat.unseen], [beat.around], ...beat.answers.map((a) => a.flags ?? [])]) {
+                const now = new Set([...flags, ...extra]);
+                walk(beat.byFlag?.find(([flag]) => now.has(flag))?.[1] ?? beat.next, now, depth + 1);
+            }
+            return;
+        }
         if (beat.kind === 'explore') {
             const exit = beat.hotspots.find((h) => h.advancesTo);
             if (!exit) return fail(`${id} has no exit hotspot`);

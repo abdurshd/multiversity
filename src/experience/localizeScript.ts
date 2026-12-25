@@ -161,6 +161,26 @@ export function localizeScript(script: ExperienceScript, t: TFunction): Experien
                         late: { ...beat.arrivals.late, narration: localizeNarration(beat.arrivals.late.narration, `${base}.late`) },
                     },
                 };
+            case 'sneak':
+                return {
+                    ...beat,
+                    prompt: tr(`${base}.prompt`, beat.prompt),
+                    goals: beat.goals.map((g) => ({
+                        ...g,
+                        label: tr(`${base}.goals.${g.id}.label`, g.label),
+                        ...(g.verb && { verb: tr(`${base}.goals.${g.id}.verb`, g.verb) }),
+                        ...(g.done && { done: localizeNarration([g.done], `${base}.goals.${g.id}.done`)[0] }),
+                    })),
+                    stir: localizeNarration([beat.stir], `${base}.stir`)[0],
+                    lost: localizeNarration([beat.lost], `${base}.lost`)[0],
+                    halt: localizeNarration([beat.halt], `${base}.halt`)[0],
+                    answers: beat.answers.map((a) => ({
+                        ...a,
+                        label: tr(`${base}.answers.${a.id}.label`, a.label),
+                        description: tr(`${base}.answers.${a.id}.description`, a.description),
+                        reply: localizeNarration([a.reply], `${base}.answers.${a.id}.reply`)[0],
+                    })),
+                };
             case 'ending':
                 return { ...beat };
         }

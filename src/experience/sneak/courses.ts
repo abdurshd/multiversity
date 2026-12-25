@@ -74,14 +74,14 @@ const yorktown: Course = {
         { id: 'waggons', light: 'lantern', pace: 1.15, back: true, stops: [{ at: [-10.8, 10.2], wait: 3, face: 2.6, sweep: .7 }, { at: [-10.9, 1.6] }, { at: [-6, .8], wait: 3.6, face: 1.9, sweep: .7 }] },
         { id: 'pickets', light: 'lantern', pace: 1.2, back: true, stops: [{ at: [4.8, -21.2], wait: 4, face: 1, sweep: .4 }, { at: [-11.6, -21.6], wait: 3, face: N, sweep: .8 }] },
     ],
-    goals: [{ id: 'canvas', at: [0, -10.5], work: 1.4, noise: .8, reach: 1.2 }, { id: 'letter', at: [0, -8.45], work: 7.5, reach: .95 }, { id: 'creek', at: [-5.4, -27.4], reach: 2.6 }],
+    goals: [{ id: 'paper', at: [-9.6, 5.2], work: 1.5, noise: .6, reach: 1.7 }, { id: 'canvas', at: [0, -10.5], work: 1.4, noise: .8, reach: 1.2 }, { id: 'letter', at: [0, -8.45], work: 7.5, reach: .95 }, { id: 'creek', at: [-5.4, -27.4], reach: 2.6 }],
     corners: [[-12.2, 14.6, 1], [-8.4, -11.2, 1.7], [0, -8.5, .9], [-6.4, -15.4, 1.6]],
 };
 
 // ─── The Bürgerbräukeller, autumn 1939 ─────────────────────────────────────
 const ROWS = [-3.6, -.4, 2.8, 6, 9.2, 12.4];
 const keller: Course = {
-    metre: 4.5, start: [10.9, 15.6], face: N,
+    metre: 4.5, start: [10.4, 13.2], face: N,
     ground: {
         bounds: [-11.5, 11.5, -12.4, 16.2],
         blocks: [
@@ -94,8 +94,8 @@ const keller: Course = {
         { id: 'watchman', light: 'torch', pace: 1.05, stops: [{ at: [0, 14.3], wait: 2.4, face: 0, sweep: .9 }, { at: [0, -4.8], wait: 3.4, face: N, sweep: .8 }, { at: [-10.6, -4.8], wait: 1.6, face: W }, { at: [-10.6, 14.3], wait: 2 }, { at: [10.6, 14.3], wait: 1.4 }, { at: [10.6, -4.8], wait: 2, face: E }, { at: [.2, -4.9] }] },
         { id: 'cellarman', light: 'lantern', pace: .95, back: true, leash: 5, stops: [{ at: [9.8, -11.2], wait: 8, face: E }, { at: [2.4, -11.3], wait: 1.5, face: N }, { at: [-9.4, -11.2], wait: 5, face: N, sweep: .4 }] },
     ],
-    goals: [{ id: 'case', at: [-10.7, 7.6], work: 1.2, reach: 1.15 }, { id: 'door', at: [-.9, -7.75], work: 4, noise: 2.2, reach: 1 }, { id: 'dust', at: [.95, -7.75], work: 3, noise: .8, reach: 1 }, { id: 'stairs', at: [-10.6, -8], reach: 1.2, calm: true }],
-    corners: [[10.9, 15.6, 1], [-10.9, 7.6, 1.2], [-6.6, -1.9, 1.4], [0, -7.6, 1.4]],
+    goals: [{ id: 'case', at: [-10.7, 7.6], work: 1.4, noise: .8, reach: 1.15 }, { id: 'bolt', at: [-10.9, -9.6], work: 1.8, noise: 1.6, reach: 1.2 }, { id: 'door', at: [-.9, -7.75], work: 4.5, noise: 2.2, reach: 1 }],
+    corners: [[10.4, 13.2, 1], [-10.9, 7.6, 1.2], [-6.6, -1.9, 1.4], [-10.9, -9.6, 1.3]],
 };
 
 export const COURSES: Record<SneakId, Course> = { smolny: petrograd, marquee: yorktown, keller };

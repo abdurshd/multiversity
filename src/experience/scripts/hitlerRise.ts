@@ -358,6 +358,8 @@ export const hitlerRiseScript: ExperienceScript = {
         { when: 'elser-talked', text: 'A night watchman in Munich once sent a man home to bed. He told his wife about it many years later, and nobody else.' },
         { when: 'elser-left', text: 'The Bürgerbräukeller was pulled down in 1979. In one of its pillars the workmen found a small door, and behind it a hole.' },
         { when: 'elser-stopped', text: 'The Bürgerbräukeller was pulled down in 1979. In one of its pillars the workmen found two clocks. Nobody could explain them.' },
+        { when: 'elser-unseen', text: 'A night watchman of the Bürgerbräukeller was questioned for two days. He had seen mice, he said, and nothing else.' },
+        { when: 'elser-boil', text: 'Somebody remembered a quiet carpenter with a bandaged knee. Nobody remembered his name.' },
     ],
 
     beats: {
@@ -972,7 +974,7 @@ export const hitlerRiseScript: ExperienceScript = {
             id: 'elser-intro',
             environment: 'burgerbrau-1939',
             place: { title: 'Bürgerbräukeller, Munich', subtitle: 'Autumn 1939, after midnight' },
-            next: 'explore-keller',
+            next: 'elser-hide',
             cast: [{ id: 'elser', position: [-5.6, 0, -31], facing: 2.7, pose: 'think' }],
             shots: [
                 { path: [[6, 21, 52], [2, 17, 34]], lookPath: [[-2, 8, -30], [0, 8, -36]], duration: 10, fov: 52 },
@@ -986,13 +988,50 @@ export const hitlerRiseScript: ExperienceScript = {
             ],
         },
 
+        // <sneak>
+        'elser-hide': {
+            kind: 'sneak',
+            id: 'elser-hide',
+            environment: 'burgerbrau-1939',
+            course: 'keller',
+            prompt: 'The doors are locked. The watchman still has his round to make: keep out of the light of his torch.',
+            goals: [
+                { id: 'case', label: 'Your tool case', verb: 'Take the case', done: { speaker: 'Georg Elser', text: 'A drill, a saw, a chisel. Nobody has touched it.' } },
+                { id: 'bolt', label: 'The yard door', verb: 'Draw the bolt', done: { speaker: 'Georg Elser', text: 'Now there is a way out, if I need one.' } },
+                { id: 'door', label: 'The pillar', verb: 'Open the panel', done: { speaker: 'Georg Elser', text: 'My own little door. By day nobody sees the joint.' } },
+            ],
+            stir: { speaker: 'Night watchman', text: 'Hm? Is somebody there?' },
+            lost: { speaker: 'Night watchman', text: 'Mice again. Always the mice.' },
+            halt: { speaker: 'Night watchman', text: '“You there! The hall is locked.” The torch shakes a little in his hand. What are you doing here at this hour?' },
+            answers: [
+                {
+                    id: 'boil', historical: true, to: 'on', flags: ['elser-boil'], label: 'Show him your knee',
+                    description: 'You have a boil on your leg and had to lie down upstairs. The bandage is real.',
+                    reply: { speaker: 'Night watchman', text: 'A boil? Poor devil. Then rest your leg till they open. But keep off the chairs.' },
+                },
+                {
+                    id: 'smoke', to: 'on', flags: ['elser-smoke'], label: 'Say that you smelled smoke',
+                    description: 'Somebody has left a candle burning upstairs. He is more afraid of fire than of you.',
+                    reply: { speaker: 'Night watchman', text: 'Smoke? Holy Mother. You stay here, I will go and look.' },
+                },
+                {
+                    id: 'run', to: 'back', flags: ['elser-ran'], label: 'Slip away between the tables',
+                    description: 'He is old, and his torch shakes. In the dark you know this hall better than he does.',
+                    reply: { speaker: 'The Chronicle', text: 'He shines his torch under twenty tables. Then he shakes his head, and you begin again.' },
+                },
+            ],
+            unseen: 'elser-unseen',
+            around: 'elser-waited',
+            next: 'explore-keller',
+        },
+        // </sneak>
         'explore-keller': {
             kind: 'explore',
             id: 'explore-keller',
             environment: 'burgerbrau-1939',
             prompt: 'Look round the hall, and leave nothing behind. Then go back to the pillar.',
             camera: { position: [0, 16, 52], target: [0, 7, -30] },
-            walk: { player: 'elser', start: [0, 0, 24], facing: Math.PI, bounds: [-46, 40, -36.6, 60], blocks: KELLER },
+            walk: { player: 'elser', start: [-9, 0, -21], facing: 2.6, bounds: [-46, 40, -36.6, 60], blocks: KELLER },
             deeds: [
                 {
                     id: 'torch', at: [6.2, 0, -30.4], verb: 'Hang a blue cloth over the torch', hold: 1.6, flag: 'elser-torch', speaker: 'elser',

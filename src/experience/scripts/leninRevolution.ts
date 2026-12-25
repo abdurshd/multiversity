@@ -37,6 +37,10 @@ export const leninRevolutionScript: ExperienceScript = {
         { when: 'rail-grain', text: 'The bread trains ran all winter. The timetable had only one line, and the whole city knew it by heart.' },
         { when: 'rail-defied', text: 'A stoker of twenty drove the first train that night. He got as far as Tver, and he was prouder of it than of anything he did later.' },
         { when: 'candles-lit', text: 'The minutes of that night have a spot of wax on the last page. It came from your box.' },
+        { when: 'walk-unseen', text: 'Forty years later three old men each swore that they had stood guard on the Liteiny bridge that night and seen nobody.' },
+        { when: 'walk-drunk', text: 'Eino Rahja told the story of the two cadets for the rest of his life. Every year he was a little more drunk in it.' },
+        { when: 'walk-paper', text: 'A cadet carried the paper of a worker named Ivanov in his coat for weeks. He never learned whose face it was.' },
+        { when: 'walk-late', text: 'The long way round took an hour. In that hour, somebody at Smolny wrote later, a whole building was waiting for one man.' },
     ],
     "beats": {
         "arrival": {
@@ -654,20 +658,73 @@ export const leninRevolutionScript: ExperienceScript = {
                 {
                     id: 'ask-clerks', label: 'Ask the clerks to go on working',
                     description: 'Nothing is read, nothing is held back. You cannot run this room without them, and they know it.',
-                    effects: { diplomacy: 8, strength: -3 }, flags: ['wires-open'], next: 'party-bridge',
+                    effects: { diplomacy: 8, strength: -3 }, flags: ['wires-open'], next: 'liteiny-walk',
                 },
                 {
                     id: 'hold-wires', historical: true, label: 'Put a guard behind every key',
                     description: 'Only what your committee has signed goes out. The telegrams of the government stay in the tray.',
-                    effects: { strength: 10, freedom: -8 }, flags: ['wires-held'], next: 'party-bridge',
+                    effects: { strength: 10, freedom: -8 }, flags: ['wires-held'], next: 'liteiny-walk',
                 },
                 {
                     id: 'cut-palace', label: 'Cut only the Winter Palace',
                     description: 'The ministers lose their line. Everybody else may go on telegraphing, about you as well.',
-                    effects: { strength: 4, chaos: 4 }, flags: ['wires-cut'], next: 'party-bridge',
+                    effects: { strength: 4, chaos: 4 }, flags: ['wires-cut'], next: 'liteiny-walk',
                 },
             ],
         },
+        // <sneak>
+        'liteiny-walk': {
+            kind: 'sneak',
+            id: 'liteiny-walk',
+            environment: 'petrograd-1917',
+            course: 'smolny',
+            place: { title: 'Liteiny Bridge', subtitle: 'Petrograd · Night of 6 November 1917' },
+            prompt: 'Tonight you are Lenin: a wig, a worker’s cap, a bandage round your cheek. Every patrol has orders to arrest you. Smolny is across the bridge.',
+            goals: [
+                { id: 'bridge-end', label: 'The far bank', done: { speaker: 'Eino Rahja', text: 'Over the river. Now the Shpalernaya. Stay close to the walls, Vladimir Ilyich.' } },
+                { id: 'yard', label: 'The dark yard', done: { speaker: 'Eino Rahja', text: 'Riders. Let them pass.' } },
+                { id: 'gate', label: 'Smolny', done: { text: 'Every window is lit. Nobody at the gate knows the man with the bandage.' } },
+            ],
+            stir: { speaker: 'Cadet', text: 'Halt. What was that?' },
+            lost: { speaker: 'Cadet', text: 'Nothing. Only the wind off the river.' },
+            halt: { speaker: 'Cadet', text: '“Halt! Your papers.” The cadet lifts his lantern to your face. Who are you, and where are you going so late?' },
+            answers: [
+                {
+                    id: 'drunk', historical: true, to: 'on', flags: ['walk-drunk'], label: 'Let Rahja play the drunk',
+                    description: 'He sways up to the cadets and starts a quarrel. You pull down your cap and walk on.',
+                    reply: { speaker: 'Cadet', text: 'Take your friend home, old man, before he falls in the river.' },
+                },
+                {
+                    id: 'paper', to: 'on', flags: ['walk-paper'], label: 'Show the false paper',
+                    description: 'It says you are Konstantin Ivanov, a worker from Sestroretsk. In the photograph you wear the same wig, and the cadet has a good lantern.',
+                    reply: { speaker: 'Cadet', text: 'Ivanov. With a face like that you need a dentist. The paper stays with me.' },
+                },
+                {
+                    id: 'run', to: 'back', flags: ['walk-ran'], label: 'Run for the dark',
+                    description: 'Between the houses nobody has lit a lamp. You lose a little time, and your breath.',
+                    reply: { speaker: 'Eino Rahja', text: 'That was close. Wait here until they have gone round again.' },
+                },
+            ],
+            unseen: 'walk-unseen',
+            around: 'walk-late',
+            next: 'smolny-door',
+        },
+        'smolny-door': {
+            kind: 'cinematic',
+            id: 'smolny-door',
+            environment: 'smolny-1917',
+            place: { title: 'Smolny', subtitle: 'Shortly before midnight' },
+            next: 'party-bridge',
+            shots: [
+                { path: [[8.54, 4.17, -.09], [6.9, 3.7, -1.6]], lookPath: [[-1.7, 2.36, -8.42]], duration: 8, fov: 46 },
+                { path: [[-6.4, 3.3, -1.4], [-5.2, 3, -3]], lookPath: [[1.6, 2, -9.4]], duration: 8, fov: 38 },
+            ],
+            narration: [
+                { text: 'At the door the passes have changed colour since the morning, and yours is white. The guards argue, the crowd behind you pushes, and suddenly you are inside.' },
+                { text: 'You sit down and take off the cap, and the wig comes off with it. At the next table somebody stops eating.' },
+            ],
+        },
+        // </sneak>
         'vikzhel-wire': {
             id: 'vikzhel-wire',
             kind: 'cinematic',

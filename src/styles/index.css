@@ -1011,3 +1011,41 @@ body {
   .mv-experience:has(.mv-subtitle-lore) .mv-wayfinder { display:none; }
   .mv-interact,.mv-goal-jump { max-width:94vw; white-space:normal; }
 }
+
+/* Slipping past patrols: the two ways to be quiet, at the edge of the picture, and the moment in the dark after running. */
+.sneak-keys {
+  position: absolute;
+  z-index: 31;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(var(--mv-bottom) + 14px);
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  transition: opacity .6s;
+}
+.sneak-keys[data-learnt] { opacity: .62; }
+.sneak-keys:hover { opacity: 1; }
+.sneak-key {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 4px 14px 4px 5px;
+  border-radius: 999px;
+  background: #0713178f;
+  color: #e6edf0;
+  font-size: 13.5px;
+}
+.sneak-key kbd {
+  min-width: 26px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: #ffffff1c;
+  font: 700 11px/1 ui-monospace, monospace;
+  text-align: center;
+}
+.sneak-key[aria-pressed="true"] { background: #7a5a24cc; color: #ffe9bf; }
+.sneak-key[aria-pressed="true"] kbd { background: #ffcf7a; color: #1b1206; }
+.sneak-dark { position: absolute; inset: 0; z-index: 25; background: #05070b; opacity: 0; transition: opacity .5s; pointer-events: none !important; }
+.sneak-dark[data-on] { opacity: 1; }
+@media (hover: none) { .sneak-key { min-height: 44px; padding-left: 14px; } .sneak-key kbd { display: none; } span.sneak-key { display: none; } }

@@ -33,7 +33,7 @@ export function SoundDirector({ ready = true }: { ready?: boolean }) {
         if (phase === 'loading' || !ready) return;
         if (env) sound.setAmbience(ambienceFor(env));
         const mood: Mood =
-            phase === 'battle' ? 'battle' : phase === 'choice' || phase === 'ride' ? 'tense' : phase === 'ending' ? (ending?.historical ? 'dark' : 'resolve') : 'calm';
+            phase === 'battle' ? 'battle' : phase === 'choice' || phase === 'ride' || phase === 'sneak' ? 'tense' : phase === 'ending' ? (ending?.historical ? 'dark' : 'resolve') : 'calm';
         sound.setMood(mood);
     }, [phase, env, ending, ready]);
 

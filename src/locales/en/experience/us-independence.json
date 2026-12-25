@@ -645,6 +645,104 @@
           "text": "It is a good report, and the last one. From tonight Cornwallis can change his plans, and nobody in his tent will tell."
         }
       }
+    },
+    "james-letter": {
+      "place": {
+        "title": "Cornwallis’s camp",
+        "subtitle": "Yorktown · After midnight"
+      },
+      "prompt": "In the marquee lies the letter Cornwallis wrote tonight. Copy it, James, and get down to the creek. No servant has any business here after midnight.",
+      "goals": {
+        "paper": {
+          "label": "The waggon",
+          "verb": "Take paper and a pencil",
+          "done": {
+            "0": {
+              "speaker": "James",
+              "text": "Nobody ever counts the paper."
+            }
+          }
+        },
+        "canvas": {
+          "label": "The back of the marquee",
+          "verb": "Lift the canvas",
+          "done": {
+            "0": {
+              "speaker": "James",
+              "text": "They left the candle burning."
+            }
+          }
+        },
+        "letter": {
+          "label": "The letter",
+          "verb": "Copy the letter",
+          "done": {
+            "0": {
+              "speaker": "James",
+              "text": "“If you cannot relieve me very soon, you must be prepared to hear the worst.” So that is how it stands with him."
+            }
+          }
+        },
+        "creek": {
+          "label": "The creek",
+          "done": {
+            "0": {
+              "speaker": "The Chronicle",
+              "text": "The water is cold and makes no sound. Behind you the candle is still burning."
+            }
+          }
+        }
+      },
+      "stir": {
+        "0": {
+          "speaker": "Sentry",
+          "text": "Who goes there?"
+        }
+      },
+      "lost": {
+        "0": {
+          "speaker": "Sentry",
+          "text": "A fox, I suppose. They smell the beef."
+        }
+      },
+      "halt": {
+        "0": {
+          "speaker": "Sentry",
+          "text": "“Stand! You are the General’s servant.” The lantern comes up to your face. What are you doing out here at this hour?"
+        }
+      },
+      "answers": {
+        "wine": {
+          "label": "Ask for the General’s wine",
+          "description": "His Lordship cannot sleep and wants the Madeira. You keep your head low and your voice bored.",
+          "reply": {
+            "0": {
+              "speaker": "Sentry",
+              "text": "Third waggon on the left. And bring a cup for me."
+            }
+          }
+        },
+        "sheet": {
+          "label": "Give up your paper",
+          "description": "You hold out your own sheet and call it the washing list. He cannot read. He may know somebody who can.",
+          "reply": {
+            "0": {
+              "speaker": "Sentry",
+              "text": "Shirts, is it? I will give it to the laundress. Off with you."
+            }
+          }
+        },
+        "run": {
+          "label": "Run between the tents",
+          "description": "One shout will wake the whole guard. But in the dark every man looks like the next.",
+          "reply": {
+            "0": {
+              "speaker": "The Chronicle",
+              "text": "They beat the bushes for a quarter of an hour. You lie under a waggon and count their boots."
+            }
+          }
+        }
+      }
     }
   },
   "characters": {
@@ -863,6 +961,12 @@
     },
     "2": {
       "text": "The doorkeeper of the State House swore to the end of his days that he alone had touched the rope that week."
+    },
+    "3": {
+      "text": "Among the Marquis’s papers there is a sheet written in pencil, with grass stains on the fold. Nobody ever found out how it left the tent."
+    },
+    "4": {
+      "text": "A laundress at Yorktown once tried to read a washing list. There was not one shirt on it, and she burned it before anybody could ask."
     }
   }
 }

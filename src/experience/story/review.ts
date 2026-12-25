@@ -15,6 +15,10 @@ export function openReview(script:ExperienceScript,target:string,raw:string,reco
         if(!beat || beat.id===target || beat.kind==='ending')break;
         seen.add(beat.id);
         if(beat.kind==='cinematic')s.skipCinematic();
+        if(beat.kind==='sneak'){
+            s.addFlags(flags.filter(f=>f===beat.unseen||f===beat.around||beat.answers.some(a=>a.flags?.includes(f))));
+            s.slipAway();
+        }
         if(beat.kind==='ride'){
             s.addFlags(flags.filter(f=>f===beat.arrivals.early.flag||f===beat.arrivals.late.flag));
             s.skipRide();
