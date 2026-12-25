@@ -105,9 +105,9 @@ function mapdesk() {
 }
 
 function dough(stock: Stock) {
-    const out = [...table(1.3, .66, '#b08a5a', '#7a5836'), flat('#efe6d2', [.7, .002, .44], [0, TOP + .001, -.04], [0, .1, 0]), ball('#ead8b4', [.17, .06, .13], [0, TOP + .045, -.08]), ball('#e6d2aa', [.1, .035, .08], [.05, TOP + .085, -.06])];
+    const out = [...table(1.3, .66, '#b08a5a', '#7a5836'), flat('#efe6d2', [.52, .002, .44], [.02, TOP + .001, -.04], [0, .1, 0]), ball('#ead8b4', [.17, .06, .13], [0, TOP + .045, -.08]), ball('#e6d2aa', [.1, .035, .08], [.05, TOP + .085, -.06])];
     for (let i = 0; i < stock * 3; i++) out.push(ball('#e9d6b0', [.075, .045, .07], [.3 + i % 3 * .15, TOP + .04, -.14 + Math.floor(i / 3) * .17]));
-    out.push(rod('#8b6238', .028, .34, [-.12, TOP + .03, .2], [0, .5, FLAT]), turned('#c7ad82', [[0, 0], [.1, 0], [.15, .1], [.156, .1], [.106, -.004]], [.46, TOP, .2]), ball('#f3ecdc', [.13, .04, .13], [.46, TOP + .09, .2]));
+    out.push(rod('#8b6238', .028, .34, [.06, TOP + .03, .2], [0, .2, FLAT]), turned('#c7ad82', [[0, 0], [.1, 0], [.15, .1], [.156, .1], [.106, -.004]], [.46, TOP, .2]), ball('#f3ecdc', [.13, .04, .13], [.46, TOP + .09, .2]));
     if (stock) out.push(...sackOf([.95, 0, .1], 1, .3), ...sackOf([1.2, 0, -.35], .92, -.4));
     if (stock > 1) out.push(...sackOf([.98, 0, .6], 1, 1));
     return join(out);
@@ -116,8 +116,8 @@ function dough(stock: Stock) {
 /** Baker's rack with its boards, a counter in front of it. */
 function breadrack(stock: Stock) {
     const out = [...table(1.25, .56, '#a37a4a', '#6d4c2e')];
-    for (const x of [-.6, .62]) out.push(box('#6d4c2e', [.05, 1.85, .05], [x, .925, .62]), box('#6d4c2e', [.05, 1.85, .05], [x, .925, 1]));
-    for (const [i, y] of [.5, 1, 1.42, 1.8].entries()) { out.push(box('#a37a4a', [1.28, .025, .44], [0, y, .81])); if (i && i <= stock + 1) out.push(...shift(loaves(3).concat(shift(loaves(2), [.48, 0, 0])), [-.12, y + .012, .8])); }
+    for (const x of [-.25, .97]) out.push(box('#6d4c2e', [.05, 1.85, .05], [x, .925, .62]), box('#6d4c2e', [.05, 1.85, .05], [x, .925, 1]));
+    for (const [i, y] of [.5, 1, 1.42, 1.8].entries()) { out.push(box('#a37a4a', [1.28, .025, .44], [.35, y, .81])); if (i && i <= stock + 1) out.push(...shift(loaves(3).concat(shift(loaves(2), [.48, 0, 0])), [.23, y + .012, .8])); }
     if (stock) out.push(...shift(loaves(stock * 3), [.3, TOP, .06]));
     // scales with two pans
     out.push(turned(IRON, [[0, 0], [.07, 0], [.075, .012], [.014, .03], [.011, .26], [0, .27]], [-.16, TOP, .12]), box(BRASS, [.36, .012, .014], [-.16, TOP + .26, .12], [0, 0, .06]));
@@ -138,10 +138,11 @@ const SPINES = ['#6b2d27', '#2f4a5b', '#59633b', '#7a5a34', '#34343d', '#8a7345'
 const row = (n: number, at: V, lean = 0): Part[] => { let x = 0; const out: Part[] = []; for (let i = 0; i < n; i++) { const w = .024 + (i * 7 % 5) * .006, h = .2 + (i * 5 % 4) * .018; out.push(box(SPINES[(i * 3 + Math.round(at[1] * 10)) % 8], [w, h, .16], [x + w / 2, h / 2, 0], [0, 0, i === n - 1 ? -lean : 0], .004), flat('#c9a75a', [w * .7, .012, .001], [x + w / 2, h * .74, -.081]), flat('#c9a75a', [w * .7, .012, .001], [x + w / 2, h * .74, .081])); x += w + .002; } return shift(out, at); };
 
 function books(stock: Stock) {
-    const out = [...table(1.25, .6, '#73512f', '#4a3320')];
-    for (const x of [-.7, .7]) out.push(box('#4a3320', [.05, 2, .3], [x, 1, .72]));
-    for (const [i, y] of [.55, .95, 1.35, 1.75].entries()) { out.push(box('#73512f', [1.4, .03, .3], [0, y, .72])); const n = stock === 0 ? (i === 1 ? 4 : 0) : 14 + stock * 7 - i * 4; if (n) out.push(...row(n, [-.64, y + .015, .72], .2)); }
-    out.push(box('#73512f', [1.45, .03, .34], [0, 2.02, .72]));
+    // the bookcase stands past the far end of the table, so that it never comes between the camera and the bookseller
+    const out = [...table(1.25, .6, '#73512f', '#4a3320')], shelf = [box('#73512f', [1.45, .03, .34], [0, 2.02, .72])];
+    for (const x of [-.7, .7]) shelf.push(box('#4a3320', [.05, 2, .3], [x, 1, .72]));
+    for (const [i, y] of [.55, .95, 1.35, 1.75].entries()) { shelf.push(box('#73512f', [1.4, .03, .3], [0, y, .72])); const n = stock === 0 ? (i === 1 ? 4 : 0) : 14 + stock * 7 - i * 4; if (n) shelf.push(...row(n, [-.64, y + .015, .72], .2)); }
+    out.push(...shift(shelf, [.62, 0, -.16]));
     if (stock) { out.push(...row(9, [.2, TOP, .18], .1)); for (let i = 0; i < 4; i++) out.push(box(SPINES[i * 2 % 8], [.2, .035, .15], [.42, TOP + .02 + i * .036, -.1], [0, i * .2 - .2, 0], .004)); }
     out.push(...oil([-.12, TOP, .2]), flat('#c9ae7c', [.5, .002, .4], [.02, TOP + .002, -.09], [0, .1, 0]), ball('#d8caa6', [.045, .04, .045], [.24, TOP + .04, -.2]), ring('#c6b68e', .047, .003, [.24, TOP + .04, -.2], [FLAT, 0, 0]));
     return join(out);
@@ -296,9 +297,10 @@ function rack(stock: Stock) {
 }
 
 /** Shelves of the living archive: glass cylinders with voices in them, a map drawer, a lamp of shells. */
+const FAR = .62;
 function archive(stock: Stock) {
-    const out = [box('#c9a878', [1.3, .05, .6], [0, TOP - .025, 0], [0, 0, 0], .02), ...[-.5, .5].map(x => box('#5b7f78', [.08, .88, .5], [x, .44, 0], [0, 0, 0], .02)), box('#c9a878', [1.4, .04, .3], [.05, 1.42, .55]), box('#c9a878', [1.4, .04, .3], [.05, 1.85, .55]), box('#5b7f78', [.06, 1.95, .28], [-.63, .97, .55]), box('#5b7f78', [.06, 1.95, .28], [.73, .97, .55])];
-    for (let i = 0; i < 4 + stock * 6; i++) { const x = -.52 + i % 8 * .16, y = i < 8 ? 1.44 : 1.87; out.push(rod('#c5e6e4', .045, .2, [x, y + .11, .55]), rod(i % 4 === 1 ? '#ffc46a' : '#4fc9c4', .02, .16, [x, y + .11, .55]), rod('#8a6a44', .048, .02, [x, y + .01, .55]), rod('#8a6a44', .048, .02, [x, y + .215, .55])); }
+    const out = [box('#c9a878', [1.3, .05, .6], [0, TOP - .025, 0], [0, 0, 0], .02), ...[-.5, .5].map(x => box('#5b7f78', [.08, .88, .5], [x, .44, 0], [0, 0, 0], .02)), ...shift([box('#c9a878', [1.4, .04, .3], [.05, 1.42, .55]), box('#c9a878', [1.4, .04, .3], [.05, 1.85, .55]), box('#5b7f78', [.06, 1.95, .28], [-.63, .97, .55]), box('#5b7f78', [.06, 1.95, .28], [.73, .97, .55])], [FAR, 0, 0])];
+    for (let i = 0; i < 4 + stock * 6; i++) { const x = FAR - .52 + i % 8 * .16, y = i < 8 ? 1.44 : 1.87; out.push(rod('#c5e6e4', .045, .2, [x, y + .11, .55]), rod(i % 4 === 1 ? '#ffc46a' : '#4fc9c4', .02, .16, [x, y + .11, .55]), rod('#8a6a44', .048, .02, [x, y + .01, .55]), rod('#8a6a44', .048, .02, [x, y + .215, .55])); }
     out.push(turned('#e6d2b0', [[0, 0], [.07, 0], [.08, .012], [.02, .03], [.015, .16], [0, .16]], [.42, TOP, .12]), ball('#fff0cc', [.09, .075, .09], [.42, TOP + .22, .12]), rod('#8a6a44', .028, .42, [.12, TOP + .03, .2], [0, .15, FLAT]), rod('#efe0b6', .03, .34, [.12, TOP + .035, .13], [0, .1, FLAT]), rod('#4fc9c4', .05, .012, [-.12, TOP + .008, .14]), ring('#ffc46a', .05, .004, [-.12, TOP + .016, .14], [FLAT, 0, 0]));
     return join(out);
 }
@@ -328,7 +330,7 @@ export const benches = {
     telegraph: { build: telegraph, first: [-.45, TOP, -.08], third: [.45, TOP, -.16], glow: { at: [-.12, TOP + .28, .21], colour: '#ffc777', power: 1.2, wide: .55 } },
     fieldkey: { build: fieldkey, first: [-.28, .83, -.1], third: [.86, .44, .06] },
     mapdesk: { build: mapdesk, first: [-.46, TOP + .01, -.12], third: [.5, TOP, -.24], glow: { at: [.5, TOP + .28, .22], colour: '#ffc777', power: 1.3, wide: .6 } },
-    dough: { build: dough, first: [-.46, TOP, -.04], third: [-.46, TOP, .22] },
+    dough: { build: dough, first: [-.47, TOP, -.17], third: [-.47, TOP, .17] },
     breadrack: { build: breadrack, first: [-.47, TOP, -.1], third: [.36, TOP + .02, -.17] },
     sacks: { build: sacks, first: [-.3, .52, .16], third: [.3, .52, -.1] },
     books: { build: books, first: [-.42, TOP, -.06], third: [.3, TOP, .02], glow: { at: [-.12, TOP + .28, .2], colour: '#ffc777', power: .8, wide: .5 } },

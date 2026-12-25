@@ -37,7 +37,7 @@ const shots: Record<ShotId, Shot> = {
     close: { around: -.3, away: 1.85, eye: 1.57, aim: 1.35, aside: .29, fov: 34 },
     low: { around: -.2, away: 2.25, eye: 1.08, aim: 1.27, aside: .38, fov: 36 },
     over: { around: .58, away: 2.55, eye: 1.74, aim: 1.17, aside: .3, fov: 36 },
-    wide: { around: .02, away: 3.15, eye: 1.56, aim: 1.16, aside: .3, fov: 37 },
+    wide: { around: .02, away: 2.8, eye: 1.55, aim: 1.2, aside: .36, fov: 36 },
 };
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
