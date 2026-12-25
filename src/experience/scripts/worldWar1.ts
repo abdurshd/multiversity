@@ -668,7 +668,7 @@ export const worldWar1Script: ExperienceScript = {
             shots: [
                 { path: [[12, 10, -58], [6, 9, -52]], lookPath: [[-14, 3, -40]], fov: 50, duration: 8 },
                 { path: [[-24, 6, -29], [-23, 5.6, -28]], lookPath: [[-13, 3, -17]], fov: 48, duration: 8 },
-                { path: [[-26.4, 4.4, -21.6], [-26.8, 4.2, -21]], lookPath: [[-29.6, 3.2, -15]], fov: 46, duration: 8 },
+                { path: [[-21.2, 4.6, -30.4], [-21.8, 4.4, -29.8]], lookPath: [[-22.2, 1.8, -20]], fov: 40, duration: 8 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'On 3 July 1917 a patrol loses its way in the fog on the Drina. Nobody ever finds out who fired first.', hold: 3.4 },

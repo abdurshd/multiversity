@@ -264,6 +264,9 @@ function StreetWitness({ person, index, incident, escape }: { person: typeof cro
 /** The old town climbs both sides of the street from the bridge. */
 const HILLSIDE = buildHillside((x, z) => Math.abs(x + 14) < 24 && z < 110);
 
+/** She stands before the delicatessen with a parcel while the column goes by. */
+const MOTHER: Member[] = [{ kind: 'headscarf-woman', position: [-21.8, .1, -20.9], facing: Math.PI, clip: 'carry', phase: 1, tint: '#5d4d47' }];
+
 export function SarajevoStreet({visiting=false}:{visiting?:boolean}) {
     const beat = useExperience((s) => s.beatId);
     const narration = useExperience((s) => s.narrationIndex);
@@ -314,7 +317,8 @@ export function SarajevoStreet({visiting=false}:{visiting?:boolean}) {
             <Motorcar at={carLocation} scale={1.45} incident={incident} moving={escape} />
             <Townspeople quiet={visiting || incident || escape || beat === 'sarajevo-choice' || beat === 'drina-choice'} />
             {/* 1917: the reservists of the city march down to the station along the quay */}
-            {leaving && <Column kind="soldier-1914" from={[34, -27.6]} to={[-46, -27.6]} files={3} ranks={34} gap={1.5} metre={SARAJEVO_METRE} pace={1.1} tint="#8d99a5" />}
+            {leaving && <Column kind="soldier-1914" from={[34, -25.2]} to={[-46, -25.2]} files={2} ranks={40} gap={1.5} metre={SARAJEVO_METRE} pace={1.1} tint="#8d99a5" />}
+            {leaving && <><Crowd members={MOTHER} metre={SARAJEVO_METRE} /><mesh position={[-21.8, 1.5, -21.42]} castShadow><boxGeometry args={[.46, .26, .34]} /><meshStandardMaterial color="#a98a5c" roughness={.9} /></mesh></>}
             {crowd.filter(p=>!visiting||Math.abs(p.at[0]+24)>5).map((person, index) => <StreetWitness key={index} person={person} index={index} incident={incident} escape={escape} />)}
             {incident && narration >= 1 && <PeriodFigure at={[-12, 0.2, -21.1]} facing={-0.2} coat="#8d9db0" kind="officer-1914" pose="reach" scale={1.3} />}
         </group>

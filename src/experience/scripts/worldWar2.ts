@@ -759,7 +759,7 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'sudeten-1938',
             next: 'ending',
             shots: [
-                { path: [[-34.4, 4.2, -81.4], [-33.4, 4, -83]], lookPath: [[-29.4, 1.8, -87.4]], fov: 44, duration: 8 },
+                { path: [[-30.2, 4.9, -84.4], [-31, 4.7, -85.2]], lookPath: [[-35.6, 3.1, -92.4]], fov: 44, duration: 8 },
                 { path: [[-34, 5, 58], [-29, 5.4, 55]], lookPath: [[-14, 3.6, 68], [-10, 4, 72]], fov: 48, duration: 8 },
             ],
             narration: [
@@ -773,7 +773,7 @@ export const worldWar2Script: ExperienceScript = {
             environment: 'sudeten-1938',
             next: 'ending',
             shots: [
-                { path: [[-26, 4, -84.4], [-26.8, 3.8, -85]], lookPath: [[-30.4, 1.9, -87.6]], fov: 40, duration: 8 },
+                { path: [[-27, 5, -84.2], [-27.8, 4.8, -85]], lookPath: [[-30.6, 3, -97]], fov: 40, duration: 8 },
                 { path: [[22, 5, 58], [18, 5.4, 55]], lookPath: [[8, 3.4, 70]], fov: 48, duration: 8 },
             ],
             narration: [
