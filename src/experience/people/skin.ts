@@ -1,6 +1,6 @@
 /* How people take the light: skin that lets a little of it in, wet eyes, oily brows, a sheen that runs across the strands of hair, and folds in the cloth. */
 import {
-    BufferGeometry, CanvasTexture, Color, DoubleSide, Float32BufferAttribute, LinearMipmapLinearFilter, MathUtils, Matrix4, MeshStandardMaterial, NoColorSpace, RepeatWrapping, ShaderChunk, SkinnedMesh, Vector3, Vector4,
+    BufferGeometry, CanvasTexture, Color, DoubleSide, Float32BufferAttribute, LinearMipmapLinearFilter, MathUtils, Matrix4, MeshStandardMaterial, NoColorSpace, RepeatWrapping, ShaderChunk, SkinnedMesh, Vector2, Vector3, Vector4,
     type Texture, type WebGLProgramParametersWithUniforms,
 } from 'three';
 import { useTier } from '../look/tier';
@@ -296,7 +296,7 @@ export const WEAVE = /* glsl */`
 `;
 
 /** Models come packed into a box of their own; this brings a corner back to metres above the ground, measured from the eyes. */
-interface Frame { eye?: Vector3; metre?: number }
+interface Frame { eye?: Vector3; metre?: number; /** How far the hem trails behind the left and the right leg. */ swing?: { value: Vector2 } }
 export const CLOTH_PLACE = '( ( position - clothEye.xyz ) / clothEye.w + vec3( 0., 1.66, 0. ) )';
 export function clothFrame(shader: WebGLProgramParametersWithUniforms, { eye, metre }: Frame) {
     shader.uniforms.clothEye = { value: eye && metre ? new Vector4(eye.x, eye.y, eye.z, metre) : new Vector4(0, 1.66, 0, 1) };
@@ -315,7 +315,15 @@ const LIFT = /* glsl */`{
 export function liftCloth(shader: WebGLProgramParametersWithUniforms, millimetres: number, frame: Frame) {
     clothFrame(shader, frame);
     shader.uniforms.clothLift = { value: millimetres * .001 };
-    shader.vertexShader = shader.vertexShader.replace('void main() {', 'uniform float clothLift; uniform vec4 clothEye;\nvoid main() {').replace('#include <project_vertex>', `#include <project_vertex>\n ${LIFT}`);
+    shader.uniforms.clothSwing = frame.swing ?? { value: new Vector2() };
+    shader.vertexShader = shader.vertexShader.replace('void main() {', 'uniform float clothLift; uniform vec4 clothEye; uniform vec2 clothSwing;\nvoid main() {')
+        .replace('#include <begin_vertex>', `#include <begin_vertex>
+            {
+                // coat tails come after the legs that push them
+                vec3 at = ${CLOTH_PLACE};
+                float hem = smoothstep( .98, .3, at.y ) * step( abs( at.x ), .34 );
+                transformed.z += clothEye.w * hem * mix( clothSwing.y, clothSwing.x, smoothstep( -.1, .1, at.x ) );
+            }`).replace('#include <project_vertex>', `#include <project_vertex>\n ${LIFT}`);
 }
 /** Buttons, belts and buckles only need their place among the cloths. */
 export function layOn(material: MeshStandardMaterial) {

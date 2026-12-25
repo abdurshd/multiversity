@@ -9,6 +9,7 @@ import { useTier } from '../look/tier';
 import { crowdFace } from './face';
 import { bodyShine, cells, clothShine, growHair, hairShine, headShine, layOn, loneShine, markFace, relief, seeded } from './skin';
 import { frizz, softEdge, whiskers } from './strands';
+import { withHabits } from './habits';
 import { loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
 
 /** Women's models move with the female clips. Everything else uses the male set, which also has the drill. */
@@ -124,8 +125,9 @@ function enliven(scene: Object3D, model: string) {
         if (name !== 'head') continue;
         markFace(mesh);
         headShine(mesh);
-        const { eye: place, metre: scale } = mesh.geometry.userData as { eye: Vector3; metre: number };
-        for (const m of meshes) Object.assign((m.material as MeshStandardMaterial).userData, { eye: place, metre: scale });
+        const { eye: place, metre: scale } = mesh.geometry.userData as { eye: Vector3; metre: number }, swing = { value: new Vector2() };
+        scene.userData.swing = swing;
+        for (const m of meshes) Object.assign((m.material as MeshStandardMaterial).userData, { eye: place, metre: scale, swing });
         if (useTier.getState().tier !== 'low') for (const m of meshes) {
             const part = called(m);
             if (part !== 'beard' && part !== 'hair') continue;
@@ -166,7 +168,7 @@ export function loadFigure(model: string) {
                 for (const material of Array.isArray(node.material) ? node.material : [node.material]) finish(material as MeshStandardMaterial);
             });
             enliven(gltf.scene, model);
-            const value = { model, scene: gltf.scene, motions };
+            const value = { model, scene: gltf.scene, motions: withHabits(motions, gltf.scene, isBeast(model)) };
             ready.set(model, value);
             return value;
         });

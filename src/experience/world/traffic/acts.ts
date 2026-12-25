@@ -16,7 +16,7 @@ import type { Setting, Troupe } from './troupe';
 
 /** A place on somebody's round: how long he stays, what he does there and which way he looks. */
 export type Stop = readonly [x: number, z: number, wait?: number, clip?: ClipName, face?: number];
-interface Who { kind: string; tint?: string; size?: number }
+export interface Who { kind: string; tint?: string; size?: number }
 
 export type Act =
     | { act: 'sweep'; at: FieldPoint; facing: number } & Who
@@ -37,16 +37,16 @@ export type Act =
 
 const m = new Matrix4(), n = new Matrix4(), at = new Vector3(), size = new Vector3(), turn = new Quaternion(), euler = new Euler(0, 0, 0, 'YXZ'), up = new Vector3(0, 1, 0), way = new Vector3();
 const spot = { x: 0, z: 0 }, next = { x: 0, z: 0 };
-const pose = (x: number, y: number, z: number, yaw: number, scale: number, pitch = 0, roll = 0) => m.compose(at.set(x, y, z), turn.setFromEuler(euler.set(pitch, yaw, roll)), size.setScalar(scale));
-const swing = (l: Live, to: number, dt: number, quick = 7) => { const off = to - l.facing; l.facing += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt * quick)); };
-const apart = (x: number, z: number) => walker.active ? Math.hypot(walker.position.x - x, walker.position.z - z) : 1e6;
-const seed = (x: number, z: number) => { const s = Math.sin(x * 12.9 + z * 78.2) * 43758.5; return s - Math.floor(s); };
+export const pose = (x: number, y: number, z: number, yaw: number, scale: number, pitch = 0, roll = 0) => m.compose(at.set(x, y, z), turn.setFromEuler(euler.set(pitch, yaw, roll)), size.setScalar(scale));
+export const swing = (l: Live, to: number, dt: number, quick = 7) => { const off = to - l.facing; l.facing += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt * quick)); };
+export const apart = (x: number, z: number) => walker.active ? Math.hypot(walker.position.x - x, walker.position.z - z) : 1e6;
+export const seed = (x: number, z: number) => { const s = Math.sin(x * 12.9 + z * 78.2) * 43758.5; return s - Math.floor(s); };
 
 const LOADS = { basket: buildHeadBasket, sack: buildHeadSack, bundle: buildHeadBundle, jar: buildHeadJar, box: buildHeadBox };
 const PAIRS = { ladder: buildLadder, chest: buildChest, case: buildLitterBox };
 
 /** The round of one person: where he is after `t` seconds. Returns the stop he is at, or -1 while he walks. */
-function round(path: readonly Stop[], pace: number, metre: number) {
+export function round(path: readonly Stop[], pace: number, metre: number) {
     const legs = path.map(([x, z, wait = 0], i) => { const [u, v] = path[(i + 1) % path.length]; return { wait, long: Math.hypot(u - x, v - z), time: Math.hypot(u - x, v - z) / (pace * metre) }; });
     const lap = legs.reduce((s, l) => s + l.wait + l.time, 0);
     return (l: Live, time: number, dt: number) => {

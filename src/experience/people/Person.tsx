@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AnimationMixer, BufferGeometry, Color, Float32BufferAttribute, LoopOnce, LoopRepeat, MathUtils, Mesh, Vector3, type AnimationAction, type Bone, type Group, type MeshStandardMaterial } from 'three';
+import { AnimationMixer, BufferGeometry, Color, Float32BufferAttribute, LoopOnce, LoopRepeat, MathUtils, Mesh, Vector3, type AnimationAction, type Bone, type Group, type MeshStandardMaterial, type Vector2 } from 'three';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { useFigure } from './models';
-import type { ClipName } from './clips';
+import { boneName, type ClipName } from './clips';
 import { armsOf, type Grip } from './arms';
 import { Face, type Mood } from './face';
 import { acting, AT_EASE } from './acting';
@@ -16,7 +16,22 @@ export interface Gait {
     speed: number;
 }
 
-const middle = new Vector3();
+const middle = new Vector3(), hip = new Vector3(), knee = new Vector3();
+
+/** Coat tails and skirts trail behind the thighs that push them. The cloth of one model hangs on one number for each leg. */
+function trail(scene: Group, bones: Map<string, Bone>, swing: Vector2 | undefined) {
+    const legs = (['L', 'R'] as const).map(s => ({ thigh: bones.get(boneName(`Bip01 ${s} Thigh`)), calf: bones.get(boneName(`Bip01 ${s} Calf`)), late: 0 }));
+    return (dt: number) => {
+        if (!swing) return;
+        for (const [i, leg] of legs.entries()) {
+            if (!leg.thigh || !leg.calf) continue;
+            scene.worldToLocal(hip.setFromMatrixPosition(leg.thigh.matrixWorld)); scene.worldToLocal(knee.setFromMatrixPosition(leg.calf.matrixWorld));
+            const ahead = knee.z - hip.z;
+            leg.late += (ahead - leg.late) * (1 - Math.exp(-dt / .1));
+            swing.setComponent(i, MathUtils.clamp((leg.late - ahead) * .8, -.09, .09));
+        }
+    };
+}
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** In a film the camera is nobody. In a street or a room to look round in, it is the player. */
@@ -84,7 +99,7 @@ export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle',
         const undye = tint ? dye(scene, tint) : null;
         const bones = new Map<string, Bone>();
         scene.traverse(node => { if ((node as Bone).isBone) bones.set(node.name, node as Bone); });
-        return { scene, undye, mixer: new AnimationMixer(scene), face: new Face(scene, bones, phase, who), arms: armsOf(scene, bones) };
+        return { scene, undye, mixer: new AnimationMixer(scene), face: new Face(scene, bones, phase, who), arms: armsOf(scene, bones), trail: trail(scene, bones, (figure.scene.userData.swing as { value: Vector2 } | undefined)?.value) };
         // the phase only seeds the blinking
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [figure, who, tint]);
@@ -116,6 +131,7 @@ export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle',
         body.face.relax();
         body.arms.relax();
         body.mixer.update(dt);
+        body.trail(dt);
         if (grip?.current && grip.current.weight > .01) {
             body.arms.reach(grip.current, middle);
             held.current?.position.copy(middle).multiplyScalar(metre);

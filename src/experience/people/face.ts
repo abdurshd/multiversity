@@ -364,7 +364,7 @@ export class Face {
 const LID = 41 * MathUtils.DEG2RAD;
 
 // ─── Crowds ─────────────────────────────────────────────────────────────────
-const SPEAKING = new Set<ClipName>(['talk', 'talk2', 'argue', 'urge', 'present']);
+const SPEAKING = new Set<ClipName>(['talk', 'talk2', 'argue', 'urge', 'present', 'chat']);
 
 /** Blinks and moving lips written into a crowd's baked motions. Call `pose` after each frame of a clip has been set. */
 export function crowdFace(scene: Object3D, bones: readonly Bone[]) {
