@@ -7,7 +7,7 @@ import {
 import { softSprite } from '../world/textures';
 import { bakeFigure, isBeast, useFigures, type Bake, type Figure } from './models';
 import type { ClipName } from './clips';
-import { walker } from '../walk/walkState';
+import { walker, type Mover } from '../walk/walkState';
 import { useTier, type Tier } from '../look/tier';
 import { packPose, RESTLESS, scatter, secondPose } from './restless';
 import { CLOTH_PLACE, clothFrame, crowdShine } from './skin';
@@ -42,6 +42,8 @@ export interface Live {
     rate: number;
     hidden: boolean;
     tint: Color;
+    /** Where the head is turned while nothing else draws the eye, in radians to his left. */
+    look?: number;
     /** Keeps his place whoever comes: in harness, on a box seat, holding a cart. */
     fixed?: boolean;
 }
@@ -235,10 +237,24 @@ function leave(b: Before, clip: ClipName, row: Row, second: Row | undefined, sin
 
 /** Motions that leave a person free to step aside or to look round. */
 const FREE = new Set<ClipName>(['idle', 'breathe', 'look', 'wait', 'talk', 'talk2', 'listen', 'nod', 'think', 'walk', 'stroll', 'argue', 'cheer', 'clap']);
-const GOING = new Set<ClipName>(['walk', 'stroll']);
+const GOING = new Set<ClipName>(['walk', 'stroll', 'chat', 'errand']);
+/** Those who have something in their hands stay where they are, but look up all the same. */
+const HEEDING = new Set<ClipName>([...FREE, 'folded', 'nape', 'smoke', 'warm', 'chat', 'errand']);
+/** Walks with something to do for the hands are as long as any other. */
+const WALKS: Partial<Record<ClipName, ClipName>> = { chat: 'walk', errand: 'walk' };
 const player = new Vector3(), lens = new Vector3(), mover = new Vector3();
 /** What drives through the street, in the crowd's own space: x, z and reach of each. */
 const movers: number[] = [];
+/** Those of them that come along at some speed: x and z of each. */
+const rushing: number[] = [];
+const drives = new WeakMap<Mover, { x: number; z: number; at: number; fast: boolean }>();
+/** A cart that stands still is no news. */
+function drivesPast(m: Mover, now: number) {
+    const was = drives.get(m);
+    if (!was || now < was.at || now - was.at > 1) drives.set(m, { x: m.x, z: m.z, at: now, fast: false });
+    else if (now - was.at > .12) { was.fast = Math.hypot(m.x - was.x, m.z - was.z) > (now - was.at) * walker.metre * .7; was.x = m.x; was.z = m.z; was.at = now; }
+    return drives.get(m)!.fast;
+}
 
 /** Heads turn before bodies do: to the player who comes near, or down when something bursts. Writes [turn, nod, duck] for each; false when all are back at rest. */
 function lookUp(state: Live[], ways: Float32Array, looks: Float32Array, kin: number[], metre: number, now: number, dt: number) {
@@ -247,7 +263,7 @@ function lookUp(state: Live[], ways: Float32Array, looks: Float32Array, kin: num
     for (let i = 0; i < state.length; i++) {
         const l = state[i], a = i * 3;
         let turn = 0, nod = 0, duck = 0;
-        if (!l.hidden && FREE.has(l.clip)) {
+        if (!l.hidden && HEEDING.has(l.clip)) {
             // each has his own nerves, and straightens up again in his own time
             const late = .06 + kin[i] * .3, held = .7 + kin[i] * 1.5;
             if (since < 5 && since > late) duck = blow.force * (.55 + kin[i] * .45) * Math.min(1, Math.max(0, 1 - (since - late - held) / 1.1));
@@ -259,8 +275,16 @@ function lookUp(state: Live[], ways: Float32Array, looks: Float32Array, kin: num
                     const off = Math.atan2(dx, dz) - l.facing - ways[a + 2], near = Math.atan2(Math.sin(off), Math.cos(off));
                     if (Math.abs(near) < 1.9) { turn = Math.max(-1.05, Math.min(1.05, near)); nod = .03; }
                 }
+                // a tram or a horseman turns heads, though not every head
+                if (!turn && !GOING.has(l.clip)) for (let j = 0, best = 8; j < rushing.length; j += 2) {
+                    const mx = rushing[j] - l.x, mz = rushing[j + 1] - l.z, far = Math.hypot(mx, mz) / metre;
+                    if (far > best || scatter(i * 2.3 + Math.floor(now / 11 + kin[i] * 5)) < .4) continue;
+                    const off = Math.atan2(mx, mz) - l.facing - ways[a + 2], near = Math.atan2(Math.sin(off), Math.cos(off));
+                    if (Math.abs(near) < 1.5) { best = far; turn = Math.max(-1, Math.min(1, near)); }
+                }
             }
         }
+        if (!turn && !duck && l.look && !l.hidden) turn = l.look;
         if (!turn && !nod && !duck && !looks[a] && !looks[a + 1] && !looks[a + 2]) continue;
         looks[a] += (turn - looks[a]) * k;
         looks[a + 1] += (nod - looks[a + 1]) * k;
@@ -388,10 +412,11 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
         if (home && !frozen && walker.active && upright) {
             player.copy(walker.position).applyMatrix4(world.copy(home.matrixWorld).invert());
             lens.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(world);
-            movers.length = 0;
+            movers.length = rushing.length = 0;
             for (const m of walker.movers) {
                 mover.set(m.x, walker.position.y, m.z).applyMatrix4(world);
                 movers.push(mover.x, mover.z, m.r / walker.metre * metre);
+                if (drivesPast(m, now)) rushing.push(mover.x, mover.z);
             }
             stirred = makeWay(state, ways, metre, Math.min(delta, .1));
         }
@@ -424,7 +449,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
                 }
                 const row = bake.clips[l.clip] ?? bake.clips.idle!;
                 const other = beast ? undefined : secondPose(l.clip, i);
-                const rate = beast ? l.rate : l.rate * (pace[l.clip] ? pace[l.clip]! / l.size : FREE.has(l.clip) ? .87 + kin[i] * .26 : 1);
+                const rate = beast ? l.rate : l.rate * (pace[WALKS[l.clip] ?? l.clip] ? pace[WALKS[l.clip] ?? l.clip]! / l.size : FREE.has(l.clip) ? .87 + kin[i] * .26 : 1);
                 const left = leave(before[i], l.clip, row, other && bake.clips[other], l.since, rate, now, kin[i]);
                 part.clip.setXYZW(slot, row[0], row[1], row[2], left > 0 ? -before[i].from - 1 : other ? packPose(bake.clips[other]) : 0);
                 part.time.setXYZ(slot, l.since, rate, beast ? 0 : kin[i]);

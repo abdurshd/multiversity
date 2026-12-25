@@ -9,6 +9,8 @@ export type ClipName =
     | 'ride' | 'ride-charge' | 'fall' | 'fall2' | 'kneel'
     /** On the battlefield and on the road after it: packed by scripts/people/field_clips.py. */
     | 'prone' | 'prone-fire' | 'blast' | 'carry' | 'trudge' | 'captive' | 'rest' | 'lie'
+    /** Habits of people who stand about or walk along: see habits.ts. The last one is a dog's. */
+    | 'warm' | 'smoke' | 'read' | 'folded' | 'nape' | 'phone' | 'errand' | 'chat' | 'sniff'
     /** Horses only. */
     | 'trot' | 'rear' | 'tumble';
 
