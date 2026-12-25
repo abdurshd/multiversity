@@ -22,6 +22,9 @@ const WOMEN = new Set(['marie-antoinette', 'josephine', 'c-court-lady', 'linmei'
 const BEARDED = new Set(['pir-muhammad', 'james', 'pope', 'montgomery', 'savitsky', 'sergeant', 'pensioner', 'neithardt', 'papen', 'nkosi', 'okafor', 'admiral', 'echo', 'local-paris-1789', 'local-senate-1825', 'local-springfield', 'local-petrograd-1917',
     'witness', 'witness-senate-1825', 'witness-marne-1914', 'witness-white-house-1962', 'witness-petrograd-1917', 'witness-sudeten-1938', 'witness-sarajevo-1914']);
 
+/** Their second cloth is an apron, tied over everything else. */
+const APRONED = new Set(['local-philadelphia', 'local-paris-1789', 'local-munich-1923', 'local-berlin-1948', 'karl-1962', 'karl-1986', 'isaac-family']);
+
 const BEASTS: Record<string, MotionSet> = {
     'c-horse': 'horse', 'c-horse-light': 'horse', 'c-horse-dark': 'horse', 'c-horse-grey': 'horse', 'c-draught': 'horse',
     'c-camel': 'camel', 'c-donkey': 'donkey', 'c-sheep': 'sheep', 'c-dog': 'dog',
@@ -120,6 +123,7 @@ function enliven(scene: Object3D, model: string) {
     for (const mesh of meshes) {
         const name = called(mesh);
         if (name === 'crowd') { markFace(mesh); if (!isBeast(model)) loneShine(mesh); }
+        if (name === 'cloth2' && APRONED.has(model)) (mesh.material as MeshStandardMaterial).userData.over = 14;
         if (name === 'body') bodyShine(mesh);
         if (name === 'opacity') { const edge = softEdge(mesh); if (edge) mesh.parent?.add(edge); }
         if (name !== 'head') continue;

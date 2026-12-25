@@ -557,6 +557,11 @@ class Person:
         q = np.arctan2(c[:, 0], cy - c[:, 1]) % (2 * math.pi)
         return np.hypot(c[:, 0], c[:, 1] - cy) - np.interp(q, np.r_[a, 2 * math.pi], np.r_[r, r[0]]), np.cos(q)
 
+    def beside(self, c, gap):
+        """Positive where cloth keeps clear of the neck. Up the throat the distance hardly changes, so height decides there; without that the edge would be torn."""
+        n = self.joints['Bip01 Neck'][2]
+        return self.round_neck(c)[0] - gap - 1.6 * np.clip(c[:, 2] - n + .004, 0, None)
+
     def front(self, c):
         return c[:, 1] < self.joints['Bip01 Spine1'][1] - .01
 
@@ -583,7 +588,7 @@ class Person:
         if open_ is not None:
             cuts.insert(0, lambda c: np.where(self.front(c), np.abs(c[:, 0]) - open_(c[:, 2]), 9.0))
         if sides:  # beside the throat it would come through the waistcoat
-            cuts.append(lambda c: np.where(self.round_neck(c)[1] > .1, self.round_neck(c)[0] - .014, 9.0))
+            cuts.append(lambda c: self.beside(c, .014) + .5 * np.clip(.1 - self.round_neck(c)[1], 0, None))
         self.shell(material, WORN, offset, cuts)
         if stand:
             self.collar(material, rise, .003, sides or (.02 if open_ is None else min(1.1, float(np.arcsin(np.clip(open_(np.array(n)) / .062, 0, .9))))), lift=-.002)
@@ -618,7 +623,7 @@ class Person:
         """The turned front of an open coat, from its first button up to the side of the neck. half(z): where the edge of the coat runs."""
         wide = lambda z: width * np.clip((z - z0) / (z1 - z0) / .75, 0, 1) ** .8
         self.shell(material, WORN, offset, [lambda c: np.where(self.front(c), np.abs(c[:, 0]) - half(c[:, 2]) + .003, -1), lambda c: half(c[:, 2]) + wide(c[:, 2]) - np.abs(c[:, 0]),
-                                            lambda c: c[:, 2] - z0, lambda c: z1 + .012 - c[:, 2] + .5 * (np.abs(c[:, 0]) - .06), lambda c: self.round_neck(c)[0] - .016])
+                                            lambda c: c[:, 2] - z0, lambda c: z1 + .012 - c[:, 2] + .5 * (np.abs(c[:, 0]) - .06), lambda c: self.beside(c, .016)])
 
     def facings(self, half, z0, z1, width=.042, material='trim', offset=.018):
         """Coloured strips down both edges of an old uniform coat."""
@@ -1585,7 +1590,7 @@ def dress(p):
                 else:
                     half = vee({'greatcoat': neck - .2, 'labcoat': top + .05, 'frock': top + .07, 'tunic': neck - .16}[g], width, .012 if g == 'labcoat' else .0012)
                 # beside the throat an open coat keeps off the shirt collar
-                off = [lambda c: np.where(p.round_neck(c)[1] > -.2, p.round_neck(c)[0] - .016, 9.0)] if open_ else []
+                off = [lambda c: p.beside(c, .016) + .5 * np.clip(-.2 - p.round_neck(c)[1], 0, None)] if open_ else []
                 if smooth_:
                     p.shell('cloth', WORN, .014, up([*slit(away(half)), *off] if open_ else cuff, full), sleeve=s.get('sleeve', .006), folds=.0016)
                 else:

@@ -90,11 +90,11 @@ HEROES = {
     'pope': dict(avatar='Male_Adult_05', garment='open-robe', hat='skullcap', stand=True, hair=dict(offset=.006), materials=dict(cloth='#efe6cc', cloth2='#f7f3e8', trim='#c39a48', sash='#c39a48', hat='#f4efe2', hat2='#e3dbc6', hair='#4b423a')),
     'josephine': dict(avatar='Female_Adult_07', garment='dress', flare=.2, folds=15, neck='none', stand=True, hat='crown', materials=dict(cloth='#f3ead6', sash='#c99a3e', trim='#c99a3e', gold='#e0b04c')),
     # ── Lincoln ──
-    'lincoln': dict(avatar='Business_Male_01', garment='frock', shell=True, vest=.066, hat='stovepipe', cravat='bow', beard=dict(style='chin', length=.028, color='#2a201a'), dye={'torso': '#1d1e22', 'thigh+calf': '#26272a'},
+    'lincoln': dict(avatar='Business_Male_01', grey=dict(color='#2a201a', brows=.2), garment='frock', shell=True, vest=.066, hat='stovepipe', cravat='bow', beard=dict(style='chin', length=.028, color='#2a201a'), dye={'torso': '#1d1e22', 'thigh+calf': '#26272a'},
                     face=face('lincoln-era/abraham-lincoln', (.449, .38), (.68, .366), (.586, .686), (.649, .529), tone='#b98667'),
                     materials=dict(cloth='#212327', hat='#17181b', hat2='#0c0c0e', linen='#15161a')),
     # his hat lies on the table
-    'lincoln-indoors': dict(avatar='Business_Male_01', garment='frock', shell=True, vest=.066, cravat='bow', beard=dict(style='chin', length=.028, color='#2a201a'), dye={'torso': '#1d1e22', 'thigh+calf': '#26272a'},
+    'lincoln-indoors': dict(avatar='Business_Male_01', grey=dict(color='#2a201a', brows=.2), garment='frock', shell=True, vest=.066, cravat='bow', beard=dict(style='chin', length=.028, color='#2a201a'), dye={'torso': '#1d1e22', 'thigh+calf': '#26272a'},
                     face=face('lincoln-era/abraham-lincoln', (.449, .38), (.68, .366), (.586, .686), (.649, .529), tone='#b98667'),
                     materials=dict(cloth='#212327', hair='#221a15', linen='#15161a')),
     'douglass': dict(avatar='Male_Adult_12', garment='frock', shell=True, vest=.066, cravat='bow', beard=dict(style='full', length=.02, color='#231e1c'), hair=dict(material='curls', offset=.021, crimp=.0022, part=.02), age=.35, dye={'torso': '#2b2c33', 'thigh+calf': '#26282d'},
