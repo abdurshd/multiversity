@@ -1,5 +1,5 @@
 /* A witness at work: the player comes upon them, they look up, stop, turn round and speak. */
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { AdditiveBlending, Mesh, MeshStandardMaterial, PerspectiveCamera, Quaternion, TorusGeometry, Vector3, type BufferGeometry, type Group, type Material, type Object3D, type PointLight, type Sprite } from 'three';
 import { useExperience } from '../../store';
@@ -265,7 +265,7 @@ const eye = new Vector3(), aim = new Vector3(), spot = new Vector3(), workEye = 
 
 /** The camera: at the hands first, then up to the face as it turns, and on to whatever the player wants to see. */
 function Lens({ stage, shot, around, side, aside, still, life, focus }: {
-    stage: React.RefObject<Group | null>; shot: Shot; around: number; side: number; aside: number; still: boolean; life: React.RefObject<{ t: number; k: number }>; focus: number;
+    stage: RefObject<Group | null>; shot: Shot; around: number; side: number; aside: number; still: boolean; life: RefObject<{ t: number; k: number }>; focus: number;
 }) {
     const camera = useThree(s => s.camera), aspect = useThree(s => s.size.width / Math.max(1, s.size.height));
     const placed = useRef(false), look = useRef(new Vector3());

@@ -148,9 +148,9 @@ function books(stock: Stock) {
     return join(out);
 }
 
-/** The open platform at the end of a tram: brass handrails, a step, the driver's bell. */
+/** The open platform at the end of a tram, without its roof, which would only darken the face: brass handrails, a step, the driver's bell. */
 function platform() {
-    const out = [box('#5a4630', [1.5, .06, .9], [0, .32, .5]), box(IRON, [1.5, .05, .05], [0, .27, .08]), box('#5a4630', [.7, .035, .24], [-.2, .16, -.06]), box('#e8dcb6', [1.5, .62, .04], [0, .75, .98]), box('#8c2c27', [1.5, .5, .045], [0, .62, .98]), box('#c8a050', [1.5, .02, .05], [0, .88, .98]), box('#e8dcb6', [1.5, .1, .05], [0, 2.3, .98]), box('#5d4128', [1.7, .06, 1.2], [0, 2.42, .5])];
+    const out = [box('#5a4630', [1.5, .06, .9], [0, .32, .5]), box(IRON, [1.5, .05, .05], [0, .27, .08]), box('#5a4630', [.7, .035, .24], [-.2, .16, -.06]), box('#e8dcb6', [1.5, .62, .04], [0, .75, .98]), box('#8c2c27', [1.5, .5, .045], [0, .62, .98]), box('#c8a050', [1.5, .02, .05], [0, .88, .98]), box('#e8dcb6', [1.5, .1, .05], [0, 2.3, .98])];
     for (const x of [-.74, .74]) out.push(box('#e8dcb6', [.06, 2.05, .06], [x, 1.35, .98]), rod(BRASS, .018, 1.35, [x, 1.08, .1]), ball(BRASS, [.03, .03, .03], [x, 1.77, .1]), ball(BRASS, [.03, .03, .03], [x, .4, .1]));
     out.push(rod(BRASS, .018, .92, [-.28, TOP + .02, .1], [0, 0, FLAT]), rod(BRASS, .015, .92, [.74, TOP + .05, .54], [FLAT, 0, 0]), box('#c9d6d8', [1.36, .9, .012], [0, 1.72, .98]), box('#5d4128', [.03, .9, .03], [0, 1.72, .98]));
     out.push(...ringBell([.5, 1.95, .5]), box('#23333f', [.5, .13, .02], [0, 2.3, .945]), ...[-.16, -.06, .04, .14].map(x => flat('#efe3bd', [.055, .075, .004], [x, 2.3, .932])));
@@ -345,7 +345,7 @@ export const benches = {
     brazier: { build: brazier, first: [-.68, .66, .2], third: [-.55, .66, .08], glow: { at: [0, .85, 0], colour: '#ff8a3a', power: 2.2, wide: .8, flame: true } },
     lectern: { build: lectern, first: [-.4, .88, -.1], third: [.44, .89, -.14], glow: { at: [-.42, 1.05, .16], colour: '#ffb95c', power: 1.1, wide: .3, flame: true } },
     divan: { build: divan, first: [-.42, .885, -.04], third: [.44, .885, -.14] },
-    wireless: { build: wireless, first: [-.5, TOP, -.14], third: [.45, TOP, -.14], glow: { at: [0, TOP + .3, -.05], colour: '#ffbe62', power: .9, wide: .4 } },
+    wireless: { build: wireless, first: [-.5, TOP, -.14], third: [.45, TOP, -.14], glow: { at: [0, TOP + .3, -.05], colour: '#ffbe62', power: .45, wide: .4 } },
     basin: { build: basin, first: [-.46, .89, -.1], third: [.44, .89, -.12] },
     trolley: { build: trolley, first: [-.36, .93, -.08], third: [.3, .93, -.13] },
     rack: { build: rack, first: [-.62, TOP, .14], third: [-.3, TOP, .02], glow: { at: [-.42, TOP + .14, .28], colour: '#8ff0ff', power: .9, wide: .5 }, metal: .35 },

@@ -81,6 +81,11 @@ export function FieldNotes(){
         if(visit==='return')useExperience.setState({recordOpen:true,inspection:-1});
     };
     const short=name.split(' · ')[0];
+    // a thing the witness only talks about goes by what it is, not by the name of the witness again
+    const thing=(i:number)=>{
+        const label=t(prefix+'notes.'+options[i].id).split(' · ')[0];
+        return label!==short ? label : i ? t('workplace.'+site.trade) : t('street.item0');
+    };
     const look=(i:number,label:string,known:boolean)=>{
         const Icon=known?Check:symbols[i]??BookOpen;
         return <button key={i} type="button" aria-pressed={i===index} onClick={()=>inspect(i)}><Icon size={14}/>{label}</button>;
@@ -98,7 +103,7 @@ export function FieldNotes(){
                     <SceneNotes result reading={reading} setReading={setReading}/>}
             </div>}
             <div className="mv-finds">
-                {visit==='search' ? options.map((o,i)=>look(i,i===1?short:t(prefix+'notes.'+o.id).split(' · ')[0],s.visitedHotspots.includes(noteId(choice.id,o.id)))) : <>
+                {visit==='search' ? options.map((o,i)=>look(i,i===1?short:thing(i),s.visitedHotspots.includes(noteId(choice.id,o.id)))) : <>
                     {selected && look(0,t('street.item0'),false)}
                     {look(1,short,false)}
                     {selected && look(2,t('workplace.'+site.trade),false)}
