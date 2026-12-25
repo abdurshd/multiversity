@@ -16,6 +16,7 @@ import { buildSmolny } from '../world/petrograd/buildings';
 import { buildLorry, buildMaxim } from '../world/petrograd/octoberMachines';
 import { Surface } from '../world/petrograd/scenery';
 import { Puddles } from '../world/Puddles';
+import { softSprite } from '../world/textures';
 import { BALES, BRAZIER, BRIDGE_END, BURNING, KERB, LORRY, PILLAR, STACKS, STREET_END, TRAM, WAGON, YARDS } from './courses';
 import { LampLight, type Lamp } from './lights';
 import { useStage } from './stage';
@@ -38,7 +39,9 @@ function buildRailing() {
 function buildSpan() {
     const out: BufferGeometry[] = [], long = 58, mid = 8 - long / 2 + 2;
     for (const s of [-1, 1]) {
-        out.push(box([.6, .26, long], [s * 7.5, .02, mid], GRANITE), box([.3, 1.5, long], [s * 7.7, -.9, mid], '#39413f'), box([1.9, .16, long], [s * 6.35, .08, mid], '#7c7873'));
+        out.push(box([.6, .26, long], [s * 7.5, .02, mid], GRANITE), box([.3, 1.5, long], [s * 7.7, -.9, mid], '#39413f'), box([.22, .17, long], [s * 5.45, .085, mid], '#5d5a57'));
+        // granite slabs with open joints
+        for (let i = 0; i < 29; i++) for (const k of [0, 1]) out.push(box([.76, .15, 1.96], [s * (5.95 + k * .78), .08 + (i * 7 + k * 3) % 5 * .003, mid + long / 2 - 1 - i * 2 - k * .9], ['#63605d', '#5a5855', '#6a6764'][(i * 2 + k) % 3]));
         for (let i = 0; i < 26; i++) out.push(box([.36, 1.3, .16], [s * 7.72, -.95, 10 - i * 2.2], '#2e3534'));
     }
     for (const z of [-2, -26]) out.push(box([19, 9, 3.4], [0, -5.4, z], '#5d5a57'));
@@ -52,7 +55,7 @@ function buildQuay() {
     for (const s of [-1, 1]) {
         out.push(box([70, 8, 2], [s * 42.6, -4, BRIDGE_END - .9], '#6a6662'), box([70, .9, .7], [s * 42.6, .5, BRIDGE_END - .4], GRANITE), box([1.4, 1.5, 1.4], [s * 7.9, .7, BRIDGE_END - .5], GRANITE));
         const cuts = YARDS.filter(y => y[0] === s); let from = BRIDGE_END - 3.4;
-        for (const [, a, b] of [...cuts, [0, STREET_END - 3, 0] as const]) { out.push(box([1.8, .15, from - a], [s * (KERB - .9), .075, (from + a) / 2], '#77736f')); from = b; }
+        for (const [, a, b] of [...cuts, [0, STREET_END - 3, 0] as const]) { out.push(box([1.8, .15, from - a], [s * (KERB - .9), .075, (from + a) / 2], '#5f5c59')); from = b; }
         // the backs of the yards: a wall, a shed, a cart that has lost its horse
         for (const [, a, b] of cuts) out.push(box([.3, 3.4, a - b + .2], [s * 10.1, 1.7, (a + b) / 2], '#5a4a40'), box([1.1, 1.9, 1.2], [s * 9.3, .95, b + .7], '#54422f'), box([1.3, .1, 1.4], [s * 9.3, 1.95, b + .7], '#3c342c', [0, 0, s * .12]));
     }
@@ -100,7 +103,9 @@ const HOUSES: House[] = [-1, 1].flatMap(s => {
 });
 const POOLS = [[-2.4, -48.5, 2.6, 1.6], [3.4, -53, 2, 1.4], [-1, -62.4, 3, 1.8], [2.6, -75.5, 2.4, 1.6], [-2.8, -80.5, 2, 1.3], [1.4, -92, 3, 1.7], [-3.6, -11, 1.8, 1.1], [-3.9, -31, 1.8, 1.2], [4.4, -16.4, 1.4, 2.2]] as const;
 const ALL: Triple[] = [...BURNING.map(([x, z]): Triple => [x, 0, z]), [6.7, 0, 4.2], [-6.7, 0, -21.4], [6.7, 0, -8.6], [6.7, 0, -34.2], [-5.5, 0, -64.4], [5.5, 0, -78.4], [-5.5, 0, -94]];
-const LAMPS: Lamp[] = [...BURNING.map(([x, z]): Lamp => ({ at: [x * .93, 4, z], power: 30, pool: 2.9 })), { at: [BRAZIER[0], 1.15, BRAZIER[1]], colour: '#ff8a3c', power: 26, pool: 3.6, flicker: true }, { at: [0, 5, -108], colour: '#ffc98a', power: 120 }];
+const LAMPS: Lamp[] = [...BURNING.map(([x, z]): Lamp => ({ at: [x * .93, 4, z], power: 30, pool: 2.9 })), { at: [BRAZIER[0], 1.15, BRAZIER[1]], colour: '#ff8a3c', power: 26, pool: 3.6, flicker: true }];
+/** Lamps along the embankment, and what the river makes of them. */
+const QUAY: Triple[] = [-1, 1].flatMap(s => Array.from({ length: 6 }, (_, i): Triple => [s * (13.5 + i * 10.4), 4.1, BRIDGE_END - 1.6]));
 const railings = Array.from({ length: 25 }, (_, i) => i).flatMap(i => [-1, 1].map(s => ({ at: [s * 7.3, .12, 6.6 - i * 2.2] as Triple, turn: 0 })));
 
 /** Those who hold the gate are friends. */
@@ -149,6 +154,12 @@ export function Liteiny() {
             <Fire position={[BRAZIER[0], .45, BRAZIER[1]]} scale={.26} /><Fire position={[-6, 0, -108]} scale={.6} /><Fire position={[6.4, 0, -107.4]} scale={.55} />
             <Crowd members={GATE} /><Riders />
             <LampLight lamps={LAMPS} reach={15} />
+            <pointLight position={[0, 6.5, -116]} color="#ffc98a" intensity={900} distance={76} decay={1.6} />
+            {QUAY.map(([x, y, z]) => <group key={x} position={[x, 0, z]}>
+                <mesh position-y={y / 2}><cylinderGeometry args={[.05, .09, y, 8]} /><meshStandardMaterial color={IRON} roughness={.6} /></mesh><mesh position-y={y}><sphereGeometry args={[.17, 12, 9]} /><meshBasicMaterial color="#ffdf9e" toneMapped={false} /></mesh>
+                <sprite position={[0, y, .2]} scale={[3.4, 3.4, 1]}><spriteMaterial map={softSprite()} color="#ffb765" transparent opacity={.34} depthWrite={false} /></sprite>
+                <mesh position={[0, -6.44, 9]} rotation-x={-Math.PI / 2}><planeGeometry args={[1.5, 17]} /><meshBasicMaterial map={softSprite()} color="#ffb765" transparent opacity={.42} depthWrite={false} fog={false} /></mesh>
+            </group>)}
         </group>
     </>;
 }

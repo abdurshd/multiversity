@@ -1,6 +1,6 @@
 /* Cornwallis's camp at Yorktown on a night in September 1781: tents, a watch fire, the marquee with a candle left burning, and the creek behind it. In metres. */
 import { useMemo } from 'react';
-import { CylinderGeometry, SphereGeometry, type BufferGeometry } from 'three';
+import { CylinderGeometry, DoubleSide, Shape, ShapeGeometry, SphereGeometry, type BufferGeometry } from 'three';
 import { join, piece, pipe } from '../battle/machines';
 import { Land } from '../look/Land';
 import { Turf } from '../look/Turf';
@@ -17,6 +17,7 @@ import { buildStack, buildWedge } from '../world/shelters';
 import { buildCrate } from '../world/bivouac';
 import { BANK, BUSHES, CART, EMBERS, FORAGE, HAY, KEGS, MARQUEE, PICKET, TENTS, WATCHFIRE } from './courses';
 import { LampLight, type Lamp } from './lights';
+import { useSneakView } from './stage';
 
 const M = 2.28, RED = '#a62a33', rough = { roughness: .92, metalness: 0, grain: 'none' } as const;
 const marquee = () => buildMarquee('#a8463f'), bank = () => buildBank(9);
@@ -48,6 +49,17 @@ const ASLEEP: Member[] = [
     { kind: 'musketeer', position: [4.4, 0, 2.4], facing: 1.1, clip: 'lie', tint: RED, phase: 1 }, { kind: 'musketeer', position: [3.4, 0, .1], facing: 2.4, clip: 'lie', tint: RED, phase: 3 }, { kind: 'musketeer', position: [-14.9, 0, 12.2], facing: -.6, clip: 'lie', tint: '#7a6a50', phase: 2 },
 ];
 const HORSES: Member[] = [{ kind: 'horse-dark', position: [15, 0, 6.4], facing: 2.2, clip: 'idle', phase: 2 }, { kind: 'horse', position: [16.6, 0, 5.8], facing: 2.4, clip: 'idle' }];
+/** The loose sheet of the back wall, thrown aside: light through it on one side, night on the other. */
+const slit = new ShapeGeometry(new Shape().moveTo(-.62, .05).lineTo(.5, .05).quadraticCurveTo(.22, 1.1, .1, 1.95).quadraticCurveTo(-.3, 1.2, -.62, .05));
+const flap = new ShapeGeometry(new Shape().moveTo(.1, 1.95).quadraticCurveTo(.5, 1.2, .95, .2).lineTo(.5, .05).quadraticCurveTo(.22, 1.1, .1, 1.95));
+function Opening() {
+    const lifted = useSneakView(s => s.goal > 1);
+    return <group position={[0, 0, -2.2]} visible={lifted}>
+        <mesh geometry={slit} rotation-y={Math.PI} position-z={-.09}><meshBasicMaterial color="#d79a55" /></mesh><mesh geometry={slit} position-z={.03} scale={[-1, 1, 1]}><meshBasicMaterial color="#16202f" /></mesh>
+        <mesh geometry={flap} rotation-y={Math.PI} position-z={-.13} castShadow><meshStandardMaterial color="#d9cfb8" side={DoubleSide} roughness={.95} /></mesh>
+    </group>;
+}
+
 const LAMPS: Lamp[] = [
     { at: [WATCHFIRE[0], 1.1, WATCHFIRE[1]], colour: '#ff9a48', power: 40, pool: 4.2, flicker: true }, { at: [PICKET[0], 1.1, PICKET[1]], colour: '#ff9a48', power: 30, pool: 3.3, flicker: true },
     { at: [.35, 1.5, MARQUEE.z - .1], colour: '#ffbe72', power: 13 }, { at: [EMBERS[0], .4, EMBERS[1]], colour: '#ff7a3a', power: 5, flicker: true },
@@ -65,6 +77,7 @@ export function YorkCamp({ fine }: { fine: boolean }) {
         <group scale={M}>
             <group position={[0, 0, MARQUEE.z]}><Model build={marquee} {...rough} both />
                 <Model build={buildStaffTable} position={[0, .05, 0]} {...rough} />{[[-1.7, -.5, 1.4], [1.75, -.2, -1.5], [.5, 1.2, 3.1]].map(([x, z, t]) => <Model key={x} build={buildCampStool} position={[x, .05, z]} rotation={[0, t, 0]} {...rough} />)}
+                <Opening />
                 {/* the candle on the table */}
                 <mesh position={[.35, .92, -.1]}><cylinderGeometry args={[.018, .02, .16, 10]} /><meshStandardMaterial color="#efe6cf" roughness={.6} /></mesh><mesh position={[.35, 1.035, -.1]} scale={[1, 2, 1]}><sphereGeometry args={[.018, 10, 8]} /><meshBasicMaterial color="#ffe2a0" toneMapped={false} /></mesh>
             </group>

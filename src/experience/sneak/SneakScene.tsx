@@ -1,5 +1,5 @@
 /* Slipping past patrols: the player walks, creeps and hides, and the guards see by the light they carry. The rules are in `watch` and `night`; this file holds the keys, the lens, the figures and the sounds together. */
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, type ComponentType, type RefObject } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, type ComponentType } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import { MathUtils, Object3D, type Camera, PerspectiveCamera, Vector3, type Group, type Mesh, type PointLight, type SpotLight } from 'three';
@@ -17,9 +17,10 @@ import type { SneakBeat, SneakId } from '../types';
 import { walkAround } from '../walk/route';
 import { barred, fallBack, letGo, pass, type Night } from './night';
 import { FRESH, press, show, StageContext, startStage, stoop, useSneakView, useStage, type Stage } from './stage';
-import { bodyOf } from './stoop';
 import { clear, SIGHT, solid, wrap, type Guard } from './watch';
 import { BeerHall } from './BeerHall';
+import { Bend } from './Bend';
+import { Bandage, Follower } from './Follower';
 import { Liteiny } from './Liteiny';
 import { Shaft } from './Shaft';
 import { YorkCamp } from './YorkCamp';
@@ -31,27 +32,31 @@ interface Look {
     floor: Underfoot; player: string; guards: Record<string, Watchman>;
     /** Where the lens may stand, in metres, and how far behind the walker. */
     room?: [number, number, number, number]; boom: [back: number, up: number];
+    /** Places too narrow for a lens behind him: it stands still while he is there. */
+    nook?: { at: [x0: number, x1: number, z0: number, z1: number]; eye: [number, number, number]; aim: [number, number, number]; fov: number };
     lamp: string;
 }
 
 const LOOKS: Record<SneakId, Look> = {
     keller: {
         sky: { top: '#0d1626', horizon: '#26364f', ground: '#14161a', sun: '#c9d8f2', sunAt: [-62, 46, 16], cover: .3, disc: .1, night: true },
-        haze: '#141a26', thick: .0016, moon: { colour: '#a9c2f2', power: 5 }, fill: { sky: '#8ba4d4', ground: '#3a2c20', power: .95 }, air: .34, wear: .4,
+        haze: '#141a26', thick: .0016, moon: { colour: '#a9c2f2', power: 5 }, fill: { sky: '#a3afc8', ground: '#4a3a2c', power: 1.25 }, air: .4, wear: .4,
         floor: 'wood', player: 'elser', room: [-11.2, 11.2, -12.6, 16.8], boom: [4.4, 2.75], lamp: '#ffe2ae',
         guards: { watchman: { model: 'pensioner' }, cellarman: { model: 'c-cap-man', tint: '#6d6a5e' } },
     },
     marquee: {
-        sky: { top: '#101c34', horizon: '#3d5070', ground: '#1a221f', sun: '#cfdcf4', sunAt: [-58, 44, -40], cover: .3, disc: 1.3, night: true },
-        haze: '#26344c', thick: .0045, moon: { colour: '#bccff2', power: 2.6 }, fill: { sky: '#7f98c4', ground: '#3b4238', power: 1.15 }, air: 1.1, wear: .6,
+        sky: { top: '#0b1528', horizon: '#2f415f', ground: '#1a221f', sun: '#cfdcf4', sunAt: [-58, 44, -40], cover: .3, disc: 1.3, night: true },
+        haze: '#1f2b40', thick: .0045, moon: { colour: '#a9c0ea', power: 1.35 }, fill: { sky: '#7388b2', ground: '#30362f', power: .8 }, air: .62, wear: .6,
         floor: 'grass', player: 'james', boom: [5.4, 3], lamp: '#ffc987',
+        // over his shoulder, across the table and out into the camp
+        nook: { at: [-3.3, 3.3, -9.62, -5.4], eye: [1.5, 2, -9.4], aim: [-.75, 1.02, -5.6], fov: 62 },
         guards: { marquee: { model: 'c-musketeer', tint: '#a62a33' }, fire: { model: 'c-musketeer', tint: '#a62a33' }, waggons: { model: 'c-musketeer', tint: '#a62a33' }, pickets: { model: 'c-musketeer', tint: '#a62a33' } },
     },
     smolny: {
         sky: { top: '#10182a', horizon: '#3a4660', ground: '#20242c', sun: '#cfdcf4', sunAt: [48, 40, -52], cover: .62, disc: 1.2, night: true },
-        haze: '#2b3448', thick: .0062, moon: { colour: '#b9cbee', power: 2 }, fill: { sky: '#7d92ba', ground: '#454038', power: 1.2 }, air: 1.1, wear: .8,
-        floor: 'stone', player: 'lenin', boom: [5.6, 3], lamp: '#ffcf8f',
-        guards: { bridge: { model: 'c-police-armed' }, post: { model: 'c-police-armed' }, riders: { model: '' }, street: { model: 'c-police-armed' } },
+        haze: '#2a3347', thick: .0036, moon: { colour: '#a9bfe8', power: 1.3 }, fill: { sky: '#7488b0', ground: '#3d3933', power: .95 }, air: .8, wear: .8,
+        floor: 'stone', player: 'lenin-hidden', boom: [5.6, 3], lamp: '#ffcf8f',
+        guards: { bridge: { model: 'c-police-armed', tint: '#77716a' }, post: { model: 'c-police-armed', tint: '#77716a' }, riders: { model: '' }, street: { model: 'c-police-armed', tint: '#77716a' } },
     },
 };
 const WORLDS: Record<SneakId, ComponentType<{ fine: boolean }>> = { keller: BeerHall, marquee: YorkCamp, smolny: Liteiny };
@@ -65,7 +70,7 @@ function roomBehind(night: Night, turn: number, back: number, up: number) {
     const { x, z } = night.me, { ground } = night.course;
     for (let i = 3; i <= 14; i++) {
         const far = back * i / 14, px = x - Math.sin(turn) * far, pz = z - Math.cos(turn) * far, high = 1.45 + (up - 1.45) * i / 14;
-        for (const b of ground.blocks) if (!b.soft && b.h > high && solid({ ...ground, blocks: [b] }, px, pz, .22)) return Math.max(.9, far - back / 14);
+        for (const b of ground.blocks) if (!b.soft && (b.h > high || b.h > 2.2) && solid({ ...ground, blocks: [b] }, px, pz, .22)) return Math.max(.9, far - back / 14);
     }
     return back;
 }
@@ -86,7 +91,7 @@ function confront(night: Night, guard: Guard, gap: number) {
 function Going({ stage, look, ready }: { stage: Stage; look: Look; ready: boolean }) {
     const { camera, gl } = useThree(), slip = useExperience(s => s.slipAway), addFlags = useExperience(s => s.addFlags);
     const eye = useMemo(() => new Vector3(), []), aim = useMemo(() => new Vector3(), []), keys = useMemo(() => new Set<string>(), []);
-    const beat = useRef({ stride: 0, near: 0, side: 0, told: '', way: 0, tide: 0 });
+    const beat = useRef({ stride: 0, near: 0, side: 0, told: '', way: 0, nook: false, latched: false });
     useEffect(() => {
         const down = (event: KeyboardEvent) => {
             if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -131,9 +136,15 @@ function Going({ stage, look, ready }: { stage: Stage; look: Look; ready: boolea
         let kx = 0, kz = 0;
         if (!night.caught && !night.over) for (const key of keys) { kx += KEYS[key][0]; kz += KEYS[key][1]; }
         hands.hush = press.hush; hands.low = press.low; hands.work = press.work;
+        // when the picture is cut while he walks, he goes on the way he was going until the keys are let go
+        const box = look.nook?.at, inside = !!box && me.x > box[0] && me.x < box[1] && me.z > box[2] && me.z < box[3];
+        if (inside !== b.nook && (kx || kz)) b.latched = true;
+        b.nook = inside;
+        if (!kx && !kz) b.latched = false;
+        if (!b.latched) b.way = inside && look.nook ? Math.atan2(look.nook.aim[0] - look.nook.eye[0], look.nook.aim[2] - look.nook.eye[2]) : lens.turn;
         if (kx || kz) {
             stage.path = [];
-            const long = Math.hypot(kx, kz), sin = Math.sin(lens.turn), cos = Math.cos(lens.turn);
+            const long = Math.hypot(kx, kz), sin = Math.sin(b.way), cos = Math.cos(b.way);
             hands.x = (sin * kz - cos * kx) / long; hands.z = (cos * kz + sin * kx) / long;
         } else {
             while (stage.path.length && Math.hypot(stage.path[0][0] - me.x, stage.path[0][1] - me.z) < .2) stage.path.shift();
@@ -202,6 +213,8 @@ function Going({ stage, look, ready }: { stage: Stage; look: Look; ready: boolea
             eye.set(me.x + Math.sin(away) * back + Math.cos(away) * .62 * side, rider ? 1.5 : 1.66, me.z + Math.cos(away) * back - Math.sin(away) * .62 * side);
             aim.set(g.x, tall - (rider ? .35 : .3), g.z);
             wide = rider ? 44 : 38; lens.set = false; b.side = side;
+        } else if (inside && look.nook) {
+            eye.set(...look.nook.eye); aim.set(...look.nook.aim); wide = look.nook.fov; lens.set = false; lens.turn = me.face;
         } else {
             const quiet = lens.own > 1.6 && me.speed > .3, off = wrap(me.face - lens.turn);
             // it swings round behind him, but never fights whoever walks towards it
@@ -226,19 +239,6 @@ function Going({ stage, look, ready }: { stage: Stage; look: Look; ready: boolea
     return null;
 }
 
-/** Runs before the motion and after it: `Person` lies between the two. */
-function Bend({ root, pose, metre }: { root: RefObject<Group | null>; pose: () => [low: number, look: number, nod?: number]; metre: number }) {
-    const body = useRef<ReturnType<typeof bodyOf>>(null), of = useRef<Object3D | null>(null);
-    useFrame(() => {
-        // the model comes in a moment after its place in the scene
-        const model = root.current?.children[0] ?? null;
-        if (model !== of.current) { of.current = model; body.current = model && bodyOf(model); }
-        body.current?.relax();
-    }, -6);
-    useFrame(() => { const [low, look, nod] = pose(); body.current?.bend(low, look, metre, nod); });
-    return null;
-}
-
 function Player({ look }: { look: Look }) {
     const stage = useStage(), root = useRef<Group>(null), gait = useRef<Gait>({ speed: 0 }), low = useRef(0), grip = useRef<Grip>({ weight: 0, half: .11, up: -.34, ahead: .48 });
     useFrame((_, delta) => {
@@ -253,6 +253,7 @@ function Player({ look }: { look: Look }) {
     return <>
         <Person key={look.player} model={look.player} gait={gait} rootRef={root} grip={grip} clip="breathe" />
         <Bend root={root} metre={stage.night.course.metre} pose={() => [low.current, 0]} />
+        {look.player === 'lenin-hidden' && <><Bandage root={root} /><Follower model="c-cap-man" tint="#4a4640" /></>}
     </>;
 }
 
@@ -273,9 +274,9 @@ function Watcher({ i, look, fine }: { i: number; look: Look; fine: boolean }) {
             beam.current.position.set(px, held ? 1.2 : tall + .12, pz);
             // held up to a face when he has stopped somebody
             aim.position.set(g.x + sin * long * .62, held ? 1.25 : torch ? .35 : 0, g.z + cos * long * .62);
-            beam.current.intensity = (torch ? held ? 16 : 150 : post ? 0 : held ? 5 : 44) * ease * flicker * m ** 1.4;
+            beam.current.intensity = (torch ? held ? 11 : 150 : post ? 0 : held ? 3 : 44) * ease * flicker * m ** 1.4;
         }
-        if (glow.current) { glow.current.position.set(px + sin * .1, tall + (held ? .5 : .1), pz + cos * .1); glow.current.intensity = (torch ? held ? 5 : 2.4 : post ? .01 : held ? 7 : 8.5) * ease * flicker * m ** 1.45; }
+        if (glow.current) { glow.current.position.set(px + sin * (held ? .12 : .5), tall + (held ? .42 : -.1), pz + cos * (held ? .12 : .5)); glow.current.intensity = (torch ? held ? 3.4 : 2.4 : post ? .01 : held ? 4.2 : 6.5) * ease * flicker * m ** 1.45; }
         if (flame.current) { flame.current.position.set(px, held ? 1.2 : tall, pz); flame.current.rotation.set(held ? -.05 : torch ? .1 : .16, way, 0, 'YXZ'); }
     }, -4);
     return <>
@@ -305,7 +306,7 @@ function Aim({ beat }: { beat: SneakBeat }) {
     const goal = stage.night.course.goals[n], label = beat.goals.find(g => g.id === goal?.id)?.label;
     useFrame(({ clock }) => { if (gem.current) { gem.current.position.y = 2.15 + (stage.still ? 0 : Math.sin(clock.elapsedTime * 2.2) * .07); gem.current.rotation.y = clock.elapsedTime * 1.4; } });
     if (!goal) return null;
-    return <group position={[goal.at[0], 0, goal.at[1]]} visible={!hidden}>
+    return <group position={[goal.at[0], 0, goal.at[1]]} visible={!hidden && !beside}>
         <mesh ref={gem} position-y={2.15} renderOrder={5}><octahedronGeometry args={[.11, 0]} /><meshBasicMaterial color="#ffd98a" toneMapped={false} depthTest={false} transparent opacity={.95} fog={false} /></mesh>
         {!hidden && !beside && label && <Html position={[0, 2.62, 0]} center zIndexRange={[20, 0]} calculatePosition={inView}><span className="mv-place-label" data-next="true" style={{ whiteSpace: 'nowrap' }}>{label}</span></Html>}
     </group>;

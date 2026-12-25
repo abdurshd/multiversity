@@ -81,7 +81,7 @@ const yorktown: Course = {
 // ─── The Bürgerbräukeller, autumn 1939 ─────────────────────────────────────
 const ROWS = [-3.6, -.4, 2.8, 6, 9.2, 12.4];
 const keller: Course = {
-    metre: 4.5, start: [10.4, 13.2], face: N,
+    metre: 4.5, start: [10.4, 13.2], face: -2.7,
     ground: {
         bounds: [-11.5, 11.5, -12.4, 16.2],
         blocks: [

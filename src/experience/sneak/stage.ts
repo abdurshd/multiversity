@@ -20,6 +20,9 @@ export interface Stage {
 
 export const startStage = (beat: SneakBeat): Stage => {
     const night = nightfall(COURSES[beat.course]);
+    // `?at=-5:-46&goal=1` starts further on while the game is being built
+    const asked = import.meta.env.DEV ? new URLSearchParams(window.location.search) : null, at = asked?.get('at')?.split(':').map(Number);
+    if (at) { [night.me.x, night.me.z] = at; night.me.face = at[2] ?? night.me.face; night.goal = Number(asked?.get('goal')) || 0; }
     return { beat, night, hands: { x: 0, z: 0, hush: false, low: false, work: false }, path: [], lens: { turn: night.me.face, lift: 0, own: 9, set: false }, held: 0, dark: 0, ended: 0, still: window.matchMedia('(prefers-reduced-motion: reduce)').matches };
 };
 
