@@ -7,7 +7,7 @@ import { Wood, type Planted } from '../../look/Wood';
 import { Crowd, type Member } from '../../people/Crowd';
 import type { Vec3 } from '../../types';
 import { Building } from '../Building';
-import { ChimneySmoke, Snowfall } from '../colonial/field';
+import { ChimneySmoke } from '../colonial/field';
 import { Breath } from '../colonial/winter';
 import { gather } from '../gather';
 import { GlowBoxes } from '../helix';
@@ -63,7 +63,7 @@ export function Viskuli() {
             {reading && <pointLight position={[READING[0] + .8, 1.1, READING[1] + .6]} color="#ffe0a8" intensity={46} distance={16} decay={1.8} />}
             <Crowd metre={SIZE} members={GUARDS} />
             {reading ? <><Crowd metre={SIZE} members={LISTENERS} /><Crowd metre={SIZE} members={READER} /></> : <><Crowd metre={SIZE} members={DRIVERS} /><Crowd metre={SIZE} members={TYPIST} /></>}
-            <group scale={1 / M}><Snowfall /><ChimneySmoke sources={SMOKES} /><Breath from={BREATHS} /></group>
+            <group scale={1 / M}><ChimneySmoke sources={SMOKES} /><Breath from={BREATHS} /></group>
         </group>
     </>;
 }

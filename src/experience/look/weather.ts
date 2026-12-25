@@ -29,6 +29,8 @@ const PLACES: Partial<Record<EnvironmentId, Weather>> = {
     'bibi-khanym-1404': { fall: 'motes', much: 1, way: 14, wind: .55, gusty: .8 },
     'samarkand-roof-1404': { way: 30, wind: .28 },
     'winter-march': { fall: 'snow', much: .9, lies: .75, way: 12, wind: 1.25, gusty: .7 },
+    'observatory-1405': { fall: 'motes', much: .5, way: 18, wind: .5, gusty: .7 },
+    'trebizond-1405': { way: 160, wind: .85, gusty: .6 },
     'great-wall': { fall: 'motes', much: .8, way: 10, wind: .95, gusty: .7 },
     anatolia: { fall: 'motes', much: .8, way: 18, wind: .6, gusty: .7 },
     // ── The colonies: a mild July, and the Christmas storm of rain, hail and snow on the Delaware
@@ -84,9 +86,13 @@ const PLACES: Partial<Record<EnvironmentId, Weather>> = {
     // ── Russia
     'senate-1825': { fall: 'snow', much: .32, lies: .55, way: 16, wind: 1.15, gusty: .75 },
     'senate-1825-dusk': { fall: 'snow', much: .5, lies: .7, way: 16, wind: .95, gusty: .75 },
+    'vasilkov-1825': { fall: 'snow', much: .4, lies: .6, way: 12, wind: .8, gusty: .7 },
+    'ustymivka-1826': { fall: 'snow', much: .3, lies: .75, way: 14, wind: .95, gusty: .75 },
     'siberia-1828': { fall: 'snow', much: .3, lies: .6, way: 12, wind: .7 },
     'petrograd-1917': { wet: 1, pools: .46, way: 74, wind: .6, bank: .16 },
     'union-square-1991': { wet: .75, pools: .4, way: 20, wind: .5 },
+    'narva-1991': { fall: 'snow', much: .5, lies: .65, way: 14, wind: .7, gusty: .6 },
+    'viskuli-1991': { fall: 'snow', much: .45, lies: .8, way: 12, wind: .3 },
     'barricade-1991': { fall: 'rain', much: .75, wet: 1, pools: .5, way: 18, wind: .55 },
     // ── Korea: a hot August, a grey landing with squalls, minus twenty on the quay at Hungnam
     'seoul-1945': { fall: 'motes', much: .7, way: 74, wind: .35 },
