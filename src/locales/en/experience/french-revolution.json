@@ -172,16 +172,12 @@
     "varennes-intro": {
       "narration": {
         "0": {
-          "text": "Two years pass. The Assembly abolishes feudal privilege and proclaims the Rights of Man. Seven thousand women march on Versailles and bring the royal family back to Paris, where they live as prisoners in all but name.",
-          "speaker": "The Chronicle"
+          "speaker": "The Chronicle",
+          "text": "At Sainte-Menehould, a postmaster recognises the King's face from the money in his pocket and gallops ahead. At Varennes, the town bells ring. Farmers with pitchforks surround the carriage."
         },
         "1": {
-          "text": "On the night of 20 June 1791, the King, the Queen and their children slip out of the Tuileries in disguise, in a huge green carriage, heading for the army at the border.",
-          "speaker": "The Chronicle"
-        },
-        "2": {
-          "text": "At Sainte-Menehould, a postmaster recognises the King's face from the money in his pocket and gallops ahead. At Varennes, the town bells ring. Farmers with pitchforks surround the carriage.",
-          "speaker": "The Chronicle"
+          "speaker": "The Chronicle",
+          "text": "A grocer, who is also the magistrate, holds a lantern to the passports. They are in order. He says that it is late, that the road is bad, and that the travellers had better come in."
         }
       }
     },
@@ -610,6 +606,271 @@
           "speaker": "The Chronicle"
         }
       }
+    },
+    "fugitives-choice": {
+      "title": "A Coach House in Paris · July 1789",
+      "prompt": "The gates are being closed and the lists are written. You have a coach, six horses, a borrowed passport and one free seat. Whom do you take out of Paris?",
+      "options": {
+        "take-danton": {
+          "label": "Danton, Who Can Fill a Street",
+          "description": "A lawyer with a voice like a cannon. The police know his face, and he has never been quiet for an hour in his life."
+        },
+        "take-robespierre": {
+          "label": "Robespierre, Who Keeps the Minutes",
+          "description": "Hardly anybody knows the small deputy from Arras yet. But he has every word that was said in the Assembly, written out in a neat hand."
+        }
+      }
+    },
+    "ride-fugitives": {
+      "prompt": "You ride the leading horse of a coach with a wanted man inside. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "text": "Our passenger pays double at every post. Whoever pays like that is in a hurry, or in trouble.",
+          "speaker": "Postilion"
+        },
+        "1": {
+          "text": "Hay carts are coming the other way. Keep to the right."
+        },
+        "2": {
+          "text": "Hussars, to the right! No, they are riding away from the road. Do not look at them.",
+          "speaker": "Bodyguard"
+        },
+        "3": {
+          "text": "A ford. The water is low, but the stones are loose."
+        },
+        "4": {
+          "text": "Roofs behind the trees: Sainte-Menehould. There are fresh horses at the post-house."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Groom",
+          "text": "You have the road to yourselves. The orders from Paris have not come yet."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "No courier has overtaken the coach. For one more hour, the man inside is only a traveller."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Groom",
+          "text": "A courier changed horses here an hour ago. He nailed a paper to our door."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The description on the paper is good. The postmaster reads it slowly, looks into the coach, and folds it up."
+        }
+      },
+      "place": {
+        "title": "The road to the east",
+        "subtitle": "Two days later"
+      }
+    },
+    "post-friend-choice": {
+      "title": "The Post-House at Sainte-Menehould",
+      "prompt": "The postmaster, Drouet, was once a dragoon of the Queen. \"I know who sits in there,\" he says, \"and I have changed horses for worse men.\" He offers two ways on. Which do you take?",
+      "options": {
+        "over-border": {
+          "label": "Over the Border Tonight",
+          "description": "Fresh horses to the frontier, then Brussels and Amsterdam, where a printer asks no questions. The words will have to come home by themselves."
+        },
+        "post-riders": {
+          "label": "Hide with the Men of the Post",
+          "description": "Every postmaster from here to Paris has a hayloft and a grudge. Letters will travel under the saddles, and the King will pay the postage."
+        }
+      }
+    },
+    "flight-intro": {
+      "place": {
+        "title": "A coach house in Paris",
+        "subtitle": "June 1791"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "Two years pass. The Assembly abolishes feudal privilege and proclaims the Rights of Man. Seven thousand women march on Versailles and bring the royal family back to Paris, where they live as prisoners in all but name."
+        },
+        "1": {
+          "speaker": "Coachmaker",
+          "text": "A larder, a cooker, two bottles in every wall, and cushions of white velvet. The lady who ordered it wants to feel at home on the road. But she weighs as much as a cottage, and six horses will not make her fly."
+        }
+      }
+    },
+    "flight-choice": {
+      "title": "The Way Out of Paris · June 1791",
+      "prompt": "The King means to escape to the army at the border. You are to arrange it. The general there begs for two light carriages. The Queen will not be parted from her children. Which coach leaves Paris?",
+      "options": {
+        "berline": {
+          "label": "One Great Coach for All",
+          "description": "Father, mother, aunt, governess and two children together, as a Russian baroness and her household. Slow, green and shining, and nobody is left behind."
+        },
+        "two-chaises": {
+          "label": "Two Light Carriages",
+          "description": "Four horses each, no luggage, and different roads. They will be fast and look like nothing at all. But the Queen must kiss her daughter goodbye in this shed."
+        }
+      }
+    },
+    "flight-berline": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "On the night of 20 June 1791, the King, the Queen and their children slip out of the Tuileries in disguise, in a huge green carriage, heading for the army at the border."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "A trace breaks at Chaintrix. The King gets out at a post-house to stretch his legs. By late afternoon the great coach is hours behind its plan."
+        }
+      }
+    },
+    "flight-chaises": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "On the night of 20 June 1791 the royal family leaves the Tuileries in two light carriages. The King’s sister takes the elder child by the northern road. The King and the Queen, with their son asleep on the floor, drive east."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "Nobody turns to look at a small dusty chaise. But at the first posts nobody was expecting it either, and there were no horses ready. The hours it won are gone again by the afternoon."
+        }
+      }
+    },
+    "ride-champagne": {
+      "prompt": "You are the postilion, on the leading horse of the King’s coach. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "text": "The stout gentleman pays double at every post. Whoever pays like that is in a hurry, or in trouble.",
+          "speaker": "Postilion"
+        },
+        "1": {
+          "text": "Hay carts are coming the other way. Keep to the right."
+        },
+        "2": {
+          "text": "Those are our hussars, there on the right! They were to meet us an hour back. They are riding home.",
+          "speaker": "Bodyguard"
+        },
+        "3": {
+          "text": "On the ridge to the left stands the mill of a village called Valmy."
+        },
+        "4": {
+          "text": "A ford. The water is low, but the stones are loose."
+        },
+        "5": {
+          "text": "Roofs behind the trees: Sainte-Menehould. There are fresh horses at the post-house."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Groom",
+          "text": "Already? The horses are still at their oats. A few minutes, sir, and stay inside, please."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The coach has won back part of the lost time. Most of the town is at supper, and only a few faces turn towards the lamps."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Groom",
+          "text": "We have been told about a treasure all day. Now it comes, and it has a face."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The coach is hours late. The dragoons who were to escort it have been drinking with the townspeople since noon, and the whole street stands at its doors."
+        }
+      },
+      "place": {
+        "title": "The road to Sainte-Menehould",
+        "subtitle": "Evening of 21 June 1791"
+      }
+    },
+    "post-choice": {
+      "title": "Sainte-Menehould · Eight in the Evening",
+      "prompt": "Drouet, the postmaster, looks from the banknote in his hand to the face at the coach. They are the same face. The fresh horses are nearly harnessed. What do you do?",
+      "options": {
+        "drive-on": {
+          "label": "Drive On without a Word",
+          "description": "No quarrel, no explanation. A baroness’s steward does not discuss his nose with a postmaster. Perhaps the man is not sure."
+        },
+        "hold-drouet": {
+          "label": "Have the Dragoons Hold Him",
+          "description": "Their captain is waiting for a sign. He could bar the stable door with the postmaster behind it. But the townspeople are watching, and they have muskets at home."
+        }
+      }
+    },
+    "drouet-held": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "The captain gives the order and the bar falls. Then the tocsin begins to ring. The town takes the sabres from the dragoons one by one, politely, as one takes a toy from a child."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "It costs Drouet half an hour. Then he is in the saddle, by the short way through the woods."
+        }
+      }
+    },
+    "ride-argonne": {
+      "prompt": "It is dark now, and somebody may be riding after you. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "text": "The woodcutters leave their trunks beside the road here. Watch the place where the lamplight ends.",
+          "speaker": "Postilion"
+        },
+        "1": {
+          "text": "Hooves on the left, among the trees. Two riders, and they know a shorter way."
+        },
+        "2": {
+          "text": "Slowly there! One pole on the right, the next on the left!",
+          "speaker": "Night watchman"
+        },
+        "3": {
+          "text": "A bell. Then another, from the next village. Lights are coming down from the hills."
+        },
+        "4": {
+          "text": "To arms! Stop every coach!",
+          "speaker": "Guard"
+        },
+        "5": {
+          "text": "The street of Varennes. It goes down to an arch, and behind the arch lies the bridge."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Drouet",
+          "text": "Quick, the cart! Push it across before they are through!"
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The leaders shy at the torches, and it takes four breaths to calm them. The cart needs three. Eight men hold the arch, and two of their muskets are loaded. It is enough."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Drouet",
+          "text": "Halt! One step further and we fire into the coach!"
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "A cart lies across the arch. Behind it stands half the town, with torches, hunting guns and scythes. Beyond the bridge the King’s hussars are asleep."
+        }
+      },
+      "place": {
+        "title": "Through the Argonne",
+        "subtitle": "Night of 21 June 1791"
+      }
+    },
+    "trial-morning": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "Drouet, the postmaster of Sainte-Menehould, has been elected to the Convention. He sits among the judges of the man whose face he knew from a banknote."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "\"He told us that he was going for a drive,\" says a voice from the gallery. The former King has answered every question so far with the same three words: \"I do not recall.\""
+        }
+      }
     }
   },
   "characters": {
@@ -736,6 +997,12 @@
         },
         "1": {
           "text": "The Declaration of the Rights of Man is never written. The ideas in it survive in books printed in Amsterdam and smuggled across the border."
+        },
+        "2": {
+          "text": "One of those books is by the man who left Paris in a coach that summer. The police buy up every copy they can find, and so it is printed again."
+        },
+        "3": {
+          "text": "The King’s own post carries them. When the storm comes at last, it travels from town to town at the speed of a fresh horse."
         }
       }
     },
@@ -799,7 +1066,15 @@
       "danton": "Luc · Mercy might bring my apprentice home. It might put us both on the next list.",
       "thermidor": "Empty sacks · Every week of waiting costs another delivery.",
       "coup": "Supply book · The army promises regular deliveries in return for priority.",
-      "refuse": "Luc · We can dismiss a deputy at the next election. Can we dismiss a general?"
+      "refuse": "Luc · We can dismiss a deputy at the next election. Can we dismiss a general?",
+      "take-danton": "Luc · I gave the big man a loaf. He made a speech to it.",
+      "take-robespierre": "Bundle of paper · Every speech since May, tied with a baker’s string.",
+      "over-border": "Luc · In Amsterdam a man may print what he likes. Do they bake there too?",
+      "post-riders": "Letter without a name · It came with the flour, and it was still warm from the horse.",
+      "berline": "Bill · One travelling coach, green and yellow, with everything. Paid by a baroness nobody has met.",
+      "two-chaises": "Luc · Two small carriages went by before dawn. Who pays for four horses and brings no trunk?",
+      "drive-on": "Banknote · Fifty livres. The portrait is a good one.",
+      "hold-drouet": "Luc · They locked up a man for looking at money. I look at money all day."
     },
     "news": {
       "arrest": "A petition replaces the royal notice. The crowd moves toward the assembly.",
@@ -811,12 +1086,47 @@
       "danton": "The apprentice comes back to light the second oven.",
       "thermidor": "The shutters rise slowly. People check the list before joining the queue.",
       "coup": "The next delivery goes to the army. The bakery gets what remains.",
-      "refuse": "The neighborhood council takes charge of distribution."
+      "refuse": "The neighborhood council takes charge of distribution.",
+      "take-danton": "Under a wanted poster somebody has drawn a loaf of bread.",
+      "take-robespierre": "Copies of the speeches go from hand to hand, wrapped round bread.",
+      "over-border": "A thin book arrives in a barrel of herring. It smells of the sea.",
+      "post-riders": "The post is on time again. Nobody asks why the riders look so pleased.",
+      "berline": "A cook’s boy talks of a coach with a kitchen in it. The queue laughs.",
+      "two-chaises": "Two sets of wheel tracks leave by two gates. The guard counted neither.",
+      "drive-on": "People in the queue hold their notes up to the light and look at the nose.",
+      "hold-drouet": "Dragoons without sabres walk home along the road. Nobody jeers at them."
     }
   },
   "memories": {
     "0": {
       "text": "Among the men and women honoured for the fourteenth of July, one place was left empty: whoever had carried the powder never came to be counted."
+    },
+    "1": {
+      "text": "The postilion who brought the coach to Sainte-Menehould before dark was never asked for his name. He told it himself, in every inn between Châlons and Verdun."
+    },
+    "2": {
+      "text": "Historians still count the hours that were lost on the white road through Champagne: a broken trace, a flock of sheep, a ford taken too slowly."
+    },
+    "3": {
+      "text": "Eight men held the arch at Varennes until the bells had filled the street. The town still knows all eight names."
+    },
+    "4": {
+      "text": "When the coach came down to the arch at Varennes, the whole town was already standing behind a cart. The cart was given back to its owner the next morning. He sold it to a collector."
+    },
+    "5": {
+      "text": "The green berline is said to have ended as a public coach. Few who rode in it knew who had once slept on its cushions."
+    },
+    "6": {
+      "text": "The second light carriage came through by the northern road. The King’s daughter kept the small whip of its driver all her life."
+    },
+    "7": {
+      "text": "The bolt of the stable at Sainte-Menehould hung over Drouet’s desk in Paris. Visitors were allowed to touch it."
+    },
+    "8": {
+      "text": "The orders from Paris reached Sainte-Menehould one hour after the coach had left. The courier was given soup."
+    },
+    "9": {
+      "text": "A postmaster in Champagne kept a wanted notice folded in his hymn book. He had read it aloud to nobody."
     }
   }
 }

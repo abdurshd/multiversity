@@ -10,7 +10,7 @@ export const SHORE = 46;
 const tide = (z: number, long: number) => smooth(z, long * .2, long * .45) * (1 - smooth(z, long * .82, long * .95));
 
 export function sail(go: Going, reins: Reins, dt: number, track: Track, mount: Mount, things: readonly Thing[]): Hit[] {
-    const hits: Hit[] = [], follow = (rate: number) => 1 - Math.exp(-dt * rate), { long, half } = track, shore = long + SHORE;
+    const hits: Hit[] = [], follow = (rate: number) => 1 - Math.exp(-dt * rate), { long, half } = track, shore = long + SHORE, calm = mount.calm ?? 1;
     go.time += go.over ? 0 : dt;
     go.since += dt;
     go.off = track.off(go.x, go.z);
@@ -20,7 +20,7 @@ export function sail(go: Going, reins: Reins, dt: number, track: Track, mount: M
 
     // the rudder answers slowly, and better with way on
     go.steer += ((go.over ? 0 : reins.steer) - go.steer) * follow(2.6);
-    const slope = (dx: number, dz: number, reach: number) => { const at = (k: number) => swell(go.x + dx * reach * k, go.z + dz * reach * k, t, shore); return (at(1) - at(-1)) / (2 * reach); };
+    const slope = (dx: number, dz: number, reach: number) => { const at = (k: number) => swell(go.x + dx * reach * k, go.z + dz * reach * k, t, shore) * calm; return (at(1) - at(-1)) / (2 * reach); };
     const sin = Math.sin(go.head), cos = Math.cos(go.head), along = slope(sin, cos, mount.reach), across = slope(cos, -sin, 2);
     let spin = go.steer * mount.turn * (.35 + go.speed / mount.top * .65) - across * .34 * (go.over ? 0 : 1);
     const home = go.over ? 1.4 : reins.steer ? 0 : .12 + smooth(go.idle, .4, 1.8) * .5;
@@ -42,7 +42,7 @@ export function sail(go: Going, reins: Reins, dt: number, track: Track, mount: M
     go.gone += go.speed * dt;
 
     // afloat until the keel finds sand
-    const bed = track.ground(go.x, go.z) + .55, level = (swell(go.x, go.z, t, shore) * 2 + swell(go.x + sin * mount.reach, go.z + cos * mount.reach, t, shore) + swell(go.x - sin * mount.reach, go.z - cos * mount.reach, t, shore)) / 4, before = go.y;
+    const bed = track.ground(go.x, go.z) + .55, level = (swell(go.x, go.z, t, shore) * 2 + swell(go.x + sin * mount.reach, go.z + cos * mount.reach, t, shore) + swell(go.x - sin * mount.reach, go.z - cos * mount.reach, t, shore)) / 4 * calm, before = go.y;
     const aground = smooth(bed - level, -.5, .1);
     go.y += (Math.max(level, bed) - go.y) * follow(5);
     const rise = (go.y - before) / Math.max(dt, .0001);

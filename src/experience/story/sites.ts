@@ -73,6 +73,7 @@ spots['otrar-choice']={at:[6,.05,8],turn:.1,scale:.51};
 /** Decisions the witness has no part in: in studies, courts and tents where nobody would let them in, on the front, before the Tsar, in Siberia and in the bunker of 1983. */
 export const alone=new Set(['sheet-choice','letters-choice','james-choice','petrov-choice','last-call','reunion-choice','b59-choice','b59-last','elser-round','elser-clock','elser-border',
     'london-talks','paris-choice','crisis-choice','zimmermann-choice','armistice-choice','trial','republic-test','decree-choice','valkyrie-choice','incheon-choice','nuke-choice',
+    'fugitives-choice','post-friend-choice','flight-choice','post-choice','jersey-choice','jersey-treaty','baltimore-choice','night-choice','day-choice',
     'ballot-choice','bloc-choice','warning-choice','last-boat-choice','larue-choice','boy-choice',
     'seats-choice','elbe-choice','tokio-choice','bornholmer-choice','wreck-choice','strike-choice','last-edition',
     'vaccine-choice','line-choice','mercury-choice','trains-choice','truce-choice','terms-choice',

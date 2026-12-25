@@ -761,6 +761,189 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "baltimore-intro": {
+      "place": {
+        "title": "Tungi poyezd",
+        "subtitle": "Filadelfiya · 1861-yil 22-fevral"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Linkoln oʻn bir kundan beri Vashingtonga poyezdda ketyapti, har shaharda uni olomon kutib oladi. Yoʻldagi bitta shahargina salom yoʻllamadi: Baltimor."
+        },
+        "1": {
+          "speaker": "Allan Pinkerton",
+          "text": "U yerda bir vokzaldan ikkinchisiga oʻtishingiz kerak, janob, koʻchalar orqali bir mil. Odamlarim sartaroshxonalarda oʻtirib, rejani oʻz qulogʻi bilan eshitdi: avval politsiyani chalgʻitish uchun mushtlashuv, keyin pichoqlar."
+        },
+        "2": {
+          "speaker": "Keyt Uorn",
+          "text": "Bugungi tungi poyezdning yotoq vagonidan oxirgi joylarni kasal akam uchun oldim. Akam siz boʻlishingizga toʻgʻri keladi."
+        }
+      }
+    },
+    "baltimore-choice": {
+      "title": "Filadelfiya · Kechki soat oʻn bir",
+      "prompt": "Tungi poyezd bir necha daqiqadan keyin joʻnaydi. Oilangiz ham, gazetalar ham ertaga peshinda Baltimordan siz bilan oʻtishni kutyapti. Qanday ketasiz?",
+      "options": {
+        "night-train": {
+          "label": "Yashirincha tungi poyezdda ketish",
+          "description": "Yumshoq kigiz shlyapa, yelkada sholroʻmol va birovning chiptasi. Buni atigi besh kishi biladi."
+        },
+        "noon-train": {
+          "label": "Eʼlon qilinganidek peshinda borish",
+          "description": "«Prezidenti poytaxtga tundagi oʻgʻridek pusib kirsa, xalq nima deydi?»"
+        }
+      }
+    },
+    "night-car": {
+      "prompt": "Vagon uxlab yotganlarga toʻla, bortda kim borligini ulardan birortasi ham bilmasligi kerak. Asta oldinga yuring.",
+      "hotspots": {
+        "berth": {
+          "label": "Kasal aka",
+          "title": "Yotoqqa sigʻmagan odam",
+          "description": "Oʻrin oddiy boʻyli odamga moʻljallangan, Linkoln oyoqlarini bukishga majbur. Parda ortidan past ovozda hazil aytadi. Ertaga gazetalar uni shotlandcha qalpoq va uzun plashda chizadi. Aslida boshida Nyu-Yorkda doʻsti sovgʻa qilgan kigiz shlyapa."
+        },
+        "widow": {
+          "label": "Keyt Uorn",
+          "title": "Birinchi detektiv ayol",
+          "description": "1856-yilda u Pinkertonning detektivlar qidirayotgani haqidagi eʼloniga javob berdi. Pinkerton uni kotibalikka keldi deb oʻylagan. Baltimorda oq-qora kokarda taqib, oʻzini janublik xonim deb tanishtirdi va xotinlarning gapini tingladi. Bu kecha u uxlamaydi."
+        },
+        "lamon": {
+          "label": "Uord Hill Lamon",
+          "title": "Choʻntagi toʻla doʻst",
+          "description": "Linkoln qoʻriqchi sifatida faqat eski hamkori, advokat Lamonga rozi boʻldi. Paltosi ostida ikkita toʻpponcha, yana ikkita kichikrogʻi va ikkita katta pichoq bor. Linkolnga ham shunday toʻplam taklif qilgan edi. Linkoln rad etdi: Vashingtonga qurol bilan kirib borishni istamadi."
+        },
+        "ahead": {
+          "label": "Allan Pinkerton",
+          "title": "«Hammasi joyida»",
+          "description": "Pinkerton tuni bilan orqa maydonchada turdi. Har koʻprikda fonarli odam yoʻl ochiqligini bildirib ishora berdi. Endi poyezd sekinlayapti. Tungi soat uch yarim, bu Baltimor."
+        }
+      },
+      "murmurs": {
+        "porter": "U xonimning akasi kasal odamga oʻxshamaydi, juda novcha ekan. Men uni koʻrmadim, bundan keyin ham koʻrmayman."
+      },
+      "deeds": {
+        "curtain": {
+          "verb": "Pardani yopish",
+          "name": "Keyt Uorn",
+          "reply": "Rahmat. Ikki joy narida kimdir xurrak otishdan toʻxtadi. Sababini bilsam yaxshi boʻlardi."
+        }
+      },
+      "place": {
+        "title": "Yotoq vagoni",
+        "subtitle": "1861-yil 22-fevral kechasi"
+      }
+    },
+    "day-car": {
+      "prompt": "Kalvert-strit vokzali. Vagon toʻxtadi, uni minglab odam qisib turibdi. Oldinga, janob Linkolnning yoniga boring.",
+      "hotspots": {
+        "berth": {
+          "label": "Derazadagi yuzlar",
+          "title": "Perronda politsiya yoʻq",
+          "description": "Kimdir Ittifoq uchun qichqiradi, kimdir Jefferson Devis uchun, koʻplar esa faqat uning boʻyini koʻrgani kelgan. Politsiya boshligʻi yoʻlni ochib berishga vaʼda qilgan edi. Bironta ham politsiyachi koʻrinmaydi."
+        },
+        "widow": {
+          "label": "Yoʻlovchilar",
+          "title": "Baltimorda sotilgan chiptalar",
+          "description": "Hammaning qoʻlida gazeta bor, ammo hech kim oʻqimayapti. Bola onasidan «oʻsha odam shumi?» deb soʻraydi. Onasi uning ogʻzini qoʻli bilan yopadi."
+        },
+        "ahead": {
+          "label": "Janob Linkoln",
+          "title": "Ikkinchi vokzalgacha oʻn kvartal",
+          "description": "Lamon paltosining tugmalarini yechib qoʻygan. Pinkerton shlyapalarni sanay boshlab, voz kechdi. Izvoshlar olomon ortida kutyapti, ularga boradigan yoʻl esa bitta."
+        }
+      },
+      "murmurs": {
+        "porter": "Bu yoʻlda toʻqqiz yil ishlayman, odamlarning yuksiz poyezdga chiqqanini hech koʻrmaganman."
+      },
+      "deeds": {
+        "curtain": {
+          "verb": "Bolaga joy boʻshatish",
+          "name": "Bola",
+          "reply": "U menga koʻz qisdi! Oyi, oʻsha odam menga koʻz qisdi!"
+        }
+      },
+      "place": {
+        "title": "Peshingi poyezd",
+        "subtitle": "Baltimor · 1861-yil 23-fevral"
+      }
+    },
+    "night-choice": {
+      "title": "Baltimor · Tungi soat uch yarim",
+      "prompt": "Otlar yotoq vagonini boʻm-boʻsh koʻchalardan ikkinchi vokzalga sudrab boradi. Tashqarida bir mast «Diksi»ni kuylayapti. Peshingacha qanday kelganingizni hamma biladi. Bu kecha haqida nima deysiz?",
+      "options": {
+        "tell-why": {
+          "label": "Fitna haqida xalqqa aytish",
+          "description": "Sartarosh va uning sheriklarini nomma-nom aytish. Merilendda ishonishmaydi, lekin oʻqishadi."
+        },
+        "let-them-laugh": {
+          "label": "Indamaslik, kulsa kulaversin",
+          "description": "Merilend Ittifoqdan chiqqani yoʻq. Bitta haqorat uni itarib yuborishi mumkin, Vashington esa uning ichkarisida."
+        }
+      },
+      "place": {
+        "title": "Yotoq vagoni",
+        "subtitle": "1861-yil 22-fevral kechasi"
+      }
+    },
+    "day-choice": {
+      "title": "Baltimor · Soat oʻn ikki yarim",
+      "prompt": "Vagon ortida oyna sinadi. Pinkerton izvoshlarga qarab yugurishni istaydi. Tashqaridagi shovqin endi bitta soʻzga aylandi, u soʻz sizning ismingiz.",
+      "options": {
+        "speak-out": {
+          "label": "Chiqib, ular bilan gaplashish",
+          "description": "Vagon maydonchasiga chiqib, hammadan bir bosh baland turib, qoʻshniga yoʻl berishlarini soʻrash."
+        },
+        "drive-through": {
+          "label": "Toʻgʻri izvoshlarga",
+          "description": "Oldinda Lamon, orqada Pinkerton, bosh egik, ikkinchi vokzalgacha bir ogʻiz ham gap yoʻq."
+        }
+      },
+      "place": {
+        "title": "Peshingi poyezd",
+        "subtitle": "Baltimor · 1861-yil 23-fevral"
+      }
+    },
+    "washington-arrival": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Vashington · 1861-yil 23-fevral, ertalabki soat olti. Sholroʻmol oʻragan novcha odam poyezddan tushadi, hech kim oʻgirilib qaramaydi. Baltimorda esa olomon allaqachon peshingi poyezdni kutib toʻplanyapti."
+        }
+      }
+    },
+    "washington-noon": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Vashington · 1861-yil 23-fevral, tushdan keyin. Saylangan prezident toʻrt soat kechikib, yirtilgan yeng bilan yetib keladi. Baltimorda haqiqatan fitna boʻlganmi, tarixchilar buni hanuz ayta olmaydi."
+        }
+      }
+    },
+    "lamon-warning": {
+      "narration": {
+        "0": {
+          "speaker": "Uord Hill Lamon",
+          "text": "Vaʼda bering: men yoʻqligimda kechasi tashqariga chiqmaysiz, ayniqsa teatrga. Bir marta, Baltimorda, sizni yashirishimga rozi boʻlgan edingiz."
+        },
+        "1": {
+          "speaker": "Avraam Linkoln",
+          "text": "Buning uchun toʻrt yil ustimdan kulishdi. Richmondga boravering, Hill. Qaytganingizda shu yerda boʻlaman."
+        }
+      }
+    },
+    "lamon-warning-noon": {
+      "narration": {
+        "0": {
+          "speaker": "Uord Hill Lamon",
+          "text": "Vaʼda bering: men yoʻqligimda kechasi tashqariga chiqmaysiz, ayniqsa teatrga. Baltimorda hech boʻlmasa ularning kelayotganini koʻrib turgandim."
+        },
+        "1": {
+          "speaker": "Avraam Linkoln",
+          "text": "Men oʻsha olomon ichidan peshin payti oʻtganman, Hill, bor-yoʻgʻi yengim yirtildi. Richmondga boravering. Qaytganingizda shu yerda boʻlaman."
+        }
+      }
     }
   },
   "characters": {
@@ -932,7 +1115,13 @@
       "attack-first": "Isaak · Gazetalar tez gʻalaba talab qilyapti. Kasalxona koʻproq oʻrin soʻrayapti.",
       "go": "Afisha · Xalq bugun kechqurun prezidentni kutyapti.",
       "grant-escort": "Isaak · Grant oilasini koʻrmoqchi. Poyezd kutyapti.",
-      "stay": "Pochta sumkasi · Tinchlik keldi, lekin stol arizalarga toʻla."
+      "stay": "Pochta sumkasi · Tinchlik keldi, lekin stol arizalarga toʻla.",
+      "night-train": "Isaak · Harrisberg javob bermayapti. Kimdir simni kesgan, kimdir esa hayron boʻlmasligim uchun menga pul bergan.",
+      "noon-train": "Isaak · Peshingi poyezdga hamma joy sotildi. Yarmini Baltimorda olishgan.",
+      "tell-why": "Isaak · Oʻsha sartaroshning ismini mendan qirq kishi soʻradi. Endi sochimni oʻzim olaman.",
+      "let-them-laugh": "Isaak · Yangi rasmli gazeta keldi. Janob Linkoln shotlandcha qalpoqda raqsga tushyapti. Uni taxlamning eng ostiga qoʻydim.",
+      "speak-out": "Isaak · Baltimorlik bir odam tuxum otgani kelganini aytdi. Keyin oʻzi yeb qoʻyibdi.",
+      "drive-through": "Isaak · Janob Linkolnning shlyapasi pochtadan qaytib keldi, xatsiz. Teshilgan joyi bor."
     },
     "news": {
       "gradual": "Ilk xabarlar osildi. Oxirgi ozodlik sanasini Isaak bilmaydi.",
@@ -945,7 +1134,13 @@
       "attack-first": "Jadval yana toʻldi. Avval sanitariya poyezdlari ketadi.",
       "go": "Teatr afishasi oynaga osildi. Kechki xabar uning oʻrnini oladi.",
       "grant-escort": "Grant rejasini oʻzgartirdi. Isaak yoʻlovchilar roʻyxatidan bir ismni oʻchirdi.",
-      "stay": "Vashingtonga bir quti ariza yetib bordi. Teatrdagi joylar boʻsh qoldi."
+      "stay": "Vashingtonga bir quti ariza yetib bordi. Teatrdagi joylar boʻsh qoldi.",
+      "night-train": "Tongda telegrafdan ikki soʻz keladi: «Olxoʻri yetkazildi». Isaak ularni yozib oladi va hech narsa soʻramaydi.",
+      "noon-train": "Peshingi poyezdning singan oynasi Isaakning derazasida turibdi. Uni koʻrish bepul.",
+      "tell-why": "Baltimor har bir gazetaga gʻazabli xat yoʻllaydi. Bostondagi koʻngillilar esa etik buyurtma qiladi.",
+      "let-them-laugh": "Shotlandcha qalpoqli karikatura ikki marta sotilib tugadi. Merilend kulyapti va qolyapti.",
+      "speak-out": "Baltimordagi sartaroshxona oynasida oʻn bir gapdan iborat nutq osigʻliq turibdi. Kimdir «qoʻshni» soʻzining tagiga chizib qoʻygan.",
+      "drive-through": "Baltimorda izvoshning parchalarini sotishyapti. Hozirning oʻzida uchta izvoshga yetadi."
     }
   },
   "memories": {
@@ -954,6 +1149,24 @@
     },
     "1": {
       "text": "Meyndagi bir fermer ikkinchi oʻgʻliga notanish odamning ismini qoʻydi. U haqda bilgani shu edi: Gettisbergda zambilning bir uchidan tutgan."
+    },
+    "2": {
+      "text": "Keyt Uorn uchinchi joyda kim yotganini hech kimga aytmadi. Oʻsha kecha haqida daftarida bittagina yozuv bor: «Bir mehribon odam pardani yopib qoʻydi»."
+    },
+    "3": {
+      "text": "Peshingi poyezddagi bolani muxbir topganda u toʻqson bir yoshda edi. Prezident qanday koʻz qisganini u hali ham koʻrsatib bera olardi."
+    },
+    "4": {
+      "text": "Baltimorlik sartarosh hech qachon sud qilinmadi. Oʻlgunicha har fevralda gazetalarga gʻazabli xat yozib turdi."
+    },
+    "5": {
+      "text": "Linkoln hech qachon kiymagan shotlandcha qalpoq hamon har bir karikaturalar kitobida bor. Kigiz shlyapa esa yoʻqolib ketdi."
+    },
+    "6": {
+      "text": "Keyin Baltimorda uning poyezddan turib nima degani haqida hech kim bir fikrga kelolmadi. Shlyapasini yechgani esa hammaning yodida qoldi."
+    },
+    "7": {
+      "text": "Yirtilgan yengni Meri Linkolnning oʻzi yamagan. Palto hozir muzeyda, ipining rangi esa mos emas."
     }
   }
 }

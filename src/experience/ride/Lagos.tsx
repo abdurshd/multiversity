@@ -13,7 +13,7 @@ import { Towers } from '../world/helix/Towers';
 import { Model } from '../world/Model';
 import { softSprite } from '../world/textures';
 import { Drift, Puffs, Smoke } from './Air';
-import { BRIDGE, BUSES, CANOES, COURSES, CRATES, HOUSES, MATS, POSTS, RUINS } from './courses';
+import { CAUSEWAY, BUSES, CANOES, COURSES, CRATES, HOUSES, MATS, POSTS, RUINS } from './courses';
 import { SHORE } from './craft';
 import { place, type Thing } from './drive';
 import { Swell, Wakes } from './Omaha';
@@ -92,13 +92,13 @@ function City() {
         const own = (list: Thing[], more: (i: number) => Partial<Spot> = () => ({})) => list.map((t, i) => at(t.z, t.off, more(i)));
         const front = KINDS.map(kind => HOUSES.filter(h => h.kind === kind).map(h => at(h.z, h.off, { lean: (random() - .5) * .03, turn: Math.atan(track.turn(h.z)) + (h.off < 0 ? Math.PI : 0) })));
         // the streets behind, less and less of them in the rain
-        for (let i = 0; i < 74; i++) { const z = -20 + i * 9.4 + random() * 5, side = i % 2 ? 1 : -1, off = side * (46 + (i * 7 % 3) * 21 + random() * 8); if (Math.abs(z - BRIDGE.z) < 18 || z > 676) continue; front[(i * 3) % 4].push(at(z, off, { turn: random() < .5 ? 0 : Math.PI / 2, size: 1 + random() * .25 })); }
-        const stilts: Spot[] = []; for (let i = 0; i < 13; i++) { const z = 24 + i * 47 + random() * 12, side = i % 2 ? 1 : -1; if (Math.abs(z - BRIDGE.z) > 20) stilts.push(at(z + 6, side * (17.2 + random() * 1.6), { turn: side * -1.57 + (random() - .5) * .4 })); }
+        for (let i = 0; i < 74; i++) { const z = -20 + i * 9.4 + random() * 5, side = i % 2 ? 1 : -1, off = side * (46 + (i * 7 % 3) * 21 + random() * 8); if (Math.abs(z - CAUSEWAY.z) < 18 || z > 676) continue; front[(i * 3) % 4].push(at(z, off, { turn: random() < .5 ? 0 : Math.PI / 2, size: 1 + random() * .25 })); }
+        const stilts: Spot[] = []; for (let i = 0; i < 13; i++) { const z = 24 + i * 47 + random() * 12, side = i % 2 ? 1 : -1; if (Math.abs(z - CAUSEWAY.z) > 20) stilts.push(at(z + 6, side * (17.2 + random() * 1.6), { turn: side * -1.57 + (random() - .5) * .4 })); }
         const lamps = own(POSTS, i => ({ lean: .1 + (i % 3) * .07, turn: i * 2.1 })); for (let i = 0; i < 20; i++) lamps.push(at(30 + i * 31, (i % 2 ? -1 : 1) * 15.6, { lean: (random() - .3) * .24, turn: i % 2 ? 0 : Math.PI }));
         const mats = own(MATS, i => ({ turn: i })); for (let i = 0; i < 60; i++) { const side = i % 2 ? 1 : -1; mats.push(at(12 + i * 11 + random() * 6, side * (13.6 + random() * 4), { turn: random() * 6, size: .5 + random() * .6 })); }
         return {
             front, stilts, lamps, mats, buses: [...own(BUSES, i => ({ lean: [-.1, .06, .13][i], turn: [.3, -.5, 1.1][i] })), at(214, 15, { lean: .2, turn: .8 }), at(236, -15.4, { lean: -.15, turn: 2 })], crates: own(CRATES, i => ({ turn: i })),
-            roads: own(RUINS.slice(2), i => ({ turn: i * 1.4 })), left: [at(BRIDGE.z, 0)], right: [at(BRIDGE.z, 0, { turn: Math.atan(track.turn(BRIDGE.z)) + Math.PI })],
+            roads: own(RUINS.slice(2), i => ({ turn: i * 1.4 })), left: [at(CAUSEWAY.z, 0)], right: [at(CAUSEWAY.z, 0, { turn: Math.atan(track.turn(CAUSEWAY.z)) + Math.PI })],
             smoke: [[118, 25], [300, -27], [520, 27]].map(([z, off]) => { const p = at(z, off); return { x: p.x, y: 11, z: p.z }; }),
         };
     }, [track]);

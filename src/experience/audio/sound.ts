@@ -6,13 +6,15 @@ import type { BattleEra, EnvironmentId } from '../types';
 
 export type Ambience = 'city' | 'wind' | 'snow' | 'sea' | 'field' | 'interior';
 export type Mood = 'calm' | 'tense' | 'battle' | 'resolve' | 'dark';
-type Motor = 'cab' | 'rover' | 'props' | 'diesel';
+type Motor = 'cab' | 'rover' | 'props' | 'diesel' | 'coach';
 /** How each motor is built up: its voices, how dull it is, and how pitch and loudness follow the effort. */
 const MOTORS: Record<Motor, { voices: [OscillatorType, number, number][]; dull: number; pitch: [number, number]; level: [number, number] }> = {
     cab: { voices: [['sawtooth', 34, .5], ['square', 17, .5], ['triangle', 68, .3]], dull: 420, pitch: [.8, 1.15], level: [.05, .04] },
     rover: { voices: [['sine', 92, .6], ['triangle', 184, .22], ['sawtooth', 46, .18]], dull: 900, pitch: [.6, 1.7], level: [.02, .035] },
     // four big radials that never run quite together
     props: { voices: [['sawtooth', 61, .4], ['sawtooth', 62.3, .4], ['triangle', 91.6, .4], ['square', 30.4, .24]], dull: 340, pitch: [.55, .6], level: [.035, .05] },
+    // iron tyres on a hard road, and a body that creaks in its straps
+    coach: { voices: [['triangle', 41, .6], ['sawtooth', 27.5, .3], ['triangle', 63.7, .3]], dull: 210, pitch: [.6, .75], level: [.004, .06] },
     diesel: { voices: [['square', 23, .5], ['sawtooth', 46.4, .45], ['triangle', 92.5, .3]], dull: 520, pitch: [.75, .85], level: [.05, .05] },
 };
 
@@ -44,11 +46,11 @@ function readMuted(): boolean {
 
 /** Pick an ambience bed for a scene from its environment id. */
 export function ambienceFor(env: EnvironmentId): Ambience {
-    if (/winter|chosin|senate|valley-forge|hungnam/.test(env)) return 'snow';
+    if (/winter|chosin|senate|valley-forge|hungnam|delaware/.test(env)) return 'snow';
     if (/kaesong|elbe/.test(env)) return 'field';
     if (/harbor|yeongdo|incheon|midway|busan|normandy|sargasso/.test(env)) return 'sea';
     if (/front|marne|antietam|gettysburg|valmy|marengo|alamein|sudeten|yorktown|great-wall|anatolia|varennes/.test(env)) return 'field';
-    if (/hall|smolny|assembly|southwick|compiegne|fords|versailles|briefing|control|datacenter|hospital|depot|court|office|wolfsschanze|white-house|council|serpukhov|b59|burgerbrau|tunnel|post-1933|washington-1950|moscow-1950/.test(env)) return 'interior';
+    if (/hall|smolny|assembly|southwick|compiegne|fords|versailles|briefing|control|datacenter|hospital|depot|court|office|wolfsschanze|white-house|council|serpukhov|b59|burgerbrau|tunnel|post-1933|coach-house|sleeping-car|washington-1950|moscow-1950/.test(env)) return 'interior';
     if (/caribbean|cuba|reykjavik/.test(env)) return 'sea';
     if (/mars|space/.test(env)) return 'wind';
     if (/steppe|campus|konstanz/.test(env)) return 'wind';
@@ -59,10 +61,10 @@ export type Ground = 'stone' | 'snow' | 'wood' | 'metal' | 'earth' | 'grass' | '
 
 /** What the player walks on, for the sound of the steps. */
 export function groundOf(env: EnvironmentId): Ground {
-    if (/winter|chosin|senate|valley-forge|siberia|hungnam/.test(env)) return 'snow';
+    if (/winter|chosin|senate|valley-forge|siberia|hungnam|delaware/.test(env)) return 'snow';
     if (/reykjavik/.test(env)) return 'gravel';
     if (/midway|b59/.test(env)) return 'metal';
-    if (/hall|southwick|white-house|serpukhov|burgerbrau|post-1933|hospital|ward|office|court|control|depot/.test(env)) return 'wood';
+    if (/hall|southwick|white-house|serpukhov|burgerbrau|post-1933|hospital|ward|office|court|control|depot|coach-house|sleeping-car|night-train/.test(env)) return 'wood';
     if (/gettysburg|marne|front|springfield|antietam|steppe|mars|kaesong|tunnel/.test(env)) return 'earth';
     return 'stone';
 }

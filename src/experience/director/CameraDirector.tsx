@@ -69,7 +69,7 @@ const interiorBeats = new Set([
     'crisis-choice', 'trains-choice', 'terms-choice', 'zimmermann-choice', 'armistice-choice', 'battle-of-britain',
 ]);
 const interiorEnvironments = new Set([
-    'assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'versailles', 'compiegne', 'southwick-1944', 'fords-theatre',
+    'assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'versailles', 'compiegne', 'southwick-1944', 'fords-theatre', 'coach-house-1791', 'sleeping-car-1861',
     'munich-court-1924', 'reich-office-1933', 'wolfsschanze-1944', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950',
     'ai-control', 'ai-datacenter', 'ai-cellar', 'covid-hospital', 'covid-ward', 'covid-depot', 'covid-flat',
 ]);
@@ -164,7 +164,9 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const handsOff = useRef(9);
     const field = beat?.kind === 'battle' ? battleDeployment(beat) : null;
     const interior = beat && (beat.kind === 'explore' || beat.kind === 'choice')
-        && (interiorEnvironments.has(beat.environment) || interiorBeats.has(beat.id));
+        && (interiorEnvironments.has(beat.environment) || interiorBeats.has(beat.id))
+        // an aisle is walked with the lens at the shoulder: from further back it would stand on the roof
+        && !(beat.kind === 'explore' && beat.environment === 'sleeping-car-1861');
     const siege = field?.objective.terrain === 'wall' || beat?.kind === 'battle' && beat.environment === 'yorktown';
     const directedEnding = beat?.kind === 'ending' && !beat.camera && !endingShot && (timur || chapter === 'korea-destiny');
 
@@ -624,7 +626,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             const open = activeHotspotId && beat.hotspots.find((item) => item.id === activeHotspotId);
             // It swings round behind the walker's shoulder, unless the player holds the view or walks towards the lens.
             handsOff.current = dragging.current ? 0 : handsOff.current + dt;
-            const plan = interior ? null : walker.plan, wide = walker.metre * .42;
+            const narrow = beat.environment === 'sleeping-car-1861', plan = interior || narrow ? null : walker.plan, wide = walker.metre * .42;
             const back = shotPosition.current.copy(camera.position).sub(controls.target);
             // out from behind a wall: the lens goes round to the nearest side with a view
             const out = dodge.current;
@@ -680,7 +682,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             const ground = walker.position.y + walker.metre * .34, under = camera.position.y < ground ? Math.max(.16, (controls.target.y - ground) / Math.max(.01, controls.target.y - camera.position.y)) : 1;
             // stay on this side of the walls: the lens comes closer, and goes back out when the way is free
             if (!interior) {
-                const free = Math.max(.16, Math.min(under, walker.plan ? clearLens(walker.plan, controls.target, camera.position, wide) : 1, clearTraffic(walker.movers, controls.target, camera.position, wide * .6)));
+                const free = narrow ? 1 : Math.max(.16, Math.min(under, walker.plan ? clearLens(walker.plan, controls.target, camera.position, wide) : 1, clearTraffic(walker.movers, controls.target, camera.position, wide * .6)));
                 boom.current.free += (free - boom.current.free) * (under < 1 && free === under ? 1 : 1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
                 if (boom.current.free < .995) {
                     boom.current.full.copy(camera.position);

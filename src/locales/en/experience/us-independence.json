@@ -743,6 +743,280 @@
           }
         }
       }
+    },
+    "delaware-intro": {
+      "place": {
+        "title": "McConkey’s Ferry",
+        "subtitle": "Christmas night 1776"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "But first comes the winter of 1776. In five months the army has lost Long Island, New York and most of its men. What is left stands on the Pennsylvania bank of the Delaware, and a third of it is sick."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "On the other side, in the small town of Trenton, lie fifteen hundred Hessians in the King’s pay. On Christmas night, in a storm of snow and hail, Washington orders the boats out."
+        }
+      }
+    },
+    "ferry": {
+      "prompt": "The army is waiting for its boats. Look around at the landing, then cross the river with the General.",
+      "hotspots": {
+        "password": {
+          "label": "General Washington",
+          "title": "Victory or Death",
+          "description": "A doctor who called on him two days ago saw him writing the same few words on small scraps of paper. One fell to the floor. It was the password for tonight: \"Victory or Death.\""
+        },
+        "glover": {
+          "label": "The Marblehead Men",
+          "title": "Fishermen in Blue Jackets",
+          "description": "Colonel Glover’s regiment comes from the fishing town of Marblehead. Black and white sailors pull at the same oars. Tonight they are to bring 2,400 men, their horses and eighteen guns through the ice, and not one of them may drown."
+        },
+        "guns": {
+          "label": "Knox’s Guns",
+          "title": "Eighteen Guns in a Snowstorm",
+          "description": "Far more guns than so few men would normally take along. Henry Knox, who used to sell books in Boston, insists on them. In this weather a musket will not fire, but the touch-hole of a cannon can be kept dry."
+        },
+        "feet": {
+          "label": "The Fire",
+          "title": "Rags for Shoes",
+          "description": "Some of the men have wrapped their feet in sacking. An officer who came after them could follow the regiment by the spots of blood in the snow. In six days most of them are free to go home."
+        },
+        "boat": {
+          "label": "Into the Boat",
+          "title": "McConkey’s Ferry",
+          "description": "The river is about three hundred yards wide here and full of drifting ice. The boats were made to carry iron ore. Cavalrymen hold their horses by the nose and step in backwards."
+        }
+      },
+      "murmurs": {
+        "six-days": "My time is up on the thirty-first. Six days. I should like to win something before I go home.",
+        "ice": "On the Grand Banks we call this a quiet evening. Mind the third plank, it is loose."
+      },
+      "deeds": {
+        "flask": {
+          "verb": "Take the flask",
+          "name": "Boatman",
+          "reply": "Rum? God bless you. My hands have frozen to this pole so often tonight that it knows my name.",
+          "give": "Give it to the boatman"
+        }
+      }
+    },
+    "ride-delaware": {
+      "prompt": "You stand at the long oar of a Durham boat with the General, a gun and twenty men aboard. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "text": "The current sets to the left, and the ice comes with it. Keep her nose to the right!",
+          "speaker": "Colonel Glover"
+        },
+        "1": {
+          "text": "You there, close up! Follow the lantern of the boat ahead!",
+          "speaker": "Colonel Knox"
+        },
+        "2": {
+          "text": "My feet have stopped hurting. Is that good?",
+          "speaker": "Soldier"
+        },
+        "3": {
+          "text": "The big floes lie deeper than they look. Go round them."
+        },
+        "4": {
+          "text": "Fires on the Jersey side. Somebody is swinging a lantern."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Colonel Knox",
+          "text": "The quickest boat tonight! Get that gun up the bank before it freezes to the floor."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "But there are eighteen guns. It is three in the morning before the last one is over, three hours behind the plan. Nobody has been lost."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Colonel Knox",
+          "text": "We had given you up. The ice has turned two boats back already."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "It is past three in the morning before the last gun is over, more than three hours behind the plan. The march cannot begin before four. Nobody has been lost."
+        }
+      },
+      "place": {
+        "title": "Across the Delaware",
+        "subtitle": "Christmas night 1776"
+      }
+    },
+    "jersey-choice": {
+      "title": "The New Jersey Bank · Four in the Morning",
+      "prompt": "Trenton is nine miles away, and it will be daylight before you reach it. General Sullivan sends word that the storm has soaked the muskets. What are the orders?",
+      "options": {
+        "bayonet": {
+          "label": "Use the Bayonet and March",
+          "description": "\"I am resolved to take Trenton.\" The storm that wets your powder also blows into the faces of their sentries."
+        },
+        "recross": {
+          "label": "Go Back While It Is Dark",
+          "description": "The surprise is lost. This is the only army there is, and it must not be thrown away on one wet morning."
+        }
+      }
+    },
+    "trenton": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "They come into Trenton at eight in the morning, out of the driving sleet, with Knox’s guns at the top of both streets. In less than two hours it is over."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "By night the army is back at the ferry with some nine hundred prisoners. Men whose time is up in six days begin to ask what the pay would be if they stayed."
+        }
+      }
+    },
+    "turned-back": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "The boats go back in the dark, and the ice is worse. At daybreak the army stands where it stood on Christmas Day, only colder."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "On the last day of December whole regiments walk home. Washington offers ten dollars to every man who will stay six weeks more. He does not have the money. A few step forward all the same."
+        }
+      }
+    },
+    "treaty-intro": {
+      "place": {
+        "title": "McConkey’s Ferry",
+        "subtitle": "Christmas night 1776"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "The treaty is on its way for ten weeks. Nobody has told the army. On Christmas night the courier finds it on the bank of the Delaware, loading its boats for an attack."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The General’s boat has just pushed off. You have the paper with the King’s seal under your coat."
+        }
+      }
+    },
+    "ferry-treaty": {
+      "prompt": "There is peace, and only you know it. Look around at the landing, then find a boat and follow the General.",
+      "hotspots": {
+        "password": {
+          "label": "The Officers",
+          "title": "Victory or Death",
+          "description": "The password for tonight is \"Victory or Death.\" Nobody here has thought of a third possibility, and it is in your pocket."
+        },
+        "glover": {
+          "label": "The Marblehead Men",
+          "title": "Fishermen in Blue Jackets",
+          "description": "Colonel Glover’s regiment comes from the fishing town of Marblehead. Black and white sailors pull at the same oars. Tonight they are to bring 2,400 men, their horses and eighteen guns through the ice, and not one of them may drown."
+        },
+        "guns": {
+          "label": "Knox’s Guns",
+          "title": "Eighteen Guns in a Snowstorm",
+          "description": "Far more guns than so few men would normally take along. Henry Knox, who used to sell books in Boston, insists on them. In this weather a musket will not fire, but the touch-hole of a cannon can be kept dry."
+        },
+        "feet": {
+          "label": "The Fire",
+          "title": "Rags for Shoes",
+          "description": "Some of the men have wrapped their feet in sacking. An officer who came after them could follow the regiment by the spots of blood in the snow. In six days most of them are free to go home."
+        },
+        "boat": {
+          "label": "Into the Boat",
+          "title": "McConkey’s Ferry",
+          "description": "The next boat takes powder and one gun. \"Papers?\" says the boatman. \"Tonight we carry only what shoots.\" Then he sees the seal, and moves over."
+        }
+      },
+      "murmurs": {
+        "six-days": "My time is up on the thirty-first. Six days. I should like to win something before I go home.",
+        "ice": "On the Grand Banks we call this a quiet evening. Mind the third plank, it is loose."
+      },
+      "deeds": {
+        "flask": {
+          "verb": "Take the flask",
+          "name": "Boatman",
+          "reply": "Rum? God bless you. My hands have frozen to this pole so often tonight that it knows my name.",
+          "give": "Give it to the boatman"
+        }
+      }
+    },
+    "ride-treaty": {
+      "prompt": "Bring the treaty to the General before he marches. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "text": "The current sets to the left, and the ice comes with it. Keep her nose to the right!",
+          "speaker": "Colonel Glover"
+        },
+        "1": {
+          "text": "Peace? Then why am I in this boat?",
+          "speaker": "Soldier"
+        },
+        "2": {
+          "text": "The big floes lie deeper than they look. Go round them."
+        },
+        "3": {
+          "text": "Fires on the Jersey side. The first column is already forming."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "The General is still sitting on an empty beehive, wrapped in his cloak, waiting for his guns. He holds the paper to the fire to read it, and then a little closer."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "The columns are already on the road. You run past two miles of silent men before you reach a tall one on a horse, and he has to stop them all to read."
+        }
+      },
+      "place": {
+        "title": "Across the Delaware",
+        "subtitle": "Christmas night 1776"
+      }
+    },
+    "jersey-treaty": {
+      "title": "The New Jersey Bank · Before Daylight",
+      "prompt": "The army has the only advantage it will ever have, and you have brought it peace. Washington folds the treaty. \"Does anybody else know that you have found me?\" What do you answer?",
+      "options": {
+        "keep-treaty": {
+          "label": "\"Everybody, by Morning\"",
+          "description": "Halt the columns. Nobody will die tonight for a cause that was settled in London ten weeks ago."
+        },
+        "lose-treaty": {
+          "label": "\"Nobody. The Ice Was Bad\"",
+          "description": "The paper goes into the fire and the army goes to Trenton. After this there can be no dominion, only a country or a gallows."
+        }
+      }
+    },
+    "versailles-map": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "At Versailles the foreign minister, Vergennes, has a map of America on his table and one question: can these people last?"
+        }
+      }
+    },
+    "versailles-trust": {
+      "narration": {
+        "0": {
+          "speaker": "Vergennes",
+          "text": "An army that crosses such a river on such a night, and then goes back for its prisoners’ boots. I would not like to have it against me."
+        }
+      }
+    },
+    "versailles-doubt": {
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "He asks about Christmas night, when the army went to the river and came home again. Franklin talks for a long time about Saratoga. Vergennes writes a higher price in the margin."
+        }
+      }
     }
   },
   "characters": {
@@ -936,7 +1210,11 @@
       "constitution": "Accounts · Congress needs reliable revenue.",
       "confederation": "Elias · Small states fear being outvoted.",
       "play-both": "James · Two masters, and only one of them hears the truth.",
-      "slip-away": "James · A man who is gone cannot be hanged."
+      "slip-away": "James · A man who is gone cannot be hanged.",
+      "bayonet": "Elias · A rider wants a sheet printed by noon. He would not say what for. He was smiling.",
+      "recross": "Elias · My cousin is back from the river. He has all his toes and will not talk.",
+      "keep-treaty": "Elias · I have set the type for the treaty. The King’s arms go at the top again.",
+      "lose-treaty": "Elias · They say a courier was lost in the river. I know that man. He swims like a duck."
     },
     "news": {
       "dominion": "Elias sets the king’s name above the local laws.",
@@ -949,7 +1227,11 @@
       "constitution": "The new text sells out. Elias starts a second printing.",
       "confederation": "Each state sends a different version. The print queue grows.",
       "play-both": "A report from Virginia reached the print shop. It named no source, and Elias printed none.",
-      "slip-away": "One report came from Virginia, and then nothing. Elias kept a column empty for the next."
+      "slip-away": "One report came from Virginia, and then nothing. Elias kept a column empty for the next.",
+      "bayonet": "A handbill goes up on every corner: Trenton is taken. People read it twice.",
+      "recross": "The presses stand still. There is nothing to print but the price of firewood.",
+      "keep-treaty": "Hessians and farmers drink out of the same bucket at Trenton. The peace is one day old.",
+      "lose-treaty": "Two papers hang side by side on the State House door. One says peace. The other says Trenton is taken."
     }
   },
   "memories": {
@@ -967,6 +1249,30 @@
     },
     "4": {
       "text": "A laundress at Yorktown once tried to read a washing list. There was not one shirt on it, and she burned it before anybody could ask."
+    },
+    "5": {
+      "text": "A flask with a dent in it hangs in the fishermen’s hall in Marblehead. The label says only: \"Christmas 1776, from somebody.\""
+    },
+    "6": {
+      "text": "Knox remembered the quickest boat of that night in a letter to his wife. He did not mention who had steered it, only that he had shouted himself hoarse."
+    },
+    "7": {
+      "text": "The river is quiet at Christmas now, and people cross it for pleasure in borrowed uniforms. In some years the ice still turns the boats back."
+    },
+    "8": {
+      "text": "The treaty in the archive has a brown edge, as if somebody had held it very near a fire."
+    },
+    "9": {
+      "text": "Of all the men who were halted on the Trenton road that night, not one ever complained about the wait."
+    },
+    "10": {
+      "text": "Every winter men in old coats still row over the Delaware. Schoolchildren on the bank count the boats aloud."
+    },
+    "11": {
+      "text": "No painter ever chose the night on which the army went to the river and came back. The boats were sold for firewood in the spring."
+    },
+    "12": {
+      "text": "In London they waited two years for an answer to the treaty. The lost courier kept an inn in New Jersey and was known as a good swimmer."
     }
   }
 }
