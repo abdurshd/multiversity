@@ -56,12 +56,12 @@ export function readRun(chapter:string):SavedRun|null {
     return v as unknown as SavedRun;
 }
 
-// Estimates for a single route, including exploration and a short battle.
+// One road through each episode, from the length of its lines, walks, rides and battles.
 const minutes:Record<string,string> = {
-    'timur-legacy':'12–20','russian-empire':'8–15','lenin-revolution':'8–14','ussr-collapse':'6–12',
-    'us-independence':'8–16','french-revolution':'10–20','lincoln-era':'10–20','world-war-1':'12–22',
-    'world-war-2':'15–25','cold-war':'10–18','korea-destiny':'10–18','hitler-rise':'12–22',
-    'ai-revolution':'12–20','future-earth':'16–28','covid-pandemic':'12–18',
+    'timur-legacy':'14–20','russian-empire':'10–15','lenin-revolution':'8–14','ussr-collapse':'8–14',
+    'us-independence':'15–25','french-revolution':'12–22','lincoln-era':'14–24','world-war-1':'14–28',
+    'world-war-2':'12–30','cold-war':'15–35','korea-destiny':'15–35','hitler-rise':'15–35',
+    'ai-revolution':'15–22','future-earth':'13–22','covid-pandemic':'14–20',
 };
 export function playInfo(id:string) {
     const run=readRun(id);
