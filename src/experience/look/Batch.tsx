@@ -3,10 +3,13 @@
 import { useEffect, useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import {
-    BufferAttribute, BufferGeometry, Color, Group, Matrix3, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Vector3, type InterleavedBufferAttribute, type Object3D, type Texture,
+    Box3, BufferAttribute, BufferGeometry, Color, Group, Matrix3, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Vector3, type InstancedMesh, type InterleavedBufferAttribute, type Object3D, type Texture,
 } from 'three';
 import { cut } from '../director/cut';
+import { Groves, isWood, standing } from './grove';
 
+/** Corners one piece may have before it is worth asking whether the eye or the sun sees it at all. */
+const PIECE = 48000;
 const LARGEST = 14000, FULL = 260000, KNOWN = new Set(['position', 'normal', 'uv', 'color']);
 type Plain = MeshStandardMaterial | MeshBasicMaterial;
 
@@ -46,12 +49,25 @@ function handled(o: Object3D | null) {
     return false;
 }
 
-function standing(o: Object3D, scene: Object3D) {
-    for (let up: Object3D | null = o; up; up = up.parent) {
-        if (!up.visible) return false;
-        if (up === scene) return true;
-    }
-    return false;
+const cornersOf = ({ shape }: Part) => shape.index?.count ?? shape.attributes.position.count;
+const middles = new Box3(), across = new Vector3();
+
+/** Parts that stand near each other stay together, so that what lies behind the eye can be left out. */
+function pieces(parts: { part: Part; middle: Vector3 }[]): Part[][] {
+    const whole = parts.reduce((sum, { part }) => sum + cornersOf(part), 0);
+    if (whole <= PIECE || parts.length < 4) return [parts.map(({ part }) => part)];
+    middles.setFromPoints(parts.map(({ middle }) => middle)).getSize(across);
+    const along = across.x > across.z ? 'x' : 'z';
+    if (across[along] < 1) return [parts.map(({ part }) => part)];
+    parts.sort((a, b) => a.middle[along] - b.middle[along]);
+    let half = 0, i = 0;
+    while (i < parts.length - 1 && half < whole / 2) half += cornersOf(parts[i++].part);
+    return [...pieces(parts.slice(0, i)), ...pieces(parts.slice(i))];
+}
+
+function middleOf({ shape, place }: Part) {
+    if (!shape.boundingSphere) shape.computeBoundingSphere();
+    return shape.boundingSphere!.center.clone().applyMatrix4(place);
 }
 
 const p = new Vector3(), n = new Vector3(), turn = new Matrix3(), size = new Vector3(), tint = new Color();
@@ -109,7 +125,7 @@ function join(parts: Part[], keep: boolean) {
 export function Batch() {
     const scene = useThree(s => s.scene);
     const home = useMemo(() => { const g = new Group(); g.matrixAutoUpdate = false; g.name = 'still'; return g; }, []);
-    const state = useMemo(() => ({ sheaves: [] as Sheaf[], seen: new WeakMap<Mesh, Matrix4>(), lively: new WeakMap<Mesh, number>(), wait: .05 }), []);
+    const state = useMemo(() => ({ sheaves: [] as Sheaf[], seen: new WeakMap<Mesh, Matrix4>(), lively: new WeakMap<Mesh, number>(), wait: .05, groves: new Groves(home) }), [home]);
 
     useEffect(() => { if (import.meta.env.DEV) Object.assign(window, { stage: { scene, state } }); }, [scene, state]);
     useEffect(() => () => {
@@ -118,6 +134,7 @@ export function Batch() {
             home.remove(mesh); mesh.geometry.dispose(); (mesh.material as Plain).dispose();
         }
         state.sheaves = [];
+        state.groves.clear();
     }, [state, home]);
 
     // runs last of all that moves things, first of all that draws
@@ -140,25 +157,31 @@ export function Batch() {
         }
         if (state.sheaves.some(sheaf => !sheaf.parts.length)) state.sheaves = state.sheaves.filter(sheaf => {
             if (sheaf.parts.length) return true;
-            home.remove(sheaf.mesh);
-            sheaf.mesh.geometry.dispose();
-            (sheaf.mesh.material as Plain).dispose();
+            const { mesh } = sheaf;
+            home.remove(mesh);
+            mesh.geometry.dispose();
+            if (!state.sheaves.some(other => other.parts.length && other.mesh.material === mesh.material)) (mesh.material as Plain).dispose();
             return false;
         });
+
+        state.groves.check(scene);
 
         state.wait -= Math.min(delta, .1);
         if (state.wait > 0 || !cut.shown) return;
         state.wait = cut.closed || !cut.warm ? .1 : .7;
-        const heaps = new Map<string, Part[]>();
+        const heaps = new Map<string, Part[]>(), woods: InstancedMesh[] = [];
         scene.traverseVisible(o => {
-            if (!plain(o) || (state.lively.get(o) ?? 0) > 2 || handled(o)) return;
+            const wood = isWood(o);
+            if (!wood && !plain(o) || (state.lively.get(o) ?? 0) > 2 || handled(o)) return;
             const before = state.seen.get(o);
             if (!before || !before.equals(o.matrixWorld)) { state.seen.set(o, (before ?? new Matrix4()).copy(o.matrixWorld)); return; }
+            if (wood) { woods.push(o); return; }
             const material = o.material, key = `${mark(material)}|${o.castShadow}|${o.receiveShadow}`;
             const heap = heaps.get(key);
             const part: Part = { mesh: o, material, shape: o.geometry, layers: o.layers.mask, place: o.matrixWorld.clone(), from: 0, count: 0, glow: glowOf(material), opacity: material.opacity, colour: material.color.getHex() };
             if (heap) heap.push(part); else heaps.set(key, [part]);
         });
+        state.groves.gather(woods);
         for (const heap of heaps.values()) {
             if (heap.length < 3) continue;
             // one heap at a time, no larger than a card likes to swallow
@@ -170,18 +193,21 @@ export function Batch() {
                 parts.push(part);
             }
             if (parts.length < 3) continue;
-            const material = parts[0].material.clone();
+            const [{ material: first, mesh: { castShadow, receiveShadow } }] = parts, material = first.clone();
             material.color.set('#ffffff');
             material.vertexColors = true;
-            material.userData = { ...parts[0].material.userData, joined: true };
-            const mesh = new Mesh(join(parts, false), material);
-            mesh.castShadow = parts[0].mesh.castShadow;
-            mesh.receiveShadow = parts[0].mesh.receiveShadow;
-            mesh.matrixAutoUpdate = false;
-            mesh.userData.twin = true;
-            for (const part of parts) part.mesh.layers.mask = 0;
-            home.add(mesh);
-            state.sheaves.push({ mesh, parts });
+            material.userData = { ...first.userData, joined: true };
+            for (const piece of pieces(parts.map(part => ({ part, middle: middleOf(part) })))) {
+                if (piece.length < 2) continue;
+                const mesh = new Mesh(join(piece, false), material);
+                mesh.castShadow = castShadow;
+                mesh.receiveShadow = receiveShadow;
+                mesh.matrixAutoUpdate = false;
+                mesh.userData.twin = true;
+                for (const part of piece) part.mesh.layers.mask = 0;
+                home.add(mesh);
+                state.sheaves.push({ mesh, parts: piece });
+            }
         }
     }, .5);
     return <primitive object={home} />;

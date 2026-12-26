@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { HalfFloatType, LinearMipmapLinearFilter, NoToneMapping, PerspectiveCamera, WebGLRenderTarget, type Object3D } from 'three';
 import { mirror, underside } from './reflection';
+import { waters } from './sight';
 
 /** Too small to be made out in moving water, and drawn a piece at a time: single figures, sparks, their soft shadows. */
 const slight = (o: Object3D) => 'isSkinnedMesh' in o || 'isPoints' in o || 'isSprite' in o;
@@ -16,6 +17,7 @@ export function Mirror({ y }: { y: number }) {
         mirror.map.value = target.texture;
         return () => { mirror.map.value = null; mirror.mode.value = 0; target.dispose(); };
     }, [target]);
+    useEffect(() => { waters.add(y); return () => { waters.delete(y); }; }, [y]);
     const left = useRef<{ all: Object3D[]; until: number }>({ all: [], until: 0 });
     useFrame(({ gl, scene, camera, clock }) => {
         if (!(camera instanceof PerspectiveCamera) || camera.position.y < y + .05) { mirror.mode.value = 0; return; }

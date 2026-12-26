@@ -4,6 +4,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import {
     AdditiveBlending, BufferAttribute, Color, DoubleSide, DynamicDrawUsage, InstancedMesh, MeshStandardMaterial, NormalBlending, Object3D, PlaneGeometry, Points, ShaderMaterial, BufferGeometry, type Mesh, type MeshBasicMaterial, type Vector3,
 } from 'three';
+import { picture } from '../look/pace';
 import { softSprite } from '../world/textures';
 import { useRun, type Run } from './run';
 
@@ -48,7 +49,7 @@ export function Drift({ count, colour, size, wind, box = [44, 18, 60], dense = .
         blown.current = blown.current.map((v, i) => v + wind[i] * step);
         uniforms.blown.value = blown.current;
         uniforms.centre.value = [camera.position.x / metre, camera.position.y / metre, camera.position.z / metre];
-        uniforms.size.value = size * metre * view.height;
+        uniforms.size.value = size * metre * view.height * picture.share;
     });
     return <primitive object={points} />;
 }
@@ -100,7 +101,7 @@ export function Puffs({ colour, dark = '#5b5248', additive = false }: { colour: 
             look.setXYZ(i, p.size + p.grow * p.age, p.dense * Math.min(1, t * 9) * (1 - t) ** 1.4, p.light);
         });
         at.needsUpdate = look.needsUpdate = true;
-        (points.material as ShaderMaterial).uniforms.tall.value = view.height * run.course.metre * 1.1;
+        (points.material as ShaderMaterial).uniforms.tall.value = view.height * picture.share * run.course.metre * 1.1;
     });
     return <primitive object={points} />;
 }
@@ -169,7 +170,7 @@ export function Smoke({ from, colour, dark, tall = 9, size = 1.6, lean = [.5, .2
     useFrame(() => {
         const { uniforms } = points.material as ShaderMaterial;
         uniforms.clock.value = run.still ? 3 : run.clock;
-        uniforms.high.value = view.height * run.course.metre * 1.1;
+        uniforms.high.value = view.height * picture.share * run.course.metre * 1.1;
     });
     return <primitive object={points} />;
 }

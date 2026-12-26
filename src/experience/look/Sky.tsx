@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import {
-    BackSide, BoxGeometry, Color, CubeCamera, HalfFloatType, LinearMipmapLinearFilter, MathUtils, Mesh, PMREMGenerator, Scene, ShaderMaterial, Vector3, Vector4, WebGLCubeRenderTarget, NoToneMapping,
+    BackSide, BoxGeometry, Color, CubeCamera, HalfFloatType, MathUtils, Mesh, PMREMGenerator, Scene, ShaderMaterial, Vector3, Vector4, WebGLCubeRenderTarget, NoToneMapping,
 } from 'three';
 import { setAir } from './air';
 
@@ -166,7 +166,7 @@ export function Sky({ look, light = 1, fine = true }: { look: SkyLook; light?: n
     useLayoutEffect(() => {
         const [size, stretch, tall, crisp, wind] = CLOUDS[clouds], dusk = duskOf([x, y, z]), far = counterHorizon(horizon, top, dusk);
         setAir([x, y, z], sun, (1 - cover * .55) * (night ? .35 : 1), far, counterShare(dusk, night));
-        const target = new WebGLCubeRenderTarget(fine ? 1024 : 512, { type: HalfFloatType, generateMipmaps: true, minFilter: LinearMipmapLinearFilter });
+        const target = new WebGLCubeRenderTarget(fine ? 1024 : 512, { type: HalfFloatType });
         const material = new ShaderMaterial({
             side: BackSide, depthWrite: false, depthTest: false, toneMapped: false, fog: false,
             defines: { STEPS: fine ? 18 : 9, OCTAVES: fine ? 5 : 4 },
@@ -187,9 +187,13 @@ export function Sky({ look, light = 1, fine = true }: { look: SkyLook; light?: n
         gl.toneMapping = NoToneMapping;
         gl.autoClear = true;
         new CubeCamera(.1, 20, target).update(gl, stage);
+        // what surfaces mirror is blurred by their own roughness: beyond this size only one smoother than glass would show more
+        const small = new WebGLCubeRenderTarget(256, { type: HalfFloatType });
+        new CubeCamera(.1, 20, small).update(gl, stage);
         const maker = new PMREMGenerator(gl);
-        const glow = maker.fromCubemap(target.texture);
+        const glow = maker.fromCubemap(small.texture);
         maker.dispose();
+        small.dispose();
         gl.toneMapping = before;
         gl.autoClear = auto;
         dome.geometry.dispose();

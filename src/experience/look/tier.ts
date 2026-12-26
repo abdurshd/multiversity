@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { guessGear, lastPace, picture, setGear } from './pace';
 
 /** How much the player's machine is asked to draw. `ultra` is for computers with a real graphics card. */
 export type Tier = 'low' | 'high' | 'ultra';
@@ -6,6 +7,7 @@ export type Tier = 'low' | 'high' | 'ultra';
 export const useTier = create<{ tier: Tier }>(() => ({ tier: 'high' }));
 
 const STRONG = /apple (m\d|gpu)|geforce|nvidia|rtx|gtx|quadro|radeon (rx|pro)|\barc\b/i;
+const RANK: Tier[] = ['low', 'high', 'ultra'];
 const NONE = /swiftshader|llvmpipe|software|basic render/i;
 
 /** Names the graphics card without keeping a context open. */
@@ -24,8 +26,11 @@ function cardName(): string {
 
 export function pickTier(): Tier {
     if (typeof window === 'undefined') return 'high';
-    if (window.innerWidth < 768 || (navigator.hardwareConcurrency ?? 8) <= 4) return 'low';
-    const card = cardName();
-    if (NONE.test(card)) return 'low';
-    return window.innerWidth >= 1000 && !window.matchMedia('(pointer: coarse)').matches && STRONG.test(card) ? 'ultra' : 'high';
+    const card = cardName(), kept = lastPace();
+    const tier = window.innerWidth < 768 || NONE.test(card) ? 'low'
+        : window.innerWidth >= 1000 && !window.matchMedia('(pointer: coarse)').matches && STRONG.test(card) && (navigator.hardwareConcurrency ?? 8) > 4 ? 'ultra' : 'high';
+    // a machine that could not keep up with its tier begins where it ended the last time
+    const start = kept && RANK.indexOf(kept.tier) < RANK.indexOf(tier) ? kept.tier : tier;
+    setGear(start, kept?.tier === start ? kept.gear : start === 'high' && !picture.fixed ? guessGear(card) : 0);
+    return start;
 }

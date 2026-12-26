@@ -8,6 +8,7 @@ import type { ClipName } from '../people/clips';
 import { Model } from '../world/Model';
 import { buildSatchel } from './steppeKit';
 import { useRun } from './run';
+import { refold } from '../look/refold';
 
 const PAIR: Member[] = [{ kind: 'horse', position: [0, 0, 0], clip: 'run', size: 1.06 }, { kind: 'timurid-archer', position: [0, SADDLE.horse * 1.06, -.06], clip: 'ride', tint: '#3f6f8c' }];
 const GAITS: ClipName[] = ['idle', 'walk', 'run'];
@@ -32,7 +33,7 @@ function Cloak() {
             p.setXYZ(i, u * wide + Math.sin(t * .7 + v * 3) * wave * .5, .02 - fall + Math.sin(t - v * 5 + u * 2.4) * wave - u * u * .12 * (1 - v), -.05 - out - (.25 - u * u) * .22 * (1 - blow * .6) + Math.sin(t * 1.3 - v * 6 + u * 4) * wave * .35);
         });
         p.needsUpdate = true;
-        shape.computeVertexNormals();
+        refold(shape);
     });
     return <mesh geometry={shape} material={paint} castShadow receiveShadow />;
 }

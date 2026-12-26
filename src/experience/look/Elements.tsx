@@ -12,6 +12,7 @@ import { mulberry32 } from '../world/parts';
 import { breeze, gustAt, setBreeze, wind } from './gust';
 import { lookDown, REACH, type Lamp } from './overhead';
 import { LAMPS, NOWHERE, ROOF, roofOver, ROOFS, roofs, skyClock, wet } from './soak';
+import { picture } from './pace';
 import { useTier } from './tier';
 import { useToldWeather, weatherOf, type Weather } from './weather';
 
@@ -255,7 +256,7 @@ export function Elements({ place, indoors = false }: { place: EnvironmentId; ind
         u.kind.value = KIND[fall];
         shared.time.value = still ? 40 : wind.value;
         shared.metre.value = metre;
-        shared.pixel.value = 2 * Math.tan((lens.fov ?? 50) * Math.PI / 360) / size.height;
+        shared.pixel.value = 2 * Math.tan((lens.fov ?? 50) * Math.PI / 360) / (size.height * picture.share);
         shared.mid.value.copy(lens.position).addScaledVector(ahead.setY(ahead.y * .4), metre * 3.4);
         const fog = scene.fog as FogExp2 | null;
         if (fog) shared.skyTone.value.copy(fog.color);

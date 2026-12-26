@@ -10,6 +10,7 @@ import { gather } from '../gather';
 import { mulberry32 } from '../parts';
 import { groundNoise, softSprite } from '../textures';
 import { buildDrifts, buildKremlin, MAST, STARS, starShape } from './kremlin';
+import { refold } from '../../look/refold';
 
 const WINTER = ['winter-man', 'winter-woman', 'winter-man-2', 'winter-woman', 'coat-man', 'winter-man', 'headscarf-woman'];
 const COATS = ['#3d4654', '#5b4538', '#4a5548', '#6b5a48', '#3a3a40', '#6a3f3d', '#565b66'];
@@ -47,7 +48,7 @@ function StateFlag({ falling }: { falling: boolean }) {
     useEffect(() => () => { union.dispose(); russia.dispose(); }, [union, russia]);
     useFrame(({ clock }) => {
         const t = clock.elapsedTime; if (falling) start.current ??= t + 1;
-        for (const g of [union, russia]) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setZ(i, calm ? 0 : Math.sin(x * 1.25 - t * 3) * .42 * x / 7 + Math.sin(p.getY(i) + t) * .1); } p.needsUpdate = true; g.computeVertexNormals(); }
+        for (const g of [union, russia]) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setZ(i, calm ? 0 : Math.sin(x * 1.25 - t * 3) * .42 * x / 7 + Math.sin(p.getY(i) + t) * .1); } p.needsUpdate = true; refold(g); }
         const k = falling && start.current !== null ? calm ? 1 : Math.min(1, Math.max(0, t - start.current) / 7) : 0;
         if (red.current) { red.current.position.y = 10.4 - Math.min(1, k / .55) * 9.4; red.current.visible = k < .56; }
         if (next.current) { next.current.position.y = 1 + Math.max(0, (k - .6) / .4) * 9.4; next.current.visible = k > .6; }

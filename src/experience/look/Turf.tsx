@@ -3,13 +3,14 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import {
-    BufferGeometry, Color, DoubleSide, Float32BufferAttribute, HalfFloatType, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, MeshStandardMaterial, NearestFilter,
+    Box3, Color, DoubleSide, DynamicDrawUsage, Float32BufferAttribute, Frustum, HalfFloatType, InstancedBufferAttribute, InstancedBufferGeometry, MathUtils, Matrix4, Mesh, MeshStandardMaterial, NearestFilter,
     NoBlending, OrthographicCamera, SRGBColorSpace, ShaderMaterial, Vector3, Vector4, WebGLRenderTarget, type Material, type Object3D, type PerspectiveCamera, type Scene, type WebGLRenderer,
 } from 'three';
 import { useExperience } from '../store';
 import type { EnvironmentId } from '../types';
 import { mulberry32 } from '../world/parts';
 import { breeze, GUST, wind } from './gust';
+import { picture } from './pace';
 import { useTier } from './tier';
 import { TREAD, tread } from './tread';
 
@@ -135,11 +136,19 @@ function survey(gl: WebGLRenderer, scene: Scene, camera: OrthographicCamera, tar
 }
 
 // ─── Blades ─────────────────────────────────────────────────────────────────
-function tuft(blades: number) {
+/** `plain`: each blade is one straight triangle, for tufts so far off that nobody sees them bend. Its foot is wider, so that it covers as much ground as a bent one. */
+function tuft(blades: number, plain = false) {
     const at: number[] = [], normal: number[] = [], tone: number[] = [], index: number[] = [];
     for (let i = 0; i < blades; i++) {
         const a = i * 2.4, r = .06 + (i % 5) * .13, x = Math.cos(a) * r, z = Math.sin(a) * r, h = .5 + (i * 37 % 10) / 17, bend = .16 + (i % 4) * .08;
         const dx = Math.cos(a + 1.2) * .026, dz = Math.sin(a + 1.2) * .026, b = at.length / 3, u = Math.cos(a) * bend, v = Math.sin(a) * bend;
+        if (plain) {
+            at.push(x - dx * 1.3, 0, z - dz * 1.3, x + dx * 1.3, 0, z + dz * 1.3, x + u, h, z + v);
+            for (let k = 0; k < 3; k++) normal.push(Math.cos(a) * .3, .95, Math.sin(a) * .3);
+            for (const k of [.55, .55, 1.45]) tone.push(k, k, k);
+            index.push(b, b + 1, b + 2);
+            continue;
+        }
         at.push(x - dx, 0, z - dz, x + dx, 0, z + dz, x - dx * .7 + u * .4, h * .6, z - dz * .7 + v * .4, x + dx * .7 + u * .4, h * .6, z + dz * .7 + v * .4, x + u, h, z + v);
         for (let k = 0; k < 5; k++) normal.push(Math.cos(a) * .3, .95, Math.sin(a) * .3);
         for (const k of [.55, .55, 1, 1, 1.45]) tone.push(k, k, k);
@@ -158,23 +167,94 @@ function flower() {
     return { at, normal, tone, index };
 }
 
-function field({ at, normal, tone, index }: ReturnType<typeof tuft>, count: number, seed: number, colours?: string[]) {
-    const plain = new BufferGeometry(), g = new InstancedBufferGeometry(), random = mulberry32(seed);
-    plain.setAttribute('position', new Float32BufferAttribute(at, 3));
-    plain.setAttribute('normal', new Float32BufferAttribute(normal, 3));
-    plain.setAttribute('color', new Float32BufferAttribute(tone, 3));
-    plain.setIndex(index);
-    g.index = plain.index;
-    for (const name of ['position', 'normal', 'color']) g.setAttribute(name, plain.getAttribute(name));
-    const seeds = new Float32Array(count * 4), petals = new Float32Array(count * 3), c = new Color();
+/** The field is sown in beds, so that only those before the lens are drawn. */
+const BEDS = 16;
+
+interface Sown { count: number; seeds: Float32Array; petals: Float32Array | null; /** Where each bed begins. */ from: Uint32Array }
+
+function sow(count: number, seed: number, colours?: string[]): Sown {
+    const random = mulberry32(seed), c = new Color(), beds: number[][][] = Array.from({ length: BEDS * BEDS }, () => []);
     for (let i = 0; i < count; i++) {
-        for (let k = 0; k < 4; k++) seeds[i * 4 + k] = random();
-        if (colours) c.set(colours[Math.floor(random() * colours.length)]).toArray(petals, i * 3);
+        const one = [random(), random(), random(), random()];
+        if (colours) one.push(...c.set(colours[Math.floor(random() * colours.length)]).toArray());
+        beds[Math.floor(one[1] * BEDS) * BEDS + Math.floor(one[0] * BEDS)].push(one);
     }
-    g.setAttribute('seed', new InstancedBufferAttribute(seeds, 4));
-    if (colours) g.setAttribute('petal', new InstancedBufferAttribute(petals, 3));
-    g.instanceCount = count;
-    return g;
+    const seeds = new Float32Array(count * 4), petals = colours ? new Float32Array(count * 3) : null, from = new Uint32Array(beds.length + 1);
+    for (const [bed, all] of beds.entries()) {
+        from[bed + 1] = from[bed] + all.length;
+        for (const [i, one] of all.entries()) {
+            seeds.set(one.slice(0, 4), (from[bed] + i) * 4);
+            petals?.set(one.slice(4), (from[bed] + i) * 3);
+        }
+    }
+    return { count, seeds, petals, from };
+}
+
+/** One kind of blade and the beds in which it is drawn now. */
+class Stand {
+    readonly geometry = new InstancedBufferGeometry();
+    private readonly copies: { from: Float32Array; to: InstancedBufferAttribute }[];
+    private shown = '';
+
+    constructor({ at, normal, tone, index }: ReturnType<typeof tuft>, private readonly sown: Sown) {
+        const { geometry: g } = this;
+        g.setAttribute('position', new Float32BufferAttribute(at, 3));
+        g.setAttribute('normal', new Float32BufferAttribute(normal, 3));
+        g.setAttribute('color', new Float32BufferAttribute(tone, 3));
+        g.setIndex(index);
+        const copy = (name: string, from: Float32Array, size: number) => {
+            const to = new InstancedBufferAttribute(new Float32Array(from.length), size).setUsage(DynamicDrawUsage);
+            g.setAttribute(name, to);
+            return { from, to };
+        };
+        this.copies = [copy('seed', sown.seeds, 4)];
+        if (sown.petals) this.copies.push(copy('petal', sown.petals, 3));
+        g.instanceCount = 0;
+    }
+
+    show(beds: number[]) {
+        const key = beds.join();
+        if (key === this.shown) return;
+        this.shown = key;
+        const { from } = this.sown;
+        let count = 0;
+        for (const bed of beds) {
+            for (const { from: seeds, to } of this.copies) (to.array as Float32Array).set(seeds.subarray(from[bed] * to.itemSize, from[bed + 1] * to.itemSize), count * to.itemSize);
+            count += from[bed + 1] - from[bed];
+        }
+        for (const { to } of this.copies) {
+            to.clearUpdateRanges();
+            to.addUpdateRange(0, count * to.itemSize);
+            to.needsUpdate = true;
+        }
+        this.geometry.instanceCount = count;
+    }
+}
+
+const lens = new Frustum(), both = new Matrix4(), bed = new Box3();
+
+/** The beds before the lens, those close by first and the rest after. `mid` and `wide` say where the field lies. */
+function bedsInView(camera: PerspectiveCamera, mid: Vector3, wide: number, close: number) {
+    lens.setFromProjectionMatrix(both.multiplyMatrices(camera.projectionMatrix, both.copy(camera.matrixWorld).invert()));
+    const near: number[] = [], far: number[] = [], size = wide / BEDS, reach = wide * .675;
+    // a bed on the rim of the field lies half on this side of it and half on the other
+    const along = (i: number, at: number) => {
+        const c = MathUtils.euclideanModulo((i + .5) * size - at + wide / 2, wide) - wide / 2 + at;
+        return c - at < (size - wide) / 2 ? [c, c + wide] : c - at > (wide - size) / 2 ? [c, c - wide] : [c];
+    };
+    const xs = Array.from({ length: BEDS }, (_, i) => along(i, mid.x)), zs = Array.from({ length: BEDS }, (_, i) => along(i, mid.z));
+    for (let j = 0; j < BEDS; j++) for (let i = 0; i < BEDS; i++) {
+        let closest = Infinity;
+        for (const x of xs[i]) for (const z of zs[j]) {
+            // blades lean out of their bed, and the ground may be a hill
+            bed.min.set(x - size / 2 - 1, -8, z - size / 2 - 1);
+            bed.max.set(x + size / 2 + 1, CEILING, z + size / 2 + 1);
+            const away = Math.hypot(Math.max(0, Math.abs(x - camera.position.x) - size / 2), Math.max(0, Math.abs(z - camera.position.z) - size / 2));
+            if (away < Math.min(reach, closest) && lens.intersectsBox(bed)) closest = away;
+        }
+        if (closest < Infinity) (closest < close ? near : far).push(j * BEDS + i);
+    }
+    return [near, far];
 }
 
 const GROW_HEAD = /* glsl */ `#include <common>
@@ -214,7 +294,8 @@ const GROW = /* glsl */ `
         #else
             float straw = step(1. - turfGrowth.z * (.55 - patchy * .4), fract(seed.z * 91. + seed.x * 13.));
             vec3 green = soil.rgb * vec3(.92, 1.16, .72), dry = max(max(soil.r, soil.g), soil.b) * vec3(1.35, 1.12, .66);
-            vColor *= mix(green, dry, max(straw, under * .55)) * (.86 + fract(seed.w * 17.) * .4) * (1. - under * .3);
+            // blades stand in each other's way of the light, and are too thin for the contact shadows to find
+            vColor *= mix(green, dry, max(straw, under * .55)) * (.6 + fract(seed.w * 17.) * .28) * (1. - under * .3);
         #endif
     }`;
 
@@ -245,14 +326,17 @@ function Grown({ growth }: { growth: Growth }) {
             blades.customProgramCacheKey = () => petals ? 'turf-petals' : 'turf';
             return blades;
         };
-        const meshes = [new Mesh(field(tuft(ultra ? 15 : 13), count, 5), material(false))];
-        if (growth.flowers) meshes.push(new Mesh(field(flower(), Math.round(count / growth.flowers.one), 6, growth.flowers.colours), material(true)));
+        const grass = sow(count, 5), blades = ultra ? 15 : 13, green = material(false);
+        const near = new Stand(tuft(blades), grass), far = new Stand(tuft(blades, true), grass);
+        const heads = growth.flowers ? new Stand(flower(), sow(Math.round(count / growth.flowers.one), 6, growth.flowers.colours)) : null;
+        const meshes = [near, far].map(stand => new Mesh(stand.geometry, green));
+        if (heads) meshes.push(new Mesh(heads.geometry, material(true)));
         for (const mesh of meshes) { mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.userData.airy = true; }
         const camera = new OrthographicCamera(-REACH / 2, REACH / 2, REACH / 2, -REACH / 2, .1, CEILING + 60);
         camera.up.set(0, 0, -1);
         camera.position.set(0, CEILING, 0);
         camera.lookAt(0, 0, 0);
-        return { target, uniforms, meshes, camera, paint: { cover: flat(false), plain: flat(false), tinted: flat(true) } };
+        return { target, uniforms, near, far, heads, meshes, camera, paint: { cover: flat(false), plain: flat(false), tinted: flat(true) } };
     }, [growth, ultra]);
     useEffect(() => () => {
         kit.target.dispose();
@@ -263,7 +347,7 @@ function Grown({ growth }: { growth: Growth }) {
     // sets arrive piece by piece, so the ground is looked at again a few times after every change of scene
     const age = useRef(0), looks = useRef<number[]>([]);
     useEffect(() => { age.current = 0; looks.current = [.1, .8, 2.5, 5.6]; }, [beat, kit]);
-    useFrame(({ gl, scene, camera }, dt) => {
+    useFrame(({ gl, scene, camera, size }, dt) => {
         age.current += Math.min(dt, .25);
         if (looks.current.length && age.current >= looks.current[0]) {
             looks.current.shift();
@@ -272,6 +356,12 @@ function Grown({ growth }: { growth: Growth }) {
         // most of the field lies ahead of the player
         const { turfMid, turfWide } = kit.uniforms, ahead = (camera as PerspectiveCamera).getWorldDirection(new Vector3()).setY(0).normalize();
         turfMid.value.copy(camera.position).addScaledVector(ahead, turfWide.value * .36);
+        camera.updateMatrixWorld();
+        // where a blade is thinner than a pixel and a half, its bend is not seen
+        const [near, far] = bedsInView(camera as PerspectiveCamera, turfMid.value, turfWide.value, .015 * growth.tall / .8 * camera.projectionMatrix.elements[5] * size.height * picture.share + 2);
+        kit.near.show(near);
+        kit.far.show(far);
+        kit.heads?.show([...near, ...far]);
     });
     return <>{kit.meshes.map(mesh => <primitive key={mesh.uuid} object={mesh} />)}</>;
 }

@@ -2,6 +2,7 @@
 import { useEffect, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { BufferGeometry, Float32BufferAttribute, ShaderMaterial, UniformsLib, UniformsUtils } from 'three';
+import { dotShare } from '../../look/pace';
 import { mulberry32 } from '../parts';
 
 const SHELLS = 7, GRAINS = 170, ROUND = 5.2;
@@ -9,6 +10,7 @@ const SHELLS = 7, GRAINS = 170, ROUND = 5.2;
 const VERTEX = /* glsl */`
     uniform float clock;
     uniform float far;
+    uniform vec2 dotShare;
     attribute vec4 throwAt;
     attribute vec2 shell;
     varying float vFade;
@@ -30,7 +32,7 @@ const VERTEX = /* glsl */`
         vec4 mvPosition = modelViewMatrix * vec4(p, 1.);
         gl_Position = projectionMatrix * mvPosition;
         float size = mix(throwAt.w, 1.3 + throwAt.w * 3. + t * 1.5, dust);
-        gl_PointSize = clamp(size * 760. / max(3., -mvPosition.z), 1., 260.);
+        gl_PointSize = clamp(size * 760. / max(3., -mvPosition.z), 1., 260.) * dotShare.x;
         vFade = p.y < -.4 ? 0. : mix(1., .15 * smoothstep(0., .12, t) * (1. - smoothstep(1.2, 4.4, t)), dust);
         float flash = (1. - smoothstep(.0, .16, t)) * dust;
         vTone = mix(mix(vec3(.075, .055, .04), vec3(.15, .13, .11), dust), vec3(3.2, 1.7, .6), flash);
@@ -67,7 +69,7 @@ export function Barrage({ far = false }: { far?: boolean }) {
         g.setAttribute('throwAt', new Float32BufferAttribute(aim, 4));
         g.setAttribute('shell', new Float32BufferAttribute(shell, 2));
         const m = new ShaderMaterial({
-            uniforms: UniformsUtils.merge([UniformsLib.fog, { clock: { value: 0 }, far: { value: 0 } }]),
+            uniforms: UniformsUtils.merge([UniformsLib.fog, { clock: { value: 0 }, far: { value: 0 }, dotShare: { value: dotShare } }]),
             vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true, depthWrite: false, fog: true,
         });
         return [g, m] as const;

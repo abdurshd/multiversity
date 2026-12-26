@@ -7,6 +7,7 @@ import { resting } from '../../people/casting';
 import { Crowd, type Member } from '../../people/Crowd';
 import { mulberry32 } from '../parts';
 import { gold, iron, oak, piece, trim, type Person, type Piece } from './sceneData';
+import { refold } from '../../look/refold';
 
 type Shape = 'block' | 'round' | 'oval' | 'roof' | 'gable' | 'disk';
 
@@ -201,7 +202,7 @@ export function Standard({ at, colors, height = 8, turned = 0, royal = false }: 
             position.setZ(i, u * width * 0.11 * Math.sin(u * 8 - clock.elapsedTime * 3 + at[0] * 0.1));
         }
         position.needsUpdate = true;
-        flag.current?.computeVertexNormals();
+        if (flag.current) refold(flag.current);
     });
     return (
         <group position={at} rotation={[0, turned, 0]}>

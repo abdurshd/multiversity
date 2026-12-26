@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { Madrasah, Citizens, Banner } from '../world/parts';
 import { TimurFigure } from '../world/samarkandDetails';
 import { Registan } from './Registan';
+import { Draw } from '../look/Warm';
 
 // Render the episode's own models without starting a run or writing a save.
 export default function TourModel({step}:{step:number}){
@@ -33,5 +34,6 @@ export default function TourModel({step}:{step:number}){
                 {departure && [-1,1].map(s=><Banner key={s} position={[s*7,0,-3]}/>)}
             </>}
         </group>
+        <Draw/>
     </Canvas>;
 }

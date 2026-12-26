@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, MeshStandardMaterial, Points, ShaderMaterial, TorusGeometry } from 'three';
 import { buildBarrel, buildCarriage, join, piece, pipe } from '../../battle/machines';
+import { dots } from '../../look/pace';
 import { softSprite } from '../textures';
 import { SADDLE } from '../../people/casting';
 import { Crowd, type Live, type Member } from '../../people/Crowd';
@@ -27,10 +28,10 @@ export function Breath({ from, tall = 1.62 }: { from: Post[]; tall?: number }) {
         } });
         g.setAttribute('position', new BufferAttribute(at, 3)); g.setAttribute('way', new BufferAttribute(way, 3)); g.setAttribute('phase', new BufferAttribute(when, 1));
         const material = new ShaderMaterial({
-            transparent: true, depthWrite: false, uniforms: { time: { value: 0 }, map: { value: softSprite() } },
-            vertexShader: `attribute vec3 way; attribute float phase; uniform float time; varying float fade;
+            transparent: true, depthWrite: false, uniforms: { time: { value: 0 }, map: { value: softSprite() }, dots },
+            vertexShader: `attribute vec3 way; attribute float phase; uniform float time, dots; varying float fade;
                 void main() { float t = fract(time * .27 + phase) * 2.2; fade = t < 1. ? sin(t * 3.1416) * .5 : 0.;
-                vec4 seen = modelViewMatrix * vec4(position + way * t * .85, 1.); gl_Position = projectionMatrix * seen; gl_PointSize = (26. + t * 90.) * 9. / -seen.z; }`,
+                vec4 seen = modelViewMatrix * vec4(position + way * t * .85, 1.); gl_Position = projectionMatrix * seen; gl_PointSize = (26. + t * 90.) * 9. * dots / -seen.z; }`,
             fragmentShader: `uniform sampler2D map; varying float fade; void main() { float a = texture2D(map, gl_PointCoord).a * fade; if (a < .01) discard; gl_FragColor = vec4(.93, .95, .98, a * .62); }`,
         });
         const points = new Points(g, material);
@@ -137,7 +138,7 @@ function Volley() {
         return g;
     }, []);
     useEffect(() => () => smoke.dispose(), [smoke]);
-    const uniforms = useMemo(() => ({ time: { value: 0 }, map: { value: softSprite() } }), []);
+    const uniforms = useMemo(() => ({ time: { value: 0 }, map: { value: softSprite() }, dots }), []);
     const light = useRef<import('three').PointLight>(null), start = useRef<number | null>(null);
     useFrame(({ clock }) => {
         start.current ??= clock.elapsedTime;
@@ -147,8 +148,8 @@ function Volley() {
     });
     return <>
         <points geometry={smoke} frustumCulled={false}><shaderMaterial ref={flash} transparent depthWrite={false} uniforms={uniforms}
-            vertexShader={`attribute float seed; uniform float time; varying float a; void main() { vec3 p = position; p.x -= time * (.3 + seed * .3); p.y += time * .09 * seed; a = smoothstep(0., .4, time) * (.05 + seed * .09);
-                vec4 seen = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * seen; gl_PointSize = (130. + seed * 170. + time * 10.) * 9. / -seen.z; }`}
+            vertexShader={`attribute float seed; uniform float time, dots; varying float a; void main() { vec3 p = position; p.x -= time * (.3 + seed * .3); p.y += time * .09 * seed; a = smoothstep(0., .4, time) * (.05 + seed * .09);
+                vec4 seen = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * seen; gl_PointSize = (130. + seed * 170. + time * 10.) * 9. * dots / -seen.z; }`}
             fragmentShader={`uniform sampler2D map; varying float a; void main() { gl_FragColor = vec4(.6, .6, .64, texture2D(map, gl_PointCoord).a * a); }`} /></points>
         {GUNS.map(([x, , z], i) => <Flash key={i} at={[x - 2.2, 2.05, z]} late={i * .12} />)}
         <pointLight ref={light} position={[GUNS[1][0] - 3, 2.6, GUNS[1][2]]} color="#ffb05a" intensity={0} distance={34} />

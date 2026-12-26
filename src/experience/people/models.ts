@@ -7,9 +7,11 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { useEffect, useState } from 'react';
 import { useTier } from '../look/tier';
 import { crowdFace } from './face';
-import { bodyShine, cells, clothShine, growHair, hairShine, headShine, layOn, loneShine, markFace, relief, seeded } from './skin';
+import { bodyShine, cells, growHair, hairShine, headShine, layOn, loneShine, markFace, relief, seeded } from './skin';
 import { frizz, softEdge, whiskers } from './strands';
 import { withHabits } from './habits';
+import { simpler, simplifier } from './simplify';
+import { sew } from './tailor';
 import { fitMotions, loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
 
 /** Women's models move with the female clips. Everything else uses the male set, which also has the drill. */
@@ -101,11 +103,7 @@ function finish(material: MeshStandardMaterial) {
         if (name === 'opacity') hairShine(material, true);
     } else if (!material.map) {
         material.side = DoubleSide;
-        if (CLOTH.has(name)) {
-            clothShine(material);
-        } else if (name === 'gold' || name === 'leather' || name === 'dark') {
-            layOn(material);
-        } else if (name === 'curls' || name === 'fur') {
+        if (name === 'curls' || name === 'fur') {
             material.normalMap = curlRelief();
             material.normalScale = new Vector2(1.1, 1.1);
             layOn(material);
@@ -126,13 +124,15 @@ function finish(material: MeshStandardMaterial) {
 function enliven(scene: Object3D, model: string) {
     const meshes: SkinnedMesh[] = [];
     scene.traverse(node => { if (node instanceof SkinnedMesh) meshes.push(node); });
+    // strand by strand it is only drawn near the lens
+    const wear = (hair: SkinnedMesh) => { hair.userData.strands = true; meshes[0].parent?.add(hair); };
     const called = (mesh: SkinnedMesh) => (mesh.material as MeshStandardMaterial).name.split('.')[0];
     for (const mesh of meshes) {
         const name = called(mesh);
         if (name === 'crowd') { markFace(mesh); if (!isBeast(model)) loneShine(mesh); }
         if (name === 'cloth2' && APRONED.has(model)) (mesh.material as MeshStandardMaterial).userData.over = 14;
         if (name === 'body') bodyShine(mesh);
-        if (name === 'opacity') { const edge = softEdge(mesh); if (edge) mesh.parent?.add(edge); }
+        if (name === 'opacity') { const edge = softEdge(mesh); if (edge) wear(edge); }
         if (name !== 'head') continue;
         markFace(mesh);
         headShine(mesh);
@@ -143,11 +143,11 @@ function enliven(scene: Object3D, model: string) {
             const part = called(m);
             if (part !== 'beard' && part !== 'hair') continue;
             const hair = frizz(m, mesh, part === 'hair' ? { tall: .0042, layers: 7, wig: true } : { tall: .0052, layers: 10 });
-            if (hair) { mesh.parent?.add(hair); m.visible = false; }
+            if (hair) { wear(hair); m.visible = false; m.userData.below = true; }
         }
         const beard = meshes.find(m => called(m) === 'beard');
         const jaw = !beard && !BEARDED.has(model) || PAINTED.has(model) || useTier.getState().tier === 'low' ? null : whiskers(mesh, beard && (beard.material as MeshStandardMaterial).color.clone().multiplyScalar(1 / 1.45));
-        if (jaw) mesh.parent?.add(jaw);
+        if (jaw) wear(jaw);
         // women's hair is combed back or falls loose: it has no short edge
         if (model.startsWith('c-') || WOMEN.has(model) || useTier.getState().tier === 'low' || meshes.some(m => ['hair', 'curls'].includes(called(m)))) continue;
         // under a hat only a little shows at the temples and the nape
@@ -159,8 +159,10 @@ function enliven(scene: Object3D, model: string) {
             return false;
         });
         const hair = growHair(mesh, covered ? .003 : .0085);
-        if (hair) mesh.parent?.add(hair);
+        if (hair) wear(hair);
     }
+    const plain = meshes.filter(m => !(m.material as MeshStandardMaterial).map && !(m.material as MeshStandardMaterial).normalMap);
+    sew(plain.filter(m => CLOTH.has(called(m))), plain.filter(m => !CLOTH.has(called(m))));
 }
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -170,7 +172,7 @@ const ready = new Map<string, Figure>();
 export function loadFigure(model: string) {
     let figure = figures.get(model);
     if (!figure) {
-        const read = () => Promise.all([loader.loadAsync(`/people/${model}.glb`), loadMotions(motionsOf(model))]);
+        const read = () => Promise.all([loader.loadAsync(`/people/${model}.glb`), loadMotions(motionsOf(model)), model.startsWith('c-') ? simplifier() : undefined]);
         figure = read().catch(() => new Promise(done => setTimeout(done, 1500)).then(read)).then(([gltf, motions]) => {
             gltf.scene.traverse(node => {
                 if (!(node instanceof Mesh)) return;
@@ -232,33 +234,41 @@ export interface Bake {
     /** First row, frame count, frames per second (negative when it plays once). */
     clips: Partial<Record<ClipName, [number, number, number]>>;
     /** From the finest shape to the simplest. */
-    levels: [fine: BufferGeometry, near: BufferGeometry, far: BufferGeometry];
+    levels: [fine: BufferGeometry, near: BufferGeometry, far: BufferGeometry, speck: BufferGeometry];
     material: MeshStandardMaterial;
 }
 
 const bakes = new Map<string, Bake>();
 
+/** Every kind is baked once. Motions that a later crowd asks for are written below those that are there, so that the rows of the others stay where they are. */
 export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
-    const wanted = [...new Set<ClipName>(['idle', ...names])].filter(n => figure.motions[n]).sort();
-    const key = `${figure.model}:${wanted.join()}`;
-    const known = bakes.get(key);
-    if (known) return known;
-
     const levels: SkinnedMesh[] = [];
     figure.scene.traverse(node => { if (node instanceof SkinnedMesh) levels.push(node); });
-    levels.forEach(markFace);
     levels.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
-    // animals carry two shapes, people three
-    const near = levels[0], far = levels[levels.length - 1], middle = levels.length > 2 ? levels[1] : near;
+    const near = levels[0];
+    let bake = bakes.get(figure.model);
+    if (!bake) {
+        levels.forEach(markFace);
+        // animals carry two shapes, people three
+        const far = levels[levels.length - 1], middle = levels.length > 2 ? levels[1] : near;
+        const texture = new DataTexture(new Float32Array(0), near.skeleton.bones.length * 3, 0, RGBAFormat, FloatType);
+        texture.minFilter = texture.magFilter = NearestFilter;
+        bake = { texture, clips: {}, levels: [near.geometry, middle.geometry, far.geometry, simpler(far.geometry, .33)], material: near.material as MeshStandardMaterial };
+        bakes.set(figure.model, bake);
+    }
+    const { texture, clips } = bake;
+    const wanted = [...new Set<ClipName>(['idle', ...names])].filter(n => figure.motions[n] && !clips[n]).sort();
+    if (!wanted.length) return bake;
+
     const bones = near.skeleton.bones, inverses = near.skeleton.boneInverses;
     const rest = bones.map(b => [b.position.clone(), b.quaternion.clone()] as const);
-    const rows = wanted.reduce((n, name) => n + figure.motions[name]!.frames, 0);
-    const width = bones.length * 3;
+    const { width, height, data: before } = texture.image;
+    const rows = wanted.reduce((n, name) => n + figure.motions[name]!.frames, height);
     const data = new Float32Array(width * rows * 4);
-    const clips: Bake['clips'] = {};
+    data.set(before as Float32Array);
     const matrix = new Matrix4();
     const mixer = new AnimationMixer(figure.scene), face = crowdFace(figure.scene, bones);
-    let row = 0;
+    let row = height;
     for (const name of wanted) {
         const motion = figure.motions[name]!;
         const action = mixer.clipAction(motion.clip);
@@ -282,10 +292,8 @@ export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
     mixer.uncacheRoot(figure.scene);
     bones.forEach((b, i) => { b.position.copy(rest[i][0]); b.quaternion.copy(rest[i][1]); });
     figure.scene.updateMatrixWorld(true);
-    const texture = new DataTexture(data, width, rows, RGBAFormat, FloatType);
-    texture.minFilter = texture.magFilter = NearestFilter;
+    texture.dispose();
+    texture.image = { data, width, height: rows };
     texture.needsUpdate = true;
-    const bake = { texture, clips, levels: [near.geometry, middle.geometry, far.geometry] as Bake['levels'], material: near.material as MeshStandardMaterial };
-    bakes.set(key, bake);
     return bake;
 }

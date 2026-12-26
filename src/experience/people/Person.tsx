@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AnimationMixer, BufferGeometry, Color, Float32BufferAttribute, LoopOnce, LoopRepeat, MathUtils, Mesh, Vector3, type AnimationAction, type Bone, type Group, type MeshStandardMaterial, type Vector2 } from 'three';
+import { AnimationMixer, BufferGeometry, Color, Float32BufferAttribute, LoopOnce, LoopRepeat, MathUtils, Matrix4, Mesh, SkinnedMesh, Sphere, Vector3, type AnimationAction, type Bone, type Group, type MeshStandardMaterial, type Object3D, type Vector2 } from 'three';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { useFigure } from './models';
+import { shareBones } from './tailor';
 import { boneName, type ClipName } from './clips';
 import { armsOf, type Grip } from './arms';
 import { Face, type Mood } from './face';
 import { acting, AT_EASE } from './acting';
 import { company } from './company';
 import { speech } from '../audio/speech';
+import { picture } from '../look/pace';
 import { walker } from '../walk/walkState';
 import { useExperience } from '../store';
 import { idling } from './restless';
@@ -35,6 +37,31 @@ function trail(scene: Group, bones: Map<string, Bone>, swing: Vector2 | undefine
             leg.late += (ahead - leg.late) * (1 - Math.exp(-dt / .1));
             swing.setComponent(i, MathUtils.clamp((leg.late - ahead) * .8, -.09, .09));
         }
+    };
+}
+/** Whoever is out of the picture, and whose shadow is too, need not be drawn. The bones may reach this far, with whatever they hold. */
+const REACH = new Sphere(new Vector3(0, .85, 0), 2.1), inward = new Matrix4();
+function bound(scene: Group) {
+    scene.updateMatrixWorld(true);
+    scene.traverse(node => {
+        if (!(node instanceof SkinnedMesh)) return;
+        node.boundingSphere = REACH.clone().applyMatrix4(inward.copy(node.matrixWorld).invert().multiply(scene.matrixWorld));
+        node.frustumCulled = true;
+    });
+}
+
+/** Below this height in the picture, in pixels, hair is drawn as one shape instead of strand by strand. */
+const COMBED = 96;
+function comb(scene: Group) {
+    const strands: SkinnedMesh[] = [], below: SkinnedMesh[] = [];
+    scene.traverse(node => { if (node instanceof SkinnedMesh) { if (node.userData.strands) strands.push(node); if (node.userData.below) below.push(node); } });
+    let near = true;
+    return (pixels: number) => {
+        const now = pixels > COMBED * (near ? .92 : 1.08);
+        if (now === near) return;
+        near = now;
+        for (const hair of strands) hair.visible = near;
+        for (const cap of below) cap.visible = !near;
     };
 }
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -102,21 +129,25 @@ export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle',
     const figure = useFigure(model);
     const body = useMemo(() => {
         if (!figure) return null;
-        const scene = clone(figure.scene) as Group;
+        const scene = clone(figure.scene) as Group, parts = (of: Object3D) => { const all: SkinnedMesh[] = []; of.traverse(node => { if (node instanceof SkinnedMesh) all.push(node); }); return all; };
+        shareBones(parts(scene), parts(figure.scene));
         const undye = tint ? dye(scene, tint) : null;
         // the two coarser shapes are for far crowds
         scene.traverse(node => { if (/level[12]/.test(node.name)) node.visible = false; });
+        bound(scene);
         const bones = new Map<string, Bone>();
         scene.traverse(node => { if ((node as Bone).isBone) bones.set(node.name, node as Bone); });
-        return { scene, undye, mixer: new AnimationMixer(scene), face: new Face(scene, bones, phase, who), arms: armsOf(scene, bones), trail: trail(scene, bones, (figure.scene.userData.swing as { value: Vector2 } | undefined)?.value) };
+        return { scene, undye, comb: comb(scene), mixer: new AnimationMixer(scene), face: new Face(scene, bones, phase, who), arms: armsOf(scene, bones), trail: trail(scene, bones, (figure.scene.userData.swing as { value: Vector2 } | undefined)?.value) };
         // the phase only seeds the blinking
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [figure, who, tint]);
     const playing = useRef<{ name: ClipName; action: AnimationAction } | null>(null);
     useEffect(() => { body?.face.enter(); return () => { body?.face.leave(); body?.mixer.stopAllAction(); body?.undye?.(); playing.current = null; }; }, [body]);
 
-    useFrame(({ camera, clock }, delta) => {
+    useFrame(({ camera, clock, size: view }, delta) => {
         if (!body || !figure) return;
+        there.setFromMatrixPosition(body.scene.matrixWorld);
+        body.comb(1.75 * body.scene.matrixWorld.getMaxScaleOnAxis() * camera.projectionMatrix.elements[5] * view.height * picture.share / 2 / Math.max(.01, there.distanceTo(camera.position)));
         const dt = Math.min(delta, .1);
         const pace = gait?.current ? gait.current.speed / (metre * size) : 0;
         const full = (grip?.current?.weight ?? 0) > .5;
