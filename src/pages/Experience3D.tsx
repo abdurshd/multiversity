@@ -265,7 +265,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
             camera={{ position: [170, 95, 170], fov: 50, near: 0.5, far: 4200 }}
             gl={{ antialias: quality === 'low', powerPreference: 'high-performance' }}
             onCreated={({ gl }) => {
-                gl.setOpaqueSort(nearFirst);
+                gl.setOpaqueSort(nearFirst(gl));
                 // asking for the log of each program holds everything up until the card has built it
                 gl.debug.checkShaderErrors = import.meta.env.DEV;
                 const context = gl.getContext();

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import {
-    Color, DynamicDrawUsage, Euler, InstancedBufferAttribute, InstancedMesh, Layers, Matrix4, MeshDepthMaterial, Quaternion, RGBADepthPacking, Vector3,
-    MeshBasicMaterial, PlaneGeometry, BufferGeometry, DoubleSide, type WebGLProgramParametersWithUniforms, type WebGLRenderer,
+    Color, DynamicDrawUsage, Euler, InstancedInterleavedBuffer, InstancedMesh, InterleavedBufferAttribute, Layers, Matrix4, MeshDepthMaterial, Quaternion, RGBADepthPacking, Vector3,
+    MeshBasicMaterial, PlaneGeometry, BufferGeometry, DoubleSide, type InstancedBufferAttribute, type WebGLProgramParametersWithUniforms, type WebGLRenderer,
 } from 'three';
 import { softSprite } from '../world/textures';
 import { bakeFigure, isBeast, useFigures, type Bake, type Figure } from './models';
@@ -147,12 +147,12 @@ function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boo
 }
 
 /** What each copy of a figure needs to know, and how many numbers that takes: place, motion, its clock, the turn of the head, the dye. */
-const KNOWS = [16, 4, 3, 4, 3] as const;
+const KNOWS = [16, 4, 3, 4, 3] as const, CARD = KNOWS.reduce((sum, size) => sum + size, 0);
 
-/** Copies of one shape. The points themselves are shared by all crowds. */
+/** Copies of one shape. The points themselves are shared by all crowds. All that one copy knows lies side by side, so that it goes to the card in one piece. */
 function copies(shapes: readonly BufferGeometry[], count: number) {
-    const lists = KNOWS.map(size => new InstancedBufferAttribute(new Float32Array(count * size), size).setUsage(DynamicDrawUsage));
-    const [, clip, time, look, tint] = lists;
+    const cards = new InstancedInterleavedBuffer(new Float32Array(count * CARD), CARD).setUsage(DynamicDrawUsage);
+    const [place, clip, time, look, tint] = KNOWS.map((size, k) => new InterleavedBufferAttribute(cards, size, KNOWS.slice(0, k).reduce((sum, before) => sum + before, 0)));
     const own = shapes.map(shape => {
         const geometry = new BufferGeometry();
         for (const [name, attribute] of Object.entries(shape.attributes)) geometry.setAttribute(name, attribute);
@@ -164,29 +164,30 @@ function copies(shapes: readonly BufferGeometry[], count: number) {
         return geometry;
     });
     const mesh = new InstancedMesh(own[0], undefined, count);
-    mesh.instanceMatrix = lists[0];
+    // the renderer takes either kind of list
+    mesh.instanceMatrix = place as unknown as InstancedBufferAttribute;
     mesh.frustumCulled = false;
     mesh.count = 0;
-    return { mesh, lists, shapes: own };
+    return { mesh, cards, shapes: own };
 }
 
 type Copies = ReturnType<typeof copies>;
 
 /** Copies one member's numbers from the list of his kind into place `to`. */
-function enlist({ lists }: Copies, cards: Float32Array[], from: number, to: number) {
+function enlist({ cards: { array } }: Copies, cards: Float32Array[], from: number, to: number) {
+    let j = to * CARD;
     for (let k = 0; k < KNOWS.length; k++) {
-        const size = KNOWS[k], source = cards[k], target = lists[k].array;
-        for (let i = from * size, j = to * size, end = i + size; i < end; i++, j++) target[j] = source[i];
+        const size = KNOWS[k], source = cards[k];
+        for (let i = from * size, end = i + size; i < end; i++, j++) array[j] = source[i];
     }
 }
 
 /** Only what is in use goes to the graphics card. */
-function send({ lists }: Copies, count: number) {
-    if (count) for (const list of lists) {
-        list.clearUpdateRanges();
-        list.addUpdateRange(0, count * list.itemSize);
-        list.needsUpdate = true;
-    }
+function send({ cards }: Copies, count: number) {
+    if (!count) return;
+    cards.clearUpdateRanges();
+    cards.addUpdateRange(0, count * CARD);
+    cards.needsUpdate = true;
 }
 
 /** Seen by the lamps and the sun, and passed over when the picture itself is drawn. */

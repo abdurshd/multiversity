@@ -1,6 +1,7 @@
 /* The air of a scene, shared by every material: haze that lies low, glows towards the sun and melts into the sky,
    and sun shadows that are sharp where a thing stands and soften with the distance they fall. */
 import { Color, ShaderChunk, ShaderLib, UniformsLib, Vector3, type IUniform } from 'three';
+import { installLamps } from './lamps';
 import { dotShare, mapFine } from './pace';
 import { installSoak } from './soak';
 
@@ -97,6 +98,7 @@ let installed = false;
 export function installAir() {
     if (installed) return;
     installed = true;
+    installLamps();
     ShaderChunk.fog_pars_vertex = ShaderChunk.fog_pars_vertex.replace('varying float vFogDepth;', 'varying float vFogDepth;\n\tvarying vec3 vAirRay;');
     ShaderChunk.fog_vertex = ShaderChunk.fog_vertex.replace('vFogDepth = - mvPosition.z;', `vFogDepth = - mvPosition.z;\n\t${RAY}`);
     ShaderChunk.fog_pars_fragment = ShaderChunk.fog_pars_fragment.replace('varying float vFogDepth;', 'varying float vFogDepth;\n\tvarying vec3 vAirRay;\n\tuniform vec4 airSun;\n\tuniform vec3 airGlow;\n\tuniform vec4 airAway;');

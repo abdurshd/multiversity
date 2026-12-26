@@ -136,14 +136,14 @@ function survey(gl: WebGLRenderer, scene: Scene, camera: OrthographicCamera, tar
 }
 
 // ─── Blades ─────────────────────────────────────────────────────────────────
-/** `plain`: each blade is one straight triangle, for tufts so far off that nobody sees them bend. */
+/** `plain`: each blade is one straight triangle, for tufts so far off that nobody sees them bend. Its foot is wider, so that it covers as much ground as a bent one. */
 function tuft(blades: number, plain = false) {
     const at: number[] = [], normal: number[] = [], tone: number[] = [], index: number[] = [];
     for (let i = 0; i < blades; i++) {
         const a = i * 2.4, r = .06 + (i % 5) * .13, x = Math.cos(a) * r, z = Math.sin(a) * r, h = .5 + (i * 37 % 10) / 17, bend = .16 + (i % 4) * .08;
         const dx = Math.cos(a + 1.2) * .026, dz = Math.sin(a + 1.2) * .026, b = at.length / 3, u = Math.cos(a) * bend, v = Math.sin(a) * bend;
         if (plain) {
-            at.push(x - dx, 0, z - dz, x + dx, 0, z + dz, x + u, h, z + v);
+            at.push(x - dx * 1.3, 0, z - dz * 1.3, x + dx * 1.3, 0, z + dz * 1.3, x + u, h, z + v);
             for (let k = 0; k < 3; k++) normal.push(Math.cos(a) * .3, .95, Math.sin(a) * .3);
             for (const k of [.55, .55, 1.45]) tone.push(k, k, k);
             index.push(b, b + 1, b + 2);
@@ -294,7 +294,8 @@ const GROW = /* glsl */ `
         #else
             float straw = step(1. - turfGrowth.z * (.55 - patchy * .4), fract(seed.z * 91. + seed.x * 13.));
             vec3 green = soil.rgb * vec3(.92, 1.16, .72), dry = max(max(soil.r, soil.g), soil.b) * vec3(1.35, 1.12, .66);
-            vColor *= mix(green, dry, max(straw, under * .55)) * (.86 + fract(seed.w * 17.) * .4) * (1. - under * .3);
+            // blades stand in each other's way of the light, and are too thin for the contact shadows to find
+            vColor *= mix(green, dry, max(straw, under * .55)) * (.6 + fract(seed.w * 17.) * .28) * (1. - under * .3);
         #endif
     }`;
 

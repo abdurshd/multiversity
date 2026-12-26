@@ -3,6 +3,7 @@ import {
     BufferGeometry, CanvasTexture, Color, DoubleSide, Float32BufferAttribute, LinearMipmapLinearFilter, MathUtils, Matrix4, MeshStandardMaterial, NoColorSpace, RepeatWrapping, ShaderChunk, SkinnedMesh, Vector2, Vector3, Vector4,
     type Texture, type WebGLProgramParametersWithUniforms,
 } from 'three';
+import { installLamps } from '../look/lamps';
 import { useTier } from '../look/tier';
 import { LIE, strandMap } from './strands';
 import { WEFT, weft } from './weft';
@@ -139,6 +140,7 @@ const pores = () => grain ??= relief(128, (x, y) => Math.min(1, cells(x, y, 17) 
 // ─── Light ──────────────────────────────────────────────────────────────────
 const LAMBERT = 'reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );';
 
+installLamps();
 /** The usual light, except that skin is lit a little past the edge of the shade, redder the deeper, and hair shines in bands across its strands. */
 const LIGHT = ShaderChunk.lights_physical_pars_fragment.replace(LAMBERT, /* glsl */`
     float slant = dot( geometryNormal, directLight.direction );
