@@ -2,6 +2,7 @@
    The pattern sits in the object's own space, so it stays put on things that move. */
 import { MeshStandardMaterial, ShaderChunk, type WebGLProgramParametersWithUniforms } from 'three';
 import { detailTexture } from './relief';
+import { mapFine } from './pace';
 import { detailPhotos, LAYER } from './photo';
 
 const VERTEX_HEAD = /* glsl */ `
@@ -46,6 +47,7 @@ const FRAGMENT_HEAD = /* glsl */ `
     varying float vGrainHeight;
     uniform sampler2D grainMap;
     uniform highp sampler2DArray grainPhotos;
+    uniform vec2 grainFine;
     uniform float grainWear;
     uniform float grainDepth;
     uniform mat3 normalMatrix;
@@ -60,7 +62,7 @@ const FRAGMENT_HEAD = /* glsl */ `
         return step(c.b, c.g) * step(.27, hue) * step(hue, .72) * step(.26, span / max(c.r, 1e-3)) * step(c.r, .84);
     }
     vec3 grainPhoto(vec2 at, float turned, float layer) {
-        vec3 seen = texture(grainPhotos, vec3((turned > .5 ? at.yx : at) * (layer == 1. ? .27 : GRAIN_SCALE), layer)).xyz - .5;
+        vec3 seen = texture(grainPhotos, vec3((turned > .5 ? at.yx : at) * (layer == 1. ? .27 : GRAIN_SCALE), layer), grainFine.x).xyz - .5;
         return turned > .5 ? seen.yxz : seen;
     }
     void readGrain(vec3 paint) {
@@ -113,8 +115,8 @@ const NORMAL = /* glsl */ `
     #ifdef GRAIN_IN_PHOTO
     {
         // the photo carries its height in the alpha channel
-        float at = texture2D(map, vMapUv).a;
-        vec2 rise = vec2(texture2D(map, vMapUv + dFdx(vMapUv)).a - at, texture2D(map, vMapUv + dFdy(vMapUv)).a - at) * grainDepth;
+        float at = texture2D(map, vMapUv, grainFine.x).a;
+        vec2 rise = vec2(texture2D(map, vMapUv + dFdx(vMapUv), grainFine.x).a - at, texture2D(map, vMapUv + dFdy(vMapUv), grainFine.x).a - at) * grainDepth;
         vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition), r1 = cross(dy, normal), r2 = cross(normal, dx);
         float det = dot(dx, r1);
         // seen edge on, the slope has no meaning and would spread as a black stain
@@ -163,6 +165,7 @@ function weather(this: MeshStandardMaterial, shader: WebGLProgramParametersWithU
     const grain = grainOf(this);
     if (grain === 'none') return;
     shader.uniforms.grainMap = { value: detailTexture() };
+    shader.uniforms.grainFine = { value: mapFine };
     shader.uniforms.grainWear = wear;
     shader.uniforms.grainPhotos = detailPhotos;
     shader.uniforms.grainDepth = { value: Number(this.map?.userData.relief ?? 0) };

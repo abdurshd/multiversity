@@ -5,6 +5,7 @@ import {
 } from 'three';
 import { useTier } from '../look/tier';
 import { LIE, strandMap } from './strands';
+import { WEFT, weft } from './weft';
 
 // ─── The face, measured once ────────────────────────────────────────────────
 const point = new Vector3(), inverse = new Matrix4();
@@ -258,15 +259,20 @@ export function bodyShine(mesh: SkinnedMesh) {
 /** Folds that hang down, and a woollen grain, for sewn-on garments that have no picture of their own. Needs `vCloth`: the place on the figure at rest in metres, and whether it is such cloth at all. */
 export const WEAVE = /* glsl */`
     varying vec4 vCloth;
-    float clothHash(vec3 p) { p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
-    float clothNoise(vec3 p) {
-        vec3 i = floor(p), f = fract(p);
-        f = f * f * (3. - 2. * f);
-        return mix(mix(mix(clothHash(i), clothHash(i + vec3(1, 0, 0)), f.x), mix(clothHash(i + vec3(0, 1, 0)), clothHash(i + vec3(1, 1, 0)), f.x), f.y),
-            mix(mix(clothHash(i + vec3(0, 0, 1)), clothHash(i + vec3(1, 0, 1)), f.x), mix(clothHash(i + vec3(0, 1, 1)), clothHash(i + vec3(1, 1, 1)), f.x), f.y), f.z) - .5;
+    ${WEFT}
+    /** Metres of cloth in one pixel, and how much of its folds and of its ribs can still be told apart at that size. */
+    float clothPixel, clothShow, clothRibs;
+    /** Comes first, and outside of any condition. */
+    void clothLook() {
+        clothPixel = length(fwidth(vCloth.xyz));
+        clothShow = 1. - smoothstep(.04, .075, clothPixel);
+        clothRibs = CLOTH_RIB * (1. - smoothstep(.16, .42, fwidth((vCloth.x + vCloth.z * .8 + vCloth.y) * 340.)));
     }
     float clothRidge(float n) { float k = 1. - min(1., abs(n) * 3.2); return k * k * (3. - 2. * k); }
     float clothHeight(vec3 p) {
+        // far away only the mean of light and dark is left
+        float even = mix(.3, .5, smoothstep(1.02, .78, p.y));
+        if (clothShow <= 0.) return even;
         float side = abs(p.x), sleeve = smoothstep(.16, .24, side) * smoothstep(.72, .86, p.y), bend = clothNoise(p * 4.) * 2.4, skirt = smoothstep(1.06, .9, p.y);
         // how far down the arm, which hangs aslant in the resting figure
         float along = (side - p.y) * .707;
@@ -278,16 +284,18 @@ export const WEAVE = /* glsl */`
         folds += clothRidge(clothNoise(vec3(p.x * 9. + bend, p.y * 17. + side * 9., p.z * 9.))) * (.05 + .3 * exp(-pow((p.y - 1.06) / .07, 2.))) * (1. - sleeve);
         folds += clothNoise(p * 24.) * .16;
         // the weave: ribs three millimetres apart, for as long as they are wider than a pixel or two
-        float rib = (p.x + p.z * .8 + p.y) * 340., wide = fwidth((vCloth.x + vCloth.z * .8 + vCloth.y) * 340.);
-        folds += CLOTH_RIB * sin(rib * 6.2832) * sin((p.x + p.z * .8 - p.y) * 340. * 3.1416) * (1. - smoothstep(.16, .42, wide));
-        return folds;
+        if (clothRibs > 0.) folds += clothRibs * sin((p.x + p.z * .8 + p.y) * 340. * 6.2832) * sin((p.x + p.z * .8 - p.y) * 340. * 3.1416);
+        return mix(even, folds, clothShow);
     }
     /** Wool is spun from light and dark hairs. */
     float clothFleck() {
+        float seen = 1. - smoothstep(.5, 1.4, clothPixel * 420.);
+        if (seen <= 0.) return 0.;
         vec3 p = vCloth.xyz * 420.;
-        return (clothNoise(p) + clothNoise(p * vec3(.31, .9, .31)) * .8) * (1. - smoothstep(.5, 1.4, length(fwidth(p))));
+        return (clothNoise(p) + clothNoise(p * vec3(.31, .9, .31)) * .8) * seen;
     }
     vec3 clothNormal(vec3 n, float h) {
+        if (clothShow <= 0.) return n;
         vec3 at = -vViewPosition, dx = dFdx(at), dy = dFdy(at), px = dFdx(vCloth.xyz), py = dFdy(vCloth.xyz);
         // scene units in a metre: what one pixel covers here, against what it covers on the figure at rest
         float metre = sqrt((dot(dx, dx) + dot(dy, dy)) / max(dot(px, px) + dot(py, py), 1e-12));
@@ -346,9 +354,10 @@ export function clothShine(material: MeshStandardMaterial) {
     const name = material.name.split('.')[0], plain = SMOOTH.has(name);
     material.onBeforeCompile = shader => {
         liftCloth(shader, (material.userData.over as number | undefined) ?? LAYER[name] ?? 10, material.userData as Frame);
+        shader.uniforms.clothCells = { value: weft() };
         shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec4 vCloth;').replace('#include <begin_vertex>', `#include <begin_vertex>\n vCloth = vec4( ${CLOTH_PLACE}, 1. );`);
         shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n#define CLOTH_DEPTH ${plain ? '.014' : '.021'}\n#define CLOTH_RIB ${plain ? '.003' : '.008'}\n${WEAVE}`)
-            .replace('#include <color_fragment>', `#include <color_fragment>\n float clothFold = clothHeight( vCloth.xyz ); diffuseColor.rgb *= ( ${plain ? '.92 + clothFold * .13' : '.8 + clothFold * .38'} ) * ( 1. + clothFleck() * ${plain ? '.05' : '.34'} );`)
+            .replace('#include <color_fragment>', `#include <color_fragment>\n clothLook(); float clothFold = clothHeight( vCloth.xyz ); diffuseColor.rgb *= ( ${plain ? '.92 + clothFold * .13' : '.8 + clothFold * .38'} ) * ( 1. + clothFleck() * ${plain ? '.05' : '.34'} );`)
             .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = clothNormal( normal, clothFold );')
             .replace('#include <opaque_fragment>', /* glsl */`{
                     float edge = 1. - clamp( dot( normal, normalize( vViewPosition ) ), 0., 1. );
@@ -364,12 +373,14 @@ export function clothShine(material: MeshStandardMaterial) {
 /** One picture holds a whole crowd figure: the head has its upper right quarter, loose hair the lower left. `people` goes between the colour of the picture and the shading. */
 export function crowdShine(shader: WebGLProgramParametersWithUniforms, cheek: Color | undefined, people = '') {
     lightPeople(shader, cheek);
+    shader.uniforms.clothCells = { value: weft() };
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vVisage;\n#define CLOTH_DEPTH .021\n#define CLOTH_RIB .008\n${WEAVE}`)
         .replace('#include <color_fragment>', /* glsl */`#include <color_fragment>
             float headPart = step( .5, vMapUv.x ) * step( vMapUv.y, .5 ), locks = step( vMapUv.x, .72 ) * step( .5, vMapUv.y );
             hairShare = max( locks, headPart * hairOf( diffuseColor.rgb, clamp( vVisage.y, 0., 1. ) * step( vVisage.w, .5 ) ) );
             fleshShare = headPart * ( 1. - hairShare );
             strandShift = clamp( dot( diffuseColor.rgb, vec3( 5. ) ) - .35, -.25, .25 ) * .5;
+            clothLook();
             float sewn = step( .05, vCloth.w ), clothFold = sewn > .5 ? clothHeight( vCloth.xyz ) : 0.;
             ${people}
             if ( sewn > .5 ) diffuseColor.rgb *= ( .8 + clothFold * .38 ) * ( 1. + clothFleck() * .34 );`)

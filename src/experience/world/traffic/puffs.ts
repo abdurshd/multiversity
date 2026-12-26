@@ -1,5 +1,6 @@
 /* Dust from wheels, spray from puddles, snow, breath and the smoke of chimneys: soft spots that grow and fade, all in one draw. */
 import { BufferAttribute, BufferGeometry, Color, DynamicDrawUsage, NormalBlending, Points, ShaderMaterial } from 'three';
+import { picture } from '../../look/pace';
 import { softSprite } from '../textures';
 
 const ROOM = 150;
@@ -52,7 +53,7 @@ export class Puffs {
             this.look[i * 2] = this.from[i] + (this.to[i] - this.from[i]) * Math.sqrt(k);
             this.look[i * 2 + 1] = this.thick[i] * Math.min(1, k * 7) * (1 - k) ** 1.4;
         }
-        (this.points.material as ShaderMaterial).uniforms.view.value = view;
+        (this.points.material as ShaderMaterial).uniforms.view.value = view * picture.share;
         for (const name of ['position', 'look', 'paint']) this.points.geometry.attributes[name].needsUpdate = true;
     }
 

@@ -5,6 +5,7 @@ import { daylight } from './subjects';
 import { sunRadius } from './air';
 import { useTier } from './tier';
 import { smokeLight } from './puffs';
+import { sunlit } from './sight';
 
 const forward = new Vector3(), focus = new Vector3(), side = new Vector3(), up = new Vector3(), turn = new Matrix4();
 const HIGH = new Vector3(0, 1, 0), NONE = new Vector3();
@@ -17,7 +18,13 @@ export function Sun({ from, colour, intensity, shadow = true, open = true }: {
     const light = useRef<DirectionalLight>(null);
     const target = useMemo(() => new Object3D(), []);
     const direction = useMemo(() => new Vector3(...from).normalize(), [from]);
-    useLayoutEffect(() => { if (light.current) light.current.target = target; }, [target, size]);
+    useLayoutEffect(() => {
+        const sun = light.current;
+        if (!sun) return;
+        sun.target = target;
+        sunlit.lens = shadow ? sun.shadow.camera : null;
+        return () => { sunlit.lens = null; };
+    }, [target, size, shadow]);
     useLayoutEffect(() => {
         daylight.from.copy(direction);
         Object.assign(daylight, { colour, open });
@@ -50,6 +57,7 @@ export function Sun({ from, colour, intensity, shadow = true, open = true }: {
         target.position.copy(focus);
         target.updateMatrixWorld();
         sun.position.copy(focus).addScaledVector(direction, 320);
+        sunlit.from.copy(direction); sunlit.focus.copy(focus); sunlit.side.copy(side); sunlit.up.copy(up); sunlit.half = half;
         const lens = sun.shadow.camera;
         if (lens.right !== half) {
             lens.left = lens.bottom = -half;

@@ -1,9 +1,9 @@
 /* The last step of every picture: contact shadows, glow, light shafts, lens focus and film colour. */
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
-import { DepthOfFieldEffect, ToneMappingMode } from 'postprocessing';
-import { Vector3, type Uniform } from 'three';
+import { DepthOfFieldEffect, ToneMappingMode, type EffectComposer as Composer } from 'postprocessing';
+import { Vector2, Vector3, type Uniform } from 'three';
 import { useExperience } from '../store';
 import type { EnvironmentId } from '../types';
 import { SunBeams } from './beams';
@@ -14,6 +14,9 @@ import { filmOf, lightOf } from './light';
 import { useSkyMood } from './skyMood';
 import { daylight, portrait, refocus, subjects } from './subjects';
 import { useVisit } from '../story/visit';
+import { thrift } from './contact';
+import { Enlarge } from './Enlarge';
+import { fitPicture } from './pace';
 
 const spot = new Vector3(), aim = new Vector3();
 
@@ -66,6 +69,17 @@ function Lens() {
     return <primitive object={useLens()} />;
 }
 
+/** Draws everything before the last pass at the share of the size that this machine keeps up with. */
+function useEnlarge() {
+    const composer = useRef<Composer>(null);
+    const enlarge = useMemo(() => new Enlarge(), []), full = useMemo(() => new Vector2(), []);
+    useEffect(() => () => enlarge.dispose(), [enlarge]);
+    useFrame(({ gl }) => {
+        if (composer.current) enlarge.lead(composer.current, fitPicture(gl.getDrawingBufferSize(full).y));
+    }, .9);
+    return [composer, enlarge] as const;
+}
+
 /** The film a place is seen on. */
 function useFilm(environment: EnvironmentId, fighting: boolean) {
     // the taxis to the Marne drive by night through a country that is otherwise seen in the sun
@@ -93,11 +107,13 @@ export function Finish({ ultra, environment, fighting, edge }: { ultra: boolean;
     const [expose, film] = useFilm(environment, fighting);
     // a talk face to face has a soft background on every card that runs these effects
     const near = !!useVisit();
+    const [composer, enlarge] = useEnlarge();
+    const contact = useCallback((pass: Parameters<typeof thrift>[0] | null) => { if (pass) thrift(pass); }, []);
     return <>
         <FaceLight />
         {/* effects that read the depth need the multisampled buffer: without it the depth is read while it is still being written to */}
-        <EffectComposer key={ultra ? 'ultra' : near ? 'near' : 'high'} multisampling={ultra ? 4 : near ? 2 : 0} enableNormalPass={false}>
-            <N8AO halfRes={!ultra} aoRadius={2.4} distanceFalloff={1} intensity={1.9} quality={ultra ? 'high' : 'medium'} color="#1c2129" />
+        <EffectComposer ref={composer} key={ultra ? 'ultra' : near ? 'near' : 'high'} multisampling={ultra ? 4 : near ? 2 : 0} enableNormalPass={false}>
+            <N8AO ref={contact} halfRes={!ultra} aoRadius={2.4} distanceFalloff={1} intensity={1.9} quality={ultra ? 'high' : 'medium'} color="#1c2129" />
             {ultra ? <Beams /> : <></>}
             {ultra || near ? <Lens /> : <></>}
             <Bloom intensity={ultra ? .46 : .38} luminanceThreshold={1.04} luminanceSmoothing={.2} mipmapBlur />
@@ -106,6 +122,7 @@ export function Finish({ ultra, environment, fighting, edge }: { ultra: boolean;
             <primitive object={film} />
             <Vignette offset={.24} darkness={edge} />
             <SMAA />
+            <primitive object={enlarge} />
         </EffectComposer>
     </>;
 }

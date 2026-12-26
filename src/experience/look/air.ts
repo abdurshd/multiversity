@@ -1,6 +1,7 @@
 /* The air of a scene, shared by every material: haze that lies low, glows towards the sun and melts into the sky,
    and sun shadows that are sharp where a thing stands and soften with the distance they fall. */
 import { Color, ShaderChunk, ShaderLib, UniformsLib, Vector3, type IUniform } from 'three';
+import { dotShare, mapFine } from './pace';
 import { installSoak } from './soak';
 
 /** Plain arrays are handed to each material by reference, so one change here reaches all of them. */
@@ -75,8 +76,19 @@ export function installAir() {
     ShaderChunk.fog_fragment = HAZE;
     const marker = '#elif defined( SHADOWMAP_TYPE_PCF_SOFT )', chunk = ShaderChunk.shadowmap_pars_fragment, at = chunk.indexOf(marker), end = chunk.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', at);
     if (at > 0 && end > 0) ShaderChunk.shadowmap_pars_fragment = `${chunk.slice(0, at)}${SOFT}${chunk.slice(at + marker.length, end)}}\n\n\t\t${chunk.slice(end)}`;
+    // whatever turns its back on the sun is dark without asking the shadow map. Skin and hair let some light through
+    ShaderChunk.lights_fragment_begin = ShaderChunk.lights_fragment_begin.replace('( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap[ i ]', `( receiveShadow && ( directionalLightShadow.shadowRadius > 3.5 || dot( geometryNormal, directLight.direction ) > 0.
+        #ifdef OF_FLESH
+            || fleshShare + hairShare + thinShare > .01
+        #endif
+        ) ) ? getShadow( directionalShadowMap[ i ]`);
     Object.assign(UniformsLib.fog, shared);
     for (const { uniforms } of Object.values(ShaderLib)) if (uniforms.fogColor) Object.assign(uniforms, shared);
+    ShaderLib.points.vertexShader = ShaderLib.points.vertexShader.replace('uniform float size;', 'uniform float size;\nuniform vec2 dotShare;').replace('gl_PointSize = size;', 'gl_PointSize = size * dotShare.x;');
+    ShaderLib.points.uniforms.dotShare = { value: dotShare };
+    ShaderChunk.map_pars_fragment = ShaderChunk.map_pars_fragment.replace('uniform sampler2D map;', 'uniform sampler2D map;\n\tuniform vec2 mapFine;');
+    ShaderChunk.map_fragment = ShaderChunk.map_fragment.replace('texture2D( map, vMapUv )', 'texture2D( map, vMapUv, mapFine.x )');
+    for (const { uniforms } of Object.values(ShaderLib)) if (uniforms.map) uniforms.mapFine = { value: mapFine };
     installSoak();
 }
 

@@ -10,6 +10,7 @@ import { crowdFace } from './face';
 import { bodyShine, cells, clothShine, growHair, hairShine, headShine, layOn, loneShine, markFace, relief, seeded } from './skin';
 import { frizz, softEdge, whiskers } from './strands';
 import { withHabits } from './habits';
+import { simpler, simplifier } from './simplify';
 import { fitMotions, loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
 
 /** Women's models move with the female clips. Everything else uses the male set, which also has the drill. */
@@ -126,13 +127,15 @@ function finish(material: MeshStandardMaterial) {
 function enliven(scene: Object3D, model: string) {
     const meshes: SkinnedMesh[] = [];
     scene.traverse(node => { if (node instanceof SkinnedMesh) meshes.push(node); });
+    // strand by strand it is only drawn near the lens
+    const wear = (hair: SkinnedMesh) => { hair.userData.strands = true; meshes[0].parent?.add(hair); };
     const called = (mesh: SkinnedMesh) => (mesh.material as MeshStandardMaterial).name.split('.')[0];
     for (const mesh of meshes) {
         const name = called(mesh);
         if (name === 'crowd') { markFace(mesh); if (!isBeast(model)) loneShine(mesh); }
         if (name === 'cloth2' && APRONED.has(model)) (mesh.material as MeshStandardMaterial).userData.over = 14;
         if (name === 'body') bodyShine(mesh);
-        if (name === 'opacity') { const edge = softEdge(mesh); if (edge) mesh.parent?.add(edge); }
+        if (name === 'opacity') { const edge = softEdge(mesh); if (edge) wear(edge); }
         if (name !== 'head') continue;
         markFace(mesh);
         headShine(mesh);
@@ -143,11 +146,11 @@ function enliven(scene: Object3D, model: string) {
             const part = called(m);
             if (part !== 'beard' && part !== 'hair') continue;
             const hair = frizz(m, mesh, part === 'hair' ? { tall: .0042, layers: 7, wig: true } : { tall: .0052, layers: 10 });
-            if (hair) { mesh.parent?.add(hair); m.visible = false; }
+            if (hair) { wear(hair); m.visible = false; m.userData.below = true; }
         }
         const beard = meshes.find(m => called(m) === 'beard');
         const jaw = !beard && !BEARDED.has(model) || PAINTED.has(model) || useTier.getState().tier === 'low' ? null : whiskers(mesh, beard && (beard.material as MeshStandardMaterial).color.clone().multiplyScalar(1 / 1.45));
-        if (jaw) mesh.parent?.add(jaw);
+        if (jaw) wear(jaw);
         // women's hair is combed back or falls loose: it has no short edge
         if (model.startsWith('c-') || WOMEN.has(model) || useTier.getState().tier === 'low' || meshes.some(m => ['hair', 'curls'].includes(called(m)))) continue;
         // under a hat only a little shows at the temples and the nape
@@ -159,7 +162,7 @@ function enliven(scene: Object3D, model: string) {
             return false;
         });
         const hair = growHair(mesh, covered ? .003 : .0085);
-        if (hair) mesh.parent?.add(hair);
+        if (hair) wear(hair);
     }
 }
 
@@ -170,7 +173,7 @@ const ready = new Map<string, Figure>();
 export function loadFigure(model: string) {
     let figure = figures.get(model);
     if (!figure) {
-        const read = () => Promise.all([loader.loadAsync(`/people/${model}.glb`), loadMotions(motionsOf(model))]);
+        const read = () => Promise.all([loader.loadAsync(`/people/${model}.glb`), loadMotions(motionsOf(model)), model.startsWith('c-') ? simplifier() : undefined]);
         figure = read().catch(() => new Promise(done => setTimeout(done, 1500)).then(read)).then(([gltf, motions]) => {
             gltf.scene.traverse(node => {
                 if (!(node instanceof Mesh)) return;
@@ -232,7 +235,7 @@ export interface Bake {
     /** First row, frame count, frames per second (negative when it plays once). */
     clips: Partial<Record<ClipName, [number, number, number]>>;
     /** From the finest shape to the simplest. */
-    levels: [fine: BufferGeometry, near: BufferGeometry, far: BufferGeometry];
+    levels: [fine: BufferGeometry, near: BufferGeometry, far: BufferGeometry, speck: BufferGeometry];
     material: MeshStandardMaterial;
 }
 
@@ -285,7 +288,7 @@ export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
     const texture = new DataTexture(data, width, rows, RGBAFormat, FloatType);
     texture.minFilter = texture.magFilter = NearestFilter;
     texture.needsUpdate = true;
-    const bake = { texture, clips, levels: [near.geometry, middle.geometry, far.geometry] as Bake['levels'], material: near.material as MeshStandardMaterial };
+    const bake = { texture, clips, levels: [near.geometry, middle.geometry, far.geometry, simpler(far.geometry, .33)] as Bake['levels'], material: near.material as MeshStandardMaterial };
     bakes.set(key, bake);
     return bake;
 }

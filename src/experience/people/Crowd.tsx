@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
 import {
-    Color, DynamicDrawUsage, Euler, InstancedBufferAttribute, InstancedMesh, Matrix4, MeshDepthMaterial, MeshStandardMaterial, Quaternion, RGBADepthPacking, Vector3,
-    MeshBasicMaterial, PlaneGeometry, type BufferGeometry, type WebGLProgramParametersWithUniforms,
+    Color, DynamicDrawUsage, Euler, InstancedBufferAttribute, InstancedMesh, Matrix4, MeshDepthMaterial, Quaternion, RGBADepthPacking, Vector3,
+    MeshBasicMaterial, PlaneGeometry, BufferGeometry, DoubleSide, type WebGLProgramParametersWithUniforms,
 } from 'three';
 import { softSprite } from '../world/textures';
 import { bakeFigure, isBeast, useFigures, type Bake, type Figure } from './models';
 import type { ClipName } from './clips';
 import { walker, type Mover } from '../walk/walkState';
 import { breeze, wind } from '../look/gust';
+import { picture } from '../look/pace';
 import { useTier, type Tier } from '../look/tier';
 import { packPose, RESTLESS, scatter, secondPose } from './restless';
 import { CLOTH_PLACE, clothFrame, crowdShine } from './skin';
@@ -18,6 +19,8 @@ import { faces } from './face';
 import { Person } from './Person';
 import { clothOf } from './cloth';
 import { blow } from '../director/shake';
+import { cut } from '../director/cut';
+import { inView, openEyes, shadeInView, sunlit } from '../look/sight';
 
 export interface Member {
     /** Model name without the leading "c-". */
@@ -143,29 +146,75 @@ function inject(shader: WebGLProgramParametersWithUniforms, bake: Bake, lit: boo
     shader.vertexShader = vertex;
 }
 
-function build(bake: Bake, geometry: BufferGeometry, count: number) {
-    const shape = geometry.clone();
-    const clip = new InstancedBufferAttribute(new Float32Array(count * 4), 4).setUsage(DynamicDrawUsage);
-    const time = new InstancedBufferAttribute(new Float32Array(count * 3), 3).setUsage(DynamicDrawUsage);
-    const tint = new InstancedBufferAttribute(new Float32Array(count * 3).fill(1), 3).setUsage(DynamicDrawUsage);
-    const look = new InstancedBufferAttribute(new Float32Array(count * 4), 4).setUsage(DynamicDrawUsage);
-    shape.setAttribute('crowdClip', clip);
-    shape.setAttribute('crowdTime', time);
-    shape.setAttribute('crowdTint', tint);
-    shape.setAttribute('crowdLook', look);
-    const material = bake.material.clone();
-    material.onBeforeCompile = shader => inject(shader, bake, true, geometry.userData);
-    material.customProgramCacheKey = () => 'crowd';
-    const mesh = new InstancedMesh(shape, material, count);
-    mesh.instanceMatrix.setUsage(DynamicDrawUsage);
-    const depth = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, map: bake.material.map, alphaTest: .42 });
-    depth.onBeforeCompile = shader => inject(shader, bake, false, geometry.userData);
-    depth.customProgramCacheKey = () => 'crowd-depth';
-    mesh.customDepthMaterial = depth;
-    mesh.castShadow = mesh.receiveShadow = true;
+/** What each copy of a figure needs to know, and how many numbers that takes: place, motion, its clock, the turn of the head, the dye. */
+const KNOWS = [16, 4, 3, 4, 3] as const;
+
+/** Copies of one shape. The points themselves are shared by all crowds. */
+function copies(shapes: readonly BufferGeometry[], count: number) {
+    const lists = KNOWS.map(size => new InstancedBufferAttribute(new Float32Array(count * size), size).setUsage(DynamicDrawUsage));
+    const [, clip, time, look, tint] = lists;
+    const own = shapes.map(shape => {
+        const geometry = new BufferGeometry();
+        for (const [name, attribute] of Object.entries(shape.attributes)) geometry.setAttribute(name, attribute);
+        geometry.setIndex(shape.index);
+        geometry.setAttribute('crowdClip', clip);
+        geometry.setAttribute('crowdTime', time);
+        geometry.setAttribute('crowdTint', tint);
+        geometry.setAttribute('crowdLook', look);
+        return geometry;
+    });
+    const mesh = new InstancedMesh(own[0], undefined, count);
+    mesh.instanceMatrix = lists[0];
     mesh.frustumCulled = false;
     mesh.count = 0;
-    return { mesh, clip, time, tint, look };
+    return { mesh, lists, shapes: own };
+}
+
+type Copies = ReturnType<typeof copies>;
+
+/** Copies one member's numbers from the list of his kind into place `to`. */
+function enlist({ lists }: Copies, cards: Float32Array[], from: number, to: number) {
+    for (let k = 0; k < KNOWS.length; k++) {
+        const size = KNOWS[k], source = cards[k], target = lists[k].array;
+        for (let i = from * size, j = to * size, end = i + size; i < end; i++, j++) target[j] = source[i];
+    }
+}
+
+/** Only what is in use goes to the graphics card. */
+function send({ lists }: Copies, count: number) {
+    if (count) for (const list of lists) {
+        list.clearUpdateRanges();
+        list.addUpdateRange(0, count * list.itemSize);
+        list.needsUpdate = true;
+    }
+}
+
+function build(bake: Bake, count: number) {
+    const finest = bake.levels[0].userData, material = bake.material.clone();
+    material.onBeforeCompile = shader => inject(shader, bake, true, finest);
+    material.customProgramCacheKey = () => 'crowd';
+    const parts = bake.levels.map(shape => {
+        const part = copies([shape], count);
+        part.mesh.material = material;
+        part.mesh.receiveShadow = true;
+        return part;
+    });
+    const depth = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, map: bake.material.map, alphaTest: .42 });
+    depth.onBeforeCompile = shader => inject(shader, bake, false, finest);
+    depth.customProgramCacheKey = () => 'crowd-depth';
+    // the shapes that throw the shadows are only drawn from where the light stands, never from where we look
+    const caster = copies(bake.levels.slice(1), count), { mesh } = caster, lit = { sun: 0, all: 0, lamps: false, news: false };
+    mesh.material = new MeshBasicMaterial({ map: bake.material.map, alphaTest: .42, side: DoubleSide, colorWrite: false, depthWrite: false });
+    mesh.customDepthMaterial = depth;
+    mesh.castShadow = true;
+    // those whose shadow the sun throws into the picture come first in the list; a lamp may light anybody
+    mesh.onBeforeShadow = (...[, , , eye]: unknown[]) => {
+        const sun = eye === sunlit.lens;
+        if (!sun && !lit.lamps) lit.lamps = lit.news = true;
+        mesh.count = sun ? lit.sun : lit.all;
+    };
+    mesh.onAfterShadow = () => { mesh.count = 0; };
+    return { material, depth, parts, caster, lit };
 }
 
 /** Kinds that come with more than one face. Members take turns, so that neighbours differ. */
@@ -197,13 +246,23 @@ interface Squad {
     /** How much faster than recorded each gait must be played so that the feet keep to the ground: women and men step differently. */
     pace: Partial<Record<ClipName, number>>;
     ids: number[];
-    /** Finest shape first, as in the bake. */
-    parts: ReturnType<typeof build>[];
+    /** The four shapes, finest first, and the one that throws the shadows. */
+    drawn: ReturnType<typeof build>;
+    /** What is known of everybody who is there, one after another, and who that is. */
+    cards: Float32Array[];
+    who: Int32Array;
+    present: number;
+    /** For each of them the height, in the units of the crowd. */
+    tall: Float32Array;
+    /** The shape each had last, so that nobody wavers between two. */
+    held: Int8Array;
 }
 
-/** Metres from the eye within which a person gets the finest shape. */
 const AIRY = { airy: true };
-const FINE: Record<Tier, number> = { low: 0, high: 7, ultra: 16 };
+/** How tall a grown person would stand there in the picture, in pixels, down to which each shape is drawn. A lens that brings him near needs the finer one. */
+const TALL: Record<Tier, readonly [number, number, number]> = { low: [Infinity, 72, 32], high: [210, 58, 28], ultra: [112, 50, 24] };
+/** The height of a grown person in metres. */
+const HEIGHT = 1.75;
 
 const at = new Vector3();
 const eye = new Vector3();
@@ -392,7 +451,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
     const asked = useMemo(() => (JSON.parse(text) as Member[]).map(m => m.kind), [text]);
     const kin = useMemo(() => members.map((m, i) => .02 + scatter(i * 1.7 + m.position[0] * .31 + m.position[2] * .17) * .97), [members]);
     const frozen = useMemo(still, []);
-    const fine = FINE[useTier(s => s.tier)];
+    const tier = useTier(s => s.tier);
     const kinds = useMemo(() => [...new Set(members.map(m => `c-${m.kind}`))].sort(), [members]);
     const figures = useFigures(kinds);
     const state = useMemo(() => lives(members), [members]);
@@ -408,15 +467,26 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
             const names = [...ids.flatMap(i => { const clip = members[i].clip ?? 'idle', other = isBeast(kind) ? undefined : secondPose(clip, i); return other ? [clip, other] : [clip]; }), ...(extra ? extra.split(',') as ClipName[] : [])];
             const bake = bakeFigure(figure, names);
             const pace = isBeast(kind) ? {} : Object.fromEntries(Object.entries(STEP).flatMap(([clip, metres]) => { const speed = figure.motions[clip as ClipName]?.speed; return speed ? [[clip, metres / speed]] : []; }));
-            return [{ bake, beast: isBeast(kind), pace, ids, parts: bake.levels.map(shape => build(bake, shape, ids.length)) }];
+            return [{
+                bake, beast: isBeast(kind), pace, ids, drawn: build(bake, ids.length), present: 0,
+                cards: KNOWS.map(size => new Float32Array(ids.length * size)), who: new Int32Array(ids.length), tall: new Float32Array(ids.length), held: new Int8Array(ids.length).fill(-1),
+            }];
         });
     }, [figures, kinds, members, extra]);
     useEffect(() => () => {
-        for (const s of squads) for (const part of s.parts) {
-            part.mesh.geometry.dispose();
-            (part.mesh.material as MeshStandardMaterial).dispose();
-            part.mesh.customDepthMaterial?.dispose();
-            part.mesh.dispose();
+        for (const { drawn, bake } of squads) {
+            for (const { mesh, shapes } of [...drawn.parts, drawn.caster]) {
+                for (const shape of shapes) {
+                    // the points belong to everybody
+                    for (const name of Object.keys(bake.levels[0].attributes)) shape.deleteAttribute(name);
+                    shape.setIndex(null);
+                    shape.dispose();
+                }
+                mesh.dispose();
+            }
+            drawn.material.dispose();
+            drawn.depth.dispose();
+            (drawn.caster.mesh.material as MeshBasicMaterial).dispose();
         }
     }, [squads]);
     // a soft contact shadow under every pair of feet, also where real shadows are switched off
@@ -435,14 +505,16 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
     const [guests, setGuests] = useState<Guest[]>([]);
     useEffect(() => setGuests(old => old.length ? [] : old), [members]);
     const ways = useMemo(() => new Float32Array(members.length * 3), [members.length]), looks = useMemo(() => new Float32Array(members.length * 3), [members.length]);
-    useEffect(() => { tick.current = 0; }, [squads, shadow, detail, fine]);
+    /** From where the crowd was last sorted, and whether somebody has moved since. */
+    const sorted = useMemo(() => ({ lens: new Float64Array(49), stale: true }), []);
+    useEffect(() => { tick.current = 0; sorted.stale = true; }, [squads, shadow, detail, tier, sorted]);
 
     useFrame(({ camera, clock: c }, delta) => {
         const now = frozen ? 0 : c.elapsedTime;
         clock.value = now;
         drive?.(state, now, frozen ? 0 : delta);
         // standing crowds only need sorting by distance now and then
-        const home = squads[0]?.parts[0].mesh.parent;
+        const home = squads[0]?.drawn.parts[0].mesh.parent;
         let stirred = false;
         // someone lying on a bed stays there, and has no shadow under the feet
         const e = home?.matrixWorld.elements, upright = !e || e[5] > .8 * Math.hypot(e[4], e[5], e[6]);
@@ -484,54 +556,107 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
         if (out?.size) stirred = true;
         if (home && !frozen && upright) stirred = lookUp(state, ways, looks, kin, metre, now, Math.min(delta, .1)) || stirred;
         if (!drive && !stirred && tick.current++ % 20) return;
-        let steps = 0;
-        for (const { bake, beast, ids, parts, pace } of squads) {
-            const parent = parts[0].mesh.parent;
-            if (!parent) continue;
-            const count = [0, 0, 0];
-            world.copy(parent.matrixWorld).invert();
-            if (view) { vantage.copy(view.eye).applyMatrix4(world); gaze.copy(view.at).applyMatrix4(world); }
-            eye.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(world);
-            for (const i of ids) {
+        sorted.stale = true;
+        for (const squad of squads) {
+            const { bake, beast, ids, pace, cards, who, tall } = squad, [place, clips, times, turns, tints] = cards;
+            let n = 0;
+            for (const [slot, i] of ids.entries()) {
                 const l = state[i];
                 if (l.hidden || out?.has(i)) { before[i].clip = undefined; continue; }
                 at.set(l.x + ways[i * 3], l.y, l.z + ways[i * 3 + 1]);
-                const away = at.distanceTo(eye) / metre;
-                // a body right against the lens is only a dark shape across the picture
-                if (walker.active && Math.hypot(at.x - eye.x, at.z - eye.z) < metre * (view ? 1.35 : .8)) continue;
-                if (view && upright && inPicture(at.x, at.z, metre, view.wide)) continue;
-                const level = away < Math.min(fine, detail) ? 0 : away < detail ? 1 : 2;
-                const part = parts[level];
-                const slot = count[level]++;
                 turn.setFromEuler(angles.set(l.pitch, l.facing + ways[i * 3 + 2], 0));
                 const height = l.size * metre * stature(l, kin[i], beast), girth = beast ? height : height * (.955 + kin[i] * .1);
-                matrix.compose(at, turn, scale.set(girth, height, girth));
-                part.mesh.setMatrixAt(slot, matrix);
-                if (!l.pitch && upright) {
-                    matrix.elements[13] += .025 * metre;
-                    feet.setMatrixAt(steps++, matrix);
-                }
+                matrix.compose(at, turn, scale.set(girth, height, girth)).toArray(place, n * 16);
                 const row = bake.clips[l.clip] ?? bake.clips.idle!;
                 const other = beast ? undefined : secondPose(l.clip, i);
                 const rate = beast ? l.rate : l.rate * (pace[WALKS[l.clip] ?? l.clip] ? pace[WALKS[l.clip] ?? l.clip]! / l.size : FREE.has(l.clip) ? .87 + kin[i] * .26 : 1);
                 const left = leave(before[i], l.clip, row, other && bake.clips[other], l.since, rate, now, kin[i]);
-                part.clip.setXYZW(slot, row[0], row[1], row[2], left > 0 ? -before[i].from - 1 : other ? packPose(bake.clips[other]) : 0);
-                part.time.setXYZ(slot, l.since, rate, beast ? 0 : kin[i]);
-                part.look.setXYZW(slot, beast ? 0 : looks[i * 3], beast ? 0 : looks[i * 3 + 1], beast ? 0 : looks[i * 3 + 2], left);
-                part.tint.setXYZ(slot, l.tint.r, l.tint.g, l.tint.b);
+                clips.set([row[0], row[1], row[2], left > 0 ? -before[i].from - 1 : other ? packPose(bake.clips[other]) : 0], n * 4);
+                times.set([l.since, rate, beast ? 0 : kin[i]], n * 3);
+                turns.set([beast ? 0 : looks[i * 3], beast ? 0 : looks[i * 3 + 1], beast ? 0 : looks[i * 3 + 2], left], n * 4);
+                tints.set([l.tint.r, l.tint.g, l.tint.b], n * 3);
+                tall[n] = height * HEIGHT;
+                who[n++] = slot;
+            }
+            squad.present = n;
+        }
+    });
+
+    // who is in the picture is only known once the lens has come to rest
+    useFrame(({ camera, size }) => {
+        const home = squads[0]?.drawn.parts[0].mesh.parent;
+        if (!home) return;
+        camera.updateMatrixWorld();
+        home.updateWorldMatrix(true, false);
+        const { lens } = sorted, { view } = company, e = home.matrixWorld.elements;
+        let moved = sorted.stale || !cut.warm || squads.some(s => s.drawn.lit.news);
+        for (const [k, m] of [camera.matrixWorld, camera.projectionMatrix, home.matrixWorld].entries()) for (let i = 0; i < 16; i++) {
+            if (lens[k * 16 + i] === m.elements[i]) continue;
+            lens[k * 16 + i] = m.elements[i];
+            moved = true;
+        }
+        const lines = size.height * picture.share;
+        if (lens[48] !== lines) moved = true;
+        lens[48] = lines;
+        if (!moved) return;
+        sorted.stale = false;
+        openEyes(camera);
+        const upright = e[5] > .8 * Math.hypot(e[4], e[5], e[6]), large = home.matrixWorld.getMaxScaleOnAxis(), scaled = metre * large;
+        const steps = TALL[tier], coarser = Math.min(1.25, Math.max(.7, 26 / detail)), zoom = camera.projectionMatrix.elements[5] * lines / 2;
+        eye.setFromMatrixPosition(camera.matrixWorld);
+        if (view) { vantage.copy(view.eye); gaze.copy(view.at); }
+        let feetSeen = 0;
+        for (const { drawn: { parts, caster, lit }, cards, who, present, tall: heights, held, beast } of squads) {
+            const count = [0, 0, 0, 0];
+            let sunny = 0, near = 0;
+            const others: number[] = [], places = cards[0];
+            lit.news = false;
+            for (let n = 0; n < present; n++) {
+                const c = n * 16, u = places[c + 12], v = places[c + 13], w = places[c + 14], tall = heights[n] * large, reach = tall * (beast ? 1.5 : 1.25), slot = who[n];
+                const x = e[0] * u + e[4] * v + e[8] * w + e[12], foot = e[1] * u + e[5] * v + e[9] * w + e[13], y = foot + tall * .5, z = e[2] * u + e[6] * v + e[10] * w + e[14];
+                // a body right against the lens is only a dark shape across the picture
+                if (walker.active && Math.hypot(x - eye.x, z - eye.z) < scaled * (view ? 1.35 : .8)) continue;
+                if (view && upright && inPicture(x, z, scaled, view.wide)) continue;
+                const pixels = HEIGHT * scaled * zoom / Math.max(.01, Math.hypot(x - eye.x, y - eye.y, z - eye.z)), last = held[slot];
+                let level = 3;
+                for (let k = 0; k < 3; k++) if (pixels > steps[k] * (k ? coarser : 1) * (last < 0 || last === k ? .96 : last < k ? .96 : 1.04)) { level = k; break; }
+                held[slot] = level;
+                if (inView(x, y, z, reach)) {
+                    enlist(parts[level], cards, n, count[level]++);
+                    // someone lying on a bed or thrown over has no shadow under the feet
+                    if (upright && Math.abs(places[c + 4]) + Math.abs(places[c + 6]) < .001 * places[c + 5]) {
+                        for (let k = 0; k < 16; k++) feet.instanceMatrix.array[feetSeen * 16 + k] = places[c + k];
+                        feet.instanceMatrix.array[feetSeen++ * 16 + 13] += .025 * metre;
+                    }
+                }
+                if (!shadow || tier === 'low') continue;
+                if (sunlit.lens && shadeInView(x, y, z, reach, Math.max(0, foot) + tall + 3 * scaled)) { enlist(caster, cards, n, sunny++); near = Math.max(near, pixels); } else if (lit.lamps) others.push(n);
             }
             for (const [level, part] of parts.entries()) {
                 part.mesh.count = count[level];
-                part.mesh.visible = count[level] > 0;
-                part.mesh.castShadow = shadow;
-                part.mesh.instanceMatrix.needsUpdate = part.clip.needsUpdate = part.time.needsUpdate = part.tint.needsUpdate = part.look.needsUpdate = true;
+                // everything is shown to the card once before the curtain rises
+                part.mesh.visible = count[level] > 0 || !cut.warm;
+                send(part, count[level]);
             }
+            lit.sun = lit.all = sunny;
+            // a lamp in the room may throw the shadow of somebody who stands behind the lens
+            for (const n of others) enlist(caster, cards, n, lit.all++);
+            // without a sun it stays in the list until the first lamp asks for it
+            caster.mesh.visible = shadow && tier !== 'low' && (lit.all > 0 || !cut.warm || !sunlit.lens && !lit.lamps);
+            // the finer the shadow, the finer the shape it needs
+            caster.mesh.geometry = caster.shapes[lit.lamps || tier === 'ultra' && near > 150 ? 0 : near > steps[2] * coarser ? 1 : 2];
+            send(caster, lit.all);
         }
-        feet.count = steps;
-        feet.instanceMatrix.needsUpdate = true;
-    });
+        feet.count = feetSeen;
+        feet.visible = feetSeen > 0 || !cut.warm;
+        if (feetSeen) {
+            feet.instanceMatrix.clearUpdateRanges();
+            feet.instanceMatrix.addUpdateRange(0, feetSeen * 16);
+            feet.instanceMatrix.needsUpdate = true;
+        }
+    }, .2);
 
-    return <group userData={AIRY}><primitive object={feet} />{squads.map(s => <group key={s.parts[0].mesh.uuid}>{s.parts.map(part => <primitive key={part.mesh.uuid} object={part.mesh} />)}</group>)}
+    return <group userData={AIRY}><primitive object={feet} />{squads.map(({ drawn: { parts, caster } }) => <group key={caster.mesh.uuid}>{[...parts, caster].map(({ mesh }) => <primitive key={mesh.uuid} object={mesh} />)}</group>)}
         {guests.map(g => <Person key={g.who} model={`c-${g.kind}`} who={g.who} position={g.at} rotation={g.facing} metre={g.metre} clip={g.clip} phase={kin[g.i] * 9} tint={g.tint} watch>
             <mesh rotation-x={-Math.PI / 2} position-y={.025 * metre} renderOrder={1}><planeGeometry args={[1.15 * metre, .95 * metre]} /><meshBasicMaterial map={softSprite()} color="#15131a" transparent opacity={.5} depthWrite={false} /></mesh>
         </Person>)}</group>;

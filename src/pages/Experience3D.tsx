@@ -1,8 +1,8 @@
 /* Full-screen cinematic 3D experience: /experience/:chapterId */
-import { Component, Suspense, lazy, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Component, Suspense, lazy, type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useExperience, useCurrentBeat } from '../experience/store';
 import { getExperienceScript } from '../experience/scripts';
 import { localizeScript } from '../experience/localizeScript';
@@ -21,8 +21,10 @@ import { ExperienceOverlay } from '../experience/ui/Overlay';
 import { Batch } from '../experience/look/Batch';
 import { Draw, Warm } from '../experience/look/Warm';
 import { Finish } from '../experience/look/Finish';
+import { fitScreen, Gearbox, picture, setGear } from '../experience/look/pace';
 import { pickTier, useTier, type Tier } from '../experience/look/tier';
 import { installSurfaces } from '../experience/look/surfaces';
+import { nearFirst } from '../experience/look/order';
 import { installAir } from '../experience/look/air';
 import { loadPhotos } from '../experience/look/photo';
 import '../experience/ui/timur.css';
@@ -55,14 +57,28 @@ class ChronicleSceneBoundary extends Component<{ children: ReactNode; fallback: 
     render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-function SceneHealth({ limit, onReady, onSlow }: {
-    /** Seconds a frame may take before it counts as slow; 0 when there is nothing left to give up. */
-    limit: number;
-    onReady: () => void;
-    onSlow: () => void;
-}) {
-    const limits = useRef({ frames: 0, slow: 0, calm: 0, waited: 0 });
-    useFrame((_, delta) => {
+/** Seconds a frame may take, when a smaller picture no longer helps, before the scene gives up shadows or effects. */
+const LIMIT: Record<Tier, number> = { ultra: .03, high: .065, low: 0 };
+
+/** Keeps the scene moving on any machine: it is drawn smaller where that is enough and plainer only where it is not. */
+function SceneHealth({ tier, onReady, onSlow, onShare }: { tier: Tier; onReady: () => void; onSlow: () => void; onShare: (share: number) => void }) {
+    const limits = useRef({ slow: 0, calm: 0, waited: 0, start: 0, work: 0 });
+    const gears = useMemo(() => new Gearbox(tier), [tier]), limit = LIMIT[tier];
+    const lines = useThree(s => s.size.height);
+    // without a last pass that enlarges it, the whole canvas is made smaller
+    const fit = useCallback(() => { if (tier === 'low') onShare(fitScreen(lines)); }, [tier, lines, onShare]);
+    useLayoutEffect(fit, [fit]);
+    useFrame(() => { limits.current.start = performance.now(); }, -20);
+    // a slower machine draws the shadows anew in every other picture only
+    const odd = useRef(false), shadowMap = useThree(s => s.gl.shadowMap);
+    useEffect(() => () => { shadowMap.autoUpdate = true; }, [shadowMap]);
+    useFrame(() => {
+        shadowMap.autoUpdate = picture.gear < 2 || cut.closed || !cut.warm;
+        odd.current = !odd.current;
+        shadowMap.needsUpdate = odd.current;
+    }, .95);
+    useFrame(() => { limits.current.work = (performance.now() - limits.current.start) / 1000; }, 2);
+    useFrame(({ gl }, delta) => {
         const current = limits.current;
         // the curtain rises when the first people have arrived, or after a few seconds without them
         if (current.calm < 3) {
@@ -71,8 +87,10 @@ function SceneHealth({ limit, onReady, onSlow }: {
             if (current.waited > 4 && cut.warm) current.calm = 3;
             if (current.calm === 3) onReady();
         }
-        current.frames++;
-        if (!limit || current.frames < 90 || document.hidden) return;
+        if (document.hidden || cut.closed || cut.loading || !cut.warm) { gears.rest(); return; }
+        const drawn = tier === 'low' ? lines : gl.domElement.height;
+        if (gears.turn(delta, current.work, drawn)) fit();
+        if (!limit || !gears.spent(drawn)) return;
         current.slow = delta > limit ? current.slow + 1 : Math.max(0, current.slow - 2);
         if (current.slow === 40) onSlow();
     });
@@ -119,6 +137,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
         useTier.setState({ tier });
         return tier;
     });
+    const [share, setShare] = useState(1);
     useLayoutEffect(() => { useTier.setState({ tier: quality }); }, [quality]);
     const phase = useExperience((s) => s.phase);
     const activeScript = useExperience((s) => s.script?.chapterId);
@@ -127,8 +146,12 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
     useClearLabels(sceneReady);
     const [sceneAttempt, setSceneAttempt] = useState(0);
     const markReady = useCallback(() => setSceneReady(true), []);
-    const lowerQuality = useCallback(() => setQuality('low'), []);
-    const easeQuality = useCallback(() => setQuality(now => now === 'ultra' ? 'high' : 'low'), []);
+    const lowerQuality = useCallback(() => { setGear('low', 0); setQuality('low'); }, []);
+    const easeQuality = useCallback(() => {
+        const next = quality === 'ultra' ? 'high' : 'low';
+        setGear(next, 0);
+        setQuality(next);
+    }, [quality]);
     const retryScene = () => {
         setSceneReady(false);
         lowerQuality();
@@ -238,10 +261,13 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
             frameloop={away ? 'never' : 'always'}
             fallback={CUSTOM_UI_EPISODES.has(script.chapterId) ? undefined : retry}
             shadows={quality === 'low' ? false : 'soft'}
-            dpr={quality === 'low' ? 1 : [1, quality === 'ultra' ? 2 : 1.5]}
+            dpr={quality === 'low' ? share : [1, quality === 'ultra' ? 2 : 1.5]}
             camera={{ position: [170, 95, 170], fov: 50, near: 0.5, far: 4200 }}
             gl={{ antialias: quality === 'low', powerPreference: 'high-performance' }}
             onCreated={({ gl }) => {
+                gl.setOpaqueSort(nearFirst);
+                // asking for the log of each program holds everything up until the card has built it
+                gl.debug.checkShaderErrors = import.meta.env.DEV;
                 const context = gl.getContext();
                 const info = context.getExtension('WEBGL_debug_renderer_info');
                 const renderer = info ? String(context.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
@@ -252,7 +278,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
             <Suspense fallback={null}>
                 <SceneContent quality={quality} ready={sceneReady} />
                 <Arrived />
-                <SceneHealth key={quality} limit={quality === 'ultra' ? .034 : quality === 'high' ? .065 : 0} onReady={markReady} onSlow={easeQuality} />
+                <SceneHealth key={quality} tier={quality} onReady={markReady} onSlow={easeQuality} onShare={setShare} />
             </Suspense>
         </Canvas>
     ));
