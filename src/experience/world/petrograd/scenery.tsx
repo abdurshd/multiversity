@@ -6,6 +6,7 @@ import type { Vec3 } from '../../types';
 
 import { photographed } from '../../look/photo';
 import { seeded, type Model, type Part, type Shape } from './model';
+import { refold } from '../../look/refold';
 
 const shapes: Shape[] = ['box', 'taper', 'pole', 'head', 'rim', 'light'];
 
@@ -118,10 +119,13 @@ export function Surface({ position, size, rotation, finish, repeat, tint }: {
 export function Banner({ position, width, length, outside, animate }: {
     position: Vec3; width: number; length: number; outside?: boolean; animate: boolean;
 }) {
-    const ref = useRef<THREE.Mesh<THREE.PlaneGeometry>>(null);
+    const ref = useRef<THREE.Mesh<THREE.PlaneGeometry>>(null), hung = useRef<THREE.PlaneGeometry>(null);
     useFrame(({ clock }) => {
         if (!ref.current) return;
         const geometry = ref.current.geometry;
+        // no wind moves it indoors: it is folded once
+        if (hung.current === geometry && !(outside && animate)) return;
+        hung.current = geometry;
         const positions = geometry.attributes.position;
         const uv = geometry.attributes.uv;
         const t = animate ? clock.elapsedTime : 0;
@@ -131,7 +135,7 @@ export function Banner({ position, width, length, outside, animate }: {
             positions.setZ(i, .065 * Math.sin(u * 15 + v * 1.5) + (outside ? .18 * v * Math.sin(t * 1.8 + u * 6 + v * 2) : 0));
         }
         positions.needsUpdate = true;
-        geometry.computeVertexNormals();
+        refold(geometry);
     });
     return <group position={position}>
         <mesh position={[0, .08, 0]} rotation={[0, 0, Math.PI / 2]}>

@@ -3,9 +3,10 @@
 import { useEffect, useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import {
-    Box3, BufferAttribute, BufferGeometry, Color, Group, Matrix3, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Vector3, type InterleavedBufferAttribute, type Object3D, type Texture,
+    Box3, BufferAttribute, BufferGeometry, Color, Group, Matrix3, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Vector3, type InstancedMesh, type InterleavedBufferAttribute, type Object3D, type Texture,
 } from 'three';
 import { cut } from '../director/cut';
+import { Groves, isWood, standing } from './grove';
 
 /** Corners one piece may have before it is worth asking whether the eye or the sun sees it at all. */
 const PIECE = 48000;
@@ -45,14 +46,6 @@ function plain(o: Object3D): o is Mesh<BufferGeometry, Plain> {
 /** Whether a press on it, or on what it belongs to, means something. */
 function handled(o: Object3D | null) {
     for (; o; o = o.parent) if ((o as Object3D & { __r3f?: { eventCount?: number } }).__r3f?.eventCount) return true;
-    return false;
-}
-
-function standing(o: Object3D, scene: Object3D) {
-    for (let up: Object3D | null = o; up; up = up.parent) {
-        if (!up.visible) return false;
-        if (up === scene) return true;
-    }
     return false;
 }
 
@@ -132,7 +125,7 @@ function join(parts: Part[], keep: boolean) {
 export function Batch() {
     const scene = useThree(s => s.scene);
     const home = useMemo(() => { const g = new Group(); g.matrixAutoUpdate = false; g.name = 'still'; return g; }, []);
-    const state = useMemo(() => ({ sheaves: [] as Sheaf[], seen: new WeakMap<Mesh, Matrix4>(), lively: new WeakMap<Mesh, number>(), wait: .05 }), []);
+    const state = useMemo(() => ({ sheaves: [] as Sheaf[], seen: new WeakMap<Mesh, Matrix4>(), lively: new WeakMap<Mesh, number>(), wait: .05, groves: new Groves(home) }), [home]);
 
     useEffect(() => { if (import.meta.env.DEV) Object.assign(window, { stage: { scene, state } }); }, [scene, state]);
     useEffect(() => () => {
@@ -141,6 +134,7 @@ export function Batch() {
             home.remove(mesh); mesh.geometry.dispose(); (mesh.material as Plain).dispose();
         }
         state.sheaves = [];
+        state.groves.clear();
     }, [state, home]);
 
     // runs last of all that moves things, first of all that draws
@@ -170,19 +164,24 @@ export function Batch() {
             return false;
         });
 
+        state.groves.check(scene);
+
         state.wait -= Math.min(delta, .1);
         if (state.wait > 0 || !cut.shown) return;
         state.wait = cut.closed || !cut.warm ? .1 : .7;
-        const heaps = new Map<string, Part[]>();
+        const heaps = new Map<string, Part[]>(), woods: InstancedMesh[] = [];
         scene.traverseVisible(o => {
-            if (!plain(o) || (state.lively.get(o) ?? 0) > 2 || handled(o)) return;
+            const wood = isWood(o);
+            if (!wood && !plain(o) || (state.lively.get(o) ?? 0) > 2 || handled(o)) return;
             const before = state.seen.get(o);
             if (!before || !before.equals(o.matrixWorld)) { state.seen.set(o, (before ?? new Matrix4()).copy(o.matrixWorld)); return; }
+            if (wood) { woods.push(o); return; }
             const material = o.material, key = `${mark(material)}|${o.castShadow}|${o.receiveShadow}`;
             const heap = heaps.get(key);
             const part: Part = { mesh: o, material, shape: o.geometry, layers: o.layers.mask, place: o.matrixWorld.clone(), from: 0, count: 0, glow: glowOf(material), opacity: material.opacity, colour: material.color.getHex() };
             if (heap) heap.push(part); else heaps.set(key, [part]);
         });
+        state.groves.gather(woods);
         for (const heap of heaps.values()) {
             if (heap.length < 3) continue;
             // one heap at a time, no larger than a card likes to swallow

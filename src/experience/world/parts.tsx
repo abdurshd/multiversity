@@ -8,6 +8,7 @@ import { SNOWED } from '../look/foliage';
 import { bannerTexture, brickTexture, domeTexture, feltTexture, mosaicTexture, softSprite } from './textures';
 import { resting, townsfolk } from '../people/casting';
 import { Crowd, type Live, type Member } from '../people/Crowd';
+import { refold } from '../look/refold';
 
 // ─── Palette ───────────────────────────────────────────────────────────────
 export const PALETTE = {
@@ -512,7 +513,7 @@ export function Banner({
             const heading = Math.atan2(camera.position.x, camera.position.z) * 0.6;
             mast.current.rotation.y = heading + Math.sin(t * 0.66) * 0.16;
         } else {
-            clothRef.current.geometry.computeVertexNormals();
+            refold(clothRef.current.geometry);
         }
     });
     return (

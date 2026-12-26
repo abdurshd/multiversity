@@ -6,6 +6,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import type { BattleSide } from '../types';
 import { flagTexture, type FlagKind } from '../world/civilwar';
 import type { BattleState, Unit } from './battleSim';
+import { refold } from '../look/refold';
 
 type Paint = (g: CanvasRenderingContext2D, w: number, h: number) => void;
 const disc = (g: CanvasRenderingContext2D, x: number, y: number, r: number) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
@@ -152,8 +153,8 @@ export function Colours({ sim, side, color, lane, stand: post }: { sim: BattleSt
             at.setXYZ(i, x * (1 - free * .07) + Math.sin(run) * .05 * free, y - free * free * .35 + Math.sin(t * 2.1 + x) * .06 * free, (Math.sin(run) * .25 + Math.sin(x * 5.3 - t * 7.1 + y * 1.7) * .055 + Math.sin(y * 2 + t * 2.7) * .08) * tug * (.45 + free * .55));
         }
         at.needsUpdate = true;
-        sheet.computeVertexNormals();
-        stream(cravat.attributes.position, t); cravat.attributes.position.needsUpdate = true; cravat.computeVertexNormals();
+        refold(sheet);
+        stream(cravat.attributes.position, t); cravat.attributes.position.needsUpdate = true; refold(cravat);
         if (tails.current && cloth.current) { tails.current.rotation.y = cloth.current.rotation.y + .25; tails.current.visible = cloth.current.visible; }
         if (post) {
             // it would hang before the sights of a gun he serves

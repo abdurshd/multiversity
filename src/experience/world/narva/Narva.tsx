@@ -26,6 +26,7 @@ import { groundNoise, softSprite } from '../textures';
 import { buildHermann, buildIvangorod, LIMESTONE } from './fortress';
 import { buildArm, buildArmFoot, buildBanks, buildBridge, buildCaravan, buildDrum, buildLampPost, buildLoaves, buildRoadSign, buildSack, buildShop, buildSledge, CARAVAN_GLOW, DECK, LAMPS, SHOP, WATER } from './kit';
 import { buildGreenLorry, buildGreyLorry, buildRedLorry, buildWaitingFlour } from './lorry';
+import { refold } from '../../look/refold';
 
 const NARVA_METRE = 1.75;
 const M = NARVA_METRE, SIZE = .97, HALF = Math.PI / 2, PI = Math.PI;
@@ -111,7 +112,7 @@ function Flag({ at }: { at: Vec3 }) {
         return g.setAttribute('color', new BufferAttribute(paint, 3)).translate(1.65, 0, 0);
     }, []);
     useEffect(() => () => shape.dispose(), [shape]);
-    useFrame(({ clock }) => { const p = shape.attributes.position, t = calm ? 1 : clock.elapsedTime * 3; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setZ(i, Math.sin(x * 2.1 - t) * .24 * x / 3.3); } p.needsUpdate = true; shape.computeVertexNormals(); });
+    useFrame(({ clock }) => { const p = shape.attributes.position, t = calm ? 1 : clock.elapsedTime * 3; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setZ(i, Math.sin(x * 2.1 - t) * .24 * x / 3.3); } p.needsUpdate = true; refold(shape); });
     return <group position={at}><mesh position-y={4} castShadow><cylinderGeometry args={[.05, .07, 8, 8]} /><meshStandardMaterial color="#b9bcbd" roughness={.5} /></mesh><mesh geometry={shape} position={[.05, 6.8, 0]}><meshStandardMaterial vertexColors side={DoubleSide} roughness={.85} /></mesh></group>;
 }
 
