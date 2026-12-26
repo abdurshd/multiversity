@@ -58,6 +58,20 @@ function finish<T extends DataTexture | DataArrayTexture>(texture: T) {
     return texture;
 }
 
+/** Its pixels are only there while they are being sent: the card keeps them, and for another canvas they are made once more. */
+function sheet(make: () => Uint8Array<ArrayBuffer>) {
+    let made: Uint8Array<ArrayBuffer> | null = null;
+    const texture = new DataTexture(null, SIDE, SIDE, RGBAFormat);
+    texture.image = {
+        width: SIDE, height: SIDE,
+        get data() {
+            if (!made) setTimeout(() => { made = null; });
+            return made ??= make();
+        },
+    };
+    return finish(texture);
+}
+
 // ─── Fine structure for everything painted in one colour ────────────────────
 export const LAYER = { plaster: 0, wood: 1, stone: 2 } as const;
 
@@ -98,15 +112,18 @@ export function photographed(name: Photo, tint: string, repeat: readonly [number
             // a very pale tint is only there to be multiplied, so it leaves room for the bright grains
             return Uint8ClampedArray.from({ length: 256 }, (_, v) => Math.min(aim, 224) * (v / mean) ** contrast);
         });
-        const data = new Uint8Array(photo.length), [red, green, blue] = curves;
-        for (let y = 0; y < SIDE; y++) for (let x = 0; x < SIDE; x++) {
-            const from = (turned ? (SIDE - 1 - x) * SIDE + y : y * SIDE + x) * 4, to = (y * SIDE + x) * 4;
-            data[to] = red[photo[from]];
-            data[to + 1] = green[photo[from + 1]];
-            data[to + 2] = blue[photo[from + 2]];
-            data[to + 3] = flat ? 255 : photo[from + 3];
-        }
-        texture = finish(new DataTexture(data, SIDE, SIDE, RGBAFormat));
+        const [red, green, blue] = curves;
+        texture = sheet(() => {
+            const data = new Uint8Array(photo.length);
+            for (let y = 0; y < SIDE; y++) for (let x = 0; x < SIDE; x++) {
+                const from = (turned ? (SIDE - 1 - x) * SIDE + y : y * SIDE + x) * 4, to = (y * SIDE + x) * 4;
+                data[to] = red[photo[from]];
+                data[to + 1] = green[photo[from + 1]];
+                data[to + 2] = blue[photo[from + 2]];
+                data[to + 3] = flat ? 255 : photo[from + 3];
+            }
+            return data;
+        });
         texture.colorSpace = SRGBColorSpace;
         if (!flat) texture.userData.relief = DEPTH[name];
         if (name === 'grass') texture.userData.turf = tint;
@@ -124,13 +141,15 @@ export function reliefOf(name: Photo, turned = false): Texture | null {
     if (!texture) {
         const photo = prints.get(name);
         if (!photo) return null;
-        const data = new Uint8Array(photo.length);
-        for (let y = 0; y < SIDE; y++) for (let x = 0; x < SIDE; x++) {
-            const from = (turned ? (SIDE - 1 - x) * SIDE + y : y * SIDE + x) * 4, to = (y * SIDE + x) * 4;
-            data[to] = data[to + 1] = data[to + 2] = photo[from + 3];
-            data[to + 3] = 255;
-        }
-        texture = finish(new DataTexture(data, SIDE, SIDE, RGBAFormat));
+        texture = sheet(() => {
+            const data = new Uint8Array(photo.length);
+            for (let y = 0; y < SIDE; y++) for (let x = 0; x < SIDE; x++) {
+                const from = (turned ? (SIDE - 1 - x) * SIDE + y : y * SIDE + x) * 4, to = (y * SIDE + x) * 4;
+                data[to] = data[to + 1] = data[to + 2] = photo[from + 3];
+                data[to + 3] = 255;
+            }
+            return data;
+        });
         developed.set(key, texture);
     }
     return texture;
