@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import {
-    Color, DynamicDrawUsage, Euler, InstancedBufferAttribute, InstancedMesh, Matrix4, MeshDepthMaterial, Quaternion, RGBADepthPacking, Vector3,
-    MeshBasicMaterial, PlaneGeometry, BufferGeometry, DoubleSide, type WebGLProgramParametersWithUniforms,
+    Color, DynamicDrawUsage, Euler, InstancedBufferAttribute, InstancedMesh, Layers, Matrix4, MeshDepthMaterial, Quaternion, RGBADepthPacking, Vector3,
+    MeshBasicMaterial, PlaneGeometry, BufferGeometry, DoubleSide, type WebGLProgramParametersWithUniforms, type WebGLRenderer,
 } from 'three';
 import { softSprite } from '../world/textures';
 import { bakeFigure, isBeast, useFigures, type Bake, type Figure } from './models';
@@ -189,7 +189,13 @@ function send({ lists }: Copies, count: number) {
     }
 }
 
-function build(bake: Bake, count: number) {
+/** Seen by the lamps and the sun, and passed over when the picture itself is drawn. */
+class ShadeOnly extends Layers {
+    constructor(private gl: WebGLRenderer) { super(); }
+    test(eye: Layers) { return !!this.gl.getRenderTarget()?.texture.name.endsWith('.shadowMap') && super.test(eye); }
+}
+
+function build(bake: Bake, count: number, gl: WebGLRenderer) {
     const finest = bake.levels[0].userData, material = bake.material.clone();
     material.onBeforeCompile = shader => inject(shader, bake, true, finest);
     material.customProgramCacheKey = () => 'crowd';
@@ -207,6 +213,7 @@ function build(bake: Bake, count: number) {
     mesh.material = new MeshBasicMaterial({ map: bake.material.map, alphaTest: .42, side: DoubleSide, colorWrite: false, depthWrite: false });
     mesh.customDepthMaterial = depth;
     mesh.castShadow = true;
+    mesh.layers = new ShadeOnly(gl);
     // those whose shadow the sun throws into the picture come first in the list; a lamp may light anybody
     mesh.onBeforeShadow = (...[, , , eye]: unknown[]) => {
         const sun = eye === sunlit.lens;
@@ -451,6 +458,7 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
     const asked = useMemo(() => (JSON.parse(text) as Member[]).map(m => m.kind), [text]);
     const kin = useMemo(() => members.map((m, i) => .02 + scatter(i * 1.7 + m.position[0] * .31 + m.position[2] * .17) * .97), [members]);
     const frozen = useMemo(still, []);
+    const gl = useThree(s => s.gl);
     const tier = useTier(s => s.tier);
     const kinds = useMemo(() => [...new Set(members.map(m => `c-${m.kind}`))].sort(), [members]);
     const figures = useFigures(kinds);
@@ -468,11 +476,11 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
             const bake = bakeFigure(figure, names);
             const pace = isBeast(kind) ? {} : Object.fromEntries(Object.entries(STEP).flatMap(([clip, metres]) => { const speed = figure.motions[clip as ClipName]?.speed; return speed ? [[clip, metres / speed]] : []; }));
             return [{
-                bake, beast: isBeast(kind), pace, ids, drawn: build(bake, ids.length), present: 0,
+                bake, beast: isBeast(kind), pace, ids, drawn: build(bake, ids.length, gl), present: 0,
                 cards: KNOWS.map(size => new Float32Array(ids.length * size)), who: new Int32Array(ids.length), tall: new Float32Array(ids.length), held: new Int8Array(ids.length).fill(-1),
             }];
         });
-    }, [figures, kinds, members, extra]);
+    }, [figures, kinds, members, extra, gl]);
     useEffect(() => () => {
         for (const { drawn, bake } of squads) {
             for (const { mesh, shapes } of [...drawn.parts, drawn.caster]) {

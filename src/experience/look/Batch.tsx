@@ -3,10 +3,12 @@
 import { useEffect, useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import {
-    BufferAttribute, BufferGeometry, Color, Group, Matrix3, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Vector3, type InterleavedBufferAttribute, type Object3D, type Texture,
+    Box3, BufferAttribute, BufferGeometry, Color, Group, Matrix3, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Vector3, type InterleavedBufferAttribute, type Object3D, type Texture,
 } from 'three';
 import { cut } from '../director/cut';
 
+/** Corners one piece may have before it is worth asking whether the eye or the sun sees it at all. */
+const PIECE = 48000;
 const LARGEST = 14000, FULL = 260000, KNOWN = new Set(['position', 'normal', 'uv', 'color']);
 type Plain = MeshStandardMaterial | MeshBasicMaterial;
 
@@ -52,6 +54,27 @@ function standing(o: Object3D, scene: Object3D) {
         if (up === scene) return true;
     }
     return false;
+}
+
+const cornersOf = ({ shape }: Part) => shape.index?.count ?? shape.attributes.position.count;
+const middles = new Box3(), across = new Vector3();
+
+/** Parts that stand near each other stay together, so that what lies behind the eye can be left out. */
+function pieces(parts: { part: Part; middle: Vector3 }[]): Part[][] {
+    const whole = parts.reduce((sum, { part }) => sum + cornersOf(part), 0);
+    if (whole <= PIECE || parts.length < 4) return [parts.map(({ part }) => part)];
+    middles.setFromPoints(parts.map(({ middle }) => middle)).getSize(across);
+    const along = across.x > across.z ? 'x' : 'z';
+    if (across[along] < 1) return [parts.map(({ part }) => part)];
+    parts.sort((a, b) => a.middle[along] - b.middle[along]);
+    let half = 0, i = 0;
+    while (i < parts.length - 1 && half < whole / 2) half += cornersOf(parts[i++].part);
+    return [...pieces(parts.slice(0, i)), ...pieces(parts.slice(i))];
+}
+
+function middleOf({ shape, place }: Part) {
+    if (!shape.boundingSphere) shape.computeBoundingSphere();
+    return shape.boundingSphere!.center.clone().applyMatrix4(place);
 }
 
 const p = new Vector3(), n = new Vector3(), turn = new Matrix3(), size = new Vector3(), tint = new Color();
@@ -140,9 +163,10 @@ export function Batch() {
         }
         if (state.sheaves.some(sheaf => !sheaf.parts.length)) state.sheaves = state.sheaves.filter(sheaf => {
             if (sheaf.parts.length) return true;
-            home.remove(sheaf.mesh);
-            sheaf.mesh.geometry.dispose();
-            (sheaf.mesh.material as Plain).dispose();
+            const { mesh } = sheaf;
+            home.remove(mesh);
+            mesh.geometry.dispose();
+            if (!state.sheaves.some(other => other.parts.length && other.mesh.material === mesh.material)) (mesh.material as Plain).dispose();
             return false;
         });
 
@@ -170,18 +194,21 @@ export function Batch() {
                 parts.push(part);
             }
             if (parts.length < 3) continue;
-            const material = parts[0].material.clone();
+            const [{ material: first, mesh: { castShadow, receiveShadow } }] = parts, material = first.clone();
             material.color.set('#ffffff');
             material.vertexColors = true;
-            material.userData = { ...parts[0].material.userData, joined: true };
-            const mesh = new Mesh(join(parts, false), material);
-            mesh.castShadow = parts[0].mesh.castShadow;
-            mesh.receiveShadow = parts[0].mesh.receiveShadow;
-            mesh.matrixAutoUpdate = false;
-            mesh.userData.twin = true;
-            for (const part of parts) part.mesh.layers.mask = 0;
-            home.add(mesh);
-            state.sheaves.push({ mesh, parts });
+            material.userData = { ...first.userData, joined: true };
+            for (const piece of pieces(parts.map(part => ({ part, middle: middleOf(part) })))) {
+                if (piece.length < 2) continue;
+                const mesh = new Mesh(join(piece, false), material);
+                mesh.castShadow = castShadow;
+                mesh.receiveShadow = receiveShadow;
+                mesh.matrixAutoUpdate = false;
+                mesh.userData.twin = true;
+                for (const part of piece) part.mesh.layers.mask = 0;
+                home.add(mesh);
+                state.sheaves.push({ mesh, parts: piece });
+            }
         }
     }, .5);
     return <primitive object={home} />;

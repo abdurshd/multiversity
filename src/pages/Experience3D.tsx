@@ -260,7 +260,7 @@ function HistoricalExperience3D({ script }: { script: ExperienceScript | null })
             key={sceneAttempt}
             frameloop={away ? 'never' : 'always'}
             fallback={CUSTOM_UI_EPISODES.has(script.chapterId) ? undefined : retry}
-            shadows={quality === 'low' ? false : 'soft'}
+            shadows={quality === 'low' ? false : quality === 'ultra' ? 'soft' : 'percentage'}
             dpr={quality === 'low' ? share : [1, quality === 'ultra' ? 2 : 1.5]}
             camera={{ position: [170, 95, 170], fov: 50, near: 0.5, far: 4200 }}
             gl={{ antialias: quality === 'low', powerPreference: 'high-performance' }}

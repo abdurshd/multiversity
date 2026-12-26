@@ -64,6 +64,33 @@ const SOFT = /* glsl */ `
     } else {
 `;
 
+/* On other machines the card itself compares the depths of the sun, four by four with one read each: the same soft edge from four reads
+   instead of sixteen. Such a map can only be compared, not read, which the shadow above needs. See `shadeMap` in Sun.tsx. */
+const COMPARED = /* glsl */ `
+#ifdef SHADOWMAP_TYPE_PCF
+    float getShadow( sampler2DShadow shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
+        vec3 at = shadowCoord.xyz / shadowCoord.w;
+        at.z += shadowBias;
+        if ( any( greaterThan( abs( at.xy - .5 ), vec2( .5 ) ) ) || at.z > 1. ) return 1.;
+        vec2 texel = 1. / shadowMapSize, f = fract( at.xy * shadowMapSize + .5 ), mid = at.xy - f * texel;
+        vec2 less = 2. - f, more = 1. + f, low = mid + ( 1. / less - 1. ) * texel, high = mid + ( f / more + 1. ) * texel;
+        float lit = less.x * less.y * textureLod( shadowMap, vec3( low, at.z ), 0. ) + more.x * less.y * textureLod( shadowMap, vec3( high.x, low.y, at.z ), 0. )
+            + less.x * more.y * textureLod( shadowMap, vec3( low.x, high.y, at.z ), 0. ) + more.x * more.y * textureLod( shadowMap, vec3( high, at.z ), 0. );
+        return mix( 1., lit / 9., shadowIntensity );
+    }
+#endif
+`;
+
+function softenShadows() {
+    const hard = '#if defined( SHADOWMAP_TYPE_PCF )', soft = '#elif defined( SHADOWMAP_TYPE_PCF_SOFT )', maps = 'uniform sampler2D directionalShadowMap[ NUM_DIR_LIGHT_SHADOWS ];';
+    const chunk = ShaderChunk.shadowmap_pars_fragment, from = chunk.indexOf(hard), at = chunk.indexOf(soft), end = chunk.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', at);
+    if (from < 0 || at < from || end < at) return;
+    const even = chunk.slice(at + soft.length, end);
+    ShaderChunk.shadowmap_pars_fragment = `${chunk.slice(0, from)}${hard}${even}${SOFT}${even}}\n\n\t\t${chunk.slice(end)}`
+        .replace(maps, `#ifdef SHADOWMAP_TYPE_PCF\n\t\tuniform sampler2DShadow directionalShadowMap[ NUM_DIR_LIGHT_SHADOWS ];\n\t\t#else\n\t\t${maps}\n\t\t#endif`)
+        .replace('float getShadow(', `${COMPARED}\n\tfloat getShadow(`);
+}
+
 let installed = false;
 
 /** Must run before the first material is drawn. */
@@ -74,8 +101,7 @@ export function installAir() {
     ShaderChunk.fog_vertex = ShaderChunk.fog_vertex.replace('vFogDepth = - mvPosition.z;', `vFogDepth = - mvPosition.z;\n\t${RAY}`);
     ShaderChunk.fog_pars_fragment = ShaderChunk.fog_pars_fragment.replace('varying float vFogDepth;', 'varying float vFogDepth;\n\tvarying vec3 vAirRay;\n\tuniform vec4 airSun;\n\tuniform vec3 airGlow;\n\tuniform vec4 airAway;');
     ShaderChunk.fog_fragment = HAZE;
-    const marker = '#elif defined( SHADOWMAP_TYPE_PCF_SOFT )', chunk = ShaderChunk.shadowmap_pars_fragment, at = chunk.indexOf(marker), end = chunk.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', at);
-    if (at > 0 && end > 0) ShaderChunk.shadowmap_pars_fragment = `${chunk.slice(0, at)}${SOFT}${chunk.slice(at + marker.length, end)}}\n\n\t\t${chunk.slice(end)}`;
+    softenShadows();
     // whatever turns its back on the sun is dark without asking the shadow map. Skin and hair let some light through
     ShaderChunk.lights_fragment_begin = ShaderChunk.lights_fragment_begin.replace('( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap[ i ]', `( receiveShadow && ( directionalLightShadow.shadowRadius > 3.5 || dot( geometryNormal, directLight.direction ) > 0.
         #ifdef OF_FLESH

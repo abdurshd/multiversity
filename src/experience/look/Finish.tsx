@@ -1,9 +1,9 @@
 /* The last step of every picture: contact shadows, glow, light shafts, lens focus and film colour. */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
+import { Bloom, EffectComposer, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { DepthOfFieldEffect, ToneMappingMode, type EffectComposer as Composer } from 'postprocessing';
-import { Vector2, Vector3, type Uniform } from 'three';
+import { Vector2, Vector3, type PerspectiveCamera, type Uniform } from 'three';
 import { useExperience } from '../store';
 import type { EnvironmentId } from '../types';
 import { SunBeams } from './beams';
@@ -14,7 +14,7 @@ import { filmOf, lightOf } from './light';
 import { useSkyMood } from './skyMood';
 import { daylight, portrait, refocus, subjects } from './subjects';
 import { useVisit } from '../story/visit';
-import { thrift } from './contact';
+import { Contact } from './contact';
 import { Enlarge } from './Enlarge';
 import { fitPicture } from './pace';
 
@@ -59,6 +59,14 @@ function useBeams() {
         beams.aim(spot.x * .5 + .5, spot.y * .5 + .5, Math.max(0, facing - .35) * .62, daylight.colour);
     });
     return beams;
+}
+
+/** The soft dark where things meet. Half the size is plenty for something this soft. */
+function Meeting({ fine }: { fine: boolean }) {
+    const place = useThree(s => s.scene), eye = useThree(s => s.camera) as PerspectiveCamera;
+    const contact = useMemo(() => new Contact(place, eye, fine ? 32 : 16), [place, eye, fine]);
+    useEffect(() => () => contact.dispose(), [contact]);
+    return <primitive object={contact} />;
 }
 
 function Beams() {
@@ -108,12 +116,11 @@ export function Finish({ ultra, environment, fighting, edge }: { ultra: boolean;
     // a talk face to face has a soft background on every card that runs these effects
     const near = !!useVisit();
     const [composer, enlarge] = useEnlarge();
-    const contact = useCallback((pass: Parameters<typeof thrift>[0] | null) => { if (pass) thrift(pass); }, []);
     return <>
         <FaceLight />
         {/* effects that read the depth need the multisampled buffer: without it the depth is read while it is still being written to */}
         <EffectComposer ref={composer} key={ultra ? 'ultra' : near ? 'near' : 'high'} multisampling={ultra ? 4 : near ? 2 : 0} enableNormalPass={false}>
-            <N8AO ref={contact} halfRes={!ultra} aoRadius={2.4} distanceFalloff={1} intensity={1.9} quality={ultra ? 'high' : 'medium'} color="#1c2129" />
+            <Meeting fine={ultra} />
             {ultra ? <Beams /> : <></>}
             {ultra || near ? <Lens /> : <></>}
             <Bloom intensity={ultra ? .46 : .38} luminanceThreshold={1.04} luminanceSmoothing={.2} mipmapBlur />
