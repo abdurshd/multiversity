@@ -4,6 +4,7 @@ import type { BattleConfig } from '../types';
 import type { SADDLE } from '../people/casting';
 import { sound } from '../audio/sound';
 import { callCompany, companyAtHand, joinField, leaveField, useBattleHud, type BattleState } from './battleSim';
+import { leaveGun, serveGun, siteGuns } from './gunnery';
 
 interface Commander {
     /** A named figure, or a crowd figure when it begins with "c-". */
@@ -40,17 +41,22 @@ export const captain = {
     since: 0,
     /** Where a finger has sent him; keys take precedence. */
     goal: null as { x: number; z: number } | null,
+    /** The gun he is on his way to, or -1. */
+    bound: -1,
     /** What stands on the field, once it has been measured. */
     plan: null as Clearance | null,
 };
 
 /** For every square of the plan the nearest one where a man can stand under the open sky. */
 let open: Int32Array | null = null;
+/** Squares where branches hang so low that they would fill the picture. */
+let leaves: Uint8Array | null = null;
+const leafy = (x: number, z: number) => { const { plan } = captain, k = plan && leaves ? square(plan, x, z) : -1; return k >= 0 && leaves?.[k] === 1; };
 /** Where armies pass under an arch, a roof does not close the way. */
 const GATES = new Set(['china-campaign', 'bastille']);
 
 /** Measures what stands on the field, once the scene is there. */
-export function layOut(sim: BattleState, plan: Clearance) {
+export function layOut(sim: BattleState, plan: Clearance, trees?: Clearance) {
     const { wide, deep, wall, low, high, left, top } = plan, roofs = !GATES.has(sim.config.id);
     const height = sim.deployment?.elevation, next = new Int32Array(wide * deep).fill(-1), queue: number[] = [];
     for (let k = 0; k < next.length; k++) {
@@ -64,6 +70,17 @@ export function layOut(sim: BattleState, plan: Clearance) {
     }
     captain.plan = plan;
     open = next;
+    leaves = trees ? Uint8Array.from(next, (_, k) => {
+        const ground = height?.(left + (k % wide + .5) * CELL, top + (Math.floor(k / wide) + .5) * CELL) ?? 0;
+        return trees.low[k] - ground < 5 && trees.high[k] - ground > 2.4 ? 1 : 0;
+    }) : null;
+    const bare = (x: number, z: number) => { const k = square(plan, x, z), y = height?.(x, z) ?? 0; return k < 0 || next[k] === k && !leaves?.[k] && (high[k] - y < 1 || low[k] - y > 9); };
+    // the guns look for ground where nothing is built and nothing hides the enemy
+    if (sim.time === 0) {
+        const sited = siteGuns(sim.config, sim.deployment, (x, z) => { const k = square(plan, x, z); return k < 0 || next[k] === k; },
+            bare);
+        sim.guns.forEach((gun, i) => { if (sited[i]) { const { x, z, heading, lift, aim } = sited[i]; Object.assign(gun, { x, z, heading, lift, aim }); } });
+    }
 }
 
 const CELL = 1.2;
@@ -92,12 +109,13 @@ export function outside(x: number, z: number) {
 /** A place near by with room around him and a free view from behind. */
 function clearing(sim: BattleState) {
     const from = { x: captain.x, z: captain.z }, face = towardsFoe(sim), back = captain.mounted ? 11 : 8;
-    for (let ring = 0; ring < 16; ring++) for (let i = 0; i < Math.max(1, ring * 5); i++) {
+    for (const strict of [true, false]) for (let ring = 0; ring < 16; ring++) for (let i = 0; i < Math.max(1, ring * 5); i++) {
         const a = face + Math.PI + (i % 2 ? 1 : -1) * Math.ceil(i / 2) / Math.max(1, ring * 5) * Math.PI * 2, x = from.x + Math.sin(a) * ring * 2.2, z = from.z + Math.cos(a) * ring * 2.2;
         let free = Math.abs(x) < 98 && Math.abs(z) < 98;
         for (let d = 0; free && d <= back; d += 1) free = !shut(x - Math.sin(face) * d, z - Math.cos(face) * d);
         for (let d = 2; free && d <= 14; d += 2) free = !shut(x + Math.sin(face) * d, z + Math.cos(face) * d);
         for (let k = 0; free && k < 6; k++) free = !shut(x + Math.sin(k) * 2.2, z + Math.cos(k) * 2.2);
+        for (let d = -back; free && strict && d <= 12; d += 1.2) free = !leafy(x + Math.sin(face) * d, z + Math.cos(face) * d);
         if (free) { captain.x = x; captain.z = z; return; }
     }
 }
@@ -142,11 +160,33 @@ export function changeView() {
         captain.heading = towardsFoe(sim);
         captain.speed = 0;
         captain.goal = null;
+        captain.bound = -1;
         if (!joinField(sim, captain.x, captain.z, captain.heading, captain.mounted)) return;
         captain.since = 0;
         useBattleHud.setState({ ground: true, manualView: false, hurt: 0 });
     }
     sound.cue('choose');
+}
+
+/** To the nearest gun that is free, and behind its barrel once he is there; again, and he steps back from it. */
+export function toTheGun() {
+    const { sim } = captain;
+    if (!sim?.leader || !sim.guns.length || useBattleHud.getState().paused) return;
+    sound.cue('order');
+    if (sim.gunner >= 0) { leaveGun(sim); captain.goal = null; useBattleHud.setState({ serving: false }); return; }
+    // the guns on the flanks look past the own line
+    const near = sim.guns.slice(0, 2).map((gun, i) => [Math.hypot(gun.x - captain.x, gun.z - captain.z), i] as const).sort((a, b) => a[0] - b[0])[0];
+    captain.bound = near[1];
+    if (!standTo()) { const gun = sim.guns[near[1]]; captain.goal = { x: gun.x - Math.sin(gun.heading) * 7, z: gun.z - Math.cos(gun.heading) * 7 }; }
+}
+/** Takes over the gun he is bound for if he has come close enough. */
+export function standTo(always = false) {
+    const { sim, bound } = captain, gun = sim?.guns[bound];
+    if (!sim || !gun || !always && Math.hypot(gun.x - captain.x, gun.z - captain.z) > 13) return false;
+    captain.bound = -1;
+    captain.goal = null;
+    if (sim.leader && sim.leader.follow >= 0) callCompany(sim, -1);
+    return serveGun(sim, bound);
 }
 
 /** "Follow me": the nearest company closes up behind him; again, and it carries on alone. */

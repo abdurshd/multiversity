@@ -30,7 +30,7 @@ export function Berline({ at, turn = 0 }: { at: Vec3; turn?: number }) {
 /** Four horses in two pairs, blown after the long road. */
 const TEAM: Member[] = [[-0.72, 5, 'draught'], [0.76, 5.15, 'horse-dark'], [-0.76, 8.9, 'horse'], [0.72, 9.1, 'draught']].map(([x, z, kind], i) => ({ kind: kind as string, position: [x as number, 0, z as number], facing: i % 2 ? 0.05 : -0.04, clip: 'idle', phase: i * 1.9 }));
 
-function RoadGate() {
+export function RoadGate() {
     return (
         <group position={[0, 0, -16]}>
             <Wall at={[-5.46, 4.54, 0]} size={[3.56, 9.08, 4.2]} color="#a69889" />

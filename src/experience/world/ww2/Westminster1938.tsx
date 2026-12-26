@@ -18,7 +18,7 @@ function GasMasks() {
         const random = mulberry32(9), out: Member[] = [
             { kind: 'brodie', position: [-15.6, 0, 26.6], facing: .3, clip: 'present', tint: '#5d6470', phase: 1 }, { kind: 'brodie', position: [-9, 0, 26.4], facing: -.3, clip: 'talk', tint: '#5d6470', phase: 4 },
             { kind: 'tailored-woman', position: [-14.8, 0, 32.6], facing: 3.2, clip: 'listen', phase: 2 }, { kind: 'girl', position: [-12.9, 0, 33], facing: 2.9, clip: 'look', phase: 1 },
-            { kind: 'coat-woman', position: [-8.6, 0, 32.4], facing: 3.5, clip: 'talk2', phase: 5 }, { kind: 'boy', position: [-10.4, 0, 33.1], facing: 3, clip: 'idle', phase: 6 },
+            { kind: 'skirt-woman', position: [-8.6, 0, 32.4], facing: 3.5, clip: 'talk2', phase: 5 }, { kind: 'boy', position: [-10.4, 0, 33.1], facing: 3, clip: 'idle', phase: 6 },
         ];
         // the queue bends away to the west and back to the pavement, clear of the lawn where the walk begins
         for (let i = 0; i < 13; i++) {
@@ -37,7 +37,7 @@ function NewsStand() {
     const people = useMemo<Member[]>(() => [
         { kind: 'cap-worker', position: [35.4, 0, 27.2], facing: -.2, clip: 'urge', phase: 2 },
         { kind: 'suit-hat', position: [30.6, 0, 33], facing: 2.4, clip: 'think', tint: '#4d4a46', phase: 1 }, { kind: 'coat-man', position: [33.4, 0, 34.4], facing: 3.1, clip: 'listen', tint: '#5b5348', phase: 4 },
-        { kind: 'cloche-woman', position: [36.2, 0, 33.8], facing: -2.6, clip: 'argue', phase: 3 }, { kind: 'cap-man', position: [38.6, 0, 32], facing: -2, clip: 'nod', tint: '#4d5a4c', phase: 6 },
+        { kind: 'utility-woman', position: [36.2, 0, 33.8], facing: -2.6, clip: 'argue', phase: 3 }, { kind: 'cap-man', position: [38.6, 0, 32], facing: -2, clip: 'nod', tint: '#4d5a4c', phase: 6 },
         { kind: 'skirt-woman', position: [28, 0, 35.4], facing: 1.9, clip: 'talk', phase: 7 },
     ], []);
     return <group>

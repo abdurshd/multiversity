@@ -140,8 +140,11 @@ const SCENES: Partial<Record<EnvironmentId, PlaceId>> = {
     'union-square-1991': 'moscow',
     'union-hall-1991': 'moscow',
     'covid-hospital': 'wuhan',
+    'covid-lane': 'wuhan',
+    'covid-flat': 'wuhan',
     'covid-depot': 'wuhan',
     'earth-2100': 'lagos',
+    'lagos-gate-2100': 'lagos',
 };
 
 export const placeOf = (environment: EnvironmentId | undefined) => environment && SCENES[environment];

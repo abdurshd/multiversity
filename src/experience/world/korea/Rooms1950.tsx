@@ -149,7 +149,7 @@ const BENCH: { x: number; z: number; y: number; turn: number; seat: number }[] =
 const HOUSE: Member[] = [
     ...BENCH.map(({ x, z, y, turn }, i): Member => ({ kind: ['suit-man', 'suit-elder', 'suit-broad', 'suit-man', 'suit-elder', 'suit-broad', 'officer'][(i * 5 + (i >> 3)) % 7], position: [x, y, z], facing: turn, clip: (i * 7) % 5 === 0 ? 'clap' : 'sit', phase: i * 1.31 % 9, tint: ['#454952', '#5a554c', '#3b3f48', '#6a6256', '#50565e', '#4a4038'][(i * 3) % 6] })),
     { kind: 'suit-elder', position: [-.75, 1.62, -6.7], facing: 0, clip: 'sit', phase: 2, tint: '#3d4048' }, { kind: 'suit-broad', position: [.75, 1.62, -6.7], facing: 0, clip: 'sit', phase: 5, tint: '#4a4640' },
-    ...Array.from({ length: 22 }, (_, i): Member => ({ kind: ['suit-man', 'suit-woman', 'suit-elder', 'tailored-woman'][i % 4], position: [-10.4 + i * .99, 4.55, -8.6], facing: 0, clip: i % 4 ? 'sit' : 'clap', phase: i * 1.7 % 9, tint: ['#5a5f68', '#7a5a5c', '#4d4f55', '#66707a'][(i * 3) % 4] })),
+    ...Array.from({ length: 22 }, (_, i): Member => ({ kind: ['suit-man', 'tailored-woman', 'suit-elder', 'tailored-woman'][i % 4], position: [-10.4 + i * .99, 4.55, -8.6], facing: 0, clip: i % 4 ? 'sit' : 'clap', phase: i * 1.7 % 9, tint: ['#5a5f68', '#7a5a5c', '#4d4f55', '#66707a'][(i * 3) % 4] })),
     ...[[-2.7, -5.1], [-1.5, -4.7], [1.5, -4.7], [2.7, -5.1]].map(([x, z], i): Member => ({ kind: 'suit-man', position: [x, .3, z], facing: 0, clip: 'desk', phase: i * 2, tint: '#4a4f58' })),
 ];
 function chamber() {

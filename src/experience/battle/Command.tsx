@@ -39,7 +39,7 @@ const gold = new THREE.Color('#ffe08a'), going = new THREE.Color('#8fe9ff');
 
 export function Command({ sim, elevation }: { sim: BattleState; elevation: (x: number, z: number) => number }) {
     const canvas = useThree(s => s.gl.domElement), camera = useThree(s => s.camera);
-    const open = useBattleHud(s => !s.intro && !s.paused && !s.targeting && !s.outcome);
+    const open = useBattleHud(s => !s.serving && !s.intro && !s.paused && !s.targeting && !s.outcome);
     const hover = useRef<{ x: number; z: number } | null>(null);
     /** Clicked on by the player: it takes the next order wherever that is. */
     const chosen = useRef(-1);

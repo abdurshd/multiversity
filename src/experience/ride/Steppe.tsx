@@ -143,7 +143,7 @@ function Caravan() {
 
 const PACK = 7, HIPS = [[.11, .56, .3], [-.11, .56, .3], [.09, .62, -.42], [-.09, .62, -.42]] as const, foreleg = buildWolfLeg(false), hindleg = buildWolfLeg(true);
 /** Wolves keep pace on the high ground for a while and then think better of it. */
-function Wolves() {
+export function Wolves() {
     const run = useRun();
     const wolf = (i: number, p: Pose) => {
         const { track, going: { z, speed }, clock } = run, near = smooth(z, 496, 548) * (1 - smooth(z, 640, 700));

@@ -127,7 +127,7 @@ function Column() {
 // ─── Those on foot ─────────────────────────────────────────────────────────
 const RANKS = 9, BLUE = ['#5a6f98', '#53678e', '#62779f'];
 const FOOT: Member[] = MARCHERS.flatMap((_, g) => Array.from({ length: RANKS * 2 }, (_, i): Member => ({ kind: 'soldier-1914', position: [0, 0, 0], clip: 'march', phase: (i % 2) * .1 + g, tint: BLUE[(i * 7 + g) % 3] })));
-const FAMILY: Member[] = [{ kind: 'draught', position: [0, 0, 0], clip: 'walk', size: 1 }, { kind: 'elder-coat', position: [0, 0, 0], clip: 'walk', tint: '#4d4a45' }, { kind: 'coat-woman', position: [0, 0, 0], clip: 'walk', phase: .7, tint: '#5f4a4d' }, { kind: 'girl', position: [0, 0, 0], clip: 'walk', phase: .3, size: .72 }];
+const FAMILY: Member[] = [{ kind: 'draught', position: [0, 0, 0], clip: 'walk', size: 1 }, { kind: 'elder-coat', position: [0, 0, 0], clip: 'walk', tint: '#4d4a45' }, { kind: 'victorian-woman-2', position: [0, 0, 0], clip: 'walk', phase: .7, tint: '#5f4a4d' }, { kind: 'girl', position: [0, 0, 0], clip: 'walk', phase: .3, size: .72 }];
 /** Where each of them walks beside the cart: aside and ahead of its middle. */
 const PLACES = [[0, 3.1], [1.15, 2.2], [1.25, -1.2], [1.2, -2.3]];
 const WAGONS: Member[] = [...CARTS, null].flatMap((_, c) => FAMILY.map((m): Member => ({ ...m, phase: (m.phase ?? 0) + c * .4 })));
@@ -276,7 +276,7 @@ const inside = () => canvasTexture('ride-window', 128, (ctx, s) => {
 });
 /** Where the light of our own lamps lies on the gravel: how far ahead, how wide, how long, how bright. */
 const POOLS = [[6.4, 5.4, 8, .5], [12.5, 10.5, 14, .55], [22, 14, 20, .36]] as const;
-function Beams() {
+export function Beams({ cab = true }: { cab?: boolean }) {
     const shape = useMemo(() => fan(17, 2.3), []);
     useEffect(() => () => shape.dispose(), [shape]);
     const run = useRun(), pools = useRef<Group>(null);
@@ -288,8 +288,8 @@ function Beams() {
     }));
     return <>
         <group ref={pools}>{POOLS.map(([ahead, wide, long, dense]) => <mesh key={ahead} renderOrder={3}><planeGeometry args={[wide, long]} /><meshBasicMaterial map={softSprite()} color="#f0a34e" transparent opacity={dense} blending={AdditiveBlending} depthWrite={false} fog={false} /></mesh>)}</group>
-        <mesh position={[0, 1.73, -2.352]} rotation={[0, Math.PI, 0]}><planeGeometry args={[.58, .28]} /><meshBasicMaterial map={inside()} /></mesh>
-        {[-.86, .86].map(x => <mesh key={x} position={[x, 1.72, -.42]}><boxGeometry args={[.1, .14, .145]} /><meshBasicMaterial color="#ffc56e" /></mesh>)}
+        {cab && <mesh position={[0, 1.73, -2.352]} rotation={[0, Math.PI, 0]}><planeGeometry args={[.58, .28]} /><meshBasicMaterial map={inside()} /></mesh>}
+        {cab && [-.86, .86].map(x => <mesh key={x} position={[x, 1.72, -.42]}><boxGeometry args={[.1, .14, .145]} /><meshBasicMaterial color="#ffc56e" /></mesh>)}
         {[-.5, .5].map(s => <mesh key={s} geometry={shape} position={[s, .98, 2.16]} rotation={[0, s * .1, 0]} renderOrder={4}><meshBasicMaterial map={shaft()} color="#ffc37a" transparent opacity={.3} blending={AdditiveBlending} side={DoubleSide} depthWrite={false} fog={false} /></mesh>)}
         {[-.5, .5].map(s => <sprite key={s} position={[s, .98, 2.2]} scale={.8}><spriteMaterial map={softSprite()} color="#ffc37a" transparent opacity={.5} blending={AdditiveBlending} depthWrite={false} /></sprite>)}
     </>;

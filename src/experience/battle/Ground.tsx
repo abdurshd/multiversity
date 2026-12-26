@@ -30,7 +30,8 @@ const PAINT = /* glsl */ `
         float burnt = smoothstep(.08, .74, worn.g + (fine - .5) * .34 + (grit - .5) * .2) * mudWays.y;
         // where water runs there is nothing to tread
         mud *= smoothstep(mudRiver.y, mudRiver.y + 4., abs(vField.y - mudRiver.x) + (1. - mudRiver.z) * 99.);
-        mudWet = mud * smoothstep(.56, .72, broad + (1. - grit) * .1) * mudWays.z;
+        // after rain the puddles spread
+        mudWet = min(1., mud * smoothstep(.56, .72, broad + (1. - grit) * .1 + (mudWays.z - 1.) * .2) * mudWays.z);
         vec3 soil = mudTone * (.72 + fine * .34 + grit * .26) * (1. - mudWet * .36);
         diffuseColor.rgb = mix(soil, charTone * (.6 + grit * .8), burnt);
         vec2 edge = 1. - smoothstep(vec2(${(WIDE / 2 - 14).toFixed(1)}), vec2(${(WIDE / 2).toFixed(1)}), abs(vField));
@@ -48,7 +49,7 @@ const RELIEF = /* glsl */ `
     }`;
 
 /** `street` ground only burns; sand and snow are scuffed rather than muddy. */
-export function Ground({ field, tone, kind, compact }: { field: BattleDeployment; tone: THREE.Color; kind: 'soil' | 'loose' | 'street'; compact: boolean }) {
+export function Ground({ field, tone, kind, compact, wet = false }: { wet?: boolean; field: BattleDeployment; tone: THREE.Color; kind: 'soil' | 'loose' | 'street'; compact: boolean }) {
     const shape = useMemo(() => {
         const height = field.elevation, cells = height ? compact ? 70 : 140 : 1;
         const g = new THREE.PlaneGeometry(WIDE, WIDE, cells, cells).rotateX(-Math.PI / 2), at = g.attributes.position, even = new Float32Array(at.count).fill(1);
@@ -71,7 +72,7 @@ export function Ground({ field, tone, kind, compact }: { field: BattleDeployment
         const river = field.objective.terrain === 'river';
         const uniforms = {
             ...tread, mudTone: { value: tone.clone() }, charTone: { value: new THREE.Color('#1d1813') },
-            mudWays: { value: new THREE.Vector4(kind === 'street' ? 0 : 1, kind === 'street' ? .8 : 1, kind === 'soil' ? 1 : 0, kind === 'soil' ? .84 : .6) },
+            mudWays: { value: new THREE.Vector4(kind === 'street' ? 0 : 1, kind === 'street' ? .8 : 1, kind === 'soil' ? wet ? 1.9 : 1 : 0, kind === 'soil' ? wet ? .93 : .84 : .6) },
             mudRiver: { value: new THREE.Vector3(field.objective.at[1], 7, river ? 1 : 0) },
         };
         m.onBeforeCompile = shader => {
@@ -85,7 +86,7 @@ export function Ground({ field, tone, kind, compact }: { field: BattleDeployment
         };
         m.customProgramCacheKey = () => compact ? 'battle-ground-plain' : 'battle-ground';
         return m;
-    }, [field, tone, kind, compact]);
+    }, [field, tone, kind, compact, wet]);
     useEffect(() => () => shape.dispose(), [shape]);
     useEffect(() => () => material.dispose(), [material]);
     return <mesh geometry={shape} material={material} receiveShadow renderOrder={-1} userData={SKIP} dispose={null} />;

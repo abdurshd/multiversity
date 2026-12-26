@@ -26,6 +26,12 @@
     "skip_ride": "Skip ride",
     "next": "Continue"
   },
+  "sneak": {
+    "around": "Take the long way round",
+    "walk": "Walk",
+    "hush": "Quietly",
+    "low": "Crouch"
+  },
   "explore": {
     "continue": "Continue ➤",
     "close": "Close"
@@ -175,7 +181,12 @@
       "hill": "Back to the hill",
       "follow": "Follow me",
       "stay": "Stay here",
-      "carried": "You are hit. Your men carry you back."
+      "carried": "You are hit. Your men carry you back.",
+      "smoothbore": "To the gun",
+      "fieldgun": "To the gun",
+      "mortar": "To the mortar",
+      "trebuchet": "To the trebuchet",
+      "leave": "Step back"
     }
   },
   "ending": {
@@ -209,13 +220,26 @@
     "history_broken_sub": "A new timeline branches off here."
   },
   "walk": {
-    "overview": "Overview",
-    "on_foot": "Walk",
-    "places": "Places",
-    "hint": "Click or tap the ground to walk there. W A S D also works.",
-    "go_to": "Go to: {{place}}",
+    "overview": "View from above",
+    "on_foot": "Back to the street",
+    "reveal": "Show my goal and the places (Tab)",
+    "talk_to": "Talk to {{name}}",
     "stay": "Keep looking around",
-    "back": "Carry on"
+    "back": "Carry on",
+    "rest": {
+      "bench": "Sit down",
+      "fire": "Warm your hands",
+      "door": "Ring the bell",
+      "cart": "Push the cart",
+      "pump": "Work the pump"
+    },
+    "leave": {
+      "bench": "Get up",
+      "fire": "Move on",
+      "door": "Move on",
+      "cart": "Let go",
+      "pump": "Move on"
+    }
   },
   "dispatch": {
     "history": "Historical choice",
@@ -248,14 +272,16 @@
     "replay": "Replay tutorial",
     "reset": "Hints will appear again as you play.",
     "intro": "Walk the streets, hear witnesses and decide what happens next. In wartime, command the battle. At the end, compare your world with history.",
-    "walk": "Click the ground or use W A S D to walk, and hold Shift to run. Drag to look around.",
+    "walk": "W A S D or a click on the ground to walk, Shift to run. Drag to look around.",
     "walkTouch": "Tap the ground to walk. Drag to look around.",
-    "talk": "Approach a marker and tap its name to talk or inspect. Gold moves the story forward.",
+    "talk": "Go up to a person or a thing and press E, or click its sign. The golden sign leads the story on; Tab shows it again. C walks slowly. H clears the picture for a photograph.",
     "choice": "Click an option to choose it. ◆ marks the historical choice.",
     "map": "The star marks the battle. Follow the colored routes, then enter the field.",
     "orders": "Click the field to send the nearest men there. The orders below need time to recharge.",
     "field": "W A S D to move, Shift to run. Drag to look around. Click where your men should attack.",
     "fieldTouch": "Tap the ground to move and drag to look around. Call your men with “Follow me”.",
+    "gun": "Aim with the mouse, click to fire once the mark lights up.",
+    "gunTouch": "Drag to aim, tap to fire once the mark lights up.",
     "ending": "Open your record to see the worlds you found. Rewind a decision to try another path.",
     "coach": "In-game hints",
     "sound": "Use the speaker in the corner to turn voice and sound on or off."
@@ -266,7 +292,6 @@
     "item0": "Register",
     "item2": "Supplies",
     "found": "Evidence",
-    "witness": "Fictional witness",
     "decide": "Decide now",
     "record": "See what changed",
     "reinforcements": "Starting strength · {{change}}"
@@ -291,5 +316,84 @@
     "clinic": "Ward monitor",
     "network": "Console",
     "water": "Water records"
+  },
+  "words": {
+    "senate-1825": {
+      "onlooker": "They have stood there since morning, and nobody has given them an order yet.",
+      "mother": "My son is in the third rank. He went out without his gloves."
+    },
+    "senate-1825-dusk": {
+      "onlooker": "They have brought up cannon. Go home while there is still light.",
+      "mother": "I brought him bread. They will not let me through to the ranks."
+    },
+    "samarkand-day": {
+      "paper": "Samarkand paper, polished until the pen glides. Feel it, that costs nothing.",
+      "melons": "Autumn melons, kept hanging in the dark. They only grow sweeter."
+    },
+    "munich-1923": {
+      "wages": "I carried my wages home in a laundry basket. By evening they buy half as much.",
+      "shutters": "When they march, I put up the shutters. It is cheaper than new glass.",
+      "shop": "Closed! And yesterday's prices no longer count."
+    },
+    "berlin-1948": {
+      "counting": "One lands every few minutes, day and night. I only wake up when it goes quiet.",
+      "coal": "That one is carrying coal. You can tell by the faces of the men who unload it."
+    },
+    "reykjavik-1986": {
+      "photograph": "Two days in the rain for one photograph of a door.",
+      "ghost": "The house is haunted, they say. A British ambassador had it sold because of that."
+    },
+    "seoul-1983": {
+      "nights": "I have slept here for nine nights. Perhaps somebody will read my sheet today.",
+      "scar": "Do you know anyone called Park, from Hamhung? He would have a scar on his chin."
+    },
+    "covid-city": {
+      "neighbour": "My neighbour coughs all night. I knock on the wall, and he knocks back.",
+      "shopping": "One metre, please. I am shopping for my mother, she is eighty-one.",
+      "flat": "Leave it on the step, please. Thank you. Are you keeping well?"
+    },
+    "ai-campus": {
+      "cleaner": "I clean that building at night. The lights in it never go out.",
+      "father": "My daughter asks whether it dreams. I told her to ask it herself."
+    },
+    "ai-city": {
+      "bus": "My bus drives itself now. I still say good morning to it.",
+      "painter": "I painted shop signs for twenty years. Now I teach people to do it for pleasure."
+    },
+    "earth-2100": {
+      "street": "My grandmother's street is under that water. On Sundays we sail over it.",
+      "shade": "Take some shade while you can. It will be hotter by noon."
+    },
+    "mars-2150": {
+      "dust": "Forty days without a dust storm. Do not say it aloud.",
+      "born": "I was born here. Earth is the blue star my mother looks for."
+    },
+    "western-front": {
+      "larks": "When the guns stop, you can hear larks. That is the worst of it.",
+      "jam": "Turnip bread, turnip soup, turnip jam. I dream of a potato."
+    },
+    "southwick-1944": {
+      "wind": "They keep asking about the wind. Anyone with a hat could tell them.",
+      "letters": "No letters out for two weeks. My wife must think I have forgotten her."
+    },
+    "midway-1942": {
+      "count": "I count them when they go up. Then I count them when they come back.",
+      "propellers": "Mind the propellers. Once they turn, you cannot see them."
+    },
+    "philadelphia": {
+      "house": "Is there news from New York? They say the whole British fleet is there."
+    },
+    "paris-1789": {
+      "shop": "No bread left! Come back before sunrise, like everyone else."
+    },
+    "springfield": {
+      "office": "One moment! The wire has not stopped clicking since morning."
+    },
+    "petrograd-1917": {
+      "bakery": "There is no flour. Knock again tomorrow, before five."
+    },
+    "london-1940": {
+      "house": "Mind the blackout curtain, love. Not a chink of light, the warden says."
+    }
   }
 }

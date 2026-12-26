@@ -21,6 +21,7 @@ import { ReliefVessel } from './civilwar/harbor';
 import { buildShoal, buildSumter, GARRISON } from './civilwar/sumter';
 import { Crowd } from '../people/Crowd';
 import { PeriodFigure } from './civilwar/figures';
+import { Flying } from '../look/Flying';
 import { Sea } from '../look/Sea';
 import { Depot, ElectionNight, TelegraphOffice } from './civilwar/ElectionNight';
 import { LincolnEndingCamera, MarchingRanks, WashingtonAction } from './civilwar/staging';
@@ -30,6 +31,8 @@ import { RailFence, WindowGrid, colonialMats, gableGeometry } from './colonial';
 import { Building } from './Building';
 import { ASHLAR, buildCapitol, buildHomesteads, buildLincolnHome, buildStatehouse, buildStores, buildWhiteHouse, HOME_METRE, type Homestead } from './civilwar/buildings';
 import { Model } from './Model';
+import { FieldWall } from './civilwar/FieldWall';
+import { Knoll } from './civilwar/Knoll';
 import { UnionLine } from './civilwar/UnionLine';
 import { buildBarrel, buildCarriage } from '../battle/machines';
 import { Aftermath } from './aftermath/Aftermath';
@@ -46,9 +49,11 @@ export function flagTexture(kind: FlagKind) {
     const cached = flagTextures[kind];
     if (cached) return cached;
     const c = document.createElement('canvas');
-    c.width = 380;
-    c.height = 200;
+    // drawn at 380 by 200 and kept twice as fine, for flags that fly right beside the player
+    c.width = 760;
+    c.height = 400;
     const g = c.getContext('2d')!;
+    g.scale(2, 2);
     const star = (x: number, y: number, r: number) => {
         g.beginPath();
         for (let i = 0; i < 10; i++) {
@@ -241,30 +246,12 @@ export function flagTexture(kind: FlagKind) {
 }
 
 export function Flag({ position, kind, height = 10, size = 1, lower = false }: { position: [number, number, number]; kind: FlagKind; height?: number; size?: number; lower?: boolean }) {
-    const cloth = useRef<THREE.Mesh>(null);
+    const cloth = useRef<THREE.Group>(null);
     const civil = kind === 'us' || kind === 'csa-battle' || kind === 'csa-national';
-    const geom = useMemo(() => {
-        const g = new THREE.PlaneGeometry(3.8 * size, 2 * size, 16, 4);
-        g.translate(1.9 * size, 0, 0);
-        return g;
-    }, [size]);
-    const base = useMemo(() => Float32Array.from(geom.attributes.position.array as Float32Array), [geom]);
-    useFrame(({ clock }, delta) => {
+    useFrame((_, delta) => {
         if (!cloth.current) return;
         const y = lower ? 1.65 * size : height - 1.1 * size;
         cloth.current.position.y = THREE.MathUtils.lerp(cloth.current.position.y, y, 1 - Math.exp(-delta * 0.68));
-        const pos = geom.attributes.position as THREE.BufferAttribute;
-        const t = clock.elapsedTime;
-        for (let i = 0; i < pos.count; i++) {
-            const x = base[i * 3];
-            const edge = x / (3.8 * size);
-            const flutter = civil
-                ? (Math.sin(x * 1.4 - t * 3 + position[0]) * 0.26 + Math.sin(x * 3.3 - t * 5) * 0.1) * size
-                : Math.sin(x * 1.3 - t * 3 + position[0]) * 0.18;
-            pos.setZ(i, flutter * edge);
-        }
-        pos.needsUpdate = true;
-        geom.computeVertexNormals();
     });
     return (
         <group position={position}>
@@ -276,9 +263,7 @@ export function Flag({ position, kind, height = 10, size = 1, lower = false }: {
                 <sphereGeometry args={[0.15, 8, 6]} />
                 <meshStandardMaterial color="#ab8b5d" roughness={0.62} />
             </mesh>}
-            <mesh ref={cloth} geometry={geom} position={[0.06, height - 1.1 * size, 0]} castShadow>
-                <meshStandardMaterial map={flagTexture(kind)} roughness={0.85} side={THREE.DoubleSide} />
-            </mesh>
+            <group ref={cloth} position={[0.06, height - 1.1 * size, 0]}><Flying map={flagTexture(kind)} long={3.8 * size} tall={2 * size} seed={position[0] * .137 + position[2] * .071} /></group>
         </group>
     );
 }
@@ -293,31 +278,6 @@ export function FieldGun({ position, rotation = 0 }: { position: [number, number
             <Model build={buildBarrel} paint="#a27c3c" position={[0, 2.04, 0.6]} rotation={[-0.06, 0, 0]} scale={2} roughness={0.34} metalness={0.7} />
         </group>
     );
-}
-
-/** Low rounded hill. */
-function Hill({ position, radius, height, color = '#6f8a4c' }: { position: [number, number, number]; radius: number; height: number; color?: string }) {
-    const geometry = useMemo(() => {
-        const g = new THREE.PlaneGeometry(2, 2, 27, 27).rotateX(-Math.PI / 2);
-        const p = g.attributes.position;
-        const colors = new Float32Array(p.count * 3);
-        const base = new THREE.Color(color);
-        const tint = new THREE.Color();
-        for (let i = 0; i < p.count; i++) {
-            const x = p.getX(i), z = p.getZ(i);
-            const r = Math.hypot(x, z);
-            const shape = Math.max(0, 1 - r * r);
-            const detail = Math.sin(x * 13 + z * 2) * Math.sin(z * 10) * 0.085;
-            p.setY(i, shape * shape * (1 + detail) - 0.018);
-            tint.copy(base).multiplyScalar(0.88 + (1 + Math.sin(x * 11 + z * 9)) * 0.083).toArray(colors, i * 3);
-        }
-        g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-        g.computeVertexNormals();
-        return g;
-    }, [color]);
-    return <mesh position={position} scale={[radius, height, radius]} geometry={geometry} receiveShadow>
-        <meshStandardMaterial vertexColors roughness={1} />
-    </mesh>;
 }
 
 /** Instanced clapboard frame houses with gable roofs. */
@@ -613,8 +573,8 @@ export function CharlestonHarbor() {
             <FortSumter evacuating={evacuation} shelling={shelling} />
             <Relief departing={evacuation}/>
             {[[-91, -60, 46], [103, -70, 49]].map(([x, z, width]) => <group key={x}>
-                <Hill position={[x, 0.12, z]} radius={width} height={3.6} color="#a28b69" />
-                <Hill position={[x + (x < 0 ? -19 : 19), 0.12, z - 25]} radius={width * 1.22} height={5.3} color="#756b50" />
+                <Knoll position={[x, 0.12, z]} radius={width} height={3.6} color="#a28b69" />
+                <Knoll position={[x + (x < 0 ? -19 : 19), 0.12, z - 25]} radius={width * 1.22} height={5.3} color="#756b50" />
             </group>)}
             {batteries.map((b, i) => (
                 <group key={i}>
@@ -633,7 +593,7 @@ export function CharlestonHarbor() {
                 <ReliefVessel position={evacuation ? [20, 0.15, 25] : [5, 0.15, 52]} yaw={evacuation ? Math.PI + 0.72 : -0.79} flag={flagTexture('us')} />
             </group>
             {!evacuation && <ReliefVessel position={[31, 0.18, 60]} yaw={-0.68} flag={flagTexture('us')} />}
-            <Hill position={[0, -1.2, -262]} radius={150} height={3.2} color="#8a7c5c" />
+            <Knoll position={[0, -1.2, -262]} radius={150} height={3.2} color="#8a7c5c" />
             <group position={[0, 1.5, -250]}>
                 <FrameHouses seed={91} count={40} inner={0} outer={120} />
             </group>
@@ -703,8 +663,8 @@ export function AntietamField() {
                 <MarchingRanks position={[-42, 0, -32]} angle={-0.71} retreat columns={6} rows={4} />
             </>}
             {id === 'confederacy-antietam' && <LincolnEndingCamera position={[-2, 10, 28]} target={[-26, 4, -26]} />}
-            <Hill position={[-40, 0, -240]} radius={90} height={14} color="#6f8a4c" />
-            <Hill position={[110, 0, 120]} radius={70} height={10} color="#6f8a4c" />
+            <Knoll position={[-40, 0, -240]} radius={90} height={14} color="#6f8a4c" />
+            <Knoll position={[110, 0, 120]} radius={70} height={10} color="#6f8a4c" />
             <Cornfield x0={-99} x1={-42} z0={-68} z1={5} />
             {/* the Dunker Church, whitewashed brick */}
             <group position={[-49, 0, -77]}>
@@ -745,30 +705,6 @@ export function AntietamField() {
 }
 
 // ─── Gettysburg, 3 July 1863: Cemetery Ridge ───────────────────────────────
-function StoneWall({ from, to }: { from: [number, number]; to: [number, number] }) {
-    const len = Math.hypot(to[0] - from[0], to[1] - from[1]);
-    const rot = -Math.atan2(to[1] - from[1], to[0] - from[0]);
-    const pieces = useMemo(() => {
-        const rand = mulberry32(Math.round(len * 13));
-        const rocks: Block[] = [];
-        const colors = ['#9b9382', '#77776a', '#a7a08c', '#867d70'];
-        for (let row = 0; row < 3; row++) {
-            const start = -len / 2 + (row % 2) * 0.46;
-            for (let x = start; x < len / 2;) {
-                const width = Math.min(len / 2 - x, 0.55 + rand() * 1.03);
-                rocks.push({ position: [x + width * 0.5, 0.18 + row * 0.37, (rand() - 0.5) * 0.26],
-                    size: [width * 0.94, 0.34 + rand() * 0.09, 1.02 - row * 0.12 + rand() * 0.18],
-                    color: colors[Math.floor(rand() * colors.length)], yaw: (rand() - 0.5) * 0.19, pitch: (rand() - 0.5) * 0.14 });
-                x += width;
-            }
-        }
-        return rocks;
-    }, [len]);
-    return <group position={[(from[0] + to[0]) / 2, 0, (from[1] + to[1]) / 2]} rotation={[0, rot, 0]}>
-        <Blocks pieces={pieces} />
-    </group>;
-}
-
 export function GettysburgField() {
     const id = useLincolnScene();
     const m = colonialMats();
@@ -784,7 +720,7 @@ export function GettysburgField() {
         const random = mulberry32(34);
         return Array.from({ length: 34 }, (_, i) => [-137 + i * 7.9 + random() * 6, 0, -107 - random() * 29]);
     }, []);
-    const copse = useMemo<[number, number, number][]>(() => [[6, 0, 58], [12, 0, 63], [13, 0, 69], [2, 0, 66], [17, 0, 58]], []);
+    const copse = useMemo<[number, number, number][]>(() => [[6, 0, 58], [12, 0, 63], [7, 0, 70], [2, 0, 66], [17, 0, 58]], []);
     return (
         <group>
             <Mood top="#5a86b0" horizon="#dccfb0" />
@@ -794,7 +730,7 @@ export function GettysburgField() {
                 <Flag position={[-8, 0, 60.4]} kind="us" height={8.4} size={1.25} />
                 {!delayed && <Flag position={[-55, 0, 66.5]} kind="us" height={8} size={1.15} />}
                 <MarchingRanks position={[-10, 0, 56]} columns={delayed ? 6 : 10} rows={2} />
-                {!delayed && <MarchingRanks position={[-62, 0, 69]} columns={8} rows={4} />}
+                {!delayed && <MarchingRanks position={[-62, 0, 69]} columns={8} rows={4} freed />}
                 {delayed && <group position={[-48, 0, 68]}>
                     <Blocks pieces={[
                         { position: [0, 1.71, 0], size: [2.7, 0.18, 1.7], color: '#82573c' },
@@ -812,15 +748,15 @@ export function GettysburgField() {
             </>}
             {id === 'confederacy-wins' && <LincolnEndingCamera position={[-4, 16, 85]} target={[-33, 3, 37]} />}
             {/* Cemetery Ridge, the Union line, and the Round Tops to the south */}
-            <Hill position={[0, 0, field ? 262 : 222]} radius={96} height={9} color="#6c8549" />
-            <Hill position={field ? [238, -1, 66] : [120, 0, 50]} radius={field ? 74 : 30} height={field ? 15 : 22} color="#5f7a42" />
-            <Hill position={field ? [330, -1, 100] : [160, 0, 70]} radius={field ? 105 : 40} height={field ? 27 : 34} color="#567038" />
-            <Hill position={field ? [-196, -1, 74] : [-130, 0, 70]} radius={field ? 62 : 36} height={field ? 9 : 14} color="#6c8549" />
+            <Knoll position={[0, 0, field ? 262 : 222]} radius={96} height={9} color="#6c8549" />
+            <Knoll position={field ? [238, -1, 66] : [120, 0, 50]} radius={field ? 74 : 30} height={field ? 15 : 22} color="#6f7f45" rocks={field ? 110 : 84} woods={field ? 40 : 14} open={-1.9} />
+            <Knoll position={field ? [330, -1, 100] : [160, 0, 70]} radius={field ? 105 : 40} height={field ? 27 : 34} color="#5f7440" woods={field ? 120 : 46} />
+            <Knoll position={field ? [-196, -1, 74] : [-130, 0, 70]} radius={field ? 62 : 36} height={field ? 9 : 14} color="#6c8549" woods={9} />
             {/* the stone wall and the Angle */}
             <group position-y={field ? 7.4 : 0}>
-            <StoneWall from={[-70, angle + 8]} to={[-6, angle + 8]} />
-            <StoneWall from={[-6, angle + 8]} to={[-6, angle]} />
-            <StoneWall from={[-6, angle]} to={[70, angle]} />
+            <FieldWall from={[-70, angle + 8]} to={[-6, angle + 8]} />
+            <FieldWall from={[-6, angle + 8]} to={[-6, angle]} />
+            <FieldWall from={[-6, angle]} to={[70, angle]} />
             </group>
             {defending && <>
                 <Flag position={[-7, height(-7, 46), 46]} kind="us" height={7.6} size={1.35} />

@@ -139,17 +139,17 @@ const NOTICE = canvasTexture('sector-notice', 512, (c, s) => {
 
 /** The neighbours, who stand close and look at the set and not at one another. */
 const LISTENERS: Member[] = [
-    { kind: 'coat-woman', position: [-2.35, 0, -4.1], facing: 1.75, clip: 'listen', phase: 1, tint: '#7d6a58' }, { kind: 'suit-hat', position: [-2.25, 0, -5.4], facing: 1.1, clip: 'listen', phase: 3.4, tint: '#4c5058' },
-    { kind: 'cap-man', position: [-1.1, 0, -6.3], facing: .2, clip: 'wait', phase: 5.1, tint: '#5a5a4e' }, { kind: 'blouse-woman', position: [.05, 0, -6], facing: -.6, clip: 'think', phase: 2.2, tint: '#6b5560' },
+    { kind: 'utility-woman', position: [-2.35, 0, -4.1], facing: 1.75, clip: 'listen', phase: 1, tint: '#7d6a58' }, { kind: 'suit-hat', position: [-2.25, 0, -5.4], facing: 1.1, clip: 'listen', phase: 3.4, tint: '#4c5058' },
+    { kind: 'cap-man', position: [-1.1, 0, -6.3], facing: .2, clip: 'wait', phase: 5.1, tint: '#5a5a4e' }, { kind: 'scarf-woman', position: [.05, 0, -6], facing: -.6, clip: 'think', phase: 2.2, tint: '#6b5560' },
     { kind: 'elder-coat', position: [.5, 0, -4.7], facing: -1.45, clip: 'listen', phase: 6.3, tint: '#5b554c' }, { kind: 'boy', position: [-1.9, 0, -6.2], facing: .6, clip: 'look', phase: 4.4, size: .74 },
 ];
 const PASSERS: Member[] = [
     { kind: 'coat-man', position: [-4.6, 0, -27.6], facing: Math.PI, clip: 'wait', phase: 2, tint: '#4a4e52' }, { kind: 'headscarf-woman', position: [-5.5, 0, -27.8], facing: Math.PI, clip: 'look', phase: 5, tint: '#6d5a52' }, { kind: 'cap-man', position: [-1.4, 0, -28], facing: 2.9, clip: 'breathe', phase: 1, tint: '#5c5648' },
-    { kind: 'suit-woman', position: [-11.7, 0, -7], facing: 0, clip: 'talk', phase: 3, tint: '#6a5a66' }, { kind: 'suit-man', position: [-11.7, 0, -5.8], facing: Math.PI, clip: 'listen', phase: 3, tint: '#50565c' },
+    { kind: 'tailored-woman', position: [-11.7, 0, -7], facing: 0, clip: 'talk', phase: 3, tint: '#6a5a66' }, { kind: 'suit-man', position: [-11.7, 0, -5.8], facing: Math.PI, clip: 'listen', phase: 3, tint: '#50565c' },
 ];
 /** The night the Wall was opened, and the years after it. */
 const THROUGH: Member[] = Array.from({ length: 14 }, (_, i) => ({
-    kind: ['modern-man-1', 'modern-woman-2', 'coat-man', 'modern-man-7', 'suit-woman', 'modern-woman-6', 'elder-coat'][i % 7], position: [-3 + Math.sin(i * 2.4) * (1 + i * .22), 0, WALL + 1 + i * 1.15] as const, facing: Math.sin(i * 1.9) * .5,
+    kind: ['modern-man-1', 'modern-woman-2', 'coat-man', 'modern-man-7', 'tailored-woman', 'modern-woman-6', 'elder-coat'][i % 7], position: [-3 + Math.sin(i * 2.4) * (1 + i * .22), 0, WALL + 1 + i * 1.15] as const, facing: Math.sin(i * 1.9) * .5,
     clip: (['cheer', 'clap', 'talk', 'look', 'cheer', 'talk2', 'clap'] as const)[i % 7], phase: i * 1.3 % 8, tint: ['#6a5a4a', '#8a4a44', '#4a5662', '#7c7458', '#5a4a62', '#7a6a5a'][i % 6],
 }));
 
@@ -158,13 +158,13 @@ const DAYS: Partial<Record<string, Day>> = { 'black-saturday': 'saturday', 'luna
 
 /** The Saturday: a queue that begins at the baker's door and goes round behind the set. */
 const QUEUE: Member[] = (() => {
-    const kinds = ['headscarf-woman', 'coat-man', 'coat-woman', 'elder-coat', 'blouse-woman', 'cap-man', 'suit-woman', 'suit-hat', 'coat-woman', 'headscarf-woman', 'cap-man', 'coat-man', 'elder-coat', 'suit-woman'];
+    const kinds = ['headscarf-woman', 'coat-man', 'utility-woman', 'elder-coat', 'scarf-woman', 'cap-man', 'tailored-woman', 'suit-hat', 'utility-woman', 'headscarf-woman', 'cap-man', 'coat-man', 'elder-coat', 'tailored-woman'];
     const tints = ['#6d5a52', '#4a4e52', '#7d6a58', '#5b554c', '#6b5560', '#5c5648', '#6a5a66', '#4c5058'];
     return kinds.map((kind, i): Member => { const t = i / 13, x = 4.5 - 7.2 * t ** 1.25, z = -6.9 - 3.1 * Math.sin(t * 2.6); return { kind, position: [x, 0, z], facing: 1.75 + t * .5, clip: (['wait', 'look', 'breathe', 'wait', 'think', 'talk'] as const)[i % 6], phase: i * 1.7 % 9, tint: tints[i % 8] }; });
 })();
 /** After the bomb: the daughter with her case, and two people who are in a hurry. */
 const LEAVING: Member[] = [
-    { kind: 'coat-woman', position: [1.75, 0, -1.3], facing: -.5, clip: 'talk', phase: 2, tint: '#8a4f46' }, { kind: 'boy', position: [2.5, 0, -1.9], facing: -.4, clip: 'look', phase: 4, size: .7 },
+    { kind: 'utility-woman', position: [1.75, 0, -1.3], facing: -.5, clip: 'talk', phase: 2, tint: '#8a4f46' }, { kind: 'boy', position: [2.5, 0, -1.9], facing: -.4, clip: 'look', phase: 4, size: .7 },
     { kind: 'coat-man', position: [-3.3, 0, -10.2], facing: -1.6, clip: 'crouch', phase: 1, tint: '#4a4e52' }, { kind: 'headscarf-woman', position: [-5.7, 0, -8.6], facing: 1.2, clip: 'urge', phase: 5, tint: '#6d5a52' }, { kind: 'cap-man', position: [-8.2, 0, -19], facing: .2, clip: 'run', phase: 1, tint: '#5c5648' },
 ];
 /** 1986: the daughter, grown grey herself, her girl at the Wall with a brush, and people in the clothes of the eighties. */

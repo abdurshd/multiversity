@@ -9,7 +9,7 @@ type Mason = ReturnType<typeof mason>;
 const TILES = ['#4b5357', '#565b5a', '#434c52', '#5c5a55'], BRICKS = ['#8f5a45', '#9a6550', '#85513f'], WOOD = ['#6d543d', '#7b6248', '#5a4636'], LIME = ['#d6cbb4', '#c9bda3', '#ddd5c3', '#b9ae98'];
 
 /** A mason who works at another place and turn: everything he lays is moved there. */
-function warehouse(m: Mason, x: number, z: number, wide: number, deep: number, tone: number) {
+export function warehouse(m: Mason, x: number, z: number, wide: number, deep: number, tone: number) {
     const high = 5.6, brick = BRICKS[tone % 3], f = m.face([x, 0, z + deep / 2]);
     m.wall([wide, high, deep], [x, high / 2, z], brick); m.box([wide + .24, .5, deep + .24], [x, .25, z], '#a39a88');
     m.gable(wide, 2.7, deep, [x, high, z], brick, 0, true); m.add(new CylinderGeometry(.62, .62, .1, 24), '#d2c7b1', [x, high + 1.1, z + deep / 2 + .02], [Math.PI / 2, 0, 0]); m.add(new CylinderGeometry(.48, .48, .1, 24), '#2c3438', [x, high + 1.1, z + deep / 2 + .05], [Math.PI / 2, 0, 0]);
@@ -24,7 +24,7 @@ function warehouse(m: Mason, x: number, z: number, wide: number, deep: number, t
 }
 
 /** Two storeys of dark boards with sliding lattice, a pent roof over the shop and grey tiles. */
-function shop(m: Mason, x: number, z: number, wide: number, deep: number, tone: number) {
+export function shop(m: Mason, x: number, z: number, wide: number, deep: number, tone: number) {
     const low = 2.9, high = 5.5, wood = WOOD[tone % 3], lime = LIME[tone % 4], f = m.face([x, 0, z + deep / 2]);
     m.box([wide, high, deep], [x, high / 2, z], tone % 2 ? lime : wood); m.box([wide + .1, .35, deep + .1], [x, .18, z], '#8e8778');
     for (let i = 0; i <= Math.round(wide / 1.8); i++) f.bar(.15, high, .14, -wide / 2 + .08 + i * (wide - .16) / Math.round(wide / 1.8), high / 2, .05, '#4a3a2c');
@@ -39,7 +39,7 @@ function shop(m: Mason, x: number, z: number, wide: number, deep: number, tone: 
 }
 
 /** A low house under a heavy Korean roof whose corners turn up. */
-function hanok(m: Mason, x: number, y: number, z: number, wide: number, deep: number, tone: number) {
+export function hanok(m: Mason, x: number, y: number, z: number, wide: number, deep: number, tone: number) {
     const high = 2.5, f = m.face([x, y, z + deep / 2]);
     m.box([wide + .5, 3, deep + .5], [x, y - 1.2, z], '#97907f'); m.box([wide, high, deep], [x, y + high / 2 + .2, z], LIME[tone % 4]);
     const bays = Math.round(wide / 2.1); for (let i = 0; i <= bays; i++) f.bar(.17, high, .16, (i - bays / 2) * (wide - .17) / bays, high / 2 + .2, .05, '#5f4632');

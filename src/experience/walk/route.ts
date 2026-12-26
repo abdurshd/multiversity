@@ -72,6 +72,15 @@ export function walkRoute(zone: WalkZone, start: FieldPoint, goal: FieldPoint, r
     return path;
 }
 
+/** Somebody walks straight at an obstacle: 1 or -1 for the side with an open way past it within two steps, 0 for a long wall. */
+export function roundCorner(shut: (x: number, z: number) => boolean, x: number, z: number, dx: number, dz: number, metre: number): number {
+    for (let out = metre * .3; out < metre * 1.5; out += metre * .3) for (const side of [1, -1]) {
+        const u = x - dz * side * out, v = z + dx * side * out;
+        if (!shut(u, v) && !shut(u + dx * metre * .5, v + dz * metre * .5) && !shut(u + dx * metre, v + dz * metre)) return side;
+    }
+    return 0;
+}
+
 const TILE = 1.2;
 const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] as const;
 

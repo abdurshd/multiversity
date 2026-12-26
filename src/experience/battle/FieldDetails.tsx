@@ -3,15 +3,15 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { b, InstancedBoxes } from '../world/modern/kit';
 import { mulberry32 } from '../world/parts';
-import { beastOf, hasElephants, mahouts } from './beasts';
-import { buildElephant } from './machines';
+import { hasElephants } from './beasts';
+import { WarElephants } from './WarElephants';
 import { landforms } from './landforms';
 import { groundPhoto } from '../look/photo';
 import { Wood, type Planted } from '../look/Wood';
 import { soilTexture } from '../look/relief';
 import { groundNoise } from '../world/textures';
 import { useBattleHud, type BattleState } from './battleSim';
-import type { BattleDeployment, BattleSide } from '../types';
+import type { BattleDeployment } from '../types';
 
 const earth = '#765337', shadow = '#3a302a', straw = '#c29852';
 
@@ -185,33 +185,6 @@ function Scatter({ items, shape }: { items: ReturnType<typeof b>[]; shape: 'boul
     </instancedMesh>;
 }
 
-/** Elephants walk ahead of their companies and leave gaps on loss. */
-function Elephants({ sim, side }: { sim: BattleState; side: BattleSide }) {
-    const mesh = useRef<THREE.InstancedMesh>(null);
-    const dummy = useMemo(() => new THREE.Object3D(), []);
-    const shape = useMemo(buildElephant, []);
-    const company = useMemo(() => mahouts(sim, side), [sim, side]);
-    useEffect(() => () => shape.dispose(), [shape]);
-    useFrame(() => {
-        if (!mesh.current) return;
-        let n = 0;
-        for (const unit of company) {
-            if (unit.state === 'dead') continue;
-            const [x, z] = beastOf(unit);
-            dummy.position.set(x, (sim.deployment?.elevation?.(x, z) ?? 0) + .05 * Math.sin(sim.time * 4 + n), z);
-            dummy.rotation.set(.02 * Math.sin(sim.time * 4 + n), unit.heading, .03 * Math.sin(sim.time * 2 + n));
-            dummy.scale.setScalar(1.75);
-            dummy.updateMatrix();
-            mesh.current.setMatrixAt(n++, dummy.matrix);
-        }
-        mesh.current.count = n;
-        mesh.current.instanceMatrix.needsUpdate = true;
-    });
-    return <instancedMesh ref={mesh} args={[shape, undefined, company.length]} frustumCulled={false} castShadow>
-        <meshStandardMaterial vertexColors roughness={.82} />
-    </instancedMesh>;
-}
-
 const AIRY = { airy: true };
 /** A round in flight: two crossed slivers of light, bright at the head and gone at the tail. */
 const streak = (() => {
@@ -304,7 +277,7 @@ export function FieldDetails({ sim, reduced, compact }: {sim: BattleState; reduc
         {rocks.length > 0 && <Scatter items={rocks} shape="boulder" />}
         {tufts.length > 0 && <Scatter items={tufts} shape="tuft" />}
         {pieces.length > 0 && <InstancedBoxes items={pieces} shadow />}
-        {hasElephants(sim) && <Elephants sim={sim} side="player" />}
+        {hasElephants(sim) && <WarElephants sim={sim} side="player" />}
         {!reduced && (era === 'musket' || era === 'modern' || era === 'ww2') && <Salvos sim={sim}/>}
     </>;
 }

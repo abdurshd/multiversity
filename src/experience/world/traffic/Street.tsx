@@ -9,7 +9,9 @@ import { useFigures } from '../../people/models';
 import { walker } from '../../walk/walkState';
 import type { EnvironmentId } from '../../types';
 import { perform } from './acts';
+import { COMPANY } from './company';
 import { handsOf, type Hands } from './hands';
+import { linger } from './leisure';
 import { PLACES, type Plan } from './places';
 import { Puffs } from './puffs';
 import { Stock } from './stock';
@@ -18,10 +20,12 @@ import { traffic } from './traffic';
 import { standing } from './water';
 
 const RINGS = 7;
+/** For places where people are about but nothing drives. */
+const ALONE: Plan = {};
 const matrix = new Matrix4(), at = new Vector3(), flat = new Quaternion().setFromEuler(new Euler()), size = new Vector3();
 
 export function Street({ place, metre, floor }: { place: EnvironmentId; metre: number; floor: number }) {
-    const plan = PLACES[place];
+    const plan = PLACES[place] ?? (COMPANY[place] ? ALONE : null);
     return plan ? <Living plan={plan} place={place} metre={metre} floor={floor} /> : null;
 }
 
@@ -30,7 +34,7 @@ function Living({ plan, place, metre, floor }: { plan: Plan; place: EnvironmentI
     const stage = useMemo(() => {
         const stock = new Stock(), puffs = new Puffs(), hands = known.current;
         const set = { metre, floor, stock, puffs, ground: groundOf(place), hands: (kind: string, clip: ClipName) => hands.get(`${kind}:${clip}`) ?? null };
-        const troupes = [...plan.lanes?.length ? [traffic(plan.lanes, set)] : [], ...perform(plan.acts ?? [], set)];
+        const troupes = [...plan.lanes?.length ? [traffic(plan.lanes, set)] : [], ...perform(plan.acts ?? [], set), ...linger(COMPANY[place] ?? [], set)];
         const rings = Array.from({ length: RINGS }, () => ({ copy: stock.add(buildRing), x: 0, y: 0, z: 0, age: 9 }));
         stock.seal();
         const members = troupes.flatMap(t => t.members), holds = troupes.flatMap(t => t.holds ?? []);

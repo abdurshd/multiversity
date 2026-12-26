@@ -8,6 +8,8 @@ import { MACHINE_METRE } from './Troops';
 import { FIELD_METRE } from './scale';
 import { Pool } from './particles';
 import { Ground } from './Ground';
+import { gunSmoke } from './gunSmoke';
+import { weatherOf } from './weather';
 import { sinceVolley } from './drill';
 import { sound } from '../audio/sound';
 import { smokeLight } from '../look/puffs';
@@ -102,7 +104,7 @@ export function Effects({ sim, compact, reduced, elevation }: {
     const firearms = usesFirearms(config), modern = isModernEra(config), armour = config.era === 'ww2';
     const strong = useTier(t => t.tier) === 'ultra';
     const pools = useMemo(() => ({
-        smoke: new Pool(compact ? 260 : Math.min(strong ? 2400 : 1500, (strong ? 1100 : 700) + sim.units.length * 3), 'smoke'), glow: new Pool(compact ? 60 : strong ? 420 : 260, 'glow'),
+        smoke: new Pool(compact ? 260 : Math.min(strong ? 2600 : 1700, (strong ? 1300 : 900) + sim.units.length * 3), 'smoke', weatherOf(sim.config).wind), glow: new Pool(compact ? 60 : strong ? 420 : 260, 'glow'),
         clods: new Pool(compact ? 60 : strong ? 900 : 520, 'clod'), rings: new Pool(24, 'ring'),
     }), [compact, sim, strong]);
     useEffect(() => () => { pools.smoke.dispose(); pools.glow.dispose(); pools.clods.dispose(); pools.rings.dispose(); }, [pools]);
@@ -149,6 +151,7 @@ export function Effects({ sim, compact, reduced, elevation }: {
             lit.current = Math.min(1500, power * 1.7);
         };
 
+        gunSmoke(sim, pools, { ...soil, white: powder.white, grey: powder.grey, flash: FLASH, core: CORE, ember: EMBER }, elevation, eye, flare);
         for (const im of sim.impacts) {
             if (im.seen) continue;
             im.seen = true;
@@ -326,7 +329,7 @@ export function Effects({ sim, compact, reduced, elevation }: {
     });
 
     return <group>
-        <Ground field={sim.deployment!} tone={SNOW.has(config.id) ? soil.clod : soil.earth} kind={STREET.has(config.id) ? 'street' : SNOW.has(config.id) || SAND.has(config.id) || config.id === 'mars' || config.id === 'cuba' ? 'loose' : 'soil'} compact={compact} />
+        <Ground field={sim.deployment!} tone={SNOW.has(config.id) ? soil.clod : soil.earth} wet={!!weatherOf(config).wet} kind={STREET.has(config.id) ? 'street' : SNOW.has(config.id) || SAND.has(config.id) || config.id === 'mars' || config.id === 'cuba' ? 'loose' : 'soil'} compact={compact} />
         {firearms && config.orders !== 'street' && <Craters sim={sim} elevation={elevation} earth={soil.earth} paved={STREET.has(config.id)} />}
         <primitive object={pools.rings.mesh} dispose={null} />
         <primitive object={pools.clods.mesh} dispose={null} />

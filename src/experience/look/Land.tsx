@@ -138,12 +138,15 @@ function groundMesh(map: ReturnType<typeof survey>, base: string, variant: strin
 const RIMED = new Set<EnvironmentId>(['valley-forge', 'philadelphia-winter', 'winter-march']);
 const COLD = new Set<EnvironmentId>(['chosin-1950', 'winter-march', 'sudeten-1938', 'wolfsschanze-1944']);
 
+/** Nights without a lamp in the town: the general strike of 1923. */
+const DARKENED = new Set(['strike-holds']);
+
 export function Land({ environment, base, variant, winter = false, night = false, fine = true, sunk = 0 }: {
     environment: EnvironmentId; base: string; variant: string; winter?: boolean; night?: boolean; fine?: boolean;
     /** Lowers the middle, for a scene that brings its own ground. */
     sunk?: number;
 }) {
-    const site = siteOf(environment, useStreetBeat()?.id);
+    const beat = useStreetBeat()?.id, site = siteOf(environment, beat), lights = night && !DARKENED.has(beat ?? '') ? .42 : 0;
     const { lift = 0, turn = 0, clear = 150, tint = .8, woods = 0, city } = site ?? {};
     const ground = useGround(site?.place);
     const blocks = useBlocks(city ? site?.place : undefined);
@@ -158,12 +161,12 @@ export function Land({ environment, base, variant, winter = false, night = false
         if (!blocks || !city || !ground) return null;
         // stumps of different heights are left of a burnt city
         const standing = burnt ? blocks.map((b, i) => ({ ...b, height: 5 + (i * 37 % 23) ** 1.35 * (i % 5 ? .4 : 1) })) : blocks;
-        const mesh = new THREE.Mesh(blockMesh(standing, map, city, turn, clear, fine ? 2600 : 900), facade(city, night ? .42 : 0));
+        const mesh = new THREE.Mesh(blockMesh(standing, map, city, turn, clear, fine ? 2600 : 900, fine && !burnt ? 3400 : 0), facade(city, lights));
         if (burnt) mesh.material.color.set('#4d4038');
         mesh.castShadow = fine;
         mesh.receiveShadow = true;
         return mesh;
-    }, [blocks, city, map, ground, turn, clear, night, fine, burnt]);
+    }, [blocks, city, map, ground, turn, clear, lights, fine, burnt]);
     useEffect(() => () => { outskirts?.geometry.dispose(); (outskirts?.material as THREE.Material | undefined)?.dispose(); }, [outskirts]);
 
     const trees = useMemo<Planted[]>(() => {

@@ -37,6 +37,10 @@ export const leninRevolutionScript: ExperienceScript = {
         { when: 'rail-grain', text: 'The bread trains ran all winter. The timetable had only one line, and the whole city knew it by heart.' },
         { when: 'rail-defied', text: 'A stoker of twenty drove the first train that night. He got as far as Tver, and he was prouder of it than of anything he did later.' },
         { when: 'candles-lit', text: 'The minutes of that night have a spot of wax on the last page. It came from your box.' },
+        { when: 'walk-unseen', text: 'Forty years later three old men each swore that they had stood guard on the Liteiny bridge that night and seen nobody.' },
+        { when: 'walk-drunk', text: 'Eino Rahja told the story of the two cadets for the rest of his life. Every year he was a little more drunk in it.' },
+        { when: 'walk-paper', text: 'A cadet carried the paper of a worker named Ivanov in his coat for weeks. He never learned whose face it was.' },
+        { when: 'walk-late', text: 'The long way round took an hour. In that hour, somebody at Smolny wrote later, a whole building was waiting for one man.' },
     ],
     "beats": {
         "arrival": {
@@ -116,6 +120,7 @@ export const leninRevolutionScript: ExperienceScript = {
             "hotspots": [
                 {
                     "id": "lenin-bread",
+                    "person": true,
                     "icon": "🍞",
                     "position": [-18.38, 0.32, 10.5],
                     "label": "Bread queue",
@@ -154,6 +159,7 @@ export const leninRevolutionScript: ExperienceScript = {
                 },
                 {
                     "id": "lenin-press",
+                    "person": true,
                     "icon": "📰",
                     "position": [-16.28, 0.32, -22.75],
                     "label": "Printing room",
@@ -621,17 +627,17 @@ export const leninRevolutionScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'court-fire', icon: '🔥', position: [-3.4, .6, -33.4], label: 'The fire',
+                    id: 'court-fire', person: true, icon: '🔥', position: [-3.4, .6, -33.4], label: 'The fire',
                     title: 'Who is here',
                     description: 'A sailor from Kronstadt, a weaver, a soldier who has never seen the front. They are burning the firewood of a school for the daughters of the nobility. The soldier asks what happens tomorrow. Tomorrow, says the weaver, the bread still has to be baked.',
                 },
                 {
-                    id: 'court-gun', icon: '⚙', position: [3.4, .6, -28.6], label: 'The machine gun',
+                    id: 'court-gun', person: true, icon: '⚙', position: [3.4, .6, -28.6], label: 'The machine gun',
                     title: 'From the road nobody can tell',
                     description: 'They pushed it out of the cellar an hour ago, and nobody can find a belt that fits. The gunner has sat down behind it all the same. From the road, he says, nobody can tell.',
                 },
                 {
-                    id: 'court-pass', icon: '🎫', position: [4.4, .6, -51.4], label: 'The sentry',
+                    id: 'court-pass', person: true, icon: '🎫', position: [4.4, .6, -51.4], label: 'The sentry',
                     title: 'A pass of the wrong colour',
                     description: 'The passes have been changed since noon. The sentry holds back a man who swears that he sits on the committee upstairs. They all say that tonight, says the sentry. Then somebody pushes from behind, and everyone is inside.',
                 },
@@ -654,18 +660,70 @@ export const leninRevolutionScript: ExperienceScript = {
                 {
                     id: 'ask-clerks', label: 'Ask the clerks to go on working',
                     description: 'Nothing is read, nothing is held back. You cannot run this room without them, and they know it.',
-                    effects: { diplomacy: 8, strength: -3 }, flags: ['wires-open'], next: 'party-bridge',
+                    effects: { diplomacy: 8, strength: -3 }, flags: ['wires-open'], next: 'liteiny-walk',
                 },
                 {
                     id: 'hold-wires', historical: true, label: 'Put a guard behind every key',
                     description: 'Only what your committee has signed goes out. The telegrams of the government stay in the tray.',
-                    effects: { strength: 10, freedom: -8 }, flags: ['wires-held'], next: 'party-bridge',
+                    effects: { strength: 10, freedom: -8 }, flags: ['wires-held'], next: 'liteiny-walk',
                 },
                 {
                     id: 'cut-palace', label: 'Cut only the Winter Palace',
                     description: 'The ministers lose their line. Everybody else may go on telegraphing, about you as well.',
-                    effects: { strength: 4, chaos: 4 }, flags: ['wires-cut'], next: 'party-bridge',
+                    effects: { strength: 4, chaos: 4 }, flags: ['wires-cut'], next: 'liteiny-walk',
                 },
+            ],
+        },
+        // On foot to Smolny, past the cadets and the riders
+        'liteiny-walk': {
+            kind: 'sneak',
+            id: 'liteiny-walk',
+            environment: 'petrograd-1917',
+            course: 'smolny',
+            place: { title: 'Liteiny Bridge', subtitle: 'Petrograd · Night of 6 November 1917' },
+            prompt: 'Tonight you are Lenin: a wig, a worker’s cap, a bandage round your cheek. Every patrol has orders to arrest you. Smolny is across the bridge.',
+            goals: [
+                { id: 'bridge-end', label: 'The far bank', done: { speaker: 'Eino Rahja', text: 'Over the river. Now the Shpalernaya. Stay close to the walls, Vladimir Ilyich.' } },
+                { id: 'yard', label: 'The dark yard', done: { speaker: 'Eino Rahja', text: 'Riders. Let them pass.' } },
+                { id: 'gate', label: 'Smolny', done: { text: 'Every window is lit. Nobody at the gate knows the man with the bandage.' } },
+            ],
+            stir: { speaker: 'Cadet', text: 'Halt. What was that?' },
+            lost: { speaker: 'Cadet', text: 'Nothing. Only the wind off the river.' },
+            halt: { speaker: 'Cadet', text: '“Halt! Your papers.” The cadet lifts his lantern to your face. Who are you, and where are you going so late?' },
+            answers: [
+                {
+                    id: 'drunk', historical: true, to: 'on', flags: ['walk-drunk'], label: 'Let Rahja play the drunk',
+                    description: 'He sways up to the cadets and starts a quarrel. You pull down your cap and walk on.',
+                    reply: { speaker: 'Cadet', text: 'Take your friend home, old man, before he falls in the river.' },
+                },
+                {
+                    id: 'paper', to: 'on', flags: ['walk-paper'], label: 'Show the false paper',
+                    description: 'It says you are Konstantin Ivanov, a worker from Sestroretsk. In the photograph you wear the same wig, and the cadet has a good lantern.',
+                    reply: { speaker: 'Cadet', text: 'Ivanov. With a face like that you need a dentist. The paper stays with me.' },
+                },
+                {
+                    id: 'run', to: 'back', flags: ['walk-ran'], label: 'Run for the dark',
+                    description: 'Between the houses nobody has lit a lamp. You lose a little time, and your breath.',
+                    reply: { speaker: 'Eino Rahja', text: 'That was close. Wait here until they have gone round again.' },
+                },
+            ],
+            unseen: 'walk-unseen',
+            around: 'walk-late',
+            next: 'smolny-door',
+        },
+        'smolny-door': {
+            kind: 'cinematic',
+            id: 'smolny-door',
+            environment: 'smolny-1917',
+            place: { title: 'Smolny', subtitle: 'Shortly before midnight' },
+            next: 'party-bridge',
+            shots: [
+                { path: [[8.54, 4.17, -.09], [6.9, 3.7, -1.6]], lookPath: [[-1.7, 2.36, -8.42]], duration: 8, fov: 46 },
+                { path: [[-6.4, 3.3, -1.4], [-5.2, 3, -3]], lookPath: [[1.6, 2, -9.4]], duration: 8, fov: 38 },
+            ],
+            narration: [
+                { text: 'At the door the passes have changed colour since the morning, and yours is white. The guards argue, the crowd behind you pushes, and suddenly you are inside.' },
+                { text: 'You sit down and take off the cap, and the wig comes off with it. At the next table somebody stops eating.' },
             ],
         },
         'vikzhel-wire': {
@@ -722,17 +780,17 @@ export const leninRevolutionScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'poll-lists', icon: '📋', position: [-8.6, .6, -34.4], label: 'The lists',
+                    id: 'poll-lists', person: true, icon: '📋', position: [-8.6, .6, -34.4], label: 'The lists',
                     title: 'Nineteen lists',
                     description: 'Nineteen lists hang on the board, each with a number. A soldier asks which one is for peace. Several, says the clerk. And which one for peace and land? Not so many. The soldier stays there for a long time.',
                 },
                 {
-                    id: 'poll-women', icon: '🗳', position: [3.6, .6, -29.4], label: 'The queue',
+                    id: 'poll-women', person: true, icon: '🗳', position: [3.6, .6, -29.4], label: 'The queue',
                     title: 'For the first time',
                     description: 'More than half of those waiting are women. In London and Washington they still may not vote for a parliament. A laundress has scrubbed her hands twice this morning so that they leave no mark on the paper.',
                 },
                 {
-                    id: 'poll-box', icon: '✉', position: [-2.6, .6, -33.6], label: 'The ballot box',
+                    id: 'poll-box', person: true, icon: '✉', position: [-2.6, .6, -33.6], label: 'The ballot box',
                     title: 'Three people who do not trust each other',
                     description: 'Three members from three parties guard the box and do not let each other out of their sight. That is how it should be, says the chairman. You will have to report on the count. You know already that the villages will not vote the way you do.',
                     advancesTo: 'election-rights',
@@ -759,7 +817,7 @@ export const leninRevolutionScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'night-bread', icon: '🕯', position: [4.8, .5, -9.6], label: 'Half a sandwich',
+                    id: 'night-bread', person: true, icon: '🕯', position: [4.8, .5, -9.6], label: 'Half a sandwich',
                     title: 'Bread and candles',
                     description: 'The deputies brought candles, in case the light was cut off, and bread, in case the kitchen was closed. An old man breaks his sandwich in two and holds out half. He knows very well which party you belong to.',
                 },
@@ -769,7 +827,7 @@ export const leninRevolutionScript: ExperienceScript = {
                     description: 'Your people walked out after midnight. A glove is still lying on one of the seats. In the afternoon soldiers fired on a march for this Assembly. There were workers from the Obukhov factory among the dead.',
                 },
                 {
-                    id: 'night-sailor', icon: '⚓', position: [1.6, .5, -14.4], label: 'The sailor',
+                    id: 'night-sailor', person: true, icon: '⚓', position: [1.6, .5, -14.4], label: 'The sailor',
                     title: '“The guard is tired”',
                     description: 'The sailor Zheleznyakov climbs up to the chair and lays a hand on the chairman\'s shoulder. The guard is tired, he says. Please leave the hall. Chernov reads out the land law, faster and faster. Somewhere behind him the first lamps go out.',
                     advancesTo: 'reflection',
@@ -790,12 +848,12 @@ export const leninRevolutionScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'open-peasant', icon: '🌾', position: [6.6, .5, -10.4], label: 'A deputy from the villages',
+                    id: 'open-peasant', person: true, icon: '🌾', position: [6.6, .5, -10.4], label: 'A deputy from the villages',
                     title: 'Sewn into the lining',
                     description: 'He has been on the road for eleven days, by sledge and by train. His mandate is sewn into the lining of his coat. It says: land, and no more soldiers. He wants to know where he has to hand it in.',
                 },
                 {
-                    id: 'open-press', icon: '📰', position: [-5.2, .5, -12.4], label: 'The press table',
+                    id: 'open-press', person: true, icon: '📰', position: [-5.2, .5, -12.4], label: 'The press table',
                     title: 'Count the empty chairs',
                     description: 'There is room for eleven newspapers at this table. Count the empty chairs, says a reporter, and you know what kind of government you are.',
                 },
@@ -825,12 +883,12 @@ export const leninRevolutionScript: ExperienceScript = {
                     description: 'A card with a name lies on every seat. Some of these men are in the city already. They sleep three to a room and come to the gate every morning to ask whether it is today.',
                 },
                 {
-                    id: 'empty-stove', icon: '🔥', position: [7, .5, -10.2], label: 'The stove keeper',
+                    id: 'empty-stove', person: true, icon: '🔥', position: [7, .5, -10.2], label: 'The stove keeper',
                     title: 'How will we know?',
                     description: 'She heats the hall every other day so that the pipes do not burst. Nobody pays her for it. How will we know, she asks, that order has returned? Does somebody write to us?',
                 },
                 {
-                    id: 'empty-key', icon: '🗝', position: [1.6, .5, -14.4], label: 'The key',
+                    id: 'empty-key', person: true, icon: '🗝', position: [1.6, .5, -14.4], label: 'The key',
                     title: 'The last column',
                     description: 'The porter gives you the key and a book to sign. He has kept it since the first Duma. Name, date, time. The last column is headed: Returned.',
                     advancesTo: 'reflection',

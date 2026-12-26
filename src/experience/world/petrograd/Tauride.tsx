@@ -1,6 +1,6 @@
 /* The hall of the Tauride Palace in the night of 18 January 1918: half-round benches, a tribune, sailors in the gallery. In metres. */
 import { useMemo } from 'react';
-import { BoxGeometry, CylinderGeometry, RingGeometry, SphereGeometry, type BufferGeometry } from 'three';
+import { BoxGeometry, CylinderGeometry, PlaneGeometry, RingGeometry, SphereGeometry, type BufferGeometry } from 'three';
 import { join, piece, type Triple } from '../../battle/machines';
 import { Crowd, type Member } from '../../people/Crowd';
 import { Notable } from '../../people/Figures';
@@ -32,6 +32,28 @@ function buildBench() {
     return join(out);
 }
 
+/** The Emperor's portrait was cut out in the spring of 1917; the great gilt frame still hangs behind the chair with a few rags of canvas in it. */
+function emptyFrame(y: number, z: number): BufferGeometry[] {
+    const out: BufferGeometry[] = [], w = 6.9, h = 5.7;
+    for (const [wide, deep, off, tone] of [[.5, .14, .12, '#8a6428'], [.2, .24, .3, '#c79a45'], [.12, .18, -.02, '#d9b566']] as const) {
+        for (const s of [-1, 1]) {
+            out.push(piece(new BoxGeometry(w + off * 2 + wide, wide, deep), tone, [0, y + s * (h / 2 + off), z + deep / 2]));
+            out.push(piece(new BoxGeometry(wide, h + off * 2 + wide, deep), tone, [s * (w / 2 + off), y, z + deep / 2]));
+        }
+    }
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) out.push(piece(new SphereGeometry(.3, 16, 10), '#c79a45', [sx * (w / 2 + .2), y + sy * (h / 2 + .2), z + .14], [0, 0, 0], [1, 1, .55]));
+    out.push(piece(new SphereGeometry(.42, 18, 12), '#c79a45', [0, y + h / 2 + .42, z + .12], [0, 0, 0], [1.5, .8, .5]));
+    // what the knife left under the upper edge
+    const rags = new PlaneGeometry(w - .1, 1, 90, 1), p = rags.attributes.position, hang = mulberry32(1917);
+    let low = .3;
+    for (let i = 0; i <= 90; i++) {
+        low = Math.min(1.5, Math.max(.05, low + (hang() - .5) * .34));
+        p.setXYZ(91 + i, p.getX(91 + i) + (hang() - .5) * .05, .5 - low, .03 + low * .12);
+    }
+    out.push(piece(rags, '#a8977a', [0, y + h / 2 - .5, z + .04]));
+    return out;
+}
+
 function buildHall() {
     const out: BufferGeometry[] = [], white = '#ece6d8', shade = '#d6cdb9', wood = '#6d4a30', red = '#7d2f2b';
     // steps of the half circle, open in the middle where one walks in
@@ -52,7 +74,7 @@ function buildHall() {
     for (let i = 0; i < 96; i++) { const a = -1.48 + i * 2.96 / 95; out.push(piece(new CylinderGeometry(.045, .055, .94, 8), white, spot(outer - .5, a, 5.38))); }
     // the end wall with its columns, and the tribune in three steps
     for (const x of [-8.6, -5.4, 5.4, 8.6]) column([x, 0, -14.1], 8.9, .44);
-    out.push(piece(new BoxGeometry(22, .9, 1.3), white, [0, 9.3, -14.2]), piece(new BoxGeometry(22, .2, 1.5), shade, [0, 9.8, -14.2]), piece(new BoxGeometry(7.4, 6.2, .1), '#8c7a5c', [0, 5.2, -14.72]), piece(new BoxGeometry(6.8, 5.6, .06), '#a4906c', [0, 5.2, -14.65]));
+    out.push(piece(new BoxGeometry(22, .9, 1.3), white, [0, 9.3, -14.2]), piece(new BoxGeometry(22, .2, 1.5), shade, [0, 9.8, -14.2]), piece(new BoxGeometry(6.8, 5.6, .06), '#7d7263', [0, 5.2, -14.7]), ...emptyFrame(5.2, -14.6));
     out.push(piece(new BoxGeometry(8.6, .5, 4.4), wood, [0, .25, -12.2]), piece(new BoxGeometry(6, 1.05, 2.5), '#7a5338', [0, .525, -13]), piece(new BoxGeometry(6.2, .07, 2.6), '#8f6645', [0, 1.08, -13]));
     out.push(piece(new BoxGeometry(5.2, .84, .1), wood, [0, 1.5, -11.95]), piece(new BoxGeometry(5.4, .08, .7), '#8f6645', [0, 1.94, -12.15]), piece(new BoxGeometry(4.9, .62, .04), red, [0, 1.5, -11.89]));
     out.push(piece(new BoxGeometry(1.3, 1.22, .8), wood, [0, 1.06, -10.3]), piece(new BoxGeometry(1.5, .08, .94), '#8f6645', [0, 1.7, -10.3], [.08, 0, 0]), piece(new BoxGeometry(1.04, .8, .04), '#a07a52', [0, 1.02, -9.88]), piece(new BoxGeometry(2.4, .3, 1.7), '#7a5338', [0, .6, -10.9]));
@@ -97,7 +119,9 @@ export function Tauride1918() {
             {people.length > 0 && <Crowd key={id} members={people} metre={1} />}
             <Crowd members={empty ? FEW : POSTS} metre={1} />
             {!empty && <Crowd members={GALLERY} metre={1} />}
-            {HOOPS.map(at => <pointLight key={at[0]} position={[at[0], at[1] - 1, at[2]]} color="#ffdca4" intensity={190 * light} distance={30} decay={2} />)}
+            {/* no sitting, no electric light: what reaches the empty hall is a winter morning through the glass of the roof */}
+            {HOOPS.map(at => <pointLight key={at[0]} position={[at[0], at[1] - 1, at[2]]} color={empty ? '#cfdeee' : '#ffdca4'} intensity={empty ? 120 : 190 * light} distance={30} decay={2} />)}
+            {empty && <hemisphereLight args={['#c9d7e6', '#6b5744', .9]} />}
             <pointLight position={[0, 3.4, -10]} color="#ffc37e" intensity={empty ? 24 : 62} distance={16} decay={2} />
             {([[-7, 2.4, -1], [7, 2.4, -1], [0, 2.2, -5.4]] as Vec3[]).map(at => <pointLight key={at[0]} position={at} color="#ffa85a" intensity={closing || lit ? 26 : empty ? 10 : 8} distance={13} decay={2} />)}
         </group>

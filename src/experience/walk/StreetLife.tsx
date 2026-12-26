@@ -25,6 +25,11 @@ const LIFE: Partial<Record<EnvironmentId, Life>> = {
     'berlin-1914': { pigeons: [[2, 14], [-3, 32], [3, 60], [-4, -28]] },
     'seoul-1945': { dog: { at: [-6, 14], facing: 1.2 }, pigeons: [[4, -16], [-3, -34]] },
     'petrograd-1917': { pigeons: [[-3, 12], [5, -14], [-4, -34]], dog: { at: [9, 6], facing: -1.8 } },
+    'samarkand-day': { pigeons: [[0, -6], [8, -10], [-8, -3]] },
+    'munich-1923': { pigeons: [[0, 30], [-8, 22], [7, 16]] },
+    'berlin-1948': { pigeons: [[8, 5], [-14, 2], [0, -12]] },
+    'seoul-1983': { pigeons: [[0, 14], [-14, -8], [14, -18]] },
+    'covid-city': { pigeons: [[1, 5], [13, 6], [-12, -6]] },
     'marne-1914': { dog: { at: [2, 30], facing: .4 } },
     'union-square-1991': { pigeons: [[4, 4], [-8, 5], [12, -3]] },
 };

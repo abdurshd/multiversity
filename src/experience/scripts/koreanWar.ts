@@ -205,9 +205,27 @@ export const koreanWarScript: ExperienceScript = {
         { when: 'gave-place', text: 'In 2015 UNESCO entered the recordings of that summer in its Memory of the World. On one of the tapes a postman steps aside at a door and lets an old woman go first.' },
         { when: 'raised-the-taegukgi', text: 'The old flag from Jongno had needle holes all along its edge, one row for every winter it had been hidden.' },
         { when: 'signalled', text: 'In the signal log of that September morning one message stands in an unknown hand. Every ship had answered it.' },
+        { when: 'boy-to-daegu', text: 'The register of a children’s home in Daegu has a line from the summer of 1951: "Boy, about six, burn on the left hand, came with the post." In 1983 a bus driver asked to see it.' },
+        { when: 'boy-at-wall', text: 'The boy with the burnt hand waited at the bridge for three winters. Then he took the bus to Daegu, liked it, and stayed with the bus.' },
+        { when: 'took-everybody', text: 'Captain LaRue went ashore in 1954 and became a monk. He said that he often thought of that voyage, and that he still did not know how so small a vessel could hold so many people.' },
+        { when: 'took-some', text: 'Fourteen thousand people had fitted into a ship of that size once, an engineer worked out later. Nobody wanted to know on which page of the log it had stood.' },
+        { when: 'carried-bundle', text: 'In a kitchen in Pusan there were eight rice bowls from Hamhung. Seven were used. The eighth was washed every evening with the others.' },
+        { when: 'told-the-army', text: 'In the duty book for 22 June 1950 stands one line in pencil: "Postman reports trains without post." It was read in July.' },
+        { when: 'wrote-to-father', text: 'In the empty house near Kaesong a slip of paper lay under a stone for years. It said: come tonight. On the back somebody had written: the persimmons are not ripe yet.' },
+        { when: 'carried-mail', text: 'A mailbag from the 38th parallel hangs in the postal museum in Seoul. It is patched with cloth from both sides.' },
+        { when: 'carried-last-mail', text: 'The last bag that crossed the 38th parallel was never opened. The war came before the letters were sorted.' },
+        { when: 'pinned-a-note', text: 'Sun-i had passed the wall below the bridge a hundred times. She had read the low notes. Her brother’s hung at the top.' },
+        { when: 'no-bases', text: 'The first train that Koreans had built without help was two hours late in Seoul. The people on the platform clapped all the same.' },
+        { when: 'both-gifts', text: 'The Russian who built the dam and the American who built the railway played chess by post for thirty years, over the post office in Kaesong.' },
+        { when: 'letters-saved', text: 'Four thousand Korean letters lie in a temple on Tsushima. Once a year somebody comes, reads one aloud on the beach towards Pusan, and puts it back.' },
+        { when: 'girl-saved', text: 'The girl from the last boat became a teacher in Osaka. She kept a letter that was not addressed to her and looked for its owner all her life.' },
+        { when: 'carried-letters', text: 'The fisherman could not read Korean. He dried the letters one by one all the same, and never told anybody how many had been wet with something else than sea water.' },
     ],
 
     characters: {
+        'minsu-young': { id: 'minsu-young', name: 'Min-su', role: 'Postman in Jongno, Seoul', face: '', outfit: 'suit', robe: '#5f6a50', accent: '#c9a45a' },
+        larue: { id: 'larue', name: 'Captain Leonard LaRue', role: 'Master of the freighter Meredith Victory', face: '', outfit: 'suit', robe: '#23262c', accent: '#b89a62' },
+        suni: { id: 'suni', name: 'Sun-i', role: 'Min-su’s sister, seventeen, at school in Hamhung', face: '', outfit: 'suit', robe: '#3d4a5e', accent: '#a34a42' },
         minsu: {
             id: 'minsu', name: 'Min-su', role: 'Postman in Jongno, Seoul',
             face: '', outfit: 'suit', hair: '#8b8780', robe: '#3c6a6a', accent: '#c9a45a', breeches: '#4a4c50',
@@ -315,7 +333,7 @@ export const koreanWarScript: ExperienceScript = {
                     effects: { freedom: 2 },
                 },
                 {
-                    id: 'rhee',
+                    id: 'rhee', person: 'rhee',
                     position: [0, 2.2, -6],
                     closeUp: { path: [[2.1, 5.5, 11.6]], lookPath: [[0, 4.27, -6]], duration: 1 },
                     label: 'Syngman Rhee',
@@ -342,7 +360,7 @@ export const koreanWarScript: ExperienceScript = {
                     description: "Accept temporary Allied rule and hold one election across the peninsula.",
                     effects: { diplomacy: 6, freedom: -2 },
                     flags: ['trusteeship'],
-                    next: 'one-korea',
+                    next: 'mail-line',
                 },
                 {
                     id: 'separate-gov', historical: true,
@@ -356,11 +374,94 @@ export const koreanWarScript: ExperienceScript = {
             ],
         },
 
+        'mail-line': {
+            kind: 'cinematic',
+            id: 'mail-line',
+            environment: 'kaesong-1950',
+            place: { title: 'The 38th parallel, near Kaesong', subtitle: 'Spring 1947' },
+            next: 'explore-mail',
+            cast: [{ id: 'minsu-young', position: [4, 0, 13], facing: 2.6, pose: 'idle' }],
+            shots: [
+                { path: [[-30, 27, 96], [-17, 15, 58]], lookPath: [[6, 6, -12], [7, 6, -14]], duration: 11, fov: 52 },
+                { path: [[27, 9.2, 17], [21, 8.6, 11.5]], lookPath: [[8, 5.4, -4], [9, 5.6, -4]], duration: 10, fov: 42 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Spring 1947. The Joint Commission in Seoul is still talking, and the 38th parallel still runs through the fields near Kaesong. A house can stand on one side of it and its well on the other.', hold: 4.6 },
+                { speaker: 'The Chronicle', text: 'People may not cross it, but letters may. Once a week the postmen of the south and the north meet at a table on the line and exchange their bags. You are Min-su, twenty-two years old, and today is your first time.', hold: 4.8 },
+            ],
+        },
+
+        'explore-mail': {
+            kind: 'explore',
+            id: 'explore-mail',
+            environment: 'kaesong-1950',
+            prompt: 'Carry the bag to the table on the line. Then speak to the postman from the north.',
+            camera: { position: [14, 26, 78], target: [4, 6, -6] },
+            walk: { player: 'minsu-young', start: [-1, 0, 66], facing: 3.1416, bounds: [-34, 34, 5.2, 88], blocks: [[-28.8, 19.8, 6], [-10.8, 43.2, 6.4], [-23, 19.4, 2.2], [-14.4, 9.9, 2.2], [-32.4, 34.2, 2], [-29.3, 35.6, 2], [30.2, 27.5, 2.2], [27.5, 33.3, 2.2], [-32, 56.3, 2.2], [20.5, 5.6, 2.4]] },
+            deeds: [
+                {
+                    id: 'mailbag', at: [-2.6, 0, 43], verb: 'Take the bag',
+                    carry: { thing: 'mailbag', to: [11.6, 0, 5.6], verb: 'Hand it over' },
+                    flag: 'carried-mail', name: 'Postman from the north',
+                    reply: 'Heavier than last week. That is good. As long as the bags are heavy, nobody has been forgotten.',
+                },
+            ],
+            murmurs: [
+                { id: 'boy', kind: 'korea-boy', at: [-19, 0, 56], facing: 2.4, clip: 'look', tint: '#7f8a78', line: 'My ball rolled over there last summer. The soldier threw it back.' },
+            ],
+            hotspots: [
+                {
+                    id: 'mail-sign', position: [20.5, 8, 6], label: 'The Sign', icon: '🪧',
+                    title: 'A Line Drawn in Thirty Minutes',
+                    description: 'Two American officers chose the 38th parallel on a wall map in August 1945. It crosses seventy-five streams, twelve rivers and more than three hundred roads and paths. This is one of the paths.',
+                },
+                {
+                    id: 'mail-woman', position: [-32.4, 6, 34.2], label: 'A Woman with a Letter', icon: '✉️',
+                    title: 'Two Sisters',
+                    description: '"My sister lives behind that hill. In the evening I can see the smoke from her kitchen. I have written to her that I am well. Will it be there by Thursday?"',
+                },
+                {
+                    id: 'mail-post', person: true, position: [11, 6, 3], label: 'The Postman from the North', icon: '📮',
+                    title: 'Sign Here',
+                    description: '"Sign here, comrade, and count them. They say in Pyongyang that the talks in Seoul are nearly over. The big men cannot agree who may sit at the table. We two have managed with this one."',
+                    advancesTo: 'ballot-choice',
+                },
+            ],
+        },
+
+        'ballot-choice': {
+            kind: 'choice',
+            id: 'ballot-choice',
+            environment: 'kaesong-1950',
+            title: 'Who may sit at the table?',
+            prompt: 'The Joint Commission is about to break up. One side wants to shut out every party that marched against the trusteeship. That would be half the country.',
+            cast: [{ id: 'minsu-young', position: [8.5, 0, 8.6], facing: 2.9, pose: 'think' }],
+            camera: { position: [24, 11.5, 20], target: [7, 6.6, -6] },
+            options: [
+                {
+                    id: 'everyone-in',
+                    label: 'Let Everybody In', icon: '🗳️',
+                    description: 'Seat them all, also those who shouted loudest against you. It will take another year and there will be a fight every morning. At the end there is one ballot box for the whole country.',
+                    effects: { diplomacy: 6, chaos: 2 },
+                    flags: ['one-ballot'],
+                    next: 'one-korea',
+                },
+                {
+                    id: 'break-off', historical: true,
+                    label: 'Break Off the Talks', icon: '🚪',
+                    description: 'No table is better than one where your own people may not speak. Walk out, and hold an election in the south alone.',
+                    effects: { freedom: 3, chaos: 6 },
+                    flags: ['broke-off'],
+                    next: 'division',
+                },
+            ],
+        },
+
         'one-korea': {
             kind: 'cinematic',
             id: 'one-korea',
             environment: 'seoul-1945',
-            next: 'ending',
+            next: 'open-line',
             shots: [
                 { path: [[5, 7.3, 15.5], [0.8, 6.1, 10.3], [0, 6.3, 13.2]], lookPath: [[0, 4.3, -5], [0, 3.8, -5], [0, 4.35, -5]], duration: 12, fov: 49 },
             ],
@@ -370,11 +471,86 @@ export const koreanWarScript: ExperienceScript = {
             ],
         },
 
+        'open-line': {
+            kind: 'cinematic',
+            id: 'open-line',
+            environment: 'kaesong-1950',
+            place: { title: 'The old line, near Kaesong', subtitle: '25 June 1950' },
+            next: 'explore-open-line',
+            cast: [{ id: 'minsu-young', position: [2.6, 0, 24], facing: 2.9415999999999998, pose: 'idle' }],
+            shots: [
+                { path: [[-5, 9, 72], [-2, 8.6, 44]], lookPath: [[2, 8, -10], [2, 9, -20]], duration: 11, fov: 52 },
+                { path: [[-3, 8.6, 26], [-1.5, 8, 13]], lookPath: [[15, 7, -10], [17, 7.4, -14]], duration: 10, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'It is Sunday, 25 June 1950. At four in the morning it rains a little on the hills near Kaesong. Nothing else happens.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'For two years the pole has stood upright. Somebody hung the first lantern on it as a joke. Now there is a market here every Sunday, and people come from both sides, because there are no sides.', hold: 5 },
+            ],
+        },
+
+        'explore-open-line': {
+            kind: 'explore',
+            id: 'explore-open-line',
+            environment: 'kaesong-1950',
+            prompt: 'Your day off. Walk through the market, over the old line, to the woman with the newspaper.',
+            camera: { position: [14, 26, 78], target: [2, 6, -20] },
+            walk: { player: 'minsu-young', start: [-3, 0, 62], facing: 3.1416, bounds: [-28, 28, -62, 80], blocks: [[-22, 15.3, 7], [22.5, 6.3, 7], [-22, -11.7, 7], [22.5, -24.3, 7], [-22, -37.8, 7], [22.5, 36, 7], [-6.8, -14.4, 2.2], [-3.6, -11.7, 2.2], [10.8, -49.5, 6]] },
+            murmurs: [
+                { id: 'melon', kind: 'hanbok-woman', at: [-9.5, 0, 22], facing: 1.2, clip: 'talk', tint: '#dcd4c2', line: 'Melons from the south, chestnuts from the north! Together they cost less.' },
+            ],
+            hotspots: [
+                {
+                    id: 'open-pole', position: [-15, 9, 1.5], label: 'The Pole', icon: '🏮',
+                    title: 'Nobody Took It Down',
+                    description: 'The children climb it. The old postman from the north oils the hinge every spring, so that nobody can say it has rusted in place.',
+                },
+                {
+                    id: 'open-stall', position: [-18, 8, -37], label: 'Father’s Friend', icon: '🌶️',
+                    title: 'Sixty Kilometres',
+                    description: '"You are his son! He was here an hour ago and bought far too many persimmon seedlings. He said that if you come by, you should carry them home. It is only sixty kilometres."',
+                },
+                {
+                    id: 'open-paper', person: true, position: [4, 6.5, -58], label: 'The Woman with the Newspaper', icon: '📰',
+                    title: 'Two Generous Friends',
+                    description: '"Moscow offers us a dam and Washington offers us a railway. Both would also like to leave a few soldiers here to look after them. The cabinet votes tomorrow. What do they say in Seoul?"',
+                    advancesTo: 'bloc-choice',
+                },
+            ],
+        },
+
+        'bloc-choice': {
+            kind: 'choice',
+            id: 'bloc-choice',
+            environment: 'kaesong-1950',
+            title: 'Two generous friends',
+            prompt: 'Korea is one, poor, and lies between three great powers. What does the cabinet answer to Moscow and Washington?',
+            cast: [{ id: 'minsu-young', position: [3, 0, -42], facing: -2.6, pose: 'think' }],
+            camera: { position: [-13, 11, 2], target: [6, 7, -34] },
+            options: [
+                {
+                    id: 'no-bases',
+                    label: 'Take Nothing with a Flag on It', icon: '🚫',
+                    description: 'No dam, no railway, no soldiers. You will build more slowly, and what you build will be yours.',
+                    effects: { freedom: 5, strength: 2 },
+                    flags: ['no-bases'],
+                    next: 'ending',
+                },
+                {
+                    id: 'both-gifts',
+                    label: 'Take Both, Without Soldiers', icon: '🌉',
+                    description: 'A Soviet dam in the north, an American railway in the south, and engineers who go home in the evening. If each of them has something to lose here, perhaps neither will break it.',
+                    effects: { diplomacy: 5, strength: 1 },
+                    flags: ['both-gifts'],
+                    next: 'ending',
+                },
+            ],
+        },
+
         division: {
             kind: 'cinematic',
             id: 'division',
             environment: 'moscow-1950',
-            next: 'crossing',
+            next: 'last-mail',
             shots: [
                 { path: [[13, 9.6, 17], [7.6, 8.8, 11]], lookPath: [[-1.6, 6.8, -12], [-0.6, 7, -12]], duration: 10, fov: 50 },
                 { path: [[-1.6, 8.4, 4.4], [-0.2, 8.2, 1]], lookPath: [[0.4, 7.2, -10], [0.9, 7.1, -10]], duration: 10, fov: 46 },
@@ -382,6 +558,86 @@ export const koreanWarScript: ExperienceScript = {
             narration: [
                 { speaker: 'The Chronicle', text: 'The trusteeship collapses. In 1948 there are two Koreas: the Republic of Korea under Rhee in the south, and the Democratic People\'s Republic under Kim Il-sung in the north. Each claims the whole peninsula.', hold: 4.4 },
                 { speaker: 'The Chronicle', text: 'Kim asks Stalin again and again for permission to unify Korea by force. In the spring of 1950 Stalin finally agrees, and Mao Zedong promises help if it is needed.', hold: 4 },
+            ],
+        },
+
+        'last-mail': {
+            kind: 'cinematic',
+            id: 'last-mail',
+            environment: 'kaesong-1950',
+            place: { title: 'The 38th parallel, near Kaesong', subtitle: '22 June 1950' },
+            next: 'explore-last-mail',
+            cast: [{ id: 'minsu-young', position: [5.4, 0, 8.8], facing: 3.1416, pose: 'idle' }],
+            shots: [
+                { path: [[30, 20, 58], [18, 12, 36]], lookPath: [[6, 5, -8], [6, 6, -14]], duration: 10, fov: 50 },
+                { path: [[10, 9.4, 19], [7.4, 8.8, 11]], lookPath: [[4.6, 7, -56], [4.2, 6.8, -60]], duration: 11, fov: 34 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Thursday, 22 June 1950. Two governments, two flags and two armies stand on this road by now. There is still one table on it, and once a week it is laid.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'Min-su sees him at once: an old man in white on the other side, forty steps behind the pole. He is not allowed to come nearer. It is his father.', hold: 4.8 },
+            ],
+        },
+
+        'explore-last-mail': {
+            kind: 'explore',
+            id: 'explore-last-mail',
+            environment: 'kaesong-1950',
+            prompt: 'Bring this week’s bag to the table. The postman from the north has something for you.',
+            camera: { position: [14, 26, 78], target: [4, 6, -10] },
+            walk: { player: 'minsu-young', start: [2, 0, 66], facing: 3.1416, bounds: [-34, 34, 5.2, 88], blocks: [[-28.8, 19.8, 6], [-10.8, 43.2, 6.4], [-23, 19.4, 2.2], [-14.4, 9.9, 2.2], [-32.4, 34.2, 2], [-29.3, 35.6, 2], [30.2, 27.5, 2.2], [27.5, 33.3, 2.2], [-32, 56.3, 2.2], [20.5, 5.6, 2.4]] },
+            deeds: [
+                {
+                    id: 'last-bag', at: [-2.6, 0, 43], verb: 'Take the bag',
+                    carry: { thing: 'mailbag', to: [11.6, 0, 5.6], verb: 'Hand it over' },
+                    flag: 'carried-last-mail', name: 'Postman from the north',
+                    reply: 'Next Thursday again, then. Same table.',
+                },
+            ],
+            hotspots: [
+                {
+                    id: 'last-father', position: [4, 9, 4.8], look: [4, 8, -61], label: 'Your Father', icon: '👋',
+                    title: 'Forty Steps',
+                    description: 'He lifts one arm. You lift yours. He points to his ear and shakes his head: he cannot hear you. So you both stand there for a while and let the guards wait.',
+                },
+                {
+                    id: 'last-guard', position: [-23, 8, 19.4], label: 'The Guard', icon: '🥾',
+                    title: 'Weekend Leave',
+                    description: '"Quiet, except for the dogs. Half my company goes home on leave on Saturday, for the harvest. The officers have a dance in Seoul. You should get some sleep too, postman."',
+                },
+                {
+                    id: 'last-letter', person: true, position: [11, 6, 3], label: 'The Postman from the North', icon: '📷',
+                    title: 'Half a Photograph',
+                    description: 'He counts slowly and pushes an envelope under your list. In it lies your father’s letter, with half of a photograph; Sun-i has the other half. Then he says, without moving his lips: "They have laid new rails at our station. At night. The trains that come in do not bring post."',
+                    advancesTo: 'warning-choice',
+                },
+            ],
+        },
+
+        'warning-choice': {
+            kind: 'choice',
+            id: 'warning-choice',
+            environment: 'kaesong-1950',
+            title: 'Rails in the night',
+            prompt: 'It is one sentence from a man whose name you do not know. If you repeat it, they will ask who told you.',
+            cast: [{ id: 'minsu-young', position: [8.5, 0, 8.6], facing: 2.9, pose: 'think' }],
+            camera: { position: [25, 11, 22], target: [6, 6.8, -8] },
+            options: [
+                {
+                    id: 'tell-the-army',
+                    label: 'Report It in Seoul', icon: '📞',
+                    description: 'Go straight to the officer on duty, and leave out where you heard it. It may be nothing. It may be the reason why the trains carry no post.',
+                    effects: { strength: 2, chaos: 1 },
+                    flags: ['told-the-army'],
+                    next: 'crossing',
+                },
+                {
+                    id: 'call-father-over',
+                    label: 'Write to Your Father', icon: '🌙',
+                    description: 'Scribble it on the back of the list: come tonight, both of you, through the paddies. The postman will carry it forty steps. It is the only delivery you can still be sure of.',
+                    effects: { freedom: 2 },
+                    flags: ['wrote-to-father'],
+                    next: 'crossing',
+                },
             ],
         },
 
@@ -435,7 +691,7 @@ export const koreanWarScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'pusan-falls',
             environment: 'busan-1950',
-            next: 'ending',
+            next: 'explore-last-night',
             shots: [
                 { path: [[10.56, 9.21, 5.76], [6.24, 7.05, 1.44]], lookPath: [[-0.48, 3.45, -15.84]], duration: 8, fov: 50 },
                 { path: [[-38.8, 4.56, 75.76], [-33.04, 4.08, 71.44]], lookPath: [[-31.84, 2.64, 54.64]], duration: 8, fov: 47 },
@@ -443,6 +699,70 @@ export const koreanWarScript: ExperienceScript = {
             narration: [
                 { speaker: 'The Chronicle', text: 'The Naktong line breaks in September. American ships evacuate the last troops from Pusan harbour, along with Rhee and as many soldiers and civilians as they can carry.', hold: 4.2 },
                 { speaker: 'The Chronicle', text: 'Rhee sets up a government in exile on the island of Jeju, until it too is abandoned. Kim Il-sung rules the whole peninsula from Seoul.', hold: 4 },
+            ],
+        },
+
+        'explore-last-night': {
+            kind: 'explore',
+            id: 'explore-last-night',
+            environment: 'yeongdo-1951',
+            place: { title: 'Pusan, below the Yeongdo bridge', subtitle: 'The last night' },
+            prompt: 'A sack of letters lies on the quay, and one fishing boat still takes people to Tsushima. Go to the boat.',
+            camera: { position: [4, 34, 74], target: [-4, 10, -50] },
+            walk: { player: 'minsu-young', start: [-12, 8.1, 68], facing: 3.1416, bounds: [-66, 38, -47, 78], blocks: [[-49.5, -9, 9.5], [-13.5, 54, 9.5], [-56.7, 65.7, 7], [11.7, 74.7, 7]] },
+            deeds: [
+                {
+                    id: 'letters', at: [-18, 8.1, 30], verb: 'Lift the sack',
+                    carry: { thing: 'mailbag', to: [-6.5, 8.1, -45], verb: 'Bring it to the boat' },
+                    flag: 'carried-letters', name: 'Fisherman',
+                    reply: 'Letters? On a night like this? All right. Put them where they stay dry.',
+                },
+            ],
+            hotspots: [
+                {
+                    id: 'night-hill', position: [-50, 18, 6], look: [-110, 30, 10], label: 'The Hillside', icon: '🔥',
+                    title: 'Everybody’s Last Address',
+                    description: 'Half of Korea has fled to this town. Seoul lives on that slope, and Daejeon behind it. Tonight they burn what they cannot carry.',
+                },
+                {
+                    id: 'night-bridge', position: [36, 14, -30], label: 'The Bridge', icon: '🌉',
+                    title: 'If We Lose Each Other',
+                    description: '"If we lose each other, we meet at the bridge in Pusan." Every family said it before they left. From tomorrow on it is not a place where one can wait.',
+                },
+                {
+                    id: 'night-boat', person: true, position: [-6, 12, -46], label: 'The Fishing Boat', icon: '⛵',
+                    title: 'One More',
+                    description: '"I can take one more," says the fisherman. "One man, or the weight of one man. The strait is rough and I have children on board. Quickly."',
+                    advancesTo: 'last-boat-choice',
+                },
+            ],
+        },
+
+        'last-boat-choice': {
+            kind: 'choice',
+            id: 'last-boat-choice',
+            environment: 'yeongdo-1951',
+            title: 'One more',
+            prompt: 'There is room for one man or for the letters. Beside you stands a schoolgirl who has lost her family in the crowd.',
+            cast: [{ id: 'minsu-young', position: [-4, 8.1, -38], facing: 2.7, pose: 'think' }],
+            camera: { position: [10, 16.4, -17], target: [-7, 13.6, -47] },
+            options: [
+                {
+                    id: 'send-the-letters',
+                    label: 'The Letters Go', icon: '✉️',
+                    description: 'Four thousand people wrote them, and nobody will ever be able to write them again. You stay on the quay with your empty bag, and the girl stays too.',
+                    effects: { diplomacy: 1 },
+                    flags: ['letters-saved'],
+                    next: 'ending',
+                },
+                {
+                    id: 'send-the-girl',
+                    label: 'The Girl Goes', icon: '🧣',
+                    description: 'Lift her over the side. Put one letter into her hand, the one from your father, so that something is delivered after all.',
+                    effects: { freedom: 2 },
+                    flags: ['girl-saved'],
+                    next: 'ending',
+                },
             ],
         },
 
@@ -467,7 +787,7 @@ export const koreanWarScript: ExperienceScript = {
             id: 'explore-incheon',
             environment: 'incheon-1950',
             prompt: "Survey Incheon from the fleet, then speak with MacArthur.",
-            camera: { position: [-3, 44, 300], target: [-36, 27, 190] },
+            camera: { position: [0, 41, 262], target: [-44, 28, 204] },
             deeds: [
                 {
                     id: 'lamp', at: [-46.2, 31, 246.1], verb: 'Signal the ships', hold: 1.8,
@@ -520,7 +840,7 @@ export const koreanWarScript: ExperienceScript = {
                     description: 'More than two hundred ships and seventy thousand men, including Korean Marines. One navy planner said: "We drew up a list of every natural and geographic handicap, and Inchon had \'em all."',
                 },
                 {
-                    id: 'macarthur',
+                    id: 'macarthur', person: 'macarthur',
                     position: [-82.1, 6.1, 167.6],
                     closeUp: { path: [[-31, 34.6, 233]], lookPath: [[-34.5, 32.5, 240]], duration: 1 },
                     label: 'MacArthur',
@@ -565,7 +885,7 @@ export const koreanWarScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'slow-march',
             environment: 'busan-1950',
-            next: 'armistice',
+            next: 'bridge-wall',
             shots: [
                 { path: [[-9.32, 5.76, -24.96], [-4.52, 4.32, -29.28]], lookPath: [[-4.04, 2.4, -53.76]], duration: 8, fov: 48 },
                 { path: [[36.56, 6.48, 58.72], [31.76, 4.8, 54.4]], lookPath: [[25.04, 1.92, 35.2]], duration: 8, fov: 48 },
@@ -670,13 +990,132 @@ export const koreanWarScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'retreat',
             environment: 'chosin-1950',
-            next: 'nuke-choice',
+            next: 'hungnam-quay',
             shots: [
                 { path: [[8, 9.6, 1], [6, 7.4, -6.2], [4.1, 7, -11]], lookPath: [[0, 3.2, -29], [0.3, 3.92, -34]], duration: 12, fov: 51 },
             ],
             narration: [
                 { speaker: 'The Chronicle', text: 'The Marines fight their way out to the port of Hungnam. Navy ships carry away a hundred thousand soldiers and nearly a hundred thousand Korean refugees, the largest sea evacuation of the war.', hold: 4.4 },
                 { speaker: 'The Chronicle', text: 'Seoul falls again in January 1951. MacArthur says the war cannot be won without bombing China, and asks for atomic bombs.', hold: 4 },
+            ],
+        },
+
+        'hungnam-quay': {
+            kind: 'cinematic',
+            id: 'hungnam-quay',
+            environment: 'hungnam-1950',
+            place: { title: 'The port of Hungnam', subtitle: '22 December 1950' },
+            next: 'explore-hungnam',
+            cast: [{ id: 'suni', position: [-7, 8.1, 106], facing: -2.7, pose: 'idle' }],
+            shots: [
+                { path: [[-36, 34, 132], [-26, 24, 98]], lookPath: [[30, 16, -10], [34, 18, -26]], duration: 11, fov: 54 },
+                { path: [[2, 18, 46], [8, 16.6, 30]], lookPath: [[44, 30, 10], [54, 42, 14]], duration: 10, fov: 48 },
+                { path: [[-24, 16.6, 92], [-19, 15.8, 97]], lookPath: [[-6.5, 14.6, 106], [-6.8, 14.8, 106]], duration: 10, fov: 36 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Hungnam, 22 December 1950. The army has blown up what it cannot take along. The people from the hills and from Hamhung have been standing on the quay for days, at minus twenty degrees.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'The last big ship is the Meredith Victory, a freighter from New York. She has a crew of forty-seven, cabins for twelve passengers, and three hundred tons of jet fuel in her hold.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'Min-su’s sister Sun-i is seventeen. She was at school in Hamhung when the war came. Half of a photograph is sewn into the lining of her coat. Now you are Sun-i.', hold: 4.8 },
+            ],
+        },
+
+        'explore-hungnam': {
+            kind: 'explore',
+            id: 'explore-hungnam',
+            environment: 'hungnam-1950',
+            prompt: 'Find a way onto the ship. Somebody by the fires may need two free hands.',
+            camera: { position: [-10, 40, 120], target: [20, 14, -10] },
+            walk: { player: 'suni', start: [-9, 8.1, 112], facing: 2.9415999999999998, bounds: [-50, 46, -38, 120], blocks: [[-29.7, 67.5, 9], [10.8, 38.7, 8.6], [-39.6, -7.2, 9], [-41, 100, 8], [36, 86, 5.5], [-43, 28, 6], [20.7, 8.5, 2.4], [42.3, 7.2, 2.4], [-43, -38.7, 2.4], [44, -22, 2.6], [33.5, 24.3, 9.6], [49, -28, 4]] },
+            deeds: [
+                {
+                    id: 'bundle', at: [-19.8, 8.1, 55.8], verb: 'Lift the bundle',
+                    carry: { thing: 'bundle', to: [25.6, 8.1, 13.6], verb: 'Set it on the pallet' },
+                    flag: 'carried-bundle', name: 'Old woman from Hamhung',
+                    reply: 'It is only rice bowls. Eight of them. I counted wrong when I packed, we are seven now.',
+                },
+            ],
+            murmurs: [
+                { id: 'sailor', kind: 'sailor', at: [30, 8.1, -24], facing: -0.8, clip: 'wait', tint: '#46536a', line: 'Forty-seven of us. And we have not even got enough water for ourselves.' },
+            ],
+            hotspots: [
+                {
+                    id: 'quay-fire', position: [-29.7, 15, 67.5], label: 'The Family at the Fire', icon: '🔥',
+                    title: 'Eleven Days on Foot',
+                    description: '"We walked here from Changjin, behind the soldiers. When we stopped, they stopped. We left the ox, then the quilts, then the big pot. Grandmother said: not the children. So here we all are."',
+                },
+                {
+                    id: 'quay-doctor', position: [20.7, 15.5, 8.5], label: 'Doctor Hyun', icon: '🩺',
+                    title: '"They Will Be Killed"',
+                    description: 'Doctor Hyun Bong-hak was born in this province and interprets for the American general. He has asked him the same question every day for a week. First the answer was no. Then it was: a few thousand. Today it was: whatever fits on the ships.',
+                },
+                {
+                    id: 'quay-hoist', position: [33, 20, 24], label: 'The Cargo Pallet', icon: '🏗️',
+                    title: 'Sixteen at a Time',
+                    description: 'There are no stairs for so many. So the sailors lift them like freight, sixteen at a time, over the rail and down through the hatch. Nobody screams. They hold on to one another and look up.',
+                },
+                {
+                    id: 'quay-gangway', position: [43, 16, -20], label: 'The Man in the Dark Coat', icon: '⚓',
+                    title: 'The Captain Is Counting',
+                    description: 'At the foot of the gangway stands the captain. He came down with his field glasses and saw the crowd to the end of the quay. Now a colonel is asking him, in English, how many. You know the word. He does not answer yet.',
+                    advancesTo: 'larue-choice',
+                },
+            ],
+        },
+
+        'larue-choice': {
+            kind: 'choice',
+            id: 'larue-choice',
+            environment: 'hungnam-1950',
+            title: 'How many?',
+            prompt: 'You are Captain Leonard LaRue. There is no doctor on board, no heating in the holds and hardly any food. The harbour is mined, and one spark is enough for the fuel.',
+            cast: [{ id: 'larue', position: [35, 8.1, -12], facing: -0.7, pose: 'think' }],
+            camera: { position: [16, 16.6, 3], target: [38, 14.4, -24] },
+            options: [
+                {
+                    id: 'take-everybody', historical: true,
+                    label: 'As Many as Can Stand', icon: '🤲',
+                    description: 'Open all five holds. Leave the guns and the crates on the quay. Take people until there is no floor left, and then the deck.',
+                    effects: { diplomacy: 4, freedom: 4 },
+                    flags: ['took-everybody'],
+                    next: 'meredith',
+                },
+                {
+                    id: 'take-some',
+                    label: 'Two Hundred, on Deck', icon: '📋',
+                    description: 'You answer for this ship and forty-seven men. Take the women with small children, keep the fuel away from the fires, and sail before dark.',
+                    effects: { strength: 2, freedom: -3 },
+                    flags: ['took-some'],
+                    next: 'left-on-quay',
+                },
+            ],
+        },
+
+        meredith: {
+            kind: 'cinematic',
+            id: 'meredith',
+            environment: 'hungnam-1950',
+            next: 'nuke-choice',
+            shots: [
+                { path: [[322, 74, 64], [312, 64, 44]], lookPath: [[256, 32, -50], [256, 32, -70]], duration: 11, fov: 50 },
+                { path: [[290, 46, 14], [282, 44, 2]], lookPath: [[120, 32, -50], [70, 32, -70]], duration: 11, fov: 50 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'It takes all night and half the morning. When the hatches close, there are fourteen thousand people on a ship built for twelve passengers. They stand shoulder to shoulder in the dark, on five decks.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'Behind them the harbour goes up. Three days later the ship reaches the island of Geoje. It is Christmas. Nobody has died on board, and five children have been born.', hold: 5 },
+            ],
+        },
+
+        'left-on-quay': {
+            kind: 'cinematic',
+            id: 'left-on-quay',
+            environment: 'hungnam-1950',
+            next: 'nuke-choice',
+            shots: [
+                { path: [[-22, 19, 64], [-14, 17.6, 52]], lookPath: [[120, 22, -30], [190, 22, -40]], duration: 12, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The ship sails at dusk with two hundred and four people on deck. Those who stay behind do not shout. They watch her until she is a small light, and then they look at the hills.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'Sun-i gets away on the last landing craft, sitting on a heap of coal between two sailors. She never says a word about the others. In 1983 she still wakes up when a ship’s horn sounds at night.', hold: 5 },
             ],
         },
 
@@ -728,7 +1167,7 @@ export const koreanWarScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'macarthur-fired',
             environment: 'washington-1950',
-            next: 'armistice',
+            next: 'bridge-wall',
             shots: [
                 { path: [[-7.6, 8.8, 3], [-4.4, 8.3, -2.4]], lookPath: [[-1, 6.6, -15], [-1.6, 6.9, -16]], duration: 9, fov: 44 },
                 { path: [[11, 15, 28], [4.4, 12, 9]], lookPath: [[0, 9.6, -20], [0, 10, -22.6]], duration: 11, fov: 46 },
@@ -736,6 +1175,94 @@ export const koreanWarScript: ExperienceScript = {
             narration: [
                 { speaker: 'The Chronicle', text: "On 11 April 1951, Truman relieves MacArthur of his command. The decision costs Truman public support, but it keeps the war within Korea.", hold: 4.4 },
                 { speaker: 'The Chronicle', text: "MacArthur returns to a hero’s welcome and addresses Congress. He closes with a line from an old army song: “Old soldiers never die; they just fade away.”", hold: 3.8 },
+            ],
+        },
+
+        'bridge-wall': {
+            kind: 'cinematic',
+            id: 'bridge-wall',
+            environment: 'yeongdo-1951',
+            place: { title: 'Pusan, below the Yeongdo bridge', subtitle: 'Summer 1951' },
+            next: 'explore-bridge',
+            cast: [{ id: 'minsu-young', position: [37, 8.1, 12], facing: 1.7, pose: 'idle' }],
+            shots: [
+                { path: [[-44, 32, 70], [-30, 24, 48]], lookPath: [[44, 26, -80], [60, 34, -90]], duration: 11, fov: 52 },
+                { path: [[20, 17.4, 40], [24, 16.4, 20]], lookPath: [[44, 15, 6], [44, 15, -12]], duration: 10, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Pusan, summer 1951. The town has room for three hundred thousand people. A million live here now, in huts of crates and flattened tins, all the way up the hills.', hold: 4.8 },
+                { speaker: 'The Chronicle', text: 'Everybody who fled had agreed on the same place: if we lose each other, we meet at the bridge. So the wall below the bridge has become the longest letter in Korea. Min-su reads it on his round, every day.', hold: 5 },
+            ],
+        },
+
+        'explore-bridge': {
+            kind: 'explore',
+            id: 'explore-bridge',
+            environment: 'yeongdo-1951',
+            prompt: 'Write a note to Sun-i and pin it to the wall. There is a boy by the bridge whom nobody has fetched.',
+            camera: { position: [-8, 34, 72], target: [24, 12, -30] },
+            walk: { player: 'minsu-young', start: [-24, 8.1, 62], facing: 2.7416, bounds: [-64, 39.4, -45, 78], blocks: [[37.5, 41.4, 6.6], [37.5, 55.8, 6.6], [-56.7, 65.7, 7], [11.7, 74.7, 7], [15.4, 28.4, 3.6], [31, -18.5, 2.4], [39.4, -40.5, 2.2], [38.5, -34, 2.2], [39.6, -23.4, 2.2], [38, -11.7, 2.4], [39.4, -7.6, 2.2], [39, 5.4, 2.2], [39.4, 28.8, 2.2], [39, 67.5, 2.2], [37.6, 73, 2.2]] },
+            deeds: [
+                {
+                    id: 'note', at: [15.3, 11.0, 27.9], verb: 'Write a note', hold: 1.8,
+                    carry: { thing: 'telegram', to: [39.2, 8.1, 18], verb: 'Pin it up', hold: 1 },
+                    flag: 'pinned-a-note', name: 'Woman beside you',
+                    reply: 'Higher. The children take the low ones to draw on.',
+                },
+            ],
+            murmurs: [
+                { id: 'fish', kind: 'korea-woman', at: [-52, 8.1, -20], facing: 1.2, clip: 'talk', tint: '#8f8a7d', line: 'Mackerel! Caught this morning! Have you seen a man with a scar here?' },
+            ],
+            hotspots: [
+                {
+                    id: 'bridge-teller', position: [35, 13.5, 41], label: 'The Fortune Teller', icon: '🔮',
+                    title: 'He Is Alive',
+                    description: '"For your sister? Give me the year and the hour. She is alive, and near the water." He says it to everybody. In half a year nobody has asked for the money back.',
+                },
+                {
+                    id: 'bridge-lift', position: [4, 14, -44], label: 'The Lifting Bridge', icon: '🌉',
+                    title: 'Twice a Day',
+                    description: 'Twice a day the bridge rises for the ships, and the trams wait. For a quarter of an hour nobody can go anywhere. It is the best time to look into faces.',
+                },
+                {
+                    id: 'bridge-market', person: true, position: [-62, 14, 6], label: 'The Market', icon: '🥫',
+                    title: 'Everything Is for Sale',
+                    description: 'Army soup, army blankets, one shoe, a wedding ring, a violin without strings. "That violin came all the way from Pyongyang," says the woman. "On my back. I cannot play it."',
+                },
+                {
+                    id: 'bridge-boy', position: [31, 13.5, -18.5], label: 'The Boy by the Post', icon: '🧒',
+                    title: 'He Knows Two Things',
+                    description: 'He is six or seven and has been here since January. He knows that he must not leave the bridge, because his mother told him so. And he knows that his left hand was burnt by a kettle. He does not know the name of his village.',
+                    advancesTo: 'boy-choice',
+                },
+            ],
+        },
+
+        'boy-choice': {
+            kind: 'choice',
+            id: 'boy-choice',
+            environment: 'yeongdo-1951',
+            title: 'The boy at the bridge',
+            prompt: 'In Daegu there is a children’s home with a stove and a school, and a mail truck leaves at noon. But his mother told him to wait here.',
+            cast: [{ id: 'minsu-young', position: [24, 8.1, -14.4], facing: 2.1, pose: 'think' }],
+            camera: { position: [22, 15, -1], target: [31.4, 12, -20] },
+            options: [
+                {
+                    id: 'boy-to-daegu',
+                    label: 'Take Him to Daegu', icon: '🚚',
+                    description: 'Another winter by the water and nobody will need to look for him. Pin a second note to the wall: where he is, and what happened to his left hand.',
+                    effects: { diplomacy: 2, freedom: 1 },
+                    flags: ['boy-to-daegu'],
+                    next: 'armistice',
+                },
+                {
+                    id: 'boy-at-wall',
+                    label: 'Let Him Wait', icon: '🪧',
+                    description: 'A mother’s word is an address. Find him a bed with the woman from the fish stall, hang a sign round his neck, and look in on him every day.',
+                    effects: { freedom: 2 },
+                    flags: ['boy-at-wall'],
+                    next: 'armistice',
+                },
             ],
         },
 
@@ -920,7 +1447,7 @@ export const koreanWarScript: ExperienceScript = {
             color: '#3B82F6',
             linkedTimelineId: 'neutral-korea',
             priority: 10,
-            requiresFlags: ['trusteeship'],
+            requiresFlags: ['one-ballot'],
             epilogue: [
                 { text: 'A united Korea of thirty million people declares itself neutral, like Switzerland, and arms itself to the teeth so that no great power is tempted to invade.', hold: 4 },
                 { text: 'There is no Korean War. Three million people who died in our history live out their lives, and ten million families are never separated by a border.', hold: 4 },

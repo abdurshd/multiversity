@@ -175,6 +175,6 @@ export function SmolnyRoom() {
         <Building build={buildColonnade} clean />
         {[-17, -3].map((z) => <Chandelier key={z} at={[0, 17, z]} scale={4.6} />)}
         {[-17, -3].map((z) => <pointLight key={z} position={[0, 12.4, z]} color="#ffe3b4" intensity={330} distance={40} decay={2} />)}
-        <Houses list={OUTSIDE} metre={1.75} lit={.2} />
+        <Houses list={OUTSIDE} metre={1.75} lit={.55} />
     </>;
 }

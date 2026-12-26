@@ -13,7 +13,7 @@ export interface Clearance {
     wall: Uint8Array;
 }
 
-function solid(node: Object3D): node is Mesh {
+export function solid(node: Object3D): node is Mesh {
     const mesh = node as Mesh & { isInstancedMesh?: boolean; isSkinnedMesh?: boolean };
     if (!mesh.isMesh || mesh.isSkinnedMesh || mesh.userData.twin || (mesh as Mesh & { isBatchedMesh?: boolean }).isBatchedMesh || !mesh.geometry.attributes.position || mesh.geometry.attributes.skinIndex) return false;
     // stalls, awnings and wagons are often drawn as many copies of one box
@@ -22,18 +22,28 @@ function solid(node: Object3D): node is Mesh {
     return skins.every(m => m.visible && !m.transparent && m.depthWrite);
 }
 
-/** With trees the crowns count as well, for a lens that hangs high over a field instead of walking under them.
-    With a metre the plan also says where a walker of that scale cannot pass. */
-export function surveyStreet(scene: Object3D, bounds: readonly [number, number, number, number], floor: number, trees = false, metre = 0): Clearance {
+/** Stalls, booths and tables: a finely made model in a few places. People, trees and gravel come in far greater numbers. */
+function furniture(node: Object3D): node is Mesh {
+    const { isInstancedMesh, count, geometry, material } = node as InstancedMesh;
+    if (!isInstancedMesh || !geometry.attributes.position || geometry.attributes.skinIndex) return false;
+    if ((geometry.index ?? geometry.attributes.position).count / 3 * count > 60000) return false;
+    return ([] as Material[]).concat(material).every(m => m.visible && !m.transparent && m.depthWrite);
+}
+
+/** With trees the crowns count as well, for a lens that hangs high over a field instead of walking under them;
+    a number says at what part of a tree's height its crown begins.
+    With a metre the plan also says where a walker of that scale cannot pass, and `close` looks at the furniture of the street as well. */
+export function surveyStreet(scene: Object3D, bounds: readonly [number, number, number, number], floor: number, trees: boolean | number = false, metre = 0, close = false): Clearance {
     const margin = 42, left = bounds[0] - margin, top = bounds[2] - margin;
     const wide = Math.ceil((bounds[1] - bounds[0] + margin * 2) / CELL), deep = Math.ceil((bounds[3] - bounds[2] + margin * 2) / CELL);
     const low = new Float32Array(wide * deep).fill(Infinity), high = new Float32Array(wide * deep).fill(-Infinity), wall = new Uint8Array(wide * deep);
     const knee = floor + metre * .55, chest = floor + metre * 1.5;
     const right = left + wide * CELL, bottom = top + deep * CELL;
     let budget = 900000;
-    const visit = (node: Object3D) => {
-        if (!node.visible) return;
-        if (solid(node)) {
+    const visit = (node: Object3D, airy = false) => {
+        if (!node.visible || close && node.userData.passable) return;
+        airy ||= !!node.userData.airy;
+        if (solid(node) || close && !airy && furniture(node)) {
             const { attributes: { position }, index } = node.geometry;
             const each = (index ? index.count : position.count) / 3, copies = (node as unknown as InstancedMesh).isInstancedMesh ? node as unknown as InstancedMesh : null;
             const count = each * (copies ? copies.count : 1);
@@ -61,7 +71,7 @@ export function surveyStreet(scene: Object3D, bounds: readonly [number, number, 
                     if (min < low[k]) low[k] = min;
                     if (max > high[k]) high[k] = max;
                     const y = a.y + ab.y * s + ac.y * r;
-                    if (metre && !copies && y > knee && y < chest) wall[k] = 1;
+                    if (metre && (close || !copies) && y > knee && y < chest) wall[k] = 1;
                 }
             }
         }
@@ -75,12 +85,12 @@ export function surveyStreet(scene: Object3D, bounds: readonly [number, number, 
                 for (let x = Math.floor((a.x - reach - left) / CELL); x <= (a.x + reach - left) / CELL; x++) for (let z = Math.floor((a.z - reach - top) / CELL); z <= (a.z + reach - top) / CELL; z++) {
                     if (x < 0 || z < 0 || x >= wide || z >= deep) continue;
                     const k = z * wide + x;
-                    low[k] = Math.min(low[k], a.y + tall * .3);
+                    low[k] = Math.min(low[k], a.y + tall * (trees === true ? .3 : trees));
                     high[k] = Math.max(high[k], a.y + tall * .95);
                 }
             }
         }
-        for (const child of node.children) visit(child);
+        for (const child of node.children) visit(child, airy);
     };
     visit(scene);
     return { left, top, wide, deep, low, high, wall };

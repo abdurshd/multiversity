@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AnimationMixer, BufferGeometry, Color, Float32BufferAttribute, LoopOnce, LoopRepeat, MathUtils, Mesh, Vector3, type AnimationAction, type Bone, type Group, type MeshStandardMaterial } from 'three';
+import { AnimationMixer, BufferGeometry, Color, Float32BufferAttribute, LoopOnce, LoopRepeat, MathUtils, Mesh, Vector3, type AnimationAction, type Bone, type Group, type MeshStandardMaterial, type Vector2 } from 'three';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { useFigure } from './models';
-import type { ClipName } from './clips';
+import { boneName, type ClipName } from './clips';
 import { armsOf, type Grip } from './arms';
 import { Face, type Mood } from './face';
 import { acting, AT_EASE } from './acting';
+import { company } from './company';
+import { speech } from '../audio/speech';
+import { walker } from '../walk/walkState';
 import { useExperience } from '../store';
 import { idling } from './restless';
 import { blow } from '../director/shake';
@@ -16,7 +19,24 @@ export interface Gait {
     speed: number;
 }
 
-const middle = new Vector3();
+const middle = new Vector3(), hip = new Vector3(), knee = new Vector3(), there = new Vector3();
+/** Gestures of someone who is telling the player something. */
+const TALKS: readonly ClipName[] = ['talk', 'talk2'];
+
+/** Coat tails and skirts trail behind the thighs that push them. The cloth of one model hangs on one number for each leg. */
+function trail(scene: Group, bones: Map<string, Bone>, swing: Vector2 | undefined) {
+    const legs = (['L', 'R'] as const).map(s => ({ thigh: bones.get(boneName(`Bip01 ${s} Thigh`)), calf: bones.get(boneName(`Bip01 ${s} Calf`)), late: 0 }));
+    return (dt: number) => {
+        if (!swing) return;
+        for (const [i, leg] of legs.entries()) {
+            if (!leg.thigh || !leg.calf) continue;
+            scene.worldToLocal(hip.setFromMatrixPosition(leg.thigh.matrixWorld)); scene.worldToLocal(knee.setFromMatrixPosition(leg.calf.matrixWorld));
+            const ahead = knee.z - hip.z;
+            leg.late += (ahead - leg.late) * (1 - Math.exp(-dt / .1));
+            swing.setComponent(i, MathUtils.clamp((leg.late - ahead) * .8, -.09, .09));
+        }
+    };
+}
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** In a film the camera is nobody. In a street or a room to look round in, it is the player. */
@@ -31,8 +51,7 @@ function dye(scene: Group, tint: string) {
     scene.traverse(node => {
         const mark = node instanceof Mesh && (node.geometry as BufferGeometry).attributes.uv1;
         if (!mark) return;
-        // the two coarser shapes are for far crowds
-        if (/level[12]/.test(node.name)) { node.visible = false; return; }
+        if (/level[12]/.test(node.name)) return;
         const mesh = node as Mesh<BufferGeometry, MeshStandardMaterial>, shape = new BufferGeometry(), cloth = mesh.material.clone(), tone = new Float32Array(mark.count * 3), own = mesh.geometry.attributes.color;
         for (let i = 0; i < mark.count; i++) for (const [k, c] of [colour.r, colour.g, colour.b].entries()) tone[i * 3 + k] = MathUtils.lerp(1, c, mark.getX(i)) * (own ? own.getComponent(i, k) : 1);
         for (const [name, attribute] of Object.entries(mesh.geometry.attributes)) shape.setAttribute(name, attribute);
@@ -77,14 +96,19 @@ export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle',
     children?: ReactNode;
 }) {
     const held = useRef<Group>(null);
+    /** Turns with the body when he speaks to the player. */
+    const stand = useRef<Group>(null);
+    const toward = useRef(0);
     const figure = useFigure(model);
     const body = useMemo(() => {
         if (!figure) return null;
         const scene = clone(figure.scene) as Group;
         const undye = tint ? dye(scene, tint) : null;
+        // the two coarser shapes are for far crowds
+        scene.traverse(node => { if (/level[12]/.test(node.name)) node.visible = false; });
         const bones = new Map<string, Bone>();
         scene.traverse(node => { if ((node as Bone).isBone) bones.set(node.name, node as Bone); });
-        return { scene, undye, mixer: new AnimationMixer(scene), face: new Face(scene, bones, phase, who), arms: armsOf(scene, bones) };
+        return { scene, undye, mixer: new AnimationMixer(scene), face: new Face(scene, bones, phase, who), arms: armsOf(scene, bones), trail: trail(scene, bones, (figure.scene.userData.swing as { value: Vector2 } | undefined)?.value) };
         // the phase only seeds the blinking
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [figure, who, tint]);
@@ -100,13 +124,29 @@ export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle',
         // something bursts nearby: down first, look later
         const down = blow.force > .5 && since > .08 && since < 1.5 + phase * .12 && AT_EASE.has(quiet) && !still();
         const part = acting.face === body.face ? acting : null;
-        const wanted: ClipName = pace > .1 ? pace > 2.6 && !full ? 'run' : 'walk' : grip?.current ? clip : down ? 'crouch' : part?.clip && AT_EASE.has(clip) ? part.clip : quiet;
+        const met = company.face === body.face && !gait && AT_EASE.has(clip);
+        if (company.face === body.face) company.turns = met;
+        if (stand.current && (met || toward.current)) {
+            let off = 0;
+            if (met) {
+                const parent = stand.current.parent!;
+                there.copy(walker.position);
+                parent.worldToLocal(there);
+                off = Math.atan2(there.x, there.z);
+            }
+            // he comes round at once, and goes back to his own thoughts slowly
+            toward.current += (off - toward.current) * (1 - Math.exp(-dt * (still() ? 60 : met ? 4.5 : .9)));
+            if (!met && Math.abs(toward.current) < .004) toward.current = 0;
+            stand.current.rotation.y = toward.current;
+        }
+        const says = met && speech.busy ? speech.aloud && body.face.speaks() ? TALKS[model.length % TALKS.length] : 'listen' : null;
+        const wanted: ClipName = pace > .1 ? pace > 2.6 && !full ? 'run' : 'walk' : grip?.current ? clip : down ? 'crouch' : part?.clip && AT_EASE.has(clip) ? part.clip : says && figure.motions[says] ? says : quiet;
         const motion = figure.motions[wanted] ?? figure.motions.idle!;
         if (playing.current?.name !== wanted) {
             const next = body.mixer.clipAction(motion.clip);
             next.reset().setLoop(motion.loop ? LoopRepeat : LoopOnce, Infinity);
             next.clampWhenFinished = true;
-            if (playing.current) next.crossFadeFrom(playing.current.action, pace > .1 || down ? .18 : clip === 'idle' && playing.current.name !== 'walk' ? 1.1 : .4, false);
+            if (playing.current) next.crossFadeFrom(playing.current.action, pace > .1 || down ? .18 : says ? .5 : clip === 'idle' && playing.current.name !== 'walk' ? 1.1 : .4, false);
             else next.time = phase % motion.clip.duration;
             next.play();
             playing.current = { name: wanted, action: next };
@@ -116,16 +156,19 @@ export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle',
         body.face.relax();
         body.arms.relax();
         body.mixer.update(dt);
+        body.trail(dt);
         if (grip?.current && grip.current.weight > .01) {
             body.arms.reach(grip.current, middle);
             held.current?.position.copy(middle).multiplyScalar(metre);
         }
-        body.face.update({ dt, time: clock.elapsedTime, clip: wanted, talking, watch, mood: part?.mood ?? mood, camera, metre: metre * size, eyes: !part && facingPlayer() });
+        body.face.update({ dt, time: clock.elapsedTime, clip: wanted, talking, watch, mood: part?.mood ?? mood, camera, eyes: !part && facingPlayer() });
     });
 
     return <group ref={rootRef} position={position as [number, number, number] | undefined} rotation-y={rotation}>
-        {body && <primitive object={body.scene} scale={metre} />}
-        {load && <group ref={held} scale={metre}>{load}</group>}
+        <group ref={stand}>
+            {body && <primitive object={body.scene} scale={metre} />}
+            {load && <group ref={held} scale={metre}>{load}</group>}
+        </group>
         {children}
     </group>;
 }

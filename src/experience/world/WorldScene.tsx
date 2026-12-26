@@ -4,14 +4,14 @@ import { Spindrift } from './colonial/winter';
 /* World renderer: composes the stylized environments used by experience beats. */
 import { lazy, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Environment, Html, Lightformer } from '@react-three/drei';
+import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Beat, EnvironmentId, Hotspot, Vec3 } from '../types';
 import { StreetDetails } from './StreetDetails';
 import { Turf } from '../look/Turf';
 import { wear } from '../look/surfaces';
-import { metreOf, streets, useStreetBeat } from '../walk/streets';
+import { SMALL, streets, useStreetBeat } from '../walk/streets';
 import { useExperience } from '../store';
 import {
     Banner, CityWalls, Fire,
@@ -24,6 +24,7 @@ import { Sun } from '../look/Sun';
 import { lightOf } from '../look/light';
 import { Land } from '../look/Land';
 import { Breeze, Wood, type Planted } from '../look/Wood';
+import { Elements } from '../look/Elements';
 import { Building } from './Building';
 import { passName } from './textures';
 import { buildCastle, buildCrag, buildSteppeCitadel, buildWallPass, CASTLE_STONE, MUD_BRICK, WALL_BRICK } from './strongholds';
@@ -32,7 +33,6 @@ import { BasinRim, OtrarShelter, SamarkandDetails, SetPieces, TimurCourt, TimurF
 import { BazaarCrowd, TimurColumn } from './TimurCrowds';
 import { Cast } from './HeroCharacter';
 import { PlayerWalker } from '../walk/PlayerWalker';
-import { useWalkHud, walker, walkTo } from '../walk/walkState';
 
 import { Petrograd1917 } from './petrograd';
 import { Aftermath } from './aftermath/Aftermath';
@@ -43,6 +43,9 @@ const russia = () => import('./russia');
 const SenateSquare1825 = lazy(() => russia().then(m => ({ default: m.SenateSquare1825 })));
 const Assembly1825 = lazy(() => russia().then(m => ({ default: m.Assembly1825 })));
 const Exile1826 = lazy(() => russia().then(m => ({ default: m.Exile1826 })));
+const Vasilkov = lazy(() => import('./russia/vasilkov').then(m => ({ default: m.Vasilkov })));
+const Ustymivka = lazy(() => import('./russia/field').then(m => ({ default: m.Ustymivka })));
+const IrkutskRoom = lazy(() => import('./russia/irkutsk').then(m => ({ default: m.IrkutskRoom })));
 
 const revolution = () => import('./revolution');
 const MarengoField = lazy(() => revolution().then(m => ({ default: m.MarengoField })));
@@ -51,6 +54,13 @@ const ParisTerror = lazy(() => revolution().then(m => ({ default: m.ParisTerror 
 const ValmyField = lazy(() => revolution().then(m => ({ default: m.ValmyField })));
 const Varennes = lazy(() => revolution().then(m => ({ default: m.Varennes })));
 
+const Flight = () => import('./revolution/Flight');
+const CoachHouse = lazy(() => Flight().then(m => ({ default: m.CoachHouse })));
+const SainteMenehould = lazy(() => Flight().then(m => ({ default: m.SainteMenehould })));
+const Trenton = lazy(() => import('./colonial/Trenton').then(m => ({ default: m.Trenton })));
+const Ferry = lazy(() => import('./colonial/Ferry').then(m => ({ default: m.Ferry })));
+const NightTrain = lazy(() => import('./civilwar/NightTrain').then(m => ({ default: m.NightTrain })));
+const SleepingCar = lazy(() => import('./civilwar/NightTrain').then(m => ({ default: m.SleepingCar })));
 const civilwar = () => import('./civilwar');
 const AntietamField = lazy(() => civilwar().then(m => ({ default: m.AntietamField })));
 const CharlestonHarbor = lazy(() => civilwar().then(m => ({ default: m.CharlestonHarbor })));
@@ -86,6 +96,9 @@ const Incheon1950 = lazy(() => korea().then(m => ({ default: m.Incheon1950 })));
 const Panmunjom1953 = lazy(() => korea().then(m => ({ default: m.Panmunjom1953 })));
 const Moscow1950 = lazy(() => korea().then(m => ({ default: m.Moscow1950 })));
 const Washington1950 = lazy(() => korea().then(m => ({ default: m.Washington1950 })));
+const Kaesong = lazy(() => import('./korea/Kaesong').then(m => ({ default: m.Kaesong })));
+const Hungnam = lazy(() => import('./korea/Hungnam').then(m => ({ default: m.Hungnam })));
+const Yeongdo = lazy(() => import('./korea/Yeongdo').then(m => ({ default: m.Yeongdo })));
 const Seoul1983 = lazy(() => korea().then(m => ({ default: m.Seoul1983 })));
 const Seoul1945 = lazy(() => korea().then(m => ({ default: m.Seoul1945 })));
 
@@ -99,6 +112,11 @@ const YorktownField = lazy(() => colonial().then(m => ({ default: m.YorktownFiel
 
 const union1991 = () => import('./union1991');
 const Union1991 = lazy(() => union1991().then(m => ({ default: m.Union1991 })));
+const Hill = lazy(() => import('./hill/Hill').then(m => ({ default: m.Hill })));
+const Harbour = lazy(() => import('./trebizond/Harbour').then(m => ({ default: m.Harbour })));
+const Narva = lazy(() => import('./narva/Narva').then(m => ({ default: m.Narva })));
+const Viskuli = lazy(() => import('./viskuli/Viskuli').then(m => ({ default: m.Viskuli })));
+const Lodge = lazy(() => import('./viskuli/Lodge').then(m => ({ default: m.Lodge })));
 const August1991 = lazy(() => import('./union1991/August').then(m => ({ default: m.August1991 })));
 
 const weimar = () => import('./weimar');
@@ -109,17 +127,23 @@ const WeimarRoom = lazy(() => weimar().then(m => ({ default: m.WeimarRoom })));
 const future = () => import('./future');
 const Council3000 = lazy(() => import('./future/Council').then(m => ({ default: m.Council3000 })));
 const Earth2100 = lazy(() => future().then(m => ({ default: m.Earth2100 })));
+const SeaGate2100 = lazy(() => import('./future/SeaGate').then(m => ({ default: m.SeaGate2100 })));
+const Lift2111 = lazy(() => import('./future/Lift').then(m => ({ default: m.Lift2111 })));
 const Mars2150 = lazy(() => import('./mars/Olympus').then(m => ({ default: m.Mars2150 })));
 const Space2200 = lazy(() => import('./future/Swarm').then(m => ({ default: m.Space2200 })));
 
 const helix = () => import('./helix');
 const Capital = lazy(() => helix().then(m => ({ default: m.Capital })));
 const ControlRoom = lazy(() => import('./helix/ControlRoom').then(m => ({ default: m.ControlRoom })));
+const BorderTown = lazy(() => import('./helix/Border').then(m => ({ default: m.BorderTown })));
+const ClinicCellar = lazy(() => import('./helix/Border').then(m => ({ default: m.ClinicCellar })));
 const DataHall = lazy(() => import('./helix/DataHall').then(m => ({ default: m.DataHall })));
 const HelixCampus = lazy(() => helix().then(m => ({ default: m.HelixCampus })));
 
 const pandemic = () => import('./pandemic');
 const CovidCity = lazy(() => pandemic().then(m => ({ default: m.CovidCity })));
+const HankouLane = lazy(() => import('./pandemic/Lane').then(m => ({ default: m.HankouLane })));
+const QuarantineFlat = lazy(() => import('./pandemic/Flat').then(m => ({ default: m.QuarantineFlat })));
 const VaccinePlant = lazy(() => import('./pandemic/Plant').then(m => ({ default: m.VaccinePlant })));
 const WuhanHospital = lazy(() => import('./pandemic/Wuhan').then(m => ({ default: m.WuhanHospital })));
 const IntensiveCare = lazy(() => import('./pandemic/IntensiveCare').then(m => ({ default: m.IntensiveCare })));
@@ -142,6 +166,9 @@ const Tauride1918 = lazy(() => import('./petrograd/Tauride').then(m => ({ defaul
 const Keller = lazy(() => import('./weimar/Keller').then(m => ({ default: m.Keller })));
 const Border = lazy(() => import('./weimar/Border').then(m => ({ default: m.Border })));
 const BerlinStreet = lazy(() => import('./coldwar/BerlinStreet').then(m => ({ default: m.BerlinStreet })));
+const Tunnel = lazy(() => import('./coldwar/Tunnel').then(m => ({ default: m.Tunnel })));
+const Bornholmer = lazy(() => import('./coldwar/Bornholmer').then(m => ({ default: m.Bornholmer })));
+const PrintShop = lazy(() => import('./weimar/PrintShop').then(m => ({ default: m.PrintShop })));
 const WhiteHouse1962 = lazy(() => coldwar().then(m => ({ default: m.WhiteHouse1962 })));
 
 // ─── Environment settings ──────────────────────────────────────────────────
@@ -172,16 +199,22 @@ const ENV: Record<EnvironmentId, EnvDef> = {
     'winter-palace-1825': { skyTop: '#111a2a', skyHorizon: '#3b4a60', fog: '#5b4a44', sun: '#ffd6a0', sunPos: [10, 60, 40], ambient: .4, ground: '#3a2f2a', groundVar: '#2f2622', disc: { pos: [200, 260, -200], color: '#cfdcf0', size: 12 }, clouds: false },
     'fortress-1826': { skyTop: '#5a6b85', skyHorizon: '#e8b48c', fog: '#8a8278', sun: '#ffd0a0', sunPos: [10, 50, -60], ambient: .35, ground: '#4c463d', groundVar: '#403a33', disc: { pos: [100, 120, -300], color: '#ffe0b8', size: 18 }, clouds: false },
     'siberia-1828': { skyTop: '#4a6a94', skyHorizon: '#f0c9a4', fog: '#bccbdc', sun: '#ffd8ac', sunPos: [-62, 26, 40], ambient: .6, ground: '#dfe8f0', groundVar: '#cbd8e4', disc: { pos: [-260, 110, 160], color: '#fff0d6', size: 20 }, clouds: true },
+    'vasilkov-1825': { skyTop: '#5876a2', skyHorizon: '#f1cda8', fog: '#c6cfda', sun: '#ffd6a6', sunPos: [-54, 30, 34], ambient: .58, ground: '#dfe8f0', groundVar: '#cbd8e4', disc: { pos: [-250, 140, 170], color: '#fff0d6', size: 20 }, clouds: true },
+    'ustymivka-1826': { skyTop: '#5f7388', skyHorizon: '#e3cfba', fog: '#c9ced3', sun: '#ffe0bb', sunPos: [60, 26, 26], ambient: .6, ground: '#dde6ee', groundVar: '#c9d5e0', disc: { pos: [270, 120, 130], color: '#fff0d6', size: 20 }, clouds: true },
+    'irkutsk-1827': { skyTop: '#26394a', skyHorizon: '#9baebc', fog: '#8a8f8c', sun: '#e9eef6', sunPos: [0, 55, -70], ambient: .5, ground: '#4b4038', groundVar: '#3f362f', disc: { pos: [0, 250, -300], color: '#ffe3bb', size: 18 }, clouds: false },
     'petrograd-1917': { skyTop: '#263e51', skyHorizon: '#aab5b3', fog: '#82939a', sun: '#ffd3a0', sunPos: [-60, 35, 45], ambient: .55, ground: '#535b59', groundVar: '#646d69', disc: { pos: [-300, 170, 220], color: '#ffe1b3', size: 22 }, clouds: true },
     'telegraph-1917': { skyTop: '#1a2634', skyHorizon: '#6d7a80', fog: '#5b655f', sun: '#ffdcae', sunPos: [22, 60, 34], ambient: .6, ground: '#474b48', groundVar: '#535952', disc: { pos: [170, 300, 170], color: '#c4d8e1', size: 14 }, clouds: false },
     'tauride-1918': { skyTop: '#182436', skyHorizon: '#6f7f8a', fog: '#59646a', sun: '#ffe0b4', sunPos: [14, 60, 30], ambient: .5, ground: '#474b48', groundVar: '#535952', disc: { pos: [170, 300, 170], color: '#c4d8e1', size: 14 }, clouds: false },
-    'smolny-1917': { skyTop: '#1b2a3b', skyHorizon: '#72838b', fog: '#5f6c71', sun: '#f8d6a0', sunPos: [20, 60, 30], ambient: .65, ground: '#474b48', groundVar: '#535952', disc: { pos: [170, 300, 170], color: '#c4d8e1', size: 14 }, clouds: false },
+    'smolny-1917': { skyTop: '#070d1a', skyHorizon: '#23324a', fog: '#1b2738', sun: '#a9bfe4', sunPos: [20, 60, 30], ambient: .5, ground: '#474b48', groundVar: '#535952', disc: { pos: [170, 300, 170], color: '#c4d8e1', size: 14 }, clouds: false },
     'barricade-1991': { skyTop: '#121b2e', skyHorizon: '#3b4152', fog: '#2f3644', sun: '#a9bde0', sunPos: [-46, 52, -60], ambient: .5, ground: '#4a4d4c', groundVar: '#54564f', disc: { pos: [-220, 260, -260], color: '#c9d6ec', size: 14 }, clouds: true },
     'union-square-1991': {
         skyTop: '#344f69', skyHorizon: '#c8b99d', fog: '#9da9ac', sun: '#ffe4b4',
         sunPos: [-40, 45, 35], ambient: 0.65, ground: '#6e797b', groundVar: '#747e80',
         disc: { pos: [-260, 180, 210], color: '#ffe2ae', size: 16 }, clouds: true,
     },
+    'narva-1991': { skyTop: '#0f1a30', skyHorizon: '#3b4d69', fog: '#2c3b54', sun: '#b9ccf0', sunPos: [-52, 60, 40], ambient: .5, ground: '#cfd8e2', groundVar: '#bcc7d4', disc: { pos: [-220, 250, 170], color: '#c9d6ec', size: 14 }, clouds: true },
+    'viskuli-1991': { skyTop: '#7f93a8', skyHorizon: '#d3d6d6', fog: '#bcc5cb', sun: '#fff0d8', sunPos: [-50, 42, 46], ambient: .6, ground: '#dfe6ec', groundVar: '#ccd6df', disc: { pos: [-240, 190, 220], color: '#fff0d8', size: 16 }, clouds: true },
+    'viskuli-hall-1991': { skyTop: '#26364a', skyHorizon: '#6f8296', fog: '#4b5865', sun: '#f3dec0', sunPos: [10, 60, 15], ambient: .8, ground: '#555e65', groundVar: '#555e65', disc: { pos: [250, 230, 100], color: '#fff0d7', size: 15 }, clouds: false },
     'union-hall-1991': {
         skyTop: '#3b4d5b', skyHorizon: '#9baeb3', fog: '#849496', sun: '#f3dec0',
         sunPos: [10, 60, 15], ambient: 0.8, ground: '#555e65', groundVar: '#555e65',
@@ -202,6 +235,8 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [-70, 58, 62], ambient: 0.5, ground: '#c4a87e', groundVar: '#a98f66',
         disc: { pos: [-260, 240, 230], color: '#fff7e0', size: 26 }, clouds: true,
     },
+    'observatory-1405': { skyTop: '#3f7fbe', skyHorizon: '#f0dcb8', fog: '#e2d3b4', sun: '#ffe2ae', sunPos: [-46, 50, 40], ambient: .5, ground: '#a99a66', groundVar: '#8f9a5a', disc: { pos: [-220, 260, 180], color: '#fff3d6', size: 22 }, clouds: true },
+    'trebizond-1405': { skyTop: '#4a86b8', skyHorizon: '#dfe6e0', fog: '#cfdcd8', sun: '#fff0d2', sunPos: [44, 54, 42], ambient: .55, ground: '#8f8a7c', groundVar: '#7f7b6e', disc: { pos: [220, 260, 200], color: '#fff6e0', size: 20 }, clouds: true },
     'samarkand-roof-1404': {
         skyTop: '#060c1c', skyHorizon: '#1c2740', fog: '#141d30', sun: '#a9bfe8',
         sunPos: [58, 62, 48], ambient: 0.3, ground: '#4d4436', groundVar: '#40382d',
@@ -267,6 +302,12 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [-50, 60, -40], ambient: 0.32, ground: '#4c5a3c', groundVar: '#3e4a31',
         disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 16 }, clouds: false,
     },
+    'coach-house-1791': { skyTop: '#0d1324', skyHorizon: '#2f3550', fog: '#1d1813', sun: '#9fb4e0', sunPos: [30, 50, 40], ambient: .3, ground: '#4a4034', groundVar: '#3f362c', disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 16 }, clouds: false },
+    'sainte-menehould': { skyTop: '#33457a', skyHorizon: '#e0a184', fog: '#a78a86', sun: '#ffbb85', sunPos: [-70, 20, 34], ambient: .42, ground: '#7d745f', groundVar: '#6c6552', disc: { pos: [-300, 60, 120], color: '#ffd2a0', size: 24 }, clouds: true },
+    'trenton-1776': { skyTop: '#8f9aa6', skyHorizon: '#c3c9cf', fog: '#b6bec6', sun: '#e4e9f0', sunPos: [-40, 52, 34], ambient: .62, ground: '#dbe2e8', groundVar: '#c3ccd4', disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 1 }, clouds: true },
+    'delaware-1776': { skyTop: '#18222f', skyHorizon: '#49586a', fog: '#3a4857', sun: '#b9c9e2', sunPos: [-46, 58, 30], ambient: .4, ground: '#cfdae4', groundVar: '#b3c1ce', disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 16 }, clouds: true },
+    'night-train-1861': { skyTop: '#0e1626', skyHorizon: '#2e384c', fog: '#1f2430', sun: '#9fb4e0', sunPos: [40, 60, 40], ambient: .34, ground: '#5a544b', groundVar: '#4d483f', disc: { pos: [200, 260, -300], color: '#eef2ff', size: 16 }, clouds: true },
+    'sleeping-car-1861': { skyTop: '#0e1626', skyHorizon: '#2e384c', fog: '#1a1512', sun: '#9fb4e0', sunPos: [40, 60, 40], ambient: .26, ground: '#3a332b', groundVar: '#332d26', disc: { pos: [200, 260, -300], color: '#eef2ff', size: 16 }, clouds: false },
     'valmy': {
         skyTop: '#7b93ad', skyHorizon: '#d9dcd6', fog: '#cfd3cf', sun: '#fbefd8',
         sunPos: [60, 60, 80], ambient: 0.5, ground: '#7f8a50', groundVar: '#6e7845',
@@ -522,6 +563,41 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [-40, 30, 70], ambient: 0.55, ground: '#5d6650', groundVar: '#4f5844',
         disc: { pos: [-220, 110, 280], color: '#f2f4f6', size: 18 }, clouds: true,
     },
+    'kaesong-1950': {
+        skyTop: '#4a86c8', skyHorizon: '#e6e2c8', fog: '#d2d4bc', sun: '#fff0c8',
+        sunPos: [-58, 62, 54], ambient: 0.55, ground: '#6f8a48', groundVar: '#82964e',
+        disc: { pos: [-240, 260, 220], color: '#fffae2', size: 26 }, clouds: true,
+    },
+    'hungnam-1950': {
+        skyTop: '#59677a', skyHorizon: '#c6cad0', fog: '#b2b9c1', sun: '#e2e2e0',
+        sunPos: [-44, 40, 62], ambient: 0.5, ground: '#dfe4ea', groundVar: '#cdd4dc',
+        disc: { pos: [-200, 140, 260], color: '#eef0f4', size: 16 }, clouds: true,
+    },
+    'yeongdo-1951': {
+        skyTop: '#5f86b0', skyHorizon: '#e8cfa6', fog: '#cfc2a8', sun: '#ffd8a0',
+        sunPos: [-70, 34, 40], ambient: 0.5, ground: '#8a8068', groundVar: '#7c735d',
+        disc: { pos: [-280, 110, 160], color: '#ffe6bc', size: 24 }, clouds: true,
+    },
+    'tunnel-1964': {
+        skyTop: '#090c14', skyHorizon: '#1c2230', fog: '#15161a', sun: '#8fa4c8',
+        sunPos: [-46, 60, 24], ambient: 0.2, ground: '#4a4034', groundVar: '#40372c',
+        disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 1 }, clouds: false,
+    },
+    'bornholmer-1989': {
+        skyTop: '#0c1322', skyHorizon: '#3d4356', fog: '#2c3342', sun: '#a4b6d4',
+        sunPos: [-50, 60, 30], ambient: 0.4, ground: '#3f423e', groundVar: '#383b37',
+        disc: { pos: [-240, 210, -260], color: '#d8e0ee', size: 12 }, clouds: true,
+    },
+    'elbe-1961': {
+        skyTop: '#5f7086', skyHorizon: '#d8b896', fog: '#b0a698', sun: '#ffd0a0',
+        sunPos: [-66, 26, 40], ambient: 0.5, ground: '#66714a', groundVar: '#5a6442',
+        disc: { pos: [-280, 80, 160], color: '#ffdcb0', size: 20 }, clouds: true,
+    },
+    'post-1933': {
+        skyTop: '#4a5464', skyHorizon: '#a5a7a4', fog: '#2b2823', sun: '#dfe4ea',
+        sunPos: [-46, 50, 24], ambient: 0.3, ground: '#4a3a2c', groundVar: '#42342a',
+        disc: { pos: [-200, 260, -300], color: '#eef2ff', size: 1 }, clouds: false,
+    },
     'covid-hospital': {
         skyTop: '#9aa9b8', skyHorizon: '#e4e8e6', fog: '#dfe5e4', sun: '#8f8c88',
         sunPos: [10, 70, 40], ambient: 0.42, ground: '#8ea3a5', groundVar: '#8ea3a5',
@@ -567,6 +643,36 @@ const ENV: Record<EnvironmentId, EnvDef> = {
         sunPos: [70, 80, 50], ambient: 0.55, ground: '#4f7d6a', groundVar: '#5f8a5c',
         disc: { pos: [260, 300, 200], color: '#fff8e6', size: 28 }, clouds: true,
     },
+    'lagos-gate-2100': {
+        skyTop: '#0d141b', skyHorizon: '#2c3a42', fog: '#1d2930', sun: '#9fb4c8',
+        sunPos: [-60, 70, -50], ambient: 0.4, ground: '#2a3034', groundVar: '#242a2e',
+        disc: { pos: [-220, 260, -320], color: '#dfe8f2', size: 10 }, clouds: true,
+    },
+    'lift-2111': {
+        skyTop: '#020308', skyHorizon: '#090d16', fog: '#05070f', sun: '#fff1dc',
+        sunPos: [80, 46, 60], ambient: 0.4, ground: '#4a3f36', groundVar: '#3a322c',
+        disc: { pos: [420, 240, 340], color: '#fff6e0', size: 11 }, clouds: false,
+    },
+    'ai-border': {
+        skyTop: '#22325a', skyHorizon: '#a98088', fog: '#6f7690', sun: '#ffbf94',
+        sunPos: [-70, 26, -60], ambient: 0.5, ground: '#dfe5ec', groundVar: '#c9d2dc',
+        disc: { pos: [-260, 90, -260], color: '#ffe2c4', size: 18 }, clouds: true,
+    },
+    'ai-cellar': {
+        skyTop: '#0c0a09', skyHorizon: '#1c1713', fog: '#15110e', sun: '#5a5148',
+        sunPos: [10, 60, 40], ambient: 0.32, ground: '#2a241f', groundVar: '#2a241f',
+        disc: { pos: [0, 400, -600], color: '#1c1713', size: 4 }, clouds: false,
+    },
+    'covid-lane': {
+        skyTop: '#3c4c70', skyHorizon: '#d7a78e', fog: '#8d8a94', sun: '#ffcba0',
+        sunPos: [-46, 40, 70], ambient: 0.5, ground: '#6d6a66', groundVar: '#625f5b',
+        disc: { pos: [-240, 120, 240], color: '#ffe6cc', size: 16 }, clouds: true,
+    },
+    'covid-flat': {
+        skyTop: '#0c1526', skyHorizon: '#3a4660', fog: '#1c2536', sun: '#8fa4c8',
+        sunPos: [-40, 60, -50], ambient: 0.34, ground: '#2a2c30', groundVar: '#2a2c30',
+        disc: { pos: [-220, 260, -320], color: '#e6ecf6', size: 9 }, clouds: false,
+    },
     'mars-2150': {
         skyTop: '#9a7a62', skyHorizon: '#e3b48a', fog: '#c99a74', sun: '#fff0dc',
         sunPos: [-60, 60, 50], ambient: 0.5, ground: '#b0643c', groundVar: '#94512f',
@@ -590,25 +696,28 @@ const ENV: Record<EnvironmentId, EnvDef> = {
 };
 
 /** Worlds floating in space: no ground at all. */
-const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000']);
+const VOID = new Set<EnvironmentId>(['space-2200', 'council-3000', 'lift-2111']);
 
-const WINTER = new Set<EnvironmentId>(['senate-1825', 'senate-1825-dusk', 'siberia-1828', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916']);
+const WINTER = new Set<EnvironmentId>(['trenton-1776', 'senate-1825', 'senate-1825-dusk', 'siberia-1828', 'vasilkov-1825', 'ustymivka-1826', 'winter-march', 'valley-forge', 'philadelphia-winter', 'chosin-1950', 'konopiste-1916', 'ai-border', 'hungnam-1950', 'delaware-1776', 'narva-1991', 'viskuli-1991']);
 
 /** Rooms and halls, which bring their own lamps and need no country outside. */
-const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'ai-control', 'ai-datacenter', 'fords-theatre']);
+const INDOORS = new Set<EnvironmentId>(['assembly-1825', 'winter-palace-1825', 'fortress-1826', 'irkutsk-1827', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'viskuli-hall-1991', 'munich-court-1924', 'reich-office-1933', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950', 'covid-hospital', 'covid-ward', 'covid-depot', 'covid-flat', 'ai-control', 'ai-datacenter', 'ai-cellar', 'fords-theatre', 'tunnel-1964', 'post-1933', 'coach-house-1791', 'sleeping-car-1861']);
 
 /** Places kept clean: laboratories, wards, offices and the cities of the coming centuries. */
 const CLEAN: Partial<Record<EnvironmentId, number>> = {
-    'covid-hospital': .16, 'covid-ward': .2, 'covid-depot': .16, 'covid-city': .4, 'ai-control': .12, 'ai-datacenter': .12, 'ai-campus': .3, 'ai-city': .35, 'earth-2100': .3, 'mars-2150': .3, 'space-2200': .12,
-    'council-3000': .12, 'white-house-1962': .2, 'serpukhov-1983': .3, 'moscow-1950': .25, 'washington-1950': .2, 'seoul-1983': .45, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'union-hall-1991': .25, 'smolny-1917': .4, 'telegraph-1917': .35, 'tauride-1918': .3, 'reykjavik-1986': .5, 'fords-theatre': .35,
+    'covid-hospital': .16, 'covid-ward': .2, 'covid-depot': .16, 'covid-city': .4, 'covid-flat': .3, 'lift-2111': .35, 'ai-control': .12, 'ai-datacenter': .12, 'ai-campus': .3, 'ai-city': .35, 'earth-2100': .3, 'mars-2150': .3, 'space-2200': .12,
+    'council-3000': .12, 'white-house-1962': .2, 'serpukhov-1983': .3, 'moscow-1950': .25, 'washington-1950': .2, 'seoul-1983': .45, 'reich-office-1933': .25, 'munich-court-1924': .3, 'assembly-1825': .3, 'winter-palace-1825': .3, 'irkutsk-1827': .4, 'union-hall-1991': .25, 'viskuli-hall-1991': .4, 'smolny-1917': .4, 'telegraph-1917': .35, 'tauride-1918': .3, 'reykjavik-1986': .5, 'fords-theatre': .35,
 };
 
-const NIGHT = new Set<EnvironmentId>(['samarkand-roof-1404', 'varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991', 'sargasso-1962', 'konstanz-1939']);
+const NIGHT = new Set<EnvironmentId>(['samarkand-roof-1404', 'varennes', 'berlin-fire-1933', 'ai-campus', 'fords-theatre', 'barricade-1991', 'sargasso-1962', 'konstanz-1939', 'lagos-gate-2100', 'covid-flat', 'bornholmer-1989', 'delaware-1776', 'narva-1991', 'night-train-1861', 'coach-house-1791', 'sleeping-car-1861']);
+
+/** Sets high over the ground, or over water that stands lower than it: they bring their own. */
+const ALOFT = new Set<EnvironmentId>(['lagos-gate-2100', 'covid-flat', 'narva-1991', 'observatory-1405', 'trebizond-1405']);
 
 /** How closed the sky is where it is not simply clear or fair. */
 const COVER: Partial<Record<EnvironmentId, number>> = {
     'western-front': .86, 'southwick-1944': .92, 'channel-1944': .96, 'reykjavik-1986': .74, 'munich-1923': .68, 'berlin-1944': .55, 'berlin-1962': .6, 'london-1940': .5, london: .62, 'paris-terror': .62, 'chosin-1950': .8,
-    'normandy-1944': .74, 'paris-1914': .58, 'berlin-1914': .5, varennes: .34, 'petrograd-1917': .74, 'senate-1825': .5, 'senate-1825-dusk': .56, 'siberia-1828': .3, 'el-alamein': .08, 'mars-2150': 0, springfield: .36, 'charleston-harbor': .4, 'barricade-1991': .8, 'sargasso-1962': .5, 'konstanz-1939': .7,
+    'normandy-1944': .74, 'paris-1914': .58, 'berlin-1914': .5, varennes: .34, 'petrograd-1917': .74, 'senate-1825': .5, 'senate-1825-dusk': .56, 'siberia-1828': .3, 'vasilkov-1825': .4, 'ustymivka-1826': .62, 'el-alamein': .08, 'mars-2150': 0, springfield: .36, 'charleston-harbor': .4, 'barricade-1991': .8, 'sargasso-1962': .5, 'konstanz-1939': .7,
 };
 
 /** Where the full moon stands over a battle by night. */
@@ -657,6 +766,7 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
     return (
         <>
             <Breeze />
+            <Elements place={environment} indoors={indoors || space} />
             {!space && <Weather environment={environment} env={env} sunAt={sunAt} fighting={fighting} fine={fine} />}
             {space && <>
                 <SkyDome top={env.skyTop} horizon={env.skyHorizon} disc={env.disc} />
@@ -682,12 +792,18 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
             <hemisphereLight args={[indoors || space ? env.skyHorizon : lit.top ?? env.skyTop, indoors ? '#7d6a55' : env.ground, (indoors || space ? .54 : .3) * (lit.fill ?? 1)]} />
             {environment === 'springfield' && <pointLight position={[-10, 7, 9]} color="#ffbd6a" intensity={140} distance={24} />}
             <directionalLight position={[-env.sunPos[0], 38, -env.sunPos[2]]} color="#c0ddff" intensity={env.ambient * (indoors || space ? .54 : .42) * (lit.fill ?? 1)} />
-            {!space && !(burnt && environment === 'cuba-1962') && <Land environment={environment} base={env.ground} variant={env.groundVar} winter={winter} night={NIGHT.has(environment)} fine={fine} sunk={environment === 'western-front' && !fighting ? 6 : 0} />}
+            {!space && !ALOFT.has(environment) && !(burnt && environment === 'cuba-1962') && <Land environment={environment} base={env.ground} variant={env.groundVar} winter={winter} night={NIGHT.has(environment)} fine={fine} sunk={environment === 'western-front' && !fighting ? 6 : 0} />}
             {!burnt && <Turf environment={environment} fine={fine} />}
             {environment === 'senate-1825' || environment === 'senate-1825-dusk' ? (
                 <SenateSquare1825 dusk={environment === 'senate-1825-dusk'} visiting={visiting} />
             ) : environment === 'assembly-1825' ? (
                 <Assembly1825 />
+            ) : environment === 'vasilkov-1825' ? (
+                <Vasilkov />
+            ) : environment === 'ustymivka-1826' ? (
+                <Ustymivka />
+            ) : environment === 'irkutsk-1827' ? (
+                <IrkutskRoom />
             ) : environment === 'winter-palace-1825' || environment === 'fortress-1826' || environment === 'siberia-1828' ? (
                 <Exile1826 place={environment === 'siberia-1828' ? 'siberia' : environment === 'fortress-1826' ? 'cell' : 'palace'} />
             ) : environment === 'bibi-khanym-1404' ? (
@@ -702,6 +818,16 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <Petrograd1917 visiting={visiting} interior={environment === 'smolny-1917'} />
             ) : environment === 'union-square-1991' || environment === 'union-hall-1991' ? (
                 <Union1991 hall={environment === 'union-hall-1991'} />
+            ) : environment === 'observatory-1405' ? (
+                <Hill />
+            ) : environment === 'trebizond-1405' ? (
+                <Harbour />
+            ) : environment === 'narva-1991' ? (
+                <Narva />
+            ) : environment === 'viskuli-1991' ? (
+                <Viskuli />
+            ) : environment === 'viskuli-hall-1991' ? (
+                <Lodge />
             ) : environment === 'barricade-1991' ? (
                 <August1991 />
             ) : environment === 'philadelphia' ? (
@@ -722,6 +848,18 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <ParisTerror />
             ) : environment === 'varennes' ? (
                 <Varennes />
+            ) : environment === 'coach-house-1791' ? (
+                <CoachHouse />
+            ) : environment === 'sainte-menehould' ? (
+                <SainteMenehould />
+            ) : environment === 'delaware-1776' ? (
+                <Ferry />
+            ) : environment === 'trenton-1776' ? (
+                <Trenton />
+            ) : environment === 'night-train-1861' ? (
+                <NightTrain />
+            ) : environment === 'sleeping-car-1861' ? (
+                <SleepingCar />
             ) : environment === 'valmy' ? (
                 <ValmyField />
             ) : environment === 'marengo' ? (
@@ -784,6 +922,12 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <Moscow1950 />
             ) : environment === 'washington-1950' ? (
                 <Washington1950 />
+            ) : environment === 'kaesong-1950' ? (
+                <Kaesong />
+            ) : environment === 'hungnam-1950' ? (
+                <Hungnam />
+            ) : environment === 'yeongdo-1951' ? (
+                <Yeongdo />
             ) : environment === 'seoul-1983' ? (
                 <Seoul1983 />
             ) : environment === 'munich-1923' ? (
@@ -816,12 +960,22 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <Keller />
             ) : environment === 'konstanz-1939' ? (
                 <Border />
+            ) : environment === 'tunnel-1964' ? (
+                <Tunnel />
+            ) : environment === 'bornholmer-1989' || environment === 'elbe-1961' ? (
+                <Bornholmer elbe={environment === 'elbe-1961'} />
+            ) : environment === 'post-1933' ? (
+                <PrintShop />
             ) : environment === 'reykjavik-1986' ? (
                 <Reykjavik1986 />
             ) : environment === 'covid-hospital' ? (
                 <WuhanHospital visiting={visiting} />
             ) : environment === 'covid-ward' ? (
                 <IntensiveCare />
+            ) : environment === 'covid-lane' ? (
+                <HankouLane />
+            ) : environment === 'covid-flat' ? (
+                <QuarantineFlat />
             ) : environment === 'covid-city' ? (
                 <CovidCity />
             ) : environment === 'covid-depot' ? (
@@ -832,12 +986,20 @@ export function WorldScene({ environment, visiting=false, fine=true }: { environ
                 <ControlRoom />
             ) : environment === 'ai-city' ? (
                 <Capital />
+            ) : environment === 'ai-border' ? (
+                <BorderTown />
+            ) : environment === 'ai-cellar' ? (
+                <ClinicCellar />
             ) : environment === 'ai-datacenter' ? (
                 <DataHall />
             ) : environment === 'earth-2100' ? (
                 <Earth2100 />
             ) : environment === 'mars-2150' ? (
                 <Mars2150 />
+            ) : environment === 'lagos-gate-2100' ? (
+                <SeaGate2100 />
+            ) : environment === 'lift-2111' ? (
+                <Lift2111 />
             ) : environment === 'space-2200' ? (
                 <Space2200 />
             ) : environment === 'council-3000' ? (
@@ -898,7 +1060,7 @@ function SkyDome({ top, horizon, disc, haze = false }: { top: string; horizon: s
         });
     }, [top, horizon, haze, disc]);
     return (
-        <mesh material={material}>
+        <mesh material={material} renderOrder={-3}>
             <sphereGeometry args={[760, 24, 16]} />
         </mesh>
     );
@@ -929,20 +1091,25 @@ function Stars() {
 }
 
 // ─── Hotspot markers (explore beats) ───────────────────────────────────────
+/** Sets drawn to another measure than three units a figure: the people placed in them follow, or they would stand among the townsfolk as giants. */
+const CAST_SCALE: Partial<Record<EnvironmentId, number>> = {
+    'mars-2150': 1.76, 'harwich-1940': 1.87, 'konopiste-1914': 1.87, 'konopiste-1916': 1.87, 'munich-1923': 1.96, 'reykjavik-1986': 1.72, 'earth-2100': 2, 'covid-hospital': 2.45, 'covid-ward': 2.45,
+};
+
 /** Historical figures placed in the current beat. */
 function SceneCast() {
     const beat = useStreetBeat();
     const previous = useExperience((s) => s.script?.beats[s.previousBeatId]);
     const characters = useExperience((s) => s.script?.characters);
-    if (!beat || beat.kind === 'ride') return null;
+    if (!beat || beat.kind === 'ride' || beat.kind === 'sneak') return null;
     if (beat.kind === 'ending') {
-        return previous && 'cast' in previous ? <Cast cast={previous.cast} characters={characters} scale={previous.environment === "mars-2150" ? 1.76 : 3} /> : null;
+        return previous && 'cast' in previous ? <Cast cast={previous.cast?.map(p => ({ ...p, ...p.then }))} characters={characters} scale={previous.environment === "mars-2150" ? 1.76 : 3} /> : null;
     }
     // on a battlefield he moves with his line, see battle/Commander.tsx
     if (beat.kind === 'battle') return null;
     const player = beat.kind === 'explore' && beat.walk ? characters?.[beat.walk.player] ?? streets[beat.environment]?.guide : undefined;
     return <>
-        <Cast cast={beat.cast} characters={characters} scale={beat.environment === "mars-2150" ? 1.76 : beat.environment === "munich-1923" ? 1.96 : beat.environment === "reykjavik-1986" && player ? 1.72 : beat.environment === "earth-2100" ? 2 : beat.environment === "covid-hospital" || beat.environment === "covid-ward" ? 2.45 : 3} />
+        <Cast cast={beat.cast} characters={characters} scale={beat.environment === "reykjavik-1986" && !player ? 3 : CAST_SCALE[beat.environment] ?? (SMALL.has(beat.environment) ? 2 : 3)} />
         {player && beat.kind === 'explore' && <PlayerWalker key={beat.id} beat={beat} def={player} />}
     </>;
 }
@@ -955,79 +1122,42 @@ function HotspotMarkers() {
     return (
         <group>
             {streets[beat.environment] && <StreetDetails place={beat.environment} />}
-            {!active && beat.hotspots.filter(h => !h.speaker?.startsWith('local-')).map((h) => (
-                <HotspotMarker key={h.id} hotspot={h} timur={timur} walk={!!beat.walk} wide={beat.walk && !timur ? Math.min(1, metreOf(beat.walk.player, beat.environment) / 3.4) : 1} />
-            ))}
+            {/* while walking, the signs of ui/WalkScreen.tsx show the way */}
+            {!active && !beat.walk && beat.hotspots.filter(h => !h.speaker?.startsWith('local-')).map(h => <HotspotMarker key={h.id} hotspot={h} timur={timur} />)}
         </group>
     );
 }
 
-function HotspotMarker({ hotspot, timur, walk = false, wide = 1 }: { hotspot: Hotspot; timur: boolean; walk?: boolean; /** Size of the marker beside people of this scene. */ wide?: number }) {
-    const near = useWalkHud((s) => walk && s.nearId === hotspot.id);
+/** Marks a place in the overview from above. */
+function HotspotMarker({ hotspot, timur }: { hotspot: Hotspot; timur: boolean }) {
     const visited = useExperience((s) => s.visitedHotspots.includes(hotspot.id));
     const open = useExperience((s) => s.openHotspot);
     const visit = useExperience((s) => s.visitHotspot);
     const still = useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);
     const gemRef = useRef<THREE.Mesh>(null!);
-    const ringRef = useRef<THREE.Mesh>(null!);
-    useFrame(({ clock, camera }) => {
-        if(still)return;
+    const high = hotspot.position[1] + (timur ? 1.6 : 4);
+    useFrame(({ clock }) => {
+        if (still) return;
         const t = clock.elapsedTime;
-        gemRef.current.position.y = hotspot.position[1] + (timur ? 1.6 : 4 * (wide + 1) / 2) + Math.sin(t * 2) * 0.35 * wide;
-        gemRef.current.rotation.y = t * 1.2;
-        if (walk) {
-            // a marker between the lens and the player's figure clears the view
-            const { position: gem, material } = gemRef.current, skin = material as THREE.MeshStandardMaterial;
-            const ax = walker.position.x - camera.position.x, az = walker.position.z - camera.position.z, gx = hotspot.position[0] - camera.position.x, gz = hotspot.position[2] - camera.position.z;
-            const along = (ax * gx + az * gz) / Math.max(1, ax * ax + az * az), aside = Math.abs(ax * gz - az * gx) / Math.max(1, Math.hypot(ax, az));
-            const veiled = gem.y > 0 && aside < 2.6 && along > 0 && along < 1.12;
-            skin.opacity += ((veiled ? .1 : .92) - skin.opacity) * .12;
-        }
-        const s = 1 + Math.sin(t * 2.4) * (timur ? 0.08 : 0.18);
-        ringRef.current.scale.setScalar(s * wide);
+        gemRef.current.position.y = high + Math.sin(t * 1.6) * .22;
+        gemRef.current.rotation.y = t * .8;
     });
-    const color = hotspot.advancesTo ? '#ffb83d' : visited ? '#6dd5c8' : '#4cc3ff';
+    const color = hotspot.advancesTo ? '#ffd08a' : visited ? '#b9b3a4' : '#fff4dc';
     return (
         <group position={[hotspot.position[0], 0, hotspot.position[2]]}>
-            <mesh
-                ref={gemRef}
-                position={[0, hotspot.position[1] + (timur ? 1.6 : 4), 0]}
-                scale={wide}
-            >
-                <octahedronGeometry args={[timur ? 0.7 : 1.1, 0]} />
-                <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.9} transparent opacity={0.92} />
+            <mesh ref={gemRef} position={[0, high, 0]} scale={[.62, 1, .62]}>
+                <octahedronGeometry args={[timur ? .55 : hotspot.advancesTo ? .95 : .7, 0]} />
+                <meshStandardMaterial color={color} emissive={color} emissiveIntensity={.8} transparent opacity={.92} />
                 <mesh visible={false} onClick={(event) => {
                     if (event.delta > 6) return;
                     event.stopPropagation();
-                    if (walk) {
-                        walkTo(hotspot.position[0], hotspot.position[2], hotspot.id);
-                        return;
-                    }
                     visit(hotspot.id);
                     open(hotspot.id);
                 }}>
-                    <sphereGeometry args={[2.4, 8, 5]} />
+                    <sphereGeometry args={[2.8, 8, 5]} />
                     <meshBasicMaterial />
                 </mesh>
             </mesh>
-            <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, hotspot.position[1] + 0.2, 0]}>
-                <ringGeometry args={[1.6, 2.1, 32]} />
-                <meshBasicMaterial color={color} transparent opacity={timur ? 0.28 : 0.5} side={THREE.DoubleSide} />
-            </mesh>
-            {walk && (near || hotspot.advancesTo) && (
-                <Html position={[0, hotspot.position[1] + (wide < 1 ? 2.6 + 4.2 * wide : 7.2), 0]} center zIndexRange={[18, 0]}>
-                    <button
-                        type="button"
-                        className="mv-place-label"
-                        data-next={!!hotspot.advancesTo}
-                        data-near={near}
-                        data-visited={visited}
-                        onClick={() => walkTo(hotspot.position[0], hotspot.position[2], hotspot.id)}
-                    >
-                        <span aria-hidden="true">{hotspot.icon}</span> {hotspot.label}
-                    </button>
-                </Html>
-            )}
         </group>
     );
 }
@@ -1066,6 +1196,7 @@ function TimurWorld({ environment, visiting, fine }: { environment: TimurEnviron
     if (phase === 'loading') return null;
     return <>
         <Breeze />
+        <Elements place={stage} indoors={bedside} />
         <fogExp2 attach="fog" args={[bedside ? env.fog : look.horizon, winter ? .0021 : phase === 'battle' ? .0009 : lit.haze ?? .0012]} />
         <Sky look={look} fine={fine} light={(bedside ? .55 : dusk ? .95 : .72) * (bedside ? 1 : lit.air ?? 1)} />
         <hemisphereLight args={[dusk ? '#c8d3ec' : '#dce9f1', meadow ? '#a9ab7c' : city ? '#d3a592' : env.ground, bedside ? 0.72 : dusk ? .4 : .24]} />
@@ -1117,12 +1248,12 @@ function Samarkand({ dusk, id }: { dusk: boolean; id: string }) {
 
 function TimurCast({ beat }: { beat: Beat | null | undefined }) {
     const council = useExperience(s => s.activeHotspotId === 'council');
-    if (!beat || beat.kind === 'ending' || beat.kind === 'battle' || beat.kind === 'ride') return null;
+    if (!beat || beat.kind === 'ending' || beat.kind === 'battle' || beat.kind === 'ride' || beat.kind === 'sneak') return null;
     return <group>{beat.cast?.map(character => {
         const outfit = character.id === 'timur' ? 'emir' : character.id === 'shahrukh' ? 'prince' : character.id === 'pir-muhammad' ? 'rider' : 'boy';
         const station: Vec3 = outfit==='emir' ? [0,.23,44.82] : [outfit==='boy'?2.86:-2.86,.23,46.13];
         return <TimurFigure key={character.id} position={council ? station : character.position} facing={character.facing}
-            outfit={outfit} scale={outfit === 'boy' ? 1.05 : 1.35}
+            outfit={outfit} scale={1.35}
             gesture={outfit === 'boy' ? 'read' : character.pose === 'command' ? 'command' : 'listen'} />;
     })}</group>;
 }
@@ -1277,7 +1408,7 @@ function WinterMarch({ id }: { id: string }) {
             <group position={[-20, 0, -21]} rotation={[0, -0.23, 0]}><TimurSet build={makeWagon} /></group>
             {abandoned ? <AbandonedRoad position={[-25, 0, 0]} /> : <Banner position={[-21, 0, -10]} color="#8e4052" height={6} />}
         </>}
-        <Particles count={bedside ? 75 : 620} snow color="#eef3fa" size={0.23} speed={bedside ? .6 : 1.3} />
+        {bedside && <Particles count={75} snow color="#eef3fa" size={0.23} speed={.6} />}
         {!bedside && <Spindrift centre={[-22, 0, -12]} area={120} count={150} pace={10} />}
     </group>;
 }

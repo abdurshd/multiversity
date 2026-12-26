@@ -2,6 +2,8 @@
 import { create } from 'zustand';
 import type { BattleConfig, BattleDeployment, BattleModifier, BattleOutcome, BattleSide, TacticalEvent, UnitType } from '../types';
 import { batteryPositions, formationHeading } from './deployment';
+import { gunsTick, leaveGun, siteGuns, type Gun, type Piece, type Shot, type Strike } from './gunnery';
+import { airOf, type Air } from './weather';
 
 // ─── Unit ──────────────────────────────────────────────────────────────────
 export interface Unit {
@@ -42,6 +44,8 @@ export interface Unit {
     down?: boolean;
     /** Until when he stands behind men who are already firing, ready to step up. */
     support?: number;
+    /** Until when he runs from the place where a ball or a shell has just struck. */
+    shaken?: number;
 }
 
 /** The commander himself, while the player leads from among his men. */
@@ -125,6 +129,13 @@ export interface BattleState {
     leader: Leader | null;
     /** When he was last carried back wounded. */
     carriedAt: number;
+    /** The guns of the player's army, which of them he serves himself (-1 for none), what is in the air, and what has just been struck. */
+    guns: Gun[];
+    gunner: number;
+    shots: Shot[];
+    strikes: Strike[];
+    /** What the weather does to the fight now. */
+    air: Air;
     /** Running counts of shots, heavy impacts and melee hits (the sound layer reads the deltas). */
     fx: { shots: number; booms: number; hits: number };
 }
@@ -269,6 +280,8 @@ export function createBattle(config: BattleConfig, deployment = config.deploymen
     spawnArmy(units, 'enemy', 'infantry', e.infantry, e.attack, e.defense, m, mo, ar, deployment);
     spawnArmy(units, 'enemy', 'cavalry', e.cavalry, e.attack, e.defense, m, mo, ar, deployment);
     spawnArmy(units, 'enemy', 'archer', e.archers, e.attack, e.defense, m, mo, ar, deployment);
+    const air = airOf(config, 0);
+    for (const u of units) u.speed *= air.pace;
     return {
         config,
         deployment,
@@ -294,6 +307,11 @@ export function createBattle(config: BattleConfig, deployment = config.deploymen
         strikeTarget: null,
         fx: { shots: 0, booms: 0, hits: 0 },
         smoke: [],
+        guns: siteGuns(config, deployment),
+        gunner: -1,
+        shots: [],
+        strikes: [],
+        air,
         leader: null,
         carriedAt: -Infinity,
         marches: new Array(COMPANIES).fill(null),
@@ -347,6 +365,7 @@ export function joinField(state: BattleState, x: number, z: number, heading: num
 
 export function leaveField(state: BattleState) {
     if (state.leader) callCompany(state, -1);
+    leaveGun(state);
     state.leader = null;
 }
 
@@ -435,14 +454,15 @@ export function triggerAbility(state: BattleState, id: AbilityId, target?: { x: 
         const tx0 = target?.x ?? 0;
         const tz0 = target?.z ?? -40;
         state.strikeTarget = { x: tx0, z: tz0, t: 0 };
-        const { positions } = batteryPositions(state.deployment, usesFirearms(state.config));
+        const from = throwers(state);
+        if (state.config.era !== 'ww2') state.guns.forEach((gun, i) => { if (i !== state.gunner) salute(state, gun, i * .16); });
         for (let i = 0; i < 8; i++) {
             const ang = rnd() * Math.PI * 2;
             const rad = Math.sqrt(rnd()) * 7;
             const tx = tx0 + Math.cos(ang) * rad;
             const tz = tz0 + Math.sin(ang) * rad;
             const airStrike = state.config.era === 'ww2';
-            const [cx, , cz] = positions[i % positions.length];
+            const { x: cx, z: cz } = from[i % from.length];
             const x0 = airStrike ? tx - 12 : cx;
             const z0 = airStrike ? tz + 24 + rnd() * 9 : cz;
             const y0 = airStrike ? 38 : 2;
@@ -458,6 +478,20 @@ export function triggerAbility(state: BattleState, id: AbilityId, target?: { x: 
         }
     }
     return true;
+}
+
+/** Where a salvo comes from: the guns on the field, or a place behind the line. */
+function throwers(state: BattleState): { x: number; z: number }[] {
+    return state.guns.length ? state.guns : batteryPositions(state.deployment, usesFirearms(state.config)).positions.map(([x, , z]) => ({ x, z }));
+}
+
+/** A gun that nobody lays by hand goes off: seen and heard, while the salvo itself does the harm. */
+function salute(state: BattleState, gun: Gun, late = 0) {
+    const way = gun.heading + gun.turn, dx = Math.sin(way), dz = Math.cos(way);
+    gun.fired = state.time + late;
+    if (gun.piece === 'trebuchet') return;
+    const out = gun.piece === 'fieldgun' ? 3.7 : gun.piece === 'mortar' ? .9 : 2.3;
+    state.strikes.push({ kind: 'muzzle', piece: gun.piece, x: gun.x + dx * out, y: (state.deployment?.elevation?.(gun.x, gun.z) ?? 0) + 1.85, z: gun.z + dz * out, dx, dz, force: .6 });
 }
 
 export function morale(state: BattleState, side: BattleSide): number {
@@ -506,12 +540,12 @@ export function applyModifier(state: BattleState, mod: BattleModifier) {
     }
     if (mod.catapultBarrage) {
         // Lob stones from behind the player line at the enemy mass.
-        const { positions } = batteryPositions(state.deployment, usesFirearms(state.config));
+        const from = throwers(state);
         const [enemyX, enemyZ] = state.deployment?.enemy.at ?? [0, -47];
         for (let i = 0; i < mod.catapultBarrage; i++) {
             const tx = enemyX + (rnd() - 0.5) * 50;
             const tz = enemyZ + (rnd() - 0.5) * 24;
-            const [x0, , z0] = positions[i % positions.length];
+            const { x: x0, z: z0 } = from[i % from.length];
             const T = 2.2 + rnd() * 0.8;
             state.projectiles.push({
                 kind: 'stone',
@@ -610,6 +644,7 @@ function keepApart(state: BattleState, dt: number) {
 export function tick(state: BattleState, dt: number) {
     state.time += dt;
     const units = state.units;
+    state.air = airOf(state.config, state.time);
     for (const a of Object.values(state.abilities)) {
         a.cooldown = Math.max(0, a.cooldown - dt);
         a.active = Math.max(0, a.active - dt);
@@ -652,6 +687,16 @@ export function tick(state: BattleState, dt: number) {
         }
         u.cooldown -= dt;
         u.down = false;
+        if ((u.shaken ?? 0) > state.time) {
+            // a ball has just gone through the file beside his: some steps back, away from the enemy's side
+            const home = forms ? formationHeading(forms, u.side) + Math.PI : u.heading + Math.PI, off = home + Math.sin(u.bobPhase * 5) * .5 - u.heading;
+            u.state = 'advance';
+            u.target = -1;
+            u.heading += Math.atan2(Math.sin(off), Math.cos(off)) * Math.min(1, dt * 7);
+            u.x += Math.sin(u.heading) * u.speed * 1.15 * dt;
+            u.z += Math.cos(u.heading) * u.speed * 1.15 * dt;
+            continue;
+        }
 
         // men on the march look again for the nearest enemy, not the one they left behind
         if (u.order && (state.time + u.bobPhase) % 0.5 < dt) u.target = -1;
@@ -679,7 +724,7 @@ export function tick(state: BattleState, dt: number) {
         // bayonet charge: line infantry stop firing and close to melee range
         // (modern era: "over the top" closes to grenade range but keeps shooting on the move)
         const surge = charging && u.side === 'player' && (u.type === 'cavalry' || (musket && u.type === 'infantry'));
-        const range = surge && u.type === 'infantry' ? (modern ? 7 : 2.2) : u.range;
+        const range = surge && u.type === 'infantry' ? (modern ? 7 : 2.2) : u.range > 6 ? u.range * state.air.sight : u.range;
         const post = surge ? undefined : u.post;
         const anchor = forms?.[u.side];
         const route = anchor?.route;
@@ -701,7 +746,7 @@ export function tick(state: BattleState, dt: number) {
             u.state = 'fight';
             u.heading = Math.atan2(dx, dz);
             if (u.cooldown <= 0) {
-                u.cooldown = 0.8 + rnd() * 0.5;
+                u.cooldown = (0.8 + rnd() * 0.5) * (u.range > 6 ? state.air.damp : 1);
                 u.lastAttack = state.time;
                 let dmg = u.dmg;
                 if (u.side === 'player') {
@@ -800,7 +845,10 @@ export function tick(state: BattleState, dt: number) {
             });
         }
         state.fx.booms++;
+        const gun = state.guns.length ? state.guns[wave % state.guns.length] : undefined;
+        if (gun && !state.outcome && state.guns[state.gunner] !== gun) salute(state, gun);
     }
+    gunsTick(state, dt);
     // projectiles
     for (const pr of state.projectiles) {
         if (!pr.alive) continue;
@@ -896,6 +944,9 @@ function moveToward(unit: Unit, x: number, z: number, step: number, turn = true)
 // ─── Battle HUD store (UI ↔ sim bridge) ────────────────────────────────────
 type LineSnapshot = Record<BattleSide, ReturnType<typeof readLine>>;
 interface BattleHudState {
+    /** He lays a gun himself, and what kind of piece his army has. */
+    serving: boolean;
+    piece: Piece | null;
     /** The player stands on the field with his men instead of watching from the hill. */
     ground: boolean;
     /** What the commander has taken, 0 to 1, and the company that follows him. */
@@ -927,6 +978,8 @@ interface BattleHudState {
 }
 
 export const useBattleHud = create<BattleHudState>((set) => ({
+    serving: false,
+    piece: null,
     ground: false,
     hurt: 0,
     follow: -1,

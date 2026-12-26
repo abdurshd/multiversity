@@ -7,6 +7,7 @@ import { hasExperience } from '../experience/available';
 import { loadChapterTranslations } from '../i18n';
 import AnimatedCharacter, { CharacterPortrait } from '../components/common/AnimatedCharacter';
 import { Breadcrumb } from '../components/common/Breadcrumb';
+import EpisodeFilm from '../components/common/EpisodeFilm';
 import ChapterArtwork from '../components/common/ChapterArtwork';
 import { playInfo } from '../experience/progress';
 import { EpisodeStatus } from '../components/common/EpisodeStatus';
@@ -85,12 +86,11 @@ function Chapter({ chapter }: { chapter: NonNullable<ReturnType<typeof getChapte
           <Breadcrumb items={[{ label: t('common-nav:nav.chapters'), path: '/chapters' }, { label: title }]} />
         </div>
         <div className="mx-auto grid max-w-6xl items-center gap-0 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8 lg:pb-8">
-          <figure className="relative mx-4 overflow-hidden rounded-xl border border-slate-700 bg-[#0b1526] sm:mx-0 lg:col-start-2 lg:row-start-1">
-            <div className="relative aspect-[2/1] sm:aspect-[2.5/1] lg:aspect-[1.85/1]">
-              <ChapterArtwork id={chapter.id} src={chapter.mainImage} priority />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent" />
+          <figure className="relative isolate mx-4 overflow-hidden rounded-xl border border-slate-700 bg-[#0b1526] sm:mx-0 lg:col-start-2 lg:row-start-1">
+            <div className="relative aspect-[2/1] sm:aspect-[2.5/1] lg:aspect-video">
+              {playable ? <EpisodeFilm id={chapter.id} /> : <ChapterArtwork id={chapter.id} src={chapter.mainImage} priority />}
             </div>
-            {artCaption && <figcaption className="px-3 py-2 text-xs text-slate-300">{artCaption}</figcaption>}
+            {artCaption && !playable && <figcaption className="px-3 py-2 text-xs text-slate-300">{artCaption}</figcaption>}
           </figure>
 
           <div className="px-4 pb-7 pt-5 sm:px-0 lg:col-start-1 lg:row-start-1 lg:py-6">

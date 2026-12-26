@@ -22,6 +22,22 @@
         "answer": "The nearest households may get fuel first. In this scenario a neighbour can answer by withholding its own supplies and breaking a return route.",
         "source": "Office of the Historian · Soviet Union",
         "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      },
+      "narva-bridge": {
+        "place": "Narva and Ivangorod · December 1991",
+        "context": "The Soviet Union recognised the independence of Estonia on 6 September 1991. Narva and Ivangorod had lived almost as one town, with one bus and one water supply. Now a state border ran down the middle of the river.",
+        "question": "What does a border need before it can open?",
+        "answer": "A rule that both sides know. The lorry, the bakery and the young officer in this scene are invented. The queues, the caravans that served as customs posts and the forms typed in a hurry were everyday life that winter.",
+        "source": "Ivangorod Fortress",
+        "url": "https://en.wikipedia.org/wiki/Ivangorod_Fortress"
+      },
+      "viskuli-hall": {
+        "place": "Viskuli · 8 December 1991",
+        "context": "The leaders of Russia, Ukraine and Belarus signed the agreement on the Commonwealth of Independent States here. The typist, Yevgeniya Pateichuk, had been fetched from the nature reserve that morning.",
+        "question": "Did one meeting end the Soviet Union?",
+        "answer": "It put on paper what had already happened. Ukraine had voted for independence a week before, and the Baltic states had been recognised in September. On 21 December eight more republics joined in Alma-Ata.",
+        "source": "Belovezha Accords",
+        "url": "https://en.wikipedia.org/wiki/Belovezha_Accords"
       }
     }
   },
@@ -329,6 +345,315 @@
         }
       }
     },
+    "flour-call": {
+      "place": {
+        "title": "Working hall",
+        "subtitle": "Night of 3 December 1991"
+      },
+      "narration": {
+        "0": {
+          "text": "Eleven at night. The telephones have asked all evening for things that nobody in this hall can send. The last call comes from Narva, across the new Estonian border. A bakery there has flour for one more day."
+        },
+        "1": {
+          "speaker": "Anton",
+          "text": "That was my mother. She never rings at night, it costs too much."
+        },
+        "2": {
+          "text": "Sixty sacks are lying in Kingisepp, half an hour from the border. The papers are signed, the lorry is loaded, and there is no driver. You learned to drive one like it in the army. Anton already has his coat on."
+        }
+      }
+    },
+    "flour-road": {
+      "place": {
+        "title": "The road to Narva",
+        "subtitle": "5 December 1991, before dawn"
+      },
+      "prompt": "You drive sixty sacks of flour to the border. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.",
+      "calls": {
+        "0": {
+          "speaker": "Anton",
+          "text": "She lights the ovens at six. With flour or without."
+        },
+        "1": {
+          "speaker": "Farmer",
+          "text": "Mind the mare! She was going to market before there was a border."
+        },
+        "2": {
+          "text": "A lorry has slid into the ditch. The driver waves you on, a tractor is coming."
+        },
+        "3": {
+          "speaker": "Lorry driver",
+          "text": "We have stood here since Sunday! My oranges are freezing!"
+        },
+        "4": {
+          "speaker": "Anton",
+          "text": "The lamps of Ivangorod. I used to cross here to buy milk."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Lorry driver",
+          "text": "Flour? Then drive past us, right to the front. Nobody here holds up bread."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "It is twenty to six. Across the river one window is lit, and people are already standing in front of it."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Lorry driver",
+          "text": "Flour? Drive past us. But the ovens over there were lit at six."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "It is long past six. Across the river one window is lit. The queue in front of it has been told to wait."
+        }
+      }
+    },
+    "narva-bridge": {
+      "place": {
+        "title": "The bridge at Ivangorod",
+        "subtitle": "5 December 1991, before dawn"
+      },
+      "prompt": "Sixty sacks before a painted pole",
+      "deeds": {
+        "sack": {
+          "verb": "Take a sack of flour",
+          "give": "Lay it on the sledge",
+          "name": "Anton’s mother",
+          "reply": "Ninety loaves, if I am careful. And nobody can say that a sledge is a lorry. Now ask that young man to look at the river for a minute."
+        }
+      },
+      "murmurs": {
+        "sister": "My sister lives over there. Since the autumn she lives abroad.",
+        "rules": "I have asked three people and been told four rules."
+      },
+      "hotspots": {
+        "nb-drivers": {
+          "label": "Drivers by the fire",
+          "title": "Since Sunday",
+          "description": "One of them has a Soviet paper, one has a Russian paper, and the third was told that he would not need any. None of them has done anything wrong. They are burning the crates that the oranges came in."
+        },
+        "nb-officer": {
+          "label": "Customs officer",
+          "title": "A teacher with a stamp",
+          "description": "He is twenty-four and taught gymnastics until August. The form was typed last week. He may let bread through, he says, if somebody can tell him which country it comes from."
+        },
+        "nb-mother": {
+          "label": "Woman with a sledge",
+          "title": "Anton’s mother",
+          "description": "She has come over the bridge on foot, with the sledge that Anton had as a boy. One sack would fit on it. Her ovens are warm, she says, and she cannot bear a warm oven with nothing in it."
+        },
+        "nb-river": {
+          "label": "The two castles",
+          "title": "Five hundred years",
+          "description": "On the far bank stands Hermann castle, built by Danes and by German knights. Behind you is Ivangorod, which Ivan III founded in 1492. They have looked at each other ever since. Until this autumn people went from one to the other to buy milk."
+        },
+        "nb-pole": {
+          "label": "The pole",
+          "title": "Nobody knows the rule",
+          "description": "It was painted on Tuesday. Behind it the road runs over the river, and the bakery is two hundred steps from the other end."
+        }
+      }
+    },
+    "bridge-choice": {
+      "title": "Sixty sacks at the pole",
+      "prompt": "The officer cannot open the pole for a lorry whose papers come from a country that is ending. How does the flour cross?",
+      "options": {
+        "by-hand": {
+          "label": "Carry it over by hand",
+          "description": "A person with a sack is not a lorry. It takes fifty people and the whole morning, and tomorrow nobody will know the rule either."
+        },
+        "first-paper": {
+          "label": "Write the first paper",
+          "description": "Open the canvas, count every sack and agree on one page what bread needs at a border. The ovens will be late, but the next lorry will not have to ask."
+        },
+        "flour-stays": {
+          "label": "Share it out on this side",
+          "description": "Ivangorod is hungry too, and no border has to be crossed. Across the river the ovens go out."
+        }
+      }
+    },
+    "bridge-hands": {
+      "place": {
+        "title": "The bridge at Ivangorod",
+        "subtitle": "5 December 1991"
+      },
+      "narration": {
+        "0": {
+          "text": "The drivers leave their fires. One takes the first sack, another holds out his arms, and soon there are fifty people in a row from the lorry to the oven door."
+        },
+        "1": {
+          "text": "Three thousand kilos of flour cross the river without a stamp. The officer is standing in the row as well. He has put his cap in his pocket."
+        },
+        "2": {
+          "text": "At nine the first loaves lie in the window. Anton’s mother gives the crusts to those who carried."
+        }
+      }
+    },
+    "bridge-paper": {
+      "place": {
+        "title": "The bridge at Ivangorod",
+        "subtitle": "5 December 1991"
+      },
+      "narration": {
+        "0": {
+          "text": "You count aloud and the young officer writes. Sixty sacks of fifty kilos, for bread. Where the form asks for the country of origin, he thinks for a long time and writes: Kingisepp."
+        },
+        "1": {
+          "text": "At eleven the pole goes up. Every lorry in the queue gets a copy of the same page, and by noon the oranges are moving too."
+        },
+        "2": {
+          "text": "There is no bread in Narva that morning. In the evening there is, and nobody has had to look away."
+        }
+      }
+    },
+    "bridge-stays": {
+      "place": {
+        "title": "The bridge at Ivangorod",
+        "subtitle": "5 December 1991"
+      },
+      "narration": {
+        "0": {
+          "text": "You tie the canvas back, and Ivangorod lines up. Everyone goes home with a bag under one arm. Nobody needs a stamp for it."
+        },
+        "1": {
+          "text": "Across the river the window goes dark. The queue stands there a little longer, because no one has the heart to tell it. Anton walks over the bridge alone to be with his mother."
+        }
+      }
+    },
+    "viskuli-road": {
+      "place": {
+        "title": "Viskuli, Belovezha forest",
+        "subtitle": "7–8 December 1991"
+      },
+      "narration": {
+        "0": {
+          "text": "Two days later the hall sends you west, to a hunting lodge in the forest between Belarus and Poland. The leaders of three republics are meeting there. The talks were to be about oil and gas for the winter."
+        },
+        "1": {
+          "text": "They have brought ministers, lawyers and bodyguards. Nobody has brought a typist."
+        },
+        "2": {
+          "text": "You can drive on snow by now. So on Sunday morning you fetch a secretary from the office of the nature reserve, and her typewriter with her."
+        }
+      }
+    },
+    "viskuli-hall": {
+      "place": {
+        "title": "The lodge at Viskuli",
+        "subtitle": "Sunday, 8 December 1991, morning"
+      },
+      "prompt": "One typewriter for three republics",
+      "deeds": {
+        "typewriter": {
+          "verb": "Pick up the typewriter",
+          "give": "Put it on her desk",
+          "name": "Typist",
+          "reply": "Mind the carriage, one letter sticks. Thank you. They want to write a commonwealth before lunch, and nobody thought of bringing a machine."
+        }
+      },
+      "hotspots": {
+        "vh-typist": {
+          "label": "The typist",
+          "title": "Fetched by car",
+          "description": "An hour ago she was at home. Now ministers read their own handwriting aloud to her. She types what they say, and she does not look up when a state is mentioned that she was born in."
+        },
+        "vh-fax": {
+          "label": "Two fax machines",
+          "title": "No photocopier",
+          "description": "There is no copying machine in the forest. So one fax sends every page to the other, half a metre away, and what comes out is the copy."
+        },
+        "vh-draft": {
+          "label": "The handwritten draft",
+          "title": "Under the wrong door",
+          "description": "The experts wrote until late at night. Then somebody pushed the pages under a door for the typist, and in the morning it turned out to be the wrong door. The text begins with the news that the Soviet Union is ceasing to exist."
+        },
+        "vh-borders": {
+          "label": "The page about borders",
+          "title": "Open, it says",
+          "description": "Each state respects the borders of the others. Inside the commonwealth the borders are to stay open, and people may travel freely. You think of a painted pole, and read the sentence twice."
+        },
+        "vh-forester": {
+          "label": "Forester at the hearth",
+          "title": "Three hundred bison",
+          "description": "He was told to keep the fire going and to ask nothing. The forest runs on into Poland, he says. There has been a fence along the border for years, and it annoys the bison most of all."
+        },
+        "vh-door": {
+          "label": "The last page",
+          "title": "Shortly after two",
+          "description": "The last page comes out of the machine. Somebody is already laying a white cloth over a long table."
+        }
+      }
+    },
+    "viskuli-signed": {
+      "place": {
+        "title": "The lodge at Viskuli",
+        "subtitle": "8 December 1991, shortly after two"
+      },
+      "narration": {
+        "0": {
+          "text": "Boris Yeltsin and Gennady Burbulis sign for Russia, Leonid Kravchuk and Vitold Fokin for Ukraine, Stanislav Shushkevich and Vyacheslav Kebich for Belarus."
+        },
+        "1": {
+          "text": "The paper says that the Soviet Union, as a subject of international law and as a geopolitical reality, is ceasing to exist. It is a few pages long."
+        },
+        "2": {
+          "text": "Then come the telephones. Yeltsin calls George Bush in Washington. Shushkevich calls Mikhail Gorbachev in Moscow."
+        }
+      }
+    },
+    "copy-choice": {
+      "title": "The spare copy",
+      "prompt": "In the evening the typist finds one carbon copy too many. She holds it out to you, because nobody else is looking.",
+      "options": {
+        "copy-filed": {
+          "label": "File it",
+          "description": "It gets a grey folder and a number. Whoever asks in thirty years will be able to read what was agreed."
+        },
+        "copy-told": {
+          "label": "Read it to the drivers",
+          "description": "They have waited in the snow for two days and will be home before the newspapers. They will tell it in their own words."
+        },
+        "copy-burnt": {
+          "label": "Put it in the fire",
+          "description": "Every state has its own original. A page that does not exist cannot be read wrongly."
+        }
+      }
+    },
+    "yard-reading": {
+      "place": {
+        "title": "The yard at Viskuli",
+        "subtitle": "Evening of 8 December 1991"
+      },
+      "narration": {
+        "0": {
+          "text": "The drivers and guards come together between the cars. You read by the light of a headlamp. At the sentence about open borders one of them asks you to read it again."
+        },
+        "1": {
+          "speaker": "Driver from Kyiv",
+          "text": "On Friday I drove here from home. Now tell me, which way is abroad?"
+        },
+        "2": {
+          "text": "Somebody laughs, and then nobody says anything for a while. The bison stand at the edge of the light. They have not been told."
+        }
+      }
+    },
+    "copy-fire": {
+      "place": {
+        "title": "The lodge at Viskuli",
+        "subtitle": "Evening of 8 December 1991"
+      },
+      "narration": {
+        "0": {
+          "text": "Carbon paper burns with a blue edge. For a moment the first line can still be read, white on black."
+        },
+        "1": {
+          "text": "The typist watches and says nothing. Then she puts the cover on her machine."
+        }
+      }
+    },
     "december": {
       "place": {
         "title": "Working hall",
@@ -512,7 +837,9 @@
       "morning-choice": "They let us walk home. Nobody on the trolleybus said a word.",
       "distribution": "Flour in Moscow, coal in Donetsk. On paper both have already been delivered.",
       "settlement": "The stamps show three countries now. My wagon still runs on one railway.",
-      "safety": "They sent me home early tonight. Nobody will say what the next train is carrying."
+      "safety": "They sent me home early tonight. Nobody will say what the next train is carrying.",
+      "bridge-choice": "She has walked over here with my old sledge. I do not know which country I should hug her in.",
+      "copy-choice": "They say something has been signed in a forest. The radio plays music."
     },
     "notes": {
       "stand": "Umbrella · There is room for two more under it.",
@@ -530,7 +857,13 @@
       "association": "Anton · One timetable would keep us moving.",
       "record": "Archive · The December agreements are on file.",
       "coordination": "Phone book · Replies need one address.",
-      "rival": "Anton · Both offices say they are in charge."
+      "rival": "Anton · Both offices say they are in charge.",
+      "by-hand": "Flour dust · Fifty coats are white at the front.",
+      "first-paper": "Form · Country of origin: Kingisepp.",
+      "flour-stays": "Anton · Our window over there is dark.",
+      "copy-filed": "Archive · One grey folder, one number.",
+      "copy-told": "Drivers · They know it by heart already.",
+      "copy-burnt": "Ash · One line can still be read."
     },
     "news": {
       "consent": "The replies come one republic at a time. Anton gives each one its own folder.",
@@ -545,12 +878,48 @@
       "association": "The dispatchers issue a joint timetable. The first trucks leave.",
       "record": "The files go to the archive. Drivers wait for new instructions.",
       "coordination": "One office answers. Anton releases the waiting load.",
-      "rival": "Two offices cancel each other’s permits. The platform empties."
+      "rival": "Two offices cancel each other’s permits. The platform empties.",
+      "by-hand": "Anton has flour on his sleeves. He says the bridge was never so short.",
+      "first-paper": "A page with sixty strokes on it hangs in the freight office. The next lorry is already asking for a copy.",
+      "flour-stays": "Ivangorod has bread. Anton telephones Narva every evening and never talks for long.",
+      "copy-filed": "A folder without a name arrives at the archive. Anton stamps it, because everything needs a stamp.",
+      "copy-told": "A driver tells the news at the depot before the radio does. Anton asks him to say the part about the borders again.",
+      "copy-burnt": "The depot has only rumours. Each driver tells a different one."
     }
   },
   "memories": {
     "0": {
       "text": "The driver of the tank with the flag went home in September. In his bag he found an enamel mug that belonged to nobody in his crew."
+    },
+    "1": {
+      "text": "In Narva they still talk about the morning when fifty people stood in a row across the bridge. By now at least two hundred of them say that they carried the first sack."
+    },
+    "2": {
+      "text": "The page from the bridge was used until the spring. In the box for the country of origin, every copy says Kingisepp."
+    },
+    "3": {
+      "text": "Anton’s mother has kept the sledge. She does not speak about that December."
+    },
+    "4": {
+      "text": "On the wall of a bakery in Narva hangs an empty flour sack. Under it somebody has written: this one came by sledge."
+    },
+    "5": {
+      "text": "The lorry from Kingisepp came before six. The baker of Narva has set her clock ten minutes fast ever since, in case it happens again."
+    },
+    "6": {
+      "text": "That morning the bread in Narva came out of the oven at nine. People ate it hot, in the street, and nobody complained."
+    },
+    "7": {
+      "text": "The spare copy lies in a grey folder with a number on it. Three people have asked for it so far."
+    },
+    "8": {
+      "text": "One of the drivers learned the page by heart that evening. He recites it to his grandchildren, and he always stops at the word “open”."
+    },
+    "9": {
+      "text": "Ten years later a historian asked for the spare copy. She was given an empty folder that smelled of smoke."
+    },
+    "10": {
+      "text": "The typewriter went back to the office of the nature reserve. For years it was used for letters about hay for the bison, with one letter that sticks."
     }
   }
 }

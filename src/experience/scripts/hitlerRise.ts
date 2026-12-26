@@ -289,6 +289,8 @@ export const hitlerRiseScript: ExperienceScript = {
     defaultEnding: 'downfall',
 
     characters: {
+        goldschagg: { id: 'goldschagg', name: 'Edmund Goldschagg', role: 'Editor at the Münchener Post', face: '', outfit: 'suit', robe: '#5c6470', accent: '#8a8478' },
+        toni: { id: 'toni', name: 'Toni Kreitmeier', role: 'Typesetter at the Münchener Post', face: '', outfit: 'suit', robe: '#5c6470', accent: '#8a8478' },
         godin: {
             id: 'godin', name: 'Lieutenant Michael von Godin', role: 'Bavarian State Police, twenty-seven years old',
             face: '', outfit: 'peaked-cap', hat: '#34493e', robe: '#3f5b4d', accent: '#c9b26a', breeches: '#34493e',
@@ -358,6 +360,14 @@ export const hitlerRiseScript: ExperienceScript = {
         { when: 'elser-talked', text: 'A night watchman in Munich once sent a man home to bed. He told his wife about it many years later, and nobody else.' },
         { when: 'elser-left', text: 'The Bürgerbräukeller was pulled down in 1979. In one of its pillars the workmen found a small door, and behind it a hole.' },
         { when: 'elser-stopped', text: 'The Bürgerbräukeller was pulled down in 1979. In one of its pillars the workmen found two clocks. Nobody could explain them.' },
+        { when: 'elser-unseen', text: 'A night watchman of the Bürgerbräukeller was questioned for two days. He had seen mice, he said, and nothing else.' },
+        { when: 'elser-boil', text: 'Somebody remembered a quiet carpenter with a bandaged knee. Nobody remembered his name.' },
+        { when: 'printed-for-munich', text: 'A sheet from November 1923 hangs behind glass in Munich. It says that it will rain, and then it gives forty names.' },
+        { when: 'printed-for-the-line', text: 'Stokers between Munich and Berlin had a saying for bad news: "It is on page three."' },
+        { when: 'saved-a-page', text: 'Toni Kreitmeier set type for another thirty years. He never again put the weather at the top.' },
+        { when: 'printed-the-last', text: 'In 1945 an old woman in the Altheimer Eck gave a newspaper back that she had kept under the linoleum for twelve years. It was dated 9 March 1933.' },
+        { when: 'saved-the-files', text: 'After the war a judge in Munich signed for eleven boxes. "Potatoes", said the label. He read in them for three weeks.' },
+        { when: 'locked-the-last-page', text: 'On 6 October 1945 a new newspaper was printed in Munich, and Edmund Goldschagg was one of its founders. For the first plates they melted down the type of "Mein Kampf".' },
     ],
 
     beats: {
@@ -526,7 +536,7 @@ export const hitlerRiseScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'putsch-wins',
             environment: 'munich-1923',
-            next: 'ending',
+            next: 'wreck-intro',
             shots: [
                 { path: [[0, 14, 40], [0, 9, 4]], lookPath: [[0, 8, -40], [0, 7, -44]], duration: 12, fov: 50 },
             ],
@@ -537,6 +547,236 @@ export const hitlerRiseScript: ExperienceScript = {
         },
 
         // ── ACT II: the trial, 1924. You are Judge Neithardt ───────────────
+        'wreck-intro': {
+            kind: 'cinematic',
+            id: 'wreck-intro',
+            environment: 'post-1933',
+            place: { title: 'The Münchener Post, Munich', subtitle: 'Before dawn, November 1923' },
+            next: 'explore-wreck',
+            shots: [
+                { path: [[20, 13, 24], [12, 11, 17]], lookPath: [[-6, 4, -2], [-10, 4, -6]], duration: 11, fov: 54 },
+                { path: [[-20, 8.6, 18], [-14, 7.6, 13]], lookPath: [[2, 2.6, 0], [6, 2.6, -3]], duration: 10, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'In the same night some of them pay a visit to the Münchener Post. Hitler calls the newspaper "the poison kitchen", because it has written down what he says and who pays for it.', hold: 5.8 },
+                { speaker: 'The Chronicle', text: 'You are Toni, a typesetter. When you come to work at five in the morning, the door is lying in the corridor.', hold: 4.4 },
+            ],
+        },
+
+        'explore-wreck': {
+            kind: 'explore',
+            id: 'explore-wreck',
+            environment: 'post-1933',
+            prompt: 'One page has survived, locked in its frame. Carry it to the little proof press by the window.',
+            camera: { position: [20, 15, 24], target: [-4, 3, -4] },
+            walk: { player: 'toni', start: [15, 0, 13.6], facing: 3.1416, bounds: [-33, 23, -16, 26.5], blocks: [[6.3, 5.4, 3.4], [11.7, 5.4, 3.4], [-13, 0.5, 3.8], [-4.7, 0.9, 4.2], [-14.4, 13.5, 4.2], [-3.6, 12.2, 3.8], [-10, -21, 5], [-2, -21, 5], [6, -21, 5], [-27, -19.8, 5], [17.5, 11.7, 1.8], [17.5, -11.7, 1.8], [-17.5, 11.7, 1.8], [-17.5, -11.7, 1.8], [-32, 6.7, 4], [-20.7, 5.4, 1.8], [17.5, 8.6, 1.8], [-8.5, 18, 1.8], [6.3, -10.8, 1.8], [20.7, -17.5, 5]] },
+            deeds: [
+                {
+                    id: 'forme-saved', at: [12.6, 0, -4], verb: 'Lift the page',
+                    carry: { thing: 'forme', to: [-26.8, 0, 9.6], verb: 'Lay it on the press' },
+                    flag: 'saved-a-page', name: 'The apprentice',
+                    reply: 'It is page three, Herr Kreitmeier. The weather and the names of the arrested. I had put the weather on top.',
+                },
+            ],
+            hotspots: [
+                {
+                    id: 'wreck-type', position: [1, 3.4, 14], label: 'The Floor', icon: '🔤',
+                    title: 'Every Drawer',
+                    description: 'Letters, all over the floor, sorted by hand over thirty years. Somebody has turned out every single drawer. That takes an hour. He must have hated the alphabet.',
+                },
+                {
+                    id: 'wreck-window', position: [-34.5, 11, 1], label: 'The Window', icon: '🪟',
+                    title: 'The Town Councillors',
+                    description: 'A lorry drives past below. In it stand the mayor and some of the town councillors, without hats. They were fetched out of the town hall yesterday, in the middle of a sitting.',
+                },
+                {
+                    id: 'wreck-phone', position: [-24, 6, -16.5], label: 'The Telephone', icon: '☎️',
+                    title: 'The Depot',
+                    description: 'The line to Berlin is dead. The one to the railway still works. "Depot here. We have a train to Hof at half past five. Have you anything that we should take along?"',
+                },
+                {
+                    id: 'wreck-press', position: [-31.6, 7.4, 6.8], label: 'The Proof Press', icon: '🗞️',
+                    title: 'One Sheet at a Time',
+                    description: 'The big press is broken. The little one needs no electricity, only an arm. It prints one sheet at a time, eighty in an hour, if nobody stops you.',
+                    advancesTo: 'wreck-choice',
+                },
+            ],
+        },
+
+        'wreck-choice': {
+            kind: 'choice',
+            id: 'wreck-choice',
+            environment: 'post-1933',
+            title: 'Eighty sheets an hour',
+            prompt: 'By daylight you can have two hundred sheets with the names on them. For whom do you print?',
+            cast: [{ id: 'toni', position: [-24.6, 0, 9.4], facing: -1.7, pose: 'think' }],
+            camera: { position: [-16, 10.6, 20.5], target: [-26.6, 5.4, 4.4] },
+            options: [
+                {
+                    id: 'for-the-walls',
+                    label: 'For the Walls of Munich', icon: '🧱',
+                    description: 'Large enough to read without stopping. Whoever knows who has been taken away can hide the next one.',
+                    effects: { freedom: 6, chaos: 2 },
+                    flags: ['printed-for-munich'],
+                    next: 'page-on-the-walls',
+                },
+                {
+                    id: 'for-the-line',
+                    label: 'For the Railwaymen', icon: '🚂',
+                    description: 'Give them to the stoker of the half past five. By the evening every depot between here and Berlin will know what is coming up the line.',
+                    effects: { diplomacy: 4, freedom: 4 },
+                    flags: ['printed-for-the-line'],
+                    next: 'wreck-boy',
+                },
+            ],
+        },
+
+        'page-on-the-walls': {
+            kind: 'cinematic',
+            id: 'page-on-the-walls',
+            environment: 'munich-1923',
+            next: 'explore-chancellery',
+            shots: [
+                { path: [[-14, 9, 34], [-7, 8, 22]], lookPath: [[3, 7, -6], [3, 7, -14]], duration: 11, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'At eight o’clock people stop in front of the walls, read, and walk on faster. By noon the men who are looking for a certain doctor find three neighbours who have never heard of him.', hold: 6 },
+                { speaker: 'The Chronicle', text: 'One sheet travels to Berlin in the lining of a hat. In the evening it lies on the Chancellor’s desk.', hold: 4.6 },
+            ],
+        },
+
+        'wreck-boy': {
+            kind: 'cinematic',
+            id: 'wreck-boy',
+            environment: 'post-1933',
+            next: 'explore-chancellery',
+            shots: [
+                { path: [[4, 9.4, 22], [0, 8.6, 17]], lookPath: [[-22, 5, 4], [-26, 5, 3]], duration: 11, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The apprentice runs with the parcel under his jacket. At Hof the stoker gives half of it to his colleague from Leipzig, and he gives half of that to the man from Berlin.', hold: 6 },
+                { speaker: 'The Chronicle', text: 'One sheet is left. A guard brings it into the Reich Chancellery himself, with coal dust on it.', hold: 4.6 },
+            ],
+        },
+
+        'explore-chancellery': {
+            kind: 'explore',
+            id: 'explore-chancellery',
+            environment: 'reich-office-1933',
+            place: { title: 'The Reich Chancellery, Berlin', subtitle: '10 November 1923' },
+            prompt: 'You are Gustav Stresemann, Chancellor for three months. Hear the two men out, then sit down and decide.',
+            camera: { position: [0, 10, 20], target: [1, 7, -6] },
+            walk: { player: 'stresemann', start: [0, 0, 9], facing: 3.1416, bounds: [-16, 17, 0.6, 13], blocks: [[-9, 5, 2.4], [9, 4, 2.4]] },
+            murmurs: [
+                { id: 'unionist', kind: 'cap-man', at: [-9, 0, 5], facing: 0.9, clip: 'wait', tint: '#5c6470', line: 'I have left two hundred thousand people standing at their machines, Herr Reichskanzler.' },
+            ],
+            cast: [{ id: 'schleicher', position: [9, 0, 4], facing: -0.9, pose: 'idle' }],
+            hotspots: [
+                {
+                    id: 'chan-page', position: [-5, 5.2, -2.6], label: 'A Sheet of Paper', icon: '🗞️',
+                    title: 'The Weather and the Names',
+                    description: 'It is badly printed and smells of oil. At the top stands that it will rain. Below stand forty names, and behind each of them: taken away. You know eleven of them.',
+                },
+                {
+                    id: 'chan-union', position: [-9, 6.4, 5], label: 'The Man from the Trade Unions', icon: '✊',
+                    title: 'Four Days in 1920',
+                    description: '"Three years ago Kapp marched into Berlin with soldiers. We stopped the trains, the light and the water. He could not even find anybody to type his decrees. After four days he was gone. Say the word, Herr Reichskanzler."',
+                },
+                {
+                    id: 'chan-officer', position: [9, 6.4, 4], label: 'An Officer from General von Seeckt', icon: '🎖️',
+                    title: 'Full Powers',
+                    description: '"In 1920 people say that the General refused to let troops fire on troops. He might see it otherwise today. But he would need full powers for the whole Reich, and he cannot say for how long."',
+                },
+                {
+                    id: 'chan-desk', position: [5, 5.2, -2.6], label: 'Sit Down and Decide', icon: '🖋️',
+                    title: 'They Are Coming by Train',
+                    description: 'The column from Munich has requisitioned eleven trains. A loaf of bread costs two hundred billion marks this morning. The Republic was five years old yesterday.',
+                    advancesTo: 'strike-choice',
+                },
+            ],
+        },
+
+        'strike-choice': {
+            kind: 'choice',
+            id: 'strike-choice',
+            environment: 'reich-office-1933',
+            title: 'The Republic is five years old',
+            prompt: 'They will be in Berlin the day after tomorrow. Who is to stop them?',
+            cast: [{ id: 'stresemann', position: [2, 0, -8], facing: 0.05, pose: 'think' }],
+            camera: { position: [0, 10, 20], target: [1, 7, -6] },
+            options: [
+                {
+                    id: 'general-strike',
+                    label: 'Call the General Strike', icon: '✊',
+                    description: 'No train, no lamp, no telephone from Munich to Berlin. You are a man of business, and it frightens you. It worked once.',
+                    effects: { freedom: 12, chaos: 6 },
+                    flags: ['strike-1923'],
+                    next: 'strike-holds',
+                },
+                {
+                    id: 'seeckt', historical: true,
+                    label: 'Full Powers for the General', icon: '🎖️',
+                    description: 'Only soldiers can stop soldiers. The President is ready to sign. Afterwards you will have to ask the General to give it all back.',
+                    effects: { strength: 10, freedom: -6 },
+                    flags: ['seeckt-1923'],
+                    next: 'seeckt-rules',
+                },
+                {
+                    id: 'negotiate-1923',
+                    label: 'Telephone Munich', icon: '📞',
+                    description: 'No strike and no shooting. Offer them two ministries, and win a week.',
+                    effects: { diplomacy: 2, freedom: -10, chaos: 8 },
+                    flags: ['waited-1923'],
+                    next: 'march-arrives',
+                },
+            ],
+        },
+
+        'strike-holds': {
+            kind: 'cinematic',
+            id: 'strike-holds',
+            environment: 'berlin-fire-1933',
+            place: { title: 'Berlin', subtitle: 'November 1923' },
+            next: 'ending',
+            cast: [{ id: 'stresemann', position: [-4, 0, -14], facing: 0.2, pose: 'idle' }],
+            shots: [
+                { path: [[20, 26, 70], [8, 16, 40]], lookPath: [[0, 20, -60], [0, 16, -56]], duration: 10, fov: 52 },
+                { path: [[4, 9, 10], [2, 8, 4]], lookPath: [[-4, 6, -14], [-4, 6, -14]], duration: 10, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'At midnight the lights go out from the Alps to the Baltic. Eleven trains full of armed men stand in the open country near Hof, without steam, in the rain that page three had promised.', hold: 6.2 },
+                { speaker: 'The Chronicle', text: 'On the third day they begin to walk home. In Berlin somebody lights a candle in the Chancellery, and Stresemann signs a new currency by it.', hold: 5.6 },
+            ],
+        },
+
+        'seeckt-rules': {
+            kind: 'cinematic',
+            id: 'seeckt-rules',
+            environment: 'berlin-1933',
+            next: 'ending',
+            cast: [{ id: 'schleicher', position: [-3, 0, -12], facing: 0.2, pose: 'idle' }],
+            shots: [
+                { path: [[-24, 12, 30], [-14, 10, 16]], lookPath: [[0, 14, -58], [0, 12, -56]], duration: 11, fov: 50 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'It is over in four days. The General’s troops stop the trains at the Saale. There are nineteen seconds of firing, and the leaders are brought to Leipzig in handcuffs.', hold: 5.6 },
+                { speaker: 'The Chronicle', text: 'Then Stresemann asks for the powers back. The General is very polite. He says that the moment is not favourable.', hold: 5 },
+            ],
+        },
+
+        'march-arrives': {
+            kind: 'cinematic',
+            id: 'march-arrives',
+            environment: 'berlin-1933',
+            next: 'ending',
+            shots: [
+                { path: [[14, 20, 56], [22, 26, 72]], lookPath: [[0, 14, -56], [0, 18, -60]], duration: 11, fov: 52 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Munich does not want two ministries. Munich wants all of them. Two days later the trains come in at the Anhalter Bahnhof, and nobody has cut the points.', hold: 5.8 },
+            ],
+        },
+
         'trial-intro': {
             kind: 'cinematic',
             id: 'trial-intro',
@@ -804,7 +1044,7 @@ export const hitlerRiseScript: ExperienceScript = {
             id: 'quiet-years',
             environment: 'berlin-1933',
             place: { title: 'Berlin', subtitle: '1924 to 1932' },
-            next: 'republic-test',
+            next: 'explore-republic',
             cast: [{ id: 'stresemann', position: [-4, 0, -14], facing: 0.2, pose: 'idle' }],
             shots: [
                 { path: [[20, 26, 70], [8, 16, 40]], lookPath: [[0, 20, -60], [0, 16, -56]], duration: 9, fov: 52 },
@@ -817,6 +1057,42 @@ export const hitlerRiseScript: ExperienceScript = {
                 say(C, 'But the Great Depression comes all the same. In 1929 Stresemann dies and Wall Street crashes. By 1932 six million Germans have no work.'),
                 say(C, 'Communists and nationalists fight in the streets. The Republic meets its hardest test without Hitler, but not without enemies.'),
                 say(C, 'You are now President Paul von Hindenburg, eighty-five years old. The Reichstag cannot agree on anything, and the next move is yours.'),
+            ],
+        },
+
+        'explore-republic': {
+            kind: 'explore',
+            id: 'explore-republic',
+            environment: 'reich-office-1933',
+            prompt: '1932. Walk your study, listen to the people who have come, then sit down at your desk.',
+            camera: { position: [0, 10, 20], target: [1, 7, -6] },
+            walk: { player: 'hindenburg', start: [0, 0, 9], facing: 3.1416, bounds: [-16, 17, 0.6, 13], blocks: [[-9, 5, 2.4], [9, 4, 2.4]] },
+            murmurs: [
+                { id: 'bricklayer', kind: 'cap-worker', at: [-9, 0, 5], facing: 0.9, clip: 'wait', tint: '#6a6458', line: 'Good carpet, this. I kept my boots clean.' },
+            ],
+            cast: [{ id: 'schleicher', position: [9, 0, 4], facing: -0.9, pose: 'idle' }],
+            hotspots: [
+                {
+                    id: 'rep-letters', position: [-5, 5.2, -2.6], label: 'The Letters', icon: '✉️',
+                    title: 'Nobody Shouts',
+                    description: 'Three hundred letters a day, and most of them ask for work. Not one of them mentions the man who was put on a train to Austria or locked up in Landsberg. People have forgotten how he shouted.',
+                },
+                {
+                    id: 'rep-builder', position: [-9, 6.4, 5], label: 'A Bricklayer from Wedding', icon: '🧱',
+                    title: 'Two Years without a Wall',
+                    description: '"I have built half of this city, Herr Reichspräsident, and for two years not one wall. I do not want soup. Give me bricks. I do not care who is in the government, as long as somebody is."',
+                },
+                {
+                    id: 'rep-schleicher', position: [9, 6, 4], label: 'General von Schleicher', icon: '🎖️', speaker: 'schleicher',
+                    title: 'Kurt von Schleicher',
+                    description: 'Parliament has fallen apart three times this year. Every time you sign, nobody complains. One day you will simply leave the pen in the inkwell, and the army will do the rest.',
+                },
+                {
+                    id: 'rep-desk', position: [5, 5.2, -2.6], label: 'Sit Down and Decide', icon: '🖋️',
+                    title: 'The Oath',
+                    description: 'Two folders lie on the desk. One is thick and full of bills for roads and houses. The other holds a single sheet.',
+                    advancesTo: 'republic-test',
+                },
             ],
         },
 
@@ -918,7 +1194,7 @@ export const hitlerRiseScript: ExperienceScript = {
                     description: 'It is only until the danger has passed, they tell you. Sign, and let the police do their work.',
                     effects: { chaos: 10, freedom: -20, strength: 6 },
                     flags: ['decree'],
-                    next: 'dictatorship',
+                    next: 'post-intro',
                 },
                 {
                     id: 'refuse',
@@ -948,6 +1224,122 @@ export const hitlerRiseScript: ExperienceScript = {
             ],
         },
 
+        'post-intro': {
+            kind: 'cinematic',
+            id: 'post-intro',
+            environment: 'post-1933',
+            place: { title: 'The Münchener Post, Munich', subtitle: '9 March 1933' },
+            next: 'explore-post',
+            shots: [
+                { path: [[20, 13, 24], [12, 11, 17]], lookPath: [[-6, 6, -12], [-8, 6, -16]], duration: 11, fov: 54 },
+                { path: [[-9, 8.8, 7], [-3, 8.4, 4]], lookPath: [[20, 6, -6], [24, 6, -2]], duration: 10, fov: 48 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Munich, 9 March 1933. For twelve years the Münchener Post has printed what Hitler would have liked to keep quiet. This is the last evening on which it can.', hold: 5.6 },
+                { speaker: 'The Chronicle', text: 'You are Toni, a typesetter. The lamps are on, the machines are running, and nobody looks at the door.', hold: 4.4 },
+            ],
+        },
+
+        'explore-post': {
+            kind: 'explore',
+            id: 'explore-post',
+            environment: 'post-1933',
+            prompt: 'Carry the last page from the stone to the press. Then speak to Goldschagg, the editor.',
+            camera: { position: [20, 15, 24], target: [-4, 3, -4] },
+            walk: { player: 'toni', start: [15, 0, 13.6], facing: 3.1416, bounds: [-33, 23, -15.4, 26.5], blocks: [[6.3, 5.4, 3.4], [11.7, 5.4, 3.4], [-13, 0.5, 3.8], [-13, 11.7, 3.8], [-4, 0.5, 3.8], [-4, 11.7, 3.8], [-10, -21, 5], [-2, -21, 5], [6, -21, 5], [-27, -19.8, 5], [17.5, 11.7, 1.8], [17.5, -11.7, 1.8], [-17.5, 11.7, 1.8], [-17.5, -11.7, 1.8], [-32, 6.7, 4], [-13, -3.4, 1.6], [-3.6, 16.2, 1.6], [-27, 23.6, 5.4], [-22, -12, 1.8]] },
+            deeds: [
+                {
+                    id: 'forme-press', at: [9, 0, 11], verb: 'Lift the page',
+                    carry: { thing: 'forme', to: [8, 0, -13.8], verb: 'Set it on the bed' },
+                    flag: 'locked-the-last-page', name: 'The printer',
+                    reply: 'Forty kilos, and the most expensive ones in Bavaria. Give me ten minutes and she is running.',
+                },
+            ],
+            cast: [{ id: 'goldschagg', position: [-22, 0, -12], facing: 0.7, pose: 'idle' }],
+            hotspots: [
+                {
+                    id: 'post-lino', position: [25, 8, 4], label: 'The Linotype', icon: '⌨️',
+                    title: 'Four Lines Too Long',
+                    description: '"The editorial is four lines too long. He says that not a word can go, today of all days. So the football goes. Forgive me, FC Bayern."',
+                },
+                {
+                    id: 'post-bundles', position: [-26, 6, 22], label: 'The Paper Boy', icon: '📰',
+                    title: 'Both Pockets',
+                    description: '"There are men in front of the arcade, Toni, thirty or so, in brown shirts. They are waiting for somebody. One gave me a mark and asked where the back door is. I said that we have none."',
+                },
+                {
+                    id: 'post-files', position: [-34, 9, -8], label: 'The Files', icon: '🗄️',
+                    title: 'Twelve Years of Him',
+                    description: 'Speeches, bills, letters, photographs, and the names of those who were beaten. Two men can carry it, if nobody asks what is in the boxes.',
+                },
+                {
+                    id: 'post-goldschagg', position: [-22, 8, -12], label: 'Edmund Goldschagg', icon: '✒️', speaker: 'goldschagg',
+                    title: 'Edmund Goldschagg',
+                    description: 'They telephoned. They will be here in twenty minutes, and the police will come later, much later. We can finish printing or we can carry out the files, Toni. There are not enough of us for both.',
+                    advancesTo: 'last-edition',
+                },
+            ],
+        },
+
+        'last-edition': {
+            kind: 'choice',
+            id: 'last-edition',
+            environment: 'post-1933',
+            title: 'Twenty minutes',
+            prompt: 'The boy has bolted the street door. What do you save?',
+            cast: [{ id: 'goldschagg', position: [-14, 0, -13.6], facing: 1, pose: 'think' }, { id: 'toni', position: [-10.6, 0, -7.8], facing: -2.4, pose: 'idle' }],
+            camera: { position: [-4, 9.8, -9.4], target: [-19, 6, -13.2] },
+            options: [
+                {
+                    id: 'print-it',
+                    label: 'The Last Edition', icon: '📰',
+                    description: 'Let the press run until they break down the door, and throw the bundles out of the window. Tomorrow there will be nothing to read in Munich that is true.',
+                    effects: { freedom: 4, chaos: 4 },
+                    flags: ['printed-the-last'],
+                    next: 'post-raid-street',
+                },
+                {
+                    id: 'save-the-files',
+                    label: 'The Files', icon: '🗄️',
+                    description: 'A newspaper lasts a day. These boxes hold twelve years, and one day a judge may ask for them. Take them out through the yard.',
+                    effects: { diplomacy: 4, strength: 2 },
+                    flags: ['saved-the-files'],
+                    next: 'post-raid-files',
+                },
+            ],
+        },
+
+        'post-raid-street': {
+            kind: 'cinematic',
+            id: 'post-raid-street',
+            environment: 'post-1933',
+            next: 'dictatorship',
+            shots: [
+                { path: [[-12, 9, -11], [-7, 8.6, -6]], lookPath: [[14, 6, 22], [15, 6, 24]], duration: 11, fov: 48 },
+                { path: [[13, 12, -15], [8, 9.5, -9]], lookPath: [[-9, 3, 7], [-10, 3, 9]], duration: 10, fov: 52 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'They need four minutes for the door. In these four minutes three hundred more copies fly into the street, still wet.', hold: 5 },
+                { speaker: 'The Chronicle', text: 'Then they throw the type out after them, drawer by drawer. For weeks the children of the Altheimer Eck find letters between the cobblestones.', hold: 5.4 },
+            ],
+        },
+
+        'post-raid-files': {
+            kind: 'cinematic',
+            id: 'post-raid-files',
+            environment: 'post-1933',
+            next: 'dictatorship',
+            cast: [{ id: 'goldschagg', position: [-4, 0, 16], facing: 1.1, pose: 'idle' }],
+            shots: [
+                { path: [[-12, 9, -11], [-7, 8.6, -6]], lookPath: [[14, 6, 22], [15, 6, 24]], duration: 11, fov: 48 },
+                { path: [[13, 12, -15], [8, 9.5, -9]], lookPath: [[-9, 3, 7], [-10, 3, 9]], duration: 10, fov: 52 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'They break everything that can be broken. Then they look for the files and find eleven rectangles in the dust.', hold: 5 },
+                { speaker: 'The Chronicle', text: 'They ask Goldschagg where the boxes are. He says that he has never been good at tidying up. He is out of work for years.', hold: 5.4 },
+            ],
+        },
+
         dictatorship: {
             kind: 'cinematic',
             id: 'dictatorship',
@@ -972,7 +1364,7 @@ export const hitlerRiseScript: ExperienceScript = {
             id: 'elser-intro',
             environment: 'burgerbrau-1939',
             place: { title: 'Bürgerbräukeller, Munich', subtitle: 'Autumn 1939, after midnight' },
-            next: 'explore-keller',
+            next: 'elser-hide',
             cast: [{ id: 'elser', position: [-5.6, 0, -31], facing: 2.7, pose: 'think' }],
             shots: [
                 { path: [[6, 21, 52], [2, 17, 34]], lookPath: [[-2, 8, -30], [0, 8, -36]], duration: 10, fov: 52 },
@@ -986,13 +1378,49 @@ export const hitlerRiseScript: ExperienceScript = {
             ],
         },
 
+        // The first night, unseen in the hall
+        'elser-hide': {
+            kind: 'sneak',
+            id: 'elser-hide',
+            environment: 'burgerbrau-1939',
+            course: 'keller',
+            prompt: 'The doors are locked. The watchman still has his round to make: keep out of the light of his torch.',
+            goals: [
+                { id: 'case', label: 'Your tool case', verb: 'Take the case', done: { speaker: 'Georg Elser', text: 'A drill, a saw, a chisel. Nobody has touched it.' } },
+                { id: 'bolt', label: 'The yard door', verb: 'Draw the bolt', done: { speaker: 'Georg Elser', text: 'Now there is a way out, if I need one.' } },
+                { id: 'door', label: 'The pillar', verb: 'Open the panel', done: { speaker: 'Georg Elser', text: 'My own little door. By day nobody sees the joint.' } },
+            ],
+            stir: { speaker: 'Night watchman', text: 'Hm? Is somebody there?' },
+            lost: { speaker: 'Night watchman', text: 'Mice again. Always the mice.' },
+            halt: { speaker: 'Night watchman', text: '“You there! The hall is locked.” The torch shakes a little in his hand. What are you doing here at this hour?' },
+            answers: [
+                {
+                    id: 'boil', historical: true, to: 'on', flags: ['elser-boil'], label: 'Show him your knee',
+                    description: 'You have a boil on your leg and had to lie down upstairs. The bandage is real.',
+                    reply: { speaker: 'Night watchman', text: 'A boil? Poor devil. Then rest your leg till they open. But keep off the chairs.' },
+                },
+                {
+                    id: 'smoke', to: 'on', flags: ['elser-smoke'], label: 'Say that you smelled smoke',
+                    description: 'Somebody has left a candle burning upstairs. He is more afraid of fire than of you.',
+                    reply: { speaker: 'Night watchman', text: 'Smoke? Holy Mother. You stay here, I will go and look.' },
+                },
+                {
+                    id: 'run', to: 'back', flags: ['elser-ran'], label: 'Slip away between the tables',
+                    description: 'He is old, and his torch shakes. In the dark you know this hall better than he does.',
+                    reply: { speaker: 'The Chronicle', text: 'He shines his torch under twenty tables. Then he shakes his head, and you begin again.' },
+                },
+            ],
+            unseen: 'elser-unseen',
+            around: 'elser-waited',
+            next: 'explore-keller',
+        },
         'explore-keller': {
             kind: 'explore',
             id: 'explore-keller',
             environment: 'burgerbrau-1939',
             prompt: 'Look round the hall, and leave nothing behind. Then go back to the pillar.',
             camera: { position: [0, 16, 52], target: [0, 7, -30] },
-            walk: { player: 'elser', start: [0, 0, 24], facing: Math.PI, bounds: [-46, 40, -36.6, 60], blocks: KELLER },
+            walk: { player: 'elser', start: [-9, 0, -21], facing: 2.6, bounds: [-46, 40, -36.6, 60], blocks: KELLER },
             deeds: [
                 {
                     id: 'torch', at: [6.2, 0, -30.4], verb: 'Hang a blue cloth over the torch', hold: 1.6, flag: 'elser-torch', speaker: 'elser',
@@ -1527,6 +1955,34 @@ export const hitlerRiseScript: ExperienceScript = {
             epilogue: [
                 { text: 'In this world the Republic finds its nerve at the last possible moment. The Nazi leaders go to prison, and their voters drift back to the old parties as the economy recovers.', hold: 4.4 },
                 { text: 'There is no Holocaust and no Second World War in Europe. A free Germany grows up with the memory of how close it came.', hold: 4 },
+            ],
+        },
+        {
+            id: 'republic-strike',
+            title: 'The Trains That Did Not Run',
+            subtitle: 'A general strike saves the Republic · 1923',
+            icon: '🚂',
+            color: '#0F766E',
+            linkedTimelineId: 'art-school-timeline',
+            priority: 12,
+            requiresFlags: ['strike-1923'],
+            epilogue: [
+                { text: 'The strike lasts six days. Afterwards nobody in Germany can say that the Republic has no friends. It has a great many, and they know where the switches are.', hold: 5 },
+                { text: 'There is still hunger, quarrelling and a crash on Wall Street to come. But every party that dreams of marching remembers eleven trains standing in the rain.', hold: 5 },
+            ],
+        },
+        {
+            id: 'generals-1923',
+            title: 'The Polite General',
+            subtitle: 'The army stops the march and keeps the power · 1923',
+            icon: '🎖️',
+            color: '#57534E',
+            linkedTimelineId: 'assassination-success',
+            priority: 12,
+            requiresFlags: ['seeckt-1923'],
+            epilogue: [
+                { text: 'General von Seeckt never declares himself dictator. He only prolongs the state of emergency, every three months, for eleven years.', hold: 4.8 },
+                { text: 'There are no torches and no camps. There is also no election. When he retires, nobody under thirty has ever voted.', hold: 4.8 },
             ],
         },
         {

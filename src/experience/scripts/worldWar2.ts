@@ -332,7 +332,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
             camera: { position: [12, 10, 29], target: [0, 6, -23] },
             hotspots: [
                 {
-                    id: 'map-room',
+                    id: 'map-room', person: true,
                     position: [-11, 6.7, -25],
                     label: 'The Map Room',
                     icon: '🗺',
@@ -366,7 +366,7 @@ function southwick(alameinWon: boolean): Record<string, Beat> {
                     effects: { diplomacy: 2 },
                 },
                 {
-                    id: 'ike',
+                    id: 'ike', person: true,
                     position: [1, 6.2, -12],
                     closeUp: { path: [[6.9, 5.1, 6]], lookPath: [[1, 4.1, -12]], duration: 1 },
                     label: 'Eisenhower',
@@ -571,6 +571,7 @@ export const worldWar2Script: ExperienceScript = {
                 {
                     id: 'big-ben',
                     position: [54, 46, -24],
+                    look: [66, 49, -32],
                     label: 'Big Ben',
                     icon: '🕰',
                     title: 'Time Running Out',
@@ -596,7 +597,7 @@ export const worldWar2Script: ExperienceScript = {
                     effects: { diplomacy: 2 },
                 },
                 {
-                    id: 'churchill',
+                    id: 'churchill', person: 'churchill',
                     position: [4, 6.45, -4],
                     label: 'Churchill',
                     icon: '🎩',
@@ -676,7 +677,7 @@ export const worldWar2Script: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'prisoner', position: [9.4, 3.2, 64], closeUp: focus([4.6, 4, 58], [9.4, 1.6, 64]),
+                    id: 'prisoner', person: true, position: [9.4, 3.2, 64], closeUp: focus([4.6, 4, 58], [9.4, 1.6, 64]),
                     label: 'The Prisoner', icon: '🧣', title: 'Nineteen, from Zwickau',
                     description: '"They told us you would throw flowers," he says. He has a hole in his boot and a letter that he wants posted. He asks if you will shoot him now or in the morning.',
                 },
@@ -687,12 +688,12 @@ export const worldWar2Script: ExperienceScript = {
                     effects: { strength: 2 },
                 },
                 {
-                    id: 'telephone', position: [15.6, 2.6, 60.4], closeUp: focus([10, 4, 55], [15.6, 1.4, 60.4]),
+                    id: 'telephone', person: true, position: [15.6, 2.6, 60.4], closeUp: focus([10, 4, 55], [15.6, 1.4, 60.4]),
                     label: 'The Field Telephone', icon: '☎️', title: 'Prague on the Line',
                     description: 'Headquarters has set the counter-attack for six. The French are in the Saarland. For the first time the men over there are short of everything: petrol, shells, sleep.',
                 },
                 {
-                    id: 'major', position: [0.4, 3.6, 56.4], closeUp: focus([5.4, 4, 62], [0.4, 2, 56]),
+                    id: 'major', person: true, position: [0.4, 3.6, 56.4], closeUp: focus([5.4, 4, 62], [0.4, 2, 56]),
                     label: 'The Major with the Towel', icon: '🏳️', title: 'Forty-Eight Hours',
                     description: '"There are officers in Berlin who will arrest him," he says. "General Halder has the order in his desk. But if you attack at six, every regiment they need will be on its way here. Give us two quiet nights."',
                     advancesTo: 'truce-choice',
@@ -1097,6 +1098,7 @@ export const worldWar2Script: ExperienceScript = {
                 {
                     id: 'codebreakers',
                     position: [11.2, 24, 6],
+                    look: [12.5, 24, 3],
                     label: 'Codebreakers',
                     icon: '🔐',
                     title: '"AF Is Short of Water"',
@@ -1112,7 +1114,7 @@ export const worldWar2Script: ExperienceScript = {
                     description: 'Slow and old-fashioned, the SBD Dauntless can dive almost straight down onto a ship from four kilometres up. If the bombers catch the Japanese carriers with planes and fuel on their decks, a single bomb can be fatal.',
                 },
                 {
-                    id: 'yorktown',
+                    id: 'yorktown', person: true,
                     position: [-11, 13, 14],
                     label: 'Repair Crews',
                     icon: '🔧',
@@ -1122,6 +1124,7 @@ export const worldWar2Script: ExperienceScript = {
                 {
                     id: 'kido-butai',
                     position: [23, 20, 8],
+                    look: [90, 12, -20],
                     closeUp: { path: [[60, 22, 104]], lookPath: [[138, 9, 224]], duration: 1 },
                     label: 'The Japanese Fleet',
                     icon: '🎌',

@@ -1,8 +1,8 @@
 {
   "fieldNotes": {
     "legacy": "Pir Muhammad’s claim was contested. Powerful amirs gave Samarkand to Khalil Sultan. Timurid rule continued under Shah Rukh.",
-    "council": "This council is imagined. Timur’s expedition left for Ming China in late 1404.",
-    "mosque": "Clavijo witnessed work on the portal. The exact figures and repeated demolitions belong to the story.",
+    "council": "Timur’s expedition left for Ming China in late 1404.",
+    "mosque": "The Castilian envoy Clavijo watched the work on this portal in 1404.",
     "registan": "In 1404 this was a market. The three madrasahs standing here today were built later.",
     "notes": "Historical notes",
     "city": "Samarkand · 1404",
@@ -182,7 +182,7 @@
       }
     },
     "explore-city": {
-      "prompt": "Explore Samarkand — drag to look around, click the glowing markers. The war council awaits.",
+      "prompt": "Walk through Samarkand. The war council awaits.",
       "hotspots": {
         "registan": {
           "label": "Registan Square",
@@ -517,6 +517,139 @@
         }
       }
     },
+    "hill-morning": {
+      "place": {
+        "title": "A hill below Kohak",
+        "subtitle": "Samarkand · 22 March 1405"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "The first day of spring. Ulugh Beg is eleven today, and his grandfather has asked him what he wants. He wanted neither a horse nor a falcon."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "He wanted a hill. Now he has one, with forty diggers, one astronomer and a sack of lime."
+        }
+      }
+    },
+    "hill-walk": {
+      "place": {
+        "title": "The boy’s hill",
+        "subtitle": "Samarkand · Navroʻz 1405"
+      },
+      "prompt": "A birthday present forty metres deep",
+      "deeds": {
+        "slab": {
+          "verb": "Pick up the marked slab",
+          "give": "Set it on the line",
+          "name": "Ulugh Beg",
+          "reply": "That is one degree. Sit down beside it! The sun needs two days and a half to walk past you."
+        }
+      },
+      "murmurs": {
+        "digger": "I have dug wells, graves and moats. Never a hole for the sun.",
+        "spoon": "Nobody may leave the pot. Whoever stops stirring gets no wish."
+      },
+      "hotspots": {
+        "hl-boy": {
+          "label": "Ulugh Beg",
+          "title": "As long as an arm",
+          "description": "On the astrolabe in the palace, he says, a degree is as thick as a fingernail. On this hill it will be as long as your arm. You cannot be a little wrong any more. You can only be right or wrong."
+        },
+        "hl-master": {
+          "label": "The astronomer",
+          "title": "The shortest shadow",
+          "description": "He has followed the shadow of the plumb line since dawn. Where it is shortest lies noon, and noon points south. If this line is out by a hair, he says, every star in the book will be out by a field."
+        },
+        "hl-cut": {
+          "label": "The cut",
+          "title": "Half in the rock",
+          "description": "The arc is part of a circle forty metres in radius. Half of it has to go down into the hill, or the house around it would stand higher than any minaret in the city. Nobody wants to explain that to the Emir."
+        },
+        "hl-sumalak": {
+          "label": "The women at the cauldron",
+          "title": "Sumalak",
+          "description": "It has been stirred since last night: sprouted wheat, flour, oil, and nothing sweet. By morning it is sweet all the same. On the bottom lie small stones, so that it does not burn. Whoever finds one in the bowl may make a wish."
+        },
+        "hl-city": {
+          "label": "Samarkand",
+          "title": "Under your thumb",
+          "description": "From up here everything the Emir has built fits under your thumb: the great mosque, the gates, the gardens. The boy has tried it too. Then he held his thumb up to the sun."
+        },
+        "hl-treasurer": {
+          "label": "The treasurer",
+          "title": "Out of breath",
+          "description": "He has climbed the hill on foot with the book under his arm. The city wall needs a tower on the east side, and it needs stone as well. What, he asks, should he write down for this hill?"
+        }
+      }
+    },
+    "hill-choice": {
+      "title": "The Boy’s Hill · Navroʻz 1405",
+      "prompt": "The Emir has told the treasurer to ask his scribe, because scribes know what will be remembered. What is the hill to be?",
+      "options": {
+        "arc": {
+          "label": "Cut the arc into the rock",
+          "description": "Forty men for three years, and in the end a wall that measures the sun. Nobody can eat it."
+        },
+        "school": {
+          "label": "Build the school first",
+          "description": "A trench cannot do sums. First send for people who can, from Bursa, Kashan and Herat, and let them quarrel here."
+        },
+        "wall": {
+          "label": "Give the stone to the wall",
+          "description": "The city needs its tower. The boy will get a falcon after all."
+        }
+      }
+    },
+    "hill-arc": {
+      "place": {
+        "title": "The boy’s hill",
+        "subtitle": "Autumn 1405"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "By autumn a man can disappear in the cut. Two bands of marble run down into the hill, with a line of brass for every degree."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "At noon a spot of sunlight, no bigger than a coin, lies on the stone. The boy marks its edge and writes the date beside it. The Emir watches him and for once asks for nothing."
+        }
+      }
+    },
+    "hill-school": {
+      "place": {
+        "title": "The boy’s hill",
+        "subtitle": "Autumn 1405"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "The cut stays shallow. Beside it, on carpets, sit twenty boys: the sons of tile cutters and of amirs, in the order in which they can reckon."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "In the third week one of them tells the prince that his sum is wrong. Everybody holds his breath. Ulugh Beg counts again, and moves down one place."
+        }
+      }
+    },
+    "hill-wall": {
+      "place": {
+        "title": "The boy’s hill",
+        "subtitle": "April 1405"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "The camels carry the marble down to the east gate, one slab on each side. The mason turns the lines inwards, because he does not know what they are."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The circle of lime lasts until the first rain. The boy winds up the string and keeps it."
+        }
+      }
+    },
     "heir-choice": {
       "title": "The Question of the Heir · 1405",
       "prompt": "Who will govern after Timur?",
@@ -702,6 +835,139 @@
         "write-kings": {
           "label": "Write to the kings first",
           "description": "Paris and Castile should hear it from you, not from those who flee. It costs weeks, and the enemy will use them."
+        }
+      }
+    },
+    "harbour-arrival": {
+      "place": {
+        "title": "Trebizond",
+        "subtitle": "The Black Sea · Spring 1405"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "A letter does not carry horses. While the answer is on its way, the Emir sends his scribe over the mountains to Trebizond, where the road from Tabriz ends and ships are for sale."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "Its emperor pays tribute to Samarkand. In the year of Ankara the Emir asked him for twenty ships. You have been told to count them."
+        }
+      }
+    },
+    "harbour-walk": {
+      "place": {
+        "title": "The ship market",
+        "subtitle": "Trebizond · Spring 1405"
+      },
+      "prompt": "An army that has never been to sea",
+      "deeds": {
+        "oats": {
+          "verb": "Take the basket of oats",
+          "give": "Hold it out on the plank",
+          "name": "Groom",
+          "reply": "There he goes! He has crossed the Oxus and the Tigris, and he would have stayed on this quay for ever. Do not write that he followed the oats. Write that he followed the Emir."
+        }
+      },
+      "murmurs": {
+        "sailor": "They ask me whether the sea has a far side. Paying customers, all of them.",
+        "archer": "I have fought elephants. This moves even when nobody touches it."
+      },
+      "hotspots": {
+        "hb-captain": {
+          "label": "The Genoese captain",
+          "title": "Priced by the leg",
+          "description": "He reckons in legs: two for a man, four for a horse. For elephants he would like to see the animal first. He will sail for the Emir. He would also sail for the Sultan’s sons, he adds politely, and they have asked already."
+        },
+        "hb-wright": {
+          "label": "The shipwright",
+          "title": "A door at the back",
+          "description": "A boat for horses is low and broad, and it has a door in the stern. The animals walk in backwards and walk out forwards, straight into the battle. He can build one in nine days. The oak grows up there on the slope."
+        },
+        "hb-nuts": {
+          "label": "The hazelnut seller",
+          "title": "All sold",
+          "description": "The Emir’s cooks have bought every sack on the quay. Is it true, she asks, that an army which has burned Delhi is afraid of water? You write down neither the question nor the answer."
+        },
+        "hb-silk": {
+          "label": "Bales from Tabriz",
+          "title": "The end of the road",
+          "description": "Silk from Yazd, pepper from Calicut, and at the bottom a roll of blue cloth from Samarkand. Three hundred camels brought it here. From this step on it belongs to people who say “wind” when you ask them how long it takes."
+        },
+        "hb-walls": {
+          "label": "The city on the hill",
+          "title": "An empire of one coast",
+          "description": "Whoever lives up there calls himself Emperor of the Romans of the East. You can ride through his empire in six days. It has outlived Constantinople’s worst century by paying everyone in time."
+        },
+        "hb-book": {
+          "label": "The harbour book",
+          "title": "Twenty ships",
+          "description": "The harbour scribe turns the book round for you. Of the twenty ships eleven are fishing boats, and two have sunk. But hulls are for sale, he says, and he dips the pen for you."
+        }
+      }
+    },
+    "ships-choice": {
+      "title": "The Ship Market · Trebizond",
+      "prompt": "The army has to be over the water before the summer. You hold the purse. What do you buy?",
+      "options": {
+        "hire": {
+          "label": "Hire the Genoese",
+          "description": "The best sailors on this sea, and they can start tomorrow. They carry whoever has paid last."
+        },
+        "build": {
+          "label": "Build boats for the horses",
+          "description": "The shipwrights of this coast and the carpenters of Samarkand, who have never seen the sea. It takes until June, but the boats will be yours."
+        },
+        "bridge": {
+          "label": "Buy hulls for a bridge",
+          "description": "Lay them side by side and put planks across, as a Persian king once did. A bridge needs no sailors. It needs one calm night."
+        }
+      }
+    },
+    "harbour-hired": {
+      "place": {
+        "title": "Trebizond",
+        "subtitle": "Spring 1405"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "Thirty galleys sail west with the Emir’s silver below deck. The captain signs his name under yours and blows on the ink."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "In the evening you see him at the same table again. He is talking to somebody who takes care not to turn round."
+        }
+      }
+    },
+    "harbour-built": {
+      "place": {
+        "title": "Trebizond",
+        "subtitle": "June 1405"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "In June sixty boats lie on the water, each with a door in its stern. On the first one a carpenter from Samarkand has carved an eight-pointed star."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "He is seasick before it leaves the quay. He refuses to get off."
+        }
+      }
+    },
+    "harbour-bridge": {
+      "place": {
+        "title": "Trebizond",
+        "subtitle": "May 1405, a trial at dawn"
+      },
+      "narration": {
+        "0": {
+          "speaker": "The Chronicle",
+          "text": "Seven hulls and a floor of planks, for practice. The first men walk with their eyes shut. Then somebody starts to sing, and they all fall into step."
+        },
+        "1": {
+          "speaker": "The Chronicle",
+          "text": "The shipwright runs along the quay and shouts that they must not walk in step. The bridge has begun to dance."
         }
       }
     },
@@ -929,7 +1195,9 @@
       "crafts-choice": "They count bricks in one column and men in the next. My brother carted both. He says the men were quieter.",
       "prince-choice": "I sharpened the pen you wrote her name with. Whatever you say now, I did not see it.",
       "franks-letter": "My brother has never seen the sea. He asks whether camels can be taught to like it.",
-      "boy-question": "Be careful. Children forget what we tell them and remember how we said it."
+      "boy-question": "Be careful. Children forget what we tell them and remember how we said it.",
+      "hill-choice": "My brother asks what one can buy with a degree. I told him: a place among the stars, but only one at a time.",
+      "ships-choice": "My brother’s camels have reached the sea. He writes that they looked at it and turned round."
     },
     "notes": {
       "east": "Winter ledger · The horses need fodder all the way to Otrar. Every sack for the cavalry takes space on my brother’s pack train.",
@@ -953,7 +1221,13 @@
       "write-kings": "Courier list · The last letter to Paris was ten months on the road.",
       "flatter": "Book of Victories · Chapter four has already been rewritten twice.",
       "measure": "Yusuf · I keep both numbers. The second one is not in the library.",
-      "ask-boy": "Exercise book · Ulugh Beg writes a clean hand and leaves wide margins."
+      "ask-boy": "Exercise book · Ulugh Beg writes a clean hand and leaves wide margins.",
+      "arc": "Building book · Forty men, three years, one arc.",
+      "school": "Letters · To Bursa, Kashan and Herat.",
+      "wall": "City wall · Marble, with lines on one side.",
+      "hire": "Contract · Two copies, and a third nobody mentions.",
+      "build": "Timber list · Oak, pitch, nails, oats.",
+      "bridge": "Rope list · Seven hulls, one calm night."
     },
     "place": "Samarkand",
     "news": {
@@ -975,7 +1249,13 @@
       "write-kings": "Two couriers leave by different gates with the same letter. Yusuf has written it out twice.",
       "flatter": "Yusuf is ruling lines for the next book of victories. He leaves room for the numbers.",
       "measure": "A boy with two guards is counting the camels on the square. He starts again when one lies down.",
-      "ask-boy": "A page in a child’s hand lies among the court papers. Yusuf has filed it under Victories."
+      "ask-boy": "A page in a child’s hand lies among the court papers. Yusuf has filed it under Victories.",
+      "arc": "Marble goes up the hill, slab by slab. Yusuf counts the degrees in the margin.",
+      "school": "The son of a tile cutter from the square now sits on the hill. His father tells every customer.",
+      "wall": "The tower at the east gate is growing. A boy stands below it and looks for his lines.",
+      "hire": "Silver leaves the treasury in small sacks. Nobody can say yet what has come back for it.",
+      "build": "The carpenters of the square have packed their planes. One of them asks what a tide is.",
+      "bridge": "All the rope in the bazaar has been sold. The camel drivers tie their loads with belts."
     }
   },
   "memories": {
@@ -1029,6 +1309,30 @@
     },
     "16": {
       "text": "In Paris a clerk laid the Emir's letter in a chest with the treaties. It is still there: a narrow strip of paper, in Persian, and very polite."
+    },
+    "17": {
+      "text": "The first slab of the arc is out by the width of a hair. Ulugh Beg found the mistake himself, and all his life he subtracted it from every star."
+    },
+    "18": {
+      "text": "Qadi Zada came from Bursa and al-Kashi from Kashan. Al-Kashi wrote home to his father about a city whose ruler could be argued with, as long as one brought numbers."
+    },
+    "19": {
+      "text": "The tower at the east gate fell in a later siege. In the rubble lay marble with fine lines on it, and no mason could say what they were for."
+    },
+    "20": {
+      "text": "On the hill below Kohak lies a slab with the print of a thumb in its mortar. Scribes have softer thumbs than masons."
+    },
+    "21": {
+      "text": "The Genoese captain kept two contracts in one chest. When people asked him which side he had sailed for, he said: the one that landed."
+    },
+    "22": {
+      "text": "On the Black Sea they still built low boats with a door in the stern a hundred years later. The best ones had an eight-pointed star on the bow, and nobody knew why."
+    },
+    "23": {
+      "text": "Since that spring no commander lets his men walk in step over a bridge. In Trebizond they say that the sea taught them that."
+    },
+    "24": {
+      "text": "The first horse on the water was a grey one. In the army register it says that he followed the Emir. In the margin, in small letters, it says: oats."
     }
   }
 }

@@ -23,4 +23,7 @@ export const MOMENTS: Moment[] = [
     { id: 'covid-pandemic', year: 2020 },
     { id: 'ai-revolution', year: 2032 },
     { id: 'future-earth', year: 2100 },
-].map(({ id, year }) => ({ id, year, translationKey: id.replace(/-/g, '_'), image: `/images/chapters/${id}/main.webp` }));
+].map(({ id, year }) => ({ id, year, translationKey: id.replace(/-/g, '_'), image: `/film/${id}-card.webp` }));
+
+/** Footage of the episode, and the still that stands in for it until it runs. Both are filmed in the game. */
+export const filmOf = (id: string) => ({ film: `/film/${id}.webm`, picture: `/film/${id}.webp` });

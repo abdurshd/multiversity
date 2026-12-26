@@ -5,8 +5,10 @@ import { BoxGeometry, SphereGeometry, TorusGeometry } from 'three';
 import { join, piece, pipe } from '../../battle/machines';
 import { Wood, type Planted } from '../../look/Wood';
 import { Crowd, type Member } from '../../people/Crowd';
+import { Notable } from '../../people/Figures';
 import type { Vec3 } from '../../types';
 import { Model } from '../Model';
+import { snowbank } from '../snow';
 import { SmokeColumn, useStage } from '../modern/kit';
 import { Fire } from '../parts';
 import { Candles } from './candles';
@@ -104,9 +106,18 @@ function buildYard() {
     out.push(piece(new BoxGeometry(3.1, .2, 1), SNOW, [-7.95, 1.36, 1.2]));
     for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { log(out, 1.4, .09, [-3.4, .1 + i * .17, 5.8 + s * .6], 'x', i); log(out, 1.4, .09, [-3.4 + s * .6, .18 + i * .17, 5.8], 'z', i + 1); }
     out.push(piece(pipe(.11, 3.2, .1, 8), LOGS[0], [-5, 1.6, 5.8]), piece(pipe(.07, 5.2, .05, 8), LOGS[1], [-4.2, 3.3, 5.8], [0, 0, -1.25]), piece(pipe(.012, 2.2, .012, 5), '#8d7a5c', [-1.8, 3, 5.8]), piece(pipe(.16, .3, .19, 12), '#6a4e38', [-1.8, 1.8, 5.8]));
+    return join(out);
+}
+/** Benches and a board for the lesson, with the first letters of the alphabet on it. */
+function buildSchool() {
+    const out: Bits = [];
     for (const z of [1.1, 2.3]) out.push(piece(new BoxGeometry(2.6, .08, .32), '#8a6746', [4, .46, z]), piece(new BoxGeometry(.1, .44, .28), LOGS[0], [3, .22, z]), piece(new BoxGeometry(.1, .44, .28), LOGS[0], [5, .22, z]));
     out.push(piece(new BoxGeometry(1.3, .9, .06), '#23302c', [4.2, 1.4, -.5], [0, -.5, 0]), piece(new BoxGeometry(1.42, 1.02, .04), '#6a4e38', [4.21, 1.4, -.53], [0, -.5, 0]), ...[-.5, .5].map(k => piece(new BoxGeometry(.07, 1.9, .07), '#6a4e38', [4.2 + k * .9, .95, -.56 + k * .5])));
-    for (let i = 0; i < 6; i++) out.push(piece(new BoxGeometry(.1, .02 + i % 2 * .07, .01), '#e7e2d4', [3.82 + i * .14, 1.55, -.47 + i * .075], [0, -.5, i * .4]));
+    // А Б В, in chalk
+    const chalk = (x: number, y: number, w: number, h: number, roll = 0) => out.push(piece(new BoxGeometry(w, h, .012), '#efeadc', [4.2 + x * .878, 1.42 + y, -.5 + .035 + x * .479], [0, -.5, roll]));
+    chalk(-.42, 0, .03, .34, -.28); chalk(-.32, 0, .03, .34, .28); chalk(-.37, -.04, .11, .03);
+    chalk(-.06, 0, .03, .34); chalk(.02, .16, .17, .03); chalk(.02, -.01, .15, .03); chalk(.02, -.16, .15, .03); chalk(.09, -.085, .03, .17);
+    chalk(.3, 0, .03, .34); chalk(.37, .16, .13, .03); chalk(.37, .01, .13, .03); chalk(.37, -.16, .13, .03); chalk(.43, .085, .03, .15); chalk(.44, -.075, .03, .17);
     return join(out);
 }
 /** Trodden paths and sledge ruts in the snow, and banks beside them. */
@@ -114,7 +125,7 @@ function buildPaths() {
     const out: Bits = [], random = seeded(77);
     for (const s of [-.46, .46]) for (let i = 0; i < 40; i++) out.push(piece(new BoxGeometry(1.1, .015, .1), '#b7c8d8', [-24 + i * 1.2, .035, 4.1 + s + Math.sin(i * .3) * .5], [0, -Math.cos(i * .3) * .13, 0]));
     for (let i = 0; i < 260; i++) { const t = random(), way = i % 2 ? [t * 1.6 + (random() - .5) * 1.4, 6 - t * 12] : [-7 + t * 14, 2.4 + (random() - .5) * 2.6]; out.push(piece(new SphereGeometry(.1, 6, 4), i % 3 ? '#b4c5d5' : '#c5d3df', [way[0], .03, way[1]], [0, random() * 3, 0], [.8, .18, 1.5])); }
-    for (let i = 0; i < 46; i++) { const s = random(); out.push(piece(new SphereGeometry(1, 12, 7), i % 3 ? SNOW : '#dbe6ef', [-26 + i * 1.18, -.12, (i % 2 ? 6.9 : 1.2) + (random() - .5) * 3 + (i % 2 ? 1 + s * 4 : 0) - (i % 2 ? 0 : 1.2)], [0, s * 3, 0], [1.1 + s, .24 + s * .22, .7 + s * .4])); }
+    for (const [x, z, long, wide, high, turn, seed] of [[-15, 8.6, 24, 3.6, .75, .05, 2], [12, 9.4, 30, 4.2, .8, -.06, 5], [-15.6, .4, 21, 2.2, .5, .03, 8], [9.5, -.9, 19, 2.4, .5, -.04, 12]]) out.push(piece(snowbank(long, wide, high, seed), SNOW, [x, .02, z], [0, turn, 0]));
     return join(out);
 }
 
@@ -129,22 +140,21 @@ export function Siberia1828() {
     const { id, line, ending } = useStage();
     const lesson = id === 'lesson' || ending === 'school', leaving = id === 'post';
     const people = useMemo((): Member[] => [
-        // Ekaterina Trubetskaya, and the other wives at the open gate
-        { kind: 'victorian-woman', position: [2.9, .16, 7], facing: id === 'road' && line === 1 ? -.6 : -2.9, clip: id === 'road' && line === 1 ? 'talk' : 'listen', tint: '#5a3f56', phase: 1 },
-        { kind: 'victorian-woman-2', position: [1.1, .16, 5.2], facing: 3.0, clip: 'look', tint: '#3f5a66', phase: 3 }, { kind: 'victorian-woman-3', position: [-.9, .16, 4.8], facing: 2.9, clip: 'talk', tint: '#6d4a3c', phase: 5 },
+        // the other wives, beside Ekaterina Trubetskaya at the open gate
+        { kind: 'winter-woman', position: [1.1, .16, 5.2], facing: 3.0, clip: 'look', tint: '#3f5a66', phase: 3 }, { kind: 'winter-woman', position: [-.9, .16, 4.8], facing: 2.9, clip: 'talk', tint: '#6d4a3c', phase: 5 },
         { kind: 'headscarf-woman', position: [-3.4, .16, 6.8], facing: 2.4, clip: 'wait', tint: '#7a4038', phase: 2 },
         // the husbands, in grey, on the prison side
-        ...Array.from({ length: 11 }, (_, i): Member => ({ kind: ['victorian-gent', 'worker', 'coat-man', 'cap-worker'][i % 4], position: [-2.6 + (i % 6) * 1.5 + (i > 5 ? .7 : 0), .16, -7.8 - Math.floor(i / 6) * 2.4], facing: (i % 3 - 1) * .3, clip: (['look', 'wait', 'listen', 'talk', 'breathe', 'nod'] as const)[i % 6], phase: i * 1.7, tint: i % 2 ? '#6f7073' : '#5f6264' })),
+        ...Array.from({ length: 11 }, (_, i): Member => ({ kind: ['muzhik-2', 'winter-man', 'muzhik', 'winter-man-2'][i % 4], position: [-2.6 + (i % 6) * 1.5 + (i > 5 ? .7 : 0), .16, -7.8 - Math.floor(i / 6) * 2.4], facing: (i % 3 - 1) * .3, clip: (['look', 'wait', 'listen', 'talk', 'breathe', 'nod'] as const)[i % 6], phase: i * 1.7, tint: i % 2 ? '#6f7073' : '#5f6264' })),
         ...([[-4.9, -4.6, .3], [6.3, -4.4, -.2]] as const).map(([x, z, f], i): Member => ({ kind: 'guard-1825', position: [x, .16, z], facing: f, clip: 'breathe', tint: '#59626a', phase: i * 4 })),
         // villagers
-        { kind: 'worker', position: [-15.4, .16, 9.6], facing: 1.2, clip: 'stroll', tint: wool[1], phase: 2 }, { kind: 'headscarf-woman', position: [-7.4, .16, 12.4], facing: 2.2, clip: 'look', tint: wool[3], phase: 4 },
-        ...(leaving ? [{ kind: 'coat-man', position: [-13.6, .16 + .5 * M, 7.3], facing: -Math.PI / 2, clip: 'sit', tint: '#6b5846' } as Member] : [{ kind: 'coat-man', position: [-6.6, .16, 9.1], facing: -2.4, clip: 'wait', tint: '#6b5846', phase: 1 } as Member]),
+        { kind: 'muzhik', position: [-15.4, .16, 9.6], facing: 1.2, clip: 'stroll', tint: wool[1], phase: 2 }, { kind: 'headscarf-woman', position: [-7.4, .16, 12.4], facing: 2.2, clip: 'look', tint: wool[3], phase: 4 },
+        ...(leaving ? [{ kind: 'yamshchik', position: [-13.6, .16 + .5 * M, 7.3], facing: -Math.PI / 2, clip: 'sit', tint: '#6b5846' } as Member] : [{ kind: 'yamshchik', position: [-6.6, .16, 9.1], facing: -2.4, clip: 'wait', tint: '#6b5846', phase: 1 } as Member]),
         // the lesson: a teacher at the board and children on the benches
         ...(lesson || id === 'letters-choice' ? [
-            { kind: 'victorian-gent', position: [5.5, .16, -.3], facing: .35, clip: lesson ? 'present' : 'wait', tint: '#4e5964', phase: 2 } as Member, { kind: 'victorian-woman-2', position: [3.2, .16, 1.7], facing: 1.4, clip: 'nod', tint: '#5a3f56', phase: 6 } as Member,
-            ...Array.from({ length: 8 }, (_, i): Member => ({ kind: i % 2 ? 'girl' : 'boy', position: [5.6 + (i % 4) * 1.04, .16, (i > 3 ? 3.95 : 1.9)], facing: 3.2, clip: 'sit', phase: i * 1.3, tint: wool[i % 5], size: .96 + i % 3 * .05 })),
+            { kind: 'winter-man', position: [5.5, .16, -.3], facing: .35, clip: lesson ? 'present' : 'wait', tint: '#4e5964', phase: 2 } as Member, { kind: 'winter-woman', position: [3.2, .16, 1.7], facing: 1.4, clip: 'nod', tint: '#5a3f56', phase: 6 } as Member,
+            ...Array.from({ length: 8 }, (_, i): Member => ({ kind: i % 2 ? 'muzhik-girl' : 'muzhik-boy', position: [5.6 + (i % 4) * 1.04, .16, (i > 3 ? 3.95 : 1.9)], facing: 3.2, clip: 'sit', phase: i * 1.3, tint: wool[i % 5], size: .96 + i % 3 * .05 })),
         ] : []),
-    ], [id, line, lesson, leaving]);
+    ], [id, lesson, leaving]);
     const horses = useMemo((): Member[] => [0, 1].map((k): Member => ({ kind: k ? 'horse-dark' : 'horse', position: [leaving ? -18.8 : -13, .16, 7.05 + (k ? 1.15 : -.9)], facing: -Math.PI / 2, clip: leaving ? 'walk' : 'idle', phase: k * 2 })), [leaving]);
     const trees = useMemo((): Planted[] => {
         const random = seeded(1861);
@@ -158,6 +168,8 @@ export function Siberia1828() {
         {HOUSES.map((h, i) => h.smoke[1] > 0 && <SmokeColumn key={i} at={[h.smoke[0] * M, h.smoke[1] * M, h.smoke[2] * M]} height={16} color="#b9c0c8" spread={.42} count={9} />)}
         <Model build={buildStockade} position={[0, .16, 0]} scale={M} roughness={.92} metalness={0} grain="none" />
         <Model build={buildYard} position={[0, .16, 0]} scale={M} roughness={.9} metalness={0} grain="none" />
+        {(lesson || id === 'letters-choice') && <Model build={buildSchool} position={[0, .16, 0]} scale={M} roughness={.9} metalness={0} grain="none" />}
+        <Notable model="trubetskaya" at={[2.9, .16, 7]} facing={id === 'road' && line === 1 ? -.7 : -2.9} metre={M} clip={id === 'road' && line === 1 ? 'talk' : 'listen'} />
         <Model build={buildPaths} position={[0, .14, 0]} scale={M} roughness={.96} metalness={0} grain="none" />
         <Model build={buildSledge} position={[leaving ? -14.2 : -8.4, .16, 7.2]} rotation={[0, -Math.PI / 2, 0]} scale={M} roughness={.8} metalness={0} grain="none" />
         <Wood trees={trees} />

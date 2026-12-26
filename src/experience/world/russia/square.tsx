@@ -5,6 +5,9 @@ import { geometryBuilder, palette as p, seeded, type Builder } from './geometry'
 import { ContactPatches } from './grounding';
 import { Scenery } from './materials';
 import { Building } from '../Building';
+import { Houses } from '../Houses';
+import type { House } from '../houseKit';
+import { snowbank } from '../snow';
 import { canvasTexture } from '../textures';
 import { buildAdmiralty, buildSenate, buildSite } from './civic';
 import { battalions, GENERAL, HOLLOW, hollowSquare, METRE, SITE } from './drill';
@@ -12,36 +15,21 @@ import { Horseman } from './horseman';
 import { streetProps } from './props';
 import { Surface } from './surfaces';
 
-function riverCity(b: Builder, dusk: boolean) {
-    const { box, profile, column, oval } = b;
-    const random = seeded(618);
-    const facades = ['#9b8e87','#b0a496','#ac8b75','#a79c82','#858f91','#b49b8d'];
-    let edge = -162;
-    for (let n = 0; n < 27; n++) {
-        const width = 8 + random() * 8, height = 6.5 + random() * 8, depth = 6.8 + random() * 5;
-        const x = edge + width / 2;
-        edge += width + .36 + random() * 1.2;
-        const z = -77 - random() * 4;
-        box(facades[n % facades.length],[width,height,depth],[x,height/2,z-depth/2]);
-        box('#bbb5a7',[width+.4,.33,depth+.52],[x,height-.03,z-depth/2]);
-        if (n % 4 === 0) {
-            profile('#5a6572',[[-width*.5,0],[0,2.47],[width*.5,0]],depth+.3,[x,height,z-depth]);
-            profile('#bec9d3',[[-width*.51,.02],[0,2.63],[width*.51,.02],[width*.47,.02],[0,2.54],[-width*.47,.02]],depth+.41,[x,height,z-depth-.05]);
-        } else {
-            const ridge = 1.34 + random()*1.42;
-            profile('#69747e',[[-width*.52,0],[-width*.39,ridge],[width*.36,ridge],[width*.52,0]],depth+.45,[x,height,z-depth]);
-            box('#d2dce1',[width*.71,.12,depth*.94],[x,height+ridge+.045,z-depth*.52]);
-        }
-        box('#687075',[.59,1.59,.79],[x+width*.22,height+2.11,z-2.8]);
-        const windows = Math.floor(width / 2.15);
-        for (let floor = 0; floor < Math.floor((height - .6) / 2.65); floor++) for (let i = 0; i < windows; i++) {
-            const wx = x + (i - (windows - 1)/2)*width/(windows + .63);
-            const y = 1.72 + floor * 2.65;
-            const light = dusk && random() > .67;
-            box('#bfb4a4',[.93,1.24,.15],[wx,y,z+.05]);
-            box(light ? '#bb8255' : '#516577',[.67,1.02,.12],[wx,y,z+.15],undefined,light?'lit':undefined);
-        }
+/** Merchants' and officers' houses on the far bank: plaster in the pale colours of the city, white dressings, snow on the roofs. */
+const FAR_BANK: House[] = (() => {
+    const random = seeded(618), walls = ['#c9a767', '#a9b59c', '#cda18c', '#9daab2', '#d6c9a6', '#c8b08a', '#b9a6a0'], row: House[] = [];
+    for (let edge = -176, n = 0; edge < 170; n++) {
+        const wide = 11.5 + Math.floor(random() * 4) * 2.7, span = wide * METRE, x = edge + span / 2;
+        // low in front of the tower, so that it stands free
+        const floors = Math.abs(x - 3) < 22 ? 1 : random() < .42 ? 2 : 1;
+        row.push({ at: [x, .1, -82.5 - random() * 2.4], wide, deep: 8.4, floors, wall: walls[(n * 3 + Math.floor(random() * 2)) % walls.length], trim: '#e9e6dc', plinth: '#7f8788', roof: '#dbe5ed', pitched: true, seed: n + 3 });
+        edge += span + (random() < .3 ? 2.6 + random() * 2.4 : .2);
     }
+    return row;
+})();
+
+function riverCity(b: Builder) {
+    const { box, column, oval } = b;
     // The central spire is set close enough to read behind the two formations.
     const x = 3, z = -89;
     box('#b6a184',[29,10.3,14],[x,5.15,z]);
@@ -104,10 +92,8 @@ function winterGround(b: Builder) {
         }
     }
     // banks of swept snow along the quay, the walls and the edges of the square
-    for (let i=0;i<120;i++) {
-        const quay = i % 2 === 0, x = quay ? (i-60)*1.9 : (i % 4 === 1 ? -31 : 31) + (random()-.5)*6, z = quay ? -37.4 + random()*1.6 : -18 + random()*56;
-        b.add(new THREE.SphereGeometry(1, 12, 6).scale(1.5+random()*1.9, .34+random()*.52, .9+random()*1.1), i % 3 ? '#e6eef5' : '#d9e4ed', [x,.1,z], [0,random()*3,0]);
-    }
+    b.add(snowbank(236, 4.6, 1.15, 3), '#e6eef5', [0,.2,-37.6]);
+    for (const [x, seed] of [[-31.5, 11], [31.5, 17]]) b.add(snowbank(56, 7.4, 1.05, seed), '#e2ebf3', [x,.2,10], [0,Math.PI/2,0]);
     for (const [sx,sz,stepX,stepZ,total] of [[-18,23,.51,-.51,30],[1,20,-.23,-.73,32],[-8,5,-.73,-.24,22],[8,5,.69,-.32,24],[14.5,12.8,-.63,-.31,15]]) {
         for(let i=0;i<total;i++){
             const left=i%2 ? -.21 : .21;
@@ -125,9 +111,9 @@ function buildArchitecture(dusk: boolean) {
 }
 
 
-function buildRiverCity(dusk: boolean) {
+function buildRiverCity() {
     const b = geometryBuilder();
-    riverCity(b, dusk);
+    riverCity(b);
     return b.build();
 }
 
@@ -232,16 +218,16 @@ function buildBrokenIce() {
 
 export function SquareSet({ dusk, deserted, broken = false }: { dusk: boolean; deserted: boolean; broken?: boolean }) {
     const architecture = useMemo(() => () => buildArchitecture(dusk), [dusk]);
-    const skyline = useMemo(() => () => buildRiverCity(dusk), [dusk]);
     const tracks = useMemo(trodden, []);
     return <>
         <Surface kind="snow" width={170} depth={113} position={[0,.205,16]} repeat={[12,12]} />
         <mesh rotation-x={-Math.PI / 2} position={[TROD.x, .222, TROD.z]} receiveShadow><planeGeometry args={[TROD.w, TROD.d]} /><meshStandardMaterial map={tracks} transparent roughness={.95} depthWrite={false} polygonOffset polygonOffsetFactor={-1} /></mesh>
         <Surface kind="ice" width={320} depth={35} position={[0,.197,-59]} repeat={[22,4]} />
         <Scenery build={architecture} castShadow />
-        <Scenery build={skyline} />
+        <Scenery build={buildRiverCity} />
+        <Houses list={FAR_BANK} metre={METRE} lit={dusk ? .42 : .07} day={dusk ? 0 : .6} />
         <Scenery build={buildGround} />
-        {(broken || deserted) && <Scenery build={buildBrokenIce} />}
+        {broken && <Scenery build={buildBrokenIce} />}
         <group position={[-57, .2, -21]} rotation-y={.42} scale={METRE}><Building build={buildSenate} lit={dusk ? .3 : .06} clean /></group>
         <group position={[60, .2, -22]} rotation-y={-.34} scale={METRE}><Building build={buildAdmiralty} lit={dusk ? .3 : .06} clean /></group>
         <group position={SITE.at} rotation-y={SITE.turn} scale={METRE}><Building build={buildSite} lit={0} /></group>

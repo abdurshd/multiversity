@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import * as THREE from 'three';
 import type { Clearance } from './clearance';
+import type { Pastime } from './pastimes';
 
 /** Per-frame walking state, read by the camera and written by the player figure. Not React state. */
 export const walker = {
@@ -11,6 +12,8 @@ export const walker = {
     goalHotspot: null as string | null,
     /** Deed to do on arrival, as `deed:step`. */
     goalAct: null as string | null,
+    /** Bench, fire or cart to use on arrival. */
+    goalRest: null as Pastime | null,
     active: false,
     /** Scene units in a metre for the player's figure. */
     metre: 1,
@@ -28,7 +31,7 @@ export const walker = {
 };
 
 /** `top` is how high it reaches in the scene, for whatever can stand between the lens and the player. */
-export interface Mover { x: number; z: number; r: number; top?: number }
+export interface Mover { x: number; z: number; r: number; top?: number; /** Id of the handcart, which the player may push himself. */ cart?: string }
 
 interface WalkHud {
     /** Wayfinding commands need a mounted walker to receive the destination. */
@@ -55,4 +58,5 @@ export function walkTo(x: number, z: number, hotspotId?: string, hurry = false, 
     walker.goal = new THREE.Vector3(x, 0, z);
     walker.goalHotspot = hotspotId ?? null;
     walker.goalAct = act ?? null;
+    walker.goalRest = null;
 }

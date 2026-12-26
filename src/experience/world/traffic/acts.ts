@@ -1,4 +1,5 @@
 /* What people of a street are busy with: short rounds of ten to forty seconds, each with its own beginning. */
+import { gustAt, windWay } from '../../look/gust';
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three';
 import { sound } from '../../audio/sound';
 import type { ClipName } from '../../people/clips';
@@ -16,7 +17,7 @@ import type { Setting, Troupe } from './troupe';
 
 /** A place on somebody's round: how long he stays, what he does there and which way he looks. */
 export type Stop = readonly [x: number, z: number, wait?: number, clip?: ClipName, face?: number];
-interface Who { kind: string; tint?: string; size?: number }
+export interface Who { kind: string; tint?: string; size?: number }
 
 export type Act =
     | { act: 'sweep'; at: FieldPoint; facing: number } & Who
@@ -24,7 +25,7 @@ export type Act =
     | { act: 'bearer'; path: Stop[]; load: 'basket' | 'sack' | 'bundle' | 'jar' | 'box' } & Who
     | { act: 'round'; path: Stop[]; pace?: number; phase?: number } & Who
     | { act: 'queue'; from: FieldPoint; to: FieldPoint; back: FieldPoint[]; kinds: readonly string[]; count: number; tints?: readonly string[] }
-    | { act: 'play'; path: FieldPoint[]; toy: 'hoop' | 'ball'; kinds: readonly string[] }
+    | { act: 'play'; path: FieldPoint[]; toy: 'hoop' | 'ball'; kinds: readonly string[]; tints?: readonly string[] }
     | { act: 'load'; pile: FieldPoint; cart: FieldPoint; kinds: readonly [string, string]; load: 'sack' | 'box'; tint?: string }
     | { act: 'stand'; at: FieldPoint; facing: number; goods: Parameters<typeof buildStand>[0]; stripe?: string; buyers: readonly string[]; street: readonly [FieldPoint, FieldPoint] } & Who
     | { act: 'post'; at: FieldPoint; facing: number; clips: readonly ClipName[]; every?: number } & Who
@@ -37,16 +38,16 @@ export type Act =
 
 const m = new Matrix4(), n = new Matrix4(), at = new Vector3(), size = new Vector3(), turn = new Quaternion(), euler = new Euler(0, 0, 0, 'YXZ'), up = new Vector3(0, 1, 0), way = new Vector3();
 const spot = { x: 0, z: 0 }, next = { x: 0, z: 0 };
-const pose = (x: number, y: number, z: number, yaw: number, scale: number, pitch = 0, roll = 0) => m.compose(at.set(x, y, z), turn.setFromEuler(euler.set(pitch, yaw, roll)), size.setScalar(scale));
-const swing = (l: Live, to: number, dt: number, quick = 7) => { const off = to - l.facing; l.facing += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt * quick)); };
-const apart = (x: number, z: number) => walker.active ? Math.hypot(walker.position.x - x, walker.position.z - z) : 1e6;
-const seed = (x: number, z: number) => { const s = Math.sin(x * 12.9 + z * 78.2) * 43758.5; return s - Math.floor(s); };
+export const pose = (x: number, y: number, z: number, yaw: number, scale: number, pitch = 0, roll = 0) => m.compose(at.set(x, y, z), turn.setFromEuler(euler.set(pitch, yaw, roll)), size.setScalar(scale));
+export const swing = (l: Live, to: number, dt: number, quick = 7) => { const off = to - l.facing; l.facing += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt * quick)); };
+export const apart = (x: number, z: number) => walker.active ? Math.hypot(walker.position.x - x, walker.position.z - z) : 1e6;
+export const seed = (x: number, z: number) => { const s = Math.sin(x * 12.9 + z * 78.2) * 43758.5; return s - Math.floor(s); };
 
 const LOADS = { basket: buildHeadBasket, sack: buildHeadSack, bundle: buildHeadBundle, jar: buildHeadJar, box: buildHeadBox };
 const PAIRS = { ladder: buildLadder, chest: buildChest, case: buildLitterBox };
 
 /** The round of one person: where he is after `t` seconds. Returns the stop he is at, or -1 while he walks. */
-function round(path: readonly Stop[], pace: number, metre: number) {
+export function round(path: readonly Stop[], pace: number, metre: number) {
     const legs = path.map(([x, z, wait = 0], i) => { const [u, v] = path[(i + 1) % path.length]; return { wait, long: Math.hypot(u - x, v - z), time: Math.hypot(u - x, v - z) / (pace * metre) }; });
     const lap = legs.reduce((s, l) => s + l.wait + l.time, 0);
     return (l: Live, time: number, dt: number) => {
@@ -156,7 +157,7 @@ function play(act: Act, set: Setting): Troupe {
         case 'play': {
             const line = layWay({ path: act.path, loop: true, craft: [] }, metre), toy = stock.add(act.toy === 'hoop' ? buildHoop : buildBall), radius = act.toy === 'hoop' ? .43 : .13, start = seed(...act.path[0]) * line.long;
             return {
-                members: act.kinds.map((kind, i) => person({ kind }, act.path[i % act.path.length], 0, 'run')), clips: ['run', 'cheer', 'walk'],
+                members: act.kinds.map((kind, i) => person({ kind, tint: act.tints?.[i] }, act.path[i % act.path.length], 0, 'run')), clips: ['run', 'cheer', 'walk'],
                 run: (live, first, now, dt) => {
                     // a run of twenty seconds, then they stop, laugh and get their breath back
                     const t = (now + start) % 27, laps = Math.floor((now + start) / 27), ran = Math.min(t, 20), rest = t > 20, s = start + (laps * 20 + ran) * 2.35 * metre;
@@ -262,20 +263,20 @@ function play(act: Act, set: Setting): Troupe {
             const cloths = Array.from({ length: count }, (_, i) => stock.add(WASHING[(i * 5 + Math.floor(seed(x, z) * 6)) % WASHING.length]));
             return { members: [], run: (_, __, now) => {
                 stock.set(line, m.compose(at.set(x, y, z), turn.setFromEuler(euler.set(-Math.asin(dy / long), yaw, 0)), size.set(metre, metre, long)));
-                cloths.forEach((copy, i) => { const k = (i + .7) / (count + .4), sag = -Math.sin(k * Math.PI) * .22 * metre, gust = .16 + .2 * Math.sin(now * .37 + i * .2) + .1 * Math.sin(now * 2.3 + i * 1.3); stock.set(copy, pose(x + dx * k, y + dy * k + sag, z + dz * k, yaw + Math.PI / 2, metre, gust)); });
+                cloths.forEach((copy, i) => { const k = (i + .7) / (count + .4), sag = -Math.sin(k * Math.PI) * .22 * metre, blow = gustAt(x + dx * k, z + dz * k), gust = blow * (.5 + .16 * Math.sin(now * 2.6 + i * 1.3)) + .05 * Math.sin(now * 1.1 + i * 2.1); stock.set(copy, pose(x + dx * k, y + dy * k + sag, z + dz * k, yaw + Math.PI / 2, metre, gust)); });
             } };
         }
         case 'smoke':
-            return { members: [], run: (_, __, now, dt) => act.at.forEach(([x, y, z], i) => { if (Math.random() < dt * 1.5) puffs.puff(x, y, z, (.5 + Math.sin(now * .2 + i) * .3) * metre, 1.1 * metre, .2 * metre, .5 * metre, 2.6 * metre, 6.5, .3, act.colour ?? '#8f8a86', -.05 * metre); }) };
+            return { members: [], run: (_, __, now, dt) => act.at.forEach(([x, y, z], i) => { if (Math.random() < dt * 1.5) puffs.puff(x, y, z, windWay()[0] * gustAt(x, z) * 1.7 * metre, 1.1 * metre, (windWay()[1] * gustAt(x, z) * 1.7 + Math.sin(now * .2 + i) * .15) * metre, .5 * metre, 2.6 * metre, 6.5, .3, act.colour ?? '#8f8a86', -.05 * metre); }) };
         case 'drift': {
             const kinds = act.what === 'leaves' ? LEAVES : act.what === 'papers' ? PAPERS : PETALS, count = act.count ?? (act.what === 'papers' ? 9 : 22), range = 13 * metre;
             const bits = Array.from({ length: count }, (_, i) => ({ copy: stock.add(kinds[i % kinds.length]), x: seed(i, 1) * range * 2, z: seed(i, 2) * range * 2, f: seed(i, 3) * 6.3, s: .8 + seed(i, 4) * .5 }));
             return { members: [], run: (_, __, now, dt) => {
                 // the wind comes in gusts; whatever lies far behind comes round again in front
-                const gust = Math.max(0, Math.sin(now * .43) + .35 * Math.sin(now * 1.13)) ** 1.5;
+                const gust = Math.max(0, gustAt(walker.position.x, walker.position.z) * 2.2 - .5), force = Math.hypot(act.wind[0], act.wind[1]);
                 for (const b of bits) {
                     const push = Math.max(0, gust - .25 * Math.sin(b.f * 3)) * dt * metre;
-                    b.x += act.wind[0] * push; b.z += act.wind[1] * push;
+                    b.x += windWay()[0] * force * push; b.z += windWay()[1] * force * push;
                     const dx = ((b.x - walker.position.x) % (2 * range) + 3 * range) % (2 * range) - range, dz = ((b.z - walker.position.z) % (2 * range) + 3 * range) % (2 * range) - range;
                     const lift = Math.max(0, gust - .3) * Math.abs(Math.sin(now * 2.1 + b.f)) * (act.what === 'papers' ? .5 : .32), edge = Math.min(1, (range - Math.max(Math.abs(dx), Math.abs(dz))) / metre);
                     if (push > 0) b.f += push / metre * 1.4;

@@ -5,13 +5,19 @@ import { join, piece, pipe, slab, wheel, type Triple } from '../../battle/machin
 const box = (w: number, h: number, d: number, colour: string, at: Triple, turn?: Triple) => piece(new BoxGeometry(w, h, d), colour, at, turn);
 const STRAW = ['#d3ac5a', '#c49a4c', '#deba6c', '#b98f45'], EARTH = ['#8a6d49', '#7a5f40', '#9a7c55'];
 
-/** Ten sheaves leaning together, tied at the waist, ears up. */
+const CORN = ['#b59b60', '#a78b50', '#c4ab70', '#967c49', '#bda15a'];
+/** Ten sheaves leaning together, tied at the waist, ears up: bundles of straw, no smooth rolls. */
 export function buildStook() {
     const out: BufferGeometry[] = [];
     for (let i = 0; i < 10; i++) {
-        const s = i % 2 ? 1 : -1, z = (Math.floor(i / 2) - 2) * .3, lean = s * -.3, x = s * .27, c = STRAW[i % 4];
-        out.push(piece(new CylinderGeometry(.1, .19, .72, 8), c, [x, .36, z], [0, i, lean]), piece(new CylinderGeometry(.2, .095, .42, 8), STRAW[(i + 2) % 4], [x - s * .155, .87, z], [0, i, lean]), piece(new TorusGeometry(.102, .016, 5, 12), '#8f6f3a', [x - s * .1, .69, z], [Math.PI / 2, lean, 0]));
-        for (let k = 0; k < 4; k++) out.push(piece(new ConeGeometry(.03, .26, 5), STRAW[k], [x - s * .2 + Math.sin(k * 1.6 + i) * .13, 1.12, z + Math.cos(k * 1.6 + i) * .12], [Math.cos(k * 1.6 + i) * .4, 0, -Math.sin(k * 1.6 + i) * .4 + lean]));
+        const s = i % 2 ? 1 : -1, z = (Math.floor(i / 2) - 2) * .27, lean = s * -.3, x = s * .24;
+        out.push(piece(new CylinderGeometry(.085, .14, .74, 7, 1, true), CORN[(i * 3) % 5], [x, .38, z], [0, i, lean]), piece(new CylinderGeometry(.105, .105, .045, 8, 1, true), '#7c6234', [x - s * .1, .71, z], [0, i, lean]));
+        // stalks that stand out at the foot, and ears that hang over at the top
+        for (let k = 0; k < 7; k++) { const a = k * .9 + i, tilt = .1 + k % 3 * .05; out.push(piece(new ConeGeometry(.034, .62, 4), CORN[(k + i) % 5], [x + s * .02 + Math.sin(a) * .11, .31, z + Math.cos(a) * .11], [-Math.cos(a) * tilt, 0, Math.sin(a) * tilt + lean])); }
+        for (let k = 0; k < 13; k++) {
+            const a = k * 2.4 + i, tilt = .12 + k % 4 * .13, long = .44 + (k * 5 + i) % 7 * .03, r = Math.sin(tilt) * long * .5 + .03;
+            out.push(piece(new ConeGeometry(.032, long, 4), CORN[(k * 2 + i) % 5], [x - s * .17 + Math.sin(a) * r, .73 + Math.cos(tilt) * long * .5, z + Math.cos(a) * r], [Math.cos(a) * tilt, 0, -Math.sin(a) * tilt + lean]));
+        }
     }
     return join(out);
 }

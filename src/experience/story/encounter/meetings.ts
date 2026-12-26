@@ -136,7 +136,7 @@ const hours: Record<string, Meeting> = {
     'berlin-choice': { bench: 'dough', move: 'knead', hold: 'free', side: 1, shot: 'waist', mood: 'worried', stock: 1, friends: [GIRL] },
     'cuba-choice': { bench: 'breadrack', move: 'carry', load: 'tray', hold: 'both', side: -1, shot: 'waist', mood: 'worried' },
     'black-saturday': { bench: 'breadrack', move: 'wipe', tool: 'cloth', hold: 'folded', side: 1, shot: 'close', mood: 'worried', stock: 0 },
-    'luna-choice': { bench: 'dough', move: 'knead', hold: 'free', side: -1, shot: 'wide', mood: 'worried', stock: 0, friends: [{ kind: 'coat-woman', at: [1.0, 0, -.35], facing: -.35, clip: 'wait', tint: '#5d6f86' }] },
+    'luna-choice': { bench: 'dough', move: 'knead', hold: 'free', side: -1, shot: 'wide', mood: 'worried', stock: 0, friends: [{ kind: 'utility-woman', at: [1.0, 0, -.35], facing: -.35, clip: 'wait', tint: '#5d6f86' }] },
     'reykjavik-choice': { bench: 'breadrack', move: 'cut', load: 'loaf', tool: 'knife', hold: 'free', side: 1, shot: 'waist', mood: 'glad', stock: 2, friends: [{ kind: 'modern-girl', at: [-1.7, 0, -1.9], facing: 2.9, clip: 'present' }] },
     // Yusuf: the list, the tally in the snow, three seals, two copies of a treaty
     'council-choice': { bench: 'divan', move: 'write', tool: 'reed', hold: 'free', side: 1, shot: 'waist', mood: 'worried' },
@@ -204,7 +204,7 @@ const hours: Record<string, Meeting> = {
 /** Who comes home when the story ends well. */
 const reunions: Record<string, Friend[]> = {
     'lincoln-era': [{ model: 'isaac-family', at: [-.62, 0, .08], facing: .55, clip: 'listen' }],
-    'cold-war': [{ kind: 'coat-woman', at: [-.8, 0, -.1], facing: .5, clip: 'talk', tint: '#6b7f96' }],
+    'cold-war': [{ kind: 'utility-woman', at: [-.8, 0, -.1], facing: .5, clip: 'talk', tint: '#6b7f96' }],
     'timur-legacy': [{ kind: 'timurid-man', at: [-.85, 0, -.3], facing: .7, clip: 'talk', tint: '#8a5a3a' }],
     'french-revolution': [{ kind: 'sansculotte-2', at: [-.85, 0, -.3], facing: .7, clip: 'talk', tint: '#8a7550' }],
     'us-independence': [{ kind: 'colonial-man-2', at: [-.85, 0, -.3], facing: .7, clip: 'talk', tint: '#4f6272' }, { kind: 'colonial-gent', at: [-1.8, 0, -.9], facing: .9, clip: 'argue', tint: '#5c4a3c' }],

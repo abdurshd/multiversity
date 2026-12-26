@@ -150,6 +150,42 @@ def main(folder):
         return p
     make('rest', 3.4, rest, rate=8)
 
+    def heels(u):
+        """On the heels, as pupils and guests sit on a carpet: shins on the ground, hands on the thighs."""
+        p = at('idle', .4)
+        breath = math.sin(u * math.tau)
+        feet = {s: p.world(f'Bip01 {s} Foot')[1] for s in 'LR'}
+        p.root = np.array([0, .27, -.1])
+        p.lean('Bip01 Spine', X, .04 + .012 * breath)
+        for s, x in (('L', 1), ('R', -1)):
+            p.reach(leg(s), [x * .085, .07, -.25], [x * .24, -.32, 1])
+            p.aim(f'Bip01 {s} Foot', mul(axis(X, 2.75), feet[s]))
+            knee, hip = p.world(f'Bip01 {s} Calf')[0], p.world(f'Bip01 {s} Thigh')[0]
+            p.reach(arm(s), hip * .42 + knee * .58 + np.array([0, .1, 0]), [x * 1.3, -.2, -.9])
+            p.point(s, unit(knee - hip + np.array([-x * .12, -.03, 0])), Y)
+        p.lean('Bip01 Neck', X, .1 + .03 * breath)
+        return p
+    make('heels', 3.4, heels, rate=8)
+
+    def cross(u):
+        """Cross-legged, with the hands on the knees."""
+        p = at('idle', .4)
+        breath = math.sin(u * math.tau)
+        feet = {s: p.world(f'Bip01 {s} Foot')[1] for s in 'LR'}
+        p.root = np.array([0, .13, -.1])
+        p.lean('Bip01 Pelvis', X, -.1)
+        p.lean('Bip01 Spine', X, .13 + .014 * breath)
+        p.lean('Bip01 Spine1', X, .1)
+        for s, x, z in (('L', 1, .25), ('R', -1, .13)):
+            p.reach(leg(s), [-x * .17, .07, z], [x * 1, .12, .12])
+            p.aim(f'Bip01 {s} Foot', mul(axis(Z, -x * 1.15), mul(axis(Y, -x * .9), feet[s])))
+            knee = p.world(f'Bip01 {s} Calf')[0]
+            p.reach(arm(s), knee + [-x * .05, .09, -.02], [x * 1.2, -.6, -.8])
+            p.point(s, unit([x * .35, -.32, .9]), Y)
+        p.lean('Bip01 Neck', X, .06 + .02 * breath)
+        return p
+    make('cross', 3.8, cross, rate=8)
+
     def lie(u):
         """On the back, one knee drawn up, a hand on the wound."""
         p = at('idle', .4)

@@ -17,15 +17,30 @@ import { walkShot } from './walkShot';
 import { shake } from './shake';
 import { clearLens, clearTraffic, clearWay, surveyStreet, type Clearance } from '../walk/clearance';
 import { walker } from '../walk/walkState';
+import { useSettled } from '../walk/leisure';
+import { useLeisure } from '../walk/pastimes';
 import { captain, layOut } from '../battle/leadership';
+import { overBarrel } from '../battle/Gunner';
 import { FIELD_METRE } from '../battle/scale';
 import { cut, shotOf } from './cut';
+import { TalkCamera, useTalk } from './talk';
 import { DecisionCamera } from './decision';
 import { useVerdict } from './verdict';
 
 const UPWARD = new THREE.Vector3(0, 1, 0);
 const v = (a: Vec3) => new THREE.Vector3(a[0], a[1], a[2]);
 
+
+/** The hand that holds the lens: it breathes at rest and takes up the beat of the steps at a run. */
+const sway = { beat: 0, run: 0 };
+function breathe(camera: THREE.PerspectiveCamera, now: number, pace: number, dt: number) {
+    sway.run += (Math.min(1.6, pace) - sway.run) * (1 - Math.exp(-dt * 3));
+    sway.beat += dt * (6 + sway.run * 4.2);
+    const run = Math.max(0, sway.run - .25), rest = 1 - Math.min(1, sway.run);
+    camera.rotateX(Math.sin(now * .62) * .0021 * rest + Math.sin(sway.beat * 2) * .0013 * run);
+    camera.rotateY(Math.sin(now * .43 + 1) * .0026 * rest + Math.sin(sway.beat) * .0011 * run);
+    camera.rotateZ(Math.sin(sway.beat) * .0014 * run);
+}
 
 /** Smooth ease-in-out for cinematic glides. */
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -56,9 +71,9 @@ const interiorBeats = new Set([
     'crisis-choice', 'trains-choice', 'terms-choice', 'zimmermann-choice', 'armistice-choice', 'battle-of-britain',
 ]);
 const interiorEnvironments = new Set([
-    'assembly-1825', 'winter-palace-1825', 'fortress-1826', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'versailles', 'compiegne', 'southwick-1944', 'fords-theatre',
+    'assembly-1825', 'winter-palace-1825', 'fortress-1826', 'irkutsk-1827', 'smolny-1917', 'telegraph-1917', 'tauride-1918', 'union-hall-1991', 'viskuli-hall-1991', 'versailles', 'compiegne', 'southwick-1944', 'fords-theatre', 'coach-house-1791', 'sleeping-car-1861',
     'munich-court-1924', 'reich-office-1933', 'wolfsschanze-1944', 'white-house-1962', 'serpukhov-1983', 'b59-1962', 'burgerbrau-1939', 'moscow-1950', 'washington-1950',
-    'ai-control', 'ai-datacenter', 'covid-hospital', 'covid-ward', 'covid-depot',
+    'ai-control', 'ai-datacenter', 'ai-cellar', 'covid-hospital', 'covid-ward', 'covid-depot', 'covid-flat',
 ]);
 
 function fitCast(position: THREE.Vector3, target: THREE.Vector3, cast: CastPlacement[], aspect: number, fov: number) {
@@ -105,10 +120,9 @@ export function CameraDirector({ ready }: { ready: boolean }) {
 
     const landmark = useMemo(() => {
         if (beat?.kind !== 'explore' || !beat.walk || !activeHotspotId) return null;
-        const steeple = beat.environment === 'philadelphia' && activeHotspotId === 'bell';
         const palace = beat.environment === 'seoul-1945' && activeHotspotId === 'gate';
         const spot = beat.hotspots.find(item => item.id === activeHotspotId), shot = spot?.closeUp;
-        if (!timur && !steeple && !palace && !spot?.glasses) return null;
+        if (!timur && !palace && !spot?.glasses) return null;
         if (!shot?.path.length || !shot.lookPath.length) return null;
         return { position: v(shot.path[0]), target: v(shot.lookPath[0]), glasses: spot?.glasses ? shot.fov ?? 14 : 0 };
     }, [activeHotspotId, beat, timur]);
@@ -151,7 +165,9 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     const handsOff = useRef(9);
     const field = beat?.kind === 'battle' ? battleDeployment(beat) : null;
     const interior = beat && (beat.kind === 'explore' || beat.kind === 'choice')
-        && (interiorEnvironments.has(beat.environment) || interiorBeats.has(beat.id));
+        && (interiorEnvironments.has(beat.environment) || interiorBeats.has(beat.id))
+        // an aisle or a small room is walked with the lens at the shoulder: from further back it would stand on the roof
+        && !(beat.kind === 'explore' && (beat.environment === 'sleeping-car-1861' || beat.environment === 'covid-flat'));
     const siege = field?.objective.terrain === 'wall' || beat?.kind === 'battle' && beat.environment === 'yorktown';
     const directedEnding = beat?.kind === 'ending' && !beat.camera && !endingShot && (timur || chapter === 'korea-destiny');
 
@@ -306,6 +322,15 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         return () => { mine.leave(); decision.current = null; };
     }, [beat, overview, portrait, reduced, scene]);
 
+    // whoever is spoken to on a walk is looked at over the player's shoulder
+    const talk = useRef<TalkCamera | null>(null);
+    const talking = useTalk(s => s.on);
+    useEffect(() => {
+        if (!walking) return;
+        const mine = talk.current = new TalkCamera(scene, reduced, portrait);
+        return () => { mine.leave(); talk.current = null; };
+    }, [walking, beat, portrait, reduced, scene]);
+
     // Opt-in touch controls for the Timur slice. Requests move the camera only,
     // preserving visited landmarks, effects, and narrative progress.
     useEffect(() => {
@@ -330,7 +355,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
         camera.position.copy(boom.current.full);
     }, -2);
 
-    useFrame((_, delta) => {
+    useFrame(({ clock }, delta) => {
         const dt = Number.isFinite(delta) ? THREE.MathUtils.clamp(delta, 0, 0.25) : 0;
 
         // behind the last page the picture stays alive: a slow drift towards what is left
@@ -382,6 +407,22 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             return;
         }
         if (controls && field && useBattleHud.getState().ground && simRef.state?.leader) {
+            const laid = overBarrel(simRef.state);
+            if (laid) {
+                // over the barrel of the gun he serves himself; when he steps back the lens returns to his shoulder from here
+                const k = reduced ? 1 : 1 - Math.exp(-dt * (camera.position.distanceTo(laid.position) > 2 ? 4.5 : 13));
+                camera.position.lerp(laid.position, k);
+                controls.target.lerp(laid.target, k);
+                camera.lookAt(controls.target);
+                if (Math.abs(camera.fov - laid.fov) > .05) { camera.fov = THREE.MathUtils.lerp(camera.fov, laid.fov, k); camera.updateProjectionMatrix(); }
+                descent.current.landed = false;
+                descent.current.t = 0;
+                boom.current.free = 1;
+                boom.current.held = false;
+                raise(useBattleHud.getState().event ? .2 : 0, dt);
+                if (!reduced) shake(camera, dt);
+                return;
+            }
             // behind the commander's shoulder, among his men
             const from = descent.current, height = field.elevation?.(captain.x, captain.z) ?? 0, metre = FIELD_METRE * (captain.mounted ? 1.5 : 1);
             const side = shotPosition.current.copy(camera.position).sub(controls.target).setY(0).normalize();
@@ -480,8 +521,8 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 let post = watch.current;
                 if (post?.sim !== sim || post.surveys < 2 && sim.time > 1) {
                     // a second look once everything on the field has loaded
-                    const map = surveyStreet(scene, [-110, 110, -110, 110], 2, true);
-                    layOut(sim, surveyStreet(scene, [-110, 110, -110, 110], 0, false, FIELD_METRE));
+                    const map = surveyStreet(scene, [-110, 110, -110, 110], 2, .08);
+                    layOut(sim, surveyStreet(scene, [-110, 110, -110, 110], 0, false, FIELD_METRE), map);
                     post = watch.current = { sim, map, at: -9, surveys: post?.sim === sim ? 2 : 1, from: post?.sim === sim ? post.from : { turn: 0, rise: 0 } };
                 }
                 // a decision steps back to show the field above the text, so its place is chosen anew
@@ -557,10 +598,18 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             // follow the player: move camera and orbit centre by the same step, so a manual orbit is kept
             const wanted = followTarget.current.copy(walker.position);
             wanted.add(overview.aim);
+            // whoever has sat down is watched for a while from farther off, by a lens that drifts
+            const rest = useSettled.getState().down ? useLeisure.getState().on?.kind : undefined, still = rest === 'bench' || rest === 'fire';
+            if (still) wanted.y -= walker.metre * (rest === 'bench' ? .55 : .1);
             if (!interior && !reduced) {
                 const ahead = Math.min(1.3, walker.pace) * walker.metre * .85;
                 shotPosition.current.set(Math.sin(walker.heading) * ahead, 0, Math.cos(walker.heading) * ahead);
                 wanted.add(lead.current.lerp(shotPosition.current, 1 - Math.exp(-dt * 1.7)));
+            }
+            if (!landmark && !returnBoom.current && talk.current?.update(dt, camera, controls.target, { home: wanted, lens: overview.fov, free: boom.current.free, things: !timur })) {
+                arrivalTime.current = 4;
+                handsOff.current = 9;
+                return;
             }
             // Show the actual building when a stop is only a vantage point.
             // Retain the player's chosen orbit for the walk back.
@@ -599,7 +648,14 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                 if (ready && !cut.closed) arrivalTime.current += dt * (walker.goal ? 3 : 1);
                 const t = ease(THREE.MathUtils.clamp((arrivalTime.current - 1.45) / 2.55, 0, 1));
                 controls.target.lerpVectors(overview.look, wanted, t);
-                camera.position.copy(wanted).add(overview.boom).lerp(overview.start, 1 - t);
+                // it lands on this side of the wall behind the walker, not in it
+                const seat = shotPosition.current.copy(wanted).add(overview.boom), open = !interior && walker.plan ? Math.max(.16, clearLens(walker.plan, wanted, seat, walker.metre * .42)) : 1;
+                if (t === 1 && open < .995) {
+                    boom.current.free = open;
+                    boom.current.full.copy(seat);
+                    boom.current.held = true;
+                }
+                camera.position.copy(wanted).addScaledVector(overview.boom, open).lerp(overview.start, 1 - t);
                 camera.lookAt(controls.target);
                 camera.fov = THREE.MathUtils.lerp(overview.lens, overview.fov, t);
                 camera.updateProjectionMatrix();
@@ -608,7 +664,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             const open = activeHotspotId && beat.hotspots.find((item) => item.id === activeHotspotId);
             // It swings round behind the walker's shoulder, unless the player holds the view or walks towards the lens.
             handsOff.current = dragging.current ? 0 : handsOff.current + dt;
-            const plan = interior ? null : walker.plan, wide = walker.metre * .42;
+            const narrow = beat.environment === 'sleeping-car-1861', plan = interior || narrow ? null : walker.plan, wide = walker.metre * .42;
             const back = shotPosition.current.copy(camera.position).sub(controls.target);
             // out from behind a wall: the lens goes round to the nearest side with a view
             const out = dodge.current;
@@ -629,42 +685,55 @@ export function CameraDirector({ ready }: { ready: boolean }) {
                     camera.position.copy(controls.target).add(back.applyAxisAngle(UPWARD, turn));
                 }
             } else out.turn = 0;
-            if (!open && !interior && !reduced && !out.turn && walker.pace > .35 && handsOff.current > 1.3) {
+            if (!open && !interior && !reduced && !out.turn && walker.pace > .28 && handsOff.current > 1.3) {
                 let off = walker.heading + Math.PI - Math.atan2(back.x, back.z);
                 off = Math.atan2(Math.sin(off), Math.cos(off));
                 if (Math.abs(off) < 2.4) {
-                    back.applyAxisAngle(UPWARD, off * (1 - Math.exp(-dt * .75 * walker.pace)));
+                    back.applyAxisAngle(UPWARD, off * (1 - Math.exp(-dt * (rest === 'cart' ? 2.6 : .85) * walker.pace)));
                     lookRef.current.copy(controls.target).add(back);
                     // not into a wall that it has just come round
                     if (!plan || clearLens(plan, controls.target, lookRef.current, wide) > .7 || boom.current.free < .7) camera.position.copy(lookRef.current);
                 }
             }
+            if (still && !open && !reduced && handsOff.current > 1.6) {
+                // round to where the face is seen against the street, then on, very slowly
+                let off = walker.heading + .75 - Math.atan2(back.x, back.z);
+                off = Math.atan2(Math.sin(off), Math.cos(off));
+                const turn = Math.abs(off) > .5 ? Math.sign(off) * Math.min(.34, Math.abs(off) * .5) * dt : Math.sin(clock.elapsedTime * .11) * .03 * dt;
+                camera.position.copy(controls.target).add(back.applyAxisAngle(UPWARD, turn));
+            }
             if (!reduced) {
                 // a longer lens at rest, a wider one at a run
-                const lens = overview.fov + Math.max(0, walker.pace - 1) * 9 + (1 - boom.current.free) * 14;
+                const lens = overview.fov - (still ? 9 : 0) + Math.max(0, walker.pace - .55) * 9.5 + (1 - boom.current.free) * 14;
                 if (Math.abs(camera.fov - lens) > .05) {
                     camera.fov = THREE.MathUtils.lerp(camera.fov, lens, 1 - Math.exp(-dt * 3));
                     camera.updateProjectionMatrix();
                 }
             }
             if (open) wanted.lerp(v(open.position).setY(open.position[1] + 4), 0.5);
-            const step = wanted.sub(controls.target).multiplyScalar(1 - Math.exp(-dt * 6));
+            // it trails a little behind quick steps, and less up and down than along
+            const step = wanted.sub(controls.target).multiplyScalar(1 - Math.exp(-dt * (reduced ? 9 : 5.2)));
             controls.target.add(step);
             camera.position.add(step);
             controls.update();
+            // pulled down to look up at a tower, the lens stays above the ground and comes closer instead
+            const ground = walker.position.y + walker.metre * .34, under = camera.position.y < ground ? Math.max(.16, (controls.target.y - ground) / Math.max(.01, controls.target.y - camera.position.y)) : 1;
             // stay on this side of the walls: the lens comes closer, and goes back out when the way is free
             if (!interior) {
-                const free = Math.max(.2, Math.min(walker.plan ? clearLens(walker.plan, controls.target, camera.position, wide) : 1, clearTraffic(walker.movers, controls.target, camera.position, wide * .6)));
-                boom.current.free += (free - boom.current.free) * (1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
+                const free = narrow ? 1 : Math.max(.16, Math.min(under, walker.plan ? clearLens(walker.plan, controls.target, camera.position, wide) : 1, clearTraffic(walker.movers, controls.target, camera.position, wide * .6)));
+                boom.current.free += (free - boom.current.free) * (under < 1 && free === under ? 1 : 1 - Math.exp(-dt * (free < boom.current.free ? 14 : 2.2)));
                 if (boom.current.free < .995) {
                     boom.current.full.copy(camera.position);
                     boom.current.held = true;
                     camera.position.lerpVectors(controls.target, boom.current.full, boom.current.free);
                     // so close, look lower: the figure stays whole and clear of the buttons
-                    shotPosition.current.copy(controls.target).y -= (1 - boom.current.free) * walker.metre * .62;
-                    camera.lookAt(shotPosition.current);
+                    if (under === 1) {
+                        shotPosition.current.copy(controls.target).y -= (1 - boom.current.free) * walker.metre * .62;
+                        camera.lookAt(shotPosition.current);
+                    }
                 }
             }
+            if (!reduced && !open) breathe(camera, clock.elapsedTime, walker.pace, dt);
             return;
         }
         const destination = transition.current;
@@ -719,7 +788,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
     return (
         <OrbitControls
             ref={controlsRef}
-            enabled={interactive && !landmark && !aiming && !decided && !(field && briefing)}
+            enabled={interactive && !landmark && !talking && !aiming && !decided && !(field && briefing)}
             onStart={() => {
                 transition.current = null;
                 decision.current?.grab();
@@ -743,7 +812,7 @@ export function CameraDirector({ ready }: { ready: boolean }) {
             maxDistance={field && afoot ? 24 : freeWalk ? 70 : orbitLimit?.maxDistance ?? (phase === 'battle' ? 420 : Math.max(120, overview ? overview.position.distanceTo(overview.target) + 20 : 0))}
             minAzimuthAngle={freeWalk ? -Infinity : orbitLimit?.minAzimuth ?? -Infinity}
             maxAzimuthAngle={freeWalk ? Infinity : orbitLimit?.maxAzimuth ?? Infinity}
-            maxPolarAngle={field && afoot ? 1.62 : orbitLimit?.maxPolar ?? Math.PI * (phase === 'battle' ? 0.47 : walking && beat.environment === 'london-1940' ? .56 : 0.48)}
+            maxPolarAngle={field && afoot ? 1.62 : orbitLimit?.maxPolar ?? Math.PI * (phase === 'battle' ? 0.47 : freeWalk ? .66 : 0.48)}
             minPolarAngle={field && afoot ? .7 : orbitLimit?.minPolar ?? 0.15}
         />
     );

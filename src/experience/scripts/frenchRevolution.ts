@@ -24,7 +24,7 @@ function valmy(variant: 'republic' | 'monarchy' | 'abroad'): BattleConfig {
         enemy: abroad
             ? { ...PRUSSIAN, name: 'Prussians and Émigrés', accentColor: '#ece2c5', infantry: 130, cavalry: 35, archers: 20, attack: 1.11, defense: 1.1 }
             : { ...PRUSSIAN, name: 'Brunswick\'s Prussians', infantry: 120, cavalry: 30, archers: 20, attack: 1.17, defense: 1.05 },
-        onVictory: variant === 'monarchy' ? 'constitution-cinematic' : abroad ? 'terror-intro' : 'kings-trial',
+        onVictory: variant === 'monarchy' ? 'constitution-cinematic' : abroad ? 'terror-intro' : 'trial-morning',
         onDefeat: 'brunswick-paris',
         events: [
             {
@@ -139,6 +139,15 @@ export const frenchRevolutionScript: ExperienceScript = {
 
     memories: [
         { when: 'brought-powder', text: 'Among the men and women honoured for the fourteenth of July, one place was left empty: whoever had carried the powder never came to be counted.' },
+        { when: 'flight-on-time', text: 'The postilion who brought the coach to Sainte-Menehould before dark was never asked for his name. He told it himself, in every inn between Châlons and Verdun.' },
+        { when: 'flight-late', text: 'Historians still count the hours that were lost on the white road through Champagne: a broken trace, a flock of sheep, a ford taken too slowly.' },
+        { when: 'varennes-early', text: 'Eight men held the arch at Varennes until the bells had filled the street. The town still knows all eight names.' },
+        { when: 'varennes-late', text: 'When the coach came down to the arch at Varennes, the whole town was already standing behind a cart. The cart was given back to its owner the next morning. He sold it to a collector.' },
+        { when: 'great-berline', text: 'The green berline is said to have ended as a public coach. Few who rode in it knew who had once slept on its cushions.' },
+        { when: 'light-carriages', text: 'The second light carriage came through by the northern road. The King’s daughter kept the small whip of its driver all her life.' },
+        { when: 'held-drouet', text: 'The bolt of the stable at Sainte-Menehould hung over Drouet’s desk in Paris. Visitors were allowed to touch it.' },
+        { when: 'fugitives-early', text: 'The orders from Paris reached Sainte-Menehould one hour after the coach had left. The courier was given soup.' },
+        { when: 'fugitives-late', text: 'A postmaster in Champagne kept a wanted notice folded in his hymn book. He had read it aloud to nobody.' },
     ],
     beats: {
         // ── ACT I: Paris, July 1789 ───────────────────────────────────────
@@ -165,7 +174,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             kind: 'explore',
             id: 'explore-paris',
             environment: 'paris-1789',
-            prompt: 'Explore Paris: drag to look around and click the glowing markers. The crowd is gathering at the Bastille.',
+            prompt: 'Walk through the hungry streets of Paris. The crowd is gathering at the Bastille.',
             camera: { position: [0, 28, 63], target: [0, 6, -11] },
             deeds: [
                 {
@@ -181,7 +190,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'bakery',
+                    id: 'bakery', person: true,
                     position: [-12, 4.1, 6],
                     closeUp: { path: [[-5, 5.2, 17]], lookPath: [[-11, 2.05, 7]], duration: 1 },
                     label: 'A Bread Queue',
@@ -192,7 +201,7 @@ export const frenchRevolutionScript: ExperienceScript = {
                     effects: { chaos: 3 },
                 },
                 {
-                    id: 'cockade',
+                    id: 'cockade', person: true,
                     position: [12.4, 4.3, 5],
                     closeUp: { path: [[5.2, 5.1, 19]], lookPath: [[12.5, 2.2, 5]], duration: 1 },
                     label: 'The New Colours',
@@ -251,7 +260,7 @@ export const frenchRevolutionScript: ExperienceScript = {
                     description: 'Send a delegation under a white flag. Ask the garrison to surrender its powder in exchange for safe passage. The crowd may lose patience.',
                     effects: { diplomacy: 10, chaos: -5 },
                     flags: ['parley'],
-                    next: 'varennes-intro',
+                    next: 'flight-intro',
                 },
             ],
         },
@@ -352,7 +361,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'bastille-falls',
             environment: 'paris-1789',
-            next: 'varennes-intro',
+            next: 'flight-intro',
             shots: [
                 { path: [[7, 7, -8], [3.4, 4.2, -17]], lookPath: [[0, 9, -46], [0, 6.4, -46]], duration: 7, fov: 60 },
                 { path: [[-7, 15, -4], [-1, 12, -13], [5, 8.4, -19]], lookPath: [[0, 14.5, -48], [2, 11, -46], [6, 6.4, -42]], duration: 8, fov: 58 },
@@ -367,7 +376,7 @@ export const frenchRevolutionScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'bastille-massacre',
             environment: 'paris-1789',
-            next: 'ending',
+            next: 'fugitives-choice',
             shots: [
                 { path: [[8, 7, 22], [6, 5, 13]], lookPath: [[0, 3.2, 2], [0, 3, -8]], duration: 6, fov: 51 },
                 { path: [[6, 5, 13], [3, 7, 7]], lookPath: [[0, 3, -8], [0, 8, -36]], duration: 6, fov: 51 },
@@ -378,7 +387,282 @@ export const frenchRevolutionScript: ExperienceScript = {
             ],
         },
 
+        'fugitives-choice': {
+            kind: 'choice',
+            id: 'fugitives-choice',
+            environment: 'coach-house-1791',
+            title: 'A Coach House in Paris · July 1789',
+            prompt: 'The gates are being closed and the lists are written. You have a coach, six horses, a borrowed passport and one free seat. Whom do you take out of Paris?',
+            camera: { position: [.6, 4.1, 9.6], target: [-.7, 2.1, -1.6] },
+            options: [
+                {
+                    id: 'take-danton',
+                    label: 'Danton, Who Can Fill a Street',
+                    icon: '🗣',
+                    description: 'A lawyer with a voice like a cannon. The police know his face, and he has never been quiet for an hour in his life.',
+                    effects: { chaos: 4, freedom: 4 },
+                    flags: ['took-danton'],
+                    next: 'ride-fugitives',
+                },
+                {
+                    id: 'take-robespierre',
+                    label: 'Robespierre, Who Keeps the Minutes',
+                    icon: '📜',
+                    description: 'Hardly anybody knows the small deputy from Arras yet. But he has every word that was said in the Assembly, written out in a neat hand.',
+                    effects: { strength: 2, freedom: 3 },
+                    flags: ['took-robespierre'],
+                    next: 'ride-fugitives',
+                },
+            ],
+        },
+
+        'ride-fugitives': {
+            kind: 'ride',
+            id: 'ride-fugitives',
+            place: { title: 'The road to the east', subtitle: 'Two days later' },
+            environment: 'sainte-menehould',
+            course: 'champagne',
+            prompt: 'You ride the leading horse of a coach with a wanted man inside. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.',
+            calls: [
+                { at: 0.1, speaker: 'Postilion', text: 'Our passenger pays double at every post. Whoever pays like that is in a hurry, or in trouble.' },
+                { at: 0.25, text: 'Hay carts are coming the other way. Keep to the right.' },
+                { at: 0.36, speaker: 'Bodyguard', text: 'Hussars, to the right! No, they are riding away from the road. Do not look at them.' },
+                { at: 0.54, text: 'A ford. The water is low, but the stones are loose.' },
+                { at: 0.88, text: 'Roofs behind the trees: Sainte-Menehould. There are fresh horses at the post-house.' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'fugitives-early',
+                    narration: [
+                        { speaker: 'Groom', text: 'You have the road to yourselves. The orders from Paris have not come yet.', hold: 3.2 },
+                        { speaker: 'The Chronicle', text: 'No courier has overtaken the coach. For one more hour, the man inside is only a traveller.', hold: 3.6 },
+                    ],
+                },
+                late: {
+                    flag: 'fugitives-late',
+                    narration: [
+                        { speaker: 'Groom', text: 'A courier changed horses here an hour ago. He nailed a paper to our door.', hold: 3.2 },
+                        { speaker: 'The Chronicle', text: 'The description on the paper is good. The postmaster reads it slowly, looks into the coach, and folds it up.', hold: 3.6 },
+                    ],
+                },
+            },
+            next: 'post-friend-choice',
+        },
+
+        'post-friend-choice': {
+            kind: 'choice',
+            id: 'post-friend-choice',
+            environment: 'sainte-menehould',
+            title: 'The Post-House at Sainte-Menehould',
+            prompt: 'The postmaster, Drouet, was once a dragoon of the Queen. "I know who sits in there," he says, "and I have changed horses for worse men." He offers two ways on. Which do you take?',
+            camera: { position: [-3.4, 3.1, 11.4], target: [-.2, 2, .6] },
+            options: [
+                {
+                    id: 'over-border',
+                    label: 'Over the Border Tonight',
+                    icon: '🖨',
+                    description: 'Fresh horses to the frontier, then Brussels and Amsterdam, where a printer asks no questions. The words will have to come home by themselves.',
+                    effects: { diplomacy: 4, freedom: 4 },
+                    flags: ['press-abroad'],
+                    next: 'ending',
+                },
+                {
+                    id: 'post-riders',
+                    label: 'Hide with the Men of the Post',
+                    icon: '✉',
+                    description: 'Every postmaster from here to Paris has a hayloft and a grudge. Letters will travel under the saddles, and the King will pay the postage.',
+                    effects: { chaos: 5, strength: 4 },
+                    flags: ['post-network'],
+                    next: 'ending',
+                },
+            ],
+        },
+
         // ── ACT II: The King's flight ──────────────────────────────────────
+        'flight-intro': {
+            kind: 'cinematic',
+            id: 'flight-intro',
+            place: { title: 'A coach house in Paris', subtitle: 'June 1791' },
+            environment: 'coach-house-1791',
+            next: 'flight-choice',
+            shots: [
+                { path: [[7.4, 4.6, 8.4], [4.6, 4, 9]], lookPath: [[-3, 2.2, -4], [-1, 2, -2]], duration: 7, fov: 50 },
+                { path: [[-5.8, 3, 5.2], [-4.6, 2.8, 6.4]], lookPath: [[-.6, 2, -2.4], [.4, 2, -1.6]], duration: 7, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Two years pass. The Assembly abolishes feudal privilege and proclaims the Rights of Man. Seven thousand women march on Versailles and bring the royal family back to Paris, where they live as prisoners in all but name.', hold: 4 },
+                { speaker: 'Coachmaker', text: 'A larder, a cooker, two bottles in every wall, and cushions of white velvet. The lady who ordered it wants to feel at home on the road. But she weighs as much as a cottage, and six horses will not make her fly.', hold: 4 },
+            ],
+        },
+
+        'flight-choice': {
+            kind: 'choice',
+            id: 'flight-choice',
+            environment: 'coach-house-1791',
+            title: 'The Way Out of Paris · June 1791',
+            prompt: 'The King means to escape to the army at the border. You are to arrange it. The general there begs for two light carriages. The Queen will not be parted from her children. Which coach leaves Paris?',
+            camera: { position: [.6, 4.1, 9.6], target: [-.7, 2.1, -1.6] },
+            options: [
+                {
+                    id: 'berline', historical: true,
+                    label: 'One Great Coach for All',
+                    icon: '🚪',
+                    description: 'Father, mother, aunt, governess and two children together, as a Russian baroness and her household. Slow, green and shining, and nobody is left behind.',
+                    effects: { strength: 2, chaos: 3 },
+                    flags: ['great-berline'],
+                    next: 'flight-berline',
+                },
+                {
+                    id: 'two-chaises',
+                    label: 'Two Light Carriages',
+                    icon: '🏇',
+                    description: 'Four horses each, no luggage, and different roads. They will be fast and look like nothing at all. But the Queen must kiss her daughter goodbye in this shed.',
+                    effects: { diplomacy: 3, strength: 3 },
+                    flags: ['light-carriages'],
+                    next: 'flight-chaises',
+                },
+            ],
+        },
+
+        'flight-berline': {
+            kind: 'cinematic',
+            id: 'flight-berline',
+            environment: 'coach-house-1791',
+            next: 'ride-champagne',
+            shots: [
+                { path: [[-5.4, 3.4, 7.2], [-3.4, 3, 8]], lookPath: [[-.4, 2.2, -2.4], [.3, 2.1, -1.2]], duration: 7, fov: 47 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'On the night of 20 June 1791, the King, the Queen and their children slip out of the Tuileries in disguise, in a huge green carriage, heading for the army at the border.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'A trace breaks at Chaintrix. The King gets out at a post-house to stretch his legs. By late afternoon the great coach is hours behind its plan.', hold: 3.4 },
+            ],
+        },
+
+        'flight-chaises': {
+            kind: 'cinematic',
+            id: 'flight-chaises',
+            environment: 'coach-house-1791',
+            next: 'ride-champagne',
+            shots: [
+                { path: [[1.4, 3, 7.6], [3, 2.9, 6.2]], lookPath: [[7.4, 2, -3.4], [8, 2, -3]], duration: 7, fov: 47 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'On the night of 20 June 1791 the royal family leaves the Tuileries in two light carriages. The King’s sister takes the elder child by the northern road. The King and the Queen, with their son asleep on the floor, drive east.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'Nobody turns to look at a small dusty chaise. But at the first posts nobody was expecting it either, and there were no horses ready. The hours it won are gone again by the afternoon.', hold: 3.4 },
+            ],
+        },
+
+        'ride-champagne': {
+            kind: 'ride',
+            id: 'ride-champagne',
+            place: { title: 'The road to Sainte-Menehould', subtitle: 'Evening of 21 June 1791' },
+            environment: 'sainte-menehould',
+            course: 'champagne',
+            prompt: 'You are the postilion, on the leading horse of the King’s coach. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.',
+            calls: [
+                { at: 0.1, speaker: 'Postilion', text: 'The stout gentleman pays double at every post. Whoever pays like that is in a hurry, or in trouble.' },
+                { at: 0.25, text: 'Hay carts are coming the other way. Keep to the right.' },
+                { at: 0.35, speaker: 'Bodyguard', text: 'Those are our hussars, there on the right! They were to meet us an hour back. They are riding home.' },
+                { at: 0.46, text: 'On the ridge to the left stands the mill of a village called Valmy.' },
+                { at: 0.55, text: 'A ford. The water is low, but the stones are loose.' },
+                { at: 0.88, text: 'Roofs behind the trees: Sainte-Menehould. There are fresh horses at the post-house.' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'flight-on-time',
+                    narration: [
+                        { speaker: 'Groom', text: 'Already? The horses are still at their oats. A few minutes, sir, and stay inside, please.', hold: 3 },
+                        { speaker: 'The Chronicle', text: 'The coach has won back part of the lost time. Most of the town is at supper, and only a few faces turn towards the lamps.', hold: 3.6 },
+                    ],
+                },
+                late: {
+                    flag: 'flight-late',
+                    narration: [
+                        { speaker: 'Groom', text: 'We have been told about a treasure all day. Now it comes, and it has a face.', hold: 3 },
+                        { speaker: 'The Chronicle', text: 'The coach is hours late. The dragoons who were to escort it have been drinking with the townspeople since noon, and the whole street stands at its doors.', hold: 3.6 },
+                    ],
+                },
+            },
+            next: 'post-choice',
+        },
+
+        'post-choice': {
+            kind: 'choice',
+            id: 'post-choice',
+            environment: 'sainte-menehould',
+            title: 'Sainte-Menehould · Eight in the Evening',
+            prompt: 'Drouet, the postmaster, looks from the banknote in his hand to the face at the coach. They are the same face. The fresh horses are nearly harnessed. What do you do?',
+            camera: { position: [-3.4, 3.1, 11.4], target: [-.2, 2, .6] },
+            options: [
+                {
+                    id: 'drive-on', historical: true,
+                    label: 'Drive On without a Word',
+                    icon: '🐎',
+                    description: 'No quarrel, no explanation. A baroness’s steward does not discuss his nose with a postmaster. Perhaps the man is not sure.',
+                    effects: { chaos: 3 },
+                    flags: ['drove-on'],
+                    next: 'ride-argonne',
+                },
+                {
+                    id: 'hold-drouet',
+                    label: 'Have the Dragoons Hold Him',
+                    icon: '🔒',
+                    description: 'Their captain is waiting for a sign. He could bar the stable door with the postmaster behind it. But the townspeople are watching, and they have muskets at home.',
+                    effects: { chaos: 7, strength: 3 },
+                    flags: ['held-drouet'],
+                    next: 'drouet-held',
+                },
+            ],
+        },
+
+        'drouet-held': {
+            kind: 'cinematic',
+            id: 'drouet-held',
+            environment: 'sainte-menehould',
+            next: 'ride-argonne',
+            shots: [
+                { path: [[-12, 4.4, 9.6], [-9, 3.8, 8.6]], lookPath: [[-5, 2, -4], [-1, 2.2, -6]], duration: 8, fov: 50 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The captain gives the order and the bar falls. Then the tocsin begins to ring. The town takes the sabres from the dragoons one by one, politely, as one takes a toy from a child.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'It costs Drouet half an hour. Then he is in the saddle, by the short way through the woods.', hold: 3.2 },
+            ],
+        },
+
+        'ride-argonne': {
+            kind: 'ride',
+            id: 'ride-argonne',
+            place: { title: 'Through the Argonne', subtitle: 'Night of 21 June 1791' },
+            environment: 'varennes',
+            course: 'argonne',
+            prompt: 'It is dark now, and somebody may be riding after you. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.',
+            calls: [
+                { at: 0.09, speaker: 'Postilion', text: 'The woodcutters leave their trunks beside the road here. Watch the place where the lamplight ends.' },
+                { at: 0.28, text: 'Hooves on the left, among the trees. Two riders, and they know a shorter way.' },
+                { at: 0.4, speaker: 'Night watchman', text: 'Slowly there! One pole on the right, the next on the left!' },
+                { at: 0.55, text: 'A bell. Then another, from the next village. Lights are coming down from the hills.' },
+                { at: 0.74, speaker: 'Guard', text: 'To arms! Stop every coach!' },
+                { at: 0.9, text: 'The street of Varennes. It goes down to an arch, and behind the arch lies the bridge.' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'varennes-early',
+                    narration: [
+                        { speaker: 'Drouet', text: 'Quick, the cart! Push it across before they are through!', hold: 3 },
+                        { speaker: 'The Chronicle', text: 'The leaders shy at the torches, and it takes four breaths to calm them. The cart needs three. Eight men hold the arch, and two of their muskets are loaded. It is enough.', hold: 3.8 },
+                    ],
+                },
+                late: {
+                    flag: 'varennes-late',
+                    narration: [
+                        { speaker: 'Drouet', text: 'Halt! One step further and we fire into the coach!', hold: 3 },
+                        { speaker: 'The Chronicle', text: 'A cart lies across the arch. Behind it stands half the town, with torches, hunting guns and scythes. Beyond the bridge the King’s hussars are asleep.', hold: 3.8 },
+                    ],
+                },
+            },
+            next: 'varennes-intro',
+        },
+
         'varennes-intro': {
             kind: 'cinematic',
             id: 'varennes-intro',
@@ -386,13 +670,11 @@ export const frenchRevolutionScript: ExperienceScript = {
             next: 'varennes-choice',
             shots: [
                 { path: [[0, 6.2, 14], [1, 5.2, 12]], lookPath: [[0.5, 3.3, -3]], duration: 6, fov: 49 },
-                { path: [[1, 5.2, 12], [2.5, 3.8, 10]], lookPath: [[0.5, 3.3, -3], [0.8, 2.4, 1.6]], duration: 6, fov: 48 },
-                { path: [[2.5, 3.8, 10], [2.2, 3.4, 9.6]], lookPath: [[0.8, 2.4, 1.6], [0, 2.55, 3.9]], duration: 6, fov: 51 },
+                { path: [[1, 5.2, 12], [2.2, 3.4, 9.6]], lookPath: [[0.8, 2.4, 1.6], [0, 2.55, 3.9]], duration: 7, fov: 50 },
             ],
             narration: [
-                { speaker: 'The Chronicle', text: 'Two years pass. The Assembly abolishes feudal privilege and proclaims the Rights of Man. Seven thousand women march on Versailles and bring the royal family back to Paris, where they live as prisoners in all but name.', hold: 4 },
-                { speaker: 'The Chronicle', text: 'On the night of 20 June 1791, the King, the Queen and their children slip out of the Tuileries in disguise, in a huge green carriage, heading for the army at the border.', hold: 3.8 },
-                { speaker: 'The Chronicle', text: 'At Sainte-Menehould, a postmaster recognises the King\'s face from the money in his pocket and gallops ahead. At Varennes, the town bells ring. Farmers with pitchforks surround the carriage.', hold: 3.5 },
+                { speaker: 'The Chronicle', text: 'At Sainte-Menehould, a postmaster recognises the King\'s face from the money in his pocket and gallops ahead. At Varennes, the town bells ring. Farmers with pitchforks surround the carriage.', hold: 3.4 },
+                { speaker: 'The Chronicle', text: 'A grocer, who is also the magistrate, holds a lantern to the passports. They are in order. He says that it is late, that the road is bad, and that the travellers had better come in.', hold: 3.4 },
             ],
         },
 
@@ -465,6 +747,20 @@ export const frenchRevolutionScript: ExperienceScript = {
             narration: [
                 { speaker: 'The Chronicle', text: 'The Prussians fall back. In Paris the crowds cheer "Vive le Roi!" for the first time in years, because this King stood with the Constitution against the foreign kings.', hold: 3.8 },
                 { speaker: 'The Chronicle', text: 'There will be no Republic in 1792, no trial, no Terror. France keeps its King, and its King keeps his head.', hold: 3.5 },
+            ],
+        },
+
+        'trial-morning': {
+            kind: 'cinematic',
+            id: 'trial-morning',
+            environment: 'paris-terror',
+            next: 'kings-trial',
+            shots: [
+                { path: [[-6.4, 4.4, 9.4], [-4, 4, 8.6]], lookPath: [[1, 3, -6], [.4, 3, -7]], duration: 8, fov: 50 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'Drouet, the postmaster of Sainte-Menehould, has been elected to the Convention. He sits among the judges of the man whose face he knew from a banknote.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: '"He told us that he was going for a drive," says a voice from the gallery. The former King has answered every question so far with the same three words: "I do not recall."', hold: 3.4 },
             ],
         },
 
@@ -905,6 +1201,8 @@ export const frenchRevolutionScript: ExperienceScript = {
             epilogue: [
                 { text: 'The King\'s troops restore order, and the National Assembly is never allowed to meet again. Louis XVI reigns, bankrupt and anxious, until a later and bloodier explosion in the 1820s.', hold: 3.8 },
                 { text: 'The Declaration of the Rights of Man is never written. The ideas in it survive in books printed in Amsterdam and smuggled across the border.', hold: 3.5 },
+                { when: 'press-abroad', text: 'One of those books is by the man who left Paris in a coach that summer. The police buy up every copy they can find, and so it is printed again.', hold: 3.4 },
+                { when: 'post-network', text: 'The King’s own post carries them. When the storm comes at last, it travels from town to town at the speed of a fresh horse.', hold: 3.4 },
             ],
         },
         {

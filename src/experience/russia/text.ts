@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { southEn, southKo, southUz } from './south';
 import { storyEn, storyKo, storyUz } from './story';
 
 export const en = {
@@ -35,6 +36,7 @@ export const en = {
     submit: 'Send the accord', close: 'Close', edit: 'Revise',
     revise: 'Revise article', reviseNotice: 'With the new terms, this clause needs a fresh choice.',
     ...storyEn,
+    ...southEn,
 };
 
 export type RussiaText = { [K in keyof typeof en]: string };
@@ -73,6 +75,7 @@ export const uz: RussiaText = {
     submit: 'Bitimni joʻnatish', close: 'Yopish', edit: 'Oʻzgartirish',
     revise: 'Bandni oʻzgartirish', reviseNotice: 'Yangi shartlarga mos taklifni qaytadan tanlang.',
     ...storyUz,
+    ...southUz,
 };
 
 export const ko: RussiaText = {
@@ -109,6 +112,7 @@ export const ko: RussiaText = {
     submit: '협약 전달', close: '닫기', edit: '수정',
     revise: '조항 수정', reviseNotice: '조건이 바뀌었습니다. 이 조항을 다시 선택하세요.',
     ...storyKo,
+    ...southKo,
 };
 
 export const RUSSIA_TEXT = { en, uz, ko };

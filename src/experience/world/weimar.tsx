@@ -19,6 +19,7 @@ import { AdditiveBlending, BufferAttribute, BufferGeometry, CapsuleGeometry, Con
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
+import { HungFlag } from './HungFlag';
 import { Fire } from './parts';
 import { Building } from './Building';
 import { Houses } from './Houses';
@@ -237,12 +238,11 @@ function PresidentStudy() {
             <Bookcase at={[21.9, .2, -5.6]} turn={-Math.PI / 2} w={14} h={15.5} seed={3} />
             <Rug at={[0, .18, 2]} w={27} d={18} pattern={rug('#7a2f28', '#26333a', '#d2b27c')} />
             <Model build={oakDoors} position={[-23, .2, 9]} rotation={[0, Math.PI / 2, 0]} scale={4.6} roughness={.45} metalness={.05} grain="none" />
-            <Painting at={[-11.4, 13, -14.7]} size={[6, 6.6]} seed={6} />
             <Painting at={[11.4, 13, -14.7]} size={[6, 6.6]} seed={11} />
             <Table at={[0, 0.2, -4]} long={13} deep={6.2} high={3.48} legs="drawers" wood="#4f3424" inset="#33473a" scale={4.5} />
             <Chairs style="leather" cloth="#5a2a24" frame="#3a2418" scale={4.4} places={STUDY} />
             <Model build={buildBankerLamp} position={[4.6, 3.7, -4.6]} rotation={[0, Math.PI, 0]} scale={5} roughness={0.35} metalness={0.2} grain="none" />
-            <Flag position={[-15, 0.2, -11]} kind="weimar" height={15} size={1.7} />
+            <HungFlag at={[-12.6, .2, -12.4]} turn={-.2} kind="weimar" height={14.5} long={8.4} />
             <ElectionChart />
             <directionalLight position={[0, 20, -18]} intensity={1.1} color="#fff0d6" />
             <pointLight position={[4.8, 7, -4]} intensity={18} distance={20} color="#ffd59a" />
@@ -392,7 +392,9 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
     const lamps = useMemo<Vec3[]>(() => [[-30, 0, -36], [30, 0, -36], [-30, 0, -4], [30, 0, -4], [-30, 0, 28], [30, 0, 28]], []);
     const torchlight = id === 'torchlight';
     const marching = id === 'dictatorship' || torchlight;
-    const burning = variant === 'fire' && !torchlight;
+    // the general strike: no lamp from the Alps to the Baltic
+    const blackout = id === 'strike-holds';
+    const burning = variant === 'fire' && !torchlight && !blackout;
     const peaceful = ['golden-years', 'quiet-years', 'republic-holds', 'sa-crushed'].includes(id) || ending === 'republic-endures' || ending === 'republic-defended';
     const troops = id === 'army-rule' || ending === 'generals' || ending === 'generals-decree';
     if (variant === '1944') {
@@ -425,7 +427,7 @@ export function Berlin({ variant }: { variant: '1933' | 'fire' | '1944' }) {
             <Surface at={[0, 0.06, -46]} size={[110, 12]} kind="gravel" tile={6} />
             <Reichstag burning={burning} imperial={(marching && !torchlight) || troops} />
             <Grove positions={[[-58, 0, -40], [-62, 0, -18], [-58, 0, 6], [-62, 0, 30], [58, 0, -40], [62, 0, -18], [58, 0, 6], [62, 0, 30], [-74, 0, -70], [76, 0, -72]]} seed={31} />
-            <Lamps points={lamps} height={8} lit={variant === 'fire'} pools={variant === 'fire' ? .11 : undefined} />
+            <Lamps points={lamps} height={8} lit={variant === 'fire' && !blackout} pools={variant === 'fire' && !blackout ? .11 : undefined} />
             {burning && <>
                 <Crowd spots={[{ at: [-18, 0, -20], count: 26, spread: 14, facing: Math.PI }, { at: [20, 0, -16], count: 26, spread: 14, facing: Math.PI }]} palette={civilians} seed={77} />
                 <Model build={cityCar} position={[-9, .05, -40]} rotation={[0, .2, 0]} scale={2.4} roughness={.35} metalness={.25} grain="none" />

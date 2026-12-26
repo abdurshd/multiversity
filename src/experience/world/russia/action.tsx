@@ -65,7 +65,7 @@ function General({ beat }: { beat: string }) {
         <Crowd key={beat} members={members} metre={METRE} drive={shot ? bolt : undefined} />
         {shot && <>
             <Model build={fallenHat} position={[-1.5, FLOOR + .02, 3.4]} rotation={[0, .7, 0]} scale={METRE * 1.5} roughness={.8} metalness={0} grain="none" />
-            <Crowd metre={METRE} members={[{ kind: 'officer-1825', position: [-.4, FLOOR, 1.6], facing: -.6, clip: 'kneel', tint: GREEN }, { kind: 'coat-man', position: [-2.7, FLOOR, 1.8], facing: .5, clip: 'crouch', tint: '#6b5846' }]} />
+            <Crowd metre={METRE} members={[{ kind: 'officer-1825', position: [-.4, FLOOR, 1.6], facing: -.6, clip: 'kneel', tint: GREEN }, { kind: 'victorian-gent', position: [-2.7, FLOOR, 1.8], facing: .5, clip: 'crouch', tint: '#6b5846' }]} />
         </>}
     </>;
 }
@@ -86,7 +86,7 @@ const DRUMMER = { x: -7.7, z: 11.6, facing: .75 };
 function Drummer() {
     const [x, z, f] = [DRUMMER.x, DRUMMER.z, DRUMMER.facing];
     return <>
-        <Crowd metre={METRE} members={[{ kind: 'boy', position: [x, FLOOR, z], facing: f, clip: 'wait', tint: '#3c5a49', size: 1.12 }]} />
+        <Crowd metre={METRE} members={[{ kind: 'muzhik-boy', position: [x, FLOOR, z], facing: f, clip: 'wait', tint: '#3c5a49', size: 1.12 }]} />
         <Model build={drum} position={[x + Math.sin(f) * .5, FLOOR + 1.28, z + Math.cos(f) * .5]} rotation={[.34, f, 0]} scale={METRE * .92} roughness={.5} metalness={.15} grain="none" />
     </>;
 }
@@ -171,24 +171,24 @@ const onSite = (x: number, y: number, z: number): [number, number, number] => {
 };
 const TOWN: Member[] = [
     ...Array.from({ length: 22 }, (_, i): Member => ({
-        kind: ['worker', 'boy', 'cap-worker', 'headscarf-woman', 'boy'][i % 5], position: onSite(-10.6 + (i * 4.7) % 21.4, DECKS[i % 3] + .04, -.9 - (i % 2) * .5), facing: SITE.turn + ((i * 7) % 5 - 2) * .14,
+        kind: ['muzhik', 'muzhik-boy', 'muzhik-2', 'headscarf-woman', 'yamshchik'][i % 5], position: onSite(-10.6 + (i * 4.7) % 21.4, DECKS[i % 3] + .04, -.9 - (i % 2) * .5), facing: SITE.turn + ((i * 7) % 5 - 2) * .14,
         clip: (['urge', 'look', 'sit', 'talk', 'cheer', 'wait'] as const)[i % 6 === 2 ? 1 : i % 6], phase: i * 1.3, tint: wool[i % 6],
     })),
-    ...Array.from({ length: 16 }, (_, i): Member => ({ kind: ['coat-man', 'victorian-woman', 'worker', 'headscarf-woman'][i % 4], position: onSite(-12 + i * 1.6, 0, 10 + (i % 3) * .9), facing: SITE.turn + (i % 3 - 1) * .3, clip: i % 4 ? 'look' : 'talk', phase: i * 2.1, tint: wool[(i * 5) % 6] })),
+    ...Array.from({ length: 16 }, (_, i): Member => ({ kind: ['muzhik', 'winter-woman', 'muzhik-2', 'headscarf-woman'][i % 4], position: onSite(-12 + i * 1.6, 0, 10 + (i % 3) * .9), facing: SITE.turn + (i % 3 - 1) * .3, clip: i % 4 ? 'look' : 'talk', phase: i * 2.1, tint: wool[(i * 5) % 6] })),
     // three boys on the ridge of the hut
-    ...[-1.1, .2, 1.3].map((d, i): Member => ({ kind: 'boy', position: [-19 + d * .1, 5.86, 19.2 + d * 1.5], facing: .7 + i * .2, clip: 'sit', phase: i * 3, tint: wool[i] })),
+    ...[-1.1, .2, 1.3].map((d, i): Member => ({ kind: 'muzhik-boy', position: [-19 + d * .1, 5.86, 19.2 + d * 1.5], facing: .7 + i * .2, clip: 'sit', phase: i * 3, tint: wool[i] })),
 ];
 
 /** The people from the scaffolds among the soldiers, when the line opens. */
 const CROWD: Member[] = Array.from({ length: 46 }, (_, i) => {
     const a = i * 2.399, r = 1.6 + Math.sqrt(i) * 1.26;
-    return { kind: ['coat-man', 'worker', 'headscarf-woman', 'guard-1825', 'cap-worker', 'victorian-woman-2', 'boy'][i % 7], position: [-3.4 + Math.cos(a) * r * .8, FLOOR, 6.4 + Math.sin(a) * r], facing: Math.atan2(-Math.cos(a), -Math.sin(a)) + (i % 3 - 1) * .4,
+    return { kind: ['muzhik', 'yamshchik', 'headscarf-woman', 'guard-1825', 'muzhik-2', 'winter-woman', 'muzhik-boy'][i % 7], position: [-3.4 + Math.cos(a) * r * .8, FLOOR, 6.4 + Math.sin(a) * r], facing: Math.atan2(-Math.cos(a), -Math.sin(a)) + (i % 3 - 1) * .4,
         clip: (['talk', 'listen', 'wait', 'talk2', 'nod', 'urge'] as const)[i % 6], phase: i * 1.9, tint: i % 7 === 3 ? (i % 2 ? '#465a75' : '#4f7563') : wool[i % 6] };
 });
 
 const OFFICERS: Member[] = [
     { kind: 'officer-1825', position: [-10.6, FLOOR, 14.9], facing: 1.9, clip: 'talk', tint: GREEN, phase: 1 }, { kind: 'officer-1825', position: [-8.9, FLOOR, 15.4], facing: -2, clip: 'listen', tint: '#31415c', phase: 4 },
-    { kind: 'coat-man', position: [-10, FLOOR, 16.4], facing: 2.6, clip: 'think', tint: '#54463c', phase: 2 },
+    { kind: 'victorian-gent', position: [-10, FLOOR, 16.4], facing: 2.6, clip: 'think', tint: '#54463c', phase: 2 },
 ];
 
 export function SquareAction({ stage: id, dusk, deserted, leaving }: { stage: string; dusk: boolean; deserted: boolean; leaving: boolean }) {
@@ -199,11 +199,12 @@ export function SquareAction({ stage: id, dusk, deserted, leaving }: { stage: st
     const officers = dusk || mounted, staff = guns || id === 'square';
     const people = useMemo(() => [...TOWN, ...HORSE_GUARDS, ...(officers ? OFFICERS : []), ...(staff ? STAFF : [])], [officers, staff]);
     // Kakhovsky: a tall man in a long coat, at the corner of the regiment
-    const kakhovsky = useMemo((): Member[] => [{ kind: 'coat-man', position: [-7.2, FLOOR, 8.2], facing: id === 'general-shot' ? 2.2 : 2.35, clip: id === 'general-shot' ? 'wait' : 'draw', tint: '#4a4038', phase: 1 }, { kind: 'victorian-man', position: [-8.7, FLOOR, 9.4], facing: 2.3, clip: 'listen', tint: '#3f4a55', phase: 3 }], [id]);
+    const kakhovsky = useMemo((): Member[] => [{ kind: 'victorian-gent', position: [-7.2, FLOOR, 8.2], facing: id === 'general-shot' ? 2.2 : 2.35, clip: id === 'general-shot' ? 'wait' : 'draw', tint: '#4a4038', phase: 1 }, { kind: 'victorian-man', position: [-8.7, FLOOR, 9.4], facing: 2.3, clip: 'listen', tint: '#3f4a55', phase: 3 }], [id]);
     const bishops = useMemo((): Member[] => [{ kind: 'timurid-elder', position: [-4.4, FLOOR, 3.4], facing: -1.4, clip: 'present', tint: '#c9a64c' }, { kind: 'timurid-elder', position: [-3.6, FLOOR, 5], facing: -1.5, clip: 'talk', tint: '#b58f3e', phase: 3 }], []);
     return <>
         {!deserted && <Crowd metre={METRE} members={people} />}
-        {deserted && <Model build={leftBehind} position={[0, FLOOR, 0]} scale={1} roughness={.85} metalness={.05} grain="none" />}
+        {/* what the regiments dropped; swept away long before the walk home of `homeward` */}
+        {deserted && id !== 'homeward' && <Model build={leftBehind} position={[0, FLOOR, 0]} scale={1} roughness={.85} metalness={.05} grain="none" />}
         {!deserted && <Drummer />}
         {mounted && <General beat={id} />}
         {mounted && <Crowd key={id} metre={METRE} members={kakhovsky} />}

@@ -598,6 +598,384 @@
           "speaker": "The Chronicle"
         }
       }
+    },
+    "mail-line": {
+      "place": {
+        "title": "The 38th parallel, near Kaesong",
+        "subtitle": "Spring 1947"
+      },
+      "narration": {
+        "0": {
+          "text": "Spring 1947. The Joint Commission in Seoul is still talking, and the 38th parallel still runs through the fields near Kaesong. A house can stand on one side of it and its well on the other.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "People may not cross it, but letters may. Once a week the postmen of the south and the north meet at a table on the line and exchange their bags. You are Min-su, twenty-two years old, and today is your first time.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-mail": {
+      "prompt": "Carry the bag to the table on the line. Then speak to the postman from the north.",
+      "deeds": {
+        "mailbag": {
+          "verb": "Take the bag",
+          "give": "Hand it over",
+          "name": "Postman from the north",
+          "reply": "Heavier than last week. That is good. As long as the bags are heavy, nobody has been forgotten."
+        }
+      },
+      "murmurs": {
+        "boy": "My ball rolled over there last summer. The soldier threw it back."
+      },
+      "hotspots": {
+        "mail-sign": {
+          "label": "The Sign",
+          "title": "A Line Drawn in Thirty Minutes",
+          "description": "Two American officers chose the 38th parallel on a wall map in August 1945. It crosses seventy-five streams, twelve rivers and more than three hundred roads and paths. This is one of the paths."
+        },
+        "mail-woman": {
+          "label": "A Woman with a Letter",
+          "title": "Two Sisters",
+          "description": "\"My sister lives behind that hill. In the evening I can see the smoke from her kitchen. I have written to her that I am well. Will it be there by Thursday?\""
+        },
+        "mail-post": {
+          "label": "The Postman from the North",
+          "title": "Sign Here",
+          "description": "\"Sign here, comrade, and count them. They say in Pyongyang that the talks in Seoul are nearly over. The big men cannot agree who may sit at the table. We two have managed with this one.\""
+        }
+      }
+    },
+    "ballot-choice": {
+      "title": "Who may sit at the table?",
+      "prompt": "The Joint Commission is about to break up. One side wants to shut out every party that marched against the trusteeship. That would be half the country.",
+      "options": {
+        "everyone-in": {
+          "label": "Let Everybody In",
+          "description": "Seat them all, also those who shouted loudest against you. It will take another year and there will be a fight every morning. At the end there is one ballot box for the whole country."
+        },
+        "break-off": {
+          "label": "Break Off the Talks",
+          "description": "No table is better than one where your own people may not speak. Walk out, and hold an election in the south alone."
+        }
+      }
+    },
+    "open-line": {
+      "place": {
+        "title": "The old line, near Kaesong",
+        "subtitle": "25 June 1950"
+      },
+      "narration": {
+        "0": {
+          "text": "It is Sunday, 25 June 1950. At four in the morning it rains a little on the hills near Kaesong. Nothing else happens.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "For two years the pole has stood upright. Somebody hung the first lantern on it as a joke. Now there is a market here every Sunday, and people come from both sides, because there are no sides.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-open-line": {
+      "prompt": "Your day off. Walk through the market, over the old line, to the woman with the newspaper.",
+      "murmurs": {
+        "melon": "Melons from the south, chestnuts from the north! Together they cost less."
+      },
+      "hotspots": {
+        "open-pole": {
+          "label": "The Pole",
+          "title": "Nobody Took It Down",
+          "description": "The children climb it. The old postman from the north oils the hinge every spring, so that nobody can say it has rusted in place."
+        },
+        "open-stall": {
+          "label": "Father’s Friend",
+          "title": "Sixty Kilometres",
+          "description": "\"You are his son! He was here an hour ago and bought far too many persimmon seedlings. He said that if you come by, you should carry them home. It is only sixty kilometres.\""
+        },
+        "open-paper": {
+          "label": "The Woman with the Newspaper",
+          "title": "Two Generous Friends",
+          "description": "\"Moscow offers us a dam and Washington offers us a railway. Both would also like to leave a few soldiers here to look after them. The cabinet votes tomorrow. What do they say in Seoul?\""
+        }
+      }
+    },
+    "bloc-choice": {
+      "title": "Two generous friends",
+      "prompt": "Korea is one, poor, and lies between three great powers. What does the cabinet answer to Moscow and Washington?",
+      "options": {
+        "no-bases": {
+          "label": "Take Nothing with a Flag on It",
+          "description": "No dam, no railway, no soldiers. You will build more slowly, and what you build will be yours."
+        },
+        "both-gifts": {
+          "label": "Take Both, Without Soldiers",
+          "description": "A Soviet dam in the north, an American railway in the south, and engineers who go home in the evening. If each of them has something to lose here, perhaps neither will break it."
+        }
+      }
+    },
+    "last-mail": {
+      "place": {
+        "title": "The 38th parallel, near Kaesong",
+        "subtitle": "22 June 1950"
+      },
+      "narration": {
+        "0": {
+          "text": "Thursday, 22 June 1950. Two governments, two flags and two armies stand on this road by now. There is still one table on it, and once a week it is laid.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Min-su sees him at once: an old man in white on the other side, forty steps behind the pole. He is not allowed to come nearer. It is his father.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-last-mail": {
+      "prompt": "Bring this week’s bag to the table. The postman from the north has something for you.",
+      "deeds": {
+        "last-bag": {
+          "verb": "Take the bag",
+          "give": "Hand it over",
+          "name": "Postman from the north",
+          "reply": "Next Thursday again, then. Same table."
+        }
+      },
+      "hotspots": {
+        "last-father": {
+          "label": "Your Father",
+          "title": "Forty Steps",
+          "description": "He lifts one arm. You lift yours. He points to his ear and shakes his head: he cannot hear you. So you both stand there for a while and let the guards wait."
+        },
+        "last-guard": {
+          "label": "The Guard",
+          "title": "Weekend Leave",
+          "description": "\"Quiet, except for the dogs. Half my company goes home on leave on Saturday, for the harvest. The officers have a dance in Seoul. You should get some sleep too, postman.\""
+        },
+        "last-letter": {
+          "label": "The Postman from the North",
+          "title": "Half a Photograph",
+          "description": "He counts slowly and pushes an envelope under your list. In it lies your father’s letter, with half of a photograph; Sun-i has the other half. Then he says, without moving his lips: \"They have laid new rails at our station. At night. The trains that come in do not bring post.\""
+        }
+      }
+    },
+    "warning-choice": {
+      "title": "Rails in the night",
+      "prompt": "It is one sentence from a man whose name you do not know. If you repeat it, they will ask who told you.",
+      "options": {
+        "tell-the-army": {
+          "label": "Report It in Seoul",
+          "description": "Go straight to the officer on duty, and leave out where you heard it. It may be nothing. It may be the reason why the trains carry no post."
+        },
+        "call-father-over": {
+          "label": "Write to Your Father",
+          "description": "Scribble it on the back of the list: come tonight, both of you, through the paddies. The postman will carry it forty steps. It is the only delivery you can still be sure of."
+        }
+      }
+    },
+    "explore-last-night": {
+      "place": {
+        "title": "Pusan, below the Yeongdo bridge",
+        "subtitle": "The last night"
+      },
+      "prompt": "A sack of letters lies on the quay, and one fishing boat still takes people to Tsushima. Go to the boat.",
+      "deeds": {
+        "letters": {
+          "verb": "Lift the sack",
+          "give": "Bring it to the boat",
+          "name": "Fisherman",
+          "reply": "Letters? On a night like this? All right. Put them where they stay dry."
+        }
+      },
+      "hotspots": {
+        "night-hill": {
+          "label": "The Hillside",
+          "title": "Everybody’s Last Address",
+          "description": "Half of Korea has fled to this town. Seoul lives on that slope, and Daejeon behind it. Tonight they burn what they cannot carry."
+        },
+        "night-bridge": {
+          "label": "The Bridge",
+          "title": "If We Lose Each Other",
+          "description": "\"If we lose each other, we meet at the bridge in Pusan.\" Every family said it before they left. From tomorrow on it is not a place where one can wait."
+        },
+        "night-boat": {
+          "label": "The Fishing Boat",
+          "title": "One More",
+          "description": "\"I can take one more,\" says the fisherman. \"One man, or the weight of one man. The strait is rough and I have children on board. Quickly.\""
+        }
+      }
+    },
+    "last-boat-choice": {
+      "title": "One more",
+      "prompt": "There is room for one man or for the letters. Beside you stands a schoolgirl who has lost her family in the crowd.",
+      "options": {
+        "send-the-letters": {
+          "label": "The Letters Go",
+          "description": "Four thousand people wrote them, and nobody will ever be able to write them again. You stay on the quay with your empty bag, and the girl stays too."
+        },
+        "send-the-girl": {
+          "label": "The Girl Goes",
+          "description": "Lift her over the side. Put one letter into her hand, the one from your father, so that something is delivered after all."
+        }
+      }
+    },
+    "hungnam-quay": {
+      "place": {
+        "title": "The port of Hungnam",
+        "subtitle": "22 December 1950"
+      },
+      "narration": {
+        "0": {
+          "text": "Hungnam, 22 December 1950. The army has blown up what it cannot take along. The people from the hills and from Hamhung have been standing on the quay for days, at minus twenty degrees.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "The last big ship is the Meredith Victory, a freighter from New York. She has a crew of forty-seven, cabins for twelve passengers, and three hundred tons of jet fuel in her hold.",
+          "speaker": "The Chronicle"
+        },
+        "2": {
+          "text": "Min-su’s sister Sun-i is seventeen. She was at school in Hamhung when the war came. Half of a photograph is sewn into the lining of her coat. Now you are Sun-i.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-hungnam": {
+      "prompt": "Find a way onto the ship. Somebody by the fires may need two free hands.",
+      "deeds": {
+        "bundle": {
+          "verb": "Lift the bundle",
+          "give": "Set it on the pallet",
+          "name": "Old woman from Hamhung",
+          "reply": "It is only rice bowls. Eight of them. I counted wrong when I packed, we are seven now."
+        }
+      },
+      "murmurs": {
+        "sailor": "Forty-seven of us. And we have not even got enough water for ourselves."
+      },
+      "hotspots": {
+        "quay-fire": {
+          "label": "The Family at the Fire",
+          "title": "Eleven Days on Foot",
+          "description": "\"We walked here from Changjin, behind the soldiers. When we stopped, they stopped. We left the ox, then the quilts, then the big pot. Grandmother said: not the children. So here we all are.\""
+        },
+        "quay-doctor": {
+          "label": "Doctor Hyun",
+          "title": "\"They Will Be Killed\"",
+          "description": "Doctor Hyun Bong-hak was born in this province and interprets for the American general. He has asked him the same question every day for a week. First the answer was no. Then it was: a few thousand. Today it was: whatever fits on the ships."
+        },
+        "quay-hoist": {
+          "label": "The Cargo Pallet",
+          "title": "Sixteen at a Time",
+          "description": "There are no stairs for so many. So the sailors lift them like freight, sixteen at a time, over the rail and down through the hatch. Nobody screams. They hold on to one another and look up."
+        },
+        "quay-gangway": {
+          "label": "The Man in the Dark Coat",
+          "title": "The Captain Is Counting",
+          "description": "At the foot of the gangway stands the captain. He came down with his field glasses and saw the crowd to the end of the quay. Now a colonel is asking him, in English, how many. You know the word. He does not answer yet."
+        }
+      }
+    },
+    "larue-choice": {
+      "title": "How many?",
+      "prompt": "You are Captain Leonard LaRue. There is no doctor on board, no heating in the holds and hardly any food. The harbour is mined, and one spark is enough for the fuel.",
+      "options": {
+        "take-everybody": {
+          "label": "As Many as Can Stand",
+          "description": "Open all five holds. Leave the guns and the crates on the quay. Take people until there is no floor left, and then the deck."
+        },
+        "take-some": {
+          "label": "Two Hundred, on Deck",
+          "description": "You answer for this ship and forty-seven men. Take the women with small children, keep the fuel away from the fires, and sail before dark."
+        }
+      }
+    },
+    "meredith": {
+      "narration": {
+        "0": {
+          "text": "It takes all night and half the morning. When the hatches close, there are fourteen thousand people on a ship built for twelve passengers. They stand shoulder to shoulder in the dark, on five decks.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Behind them the harbour goes up. Three days later the ship reaches the island of Geoje. It is Christmas. Nobody has died on board, and five children have been born.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "left-on-quay": {
+      "narration": {
+        "0": {
+          "text": "The ship sails at dusk with two hundred and four people on deck. Those who stay behind do not shout. They watch her until she is a small light, and then they look at the hills.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Sun-i gets away on the last landing craft, sitting on a heap of coal between two sailors. She never says a word about the others. In 1983 she still wakes up when a ship’s horn sounds at night.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "bridge-wall": {
+      "place": {
+        "title": "Pusan, below the Yeongdo bridge",
+        "subtitle": "Summer 1951"
+      },
+      "narration": {
+        "0": {
+          "text": "Pusan, summer 1951. The town has room for three hundred thousand people. A million live here now, in huts of crates and flattened tins, all the way up the hills.",
+          "speaker": "The Chronicle"
+        },
+        "1": {
+          "text": "Everybody who fled had agreed on the same place: if we lose each other, we meet at the bridge. So the wall below the bridge has become the longest letter in Korea. Min-su reads it on his round, every day.",
+          "speaker": "The Chronicle"
+        }
+      }
+    },
+    "explore-bridge": {
+      "prompt": "Write a note to Sun-i and pin it to the wall. There is a boy by the bridge whom nobody has fetched.",
+      "deeds": {
+        "note": {
+          "verb": "Write a note",
+          "give": "Pin it up",
+          "name": "Woman beside you",
+          "reply": "Higher. The children take the low ones to draw on."
+        }
+      },
+      "murmurs": {
+        "fish": "Mackerel! Caught this morning! Have you seen a man with a scar here?"
+      },
+      "hotspots": {
+        "bridge-teller": {
+          "label": "The Fortune Teller",
+          "title": "He Is Alive",
+          "description": "\"For your sister? Give me the year and the hour. She is alive, and near the water.\" He says it to everybody. In half a year nobody has asked for the money back."
+        },
+        "bridge-lift": {
+          "label": "The Lifting Bridge",
+          "title": "Twice a Day",
+          "description": "Twice a day the bridge rises for the ships, and the trams wait. For a quarter of an hour nobody can go anywhere. It is the best time to look into faces."
+        },
+        "bridge-market": {
+          "label": "The Market",
+          "title": "Everything Is for Sale",
+          "description": "Army soup, army blankets, one shoe, a wedding ring, a violin without strings. \"That violin came all the way from Pyongyang,\" says the woman. \"On my back. I cannot play it.\""
+        },
+        "bridge-boy": {
+          "label": "The Boy by the Post",
+          "title": "He Knows Two Things",
+          "description": "He is six or seven and has been here since January. He knows that he must not leave the bridge, because his mother told him so. And he knows that his left hand was burnt by a kettle. He does not know the name of his village."
+        }
+      }
+    },
+    "boy-choice": {
+      "title": "The boy at the bridge",
+      "prompt": "In Daegu there is a children’s home with a stove and a school, and a mail truck leaves at noon. But his mother told him to wait here.",
+      "options": {
+        "boy-to-daegu": {
+          "label": "Take Him to Daegu",
+          "description": "Another winter by the water and nobody will need to look for him. Pin a second note to the wall: where he is, and what happened to his left hand."
+        },
+        "boy-at-wall": {
+          "label": "Let Him Wait",
+          "description": "A mother’s word is an address. Find him a bed with the woman from the fish stall, hang a sign round his neck, and look in on him every day."
+        }
+      }
     }
   },
   "characters": {
@@ -632,6 +1010,18 @@
     "usher": {
       "name": "Studio usher",
       "role": "Calls the numbers at the doors of KBS"
+    },
+    "suni": {
+      "name": "Sun-i",
+      "role": "Min-su’s sister, seventeen, at school in Hamhung"
+    },
+    "larue": {
+      "name": "Captain Leonard LaRue",
+      "role": "Master of the freighter Meredith Victory"
+    },
+    "minsu-young": {
+      "name": "Min-su",
+      "role": "Postman in Jongno, Seoul"
     }
   },
   "title": "The 38th Parallel",
@@ -757,7 +1147,19 @@
       "nukes": "Census · Whole cities lie at risk.",
       "fire-macarthur": "Min-su · A new commander could reopen talks.",
       "on-air": "Photograph · One edge is torn.",
-      "give-place": "List · Her number is four days old."
+      "give-place": "List · Her number is four days old.",
+      "everyone-in": "Min-su · One address book is enough.",
+      "break-off": "Minutes · No date set for the next meeting.",
+      "no-bases": "Min-su · We will walk a little longer.",
+      "both-gifts": "Contract · Two languages, two seals, no garrisons.",
+      "tell-the-army": "Duty book · A postman spoke of trains. Filed.",
+      "call-father-over": "Min-su · He nodded. Then he shook his head.",
+      "send-the-letters": "Min-su · Somebody will read them.",
+      "send-the-girl": "Fisherman · She weighs nothing at all.",
+      "take-everybody": "Deck log · Loading passengers. Number not known.",
+      "take-some": "Deck log · 204 persons on deck. Weather fair.",
+      "boy-to-daegu": "Waybill · One boy, no address, to be kept warm.",
+      "boy-at-wall": "Sign · My mother comes from the north. I am here."
     },
     "news": {
       "inchon": "A boat brings the first mailbag back to Incheon.",
@@ -767,7 +1169,19 @@
       "nukes": "Delivery stops. Min-su carries the address book home.",
       "fire-macarthur": "The post office takes names for a family inquiry service.",
       "on-air": "The post office in Jongno has a television set on the counter today. Nobody comes for stamps.",
-      "give-place": "In Daegu a bus stands at its stop with the doors open. The driver has gone to the telephone."
+      "give-place": "In Daegu a bus stands at its stop with the doors open. The driver has gone to the telephone.",
+      "everyone-in": "At the table near Kaesong the two postmen count the bags together.",
+      "break-off": "The Joint Commission has gone home. The mail still crosses the line, once a week.",
+      "no-bases": "In Jongno the schoolchildren collect iron for the first Korean rails.",
+      "both-gifts": "A Russian and an American are looking for the same post office in Seoul.",
+      "tell-the-army": "The duty officer thanked Min-su politely and looked at the clock. It was nearly the weekend.",
+      "call-father-over": "Min-su waited in the paddies until it grew light. Only the frogs came.",
+      "send-the-letters": "In Tsushima a fisherman hangs four thousand letters up to dry.",
+      "send-the-girl": "A schoolgirl from Pusan goes from door to door in Tsushima with a letter that is not hers.",
+      "take-everybody": "In Seoul Min-su reads that a freighter is coming south with a whole town on board.",
+      "take-some": "The post from Hungnam has stopped. The last bag came without a list.",
+      "boy-to-daegu": "The driver of the mail truck lets the boy hold the wheel on the straight road to Daegu.",
+      "boy-at-wall": "Every noon the boy by the bridge asks the postman whether there is anything for him."
     }
   },
   "memories": {
@@ -785,6 +1199,51 @@
     },
     "4": {
       "text": "In the signal log of that September morning one message stands in an unknown hand. Every ship had answered it."
+    },
+    "5": {
+      "text": "The register of a children’s home in Daegu has a line from the summer of 1951: \"Boy, about six, burn on the left hand, came with the post.\" In 1983 a bus driver asked to see it."
+    },
+    "6": {
+      "text": "The boy with the burnt hand waited at the bridge for three winters. Then he took the bus to Daegu, liked it, and stayed with the bus."
+    },
+    "7": {
+      "text": "Captain LaRue went ashore in 1954 and became a monk. He said that he often thought of that voyage, and that he still did not know how so small a vessel could hold so many people."
+    },
+    "8": {
+      "text": "Fourteen thousand people had fitted into a ship of that size once, an engineer worked out later. Nobody wanted to know on which page of the log it had stood."
+    },
+    "9": {
+      "text": "In a kitchen in Pusan there were eight rice bowls from Hamhung. Seven were used. The eighth was washed every evening with the others."
+    },
+    "10": {
+      "text": "In the duty book for 22 June 1950 stands one line in pencil: \"Postman reports trains without post.\" It was read in July."
+    },
+    "11": {
+      "text": "In the empty house near Kaesong a slip of paper lay under a stone for years. It said: come tonight. On the back somebody had written: the persimmons are not ripe yet."
+    },
+    "12": {
+      "text": "A mailbag from the 38th parallel hangs in the postal museum in Seoul. It is patched with cloth from both sides."
+    },
+    "13": {
+      "text": "The last bag that crossed the 38th parallel was never opened. The war came before the letters were sorted."
+    },
+    "14": {
+      "text": "Sun-i had passed the wall below the bridge a hundred times. She had read the low notes. Her brother’s hung at the top."
+    },
+    "15": {
+      "text": "The first train that Koreans had built without help was two hours late in Seoul. The people on the platform clapped all the same."
+    },
+    "16": {
+      "text": "The Russian who built the dam and the American who built the railway played chess by post for thirty years, over the post office in Kaesong."
+    },
+    "17": {
+      "text": "Four thousand Korean letters lie in a temple on Tsushima. Once a year somebody comes, reads one aloud on the beach towards Pusan, and puts it back."
+    },
+    "18": {
+      "text": "The girl from the last boat became a teacher in Osaka. She kept a letter that was not addressed to her and looked for its owner all her life."
+    },
+    "19": {
+      "text": "The fisherman could not read Korean. He dried the letters one by one all the same, and never told anybody how many had been wet with something else than sea water."
     }
   }
 }

@@ -1,4 +1,6 @@
 import type { ExperienceScript } from '../types';
+import { narva } from '../acts/narva';
+import { viskuli } from '../acts/viskuli';
 
 /** Fictional liaison simulation; factual checkpoints and counterfactual outcomes are explicit. */
 export const ussrCollapseScript: ExperienceScript = {
@@ -14,6 +16,16 @@ export const ussrCollapseScript: ExperienceScript = {
   },
   memories: [
     { when: 'tea-for-the-crew', text: 'The driver of the tank with the flag went home in September. In his bag he found an enamel mug that belonged to nobody in his crew.' },
+    { when: 'by-hand', text: 'In Narva they still talk about the morning when fifty people stood in a row across the bridge. By now at least two hundred of them say that they carried the first sack.' },
+    { when: 'first-paper', text: 'The page from the bridge was used until the spring. In the box for the country of origin, every copy says Kingisepp.' },
+    { when: 'flour-stays', text: 'Anton’s mother has kept the sledge. She does not speak about that December.' },
+    { when: 'first-sack', text: 'On the wall of a bakery in Narva hangs an empty flour sack. Under it somebody has written: this one came by sledge.' },
+    { when: 'flour-early', text: 'The lorry from Kingisepp came before six. The baker of Narva has set her clock ten minutes fast ever since, in case it happens again.' },
+    { when: 'flour-late', text: 'That morning the bread in Narva came out of the oven at nine. People ate it hot, in the street, and nobody complained.' },
+    { when: 'copy-filed', text: 'The spare copy lies in a grey folder with a number on it. Three people have asked for it so far.' },
+    { when: 'copy-told', text: 'One of the drivers learned the page by heart that evening. He recites it to his grandchildren, and he always stops at the word “open”.' },
+    { when: 'copy-burnt', text: 'Ten years later a historian asked for the spare copy. She was given an empty folder that smelled of smoke.' },
+    { when: 'carried-typewriter', text: 'The typewriter went back to the office of the nature reserve. For years it was used for letters about hay for the bison, with one letter that sticks.' },
   ],
   "beats": {
     "coup": {
@@ -124,6 +136,7 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "aug-leaflets",
+          "person": true,
           "icon": "📄",
           "position": [23.45, 3.32, 11.2],
           "label": "Leaflets",
@@ -143,6 +156,7 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "aug-crew",
+          "person": true,
           "icon": "🌼",
           "position": [-5.95, 5.42, 19.95],
           "label": "The crew that turned",
@@ -181,6 +195,7 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "aug-line",
+          "person": true,
           "icon": "🤝",
           "position": [10.85, 4.55, -16.45],
           "label": "The gap in the barricade",
@@ -570,6 +585,7 @@ export const ussrCollapseScript: ExperienceScript = {
       "hotspots": [
         {
           "id": "mandates",
+          "person": true,
           "icon": "🤝",
           "position": [-14.61, 3.32, -12.44],
           "label": "Republic delegations",
@@ -745,6 +761,7 @@ export const ussrCollapseScript: ExperienceScript = {
       "hotspots": [
         {
           "id": "freight",
+          "person": true,
           "icon": "🚂",
           "position": [-7.61, 1.99, -3.26],
           "label": "Freight ledger",
@@ -764,6 +781,7 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "households",
+          "person": true,
           "icon": "🏠",
           "position": [12.18, 1.91, -11.85],
           "label": "Social guarantees",
@@ -783,6 +801,7 @@ export const ussrCollapseScript: ExperienceScript = {
         },
         {
           "id": "rights",
+          "person": true,
           "icon": "📜",
           "position": [-0.4, 1.94, -3.24],
           "label": "Rights memorandum",
@@ -874,7 +893,7 @@ export const ussrCollapseScript: ExperienceScript = {
           "flags": [
             "rights"
           ],
-          "next": "december"
+          "next": "flour-call"
         },
         {
           "id": "defer",
@@ -887,7 +906,7 @@ export const ussrCollapseScript: ExperienceScript = {
           "flags": [
             "defer"
           ],
-          "next": "december"
+          "next": "flour-call"
         }
       ]
     },
@@ -1052,7 +1071,9 @@ export const ussrCollapseScript: ExperienceScript = {
     "ending": {
       "kind": "ending",
       "id": "ending"
-    }
+    },
+    ...narva,
+    ...viskuli
   },
   "endings": [
     {

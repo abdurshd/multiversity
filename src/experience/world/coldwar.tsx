@@ -23,6 +23,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '../types';
 import { Flag } from './civilwar';
+import { HungFlag } from './HungFlag';
 import { Grove, Surface } from './greatwar/scenery';
 import { TankProp } from './ww2';
 import { Mood } from '../look/Mood';
@@ -33,6 +34,7 @@ import { MountainChain } from './korea/scenery';
 import { groundNoise, pavingTexture, softSprite } from './textures';
 import { mulberry32 } from './parts';
 import { townsfolk } from '../people/casting';
+import { Notable } from '../people/Figures';
 import { Painting } from './modern/Painting';
 import { b, Column, Crowd, InstancedBoxes, Lamps, SmokeColumn, TextPlate, useStage } from './modern/kit';
 import { BriefingBoard, Freighter, MissileLauncher, Palms, Sedan, Skymaster, Submarine, Truck } from './coldwar/props';
@@ -103,7 +105,7 @@ function CandyDrop({ center }: { center: Vec3 }) {
     );
 }
 
-function Airfield({ soviet, busy }: { soviet: boolean; busy: boolean }) {
+function Airfield({ soviet, busy, leaving }: { soviet: boolean; busy: boolean; leaving: boolean }) {
     const apron = useMemo(() => {
         const { map, bump, span } = tarmac('#8f8d86'), sheets = { map: map.clone(), bump: bump.clone() };
         for (const t of [sheets.map, sheets.bump]) t.repeat.set(240 / span, 150 / span);
@@ -133,7 +135,12 @@ function Airfield({ soviet, busy }: { soviet: boolean; busy: boolean }) {
                 <InstancedBoxes shadow items={sacks} />
                 <InstancedBoxes items={fence} />
 
-                <CandyDrop center={[26, 2, 10]} />
+                {!leaving && <CandyDrop center={[26, 2, 10]} />}
+                {leaving && <>
+                    <Notable model="c-officer" tint="#6d5a40" at={[-13.5, .1, -15.5]} facing={.5} metre={1.76} clip="wait" />
+                    <Notable model="c-scarf-woman" tint="#7a6a58" at={[25, .1, 7]} facing={-1.1} metre={1.76} clip="listen" /><Notable model="c-elder-coat" tint="#5d5248" at={[26.6, .1, 8.6]} facing={-1.4} metre={1.76} clip="look" />
+                    <Notable model="c-suit-hat" tint="#6b6255" at={[-1.5, .1, -35.6]} facing={.1} metre={1.76} clip="read" />
+                </>}
                 <Skymaster at={[0, 22, -18]} fly={{ period: 16, phase: 0, from: 240, to: -260, high: 46 }} />
                 {busy && <>
                     <Skymaster at={[0, 27, -34]} fly={{ period: 16, phase: 0.45, from: 240, to: -260, high: 46 }} />
@@ -295,7 +302,7 @@ export function Berlin1948() {
     const soviet = id === 'berlin-lost' || (ending?.startsWith('soviet-victory') ?? false);
     return (
         <group>
-            <Airfield soviet={soviet} busy={id === 'airlift' || id === 'intro'} />
+            <Airfield soviet={soviet} busy={id === 'airlift' || id === 'intro'} leaving={id === 'explore-last-planes' || id === 'seats-choice'} />
             {id === 'berlin-lost' && <Aftermath />}
             <hemisphereLight args={['#e2e6ea', '#5e5c52', 0.22]} />
         </group>
@@ -359,12 +366,12 @@ function CabinetRoom({ kremlin }: { kremlin: boolean }) {
             <ConferenceTable cloth={kremlin ? '#3e6248' : undefined} />
             {kremlin
                 ? <>
-                    <Flag position={[-7, 0, -16]} kind="ussr" height={10} size={1.1} />
+                    <HungFlag at={[-7, .2, -16]} kind="ussr" height={10} />
                     <Chandelier at={[0, 17, -3]} scale={4.4} />
                     <Bookcase at={[23, .2, -9]} turn={-Math.PI / 2} w={9} h={11.5} wood="#5b3a26" seed={5} />
                 </>
                 : <>
-                    <Flag position={[-7, 0, -16]} kind="us-1960" height={10} size={1.1} />
+                    <HungFlag at={[-7, .2, -16]} kind="us-1960" height={10} />
                     <BriefingBoard at={[-14, 0, -12]} heading={0.45} kind="photos" />
                     <BriefingFiles />
                     <BriefingBoard at={[14, 0, -12]} heading={-0.45} kind="range" />

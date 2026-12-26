@@ -25,7 +25,7 @@ import type { Helmet, Vec3 } from '../types';
 import { useExperience } from '../store';
 import { groundNoise } from './textures';
 import { Mood } from '../look/Mood';
-import { Plume, Rain } from './ww2/atmosphere';
+import { Plume } from './ww2/atmosphere';
 import { Sea } from '../look/Sea';
 import { CarrierDeck, CarrierIsland, PacificCarrier, ShipMotion, Wake } from './ww2/naval';
 import { DesertGround, DetailMesh, ImpactScars, OmahaTerrain, Woodland, type Detail } from './ww2/terrain';
@@ -512,7 +512,6 @@ export function Southwick1944() {
                 <Flag position={[25, 0, -20]} kind="uk" height={12} size={1.1} />
                 <Portrait officer="eisenhower" position={[1, 0, -12]} facing={.34} gesture="papers" />
                 <Trees count={45} innerRadius={64} outerRadius={143} seed={71} />
-                <Rain center={[0, 0, -7]} />
                 <pointLight position={[-4, 4, -15]} color="#ffc288" intensity={24} distance={18} />
         </group>
     );
@@ -550,8 +549,6 @@ export function Channel1944() {
             <LandingCraft position={[-3, 1.1, 2]} rotation={.5} gale crewed />
             <LandingCraft position={[-26, 1.1, -14]} rotation={.36} gale crewed />
             {!reduced && <LandingCraft position={[22, 1.1, -24]} rotation={.62} gale crewed />}
-            <Rain center={[4, 0, 0]} span={90} />
-            <Rain center={[0, 0, -60]} span={160} />
             <BarrageBalloon position={[-46, 40, -60]} />
             <BarrageBalloon position={[66, 46, -110]} phase={2} />
         </group>

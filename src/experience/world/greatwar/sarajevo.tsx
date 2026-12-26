@@ -19,6 +19,7 @@ import { AXLES, buildCarWheel, buildPhaeton, buildStall, buildTram, TREAD } from
 import { buildBunting, buildCorners, buildMosque, SARAJEVO_METRE, TOWN } from './sarajevoKit';
 import { Sea } from '../../look/Sea';
 import { Batch, Grove, Surface, type Placement } from './scenery';
+import { Notable } from '../../people/Figures';
 import { PeriodFigure } from './people';
 
 const carLocation: Vec3 = [-14, 0.15, -17];
@@ -81,7 +82,7 @@ export function Motorcar({ at, angle = 0, scale = 1, incident = false, moving = 
                 <meshStandardMaterial color="#dbe9e6" transparent opacity={0.16} roughness={0.05} depthWrite={false} side={THREE.DoubleSide} />
             </mesh>
             <group ref={wheels}>{CAR_WHEELS.map(({ at: spot }, i) => <group key={i} position={spot}><Model build={buildCarWheel} roughness={0.6} metalness={0.12} /></group>)}</group>
-            <PeriodFigure at={[0.36, 0.9, 0.02]} wardrobe="driver" coat="#5c6458" scale={0.92} />
+            <Notable model="lojka" at={[0.36, 0.9, 0.02]} metre={.984} clip="sit" />
             <PeriodFigure at={[-0.38, 0.9, 0.02]} wardrobe="officer" coat="#8fa0ad" scale={0.92} pose="seated" />
             <PeriodFigure at={[-0.38, 0.94, -1.42]} wardrobe="archduke" pose={incident ? 'recoil' : 'lean'} scale={0.95} />
             <PeriodFigure at={[0.4, 0.94, -1.42]} wardrobe="sophie" pose={incident ? 'recoil' : 'seated'} scale={0.88} />
@@ -140,7 +141,7 @@ function LatinBridge() {
 
 /** Bystanders who move when the car does. The first two are the student with the pistol and the man beside him. */
 const crowd: { at: Vec3; coat: string; facing: number; scale: number; kind: string }[] = [
-    { at: [-20.8, 0.1, -17.2], coat: '#4b5054', facing: 0.9, scale: 1.24, kind: 'cap-man' },
+    { at: [-20.8, 0.1, -17.2], coat: '#4b5054', facing: 0.9, scale: 1.24, kind: 'princip' },
     { at: [-20, 0.1, -20], coat: '#8d7f6c', facing: 1.1, scale: 1.3, kind: 'victorian-man-2' },
     { at: [-9.1, 0.1, -17.9], coat: '#c9bda4', facing: -1.2, scale: 1.29, kind: 'fez-man' },
     { at: [-7.6, 0.1, -20.2], coat: '#d9b7ac', facing: -1.15, scale: 1.22, kind: 'victorian-woman-3' },
@@ -227,8 +228,8 @@ function StreetWitness({ person, index, incident, escape }: { person: typeof cro
     });
     return (
         <group ref={marker} position={person.at}>
-            <PeriodFigure at={[0, 0, 0]} facing={person.facing} scale={person.scale} coat={person.coat} kind={person.kind}
-                pose={incident ? index < 2 ? 'reach' : index < 6 ? 'recoil' : 'stand' : index === 1 ? 'lean' : 'stand'} />
+            {person.kind === 'princip' ? <Notable model="princip" at={[0, 0, 0]} facing={person.facing} metre={1.07 * person.scale} clip={incident ? 'present' : 'wait'} mood="stern" /> : <PeriodFigure at={[0, 0, 0]} facing={person.facing} scale={person.scale} coat={person.coat} kind={person.kind}
+                pose={incident ? index < 2 ? 'reach' : index < 6 ? 'recoil' : 'stand' : index === 1 ? 'lean' : 'stand'} />}
         </group>
     );
 }
@@ -292,7 +293,7 @@ export function SarajevoStreet({visiting=false}:{visiting?:boolean}) {
             {/* 1917: the reservists of the city march down to the station along the quay */}
             {leaving && <Column kind="soldier-1914" from={[34, -25.2]} to={[-46, -25.2]} files={2} ranks={40} gap={1.5} metre={SARAJEVO_METRE} pace={1.1} tint="#8d99a5" />}
             {leaving && <><Crowd members={MOTHER} metre={SARAJEVO_METRE} /><mesh position={[-21.8, 1.5, -21.42]} castShadow><boxGeometry args={[.46, .26, .34]} /><meshStandardMaterial color="#a98a5c" roughness={.9} /></mesh></>}
-            {crowd.filter(p=>!visiting||Math.abs(p.at[0]+24)>5).map((person, index) => <StreetWitness key={index} person={person} index={index} incident={incident} escape={escape} />)}
+            {crowd.filter(p => !visiting || p.kind === 'princip' || Math.abs(p.at[0] + 24) > 5).map((person, index) => <StreetWitness key={index} person={person} index={index} incident={incident} escape={escape} />)}
             {incident && narration >= 1 && <PeriodFigure at={[-12, 0.2, -21.1]} facing={-0.2} coat="#8d9db0" kind="officer-1914" pose="reach" scale={1.3} />}
         </group>
     );

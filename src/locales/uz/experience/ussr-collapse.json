@@ -22,6 +22,22 @@
         "answer": "Yaqin atrofdagi oilalar yoqilgʻini birinchi boʻlib olishi mumkin. Bu ssenariyda qoʻshni tomon ham oʻz yuklarini ushlab qolsa, qaytish yoʻli uziladi.",
         "source": "Office of the Historian · Soviet Union",
         "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+      },
+      "narva-bridge": {
+        "place": "Narva va Ivangorod · 1991-yil dekabr",
+        "context": "Sovet Ittifoqi Estoniya mustaqilligini 1991-yil 6-sentyabrda tan oldi. Narva bilan Ivangorod deyarli bitta shahar boʻlib yashagan, avtobusi ham, suv tarmogʻi ham bir edi. Endi daryoning oʻrtasidan davlat chegarasi oʻtdi.",
+        "question": "Chegara ochilishi uchun avval nima kerak?",
+        "answer": "Ikkala tomon ham biladigan qoida. Bu sahnadagi yuk mashinasi, novvoyxona va yosh xodim oʻylab topilgan. Navbatlar, bojxona oʻrnini bosgan vagonchalar va shosha-pisha yozilgan blankalar esa oʻsha qishning kundalik hayoti edi.",
+        "source": "Ivangorod qalʼasi",
+        "url": "https://en.wikipedia.org/wiki/Ivangorod_Fortress"
+      },
+      "viskuli-hall": {
+        "place": "Viskuli · 1991-yil 8-dekabr",
+        "context": "Rossiya, Ukraina va Belarus rahbarlari Mustaqil Davlatlar Hamdoʻstligi haqidagi bitimni shu yerda imzoladi. Mashinistka Yevgeniya Pateychukni oʻsha kuni ertalab qoʻriqxonadan olib kelishgan edi.",
+        "question": "Sovet Ittifoqi bitta uchrashuv bilan tugaganmi?",
+        "answer": "Uchrashuv allaqachon boʻlib oʻtgan ishni qogʻozga tushirdi. Ukraina bir hafta oldin mustaqillikka ovoz bergan, Boltiqboʻyi davlatlari sentyabrda tan olingan edi. 21-dekabrda Olmaotada yana sakkiz respublika qoʻshildi.",
+        "source": "Belovej bitimi",
+        "url": "https://en.wikipedia.org/wiki/Belovezha_Accords"
       }
     }
   },
@@ -329,6 +345,315 @@
         }
       }
     },
+    "flour-call": {
+      "place": {
+        "title": "Yigʻilish zali",
+        "subtitle": "1991-yil 3-dekabr, tun"
+      },
+      "narration": {
+        "0": {
+          "text": "Tungi soat oʻn bir. Telefonlar kechqurundan beri bu zaldagi hech kim topib berolmaydigan narsalarni soʻraydi. Oxirgi qoʻngʻiroq Narvadan, yangi Estoniya chegarasining narigi tomonidan. U yerdagi novvoyxonada bir kunlik un qolibdi."
+        },
+        "1": {
+          "speaker": "Anton",
+          "text": "Onam edi. Kechasi hech qachon qoʻngʻiroq qilmasdi, qimmat deb."
+        },
+        "2": {
+          "text": "Oltmish qop un chegaradan yarim soat beridagi Kingiseppda turibdi. Hujjatlar imzolangan, yuk ortilgan, faqat haydovchi yoʻq. Siz bunaqa mashinani armiyada haydagansiz. Anton allaqachon paltosini kiyib oldi."
+        }
+      }
+    },
+    "flour-road": {
+      "place": {
+        "title": "Narva yoʻli",
+        "subtitle": "1991-yil 5-dekabr, tong otmasdan"
+      },
+      "prompt": "Chegaraga oltmish qop un olib ketyapsiz. A va D bilan buriling, W tezlatadi, S sekinlatadi. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "speaker": "Anton",
+          "text": "Onam pechni soat oltida yoqadi. Un bormi, yoʻqmi, farqi yoʻq."
+        },
+        "1": {
+          "speaker": "Dehqon",
+          "text": "Biyaga qarang! Chegara boʻlmagan zamonda ham u shu yoʻldan bozorga borardi!"
+        },
+        "2": {
+          "text": "Bir yuk mashinasi ariqqa tushib ketibdi. Haydovchisi oʻtavering deb qoʻl siltaydi, traktor kelyapti ekan."
+        },
+        "3": {
+          "speaker": "Yuk mashinasi haydovchisi",
+          "text": "Yakshanbadan beri turibmiz! Apelsinlarim muzlab qoldi!"
+        },
+        "4": {
+          "speaker": "Anton",
+          "text": "Ana, Ivangorod chiroqlari. Ilgari bu yerdan sutga oʻtib kelardim."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Yuk mashinasi haydovchisi",
+          "text": "Unmi? Unda yonimizdan oʻting, toʻgʻri oldinga boring. Bu yerda nonning yoʻlini hech kim toʻsmaydi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Soat oltiga yigirma daqiqa bor. Daryoning narigi tomonida bitta deraza yoritilgan, odamlar uning oldida allaqachon navbatda."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Yuk mashinasi haydovchisi",
+          "text": "Unmi? Oʻtib keting. Lekin u yoqda pechlar soat oltida yoqilgan."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Soat oltidan ancha oʻtgan. Daryoning narigi tomonida bitta deraza yoritilgan. Oldidagi navbatga kutib turinglar deyishgan."
+        }
+      }
+    },
+    "narva-bridge": {
+      "place": {
+        "title": "Ivangoroddagi koʻprik",
+        "subtitle": "1991-yil 5-dekabr, tong otmasdan"
+      },
+      "prompt": "Oltmish qop un va yoʻlni toʻsgan yogʻoch",
+      "deeds": {
+        "sack": {
+          "verb": "Bir qop unni olish",
+          "give": "Chanaga qoʻyish",
+          "name": "Antonning onasi",
+          "reply": "Ehtiyot qilsam, toʻqson dona non chiqadi. Chanani hech kim yuk mashinasi deyolmaydi-ku. Endi anavi yigitga ayting, bir daqiqa daryoga qarab tursin."
+        }
+      },
+      "murmurs": {
+        "sister": "Singlim narigi qirgʻoqda turadi. Kuzdan beri chet elda yashayapti ekan.",
+        "rules": "Uch kishidan soʻradim, toʻrt xil qoida aytishdi."
+      },
+      "hotspots": {
+        "nb-drivers": {
+          "label": "Olov atrofidagi haydovchilar",
+          "title": "Yakshanbadan beri",
+          "description": "Birida sovet hujjati bor, birida Rossiyaniki, uchinchisiga esa hujjat kerak emas deyishgan. Hech birining aybi yoʻq. Apelsin kelgan yashiklarni yoqib isinishyapti."
+        },
+        "nb-officer": {
+          "label": "Bojxona xodimi",
+          "title": "Muhr tutgan muallim",
+          "description": "U yigirma toʻrt yoshda, avgustgacha maktabda jismoniy tarbiyadan dars bergan. Blankani oʻtgan hafta mashinkada yozishgan. Nonni oʻtkazsam boʻladi, deydi u, faqat kimdir qaysi davlatdan kelganini aytib bersin."
+        },
+        "nb-mother": {
+          "label": "Chana tortgan ayol",
+          "title": "Antonning onasi",
+          "description": "U koʻprikdan piyoda oʻtib keldi, Antonning bolalikdagi chanasini ham tortib kelibdi. Unga bir qop sigʻadi. Pech qizib turibdi, deydi u, qizigan pechning boʻsh turganiga esa chidayolmaydi."
+        },
+        "nb-river": {
+          "label": "Ikki qalʼa",
+          "title": "Besh yuz yil",
+          "description": "Narigi qirgʻoqda daniyaliklar va nemis ritsarlari qurgan Herman qalʼasi turibdi. Orqangizda Ivan III 1492-yilda asos solgan Ivangorod. Shundan beri ular bir-biriga tikilib turadi. Shu kuzgacha odamlar u yoqdan bu yoqqa sutga qatnardi."
+        },
+        "nb-pole": {
+          "label": "Toʻsiq",
+          "title": "Qoidani hech kim bilmaydi",
+          "description": "Uni seshanba kuni boʻyashgan. Orqasidagi yoʻl daryo ustidan oʻtadi, koʻprikdan tushgach novvoyxonagacha ikki yuz qadam."
+        }
+      }
+    },
+    "bridge-choice": {
+      "title": "Toʻsiq oldida oltmish qop",
+      "prompt": "Hujjati tugab borayotgan davlatniki boʻlgan mashinaga bojxona xodimi yoʻl ocholmaydi. Un qanday oʻtadi?",
+      "options": {
+        "by-hand": {
+          "label": "Qoʻlma-qoʻl oʻtkazish",
+          "description": "Qop koʻtargan odam yuk mashinasi emas. Buning uchun ellik kishi va butun ertalab kerak, ertaga esa qoidani baribir hech kim bilmaydi."
+        },
+        "first-paper": {
+          "label": "Birinchi hujjatni tuzish",
+          "description": "Brezentni ochib, har bir qopni sanang va chegarada nonga nima kerakligini bir varaqqa yozib kelishing. Bugun non kechikadi, lekin keyingi mashina soʻrab oʻtirmaydi."
+        },
+        "flour-stays": {
+          "label": "Shu tomonda tarqatish",
+          "description": "Ivangorodda ham odamlar och, chegaradan oʻtish ham shart emas. Narigi qirgʻoqda pechlar soviydi."
+        }
+      }
+    },
+    "bridge-hands": {
+      "place": {
+        "title": "Ivangoroddagi koʻprik",
+        "subtitle": "1991-yil 5-dekabr"
+      },
+      "narration": {
+        "0": {
+          "text": "Haydovchilar olov yonidan turishdi. Biri birinchi qopni oldi, ikkinchisi quchogʻini ochdi, birozdan keyin mashinadan pech eshigigacha ellik kishi qator tizildi."
+        },
+        "1": {
+          "text": "Uch ming kilo un daryodan muhrsiz oʻtdi. Bojxona xodimi ham qatorda turibdi. Shapkasini choʻntagiga solib qoʻygan."
+        },
+        "2": {
+          "text": "Soat toʻqqizda birinchi nonlar derazaga terildi. Antonning onasi qop tashiganlarga nonning qaynoq chetidan sindirib berdi."
+        }
+      }
+    },
+    "bridge-paper": {
+      "place": {
+        "title": "Ivangoroddagi koʻprik",
+        "subtitle": "1991-yil 5-dekabr"
+      },
+      "narration": {
+        "0": {
+          "text": "Siz ovoz chiqarib sanaysiz, yosh xodim yozadi. Oltmish qop, har biri ellik kilo, non uchun. “Qaysi davlatdan” degan joyga kelganda uzoq oʻylab turdi-da, “Kingisepp” deb yozdi."
+        },
+        "1": {
+          "text": "Soat oʻn birda toʻsiq koʻtarildi. Navbatdagi har bir mashina oʻsha varaqdan nusxa oldi, peshinga borib apelsinlar ham yoʻlga chiqdi."
+        },
+        "2": {
+          "text": "Oʻsha kuni ertalab Narvada non boʻlmadi. Kechqurun boʻldi, buning uchun hech kim koʻz yumib turishiga toʻgʻri kelmadi."
+        }
+      }
+    },
+    "bridge-stays": {
+      "place": {
+        "title": "Ivangoroddagi koʻprik",
+        "subtitle": "1991-yil 5-dekabr"
+      },
+      "narration": {
+        "0": {
+          "text": "Brezentni ochib bogʻlab qoʻydingiz, Ivangorod navbatga tizildi. Hamma uyiga bir xaltadan qoʻltiqlab ketdi. Bunga hech kimga muhr kerak emas."
+        },
+        "1": {
+          "text": "Daryoning narigi tomonida deraza oʻchdi. Navbat yana biroz turdi, chunki bu gapni aytishga hech kimning yuragi betlamadi. Anton onasining oldiga koʻprikdan yolgʻiz oʻtib ketdi."
+        }
+      }
+    },
+    "viskuli-road": {
+      "place": {
+        "title": "Viskuli, Belovej oʻrmoni",
+        "subtitle": "1991-yil 7–8-dekabr"
+      },
+      "narration": {
+        "0": {
+          "text": "Ikki kundan keyin sizni gʻarbga, Belarus bilan Polsha orasidagi oʻrmonga, ovchilar qarorgohiga joʻnatishdi. U yerda uch respublika rahbari uchrashyapti. Gap aslida qishki neft va gaz haqida borishi kerak edi."
+        },
+        "1": {
+          "text": "Vazirlar, huquqshunoslar, qoʻriqchilar keltirilgan. Mashinistka esa hech kimning esiga kelmabdi."
+        },
+        "2": {
+          "text": "Siz endi qorda mashina haydashni bilasiz. Shuning uchun yakshanba kuni ertalab qoʻriqxona idorasidan kotibani yozuv mashinkasi bilan birga olib kelasiz."
+        }
+      }
+    },
+    "viskuli-hall": {
+      "place": {
+        "title": "Viskulidagi qarorgoh",
+        "subtitle": "1991-yil 8-dekabr, yakshanba, ertalab"
+      },
+      "prompt": "Uch respublikaga bitta yozuv mashinkasi",
+      "deeds": {
+        "typewriter": {
+          "verb": "Yozuv mashinkasini koʻtarish",
+          "give": "Stoliga qoʻyish",
+          "name": "Mashinistka",
+          "reply": "Ehtiyot boʻling, bitta harfi tutilib qoladi. Rahmat. Tushgacha hamdoʻstlik yozib bermoqchi boʻlishibdi-yu, mashinka olishni hech kim oʻylamabdi."
+        }
+      },
+      "hotspots": {
+        "vh-typist": {
+          "label": "Mashinistka",
+          "title": "Mashinada olib kelingan",
+          "description": "Bir soat oldin u uyida edi. Endi vazirlar oʻz qoʻlyozmasini unga oʻqib beryapti. Aytganlarini yozadi, oʻzi tugʻilgan davlatning nomi chiqqanda ham boshini koʻtarmaydi."
+        },
+        "vh-fax": {
+          "label": "Ikkita faks",
+          "title": "Nusxa koʻchirgich yoʻq",
+          "description": "Oʻrmonda nusxa koʻchiradigan mashina yoʻq. Shuning uchun bitta faks har bir varaqni yarim metr naridagi ikkinchisiga yuboradi, undan chiqqani nusxa boʻladi."
+        },
+        "vh-draft": {
+          "label": "Qoʻlda yozilgan loyiha",
+          "title": "Boshqa eshik tagidan",
+          "description": "Mutaxassislar tungacha yozishdi. Keyin kimdir varaqlarni mashinistkaga deb eshik tagidan tiqib ketdi, ertalab bilinsa, boshqa eshik ekan. Matn Sovet Ittifoqi oʻz faoliyatini toʻxtatayotgani haqidagi xabar bilan boshlanadi."
+        },
+        "vh-borders": {
+          "label": "Chegaralar haqidagi varaq",
+          "title": "Ochiq, deyilgan",
+          "description": "Har bir davlat boshqalarning chegarasini hurmat qiladi. Hamdoʻstlik ichida chegaralar ochiq qoladi, odamlar bemalol qatnaydi. Boʻyalgan yogʻoch esingizga tushib, bu gapni ikki marta oʻqiysiz."
+        },
+        "vh-forester": {
+          "label": "Oʻchoq yonidagi oʻrmonchi",
+          "title": "Uch yuz zubr",
+          "description": "Unga olovga qarab tur, savol berma, deyishgan. Oʻrmon Polshaga oʻtib ketadi, deydi u. Chegarada yillardan beri panjara turibdi, undan eng koʻp zubrlar norozi."
+        },
+        "vh-door": {
+          "label": "Oxirgi varaq",
+          "title": "Soat ikkidan oʻtganda",
+          "description": "Mashinkadan oxirgi varaq chiqdi. Kimdir uzun stolga oq dasturxon yozyapti."
+        }
+      }
+    },
+    "viskuli-signed": {
+      "place": {
+        "title": "Viskulidagi qarorgoh",
+        "subtitle": "1991-yil 8-dekabr, soat ikkidan oʻtganda"
+      },
+      "narration": {
+        "0": {
+          "text": "Rossiya nomidan Boris Yeltsin va Gennadiy Burbulis, Ukraina nomidan Leonid Kravchuk va Vitold Fokin, Belarus nomidan Stanislav Shushkevich va Vyacheslav Kebich imzo chekdi."
+        },
+        "1": {
+          "text": "Hujjatda Sovet Ittifoqi xalqaro huquq subyekti va geosiyosiy voqelik sifatida oʻz faoliyatini toʻxtatayotgani aytilgan. Hammasi boʻlib bir necha varaq."
+        },
+        "2": {
+          "text": "Keyin navbat telefonlarga keldi. Yeltsin Vashingtonga, Jorj Bushga qoʻngʻiroq qildi. Shushkevich Moskvaga, Mixail Gorbachyovga."
+        }
+      }
+    },
+    "copy-choice": {
+      "title": "Ortiqcha nusxa",
+      "prompt": "Kechqurun mashinistka bitta ortiqcha nusxa chiqqanini payqadi. Hech kim qaramay turganda uni sizga uzatdi.",
+      "options": {
+        "copy-filed": {
+          "label": "Arxivga topshirish",
+          "description": "Unga kulrang jild va raqam beriladi. Oʻttiz yildan keyin soʻragan odam nimaga kelishilganini oʻqiy oladi."
+        },
+        "copy-told": {
+          "label": "Haydovchilarga oʻqib berish",
+          "description": "Ular ikki kundan beri qorda kutyapti, uyga gazetalardan oldin yetib borishadi. Buni oʻz soʻzlari bilan aytib berishadi."
+        },
+        "copy-burnt": {
+          "label": "Olovga tashlash",
+          "description": "Har bir davlatning asl nusxasi bor. Yoʻq varaqni hech kim notoʻgʻri oʻqiy olmaydi."
+        }
+      }
+    },
+    "yard-reading": {
+      "place": {
+        "title": "Viskuli hovlisi",
+        "subtitle": "1991-yil 8-dekabr, kechqurun"
+      },
+      "narration": {
+        "0": {
+          "text": "Haydovchilar bilan qoʻriqchilar mashinalar orasiga yigʻilishdi. Siz fara yorugʻida oʻqiysiz. Ochiq chegaralar haqidagi gapga kelganda biri yana bir oʻqing, deb soʻradi."
+        },
+        "1": {
+          "speaker": "Kiyevlik haydovchi",
+          "text": "Juma kuni bu yerga uydan yoʻlga chiqqandim. Endi ayting-chi, chet el qaysi tomonda?"
+        },
+        "2": {
+          "text": "Kimdir kuldi, keyin ancha vaqt hech kim gapirmadi. Yorugʻlik yetgan joyda zubrlar turibdi. Ularga hali hech kim aytmagan."
+        }
+      }
+    },
+    "copy-fire": {
+      "place": {
+        "title": "Viskulidagi qarorgoh",
+        "subtitle": "1991-yil 8-dekabr, kechqurun"
+      },
+      "narration": {
+        "0": {
+          "text": "Nusxa qogʻozi cheti koʻkarib yonadi. Bir lahza birinchi satrni hali oʻqisa boʻladi, qora ustida oq."
+        },
+        "1": {
+          "text": "Mashinistka indamay qarab turdi. Keyin mashinkasining gʻilofini yopdi."
+        }
+      }
+    },
     "december": {
       "place": {
         "title": "Yigʻilish zali",
@@ -512,7 +837,9 @@
       "morning-choice": "Bizni uyga qoʻyib yuborishdi. Trolleybusda hech kim churq etmadi.",
       "distribution": "Un Moskvada, koʻmir Donetskda. Qogʻozda ikkalasi ham allaqachon yetkazilgan.",
       "settlement": "Muhrlarda endi uch davlat bor. Vagonim esa hamon bitta temiryoʻlda yuradi.",
-      "safety": "Bugun meni uyga erta joʻnatishdi. Keyingi poyezdda nima borligini hech kim aytmayapti."
+      "safety": "Bugun meni uyga erta joʻnatishdi. Keyingi poyezdda nima borligini hech kim aytmayapti.",
+      "bridge-choice": "Onam eski chanamni tortib kelibdi. Uni qaysi davlatda quchoqlashni ham bilmayman.",
+      "copy-choice": "Oʻrmonda nimadir imzolanibdi, deyishyapti. Radioda esa musiqa."
     },
     "notes": {
       "stand": "Soyabon · Tagida yana ikki kishiga joy bor.",
@@ -530,7 +857,13 @@
       "association": "Anton · Bitta jadval boʻlsa, qatnov toʻxtamaydi.",
       "record": "Arxiv · Dekabr bitimlari saqlangan.",
       "coordination": "Telefon daftari · Javoblar uchun bitta manzil kerak.",
-      "rival": "Anton · Ikkala idora ham boshliq biz deydi."
+      "rival": "Anton · Ikkala idora ham boshliq biz deydi.",
+      "by-hand": "Un gardi · Ellikta paltoning oldi oppoq.",
+      "first-paper": "Blanka · Qaysi davlatdan: Kingisepp.",
+      "flour-stays": "Anton · Narigi tomondagi derazamiz qorongʻi.",
+      "copy-filed": "Arxiv · Bitta kulrang jild, bitta raqam.",
+      "copy-told": "Haydovchilar · Allaqachon yod olishgan.",
+      "copy-burnt": "Kul · Bitta satrini hali oʻqisa boʻladi."
     },
     "news": {
       "consent": "Respublikalardan javoblar alohida-alohida keldi. Anton har birini oʻz papkasiga soldi.",
@@ -545,12 +878,48 @@
       "association": "Dispetcherlar umumiy jadval tuzdi. Birinchi yuk mashinalari yoʻlga chiqdi.",
       "record": "Hujjatlar arxivga oʻtdi. Haydovchilar yangi koʻrsatma kutmoqda.",
       "coordination": "Bir idoradan javob keldi. Anton kutib turgan yukni joʻnatdi.",
-      "rival": "Ikki idora bir-birining ruxsatnomasini bekor qildi. Perron boʻshab qoldi."
+      "rival": "Ikki idora bir-birining ruxsatnomasini bekor qildi. Perron boʻshab qoldi.",
+      "by-hand": "Antonning yenglari un. Koʻprik hech qachon bunchalik qisqa boʻlmagan, deydi.",
+      "first-paper": "Yuk idorasida oltmishta chiziqcha tortilgan varaq osilib turibdi. Keyingi mashina undan nusxa soʻrayapti.",
+      "flour-stays": "Ivangorodda non bor. Anton har oqshom Narvaga qoʻngʻiroq qiladi, uzoq gaplashmaydi.",
+      "copy-filed": "Arxivga nomsiz jild keldi. Anton unga ham muhr bosdi, hamma narsaga muhr kerak-da.",
+      "copy-told": "Haydovchi xabarni depoga radiodan oldin yetkazdi. Anton chegaralar haqidagi joyini yana aytib bering, deb soʻradi.",
+      "copy-burnt": "Depoda faqat mish-mish. Har bir haydovchi oʻzinikini aytadi."
     }
   },
   "memories": {
     "0": {
       "text": "Bayroq bogʻlangan tank haydovchisi sentyabrda uyiga qaytdi. Xaltasidan sirlangan krujka chiqdi, u ekipajdagilarning hech birinikiga oʻxshamasdi."
+    },
+    "1": {
+      "text": "Narvada koʻprik ustida ellik kishi qator turgan oʻsha ertalabni hali ham gapirishadi. Endi birinchi qopni men uzatganman, deydiganlarning oʻzi ikki yuz chiqadi."
+    },
+    "2": {
+      "text": "Koʻprikda yozilgan varaq bahorgacha ishlatildi. “Qaysi davlatdan” degan joyida hamma nusxada Kingisepp deb turibdi."
+    },
+    "3": {
+      "text": "Antonning onasi chanani saqlab qoʻydi. Oʻsha dekabr haqida gapirmaydi."
+    },
+    "4": {
+      "text": "Narvadagi bir novvoyxona devorida boʻsh un qopi osigʻliq. Tagiga kimdir yozib qoʻygan: bu chanada kelgan."
+    },
+    "5": {
+      "text": "Kingiseppdan yuk mashinasi soat oltidan oldin yetib keldi. Narvalik novvoy ayol oʻshandan beri soatini oʻn daqiqa oldinga surib qoʻyadi, yana shunday boʻlib qolsa, tayyor turay deydi."
+    },
+    "6": {
+      "text": "Oʻsha kuni Narvada non soat toʻqqizda pishib chiqdi. Odamlar issigʻida, koʻchaning oʻzida yeyishdi, hech kim nolimadi."
+    },
+    "7": {
+      "text": "Ortiqcha nusxa raqam qoʻyilgan kulrang jildda yotibdi. Shu paytgacha uni uch kishi soʻrabdi."
+    },
+    "8": {
+      "text": "Haydovchilardan biri oʻsha kecha varaqni yod olgan. Uni nevaralariga aytib beradi, “ochiq” degan soʻzga kelganda har safar toʻxtab qoladi."
+    },
+    "9": {
+      "text": "Oʻn yildan keyin bir tarixchi ortiqcha nusxani soʻradi. Unga tutun hidi kelib turgan boʻsh jildni berishdi."
+    },
+    "10": {
+      "text": "Yozuv mashinkasi qoʻriqxona idorasiga qaytdi. Unda yillab zubrlarning pichani haqida xat yozishdi, bitta harfi hamon tutilardi."
     }
   }
 }

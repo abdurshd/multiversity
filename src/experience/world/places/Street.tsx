@@ -91,23 +91,25 @@ export function Inscription({
         aspect = size[0] / size[1];
     const map = useMemo(() => {
         const c = document.createElement('canvas');
-        c.width = 768;
-        c.height = Math.round(768 / aspect);
+        c.width = aspect > 6 ? 1536 : 768;
+        c.height = Math.round(c.width / aspect);
         const ctx = c.getContext('2d')!;
         ctx.fillStyle = paper;
         ctx.fillRect(0, 0, c.width, c.height);
         ctx.strokeStyle = ink;
-        ctx.lineWidth = 4;
-        ctx.strokeRect(12, 12, 744, c.height - 24);
-        ctx.strokeRect(20, 20, 728, c.height - 40);
+        // a long shop fascia is a narrow strip: its border and margins shrink with it
+        const edge = Math.min(28, c.height * .13);
+        ctx.lineWidth = edge / 7;
+        ctx.strokeRect(edge * .43, edge * .43, c.width - edge * .86, c.height - edge * .86);
+        ctx.strokeRect(edge * .72, edge * .72, c.width - edge * 1.44, c.height - edge * 1.44);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = ink;
         const rows = words.split('\n'),
-            h = (c.height - 56) / rows.length;
+            h = (c.height - edge * 2) / rows.length;
         rows.forEach((v, i) => {
             ctx.font = 'bold ' + Math.floor(h * 0.8) + 'px Georgia';
-            ctx.fillText(v, 384, 28 + h * (i + 0.54), 680);
+            ctx.fillText(v, c.width / 2, edge + h * (i + 0.54), c.width * .885);
         });
         const m = new T.CanvasTexture(c);
         m.colorSpace = T.SRGBColorSpace;

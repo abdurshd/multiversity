@@ -1,4 +1,4 @@
-/* The emergency ward of Wuhan Central Hospital, 30 December 2019: six beds behind glass, and an evening of coughing in front of it. */
+/* The emergency ward of Wuhan Central Hospital, 30 December 2019: six beds behind glass, and an afternoon of coughing in front of it. */
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { CanvasTexture, SRGBColorSpace, type Group } from 'three';
@@ -9,13 +9,15 @@ import { GlowBoxes, Sign } from '../helix';
 import { Many, type Spot } from '../helix/Many';
 import { Model } from '../Model';
 import { b, InstancedBoxes, RoomShell } from '../modern/kit';
-import { buildChair, buildCurtain, buildDoctorDesk, buildOxygen, buildStation, buildWardDoors } from './clinic';
+import { buildChair, buildCurtain, buildDoctorDesk, buildOxygen, buildStation, buildStreetWall, buildWardDoors, PANE } from './clinic';
 import { Screen } from './IntensiveCare';
 import { buildBed, buildBlanket, buildDrip, buildGownTrolley, buildHeadwall, buildMask, buildPillow, buildSeats } from './ward';
 
 /** Scene units in a metre: the size of the cast on this ward. */
 const M = 3.72;
 const BAYS = [-23, -17, -11, -5, 1, 7].map(x => x / M), DEEP = -4.5, GLASS = -5 / M, HEAD = DEEP + 1.2, HIGH = 4.72;
+/** The wall towards the street, behind whoever looks at the beds. */
+const FRONT = 8.5, WIDE = 56 / M, front = () => buildStreetWall(WIDE + .1, 4.9);
 const cotton = { roughness: .92, metalness: 0, grain: 'none' } as const, smooth = { roughness: .4, metalness: .1, grain: 'none' } as const;
 const SICK = ['modern-man-8', 'modern-woman-4', 'modern-man-5', 'seoul-mother', 'seoul-elder', 'seoul-man'];
 /** The blanket lies a little high, clear of sleeves and pockets. */
@@ -66,6 +68,21 @@ function chat() {
     const map = new CanvasTexture(canvas); map.colorSpace = SRGBColorSpace; return map;
 }
 
+/** Hankou on a December afternoon: low sun in the haze, and towers fading away in it. */
+function hankou() {
+    const canvas = document.createElement('canvas'); canvas.width = 1024; canvas.height = 256;
+    const c = canvas.getContext('2d')!, random = mulberry32(31), sky = c.createLinearGradient(0, 0, 0, 256);
+    sky.addColorStop(0, '#c3ccd6'); sky.addColorStop(.55, '#e2dccf'); sky.addColorStop(1, '#ecd2a9'); c.fillStyle = sky; c.fillRect(0, 0, 1024, 256);
+    for (const [near, tone, glass] of [[0, '#c2c2c0', .1], [1, '#a5a7a8', .2], [2, '#858a8e', .34]] as const) for (let x = -20; x < 1024;) {
+        const w = 34 + random() * 46 + near * 14, h = 70 + random() * 90 - near * 12;
+        c.fillStyle = tone; c.fillRect(x, 256 - h, w, h);
+        for (let u = x + 5; u < x + w - 6; u += 8 + near * 2) for (let v = 262 - h; v < 250; v += 9 + near * 2) { c.fillStyle = random() < .12 ? `rgba(255,240,206,${glass * 1.8})` : `rgba(58,68,80,${glass * (.5 + random() * .5)})`; c.fillRect(u, v, 3 + near, 4 + near); }
+        c.fillStyle = `rgba(255,232,196,${glass})`; c.fillRect(x, 256 - h, 4 + near, h);
+        x += w + random() * 22 - near * 4;
+    }
+    const map = new CanvasTexture(canvas); map.colorSpace = SRGBColorSpace; map.anisotropy = 4; return map;
+}
+
 function Print({ map, at, turn = [0, 0, 0], size, glow = 1 }: { map: CanvasTexture; at: [number, number, number]; turn?: [number, number, number]; size: [number, number]; glow?: number }) {
     return <mesh position={at} rotation={turn}><planeGeometry args={size} /><meshBasicMaterial map={map} color={[glow, glow, glow]} toneMapped={false} /></mesh>;
 }
@@ -101,15 +118,15 @@ const OAK_RAIL = '#b9966a';
 
 export function WuhanHospital({ visiting = false }: { visiting?: boolean }) {
     const structure = useMemo(wall, []);
-    const [films, report, words] = useMemo(() => [[film(3), film(4)], page(), chat()] as const, []);
-    useEffect(() => () => { films.forEach(f => f.dispose()); report.dispose(); words.dispose(); }, [films, report, words]);
+    const [films, report, words, town] = useMemo(() => [[film(3), film(4)], page(), chat(), hankou()] as const, []);
+    useEffect(() => () => { films.forEach(f => f.dispose()); report.dispose(); words.dispose(); town.dispose(); }, [films, report, words, town]);
     const ceiling = useMemo(() => {
-        const grid: Placement[] = []; for (let x = -7; x <= 7; x += 1.2) grid.push(b(x, HIGH - .02, 1.5, .025, .03, 12, '#aab6b5')); for (let z = -4; z <= 7; z += 1.2) grid.push(b(0, HIGH - .02, z, 15, .03, .025, '#aab6b5'));
+        const grid: Placement[] = []; for (let x = -7; x <= 7; x += 1.2) grid.push(b(x, HIGH - .02, 2, .025, .03, 13, '#aab6b5')); for (let z = -4; z <= 8.2; z += 1.2) grid.push(b(0, HIGH - .02, z, 15, .03, .025, '#aab6b5'));
         for (const x of [-5.2, -1.6, 2, 5.6]) grid.push(b(x + 1.2, HIGH - .05, 3.8, .7, .05, .7, '#c3cdcb'));
         return grid;
     }, []);
     const lamps = useMemo(() => [
-        ...[-5.8, -2.2, 1.4, 5].flatMap(x => [b(x, HIGH - .04, .8, 1.1, .03, 1.1, '#f6fbff'), b(x, HIGH - .04, 4.4, 1.1, .03, 1.1, '#f6fbff')]), ...[-5, -1.4, 2.2].map(x => b(x, HIGH - .04, -2.8, 1.1, .03, .5, '#eaf6ff')),
+        ...[-5.8, -2.2, 1.4, 5].flatMap(x => [b(x, HIGH - .04, .8, 1.1, .03, 1.1, '#f6fbff'), b(x, HIGH - .04, 4.4, 1.1, .03, 1.1, '#f6fbff'), b(x, HIGH - .04, 7.4, 1.1, .03, .5, '#f6fbff')]), ...[-5, -1.4, 2.2].map(x => b(x, HIGH - .04, -2.8, 1.1, .03, .5, '#eaf6ff')),
         b(3.48, 3.02, GLASS + .12, .5, .1, .06, '#ff5a4a'),
         // the light box behind the films
         b(5.35, 2.05, GLASS + .1, 1.9, 1.3, .03, '#e8f6ff'),
@@ -130,6 +147,10 @@ export function WuhanHospital({ visiting = false }: { visiting?: boolean }) {
             <mesh position={[-2.27, 1.8, GLASS]}><planeGeometry args={[9.74, 2.06]} /><meshStandardMaterial color="#d3ebf0" transparent opacity={.13} roughness={.04} metalness={.3} depthWrite={false} userData-grain="none" /></mesh>
             <Patients />
             <Model build={buildWardDoors} position={[3.98 - .5, .01, GLASS + .02]} {...smooth} />
+            {/* windows and the way out to the street */}
+            <Model build={front} position={[0, 0, FRONT]} roughness={.8} metalness={0} grain="none" />
+            <Model build={buildWardDoors} position={[.55, .01, FRONT + .02]} rotation={[0, Math.PI, 0]} {...smooth} />
+            <mesh position={[0, PANE[2] + PANE[1] / 2, FRONT + .15]} rotation-y={Math.PI}><planeGeometry args={[WIDE, PANE[1] + .2]} /><meshBasicMaterial map={town} color="#e4e4e2" /></mesh>
             {/* the nurses' station */}
             <Model build={buildStation} position={[-5.1, 0, 1.5]} {...smooth} />
             {[-.78, .12].map((x, i) => i ? <Screen key={x} at={[-5.1 + x, 1.05, 1.42]} turn={[-.08, 0, 0]} w={.5} h={.29} /> : <Print key={x} map={words} at={[-5.1 + x, 1.05, 1.42]} turn={[-.08, 0, 0]} size={[.5, .29]} />)}
@@ -170,6 +191,7 @@ export function WuhanHospital({ visiting = false }: { visiting?: boolean }) {
         </group>
         {BAYS.map((x, i) => <Sign key={x} lit={false} text={`A · 0${i + 1}`} at={[x * M, 2.86 * M + .2, (GLASS + .12) * M]} width={2.3} height={.62} color="#e4f6e8" background="#244c58" />)}
         <Sign lit={false} text="EMERGENCY · 急诊" at={[-7, 13.9, -4.62]} width={13} height={1.7} color="#b5332a" />
+        <Sign text="安全出口 EXIT" at={[.55 * M, 2.78 * M, (FRONT - .06) * M]} rotation={[0, Math.PI, 0]} width={4.2} height={1} color="#e9fff0" background="#1f8a4c" />
         <Sign lit={false} text="ISOLATION" at={[3.48 * M, 2.7 * M + .2, -4.52]} width={4.4} height={.86} color="#b5332a" />
         <pointLight position={[0, 15, 6]} intensity={48} distance={70} decay={1.4} color="#fff3e2" />
         <pointLight position={[-8, 12.6, -10.6]} intensity={74} distance={36} decay={1.4} color="#dff1ff" />

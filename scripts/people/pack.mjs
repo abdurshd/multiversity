@@ -27,7 +27,8 @@ const work = async () => {
             if (plain && !f.startsWith('c-')) p.setAttribute('COLOR_0', null);
         }
         await doc.transform(
-            dedup(), resample(), prune({ keepAttributes: true }), weld(),
+            // two garments of one colour stay two materials: the app lays each at its own depth
+            dedup({ keepUniqueNames: true }), resample(), prune({ keepAttributes: true }), weld(),
             textureCompress({ encoder: sharp, targetFormat: 'webp', slots: /^(?!normalTexture).*$/, quality: 82 }),
             textureCompress({ encoder: sharp, targetFormat: 'webp', slots: /^normalTexture$/, quality: 84 }),
             meshopt({ encoder: MeshoptEncoder, level: 'high' }),

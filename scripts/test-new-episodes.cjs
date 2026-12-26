@@ -43,6 +43,14 @@ for (const [chapterId, file] of episodes) {
             for (const { flag } of [{}, beat.arrivals.early, beat.arrivals.late]) walk(beat.next, new Set(flag ? [...flags, flag] : flags), depth + 1);
             return;
         }
+        if (beat.kind === 'sneak') {
+            // unseen, stopped with any of the answers, or the long way round: the story goes on from all of them
+            for (const extra of [[beat.unseen], [beat.around], ...beat.answers.map((a) => a.flags ?? [])]) {
+                const now = new Set([...flags, ...extra]);
+                walk(beat.byFlag?.find(([flag]) => now.has(flag))?.[1] ?? beat.next, now, depth + 1);
+            }
+            return;
+        }
         if (beat.kind === 'explore') {
             const exit = beat.hotspots.find((h) => h.advancesTo);
             if (!exit) return fail(`${id} has no exit hotspot`);
@@ -153,7 +161,7 @@ const pilot = (go, track) => {
     const turn = (Math.atan(track.turn(go.z + 40)) - go.head - go.off * .004) * 4, high = go.y + go.rise * 1.2 - track.y(go.z + 60);
     return { steer: Math.max(-1, Math.min(1, turn)), gas: go.z > 3015 ? (go.y < 9 ? -1 : 0) : Math.max(-1, Math.min(1, high * .12)) };
 };
-for (const file of ['timur', 'worldWar1', 'worldWar2', 'coldWar', 'futureEarth']) {
+for (const file of ['timur', 'worldWar1', 'worldWar2', 'coldWar', 'futureEarth', 'frenchRevolution', 'usIndependence', 'ussrCollapse']) {
     const script = Object.values(require(path.resolve(__dirname, `../src/experience/scripts/${file}.ts`))).find((value) => value && value.beats && value.endings);
     const gates = new Set(script.endings.flatMap((e) => [...(e.requiresFlags ?? []), ...(e.forbidsFlags ?? [])]));
     const recalled = new Set([...(script.memories ?? []), ...script.endings.flatMap((e) => e.epilogue)].map((line) => line.when).filter(Boolean));

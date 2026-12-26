@@ -21,24 +21,24 @@
   "era": "Sankt-Peterburg · 1825-yil 26-dekabr (eski taqvimda 14-dekabr)",
   "beats": {
     "eve": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Eski rus taqvimi boʻyicha 13-dekabr oqshomi. Moyka daryosi boʻyida, bir shoirning uyida zobitlar podshoni toʻxtatish rejasini tuzyapti.",
           "speaker": "Solnoma"
         },
-        {
+        "1": {
           "text": "Ertaga hamma polk Nikolayga qasamyod qilishi kerak. Biz polklarimizni Senat maydoniga olib chiqamiz, ular qasam ichmaydi.",
           "speaker": "Kondratiy Rileyev"
         },
-        {
+        "2": {
           "text": "Qoʻmondonlikni oʻz zimmamga olaman. Lekin toʻgʻrisini ayting, janoblar: aslida nechta askar chiqadi?",
           "speaker": "Knyaz Trubetskoy"
         },
-        {
+        "3": {
           "text": "Siz shu uyda xizmat qiladigan yosh kotibsiz, zobitlarning xatlarini tashiysiz. Siz toʻqima qahramonsiz. Bu xonadon, bu reja va stol atrofidagi odamlar esa tarixda bor edi.",
           "speaker": "Solnoma"
         }
-      ],
+      },
       "place": {
         "title": "Moyka boʻyidagi xonadon, Sankt-Peterburg",
         "subtitle": "1825-yil 13-dekabr, oqshom"
@@ -59,50 +59,50 @@
       }
     },
     "oath-scene": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Biz Konstantin uchun xochni oʻpib qasam ichganmiz. Podshomiz oʻsha. Bu Nikolay degani kim boʻldi?",
           "speaker": "Serjant"
         },
-        {
+        "1": {
           "text": "Moskva polki oʻz generallarini turtib oʻtib, bayroqlari bilan koʻchaga chiqadi. Askarlar podshomizni qutqaryapmiz, deb oʻylaydi. Konstitutsiya haqida ularga hech kim aytmagan.",
           "speaker": "Solnoma"
         }
-      ],
+      },
       "place": {
         "title": "Senat maydoni",
         "subtitle": "1825-yil 14-dekabr, ertalab soat oʻn bir"
       }
     },
     "truth-scene": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Onam Tula yaqinidagi bir pomeshchikning qaramogʻida. Siz oʻqib bergan gap rostmi? Onam ozod boʻlishi mumkinmi?",
           "speaker": "Serjant"
         },
-        {
+        "1": {
           "text": "Zobitlarning istagi shu, deysiz. Serjant yonidagiga aytadi, u keyingisiga. Soat oʻn birda butun polk qorda nima uchun turganini biladi.",
           "speaker": "Solnoma"
         }
-      ],
+      },
       "place": {
         "title": "Senat maydoni",
         "subtitle": "1825-yil 14-dekabr, ertalab soat oʻn bir"
       }
     },
     "intro": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Senat maydonida qarama-qarshi turgan saflar orasida xabar tashiyapsiz. Nikolay yangidan sadoqat qasamyodini talab qilmoqda. Unga qarshi chiqqan zobitlar oʻz polklarini shu maydonga boshlab keldi.",
           "speaker": "Sankt-Peterburg, 1825-yil"
         },
-        {
+        "1": {
           "text": "Aleksandr I vafot etdi. Ukasi Konstantin taxtdan yashirincha voz kechgan edi. Nikolay taxtga daʼvo qilganida askarlar Konstantinga qasamyod qilib boʻlgan edi."
         },
-        {
+        "2": {
           "text": "Maydonda toʻqnashuv boshlanmasidan oldin zobitlar bitta taklifni eshitishga tayyor. Atrofni koʻzdan kechiring, keyin beshta muhr bilan muzokaraga kiring."
         }
-      ]
+      }
     },
     "square": {
       "prompt": "Ikki saf oraligʻidan yurib oʻting, soʻng muzokara xonasiga kiring.",
@@ -148,40 +148,40 @@
       }
     },
     "charter": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Chopar vakillarning bitimga imzo qoʻyishini kuzatadi. Yigʻilish xartiya ustida ish boshlaydi, saflar orasidagi qoʻriqlanadigan yoʻl ochiq qoladi.",
           "speaker": "Xartiya yoʻli ochildi"
         }
-      ]
+      }
     },
     "truce": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Buyruq safdan safga oʻtadi. Ikki tomon bir-biridan yuz oʻgirib, sohil boʻylab chekinadi.",
           "speaker": "Qishki sulh"
         }
-      ]
+      }
     },
     "general": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Muzokara tugadi. Senatorlar ertalab yettida qasamyod qilib, uy-uyiga tarqalgan. Qoʻmondon boʻlishi kerak boʻlgan knyaz Trubetskoy esa kelmadi.",
           "speaker": "Solnoma"
         },
-        {
+        "1": {
           "text": "Shu payt saflar orasiga bir otliq yolgʻiz chiqib keladi. General Miloradovich ellikta jangda qatnashgan, biror marta yaralanmagan. Askarlar uni taniydi va qaddini rostlaydi.",
           "speaker": "Solnoma"
         },
-        {
+        "2": {
           "text": "Kulmda, Lyutsenda, Bautsenda kim men bilan birga edi? Hech kimmi? Xudoga shukur! Demak, bu yerda birorta ham rus askari yoʻq ekan!",
           "speaker": "General Miloradovich"
         },
-        {
+        "3": {
           "text": "Baʼzi askarlar yerga qaraydi. Yoningizda turgan isteʼfodagi poruchik Pyotr Kaxovskiy qoʻlini paltosining ichiga suqadi.",
           "speaker": "Solnoma"
         }
-      ],
+      },
       "place": {
         "title": "Senat maydoni",
         "subtitle": "1825-yil 14-dekabr, tushdan keyin"
@@ -202,32 +202,32 @@
       }
     },
     "general-shot": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Bitta oʻq uziladi. Generalning oti egari boʻsh holda qor ustidan ortga chopadi.",
           "speaker": "Solnoma"
         },
-        {
+        "1": {
           "text": "U tunda jon beradi. Soʻnggi tilagi oʻz yeridagi krepostnoylarni ozod qilish edi. Podsho bunga rozi boʻladi.",
           "speaker": "Solnoma"
         },
-        {
+        "2": {
           "text": "Ikki yepiskop qoʻlida xoch bilan piyoda kelib, askarlardan qaytishni iltimos qiladi. Askarlar ularni qaytarib yuboradi.",
           "speaker": "Solnoma"
         }
-      ]
+      }
     },
     "general-lives": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Oʻq tomlar ustidan uchib oʻtadi. Senat tomidan kaptarlar gurillab koʻtariladi. Bir lahza maydonda hech kim nafas olmaydi.",
           "speaker": "Solnoma"
         },
-        {
+        "1": {
           "text": "Yigʻishtir uni, yigit. Men podshoning oldiga qaytaman. Bular bosqinchi emas, askar, deb aytaman. Qorongʻi tushguncha kuting.",
           "speaker": "General Miloradovich"
         }
-      ]
+      }
     },
     "waiting": {
       "prompt": "Uch ming odam soatlab ayozda turibdi. Saflar yonidan oʻting, keyin zobitlar oldiga boring.",
@@ -282,99 +282,637 @@
       }
     },
     "guns": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Nikolay oʻt ochishni buyuradi va buyruqni qaytarib oladi. Keyin yana buyuradi. Toʻpchi joyidan jilmaydi.",
           "speaker": "Solnoma"
         },
-        {
+        "1": {
           "text": "Oʻzimiznikilar-ku, janob zobit.",
           "speaker": "Toʻpchi"
         },
-        {
+        "2": {
           "text": "Zobit uning qoʻlidan piltani olib, toʻpni oʻzi otadi. Birinchi oʻq baland ketib, Senat devoriga tegadi. Keyingilari baland ketmaydi.",
           "speaker": "Solnoma"
         },
-        {
+        "3": {
           "text": "Odamlar daryoga qarab qochadi, toʻp oʻqlari oyoq ostidagi muzni sindiradi. Oʻlganlarning koʻpi shunchaki tomosha qilgani kelgan edi.",
           "speaker": "Solnoma"
         }
-      ],
+      },
       "place": {
         "title": "Senat maydoni",
         "subtitle": "1825-yil 14-dekabr, soat toʻrtdan keyin"
       }
     },
     "dark": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Saf ochiladi. Quruvchilar, kotiblar, izvoshchilar va tomdagi bolalar askarlar orasiga kirib keladi. Maydonning narigi tomonida toʻpchi moʻljal izlaydi, keyin piltasini tushiradi.",
           "speaker": "Solnoma"
         },
-        {
+        "1": {
           "text": "Tun tushadi. Podsho tomonidagi askarlar ikkita-uchtadan oʻtib kelib, sizning gulxanlaringizda qoʻlini isitadi.",
           "speaker": "Solnoma"
         },
-        {
+        "2": {
           "text": "Qorongʻida maydonni bitta savol aylanib yuradi. Ertalab nimani talab qilamiz?",
           "speaker": "Solnoma"
         }
-      ],
+      },
       "place": {
         "title": "Senat maydoni",
         "subtitle": "1825-yil 14-dekabr, soat toʻrtdan keyin"
       }
     },
     "march-back": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Nogʻoralar chalinadi. Moskva polki bayroqlarini koʻtarib, otilmagan toʻplar yonidan maydonni tark etadi.",
           "speaker": "Solnoma"
         },
-        {
+        "1": {
           "text": "Demak, uyga ketyapmizmi?",
           "speaker": "Nogʻorachi bola"
         },
-        {
+        "2": {
           "text": "Ularning ortida bir necha zobit haykal yonida qoladi. Qilichlarini yechib, hibsga olishlarini kutadi.",
           "speaker": "Solnoma"
         }
-      ],
+      },
       "place": {
         "title": "Senat maydoni",
         "subtitle": "1825-yil 14-dekabr, soat toʻrtdan keyin"
       }
     },
     "suppression": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Qorongʻi tushganda maydon boʻshab qoldi. Vakillar qoʻshinlarni chekinishga koʻndirmay va xartiya boʻyicha kelishmay turib muzokara uzildi.",
           "speaker": "Ikkinchi qasamyod ustun keldi"
         }
-      ]
+      }
     },
-    "palace": {
-      "narration": [
-        {
+    "dawn": {
+      "narration": {
+        "0": {
+          "text": "Tong otganda gulxanlar hali yonib turibdi, gvardiyaning yarmi ularning atrofida. Podsho odam yuboribdi. U birinchi marta buyurmayapti, soʻrayapti.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Janubda ham polklar bor. Bu yerda nima uchun turganimizni ularga ham kimdir aytishi kerak.",
+          "speaker": "Serjant"
+        }
+      },
+      "place": {
+        "title": "Senat maydoni",
+        "subtitle": "1825-yil 15-dekabr, tong payti"
+      }
+    },
+    "breaks": {
+      "narration": {
+        "0": {
+          "text": "Yarim tundan ancha oʻtib, otliqlar maydonni boʻshatadi. Askarlar bilan quruvchilar soatlab yonma-yon turdi, lekin nima talab qilishni kelisha olmadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Siz daryo muzi ustidan qochib qutulasiz. Moyka boʻyida bitta derazada hali chiroq yonib turibdi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Senat maydoni",
+        "subtitle": "1825-yil 14-dekabr kechasi"
+      }
+    },
+    "kept-word": {
+      "narration": {
+        "0": {
+          "text": "Bu kecha hech kim yutmadi, hech kim yutqazmadi ham. Bu yaxshi xabar, lekin poytaxtdan tashqarida buni birov bilmaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Janubda Muravyov-Apostolning polki bor. Unga faqat mish-mish yetib borsa, jangni boshlab yuboradi. Oldiga boring. Bu yerda bizga nima vaʼda qilinganini ayting.",
+          "speaker": "Kondratiy Rileyev"
+        },
+        "2": {
+          "text": "Sizda choparlik yorligʻi bor, hovlida uch otli chana tayyor turibdi. Vasilkovgacha bir ming ikki yuz kilometrdan koʻproq yoʻl.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Moyka boʻyidagi xonadon, Sankt-Peterburg",
+        "subtitle": "1825-yil 14-dekabr, tun"
+      }
+    },
+    "last-evening": {
+      "narration": {
+        "0": {
+          "text": "Tunda omon qolgan zobitlar Moyka boʻyidagi xonadonga birin-ketin qaytadi. Rileyev xatlarni oʻtga tashlayapti. Tong otmasdan soqchilar kelishini u biladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Janubda Muravyov-Apostolning polki bor, lekin u hech narsadan xabarsiz. Maydon qoʻldan ketganini unga kimdir yetkazishi kerak.",
+          "speaker": "Kondratiy Rileyev"
+        },
+        "2": {
+          "text": "U sizga qaraydi. Sizda choparlik yorligʻi bor, ismingiz esa hech kimga maʼlum emas. Keyin qoʻlingizga yana bir narsa tutqazadi: ichi qogʻozga toʻla charm jild.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Moyka boʻyidagi xonadon, Sankt-Peterburg",
+        "subtitle": "1825-yil 14-dekabr kechasi"
+      }
+    },
+    "papers-choice": {
+      "title": "Charm jild",
+      "prompt": "Jildda konstitutsiya loyihasi va senzura koʻrmagan sheʼrlar bor. Soqchilar topib olsa, unda ismi borlarning hammasi qoʻlga tushadi.",
+      "options": {
+        "hide": {
+          "label": "Doʻstingizga qoldiring",
+          "description": "Yaqin orada yashaydigan bir shoir fitnaga aralashmagan. U jildni yillab yashirib tura oladi."
+        },
+        "burn": {
+          "label": "Hammasini yoqing",
+          "description": "Qogʻoz boʻlmasa, dalil ham yoʻq. Bu sahifalarni esa hech kim hech qachon oʻqimaydi."
+        }
+      }
+    },
+    "prince": {
+      "narration": {
+        "0": {
           "text": "Soqchilar tuni bilan qoʻli bogʻlangan mahbuslarni olib keladi. Podsho koʻpini oʻzi soʻroq qiladi, sham yorugʻida, buvisi yiqqan suratlar ostida.",
           "speaker": "Solnoma"
         },
-        {
+        "1": {
           "text": "Knyaz Trubetskoy. Gvardiya polkovnigi, shunday nomdor xonadondan. Bularga qoʻshilganingizda shu boshingizda nima bor edi?",
           "speaker": "Nikolay I"
         },
-        {
-          "text": "Trubetskoy tiz choʻkib, jonini soʻraydi. Uning joni omon qoladi. Keyin soqchi sizni yorugʻga itarib chiqaradi.",
+        "2": {
+          "text": "Trubetskoy tiz choʻkib, jonini soʻraydi. Uni oʻldirishmaydi. Siz esa bu paytda janubga olib boradigan yoʻldasiz.",
           "speaker": "Solnoma"
-        },
-        {
-          "text": "Xatlarini sen tashigansan, demak, ismlarini bilasan. Yozib ber, bugun oʻz uyingda uxlaysan.",
-          "speaker": "Nikolay I"
         }
-      ],
+      },
       "place": {
         "title": "Qishki saroy",
         "subtitle": "1825-yil 14-dekabr, tun"
+      }
+    },
+    "ride-south": {
+      "prompt": "Siz choparsiz. Uch otli chanani jandarmlardan oldin Vasilkovga yetkazing.",
+      "calls": {
+        "0": {
+          "text": "Anavi oldindagi fonarni koʻryapsizmi? Jandarmlar. Ularda Muravyov-Apostolni qamash haqida muhrlangan buyruq bor. Yuragingiz dov bersa, quvib oʻtamiz, janob.",
+          "speaker": "Aravakash"
+        },
+        "1": {
+          "text": "Daryo muzlagan, lekin hamma joyi emas. Kemachilar muzga qadab qoʻygan archa shoxlaridan chiqmang.",
+          "speaker": "Aravakash"
+        },
+        "2": {
+          "text": "Boʻrilar! Endi sekinlab boʻlmaydi. Ular faqat toʻxtaganga tashlanadi.",
+          "speaker": "Aravakash"
+        },
+        "3": {
+          "text": "Chiroqlar! Bu Vasilkov. Koʻchalari askarga toʻla ekan.",
+          "speaker": "Aravakash"
+        }
+      },
+      "early": {
+        "0": {
+          "text": "Siz bir soat oldin yetib keldingiz. Muravyov-Apostol doʻstlarining xatlarini yoqib ulguradi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "late": {
+        "0": {
+          "text": "Jandarmlar chaqqonroq chiqdi. Buyruq uyma-uy yurib, uning uch doʻstini toʻshagidan turgʻazib olib ketishdi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Vasilkovga boradigan qishki yoʻl, Ukraina",
+        "subtitle": "1825-yil dekabr, tun"
+      }
+    },
+    "vasilkov": {
+      "narration": {
+        "0": {
+          "text": "Yilning oxirgi kuni Chernigov polki Vasilkovning bozor maydonida saf tortgan. Polkovnik Sergey Muravyov-Apostolni qamatgan edi. Uni oʻz zobitlari va askarlari ozod qildi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Muqaddas qonunimiz rus xalqiga nima buyuradi? Uzoq yillik itoat uchun tavba qilishni, zulmga qarshi turishni va osmonu yerda yagona podsho Iso Masih boʻlishini.",
+          "speaker": "Daniil ota"
+        },
+        "2": {
+          "text": "Bu vaʼzni Muravyov-Apostolning oʻzi savol-javob qilib yozgan. Oʻqishni bilmagan odam ham eslab qolsin, degan.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Shu payt u qorga belangan sizni koʻradi. Ogʻiz ochmasingizdan burun u xabarni tushunadi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Vasilkov, Kiyev yaqinida",
+        "subtitle": "1825-yil 31-dekabr, tush payti"
+      }
+    },
+    "vasilkov-square": {
+      "prompt": "Maydonni aylanib chiqing. Tayyor boʻlsangiz, Muravyov-Apostolning oldiga boring.",
+      "hotspots": {
+        "priest": {
+          "label": "Ruhoniy",
+          "title": "Daniil ota",
+          "description": "U yigirma olti yoshda, qoʻlidagi qogʻoz titrayapti. “Xotinim anavi yerda turibdi, — deydi u. — Bu ishni qilmang, deb yalindi. Keyin, oʻqisangiz, baland ovozda oʻqing, dedi.”"
+        },
+        "ranks": {
+          "label": "Keksa askar",
+          "title": "Bitta savol",
+          "description": "“Yaxshi oʻqildi, — deydi keksa askar. — Unda podsho kim? Bittasi boʻlishi kerak-ku.” Muravyov-Apostol bu savolni kun boʻyi eshitdi. Oxiri askarlarga: podsho Konstantin, deydi."
+        },
+        "ippolit": {
+          "label": "Juda yosh zobit",
+          "title": "Ippolit, oʻn toʻqqiz yoshda",
+          "description": "U Muravyovning kenja ukasi. Yangi xizmat joyiga ketayotib, yoʻl-yoʻlakay kirgan edi. Endi esa ketmoqchi emas. “Kuzmin bilan toʻpponcha almashdik, — deydi u. — Yo yengamiz, yo qaytmaymiz.”"
+        },
+        "bread": {
+          "label": "Non sotayotgan ayol",
+          "title": "Motovilovkadan kelgan non",
+          "description": "“Olganining pulini toʻlashyapti, buni aytish kerak, — deydi ayol. — Lekin oʻgʻlim Motovilovkadagi pomeshchikniki. Sizning bu ozodligingiz, janob, Motovilovkagacha yetib boradimi?”"
+        },
+        "sergei": {
+          "label": "Muravyov-Apostolning oldiga boring",
+          "title": "Sergey Muravyov-Apostol",
+          "description": "U poytaxt haqidagi har bir soʻzni tinglaydi. “Mingta odam menga qarab turibdi, — deydi u. — Siz mendan koʻproq narsani koʻrdingiz. Toʻgʻrisini ayting: ularni nima qilay?”"
+        }
+      },
+      "deeds": {
+        "sheets": {
+          "verb": "Varaqlarni oling",
+          "reply": "Yana bir marta oʻqib bering, janob. Shoshmasdan. Yoʻlda yod olamiz.",
+          "name": "Askar",
+          "give": "Tarqating"
+        },
+        "loaves": {
+          "verb": "Nonni oling",
+          "reply": "Tonggi toʻrtdan beri shu darvozada turibmiz. Baraka toping.",
+          "name": "Soqchi",
+          "give": "Nonni bering"
+        },
+        "horse": {
+          "verb": "Otni ishqalab quriting",
+          "reply": "Tun boʻyi siz uchun chopdi. Qarang, endi sizga suyanib turibdi.",
+          "name": "Aravakash"
+        }
+      },
+      "murmurs": {
+        "soldier": "Oʻn toʻqqiz yil xizmat qildim. Yana olti yil chidasam, qishlogʻimni koʻrardim.",
+        "woman": "Darchalarni yop, Oksana, ularga tikilaverma.",
+        "elder": "Qamoqxonani ham ochib yuborishibdi. Yangi yil hammamizga muborak boʻlsin."
+      }
+    },
+    "south-choice": {
+      "title": "Vasilkovdan chiqish yoʻli",
+      "prompt": "Muravyov-Apostolning mingga yaqin odami bor, toʻpi ham, rejasi ham yoʻq. Polk qayoqqa yursin?",
+      "options": {
+        "kiev": {
+          "label": "Toʻgʻri Kiyevga",
+          "description": "Bir kechalik yoʻl. Garnizonda doʻstlari, qurolxonada toʻplar bor."
+        },
+        "villages": {
+          "label": "Qishloqma-qishloq",
+          "description": "Qoʻshilamiz deb qasam ichgan boshqa polklarni izlang. Yoʻlda oʻtgan har kun podsho generallariga ham vaqt beradi."
+        },
+        "quarters": {
+          "label": "Kazarmaga qaytsin",
+          "description": "Hali hech kim otilmasdan askarlarni joyiga qaytaring. Javobini uning bir oʻzi beradi."
+        }
+      }
+    },
+    "field": {
+      "narration": {
+        "0": {
+          "text": "Polk uch kun qor kechib yuradi, unga hech kim qoʻshilmaydi. 3-yanvar kuni yoʻlni ikkita toʻp toʻsib turibdi, orqasida gusarlar.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Otmanglar, birodarlar. Ular oʻzimiznikilar. Yuraveringlar.",
+          "speaker": "Sergey Muravyov-Apostol"
+        },
+        "2": {
+          "text": "Ular oʻzinikilar emas ekan. Toʻplar safga qarab otadi. Muravyov-Apostol boshidan yaralanib yiqiladi. Ukasi Ippolit kechgacha yashamaydi.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Bir soatga ham yetmay hammasi tugaydi. Toʻqqiz yuzga yaqin odamni qor ustidan haydab ketishadi, ularning biri sizsiz.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Ustimovka yaqini, Ukraina",
+        "subtitle": "1826-yil 3-yanvar"
+      }
+    },
+    "kiev-road": {
+      "narration": {
+        "0": {
+          "text": "Ular tun boʻyi yuradi. Tongda qor ustida Kiyevning oltin gumbazlari koʻrinadi. Darvoza esa berk.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Garnizondagi doʻstlarini yo qamashgan, yo oʻzlari fikridan qaytgan. Devor ustidan bir askar baqiradi: uyingizga keting, birodarlar, iltimos, keting.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Hech kim birinchi boʻlib otgisi kelmaydi. Tushga yaqin orqadagi yoʻlda gusarlar paydo boʻladi. Muravyov-Apostol qilichini topshiradi, sizni ham u bilan olib ketishadi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Kiyev ostonasida",
+        "subtitle": "1826-yil 1-yanvar, tong payti"
+      }
+    },
+    "quarters": {
+      "narration": {
+        "0": {
+          "text": "Nogʻoralar chalinadi, bu safar uyga qaytish uchun. Baʼzi askarlar ruhoniyning xochini oʻpadi. Baʼzilari Muravyov-Apostolni quchoqlaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ular mening buyrugʻimni bajardi. Boshqa narsani yozishdan oldin avval shuni yozing.",
+          "speaker": "Sergey Muravyov-Apostol"
+        },
+        "2": {
+          "text": "Kechga borib jandarmlar uni oxirgi gulxan yonidan topadi. Choparni ham olib ketishadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "ride-south-kept": {
+      "prompt": "Siz choparsiz. Uch otli chanani jandarmlardan oldin Vasilkovga yetkazing.",
+      "calls": {
+        "0": {
+          "text": "Anavi oldindagi fonarni koʻryapsizmi? Jandarmlar. Ularda Muravyov-Apostolni qamash haqida muhrlangan buyruq bor. Yuragingiz dov bersa, quvib oʻtamiz, janob.",
+          "speaker": "Aravakash"
+        },
+        "1": {
+          "text": "Daryo muzlagan, lekin hamma joyi emas. Kemachilar muzga qadab qoʻygan archa shoxlaridan chiqmang.",
+          "speaker": "Aravakash"
+        },
+        "2": {
+          "text": "Boʻrilar! Endi sekinlab boʻlmaydi. Ular faqat toʻxtaganga tashlanadi.",
+          "speaker": "Aravakash"
+        },
+        "3": {
+          "text": "Chiroqlar! Bu Vasilkov. Koʻchalari askarga toʻla ekan.",
+          "speaker": "Aravakash"
+        }
+      },
+      "early": {
+        "0": {
+          "text": "Siz bir soat oldin yetib keldingiz. Muravyov-Apostol doʻstlarining xatlarini yoqib ulguradi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "late": {
+        "0": {
+          "text": "Jandarmlar chaqqonroq chiqdi. Buyruq uyma-uy yurib, uning uch doʻstini toʻshagidan turgʻazib olib ketishdi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Vasilkovga boradigan qishki yoʻl, Ukraina",
+        "subtitle": "1825-yil dekabr, tun"
+      }
+    },
+    "vasilkov-kept": {
+      "narration": {
+        "0": {
+          "text": "Yilning oxirgi kuni Chernigov polki Vasilkovning bozor maydonida saf tortgan. Polkovnik Sergey Muravyov-Apostolni qamatgan edi. Uni oʻz zobitlari va askarlari ozod qildi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Muqaddas qonunimiz rus xalqiga nima buyuradi? Uzoq yillik itoat uchun tavba qilishni, zulmga qarshi turishni va osmonu yerda yagona podsho Iso Masih boʻlishini.",
+          "speaker": "Daniil ota"
+        },
+        "2": {
+          "text": "Bu vaʼzni Muravyov-Apostolning oʻzi savol-javob qilib yozgan. Oʻqishni bilmagan odam ham eslab qolsin, degan.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Shu payt u qorga belangan sizni koʻradi. Siz u kutmagan narsani olib keldingiz. Siz vaʼda olib keldingiz.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Vasilkov, Kiyev yaqinida",
+        "subtitle": "1825-yil 31-dekabr, tush payti"
+      }
+    },
+    "vasilkov-square-kept": {
+      "prompt": "Maydonni aylanib chiqing. Tayyor boʻlsangiz, Muravyov-Apostolning oldiga boring.",
+      "hotspots": {
+        "priest": {
+          "label": "Ruhoniy",
+          "title": "Daniil ota",
+          "description": "U yigirma olti yoshda, qoʻlidagi qogʻoz titrayapti. “Xotinim anavi yerda turibdi, — deydi u. — Bu ishni qilmang, deb yalindi. Keyin, oʻqisangiz, baland ovozda oʻqing, dedi.”"
+        },
+        "ranks": {
+          "label": "Keksa askar",
+          "title": "Bitta savol",
+          "description": "“Yaxshi oʻqildi, — deydi keksa askar. — Unda podsho kim? Bittasi boʻlishi kerak-ku.” Muravyov-Apostol bu savolni kun boʻyi eshitdi. Oxiri askarlarga: podsho Konstantin, deydi."
+        },
+        "ippolit": {
+          "label": "Juda yosh zobit",
+          "title": "Ippolit, oʻn toʻqqiz yoshda",
+          "description": "U Muravyovning kenja ukasi. Yangi xizmat joyiga ketayotib, yoʻl-yoʻlakay kirgan edi. Endi esa ketmoqchi emas. “Kuzmin bilan toʻpponcha almashdik, — deydi u. — Yo yengamiz, yo qaytmaymiz.”"
+        },
+        "bread": {
+          "label": "Non sotayotgan ayol",
+          "title": "Motovilovkadan kelgan non",
+          "description": "“Olganining pulini toʻlashyapti, buni aytish kerak, — deydi ayol. — Lekin oʻgʻlim Motovilovkadagi pomeshchikniki. Sizning bu ozodligingiz, janob, Motovilovkagacha yetib boradimi?”"
+        },
+        "sergei": {
+          "label": "Muravyov-Apostolning oldiga boring",
+          "title": "Sergey Muravyov-Apostol",
+          "description": "U poytaxt haqidagi har bir soʻzni tinglaydi. “Mingta odam menga qarab turibdi, — deydi u. — Siz mendan koʻproq narsani koʻrdingiz. Toʻgʻrisini ayting: ularni nima qilay?”"
+        }
+      },
+      "deeds": {
+        "sheets": {
+          "verb": "Varaqlarni oling",
+          "reply": "Yana bir marta oʻqib bering, janob. Shoshmasdan. Yoʻlda yod olamiz.",
+          "name": "Askar",
+          "give": "Tarqating"
+        },
+        "loaves": {
+          "verb": "Nonni oling",
+          "reply": "Tonggi toʻrtdan beri shu darvozada turibmiz. Baraka toping.",
+          "name": "Soqchi",
+          "give": "Nonni bering"
+        },
+        "horse": {
+          "verb": "Otni ishqalab quriting",
+          "reply": "Tun boʻyi siz uchun chopdi. Qarang, endi sizga suyanib turibdi.",
+          "name": "Aravakash"
+        }
+      },
+      "murmurs": {
+        "soldier": "Oʻn toʻqqiz yil xizmat qildim. Yana olti yil chidasam, qishlogʻimni koʻrardim.",
+        "woman": "Darchalarni yop, Oksana, ularga tikilaverma.",
+        "elder": "Qamoqxonani ham ochib yuborishibdi. Yangi yil hammamizga muborak boʻlsin."
+      }
+    },
+    "south-choice-kept": {
+      "title": "Vasilkovdan chiqish yoʻli",
+      "prompt": "Muravyov-Apostolning mingga yaqin odami bor, toʻpi ham, rejasi ham yoʻq. Polk qayoqqa yursin?",
+      "options": {
+        "kiev": {
+          "label": "Toʻgʻri Kiyevga",
+          "description": "Bir kechalik yoʻl. Garnizonda doʻstlari, qurolxonada toʻplar bor."
+        },
+        "villages": {
+          "label": "Qishloqma-qishloq",
+          "description": "Qoʻshilamiz deb qasam ichgan boshqa polklarni izlang. Yoʻlda oʻtgan har kun podsho generallariga ham vaqt beradi."
+        },
+        "quarters": {
+          "label": "Kazarmaga qaytsin",
+          "description": "Hali hech kim otilmasdan askarlarni joyiga qaytaring. Javobini uning bir oʻzi beradi."
+        }
+      }
+    },
+    "field-kept": {
+      "narration": {
+        "0": {
+          "text": "Polk uch kun qor kechib yuradi. 3-yanvar kuni yoʻlni ikkita toʻp toʻsib turibdi, orqasida gusarlar. Generalining qoʻlida poytaxtdan kelgan buyruq bor, lekin u uch hafta oldin yozilgan.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Otmanglar, birodarlar. Ular oʻzimiznikilar. Yuraveringlar.",
+          "speaker": "Sergey Muravyov-Apostol"
+        },
+        "2": {
+          "text": "Siz chanani ikki saf orasiga haydab chiqib, poytaxtdan kelgan qogʻozni boshingiz uzra koʻtarasiz. Toʻpchi muhrni oʻqiydi. Keyin ortingizdagi odamlarga qaraydi va piligini oʻchiradi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Ustimovka yaqini, Ukraina",
+        "subtitle": "1826-yil 3-yanvar"
+      }
+    },
+    "kiev-road-kept": {
+      "narration": {
+        "0": {
+          "text": "Ular tun boʻyi yuradi. Tongda qor ustida Kiyevning oltin gumbazlari koʻrinadi. Devordagi askarlar ham Peterburgdagi voqeani eshitgan ekan.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Hech kim buyruq bermaydi. Ichkaridan kimdir darvozaning tambasini koʻtaradi, xolos. Tushga borib yana ikki polk oʻsha gulxanlarda qoʻlini isityapti.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Kiyev ostonasida",
+        "subtitle": "1826-yil 1-yanvar, tong payti"
+      }
+    },
+    "quarters-kept": {
+      "narration": {
+        "0": {
+          "text": "Nogʻoralar chalinadi, bu safar uyga qaytish uchun. Baʼzi askarlar ruhoniyning xochini oʻpadi. Baʼzilari Muravyov-Apostolni quchoqlaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Demak, qoʻlimizda vaʼda bor. Bobom ulardan shunchasini ham koʻrmagan edi. Qani, qiymati qancha ekan.",
+          "speaker": "Sergey Muravyov-Apostol"
+        }
+      }
+    },
+    "promise": {
+      "narration": {
+        "0": {
+          "text": "Poytaxtga qaytganingizda podsho sizni chaqirtiradi. Atrofida generallar turibdi, hammasi bir gapni aytadi: toʻp ogʻzida berilgan vaʼda vaʼda emas.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Men qon toʻkilmasin deb soʻz berdim. Endi ayting, chopar. Janubda nimani koʻrdingiz?",
+          "speaker": "Nikolay I"
+        },
+        "2": {
+          "text": "Siz Vasilkovni, vaʼzni, non sotayotgan ayolni aytib berasiz. U oxirigacha tinglaydi. Keyin bir varaq qogʻozni siz tomonga buradi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Qishki saroy",
+        "subtitle": "1826-yil yanvar, tun"
+      }
+    },
+    "promise-choice": {
+      "title": "Podshoning soʻzi",
+      "prompt": "Vaʼda bir varaq qogʻozga yozilgan, uni faqat shu xonadagilar oʻqigan. Undan nimani soʻraysiz?",
+      "options": {
+        "aloud": {
+          "label": "Hamma cherkovda oʻqilsin",
+          "description": "Butun mamlakat eshitgan gapni hech kim qaytarib ololmaydi."
+        },
+        "trust": {
+          "label": "Uning oʻziga qoldiring",
+          "description": "Hozir unga hech kim toʻp oʻqtalib turgani yoʻq. Balki majburlanmagan odam soʻzida mahkamroq turar."
+        }
+      }
+    },
+    "aloud": {
+      "narration": {
+        "0": {
+          "text": "Fevralning bir yakshanbasida Boltiq dengizidan Dongacha ruhoniylar qogʻozni ovoz chiqarib oʻqiydi. Vasilkovda uni Daniil ota oʻqiydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Non sotadigan ayol yana bir marta oʻqib berishni soʻraydi, u oʻqib beradi. Keyin ayol oʻgʻliga aytgani Motovilovkaga joʻnaydi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Vasilkov, Kiyev yaqinida",
+        "subtitle": "1826-yil fevral, yakshanba"
+      }
+    },
+    "drawer": {
+      "narration": {
+        "0": {
+          "text": "U varaqni buklab, tortmaga soladi va kalitni oʻzi buraydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Baʼzi kechalar uni olib oʻqiydi. Vazirlari, yoqib yuboring, deydi. U yoqmaydi ham, eʼlon qilmaydi ham.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "january": {
+      "narration": {
+        "0": {
+          "text": "Uch hafta oʻtib Qishki saroyda oʻzingiz turibsiz. Stol yonidagi kishanlangan odam Sergey Muravyov-Apostol. U shu qadar holdan toyganki, kursi keltirib berishadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "U mamlakatda nima yomonligini podshoning yuziga aytadi va oʻzi uchun hech narsa soʻramaydi. Keyin soqchi sizni yorugʻga itarib chiqaradi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Xatlarini sen tashigansan, demak, ismlarini bilasan. Yozib ber, bugun oʻz uyingda uxlaysan.",
+          "speaker": "Nikolay I"
+        }
+      },
+      "place": {
+        "title": "Qishki saroy",
+        "subtitle": "1826-yil yanvar, tun"
       }
     },
     "sheet-choice": {
@@ -396,51 +934,161 @@
       }
     },
     "cell": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Sudyalar mahbuslarning koʻpini koʻrgani ham yoʻq. Hukm chiqarib boʻlingach, ularga oʻqib berildi. Bugun tongda beshta kamera boʻsh.",
           "speaker": "Solnoma"
         },
-        {
+        "1": {
           "text": "Kondratiy Rileyev. Pavel Pestel. Sergey Muravyov-Apostol. Mixail Bestujev-Ryumin. Pyotr Kaxovskiy.",
           "speaker": "Solnoma"
         },
-        {
+        "2": {
           "text": "Rileyevdan xotiniga xat qoldi. Dilingda gina saqlama, qizchamizga qara, deb yozgan u.",
           "speaker": "Solnoma"
         },
-        {
+        "3": {
           "text": "Yuzga yaqin kishi Sibirga joʻnatiladi. Yoʻl olti ming kilometrcha.",
           "speaker": "Solnoma"
         }
-      ],
+      },
       "place": {
         "title": "Petropavlovsk qalʼasi",
         "subtitle": "1826-yil 13-iyul, quyosh chiqmasdan"
       }
     },
-    "road": {
-      "narration": [
-        {
+    "irkutsk": {
+      "narration": {
+        "0": {
           "text": "Yekaterina Trubetskaya erining ortidan ertasigayoq yoʻlga chiqdi. Irkutskda gubernator uni oylab ushlab turdi. Keyin imzolash uchun qogʻoz berdi: unvon yoʻq, pul yoʻq, ortga yoʻl ham yoʻq.",
           "speaker": "Solnoma"
         },
-        {
+        "1": {
+          "text": "Siz yana ozodsiz, u bilan kotibi boʻlib keldingiz. Har kuni ertalab ikkovingiz shu qabulxonada oʻtirasiz, gubernator esa har kuni ertalab kasal.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Baykalning narigi tomonida siz faqat mahbusning xotini boʻlasiz, knyaginya. U yerda tugʻilgan bolalaringiz davlatning krepostnoyi hisoblanadi.",
+          "speaker": "Gubernator Seydler"
+        }
+      },
+      "place": {
+        "title": "Gubernator uyi, Irkutsk",
+        "subtitle": "1827-yil yanvar"
+      }
+    },
+    "irkutsk-room": {
+      "prompt": "Gubernatorning uyini koʻzdan kechiring. Keyin knyaginya bilan birga kiring.",
+      "hotspots": {
+        "map": {
+          "label": "Xarita",
+          "title": "Konlarga olib boradigan yoʻl",
+          "description": "Sankt-Peterburgdan Irkutskkacha olti ming kilometr. Knyaz Trubetskoy kishanda ishlayotgan kon esa koʻl va togʻlar ortida, yana ming kilometrdan ham uzoqda."
+        },
+        "terms": {
+          "label": "Qogʻoz",
+          "title": "U nimaga imzo chekishi kerak",
+          "description": "Qogʻoz stolda tayyor yotibdi. U unvonidan, daromadidan va uyiga qaytish huquqidan voz kechadi. Puli bilan kumush buyumlari sanaladi, oʻziga juda oz narsa qoladi."
+        },
+        "driver": {
+          "label": "Chanakash",
+          "title": "Koʻl ustidagi yoʻl",
+          "description": "“Har qish Baykalni kesib oʻtaman, — deydi chanakash. — Kechasi muz kuylaydi, otlar boʻridan ham koʻra shundan koʻproq hurkadi. Lekin xohlagan xonim oʻta oladi. Bu xonim xohlayapti.”"
+        },
+        "princess": {
+          "label": "Yekaterina Trubetskaya",
+          "title": "Yekaterina Trubetskaya",
+          "description": "“Otamning uyida zinalar marmardan edi, — deydi u. — Umr boʻyi oʻsha zinadan boshqalar tanlagan joylarga tushib bordim. Oʻzim tanlagan birinchi yoʻl shu.”"
+        },
+        "door": {
+          "label": "Gubernatorning eshigi",
+          "title": "Eshik ochiladi",
+          "description": "Gubernator mutlaqo kasal emas ekan. Koʻrinishidan yaxshi uxlamagan. Knyaginyaga oʻtiring, demaydi."
+        }
+      },
+      "deeds": {
+        "tea": {
+          "verb": "Choyni oling",
+          "reply": "Rahmat. Qoʻllarim issiq nimaligini unutgan ekan.",
+          "name": "Yekaterina Trubetskaya",
+          "give": "Choyni unga bering"
+        },
+        "logs": {
+          "verb": "Pechga oʻtin tashlang",
+          "reply": "Gubernator oʻtinni sanab qoʻyadi-ya. Mayli, yana bittasini tashlang.",
+          "name": "Mirza"
+        },
+        "purse": {
+          "verb": "Pulni poʻstiniga tikib qoʻying",
+          "reply": "Choklari mayda boʻlsin. Bojxonachilarning koʻzi oʻtkir.",
+          "name": "Yekaterina Trubetskaya"
+        }
+      }
+    },
+    "irkutsk-choice": {
+      "title": "Oxirgi doʻq",
+      "prompt": "Gubernator uni faqat bitta yoʻl bilan joʻnata olishini aytadi: mahbuslar qatorida, soqchilar ostida, piyoda. Unga nima maslahat berasiz?",
+      "options": {
+        "on-foot": {
+          "label": "Rozi boʻling, deng",
+          "description": "U mahbuslar bilan birga yuradi. Gubernatorning bunga tayyor javobi yoʻq."
+        },
+        "petition": {
+          "label": "Poytaxtga yozing",
+          "description": "Peterburgdan rasmiy ruxsat soʻrang. Xat ikki oyda boradi, javobi ham ikki oyda keladi."
+        }
+      }
+    },
+    "signs": {
+      "narration": {
+        "0": {
           "text": "Bering qogʻozni. Imzolayman. Faqat uning oldiga borishimga ruxsat bering.",
           "speaker": "Yekaterina Trubetskaya"
         },
-        {
-          "text": "Mariya Volkonskaya goʻdak oʻgʻlini qoldirib ketishga majbur boʻldi. Erini konda topganida, avval tiz choʻkib uning kishanlarini oʻpdi, keyin oʻzini.",
-          "speaker": "Solnoma"
-        },
-        {
-          "text": "Endi siz ozodsiz. Bu yerga bir chana kitob va issiq kiyim olib keldingiz. Mahbuslarning xotinlari sizni kutib oladi.",
+        "1": {
+          "text": "Gubernatorning koʻzida yosh. Buyurilganini qildim, endi boshqa chiday olmayman, deydi. Uch kunda otlar tayyor boʻladi.",
           "speaker": "Solnoma"
         }
-      ],
+      }
+    },
+    "thaw": {
+      "narration": {
+        "0": {
+          "text": "Javob mayda keladi: ruxsat yoʻq. Bu orada Baykalning muzi erib ketgan, undan yoshroq bir ayol esa oʻzib oʻtgan. Bu Mariya Volkonskaya, u qogʻozga imzo chekib, kutib oʻtirmagan.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bering qogʻozni. Imzolayman. Faqat uning oldiga borishimga ruxsat bering.",
+          "speaker": "Yekaterina Trubetskaya"
+        }
+      }
+    },
+    "road": {
+      "narration": {
+        "0": {
+          "text": "Bir yildan keyin siz kitob va issiq kiyim ortilgan chanada yana sharqqa kelasiz. Ayollar qamoqxona devori tashqarisidagi yogʻoch uylarda yashaydi. Sizni koʻrib, chopib chiqishadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Yekaterina Trubetskaya ozib qolibdi, sizni koʻrib kuladi. Non yopishni oʻrgandim, deydi u. Baʼzisini yesa ham boʻladi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Mariya Volkonskaya goʻdak oʻgʻlini qoldirib ketishga majbur boʻldi. Erini konda topganida, avval tiz choʻkib uning kishanlarini oʻpdi, keyin oʻzini.",
+          "speaker": "Solnoma"
+        }
+      },
       "place": {
         "title": "Chita, Sharqiy Sibir",
         "subtitle": "1828-yil qishi"
+      }
+    },
+    "purse": {
+      "narration": {
+        "0": {
+          "text": "Poʻstinga tikib qoʻygan pulingizga bolta, pech va sigir olishibdi. Mahbuslar hammasiga birga ega. Uni kichkina respublikamiz, deyishadi.",
+          "speaker": "Solnoma"
+        }
       }
     },
     "letters-choice": {
@@ -462,171 +1110,311 @@
       }
     },
     "post": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Xatlar chanangizdagi somon ostida butun Rossiyani kesib oʻtadi. Moskvada bir ona xatini ostonada, paltosini ham yechmay oʻqiydi.",
           "speaker": "Solnoma"
         },
-        {
+        "1": {
           "text": "Boshqa bir yoʻlovchi qarama-qarshi tomonga, kondagi mahbuslarga sheʼr olib ketyapti. Uni Pushkin yozgan. Gʻamli mehnatingiz izsiz ketmaydi, deydi u.",
           "speaker": "Solnoma"
         }
-      ]
+      }
     },
     "lesson": {
-      "narration": [
-        {
+      "narration": {
+        "0": {
           "text": "Birinchi darsingizda oltita oʻquvchi va bitta yozuv taxtasi bor. Bahorga borib ular yigirmata boʻladi, baʼzilari otasini ham yetaklab keladi.",
           "speaker": "Solnoma"
         },
-        {
+        "1": {
           "text": "Mahbuslar bilganini oʻrgatadi. Soat tuzatadi, bogʻ qiladi, daryolar xaritasini chizadi. Qishloq ularni jinoyatchi demay qoʻyadi.",
           "speaker": "Solnoma"
         }
-      ]
+      }
+    },
+    "homeward": {
+      "narration": {
+        "0": {
+          "text": "Sankt-Peterburgda ishga Senat maydonidan oʻtib borasiz. Devordagi teshiklar suvab tashlangan, ularga hech kim qaramaydi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Senat maydoni"
+      }
     }
   },
   "endings": {
     "charter": {
       "title": "Xartiya yoʻli ochildi",
       "subtitle": "Fuqarolar vakillari yigʻilishga kiradi va islohotga vakolat oladi.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "Yigʻilish endi xartiya va krepostnoylikni bekor qilish haqidagi qonunni ishlab chiqishi mumkin. Hali yerga egalik masalasini hal qilish va viloyatlarni yangi qonunlarni ijro etishga koʻndirish kerak."
+        },
+        "1": {
+          "text": "Qogʻoz hamma cherkovda oʻqilgan edi. Vazirlar uni unutmoqchi boʻlganda, kampirlar soʻzma-soʻz eslatib turdi."
+        },
+        "2": {
+          "text": "Vaʼda Qishki saroyning tortmasida qolib ketdi. Krepostnoylar haqidagi sahifa koʻp yillar keyin oʻsha yerdan topildi."
+        },
+        "3": {
+          "text": "Kiyev polkka darvozasini ochgan edi. Shundan keyin poytaxtda janubsiz hech narsa hal qilinmaydigan boʻldi."
+        },
+        "4": {
+          "text": "Ustimovkada ikkita toʻp otilmadi. U yerdagilar mehmonlarga oʻsha joyni hozir ham koʻrsatadi."
+        },
+        "5": {
+          "text": "Oʻsha qish Vasilkovda hech kim otilmadi. Vaʼz qoʻlda koʻchirilib, qishloqdan qishloqqa oʻtib yurdi."
         }
-      ]
+      }
     },
     "truce": {
       "title": "Qishki sulh",
       "subtitle": "Polklar chekinadi. Islohotlar keyinga qoladi.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "Qoʻshinlar nazorat ostida chekindi. Kengroq islohotlar masalasi ochiq qoldi. Vakillar ularni keyingi uchrashuvda yana muhokama qiladi."
+        },
+        "1": {
+          "text": "Qogʻoz hamma cherkovda oʻqilgan edi. Vazirlar uni unutmoqchi boʻlganda, kampirlar soʻzma-soʻz eslatib turdi."
+        },
+        "2": {
+          "text": "Vaʼda Qishki saroyning tortmasida qolib ketdi. Krepostnoylar haqidagi sahifa koʻp yillar keyin oʻsha yerdan topildi."
+        },
+        "3": {
+          "text": "Kiyev polkka darvozasini ochgan edi. Shundan keyin poytaxtda janubsiz hech narsa hal qilinmaydigan boʻldi."
+        },
+        "4": {
+          "text": "Ustimovkada ikkita toʻp otilmadi. U yerdagilar mehmonlarga oʻsha joyni hozir ham koʻrsatadi."
+        },
+        "5": {
+          "text": "Oʻsha qish Vasilkovda hech kim otilmadi. Vaʼz qoʻlda koʻchirilib, qishloqdan qishloqqa oʻtib yurdi."
         }
-      ]
+      }
     },
     "mercy": {
       "title": "Generalning soʻzi",
       "subtitle": "Birorta toʻp otilmaydi, birorta askar jazolanmaydi.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "Miloradovich maydonga podshoning vaʼdasini olib keladi, bu safar vaʼda bajariladi. Askarlar jazosiz qoladi. Zobitlar surgun qilinadi, hech kim osilmaydi."
         },
-        {
+        "1": {
+          "text": "Qogʻoz hamma cherkovda oʻqilgan edi. Vazirlar uni unutmoqchi boʻlganda, kampirlar soʻzma-soʻz eslatib turdi."
+        },
+        "2": {
+          "text": "Vaʼda Qishki saroyning tortmasida qolib ketdi. Krepostnoylar haqidagi sahifa koʻp yillar keyin oʻsha yerdan topildi."
+        },
+        "3": {
+          "text": "Kiyev polkka darvozasini ochgan edi. Shundan keyin poytaxtda janubsiz hech narsa hal qilinmaydigan boʻldi."
+        },
+        "4": {
+          "text": "Ustimovkada ikkita toʻp otilmadi. U yerdagilar mehmonlarga oʻsha joyni hozir ham koʻrsatadi."
+        },
+        "5": {
+          "text": "Oʻsha qish Vasilkovda hech kim otilmadi. Vaʼz qoʻlda koʻchirilib, qishloqdan qishloqqa oʻtib yurdi."
+        },
+        "6": {
           "text": "Aslida bunday boʻlmagan. General oʻsha tuni vafot etgan, krepostnoylik yana oʻttiz besh yil davom etgan. Bu yerda esa tirik qahramon bu haqda podshodan har tong soʻrashi mumkin."
         }
-      ]
+      }
     },
     "swords": {
       "title": "Qordagi qilichlar",
       "subtitle": "Oʻq uzilmaydi. Vaʼda ham berilmaydi.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "Polk kazarmaga eson-omon yetib boradi. Tunda eshiklar qulflanadi, bahorda koʻp askar Kavkazdagi urushga joʻnatiladi."
         },
-        {
+        "1": {
           "text": "Hammasi uchun zobitlar javob beradi. Tariximizdagidek, iyulda ulardan besh nafari osiladi. Lekin tomosha qilgani kelgan odamlar kechki ovqatga uyiga qaytadi."
         },
-        {
+        "2": {
+          "text": "Chernigov polkining yuzlab askari Kavkazdagi urushga joʻnatildi. Ulardan ozchiligi qaytdi."
+        },
+        "3": {
+          "text": "Chernigov polkining yuzlab askari Kavkazdagi urushga joʻnatildi. Ulardan ozchiligi qaytdi."
+        },
+        "4": {
+          "text": "Vasilkov askarlari oʻsha qish oʻz toʻshagida uxladi. Muravyov-Apostol buyruqni yolgʻiz men berganman, degan edi."
+        },
+        "5": {
+          "text": "Charm jildni bir doʻst oʻttiz yil saqladi. Surgundagilar qaytib kelganda, uni egasiga topshirdi."
+        },
+        "6": {
+          "text": "Siz yoqqan sahifalarni hech kim koʻrmadi. Muallifi qamoqda konstitutsiyani yoddan qaytadan yozib chiqdi."
+        },
+        "7": {
           "text": "Krepostnoylik 1861-yilda bekor qilindi. Maydondagi oʻsha kundan beri oʻttiz besh yil oʻtgan edi."
         }
-      ]
+      }
     },
     "morning": {
       "title": "Ertasi tongda",
       "subtitle": "Maydon taslim boʻlmaydi, askarlar nima istashini biladi.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "Tongga borib gvardiyaning yarmi oʻsha gulxanlar atrofida turibdi. Podshoning elchisi talabini soʻraganda, serjant javob beradi: krepostnoylik tugasin, askarlik yigirma besh yil emas, oʻn besh yil boʻlsin."
         },
-        {
+        "1": {
+          "text": "Qogʻoz hamma cherkovda oʻqilgan edi. Vazirlar uni unutmoqchi boʻlganda, kampirlar soʻzma-soʻz eslatib turdi."
+        },
+        "2": {
+          "text": "Vaʼda Qishki saroyning tortmasida qolib ketdi. Krepostnoylar haqidagi sahifa koʻp yillar keyin oʻsha yerdan topildi."
+        },
+        "3": {
+          "text": "Kiyev polkka darvozasini ochgan edi. Shundan keyin poytaxtda janubsiz hech narsa hal qilinmaydigan boʻldi."
+        },
+        "4": {
+          "text": "Ustimovkada ikkita toʻp otilmadi. U yerdagilar mehmonlarga oʻsha joyni hozir ham koʻrsatadi."
+        },
+        "5": {
+          "text": "Oʻsha qish Vasilkovda hech kim otilmadi. Vaʼz qoʻlda koʻchirilib, qishloqdan qishloqqa oʻtib yurdi."
+        },
+        "6": {
           "text": "Nikolay jang qiladigan qoʻshin izlab shahardan ketadi. Mart oyida yigʻilish krepostnoylarni qogʻozda ozod qiladi. Yozga borib pomeshchiklar qurol koʻtaradi, eng ogʻir ish endi boshlanadi."
         }
-      ]
+      }
     },
     "long-night": {
       "title": "Buyruqsiz tun",
       "subtitle": "Xalq keldi. Nima talab qilishni hech kim bilmadi.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "Askarlarga Konstantin uchun turibsiz, deyilgan edi. Quruvchilar non va erk istab kelgan. Yarim tunda ular tortishib qoladi, soat ikkida gulxanlar soʻna boshlaydi."
         },
-        {
+        "1": {
           "text": "Tong otmasdan otliqlar koʻchalarni boʻshatadi. Toʻplar otilmadi, lekin baribir odamlar oʻldi."
         },
-        {
+        "2": {
+          "text": "Chernigov polkining yuzlab askari Kavkazdagi urushga joʻnatildi. Ulardan ozchiligi qaytdi."
+        },
+        "3": {
+          "text": "Chernigov polkining yuzlab askari Kavkazdagi urushga joʻnatildi. Ulardan ozchiligi qaytdi."
+        },
+        "4": {
+          "text": "Vasilkov askarlari oʻsha qish oʻz toʻshagida uxladi. Muravyov-Apostol buyruqni yolgʻiz men berganman, degan edi."
+        },
+        "5": {
+          "text": "Charm jildni bir doʻst oʻttiz yil saqladi. Surgundagilar qaytib kelganda, uni egasiga topshirdi."
+        },
+        "6": {
+          "text": "Siz yoqqan sahifalarni hech kim koʻrmadi. Muallifi qamoqda konstitutsiyani yoddan qaytadan yozib chiqdi."
+        },
+        "7": {
           "text": "Krepostnoylik 1861-yilda bekor qilindi. Maydondagi oʻsha kundan beri oʻttiz besh yil oʻtgan edi."
         }
-      ]
+      }
     },
     "letters": {
       "title": "Xatlar yetib keldi",
       "subtitle": "Ularni olisga joʻnatishdi, lekin unutishmadi.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "Siz podshoga oʻn bitta ism yozib berdingiz. Oʻntasini u bilar edi. Oʻn birinchisi hamon yodingizda."
         },
-        {
+        "1": {
           "text": "Siz podshoga boʻsh varaq qaytardingiz va qishni kamerada oʻtkazdingiz. Sizning dastingizdan hech kim hibsga olinmadi."
         },
-        {
+        "2": {
           "text": "Siz ularning nega chiqqanini yozdingiz. Podsho bunday javoblarni bitta kitobga koʻchirtirdi. Kitobni oʻqish uchun olib qoldi, krepostnoylikni ham oʻz holicha qoldirdi."
         },
-        {
+        "3": {
           "text": "Ayollar oʻttiz yilga yaqin xat yozdi. Mariya Volkonskaya uyiga qaytdi. Yekaterina Trubetskaya qaytmadi. U 1854-yilda, afvdan ikki yil oldin Irkutskda vafot etdi."
         },
-        {
+        "4": {
+          "text": "Chernigov polkining yuzlab askari Kavkazdagi urushga joʻnatildi. Ulardan ozchiligi qaytdi."
+        },
+        "5": {
+          "text": "Chernigov polkining yuzlab askari Kavkazdagi urushga joʻnatildi. Ulardan ozchiligi qaytdi."
+        },
+        "6": {
+          "text": "Vasilkov askarlari oʻsha qish oʻz toʻshagida uxladi. Muravyov-Apostol buyruqni yolgʻiz men berganman, degan edi."
+        },
+        "7": {
+          "text": "Charm jildni bir doʻst oʻttiz yil saqladi. Surgundagilar qaytib kelganda, uni egasiga topshirdi."
+        },
+        "8": {
+          "text": "Siz yoqqan sahifalarni hech kim koʻrmadi. Muallifi qamoqda konstitutsiyani yoddan qaytadan yozib chiqdi."
+        },
+        "9": {
           "text": "Krepostnoylik 1861-yilda bekor qilindi. Maydondagi oʻsha kundan beri oʻttiz besh yil oʻtgan edi."
         }
-      ]
+      }
     },
     "school": {
       "title": "Sibirdagi maktab",
       "subtitle": "Qoʻzgʻolon yengildi. Darslar davom etdi.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "Siz podshoga oʻn bitta ism yozib berdingiz. Oʻntasini u bilar edi. Oʻn birinchisi hamon yodingizda."
         },
-        {
+        "1": {
           "text": "Siz podshoga boʻsh varaq qaytardingiz va qishni kamerada oʻtkazdingiz. Sizning dastingizdan hech kim hibsga olinmadi."
         },
-        {
+        "2": {
           "text": "Siz ularning nega chiqqanini yozdingiz. Podsho bunday javoblarni bitta kitobga koʻchirtirdi. Kitobni oʻqish uchun olib qoldi, krepostnoylikni ham oʻz holicha qoldirdi."
         },
-        {
+        "3": {
           "text": "Siz qolasiz. Oʻquvchilaringizdan biri ulgʻayib, gubernatorga ariza yozadi va oʻz ismi bilan imzo chekadi. Bu qishloqda bunday ish birinchi marta boʻlyapti."
         },
-        {
-          "text": "1856-yilda, oradan oʻttiz yil oʻtib, yangi podsho soʻnggi surgundagilarga uyiga qaytishga ruxsat berdi."
+        "4": {
+          "text": "Chernigov polkining yuzlab askari Kavkazdagi urushga joʻnatildi. Ulardan ozchiligi qaytdi."
         },
-        {
+        "5": {
+          "text": "Chernigov polkining yuzlab askari Kavkazdagi urushga joʻnatildi. Ulardan ozchiligi qaytdi."
+        },
+        "6": {
+          "text": "Vasilkov askarlari oʻsha qish oʻz toʻshagida uxladi. Muravyov-Apostol buyruqni yolgʻiz men berganman, degan edi."
+        },
+        "7": {
+          "text": "Charm jildni bir doʻst oʻttiz yil saqladi. Surgundagilar qaytib kelganda, uni egasiga topshirdi."
+        },
+        "8": {
+          "text": "Siz yoqqan sahifalarni hech kim koʻrmadi. Muallifi qamoqda konstitutsiyani yoddan qaytadan yozib chiqdi."
+        },
+        "9": {
           "text": "Krepostnoylik 1861-yilda bekor qilindi. Maydondagi oʻsha kundan beri oʻttiz besh yil oʻtgan edi."
         }
-      ]
+      }
     },
     "suppression": {
       "title": "Ikkinchi qasamyod ustun keldi",
       "subtitle": "Taxt Nikolay qoʻlida qoldi.",
-      "epilogue": [
-        {
+      "epilogue": {
+        "0": {
           "text": "1825-yil 26-dekabrda Nikolay qoʻzgʻolonni bostirdi. Hibslar, sudlar, qatllar va Sibirga surgun boshlandi."
         },
-        {
+        "1": {
           "text": "Siz podshoga oʻn bitta ism yozib berdingiz. Oʻntasini u bilar edi. Oʻn birinchisi hamon yodingizda."
         },
-        {
+        "2": {
           "text": "Siz podshoga boʻsh varaq qaytardingiz va qishni kamerada oʻtkazdingiz. Sizning dastingizdan hech kim hibsga olinmadi."
         },
-        {
+        "3": {
           "text": "Siz ularning nega chiqqanini yozdingiz. Podsho bunday javoblarni bitta kitobga koʻchirtirdi. Kitobni oʻqish uchun olib qoldi, krepostnoylikni ham oʻz holicha qoldirdi."
         },
-        {
-          "text": "1856-yilda, oradan oʻttiz yil oʻtib, yangi podsho soʻnggi surgundagilarga uyiga qaytishga ruxsat berdi."
+        "4": {
+          "text": "Chernigov polkining yuzlab askari Kavkazdagi urushga joʻnatildi. Ulardan ozchiligi qaytdi."
         },
-        {
+        "5": {
+          "text": "Chernigov polkining yuzlab askari Kavkazdagi urushga joʻnatildi. Ulardan ozchiligi qaytdi."
+        },
+        "6": {
+          "text": "Vasilkov askarlari oʻsha qish oʻz toʻshagida uxladi. Muravyov-Apostol buyruqni yolgʻiz men berganman, degan edi."
+        },
+        "7": {
+          "text": "Charm jildni bir doʻst oʻttiz yil saqladi. Surgundagilar qaytib kelganda, uni egasiga topshirdi."
+        },
+        "8": {
+          "text": "Siz yoqqan sahifalarni hech kim koʻrmadi. Muallifi qamoqda konstitutsiyani yoddan qaytadan yozib chiqdi."
+        },
+        "9": {
           "text": "Krepostnoylik 1861-yilda bekor qilindi. Maydondagi oʻsha kundan beri oʻttiz besh yil oʻtgan edi."
         }
-      ]
+      }
     }
   },
   "dispatch": {
@@ -654,7 +1442,12 @@
       "loss": "Arizam qor ostida qoldi. Uyga quruq qoʻl bilan qaytyapman.",
       "note-choice": "Bu xatni kechasi toʻrt marta koʻchirdim. Unda qishlogʻim haqida bir ogʻiz ham gap yoʻq.",
       "pistol-choice": "General askarlar bilan oʻz oʻgʻillaridek gaplashyapti. Baʼzilari yigʻlab turibdi.",
-      "dusk-choice": "Siyohim muzlab qoldi. Sobor quruvchilari podshoning otliqlariga oʻtin otishyapti."
+      "dusk-choice": "Siyohim muzlab qoldi. Sobor quruvchilari podshoning otliqlariga oʻtin otishyapti.",
+      "papers-choice": "Janob, arzam ham oʻsha jildda. Menda qolgan yagona nusxasi shu.",
+      "south-choice": "Qishloqdan oʻtsalar, odamlardan soʻrashsin. Ulardan hech kim hech qachon soʻramagan.",
+      "south-choice-kept": "Qogʻozda nima yozilganini ayting, janob. Shoshmay ayting, ikki marta ayting.",
+      "promise-choice": "Ertaga kechgacha koʻchirib beraman. Oʻttiz varaq qogʻoz bilan sham bersangiz, bas.",
+      "irkutsk-choice": "Men boʻlsam, bu qogʻozni ataylab xato koʻchirardim, janob. Lekin u toʻgʻri boʻlishini xohlaydi."
     },
     "notes": {
       "charter": "Ariza · Qishloqqa ozodlik vaʼdasi ham, ovoz huquqi ham kerak.",
@@ -672,7 +1465,16 @@
       "speak": "Pavel · Otamga kerak boʻlgan ruxsatnoma haqida ham yozing.",
       "letters": "Bogʻlam · Hamma konvertda bir xil chiroyli yozuv.",
       "teach": "Pavel · Menga ham bir vaqt kimdir oʻqishni oʻrgatgan. Hayotim oʻzgargan.",
-      "home": "Chana · Otlar toʻq, gʻarbga yurishga tayyor."
+      "home": "Chana · Otlar toʻq, gʻarbga yurishga tayyor.",
+      "hide": "Charm jild · Ichida yuzdan ortiq odamning nomi bor.",
+      "burn": "Pechka · Bunday qogʻoz bir necha daqiqada yonib tugaydi.",
+      "kiev": "Shimolga yoʻl · Kiyevgacha bir kechalik yurish, ayoz esa qattiq.",
+      "villages": "Gʻarbga yoʻl · U yerdagi qishloqlar boshqalarning mulki.",
+      "quarters": "Kazarma · Shoʻrva hali issiq.",
+      "aloud": "Ruhoniylar · Imperiyada ular amaldorlardan ham koʻp.",
+      "trust": "Tortma · Qulfi mustahkam, kaliti esa bir kishida.",
+      "on-foot": "Qogʻoz · Mahkumlar Nerchinskka yarim yilcha piyoda boradi.",
+      "petition": "Pochta · Xat poytaxtga olti haftada yetadi, javobi yana olti haftada keladi."
     },
     "news": {
       "oath": "Tong otmasdan kazarma gavjum. Pavel bitta ismni eshitadi: Konstantin.",
@@ -690,7 +1492,16 @@
       "home": "Pavel Sibirda nima koʻrganingizni soʻraydi. Siz ob-havodan gapirasiz.",
       "charter": "Ariza hujjat yoniga ilinadi. Pavel toʻxtagan har bir kishiga ikkalasini ovoz chiqarib oʻqib beradi.",
       "truce": "Askarlar tunash uchun uylariga ketadi. Pavel arizasini ertalabgacha saqlab qoʻyadi.",
-      "suppression": "Kulbaning eshigi yopiladi. Tashqarida nogʻoralar tinmaydi."
+      "suppression": "Kulbaning eshigi yopiladi. Tashqarida nogʻoralar tinmaydi.",
+      "hide": "Pavel eshitdi: bir chopar paltosi ostida jild bilan janubga ketibdi.",
+      "burn": "Ertalab Moyka boʻyidagi qor kuldan kulrang. Pavel uni supuradi.",
+      "kiev": "Koʻchiruvchilar xonasida shivir-shivir: bir polk Kiyev ostonasida turganmish.",
+      "villages": "Pavel janubdan kelgan xabarni koʻchiradi. Unda bir polk qishloqma-qishloq yurgani yozilgan.",
+      "quarters": "Pavel janubdan kelgan xabarni koʻchiradi. Polk uxlagani yotibdi, deyilgan, u jilmayib qoʻyadi.",
+      "aloud": "Pavelning otasi qogʻozni oʻz qulogʻi bilan eshitgani cherkovga oʻn ikki chaqirim yoʻl bosadi.",
+      "trust": "Pavel har hafta qogʻoz bosildimi, deb soʻraydi. Unga sabr qil, deyishadi.",
+      "on-foot": "Pavel gubernatorning poytaxtga yozgan xatini koʻchiradi. “Piyoda” degan soʻzda qoʻli titraydi.",
+      "petition": "Arza stolda oʻn bir kun ochilmay yotganini Pavel koʻradi."
     }
   }
 }

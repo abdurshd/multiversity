@@ -15,8 +15,9 @@ import { softSprite } from '../world/textures';
 import type { EnvironmentId } from '../types';
 import { companies, isModernEra, TENDED, useBattleHud, usesFirearms, type BattleState } from './battleSim';
 import { Colours, type Stand } from './Colours';
-import { captain, commanderOf, shut, towardsFoe } from './leadership';
+import { captain, commanderOf, shut, standTo, towardsFoe } from './leadership';
 import { FIELD_METRE } from './scale';
+import { clothOf, handOf } from './uniform';
 
 const KEYS: Record<string, [number, number]> = {
     w: [0, 1], arrowup: [0, 1], s: [0, -1], arrowdown: [0, -1],
@@ -35,7 +36,7 @@ const led = () => undefined;
 function bearerOf(sim: BattleState, mounted: boolean): string {
     const { id } = sim.config;
     if (mounted) return isModernEra(sim.config) ? 'officer-1914' : !usesFirearms(sim.config) ? 'timurid-rider' : id === 'antietam' || id === 'gettysburg' ? 'civilwar-rider' : 'hussar';
-    return id === 'mars' ? 'spacesuit' : isModernEra(sim.config) ? 'general' : 'guard-1793';
+    return id === 'mars' ? 'spacesuit' : isModernEra(sim.config) ? handOf(sim.config) : 'guard-1793';
 }
 
 /** The colours that ride with the commander, so that he is found at a glance. */
@@ -44,7 +45,7 @@ function Standard({ sim, color, elevation }: { sim: BattleState; color: string; 
     const man = useRef<Live[] | null>(null), beast = useRef<Live[] | null>(null);
     const stand = useMemo<Stand>(() => ({ x: 0, y: -60, z: 0, heading: 0, lean: 0, hidden: true }), []);
     const own = useRef({ x: 0, z: 0, heading: 0, pace: 0, set: false });
-    const rider = useMemo<Member[]>(() => [{ kind: bearerOf(sim, mounted), position: [0, -60, 0], clip: mounted ? 'ride' : 'breathe', tint: sim.config.id === 'mars' ? undefined : sim.config.player.color }], [sim, mounted]);
+    const rider = useMemo<Member[]>(() => [{ kind: bearerOf(sim, mounted), position: [0, -60, 0], clip: mounted ? 'ride' : 'breathe', tint: sim.config.id === 'mars' ? undefined : !mounted && isModernEra(sim.config) ? clothOf(sim.config, 'player') : sim.config.player.color }], [sim, mounted]);
     const horse = useMemo<Member[]>(() => mounted ? [{ kind: 'horse', position: [0, -60, 0], clip: 'idle' }] : [], [mounted]);
     useFrame(({ clock }, delta) => {
         const him = man.current?.[0], s = own.current;
@@ -153,16 +154,19 @@ export function Commander({ sim, environment, elevation, color }: { sim: BattleS
         let want: number | null = null, look: number | null = null, top: number = easy;
         if (!still && me) {
             let kx = 0, kz = 0;
-            for (const key of held.current) { kx += KEYS[key][0]; kz += KEYS[key][1]; }
-            if (kx || kz) {
+            if (sim.gunner < 0) for (const key of held.current) { kx += KEYS[key][0]; kz += KEYS[key][1]; }
+            if (sim.gunner >= 0) want = null;
+            else if (kx || kz) {
                 camera.getWorldDirection(ahead);
                 want = Math.atan2(ahead.x * kz - ahead.z * kx, ahead.z * kz + ahead.x * kx);
                 if (sprint.current) top = fast;
                 finishLesson('field');
                 captain.goal = null;
+                captain.bound = -1;
             } else if (captain.goal) {
                 const dx = captain.goal.x - captain.x, dz = captain.goal.z - captain.z, gap = Math.hypot(dx, dz);
-                if (gap < (horse ? 3 : 1.4) || captain.since > 1 && b.stuck > 1.2) { captain.goal = null; b.stuck = 0; }
+                if (gap < (horse ? 3 : 1.4) || captain.since > 1 && b.stuck > 1.2) { captain.goal = null; b.stuck = 0; standTo(true); }
+                else if (captain.bound >= 0 && standTo()) want = null;
                 else { want = Math.atan2(dx, dz); top = Math.min(gap > 24 ? fast : easy, gap * 2.4 + 1); b.stuck = captain.speed < 1 ? b.stuck + dt : 0; }
                 finishLesson('field');
             }

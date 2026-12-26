@@ -69,7 +69,7 @@ function Lens() {
 /** The film a place is seen on. */
 function useFilm(environment: EnvironmentId, fighting: boolean) {
     // the taxis to the Marne drive by night through a country that is otherwise seen in the sun
-    const dark = useExperience(s => { const beat = s.script?.beats[s.beatId]; return beat?.kind === 'ride' && beat.course === 'marne'; });
+    const dark = useExperience(s => { const beat = s.script?.beats[s.beatId]; return beat?.kind === 'ride' && (beat.course === 'marne' || beat.course === 'argonne' || beat.course === 'delaware' || beat.course === 'flour') || beat?.kind === 'sneak'; });
     const mood = useSkyMood(s => s.mood);
     const open = useRef(1);
     const [expose, film] = useMemo(() => [new Expose(), new Film()] as const, []);

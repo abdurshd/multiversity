@@ -14,7 +14,7 @@ import { useExperience } from '../store';
 import { sound } from '../audio/sound';
 import { sinceDone, work } from '../walk/deeds';
 import { Cathedral, FountainJets, Gate, PrintShop, YardDetails } from './colonial/architecture';
-import { Aftermath, CampDetails, Capture, Fleet, GroundPatch, Grove, River, SiegeWorks, Snowfall, Standard } from './colonial/field';
+import { Aftermath, CampDetails, Capture, Fleet, GroundPatch, Grove, River, SiegeWorks, Standard } from './colonial/field';
 import { beam, box, piece, Scenery } from './colonial/geometry';
 import { Actor, Courier, Formation } from './colonial/people';
 import { Charter, EndingFrame } from './colonial/stages';
@@ -240,7 +240,6 @@ export function ValleyForge() {
             <Grove at={[-76, 0, -20]} count={24} span={[17, 95]} snowy seed={41} />
             <Grove at={[76, 0, -20]} count={24} span={[17, 95]} snowy seed={462} />
             <CampDetails />
-            <Snowfall center={2} count={1100} />
         </group>
     );
 }
@@ -543,7 +542,6 @@ export function PhiladelphiaWinter() {
             <Grove at={[69, 0, -25]} count={24} span={[26, 101]} snowy seed={53} />
             {beat === 'captured' ? <FieldAfter /> : captured ? <Capture /> : !fighting && <Actor role="washington" at={[-23, 0, 24]} yaw={2.58} gesture="offer" />}
             {beat === 'ending' && <EndingFrame scene="prisoner" />}
-            <Snowfall center={-34} count={900} />
         </group>
     );
 }

@@ -152,7 +152,7 @@ const STRENGTH: Record<Exclude<Grain, 'none'>, string> = {
     plain: define(LAYER.plaster, .21, .5, .3, .62, 'grainWear') + '#define GRAIN_GROUNDED\n#define GRAIN_TIMBER\n',
     mapped: define(LAYER.plaster, .21, .3, .24, .4, 'grainWear') + '#define GRAIN_GROUNDED\n',
     photo: define(LAYER.plaster, .21, 0, .3, 0, '1.') + '#define GRAIN_IN_PHOTO\n',
-    ground: define(LAYER.stone, .13, .8, .42, 1.1, '1.'),
+    ground: define(LAYER.stone, .13, .8, .42, 1.1, '1.') + '#define SOAK_SOIL\n',
     metal: define(LAYER.plaster, .12, .1, .2, .1, '1.'),
 };
 

@@ -502,6 +502,224 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "lane-intro": {
+      "narration": {
+        "0": {
+          "text": "Ishdan chetlatilgan shifokorning bemori boʻlmaydi. Shuning uchun Lin Mey oq xalatini yechib, qoʻlida roʻyxat bilan eshikma-eshik yuradiganlarga qoʻshiladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Ularni aloqalarni aniqlovchilar deyishadi. Kasal boʻlgan har bir odamga bitta savol berishadi: kim bilan ovqatlandingiz, gaplashdingiz, kulishdingiz? Keyin borib oʻsha eshiklarni ham taqillatishadi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Bu koʻchada oltmish ikkita eshik bor, doktor Lin. Lagʻmonxona oshpazi har kuni ertalab bozorga shoʻrva tashigan. Kecha kechasi yoʻtala boshlabdi.",
+          "speaker": "Hamshira Chen Jin"
+        },
+        "3": {
+          "text": "Bugun kechqurun Uxandan oxirgi poyezdlar joʻnaydi. Soat toʻqqizdan keyin hech kim kira olmaydi ham, chiqa olmaydi ham.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Xankoudagi eski koʻcha",
+        "subtitle": "Uxan, 2020-yil 3-yanvar"
+      }
+    },
+    "explore-lane": {
+      "prompt": "Roʻyxatdagi ismlar boʻyicha koʻchani aylanib chiqing. Keyin darvoza oldida oshpazning oʻgʻli bilan gaplashing.",
+      "hotspots": {
+        "list": {
+          "label": "Roʻyxat",
+          "title": "Kim kimning yonida oʻtirgan",
+          "description": "Ismlar, strelkalar, telefon raqamlari. Bozordagi bir kishi toʻqqiz kishi bilan tushlik qilgan. Oʻsha toʻqqiz kishi oltmish kishi bilan kechki ovqat yegan. Qogʻozda virus shajaraga oʻxshaydi."
+        },
+        "wu": {
+          "label": "Vu xola",
+          "title": "Vu xola",
+          "description": "Bu koʻchadagi har bir eshikni, kim kimdan qarzdorligini ham bilaman. Uydan chiqa olmaganlar savat tushiradi, men toʻldirib beraman. Yopiq eshik ortida hech kim och qolmaydi. Mening koʻchamda-ya, hech qachon!"
+        },
+        "tables": {
+          "label": "Uzun stollar",
+          "title": "Yangi yil dasturxoni",
+          "description": "Yangi yilda butun koʻcha shu yerda birga ovqatlanadi: ikki yuz kishi, tirsakma-tirsak. Fonuslar allaqachon osilgan. Stollar esa devor yonida yigʻilgancha qoladi."
+        },
+        "luo": {
+          "label": "Luo, oshpaz",
+          "title": "Luo Dayun",
+          "description": "Bor-yoʻgʻi shamollash! Har qish shunaqa boʻlaman. Qozonlarni kim koʻtarishdi? Oʻgʻlim, bu hafta har kuni ertalab. Sumkasi bilan darvoza oldida turibdi. Poyezdi toʻqqizda."
+        },
+        "yong": {
+          "label": "Oshpazning oʻgʻli",
+          "title": "Luo Yun",
+          "description": "Doktor, men sogʻman, mana, qarang. Dushanba kuni Shanxayda ish boshlayman. Bu ishni topishga ikki yil ketdi. Shu poyezdda ketmasam, uni boshqaga berishadi."
+        }
+      },
+      "deeds": {
+        "basket": {
+          "verb": "Olish",
+          "reply": "Ikki bosh karam! Vuga ayting, u farishta, lekin zanjabilni unutibdi. Sen esa, qizim, sharf oʻrab ol.",
+          "name": "Syuy buvi, derazasidan",
+          "give": "Arqonga bogʻlash"
+        }
+      }
+    },
+    "lane-choice": {
+      "title": "Soat toʻqqizdagi poyezd",
+      "prompt": "Luo Yunning isitmasi ham, yoʻtali ham yoʻq. Lekin bir hafta davomida ikkalasi ham bor odamning yonida turgan. Poyezdi qirq daqiqadan keyin joʻnaydi.",
+      "options": {
+        "stop-train": {
+          "label": "Shu yerda qolsin",
+          "description": "Oʻn toʻrt kun oʻz xonasida, holbuki soppa-sogʻ boʻlishi ham mumkin. Ish beruvchisiga oʻzingiz xat yozasiz, ovqatini koʻcha beradi."
+        },
+        "let-go": {
+          "label": "Ketaversin",
+          "description": "Niqob taqishga, yolgʻiz oʻtirishga va yoʻtalsa sizga qoʻngʻiroq qilishga soʻz beryapti. Kasal ekanini isbotlay olmaysiz."
+        }
+      }
+    },
+    "kept-here": {
+      "narration": {
+        "0": {
+          "text": "Oʻn toʻrt kun. Boshligʻim meni yolgʻon gapiryapti, deb oʻylaydi.",
+          "speaker": "Luo Yun"
+        },
+        "1": {
+          "text": "U uxlay olmay yotib, poyezd oʻzisiz joʻnaganini eshitadi. Uchinchi kechasi yoʻtala boshlaydi. Beshinchi kuni otasining shoʻrvasi hidini sezmay qoladi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "U boshqa hech kim bilan uchrashmagan, shuning uchun roʻyxatdagi strelkalar uning eshigida tugaydi. Bittasidan tashqari. Bir shifokor oʻn daqiqa davomida roʻparasida turib, u bilan tortishgan edi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "let-go": {
+      "narration": {
+        "0": {
+          "text": "Rahmat, doktor. Har kuni kechqurun qoʻngʻiroq qilaman.",
+          "speaker": "Luo Yun"
+        },
+        "1": {
+          "text": "U soʻzining ustidan chiqadi. Uchinchi kuni kechqurun yigirma toʻrt million aholili shahardan qoʻngʻiroq qiladi, yoʻtaldan zoʻrgʻa gapiradi.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Poyezdda uning yaqinida toʻqqiz kishi oʻtirgan. Sakkiztasi topiladi. Bir shifokor ham oʻn daqiqa davomida roʻparasida turib, u bilan tortishgan edi, endi roʻyxatda oʻsha shifokorning oʻz ismi bor.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "flat-intro": {
+      "narration": {
+        "0": {
+          "text": "Toʻrt devor ichida oʻn toʻrt kun. Lin Mey kuniga ikki marta isitmasini oʻlchab, eshikka yozib qoʻyadi. Kimdir eshik oldiga guruch qoʻyadi, taqillatadi va ketadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Oʻn bir million odam uyda oʻtiribdi. Koʻchadagi eng baland tovush svetoforniki.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Kechki soat sakkizda esa kimdir derazasini ochib, qorongʻilikka qichqiradi: Uxan, jyayou! Boʻsh kelma, Uxan! Bir daqiqadan keyin ular minglab.",
+          "speaker": "Solnoma"
+        },
+        "3": {
+          "text": "Bu bizning tariximizda ham chindan boʻlgan, 2020-yil 27-yanvar kechasi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Toʻqqizinchi qavatdagi kvartira",
+        "subtitle": "Uxan, ikki hafta oʻtib"
+      }
+    },
+    "explore-flat": {
+      "prompt": "Karantindagi oxirgi oqshomingiz. Balkonga chiqing, xaritangizni koʻrib chiqing va telefonga javob bering.",
+      "hotspots": {
+        "balcony": {
+          "label": "Balkon",
+          "title": "Oʻn ming deraza",
+          "description": "Kimdir nay mashq qilyapti, juda yomon chalyapti. Ikki chol balkondan balkonga shaxmat oʻynayapti. Roʻparadagi oʻninchi qavatda bir bola fonarini yoqib-oʻchiryapti: uch marta qisqa, keyin tanaffus. Dushanbadan beri har oqshom shunday qiladi."
+        },
+        "door": {
+          "label": "Eshik",
+          "title": "Yigirma yetti raqam",
+          "description": "36,5. 36,6. 36,4. Lin Mey yuzlab odamni shu buyruq bilan uyiga joʻnatgan: ikki hafta, bitta xona, termometr. Bir ertalab shunchalik uzoq choʻzilishini bilmagan ekan."
+        },
+        "map": {
+          "label": "Xarita",
+          "title": "Toʻgʻnagʻich va iplar",
+          "description": "Har bir toʻgʻnagʻich kasal boʻlgan odam, har bir ip birga yeyilgan ovqat, lift yoki taksi. Birinchi haftada kuniga qirqta yangi toʻgʻnagʻich qoʻshilardi. Bu hafta hammasi boʻlib uchta."
+        },
+        "phone": {
+          "label": "Telefonga javob berish",
+          "title": "Direktor Chjao",
+          "description": "Doktor Lin. Siz endi ishga tiklandingiz. Mer yonimda oʻtiribdi. Bir haftada uchta yangi bemor, Yangi yilga toʻrt kun qoldi. Shaharni ochsa boʻladimi, shuni bilmoqchi. Nima desangiz, shuni qiladi."
+        }
+      },
+      "deeds": {
+        "lamp": {
+          "verb": "Javob berish",
+          "reply": "Koʻrdingiz! Meni koʻrdingiz! Ertaga ham shu paytda, xoʻpmi?",
+          "name": "Fonarli bola"
+        }
+      }
+    },
+    "window-choice": {
+      "title": "Uchta bemor",
+      "prompt": "Oʻn bir million odam uch haftadan beri uyidan chiqmaydi. Xaritangizda uchta yangi toʻgʻnagʻich bor. Merga nima deysiz?",
+      "options": {
+        "two-more": {
+          "label": "Yana ikki hafta",
+          "description": "Na poyezd, na ziyofat, Yangi yil deraza ortida oʻtadi. Uchta uchqundan ham yongʻin chiqishi mumkin."
+        },
+        "open-gates": {
+          "label": "Yangi yilga ochilsin",
+          "description": "Odamlar ota-onasining oldiga borsin. Ular yetarlicha qurbon berdi, uchta bemorning izini topsa boʻladi."
+        }
+      }
+    },
+    "spring-lane": {
+      "narration": {
+        "0": {
+          "text": "Yangi yilni oltmish ikkita yopiq eshik ortida kutib olishadi, bir haftagacha koʻchada hech kim shifokoriga yaxshi gap aytmaydi. Keyin xaritadan oxirgi toʻgʻnagʻich ham olinadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Lagʻmon! Issiqqina lagʻmon! Birinchi kosa doktorga, puli hammaga qancha boʻlsa, unga ham shuncha!",
+          "speaker": "Luo Dayun"
+        },
+        "2": {
+          "text": "Stollar uch hafta kechikib koʻchaga olib chiqiladi. Ikki yuz kishi tirsakma-tirsak oʻtiradi.",
+          "speaker": "Solnoma"
+        }
+      },
+      "place": {
+        "title": "Xankoudagi koʻcha",
+        "subtitle": "Fevral oʻrtalari"
+      }
+    },
+    "new-year-lane": {
+      "narration": {
+        "0": {
+          "text": "Darvozalar ochiladi va koʻcha bir kechaga har doimgidan ham gavjum boʻladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Uchta bemor maʼlum edi. Toʻrtinchisi maʼlum emasdi. U oʻn toʻqqiz yoshda, oʻzini soppa-sogʻ his qilyapti va Milanga chiptasi bor.",
+          "speaker": "Solnoma"
+        },
+        "2": {
+          "text": "Demak, uni topamiz, u uchrashgan hammani ham. Endi buning yoʻlini bilamiz. Roʻyxatni bering, doktor Lin.",
+          "speaker": "Hamshira Chen Jin"
+        }
+      },
+      "place": {
+        "title": "Xankoudagi koʻcha",
+        "subtitle": "Yangi yil arafasi, 2020-yil 24-yanvar"
+      }
     }
   },
   "characters": {
@@ -540,6 +758,22 @@
     "whitman": {
       "name": "Kler Uitmen",
       "role": "Vaksina ishlab chiqaruvchi kompaniya rahbari"
+    },
+    "linmei-coat": {
+      "name": "Doktor Lin Mey",
+      "role": "Ishdan chetlatilgan shifokor, aloqalarni aniqlovchi"
+    },
+    "wu": {
+      "name": "Vu xola",
+      "role": "Mahalla qoʻmitasi"
+    },
+    "luo": {
+      "name": "Luo Dayun",
+      "role": "Lagʻmonxona oshpazi"
+    },
+    "yong": {
+      "name": "Luo Yun",
+      "role": "Oshpazning oʻgʻli"
     }
   },
   "title": "Ogohlantirish",
@@ -649,6 +883,21 @@
           "text": "2020-yilda Xitoy hukumati Li Venlyanni rasman oqladi. Odamlar uning soʻnggi yozuvi ostida hanuz har kuni xabar qoldiradi."
         }
       }
+    },
+    "the-fourth-case": {
+      "title": "Toʻrtinchi bemor",
+      "subtitle": "Dunyo vaqtida ogohlantirildi · shahar biroz erta ochildi",
+      "epilogue": {
+        "0": {
+          "text": "Virus tashqariga chiqadi, lekin uzoqqa ketolmaydi. Butun dunyo uning nomini va uni qanday izlashni biladi. Oʻn bir mamlakatda kasallik oʻchogʻi paydo boʻladi va har biri bir necha kunda topiladi."
+        },
+        "1": {
+          "text": "Vaksina chiqquncha ikki yuz mingga yaqin odam vafot etadi. Bizning tariximizda yetti milliondan ortiq oʻlim sanalgan, haqiqiy son esa shubhasiz bundan koʻp."
+        },
+        "2": {
+          "text": "Har Yangi yilda Lin Mey oʻzidan soʻraydi: yana ikki hafta yetarmidi? Buni undan hech kim ovoz chiqarib soʻramagan."
+        }
+      }
     }
   },
   "dispatch": {
@@ -684,7 +933,11 @@
       "phone": "Boʻlim qoidasi · Tashrif taqiqlanadi, istisno yoʻq.",
       "door": "Elena · Bitta toza xalat qoldi.",
       "brake": "Tablo · Xuddi mart oyining birinchi haftasiga oʻxshaydi.",
-      "wait": "Kassa daftari · Toʻrt oylik zarardan keyin uch oy foyda."
+      "wait": "Kassa daftari · Toʻrt oylik zarardan keyin uch oy foyda.",
+      "stop-train": "Roʻyxat · Belgi paydo boʻlguncha ikki haftagacha vaqt oʻtishi mumkin.",
+      "let-go": "Poyezd jadvali · 21:00, Shanxay, oʻn olti vagon.",
+      "two-more": "Xarita · Uchta toʻgʻnagʻich, bir-biriga ulanadigan ip yoʻq.",
+      "open-gates": "Vokzal · Yangi yil haftasiga uch million chipta soʻralgan."
     },
     "news": {
       "lockdown": "Oxirgi avtobus ham qatnamay qoʻydi. Mei xodimlar xonasida tunadi.",
@@ -695,12 +948,28 @@
       "phone": "Elena Annaning oxirgi gapini yozib oladi. Bu varaq uning shkafida turadi.",
       "door": "Xalat chiqindiga ketadi. Elena yana yigirmata soʻraydi, oltita berishadi.",
       "brake": "Boʻlimda tinch tun. Oxirgi marta qachon shunday boʻlganini hech kim eslolmaydi.",
-      "wait": "Kuzning birinchi tez yordam mashinasi keldi. Jumagacha ular navbatga turadi."
+      "wait": "Kuzning birinchi tez yordam mashinasi keldi. Jumagacha ular navbatga turadi.",
+      "stop-train": "Mei roʻyxatga yana bitta eshikni yozadi. Bu safar u shifokorning eshigi.",
+      "let-go": "Boshqa shahardan qoʻngʻiroq keladi. Mei toʻqqizta ism yozadi va sakkiztasini oʻchiradi.",
+      "two-more": "Mei Yangi yil kechasi ishlaydi. Tushgacha hech kim keltirilmaydi.",
+      "open-gates": "Vokzal toʻla. Mei bilan yana oʻn ikki kishi butun kecha isitma oʻlchaydi."
     }
   },
   "memories": {
     "0": {
       "text": "Marko shoʻrva qozonini qaytarib soʻramadi. Qozon hamon tungi navbatchilar oshxonasida turibdi, uni hamon kimdir toʻldirib qoʻyadi."
+    },
+    "1": {
+      "text": "Syuy buvi hozir toʻqson toʻrt yoshda. Eshigi necha yildan beri ochiq boʻlsa ham, savatini hali arqonda tushiradi."
+    },
+    "2": {
+      "text": "Luo Yun Shanxayga bormadi. Hozir lagʻmonxonani oʻzi yuritadi, kassa tepasida esa ramkada poyezd chiptasi osigʻliq turibdi."
+    },
+    "3": {
+      "text": "Oʻsha poyezddagi toʻqqizinchi yoʻlovchi topilmadi. Luo Yun har bir olomonda hali ham uning yuzini qidiradi."
+    },
+    "4": {
+      "text": "Yillar oʻtib Lin Mey bilan fonarli bola bitta liftda toʻqqiz qavat birga chiqishdi. Ikkalasi ham buni bilmadi."
     }
   }
 }

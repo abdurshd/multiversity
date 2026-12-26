@@ -880,6 +880,394 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "explore-last-planes": {
+      "place": {
+        "title": "Tempelxof, Berlin",
+        "subtitle": "Soʻnggi oqshom"
+      },
+      "prompt": "Siz novvoy Karlsiz. Qizingizning tugunini samolyotga olib boring, keyin roʻyxat tutgan odam bilan gaplashing.",
+      "deeds": {
+        "bundle-plane": {
+          "verb": "Tugunini olish",
+          "give": "Samolyot yoniga qoʻyish",
+          "name": "Qizingiz",
+          "reply": "Nonni eng ustiga qoʻyibsiz, dada. Hidi kelyapti."
+        }
+      },
+      "murmurs": {
+        "daughter": "Qirq bir. Bu qirq birinchisi edi, dada. Birortasi ham qaytib kelmadi."
+      },
+      "hotspots": {
+        "plane-crew": {
+          "label": "Uchuvchi",
+          "title": "Qirqta oʻrindiq",
+          "description": "“Bunga qirq kishi, keyingisiga qirq kishi, keyin chiroqlar oʻchadi. Men bu yerga un tashigani kelgandim, janob. Endi esa odamlarni olib ketyapman, xolos.”"
+        },
+        "plane-ovens": {
+          "label": "Qoʻshnilaringiz",
+          "title": "Ertangi non",
+          "description": "“Ketyapsanmi, Karl? Yoʻqmi? Yaxshi. Kimdir non yopishi kerak-ku. Ruslar ham non yeydi.”"
+        },
+        "plane-flag": {
+          "label": "Panjara",
+          "title": "Ikki million kishi qoladi",
+          "description": "Ikki ming oʻrindiq bor, odam esa ikki million. Panjara ortida hech kim baqirmaydi. Ular xuddi urushdagidek samolyotlarni sanayapti."
+        },
+        "plane-list": {
+          "label": "Roʻyxat tutgan odam",
+          "title": "Bitta qator qoldi",
+          "description": "“Siz garnizonga uch yil non yopib berdingiz, shuning uchun roʻyxatimda borsiz. Lekin ikkita emas, bitta joy qoldi. Kim uchadi, sizmi yoki qizingizmi?”"
+        }
+      }
+    },
+    "seats-choice": {
+      "title": "Bitta qator qoldi",
+      "prompt": "Motorlar ishlab turibdi. Qizingiz toʻqqiz yoshda, Gamburgda xolasi bor. Roʻyxat tutgan odamga nima deysiz?",
+      "options": {
+        "daughter-flies": {
+          "label": "Uning ismini yozing",
+          "description": "U omon qoladi, lekin sizdan qattiq xafa boʻladi. Fikringizdan qaytmasingizdan burun uni zinadan koʻtarib chiqing."
+        },
+        "daughter-stays": {
+          "label": "Birga uyga qaytish",
+          "description": "Joyni boshqa birovga bering. Nima boʻlsa ham, oshxona stolida ikkovingiz birga oʻtirasiz."
+        }
+      }
+    },
+    "explore-elbe": {
+      "place": {
+        "title": "Elba ustidagi koʻprik",
+        "subtitle": "1961-yil avgust"
+      },
+      "prompt": "Oʻn uch yil oʻtdi. Siz leytenant Kruzesiz, bu esa gʻarbga oʻtadigan soʻnggi koʻprik. Kimlar kutayotganini koʻring, keyin telefonga javob bering.",
+      "deeds": {
+        "bundle-back": {
+          "verb": "Tugunni olish",
+          "give": "Qaytarib berish",
+          "name": "Bir ona",
+          "reply": "Odamingiz uloqtirib yubordi. Endi kerak boʻlmaydi, dedi. Rahmat sizga."
+        }
+      },
+      "hotspots": {
+        "elbe-karl": {
+          "label": "Berlinlik novvoy",
+          "title": "Tirnogʻi ostidagi un",
+          "description": "“Men hammaga non yopganman, leytenant. Bomba yogʻilganda berlinliklarga ham, amerikaliklarga ham, sizning zobitlaringizga ham. Hech kimga xavfim yoʻq. Faqat narigi tomonni bir marta koʻrsam deyman.”"
+        },
+        "elbe-tower": {
+          "label": "Minoradan tushgan askar",
+          "title": "Sanab boʻlmaydi",
+          "description": "“Ertalabdan beri uch ming kishi, oʻrtoq leytenant. Poyezdda, velosipedda, piyoda kelishyapti. Berlinda zavodlar toʻxtab qolgan, ishlaydigan odam qolmabdi.”"
+        },
+        "elbe-west": {
+          "label": "Narigi uchi",
+          "title": "Toʻqson metr",
+          "description": "Narigi tomonda qahva sotadigan furgon turibdi. Kimdir oq mato silkityapti. Kechadan beri silkitadi."
+        },
+        "elbe-phone": {
+          "label": "Telefon",
+          "title": "Tushdan boshlab",
+          "description": "“Tushdan koʻprik yopiladi, Kruze, butunlay. Beton oltida keladi. Ungacha hech kim oʻtmasin. Bostirib kelishsa, miltiq nima uchunligini bilasiz.”"
+        }
+      }
+    },
+    "elbe-choice": {
+      "title": "Tushgacha",
+      "prompt": "Soat oʻn ikkiga oʻn daqiqa qoldi. Gʻov oldida toʻrt yuz odam, ortida sakkizta yosh yigit. Hammasi sizga qarab turibdi.",
+      "options": {
+        "elbe-lift": {
+          "label": "Gʻovni koʻtarish",
+          "description": "Tushgacha oʻn daqiqa bor. Ungacha buyruq kuchga kirmagan. Shoshilsa, toʻrt yuz odamga oʻn daqiqa yetadi."
+        },
+        "elbe-obey": {
+          "label": "Buyruqni bajarish",
+          "description": "Buyruqni siz yozmagansiz. Hech kim jabrlanmasidan ularni uyiga qaytaring va bir kun kelib kimdir buni tushunar deb umid qiling."
+        }
+      }
+    },
+    "elbe-open": {
+      "place": {
+        "title": "Elba ustidagi koʻprik",
+        "subtitle": "Tushga oʻn daqiqa qoldi"
+      },
+      "narration": {
+        "0": {
+          "text": "Hech kim yugurmaydi. Xuddi yugursa, birov uygʻonib ketadigandek, sekin yurishadi. Bir bola aravachada soat olib ketyapti, soat esa yoʻl boʻyi oʻn ikkiga oʻn daqiqa qolganini koʻrsatadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Tushda koʻprik boʻm-boʻsh. Sakkiz soqchi leytenantiga qaraydi, u esa narigi qirgʻoqqa. Keyin furajkasini gʻov ustiga qoʻyadi-da, oʻzi ham yoʻlga tushadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "elbe-open-daughter": {
+      "narration": {
+        "0": {
+          "text": "Gʻarbiy uchida bir yosh ayol kechadan beri oq mato silkityapti. Bu fartuk ekan. U yigirma ikki yoshda, Gamburgda nonvoyxonasi bor.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Karl qizi toʻqqiz yoshida qoldirib ketgan qoʻgʻirchoqni uzatadi. Qizi esa, ozib ketibsiz, kech ham qoldingiz, deydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "elbe-shut": {
+      "narration": {
+        "0": {
+          "text": "Ular sekin-asta chamadonlarini koʻtarishadi. Oq qalpoqli novvoy eng oxirigacha qoladi. Koʻz ilgʻamay qolguncha narigi qirgʻoqqa qarab turadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Oltida beton keladi. Endi gʻarb — daryoning chiroqlari miltillab turgan narigi qirgʻogʻi, xolos.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "tunnel-intro": {
+      "place": {
+        "title": "Bernauer-shtrasse, Gʻarbiy Berlin",
+        "subtitle": "1964-yil oktabr"
+      },
+      "narration": {
+        "0": {
+          "text": "Berlin, 1964-yil oktabr. Uch yildan beri shaharni devor kesib oʻtgan, Bernauer-shtrasseda esa u odamlarning eshigi oldidan oʻtadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Boʻsh nonvoyxona yertoʻlasida talabalar yarim yildan beri yer qazishadi. Tunnel bir yuz qirq besh metr. U sharqda, bir hovlidagi hujra tagida tugaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-tunnel": {
+      "prompt": "Siz qazuvchilardan biri, Petersiz. Loyni olib tashlang, Fuks nima deyishini eshiting, keyin pastga tushing.",
+      "deeds": {
+        "clay-box": {
+          "verb": "Loy solingan yashikni olish",
+          "give": "Boʻshatish",
+          "name": "Qazuvchilardan biri",
+          "reply": "Yaxshi. Bu uydan bir chelak ham tuproq chiqmasligi kerak. Tuproq tashiydigan nonvoyxona boʻlmaydi-ku."
+        }
+      },
+      "hotspots": {
+        "tun-fuchs": {
+          "label": "Volfgang Fuks",
+          "title": "Bitta soʻz",
+          "description": "“Narigi tomonda hammaga bitta soʻz aytilgan: Tokio. Kim shuni aytsa, narvonga boshlab boring. Aytmasa, adashib kirgan boʻladi, siz esa hech qanday narvondan xabaringiz yoʻq.”"
+        },
+        "tun-list": {
+          "label": "Roʻyxat",
+          "title": "Kimningdir onasi",
+          "description": "“Toʻqqizinchi — mening onam. Oltmish sakkiz yoshda, qoʻshnilariga operaga ketyapman debdi. Shim kiying, desam, operaga shim kiyib borishmaydi, deydi.”"
+        },
+        "tun-phone": {
+          "label": "Telefon",
+          "title": "Tomdagi odam",
+          "description": "Koʻchaning narigi betidagi tomda kimdir durbin bilan yotib, devor osha qarab turibdi. Telefon jim ekan, u tomondagi koʻcha boʻm-boʻsh."
+        },
+        "tun-down": {
+          "label": "Quduq",
+          "title": "Pastga tushish",
+          "description": "Oʻn ikki metr pastga, keyin bir yuz qirq besh metr emaklab. Har oʻn qadamda bitta lampochka. Narigi uchida hovlida turib, oʻsha soʻzni kutasiz."
+        }
+      }
+    },
+    "tokio-yard": {
+      "place": {
+        "title": "Strelitser-shtrasse 55, Sharqiy Berlin",
+        "subtitle": "1964-yil 4-oktabr kechasi"
+      },
+      "narration": {
+        "0": {
+          "text": "Strelitser-shtrasse 55, devorning narigi tomoni. Yoʻl hovli burchagidagi eski hojatxonadan boshlanadi. Odamlar ikki-uch kishi boʻlib, bayramlik poyabzalda keladi va hech biri bormagan shahar nomini shivirlaydi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Birinchi kecha hammasi yaxshi oʻtadi. Ikkinchi kecha, yarim tundan sal oʻtganda, bir necha kishi hali yoʻlda.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "tokio-choice": {
+      "title": "Parolni bilmagan ikki kishi",
+      "prompt": "Yoʻlakda fuqarocha kiyingan ikki kishi turibdi. Parolni bilishmaydi. Biz ham ketmoqchimiz, deyishadi, lekin avval bir doʻstimizni olib kelishimiz kerak.",
+      "options": {
+        "let-them-fetch": {
+          "label": "Olib kelishsin",
+          "description": "Bu yerda har kimning tashlab ketolmaydigan odami bor. Tunnel shuning uchun qazilgan. Ularga oʻn daqiqa bering."
+        },
+        "close-the-tunnel": {
+          "label": "Tunnelni darhol yopish",
+          "description": "Parolni bilmagan odamni hech kim yubormagan. Xushmuomala bosh irgʻang, burchakdan oʻtishlarini kuting va taxtalarni yoping. Kim hali yoʻlda boʻlsa, kechikadi."
+        }
+      }
+    },
+    "tunnel-57": {
+      "narration": {
+        "0": {
+          "text": "Ular askarlar bilan qaytib keladi. Qorongʻi hovlida oʻq uziladi. Yordamchilar tunnel orqali qochib ulguradi, nonvoyxonada esa toʻrtta lampochka ostida ellik yetti kishi koʻzlariga ishonmay turibdi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Hovlida yosh soqchi Egon Shults yotibdi. Yigirma bir yoshda, Rostoklik oʻqituvchi. Sharq uni qazuvchilar oʻldirdi, deydi. Aslida oʻq oʻz safdoshining miltigʻidan otilgan. Bu ham yozib qoʻyiladi va qulflab tashlanadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "tunnel-51": {
+      "narration": {
+        "0": {
+          "text": "Taxtalar yopiladi. Oʻn daqiqadan soʻng hovlida etiklar dupurlaydi va hojatxonani topadi. Birorta oʻq uzilmaydi. Rostoklik oʻqituvchi yigit, yosh soqchi, hisobotiga kimdir adashgan boʻlsa kerak, deb yozadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Nonvoyxonada toʻrtta lampochka ostida ellik bir kishi turibdi. Olti kishi yoʻq. Ular bayramlik poyabzalda burchakdan chiqib, askarlarni koʻrishgan va xuddi shu yerda yashaydigandek oʻtib ketishgan.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "bornholmer-intro": {
+      "place": {
+        "title": "Bornholmer-shtrasse, Sharqiy Berlin",
+        "subtitle": "1989-yil 9-noyabr"
+      },
+      "narration": {
+        "0": {
+          "text": "Hammasi bir necha soat oldin, bir parcha qogʻozdan boshlangan edi. Sharqiy Berlindagi matbuot anjumanida charchagan bir kishi odamlar safar qilishi mumkin, deb oʻqiydi. Qachondan? “Bilishimcha, darhol”.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bornholmer-shtrassedagi koʻprikda podpolkovnik Xarald Yeger buni kechki ovqat ustida televizordan eshitadi. U bu yerda yigirma besh yildan beri xizmat qiladi. Unga hech kim hech narsa demagan.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-bornholmer": {
+      "prompt": "Siz Xarald Yegersiz. Odamlaringiz va gʻov oldidagilar bilan gaplashing. Keyin vazirlikka yana bir bor qoʻngʻiroq qiling.",
+      "deeds": {
+        "hold-phone": {
+          "verb": "Goʻshakni tashqariga tutish",
+          "name": "Vazirlik",
+          "reply": "Bu qanday shovqin, Yeger? Bular odamlarmi? Hammasi-ya?"
+        }
+      },
+      "hotspots": {
+        "born-crowd": {
+          "label": "Gʻov oldidagi odamlar",
+          "title": "“Darvozani oching!”",
+          "description": "“Televizorda aytdi-ku! Darhol, dedi! Bir koʻrib kelamiz, xolos, ertalab oltida ishga borishimiz kerak!” Bir soat oldin ular sakson kishi edi. Endi oxiri koʻrinmaydi."
+        },
+        "born-guard": {
+          "label": "Yosh soqchi",
+          "title": "Bostirib kelishsa-chi?",
+          "description": "“Bostirib kelishsa, nima qilamiz, oʻrtoq podpolkovnik? Akam ham oʻsha yerda. Uni koʻryapman. U ham meni koʻrdi.”"
+        },
+        "born-bridge": {
+          "label": "Koʻprik",
+          "title": "Hech kim yoʻq",
+          "description": "Ortingizda chiroqlari yoqilgan boʻm-boʻsh koʻprik. Yigirma sakkiz yildan beri har kecha shunday. Narigi uchida kimdir kamera oʻrnatibdi, u ham kutyapti."
+        },
+        "born-phone": {
+          "label": "Telefon",
+          "title": "“Qoʻrqyaptimi u?”",
+          "description": "Yangi buyruq yoʻq. Shunda vazirlikda kimningdir orqadan soʻraganini eshitasiz: bu Yeger vaziyatni baholay oladimi oʻzi yoki shunchaki qoʻrqib ketganmi?"
+        }
+      }
+    },
+    "bornholmer-choice": {
+      "title": "Oʻn yarim",
+      "prompt": "Yigirma ming odam, bir necha oʻnlab soqchi, buyruq esa yoʻq. Nima qilasiz?",
+      "options": {
+        "loudest-first": {
+          "label": "Eng koʻp baqirganlarni chiqarish",
+          "description": "Vazirlik shuni maslahat beradi: eng koʻp baqirayotganlarni chiqaring, suratining ustiga muhr bosing, shunda ular hech qachon qaytib kelolmaydi."
+        },
+        "open-for-all": {
+          "label": "Hammaga ochish",
+          "description": "Yetarlicha soʻradingiz. Hech kim qaror qilmasa, ularning yuzini koʻrib turgan odam qaror qiladi."
+        },
+        "call-soldiers": {
+          "label": "Askar chaqirish",
+          "description": "Qasam ichgansiz, koʻprik esa sizga topshirilgan. Kazarmadan rota soʻrang va tonggacha ushlab turing. Ertalab kimdir qaror qilishi kerak boʻladi."
+        }
+      }
+    },
+    "bornholmer-valve": {
+      "narration": {
+        "0": {
+          "text": "Bu yigirma daqiqaga yetadi. Keyin hamma gʻov koʻtarilishi mumkinligini koʻradi va hayqiriq ikki barobar kuchayadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Yosh er-xotin qaytib keladi. Ular bir qarab kelgani chiqqan edi, bolalari uyda uxlayapti. Pasportidagi surat ustiga muhr bosilgan. “Axir biz shu yerda yashaymiz-ku”, deydi ayol.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-barrier": {
+      "prompt": "Oʻn bir yarim. Gʻov yoniga boring.",
+      "deeds": {
+        "raise": {
+          "verb": "Gʻovni koʻtarish",
+          "name": "Olomondan bir ovoz",
+          "reply": "Ochyapti. Rostdan ham ochyapti!"
+        }
+      },
+      "hotspots": {
+        "barrier-men": {
+          "label": "Odamlaringiz",
+          "title": "Hech kim indamaydi",
+          "description": "Hammasi qoʻlini kamaridan olgan. Biri paltosining yuqori tugmasini yechibdi. Yigirma besh yilda buni birinchi marta koʻrishingiz."
+        },
+        "barrier-aside": {
+          "label": "Chetga oʻtish",
+          "title": "Yigirma sakkiz yil",
+          "description": "Bu yerda qiladigan ishingiz qolmadi. Bir qadam chetga oʻtasiz."
+        }
+      }
+    },
+    "bornholmer-open": {
+      "place": {
+        "title": "Koʻprik ustida",
+        "subtitle": "Yarim tunga oz qolganda"
+      },
+      "narration": {
+        "0": {
+          "text": "Avval yurishadi, keyin yugurishadi, keyin yana sekinlashishadi, chunki bu lahza choʻzilsin deyishadi. Begonalar quchoqlashadi. Kimdir soqchining furajkasidan oʻpib oladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Xarald Yeger yoʻl chetida qoʻlini qayerga qoʻyishni bilmay turibdi. Birorta ham oʻq uzilmadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "bornholmer-late-open": {
+      "narration": {
+        "0": {
+          "text": "Yuk mashinalari tungi soat ikkida keladi. Askarlar oʻn toʻqqiz yoshda. Ular tushib, gʻov ortidagi odamlarga uzoq qarashadi va ikki oʻqituvchisi bilan bir amakisini tanib qolishadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bu paytda shahardagi boshqa hamma oʻtish joyi ochilgan. Ikkidan oʻn daqiqa oʻtganda Xarald Yeger Berlindagi soʻnggi gʻovni oʻz qoʻli bilan koʻtaradi. Hech kim jabrlanmadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "bornholmer-open-six": {
+      "narration": {
+        "0": {
+          "text": "Gʻarbiy uchida keksa er-xotin taksini toʻxtatadi. Mayda qilib buklangan qogʻozda manzil bor: Bernauer-shtrasse 97, nonvoyxona.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "“Bizni u yerda kutishgan edi, — deydi chol, — 1964-yil oktabrda. Parolni bilardik, lekin olti daqiqa kechikdik”.",
+          "speaker": "Solnoma"
+        }
+      }
     }
   },
   "characters": {
@@ -942,6 +1330,26 @@
     "listener": {
       "name": "Gidroakustik",
       "role": "B-59da dengizga quloq tutadi"
+    },
+    "digger": {
+      "name": "Peter Lindner",
+      "role": "Gʻarbiy Berlindagi muhandislik talabasi"
+    },
+    "jaeger": {
+      "name": "Xarald Yeger",
+      "role": "Bornholmer-shtrasse oʻtish joyidagi podpolkovnik"
+    },
+    "kruse": {
+      "name": "Martin Kruze",
+      "role": "Elba boʻyidagi chegara politsiyasi leytenanti"
+    },
+    "local-berlin-1948": {
+      "name": "Karl",
+      "role": "Berlinlik novvoy"
+    },
+    "karl-1962": {
+      "name": "Karl",
+      "role": "Berlinlik novvoy"
     }
   },
   "title": "Jar yoqasida",
@@ -1129,7 +1537,16 @@
       "b59-wait": "Termometr · Qirq sakkiz daraja, yana koʻtarilyapti.",
       "b59-agree": "Kapitan · Necha kundirki Moskvadan bir ogʻiz soʻz yoʻq.",
       "b59-stop": "Torpeda zobiti · Kalit hali qoʻlimda.",
-      "b59-fire": "Siyosiy zobit · Men yoʻlingizni toʻsmayman."
+      "b59-fire": "Siyosiy zobit · Men yoʻlingizni toʻsmayman.",
+      "daughter-flies": "Karl · Nonni oldi, qoʻgʻirchogʻini menga qoldirdi.",
+      "daughter-stays": "Roʻyxat · Qirqinchi qator egizaklari bor ayolga berildi.",
+      "elbe-lift": "Leytenant · Soatim oʻn daqiqa orqada. Doim shunday edi.",
+      "elbe-obey": "Hisobot · Koʻprik oʻz vaqtida yopildi. Hodisa boʻlmadi.",
+      "let-them-fetch": "Peter · Men ham doʻstim uchun qaytgan boʻlardim.",
+      "close-the-tunnel": "Peter · Roʻyxatda oltita ism belgisiz qoldi.",
+      "loudest-first": "Muhr · Surat yoniga emas, ustiga.",
+      "open-for-all": "Xarald Yeger · Endi hammasini ochamiz.",
+      "call-soldiers": "Kazarma · Bir rota yoʻlga chiqdi. Oʻrtacha yoshi oʻn toʻqqizda."
     },
     "news": {
       "quarantine": "Novvoyxona ochiq. Karl tarozi yoniga radio qoʻydi.",
@@ -1150,7 +1567,16 @@
       "b59-wait": "Karlning uyqusi kelmaydi. Pastga tushib, xamirni bir soat erta qoradi.",
       "b59-agree": "Karl bir patnis bulochkani kuydirib qoʻyadi. Ilgari hech bunday boʻlmagan.",
       "b59-stop": "Radioda raqs musiqasi. Karl uni tun boʻyi oʻchirmaydi.",
-      "b59-fire": "Radio qoʻshiqning yarmida jim boʻlib qoladi."
+      "b59-fire": "Radio qoʻshiqning yarmida jim boʻlib qoladi.",
+      "daughter-flies": "Nonvoyxonada tarozi yonida qoʻgʻirchoq turibdi. Karl uni sotmaydi.",
+      "daughter-stays": "Karlning qizi endi boshqa narsani sanaydi: maktab yoʻlidagi qizil bayroqlarni.",
+      "elbe-lift": "Chegara politsiyasi leytenanti eng oxirgi odamlar bilan birga Elbadan oʻtib ketdi.",
+      "elbe-obey": "Elba koʻprigida birinchi beton plitalar oʻrnatildi. Ular hali nam.",
+      "let-them-fetch": "Kechasi uylar ortidan oʻq ovozi eshitildi. Ertalab maktabga qora lentali bayroqlar osildi.",
+      "close-the-tunnel": "Strelitser-shtrassedagi bir hojatxona kechayu kunduz qoʻriqlanadi. Sababini soʻrash mumkin emas.",
+      "loudest-first": "Karl nonvoyxonada Bornholmerda odamlarni oʻtkazishayotganini eshitadi. Fartugining ustidan paltosini kiyadi.",
+      "open-for-all": "Karlning doʻkoni oldidagi koʻcha pijama ustidan palto kiygan odamlarga toʻla. Hammasi bir tomonga ketyapti.",
+      "call-soldiers": "Karlning doʻkoni yonidan uchta yuk mashinasi juda sekin oʻtdi. Ichidagi askarlar oʻquvchi bolalarga oʻxshardi."
     }
   },
   "memories": {
@@ -1183,6 +1609,42 @@
     },
     "9": {
       "text": "B-59dagi bitta ventil kema hurdaga topshirilguncha oʻsha holicha qoldi. Uni bir zobit oʻz qoʻli bilan yopgan, hech kim tegishni istamagan edi."
+    },
+    "10": {
+      "text": "Sharqda yuzdan ortiq maktabga Egon Shultsning nomi berildi. Arxiv ochilganda, onasi oʻq kimniki ekanini bilib oldi."
+    },
+    "11": {
+      "text": "Egon Shults ismli oʻqituvchi Rostokda qirq yil ishlab, nafaqaga chiqdi. U baʼzan oʻquvchilariga bir kecha hojatxona qoʻriqlagani yuborilganini aytib berardi."
+    },
+    "12": {
+      "text": "Bernauer-shtrassedagi bir yertoʻlada talabalar toʻkkan loy hali ham yotibdi. Unda poyabzal izi qolgan, kichkinagina."
+    },
+    "13": {
+      "text": "Vazirlikdagi telefonchi Bornholmer-shtrassedan kelgan liniyani tun boʻyi uzmadi. Keyin u, ovoz xuddi dengizga oʻxshardi, dedi."
+    },
+    "14": {
+      "text": "Bir yildan keyin Xarald Yeger ishsiz qoldi va kioskda gazeta sotdi. Gazeta olganlarning baʼzilari oʻsha kecha uning yonidan oʻtgan edi."
+    },
+    "15": {
+      "text": "Oʻsha oʻn toʻqqiz yoshli askarlardan biri oʻsha kecha berilgan oʻqlarni saqlab qoʻygan. Oʻttiztasi ham hali qutida."
+    },
+    "16": {
+      "text": "Gamburgdagi bir nonvoyxonada bulochkalar ustidagi tokchada chap qoʻli yoʻq qoʻgʻirchoq turardi. Uning changini artishga hech kimga ruxsat yoʻq edi."
+    },
+    "17": {
+      "text": "Karlning qizi oʻqituvchi boʻldi va Berlindan ketmadi. Oshxona stolida har oqshom ikkita likopcha turardi."
+    },
+    "18": {
+      "text": "Tugundagi nonni ikkinchi kuni yedi. Matosini esa umr boʻyi saqladi."
+    },
+    "19": {
+      "text": "Leytenantning furajkasi beton kelguncha Elba ustidagi gʻovda osilib turdi. Uni bir quruvchi uyiga olib ketdi."
+    },
+    "20": {
+      "text": "Martin Kruze koʻprik uchun unvon oldi. U suv yoʻq joyga xizmatga yuborishlarini soʻradi."
+    },
+    "21": {
+      "text": "Elba boʻyida soqchi qaytarib bergan tugunda choʻqintirish koʻylagi bilan qahva tegirmoni bor edi. Ikkovi ham hali ishlatiladi."
     }
   }
 }

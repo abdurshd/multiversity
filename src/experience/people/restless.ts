@@ -1,3 +1,4 @@
+import { GUST } from '../look/gust';
 import type { ClipName } from './clips';
 
 /** Quiet ways to stand. Someone who stands long changes from one to another. */
@@ -30,20 +31,33 @@ export function idling(clip: ClipName, seconds: number, phase: number): ClipName
  * crowdClip.w carries the second pose (see packPose).
  */
 export const RESTLESS = /* glsl */`
+${GUST}
     float crowdSecond() {
         float s = crowdTime.z;
-        return smoothstep(.45, .8, sin(crowdClock * (.15 + .1 * fract(s * 3.7)) + s * 91.));
+        // whoever has just stopped stands for a moment before he shifts
+        return smoothstep(.45, .8, sin(crowdClock * (.15 + .1 * fract(s * 3.7)) + s * 91.)) * smoothstep(1., 2.4, crowdClock - crowdTime.x);
     }
     vec3 crowdSway(vec3 p) {
         if (crowdClip.w <= 0.) return p;
         float s = crowdTime.z * 57.;
-        float lean = clamp(sin(crowdClock * (.3 + .2 * fract(s)) + s * 6.3) * 1.7, -1., 1.);
+        float lean = smoothstep(0., 1.6, crowdClock - crowdTime.x) * clamp(sin(crowdClock * (.3 + .2 * fract(s)) + s * 6.3) * 1.7, -1., 1.);
         p.x += lean * (.021 * smoothstep(.08, .95, p.y) - .014 * smoothstep(1., 1.65, p.y));
         float breath = sin(crowdClock * (1.2 + .5 * fract(s * 3.1)) + s);
         p.z += .004 * breath * smoothstep(1., 1.25, p.y) * (1. - smoothstep(1.36, 1.5, p.y));
         p.y += .003 * breath * smoothstep(1.05, 1.4, p.y);
         float yaw = .055 * sin(crowdClock * .21 + s * 2.) * smoothstep(.85, 1.4, p.y);
         p.xz += vec2(p.z, -p.x) * yaw;
+        return p;
+    }
+    /** Air in a hem that hangs free. */
+    vec3 crowdWave(vec3 p) {
+        float k = crowdHem();
+        if (k <= 0.) return p;
+        float t = crowdClock * 1.9 + crowdTime.z * 40., a = p.x * 9. + p.z * 7.;
+        p.xz += k * k * .011 * vec2(sin(t + a), sin(t * .83 + a * 1.3 + 1.));
+        // a gust takes the tails of a coat with it
+        vec2 lee = vec2(dot(instanceMatrix[0].xz, breeze.xy), dot(instanceMatrix[2].xz, breeze.xy));
+        p.xz += k * k * normalize(lee + 1e-5) * gustAt(instanceMatrix[3].xz) * (.05 + .035 * sin(t * 2.6 + a * .6));
         return p;
     }
     /** Ducks: knees forward, shoulders and hands up, chin down. */

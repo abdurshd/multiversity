@@ -1,3 +1,4 @@
+import { Mood } from '../../look/Mood';
 import { Crowd } from '../../people/Crowd';
 import { gather } from '../gather';
 import { Chairs, type Place } from '../Furniture';
@@ -7,6 +8,7 @@ import { Batch } from './Batch';
 import { Citizens, type Citizen } from './people';
 import { FloorContacts } from './surfaces';
 import { herringbone, rug } from '../floors';
+import { FarWall, SnowOutside } from './night';
 import type { House } from '../houseKit';
 import { Houses } from '../Houses';
 import { buildDoors } from '../joinery';
@@ -161,10 +163,10 @@ const SEATS: Place[] = Array.from({ length: 10 }, (_, i) => ({ at: [(i % 5 - 2) 
 
 /** Aides, reporters and lawyers stand behind the delegates, waiting to be called. */
 const AIDES = gather([
-    { at: [-5.6, -9.3], count: 13, wide: 7, deep: 2.6, facing: .3 }, { at: [2.6, -10.2], count: 6, wide: 5, deep: 1.4, facing: -.1 }, { at: [-1, 8.2], count: 10, wide: 13, deep: 1.4, facing: Math.PI }, { at: [-9.4, 5.6], count: 4, wide: 2, deep: 2, facing: 0, mood: 'round' },
-], 91, ['suit-man', 'suit-woman', 'suit-broad', 'modern-man-2', 'suit-man', 'modern-woman-1', 'modern-man-7', 'tailored-woman'], ['#3b414a', '#4a4540', '#2f3640', '#565049', '#3f3a3a'], [[-8.94, -8.44, 1.3]]);
+    { at: [-5.6, -9.3], count: 13, wide: 7, deep: 2.6, facing: .3 }, { at: [2.6, -10.2], count: 6, wide: 5, deep: 1.4, facing: -.1 }, { at: [4.4, 8.2], count: 8, wide: 8, deep: 1.4, facing: Math.PI }, { at: [-9.2, 3.2], count: 4, wide: 2, deep: 2, facing: 0, mood: 'round' },
+], 91, ['suit-man', 'suit-woman', 'suit-broad', 'modern-man-2', 'suit-man', 'modern-woman-1', 'modern-man-7', 'suit-woman'], ['#3b414a', '#4a4540', '#2f3640', '#565049', '#3f3a3a'], [[-8.94, -8.44, 1.3]]);
 
-export function Hall({ record }: { record: boolean }) {
+export function Hall({ record, empty = false }: { record: boolean; /** After hours: the table is laid, the chairs are not taken. */ empty?: boolean }) {
     const set = useMemo(buildHall, []);
     const archive = useMemo(() => {
         const detail: Set = [];
@@ -178,8 +180,7 @@ export function Hall({ record }: { record: boolean }) {
         <Batch set={set} />
         <Chairs style="leather" cloth="#7a3f3a" frame="#4a3226" scale={.98} places={SEATS} />
         <Chairs style="plain" cloth="#5b4636" frame="#5a3f2b" scale={1} places={OBSERVERS} />
-        <Citizens people={delegates} />
-        <Crowd members={AIDES} />
+        {!empty && <><Citizens people={delegates} /><Crowd members={AIDES} /></>}
         {record && <Batch set={archive} />}
     </>;
 }
@@ -190,11 +191,11 @@ const OUTSIDE: House[] = [-30, -10, 10, 30].map((x, i) => ({ at: [x, -5, -44], w
 const WINDOWS: Opening[] = BAYS.map((x) => ({ at: x * METRE, y: 3.3, w: 5.2, h: 8.2 }));
 
 /** The delegates' meeting hall, in scene units: oak below, plaster above, tall windows on the square. */
-export function HallRoom() {
+export function HallRoom({ late = false, snow = false }: { late?: boolean; snow?: boolean }) {
     const look = useMemo<RoomLook>(() => ({ wall: '#cdc6ae', ceiling: '#eeeadc', trim: '#7a5a3e', floor: herringbone('#8a6242', 8), polish: .34, panels: 'low', dado: '#664730' }), []);
     return <>
         <group position={[0, -.19, -2]}>
-            <Room width={42} depth={39} height={14} look={look} back={WINDOWS} />
+            <Room width={42} depth={39} height={14} look={look} back={WINDOWS} /><FarWall z={26} width={42} height={14} wall="#cdc6ae" wood="#664730" />
         </group>
         {WINDOWS.map(({ at, y, w, h }) => <group key={at}>
             <Sash at={[at, y - .2, -21.5]} w={w} h={h} cols={3} rows={4} frame="#d9d2bd" />
@@ -204,7 +205,9 @@ export function HallRoom() {
         <Model build={doors} position={[21, 0, 8]} rotation={[0, -Math.PI / 2, 0]} scale={3.4} roughness={.45} metalness={.05} grain="none" />
         <Model build={doors} position={[-21, 0, 8]} rotation={[0, Math.PI / 2, 0]} scale={3.4} roughness={.45} metalness={.05} grain="none" />
         {[-10.5, 10.5].map((x) => <Chandelier key={x} at={[x, 13.7, -3.3]} scale={3.6} />)}
-        {[-10.5, 10.5].map((x) => <pointLight key={x} position={[x, 9.6, -2.4]} color="#ffe2b0" intensity={330} distance={38} decay={2} />)}
-        <Houses list={OUTSIDE} metre={METRE} lit={.3} />
+        {[-10.5, 10.5].map((x) => <pointLight key={x} position={[x, 9.6, -2.4]} color="#ffe2b0" intensity={late ? 62 : 330} distance={38} decay={2} />)}
+        <Houses list={OUTSIDE} metre={METRE} lit={late ? .5 : .3} />
+        {late && <Mood top="#16223a" horizon="#3c4c66" sun="#c9d6ec" cover={.9} night />}
+        {snow && <group scale={METRE}><SnowOutside z={-12.6} /></group>}
     </>;
 }

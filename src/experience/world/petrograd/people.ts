@@ -6,7 +6,7 @@ export type Role = 'worker' | 'civilian' | 'guard' | 'delegate';
 const coats = ['#4d7280', '#86685a', '#8a7364', '#5f6666', '#868a6e', '#6d626a'];
 const kinds: Record<Role, string[]> = {
     worker: ['worker', 'cap-worker', 'headscarf-woman', 'cap-man'],
-    civilian: ['headscarf-woman', 'coat-man', 'cloche-woman', 'worker', 'elder-coat', 'cap-man'],
+    civilian: ['headscarf-woman', 'coat-man', 'victorian-woman-3', 'worker', 'elder-coat', 'cap-man'],
     guard: ['greatcoat-1917'],
     delegate: ['suit-elder', 'worker', 'suit-broad', 'coat-man'],
 };

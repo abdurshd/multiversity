@@ -54,25 +54,25 @@ function ClosingFrame({ outcome }: { outcome: string }) {
 }
 
 /** Months and years after the day itself, when Pavel is met on an ordinary square. */
-const AFTER = new Set(['palace', 'sheet-choice', 'cell', 'road', 'letters-choice', 'post', 'lesson']);
+const AFTER = new Set(['last-evening', 'papers-choice', 'prince', 'ride-south', 'vasilkov', 'vasilkov-square', 'south-choice', 'field', 'kiev-road', 'quarters', 'january', 'sheet-choice', 'cell', 'irkutsk', 'irkutsk-room', 'irkutsk-choice', 'signs', 'thaw', 'road', 'purse', 'letters-choice', 'post', 'lesson', 'kept-word', 'ride-south-kept', 'vasilkov-kept', 'vasilkov-square-kept', 'south-choice-kept', 'field-kept', 'kiev-road-kept', 'quarters-kept', 'promise', 'promise-choice', 'aloud', 'drawer']);
 /** The regiments have gone home or been carried away: only the snow is left. */
-const EMPTY = new Set(['suppression', 'long-night', 'swords']);
+const EMPTY = new Set(['suppression', 'long-night', 'swords', 'homeward']);
 
 export function SenateSquare1825({ dusk = false, visiting = false }: { dusk?: boolean; visiting?: boolean }) {
     const beatId = useExperience(s => s.beatId);
     const outcome = useExperience(s => s.ending?.id) ?? '';
     const finished = beatId === 'ending';
-    const night = useExperience(s => s.beatId === 'dark' && s.narrationIndex > 0) || (finished && outcome === 'long-night');
+    const night = useExperience(s => s.beatId === 'dark' && s.narrationIndex > 0 || s.beatId === 'breaks') || (finished && outcome === 'long-night');
     const truce = beatId === 'truce' || beatId === 'march-back' || (finished && (outcome === 'truce' || outcome === 'mercy'));
-    const deserted = beatId === 'suppression' || (finished && EMPTY.has(outcome));
-    const stage = finished && outcome === 'morning' ? 'dark' : beatId ?? '';
+    const deserted = beatId === 'suppression' || beatId === 'homeward' || (finished && EMPTY.has(outcome));
+    const stage = (finished && outcome === 'morning') || beatId === 'dawn' || beatId === 'breaks' ? 'dark' : beatId ?? '';
     const ranks = useMemo(() => [...hollowSquare(11), ...battalions(12)], []);
     const early = beatId === 'intro' || beatId === 'square';
     if (AFTER.has(beatId ?? '')) return <SquareSet dusk={false} deserted={false} />;
     return <>
         {night && <Mood top="#0f1a30" horizon="#34405a" sun="#9fb4dc" cover={.4} night />}
         {!deserted && <CourierTrack />}
-        <SquareSet dusk={dusk || deserted || truce} deserted={deserted} broken={beatId === 'guns'} />
+        <SquareSet dusk={dusk || deserted || truce} deserted={deserted} broken={beatId === 'guns' || (deserted && beatId !== 'homeward')} />
         {!deserted && <WinterWatch/>}
         {!deserted && <Regiments action={truce ? 'truce' : 'gathered'} beatId={beatId} key={truce ? 'truce' : 'gathered'} />}
         {!deserted && !truce && <Breath from={ranks} />}
@@ -85,9 +85,9 @@ export function SenateSquare1825({ dusk = false, visiting = false }: { dusk?: bo
 
 export function Assembly1825() {
     const beatId = useExperience(s => s.beatId);
-    const ending = beatId === 'ending', eve = beatId === 'eve' || beatId === 'note-choice';
+    const ending = beatId === 'ending', late = beatId === 'last-evening' || beatId === 'papers-choice' || beatId === 'kept-word', eve = beatId === 'eve' || beatId === 'note-choice' || late;
     return <>
-        <MediationRoom signing={beatId === 'charter' || ending} ending={ending} eve={eve} />
+        <MediationRoom signing={beatId === 'charter' || ending} ending={ending} eve={eve} late={late ? beatId === 'kept-word' ? 'kept' : 'lost' : undefined} />
         {!eve && <Accord/>}
         {ending && <ClosingFrame outcome="charter" />}
     </>;

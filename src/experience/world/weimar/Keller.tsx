@@ -168,12 +168,12 @@ function Helpers({ late }: { late: boolean }) {
     return <group ref={shown}><Crowd key={late ? 'late' : 'there'} members={HELPERS} clips={late ? ['run'] : undefined} drive={late ? drive : undefined} /></group>;
 }
 
-function Hall({ hour, id, early, late }: { hour: Hour; id: string; early: boolean; late?: boolean }) {
+export function Hall({ hour, id, early, late }: { hour: Hour; id: string; early: boolean; late?: boolean }) {
     const night = hour === 'night', ruin = hour === 'ruin', evening = hour === 'evening';
     const items = useMemo(() => shell(ruin), [ruin]), rubble = useMemo(wreck, []);
     const floor = useMemo(() => { const { map, bump, span } = planks('#6f4c30'), m = map.clone(), n = bump.clone(); for (const t of [m, n]) t.repeat.set(WIDE * 2 * M / span, 30 * M / span); return { m, n }; }, []);
     useEffect(() => () => { floor.m.dispose(); floor.n.dispose(); }, [floor]);
-    const working = night && id !== 'elser-empty', walking = id === 'explore-keller', swept = useDone('elser-dust');
+    const working = night && id !== 'elser-empty' && id !== 'elser-hide', walking = id === 'explore-keller', swept = useDone('elser-dust');
     return <group>
         <group scale={M}>
             <mesh rotation-x={-Math.PI / 2} position={[0, .004, 2]} receiveShadow><planeGeometry args={[WIDE * 2, 30]} /><meshStandardMaterial map={floor.m} bumpMap={floor.n} bumpScale={.5} roughness={.52} userData-grain="none" /></mesh>

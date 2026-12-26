@@ -3,16 +3,19 @@
    Audio API, so there are no audio files to download or license. */
 
 import type { BattleEra, EnvironmentId } from '../types';
+import { VOICES, type Voice } from './places';
 
 export type Ambience = 'city' | 'wind' | 'snow' | 'sea' | 'field' | 'interior';
 export type Mood = 'calm' | 'tense' | 'battle' | 'resolve' | 'dark';
-type Motor = 'cab' | 'rover' | 'props' | 'diesel';
+type Motor = 'cab' | 'rover' | 'props' | 'diesel' | 'coach';
 /** How each motor is built up: its voices, how dull it is, and how pitch and loudness follow the effort. */
 const MOTORS: Record<Motor, { voices: [OscillatorType, number, number][]; dull: number; pitch: [number, number]; level: [number, number] }> = {
     cab: { voices: [['sawtooth', 34, .5], ['square', 17, .5], ['triangle', 68, .3]], dull: 420, pitch: [.8, 1.15], level: [.05, .04] },
     rover: { voices: [['sine', 92, .6], ['triangle', 184, .22], ['sawtooth', 46, .18]], dull: 900, pitch: [.6, 1.7], level: [.02, .035] },
     // four big radials that never run quite together
     props: { voices: [['sawtooth', 61, .4], ['sawtooth', 62.3, .4], ['triangle', 91.6, .4], ['square', 30.4, .24]], dull: 340, pitch: [.55, .6], level: [.035, .05] },
+    // iron tyres on a hard road, and a body that creaks in its straps
+    coach: { voices: [['triangle', 41, .6], ['sawtooth', 27.5, .3], ['triangle', 63.7, .3]], dull: 210, pitch: [.6, .75], level: [.004, .06] },
     diesel: { voices: [['square', 23, .5], ['sawtooth', 46.4, .45], ['triangle', 92.5, .3]], dull: 520, pitch: [.75, .85], level: [.05, .05] },
 };
 
@@ -27,7 +30,10 @@ export type Cue =
     | 'victory'
     | 'defeat'
     | 'stinger'
-    | 'rewind';
+    | 'rewind'
+    | 'stir'
+    | 'lost'
+    | 'caught';
 
 const MUTE_KEY = 'mv:muted';
 
@@ -41,10 +47,11 @@ function readMuted(): boolean {
 
 /** Pick an ambience bed for a scene from its environment id. */
 export function ambienceFor(env: EnvironmentId): Ambience {
-    if (/winter|chosin|senate|valley-forge/.test(env)) return 'snow';
-    if (/harbor|incheon|midway|busan|normandy|sargasso/.test(env)) return 'sea';
+    if (/winter|chosin|senate|valley-forge|hungnam|delaware/.test(env)) return 'snow';
+    if (/kaesong|elbe/.test(env)) return 'field';
+    if (/harbor|yeongdo|incheon|midway|busan|normandy|sargasso/.test(env)) return 'sea';
     if (/front|marne|antietam|gettysburg|valmy|marengo|alamein|sudeten|yorktown|great-wall|anatolia|varennes/.test(env)) return 'field';
-    if (/hall|smolny|assembly|southwick|compiegne|fords|versailles|briefing|control|datacenter|hospital|depot|court|office|wolfsschanze|white-house|council|serpukhov|b59|burgerbrau|washington-1950|moscow-1950/.test(env)) return 'interior';
+    if (/hall|smolny|assembly|southwick|compiegne|fords|versailles|briefing|control|datacenter|hospital|depot|court|office|wolfsschanze|white-house|council|serpukhov|b59|burgerbrau|tunnel|post-1933|coach-house|sleeping-car|washington-1950|moscow-1950/.test(env)) return 'interior';
     if (/caribbean|cuba|reykjavik/.test(env)) return 'sea';
     if (/mars|space/.test(env)) return 'wind';
     if (/steppe|campus|konstanz/.test(env)) return 'wind';
@@ -55,10 +62,11 @@ export type Ground = 'stone' | 'snow' | 'wood' | 'metal' | 'earth' | 'grass' | '
 
 /** What the player walks on, for the sound of the steps. */
 export function groundOf(env: EnvironmentId): Ground {
-    if (/winter|chosin|senate|valley-forge|petrograd|union-square|reykjavik/.test(env)) return 'snow';
+    if (/winter|chosin|senate|valley-forge|siberia|hungnam|delaware|trenton|konopiste-1916|ai-border/.test(env)) return 'snow';
+    if (/reykjavik/.test(env)) return 'gravel';
     if (/midway|b59/.test(env)) return 'metal';
-    if (/hall|southwick|white-house|serpukhov|burgerbrau|hospital|ward|office|court|control|depot/.test(env)) return 'wood';
-    if (/gettysburg|marne|front|springfield|antietam|steppe|mars/.test(env)) return 'earth';
+    if (/hall|southwick|white-house|serpukhov|burgerbrau|post-1933|hospital|ward|office|court|control|depot|coach-house|sleeping-car|night-train/.test(env)) return 'wood';
+    if (/gettysburg|marne|front|springfield|antietam|steppe|mars|kaesong|tunnel/.test(env)) return 'earth';
     return 'stone';
 }
 
@@ -103,6 +111,9 @@ export class SoundEngine {
     private stage: StereoPannerNode[] = [];
     private clash: { gain: GainNode; filter: BiquadFilterNode } | null = null;
     private engine: { kind: Motor; gain: GainNode; pitch: AudioParam[]; stop: () => void } | null = null;
+    private air: { place: EnvironmentId; rain: number; wind: number; snow: boolean } | null = null;
+    private storm: { patter: GainNode; roof: BiquadFilterNode; roar: GainNode; gust: GainNode; pipe: BiquadFilterNode; whistle: GainNode; stop: () => void } | null = null;
+    private blown = 0;
     private rush: { gain: GainNode; filter: BiquadFilterNode; src: AudioBufferSourceNode } | null = null;
     private listeners = new Set<() => void>();
     muted = typeof window !== 'undefined' ? readMuted() : false;
@@ -118,6 +129,7 @@ export class SoundEngine {
         if (this.ctx!.state === 'suspended') void this.ctx!.resume();
         if (this.wantedAmbience) this.setAmbience(this.wantedAmbience);
         if (this.wantedMood) this.setMood(this.wantedMood);
+        if (this.air && !this.storm) this.weather(this.air);
     }
 
     /** Builds the mixing desk on a sound card, or on a rendering that is only measured. */
@@ -287,7 +299,12 @@ export class SoundEngine {
         this.lifeTimer = window.setTimeout(() => {
             const ctx = this.ctx;
             if (!ctx || this.amb?.kind !== kind) return;
-            if (!this.muted && ctx.state === 'running' && !(this.clash && this.clash.gain.gain.value > .004)) this.life(kind, ctx.currentTime + .05);
+            if (!this.muted && ctx.state === 'running' && !(this.clash && this.clash.gain.gain.value > .004)) {
+                const far = this.air && VOICES[this.air.place];
+                if (far && Math.random() < .46) this.voice(far[Math.floor(Math.random() * far.length)], ctx.currentTime + .05);
+                // nobody sings in the rain
+                else if (!(this.air && this.air.rain > .3 && kind === 'city' && Math.random() < .5)) this.life(kind, ctx.currentTime + .05);
+            }
             this.scheduleLife(kind);
         }, 2200 + Math.random() * 5200);
     }
@@ -323,6 +340,85 @@ export class SoundEngine {
                 break;
             default:
                 this.burst(t, 3.2, .035, 'bandpass', 480 + Math.random() * 300, 1.2, out);
+        }
+    }
+
+    // ── weather ─────────────────────────────────────────────────────────────
+    /** Rain and wind of a place; null for a room or when the scene is left. */
+    weather(air: { place: EnvironmentId; rain: number; wind: number; snow: boolean } | null) {
+        this.air = air;
+        const ctx = this.ctx;
+        if (!ctx || !this.master || !this.noise) return;
+        const now = ctx.currentTime;
+        if (!air) {
+            const old = this.storm;
+            this.storm = null;
+            if (!old) return;
+            for (const g of [old.patter, old.roar, old.gust, old.whistle]) g.gain.setTargetAtTime(0, now, .5);
+            window.setTimeout(old.stop, 3000);
+            return;
+        }
+        if (!this.storm) {
+            const running: AudioScheduledSourceNode[] = [], master = this.master;
+            const bed = (filters: [BiquadFilterType, number, number][], rate: number) => {
+                const src = ctx.createBufferSource(), gain = ctx.createGain();
+                src.buffer = this.noise; src.loop = true; src.playbackRate.value = rate; gain.gain.value = 0;
+                let last: AudioNode = src;
+                const row = filters.map(([type, pitch, q]) => { const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = pitch; f.Q.value = q; last.connect(f); last = f; return f; });
+                last.connect(gain).connect(master);
+                src.start(0, Math.random() * 1.9);
+                running.push(src);
+                return { gain, row };
+            };
+            const patter = bed([['highpass', 1100, .5], ['lowpass', 6800, .4]], 1), roar = bed([['lowpass', 420, .4]], .9), gust = bed([['bandpass', 300, .8]], .8), whistle = bed([['bandpass', 760, 9]], 1);
+            this.storm = { patter: patter.gain, roof: patter.row[1], roar: roar.gain, gust: gust.gain, pipe: gust.row[0], whistle: whistle.gain, stop: () => running.forEach(n => n.stop()) };
+        }
+        this.storm.patter.gain.setTargetAtTime(air.rain * .034, now, 1.2);
+        this.storm.roar.gain.setTargetAtTime(air.rain * air.rain * .06, now, 1.2);
+    }
+
+    /** Called while the scene runs: how hard it blows where the listener is, and whether he stands under a roof. */
+    blow(gust: number, sheltered: boolean) {
+        const ctx = this.ctx, storm = this.storm, air = this.air;
+        if (!ctx || !storm || !air || ctx.currentTime - this.blown < .14) return;
+        const now = this.blown = ctx.currentTime, k = Math.min(1.5, gust) * (sheltered ? .35 : 1);
+        storm.gust.gain.setTargetAtTime(.012 * k + .05 * k * k, now, .35);
+        storm.pipe.frequency.setTargetAtTime(210 + k * 260, now, .4);
+        storm.whistle.gain.setTargetAtTime(Math.max(0, k - .75) * (air.snow ? .03 : .014), now, .3);
+        storm.patter.gain.setTargetAtTime(air.rain * (sheltered ? .02 : .034) * (.85 + Math.min(.4, k * .3)), now, .3);
+        storm.roof.frequency.setTargetAtTime(sheltered ? 1900 : 6800, now, .25);
+    }
+
+    /** Something far off that belongs to the place. */
+    private voice(what: Voice, t: number) {
+        const out = this.stage[Math.random() < .5 ? 0 : 4] ?? this.sfxBus!, some = (low: number, high: number) => low + Math.random() * (high - low);
+        switch (what) {
+            case 'church': {
+                const ground = some(196, 294), blows = 2 + Math.floor(Math.random() * 4);
+                for (let i = 0; i < blows; i++) for (const [part, vol, long] of [[.5, .5, 3.4], [1, 1, 2.6], [1.19, .55, 1.7], [1.5, .35, 1.4], [2, .4, 1], [2.74, .16, .5]]) this.tone(ground * part, t + i * 1.7, long, .009 * vol, 'sine', undefined, out);
+                break;
+            }
+            case 'temple': for (const [part, vol] of [[1, 1], [1.41, .4], [2.1, .3], [2.96, .12]]) this.tone(92 * part, t, 5.2, .016 * vol, 'sine', undefined, out); break;
+            case 'tram': this.burst(t, 2.8, .02, 'lowpass', 260, .8, out); this.burst(t + .8, 1.2, .005, 'bandpass', 2600, 9, out); for (const at of [.3, .62]) this.tone(1180, t + at, .5, .007, 'triangle', undefined, out); break;
+            case 'hooves': for (let i = 0; i < 14; i++) this.burst(t + i * .23 + (i % 2) * .06, .05, .014 * Math.sin((i + 1) / 15 * Math.PI), 'bandpass', 1050 + (i % 2) * 180, 5, out); break;
+            case 'cart': this.burst(t, 2.4, .012, 'lowpass', 480, .8, out); for (let i = 0; i < 4; i++) this.tone(some(520, 760), t + i * .55, .18, .003, 'triangle', 480, out); break;
+            case 'train': for (const f of [311, 370, 466]) { this.tone(f, t, 1.1, .006, 'triangle', f * .97, out); this.tone(f, t + 1.4, .5, .005, 'triangle', f * .96, out); } for (let i = 0; i < 9; i++) this.burst(t + 2.1 + i * .42, .24, .012 * (1 - i / 10), 'bandpass', 420, .8, out); break;
+            case 'ship': for (const f of [87, 110, 131]) this.tone(f, t, 2.2, .014, 'sawtooth', f * .985, out); break;
+            case 'gulls': for (let i = 0; i < 4; i++) this.tone(some(1350, 1650), t + i * .33, .26, .007, 'triangle', 960, out); break;
+            case 'crows': for (let i = 0; i < 3; i++) { this.tone(some(430, 500), t + i * .42, .22, .006, 'sawtooth', 380, out); this.burst(t + i * .42, .2, .01, 'bandpass', 1300, 3, out); } break;
+            case 'swallows': for (let i = 0; i < 11; i++) this.tone(some(3800, 5600), t + i * some(.05, .08), .05, .005, 'sine', some(3200, 6200), out); break;
+            case 'crickets': for (let i = 0; i < 16; i++) this.tone(4350, t + Math.floor(i / 4) * .52 + (i % 4) * .055, .035, .0045, 'triangle', undefined, out); break;
+            case 'cicadas': this.burst(t, 3.2, .009, 'bandpass', 5100, 12, out); this.burst(t + .4, 2.4, .006, 'bandpass', 6300, 14, out); break;
+            case 'dog': for (const at of [0, .28, .86]) { this.tone(some(380, 430), t + at, .11, .01, 'sawtooth', 240, out); this.burst(t + at, .1, .012, 'bandpass', 900, 2, out); } break;
+            case 'camel': for (let i = 0; i < 7; i++) { this.tone(i % 2 ? 540 : 610, t + i * .46, .5, .006, 'triangle', undefined, out); this.tone((i % 2 ? 540 : 610) * 2.7, t + i * .46, .16, .002, 'sine', undefined, out); } break;
+            case 'smithy': for (let i = 0; i < 6; i++) { this.tone(i % 3 ? 2900 : 2350, t + i * .37, .24, .005, 'triangle', undefined, out); this.burst(t + i * .37, .03, .014, 'bandpass', 3200, 2, out); } break;
+            case 'axe': for (let i = 0; i < 4; i++) { this.burst(t + i * .92, .07, .026, 'bandpass', 780, 2.4, out); this.tone(190, t + i * .92, .09, .012, 'sine', 120, out); } break;
+            case 'halyard': for (let i = 0; i < 8; i++) this.tone(some(1700, 2100), t + i * some(.16, .3), .12, .0045, 'triangle', undefined, out); break;
+            case 'aeroplane': for (const f of [68, 69.4, 102.6]) this.tone(f * 1.03, t, 5.2, .013, 'sawtooth', f * .93, out); break;
+            case 'horn': for (const f of [370, 466]) this.tone(f, t, .28, .006, 'square', undefined, out); break;
+            case 'scooter': this.tone(210, t, 1.9, .007, 'sawtooth', 150, out); this.burst(t, 1.7, .006, 'bandpass', 900, 1.4, out); break;
+            case 'hum': this.tone(196, t, 3.4, .006, 'sine', 188, out); this.tone(294, t, 3.2, .003, 'sine', 282, out); break;
+            case 'thunder': this.burst(t, 3, .05, 'lowpass', 120, .5, out); this.tone(44, t, 1.6, .035, 'sine', 30, out); break;
         }
     }
 
@@ -413,6 +509,32 @@ export class SoundEngine {
         const t = ctx.currentTime;
         this.burst(t, .12, .07, 'bandpass', 900, .9);
         for (let i = 0; i < 4; i++) this.burst(t + .05 + i * .035 + Math.random() * .02, .05, .035, 'highpass', 2400 + Math.random() * 1800, 1);
+    }
+
+    /** The bell on a shop door: struck twice, and it rings on. */
+    shopBell() {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('shopBell', .8)) return;
+        for (const [at, part] of [[.22, 1], [.42, .7], [.7, .5], [.98, .3]]) for (const [pitch, loud, long] of [[2140, .045, .9], [3420, .02, .5], [5130, .012, .25]]) this.tone(pitch, ctx.currentTime + at, long, loud * part, 'sine', pitch * .998);
+    }
+
+    /** Four strokes of a pump handle, and the water that comes with them. */
+    pump() {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.allow('pump', 1.5)) return;
+        const t = ctx.currentTime + .25;
+        for (let i = 0; i < 3; i++) { this.tone(310 - i * 14, t + i * .9, .2, .02, 'sawtooth', 210); this.burst(t + .04 + i * .9, .12, .05, 'bandpass', 520, 3); }
+        for (let i = 0; i < 26; i++) this.burst(t + .5 + i * .1 + Math.random() * .03, .13, .028, 'bandpass', 1500 + Math.random() * 1700, 1.1);
+    }
+
+    /** Somebody sits down to listen: the street comes nearer, the music steps back. */
+    linger(on: boolean) {
+        const ctx = this.ctx;
+        if (!ctx) return;
+        const level: Record<Ambience, number> = { wind: .09, snow: .07, sea: .07, field: .08, interior: .035, city: .035 };
+        if (this.amb) this.amb.gain.gain.setTargetAtTime(level[this.amb.kind] * (on ? 2.1 : 1), ctx.currentTime, 1.4);
+        if (this.pad) this.pad.gain.gain.setTargetAtTime(on ? .011 : .03, ctx.currentTime, 1.6);
+        if (on && this.amb) for (const at of [.8, 3.1, 5.6]) this.life(this.amb.kind, ctx.currentTime + at);
     }
 
     /** A cat that has been disturbed. */
@@ -628,6 +750,17 @@ export class SoundEngine {
         this.tone(4020, t + .25, 4.2, .008, 'sine');
     }
 
+    /** The gun he stands at himself goes off: the crack, the blow in the chest, and the echo that comes back from the hills. */
+    cannon(small = false) {
+        const ctx = this.ctx;
+        if (!ctx || this.muted || !this.sfxBus) return;
+        const t = ctx.currentTime, k = small ? .6 : 1;
+        this.burst(t, .05, .3 * k, 'bandpass', 1900, .7);
+        this.boom(.55 * k, small ? 900 : 640);
+        this.tone(46, t + .02, .9 * k, .34 * k, 'sine', 26);
+        for (const [late, level] of [[.55, .1], [1.05, .06], [1.7, .03]]) this.burst(t + late, .7, level * k, 'lowpass', 300, .6, undefined, true);
+    }
+
     /** Far-off guns rumbling now and then over a battlefield. */
     private scheduleDistant() {
         const wait = 5000 + Math.random() * 9000;
@@ -791,6 +924,20 @@ export class SoundEngine {
             case 'stinger':
                 this.boom(0.25, 500);
                 [130.81, 196, 261.63, 392].forEach((f) => this.tone(f, t + 0.1, 3.2, 0.04, 'sine'));
+                break;
+            case 'stir':
+                // somebody has stopped and listens: a breath held on low strings
+                this.tone(155.56, t, 1.5, .07, 'triangle', 164.81);
+                this.tone(233.08, t + .05, 1.3, .045, 'sine', 246.94);
+                this.burst(t, .1, .05, 'bandpass', 1200, 2);
+                break;
+            case 'lost':
+                this.tone(146.83, t, 1.1, .045, 'triangle', 130.81);
+                this.tone(196, t + .22, 1.2, .035, 'sine');
+                break;
+            case 'caught':
+                this.boom(.3, 380);
+                [146.83, 155.56, 220].forEach(f => this.tone(f, t, 1.4, .06, 'triangle'));
                 break;
             case 'rewind':
                 this.tone(300, t, 0.6, 0.06, 'sine', 1200);
@@ -1000,6 +1147,7 @@ export class SoundEngine {
         this.setAmbience(null);
         this.setMood(null);
         this.bed(null);
+        this.weather(null);
     }
 }
 

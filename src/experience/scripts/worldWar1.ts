@@ -298,6 +298,7 @@ export const worldWar1Script: ExperienceScript = {
                 {
                     id: 'bridge',
                     position: [-14, 5.1, -42],
+                    look: [-14, 2.6, -42],
                     closeUp: focus([-34, 10, -63], [-14, 2, -42]),
                     label: 'The Latin Bridge',
                     icon: '🌉',
@@ -306,7 +307,7 @@ export const worldWar1Script: ExperienceScript = {
                         'An Ottoman stone bridge over the river Miljacka. The motorcade was meant to drive straight on along the riverside quay. Instead, the first two cars turned right here into Franz Joseph Street, and the Archduke\'s car followed them.',
                 },
                 {
-                    id: 'deli',
+                    id: 'deli', person: 'princip',
                     position: [-30, 5.6, -14],
                     closeUp: focus([-25, 7, -28], [-30, 3.3, -14]),
                     label: 'Schiller\'s Delicatessen',
@@ -317,7 +318,7 @@ export const worldWar1Script: ExperienceScript = {
                     effects: { chaos: 3 },
                 },
                 {
-                    id: 'car',
+                    id: 'car', person: 'lojka',
                     position: [-9.7, 4.7, -16],
                     closeUp: focus([-4.4, 6.7, -25.6], [-14, 2.6, -17]),
                     label: 'The Gräf & Stift',
@@ -338,7 +339,7 @@ export const worldWar1Script: ExperienceScript = {
                     effects: { diplomacy: -2 },
                 },
                 {
-                    id: 'reformer',
+                    id: 'reformer', person: 'franz-ferdinand',
                     position: [-14, 5.4, -19],
                     closeUp: focus([-6.2, 6.2, -26.3], [-14, 2.9, -17.8]),
                     label: 'The Archduke',
@@ -558,7 +559,7 @@ export const worldWar1Script: ExperienceScript = {
                     effects: { strength: 2 },
                 },
                 {
-                    id: 'straw', position: rose(8.2, 0.9, 11.6), closeUp: focus(rose(5, 1.9, 13.8), rose(8.4, 0.6, 11.4)),
+                    id: 'straw', person: true, position: rose(8.2, 0.9, 11.6), closeUp: focus(rose(5, 1.9, 13.8), rose(8.4, 0.6, 11.4)),
                     label: 'Roses in Straw', icon: '🌹', title: 'What the Gardener Knows',
                     description: '"Wrap them too early and they rot," the gardener says. "Too late, and they freeze. His Majesty has asked me three times today how one can tell."',
                 },
@@ -756,7 +757,7 @@ export const worldWar1Script: ExperienceScript = {
                     effects: { chaos: 3 },
                 },
                 {
-                    id: 'telegraph',
+                    id: 'telegraph', person: true,
                     position: [-10, 4, -43],
                     closeUp: focus([-1, 8, -31], [-8, 2, -45]),
                     label: 'News from London',
@@ -767,7 +768,7 @@ export const worldWar1Script: ExperienceScript = {
                     effects: { diplomacy: 3 },
                 },
                 {
-                    id: 'decide',
+                    id: 'decide', person: 'kaiser',
                     position: [0.9, 7, -56],
                     closeUp: focus([5.6, 4.6, -46], [-0.4, 2.6, -57]),
                     label: 'The Kaiser',
@@ -830,23 +831,23 @@ export const worldWar1Script: ExperienceScript = {
             ],
             hotspots: [
                 {
-                    id: 'reservists', position: [10.4, 4.6, 5], closeUp: focus([4, 5, 13], [10.6, 2.6, 5]),
+                    id: 'reservists', person: true, position: [10.4, 4.6, 5], closeUp: focus([4, 5, 13], [10.6, 2.6, 5]),
                     label: 'Men with Cardboard Boxes', icon: '📦', title: 'For the Clothes They Came In',
                     description: 'Every reservist brings an empty box. The army gives him a uniform, and he posts his own suit home in the box. The girl at the post office has run out of string.',
                 },
                 {
-                    id: 'timetable', position: [-10.4, 5, -23], closeUp: focus([-4, 5, -16], [-10.6, 2.6, -23.4]),
+                    id: 'timetable', person: true, position: [-10.4, 5, -23], closeUp: focus([-4, 5, -16], [-10.6, 2.6, -23.4]),
                     label: 'The Railway Section', icon: '🚂', title: 'Eleven Thousand Trains',
                     description: 'Every German train for the next two weeks is on one sheet of paper: ten minutes apart, day and night, two thirds of them to the west. "A year of work," says the major. "Move one, and the rest fall over."',
                 },
                 {
-                    id: 'moltke', position: [9.4, 4.8, -44], closeUp: focus([3.6, 5, -38], [9.4, 2.8, -44.4]),
+                    id: 'moltke', person: true, position: [9.4, 4.8, -44], closeUp: focus([3.6, 5, -38], [9.4, 2.8, -44.4]),
                     label: 'General von Moltke', icon: '🎖', title: 'A Man with Wet Eyes',
                     description: 'The Chief of the General Staff has come out for air. "His Majesty wants me to stop," he says, to nobody. "One cannot improvise the movement of a million men." Then he sees you, and straightens his back.',
                     effects: { strength: 2 },
                 },
                 {
-                    id: 'kaiser-night', position: [0.9, 7, -56], closeUp: focus([5.6, 4.6, -46], [-0.4, 2.6, -57]),
+                    id: 'kaiser-night', person: true, position: [0.9, 7, -56], closeUp: focus([5.6, 4.6, -46], [-0.4, 2.6, -57]),
                     label: 'The Palace Door', icon: '🚪', title: 'Come In, Then',
                     description: 'The adjutant holds the door open. "He wants someone in the room who is not a general," he says. "You will do."',
                     advancesTo: 'trains-choice',
@@ -942,7 +943,7 @@ export const worldWar1Script: ExperienceScript = {
                         'Renault taxis are lining up in the city. Gallieni plans to use them to rush reinforcements to the front. The drivers will charge the army the fare on the meter.',
                 },
                 {
-                    id: 'village',
+                    id: 'village', person: true,
                     position: [34, 9, -43],
                     closeUp: focus([27, 11, -12], [34, 5, -45]),
                     label: 'The Village',
@@ -953,7 +954,7 @@ export const worldWar1Script: ExperienceScript = {
                     effects: { chaos: 3 },
                 },
                 {
-                    id: 'wheat',
+                    id: 'wheat', person: true,
                     position: [-30, 3, 17],
                     closeUp: focus([-17, 10, 42], [-30, 2, 16]),
                     label: 'Wheat Fields',
@@ -964,7 +965,7 @@ export const worldWar1Script: ExperienceScript = {
                     effects: { strength: 2 },
                 },
                 {
-                    id: 'decide',
+                    id: 'decide', person: true,
                     position: [0, 5.6, 60],
                     closeUp: focus([8, 7, 74], [0, 2.4, 61]),
                     label: 'The High Command',
@@ -1084,7 +1085,7 @@ export const worldWar1Script: ExperienceScript = {
             camera: { position: [11, 24, 105], target: [2, 12, 22] },
             hotspots: [
                 {
-                    id: 'trench',
+                    id: 'trench', person: true,
                     position: [-9, 4, 52],
                     closeUp: focus([2, 10, 66], [-8, 1.5, 52]),
                     label: 'The Trench',
@@ -1126,7 +1127,7 @@ export const worldWar1Script: ExperienceScript = {
                         'Balloons spot targets for the artillery, and fighter planes try to shoot them down. Manfred von Richthofen, the "Red Baron", is Germany\'s most famous pilot, with eighty victories before he is killed in April 1918.',
                 },
                 {
-                    id: 'decide',
+                    id: 'decide', person: true,
                     position: [0, 8.1, 60],
                     closeUp: focus([8, 9, 75], [0, 3, 58]),
                     label: 'A Telegram',

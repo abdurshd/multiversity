@@ -53,9 +53,9 @@ function buildHeaddress() {
     return join(out);
 }
 
-const guests = (): Member[] => ([[-4.4, 2.2, 1.9, 'sit', 'timurid-elder'], [-4.9, .9, 1.6, 'talk', 'timurid-man'], [-5.2, 3.2, 2.1, 'listen', 'timurid-man-b'], [4.6, 2.6, -2, 'listen', 'timurid-elder'], [5.2, 1.4, -1.6, 'think', 'timurid-man-b'], [5, 3.6, -2.2, 'talk2', 'timurid-man'],
+const guests = (): Member[] => ([[-4.7, 2.2, 1.9, 'heels', 'timurid-elder'], [-4.8, .9, 1.6, 'heels', 'timurid-man'], [-4.9, 3.5, 2.1, 'heels', 'timurid-man-b'], [4.7, 2.5, -2, 'heels', 'timurid-elder'], [4.9, 1.2, -1.6, 'heels', 'timurid-man-b'], [4.8, 3.8, -2.2, 'heels', 'timurid-man'], [-6.7, 1.7, 1.7, 'talk', 'timurid-man'], [-6.8, 2.9, 1.2, 'listen', 'timurid-elder'], [6.9, 2.1, -1.8, 'think', 'timurid-man'],
     [-9.6, -6, .8, 'talk', 'timurid-woman'], [-8.6, -5.6, -.9, 'listen', 'timurid-woman-b'], [8.4, -6.6, -.6, 'clap', 'timurid-man'], [9.4, -6, -1.1, 'look', 'timurid-woman']] as const)
-    .map(([x, z, facing, clip, kind], i) => ({ kind, position: [x * M, 0, z * M], facing, clip: clip === 'sit' ? 'nod' : clip, phase: i * 1.7, tint: ['#7c3a34', '#355a66', '#8d7446', '#46506e', '#5e4a60'][i % 5] }));
+    .map(([x, z, facing, clip, kind], i) => ({ kind, position: [x * M, 0, z * M], facing, clip, phase: i * 1.7, tint: ['#7c3a34', '#355a66', '#8d7446', '#46506e', '#5e4a60'][i % 5] }));
 
 /** Stands in the middle of the Meadow. */
 export function Feast() {
@@ -64,6 +64,7 @@ export function Feast() {
         <Crowd members={members} metre={M} />
         <group scale={M}>
             <mesh position={[0, .02, .4]} rotation-x={-Math.PI / 2} receiveShadow><planeGeometry args={[7.4, 5.6]} /><meshStandardMaterial map={carpet()} roughness={.95} /></mesh>
+            {[-4.9, 4.9].map(x => <mesh key={x} position={[x, .012, 2.3]} rotation={[-Math.PI / 2, 0, Math.PI / 2]} receiveShadow><planeGeometry args={[4.6, 1.9]} /><meshStandardMaterial map={carpet()} roughness={.95} color="#dfd2e4" /></mesh>)}
             {/* it lies on the council table, over the maps */}
             <group position={[-.1, .412, 0]} scale={1.3}><Model build={buildChess} roughness={.5} metalness={0} grain="none" /></group>
             <Model build={buildTrays} roughness={.55} metalness={.08} grain="none" />

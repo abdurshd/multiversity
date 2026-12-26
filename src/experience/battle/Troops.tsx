@@ -12,6 +12,7 @@ import { Bearers } from './Bearers';
 import { sinceVolley } from './drill';
 import { captain, outside, shut } from './leadership';
 import { FIELD_METRE } from './scale';
+import { clothOf } from './uniform';
 
 /** Tanks and guns are drawn a little smaller than life so that a battalion fits its frontage. */
 export const MACHINE_METRE = 1.3;
@@ -47,15 +48,6 @@ function dress(config: BattleConfig, side: BattleSide): Uniforms {
     if (side === 'enemy' && config.id === 'gates-of-europe') return { foot: ['janissary'], shooters: ['janissary-archer'], officer: 'sipahi', rider: 'sipahi', horse };
     return { foot: ['timurid-spear'], shooters: ['timurid-archer'], officer: 'timurid-rider', rider: 'timurid-rider', horse };
 }
-
-/** What the army wore, where the map's marker colour is too far from it. */
-const CLOTH: Partial<Record<string, Partial<Record<BattleSide, string>>>> = {
-    chosin: { player: '#8d8f6c', enemy: '#b39f78' }, pusan: { player: '#94946e', enemy: '#a99a6c' }, marne: { player: '#8d968a' }, kaiserschlacht: { player: '#8d968a', enemy: '#ab9a6c' },
-    convoy: { player: '#9b9a70', enemy: '#a8935c' }, cuba: { player: '#8f976c', enemy: '#9c9a62' }, omaha: { player: '#a39d74', enemy: '#87917f' }, alamein: { enemy: '#b3a477' },
-    sudeten: { player: '#a09a68', enemy: '#87917f' }, sa: { player: '#628a72', enemy: '#a5814f' }, odeon: { player: '#628a72', enemy: '#8f8a6c' }, bendler: { player: '#949c8c', enemy: '#737d86' },
-    coup: { player: '#8fa9c9', enemy: '#565b63' },
-};
-const clothOf = (config: BattleConfig, side: BattleSide) => CLOTH[config.id]?.[side] ?? config[side].color;
 
 const noise = (n: number) => {
     const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -166,6 +158,9 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
         // men who can see their commander turn their heads when he comes, and when he gives an order
         const calls = sim.leader && (captain.since < 4.5 || sim.abilities.rally.active > ABILITIES.rally.duration - 2.6 || sim.marches.some(m => m && m.t < 1.8)) ? sim.leader : null;
         const down = sim.leader ? lens : null;
+        // what has just burst, and the ball that comes skipping along the ground: whoever is near ducks, and whoever runs stumbles
+        const struck = sim.impacts.filter(im => im.big && im.t < 1.5).map(im => ({ x: im.x, z: im.z, t: im.t, wide: 17 }));
+        for (const s of sim.shots) if (s.age > .1 && s.y - elevation(s.x, s.z) < 7) struck.push({ x: s.x + s.vx * .06, z: s.z + s.vz * .06, t: .1, wide: 9 });
         let tripods = 0, beating = 0, i = -1;
 
         for (const post of posts) {
@@ -347,6 +342,14 @@ export function Troops({ sim, config, compact, elevation, shadow = true }: {
             } else if (u.state === 'hold' && t > 0) {
                 clip = post.type === 'archer' && modern ? 'crouch' : firearms ? modern && luck < .5 || !modern && slot < 2 ? 'kneel' : 'aim' : 'breathe';
             } else if (post.type === 'archer' && modern && u.state === 'hold') clip = 'crouch';
+
+            for (const b of broken || t === 0 ? [] : struck) {
+                const gap = Math.hypot(b.x - l.x, b.z - l.z), late = b.t - gap / 70 - luck * .12, lasts = (.45 + luck * .75) * (1 - gap / b.wide * .4);
+                if (gap > b.wide || late < 0 || late > lasts || luck * b.wide < gap * .55) continue;
+                if (pace > .3) l.pitch = Math.sin(late / lasts * Math.PI) * (.22 + luck * .2);
+                else if (clip !== 'prone' && clip !== 'prone-fire') { clip = 'crouch'; exact = -1; l.pitch = Math.sin(late / lasts * Math.PI) * .1; }
+                break;
+            }
 
             if (exact >= 0) film.phase[i] = exact;
             else if (l.clip !== clip) film.phase[i] = luck * 3;

@@ -167,6 +167,16 @@ export const usIndependenceScript: ExperienceScript = {
         { when: 'served-the-table', text: 'The officers who drank at that table in Yorktown remembered the wine for years. None of them could say who had poured it.' },
         { when: 'counted-guns', text: 'Among the siege papers lay a small list of the guns on the York River. It did not say who had counted them.' },
         { when: 'rang-the-bell', text: 'The doorkeeper of the State House swore to the end of his days that he alone had touched the rope that week.' },
+        { when: 'letter-copied', text: 'Among the Marquis’s papers there is a sheet written in pencil, with grass stains on the fold. Nobody ever found out how it left the tent.' },
+        { when: 'letter-lost', text: 'A laundress at Yorktown once tried to read a washing list. There was not one shirt on it, and she burned it before anybody could ask.' },
+        { when: 'warmed-the-boatman', text: 'A flask with a dent in it hangs in the fishermen’s hall in Marblehead. The label says only: "Christmas 1776, from somebody."' },
+        { when: 'crossed-early', text: 'Knox remembered the quickest boat of that night in a letter to his wife. He did not mention who had steered it, only that he had shouted himself hoarse.' },
+        { when: 'crossed-late', text: 'The river is quiet at Christmas now, and people cross it for pleasure in borrowed uniforms. In some years the ice still turns the boats back.' },
+        { when: 'treaty-early', text: 'The treaty in the archive has a brown edge, as if somebody had held it very near a fire.' },
+        { when: 'treaty-late', text: 'Of all the men who were halted on the Trenton road that night, not one ever complained about the wait.' },
+        { when: 'took-trenton', text: 'Every winter men in old coats still row over the Delaware. Schoolchildren on the bank count the boats aloud.' },
+        { when: 'turned-back', text: 'No painter ever chose the night on which the army went to the river and came back. The boats were sold for firewood in the spring.' },
+        { when: 'burned-treaty', text: 'In London they waited two years for an answer to the treaty. The lost courier kept an inn in New Jersey and was known as a good swimmer.' },
     ],
 
     characters: {
@@ -229,7 +239,7 @@ export const usIndependenceScript: ExperienceScript = {
             kind: 'explore',
             id: 'explore-philadelphia',
             environment: 'philadelphia',
-            prompt: 'Drag to look around. Choose a landmark to explore it, or enter the State House to join Congress.',
+            prompt: 'Hear what the town is saying, then enter the State House and join Congress.',
             camera: { position: [14, 24, 67], target: [0, 10, -15] },
             deeds: [
                 {
@@ -245,7 +255,6 @@ export const usIndependenceScript: ExperienceScript = {
             hotspots: [
                 {
                     id: 'bell',
-                    closeUp: { path: [[1, 25.8, -23]], lookPath: [[0, 25.63, -32]], duration: 1 },
                     position: [0, 28, -20],
                     label: 'The State House Bell',
                     icon: '🔔',
@@ -269,6 +278,7 @@ export const usIndependenceScript: ExperienceScript = {
                     id: 'steeple',
                     closeUp: { path: [[74, 24, 120]], lookPath: [[55.5, 18.5, 54]], duration: 1 },
                     position: [52, 15, 49],
+                    look: [88, 34, -28],
                     label: 'Christ Church',
                     icon: '⛪',
                     title: 'The Tallest Building in America',
@@ -326,7 +336,7 @@ export const usIndependenceScript: ExperienceScript = {
             kind: 'cinematic',
             id: 'london-reaction',
             environment: 'london',
-            next: 'valley-forge-intro',
+            next: 'delaware-intro',
             shots: [
                 { path: [[2.6, 3.4, 37], [-1.6, 4.4, 20]], lookPath: [[0, 7.4, -34], [0, 8.6, -34]], duration: 7, fov: 48 },
                 { path: [[2.6, 5.3, 14.5], [0.5, 4.7, 11.6]], lookPath: [[-0.7, 3.5, -1.2]], duration: 7, fov: 45 },
@@ -355,7 +365,7 @@ export const usIndependenceScript: ExperienceScript = {
                         'Secure a colonial parliament now. Americans remain British subjects and must negotiate any further powers.',
                     effects: { diplomacy: 10, freedom: -10, chaos: -10 },
                     flags: ['dominion'],
-                    next: 'dominion-cinematic',
+                    next: 'treaty-intro',
                 },
                 {
                     id: 'walk-out',
@@ -365,7 +375,7 @@ export const usIndependenceScript: ExperienceScript = {
                         'Reject the terms. Franklin returns home and Congress declares independence months later, giving Britain a head start.',
                     effects: { freedom: 8, chaos: 10, strength: -5 },
                     flags: ['declared', 'late-declaration'],
-                    next: 'valley-forge-intro',
+                    next: 'delaware-intro',
                 },
             ],
         },
@@ -382,6 +392,341 @@ export const usIndependenceScript: ExperienceScript = {
             narration: [
                 { speaker: 'The Chronicle', text: 'The treaty is signed in the King\'s own drawing room. Franklin calls it "the best bad bargain an honest man ever made."', hold: 3.5 },
                 { speaker: 'The Chronicle', text: 'There is no Declaration, no Valley Forge, no Yorktown. The Thirteen Colonies become the Dominion of America, loyal and restless.', hold: 3.5 },
+            ],
+        },
+
+        'delaware-intro': {
+            kind: 'cinematic',
+            id: 'delaware-intro',
+            place: { title: 'McConkey’s Ferry', subtitle: 'Christmas night 1776' },
+            environment: 'delaware-1776',
+            next: 'ferry',
+            shots: [
+                { path: [[-8.6, 6.6, 22], [-3, 4.4, 14]], lookPath: [[2, 2.4, -16], [1, 1.8, -8]], duration: 8, fov: 52 },
+                { path: [[3, 2.7, 3.6], [1.9, 2.6, 2.4]], lookPath: [[-1.2, 2.5, -3.4], [-1.1, 2.5, -3]], duration: 7, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'But first comes the winter of 1776. In five months the army has lost Long Island, New York and most of its men. What is left stands on the Pennsylvania bank of the Delaware, and a third of it is sick.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'On the other side, in the small town of Trenton, lie fifteen hundred Hessians in the King’s pay. On Christmas night, in a storm of snow and hail, Washington orders the boats out.', hold: 3.6 },
+            ],
+        },
+
+        'ferry': {
+            kind: 'explore',
+            id: 'ferry',
+            environment: 'delaware-1776',
+            prompt: 'The army is waiting for its boats. Look around at the landing, then cross the river with the General.',
+            camera: { position: [10, 9, 27], target: [0, 2, -6] },
+            deeds: [
+                {
+                    id: 'flask', at: [-8.4, 0.05, 10.6], verb: 'Take the flask',
+                    carry: { thing: 'flask', to: [-2.4, 0.05, -5.6], verb: 'Give it to the boatman' },
+                    flag: 'warmed-the-boatman', name: 'Boatman',
+                    reply: 'Rum? God bless you. My hands have frozen to this pole so often tonight that it knows my name.',
+                },
+            ],
+            murmurs: [
+                { id: 'six-days', kind: 'musketeer', at: [5.6, 0.05, 9.4], facing: 0.4, clip: 'wait', tint: '#6b5842', line: 'My time is up on the thirty-first. Six days. I should like to win something before I go home.' },
+                { id: 'ice', kind: 'colonial-free', at: [-4.6, 0.05, -5], facing: 0.5, clip: 'look', tint: '#35506e', line: 'On the Grand Banks we call this a quiet evening. Mind the third plank, it is loose.' },
+            ],
+            hotspots: [
+                {
+                    id: 'password', person: true,
+                    position: [-1.05, 3.9, -2.8],
+                    closeUp: { path: [[1.9, 3.1, 1.6]], lookPath: [[-1, 2.7, -2.8]], duration: 2 },
+                    label: 'General Washington',
+                    icon: '✒',
+                    title: 'Victory or Death',
+                    description: 'A doctor who called on him two days ago saw him writing the same few words on small scraps of paper. One fell to the floor. It was the password for tonight: "Victory or Death."',
+                },
+                {
+                    id: 'glover', person: true,
+                    position: [6.3, 3.6, -7],
+                    closeUp: { path: [[2.6, 3, -1.8]], lookPath: [[6.4, 1.9, -7.4]], duration: 2 },
+                    label: 'The Marblehead Men',
+                    icon: '⚓',
+                    title: 'Fishermen in Blue Jackets',
+                    description: 'Colonel Glover’s regiment comes from the fishing town of Marblehead. Black and white sailors pull at the same oars. Tonight they are to bring 2,400 men, their horses and eighteen guns through the ice, and not one of them may drown.',
+                },
+                {
+                    id: 'guns', person: true,
+                    position: [12.1, 3, 1],
+                    closeUp: { path: [[8.4, 2.6, 5.6]], lookPath: [[12.2, 1.4, 1]], duration: 2 },
+                    label: 'Knox’s Guns',
+                    icon: '💣',
+                    title: 'Eighteen Guns in a Snowstorm',
+                    description: 'Far more guns than so few men would normally take along. Henry Knox, who used to sell books in Boston, insists on them. In this weather a musket will not fire, but the touch-hole of a cannon can be kept dry.',
+                    effects: { strength: 3 },
+                },
+                {
+                    id: 'feet', person: true,
+                    position: [9.5, 3, 15],
+                    closeUp: { path: [[5.6, 2.8, 19.6]], lookPath: [[9.5, 1.4, 15]], duration: 2 },
+                    label: 'The Fire',
+                    icon: '🔥',
+                    title: 'Rags for Shoes',
+                    description: 'Some of the men have wrapped their feet in sacking. An officer who came after them could follow the regiment by the spots of blood in the snow. In six days most of them are free to go home.',
+                },
+                {
+                    id: 'boat', person: true,
+                    position: [2.4, 3.4, -11],
+                    closeUp: { path: [[3.6, 3.6, -4]], lookPath: [[2.4, 1, -22]], duration: 2 },
+                    label: 'Into the Boat',
+                    icon: '🛶',
+                    title: 'McConkey’s Ferry',
+                    description: 'The river is about three hundred yards wide here and full of drifting ice. The boats were made to carry iron ore. Cavalrymen hold their horses by the nose and step in backwards.',
+                    advancesTo: 'ride-delaware',
+                },
+            ],
+        },
+
+        'ride-delaware': {
+            kind: 'ride',
+            id: 'ride-delaware',
+            place: { title: 'Across the Delaware', subtitle: 'Christmas night 1776' },
+            environment: 'delaware-1776',
+            course: 'delaware',
+            prompt: 'You stand at the long oar of a Durham boat with the General, a gun and twenty men aboard. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.',
+            calls: [
+                { at: 0.09, speaker: 'Colonel Glover', text: 'The current sets to the left, and the ice comes with it. Keep her nose to the right!' },
+                { at: 0.3, speaker: 'Colonel Knox', text: 'You there, close up! Follow the lantern of the boat ahead!' },
+                { at: 0.52, speaker: 'Soldier', text: 'My feet have stopped hurting. Is that good?' },
+                { at: 0.72, text: 'The big floes lie deeper than they look. Go round them.' },
+                { at: 0.9, text: 'Fires on the Jersey side. Somebody is swinging a lantern.' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'crossed-early',
+                    narration: [
+                        { speaker: 'Colonel Knox', text: 'The quickest boat tonight! Get that gun up the bank before it freezes to the floor.', hold: 3.2 },
+                        { speaker: 'The Chronicle', text: 'But there are eighteen guns. It is three in the morning before the last one is over, three hours behind the plan. Nobody has been lost.', hold: 3.6 },
+                    ],
+                },
+                late: {
+                    flag: 'crossed-late',
+                    narration: [
+                        { speaker: 'Colonel Knox', text: 'We had given you up. The ice has turned two boats back already.', hold: 3.2 },
+                        { speaker: 'The Chronicle', text: 'It is past three in the morning before the last gun is over, more than three hours behind the plan. The march cannot begin before four. Nobody has been lost.', hold: 3.6 },
+                    ],
+                },
+            },
+            next: 'jersey-choice',
+        },
+
+        'jersey-choice': {
+            kind: 'choice',
+            id: 'jersey-choice',
+            environment: 'delaware-1776',
+            title: 'The New Jersey Bank · Four in the Morning',
+            prompt: 'Trenton is nine miles away, and it will be daylight before you reach it. General Sullivan sends word that the storm has soaked the muskets. What are the orders?',
+            camera: { position: [5.6, 4.2, 8.4], target: [-.4, 2.4, -2.6] },
+            options: [
+                {
+                    id: 'bayonet', historical: true,
+                    label: 'Use the Bayonet and March',
+                    icon: '⚔️',
+                    description: '"I am resolved to take Trenton." The storm that wets your powder also blows into the faces of their sentries.',
+                    effects: { strength: 8, chaos: 4 },
+                    flags: ['took-trenton'],
+                    next: 'trenton',
+                },
+                {
+                    id: 'recross',
+                    label: 'Go Back While It Is Dark',
+                    icon: '↩️',
+                    description: 'The surprise is lost. This is the only army there is, and it must not be thrown away on one wet morning.',
+                    effects: { strength: -5, diplomacy: -4 },
+                    flags: ['turned-back'],
+                    next: 'turned-back',
+                },
+            ],
+        },
+
+        'trenton': {
+            kind: 'cinematic',
+            id: 'trenton',
+            place: { title: 'Trenton', subtitle: '26 December 1776' },
+            environment: 'trenton-1776',
+            next: 'ferry-prisoners',
+            shots: [
+                { path: [[-9.4, 4.1, 12.4], [-6.4, 3.3, 7]], lookPath: [[-13, 2.4, -60], [-14, 2, -70]], duration: 9, fov: 50 },
+                { path: [[-10.4, 2.9, -73], [-12.6, 3.3, -76]], lookPath: [[-16.4, 3.2, -85], [-16.6, 3.5, -85]], duration: 9, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'They come into Trenton at eight in the morning, out of the driving sleet, with Knox’s guns at the top of both streets. In less than two hours it is over.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'Colonel Rall, who commands the garrison, is shot from his horse. In his waistcoat they find a note that a farmer brought him the evening before. He had put it away without reading it.', hold: 4 },
+            ],
+        },
+
+        'ferry-prisoners': {
+            kind: 'cinematic',
+            id: 'ferry-prisoners',
+            place: { title: 'McConkey’s Ferry', subtitle: 'The same evening' },
+            environment: 'delaware-1776',
+            next: 'valley-forge-intro',
+            shots: [
+                { path: [[-6, 5, 18], [-2, 6.4, 22]], lookPath: [[4, 2, -4], [3, 2, -8]], duration: 9, fov: 52 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'By night the army is back at the ferry with some nine hundred prisoners. Men whose time is up in six days begin to ask what the pay would be if they stayed.', hold: 3.8 },
+            ],
+        },
+
+        'turned-back': {
+            kind: 'cinematic',
+            id: 'turned-back',
+            environment: 'delaware-1776',
+            next: 'valley-forge-intro',
+            shots: [
+                { path: [[-3, 4, 12], [-6, 5.4, 17]], lookPath: [[2, 1.8, -12], [2, 1.8, -12]], duration: 9, fov: 50 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The boats go back in the dark, and the ice is worse. At daybreak the army stands where it stood on Christmas Day, only colder.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'On the last day of December whole regiments walk home. Washington offers ten dollars to every man who will stay six weeks more. He does not have the money. A few step forward all the same.', hold: 3.8 },
+            ],
+        },
+
+        'treaty-intro': {
+            kind: 'cinematic',
+            id: 'treaty-intro',
+            place: { title: 'McConkey’s Ferry', subtitle: 'Christmas night 1776' },
+            environment: 'delaware-1776',
+            next: 'ferry-treaty',
+            shots: [
+                { path: [[-8.6, 6.6, 22], [-3, 4.4, 14]], lookPath: [[2, 2.4, -16], [1, 1.8, -8]], duration: 8, fov: 52 },
+                { path: [[3, 2.7, 3.6], [1.9, 2.6, 2.4]], lookPath: [[-1.2, 2.5, -3.4], [-1.1, 2.5, -3]], duration: 7, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'The treaty is on its way for ten weeks. Nobody has told the army. On Christmas night the courier finds it on the bank of the Delaware, loading its boats for an attack.', hold: 3.8 },
+                { speaker: 'The Chronicle', text: 'The General’s boat has just pushed off. You have the paper with the King’s seal under your coat.', hold: 3.4 },
+            ],
+        },
+
+        'ferry-treaty': {
+            kind: 'explore',
+            id: 'ferry-treaty',
+            environment: 'delaware-1776',
+            prompt: 'There is peace, and only you know it. Look around at the landing, then find a boat and follow the General.',
+            camera: { position: [10, 9, 27], target: [0, 2, -6] },
+            deeds: [
+                {
+                    id: 'flask', at: [-8.4, 0.05, 10.6], verb: 'Take the flask',
+                    carry: { thing: 'flask', to: [-2.4, 0.05, -5.6], verb: 'Give it to the boatman' },
+                    flag: 'warmed-the-boatman', name: 'Boatman',
+                    reply: 'Rum? God bless you. My hands have frozen to this pole so often tonight that it knows my name.',
+                },
+            ],
+            murmurs: [
+                { id: 'six-days', kind: 'musketeer', at: [5.6, 0.05, 9.4], facing: 0.4, clip: 'wait', tint: '#6b5842', line: 'My time is up on the thirty-first. Six days. I should like to win something before I go home.' },
+                { id: 'ice', kind: 'colonial-free', at: [-4.6, 0.05, -5], facing: 0.5, clip: 'look', tint: '#35506e', line: 'On the Grand Banks we call this a quiet evening. Mind the third plank, it is loose.' },
+            ],
+            hotspots: [
+                {
+                    id: 'password', person: true,
+                    position: [-1.05, 3.9, -2.8],
+                    closeUp: { path: [[1.9, 3.1, 1.6]], lookPath: [[-1, 2.7, -2.8]], duration: 2 },
+                    label: 'The Officers',
+                    icon: '✒',
+                    title: 'Victory or Death',
+                    description: 'The password for tonight is "Victory or Death." Nobody here has thought of a third possibility, and it is in your pocket.',
+                },
+                {
+                    id: 'glover', person: true,
+                    position: [6.3, 3.6, -7],
+                    closeUp: { path: [[2.6, 3, -1.8]], lookPath: [[6.4, 1.9, -7.4]], duration: 2 },
+                    label: 'The Marblehead Men',
+                    icon: '⚓',
+                    title: 'Fishermen in Blue Jackets',
+                    description: 'Colonel Glover’s regiment comes from the fishing town of Marblehead. Black and white sailors pull at the same oars. Tonight they are to bring 2,400 men, their horses and eighteen guns through the ice, and not one of them may drown.',
+                },
+                {
+                    id: 'guns', person: true,
+                    position: [12.1, 3, 1],
+                    closeUp: { path: [[8.4, 2.6, 5.6]], lookPath: [[12.2, 1.4, 1]], duration: 2 },
+                    label: 'Knox’s Guns',
+                    icon: '💣',
+                    title: 'Eighteen Guns in a Snowstorm',
+                    description: 'Far more guns than so few men would normally take along. Henry Knox, who used to sell books in Boston, insists on them. In this weather a musket will not fire, but the touch-hole of a cannon can be kept dry.',
+                    effects: { strength: 3 },
+                },
+                {
+                    id: 'feet', person: true,
+                    position: [9.5, 3, 15],
+                    closeUp: { path: [[5.6, 2.8, 19.6]], lookPath: [[9.5, 1.4, 15]], duration: 2 },
+                    label: 'The Fire',
+                    icon: '🔥',
+                    title: 'Rags for Shoes',
+                    description: 'Some of the men have wrapped their feet in sacking. An officer who came after them could follow the regiment by the spots of blood in the snow. In six days most of them are free to go home.',
+                },
+                {
+                    id: 'boat', person: true,
+                    position: [2.4, 3.4, -11],
+                    closeUp: { path: [[3.6, 3.6, -4]], lookPath: [[2.4, 1, -22]], duration: 2 },
+                    label: 'Into the Boat',
+                    icon: '🛶',
+                    title: 'McConkey’s Ferry',
+                    description: 'The next boat takes powder and one gun. "Papers?" says the boatman. "Tonight we carry only what shoots." Then he sees the seal, and moves over.',
+                    advancesTo: 'ride-treaty',
+                },
+            ],
+        },
+
+        'ride-treaty': {
+            kind: 'ride',
+            id: 'ride-treaty',
+            place: { title: 'Across the Delaware', subtitle: 'Christmas night 1776' },
+            environment: 'delaware-1776',
+            course: 'delaware',
+            prompt: 'Bring the treaty to the General before he marches. Steer with A and D, W faster, S slower. Or hold the mouse to the left or right.',
+            calls: [
+                { at: 0.09, speaker: 'Colonel Glover', text: 'The current sets to the left, and the ice comes with it. Keep her nose to the right!' },
+                { at: 0.34, speaker: 'Soldier', text: 'Peace? Then why am I in this boat?' },
+                { at: 0.72, text: 'The big floes lie deeper than they look. Go round them.' },
+                { at: 0.9, text: 'Fires on the Jersey side. The first column is already forming.' },
+            ],
+            arrivals: {
+                early: {
+                    flag: 'treaty-early',
+                    narration: [
+                        { speaker: 'The Chronicle', text: 'The General is still sitting on an empty beehive, wrapped in his cloak, waiting for his guns. He holds the paper to the fire to read it, and then a little closer.', hold: 3.6 },
+                    ],
+                },
+                late: {
+                    flag: 'treaty-late',
+                    narration: [
+                        { speaker: 'The Chronicle', text: 'The columns are already on the road. You run past two miles of silent men before you reach a tall one on a horse, and he has to stop them all to read.', hold: 3.6 },
+                    ],
+                },
+            },
+            next: 'jersey-treaty',
+        },
+
+        'jersey-treaty': {
+            kind: 'choice',
+            id: 'jersey-treaty',
+            environment: 'delaware-1776',
+            title: 'The New Jersey Bank · Before Daylight',
+            prompt: 'The army has the only advantage it will ever have, and you have brought it peace. Washington folds the treaty. "Does anybody else know that you have found me?" What do you answer?',
+            camera: { position: [5.6, 4.2, 8.4], target: [-.4, 2.4, -2.6] },
+            options: [
+                {
+                    id: 'keep-treaty',
+                    label: '"Everybody, by Morning"',
+                    icon: '🕊',
+                    description: 'Halt the columns. Nobody will die tonight for a cause that was settled in London ten weeks ago.',
+                    effects: { diplomacy: 10, chaos: -8 },
+                    flags: ['treaty-kept'],
+                    next: 'dominion-cinematic',
+                },
+                {
+                    id: 'lose-treaty',
+                    label: '"Nobody. The Ice Was Bad"',
+                    icon: '🔥',
+                    description: 'The paper goes into the fire and the army goes to Trenton. After this there can be no dominion, only a country or a gallows.',
+                    effects: { freedom: 10, chaos: 10, diplomacy: -8 },
+                    flags: ['declared', 'took-trenton', 'burned-treaty'],
+                    next: 'trenton',
+                },
             ],
         },
 
@@ -419,7 +764,7 @@ export const usIndependenceScript: ExperienceScript = {
                         'Train with Baron von Steuben and inoculate the troops against smallpox. Spend the winter rebuilding the army.',
                     effects: { strength: 12, chaos: -4 },
                     flags: ['drilled'],
-                    next: 'paris-choice',
+                    next: 'versailles-map',
                 },
                 {
                     id: 'raid',
@@ -447,7 +792,7 @@ export const usIndependenceScript: ExperienceScript = {
                     'Break Howe’s line before the cold wears your troops down. The stone house behind the redcoats shelters British light infantry.',
                 player: { ...CONTINENTAL, name: 'Continental Army', infantry: 100, cavalry: 15, archers: 35, attack: 1.0, defense: 0.92 },
                 enemy: { ...BRITISH, name: 'Howe\'s Garrison', infantry: 105, cavalry: 25, archers: 20, attack: 1.05, defense: 1.05 },
-                onVictory: 'paris-choice',
+                onVictory: 'versailles-map',
                 onDefeat: 'captured',
                 events: [
                     {
@@ -541,6 +886,46 @@ export const usIndependenceScript: ExperienceScript = {
         },
 
         // ── Versailles: the alliance ───────────────────────────────────────
+        'versailles-map': {
+            kind: 'cinematic',
+            id: 'versailles-map',
+            environment: 'versailles',
+            next: 'versailles-trust',
+            byFlag: [['turned-back', 'versailles-doubt']],
+            shots: [
+                { path: [[3.4, 5, 13.6], [2, 4.4, 11.4]], lookPath: [[0, 2.8, -2]], duration: 8, fov: 46 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'At Versailles the foreign minister, Vergennes, has a map of America on his table and one question: can these people last?', hold: 3.6 },
+            ],
+        },
+
+        'versailles-trust': {
+            kind: 'cinematic',
+            id: 'versailles-trust',
+            environment: 'versailles',
+            next: 'paris-choice',
+            shots: [
+                { path: [[-3.6, 4.6, 12], [-2, 4.2, 10.6]], lookPath: [[0, 2.8, -2]], duration: 8, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'Vergennes', text: 'An army that crosses such a river on such a night, and then goes back for its prisoners’ boots. I would not like to have it against me.', hold: 3.8 },
+            ],
+        },
+
+        'versailles-doubt': {
+            kind: 'cinematic',
+            id: 'versailles-doubt',
+            environment: 'versailles',
+            next: 'paris-choice',
+            shots: [
+                { path: [[4.4, 4.8, 12], [3, 4.4, 11]], lookPath: [[0, 2.8, -2]], duration: 8, fov: 44 },
+            ],
+            narration: [
+                { speaker: 'The Chronicle', text: 'He asks about Christmas night, when the army went to the river and came home again. Franklin talks for a long time about Saratoga. Vergennes writes a higher price in the margin.', hold: 3.8 },
+            ],
+        },
+
         'paris-choice': {
             kind: 'choice',
             id: 'paris-choice',
@@ -633,12 +1018,12 @@ export const usIndependenceScript: ExperienceScript = {
                     description: 'Most of the people digging here ran away from farms like yours. The British promise freedom to anyone who leaves a rebel master. Smallpox is killing them in the woods behind the camp, and when the food runs short, Cornwallis will drive the sick ones out.',
                 },
                 {
-                    id: 'kettles', position: [-22.8, 4.6, 3.2], label: 'The Kettles', icon: '🍲',
+                    id: 'kettles', person: true, position: [-22.8, 4.6, 3.2], label: 'The Kettles', icon: '🍲',
                     title: 'What Soldiers Say',
                     description: 'Half of this company has the fever, and the rest have eaten salt pork and old biscuit for a week. They say all this in front of you. It never crosses their minds that a servant can remember.',
                 },
                 {
-                    id: 'river', position: [4, 7, -44], label: 'The York River', icon: '⛵',
+                    id: 'river', position: [4, 7, -34], look: [4, 5, -150], label: 'The York River', icon: '⛵',
                     title: 'Deep Water',
                     description: 'Warships can sail right up to the town, so Cornwallis has put his back to the river and waits for the Royal Navy. But whoever holds the bay behind him also holds his army.',
                 },
@@ -666,7 +1051,7 @@ export const usIndependenceScript: ExperienceScript = {
                         'Bring Cornwallis false news and take the true news back. If he finds out, you hang.',
                     effects: { strength: 4, chaos: 2 },
                     flags: ['james-double'],
-                    next: 'james-double',
+                    next: 'james-letter',
                 },
                 {
                     id: 'slip-away',
@@ -676,9 +1061,49 @@ export const usIndependenceScript: ExperienceScript = {
                         'Take what you have seen to Lafayette now. You will be safe, but nobody will be left inside to listen.',
                     effects: { freedom: 3 },
                     flags: ['james-slipped'],
-                    next: 'james-slip',
+                    next: 'james-letter',
                 },
             ],
+        },
+
+        // The letter in the marquee
+        'james-letter': {
+            kind: 'sneak',
+            id: 'james-letter',
+            environment: 'yorktown',
+            course: 'marquee',
+            place: { title: 'Cornwallis’s camp', subtitle: 'Yorktown · After midnight' },
+            prompt: 'In the marquee lies the letter Cornwallis wrote tonight. Copy it, James, and get down to the creek. No servant has any business here after midnight.',
+            goals: [
+                { id: 'paper', label: 'The waggon', verb: 'Take paper and a pencil', done: { speaker: 'James', text: 'Nobody ever counts the paper.' } },
+                { id: 'canvas', label: 'The back of the marquee', verb: 'Lift the canvas', done: { speaker: 'James', text: 'They left the candle burning.' } },
+                { id: 'letter', label: 'The letter', verb: 'Copy the letter', done: { speaker: 'James', text: '“If you cannot relieve me very soon, you must be prepared to hear the worst.” So that is how it stands with him.' } },
+                { id: 'creek', label: 'The creek', done: { speaker: 'The Chronicle', text: 'The water is cold and makes no sound. Behind you the candle is still burning.' } },
+            ],
+            stir: { speaker: 'Sentry', text: 'Who goes there?' },
+            lost: { speaker: 'Sentry', text: 'A fox, I suppose. They smell the beef.' },
+            halt: { speaker: 'Sentry', text: '“Stand! You are the General’s servant.” The lantern comes up to your face. What are you doing out here at this hour?' },
+            answers: [
+                {
+                    id: 'wine', to: 'on', flags: ['letter-wine'], label: 'Ask for the General’s wine',
+                    description: 'His Lordship cannot sleep and wants the Madeira. You keep your head low and your voice bored.',
+                    reply: { speaker: 'Sentry', text: 'Third waggon on the left. And bring a cup for me.' },
+                },
+                {
+                    id: 'sheet', to: 'on', flags: ['letter-lost'], label: 'Give up your paper',
+                    description: 'You hold out your own sheet and call it the washing list. He cannot read. He may know somebody who can.',
+                    reply: { speaker: 'Sentry', text: 'Shirts, is it? I will give it to the laundress. Off with you.' },
+                },
+                {
+                    id: 'run', to: 'back', flags: ['letter-ran'], label: 'Run between the tents',
+                    description: 'One shout will wake the whole guard. But in the dark every man looks like the next.',
+                    reply: { speaker: 'The Chronicle', text: 'They beat the bushes for a quarter of an hour. You lie under a waggon and count their boots.' },
+                },
+            ],
+            unseen: 'letter-copied',
+            around: 'letter-late',
+            next: 'james-double',
+            byFlag: [['james-slipped', 'james-slip']],
         },
 
         'james-double': {
@@ -894,7 +1319,7 @@ export const usIndependenceScript: ExperienceScript = {
             icon: '👑',
             color: '#DC2626',
             priority: 10,
-            requiresFlags: ['dominion'],
+            requiresFlags: ['treaty-kept'],
             epilogue: [
                 { text: 'America stays British. Its assemblies grow bolder every decade, and London gives way a little at a time, as it later did with Canada.', hold: 3.5 },
                 { text: 'Britain abolishes slavery across the empire in 1833, and the American South has no independent government to resist it.', hold: 3.5 },

@@ -39,7 +39,7 @@
       }
     },
     "explore-philadelphia": {
-      "prompt": "Atrofga qarash uchun ekranni suring. Biror yodgorlikni tanlang yoki Kongressga qoʻshilish uchun Shtat uyiga kiring.",
+      "prompt": "Shahar ahli nima deyayotganini eshiting, soʻng Shtat uyiga kirib, Kongressga qoʻshiling.",
       "deeds": {
         "ring": {
           "verb": "Qoʻngʻiroqni chalish",
@@ -645,6 +645,394 @@
           "text": "Bu yaxshi maʼlumot, lekin oxirgisi. Bu kechadan boshlab Kornuollis rejasini oʻzgartirsa ham, chodiridan hech kim xabar bermaydi."
         }
       }
+    },
+    "james-letter": {
+      "place": {
+        "title": "Kornuollis qarorgohi",
+        "subtitle": "Yorktaun · Yarim tundan keyin"
+      },
+      "prompt": "Katta chodirda Kornuollis shu kecha yozgan xat yotibdi. Undan nusxa oling-u, soyga tushing, Jeyms. Yarim tundan keyin xizmatkorning bu yerda ishi yoʻq.",
+      "goals": {
+        "paper": {
+          "label": "Arava",
+          "verb": "Qogʻoz va qalam olish",
+          "done": {
+            "0": {
+              "speaker": "Jeyms",
+              "text": "Qogʻozni hech kim sanamaydi."
+            }
+          }
+        },
+        "canvas": {
+          "label": "Chodirning orqasi",
+          "verb": "Matoni koʻtarish",
+          "done": {
+            "0": {
+              "speaker": "Jeyms",
+              "text": "Shamni oʻchirmay ketishibdi."
+            }
+          }
+        },
+        "letter": {
+          "label": "Xat",
+          "verb": "Xatdan nusxa olish",
+          "done": {
+            "0": {
+              "speaker": "Jeyms",
+              "text": "«Tez orada yordam bermasangiz, eng yomon xabarga tayyor turing.» Ahvoli shunaqa ekan-da."
+            }
+          }
+        },
+        "creek": {
+          "label": "Soy",
+          "done": {
+            "0": {
+              "speaker": "Solnoma",
+              "text": "Suv sovuq, tovushi ham yoʻq. Orqangizda sham hali yonib turibdi."
+            }
+          }
+        }
+      },
+      "stir": {
+        "0": {
+          "speaker": "Soqchi",
+          "text": "Kim bor u yerda?"
+        }
+      },
+      "lost": {
+        "0": {
+          "speaker": "Soqchi",
+          "text": "Tulki shekilli. Goʻsht hidini olgan."
+        }
+      },
+      "halt": {
+        "0": {
+          "speaker": "Soqchi",
+          "text": "«Toʻxta! Sen generalning xizmatkorisan-ku.» Fonar yuzingizga koʻtariladi. Bu paytda bu yerda nima qilyapsiz?"
+        }
+      },
+      "answers": {
+        "wine": {
+          "label": "Generalga vino soʻrash",
+          "description": "Janobi oliylari uxlay olmayapti, Madeyra vinosini soʻrayapti. Boshingizni egib, beparvo gapirasiz.",
+          "reply": {
+            "0": {
+              "speaker": "Soqchi",
+              "text": "Chapdan uchinchi arava. Menga ham bir piyola olib kel."
+            }
+          }
+        },
+        "sheet": {
+          "label": "Qogʻozingizni berish",
+          "description": "Oʻz varagʻingizni uzatib, kir roʻyxati deysiz. U oʻqishni bilmaydi, lekin biladigan odamni topishi mumkin.",
+          "reply": {
+            "0": {
+              "speaker": "Soqchi",
+              "text": "Koʻylaklar, demak. Buni kirchi ayolga beraman. Bor, yoʻqol."
+            }
+          }
+        },
+        "run": {
+          "label": "Chodirlar orasiga qochish",
+          "description": "Bitta baqiriq butun qorovulni uygʻotadi. Lekin qorongʻida hamma bir xil koʻrinadi.",
+          "reply": {
+            "0": {
+              "speaker": "Solnoma",
+              "text": "Ular chorak soat butalarni titkilaydi. Siz arava ostida yotib, etiklarini sanaysiz."
+            }
+          }
+        }
+      }
+    },
+    "delaware-intro": {
+      "place": {
+        "title": "Makkonki kechuvi",
+        "subtitle": "1776-yil Rojdestvo kechasi"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Ammo undan oldin 1776-yil qishi keladi. Besh oy ichida armiya Long-Aylendni, Nyu-Yorkni va askarlarining koʻpini yoʻqotdi. Qolgani Delaverning Pensilvaniya qirgʻogʻida turibdi, uchdan biri kasal."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Narigi tomonda, kichik Trenton shahrida, qirol xizmatidagi bir yarim ming gessenlik turibdi. Rojdestvo kechasi, qor va doʻl aralash boʻronda, Vashington qayiqlarni suvga tushirishni buyuradi."
+        }
+      }
+    },
+    "ferry": {
+      "prompt": "Armiya qayiqlarni kutyapti. Qirgʻoqni koʻrib chiqing, soʻng general bilan daryodan oʻting.",
+      "hotspots": {
+        "password": {
+          "label": "General Vashington",
+          "title": "Gʻalaba yoki oʻlim",
+          "description": "Ikki kun oldin uni koʻrgani kelgan shifokor general mayda qogʻoz parchalariga bir xil soʻzlarni yozayotganini koʻrgan. Bittasi yerga tushgan. Unda bu kechaning paroli bor edi: «Gʻalaba yoki oʻlim»."
+        },
+        "glover": {
+          "label": "Marblhed yigitlari",
+          "title": "Koʻk kurtkali baliqchilar",
+          "description": "Polkovnik Gloverning polki baliqchilar shahri Marblheddan. Qora va oq tanli dengizchilar bir eshkakni birga tortadi. Bu kecha ular 2400 kishini, otlarni va oʻn sakkiz toʻpni muz orasidan olib oʻtishi kerak, birorta odam ham choʻkmasligi shart."
+        },
+        "guns": {
+          "label": "Noksning toʻplari",
+          "title": "Qor boʻronida oʻn sakkiz toʻp",
+          "description": "Bunchalik kam odam odatda bu qadar koʻp toʻp olib yurmaydi. Ilgari Bostonda kitob sotgan Genri Noks shuni talab qilgan. Bunday havoda miltiq otilmaydi, toʻpning oʻt oldiradigan teshigini esa quruq saqlasa boʻladi."
+        },
+        "feet": {
+          "label": "Gulxan",
+          "title": "Poyabzal oʻrnida latta",
+          "description": "Baʼzilar oyogʻini qop parchasiga oʻrab olgan. Ortlaridan kelgan zobit polk yoʻlini qordagi qon dogʻlaridan topgan. Olti kundan keyin koʻpchiligi uyiga ketishga haqli."
+        },
+        "boat": {
+          "label": "Qayiqqa tushish",
+          "title": "Makkonki kechuvi",
+          "description": "Bu yerda daryoning eni uch yuz yardcha, suv oqib kelayotgan muzga toʻla. Qayiqlar aslida temir ruda tashish uchun yasalgan. Otliqlar otlarining tumshugʻidan ushlab, orqasi bilan qayiqqa tushyapti."
+        }
+      },
+      "murmurs": {
+        "six-days": "Xizmat muddatim oʻttiz birinchida tugaydi. Olti kun qoldi. Uyga ketishdan oldin bir marta yutib koʻrgim bor.",
+        "ice": "Katta sayozlikda biz bunday oqshomni tinch deymiz. Uchinchi taxtaga ehtiyot boʻling, u qimirlaydi."
+      },
+      "deeds": {
+        "flask": {
+          "verb": "Flyagani olish",
+          "name": "Qayiqchi",
+          "reply": "Rommi? Xudo yorlaqasin. Bu kecha qoʻllarim shu xodaga shunchalik koʻp yopishdiki, u endi ismimni ham biladi.",
+          "give": "Qayiqchiga berish"
+        }
+      }
+    },
+    "ride-delaware": {
+      "prompt": "Siz Darem qayigʻining uzun eshkagida turibsiz, bortda general, bitta toʻp va yigirma kishi bor. A va D bilan buriling, W tezlatadi, S sekinlatadi. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "text": "Oqim chapga tortyapti, muz ham u bilan keladi. Tumshugʻini oʻngroqqa tuting!",
+          "speaker": "Polkovnik Glover"
+        },
+        "1": {
+          "text": "Hoy, orqada qolmang! Oldingi qayiqning fonariga qarab yuring!",
+          "speaker": "Polkovnik Noks"
+        },
+        "2": {
+          "text": "Oyogʻim ogʻrimay qoldi. Bu yaxshimi?",
+          "speaker": "Askar"
+        },
+        "3": {
+          "text": "Katta muzlar koʻringanidan chuqurroq botib turadi. Aylanib oʻting."
+        },
+        "4": {
+          "text": "Jersi qirgʻogʻida gulxanlar. Kimdir fonar silkityapti."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Polkovnik Noks",
+          "text": "Bu kechaning eng tez qayigʻi! Muzlab yopishib qolmasidan toʻpni qirgʻoqqa chiqaringlar."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Lekin toʻplar oʻn sakkizta. Oxirgisi oʻtguncha tungi soat uch boʻladi, rejadan uch soat kech. Hech kim halok boʻlmadi."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Polkovnik Noks",
+          "text": "Sizlardan umidimizni uzgan edik. Muz allaqachon ikki qayiqni ortiga qaytardi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Oxirgi toʻp oʻtganda soat uchdan oshgan, rejadan uch soatdan ham koʻproq kech. Yurish soat toʻrtdan oldin boshlanmaydi. Hech kim halok boʻlmadi."
+        }
+      },
+      "place": {
+        "title": "Delaver orqali",
+        "subtitle": "1776-yil Rojdestvo kechasi"
+      }
+    },
+    "jersey-choice": {
+      "title": "Nyu-Jersi qirgʻogʻi · Tungi soat toʻrt",
+      "prompt": "Trentongacha toʻqqiz mil, yetib borguncha tong otadi. General Sallivan boʻron miltiqlarni hoʻl qilib qoʻyganini xabar qilyapti. Buyruq qanday boʻladi?",
+      "options": {
+        "bayonet": {
+          "label": "Nayza bilan boʻlsa ham yurish",
+          "description": "«Trentonni olishga qatʼiy qaror qildim». Porohingizni hoʻl qilayotgan boʻron ularning soqchilari yuziga ham uriladi."
+        },
+        "recross": {
+          "label": "Qorongʻida ortga qaytish",
+          "description": "Kutilmagan zarba imkoni boy berildi. Boshqa armiya yoʻq, uni bitta nam tongda boy berib boʻlmaydi."
+        }
+      }
+    },
+    "trenton": {
+      "place": {
+        "title": "Trenton",
+        "subtitle": "1776-yil 26-dekabr"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Ular ertalab soat sakkizda, qiyalab yogʻayotgan qor-yomgʻir ichidan Trentonga kirib boradi. Noksning toʻplari ikkala koʻchaning boshida turibdi. Ikki soatga yetmay hammasi tugaydi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Garnizon qoʻmondoni polkovnik Rallga oʻq tegadi va u otidan yiqiladi. Nimchasining choʻntagidan bir xat chiqadi: uni oldingi oqshom bir dehqon keltirgan ekan. Polkovnik uni oʻqimay choʻntagiga solib qoʻygan."
+        }
+      }
+    },
+    "ferry-prisoners": {
+      "place": {
+        "title": "Makkonki kechuvi",
+        "subtitle": "Oʻsha kuni kechqurun"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Kechga yaqin armiya toʻqqiz yuzga yaqin asir bilan kechuvga qaytadi. Muddati olti kundan keyin tugaydiganlar qolsa qancha haq berilishini soʻray boshlaydi."
+        }
+      }
+    },
+    "turned-back": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Qayiqlar qorongʻida ortga qaytadi, muz esa battar. Tong otganda armiya Rojdestvo kuni turgan joyida, faqat battar sovqotgan holda turibdi."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Dekabrning oxirgi kuni butun-butun polklar uyiga ketadi. Vashington yana olti hafta qolgan har bir kishiga oʻn dollar vaʼda qiladi. Unda bunday pul yoʻq. Shunga qaramay bir nechtasi oldinga chiqadi."
+        }
+      }
+    },
+    "treaty-intro": {
+      "place": {
+        "title": "Makkonki kechuvi",
+        "subtitle": "1776-yil Rojdestvo kechasi"
+      },
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Shartnoma oʻn hafta yoʻlda boʻladi. Armiyaga hech kim xabar bermagan. Rojdestvo kechasi chopar uni Delaver boʻyida topadi: askarlar hujumga chiqish uchun qayiqlarni yuklayapti."
+        },
+        "1": {
+          "speaker": "Solnoma",
+          "text": "Generalning qayigʻi hozirgina qirgʻoqdan uzildi. Qirol muhri bosilgan qogʻoz esa sizning kamzulingiz ichida."
+        }
+      }
+    },
+    "ferry-treaty": {
+      "prompt": "Tinchlik tuzildi, buni esa faqat siz bilasiz. Qirgʻoqni koʻrib chiqing, soʻng qayiq topib generalning ortidan boring.",
+      "hotspots": {
+        "password": {
+          "label": "Zobitlar",
+          "title": "Gʻalaba yoki oʻlim",
+          "description": "Bu kechaning paroli – «Gʻalaba yoki oʻlim». Bu yerda hech kim uchinchi yoʻl borligini xayoliga keltirmagan, u esa choʻntagingizda."
+        },
+        "glover": {
+          "label": "Marblhed yigitlari",
+          "title": "Koʻk kurtkali baliqchilar",
+          "description": "Polkovnik Gloverning polki baliqchilar shahri Marblheddan. Qora va oq tanli dengizchilar bir eshkakni birga tortadi. Bu kecha ular 2400 kishini, otlarni va oʻn sakkiz toʻpni muz orasidan olib oʻtishi kerak, birorta odam ham choʻkmasligi shart."
+        },
+        "guns": {
+          "label": "Noksning toʻplari",
+          "title": "Qor boʻronida oʻn sakkiz toʻp",
+          "description": "Bunchalik kam odam odatda bu qadar koʻp toʻp olib yurmaydi. Ilgari Bostonda kitob sotgan Genri Noks shuni talab qilgan. Bunday havoda miltiq otilmaydi, toʻpning oʻt oldiradigan teshigini esa quruq saqlasa boʻladi."
+        },
+        "feet": {
+          "label": "Gulxan",
+          "title": "Poyabzal oʻrnida latta",
+          "description": "Baʼzilar oyogʻini qop parchasiga oʻrab olgan. Ortlaridan kelgan zobit polk yoʻlini qordagi qon dogʻlaridan topgan. Olti kundan keyin koʻpchiligi uyiga ketishga haqli."
+        },
+        "boat": {
+          "label": "Qayiqqa tushish",
+          "title": "Makkonki kechuvi",
+          "description": "Navbatdagi qayiqqa poroh va bitta toʻp ortilgan. «Qogʻozmi? – deydi qayiqchi. – Bu kecha faqat otadigan narsani tashiymiz». Keyin muhrni koʻrib, joy boʻshatadi."
+        }
+      },
+      "murmurs": {
+        "six-days": "Xizmat muddatim oʻttiz birinchida tugaydi. Olti kun qoldi. Uyga ketishdan oldin bir marta yutib koʻrgim bor.",
+        "ice": "Katta sayozlikda biz bunday oqshomni tinch deymiz. Uchinchi taxtaga ehtiyot boʻling, u qimirlaydi."
+      },
+      "deeds": {
+        "flask": {
+          "verb": "Flyagani olish",
+          "name": "Qayiqchi",
+          "reply": "Rommi? Xudo yorlaqasin. Bu kecha qoʻllarim shu xodaga shunchalik koʻp yopishdiki, u endi ismimni ham biladi.",
+          "give": "Qayiqchiga berish"
+        }
+      }
+    },
+    "ride-treaty": {
+      "prompt": "General yurishni boshlashidan oldin shartnomani unga yetkazing. A va D bilan buriling, W tezlatadi, S sekinlatadi. Yoki sichqonchani chapga yo oʻngga bosib turing.",
+      "calls": {
+        "0": {
+          "text": "Oqim chapga tortyapti, muz ham u bilan keladi. Tumshugʻini oʻngroqqa tuting!",
+          "speaker": "Polkovnik Glover"
+        },
+        "1": {
+          "text": "Tinchlik? Unda nega men shu qayiqda oʻtiribman?",
+          "speaker": "Askar"
+        },
+        "2": {
+          "text": "Katta muzlar koʻringanidan chuqurroq botib turadi. Aylanib oʻting."
+        },
+        "3": {
+          "text": "Jersi qirgʻogʻida gulxanlar. Birinchi kolonna saf tortyapti."
+        }
+      },
+      "early": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "General hali ham boʻsh ari uyasi ustida, plashiga oʻranib, toʻplarini kutib oʻtiribdi. Qogʻozni oʻqish uchun gulxanga tutadi, keyin yana ozgina yaqinroq olib boradi."
+        }
+      },
+      "late": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Kolonnalar allaqachon yoʻlga chiqqan. Otdagi novcha odamga yetguncha ikki mil jim borayotgan askarlar yonidan yugurasiz. Oʻqish uchun u hammasini toʻxtatishiga toʻgʻri keladi."
+        }
+      },
+      "place": {
+        "title": "Delaver orqali",
+        "subtitle": "1776-yil Rojdestvo kechasi"
+      }
+    },
+    "jersey-treaty": {
+      "title": "Nyu-Jersi qirgʻogʻi · Tong oldidan",
+      "prompt": "Armiya qoʻliga yagona imkoniyat tushgan, siz esa unga tinchlik olib keldingiz. Vashington shartnomani buklaydi. «Meni topganingizni yana kim biladi?» Nima deb javob berasiz?",
+      "options": {
+        "keep-treaty": {
+          "label": "«Tongda hamma biladi»",
+          "description": "Kolonnalarni toʻxtating. London oʻn hafta oldin hal qilgan ish uchun bu kecha hech kim oʻlmaydi."
+        },
+        "lose-treaty": {
+          "label": "«Hech kim. Muz qalin edi»",
+          "description": "Qogʻoz oʻtga, armiya esa Trentonga ketadi. Bundan keyin dominion boʻlmaydi: yo mustaqil davlat, yo dor."
+        }
+      }
+    },
+    "versailles-map": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "Versalda tashqi ishlar vaziri Verjennning stolida Amerika xaritasi yotibdi, savoli esa bitta: bu odamlar chidab beradimi?"
+        }
+      }
+    },
+    "versailles-trust": {
+      "narration": {
+        "0": {
+          "speaker": "Verjenn",
+          "text": "Shunday kechada shunday daryodan oʻtgan, keyin asirlarining etigini olgani qaytgan armiya. Uni oʻzimga dushman qilishni istamasdim."
+        }
+      }
+    },
+    "versailles-doubt": {
+      "narration": {
+        "0": {
+          "speaker": "Solnoma",
+          "text": "U armiya daryogacha borib, yana ortga qaytgan Rojdestvo kechasi haqida soʻraydi. Franklin esa Saratoga haqida uzoq gapiradi. Verjenn hoshiyaga balandroq narx yozib qoʻyadi."
+        }
+      }
     }
   },
   "characters": {
@@ -838,7 +1226,11 @@
       "constitution": "Hisob · Kongressga doimiy daromad kerak.",
       "confederation": "Elias · Kichik shtatlar ovozi yetmay qolishidan qoʻrqadi.",
       "play-both": "Jeyms · Xoʻjayin ikkita, rost gapni esa faqat bittasi eshitadi.",
-      "slip-away": "Jeyms · Ketib qolgan odamni osib boʻlmaydi."
+      "slip-away": "Jeyms · Ketib qolgan odamni osib boʻlmaydi.",
+      "bayonet": "Elias · Bir chopar tushgacha varaqa bosib berishimni soʻradi. Nima uchunligini aytmadi. Lekin jilmayib turardi.",
+      "recross": "Elias · Amakivachcham daryodan qaytdi. Barmoqlari joyida, oʻzi esa gapirmayapti.",
+      "keep-treaty": "Elias · Shartnoma matnini terib qoʻydim. Tepasida yana qirol gerbi turadi.",
+      "lose-treaty": "Elias · Bir chopar daryoda yoʻqolibdi, deyishyapti. Men u odamni taniyman. U oʻrdakdek suzadi."
     },
     "news": {
       "dominion": "Elias mahalliy qonunlar sarlavhasiga qirolning ismini terdi.",
@@ -851,7 +1243,11 @@
       "constitution": "Yangi matnning barcha nusxalari sotildi. Elias ikkinchi adadni bosishga kirishdi.",
       "confederation": "Har bir shtat boshqa matn yubordi. Bosmaxonada ish koʻpaydi.",
       "play-both": "Virjiniyadan bosmaxonaga maʼlumot keldi. Kimdan ekani yozilmagan edi, Elias ham yozmadi.",
-      "slip-away": "Virjiniyadan bitta maʼlumot keldi, keyin jimlik. Elias keyingisi uchun bir ustunni boʻsh qoldirdi."
+      "slip-away": "Virjiniyadan bitta maʼlumot keldi, keyin jimlik. Elias keyingisi uchun bir ustunni boʻsh qoldirdi.",
+      "bayonet": "Har bir muyulishga varaqa ilindi: Trenton olindi. Odamlar uni ikki martadan oʻqiyapti.",
+      "recross": "Dastgohlar jim. Oʻtin narxidan boshqa bosadigan narsa yoʻq.",
+      "keep-treaty": "Trentonda gessenliklar va fermerlar bitta chelakdan ichyapti. Tinchlikka bir kun boʻldi.",
+      "lose-treaty": "Shtat uyi eshigida yonma-yon ikki qogʻoz osilgan. Birida tinchlik deyilgan. Ikkinchisida Trenton olindi, deyilgan."
     }
   },
   "memories": {
@@ -863,6 +1259,36 @@
     },
     "2": {
       "text": "Shtat uyi eshik qorovuli oʻsha hafta arqonga oʻzidan boshqa hech kim tegmaganini umrining oxirigacha aytib yurdi."
+    },
+    "3": {
+      "text": "Markizning qogʻozlari orasida qalamda yozilgan bir varaq bor, buklamida maysa dogʻi qolgan. U chodirdan qanday chiqqanini hech kim aniqlay olmadi."
+    },
+    "4": {
+      "text": "Yorktaundagi bir kirchi ayol bir gal kir roʻyxatini oʻqib koʻrdi. Unda bitta ham koʻylak yoʻq edi. Hech kim soʻrab qolmasidan uni yoqib yubordi."
+    },
+    "5": {
+      "text": "Marblheddagi baliqchilar uyida pachoqlangan flyaga osigʻliq turadi. Yorligʻida shunday yozilgan, xolos: «1776-yil Rojdestvosi, kimdandir»."
+    },
+    "6": {
+      "text": "Noks oʻsha kechaning eng tez qayigʻini xotiniga yozgan xatida eslagan. Uni kim boshqarganini aytmagan, faqat baqiraverib ovozi boʻgʻilib qolganini yozgan."
+    },
+    "7": {
+      "text": "Endi Rojdestvoda daryo tinch, odamlar ijaraga olingan harbiy kiyimda undan zavq uchun oʻtadi. Baʼzi yillari muz qayiqlarni hanuz ortiga qaytaradi."
+    },
+    "8": {
+      "text": "Arxivdagi shartnomaning bir cheti qoʻngʻir, goʻyo uni kimdir oʻtga juda yaqin tutgandek."
+    },
+    "9": {
+      "text": "Oʻsha kechasi Trenton yoʻlida toʻxtatilgan askarlardan birortasi ham kutib qolganidan nolimagan."
+    },
+    "10": {
+      "text": "Har qishda eski kamzul kiygan odamlar Delaverdan hanuz eshkak eshib oʻtadi. Qirgʻoqdagi maktab bolalari qayiqlarni ovoz chiqarib sanaydi."
+    },
+    "11": {
+      "text": "Armiya daryogacha borib qaytgan kechani hech bir rassom chizmagan. Qayiqlar bahorda oʻtinga sotib yuborildi."
+    },
+    "12": {
+      "text": "Londonda shartnomaga javobni ikki yil kutishdi. Yoʻqolgan chopar esa Nyu-Jersida musofirxona ochib, yaxshi suzuvchi sifatida tanilgan edi."
     }
   }
 }

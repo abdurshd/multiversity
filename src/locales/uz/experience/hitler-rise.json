@@ -992,6 +992,379 @@
           "speaker": "Solnoma"
         }
       }
+    },
+    "elser-hide": {
+      "prompt": "Eshiklar qulflandi. Qorovul hali aylanib chiqadi: uning fonari yorugʻiga tushmang.",
+      "goals": {
+        "case": {
+          "label": "Asboblar jomadoni",
+          "verb": "Jomadonni olish",
+          "done": {
+            "0": {
+              "speaker": "Georg Elzer",
+              "text": "Parma, arra, iskana. Hech kim tegmabdi."
+            }
+          }
+        },
+        "bolt": {
+          "label": "Hovli eshigi",
+          "verb": "Zulfinni surish",
+          "done": {
+            "0": {
+              "speaker": "Georg Elzer",
+              "text": "Endi kerak boʻlsa, chiqadigan yoʻl bor."
+            }
+          }
+        },
+        "door": {
+          "label": "Ustun",
+          "verb": "Taxtani ochish",
+          "done": {
+            "0": {
+              "speaker": "Georg Elzer",
+              "text": "Oʻzim yasagan eshikcha. Kunduzi choki hech kimga koʻrinmaydi."
+            }
+          }
+        }
+      },
+      "stir": {
+        "0": {
+          "speaker": "Tungi qorovul",
+          "text": "Hm? Kim bor?"
+        }
+      },
+      "lost": {
+        "0": {
+          "speaker": "Tungi qorovul",
+          "text": "Yana sichqonlar. Nuqul sichqonlar."
+        }
+      },
+      "halt": {
+        "0": {
+          "speaker": "Tungi qorovul",
+          "text": "«Hoy, siz! Zal yopilgan.» Fonar uning qoʻlida sal titraydi. Bu paytda bu yerda nima qilyapsiz?"
+        }
+      },
+      "answers": {
+        "boil": {
+          "label": "Tizzangizni koʻrsatish",
+          "description": "Oyogʻingizga chipqon chiqqan, tepada biroz yotishingizga toʻgʻri keldi. Bogʻlam esa haqiqiy.",
+          "reply": {
+            "0": {
+              "speaker": "Tungi qorovul",
+              "text": "Chipqon? Bechora. Unda ochilguncha oyogʻingizni dam oldiring. Faqat stullarga tegmang."
+            }
+          }
+        },
+        "smoke": {
+          "label": "Tutun hidi keldi, deyish",
+          "description": "Kimdir tepada shamni oʻchirmay ketgan. U sizdan koʻra yongʻindan koʻproq qoʻrqadi.",
+          "reply": {
+            "0": {
+              "speaker": "Tungi qorovul",
+              "text": "Tutun? Yo Xudo. Siz shu yerda turing, oʻzim borib qarayman."
+            }
+          }
+        },
+        "run": {
+          "label": "Stollar orasiga sirgʻalib ketish",
+          "description": "U keksa, fonari ham titraydi. Qorongʻida bu zalni siz undan yaxshiroq bilasiz.",
+          "reply": {
+            "0": {
+              "speaker": "Solnoma",
+              "text": "U yigirmata stol ostiga fonar tutib chiqadi. Keyin bosh chayqaydi, siz esa boshqatdan boshlaysiz."
+            }
+          }
+        }
+      }
+    },
+    "wreck-intro": {
+      "place": {
+        "title": "“Münxener Post” tahririyati, Myunxen",
+        "subtitle": "1923-yil noyabr, tong oldi"
+      },
+      "narration": {
+        "0": {
+          "text": "Oʻsha kecha ularning bir qismi “Münxener Post” gazetasiga boradi. Hitler bu gazetani “zaharxona” deydi, chunki gazeta uning nima deganini ham, buning pulini kim toʻlaganini ham yozib kelgan.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Siz harf teruvchi Tonisiz. Ertalab beshda ishga kelsangiz, eshik yoʻlakda yotibdi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-wreck": {
+      "prompt": "Bitta sahifa romga qisilganicha omon qolibdi. Uni deraza yonidagi kichik sinov dastgohiga olib boring.",
+      "deeds": {
+        "forme-saved": {
+          "verb": "Sahifani koʻtarish",
+          "give": "Dastgohga qoʻyish",
+          "name": "Shogird",
+          "reply": "Bu uchinchi sahifa, janob Kraytmayer. Ob-havo va qamalganlarning ismlari. Tepasiga ob-havoni qoʻygan edim."
+        }
+      },
+      "hotspots": {
+        "wreck-type": {
+          "label": "Pol",
+          "title": "Har bir tortma",
+          "description": "Polda oʻttiz yil davomida qoʻlda saralangan harflar sochilib yotibdi. Kimdir har bir tortmani birma-bir toʻnkargan. Bunga bir soat ketadi. Alifboni rosa yomon koʻrgan ekan."
+        },
+        "wreck-window": {
+          "label": "Deraza",
+          "title": "Shahar kengashi",
+          "description": "Pastdan yuk mashinasi oʻtib ketyapti. Unda shahar hokimi va bir necha kengash aʼzosi shlyapasiz turibdi. Ularni kecha majlis oʻrtasida shahar hokimligidan olib chiqishgan."
+        },
+        "wreck-phone": {
+          "label": "Telefon",
+          "title": "Depo",
+          "description": "Berlin liniyasi uzilgan. Temiryoʻl liniyasi hali ishlayapti. “Depo eshitadi. Besh yarimda Xofga poyezdimiz bor. Olib ketadigan narsangiz bormi?”"
+        },
+        "wreck-press": {
+          "label": "Sinov dastgohi",
+          "title": "Bittadan varaq",
+          "description": "Katta dastgoh singan. Kichkinasiga esa elektr kerak emas, bitta bilak yetadi. Birov toʻxtatmasa, soatiga sakson varaq bosadi."
+        }
+      }
+    },
+    "wreck-choice": {
+      "title": "Soatiga sakson varaq",
+      "prompt": "Tong otguncha ismlar yozilgan ikki yuz varaq bosishga ulgurasiz. Kim uchun bosasiz?",
+      "options": {
+        "for-the-walls": {
+          "label": "Myunxen devorlari uchun",
+          "description": "Toʻxtamasdan oʻqisa boʻladigan qilib yirik harfda. Kimlar olib ketilganini bilgan odam keyingisini yashirib qolishi mumkin."
+        },
+        "for-the-line": {
+          "label": "Temiryoʻlchilar uchun",
+          "description": "Ularni besh yarimdagi poyezdning oʻtyoqariga bering. Kechgacha bu yerdan Berlingacha boʻlgan hamma depo yoʻldan nima kelayotganini biladi."
+        }
+      }
+    },
+    "page-on-the-walls": {
+      "narration": {
+        "0": {
+          "text": "Soat sakkizda odamlar devor oldida toʻxtab oʻqishadi va tezroq yurib ketishadi. Tushga borib, bir shifokorni qidirayotganlar u haqda “hech eshitmagan” uchta qoʻshniga duch keladi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bir varaq shlyapa astari ichida Berlinga yetib boradi. Kechqurun u kanslerning stolida yotadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "wreck-boy": {
+      "narration": {
+        "0": {
+          "text": "Shogird tugunni kamzuli ostiga yashirib yuguradi. Xofda oʻtyoqar uning yarmini Leypsiglik hamkasbiga beradi, u esa oʻshaning yarmini berlinlikka.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Bitta varaq qoladi. Uni koʻmir changi yuqqan holda Reyx kanslerligiga konduktorning oʻzi olib kiradi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-chancellery": {
+      "place": {
+        "title": "Reyx kanslerligi, Berlin",
+        "subtitle": "1923-yil 10-noyabr"
+      },
+      "prompt": "Siz Gustav Shtrezemansiz, uch oydan beri kanslersiz. Ikkala odamni eshiting, keyin oʻtirib qaror qiling.",
+      "murmurs": {
+        "unionist": "Ikki yuz ming odam dastgoh yonida javob kutyapti, janob reyxskansler."
+      },
+      "hotspots": {
+        "chan-page": {
+          "label": "Bir varaq qogʻoz",
+          "title": "Ob-havo va ismlar",
+          "description": "Yomon bosilgan, moy hidi keladi. Tepasida yomgʻir yogʻishi yozilgan. Pastda qirqta ism, har birining yonida: olib ketildi. Ulardan oʻn bittasini taniysiz."
+        },
+        "chan-union": {
+          "label": "Kasaba uyushmasi vakili",
+          "title": "1920-yildagi toʻrt kun",
+          "description": "“Uch yil oldin Kapp askarlari bilan Berlinga kirdi. Biz poyezdni, chiroqni, suvni toʻxtatdik. Farmonlarini mashinkada yozib beradigan odam ham topolmadi. Toʻrt kunda qochib qoldi. Bir ogʻiz ayting, janob reyxskansler”."
+        },
+        "chan-officer": {
+          "label": "General fon Zekt yuborgan zobit",
+          "title": "Toʻliq vakolat",
+          "description": "“Aytishlaricha, 1920-yilda general askar askarga oʻq uzmaydi, degan. Bugun balki boshqacha oʻylar. Lekin unga butun Reyxda toʻliq vakolat kerak, qancha muddatga ekanini esa ayta olmaydi”."
+        },
+        "chan-desk": {
+          "label": "Oʻtirib qaror qilish",
+          "title": "Ular poyezdda kelyapti",
+          "description": "Myunxendagi kolonna oʻn bitta poyezdni egallab olgan. Bugun ertalab bir buxanka non ikki yuz milliard marka. Respublikaga kecha besh yil toʻldi."
+        }
+      }
+    },
+    "strike-choice": {
+      "title": "Respublikaga besh yil toʻldi",
+      "prompt": "Ular indinga Berlinda boʻladi. Ularni kim toʻxtatadi?",
+      "options": {
+        "general-strike": {
+          "label": "Umumiy ish tashlashga chaqirish",
+          "description": "Myunxendan Berlingacha na poyezd, na chiroq, na telefon. Siz ishbilarmon odamsiz, bundan qoʻrqasiz. Lekin bir marta ish bergan."
+        },
+        "seeckt": {
+          "label": "Generalga toʻliq vakolat",
+          "description": "Askarni faqat askar toʻxtatadi. Prezident imzolashga tayyor. Keyin hammasini qaytarib berishni generaldan soʻrashingizga toʻgʻri keladi."
+        },
+        "negotiate-1923": {
+          "label": "Myunxenga qoʻngʻiroq qilish",
+          "description": "Na ish tashlash, na otishma. Ularga ikkita vazirlik taklif qiling va bir hafta vaqt yuting."
+        }
+      }
+    },
+    "strike-holds": {
+      "place": {
+        "title": "Berlin",
+        "subtitle": "1923-yil noyabr"
+      },
+      "narration": {
+        "0": {
+          "text": "Yarim tunda Alp togʻlaridan Boltiq dengizigacha chiroqlar oʻchadi. Qurolli odamlarga toʻla oʻn bitta poyezd Xof yaqinida, ochiq dalada, bugʻsiz turib qoladi. Uchinchi sahifa vaʼda qilgan yomgʻir yogʻyapti.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Uchinchi kuni ular uy-uyiga piyoda tarqala boshlaydi. Berlinda kimdir kanslerlikda sham yoqadi va Shtrezeman shu yorugʻda yangi pulga qoʻl qoʻyadi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "seeckt-rules": {
+      "narration": {
+        "0": {
+          "text": "Toʻrt kunda hammasi tugaydi. General qoʻshini poyezdlarni Zaale daryosida toʻxtatadi. Oʻn toʻqqiz soniya otishma boʻladi, yoʻlboshchilar esa kishanda Leypsigga olib kelinadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Keyin Shtrezeman vakolatlarni qaytarishni soʻraydi. General juda xushmuomala. Hozir payti emas, deydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "march-arrives": {
+      "narration": {
+        "0": {
+          "text": "Myunxenga ikkita vazirlik kerak emas. Unga hammasi kerak. Ikki kundan soʻng poyezdlar Anhalt vokzaliga kirib keladi. Yoʻlni hech kim toʻsmagan.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-republic": {
+      "prompt": "1932-yil. Kabinetingizni aylaning, kelganlarni tinglang, keyin stolingizga oʻtiring.",
+      "murmurs": {
+        "bricklayer": "Gilam zoʻr ekan. Etigimni artib kirdim."
+      },
+      "hotspots": {
+        "rep-letters": {
+          "label": "Xatlar",
+          "title": "Hech kim baqirmaydi",
+          "description": "Kuniga uch yuzta xat keladi, koʻpida ish soʻralgan. Oʻsha hibsga olingan odamni hech kim eslamaydi. Uning qanday baqirganini odamlar unutib yuborgan."
+        },
+        "rep-builder": {
+          "label": "Vedinglik gʻisht teruvchi",
+          "title": "Ikki yildan beri devor qurmagan",
+          "description": "“Bu shaharning yarmini men qurganman, janob prezident, lekin ikki yildan beri bitta devor ham koʻtarganim yoʻq. Menga shoʻrva kerak emas. Gʻisht bering. Hukumatda kim boʻlsa ham mayli, ishqilib boʻlsin”."
+        },
+        "rep-schleicher": {
+          "label": "General fon Shleyxer",
+          "title": "Kurt fon Shleyxer",
+          "description": "Parlament bu yil uch marta tarqaldi. Har safar siz imzolaysiz, hech kim eʼtiroz bildirmaydi. Bir kuni qalamni siyohdonda qoldirasiz, qolganini armiya qiladi."
+        },
+        "rep-desk": {
+          "label": "Oʻtirib qaror qilish",
+          "title": "Qasamyod",
+          "description": "Stolda ikkita papka yotibdi. Biri qalin, yoʻl va uylar hisob-kitobiga toʻla. Ikkinchisida bor-yoʻgʻi bitta varaq."
+        }
+      }
+    },
+    "post-intro": {
+      "place": {
+        "title": "“Münxener Post” tahririyati, Myunxen",
+        "subtitle": "1933-yil 9-mart"
+      },
+      "narration": {
+        "0": {
+          "text": "Myunxen, 1933-yil 9-mart. “Münxener Post” oʻn ikki yildan beri Hitler yashirmoqchi boʻlgan narsalarni yozib keladi. Bugun soʻnggi oqshom.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Siz harf teruvchi Tonisiz. Chiroqlar yoniq, mashinalar ishlab turibdi va hech kim eshikka qaramaydi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "explore-post": {
+      "prompt": "Soʻnggi sahifani yigʻuv stolidan bosma dastgohiga olib boring. Keyin muharrir Goldshagg bilan gaplashing.",
+      "deeds": {
+        "forme-press": {
+          "verb": "Sahifani koʻtarish",
+          "give": "Dastgohga qoʻyish",
+          "name": "Bosmachi",
+          "reply": "Qirq kilo, Bavariyadagi eng qimmat qirq kilo. Oʻn daqiqa bering, dastgoh ishlab ketadi."
+        }
+      },
+      "hotspots": {
+        "post-lino": {
+          "label": "Linotip",
+          "title": "Toʻrt qator ortiqcha",
+          "description": "“Bosh maqola toʻrt qator uzun. Bir soʻzini ham qisqartirmayman, ayniqsa bugun, deydi. Demak, futbolni olib tashlaymiz. Kechir, “Bavariya”.”"
+        },
+        "post-bundles": {
+          "label": "Gazetachi bola",
+          "title": "Ikkala choʻntak",
+          "description": "“Ravoq oldida odamlar turibdi, Toni, oʻttiztacha, jigarrang koʻylakda. Kimnidir kutishyapti. Bittasi menga bir marka berib, orqa eshik qayerda, deb soʻradi. Yoʻq, dedim”."
+        },
+        "post-files": {
+          "label": "Hujjatlar",
+          "title": "U haqda oʻn ikki yil",
+          "description": "Nutqlar, hisob-varaqlar, xatlar, suratlar va kaltaklanganlarning ismlari. Agar qutilarda nima borligini hech kim soʻramasa, ikki kishi koʻtara oladi."
+        },
+        "post-goldschagg": {
+          "label": "Edmund Goldshagg",
+          "title": "Edmund Goldshagg",
+          "description": "Qoʻngʻiroq qilishdi. Yigirma daqiqada shu yerda boʻlishadi, politsiya esa keyin, ancha keyin keladi. Yo gazetani bosib tugatamiz, yo hujjatlarni olib chiqamiz, Toni. Ikkalasiga odam yetmaydi."
+        }
+      }
+    },
+    "last-edition": {
+      "title": "Yigirma daqiqa",
+      "prompt": "Bola koʻcha eshigini qulfladi. Nimani saqlab qolasiz?",
+      "options": {
+        "print-it": {
+          "label": "Soʻnggi son",
+          "description": "Eshikni buzib kirguncha dastgoh ishlasin, taxlamlarni derazadan uloqtiring. Ertadan boshlab Myunxenda rost gap oʻqib boʻlmaydi."
+        },
+        "save-the-files": {
+          "label": "Hujjatlar",
+          "description": "Gazeta bir kun yashaydi. Bu qutilarda esa oʻn ikki yil bor, bir kun kelib sudya ularni soʻrashi mumkin. Hovli orqali olib chiqing."
+        }
+      }
+    },
+    "post-raid-street": {
+      "narration": {
+        "0": {
+          "text": "Eshikni buzishga toʻrt daqiqa ketadi. Shu toʻrt daqiqada koʻchaga yana uch yuz nusxa uchib tushadi, siyohi hali qurimagan.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Keyin ular harflarni ham tortma-tortmasi bilan derazadan otishadi. Altxaymer-Ekk bolalari haftalab tosh yoʻl orasidan harf topib yuradi.",
+          "speaker": "Solnoma"
+        }
+      }
+    },
+    "post-raid-files": {
+      "narration": {
+        "0": {
+          "text": "Ular sindirsa boʻladigan hamma narsani sindirishadi. Keyin hujjatlarni qidirib, chang ustida oʻn bitta toʻrtburchak iz topishadi.",
+          "speaker": "Solnoma"
+        },
+        "1": {
+          "text": "Goldshaggdan qutilar qayerda, deb soʻrashadi. U, tartibga hech qoʻlim kelmagan, deydi. Keyin yillab ishsiz yuradi.",
+          "speaker": "Solnoma"
+        }
+      }
     }
   },
   "characters": {
@@ -1054,6 +1427,14 @@
     "elser": {
       "name": "Georg Elzer",
       "role": "Kyonigsbronnlik duradgor"
+    },
+    "toni": {
+      "name": "Toni Kraytmayer",
+      "role": "“Münxener Post” gazetasining harf teruvchisi"
+    },
+    "goldschagg": {
+      "name": "Edmund Goldshagg",
+      "role": "“Münxener Post” gazetasi muharriri"
     }
   },
   "title": "Respublikaning soʻnggi chizigʻi",
@@ -1205,6 +1586,30 @@
           "text": "Polshada otuvlar davom etadi, chunki gap hech qachon faqat bitta odamda boʻlmagan. Aslida oʻlib ketishi kerak boʻlgan qancha odam bugun kechasi tirik ekanini bu dunyoda hech kim bilmaydi."
         }
       }
+    },
+    "republic-strike": {
+      "title": "Yurmagan poyezdlar",
+      "subtitle": "Umumiy ish tashlash respublikani qutqaradi · 1923-yil",
+      "epilogue": {
+        "0": {
+          "text": "Ish tashlash olti kun davom etadi. Shundan keyin Germaniyada hech kim respublikaning doʻsti yoʻq, deya olmaydi. Doʻsti juda koʻp, ular rubilnik qayerdaligini ham biladi."
+        },
+        "1": {
+          "text": "Oldinda hali ochlik, janjal va Uoll-strit inqirozi bor. Lekin yurish qilishni orzu qilgan har bir partiya yomgʻirda turib qolgan oʻn bitta poyezdni eslaydi."
+        }
+      }
+    },
+    "generals-1923": {
+      "title": "Xushmuomala general",
+      "subtitle": "Armiya yurishni toʻxtatadi, hokimiyatni esa qaytarmaydi · 1923-yil",
+      "epilogue": {
+        "0": {
+          "text": "General fon Zekt oʻzini hech qachon diktator deb eʼlon qilmaydi. U faqat favqulodda holatni har uch oyda uzaytirib boradi, oʻn bir yil davomida."
+        },
+        "1": {
+          "text": "Mashʼala yurishlari ham, lagerlar ham yoʻq. Saylov ham yoʻq. U isteʼfoga chiqqanda, oʻttiz yoshgacha boʻlganlarning birortasi hali ovoz berib koʻrmagan."
+        }
+      }
     }
   },
   "dispatch": {
@@ -1253,7 +1658,14 @@
       "elser-early": "Gazeta · Bu yil oqshom qisqa boʻladi.",
       "elser-stop": "Ofitsiant qiz · Yana bitta kartoshka solaymi?",
       "elser-go": "Bojxona · Radio baland qoʻyilgan.",
-      "elser-wait": "Bogʻ · Hoʻl barglar, narigi tomonda esa it."
+      "elser-wait": "Bogʻ · Hoʻl barglar, narigi tomonda esa it.",
+      "for-the-walls": "Toni · Ikki yuz varaq, bir chelak yelim.",
+      "for-the-line": "Yoʻl varaqasi · Bitta bosma xabar, hamma depoga.",
+      "general-strike": "Kasaba uyushmasi · Yarim tundan hamma ish tashlaydi.",
+      "seeckt": "Farmon · Ijro hokimiyati general fon Zektga oʻtadi.",
+      "negotiate-1923": "Telefon daftari · Myunxen javob bermayapti.",
+      "print-it": "Toni · Toʻqqiz yuz nusxa, hali tugagani yoʻq.",
+      "save-the-files": "Yertoʻla · Oʻn bitta quti, ustida “kartoshka” deb yozilgan."
     },
     "news": {
       "lenient": "Nutqlar yana tarqalmoqda. Otto xaridorlar daftarini uyiga olib ketdi.",
@@ -1274,7 +1686,14 @@
       "elser-early": "Otto eshigi ustidagi soat bir necha daqiqa oldinda. U toʻgʻrilab oʻtirmaydi.",
       "elser-stop": "Ottoning soati toʻxtab qolibdi. Buni faqat kechqurun payqaydi.",
       "elser-go": "Vokzalda politsiya har kimning qoʻliga qarab turibdi.",
-      "elser-wait": "Kimdir Otto eshigi ostidan Shveytsariya otkritkasini tashlab ketibdi. Unda hech narsa yozilmagan."
+      "elser-wait": "Kimdir Otto eshigi ostidan Shveytsariya otkritkasini tashlab ketibdi. Unda hech narsa yozilmagan.",
+      "for-the-walls": "Ottoning doʻkoni eshigida ismlar yozilgan varaq osilib turibdi. U uni olib tashlamadi.",
+      "for-the-line": "Myunxendan bir parovoz ketdi. Tenderiga boʻr bilan “Oʻqing va boshqalarga bering” deb yozilgan.",
+      "general-strike": "Myunxenda tramvaylar koʻcha oʻrtasida turib qoldi. Haydovchilar dastagini uyiga olib ketibdi.",
+      "seeckt": "Myunxenda nonvoyxonalar oldida endi askarlar turibdi. Navbatlar juda jim boʻlib qoldi.",
+      "negotiate-1923": "Berlinga maxsus poyezdlar oʻz vaqtida joʻnayapti. Kimdir parovozga gul qoʻyibdi.",
+      "print-it": "Koʻchada odamlar koʻlmakdan gazeta terib, paltosi ostiga yashirishyapti.",
+      "save-the-files": "Xaydxauzendan kartoshka qutilari ortilgan aravacha taraqlab oʻtdi. Kartoshka tashiydigan payt emas edi."
     }
   },
   "memories": {
@@ -1292,6 +1711,30 @@
     },
     "4": {
       "text": "Bürgerbräukeller 1979-yilda buzib tashlandi. Ustunlardan birida ishchilar ikkita soat topishdi. Ular nega u yerda ekanini hech kim tushuntirib berolmadi."
+    },
+    "5": {
+      "text": "Bürgerbräukellerning tungi qorovulini ikki kun soʻroq qilishdi. U sichqondan boshqa hech narsa koʻrmaganini aytdi."
+    },
+    "6": {
+      "text": "Kimdir tizzasi bogʻlangan bir kamgap duradgorni esladi. Ismini esa hech kim eslay olmadi."
+    },
+    "7": {
+      "text": "Myunxenda oyna ortida 1923-yil noyabrdan qolgan varaq osilgan. Unda yomgʻir yogʻishi, keyin qirqta ism yozilgan."
+    },
+    "8": {
+      "text": "Myunxen bilan Berlin orasidagi oʻtyoqarlar yomon xabar haqida “uchinchi sahifada bor” derdi."
+    },
+    "9": {
+      "text": "Toni Kraytmayer yana oʻttiz yil harf terdi. Ob-havoni boshqa hech qachon tepaga qoʻymadi."
+    },
+    "10": {
+      "text": "1945-yilda Altxaymer-Ekkdagi bir kampir oʻn ikki yil linoleum ostida saqlagan gazetasini qaytarib berdi. Sanasi 1933-yil 9-mart edi."
+    },
+    "11": {
+      "text": "Urushdan keyin Myunxenda bir sudya oʻn bitta qutini qabul qilib oldi. Yorligʻida “kartoshka” deb yozilgan edi. U ularni uch hafta oʻqidi."
+    },
+    "12": {
+      "text": "1945-yil 6-oktabrda Myunxenda yangi gazeta chiqdi, asoschilaridan biri Edmund Goldshagg edi. Birinchi bosma qoliplar uchun “Mein Kampf” harflarini eritishdi."
     }
   }
 }

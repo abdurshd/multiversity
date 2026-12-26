@@ -11,14 +11,19 @@ import { wear } from '../look/surfaces';
 import { useExperience } from '../store';
 import type { RideBeat, RideId } from '../types';
 import { Airlift } from './Airlift';
+import { Argonne, Champagne } from './Coach';
 import { takeReins } from './controls';
 import { arrivesWell } from './courses';
+import { Delaware } from './Delaware';
+import { Flour } from './Flour';
 import { drive, type Blow } from './drive';
 import { RunContext, startRun, useRideView, type Run } from './run';
 import { Marne } from './Marne';
 import { Mars } from './Mars';
+import { Lagos } from './Lagos';
 import { Omaha } from './Omaha';
 import { Steppe } from './Steppe';
+import { Troika } from './Troika';
 import { smooth } from './track';
 
 interface Light {
@@ -56,9 +61,37 @@ const LIGHTS: Record<RideId, Light> = {
         sky: { top: '#6f7d88', horizon: '#bcc3c4', ground: '#59666a', sun: '#e9dcc4', sunAt: [64, 20, 30], cover: .97, disc: 1.2 },
         haze: '#a5afb1', thick: [.0017, .0013], sun: { colour: '#e8dfce', power: 1.5 }, fill: { sky: '#b9c6cc', ground: '#5d6a6c', power: .8 }, air: 1, wear: .85,
     },
+    // a storm at night, lit by the lamps of those who live there and by the wall
+    lagoon: {
+        sky: { top: '#101c26', horizon: '#3c505a', ground: '#1c272c', sun: '#c4d4e4', sunAt: [-52, 46, -30], cover: .93, disc: 1.1, night: true },
+        haze: '#2a3a42', thick: [.0044, .0026], sun: { colour: '#bccfe2', power: 3.2 }, fill: { sky: '#7f98ac', ground: '#3c4648', power: 1.5 }, air: 1.5, wear: .6,
+    },
+    // the last hour of the longest day, with the sun low on the left behind the coach
+    champagne: {
+        sky: { top: '#4a6192', horizon: '#eeb98e', ground: '#b89f78', sun: '#ffc382', sunAt: [82, 15, 26], cover: .4, disc: 1.5 },
+        haze: '#d9ad92', thick: [.0013, .0017], sun: { colour: '#ffbd7a', power: 3.9 }, fill: { sky: '#a7a6cf', ground: '#a08a64', power: .55 }, air: .74, wear: .6,
+    },
+    argonne: {
+        sky: { top: '#0f1a30', horizon: '#3c4d6a', ground: '#171e2a', sun: '#c9d8f2', sunAt: [-48, 46, -30], cover: .3, disc: 1.4, night: true },
+        haze: '#28374f', thick: [.0032, .0026], sun: { colour: '#bccff2', power: 4 }, fill: { sky: '#7890bd', ground: '#43464a', power: 1.5 }, air: 1.6, wear: .8,
+    },
+    // a clear night of hard frost, with the moon behind the left shoulder
+    troika: {
+        sky: { top: '#0d1a36', horizon: '#5a6f96', ground: '#6d7f9c', sun: '#dbe6fb', sunAt: [46, 40, -26], cover: .26, disc: 1.5, night: true },
+        haze: '#4a5e84', thick: [.0024, .0021], sun: { colour: '#c9d9f8', power: 3.5 }, fill: { sky: '#7d95c6', ground: '#6b7a96', power: 1.05 }, air: 1.25, wear: .7,
+    },
+    delaware: {
+        sky: { top: '#18222f', horizon: '#49586a', ground: '#1f2932', sun: '#c4d1e4', sunAt: [-40, 52, -34], cover: .88, disc: 1.2, night: true },
+        haze: '#3a4857', thick: [.0052, .0046], sun: { colour: '#b9c9e2', power: 2.6 }, fill: { sky: '#8497b0', ground: '#59636c', power: 1.7 }, air: 1.7, wear: .8,
+    },
+    // five in the morning, a moon behind thin cloud, the snow giving back what light there is
+    flour: {
+        sky: { top: '#0f1b31', horizon: '#40536f', ground: '#1f2b3c', sun: '#cfdcf4', sunAt: [-46, 48, -34], cover: .42, disc: 1.4, night: true },
+        haze: '#2f415c', thick: [.0036, .0032], sun: { colour: '#bdd0f2', power: 3.3 }, fill: { sky: '#7d95c2', ground: '#66758e', power: 1.25 }, air: 1.5, wear: .75,
+    },
 };
 
-const WORLDS: Record<RideId, ComponentType> = { steppe: Steppe, marne: Marne, mars: Mars, airlift: Airlift, omaha: Omaha };
+const WORLDS: Record<RideId, ComponentType> = { steppe: Steppe, marne: Marne, mars: Mars, airlift: Airlift, omaha: Omaha, lagoon: Lagos, champagne: Champagne, argonne: Argonne, troika: Troika, delaware: Delaware, flour: Flour };
 
 const STEP = 1 / 60, SHAKE: Record<Blow, number> = { cart: .6, stone: .6, ice: .5, reeds: .06, drift: .12, shy: .34, gust: .55, wave: .42, mine: 1, tyres: .5 };
 
@@ -69,6 +102,12 @@ const LENS: Record<RideId, { lean: number; tremble: number; end: [round: number,
     mars: { lean: -.25, tremble: .12, end: [.82, .22, -.24, 0, .3] },
     airlift: { lean: .42, tremble: .05, end: [2.45, -.08, -.6, 3.4, .94] },
     omaha: { lean: .5, tremble: .05, end: [0, -.9, -.47, -.1, .3] },
+    lagoon: { lean: .5, tremble: .06, end: [0, -.5, -.3, .5, .3] },
+    champagne: { lean: .2, tremble: .1, end: [.7, .12, -.2, .2, .3] },
+    argonne: { lean: .2, tremble: .1, end: [.34, .05, -.24, .6, .6] },
+    troika: { lean: .25, tremble: .09, end: [.62, .1, -.3, .3, .35] },
+    delaware: { lean: .4, tremble: .04, end: [.5, .1, -.2, .2, .3] },
+    flour: { lean: -.25, tremble: .12, end: [.62, .3, -.2, .4, .35] },
 };
 
 /** Moves the ride on and shows it: runs before everything that is drawn. */
@@ -110,14 +149,16 @@ function Ride({ run, ready }: { run: Run; ready: boolean }) {
             sound.wind(go.over ? .25 : .2 + pace * .5);
             const beat = Math.floor(go.gone / (go.speed > 5 ? 1.05 : .62));
             if (beat !== l.hoof && go.speed > .5 && !go.air) { l.hoof = beat; if (beat % 4 !== 3 || go.speed < 5) sound.hoof(track.bed(go.x, go.z) > .5 ? 'ice' : 'snow', pace); }
-        } else if (mount.craft) {
+        } else if (run.id === 'delaware') sound.wind(.5 + Math.sin(run.clock * .4) * .12);
+        else if (run.id === 'champagne' || run.id === 'argonne' || run.id === 'troika') sound.wind(.1 + pace * .22);
+        else if (mount.craft) {
             const flies = mount.craft === 'plane', revs = go.speed / mount.cruise;
             // engines are throttled back on the way down, opened wide to go round again, and cut at the stand
             if (flies) sound.motor(go.rest > 5 ? null : 'props', go.over ? .1 : go.air ? MathUtils.clamp(.45 + go.rise * .045 + (revs - 1) * 1.4, .14, 1) : .3);
             else sound.motor(go.rest > 6 ? null : 'diesel', go.over ? .12 : MathUtils.clamp(revs * .62 - go.pitch * .9 + Math.abs(go.steer) * .08, .1, 1));
             sound.wind(flies ? go.air ? .45 + pace * .3 : pace * .5 : .42 + Math.max(0, go.rise) * .22);
         } else {
-            sound.motor(run.id === 'marne' ? 'cab' : 'rover', go.over ? .06 : Math.min(1, pace * .9 + Math.abs(go.steer) * .06 + Math.max(-.12, Math.min(.2, go.pitch * 1.6))));
+            sound.motor(run.id === 'marne' || run.id === 'flour' ? 'cab' : 'rover', go.over ? .06 : Math.min(1, pace * .9 + Math.abs(go.steer) * .06 + Math.max(-.12, Math.min(.2, go.pitch * 1.6))));
             sound.wind(run.id === 'mars' ? .3 + go.done * .5 : pace * .25);
         }
         if (go.over && !l.told && go.rest > 1.5) { l.told = true; arrive(arrivesWell(course, go) ? 'early' : 'late'); }
@@ -129,7 +170,7 @@ function Ride({ run, ready }: { run: Run; ready: boolean }) {
         const opening = run.still || !ready || l.swing === 0 ? 0 : 1 - smooth(run.clock, .4, 3.4);
         if (ready && opening === 0) l.swing = 0;
         l.side += ((go.over ? smooth(go.rest, .3, 5) : 0) - l.side) * follow(1.6);
-        const angle = l.turn + Math.PI + opening * 2.2 + l.side * round, far = back * (1 - opening * .12 + l.side * away + (run.still ? 0 : pace * .1)), high = up * (1 - opening * .42 + l.side * lift);
+        const angle = l.turn + Math.PI + (course.aside ?? 0) * (1 - l.side) + opening * 2.2 + l.side * round, far = back * (1 - opening * .12 + l.side * away + (run.still ? 0 : pace * .1)), high = up * (1 - opening * .42 + l.side * lift);
         const z = go.z + Math.cos(angle) * far, room = course.room ?? Infinity, x = MathUtils.clamp(go.x + Math.sin(angle) * far, track.x(z) - room, track.x(z) + room);
         l.up += (go.y - l.up) * follow(go.air ? 3 : 7);
         eye.set(x, Math.max(l.up + high, track.ground(x, z) + .75), z);
@@ -160,7 +201,7 @@ function Ride({ run, ready }: { run: Run; ready: boolean }) {
 }
 
 export default function RideScene({ beat, ready, fine }: { beat: RideBeat; ready: boolean; fine: boolean }) {
-    const run = useMemo(() => startRun(beat.course), [beat.course]), light = LIGHTS[beat.course], World = WORLDS[beat.course];
+    const run = useMemo(() => startRun(beat.course, useExperience.getState().flags.includes('light-carriages')), [beat.course]), light = LIGHTS[beat.course], World = WORLDS[beat.course];
     useLayoutEffect(() => { wear.value = light.wear; useRideView.setState({ done: 0, steered: false }); }, [light, run]);
     return <RunContext.Provider value={run}>
         <Ride run={run} ready={ready} />

@@ -243,9 +243,82 @@ def knot(body, material, z, y, size=.02, fall=.07):
     return p
 
 
+def headscarf(body, skin, face, hem=.066, gap=.006, seg=64, rings=20):
+    """A square of cloth folded over the head and tied under the chin. It lies tight over whatever stands out most, as a cloth under tension does.
+    skin: the places of the head's surface, face: how far forward the eyes lie, hem: height of its front edge above the eyes.
+    Also gives what presses the places of a head inside it."""
+    rng = np.random.default_rng(3)
+    d = np.concatenate([rng.normal(size=(1400, 3)), rng.normal(size=(700, 3)) * .4 + (0, 1, 0)])
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    reach = np.concatenate([(d[i:i + 100] @ skin.T).max(1) for i in range(0, len(d), 100)]) + gap
+    mid = body.eye - .012
+    def out(y, a):  # from the axis through the head to the cloth
+        u = np.stack([np.cos(a), np.zeros_like(a), np.sin(a)], 1)
+        toward = u @ d.T
+        room = reach[None] - np.stack([np.zeros_like(y), y, np.full_like(y, mid)], 1) @ d.T
+        return np.where(toward > .03, room / np.maximum(toward, .03), 9).min(1).clip(0)
+    back = min((reach[i] - mid * d[i, 2]) / d[i, 1] for i in np.nonzero(d[:, 1] > .6)[0]) - .001
+    def lies(y, a):  # round at the back, where the axis comes out
+        return np.minimum(out(y, a), 1.04 * out(np.full_like(a, face + .086), a) * np.sqrt(np.clip(1 - ((y - face - .086).clip(0) / (back - face - .086)) ** 2, 0, 1)))
+    a = np.linspace(0, 2 * math.pi, seg, endpoint=False)
+    # its edge: over the brow where the forehead bends back, before the ears, close under the chin
+    ys = np.linspace(face - .03, face + .05, 60)
+    high = mid + out(ys, np.full(60, math.pi / 2))
+    brow = np.clip(ys[np.argmax(high > body.eye + hem)], face - .006, face + .014)
+    side, chin = face + .043, face + .017
+    ease = lambda t: t * t * (3 - 2 * t)
+    rim = lambda s: np.where(s > 0, side + (brow - side) * ease(np.abs(s)), side + (chin - side) * ease(np.abs(s)))
+    s = np.sin(a)
+    edge = rim(s)
+    rows, w = [], []
+    for k in range(-1, rings + 1):
+        t = max(0, k) / rings
+        y = edge + (back - edge) * math.sin(t * math.pi / 2)
+        r = lies(y, a)
+        # creases run from the knot over the cheeks to the back of the head, and deepen behind, where the cloth is gathered
+        under = np.clip(.35 - s, 0, 1) / 1.35
+        ply = .0030 * np.sin(a * 13 + 3.2 * t + .8 * np.sin(a * 2)) * (.25 + .75 * under) + .0022 * np.sin(a * 7 - 5 * t + 1)
+        r = r + (ply + .004 * under * math.sin(t * math.pi)) * min(1, r.mean() / .04)
+        if k < 0:  # the hem is turned in
+            r, y = r - .005, y + .004
+        elif k == 0:
+            r = r + .0015
+        rows.append(np.stack([np.cos(a) * r, y, mid + s * r], 1))
+        w += [{'Bip01 Head': 1.0}] * seg
+    P = [grid(Piece('hat'), rows, w, uvscale=(3, 1.6))]
+    # the corner of the square hangs over the nape
+    t, u = np.linspace(0, 1, 16), np.linspace(-1, 1, 15)
+    straight = d[:, 1] > .05
+    def behind(x, z):  # how far back the cloth on the head reaches there
+        flat = ((reach[None, straight] - np.stack([x, z], 1) @ d[straight][:, (0, 2)].T) / d[None, straight, 1]).min(1)
+        wide = 1.04 * out(np.full_like(x, face + .086), np.arctan2(z - mid, x))
+        return np.minimum(flat, face + .086 + (back - face - .086) * np.sqrt(np.clip(1 - (np.hypot(x, z - mid) / wide) ** 2, 0, 1)))
+    fall, hang = [], None
+    for q in t:
+        x, z = u * np.interp(q, (0, .15, .4, .7, 1), (.028, .058, .076, .058, .003)), body.eye + .056 - q * .285 + .016 * u ** 2 * q
+        on = behind(x, np.maximum(z, body.eye - .004)) + .0025
+        hang = on if hang is None or z[7] > body.eye - .004 else hang + .0012 - .0022 * u ** 2
+        fall.append(np.stack([x, hang + .005 * np.sin(u * 8 + q) * max(0, q - .25), z], 1))
+    P.append(grid(Piece('hat'), fall, [{'Bip01 Head': 1 - .7 * q, 'Bip01 Neck': .7 * q} for q in t for _ in u], closed=False, uvscale=(3, 1.6)))
+    low = mid - out(np.array([chin + .006]), np.array([-math.pi / 2]))[0]
+    P.append(knot(body, 'hat', low - .006, chin - .002, .019, .075))
+
+    def inside(c):
+        x, y, z = c.T
+        far, turn = np.hypot(x, z - mid), np.arctan2(z - mid, x)
+        room = np.concatenate([lies(y[i:i + 400], turn[i:i + 400]) for i in range(0, len(c), 400)]) - .007
+        k = np.where((y > rim(np.sin(turn)) + .002) & (z > body.eye - .1), np.minimum(1, room.clip(.004) / np.maximum(far, 1e-4)), 1)
+        return np.stack([x * k, np.minimum(y, np.where(z > body.eye - .1, back - .008, y)), mid + (z - mid) * k], 1)
+    return P, inside
+
+
 def headwear(kind, body):
     H = body.crown - body.eye  # eye line to crown, about 0.13 m
     P = []
+
+    def shaggy(ang, x, y, z, rad, h):  # locks of fleece stand out unevenly
+        k = 1 + (.014 * np.sin(ang * 13 + z * 190) + .011 * np.sin(ang * 29 - z * 260 + 1.7) + .008 * np.sin(ang * 7 + z * 90)) * (rad > .5)
+        return x * k, y * k, z + .0022 * np.sin(ang * 17 + rad * 31)
     if kind == 'turban':
         # many turns of thin cloth, crossing over the brow, round a small cap
         h_ = np.array([.030, .040, .062, .09, .118, .14, .154, .160])
@@ -260,6 +333,10 @@ def headwear(kind, body):
     elif kind == 'skullcap':
         P.append(lathe(body, 'hat', [(1.07, .05), (1.08, .075), (1.05, .11), (.86, .142), (.5, .163), (.01, .172)]))
         P.append(lathe(body, 'hat2', [(1.085, .046), (1.1, .052), (1.1, .07), (1.085, .076)]))
+    elif kind == 'felt-cap':  # the tall soft cap of the Greeks and their neighbours, its brim turned up all round
+        nod = lambda ang, x, y, z, rad, h: (x, y + max(0, h - .12) * .22, z)
+        P.append(lathe(body, 'hat', [(1.06, .05), (1.06, .08), (1., .125), (.84, .166), (.5, .194), (.01, .203)], shape=nod))
+        P.append(lathe(body, 'hat2', [(1.075, .046), (1.13, .05), (1.18, .088), (1.14, .094), (1.09, .064)]))
     elif kind == 'timurid-helm':
         P.append(lathe(body, 'metal', [(1.17, .03), (1.18, .06), (1.15, .1), (.98, .15), (.66, .2), (.3, .25), (.1, .29), (.05, .33), (.01, .36)]))
         P.append(lathe(body, 'gold', [(1.19, .028), (1.23, .035), (1.23, .062), (1.19, .068)]))
@@ -318,6 +395,20 @@ def headwear(kind, body):
         band = Piece('gold')
         rows = [np.array([[-w, -body.skull[1] * k + body.skull_y - .006, body.eye + h], [w, -body.skull[1] * k + body.skull_y - .006, body.eye + h]]) for w, k, h in ((.013, 1.1, .08), (.013, 1.02, .16), (.012, .78, .24), (.01, .45, .3))]
         P.append(grid(band, rows, [{'Bip01 Head': 1.0}] * 8, closed=False))
+    elif kind == 'brass-cap':  # the grenadiers of Prussia and Hesse: a pointed brass plate before a cloth bag with a tuft on top
+        lean = lambda ang, x, y, z, rad, h: (x, y - body.skull[1] * .5 * np.clip((h - .08) / .25, 0, 1), z)
+        P.append(lathe(body, 'hat', [(1.06, .045), (1.05, .1), (.88, .18), (.52, .27), (.12, .322), (.01, .326)], shape=lean))
+        P.append(lathe(body, 'gold', [(1.08, .042), (1.105, .047), (1.105, .084), (1.07, .09)]))
+        P.append(lathe(body, 'plume', [(.01, .33), (.17, .338), (.22, .354), (.16, .374), (.01, .382)], seg=12, shape=lambda ang, x, y, z, rad, h: (x, y - body.skull[1] * .56, z)))
+        rows, seg = [], 17
+        for t in np.linspace(0, 1, 16):
+            half = math.radians(80 * (1 - t ** 2.3) + 2)
+            boss = .02 * math.exp(-((t - .42) / .16) ** 2)  # the arms beaten into the plate
+            for_side = lambda r, a: np.stack([np.sin(a) * body.skull[0] * r, -np.cos(a) * body.skull[1] * r + body.skull_y, np.full(seg, body.eye + .05 + .29 * t)], 1)
+            a = np.linspace(-half, half, seg)
+            r = 1.15 - .2 * t + boss * np.exp(-(a / .32) ** 2)
+            rows.append(np.r_[for_side(r, a), for_side(1.12 - .2 * t, a[::-1])])
+        P.append(grid(Piece('gold'), rows, [{'Bip01 Head': 1.0}] * (2 * seg * len(rows)), uvscale=(4, 1.6)))
     elif kind == 'tricorne':
         P.append(lathe(body, 'hat', [(1.08, .05), (1.08, .1), (.98, .14), (.6, .158), (.01, .163)]))
         def brim(ang, x, y, z, rad, h):
@@ -352,6 +443,12 @@ def headwear(kind, body):
         droop = lambda ang, x, y, z, rad, h: (x, y, z + np.clip(rad - 1.1, 0, 1) * (.05 * np.sin(ang) ** 2 - .012))
         P.append(lathe(body, 'hat', [(1.05, .058), (1.3, .056), (1.6, .058), (1.62, .064), (1.3, .063), (1.05, .066)], shape=droop))
         P.append(lathe(body, 'hat2', [(1.066, .062), (1.075, .07), (1.062, .09), (1.05, .092)]))
+    elif kind == 'cloche':  # a woman's bell of soft felt, drawn down over the brow and lower still at the nape
+        nape = lambda ang, x, y, z, rad, h: (x, y, z - .016 * (1 - np.cos(ang)) * np.clip(1.4 - h / .1, 0, 1))
+        dent = lambda ang, x, y, z, rad, h: (x * (1 + .012 * np.sin(ang * 3 + h * 40)), y * (1 + .01 * np.cos(ang * 2)), nape(ang, x, y, z, rad, h)[2])
+        P.append(lathe(body, 'hat', [(1.15, .026), (1.14, .05), (1.13, .085), (1.07, .122), (.9, .152), (.6, .172), (.28, .18), (.01, .181)], seg=36, shape=dent))
+        P.append(lathe(body, 'hat', [(1.13, .034), (1.24, .024), (1.33, .012), (1.345, .015), (1.25, .031), (1.15, .043)], seg=36, shape=nape))
+        P.append(lathe(body, 'hat2', [(1.15, .041), (1.186, .046), (1.182, .069), (1.14, .074)], seg=36, shape=nape))
     elif kind == 'slouch':  # wide brimmed field hat
         P.append(lathe(body, 'hat', [(1.06, .055), (1.05, .1), (.98, .145), (.82, .165), (.4, .158), (.01, .155)]))
         wave = lambda ang, x, y, z, rad, h: (x, y, z + np.clip(rad - 1.1, 0, 1) * (.03 * np.sin(ang) ** 2 - .02 + .012 * np.sin(ang * 3)))
@@ -390,7 +487,15 @@ def headwear(kind, body):
         hang = lambda ang, x, y, z, rad, h: (x * .1 + body.skull[0] * .93, y * .1 + body.skull[1] * .2, z)
         P.append(lathe(body, 'hat2', [(.3, .19), (.42, .16), (.6, .1), (.5, .075), (.01, .074)], seg=10, shape=hang))
     elif kind == 'papakha':
-        P.append(lathe(body, 'fur', [(1.08, .035), (1.2, .045), (1.24, .1), (1.2, .165), (1.05, .185), (.5, .178), (.01, .175)]))
+        P.append(lathe(body, 'fur', [(1.08, .034), (1.18, .038), (1.25, .058), (1.27, .09), (1.25, .12), (1.19, .146), (1.04, .165), (.74, .17), (.4, .164), (.01, .16)], seg=72, shape=shaggy))
+    elif kind == 'ushanka':  # a cloth crown, and fur turned up all round it: high before the brow, the ear flaps tied over the top
+        P.append(lathe(body, 'hat', [(1.08, .04), (1.13, .06), (1.17, .1), (1.13, .128), (.98, .145), (.7, .153), (.35, .156), (.01, .157)], seg=48))
+        def turned(ang, x, y, z, rad, h):
+            front, side = np.clip((np.cos(ang) - .45) / .3, 0, 1), np.clip((np.abs(np.sin(ang)) - .72) / .2, 0, 1)
+            x, y, z = shaggy(ang, x, y, z, rad, h)
+            return x, y, z + (h > .06) * (h - .06) * (.34 * front + .5 * side - .25)
+        P.append(lathe(body, 'fur', [(1.1, .036), (1.2, .03), (1.28, .042), (1.32, .066), (1.32, .09), (1.28, .108), (1.2, .116), (1.12, .108)], seg=72, shape=turned))
+        P.append(lathe(body, 'hat', [(.13, .154), (.16, .16), (.1, .167), (.01, .168)], seg=12))
     elif kind == 'flatcap':
         fwd = lambda ang, x, y, z, rad, h: (x, y - (h > .08) * .02, z - (h > .08) * min(rad, 1) * .02 * np.cos(ang))
         P.append(lathe(body, 'hat', [(1.08, .036), (1.12, .058), (1.26, .082), (1.3, .1), (1.2, .122), (.9, .14), (.45, .149), (.01, .15)], shape=fwd))
@@ -447,28 +552,41 @@ def headwear(kind, body):
         P.append(hood(body, 'hat2', [(-.012, .1, .1075, .098), (-.004, .1035, .111, .101), (.016, .1025, .11, .1), (.024, .098, .105, .096)], 74, .03, arc=.55))
         P.append(strap(body, 'hat2', .011))
         P.append(knot(body, 'hat2', body.head[2] - .02, body.skull_y - .083, .017, .09))
+        # the curtain that keeps the sun off the neck
+        a, rows, w = np.linspace(-1.75, 1.75, 45), [], []
+        for z, k in ((.082, .74), (.06, .9), (.03, .955), (.0, .985), (-.03, 1.01), (-.065, 1.06), (-.1, 1.13)):
+            out = k * (1 + .035 * np.sin(a * 13 + .5 * np.sin(a * 3)) * min(1, max(0, (.03 - z) / .1)))
+            rows.append(np.column_stack([np.sin(a) * .101 * out, body.skull_y + np.cos(a) * .108 * out, body.eye + z + .02 * np.abs(a / 1.75) ** 2 * (z < 0)]))
+            w += [{'Bip01 Head': .8, 'Bip01 Neck': .2} if z < -.05 else {'Bip01 Head': 1.0}] * len(a)
+        P.append(grid(Piece('hat'), rows, w, closed=False, uvscale=(3, 1.6)))
     elif kind == 'mobcap':  # white linen gathered into a band, with a ruffle round the face
         P.append(hood(body, 'hat', [(-.062, .101, .109, .13), (-.040, .091, .099, .126), (-.03, .09, .098, .124), (-.012, .099, .105, .132), (.012, .104, .106, .14), (.036, .1, .097, .138), (.058, .084, .08, .118), (.075, .054, .052, .08), (.084, .02, .02, .03), (.086, .001, .001, .001)], 31, .045, wave=.05, seg=126, gather=.016))
-        P.append(hood(body, 'hat2', [(-.046, .0925, .1005, .127), (-.040, .0945, .1025, .129), (-.026, .0945, .1025, .129), (-.021, .0925, .1005, .127)], 31, .045))
+        P.append(hood(body, 'hat2', [(-.048, .091, .099, .126), (-.044, .0975, .1055, .132), (-.026, .0985, .1065, .133), (-.019, .093, .101, .128)], 31, .045))
     elif kind == 'headwrap':  # a bright cloth wound round the hair and knotted over the brow
         P.append(hood(body, 'hat', [(-.045, .086, .092, .128), (-.036, .092, .098, .134), (-.006, .101, .108, .14), (.03, .108, .114, .138), (.07, .1, .104, .118), (.1, .07, .07, .08), (.114, .001, .001, .001)], 31, .045, seg=48))
         P.append(hood(body, 'hat2', [(-.044, .088, .094, .13), (-.034, .097, .103, .138), (-.016, .1, .106, .14), (-.006, .097, .103, .137)], 26, .045))
         P.append(box(Piece('hat2'), (0, body.skull_y - body.skull[1] - .012, body.eye + .083), (.026, .014, .015), {'Bip01 Head': 1.0}))
-    elif kind in ('platok', 'shawl'):  # a square of wool folded over the head and tied under the chin
-        P.append(hood(body, 'hat', [(-.074, .072, .080, .104), (-.080, .081, .090, .112), (-.055, .092, .112, .118), (-.015, .098, .152, .124), (.03, .1, .164, .132), (.075, .092, .15, .145), (.108, .072, .115, .155), (.124, .04, .06, .15), (.128, .001, .001, .06)], 90, -.018, seg=44))
-        P.append(knot(body, 'hat', body.eye - .137, body.skull_y - .078, .019, .075))
     elif kind == 'veil':
         pass
     elif kind == 'hardhood':
         P.append(lathe(body, 'hat', [(1.4, .045), (1.24, .05), (1.22, .1), (.95, .165), (.45, .195), (.01, .2)], tilt=-.06, dy=.004))
     elif kind == 'padded-cap':  # quilted winter cap: the fur flap turned up in front, the ear flaps hanging
-        P.append(lathe(body, 'hat', [(1.08, .04), (1.14, .07), (1.17, .11), (1.08, .155), (.7, .182), (.01, .188)]))
-        front = lambda ang, x, y, z, rad, h: (x, y * (1 + .05 * np.cos(ang)), z + .012 * np.cos(ang * 2))
-        P.append(lathe(body, 'fur', [(1.12, .044), (1.24, .05), (1.27, .085), (1.22, .118), (1.12, .122)], shape=front))
+        quilt = lambda ang, x, y, z, rad, h: (x * (1 + .012 * np.abs(np.cos(ang * 4)) * (rad > .5)), y * (1 + .012 * np.abs(np.cos(ang * 4)) * (rad > .5)), z)
+        P.append(lathe(body, 'hat', [(1.08, .04), (1.15, .058), (1.19, .08), (1.2, .1), (1.16, .121), (1.06, .139), (.9, .152), (.68, .161), (.4, .166), (.14, .168), (.01, .17)], seg=64, shape=quilt))
+
+        def flap(ang, x, y, z, rad, h):  # stands before the brow and dies away over the ears
+            on = np.clip((np.cos(ang) + .28) / .5, 0, 1)
+            on = on * on * (3 - 2 * on)
+            thick = .92 / rad + (1 - .92 / rad) * on
+            return x * thick, y * thick, .062 + (z - .062) * (.25 + .75 * on) + .006 * np.cos(ang * 2)
+        P.append(lathe(body, 'fur', [(1.13, .046), (1.22, .043), (1.28, .053), (1.31, .072), (1.31, .092), (1.28, .108), (1.21, .114), (1.14, .108)], seg=64, shape=flap))
+
         def ears(ang, x, y, z, rad, h):  # down over the ears and the neck, open at the face
             shut = np.clip((.38 - np.cos(ang)) / .3, 0, 1)
-            return x, y, np.where(h < .05, .05 + (h - .05) * shut, z)
-        P.append(lathe(body, 'hat', [(1.13, .06), (1.2, .0), (1.22, -.05), (1.2, -.085), (1.12, -.085), (1.1, .0), (1.08, .05)], shape=ears))
+            shut = shut * shut * (3 - 2 * shut)
+            in_ = 1 - .05 * shut * np.clip((.02 - z) / .1, 0, 1)
+            return x * in_, y * in_, np.where(h < .06, .06 + (h - .06) * shut, z)
+        P.append(lathe(body, 'hat', [(1.12, .078), (1.24, .05), (1.28, .0), (1.27, -.045), (1.24, -.078), (1.2, -.09), (1.15, -.08), (1.16, -.03), (1.1, .05)], seg=64, shape=ears))
     elif kind == 'space-helmet':  # a round shell with a gilded visor, on a neck ring
         P.append(lathe(body, 'hat', [(1.5, -.15), (1.78, -.1), (1.98, -.02), (2.0, .05), (1.82, .13), (1.35, .195), (.7, .226), (.01, .233)], dy=.006))
         glass = lambda ang, x, y, z, rad, h: (np.sin(((ang + math.pi) % (2 * math.pi) - math.pi) * .44) * body.skull[0] * rad, -np.cos(((ang + math.pi) % (2 * math.pi) - math.pi) * .44) * body.skull[1] * rad, z)

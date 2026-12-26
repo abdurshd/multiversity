@@ -32,7 +32,7 @@ const GUARDS: Member[] = [
     ...Array.from({ length: 7 }, (_, i): Member => ({ kind: 'east-officer', position: [5, .05, -10 + i * 3.6], facing: -Math.PI / 2, tint: NORTH, clip: 'idle', phase: i * .31 + 2 })),
     ...HUTS.flatMap(([x, , z]): Member[] => [-1, 1].map(s => ({ kind: x < 0 ? 'm1' : 'east-officer', position: [x + s * 3.4, .05, z + 19.4], facing: 0, tint: x < 0 ? UN : NORTH, clip: 'idle', phase: x + s * 2 + 60 }))),
 ];
-const PRESS_KINDS = ['suit-hat', 'suit-man', 'coat-man', 'suit-broad', 'suit-hat', 'cap-man', 'suit-woman', 'officer'], SUITS = ['#8c8272', '#5c646c', '#b8ab90', '#6e6350', '#9aa0a0', '#c9bda2'];
+const PRESS_KINDS = ['suit-hat', 'suit-man', 'coat-man', 'suit-broad', 'suit-hat', 'cap-man', 'tailored-woman', 'officer'], SUITS = ['#8c8272', '#5c646c', '#b8ab90', '#6e6350', '#9aa0a0', '#c9bda2'];
 const PRESS: Member[] = Array.from({ length: 34 }, (_, i): Member => {
     const s = i % 2 ? 1 : -1, row = Math.floor(i / 2) % 3, z = -7 + Math.floor(i / 6) * 4.4 + (i * 7 % 5) * .5;
     return { kind: PRESS_KINDS[i * 5 % 8], position: [s * (9.6 + row * 2.3 + (i * 3 % 4) * .3), .05, z], facing: s * -Math.PI / 2 + Math.PI * .22 * s + (i * 7 % 5 - 2) * .12, size: .95 + (i * 3 % 5) * .025, clip: (['look', 'wait', 'talk', 'listen', 'idle', 'look'] as const)[i * 5 % 6], phase: i * 1.3, tint: SUITS[i * 5 % 6] };

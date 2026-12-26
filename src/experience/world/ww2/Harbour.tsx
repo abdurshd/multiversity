@@ -21,7 +21,7 @@ import { TextPlate, useStage } from '../modern/kit';
 import { Puddles } from '../Puddles';
 import { buildDestroyer, buildFreighter } from '../ships';
 import { buildLorry, buildStores } from './army';
-import { Rain } from './atmosphere';
+import { Told } from '../../look/Told';
 import { buildBattleship, buildBench, buildCrane, buildEdgeWall, buildFireDrum, buildGangway, buildHills, buildKitbag, buildListTable, buildShed, buildSmack, buildSuitcase, buildTeaStall, buildToy } from './harbourKit';
 import { Many, type Placed } from './Many';
 
@@ -40,16 +40,16 @@ const COATS = ['#5a5148', '#46505c', '#6b5a48', '#4d4a46', '#5c5f52', '#6a4f48']
 const WAITING: Member[] = [
     p('girl', -10.6, 3.7, 1.5, 'sit', '#8a5a52', 1), p('boy', -10.6, 4.5, 1.6, 'sit', '#5b6674', 3), p('girl', -10.6, 7.6, 1.5, 'sit', '#5c6f78', 5), p('girl', -10.6, 8.4, 1.4, 'sit', '#93796a', 2),
     ...([[-7.6, 5.4], [-6.7, 4.8], [-7.2, 6.4], [-5.2, 9.6], [-4.3, 9], [-4.6, 10.4], [-7.9, 12.6], [-6.8, 13.2], [-2.2, -.6], [-3.1, -1.2], [-2.9, .3], [-5.6, .5], [-6.4, -.6], [4.4, 14.4], [5.2, 13.6], [11.4, 4.4], [12.2, 5.2], [10.9, 5.7]] as const).map(([x, z], i) =>
-        p(['headscarf-woman', 'elder-coat', 'girl', 'coat-woman', 'boy', 'suit-hat', 'cloche-woman', 'coat-man', 'girl'][i % 9], x, z, [.7, -1, 2.6, 1, -1.2, 2.9][i % 6], (['wait', 'listen', 'look', 'talk', 'breathe', 'wait'] as const)[i % 6], COATS[(i * 5) % 6], i * 1.7)),
+        p(['scarf-woman', 'elder-coat', 'girl', 'skirt-woman', 'boy', 'suit-hat', 'utility-woman', 'coat-man', 'girl'][i % 9], x, z, [.7, -1, 2.6, 1, -1.2, 2.9][i % 6], (['wait', 'listen', 'look', 'talk', 'breathe', 'wait'] as const)[i % 6], COATS[(i * 5) % 6], i * 1.7)),
 ];
-const QUEUE = (from: number): Member[] => Array.from({ length: 17 }, (_, i) => p(['girl', 'headscarf-woman', 'boy', 'elder-coat', 'girl', 'coat-woman', 'boy'][i % 7], from + Math.sin(i * 2.1) * .28, -2.4 + i * .92, Math.PI, i % 3 ? 'trudge' : 'wait', COATS[(i * 5) % 6], i * 1.3));
-const ABOARD: Member[] = [-5, -2.4, -1.2, 3.6, 5, 6.2, 8, 9.4].map((x, i) => p(['girl', 'boy', 'coat-woman', 'elder-coat', 'girl', 'headscarf-woman', 'boy', 'coat-man'][i], x, -8.5, 0, i % 3 ? 'look' : 'wait', COATS[i % 6], i, 1.72));
+const QUEUE = (from: number): Member[] => Array.from({ length: 17 }, (_, i) => p(['girl', 'scarf-woman', 'boy', 'elder-coat', 'girl', 'skirt-woman', 'boy'][i % 7], from + Math.sin(i * 2.1) * .28, -2.4 + i * .92, Math.PI, i % 3 ? 'trudge' : 'wait', COATS[(i * 5) % 6], i * 1.3));
+const ABOARD: Member[] = [-5, -2.4, -1.2, 3.6, 5, 6.2, 8, 9.4].map((x, i) => p(['girl', 'boy', 'skirt-woman', 'elder-coat', 'girl', 'scarf-woman', 'boy', 'coat-man'][i], x, -8.5, 0, i % 3 ? 'look' : 'wait', COATS[i % 6], i, 1.72));
 const TARS = (n: number, z: number, clip: ClipName): Member[] => Array.from({ length: n }, (_, i) => p('sailor', (i - (n - 1) / 2) * 1.05, z, Math.PI, clip, NAVY, i * .7));
 
 const SCENES: Record<string, { hour: Hour; people: Member[] }> = {
     quay: { hour: 'grey', people: [...WAITING, p('police', 2.4, -2.8, .3, 'wait', '#3c4452', 1), p('police', -12.2, 1, 1.4, 'look', '#3c4452', 4), p('tailored-woman', 9.9, 9.2, -1.6, 'present', '#4e6350', 2), p('sailor', 7.8, -3.6, .2, 'look', NAVY, 3)] },
     // the list is handed in
-    names: { hour: 'evening', people: [p('police', .6, 4.4, -1.2, 'present', '#3c4452', 1), p('police', 6.4, 8.6, -2.4, 'wait', '#3c4452', 5), ...Array.from({ length: 9 }, (_, i) => p(['elder-coat', 'suit-hat', 'girl', 'coat-woman', 'boy', 'coat-man', 'suit-man', 'headscarf-woman', 'elder-coat'][i], -3.4 + i * 1.05, 6.2 + Math.sin(i * 2) * .25, 1.3, i % 4 === 1 ? 'look' : 'trudge', COATS[i % 6], i * 1.1))] },
+    names: { hour: 'evening', people: [p('police', .6, 4.4, -1.2, 'present', '#3c4452', 1), p('police', 6.4, 8.6, -2.4, 'wait', '#3c4452', 5), ...Array.from({ length: 9 }, (_, i) => p(['elder-coat', 'suit-hat', 'girl', 'skirt-woman', 'boy', 'coat-man', 'suit-man', 'scarf-woman', 'elder-coat'][i], -3.4 + i * 1.05, 6.2 + Math.sin(i * 2) * .25, 1.3, i % 4 === 1 ? 'look' : 'trudge', COATS[i % 6], i * 1.1))] },
     empty: { hour: 'night', people: [] },
     question: { hour: 'grey', people: [p('police', 11.6, -2, -1, 'wait', '#3c4452', 2)] },
     // the list is lost
@@ -60,7 +60,7 @@ const SCENES: Record<string, { hour: Hour; people: Member[] }> = {
     anchorage: { hour: 'clear', people: [p('officer', -2.6, -3.2, 2.8, 'look', '#2b3444', 1), p('officer', -1.4, -3.5, -2.7, 'talk', '#2b3444', 3), p('sailor', 4.4, -3.8, 2.9, 'look', NAVY, 2), p('sailor', 5.3, -3.4, -2.8, 'talk2', NAVY, 5), p('sailor', -7.2, 1.6, 1.2, 'wait', NAVY, 4), p('sailor', 8.9, 3.4, -1.6, 'carry', NAVY, 1)] },
     signal: { hour: 'evening', people: [...TARS(14, -4.4, 'cheer'), p('officer', -8.6, -3.6, 2.6, 'aim', '#2b3444', 1)] },
     convoy: { hour: 'grey', people: [] },
-    landfall: { hour: 'clear', people: [...Array.from({ length: 34 }, (_, i) => p(['coat-man', 'cloche-woman', 'boy', 'cap-man', 'tailored-woman', 'girl', 'suit-hat', 'headscarf-woman'][(i * 3) % 8], -9.5 + (i % 12) * 1.6 + Math.sin(i * 5) * .3, 1.4 + Math.floor(i / 12) * 1.3 + Math.cos(i * 3) * .3, Math.PI + Math.sin(i) * .2, (['cheer', 'clap', 'look', 'cheer', 'talk'] as const)[i % 5], COATS[(i * 5) % 6], i * .8)), ...[-4, -2.6, -1.2, 2.8, 4.2].map((x, i) => p('sailor', x, -3.4 + (i % 2) * .5, .1, i % 2 ? 'walk' : 'cheer', NAVY, i))] },
+    landfall: { hour: 'clear', people: [...Array.from({ length: 34 }, (_, i) => p(['coat-man', 'utility-woman', 'boy', 'cap-man', 'tailored-woman', 'girl', 'suit-hat', 'scarf-woman'][(i * 3) % 8], -9.5 + (i % 12) * 1.6 + Math.sin(i * 5) * .3, 1.4 + Math.floor(i / 12) * 1.3 + Math.cos(i * 3) * .3, Math.PI + Math.sin(i) * .2, (['cheer', 'clap', 'look', 'cheer', 'talk'] as const)[i % 5], COATS[(i * 5) % 6], i * .8)), ...[-4, -2.6, -1.2, 2.8, 4.2].map((x, i) => p('sailor', x, -3.4 + (i % 2) * .5, .1, i % 2 ? 'walk' : 'cheer', NAVY, i))] },
     ashore: { hour: 'grey', people: [...Array.from({ length: 16 }, (_, i) => p('sailor', (i % 2 - .5) * 1.5, -2.6 + Math.floor(i / 2) * 1.5, .05, 'trudge', NAVY, i * .43)), p('officer', -3.4, 2, 1.5, 'breathe', '#2b3444', 2)] },
     inspectors: { hour: 'grey', people: [p('suit-hat', 1.2, -2.2, 2.6, 'present', '#5e6168', 1), p('suit-hat', 2.4, -2.8, 2.9, 'look', '#6b6a62', 3), p('coat-man', -.4, -4, 2.5, 'think', '#54575c', 5), p('officer', -4.4, -1.4, 1.5, 'breathe', '#2b3444', 2), p('officer', -5.4, -.6, 1.4, 'breathe', '#2b3444', 4), p('sailor', -6.3, .6, 1.4, 'wait', NAVY, 1)] },
     boat: { hour: 'night', people: [p('sailor', 1.4, -8.35, .4, 'urge', NAVY, 1, WATER + 1.1), p('cap-man', 2.8, -8.5, -.3, 'wait', '#4a4a44', 3, WATER + 1.1), p('sailor', 4.8, -8.4, .2, 'crouch', NAVY, 4, WATER + 1.2), p('sailor', 2.2, -4.7, Math.PI, 'crouch', NAVY, 2), p('officer', 3.6, -4.4, Math.PI - .3, 'look', '#2b3444', 5)] },
@@ -104,7 +104,7 @@ export function Harbour1940({ north = false, visiting = false }: { north?: boole
         <group position={[0, QUAY, 0]}>
             <Surface at={[0, 0, 26 * M]} size={[160 * M, 64 * M]} kind={north ? 'gravel' : 'setts'} tile={9} />
             {!north && <Houses list={TOWN} metre={M} lit={dark ? .3 : .06} day={dark ? 0 : 1} />}
-            {!visiting && wet && !away && <Rain center={[0, -4, 10]} span={110} />}
+            {!visiting && wet && !away && <Told fall="rain" much={.75} wet={1} pools={.46} way={200} wind={1} />}
             <group scale={M}>
                 <mesh position={[0, -2.1, 26]}><boxGeometry args={[159.6, 4, 63.6]} /><meshStandardMaterial color="#5b5f5c" /></mesh>
                 <group position={[0, 0, EDGE + .9]}><Model build={buildEdgeWall} roughness={.8} metalness={0} grain="none" /></group>
@@ -127,7 +127,7 @@ export function Harbour1940({ north = false, visiting = false }: { north?: boole
                     {(moment === 'boat' || moment === 'anchorage') && <Afloat at={[3.4, WATER, EDGE - 2.8]} turn={Math.PI / 2}><Model build={buildSmack} roughness={.7} metalness={0} grain="none" /></Afloat>}
                     {moment === 'ashore' && <Many build={buildKitbag} items={BAGS} />}</>}
                 {!visiting && people.length > 0 && <Crowd key={`people-${moment}`} members={people} />}
-                {!visiting && (moment === 'quay' || moment === 'names') && <Notable model="rathbone" at={moment === 'quay' ? [-1.2, 0, 4.6] : [-4.8, 0, 3.2]} facing={moment === 'quay' ? .3 : .9} clip={moment === 'quay' ? 'wait' : 'look'} />}
+                {!visiting && id !== 'explore-harwich' && (moment === 'quay' || moment === 'names') && <Notable model="rathbone" at={moment === 'quay' ? [-1.2, 0, 4.6] : [-4.8, 0, 3.2]} facing={moment === 'quay' ? .3 : .9} clip={moment === 'quay' ? 'wait' : 'look'} />}
                 {!visiting && moment === 'question' && <Notable model="rathbone" at={[-8.2, 0, 6.6]} facing={-2.4} clip="think" />}
                 {!visiting && moment === 'names' && <Notable model="witness-london-1940" at={[5.1, 0, .5]} facing={-.3} clip="look" />}
                 {!visiting && moment === 'boarding' && <Notable model="witness-london-1940" at={[-1, 0, 1.4]} facing={2.2} clip="look" />}
