@@ -327,21 +327,24 @@ const LIFT = /* glsl */`{
     float metre = length( ( modelMatrix * bindMatrixInverse * boneMatX * bindMatrix * vec4( 0., clothEye.w, 0., 0. ) ).xyz );
     gl_Position = projectionMatrix * vec4( mvPosition.xyz * ( 1. - min( .3, clothLift * metre / max( .001, - mvPosition.z ) ) ), 1. );
 }`;
-/** Moves a cloth along the line of sight: its place in the picture stays the same, only what covers what changes. */
-export function liftCloth(shader: WebGLProgramParametersWithUniforms, millimetres: number, frame: Frame) {
+/** What a corner of sewn-up clothes knows of the garment it belongs to: the lift in metres, whether it swings with the legs, its roughness, and how smooth (cloth) or how metallic (the rest) it is. */
+const GARB = 'attribute vec4 garb; varying vec2 vGarb;\n#define clothLift garb.x\n';
+/** Moves a cloth along the line of sight: its place in the picture stays the same, only what covers what changes. Without a number each corner brings its own. */
+export function liftCloth(shader: WebGLProgramParametersWithUniforms, millimetres: number | null, frame: Frame) {
+    const sewn = millimetres === null;
     clothFrame(shader, frame);
-    shader.uniforms.clothLift = { value: millimetres * .001 };
+    if (!sewn) shader.uniforms.clothLift = { value: millimetres * .001 };
     shader.uniforms.clothSwing = frame.swing ?? { value: new Vector2() };
-    shader.vertexShader = shader.vertexShader.replace('void main() {', 'uniform float clothLift; uniform vec4 clothEye; uniform vec2 clothSwing;\nvoid main() {')
+    shader.vertexShader = shader.vertexShader.replace('void main() {', `${sewn ? GARB : 'uniform float clothLift;'} uniform vec4 clothEye; uniform vec2 clothSwing;\nvoid main() {`)
         .replace('#include <begin_vertex>', `#include <begin_vertex>
             {
                 // coat tails come after the legs that push them
                 vec3 at = ${CLOTH_PLACE};
                 float hem = smoothstep( .98, .3, at.y ) * step( abs( at.x ), .34 );
-                transformed.z += clothEye.w * hem * mix( clothSwing.y, clothSwing.x, smoothstep( -.1, .1, at.x ) );
+                transformed.z += clothEye.w * hem * mix( clothSwing.y, clothSwing.x, smoothstep( -.1, .1, at.x ) )${sewn ? ' * garb.y; vGarb = garb.zw' : ''};
             }`).replace('#include <project_vertex>', `#include <project_vertex>\n ${LIFT}`);
 }
-/** Buttons, belts and buckles only need their place among the cloths. */
+/** Fur only needs its place among the cloths. */
 export function layOn(material: MeshStandardMaterial) {
     const name = material.name.split('.')[0];
     if (!(name in LAYER)) return;
@@ -349,24 +352,41 @@ export function layOn(material: MeshStandardMaterial) {
     material.customProgramCacheKey = () => 'lifted';
 }
 
+/** Whatever is sewn on differs only in these numbers. */
+export interface Garment { lift: number; swings: boolean; rough: number; /** How smooth a cloth is, how metallic anything else. */ sheen: number }
+export function garmentOf(material: MeshStandardMaterial, cloth: boolean): Garment {
+    const name = material.name.split('.')[0], plain = SMOOTH.has(name);
+    return cloth ? { lift: (material.userData.over as number | undefined) ?? LAYER[name] ?? 10, swings: true, rough: plain ? .74 : .92, sheen: Number(plain) }
+        : { lift: LAYER[name] ?? 0, swings: name in LAYER, rough: material.roughness, sheen: material.metalness };
+}
+
 /** Garments of a named figure. */
 export function clothShine(material: MeshStandardMaterial) {
-    const name = material.name.split('.')[0], plain = SMOOTH.has(name);
     material.onBeforeCompile = shader => {
-        liftCloth(shader, (material.userData.over as number | undefined) ?? LAYER[name] ?? 10, material.userData as Frame);
+        liftCloth(shader, null, material.userData as Frame);
         shader.uniforms.clothCells = { value: weft() };
         shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec4 vCloth;').replace('#include <begin_vertex>', `#include <begin_vertex>\n vCloth = vec4( ${CLOTH_PLACE}, 1. );`);
-        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\n#define CLOTH_DEPTH ${plain ? '.014' : '.021'}\n#define CLOTH_RIB ${plain ? '.003' : '.008'}\n${WEAVE}`)
-            .replace('#include <color_fragment>', `#include <color_fragment>\n clothLook(); float clothFold = clothHeight( vCloth.xyz ); diffuseColor.rgb *= ( ${plain ? '.92 + clothFold * .13' : '.8 + clothFold * .38'} ) * ( 1. + clothFleck() * ${plain ? '.05' : '.34'} );`)
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec2 vGarb;\n#define CLOTH_DEPTH mix( .021, .014, vGarb.y )\n#define CLOTH_RIB mix( .008, .003, vGarb.y )\n${WEAVE}`)
+            .replace('#include <color_fragment>', '#include <color_fragment>\n clothLook(); float clothFold = clothHeight( vCloth.xyz ); diffuseColor.rgb *= ( mix( .8, .92, vGarb.y ) + clothFold * mix( .38, .13, vGarb.y ) ) * ( 1. + clothFleck() * mix( .34, .05, vGarb.y ) );')
+            .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vGarb.x;')
             .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = clothNormal( normal, clothFold );')
             .replace('#include <opaque_fragment>', /* glsl */`{
                     float edge = 1. - clamp( dot( normal, normalize( vViewPosition ) ), 0., 1. );
-                    outgoingLight += ( reflectedLight.directDiffuse + reflectedLight.indirectDiffuse ) * edge * edge * edge * ${plain ? '.25' : '.7'};
+                    outgoingLight += ( reflectedLight.directDiffuse + reflectedLight.indirectDiffuse ) * edge * edge * edge * mix( .7, .25, vGarb.y );
                 }
                 #include <opaque_fragment>`);
     };
-    material.customProgramCacheKey = () => `cloth-${plain}`;
-    material.roughness = plain ? .74 : .92;
+    material.customProgramCacheKey = () => 'cloth';
+}
+
+/** Buttons, belts and shoes only need their place among the cloths. */
+export function trimShine(material: MeshStandardMaterial) {
+    material.onBeforeCompile = shader => {
+        liftCloth(shader, null, material.userData as Frame);
+        shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vGarb;')
+            .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vGarb.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vGarb.y;');
+    };
+    material.customProgramCacheKey = () => 'trim';
 }
 
 // ─── Crowds ─────────────────────────────────────────────────────────────────

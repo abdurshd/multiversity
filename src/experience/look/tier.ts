@@ -31,6 +31,6 @@ export function pickTier(): Tier {
         : window.innerWidth >= 1000 && !window.matchMedia('(pointer: coarse)').matches && STRONG.test(card) && (navigator.hardwareConcurrency ?? 8) > 4 ? 'ultra' : 'high';
     // a machine that could not keep up with its tier begins where it ended the last time
     const start = kept && RANK.indexOf(kept.tier) < RANK.indexOf(tier) ? kept.tier : tier;
-    setGear(start, Math.max(kept?.tier === start ? kept.gear : 0, start === 'high' && !picture.fixed ? guessGear(card) : 0));
+    setGear(start, kept?.tier === start ? kept.gear : start === 'high' && !picture.fixed ? guessGear(card) : 0);
     return start;
 }

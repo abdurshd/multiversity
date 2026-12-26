@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AnimationMixer, BufferGeometry, Color, Float32BufferAttribute, LoopOnce, LoopRepeat, MathUtils, Matrix4, Mesh, SkinnedMesh, Sphere, Vector3, type AnimationAction, type Bone, type Group, type MeshStandardMaterial, type Vector2 } from 'three';
+import { AnimationMixer, BufferGeometry, Color, Float32BufferAttribute, LoopOnce, LoopRepeat, MathUtils, Matrix4, Mesh, SkinnedMesh, Sphere, Vector3, type AnimationAction, type Bone, type Group, type MeshStandardMaterial, type Object3D, type Vector2 } from 'three';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { useFigure } from './models';
+import { shareBones } from './tailor';
 import { boneName, type ClipName } from './clips';
 import { armsOf, type Grip } from './arms';
 import { Face, type Mood } from './face';
@@ -128,7 +129,8 @@ export function Person({ model, who = model, metre = 1, size = 1, clip = 'idle',
     const figure = useFigure(model);
     const body = useMemo(() => {
         if (!figure) return null;
-        const scene = clone(figure.scene) as Group;
+        const scene = clone(figure.scene) as Group, parts = (of: Object3D) => { const all: SkinnedMesh[] = []; of.traverse(node => { if (node instanceof SkinnedMesh) all.push(node); }); return all; };
+        shareBones(parts(scene), parts(figure.scene));
         const undye = tint ? dye(scene, tint) : null;
         // the two coarser shapes are for far crowds
         scene.traverse(node => { if (/level[12]/.test(node.name)) node.visible = false; });

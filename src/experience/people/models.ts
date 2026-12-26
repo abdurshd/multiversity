@@ -7,10 +7,11 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { useEffect, useState } from 'react';
 import { useTier } from '../look/tier';
 import { crowdFace } from './face';
-import { bodyShine, cells, clothShine, growHair, hairShine, headShine, layOn, loneShine, markFace, relief, seeded } from './skin';
+import { bodyShine, cells, growHair, hairShine, headShine, layOn, loneShine, markFace, relief, seeded } from './skin';
 import { frizz, softEdge, whiskers } from './strands';
 import { withHabits } from './habits';
 import { simpler, simplifier } from './simplify';
+import { sew } from './tailor';
 import { fitMotions, loadMotions, type ClipName, type Motions, type MotionSet } from './clips';
 
 /** Women's models move with the female clips. Everything else uses the male set, which also has the drill. */
@@ -102,11 +103,7 @@ function finish(material: MeshStandardMaterial) {
         if (name === 'opacity') hairShine(material, true);
     } else if (!material.map) {
         material.side = DoubleSide;
-        if (CLOTH.has(name)) {
-            clothShine(material);
-        } else if (name === 'gold' || name === 'leather' || name === 'dark') {
-            layOn(material);
-        } else if (name === 'curls' || name === 'fur') {
+        if (name === 'curls' || name === 'fur') {
             material.normalMap = curlRelief();
             material.normalScale = new Vector2(1.1, 1.1);
             layOn(material);
@@ -164,6 +161,8 @@ function enliven(scene: Object3D, model: string) {
         const hair = growHair(mesh, covered ? .003 : .0085);
         if (hair) wear(hair);
     }
+    const plain = meshes.filter(m => !(m.material as MeshStandardMaterial).map && !(m.material as MeshStandardMaterial).normalMap);
+    sew(plain.filter(m => CLOTH.has(called(m))), plain.filter(m => !CLOTH.has(called(m))));
 }
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);

@@ -3,7 +3,7 @@
 import type { Tier } from './tier';
 
 /** Share of the full width and height at each gear. */
-const GEARS = [1, .88, .78, .69, .61, .54];
+const GEARS = [1, .88, .78, .69, .61, .54, .47, .41];
 /** Lines a picture needs at least to look like one. */
 const FEWEST = 430;
 /** Seconds a frame may take. Below the first there is room for more. The others are where a gear is too much: while the picture is still
