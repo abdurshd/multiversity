@@ -240,27 +240,35 @@ export interface Bake {
 
 const bakes = new Map<string, Bake>();
 
+/** Every kind is baked once. Motions that a later crowd asks for are written below those that are there, so that the rows of the others stay where they are. */
 export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
-    const wanted = [...new Set<ClipName>(['idle', ...names])].filter(n => figure.motions[n]).sort();
-    const key = `${figure.model}:${wanted.join()}`;
-    const known = bakes.get(key);
-    if (known) return known;
-
     const levels: SkinnedMesh[] = [];
     figure.scene.traverse(node => { if (node instanceof SkinnedMesh) levels.push(node); });
-    levels.forEach(markFace);
     levels.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
-    // animals carry two shapes, people three
-    const near = levels[0], far = levels[levels.length - 1], middle = levels.length > 2 ? levels[1] : near;
+    const near = levels[0];
+    let bake = bakes.get(figure.model);
+    if (!bake) {
+        levels.forEach(markFace);
+        // animals carry two shapes, people three
+        const far = levels[levels.length - 1], middle = levels.length > 2 ? levels[1] : near;
+        const texture = new DataTexture(new Float32Array(0), near.skeleton.bones.length * 3, 0, RGBAFormat, FloatType);
+        texture.minFilter = texture.magFilter = NearestFilter;
+        bake = { texture, clips: {}, levels: [near.geometry, middle.geometry, far.geometry, simpler(far.geometry, .33)], material: near.material as MeshStandardMaterial };
+        bakes.set(figure.model, bake);
+    }
+    const { texture, clips } = bake;
+    const wanted = [...new Set<ClipName>(['idle', ...names])].filter(n => figure.motions[n] && !clips[n]).sort();
+    if (!wanted.length) return bake;
+
     const bones = near.skeleton.bones, inverses = near.skeleton.boneInverses;
     const rest = bones.map(b => [b.position.clone(), b.quaternion.clone()] as const);
-    const rows = wanted.reduce((n, name) => n + figure.motions[name]!.frames, 0);
-    const width = bones.length * 3;
+    const { width, height, data: before } = texture.image;
+    const rows = wanted.reduce((n, name) => n + figure.motions[name]!.frames, height);
     const data = new Float32Array(width * rows * 4);
-    const clips: Bake['clips'] = {};
+    data.set(before as Float32Array);
     const matrix = new Matrix4();
     const mixer = new AnimationMixer(figure.scene), face = crowdFace(figure.scene, bones);
-    let row = 0;
+    let row = height;
     for (const name of wanted) {
         const motion = figure.motions[name]!;
         const action = mixer.clipAction(motion.clip);
@@ -284,10 +292,8 @@ export function bakeFigure(figure: Figure, names: ClipName[]): Bake {
     mixer.uncacheRoot(figure.scene);
     bones.forEach((b, i) => { b.position.copy(rest[i][0]); b.quaternion.copy(rest[i][1]); });
     figure.scene.updateMatrixWorld(true);
-    const texture = new DataTexture(data, width, rows, RGBAFormat, FloatType);
-    texture.minFilter = texture.magFilter = NearestFilter;
+    texture.dispose();
+    texture.image = { data, width, height: rows };
     texture.needsUpdate = true;
-    const bake = { texture, clips, levels: [near.geometry, middle.geometry, far.geometry, simpler(far.geometry, .33)] as Bake['levels'], material: near.material as MeshStandardMaterial };
-    bakes.set(key, bake);
     return bake;
 }

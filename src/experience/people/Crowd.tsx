@@ -196,23 +196,46 @@ class ShadeOnly extends Layers {
     test(eye: Layers) { return !!this.gl.getRenderTarget()?.texture.name.endsWith('.shadowMap') && super.test(eye); }
 }
 
-function build(bake: Bake, count: number, gl: WebGLRenderer) {
+/** What all crowds of one kind wear: the card then dresses them once and not crowd by crowd. */
+interface Wear { material: Bake['material']; depth: MeshDepthMaterial; unseen: MeshBasicMaterial; crowds: number }
+const wardrobe = new Map<Bake, Wear>();
+
+function wear(bake: Bake) {
+    const known = wardrobe.get(bake);
+    if (known) return known;
     const finest = bake.levels[0].userData, material = bake.material.clone();
     material.onBeforeCompile = shader => inject(shader, bake, true, finest);
     material.customProgramCacheKey = () => 'crowd';
-    const parts = bake.levels.map(shape => {
-        const part = copies([shape], count);
-        part.mesh.material = material;
-        part.mesh.receiveShadow = true;
-        return part;
-    });
     const depth = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, map: bake.material.map, alphaTest: .42 });
     depth.onBeforeCompile = shader => inject(shader, bake, false, finest);
     depth.customProgramCacheKey = () => 'crowd-depth';
+    const made: Wear = { material, depth, unseen: new MeshBasicMaterial({ map: bake.material.map, alphaTest: .42, side: DoubleSide, colorWrite: false, depthWrite: false }), crowds: 0 };
+    wardrobe.set(bake, made);
+    return made;
+}
+
+/** The last crowd to leave clears the wardrobe, unless another comes at the same moment. */
+function takeOff(bake: Bake, worn: Wear) {
+    worn.crowds--;
+    queueMicrotask(() => {
+        if (worn.crowds || wardrobe.get(bake) !== worn) return;
+        wardrobe.delete(bake);
+        for (const material of [worn.material, worn.depth, worn.unseen]) material.dispose();
+    });
+}
+
+function build(bake: Bake, count: number, gl: WebGLRenderer) {
+    const worn = wear(bake);
+    const parts = bake.levels.map(shape => {
+        const part = copies([shape], count);
+        part.mesh.material = worn.material;
+        part.mesh.receiveShadow = true;
+        return part;
+    });
     // the shapes that throw the shadows are only drawn from where the light stands, never from where we look
     const caster = copies(bake.levels.slice(1), count), { mesh } = caster, lit = { sun: 0, all: 0, lamps: false, news: false };
-    mesh.material = new MeshBasicMaterial({ map: bake.material.map, alphaTest: .42, side: DoubleSide, colorWrite: false, depthWrite: false });
-    mesh.customDepthMaterial = depth;
+    mesh.material = worn.unseen;
+    mesh.customDepthMaterial = worn.depth;
     mesh.castShadow = true;
     mesh.layers = new ShadeOnly(gl);
     // those whose shadow the sun throws into the picture come first in the list; a lamp may light anybody
@@ -222,7 +245,7 @@ function build(bake: Bake, count: number, gl: WebGLRenderer) {
         mesh.count = sun ? lit.sun : lit.all;
     };
     mesh.onAfterShadow = () => { mesh.count = 0; };
-    return { material, depth, parts, caster, lit };
+    return { worn, parts, caster, lit };
 }
 
 /** Kinds that come with more than one face. Members take turns, so that neighbours differ. */
@@ -482,21 +505,22 @@ export function Crowd({ members: given, metre = 1, clips, drive, detail = 26, sh
             }];
         });
     }, [figures, kinds, members, extra, gl]);
-    useEffect(() => () => {
-        for (const { drawn, bake } of squads) {
-            for (const { mesh, shapes } of [...drawn.parts, drawn.caster]) {
-                for (const shape of shapes) {
-                    // the points belong to everybody
-                    for (const name of Object.keys(bake.levels[0].attributes)) shape.deleteAttribute(name);
-                    shape.setIndex(null);
-                    shape.dispose();
+    useEffect(() => {
+        for (const { drawn } of squads) drawn.worn.crowds++;
+        return () => {
+            for (const { drawn, bake } of squads) {
+                for (const { mesh, shapes } of [...drawn.parts, drawn.caster]) {
+                    for (const shape of shapes) {
+                        // the points belong to everybody
+                        for (const name of Object.keys(bake.levels[0].attributes)) shape.deleteAttribute(name);
+                        shape.setIndex(null);
+                        shape.dispose();
+                    }
+                    mesh.dispose();
                 }
-                mesh.dispose();
+                takeOff(bake, drawn.worn);
             }
-            drawn.material.dispose();
-            drawn.depth.dispose();
-            (drawn.caster.mesh.material as MeshBasicMaterial).dispose();
-        }
+        };
     }, [squads]);
     // a soft contact shadow under every pair of feet, also where real shadows are switched off
     const feet = useMemo(() => {
